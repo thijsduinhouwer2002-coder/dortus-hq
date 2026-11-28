@@ -1,27 +1,27 @@
-HOL balk gestart, pid 7932, hoogte 96
+HOL balk gestart, pid 7260, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1795897579
+HOL zaad 1795898800
 HOL balk aan
 HOL grond zacht
 HOL plat zonder regel (2 keer gemeld)
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Pim)
-HOL held binnen: Pim
+HOL begin: vallen (Siem)
+HOL held binnen: Siem
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Pim climbs into your hole.
+HOL kroniek 2.5 (wacht 0.5): Siem says this is a quick one.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Pim climbs into your hole.
-HOL kroniek 7.3 (wacht 0.0): Pim stays forever. +9
-HOL zicht 7.4 0
-HOL begin: vluchten (Maud)
-HOL held binnen: Maud
-HOL zicht 8.2 1
-HOL leven goudstof t=8.3 x=324 y=30
+HOL kroniek zelfde held vervangen: Siem says this is a quick one.
+HOL kroniek 7.3 (wacht 0.0): Siem will not be leaving. +9
+HOL zicht 7.3 0
+HOL begin: vluchten (Joost)
+HOL held binnen: Joost
+HOL zicht 8.1 1
 HOL uitleg stap 2 t=8.9 Click the dirt to dig.
 HOL kroniek 9.8 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=2155
-HOL kroniek vervallen 11.3: Maud has a map. It is wrong.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=522
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=146 script_ms=3290
+HOL kroniek vervallen 11.1: Joost has a map. It is wrong.
+HOL leven mot t=13.1 x=184 y=26
+HOL meting t=20 beelden=121 helden=1 hol_vast=3 langste_ms=83 script_ms=893
 HOL einde na 24 s, fps=12, goud=29, terugkomers=0
