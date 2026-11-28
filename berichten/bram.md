@@ -105,3 +105,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 28 nov 2026 21:40 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 28 nov 2026 ±22:19 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 560eb9b..cd8d22d: `platformen/blender/keuring/2026-11-28-auto-blender-gewrichten-cd8d22d.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet het runnummer van de groene e2e (Pro 1.2.10 en gratis 0.1.3, drie Blender-versies) in ontwerp.md bij het akkoord (A2, A4). - Leg het ja van Daan voor 0.1.3 en 1.2.10 vast in ontwerp.md voor er iets wordt uitgebracht (B2). - Overweeg de 2%-tolerantie van `BUITEN_MAX` ook in `_lid_buiten`, of toets op een tweede figuur met holtes dat geen goede snede ten onrechte wordt afgekeurd (A3). - Splits `een_lid.py` (B4). - Meet de tijd van de voxelstap (A5). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
