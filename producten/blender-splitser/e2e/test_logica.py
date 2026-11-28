@@ -20,6 +20,7 @@ passing = importlib.import_module("split_joints.passing")
 kleuren = importlib.import_module("split_joints.kleuren")
 plat = importlib.import_module("split_joints.plat")
 lijn = importlib.import_module("split_joints.lijn")
+rood = importlib.import_module("split_joints.rood")
 
 fouten = []
 
@@ -428,6 +429,22 @@ opp = sum(0.5 * np.linalg.norm(np.cross(t[1] - t[0], t[2] - t[0])) for t in h)
 stap("tekenen: afgeknipt deel heeft driekwart van de oppervlakte (punt links valt weg)", abs(opp - 30.0) < 1e-6, f"{opp:.3f} mm2 (heel 40)")
 h3 = lijn.eraf_hoeken(proef, tri3, R, o, a, b)
 stap("tekenen: hele driehoeken blijven heel", len(h3) == 1 and np.allclose(h3[0], proef[:3]))
+
+# #440: warning at Export for red pieces only (orange and green say nothing)
+g = {"sj_stuk": 1, "sj_status": "groen", "sj_past": True, "sj_gesloten": True, "sj_wand_mm": 2.0}
+o_ = {"sj_stuk": 2, "sj_status": "oranje", "sj_past": True, "sj_gesloten": True, "sj_wand_mm": 1.0}
+r3 = {"sj_stuk": 3, "sj_status": "rood", "sj_past": True, "sj_gesloten": False, "sj_wand_mm": 2.0}
+r7 = {"sj_stuk": 7, "sj_status": "rood", "sj_past": True, "sj_gesloten": False, "sj_wand_mm": -1.0}
+r5 = {"sj_stuk": 5, "sj_status": "rood", "sj_past": False, "sj_gesloten": True, "sj_wand_mm": 0.5}
+pen = {"sj_pennen": 4}
+stap("rood: groen en oranje geven geen waarschuwing", rood.tekst([g, o_, pen]) == "")
+t = rood.tekst([r7, g, r3, o_])
+stap("rood: twee stukken met dezelfde reden", t == "Pieces 3 and 7 need attention: not watertight. Fix them or print at your own risk", t)
+t = rood.tekst([r5])
+stap("rood: een stuk met twee redenen", t == "Piece 5 needs attention: too big and wall 0.5 mm at a hole. Fix it or print at your own risk", t)
+t = rood.tekst([r3, r5, r7])
+stap("rood: verschillende redenen per nummer", t == "Pieces 3, 5 and 7 need attention: 3 not watertight, "
+     "5 too big and wall 0.5 mm at a hole, 7 not watertight. Fix them or print at your own risk", t)
 
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)

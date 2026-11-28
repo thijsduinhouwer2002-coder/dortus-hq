@@ -14,6 +14,8 @@ Measured on the meshes, not on what the add-on says:
 - a closed model with overlapping parts (Suzanne, Solidify 0.06, 420 mm) gives pieces in 4.2 and 5.3: in 4.2 the
   first split gives nothing (Exact), so Split to fit splits a watertight copy; a split that gives nothing names
   the reason and Make watertight, never "0 pieces, all fit" (#426);
+- Export with a red piece (one cut too few, so it does not fit the bed) still writes every file and names the
+  piece and the reason; all green gives no warning (#440);
 - a model in mm in a meter scene is refused at once with a line that says what to do;
 - sj_plek_mm reads and writes the cut position in mm (mm scene and meter scene)."""
 import os
@@ -344,6 +346,29 @@ def alles(uitmap=None):
          and not _exp.niet_opgeslagen(s, blend="/tmp/a.blend"))
     s.split_joints.exportmap = "/tmp/cc_eigen_map/"
     stap("klik: eigen map geeft geen temp-regel (#387)", not _exp.niet_opgeslagen(s) and not _exp.niet_opgeslagen(s, blend=""))
+    s.split_joints.exportmap = ""
+
+    # #440: Export writes a red piece too, but says which one and why; all green gives no warning
+    import tempfile
+    s, ob = doos_scene()
+    bpy.ops.split_joints.split_to_fit()
+    s.split_joints.exportmap = tempfile.mkdtemp(prefix="cc_rood_") + os.sep
+    r = bpy.ops.split_joints.exporteer()
+    stap("rood: alles groen geeft geen waarschuwing bij Export (#440)", r == {"FINISHED"} and s.get("sj_export_rood") == ""
+         and all(o.get("sj_status") == "groen" for o in stukken()), f"{r} '{s.get('sj_export_rood')}'")
+    s, ob = doos_scene()
+    bpy.ops.split_joints.plan()
+    snedes = sorted((o for o in s.objects if "sj_as" in o), key=lambda o: o.name)
+    bpy.ops.split_joints.snede_weg(naam=snedes[0].name)  # one cut too few: one piece no longer fits the bed
+    bpy.ops.split_joints.split()
+    rode = sorted(int(o["sj_stuk"]) for o in stukken() if o.get("sj_status") == "rood")
+    s.split_joints.exportmap = tempfile.mkdtemp(prefix="cc_rood_") + os.sep
+    r = bpy.ops.split_joints.exporteer()
+    w = s.get("sj_export_rood", "")
+    n_bestanden = len(s.get("sj_laatste_export", []))
+    stap("rood: Export noemt het rode stuk met nummer en reden en schrijft toch (#440)", r == {"FINISHED"} and len(rode) == 1
+         and w == f"Piece {rode[0]} needs attention: too big. Fix it or print at your own risk"
+         and n_bestanden == len(stukken()) + len(pen_objecten()), f"{r} rood {rode} '{w}' {n_bestanden} bestanden")
     s.split_joints.exportmap = ""
 
     # position in mm in a meter scene

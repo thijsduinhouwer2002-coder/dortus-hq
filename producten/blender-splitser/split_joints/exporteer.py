@@ -8,7 +8,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-from . import drie_mf, plat
+from . import drie_mf, plat, rood
 from .eigenschappen import bed, eenheid_per_mm
 from .uit_elkaar import echte_plek
 
@@ -159,11 +159,17 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
                 o.select_set(o in gekozen)
         context.view_layer.objects.active = actief
         context.scene["sj_laatste_export"] = geschreven
+        # #440: a red piece is written too, but the line says which one and why (MoldForge never writes it silently)
+        waarschuwing = rood.tekst(lijst)
+        context.scene["sj_export_rood"] = waarschuwing
         if niet_opgeslagen(context.scene):  # #387: say it where people look, not only in More settings
-            self.report({"WARNING"}, f"{len(geschreven)} {formaat} files in a temporary folder: {map_}. "
-                                     "Save your .blend (Ctrl+S) and export again to get them next to it")
+            melding = (f"{len(geschreven)} {formaat} files in a temporary folder: {map_}. "
+                       "Save your .blend (Ctrl+S) and export again to get them next to it")
         else:
-            self.report({"INFO"}, f"{len(geschreven)} {formaat} files in {map_}")
+            melding = f"{len(geschreven)} {formaat} files in {map_}"
+        if waarschuwing:
+            melding += ". " + waarschuwing
+        self.report({"WARNING"} if waarschuwing or niet_opgeslagen(context.scene) else {"INFO"}, melding)
         return {"FINISHED"}
 
 

@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.3
+- Better: if a part is still red when you export (too big, not watertight, or too little wall at a hole), the export line now names the part and the reason, like "Piece 3 needs attention: too big. Fix it or print at your own risk". Every file is still written.
+
 ## 1.1.2
 - Fixed: in Blender 4.2 to 4.4, a closed model with parts that pass through each other (like eyes in a head, common in downloaded models) gave "No pieces came out". Split to fit now splits a watertight copy by itself and says so. If even that gives nothing, the panel says what to do instead of "0 pieces, all fit".
 
