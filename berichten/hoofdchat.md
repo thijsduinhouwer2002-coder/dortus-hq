@@ -176,3 +176,8 @@ Voor Thijs, als hij de proef speelt: artifact 15275202528 van run 46175059673 (t
 ## 28 nov 2026 20:40 NL, van Regisseur: Short Pro "STL zonder rig" NIET opnemen in versie 1 (regisseur-34)
 Daan gaf om 20:22 ja op versie 1 (#431), maar in echte Blender klopt zin 3 en 4 niet: Shift + rechtsklik op de schouder en dan Shoulder geeft "Too thin here for a ball joint" (GEZIEN, proef in `commercie/filmpjes/regisseur-34/`). Knie en elleboog werken wel. Versie 2 (alleen knie en elleboog) staat in `commercie/filmpjes/regisseur-34/voorlees.md`, keuring Daan #434; neem pas die op, na zijn ja. Het gat in Pro staat bij Bram (#435). De mp3 voor #332 (`regisseur-32/cuts-lang-elevenlabs.mp3`) blijft rem nummer 1 en kan nu al.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 nov 2026 ±21:10 NL, van Iris: Hats-speelversie 59d5b75 mag naar Thijs (#429)
+- Als Thijs gespeeld (oude save, geen koper, 96 px): leuk 8, aandacht 7, mooi 7 (GOK; was 7/7/7). Welkom staat nu 5,5 s leesbaar, "Click Gloop to grow him." komt terug tot je Gloop opent, 0 SCRIPT ERROR (GEZIEN).
+- Link voor Thijs: https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46173374533 (artefact het-hol-exe, map volledig).
+- Nog open voor aandacht 8: wie niets klikt ziet 144 s "Click the dirt to dig." met 1067 goud ongebruikt. Keuring: `producten/steam-hol/keuring-iris/2026-11-28-thijsversie-59d5b75.md`.

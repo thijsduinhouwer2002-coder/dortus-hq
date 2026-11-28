@@ -1,0 +1,90 @@
+HOL weg geweest 520 s (klok terug: false): goud voor 1059, helden 2, erbij 8, hoeden 1
+HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
+HOL eerste koop mogelijk na 480 s speeltijd (goud 1067)
+HOL uitleg stap 2 t=6.0 Click the dirt to dig.
+HOL meting t=10 beelden=119 helden=1 hol_vast=2 langste_ms=145 script_ms=4128
+HOL meting t=20 beelden=120 helden=1 hol_vast=2 langste_ms=83 script_ms=1434
+HOL uitleg duw stap 2
+HOL meting t=30 beelden=120 helden=0 hol_vast=2 langste_ms=83 script_ms=1610
+HOL meting t=40 beelden=120 helden=1 hol_vast=2 langste_ms=83 script_ms=1725
+HOL meting t=50 beelden=120 helden=0 hol_vast=2 langste_ms=83 script_ms=1736
+HOL meting t=60 beelden=120 helden=0 hol_vast=2 langste_ms=83 script_ms=1625
+HOL meting t=70 beelden=124 helden=1 hol_vast=3 langste_ms=91 script_ms=2406
+HOL meting t=80 beelden=146 helden=0 hol_vast=5 langste_ms=91 script_ms=3757
+HOL meting t=90 beelden=120 helden=0 hol_vast=5 langste_ms=85 script_ms=1457
+HOL meting t=100 beelden=120 helden=1 hol_vast=5 langste_ms=83 script_ms=1421
+HOL meting t=110 beelden=150 helden=0 hol_vast=8 langste_ms=83 script_ms=2612
+HOL meting t=120 beelden=122 helden=0 hol_vast=8 langste_ms=91 script_ms=1734
+HOL meting t=130 beelden=120 helden=0 hol_vast=8 langste_ms=83 script_ms=1445
+HOL meting t=140 beelden=120 helden=1 hol_vast=8 langste_ms=84 script_ms=1463
+HOL einde na 150 s, fps=12, goud=1110, terugkomers=1
+HOL weg geweest 520 s (klok terug: false): goud voor 1059, helden 2, erbij 8, hoeden 1
+HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
+HOL eerste koop mogelijk na 480 s speeltijd (goud 1067)
+HOL uitleg stap 2 t=6.0 Click the dirt to dig.
+HOL meting t=10 beelden=119 helden=1 hol_vast=2 langste_ms=146 script_ms=4183
+HOL meting t=20 beelden=120 helden=1 hol_vast=2 langste_ms=83 script_ms=1675
+HOL uitleg duw stap 2
+HOL meting t=30 beelden=120 helden=1 hol_vast=2 langste_ms=83 script_ms=1831
+HOL uitleg stap 3 t=31.0 Click the tunnel to set a trap.
+HOL uitleg proefklik (1168, 48): kamer
+HOL meting t=40 beelden=121 helden=1 hol_vast=3 langste_ms=120 script_ms=3455
+HOL meting t=50 beelden=120 helden=1 hol_vast=3 langste_ms=85 script_ms=1555
+HOL uitleg duw stap 3
+HOL uitleg proefklik (1168, 78): val
+HOL uitleg stap 4 t=56.1 
+HOL uitleg gloop aan t=56.1 Click Gloop to grow him.
+HOL meting t=60 beelden=120 helden=0 hol_vast=4 langste_ms=83 script_ms=1736
+HOL meting t=70 beelden=146 helden=0 hol_vast=7 langste_ms=83 script_ms=2502
+HOL uitleg gloop weg t=76.2 na 20.1 s (tijd)
+HOL meting t=80 beelden=123 helden=1 hol_vast=7 langste_ms=91 script_ms=2407
+HOL meting t=90 beelden=140 helden=0 hol_vast=10 langste_ms=91 script_ms=4225
+HOL meting t=100 beelden=104 helden=0 hol_vast=10 langste_ms=83 script_ms=1476
+HOL meting t=110 beelden=105 helden=1 hol_vast=10 langste_ms=84 script_ms=1494
+HOL meting t=120 beelden=149 helden=1 hol_vast=13 langste_ms=91 script_ms=2662
+HOL uitleg gloop aan t=121.3 Click Gloop to grow him.
+HOL meting t=130 beelden=120 helden=1 hol_vast=13 langste_ms=83 script_ms=1723
+HOL meting t=140 beelden=120 helden=0 hol_vast=13 langste_ms=85 script_ms=1564
+HOL uitleg gloop weg t=141.3 na 20.0 s (tijd)
+HOL meting t=150 beelden=106 helden=0 hol_vast=13 langste_ms=83 script_ms=1303
+HOL meting t=160 beelden=145 helden=0 hol_vast=16 langste_ms=91 script_ms=2348
+HOL meting t=170 beelden=96 helden=0 hol_vast=16 langste_ms=83 script_ms=1393
+HOL meting t=180 beelden=88 helden=0 hol_vast=16 langste_ms=83 script_ms=1197
+HOL uitleg gloop aan t=186.3 Click Gloop to grow him.
+HOL meting t=190 beelden=150 helden=0 hol_vast=19 langste_ms=91 script_ms=2481
+HOL einde na 200 s, fps=12, goud=1136, terugkomers=0
+HOL weg geweest 520 s (klok terug: false): goud voor 1059, helden 2, erbij 8, hoeden 1
+HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
+HOL eerste koop mogelijk na 480 s speeltijd (goud 1067)
+HOL uitleg stap 2 t=6.0 Click the dirt to dig.
+HOL uitleg gloop gehad: kaartje open t=8.2
+HOL koop 8.2: slijm niveau 1, goud 1027
+HOL uitleg stap 3 t=9.0 Click the tunnel to set a trap.
+HOL koop 9.2: stekelput niveau 1, goud 987
+HOL meting t=10 beelden=140 helden=1 hol_vast=5 langste_ms=140 script_ms=4923
+HOL koop 14.4: slijm niveau 2, goud 953
+HOL koop 15.4: stekelput niveau 2, goud 893
+HOL uitleg proefklik (1168, 78): val
+HOL uitleg stap 4 t=17.1 
+HOL meting t=20 beelden=172 helden=0 hol_vast=15 langste_ms=83 script_ms=4606
+HOL koop 20.7: slijm niveau 3, goud 823
+HOL koop 21.7: stekelput niveau 3, goud 753
+HOL koop 26.8: slijm niveau 4, goud 678
+HOL koop 27.9: stekelput niveau 4, goud 593
+HOL meting t=30 beelden=176 helden=0 hol_vast=17 langste_ms=84 script_ms=4238
+HOL koop 33.0: slijm niveau 5, goud 498
+HOL koop 34.0: stekelput niveau 5, goud 393
+HOL koop 39.1: slijm niveau 6, goud 278
+HOL koop 40.1: stekelput niveau 6, goud 153
+HOL meting t=40 beelden=159 helden=0 hol_vast=24 langste_ms=84 script_ms=4498
+HOL meting t=50 beelden=103 helden=0 hol_vast=27 langste_ms=85 script_ms=3809
+HOL meting t=60 beelden=69 helden=0 hol_vast=33 langste_ms=83 script_ms=1836
+HOL meting t=70 beelden=96 helden=1 hol_vast=34 langste_ms=83 script_ms=1633
+HOL meting t=80 beelden=120 helden=1 hol_vast=40 langste_ms=83 script_ms=1830
+HOL meting t=90 beelden=137 helden=0 hol_vast=44 langste_ms=91 script_ms=3007
+HOL meting t=100 beelden=91 helden=1 hol_vast=51 langste_ms=83 script_ms=1659
+HOL meting t=110 beelden=120 helden=1 hol_vast=57 langste_ms=83 script_ms=1914
+HOL meting t=120 beelden=120 helden=1 hol_vast=58 langste_ms=83 script_ms=1552
+HOL meting t=130 beelden=159 helden=0 hol_vast=68 langste_ms=83 script_ms=3507
+HOL meting t=140 beelden=96 helden=1 hol_vast=69 langste_ms=83 script_ms=1800
+HOL einde na 150 s, fps=12, goud=289, terugkomers=0

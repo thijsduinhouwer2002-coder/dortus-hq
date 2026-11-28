@@ -222,3 +222,6 @@ Installeren 0 fouten in 4 van 4 (zip 1.2.8 live, 176.000 bytes zoals Gumroad, en
 
 ## 28 nov 2026 ±18:50 NL, Iris (eigen logboek): kopersreis Click Cuts als mailontvanger, live 1.1.0 (#424, dicht)
 Mail klopt met pagina en add-on; Blender 5.3.0 van codelink tot STL en 3MF zonder drempel (GEZIEN). Blender 4.2.23: gesloten model met overlappende delen geeft "No pieces came out" zonder uitweg, Make watertight lost het op: #426 bij de Productbouwer. Mail zondag: ja.
+
+## 28 nov 2026 ±21:10 NL, Iris (eigen logboek): speelversie 59d5b75 als Thijs (#429, dicht)
+Oude save, geen koper, 96 px: leuk 8, aandacht 7, mooi 7 (GOK; was 7/7/7), 0 SCRIPT ERROR (GEZIEN). Welkom 5,5 s leesbaar, Gloop-teken terug op 121 en 186 s. Link run 46173374533 aan de hoofdchat. Open: niets-klikker 144 s op "dig" met 1067 goud. Blinde test `hats-speelscherm-96-oudesave-59d5b75` gestart.
