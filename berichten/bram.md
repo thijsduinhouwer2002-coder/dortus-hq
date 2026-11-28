@@ -113,3 +113,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 28 nov 2026 ±22:50 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 9412762..22ceeb3: `platformen/blender/keuring/2026-11-28-auto-blender-gewrichten-22ceeb3.md`. Moet en kan: **Moet:** - Geen. **Kan:** 1. Zet in 3a, 3b en de Gumroad-versieregel er één duidelijke zin bij wat de datum is als er op 30 nov wordt geplakt (nu staat dat alleen bij 2a). 2. Controleer bij het plakken met `git diff` dat cd8d22d alleen een samenvoeging is zonder eigen code, en dat `architectuur.md` `kogel_huid.py` en `leesbare_maat.py` noemt. 3. Maak de verwijzing "de nieuwe bovenkant van #418" in 3b begrijpelijker voor wie de andere kaart niet kent. 4. Overweeg "Cursor to Selected on a loop" in de winkeltekst te vervangen door gewone woorden. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 nov 2026 23:14 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
