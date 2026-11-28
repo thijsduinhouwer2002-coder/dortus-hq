@@ -7,10 +7,13 @@ voren (+Y). De achtergrond heeft geen 3D-weergave, dus gewricht.kijk_regio geeft
     gericht naar het eind (+X, deel B is het lid), snijpunt in het midden (< 0,5 mm van de as);
 (b) Hip op dezelfde manier: geplaatst;
 (c) cursor binnen de staaf: punt en as blijven zoals in de kern (kijkrichting), dus niets veranderd voor wie de
-    cursor zelf in het lid zet."""
+    cursor zelf in het lid zet;
+(d) Neck (Daan M1 in #425): staand figuur (lijf, nek, hoofd uit één gesloten draaivorm), cursor op de voorkant van de
+    nek: Good fit, as omhoog langs de nek, snijpunt in het midden van de nek, deel B is het hoofd."""
 import math
 import sys
 
+import bmesh
 import bpy
 from mathutils import Euler, Vector
 
@@ -35,6 +38,68 @@ def _staaf():
     staaf = figuren.staaf("arm", 18.0, 100.0)
     figuren.maak_actief(staaf)
     return staaf
+
+
+def _nekfiguur():
+    """Staand figuur langs Z als één gesloten draaivorm om de Z-as: lijf straal 30 (z -40 tot 30), nek straal 12
+    (z 30 tot 50), hoofd een bol met straal 22 rond z = 68 (top op z = 90)."""
+    for ob in list(bpy.data.objects):
+        bpy.data.objects.remove(ob)
+    figuren.mm_scene()
+    inst = bpy.context.scene.click_joints
+    inst.speling_mm = 0.2
+    inst.as_bron = "KIJK"
+    inst.kogel_auto = True
+    profiel = [(30.0, -40.0), (30.0, 30.0), (12.0, 30.0), (12.0, 45.0)]
+    begin = math.asin((50.0 - 68.0) / 22.0)
+    for i in range(25):
+        a = begin + (math.radians(88.0) - begin) * i / 24
+        profiel.append((22.0 * math.cos(a), 68.0 + 22.0 * math.sin(a)))
+    bm = bmesh.new()
+    n = 96
+    ringen = [[bm.verts.new((r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
+              for r, z in profiel]
+    bm.faces.new(list(reversed(ringen[0])))
+    bm.faces.new(ringen[-1])
+    for a, b in zip(ringen, ringen[1:]):
+        for k in range(n):
+            bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new("nek")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("nek", me)
+    bpy.context.scene.collection.objects.link(ob)
+    figuren.maak_actief(ob)
+    return ob
+
+
+def _midden(ob):
+    return sum((ob.matrix_world @ Vector(c) for c in ob.bound_box), Vector()) / 8.0
+
+
+def _nek(stap, naar_kijker):
+    _nekfiguur()
+    hit = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((0.37, -60.0, 40.0)), KIJK)
+    p = hit[1] if hit[0] else Vector((0.37, -12.0, 40.0))
+    _cursor(p, *naar_kijker)
+    uitslag = _preset("NECK")
+    a, b = bpy.data.objects.get("nek_A"), bpy.data.objects.get("nek_B")
+    ok = uitslag == {"FINISHED"} and a is not None and b is not None and b.get("cj_passing") == "groen"
+    stap("kogel NECK na Shift-klik op de nek: geplaatst, Good fit", ok,
+         f"{uitslag} punt {tuple(round(c, 2) for c in p)} passing {b.get('cj_passing') if b else None}")
+    if not ok:
+        return
+    as_ = Vector(b["cj_as"]).normalized()
+    sp = Vector(b["cj_snijpunt"])
+    stap("kogel NECK: as omhoog langs de nek (< 3 graden van +Z)", math.degrees(math.acos(min(1.0, as_.z))) < 3.0,
+         f"as {tuple(round(c, 3) for c in as_)}, bijgesteld '{b.get('cj_bijgesteld', '')}'")
+    stap("kogel NECK: snijpunt in het midden van de nek (< 0.5 mm) en in de nek (z 30 tot 50)",
+         math.hypot(sp.x, sp.y) < 0.5 and 30.0 < sp.z < 50.0, f"snijpunt {tuple(round(c, 2) for c in sp)}")
+    stap("kogel NECK: deel B is het hoofd (boven, kleiner dan het lijf)",
+         _midden(b).z > _midden(a).z and b.dimensions.z < a.dimensions.z,
+         f"A {tuple(round(c) for c in a.dimensions)} B {tuple(round(c) for c in b.dimensions)}")
 
 
 def _huidpunt(x):
@@ -86,5 +151,6 @@ def toets(stap, eigen):
         stap("kogel met de cursor binnen het lid: punt en as zoals de kern (kijkrichting)",
              b is not None and (as_ - KIJK).length < 1e-6 and (sp - binnen).length < 0.1 and not b.get("cj_bijgesteld"),
              f"{uitslag} as {tuple(round(c, 3) for c in as_)} snijpunt {tuple(round(c, 2) for c in sp)}")
+        _nek(stap, naar_kijker)
     finally:
         gewricht.kijk_regio = oud
