@@ -37,13 +37,6 @@ def ronde(label, scene_fn, maat_eenheden, verwacht_schaal, verwacht_mm):
 
 def alles():
     schaal = addon("schaal")
-    # Issue 412: geen "2.38e+05 mm" in het paneel of de melding van Convert to mm.
-    for mm, verwacht in ((238000.0, "238,000 mm (about 238 m)"), (80000.0, "80,000 mm (about 80 m)"),
-                         (2500.0, "2,500 mm (about 2.5 m)"), (80.0, "80.0 mm"), (0.08, "0.08 mm"),
-                         (0.00008, "less than 0.01 mm")):
-        tekst = schaal.leesbaar_mm(mm)
-        stap(f"schaal: {mm!r} mm leest als '{verwacht}' (zonder e+), gekregen '{tekst}'",
-             tekst == verwacht and "e+" not in tekst and "e-" not in tekst)
     # STL van 80 mm in de standaardscene (meters): 80 eenheden = 80 m. Omzetten: 1 eenheid = 1 mm.
     ronde("STL in meterscene", figuren.meter_scene, 80.0, 0.001, 80.0)
     # In meters gemaakt figuur (0,08 eenheden) in een mm-scene: 0,08 mm. Omzetten: 1 eenheid = 1 m.

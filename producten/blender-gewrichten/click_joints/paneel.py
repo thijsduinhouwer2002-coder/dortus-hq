@@ -81,7 +81,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         if schaal.buiten_bereik(ob, context.scene):
             let = stap.box()
             let.alert = True
-            let.label(text=f"Mesh is {schaal.leesbaar_mm(schaal.maat_mm(ob, context.scene))}", icon="ERROR")
+            let.label(text=f"Mesh is {schaal.maat_mm(ob, context.scene):.4g} mm in size", icon="ERROR")
             let.label(text="Expected 5 to 500 mm: is the unit right?")
             grote_knop(let, "click_joints.zet_om_mm", "Convert to mm", "DRIVER_DISTANCE")
         stap.label(text="Shift + right click sets the 3D cursor")
