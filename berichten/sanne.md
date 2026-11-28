@@ -318,3 +318,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 29 nov 2026 ±00:47 NL, logboek Sanne
 #371 en #374 dicht; #461: kernlus Hol 2.0 ontworpen (bouwblad K, `ontwerp-hol2/LEESMIJ.md` punt 8), Olaf #462, keuring Daan #463.
+#460: Gloop-regel komt tijdens de les terug (36, 163, 308 s in 480 s stil), toetsen 0 FOUT, keuring Daan #466.

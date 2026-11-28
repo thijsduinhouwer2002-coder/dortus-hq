@@ -593,6 +593,11 @@ func _init() -> void:
 	ok(EM.gloop_tussen_mag(true, EM.GRAAF, EM.GLOOP_TUSSEN_S, false, 0, true) and EM.gloop_tussen_mag(true, EM.VAL, 40.0, false, 0, true), "gloop tussendoor: oude save na 30 s stil")
 	ok(not EM.gloop_tussen_mag(true, EM.GRAAF, EM.GLOOP_TUSSEN_S - 1.0, false, 0, true) and not EM.gloop_tussen_mag(false, EM.GRAAF, 99.0, false, 0, true), "gloop tussendoor: niet vóór 30 s en niet bij een nieuwe speler")
 	ok(not EM.gloop_tussen_mag(true, EM.GRAAF, 99.0, true, 0, true) and not EM.gloop_tussen_mag(true, EM.GRAAF, 99.0, false, 1, true) and not EM.gloop_tussen_mag(true, EM.GRAAF, 99.0, false, 0, false), "gloop tussendoor: niet na klik, niet twee keer, niet zonder ring")
+	# #460 (Iris #447): tijdens dezelfde les-stap komt hij terug met 45, 90, 180 s, tot de speler iets doet
+	ok(not EM.gloop_tussen_terug(true, EM.GRAAF, EM.GRAAF, false, 1, true, 44.0) and EM.gloop_tussen_terug(true, EM.GRAAF, EM.GRAAF, false, 1, true, 45.0), "gloop tussendoor terug: na 45 s")
+	ok(not EM.gloop_tussen_terug(true, EM.GRAAF, EM.GRAAF, false, 2, true, 89.0) and EM.gloop_tussen_terug(true, EM.GRAAF, EM.GRAAF, false, 3, true, 180.0), "gloop tussendoor terug: daarna 90 en 180 s")
+	ok(not EM.gloop_tussen_terug(true, EM.VAL, EM.GRAAF, false, 1, true, 999.0) and not EM.gloop_tussen_terug(true, EM.GRAAF, EM.GRAAF, true, 1, true, 999.0), "gloop tussendoor terug: niet na graven of na klik op Gloop")
+	ok(not EM.gloop_tussen_terug(false, EM.GRAAF, EM.GRAAF, false, 1, true, 999.0) and not EM.gloop_tussen_terug(true, EM.GRAAF, EM.GRAAF, false, 0, true, 999.0) and not EM.gloop_tussen_terug(true, EM.GRAAF, EM.GRAAF, false, 1, false, 999.0), "gloop tussendoor terug: niet bij een nieuwe speler, niet vóór de eerste keer, niet zonder ring")
 	ok(EM.welkom_s(true) >= 6.0 and EM.welkom_s(false) == EM.WELKOM_S, "welkom: oude save 6 s (venster tekent de eerste 1 tot 2 s nog niet)")
 	# #368 (speeltest Thijs 28 nov): een oude save krijgt de les één keer opnieuw, zonder kijkstap; een nieuwe niet twee keer
 	ok(EM.begin_uit_save({}) == EM.WELKOM and EM.opnieuw_uit_save({}), "les opnieuw: save zonder uitleg_v begint bij het welkom")

@@ -1,0 +1,15 @@
+HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
+HOL gloop ring aan na 0.1 s (goud 1073)
+HOL uitleg stap 2 t=6.1 Click the dirt to dig.
+HOL uitleg duw stap 2
+HOL uitleg gloop tussendoor t=36.2 (les stap 2 staat 30 s stil) Click Gloop to grow him.
+HOL uitleg gloop weg t=56.2 na 20.1 s (tijd)
+HOL gloop ring uit na 88.2 s (goud 1085)
+HOL gloop ring aan na 118.2 s (goud 1085)
+HOL uitleg gloop tussendoor terug t=163.2 (keer 2, les stap 2) Click Gloop to grow him.
+HOL uitleg gloop weg t=183.2 na 20.1 s (tijd)
+HOL gloop ring uit na 187.7 s (goud 1094)
+HOL gloop ring aan na 217.7 s (goud 1094)
+HOL uitleg gloop tussendoor terug t=307.7 (keer 3, les stap 2) Click Gloop to grow him.
+HOL uitleg gloop weg t=327.8 na 20.1 s (tijd)
+HOL einde na 480 s, fps=206, goud=1191, terugkomers=1

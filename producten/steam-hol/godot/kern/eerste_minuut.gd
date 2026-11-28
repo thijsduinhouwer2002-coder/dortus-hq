@@ -33,6 +33,10 @@ extends Node2D
 # ±1060 goud ongebruikt en hoorde nooit dat goud Gloop laat groeien. Nu: staat de les bij een oude save 30 s stil op
 # graven of val en is Gloops ring aan, dan pauzeert de les en staat eerst één keer de Gloop-les (20 s of tot de klik);
 # daarna gaat de les verder waar hij was. Nog steeds één regel tegelijk.
+# Sanne 29 nov (#460, Iris #447 aandacht 7): die ene keer was te weinig. Wie op 36 tot 56 s net niet keek (Thijs werkt
+# ernaast), zag daarna 424 s alleen "dig" met ±1080 goud ongebruikt. Nu komt de Gloop-les ook tijdens die les-stap terug
+# met dezelfde wachttijd als na de les (45, 90, 180 s, ring aan), tot de speler Gloop opent of de les verder gaat
+# (graven of val zetten: dan doet hij al wat er staat en laten we hem met rust).
 
 const HOL := preload("res://hol/hol.gd")
 const FREDOKA := preload("res://kunst/letters/Fredoka.ttf")
@@ -61,6 +65,7 @@ var gloop_rust := 0.0          # tijd sinds de Gloop-les wegging zonder klik, me
 var gloop_t := -1.0            # >= 0: de Gloop-les staat nu in beeld, zo lang al
 var gloop_keer := 0            # zo vaak stond de Gloop-les al in beeld (Daan #428 C1)
 var gloop_weg_t := 0.0         # tijd sinds de Gloop-les wegging, ook als de ring tussendoor uit was (Daan #428 C2)
+var tussen_stap := -1          # in welke les-stap de Gloop-les tussendoor voor het eerst kwam (#460)
 
 var s                          # de strook
 var stap := KLAAR
@@ -122,6 +127,12 @@ static func gloop_ring_terug_mag(keer: int, weg_t: float) -> bool:
 # Oude save, les staat stil op graven of val, ring aan, Gloop-les nog nooit gezien: eerst Gloop (Iris #429).
 static func gloop_tussen_mag(opnieuw_: bool, stap_: int, stap_t_: float, gezien: bool, keer: int, ring: bool) -> bool:
 	return opnieuw_ and (stap_ == GRAAF or stap_ == VAL) and stap_t_ >= GLOOP_TUSSEN_S and not gezien and keer == 0 and ring
+
+# Komt de Gloop-les tijdens dezelfde les-stap terug (#460)? Alleen bij een oude save, zolang de speler sinds de eerste
+# keer tussendoor niets deed (zelfde stap), zonder klik op Gloop, met de ring aan, na dezelfde wachttijd als na de les.
+static func gloop_tussen_terug(opnieuw_: bool, stap_: int, tussen_stap_: int, gezien: bool, keer: int, ring: bool, rust: float) -> bool:
+	return opnieuw_ and (stap_ == GRAAF or stap_ == VAL) and stap_ == tussen_stap_ and not gezien and keer >= 1 \
+		and ring and rust >= gloop_wacht_s(keer)
 
 # Hoe lang het welkom staat (#406): bij een oude save langer.
 static func welkom_s(opnieuw_: bool) -> float:
@@ -199,9 +210,21 @@ func _process(delta: float) -> void:
 		gloop_t = 0.0
 		gloop_rust = 0.0
 		gloop_keer += 1
+		tussen_stap = stap
 		s.log_regel("HOL uitleg gloop tussendoor t=%.1f (les stap %d staat %.0f s stil) %s" % [s.t, stap, stap_t, GLOOP_TEKST])
 		queue_redraw()
 		return
+	if not gloop_gezien and gloop_keer >= 1 and opnieuw and s.slijm != null and s.slijm.has_method("ring_aan"):
+		var ring_l: bool = s.slijm.ring_aan()
+		gloop_rust = gloop_rust + delta if ring_l else 0.0
+		gloop_weg_t += delta
+		if gloop_tussen_terug(opnieuw, stap, tussen_stap, gloop_gezien, gloop_keer, ring_l, gloop_rust):
+			gloop_t = 0.0
+			gloop_rust = 0.0
+			gloop_keer += 1
+			s.log_regel("HOL uitleg gloop tussendoor terug t=%.1f (keer %d, les stap %d) %s" % [s.t, gloop_keer, stap, GLOOP_TEKST])
+			queue_redraw()
+			return
 	match stap:
 		WELKOM:
 			if stap_t >= welkom_s(opnieuw):
