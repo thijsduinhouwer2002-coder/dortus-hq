@@ -6,8 +6,10 @@ voren (+Y). De achtergrond heeft geen 3D-weergave, dus gewricht.kijk_regio geeft
 (a) Shoulder, cursor op de voorkant bij x = 20: kogel geplaatst (twee delen, niet rood), as langs de staaf (< 3 graden),
     gericht naar het eind (+X, deel B is het lid), snijpunt in het midden (< 0,5 mm van de as);
 (b) Hip op dezelfde manier: geplaatst;
-(c) cursor binnen de staaf: punt en as blijven zoals in de kern (kijkrichting), dus niets veranderd voor wie de
-    cursor zelf in het lid zet;
+(c) 1.2.11, issue 419: Shoulder met de cursor binnen de staaf en een vooraanzicht: punt blijft, as langs de staaf
+    (eerst langs de kijkrichting, dwars door de arm: het hele figuur in een voor- en achterhelft), deel B het eind;
+(c2) Place joint (geen preset) met de cursor binnen de staaf: punt en as zoals de kern (kijkrichting);
+(c3) Shoulder binnen de staaf, maar je kijkt langs de staaf (+X): as blijft de kijkrichting;
 (d) Neck (Daan M1 in #425): staand figuur (lijf, nek, hoofd uit één gesloten draaivorm), cursor op de voorkant van de
     nek: Good fit, as omhoog langs de nek, snijpunt in het midden van de nek, deel B is het hoofd."""
 import math
@@ -141,16 +143,51 @@ def toets(stap, eigen):
                  f"snijpunt {tuple(round(c, 2) for c in sp)}")
             stap(f"kogel {deel}: deel B is het eind van het lid", b.dimensions.x < a.dimensions.x,
                  f"A {tuple(round(c) for c in a.dimensions)} B {tuple(round(c) for c in b.dimensions)}")
-        _staaf()
         binnen = Vector((20.0, -4.0, 3.0))
+        # (c) issue 419: preset met de cursor binnen het lid, vooraanzicht
+        _staaf()
         _cursor(binnen, *naar_kijker)
         uitslag = _preset("SHOULDER")
+        a, b = bpy.data.objects.get("arm_A"), bpy.data.objects.get("arm_B")
+        ok = uitslag == {"FINISHED"} and a is not None and b is not None and b.get("cj_passing") != "rood"
+        stap("kogel SHOULDER met de cursor binnen het lid, vooraanzicht: geplaatst", ok,
+             f"{uitslag} passing {b.get('cj_passing') if b else None}")
+        if ok:
+            as_ = Vector(b["cj_as"]).normalized()
+            sp = Vector(b["cj_snijpunt"])
+            stap("kogel SHOULDER binnen: as langs het lid naar het eind (< 3 graden van +X), punt blijft",
+                 math.degrees(math.acos(min(1.0, as_.x))) < 3.0 and (sp - binnen).length < 0.1,
+                 f"as {tuple(round(c, 3) for c in as_)} snijpunt {tuple(round(c, 2) for c in sp)} "
+                 f"bijgesteld '{b.get('cj_bijgesteld', '')}'")
+            stap("kogel SHOULDER binnen: geen voor- en achterhelft, deel B is het eind van het lid",
+                 b.dimensions.x < a.dimensions.x and abs(b.dimensions.y - a.dimensions.y) < 1.0,
+                 f"A {tuple(round(c) for c in a.dimensions)} B {tuple(round(c) for c in b.dimensions)}")
+        # (c2) Place joint zelf: kern ongewijzigd
+        _staaf()
+        _cursor(binnen, *naar_kijker)
+        uitslag = bpy.ops.click_joints.plaats()
         b = bpy.data.objects.get("arm_B") or next((o for o in bpy.data.objects if o.name.endswith("_joint_too_thin")), None)
         as_ = Vector(b["cj_as"]).normalized() if b is not None and "cj_as" in b else Vector()
         sp = Vector(b["cj_snijpunt"]) if b is not None and "cj_snijpunt" in b else Vector((1e9, 0, 0))
-        stap("kogel met de cursor binnen het lid: punt en as zoals de kern (kijkrichting)",
+        stap("Place joint met de cursor binnen het lid: punt en as zoals de kern (kijkrichting)",
              b is not None and (as_ - KIJK).length < 1e-6 and (sp - binnen).length < 0.1 and not b.get("cj_bijgesteld"),
              f"{uitslag} as {tuple(round(c, 3) for c in as_)} snijpunt {tuple(round(c, 2) for c in sp)}")
+        # (c3) preset binnen, maar je kijkt langs het lid: kijkrichting blijft
+        langs = Vector((1, 0, 0))
+
+        class _KijkLangs:
+            view_rotation = langs.to_track_quat("-Z", "Y")
+
+        gewricht.kijk_regio = lambda _context: _KijkLangs()
+        _staaf()
+        _cursor(binnen, Vector((0, -1, 0)), Vector((0, 0, 1)), Vector((-1, 0, 0)))  # cursor-Z naar de kijker
+        uitslag = _preset("SHOULDER")
+        b = bpy.data.objects.get("arm_B") or next((o for o in bpy.data.objects if o.name.endswith("_joint_too_thin")), None)
+        as_ = Vector(b["cj_as"]).normalized() if b is not None and "cj_as" in b else Vector()
+        stap("kogel SHOULDER binnen, je kijkt langs het lid: as blijft de kijkrichting",
+             b is not None and (as_ - langs).length < 1e-6 and not b.get("cj_bijgesteld"),
+             f"{uitslag} as {tuple(round(c, 3) for c in as_)}")
+        gewricht.kijk_regio = lambda _context: _Kijk()
         _nek(stap, naar_kijker)
     finally:
         gewricht.kijk_regio = oud

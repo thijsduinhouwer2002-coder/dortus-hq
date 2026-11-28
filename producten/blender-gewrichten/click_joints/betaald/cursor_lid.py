@@ -135,7 +135,7 @@ def bijstellen(bvh, punt, lid, kijk, u):
 ROND = 1.5  # breedste / smalste doorsnede in het schermvlak onder dit getal: je kijkt langs het lid
 
 
-def kogel_bijstellen(bvh, punt, kijk, u, centrum=None):
+def kogel_bijstellen(bvh, punt, kijk, u, centrum=None, preset=False):
     """Issue 410 (kopersreis Iris 28 nov): (punt, as, wat) voor een kogel met as-bron View direction na Shift + rechtsklik.
 
     Shift + rechtsklik zet de cursor op de huid. De kogelpresets (Shoulder, Hip, Neck) zeiden daar "Too thin" op een
@@ -148,11 +148,14 @@ def kogel_bijstellen(bvh, punt, kijk, u, centrum=None):
        uit het figuur, gericht van centrum (midden van het figuur) naar het punt, zodat deel B het lid is (arm, been,
        hoofd) en de kogel aan de kant van het lijf zit; anders (je kijkt langs het lid) blijft de kijkrichting;
     3. dwars op het lid naar het midden van de doorsnede.
-    Een cursor binnen het figuur blijft precies zoals hij was. wat: lege tekst als er niets veranderde."""
+    Een cursor binnen het figuur blijft zoals hij was, behalve bij een preset (preset=True, issue 419): zie
+    _binnen_lid. wat: lege tekst als er niets veranderde."""
     if kijk is None:
         return punt, kijk, ""
     punt, kijk = Vector(punt), Vector(kijk).normalized()
     if not op_huid(bvh, punt, u):
+        if preset:
+            return _binnen_lid(bvh, punt, kijk, centrum)
         return punt, kijk, ""
     start = diepte_midden(bvh, punt, kijk, u)
     if start is None:
@@ -187,3 +190,33 @@ def kogel_bijstellen(bvh, punt, kijk, u, centrum=None):
         punt = nieuw
         wat.append("centred in the limb")
     return punt, as_, " and ".join(wat)
+
+
+BINNEN_TEKST = "Axis turned along the limb (you look at it from the side)"
+
+
+def _binnen_lid(bvh, punt, kijk, centrum):
+    """Issue 419: preset Shoulder, Hip of Neck met de cursor midden in het lid en een vooraanzicht. De kern zette de
+    as langs de kijkrichting, dus dwars door de arm, en sneed het hele figuur in een voor- en achterhelft (GEZIEN,
+    238 x 65 x 238 en 238 x 49 x 238 mm, toch Good fit). Ligt het lid in het schermvlak (breedste doorsnede door het
+    punt minstens ROND keer de smalste), dan wordt de as de lidas, gericht van het midden van het figuur naar het punt
+    (deel B is het lid). Het punt zelf blijft waar de maker het zette. Kijk je langs het lid, of mist een straal
+    (cursor buiten het figuur), dan verandert er niets. Place joint zelf blijft de kern volgen ("Axis along the view
+    direction"), en Figure from rig roept deze weg niet aan (die zet de cursor langs het bot)."""
+    e1, e2 = _basis(kijk)
+    breedtes = []
+    for i in range(STAPPEN):
+        a = math.pi * i / STAPPEN
+        d = (e1 * math.cos(a) + e2 * math.sin(a)).normalized()
+        b = _breedte(bvh, punt, d)
+        if b is not None:
+            breedtes.append((b[0], d))
+    if len(breedtes) < STAPPEN // 2:
+        return punt, kijk, ""
+    smal, breed = min(breedtes, key=lambda b: b[0]), max(breedtes, key=lambda b: b[0])
+    if breed[0] < ROND * smal[0]:
+        return punt, kijk, ""
+    lid = kijk.cross(smal[1]).normalized()
+    if centrum is not None and lid.dot(punt - Vector(centrum)) < 0:
+        lid = -lid
+    return punt, lid, BINNEN_TEKST

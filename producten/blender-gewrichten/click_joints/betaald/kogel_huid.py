@@ -17,6 +17,7 @@ from . import cursor_lid
 _oud = [None]
 _oud_markeer = [None]
 LAATSTE = [""]
+PRESET = [False]  # issue 419: True tijdens de knop van een figuurpreset (Shoulder, Hip, Neck), zie cursor_lid._binnen_lid
 
 
 def _bvh(context):
@@ -52,7 +53,8 @@ def as_en_punt_huid(context, inst):
     uit = _bvh(context)
     if uit is None:
         return punt, richting, bron
-    nieuw, as_, wat = cursor_lid.kogel_bijstellen(uit[0], punt, richting, eenheid_per_mm(context.scene), uit[1])
+    nieuw, as_, wat = cursor_lid.kogel_bijstellen(uit[0], punt, richting, eenheid_per_mm(context.scene), uit[1],
+                                                 preset=PRESET[0])
     LAATSTE[0] = wat
     return nieuw, as_, bron
 
