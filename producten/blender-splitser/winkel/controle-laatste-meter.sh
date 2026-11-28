@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Controle na het plakken van de plakkaart Click Cuts (Productbouwer, 27 nov 2026, issue #300).
-# Gebruik: bash producten/blender-splitser/winkel/controle-laatste-meter.sh <1|2|3|4>
+# Gebruik: bash producten/blender-splitser/winkel/controle-laatste-meter.sh <1|2|3|4|5>
 # Leest alleen openbare pagina's met curl. Geen inloggen, geen sleutel. Code 0 = alles GOED.
 set -u
 DEEL="${1:-}"
-case "$DEEL" in 1|2|3|4) ;; *) echo "Gebruik: $0 <1|2|3|4>"; exit 2 ;; esac
+case "$DEEL" in 1|2|3|4|5) ;; *) echo "Gebruik: $0 <1|2|3|4|5>"; exit 2 ;; esac
 UA="Mozilla/5.0"
 T=$(mktemp -d)
 haal() { curl -sL -A "$UA" "$2" -o "$T/$1.html" -w "%{http_code}" ; }
@@ -13,7 +13,7 @@ if [ "$DEEL" = 1 ]; then
   CODE[gumroad]=$(haal gumroad https://duinhouwer8.gumroad.com/l/click-cuts)
   CODE[hulp]=$(haal hulp https://dortus.com/click-cuts/)
   CODE[beeld]=$(curl -s -A "$UA" -o /dev/null -w "%{http_code}" https://dortus.com/click-cuts/draw-cut.jpg)
-elif [ "$DEEL" = 4 ]; then
+elif [ "$DEEL" = 4 ] || [ "$DEEL" = 5 ]; then
   CODE[gumroad]=$(haal gumroad https://duinhouwer8.gumroad.com/l/click-cuts)
   CODE[hulp]=$(haal hulp https://dortus.com/click-cuts/)
 elif [ "$DEEL" = 2 ]; then
@@ -73,6 +73,13 @@ elif deel == "4":
                   "Save your .blend (Ctrl+S), then click Export parts"],
                  ["click_cuts-1.1.0.zip", "print tested"]),
     ]
+elif deel == "5":
+    regels = [
+        ("gumroad", ["Draw cut:"], ["print tested"]),
+        ("hulp", ["click_cuts-1.1.2.zip", "Too big for your bed?",
+                  "Save your .blend (Ctrl+S), then click Export parts", '"softwareVersion": "1.1.2"'],
+                 ["click_cuts-1.1.1.zip", "click_cuts-1.1.0.zip", "print tested"]),
+    ]
 elif deel == "2":
     regels = [
         ("voor", ["Click Cuts"], []),
@@ -85,8 +92,8 @@ elif deel == "2":
         f"Superhive Click Cuts is zichtbaar (code {codes.get('shcuts')}); 403 = nog niet goedgekeurd, deel 2 nog niet plakken")
 else:
     regels = [
-        ("shcuts", ["Draw cut", "1.1.1"], ["print tested"]),
-        ("docs", ["click_cuts-1.1.1.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
+        ("shcuts", ["Draw cut", "1.1.2"], ["print tested"]),
+        ("docs", ["click_cuts-1.1.2.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
         ("faq", ["Yes. Split to fit cuts along the X, Y and Z axes."], ["Partly. Split to fit"]),
     ]
 for n, moet, niet in regels:

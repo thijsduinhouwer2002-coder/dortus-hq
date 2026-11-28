@@ -45,10 +45,20 @@ def main():
     elif m11:
         fouten.append("kop 1.1.1 in de changelog, maar geen blok What's new in 1.1.1 op de plakkaart")
 
+    # 2c. blok "What's new in 1.1.2" op de plakkaart (deel 5) = kop 1.1.2 van de changelog (29 nov, #426)
+    m12 = re.search(r"## 1\.1\.2[^\n]*\n(.*?)\n## ", log, flags=re.S)
+    b12 = re.search(r"```\nWhat's new in 1\.1\.2\n(.*?)\n\n", kaart, flags=re.S)
+    if m12 and b12:
+        if [r for r in m12.group(1).splitlines() if r.strip()] != b12.group(1).splitlines():
+            fouten.append("blok What's new in 1.1.2 op de plakkaart wijkt af van CHANGELOG.md 1.1.2")
+    elif m12:
+        fouten.append("kop 1.1.2 in de changelog, maar geen blok What's new in 1.1.2 op de plakkaart")
+
     # 3. elke knopnaam en melding die de tekst noemt, staat in de code
     code = "\n".join(p.read_text() for p in (PROD / "split_joints").glob("*.py"))
     for woord in ["Draw cut", "Flip side", "comes off", "Add free cut", "Cut piece", "Split to fit",
-                  "Clearance changed: press", "Convert to mm", "Export parts"]:
+                  "Clearance changed: press", "Convert to mm", "Export parts",
+                  "split a watertight copy", "Make watertight"]:
         if woord in tekst or woord in log:
             if woord not in code:
                 fouten.append(f"niet in de code: {woord}")
