@@ -99,6 +99,24 @@ def waterdicht(ob, voxel):
     return nieuw
 
 
+def suzanne_overlap(breedte=420.0):
+    """Closed Suzanne whose parts pass through each other (eyes in the head), like many models from model
+    sites: subdivided twice, Solidify 0.06 applied, 420 mm wide (#426, Iris's bust). No voxel."""
+    bm = bmesh.new()
+    bmesh.ops.create_monkey(bm)
+    ob = _object("Bust", bm)
+    ob.modifiers.new("sub", "SUBSURF").levels = 2
+    ob.modifiers.new("dik", "SOLIDIFY").thickness = 0.06
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    oud = ob.data
+    ob.modifiers.clear()
+    ob.data = me
+    bpy.data.meshes.remove(oud)
+    schaal_naar(ob, 0, breedte)
+    return ob
+
+
 def suzanne(breedte=330.0):
     """Suzanne 330 mm wide; breedte in scene units (0.33 in a meter scene gives the same 330 mm)."""
     bm = bmesh.new()

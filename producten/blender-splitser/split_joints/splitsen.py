@@ -331,6 +331,17 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                 continue
             stuk["sj_fout"] = [foute_randen(stuk.data), herstel(stuk, u)]
             ruw[ijk], cellen[ijk] = stuk, (mn, mx)
+        if not ruw:
+            # #426: a closed model with parts that pass through each other (eyes in a head) gives nothing with
+            # Exact (4.2 to 4.4). Say why and what to do, never "0 pieces, all fit"; Split to fit retries itself.
+            for o in list(hulp.objects):
+                weg(o)
+            bpy.data.collections.remove(hulp)
+            bpy.data.collections.remove(col)
+            scene["sj_geweigerd"] = "leeg"
+            self.report({"ERROR"}, f"No pieces came out of {ob.name}: parts of it overlap. "
+                                   "Use Make watertight, then Split again")
+            return {"CANCELLED"}
         volgorde = sorted(ruw, key=lambda t: (t[2], t[1], t[0]))
         nummers = {ijk: i + 1 for i, ijk in enumerate(volgorde)}
         opties = verbind_opties(inst)

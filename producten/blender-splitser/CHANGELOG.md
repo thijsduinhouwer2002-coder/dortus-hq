@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.2
+- Fixed: in Blender 4.2 to 4.4, a closed model with parts that pass through each other (like eyes in a head, common in downloaded models) gave "No pieces came out". Split to fit now splits a watertight copy by itself and says so. If even that gives nothing, the panel says what to do instead of "0 pieces, all fit".
+
 ## 1.1.1
 - Better: when a model is far too big for your bed (like the 2 m default cube), Split to fit now says how big it is, about how many times your bed, and what to do: scale it down (S) or pick a bigger printer. Before, it only said "No plan".
 - Better: a model in the wrong unit (a mm model in a meter scene) now shows its size in plain numbers, like "398,500 mm (about 400 m)", says it looks 1,000 times too big and names the button: Convert to mm. Before, it showed "3.985e+05 mm".

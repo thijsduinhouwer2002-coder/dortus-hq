@@ -11,6 +11,9 @@ Measured on the meshes, not on what the add-on says:
 - the line "Cuts changed" shows only after a cut moved, and is gone after Split (K6); Split to fit then
   keeps the moved cut (K5), and after an open model the own model comes back, not the voxel copy (K2);
 - an open Suzanne (not watertight) gets a watertight copy first, then all pieces are watertight and fit;
+- a closed model with overlapping parts (Suzanne, Solidify 0.06, 420 mm) gives pieces in 4.2 and 5.3: in 4.2 the
+  first split gives nothing (Exact), so Split to fit splits a watertight copy; a split that gives nothing names
+  the reason and Make watertight, never "0 pieces, all fit" (#426);
 - a model in mm in a meter scene is refused at once with a line that says what to do;
 - sj_plek_mm reads and writes the cut position in mm (mm scene and meter scene)."""
 import os
@@ -231,6 +234,54 @@ def alles(uitmap=None):
     stap("klik: na open model komt het eigen model terug, niet de kopie (K2)", r == {"FINISHED"} and eigen is not None
          and eigen.visible_get() and kopie is not None and not kopie.visible_get(),
          f"{r} eigen {eigen.visible_get() if eigen else None} kopie {kopie.visible_get() if kopie else None}")
+
+    # #426: a closed model with overlapping parts gave "No pieces came out" in 4.2 (Exact) and "0 pieces, all fit"
+    s = modellen.mm_scene()
+    s.split_joints.printer = "A1"
+    s.split_joints.voxel_mm = 1.5
+    ob = modellen.suzanne_overlap(420.0)
+    stap("overlap: model is gesloten (zoals bij Iris)", dicht(ob)[0], str(dicht(ob)))
+    modellen.actief(ob)
+    melding = ""
+    try:
+        r = bpy.ops.split_joints.split_to_fit()
+    except RuntimeError as e:
+        melding = str(e)
+        r = {"CANCELLED"}
+    st = stukken()
+    stap("overlap: Split to fit geeft stukken, dicht en passend (#426)", r == {"FINISHED"} and len(st) > 1
+         and s.split_joints.uitslag == "" and all(dicht(o)[0] and past(maat(o), (252.0, 252.0, 254.0)) for o in st),
+         f"{r} {len(st)} stukken '{s.split_joints.uitslag}' '{melding}' stappen '{s.get('sj_klik_stappen')}'")
+    log(f"overlap: solver {st[0].get('sj_solver') if st else '-'}, stappen '{s.get('sj_klik_stappen')}'")
+    # the plain Split on a model that gives nothing: a reason and a way out, never "0 pieces, all fit"
+    _sp = importlib.import_module("bl_ext.user_default.click_cuts.splitsen")
+    s = modellen.mm_scene()
+    s.split_joints.printer = "A1"
+    ob = modellen.doos(400.0, 150.0, 120.0, naam="Leeg")
+    modellen.actief(ob)
+    bpy.ops.split_joints.plan()
+    oud_boolean = _sp.boolean
+    _sp.boolean = lambda kopie, doos, actie, solver: kopie.data.clear_geometry()  # stands in for Exact giving nothing
+    melding = ""
+    try:
+        r = bpy.ops.split_joints.split()
+    except RuntimeError as e:
+        melding = str(e)
+        r = {"CANCELLED"}
+    stap("overlap: Split zonder stukken noemt reden en uitweg (#426)", r == {"CANCELLED"} and "No pieces came out" in melding
+         and "Make watertight" in melding and "all fit" not in melding and not stukken() and ob.visible_get()
+         and s.get("sj_geweigerd") == "leeg", f"{r} '{melding}'")
+    melding = ""
+    try:
+        r = bpy.ops.split_joints.split_to_fit()
+    except RuntimeError as e:
+        melding = str(e)
+        r = {"CANCELLED"}
+    regels = s.split_joints.uitslag.split("\n")
+    stap("overlap: lukt ook de dichte kopie niet, dan zegt het paneel wat te doen (#426)", r == {"CANCELLED"}
+         and regels[0] == "No pieces came out: parts of the model overlap" and "Make watertight" in regels[1]
+         and "all fit" not in melding and not stukken(), f"{r} {regels} '{melding}'")
+    _sp.boolean = oud_boolean
 
     # meter scene: refused at once, with a line
     s = modellen.meter_scene()
