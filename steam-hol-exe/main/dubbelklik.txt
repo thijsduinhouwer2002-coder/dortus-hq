@@ -1,8 +1,8 @@
 venster na 0.5 s (eis 10 s), titel: 
 draait na 10 s nog: True
 godot.log: geen SCRIPT ERROR (11 regels)
-zip van de map (zoals het artifact): 32.9 MB, sha256 6263df590631a9b37a2d6d56d2e5999bfd26897d818853e110b619ec1891445f
-exe: 83.6 MB, sha256 8f86710dfd4ef2694bccd574eb888ed7e7aeacb5aa2f886b9303a6d14da86b5d
+zip van de map (zoals het artifact): 32.9 MB, sha256 51c0b7cea52af4979e07bca375dd8eea05440266efe9312e1d0a12bdf64edf0e
+exe: 83.6 MB, sha256 8c07e8d18bcab4fa8a73882850386c4881958d3395fda2e75520d10264f9e34b
 inhoud: HetHol.exe, LEES-MIJ-EERST.txt, VERSIE.txt
-commit da9877a7a23d31f8be3f38aa91e9958b4494e7c7, run 46190571052
+commit 6a29ea328db5fcb7ff1fb044a76aedbf65d8664a, run 46196314966
 dubbelklik: 0 FOUT
