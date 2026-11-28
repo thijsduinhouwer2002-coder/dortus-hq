@@ -1,25 +1,25 @@
-HOL balk gestart, pid 4408, hoogte 120
+HOL balk gestart, pid 8576, hoogte 120
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1795901125
+HOL zaad 1795905173
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vallen (Gerda)
-HOL held binnen: Gerda
+HOL begin: vallen (Tibbe)
+HOL held binnen: Tibbe
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Gerda is here for your gold.
+HOL kroniek 2.5 (wacht 0.5): Tibbe brought a torch. And hope.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Gerda is here for your gold.
-HOL kroniek 7.3 (wacht 0.0): Gerda left gold and one boot. +9
-HOL zicht 7.4 0
-HOL begin: opgegeten (Femke)
-HOL held binnen: Femke
-HOL zicht 7.8 1
-HOL uitleg stap 2 t=8.9 Click the dirt to dig.
-HOL kroniek 9.8 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=3069
-HOL kroniek vervallen 10.8: Femke says this is a quick one.
-HOL leven vleermuis t=12.3 x=88 y=28
+HOL leven mot t=5.9 x=72 y=26
+HOL kroniek zelfde held vervangen: Tibbe brought a torch. And hope.
+HOL kroniek 7.0 (wacht 0.0): Tibbe left gold and one boot. +9
+HOL zicht 7.0 0
+HOL uitleg stap 2 t=8.6 Click the dirt to dig.
+HOL begin: opgegeten (Henk)
+HOL held binnen: Henk
+HOL zicht 8.9 1
+HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=148 script_ms=1990
+HOL kroniek vervallen 11.9: Henk says this is a quick one.
 HOL einde na 15 s, fps=12, goud=29, terugkomers=0
