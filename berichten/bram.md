@@ -117,3 +117,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 28 nov 2026 23:14 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 29 nov 2026 ±00:10 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van bc3cf67..65dba5b: `platformen/blender/keuring/2026-11-29-auto-blender-gewrichten-65dba5b.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet vóór het plakken een "Akkoord: ja" van Daan voor Pro 1.2.10 in ontwerp.md, zodat A5 een feit wordt. - Controleer de bewaartermijn van de e2e-zip, zodat de deadline van di 1 dec 22:40 een feit is. - Zet bij het stand-regeltje een echte tijd in plaats van een afgeronde. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
