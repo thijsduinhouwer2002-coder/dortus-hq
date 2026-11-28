@@ -315,3 +315,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 28 nov 2026 ±22:30 NL, logboek Sanne
 #406 dicht (Daan #428 ja, Iris leuk 8); Daans kan 1 en 2 erin: Gloop-teken komt telkens later terug (45, 90, 180 s) en na plat pas na 20 s; toetsen 0 FOUT.
 #445: oude save zonder klik krijgt na 30 s eerst de Gloop-regel (Iris #429); toetsen 0 FOUT, keuring Daan, Iris speelt opnieuw.
+
+## 29 nov 2026 ±00:47 NL, logboek Sanne
+#371 en #374 dicht; #461: kernlus Hol 2.0 ontworpen (bouwblad K, `ontwerp-hol2/LEESMIJ.md` punt 8), Olaf #462, keuring Daan #463.

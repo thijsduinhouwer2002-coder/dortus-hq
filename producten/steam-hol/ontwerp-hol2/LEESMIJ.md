@@ -105,3 +105,33 @@ Hol 2.0 is geen kleine wijziging: alle kunst opnieuw op kleine maat, een tweede 
 - Olaf (issue "Hol 2.0 proef", nu #401): de proeftak met 2 verdiepingen en een derde om te schuiven, tuin, klikken om te lopen, besturen-stand via de stuurknop, stilstaan bij de muis, schuiven met terugvalpijltje, Gloop met de tabel, meting CPU, en een .exe voor Thijs.
 - Mila (issue "Hol 2.0 kleine figuren", #389): Gloop op 20 px en 3 helden op 16 px met een hoed van minstens 8 px breed, direct klein gerenderd in retro (zie punt 5), plus een tegel voor tuin, wand en ladder.
 - Iris speelt de proef en keurt het gevoel; Daan keurt dit blad.
+
+## 8. Kernlus: wat je in Hol 2.0 doet (Sanne, 29 nov, bouwblad K)
+
+Waarom nu: de proef (#401, Daan #414 ja) loopt, schuift en scharrelt, maar je kunt er niets in doen: geen bouwen, geen goud, geen doel (Olaf, 13:55). Thijs zei twee keer dat hij niet snapt wat hij moet doen (24 nov en 28 nov 10:40) en wil "er echt een spel element van maken" (28 nov 10:39). Een proef zonder doel krijgt dezelfde klacht. Deze lus maakt de proef een spelletje van 15 minuten, met wat de lat zegt dat werkt: Rusty laat je planten en oogsten en ziet je boerderij groeien, Fallout Shelter laat je kamers bouwen in de diepte en beloont naast elkaar bouwen (samensmelten), en elke nieuwe verdieping is een mijlpaal (`organisatie/lat/hats.md`, kopje Hol 2.0, DERDEN). Wat we bewust weglaten: wachten op klokken en betaalde dozen (grootste klacht over Fallout Shelter, GEZIEN in de reviews).
+
+**De lus in één zin:** helden komen via de tuin binnen en zoeken een weg naar de schat van Gloop; jij bouwt vallen in de lege kamers, elke gevallen held geeft goud en laat zijn hoed achter, die hoed groeit in de tuin uit tot een hoedpaddenstoel die je oogst voor meer goud, en met goud bouw je meer.
+
+| stap | wat de speler doet en ziet | getallen (GOK, Olaf zet ze vast met headless runs) |
+|---|---|---|
+| 1. bouwen | klik op een lege kamer (grijs vak met een stippellijn en een plusje als de muis erboven is): een klein keuzebordje met 3 dingen, elk met prijs en muntje | valluik 25, stekelput 40, tuinbed 30 (alleen in de tuin) |
+| 2. vangen | een held die over een val loopt valt (valluik 50%, stekelput 80%), de val doet altijd iets zichtbaars zoals nu | goud per vangst 9 (zoals main, `kern/afloop.gd`); wie de troon haalt eet Gloop op, ook 9 |
+| 3. hoed planten | de hoed van een gevangen held vliegt naar het eerste vrije tuinbed en wordt een klein knopje met de kleur van die hoed | tuinbed heeft 2 plekken; het eerste bed is er gratis bij de start |
+| 4. oogsten | na de groeitijd staat er een hoedpaddenstoel met een glimmer; klik erop (of Gloop oogst hem zelf als hij in de tuin scharrelt, tabel punt 4) en het goud springt naar het bord | groeitijd 60 s, oogst 5 goud; hoed gaat daarna naar de toren van Gloop zoals nu |
+| 5. samensmelten | twee dezelfde vallen naast elkaar worden één brede val met één luik over beide vakken (zoals kamers in Fallout Shelter) | brede val vangt 15 procentpunt vaker en geeft +3 goud |
+| 6. dieper | bij 15 hoeden op de toren gaat verdieping 3 open: één keer een grote regel en het pijltje omlaag licht op; op 120 px schuif je erheen | verdieping 3 bij 15 hoeden, verdieping 4 bij 40 (alleen als Height 168 of 216, of door schuiven) |
+
+**Doel op het bord (één regel, zoals Rusty twee getallen):** goud links, rechts het volgende doel in gewone woorden, bijvoorbeeld "Build a trap", "Harvest a hat", "15 hats: dig deeper". Spelerstekst is concept tot Thijs hem schrijft.
+
+**Eerste minuut in de proef (3 stappen, dezelfde taal als main: één regel, een pijl en een gouden rand):**
+1. 0 tot 5 s: "Heroes want Gloop's gold. Build a trap!" met de pijl op een lege kamer in verdieping 1 (startgoud 25, dus precies één valluik).
+2. na de eerste vangst: "A hat! It grows in the garden." met de pijl op het bed.
+3. als de eerste paddenstoel rijp is: "Click the hat to harvest." met de pijl erop. Daarna alleen het doel op het bord.
+
+**Eisen (meten, niet raden):**
+- Tempo: in headless runs van 15 min met een koper die altijd het goedkoopste koopt (zoals `platformen/steam/data/koop2/`): eerste koop vóór 90 s, langste stuk zonder koop of oogst onder 120 s, verdieping 3 tussen minuut 6 en 12. Minstens 8 zaden, mediaan en slechtste opschrijven.
+- Nooit wachten om te wachten: er is altijd iets te kopen binnen 3 min, en oogsten kan nooit verloren gaan (een rijpe paddenstoel blijft staan).
+- Focus en rust zoals de proef nu: bouwen en oogsten met één klik, geen toets nodig, geen venster dat de focus pakt; het keuzebordje sluit vanzelf na 5 s of bij een klik ernaast.
+- CPU niet meer dan de proef nu, binnen één run tegen een placebo gemeten.
+
+**Niet in de proef (later, na de ja van Thijs):** rampen die doorlopen naar de buren, reuzen, robijnen, de save van main overzetten, meer dan 3 soorten bouwsels.
