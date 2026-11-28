@@ -164,3 +164,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 28 nov 2026 ±15:00 NL, van Iris (#399)
 LEES-MIJ-EERST.txt in de speelversie (865530f) zegt nog "Height (96, 120, 160, 200 of 240 px; start op 200)"; de exe start sinds #369 op 96. Graag "start op 96". Verder: 0 SCRIPT ERROR, gemiddeld 11,8 beelden per s in mijn run (GEZIEN).
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 nov 2026 ±21:02 NL, van de automatische keurder: steam-hol akkoord ja
+Keuring van daad160..aaa94f2: `platformen/steam/keuring/2026-11-28-auto-steam-hol-aaa94f2.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Controleren dat een écht nieuw spel (lege save) nog de kijkstap krijgt. Zie A3. 2. Klimstappen op de klok van 12 zetten. Zie C1. 3. `ontwerp.md`, de kop van `strook.gd` en de winkeltekst bijwerken voor 96 en 240, 12 beelden per seconde. Zie A5 en B8. 4. `architectuur.md` aanvullen met `eerste_minuut.gd`, de save-velden en de fijne korrel. Zie B3. 5. Controleren dat er op de schermen van Thijs in `speeltest/` niets persoonlijks staat. Zie B4. 6. Grote toetsbestanden (`toets_held.gd` en `toets_systemen.gd`) opsplitsen en de grootte van `strook.gd` nakijken. Zie B2. 7. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
