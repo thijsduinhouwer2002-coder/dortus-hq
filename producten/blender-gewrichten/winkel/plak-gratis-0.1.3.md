@@ -44,7 +44,7 @@ Added
 4. Vraagt het formulier om iets anders dan zip en notes (voorwaarden, nieuwe toestemmingen): stoppen en melden in #306. Het manifest vraagt dezelfde toestemming als 0.1.1 ("Export the joint parts as STL or 3MF files"); tagline en tag Sculpt zijn nieuw sinds 0.1.1 (uit 0.1.2, Daan #127).
 
 ## 3. De andere plekken
-- **Let op (28 nov 21:45, #417):** Lite vervalt; als `plak-superhive-free.md` eerst geplakt is, sla dit blok over (de variant Free heeft dan al de direct-zip 0.1.3).
+- **Let op (28 nov 21:15, #417):** Lite vervalt; als `plak-superhive-free.md` eerst geplakt is, sla dit blok over (de variant Free heeft dan al de direct-zip 0.1.3).
 - **Superhive, licentie Lite van Click Joints Pro** (https://superhivemarket.com/products/click-joints-pro): krijgt de **extensions-zip** `click_joints-0.1.3.zip`, niet de direct-zip. De Lite-zin belooft dezelfde code als extensions.blender.org; de direct-zip heeft drie knoppen op slot en "Upgrade to Pro", en wie $3 betaalde hoort dat niet te zien (Daan M1, #340). Nu staat Lite ook op de extensions-zip 0.1.1 (`commercie/geplaatst.md`, 24 nov). Superhive werkt met versies, zoals bij Pro: bij Lite een **nieuwe versie 0.1.3** aanmaken met deze zip en de releasenotes uit deel 2 als changelog, niet alleen het bestand wisselen. In de Lite-tekst alleen het versienummer aanpassen: "Lite is the same code as the free Click Joints 0.1.1 on extensions.blender.org" wordt "Lite is the same code as the free Click Joints 0.1.3 on extensions.blender.org" (GEZIEN, curl 28 nov 02:25 NL: zo staat de zin er nu). De Pro-zip 1.2.9 en de andere teksten niet aanraken.
 
 De direct-zip `click_joints_direct-0.1.3.zip` gaat naar:

@@ -1,6 +1,6 @@
 # Plakkaart Superhive: variant "Click Joints Free" ($0) in plaats van Lite ($3), issue #417
 
-Bram, za 28 nov 2026 ±21:45 NL. Voor de hoofdchat. **Pas plakken na ja van Daan (keurissue in #417) en GESLAAGD in de blinde test** (`organisatie/blindtest/uitslag/click-joints-pro-gratis-variant-*.md`).
+Bram, za 28 nov 2026 ±21:15 NL. Voor de hoofdchat. **Pas plakken na ja van Daan (keurissue in #417) en GESLAAGD in de blinde test** (`organisatie/blindtest/uitslag/click-joints-pro-gratis-variant-*.md`).
 
 **Waarom (geld):** op onze Superhive-pagina staan 0 ratings en geen teller Sales of Downloads (GEZIEN, curl 28 nov 21:10 NL). Split 3D Print heeft een variant van $0 in de koopkolom en toont Sales 400+ en Downloads 400+ (GEZIEN, https://superhivemarket.com/products/split-3dprint). Lite van $3 verkocht nooit: Superhive had in totaal 1 verkoop, opbrengst $7,22, en dat was Personal (GEZIEN, `organisatie/meten/stand.md`). Een variant van $0 laat gratis gebruikers op de Pro-pagina downloaden en beoordelen, en ze zien in Blender drie Pro-knoppen op slot met een link naar Pro. Effect op verkoop: GOK, binnen weken klein maar het is het gat dat kijkers zonder vertrouwen laat afhaken (#416).
 
