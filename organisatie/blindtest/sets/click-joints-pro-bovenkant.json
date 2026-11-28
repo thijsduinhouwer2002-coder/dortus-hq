@@ -1,0 +1,35 @@
+{
+  "titel": "Click Joints Pro, bovenkant winkelpagina (#418): voor rig en STL, release-notes naar onderen, tegen Cleave, Split 3D Print en JointLab",
+  "rol": "You like to 3D print action figures and statues at home. Sometimes you have a rigged character in Blender, but more often just an STL or a sculpt without a rig. You are browsing a Blender add-on store and read the title and the first lines of each product page. Pick the add-on you would buy first this week.",
+  "ons": [
+    {
+      "naam": "A huidig",
+      "tekst": "Click Joints Pro - Articulated, Poseable 3D Print Action Figures from Your Rig (Hinges with End Stops, Ball Joints, Fit Test Strip)\n\nRig in. Joints out.\n\nPress one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and the Fit test strip tells you which gap fits your printer. No rig? Put the 3D cursor on a knee and Click Joints Pro adds the joint right there.\n\nTry it free first: the free Click Joints on Blender Extensions makes ball and pin joints, one at a time, and shows how far each ball joint bends. Hinges with end stops, Figure from rig and the Fit test strip are in Pro only.\n\nNew in Pro 1.2.8\n\"More bones\" now gives ankles, also on blocky feet like a robot (Blender 5.2 and newer).\nShift + right click on the skin now works with Knee, Elbow, Ankle and the hinge buttons.\nA knee with a kneecap, like the robot's, now gets a good fit in the middle of the knee."
+    },
+    {
+      "naam": "B Rigged? One button.",
+      "tekst": "Click Joints Pro - Articulated, Poseable 3D Print Action Figures from Your Rig (Hinges with End Stops, Ball Joints, Fit Test Strip)\n\nRigged? One button. Just an STL? Click the knee.\n\nClick Joints Pro turns your character into a printable, poseable figure. Knees and elbows become hinges with an end stop, so they do not bend backwards; shoulders, hips and neck become ball joints. Before you print, you see how far each joint bends, in degrees, and the Fit test strip tells you which clearance fits your printer.\n\nTry it free first: pick Click Joints Free ($0) in the licence list.\n\nWatch it in action (video).\n\nOne-time purchase. Every update for 12 months is included, and every version you download is yours to keep."
+    },
+    {
+      "naam": "C Make your figure poseable",
+      "tekst": "Click Joints Pro - Articulated, Poseable 3D Print Action Figures from Your Rig (Hinges with End Stops, Ball Joints, Fit Test Strip)\n\nMake your figure poseable before you print it.\n\nWith a rig: one button puts a hinge at every elbow and knee and a ball joint at the shoulders, hips and neck.\nJust an STL: Shift + right click on the knee, press Knee, and the hinge is cut right there.\n\nEvery hinge gets an end stop, so a knee does not bend backwards, and every joint shows how far it bends, in degrees, before you print. The Fit test strip tells you which clearance fits your printer.\n\nTry it free first: pick Click Joints Free ($0) in the licence list.\n\nOne-time purchase. Every update for 12 months is included."
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave",
+      "url": "https://superhivemarket.com/products/cleave",
+      "tekst": "Cleave - Smart Model Split & Cut for 3D Printing with Connectors (Pegs, Dowel, Rod channel, Magnets, Ball Joints)\n\nToo big to print? Split it.\n\nA Blender add-on that splits big STL models along their natural joints, adds connectors that fit, from pegs to ball joints, and checks every piece against your resin or FDM printer.\n\nWatch the 20-minute walkthrough\n\nOne-time purchase, free updates forever."
+    },
+    {
+      "naam": "Split 3D Print",
+      "url": "https://superhivemarket.com/products/split-3dprint",
+      "tekst": "Split-3DPrint\n\nNEW UPDATE · V4: Automatic Tools, Socket, Extract Part & More\n\nPress Automatic Detection and your model splits into its own parts, hair, head, arms, top, shorts, each ready to come off with its connector. Plus a new Socket cut that pulls a detail out as a plug, and three new connector options."
+    },
+    {
+      "naam": "JointLab",
+      "url": "https://superhivemarket.com/products/jointlab-",
+      "tekst": "JointLab - Articulated Joints & Multi-Part Tools for 3D Printing\n\nBLENDER ADDON · 3D PRINTING\nCreate articulated and multi-part 3D prints directly inside Blender\n\nA guided Blender workflow for creating articulated models, joints, connectors, fittings and multi-part products prepared for 3D printing.\n\nJOINTS · CONNECTORS · FITTINGS · MULTI-PART\nGET JOINTLAB FOR BLENDER · USE ONLINE, FREE"
+    }
+  ]
+}
