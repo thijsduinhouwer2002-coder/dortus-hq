@@ -7,7 +7,7 @@ extends RefCounted
 # Was 10 (Daan 13 nov 17:35, duurtest zaad 4242: 0,157 tegen 0,434 CPU-s per 10 s op 15); 12 kost ±20% meer beelden.
 # Tijdens een moment (val met schrik, hap van Gloop, vliegende muntjes) even sneller, zodat juist die vloeiend zijn:
 # 24, een veelvoud van 12, zodat lopende helden om het andere beeld precies één stap zetten.
-# Klimmen loopt op een klok van 0,1 s (held.gd PAS): op 12 per s blijft één op de zes beelden een klimstap staan.
+# Afdalen en klimmen lopen sinds 28 nov ook op 12 per s (held.gd PAS 1/12), was 0,1 s: dat gaf een hikje op de ladder.
 # Met fps=<n> op de opdrachtregel (CPU-proef) blijft het vast op n.
 const GEWOON := 12
 const MOMENT := 24

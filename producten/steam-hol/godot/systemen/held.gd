@@ -47,9 +47,12 @@ const HOED_TOP := [0, 0, 2, 3, 2, 0, 0, 0, 2, 0]   # Mila 23:00 en 23:10: helm m
 const OOGLAP := 1
 const SCHRAM := 2                # ooglap en schram nooit samen (zelfde oog, Daan)
 
-const SNEL := 10.0           # afdalen en klimmen, spelpixels per seconde (lopen en vluchten: systemen/held_loop.gd, #25)
+const SNEL := 12.0           # afdalen en klimmen, spelpixels per seconde (lopen en vluchten: systemen/held_loop.gd, #25)
 # Afdalen en klimmen in gelijke stappen (Daan 13 nov 17:35): op een vaste klok van PAS s, altijd hele spelpixels.
-const PAS := 0.1
+# Sinds 28 nov (#333, automatische keurder C1) op de klok van het beeld (beeldtempo.gd GEWOON 12): op 0,1 s bleef op
+# 12 beelden per s één op de zes beelden een klimstap staan, een hikje op de ladder. SNEL 10 werd 12, zodat elke
+# soort per stap precies zoveel hele spelpixels zet als eerst (SNEL * PAS blijft 1); klimmen gaat zo 20% sneller.
+const PAS := 1.0 / 12.0
 const KANS := {"slijm": 0.45, "stekelput": 0.35}   # uit sim/ (Bram 9 nov), balans.md had 0,30 en 0,22
 const KANS_ANDERS := 0.25
 const ROEKELOOS := 0.10      # extra kans om te vallen tegen zijn eigen vijand

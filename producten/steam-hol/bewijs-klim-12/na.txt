@@ -1,0 +1,12 @@
+[meet-klim] klimmen gewoon 12 fps: px per beeld { 1: 230, 0: 5, 2: 5 }, gelijk 230 van 240 (96%), eerste 24: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[meet-klim] klimmen ridder 12 fps: px per beeld { 1: 230, 0: 5, 2: 5 }, gelijk 230 van 240 (96%), eerste 24: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[meet-klim] klimmen dief 12 fps: px per beeld { 1: 230, 0: 5, 2: 5 }, gelijk 230 van 240 (96%), eerste 24: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[meet-klim] afdalen gewoon 12 fps: px per beeld { 1: 230, 0: 5, 2: 5 }, gelijk 230 van 240 (96%), eerste 24: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[meet-klim] afdalen ridder 12 fps: px per beeld { 1: 230, 0: 5, 2: 5 }, gelijk 230 van 240 (96%), eerste 24: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[meet-klim] afdalen dief 12 fps: px per beeld { 1: 230, 0: 5, 2: 5 }, gelijk 230 van 240 (96%), eerste 24: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[meet-klim] klimmen gewoon 24 fps: px per beeld { 0: 120, 1: 120 }, gelijk 120 van 240 (50%), eerste 24: 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+[meet-klim] klimmen ridder 24 fps: px per beeld { 0: 120, 1: 120 }, gelijk 120 van 240 (50%), eerste 24: 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+[meet-klim] klimmen dief 24 fps: px per beeld { 0: 120, 1: 120 }, gelijk 120 van 240 (50%), eerste 24: 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+[meet-klim] afdalen gewoon 24 fps: px per beeld { 0: 120, 1: 120 }, gelijk 120 van 240 (50%), eerste 24: 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+[meet-klim] afdalen ridder 24 fps: px per beeld { 0: 120, 1: 120 }, gelijk 120 van 240 (50%), eerste 24: 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+[meet-klim] afdalen dief 24 fps: px per beeld { 0: 120, 1: 120 }, gelijk 120 van 240 (50%), eerste 24: 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1

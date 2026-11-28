@@ -17,7 +17,7 @@ static func naar_dict(h) -> Dictionary:
 		var v = h.info[k]
 		i[k] = (v as Color).to_html(false) if v is Color else v
 	return {"info": i, "staat": h.staat, "x": h.position.x, "y": h.position.y, "doel_kol": h.doel_kol, "vijand_kol": h.vijand_kol,
-		"klappen": h.klappen, "t": h.t, "geraakt_tot": h.geraakt_tot, "val_t": h.val_t, "val_teken": h.val_teken,
+		"klappen": h.klappen, "t": h.t, "geraakt_tot": h.geraakt_tot, "val_t": h.val_t, "val_x": h.val_x, "val_teken": h.val_teken,
 		"gezien": h.gezien.keys(), "verdedigingen": h.verdedigingen, "rng": str(h.rng.state),
 		"dut_kol": h.dut_kol, "dut_tot": h.dut_tot, "pas_klok": h.pas_klok, "pas_rest": h.pas_rest,
 		"loop": [h.afgelegd, h.loop_klok, h.kijk_tot, h.volgende_kijk, h.draai_tot, h.spring_t, h.spring_van, h.spring_naar],
@@ -61,6 +61,7 @@ static func herstel(held, hol, d: Dictionary) -> void:
 	held.t = float(d.get("t", 0.0))
 	held.geraakt_tot = float(d.get("geraakt_tot", 0.0))
 	held.val_t = float(d.get("val_t", 0.0))
+	held.val_x = float(d.get("val_x", -1.0))   # midden van de put waar hij naartoe schuift in de schrik (#333: bewaard in de eerste 0,2 s van een val)
 	held.val_teken = String(d.get("val_teken", ""))
 	held.gezien.clear()
 	for k in d.get("gezien", []):

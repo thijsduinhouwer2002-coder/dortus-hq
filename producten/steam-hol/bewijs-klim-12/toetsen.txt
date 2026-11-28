@@ -1,0 +1,11 @@
+toets_systemen: [hol-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
+toets_namen: [hol-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
+toets_held: [held-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
+toets_vleermuis: [hol-toets] KLAAR vleermuis fouten=0 | FOUT-regels: 0 | err=0
+toets_berg_wand: [berg-wand] KLAAR fouten=0 | FOUT-regels: 0 | err=0
+toets_klap: [klap-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
+toets_aanloop: [aanloop-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
+toets_licht: [licht] klaar: FOUT 0 | FOUT-regels: 0 | err=0
+toets_opslag: [hol-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
+toets_tekens: [tekens-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
+toets_rand: [rand-toets] klaar: 0 FOUT | FOUT-regels: 0 | err=0
