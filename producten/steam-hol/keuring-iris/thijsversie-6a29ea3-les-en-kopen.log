@@ -1,0 +1,105 @@
+HOL weg geweest 519 s (klok terug: false): goud voor 1059, helden 2, erbij 14, hoeden 1
+HOL hol-niveau 6 (faam 17, t 0.0)
+HOL hoeden van de nacht 1 (vallen vanaf 1.0 s, toren nu 14)
+HOL kroniek 0.0 (wacht 0.0): 2 came, 2 fell, 1 hat. +14 gold.
+HOL optocht wip, geen poef; helden []; duur 0.0 s
+HOL opslag geladen: 0 terugkomers, 1073 goud, faam 17
+HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
+HOL start hoogte=96 schaal=2 spelpixels=960x48 venster=(1920, 96) pos=(320, 480) held=res://systemen/held.gd
+HOL zaad 15
+HOL balk uit
+HOL grond zacht
+HOL gloop ring aan na 0.1 s (goud 1073)
+HOL eerste koop mogelijk na 480 s speeltijd (goud 1073)
+HOL bordje wip na weg (niveau 6)
+HOL muisvlak passthrough, lucht vrij op x=200
+HOL held binnen: Odo
+HOL kroniek 2.6 (wacht 2.6): Hole level 6: a hat museum.
+HOL kroniek vervallen 5.2: Odo knows every trap. Almost.
+HOL uitleg stap 2 t=6.1 Click the dirt to dig.
+HOL kaartje open 7.3: slijm
+HOL uitleg gloop gehad: kaartje open t=7.3
+HOL koop 7.3: slijm niveau 1, goud 1033
+HOL kaartje open 8.4: stekelput
+HOL koop 8.4: stekelput niveau 1, goud 993
+HOL uitleg stap 3 t=9.1 Click the tunnel to set a trap.
+HOL gegraven kolom 36 (zelf 1, graafbonus 0)
+HOL kaartje dicht 10.9
+HOL kroniek 10.9 (wacht 0.0): The Spike Pit got rusty. Ouch.
+HOL koopgeluk vangst +26 (t 11.7)
+HOL put-hoed 0 naar de toren (hoeden nu 16, t 11.7)
+HOL kaartje open 12.4: slijm
+HOL koop 12.4: slijm niveau 2, goud 959
+HOL kaartje open 13.4: stekelput
+HOL koop 13.4: stekelput niveau 2, goud 899
+HOL kaartje dicht 15.9
+HOL kroniek vervallen 15.9: First wizard in the pit!
+HOL kroniek 15.9 (wacht 0.0): The pit got deeper. Echo, echo.
+HOL uitleg proefklik (1168, 78): val
+HOL uitleg stap 4 t=17.2 
+HOL kaartje open 17.5: slijm
+HOL koop 17.5: slijm niveau 3, goud 829
+HOL gegraven kolom 33 (zelf 2, graafbonus 0)
+HOL kaartje open 18.6: stekelput
+HOL koop 18.6: stekelput niveau 3, goud 759
+HOL kaartje dicht 21.2
+HOL kroniek 21.2 (wacht 0.0): The pit has a lid. Looks like floor.
+HOL kaartje open 22.9: slijm
+HOL koop 22.9: slijm niveau 4, goud 684
+HOL kaartje open 24.0: stekelput
+HOL koop 24.0: stekelput niveau 4, goud 599
+HOL kaartje dicht 26.6
+HOL kroniek 26.6 (wacht 0.0): The spikes got shiny. Ouch.
+HOL gegraven kolom 35 (zelf 3, graafbonus 0)
+HOL kaartje open 28.3: slijm
+HOL koop 28.3: slijm niveau 5, goud 504
+HOL kaartje open 29.4: stekelput
+HOL koop 29.4: stekelput niveau 5, goud 399
+HOL kaartje dicht 32.0
+HOL kroniek 32.0 (wacht 0.0): The pit has no bottom now.
+HOL kaartje open 33.6: slijm
+HOL koop 33.6: slijm niveau 6, goud 284
+HOL gloop ring uit na 33.7 s (goud 284)
+HOL kaartje open 34.6: stekelput
+HOL koop 34.6: stekelput niveau 6, goud 159
+HOL gegraven kolom 32 (zelf 4, graafbonus 0)
+HOL kaartje dicht 37.1
+HOL kroniek 37.1 (wacht 0.0): The Spike Pit is the Doom Pit now.
+HOL held binnen: Tibbe
+HOL kroniek 39.6 (wacht 27.8): Odo cast Fall. It worked. +26
+HOL kroniek vervallen 41.3: Tibbe brought a pillow.
+HOL gegraven kolom 34 (zelf 5, graafbonus 0)
+HOL koopgeluk vangst +50 (t 49.2)
+HOL reeks 2 (+0, t 49.2)
+HOL kroniek 49.2 (wacht 0.0): Tibbe dozed off. Then fell off. +50
+HOL put-hoed 8 naar de toren (hoeden nu 17, t 49.2)
+HOL gegraven kolom 31 (zelf 6, graafbonus 0)
+HOL gegraven kolom 33 (zelf 7, graafbonus 0)
+HOL gegraven kolom 30 (zelf 8, graafbonus 1)
+HOL kroniek 72.3 (wacht 0.0): Dame Femke polished up for this.
+HOL held binnen: Femke
+HOL gegraven kolom 32 (zelf 9, graafbonus 1)
+HOL gegraven kolom 29 (zelf 10, graafbonus 1)
+HOL droogte (t 94.7)
+HOL reeks 3 (+1, t 95.9)
+HOL kroniek zelfde held vervangen: Dame Femke polished up for this.
+HOL kroniek 95.9 (wacht 0.0): Dame Femke clanked all the way down. +27
+HOL put-hoed 7 naar de toren (hoeden nu 18, t 95.9)
+HOL gegraven kolom 31 (zelf 11, graafbonus 1)
+HOL kroniek 103.8 (wacht 0.0): Sir Henk clanks in.
+HOL held binnen: Henk
+HOL gegraven kolom 28 (zelf 12, graafbonus 1)
+HOL gegraven kolom 30 (zelf 13, graafbonus 1)
+HOL droogte (t 126.0)
+HOL gegraven kolom 27 (zelf 14, graafbonus 1)
+HOL reeks 4 (+2, t 130.8)
+HOL kroniek zelfde held vervangen: Sir Henk clanks in.
+HOL kroniek 130.8 (wacht 0.0): Sir Henk was very sure. Was. +28
+HOL put-hoed 6 naar de toren (hoeden nu 19, t 130.8)
+HOL gegraven kolom 29 (zelf 15, graafbonus 1)
+HOL kroniek 136.4 (wacht 0.0): Jop says this is a quick one.
+HOL held binnen: Jop
+HOL kroniek 143.7 (wacht 0.0): Lotte hums on the way in.
+HOL held binnen: Lotte
+HOL gegraven kolom 26 (zelf 16, graafbonus 2)
+HOL einde na 150 s, fps=89, goud=264, terugkomers=0

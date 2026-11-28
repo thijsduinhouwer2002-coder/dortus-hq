@@ -228,3 +228,6 @@ Oude save, geen koper, 96 px: leuk 8, aandacht 7, mooi 7 (GOK; was 7/7/7), 0 SCR
 
 ## 28 nov 2026 ±22:45 NL, Iris (eigen logboek): kopersreis gratis testblok Printables naar Click Cuts (#442, dicht)
 Bestanden kloppen met de tekst (gaten 5,31 tot 5,61 mm, 6,3 diep, pennen 5 x 12, GEZIEN trimesh). Doorklikcijfers 6, 8, 9, 5, 6, 7 (GOK). Drempels bij de Productbouwer #449: link zegt niet "paid", naam mist "tolerance". Directe concurrent 1887707 heeft 0.1 tot 0.6 mm en 56 downloads (GEZIEN).
+
+## 29 nov 2026 ±01:15 NL, Iris (eigen logboek): speelversie 6a29ea3 als Thijs (#447, dicht)
+Oude save, geen klik, 96 px: leuk 8, aandacht 7, mooi 7 (GOK), 0 SCRIPT ERROR (GEZIEN). Gloop-regel op 36 tot 56 s werkt, daarna in 480 s nooit meer: #460 bij Sanne. Blinde test `hats-speelscherm-96-oudesave-6a29ea3` gestart.
