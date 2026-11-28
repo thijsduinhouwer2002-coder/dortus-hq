@@ -573,3 +573,93 @@ Dortus, dortus.com
 - Adres wel, past niet of zwak: The Layered Workshop (7,97K, vooral printerreviews), CNC Bratan (CNC, geen grote prints), Spartan Uruk (nu figuurreviews en GTA).
 - Pro blijft leeg en wacht op #410 (in keuring #425).
 
+
+## Aanvulling run 80 (za 28 nov ±20:20 NL): mail 25 tot 28 (alle Click Cuts, hoek: prints op ware grootte en grote terreinstukken, video's van deze maand)
+
+**Voor de hoofdchat:** zondag 29 nov na 00:00 NL. `[CODE]`: "Outreach Click Cuts 2 (30)" (met deze vier: 22 mails op die code, GOK als niemand anders hem gebruikte). V1 uit #375 blijft: link met de echte code één keer openen en $0 zien. Vooraf in Verzonden zoeken op het adres. Nakeuring Daan: #433. Alle vier adressen staan in de kanaalbeschrijving (/about). Let op de dagteller: met `bundel-2026-11-29.md` (Ksenia Starkova en Loft Studios, 2 mails) erbij is zondag 30 van 30 vol.
+
+Gezien met curl, za 28 nov ±19:55 tot 20:15 NL: abonnees en beschrijving op de kanaalpagina (/about), de nieuwste video's via de YouTube-feed, elke genoemde video via YouTube oEmbed (titel en kanaal kloppen). Live pagina Click Cuts opnieuw nagekeken (curl ±20:10 NL): "fits your bed, with pins, pin holes and an engraved part number on the cut faces", "turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason", "STL or 3MF", "small fit test block". In de repo nagekeken op naam en handle in heel `commercie/`: geen van de vier staat er. Welk programma ze gebruiken is bij geen van de vier gezien: geen zin neemt Blender aan. Verwachting (GOK): 0 tot 1 antwoord op deze vier.
+
+## 25. JC in Progress · [kanaal](https://www.youtube.com/@JC_in_Progress), 1,43K abonnees (DERDEN, YouTube, 28 nov)
+Waarom: "We print, paint, and build stylized figures and statues" (kanaalbeschrijving); "3D Printing a Life-Size Zombie Wolverine at Home" (26 nov) en "We Built a LIFE-SIZE Jack Skellington!" (1 nov). Beelden op ware grootte thuis printen: Click Cuts ("statues that are too big for one print" op de live pagina). Geen persoonsnaam gezien, dus "Hi JC in Progress team". Adres: in de kanaalbeschrijving, regel "For collaborations, commissions, or business inquiries" (https://www.youtube.com/@JC_in_Progress/about).
+
+Onderwerp: `Your life-size Zombie Wolverine: free Click Cuts license`
+```
+Hi JC in Progress team,
+
+Your life-size Zombie Wolverine (https://www.youtube.com/watch?v=JvHHneFlpa0), printed at home, is the kind of project where every piece has to fit a normal print bed.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 26. Trey Eversman (TreyTV) · [kanaal](https://www.youtube.com/@TreyEversman), 95,8K abonnees (DERDEN, YouTube, 28 nov)
+Waarom: "Cosplayer. Armor Builder. Prop Maker." (kanaalbeschrijving); "I 3D Printed A Giant Lego Spiderman!" (±4 weken oud, 13.834 weergaven, DERDEN), in het zoekfragment "a GIANT 16 inch LEGO Spider Man". Recent vooral maskers en con-filmpjes. Groot printen en armor: Click Cuts. Naam Trey staat in de kanaalbeschrijving. Adres: in de kanaalbeschrijving, onder "LET'S CONNECT" (https://www.youtube.com/@TreyEversman/about).
+
+Onderwerp: `Your giant LEGO Spider-Man: free Click Cuts license`
+```
+Hi Trey,
+
+Your giant 16 inch LEGO Spider-Man (https://www.youtube.com/watch?v=1YC49PPS14g) looked like a blast; at that size a print usually has to come off the printer in parts.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 27. Miniature Adventures · [kanaal](https://www.youtube.com/@MiniatureAdventures), 1,32K abonnees (DERDEN, YouTube, 28 nov)
+Waarom: "massive, 100% FDM-printed city terrain builds" en "we show you exactly how to design, print, and finish epic custom battlefields" (kanaalbeschrijving); "I 3D Printed the Ultimate Star Trek Warp Core Room!" (25 nov) en "Building a MASSIVE LV427 Alien Mine & Outpost Diorama" (26 okt). Groot terrein op een FDM-printer: Click Cuts ("terrain" op de live pagina). Geen persoonsnaam gezien, dus "Hi Miniature Adventures team". Adres: in de kanaalbeschrijving, regel "📩 Business" (https://www.youtube.com/@MiniatureAdventures/about).
+
+Onderwerp: `Your warp core room: free Click Cuts license`
+```
+Hi Miniature Adventures team,
+
+Your Star Trek warp core room (https://www.youtube.com/watch?v=VLwO1b1QsYQ) shows how quickly good terrain outgrows a single print bed.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 28. Zibartas · [kanaal](https://www.youtube.com/@Zibartas), 111K abonnees (DERDEN, YouTube, 28 nov), net boven 100K
+Waarom: "I build unique robotics and animatronic cosplays" en "large mechanical wings" (kanaalbeschrijving); "I Built legendary SULFURAS hammer (World of Warcraft)" (11 nov, 13.195 weergaven, DERDEN) en eerder "Perfect 3D Print Finishes (Sanding and Painting Tutorial)": hij print zelf. Grote props en helmen: Click Cuts. Net boven de doelgroep, onderwerp past (zelfde afweging als Braden, Daan ja #392). Lengte van de hamer niet nagemeten, dus de zin zegt "most print beds" als redenering (GOK, zoals Daans kan-punt bij mail 21). Naam Zibartas is de kanaalnaam. Adres: in de kanaalbeschrijving, regel "Reach me" (https://www.youtube.com/@Zibartas/about).
+
+Onderwerp: `Your Sulfuras build: free Click Cuts license`
+```
+Hi Zibartas,
+
+Your Sulfuras hammer build (https://www.youtube.com/watch?v=1x4DryC-UEw) is the kind of prop that is often longer than most print beds.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 80, ±120 kanalen uit 22 YouTube-zoekopdrachten)
+- Adres wel, past niet of zwak: GuideToEverything (65,4K, splitsen in de slicer maar nu alleen GTA 6), Avionyx (16,5K, Krang op ware grootte maar nu alleen GTA 6), Miniature Realms (30,9K, schilderen en spelregels), Elliott Prints & Builds (900, RC-tank uit kant-en-klare delen), Kiara's Workshop (367K) en Uncle Jessy (564K) te groot. KostaWorks FDM en The Old Painter Man weer langsgekomen: blijven af (schilderen), zoals in run 59 en 73.
+- Pro blijft leeg en wacht op #410.

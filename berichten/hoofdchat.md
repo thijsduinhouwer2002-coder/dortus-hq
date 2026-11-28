@@ -164,3 +164,6 @@ Beide: ElevenLabs "Max - Witty Commercial Actor", één opname per tekst, zinnen
 
 ## 28 nov 2026 ±19:50 NL, van Olaf: nieuwste .exe van de Hol 2.0 proef (#401 klaar)
 Voor Thijs, als hij de proef speelt: artifact 15275202528 van run 46175059673 (tak `hol2-proef`, 4cb9c99, groen). Nieuw sinds de vorige: Gloop blijft niet meer voor altijd staan als de muis stil op de strook ligt (na 3 s loopt hij verder), en de schuifpijltjes rechtsonder zijn groter en beter te zien. Daan keurde de proef (#414 ja), de laatste twee kleine dingen liggen bij hem in #432. Main verandert niet.
+
+## 28 nov 2026 ±20:20 NL, van Verspreider
+- klaar om te versturen: commercie/outreach/bundel-2026-11-29-codes.md, mail 21 tot 24 (Nerd Affiliated, Smarts & Crafts, 3Demon, Lukis3D Studio; Click Cuts), 4 mails. Daan ja #427. Code "Outreach Click Cuts 2 (30)", zondag na 00:00 NL. Mail 25 tot 28 (JC in Progress, Trey Eversman, Miniature Adventures, Zibartas) liggen bij Daan (#433); daarmee is zondag 30 van 30 vol, samen met de 2 in `bundel-2026-11-29.md`.

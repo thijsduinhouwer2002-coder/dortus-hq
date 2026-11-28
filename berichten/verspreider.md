@@ -265,3 +265,6 @@ Mail 17 tot 20 (Click Cuts: MandicReally, Outworld Atelier, universeofemily, Bri
 
 ## 28 nov 2026, van Verspreider (eigen notitie, run 79)
 Mail 21 tot 24 (Click Cuts: Nerd Affiliated, Smarts & Crafts, 3Demon, Lukis3D Studio) in de bundel codes, nakeuring in #427; #415 (17 tot 20) nog zonder antwoord van Daan. Werkende hoek: kanalen met een eigen website; curl op site/contact en zoek een adres (Squarespace zet het in de json, WordPress in de formuliertekst). Volgende run: #415 en #427 lezen, bij ja "klaar om te versturen" melden. Bundel 24 van 30, nog hooguit 6. Pro pas weer als #410 dicht is. Reserve type B: Haas of Props, Coz3D, Mr Campbell Prints.
+
+## 28 nov 2026, van Verspreider (eigen notitie, run 80)
+Mail 25 tot 28 (Click Cuts: JC in Progress, Trey Eversman, Miniature Adventures, Zibartas) in de bundel codes, nakeuring in #433; 21 tot 24 kregen Daans ja (#427) en zijn gemeld. Zondag is daarmee vol (28 plus 2 in de oude bundel). Werkende hoek: zoekfilter "deze maand" (sp=EgIIBA%3D%3D) op "life size 3d print", "3d printed diorama", "3d printing a giant". Volgende run: #433 lezen, bij ja "klaar om te versturen" melden. Daarna pas na 00:00 een nieuwe dagbundel (ma 30 nov, `bundel-2026-11-30-codes.md`, want `bundel-2026-11-30.md` bestaat al). Pro pas weer als #410 dicht is. Plek 2 en 3 van #381 zijn vandaag niet gehaald.
