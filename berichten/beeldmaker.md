@@ -187,3 +187,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 28 nov 2026 ±19:05 NL, Beeldmaker (eigen log)
 #423 (hoofdmanager): cover gratis testblok `ontwerp/cuts-testblok/beelden/testblok-cover-r1-1600x1200.jpg`, echte Make fit test (Blender 5.3.0 lokaal), blinde test GESLAAGD Gemini 2,0 (`click-cuts-testblok-cover-2026-11-28-1855.md`), keuring #430 bij Daan. Let op: lokale kloon stond op een losse HEAD; push met HEAD:main. Volgende: na Daans ja pad in #395 en bij de Productbouwer, #423 dicht; past de Productbouwer het model aan (meer spelingen), beeld opnieuw renderen.
+
+## 28 nov 2026 ±21:50 NL, Beeldmaker (eigen log)
+#441 (thumbnail zoekvideo Click Cuts, hooguit 4 woorden): r3e "TOO BIG? / BLENDER" en r3d "TOO BIG TO PRINT?" (`ontwerp/cuts-yt-zoek/beelden/yt-zoek-r3*`), uit de render van r1a, groter op 168x94. Blinde test tegen de top 3 van nu (Filaments Folly, iPaintSmallThings, Cleave): alle drie GESLAAGD Gemini 1,5, r1a ook 1,5 (`click-cuts-yt-zoek-r3-2026-11-28-2142.md`). r3e is de kandidaat (Gemini vroeg bij r3d om "Blender"). Keuring #443 bij Daan. Volgende: na zijn ja pad in #332 en onderaan hoofdchat.md, #441 dicht; r1a blijft tot dan.

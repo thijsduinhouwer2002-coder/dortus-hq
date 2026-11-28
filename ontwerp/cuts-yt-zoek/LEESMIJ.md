@@ -2,6 +2,8 @@
 
 Voor de video "How to split a model for 3D printing in Blender (with pins that fit)" van de Regisseur (#332).
 
+**Beeld r3 (28 nov ±21:45, #441: hooguit 4 woorden, groot op 168x94):** `beelden/yt-zoek-r3e-1280x720.jpg` (kop "TOO BIG?" plus pil "BLENDER", kandidaat) en `beelden/yt-zoek-r3d-1280x720.jpg` ("TOO BIG / TO PRINT?"), elk met `-168.jpg`. Zelfde render als r1a, letters groter, delen groter, bouwvolume in goud. Script `bron/miniatuur_r3.py` (variant d of e). Blinde test tegen de top 3 van nu (Filaments Folly, iPaintSmallThings, Cleave; curl 28 nov ±21:40, GEZIEN): r3e, r3d en r1a alle drie GESLAAGD Gemini 1,5 (`organisatie/blindtest/uitslag/click-cuts-yt-zoek-r3-2026-11-28-2142.md`). Keuring #443.
+
 **Beeld r2 (28 nov ±15:45, kan-punten Daan #391):** `beelden/yt-zoek-r2-1280x720.jpg`, als r1a met het bouwvolume uit de render nagetrokken in goud (3 tot 4 px, leest op 168x94), de stukken 30 px van rechter- en onderrand (vrij van de duur van YouTube), minder verscherpt. Script: variant c.
 
 **Beeld r1:** `beelden/yt-zoek-r1a-1280x720.jpg` (kop "TOO BIG / TO PRINT? / SPLIT IT IN / BLENDER") en `beelden/yt-zoek-r1b-1280x720.jpg` (kop "SPLIT ANY / MODEL / FOR 3D PRINTING IN / BLENDER").
