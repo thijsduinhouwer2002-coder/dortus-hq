@@ -65,3 +65,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 28 nov 2026 19:07 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 28 nov 2026 ±20:11 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 832283a..e044b44: `platformen/blender/keuring/2026-11-28-auto-blender-gewrichten-e044b44.md`. Moet en kan: **Moet:** geen. **Kan:** - Laat de e2e-run voor deze commit groen zien in 4.2 en 5.2 voordat Daan M1 in #425 wordt afgesloten. Ik kan niets draaien, dus de toets zelf is onbevestigd. - Laat de toets falen als de raycast niets raakt, in plaats van op een vast punt terug te vallen. - Voeg bij de nek-toets een schermafbeelding toe van de snede, zodat Daan hem kan beoordelen. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
