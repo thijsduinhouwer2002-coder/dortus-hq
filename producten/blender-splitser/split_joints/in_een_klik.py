@@ -190,7 +190,22 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
                     inst.uitslag = "No plan: check the unit or pick a bigger printer"
                     self.report({"ERROR"}, inst.uitslag)
                 return {"CANCELLED"}
+        scene["sj_geweigerd"] = ""
         gelukt = _doe(bpy.ops.split_joints.split)
+        if gelukt is not True and scene.get("sj_geweigerd") == "leeg" and not ob.name.endswith(WATERDICHT_ACHTERVOEGSEL):
+            # #426: nothing came out of a closed model (parts overlap, Exact in 4.2 to 4.4). Like an open model:
+            # split a watertight copy with the same cuts (MoldForge staged_build: try the next way yourself).
+            _maak_actief(context, ob)
+            if _doe(bpy.ops.split_joints.maak_gesloten) is True:
+                ob = context.active_object
+                inst.bron = ob.name  # the cuts now belong to the copy
+                stappen.append("parts of the model overlapped, so Click Cuts split a watertight copy")
+                gelukt = _doe(bpy.ops.split_joints.split)
+        if gelukt is not True and scene.get("sj_geweigerd") == "leeg":
+            inst.uitslag = "No pieces came out: parts of the model overlap\nClick Make watertight (More settings)\nthen Split to fit again"
+            self.report({"ERROR"}, "No pieces came out: parts of the model overlap. "
+                                   "Click Make watertight (More settings), then Split to fit again")
+            return {"CANCELLED"}
         if gelukt is not True:
             inst.uitslag = "Split did not work: " + (gelukt.replace("Error: ", "") if gelukt else "see the info log")
             self.report({"ERROR"}, inst.uitslag)
@@ -203,7 +218,9 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         hoofd, detail, goed = uit
         inst.uitslag = ""  # the panel shows the live result of the pieces
         scene["sj_klik_stappen"] = ", ".join(stappen)
-        self.report({"INFO"} if goed else {"WARNING"}, f"{hoofd}. {detail}")
+        overlap = [s for s in stappen if s.startswith("parts of the model overlapped")]
+        voor = (overlap[0][0].upper() + overlap[0][1:] + ". ") if overlap else ""  # MoldForge: say what you changed
+        self.report({"INFO"} if goed else {"WARNING"}, f"{voor}{hoofd}. {detail}")
         return {"FINISHED"}
 
 
