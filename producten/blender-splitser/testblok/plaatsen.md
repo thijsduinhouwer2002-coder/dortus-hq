@@ -45,8 +45,8 @@ Four holes for a 5 mm pin, 0.15 to 0.30 mm clearance per side, engraved. Find th
 A small block with four holes for a 5 mm pin, each with its clearance engraved in front of it: 0.15, 0.20, 0.25 and 0.30 mm. Plus four pins. Print it before you print a big model that is split into parts with pins, and you know which clearance your printer needs.
 
 How to use
-- Print the block and the pins with the material and settings you plan to use for the big print. Both lie flat as they are in the file. No supports.
-- Push a pin into each hole. Keep the clearance of the hole where the pin goes in by hand and does not wobble.
+- Print the block and the pins with the material and settings you plan to use for the big print. Print them as they are in the file: the block lies flat, the pins stand up. No supports.
+- Push a pin into each hole. Use the tightest hole where the pin goes in by hand and does not wobble.
 
 Files
 - fit_test_block.stl / .3mf: the block, 68 x 17.1 x 8.3 mm. The clearance is per side, so the holes are 5.30, 5.40, 5.50 and 5.60 mm across and 6.3 mm deep.
