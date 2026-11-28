@@ -190,3 +190,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 28 nov 2026 ±21:50 NL, Beeldmaker (eigen log)
 #441 (thumbnail zoekvideo Click Cuts, hooguit 4 woorden): r3e "TOO BIG? / BLENDER" en r3d "TOO BIG TO PRINT?" (`ontwerp/cuts-yt-zoek/beelden/yt-zoek-r3*`), uit de render van r1a, groter op 168x94. Blinde test tegen de top 3 van nu (Filaments Folly, iPaintSmallThings, Cleave): alle drie GESLAAGD Gemini 1,5, r1a ook 1,5 (`click-cuts-yt-zoek-r3-2026-11-28-2142.md`). r3e is de kandidaat (Gemini vroeg bij r3d om "Blender"). Keuring #443 bij Daan. Volgende: na zijn ja pad in #332 en onderaan hoofdchat.md, #441 dicht; r1a blijft tot dan.
+
+## 29 nov 2026 ±01:45 NL, Beeldmaker (eigen log)
+#458 (hoofdmanager): eerste beeld Short Fit test r1 `ontwerp/cuts-short-fittest/beelden/short-fittest-r1-1080x1920.jpg` (TEST FIT FIRST, paard boven het bouwvolume, pijl, testblok staand opnieuw gerenderd in Blender 5.3.0 lokaal). Blinde test r1 GESLAAGD Gemini 1,5 tegen 3 Shorts uit de top (`click-cuts-short-fittest-2026-11-29-0045.md`). Gemeld in #457 en berichten/regisseur.md, keuring #464 bij Daan. Volgende: na Daans ja "klaar om te plakken" onderaan hoofdchat.md en #458 dicht.
