@@ -2,7 +2,7 @@
 
 Door de Verspreider, za 28 nov 2026 ±21:30 NL (run 81). Niets verstuurd, niemand benaderd. Naam met `-codes` omdat `bundel-2026-11-30.md` een oude bundel van 26 nov is (Stack Exchange, Katsby, 3D Jesus); die laat ik staan. Zondag 29 nov is vol (30 van 30), dus dit is de dagbundel van maandag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: nakeuring in #444 (label daan).
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: nakeuring in #451 (label daan).
 
 **Voor de hoofdchat:**
 - Versturen vanaf ma 30 nov 00:00 NL (dagteller van maandag).
@@ -178,3 +178,31 @@ Print the fit test block first: every printer is different.
 Thijs
 Dortus, dortus.com
 ```
+
+---
+Aanvulling run 83, za 28 nov ±22:55 tot 23:30 NL. Click Cuts-code 2 is op (GOK), dus deze run zocht Pro-mensen. #410 (schouder en heup zonder rig) is nog open; de fix zit in Pro 1.2.10 (plakkaart, keuring #450). Daarom staat in deze Pro-mail één extra regel uit de kopersreis van Iris (`commercie/outreach/kopersreis/kopersreis-pro-iris-2026-11-28.md`, stap 7: cursor midden in de arm geeft "Joint placed. Good fit.", GEZIEN door Iris). Staat 1.2.10 live vóór het versturen, dan mag die regel eruit. Live pagina Pro nagekeken (curl ±23:00 NL): "rigged character becomes a printable, poseable figure", "hinge at every elbow and knee", "ball joint at the shoulders, hips and neck", "clearance you set in millimetres", "in degrees", "No rig? Put the 3D cursor on a knee", "export to STL or 3MF", "Fit test strip". Niet gevonden in `lijst.md`, `geplaatst.md` of een eerdere bundel (grep op naam en handle). `[CODE]`: de Gumroad-code "Outreach Pro (15)" (3 keer gebruikt in de bundel van zondag, GEZIEN in de bundels); is hij op, niet versturen en melden.
+
+## 9. KOOM! studios · [kanaal](https://www.youtube.com/@KOOM.studios), 6,33K abonnees (DERDEN, YouTube, 28 nov), projectkoom.com
+Waarom: maakt van haar eigen OC een toyfiguur: "I Turned My OC Into a Toy Figure" (25 okt, oEmbed GEZIEN), daarna "First prototype for my OC Doll is finally complete" (28 okt) en "Having Doll stand among my other art toys" (kanaalfeed, #3dsculpting #toydesign). Eigen figuurontwerpen: Pro, middelmatig sterk (welk programma ze gebruikt niet gezien; daarom de zin "what she would be like as a poseable figure", geen Blender-aanname over haar werk). Geen persoonsnaam gezien, dus "Hi KOOM! studios team". Adres: in de kanaalbeschrijving, regel "Brand inquiries" (https://www.youtube.com/@KOOM.studios/about).
+
+Onderwerp: `Your OC toy figure: free Click Joints Pro license`
+```
+Hi KOOM! studios team,
+
+Watching you turn your OC into a toy figure, from sculpt to finished prototype (https://www.youtube.com/watch?v=H5AonmvC4l8), made me wonder what she would be like as a poseable figure.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different. For a shoulder or hip without a rig, put the 3D cursor inside the arm or leg, not on the surface.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 83, ±250 kanalen uit 45 zoekopdrachten)
+- Adres wel, past niet of al eerder afgewezen: Austin's Lab (flexi via MakerWorld, al afgewezen 26 nov), CNC Bratan (al twee keer afgewezen), Ashe's Crafting Corner (schildert geprinte beelden, al afgewezen), Old Painter Man (5,19K, schildert beelden, splitst niet zelf), Tiny Motion (klei, geen printen), Cc0hort (Plasticity, nu vingerboardmallen), Maple's Minimart (werkt in ZBrush, niet Blender: reserve vervalt), nian (77K, print figuren van anderen), Aka (99K, tekenaar), svv art (166K, te groot), The Dynamic Family (familiekanaal, alleen PayPal-adres), Kurachocolat (BJD in Blender, maar 27 abonnees).
+- Sterk maar geen openbaar adres (type B): 3D Print Therapy (7,66K, print Titanfall-mechs BT-7274 en Ronin: Click Cuts), Sonia Verdu (4,69K, ontwerpt printbare BJD "Safira", site soniaverdu.es gaf 502), Mofutora Modeling (2,61K, animefiguren in Blender), Desktop Vandals (site niet bereikbaar).
+- Conclusie: YouTube-kanalen met een openbaar adres die passen zijn na 83 runs nagenoeg op (GEZIEN: 45 zoekopdrachten, 1 nieuwe mail). Zie bericht aan de hoofdchat.

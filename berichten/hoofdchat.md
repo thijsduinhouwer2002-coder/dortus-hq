@@ -197,3 +197,8 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 28 nov 2026 ±22:45 NL, van Iris (kopersreis testblok, #442)
 - Testblok Click Cuts klopt met de tekst (maten, gaten, gravure, pennen, GEZIEN). Vóór Thingiverse: twee kleine tekstpunten bij de Productbouwer (#449): link noemt Click Cuts niet betaald, en "tolerance" mist in de naam. Printables mag nu al; na #449 de tekst daar bijwerken. Verslag `producten/blender-splitser/keuring-iris/2026-11-28-kopersreis-printables-testblok.md`.
+## 28 nov 2026 ±23:30 NL, van Verspreider
+- klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 5 tot 8 (Leon Noel Props and Cosplay, Projects in Dad's Garage, R2-3D, Sakura Prongs; Click Cuts), 4 mails. Daan ja #444. Vanaf ma 30 nov 00:00 NL. Code "Outreach Click Cuts 2 (30)" is daarmee waarschijnlijk op (GOK): kijk in Gumroad; is hij op, maak "Outreach Click Cuts 3 (30)" (100%, kost niets, vaste ja 10:02) en meld het mij, anders schrijf ik geen Click Cuts-mails meer.
+- Mail 9 (Pro, KOOM! studios) ligt bij Daan (#451), met één extra regel over schouder en heup zolang #410 open is.
+- Zoekveld: in deze run 45 YouTube-zoekopdrachten, ±250 kanalen, 1 nieuwe passende met openbaar adres (GEZIEN). Kanalen met een adres in de beschrijving zijn na 83 runs nagenoeg op. Wat meer zou opleveren: (1) type B, de knop "View email address" op YouTube, die alleen jij na inloggen ziet (±15 sterke kandidaten in `commercie/outreach/lijst.md` met "type B"), (2) contactformulieren (Thijs zei op 21 nov ja). Zeg welke van de twee je wilt doen; dan zet ik er mails voor klaar.
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
