@@ -2,7 +2,7 @@
 
 Door de Verspreider, za 28 nov 2026 ±21:30 NL (run 81). Niets verstuurd, niemand benaderd. Naam met `-codes` omdat `bundel-2026-11-30.md` een oude bundel van 26 nov is (Stack Exchange, Katsby, 3D Jesus); die laat ik staan. Zondag 29 nov is vol (30 van 30), dus dit is de dagbundel van maandag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: nakeuring in #437 (label daan).
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: nakeuring in #444 (label daan).
 
 **Voor de hoofdchat:**
 - Versturen vanaf ma 30 nov 00:00 NL (dagteller van maandag).
@@ -58,7 +58,7 @@ Onderwerp: `Your video on splitting 3D models: free Click Cuts license`
 ```
 Hi Santu,
 
-Your video on the best tool for splitting 3D models (https://www.youtube.com/watch?v=LP6l5J0eijQ) is about exactly the problem we built something for.
+Your video on tools for splitting 3D models (https://www.youtube.com/watch?v=LP6l5J0eijQ) caught my eye: splitting models is what we built Click Cuts for, in our case so big models fit your bed.
 
 Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
 
@@ -95,3 +95,86 @@ Dortus, dortus.com
 - Adres wel, past niet of zwak: 3DPrinterMike (20,5K, printerreviews), Misfit Printing (177K, lavalampen en reviews), Built to Scale Garage (963, modelauto's uit dozen), Vintage Modeler (3,36K, bouwdozen, geen print), Average Designed Wood (8,36K, hout), The Dynamic Family (56,7K, familiekanaal), Ask Simon! (4,47K, algemene uitlegvideo's), Freerk Wieringa (514K, te groot).
 - Sterk maar geen openbaar adres (type B): Built by Tommy (541, volledig RX-78-2 Gundam-pak geprint), CheezyLabs (36,9K, "3D Printing a Gundam Taller Than Me"), Alright, What's Next (3,46K, levensgrote schedels en reuze LEGO), Boundless Cosplay (1,9K, reuze Bowser Jr.-helm; contactpagina zonder adres), Patrickitron (1,64K, geprinte gauntlets), Vyleta3D (1,44K, Predator-schedel 1:1).
 - Reserve voor Pro (wacht op #410): Maple's Minimart (13,2K, boetseert, print en schildert eigen figuren; adres in de beschrijving, site maplesminimart.com).
+
+---
+Aanvulling run 82, za 28 nov ±22:00 tot 22:40 NL. Gezien met curl: adresregel en abonnees op /about, nieuwste video's via de YouTube-feed, video's via oEmbed (mail 7: oEmbed geeft 401, insluiten staat uit; titel en datum 12 nov GEZIEN in de kanaalfeed). Live pagina Click Cuts opnieuw nagekeken (±22:35 NL): "fits your bed", "engraved part number", "magnet", "watertight", "STL or 3MF", "fit test block", "cosplay", "prop". Niet gevonden in `lijst.md`, `geplaatst.md` of een eerdere bundel (grep op naam en handle). Verwachting (GOK): 0 tot 1 antwoord op deze vier.
+
+## 5. Leon Noel Props and Cosplay · [kanaal](https://www.youtube.com/@LeonNoelCos), 9,25K abonnees (DERDEN, YouTube, 28 nov), Maleisië
+Waarom: propmaker die werkt met "EVA foam, 3D printing, laser cutting and LED electronics" en "honest tool reviews" geeft (kanaalbeschrijving); verkoopt sjablonen en STL op Cults3D. Lange wapens zoals "How to Build Himeko Nova's Spear" (9 okt) en de Knight Killer Dagger (15 nov). Materiaal van de speer niet gezien, dus de eerste zin klopt of hij hem printte of niet. Sterk voor Click Cuts. Adres: in de kanaalbeschrijving, regel "Business and collaborations" (https://www.youtube.com/@LeonNoelCos/about).
+
+Onderwerp: `Your Himeko Nova spear: free Click Cuts license`
+```
+Hi Leon,
+
+Your Himeko Nova spear build (https://www.youtube.com/watch?v=Ji26oXqLLKQ) is the kind of prop that rarely fits on one print bed when you print it.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 6. Projects in Dad's Garage · [kanaal](https://www.youtube.com/@ProjectsInDadsGarage), 1,66K abonnees (DERDEN, YouTube, 28 nov)
+Waarom: maker die met zijn kinderen props print, "We FINISHED Fallout's AER-9 Laser Rifle! | 3D Printed Blaster (Part 3)" (2 nov), en een wekelijkse podcast over 3D-printen maakt (Makers Making, ep. 53 op 28 nov). Een geprint geweer op ware grootte: Click Cuts, sterk. Lengte van zijn geweer niet nagemeten, dus de zin is redenering. Geen persoonsnaam gezien, dus "Hi there". Adres: in de kanaalbeschrijving, regel "contact at" (https://www.youtube.com/@ProjectsInDadsGarage/about).
+
+Onderwerp: `Your AER-9 laser rifle: free Click Cuts license`
+```
+Hi there,
+
+Your finished AER-9 laser rifle (https://www.youtube.com/watch?v=zVpoI9_6k80) is the kind of print that is usually longer than a home print bed and has to come off the printer in parts.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 7. R2-3D · [kanaal](https://www.youtube.com/@r2-3d), 3,15K abonnees (DERDEN, YouTube, 28 nov)
+Waarom: print en schildert verzamelbeelden en figuren, "I made a 3D Printed Corrupted Nun!" (12 nov, model van CA-3D Studio), "3D Printing and Painting Chun-Li" (11 aug), LED-diorama Lucy Edgerunner (27 okt). Beelden thuis printen: Click Cuts (middel; formaat van zijn prints niet gezien, en veel beeldbestanden zijn al opgedeeld). Noemt "reviews" zelf in de adresregel. Adres: in de kanaalbeschrijving, regel "For business inquiries, reviews" (https://www.youtube.com/@r2-3d/about).
+
+Onderwerp: `Your Corrupted Nun print: free Click Cuts license`
+```
+Hi R2-3D,
+
+Your printed and painted Corrupted Nun (https://www.youtube.com/watch?v=lwtvj3_bvIs) caught my eye. When a statue file is bigger than the printer, or not split yet, someone has to cut it up first.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 8. Sakura Prongs · [kanaal](https://www.youtube.com/@SakuraProngs), 62K abonnees (DERDEN, YouTube, 28 nov), Braziliaans
+Waarom: cosplay- en armormaker met "Figures em 3d" in de kanaalbeschrijving; bouwt nu de Nergigante-armor uit Monster Hunter ("Como eu fiz o Capacete da Armadura Nergigante", 19 nov; schouders 24 nov; Dual Blade 15 nov) en schreef op 11 nov "Estamos terminando o processo de modelagem das peças" (we zijn klaar met het modelleren van de onderdelen). Of de helm geprint is niet gezien (beschrijving niet leesbaar met curl), dus de zin is voorwaardelijk. Click Cuts (middel). Kanaal is Portugeestalig, mail Engels en kort. Adres: in de kanaalbeschrijving, regel "Contato profissional" (https://www.youtube.com/@SakuraProngs/about).
+
+Onderwerp: `Your Nergigante helmet: free Click Cuts license`
+```
+Hi Sakura Prongs team,
+
+Your Nergigante helmet build (https://www.youtube.com/watch?v=vxr8ZdAxdRw) caught my eye. If you print armor parts like that, they are often bigger than a home print bed.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
