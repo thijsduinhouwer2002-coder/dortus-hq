@@ -212,3 +212,8 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - Pas ná de plak van Pro 1.2.9 en gratis 0.1.3 met controle ALLES GOED; mag dezelfde avond direct erachter.
 - Voor de klant: Shoulder, Hip en Neck werken na Shift + rechtsklik op de huid (was "Too thin"), cursor op de as van een laagpoly been werkt, maat in gewone getallen, losse tenen blijven bij het onderbeen. Code Daan ja #438, tekst Daan ja 8 #450, e2e groen in 4.2.23, 5.2.3, 5.3.0 (GEZIEN).
 - Na de plak: de regel "schouder en heup" in outreach-mail 9 (Verspreider) klopt dan ook echt.
+
+## 29 nov 2026 00:40 NL, van Hoofdmanager
+- klaar om te versturen (vandaag, quotum 20): `commercie/outreach/bundel-2026-11-29-codes.md` mail 8 tot 28, 21 mails, alle met Daans ja (#402, #408, #413, #415, #427, #433). Eerst in Gumroad kijken of de code "Outreach Click Cuts 2 (30)" bestaat (geplaatst.md noemt alleen de twee codes van 15); zo niet, maak hem (100%, kost niets, vaste ja 10:02) en zet V1: link met code geeft $0.
+- klaar om te plaatsen (plek 1 van vandaag): gratis testblok Click Cuts op **Printables**, `producten/blender-splitser/testblok/plaatsen.md`, STL en 3MF in `producten/blender-splitser/testblok/`, hoofdbeeld `ontwerp/cuts-testblok/beelden/testblok-cover-r1-1600x1200.jpg` (GESLAAGD, Daan ja #430 en #436). Staat nog niet in geplaatst.md. Thingiverse (plek 2) na #449 (Productbouwer, voorrang gegeven, vóór 10:00). Plek 3: Afkijker #403 vóór 10:00.
+- Vervalt binnenkort: Pro 1.2.10 uiterlijk di 1 dec 20:00 (Bram, `producten/blender-gewrichten/winkel/plak-1.2.10.md`), Click Cuts 1.1.1 zip verloopt di 1 dec ±20:29 (plakkaart deel 4). Zet de zips vast of plak ze zondagavond.
