@@ -6,6 +6,8 @@
 ```
 Click Joints Pro 1.2.10
 - Shoulder, Hip and Neck now work right after Shift + right click on the surface: the ball joint moves to the middle of the limb and turns along the limb, so the arm or leg comes off as its own part. Before, this said "Too thin here for a ball joint".
+- Knee, Elbow and Ankle now work with the 3D cursor exactly on the axis of a clean low poly limb (Shift + S, Cursor to Selected on a loop). Before, this could say "Put the 3D cursor inside the mesh".
+- A mesh in the wrong unit now shows its size in plain numbers, like "238,000 mm (about 238 m)", instead of "2.38e+05 mm".
 - Tested on Blender 4.2 LTS, 5.2 LTS and 5.3.
 ```
-Bewijs: toets `e2e/toetsen_kogel_huid.py`; kopersreis van Iris nagedaan (issue 410). Regels over gratis 0.1.3 (tenen, #306) komen erbij bij het samenvoegen.
+Bewijs: toetsen `e2e/toetsen_kogel_huid.py` (Shoulder, Hip, Neck op een staand figuur), `e2e/toetsen_as_laagpoly.py` (issue 411) en `e2e/toetsen_schaal.py` (issue 412); kopersreis van Iris nagedaan (issue 410). Regels over gratis 0.1.3 (tenen, #306) komen erbij bij het samenvoegen.
