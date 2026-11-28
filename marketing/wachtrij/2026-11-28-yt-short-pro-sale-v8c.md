@@ -1,6 +1,6 @@
 # Sale-Short Click Joints Pro v8c: from rig to poseable figure
 
-- status: ingepland
+- status: geplaatst
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
@@ -45,3 +45,4 @@ Groen (hoofdchat, 27 nov 2026 ±16:25 NL). Oranje alleen omdat het een Short met
 ## Na plaatsen
 - ingepland: 27 nov 2026 20:15 NL, Metricool-nummer 444765056, moment za 28 nov 19:00 NL, als Short (type short, openbaar, madeForKids false, isAiGeneratedContent false), status PENDING (GEZIEN createScheduledPost). Moment 19:00 in plaats van 17:00: om 17:00 gaat al de Short fit-hook-b uit (YouTube Studio, GlHu9O-VVag); twee Shorts op dezelfde minuut halen elkaar weg (GOK). Uit de reserve van november (besluit hoofdchat 27 nov 16:20).
 - techniek vlak voor inplannen: media 200 (curl -sIL), moment in de toekomst, geen < of >, geen Gumroad-adres, eerste reactie leeg.
+- geplaatst: za 28 nov 2026 19:00 NL, Metricool 444765056 PUBLISHED, https://www.youtube.com/shorts/zvXOQ5GpgF4 (GEZIEN getScheduledPosts 20:14). Weergaven 6 om 19:44 NL (GEZIEN, `organisatie/scorebord.md`, RSS); RSS in deze run gaf geen antwoord.
