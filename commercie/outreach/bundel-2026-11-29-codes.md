@@ -647,7 +647,7 @@ Onderwerp: `Your Sulfuras build: free Click Cuts license`
 ```
 Hi Zibartas,
 
-Your Sulfuras hammer build (https://www.youtube.com/watch?v=1x4DryC-UEw) is the kind of prop that is often longer than most print beds.
+Your Sulfuras hammer build (https://www.youtube.com/watch?v=1x4DryC-UEw) is the kind of prop that rarely fits on one print bed.
 
 Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
 
