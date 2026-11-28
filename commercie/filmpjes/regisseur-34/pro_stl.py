@@ -85,6 +85,11 @@ def herteken():
 
 
 def teken():
+    # nieuwe delen na een snede meteen in de kleur van de figuur (proef 28 nov 21:30: na Knee een paar beelden grijs)
+    kl = srgb(KLEUR)
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH" and o.get("cj_deel") in ("A", "B") and max(abs(a_ - b_) for a_, b_ in zip(o.color, kl)) > 1e-3:
+            o.color = kl
     herteken()
     venster = bpy.context.window_manager.windows[0]
     try:
