@@ -26,8 +26,8 @@ bron = open(HB).read().rsplit("\nmain()", 1)[0]
 _bewaar = (UIT_PNG, META_JSON, SAMPLES, SCHAAL)
 exec(compile(bron, HB, "exec"))  # noqa: S102  plastic(), goud(), studio(), camera(), punten(), srgb() ...
 UIT_PNG, META_JSON, SAMPLES, SCHAAL = _bewaar
-BX, BY = 1600, 1200
 E = os.environ.get
+BX, BY = int(E("TB_BX", "1600")), int(E("TB_BY", "1200"))
 
 
 def los_in_delen(ob):
