@@ -313,3 +313,7 @@ datum,bron,maat,waarde,gezien_bron
 2026-11-28,YouTube YouTube @Dortusapps,weergaven sgcC965GVps,102,"GEZIEN, youtube.com/feeds/videos.xml (RSS)"
 2026-11-28,YouTube YouTube @Dortusapps,weergaven zvXOQ5GpgF4,6,"GEZIEN, youtube.com/feeds/videos.xml (RSS)"
 2026-11-28,dortus.com (alle),bezoeken tot 08:40,12,"GEZIEN, Amami (Umami-API, leessleutel), scorebord 07:41 UTC; 7 op /click-joints, verwijzer bing.com 2"
+2026-11-28,dortus.com (alle),bezoeken tot 19:43,14,"GEZIEN, Amami (scorebord-run 46177152743, 18:44 UTC); 8 op /click-joints, 0 op /yt, 0 kliks op koopknoppen, verwijzer alleen bing.com 2"
+2026-11-28,Sale Click Joints Pro,"verkopen via sale avond (CYBER25, salelink, utm, Superhive-sale)",0,"GEZIEN, Gumroad /v2/sales en offer_codes (CYBER25 0 keer, run 46177152743) en geen Superhive-melding in de repo tot 19:50 NL"
+2026-11-28,YouTube sale-Short zvXOQ5GpgF4,weergaven 40 min na plaatsen (18:03 UTC),6,"GEZIEN, youtube.com/feeds/videos.xml (RSS, curl 18:47 UTC)"
+2026-11-28,Sale Click Joints Pro,avond: Superhive $7.80 on_sale true; dortus.com/yt wijst naar salelink /CYBER25,ja,"GEZIEN, curl 19:47 NL"

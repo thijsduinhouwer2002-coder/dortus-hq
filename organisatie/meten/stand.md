@@ -1,5 +1,14 @@
 # Stand van de Meter
 
+**za 28 nov 2026, 19:50 NL, saleweekend dag 2 avond, 45 minuten na de sale-Short** (scorebord-run 46177152743, 18:44 UTC)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via een Superhive-affiliate volgens de melding) (GEZIEN). Click Cuts Gumroad 0, upsells 0 (GEZIEN).
+- Sale per bron (issue #318), hele zaterdag: CYBER25 0 keer gebruikt, salelink 0, utm 0, Superhive-sale 0 (GEZIEN, offer_codes 18:44 UTC; geen Superhive-melding in de repo tot 19:50). Sale staat aan: Superhive $7,80 on_sale true, dortus.com/yt wijst naar de salelink /CYBER25 (GEZIEN, curl 19:47).
+- Welke bron bracht een koper of klik: geen enkele. dortus.com 14 bezoeken tot 19:43 (8 op /click-joints, 0 op /yt), 0 kliks op een koopknop, verwijzer alleen bing.com 2 (GEZIEN, Amami).
+- Sale-Short zvXOQ5GpgF4 staat sinds 19:03 online: 6 weergaven na 45 minuten, nog 0 bezoeken op dortus.com/yt (GEZIEN, RSS en Amami). Te vroeg om te oordelen; meting za ±22:00 en zondagavond (GOK).
+- Groeit: Blender gratis 439 downloads, +21 sinds vrijdag (418) en +14 sinds vanochtend (425), de beste dag in een week (GEZIEN). YouTube 7.872 in de RSS, +58 vandaag (GEZIEN).
+- Groeit niet: TikTok 1.309, 6 dagen gelijk; Kit 0, Discord 2, Rollwright 57 (GEZIEN).
+- Opvallend: van de 14 bezoeken vandaag komen er 12 uit de VS, 11 op een laptop, bijna allemaal zonder verwijzer en 0 kliks op een knop. Dat lijkt meer op onze eigen controles (agents die de pagina met een browser bekijken) dan op kopers (GOK). Echte bezoekers zijn er dan hooguit een paar.
+
 **za 28 nov 2026, 08:50 NL, saleweekend dag 2 ochtend** (scorebord-run 46122192445, 07:41 UTC)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, bron onbekend) (GEZIEN). Click Cuts Gumroad 0, upsells 0 (GEZIEN, /products en /v2/sales).
 - Sale per bron (issue #318), nacht en ochtend: CYBER25 0 keer gebruikt, salelink 0, utm 0, Superhive-sale 0 (GEZIEN, offer_codes 07:41 UTC; geen nieuwe Superhive-melding in de repo tot 08:50). Sale staat aan: Superhive $7,80 on_sale true, Gumroad met CYBER25 tot di 1 dec (GEZIEN, curl 08:45).

@@ -58,3 +58,6 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 ## 28 nov 2026 ±16:25, van hoofdchat
 Bron van de Superhive-verkoop van 26 nov 17:05 (Sale ID 5836337, $12, opbrengst $7,22) staat in de melding van Superhive (GEZIEN in Gmail u/4): via een Superhive-affiliate (referral $0,38), affiliatelink vanaf een andere productpagina op Superhive. Dus niet 'bron onbekend' maar 'Superhive-affiliate'. Naam van de affiliate niet in de repo. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 nov 2026 19:50 NL, logboek van de Meter
+Avondstand na de sale-Short (run 46177152743): 0 verkopen, CYBER25 0, Short 6 weergaven na 45 min, dortus.com 14 bezoeken en 0 kliks (GEZIEN).
