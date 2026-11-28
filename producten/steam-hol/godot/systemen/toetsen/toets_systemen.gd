@@ -585,6 +585,10 @@ func _init() -> void:
 	ok(not EM.gloop_les_terug(false, EM.KLAAR, true, EM.GLOOP_TERUG_S - 1.0) and EM.gloop_les_terug(false, EM.KLAAR, true, EM.GLOOP_TERUG_S), "gloop-les: komt terug na rust met de ring aan")
 	ok(not EM.gloop_les_terug(true, EM.KLAAR, true, 999.0), "gloop-les: nooit terug na één keer kaartje open")
 	ok(not EM.gloop_les_terug(false, EM.KLAAR, false, 999.0) and not EM.gloop_les_terug(false, EM.GRAAF, true, 999.0), "gloop-les: niet terug zonder ring of tijdens de eerste minuut")
+	# Daan #428 C1 en C2: telkens later terug (45, 90, 180, dan 180) en na plat pas na 20 s weg
+	ok(EM.gloop_wacht_s(1) == EM.GLOOP_TERUG_S and EM.gloop_wacht_s(2) == 2.0 * EM.GLOOP_TERUG_S and EM.gloop_wacht_s(3) == 4.0 * EM.GLOOP_TERUG_S and EM.gloop_wacht_s(9) == 4.0 * EM.GLOOP_TERUG_S, "gloop-les: wachttijd 45, 90, 180, daarna 180")
+	ok(not EM.gloop_les_terug(false, EM.KLAAR, true, 60.0, 2) and EM.gloop_les_terug(false, EM.KLAAR, true, 90.0, 2), "gloop-les: tweede keer pas na 90 s")
+	ok(EM.gloop_ring_terug_mag(0, 0.0) and not EM.gloop_ring_terug_mag(1, 19.0) and EM.gloop_ring_terug_mag(1, 20.0), "gloop-les: na plat pas terug na 20 s weg")
 	ok(EM.welkom_s(true) >= 6.0 and EM.welkom_s(false) == EM.WELKOM_S, "welkom: oude save 6 s (venster tekent de eerste 1 tot 2 s nog niet)")
 	# #368 (speeltest Thijs 28 nov): een oude save krijgt de les één keer opnieuw, zonder kijkstap; een nieuwe niet twee keer
 	ok(EM.begin_uit_save({}) == EM.WELKOM and EM.opnieuw_uit_save({}), "les opnieuw: save zonder uitleg_v begint bij het welkom")

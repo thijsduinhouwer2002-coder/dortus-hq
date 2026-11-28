@@ -26,6 +26,9 @@ extends Node2D
 # nog niet). (2) "Click Gloop to grow him." ging na 6 s weg als Gloop plat ging en kwam nooit terug. Nu telt de les pas
 # als gehad als de speler één keer het kaartje van Gloop opende ("gloop_klik" in de save); tot dan komt de regel terug
 # zodra de ring weer aangaat, en staat de ring aan zonder klik, dan na GLOOP_TERUG_S opnieuw.
+# Daan #428 C1 en C2: wie Gloop bewust laat liggen wordt niet lastiggevallen. De wachttijd verdubbelt na elke keer
+# zonder klik (45, 90, 180 s, daarna blijft het 180), en ook bij "ring weer aan" na plat komt hij pas terug als hij
+# minstens GLOOP_RUST_MIN_S weg was.
 
 const HOL := preload("res://hol/hol.gd")
 const FREDOKA := preload("res://kunst/letters/Fredoka.ttf")
@@ -45,11 +48,14 @@ const TEKST := {
 const GLOOP_TEKST := "Click Gloop to grow him."
 const GLOOP_MAX_S := 20.0
 const GLOOP_TERUG_S := 45.0   # ring aan, les weg zonder klik: zo lang later komt hij terug (#406)
+const GLOOP_RUST_MIN_S := 20.0 # zo lang minstens weg voor hij terug mag, ook als de ring net weer aangaat (Daan #428 C2)
 const WELKOM_OPNIEUW_S := 6.0 # oude save: welkom langer, de eerste 1 tot 2 s tekent het venster nog niet (#406)
 
 var gloop_gezien := false      # de speler opende één keer het kaartje van Gloop (save "gloop_klik", #406)
 var gloop_rust := 0.0          # tijd sinds de Gloop-les wegging zonder klik, met de ring aan
 var gloop_t := -1.0            # >= 0: de Gloop-les staat nu in beeld, zo lang al
+var gloop_keer := 0            # zo vaak stond de Gloop-les al in beeld (Daan #428 C1)
+var gloop_weg_t := 0.0         # tijd sinds de Gloop-les wegging, ook als de ring tussendoor uit was (Daan #428 C2)
 
 var s                          # de strook
 var stap := KLAAR
@@ -97,8 +103,16 @@ static func gloop_les_weg(t_: float, kaart: String, ring: bool) -> bool:
 	return t_ >= GLOOP_MAX_S or kaart != "" or not ring
 
 # Komt de Gloop-les terug? Alleen na de eerste minuut, zonder klik ooit, met de ring aan en lang genoeg rust (#406).
-static func gloop_les_terug(gezien: bool, stap_: int, ring: bool, rust: float) -> bool:
-	return not gezien and stap_ == KLAAR and ring and rust >= GLOOP_TERUG_S
+# keer: zo vaak stond hij al in beeld; de wachttijd verdubbelt per keer (45, 90, 180, daarna 180; Daan #428 C1).
+static func gloop_wacht_s(keer: int) -> float:
+	return GLOOP_TERUG_S * pow(2.0, float(clampi(keer - 1, 0, 2)))
+
+static func gloop_les_terug(gezien: bool, stap_: int, ring: bool, rust: float, keer := 1) -> bool:
+	return not gezien and stap_ == KLAAR and ring and rust >= gloop_wacht_s(keer)
+
+# Mag hij terug als de ring net weer aangaat (na plat)? De eerste keer altijd, daarna pas na 20 s weg (Daan #428 C2).
+static func gloop_ring_terug_mag(keer: int, weg_t: float) -> bool:
+	return keer == 0 or weg_t >= GLOOP_RUST_MIN_S
 
 # Hoe lang het welkom staat (#406): bij een oude save langer.
 static func welkom_s(opnieuw_: bool) -> float:
@@ -114,8 +128,11 @@ func kaartje_open(soort: String) -> void:
 func ring_aan() -> void:
 	if not gloop_les_mag(gloop_gezien, stap, true) or gloop_t >= 0.0:
 		return
+	if not gloop_ring_terug_mag(gloop_keer, gloop_weg_t):
+		return
 	gloop_t = 0.0
 	gloop_rust = 0.0
+	gloop_keer += 1
 	s.log_regel("HOL uitleg gloop aan t=%.1f %s" % [s.t, GLOOP_TEKST])
 	set_process(true)
 	queue_redraw()
@@ -131,6 +148,7 @@ func _gloop_tik(delta: float) -> void:
 			"klik" if s.kaart_soort != "" else ("ring uit" if not ring else "tijd")])
 		gloop_t = -1.0
 		gloop_rust = 0.0
+		gloop_weg_t = 0.0
 	queue_redraw()
 
 func _log() -> void:
@@ -162,7 +180,8 @@ func _process(delta: float) -> void:
 		if not gloop_gezien:
 			var ring: bool = s.slijm != null and s.slijm.has_method("ring_aan") and s.slijm.ring_aan()
 			gloop_rust = gloop_rust + delta if ring else 0.0
-			if gloop_les_terug(gloop_gezien, stap, ring, gloop_rust):
+			gloop_weg_t += delta
+			if gloop_les_terug(gloop_gezien, stap, ring, gloop_rust, gloop_keer):
 				ring_aan()
 		return
 	stap_t += delta

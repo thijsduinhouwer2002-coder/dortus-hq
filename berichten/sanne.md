@@ -311,3 +311,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 28 nov 2026 ±19:10 NL, logboek Sanne
 #406: welkom staat nu boven het hol zelf (was boven leeg gras) en 6 s bij een oude save; "Click Gloop to grow him." komt terug tot het kaartje één keer open was (`producten/steam-hol/bewijs-welkom-gloopteken/`), toetsen 0 FOUT, keuring Daan, Iris speelt opnieuw.
+
+## 28 nov 2026 ±22:30 NL, logboek Sanne
+#406 dicht (Daan #428 ja, Iris leuk 8); Daans kan 1 en 2 erin: Gloop-teken komt telkens later terug (45, 90, 180 s) en na plat pas na 20 s; toetsen 0 FOUT.
