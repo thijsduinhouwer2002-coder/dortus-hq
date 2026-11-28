@@ -125,3 +125,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 nov 2026 ±00:16 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van cd8d22d..cdfc28a: `platformen/blender/keuring/2026-11-29-auto-blender-gewrichten-cdfc28a.md`. Moet en kan: **Moet:** geen. **Kan:** - Laat de e2e-run in 4.2, 5.2 en 5.3 groen zijn voor het uitbrengen. Die uitslag zit niet in de aangeleverde tekst (deel A, 3). - Voeg een toets toe voor een rond of kort lid met de cursor binnen (deel A, 4). - Controleer de versie en changelog van Pro 1.2.11 (deel B, 4). - Maak voor het voor-achter-snijden bij Place joint met de cursor binnen een eigen issue. - Maak de melding bij terugval op de kijkrichting duidelijker (deel C, 1 en 2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 00:32 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
