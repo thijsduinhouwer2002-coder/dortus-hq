@@ -1,0 +1,64 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "knie_cursor": 3.667,
+  "knop Knee": 7.267,
+  "lijst": 9.433,
+  "knop Elbow": 14.8,
+  "elbow": 15.067,
+  "eind": 21.2
+ },
+ "kliks": [
+  4.033,
+  4.967,
+  7.267,
+  12.5,
+  13.5,
+  14.8
+ ],
+ "metingen": {
+  "figuur_mm": [
+   303.5,
+   61.7,
+   250.0
+  ],
+  "actief_been": "knight",
+  "cursor_knie": [
+   25.7,
+   -11.4,
+   46.5
+  ],
+  "knee_delen": 2,
+  "knee_maten": {
+   "knight_A": [
+    19,
+    31,
+    52
+   ],
+   "knight_B": [
+    304,
+    62,
+    250
+   ]
+  },
+  "knee_regel": "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.3, \"herkomst\": \"preset\", \"punt\": [21.408, 0.0734, 44.9106]}]",
+  "actief_arm": "knight_B",
+  "cursor_elleboog": [
+   63.2,
+   -3.5,
+   163.3
+  ],
+  "elbow_delen": [
+   2,
+   3
+  ],
+  "delen_na": 3,
+  "regels": [
+   "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.3, \"herkomst\": \"preset\", \"punt\": [21.408, 0.0734, 44.9106]}, {\"nr\": 2, \"naam\": \"Elbow\", \"preset\": \"ELBOW\", \"soort\": \"HINGE\", \"graden\": 135.0, \"herkomst\": \"preset\", \"punt\": [63.3075, 3.6886, 163.8731]}]",
+   "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.3, \"herkomst\": \"preset\", \"punt\": [21.408, 0.0734, 44.9106]}]"
+  ]
+ },
+ "vangnet": [],
+ "echt": true
+}

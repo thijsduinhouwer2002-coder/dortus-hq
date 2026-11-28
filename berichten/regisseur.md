@@ -196,3 +196,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 28 nov 16:18 Regisseur run: #332 wacht op cuts-lang-elevenlabs.mp3; thumbnail van de Beeldmaker (r1a, GESLAAGD, Daan ja) in het wachtrij-concept gezet.
 - 28 nov 17:18 Regisseur run: #332 wacht nog op cuts-lang-elevenlabs.mp3 (staat niet op main, geen nieuwe reactie in #332); geen ander regisseur-issue open, niets nieuws gemaakt.
 - 28 nov 19:45 Regisseur run: #332 wacht op cuts-lang-elevenlabs.mp3; voorleestekst volgende Short Pro (STL zonder rig, 8 zinnen) in regisseur-34/voorlees.md, keuring Daan #431, beide teksten samen bij de hoofdchat.
+- 28 nov 20:40 Regisseur run: #332 wacht op de mp3 van Max; voorleestekst Short Pro (regisseur-34) in echte Blender getoetst: schouder na Shift + rechtsklik geeft 'Too thin', dus versie 2 met knie en elleboog (Daan #434), gat in Pro bij Bram (#435).

@@ -1,0 +1,6 @@
+PROEF in de arm, as langs de arm (zoals een script) KOGEL  Shoulder: ball, ±20°.
+PROEF in de arm, as naar de kijker (vooraanzicht)   NEE  too thin here for a ball joint
+PROEF huid voorkant, as naar de kijker (Shift+RMB)  NEE  too thin here for a ball joint
+PROEF huid bovenkant, as 0 graden schuin langs de arm NEE  too thin here for a ball joint
+PROEF huid bovenkant, as 15 graden schuin langs de arm NEE  too thin here for a ball joint
+PROEF huid bovenkant, as 30 graden schuin langs de arm NEE  too thin here for a ball joint
