@@ -97,3 +97,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 28 nov 2026 ±21:35 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van f442306..17a1fdb: `platformen/blender/keuring/2026-11-28-auto-blender-gewrichten-17a1fdb.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet in de commit of op de KAART dat de correctie 30 tot 35 minuten was, of laat "40 minuten" weg. Nu klopt het getal niet met de wijziging. - Controleer of Pro 1.2.10 schouder en heup op de huid echt bevat, voordat die zin in de winkeltekst komt (deel A, punt 5). - Controleer in de set dat kandidaat C letterlijk is zoals genoteerd, en lees het 429-log van run 46185348896 (deel A, punt 3 en 4). Doe dit voor de blinde test opnieuw start. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 nov 2026 21:35 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
