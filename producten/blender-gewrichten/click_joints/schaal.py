@@ -20,6 +20,19 @@ def maat_mm(ob, scene):
     return max(ob.dimensions) / eenheid_per_mm(scene)
 
 
+def leesbaar_mm(mm):
+    """Maat in mm zonder wetenschappelijke notatie (issue 412: "2.38e+05 mm" leest een maker niet).
+    238000 -> "238,000 mm (about 238 m)", 0.08 -> "0.08 mm", 80 -> "80.0 mm"."""
+    if mm >= 1000.0:
+        m = mm / 1000.0
+        return f"{mm:,.0f} mm (about {m:,.0f} m)" if m >= 10.0 else f"{mm:,.0f} mm (about {m:.1f} m)"
+    if mm >= 1.0:
+        return f"{mm:.1f} mm"
+    if mm >= 0.01:
+        return f"{mm:.2f} mm"
+    return "less than 0.01 mm"
+
+
 def buiten_bereik(ob, scene):
     if ob is None or ob.type != "MESH":
         return False
@@ -53,15 +66,15 @@ class CLICK_JOINTS_OT_zet_om_mm(bpy.types.Operator):
         keuze = beste_keuze(ob)
         if keuze is None:
             self.report({"WARNING"}, f"No unit (mm, cm or m) gives a size between 5 and 500 mm "
-                                     f"(now {oud:.4g} mm). Scale the mesh yourself.")
+                                     f"(now {leesbaar_mm(oud)}). Scale the mesh yourself.")
             return {"CANCELLED"}
         us = context.scene.unit_settings
         us.system = "METRIC"
         us.scale_length, us.length_unit = keuze
         nieuw = maat_mm(ob, context.scene)
         context.scene["cj_schaal_omgezet"] = [oud, nieuw]
-        self.report({"INFO"}, f"Unit scale {keuze[0]:g}: the mesh now measures {nieuw:.1f} mm "
-                              f"(was {oud:.4g} mm)")
+        self.report({"INFO"}, f"Unit scale {keuze[0]:g}: the mesh now measures {leesbaar_mm(nieuw)} "
+                              f"(was {leesbaar_mm(oud)})")
         return {"FINISHED"}
 
 

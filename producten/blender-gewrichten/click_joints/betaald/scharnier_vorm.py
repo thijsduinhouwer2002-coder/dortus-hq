@@ -83,12 +83,28 @@ def scharnier_assen(lid, kijk=None, omhoog=None, cursor_x=None, cursor_y=None, o
     return h, buig, lid, hoek
 
 
+# Issue 411 (kopersreis Iris 28 nov): met de cursor precies op de as van een symmetrisch laagpoly lid (Cursor to
+# Selected op een lus) liep een straal precies door een ribbe tussen twee vlakken en miste, en dan zei Place
+# "Put the 3D cursor inside the mesh". Bij een misser draaien we de straal een fractie om de lidas (Z van het frame)
+# en proberen opnieuw. 0,2 graden verschuift het raakpunt op 21 mm straal maar 0,07 mm.
+BIJDRAAI_GRADEN = (0.2, -0.2, 0.7, -0.7)
+
+
 def straal_tot_huid(bvh, frame, richting):
     """Afstand van de oorsprong van het frame tot de huid langs een richting in het frame, of None."""
     oorsprong = frame.to_translation()
-    w = (frame.to_3x3() @ Vector(richting)).normalized()
-    hit = bvh.ray_cast(oorsprong, w)
-    return None if hit[0] is None else hit[3]
+    m = frame.to_3x3()
+    hit = bvh.ray_cast(oorsprong, (m @ Vector(richting)).normalized())
+    if hit[0] is not None:
+        return hit[3]
+    x, y, z = richting
+    for graden in BIJDRAAI_GRADEN:
+        a = math.radians(graden)
+        r = Vector((x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), z))
+        hit = bvh.ray_cast(oorsprong, (m @ r).normalized())
+        if hit[0] is not None:
+            return hit[3]
+    return None
 
 
 def vlak_lengte(bvh, frame, e, s, alfa, wx, t_min):
