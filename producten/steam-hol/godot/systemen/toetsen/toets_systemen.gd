@@ -589,6 +589,10 @@ func _init() -> void:
 	ok(EM.gloop_wacht_s(1) == EM.GLOOP_TERUG_S and EM.gloop_wacht_s(2) == 2.0 * EM.GLOOP_TERUG_S and EM.gloop_wacht_s(3) == 4.0 * EM.GLOOP_TERUG_S and EM.gloop_wacht_s(9) == 4.0 * EM.GLOOP_TERUG_S, "gloop-les: wachttijd 45, 90, 180, daarna 180")
 	ok(not EM.gloop_les_terug(false, EM.KLAAR, true, 60.0, 2) and EM.gloop_les_terug(false, EM.KLAAR, true, 90.0, 2), "gloop-les: tweede keer pas na 90 s")
 	ok(EM.gloop_ring_terug_mag(0, 0.0) and not EM.gloop_ring_terug_mag(1, 19.0) and EM.gloop_ring_terug_mag(1, 20.0), "gloop-les: na plat pas terug na 20 s weg")
+	# Iris #429: oude save, 30 s niets op graven of val, ring aan: eerst één keer de Gloop-les
+	ok(EM.gloop_tussen_mag(true, EM.GRAAF, EM.GLOOP_TUSSEN_S, false, 0, true) and EM.gloop_tussen_mag(true, EM.VAL, 40.0, false, 0, true), "gloop tussendoor: oude save na 30 s stil")
+	ok(not EM.gloop_tussen_mag(true, EM.GRAAF, EM.GLOOP_TUSSEN_S - 1.0, false, 0, true) and not EM.gloop_tussen_mag(false, EM.GRAAF, 99.0, false, 0, true), "gloop tussendoor: niet vóór 30 s en niet bij een nieuwe speler")
+	ok(not EM.gloop_tussen_mag(true, EM.GRAAF, 99.0, true, 0, true) and not EM.gloop_tussen_mag(true, EM.GRAAF, 99.0, false, 1, true) and not EM.gloop_tussen_mag(true, EM.GRAAF, 99.0, false, 0, false), "gloop tussendoor: niet na klik, niet twee keer, niet zonder ring")
 	ok(EM.welkom_s(true) >= 6.0 and EM.welkom_s(false) == EM.WELKOM_S, "welkom: oude save 6 s (venster tekent de eerste 1 tot 2 s nog niet)")
 	# #368 (speeltest Thijs 28 nov): een oude save krijgt de les één keer opnieuw, zonder kijkstap; een nieuwe niet twee keer
 	ok(EM.begin_uit_save({}) == EM.WELKOM and EM.opnieuw_uit_save({}), "les opnieuw: save zonder uitleg_v begint bij het welkom")
