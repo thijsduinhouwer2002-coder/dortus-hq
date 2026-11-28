@@ -49,3 +49,15 @@ def toets(stap, eigen):
         stap(f"{deel.lower()} met de cursor op de as van een laagpoly been {p}: Hinge placed",
              uitslag == {"FINISHED"} and a is not None and b is not None and b.get("cj_soort") != "KOGEL",
              f"{uitslag} {melding} delen {[o.name for o in bpy.data.objects if o.get('cj_deel')]}")
+    # Kan-punt automatische keurder 20:12: een cursor echt buiten het been houdt de eerlijke melding.
+    _been()
+    c = bpy.context.scene.cursor
+    c.location = (40.0, 0.0, -100.0)  # 41,4 mm naast de as, straal 21 mm
+    c.rotation_mode = "QUATERNION"
+    c.rotation_quaternion = Vector((0, 0, 1)).to_track_quat("Z", "Y")
+    try:
+        uitslag, melding = bpy.ops.click_joints.plaats_preset(deel="KNEE"), ""
+    except RuntimeError as fout:
+        uitslag, melding = {"CANCELLED"}, str(fout).strip()
+    stap("knie met de cursor buiten het been: geen gewricht", uitslag != {"FINISHED"}
+         and bpy.data.objects.get("been_A") is None, f"{uitslag} {melding}")

@@ -36,7 +36,9 @@ def toets(stap, eigen):
          and bpy.ops.click_joints.zet_om_mm.poll())
     uitslag = bpy.ops.click_joints.zet_om_mm()
     omgezet = list(sc.get("cj_schaal_omgezet", []))
-    melding = (f"the mesh now measures {schaal.maat_mm(ob, sc):.1f} mm (was {omgezet[0]:.4g} mm)"
+    # De operator schrijft "(was {oud:.4g} mm)" met oud = schaal.maat_mm(...), dus een Maat; in de .blend staat een
+    # gewone float, daarom hier opnieuw als Maat (zoals de operator hem had).
+    melding = (f"the mesh now measures {schaal.maat_mm(ob, sc):.1f} mm (was {lm.Maat(omgezet[0]):.4g} mm)"
                if len(omgezet) == 2 else "")
     oud = f"{lm.Maat(omgezet[0]):.4g}" if omgezet else ""
     stap(f"Convert to mm werkt en zegt 'was 238,000 mm': {uitslag} {omgezet} '{oud}'",
