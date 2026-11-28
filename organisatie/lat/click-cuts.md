@@ -100,3 +100,4 @@ Alles met curl gelezen op 28 nov ±15:20 NL (GEZIEN).
 
 ## Ons voordeel
 Eén knop en alles past op jouw bed, met pennen die passen omdat je eerst het proefblokje met je eigen pen print, en een nummer op elk deel.
+- **MoldForge** (gratis mallenmaker op extensions.blender.org, 7.843 downloads, 5 reviews, alle 5 sterren, 87 versies in 5 maanden, GEZIEN 28 nov; `organisatie/lat/broncode/moldforge.md`): schrijft nooit een kapot deel (elk deel waterdicht en één stuk, anders zegt hij welk en wat te doen), en een mislukte bouw probeert zelf de volgende instelling tot er een goed resultaat is. Voor ons: Export waarschuwt niet bij rode stukken (#440), en dezelfde ladder past op #426. De maker beantwoordt reviews punt voor punt met het versienummer van de fix: zo doen wij het ook.

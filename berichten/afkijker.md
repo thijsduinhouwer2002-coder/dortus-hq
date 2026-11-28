@@ -36,3 +36,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 28 nov ±08:00 #323: moets M1 (bundel $34 onder los) en M2 (één prijsregel 10 verkopen + 3 beoordelingen, Studio Click Cuts $59) van Daan verwerkt in deel 3, nakeuring #365.
 - 28 nov ±15:35 #396: gratis versies en Extensions-regels in lat click-cuts, advies Lite in hoofdchat.md.
 - 28 nov ±21:55 #20: EasySlice Print uitgeplozen (`organisatie/lat/broncode/easyslice-print.md`), Draw cut-diepte als #422 bij Productbouwer.
+- 28 nov ±22:55 #20: MoldForge uitgeplozen (`organisatie/lat/broncode/moldforge.md`), Export zonder waarschuwing bij rode stukken als #440 bij Productbouwer, ladder bij #426.
