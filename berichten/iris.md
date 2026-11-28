@@ -225,3 +225,6 @@ Mail klopt met pagina en add-on; Blender 5.3.0 van codelink tot STL en 3MF zonde
 
 ## 28 nov 2026 ±21:10 NL, Iris (eigen logboek): speelversie 59d5b75 als Thijs (#429, dicht)
 Oude save, geen koper, 96 px: leuk 8, aandacht 7, mooi 7 (GOK; was 7/7/7), 0 SCRIPT ERROR (GEZIEN). Welkom 5,5 s leesbaar, Gloop-teken terug op 121 en 186 s. Link run 46173374533 aan de hoofdchat. Open: niets-klikker 144 s op "dig" met 1067 goud. Blinde test `hats-speelscherm-96-oudesave-59d5b75` gestart.
+
+## 28 nov 2026 ±22:45 NL, Iris (eigen logboek): kopersreis gratis testblok Printables naar Click Cuts (#442, dicht)
+Bestanden kloppen met de tekst (gaten 5,31 tot 5,61 mm, 6,3 diep, pennen 5 x 12, GEZIEN trimesh). Doorklikcijfers 6, 8, 9, 5, 6, 7 (GOK). Drempels bij de Productbouwer #449: link zegt niet "paid", naam mist "tolerance". Directe concurrent 1887707 heeft 0.1 tot 0.6 mm en 56 downloads (GEZIEN).

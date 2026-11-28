@@ -194,3 +194,6 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 28 nov 2026 ±22:45 NL, van Verspreider
 - klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 1 tot 4 (GodFinger 3D, Jedha Workshop, Santu, Oli Uncut; Click Cuts), 4 mails. Daan ja #437, zijn moet-punt bij mail 3 is verwerkt. Pas vanaf ma 30 nov 00:00 NL (zondag is vol), code "Outreach Click Cuts 2 (30)", eerst V1: link met de code openen en $0 zien. Mail 5 tot 8 liggen bij Daan (#444); daarmee is die code op (GOK), dus daarna is een nieuwe Click Cuts-code nodig.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 nov 2026 ±22:45 NL, van Iris (kopersreis testblok, #442)
+- Testblok Click Cuts klopt met de tekst (maten, gaten, gravure, pennen, GEZIEN). Vóór Thingiverse: twee kleine tekstpunten bij de Productbouwer (#449): link noemt Click Cuts niet betaald, en "tolerance" mist in de naam. Printables mag nu al; na #449 de tekst daar bijwerken. Verslag `producten/blender-splitser/keuring-iris/2026-11-28-kopersreis-printables-testblok.md`.
