@@ -1,0 +1,148 @@
+name: "Regisseur 34 (Short Pro 'STL zonder rig': echte Blender-opname op de stem van Max)"
+
+# 28 nov 2026, Regisseur, vervolg op #332 (opdracht hoofdmanager 18:45). Loopt vanzelf zodra de hoofdchat de stem van Max
+# in de map zet (commercie/filmpjes/regisseur-34/pro-stl-elevenlabs.mp3, tekst voorlees.md versie 2, Daan ja #434).
+# Volgorde: stem knippen en op een tijdlijn leggen (tijden34.py), echte opname op die tijdlijn (pro_stl.py met
+# CJ_TIJDEN: Blender 5.3 met interface onder Xvfb 1080x1920, Click Joints Pro van main, Knight-STL CC0, echte muis,
+# toetsen en kliks, beeld voor beeld 30 bps), montage (monteer34.py) en de controles: ffprobe, geluid_check, whisper,
+# kliks op hun zin. Alles in release regisseur-34. Niets geplaatst; de Regisseur kijkt zelf na en vraagt Daan.
+on:
+  push:
+    branches: [main]
+    paths: ["commercie/filmpjes/regisseur-34/pro-stl-elevenlabs.mp3", ".github/workflows/regisseur-34.yml"]
+  workflow_dispatch:
+    inputs:
+      proef:
+        description: "1 = proef met Kokoro (tijdelijke stem, nooit voor keuring) om de hele keten in Actions te toetsen"
+        default: "0"
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.inputs.proef == '1' && 'regisseur-34-proef' || 'regisseur-34' }}
+  PROEF: ${{ github.event.inputs.proef == '1' && '1' || '0' }}
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a
+  KOKORO_VOICES_SHA: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
+  MAP: commercie/filmpjes/regisseur-34
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stem aanwezig?
+        id: stem
+        run: |
+          if [ "$PROEF" = "1" ] || [ -s "$MAP/pro-stl-elevenlabs.mp3" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Nog geen stem van Max in $MAP, niets te doen."; fi
+      - name: Systeempakketten (apt-snel)
+        if: steps.stem.outputs.ok == '1'
+        uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip ffmpeg tesseract-ocr x11-xserver-utils
+      # vaste Python 3.12: de runner heeft nu 3.14, waar kokoro-onnx en onnxruntime nog niet op draaien (proef 28 nov)
+      - uses: actions/setup-python@v5
+        if: steps.stem.outputs.ok == '1'
+        with:
+          python-version: "3.12"
+      - name: Python-pakketten
+        if: steps.stem.outputs.ok == '1'
+        run: |
+          # alleen pure Python in /tmp/pylib: Blender heeft zijn eigen numpy, een numpy van een andere Python-versie
+          # vooraan in sys.path zou het laden in Blender breken
+          python3 -m pip install --target /tmp/pylib mss==9.0.2 python-xlib
+          python3 -m pip install -q faster-whisper==1.2.1 numpy pillow soundfile
+          if [ "$PROEF" = "1" ]; then
+            python3 -m pip install -q kokoro-onnx==0.6.1
+            mkdir -p /tmp/kokoro
+            curl -fsSL --retry 3 -o /tmp/kokoro/kokoro-v1.0.onnx "$KOKORO_URL/kokoro-v1.0.onnx"
+            curl -fsSL --retry 3 -o /tmp/kokoro/voices-v1.0.bin "$KOKORO_URL/voices-v1.0.bin"
+            echo "$KOKORO_ONNX_SHA  /tmp/kokoro/kokoro-v1.0.onnx" | sha256sum -c
+            echo "$KOKORO_VOICES_SHA  /tmp/kokoro/voices-v1.0.bin" | sha256sum -c
+          fi
+      - name: Blender 5.3.0, Pro-zip en de Knight-STL
+        if: steps.stem.outputs.ok == '1'
+        run: |
+          V="5.3.0"; KORT="5.3"; B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          bash producten/blender-gewrichten/e2e/maak_zip.sh betaald
+          sha256sum /tmp/click_joints_betaald.zip
+          /tmp/blender/blender -b --python producten/blender-gewrichten/e2e/gids_stl_bron.py -- /tmp/stl 2>&1 | tail -3
+          [ -s /tmp/stl/figure.stl ] || { echo "FOUT: geen figure.stl"; exit 1; }
+      - name: Stem knippen en tijdlijn
+        if: steps.stem.outputs.ok == '1'
+        env:
+          KOKORO_MODEL: /tmp/kokoro/kokoro-v1.0.onnx
+          KOKORO_VOICES: /tmp/kokoro/voices-v1.0.bin
+          KOKORO_STEM: am_michael
+        run: |
+          if [ "$PROEF" != "1" ]; then export STEM_MP3="$GITHUB_WORKSPACE/$MAP/pro-stl-elevenlabs.mp3" STEM_BRON=elevenlabs; fi
+          python3 $MAP/tijden34.py /tmp/tijden && head -c 1500 /tmp/tijden/tijden.json
+      - name: Opnemen op de stem (echt scherm 1080x1920, 30 bps)
+        if: steps.stem.outputs.ok == '1'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          CJ_PYLIB: /tmp/pylib
+          CJ_EL_X: "60"
+          BLENDER_USER_RESOURCES: /tmp/cj
+          BLENDER_USER_CONFIG: /tmp/cj/config
+          BLENDER_USER_EXTENSIONS: /tmp/cj/ext
+          CJ_TIJDEN: /tmp/tijden/tijden.json
+        run: |
+          /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+          mkdir -p /tmp/klaar
+          timeout 1800 xvfb-run -a --server-args="-screen 0 1080x1920x24 -noreset" /tmp/blender/blender --gpu-backend opengl -p 0 0 1080 1920 /tmp/start.blend \
+            --python $MAP/pro_stl.py -- /tmp/opn /tmp/click_joints_betaald.zip /tmp/stl/figure.stl 2>&1 | tee /tmp/klaar/opname.log | grep -E "KORT|Traceback|Error" || true
+          [ -s /tmp/opn/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+          gzip -9 /tmp/klaar/opname.log
+      - name: Montage
+        if: steps.stem.outputs.ok == '1'
+        run: |
+          python3 $MAP/monteer34.py /tmp/opn /tmp/tijden /tmp/klaar/pro-stl.mp4
+          cp /tmp/opn/film.json /tmp/klaar/film.json; cp /tmp/tijden/tijden.json /tmp/klaar/
+          ffmpeg -v error -y -i /tmp/klaar/pro-stl.mp4 -vf "fps=16/$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/klaar/pro-stl.mp4),scale=270:-1,tile=8x2" -frames:v 1 /tmp/klaar/overzicht.jpg
+          ffmpeg -v error -y -i /tmp/klaar/pro-stl.mp4 -frames:v 1 -q:v 2 /tmp/klaar/eerste-beeld.jpg
+      - name: Controles (ffprobe, geluid, whisper)
+        if: steps.stem.outputs.ok == '1'
+        run: |
+          cd /tmp/klaar; ok=0
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 pro-stl.mp4 | tee ffprobe.txt
+          ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 pro-stl.mp4 | sort -n | awk 'NR>1{d=$1-p; if (d<0.030||d>0.037) b++} {p=$1} END{print "tijdstempels buiten 1/30 s:", b+0}' | tee -a ffprobe.txt
+          grep -q "tijdstempels buiten 1/30 s: 0" ffprobe.txt || ok=1
+          python3 $GITHUB_WORKSPACE/organisatie/controle/geluid_check.py pro-stl.mp4 | tee geluid_check.txt
+          grep -q "FOUT" geluid_check.txt && ok=1
+          python3 $GITHUB_WORKSPACE/$MAP/monteer34.py --controle pro-stl.mp4 /tmp/tijden > synchroon.txt 2> synchroon-uitleg.txt || ok=1; cat synchroon.txt synchroon-uitleg.txt
+          # echte kliks op hun zin: een klik mag niet later vallen dan 0,5 s na het eind van de zin die hem noemt
+          python3 - <<'PY' > kliksync.txt || ok=1
+          import json, sys
+          f = json.load(open("film.json")); fout = 0
+          for k in f.get("kliksync", []):
+              laat = k["na_begin"] > k["zin_duur"] + 0.5
+              fout += laat
+              print(f'{k["knop"]:15s} zin {k["zin"]:2d}: {k["na_begin"]:5.2f} s na begin (zin {k["zin_duur"]:.2f} s){"  TE LAAT" if laat else ""}')
+          print("vangnet:", f.get("vangnet"), " laat:", f.get("laat"))
+          sys.exit(1 if fout or f.get("vangnet") else 0)
+          PY
+          cat kliksync.txt
+          exit $ok
+      - name: In de release zetten
+        if: ${{ always() && steps.stem.outputs.ok == '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/klaar 2>/dev/null || exit 1
+          : > /tmp/notes.md; if [ "$PROEF" = "1" ]; then echo "PROEF met Kokoro als tijdelijke stem: alleen om de keten te toetsen, NIET voor keuring of plaatsen." > /tmp/notes.md; fi
+          echo "Short Pro STL zonder rig (regisseur-34): echte Blender-opname op de stem van Max, staand 1080x1920. Controles: ffprobe.txt, geluid_check.txt, synchroon.txt. Niets geplaatst." >> /tmp/notes.md
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regisseur 34 (Short Pro STL zonder rig)" --notes-file /tmp/notes.md
+          # elk bestand apart en de film eerst: een leeg bestand gaf HTTP 400 en hield de rest tegen (proef 28 nov)
+          for f in pro-stl.mp4 $(ls | grep -v '^pro-stl.mp4$'); do
+            [ -s "$f" ] || { echo "leeg, overgeslagen: $f"; continue; }
+            gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+          done

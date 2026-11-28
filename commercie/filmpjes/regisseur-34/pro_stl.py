@@ -28,7 +28,9 @@ os.makedirs(MAP, exist_ok=True)
 UI = float(os.environ.get("CC_UI", "1.8"))
 PANEEL = int(os.environ.get("CC_PANEEL", "470"))
 FPS = 30
-film = {"fps": FPS, "delen": {}, "kliks": [], "metingen": {}, "vangnet": [], "echt": True}
+film = {"fps": FPS, "delen": {}, "kliks": [], "metingen": {}, "vangnet": [], "laat": [], "echt": True}
+# stem eerst (zoals regisseur-32): met CJ_TIJDEN wacht elke echte klik op zijn zin uit tijden.json (tijden34.py)
+TIJDEN = json.load(open(os.environ["CJ_TIJDEN"])) if os.environ.get("CJ_TIJDEN") else None
 D = xdisplay.Display()
 MUIS = {"x": 300, "y": 1100}
 K = {"n": 0, "rec": False, "haken": [], "ff": None, "sct": None, "muis": None}
@@ -181,6 +183,45 @@ def sleep_middel(dx, dy, duur):
     yield glij(MUIS["x"] + dx, MUIS["y"] + dy, duur, boog=0.25)
     xknop(2, False)
     yield 1.0 / FPS
+
+
+def sleep_pan(dx, dy, duur):
+    """Weergave schuiven zoals een gebruiker: Shift vast, middelste muisknop vast, muis opzij, los."""
+    code = D.keysym_to_keycode(XK.string_to_keysym("Shift_L"))
+    xtest.fake_input(D, X.KeyPress, code)
+    D.sync()
+    yield 2.0 / FPS
+    xknop(2, True)
+    yield 1.0 / FPS
+    yield glij(MUIS["x"] + dx, MUIS["y"] + dy, duur, boog=0.2)
+    xknop(2, False)
+    yield 1.0 / FPS
+    xtest.fake_input(D, X.KeyRelease, code)
+    D.sync()
+    yield 1.0 / FPS
+
+
+def wacht(doel, label=""):
+    if tijd() > doel + 0.4:
+        film["laat"].append([label, round(tijd() - doel, 2)])
+    if tijd() < doel - 1.0 / FPS:
+        yield doel - tijd()
+
+
+def op(zin, na=0.0):
+    """Wacht tot `na` s na het begin van zin `zin` (alleen met CJ_TIJDEN; zonder: korte vaste rust)."""
+    if TIJDEN:
+        yield from wacht(TIJDEN["zinnen"][zin - 1]["begin"] + na, f"zin {zin}{na:+.1f}")
+    else:
+        yield 0.3
+
+
+def sync(naam, zin):
+    """Hoe ver na het begin van zin `zin` een echte klik viel, voor de controle in de workflow."""
+    if TIJDEN:
+        z = TIJDEN["zinnen"][zin - 1]
+        film.setdefault("kliksync", []).append({"knop": naam, "zin": zin, "na_begin": round(tijd() - z["begin"], 2),
+                                                "zin_duur": round(z["eind"] - z["begin"], 2)})
 
 
 # ---------------------------------------------------------------- scherm en scène
@@ -427,22 +468,26 @@ def verloop():
     van = rv.view_rotation.copy()
     naar_rot = Quaternion((0, 0, 1), math.radians(0)) @ Quaternion((1, 0, 0), math.radians(84))
     yield anim(0.6, lambda e: setattr(rv, "view_rotation", van.slerp(naar_rot, e)))
-    yield 1.4
-    # zin 3: Shift + rechtsklik op de knie
-    deel("knie_cursor")
+    yield 0.6
+    # eind zin 2: figuur aanklikken, dan zijn de knoppen actief
+    yield from op(3, -0.9)
     teken()
-    act = yield from klik_op(KNIE + Vector((0, 0, 14)), "been")   # figuur kiezen, dan zijn de knoppen actief
+    act = yield from klik_op(KNIE + Vector((0, 0, 14)), "been")
     if act is None:
         film["vangnet"].append("figuur kiezen")
-    yield 0.35
+    # zin 3: "Shift and right click on the knee"
+    yield from op(3, 0.45)
+    deel("knie_cursor")
     teken()
     p = scherm_punt(tuple(KNIE))
     film["metingen"]["cursor_knie"] = yield from shift_rechts(p)
+    sync("Shift+rechts knie", 3)
     if abs(sc.cursor.location.z - KNIE.z) > 12:
         film["vangnet"].append("cursor knie")
-    yield 1.6
-    # zin 4: Knee
+    # zin 4: "Now click Knee"
+    yield from op(4, 0.3)
     yield from druk("Knee")
+    sync("Knee", 4)
     yield 0.25
     d = delen()
     film["metingen"]["knee_delen"] = len(d)
@@ -453,25 +498,36 @@ def verloop():
         for o in d:
             o.color = srgb(KLEUR)   # zelfde kleur als de figuur (alleen weergave)
         film["metingen"]["knee_regel"] = d[0].get("cj_gewrichten")
-    yield 1.4
-    # zin 5: muis wijst de regel in de lijst aan
+    # zin 5: muis wijst in het paneel "Bends 0° to ..." aan
+    yield from op(5, 0.0)
     teken()
-    q = ocr("Knee", laatste=True)
+    q = ocr("Bends") or ocr("Knee", laatste=True)
     if q:
-        yield from naar(q[0] + 60, q[1], 0.5)
+        yield from naar(q[0] + 40, q[1], 0.45)
+    else:
+        film["vangnet"].append("regel bends")
     deel("lijst")
-    yield 2.4
-    # zin 6: klik op de arm, Shift + rechtsklik op de elleboog, Elbow
+    yield 1.1
+    # nog in zin 5: de hand schuift de weergave (Shift + middelste knop) zodat het label van de elleboog straks heel
+    # in beeld staat (Daan #434: "Elbow 0-13" viel half buiten de rand)
+    w = rect("WINDOW")
+    yield from naar(w[0] + int(w[2] * 0.6), w[1] + int(w[3] * 0.45), 0.35)
+    yield from sleep_pan(-int(os.environ.get("CJ_PAN", "110")), 0, 0.5)
+    # zin 6: "Elbow? Click the arm, then the same two steps."
     arm = ELLEBOOG + Vector((-18, -6, 2))
+    yield from op(6, 0.55)
     act = yield from klik_op(arm, "arm")
+    sync("klik arm", 6)
     if not act or act.get("cj_deel") is None:
         film["vangnet"].append("arm kiezen")
-    yield 0.4
+    yield 0.2
     teken()
     film["metingen"]["cursor_elleboog"] = yield from shift_rechts(scherm_punt(tuple(ELLEBOOG + Vector((0, -10, 0)))))
-    yield 0.5
+    sync("Shift+rechts elleboog", 6)
+    yield 0.15
     n_voor = len(delen())
     yield from druk("Elbow")
+    sync("Elbow", 6)
     yield 0.25
     film["metingen"]["elbow_delen"] = [n_voor, len(delen())]
     if len(delen()) != n_voor + 1:
@@ -479,13 +535,29 @@ def verloop():
     for o in delen():
         o.color = srgb(KLEUR)
     deel("elbow")
-    yield 1.0
-    # zin 7 en 8: rondkijken
+    # label van de elleboog heel in beeld? (rechts van het label moet binnen de weergave vallen)
+    pe = scherm_punt(tuple(ELLEBOOG))
+    w = rect("WINDOW")
+    film["metingen"]["elleboog_scherm"] = [pe, w[0] + w[2]] if pe else None
+    # zin 7: "Print the Fit test strip first": muis naar de knop Fit test: hinge in het paneel (niet klikken)
+    yield from op(7, 0.2)
+    teken()
+    q = ocr("test hinge") or ocr("fit test", laatste=True)
+    film["metingen"]["fit_test_knop"] = q
+    if q:
+        yield from naar(*q, 0.5)
+        deel("fit test")
+    # zin 8: rondkijken tot het eind
+    yield from op(8, -0.3)
+    w = rect("WINDOW")
     yield from naar(w[0] + int(w[2] * 0.55), w[1] + int(w[3] * 0.55), 0.3)
-    yield from sleep_middel(-170, 0, 2.2)
+    yield from sleep_middel(-150, 0, 2.0)
     yield 0.2
-    yield from sleep_middel(-120, 0, 2.0)
-    yield 0.3
+    yield from sleep_middel(-110, 0, 1.8)
+    if TIJDEN:
+        yield from wacht(TIJDEN["lengte"] + 0.2, "eind")
+    else:
+        yield 0.3
     deel("eind")
     einde_opname()
     film["metingen"]["delen_na"] = len(delen())
