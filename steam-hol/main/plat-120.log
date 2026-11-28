@@ -1,27 +1,28 @@
-HOL balk gestart, pid 1760, hoogte 120
+HOL balk gestart, pid 3548, hoogte 120
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1795896550
+HOL zaad 1795897604
 HOL balk aan
 HOL grond zacht
 HOL plat zonder regel (2 keer gemeld)
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vallen (Kobus)
-HOL held binnen: Kobus
+HOL begin: vallen (Jop)
+HOL held binnen: Jop
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Kobus knocks first. Polite.
+HOL kroniek 2.5 (wacht 0.5): Jop has a map. It is wrong.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Kobus knocks first. Polite.
-HOL kroniek 7.3 (wacht 0.0): Kobus found the Spike Pit. Hard. +9
+HOL kroniek zelfde held vervangen: Jop has a map. It is wrong.
+HOL kroniek 7.3 (wacht 0.0): Jop took the short way down. +9
 HOL zicht 7.4 0
-HOL begin: vluchten (Merel)
-HOL held binnen: Merel
-HOL zicht 8.5 1
+HOL begin: vluchten (Kobus)
+HOL held binnen: Kobus
+HOL zicht 8.3 1
 HOL uitleg stap 2 t=8.9 Click the dirt to dig.
 HOL kroniek 9.8 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=148 script_ms=2790
-HOL leven stofje t=11.4 x=72 y=26
-HOL kroniek vervallen 11.4: Merel is here for your gold.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=84 script_ms=607
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=2017
+HOL kroniek vervallen 11.3: Kobus is here for your gold.
+HOL leven vleermuis t=12.6 x=88 y=28
+HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=84 script_ms=525
+HOL leven stofje t=22.3 x=72 y=26
 HOL einde na 24 s, fps=12, goud=29, terugkomers=0
