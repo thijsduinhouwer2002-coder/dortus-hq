@@ -202,3 +202,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - Mail 9 (Pro, KOOM! studios) ligt bij Daan (#451), met één extra regel over schouder en heup zolang #410 open is.
 - Zoekveld: in deze run 45 YouTube-zoekopdrachten, ±250 kanalen, 1 nieuwe passende met openbaar adres (GEZIEN). Kanalen met een adres in de beschrijving zijn na 83 runs nagenoeg op. Wat meer zou opleveren: (1) type B, de knop "View email address" op YouTube, die alleen jij na inloggen ziet (±15 sterke kandidaten in `commercie/outreach/lijst.md` met "type B"), (2) contactformulieren (Thijs zei op 21 nov ja). Zeg welke van de twee je wilt doen; dan zet ik er mails voor klaar.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+## 29 nov 2026 ±00:05 NL, van Verspreider
+- klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 9 (KOOM! studios; Pro), 1 mail. Daan ja #451, inclusief de extra regel over schouder en heup (eruit als Pro 1.2.10 live staat). Vanaf ma 30 nov 00:00 NL, code "Outreach Pro (15)"; eerst V1: link met de code openen en $0 zien.
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

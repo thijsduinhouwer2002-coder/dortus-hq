@@ -2,7 +2,7 @@
 
 Door de Verspreider, za 28 nov 2026 ±21:30 NL (run 81). Niets verstuurd, niemand benaderd. Naam met `-codes` omdat `bundel-2026-11-30.md` een oude bundel van 26 nov is (Stack Exchange, Katsby, 3D Jesus); die laat ik staan. Zondag 29 nov is vol (30 van 30), dus dit is de dagbundel van maandag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: nakeuring in #451 (label daan).
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: nakeuring in #453 (label daan).
 
 **Voor de hoofdchat:**
 - Versturen vanaf ma 30 nov 00:00 NL (dagteller van maandag).
@@ -206,3 +206,72 @@ Dortus, dortus.com
 - Adres wel, past niet of al eerder afgewezen: Austin's Lab (flexi via MakerWorld, al afgewezen 26 nov), CNC Bratan (al twee keer afgewezen), Ashe's Crafting Corner (schildert geprinte beelden, al afgewezen), Old Painter Man (5,19K, schildert beelden, splitst niet zelf), Tiny Motion (klei, geen printen), Cc0hort (Plasticity, nu vingerboardmallen), Maple's Minimart (werkt in ZBrush, niet Blender: reserve vervalt), nian (77K, print figuren van anderen), Aka (99K, tekenaar), svv art (166K, te groot), The Dynamic Family (familiekanaal, alleen PayPal-adres), Kurachocolat (BJD in Blender, maar 27 abonnees).
 - Sterk maar geen openbaar adres (type B): 3D Print Therapy (7,66K, print Titanfall-mechs BT-7274 en Ronin: Click Cuts), Sonia Verdu (4,69K, ontwerpt printbare BJD "Safira", site soniaverdu.es gaf 502), Mofutora Modeling (2,61K, animefiguren in Blender), Desktop Vandals (site niet bereikbaar).
 - Conclusie: YouTube-kanalen met een openbaar adres die passen zijn na 83 runs nagenoeg op (GEZIEN: 45 zoekopdrachten, 1 nieuwe mail). Zie bericht aan de hoofdchat.
+
+
+## Aanvulling run 84, zo 29 nov ±00:00 tot 00:30 NL (Pro)
+Click Cuts-code 2 is op (GOK) en er is nog geen code 3 gemeld, dus alleen Pro. `[CODE]`: "Outreach Pro (15)"; na mail 9 nog ±11 over (GOK: 3 zondag plus 1 KOOM!). #410 is nog open en live staat Pro 1.2.8 (curl ±00:20 NL), dus de extra regel over schouder en heup uit #451 (Daan ja) staat ook in deze drie; eruit als 1.2.10 live staat. Live pagina Pro nagekeken (curl ±00:20 NL): "printable, poseable figure", "end stop", "ball joint at the shoulders, hips and neck", "millimetres", "degrees", "3D cursor on a knee", "STL or 3MF", "Fit test strip". Nieuwe hoek: docenten en makers die in het Spaans lesgeven over Blender voor 3D-printen (zoekopdrachten in het Spaans en Portugees). Niet gevonden in `lijst.md`, `geplaatst.md` of een eerdere bundel op naam en handle (grep ±00:25 NL); ZeroDotCMD stond op 26 nov als type B (alleen YouTube-knop) en is nooit gemaild (niet in `geplaatst.md`); nu staat er een zakelijk adres op zijn eigen site.
+
+## 10. ZeroDotCMD · [kanaal](https://www.youtube.com/@zerodotcmd), 15,1K abonnees (DERDEN, YouTube, 29 nov), zerodotcmd.com
+Waarom: "How To Design Articulating 3D Prints! Blender Tutorial!" (oEmbed GEZIEN) en "You've Been Lied To About Blender for 3D Printing" (21 dec 2025, kanaalfeed). Ontwerpt zelf beweegbare prints in Blender: Pro, sterk. Let op: zijn laatste video's (2026) zijn vooral reviews van printers en gereedschap; laatste upload 14 aug (kans kleiner, GOK). Geen persoonsnaam gezien, dus "Hi there". Adres: op https://zerodotcmd.com/contact, blok "Business & Sponsorships" ("Brand deals, partnerships, and sponsorship inquiries. Reach out directly via email.").
+
+Onderwerp: `Your articulating prints tutorial: free Click Joints Pro license`
+```
+Hi there,
+
+Your Blender tutorial on designing articulating 3D prints (https://www.youtube.com/watch?v=y05kcJ8v_Y4) is one of the few clear videos on that topic, and it is why I'm writing.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different. For a shoulder or hip without a rig, put the 3D cursor inside the arm or leg, not on the surface.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 11. Dam · [kanaal](https://www.youtube.com/@ThisIsDam), 25,7K abonnees (DERDEN, YouTube, 29 nov), Spaanstalig
+Waarom: geeft een Udemy-cursus over gestileerd modelleren in Blender voor 3D-printen (link in de kanaalbeschrijving), video "Como ESCULPIR en BLENDER 2025 para IMPRESION 3D" (oEmbed GEZIEN), en net "Hice un diorama de CHUCKY con una mini lámpara que sí funciona" (28 nov, oEmbed GEZIEN). Maakt figuren in Blender en print ze: Pro, middelmatig tot sterk (zijn figuren zijn tot nu toe vaste beelden; de mail vraagt alleen of een poseerbare versie hem trekt). Naam Dam: kanaalbeschrijving ("I'm Dam"). Adres: in de kanaalbeschrijving, regel "📩 Contact" (https://www.youtube.com/@ThisIsDam/about).
+
+Onderwerp: `Your Chucky diorama: free Click Joints Pro license`
+```
+Hi Dam,
+
+Your Chucky diorama with a working mini lamp (https://www.youtube.com/watch?v=EiTjzBr61bg), after your video on sculpting in Blender for 3D printing, made me wonder what one of your characters would be like as a poseable figure.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different. For a shoulder or hip without a rig, put the 3D cursor inside the arm or leg, not on the surface.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 12. Alejandro de Costas · [kanaal](https://www.youtube.com/@AlejandrodeCostas), 16,3K abonnees (DERDEN, YouTube, 29 nov), Spaanstalig
+Waarom: Blender-docent met wekelijkse lessen (kanaalfeed: anatomie, retopologie, UV, personages); video "Curso de cómo hacer personajes de anime en Blender para impresión 3D - Tutorial figura chica manga" (oEmbed GEZIEN). Leert mensen een animepersonage in Blender maken om te printen: Pro, sterk. Naam Alejandro: kanaalnaam. Adres: in de kanaalbeschrijving, regel "Contacto" (https://www.youtube.com/@AlejandrodeCostas/about).
+
+Onderwerp: `Your anime figure course: free Click Joints Pro license`
+```
+Hi Alejandro,
+
+Your course on making an anime character in Blender for 3D printing (https://www.youtube.com/watch?v=c6li-s4Ds1g) builds a manga girl figure to print, and it made me think of the step after that: a version of her that can pose.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different. For a shoulder or hip without a rig, put the 3D cursor inside the arm or leg, not on the surface.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 84, ±180 kanalen en ±150 Printables-makers uit 30 zoekopdrachten)
+- Adres wel, past niet: How To by Lou (algemene techniek, figuur uit een foto), 3Dprintstudiobr (adres is een betaalsleutel, geen contact), Shnoudles (knuffels), tresdglasses en Alinwan Studios (Blender zonder printen), Eon3d_ (vaste chibi-prints op Printables), marjers (softwarebouwer met massamodellen), Kurachocolat (27 abonnees, al afgewezen).
+- Geen openbaar adres: Sonia Verdu (site werkt weer, maar alleen een contactformulier), jason welsh / nerditorium (2,7K, "Blender for 3D Printing: The Ball Joint Example": past precies), The Parabox (20,5K, Blender en Lychee), soozafone (Dummy 13, ontwerpt in CAD), PeterFarell (Blender-docent op Printables), Mokuna Choi (site verlopen), AngelMaker (33,4K, filament-actiefiguren), Kathy Millatt (dioramas: reserve Click Cuts bij code 3, site kathymillatt.co.uk niet nagekeken).
+- La Biche-Renard (opleider, Fusion), See Learn (stop-motionstudio zonder printwerk), Evy Benita (illustrator): passen niet.
