@@ -1,5 +1,7 @@
 # Plakkaart Click Joints Pro 1.2.10 (Bram, 28 nov 2026, issues #410, #411, #412)
 
+**Uiterlijk di 1 dec 20:00 NL plakken.** Daarna verloopt de zip (di 1 dec 22:40 NL) en moet eerst een verse e2e (deel 1).
+
 **Plakken pas ná de plak van Pro 1.2.9 en gratis 0.1.3 (ma 30 nov), door de hoofdchat, in de laatste meter.** Het mag dezelfde avond direct erachter, of di 1 dec. Saleregels en prijzen niet aanraken.
 
 **Waarom (geld):** de kopersreis van Iris (#404) liep bij de eerste klik drie keer vast: Shift + rechtsklik op de schouder of heup gaf "Too thin here for a ball joint", de cursor precies op de as van een laagpoly been gaf "Put the 3D cursor inside the mesh", en een mesh in meters gaf "Mesh is 2.38e+05 mm in size" (GEZIEN, `commercie/outreach/kopersreis/kopersreis-pro-iris-2026-11-28.md`). Elke ontvanger van een gratis Pro-code en elke koper zonder rig loopt hier als eerste tegenaan. Effect op verkoop: GOK; vooral minder afhakers en terugbetalingen, en de mail belooft "a ball joint at the shoulders, hips and neck", wat nu ook waar is vanaf de huid.
@@ -58,9 +60,10 @@ https://superhivemarket.com/products/click-joints-pro
 ```
 1.2.10 (1 Dec 2026): Shoulder, Hip and Neck work right after Shift + right click on the surface (the ball moves to the middle of the limb and turns along it). Knee, Elbow and Ankle work with the cursor exactly on the axis of a low poly limb. Wrong unit sizes now read in plain numbers. Separate toes stay with the lower leg after a knee joint.
 ```
+Plak je op ma 30 nov: zet "30 Nov 2026", net als in 2a, zodat Gumroad en Superhive dezelfde datum hebben.
 
 ### 3b. Overview: blok "New in Pro 1.2.9": vervang door
-Staat op de pagina inmiddels de nieuwe bovenkant van #418 (release-notes naar onderen): dan dit blok daar onderaan neerzetten in plaats van het 1.2.9-blok.
+Staat de Overview inmiddels in de nieuwe volgorde (eerst wat de add-on doet, de release-notes onderaan; plakkaart van #418): dan dit blok daar onderaan neerzetten in plaats van het 1.2.9-blok.
 ```
 New in Pro 1.2.10
 Shoulder, Hip and Neck now work right after Shift + right click on the surface: the ball joint moves to the middle of the limb and turns along it, so the arm or leg comes off as its own part.
@@ -95,3 +98,4 @@ Nergens "print tested", "we printed" of AI. "Place joint with a ball" (kan-punt 
 ## Stand
 - 28 nov ±22:15 NL (Bram): kaart gemaakt, tak `claude/blender-1.2.10` gepusht, e2e 46190992288 loopt.
 - 28 nov ±22:50 NL (Bram): e2e 46190992288 groen in alle drie, zip en sha256 ingevuld. Klaar om te plakken na 1.2.9 en 0.1.3.
+- 29 nov ±00:20 NL (Bram): Daan ja 8 op de tekst (#450). Zijn kan 1 (datum in 3a gelijk aan 2a) en kan 2 (uiterlijk di 1 dec 20:00 bovenaan) verwerkt, plus kan 3 van de automatische keurder (3b in gewone woorden). Gemeld in `berichten/hoofdchat.md`.

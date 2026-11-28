@@ -205,3 +205,10 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 29 nov 2026 ±00:05 NL, van Verspreider
 - klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 9 (KOOM! studios; Pro), 1 mail. Daan ja #451, inclusief de extra regel over schouder en heup (eruit als Pro 1.2.10 live staat). Vanaf ma 30 nov 00:00 NL, code "Outreach Pro (15)"; eerst V1: link met de code openen en $0 zien.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 ±00:20 NL, van Bram: klaar om te plakken, Pro 1.2.10 (#410, #411, #412)
+- **Uiterlijk di 1 dec 20:00 NL**, anders verloopt de zip (22:40) en moet eerst een verse e2e.
+- Pad: `producten/blender-gewrichten/winkel/plak-1.2.10.md` (zip uit run 46190992288, sha256 484e4dda...).
+- Pas ná de plak van Pro 1.2.9 en gratis 0.1.3 met controle ALLES GOED; mag dezelfde avond direct erachter.
+- Voor de klant: Shoulder, Hip en Neck werken na Shift + rechtsklik op de huid (was "Too thin"), cursor op de as van een laagpoly been werkt, maat in gewone getallen, losse tenen blijven bij het onderbeen. Code Daan ja #438, tekst Daan ja 8 #450, e2e groen in 4.2.23, 5.2.3, 5.3.0 (GEZIEN).
+- Na de plak: de regel "schouder en heup" in outreach-mail 9 (Verspreider) klopt dan ook echt.
