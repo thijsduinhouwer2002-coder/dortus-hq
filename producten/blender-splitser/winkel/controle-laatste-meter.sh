@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Controle na het plakken van de plakkaart Click Cuts (Productbouwer, 27 nov 2026, issue #300).
-# Gebruik: bash producten/blender-splitser/winkel/controle-laatste-meter.sh <1|2|3>
+# Gebruik: bash producten/blender-splitser/winkel/controle-laatste-meter.sh <1|2|3|4>
 # Leest alleen openbare pagina's met curl. Geen inloggen, geen sleutel. Code 0 = alles GOED.
 set -u
 DEEL="${1:-}"
-case "$DEEL" in 1|2|3) ;; *) echo "Gebruik: $0 <1|2|3>"; exit 2 ;; esac
+case "$DEEL" in 1|2|3|4) ;; *) echo "Gebruik: $0 <1|2|3|4>"; exit 2 ;; esac
 UA="Mozilla/5.0"
 T=$(mktemp -d)
 haal() { curl -sL -A "$UA" "$2" -o "$T/$1.html" -w "%{http_code}" ; }
@@ -13,6 +13,9 @@ if [ "$DEEL" = 1 ]; then
   CODE[gumroad]=$(haal gumroad https://duinhouwer8.gumroad.com/l/click-cuts)
   CODE[hulp]=$(haal hulp https://dortus.com/click-cuts/)
   CODE[beeld]=$(curl -s -A "$UA" -o /dev/null -w "%{http_code}" https://dortus.com/click-cuts/draw-cut.jpg)
+elif [ "$DEEL" = 4 ]; then
+  CODE[gumroad]=$(haal gumroad https://duinhouwer8.gumroad.com/l/click-cuts)
+  CODE[hulp]=$(haal hulp https://dortus.com/click-cuts/)
 elif [ "$DEEL" = 2 ]; then
   CODE[shcuts]=$(haal shcuts https://superhivemarket.com/products/click-cuts)
   CODE[voor]=$(haal voor https://dortus.com/)
@@ -49,7 +52,7 @@ if deel == "1":
                      "from 0.10 mm for resin to 0.30 mm for TPU",
                      "Yes. Split to fit cuts along the X, Y and Z axes.", "dortus.com/click-cuts"],
                     ["Partly. Split to fit", "Free cut: an extra cut at any angle", "print tested"]),
-        ("hulp", ["Choose where it cuts: Draw cut", "click_cuts-1.1.0.zip", "draw-cut.jpg",
+        ("hulp", ["Choose where it cuts: Draw cut", "click_cuts-1.1.", "draw-cut.jpg",
                   "Yes. Split to fit cuts along the X, Y and Z axes."],
                  ["click_cuts-1.0.0.zip", "Partly. Split to fit", "print tested"]),
     ]
@@ -63,6 +66,13 @@ if deel == "1":
     if len(covers) > 1:
         zeg((covers[1].get("native_width"), covers[1].get("native_height")) == (1920, 1080),
             f"cover 2 is {covers[1].get('native_width')} x {covers[1].get('native_height')} (Draw your own cut is 1920 x 1080; met eigen ogen nakijken dat het dat beeld is)")
+elif deel == "4":
+    regels = [
+        ("gumroad", ["Draw cut:"], ["print tested"]),
+        ("hulp", ["click_cuts-1.1.1.zip", "Too big for your bed?",
+                  "Save your .blend (Ctrl+S), then click Export parts"],
+                 ["click_cuts-1.1.0.zip", "print tested"]),
+    ]
 elif deel == "2":
     regels = [
         ("voor", ["Click Cuts"], []),
@@ -75,8 +85,8 @@ elif deel == "2":
         f"Superhive Click Cuts is zichtbaar (code {codes.get('shcuts')}); 403 = nog niet goedgekeurd, deel 2 nog niet plakken")
 else:
     regels = [
-        ("shcuts", ["Draw cut", "1.1.0"], ["print tested"]),
-        ("docs", ["click_cuts-1.1.0.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
+        ("shcuts", ["Draw cut", "1.1.1"], ["print tested"]),
+        ("docs", ["click_cuts-1.1.1.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
         ("faq", ["Yes. Split to fit cuts along the X, Y and Z axes."], ["Partly. Split to fit"]),
     ]
 for n, moet, niet in regels:

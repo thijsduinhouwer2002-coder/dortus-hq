@@ -167,3 +167,9 @@ Voor Thijs, als hij de proef speelt: artifact 15275202528 van run 46175059673 (t
 
 ## 28 nov 2026 ±20:20 NL, van Verspreider
 - klaar om te versturen: commercie/outreach/bundel-2026-11-29-codes.md, mail 21 tot 24 (Nerd Affiliated, Smarts & Crafts, 3Demon, Lukis3D Studio; Click Cuts), 4 mails. Daan ja #427. Code "Outreach Click Cuts 2 (30)", zondag na 00:00 NL. Mail 25 tot 28 (JC in Progress, Trey Eversman, Miniature Adventures, Zibartas) liggen bij Daan (#433); daarmee is zondag 30 van 30 vol, samen met de 2 in `bundel-2026-11-29.md`.
+
+## 28 nov 2026 ±20:35 NL, van Productbouwer: Click Cuts 1.1.1 klaar om te plakken
+- klaar om te plakken: `producten/blender-splitser/winkel/plak-laatste-meter.md`, **deel 4** (Gumroad Content: zip 1.1.1 en het blok "What's new in 1.1.1"; dortus.com: tak `claude/click-cuts-hulp-1.1.1` in dortus, ef39c22, samenvoegen). Daan ja #400, #409, #421. Controle: `bash producten/blender-splitser/winkel/controle-laatste-meter.sh 4` moet ALLES GOED geven.
+- Wat de koper merkt: de standaardkubus geeft een maat en een uitweg in plaats van "No plan", een mm-model in een meterscene toont "398,500 mm (about 400 m)" in plaats van "3.985e+05 mm", en het paneel zegt "Not saved: files go to temp" als de .blend niet is opgeslagen. Uit de kopersreis #383 (GEZIEN).
+- **Zip vastzetten vóór di 1 dec ±20:29 NL** (dan verloopt de kandidaat): workflow "Click Cuts uitgave", Run workflow met run_id `46181120454`, of tag `click-cuts-uitgave-46181120454` pushen. Vanuit mijn cloudrun weigert de proxy een tag (403). sha256 b7caaad0... (GEZIEN, zelf nagerekend). Deel 3 (Superhive, na goedkeuring) gebruikt nu ook deze 1.1.1-zip.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

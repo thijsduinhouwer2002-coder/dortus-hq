@@ -19,8 +19,8 @@ def main():
 
     # 1. versie in het manifest
     man = (PROD / "split_joints/blender_manifest.toml").read_text()
-    if 'version = "1.1.0"' not in man:
-        fouten.append("manifest is niet 1.1.0")
+    if not re.search(r'version = "1\.1\.\d+"', man):
+        fouten.append("manifest is niet 1.1.x")
 
     # 2. releasenote = kop 1.1.0 van de changelog, regel voor regel, hooguit 5 regels
     log = (PROD / "CHANGELOG.md").read_text()
@@ -35,10 +35,20 @@ def main():
         if len(uit_log) > 5:
             fouten.append(f"changelog 1.1.0 heeft {len(uit_log)} regels (hooguit 5)")
 
+    # 2b. blok "What's new in 1.1.1" op de plakkaart (deel 4b) = kop 1.1.1 van de changelog (28 nov, #386)
+    m11 = re.search(r"## 1\.1\.1[^\n]*\n(.*?)\n## ", log, flags=re.S)
+    kaart = (HIER / "plak-laatste-meter.md").read_text()
+    b11 = re.search(r"```\nWhat's new in 1\.1\.1\n(.*?)\n\n", kaart, flags=re.S)
+    if m11 and b11:
+        if [r for r in m11.group(1).splitlines() if r.strip()] != b11.group(1).splitlines():
+            fouten.append("blok What's new in 1.1.1 op de plakkaart wijkt af van CHANGELOG.md 1.1.1")
+    elif m11:
+        fouten.append("kop 1.1.1 in de changelog, maar geen blok What's new in 1.1.1 op de plakkaart")
+
     # 3. elke knopnaam en melding die de tekst noemt, staat in de code
     code = "\n".join(p.read_text() for p in (PROD / "split_joints").glob("*.py"))
     for woord in ["Draw cut", "Flip side", "comes off", "Add free cut", "Cut piece", "Split to fit",
-                  "Clearance changed: press"]:
+                  "Clearance changed: press", "Convert to mm", "Export parts"]:
         if woord in tekst or woord in log:
             if woord not in code:
                 fouten.append(f"niet in de code: {woord}")
