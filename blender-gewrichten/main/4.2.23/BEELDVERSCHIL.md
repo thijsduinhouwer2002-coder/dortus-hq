@@ -6,7 +6,7 @@ Referentie: referentie uit run 46185348938, commit 165b56352c6ba0c34e43db7a8c2f4
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
-| 11-scharnier-x.png | gelijk | |
+| 11-scharnier-x.png | 2 px (0.000%), ruis | |
 | 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
@@ -27,12 +27,12 @@ Referentie: referentie uit run 46185348938, commit 165b56352c6ba0c34e43db7a8c2f4
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
-| 3-kijkrichting-x.png | 284 px (0.014%), ruis | |
+| 3-kijkrichting-x.png | 5 px (0.000%), ruis | |
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 27 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 116 px (0.006%), ruis | |
-| 8-winkel-x.png | 58 px (0.003%), ruis | |
+| 8-winkel-x.png | 28 px (0.001%), ruis | |
 | 9-winkel-rood-x.png | 36 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
@@ -40,4 +40,4 @@ Referentie: referentie uit run 46185348938, commit 165b56352c6ba0c34e43db7a8c2f4
 | d2-venster.png | gelijk | |
 | p13-d-x.png | 33 px (0.002%), ruis | |
 | p13-e-x.png | 1 px (0.000%), ruis | |
-| p14b-e-x.png | 7 px (0.000%), ruis | |
+| p14b-e-x.png | gelijk | |
