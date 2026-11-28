@@ -1,0 +1,31 @@
+{
+  "titel": "Click Joints Pro, gratis variant (#417): koopkolom met Free $0 tegen Lite $3, naast Split, Cleave en CatPin",
+  "rol": "You make 3D models in Blender and like to 3D print figures at home. You are browsing a Blender add-on store and read the title, the first lines and the licence list of each product page. Pick the product you would get first this week (buying or downloading).",
+  "ons": [
+    {
+      "naam": "A huidig (Lite $3)",
+      "tekst": "Click Joints Pro - Articulated, Poseable 3D Print Action Figures from Your Rig (Hinges with End Stops, Ball Joints, Fit Test Strip)\n\nRig in. Joints out.\n\nPress one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and the Fit test strip tells you which gap fits your printer. No rig? Put the 3D cursor on a knee and Click Joints Pro adds the joint right there.\n\nTry it free first: the free Click Joints on Blender Extensions makes ball and pin joints, one at a time, and shows how far each ball joint bends. Hinges with end stops, Figure from rig and the Fit test strip are in Pro only.\n\nLicences:\n- Personal, for one person: $12\n- Studio (up to 5 people): $45\n- Lite (same code as the free version): $3. Lite is the same code as the free Click Joints 0.1.1 on extensions.blender.org: ball joints with a fit colour and the bend range in degrees, split into parts, export to STL or 3MF. Buying Lite supports the work and gives you the zip here."
+    },
+    {
+      "naam": "B Free $0",
+      "tekst": "Click Joints Pro - Articulated, Poseable 3D Print Action Figures from Your Rig (Hinges with End Stops, Ball Joints, Fit Test Strip)\n\nRig in. Joints out.\n\nPress one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and the Fit test strip tells you which gap fits your printer. No rig? Put the 3D cursor on a knee and Click Joints Pro adds the joint right there.\n\nTry it free first: pick Click Joints Free ($0) in the licence list. It makes ball and pin joints, one at a time, and shows how far each ball joint bends. Hinges with end stops, Figure from rig and the Fit test strip are in Pro only. The free version is also on Blender Extensions.\n\nLicences:\n- Personal, for one person: $12\n- Studio (up to 5 people): $45\n- Click Joints Free: $0. Ball joints one at a time, with a fit colour, the bend range in degrees, and STL or 3MF export. Figure from rig, hinges with an end stop and the body-part presets show as locked buttons and come with Pro."
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Split 3D Print",
+      "url": "https://superhivemarket.com/products/split-3dprint",
+      "tekst": "Split-3DPrint\n\nNEW UPDATE · V4: Automatic Tools, Socket, Extract Part & More\n\nPress Automatic Detection and your model splits into its own parts, hair, head, arms, top, shorts, each ready to come off with its connector. Plus a new Socket cut that pulls a detail out as a plug, and three new connector options.\n\nLicences:\n- Split 3D Print: The complete add-on. Lifetime updates. $28\n- Split 3D Print Free: Limited Cuts Line with its adjustable peg and socket connector, and STL export. $0\n- Split 3D Print Support: The complete add-on. Lifetime updates. A big thank you for your support! $34"
+    },
+    {
+      "naam": "Cleave",
+      "url": "https://superhivemarket.com/products/cleave",
+      "tekst": "Cleave - Smart Model Split & Cut for 3D Printing with Connectors (Pegs, Dowel, Rod channel, Magnets, Ball Joints)\n\nToo big to print? Split it.\n\nA Blender add-on that splits big STL models along their natural joints, adds connectors that fit, from pegs to ball joints, and checks every piece against your resin or FDM printer.\n\nOne-time purchase, free updates forever.\n\nLicences:\n- Cleave: $23\n- Cleave - Support the developer: Same download as Standard, a little extra to help fund future updates. Thank you! $28"
+    },
+    {
+      "naam": "CatPin",
+      "url": "https://superhivemarket.com/products/catpin",
+      "tekst": "CatPin Blender add-on\n\nSplit your 3D model with full control over every cut and connector. Edit the setup at any time: quickly and easily.\n\nNon-Destructive. Maximum Cut Control. Save Hours of Work.\n\nLicences:\n- Basic: CatPin Blender add-on. One-person license for hobby and professional work. $30\n- CatPin Supporter Edition: A big boost of support for the creator to keep developing CatPin. $45\n- Business / Studio License: up to five people. $100"
+    }
+  ]
+}
