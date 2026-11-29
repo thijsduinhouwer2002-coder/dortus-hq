@@ -108,8 +108,12 @@ static func klik(s, p: Vector2) -> bool:
 				if not lus.koop(lus.menu.plek, soort):
 					s.log_regel("HOL2 te weinig goud voor %s (%d)" % [soort, lus.goud])
 				return true
+		var oud: Dictionary = lus.menu
 		lus.menu = {}
-		if not _vak_onder(s, p).is_empty():
+		var v_nu: Dictionary = _vak_onder(s, p)
+		if not v_nu.is_empty():
+			if is_same(v_nu.plek, oud.plek) and v_nu.bed == oud.bed:
+				return true     # Daan #535 kan 2: nog eens op dezelfde val of plek sluit het bordje, ook als de muis daar blijft
 			return klik(s, p)   # meteen een andere plek: daar het bordje openen
 		return true             # klik ernaast sluit het bordje
 	for b in s.kaart.bedplekken:
@@ -252,6 +256,7 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 			if op.is_empty():
 				return
 			doel = plek_rect(s, op)
+			doel.position.y -= 1   # Daan #535 kan 1: het kader eindigt boven de vloerbalk, niet erop
 			txt = "CLICK A TRAP TO MAKE IT STRONGER."
 	if doel.size == Vector2.ZERO or not lus.menu.is_empty():
 		return

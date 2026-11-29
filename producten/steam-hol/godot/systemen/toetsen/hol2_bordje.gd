@@ -8,7 +8,7 @@ const LUS_T := preload("res://hol2/lus_teken.gd")
 
 static func toets(t, k, lus, p: Dictionary) -> void:
 	var gs := GDScript.new()
-	gs.source_code = "extends RefCounted\nvar lus\nvar kaart\nvar breed := 1920.0\n"
+	gs.source_code = "extends RefCounted\nvar lus\nvar kaart\nvar breed := 1920.0\nfunc log_regel(_r):\n\tpass\n"
 	gs.reload()
 	var s = gs.new()
 	s.lus = lus
@@ -31,6 +31,17 @@ static func toets(t, k, lus, p: Dictionary) -> void:
 	lus.t += 5.5
 	lus.werk(0.0, null)
 	t.ok(lus.menu.is_empty(), "muis van de val af: bordje sluit 5 s later")
+	# Daan #535 kan 2: muis blijft op de val hangen, maar een klik sluit het bordje toch (ernaast, of nog eens op de val)
+	lus.open_menu(p, false)
+	LUS_T.klik(s, ernaast)
+	var dicht_ernaast: bool = lus.menu.is_empty() and not LUS_T.muis_houdt_bordje(s, op_val)
+	lus.open_menu(p, false)
+	LUS_T.klik(s, op_val)
+	t.ok(dicht_ernaast and lus.menu.is_empty() and not LUS_T.muis_houdt_bordje(s, op_val),
+		"open bordje met de muis op de val: klik ernaast of nog eens op de val sluit het, en het blijft dicht")
+	LUS_T.klik(s, op_val)
+	t.ok(not lus.menu.is_empty(), "daarna weer op de val klikken opent het bordje opnieuw")
+	lus.menu = {}
 	var bed: Dictionary = k.bedplekken.filter(func(b): return not b.bed)[0]
 	lus.open_menu(bed, true)
 	t.ok(LUS_T.muis_houdt_bordje(s, LUS_T.bed_rect(s, bed).get_center()), "ook in de tuin: muis op het lege bedvak houdt het bordje open")

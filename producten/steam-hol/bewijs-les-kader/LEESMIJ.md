@@ -14,3 +14,8 @@ Alleen op tak `hol2-proef`. Twee kleine dingen voor de eerste keer dat Thijs Hol
 
 ## Toetsen
 `toets_hol2` 0 FOUT met 6 nieuwe regels (uit `systemen/toetsen/hol2_bordje.gd`, zodat `toets_hol2.gd` niet verder groeit), de 11 van main 0 FOUT (Linux, Godot 4.3, GEZIEN). Windows-run: workflow `steam-hol2-proef.yml` op deze commit.
+
+## Nakomer na Daans ja (#535, twee kan-punten), zo 29 nov ±15:40
+- Kan 1: bij "CLICK A TRAP TO MAKE IT STRONGER." staat het kader 1 spelpx hoger en eindigt het boven de vloerbalk in plaats van erop (`lus_teken.gd`, alleen de val-les). Beeld: `kader-voor-na-535-1x.png` en `...-2x.png`, links vóór, rechts na; zelfde instellingen als hierboven, beeld 40, 0 SCRIPT ERROR (GEZIEN). Verschil alleen in x 105 tot 242, y 40 tot 72 (GEZIEN).
+- Kan 2: nog eens klikken op de val of plek waar het bordje bij hoort sluit het nu (eerst opende die klik hetzelfde bordje opnieuw, dus met de muis op de val kon het alleen dicht met een klik ernaast). Twee toetsregels in `hol2_bordje.gd`: klik ernaast of op de val sluit en het blijft dicht met de muis op de val; daarna weer klikken opent het opnieuw.
+- toets_hol2 0 FOUT (93 OK), de 11 van main 0 FOUT (Linux, Godot 4.3, GEZIEN).
