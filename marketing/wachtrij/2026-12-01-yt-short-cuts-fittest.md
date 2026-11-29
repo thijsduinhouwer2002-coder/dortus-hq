@@ -1,0 +1,39 @@
+# Short Click Cuts: Test fit first (zonder stem)
+
+- status: open (wacht op Daan, keuring in het issue "Keur: Short Click Cuts Fit test", label daan)
+- kanaal: yt-short
+- soort: video
+- product: click-cuts
+- issue: #457
+- bestand: `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest.mp4` (1080x1920, 30/1, 635 beelden, 21,17 s, GEZIEN met ffprobe)
+- plaatsen: datum in de bestandsnaam is een voorstel, de hoofdchat kiest (doel #457: vóór ma 30 nov 20:00 NL klaar). Past bij het gratis testblok op Printables en Thingiverse
+- eerste beeld (0,5 s): het beeld van de Beeldmaker, `ontwerp/cuts-short-fittest/beelden/short-fittest-r1-1080x1920.jpg` (echte Blender-renders), blinde test GESLAAGD Gemini 1,5 (`organisatie/blindtest/uitslag/click-cuts-short-fittest-2026-11-29-0045.md`, GEZIEN), Daan keurt dat beeld in #464
+- beeld daarna: echte schermopname van Blender 5.3.0 met interface onder Xvfb 1080x1920, Click Cuts van main (`producten/blender-splitser/e2e/maak_zip.sh`), Horse Statue 01 van Poly Haven (CC0). Werkwijze als de Draw cut-Short (`commercie/filmpjes/regisseur-35/fittest.py`, motor van regisseur-33): beeld voor beeld op een klok van 1/30 s, echte X-muis, echte kliks en echte toetsen (XTest), scherm gepakt met mss. In beeld: paard steekt ver boven het gele kader van de A1 uit, draai met de middelste knop, klik op het paard, Split to fit (12 delen, alle 12 groen, 48 pennen), More settings, Make fit test (blok 68 x 17,1 x 8,3 mm met spelingen 0,15 / 0,20 / 0,25 / 0,30 mm en 4 pennen), draai naar boven, klik op het blok, Shift + klik op de pennen, numpad / (lokale weergave), numpad 1 en drie keer numpad 8 (kantelen), twee tikken met het wiel, muis langs de vier getallen, Export fit test (STL), rondkijken. Alles GEZIEN in `commercie/filmpjes/regisseur-35/film.json`; vangnet leeg (elke klik raakte echt)
+- Eerlijk over de opname: de printer stond vooraf op Bambu Lab A1 (het kiezen laat de lanceer-Short al zien). Het uitzoomen naar alle delen na Split to fit (0,4 s) en het schuiven naar het blok in het bovenaanzicht (0,5 s) zet het script, zoals in v8b en de Draw cut-Short. De muiswijzer is in de montage op de echte plek getekend (mss neemt de wijzer niet op). Nergens staat dat wij printten of dat iets past
+- tekst in beeld (geen stem; onderin op een donkere band, Poppins ExtraBold, één zin per stap, hooguit 6 woorden): "Too big for your printer?" (0,5 s) / "Split it to fit the bed" (2,9 s) / "Make fit test: one small block" (6,3 s) / "4 clearances, 4 pins" (13,0 s) / "Print this block first" (14,5 s) / "Every printer is different" (16,5 s)
+- eindtekst (laatste 3 s, donkere band): "Click Cuts, / add-on for Blender" (geen prijs of winkel in beeld)
+- muziek: "Deep Urban", Eugenio Mininni (Mixkit, https://assets.mixkit.co/music/623/623.mp3), vanaf 175,9 s, zoals v8b en de Draw cut-Short. Licentie: Mixkit Stock Music Free License (DERDEN, https://mixkit.co/license/#musicFree): YouTube en social, ook commercieel, geen naamsvermelding nodig
+- gemaakt_door: Regisseur (29 nov 2026)
+
+## Titel
+Test fit first: print one small block before the big one | Blender
+
+## Tekst
+```
+Model too big for your printer? Click Cuts for Blender splits it to fit the bed and adds pins to join the parts.
+Before you print all the parts, press Make fit test: one small block with your own pin at four clearances, plus four pins.
+Print that block first and pick the clearance where the pin slides in by hand without wobble. Every printer is different.
+
+Click Cuts, add-on for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=youtube-short
+
+Model: Horse Statue 01 by Poly Haven (CC0).
+Music: "Deep Urban" by Eugenio Mininni (Mixkit)
+
+#blender #3dprinting #b3d #blenderaddon
+```
+Bron per bewering: "splits it to fit the bed" en "pins" uit het paneel in de opname ("12 parts, all fit the bed / 48 pins, 0.20 mm clearance", GEZIEN); "one small block with your own pin at four clearances" uit `producten/blender-splitser/CHANGELOG.md` kop 1.0.0; "four pins" en "slides in by hand without wobble" uit de knoptekst van Make fit test (`split_joints/passingproef.py`, bl_description); "Every printer is different" is de vaste zin uit de harde regels.
+
+## Controle (Regisseur, GEZIEN, 29 nov ±02:00 NL)
+- ffprobe: 1080x1920, 30/1 (gemiddeld 30/1), 635 beelden, 21,17 s; 0 tijdstempels buiten 1/30 s. mpdecimate houdt 574 van 635 over: de bijna gelijke beelden zijn de 15 beelden van het stilstaande eerste beeld en de korte rustmomenten na een klik.
+- geluid_check GOED (gemiddeld -13,4 dB, piek -2,1 dB). Geen stem, dus geen synchroon-controle.
+- 22 beelden zelf bekeken (`commercie/filmpjes/regisseur-35/strook.jpg`, 1 per seconde) en 3 groot: echte Blender 5.3-interface met paneel, "12 parts, all fit the bed", het blok met de getallen 0.15 / 0.20 / 0.25 / 0.30 leesbaar, de 4 pennen naast het blok.

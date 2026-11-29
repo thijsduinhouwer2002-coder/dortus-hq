@@ -1,0 +1,128 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "heel": 1.267,
+  "kies": 1.6,
+  "knop Split to fit": 2.4,
+  "gesplitst": 2.433,
+  "meer": 5.8,
+  "knop Make fit test": 6.733,
+  "blok gemaakt": 6.767,
+  "blok gekozen": 10.5,
+  "lokaal": 11.067,
+  "voorkant": 12.533,
+  "getallen": 15.233,
+  "knop Export fit test": 15.833,
+  "export": 16.033,
+  "eind": 20.667
+ },
+ "kliks": [
+  1.6,
+  2.4,
+  5.6,
+  6.733,
+  9.567,
+  10.133,
+  15.833
+ ],
+ "metingen": {
+  "paard_mm": [
+   385.3,
+   254.8,
+   520.0
+  ],
+  "paneel": [
+   607,
+   99,
+   473,
+   1781
+  ],
+  "stukken": 12,
+  "groen": 12,
+  "uitslag": "",
+  "kader": [
+   [
+    17.2,
+    0.0,
+    259.7,
+    987.7
+   ]
+  ],
+  "blok_mm": [
+   68.0,
+   17.1,
+   8.3
+  ],
+  "spelingen": [
+   0.15,
+   0.2,
+   0.25,
+   0.3
+  ],
+  "boven_blok": [
+   [
+    275,
+    1000
+   ],
+   [
+    386,
+    971
+   ]
+  ],
+  "gekozen": [
+   "Fit test block",
+   "Fit test pins"
+  ],
+  "lokaal_rv": [
+   [
+    0.984833836555481,
+    0.10235151648521423,
+    -0.014481743797659874,
+    -0.13934414088726044
+   ],
+   251.02871704101562,
+   true
+  ],
+  "voor_rv": [
+   [
+    0.9238796234130859,
+    0.38268348574638367,
+    -0.0,
+    -0.0
+   ],
+   [
+    -184.9155731201172,
+    165.68099975585938,
+    4.817967414855957
+   ],
+   174.32550048828125,
+   false
+  ],
+  "getallen_scherm": [
+   [
+    73,
+    982
+   ],
+   [
+    193,
+    982
+   ],
+   [
+    314,
+    982
+   ],
+   [
+    434,
+    982
+   ]
+  ],
+  "bestanden": [
+   "/tmp/click_cuts/fit_test_block.stl",
+   "/tmp/click_cuts/fit_test_pins.stl"
+  ],
+  "pennen_stukken": 48
+ },
+ "vangnet": [],
+ "echt": true
+}
