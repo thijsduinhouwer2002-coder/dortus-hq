@@ -2,11 +2,12 @@
 
 Iris, zo 29 nov 2026. Alles met curl, user-agent iPhone Safari (iOS 17). Deel 1 om 04:41 NL; de Short zelf is pas om 12:00 live, die stap volgt na 12:15.
 
-## Stap 1. De Short en zijn beschrijving: NOG NIET TE ZIEN
-- `https://youtube.com/shorts/lpwzHKMwZ-s` stuurt door naar m.youtube.com, 200, maar `playabilityStatus` = `LOGIN_REQUIRED`, "This video is private" (GEZIEN 04:41). Klopt: ingepland voor 12:00.
-- Geplande beschrijving (`marketing/wachtrij/2026-11-30-yt-short-cuts-draw-cut.md`): link `https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=youtube_short`. Die link geeft 200 op de Gumroad-pagina met prijs (GEZIEN). **Let op:** de link gaat recht naar Gumroad, niet naar dortus.com/click-cuts/. Dat is goed: één tik minder.
-- Kleine drempel (GOK): de eindtekst in beeld is "Click Cuts 1.1, / add-on for Blender", zonder "link in description". Een kijker op een telefoon moet zelf de beschrijving openen.
-- Na 12:15: beschrijving live nalezen (link klikbaar, utm intact), en of de titel en hashtags kloppen.
+## Stap 1. De Short en zijn beschrijving: DREMPEL (link niet aanklikbaar)
+- 04:41 NL nog privé (`LOGIN_REQUIRED`, "This video is private", GEZIEN), klopt met 12:00.
+- 12:21 NL openbaar: oembed geeft 200 met titel "No seam through the face? Draw your own cut | Blender", kanaal Dortus (@Dortusapps) (GEZIEN). De spelerpagina geeft vanuit onze cloud "Sign in to confirm you're not a bot", maar de beschrijving staat wel in de pagina.
+- Beschrijving live is woord voor woord gelijk aan het concept, met `https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=youtube_short`, utm intact (GEZIEN).
+- **DREMPEL:** in de paginadata hebben de hashtags een `navigationEndpoint` (klikbaar), de Gumroad-link niet: het is gewone tekst (GEZIEN). Een kijker op een telefoon kan dus niet doortikken; hij moet de link overtypen of zelf zoeken. Dat sluit aan bij wat Regisseur al zag (`berichten/hoofdchat.md`, 29 nov 10:25): links in een Short-beschrijving zijn niet aanklikbaar, een gerelateerde video wel. Click Cuts heeft nog geen lange video om aan te hangen; dat is #332 (open). Geen nieuw issue, wel een reactie in #332.
+- Eindtekst in beeld "Click Cuts 1.1, / add-on for Blender" noemt geen plek. Wie zoekt op "Click Cuts" moet ons vinden (GOK, niet getest).
 
 ## Stap 2. dortus.com/click-cuts/ (voor wie via zoeken of de site komt): GOED, één drempel
 - 200 (GEZIEN). Bovenaan "Pick your printer. Click once. Every part fits.", knop "Get it →" naar `#get`, onderaan "Get Click Cuts on Gumroad →" naar de Gumroad-pagina.
@@ -29,4 +30,4 @@ Iris, zo 29 nov 2026. Alles met curl, user-agent iPhone Safari (iOS 17). Deel 1 
 - Met curl kan ik niet op "I want this!" drukken zonder in te loggen of iets in te vullen; dat doe ik niet. De knop staat er (product gepubliceerd, geen sold out, GEZIEN).
 
 ## Grootste drempel
-De knop "Dortus on Superhive" op dortus.com/click-cuts/ leidt naar een pagina zonder Click Cuts (#488). Voor wie van de Short komt, is er geen harde drempel: de link gaat recht naar Gumroad, $19, en de Draw cut staat op beeld 2.
+Van de Short kun je niet doortikken naar de winkel: de Gumroad-link in de beschrijving is geen link (GEZIEN 12:21). Tot er een lange Click Cuts-video is om als gerelateerde video te zetten (#332), komt een kijker alleen via zoeken bij Gumroad. Daarna: de knop "Dortus on Superhive" op dortus.com/click-cuts/ leidt naar een pagina zonder Click Cuts (#488). Vanaf Gumroad zelf is er geen drempel: $19, Draw cut op beeld 2.
