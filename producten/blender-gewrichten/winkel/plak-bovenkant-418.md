@@ -1,6 +1,6 @@
 # Plakkaart bovenkant Pro-pagina, Superhive en Gumroad (issue #418) CONCEPT
 
-Bram, za 28 nov 2026 ±21:25 NL. **Klaar voor keuring Daan; plakken na zijn ja en na de plak van 1.2.9 (ma 30 nov).** Eerst de blinde test (`organisatie/blindtest/sets/click-joints-pro-bovenkant.json`: A huidig, B en C nieuw, tegen Cleave, Split 3D Print en JointLab), dan de winnaar hier invullen, dan keuring Daan. Na de plak van 1.2.9 (ma 30 nov), omdat die in hetzelfde stuk tekst zit (#417 vervalt, zie hieronder).
+Bram, za 28 nov 2026 ±21:25 NL. **Daan ja (8, #517). Plakken na de plak van Pro 1.2.12 (`plak-1.2.12.md`, of 1.2.11 als #525 nog geen ja heeft), want de alinea noemt schouder, heup en nek als kogel en op de huid werkt dat pas vanaf 1.2.10 (Daan K2).** Eerst de blinde test (`organisatie/blindtest/sets/click-joints-pro-bovenkant.json`: A huidig, B en C nieuw, tegen Cleave, Split 3D Print en JointLab), dan de winnaar hier invullen, dan keuring Daan. Na de plak van 1.2.9 (ma 30 nov), omdat die in hetzelfde stuk tekst zit (#417 vervalt, zie hieronder).
 
 **Waarom (geld):** 114 bezoekers op Superhive in november, 1 koper (GEZIEN, hoofdchat 28 nov 18:10). Het eerste scherm zegt nu "Rig in. Joints out.", een alinea van ±85 woorden en dan release-notes voor wie al kocht; de route zonder rig staat in de laatste zin. Cleave opent met vier woorden, één zin, een film en "One-time purchase" (GEZIEN, https://superhivemarket.com/products/cleave). Wie een STL zonder rig heeft, ziet nu niet dat het ook voor hem werkt (GOK: de meeste figuurprinters).
 

@@ -1,5 +1,7 @@
 # Plakkaart Click Joints Pro 1.2.11 (= 1.2.10 en 1.2.11 in één keer) (Bram, zo 29 nov 2026, #455, #419, #410)
 
+**Wordt VERVANGEN door `plak-1.2.12.md` (29 nov, #524) zodra Daan daar ja op zegt (keuring #525).** Staat er in #525 een ja: plak 1.2.12, niet deze. Staat er nog geen ja op het moment van plakken: dan geldt deze kaart.
+
 **Vervangt `plak-1.2.10.md`.** Op opdracht van de hoofdmanager (#455, 29 nov 03:45): één plak die 1.2.10 en 1.2.11 samen op Gumroad en Superhive zet. Kopers komen van 1.2.9, dus de tekst noemt wat in 1.2.10 en 1.2.11 samen nieuw is.
 
 **Geen deadline meer.** De zip staat vast als commit plus inhoud-hash (deel 1). Is het artefact in Actions verlopen (wo 2 dec 02:37 NL), dan bouw je dezelfde zip in een minuut opnieuw en het script zegt GELIJK of FOUT.
