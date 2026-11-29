@@ -13,7 +13,7 @@ Which Blender versions does it work with?
 4.2 and newer, as an extension. Tested in Blender 4.2 and 5.3 on every change.
 
 How do I install it?
-Drag click_cuts-1.1.6.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.
+Drag click_cuts-1.1.7.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.
 
 The install failed or I got a folder instead of a zip. What now?
 Safari on a Mac can unzip downloads by itself, and Blender cannot install a folder. Download it again with another browser, such as Chrome or Firefox, and drag the zip into Blender without opening it. Also check your Blender version: click the Blender logo at the top left, then About Blender. Click Cuts needs Blender 4.2 or newer and does not install in older versions. Still stuck? Send a message through the store with your Blender version and a screenshot of the error.
@@ -44,6 +44,9 @@ Yes. Lay parts flat (on by default) turns every part on export so a flat face, u
 
 A part is red. What now?
 The row in More settings, step 4 says why: too big (pick the right printer, or add a cut), not watertight (try Make watertight with a larger Voxel (mm)), or too little wall around a hole (a smaller pin or magnet, or a higher Min. wall (mm) so holes stay further from the edge). Orange means the wall around a hole is thinner than Min. wall (mm).
+
+In which order do I glue the parts?
+Glue the parts in number order: each next part fits onto one you already have. The numbers on a cut face, like 3-5, tell you which two parts meet there.
 
 Thin or hollow models?
 Some joints have no room for a pin or magnet; Click Cuts tells you which ones to glue.

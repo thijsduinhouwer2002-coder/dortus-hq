@@ -55,6 +55,25 @@ def suzanne_open(breedte):
     return ob
 
 
+def haak(breedte=400.0):
+    """Hook seen from the front (issue #511): a column up at the left, a row across the top and a part hanging
+    down at the right that only touches the top row. Closed prism, concave caps as one n-gon each. No voxel."""
+    omtrek = [(10, 10), (90, 10), (90, 210), (210, 210), (210, 110), (290, 110), (290, 290), (10, 290)]
+    bm = bmesh.new()
+    voor = [bm.verts.new((x, 10.0, z)) for x, z in omtrek]
+    achter = [bm.verts.new((x, 90.0, z)) for x, z in omtrek]
+    bm.faces.new(list(reversed(voor)))
+    bm.faces.new(achter)
+    n = len(omtrek)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((voor[i], voor[j], achter[j], achter[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = _object("Hook", bm)
+    schaal_naar(ob, 0, breedte)
+    return ob
+
+
 def _object(naam, bm):
     me = bpy.data.meshes.new(naam)
     bm.to_mesh(me)

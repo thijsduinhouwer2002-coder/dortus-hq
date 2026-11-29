@@ -12,6 +12,7 @@ import bpy
 from mathutils import Vector
 
 from . import controle, kleuren, plan, snedes, uit_elkaar, verbind_3d, vormen
+from . import volgorde as volgorde_mod
 from .eigenschappen import bed, eenheid_per_mm, verbind_opties
 from .gesloten import foute_randen, is_gesloten
 
@@ -342,8 +343,11 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             self.report({"ERROR"}, f"No pieces came out of {ob.name}: parts of it overlap. "
                                    "Use Make watertight, then Split again")
             return {"CANCELLED"}
-        volgorde = sorted(ruw, key=lambda t: (t[2], t[1], t[0]))
+        # #511: numbers as build order, every next piece shares a cut face with one you already have
+        paren = volgorde_mod.buren(punten, tri, cellen, grenzen)
+        volgorde = volgorde_mod.bouwvolgorde(cellen, paren)
         nummers = {ijk: i + 1 for i, ijk in enumerate(volgorde)}
+        scene["sj_buren"] = json.dumps(sorted([nummers[p], nummers[q]] for p, q in paren))
         opties = verbind_opties(inst)
         gaten, labels, pennen, m2 = verbind_3d.plan_alles(punten, tri, cellen, nummers, grenzen, opties, inst.labels)
         meldingen += m2

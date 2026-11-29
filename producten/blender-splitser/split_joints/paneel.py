@@ -173,6 +173,10 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                           icon="DOT")
             for k, n in sorted(magneten(scene).items()):
                 kol.label(text=f"{n} magnet holes of {k} mm (magnets not included)", icon="DOT")
+            if len(stukken) > 1:
+                # #511: the numbers are a build order (volgorde.py)
+                kol.label(text="Glue the parts in number order:", icon="INFO")
+                kol.label(text="each next part fits onto one you already have.")
         if stukken:
             vrij = stap.box()
             vrij.label(text="Free cut (one piece, any angle)", icon="MOD_LINEART")
