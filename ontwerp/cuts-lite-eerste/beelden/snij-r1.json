@@ -1,0 +1,75 @@
+{
+ "model_mm": [
+  111.1,
+  73.5,
+  150.0
+ ],
+ "knoppen": [
+  [
+   "Make watertight copy",
+   [
+    "FINISHED"
+   ]
+  ],
+  [
+   "Add cut",
+   [
+    "FINISHED"
+   ]
+  ],
+  [
+   "Cut with pins",
+   [
+    "FINISHED"
+   ]
+  ]
+ ],
+ "as": "1",
+ "plek_mm": -4.0,
+ "paneel": "2 parts, 4 pins of 5 mm\nClearance 0.20 mm per side",
+ "delen": [
+  {
+   "naam": "Horse_watertight part 1",
+   "deel": 1,
+   "maat_mm": [
+    103.3,
+    32.7,
+    149.6
+   ],
+   "gaten": 4
+  },
+  {
+   "naam": "Horse_watertight part 2",
+   "deel": 2,
+   "maat_mm": [
+    111.5,
+    40.7,
+    142.6
+   ],
+   "gaten": 4
+  }
+ ],
+ "gaten_voorbeeld": [
+  {
+   "p": [
+    33.93556213378906,
+    -3.986299991607666,
+    4.1137309074401855
+   ],
+   "as": 1,
+   "r_gat": 2.7000000029802322,
+   "diepte": 6.3,
+   "pen_d": 5.0,
+   "snede": -3.986299951571215,
+   "teken": 1,
+   "buur": 2
+  }
+ ],
+ "pennen": [
+  {
+   "naam": "Pins 5 mm x4",
+   "n": 4,
+   "d": 5.0
+  }
+ ]
+}
