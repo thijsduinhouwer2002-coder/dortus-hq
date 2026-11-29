@@ -20,7 +20,7 @@ Een model dat niet op het bed past, heeft meestal 4 tot 20 stukken nodig. Met Li
 
 ## Naam, tekst en tags
 - **Naam:** "Click Cuts Lite: Split for 3D Print" (id `click_cuts_lite`, eigen operators, kan naast Click Cuts staan).
-- **Tagline (max 64 tekens):** "Split a model for 3D printing with pin connectors that fit".
+- **Tagline (max 64 tekens):** "Split a model for 3D print with pin connectors and clearance" (zonder "that fit": geen belofte over passen, Daan #564).
 - **Tags:** Extensions kent alleen vaste tags; wij kiezen Mesh, Modeling, Object. De woorden "split", "3d print" en "connectors" staan daarom letterlijk in naam, tagline en eerste zin van de beschrijving (zoeken op Extensions gaat op tekst, GEZIEN in de lat).
 - **Beschrijving:** alleen wat Lite kan (regel 6.2 van Extensions), met onderaan één rustige regel zoals bij onze gratis Click Joints: "Need many cuts that all fit your printer bed, with numbers and a fit test? Click Cuts: https://dortus.com/click-cuts/".
 - **In Blender zelf geen link, knop of tekst over Click Cuts** (regels 6.1 en 6.3 van Extensions; de gratis Click Joints heeft er ook geen, GEZIEN in `producten/blender-gewrichten/click_joints/`). Het issue vroeg "één regel in het Extensions-paneel": dat is de beschrijving op de Extensions-pagina, niet de zijbalk.

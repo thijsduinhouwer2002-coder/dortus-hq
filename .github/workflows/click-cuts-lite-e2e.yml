@@ -1,0 +1,101 @@
+name: Click Cuts Lite e2e (gratis versie, echte Blender)
+
+# Gratis Click Cuts Lite voor Blender Extensions (#556): één rechte snede met pennen. Toetst in echte Blender
+# 4.2 en 5.3: doos langs X, Y en Z, open Suzanne met Make watertight copy, schedel (CC0 1.0, KhronosGroup
+# glTF-Sample-Assets), schaal niet toegepast, vlak buiten het model, gedeelde code gelijk aan Click Cuts,
+# en Click Cuts ernaast geïnstalleerd. Daarna drie schermafbeeldingen van het paneel.
+on:
+  push:
+    branches: [main, "claude/click-cuts-*"]
+    paths:
+      - "producten/blender-splitser/lite/**"
+      - "producten/blender-splitser/split_joints/doorsnede.py"
+      - "producten/blender-splitser/split_joints/verbinders.py"
+      - "producten/blender-splitser/split_joints/verbind_3d.py"
+      - "producten/blender-splitser/split_joints/vormen.py"
+      - "producten/blender-splitser/split_joints/splitsen.py"
+      - "producten/blender-splitser/split_joints/gesloten.py"
+      - ".github/workflows/click-cuts-lite-e2e.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        blender: ["4.2.23", "5.3.0"]
+    defaults:
+      run:
+        working-directory: producten/blender-splitser
+    steps:
+      - uses: actions/checkout@v4
+      - name: Systeempakketten (Xvfb en software-OpenGL)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip imagemagick xdotool
+      - name: Blender ${{ matrix.blender }} ophalen
+        run: |
+          V="${{ matrix.blender }}"; KORT="${V%.*}"
+          B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          /tmp/blender/blender --version | head -1
+      - name: Schedel ophalen (CC0 1.0, KhronosGroup glTF-Sample-Assets)
+        run: |
+          mkdir -p /tmp/modellen
+          curl -fsSL --retry 3 -o /tmp/modellen/schedel.glb "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ScatteringSkull/glTF-Binary/ScatteringSkull.glb"
+      - name: Inpakken en valideren (Lite en Click Cuts)
+        run: |
+          bash lite/maak_zip.sh
+          bash e2e/maak_zip.sh
+          /tmp/blender/blender --command extension validate /tmp/click_cuts_lite.zip
+      - name: Test zonder scherm (twee delen, waterdicht, pen in gat, weigeringen, naast Click Cuts)
+        env:
+          BLENDER_USER_RESOURCES: /tmp/ccl
+          BLENDER_USER_CONFIG: /tmp/ccl/config
+          BLENDER_USER_EXTENSIONS: /tmp/ccl/extensions
+        run: |
+          /tmp/blender/blender -b --factory-startup --python lite/e2e/test_lite.py -- /tmp/click_cuts_lite.zip /tmp/click_cuts.zip /tmp/modellen/schedel.glb 2>&1 | tee /tmp/lite.log
+          grep -q "KLAAR 0 FOUT" /tmp/lite.log || { echo "FOUT: Lite-test"; grep "FOUT\|Traceback\|Error" /tmp/lite.log | head -60; exit 1; }
+      - name: Schermafbeeldingen van het paneel (echte interface)
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          BLENDER_USER_RESOURCES: /tmp/ccl_ui
+          BLENDER_USER_CONFIG: /tmp/ccl_ui/config
+          BLENDER_USER_EXTENSIONS: /tmp/ccl_ui/extensions
+        run: |
+          D="lite/e2e/screenshots/${{ matrix.blender }}"
+          mkdir -p "$D"
+          /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+          timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+            /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python lite/e2e/scherm_lite.py -- "$PWD/$D" /tmp/click_cuts_lite.zip 2>&1 | tee /tmp/scherm.log || true
+          grep "\[ccl-scherm\]" /tmp/scherm.log | grep -v "tabblad nu" || true
+          for n in START SNEDE NA; do grep -q "LITE $n OK" /tmp/scherm.log || { echo "FOUT: geen beeld $n"; exit 1; }; done
+          grep "\[sj-e2e\]" /tmp/lite.log > "$D/uitslag.txt" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: click-cuts-lite-screenshots-${{ matrix.blender }}
+          path: producten/blender-splitser/lite/e2e/screenshots
+          if-no-files-found: warn
+      - name: Zip als artefact (alleen 5.3.0; gratis GPL-versie)
+        if: success() && matrix.blender == '5.3.0'
+        run: |
+          V=$(sed -n 's/^version = "\(.*\)"/\1/p' lite/click_cuts_lite/blender_manifest.toml)
+          mkdir -p /tmp/lite && cp /tmp/click_cuts_lite.zip "/tmp/lite/click_cuts_lite-$V.zip"
+          (cd /tmp/lite && sha256sum * | tee SHA256SUMS.txt)
+      - if: success() && matrix.blender == '5.3.0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: click-cuts-lite-zip
+          path: /tmp/lite
+          retention-days: 30

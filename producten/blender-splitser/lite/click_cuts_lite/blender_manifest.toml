@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "click_cuts_lite"
+version = "1.0.0"
+name = "Click Cuts Lite: Split for 3D Print"
+tagline = "Split a model for 3D print with pin connectors and clearance"
+maintainer = "Dortus <thijs@dortus.com>"
+type = "add-on"
+website = "https://dortus.com/click-cuts/"
+tags = ["Mesh", "Modeling", "Object"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
