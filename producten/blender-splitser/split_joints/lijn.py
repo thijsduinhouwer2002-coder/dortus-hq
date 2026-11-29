@@ -68,23 +68,23 @@ def band(lok, tri, a, kant, marge):
     tri = np.asarray(tri, dtype=np.int64).reshape(-1, 3)
     t = lok[tri]
     x0, x1 = t[:, :, 0].min(axis=1), t[:, :, 0].max(axis=1)
-    z0, z1 = t[:, :, 2].min(axis=1), t[:, :, 2].max(axis=1)
     y0, y1 = t[:, :, 1].min(axis=1), t[:, :, 1].max(axis=1)
     breed = (x1 >= -a) & (x0 <= a)
-    door = breed & (z0 <= 0.0) & (z1 >= 0.0)
+    door, voor_t = snijlijn_binnen(t, a)
     if not door.any():
         return None
-    voor = float(y0[door].min())
+    voor = float(voor_t[door].min())
     kant_ = breed & ((kant * t[:, :, 2]) > 0).any(axis=1)
     kant_ |= door
     orde = np.argsort(y0[kant_])
     ys0, ys1 = y0[kant_][orde], y1[kant_][orde]
-    lichamen = []  # merged depth ranges, front to back
-    for p, q in zip(ys0, ys1):
-        if lichamen and p <= lichamen[-1][1] + marge:
-            lichamen[-1][1] = max(lichamen[-1][1], q)
-        else:
-            lichamen.append([float(p), float(q)])
+    # merged depth ranges, front to back: a new body starts where a range begins more than marge after
+    # everything before it ends
+    eind = np.maximum.accumulate(ys1)
+    nieuw = np.flatnonzero(ys0[1:] > eind[:-1] + marge) + 1
+    starts = np.concatenate(([0], nieuw))
+    stops = np.concatenate((nieuw, [len(ys0)])) - 1
+    lichamen = [[float(ys0[s]), float(eind[e])] for s, e in zip(starts, stops)]
     i = next((k for k, (p, q) in enumerate(lichamen) if p <= voor <= q), None)
     if i is None:
         return None
@@ -92,6 +92,40 @@ def band(lok, tri, a, kant, marge):
     lo = (lichamen[i - 1][1] + p) / 2.0 if i > 0 else p - marge
     hi = (q + lichamen[i + 1][0]) / 2.0 if i + 1 < len(lichamen) else q + marge
     return lo, hi
+
+
+def snijlijn_binnen(t, a):
+    """Per triangle (t: M x 3 x 3 in the frame of the line) whether its real cut line with the plane z = 0 has a
+    part inside the width |x| <= a, and the smallest depth (y) of that part (inf when there is none).
+    The bounding box of a triangle is not enough (Daan #473): a large slanted triangle beside the line can have
+    a box that crosses the plane inside the width while its cut line stays outside."""
+    x, y, z = t[:, :, 0], t[:, :, 1], t[:, :, 2]
+    px, py = [], []
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        za, zb = z[:, i], z[:, j]
+        wissel = za * zb < 0.0
+        s = np.where(wissel, za / np.where(wissel, za - zb, 1.0), np.nan)
+        px.append(x[:, i] + s * (x[:, j] - x[:, i]))
+        py.append(y[:, i] + s * (y[:, j] - y[:, i]))
+    for i in range(3):  # corners on the plane (also triangles that lie in the plane)
+        op = z[:, i] == 0.0
+        px.append(np.where(op, x[:, i], np.nan))
+        py.append(np.where(op, y[:, i], np.nan))
+    px, py = np.column_stack(px), np.column_stack(py)
+    heeft = ~np.isnan(px).all(axis=1)
+    pxv = np.where(np.isnan(px), np.inf, px)
+    k0 = np.argmin(pxv, axis=1)  # end of the cut line with the smallest x
+    k1 = np.argmax(np.where(np.isnan(px), -np.inf, px), axis=1)
+    r = np.arange(len(t))
+    ax, ay, bx, by = px[r, k0], py[r, k0], px[r, k1], py[r, k1]
+    door = heeft & (bx >= -a) & (ax <= a)
+    lo = np.clip(-a, ax, bx)
+    hi = np.clip(a, ax, bx)
+    lang = np.where(np.abs(bx - ax) > 1e-12, bx - ax, 1.0)
+    ylo = np.where(np.abs(bx - ax) > 1e-12, ay + (lo - ax) / lang * (by - ay), np.minimum(ay, by))
+    yhi = np.where(np.abs(bx - ax) > 1e-12, ay + (hi - ax) / lang * (by - ay), np.minimum(ay, by))
+    voor = np.where(door, np.minimum(ylo, yhi), np.inf)
+    return door, voor
 
 
 def herband(punten, tri, R, o, a, marge=1.0):

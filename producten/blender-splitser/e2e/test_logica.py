@@ -455,6 +455,20 @@ stap("band #422: lijn over de arm: pijl naar het armeinde, vlak op x = 50, diept
      f"pijl {np.round(R[:, 2], 3)} o {np.round(o, 3)} b {b}")
 m = lijn.deel_eraf(proef, tri3, R, o, a, b)
 stap("band #422: lijn over de arm: alleen het armeinde licht op", m.tolist() == [True, False, False], f"{m.tolist()}")
+# Daan #473 moet 1: a large slanted triangle beside the line (box crosses the plane inside the width, the real cut
+# line runs from x 5 to 65) lies nearer to the viewer; it must not count, the band is the real body behind it
+groot = np.array([[-60.0, 0.0, 10.0], [60.0, 0.0, 10.0], [70.0, 0.0, -10.0]])
+echt = np.array([[-1.0, 20.0, -5.0], [1.0, 22.0, 5.0], [0.0, 24.0, 5.0]])
+lok_d = np.vstack([groot, echt])
+tri_d = np.array([[0, 1, 2], [3, 4, 5]])
+door_d, voor_d = lijn.snijlijn_binnen(lok_d[tri_d], 3.0)
+stap("band #473: grote schuine driehoek naast de lijn snijdt niet binnen de breedte", door_d.tolist() == [False, True],
+     f"{door_d.tolist()} voor {np.round(voor_d, 2).tolist()}")
+r_d = lijn.band(lok_d, tri_d, 3.0, 1, 1.0)
+stap("band #473: band is het echte lichaam erachter (y 10 tot 25: halverwege de lege ruimte tot 24 plus 1 mm), niet de grote driehoek",
+     r_d is not None and abs(r_d[0] - 10.0) < 1e-9 and abs(r_d[1] - 25.0) < 1e-9, f"{r_d}")
+door_e, _ = lijn.snijlijn_binnen((groot + [-60.0, 0.0, 0.0])[None], 3.0)
+stap("band #473: dezelfde driehoek verschoven over de lijn telt wel", door_e.tolist() == [True], f"{door_e.tolist()}")
 
 # #440: warning at Export for red pieces only (orange and green say nothing)
 g = {"sj_stuk": 1, "sj_status": "groen", "sj_past": True, "sj_gesloten": True, "sj_wand_mm": 2.0}
