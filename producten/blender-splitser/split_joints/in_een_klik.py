@@ -184,7 +184,7 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
                 inst.uitslag = "The model is open and could not be made watertight. Try a larger voxel size"
                 self.report({"ERROR"}, inst.uitslag)
                 return {"CANCELLED"}
-            stappen.append("watertight copy made")
+            stappen.append(scene.get("sj_dicht_weg") or "closed copy made (voxel)")  # #569: which way it went
             ob = context.active_object
         # keuring K5 (oranje-k5-k6): cuts moved by hand on this same model are kept, not planned again
         eigen_snedes = snedes.verschoven(scene) and scene.get("sj_gesneden_model") == ob.name
@@ -231,7 +231,9 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         inst.uitslag = ""  # the panel shows the live result of the pieces
         scene["sj_klik_stappen"] = ", ".join(stappen)
         overlap = [s for s in stappen if s.startswith("parts of the model overlapped")]
-        voor = (overlap[0][0].upper() + overlap[0][1:] + ". ") if overlap else ""  # MoldForge: say what you changed
+        dicht = [s for s in stappen if s.endswith(("keeps its detail", "(voxel)"))]  # #569: which way it went
+        gezegd = (overlap or dicht)
+        voor = (gezegd[0][0].upper() + gezegd[0][1:] + ". ") if gezegd else ""  # MoldForge: say what you changed
         self.report({"INFO"} if goed else {"WARNING"}, f"{voor}{hoofd}. {detail}")
         return {"FINISHED"}
 

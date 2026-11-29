@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.10
+- Better: an open model (like Suzanne with her open eyes) is now closed by filling only its holes, so it keeps all its detail: sharp edges, letters and fingers stay as they were. Only when that is not enough (a broken mesh) does Click Cuts make a voxel copy, as before. The panel says which way it went, like "4 holes closed, the model keeps its detail".
+
 ## 1.1.9
 - Better: if you click a text, curve or other object that is not a mesh (like a name sign or a logo), the panel now says so, like "This is text, not a mesh", and gives a Convert to mesh button. Before, Split to fit stayed grey and the panel said "Click your model in the viewport" while you had just clicked it.
 

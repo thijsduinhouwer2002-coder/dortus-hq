@@ -223,8 +223,15 @@ def alles(uitmap=None):
     modellen.actief(ob)
     r = bpy.ops.split_joints.split_to_fit()
     st = stukken()
-    stap("klik: open model krijgt eerst een dichte kopie", r == {"FINISHED"} and "watertight" in s.get("sj_klik_stappen", "")
-         and s.split_joints.bron.endswith("_watertight"), f"{r} {s.get('sj_klik_stappen')} {s.split_joints.bron}")
+    kopie = bpy.data.objects.get(s.split_joints.bron)
+    n_kopie = len(kopie.data.polygons) if kopie else -1
+    print(f"[sj-e2e] open Suzanne: {s.get('sj_klik_stappen')}, kopie {n_kopie} vlakken", flush=True)
+    stap("klik: open model krijgt eerst een dichte kopie", r == {"FINISHED"} and s.split_joints.bron.endswith("_watertight"),
+         f"{r} {s.get('sj_klik_stappen')} {s.split_joints.bron}")
+    # #569: only the holes are closed (Fill Mesh), no voxel: Suzanne keeps her 500 faces plus the filled holes
+    stap("klik: open Suzanne dicht zonder voxel, minder dan 1.000 vlakken (#569)", 0 < n_kopie < 1000
+         and "4 holes closed, the model keeps its detail" in s.get("sj_klik_stappen", "")
+         and kopie.get("sj_dicht_weg", "").startswith("4 holes closed"), f"{n_kopie} vlakken, '{s.get('sj_klik_stappen')}'")
     stap("klik: open model, stukken dicht en passend", len(st) > 1 and
          all(dicht(o)[0] and past(maat(o), A1MINI) for o in st), f"{len(st)} stukken")
     # then a second model: the own open model comes back, the voxel copy stays hidden (keuring K2)
@@ -236,6 +243,26 @@ def alles(uitmap=None):
     stap("klik: na open model komt het eigen model terug, niet de kopie (K2)", r == {"FINISHED"} and eigen is not None
          and eigen.visible_get() and kopie is not None and not kopie.visible_get(),
          f"{r} eigen {eigen.visible_get() if eigen else None} kopie {kopie.visible_get() if kopie else None}")
+
+    # #569: a broken mesh (a hole plus an edge with 3 faces) cannot be filled: the voxel copy as before, in plain words
+    s = modellen.mm_scene()
+    s.split_joints.printer = "A1MINI"
+    s.split_joints.voxel_mm = 1.5
+    ob = modellen.doos_kapot(240.0, 120.0, 100.0)
+    modellen.actief(ob)
+    r = bpy.ops.split_joints.split_to_fit()
+    st = stukken()
+    stap("klik: kapotte mesh valt terug op de voxel (#569)", r == {"FINISHED"}
+         and "closed copy made (voxel)" in s.get("sj_klik_stappen", "") and s.split_joints.bron.endswith("_watertight")
+         and len(st) > 1 and all(dicht(o)[0] and past(maat(o), A1MINI) for o in st),
+         f"{r} '{s.get('sj_klik_stappen')}' {len(st)} stukken")
+    # a closed model needs no holes filled: Make watertight goes straight to the voxel (the #426 ladder relies on it)
+    s = modellen.mm_scene()
+    s.split_joints.voxel_mm = 2.0
+    ob = modellen.doos(120.0, 80.0, 60.0, naam="Closed box")
+    nieuw = modellen.waterdicht(ob, 2.0)
+    stap("klik: Make watertight op een gesloten model is de voxel (#569)", nieuw is not ob
+         and nieuw.get("sj_dicht_weg") == "closed copy made (voxel)", f"{nieuw.name} '{nieuw.get('sj_dicht_weg')}'")
 
     # #426: a closed model with overlapping parts gave "No pieces came out" in 4.2 (Exact) and "0 pieces, all fit"
     s = modellen.mm_scene()

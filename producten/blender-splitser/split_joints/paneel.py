@@ -49,6 +49,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             layout.label(text=in_een_klik.GEEN_MODEL, icon="RESTRICT_SELECT_OFF")
         elif model.type == "MESH":
             layout.label(text=in_een_klik.model_tekst(model.name, len(model.data.polygons)), icon="MESH_DATA")
+            if model.get("sj_dicht_weg"):  # #569: say which way the closed copy was made, in plain words
+                layout.label(text=model["sj_dicht_weg"][0].upper() + model["sj_dicht_weg"][1:], icon="BLANK1")
         rij = layout.row()
         rij.scale_y = 2.0
         # depress: the only highlighted button, so the eye lands here first (keuring C2)
