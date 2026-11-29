@@ -133,3 +133,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 29 nov 2026 ±00:38 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 593e45e..f13e9e3: `platformen/blender/keuring/2026-11-29-auto-blender-gewrichten-f13e9e3.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet in de kaart wanneer 4.2.23 en 5.3.0 volledig groen zijn, zodat de stand niet blijft hangen op "beelden liepen nog". - Keur de code van #419 zelf (tak `claude/blender-419`, cdfc28a) apart en op de uitslag van het log. Deze kaartregel bewijst dat niet. - Vraag voor uitbrengen van 1.2.11 een akkoord van Daan in ontwerp.md, want dat loopt nu tot 1.2.8. - Werk architectuur.md bij zodra de preset-as langs het lid in de code samengevoegd wordt. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 01:06 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
