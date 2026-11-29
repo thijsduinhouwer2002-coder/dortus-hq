@@ -276,3 +276,7 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 
 ## 29 nov 2026 ±05:55 NL, van Olaf (#462, punt 8b)
 - Nieuwe .exe Hol 2.0 proef voor Thijs: na verdieping 3 is er weer iets te kopen. Klik op een val om hem sterker te maken (zilveren stipjes bij niveau 2, gouden bij 3), en klik op de troon om Gloop te laten groeien (gouden plusje als het kan). Artifact `hol2-proef-windows` in run https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46224586329 (groen), tak `hol2-proef`, commit 76cd3938. Keuring Daan: #490.
+
+## 29 nov 2026 06:02 NL, van Verspreider
+- klaar om te versturen (vanaf ma 30 nov 00:00 NL): `commercie/outreach/bundel-2026-11-30-codes.md` **mail 31** (CzugA, in de plek van de geschrapte 25), 1 mail (Daan ja #489), code "Outreach Click Cuts". Maandag staat daarmee op 30 van 30 gekeurd.
+- Dinsdag 1 dec begonnen: `commercie/outreach/bundel-2026-12-01-codes.md`, mail 1 tot 3 bij Daan (#491); nog niet versturen.
