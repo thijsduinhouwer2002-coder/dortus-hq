@@ -1,0 +1,142 @@
+# gemaakt: 2026-11-29T17:40:52Z
+# workflow: Blender splitser e2e (Click Cuts, echte Blender) (.github/workflows/blender-splitser-e2e.yml)
+# run: 46290507068 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46290507068
+# commit: c47013b6 tak claude/click-cuts-1.1.9 gestart door push
+# mislukte stappen: e2e (4.2.23): Schermafbeelding van het paneel (echte interface); e2e (5.3.0): Schermafbeelding van het paneel (echte interface)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Schermafbeelding van het paneel (echte interface) (laatste 66 van 66 regels) =====
+##[group]Run [ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+[ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend 2>&1 | tee /tmp/paneel.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/paneel.log | head -20 || true
+grep -q "PANEEL OK" /tmp/paneel.log || { echo "FOUT: geen schermafbeelding van het paneel"; exit 1; }
+grep -q "PANEEL START OK" /tmp/paneel.log || { echo "FOUT: geen beeld van de beginstand (issue #69)"; exit 1; }
+grep -q "TEKENEN OK" /tmp/paneel.log || { echo "FOUT: Draw cut met de muis gaf geen snedevlak (issue #208)"; exit 1; }
+grep -q "TEKENEN PLEK OK" /tmp/paneel.log || { echo "FOUT: snedevlak ligt niet op de getrokken lijn (issue #208)"; exit 1; }
+grep -q "TEKENEN ERAF OK" /tmp/paneel.log || { echo "FOUT: na Draw cut licht niet op wat eraf gaat (keuring #212 M1)"; exit 1; }
+grep -q "MENU GRIJS OK" /tmp/paneel.log || { echo "FOUT: rechtsklik zonder keuze geeft geen grijze regel (issue #496)"; exit 1; }
+grep -q "MENU OK" /tmp/paneel.log || { echo "FOUT: Split to fit uit het rechtsklikmenu gaf geen stukken of geen tabblad Click Cuts (issue #496)"; exit 1; }
+# keuring #409 M1: Blender without a file (a never saved .blend), picture of the lines under Export parts
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend nooit 2>&1 | tee /tmp/nooit.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/nooit.log | head -20 || true
+grep -q "PANEEL NIET OPGESLAGEN OK" /tmp/nooit.log || { echo "FOUT: geen beeld van de regels onder Export parts bij een nooit opgeslagen .blend (keuring #409 M1)"; exit 1; }
+# #529 deel 3: a 3D text is active, picture of the line "This is text, not a mesh" and Convert to mesh
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend tekst 2>&1 | tee /tmp/tekst.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/tekst.log | head -20 || true
+grep -q "PANEEL TEKST OK" /tmp/tekst.log || { echo "FOUT: geen beeld van de regel bij een tekstobject (#529)"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: splitser-kern-1
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/sj_ui
+  BLENDER_USER_CONFIG: /tmp/sj_ui/config
+  BLENDER_USER_EXTENSIONS: /tmp/sj_ui/extensions
+##[endgroup]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Writing userprefs: "/tmp/sj_ui/config/userpref.blend" ok
+Info: Total files 0 | Changed 0 | Failed 0
+Info: Preferences saved
+Info: Saved "start.blend"
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-meer.png
+[sj-scherm] PANEEL TEKST FOUT None /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-tekst.png
+Read blend: "/tmp/start.blend"
+Saved session recovery to "/tmp/quit.blend"
+Writing userprefs: "/tmp/sj_ui/config/userpref.blend" ok
+Info: Preferences saved
+
+Blender quit
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-meer.png
+[sj-scherm] PANEEL TEKST FOUT None /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-tekst.png
+FOUT: geen beeld van de beginstand (issue #69)
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Schermafbeelding van het paneel (echte interface) (laatste 65 van 65 regels) =====
+##[group]Run [ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+[ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend 2>&1 | tee /tmp/paneel.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/paneel.log | head -20 || true
+grep -q "PANEEL OK" /tmp/paneel.log || { echo "FOUT: geen schermafbeelding van het paneel"; exit 1; }
+grep -q "PANEEL START OK" /tmp/paneel.log || { echo "FOUT: geen beeld van de beginstand (issue #69)"; exit 1; }
+grep -q "TEKENEN OK" /tmp/paneel.log || { echo "FOUT: Draw cut met de muis gaf geen snedevlak (issue #208)"; exit 1; }
+grep -q "TEKENEN PLEK OK" /tmp/paneel.log || { echo "FOUT: snedevlak ligt niet op de getrokken lijn (issue #208)"; exit 1; }
+grep -q "TEKENEN ERAF OK" /tmp/paneel.log || { echo "FOUT: na Draw cut licht niet op wat eraf gaat (keuring #212 M1)"; exit 1; }
+grep -q "MENU GRIJS OK" /tmp/paneel.log || { echo "FOUT: rechtsklik zonder keuze geeft geen grijze regel (issue #496)"; exit 1; }
+grep -q "MENU OK" /tmp/paneel.log || { echo "FOUT: Split to fit uit het rechtsklikmenu gaf geen stukken of geen tabblad Click Cuts (issue #496)"; exit 1; }
+# keuring #409 M1: Blender without a file (a never saved .blend), picture of the lines under Export parts
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend nooit 2>&1 | tee /tmp/nooit.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/nooit.log | head -20 || true
+grep -q "PANEEL NIET OPGESLAGEN OK" /tmp/nooit.log || { echo "FOUT: geen beeld van de regels onder Export parts bij een nooit opgeslagen .blend (keuring #409 M1)"; exit 1; }
+# #529 deel 3: a 3D text is active, picture of the line "This is text, not a mesh" and Convert to mesh
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend tekst 2>&1 | tee /tmp/tekst.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/tekst.log | head -20 || true
+grep -q "PANEEL TEKST OK" /tmp/tekst.log || { echo "FOUT: geen beeld van de regel bij een tekstobject (#529)"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: splitser-kern-1
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/sj_ui
+  BLENDER_USER_CONFIG: /tmp/sj_ui/config
+  BLENDER_USER_EXTENSIONS: /tmp/sj_ui/extensions
+##[endgroup]
+00:00.190  blend            | Writing user preferences: "/tmp/sj_ui/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.745  blend            | Read blend: "/tmp/start.blend"
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-meer.png
+[sj-scherm] PANEEL TEKST FOUT None /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-tekst.png
+00:11.585  blend            | Saved session recovery to "/tmp/quit.blend"
+00:11.585  blend            | Writing user preferences: "/tmp/sj_ui/config/userpref.blend" 
+00:11.586  reports          | Preferences saved
+
+Blender quit
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-meer.png
+[sj-scherm] PANEEL TEKST FOUT None /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-tekst.png
+FOUT: geen beeld van de beginstand (issue #69)
+##[error]Process completed with exit code 1.
