@@ -84,9 +84,9 @@ elif deel == "5":
 elif deel == "6":
     regels = [
         ("gumroad", ["Draw cut:"], ["print tested"]),
-        ("hulp", ["click_cuts-1.1.5.zip", "Too big for your bed?",
-                  "Save your .blend (Ctrl+S), then click Export parts", '"softwareVersion": "1.1.5"'],
-                 ["click_cuts-1.1.2.zip", "click_cuts-1.1.1.zip", "click_cuts-1.1.0.zip", "print tested",
+        ("hulp", ["click_cuts-1.1.6.zip", "Too big for your bed?", "right-click it and choose Split to fit",
+                  "Save your .blend (Ctrl+S), then click Export parts", '"softwareVersion": "1.1.6"'],
+                 ["click_cuts-1.1.5.zip", "click_cuts-1.1.2.zip", "click_cuts-1.1.1.zip", "click_cuts-1.1.0.zip", "print tested",
                   "superhivemarket.com/creators/dortus"]),
     ]
 elif deel == "2":
@@ -102,8 +102,8 @@ elif deel == "2":
         f"Superhive Click Cuts is zichtbaar (code {codes.get('shcuts')}); 403 = nog niet goedgekeurd, deel 2 nog niet plakken")
 else:
     regels = [
-        ("shcuts", ["Draw cut", "1.1.5"], ["print tested"]),
-        ("docs", ["click_cuts-1.1.5.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
+        ("shcuts", ["Draw cut", "1.1.6"], ["print tested"]),
+        ("docs", ["click_cuts-1.1.6.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
         ("faq", ["Yes. Split to fit cuts along the X, Y and Z axes."], ["Partly. Split to fit"]),
     ]
 for n, moet, niet in regels:
