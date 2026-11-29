@@ -54,6 +54,14 @@ static func op_troon(s, wp: Vector2) -> bool:
 	var v: int = k.voet_y(k.troon_niveau)
 	return Rect2(k.troon_x - 18, v - 18, 48, 18).has_point(wp)
 
+# Het plusje boven de troon (bord.gd, midden troon_x + 6, voet - 25) met 4 spelpx rand: alleen als Gloop nog kan groeien.
+static func op_plus(s, wp: Vector2) -> bool:
+	var k = s.kaart
+	if s.lus.gloop_groei >= s.lus.GLOOP_PRIJS.size():
+		return false
+	var c := Vector2(k.troon_x + 6, k.voet_y(k.troon_niveau) - 25)
+	return Rect2(c - Vector2(7, 7), Vector2(15, 15)).has_point(wp)
+
 # Klikvakken van de terugvalpijltjes rechtsonder in de strook: [omhoog, omlaag], in spelpixels van het scherm.
 static func pijlen(s) -> Array:
 	var x: float = s.breed - VAK.x

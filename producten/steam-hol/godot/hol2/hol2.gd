@@ -291,14 +291,21 @@ func _werk_scroll(delta: float) -> void:
 		scroll_doel = clampf(gloop.y - spel_h + 10.0, 0.0, max_scroll) if gloop.y > spel_h - 6 + scroll_doel else scroll_doel
 		if gloop.y - 30.0 < scroll_doel:
 			scroll_doel = clampf(gloop.y - 30.0, 0.0, max_scroll)
-	elif t - muis_t > 10.0 and scroll_doel != 0.0:
-		scroll_doel = 0.0   # 10 s zonder muis: zacht terug naar tuin en verdieping 1 en 2
-		log_regel("HOL2 schuift terug")
+	elif t - muis_t > 10.0 and scroll_doel != rust_scroll():
+		scroll_doel = rust_scroll()   # 10 s zonder muis: zacht terug naar de rustplek (tuin, of de troon na verdieping 3)
+		log_regel("HOL2 schuift terug naar %d" % int(scroll_doel))
 	var oud := roundf(scroll)
 	scroll = move_toward(scroll, scroll_doel, maxf(24.0, absf(scroll_doel - scroll) * 3.0) * delta)
 	wereld.position.y = -roundf(scroll)
 	if roundf(scroll) != oud and (oud < 8.0) != (roundf(scroll) < 8.0):
 		_muisvlak()
+
+# Iris #516 (Sanne, #497): na verdieping 3 staat de troon met Gloop en zijn plusje onder de rand van 120 spelpx.
+# Dan is de rustplek zo ver omlaag dat de troonvloer in beeld is (de balk met goud en doel blijft bovenin staan,
+# bord.gd balk_y); daarvoor de tuin (0).
+func rust_scroll() -> float:
+	var v: float = KAART.voet_y(kaart.troon_niveau) + 2.0
+	return clampf(v - spel_h, 0.0, max_scroll) if v > spel_h else 0.0
 
 # Klikken gaan door de lucht boven de tuin heen naar het venster erachter.
 func _muisvlak() -> void:
@@ -348,6 +355,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _klik(p: Vector2) -> void:
 	if LUS_T.klik(self, p):
+		return
+	# Iris #516 tweede punt: het knipperende plusje boven de troon opent het groeibordje (lag 7 spelpx boven het klikvak)
+	if MUIS.op_plus(self, p) and lus.open_menu(lus.gloop_plek(), false):
+		log_regel("HOL2 klik op het plusje: bordje Gloop groeien (%d)" % lus.prijs("gloop", {}))
 		return
 	if MUIS.op_gloop(self, p):
 		log_regel("HOL2 klik op Gloop (in het echte spel opent dit zijn kaartje; sturen gaat met de stuurknop)")

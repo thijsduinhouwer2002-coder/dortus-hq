@@ -1,0 +1,33 @@
+0.0 HOL2 gloop naar_troon (plek vloer)
+0.0 HOL2 gloop venster x=1762 y=110
+0.0 HOL2 stuurknop venster x=1837 y=14
+0.0 HOL2 start hoogte=120 schaal=1 spelpixels=1920x120 verdiepingen=3 wereld=170 venster=(1920, 120) zaad=7
+1.1 HOL2 dieper: verdieping 3 open bij 38 hoeden
+1.1 HOL2 koop luik op verdieping 1 x 166 (goud 4980)
+1.1 HOL2 koop luik op verdieping 1 x 457 (goud 4960)
+1.1 HOL2 koop luik op verdieping 1 x 459 naar niveau 2 (kans 60%) (goud 4920)
+1.1 HOL2 koop luik op verdieping 1 x 790 (goud 4900)
+1.1 HOL2 koop luik op verdieping 1 x 792 naar niveau 2 (kans 60%) (goud 4860)
+1.1 HOL2 koop luik op verdieping 1 x 792 naar niveau 3 (kans 70%) (goud 4780)
+1.1 HOL2 koop luik op verdieping 1 x 1120 (goud 4760)
+1.1 HOL2 koop stekels op verdieping 2 x 123 (goud 4725)
+1.1 HOL2 koop stekels op verdieping 2 x 397 (goud 4690)
+1.1 HOL2 koop stekels op verdieping 2 x 399 naar niveau 2 (kans 90%) (goud 4620)
+1.1 HOL2 koop stekels op verdieping 2 x 688 (goud 4585)
+1.1 HOL2 koop stekels op verdieping 2 x 690 naar niveau 2 (kans 90%) (goud 4515)
+1.1 HOL2 koop stekels op verdieping 2 x 690 naar niveau 3 (kans 95%) (goud 4375)
+1.1 HOL2 koop stekels op verdieping 2 x 976 (goud 4340)
+1.1 HOL2 film 8b: verdieping 1 en 2 met niveau 1, 2, 3 naast elkaar
+1.1 HOL2 schuift terug naar 48
+2.1 HOL2 held Bert (held0) komt binnen via de tuin
+5.1 HOL2 keuzebordje open op verdieping 1 x 1120
+6.6 HOL2 held Lot (held1) komt binnen via de tuin
+6.7 HOL2 gloop wandelen (plek vloer)
+8.1 HOL2 koop luik op verdieping 1 x 1122 naar niveau 2 (kans 60%) (goud 90)
+10.1 HOL2 beelden 121 in 10.1 s, helden 2, goud 130, muisbewegingen 0
+12.1 HOL2 klik op de troon: bordje Gloop groeien (45)
+13.0 HOL2 held Fenna (held2) komt binnen via de tuin
+15.1 HOL2 koop gloop groeit naar 22 px (goud 85)
+19.9 HOL2 held Joost (dief) komt binnen via de tuin
+20.1 HOL2 beelden 120 in 10.0 s, helden 4, goud 85, muisbewegingen 0
+22.1 HOL2 einde na 22 s, goud=85, hoeden=38, kopen=16, oogsten=0, verdiepingen open=3

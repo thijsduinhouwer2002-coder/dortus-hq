@@ -122,8 +122,8 @@ static func teken_scherm(s) -> void:
 	var w: float = s.breed
 	var h: float = s.spel_h
 	# bord rechts in de tuin, met een donkere onderlegger zodat het op gras en lucht leest
-	var y := 11.0 - roundf(s.scroll)
-	if y > -8.0:
+	var y := balk_y(s)
+	if true:
 		var x0 := w - 70.0
 		laag.draw_rect(Rect2(x0 - 3, y - 2, 64, 9), Color(0.08, 0.06, 0.07, 0.75))
 		laag.draw_texture_rect_region(s.tex_tegels, Rect2(x0, y + 1, 3, 3), _rect("munt", s))
@@ -149,7 +149,12 @@ static func teken_scherm(s) -> void:
 # pijlkruis; bij hover staat er "STEER GLOOP (WASD)" naast. Een klik zet de besturen-stand aan of uit
 # (een klik op Gloop is voor het kaartje van het echte spel).
 static func knop_rect(s) -> Rect2:
-	return Rect2(s.breed - 89.0, 8.0 - roundf(s.scroll), 12, 12)
+	return Rect2(s.breed - 89.0, balk_y(s) - 3.0, 12, 12)
+
+# Iris #516 (Sanne, #497): de balk met goud, hoeden, stuurknop en doel schuift met de tuin mee omhoog tot 3 spelpx
+# onder de bovenrand en blijft daar staan, zodat je goud en doel ook ziet als je naar de troon schuift.
+static func balk_y(s) -> float:
+	return maxf(11.0 - roundf(s.scroll), 3.0)
 
 static func _knop(laag: CanvasItem, r: Rect2, aan: bool) -> void:
 	laag.draw_rect(r, GOUD if aan else Color(0.08, 0.06, 0.07, 0.85))

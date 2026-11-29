@@ -265,6 +265,12 @@ func _kernlus() -> void:
 	var t_oud: float = lus.t
 	lus.t = 180.0
 	ok(lus.steel() == 2, "na 3 minuten pakt een held die de schat haalt 2 goud en laat geen hoed achter")
+	ok(lus.gestolen and lus.groot == "A HERO STOLE 2 GOLD!" and lus.groot_t == 180.0, "het eerste stelen geeft één keer de grote regel (Daan #515 kan 1)")
+	lus.groot = ""
+	lus.goud += 2
+	lus.steel()
+	ok(lus.groot == "", "het tweede stelen geeft geen grote regel meer")
+	lus.goud += 2
 	lus.t = t_oud
 	lus.open_menu(k.vallen[0].plekken[0], false)
 	lus.t = t_oud + 4.0
@@ -314,6 +320,39 @@ func _kernlus() -> void:
 	_meer(k, lus, L, p)
 	k.free()
 	quit(1 if fout > 0 else 0)
+
+# Iris #516 (Sanne, #497): na verdieping 3 eerst iets wat je kunt betalen, HARVEST A HAT alleen als er niets te kopen
+# is; en de balk blijft bovenin als je naar de troon schuift. Gloop is hier al 3 keer gegroeid, er ligt een rijpe hoed.
+func _koopbaar(k, lus, b) -> void:
+	var gg: int = lus.gloop_groei
+	var goud0: int = lus.goud
+	var lv: Array = k.vallen.map(func(v): return v.get("lv", 1))
+	lus.gloop_groei = 0
+	lus.goud = 152
+	for v in k.vallen:
+		v.lv = 3
+	ok(lus.doel() == "GROW GLOOP: 45", "na verdieping 3 met 152 goud en een rijpe hoed: doel GROW GLOOP: 45 (%s)" % lus.doel())
+	var M := load("res://hol2/muis.gd")
+	var tv: float = k.voet_y(k.troon_niveau)
+	var sp := {"kaart": k, "lus": lus}
+	ok(M.op_plus(sp, Vector2(k.troon_x + 6, tv - 25)) and M.op_plus(sp, Vector2(k.troon_x + 6, tv - 31)) and not M.op_plus(sp, Vector2(k.troon_x + 6, tv - 34))
+		and not M.op_troon(sp, Vector2(k.troon_x + 6, tv - 25)), "het plusje (7 spelpx boven het klikvak van de troon) heeft een eigen klikvak (Iris #516)")
+	lus.goud = 44
+	ok(lus.doel() == "HARVEST A HAT", "met 44 goud is er niets te kopen: doel HARVEST A HAT (%s)" % lus.doel())
+	for v in k.vallen:
+		v.lv = 1 if v != k.vallen[0] else 3
+	lus.goud = 152
+	var po: int = lus.prijs("op", lus.goedkoopste_op())
+	ok(po <= 45 and lus.doel() == "UPGRADE A TRAP: %d" % po or po > 45 and lus.doel() == "GROW GLOOP: 45",
+		"het goedkoopste betaalbare wint (val %d, Gloop 45: %s)" % [po, lus.doel()])
+	for i in k.vallen.size():
+		k.vallen[i].lv = lv[i]
+	lus.gloop_groei = gg
+	lus.goud = goud0
+	var BORD := load("res://hol2/bord.gd")
+	ok(BORD.balk_y({"scroll": 0.0}) == 11.0 and BORD.balk_y({"scroll": 48.0}) == 3.0 and BORD.balk_y({"scroll": 5.0}) == 6.0,
+		"balk schuift mee omhoog tot 3 spelpx en blijft dan staan")
+	ok(k.voet_y(3) + 2 - 120 == 48, "op 120 spelpx schuift de rustplek na verdieping 3 naar 48 (troonvloer in beeld)")
 
 # Punt 8b (Sanne, Daan #481): opwaarderen en Gloop groeien.
 func _meer(k, lus, L, p: Dictionary) -> void:
@@ -367,4 +406,5 @@ func _meer(k, lus, L, p: Dictionary) -> void:
 	ok(not lus.open_menu(gp, false) and not lus.koop(gp, "gloop"), "na 3 keer groeit hij niet verder (26 px)")
 	var b = k.bedplekken.filter(func(x): return x.bed)[0]
 	b.hoeden = [{"soort": 2, "t": 999.0}]
+	_koopbaar(k, lus, b)
 	ok(lus.oogst(b, 0, "klik") and lus.goud == 5 + 6, "oogst na 3 keer groeien: 5 + 3 x 2 goud")

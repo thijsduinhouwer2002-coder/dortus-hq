@@ -254,8 +254,8 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 static func teken_scherm(s) -> void:
 	var laag: CanvasItem = s.scherm_laag
 	var lus = s.lus
-	var y := 11.0 - roundf(s.scroll)
-	if y > -8.0:
+	var y: float = BORD.balk_y(s)
+	if true:
 		var d: String = lus.doel()
 		var w := breedte(d)
 		var x: float = s.breed - 93.0 - w

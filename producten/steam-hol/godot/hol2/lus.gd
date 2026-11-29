@@ -60,6 +60,7 @@ var flits: Dictionary = {}  # laatste koop {plek, bed, t}: lus_teken.gd tekent e
 var gloop_groei := 0        # 0 tot 3 (punt 8b)
 var groei_t := -100.0       # wanneer Gloop voor het laatst groeide: hij springt één keer blij
 var les_op_t := -100.0      # één keer bij verdieping 3: "Click a trap to make it stronger." (8b), tot de eerste opwaardering
+var gestolen := false      # al eens goud gestolen (de grote regel bij het eerste stelen, Daan #515 kan 1)
 var veranderd := false     # het vaste beeld van het hol moet opnieuw (koop of dieper), hol2.gd bakt dan opnieuw
 
 func maak(k) -> void:
@@ -206,6 +207,11 @@ func steel() -> int:
 		return 0
 	var n := mini(goud, STEEL)
 	goud -= n
+	# Daan #515 kan 1: het eerste stelen na 3 minuten komt niet meer stil; één keer de grote regel (concept, tekst van Thijs)
+	if n > 0 and not gestolen:
+		gestolen = true
+		groot = "A HERO STOLE %d GOLD!" % n
+		groot_t = t
 	return n
 
 func vrij_bed():
@@ -279,6 +285,12 @@ func doel() -> String:
 	# hetzelfde, ook als er een hoed rijp is of nog een verdieping 4 komt
 	if les_op_actief() and not goedkoopste_op().is_empty():
 		return "UPGRADE A TRAP: %d" % prijs("op", goedkoopste_op())
+	# Iris #516 (Sanne, #497): na verdieping 3 staat er eerst iets wat je nu kunt betalen; HARVEST A HAT alleen als er
+	# niets te kopen is (op 710 s stond er 152 goud met doel HARVEST A HAT, terwijl Gloop groeien 45 kostte)
+	if kaart.open_tot >= 3:
+		var nu := koopbaar()
+		if nu != "":
+			return nu
 	for b in kaart.bedplekken:
 		for h in b.hoeden:
 			if rijp(h):
@@ -294,6 +306,17 @@ func doel() -> String:
 	if not op.is_empty() and prijs("op", op) <= g:
 		return "UPGRADE A TRAP: %d" % prijs("op", op)
 	return "GROW GLOOP: %d" % g
+
+# Na verdieping 3: het goedkoopste wat je nu kunt betalen (opwaarderen of Gloop groeien), of "".
+func koopbaar() -> String:
+	var op := goedkoopste_op()
+	var po: int = prijs("op", op) if not op.is_empty() else 999999
+	var g := prijs("gloop", {})
+	if po <= g and po <= goud:
+		return "UPGRADE A TRAP: %d" % po
+	if g < po and g <= goud:
+		return "GROW GLOOP: %d" % g
+	return ""
 
 # De les van verdieping 3 staat 30 s, of tot de eerste opwaardering (zelfde grens als lus_teken).
 func les_op_actief() -> bool:
