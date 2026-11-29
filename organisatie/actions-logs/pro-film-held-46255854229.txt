@@ -1,0 +1,215 @@
+# gemaakt: 2026-11-29T12:26:32Z
+# workflow: Pro heldenfilm (bovenaan de winkelpagina) (.github/workflows/pro-film-held.yml)
+# run: 46255854229 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46255854229
+# commit: a9f8108f tak main gestart door push
+# mislukte stappen: render (2): Render stuk 2; render (1): Render stuk 1; render (8): Render stuk 8; render (5): Render stuk 5; render (6): Render stuk 6; render (10): Render stuk 10; render (12): Render stuk 12; render (4): Render stuk 4; render (7): Render stuk 7; render (3): Render stuk 3; render (11): Render stuk 11; render (15): Render stuk 15; render (14): Render stuk 14; render (9): Render stuk 9; render (19): Render stuk 19; render (16): Render stuk 16; render (17): Render stuk 17; render (13): Render stuk 13; render (18): Render stuk 18; render (0): Render stuk 0
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== render (2) / Render stuk 2 (laatste 50 van 50 regels) =====
+##[group]Run D=2
+D=2
+A=$(( D * 17 )); E=$(( A + 16 )); [ $E -gt 334 ] && E=334
+echo "beelden $A tot $E"
+mkdir -p /tmp/uit
+/tmp/blender/blender -b /tmp/film/film.blend -o /tmp/uit/f_#### -F PNG -s $A -e $E -a 2>&1 | grep -E "Saved|Error|Traceback" | cut -c1-200
+n=$(ls /tmp/uit/*.png | wc -l); echo "gerenderd $n"; [ "$n" -eq $(( E - A + 1 )) ] || { echo "FOUT: niet alle beelden"; exit 1; }
+for f in /tmp/uit/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+##[endgroup]
+beelden 34 tot 50
+02:51.780  render           | Saved: '/tmp/uit/f_0034.png'
+05:40.628  render           | Saved: '/tmp/uit/f_0035.png'
+08:29.265  render           | Saved: '/tmp/uit/f_0036.png'
+11:18.594  render           | Saved: '/tmp/uit/f_0037.png'
+14:07.191  render           | Saved: '/tmp/uit/f_0038.png'
+16:56.292  render           | Saved: '/tmp/uit/f_0039.png'
+19:45.456  render           | Saved: '/tmp/uit/f_0040.png'
+22:34.738  render           | Saved: '/tmp/uit/f_0041.png'
+25:24.314  render           | Saved: '/tmp/uit/f_0042.png'
+28:12.996  render           | Saved: '/tmp/uit/f_0043.png'
+31:02.054  render           | Saved: '/tmp/uit/f_0044.png'
+33:50.707  render           | Saved: '/tmp/uit/f_0045.png'
+36:39.894  render           | Saved: '/tmp/uit/f_0046.png'
+39:28.648  render           | Saved: '/tmp/uit/f_0047.png'
+42:17.452  render           | Saved: '/tmp/uit/f_0048.png'
+45:06.381  render           | Saved: '/tmp/uit/f_0049.png'
+47:55.337  render           | Saved: '/tmp/uit/f_0050.png'
+gerenderd 17
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/5e72b4e9-3e6e-4d9a-81cd-b1286a0319c5.sh: line 7: ffmpeg: command not found
+##[error]Process completed with exit code 127.
+
+===== render (1) / Render stuk 1 (laatste 50 van 50 regels) =====
+##[group]Run D=1
+D=1
+A=$(( D * 17 )); E=$(( A + 16 )); [ $E -gt 334 ] && E=334
+echo "beelden $A tot $E"
+mkdir -p /tmp/uit
+/tmp/blender/blender -b /tmp/film/film.blend -o /tmp/uit/f_#### -F PNG -s $A -e $E -a 2>&1 | grep -E "Saved|Error|Traceback" | cut -c1-200
+n=$(ls /tmp/uit/*.png | wc -l); echo "gerenderd $n"; [ "$n" -eq $(( E - A + 1 )) ] || { echo "FOUT: niet alle beelden"; exit 1; }
+for f in /tmp/uit/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+##[endgroup]
+beelden 17 tot 33
+03:28.384  render           | Saved: '/tmp/uit/f_0017.png'
+06:51.767  render           | Saved: '/tmp/uit/f_0018.png'
+10:15.648  render           | Saved: '/tmp/uit/f_0019.png'
+13:39.645  render           | Saved: '/tmp/uit/f_0020.png'
+17:03.839  render           | Saved: '/tmp/uit/f_0021.png'
+20:28.450  render           | Saved: '/tmp/uit/f_0022.png'
+23:52.480  render           | Saved: '/tmp/uit/f_0023.png'
+27:16.564  render           | Saved: '/tmp/uit/f_0024.png'
+30:39.902  render           | Saved: '/tmp/uit/f_0025.png'
+34:02.876  render           | Saved: '/tmp/uit/f_0026.png'
+37:27.629  render           | Saved: '/tmp/uit/f_0027.png'
+40:53.401  render           | Saved: '/tmp/uit/f_0028.png'
+44:17.960  render           | Saved: '/tmp/uit/f_0029.png'
+47:43.593  render           | Saved: '/tmp/uit/f_0030.png'
+51:07.821  render           | Saved: '/tmp/uit/f_0031.png'
+54:31.435  render           | Saved: '/tmp/uit/f_0032.png'
+57:57.144  render           | Saved: '/tmp/uit/f_0033.png'
+gerenderd 17
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/c4e3a32f-395a-48b3-b4ce-ef8bb8398c7b.sh: line 7: ffmpeg: command not found
+##[error]Process completed with exit code 127.
+
+===== render (8) / Render stuk 8 (laatste 50 van 50 regels) =====
+##[group]Run D=8
+D=8
+A=$(( D * 17 )); E=$(( A + 16 )); [ $E -gt 334 ] && E=334
+echo "beelden $A tot $E"
+mkdir -p /tmp/uit
+/tmp/blender/blender -b /tmp/film/film.blend -o /tmp/uit/f_#### -F PNG -s $A -e $E -a 2>&1 | grep -E "Saved|Error|Traceback" | cut -c1-200
+n=$(ls /tmp/uit/*.png | wc -l); echo "gerenderd $n"; [ "$n" -eq $(( E - A + 1 )) ] || { echo "FOUT: niet alle beelden"; exit 1; }
+for f in /tmp/uit/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+##[endgroup]
+beelden 136 tot 152
+03:54.097  render           | Saved: '/tmp/uit/f_0136.png'
+07:44.961  render           | Saved: '/tmp/uit/f_0137.png'
+11:35.401  render           | Saved: '/tmp/uit/f_0138.png'
+15:26.934  render           | Saved: '/tmp/uit/f_0139.png'
+19:18.703  render           | Saved: '/tmp/uit/f_0140.png'
+23:11.109  render           | Saved: '/tmp/uit/f_0141.png'
+27:04.151  render           | Saved: '/tmp/uit/f_0142.png'
+30:57.678  render           | Saved: '/tmp/uit/f_0143.png'
+34:50.909  render           | Saved: '/tmp/uit/f_0144.png'
+38:44.667  render           | Saved: '/tmp/uit/f_0145.png'
+42:38.184  render           | Saved: '/tmp/uit/f_0146.png'
+46:32.500  render           | Saved: '/tmp/uit/f_0147.png'
+50:27.278  render           | Saved: '/tmp/uit/f_0148.png'
+54:22.654  render           | Saved: '/tmp/uit/f_0149.png'
+58:18.099  render           | Saved: '/tmp/uit/f_0150.png'
+01:02:13.845  render           | Saved: '/tmp/uit/f_0151.png'
+01:06:09.815  render           | Saved: '/tmp/uit/f_0152.png'
+gerenderd 17
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/38cd8016-f0ef-414f-b443-387250aba55f.sh: line 7: ffmpeg: command not found
+##[error]Process completed with exit code 127.
+
+===== render (5) / Render stuk 5 (laatste 50 van 50 regels) =====
+##[group]Run D=5
+D=5
+A=$(( D * 17 )); E=$(( A + 16 )); [ $E -gt 334 ] && E=334
+echo "beelden $A tot $E"
+mkdir -p /tmp/uit
+/tmp/blender/blender -b /tmp/film/film.blend -o /tmp/uit/f_#### -F PNG -s $A -e $E -a 2>&1 | grep -E "Saved|Error|Traceback" | cut -c1-200
+n=$(ls /tmp/uit/*.png | wc -l); echo "gerenderd $n"; [ "$n" -eq $(( E - A + 1 )) ] || { echo "FOUT: niet alle beelden"; exit 1; }
+for f in /tmp/uit/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+##[endgroup]
+beelden 85 tot 101
+02:56.561  render           | Saved: '/tmp/uit/f_0085.png'
+05:50.316  render           | Saved: '/tmp/uit/f_0086.png'
+08:43.254  render           | Saved: '/tmp/uit/f_0087.png'
+11:35.482  render           | Saved: '/tmp/uit/f_0088.png'
+14:27.270  render           | Saved: '/tmp/uit/f_0089.png'
+17:19.026  render           | Saved: '/tmp/uit/f_0090.png'
+20:10.556  render           | Saved: '/tmp/uit/f_0091.png'
+23:01.060  render           | Saved: '/tmp/uit/f_0092.png'
+25:51.407  render           | Saved: '/tmp/uit/f_0093.png'
+28:40.679  render           | Saved: '/tmp/uit/f_0094.png'
+31:28.492  render           | Saved: '/tmp/uit/f_0095.png'
+34:16.118  render           | Saved: '/tmp/uit/f_0096.png'
+37:03.523  render           | Saved: '/tmp/uit/f_0097.png'
+39:50.603  render           | Saved: '/tmp/uit/f_0098.png'
+42:37.608  render           | Saved: '/tmp/uit/f_0099.png'
+45:24.333  render           | Saved: '/tmp/uit/f_0100.png'
+48:10.930  render           | Saved: '/tmp/uit/f_0101.png'
+gerenderd 17
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+/home/runner/work/_temp/9598dd15-c89a-4109-93c3-094f3a6c981b.sh: line 7: ffmpeg: command not found
+##[error]Process completed with exit code 127.
