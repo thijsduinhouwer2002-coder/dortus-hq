@@ -61,3 +61,6 @@ Bron van de Superhive-verkoop van 26 nov 17:05 (Sale ID 5836337, $12, opbrengst 
 
 ## 28 nov 2026 19:50 NL, logboek van de Meter
 Avondstand na de sale-Short (run 46177152743): 0 verkopen, CYBER25 0, Short 6 weergaven na 45 min, dortus.com 14 bezoeken en 0 kliks (GEZIEN).
+
+## 29 nov 2026 08:55 NL, logboek van de Meter
+Ochtendstand (run 46239073812): 0 verkopen, CYBER25 0, sale-Short 979 weergaven maar 0 bezoeken op /yt, outreach-codes 0 (GEZIEN). Bron Superhive-verkoop in verkopen-superhive.csv bijgewerkt naar affiliate.

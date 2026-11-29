@@ -2,7 +2,7 @@
 
 **Stand: di 24 nov 2026, 22:00 NL** (hoofdchat). **Hoofdzaak: snel veel geld verdienen.** Nieuw team sinds vanavond (`organisatie/team-plan-2026-11-24.md`): per product een klein team, werk als GitHub-issues met "Klaar als", hartslag van de hoofdmanager elke 3 uur, blinde test vóór live. Marketing stil tot de etalage van een product geslaagd is. Oud bord: `organisatie/archief/bord-t-m-2026-11-24.md`.
 
-**Verkopen Pro (Meter, za 28 nov 19:50 NL):** 2 betaald in totaal, 0 vandaag: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via Superhive-affiliate) (GEZIEN). Plus 1 gratis makerscopie op Gumroad. Sale hele zaterdag: 0 verkopen via CYBER25, salelink, utm of Superhive-sale; dortus.com 14 bezoeken, 0 kliks op een koopknop; sale-Short 6 weergaven na 45 min; Click Cuts 0 (GEZIEN). Stand: `organisatie/meten/stand.md`.
+**Verkopen Pro (Meter, zo 29 nov 08:55 NL):** 2 betaald in totaal, 0 vandaag: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via Superhive-affiliate) (GEZIEN). Plus 1 gratis makerscopie op Gumroad. Sale tot zondagochtend: 0 verkopen via CYBER25, salelink, utm of Superhive-sale; sale-Short 979 weergaven in 13 uur maar 0 bezoeken op dortus.com/yt; outreach-codes 0 keer gebruikt; Click Cuts 0 (GEZIEN). Stand: `organisatie/meten/stand.md`.
 
 **Regel voor de hoofdchat:** vraagt Thijs "hoe staat het?", lees eerst dit bord en de kaarten. Verandert er iets aan een product, agent of belofte: bord bijwerken in dezelfde commit.
 

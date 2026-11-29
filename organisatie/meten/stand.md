@@ -1,5 +1,15 @@
 # Stand van de Meter
 
+**zo 29 nov 2026, 08:55 NL, saleweekend dag 3 ochtend** (scorebord-run 46239073812, 07:43 UTC)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via een Superhive-affiliate) (GEZIEN). Click Cuts Gumroad 0, upsells 0 (GEZIEN).
+- Sale per bron (issue #318), nacht: CYBER25 0, salelink 0, utm 0, Superhive-sale 0 (GEZIEN, offer_codes 07:43 UTC; geen Superhive-melding in de repo). Sale staat aan: Superhive $7,80 on_sale true, dortus.com/yt wijst naar /CYBER25 (GEZIEN, curl 08:50).
+- Welke bron bracht een koper of klik: geen enkele. De sale-Short bracht wel kijkers: zvXOQ5GpgF4 van 6 naar 979 weergaven in 13 uur, 973 van de 1.007 nieuwe YouTube-weergaven (GEZIEN, RSS). Maar 0 bezoeken op dortus.com/yt en 0 keer CYBER25 (GEZIEN, Amami en Gumroad).
+- dortus.com hele zaterdag 19 bezoeken (13 op Click Joints), 0 kliks op een koopknop, verwijzer alleen bing.com 2; vandaag tot 08:41 2 bezoeken (GEZIEN, Amami).
+- Outreach: 21 mails met een gratis code vannacht verstuurd (volgens commercie/geplaatst.md); codes nog 0 keer gebruikt, 6 tot 7 uur na versturen (GEZIEN, offer_codes). Te vroeg (GOK).
+- Groeit: YouTube 8.879 in de RSS (+1.007); Blender gratis 451 downloads (+12, +135 in 7 dagen); Bison & Flex 42 (+2, +23 in 7 dagen); Rollwright 58 (+1) (GEZIEN).
+- Groeit niet: TikTok 1.309, 7 dagen gelijk; Kit 0, Discord 2, Garmin gelijk (GEZIEN).
+- Opvallend: de beste Short tot nu (±70 weergaven per uur) leverde geen enkele klik naar de winkel. Kijkers van een Short typen zelden een adres over; de link staat in de beschrijving, niet aanklikbaar onder een Short (GOK). Vanavond tweede meting voor #318.
+
 **za 28 nov 2026, 19:50 NL, saleweekend dag 2 avond, 45 minuten na de sale-Short** (scorebord-run 46177152743, 18:44 UTC)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via een Superhive-affiliate volgens de melding) (GEZIEN). Click Cuts Gumroad 0, upsells 0 (GEZIEN).
 - Sale per bron (issue #318), hele zaterdag: CYBER25 0 keer gebruikt, salelink 0, utm 0, Superhive-sale 0 (GEZIEN, offer_codes 18:44 UTC; geen Superhive-melding in de repo tot 19:50). Sale staat aan: Superhive $7,80 on_sale true, dortus.com/yt wijst naar de salelink /CYBER25 (GEZIEN, curl 19:47).
