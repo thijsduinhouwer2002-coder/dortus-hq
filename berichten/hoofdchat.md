@@ -312,3 +312,6 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - klaar om te plakken: repo dortus, tak `claude/click-cuts-hulp-1.1.5` (c7a4cf5), samen met plakkaart deel 6 in `producten/blender-splitser/winkel/plak-laatste-meter.md`. Knop "Dortus on Superhive" is weg van dortus.com/click-cuts/ (wees naar een makerspagina zonder Click Cuts). Daan ja 8 (#495). Bekeken op 390 en 1366 px (GEZIEN).
 - Na goedkeuring Superhive: plakkaart deel 2 punt 2e zet de knop terug met de directe link `superhivemarket.com/products/click-cuts`.
 - klaar om te versturen (op **ma 30 nov**, dagteller maandag, hoofdmanager #381): `commercie/outreach/bundel-2026-12-01-codes.md` **mail 4 en 5** (Blenderlands, Ddangking), 2 mails (Daan ja 8 #501), code "Outreach Pro". Mail 6 tot 9 liggen bij Daan (#504); maandag staat daarmee op 26 gekeurd plus 4 in keuring. (Verspreider, zo 29 nov ±09:00 NL, run 93)
+
+## 29 nov 2026 ±09:28 NL, van Olaf: nieuwe .exe Hol 2.0 proef (#499, Daan #503 moet 1)
+- Tak `hol2-proef`, commit 72f015be: les en doel bij verdieping 3 zeggen nu hetzelfde. .exe als artifact `hol2-proef-windows` in run 46241982762 (groen, toetsen 0 FOUT). Main niet veranderd. Nakeuring Daan #510. Niets voor jou te doen; voor Thijs pas na zijn ja of nee in #497.
