@@ -54,6 +54,18 @@ def main():
     elif m12:
         fouten.append("kop 1.1.2 in de changelog, maar geen blok What's new in 1.1.2 op de plakkaart")
 
+    # 2d. deel 6 (29 nov, #422 #456): één blok "What's new in 1.1.5" tot en met 1.1.1, elk stuk = de changelog
+    b6 = re.search(r"```\n(What's new in 1\.1\.5\n.*?)```", kaart, flags=re.S)
+    if not b6:
+        fouten.append("geen blok What's new in 1.1.5 (deel 6) op de plakkaart")
+    else:
+        stukken = dict(re.findall(r"What's new in (1\.1\.\d)\n(.*?)(?:\n\n|\Z)", b6.group(1), flags=re.S))
+        for v in ["1.1.5", "1.1.4", "1.1.3", "1.1.2", "1.1.1"]:
+            mv = re.search(r"## " + re.escape(v) + r"[^\n]*\n(.*?)\n## ", log, flags=re.S)
+            uit_log = [r for r in mv.group(1).splitlines() if r.strip()] if mv else None
+            if uit_log != stukken.get(v, "").strip().splitlines():
+                fouten.append(f"deel 6: blok What's new in {v} wijkt af van CHANGELOG.md {v}")
+
     # 3. elke knopnaam en melding die de tekst noemt, staat in de code
     code = "\n".join(p.read_text() for p in (PROD / "split_joints").glob("*.py"))
     for woord in ["Draw cut", "Flip side", "comes off", "Add free cut", "Cut piece", "Split to fit",

@@ -85,8 +85,65 @@ Na ALLES GOED: regel in `commercie/geplaatst.md` met het runnummer en de sha256,
 
 ---
 
+## Deel 6. Click Cuts 1.1.5 op Gumroad en dortus.com (doe dit in plaats van deel 4 en 5)
+Productbouwer, zo 29 nov 2026 ±08:30 NL. **Staan deel 4 of 5 nog open: sla ze over en doe alleen dit deel.** 1.1.5 bevat 1.1.1 tot en met 1.1.4, dus kopers krijgen alles in één keer en Gumroad wordt maar één keer aangeraakt. Staat 1.1.1 of 1.1.2 al live, dan werkt dit deel net zo.
+
+Gekeurd: Daan ja op #400, #409, #421 (1.1.1), #448 (1.1.2), #465 (1.1.3), #473 en nakeuring #485 (1.1.4, #422) en #487 (1.1.5, #456). Dit deel zelf: keuring op deze kaart.
+
+**Waarom nu:** vanaf ma 30 nov 00:00 gaan de outreach-mails met een gratis code voor Click Cuts eruit (`berichten/hoofdchat.md`). Wie die code gebruikt, krijgt nu nog 1.1.0, met onder meer "No pieces came out" bij modellen met ogen in een hoofd in Blender 4.2 (#424, GEZIEN), een Draw cut die ook het been erachter doorsnijdt (#422) en een 6 die ondersteboven een 9 is (#456). Kost niets, niet onder de naam van Thijs, geen promotie. Effect op reviews en verkoop: GOK.
+
+### 6a. De zip
+| | |
+|---|---|
+| Bestand | `click_cuts-1.1.5.zip` |
+| Waar | **Vastgezet tot di 29 dec 2026:** artefact `click-cuts-zip-1.1.5` uit uitgave-run **46229430335** (van e2e-run 46229148764, main, commit e54de94f), ingelogd te downloaden via https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46229430335 . Niets meer vast te zetten. Dezelfde zip dient ook voor Superhive (deel 3). |
+| Groen in | Blender 4.2.23 en 5.3.0 (e2e 46229148764 op main, commit e54de94f, beide jobs `success`, GEZIEN) |
+| sha256 | `79d3b0aee33d8baeac3929bf2da098ab81e79d2a02c07bff50383c2ae4df6da8` (GEZIEN: zelf gedownload uit de kandidaat en uit het vastgezette artefact, beide gelijk aan `SHA256SUMS.txt`) |
+| Nagekeken | 78.795 bytes, 27 bestanden; `blender_manifest.toml`: `version = "1.1.5"`, `name = "Click Cuts"`; de band van Draw cut (`snijlijn_binnen` in `lijn.py`) en de punt achter gedraaide labels (`GEDRAAID` in `verbinders.py`) zitten erin (GEZIEN) |
+
+Niet uitpakken, niet hernoemen. Na het downloaden: `sha256sum click_cuts-1.1.5.zip` moet de waarde hierboven geven.
+
+### 6b. Gumroad, product Click Cuts, tab Content
+https://duinhouwer8.gumroad.com/l/click-cuts (Edit product, Content)
+1. Het oude bestand (`click_cuts-1.1.0.zip`, `-1.1.1` of `-1.1.2`) verwijderen, `click_cuts-1.1.5.zip` uploaden (Standard en Supporter, zelfde Content).
+2. Het blok "What's new" bovenaan (1.1.0, 1.1.1 of 1.1.2) vervangen door (gelijk aan `CHANGELOG.md` 1.1.5 tot en met 1.1.1; `controleer_update.py` kijkt dat na):
+```
+What's new in 1.1.5
+- Fixed: a printed piece has no top, and in the engraved numbers a 6 upside down looks like a 9. A number that reads as another one upside down now gets a dot after it, like "6-8.", so you never put piece 6 against piece 9.
+
+What's new in 1.1.4
+- Fixed: Draw cut only cuts what your line is on. Draw a line across the front leg of a figure and the leg behind it, in the same piece, is no longer cut too. The lit part shows exactly what comes off, and Flip side measures the other part again.
+
+What's new in 1.1.3
+- Better: if a part is still red when you export (too big, not watertight, or too little wall at a hole), the export line now names the part and the reason, like "Piece 3 needs attention: too big. Fix it or print at your own risk". Every file is still written.
+
+What's new in 1.1.2
+- Fixed: in Blender 4.2 to 4.4, a closed model with parts that pass through each other (like eyes in a head, common in downloaded models) gave "No pieces came out". Split to fit now splits a watertight copy by itself and says so. If even that gives nothing, the panel says what to do instead of "0 pieces, all fit".
+
+What's new in 1.1.1
+- Better: when a model is far too big for your bed (like the 2 m default cube), Split to fit now says how big it is, about how many times your bed, and what to do: scale it down (S) or pick a bigger printer. Before, it only said "No plan".
+- Better: a model in the wrong unit (a mm model in a meter scene) now shows its size in plain numbers, like "398,500 mm (about 400 m)", says it looks 1,000 times too big and names the button: Convert to mm. Before, it showed "3.985e+05 mm".
+- Better: if your .blend is not saved yet, the panel says so right under Export parts, because the files then go to a temporary folder. The quick start now saves before step 4.
+
+New in 1.1.0: Draw cut. After Split to fit, click a part, press Draw cut and drag a line where you want it cut.
+```
+3. In de rest van de tekst dezelfde drie stukken als in 4b punt 3 uit `winkel/docs.md` (op main), met zipnaam `click_cuts-1.1.5.zip` in de installzin. Was deel 4 of 5 al gedaan, dan alleen de zipnaam in de installzin.
+
+Beschrijving, titel, prijs en beelden blijven gelijk. Gumroad vraagt kopers te mailen: **niet doen** (naam van Thijs, geen ja op een tekst).
+
+### 6c. dortus.com/click-cuts/ naar 1.1.5 (repo dortus)
+Tak `claude/click-cuts-hulp-1.1.5` (c7a4cf5, bij met main) samenvoegen in main, op hetzelfde moment als 6b. Dit is de tak van 1.1.2 (5e68a0f) plus zipnaam `click_cuts-1.1.5.zip`, `softwareVersion` 1.1.5, en (#488) de knop "Dortus on Superhive" weg onder Get Click Cuts, met de zin erboven "On Gumroad." in plaats van "On Gumroad and on Superhive.": die knop wees naar de makerspagina, waar Click Cuts nog niet staat (Pending), dus een koper die Superhive verkiest vond niets (kopersreis #478, GEZIEN). De takken `claude/click-cuts-hulp-1.1.1` en `-1.1.2` hoeven dan niet meer. `controleer_hulppagina.py` op de tak: OK (GEZIEN). Blok Get Click Cuts bekeken op 390 en 1366 px: één knop, geen zijwaartse scroll (GEZIEN, 29 nov ±08:45).
+
+### Controle deel 6
+`bash producten/blender-splitser/winkel/controle-laatste-meter.sh 6`
+Kijkt: dortus.com/click-cuts/ heeft `click_cuts-1.1.5.zip`, softwareVersion 1.1.5, "Too big for your bed?" en "Save your .blend (Ctrl+S), then click Export parts" en geen oudere zipnaam en geen link naar de Superhive-makerspagina meer; Gumroad Click Cuts geeft nog 200 met Draw cut. De zip en de Content-tekst ziet curl niet: kijk die met eigen ogen via View content.
+
+Na ALLES GOED: regel in `commercie/geplaatst.md` met het runnummer en de sha256, en een regel onderaan `berichten/productbouwer.md`.
+
+---
+
 ## Deel 4. Click Cuts 1.1.1 op Gumroad en dortus.com (kleine update)
-**Zo 29 nov: nog niet gedaan? Sla dit deel over en doe deel 5 (1.1.2, bevat 1.1.1).**
+**Zo 29 nov: nog niet gedaan? Sla dit deel over en doe deel 6 (1.1.5, bevat 1.1.1).**
 Productbouwer, za 28 nov 2026 ±21:00 NL. Gekeurd: Daan ja 8 op #400 (#385), #409 en nakeuring #421 (#386, #387): "1.1.1 mag met #385, #386, #387 als één update naar de hoofdchat".
 
 **Waarom nu:** drie dingen die een nieuwe koper in de eerste minuut raken (kopersreis #383, GEZIEN): de standaardkubus gaf "No plan" zonder uitweg, een mm-model in een meterscene toonde "3.985e+05 mm", en wie niet opsloeg exporteerde zonder het te zien naar een tijdelijke map. Kost niets, niet onder de naam van Thijs, geen promotie. Effect op verkoop: GOK (minder kopers die na een minuut afhaken). Superhive niet nu: daar ligt 1.0.0 nog in de keuring; deel 3 krijgt meteen de 1.1.1-zip.
@@ -132,7 +189,8 @@ Na ALLES GOED: regel in `commercie/geplaatst.md` met het runnummer en de sha256,
 
 ---
 
-## Deel 5. Click Cuts 1.1.2 op Gumroad en dortus.com (doe dit in plaats van deel 4)
+## Deel 5. Click Cuts 1.1.2 op Gumroad en dortus.com (vervallen: doe deel 6)
+**Zo 29 nov: nog niet gedaan? Sla dit deel over en doe deel 6 (1.1.5, bevat 1.1.2).**
 Productbouwer, zo 29 nov 2026 ±01:00 NL. Gekeurd: Daan ja 8 op #448 (#426): "Mag na 1.1.1 live." 1.1.2 is 1.1.1 plus één verbetering, dus **staat deel 4 nog open, sla het over en doe alleen dit deel**: dan krijgen kopers 1.1.1 en 1.1.2 in één keer. Staat 1.1.1 al live, dan werkt dit deel net zo.
 
 **Waarom nu:** in Blender 4.2 tot 4.4 gaf een gesloten model met delen die door elkaar steken (zoals ogen in een hoofd, veel modellen van modelsites zijn zo) "No pieces came out" zonder uitweg (kopersreis Iris #424, GEZIEN in 4.2.23). De winkel zegt "Blender 4.2 and newer". Kost niets, niet onder de naam van Thijs, geen promotie. Effect op verkoop: GOK (minder kopers op 4.2 LTS die bij de eerste split afhaken).
@@ -191,25 +249,30 @@ Besluit Thijs 27 nov 16:06: Click Cuts pas promoten na de goedkeuring van Superh
 
 Let op de prijs: "$19 once" klopt tot en met zo 14 dec (introprijs, besluit Thijs 25 nov 22:03). Daarna "$19" uit B2 en B3 halen of aanpassen.
 
+**2e. dortus.com/click-cuts/ (repo dortus), knop Superhive terug (#488):** in het blok Get Click Cuts, na de knop Gumroad, deze knop terugzetten en de zin erboven weer "On Gumroad and on Superhive. You get the zip to install in Blender, and this guide." maken. De link gaat **recht naar de productpagina**, niet naar de makerspagina:
+```
+<a class="btn btn-line" href="https://superhivemarket.com/products/click-cuts" data-umami-event="koop-superhive-click-cuts" data-umami-event-pagina="click-cuts">Get it on Superhive</a>
+```
+
 **2d. Superhive Click Joints Pro:** zelfde alinea B2 onderaan de beschrijving, met de link https://superhivemarket.com/products/click-cuts (kruisverwijzing deel C: van Superhive naar Superhive, niet naar Gumroad).
 
 ### Controle deel 2
 `bash producten/blender-splitser/winkel/controle-laatste-meter.sh 2`
-Kijkt: Superhive Click Cuts geeft een productpagina (nu nog 403 "Access forbidden", GEZIEN 27 nov ±20:35); voorpagina dortus.com noemt Click Cuts; dortus.com/click-joints/ heeft "Also from Dortus"; Gumroad Pro en gratis hebben "Model too big for your printer bed?" en de link naar /l/click-cuts; Superhive Pro linkt naar /products/click-cuts.
+Kijkt: Superhive Click Cuts geeft een productpagina (nu nog 403 "Access forbidden", GEZIEN 27 nov ±20:35); voorpagina dortus.com noemt Click Cuts; dortus.com/click-cuts/ linkt naar superhivemarket.com/products/click-cuts; dortus.com/click-joints/ heeft "Also from Dortus"; Gumroad Pro en gratis hebben "Model too big for your printer bed?" en de link naar /l/click-cuts; Superhive Pro linkt naar /products/click-cuts.
 
 ---
 
-## Deel 3. Na de goedkeuring van 1.0.0: Superhive naar 1.1.0
+## Deel 3. Na de goedkeuring van 1.0.0: Superhive naar 1.1.5
 Pas als Superhive Click Cuts op Approved staat (anders blokkeert een wijziging de keuring). Alles staat al in `winkel/update-1.1.md` (Daan ja #249), met deze aanvullingen:
-1. Nieuwe versie uploaden: `click_cuts-1.1.2.zip` uit deel 5a (zelfde sha256; 1.1.2 is 1.1.0 plus vier verbeteringen), Blender 4.2 en nieuwer.
-2. Update log bovenaan: eerst de blokken "What's new in 1.1.2" en "What's new in 1.1.1" uit 5b (zonder de laatste regel), daaronder blok 3 uit `update-1.1.md`.
+1. Nieuwe versie uploaden: `click_cuts-1.1.5.zip` uit deel 6a (zelfde sha256), Blender 4.2 en nieuwer.
+2. Update log bovenaan: eerst het blok uit 6b (zonder de laatste regel "New in 1.1.0"), daaronder blok 3 uit `update-1.1.md`.
 3. Beschrijving: de twee regels Draw cut en Fit test uit 1c (gelijk aan `update-1.1.md` punt 4).
 4. Docs-tab en FAQ-tab: het hele blok "Tekst voor de tab" uit `winkel/docs.md` en `winkel/faq.md` op main (1.1-versie). De FAQ-tab heeft daarmee ook "Yes" bij zelf kiezen waar het snijdt.
 5. Product Images: `ontwerp/cuts-galerij/beelden/tekenen-2400x1200.jpg` (2:1, zoals Superhive vraagt) erbij, op plek 2 na het hoofdbeeld.
 
 ### Controle deel 3
 `bash producten/blender-splitser/winkel/controle-laatste-meter.sh 3`
-Kijkt: Superhive Click Cuts noemt "Draw cut" en "1.1.2"; Docs-tab heeft "click_cuts-1.1.2.zip"; FAQ-tab heeft "Yes. Split to fit cuts" en geen "Partly." meer.
+Kijkt: Superhive Click Cuts noemt "Draw cut" en "1.1.5"; Docs-tab heeft "click_cuts-1.1.5.zip"; FAQ-tab heeft "Yes. Split to fit cuts" en geen "Partly." meer.
 
 ---
 
@@ -227,3 +290,5 @@ Kijkt: Superhive Click Cuts noemt "Draw cut" en "1.1.2"; Docs-tab heeft "click_c
 | Nieuw op deze kaart, nog niet gekeurd | de regel "New in 1.1.0. Bought 1.0.0? ..." op de hulppagina, het kopje "What's new in 1.1.0" in Content, de utm in B2 en B3, de keuze voor plek 2 | keuring op deze kaart (#300) |
 | What's new in 1.1.2 (deel 5b) | `CHANGELOG.md` kop 1.1.2 (`controleer_update.py` kijkt na dat ze gelijk zijn) | Daan #448 |
 | Zipnaam 1.1.2 in docs.md, faq.md en hulppagina, deel 5 zelf | zipnaam volgt de versie | keuring op deze kaart (#426) |
+| What's new in 1.1.5 tot en met 1.1.1 (deel 6b) | `CHANGELOG.md` koppen 1.1.5 tot en met 1.1.1 (`controleer_update.py` kijkt na dat ze gelijk zijn) | Daan #485, #487, #473, #465, #448, #421 |
+| Zipnaam 1.1.5 in docs.md, faq.md en hulppagina, deel 6 zelf | zipnaam volgt de versie | keuring op deze kaart (#422, #456) |
