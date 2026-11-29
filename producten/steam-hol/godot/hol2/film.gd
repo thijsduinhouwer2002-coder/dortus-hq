@@ -139,6 +139,12 @@ static func stap_meer(s) -> void:
 		lus.goud = 130
 		lus.les_op_t = -100.0
 		lus.flits = {}
+		if s.get_meta("film_tuin", false):   # #545: rijpe hoeden in twee bedden terwijl de strook bij de troon rust
+			for b in k.bedplekken.slice(0, 2):
+				b.bed = true
+				b.hoeden = [{"soort": 4, "t": 999.0}, {"soort": 7, "t": 999.0}]
+			lus.veranderd = true
+			s.set_meta("film_les", false)
 		s.log_regel("HOL2 film 8b: verdieping 1 en 2 met niveau 1, 2, 3 naast elkaar")
 		s.film_stap = 1
 		if s.get_meta("film_les", false):   # beeld van les en doel samen (Daan #503 moet 1): niets meer klikken

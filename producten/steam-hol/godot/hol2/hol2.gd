@@ -18,6 +18,7 @@ const MUIS := preload("res://hol2/muis.gd")
 const FILM := preload("res://hol2/film.gd")
 const LUS := preload("res://hol2/lus.gd")
 const LUS_T := preload("res://hol2/lus_teken.gd")
+const TUINW := preload("res://hol2/tuinwijzer.gd")
 const HOOGTES := [120, 168, 216]   # Height = aantal verdiepingen (ontwerpblad punt 1, Sanne #401)
 const SOORTEN := ["held0", "held1", "held2", "dief", "bard", "heks", "ridder"]
 const NAMEN := ["Bert", "Lot", "Fenna", "Joost", "Mira", "Kees", "Ada", "Wout", "Noor", "Pim", "Saar", "Teun"]
@@ -98,6 +99,7 @@ func _lees_argumenten() -> void:
 				film_meer = kv[1] == "3"
 			"toetsproef": toetsproef = kv[1] == "1"
 			"les3": set_meta("film_les", kv[1] == "1")   # film=3 les3=1: de les van verdieping 3 blijft staan (Daan #503)
+			"tuin3": set_meta("film_tuin", kv[1] == "1")  # film=3 tuin3=1: rijpe hoeden in de tuin, tuinwijzer (#545)
 			"schaal": schaal = maxi(1, int(kv[1]))
 			"fps": fps = maxi(4, int(kv[1]))
 
@@ -291,8 +293,8 @@ func _werk_scroll(delta: float) -> void:
 		scroll_doel = clampf(gloop.y - spel_h + 10.0, 0.0, max_scroll) if gloop.y > spel_h - 6 + scroll_doel else scroll_doel
 		if gloop.y - 30.0 < scroll_doel:
 			scroll_doel = clampf(gloop.y - 30.0, 0.0, max_scroll)
-	elif t - muis_t > 10.0 and scroll_doel != rust_scroll():
-		scroll_doel = rust_scroll()   # 10 s zonder muis: zacht terug naar de rustplek (tuin, of de troon na verdieping 3)
+	elif t - muis_t > 10.0 and scroll_doel != rust_scroll() and not LUS_T.houdt_strook(self):
+		scroll_doel = rust_scroll()   # 10 s zonder muis: terug naar de rustplek (tuin, of troon na verdieping 3); niet als les of bordje staat (#545)
 		log_regel("HOL2 schuift terug naar %d" % int(scroll_doel))
 	var oud := roundf(scroll)
 	scroll = move_toward(scroll, scroll_doel, maxf(24.0, absf(scroll_doel - scroll) * 3.0) * delta)
@@ -414,3 +416,4 @@ func _teken_leven() -> void:
 func _teken_scherm() -> void:
 	BORD.teken_scherm(self)
 	LUS_T.teken_scherm(self)
+	TUINW.teken(self, scherm_laag)

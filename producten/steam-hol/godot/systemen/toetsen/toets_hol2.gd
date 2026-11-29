@@ -337,6 +337,7 @@ func _kernlus() -> void:
 	ok(k.open_tot == 3 and k.troon_niveau == 3 and not k.ladder_tussen(2, 3, 900.0).is_empty() and lus.groot.contains("FLOOR 3"),
 		"bij %d hoeden gaat verdieping 3 open, de schat zakt mee en de ladder is er" % L.DIEPER[3])
 	load("res://systemen/toetsen/hol2_bordje.gd").toets(self, k, lus, p)   # #532: bordje en les-kader
+	load("res://systemen/toetsen/hol2_rand.gd").toets(self, k, lus)        # #545: les, bordje en tuin in beeld
 	_meer(k, lus, L, p)
 	k.free()
 	quit(1 if fout > 0 else 0)

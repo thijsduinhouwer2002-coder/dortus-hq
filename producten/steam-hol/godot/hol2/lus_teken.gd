@@ -70,6 +70,11 @@ static func menu_rect(s) -> Rect2:
 		r = Rect2(m.plek.x + s.kaart.BED_B + 3, maxf(8.0, s.kaart.TUIN - CEL.y + 1), w, CEL.y + 2)
 	else:
 		r = Rect2(m.plek.x + s.kaart.PLEK / 2.0 - w / 2.0, s.kaart.voet_y(m.plek.niveau) - 13 - CEL.y - 2, w, CEL.y + 2)
+		# #545 (Iris #533): past het bordje niet boven de val in beeld (strook geschoven), dan eronder, onder de vloerbalk
+		var top: float = roundf(s.scroll) + 1.0
+		var onder: float = s.kaart.voet_y(m.plek.niveau) + s.kaart.BALK + 1.0
+		if r.position.y < top and onder + r.size.y <= top + s.spel_h - 1.0:
+			r.position.y = onder
 	r.position.x = clampf(r.position.x, 2.0, s.breed - 100.0 - w)
 	return r
 
@@ -223,18 +228,18 @@ static func _teken_menu(s, laag: CanvasItem) -> void:
 		laag.draw_texture_rect_region(s.tex_tegels, Rect2(px, c.position.y + 10, 2, 2), BORD._rect("munt", s), mod)
 		tekst(laag, prijs, Vector2(px + 3, c.position.y + 8), Color(GOUD, mod.a) if kan else Color(LICHT, 0.4))
 
-# De eerste minuut in 3 stappen: één regel, een pijl en een gouden rand (zoals main).
-static func _teken_les(s, laag: CanvasItem) -> void:
+# De les die nu staat: {doel (Rect2 in de wereld), txt}, of {} als er geen staat (of het keuzebordje open is).
+static func les_nu(s) -> Dictionary:
 	var lus = s.lus
 	var doel := Rect2()
 	var txt := ""
 	match lus.les:
 		1:
 			if not s.kaart.vallen.is_empty():
-				return   # gebouwd: wacht op de eerste vangst
+				return {}   # gebouwd: wacht op de eerste vangst
 			var p: Dictionary = lus.les_plek()
 			if p.is_empty():
-				return
+				return {}
 			doel = plek_rect(s, p)
 			txt = "HEROES WANT GLOOP'S GOLD. BUILD A TRAP!"
 		2:
@@ -251,15 +256,29 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 			txt = "CLICK THE HAT TO HARVEST."
 		0:   # 8b: één keer bij verdieping 3, tot je iets opwaardeert of na 30 s
 			if not lus.les_op_actief():
-				return
+				return {}
 			var op: Dictionary = lus.goedkoopste_op()
 			if op.is_empty():
-				return
+				return {}
 			doel = plek_rect(s, op)
 			doel.position.y -= 1   # Daan #535 kan 1: het kader eindigt boven de vloerbalk, niet erop
 			txt = "CLICK A TRAP TO MAKE IT STRONGER."
 	if doel.size == Vector2.ZERO or not lus.menu.is_empty():
+		return {}
+	return {"doel": doel, "txt": txt}
+
+# Issue #545 (Iris #533 zwaarste punt): zolang de les of het keuzebordje staat, schuift de strook niet vanzelf naar
+# de rustplek (anders valt de tekst of het bordje boven de rand).
+static func houdt_strook(s) -> bool:
+	return not s.lus.menu.is_empty() or not les_nu(s).is_empty()
+
+# De eerste minuut in 3 stappen: één regel, een pijl en een gouden rand (zoals main).
+static func _teken_les(s, laag: CanvasItem) -> void:
+	var l := les_nu(s)
+	if l.is_empty():
 		return
+	var doel: Rect2 = l.doel
+	var txt: String = l.txt
 	for r in les_kader(doel):
 		laag.draw_rect(r, GOUD)
 	var wip := int(s.t * 3.0) % 2
@@ -269,7 +288,8 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 		laag.draw_rect(Rect2(ax - 2 + i, ay + i, 5 - 2 * i, 1), GOUD)
 	var w := breedte(txt)
 	var tx := clampf(ax - w / 2.0, 3.0, s.breed - 100.0 - w)
-	var ty := maxf(9.0, ay - 9.0)
+	# #545: nooit boven de bovenrand van wat je ziet, ook als de strook geschoven is
+	var ty := maxf(maxf(9.0, roundf(s.scroll) + 3.0), ay - 9.0)
 	if ty + 7 > ay:
 		tx = clampf(ax + 8.0, 3.0, s.breed - 100.0 - w)   # te weinig ruimte boven de pijl (tuin): rechts ernaast
 		ty = doel.position.y

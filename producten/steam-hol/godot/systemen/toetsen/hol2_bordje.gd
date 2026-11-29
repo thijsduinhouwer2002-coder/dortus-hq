@@ -8,7 +8,7 @@ const LUS_T := preload("res://hol2/lus_teken.gd")
 
 static func toets(t, k, lus, p: Dictionary) -> void:
 	var gs := GDScript.new()
-	gs.source_code = "extends RefCounted\nvar lus\nvar kaart\nvar breed := 1920.0\nfunc log_regel(_r):\n\tpass\n"
+	gs.source_code = "extends RefCounted\nvar lus\nvar kaart\nvar breed := 1920.0\nvar scroll := 0.0\nvar spel_h := 120\nfunc log_regel(_r):\n\tpass\n"
 	gs.reload()
 	var s = gs.new()
 	s.lus = lus
