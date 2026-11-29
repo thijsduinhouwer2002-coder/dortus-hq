@@ -1,0 +1,28 @@
+{
+  "titel": "Short Click Joints Pro STL zonder rig (regisseur-34 r3, Daan ja #492): eerste beeld uit de echte opname. A: beeld 1 van de film (hook boven de figuur in T-houding). B: hook op het beeld bij 9 s (ingezoomde knie met groene boog en label Knee 0-123°). Tegen 3 echte Shorts uit de top op YouTube (29 nov)",
+  "rol": "You design or download 3D models and 3D print figures at home. You use Blender a little. You are scrolling YouTube Shorts about 3D printing. Which of these first frames makes you stop and watch?",
+  "ons": [
+    {
+      "naam": "A beeld 1 van de film: kop Got an STL with no rig? boven de hele figuur, paneel Click Joints",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-short-stl/beelden/short-stl-film-beeld1-1080x1920.jpg"
+    },
+    {
+      "naam": "B kop Got an STL with no rig? op de ingezoomde knie met groene buigboog en label Knee 0-123°, paneel Click Joints",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-short-stl/beelden/short-stl-film-knie-1080x1920.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "3D Printed T13 Action Figure #Shorts (1.5M views, curl 29 nov)",
+      "url": "https://i.ytimg.com/vi/83chURmnMLU/oar2.jpg"
+    },
+    {
+      "naam": "4 SPOOKY Articulating Skeleton 3D Prints (1.1M views, curl 29 nov)",
+      "url": "https://i.ytimg.com/vi/bQT38ujLEnM/oar2.jpg"
+    },
+    {
+      "naam": "3d printed Joint - No assembly needed!? (56K views, curl 29 nov)",
+      "url": "https://i.ytimg.com/vi/SSrYCnrmWFk/oar2.jpg"
+    }
+  ]
+}
