@@ -135,6 +135,29 @@ def model(naam):
         camera(midden, schuin, straal * (5.2 if naam == "magneet" else 2.6), lens=50)
         render(f"{naam}-2-snijvlak-{lb['tekst']}.png")
         break
+    if naam == "vaas":
+        zes_negen(stukken)
+
+
+def zes_negen(stukken):
+    """Issue #456: a label with a 6 or 9 that reads as another label upside down carries a dot ("6-8."), so the 6
+    and the 9 look different on a printed piece. Close-ups of one such face with a 6 and one with a 9."""
+    s = bpy.context.scene
+    alle = [(o, lb) for o in stukken for lb in json.loads(o.get("sj_labels", "[]")) if "n" not in lb]
+    log(f"vaas labels: {sorted({lb['tekst'] for _o, lb in alle})}")
+    for cijfer in ("6", "9"):
+        keus = [(o, lb) for o, lb in alle if cijfer in lb["tekst"] and lb["tekst"].endswith(".")]
+        if not keus:
+            log(f"SCHERM FOUT vaas: geen label met {cijfer} en punt (issue #456)")
+            continue
+        o, lb = keus[0]
+        for q in s.objects:
+            q.hide_render = q is not o
+        n = Vector((0.0, 0.0, 0.0))
+        n[lb["as"]] = float(lb["teken"])
+        midden = o.matrix_world @ Vector(lb["p"])
+        camera(midden, n + Vector((0.05, -0.04, 0.05)), lb["h"] * len(lb["tekst"]) * 2.2, lens=50)
+        render(f"vaas-3-label-{cijfer}-{lb['tekst'].rstrip('.')}-punt.png")
 
 
 if __name__ == "__main__":  # scherm_plat.py imports the helpers above

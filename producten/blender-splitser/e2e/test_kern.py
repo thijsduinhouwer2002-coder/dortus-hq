@@ -87,7 +87,7 @@ def toets_stukken(naam, verwacht_pennen=True):
     for ob in lijst:
         lbs = labels(ob)
         buren = verwachte_buren(ob, lijst)
-        kreeg = {int(lb["tekst"].split("-")[1]) for lb in lbs}
+        kreeg = {int(lb["tekst"].rstrip(".").split("-")[1]) for lb in lbs}
         stap(f"{naam} stuk {ob['sj_stuk']}: een nummer op elk snijvlak met een buur", kreeg == buren and len(buren) > 0,
              f"buren {sorted(buren)}, nummers {[lb['tekst'] for lb in lbs]}")
         for lb in lbs:
@@ -277,7 +277,7 @@ def main():
             stap(f"{naam}: geen fout", False)
     for naam, f in (("buis", te_klein), ("extra", lambda: toetsen_extra.alles(model, uitmap)),
                     ("passing", lambda: toetsen_passing.alles(uitmap)), ("vrij", lambda: toetsen_vrij.alles(uitmap)),
-                    ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)),
+                    ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)), ("band", lambda: toetsen_vrij.band(uitmap)),
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap))):
         try:
             f()

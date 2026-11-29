@@ -18,7 +18,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from . import controle, eigenschappen, kleuren, splitsen, uit_elkaar, verbind_3d, vormen
-from .lijn import deel_eraf, eraf_hoeken, omdraaien, vlak_uit_lijn
+from .lijn import deel_eraf, eraf_hoeken, herband, omdraaien, vlak_uit_lijn
 from .eigenschappen import bed, eenheid_per_mm
 
 NAAM = "Free cut"
@@ -335,6 +335,15 @@ def punten_wereld(stuk):
     return co @ mw[:3, :3].T + mw[:3, 3]
 
 
+def driehoeken(stuk):
+    """M x 3 vertex indices of the triangles of the piece (same order as punten_wereld)."""
+    me = stuk.data
+    me.calc_loop_triangles()
+    tri = np.empty(len(me.loop_triangles) * 3, dtype=np.int64)
+    me.loop_triangles.foreach_get("vertices", tri)
+    return tri.reshape(-1, 3)
+
+
 def naar_3d(region, rv3d, xy, diepte, ndc_z=None):
     """Pixel of the 3D view region to a point in the world at the depth of `diepte` (or at a fixed ndc_z).
     The exact inverse of what Blender draws (perspective_matrix), for perspective and orthographic views alike.
@@ -473,7 +482,7 @@ class SPLIT_JOINTS_OT_vrije_snede_tekenen(bpy.types.Operator):
         mid = ((self.begin[0] + self.eind[0]) / 2.0, (self.begin[1] + self.eind[1]) / 2.0)
         kijk = naar_3d(region, rv3d, mid, midden, ndc_z=0.5) - naar_3d(region, rv3d, mid, midden, ndc_z=-0.5)
         u = eenheid_per_mm(context.scene)
-        kader_ = vlak_uit_lijn(p1, p2, kijk, pts, marge=1.0 * u)
+        kader_ = vlak_uit_lijn(p1, p2, kijk, pts, marge=1.0 * u, tri=driehoeken(stuk))
         if kader_ is None:
             self.report({"WARNING"}, "Drag a longer line across the piece")
             return {"CANCELLED"}
@@ -565,8 +574,10 @@ class SPLIT_JOINTS_OT_vrije_snede_om(bpy.types.Operator):
         return stuk is not None and snede is not None
 
     def execute(self, context):
-        _stuk, snede = stuk_van(context)
+        stuk, snede = stuk_van(context)
         draai_om(snede)
+        if snede.get("sj_getekend"):
+            band_na_omdraaien(context, stuk, snede)
         for area in context.screen.areas if context.screen else ():
             if area.type == "VIEW_3D":
                 area.tag_redraw()
@@ -585,6 +596,22 @@ def draai_om(snede):
     nieuw = Matrix(R.tolist()).to_4x4() @ Matrix.Diagonal(sca.to_4d())
     nieuw.translation = m_mid - (nieuw.to_3x3() @ mid)
     snede.matrix_world = nieuw
+
+
+def band_na_omdraaien(context, stuk, snede):
+    """A drawn cut only reaches the material the line lies on (issue #422). After Flip side the other part has
+    its own band: measure it again and set the rectangle to it, in the same place along the line."""
+    u = eenheid_per_mm(context.scene)
+    R, o, a, b = kader(stuk, snede, u)
+    punten, tri = mesh_lokaal_mm(stuk, u)
+    r = herband(punten, tri, R, o, a, marge=1.0)
+    if r is None:
+        return
+    o2, b2 = r
+    mw = stuk.matrix_world
+    R_w = np.array(mw.to_3x3().normalized()) @ R
+    o_w = np.array(mw @ Vector((o2 * u).tolist()))
+    zet_vlak(context, stuk, R_w, o_w, a * u, b2 * u, snede=snede)
 
 
 # keuring #212 M1: before Cut piece the buyer sees what comes off. The part of the piece on the arrow side and
