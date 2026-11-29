@@ -26,7 +26,7 @@ VOORAF = 15          # 0,5 s eerste beeld van de Beeldmaker (0 zonder)
 ZINNEN = [
     ("1", ["Got a character", "with a Mixamo rig?"]),
     ("2", ["Pro reads the", "Mixamo bone names"]),
-    ("3", ["Click it, then", "Figure from rig"]),
+    ("3", ["Click it, then", "Figure from rig"], 1420),   # bovenin zat de band over de knop Figure from rig
     ("4", ["A joint at every shoulder,", "elbow, hip and knee"]),
     ("5", ["Exploded view:", "every part on its own"]),
     ("6", ["Ball joints and hinges", "with end stops"]),

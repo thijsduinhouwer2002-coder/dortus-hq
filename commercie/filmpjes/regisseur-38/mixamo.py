@@ -762,19 +762,45 @@ def verloop():
     log(f"KORT figure from rig: {len(delen_fig)} delen, {film['metingen'].get('regels')}")
     if len(delen_fig) < 6:
         film["vangnet"].append("figure from rig")
-    if delen_fig:
-        bpy.context.view_layer.objects.active = max(delen_fig, key=lambda o: len(o.data.vertices))
-    # stap 4: de muis loopt langs de lijst met gewrichten
-    yield from op(4, 0.0)
+    # proef 3 (29 nov 19:30): het grootste deel kon een verborgen tussendeel zijn; dan was er geen actief object
+    # ("Mesh: select a mesh") en geen lijst. Nu een zichtbaar deel, ook geselecteerd, zoals na een klik.
+    zichtbaar = [o for o in delen_fig if o.visible_get()]
+    if zichtbaar:
+        for o in sc.objects:
+            o.select_set(False)
+        act = max(zichtbaar, key=lambda o: len(o.data.vertices))
+        act.select_set(True)
+        bpy.context.view_layer.objects.active = act
+        film["metingen"]["actief_na_rig"] = act.name
+    else:
+        film["vangnet"].append("geen zichtbaar deel")
     teken()
-    eerste = ocr(f"{len(lijst)} joints") or ocr("joints")
+    # stap 4: de lijst staat onder Figure joints, onder de rand van het scherm: de hand scrolt de zijbalk
+    # omlaag met het wiel, loopt langs de regels en scrolt weer terug naar boven (Exploded view).
+    yield from op(4, 0.0)
+    u = rect("UI")
+    yield from naar(u[0] + int(u[2] * 0.55), u[1] + int(u[3] * 0.6), 0.35)
+    gescrold = 0
+    eerste = None
+    for _ in range(5):
+        yield from wiel(False, 6)
+        gescrold += 6
+        teken()
+        eerste = ocr(f"{len(lijst)} joints")
+        if eerste and eerste[1] < u[1] + u[3] * 0.62:
+            break
     film["metingen"]["lijst_ocr"] = eerste
+    film["metingen"]["gescrold"] = gescrold
     if eerste:
-        yield from naar(eerste[0] - 120, eerste[1], 0.4)
-        yield 0.2
-        yield from naar(eerste[0] - 120, min(1880, eerste[1] + 44 * max(1, len(lijst))), 1.6, boog=0.1)
+        yield from naar(eerste[0] - 60, eerste[1], 0.35)
+        yield 0.15
+        yield from naar(eerste[0] - 60, min(u[1] + u[3] - 20, eerste[1] + 44 * max(1, len(lijst)) + 40), 1.3,
+                        boog=0.1)
     else:
         film["vangnet"].append("lijst")
+    yield 0.2
+    yield from wiel(True, gescrold + 4)
+    teken()
     # stap 5: Exploded view: alle delen los, met kogels en scharnieren
     yield from op(5, 0.0)
     yield from druk("Exploded view")

@@ -10,11 +10,11 @@ import sys
 STAPPEN = [
     (0.0, 3.0),    # 1 hook; dubbelklik op robot.fbx in de bestandskiezer op 0,35 s, de hand draait naar de figuur
     (3.0, 5.6),    # 2 botnamen mixamorig: in beeld, de muis wijst schouder en knie aan
-    (5.6, 8.6),    # 3 klik op de figuur, klik Figure from rig
-    (8.6, 11.6),   # 4 muis langs de lijst met gewrichten
-    (11.6, 14.6),  # 5 klik Exploded view, de hand draait rond
-    (14.6, 18.6),  # 6 heup naar het midden en inzoomen op kogel
-    (18.6, 21.6),  # 7 eerlijkheid: Fit test eerst
+    (5.6, 8.6),    # 3 klik op de figuur, klik Figure from rig (kaart onderin, de knop bovenin blijft vrij)
+    (8.6, 13.1),   # 4 zijbalk omlaag scrollen, muis langs de lijst met 9 gewrichten, terug omhoog (proef 3: 4,5 s)
+    (13.1, 16.1),  # 5 klik Exploded view, de hand draait rond
+    (16.1, 20.1),  # 6 heup naar het midden en inzoomen op kogel
+    (20.1, 23.1),  # 7 eerlijkheid: Fit test eerst
 ]
 
 
