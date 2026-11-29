@@ -687,6 +687,20 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         return ob is not None and ob.type == "MESH"
 
     def execute(self, context):
+        # 1.2.13 (#549, Regisseur 29 nov): de assen komen hier altijd uit de rig (cursor_matrix per bot). Met Axis op
+        # View direction, de standaard, sneed elke kogel in een venster langs de kijkrichting in plaats van langs het
+        # bot: in vooraanzicht 4 scharnieren en geen kogel ("no room on this 48 mm bone ..."). In de toetsen zonder
+        # venster viel KIJK vanzelf terug op de cursor, daarom zagen we het niet. Tijdens de knop dus 3D cursor, daarna
+        # de keuze van de koper terug.
+        inst = context.scene.click_joints
+        oud_as = inst.as_bron
+        inst.as_bron = "CURSOR"
+        try:
+            return self._uit_rig(context)
+        finally:
+            inst.as_bron = oud_as
+
+    def _uit_rig(self, context):
         from . import figuur
         from ..eigenschappen import eenheid_per_mm
         mesh = context.active_object
