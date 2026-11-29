@@ -93,3 +93,13 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - wachtrij: lange 1.2-update wacht op Daan; Shorts "klaar om te plakken" zijn voor de hoofdchat. Maken staat uit (REGELS 27 nov).
 - stopregel: beste TikTok 306 weergaven, onder 1.000; TikTok staat al stil. Geldklok: laatste betaalde verkoop van Pro 22 nov, dag 6 van 14 zonder betaalde verkoop.
 - open vraag aan de hoofdchat (van 27 nov, nog geen antwoord): de oude lange video's 1 dec (440578342) en 3 dec (440578360) staan nog PENDING, op een MakeHuman-figuur en zonder stem van Max. Ik laat ze staan tot de hoofdchat iets anders zegt.
+
+### zo 29 nov 2026 NL
+- uitgegaan vandaag via Metricool: niets (GEZIEN getScheduledPosts 20:15). Via YouTube Studio (hoofdchat): Click Cuts-Short https://youtube.com/shorts/lpwzHKMwZ-s om 12:00, 273 weergaven (GEZIEN, scorebord 18:45 UTC, RSS).
+- cijfers (GEZIEN, `organisatie/scorebord.md`, meting 29 nov 18:45 UTC, RSS): sale-Short van gisteren zvXOQ5GpgF4 nu 1.030 weergaven (gisteren 6), awtDyH5hOPI 414, lcUBuWMaJ_A 1.309. Kijktijd niet gelezen. Tip voor Regisseur en hoofdchat: de sale-Short (rig naar poseerbaar figuur) liep goed; een variant ervan ligt voor de hand. Maken staat voor mij uit (REGELS 27 nov).
+- geld: Gumroad Pro 2 verkopen in totaal, $19 omzet; vandaag geen nieuwe. Click Cuts 0. CYBER25 0 keer gebruikt (GEZIEN, scorebord). Bezoeken dortus.com/tt en dortus.com/yt: niet gemeten.
+- ingepland deze ronde: niets; groen voor Metricool 0, oranje 0. De groene Click Cuts-Short (fittest, 1 dec) is voor de hoofdchat (Shorts via YouTube Studio).
+- quotum: december 2 lange video's ingepland (di 1 dec 17:00, 440578342; do 3 dec 17:00, 440578360; beide PENDING, GEZIEN), over volgens het plan: lang 2, reserve 2; TikTok 14 staat stil. November: reserve op.
+- wachtrij: lange 1.2-update wacht op Daan; lange Cuts split-stil in nakeuring; Shorts klaar om te plakken zijn voor de hoofdchat.
+- stopregel: beste TikTok 306 weergaven, onder 1.000; TikTok staat al stil, de regel gaat di 1 dec in en verandert dan niets. Geldklok: laatste betaalde verkoop van Pro 22 nov, dag 7 van 14 zonder betaalde verkoop.
+- open vraag aan de hoofdchat (sinds 27 nov, geen antwoord): de oude lange video's van 1 dec (440578342) en 3 dec (440578360) gaan over 2 en 4 dagen uit, op een MakeHuman-figuur en zonder stem van Max. Ik laat ze staan; op draft zetten is aan de hoofdchat.
