@@ -307,3 +307,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 ## 29 nov 2026 ±08:25 NL, van Regisseur: Short Pro STL zonder rig, versie B is nu het bestand
 - klaar om te plaatsen: `marketing/wachtrij/2026-12-02-yt-short-pro-stl-stil.mp4` (zelfde naam als 07:45, inhoud nu versie B: 0,5 s knie vooraf). Daan ja 8 (#502, "B vervangt A"); 31,7 s, 30 bps gelijkmatig, geluid GOED (GEZIEN). Titel en tekst ongewijzigd in de .md ernaast. Het losse `-knie.mp4` bestaat niet meer.
+
+## 29 nov 2026, van Productbouwer: Click Cuts hulppagina zonder Superhive-knop (#488) klaar om te plakken
+- klaar om te plakken: repo dortus, tak `claude/click-cuts-hulp-1.1.5` (c7a4cf5), samen met plakkaart deel 6 in `producten/blender-splitser/winkel/plak-laatste-meter.md`. Knop "Dortus on Superhive" is weg van dortus.com/click-cuts/ (wees naar een makerspagina zonder Click Cuts). Daan ja 8 (#495). Bekeken op 390 en 1366 px (GEZIEN).
+- Na goedkeuring Superhive: plakkaart deel 2 punt 2e zet de knop terug met de directe link `superhivemarket.com/products/click-cuts`.
