@@ -244,7 +244,11 @@ func _kernlus() -> void:
 		if q != p and q.kamer == p.kamer:
 			buur = q
 	lus.goud = 100
+	lus.t = 10.0
 	lus.koop(buur, "luik")
+	ok(lus.vang_t == 0.0 and lus.flits.plek == buur and lus.flits.t == 10.0,
+		"tweede val zet de zekere klok niet opnieuw (Daan #468 kan 1) en geeft een gouden flits op de plek")
+	lus.t = 0.0
 	ok(k.vallen.size() == 1 and k.vallen[0].breed and k.vallen[0].w == 28 and is_equal_approx(k.vallen[0].kans, 0.65),
 		"twee valluiken naast elkaar smelten tot één brede val (kans 0,65)")
 	# vangen: goud en de hoed in het bed
@@ -255,6 +259,7 @@ func _kernlus() -> void:
 	lus.vang(6, {"breed": false})
 	ok(bedden[0].hoeden.size() == 2 and lus.hoeden.size() == 1, "bed vol (2): de derde hoed gaat meteen naar de toren")
 	ok(lus.steel() == 2, "een held die de schat haalt pakt 2 goud en laat geen hoed achter")
+	ok(L.hoed_x(bedden[0], 1) - L.hoed_x(bedden[0], 0) == 10.0, "twee hoeden in een bed 10 spelpx uit elkaar (paddenstoel van 10 breed)")
 	# groeien en oogsten
 	lus.werk(30.0, null)
 	ok(not lus.oogst(bedden[0], 0, "klik"), "na 30 s nog niet rijp")

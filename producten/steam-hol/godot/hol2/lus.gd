@@ -1,7 +1,7 @@
 # Hol 2.0 proef, kernlus (Olaf, #462, ontwerp Sanne: producten/steam-hol/ontwerp-hol2/LEESMIJ.md punt 8, bouwblad K).
 # Wat je doet: klik op een lege kamer en bouw een valluik of stekelput (in de tuin een tuinbed); een gevallen held geeft
 # goud en zijn hoed groeit in een tuinbed uit tot een hoedpaddenstoel die je met één klik oogst; twee gelijke vallen
-# naast elkaar in één kamer smelten tot één brede val; bij 15 hoeden op de toren gaat verdieping 3 open (bij 40 de 4e).
+# naast elkaar in één kamer smelten tot één brede val; bij 38 hoeden op de toren gaat verdieping 3 open (bij 80 de 4e).
 # Een held die de schat haalt, pakt goud en vlucht zonder hoed (Daan #463 moet 1: daarom loont een val).
 # Alleen spelregels en stand, geen tekenen (dat doet lus_teken.gd), zodat de headless koper hem ook kan draaien.
 extends RefCounted
@@ -19,7 +19,7 @@ const OOGST := 5
 const PLEK_BED := 2         # hoeden per tuinbed
 const DIEPER := {3: 38, 4: 80}   # verdieping: hoeden op de toren
 const MENU_DUUR := 5.0
-const HELD_MIN := 8.0       # s tussen twee helden (Daan #463 moet 3: GOK 9 tot 16, vastgezet met de koper)
+const HELD_MIN := 8.0       # s tussen twee helden (GOK, met de koper vastgezet op 8 tot 13)
 const HELD_MAX := 13.0
 const ZEKER := 30.0         # s zonder vangst, dan valt de volgende held zeker (zoals main, #134)
 const HELD_START := 120.0   # in de eerste 2 minuten komen ze vaker (om de 4 tot 7 s), zodat je eerste val snel iets doet
@@ -40,6 +40,7 @@ var gekocht: Array = []     # [t, wat] voor de meting
 var geoogst: Array = []     # [t]
 var open_t: Dictionary = {} # verdieping: t
 var vang_t := 0.0
+var flits: Dictionary = {}  # laatste koop {plek, bed, t}: lus_teken.gd tekent er kort een gouden rand om (Daan #468 kan 4)
 var veranderd := false     # het vaste beeld van het hol moet opnieuw (koop of dieper), hol2.gd bakt dan opnieuw
 
 func maak(k) -> void:
@@ -82,11 +83,12 @@ func koop(plek: Dictionary, soort: String) -> bool:
 		plek.val = v
 		kaart.vallen.append(v)
 		_smelt(plek)
-	if kaart.vallen.size() == 1 and soort != "bed":
-		vang_t = t   # de klok voor "zeker" begint bij de eerste val
+	if soort != "bed" and not gekocht.any(func(g): return g[1] != "bed"):
+		vang_t = t   # de klok voor "zeker" begint alleen bij de allereerste val (Daan #468 kan 1)
 	goud -= PRIJS[soort]
 	veranderd = true
 	gekocht.append([t, soort])
+	flits = {"plek": plek, "bed": soort == "bed", "t": t}
 	menu = {}
 	log_f.call("HOL2 koop %s op %s x %d (goud %d)" % [soort, "tuin" if soort == "bed" else "verdieping %d" % plek.niveau, plek.x, goud])
 	return true
@@ -137,6 +139,10 @@ func vrij_bed():
 			return b
 	return null
 
+# waar hoed i in een bed staat: 10 spelpx uit elkaar, zodat twee paddenstoelen van 10 breed over de randen van het bed steken
+static func hoed_x(b: Dictionary, i: int) -> float:
+	return b.x + 3 + i * 10
+
 func rijp(h: Dictionary) -> bool:
 	return h.t >= GROEI
 
@@ -176,7 +182,7 @@ func werk(delta: float, gloop) -> void:
 			var h: Dictionary = b.hoeden[i]
 			h.t += delta
 			# Gloop oogst zelf als hij langs een rijpe paddenstoel in de tuin scharrelt (bouwblad K stap 4)
-			if gloop != null and rijp(h) and gloop.niveau == 0 and not gloop.klimt and absf(gloop.x - (b.x + 4 + i * 8)) < 6.0:
+			if gloop != null and rijp(h) and gloop.niveau == 0 and not gloop.klimt and absf(gloop.x - hoed_x(b, i)) < 6.0:
 				oogst(b, i, "Gloop")
 			elif les == 2 and rijp(h):
 				les = 3

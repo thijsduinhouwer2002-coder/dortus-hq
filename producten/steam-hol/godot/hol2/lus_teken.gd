@@ -20,6 +20,9 @@ const F := {
 	" ": "000000000000000",
 }
 const BORD := preload("res://hol2/bord.gd")
+const LUS := preload("res://hol2/lus.gd")
+
+static var _kleur_hoed: Array = []   # hoofdkleur per hoed uit hoeden.png, één keer uitgerekend
 
 static func _glyph(c: String) -> String:
 	if F.has(c):
@@ -49,10 +52,11 @@ static func bed_rect(s, b: Dictionary) -> Rect2:
 	return Rect2(b.x - 1, s.kaart.TUIN - 10, s.kaart.BED_B + 2, 11)
 
 static func hoed_x(b: Dictionary, i: int) -> float:
-	return b.x + 4 + i * 8
+	return LUS.hoed_x(b, i)
 
+# klikvak van een hoed in het bed: de hele paddenstoel (10 breed, met de hoed erop 14 hoog vanaf de voet)
 static func hoed_rect(s, b: Dictionary, i: int) -> Rect2:
-	return Rect2(hoed_x(b, i) - 4, s.kaart.TUIN - 13, 9, 14)
+	return Rect2(hoed_x(b, i) - 4, s.kaart.TUIN - 18, 10, 16)
 
 # Het keuzebordje: boven de plek in de verdieping; in de tuin rechts naast het bed en onder de klikgrens van 8 spelpx.
 static func menu_rect(s) -> Rect2:
@@ -113,28 +117,24 @@ static func teken_leven(s) -> void:
 	var lus = s.lus
 	var k = s.kaart
 	var hi: Dictionary = s.info.hoeden
-	# hoeden in de bedden: steeltje dat groeit, de hoed erop; rijp = hoedpaddenstoel met een glimmer
+	# hoeden in de bedden: steeltje dat groeit met de hoed erop; rijp = een hoedpaddenstoel van 10 x 9 spelpx in de kleur
+	# van de hoed, met de hoed bovenop en een licht dat aan en uit gaat (Daan #468 moet 1)
 	for b in k.bedplekken:
 		for i in b.hoeden.size():
 			var h: Dictionary = b.hoeden[i]
 			var f: float = clampf(h.t / lus.GROEI, 0.0, 1.0)
 			var x: float = hoed_x(b, i)
-			var steel := int(round(1.0 + 4.0 * f))
 			var voet: float = k.TUIN - 3
+			if lus.rijp(h):
+				_paddenstoel(s, laag, h, x, voet, i)
+				continue
+			var steel := int(round(1.0 + 4.0 * f))
 			laag.draw_rect(Rect2(x, voet - steel, 1, steel), Color8(232, 222, 200))
 			if f < 0.4:
 				laag.draw_rect(Rect2(x - 1, voet - steel - 2, 3, 2), Color8(200, 120, 150))
 			else:
-				var w: float = hi.w
-				var hh: float = hi.h
-				laag.draw_texture_rect_region(s.tex_fig.hoeden, Rect2(x - hi.anker_x + 0.0, voet - steel - hh, w, hh),
-					Rect2(h.soort * w, 0, w, hh), Color(1, 1, 1, 0.55 + 0.45 * f))
-			if lus.rijp(h):
-				var g := int(s.t * 4.0 + i) % 4
-				var o: Array = [Vector2(-3, -9), Vector2(3, -10), Vector2(4, -6), Vector2(-4, -6)]
-				laag.draw_rect(Rect2(Vector2(x, voet - steel) + o[g], Vector2(1, 1)), GOUD)
-				if h.t > lus.GROEI + 120.0:   # al 2 min rijp: een tweede glimmer (Daan #463 kan 2)
-					laag.draw_rect(Rect2(Vector2(x, voet - steel) + o[(g + 2) % 4], Vector2(1, 1)), LICHT)
+				laag.draw_texture_rect_region(s.tex_fig.hoeden, Rect2(x - hi.anker_x + 0.0, voet - steel - hi.h, hi.w, hi.h),
+					Rect2(h.soort * hi.w, 0, hi.w, hi.h), Color(1, 1, 1, 0.55 + 0.45 * f))
 	# plusje op een lege plek onder de muis
 	if lus.menu.is_empty() and s.muis_scherm.x >= 0.0:
 		var wp: Vector2 = s.muis_scherm + Vector2(0, roundf(s.scroll))
@@ -145,6 +145,12 @@ static func teken_leven(s) -> void:
 			var c := (r.get_center()).floor()
 			laag.draw_rect(Rect2(c + Vector2(-2, 0), Vector2(5, 1)), GOUD)
 			laag.draw_rect(Rect2(c + Vector2(0, -2), Vector2(1, 5)), GOUD)
+	# net gekocht: 0,6 s een gouden flits op de plek, zodat je ziet wat je kocht (Daan #468 kan 4)
+	if not lus.flits.is_empty() and lus.t - lus.flits.t < 0.6:
+		var fr: Rect2 = bed_rect(s, lus.flits.plek) if lus.flits.bed else plek_rect(s, lus.flits.plek)
+		var fa: float = 1.0 - (lus.t - lus.flits.t) / 0.6
+		laag.draw_rect(fr, Color(GOUD, 0.35 * fa))
+		laag.draw_rect(Rect2(fr.position - Vector2(0.5, 0.5), fr.size + Vector2.ONE), Color(GOUD, fa), false, 1.0)
 	if not lus.menu.is_empty():
 		_teken_menu(s, laag)
 	_teken_les(s, laag)
@@ -161,7 +167,7 @@ static func _teken_menu(s, laag: CanvasItem) -> void:
 		var mod := Color(1, 1, 1, 1.0 if kan else 0.35)
 		var ic := c.position + Vector2(3, 2)
 		match soort:
-			"luik": BORD._tegel(s, laag, "luik", ic + Vector2(0, 2))
+			"luik": _luik_icoon(laag, ic)
 			"stekels": BORD._tegel(s, laag, "stekels", ic)
 			"bed":
 				laag.draw_rect(Rect2(ic + Vector2(0, 2), Vector2(12, 4)), Color8(58, 38, 28))
@@ -214,7 +220,8 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 	if ty + 7 > ay:
 		tx = clampf(ax + 8.0, 3.0, s.breed - 100.0 - w)   # te weinig ruimte boven de pijl (tuin): rechts ernaast
 		ty = doel.position.y
-	laag.draw_rect(Rect2(tx - 2, ty - 2, w + 4, 9), DONKER)
+	# dicht (niet doorschijnend) en 1 px ruimer, zodat een leeg bedvak er niet doorheen prikt (Daan #468 kan 3)
+	laag.draw_rect(Rect2(tx - 3, ty - 2, w + 6, 9), Color(DONKER, 1.0))
 	tekst(laag, txt, Vector2(tx, ty), LICHT)
 
 # ---- op het scherm (laag scherm, niet geschoven): doel naast het goud en de grote regel ----
@@ -236,3 +243,81 @@ static func teken_scherm(s) -> void:
 		laag.draw_rect(Rect2(p - Vector2(4, 3), Vector2(w2 + 8, 16)), DONKER)
 		laag.draw_rect(Rect2(p - Vector2(3.5, 2.5), Vector2(w2 + 7, 15)), GOUD, false, 1.0)
 		tekst(laag, g, p, GOUD, 2)
+
+# ---- kleine tekeningen ----
+
+# De hoofdkleur van hoed `soort`: de kleur die het vaakst voorkomt, zonder bijna zwart (rand) en bijna wit (glans).
+static func kleur_hoed(s, soort: int) -> Color:
+	if _kleur_hoed.is_empty():
+		var img: Image = s.tex_fig.hoeden.get_image()
+		var w: int = s.info.hoeden.w
+		for n in img.get_width() / w:
+			var tel := {}
+			for y in img.get_height():
+				for xx in range(n * w, n * w + w):
+					var c := img.get_pixel(xx, y)
+					var l := c.get_luminance()
+					if c.a > 0.5 and l > 0.18 and l < 0.92:
+						var key := c.to_html(false)
+						tel[key] = tel.get(key, 0) + 1
+			var beste := "b07a48"
+			for key in tel:
+				if tel[key] > tel.get(beste, 0):
+					beste = key
+			_kleur_hoed.append(Color.html(beste))
+	return _kleur_hoed[clampi(soort, 0, _kleur_hoed.size() - 1)]
+
+# Rijpe hoedpaddenstoel, x is het midden van de steel, voet de bodem van het bed. Steel 4 x 4, hoed van de paddenstoel
+# 10 breed en 5 hoog in de kleur van de hoed (rand donkerder, glans lichter), de echte hoed van 6 x 5 erbovenop.
+static func _paddenstoel(s, laag: CanvasItem, h: Dictionary, x: float, voet: float, i: int) -> void:
+	var c := kleur_hoed(s, h.soort)
+	var rand := c.darkened(0.55)
+	var glans := c.lightened(0.45)
+	var steel := Color8(232, 222, 200)
+	var x0 := x - 4.0
+	# steel
+	laag.draw_rect(Rect2(x - 1, voet - 4, 4, 4), steel)
+	laag.draw_rect(Rect2(x + 2, voet - 4, 1, 4), Color8(176, 160, 140))
+	laag.draw_rect(Rect2(x - 1, voet - 1, 4, 1), Color8(150, 132, 112))
+	# hoed van de paddenstoel: rijen van boven naar onder (begin, breedte)
+	var top := voet - 9
+	var rijen := [[2, 6], [1, 8], [0, 10], [0, 10]]
+	for r in rijen.size():
+		laag.draw_rect(Rect2(x0 + rijen[r][0], top + r, rijen[r][1], 1), c)
+		laag.draw_rect(Rect2(x0 + rijen[r][0], top + r, 1, 1), rand)
+		laag.draw_rect(Rect2(x0 + rijen[r][0] + rijen[r][1] - 1, top + r, 1, 1), rand)
+	laag.draw_rect(Rect2(x0 + 2, top - 1, 6, 1), rand)
+	laag.draw_rect(Rect2(x0 + 1, top + 4, 8, 1), rand)          # onderkant
+	laag.draw_rect(Rect2(x0 + 2, top + 1, 2, 1), glans)          # glans links boven
+	laag.draw_rect(Rect2(x0 + 6, top + 2, 1, 1), glans)          # stip
+	laag.draw_rect(Rect2(x0 + 4, top + 3, 1, 1), glans)
+	# de echte hoed bovenop
+	var hi: Dictionary = s.info.hoeden
+	laag.draw_texture_rect_region(s.tex_fig.hoeden, Rect2(x - hi.anker_x + 0.0, top - 1 - hi.h, hi.w, hi.h),
+		Rect2(h.soort * hi.w, 0, hi.w, hi.h))
+	# rijp: een licht van 2 px dat aan en uit gaat, en een gouden glimmer die rondgaat
+	if int(s.t * 2.0 + i) % 2 == 0:
+		laag.draw_rect(Rect2(x0 + 2, top, 2, 1), Color(1, 1, 0.9))
+	var g := int(s.t * 4.0 + i) % 4
+	var o: Array = [Vector2(-5, -14), Vector2(5, -15), Vector2(6, -9), Vector2(-6, -9)]
+	laag.draw_rect(Rect2(Vector2(x, voet) + o[g], Vector2(1, 1)), GOUD)
+	if h.t > LUS.GROEI + 120.0:   # al 2 min rijp: een tweede glimmer (Daan #463 kan 2)
+		laag.draw_rect(Rect2(Vector2(x, voet) + o[(g + 2) % 4], Vector2(1, 1)), LICHT)
+
+# Valluik in het keuzebordje, 12 x 6 zoals de stekels (Daan #468 moet 2): twee planken met een donkere spleet in het
+# midden, een scharnier aan elke kant en twee ringen bij de spleet.
+static func _luik_icoon(laag: CanvasItem, p: Vector2) -> void:
+	var zw := Color8(20, 16, 20)
+	var hout := Color8(140, 98, 58)
+	var licht := Color8(176, 122, 72)
+	var naad := Color8(104, 70, 42)
+	var ijzer := Color8(176, 180, 188)
+	laag.draw_rect(Rect2(p, Vector2(12, 6)), zw)
+	laag.draw_rect(Rect2(p + Vector2(1, 1), Vector2(10, 4)), hout)
+	laag.draw_rect(Rect2(p + Vector2(1, 1), Vector2(10, 1)), licht)
+	laag.draw_rect(Rect2(p + Vector2(1, 4), Vector2(10, 1)), naad)
+	laag.draw_rect(Rect2(p + Vector2(5, 1), Vector2(2, 4)), zw)      # spleet
+	laag.draw_rect(Rect2(p + Vector2(1, 2), Vector2(2, 1)), ijzer)   # scharnieren
+	laag.draw_rect(Rect2(p + Vector2(9, 2), Vector2(2, 1)), ijzer)
+	laag.draw_rect(Rect2(p + Vector2(4, 3), Vector2(1, 1)), ijzer)   # ringen
+	laag.draw_rect(Rect2(p + Vector2(7, 3), Vector2(1, 1)), ijzer)

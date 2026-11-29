@@ -20,7 +20,7 @@ var vallen: Array = []   # [{x, niveau, soort ("luik"/"stekels"), open (s), kans
 var plekken: Array = []  # bouwplekken in de kamers (#462): [{x, niveau, kamer, val}], twee naast elkaar per kamer
 var bedplekken: Array = []  # plekken voor een tuinbed (#462): [{x, bed (bool), hoeden [{soort, t}]}]
 var zeker := false       # na 30 s zonder vangst valt de volgende held die over een val loopt zeker (lus.gd)
-var open_tot := 2        # verdiepingen die open zijn; dieper gaat open bij 15 en 40 hoeden (#462)
+var open_tot := 2        # verdiepingen die open zijn; dieper gaat open bij 38 en 80 hoeden (#462, lus.DIEPER)
 var kamers: Array = []   # [{x0, x1, niveau}]
 var fakkels: Array = []  # [Vector2]
 var bloemen: Array = []  # [{x, soort}]
@@ -146,7 +146,7 @@ func _draw() -> void:
 		var y0 := voet_y(v) - VERD
 		draw_rect(Rect2(0, y0, breed, VERD), Color(0.16, 0.11, 0.09, 0.55))
 	for v in range(open_tot + 1, n_verd + 1):
-		# dichte verdieping: dichte aarde, nog geen kamers of ladders (gaat open bij 15 of 40 hoeden)
+		# dichte verdieping: dichte aarde, nog geen kamers of ladders (gaat open bij 38 of 80 hoeden, lus.DIEPER)
 		draw_rect(Rect2(0, voet_y(v) - VERD, breed, VERD), Color(0.07, 0.05, 0.05, 0.6))
 	for k in kamers:
 		if k.niveau > open_tot:
