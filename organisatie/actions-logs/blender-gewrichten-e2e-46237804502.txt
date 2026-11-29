@@ -1,4 +1,4 @@
-# gemaakt: 2026-11-29T07:45:00Z
+# gemaakt: 2026-11-29T07:45:08Z
 # workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
 # run: 46237804502 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46237804502
 # commit: 40964da7 tak claude/blender-419 gestart door push
