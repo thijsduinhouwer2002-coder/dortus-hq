@@ -293,7 +293,7 @@ func _werk_scroll(delta: float) -> void:
 		scroll_doel = clampf(gloop.y - spel_h + 10.0, 0.0, max_scroll) if gloop.y > spel_h - 6 + scroll_doel else scroll_doel
 		if gloop.y - 30.0 < scroll_doel:
 			scroll_doel = clampf(gloop.y - 30.0, 0.0, max_scroll)
-	elif t - muis_t > 10.0 and scroll_doel != rust_scroll() and not LUS_T.houdt_strook(self):
+	elif t - muis_t > 10.0 and scroll_doel != rust_scroll() and not LUS_T.houdt_strook(self, rust_scroll()):
 		scroll_doel = rust_scroll()   # 10 s zonder muis: terug naar de rustplek (tuin, of troon na verdieping 3); niet als les of bordje staat (#545)
 		log_regel("HOL2 schuift terug naar %d" % int(scroll_doel))
 	var oud := roundf(scroll)

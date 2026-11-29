@@ -21,13 +21,23 @@ static func toets(t, k, lus) -> void:
 	lus.menu = {}
 	var les_t: float = lus.les_op_t
 	lus.les_op_t = lus.t
-	t.ok(lus.les == 0 and not LUS_T.les_nu(s).is_empty() and LUS_T.houdt_strook(s), "les 'make it stronger' staat: strook schuift niet vanzelf")
+	t.ok(lus.les == 0 and not LUS_T.les_nu(s).is_empty() and LUS_T.houdt_strook(s, rust), "les 'make it stronger' staat: strook schuift niet vanzelf naar de troon")
 	lus.les_op_t = lus.t - 31.0
-	t.ok(LUS_T.les_nu(s).is_empty() and not LUS_T.houdt_strook(s), "les weg en geen bordje: strook mag naar de troon")
+	t.ok(LUS_T.les_nu(s).is_empty() and not LUS_T.houdt_strook(s, rust), "les weg en geen bordje: strook mag naar de troon")
+	# de les van de eerste minuut (verdieping 1 of tuin) houdt de strook niet weg van de tuin (Windows-run 46283527412)
+	var les_oud: int = lus.les
+	lus.les = 1
+	var vallen_oud: Array = k.vallen.duplicate()
+	k.vallen.clear()
+	var l1: Dictionary = LUS_T.les_nu(s)
+	t.ok(not l1.is_empty() and not LUS_T.houdt_strook(s, 0.0) and LUS_T.houdt_strook(s, rust),
+		"les 'build a trap' (y %d): terug naar de tuin mag, omlaag naar 48 niet" % l1.get("doel", Rect2()).position.y)
+	k.vallen.assign(vallen_oud)
+	lus.les = les_oud
 	# bordje op verdieping 1 met de strook bij de troon
 	var p1: Dictionary = k.plekken.filter(func(q): return q.niveau == 1)[0]
 	lus.open_menu(p1, false)
-	t.ok(LUS_T.houdt_strook(s), "bordje open: strook schuift niet vanzelf")
+	t.ok(LUS_T.houdt_strook(s, 0.0) and LUS_T.houdt_strook(s, rust), "bordje open: strook schuift niet vanzelf")
 	var boven: Rect2 = LUS_T.menu_rect(s)
 	s.scroll = rust
 	var r: Rect2 = LUS_T.menu_rect(s)

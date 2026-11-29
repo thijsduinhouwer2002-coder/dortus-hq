@@ -267,10 +267,17 @@ static func les_nu(s) -> Dictionary:
 		return {}
 	return {"doel": doel, "txt": txt}
 
-# Issue #545 (Iris #533 zwaarste punt): zolang de les of het keuzebordje staat, schuift de strook niet vanzelf naar
-# de rustplek (anders valt de tekst of het bordje boven de rand).
-static func houdt_strook(s) -> bool:
-	return not s.lus.menu.is_empty() or not les_nu(s).is_empty()
+# Issue #545 (Iris #533 zwaarste punt): de strook schuift niet vanzelf naar `naar` (spelpx) zolang het keuzebordje open
+# is, of als de les die staat daar niet meer helemaal in beeld zou zijn (kader plus pijl en tekst erboven, 18 spelpx).
+# Staat de les ook op de nieuwe plek in beeld (de les van de eerste minuut, met de strook terug bij de tuin), dan mag het.
+static func houdt_strook(s, naar: float) -> bool:
+	if not s.lus.menu.is_empty():
+		return true
+	var l := les_nu(s)
+	if l.is_empty():
+		return false
+	var d: Rect2 = l.doel
+	return maxf(0.0, d.position.y - 18.0) < naar or d.end.y + KADER > naar + s.spel_h
 
 # De eerste minuut in 3 stappen: één regel, een pijl en een gouden rand (zoals main).
 static func _teken_les(s, laag: CanvasItem) -> void:
