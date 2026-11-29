@@ -87,6 +87,7 @@ def klaarzetten():
     if TEKST:
         for o in list(s.objects):
             bpy.data.objects.remove(o)
+        stukken = []  # the removed pieces may not be read again (ReferenceError in the log line below)
         s.split_joints.bron = ""
         bpy.ops.object.text_add()
         t = bpy.context.active_object
