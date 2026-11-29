@@ -1,0 +1,669 @@
+0.0 HOL2 gloop wandelen (plek vloer)
+0.0 HOL2 gloop venster x=1762 y=110
+0.0 HOL2 stuurknop venster x=1837 y=14
+0.0 HOL2 start hoogte=120 schaal=1 spelpixels=1920x120 verdiepingen=3 wereld=170 venster=(1920, 120) zaad=11
+2.0 HOL2 held Bert (held0) komt binnen via de tuin
+5.0 HOL2 keuzebordje open op verdieping 1 x 451
+6.8 HOL2 held Lot (held1) komt binnen via de tuin
+7.5 HOL2 koop luik op verdieping 1 x 451 (goud 5)
+10.0 HOL2 beelden 41 in 10.0 s, helden 2, goud 5, muisbewegingen 0
+13.2 HOL2 held Fenna (held2) komt binnen via de tuin
+20.0 HOL2 held Joost (dief) komt binnen via de tuin
+20.0 HOL2 beelden 40 in 10.0 s, helden 4, goud 5, muisbewegingen 0
+24.8 HOL2 held Mira (bard) komt binnen via de tuin
+29.2 HOL2 held Kees (heks) komt binnen via de tuin
+30.0 HOL2 beelden 40 in 10.0 s, helden 6, goud 5, muisbewegingen 0
+33.0 HOL2 val: Fenna valt in een luik op verdieping 1 (goud 14, hoeden 0)
+34.5 HOL2 held Ada (ridder) komt binnen via de tuin
+39.8 HOL2 held Wout (held0) komt binnen via de tuin
+39.8 HOL2 val: Joost valt in een luik op verdieping 1 (goud 23, hoeden 0)
+40.0 HOL2 keuzebordje open op verdieping 1 x 467
+40.0 HOL2 beelden 40 in 10.0 s, helden 7, goud 23, muisbewegingen 0
+41.4 HOL2 samensmelten: brede luik op verdieping 1 x 451
+41.4 HOL2 koop luik op verdieping 1 x 467 (goud 3)
+43.9 HOL2 held Noor (held1) komt binnen via de tuin
+44.9 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 15, hoeden 1)
+50.2 HOL2 held Pim (held2) komt binnen via de tuin
+50.2 HOL2 beelden 41 in 10.2 s, helden 7, goud 15, muisbewegingen 0
+54.4 HOL2 held Saar (dief) komt binnen via de tuin
+54.9 HOL2 val: Ada valt in een brede luik op verdieping 1 (goud 27, hoeden 2)
+56.4 HOL2 keuzebordje open op verdieping 2 x 1683
+57.7 HOL2 koop luik op verdieping 2 x 1683 (goud 7)
+59.4 HOL2 gloop klimmen (plek ladder)
+59.9 HOL2 val: Bert valt in een luik op verdieping 2 (goud 16, hoeden 3)
+60.4 HOL2 beelden 41 in 10.2 s, helden 7, goud 16, muisbewegingen 0
+61.4 HOL2 held Teun (bard) komt binnen via de tuin
+67.4 HOL2 held Bert (heks) komt binnen via de tuin
+70.7 HOL2 beelden 41 in 10.2 s, helden 8, goud 16, muisbewegingen 0
+74.4 HOL2 held Lot (ridder) komt binnen via de tuin
+74.4 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 28, hoeden 4)
+76.2 HOL2 keuzebordje open op verdieping 2 x 1667
+76.2 HOL2 Lot ziet de schat, pakt nog niets en vlucht zonder hoed (goud 28)
+77.4 HOL2 samensmelten: brede luik op verdieping 2 x 1667
+77.4 HOL2 koop luik op verdieping 2 x 1667 (goud 8)
+79.2 HOL2 val: Lot valt in een brede luik op verdieping 2 (goud 20, hoeden 5)
+79.7 HOL2 keuzebordje open op verdieping 2 x 1439
+80.2 HOL2 held Fenna (held0) komt binnen via de tuin
+80.9 HOL2 koop luik op verdieping 2 x 1439 (goud 0)
+80.9 HOL2 beelden 41 in 10.2 s, helden 8, goud 0, muisbewegingen 0
+86.2 HOL2 held Joost (held1) komt binnen via de tuin
+87.7 HOL2 val: Bert valt in een brede luik op verdieping 1 (goud 12, hoeden 6)
+91.2 HOL2 beelden 41 in 10.2 s, helden 8, goud 12, muisbewegingen 0
+91.9 HOL2 held Mira (held2) komt binnen via de tuin
+94.9 HOL2 oogst door klik: hoed 4 (goud 17, hoeden 7)
+96.2 HOL2 val: Kees valt in een brede luik op verdieping 2 (goud 29, hoeden 7)
+96.9 HOL2 keuzebordje open op verdieping 2 x 1423
+96.9 HOL2 held Kees (dief) komt binnen via de tuin
+98.2 HOL2 samensmelten: brede luik op verdieping 2 x 1423
+98.2 HOL2 koop luik op verdieping 2 x 1423 (goud 9)
+101.2 HOL2 oogst door klik: hoed 1 (goud 14, hoeden 8)
+101.2 HOL2 beelden 40 in 10.0 s, helden 9, goud 14, muisbewegingen 0
+101.4 HOL2 val: Noor valt in een brede luik op verdieping 2 (goud 26, hoeden 8)
+102.7 HOL2 held Ada (bard) komt binnen via de tuin
+103.2 HOL2 keuzebordje open op tuin x 40
+105.2 HOL2 koop bed op tuin x 40 (goud 1)
+107.2 HOL2 val: Wout valt in een brede luik op verdieping 2 (goud 13, hoeden 8)
+108.2 HOL2 held Wout (heks) komt binnen via de tuin
+110.2 HOL2 Pim ziet de schat, pakt nog niets en vlucht zonder hoed (goud 13)
+111.2 HOL2 beelden 40 in 10.0 s, helden 9, goud 13, muisbewegingen 0
+111.9 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 25, hoeden 8)
+113.2 HOL2 keuzebordje open op tuin x 170
+113.2 HOL2 held Noor (ridder) komt binnen via de tuin
+115.2 HOL2 koop bed op tuin x 170 (goud 0)
+119.7 HOL2 held Pim (held0) komt binnen via de tuin
+121.2 HOL2 beelden 40 in 10.0 s, helden 10, goud 0, muisbewegingen 0
+121.7 HOL2 Teun ziet de schat, pakt nog niets en vlucht zonder hoed (goud 0)
+128.2 HOL2 val: Wout valt in een brede luik op verdieping 1 (goud 12, hoeden 8)
+129.2 HOL2 held Saar (held1) komt binnen via de tuin
+131.4 HOL2 beelden 41 in 10.2 s, helden 10, goud 12, muisbewegingen 0
+131.7 HOL2 gloop zitten (plek troon)
+131.9 HOL2 val: Lot valt in een brede luik op verdieping 2 (goud 24, hoeden 8)
+133.9 HOL2 keuzebordje open op verdieping 2 x 782
+135.2 HOL2 koop luik op verdieping 2 x 782 (goud 4)
+137.7 HOL2 val: Fenna valt in een brede luik op verdieping 2 (goud 16, hoeden 9)
+137.9 HOL2 held Teun (held2) komt binnen via de tuin
+139.7 HOL2 val: Pim valt in een brede luik op verdieping 1 (goud 28, hoeden 10)
+141.7 HOL2 keuzebordje open op tuin x 300
+141.7 HOL2 gloop zitten (plek troon)
+141.7 HOL2 beelden 41 in 10.2 s, helden 8, goud 28, muisbewegingen 0
+143.7 HOL2 koop bed op tuin x 300 (goud 3)
+143.9 HOL2 val: Joost valt in een brede luik op verdieping 2 (goud 15, hoeden 10)
+149.4 HOL2 held Bert (dief) komt binnen via de tuin
+150.2 HOL2 gloop opstaan (plek troon)
+151.4 HOL2 gloop wandelen (plek vloer)
+151.9 HOL2 beelden 41 in 10.2 s, helden 8, goud 15, muisbewegingen 0
+157.2 HOL2 Kees ziet de schat, pakt nog niets en vlucht zonder hoed (goud 15)
+159.4 HOL2 oogst door klik: hoed 4 (goud 20, hoeden 11)
+159.7 HOL2 held Lot (bard) komt binnen via de tuin
+160.7 HOL2 val: Ada valt in een brede luik op verdieping 2 (goud 32, hoeden 11)
+161.4 HOL2 keuzebordje open op tuin x 430
+162.2 HOL2 beelden 41 in 10.2 s, helden 8, goud 32, muisbewegingen 0
+163.7 HOL2 koop bed op tuin x 430 (goud 7)
+166.7 HOL2 oogst door klik: hoed 0 (goud 12, hoeden 12)
+169.9 HOL2 oogst door klik: hoed 6 (goud 17, hoeden 13)
+169.9 HOL2 Pim gaat de tuin uit
+171.2 HOL2 val: Noor valt in een brede luik op verdieping 2 (goud 29, hoeden 13)
+171.9 HOL2 keuzebordje open op tuin x 690
+172.4 HOL2 held Fenna (heks) komt binnen via de tuin
+172.4 HOL2 beelden 41 in 10.2 s, helden 7, goud 29, muisbewegingen 0
+174.2 HOL2 koop bed op tuin x 690 (goud 4)
+177.2 HOL2 oogst door klik: hoed 0 (goud 9, hoeden 14)
+181.9 HOL2 Teun gaat de tuin uit
+182.7 HOL2 beelden 41 in 10.2 s, helden 6, goud 9, muisbewegingen 0
+184.4 HOL2 gloop snuffelen (plek vloer)
+185.2 HOL2 held Joost (ridder) komt binnen via de tuin
+187.2 HOL2 val: Saar valt in een brede luik op verdieping 2 (goud 21, hoeden 14)
+187.4 HOL2 keuzebordje open op verdieping 2 x 766
+188.7 HOL2 samensmelten: brede luik op verdieping 2 x 766
+188.7 HOL2 koop luik op verdieping 2 x 766 (goud 1)
+191.9 HOL2 oogst door klik: hoed 6 (goud 6, hoeden 15)
+192.4 HOL2 val: Fenna valt in een brede luik op verdieping 1 (goud 18, hoeden 15)
+192.9 HOL2 gloop wandelen (plek vloer)
+192.9 HOL2 beelden 41 in 10.2 s, helden 6, goud 18, muisbewegingen 0
+194.7 HOL2 held Mira (held0) komt binnen via de tuin
+194.9 HOL2 oogst door klik: hoed 5 (goud 23, hoeden 16)
+197.2 HOL2 keuzebordje open op verdieping 1 x 1421
+198.4 HOL2 koop luik op verdieping 1 x 1421 (goud 3)
+203.2 HOL2 held Kees (held1) komt binnen via de tuin
+203.2 HOL2 beelden 41 in 10.2 s, helden 7, goud 3, muisbewegingen 0
+204.9 HOL2 val: Teun valt in een brede luik op verdieping 2 (goud 15, hoeden 16)
+205.4 HOL2 oogst door klik: hoed 1 (goud 20, hoeden 17)
+205.4 HOL2 val: Joost valt in een brede luik op verdieping 1 (goud 32, hoeden 17)
+206.7 HOL2 gloop klimmen (plek ladder)
+207.2 HOL2 val: Bert valt in een brede luik op verdieping 2 (goud 44, hoeden 17)
+207.4 HOL2 keuzebordje open op tuin x 820
+209.4 HOL2 koop bed op tuin x 820 (goud 19)
+213.2 HOL2 beelden 40 in 10.0 s, helden 4, goud 19, muisbewegingen 0
+213.7 HOL2 held Ada (held2) komt binnen via de tuin
+217.2 HOL2 Kees gaat de tuin uit
+217.4 HOL2 val: Lot valt in een brede luik op verdieping 2 (goud 31, hoeden 17)
+217.7 HOL2 keuzebordje open op tuin x 950
+219.9 HOL2 koop bed op tuin x 950 (goud 6)
+222.9 HOL2 oogst door klik: hoed 9 (goud 11, hoeden 18)
+223.4 HOL2 val: Kees valt in een brede luik op verdieping 1 (goud 23, hoeden 18)
+223.4 HOL2 beelden 41 in 10.2 s, helden 3, goud 23, muisbewegingen 0
+224.4 HOL2 held Wout (dief) komt binnen via de tuin
+225.2 HOL2 keuzebordje open op verdieping 1 x 1405
+226.4 HOL2 samensmelten: brede luik op verdieping 1 x 1405
+226.4 HOL2 koop luik op verdieping 1 x 1405 (goud 3)
+233.7 HOL2 oogst door klik: hoed 2 (goud 8, hoeden 19)
+233.7 HOL2 held Noor (bard) komt binnen via de tuin
+233.7 HOL2 beelden 41 in 10.2 s, helden 4, goud 8, muisbewegingen 0
+238.2 HOL2 gloop zitten (plek troon)
+239.7 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 20, hoeden 19)
+242.9 HOL2 held Pim (heks) komt binnen via de tuin
+243.9 HOL2 beelden 41 in 10.2 s, helden 4, goud 20, muisbewegingen 0
+244.4 HOL2 val: Wout valt in een brede luik op verdieping 1 (goud 32, hoeden 19)
+246.4 HOL2 keuzebordje open op tuin x 1210
+246.4 HOL2 gloop zitten (plek troon)
+248.4 HOL2 koop bed op tuin x 1210 (goud 7)
+248.7 HOL2 val: Ada valt in een brede luik op verdieping 2 (goud 19, hoeden 19)
+251.7 HOL2 oogst door klik: hoed 6 (goud 24, hoeden 20)
+253.2 HOL2 gloop tellen (plek troon)
+254.2 HOL2 beelden 41 in 10.2 s, helden 2, goud 24, muisbewegingen 0
+254.7 HOL2 oogst door klik: hoed 0 (goud 29, hoeden 21)
+255.4 HOL2 held Saar (ridder) komt binnen via de tuin
+256.4 HOL2 gloop tellen (plek troon)
+256.9 HOL2 keuzebordje open op tuin x 1340
+259.2 HOL2 koop bed op tuin x 1340 (goud 4)
+259.7 HOL2 gloop zitten (plek troon)
+264.2 HOL2 held Teun (held0) komt binnen via de tuin
+264.4 HOL2 beelden 41 in 10.2 s, helden 4, goud 4, muisbewegingen 0
+266.2 HOL2 oogst door klik: hoed 9 (goud 9, hoeden 22)
+269.7 HOL2 oogst door klik: hoed 9 (goud 14, hoeden 23)
+271.2 HOL2 gloop slapen (plek troon)
+272.7 HOL2 oogst door klik: hoed 2 (goud 19, hoeden 24)
+274.7 HOL2 beelden 41 in 10.2 s, helden 4, goud 19, muisbewegingen 0
+275.7 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 31, hoeden 24)
+276.9 HOL2 keuzebordje open op tuin x 1470
+277.2 HOL2 held Bert (held1) komt binnen via de tuin
+278.9 HOL2 koop bed op tuin x 1470 (goud 6)
+278.9 HOL2 val: Noor valt in een brede luik op verdieping 1 (goud 18, hoeden 24)
+281.9 HOL2 oogst door klik: hoed 2 (goud 23, hoeden 25)
+283.2 HOL2 gloop tellen (plek troon)
+284.4 HOL2 val: Teun valt in een brede luik op verdieping 1 (goud 35, hoeden 25)
+284.9 HOL2 beelden 41 in 10.2 s, helden 3, goud 35, muisbewegingen 0
+285.4 HOL2 oogst door klik: hoed 2 (goud 40, hoeden 26)
+285.4 HOL2 held Lot (held2) komt binnen via de tuin
+286.4 HOL2 gloop zitten (plek troon)
+287.4 HOL2 keuzebordje open op tuin x 1600
+289.4 HOL2 koop bed op tuin x 1600 (goud 15)
+293.7 HOL2 held Fenna (dief) komt binnen via de tuin
+295.2 HOL2 beelden 41 in 10.2 s, helden 4, goud 15, muisbewegingen 0
+296.7 HOL2 gloop slapen (plek troon)
+302.7 HOL2 oogst door klik: hoed 1 (goud 20, hoeden 27)
+305.2 HOL2 held Joost (bard) komt binnen via de tuin
+305.2 HOL2 beelden 40 in 10.0 s, helden 5, goud 20, muisbewegingen 0
+305.7 HOL2 oogst door klik: hoed 1 (goud 25, hoeden 28)
+310.2 HOL2 val: Pim valt in een brede luik op verdieping 2 (goud 37, hoeden 28)
+310.9 HOL2 oogst door klik: hoed 3 (goud 42, hoeden 29)
+313.7 HOL2 val: Fenna valt in een brede luik op verdieping 1 (goud 54, hoeden 29)
+315.4 HOL2 beelden 41 in 10.2 s, helden 3, goud 54, muisbewegingen 0
+315.9 HOL2 gloop slapen (plek troon)
+317.9 HOL2 held Mira (heks) komt binnen via de tuin
+322.4 HOL2 val: Bert valt in een brede luik op verdieping 1 (goud 66, hoeden 29)
+325.4 HOL2 beelden 40 in 10.0 s, helden 3, goud 66, muisbewegingen 0
+330.2 HOL2 held Kees (ridder) komt binnen via de tuin
+330.4 HOL2 val: Lot valt in een brede luik op verdieping 1 (goud 78, hoeden 29)
+331.2 HOL2 gloop opstaan (plek troon)
+332.4 HOL2 gloop naar_troon (plek vloer)
+335.4 HOL2 beelden 40 in 10.0 s, helden 3, goud 78, muisbewegingen 0
+338.2 HOL2 oogst door klik: hoed 0 (goud 83, hoeden 30)
+339.7 HOL2 val: Joost valt in een brede luik op verdieping 2 (goud 95, hoeden 30)
+341.2 HOL2 held Ada (held0) komt binnen via de tuin
+341.4 HOL2 oogst door klik: hoed 9 (goud 100, hoeden 31)
+343.7 HOL2 gloop zitten (plek troon)
+345.7 HOL2 beelden 41 in 10.2 s, helden 3, goud 100, muisbewegingen 0
+346.4 HOL2 oogst door klik: hoed 6 (goud 105, hoeden 32)
+350.4 HOL2 gloop tellen (plek troon)
+350.4 HOL2 val: Kees valt in een brede luik op verdieping 1 (goud 117, hoeden 32)
+351.4 HOL2 held Wout (held1) komt binnen via de tuin
+353.7 HOL2 gloop tellen (plek troon)
+355.9 HOL2 beelden 41 in 10.2 s, helden 3, goud 117, muisbewegingen 0
+356.7 HOL2 gloop tellen (plek troon)
+359.7 HOL2 gloop tellen (plek troon)
+359.7 HOL2 held Noor (held2) komt binnen via de tuin
+362.7 HOL2 gloop zitten (plek troon)
+363.2 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 129, hoeden 32)
+365.9 HOL2 beelden 40 in 10.0 s, helden 3, goud 129, muisbewegingen 0
+368.7 HOL2 held Pim (dief) komt binnen via de tuin
+371.9 HOL2 oogst door klik: hoed 8 (goud 134, hoeden 33)
+372.2 HOL2 gloop zitten (plek troon)
+374.9 HOL2 oogst door klik: hoed 8 (goud 139, hoeden 34)
+376.2 HOL2 beelden 41 in 10.2 s, helden 4, goud 139, muisbewegingen 0
+379.2 HOL2 held Saar (bard) komt binnen via de tuin
+379.9 HOL2 val: Noor valt in een brede luik op verdieping 1 (goud 151, hoeden 34)
+382.2 HOL2 gloop slapen (plek troon)
+383.9 HOL2 oogst door klik: hoed 7 (goud 156, hoeden 35)
+386.2 HOL2 beelden 40 in 10.0 s, helden 4, goud 156, muisbewegingen 0
+386.4 HOL2 val: Ada valt in een brede luik op verdieping 1 (goud 168, hoeden 35)
+388.7 HOL2 held Teun (heks) komt binnen via de tuin
+393.2 HOL2 oogst door klik: hoed 1 (goud 173, hoeden 36)
+394.2 HOL2 gloop opstaan (plek troon)
+395.4 HOL2 gloop spugen (plek vloer)
+396.4 HOL2 val: Wout valt in een brede luik op verdieping 1 (goud 185, hoeden 36)
+396.4 HOL2 beelden 41 in 10.2 s, helden 4, goud 185, muisbewegingen 0
+397.4 HOL2 gloop snuffelen (plek vloer)
+399.2 HOL2 held Bert (ridder) komt binnen via de tuin
+402.2 HOL2 oogst door klik: hoed 1 (goud 190, hoeden 37)
+403.7 HOL2 gloop snuffelen (plek vloer)
+406.4 HOL2 beelden 40 in 10.0 s, helden 4, goud 190, muisbewegingen 0
+406.7 HOL2 gloop snuffelen (plek vloer)
+408.4 HOL2 held Lot (held0) komt binnen via de tuin
+408.7 HOL2 val: Teun valt in een brede luik op verdieping 1 (goud 202, hoeden 37)
+409.7 HOL2 gloop wandelen (plek vloer)
+413.4 HOL2 oogst door klik: hoed 4 (goud 207, hoeden 38)
+413.4 HOL2 dieper: verdieping 3 open bij 38 hoeden
+413.7 HOL2 val: Pim valt in een brede luik op verdieping 1 (goud 219, hoeden 38)
+415.4 HOL2 keuzebordje open op verdieping 3 x 1686
+416.4 HOL2 gloop klimt van 2 naar 1
+416.4 HOL2 gloop klimmen (plek ladder)
+416.7 HOL2 koop luik op verdieping 3 x 1686 (goud 199)
+416.7 HOL2 schuift terug naar 48
+416.7 HOL2 beelden 41 in 10.2 s, helden 3, goud 199, muisbewegingen 0
+417.9 HOL2 held Fenna (held1) komt binnen via de tuin
+418.7 HOL2 keuzebordje open op verdieping 3 x 1670
+419.4 HOL2 gloop is op niveau 1
+419.9 HOL2 samensmelten: brede luik op verdieping 3 x 1670
+419.9 HOL2 koop luik op verdieping 3 x 1670 (goud 179)
+419.9 HOL2 gloop rondkijken (plek ladder)
+422.2 HOL2 keuzebordje open op verdieping 3 x 1475
+422.2 HOL2 gloop klimt van 1 naar 2
+422.2 HOL2 gloop klimmen (plek ladder)
+423.4 HOL2 koop luik op verdieping 3 x 1475 (goud 159)
+425.2 HOL2 gloop is op niveau 2
+426.2 HOL2 gloop snuffelen (plek vloer)
+426.4 HOL2 oogst door klik: hoed 2 (goud 164, hoeden 39)
+426.9 HOL2 beelden 41 in 10.2 s, helden 4, goud 164, muisbewegingen 0
+427.7 HOL2 held Joost (held2) komt binnen via de tuin
+428.4 HOL2 keuzebordje open op verdieping 3 x 1459
+429.7 HOL2 samensmelten: brede luik op verdieping 3 x 1459
+429.7 HOL2 koop luik op verdieping 3 x 1459 (goud 144)
+431.9 HOL2 keuzebordje open op verdieping 3 x 1150
+432.9 HOL2 gloop snuffelen (plek vloer)
+433.2 HOL2 koop luik op verdieping 3 x 1150 (goud 124)
+435.4 HOL2 keuzebordje open op verdieping 3 x 794
+436.2 HOL2 gloop spugen (plek vloer)
+436.7 HOL2 koop luik op verdieping 3 x 794 (goud 104)
+437.2 HOL2 beelden 41 in 10.2 s, helden 5, goud 104, muisbewegingen 0
+438.2 HOL2 gloop snuffelen (plek vloer)
+438.7 HOL2 keuzebordje open op verdieping 3 x 778
+439.4 HOL2 Saar pakt 2 goud van de schat en vlucht zonder hoed (goud 102)
+439.9 HOL2 samensmelten: brede luik op verdieping 3 x 778
+439.9 HOL2 koop luik op verdieping 3 x 778 (goud 82)
+440.7 HOL2 held Mira (dief) komt binnen via de tuin
+441.4 HOL2 gloop spugen (plek vloer)
+443.2 HOL2 oogst door klik: hoed 5 (goud 87, hoeden 40)
+443.4 HOL2 gloop wandelen (plek vloer)
+443.4 HOL2 val: Lot valt in een brede luik op verdieping 2 (goud 99, hoeden 40)
+444.4 HOL2 val: Bert valt in een brede luik op verdieping 1 (goud 111, hoeden 40)
+445.4 HOL2 keuzebordje open op verdieping 3 x 504
+446.7 HOL2 koop luik op verdieping 3 x 504 (goud 91)
+447.4 HOL2 beelden 41 in 10.2 s, helden 4, goud 91, muisbewegingen 0
+447.7 HOL2 val: Joost valt in een brede luik op verdieping 1 (goud 103, hoeden 40)
+449.9 HOL2 oogst door klik: hoed 7 (goud 108, hoeden 41)
+451.9 HOL2 keuzebordje open op verdieping 3 x 488
+453.2 HOL2 samensmelten: brede luik op verdieping 3 x 488
+453.2 HOL2 koop luik op verdieping 3 x 488 (goud 88)
+453.7 HOL2 held Kees (bard) komt binnen via de tuin
+455.2 HOL2 keuzebordje open op verdieping 2 x 473
+455.7 HOL2 gloop rondkijken (plek ladder)
+456.4 HOL2 koop stekels op verdieping 2 x 473 (goud 53)
+457.7 HOL2 beelden 41 in 10.2 s, helden 4, goud 53, muisbewegingen 0
+457.9 HOL2 gloop wandelen (plek rand)
+459.7 HOL2 oogst door klik: hoed 2 (goud 58, hoeden 42)
+460.7 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 70, hoeden 42)
+461.7 HOL2 keuzebordje open op verdieping 2 x 457
+462.9 HOL2 samensmelten: brede stekels op verdieping 2 x 457
+462.9 HOL2 koop stekels op verdieping 2 x 457 (goud 35)
+464.7 HOL2 held Ada (heks) komt binnen via de tuin
+467.7 HOL2 beelden 40 in 10.0 s, helden 4, goud 35, muisbewegingen 0
+469.9 HOL2 oogst door klik: hoed 9 (goud 40, hoeden 43)
+471.7 HOL2 val: Fenna valt in een brede luik op verdieping 2 (goud 52, hoeden 43)
+473.7 HOL2 held Wout (ridder) komt binnen via de tuin
+474.9 HOL2 oogst door klik: hoed 0 (goud 57, hoeden 44)
+477.7 HOL2 beelden 40 in 10.0 s, helden 4, goud 57, muisbewegingen 0
+477.9 HOL2 gloop klimt van 2 naar 1
+477.9 HOL2 gloop klimmen (plek ladder)
+480.9 HOL2 gloop is op niveau 1
+483.4 HOL2 gloop naar_troon (plek vloer)
+483.9 HOL2 held Noor (held0) komt binnen via de tuin
+487.2 HOL2 val: Kees valt in een brede stekels op verdieping 2 (goud 69, hoeden 44)
+487.9 HOL2 beelden 41 in 10.2 s, helden 5, goud 69, muisbewegingen 0
+488.4 HOL2 gloop is op niveau 2
+493.7 HOL2 held Pim (held1) komt binnen via de tuin
+497.9 HOL2 val: Ada valt in een brede stekels op verdieping 2 (goud 81, hoeden 44)
+498.2 HOL2 beelden 41 in 10.2 s, helden 5, goud 81, muisbewegingen 0
+499.2 HOL2 Saar gaat de tuin uit
+505.2 HOL2 oogst door klik: hoed 1 (goud 86, hoeden 45)
+505.2 HOL2 held Saar (held2) komt binnen via de tuin
+506.2 HOL2 gloop is op niveau 3
+507.4 HOL2 val: Wout valt in een brede stekels op verdieping 2 (goud 98, hoeden 45)
+508.4 HOL2 oogst door klik: hoed 9 (goud 103, hoeden 46)
+508.4 HOL2 beelden 41 in 10.2 s, helden 3, goud 103, muisbewegingen 0
+511.7 HOL2 oogst door klik: hoed 2 (goud 108, hoeden 47)
+514.7 HOL2 held Teun (dief) komt binnen via de tuin
+518.7 HOL2 beelden 41 in 10.2 s, helden 4, goud 108, muisbewegingen 0
+523.2 HOL2 oogst door klik: hoed 5 (goud 113, hoeden 48)
+525.4 HOL2 held Bert (bard) komt binnen via de tuin
+525.4 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 125, hoeden 48)
+528.7 HOL2 beelden 40 in 10.0 s, helden 4, goud 125, muisbewegingen 0
+529.2 HOL2 val: Noor valt in een brede luik op verdieping 1 (goud 137, hoeden 48)
+534.4 HOL2 oogst door klik: hoed 7 (goud 142, hoeden 49)
+534.7 HOL2 val: Teun valt in een brede luik op verdieping 1 (goud 154, hoeden 49)
+535.4 HOL2 held Lot (heks) komt binnen via de tuin
+538.7 HOL2 val: Pim valt in een brede luik op verdieping 1 (goud 166, hoeden 49)
+538.9 HOL2 beelden 41 in 10.2 s, helden 3, goud 166, muisbewegingen 0
+543.6 HOL2 held Fenna (ridder) komt binnen via de tuin
+548.8 HOL2 oogst door klik: hoed 2 (goud 171, hoeden 50)
+549.1 HOL2 beelden 41 in 10.2 s, helden 3, goud 171, muisbewegingen 0
+554.6 HOL2 held Joost (held0) komt binnen via de tuin
+559.2 HOL2 val: Bert valt in een brede stekels op verdieping 2 (goud 183, hoeden 50)
+559.2 HOL2 beelden 41 in 10.1 s, helden 4, goud 183, muisbewegingen 0
+561.0 HOL2 oogst door klik: hoed 8 (goud 188, hoeden 51)
+564.0 HOL2 val: Fenna valt in een brede luik op verdieping 1 (goud 200, hoeden 51)
+566.7 HOL2 held Mira (held1) komt binnen via de tuin
+568.5 HOL2 oogst door klik: hoed 5 (goud 205, hoeden 52)
+569.5 HOL2 beelden 41 in 10.2 s, helden 3, goud 205, muisbewegingen 0
+575.0 HOL2 val: Joost valt in een brede luik op verdieping 1 (goud 217, hoeden 52)
+575.2 HOL2 gloop zitten (plek troon)
+575.5 HOL2 held Kees (held2) komt binnen via de tuin
+579.7 HOL2 beelden 41 in 10.2 s, helden 3, goud 217, muisbewegingen 0
+584.5 HOL2 gloop zitten (plek troon)
+585.5 HOL2 held Ada (dief) komt binnen via de tuin
+586.5 HOL2 oogst door klik: hoed 5 (goud 222, hoeden 53)
+589.0 HOL2 val: Lot valt in een brede luik op verdieping 2 (goud 234, hoeden 53)
+590.0 HOL2 beelden 41 in 10.2 s, helden 3, goud 234, muisbewegingen 0
+592.0 HOL2 oogst door klik: hoed 5 (goud 239, hoeden 54)
+592.5 HOL2 gloop tellen (plek troon)
+595.7 HOL2 gloop tellen (plek troon)
+596.7 HOL2 held Wout (bard) komt binnen via de tuin
+597.2 HOL2 oogst door klik: hoed 1 (goud 244, hoeden 55)
+599.0 HOL2 gloop slapen (plek troon)
+600.2 HOL2 beelden 41 in 10.2 s, helden 4, goud 244, muisbewegingen 0
+600.5 HOL2 val: Mira valt in een brede stekels op verdieping 2 (goud 256, hoeden 55)
+600.7 HOL2 oogst door klik: hoed 8 (goud 261, hoeden 56)
+605.7 HOL2 val: Ada valt in een brede luik op verdieping 1 (goud 273, hoeden 56)
+608.7 HOL2 held Noor (heks) komt binnen via de tuin
+610.5 HOL2 beelden 41 in 10.2 s, helden 3, goud 273, muisbewegingen 0
+616.7 HOL2 val: Wout valt in een brede luik op verdieping 1 (goud 285, hoeden 56)
+617.0 HOL2 gloop opstaan (plek troon)
+618.5 HOL2 gloop snuffelen (plek vloer)
+620.2 HOL2 held Pim (ridder) komt binnen via de tuin
+620.7 HOL2 beelden 41 in 10.2 s, helden 3, goud 285, muisbewegingen 0
+622.0 HOL2 oogst door klik: hoed 3 (goud 290, hoeden 57)
+624.2 HOL2 gloop naar_troon (plek vloer)
+627.0 HOL2 oogst door klik: hoed 4 (goud 295, hoeden 58)
+629.5 HOL2 held Saar (held0) komt binnen via de tuin
+630.7 HOL2 beelden 40 in 10.0 s, helden 4, goud 295, muisbewegingen 0
+635.0 HOL2 gloop zitten (plek troon)
+638.0 HOL2 oogst door klik: hoed 9 (goud 300, hoeden 59)
+638.0 HOL2 held Teun (held1) komt binnen via de tuin
+640.7 HOL2 beelden 40 in 10.0 s, helden 5, goud 300, muisbewegingen 0
+642.0 HOL2 gloop slapen (plek troon)
+644.5 HOL2 val: Kees valt in een luik op verdieping 3 (goud 309, hoeden 59)
+650.0 HOL2 held Bert (held2) komt binnen via de tuin
+650.7 HOL2 beelden 40 in 10.0 s, helden 5, goud 309, muisbewegingen 0
+651.0 HOL2 oogst door klik: hoed 2 (goud 314, hoeden 60)
+653.5 HOL2 val: Pim valt in een brede stekels op verdieping 2 (goud 326, hoeden 60)
+653.7 HOL2 val: Noor valt in een brede luik op verdieping 1 (goud 338, hoeden 60)
+658.0 HOL2 val: Teun valt in een brede luik op verdieping 1 (goud 350, hoeden 60)
+658.2 HOL2 held Lot (dief) komt binnen via de tuin
+660.0 HOL2 gloop tellen (plek troon)
+661.0 HOL2 beelden 41 in 10.2 s, helden 3, goud 350, muisbewegingen 0
+662.7 HOL2 oogst door klik: hoed 8 (goud 355, hoeden 61)
+663.2 HOL2 gloop zitten (plek troon)
+668.0 HOL2 oogst door klik: hoed 4 (goud 360, hoeden 62)
+669.5 HOL2 gloop zitten (plek troon)
+670.5 HOL2 held Fenna (bard) komt binnen via de tuin
+671.2 HOL2 beelden 41 in 10.2 s, helden 4, goud 360, muisbewegingen 0
+674.7 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 372, hoeden 62)
+677.5 HOL2 gloop opstaan (plek troon)
+678.2 HOL2 val: Lot valt in een brede luik op verdieping 1 (goud 384, hoeden 62)
+678.7 HOL2 gloop spugen (plek vloer)
+679.2 HOL2 oogst door klik: hoed 5 (goud 389, hoeden 63)
+680.2 HOL2 held Joost (heks) komt binnen via de tuin
+680.7 HOL2 gloop naar_troon (plek vloer)
+681.5 HOL2 beelden 41 in 10.2 s, helden 3, goud 389, muisbewegingen 0
+683.7 HOL2 val: Bert valt in een brede stekels op verdieping 2 (goud 401, hoeden 63)
+688.2 HOL2 muisbeweging aangekomen (focus ja)
+689.5 HOL2 klik op 95,167: niveau 3
+689.5 HOL2 gloop loopt naar niveau 3 x 95 (klik)
+691.7 HOL2 beelden 41 in 10.2 s, helden 2, goud 401, muisbewegingen 1
+692.7 HOL2 held Mira (ridder) komt binnen via de tuin
+701.9 HOL2 beelden 41 in 10.2 s, helden 3, goud 401, muisbewegingen 0
+705.4 HOL2 held Kees (held0) komt binnen via de tuin
+705.6 HOL2 oogst door klik: hoed 8 (goud 406, hoeden 64)
+712.1 HOL2 beelden 41 in 10.2 s, helden 4, goud 406, muisbewegingen 0
+713.9 HOL2 val: Joost valt in een brede stekels op verdieping 2 (goud 418, hoeden 64)
+714.9 HOL2 oogst door klik: hoed 1 (goud 423, hoeden 65)
+715.4 HOL2 val: Fenna valt in een brede luik op verdieping 1 (goud 435, hoeden 65)
+716.6 HOL2 muisbeweging aangekomen (focus ja)
+717.4 HOL2 held Ada (held1) komt binnen via de tuin
+718.1 HOL2 oogst door klik: hoed 2 (goud 440, hoeden 66)
+720.9 HOL2 klik op 96,167: niveau 3
+720.9 HOL2 gloop loopt naar niveau 3 x 96 (klik)
+721.4 HOL2 oogst door klik: hoed 4 (goud 445, hoeden 67)
+722.4 HOL2 beelden 41 in 10.2 s, helden 3, goud 445, muisbewegingen 2
+725.6 HOL2 val: Kees valt in een brede luik op verdieping 1 (goud 457, hoeden 67)
+726.9 HOL2 held Wout (held2) komt binnen via de tuin
+732.6 HOL2 beelden 41 in 10.2 s, helden 3, goud 457, muisbewegingen 0
+737.4 HOL2 oogst door klik: hoed 9 (goud 462, hoeden 68)
+737.6 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 474, hoeden 68)
+738.9 HOL2 held Noor (dief) komt binnen via de tuin
+740.6 HOL2 oogst door klik: hoed 7 (goud 479, hoeden 69)
+742.9 HOL2 beelden 41 in 10.2 s, helden 3, goud 479, muisbewegingen 0
+745.9 HOL2 oogst door klik: hoed 5 (goud 484, hoeden 70)
+747.9 HOL2 held Pim (bard) komt binnen via de tuin
+750.9 HOL2 val: Ada valt in een brede stekels op verdieping 2 (goud 496, hoeden 70)
+753.1 HOL2 beelden 41 in 10.2 s, helden 3, goud 496, muisbewegingen 0
+755.6 HOL2 gloop naar_troon (plek vloer)
+759.9 HOL2 held Saar (heks) komt binnen via de tuin
+763.4 HOL2 beelden 41 in 10.2 s, helden 4, goud 496, muisbewegingen 0
+767.9 HOL2 val: Pim valt in een brede luik op verdieping 1 (goud 508, hoeden 70)
+772.4 HOL2 held Teun (ridder) komt binnen via de tuin
+773.6 HOL2 beelden 41 in 10.2 s, helden 4, goud 508, muisbewegingen 0
+775.9 HOL2 oogst door klik: hoed 1 (goud 513, hoeden 71)
+778.9 HOL2 oogst door klik: hoed 4 (goud 518, hoeden 72)
+780.6 HOL2 val: Wout valt in een brede luik op verdieping 2 (goud 530, hoeden 72)
+783.9 HOL2 beelden 41 in 10.2 s, helden 3, goud 530, muisbewegingen 0
+784.9 HOL2 held Bert (held0) komt binnen via de tuin
+788.1 HOL2 oogst door klik: hoed 3 (goud 535, hoeden 73)
+792.6 HOL2 val: Noor valt in een brede luik op verdieping 2 (goud 547, hoeden 73)
+794.1 HOL2 beelden 41 in 10.2 s, helden 3, goud 547, muisbewegingen 0
+797.6 HOL2 held Lot (held1) komt binnen via de tuin
+800.1 HOL2 oogst door klik: hoed 2 (goud 552, hoeden 74)
+804.3 HOL2 beelden 41 in 10.2 s, helden 4, goud 552, muisbewegingen 0
+805.1 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 564, hoeden 74)
+805.3 HOL2 val: Bert valt in een brede luik op verdieping 1 (goud 576, hoeden 74)
+806.8 HOL2 held Fenna (held2) komt binnen via de tuin
+813.6 HOL2 oogst door klik: hoed 1 (goud 581, hoeden 75)
+814.6 HOL2 beelden 41 in 10.2 s, helden 3, goud 581, muisbewegingen 0
+817.3 HOL2 val: Teun valt in een brede luik op verdieping 1 (goud 593, hoeden 75)
+817.6 HOL2 val: Lot valt in een brede luik op verdieping 1 (goud 605, hoeden 75)
+817.8 HOL2 held Joost (dief) komt binnen via de tuin
+824.8 HOL2 beelden 41 in 10.2 s, helden 2, goud 605, muisbewegingen 0
+826.3 HOL2 held Mira (bard) komt binnen via de tuin
+826.3 HOL2 muisbeweging aangekomen (focus ja)
+827.6 HOL2 keuzebordje open op verdieping 2 x 457
+828.1 HOL2 gloop zitten (plek troon)
+831.8 HOL2 oogst door klik: hoed 1 (goud 610, hoeden 76)
+834.3 HOL2 gloop tellen (plek troon)
+835.1 HOL2 beelden 41 in 10.2 s, helden 3, goud 610, muisbewegingen 1
+837.3 HOL2 gloop opstaan (plek troon)
+838.3 HOL2 held Kees (heks) komt binnen via de tuin
+838.8 HOL2 gloop naar_troon (plek vloer)
+840.1 HOL2 val: Fenna valt in een brede stekels op verdieping 2 (goud 622, hoeden 76)
+842.8 HOL2 oogst door klik: hoed 9 (goud 627, hoeden 77)
+845.3 HOL2 beelden 41 in 10.2 s, helden 3, goud 627, muisbewegingen 0
+846.3 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 639, hoeden 77)
+847.3 HOL2 held Ada (ridder) komt binnen via de tuin
+847.6 HOL2 gloop opstaan (plek troon)
+849.6 HOL2 gloop wandelen (plek vloer)
+854.1 HOL2 oogst door klik: hoed 3 (goud 644, hoeden 78)
+855.3 HOL2 beelden 40 in 10.0 s, helden 3, goud 644, muisbewegingen 0
+860.1 HOL2 held Wout (held0) komt binnen via de tuin
+862.8 HOL2 val: Joost valt in een brede luik op verdieping 1 (goud 656, hoeden 78)
+865.6 HOL2 beelden 41 in 10.2 s, helden 3, goud 656, muisbewegingen 0
+867.3 HOL2 oogst door klik: hoed 9 (goud 661, hoeden 79)
+867.3 HOL2 val: Ada valt in een brede luik op verdieping 1 (goud 673, hoeden 79)
+870.3 HOL2 oogst door klik: hoed 8 (goud 678, hoeden 80)
+871.8 HOL2 held Noor (held1) komt binnen via de tuin
+875.6 HOL2 beelden 40 in 10.0 s, helden 3, goud 678, muisbewegingen 0
+879.3 HOL2 oogst door klik: hoed 0 (goud 683, hoeden 81)
+881.8 HOL2 held Pim (held2) komt binnen via de tuin
+882.6 HOL2 oogst door klik: hoed 5 (goud 688, hoeden 82)
+883.3 HOL2 val: Kees valt in een brede luik op verdieping 1 (goud 700, hoeden 82)
+885.8 HOL2 beelden 41 in 10.2 s, helden 3, goud 700, muisbewegingen 0
+891.8 HOL2 held Saar (dief) komt binnen via de tuin
+895.8 HOL2 beelden 40 in 10.0 s, helden 4, goud 700, muisbewegingen 0
+901.6 HOL2 oogst door klik: hoed 4 (goud 705, hoeden 83)
+901.8 HOL2 val: Pim valt in een brede luik op verdieping 1 (goud 717, hoeden 83)
+902.8 HOL2 held Teun (bard) komt binnen via de tuin
+905.1 HOL2 val: Wout valt in een brede luik op verdieping 1 (goud 729, hoeden 83)
+906.1 HOL2 beelden 41 in 10.2 s, helden 3, goud 729, muisbewegingen 0
+908.1 HOL2 gloop klimt van 3 naar 2
+908.1 HOL2 gloop klimmen (plek ladder)
+908.8 HOL2 oogst door klik: hoed 5 (goud 734, hoeden 84)
+911.1 HOL2 gloop is op niveau 2
+912.1 HOL2 held Bert (heks) komt binnen via de tuin
+913.1 HOL2 gloop wandelen (plek vloer)
+916.3 HOL2 beelden 41 in 10.2 s, helden 4, goud 734, muisbewegingen 0
+920.6 HOL2 held Lot (ridder) komt binnen via de tuin
+925.1 HOL2 oogst door klik: hoed 0 (goud 739, hoeden 85)
+925.6 HOL2 val: Noor valt in een brede luik op verdieping 2 (goud 751, hoeden 85)
+926.6 HOL2 beelden 41 in 10.2 s, helden 4, goud 751, muisbewegingen 0
+930.1 HOL2 oogst door klik: hoed 8 (goud 756, hoeden 86)
+930.3 HOL2 held Fenna (held0) komt binnen via de tuin
+932.8 HOL2 gloop wandelen (plek vloer)
+936.8 HOL2 beelden 41 in 10.2 s, helden 5, goud 756, muisbewegingen 0
+937.1 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 768, hoeden 86)
+942.5 HOL2 held Joost (held1) komt binnen via de tuin
+946.0 HOL2 oogst door klik: hoed 4 (goud 773, hoeden 87)
+947.0 HOL2 beelden 41 in 10.2 s, helden 5, goud 773, muisbewegingen 0
+950.5 HOL2 val: Fenna valt in een brede luik op verdieping 1 (goud 785, hoeden 87)
+951.3 HOL2 gloop wandelen (plek vloer)
+952.8 HOL2 held Mira (held2) komt binnen via de tuin
+953.0 HOL2 gloop klimt van 2 naar 3
+953.0 HOL2 gloop klimmen (plek ladder)
+954.0 HOL2 val: Lot valt in een brede stekels op verdieping 2 (goud 797, hoeden 87)
+956.0 HOL2 gloop is op niveau 3
+957.3 HOL2 val: Bert valt in een brede luik op verdieping 1 (goud 809, hoeden 87)
+957.3 HOL2 beelden 41 in 10.2 s, helden 4, goud 809, muisbewegingen 0
+958.3 HOL2 gloop wandelen (plek vloer)
+960.5 HOL2 gloop klimt van 3 naar 2
+960.5 HOL2 gloop klimmen (plek ladder)
+962.5 HOL2 held Kees (dief) komt binnen via de tuin
+962.5 HOL2 val: Joost valt in een brede luik op verdieping 1 (goud 821, hoeden 87)
+963.5 HOL2 gloop is op niveau 2
+964.5 HOL2 oogst door klik: hoed 7 (goud 826, hoeden 88)
+965.0 HOL2 gloop snuffelen (plek vloer)
+967.5 HOL2 oogst door klik: hoed 5 (goud 831, hoeden 89)
+967.5 HOL2 beelden 41 in 10.2 s, helden 3, goud 831, muisbewegingen 0
+970.8 HOL2 gloop wandelen (plek vloer)
+973.5 HOL2 held Ada (bard) komt binnen via de tuin
+977.8 HOL2 beelden 41 in 10.2 s, helden 4, goud 831, muisbewegingen 0
+983.5 HOL2 val: Teun valt in een brede luik op verdieping 3 (goud 843, hoeden 89)
+984.8 HOL2 gloop klimt van 2 naar 1
+984.8 HOL2 gloop klimmen (plek ladder)
+986.4 HOL2 held Wout (heks) komt binnen via de tuin
+987.9 HOL2 oogst door klik: hoed 2 (goud 848, hoeden 90)
+987.9 HOL2 gloop is op niveau 1
+987.9 HOL2 beelden 42 in 10.1 s, helden 4, goud 848, muisbewegingen 0
+988.4 HOL2 gloop gluren (plek rand)
+990.6 HOL2 gloop rondkijken (plek ladder)
+992.6 HOL2 gloop klimt van 1 naar 2
+992.6 HOL2 gloop klimmen (plek ladder)
+993.6 HOL2 val: Ada valt in een brede luik op verdieping 1 (goud 860, hoeden 90)
+995.6 HOL2 gloop is op niveau 2
+996.1 HOL2 gloop rondkijken (plek ladder)
+997.4 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 872, hoeden 90)
+998.1 HOL2 gloop klimt van 2 naar 1
+998.1 HOL2 gloop klimmen (plek ladder)
+998.1 HOL2 beelden 41 in 10.2 s, helden 2, goud 872, muisbewegingen 0
+998.9 HOL2 held Noor (ridder) komt binnen via de tuin
+999.1 HOL2 oogst door klik: hoed 7 (goud 877, hoeden 91)
+1001.1 HOL2 gloop is op niveau 1
+1002.4 HOL2 gloop snuffelen (plek vloer)
+1006.4 HOL2 val: Wout valt in een brede luik op verdieping 1 (goud 889, hoeden 91)
+1007.4 HOL2 val: Kees valt in een brede luik op verdieping 1 (goud 901, hoeden 91)
+1008.1 HOL2 beelden 40 in 10.0 s, helden 1, goud 901, muisbewegingen 0
+1009.1 HOL2 held Pim (held0) komt binnen via de tuin
+1010.6 HOL2 gloop wandelen (plek vloer)
+1012.1 HOL2 oogst door klik: hoed 9 (goud 906, hoeden 92)
+1015.1 HOL2 oogst door klik: hoed 7 (goud 911, hoeden 93)
+1017.6 HOL2 held Saar (held1) komt binnen via de tuin
+1018.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 911, muisbewegingen 0
+1020.1 HOL2 oogst door klik: hoed 6 (goud 916, hoeden 94)
+1023.9 HOL2 gloop spugen (plek vloer)
+1025.1 HOL2 oogst door klik: hoed 9 (goud 921, hoeden 95)
+1025.9 HOL2 gloop wandelen (plek vloer)
+1027.1 HOL2 held Teun (held2) komt binnen via de tuin
+1028.1 HOL2 beelden 40 in 10.0 s, helden 4, goud 921, muisbewegingen 0
+1037.6 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 933, hoeden 95)
+1038.1 HOL2 beelden 40 in 10.0 s, helden 4, goud 933, muisbewegingen 0
+1039.9 HOL2 held Bert (dief) komt binnen via de tuin
+1043.9 HOL2 val: Noor valt in een brede luik op verdieping 1 (goud 945, hoeden 95)
+1046.1 HOL2 oogst door klik: hoed 4 (goud 950, hoeden 96)
+1048.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 950, muisbewegingen 0
+1050.6 HOL2 held Lot (bard) komt binnen via de tuin
+1054.1 HOL2 val: Pim valt in een brede luik op verdieping 1 (goud 962, hoeden 96)
+1055.1 HOL2 oogst door klik: hoed 3 (goud 967, hoeden 97)
+1058.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 967, muisbewegingen 0
+1060.1 HOL2 oogst door klik: hoed 9 (goud 972, hoeden 98)
+1060.4 HOL2 held Fenna (heks) komt binnen via de tuin
+1062.1 HOL2 gloop wandelen (plek vloer)
+1068.1 HOL2 beelden 40 in 10.0 s, helden 4, goud 972, muisbewegingen 0
+1069.1 HOL2 oogst door klik: hoed 5 (goud 977, hoeden 99)
+1070.4 HOL2 gloop wandelen (plek rand)
+1071.9 HOL2 held Joost (ridder) komt binnen via de tuin
+1072.1 HOL2 oogst door klik: hoed 8 (goud 982, hoeden 100)
+1073.1 HOL2 val: Bert valt in een brede stekels op verdieping 2 (goud 994, hoeden 100)
+1078.1 HOL2 beelden 40 in 10.0 s, helden 4, goud 994, muisbewegingen 0
+1080.4 HOL2 val: Fenna valt in een brede luik op verdieping 1 (goud 1006, hoeden 100)
+1080.6 HOL2 val: Teun valt in een brede luik op verdieping 2 (goud 1018, hoeden 100)
+1082.4 HOL2 held Mira (held0) komt binnen via de tuin
+1082.9 HOL2 gloop snuffelen (plek vloer)
+1088.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1018, muisbewegingen 0
+1091.6 HOL2 held Kees (held1) komt binnen via de tuin
+1092.1 HOL2 gloop wandelen (plek vloer)
+1095.6 HOL2 val: Lot valt in een brede luik op verdieping 1 (goud 1030, hoeden 100)
+1098.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1030, muisbewegingen 0
+1099.1 HOL2 oogst door klik: hoed 4 (goud 1035, hoeden 101)
+1101.1 HOL2 gloop wandelen (plek vloer)
+1102.4 HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 1047, hoeden 101)
+1104.4 HOL2 held Ada (held2) komt binnen via de tuin
+1106.1 HOL2 oogst door klik: hoed 0 (goud 1052, hoeden 102)
+1108.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1052, muisbewegingen 0
+1115.1 HOL2 oogst door klik: hoed 2 (goud 1057, hoeden 103)
+1116.9 HOL2 val: Joost valt in een brede luik op verdieping 1 (goud 1069, hoeden 103)
+1117.4 HOL2 held Wout (dief) komt binnen via de tuin
+1118.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1069, muisbewegingen 0
+1124.4 HOL2 val: Ada valt in een brede luik op verdieping 1 (goud 1081, hoeden 103)
+1126.4 HOL2 held Noor (bard) komt binnen via de tuin
+1128.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1081, muisbewegingen 0
+1134.1 HOL2 oogst door klik: hoed 5 (goud 1086, hoeden 104)
+1134.4 HOL2 gloop klimt van 1 naar 0
+1134.4 HOL2 gloop klimmen (plek ladder)
+1134.6 HOL2 held Pim (heks) komt binnen via de tuin
+1136.6 HOL2 val: Kees valt in een brede luik op verdieping 1 (goud 1098, hoeden 104)
+1137.4 HOL2 gloop is op niveau 0
+1137.4 HOL2 val: Wout valt in een brede luik op verdieping 1 (goud 1110, hoeden 104)
+1138.1 HOL2 beelden 40 in 10.0 s, helden 2, goud 1110, muisbewegingen 0
+1139.4 HOL2 gloop aanstaren (plek tuin)
+1141.4 HOL2 gloop zonnen (plek tuin)
+1142.9 HOL2 held Saar (ridder) komt binnen via de tuin
+1143.1 HOL2 oogst door klik: hoed 1 (goud 1115, hoeden 105)
+1146.1 HOL2 oogst door klik: hoed 5 (goud 1120, hoeden 106)
+1148.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1120, muisbewegingen 0
+1150.9 HOL2 gloop zonnen (plek tuin)
+1152.6 HOL2 held Teun (held0) komt binnen via de tuin
+1154.6 HOL2 val: Pim valt in een brede luik op verdieping 1 (goud 1132, hoeden 106)
+1157.1 HOL2 oogst door klik: hoed 2 (goud 1137, hoeden 107)
+1157.4 HOL2 gloop zonnen (plek tuin)
+1158.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1137, muisbewegingen 0
+1161.4 HOL2 held Bert (held1) komt binnen via de tuin
+1162.9 HOL2 val: Saar valt in een brede luik op verdieping 1 (goud 1149, hoeden 107)
+1164.1 HOL2 oogst door klik: hoed 0 (goud 1154, hoeden 108)
+1165.9 HOL2 gloop zonnen (plek tuin)
+1168.1 HOL2 beelden 40 in 10.0 s, helden 3, goud 1154, muisbewegingen 0

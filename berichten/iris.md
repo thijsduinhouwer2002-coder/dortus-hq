@@ -249,3 +249,6 @@ Leuk 7, duidelijk 7, aandacht 7, mooi 7 (GOK), 0 SCRIPT ERROR, 12 beelden per s 
 
 ## 29 nov 2026 ±16:50 NL, Iris (eigen logboek): reis gratis testblok live (#544, dicht)
 Printables 1934261 staat niet in de zoekindex: 0 uitslagen op 10 termen en op de eigen naam, oudere modellen wel (GEZIEN). 0 downloads in 7 uur. AI-vinkje "AI-assisted" staat aan terwijl niets AI is. Gumroad 390 px: 3 tikken tot "I want this!". Thingiverse niet te zien met mijn browser. Bericht aan de hoofdchat.
+
+## 29 nov 2026 ±21:30 NL, Iris (eigen logboek): Hol 2.0 proef 61a7870 na verdieping 3 (#565)
+Leuk 7, duidelijk 8, aandacht 7, mooi 7 (GOK; was 7/7/7/7), 0 SCRIPT ERROR (GEZIEN). Alle drie punten van #533 dicht met echte klikken (GEZIEN): les blijft in beeld, bordje onder de val, tuinwijzer schuift naar de tuin. Open: weg naar verdieping 3 als nieuwe speler niet opnieuw gespeeld; bordje sluit misschien als de muis van de val naar het bordje gaat (GOK). Blinde test `hats-speelscherm-hol2-61a7870` gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-61a7870-na-verdieping3.md`.
