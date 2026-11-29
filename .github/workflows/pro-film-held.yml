@@ -4,7 +4,7 @@ name: Pro heldenfilm (bovenaan de winkelpagina)
 # Opzet: de echte knop Figure from rig van Click Joints Pro op de robot (zip van deze commit), elke beweging als
 # keyframe in film.blend (ontwerp/pro-film-held/bron/film.py). Daarna 20 machines tegelijk, elk een stuk van de
 # 335 beelden in Cycles. Samen: beelden als jpg (ffmpeg q 2) in een tar, film.json en een kaal voorbeeld-mp4 in
-# release pro-film-held-1. De tekst komt erop met tekst_film.py. Niets wordt geplaatst, niets kost geld.
+# release pro-film-held-1. Ronde 2: ffmpeg staat niet op de runner, dus pas in de samen-job (apt). De tekst komt erop met tekst_film.py. Niets wordt geplaatst, niets kost geld.
 on:
   push:
     branches: [main]
@@ -86,8 +86,8 @@ jobs:
           mkdir -p /tmp/uit
           /tmp/blender/blender -b /tmp/film/film.blend -o /tmp/uit/f_#### -F PNG -s $A -e $E -a 2>&1 | grep -E "Saved|Error|Traceback" | cut -c1-200
           n=$(ls /tmp/uit/*.png | wc -l); echo "gerenderd $n"; [ "$n" -eq $(( E - A + 1 )) ] || { echo "FOUT: niet alle beelden"; exit 1; }
-          for f in /tmp/uit/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: beelden-${{ matrix.deel }}
           path: /tmp/uit/
@@ -109,6 +109,8 @@ jobs:
           path: /tmp/film
       - name: Tar en kaal voorbeeld
         run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+          for f in /tmp/beelden/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
           n=$(ls /tmp/beelden/*.jpg | wc -l); echo "beelden $n"; [ "$n" -eq 335 ] || { echo "FOUT: $n van 335"; exit 1; }
           tar -cf /tmp/film-beelden.tar -C /tmp/beelden .
           ffmpeg -v error -y -framerate 30 -start_number 0 -i /tmp/beelden/f_%04d.jpg -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p /tmp/film-kaal.mp4
