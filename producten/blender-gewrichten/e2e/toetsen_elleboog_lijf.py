@@ -6,8 +6,8 @@ Beeldmaker zag op de Knight-STL (Quaternius, CC0, 250 mm, gemaakt door gids_stl_
 Hinge placed. Het snijvlak bij de elleboog raakt alleen de arm (één lus), dus geen omhulsel H, en de vormen van het
 scharnier liepen over het hele figuur. Nu kijkt scharnier.py (verlies.py) na de snede of ver van het gewricht iets
 weg is, en snijdt dan opnieuw met H.
-(a) Elbow, as-bron 3D cursor, arm buigt omhoog: alles samen nog 250 mm hoog (het hoofd is er), en in Blender met
-    de Manifold-solver (5.x) is het scharnier geplaatst; met alleen Exact (4.2) mag de knop ook weigeren.
+(a) Elbow, as-bron 3D cursor, arm buigt omhoog: alles samen nog 250 mm hoog (het hoofd is er) en het scharnier
+    geplaatst. Alleen met de Manifold-solver (5.x); in 4.2 slaat de toets over (zie toets).
 (b) Elbow zoals in de Short (arm buigt naar voren): geplaatst en 250 mm hoog, zoals eerst."""
 import json
 import os
@@ -80,8 +80,12 @@ def _geval(stap, naam, stl, lid, h, moet_plaatsen):
 
 def toets(stap, eigen):
     gewricht = sys.modules[eigen + ".gewricht"]
-    manifold = gewricht.solver_naam() != "EXACT"
+    if gewricht.solver_naam() == "EXACT":
+        # 4.2: alleen Exact, scharnier.py doet daar geen controle (niets veranderd), en Knight.blend is opgeslagen in
+        # 5.x, dus 4.2 kan hem niet openen (CI 46237804502: geen gewrichten.json, GEZIEN).
+        stap("elleboog Knight: overgeslagen met alleen de Exact-solver (geen verlies-controle, Knight.blend is 5.x)", True)
+        return
     stl, gew = _knight()
     lid = gew["LowerArm.R"]["richting"]
-    _geval(stap, "Knight, arm buigt omhoog (as-bron 3D cursor)", stl, lid, (0, -1, 0), manifold)
+    _geval(stap, "Knight, arm buigt omhoog (as-bron 3D cursor)", stl, lid, (0, -1, 0), True)
     _geval(stap, "Knight, arm buigt naar voren zoals in de Short", stl, lid, (0, 0, -1), True)
