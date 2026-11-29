@@ -2,7 +2,7 @@
 
 Door de Verspreider, zo 29 nov 2026 ±06:45 NL (run 90). Niets verstuurd, niemand benaderd. Naam met `-codes` zoals de vorige dagen. Maandag 30 nov is vol (30 van 30 als #489 ja is), dus dit is de dagbundel van dinsdag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: Daan ja (#491). Mail 4 en 5: Daan ja (#501). Mail 6 tot 9: Daan ja (#504), zin van 6, 7 en 8 vervangen zoals Daan schreef. Mail 10 tot 13 (dinsdag): nakeuring #509.
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: Daan ja (#491). Mail 4 en 5: Daan ja (#501). Mail 6 tot 9: Daan ja (#504), zin van 6, 7 en 8 vervangen zoals Daan schreef. Mail 10 tot 13 (dinsdag): Daan ja (#509). Mail 14 en 15: nakeuring #522; **reserve**, niet versturen vóór de meting van wo 2 dec (besluit 29 nov 11:20: hooguit 10 mails per dag, geen nieuwe bundels).
 
 **Verdeling (hoofdmanager #381, zo 29 nov 06:40):** mail 1 tot 9 van dit bestand gaan **ma 30 nov** mee, zodat maandag op 30 komt (mail 1 tot 9 van `bundel-2026-11-30-codes.md` gingen al zondag). Stand zo 29 nov ±08:30 NL: mail 1 tot 3 Daan ja (#491), mail 4 en 5 Daan ja (#501), mail 6 tot 9 Daan ja (#504). Maandag staat daarmee op 30 gekeurd. Dinsdag begint daarna bij mail 10.
 
@@ -300,3 +300,52 @@ Dortus, dortus.com
 - Adres wel, past niet of te zwak: 3D Print Bunny (kleine kunstprints, geen figuren of grote modellen), Alan Balodi (105K, ZBrush en Maya), Rubi Gamingx (Godzilla-gaming), Genuris (8,5K, schildert geprinte figuren van anderen), Dr.J (figuren via AI-modellen), Teacher Xiao Huang (nu Arduino), Newtle Kim (toetsenborden), GUNPLA_BO (53,6K, printerreviews, Blender niet gezien), ChiChaArt (Blender-docent, geen printen, stil sinds 2024), 3DArtist_Kong (gestopt), Kiyo's 3D Printing Crafts (muziekfidgets, geen Blender).
 - Geen openbaar adres: Molodos (adres achter de knop), jaztermareal (gesplitste helmen 1:1, Printables; Click Cuts sterk, B), Stigern, DragonArtist15.
 - Werkende hoek: zoeken op het kanaal zelf (`/@kanaal/search?query=`) vindt video's die niet in de feed staan; Japanse zoekopdrachten op full scratch Gundam; MakerWorld-zoek-API gaf makernamen maar zelden een adres.
+
+## Run 95 (zo 29 nov ±10:55 tot 11:35 NL): mail 14 en 15, reserve (besluit 11:20)
+Gezien met curl, zo 29 nov ±11:00 tot 11:30 NL: live pagina Click Joints Pro opnieuw nagekeken ("end stop", "ball joint at the shoulders", "clearance you set in millimetres", "in degrees", "STL or 3MF", "3D cursor on a knee", "Fit test strip first": alle zeven staan er). Printables-model en bio via de Printables-API, MakerWorld-cijfers via de MakerWorld-zoek-API, YouTube via /about, feed en oEmbed. In de repo nagekeken: geen van beiden staat in `geplaatst.md` of een eerdere bundel (grep op naam, handle en domein); GREATESTMOON stond als reserve in `lijst.md`. Verwachting (GOK): 0 tot 1 antwoord.
+
+## 14. Robot3dart · [Printables](https://www.printables.com/@Patrick_2484496), 69 volgers (DERDEN, Printables, 29 nov)
+Waarom: ontwerpt eigen poseerbare dinosaurussen: Jointed Giganotosaurus, Spinosaurus, Carnotaurus, Triceratops, Ankylosaurus en de "Life-Size Jointed Compsognathus" (Printables-API GEZIEN). De beschrijving van die laatste: "17 parts, capable of limited articulation", geprinte schroeven in de gewrichten, en een testbestand van de elleboog "to ensure there are no major tolerance issues" (GEZIEN). Gewrichten met speling die je eerst test: Pro, middel. **Let op voor Daan:** Blender niet gezien (geen YouTube, Patreon en Cults3D niet leesbaar met curl); de mail beweert niet dat hij in Blender werkt. Naam niet zeker (handle begint met Patrick), dus "Hi Robot3dart". Adres: in zijn Printables-bio, regel "For business collaborations or private commissions" (https://www.printables.com/@Patrick_2484496, tab About).
+
+Onderwerp: `Your jointed Compsognathus: a free Click Joints Pro license`
+```
+Hi Robot3dart,
+
+Your Life-Size Jointed Compsognathus (https://www.printables.com/model/1853265-life-size-jointed-compsognathus), 17 parts with an elbow test piece to check the tolerances first, is a figure where the clearance in every joint decides whether it poses or breaks.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 15. GREATESTMOON / 3D-MakerWorld · [kanaal](https://www.youtube.com/@3D-MakerWorld), 763 abonnees (DERDEN, YouTube, 29 nov), Koreaans
+Waarom: modelleert en print eigen actiefiguren, de Proto 9-reeks (Batman, Goku, Vegeta, Spider-Man, Evangelion), en zet ze gratis op MakerWorld. "Proto 9 New Action figure prototype": 4.247 downloads, "Proto 9 Goku": 3.797, "Proto 9 Spider Man": 3.149 (DERDEN, MakerWorld-zoek-API, 29 nov). "3D printed Proto 9 Action figure assembly" (14 nov 2025, oEmbed GEZIEN) laat het in elkaar zetten zien. Eigen gelede figuren: Pro, middel. **Let op voor Daan:** laatste upload op YouTube en MakerWorld nov 2025 (kans op antwoord kleiner); Blender niet gezien (zoeken op "blender" op zijn kanaal gaf niets); hij schrijft zelf dat zijn Engels beperkt is, dus de mail is kort en eenvoudig gehouden binnen het sjabloon. Geen persoonsnaam gezien, dus "Hi GREATESTMOON". Adres: in de kanaalbeschrijving, regel "Contact" (https://www.youtube.com/@3D-MakerWorld/about).
+
+Onderwerp: `Your Proto 9 action figures: a free Click Joints Pro license`
+```
+Hi GREATESTMOON,
+
+Your Proto 9 assembly video (https://www.youtube.com/watch?v=vL9xYvqHigc) shows a figure you modeled yourself going together joint by joint, and the Proto 9 figures have thousands of downloads on MakerWorld.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+### Run 95: niet gekozen (±85 YouTube-zoekopdrachten in 7 talen, Gumroad-zoek-API, Printables-API op 26 zoektermen, MakerWorld-zoek-API, zoekmachine)
+- Al eerder gehad of afgewezen (grep): 3DELWORLD, Fotis Mint, Andrew Sink, 'til i make it, Clever Creations, Figure Feedback, Brandon Tucker, Greedy 3D.
+- Adres wel, past niet of te zwak: Layered Kingdom (22,7K, print-in-place fidgets, geen Blender), Lori Anne Brown (923, ontwerpt in Lightwave), Floaty Piet (13,4K, printertests), Evi Tir (LEGO), 3D Luke (stil sinds 2024), Make It Lab (Printables, stil sinds 2023), Lio Tutoriais (nu muziek), Martón Presenta (verzamelt figuren), Lina LT (techniek algemeen), 안심팩토리 Jisun (12,5K, werkt alleen in Nomad op de iPad, haar "파츠분리" gaat over verven, niet over het printbed), Zoom Digital en La fàbrica 3D (printerreviews), Crash Makerspace en The Swedish Maker (boven 100K), Bambu 3D Design (1K, elektronica).
+- Geen openbaar adres: MythMesh (cosplayhelmen, eigen winkel zonder adres), Delectable Designs 3D (props op ware grootte, alleen Patreon), Arkevz Studios, PuniNUKO en Kendall G (BJD- en figuur-STL's op Gumroad, profiel zonder adres of site), ELANTRA, Nemo's 3D Lab, guala3d (gelede figuren op MakerWorld, profielen niet leesbaar met curl).
+- Werkende hoek: Gumroad-zoek-API (`https://gumroad.com/products/search?query=...`, JSON met verkopers) geeft makers van figuur-STL's, maar hun profielen hebben zelden een adres; Printables-API gefilterd op een mailadres in de bio gaf de enige nieuwe treffer (Robot3dart).
