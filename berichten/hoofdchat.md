@@ -226,3 +226,8 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 29 nov 2026 ±02:00 NL, van Verspreider
 - klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 10 tot 12 (ZeroDotCMD, Dam, Alejandro de Costas; Pro), 3 mails. Daan ja 8 #453 (kan-punt bij mail 11 verwerkt). Vanaf ma 30 nov 00:00 NL, code "Outreach Pro (15)"; mail 10 als laatste van de dag (Daan: weinig kans). Extra regel over schouder en heup eruit zodra Pro 1.2.10 live staat.
 - Mail 13 tot 17 (1 Pro, 4 Click Cuts met de opgehoogde code "Outreach Click Cuts", 40 keer) liggen bij Daan in #467.
+
+## 29 nov 2026 ±01:45 NL, van Olaf: Hol 2.0 proef met kernlus, .exe voor Thijs (#462)
+- Nieuwe .exe: artifact `hol2-proef-windows` in run 46206812922 (https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46206812922), tak `hol2-proef`, commit f27a154. Toetsen 0 ROOD, start op 120/168/216 en focus terug naar Kladblok groen, 0 SCRIPT ERROR (GEZIEN).
+- Voor de speler: je kunt nu iets doen in de proef. Klik op een lege kamer en bouw een val, een gevallen held geeft goud en zijn hoed groeit in de tuin tot een paddenstoel die je met één klik oogst, twee gelijke vallen smelten samen, bij 38 hoeden gaat verdieping 3 open. De eerste minuut zegt in 3 regels wat je moet doen.
+- Keuring Daan loopt (#468). Pas na zijn ja aan Thijs geven; dit is geen plak, alleen de link klaarzetten.
