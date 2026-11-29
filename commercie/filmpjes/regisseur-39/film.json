@@ -1,0 +1,89 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "heel2": 1.367,
+  "kies": 1.7,
+  "knop": 2.533,
+  "klaar": 2.567,
+  "draai": 4.133,
+  "lijst": 6.467,
+  "lijst_onder": 8.133,
+  "zoom": 10.333,
+  "zoom_dicht": 12.667,
+  "alles": 13.367,
+  "eind": 17.367
+ },
+ "kliks": [
+  1.7,
+  2.533,
+  6.333,
+  10.2
+ ],
+ "metingen": {
+  "paard_mm": [
+   385.3,
+   254.8,
+   520.0
+  ],
+  "paneel": [
+   607,
+   99,
+   473,
+   1781
+  ],
+  "weergave": [
+   0,
+   99,
+   607,
+   1781
+  ],
+  "ocr": {
+   "printer": null,
+   "split": null
+  },
+  "printer": "A1",
+  "split_echte_s": 26.7,
+  "stukken": 12,
+  "groen": 12,
+  "pennen": 48,
+  "kader": [
+   [
+    17.2,
+    0.0,
+    259.7,
+    987.7
+   ],
+   [
+    17.2,
+    0.0,
+    259.7,
+    987.7
+   ]
+  ],
+  "gekozen_stuk": [
+   "Piece 02",
+   [
+    2,
+    1.0
+   ],
+   4,
+   [
+    "2-5.",
+    "2-5."
+   ]
+  ],
+  "klik_stuk": [
+   245,
+   1196
+  ],
+  "close_up": [
+   2,
+   2,
+   1.0,
+   4
+  ]
+ },
+ "vangnet": [],
+ "echt": true
+}
