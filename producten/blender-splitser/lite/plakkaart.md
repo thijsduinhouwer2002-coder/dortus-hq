@@ -19,26 +19,28 @@ Niet uitpakken, niet hernoemen. Narekenen: `sha256sum click_cuts_lite-1.0.0.zip`
 1. https://extensions.blender.org/submit/ , zip kiezen. Naam, tagline, versie, licentie (GPL-3.0-or-later) en tags (Mesh, Modeling, Object) komen uit het manifest.
 2. **Beschrijving** (Engels, plakken zoals hier):
 ```
-Split a model for 3D printing with one straight cut and round pin connectors that fit.
+Split a model for 3D printing with one straight cut and round pin connectors, with clearance per material.
 
-1. Click your model, then Add cut. An orange plane goes through the middle, across the longest side.
-2. Pick X, Y or Z and set the position in mm (or move the plane with G).
+1. Click your model, then Add cut. An orange plane goes through the middle, across the longest side. The part on one side lights up orange: that becomes part 2.
+2. Pick X, Y or Z and set the position in mm (or move the plane with G). The orange part follows the plane.
 3. Cut with pins. You get two parts with matching holes, and the pins as a separate object. Export them with File > Export > STL.
 
 - 1 to 4 pins per cut face, placed only where the wall around the hole is thick enough. Smaller pins (down to 3 mm) where the part is thin.
 - Clearance per side, with a start value per material: PLA, PETG, ABS/ASA, TPU and resin.
 - Open model? One button makes a watertight copy. Unapplied scale? One button applies it.
 - Need more pieces? Click a part and cut again.
+- After the cut every part is checked: a part with open edges gets a red line telling you what to do, never a tick.
 
 Find it in the sidebar (N), tab Cut.
 
 Need a model split into many pieces that all fit your printer bed, with numbered parts and a fit test? See Click Cuts: https://dortus.com/click-cuts/
 ```
-3. **Beelden** (echte schermafbeeldingen uit de e2e in Blender 5.3.0, alleen wat Lite kan; regel 6.2 van Extensions), in deze volgorde:
-   1. `producten/blender-splitser/lite/winkel/lite-na.png`: twee delen met gaten en vier pennen, uitslag "2 parts, 4 pins of 5 mm".
-   2. `producten/blender-splitser/lite/winkel/lite-snede.png`: het snijvlak met X, Y, Z en Position.
+3. **Beelden**, in deze volgorde:
+   1. **Eerste beeld (kaart in de zoeklijst): van de Beeldmaker (#570).** Nu `ontwerp/cuts-lite-eerste/beelden/lite-eerste-r1-1920x1080.jpg` (op main, 5ba77bd): het paard open als een boek, gaten naar de camera, pennen erin, gemaakt met de Lite-zip. **Pas plakken als het in `organisatie/blindtest/uitslag/` GESLAAGD staat en Daan ja zei (#574); anders deze extensie nog niet indienen** (regel 9). Komt er een betere ronde, dan geldt het pad dat de Beeldmaker in #570 meldt.
+   2. `producten/blender-splitser/lite/winkel/lite-snede.png`: het oranje vlak, het oranje deel 2 en de knoppen X, Y, Z en Position (standaard Solid-weergave).
    3. `producten/blender-splitser/lite/winkel/lite-start.png`: open model, rode regel en de knop Make watertight copy.
-   Featured image of icoon: overslaan als het formulier ze niet verplicht. Vraagt het er toch om: melden in #556, dan maakt de Beeldmaker er een (blinde test eerst, regel 9).
+   4. `producten/blender-splitser/lite/winkel/lite-na.png`: twee delen met gaten en vier pennen, uitslag "2 parts, 4 pins of 5 mm".
+   Beelden 2 tot 4 zijn echte schermafbeeldingen in Blender 5.3.0 en tonen alleen wat Lite kan (regel 6.2 van Extensions). Featured image en icoon: als het formulier een featured image vraagt, is dat beeld 1.
 4. **Bron/website:** https://dortus.com/click-cuts/ (uit het manifest). Support- of issuelink als het formulier erom vraagt: https://github.com/thijsduinhouwer2002-coder/click-joints/issues (ons loket).
 5. Versturen. De moderatoren keuren een nieuwe extensie (dagen, GOK). Vraagt het formulier om iets anders (voorwaarden, nieuwe toestemmingen, betaalgegevens): stoppen en melden in #556.
 

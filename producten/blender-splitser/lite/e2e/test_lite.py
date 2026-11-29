@@ -53,6 +53,10 @@ def actief(ob):
     bpy.context.view_layer.objects.active = ob
 
 
+def plaat_er():
+    return len([o for o in bpy.data.objects if "ccl_as" in o]) == 1
+
+
 def doos(dx, dy, dz):
     import bmesh
     from mathutils import Matrix
@@ -103,6 +107,8 @@ def snij(naam, ob, as_=None, plek=None, speling=0.2):
 
 def keur(naam, delen, pins, speling=0.2, min_pennen=1):
     stap(f"{naam}: 2 delen", len(delen) == 2, f"({len(delen)})")
+    stap(f"{naam}: uitslag met vinkje", not bpy.context.scene.click_cuts_lite.uitslag.startswith("!")
+         and not any(d.get("ccl_open") for d in delen), f"('{bpy.context.scene.click_cuts_lite.uitslag}')")
     alle = []
     for d in delen:
         ok, slecht, vol = dicht(d)
@@ -176,11 +182,84 @@ def main():
     stap("Resin zet speling 0.10", abs(inst.speling_mm - 0.10) < 1e-6)
     inst.materiaal = "PLA"
 
+    # #566 A4: the plane is orange in the standard Solid view (colour from its material), A3: the side that
+    # becomes part 2 lights up and moves with the plane
+    p = bpy.data.objects.get("Click Cuts Lite cut")
+    kant = [o for o in bpy.data.objects if "ccl_kant" in o]
+    mat = p.data.materials[0] if p is not None and p.data.materials else None
+    stap("vlak oranje en zichtbaar", p is not None and p.display_type == "SOLID" and mat is not None
+         and mat.diffuse_color[0] > 0.9 and 0.3 < mat.diffuse_color[1] < 0.6 and mat.diffuse_color[2] < 0.2,
+         f"({p.display_type if p else None}, {tuple(round(c, 2) for c in mat.diffuse_color) if mat else None})")
+    bpy.context.view_layer.update()
+
+    def kant_klopt():
+        ks = [o for o in bpy.data.objects if "ccl_kant" in o]
+        if len(ks) != 1 or ks[0].parent is not p:
+            return False, f"({len(ks)} kanten)"
+        a = int(p["ccl_as"])
+        hoeken = [ks[0].matrix_world @ __import__("mathutils").Vector(c) for c in ks[0].bound_box]
+        lo_k, hi_k = min(h[a] for h in hoeken), max(h[a] for h in hoeken)
+        mod = bpy.data.objects["Box"]
+        hi_m = max((mod.matrix_world @ __import__("mathutils").Vector(c))[a] for c in mod.bound_box)
+        vs = [o for o in bpy.data.objects if "ccl_voorbeeld" in o]
+        if len(vs) != 1 or vs[0].data is not mod.data:
+            return False, f"({len(vs)} voorbeelden)"
+        ev = vs[0].evaluated_get(bpy.context.evaluated_depsgraph_get())
+        me = ev.to_mesh()
+        zs = [(ev.matrix_world @ v.co)[a] for v in me.vertices]
+        kleur = me.materials[0].diffuse_color if me.materials else None
+        ev.to_mesh_clear()
+        ok = abs(lo_k - p.location[a]) < 1e-4 and hi_k > hi_m and zs and abs(min(zs) - p.location[a]) < 0.01 \
+            and abs(max(zs) - hi_m) < 0.01 and kleur is not None and kleur[0] > 0.9 and kleur[2] < 0.2
+        return ok, (f"(kant {lo_k:.1f} tot {hi_k:.1f}, vlak {p.location[a]:.1f}, model tot {hi_m:.1f}, oranje deel "
+                    f"{min(zs) if zs else None:.1f} tot {max(zs) if zs else 0:.1f})")
+    ok, extra = kant_klopt()
+    stap("deel 2 licht oranje op (voorbeeld)", len(kant) == 1 and ok, extra)
+    inst.plek_mm = -120.0
+    bpy.context.view_layer.update()
+    ok, extra = kant_klopt()
+    stap("kant schuift mee met het vlak", ok, extra)
+    inst.as_ = "1"
+    p = bpy.data.objects.get("Click Cuts Lite cut")
+    bpy.context.view_layer.update()
+    ok, extra = kant_klopt()
+    stap("andere as: nieuwe kant, oude weg", ok, extra)
+
     # plane outside the model
     inst.as_ = "2"
     inst.plek_mm = 500.0
     r = op(lambda: bpy.ops.click_cuts_lite.cut())
     stap("vlak buiten het model weigert", r == {"CANCELLED"} and "outside" in inst.uitslag, f"({r} '{inst.uitslag}')")
+
+    # #566 A2: a part with open edges after the Booleans is never reported with a tick
+    mod_s = next(m for n, m in sys.modules.items() if n.endswith("click_cuts_lite.snijden"))
+    echt = mod_s.verschil
+
+    keer = []
+
+    def kapot(*a, **k):
+        import bmesh
+        uit, telling = echt(*a, **k)
+        keer.append(1)
+        if len(keer) != 2:  # only part 2 breaks
+            return uit, telling
+        bm = bmesh.new()
+        bm.from_mesh(uit.data)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.faces[0]], context="FACES_ONLY")
+        bm.to_mesh(uit.data)
+        bm.free()
+        return uit, telling + [3]
+    mod_s.verschil = kapot
+    try:
+        leeg_mm()
+        r, delen, pins = snij("nep: deel met open randen", doos(200, 120, 160), 2, 80.0)
+    finally:
+        mod_s.verschil = echt
+    stap("open deel: rode uitslag met deel en wat te doen", r == {"FINISHED"} and inst.uitslag.startswith("!")
+         and "Part 2 has" in inst.uitslag and "open edges" in inst.uitslag and "Ctrl+Z" in inst.uitslag
+         and [d["ccl_deel"] for d in delen if d.get("ccl_open")] == [2], f"('{inst.uitslag}')")
+    stap("open deel: vlak en kant weg na de snede", not [o for o in bpy.data.objects if "ccl_as" in o or "ccl_kant" in o])
 
     # unapplied scale
     leeg_mm()
@@ -191,6 +270,10 @@ def main():
     r = op(lambda: bpy.ops.click_cuts_lite.cut())
     stap("schaal niet toegepast weigert", r == {"CANCELLED"} and "scale" in inst.uitslag.lower(), f"('{inst.uitslag}')")
     r = op(lambda: bpy.ops.click_cuts_lite.apply_scale())
+    bpy.context.view_layer.update()
+    vs = [o for o in bpy.data.objects if "ccl_voorbeeld" in o]
+    stap("Apply scale houdt vlak en oranje deel", plaat_er() and len(vs) == 1 and vs[0].data is ob.data
+         and abs(vs[0].matrix_world.to_scale().x - 1.0) < 1e-6, f"({r})")
     r2, delen, pins = snij("doos na Apply scale", ob, 0, 0.0)
     stap("Apply scale en dan snijden", r == {"FINISHED"} and r2 == {"FINISHED"} and abs(ob.dimensions.x - 200) < 0.01)
     keur("doos na Apply scale", delen, pins)
@@ -204,6 +287,9 @@ def main():
     stap("open Suzanne weigert", r == {"CANCELLED"} and "watertight" in inst.uitslag.lower(), f"('{inst.uitslag}')")
     r = op(lambda: bpy.ops.click_cuts_lite.make_watertight())
     kopie = bpy.context.view_layer.objects.active
+    vs = [o for o in bpy.data.objects if "ccl_voorbeeld" in o]
+    stap("na watertight copy: oranje deel van de kopie", len(vs) == 1 and vs[0].data is kopie.data
+         and len([o for o in bpy.data.objects if "ccl_as" in o]) == 1)
     _ok, _slecht, vol = dicht(kopie)
     stap("Make watertight copy", r == {"FINISHED"} and kopie.name.endswith("_watertight") and inst.bron == kopie.name
          and vol > 2.0e6, f"({kopie.name}, bron {inst.bron}, volume {vol:.0f}, pogingen "

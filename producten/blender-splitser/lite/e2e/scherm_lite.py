@@ -2,7 +2,7 @@
 blender --gpu-backend opengl /tmp/start.blend --python lite/e2e/scherm_lite.py -- <out dir> <lite zip>
 Installs Lite, makes a watertight Suzanne of 300 mm, opens the sidebar on the tab Cut (Ctrl + mouse wheel with
 xdotool, as in the Click Cuts screen test), and takes three pictures: lite-start.png (open Suzanne: the red line
-and the button), lite-snede.png (the orange plane, axis and position), lite-na.png (after Cut with pins: the
+and the button), lite-snede.png (standard Solid view: the orange plane, the light orange side of part 2, axis and position), lite-na.png (after Cut with pins: the
 result line, the parts a little apart so holes and pins show). Logs LITE <name> OK per picture."""
 import os
 import subprocess
@@ -82,7 +82,7 @@ def klaarzetten():
     venster, gebied, ui, hoofd = gebied_3d()
     sp = gebied.spaces.active
     sp.show_region_ui = True
-    sp.shading.type, sp.shading.color_type = "SOLID", "OBJECT"
+    sp.shading.type, sp.shading.color_type = "SOLID", "MATERIAL"  # the standard view: the plane must be orange here
     sp.clip_start, sp.clip_end = 0.5, 100000
     sp.overlay.show_floor = sp.overlay.show_axis_x = sp.overlay.show_axis_y = False
     kijk()
@@ -127,13 +127,16 @@ def stap():
             with bpy.context.temp_override(window=venster, area=gebied, region=hoofd):
                 bpy.ops.click_cuts_lite.make_watertight()
                 bpy.ops.click_cuts_lite.add_cut()
-            inst.as_ = "1"  # front to back: the cut runs across the face, pins show in the picture
-            inst.plek_mm = 10.0
+            inst.as_ = "2"  # for this picture a horizontal cut: the top of the head lights up orange as part 2
+            inst.plek_mm = 40.0
             ververs()
             staat["stap"] = 3
             return 2.0
         if staat["stap"] == 3:
-            foto("snede", s.objects.get("Click Cuts Lite cut") is not None)
+            foto("snede", s.objects.get("Click Cuts Lite cut") is not None
+                 and s.objects.get("Click Cuts Lite part 2") is not None)
+            inst.as_ = "1"  # front to back: the cut runs across the face, pins show in the picture
+            inst.plek_mm = 10.0
             venster, gebied, ui, hoofd = gebied_3d()
             with bpy.context.temp_override(window=venster, area=gebied, region=hoofd):
                 r = bpy.ops.click_cuts_lite.cut()
@@ -145,6 +148,8 @@ def stap():
             for o in delen + pins:
                 o.color = (0.92, 0.42, 0.36, 1) if o.get("ccl_deel") == 1 else \
                     (0.36, 0.48, 0.9, 1) if o.get("ccl_deel") == 2 else (0.95, 0.75, 0.2, 1)
+            sp = gebied_3d()[1].spaces.active
+            sp.shading.color_type = "OBJECT"  # only for this picture: the parts in two colours
             kijk()
             ververs()
             staat["stap"] = 4

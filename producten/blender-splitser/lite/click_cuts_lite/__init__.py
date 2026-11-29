@@ -1,4 +1,4 @@
-"""Click Cuts Lite: one straight cut through a model, with round pins and holes that fit.
+"""Click Cuts Lite: one straight cut through a model, with round pins and matching holes.
 
 Free version of Click Cuts on Blender Extensions (GPL-3.0-or-later). The pin planner, the shapes and the
 Boolean steps come from Click Cuts (doorsnede, verbinders, verbind_3d, vormen, snijden). This file holds the
@@ -13,6 +13,12 @@ from bpy.props import EnumProperty, FloatProperty, PointerProperty, StringProper
 from . import snijden, verbind_3d, vormen
 
 PLAAT = "Click Cuts Lite cut"
+KANT = "Click Cuts Lite side"
+VOORBEELD = "Click Cuts Lite part 2"
+KLEUR_PLAAT = (1.0, 0.36, 0.02, 0.6)  # orange, see-through: part 2 shows behind it
+KLEUR_DEEL = (1.0, 0.45, 0.06, 1.0)  # part 2 lights up in orange
+KLEUR_KANT = (1.0, 0.5, 0.1, 0.25)  # very large models: only a see-through box on the side of part 2
+MAX_VOORBEELD = 400000  # faces; above this the live preview of part 2 would make moving the plane slow
 STUKKEN = "Click Cuts Lite pieces"
 ASNAAM = "XYZ"
 BUITEN_MM = 10.0  # the two boxes reach this far past the model
@@ -67,7 +73,52 @@ def plaat(scene):
 
 
 def is_hulp(ob):
-    return ob is not None and ("ccl_as" in ob or ob.get("ccl_pennen"))
+    return ob is not None and ("ccl_as" in ob or "ccl_kant" in ob or "ccl_voorbeeld" in ob or ob.get("ccl_pennen"))
+
+
+def weg_plaat(scene):
+    """Removes the cut plane and the lit side that hangs on it."""
+    for sleutel in ("ccl_voorbeeld", "ccl_kant", "ccl_as"):
+        for ob in [o for o in bpy.data.objects if sleutel in o]:
+            snijden.weg(ob)  # the preview shares the mesh of the model: weg() keeps a mesh that is still used
+
+
+def kleur(naam, rgba):
+    """A material whose viewport colour is rgba: shows in the standard Solid view (colour: Material) and in
+    Material Preview. The object colour is set too, for the Solid view with colour: Object."""
+    mat = bpy.data.materials.get(naam)
+    if mat is None:
+        mat = bpy.data.materials.new(naam)
+    mat.diffuse_color = rgba
+    if hasattr(mat, "surface_render_method"):
+        mat.surface_render_method = "BLENDED"
+    elif hasattr(mat, "blend_method"):
+        mat.blend_method = "BLEND"
+    return mat
+
+
+def kleur_modifier(ob, mat):
+    """Geometry Nodes modifier that gives the evaluated mesh one material, without touching the (shared) mesh."""
+    ng = bpy.data.node_groups.get("Click Cuts Lite colour")
+    if ng is None:
+        ng = bpy.data.node_groups.new("Click Cuts Lite colour", "GeometryNodeTree")
+        ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+        ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+        gi = ng.nodes.new("NodeGroupInput")
+        go = ng.nodes.new("NodeGroupOutput")
+        sm = ng.nodes.new("GeometryNodeSetMaterial")
+        ng.links.new(gi.outputs[0], sm.inputs["Geometry"])
+        ng.links.new(sm.outputs[0], go.inputs[0])
+    sm = next(n for n in ng.nodes if n.bl_idname == "GeometryNodeSetMaterial")
+    sm.inputs["Material"].default_value = mat
+    m = ob.modifiers.new("ccl_colour", "NODES")
+    m.node_group = ng
+    return m
+
+
+def snelle_solver():
+    solvers = {s.identifier for s in bpy.types.BooleanModifier.bl_rna.properties["solver"].enum_items}
+    return "FLOAT" if "FLOAT" in solvers else "FAST"
 
 
 def model(context):
@@ -124,18 +175,38 @@ class CCL_Instellingen(bpy.types.PropertyGroup):
                                  "this plus 0.3 mm deep", default=12.0, min=4.0, max=60.0, precision=1)
     materiaal: EnumProperty(name="Material", items=MATERIALEN, default="PLA", update=materiaal_update,
                             description="Sets a start clearance for this material")
-    speling_mm: FloatProperty(name="Clearance (mm)", description="Gap between pin and hole, per side. 0.20 mm fits "
-                              "most FDM printers in PLA", default=0.20, min=0.0, max=1.0, precision=2, step=1)
+    speling_mm: FloatProperty(name="Clearance (mm)", description="Gap between pin and hole, per side. 0.20 mm is "
+                              "a common start for PLA on an FDM printer", default=0.20, min=0.0, max=1.0, precision=2, step=1)
     wand_mm: FloatProperty(name="Min. wall (mm)", description="Never less material than this around a hole",
                            default=1.2, min=0.4, max=10.0, precision=1)
     uitslag: StringProperty()
 
 
+def blok(naam, hoeken, as_, d0, d1):
+    """Mesh of a box: the 4 corners of a rectangle across axis as_, from d0 to d1 along it, normals outward
+    (a single face seen from its back is drawn almost black in the Solid view)."""
+    import bmesh
+    punten = []
+    for d in (d0, d1):
+        for h in hoeken:
+            q = list(h)
+            q[as_] = d
+            punten.append(q)
+    me = bpy.data.meshes.new(naam)
+    me.from_pydata(punten, [], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
 def maak_plaat(scene, ob, as_):
-    """The orange cut plane through the middle of the model, a bit larger than the model, movable only along its axis."""
-    oud = plaat(scene)
-    if oud is not None:
-        snijden.weg(oud)
+    """The orange cut plane through the middle of the model, a bit larger than the model, movable only along its axis.
+    A light orange box hangs on it on the side that becomes part 2, so you see which part comes off (it moves with
+    the plane)."""
+    weg_plaat(scene)
     u = u_per_mm(scene)
     lo, hi = kader_mm(ob, scene)
     a, b = (as_ + 1) % 3, (as_ + 2) % 3
@@ -146,8 +217,7 @@ def maak_plaat(scene, ob, as_):
         p[a] = (lo[a] - rand if da == 0 else hi[a] + rand) * u
         p[b] = (lo[b] - rand if db == 0 else hi[b] + rand) * u
         hoeken.append(p)
-    me = bpy.data.meshes.new(PLAAT)
-    me.from_pydata(hoeken, [], [(0, 1, 2, 3)])
+    me = blok(PLAAT, hoeken, as_, -0.2 * u, 0.2 * u)  # 0.4 mm thick: lit orange from both sides
     p = bpy.data.objects.new(PLAAT, me)
     scene.collection.objects.link(p)
     p.location[as_] = (lo[as_] + hi[as_]) / 2.0 * u
@@ -155,11 +225,52 @@ def maak_plaat(scene, ob, as_):
     p.lock_location = [i != as_ for i in range(3)]
     p.lock_rotation = (True, True, True)
     p.lock_scale = (True, True, True)
-    p.display_type = "WIRE"
-    p.show_in_front = True
+    p.display_type = "SOLID"
+    p.show_wire = True
     p.hide_render = True
-    p.color = (1.0, 0.55, 0.1, 1.0)
+    p.color = KLEUR_PLAAT
+    me.materials.append(kleur("Click Cuts Lite orange", KLEUR_PLAAT))
+    # the lit side: from the plane to past the far end of the model, also when you move the plane down
+    lengte = float(hi[as_] - lo[as_]) + rand
+    km = blok(KANT, hoeken, as_, 0.0, lengte * u)
+    km.materials.append(kleur("Click Cuts Lite side", KLEUR_KANT))
+    k = bpy.data.objects.new(KANT, km)
+    scene.collection.objects.link(k)
+    k["ccl_kant"] = as_
+    k.parent = p
+    k.hide_select = True
+    k.hide_render = True
+    k.color = KLEUR_KANT
+    if len(ob.data.polygons) <= MAX_VOORBEELD:
+        # live preview: the model (same mesh, no copy) cut by the box with a fast Boolean, in orange, drawn in
+        # front. It follows the plane while you move it with G.
+        v = bpy.data.objects.new(VOORBEELD, ob.data)
+        scene.collection.objects.link(v)
+        v.matrix_world = ob.matrix_world.copy()
+        v.constraints.new("COPY_TRANSFORMS").target = ob  # follows the model when you move it
+        v["ccl_voorbeeld"] = 1
+        m = v.modifiers.new("ccl_part2", "BOOLEAN")
+        m.operation = "INTERSECT"
+        m.object = k
+        m.solver = snelle_solver()
+        kleur_modifier(v, kleur("Click Cuts Lite part 2", KLEUR_DEEL))
+        v.show_in_front = True  # drawn over the model: the same surface would hide it otherwise
+        v.hide_select = True
+        v.hide_render = True
+        v.color = KLEUR_DEEL
+        k.display_type = "BOUNDS"
+        k.hide_set(True)
     return p
+
+
+def plaat_opnieuw(scene, ob):
+    """Makes the plane again for ob (after Make watertight copy or Apply scale), on the same axis and position."""
+    p = plaat(scene)
+    if p is None:
+        return
+    as_ = int(p["ccl_as"])
+    plek = p.location[as_]
+    maak_plaat(scene, ob, as_).location[as_] = plek
 
 
 class CCL_OT_snede(bpy.types.Operator):
@@ -259,6 +370,7 @@ class CCL_OT_dicht(bpy.types.Operator):
         inst = context.scene.click_cuts_lite
         if inst.bron == bron.name:
             inst.bron = kopie.name
+            plaat_opnieuw(context.scene, kopie)
         self.report({"INFO"}, f"Watertight copy {kopie.name} made ({len(me.polygons)} faces)")
         return {"FINISHED"}
 
@@ -278,9 +390,17 @@ class CCL_OT_schaal(bpy.types.Operator):
                 o.select_set(False)
         ob.select_set(True)
         context.view_layer.objects.active = ob
+        p = plaat(context.scene)
+        terug = (int(p["ccl_as"]), p.location[int(p["ccl_as"])]) if p is not None else None
+        weg_plaat(context.scene)  # the preview shares the mesh; a shared mesh cannot get its scale applied
+        if ob.data.users > 1:
+            self.report({"ERROR"}, "Could not apply the scale (shared mesh). Use Ctrl+A in Object Mode")
+            return {"CANCELLED"}
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-        if ob.matrix_world.determinant() < 0 or ob.data.users > 1:
-            self.report({"ERROR"}, "Could not apply the scale (mirrored or shared mesh). Use Ctrl+A in Object Mode")
+        if terug is not None:
+            maak_plaat(context.scene, ob, terug[0]).location[terug[0]] = terug[1]
+        if ob.matrix_world.determinant() < 0:
+            self.report({"ERROR"}, "Could not apply the scale (mirrored). Use Ctrl+A in Object Mode")
             return {"CANCELLED"}
         return {"FINISHED"}
 
@@ -378,7 +498,7 @@ class CCL_OT_snij(bpy.types.Operator):
         opties = {"pen_d": inst.pen_mm, "speling": inst.speling_mm, "wand": inst.wand_mm, "auto": True,
                   "min_d": 3.0, "pen_lengte": inst.pen_lengte_mm}
         gaten, _labels, pennen, meldingen = verbind_3d.plan_alles(punten, tri, cellen, nummers, grenzen, opties, False)
-        stukken = []
+        stukken, open_delen = [], []
         for ijk in sorted(ruw):
             werk = ruw[ijk]
             if gaten.get(ijk):
@@ -387,6 +507,10 @@ class CCL_OT_snij(bpy.types.Operator):
             af = snijden.bak(werk, f"{ob.name} part {nummers[ijk]}", col)
             af["ccl_deel"] = nummers[ijk]
             af["ccl_gaten"] = json.dumps(gaten.get(ijk, []))
+            dicht, slecht = snijden.is_gesloten(af)  # never report a broken part as done (#566 A2)
+            if not dicht:
+                af["ccl_open"] = slecht
+                open_delen.append((nummers[ijk], slecht))
             stukken.append(af)
         for o in list(hulp.objects):
             snijden.weg(o)
@@ -399,7 +523,7 @@ class CCL_OT_snij(bpy.types.Operator):
             pob["ccl_pen_d"] = d
             x += breed + 10.0
         ob.hide_set(True)
-        snijden.weg(p)
+        weg_plaat(scene)
         inst.bron = ""
         for o in context.view_layer.objects:
             if o is not None:
@@ -415,9 +539,15 @@ class CCL_OT_snij(bpy.types.Operator):
             tekst = "2 parts, no room for a pin\nGlue this joint, or make the pins smaller"
         if meldingen and n_pen:
             tekst += "\n" + meldingen[0].split(": ", 1)[-1]
+        if open_delen:
+            nr, slecht = open_delen[0]
+            wat = f"Part {nr} has {slecht} open edges" if len(open_delen) == 1 else \
+                f"Parts {' and '.join(str(n) for n, _s in open_delen)} have open edges"
+            tekst = f"!{wat}\nNot ready to print\nUndo (Ctrl+Z), move the plane\n1 mm and cut again"
         inst.uitslag = tekst
         scene["ccl_duur_s"] = round(time.time() - t0, 2)
-        self.report({"WARNING"} if meldingen or not n_pen else {"INFO"}, tekst.replace("\n", ". "))
+        schoon = tekst.lstrip("!").replace("\n", ". ")
+        self.report({"WARNING"} if open_delen or meldingen or not n_pen else {"INFO"}, schoon)
         return {"FINISHED"}
 
 
@@ -456,6 +586,7 @@ class CCL_PT_paneel(bpy.types.Panel):
             rij = lay.row()
             rij.prop(inst, "as_", expand=True)
             lay.prop(inst, "plek_mm")
+            lay.label(text="Orange: this becomes part 2", icon="INFO")
         vak = lay.box()
         vak.label(text="Pins")
         kol = vak.column(align=True)
