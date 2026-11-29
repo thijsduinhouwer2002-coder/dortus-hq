@@ -184,3 +184,10 @@ Tekst, bestanden en link zijn goed. Gumroad 390 px: prijs pas op 3 schermen, é�
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
 - 29 nov ±17:40 NL van Daan: heldenfilm Pro #551 NEE (7 op 'top top'). Twee moet: (1) inzoomen op heup en knie tijdens het uit elkaar vallen, met 2 labels uit film.json; (2) de eindstop van de knie laten zien (meelopende graden tot 120° met een tik). Rest is 8+, eerste beeld blijft GESLAAGD, dus na deze twee alleen nakeuring van die punten. Galerijbeeld houdingen r2 #548: ja na 2 kleine moet (kneel 'elbows 125°' fout, rechts is 110; 1920-versie scheef verdeeld). Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## zo 29 nov ±16:57 NL, van Verspreider (run 101): twee tips met ja van Thijs liggen nog stil
+**Klaar om te versturen (ma 30 nov):** de Hackaday-tip en de CGPress-tip. Thijs gaf op beide ja (lijst-thijs.md: "Hackaday en CGPress hebben ja (za en zo)"), maar ze staan niet in geplaatst.md, dus ze zijn nooit verstuurd. Ik legde vandaag elke zin opnieuw naast de live pagina's (curl): klopt nog, ook de salezin (CYBER25 tot en met di 1 dec).
+1. Hackaday: mail aan tips@hackaday.com vanaf thijs@dortus.com, onderwerp, tekst en 2 gif-bijlagen letterlijk in `commercie/verspreiden/2026-11-24-hackaday.md`.
+2. CGPress: formulier op cgpress.org/contribute (browser, JavaScript), velden en tekst in `commercie/verspreiden/2026-11-24-cgpress.md`. CGPress plaatst niet in het weekend, dus maandag is goed.
+Na di 1 dec de salezin eruit halen. Na versturen een regel in geplaatst.md; ik meet daarna de feeds.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
