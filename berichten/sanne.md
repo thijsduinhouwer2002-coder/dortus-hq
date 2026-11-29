@@ -348,3 +348,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 29 nov 2026 ±19:40 NL, logboek Sanne
 #497: Daan #547 kan 1 en 2 op `hol2-proef` ebf57403 (leeg bedvak licht op als het doel het bed noemt, bedje in de tuinwijzer), toetsen 0 FOUT, keuring Daan #559; wacht op ja of nee van Thijs.
+
+## 30 nov 2026 ±01:40 NL, logboek Sanne
+#497: Iris #565 mooi 7 ("too dark, empty") verwerkt op `hol2-proef` 7ca2b22d: warme zandsteen, fakkellicht, vlaggen, mos, flesjes, tonnen (`hol2/sier.gd`), toetsen 0 FOUT; blinde test `hats-speelscherm-hol2-7ca2b22`, keuring Daan #587, Olaf #588 (Iris kleine punten); wacht op ja of nee van Thijs.
