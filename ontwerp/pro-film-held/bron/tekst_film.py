@@ -2,7 +2,8 @@
 
 python3 tekst_film.py <framesmap> <film.json> <fontmap> <icoon.svg> <uit.mp4>
 
-framesmap: f_0000.png tot f_0334.png uit film.blend. Alle getallen (aantal gewrichten, stop van de knie) komen uit
+framesmap: f_0000.png tot f_0334.png uit film.blend. Eerst 1 s openingskaart (figuur uit elkaar, beeld HAAK_BRON),
+dan het verhaal en de eindkaart: 420 beelden, 14 s. Muziek: de inzet moet op beeld 98 (klik) vallen. Alle getallen (aantal gewrichten, stop van de knie) komen uit
 film.json, dus uit wat de add-on zelf meldde. Zelfde letters en kleuren als het GESLAAGDE hoofdbeeld.
 """
 import json
@@ -15,11 +16,13 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 FRAMES, META, FONTS, ICOON, UIT = sys.argv[1:6]
 W, H, FPS = 1920, 1080, 30
 EIND, TOTAAL = 334, 390
+HAAK, HAAK_BRON, HAAK_OVER = 30, int(os.environ.get("FILM_HAAK_BRON", "140")), 8   # openingskaart (1 s), blinde test 29 nov 15:10
 CREME, GOUD, ZACHT, DONKER = (255, 246, 230), (255, 196, 84), (226, 216, 232), (24, 16, 30)
 meta = json.load(open(META, encoding="utf-8"))
 N = len(meta.get("gewrichten", []))
 STOP = round(float((meta.get("knie") or {}).get("stop") or 0))
 X0 = int(W * 0.055)
+ELLEBOOG = next((r.split(" · ")[2].split("–")[-1].rstrip("°") for r in meta.get("gewrichten", []) if r.startswith("Left elbow")), "")
 
 
 def font(naam, maat, gewicht):
@@ -214,20 +217,88 @@ def eindkaart(basis, rauw, f):
     return uit
 
 
+def haak(rauw, h):
+    """Openingskaart: het figuur uit elkaar (gouden kogels en scharnieren) met de opmaak van het GESLAAGDE
+    hoofdbeeld. Rechters 29 nov 15:10 over het oude eerste beeld: 'too plain', 'show an exploded view with visible
+    joints and feature text'. De achtergrond zoomt langzaam (1,000 naar 1,025), de tekst staat stil."""
+    z = 1 + 0.025 * h / (HAAK - 1)
+    w, hh = int(W * z), int(H * z)
+    b = rauw.resize((w, hh), Image.LANCZOS).crop(((w - W) // 2, (hh - H) // 2, (w - W) // 2 + W, (hh - H) // 2 + H))
+    links_donker(b)
+    s = 0.92
+    ic = icoon(int(96 * s))
+    y = int(H * 0.11)
+    b.alpha_composite(ic, (X0, y))
+    laag = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    schaduw(laag, [((X0 + ic.width + int(26 * s), y + ic.height // 2 - int(24 * s)), "Add-on for Blender",
+                    font("Inter.ttf", int(36 * s), "Medium"), ZACHT)], 8)
+    y += ic.height + int(34 * s)
+    f_titel = font("Bricolage.ttf", int(168 * s), "ExtraBold")
+    stukken = []
+    for regel in ("Click Joints", "Pro"):
+        stukken.append(((X0 - int(6 * s), y), regel, f_titel, CREME))
+        y += int(170 * s)
+    schaduw(laag, stukken, 14)
+    y += int(22 * s)
+    schaduw(laag, [((X0, y), "Rig in. Joints out.", font("Bricolage.ttf", int(82 * s), "Bold"), GOUD)], 10)
+    y += int(128 * s)
+    f_punt = font("Inter.ttf", int(38 * s), "Medium")
+    d = ImageDraw.Draw(laag)
+    for t in (f"One click: {N} joints from your rig", f"Knees stop at {STOP}°, elbows at {ELLEBOOG}°",
+              "Bend range in degrees, before you print"):
+        r = int(9 * s)
+        cy = y + int(24 * s)
+        d.ellipse((X0 + 2, cy - r, X0 + 2 + 2 * r, cy + r), fill=GOUD + (255,))
+        schaduw(laag, [((X0 + int(40 * s), y), t, f_punt, CREME)], 8)
+        d = ImageDraw.Draw(laag)
+        y += int(62 * s)
+    # labels zoals op het GESLAAGDE hoofdbeeld robot-uit-labels; punten per beeld afgelezen (HAAK_LABELS, json
+    # {"tekst": [x, y]}), want het goud zit niet op een vaste plek van één deel
+    for tekst, (px, py) in json.loads(os.environ.get("HAAK_LABELS", "{}")).items():
+        bb = d.textbbox((0, 0), tekst, font=F_PIL)
+        bw, bh = bb[2] - bb[0] + 40, 58
+        bx, by = int(px + 120), int(py - bh / 2)
+        sch = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(sch).rounded_rectangle((bx, by + 6, bx + bw, by + bh + 6), radius=bh // 2, fill=(0, 0, 0, 150))
+        laag.alpha_composite(sch.filter(ImageFilter.GaussianBlur(10)))
+        d = ImageDraw.Draw(laag)
+        d.line((px, py, bx, by + bh // 2), fill=GOUD + (255,), width=3)
+        d.ellipse((px - 9, py - 9, px + 9, py + 9), fill=GOUD + (255,), outline=(20, 12, 24, 255), width=3)
+        d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2, fill=DONKER + (235,), outline=GOUD + (255,), width=2)
+        d.text((bx + 20, by + bh // 2), tekst, font=F_PIL, fill=CREME, anchor="lm")
+    b.alpha_composite(laag)
+    return b
+
+
+def lees(f):
+    pad = os.path.join(FRAMES, f"f_{f:04d}.png")
+    if not os.path.exists(pad):
+        pad = pad[:-4] + ".jpg"
+    img = Image.open(pad).convert("RGBA")
+    return img if img.size == (W, H) else img.resize((W, H), Image.LANCZOS)
+
+
 def main():
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p",
            "-movflags", "+faststart", UIT + ".tmp.mp4"]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     laatste = laatste_rauw = None
+    haak_rauw = lees(HAAK_BRON)
+    eerste = lees(0)
+    links_donker(eerste)
+    merk(eerste)
+    zinnen(eerste, 0)
+    for h in range(HAAK):
+        img = haak(haak_rauw, h)
+        if h >= HAAK - HAAK_OVER:
+            img = Image.blend(img, eerste, (h - (HAAK - HAAK_OVER) + 1) / (HAAK_OVER + 1))
+        p.stdin.write(img.convert("RGB").tobytes())
+        if h == 0:
+            img.convert("RGB").save(UIT.replace(".mp4", "-haak.jpg"), quality=92)
     for f in range(TOTAAL):
         if f <= EIND:
-            pad = os.path.join(FRAMES, f"f_{f:04d}.png")
-            if not os.path.exists(pad):
-                pad = pad[:-4] + ".jpg"
-            img = Image.open(pad).convert("RGBA")
-            if img.size != (W, H):
-                img = img.resize((W, H), Image.LANCZOS)
+            img = lees(f)
             rauw = img.copy()
             links_donker(img)
             merk(img)
@@ -244,7 +315,7 @@ def main():
     if p.wait() != 0:
         sys.exit("ffmpeg mislukt")
     os.replace(UIT + ".tmp.mp4", UIT)
-    print("klaar", UIT, N, "gewrichten, knie", STOP)
+    print("klaar", UIT, N, "gewrichten, knie", STOP, "elleboog", ELLEBOOG, "duur", (HAAK + TOTAAL) / FPS, "s")
 
 
 main()
