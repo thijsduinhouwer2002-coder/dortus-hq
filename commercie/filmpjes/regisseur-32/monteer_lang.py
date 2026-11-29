@@ -229,10 +229,11 @@ def controle():
             if w:
                 script.append((w, i, j))
     sm = difflib.SequenceMatcher(a=[s[0] for s in script], b=[w[0] for w in ws], autojunk=False)
-    eerste = {}
+    eerste, per_woord = {}, {}
     for blok in sm.get_matching_blocks():
         for k in range(blok.size):
             w, i, j = script[blok.a + k]
+            per_woord[(i, j)] = ws[blok.b + k][1]
             if i not in eerste or j < eerste[i][0]:
                 eerste[i] = (j, ws[blok.b + k][1])
     # whisper zegt welk woord waar ongeveer valt; het echte begin is waar de klank na een stil stuk opkomt
@@ -241,11 +242,14 @@ def controle():
     rms = np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(3 * k) / (3 * k), mode="same")[::k])
     drempel = 0.2 * np.percentile(rms, 95)
 
-    def opkomst(t):
+    def opkomst(t, tot=None):
         """De opkomst in [t-0,6, t+1,0] met het langste stille stuk ervoor (de pauze tussen zinnen wint van een
         korte stilte binnen een zin). Tot 1,0 s erna: in de proef van 28 nov zette whisper "now" van zin 7 0,59 s
         te vroeg, midden in de pauze, en viel de echte opkomst net buiten het oude venster van 0,6 s."""
-        a_, b_ = max(1, int((t - 0.6) * 100)), min(len(rms) - 1, int((t + 1.0) * 100))
+        # tot: begin van het volgende woord. Proef 29 nov: whisper rekte "click" van zin 23 1,05 s naar voren
+        # (de klank zelf kwam pas vlak voor "cuts"), dus zoek tot dat volgende woord als dat later valt.
+        eind = max(t + 1.0, min(tot, t + 2.0)) if tot else t + 1.0
+        a_, b_ = max(1, int((t - 0.6) * 100)), min(len(rms) - 1, int(eind * 100))
         beste, lang = t, 0
         for j in range(a_, b_):
             if rms[j] > drempel and rms[j - 1] <= drempel:
@@ -260,7 +264,8 @@ def controle():
         if i not in eerste or eerste[i][0] > 2:
             uitslag.append([z["nr"], None])
             continue
-        verschil = round(opkomst(float(eerste[i][1])) - z["begin"], 2)
+        volgend = per_woord.get((i, eerste[i][0] + 1))
+        verschil = round(opkomst(float(eerste[i][1]), float(volgend) if volgend is not None else None) - z["begin"], 2)
         fout += int(abs(verschil) > 0.3)
         uitslag.append([z["nr"], verschil])
         if abs(verschil) > 0.3:

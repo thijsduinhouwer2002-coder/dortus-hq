@@ -784,6 +784,21 @@ def verloop():
         # stap 4 in beeld scrollen (zoals een gebruiker), dan langs de lijst met groene stukken
         q4 = yield from knop("Per piece", scrol=-30)
         z = rect("UI")
+        # doorscrollen tot "Per piece" in het bovenste 40% van het paneel staat, zodat de lijst met groene stukken
+        # zelf in beeld is terwijl zin 20 klinkt (proef 29 nov: lijst stond onder de rand tot na de zin)
+        for _ in range(8):
+            if q4 is None or q4[1] < z[1] + int(z[3] * 0.4):
+                break
+            if abs(MUIS["x"] - (z[0] + z[2] // 2)) > 60 or not (z[1] < MUIS["y"] < z[1] + z[3]):
+                yield from naar(z[0] + z[2] // 2, z[1] + int(z[3] * 0.5), 0.3)
+            yield from wiel(False, 2)
+            yield 0.1
+            teken()
+            q = ocr("Per piece")
+            if q is None or q[1] >= q4[1] - 2:   # paneel scrolt niet verder
+                q4 = q or q4
+                break
+            q4 = q
         if q4:
             yield from naar(z[0] + z[2] // 2 - 40, min(q4[1] + int(36 * UI), z[1] + z[3] - 60), 0.45)
         yield from op(21, 0.1)
