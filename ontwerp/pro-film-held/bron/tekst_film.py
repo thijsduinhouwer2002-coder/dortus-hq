@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 FRAMES, META, FONTS, ICOON, UIT = sys.argv[1:6]
 W, H, FPS = 1920, 1080, 30
 EIND, TOTAAL = 334, 390
-HAAK, HAAK_BRON, HAAK_OVER = 30, int(os.environ.get("FILM_HAAK_BRON", "140")), 8   # openingskaart (1 s), blinde test 29 nov 15:10
+HAAK, HAAK_BRON, HAAK_OVER = 30, int(os.environ.get("FILM_HAAK_BRON", "140")), 10   # openingskaart (1 s), blinde test 29 nov 15:10
 CREME, GOUD, ZACHT, DONKER = (255, 246, 230), (255, 196, 84), (226, 216, 232), (24, 16, 30)
 meta = json.load(open(META, encoding="utf-8"))
 N = len(meta.get("gewrichten", []))
@@ -217,19 +217,20 @@ def eindkaart(basis, rauw, f):
     return uit
 
 
-def haak(rauw, h):
+def haak(rauw, h, lagen=False):
     """Openingskaart: het figuur uit elkaar (gouden kogels en scharnieren) met de opmaak van het GESLAAGDE
     hoofdbeeld. Rechters 29 nov 15:10 over het oude eerste beeld: 'too plain', 'show an exploded view with visible
     joints and feature text'. De achtergrond zoomt langzaam (1,000 naar 1,025), de tekst staat stil."""
     z = 1 + 0.025 * h / (HAAK - 1)
     w, hh = int(W * z), int(H * z)
     b = rauw.resize((w, hh), Image.LANCZOS).crop(((w - W) // 2, (hh - H) // 2, (w - W) // 2 + W, (hh - H) // 2 + H))
+    achter = b.copy()
     links_donker(b)
     s = 0.92
     ic = icoon(int(96 * s))
     y = int(H * 0.11)
-    b.alpha_composite(ic, (X0, y))
     laag = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    laag.alpha_composite(ic, (X0, y))
     schaduw(laag, [((X0 + ic.width + int(26 * s), y + ic.height // 2 - int(24 * s)), "Add-on for Blender",
                     font("Inter.ttf", int(36 * s), "Medium"), ZACHT)], 8)
     y += ic.height + int(34 * s)
@@ -266,6 +267,8 @@ def haak(rauw, h):
         d.ellipse((px - 9, py - 9, px + 9, py + 9), fill=GOUD + (255,), outline=(20, 12, 24, 255), width=3)
         d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2, fill=DONKER + (235,), outline=GOUD + (255,), width=2)
         d.text((bx + 20, by + bh // 2), tekst, font=F_PIL, fill=CREME, anchor="lm")
+    if lagen:
+        return achter, laag
     b.alpha_composite(laag)
     return b
 
@@ -285,14 +288,20 @@ def main():
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     laatste = laatste_rauw = None
     haak_rauw = lees(HAAK_BRON)
-    eerste = lees(0)
-    links_donker(eerste)
-    merk(eerste)
-    zinnen(eerste, 0)
+    rauw0 = lees(0)
+    tekst0 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    merk(tekst0)
+    zinnen(tekst0, 0)
     for h in range(HAAK):
-        img = haak(haak_rauw, h)
-        if h >= HAAK - HAAK_OVER:
-            img = Image.blend(img, eerste, (h - (HAAK - HAAK_OVER) + 1) / (HAAK_OVER + 1))
+        if h < HAAK - HAAK_OVER:
+            img = haak(haak_rauw, h)
+        else:   # overgang: achtergrond vloeit over, eerst gaat de tekst van de kaart weg, dan komt de nieuwe
+            t = (h - (HAAK - HAAK_OVER) + 1) / (HAAK_OVER + 1)
+            achter, laag = haak(haak_rauw, h, lagen=True)
+            img = Image.blend(achter, rauw0, glad_uit(t))
+            links_donker(img)
+            img.alpha_composite(met_alfa(laag, max(0.0, 1 - 2 * t)))
+            img.alpha_composite(met_alfa(tekst0, max(0.0, 2 * t - 1)))
         p.stdin.write(img.convert("RGB").tobytes())
         if h == 0:
             img.convert("RGB").save(UIT.replace(".mp4", "-haak.jpg"), quality=92)
