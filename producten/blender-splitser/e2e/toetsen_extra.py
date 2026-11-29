@@ -5,14 +5,18 @@
 - meter fout: the same box as an STL in mm lands in a scene in meters (500 m): Plan, Split and Make watertight
   refuse fast with a message; 300 cuts by hand: Split refuses on the cell limit and the panel check stays cheap;
   Convert to mm, then the normal split.
-- meter echt: Suzanne of 0.33 m in a scene in meters: all checks of test_kern, measured in mm."""
+- meter echt: Suzanne of 0.33 m in a scene in meters: all checks of test_kern, measured in mm.
+- schaal (#529): open Suzanne with an unapplied object scale (S 0.5, S Y 0.5) or mirrored (S X -1): Split to fit
+  gives the same pieces, pins and volume as without, not a coarse lump."""
 import importlib
 import time
 
 import bpy
 
 import modellen
-from hulp import SCHAAL, log, stap, stukken
+from mathutils import Vector
+
+from hulp import SCHAAL, log, pen_objecten, stap, stukken
 
 
 def _module(naam):
@@ -115,9 +119,42 @@ def meter_echt(model):
         SCHAAL[0] = 1.0
 
 
+def _volume(ob):
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.transform(ob.matrix_world)
+    v = bm.calc_volume(signed=True)
+    bm.free()
+    return v
+
+
+def _een_klik(schaal):
+    modellen.mm_scene()
+    ob = modellen.suzanne_open(300.0)
+    for v in ob.data.vertices:  # the mesh grows by 1/scale, the object shrinks back: same size in the scene
+        v.co = Vector(tuple(c / s for c, s in zip(v.co, schaal)))
+    ob.scale = schaal
+    bpy.context.view_layer.update()
+    modellen.actief(ob)
+    r = bpy.ops.split_joints.split_to_fit()
+    lijst = stukken()
+    return r, len(lijst), sum(_volume(o) for o in lijst), len(pen_objecten())
+
+
+def schaal_niet_toegepast():
+    basis = _een_klik((1.0, 1.0, 1.0))
+    stap("schaal: basis zonder schaal heeft stukken en pennen", basis[1] >= 2 and basis[3] == 1, str(basis))
+    for naam, sc in (("S 0.5", (0.5, 0.5, 0.5)), ("S Y 0.5", (1.0, 0.5, 1.0)), ("S X -1", (-1.0, 1.0, 1.0))):
+        r, n, vol, pen = _een_klik(sc)
+        stap(f"schaal {naam}: zelfde stukken, pennen en volume als zonder", n == basis[1] and pen == 1
+             and abs(vol - basis[2]) < 0.03 * abs(basis[2]), f"{r} {n} stukken, volume {vol:.0f} tegen {basis[2]:.0f}")
+
+
 def alles(model, _uitmap):
     for naam, f in (("doos", lambda: doos(model)), ("open", open_model), ("twee gekozen", twee_gekozen),
-                    ("meter fout", lambda: meter_fout(model)), ("meter echt", lambda: meter_echt(model))):
+                    ("meter fout", lambda: meter_fout(model)), ("meter echt", lambda: meter_echt(model)),
+                    ("schaal", schaal_niet_toegepast)):
         try:
             f()
         except Exception as e:

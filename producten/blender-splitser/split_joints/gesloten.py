@@ -61,9 +61,11 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
             return {"CANCELLED"}
         dg = context.evaluated_depsgraph_get()
         basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))
+        # #529: remesh in world space. With an unapplied scale (S 0.5 in Object Mode) the voxel size was
+        # taken in the object's own units and the copy came out as a coarse lump (2 pieces, no pins).
+        basis.transform(bron.matrix_world)
         tijdelijk = bpy.data.objects.new(bron.name + "_sj_tmp", basis)
         context.scene.collection.objects.link(tijdelijk)
-        tijdelijk.matrix_world = bron.matrix_world
         mod = tijdelijk.modifiers.new("sj_remesh", "REMESH")
         mod.mode = "VOXEL"
         mod.voxel_size = inst.voxel_mm * eenheid_per_mm(context.scene)
@@ -75,7 +77,6 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         kopie = bpy.data.objects.new(bron.name + "_watertight", me)
         for c in bron.users_collection:
             c.objects.link(kopie)
-        kopie.matrix_world = bron.matrix_world
         kopie["sj_bron"] = bron.name  # keuring K2 (oranje-k5-k6): the own model comes back, not this copy
         ok, fout = is_gesloten(me)
         if not ok:

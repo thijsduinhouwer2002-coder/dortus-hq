@@ -29,7 +29,10 @@ def mesh_mm(ob, scene):
         ev.to_mesh_clear()
     m = np.array(ob.matrix_world)
     p = co.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
-    return p / u, tri.reshape(-1, 3)
+    tri = tri.reshape(-1, 3)
+    if np.linalg.det(m[:3, :3]) < 0:  # #529: mirrored object, keep the triangles facing outward
+        tri = tri[:, ::-1]
+    return p / u, tri
 
 
 def wereld_kader_mm(ob, scene):

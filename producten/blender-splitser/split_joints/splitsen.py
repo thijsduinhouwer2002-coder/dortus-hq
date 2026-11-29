@@ -46,6 +46,12 @@ def bak(ob, naam, collectie):
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
     me.transform(ob.matrix_world)
+    if ob.matrix_world.determinant() < 0:  # #529: mirrored (S X -1) would come out inside out
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
     me.name = naam
     uit = bpy.data.objects.new(naam, me)
     collectie.objects.link(uit)

@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.8
+- Fixed: a model you scaled or mirrored in Object Mode (like S 0.5 or S X -1) without applying the scale now splits the same as any other model. Before, an open model scaled this way came out as two almost empty parts without pins, and a mirrored model lost its pins.
+
 ## 1.1.7
 - Better: the part numbers are now a build order. Glue the parts in number order: each next part fits onto one you already have. Before, a hanging part like an arm or a hook could get a low number while it only touched a part with a higher one.
 
