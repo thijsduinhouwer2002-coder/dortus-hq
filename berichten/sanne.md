@@ -327,3 +327,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 29 nov 2026 ±07:05 NL, logboek Sanne
 #461 en #462 dicht (alle Klaar als: blad gekeurd, lus en 8b gebouwd, Daan #490 ja 8, .exe voor Thijs); nieuw #497 (naar een ja of nee van Thijs), Iris #498 speelt als nieuwe speler, Olaf #499 proef 25 min en sterretjes; Mila #389 ligt stil omdat zij uit staat, gemeld in de hoofdchat.
+
+## 29 nov 2026 ±09:55 NL, logboek Sanne
+#497: Iris #498 punt 1 (3 minuten niets te kopen) en 3 (bordje sluit onder de muis) verwerkt op `hol2-proef` 02d72bb9; nieuwe speler van 1e naar 2e val 120 s naar 40 s (GEZIEN); keuring Daan #515, Iris speelt opnieuw #516.
