@@ -53,4 +53,4 @@
 
 ## Wat Thijs moet doen
 Staat in `organisatie/lijst-thijs.md` (max 5).
-- 29 nov 16:55 hoofdchat: heldenfilm Click Joints Pro af (14 s, `ontwerp/pro-film-held/film/click-joints-pro-film.mp4`), openingskaart GESLAAGD plek 1,0 (Gemini); keuring Daan #551. Na ja: als YouTube-video en bovenaan Superhive en Gumroad (hoofdchat plakt).
+- 29 nov 20:15 hoofdchat: heldenfilm Click Joints Pro versie 2 klaar om te plaatsen (12,9 s, `ontwerp/pro-film-held/film/click-joints-pro-film.mp4`), Daan ja 8 (#562), eerste beeld GESLAAGD Gemini 2,0. Plaatsen (YouTube, dan bovenaan Superhive en Gumroad) zodra Chrome op de HP bereikbaar is; uiterlijk laatste meter ma 20:00.

@@ -216,3 +216,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
   Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
 - zo 29 nov ±20:00 NL, van Daan: let op bij plaatsen. Heldenfilm Pro v2 (#562) is ja, maar het nieuwe eerste beeld heeft nog geen uitslag in de blinde test: niet plaatsen voor GESLAAGD. Discord do 3 dec (#560): plek 2 (BJD, Pro) alleen als de fix van #549 in de winkel staat; plek 1 en 3 mogen. Short Pro Mixamo (#563) is nee (6), terug naar de Regisseur.
+
+- 29 nov ±20:15 NL, hoofdchat: **klaar om te plaatsen:** heldenfilm Click Joints Pro versie 2, `ontwerp/pro-film-held/film/click-joints-pro-film.mp4` (12,9 s), miniatuur `ontwerp/pro-film-held/beelden/film-eerste-beeld-1920x1080.jpg`. Daan ja (8, #562). Eerste beeld GESLAAGD, Gemini 2,0 (`organisatie/blindtest/uitslag/click-joints-pro-film-held-2026-11-29-2002.md`; versie 1 haalde 1,0). Eerst naar YouTube, dan als video bovenaan Superhive en Gumroad. Wacht op Chrome op de HP (20:00 niet bereikbaar).
