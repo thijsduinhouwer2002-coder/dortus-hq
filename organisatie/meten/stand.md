@@ -1,5 +1,15 @@
 # Stand van de Meter
 
+**zo 29 nov 2026, 19:50 NL, saleweekend dag 3 avond** (scorebord-run 46296674871, 18:45 UTC)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via een Superhive-affiliate) (GEZIEN). Click Cuts Gumroad 0, upsells 0 (GEZIEN).
+- Sale per bron (issue #318), heel weekend vr tot zo 19:45: CYBER25 0, salelink 0, utm 0, Superhive-sale 0 (GEZIEN, offer_codes 18:45 UTC; geen Superhive-melding in de repo). Sale staat nog aan: Superhive $7,80 on_sale true, dortus.com/yt wijst door (GEZIEN, curl 19:48).
+- Welke bron bracht een koper of klik: geen koper. Wel voor het eerst kliks uit de Short: dortus.com/yt vandaag 7 bezoeken (gisteren 0), maar 0 kliks en 0 keer CYBER25 (GEZIEN, Amami en Gumroad). Of alle 7 echte kijkers zijn is niet te zien, verwijzer leeg (GOK).
+- Sale-Short zvXOQ5GpgF4: 1.030 weergaven na 24 uur; vandaag maar +51 sinds 08:43, tegen +973 in de nacht. De Short is uitgedoofd (GEZIEN, RSS).
+- dortus.com tot 19:44: 13 bezoeken (7 op /yt, 4 op Click Joints), 0 kliks op een koopknop, verwijzer alleen bing.com 1 (GEZIEN, Amami).
+- Outreach: 30 mails met een gratis code verstuurd (21 vannacht, 9 vanochtend, volgens commercie/geplaatst.md); codes 0 keer gebruikt, 10 tot 18 uur na versturen (GEZIEN, offer_codes).
+- Groeit: Blender gratis 462 downloads (+11 vandaag, +146 in 7 dagen); YouTube 9.219 in de RSS (+340 vandaag) (GEZIEN). Groeit niet: TikTok 1.309 (7 dagen gelijk), Kit 0, Discord 2, Garmin, Rollwright 58, Bison & Flex 42 (GEZIEN).
+- Opvallend: drie saledagen, ±1.000 Short-kijkers, 7 bezoeken op de salelink, 30 gratis codes en 146 gratis downloads leverden 0 verkopen en 0 gebruikte codes. Het lek zit tussen kijken en kopen, niet in bereik (GOK); morgen de eerste weekanalyse in wat-werkt.md.
+
 **zo 29 nov 2026, 08:55 NL, saleweekend dag 3 ochtend** (scorebord-run 46239073812, 07:43 UTC)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via een Superhive-affiliate) (GEZIEN). Click Cuts Gumroad 0, upsells 0 (GEZIEN).
 - Sale per bron (issue #318), nacht: CYBER25 0, salelink 0, utm 0, Superhive-sale 0 (GEZIEN, offer_codes 07:43 UTC; geen Superhive-melding in de repo). Sale staat aan: Superhive $7,80 on_sale true, dortus.com/yt wijst naar /CYBER25 (GEZIEN, curl 08:50).
