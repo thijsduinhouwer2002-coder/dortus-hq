@@ -5,30 +5,31 @@
 2.0 HOL2 held Bert (held0) komt binnen via de tuin
 7.8 HOL2 muisbeweging aangekomen (focus ja)
 8.8 HOL2 held Lot (held1) komt binnen via de tuin
-9.1 HOL2 gloop staat stil (muis bij Gloop) gloop x=866
-10.0 HOL2 beelden 121 in 10.0 s, helden 2, goud 25, muisbewegingen 17
-11.2 HOL2 gloop gaat verder (muis weg) gloop x=866
-12.1 HOL2 muisbeweging aangekomen (focus ja)
-12.2 HOL2 gloop staat stil (muis bij Gloop) gloop x=866
-12.3 HOL2 klik op Gloop (in het echte spel opent dit zijn kaartje; sturen gaat met de stuurknop)
-13.5 HOL2 gloop gaat verder (muis weg) gloop x=866
-13.7 HOL2 besturen aan (stuurknop) gloop x=866 niveau=2 vorig venster 459244
+9.2 HOL2 gloop staat stil (muis bij Gloop) gloop x=866
+10.0 HOL2 beelden 122 in 10.0 s, helden 2, goud 25, muisbewegingen 16
+11.3 HOL2 gloop gaat verder (muis weg) gloop x=866
+12.2 HOL2 muisbeweging aangekomen (focus ja)
+12.3 HOL2 gloop staat stil (muis bij Gloop) gloop x=866
+12.4 HOL2 klik op Gloop (in het echte spel opent dit zijn kaartje; sturen gaat met de stuurknop)
+13.6 HOL2 gloop gaat verder (muis weg) gloop x=866
+13.7 HOL2 besturen aan (stuurknop) gloop x=866 niveau=2 vorig venster 918050
 15.3 HOL2 held Fenna (held2) komt binnen via de tuin
-16.6 HOL2 gloop wandelen (plek vloer)
-16.6 HOL2 besturen uit (Esc) gloop x=911 niveau=2 focus terug naar 459244 (Notepad, vorig venster, weg 1)
+16.9 HOL2 gloop wandelen (plek vloer)
+16.9 HOL2 besturen uit (Esc) gloop x=908 niveau=2 focus terug naar 918050 (Notepad, vorig venster, weg 1)
 19.9 HOL2 held Joost (dief) komt binnen via de tuin
-20.1 HOL2 beelden 121 in 10.1 s, helden 4, goud 25, muisbewegingen 7
-25.3 HOL2 held Mira (bard) komt binnen via de tuin
-26.8 HOL2 schuift terug
-26.8 HOL2 muisbeweging aangekomen (focus nee)
-30.2 HOL2 beelden 121 in 10.1 s, helden 5, goud 25, muisbewegingen 2
-30.3 HOL2 besturen aan (stuurknop) gloop x=911 niveau=2 vorig venster 459244
-30.3 HOL2 muisbeweging aangekomen (focus ja)
+20.0 HOL2 beelden 120 in 10.0 s, helden 4, goud 25, muisbewegingen 7
+25.4 HOL2 held Mira (bard) komt binnen via de tuin
+27.0 HOL2 schuift terug
+27.0 HOL2 muisbeweging aangekomen (focus nee)
+30.1 HOL2 beelden 121 in 10.1 s, helden 5, goud 25, muisbewegingen 1
+30.4 HOL2 muisbeweging aangekomen (focus nee)
+30.5 HOL2 besturen aan (stuurknop) gloop x=908 niveau=2 vorig venster 918050
 30.8 HOL2 held Kees (heks) komt binnen via de tuin
 35.9 HOL2 held Ada (ridder) komt binnen via de tuin
 39.1 HOL2 Bert pakt 2 goud van de schat en vlucht zonder hoed (goud 23)
-40.2 HOL2 beelden 120 in 10.0 s, helden 7, goud 23, muisbewegingen 3
-40.3 HOL2 gloop wandelen (plek vloer)
-40.3 HOL2 besturen uit (10 s geen toets) gloop x=911 niveau=2 focus terug naar 459244 (Notepad, vorig venster, weg 1)
-40.3 HOL2 muisbeweging aangekomen (focus ja)
+40.2 HOL2 beelden 121 in 10.1 s, helden 7, goud 23, muisbewegingen 4
+40.6 HOL2 gloop wandelen (plek vloer)
+40.6 HOL2 besturen uit (10 s geen toets) gloop x=908 niveau=2 focus terug naar 918050 (Notepad, vorig venster, weg 1)
+40.6 HOL2 muisbeweging aangekomen (focus ja)
 41.0 HOL2 Lot pakt 2 goud van de schat en vlucht zonder hoed (goud 21)
+42.6 HOL2 held Wout (held0) komt binnen via de tuin
