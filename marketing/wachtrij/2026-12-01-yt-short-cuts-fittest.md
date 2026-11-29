@@ -1,6 +1,6 @@
 # Short Click Cuts: Test fit first (zonder stem)
 
-- status: open (r2 na Daan nee 7 in #469; nakeuring van zijn 3 moet-punten in het issue "Keur: Short Click Cuts Fit test r2", label daan)
+- status: groen, klaar om te plaatsen (Daan ja 8 in #480 na nee 7 in #469; eerste beeld Daan ja 8 in #464). Zelfde film uit workflow regisseur-35, release `regisseur-35`
 - kanaal: yt-short
 - soort: video
 - product: click-cuts

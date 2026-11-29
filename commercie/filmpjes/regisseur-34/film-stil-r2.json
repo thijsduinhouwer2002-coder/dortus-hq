@@ -1,0 +1,112 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "knie_cursor": 4.033,
+  "knop Knee": 6.733,
+  "lijst": 8.567,
+  "knop Elbow": 13.033,
+  "elbow": 13.3,
+  "fit test": 14.7,
+  "knop Exploded view": 18.667,
+  "eind": 24.0
+ },
+ "kliks": [
+  3.233,
+  4.5,
+  6.733,
+  11.267,
+  12.067,
+  13.033,
+  18.667
+ ],
+ "metingen": {
+  "figuur_mm": [
+   303.5,
+   61.7,
+   250.0
+  ],
+  "actief_been": "knight",
+  "cursor_knie": [
+   25.7,
+   -11.4,
+   46.5
+  ],
+  "knee_delen": 2,
+  "knee_maten": {
+   "knight_A": [
+    19,
+    31,
+    52
+   ],
+   "knight_B": [
+    304,
+    62,
+    250
+   ]
+  },
+  "knee_regel": "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.3, \"herkomst\": \"preset\", \"punt\": [21.408, 0.0734, 44.9106]}]",
+  "actief_arm": "knight_B",
+  "cursor_elleboog": [
+   62.4,
+   -3.6,
+   163.3
+  ],
+  "elbow_delen": [
+   2,
+   3
+  ],
+  "elleboog_scherm": [
+   [
+    348,
+    884
+   ],
+   607
+  ],
+  "fit_test_knop": [
+   927,
+   742
+  ],
+  "uit_elkaar": true,
+  "delen_na": 3,
+  "regels": [
+   "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.3, \"herkomst\": \"preset\", \"punt\": [21.408, 0.0734, 44.9106]}, {\"nr\": 2, \"naam\": \"Elbow\", \"preset\": \"ELBOW\", \"soort\": \"HINGE\", \"graden\": 135.0, \"herkomst\": \"preset\", \"punt\": [62.4974, 3.655, 163.9151]}]",
+   "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.3, \"herkomst\": \"preset\", \"punt\": [21.408, 0.0734, 44.9106]}]"
+  ]
+ },
+ "vangnet": [],
+ "laat": [],
+ "echt": true,
+ "kliksync": [
+  {
+   "knop": "Shift+rechts knie",
+   "zin": 3,
+   "na_begin": 1.07,
+   "zin_duur": 2.0
+  },
+  {
+   "knop": "Knee",
+   "zin": 4,
+   "na_begin": 0.83,
+   "zin_duur": 1.9
+  },
+  {
+   "knop": "klik arm",
+   "zin": 6,
+   "na_begin": 1.0,
+   "zin_duur": 3.2
+  },
+  {
+   "knop": "Shift+rechts elleboog",
+   "zin": 6,
+   "na_begin": 1.83,
+   "zin_duur": 3.2
+  },
+  {
+   "knop": "Elbow",
+   "zin": 6,
+   "na_begin": 2.63,
+   "zin_duur": 3.2
+  }
+ ]
+}

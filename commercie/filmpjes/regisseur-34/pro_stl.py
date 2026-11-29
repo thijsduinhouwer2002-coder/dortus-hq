@@ -436,6 +436,9 @@ def klik_op(punt3d, naam):
 def opzet():
     log(f"Blender {bpy.app.version_string}")
     bpy.ops.extensions.package_install_files(filepath=ZIP, repo="user_default", enable_on_install=True)
+    # sleep op een getalschuif: zonder dit zet Blender de muis steeds terug (continuous grab), en dat haalt XTest
+    # onder Xvfb niet bij; dan blijft de schuif op 0 (stille versie, proef 29 nov)
+    bpy.context.preferences.inputs.use_mouse_continuous = False
     yield 0.5
     ob = laad_figuur()
     kijk()
@@ -544,6 +547,30 @@ def verloop():
     pe = scherm_punt(tuple(ELLEBOOG))
     w = rect("WINDOW")
     film["metingen"]["elleboog_scherm"] = [pe, w[0] + w[2]] if pe else None
+    # stap 9 (alleen de stille versie, stil34.py): echte sleep op de schuif "Bend" in het paneel, zodat je het gewricht
+    # ziet buigen (Daan #482: "ik zie geen gewricht"). Bend buigt deel B alleen in de weergave (scharnier_boog.py).
+    if TIJDEN and len(TIJDEN["zinnen"]) >= 9:
+        yield from op(9, 0.2)
+        teken()
+        q = ocr("Bend", niet="range", laatste=True)
+        film["metingen"]["bend_schuif"] = q
+        if q:
+            yield from naar(q[0] - 30, q[1], 0.4)
+            yield 0.1
+            xknop(1, True)
+            film["kliks"].append(round(tijd(), 3))
+            yield 1.0 / FPS
+            yield glij(MUIS["x"] + int(os.environ.get("CJ_BUIG_PX", "230")), MUIS["y"], 1.1, boog=0.05)
+            yield 0.05
+            xknop(1, False)
+            sync("sleep Bend", 9)
+            yield 0.1
+            film["metingen"]["bend_graden"] = round(float(bpy.context.window_manager.cj_scharnier_pose), 1)
+            if film["metingen"]["bend_graden"] < 20:
+                film["vangnet"].append("bend")
+            deel("bend")
+        else:
+            film["vangnet"].append("schuif bend")
     # zin 7: "Print the Fit test strip first": muis naar de knop Fit test: hinge in het paneel (niet klikken)
     yield from op(7, 0.2)
     teken()
@@ -554,6 +581,14 @@ def verloop():
         deel("fit test")
     # zin 8: rondkijken tot het eind
     yield from op(8, -0.3)
+    if os.environ.get("CJ_UITEEN") == "1":
+        yield from op(8, 2.0)
+        # stille versie: echte klik op Exploded view, dan zie je de delen en het scharnier los (Daan #482: toon het gewricht)
+        yield from druk("Exploded view")
+        yield 0.5
+        film["metingen"]["uit_elkaar"] = bool(sc.click_joints.uit_elkaar)
+        if not sc.click_joints.uit_elkaar:
+            film["vangnet"].append("exploded view")
     w = rect("WINDOW")
     yield from naar(w[0] + int(w[2] * 0.55), w[1] + int(w[3] * 0.55), 0.3)
     yield from sleep_middel(-150, 0, 2.0)

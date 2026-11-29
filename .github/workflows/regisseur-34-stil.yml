@@ -1,0 +1,95 @@
+name: "Regisseur 34 stil (Short Pro STL zonder rig, zonder stem: echte Blender-opname)"
+
+# 29 nov 2026, Regisseur (hoofdmanager 03:45 in #457: regisseur-34 wordt een Short zonder stem). Zelfde keten als
+# regisseur-35: Blender 5.3 met interface onder Xvfb 1080x1920, Pro van main, Knight-STL (Quaternius, CC0), echte muis,
+# toetsen en kliks op de vaste tijdlijn van stil34.py (pro_stl.py met CJ_TIJDEN), tekstkaarten en muziek
+# (montage34stil.py), controles ffprobe en geluid_check. Alles in release regisseur-34-stil. Niets geplaatst.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/regisseur-34-stil.yml", "commercie/filmpjes/regisseur-34/pro_stl.py", "commercie/filmpjes/regisseur-34/stil34.py", "commercie/filmpjes/regisseur-34/montage34stil.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: regisseur-34-stil
+  MAP: commercie/filmpjes/regisseur-34
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Systeempakketten (apt-snel)
+        uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip ffmpeg tesseract-ocr x11-xserver-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python-pakketten
+        run: |
+          python3 -m pip install --target /tmp/pylib mss==9.0.2 python-xlib
+          python3 -m pip install -q numpy pillow
+      - name: Blender 5.3.0, Pro-zip, Knight-STL en muziek
+        run: |
+          V="5.3.0"; KORT="5.3"; B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          bash producten/blender-gewrichten/e2e/maak_zip.sh betaald
+          sha256sum /tmp/click_joints_betaald.zip
+          /tmp/blender/blender -b --python producten/blender-gewrichten/e2e/gids_stl_bron.py -- /tmp/stl 2>&1 | tail -3
+          [ -s /tmp/stl/figure.stl ] || { echo "FOUT: geen figure.stl"; exit 1; }
+          curl -fsSL --retry 3 -o /tmp/623.mp3 https://assets.mixkit.co/music/623/623.mp3
+          python3 $MAP/stil34.py /tmp/tijden
+      - name: Opnemen (echt scherm 1080x1920, 30 bps)
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          CJ_PYLIB: /tmp/pylib
+          CJ_EL_X: "60"
+          CJ_UITEEN: "1"
+          CJ_TIJDEN: /tmp/tijden/tijden.json
+          BLENDER_USER_RESOURCES: /tmp/cj
+          BLENDER_USER_CONFIG: /tmp/cj/config
+          BLENDER_USER_EXTENSIONS: /tmp/cj/ext
+        run: |
+          /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+          mkdir -p /tmp/klaar
+          timeout 1500 xvfb-run -a --server-args="-screen 0 1080x1920x24 -noreset" /tmp/blender/blender --gpu-backend opengl -p 0 0 1080 1920 /tmp/start.blend \
+            --python $MAP/pro_stl.py -- /tmp/opn /tmp/click_joints_betaald.zip /tmp/stl/figure.stl 2>&1 | tee /tmp/klaar/opname.log | grep -E "KORT|Traceback|Error" || true
+          [ -s /tmp/opn/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+          gzip -9 /tmp/klaar/opname.log
+      - name: Montage
+        run: |
+          python3 $MAP/montage34stil.py /tmp/opn /tmp/623.mp3 175.9 /tmp/klaar/pro-stl-stil.mp4 poppins ${EERSTE:--} /tmp/tijden/tijden.json
+          cp /tmp/opn/film.json /tmp/klaar/film.json
+          ffmpeg -v error -y -i /tmp/klaar/pro-stl-stil.mp4 -vf "fps=1,scale=216:-1,tile=11x2" -frames:v 1 /tmp/klaar/strook.jpg
+      - name: Controles (ffprobe, geluid)
+        run: |
+          cd /tmp/klaar; ok=0
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 pro-stl-stil.mp4 | tee ffprobe.txt
+          ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 pro-stl-stil.mp4 | sort -n | awk 'NR>1{d=$1-p; if (d<0.030||d>0.037) b++} {p=$1} END{print "tijdstempels buiten 1/30 s:", b+0}' | tee -a ffprobe.txt
+          grep -q "tijdstempels buiten 1/30 s: 0" ffprobe.txt || ok=1
+          python3 $GITHUB_WORKSPACE/organisatie/controle/geluid_check.py pro-stl-stil.mp4 | tee geluid_check.txt
+          grep -q "FOUT" geluid_check.txt && ok=1
+          python3 -c "import json; f=json.load(open('film.json')); print('vangnet:', f['vangnet']); print(json.dumps(f['metingen']))" | tee vangnet.txt
+          exit $ok
+      - name: In de release zetten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/klaar 2>/dev/null || exit 1
+          echo "Short Pro STL zonder rig (regisseur-34 stil): echte Blender-opname zonder stem, staand 1080x1920. Controles: ffprobe.txt, geluid_check.txt, vangnet.txt. Niets geplaatst." > /tmp/notes.md
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regisseur 34 stil (Short Pro STL zonder rig)" --notes-file /tmp/notes.md
+          for f in pro-stl-stil.mp4 $(ls | grep -v '^pro-stl-stil.mp4$'); do
+            [ -s "$f" ] || { echo "leeg, overgeslagen: $f"; continue; }
+            gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+          done

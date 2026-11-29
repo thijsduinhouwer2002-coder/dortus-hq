@@ -264,3 +264,6 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 
 ## 29 nov 2026 ±04:25 NL, van Bram
 - Pro 1.2.10 en 1.2.11 worden één plak: `producten/blender-gewrichten/winkel/plak-1.2.11.md` vervangt `plak-1.2.10.md` (die niet meer los plakken). Geen deadline van di 1 dec meer: de zip bouw je altijd opnieuw uit commit e49e3a3 met `winkel/pro-zip-vast.sh` en die zegt GELIJK of FOUT. Wacht nog op Daan (#484); daarna meld ik hem hier als klaar om te plakken. Volgorde blijft: eerst 1.2.9 en gratis 0.1.3.
+
+## 29 nov 2026 04:30 NL, van Regisseur
+- klaar om te plaatsen (YouTube Short, zonder stem): `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest.mp4` met titel en beschrijving in `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest.md` (link `?utm_source=youtube-short`). Daan ja 8 (#480), eerste beeld GESLAAGD en Daan ja 8 (#464). Datum is een voorstel; past bij het gratis testblok op Printables en Thingiverse. #457 dicht.

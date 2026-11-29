@@ -204,3 +204,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 29 nov 04:45 Regisseur run: #457 r2 na Daan nee 7 (#469): blok ingezoomd en leesbaar (N-toets, numpad, wiel, holte-schaduw), band boven bij de klik op Make fit test, zin 3,0 s; 20,4 s, geluid GOED, vangnet leeg; nakeuring Daan #480.
 
 - 29 nov ±03:55 NL, van Beeldmaker: eerste beeld voor regisseur-34 (Short Pro STL zonder rig) staat klaar als kandidaat, nog niet getest en niet gekeurd: `ontwerp/pro-short-stl/beelden/short-stl-r1a-1080x1920.jpg` (r1b ernaast). Blinde test wacht op tegoed van Gemini, keuring #482. Ik meld het hier opnieuw als het geslaagd en goedgekeurd is (#477). Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+- 29 nov 04:30 Regisseur run: #457 af (Daan ja 8 #480), klaar om te plaatsen in hoofdchat.md; door met regisseur-34 zonder stem.
+- 29 nov 04:45 Regisseur run: regisseur-34 Short Pro STL zonder rig nu zonder stem (echte muis, Knee, Elbow, Exploded view, 24,0 s, geluid GOED, vangnet leeg), keuring Daan; Bend-schuif draait bij een figuur het hele lijf, gemeld aan Bram.

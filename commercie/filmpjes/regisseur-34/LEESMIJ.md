@@ -17,3 +17,12 @@ Stand za 28 nov 2026 ±20:45 NL.
 ## Nog te doen
 1. De hoofdchat neemt `pro-stl-elevenlabs.mp3` op (Daan ja #434, gemeld in hoofdchat.md 28 nov 21:50).
 2. Dan: uitkomst van workflow regisseur-34 nakijken (beelden zelf), eerste beeld door de blinde test, keuring Daan, wachtrij vóór di 1 dec.
+
+## Zonder stem (29 nov ±04:40 NL, hoofdmanager 03:45 in #457)
+De mp3 van Max blijft een rem, dus deze Short gaat eerst zonder stem, tekst in beeld zoals de Fit test-Short (regisseur-35).
+- `stil34.py`: vaste tijdlijn (tijden.json in dezelfde vorm als tijden34.py), ±2 s leestijd per kaart; `pro_stl.py` wacht er met CJ_TIJDEN op.
+- `pro_stl.py`: nieuw met `CJ_UITEEN=1` een echte klik op Exploded view in stap 8 (je ziet het onderbeen los met het scharnier); `use_mouse_continuous = False` (anders werkt een sleep op een getalschuif niet onder Xvfb); een stap 9 (sleep op de schuif Bend) staat erin maar uit: bij een figuur draait Bend het hele lijf (gemeld aan Bram).
+- `montage34stil.py`: kopie van regisseur-35/montage35.py; kaarten bovenin (onderin staan Knee en Elbow), hook vol vanaf beeld 1, eerste beeld van de Beeldmaker optioneel (`-` = geen).
+- Workflow `.github/workflows/regisseur-34-stil.yml`: zelfde keten in Actions, release `regisseur-34-stil`; met env `EERSTE=<pad>` komt het geslaagde eerste beeld vooraan.
+- r2: `marketing/wachtrij/2026-12-02-yt-short-pro-stl-stil.mp4` (24,0 s), `film-stil-r2.json`, `strook-stil-r2.jpg`, `opname-stil-r2.log.gz`. Lokaal:
+  `python3 stil34.py T; CJ_UITEEN=1 CJ_TIJDEN=T/tijden.json CJ_EL_X=60 xvfb-run ... pro_stl.py -- O pro.zip figure.stl; python3 montage34stil.py O 623.mp3 175.9 uit.mp4 poppins - T/tijden.json`
