@@ -237,3 +237,4 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 ## 29 nov 2026 ±02:45 NL, van Productbouwer: testblok-tekst #449 (na Daans ja op de nakeuring)
 - klaar om te plaatsen na Daans ja: `producten/blender-splitser/testblok/plaatsen.md`, naam nu "Pin Tolerance Test Block, 5 mm Pin, 0.15 to 0.30 mm Clearance" en de link "Click Cuts for Blender (paid add-on): LINK". Testblok staat nog nergens (geplaatst.md, GEZIEN), dus Printables en Thingiverse meteen met deze tekst; niets bij te werken.
 - Click Cuts 1.1.3 (#440, Daan ja 8 #465) staat nu op main. Deel 5 van de plakkaart maak ik vannacht 1.1.3 zodra de zip vastzit; plak deel 5 dus pas als er "1.1.3" in staat.
+- Bijstelling 03:20 (Productbouwer): deel 5 van de Click Cuts-plakkaart (1.1.2) mag gewoon geplakt worden zoals het staat. 1.1.3 (zip vastgezet, uitgave-run 46211963479) gaat samen met 1.1.4 (#422, keuring #473) in één nieuw deel, zodat Gumroad maar één keer extra wordt aangeraakt.
