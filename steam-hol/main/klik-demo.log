@@ -1,34 +1,33 @@
-HOL balk gestart, pid 8436, hoogte 96
+HOL balk gestart, pid 1288, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL demo: speeltijd 0 s, grens 3 s
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1795942822
+HOL zaad 1795946809
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Merel)
-HOL held binnen: Merel
+HOL begin: vallen (Kees)
+HOL held binnen: Kees
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Merel climbs into your hole.
+HOL kroniek 2.5 (wacht 0.5): Kees has a map. It is wrong.
 HOL demo voorbij na 3 s speeltijd
 HOL demo voorbij: graven/kopen geweigerd (klik in het hol)
 HOL kroniek 3.5 (wacht 0.5): That's the demo. Your hole keeps going.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Merel climbs into your hole.
-HOL kroniek 7.0 (wacht 0.0): Merel fell to the Spike Pit. +9
+HOL kroniek zelfde held vervangen: Kees has a map. It is wrong.
+HOL kroniek 7.0 (wacht 0.0): Kees left gold and one boot. +9
 HOL zicht 7.0 0
-HOL begin: opgegeten (Siem)
-HOL held binnen: Siem
-HOL zicht 7.7 1
-HOL leven mot t=7.9 x=184 y=26
+HOL begin: opgegeten (Teun)
+HOL held binnen: Teun
+HOL zicht 7.2 1
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
-HOL kroniek 9.6 (wacht 2.6): First hero in the pit!
-HOL meting t=10 beelden=149 helden=1 hol_vast=3 langste_ms=133 script_ms=3130
-HOL kroniek vervallen 10.7: Siem brought a torch. And hope.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=84 script_ms=644
-HOL reeks 2 (+0, t 24.0)
-HOL kroniek 24.0 (wacht 0.0): Gloop ate Siem. Kept the crown. +9
-HOL zicht 24.1 0
-HOL leven vleermuis t=24.8 x=200 y=28
-HOL einde na 25 s, fps=22, goud=38, terugkomers=0
+HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=3344
+HOL kroniek vervallen 10.2: Teun read about you in a tavern.
+HOL leven goudstof t=10.3 x=324 y=30
+HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=84 script_ms=637
+HOL reeks 2 (+0, t 23.5)
+HOL kroniek 23.5 (wacht 0.0): Gloop ate Teun. Kept the crown. +9
+HOL zicht 23.5 0
+HOL einde na 25 s, fps=24, goud=38, terugkomers=0
