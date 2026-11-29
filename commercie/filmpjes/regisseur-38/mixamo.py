@@ -166,6 +166,16 @@ def anim(duur, f):
 
 
 def naar(x, y, duur=None, boog=1.0):
+    # Proef 2 (29 nov): vóór de opname telt K["n"] niet door, dan bleef de haak van glij op 1/N van de weg hangen en
+    # viel de klik op File naast het menu (vangnet "menu Import"). Zonder opname dus in kleine stapjes zelf schuiven.
+    if not K["rec"]:
+        x0, y0 = MUIS["x"], MUIS["y"]
+        for i in range(1, 9):
+            e = zacht5(i / 8)
+            xzet(x0 + (x - x0) * e, y0 + (y - y0) * e)
+            yield 0.03
+        yield 0.15
+        return
     yield glij(x, y, duur, boog)
 
 
@@ -300,7 +310,7 @@ def kijk():
     sp.shading.show_cavity = True
     sp.shading.cavity_type = "WORLD"
     sp.shading.show_shadows = False
-    sp.clip_start, sp.clip_end = 0.5, 100000
+    sp.clip_start, sp.clip_end = 0.5 * EMM["u"], 100000 * EMM["u"]
     ov = sp.overlay
     ov.show_floor, ov.show_axis_x, ov.show_axis_y, ov.show_cursor = True, False, False, True
     ov.show_stats = False
@@ -368,12 +378,14 @@ def maat_px(p, mm=30.0):
     """Hoe breed `mm` millimeter rond punt p nu op het scherm is (langs de schermhorizontaal), in pixels."""
     _, gebied = gebied_3d()
     rechts = gebied.spaces.active.region_3d.view_rotation @ Vector((1, 0, 0))
+    mm = mm * EMM["u"]   # millimeters naar Blender-eenheden (scène in meters na proef 3)
     a_ = scherm_punt(tuple(Vector(p) - rechts * mm / 2))
     b_ = scherm_punt(tuple(Vector(p) + rechts * mm / 2))
     return math.hypot(b_[0] - a_[0], b_[1] - a_[1]) if a_ and b_ else 0.0
 
 
 RICHTING = {"zoom": 1}
+EMM = {"u": 1.0}   # Blender-eenheden per millimeter in de scène waarin de koper importeert
 
 
 def zoom_hand(p, doel_px, duur, mm=30.0):
@@ -495,6 +507,30 @@ def teken():
         log(f"KORT redraw {f}")
 
 
+def huid_gewichten(arm, fig):
+    """Elk hoekpunt helemaal aan het dichtstbijzijnde bot (afstand tot het botstuk kop-staart), zoals een eenvoudige
+    huid. Zonder gewichten schrijft de FBX geen huid weg en ziet de ingebouwde FBX-lezer geen band met de rig."""
+    from mathutils.geometry import intersect_point_line
+    mw = fig.matrix_world
+    botten = [(b.name, arm.matrix_world @ b.head_local, arm.matrix_world @ b.tail_local) for b in arm.data.bones
+              if b.use_deform]
+    groepen = {g.name: g for g in fig.vertex_groups}
+    per = {}
+    for v in fig.data.vertices:
+        p = mw @ v.co
+        best, bd = None, 1e30
+        for naam, kop, staart in botten:
+            q, t = intersect_point_line(p, kop, staart)
+            q = kop if t < 0 else staart if t > 1 else q
+            d = (p - q).length_squared
+            if d < bd:
+                best, bd = naam, d
+        per.setdefault(best, []).append(v.index)
+    for naam, idx in per.items():
+        if naam in groepen:
+            groepen[naam].add(idx, 1.0, "REPLACE")
+
+
 def maak_fbx():
     """Vóór de opname: de robot van de studio (figuur_robot.py, eigen werk, rig met Mixamo-namen mixamorig:...) als
     FBX wegschrijven, zoals een koper een figuur met Mixamo-rig als FBX heeft. Daarna de scène leeg."""
@@ -505,8 +541,15 @@ def maak_fbx():
     PUNTEN.update({k: [round(c, 2) for c in v] for k, v in p.items()})
     arm.name = "Armature"
     fig.name = "Robot"
-    fig.parent = arm
-    fig.matrix_parent_inverse = arm.matrix_world.inverted()
+    # Proef 3 (29 nov): een echte Mixamo-download is een huid met Armature-modifier en gewichten. Zonder huid laat de
+    # ingebouwde FBX-lezer van 5.3 de band met de rig weg en ziet Pro geen rig. Dus koppelen zoals Blender dat doet
+    # (Ctrl P > With Envelope Weights): modifier plus gewichten, de figuur blijft staan zoals hij staat.
+    for o in bpy.context.view_layer.objects:
+        o.select_set(o in (arm, fig))
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.parent_set(type="ARMATURE_NAME")   # Ctrl P > With Empty Groups: modifier plus een groep per bot
+    huid_gewichten(arm, fig)
+    film["metingen"]["huid"] = [m.type for m in fig.modifiers]
     namen = [b.name for b in arm.data.bones]
     film["metingen"]["botten"] = namen
     log(f"KORT rig {len(namen)} botten: {', '.join(namen)[:240]}")
@@ -533,6 +576,7 @@ def maak_fbx():
 
 def na_import():
     """Wat er na de import in de scène staat; weergave van de materialen (Viewport Display) gelijk aan hun kleur."""
+    bpy.context.view_layer.update()   # proef 3: de huid hangt onder de rig (schaal 0,001); matrix_world eerst bijwerken
     arm = next((o for o in bpy.context.scene.objects if o.type == "ARMATURE"), None)
     fig = next((o for o in bpy.context.scene.objects if o.type == "MESH"), None)
     for m in bpy.data.materials:
@@ -561,9 +605,16 @@ def opzet():
     bpy.context.preferences.inputs.use_mouse_continuous = False
     bpy.context.preferences.view.filebrowser_display_type = "SCREEN"   # bestandskiezer in het venster zelf
     yield 0.5
-    maak_fbx()
+    # Proef 3 (29 nov): eenheden vóór de export op millimeters, anders gaf de echte import via de bestandskiezer
+    # (Apply Unit) de robot 1000 keer te klein (0,2 mm). Zo is de FBX in dezelfde eenheden als de scène waarin hij landt.
     s = bpy.context.scene
     s.unit_settings.system, s.unit_settings.scale_length, s.unit_settings.length_unit = "METRIC", 0.001, "MILLIMETERS"
+    maak_fbx()
+    # Daarna de scène terug op de gewone eenheden van Blender (meters), zoals bij een koper die een nieuwe scène opent:
+    # File > Import > FBX gebruikt in 5.3 de ingebouwde FBX-lezer, die in meters inlaadt en de millimeterschaal van de
+    # scène negeert (proef 3: robot 0,2 mm). In meters is de robot dan 0,22 m, voor Pro 220 mm.
+    s.unit_settings.system, s.unit_settings.scale_length, s.unit_settings.length_unit = "METRIC", 1.0, "METERS"
+    EMM["u"] = 1.0 / (s.unit_settings.scale_length * 1000.0)
     kijk()
     sp = gebied_3d()[1].spaces.active
     sp.shading.color_type = "MATERIAL"
@@ -659,7 +710,7 @@ def verloop():
     lo, hi = kader(fig)
     midden = (lo + hi) / 2
     hoogte = hi.z - lo.z
-    film["metingen"]["figuur_mm"] = [round(v, 1) for v in (hi - lo)]
+    film["metingen"]["figuur_mm"] = [round(v / EMM["u"], 1) for v in (hi - lo)]
     for o in sc.objects:
         o.select_set(False)
     sc.view_layers[0].objects.active = None
@@ -684,7 +735,7 @@ def verloop():
         yield from naar(kn[0] + 30, kn[1] + 10, 0.5)
     # stap 3: figuur aanklikken (borst), dan de knop Figure from rig
     yield from op(3, 0.2)
-    borst = Vector((0, -14, lo.z + hoogte * 0.66))
+    borst = Vector((0, -14 * EMM["u"], lo.z + hoogte * 0.66))
     act = yield from klik_op(borst, "figuur")
     if act is None or act.type != "MESH":
         film["vangnet"].append("figuur kiezen")
@@ -741,14 +792,14 @@ def verloop():
     yield from naar(w[0] + w[2] // 2, w[1] + int(w[3] * 0.55), 0.35)
     yield from sleep_middel(160, -20, 1.4)
     heup = Vector(PUNTEN.get("l-upper-leg", (17, 0, 116))) * (hoogte / 220.0) + Vector((0, 0, lo.z))
-    film["metingen"]["heup"] = [round(v, 1) for v in heup]
+    film["metingen"]["heup"] = [round(v / EMM["u"], 1) for v in heup]
     yield from op(6, 0.0)
     yield from naar_midden(heup, 0.45)
     yield from zoom_hand(heup, GROOT, 0.8, mm=70.0)   # proef 1: 40 mm op 330 px zat in het been
     q = scherm_punt(tuple(heup))
     if q:
         yield from naar(q[0] + 160, q[1] + 200, 0.4)
-    film["metingen"]["m2"] = [round(v, 1) for v in m2]
+    film["metingen"]["m2"] = [round(v / EMM["u"], 1) for v in m2]
     if TIJDEN:
         yield from wacht(TIJDEN["lengte"] + 0.2, "eind")
     else:
