@@ -41,9 +41,74 @@ def doel_aantal(oppervlak, d):
     return int(min(MAX_PENNEN, max(2, round(oppervlak / (100.0 * d * d)) + 1)))
 
 
+# Pixel font, 3 x 5 cells per character (rows from the top). Straight edges only: prints clean at 0.4 mm and
+# gives the Booleans no tiny curves (the built-in font's "4" left open edges with Exact in 4.2, runs
+# 45212458120 and 45214379786). No two cells touch only at a corner, so the mesh stays manifold.
+PIXELS = {
+    "0": ("111", "101", "101", "101", "111"), "1": ("010", "110", "010", "010", "111"),
+    "2": ("111", "001", "111", "100", "111"), "3": ("111", "001", "111", "001", "111"),
+    "4": ("101", "101", "111", "001", "001"), "5": ("111", "100", "111", "001", "111"),
+    "6": ("111", "100", "111", "101", "111"), "7": ("111", "001", "001", "001", "001"),
+    "8": ("111", "101", "111", "101", "111"), "9": ("111", "101", "111", "001", "111"),
+    "-": ("000", "000", "111", "000", "000"),
+    ".": ("000", "000", "000", "000", "010"),  # fit test: 0.15
+}
+
+
+def label_cellen(tekst):
+    """Filled cells (column, row from the bottom) of the text, 4 columns per character (one empty)."""
+    cellen = set()
+    for i, teken in enumerate(tekst):
+        for r, rij in enumerate(PIXELS.get(teken, PIXELS["-"])):
+            for c, vol in enumerate(rij):
+                if vol == "1":
+                    cellen.add((4 * i + c, 4 - r))
+    return cellen
+
+
+# Each glyph turned 180 degrees, as the character it then looks like (issue #456). In this font the 6 turned is
+# the 9 and 0, 2, 5, 8 and "-" stay themselves; the rest turn into no character at all.
+def _draai(glyph):
+    return tuple(rij[::-1] for rij in reversed(glyph))
+
+
+GEDRAAID = {k: next((t for t, g in PIXELS.items() if g == _draai(v)), None) for k, v in PIXELS.items()}
+
+
+def ondersteboven(tekst):
+    """What the text reads as when the printed piece is upside down (turned 180 degrees in its plane), or None
+    when one of its characters then looks like no character."""
+    uit = []
+    for teken in reversed(tekst):
+        t = GEDRAAID.get(teken)
+        if t is None:
+            return None
+        uit.append(t)
+    return "".join(uit)
+
+
+def is_label(tekst):
+    """True for a label "p-q" with two different piece numbers (no leading zero)."""
+    delen = tekst.split("-")
+    if len(delen) != 2 or not all(d.isdigit() and d[0] != "0" for d in delen):
+        return False
+    return delen[0] != delen[1]
+
+
+def label_tekst(p, q):
+    """Engraved label of the cut face between piece p and q: "p-q", with a dot after it when the label upside
+    down reads as another label ("6-8" turned is "8-9"), as Export Paper Model does (issue #456). Turned, the dot
+    sits high at the front, so a label with a dot never reads as a label."""
+    tekst = f"{p}-{q}"
+    draai = ondersteboven(tekst)
+    if draai is not None and draai != tekst and is_label(draai):
+        return tekst + "."
+    return tekst
+
+
 def label_maat(tekst, h):
     """(width, height) in mm of the label text at height h: pixel font of 3 x 5 cells, one empty column
-    between characters (vormen.label_cellen)."""
+    between characters (label_cellen)."""
     return (4 * max(1, len(tekst)) - 1) * h / 5.0, h
 
 

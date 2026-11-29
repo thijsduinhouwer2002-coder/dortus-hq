@@ -137,7 +137,7 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                         return False
                     return pl.toets(punt3(u_, v_), as_, r_gat, diepte, (ijk_p, ijk_q))
 
-                tekst_p, tekst_q = f"{np_}-{nq}", f"{nq}-{np_}"
+                tekst_p, tekst_q = verbinders.label_tekst(np_, nq), verbinders.label_tekst(nq, np_)
                 uitslag = verbinders.plan_vlak(us, vs, binnen, kl, lab, n_eil, opties, toets, tekst_p)
                 for eil in uitslag:
                     for (u_, v_, d) in eil["pennen"]:
@@ -167,7 +167,7 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                             r3 = [0.0, 0.0, 0.0]
                             r3[ua], r3[va] = d2
                             richting = r3
-                        breed = verbinders.label_maat(tekst_p, hh)[0]
+                        breed = verbinders.label_maat(max(tekst_p, tekst_q, key=len), hh)[0]
                         for ijk, tk, tt in ((ijk_p, 1, tekst_p), (ijk_q, -1, tekst_q)):
                             labels.setdefault(ijk, []).append({"tekst": tt, "p": p3, "as": as_, "teken": tk, "h": hh,
                                                                "richting": richting, "breed": breed})

@@ -7,6 +7,8 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+from .verbinders import label_cellen  # pixel font lives in verbinders, so the logic tests can read it
+
 SEGMENTEN = 32
 AFSCHUINING_MM = 0.4  # chamfer on both ends of a pin, so it slides in easily
 
@@ -95,31 +97,6 @@ def label_frame(as_, teken, richting=None):
             rechts = r
             op = n.cross(rechts)
     return Matrix((rechts, op, n)).transposed()
-
-
-# Pixel font, 3 x 5 cells per character (rows from the top). Straight edges only: prints clean at 0.4 mm and
-# gives the Booleans no tiny curves (the built-in font's "4" left open edges with Exact in 4.2, runs
-# 45212458120 and 45214379786). No two cells touch only at a corner, so the mesh stays manifold.
-PIXELS = {
-    "0": ("111", "101", "101", "101", "111"), "1": ("010", "110", "010", "010", "111"),
-    "2": ("111", "001", "111", "100", "111"), "3": ("111", "001", "111", "001", "111"),
-    "4": ("101", "101", "111", "001", "001"), "5": ("111", "100", "111", "001", "111"),
-    "6": ("111", "100", "111", "101", "111"), "7": ("111", "001", "001", "001", "001"),
-    "8": ("111", "101", "111", "101", "111"), "9": ("111", "101", "111", "001", "111"),
-    "-": ("000", "000", "111", "000", "000"),
-    ".": ("000", "000", "000", "000", "010"),  # fit test: 0.15
-}
-
-
-def label_cellen(tekst):
-    """Filled cells (column, row from the bottom) of the text, 4 columns per character (one empty)."""
-    cellen = set()
-    for i, teken in enumerate(tekst):
-        for r, rij in enumerate(PIXELS.get(teken, PIXELS["-"])):
-            for c, vol in enumerate(rij):
-                if vol == "1":
-                    cellen.add((4 * i + c, 4 - r))
-    return cellen
 
 
 def label_mesh(tekst, h, diepte, punt, as_, teken, u, max_breedte=None, richting=None):

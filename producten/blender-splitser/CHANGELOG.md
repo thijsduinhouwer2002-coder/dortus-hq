@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.5
+- Fixed: a printed piece has no top, and in the engraved numbers a 6 upside down looks like a 9. A number that reads as another one upside down now gets a dot after it, like "6-8.", so you never put piece 6 against piece 9.
+
 ## 1.1.4
 - Fixed: Draw cut only cuts what your line is on. Draw a line across the front leg of a figure and the leg behind it, in the same piece, is no longer cut too. The lit part shows exactly what comes off, and Flip side measures the other part again.
 

@@ -470,6 +470,37 @@ stap("band #473: band is het echte lichaam erachter (y 10 tot 25: halverwege de 
 door_e, _ = lijn.snijlijn_binnen((groot + [-60.0, 0.0, 0.0])[None], 3.0)
 stap("band #473: dezelfde driehoek verschoven over de lijn telt wel", door_e.tolist() == [True], f"{door_e.tolist()}")
 
+# #456: no engraved label reads as another label upside down (6 turned is 9 in the pixel font)
+def cellen_gedraaid(tekst):
+    c = verbinders.label_cellen(tekst)
+    w = 4 * len(tekst) - 1
+    return frozenset((w - 1 - x, 4 - y) for x, y in c)
+
+
+alle = {}
+for p_ in range(1, 61):
+    for q_ in range(1, 61):
+        if p_ != q_:
+            alle[(p_, q_)] = verbinders.label_tekst(p_, q_)
+per_cellen = {}
+for k, tk in alle.items():
+    per_cellen.setdefault((len(tk), frozenset(verbinders.label_cellen(tk))), []).append(k)
+verwar = []
+for k, tk in alle.items():
+    for ander in per_cellen.get((len(tk), cellen_gedraaid(tk)), []):
+        if ander != k:
+            verwar.append((tk, alle[ander]))
+stap("labels #456: geen label 1 tot 60 leest ondersteboven als een ander label (via het font gedraaid)",
+     not verwar, f"{len(alle)} labels, {sum(tk.endswith('.') for tk in alle.values())} met punt, fout: {verwar[:5]}")
+oud = [f"{p_}-{q_}" for p_, q_ in alle]
+oud_cellen = {(len(tk), frozenset(verbinders.label_cellen(tk))) for tk in oud}
+oud_fout = sum(1 for tk in oud if (len(tk), cellen_gedraaid(tk)) in oud_cellen and verbinders.ondersteboven(tk) != tk)
+stap("labels #456: zonder punt waren er wel verwarringen (de toets ziet het probleem)", oud_fout > 0, f"{oud_fout} labels")
+stap("labels #456: 6-8 krijgt een punt, 1-2 en 8-20 niet; beide kanten van een snede even breed",
+     alle[(6, 8)] == "6-8." and alle[(8, 6)] == "8-6." and alle[(1, 2)] == "1-2" and alle[(8, 20)] == "8-20",
+     f"{alle[(6, 8)]} {alle[(8, 6)]} {alle[(1, 2)]} {alle[(8, 20)]}")
+stap("labels #456: de breedte telt de punt mee", verbinders.label_maat("6-8.", 5.0)[0] > verbinders.label_maat("6-8", 5.0)[0])
+
 # #440: warning at Export for red pieces only (orange and green say nothing)
 g = {"sj_stuk": 1, "sj_status": "groen", "sj_past": True, "sj_gesloten": True, "sj_wand_mm": 2.0}
 o_ = {"sj_stuk": 2, "sj_status": "oranje", "sj_past": True, "sj_gesloten": True, "sj_wand_mm": 1.0}
