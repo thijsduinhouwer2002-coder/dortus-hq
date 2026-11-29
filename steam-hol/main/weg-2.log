@@ -1,16 +1,16 @@
-HOL balk gestart, pid 4968, hoogte 120
-HOL weg geweest 0 s (klok terug: true): goud voor 588, helden 0, erbij 0, hoeden 0
-HOL opslag geladen: 0 terugkomers, 588 goud, faam 5
+HOL balk gestart, pid 3968, hoogte 120
+HOL weg geweest 0 s (klok terug: true): goud voor 606, helden 0, erbij 0, hoeden 0
+HOL opslag geladen: 0 terugkomers, 606 goud, faam 5
 HOL uitleg stap 2 t=0.0 Click the dirt to dig.
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1795910329
+HOL zaad 1795910891
 HOL balk aan
 HOL grond zacht
-HOL gloop ring aan na 0.1 s (goud 588)
-HOL eerste koop mogelijk na 30 s speeltijd (goud 588)
+HOL gloop ring aan na 0.1 s (goud 606)
+HOL eerste koop mogelijk na 30 s speeltijd (goud 606)
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL kroniek 2.0 (wacht 0.0): Tibbe brought a torch. And hope.
-HOL begin: doorlopen (Tibbe)
-HOL held binnen: Tibbe
+HOL kroniek 2.0 (wacht 0.0): Kobus brought a torch. And hope.
+HOL begin: doorlopen (Kobus)
+HOL held binnen: Kobus
 HOL zicht 2.1 1
-HOL einde na 8 s, fps=12, goud=588, terugkomers=0
+HOL einde na 8 s, fps=12, goud=606, terugkomers=0
