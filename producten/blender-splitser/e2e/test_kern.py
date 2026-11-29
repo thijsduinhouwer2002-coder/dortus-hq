@@ -87,7 +87,7 @@ def toets_stukken(naam, verwacht_pennen=True):
     for ob in lijst:
         lbs = labels(ob)
         buren = verwachte_buren(ob, lijst)
-        kreeg = {int(lb["tekst"].split("-")[1]) for lb in lbs}
+        kreeg = {int(lb["tekst"].rstrip(".").split("-")[1]) for lb in lbs}
         stap(f"{naam} stuk {ob['sj_stuk']}: een nummer op elk snijvlak met een buur", kreeg == buren and len(buren) > 0,
              f"buren {sorted(buren)}, nummers {[lb['tekst'] for lb in lbs]}")
         for lb in lbs:
