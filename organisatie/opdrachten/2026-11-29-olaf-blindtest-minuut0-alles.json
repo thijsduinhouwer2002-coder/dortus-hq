@@ -1,1 +1,10 @@
-{"workflow": "blindtest.yml", "invoer": {"set": "hats-speelscherm-minuut0-alles"}, "van": "olaf", "waarom": "Hats 333 punt 1: blinde test minuut 0 na de reset van het Gemini-tegoed"}
+{
+  "workflow": "blindtest.yml",
+  "invoer": {
+    "set": "hats-speelscherm-minuut0-alles"
+  },
+  "van": "olaf",
+  "waarom": "Hats 333 punt 1: blinde test minuut 0 na de reset van het Gemini-tegoed",
+  "fout": "workflow 'blindtest.yml' staat niet op de lijst in organisatie/controle/opdracht.py",
+  "fout_tijd": "2026-11-29T10:17:31Z"
+}
