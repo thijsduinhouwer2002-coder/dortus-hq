@@ -1,0 +1,109 @@
+# gemaakt: 2026-11-29T18:02:19Z
+# workflow: Pro heldenfilm (bovenaan de winkelpagina) (.github/workflows/pro-film-held.yml)
+# run: 46286388768 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46286388768
+# commit: af114f9c tak main gestart door push
+# mislukte stappen: render (19): Render stuk 19
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== render (19) / Render stuk 19 (laatste 100 van 100 regels) =====
+Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: [weggehaald: lange hex-reeks]
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {a27a8edc-893d-4cea-b273-d1dc0b3ae4b8}
+Region: westus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.[weggehaald: lange base64-reeks].md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: write
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/download-artifact@v4' (SHA:[weggehaald: lange hex-reeks])
+Download action repository 'actions/upload-artifact@v4' (SHA:[weggehaald: lange hex-reeks])
+Complete job name: render (19)
+##[group]Run sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null || true
+sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null || true
+for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+  curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
+done
+[ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender niet te downloaden"; exit 1; }
+mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+##[endgroup]
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+##[group]Run actions/download-artifact@v4
+with:
+  name: film-opzet
+  path: /tmp/film
+  merge-multiple: false
+  repository: thijsduinhouwer2002-coder/dortus-hq
+  run-id: 46286388768
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+##[endgroup]
+Downloading single artifact
+(node:2216) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Preparing to download the following artifacts:
+- film-opzet (ID: 15319624272, Size: 74874131, Expected Digest: sha256:[weggehaald: lange hex-reeks])
+Redirecting to blob download url: https://productionresultssa17.blob.core.windows.net/actions-results/308efa8d-1fd4-8a02-92a2-7bfd886d8c4e/workflow-job-run-a326ad1d-d5b9-5fde-90c0-3baae164fa30/artifacts/[weggehaald: lange hex-reeks].zip
+Starting download of artifact to: /tmp/film
+(node:2216) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+SHA256 digest of downloaded artifact is [weggehaald: lange hex-reeks]
+Artifact download completed successfully.
+Total of 1 artifact(s) downloaded
+Download artifact has finished successfully
+##[group]Run D=19
+D=19
+A=$(( D * 16 )); E=$(( A + 15 )); [ $E -gt 300 ] && E=300
+echo "beelden $A tot $E"
+mkdir -p /tmp/uit
+/tmp/blender/blender -b /tmp/film/film.blend -o /tmp/uit/f_#### -F PNG -s $A -e $E -a 2>&1 | grep -E "Saved|Error|Traceback" | cut -c1-200
+n=$(ls /tmp/uit/*.png | wc -l); echo "gerenderd $n"; [ "$n" -eq $(( E - A + 1 )) ] || { echo "FOUT: niet alle beelden"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+##[endgroup]
+beelden 304 tot 300
+ls: cannot access '/tmp/uit/*.png': No such file or directory
+gerenderd 0
+FOUT: niet alle beelden
+##[error]Process completed with exit code 1.
+##[group]Run actions/upload-artifact@v4
+with:
