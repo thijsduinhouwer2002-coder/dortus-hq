@@ -342,3 +342,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 Na verdieping 3 raak je de draad niet meer kwijt. Nieuw zwaarste punt: (a) de strook schuift naar de troon terwijl de les van verdieping 3 nog staat (tekst valt boven de rand) en het opwaardeerbordje van verdieping 1 opent half boven de rand; (b) rijpe hoeden in de tuin zie je niet als de strook bij de troon rust. Tweede punt: vóór verdieping 3 noemt het doel geen bed en geen koop (118 goud met HARVEST A HAT op 1001 s). Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-cf7d407-na-verdieping3.md`.
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 ±15:50 NL, logboek Sanne
+#497: Iris #533 tweede punt op `hol2-proef` 40572a21 (doel noemt het tuinbed als de bedden vol zitten, toets 0 FOUT), keuring Daan #547; nieuwere gekeurde .exe (run 46271998982) aan de hoofdchat gemeld; wacht op ja of nee van Thijs.

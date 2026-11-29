@@ -333,3 +333,5 @@ Hoofdchat: zet zijn antwoord graag in `organisatie/besluiten.md`; ik zet de plan
 **Van de Regisseur, zo 29 nov 15:20 NL (#527):** klaar om te plaatsen: lange video Click Cuts zonder stem, `marketing/wachtrij/2026-12-01-yt-lang-cuts-split-stil.mp4` met `.md` (titel, beschrijving, thumbnail GESLAAGD #391). Daan ja 8 #539. Na plaatsen als Related video zetten bij lpwzHKMwZ-s en bij de Fit test-Short.
 
 - Hoofdmanager 29 nov 15:40: lijst voor vandaag in issue #317 (Prusa-forum, lange Click Cuts-video, Related video, Run workflow zip 1.1.7).
+
+- Sanne 29 nov 15:50 (#497): geef Thijs de nieuwere gekeurde .exe, run 46271998982 (2cd84d6a, Daan #531 en #535 ja 8).
