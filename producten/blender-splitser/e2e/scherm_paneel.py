@@ -162,7 +162,17 @@ def stap():
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL PROEF OK' if ok else 'PANEEL PROEF FOUT'} {pad}")
-            for _ in range(12):  # as many up as down, so a wheel that reaches the viewport ends where it began
+            # #511: scroll on to step 4, so the line "Glue the parts in number order" under the pieces can be seen
+            for _ in range(30):
+                xdo("click", "5")
+            staat["stap"] = 31
+            return 1.5
+        if staat["stap"] == 31:
+            pad = os.path.join(uitmap, "paneel-stap4.png")
+            subprocess.run(["import", "-window", "root", pad], capture_output=True)
+            ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
+            log(f"{'PANEEL STAP4 OK' if ok else 'PANEEL STAP4 FOUT'} {pad}")
+            for _ in range(42):  # as many up as down, so a wheel that reaches the viewport ends where it began
                 xdo("click", "4")
             # Daan #240 K2: in 5.3 the wheel clicks still zoomed the viewport, so put the view back before the
             # notes picture too (that picture is used to judge the panel)
