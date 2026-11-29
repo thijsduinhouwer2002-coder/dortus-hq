@@ -118,6 +118,11 @@ jobs:
             /tmp/blender/blender --gpu-backend opengl --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend nooit 2>&1 | tee /tmp/nooit.log || true
           grep "\[sj-scherm\]\|Traceback\|Error" /tmp/nooit.log | head -20 || true
           grep -q "PANEEL NIET OPGESLAGEN OK" /tmp/nooit.log || { echo "FOUT: geen beeld van de regels onder Export parts bij een nooit opgeslagen .blend (keuring #409 M1)"; exit 1; }
+          # #529 deel 3: a 3D text is active, picture of the line "This is text, not a mesh" and Convert to mesh
+          timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+            /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend tekst 2>&1 | tee /tmp/tekst.log || true
+          grep "\[sj-scherm\]\|Traceback\|Error" /tmp/tekst.log | head -20 || true
+          grep -q "PANEEL TEKST OK" /tmp/tekst.log || { echo "FOUT: geen beeld van de regel bij een tekstobject (#529)"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

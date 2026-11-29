@@ -7,7 +7,9 @@
   Convert to mm, then the normal split.
 - meter echt: Suzanne of 0.33 m in a scene in meters: all checks of test_kern, measured in mm.
 - schaal (#529): open Suzanne with an unapplied object scale (S 0.5, S Y 0.5) or mirrored (S X -1): Split to fit
-  gives the same pieces, pins and volume as without, not a coarse lump."""
+  gives the same pieces, pins and volume as without, not a coarse lump.
+- tekst (#529 deel 3): a 3D text is active: the panel line and the menu say it is text, not a mesh, instead of
+  "Click your model"; after Object > Convert > Mesh, Split to fit gives pieces."""
 import importlib
 import time
 
@@ -151,10 +153,31 @@ def schaal_niet_toegepast():
              and abs(vol - basis[2]) < 0.03 * abs(basis[2]), f"{r} {n} stukken, volume {vol:.0f} tegen {basis[2]:.0f}")
 
 
+def tekst_geen_mesh():
+    modellen.mm_scene()
+    bpy.ops.object.text_add()
+    t = bpy.context.active_object
+    t.data.body = "SIGN"
+    t.data.extrude = 0.08
+    t.scale = (200.0, 200.0, 200.0)  # about 420 mm wide: needs more than one piece on a 256 mm bed
+    bpy.context.view_layer.update()
+    modellen.actief(t)
+    regel = _module("in_een_klik").geen_mesh_tekst(bpy.context)
+    stap("tekst: paneel zegt dat het tekst is", regel == "This is text, not a mesh", repr(regel))
+    stap("tekst: Split to fit grijs", not bpy.ops.split_joints.split_to_fit.poll())
+    bpy.ops.object.convert(target="MESH")
+    ob = bpy.context.active_object
+    stap("tekst: na Convert to mesh geen tekstregel meer", _module("in_een_klik").geen_mesh_tekst(bpy.context) is None)
+    r = bpy.ops.split_joints.split_to_fit()
+    lijst = stukken()
+    stap("tekst: na Convert to mesh komen er stukken", r == {"FINISHED"} and len(lijst) >= 2,
+         f"{r} {len(lijst)} stukken, {tuple(round(d) for d in ob.dimensions)} mm")
+
+
 def alles(model, _uitmap):
     for naam, f in (("doos", lambda: doos(model)), ("open", open_model), ("twee gekozen", twee_gekozen),
                     ("meter fout", lambda: meter_fout(model)), ("meter echt", lambda: meter_echt(model)),
-                    ("schaal", schaal_niet_toegepast)):
+                    ("schaal", schaal_niet_toegepast), ("tekst", tekst_geen_mesh)):
         try:
             f()
         except Exception as e:

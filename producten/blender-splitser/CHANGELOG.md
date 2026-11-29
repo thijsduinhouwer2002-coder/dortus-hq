@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.9
+- Better: if you click a text, curve or other object that is not a mesh (like a name sign or a logo), the panel now says so, like "This is text, not a mesh", and gives a Convert to mesh button. Before, Split to fit stayed grey and the panel said "Click your model in the viewport" while you had just clicked it.
+
 ## 1.1.8
 - Fixed: a model you scaled or mirrored in Object Mode (like S 0.5 or S X -1) without applying the scale now splits the same as any other model. Before, an open model scaled this way came out as two almost empty parts without pins, and a mirrored model lost its pins.
 

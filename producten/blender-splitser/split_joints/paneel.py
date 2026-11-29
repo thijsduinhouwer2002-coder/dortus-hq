@@ -41,7 +41,11 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             rij.prop(inst, "eigen_y", text="Y")
             rij.prop(inst, "eigen_z", text="Z")
         model = in_een_klik.kies_model(context)
-        if model is None:  # issue #69: say why Split to fit is grey, instead of a grey button alone
+        geen_mesh = in_een_klik.geen_mesh_tekst(context) if model is None else None
+        if geen_mesh:  # #529: a text or curve was clicked; name it and give the one button that fixes it
+            layout.label(text=geen_mesh, icon="INFO")
+            layout.operator("object.convert", text="Convert to mesh", icon="MESH_DATA").target = "MESH"
+        elif model is None:  # issue #69: say why Split to fit is grey, instead of a grey button alone
             layout.label(text=in_een_klik.GEEN_MODEL, icon="RESTRICT_SELECT_OFF")
         elif model.type == "MESH":
             layout.label(text=in_een_klik.model_tekst(model.name, len(model.data.polygons)), icon="MESH_DATA")

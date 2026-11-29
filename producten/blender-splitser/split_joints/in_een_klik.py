@@ -49,6 +49,18 @@ def model_tekst(naam, n):
 
 GEEN_MODEL = "Click your model in the viewport"
 
+# #529 kopersreis deel 3: a text, curve, surface or metaball is not a mesh, so Split to fit stayed grey and the
+# panel said "Click your model in the viewport" while the buyer had just clicked it (a name sign, a logo).
+OMZETBAAR = {"FONT": "text", "CURVE": "a curve", "SURFACE": "a surface", "META": "a metaball"}
+
+
+def geen_mesh_tekst(context):
+    """Short line that says the active object is not a mesh yet, or None."""
+    ob = context.active_object
+    if ob is None or ob.type not in OMZETBAAR:
+        return None
+    return f"This is {OMZETBAAR[ob.type]}, not a mesh"
+
 
 ZWAAR_VLAKKEN = 1_000_000
 # Seconds per million faces for Split to fit, from the speed test on the 1M face skull scan (e2e/snelheid.py):
