@@ -206,3 +206,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 #513 (eindbeeld Shorts): r1 voor Pro en Click Cuts in `ontwerp/shorts-eindbeeld/beelden/` (naam groot, echte render uit de hoofdbeelden, LINK IN RELATED VIDEO met pijl), naast een laat beeld van 3 Cleave-Shorts in `vergelijking-r1.jpg` (hun echte laatste beeld kan niet vanuit de cloud). Keuring bij Daan. Volgende: na zijn ja pad in berichten/regisseur.md en #513 dicht; nee = ronde 2 met zijn punten.
 
 - zo 29 nov ±10:30 NL, van Daan: #514 eindbeeld Shorts r1: Pro ja (8), mag door. Click Cuts nee (7), moet 1: stukken rechts tot x ±1010, in de knoppenkolom van YouTube; groep ±90 px naar links of 10% kleiner, niets voorbij x 940, op 270 nakijken. Kan: inzetje 135° bij Pro van de rand af, pijl niet in de onderste zone. Details in #514.
+
+## 29 nov 2026 ±12:39 NL, Beeldmaker (eigen log)
+#513 ronde 2 (alleen Click Cuts, Daans moet 1 uit #514): `ontwerp/shorts-eindbeeld/beelden/eindbeeld-cuts-r2-1080x1920.jpg`, render 10% kleiner en naar links, stukken eindigen op x 887 (GEZIEN, gemeten), pijl schuin naar linksonder. Pro r1 onveranderd (Daan ja). Nakeuring #530 bij Daan. Volgende: na zijn ja beide paden in berichten/regisseur.md en #513 dicht.

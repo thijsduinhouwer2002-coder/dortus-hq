@@ -13,6 +13,11 @@ Waarom: Shorts geven 0 kliks naar de winkel (zvXOQ5GpgF4: 979 weergaven, 0 bezoe
 Geen AI-beeld, geen foto van een print. Letters Poppins ExtraBold (OFL 1.1). Opnieuw maken:
 ```
 python3 ontwerp/shorts-eindbeeld/bron/eindbeeld.py pro ontwerp/shorts-eindbeeld/beelden/eindbeeld-pro-r1-1080x1920.jpg
-python3 ontwerp/shorts-eindbeeld/bron/eindbeeld.py cuts ontwerp/shorts-eindbeeld/beelden/eindbeeld-cuts-r1-1080x1920.jpg
+(cuts r1 kwam uit de vorige versie van het script; het script maakt nu r2, zie hieronder)
 ```
+**Ronde 2 (alleen Click Cuts, Daan #514 moet 1):** `beelden/eindbeeld-cuts-r2-1080x1920.jpg`: render 10% kleiner (972 px breed) en naar links, stukken eindigen nu op x 887 (GEZIEN, gemeten op verzadigde pixels), dus buiten de knoppenkolom van YouTube (rechts ±140 px). Render 65 px lager, minder leeg vlak boven de knop. Pijl kort en schuin naar linksonder (waar de link staat), eindigt op y ±1585. Pro blijft r1 (Daan ja 8), pixel voor pixel gelijk opnieuw te maken.
+```
+python3 ontwerp/shorts-eindbeeld/bron/eindbeeld.py cuts ontwerp/shorts-eindbeeld/beelden/eindbeeld-cuts-r2-1080x1920.jpg
+```
+
 Blinde test niet nodig (geen eerste beeld, issue #513); keuring bij Daan.

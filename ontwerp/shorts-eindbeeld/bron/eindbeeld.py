@@ -55,12 +55,13 @@ else:
     naam1, naam2 = "CLICK", "CUTS"
     regel = "SPLIT BIG MODELS FOR 3D PRINTING"
     gloedkleur = (70, 40, 120)
-    breedte = 1080
+    # r2 (Daan #514 moet 1): 10% kleiner en iets naar links, zodat de stukken voor x 940 eindigen (knoppen YouTube)
+    breedte = 972
 
 s = breedte / snede.width
 snede = snede.resize((breedte, int(snede.height * s)), Image.LANCZOS)
-SY = 570 if soort == "pro" else 560
-SX = (W - breedte) // 2 - (30 if soort == "pro" else 0)
+SY = 570 if soort == "pro" else 625
+SX = (W - breedte) // 2 - 30 if soort == "pro" else -14
 
 # zachte gloed achter het product
 gloed = Image.new("L", (W, H), 0)
@@ -107,9 +108,14 @@ v = ((W - tw) // 2 - 40, py, (W + tw) // 2 + 40, py + th + 44)
 d.rounded_rectangle((v[0] - 5, v[1] - 5, v[2] + 5, v[3] + 5), radius=44, fill=WIT)
 d.rounded_rectangle(v, radius=40, fill=GOUD)
 d.text(((W - tw) // 2 - tb[0], py + 22 - tb[1]), t, font=ft, fill=DONKER)
-# pijl naar beneden
-ax, ay = W // 2, v[3] + 30
-d.polygon([(ax - 46, ay), (ax + 46, ay), (ax, ay + 50)], fill=GOUD)
+if soort == "pro":
+    # pijl naar beneden (r1, gekeurd)
+    ax, ay = W // 2, v[3] + 30
+    d.polygon([(ax - 46, ay), (ax + 46, ay), (ax, ay + 50)], fill=GOUD)
+else:
+    # r2 (Daan #514 kan 2): korte pijl schuin naar linksonder, naar de link; blijft boven y 1580
+    ax, ay = v[0] + 40, v[3] + 14
+    d.polygon([(ax + 10, ay), (ax + 56, ay), (ax - 6, ay + 52)], fill=GOUD)
 
 bg.save(uit, quality=92)
 bg.resize((270, 480), Image.LANCZOS).save(uit.replace(".jpg", "-270.jpg"), quality=92)
