@@ -8,6 +8,7 @@ Door de Verspreider, zo 29 nov 2026 ±14:20 NL (run 98, issue #381: elke dag 3 p
 Not sure which clearance fits your printer? Print the Ball Joint Tolerance Test first: https://www.printables.com/model/1929497
 ```
 - **Plek 1 en 3: tekst JA (8), beeld wacht op de blinde test.** Beeld nu in de repo: `commercie/verspreiden/beeld/strip-hoofdbeeld-printables.png` (van de live Printables-pagina, 1600 x 1200) en een tweede kandidaat met een label "20" bij het middelste paar (`strip-hoofdbeeld-20.png`, Daans opmerking dat 20 ontbrak). Set: `organisatie/blindtest/sets/strip-tolerantie-hoofdbeeld.json`, tegen de drie meest gedownloade gewricht-tolerantietests op Printables (202568 met 445, 1172889 met 46, 1656213 met 20 downloads; DERDEN, Printables-API zo 29 nov ±15:55 NL). Bij GESLAAGD: de geslaagde kandidaat als beeld 1, en plek 1 en 3 mogen door (melding in hoofdchat.md). Niet geslaagd: beeld verbeteren met "Beter maken".
+- **Blinde test zo 29 nov ±22:05 NL:** `strip-hoofdbeeld-20.png` GESLAAGD (Gemini gemiddeld 1,5; `organisatie/blindtest/uitslag/strip-tolerantie-hoofdbeeld-2026-11-29-2205.md`), het live beeld zonder 20 NIET (2,5). Beeld 1 voor plek 1 en 3 wordt dus `strip-hoofdbeeld-20.png`; korte beeldkeuring bij Daan (issue "Keur: beeld strip met 20").
 - Alle drie hangen nog aan het account (Thangs, Cults3D): pas na een ja van Thijs.
 
 ## Waarom deze drie
@@ -25,7 +26,7 @@ Not sure which clearance fits your printer? Print the Ball Joint Tolerance Test 
 ## Plek 1: Thangs, Ball Joint Tolerance Test
 
 **Bestand:** `commercie/blender-click-joints/testprint/fit-test-strip.stl` (hetzelfde als op Printables en Thingiverse; 10 delen, 140 x 52.4 x 44.5 mm).
-**Beelden:** dezelfde twee als op Printables, in dezelfde volgorde. Ze staan niet in de repo onder die naam; de hoofdchat haalt ze van de live Printables-pagina (model 1929497, beeld 1 `uitleg2-tekst.png`, beeld 2 `onder.png`). Geen nieuw beeld, dus geen nieuwe blinde test: dit staat al bij klanten op twee sites.
+**Beelden:** beeld 1 `commercie/verspreiden/beeld/strip-hoofdbeeld-20.png` (blinde test GESLAAGD 29 nov 22:05), beeld 2 `onder.png` van de live Printables-pagina (model 1929497). (Bijgewerkt 29 nov 22:10: eerst stond hier het live beeld zonder 20, dat zakte in de blinde test.)
 **Licentie:** Creative Commons Attribution. **Prijs:** gratis. **Categorie:** iets als Tools / Calibration, wat Thangs aanbiedt.
 **Tags:** test, calibration, articulated, tolerance, poseable, blender, balljoint, tolerancetest, addon (dezelfde als op Printables).
 
