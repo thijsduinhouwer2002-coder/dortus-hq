@@ -62,6 +62,21 @@ static func toets(t, k, lus) -> void:
 	s.scroll_doel = rust
 	t.ok(TUINW.klik(s, pl[0].r.get_center()) and s.scroll_doel == 0.0 and not TUINW.klik(s, Vector2(5, 100)),
 		"klik op de tuinwijzer schuift naar de tuin, een klik in het hol niet")
+	# Daan #552: via de echte invoer, zodat dit rood wordt als de draad in _unhandled_input weer los raakt
+	# het echte hol2.gd (niet in de boom, dus zonder _ready) met dezelfde kaart en lus
+	var h2: Node2D = load("res://hol2/hol2.gd").new()
+	h2.kaart = k
+	h2.lus = lus
+	h2.scroll = rust
+	h2.scroll_doel = rust
+	h2.max_scroll = maxf(rust, k.hoogte_wereld(3) - 120.0)
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	ev.position = TUINW.plaatjes(h2)[0].r.get_center() if TUINW.plaatjes(h2).size() == 1 else Vector2(-9, -9)
+	h2._unhandled_input(ev)
+	t.ok(h2.scroll_doel == 0.0, "echte muisklik op de tuinwijzer (door _unhandled_input van hol2.gd) schuift naar de tuin (%d)" % h2.scroll_doel)
+	h2.free()
 	bed.hoeden = oud
 	bed.bed = was_bed
 	# Daan #547 kan 1 en 2 (Sanne, #497): doel BUILD A HAT BED wijst naar het eerste lege vak, tuinwijzer erboven

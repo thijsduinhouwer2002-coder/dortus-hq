@@ -328,7 +328,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				muis_t = t
 				if BORD.knop_rect(self).grow(1).has_point(event.position):
 					_zet_besturen(not besturen, "stuurknop")
-				elif not MUIS.klik_pijl(self, event.position):
+				elif MUIS.klik_pijl(self, event.position):
+					pass
+				elif TUINW.klik(self, event.position):   # Daan #552: schermcoordinaten, vóór de klik in het hol
+					pass
+				else:
 					_klik(p)
 			MOUSE_BUTTON_RIGHT:
 				# proef: geen menu of systeemvak, rechtsklik stopt (staat in LEES-MIJ-EERST.txt)
