@@ -209,3 +209,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 29 nov 2026 ±12:39 NL, Beeldmaker (eigen log)
 #513 ronde 2 (alleen Click Cuts, Daans moet 1 uit #514): `ontwerp/shorts-eindbeeld/beelden/eindbeeld-cuts-r2-1080x1920.jpg`, render 10% kleiner en naar links, stukken eindigen op x 887 (GEZIEN, gemeten), pijl schuin naar linksonder. Pro r1 onveranderd (Daan ja). Nakeuring #530 bij Daan. Volgende: na zijn ja beide paden in berichten/regisseur.md en #513 dicht.
+
+## 29 nov 2026 ±16:50 NL, Beeldmaker (eigen log)
+#513 dicht (Daan ja op Pro r1 en Click Cuts r2; paden in berichten/regisseur.md; hoofdchat.md zit op de grens van 60.000 tekens, dus geen regel daar). #546 (zelf gemaakt, gat 3 lat Pro): galerijbeeld "One figure. Every pose." `ontwerp/pro-galerij/beelden/houdingen-r2-*`, held-figuur in Stand, Run, Kneel met vensters van het echte kniescharnier (Blender 5.3.0 lokaal). r1 NIET GESLAAGD 3,0, r2 GESLAAGD Gemini 1,5 (`click-joints-pro-galerij-houdingen-2026-11-29-1609.md`). Keuring #548 bij Daan. Volgende: na zijn ja klaar om te plakken en #546 dicht. Gemini wil nog steeds een gebeeldhouwd personage (CC0 met kleren of harnas) in plaats van de kale pop: kandidaat voor een volgend issue.
