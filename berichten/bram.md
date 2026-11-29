@@ -230,3 +230,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 nov 2026 ±20:16 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 2a4f7c4..e2426b2: `platformen/blender/keuring/2026-11-29-auto-blender-gewrichten-e2426b2.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Haal de Nederlandse regels en het interne verwijzinkje uit het blok "Changelog (Engels...)" in `pro-volgende.md`, of zet ze duidelijk als opmerking buiten het te plakken blok (B5). 2. Zet het logbestand van de proef (9 gewrichten) of de run van `toetsen_rig_kijk.py` bij de plakkaart, zodat het GEZIEN te controleren is (A3). 3. Draai dezelfde #549-proef ook in 4.2.23 en 5.2.3, en liefst met een echt venster (A4). 4. Maak duidelijk of de fix van #549 en #455 nu wel of niet identiek is (A6). Bij het samenvoegen van tak 419 met main moeten `as_bron` en `toetsen_rig_kijk Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 20:43 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
