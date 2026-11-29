@@ -137,3 +137,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 nov 2026 01:06 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 29 nov 2026 ±02:17 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van cdfc28a..e49e3a3: `platformen/blender/keuring/2026-11-29-auto-blender-gewrichten-e49e3a3.md`. Moet en kan: **Moet:** geen. **Kan:** - Haak `toetsen_rig_kijk.py` vast aan `test_betaald.py` of de workflow en laat een groene run zien (Deel B 4). - Toon aan dat de toets zonder de fix rood is (Deel A 3). - Op 4.5+ eist de toets exact dezelfde gewrichtenlijst bij CURSOR en KIJK. Eerdere notities (23 nov) beschrijven snijuitkomsten die per processor verschillen, dus dat kan af en toe rood geven. Overweeg dezelfde mildere eis als bij 4.2. - Voeg een toets of schermafbeelding toe vanuit een echte 3D-weergave (Deel A 4). - Splits `rig.py` op (al eerder te groot). - Kopersbericht of changelog voor 1.2.11 (zoa Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
