@@ -2,27 +2,27 @@
 0.0 HOL2 gloop venster x=866 y=110
 0.0 HOL2 stuurknop venster x=941 y=14
 0.0 HOL2 start hoogte=216 schaal=1 spelpixels=1024x216 verdiepingen=5 wereld=266 venster=(1024, 216) zaad=7
-2.0 HOL2 held Bert (held0) komt binnen via de tuin
+2.1 HOL2 held Bert (held0) komt binnen via de tuin
 3.1 HOL2 gloop snuffelen (plek vloer)
-5.0 HOL2 klik op 358,113: niveau 2
-5.0 HOL2 gloop loopt naar niveau 2 x 358 (klik)
+5.1 HOL2 klik op 358,113: niveau 2
+5.1 HOL2 gloop loopt naar niveau 2 x 358 (klik)
 8.8 HOL2 held Lot (held1) komt binnen via de tuin
-10.0 HOL2 beelden 122 in 10.0 s, helden 2, goud 25, muisbewegingen 0
-14.6 HOL2 held Fenna (held2) komt binnen via de tuin
-20.0 HOL2 beelden 120 in 10.0 s, helden 3, goud 25, muisbewegingen 0
-21.5 HOL2 held Joost (dief) komt binnen via de tuin
-22.0 HOL2 klik op 512,65: niveau 1
-22.0 HOL2 gloop loopt naar niveau 1 x 512 (klik)
-26.1 HOL2 held Mira (bard) komt binnen via de tuin
-28.0 HOL2 gloop staat stil (muis bij Gloop) gloop x=344
-29.0 HOL2 film gloop x=345 na 1 s muis
-30.0 HOL2 beelden 120 in 10.0 s, helden 5, goud 25, muisbewegingen 0
-30.5 HOL2 film gloop x=345 na 2,5 s stille muis
-31.1 HOL2 gloop gaat verder (muis 3 s stil) gloop x=345
-32.5 HOL2 held Kees (heks) komt binnen via de tuin
-34.0 HOL2 film gloop x=327 na 6 s stille muis (loopt weer)
-34.4 HOL2 gloop is op niveau 1
-38.9 HOL2 Bert pakt 2 goud van de schat en vlucht zonder hoed (goud 23)
-39.0 HOL2 held Ada (ridder) komt binnen via de tuin
-40.0 HOL2 beelden 120 in 10.0 s, helden 7, goud 23, muisbewegingen 0
-40.0 HOL2 einde na 40 s, goud=23, hoeden=0, kopen=0, oogsten=0, verdiepingen open=2
+10.1 HOL2 beelden 122 in 10.1 s, helden 2, goud 25, muisbewegingen 0
+14.7 HOL2 held Fenna (held2) komt binnen via de tuin
+20.1 HOL2 beelden 120 in 10.0 s, helden 3, goud 25, muisbewegingen 0
+21.6 HOL2 held Joost (dief) komt binnen via de tuin
+22.1 HOL2 klik op 512,65: niveau 1
+22.1 HOL2 gloop loopt naar niveau 1 x 512 (klik)
+26.2 HOL2 held Mira (bard) komt binnen via de tuin
+28.1 HOL2 gloop staat stil (muis bij Gloop) gloop x=344
+29.1 HOL2 film gloop x=345 na 1 s muis
+30.1 HOL2 beelden 120 in 10.0 s, helden 5, goud 25, muisbewegingen 0
+30.6 HOL2 film gloop x=345 na 2,5 s stille muis
+31.2 HOL2 gloop gaat verder (muis 3 s stil) gloop x=345
+32.6 HOL2 held Kees (heks) komt binnen via de tuin
+34.1 HOL2 film gloop x=327 na 6 s stille muis (loopt weer)
+34.5 HOL2 gloop is op niveau 1
+39.0 HOL2 Bert pakt 2 goud van de schat en vlucht zonder hoed (goud 23)
+39.1 HOL2 held Ada (ridder) komt binnen via de tuin
+40.1 HOL2 beelden 120 in 10.0 s, helden 7, goud 23, muisbewegingen 0
+40.1 HOL2 einde na 40 s, goud=23, hoeden=0, kopen=0, oogsten=0, verdiepingen open=2
