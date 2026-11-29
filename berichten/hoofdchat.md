@@ -238,3 +238,7 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 - klaar om te plaatsen na Daans ja: `producten/blender-splitser/testblok/plaatsen.md`, naam nu "Pin Tolerance Test Block, 5 mm Pin, 0.15 to 0.30 mm Clearance" en de link "Click Cuts for Blender (paid add-on): LINK". Testblok staat nog nergens (geplaatst.md, GEZIEN), dus Printables en Thingiverse meteen met deze tekst; niets bij te werken.
 - Click Cuts 1.1.3 (#440, Daan ja 8 #465) staat nu op main. Deel 5 van de plakkaart maak ik vannacht 1.1.3 zodra de zip vastzit; plak deel 5 dus pas als er "1.1.3" in staat.
 - Bijstelling 03:20 (Productbouwer): deel 5 van de Click Cuts-plakkaart (1.1.2) mag gewoon geplakt worden zoals het staat. 1.1.3 (zip vastgezet, uitgave-run 46211963479) gaat samen met 1.1.4 (#422, keuring #473) in één nieuw deel, zodat Gumroad maar één keer extra wordt aangeraakt.
+
+## 29 nov 2026 ±03:10 NL, van Iris: Hats speelversie 621c449 als Thijs (#474)
+- Oude save zonder klik: leuk 8, aandacht 8, mooi 7 (GOK), 0 SCRIPT ERROR (GEZIEN). "Click Gloop to grow him." komt nu terug (36, 101, 211, 411 s). Verslag `producten/steam-hol/keuring-iris/2026-11-29-thijsversie-621c449.md`.
+- De speelversie-link voor Thijs mag naar run 46204037309 (621c449, artifact `speeltest-hats-of-the-fallen-windows`) in plaats van 46173374533.

@@ -1,0 +1,126 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+Movie Maker mode enabled, recording movie at 10 FPS...
+HOL weg geweest 520 s (klok terug: false): goud voor 1059, helden 2, erbij 14, hoeden 2
+HOL hoeden van de nacht 2 (vallen vanaf 1.0 s, toren nu 13)
+HOL berg zichtbaar 4 -> 4
+HOL kroniek 0.0 (wacht 0.0): 2 came, 2 fell, 2 hats. +14 gold.
+HOL opslag geladen: 0 terugkomers, 1073 goud, faam 16
+HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
+HOL start hoogte=96 schaal=2 spelpixels=960x48 venster=(1920, 96) pos=(0, 492) held=res://systemen/held.gd
+HOL zaad 15
+HOL balk uit
+HOL grond zacht
+HELD3D geladen: ridder, heks, dief, bard, held0, held1, held2, held3, held4, hoeden, hoeden_hap, tekens; zonder eigen blad: geen; terugval op ridder/heks: true
+HOL gloop ring aan na 0.1 s (goud 1073)
+HOL eerste koop mogelijk na 480 s speeltijd (goud 1073)
+HOL muisvlak passthrough, lucht vrij op x=200
+HOL held binnen: Geert
+HOL kroniek 2.6 (wacht 0.5): Geert knows every trap. Almost.
+HOL uitleg stap 2 t=6.1 Click the dirt to dig.
+HOL kaartje open 7.4: slijm
+HOL uitleg gloop gehad: kaartje open t=7.4
+HOL koop 7.4: slijm niveau 1, goud 1033
+HOL leven stofje t=8.4 x=568 y=26
+HOL kaartje open 8.5: stekelput
+HOL koop 8.5: stekelput niveau 1, goud 993
+HOL uitleg stap 3 t=9.1 Click the tunnel to set a trap.
+HOL gegraven kolom 36 (zelf 1, graafbonus 0)
+HOL kaartje dicht 11.1
+HOL kroniek 11.1 (wacht 0.0): The Spike Pit got rusty. Ouch.
+HOL koopgeluk vangst +26 (t 11.7)
+HOL hol-niveau 6 (faam 17, t 11.7)
+HOL put-hoed 0 naar de toren (hoeden nu 16, t 11.7)
+HOL bordje wip niveau 6
+HOL kaartje open 12.9: slijm
+HOL koop 12.9: slijm niveau 2, goud 959
+HOL kaartje open 14.0: stekelput
+HOL koop 14.0: stekelput niveau 2, goud 899
+HOL kaartje dicht 16.6
+HOL kroniek vervallen 16.6: First wizard in the pit!
+HOL kroniek 16.6 (wacht 0.0): The pit got deeper. Echo, echo.
+HOL uitleg proefklik (1168, 78): val
+HOL uitleg stap 4 t=17.2 
+HOL gegraven kolom 33 (zelf 2, graafbonus 0)
+HOL kaartje open 18.2: slijm
+HOL koop 18.2: slijm niveau 3, goud 829
+HOL kaartje open 19.2: stekelput
+HOL koop 19.2: stekelput niveau 3, goud 759
+HOL kaartje dicht 21.7
+HOL kroniek 21.7 (wacht 0.0): The pit has a lid. Looks like floor.
+HOL leven goudstof t=22.1 x=708 y=30
+HOL kaartje open 23.2: slijm
+HOL koop 23.2: slijm niveau 4, goud 684
+HOL kaartje open 24.2: stekelput
+HOL koop 24.2: stekelput niveau 4, goud 599
+HOL kaartje dicht 26.7
+HOL kroniek 26.7 (wacht 0.0): The spikes got shiny. Ouch.
+HOL gegraven kolom 35 (zelf 3, graafbonus 0)
+HOL kaartje open 28.2: slijm
+HOL koop 28.2: slijm niveau 5, goud 504
+HOL kaartje open 29.2: stekelput
+HOL koop 29.2: stekelput niveau 5, goud 399
+HOL kaartje dicht 31.7
+HOL kroniek 31.7 (wacht 0.0): The pit has no bottom now.
+HOL kaartje open 33.2: slijm
+HOL koop 33.2: slijm niveau 6, goud 284
+HOL gloop ring uit na 33.3 s (goud 284)
+HOL kaartje open 34.2: stekelput
+HOL koop 34.2: stekelput niveau 6, goud 159
+HOL gegraven kolom 32 (zelf 4, graafbonus 0)
+HOL kaartje dicht 36.7
+HOL kroniek 36.7 (wacht 0.0): The Spike Pit is the Doom Pit now.
+HOL leven stofje t=37.6 x=536 y=26
+HOL held binnen: Fenna
+HOL kroniek 39.2 (wacht 27.5): Geert cast Fall. It worked. +26
+HOL kroniek vervallen 41.4: Fenna brought a pillow.
+HOL gegraven kolom 34 (zelf 5, graafbonus 0)
+HOL reeks 2 (+0, t 49.2)
+HOL kroniek 49.2 (wacht 0.0): Fenna dozed off. Then fell off. +25
+HOL put-hoed 8 naar de toren (hoeden nu 17, t 49.2)
+HOL gegraven kolom 31 (zelf 6, graafbonus 0)
+HOL leven worm t=54.8 x=552 y=38
+HOL gegraven kolom 33 (zelf 7, graafbonus 0)
+HOL leven mot t=64.5 x=520 y=26
+HOL gegraven kolom 30 (zelf 8, graafbonus 1)
+HOL kroniek 72.4 (wacht 0.0): Sir Tibbe polished up for this.
+HOL held binnen: Tibbe
+HOL leven goudstof t=77.1 x=708 y=30
+HOL gegraven kolom 32 (zelf 9, graafbonus 1)
+HOL gegraven kolom 29 (zelf 10, graafbonus 1)
+HOL droogte (t 94.3)
+HOL leven stofje t=95.0 x=488 y=26
+HOL reeks 3 (+1, t 95.3)
+HOL kroniek zelfde held vervangen: Sir Tibbe polished up for this.
+HOL kroniek 95.3 (wacht 0.0): Sir Tibbe clanked all the way down. +27
+HOL put-hoed 7 naar de toren (hoeden nu 18, t 95.3)
+HOL gegraven kolom 31 (zelf 11, graafbonus 1)
+HOL kroniek 103.9 (wacht 0.0): Sir Pim clanks in.
+HOL held binnen: Pim
+HOL gegraven kolom 28 (zelf 12, graafbonus 1)
+HOL leven worm t=111.4 x=552 y=38
+HOL gegraven kolom 30 (zelf 13, graafbonus 1)
+HOL droogte (t 125.4)
+HOL gegraven kolom 27 (zelf 14, graafbonus 1)
+HOL leven stofje t=127.4 x=456 y=26
+HOL reeks 4 (+2, t 131.8)
+HOL kroniek zelfde held vervangen: Sir Pim clanks in.
+HOL kroniek 131.8 (wacht 0.0): Sir Pim was very sure. Was. +28
+HOL put-hoed 6 naar de toren (hoeden nu 19, t 131.8)
+HOL gegraven kolom 29 (zelf 15, graafbonus 1)
+HOL kroniek 136.5 (wacht 0.0): Elke says this is a quick one.
+HOL held binnen: Elke
+HOL leven goudstof t=141.4 x=708 y=30
+HOL kroniek 143.9 (wacht 0.0): Anouk hums on the way in.
+HOL held binnen: Anouk
+HOL gegraven kolom 26 (zelf 16, graafbonus 2)
+HOL einde na 150 s, fps=96, goud=239, terugkomers=0
+----------------
+Done recording movie at path: kopen.avi
+1501 frames at 10 FPS (movie length: 00:02:30), recorded in 00:00:17 (882% of real-time speed).
+CPU time: 4.67 seconds (average: 3.11 ms/frame)
+GPU time: 5.70 seconds (average: 3.80 ms/frame)
+----------------

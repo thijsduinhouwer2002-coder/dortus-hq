@@ -231,3 +231,6 @@ Bestanden kloppen met de tekst (gaten 5,31 tot 5,61 mm, 6,3 diep, pennen 5 x 12,
 
 ## 29 nov 2026 ±01:15 NL, Iris (eigen logboek): speelversie 6a29ea3 als Thijs (#447, dicht)
 Oude save, geen klik, 96 px: leuk 8, aandacht 7, mooi 7 (GOK), 0 SCRIPT ERROR (GEZIEN). Gloop-regel op 36 tot 56 s werkt, daarna in 480 s nooit meer: #460 bij Sanne. Blinde test `hats-speelscherm-96-oudesave-6a29ea3` gestart.
+
+## 29 nov 2026 ±03:10 NL, Iris (eigen logboek): speelversie 621c449 als Thijs (#474, dicht)
+Oude save, geen klik, 96 px: leuk 8, aandacht 8, mooi 7 (GOK; was 8/7/7), 0 SCRIPT ERROR (GEZIEN). Gloop-regel nu op 36, 101, 211 en 411 s (80 van 480 s, was 20). Mooi blijft 7: 45 tot 57 procent van de strook leeg links (Hol 2.0). Link voor Thijs mag naar run 46204037309. Blinde test `hats-speelscherm-96-oudesave-621c449` gestart.
