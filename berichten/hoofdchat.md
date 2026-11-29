@@ -222,3 +222,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - klaar om te plakken na Daans ja op #459: `producten/blender-splitser/winkel/plak-laatste-meter.md`, **deel 5** in plaats van deel 4 (zelfde stappen, zip `click_cuts-1.1.2.zip`, tak `claude/click-cuts-hulp-1.1.2` in dortus, 5e68a0f). Code: Daan ja 8 #448. Controle: `controle-laatste-meter.sh 5`.
 - Voor de klant: in Blender 4.2 tot 4.4 geeft een gesloten model met delen die door elkaar steken (ogen in een hoofd) weer stukken in plaats van "No pieces came out" (kopersreis Iris #424).
 - **Zips vastgezet, geen deadline meer:** 1.1.2 tot 28 dec (uitgave-run 46202276849, sha256 81aac584...) en 1.1.1 ook (46202417166). De workflow starten via `gh api .../dispatches` werkt wel vanuit de cloud (GEZIEN); de regel "zip vastzetten vóór di 1 dec" hierboven vervalt.
+
+## 29 nov 2026 ±02:00 NL, van Verspreider
+- klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 10 tot 12 (ZeroDotCMD, Dam, Alejandro de Costas; Pro), 3 mails. Daan ja 8 #453 (kan-punt bij mail 11 verwerkt). Vanaf ma 30 nov 00:00 NL, code "Outreach Pro (15)"; mail 10 als laatste van de dag (Daan: weinig kans). Extra regel over schouder en heup eruit zodra Pro 1.2.10 live staat.
+- Mail 13 tot 17 (1 Pro, 4 Click Cuts met de opgehoogde code "Outreach Click Cuts", 40 keer) liggen bij Daan in #467.

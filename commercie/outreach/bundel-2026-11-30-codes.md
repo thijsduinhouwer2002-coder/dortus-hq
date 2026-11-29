@@ -2,7 +2,7 @@
 
 Door de Verspreider, za 28 nov 2026 ±21:30 NL (run 81). Niets verstuurd, niemand benaderd. Naam met `-codes` omdat `bundel-2026-11-30.md` een oude bundel van 26 nov is (Stack Exchange, Katsby, 3D Jesus); die laat ik staan. Zondag 29 nov is vol (30 van 30), dus dit is de dagbundel van maandag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: nakeuring in #453 (label daan). Mail 13 tot 17: nakeuring in #467.
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: Daan ja in #453 (kan-punt 1 bij mail 11 verwerkt, run 85). Mail 13 tot 17: nakeuring in #467.
 
 **Voor de hoofdchat:**
 - Versturen vanaf ma 30 nov 00:00 NL (dagteller van maandag).
@@ -238,7 +238,7 @@ Onderwerp: `Your Chucky diorama: free Click Joints Pro license`
 ```
 Hi Dam,
 
-Your Chucky diorama with a working mini lamp (https://www.youtube.com/watch?v=EiTjzBr61bg), after your video on sculpting in Blender for 3D printing, made me wonder what one of your characters would be like as a poseable figure.
+Your Chucky diorama with a working mini lamp (https://www.youtube.com/watch?v=EiTjzBr61bg) and your video on sculpting in Blender for 3D printing made me wonder what one of your characters would be like as a poseable figure.
 
 Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
 
