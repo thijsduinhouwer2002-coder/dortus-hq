@@ -146,6 +146,9 @@ func _dichtste(soort: String):
 
 # Zijn lijf in spelpixels van de wereld (zonder de lege randen van het blad). Het klikvak en de muiszone zijn dit
 # plus 4 spelpx rondom (Sanne #401 punt 6).
+var groei := 0              # 8b: hoe vaak hij groeide (hol2.gd zet dit uit lus.gloop_groei)
+var groei_t := -100.0       # zijn eigen t op het moment van groeien
+
 func lijf() -> Rect2:
 	return Rect2(x - 9, y - 16, 18, 17)
 
@@ -245,7 +248,12 @@ func teken(laag: CanvasItem, tex: Texture2D, info: Dictionary, tegels: Texture2D
 	var h: int = info.h
 	var p := pos()
 	var wip := -1.0 if (loopt() and not klimt and int(t * 4.0) % 2 == 1) else 0.0
-	var dst := Rect2(p.x - info.anker_x, p.y - h + wip, w, h)
+	# 8b: Gloop groeit 2 spelpx per keer (20, 22, 24, 26) en springt één keer blij
+	var f: float = (20.0 + 2.0 * groei) / 20.0
+	var hup: float = t - groei_t
+	if hup < 0.6:
+		wip -= roundf(4.0 * sin(hup / 0.6 * PI))
+	var dst := Rect2(p.x - roundf(info.anker_x * f), p.y - roundf(h * f) + wip, roundf(w * f), roundf(h * f))
 	var src := Rect2(frame * w, 0, w, h)
 	if not naar_rechts:
 		laag.draw_set_transform(Vector2(2.0 * p.x, 0), 0.0, Vector2(-1, 1))

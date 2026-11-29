@@ -45,6 +45,23 @@ static func teken_leven(s) -> void:
 				_tegel(s, laag, "stekels", Vector2(v.x + dx, y - 2))
 		if w > 12:
 			laag.draw_rect(Rect2(v.x - 1, y - 1, w + 2, 1), Color8(246, 204, 76, 200))
+		# niveau 2 en 3 (8b, Daan #481 moet 1): stippen boven de val die je op 1x ziet, zilver bij 2, goud bij 3,
+		# en bij 3 een gouden rand van 1 spelpx langs de vloer
+		var lv: int = v.get("lv", 1)
+		if lv >= 2:
+			stippen(laag, v.x + w / 2.0, y - (7 if v.soort == "stekels" else 5), lv)
+		if lv >= 3:
+			laag.draw_rect(Rect2(v.x - 1, y, 1, 3), GOUD)
+			laag.draw_rect(Rect2(v.x + w, y, 1, 3), GOUD)
+	# Gloop kan groeien (8b, Daan #481 kan): een gouden plusje boven de troon dat knippert zolang je het kunt betalen
+	var lus = s.lus
+	if lus.gloop_groei < lus.GLOOP_PRIJS.size() and lus.goud >= lus.prijs("gloop", {}) and int(s.t * 2.0) % 2 == 0:
+		var tv: float = k.voet_y(k.troon_niveau)
+		var c := Vector2(k.troon_x + 6, tv - 25)
+		laag.draw_rect(Rect2(c + Vector2(-3, -1), Vector2(7, 3)), Color8(20, 16, 20))
+		laag.draw_rect(Rect2(c + Vector2(-1, -3), Vector2(3, 7)), Color8(20, 16, 20))
+		laag.draw_rect(Rect2(c + Vector2(-2, 0), Vector2(5, 1)), GOUD)
+		laag.draw_rect(Rect2(c + Vector2(0, -2), Vector2(1, 5)), GOUD)
 	var f := int(s.t * 3.0) % 2
 	for p in k.fakkels:
 		if p.y < boven or p.y > onder:
@@ -68,6 +85,15 @@ static func teken_leven(s) -> void:
 		var r := int(p.t * 14.0)
 		for d in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(0, -1.4)]:
 			laag.draw_rect(Rect2((p.pos + d * (2 + r)).round(), Vector2(1, 1)), Color8(210, 210, 200))
+
+# Niveau-stippen (8b): lv 2 twee zilveren, lv 3 drie gouden, 2 x 2 spelpx met een schaduw, midden op cx.
+static func stippen(laag: CanvasItem, cx: float, y: float, lv: int) -> void:
+	var n: int = 2 if lv == 2 else 3
+	var kleur: Color = Color8(214, 222, 232) if lv == 2 else GOUD
+	var x0: float = floorf(cx - (n * 4 - 1) / 2.0)
+	for i in n:   # elk stipje met een donker schaduwpixel eronder, zodat het op lichte steen ook leest
+		laag.draw_rect(Rect2(x0 + i * 4, y + 2, 2, 1), Color8(20, 16, 20))
+		laag.draw_rect(Rect2(x0 + i * 4, y, 2, 2), kleur)
 
 static func _getal(laag: CanvasItem, n: int, pos: Vector2, kleur: Color) -> float:
 	var txt := str(n)

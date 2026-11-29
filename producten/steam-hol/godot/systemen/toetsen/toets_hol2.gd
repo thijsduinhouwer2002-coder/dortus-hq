@@ -237,7 +237,8 @@ func _kernlus() -> void:
 	ok(lus.open_menu(p, false) and lus.menu.opties == ["luik", "stekels"], "klik op een lege kamer: bordje met valluik en stekelput")
 	ok(not lus.koop(p, "stekels") and lus.goud == 25, "stekelput (35) kan niet met 25 goud")
 	ok(lus.koop(p, "luik") and lus.goud == 5 and k.vallen.size() == 1 and lus.menu.is_empty(), "valluik gebouwd voor 20, bordje dicht")
-	ok(not lus.open_menu(p, false), "een bezette plek opent geen bordje")
+	ok(lus.open_menu(p, false) and lus.menu.opties == ["op"] and lus.prijs("op", p) == 40, "klik op een val: bordje met opwaarderen naar niveau 2 voor 40 (8b)")
+	lus.menu = {}
 	# samensmelten: de buurplek in dezelfde kamer
 	var buur := {}
 	for q in k.plekken:
@@ -294,5 +295,55 @@ func _kernlus() -> void:
 			lus.oogst(b, 0, "klik")
 	ok(k.open_tot == 3 and k.troon_niveau == 3 and not k.ladder_tussen(2, 3, 900.0).is_empty() and lus.groot.contains("FLOOR 3"),
 		"bij %d hoeden gaat verdieping 3 open, de schat zakt mee en de ladder is er" % L.DIEPER[3])
+	_meer(k, lus, L, p)
 	k.free()
 	quit(1 if fout > 0 else 0)
+
+# Punt 8b (Sanne, Daan #481): opwaarderen en Gloop groeien.
+func _meer(k, lus, L, p: Dictionary) -> void:
+	var v: Dictionary = p.val
+	ok(lus.les_op_t == lus.t and lus.goedkoopste_op() == v.plekken[0], "bij verdieping 3 één keer de les 'make it stronger' op de goedkoopste val")
+	ok(lus.doel().begins_with("UPGRADE A TRAP: 80"), "doel na verdieping 3: goedkoopste opwaardering (%s)" % lus.doel())
+	lus.goud = 79
+	ok(not lus.koop(p, "op") and v.lv == 1, "brede valluik naar niveau 2 kost 80 (2 x 20 x 2): met 79 niet")
+	lus.goud = 80
+	ok(lus.koop(p, "op") and v.lv == 2 and lus.goud == 0 and is_equal_approx(v.kans, 0.75) and lus.les_op_t < 0.0,
+		"niveau 2: kans 0,65 naar 0,75, les weg")
+	var g0: int = lus.goud
+	lus.vang(1, v)
+	ok(lus.goud == g0 + 9 + 3 + 2, "brede val op niveau 2 vangt 9 + 3 + 2 goud")
+	lus.goud = 160
+	ok(lus.prijs("op", p) == 160 and lus.koop(p, "op") and v.lv == 3 and is_equal_approx(v.kans, 0.85), "niveau 3 voor 160: kans 0,85")
+	ok(not lus.open_menu(p, false) and lus.opties(p, false).is_empty(), "niveau 3 is het hoogste: geen bordje meer")
+	# een losse stekelput op niveau 3 komt niet boven 95%
+	var q := {}
+	for r in k.plekken:
+		if r.val.is_empty() and r.niveau <= k.open_tot and r.kamer != p.kamer:
+			q = r
+			break
+	lus.goud = 35 + 70 + 140
+	lus.koop(q, "stekels")
+	lus.koop(q, "op")
+	lus.koop(q, "op")
+	ok(q.val.lv == 3 and lus.goud == 0 and is_equal_approx(q.val.kans, 0.95), "stekels 35, niveau 2 voor 70, 3 voor 140: kans hoogstens 0,95")
+	# een opgewaardeerde val smelt niet met een nieuwe buur
+	var buur := {}
+	for r in k.plekken:
+		if r != q and r.kamer == q.kamer and r.val.is_empty():
+			buur = r
+	if not buur.is_empty():
+		lus.goud = 35
+		lus.koop(buur, "stekels")
+		ok(not buur.val.breed and q.val.lv == 3, "een opgewaardeerde val smelt niet met een nieuwe buur")
+	# Gloop groeien aan de troon
+	var gp: Dictionary = lus.gloop_plek()
+	ok(lus.open_menu(gp, false) and lus.menu.opties == ["gloop"] and lus.prijs("gloop", gp) == 100, "troon: bordje Gloop groeien voor 100")
+	lus.goud = 99
+	ok(not lus.koop(gp, "gloop") and lus.gloop_groei == 0, "met 99 groeit Gloop niet")
+	lus.goud = 100 + 200 + 400
+	ok(lus.koop(gp, "gloop") and lus.koop(gp, "gloop") and lus.koop(gp, "gloop") and lus.gloop_groei == 3 and lus.goud == 0,
+		"Gloop groeit 3 keer voor 100, 200 en 400")
+	ok(not lus.open_menu(gp, false) and not lus.koop(gp, "gloop"), "na 3 keer groeit hij niet verder (26 px)")
+	var b = k.bedplekken.filter(func(x): return x.bed)[0]
+	b.hoeden = [{"soort": 2, "t": 999.0}]
+	ok(lus.oogst(b, 0, "klik") and lus.goud == 5 + 6, "oogst na 3 keer groeien: 5 + 3 x 2 goud")

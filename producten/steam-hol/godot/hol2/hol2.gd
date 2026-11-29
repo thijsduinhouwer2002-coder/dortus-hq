@@ -30,6 +30,7 @@ var duur := 0.0
 var log_pad := ""
 var film := false
 var toetsproef := false
+var film_meer := false      # film=3: punt 8b (opwaarderen en Gloop groeien), liefst met hoogte=168
 var film_lus := false       # film=2: het script van de kernlus (#462) in plaats van dat van #401
 var fps := 12
 var zaad := 0
@@ -92,8 +93,9 @@ func _lees_argumenten() -> void:
 			"log": log_pad = kv[1]
 			"zaad": zaad = int(kv[1])
 			"film":
-				film = kv[1] in ["1", "2"]
-				film_lus = kv[1] == "2"
+				film = kv[1] in ["1", "2", "3"]
+				film_lus = kv[1] in ["2", "3"]
+				film_meer = kv[1] == "3"
 			"toetsproef": toetsproef = kv[1] == "1"
 			"schaal": schaal = maxi(1, int(kv[1]))
 			"fps": fps = maxi(4, int(kv[1]))
@@ -209,7 +211,9 @@ func _process(delta: float) -> void:
 	t += delta
 	beelden += 1
 	if film:
-		if film_lus:
+		if film_meer:
+			FILM.stap_meer(self)
+		elif film_lus:
 			FILM.stap_lus(self)
 		else:
 			FILM.stap(self)
@@ -249,6 +253,9 @@ func _process(delta: float) -> void:
 		if p.t > 0.5:
 			poef.erase(p)
 	lus.werk(delta, gloop)
+	if gloop.groei != lus.gloop_groei:
+		gloop.groei = lus.gloop_groei
+		gloop.groei_t = gloop.t
 	if lus.veranderd:
 		lus.veranderd = false
 		kaart.queue_redraw()
@@ -340,7 +347,11 @@ func _klik(p: Vector2) -> void:
 		log_regel("HOL2 klik op Gloop (in het echte spel opent dit zijn kaartje; sturen gaat met de stuurknop)")
 		return
 	if MUIS.op_troon(self, p):
-		log_regel("HOL2 klik op de troon (in het echte spel opent dit het kaartje van Gloop)")
+		# 8b: de troon opent het bordje om Gloop te laten groeien (in het echte spel zit dit op zijn kaartje)
+		if lus.open_menu(lus.gloop_plek(), false):
+			log_regel("HOL2 klik op de troon: bordje Gloop groeien (%d)" % lus.prijs("gloop", {}))
+		else:
+			log_regel("HOL2 klik op de troon (Gloop is al zo groot als hij kan)")
 		return
 	var n: int = kaart.niveau_bij(p.y)
 	log_regel("HOL2 klik op %d,%d: niveau %d" % [int(p.x), int(p.y), n])

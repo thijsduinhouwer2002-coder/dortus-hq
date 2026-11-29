@@ -22,6 +22,14 @@ const MENU_DUUR := 5.0
 const HELD_MIN := 8.0       # s tussen twee helden (GOK, met de koper vastgezet op 8 tot 13)
 const HELD_MAX := 13.0
 const ZEKER := 30.0         # s zonder vangst, dan valt de volgende held zeker (zoals main, #134)
+# Punt 8b (Sanne, Daan #481): na verdieping 3 iets om te kopen. Opwaarderen: niveau 2 kost 2x en niveau 3 4x de
+# bouwprijs (brede val het dubbele), per niveau +10 procentpunt vangkans (hoogstens 95%) en +2 goud per vangst.
+# Gloop groeien aan de troon: 100, 200, 400, per groei +2 goud per oogst en 2 spelpx groter (20 tot 26).
+const OP_KEER := {2: 2, 3: 4}
+const OP_KANS := 0.10
+const OP_GOUD := 2
+const GLOOP_PRIJS := [100, 200, 400]
+const GLOOP_OOGST := 2
 const HELD_START := 120.0   # in de eerste 2 minuten komen ze vaker (om de 4 tot 7 s), zodat je eerste val snel iets doet
 
 func held_wacht(rng: RandomNumberGenerator) -> float:
@@ -41,6 +49,9 @@ var geoogst: Array = []     # [t]
 var open_t: Dictionary = {} # verdieping: t
 var vang_t := 0.0
 var flits: Dictionary = {}  # laatste koop {plek, bed, t}: lus_teken.gd tekent er kort een gouden rand om (Daan #468 kan 4)
+var gloop_groei := 0        # 0 tot 3 (punt 8b)
+var groei_t := -100.0       # wanneer Gloop voor het laatst groeide: hij springt één keer blij
+var les_op_t := -100.0      # één keer bij verdieping 3: "Click a trap to make it stronger." (8b), tot de eerste opwaardering
 var veranderd := false     # het vaste beeld van het hol moet opnieuw (koop of dieper), hol2.gd bakt dan opnieuw
 
 func maak(k) -> void:
@@ -57,8 +68,12 @@ func maak(k) -> void:
 # ---- bouwen ----
 
 func opties(plek: Dictionary, bed: bool) -> Array:
+	if plek.get("gloop", false):
+		return ["gloop"] if gloop_groei < GLOOP_PRIJS.size() else []
 	if bed:
 		return ["bed"] if not plek.bed else []
+	if not plek.val.is_empty():
+		return ["op"] if plek.val.get("lv", 1) < 3 else []
 	return ["luik", "stekels"] if plek.val.is_empty() and plek.niveau <= kaart.open_tot else []
 
 func open_menu(plek: Dictionary, bed: bool) -> bool:
@@ -68,7 +83,30 @@ func open_menu(plek: Dictionary, bed: bool) -> bool:
 	menu = {"plek": plek, "bed": bed, "opties": o, "t": t}
 	return true
 
+# De prijs van een keuze in het bordje: bouwen (vast), opwaarderen (naar het volgende niveau) of Gloop groeien.
+func prijs(soort: String, plek: Dictionary) -> int:
+	match soort:
+		"op":
+			var v: Dictionary = plek.val
+			var lv: int = v.get("lv", 1)
+			if lv >= 3:
+				return 999999
+			return PRIJS[v.soort] * OP_KEER[lv + 1] * (2 if v.breed else 1)
+		"gloop":
+			return GLOOP_PRIJS[gloop_groei] if gloop_groei < GLOOP_PRIJS.size() else 999999
+	return PRIJS[soort]
+
+# Het bordje bij de troon (8b): Gloop groeien. Het is een nep-plek op de vloer bij de troon.
+func gloop_plek() -> Dictionary:
+	return {"x": kaart.troon_x - 6, "niveau": kaart.troon_niveau, "gloop": true, "val": {}, "bed": false}
+
+func vang_kans(v: Dictionary) -> float:
+	var k: float = KANS[v.soort] + (BREED_KANS if v.breed else 0.0) + OP_KANS * (v.get("lv", 1) - 1)
+	return minf(0.95, k)
+
 func koop(plek: Dictionary, soort: String) -> bool:
+	if soort in ["op", "gloop"]:
+		return _koop_meer(plek, soort)
 	if goud < PRIJS[soort]:
 		return false
 	if soort == "bed":
@@ -79,7 +117,7 @@ func koop(plek: Dictionary, soort: String) -> bool:
 		if not plek.val.is_empty() or plek.niveau > kaart.open_tot:
 			return false
 		var v := {"x": plek.x + 2, "niveau": plek.niveau, "soort": soort, "open": 0.0, "kans": KANS[soort],
-			"w": 12, "breed": false, "plekken": [plek]}
+			"w": 12, "breed": false, "plekken": [plek], "lv": 1}
 		plek.val = v
 		kaart.vallen.append(v)
 		_smelt(plek)
@@ -93,6 +131,33 @@ func koop(plek: Dictionary, soort: String) -> bool:
 	log_f.call("HOL2 koop %s op %s x %d (goud %d)" % [soort, "tuin" if soort == "bed" else "verdieping %d" % plek.niveau, plek.x, goud])
 	return true
 
+# Opwaarderen of Gloop groeien (8b): zelfde bordje, zelfde gouden flits.
+func _koop_meer(plek: Dictionary, soort: String) -> bool:
+	if opties(plek, false).is_empty():
+		return false
+	var pr := prijs(soort, plek)
+	if goud < pr:
+		return false
+	goud -= pr
+	var wat := ""
+	if soort == "gloop":
+		gloop_groei += 1
+		groei_t = t
+		wat = "gloop groeit naar %d px" % (20 + 2 * gloop_groei)
+	else:
+		var v: Dictionary = plek.val
+		v.lv = v.get("lv", 1) + 1
+		v.kans = vang_kans(v)
+		les_op_t = -100.0
+		wat = "%s%s op verdieping %d x %d naar niveau %d (kans %d%%)" % ["brede " if v.breed else "", v.soort, v.niveau,
+			v.x, v.lv, roundi(v.kans * 100.0)]
+	veranderd = true
+	gekocht.append([t, soort])
+	flits = {"plek": plek.val.plekken[0] if soort == "op" else plek, "bed": false, "t": t, "gloop": soort == "gloop"}
+	menu = {}
+	log_f.call("HOL2 koop %s (goud %d)" % [wat, goud])
+	return true
+
 # Twee dezelfde vallen naast elkaar in één kamer worden één brede val met één luik over beide plekken.
 func _smelt(plek: Dictionary) -> void:
 	for p in kaart.plekken:
@@ -100,13 +165,13 @@ func _smelt(plek: Dictionary) -> void:
 			continue
 		var a: Dictionary = p.val
 		var b: Dictionary = plek.val
-		if a.breed or a.soort != b.soort:
+		if a.breed or a.soort != b.soort or a.get("lv", 1) > 1:   # een opgewaardeerde val smelt niet (8b)
 			continue
 		kaart.vallen.erase(a)
 		kaart.vallen.erase(b)
 		var x0: int = mini(p.x, plek.x)
 		var v := {"x": x0 + 2, "niveau": plek.niveau, "soort": b.soort, "open": 0.0,
-			"kans": minf(0.95, KANS[b.soort] + BREED_KANS), "w": 2 * kaart.PLEK - 4, "breed": true, "plekken": [p, plek]}
+			"kans": minf(0.95, KANS[b.soort] + BREED_KANS), "w": 2 * kaart.PLEK - 4, "breed": true, "plekken": [p, plek], "lv": 1}
 		p.val = v
 		plek.val = v
 		kaart.vallen.append(v)
@@ -116,7 +181,7 @@ func _smelt(plek: Dictionary) -> void:
 # ---- vangen en de hoed ----
 
 func vang(soort_hoed: int, val: Dictionary) -> void:
-	goud += GOUD_VANG + (GOUD_BREED if val.get("breed", false) else 0)
+	goud += GOUD_VANG + (GOUD_BREED if val.get("breed", false) else 0) + OP_GOUD * (val.get("lv", 1) - 1)
 	vang_t = t
 	kaart.zeker = false
 	var bed = vrij_bed()
@@ -151,7 +216,7 @@ func oogst(bed: Dictionary, i: int, door: String) -> bool:
 		return false
 	var h: Dictionary = bed.hoeden[i]
 	bed.hoeden.remove_at(i)
-	goud += OOGST
+	goud += OOGST + GLOOP_OOGST * gloop_groei
 	hoeden.append(h.soort)
 	geoogst.append(t)
 	if les in [2, 3]:
@@ -168,6 +233,8 @@ func _dieper() -> void:
 			kaart.troon_niveau = v   # de schat zakt mee: helden lopen langer en langs meer vallen
 			open_t[v] = t
 			groot = "FLOOR %d IS OPEN!" % v
+			if v == 3:
+				les_op_t = t
 			groot_t = t
 			log_f.call("HOL2 dieper: verdieping %d open bij %d hoeden" % [v, hoeden.size()])
 
@@ -200,7 +267,22 @@ func doel() -> String:
 	for v in DIEPER:
 		if kaart.open_tot == v - 1 and v <= kaart.n_verd:
 			return "%d/%d HATS: DIG DEEPER" % [hoeden.size(), DIEPER[v]]
-	return "BUILD MORE TRAPS"
+	# na verdieping 3 (8b): het goedkoopste wat je nog niet kunt betalen (concept, tekst is van Thijs)
+	var op := goedkoopste_op()
+	var g := prijs("gloop", {})
+	if op.is_empty() and g > 99999:
+		return "BUILD MORE TRAPS"
+	if not op.is_empty() and prijs("op", op) <= g:
+		return "UPGRADE A TRAP: %d" % prijs("op", op)
+	return "GROW GLOOP: %d" % g
+
+# De val met de goedkoopste volgende opwaardering (een plek ervan), of {}.
+func goedkoopste_op() -> Dictionary:
+	var beste := {}
+	for v in kaart.vallen:
+		if v.get("lv", 1) < 3 and (beste.is_empty() or prijs("op", v.plekken[0]) < prijs("op", beste)):
+			beste = v.plekken[0]
+	return beste
 
 # Hoe vaak een held over deze plek loopt: 0, 1 of 2 (van links en van rechts binnen); voor de pijl en de koper.
 func route(plek: Dictionary) -> int:
@@ -256,7 +338,7 @@ func beste_plek(soort: String) -> Dictionary:
 			continue
 		var s: float = r * 10.0 + p.niveau * 3.0
 		for q in kaart.plekken:
-			if q != p and q.kamer == p.kamer and not q.val.is_empty() and not q.val.breed and q.val.soort == soort:
+			if q != p and q.kamer == p.kamer and not q.val.is_empty() and not q.val.breed and q.val.soort == soort and q.val.get("lv", 1) == 1:
 				s += 15.0
 		s -= absf(p.x - kaart.troon_x) / 1000.0
 		if s > score:

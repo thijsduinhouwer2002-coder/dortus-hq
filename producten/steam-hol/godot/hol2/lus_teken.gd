@@ -101,9 +101,11 @@ static func klik(s, p: Vector2) -> bool:
 		s.log_regel("HOL2 keuzebordje open op %s x %d" % ["tuin" if v.bed else "verdieping %d" % v.plek.niveau, v.plek.x])
 	return true
 
+# Een lege plek, een val die nog hoger kan (8b) of een leeg bedplekje onder p.
 static func _vak_onder(s, p: Vector2) -> Dictionary:
 	for q in s.kaart.plekken:
-		if q.niveau <= s.kaart.open_tot and q.val.is_empty() and plek_rect(s, q).grow(1).has_point(p):
+		var vrij: bool = q.val.is_empty() or q.val.get("lv", 1) < 3
+		if q.niveau <= s.kaart.open_tot and vrij and plek_rect(s, q).grow(1).has_point(p):
 			return {"plek": q, "bed": false}
 	for b in s.kaart.bedplekken:
 		if not b.bed and bed_rect(s, b).grow(1).has_point(p):
@@ -163,7 +165,8 @@ static func _teken_menu(s, laag: CanvasItem) -> void:
 	for i in lus.menu.opties.size():
 		var soort: String = lus.menu.opties[i]
 		var c := cel_rect(s, i)
-		var kan: bool = lus.goud >= lus.PRIJS[soort]
+		var pr: int = lus.prijs(soort, lus.menu.plek)
+		var kan: bool = lus.goud >= pr
 		var mod := Color(1, 1, 1, 1.0 if kan else 0.35)
 		var ic := c.position + Vector2(3, 2)
 		match soort:
@@ -172,10 +175,24 @@ static func _teken_menu(s, laag: CanvasItem) -> void:
 			"bed":
 				laag.draw_rect(Rect2(ic + Vector2(0, 2), Vector2(12, 4)), Color8(58, 38, 28))
 				laag.draw_rect(Rect2(ic + Vector2(0, 1), Vector2(12, 1)), Color8(110, 78, 50))
+			"op":   # de val met de stippen van het volgende niveau erboven en een pijl omhoog (8b)
+				var v: Dictionary = lus.menu.plek.val
+				if v.soort == "luik":
+					_luik_icoon(laag, ic + Vector2(0, 1))
+				else:
+					BORD._tegel(s, laag, "stekels", ic + Vector2(0, 1))
+				BORD.stippen(laag, ic.x + 6, ic.y - 1, v.get("lv", 1) + 1)
+			"gloop":   # Gloop klein met een pijl omhoog (8b)
+				var gi: Dictionary = s.info.gloop
+				laag.draw_texture_rect_region(s.tex_fig.gloop, Rect2(ic + Vector2(-1, -3), Vector2(10, 10)),
+					Rect2(gi.anker_x - 9, gi.h - 18, 18, 18))
+				for j in 3:
+					laag.draw_rect(Rect2(ic + Vector2(12 - j, j - 2), Vector2(1 + 2 * j, 1)), GOUD)
+				laag.draw_rect(Rect2(ic + Vector2(12, 1), Vector2(1, 4)), GOUD)
 		var muis: Vector2 = s.muis_scherm + Vector2(0, roundf(s.scroll))
 		if c.has_point(muis):
 			laag.draw_rect(Rect2(c.position + Vector2(0.5, 0.5), c.size - Vector2.ONE), GOUD, false, 1.0)
-		var prijs := str(lus.PRIJS[soort])
+		var prijs := str(pr)
 		var px: float = c.position.x + (CEL.x - (3 + breedte(prijs))) / 2.0
 		laag.draw_texture_rect_region(s.tex_tegels, Rect2(px, c.position.y + 10, 2, 2), BORD._rect("munt", s), mod)
 		tekst(laag, prijs, Vector2(px + 3, c.position.y + 8), Color(GOUD, mod.a) if kan else Color(LICHT, 0.4))
@@ -206,6 +223,14 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 					if lus.rijp(b.hoeden[i]) and doel.size == Vector2.ZERO:
 						doel = hoed_rect(s, b, i)
 			txt = "CLICK THE HAT TO HARVEST."
+		0:   # 8b: één keer bij verdieping 3, tot je iets opwaardeert of na 30 s
+			if lus.t - lus.les_op_t > 30.0:
+				return
+			var op: Dictionary = lus.goedkoopste_op()
+			if op.is_empty():
+				return
+			doel = plek_rect(s, op)
+			txt = "CLICK A TRAP TO MAKE IT STRONGER."
 	if doel.size == Vector2.ZERO or not lus.menu.is_empty():
 		return
 	laag.draw_rect(Rect2(doel.position - Vector2(0.5, 0.5), doel.size + Vector2.ONE), GOUD, false, 1.0)

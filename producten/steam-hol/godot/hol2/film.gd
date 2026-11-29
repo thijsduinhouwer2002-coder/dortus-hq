@@ -110,3 +110,63 @@ static func stap_lus(s) -> void:
 			var soort := 1 if lus.goud >= lus.PRIJS.stekels and q.niveau == 2 and s.kaart.vallen.size() > 3 else 0
 			s.muis_film = LT.cel_rect(s, soort).get_center()
 			s.set_meta("film_volgend", s.t + 1.2)
+
+# film=3 (8b): verdieping 3 staat open; op verdieping 1 drie valluiken naast elkaar op niveau 1, 2 en 3, op verdieping 2
+# drie stekelputten zo. Dan klikt de muis een vierde val aan en waardeert hem op, en daarna de troon: Gloop groeit.
+static func stap_meer(s) -> void:
+	var lus = s.lus
+	var LT = s.LUS_T
+	var k = s.kaart
+	if s.film_stap == 0 and s.t >= 1.0:
+		lus.les = 0
+		while lus.hoeden.size() < lus.DIEPER[3]:
+			lus.hoeden.append(lus.hoeden.size() % 10)
+		lus._dieper()
+		s.gloop.zet(k, k.troon_niveau, k.troon_x - 30)
+		lus.goud = 5000
+		for n in [1, 2]:
+			var rij: Array = []
+			for p in k.plekken:
+				if p.niveau == n and not rij.any(func(q): return q.kamer == p.kamer):
+					rij.append(p)
+			rij.sort_custom(func(a, b): return a.x < b.x)
+			for i in mini(4, rij.size()):
+				lus.koop(rij[i], "luik" if n == 1 else "stekels")
+				for j in (i if i < 3 else 0):
+					lus.koop(rij[i], "op")
+			if n == 1:
+				s.set_meta("film_plek", rij[3] if rij.size() > 3 else rij[0])
+		lus.goud = 130
+		lus.les_op_t = -100.0
+		lus.flits = {}
+		s.log_regel("HOL2 film 8b: verdieping 1 en 2 met niveau 1, 2, 3 naast elkaar")
+		s.film_stap = 1
+	elif s.film_stap == 1 and s.t >= 4.0:
+		s.muis_film = LT.plek_rect(s, s.get_meta("film_plek")).get_center() - Vector2(0, roundf(s.scroll))
+		s.film_stap = 2
+	elif s.film_stap == 2 and s.t >= 5.0:
+		s._klik(s.muis_film + Vector2(0, roundf(s.scroll)))
+		s.film_stap = 3
+	elif s.film_stap == 3 and s.t >= 6.5:
+		s.muis_film = LT.cel_rect(s, 0).get_center() - Vector2(0, roundf(s.scroll))
+		s.film_stap = 4
+	elif s.film_stap == 4 and s.t >= 8.0:
+		s._klik(s.muis_film + Vector2(0, roundf(s.scroll)))
+		s.muis_film = Vector2(-1, -1)
+		lus.goud = 130
+		s.film_stap = 5
+	elif s.film_stap == 5 and s.t >= 11.0:
+		var tv: float = k.voet_y(k.troon_niveau)
+		s.muis_film = Vector2(k.troon_x, tv - 8 - roundf(s.scroll))
+		s.film_stap = 6
+	elif s.film_stap == 6 and s.t >= 12.0:
+		s._klik(s.muis_film + Vector2(0, roundf(s.scroll)))
+		s.film_stap = 7
+	elif s.film_stap == 7 and s.t >= 13.5:
+		s.gloop.zet(k, k.troon_niveau, k.troon_x - 40)   # Gloop naast de troon, zodat je hem ziet groeien
+		s.muis_film = LT.cel_rect(s, 0).get_center() - Vector2(0, roundf(s.scroll))
+		s.film_stap = 8
+	elif s.film_stap == 8 and s.t >= 15.0:
+		s._klik(s.muis_film + Vector2(0, roundf(s.scroll)))
+		s.muis_film = Vector2(-1, -1)
+		s.film_stap = 9
