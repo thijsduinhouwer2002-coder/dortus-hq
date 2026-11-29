@@ -294,6 +294,7 @@ def haak(rauw, h, lagen=False):
     # labels zoals op het GESLAAGDE hoofdbeeld robot-uit-labels; punten per beeld afgelezen (HAAK_LABELS, json
     # {"tekst": [x, y]}), want het goud zit niet op een vaste plek van één deel
     for tekst, (px, py) in json.loads(os.environ.get("HAAK_LABELS", "{}")).items():
+        px, py = W / 2 + (px - W / 2) * z, H / 2 + (py - H / 2) * z   # punt zoomt mee met de achtergrond
         bb = d.textbbox((0, 0), tekst, font=F_PIL)
         bw, bh = bb[2] - bb[0] + 40, 58
         bx, by = int(px + 120), int(py - bh / 2)
