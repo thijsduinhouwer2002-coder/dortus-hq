@@ -64,8 +64,8 @@ static func teken_leven(s) -> void:
 		laag.draw_rect(Rect2(c + Vector2(0, -2), Vector2(1, 5)), GOUD)
 	var f := int(s.t * 3.0) % 2
 	for p in k.fakkels:
-		if p.y < boven or p.y > onder:
-			continue
+		if p.y < boven or p.y > onder or p.y > k.voet_y(k.open_tot):
+			continue   # geen zwevende fakkels in een dichte verdieping (Sanne #497)
 		_tegel(s, laag, "fakkel%d" % f, p)
 	# hoedenstapel naast de troon: elke held die viel, is een hoed erbij
 	var hi: Dictionary = s.info.hoeden

@@ -339,6 +339,7 @@ func _kernlus() -> void:
 	load("res://systemen/toetsen/hol2_bordje.gd").toets(self, k, lus, p)   # #532: bordje en les-kader
 	load("res://systemen/toetsen/hol2_rand.gd").toets(self, k, lus)        # #545: les, bordje en tuin in beeld
 	load("res://systemen/toetsen/hol2_voet.gd").toets(self, k, lus)        # #497: voetstapjes waar helden lopen
+	load("res://systemen/toetsen/hol2_sier.gd").toets(self, k, lus)        # #497: warm licht en leven (Iris #565 mooi)
 	_meer(k, lus, L, p)
 	k.free()
 	quit(1 if fout > 0 else 0)

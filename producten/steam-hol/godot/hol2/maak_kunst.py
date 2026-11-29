@@ -51,10 +51,11 @@ info["hoeden"] = figuur("hoeden", 5, 5)
 P = {
     "lucht": (0, 0, 0, 0),
     "gras1": (70, 132, 58), "gras2": (98, 162, 70), "gras3": (52, 100, 48), "gras4": (138, 190, 90),
-    "aarde1": (74, 52, 38), "aarde2": (90, 64, 46), "aarde3": (58, 40, 30), "aarde4": (108, 78, 54),
-    "wand1": (66, 60, 66), "wand2": (82, 74, 80), "wand3": (50, 46, 52), "voeg": (38, 34, 40),
+    "aarde1": (92, 62, 42), "aarde2": (108, 74, 50), "aarde3": (74, 50, 34), "aarde4": (126, 88, 58),
+    # warme zandsteen in de kamers (Sanne #497, Iris #565: "too dark, empty"); was grijs 66,60,66
+    "wand1": (138, 108, 86), "wand2": (156, 124, 98), "wand3": (120, 92, 74), "voeg": (94, 70, 56),
     "vloer1": (104, 76, 52), "vloer2": (128, 94, 62), "vloer3": (78, 56, 40),
-    "hout1": (140, 98, 58), "hout2": (104, 70, 42), "staal1": (176, 180, 188), "staal2": (118, 122, 132),
+    "hout1": (204, 156, 92), "hout2": (70, 44, 28), "staal1": (176, 180, 188), "staal2": (118, 122, 132),
     "goud1": (246, 204, 76), "goud2": (214, 158, 46), "goud3": (150, 100, 30),
     "vuur1": (255, 214, 96), "vuur2": (240, 128, 44), "rood": (170, 52, 52), "paars": (120, 70, 140),
     "bloem1": (232, 96, 120), "bloem2": (240, 220, 110), "bloem3": (150, 160, 240), "zwart": (20, 16, 20),
@@ -79,6 +80,7 @@ t = nieuw(16, 16); ImageDraw.Draw(t).rectangle((0, 0, 15, 15), fill=P["aarde1"])
 ruis(t, (0, 0, 16, 16), ["aarde2", "aarde3", "aarde4"], 0.28); tegels["aarde"] = t
 # wand van een kamer 16x8 (stenen)
 t = nieuw(16, 8); d = ImageDraw.Draw(t); d.rectangle((0, 0, 15, 7), fill=P["wand1"])
+for y in (0, 4): d.line((0, y, 15, y), fill=(170, 138, 110))   # lichte bovenkant van elke steen
 for y in (3, 7): d.line((0, y, 15, y), fill=P["voeg"])
 for x, y0 in ((5, 0), (13, 0), (1, 4), (9, 4)): d.line((x, y0, x, y0 + 2), fill=P["voeg"])
 ruis(t, (0, 0, 16, 8), ["wand2", "wand3"], 0.18); tegels["wand"] = t

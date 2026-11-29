@@ -12,6 +12,7 @@ const BALK := 4
 const LAD_B := 7
 const PLEK := 16         # breedte van een bouwplek; een brede val is er twee (#462)
 const BED_B := 16
+const SIER := preload("res://hol2/sier.gd")
 
 var breed := 1920
 var n_verd := 3          # verdiepingen onder de tuin (de derde zie je alleen door te schuiven)
@@ -144,10 +145,10 @@ func _draw() -> void:
 	_vul("aarde", Rect2(0, TUIN, breed, onder - TUIN))
 	for v in range(1, n_verd + 1):
 		var y0 := voet_y(v) - VERD
-		draw_rect(Rect2(0, y0, breed, VERD), Color(0.16, 0.11, 0.09, 0.55))
+		draw_rect(Rect2(0, y0, breed, VERD), Color(0.16, 0.11, 0.09, 0.4))
 	for v in range(open_tot + 1, n_verd + 1):
 		# dichte verdieping: dichte aarde, nog geen kamers of ladders (gaat open bij 38 of 80 hoeden, lus.DIEPER)
-		draw_rect(Rect2(0, voet_y(v) - VERD, breed, VERD), Color(0.07, 0.05, 0.05, 0.6))
+		draw_rect(Rect2(0, voet_y(v) - VERD, breed, VERD), Color(0.07, 0.05, 0.05, 0.45))
 	for k in kamers:
 		if k.niveau > open_tot:
 			continue
@@ -156,6 +157,7 @@ func _draw() -> void:
 		draw_rect(Rect2(k.x0 - 2, y0 - 1, 2, VERD - 2), Color8(92, 66, 44))
 		draw_rect(Rect2(k.x1, y0 - 1, 2, VERD - 2), Color8(92, 66, 44))
 		draw_rect(Rect2(k.x0 - 2, y0 - 2, k.x1 - k.x0 + 4, 2), Color8(78, 56, 40))
+	SIER.teken(self)   # warm licht, mos, vlaggen, flesjes, tonnen, wortels (Sanne #497, Iris #565 mooi)
 	# vloeren (balken)
 	_vul("vloer", Rect2(0, TUIN, breed, MAAI))
 	for v in range(1, n_verd + 1):
@@ -188,8 +190,8 @@ func _draw() -> void:
 			_stippel(Rect2(b.x + 1, TUIN - 9, BED_B - 2, 9))
 
 func _stippel(r: Rect2) -> void:
-	draw_rect(r, Color(0.55, 0.55, 0.58, 0.16))
-	var k := Color(0.78, 0.78, 0.8, 0.55)
+	draw_rect(r, Color(0.2, 0.12, 0.08, 0.3))   # donker vak met lichte stippen: leesbaar op de warme wand (#497)
+	var k := Color(1.0, 0.93, 0.78, 0.85)
 	var x := r.position.x
 	while x < r.end.x:
 		draw_rect(Rect2(x, r.position.y, 1, 1), k)

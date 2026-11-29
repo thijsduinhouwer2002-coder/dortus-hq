@@ -63,6 +63,8 @@ static func hoed_rect(s, b: Dictionary, i: int) -> Rect2:
 # Het keuzebordje: boven de plek in de verdieping; in de tuin rechts naast het bed en onder de klikgrens van 8 spelpx.
 static func menu_rect(s) -> Rect2:
 	var m: Dictionary = s.lus.menu
+	if not m.has("opties"):
+		return Rect2()   # geen bordje open (film=3 op hoogte 120 en 216 gaf hier een SCRIPT ERROR, Sanne #497)
 	var n: int = m.opties.size()
 	var w: float = n * CEL.x + 2
 	var r: Rect2
