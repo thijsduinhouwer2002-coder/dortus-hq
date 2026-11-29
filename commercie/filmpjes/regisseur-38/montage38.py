@@ -28,9 +28,10 @@ ZINNEN = [
     ("2", ["Pro reads the", "Mixamo bone names"]),
     ("3", ["Click it, then", "Figure from rig"], 1420),   # bovenin zat de band over de knop Figure from rig
     ("4", ["A joint at every shoulder,", "elbow, hip and knee"]),
-    ("5+2.3", ["Exploded view:", "every part on its own"]),
-    ("6+1.8", ["Ball joints and hinges", "with end stops"]),
-    ("7+0.6", ["Print the Fit test first:", "every printer is different"]),
+    ("5", ["Zoom in", "on the hip"]),                            # ronde 2: kaart 4 niet langer dan nodig (C2)
+    ("@uiteen", ["Exploded view:", "every part on its own"]),   # ronde 2: op de echte klik (film.json delen)
+    ("@vol", ["A ball joint in each", "hip and shoulder"]),       # Daan #563 C5: geen "end stops" zonder beeld
+    ("7", ["Print the Fit test first:", "every printer is different"]),
 ]
 BOVEN = [r for z in ZINNEN for r in z[1]]
 SLOT = ["Click Joints Pro,", "add-on for Blender"]
@@ -133,11 +134,37 @@ def muis_lees(opn):
     return muis
 
 
+INZET = {"van": -1, "tot": -1, "vak": None}   # ronde 2 (Daan #563 C2): de lijst met gewrichten 1 s groot uitgesneden
+INZET_Y = 1010
+
+
+def inzet(im, i, pl, m):
+    """Uitsnede van de echte zijbalk (het vak uit film.json lijst_inzet, met de muis erin) ±1,9 keer groot in het midden."""
+    x, y, b, h = INZET["vak"]
+    b -= 50   # rechts zit alleen de lege schuifbalk
+    uit = im.crop((x, y, x + b, y + h))
+    if m is not None and x <= m[0] < x + b and y <= m[1] < y + h:
+        uit.paste(pl, (m[0] - 2 - x, m[1] - 2 - y), pl)
+    f = min(1.9, 1000 / b, 820 / h)
+    uit = uit.resize((int(b * f), int(h * f)), Image.LANCZOS)
+    a = min(1.0, (i - INZET["van"] + 1) / 4.0, (INZET["tot"] - i) / 4.0)
+    ox, oy = (W - uit.width) // 2, INZET_Y - uit.height // 2
+    rand = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(rand).rounded_rectangle((ox - 10, oy - 10, ox + uit.width + 10, oy + uit.height + 10), radius=18,
+                                           fill=(255, 255, 255, int(235 * a)))
+    im.paste(rand, (0, 0), rand)
+    masker = Image.new("L", uit.size, int(255 * a))
+    im.paste(uit, (ox, oy), masker)
+
+
 def beeld(b, i, n, muis, laatst, boven, slot, pl):
     """boven: lijst (van_beeld, tot_beeld, laag)."""
     im = Image.frombytes("RGB", (W, H), b)
     m = muis.get(i, laatst)
-    if m is not None:
+    in_inzet = bool(INZET["vak"]) and INZET["van"] <= i < INZET["tot"]
+    if in_inzet:
+        inzet(im, i, pl, m)
+    if m is not None and not in_inzet:
         if KRUIS[0] <= i < KRUIS[1]:
             im.paste(KR, (m[0] - 22, m[1] - 22), KR)
         else:
@@ -184,6 +211,9 @@ def main():
     film = json.loads((opn / "film.json").read_text())
     if len(film.get("kruis", [])) == 2:
         KRUIS[:] = film["kruis"]
+    if film.get("lijst_inzet"):
+        t0, t1, vak = film["lijst_inzet"]
+        INZET.update(van=int(round(t0 * FPS)), tot=int(round(t1 * FPS)), vak=vak)
     n = int(round(film["delen"]["eind"] * FPS))
     eind = Image.open(sys.argv[8]).convert("RGB").resize((W, H), Image.LANCZOS)
     NE = int(round(EIND_SEC * FPS))
@@ -192,6 +222,8 @@ def main():
     slot, pl = slot_laag(naam), pijl()
     d = {str(z["nr"]): z["begin"] for z in stappen}
     def tijd_van(k):
+        if k.startswith("@"):
+            return film["delen"][k[1:]]
         for teken in "+-":
             if teken in k[1:]:
                 naam_, _, s_ = k.rpartition(teken)

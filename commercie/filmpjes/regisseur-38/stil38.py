@@ -7,14 +7,14 @@ import json
 import os
 import sys
 
-STAPPEN = [
+STAPPEN = [   # ronde 2 na Daan #563
     (0.0, 3.0),    # 1 hook; dubbelklik op robot.fbx in de bestandskiezer op 0,35 s, de hand draait naar de figuur
     (3.0, 5.6),    # 2 botnamen mixamorig: in beeld, de muis wijst schouder en knie aan
-    (5.6, 8.6),    # 3 klik op de figuur, klik Figure from rig (kaart onderin, de knop bovenin blijft vrij)
-    (8.6, 13.1),   # 4 zijbalk omlaag scrollen, muis langs de lijst met 9 gewrichten, terug omhoog (proef 3: 4,5 s)
-    (13.1, 16.1),  # 5 klik Exploded view, de hand draait rond
-    (16.1, 20.1),  # 6 heup naar het midden en inzoomen op kogel
-    (20.1, 23.1),  # 7 eerlijkheid: Fit test eerst
+    (5.6, 8.4),    # 3 klik op de figuur, klik Figure from rig (kaart onderin, de knop bovenin blijft vrij)
+    (8.4, 12.3),   # 4 snel naar de lijst (montage snijdt hem 1 s groot uit), snel terug (C2)
+    (12.3, 17.6),  # 5 heup naar het midden, wiel dichtbij, dan klik Exploded view: het been komt los (C3, C4)
+    (17.6, 21.2),  # 6 N: zijbalk weg, weergave vult de breedte, de hand draait om de heup (C1)
+    (21.2, 24.2),  # 7 eerlijkheid: Fit test eerst
 ]
 
 

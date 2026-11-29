@@ -185,11 +185,11 @@ def klik(k=1):
     film["kliks"].append(round(tijd(), 3))
 
 
-def wiel(omhoog, keer):
+def wiel(omhoog, keer, beelden=2):
     for _ in range(keer):
         klik(4 if omhoog else 5)
         film["kliks"].pop()
-        yield 1.0 / FPS * 2
+        yield 1.0 / FPS * beelden
 
 
 def sleep_middel(dx, dy, duur):
@@ -693,7 +693,7 @@ def verloop():
     w = rect("WINDOW")
     xzet(w[0] + int(w[2] * 0.62), w[1] + int(w[3] * 0.55))
     yield 0.6
-    GROOT = int(os.environ.get("CJ_GROOT", "300"))
+    GROOT = int(os.environ.get("CJ_GROOT", "480"))   # ronde 2: 30 mm rond de heup (Daan #563 C4)
     ok = yield from importeer()
     if not K["rec"]:
         begin_opname()
@@ -775,56 +775,82 @@ def verloop():
     else:
         film["vangnet"].append("geen zichtbaar deel")
     teken()
-    # stap 4: de lijst staat onder Figure joints, onder de rand van het scherm: de hand scrolt de zijbalk
-    # omlaag met het wiel, loopt langs de regels en scrolt weer terug naar boven (Exploded view).
+    # stap 4 (ronde 2, Daan #563 C2): snel naar de lijst (1 tik per beeld), 1,1 s stil zodat de montage hem groot
+    # kan uitsnijden (film["lijst_inzet"]), en snel weer terug naar boven (Exploded view).
     yield from op(4, 0.0)
     u = rect("UI")
-    yield from naar(u[0] + int(u[2] * 0.55), u[1] + int(u[3] * 0.6), 0.35)
+    yield from naar(u[0] + int(u[2] * 0.55), u[1] + int(u[3] * 0.6), 0.25)
     gescrold = 0
     eerste = None
-    for _ in range(5):
-        yield from wiel(False, 6)
-        gescrold += 6
+    for _ in range(8):
+        yield from wiel(False, 4, 1)
+        gescrold += 4
         teken()
         eerste = ocr(f"{len(lijst)} joints")
-        if eerste and eerste[1] < u[1] + u[3] * 0.62:
+        if eerste and eerste[1] < u[1] + u[3] * 0.5:
             break
     film["metingen"]["lijst_ocr"] = eerste
     film["metingen"]["gescrold"] = gescrold
     if eerste:
-        yield from naar(eerste[0] - 60, eerste[1], 0.35)
-        yield 0.15
-        yield from naar(eerste[0] - 60, min(u[1] + u[3] - 20, eerste[1] + 44 * max(1, len(lijst)) + 40), 1.3,
-                        boog=0.1)
+        t_in = tijd()
+        yield from naar(eerste[0] - 40, eerste[1] + 22 * max(1, len(lijst)), 0.4)
+        yield 0.9
+        film["lijst_inzet"] = [round(t_in, 3), round(tijd(), 3),
+                               [u[0], max(0, eerste[1] - 36), u[2], 44 * max(1, len(lijst)) + 84]]
     else:
         film["vangnet"].append("lijst")
-    yield 0.2
-    yield from wiel(True, gescrold + 4)
+    yield from wiel(True, gescrold + 4, 1)
     teken()
-    # stap 5: Exploded view: alle delen los, met kogels en scharnieren
+    # stap 5 (Daan #563 C3 en C4): eerst de heup naar het midden en met het wiel dichtbij (30 mm op ±480 px), dan
+    # Exploded view: dan zie je het been echt loskomen en de kogel in de kom. Pro schuift deel B langs de lidas
+    # (3 x kogelstraal, bij de heup ±16 mm, GEZIEN lokaal 29 nov); over het hele figuur zag je dat niet (Daan A3).
     yield from op(5, 0.0)
+    heup = Vector(PUNTEN.get("l-upper-leg", (17, 0, 116))) * (hoogte / 220.0) + Vector((0, 0, lo.z))
+    film["metingen"]["heup"] = [round(v / EMM["u"], 1) for v in heup]
+    doelpunt = heup - Vector((0, 0, 8 * EMM["u"]))
+    w = rect("WINDOW")
+    yield from naar_midden(doelpunt, 0.45)
+    w = rect("WINDOW")
+    yield from naar(w[0] + w[2] // 2 + 20, w[1] + int(w[3] * 0.55), 0.25)
+    zoomspoor = []
+    for _ in range(24):
+        teken()
+        m = maat_px(doelpunt, 30.0)
+        zoomspoor.append(round(m))
+        if m >= GROOT * 0.92:
+            break
+        klik(4)
+        film["kliks"].pop()
+        yield 3.0 / FPS
+    film["metingen"]["wielzoom"] = zoomspoor
+    yield 0.25
+    teken()
     yield from druk("Exploded view")
+    deel("uiteen")
     yield 0.3
     film["metingen"]["uit_elkaar"] = bool(sc.click_joints.uit_elkaar)
     if not sc.click_joints.uit_elkaar:
         film["vangnet"].append("exploded view")
-    deel("uiteen")
     teken()
-    # de hand draait langzaam rond de losse delen en zoomt in op heup en knie
+    q = scherm_punt(tuple(doelpunt))
+    w = rect("WINDOW")
+    yield from naar(w[0] + int(w[2] * 0.7), w[1] + int(w[3] * 0.62), 0.45)
+    # stap 6 (Daan #563 C1): N verbergt de zijbalk, de weergave vult de hele breedte; de hand draait rustig om de heup
+    yield from op(6, 0.0)
+    xtoets("n")
+    deel("vol")
+    yield 0.35
+    teken()
+    film["metingen"]["breedte_na_n"] = rect("WINDOW")[2]
+    film["metingen"]["heup_px_na_n"] = round(maat_px(doelpunt, 30.0))
+    w = rect("WINDOW")
+    yield from naar(w[0] + int(w[2] * 0.62), w[1] + int(w[3] * 0.6), 0.3)
+    yield from sleep_middel(150, -10, 1.6)
+    yield 0.3
+    yield from sleep_middel(-90, 0, 1.2)
     alle = [o for o in sc.objects if o.get("cj_figuur") and o.type == "MESH" and o.visible_get()]
     pts = [o.matrix_world @ Vector(c) for o in alle for c in o.bound_box] or [midden]
     m2 = sum(pts, Vector()) / len(pts)
-    w = rect("WINDOW")
-    yield from naar(w[0] + w[2] // 2, w[1] + int(w[3] * 0.55), 0.35)
-    yield from sleep_middel(160, -20, 1.4)
-    heup = Vector(PUNTEN.get("l-upper-leg", (17, 0, 116))) * (hoogte / 220.0) + Vector((0, 0, lo.z))
-    film["metingen"]["heup"] = [round(v / EMM["u"], 1) for v in heup]
-    yield from op(6, 0.0)
-    yield from naar_midden(heup, 0.45)
-    yield from zoom_hand(heup, GROOT, 0.8, mm=70.0)   # proef 1: 40 mm op 330 px zat in het been
-    q = scherm_punt(tuple(heup))
-    if q:
-        yield from naar(q[0] + 160, q[1] + 200, 0.4)
     film["metingen"]["m2"] = [round(v / EMM["u"], 1) for v in m2]
     if TIJDEN:
         yield from wacht(TIJDEN["lengte"] + 0.2, "eind")

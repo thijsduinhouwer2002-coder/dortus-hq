@@ -27,3 +27,9 @@ Stand zo 29 nov 2026 ±18:05 NL.
 - Proef 3 (run 46294588348, zip van main na #549): 9 gewrichten (kogels in nek, schouders, heupen; scharnieren in ellebogen en knieën), vangnet leeg. Maar: geen actief deel na Figure from rig ("Mesh: select a mesh", het grootste deel was een verborgen tussendeel), de lijst stond onder de rand van het scherm, en de kaart bovenin lag over de knop Figure from rig.
 - Proef 4 (run 46295729698, e1b6ef0): zichtbaar deel actief en geselecteerd, de hand scrolt de zijbalk naar de lijst "9 joints" en terug, kaart 3 onderin (y 1420), kaart 4 4,5 s. Kaarten 5 tot 7 lokaal verschoven naar de echte klik (`montage38.py` "5+2.3" enz.) en 0,5 s eerste beeld vooraf (`montage38.py --eerste <opn> <uit> poppins 21.0`). Resultaat in `marketing/wachtrij/2026-12-14-yt-short-pro-mixamo-stil.mp4`.
 - Volgende keer: het scrollen sneller (de lijst zit na ±18 tikken), dan hoeft kaart 4 niet zo lang; en dieper inzoomen op de heup.
+
+## Ronde 2 na Daan #563 (29 nov ±20:30 tot 21:05, lokaal opgenomen met Blender 5.3.0 onder Xvfb, GEZIEN)
+- Exploded view schuift alleen deel B langs de lidas, 3 x kogelstraal (heup ±16 mm, elleboog ±8 mm; lokaal gemeten met delta_location). Over het hele figuur valt dat weg, dus nu eerst dichtbij en dan de klik.
+- Nieuw verloop stap 4 tot 6 in `mixamo.py`: wiel 1 tik per beeld naar de lijst, 0,9 s stil (`film["lijst_inzet"]`, de montage snijdt de lijst groot uit), terug; heup naar het midden, wiel tot 30 mm ±480 px (`CJ_GROOT`), klik Exploded view; N verbergt de zijbalk; draaien om de heup.
+- `montage38.py`: kaarten kunnen op een echt moment staan (`@uiteen`, `@vol` uit film.json delen), uitsnede van de lijst (`inzet`). `stil38.py`: nieuwe tijden.
+- Uitkomst: 27,4 s, 822 beelden, 0 tijdstempels buiten 1/30 s, geluid GOED, vangnet leeg. `film-r2.json`, `strook-r2.jpg`. Eerste beeld `ontwerp/pro-short-mixamo/beelden/short-mixamo-r2-beeld1-1080x1920.jpg` (opname 18,2 s).

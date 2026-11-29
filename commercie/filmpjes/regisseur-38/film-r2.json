@@ -1,0 +1,151 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "dubbelklik": 0.967,
+  "knop Figure from rig": 7.2,
+  "knop Exploded view": 15.0,
+  "uiteen": 15.0,
+  "vol": 17.6,
+  "eind": 24.4
+ },
+ "kliks": [
+  0.0,
+  0.0,
+  0.967,
+  6.167,
+  7.2,
+  15.0
+ ],
+ "metingen": {
+  "huid": [
+   "ARMATURE"
+  ],
+  "botten": [
+   "mixamorig:Hips",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2",
+   "mixamorig:Neck",
+   "mixamorig:Head",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftForeArm",
+   "mixamorig:LeftHand",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightArm",
+   "mixamorig:RightForeArm",
+   "mixamorig:RightHand",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftFoot",
+   "mixamorig:RightUpLeg",
+   "mixamorig:RightLeg",
+   "mixamorig:RightFoot"
+  ],
+  "fbx_kb": 8375,
+  "kiezer_bestand": [
+   545,
+   249
+  ],
+  "na_import": {
+   "Armature": [
+    "ARMATURE",
+    [
+     0.1,
+     0.0,
+     0.2
+    ],
+    [
+     0.001,
+     0.001,
+     0.001
+    ]
+   ],
+   "Robot": [
+    "MESH",
+    [
+     0.1,
+     0.0,
+     0.2
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "figuur_mm": [
+   148.3,
+   42.2,
+   220.4
+  ],
+  "actief_figuur": "Robot",
+  "delen": 19,
+  "gewrichten": 9,
+  "regels": [
+   "Left elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Right elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Left knee \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Right knee \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Neck \u00b7 Ball \u00b7 \u00b120\u00b0 \u00b7 preset",
+   "Left shoulder \u00b7 Ball \u00b7 \u00b130\u00b0 \u00b7 preset",
+   "Right shoulder \u00b7 Ball \u00b7 \u00b130\u00b0 \u00b7 preset",
+   "Left hip \u00b7 Ball \u00b7 \u00b122\u00b0 \u00b7 preset",
+   "Right hip \u00b7 Ball \u00b7 \u00b130\u00b0 \u00b7 preset"
+  ],
+  "samenvatting": "9 joints",
+  "actief_na_rig": "Robot_A_A_A_A_A_A_A_A_A",
+  "lijst_ocr": [
+   683,
+   1425
+  ],
+  "gescrold": 32,
+  "heup": [
+   17.0,
+   0.0,
+   116.2
+  ],
+  "wielzoom": [
+   113,
+   134,
+   160,
+   191,
+   227,
+   269,
+   319,
+   377,
+   443
+  ],
+  "uit_elkaar": true,
+  "breedte_na_n": 1080,
+  "heup_px_na_n": 443,
+  "m2": [
+   -0.0,
+   -1.4,
+   99.9
+  ]
+ },
+ "vangnet": [],
+ "laat": [],
+ "echt": true,
+ "kliksync": [
+  {
+   "knop": "Figure from rig",
+   "zin": 3,
+   "na_begin": 1.6,
+   "zin_duur": 2.8
+  }
+ ],
+ "lijst_inzet": [
+  9.733,
+  11.033,
+  [
+   607,
+   1389,
+   473,
+   480
+  ]
+ ]
+}
