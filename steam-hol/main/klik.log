@@ -1,30 +1,31 @@
-HOL balk gestart, pid 8020, hoogte 96
+HOL balk gestart, pid 6128, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1795982295
+HOL zaad 1795990018
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=200
 HOL begin: vallen (Lotte)
 HOL held binnen: Lotte
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Lotte says this is a quick one.
+HOL kroniek 2.5 (wacht 0.5): Lotte brought a torch. And hope.
 HOL klik op (200, 90): niets
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Lotte says this is a quick one.
-HOL kroniek 7.0 (wacht 0.0): Lotte took the short way down. +9
+HOL kroniek zelfde held vervangen: Lotte brought a torch. And hope.
+HOL kroniek 7.0 (wacht 0.0): Lotte will not be leaving. +9
 HOL zicht 7.0 0
-HOL begin: opgegeten (Pim)
-HOL held binnen: Pim
-HOL zicht 7.3 1
+HOL begin: opgegeten (Geert)
+HOL held binnen: Geert
+HOL zicht 7.7 1
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
-HOL leven goudstof t=8.9 x=324 y=30
 HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=147 script_ms=2130
-HOL kroniek vervallen 10.4: Pim is here for your gold.
-HOL meting t=20 beelden=121 helden=1 hol_vast=3 langste_ms=83 script_ms=484
-HOL reeks 2 (+0, t 23.6)
-HOL kroniek 23.6 (wacht 0.0): Gloop ate Pim. Kept the crown. +9
-HOL zicht 23.6 0
-HOL einde na 25 s, fps=24, goud=38, terugkomers=0
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=141 script_ms=3145
+HOL kroniek vervallen 10.8: Geert is here for your gold.
+HOL leven mot t=12.0 x=184 y=26
+HOL meting t=20 beelden=121 helden=1 hol_vast=3 langste_ms=83 script_ms=688
+HOL leven stofje t=22.3 x=184 y=26
+HOL reeks 2 (+0, t 24.0)
+HOL kroniek 24.0 (wacht 0.0): Gloop ate Geert. Kept the crown. +9
+HOL zicht 24.0 0
+HOL einde na 25 s, fps=21, goud=38, terugkomers=0
