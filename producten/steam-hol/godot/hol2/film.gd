@@ -55,3 +55,58 @@ static func klik_scherm(s, p: Vector2) -> void:
 	e.pressed = true
 	e.position = p
 	s._unhandled_input(e)
+
+# film=2 (#462): de eerste minuut van de kernlus zoals een speler hem doet. De muis gaat eerst naar wat hij klikt, zodat
+# je het plusje en het keuzebordje ziet. Na de eerste val doet een koper elke 2 s één ding: rijpe hoed oogsten, of de
+# goedkoopste val op de beste plek bouwen; op 100 s opent hij het bordje van een leeg bed en koopt dat als het kan.
+static func stap_lus(s) -> void:
+	var lus = s.lus
+	var LT = s.LUS_T
+	if s.t < 3.0:
+		return
+	if s.film_stap == 0:
+		var p: Dictionary = lus.les_plek()
+		s.muis_film = LT.plek_rect(s, p).get_center()
+		s.set_meta("film_plek", p)
+		s.film_stap = 1
+	elif s.film_stap == 1 and s.t >= 5.0:
+		s._klik(s.muis_film)
+		s.film_stap = 2
+	elif s.film_stap == 2 and s.t >= 6.5:
+		s.muis_film = LT.cel_rect(s, 0).get_center()
+		s.film_stap = 3
+	elif s.film_stap == 3 and s.t >= 7.5:
+		s._klik(s.muis_film)
+		s.muis_film = Vector2(-1, -1)
+		s.film_stap = 4
+		s.set_meta("film_volgend", 20.0)
+	elif s.film_stap == 4 and s.t >= s.get_meta("film_volgend"):
+		s.set_meta("film_volgend", s.t + 2.0)
+		if not lus.menu.is_empty():
+			# een bordje staat open: de muis staat al op de keuze, nu klikken
+			s._klik(s.muis_film)
+			s.muis_film = Vector2(-1, -1)
+			return
+		for b in s.kaart.bedplekken:
+			for i in b.hoeden.size():
+				if lus.rijp(b.hoeden[i]):
+					var r: Rect2 = LT.hoed_rect(s, b, i)
+					if s.muis_film.distance_to(r.get_center()) < 1.0:
+						s._klik(r.get_center())
+						s.muis_film = Vector2(-1, -1)
+					else:
+						s.muis_film = r.get_center()   # eerst erheen, de volgende stap klikt
+						s.set_meta("film_volgend", s.t + 1.0)
+					return
+		if s.t >= 100.0 and lus.goud >= lus.PRIJS.bed:
+			for b in s.kaart.bedplekken:
+				if not b.bed:
+					s._klik(LT.bed_rect(s, b).get_center())
+					s.muis_film = LT.cel_rect(s, 0).get_center()
+					return
+		var q: Dictionary = lus.beste_plek("luik")
+		if not q.is_empty() and lus.goud >= lus.PRIJS.luik:
+			s._klik(LT.plek_rect(s, q).get_center())
+			var soort := 1 if lus.goud >= lus.PRIJS.stekels and q.niveau == 2 and s.kaart.vallen.size() > 3 else 0
+			s.muis_film = LT.cel_rect(s, soort).get_center()
+			s.set_meta("film_volgend", s.t + 1.2)

@@ -10,11 +10,17 @@ const MAAI := 4
 const VERD := 44
 const BALK := 4
 const LAD_B := 7
+const PLEK := 16         # breedte van een bouwplek; een brede val is er twee (#462)
+const BED_B := 16
 
 var breed := 1920
 var n_verd := 3          # verdiepingen onder de tuin (de derde zie je alleen door te schuiven)
 var ladders: Array = []  # [{x, boven (niveau), onder (niveau)}]
-var vallen: Array = []   # [{x, niveau, soort ("luik"/"stekels"), open (s), kans}]
+var vallen: Array = []   # [{x, niveau, soort ("luik"/"stekels"), open (s), kans, w, breed, plekken}]: alleen wat de speler bouwde (#462)
+var plekken: Array = []  # bouwplekken in de kamers (#462): [{x, niveau, kamer, val}], twee naast elkaar per kamer
+var bedplekken: Array = []  # plekken voor een tuinbed (#462): [{x, bed (bool), hoeden [{soort, t}]}]
+var zeker := false       # na 30 s zonder vangst valt de volgende held die over een val loopt zeker (lus.gd)
+var open_tot := 2        # verdiepingen die open zijn; dieper gaat open bij 15 en 40 hoeden (#462)
 var kamers: Array = []   # [{x0, x1, niveau}]
 var fakkels: Array = []  # [Vector2]
 var bloemen: Array = []  # [{x, soort}]
@@ -35,10 +41,10 @@ static func hoogte_wereld(n: int) -> int:
 func niveau_bij(y: float) -> int:
 	if y < TUIN + MAAI:
 		return 0
-	for n in range(1, n_verd + 1):
+	for n in range(1, open_tot + 1):
 		if y < voet_y(n) + BALK:
 			return n
-	return n_verd
+	return open_tot
 
 func maak(w: int, n: int, rng: RandomNumberGenerator) -> void:
 	breed = w
@@ -66,19 +72,27 @@ func maak(w: int, n: int, rng: RandomNumberGenerator) -> void:
 			if x1 - x > 200:
 				fakkels.append(Vector2(x1 - 12, voet_y(v) - 30))
 			x = x1 + 40 + rng.randi_range(0, 60)
-	# vallen: niet op of naast een ladder, niet bij de troon
+	# bouwplekken (#462): in elke kamer twee plekken naast elkaar (zodat twee gelijke vallen kunnen samensmelten),
+	# niet op of naast een ladder en niet bij de troon (op geen enkele verdieping: de troon zakt mee als je dieper gaat)
 	vallen.clear()
-	for v in range(1, n_verd + 1):
-		var aantal := 4 if v == 1 else 5
-		var tries := 0
-		while aantal > 0 and tries < 200:
-			tries += 1
-			var x := rng.randi_range(80, breed - 200)
-			if _bezet(x, v):
-				continue
-			var soort := "luik" if rng.randf() < 0.55 else "stekels"
-			vallen.append({"x": x, "niveau": v, "soort": soort, "open": 0.0, "kans": 0.3 if v == 1 else 0.55})
-			aantal -= 1
+	plekken.clear()
+	for ki in kamers.size():
+		var k: Dictionary = kamers[ki]
+		var m := int((k.x0 + k.x1) / 2.0) - PLEK
+		for x in [m, m + PLEK]:
+			if not _bezet(x, k.niveau):
+				plekken.append({"x": x, "niveau": k.niveau, "kamer": ki, "val": {}})
+	# vlak voor de schat op elke verdieping vanaf 2 nog een paar plekken: daar komt elke held langs (de schat zakt mee)
+	for v in range(2, n_verd + 1):
+		for x in [troon_x - 100, troon_x - 100 + PLEK]:
+			if not _bezet(x, v) and not plekken.any(func(p): return p.niveau == v and absi(p.x - x) < PLEK):
+				plekken.append({"x": x, "niveau": v, "kamer": -v, "val": {}})
+	bedplekken.clear()
+	var bx0 := 40
+	while bx0 < breed - 160:
+		if not _bezet(bx0, 0):
+			bedplekken.append({"x": bx0, "bed": false, "hoeden": []})
+		bx0 += 130
 	bloemen.clear()
 	var bx := 6
 	while bx < breed:
@@ -89,17 +103,16 @@ func maak(w: int, n: int, rng: RandomNumberGenerator) -> void:
 
 func _bezet(x: int, v: int) -> bool:
 	for l in ladders:
-		if (l.boven == v or l.onder == v) and absi(l.x - x) < 26:
+		if (l.boven == v or l.onder == v) and x + PLEK > l.x - 8 and x < l.x + LAD_B + 8:
 			return true
-	for t in vallen:
-		if t.niveau == v and absi(t.x - x) < 40:
-			return true
-	return v == troon_niveau and x > troon_x - 60
+	return x > troon_x - 60
 
 func ladder_tussen(a: int, b: int, bij_x: float) -> Dictionary:
 	var beste := {}
 	var afst := INF
 	for l in ladders:
+		if l.onder > open_tot:
+			continue   # een ladder naar een dichte verdieping bestaat nog niet
 		if (l.boven == a and l.onder == b) or (l.boven == b and l.onder == a):
 			var d := absf(l.x + LAD_B / 2.0 - bij_x)
 			if d < afst:
@@ -132,7 +145,12 @@ func _draw() -> void:
 	for v in range(1, n_verd + 1):
 		var y0 := voet_y(v) - VERD
 		draw_rect(Rect2(0, y0, breed, VERD), Color(0.16, 0.11, 0.09, 0.55))
+	for v in range(open_tot + 1, n_verd + 1):
+		# dichte verdieping: dichte aarde, nog geen kamers of ladders (gaat open bij 15 of 40 hoeden)
+		draw_rect(Rect2(0, voet_y(v) - VERD, breed, VERD), Color(0.07, 0.05, 0.05, 0.6))
 	for k in kamers:
+		if k.niveau > open_tot:
+			continue
 		var y0 := voet_y(k.niveau) - VERD + 3
 		_vul("wand", Rect2(k.x0, y0, k.x1 - k.x0, VERD - 3))
 		draw_rect(Rect2(k.x0 - 2, y0 - 1, 2, VERD - 2), Color8(92, 66, 44))
@@ -149,8 +167,36 @@ func _draw() -> void:
 		_tegel(b.soort, Vector2(b.x, TUIN - v[3] + 1))
 	# ladders (gat in de vloer erachter donker)
 	for l in ladders:
+		if l.onder > open_tot:
+			continue
 		var y0 := voet_y(l.boven) - 6
 		var y1 := voet_y(l.onder)
 		draw_rect(Rect2(l.x, voet_y(l.boven), LAD_B, BALK if l.boven > 0 else MAAI), Color8(20, 16, 20))
 		_vul("ladder", Rect2(l.x, y0, LAD_B, y1 - y0))
 	_tegel("troon", Vector2(troon_x, voet_y(troon_niveau) - 16))
+	# lege bouwplekken (#462): grijs vak met een stippellijn; lege bedplekken in de tuin net zo, bedden als donkere aarde
+	for p in plekken:
+		if p.niveau <= open_tot and p.val.is_empty():
+			_stippel(Rect2(p.x + 1, voet_y(p.niveau) - 11, PLEK - 2, 11))
+	for b in bedplekken:
+		if b.bed:
+			draw_rect(Rect2(b.x, TUIN - 3, BED_B, 4), Color8(58, 38, 28))
+			draw_rect(Rect2(b.x, TUIN - 4, BED_B, 1), Color8(110, 78, 50))
+			draw_rect(Rect2(b.x - 1, TUIN - 3, 1, 4), Color8(110, 78, 50))
+			draw_rect(Rect2(b.x + BED_B, TUIN - 3, 1, 4), Color8(110, 78, 50))
+		else:
+			_stippel(Rect2(b.x + 1, TUIN - 9, BED_B - 2, 9))
+
+func _stippel(r: Rect2) -> void:
+	draw_rect(r, Color(0.55, 0.55, 0.58, 0.16))
+	var k := Color(0.78, 0.78, 0.8, 0.55)
+	var x := r.position.x
+	while x < r.end.x:
+		draw_rect(Rect2(x, r.position.y, 1, 1), k)
+		draw_rect(Rect2(x, r.end.y - 1, 1, 1), k)
+		x += 2
+	var y := r.position.y
+	while y < r.end.y:
+		draw_rect(Rect2(r.position.x, y, 1, 1), k)
+		draw_rect(Rect2(r.end.x - 1, y, 1, 1), k)
+		y += 2

@@ -36,10 +36,15 @@ static func teken_leven(s) -> void:
 		var y: float = k.voet_y(v.niveau)
 		if y < boven or y > onder:
 			continue
-		if v.soort == "luik":
-			_tegel(s, laag, "luik_open" if v.open > 0.0 else "luik", Vector2(v.x, y))
-		else:
-			_tegel(s, laag, "stekels", Vector2(v.x, y - 2))
+		# een brede val (#462, twee plekken samengesmolten) is twee tegels met één doorlopend luik en een gouden rand
+		var w: int = v.get("w", 12)
+		for dx in ([0, w - 12, (w - 12) / 2] if w > 12 else [0]):
+			if v.soort == "luik":
+				_tegel(s, laag, "luik_open" if v.open > 0.0 else "luik", Vector2(v.x + dx, y))
+			else:
+				_tegel(s, laag, "stekels", Vector2(v.x + dx, y - 2))
+		if w > 12:
+			laag.draw_rect(Rect2(v.x - 1, y - 1, w + 2, 1), Color8(246, 204, 76, 200))
 	var f := int(s.t * 3.0) % 2
 	for p in k.fakkels:
 		if p.y < boven or p.y > onder:

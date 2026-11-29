@@ -28,14 +28,15 @@ func _init() -> void:
 	kaart.set_script(load("res://hol2/kaart.gd"))
 	root.add_child(kaart)
 	kaart.maak(1920, 3, rng)
+	kaart.open_tot = 3   # indeling en lopen toetsen met alle verdiepingen open; dicht en dieper staan in _kernlus
 	for n in range(0, 3):
 		ok(not kaart.ladder_tussen(n, n + 1, 900.0).is_empty(), "ladder tussen niveau %d en %d" % [n, n + 1])
 	var op_ladder := 0
-	for v in kaart.vallen:
+	for v in kaart.plekken:
 		for l in kaart.ladders:
 			if (l.boven == v.niveau or l.onder == v.niveau) and absf(l.x - v.x) < 14:
 				op_ladder += 1
-	ok(op_ladder == 0, "geen val op een ladder (%d)" % op_ladder)
+	ok(op_ladder == 0 and kaart.plekken.size() >= 10, "%d bouwplekken, geen op een ladder (%d)" % [kaart.plekken.size(), op_ladder])
 	ok(kaart.voet_y(0) == 22 and kaart.voet_y(1) == 70 and kaart.voet_y(2) == 118, "maten uit het ontwerpblad (22, 70, 118)")
 	ok(kaart.niveau_bij(10) == 0 and kaart.niveau_bij(50) == 1 and kaart.niveau_bij(100) == 2 and kaart.niveau_bij(150) == 3, "klik-y naar niveau")
 
@@ -54,7 +55,17 @@ func _init() -> void:
 		ok(gl.niveau == doel[0] and absf(gl.x - clampf(doel[1], 4.0, 1916.0)) < 1.0 and not gl.klimt,
 			"klik naar niveau %d x %d: aangekomen in %.0f s (niveau %d x %d)" % [doel[0], doel[1], t, gl.niveau, gl.x])
 
-	# scharrelen met de tabel, met helden
+	_kernlus()
+	kaart.vallen.clear()
+	for p in kaart.plekken:
+		p.val = {}
+	# scharrelen met de tabel, met helden; eerst vallen bouwen op verdieping 1 en 2 (#462: er staan er geen meer vast)
+	var lus0 = load("res://hol2/lus.gd").new()
+	lus0.maak(kaart)
+	lus0.goud = 1000
+	for i in 4:
+		lus0.koop(lus0.beste_plek("luik"), "luik")
+	lus0.koop(lus0.les_plek(), "luik")
 	var helden: Array = []
 	gl.helden_ref = helden
 	gl.zet(kaart, kaart.troon_niveau, kaart.troon_x - 8)
@@ -205,4 +216,78 @@ func _init() -> void:
 	var F = load("res://hol2/focus.gd")
 	ok(OS.get_name() == "Windows" or F.terug() == "niet op Windows", "focus-hulpje doet niets buiten Windows")
 	print("[hol2] FOUT %d" % fout)
+	quit(1 if fout > 0 else 0)
+
+# Kernlus (#462): bouwen, vangen, planten, oogsten, samensmelten, dieper.
+func _kernlus() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var k := Node2D.new()
+	k.set_script(load("res://hol2/kaart.gd"))
+	root.add_child(k)
+	k.maak(1920, 3, rng)
+	var L = load("res://hol2/lus.gd")
+	var lus = L.new()
+	lus.maak(k)
+	var bedden: Array = k.bedplekken.filter(func(b): return b.bed)
+	ok(lus.goud == 25 and bedden.size() == 1 and lus.doel() == "BUILD A TRAP" and lus.les == 1,
+		"start: 25 goud, één gratis tuinbed, doel 'BUILD A TRAP', les stap 1")
+	var p: Dictionary = lus.les_plek()
+	ok(not p.is_empty() and p.niveau == 1 and lus.route(p) > 0, "les wijst een lege plek op verdieping 1 aan waar helden langskomen")
+	ok(lus.open_menu(p, false) and lus.menu.opties == ["luik", "stekels"], "klik op een lege kamer: bordje met valluik en stekelput")
+	ok(not lus.koop(p, "stekels") and lus.goud == 25, "stekelput (35) kan niet met 25 goud")
+	ok(lus.koop(p, "luik") and lus.goud == 5 and k.vallen.size() == 1 and lus.menu.is_empty(), "valluik gebouwd voor 20, bordje dicht")
+	ok(not lus.open_menu(p, false), "een bezette plek opent geen bordje")
+	# samensmelten: de buurplek in dezelfde kamer
+	var buur := {}
+	for q in k.plekken:
+		if q != p and q.kamer == p.kamer:
+			buur = q
+	lus.goud = 100
+	lus.koop(buur, "luik")
+	ok(k.vallen.size() == 1 and k.vallen[0].breed and k.vallen[0].w == 28 and is_equal_approx(k.vallen[0].kans, 0.65),
+		"twee valluiken naast elkaar smelten tot één brede val (kans 0,65)")
+	# vangen: goud en de hoed in het bed
+	var g0: int = lus.goud
+	lus.vang(4, k.vallen[0])
+	ok(lus.goud == g0 + 12 and bedden[0].hoeden.size() == 1 and lus.les == 2, "brede val vangt: 9 + 3 goud, hoed in het tuinbed, les stap 2")
+	lus.vang(5, {"breed": false})
+	lus.vang(6, {"breed": false})
+	ok(bedden[0].hoeden.size() == 2 and lus.hoeden.size() == 1, "bed vol (2): de derde hoed gaat meteen naar de toren")
+	ok(lus.steel() == 2, "een held die de schat haalt pakt 2 goud en laat geen hoed achter")
+	# groeien en oogsten
+	lus.werk(30.0, null)
+	ok(not lus.oogst(bedden[0], 0, "klik"), "na 30 s nog niet rijp")
+	lus.werk(31.0, null)
+	ok(lus.les == 3 and lus.doel() == "HARVEST A HAT", "na 61 s rijp: les stap 3 en doel 'HARVEST A HAT'")
+	var g1: int = lus.goud
+	ok(lus.oogst(bedden[0], 0, "klik") and lus.goud == g1 + 5 and lus.hoeden.size() == 2 and lus.les == 0,
+		"oogst: 5 goud, hoed naar de toren, les klaar")
+	# Gloop oogst zelf in de tuin
+	var nep := {"niveau": 0, "klimt": false, "x": bedden[0].x + 4.0}
+	var gl := GDScript.new()
+	gl.source_code = "extends RefCounted\nvar niveau := 0\nvar klimt := false\nvar x := 0.0\n"
+	gl.reload()
+	var gloop = gl.new()
+	gloop.x = nep.x
+	lus.werk(1.0, gloop)
+	ok(bedden[0].hoeden.is_empty() and lus.hoeden.size() == 3, "Gloop oogst een rijpe hoed als hij erlangs scharrelt")
+	# tuinbed kopen
+	var leeg = k.bedplekken.filter(func(b): return not b.bed)[0]
+	ok(lus.open_menu(leeg, true) and lus.menu.opties == ["bed"] and lus.koop(leeg, "bed") and leeg.bed, "leeg plekje in de tuin: tuinbed voor 25")
+	# dieper
+	ok(k.open_tot == 2 and k.ladder_tussen(2, 3, 900.0).is_empty() and k.niveau_bij(150) == 2, "verdieping 3 dicht: geen ladder, klik blijft op 2")
+	while lus.hoeden.size() < L.DIEPER[3] - 1:
+		lus.hoeden.append(0)
+	ok(k.open_tot == 2 and lus.doel().ends_with("DIG DEEPER"), "doel telt naar verdieping 3 (%s)" % lus.doel())
+	lus.vang(1, {"breed": false})   # bedden vol? dan naar de toren; anders oogsten
+	for b in k.bedplekken:
+		for h in b.hoeden:
+			h.t = 999.0
+	for b in k.bedplekken:
+		while not b.hoeden.is_empty():
+			lus.oogst(b, 0, "klik")
+	ok(k.open_tot == 3 and k.troon_niveau == 3 and not k.ladder_tussen(2, 3, 900.0).is_empty() and lus.groot.contains("FLOOR 3"),
+		"bij %d hoeden gaat verdieping 3 open, de schat zakt mee en de ladder is er" % L.DIEPER[3])
+	k.free()
 	quit(1 if fout > 0 else 0)

@@ -20,14 +20,17 @@ var rng: RandomNumberGenerator
 var naam := ""
 
 func _init() -> void:
-	snel = 20.0
-	klim_snel = 14.0
+	snel = 28.0        # was 20; met de kernlus (#462) moet een val sneller iets doen (eerste held op verdieping 1 in ±20 s)
+	klim_snel = 16.0
 
-func start(k, r: RandomNumberGenerator, s: String, n: String) -> void:
+# kant: -1 willekeurig, 0 van links, 1 van rechts (de les van #462 stuurt de eerste helden langs je eerste val)
+func start(k, r: RandomNumberGenerator, s: String, n: String, kant: int = -1) -> void:
 	rng = r
 	soort = s
 	naam = n
 	var van_rechts := rng.randf() < 0.5
+	if kant >= 0:
+		van_rechts = kant == 1
 	zet(k, 0, k.breed + 12.0 if van_rechts else -12.0)
 	naar_rechts = not van_rechts
 	ga_naar(kaart.troon_niveau, kaart.troon_x - 4 - rng.randf_range(0.0, 20.0))
@@ -56,10 +59,10 @@ func werk(delta: float) -> String:
 		for v in kaart.vallen:
 			if v.niveau != niveau or gehad.has(v):
 				continue
-			var mid: float = v.x + 6.0
+			var mid: float = v.x + v.get("w", 12) / 2.0
 			if (x_voor - mid) * (x - mid) <= 0.0 and x_voor != x:
 				gehad.append(v)
-				if rng.randf() < v.kans:
+				if rng.randf() < v.kans or kaart.get("zeker"):
 					fase = "valt"
 					val = v
 					val_t = 0.0

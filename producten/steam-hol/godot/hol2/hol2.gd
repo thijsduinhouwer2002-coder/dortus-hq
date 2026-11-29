@@ -1,4 +1,5 @@
 # Hol 2.0 proef (Olaf, #388, ontwerp Sanne: producten/steam-hol/ontwerp-hol2/LEESMIJ.md). Alleen op tak hol2-proef.
+# Kernlus (#462): bouwen, vangen, hoed in de tuin, oogsten, samensmelten en dieper staan in lus.gd en lus_teken.gd; film=2 toont de eerste 2 minuten.
 # Een strook van 120 spelpx: tuin, maaiveld, verdieping 1 en 2; een derde verdieping eronder zie je door te schuiven
 # met het muiswiel. Klik in het hol en Gloop loopt erheen via de ladders; klik op de stuurknop links van het bord voor de besturen-stand (WASD of
 # pijltjes, W/S klimt, gouden rand, stopt bij Esc, klik buiten of 10 s geen toets). Gloop scharrelt zelf met de tabel.
@@ -15,6 +16,8 @@ const BORD := preload("res://hol2/bord.gd")
 const FOCUS := preload("res://hol2/focus.gd")
 const MUIS := preload("res://hol2/muis.gd")
 const FILM := preload("res://hol2/film.gd")
+const LUS := preload("res://hol2/lus.gd")
+const LUS_T := preload("res://hol2/lus_teken.gd")
 const HOOGTES := [120, 168, 216]   # Height = aantal verdiepingen (ontwerpblad punt 1, Sanne #401)
 const SOORTEN := ["held0", "held1", "held2", "dief", "bard", "heks", "ridder"]
 const NAMEN := ["Bert", "Lot", "Fenna", "Joost", "Mira", "Kees", "Ada", "Wout", "Noor", "Pim", "Saar", "Teun"]
@@ -27,6 +30,7 @@ var duur := 0.0
 var log_pad := ""
 var film := false
 var toetsproef := false
+var film_lus := false       # film=2: het script van de kernlus (#462) in plaats van dat van #401
 var fps := 12
 var zaad := 0
 var rng := RandomNumberGenerator.new()
@@ -41,8 +45,12 @@ var helden: Array = []
 var tex_tegels: Texture2D
 var tex_fig: Dictionary = {}
 var info: Dictionary = {}
-var goud := 10
-var hoeden: Array = []      # soorten hoeden op de stapel naast de troon
+var lus                     # kernlus (#462): goud, hoeden, bouwen, tuin (lus.gd)
+var bak: SubViewport
+var goud: int:
+	get: return lus.goud if lus else 0
+var hoeden: Array:          # soorten hoeden op de toren naast de troon
+	get: return lus.hoeden if lus else []
 var poef: Array = []        # [{pos, t}]
 var volgende_held := 2.0
 var held_n := 0
@@ -83,7 +91,9 @@ func _lees_argumenten() -> void:
 			"duur": duur = float(kv[1])
 			"log": log_pad = kv[1]
 			"zaad": zaad = int(kv[1])
-			"film": film = kv[1] == "1"
+			"film":
+				film = kv[1] in ["1", "2"]
+				film_lus = kv[1] == "2"
 			"toetsproef": toetsproef = kv[1] == "1"
 			"schaal": schaal = maxi(1, int(kv[1]))
 			"fps": fps = maxi(4, int(kv[1]))
@@ -131,7 +141,7 @@ func _ready() -> void:
 	kaart.vak = info.tegels
 	# de vaste achtergrond (duizenden tegels) één keer bakken in een eigen beeld en daarna als één plaatje tekenen;
 	# anders stuurt Godot elk beeld alle tegels opnieuw naar de kaart (meting #388: +65 procent CPU)
-	var bak := SubViewport.new()
+	bak = SubViewport.new()
 	bak.size = Vector2i(breed, KAART.hoogte_wereld(n_verd))
 	bak.transparent_bg = true
 	bak.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -139,6 +149,9 @@ func _ready() -> void:
 	add_child(bak)
 	bak.add_child(kaart)
 	kaart.maak(breed, n_verd, rng)
+	lus = LUS.new()
+	lus.log_f = log_regel
+	lus.maak(kaart)
 	var achter := Sprite2D.new()
 	achter.centered = false
 	achter.texture = bak.get_texture()
@@ -196,7 +209,10 @@ func _process(delta: float) -> void:
 	t += delta
 	beelden += 1
 	if film:
-		FILM.stap(self)
+		if film_lus:
+			FILM.stap_lus(self)
+		else:
+			FILM.stap(self)
 	MUIS.werk(self)
 	if besturen or not toetsproef:
 		gloop.werk(delta)
@@ -205,21 +221,21 @@ func _process(delta: float) -> void:
 	if volgende_held <= 0.0 and helden.size() < 10:
 		var h = HELD.new()
 		var s: String = SOORTEN[held_n % SOORTEN.size()]
-		h.start(kaart, rng, s, NAMEN[held_n % NAMEN.size()])
+		h.start(kaart, rng, s, NAMEN[held_n % NAMEN.size()], lus.held_kant(rng))
 		helden.append(h)
 		held_n += 1
-		volgende_held = rng.randf_range(5.0, 9.0) if film else rng.randf_range(9.0, 16.0)
+		volgende_held = lus.held_wacht(rng)
 		log_regel("HOL2 held %s (%s) komt binnen via de tuin" % [h.naam, s])
 	for h in helden.duplicate():
 		var e: String = h.werk(delta)
 		match e:
 			"val":
-				goud += 3
-				hoeden.append(rng.randi_range(0, 9))
-				log_regel("HOL2 val: %s valt in een %s op verdieping %d (goud %d, hoeden %d)" % [h.naam, h.val.soort, h.niveau, goud, hoeden.size()])
+				lus.vang(rng.randi_range(0, 9), h.val)
+				log_regel("HOL2 val: %s valt in een %s%s op verdieping %d (goud %d, hoeden %d)" % [h.naam,
+					"brede " if h.val.breed else "", h.val.soort, h.niveau, goud, hoeden.size()])
 			"schat":
-				goud = maxi(0, goud - 1)
-				log_regel("HOL2 %s pakt een munt van de schat (goud %d)" % [h.naam, goud])
+				var n: int = lus.steel()
+				log_regel("HOL2 %s pakt %d goud van de schat en vlucht zonder hoed (goud %d)" % [h.naam, n, goud])
 			"weg":
 				log_regel("HOL2 %s gaat de tuin uit" % h.naam)
 		if h.weg:
@@ -232,6 +248,11 @@ func _process(delta: float) -> void:
 		p.t += delta
 		if p.t > 0.5:
 			poef.erase(p)
+	lus.werk(delta, gloop)
+	if lus.veranderd:
+		lus.veranderd = false
+		kaart.queue_redraw()
+		bak.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_werk_scroll(delta)
 	if besturen:
 		toets_t += delta
@@ -247,7 +268,8 @@ func _process(delta: float) -> void:
 		muis_n = 0
 		meet_t = 0.0
 	if duur > 0.0 and t > duur:
-		log_regel("HOL2 einde na %d s, goud=%d, hoeden=%d" % [int(duur), goud, hoeden.size()])
+		log_regel("HOL2 einde na %d s, goud=%d, hoeden=%d, kopen=%d, oogsten=%d, verdiepingen open=%d" % [int(duur), goud,
+			hoeden.size(), lus.gekocht.size(), lus.geoogst.size(), kaart.open_tot])
 		get_tree().quit()
 
 func _werk_scroll(delta: float) -> void:
@@ -312,6 +334,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					_zet_besturen(false, "Esc")
 
 func _klik(p: Vector2) -> void:
+	if LUS_T.klik(self, p):
+		return
 	if MUIS.op_gloop(self, p):
 		log_regel("HOL2 klik op Gloop (in het echte spel opent dit zijn kaartje; sturen gaat met de stuurknop)")
 		return
@@ -357,6 +381,8 @@ func _notification(what: int) -> void:
 
 func _teken_leven() -> void:
 	BORD.teken_leven(self)
+	LUS_T.teken_leven(self)
 
 func _teken_scherm() -> void:
 	BORD.teken_scherm(self)
+	LUS_T.teken_scherm(self)
