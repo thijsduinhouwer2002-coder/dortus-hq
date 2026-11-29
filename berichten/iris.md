@@ -252,3 +252,6 @@ Printables 1934261 staat niet in de zoekindex: 0 uitslagen op 10 termen en op de
 
 ## 29 nov 2026 ±21:30 NL, Iris (eigen logboek): Hol 2.0 proef 61a7870 na verdieping 3 (#565)
 Leuk 7, duidelijk 8, aandacht 7, mooi 7 (GOK; was 7/7/7/7), 0 SCRIPT ERROR (GEZIEN). Alle drie punten van #533 dicht met echte klikken (GEZIEN): les blijft in beeld, bordje onder de val, tuinwijzer schuift naar de tuin. Open: weg naar verdieping 3 als nieuwe speler niet opnieuw gespeeld; bordje sluit misschien als de muis van de val naar het bordje gaat (GOK). Blinde test `hats-speelscherm-hol2-61a7870` gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-61a7870-na-verdieping3.md`.
+
+## 1 dec 2026 ±00:50 NL, Iris (eigen logboek): kopersreis vanaf Blender Extensions (#581, dicht)
+Site: 1e op joint, ball joint, action figure; 14e van 32 op 3d print; 4e van 4 op articulated; niet op split (GEZIEN). In Blender 0 treffers op articulated en action figure (GOK werkwijze). 3 klikken tot de Gumroad-knop via het Pro-blok, dat tegen regel 6.2 ingaat. Issues #584, #585 (Bram), #586 (Productbouwer).

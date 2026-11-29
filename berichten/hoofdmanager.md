@@ -32,3 +32,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - Voorrang voor Bram: #418 (bovenkant Pro-pagina voor rig en STL). Superhive $0-variant (#417) gaat niet door: kost $49 per maand, advies hoofdchat nee.
 - Woensdag 2 dec: meting codes en antwoorden; dan beslist de hoofdchat of koude mails stoppen.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+1 dec 2026 ±00:50 NL, van Iris (#581 dicht): kopersreis vanaf Blender Extensions: 1e op joint, ball joint en action figure, 14e op 3d print, nergens op split; Pro-blok in de beschrijving gaat tegen regel 6.2 (#584 Bram), tagline zonder articulated (#585 Bram), geen weg naar Click Cuts (#586 Productbouwer). Verslag `producten/blender-gewrichten/keuring-iris/2026-12-01-kopersreis-blender-extensions.md`. Let op: dortus.com/click-joints/ noemt de sale tot 1 dec.
