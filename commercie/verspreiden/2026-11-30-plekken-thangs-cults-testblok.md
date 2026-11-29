@@ -13,7 +13,7 @@ Waarom dit model en niet de Click Joints-strip: wie split-prints met pennen maak
 
 **Mag de link? Ja, binnen hun regels (DERDEN, https://thangs.com/content/legal/content-policy, curl 29 nov):** "Creators may link to their websites, social media accounts, portfolios, or other platforms, provided those links are not used to circumvent Thangs by directing users elsewhere to obtain a model that is listed or promoted on Thangs." Verboden is een model dat je elders moet kopen of downloaden. Ons blok staat compleet en gratis op Thangs; de link gaat naar het add-on, niet naar het model. Eén link onderaan, de tekst gaat over het blok. Dat de moderator het zo leest: GOK.
 
-**Account:** Dortus heeft nog geen Thangs-account (GEZIEN, `organisatie/toegang.md`). Besluit 28 nov 10:06: inloggen via Google mag. Biedt Thangs inloggen met Google (GOK, kon ik met curl niet zien): met het Dortus-Google-account. Vraagt het een wachtwoord, betaalgegevens, telefoon of een captcha: niet doen, melden.
+**Account (Daan #534, moet):** een nieuw account, ook via Google, is een nieuw account met voorwaarden (CLAUDE.md regel 4). De hoofdchat checkt eerst of Thijs dit al gaf (`grep -i "google\|thangs\|cults" organisatie/besluiten.md`); zo niet, één vraag aan Thijs voor alle modelsites tegelijk (Thangs, Cults3D, later meer), dan nooit meer. Daarna alleen inloggen met het Dortus-Google-account; stoppen bij wachtwoord, betaalgegevens, telefoon, captcha of verkopersvoorwaarden.
 
 **Wat anders is dan in plaatsen.md:**
 - LINK: `https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=thangs&utm_medium=testblok`
@@ -28,7 +28,7 @@ Waarom dit model en niet de Click Joints-strip: wie split-prints met pennen maak
 
 **Let op, de link is niet klikbaar:** Cults3D zet links in beschrijvingen uit, ook naar YouTube; je ziet de URL als tekst om te kopiëren (DERDEN, https://forum.bambulab.com/t/cults3d-com-is-blocking-links-to-makerworld-com/218635, dec 2025). Daarom staat de naam "Click Cuts" vooraan in de laatste regel, zodat wie hem zoekt hem vindt. Verwachting doorkliks: laag (GOK); het gaat hier om vindbaarheid van het blok.
 
-**Account:** nog geen Cults3D-account (GEZIEN, `organisatie/toegang.md`, `commercie/geplaatst.md`). Zelfde regel als bij Thangs: alleen met Google en zonder wachtwoord, betaalgegevens, telefoon of captcha. Vraagt Cults3D bij het aanmaken om voorwaarden voor verkopers (uitbetaling, belasting): stoppen, dat is aan Thijs. Een gratis model zonder verkopersgegevens: doorgaan.
+**Account (Daan #534, moet):** een nieuw account, ook via Google, is een nieuw account met voorwaarden (CLAUDE.md regel 4). De hoofdchat checkt eerst of Thijs dit al gaf (`grep -i "google\|thangs\|cults" organisatie/besluiten.md`); zo niet, één vraag aan Thijs voor alle modelsites tegelijk (Thangs, Cults3D, later meer), dan nooit meer. Daarna alleen inloggen met het Dortus-Google-account; stoppen bij wachtwoord, betaalgegevens, telefoon, captcha of verkopersvoorwaarden.
 
 **Wat anders is dan in plaatsen.md:**
 - LINK: `https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=cults3d&utm_medium=testblok` (staat al zo in de tabel van plaatsen.md)
