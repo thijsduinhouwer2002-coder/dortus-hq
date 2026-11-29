@@ -1,28 +1,27 @@
-HOL balk gestart, pid 1736, hoogte 96
+HOL balk gestart, pid 1396, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1795917261
+HOL zaad 1795920856
 HOL balk aan
 HOL grond zacht
 HOL plat zonder regel (2 keer gemeld)
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Kobus)
-HOL held binnen: Kobus
+HOL begin: vallen (Fenna)
+HOL held binnen: Fenna
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Kobus has a map. It is wrong.
+HOL kroniek 2.5 (wacht 0.5): Fenna is here for your gold.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Kobus has a map. It is wrong.
-HOL kroniek 7.0 (wacht 0.0): Kobus left gold and one boot. +9
+HOL kroniek zelfde held vervangen: Fenna is here for your gold.
+HOL kroniek 7.0 (wacht 0.0): Fenna stays forever. +9
 HOL zicht 7.0 0
-HOL begin: vluchten (Odo)
-HOL held binnen: Odo
-HOL zicht 7.1 1
+HOL begin: vluchten (Elke)
+HOL held binnen: Elke
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
+HOL zicht 8.6 1
 HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=143 script_ms=2099
-HOL kroniek vervallen 10.1: Odo climbs into your hole.
-HOL leven mot t=12.6 x=184 y=26
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=541
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=137 script_ms=2676
+HOL kroniek vervallen 11.7: Elke climbs into your hole.
+HOL leven mot t=14.1 x=184 y=26
+HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=628
 HOL einde na 24 s, fps=12, goud=29, terugkomers=0
-HOL kroniek 24.0 (wacht 0.0): Odo left. Took nothing. Angry.

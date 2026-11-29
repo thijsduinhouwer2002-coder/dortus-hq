@@ -1,30 +1,25 @@
-HOL balk gestart, pid 4672, hoogte 120
-HOL weg geweest 25209 s (klok terug: false): goud voor 618, helden 100, erbij 466, hoeden 38
+HOL balk gestart, pid 5788, hoogte 120
+HOL weg geweest 25211 s (klok terug: false): goud voor 612, helden 100, erbij 466, hoeden 26
 HOL weg faam afgekapt 7 van 61 (hooguit 2 niveaus)
 HOL hol-niveau 4 (faam 12, t 0.0)
 HOL hol-niveau 5 (faam 12, t 0.0)
-HOL hoeden van de nacht 38 (vallen vanaf 1.0 s, toren nu 40)
-HOL berg zichtbaar 10 -> 20
-HOL kroniek 0.0 (wacht 0.0): 100 came, 61 fell, 38 hats. +466 gold.
+HOL hoeden van de nacht 26 (vallen vanaf 1.0 s, toren nu 40)
+HOL berg zichtbaar 10 -> 17
+HOL kroniek 0.0 (wacht 0.0): 100 came, 61 fell, 26 hats. +466 gold.
 HOL optocht wip, 1.2 poef 4 munt; helden [5]; duur 1.2 s
-HOL opslag geladen: 0 terugkomers, 1084 goud, faam 12
+HOL opslag geladen: 0 terugkomers, 1078 goud, faam 12
 HOL uitleg stap 2 t=0.0 Click the dirt to dig.
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1795917560
+HOL zaad 1795921155
 HOL balk aan
 HOL grond zacht
-HOL gloop ring aan na 0.1 s (goud 1084)
-HOL eerste koop mogelijk na 38 s speeltijd (goud 1084)
+HOL gloop ring aan na 0.1 s (goud 1078)
+HOL eerste koop mogelijk na 38 s speeltijd (goud 1078)
 HOL bordje wip na weg (niveau 5)
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL held binnen: Elke
+HOL held binnen: Femke
 HOL zicht 2.1 1
-HOL kroniek zelfde held vervangen: Elke read about you in a tavern.
-HOL kroniek 2.6 (wacht 0.5): Elke climbs into your hole.
-HOL kroniek zelfde held vervangen: Elke climbs into your hole.
-HOL kroniek 9.9 (wacht 0.0): Elke stays forever. +9
-HOL put-hoed 3 naar de toren (hoeden nu 79, t 9.9)
-HOL zicht 10.0 0
-HOL meting t=10 beelden=128 helden=0 hol_vast=13 langste_ms=133 script_ms=4977
-HOL leven mot t=11.7 x=72 y=26
-HOL einde na 12 s, fps=24, goud=1093, terugkomers=0
+HOL kroniek 2.5 (wacht 0.5): Femke knocks first. Polite.
+HOL leven mot t=7.7 x=72 y=26
+HOL meting t=10 beelden=119 helden=1 hol_vast=12 langste_ms=133 script_ms=5991
+HOL einde na 12 s, fps=12, goud=1078, terugkomers=0

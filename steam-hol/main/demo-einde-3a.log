@@ -1,28 +1,28 @@
-HOL balk gestart, pid 8052, hoogte 120
+HOL balk gestart, pid 824, hoogte 120
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL demo: speeltijd 0 s, grens 10 s
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1795917494
+HOL zaad 1795921087
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vallen (Kees)
-HOL held binnen: Kees
+HOL begin: vallen (Siem)
+HOL held binnen: Siem
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Kees has a map. It is wrong.
+HOL kroniek 2.5 (wacht 0.5): Siem has a map. It is wrong.
 HOL uitleg stap 1 t=4.0 
-HOL leven mot t=5.8 x=72 y=26
-HOL kroniek zelfde held vervangen: Kees has a map. It is wrong.
-HOL kroniek 7.0 (wacht 0.0): Kees checked the floor. Too late. +9
+HOL kroniek zelfde held vervangen: Siem has a map. It is wrong.
+HOL kroniek 7.0 (wacht 0.0): Siem will not be leaving. +9
 HOL zicht 7.0 0
-HOL begin: opgegeten (Pim)
-HOL held binnen: Pim
-HOL zicht 8.6 1
+HOL begin: opgegeten (Kobus)
+HOL held binnen: Kobus
+HOL zicht 8.4 1
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
 HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
 HOL demo voorbij na 10 s speeltijd
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=1921
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=2689
 HOL kroniek 10.5 (wacht 0.5): That's the demo. Your hole keeps going.
-HOL kroniek vervallen 11.6: Pim brought a torch. And hope.
+HOL kroniek vervallen 11.3: Kobus read about you in a tavern.
+HOL leven stofje t=14.1 x=72 y=26
 HOL einde na 15 s, fps=12, goud=29, terugkomers=0
