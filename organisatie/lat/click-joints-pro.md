@@ -24,7 +24,7 @@ Waarom deze drie: Cleave is de best verkopende add-on voor figuren in 3D-print (
 | Verbinders (pinnen, deuvels, magneten, staafkanaal) | ja, 5 soorten | ja, plus socket | ja ("fittings") | nee, alleen gewrichten | klein: wij zijn de gewrichtenmaker, niet de knipper |
 | Kogelgewricht | ja | GOK nee | ja | ja, met kleur voor passing en graden | nee |
 | Scharnier met eindstop (knie buigt niet achteruit) | nee | nee | GOK nee (presets) | **ja, uit de rig** | ons voordeel |
-| Rig lezen, één knop voor heel figuur | nee | nee | nee | **ja**, 8 rigsoorten | ons voordeel |
+| Rig lezen, één knop voor heel figuur | nee | nee | nee | **ja**, 8 rigsoorten (MMD en CloudRig nog niet, en gewone namen Knee/Elbow niet: 151 van 209 botten uit de 19 skeletlijsten van Retarget goed, GEZIEN 29 nov, `broncode/retarget.md`) | ons voordeel |
 | Bewegingsbereik in graden zien vóór print | nee | nee | nee | ja | ons voordeel |
 | Proefstrip voor speling | nee | nee | nee | ja (Fit test strip) | ons voordeel |
 | Gratis proberen | nee | ja, $0-variant op Superhive | ja, gratis in de browser | ja, maar alleen op extensions.blender.org, niet zichtbaar bovenaan de Pro-pagina | **ja**, zie gat 2 |
