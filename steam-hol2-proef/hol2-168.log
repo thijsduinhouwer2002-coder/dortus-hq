@@ -15,7 +15,7 @@
 22.1 HOL2 klik op 512,65: niveau 1
 22.1 HOL2 gloop loopt naar niveau 1 x 512 (klik)
 28.1 HOL2 gloop staat stil (muis bij Gloop) gloop x=327
-28.6 HOL2 gloop gaat verder (muis weg) gloop x=327
+28.7 HOL2 gloop gaat verder (muis weg) gloop x=327
 29.1 HOL2 film gloop x=327 na 1 s muis
 29.1 HOL2 gloop is op niveau 1
 30.1 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0
