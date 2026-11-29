@@ -345,3 +345,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 29 nov 2026 ±15:50 NL, logboek Sanne
 #497: Iris #533 tweede punt op `hol2-proef` 40572a21 (doel noemt het tuinbed als de bedden vol zitten, toets 0 FOUT), keuring Daan #547; nieuwere gekeurde .exe (run 46271998982) aan de hoofdchat gemeld; wacht op ja of nee van Thijs.
+
+## 29 nov 2026 ±19:40 NL, logboek Sanne
+#497: Daan #547 kan 1 en 2 op `hol2-proef` ebf57403 (leeg bedvak licht op als het doel het bed noemt, bedje in de tuinwijzer), toetsen 0 FOUT, keuring Daan #559; wacht op ja of nee van Thijs.
