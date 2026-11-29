@@ -53,3 +53,4 @@
 
 ## Wat Thijs moet doen
 Staat in `organisatie/lijst-thijs.md` (max 5).
+- 29 nov 16:55 hoofdchat: heldenfilm Click Joints Pro af (14 s, `ontwerp/pro-film-held/film/click-joints-pro-film.mp4`), openingskaart GESLAAGD plek 1,0 (Gemini); keuring Daan #551. Na ja: als YouTube-video en bovenaan Superhive en Gumroad (hoofdchat plakt).
