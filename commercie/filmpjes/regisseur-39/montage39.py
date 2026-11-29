@@ -28,8 +28,9 @@ PRIJS = "$19"
 # (vanaf deel, regels): elke zin staat tot de volgende begint; tijden komen uit film.json "delen"
 ZINNEN = [   # (deel[+/-s], regels[, y midden]); tijden uit film.json "delen"
     ("start", ["Too big for your bed?", "!520 mm tall. Bed: 256 mm"]),
-    ("knop", ["One click: Split to fit"]),
-    ("klaar+0.5", ["12 numbered parts,", "all fit the bed"]),
+    ("knop", ["One click:", "Split to fit"]),           # r2 (Daan #578 C1): 1,4 s in plaats van 0,6 s
+    ("klaar+1.4", ["12 numbered parts,", "all fit the bed"]),
+    ("lijst", ["48 pins,", "0.20 mm clearance"]),       # r2 (Daan #578 C2): wissel halverwege
     ("zoom", ["Pin holes and part numbers", "on the cut faces"]),
     ("alles", ["Glue them in number order"]),
 ]
