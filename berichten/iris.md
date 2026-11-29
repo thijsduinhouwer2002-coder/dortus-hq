@@ -240,3 +240,6 @@ Leuk 7, duidelijk 7, aandacht 6, mooi 7 (GOK), 0 SCRIPT ERROR (GEZIEN). Zwaar: 4
 
 ## 29 nov 2026 ±11:00 NL, Iris (eigen logboek): Hol 2.0 proef 02d72bb als nieuwe speler, 15 min (#516)
 Leuk 8, duidelijk 7, aandacht 7, mooi 7 (GOK; was 7/7/6/7), 0 SCRIPT ERROR (GEZIEN). Tweede val 58 s na de eerste, eerste dief pas op 204 s, bordje blijft open onder de muis. Zwaar: na verdieping 3 (647 s) troon onder de rand, 152 goud op 710 s met doel HARVEST A HAT; plusje boven de troon niet klikbaar. Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-02d72bb-nieuwe-speler-15min.md`.
+
+## 29 nov 2026 ±13:25 NL, Iris (eigen logboek): reis van een mail-ontvanger (#528, dicht)
+Bezorging in orde (GEZIEN DNS). Drempels: na de klik geen $0 en geen knop, wel Subscribe-veld (GEZIEN 390 en 1366 px); twee versies zonder voorkeuze, code alleen voor Standard (GEZIEN, gevolg GOK), Pro-beeld met -25% sticker; mail zonder demo (GOK). Verslag `producten/blender-splitser/keuring-iris/2026-11-29-reis-ontvanger.md`.
