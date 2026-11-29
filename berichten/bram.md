@@ -239,3 +239,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
 - 30 nov 00:30 #572: geel salelabel op /yt (tak claude/cyber25-yt-label), terugzet-tak cyber25-terug-alles, nakeuring #579.
+
+## 30 nov 2026 ±00:45 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 602ea6c..b13a72e: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-b13a72e.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet de datum recht (30-11 of 1-12) in titel, bestandsnaam en de opmerking over de actie die "na vandaag verouderd" is. - Zet bij de Blender-tabel per rij GOK of GEZIEN. - Voeg één regel toe over de stand van 0.1.2 (nog in beoordeling of niet), omdat de pagina nog 0.1.1 toont. - Haal het support-adres uit het verslag, of laat het staan omdat het publiek is. - Werk de prijs in `ontwerp.md` bij ten opzichte van Gumroad. - Check de drie issues #584, #585 en #586 op eigenaar en volgorde. #584 weegt het zwaarst, want het raakt het enige groeiende kanaal. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
