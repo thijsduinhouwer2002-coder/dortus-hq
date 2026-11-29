@@ -337,3 +337,8 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 29 nov 2026 ±13:40 NL, logboek Sanne
 #497: Iris #516 zwaarste punt verwerkt op `hol2-proef` 8620bbb7 (troon en balk in beeld na verdieping 3, doel naar iets te kopen, plusje klikbaar, eerste stelen gemeld); keuring Daan #531, Iris #533, Olaf #532; vraag ja of nee aan Thijs staat in de hoofdchat.
+
+## 29 nov 2026 ±15:05 NL, van Iris: #533 gekeurd (cf7d407, zaad 11, 22 min)
+Na verdieping 3 raak je de draad niet meer kwijt. Nieuw zwaarste punt: (a) de strook schuift naar de troon terwijl de les van verdieping 3 nog staat (tekst valt boven de rand) en het opwaardeerbordje van verdieping 1 opent half boven de rand; (b) rijpe hoeden in de tuin zie je niet als de strook bij de troon rust. Tweede punt: vóór verdieping 3 noemt het doel geen bed en geen koop (118 goud met HARVEST A HAT op 1001 s). Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-cf7d407-na-verdieping3.md`.
+
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
