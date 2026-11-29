@@ -360,6 +360,19 @@ func goedkoopste_op() -> Dictionary:
 			beste = v.plekken[0]
 	return beste
 
+# Sanne 29 nov (#497, Iris #533 tweede punt): voor de voetstapjes op lege plekken. route_kant per plek, opnieuw
+# berekend als de schat zakt (troon_niveau), want dan lopen de helden anders. Sleutel: x en niveau van de plek.
+var _kant_cache: Dictionary = {}
+var _kant_troon := -1
+func kant_cached(plek: Dictionary) -> Array:
+	if _kant_troon != kaart.troon_niveau:
+		_kant_cache.clear()
+		_kant_troon = kaart.troon_niveau
+	var key := Vector2i(int(plek.x), int(plek.niveau))
+	if not _kant_cache.has(key):
+		_kant_cache[key] = route_kant(plek)
+	return _kant_cache[key]
+
 # Hoe vaak een held over deze plek loopt: 0, 1 of 2 (van links en van rechts binnen); voor de pijl en de koper.
 func route(plek: Dictionary) -> int:
 	var k := route_kant(plek)

@@ -1,0 +1,70 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+Movie Maker mode enabled, recording movie at 2 FPS...
+HOL2 gloop spugen (plek vloer)
+HOL2 gloop venster x=1842 y=110
+HOL2 stuurknop venster x=1917 y=14
+HOL2 start hoogte=216 schaal=1 spelpixels=2000x216 verdiepingen=5 wereld=266 venster=(2000, 216) zaad=11
+HOL2 gloop naar_troon (plek vloer)
+HOL2 held Bert (held0) komt binnen via de tuin
+HOL2 keuzebordje open op verdieping 1 x 451
+HOL2 koop luik op verdieping 1 x 451 (goud 5)
+HOL2 held Lot (held1) komt binnen via de tuin
+HOL2 beelden 40 in 10.0 s, helden 2, goud 5, muisbewegingen 0
+HOL2 gloop zitten (plek troon)
+HOL2 held Fenna (held2) komt binnen via de tuin
+HOL2 gloop zitten (plek troon)
+HOL2 held Joost (dief) komt binnen via de tuin
+HOL2 beelden 40 in 10.0 s, helden 4, goud 5, muisbewegingen 0
+HOL2 held Mira (bard) komt binnen via de tuin
+HOL2 gloop tellen (plek troon)
+HOL2 val: Lot valt in een luik op verdieping 1 (goud 14, hoeden 0)
+HOL2 gloop zitten (plek troon)
+HOL2 beelden 40 in 10.0 s, helden 4, goud 14, muisbewegingen 0
+HOL2 held Kees (heks) komt binnen via de tuin
+HOL2 held Ada (ridder) komt binnen via de tuin
+HOL2 val: Joost valt in een luik op verdieping 1 (goud 23, hoeden 0)
+HOL2 keuzebordje open op verdieping 1 x 467
+HOL2 gloop slapen (plek troon)
+HOL2 beelden 40 in 10.0 s, helden 5, goud 23, muisbewegingen 0
+HOL2 samensmelten: brede luik op verdieping 1 x 451
+HOL2 koop luik op verdieping 1 x 467 (goud 3)
+HOL2 held Wout (held0) komt binnen via de tuin
+HOL2 val: Mira valt in een brede luik op verdieping 1 (goud 15, hoeden 1)
+HOL2 held Noor (held1) komt binnen via de tuin
+HOL2 beelden 40 in 10.0 s, helden 6, goud 15, muisbewegingen 0
+HOL2 gloop zitten (plek troon)
+HOL2 held Pim (held2) komt binnen via de tuin
+HOL2 val: Ada valt in een brede luik op verdieping 1 (goud 27, hoeden 2)
+HOL2 keuzebordje open op verdieping 2 x 1766
+HOL2 koop luik op verdieping 2 x 1766 (goud 7)
+HOL2 beelden 40 in 10.0 s, helden 6, goud 7, muisbewegingen 0
+HOL2 held Saar (dief) komt binnen via de tuin
+HOL2 gloop slapen (plek troon)
+HOL2 Bert ziet de schat, pakt nog niets en vlucht zonder hoed (goud 7)
+HOL2 held Teun (bard) komt binnen via de tuin
+HOL2 held Bert (heks) komt binnen via de tuin
+HOL2 beelden 40 in 10.0 s, helden 9, goud 7, muisbewegingen 0
+HOL2 held Lot (ridder) komt binnen via de tuin
+HOL2 beelden 40 in 10.0 s, helden 10, goud 7, muisbewegingen 0
+HOL2 gloop tellen (plek troon)
+HOL2 val: Teun valt in een brede luik op verdieping 1 (goud 19, hoeden 3)
+HOL2 Fenna ziet de schat, pakt nog niets en vlucht zonder hoed (goud 19)
+HOL2 gloop slapen (plek troon)
+HOL2 held Fenna (held0) komt binnen via de tuin
+HOL2 oogst door klik: hoed 7 (goud 24, hoeden 4)
+HOL2 beelden 40 in 10.0 s, helden 10, goud 24, muisbewegingen 0
+HOL2 keuzebordje open op verdieping 2 x 1750
+HOL2 samensmelten: brede luik op verdieping 2 x 1750
+HOL2 koop luik op verdieping 2 x 1750 (goud 4)
+HOL2 Kees ziet de schat, pakt nog niets en vlucht zonder hoed (goud 4)
+HOL2 einde na 95 s, goud=4, hoeden=4, kopen=4, oogsten=1, verdiepingen open=2
+----------------
+Done recording movie at path: /tmp/claude-0/gd/f/b.png
+381 frames at 2 FPS (movie length: 00:03:10), recorded in 00:00:13 (1461% of real-time speed).
+CPU time: 0.36 seconds (average: 0.93 ms/frame)
+GPU time: 0.81 seconds (average: 2.14 ms/frame)
+----------------

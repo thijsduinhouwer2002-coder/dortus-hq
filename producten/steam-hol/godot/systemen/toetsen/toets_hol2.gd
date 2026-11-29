@@ -338,6 +338,7 @@ func _kernlus() -> void:
 		"bij %d hoeden gaat verdieping 3 open, de schat zakt mee en de ladder is er" % L.DIEPER[3])
 	load("res://systemen/toetsen/hol2_bordje.gd").toets(self, k, lus, p)   # #532: bordje en les-kader
 	load("res://systemen/toetsen/hol2_rand.gd").toets(self, k, lus)        # #545: les, bordje en tuin in beeld
+	load("res://systemen/toetsen/hol2_voet.gd").toets(self, k, lus)        # #497: voetstapjes waar helden lopen
 	_meer(k, lus, L, p)
 	k.free()
 	quit(1 if fout > 0 else 0)

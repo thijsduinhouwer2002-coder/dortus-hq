@@ -173,6 +173,7 @@ static func teken_leven(s) -> void:
 			else:
 				laag.draw_texture_rect_region(s.tex_fig.hoeden, Rect2(x - hi.anker_x + 0.0, voet - steel - hi.h, hi.w, hi.h),
 					Rect2(h.soort * hi.w, 0, hi.w, hi.h), Color(1, 1, 1, 0.55 + 0.45 * f))
+	_teken_voetstappen(s, laag)
 	# plusje op een lege plek onder de muis
 	if lus.menu.is_empty() and s.muis_scherm.x >= 0.0:
 		var wp: Vector2 = s.muis_scherm + Vector2(0, roundf(s.scroll))
@@ -210,6 +211,36 @@ static func teken_leven(s) -> void:
 	if not lus.menu.is_empty():
 		_teken_menu(s, laag)
 	_teken_les(s, laag)
+
+# Sanne 29 nov (#497, Iris #533 tweede punt): een nieuwe speler zag niet waar de helden lopen (haar eerste 5 vallen
+# links, de helden rechts, verdieping 3 pas op 1023 s). Op een lege plek waar helden langskomen staan nu voetstapjes in
+# de looprichting (één rijtje per kant); een lege plek waar niemand komt wordt donker. Koper s (plek op de gok) haalt
+# verdieping 3 mediaan op 691,5 s, koper v (alleen plekken met voetstapjes) op 542 s (koper_hol2.gd, 12 zaden).
+const VOET := Color(0.93, 0.88, 0.76, 0.9)
+static func _teken_voetstappen(s, laag: CanvasItem) -> void:
+	var lus = s.lus
+	var k = s.kaart
+	for p in k.plekken:
+		if p.niveau > k.open_tot or not p.val.is_empty():
+			continue
+		var kant: Array = lus.kant_cached(p)
+		var voet: float = k.voet_y(p.niveau)
+		if not kant[0] and not kant[1]:
+			laag.draw_rect(Rect2(p.x + 1, voet - 11, k.PLEK - 2, 11), Color(0.04, 0.03, 0.05, 0.45))
+			continue
+		# een rijtje van 3 stapjes (2 x 1 spelpx, links en rechts voet om en om); van rechts een rij hoger
+		for si in 2:
+			if not kant[si]:
+				continue
+			var y0: float = voet - 2.0 - (3.0 if si == 1 and kant[0] else 0.0)
+			for i in 3:
+				var x: float = p.x + 3.0 + i * 4.0
+				if si == 1:
+					x = p.x + k.PLEK - 5.0 - i * 4.0
+				var y: float = y0 - float(i % 2)
+				laag.draw_rect(Rect2(x, y, 2, 1), VOET)
+				# het teentje aan de kant waar hij heen loopt
+				laag.draw_rect(Rect2(x + (2.0 if si == 0 else -1.0), y, 1, 1), Color(VOET, 0.4))
 
 static func _teken_menu(s, laag: CanvasItem) -> void:
 	var lus = s.lus

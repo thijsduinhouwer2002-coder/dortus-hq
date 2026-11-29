@@ -11,6 +11,11 @@ extends SceneTree
 #   koper=b1: als b, maar één koop per keer kijken (ter vergelijking).
 #   koper=n: nieuwe speler zoals Iris in #498 (Sanne, #497): doet de eerste 42 s niets (lezen, klikken, Gloop loopt
 #           erheen), kijkt daarna elke 10 s en doet dan wat koper a doet. Voor de eerste 3 minuten (koop2_s).
+#   koper=s: nieuwe speler die niet ziet waar helden lopen (Sanne 29 nov, Iris #533 tweede punt: haar eerste 5 vallen
+#           stonden links, de helden liepen rechts, verdieping 3 pas op 1023 s). Als n, maar elke nieuwe val op een
+#           willekeurige lege plek van een open verdieping, ook waar niemand langskomt.
+#   koper=v: als s, maar hij kiest alleen uit plekken met voetstapjes (route > 0): wat de speler ziet sinds de
+#           voetstapjes op lege plekken (lus_teken.gd).
 # Gebruik: godot --headless --path . -s systemen/toetsen/koper_hol2.gd -- zaden=12 duur=1500 koper=b [gloop=45/65/85] [uit=<pad.csv>]
 # KOPER_LOG=1 drukt per zaad alle kopen af.
 
@@ -81,9 +86,9 @@ func _run(zaad: int, duur: float, koper: String, gloop: String) -> String:
 				helden.erase(h)
 		# de koper kijkt elke seconde (a) of elke 45 s (b)
 		bezig += STAP
-		if koper == "n" and t < 42.0:
+		if koper in ["n", "s", "v"] and t < 42.0:
 			bezig = 0.0
-		if bezig >= ({"a": 1.0, "n": 10.0}.get(koper, 45.0)) - 0.001:
+		if bezig >= ({"a": 1.0, "n": 10.0, "s": 10.0, "v": 10.0}.get(koper, 45.0)) - 0.001:
 			bezig = 0.0
 			var deed := false
 			for b in kaart.bedplekken:
@@ -92,6 +97,8 @@ func _run(zaad: int, duur: float, koper: String, gloop: String) -> String:
 						deed = true
 			if koper == "a" or koper == "n":
 				deed = _koop_a(lus, kaart) or deed
+			elif koper == "s" or koper == "v":
+				deed = _koop_a(lus, kaart, rng, koper == "v") or deed
 			elif koper == "b1":   # nog strenger: één koop per keer kijken
 				deed = _koop_b(lus, kaart) or deed
 			else:
@@ -142,7 +149,7 @@ func _run(zaad: int, duur: float, koper: String, gloop: String) -> String:
 	return r
 
 # Koper a: het eerste in de rij dat er is; kan hij het niet betalen, dan spaart hij ervoor.
-func _koop_a(lus, kaart) -> bool:
+func _koop_a(lus, kaart, rng = null, voet := false) -> bool:
 	var bedden: Array = kaart.bedplekken.filter(func(b): return b.bed)
 	# zoals de koper van #462: een bed als alle bedden vol zijn en hij het kan betalen, anders een valluik
 	if lus.vrij_bed() == null and bedden.size() < 4 and lus.goud >= lus.PRIJS.bed:
@@ -150,6 +157,9 @@ func _koop_a(lus, kaart) -> bool:
 			if not b.bed:
 				return lus.koop(b, "bed")
 	var p: Dictionary = lus.les_plek() if kaart.vallen.is_empty() else lus.beste_plek("luik")
+	if rng != null and not kaart.vallen.is_empty():   # koper s en v: een plek op de gok (v alleen met voetstapjes)
+		var vrij: Array = kaart.plekken.filter(func(q): return q.val.is_empty() and q.niveau <= kaart.open_tot and (not voet or lus.route(q) > 0))
+		p = vrij[rng.randi_range(0, vrij.size() - 1)] if not vrij.is_empty() else {}
 	if not p.is_empty():
 		return lus.koop(p, "luik")
 	var op: Dictionary = lus.goedkoopste_op()
