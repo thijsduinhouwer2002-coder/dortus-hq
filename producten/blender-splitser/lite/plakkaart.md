@@ -1,0 +1,49 @@
+# Plakkaart: Click Cuts Lite 1.0.0 op extensions.blender.org (nieuwe extensie)
+
+Productbouwer, zo 29 nov 2026, issue #556. Plakken door de hoofdchat, pas na een ja van Daan op de code (keurissue in #556). Inloggen doet Thijs; zijn account staat bij Thijs.
+
+**Waarom (geld):** zoekers op "split", "3d print" en "connector" vinden op Extensions nu alleen gratis concurrenten (Easy-Print ±67 downloads per dag, GOK uit GEZIEN; zie `plan.md`). Onze gratis Click Joints haalt via Extensions 451 downloads (GEZIEN, stand.md). Lite zet Click Cuts in die zoekresultaten, met één regel naar dortus.com/click-cuts/ in de beschrijving.
+
+## 1. De zip
+| | |
+|---|---|
+| Bestand | `producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.0.zip` |
+| Raw (na samenvoegen op main) | https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.0.zip |
+| Grootte | 22.829 bytes (GEZIEN) |
+| sha256 | `7edc108e2462ff4d592ad63e23b303058396cb9ee0c9971529dc9b6f26365893` (GEZIEN) |
+| Bron | artefact van e2e-run 46302009386 (Blender 5.3.0), commit fd96fc5; dezelfde run groen in 4.2.23 en 5.3.0, 203 toetsen OK per versie, `blender --command extension validate` groen |
+
+Niet uitpakken, niet hernoemen. Narekenen: `sha256sum click_cuts_lite-1.0.0.zip`.
+
+## 2. Indienen
+1. https://extensions.blender.org/submit/ , zip kiezen. Naam, tagline, versie, licentie (GPL-3.0-or-later) en tags (Mesh, Modeling, Object) komen uit het manifest.
+2. **Beschrijving** (Engels, plakken zoals hier):
+```
+Split a model for 3D printing with one straight cut and round pin connectors that fit.
+
+1. Click your model, then Add cut. An orange plane goes through the middle, across the longest side.
+2. Pick X, Y or Z and set the position in mm (or move the plane with G).
+3. Cut with pins. You get two parts with matching holes, and the pins as a separate object. Export them with File > Export > STL.
+
+- 1 to 4 pins per cut face, placed only where the wall around the hole is thick enough. Smaller pins (down to 3 mm) where the part is thin.
+- Clearance per side, with a start value per material: PLA, PETG, ABS/ASA, TPU and resin.
+- Open model? One button makes a watertight copy. Unapplied scale? One button applies it.
+- Need more pieces? Click a part and cut again.
+
+Find it in the sidebar (N), tab Cut.
+
+Need a model split into many pieces that all fit your printer bed, with numbered parts and a fit test? See Click Cuts: https://dortus.com/click-cuts/
+```
+3. **Beelden** (echte schermafbeeldingen uit de e2e in Blender 5.3.0, alleen wat Lite kan; regel 6.2 van Extensions), in deze volgorde:
+   1. `producten/blender-splitser/lite/winkel/lite-na.png`: twee delen met gaten en vier pennen, uitslag "2 parts, 4 pins of 5 mm".
+   2. `producten/blender-splitser/lite/winkel/lite-snede.png`: het snijvlak met X, Y, Z en Position.
+   3. `producten/blender-splitser/lite/winkel/lite-start.png`: open model, rode regel en de knop Make watertight copy.
+   Featured image of icoon: overslaan als het formulier ze niet verplicht. Vraagt het er toch om: melden in #556, dan maakt de Beeldmaker er een (blinde test eerst, regel 9).
+4. **Bron/website:** https://dortus.com/click-cuts/ (uit het manifest). Support- of issuelink als het formulier erom vraagt: https://github.com/thijsduinhouwer2002-coder/click-joints/issues (ons loket).
+5. Versturen. De moderatoren keuren een nieuwe extensie (dagen, GOK). Vraagt het formulier om iets anders (voorwaarden, nieuwe toestemmingen, betaalgegevens): stoppen en melden in #556.
+
+## 3. Na het plakken
+- Regel in `commercie/geplaatst.md` (wat, waar, wanneer, status Pending).
+- Zodra de pagina live is: curl op https://extensions.blender.org/search/?q=split en `?q=3d+print` en de plek van Click Cuts Lite noteren (GEZIEN), plus de sleeplink van de knop "Drag and Drop into Blender" voor dortus.com/click-cuts/ (Productbouwer zet die daarna op de hulppagina).
+
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
