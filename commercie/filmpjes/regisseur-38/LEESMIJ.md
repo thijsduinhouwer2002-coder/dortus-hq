@@ -22,3 +22,8 @@ Stand zo 29 nov 2026 ±18:05 NL.
 ## Volgende run
 1. Wacht op #549 (Bram). Draai dan de workflow met die zip (main of zijn tak) en kijk of er kogels in schouder en heup komen.
 2. Kaarten 4 en 6 gelijk aan de echte regels uit `film.json`. Eerste beeld door de blinde test (set als `organisatie/blindtest/sets/click-joints-pro-short-stl-film.json`), keuring Daan, wachtrij met Related video 4-3l3MZZWPc.
+
+## Proef 3 en 4 (29 nov ±19:20 tot 20:55, GEZIEN)
+- Proef 3 (run 46294588348, zip van main na #549): 9 gewrichten (kogels in nek, schouders, heupen; scharnieren in ellebogen en knieën), vangnet leeg. Maar: geen actief deel na Figure from rig ("Mesh: select a mesh", het grootste deel was een verborgen tussendeel), de lijst stond onder de rand van het scherm, en de kaart bovenin lag over de knop Figure from rig.
+- Proef 4 (run 46295729698, e1b6ef0): zichtbaar deel actief en geselecteerd, de hand scrolt de zijbalk naar de lijst "9 joints" en terug, kaart 3 onderin (y 1420), kaart 4 4,5 s. Kaarten 5 tot 7 lokaal verschoven naar de echte klik (`montage38.py` "5+2.3" enz.) en 0,5 s eerste beeld vooraf (`montage38.py --eerste <opn> <uit> poppins 21.0`). Resultaat in `marketing/wachtrij/2026-12-14-yt-short-pro-mixamo-stil.mp4`.
+- Volgende keer: het scrollen sneller (de lijst zit na ±18 tikken), dan hoeft kaart 4 niet zo lang; en dieper inzoomen op de heup.

@@ -28,9 +28,9 @@ ZINNEN = [
     ("2", ["Pro reads the", "Mixamo bone names"]),
     ("3", ["Click it, then", "Figure from rig"], 1420),   # bovenin zat de band over de knop Figure from rig
     ("4", ["A joint at every shoulder,", "elbow, hip and knee"]),
-    ("5", ["Exploded view:", "every part on its own"]),
-    ("6", ["Ball joints and hinges", "with end stops"]),
-    ("7", ["Print the Fit test first:", "every printer is different"]),
+    ("5+2.3", ["Exploded view:", "every part on its own"]),
+    ("6+1.8", ["Ball joints and hinges", "with end stops"]),
+    ("7+0.6", ["Print the Fit test first:", "every printer is different"]),
 ]
 BOVEN = [r for z in ZINNEN for r in z[1]]
 SLOT = ["Click Joints Pro,", "add-on for Blender"]
@@ -164,8 +164,11 @@ def main():
     KR = kruis()
     if sys.argv[1] == "--eerste":
         opn, uit, naam = Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4]
-        b = next(beelden(opn / "scherm-ruw.ts", 1))
-        im, _ = beeld(b, 0, 9999, muis_lees(opn), None, [(0, 9999, hook_laag(naam))],
+        # optioneel 5e argument: seconde in de opname (proef 4: de losse heup met kogels in plaats van de bestandskiezer)
+        k = int(round(float(sys.argv[5]) * FPS)) if len(sys.argv) > 5 else 0
+        for i, b in enumerate(beelden(opn / "scherm-ruw.ts", k + 1)):
+            pass
+        im, _ = beeld(b, k, 9999, muis_lees(opn), None, [(0, 9999, hook_laag(naam))],
                       slot_laag(naam), pijl())
         im.save(uit, quality=92)
         return
