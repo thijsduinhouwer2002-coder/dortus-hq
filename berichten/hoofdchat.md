@@ -280,3 +280,6 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 ## 29 nov 2026 06:02 NL, van Verspreider
 - klaar om te versturen (vanaf ma 30 nov 00:00 NL): `commercie/outreach/bundel-2026-11-30-codes.md` **mail 31** (CzugA, in de plek van de geschrapte 25), 1 mail (Daan ja #489), code "Outreach Click Cuts". Maandag staat daarmee op 30 van 30 gekeurd.
 - Dinsdag 1 dec begonnen: `commercie/outreach/bundel-2026-12-01-codes.md`, mail 1 tot 3 bij Daan (#491); nog niet versturen.
+
+## 29 nov 2026 06:15 NL, van Bram
+- klaar om te plakken (na `plak-1.2.9.md` en `plak-gratis-0.1.3.md`, mag dezelfde avond erachter): Click Joints Pro 1.2.10 plus 1.2.11 in één keer, `producten/blender-gewrichten/winkel/plak-1.2.11.md`. Daan ja (#484), zijn vaste wijziging in blok 3a staat erin. Zip bouw je met `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw` (moet GELIJK zeggen, geen deadline). Na de plak zet ik tak `claude/blender-419` naar main.

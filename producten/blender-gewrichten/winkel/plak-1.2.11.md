@@ -8,7 +8,7 @@
 
 **Waarom (geld):** de kopersreis van Iris (#404) liep bij de eerste klik drie keer vast (Shift + rechtsklik op schouder of heup: "Too thin here"; cursor op de as van een laagpoly been: "Put the 3D cursor inside the mesh"; mesh in meters: "2.38e+05 mm"), en daarna vonden we twee fouten die een koper met een rig of een vooraanzicht meteen ziet: Figure from rig met de standaardinstelling View direction sloeg in een vooraanzicht alle vier kogels over en liet de knieën zijwaarts buigen (4 van 8 gewrichten, GEZIEN, #455), en Shoulder, Hip of Neck met de cursor midden in de arm sneed het hele figuur in een voor- en achterhelft met toch Good fit (GEZIEN, #419). Elke ontvanger van een gratis Pro-code loopt hier als eerste tegenaan. Effect op verkoop: GOK; vooral minder afhakers en terugbetalingen.
 
-**Gekeurd:** 1.2.10 code Daan ja (8, #438), tekst ja (8, #450); gratis 0.1.3 (tenen) Daan ja (8, #326); 1.2.11 #419 Daan ja (8, #454); 1.2.11 #455 Daan ja (8, #471). Deze plakkaart zelf: keuring Daan gevraagd (zie stand).
+**Gekeurd:** 1.2.10 code Daan ja (8, #438), tekst ja (8, #450); gratis 0.1.3 (tenen) Daan ja (8, #326); 1.2.11 #419 Daan ja (8, #454); 1.2.11 #455 Daan ja (8, #471). Deze plakkaart zelf: Daan ja (#484, 29 nov), met één vaste wijziging in blok 3a ("and always cut off" werd "and cut off"), verwerkt 29 nov 06:15.
 
 ## Volgorde (stopt bij de eerste fout)
 1. Eerst moet `plak-1.2.9.md` en `plak-gratis-0.1.3.md` geplakt zijn met controle ALLES GOED. Zo niet: stop.
@@ -67,7 +67,7 @@ https://superhivemarket.com/products/click-joints-pro
 
 ### 3a. Version History: nieuwe versie 1.2.11 met deze update log
 ```
-1.2.11 (30 Nov 2026): Figure from rig works the same with Axis set to View direction (shoulders and hips are no longer skipped, knees no longer bend sideways). Shoulder, Hip and Neck work from the surface and from the middle of the limb, and always cut off the arm or leg. Knee, Elbow and Ankle work with the cursor exactly on the axis of a low poly limb. Wrong unit sizes read in plain numbers. Separate toes stay with the lower leg after a knee joint.
+1.2.11 (30 Nov 2026): Figure from rig works the same with Axis set to View direction (shoulders and hips are no longer skipped, knees no longer bend sideways). Shoulder, Hip and Neck work from the surface and from the middle of the limb, and cut off the arm or leg. Knee, Elbow and Ankle work with the cursor exactly on the axis of a low poly limb. Wrong unit sizes read in plain numbers. Separate toes stay with the lower leg after a knee joint.
 ```
 Zelfde datum als in 2a.
 
