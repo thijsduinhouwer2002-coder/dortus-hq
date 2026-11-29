@@ -1,17 +1,17 @@
-HOL balk gestart, pid 1696, hoogte 200
+HOL balk gestart, pid 7384, hoogte 200
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=200 schaal=5 spelpixels=204x40 venster=(1024, 200) pos=(0, 520) held=res://systemen/held.gd
-HOL zaad 1795910368
+HOL zaad 1795910367
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vallen (Gerda)
-HOL held binnen: Gerda
+HOL begin: vallen (Mara)
+HOL held binnen: Mara
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Gerda read about you in a tavern.
+HOL kroniek 2.5 (wacht 0.5): Mara climbs into your hole.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Gerda read about you in a tavern.
-HOL kroniek 4.7 (wacht 0.0): Gerda will not be leaving. +9
+HOL kroniek zelfde held vervangen: Mara climbs into your hole.
+HOL kroniek 4.7 (wacht 0.0): Mara is part of the hole now. +9
 HOL zicht 4.8 0
-HOL einde na 6 s, fps=24, goud=29, terugkomers=0
+HOL einde na 6 s, fps=23, goud=29, terugkomers=0
