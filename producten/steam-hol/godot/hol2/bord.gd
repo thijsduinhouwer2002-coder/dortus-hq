@@ -86,10 +86,21 @@ static func teken_leven(s) -> void:
 		for d in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(0, -1.4)]:
 			laag.draw_rect(Rect2((p.pos + d * (2 + r)).round(), Vector2(1, 1)), Color8(210, 210, 200))
 
-# Niveau-stippen (8b): lv 2 twee zilveren, lv 3 drie gouden, 2 x 2 spelpx met een schaduw, midden op cx.
+# Niveau-stippen (8b): lv 2 twee zilverblauwe sterretjes (#499), lv 3 drie gouden, 2 x 2 spelpx met een schaduw, midden op cx.
 static func stippen(laag: CanvasItem, cx: float, y: float, lv: int) -> void:
 	var n: int = 2 if lv == 2 else 3
-	var kleur: Color = Color8(214, 222, 232) if lv == 2 else GOUD
+	if lv == 2:
+		# #499 (Daan #490 kan 1): twee vierkantjes lazen als oogjes; nu twee sterretjes (kruisje 3 x 3, lichte kern),
+		# zilverblauw en 1 spelpx verder uit elkaar dan eerst (gat 3 in plaats van 2)
+		var x2: float = floorf(cx - 4.0)
+		for i in 2:
+			var sx: float = x2 + i * 6
+			laag.draw_rect(Rect2(sx + 1, y + 2, 1, 1), Color8(20, 16, 20))
+			laag.draw_rect(Rect2(sx, y, 3, 1), Color8(170, 196, 236))
+			laag.draw_rect(Rect2(sx + 1, y - 1, 1, 3), Color8(170, 196, 236))
+			laag.draw_rect(Rect2(sx + 1, y, 1, 1), Color8(236, 244, 255))
+		return
+	var kleur: Color = GOUD
 	var x0: float = floorf(cx - (n * 4 - 1) / 2.0)
 	for i in n:   # elk stipje met een donker schaduwpixel eronder, zodat het op lichte steen ook leest
 		laag.draw_rect(Rect2(x0 + i * 4, y + 2, 2, 1), Color8(20, 16, 20))

@@ -24,11 +24,11 @@ const HELD_MAX := 13.0
 const ZEKER := 30.0         # s zonder vangst, dan valt de volgende held zeker (zoals main, #134)
 # Punt 8b (Sanne, Daan #481): na verdieping 3 iets om te kopen. Opwaarderen: niveau 2 kost 2x en niveau 3 4x de
 # bouwprijs (brede val het dubbele), per niveau +10 procentpunt vangkans (hoogstens 95%) en +2 goud per vangst.
-# Gloop groeien aan de troon: 100, 200, 400, per groei +2 goud per oogst en 2 spelpx groter (20 tot 26).
+# Gloop groeien aan de troon: 45, 65, 85 (#499, was 100, 200, 400), per groei +2 goud per oogst en 2 spelpx groter (20 tot 26).
 const OP_KEER := {2: 2, 3: 4}
 const OP_KANS := 0.10
 const OP_GOUD := 2
-const GLOOP_PRIJS := [100, 200, 400]
+var GLOOP_PRIJS: Array = [45, 65, 85]   # var zodat koper_hol2.gd andere prijzen kan proberen (#499)
 const GLOOP_OOGST := 2
 const HELD_START := 120.0   # in de eerste 2 minuten komen ze vaker (om de 4 tot 7 s), zodat je eerste val snel iets doet
 

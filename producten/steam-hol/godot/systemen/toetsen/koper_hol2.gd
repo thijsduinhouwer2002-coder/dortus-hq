@@ -9,7 +9,8 @@ extends SceneTree
 #   koper=b (lui, hier gelden de eisen): kijkt maar eens per 45 s, oogst dan alles en koopt het duurste wat hij kan
 #           betalen, en dat opnieuw tot hij niets meer kan betalen (bouwen, bed, opwaarderen of Gloop).
 #   koper=b1: als b, maar één koop per keer kijken (ter vergelijking).
-# Gebruik: godot --headless --path . -s systemen/toetsen/koper_hol2.gd -- zaden=8 duur=900 koper=b [uit=<pad.csv>]
+# Gebruik: godot --headless --path . -s systemen/toetsen/koper_hol2.gd -- zaden=12 duur=1500 koper=b [gloop=45/65/85] [uit=<pad.csv>]
+# KOPER_LOG=1 drukt per zaad alle kopen af.
 
 const STAP := 0.1
 
@@ -18,6 +19,7 @@ func _init() -> void:
 	var duur := 900.0
 	var uit := ""
 	var koper := "a"
+	var gloop := ""   # bv. gloop=100/150/200 om andere prijzen te proberen (#499)
 	for a in OS.get_cmdline_user_args():
 		var kv := a.split("=", true, 1)
 		if kv.size() == 2:
@@ -26,16 +28,17 @@ func _init() -> void:
 				"duur": duur = float(kv[1])
 				"uit": uit = kv[1]
 				"koper": koper = kv[1]
-	var rijen: Array = ["zaad,koop1_s,koop2_s,langste_gat_s,verd3_s,kopen,oogsten,vangsten,gestolen,hoeden,goud_eind,vallen_eind,breed_eind,bedden_eind,gat_na_5min_s,opwaarderingen,gloop_groei"]
+				"gloop": gloop = kv[1]
+	var rijen: Array = ["zaad,koop1_s,koop2_s,langste_gat_s,verd3_s,kopen,oogsten,vangsten,gestolen,hoeden,goud_eind,vallen_eind,breed_eind,bedden_eind,gat_na_5min_s,opwaarderingen,gloop_groei,gat_kopen_s,gloop_t,gat_15_s"]
 	for z in range(1, zaden + 1):
-		rijen.append(_run(z, duur, koper))
+		rijen.append(_run(z, duur, koper, gloop))
 		print("[koper] " + rijen[-1])
 	if uit != "":
 		var f := FileAccess.open(uit, FileAccess.WRITE)
 		f.store_string("\n".join(rijen) + "\n")
 	quit(0)
 
-func _run(zaad: int, duur: float, koper: String) -> String:
+func _run(zaad: int, duur: float, koper: String, gloop: String) -> String:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = zaad
 	var kaart := Node2D.new()
@@ -44,6 +47,8 @@ func _run(zaad: int, duur: float, koper: String) -> String:
 	kaart.maak(1920, 3, rng)
 	var lus = load("res://hol2/lus.gd").new()
 	lus.maak(kaart)
+	if gloop != "":
+		lus.GLOOP_PRIJS = Array(gloop.split("/")).map(func(x): return int(x))
 	var helden: Array = []
 	var volgende := 2.0
 	var n := 0
@@ -104,6 +109,21 @@ func _run(zaad: int, duur: float, koper: String) -> String:
 			gat5 = maxf(gat5, g[0] - vorige)
 			vorige = g[0]
 	gat5 = maxf(gat5, duur - vorige)
+	# #499: langste stuk tussen twee kopen over de hele run (vanaf 0, stuk tot het eind telt mee), en tot minuut 15
+	var gatk := 0.0
+	var gat15 := 0.0
+	var vk := 0.0
+	var gt: Array = []
+	for g in lus.gekocht:
+		gatk = maxf(gatk, g[0] - vk)
+		if g[0] <= 900.0:
+			gat15 = maxf(gat15, g[0] - vk)
+		vk = g[0]
+		if g[1] == "gloop":
+			gt.append("%.0f" % g[0])
+	gatk = maxf(gatk, duur - vk)
+	if OS.get_environment("KOPER_LOG") != "":
+		print("[log] ", lus.gekocht)
 	var k1: float = lus.gekocht[0][0] if lus.gekocht.size() > 0 else -1.0
 	var k2: float = lus.gekocht[1][0] if lus.gekocht.size() > 1 else -1.0
 	var breed := 0
@@ -111,9 +131,9 @@ func _run(zaad: int, duur: float, koper: String) -> String:
 		if v.breed:
 			breed += 1
 	var bedn: int = kaart.bedplekken.filter(func(b): return b.bed).size()
-	var r := "%d,%.0f,%.0f,%.0f,%.0f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.0f,%d,%d" % [zaad, k1, k2, gat, lus.open_t.get(3, -1.0),
+	var r := "%d,%.0f,%.0f,%.0f,%.0f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.0f,%d,%d,%.0f,%s,%.0f" % [zaad, k1, k2, gat, lus.open_t.get(3, -1.0),
 		lus.gekocht.size(), lus.geoogst.size(), vang, gestolen, lus.hoeden.size(), lus.goud, kaart.vallen.size(), breed, bedn,
-		gat5, ops, lus.gloop_groei]
+		gat5, ops, lus.gloop_groei, gatk, "/".join(gt) if not gt.is_empty() else "-", gat15]
 	kaart.free()
 	return r
 

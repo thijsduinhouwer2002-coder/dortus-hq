@@ -303,7 +303,9 @@ func _kernlus() -> void:
 func _meer(k, lus, L, p: Dictionary) -> void:
 	var v: Dictionary = p.val
 	ok(lus.les_op_t == lus.t and lus.goedkoopste_op() == v.plekken[0], "bij verdieping 3 één keer de les 'make it stronger' op de goedkoopste val")
-	ok(lus.doel().begins_with("UPGRADE A TRAP: 80"), "doel na verdieping 3: goedkoopste opwaardering (%s)" % lus.doel())
+	# #499: Gloop groei 1 kost nu 45, dus dat is hier goedkoper dan de opwaardering van 80
+	var verwacht: String = "UPGRADE A TRAP: %d" % lus.prijs("op", lus.goedkoopste_op()) if lus.prijs("op", lus.goedkoopste_op()) <= lus.prijs("gloop", {}) else "GROW GLOOP: %d" % lus.prijs("gloop", {})
+	ok(lus.doel() == verwacht and verwacht == "GROW GLOOP: 45", "doel na verdieping 3: het goedkoopste (%s)" % lus.doel())
 	lus.goud = 79
 	ok(not lus.koop(p, "op") and v.lv == 1, "brede valluik naar niveau 2 kost 80 (2 x 20 x 2): met 79 niet")
 	lus.goud = 80
@@ -337,12 +339,12 @@ func _meer(k, lus, L, p: Dictionary) -> void:
 		ok(not buur.val.breed and q.val.lv == 3, "een opgewaardeerde val smelt niet met een nieuwe buur")
 	# Gloop groeien aan de troon
 	var gp: Dictionary = lus.gloop_plek()
-	ok(lus.open_menu(gp, false) and lus.menu.opties == ["gloop"] and lus.prijs("gloop", gp) == 100, "troon: bordje Gloop groeien voor 100")
-	lus.goud = 99
-	ok(not lus.koop(gp, "gloop") and lus.gloop_groei == 0, "met 99 groeit Gloop niet")
-	lus.goud = 100 + 200 + 400
+	ok(lus.open_menu(gp, false) and lus.menu.opties == ["gloop"] and lus.prijs("gloop", gp) == 45, "troon: bordje Gloop groeien voor 45")
+	lus.goud = 44
+	ok(not lus.koop(gp, "gloop") and lus.gloop_groei == 0, "met 44 groeit Gloop niet")
+	lus.goud = 45 + 65 + 85
 	ok(lus.koop(gp, "gloop") and lus.koop(gp, "gloop") and lus.koop(gp, "gloop") and lus.gloop_groei == 3 and lus.goud == 0,
-		"Gloop groeit 3 keer voor 100, 200 en 400")
+		"Gloop groeit 3 keer voor 45, 65 en 85")
 	ok(not lus.open_menu(gp, false) and not lus.koop(gp, "gloop"), "na 3 keer groeit hij niet verder (26 px)")
 	var b = k.bedplekken.filter(func(x): return x.bed)[0]
 	b.hoeden = [{"soort": 2, "t": 999.0}]

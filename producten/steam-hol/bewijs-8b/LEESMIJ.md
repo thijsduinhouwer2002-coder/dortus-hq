@@ -12,3 +12,10 @@ Alleen op tak `hol2-proef`. Linux onder Xvfb, Godot 4.3 met OpenGL, beelden als 
 Zelf bekeken (skill kijken): op 1x houd ik niveau 1, 2 en 3 uit elkaar aan het aantal en de kleur van de stipjes, ook bij de stekels. Zwak: zilveren stipjes zonder rand lezen op 2x even als oogjes; het gouden randje van niveau 3 zie je op 1x amper (de gouden stipjes doen het werk); Gloop van 20 naar 22 is klein, het sprongetje maakt het zichtbaar; het Gloop-icoon in het bordje is een groene vlek met pijl. Les "Click a trap to make it stronger." en het doel "UPGRADE A TRAP: 40" staan in de toets, niet in deze film (film begint na de les).
 Toetsen: `toets_hol2` 0 FOUT met 15 nieuwe regels voor 8b; de 11 van main 0 FOUT; `film=2` 0 SCRIPT ERROR (GEZIEN).
 Tempo: `platformen/steam/data/hol2-8b/LEESMIJ.md`.
+
+## #499 (29 nov): sterretjes in plaats van oogjes, Gloop 45 / 65 / 85
+
+Daan #490 kan 1: de twee zilveren stipjes van niveau 2 lazen als oogjes. Nu twee sterretjes: een kruisje van 3 x 3 spelpx met een lichte kern, zilverblauw (170, 196, 236; was 214, 222, 232 zonder blauw), 1 spelpx verder uit elkaar dan eerst (gat 3, was 2), met een schaduwpixel onder de kern. Niveau 3 (drie gouden) is niet veranderd. Het bordje bij een val laat dezelfde sterretjes zien.
+- `sterretjes-niveau-1-2-3-1x.png` (ware maat) en `...-2x.png`: verdieping 1 valluik niveau 1, 2, 3; verdieping 2 stekelput zo. `oogjes-oud-niveau-1-2-3-2x.png` is hetzelfde beeld van vóór de wijziging; `oud-boven-nieuw-onder-8x.png` de stipjes van dichtbij.
+- Blinde lezer (los, wist niets van het ontwerp; GEZIEN): nieuw "vonkjes" of "glinstering", "nee, lijken meer op glinsteringen of kruisjes dan op ogen"; het oude beeld "ja, lezen als twee oogjes". Rang las hij goed: niets, twee witte, drie gele; sterkste de val met drie gele. Hij koos het nieuwe als duidelijkst "deze val is beter gemaakt".
+- Gemaakt met `film=3 zaad=7 hoogte=168 schaal=1` onder Xvfb, beeld 40 (3,3 s), 0 SCRIPT ERROR (GEZIEN). Het bordje van Gloop zegt nu 45 in plaats van 100 (prijzen: `platformen/steam/data/hol2-8b/LEESMIJ.md`).
