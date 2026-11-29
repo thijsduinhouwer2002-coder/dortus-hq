@@ -1,17 +1,17 @@
-HOL balk gestart, pid 8956, hoogte 200
+HOL balk gestart, pid 4984, hoogte 200
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=200 schaal=5 spelpixels=204x40 venster=(1024, 200) pos=(0, 520) held=res://systemen/held.gd
-HOL zaad 1795931916
+HOL zaad 1795934725
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vallen (Elke)
-HOL held binnen: Elke
-HOL zicht 2.2 1
-HOL kroniek 2.6 (wacht 0.5): Elke read about you in a tavern.
-HOL uitleg stap 1 t=4.1 
-HOL kroniek zelfde held vervangen: Elke read about you in a tavern.
-HOL kroniek 4.8 (wacht 0.0): Elke checked the floor. Too late. +9
+HOL begin: vallen (Merel)
+HOL held binnen: Merel
+HOL zicht 2.1 1
+HOL kroniek 2.5 (wacht 0.5): Merel has a map. It is wrong.
+HOL uitleg stap 1 t=4.0 
+HOL kroniek zelfde held vervangen: Merel has a map. It is wrong.
+HOL kroniek 4.7 (wacht 0.0): Merel left gold and one boot. +9
 HOL zicht 4.8 0
 HOL einde na 6 s, fps=24, goud=29, terugkomers=0

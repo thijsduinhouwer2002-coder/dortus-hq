@@ -1,34 +1,33 @@
-HOL balk gestart, pid 7960, hoogte 96
+HOL balk gestart, pid 3616, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL demo: speeltijd 0 s, grens 3 s
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1795931699
+HOL zaad 1795934477
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Joost)
-HOL held binnen: Joost
+HOL begin: vallen (Gerda)
+HOL held binnen: Gerda
 HOL zicht 2.1 1
-HOL kroniek 2.6 (wacht 0.5): Joost has a map. It is wrong.
+HOL kroniek 2.5 (wacht 0.5): Gerda has a map. It is wrong.
 HOL demo voorbij na 3 s speeltijd
-HOL kroniek 3.6 (wacht 0.5): That's the demo. Your hole keeps going.
 HOL demo voorbij: graven/kopen geweigerd (klik in het hol)
-HOL uitleg stap 1 t=4.1 
-HOL kroniek zelfde held vervangen: Joost has a map. It is wrong.
-HOL kroniek 7.0 (wacht 0.0): Joost will not be leaving. +9
-HOL zicht 7.1 0
-HOL begin: opgegeten (Rik)
-HOL held binnen: Rik
-HOL leven mot t=8.3 x=184 y=26
-HOL zicht 8.4 1
-HOL uitleg stap 2 t=8.7 Click the dirt to dig.
-HOL kroniek 9.6 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=149 helden=1 hol_vast=3 langste_ms=143 script_ms=1470
-HOL kroniek vervallen 11.4: Rik is here for your gold.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=358
-HOL leven goudstof t=24.5 x=324 y=30
-HOL reeks 2 (+0, t 24.6)
-HOL kroniek 24.6 (wacht 0.0): Gloop ate Rik. Kept the crown. +9
-HOL zicht 24.7 0
-HOL einde na 25 s, fps=19, goud=38, terugkomers=0
+HOL kroniek 3.5 (wacht 0.5): That's the demo. Your hole keeps going.
+HOL uitleg stap 1 t=4.0 
+HOL kroniek zelfde held vervangen: Gerda has a map. It is wrong.
+HOL kroniek 7.0 (wacht 0.0): Gerda checked the floor. Too late. +9
+HOL zicht 7.0 0
+HOL begin: opgegeten (Teun)
+HOL held binnen: Teun
+HOL zicht 8.0 1
+HOL uitleg stap 2 t=8.6 Click the dirt to dig.
+HOL leven goudstof t=9.3 x=324 y=30
+HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=141 script_ms=3301
+HOL kroniek vervallen 11.0: Teun says this is a quick one.
+HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=674
+HOL reeks 2 (+0, t 24.3)
+HOL kroniek 24.3 (wacht 0.0): Gloop ate Teun. Kept the crown. +9
+HOL zicht 24.4 0
+HOL einde na 25 s, fps=16, goud=38, terugkomers=0

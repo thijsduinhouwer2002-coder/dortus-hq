@@ -1,28 +1,28 @@
-HOL balk gestart, pid 5560, hoogte 96
+HOL balk gestart, pid 9172, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1795931618
+HOL zaad 1795934395
 HOL balk aan
 HOL grond zacht
 HOL plat zonder regel (2 keer gemeld)
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Femke)
-HOL held binnen: Femke
+HOL begin: vallen (Elke)
+HOL held binnen: Elke
 HOL zicht 2.1 1
-HOL kroniek 2.6 (wacht 0.5): Femke has a map. It is wrong.
-HOL uitleg stap 1 t=4.1 
-HOL kroniek zelfde held vervangen: Femke has a map. It is wrong.
-HOL kroniek 7.0 (wacht 0.0): Femke fell to the Spike Pit. +9
-HOL zicht 7.1 0
-HOL uitleg stap 2 t=8.7 Click the dirt to dig.
-HOL begin: vluchten (Geert)
-HOL held binnen: Geert
-HOL zicht 9.1 1
-HOL leven mot t=9.3 x=184 y=26
-HOL kroniek 9.6 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=149 helden=1 hol_vast=3 langste_ms=142 script_ms=1395
-HOL kroniek 12.1 (wacht 3.0): Geert brought a torch. And hope.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=474
-HOL leven goudstof t=23.8 x=324 y=30
+HOL kroniek 2.5 (wacht 0.5): Elke brought a torch. And hope.
+HOL uitleg stap 1 t=4.0 
+HOL kroniek zelfde held vervangen: Elke brought a torch. And hope.
+HOL kroniek 7.0 (wacht 0.0): Elke checked the floor. Too late. +9
+HOL zicht 7.0 0
+HOL begin: vluchten (Pim)
+HOL held binnen: Pim
+HOL zicht 7.4 1
+HOL leven stofje t=8.2 x=184 y=26
+HOL uitleg stap 2 t=8.6 Click the dirt to dig.
+HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=140 script_ms=2953
+HOL kroniek vervallen 10.4: Pim climbs into your hole.
+HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=627
+HOL leven mot t=21.2 x=184 y=26
 HOL einde na 24 s, fps=12, goud=29, terugkomers=0
