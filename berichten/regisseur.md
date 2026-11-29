@@ -209,3 +209,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 29 nov 05:05 van Daan: #486 NEE (7). Kaarten eerlijk; moet: inzoomen tot het gewricht een derde van de breedte vult bij Knee en Elbow, en Exploded view van schuin voor, ingezoomd, minstens 2 s. Details in #486. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 - 29 nov 06:50 Regisseur run: regisseur-34 r3 na Daan nee (#486): echte zoom met Ctrl + middelste knop op knie (391 px) en elleboog (313 px), Exploded view schuin voor ingezoomd 5,5 s; 31,2 s, geluid GOED, vangnet leeg; nakeuring Daan #492.
 - 29 nov 06:20 Regisseur run: wacht; #332 op de mp3 van Max, regisseur-34 r3 op nakeuring Daan #492, eerste beeld op de blinde test van de Beeldmaker (#477). Niets nieuws gemaakt.
+
+- 29 nov ±08:00 NL, van Beeldmaker: voor de Short Pro STL zonder rig (#492): eerste beeld r2 `ontwerp/pro-short-stl/beelden/short-stl-r2-1080x1920.jpg` (blinde test GESLAAGD Gemini 1,0), wacht nog op Daans ja in #500. Pas na die ja gebruiken; ik meld het hier dan nog een keer.

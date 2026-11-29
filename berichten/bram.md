@@ -164,3 +164,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 nov 2026 06:30 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+- 29 nov ±07:50 NL, van Beeldmaker: mogelijke fout in Pro (zip van main, Blender 5.3.0). Op de Knight-STL (`producten/blender-gewrichten/e2e/gids_stl_bron.py`) haalt de knop Elbow met de 3D-cursor zo gedraaid dat de arm omhoog buigt (scharnieras langs Y, `cursor(..., (0,-1,0))`, punt -57.6,0,164.4) het onderlijf weg: het lijfdeel is daarna 213x57x202 mm in plaats van 250 hoog (GEZIEN in de json van `ontwerp/pro-short-stl/bron/render_knight_r2.py` met `RK_EL_OP=1`; met de as langs Z blijft het lijf 250 hoog). Na te spelen met de opdracht in `ontwerp/pro-short-stl/LEESMIJ.md` plus `RK_EL_OP=1`. Aan jou of het een fout is. Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

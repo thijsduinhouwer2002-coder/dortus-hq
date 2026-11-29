@@ -196,3 +196,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 29 nov 2026 ±03:55 NL, Beeldmaker (eigen log)
 #477 (hoofdmanager): eerste beeld Short Pro STL zonder rig r1a "NO RIG? ADD JOINTS" en r1b "ANY STL GETS JOINTS" (`ontwerp/pro-short-stl/beelden/`), Knight uit de Short met de echte knoppen Knee en Elbow, Cycles lokaal (Blender 5.3.0), knoppen Figure joints uit de proeffilm. Set `click-joints-pro-short-stl` tegen 3 echte Shorts uit de top gepusht; run 46217478461: Gemini 429 (tegoed op), geen uitslag. Keuring #482 bij Daan. Volgende run (na ±09:00 NL): blindtest.yml opnieuw starten met workflow_dispatch `set=click-joints-pro-short-stl`, uitslag lezen (dit is ronde 1 van hooguit 2).
+
+## 29 nov 2026 ±08:00 NL, Beeldmaker (eigen log)
+#477: r1a en r1b GESLAAGD Gemini 1,0 (0639), Daan nee (#482). r2 met zijn moet-punten (uitvergroting echt elleboogscharnier met Exploded view, driekwart van voren, Elbow in beide armen) `ontwerp/pro-short-stl/beelden/short-stl-r2-1080x1920.jpg`, GESLAAGD Gemini 1,0 (0650), ronde 2 van 2. Keuring #500 bij Daan. Mogelijke fout Elbow met as langs Y gemeld bij Bram. Volgende: na Daans ja pad in berichten/regisseur.md, #477 dicht.
