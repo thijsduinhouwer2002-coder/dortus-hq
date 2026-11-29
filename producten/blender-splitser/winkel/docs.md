@@ -13,7 +13,7 @@ Getting started
 
 Install: open Blender 4.2 or newer. Drag click_cuts-1.1.5.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the FAQ. Updating later? Install the new zip the same way.
 
-Open the panel: in the 3D viewport press N and open the Click Cuts tab.
+Open the panel: in the 3D viewport press N and open the Click Cuts tab. Or right-click your model and choose Split to fit (Click Cuts): it splits and opens the tab for you.
 
 Your first split:
 1. Under Your printer, pick your printer. Not in the list? Pick Custom size and type your bed size in mm (X, Y, Z).
