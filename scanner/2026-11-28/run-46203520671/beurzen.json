@@ -1,5 +1,5 @@
 {
- "t": "2026-11-29T00:56:33Z",
+ "t": "2026-11-29T02:27:33Z",
  "beurzen": {
   "kraken": {
    "paren": 1210,
@@ -80,7 +80,7 @@
    "taker_standaard": 0.002
   },
   "xt": {
-   "paren": 945,
+   "paren": 943,
    "wallet_munten": 1048,
    "taker_uit_api": 0,
    "taker_standaard": 0.002
@@ -105,12 +105,12 @@
   }
  },
  "fouten": {
-  "bybit:paren": 3,
-  "binance:paren": 3,
-  "mexc:boek": 303,
-  "poloniex:boek": 138,
-  "gate:boek": 158,
-  "htx:boek": 47,
-  "xt:boek": 89
+  "bybit:paren": 6,
+  "binance:paren": 6,
+  "mexc:boek": 882,
+  "poloniex:boek": 311,
+  "gate:boek": 475,
+  "htx:boek": 365,
+  "xt:boek": 281
  }
 }

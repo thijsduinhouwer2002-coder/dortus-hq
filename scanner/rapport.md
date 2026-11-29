@@ -1,34 +1,34 @@
 # Rapport koersverschil-scanner
 
-Gemaakt 2026-11-29 01:24 UTC uit 45 runs, samen ±144.3 uur gemeten (GEZIEN).
+Gemaakt 2026-11-29 02:30 UTC uit 45 runs, samen ±145.4 uur gemeten (GEZIEN).
 Echte kans = winst na alle kosten (opnamekosten bekend), opnemen en storten open (en een netwerk dat aan beide kanten open is, als de beurzen dat geven), minstens €100,00 op het boek, minstens 2 minuten blijven staan, geen andere munt met dezelfde naam.
 **Vergund** = beide beurzen hebben een MiCA-vergunning (ESMA-register), vaak via een EU-dochter die minder munten kan hebben dan de wereldwijde API die we meten (GOK). **Grijs** = minstens één beurs zonder vergunning (MEXC, Bitget, HTX, Poloniex, XT, Bitfinex, Binance). Zie README.md.
 **Kraken-tarief:** Kraken rekent 0,80% taker op munt tegen EUR, USD, USDT of USDC (GEZIEN, kraken.com/pro/fees, laagste trede); de scanner rekende tot 19 nov met 0,40%. 399 opgeslagen kansen met Kraken uit die runs zijn hier **opnieuw doorgerekend met 0,80%** (GOK-benadering: 0,40% van de inzet aan de Kraken-kant extra op elk gemeten punt van het boek; het boek zelf is niet bewaard). 233 houden daarna nog winst op het boek. Dat ze met hogere kosten ook korter bleven staan, telt niet mee (dus eerder te gunstig).
 
 ## Hoeveel wordt er gecontroleerd? (GEZIEN, stand.jsonl)
 
-Per ronde (mediaan over 1729 metingen): 1036 kandidaten (verschil op de ticker groter dan de takerkosten), 120 met het orderboek gecontroleerd, 2 nog nooit gecontroleerd (0%).
+Per ronde (mediaan over 1742 metingen): 1035 kandidaten (verschil op de ticker groter dan de takerkosten), 120 met het orderboek gecontroleerd, 2 nog nooit gecontroleerd (0%).
 Bijna alle kandidaten komen aan de beurt; de aantallen hieronder missen weinig.
 
 ## Trechter (GEZIEN, eigen metingen)
 
 | Stap | Alle beurzen | Alleen MiCA-beurzen | Met minstens één grijze beurs |
 |---|---|---|---|
-| Verschillen met winst op het boek na alle kosten | 121910 | 15694 | 106216 |
-| ...waarvan opnemen of storten dicht | 22314 | 2475 | 19839 |
-| ...waarvan status onbekend (beurs geeft het niet openbaar) | 70622 | 10871 | 59751 |
-| Opnemen en storten open | 28974 | 2348 | 26626 |
-| ...en geen netwerk dat aan beide kanten open is: valt af | 940 | 80 | 860 |
+| Verschillen met winst op het boek na alle kosten | 122894 | 15816 | 107078 |
+| ...waarvan opnemen of storten dicht | 22399 | 2482 | 19917 |
+| ...waarvan status onbekend (beurs geeft het niet openbaar) | 71120 | 10961 | 60159 |
+| Opnemen en storten open | 29375 | 2373 | 27002 |
+| ...en geen netwerk dat aan beide kanten open is: valt af | 958 | 80 | 878 |
 | ...en opnamekosten onbekend: valt af | 5 | 5 | 0 |
-| ...en minstens €100,00 op het boek | 7792 | 1361 | 6431 |
-| ...en minstens 2 minuten blijven staan | 2103 | 513 | 1590 |
-| ...en geen andere munt met dezelfde naam | 2033 | 478 | 1555 |
+| ...en minstens €100,00 op het boek | 7826 | 1377 | 6449 |
+| ...en minstens 2 minuten blijven staan | 2115 | 516 | 1599 |
+| ...en geen andere munt met dezelfde naam | 2045 | 481 | 1564 |
 |    ...waarvan contractadres bekend en gelijk | 351 | 89 | 262 |
-|    ...waarvan contractadres onbekend (telt mee, kan een andere munt zijn) | 1682 | 389 | 1293 |
-|    ...waarvan netwerk gekoppeld en open | 1269 | 220 | 1049 |
-|    ...waarvan netwerk niet te koppelen (telt mee) | 764 | 258 | 506 |
-| **Echte kansen** (zelfde munt overlappend in de tijd samengevoegd, beste beurspaar telt) | 1305 | 468 | 959 |
-| Ter vergelijking: zelfde eisen, maar opnamestatus onbekend (niet meegeteld) | 4913 | 1224 | 4130 |
+|    ...waarvan contractadres onbekend (telt mee, kan een andere munt zijn) | 1694 | 392 | 1302 |
+|    ...waarvan netwerk gekoppeld en open | 1276 | 221 | 1055 |
+|    ...waarvan netwerk niet te koppelen (telt mee) | 769 | 260 | 509 |
+| **Echte kansen** (zelfde munt overlappend in de tijd samengevoegd, beste beurspaar telt) | 1312 | 471 | 964 |
+| Ter vergelijking: zelfde eisen, maar opnamestatus onbekend (niet meegeteld) | 4942 | 1235 | 4150 |
 
 ## Echte kansen per dag (GEZIEN)
 
@@ -43,9 +43,9 @@ Bijna alle kandidaten komen aan de beurt; de aantallen hieronder missen weinig.
 | 2026-11-25 | 5 | 16 | €0,27 / €24,94 | 4.3 min |
 | 2026-11-26 | 30 | 45 | €1,91 / €0,27 | 10.0 min |
 | 2026-11-27 | 18 | 47 | €2,01 / €0,60 | 5.3 min |
-| 2026-11-28 | 1 | 8 | €-0,33 / €1,82 | 25.7 min |
-| 2026-11-29 | 0 | 10 | geen / €3,04 | 3.0 min |
-| Totaal | 372 | 933 | €1,15 / €0,78 | 6.3 min |
+| 2026-11-28 | 2 | 9 | €1,54 / €2,41 | 28.7 min |
+| 2026-11-29 | 1 | 14 | €-4,04 / €1,97 | 3.0 min |
+| Totaal | 374 | 938 | €1,15 / €0,79 | 6.3 min |
 
 ## Beste munten (GEZIEN)
 
@@ -54,30 +54,30 @@ Bijna alle kandidaten komen aan de beurt; de aantallen hieronder missen weinig.
 | MERL-EUR | vergund | 95 | €1.043,39 |
 | AI-USDT | grijs | 45 | €791,46 |
 | PYR-USDT | grijs | 15 | €184,06 |
-| LUNC-USDT | grijs | 45 | €172,08 |
+| LUNC-USDT | grijs | 46 | €175,21 |
 | USTC-USDT | grijs en vergund | 67 | €135,23 |
 | XMR-USDT | grijs | 88 | €113,33 |
-| NES-USDT | grijs en vergund | 10 | €98,38 |
+| NES-USDT | grijs en vergund | 11 | €99,40 |
 | DCR-USDT | grijs en vergund | 3 | €58,78 |
+| GMT-EUR | vergund | 83 | €50,90 |
 | IR-USDT | grijs en vergund | 19 | €48,47 |
-| ENSO-USDT | grijs en vergund | 15 | €48,21 |
 
 ## Beste beursparen (kopen op > verkopen op) (GEZIEN)
 
 | | Soort | Kansen | Som winst bij €500 per kans |
 |---|---|---|---|
-| bitvavo > kraken | vergund | 213 | €1.217,46 |
+| bitvavo > kraken | vergund | 214 | €1.220,86 |
 | htx > kucoin | grijs | 68 | €760,69 |
 | htx > gate | grijs | 43 | €269,97 |
 | bitget > htx | grijs | 110 | €224,42 |
 | gate > kucoin | vergund | 64 | €198,16 |
 | kucoin > bitget | grijs | 127 | €192,80 |
-| htx > bitget | grijs | 53 | €159,42 |
-| bitget > kucoin | grijs | 101 | €145,73 |
+| htx > bitget | grijs | 54 | €160,44 |
+| bitget > kucoin | grijs | 103 | €147,20 |
 | kucoin > gate | vergund | 73 | €139,36 |
 | kucoin > htx | grijs | 55 | €108,83 |
 
-Beurzen die het vaakst meedoen (koop of verkoop): kucoin 591, bitget (grijs) 555, htx (grijs) 425, gate 293, kraken 273, bitvavo 233, poloniex (grijs) 135, xt (grijs) 101 (GEZIEN).
+Beurzen die het vaakst meedoen (koop of verkoop): kucoin 594, bitget (grijs) 558, htx (grijs) 428, gate 294, kraken 274, bitvavo 235, poloniex (grijs) 135, xt (grijs) 102 (GEZIEN).
 
 ## Hoeveel kansen blijven staan terwijl je geld schuift? (GEZIEN, duur uit eigen metingen)
 
@@ -85,25 +85,25 @@ Wie geen voorraad op beide beurzen heeft, moet kopen, de munt opnemen, wachten t
 
 | Overmaaktijd | Alle beurzen | Alleen MiCA-beurzen | Met minstens één grijze beurs |
 |---|---|---|---|
-| 5 min | 756 van 1305 (58%) | 287 van 468 (61%) | 547 van 959 (57%) |
-| 10 min | 507 van 1305 (39%) | 199 van 468 (43%) | 367 van 959 (38%) |
-| 30 min | 253 van 1305 (19%) | 100 van 468 (21%) | 190 van 959 (20%) |
-| 60 min | 138 van 1305 (11%) | 59 van 468 (13%) | 106 van 959 (11%) |
+| 5 min | 760 van 1312 (58%) | 288 van 471 (61%) | 550 van 964 (57%) |
+| 10 min | 511 van 1312 (39%) | 200 van 471 (42%) | 370 van 964 (38%) |
+| 30 min | 256 van 1312 (20%) | 101 van 471 (21%) | 192 van 964 (20%) |
+| 60 min | 140 van 1312 (11%) | 60 van 471 (13%) | 107 van 964 (11%) |
 
 ## Wat zou het opleveren over 3 maanden? (GOK, doorgetrokken uit de metingen)
 
-Gemeten over ±144.3 uur (GEZIEN), doorgetrokken naar 90 dagen (GOK: aanname dat de week die we maten gewoon is).
+Gemeten over ±145.4 uur (GEZIEN), doorgetrokken naar 90 dagen (GOK: aanname dat de week die we maten gewoon is).
 
 | Beurzen | Inleg | Model | Kansen per uur | Per kans (mediaan) | 3 maanden |
 |---|---|---|---|---|---|
-| Alleen MiCA | €2.000,00 | bovengrens: elke kans, geld overal tegelijk | 3.24 | €1,52 | €10.666,85 |
-| Alleen MiCA | €2.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.48 | €1,82 | €32.399,83 |
-| Alleen MiCA | €5.000,00 | bovengrens: elke kans, geld overal tegelijk | 3.24 | €1,81 | €12.667,72 |
-| Alleen MiCA | €5.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.48 | €2,65 | €58.832,99 |
-| Alle (met grijs) | €2.000,00 | bovengrens: elke kans, geld overal tegelijk | 9.04 | €1,26 | €24.512,38 |
-| Alle (met grijs) | €2.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.48 | €1,82 | €32.399,83 |
-| Alle (met grijs) | €5.000,00 | bovengrens: elke kans, geld overal tegelijk | 9.04 | €1,48 | €28.966,87 |
-| Alle (met grijs) | €5.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.48 | €2,65 | €58.832,99 |
+| Alleen MiCA | €2.000,00 | bovengrens: elke kans, geld overal tegelijk | 3.24 | €1,52 | €10.629,37 |
+| Alleen MiCA | €2.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.47 | €1,82 | €32.238,12 |
+| Alleen MiCA | €5.000,00 | bovengrens: elke kans, geld overal tegelijk | 3.24 | €1,80 | €12.619,67 |
+| Alleen MiCA | €5.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.47 | €2,73 | €58.504,19 |
+| Alle (met grijs) | €2.000,00 | bovengrens: elke kans, geld overal tegelijk | 9.02 | €1,26 | €24.478,79 |
+| Alle (met grijs) | €2.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.47 | €1,82 | €32.238,12 |
+| Alle (met grijs) | €5.000,00 | bovengrens: elke kans, geld overal tegelijk | 9.02 | €1,48 | €28.884,84 |
+| Alle (met grijs) | €5.000,00 | alleen het beste beurspaar (bitvavo > kraken) | 1.47 | €2,73 | €58.504,19 |
 
 Bovengrens: elke kans met de helft van de inleg aan elke kant, alsof het geld op alle beurzen tegelijk staat (kan in het echt niet). Beste beurspaar: het paar is **achteraf** gekozen uit de metingen (vooraf kiezen levert minder op), en het model neemt aan dat je van elke munt al voorraad op de verkoopbeurs hebt.
 
@@ -113,7 +113,7 @@ Waarom dit te rooskleurig is (GOK): elke kans wordt maar één keer geteld met h
 
 Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen het boek zoals gemeten (niet meer dan de ruimte op het boek en niet meer dan de voorraad op die beurs), terugschuiven als een kant leeg dreigt te raken (met opnamekosten en tijd onderweg), en het koerseffect van de aangehouden munten apart. Netto = bruto min kosten terugschuiven plus koerseffect. **Gemeten** (GEZIEN): de kansen, het boek en de koersen; **de rest is een rekenmodel** (GOK, aannames onder de tabel). Geen advies.
 
-**Met €150: netto €0,14 per dag op bitstamp - kraken (koerseffect erbovenop €-0,21), €0,00 per dag op bitstamp - kucoin (koerseffect erbovenop €-0,01), €0,00 per dag op bitvavo - kraken (koerseffect erbovenop €-0,36), €0,01 per dag op bitvavo - kucoin (koerseffect erbovenop €-0,30), €0,00 per dag op gate - kucoin (koerseffect erbovenop €-0,79), €0,00 per dag op kraken - kucoin (koerseffect erbovenop €-0,01) (GOK: netto handel, rekenmodel op ±13.1 uur meting per dag, alleen MiCA).** "Per dag" is hier gemiddeld over 11 gemeten dagen achter elkaar; de eerste begint met een gelijk verdeelde voorraad; aan het eind staat de voorraad scheef, dus een volgende dag levert waarschijnlijk minder op, tenzij kansen de andere kant op hem terugbrengen (GOK).
+**Met €150: netto €0,14 per dag op bitstamp - kraken (koerseffect erbovenop €-0,18), €0,00 per dag op bitstamp - kucoin (koerseffect erbovenop €-0,01), €0,00 per dag op bitvavo - kraken (koerseffect erbovenop €-0,36), €0,01 per dag op bitvavo - kucoin (koerseffect erbovenop €-0,30), €0,00 per dag op gate - kucoin (koerseffect erbovenop €-0,82), €0,00 per dag op kraken - kucoin (koerseffect erbovenop €-0,01) (GOK: netto handel, rekenmodel op ±13.2 uur meting per dag, alleen MiCA).** "Per dag" is hier gemiddeld over 11 gemeten dagen achter elkaar; de eerste begint met een gelijk verdeelde voorraad; aan het eind staat de voorraad scheef, dus een volgende dag levert waarschijnlijk minder op, tenzij kansen de andere kant op hem terugbrengen (GOK).
 
 ### Alleen MiCA-beurzen (alle paren met echte kansen)
 
@@ -129,7 +129,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kraken | €100,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €3,08 | €3,08 | 3.08% |
 | bitstamp - kraken | €100,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €3,37 | €3,37 | 3.37% |
 | bitstamp - kraken | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,93 | €-3,93 | -3.93% |
-| bitstamp - kraken | €100,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,27 | €-0,27 | -0.27% |
+| bitstamp - kraken | €100,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,01 | €-0,01 | -0.01% |
 | bitstamp - kraken | €150,00 | 2026-11-19 | 14.9 u | 2 | 1 | 1 | €0,90 | €0,00 (0x) | **€0,90** | 0.60% | €0,23 | €1,14 | 0.76% |
 | bitstamp - kraken | €150,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,61 | €-4,61 | -3.08% |
 | bitstamp - kraken | €150,00 | 2026-11-21 | 22.9 u | 1 | 0 | 1 | €0,68 | €0,00 (0x) | **€0,68** | 0.45% | €-1,24 | €-0,56 | -0.37% |
@@ -140,7 +140,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kraken | €150,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €4,62 | €4,62 | 3.08% |
 | bitstamp - kraken | €150,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €5,06 | €5,06 | 3.37% |
 | bitstamp - kraken | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-5,89 | €-5,89 | -3.93% |
-| bitstamp - kraken | €150,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,40 | €-0,40 | -0.27% |
+| bitstamp - kraken | €150,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,02 | €-0,02 | -0.01% |
 | bitstamp - kraken | €200,00 | 2026-11-19 | 14.9 u | 2 | 1 | 1 | €1,21 | €0,00 (0x) | **€1,21** | 0.60% | €0,31 | €1,52 | 0.76% |
 | bitstamp - kraken | €200,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-6,15 | €-6,15 | -3.08% |
 | bitstamp - kraken | €200,00 | 2026-11-21 | 22.9 u | 1 | 0 | 1 | €0,91 | €0,00 (0x) | **€0,91** | 0.45% | €-1,65 | €-0,74 | -0.37% |
@@ -151,7 +151,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kraken | €200,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €6,16 | €6,16 | 3.08% |
 | bitstamp - kraken | €200,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €6,75 | €6,75 | 3.37% |
 | bitstamp - kraken | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-7,85 | €-7,85 | -3.93% |
-| bitstamp - kraken | €200,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,53 | €-0,53 | -0.27% |
+| bitstamp - kraken | €200,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,03 | €-0,03 | -0.01% |
 | bitstamp - kraken | €2.000,00 | 2026-11-19 | 14.9 u | 2 | 1 | 0 | €11,71 | €0,98 (1x) | **€10,73** | 0.54% | €3,09 | €13,82 | 0.69% |
 | bitstamp - kraken | €2.000,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-61,45 | €-61,45 | -3.07% |
 | bitstamp - kraken | €2.000,00 | 2026-11-21 | 22.9 u | 1 | 0 | 0 | €5,30 | €0,00 (0x) | **€5,30** | 0.26% | €-16,52 | €-11,22 | -0.56% |
@@ -162,7 +162,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kraken | €2.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €61,46 | €61,46 | 3.07% |
 | bitstamp - kraken | €2.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €67,33 | €67,33 | 3.37% |
 | bitstamp - kraken | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-78,43 | €-78,43 | -3.92% |
-| bitstamp - kraken | €2.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-5,32 | €-5,32 | -0.27% |
+| bitstamp - kraken | €2.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,27 | €-0,27 | -0.01% |
 | bitstamp - kraken | €5.000,00 | 2026-11-19 | 14.9 u | 2 | 1 | 0 | €11,71 | €0,00 (0x) | **€11,71** | 0.23% | €7,74 | €19,45 | 0.39% |
 | bitstamp - kraken | €5.000,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-153,82 | €-153,82 | -3.08% |
 | bitstamp - kraken | €5.000,00 | 2026-11-21 | 22.9 u | 1 | 0 | 0 | €5,30 | €0,00 (0x) | **€5,30** | 0.11% | €-41,27 | €-35,97 | -0.72% |
@@ -173,7 +173,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kraken | €5.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €153,91 | €153,91 | 3.08% |
 | bitstamp - kraken | €5.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €168,64 | €168,64 | 3.37% |
 | bitstamp - kraken | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-196,36 | €-196,36 | -3.93% |
-| bitstamp - kraken | €5.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-13,30 | €-13,30 | -0.27% |
+| bitstamp - kraken | €5.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,66 | €-0,66 | -0.01% |
 | bitstamp - kucoin | €100,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,17 | €0,17 | 0.17% |
 | bitstamp - kucoin | €100,00 | 2026-11-20 | 22.8 u | 1 | 0 | 1 | €0,00 | €0,01 (1x) | **€-0,01** | -0.01% | €0,15 | €0,14 | 0.14% |
 | bitstamp - kucoin | €100,00 | 2026-11-21 | 22.9 u | 6 | 5 | 1 | €0,01 | €0,00 (0x) | **€0,01** | 0.01% | €-0,21 | €-0,19 | -0.19% |
@@ -184,7 +184,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kucoin | €100,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,02 | €-0,02 | -0.02% |
 | bitstamp - kucoin | €100,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,11 | €0,11 | 0.11% |
 | bitstamp - kucoin | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,19 | €-0,19 | -0.19% |
-| bitstamp - kucoin | €100,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,02 | €0,00 (0x) | **€0,02** | 0.02% | €0,00 | €0,02 | 0.02% |
+| bitstamp - kucoin | €100,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,02 | €0,00 (0x) | **€0,02** | 0.02% | €0,02 | €0,04 | 0.04% |
 | bitstamp - kucoin | €150,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,26 | €0,26 | 0.17% |
 | bitstamp - kucoin | €150,00 | 2026-11-20 | 22.8 u | 1 | 0 | 1 | €0,00 | €0,01 (1x) | **€-0,01** | -0.00% | €0,23 | €0,22 | 0.15% |
 | bitstamp - kucoin | €150,00 | 2026-11-21 | 22.9 u | 6 | 5 | 1 | €0,02 | €0,00 (0x) | **€0,02** | 0.01% | €-0,31 | €-0,29 | -0.19% |
@@ -195,7 +195,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kucoin | €150,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,04 | €-0,04 | -0.02% |
 | bitstamp - kucoin | €150,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,17 | €0,17 | 0.11% |
 | bitstamp - kucoin | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,29 | €-0,29 | -0.19% |
-| bitstamp - kucoin | €150,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,02 | €0,00 (0x) | **€0,02** | 0.02% | €0,00 | €0,03 | 0.02% |
+| bitstamp - kucoin | €150,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,02 | €0,00 (0x) | **€0,02** | 0.02% | €0,03 | €0,06 | 0.04% |
 | bitstamp - kucoin | €200,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,34 | €0,34 | 0.17% |
 | bitstamp - kucoin | €200,00 | 2026-11-20 | 22.8 u | 1 | 0 | 1 | €0,01 | €0,01 (1x) | **€-0,00** | -0.00% | €0,30 | €0,30 | 0.15% |
 | bitstamp - kucoin | €200,00 | 2026-11-21 | 22.9 u | 6 | 5 | 1 | €0,03 | €0,23 (1x) | **€-0,21** | -0.10% | €-0,42 | €-0,62 | -0.31% |
@@ -206,7 +206,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kucoin | €200,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,05 | €-0,05 | -0.02% |
 | bitstamp - kucoin | €200,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,22 | €0,22 | 0.11% |
 | bitstamp - kucoin | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,38 | €-0,38 | -0.19% |
-| bitstamp - kucoin | €200,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,02 | €0,00 (0x) | **€0,02** | 0.01% | €0,01 | €0,02 | 0.01% |
+| bitstamp - kucoin | €200,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,02 | €0,00 (0x) | **€0,02** | 0.01% | €0,04 | €0,06 | 0.03% |
 | bitstamp - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €3,41 | €3,41 | 0.17% |
 | bitstamp - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 1 | 0 | 1 | €0,05 | €0,01 (1x) | **€0,04** | 0.00% | €3,02 | €3,06 | 0.15% |
 | bitstamp - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 6 | 5 | 1 | €0,27 | €1,23 (2x) | **€-0,97** | -0.05% | €-4,17 | €-5,14 | -0.26% |
@@ -217,7 +217,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,49 | €-0,49 | -0.02% |
 | bitstamp - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €2,25 | €2,25 | 0.11% |
 | bitstamp - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,84 | €-3,84 | -0.19% |
-| bitstamp - kucoin | €2.000,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,16 | €0,64 (1x) | **€-0,48** | -0.02% | €0,05 | €-0,43 | -0.02% |
+| bitstamp - kucoin | €2.000,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,16 | €0,64 (1x) | **€-0,48** | -0.02% | €0,44 | €-0,04 | -0.00% |
 | bitstamp - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €8,52 | €8,52 | 0.17% |
 | bitstamp - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 1 | 0 | 1 | €0,13 | €0,01 (1x) | **€0,12** | 0.00% | €7,55 | €7,67 | 0.15% |
 | bitstamp - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 6 | 5 | 1 | €0,64 | €1,23 (2x) | **€-0,59** | -0.01% | €-10,44 | €-11,03 | -0.22% |
@@ -228,7 +228,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitstamp - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,24 | €-1,24 | -0.02% |
 | bitstamp - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €5,63 | €5,63 | 0.11% |
 | bitstamp - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-9,61 | €-9,61 | -0.19% |
-| bitstamp - kucoin | €5.000,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,39 | €0,64 (1x) | **€-0,25** | -0.00% | €0,14 | €-0,11 | -0.00% |
+| bitstamp - kucoin | €5.000,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,39 | €0,64 (1x) | **€-0,25** | -0.00% | €1,10 | €0,85 | 0.02% |
 | bitvavo - kraken | €100,00 | 2026-11-19 | 14.9 u | 43 | 43 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,78 | €-0,78 | -0.78% |
 | bitvavo - kraken | €100,00 | 2026-11-20 | 22.8 u | 15 | 15 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,60 | €-1,60 | -1.60% |
 | bitvavo - kraken | €100,00 | 2026-11-21 | 22.9 u | 26 | 26 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,82 | €-0,82 | -0.82% |
@@ -238,8 +238,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kraken | €100,00 | 2026-11-25 | 3.3 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,87 | €0,87 | 0.87% |
 | bitvavo - kraken | €100,00 | 2026-11-26 | 9.3 u | 23 | 23 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,37 | €0,37 | 0.37% |
 | bitvavo - kraken | €100,00 | 2026-11-27 | 8.1 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,73 | €0,73 | 0.73% |
-| bitvavo - kraken | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,50 | €-1,50 | -1.50% |
-| bitvavo - kraken | €100,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,02 | €0,02 | 0.02% |
+| bitvavo - kraken | €100,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,50 | €-1,50 | -1.50% |
+| bitvavo - kraken | €100,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,00 | €-0,00 | -0.00% |
 | bitvavo - kraken | €150,00 | 2026-11-19 | 14.9 u | 43 | 43 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,17 | €-1,17 | -0.78% |
 | bitvavo - kraken | €150,00 | 2026-11-20 | 22.8 u | 15 | 15 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,39 | €-2,39 | -1.60% |
 | bitvavo - kraken | €150,00 | 2026-11-21 | 22.9 u | 26 | 26 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,23 | €-1,23 | -0.82% |
@@ -249,8 +249,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kraken | €150,00 | 2026-11-25 | 3.3 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,30 | €1,30 | 0.87% |
 | bitvavo - kraken | €150,00 | 2026-11-26 | 9.3 u | 23 | 23 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,55 | €0,55 | 0.37% |
 | bitvavo - kraken | €150,00 | 2026-11-27 | 8.1 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,10 | €1,10 | 0.73% |
-| bitvavo - kraken | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,25 | €-2,25 | -1.50% |
-| bitvavo - kraken | €150,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,03 | €0,03 | 0.02% |
+| bitvavo - kraken | €150,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,25 | €-2,25 | -1.50% |
+| bitvavo - kraken | €150,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,00 | €-0,00 | -0.00% |
 | bitvavo - kraken | €200,00 | 2026-11-19 | 14.9 u | 43 | 43 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,57 | €-1,57 | -0.78% |
 | bitvavo - kraken | €200,00 | 2026-11-20 | 22.8 u | 15 | 15 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,19 | €-3,19 | -1.60% |
 | bitvavo - kraken | €200,00 | 2026-11-21 | 22.9 u | 26 | 26 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,64 | €-1,64 | -0.82% |
@@ -260,8 +260,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kraken | €200,00 | 2026-11-25 | 3.3 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,74 | €1,74 | 0.87% |
 | bitvavo - kraken | €200,00 | 2026-11-26 | 9.3 u | 23 | 23 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,74 | €0,74 | 0.37% |
 | bitvavo - kraken | €200,00 | 2026-11-27 | 8.1 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,46 | €1,46 | 0.73% |
-| bitvavo - kraken | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,00 | €-3,00 | -1.50% |
-| bitvavo - kraken | €200,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,05 | €0,05 | 0.02% |
+| bitvavo - kraken | €200,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,00 | €-3,00 | -1.50% |
+| bitvavo - kraken | €200,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,00 | €-0,00 | -0.00% |
 | bitvavo - kraken | €2.000,00 | 2026-11-19 | 14.9 u | 43 | 26 | 17 | €6,76 | €5,37 (15x) | **€1,40** | 0.07% | €-15,53 | €-14,13 | -0.71% |
 | bitvavo - kraken | €2.000,00 | 2026-11-20 | 22.8 u | 15 | 13 | 2 | €5,12 | €0,00 (0x) | **€5,12** | 0.26% | €-31,69 | €-26,57 | -1.33% |
 | bitvavo - kraken | €2.000,00 | 2026-11-21 | 22.9 u | 26 | 23 | 3 | €1,13 | €0,00 (0x) | **€1,13** | 0.06% | €-16,38 | €-15,25 | -0.76% |
@@ -271,8 +271,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kraken | €2.000,00 | 2026-11-25 | 3.3 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €17,36 | €17,36 | 0.87% |
 | bitvavo - kraken | €2.000,00 | 2026-11-26 | 9.3 u | 23 | 21 | 2 | €1,63 | €0,00 (0x) | **€1,63** | 0.08% | €7,31 | €8,94 | 0.45% |
 | bitvavo - kraken | €2.000,00 | 2026-11-27 | 8.1 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €14,58 | €14,58 | 0.73% |
-| bitvavo - kraken | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-29,93 | €-29,93 | -1.50% |
-| bitvavo - kraken | €2.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,46 | €0,46 | 0.02% |
+| bitvavo - kraken | €2.000,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-29,93 | €-29,93 | -1.50% |
+| bitvavo - kraken | €2.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,01 | €0,01 | 0.00% |
 | bitvavo - kraken | €5.000,00 | 2026-11-19 | 14.9 u | 43 | 25 | 18 | €15,52 | €5,68 (16x) | **€9,84** | 0.20% | €-39,05 | €-29,21 | -0.58% |
 | bitvavo - kraken | €5.000,00 | 2026-11-20 | 22.8 u | 15 | 9 | 6 | €34,11 | €2,46 (5x) | **€31,65** | 0.63% | €-79,35 | €-47,70 | -0.95% |
 | bitvavo - kraken | €5.000,00 | 2026-11-21 | 22.9 u | 26 | 16 | 10 | €38,16 | €3,66 (9x) | **€34,50** | 0.69% | €-40,89 | €-6,38 | -0.13% |
@@ -282,8 +282,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kraken | €5.000,00 | 2026-11-25 | 3.3 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €43,47 | €43,47 | 0.87% |
 | bitvavo - kraken | €5.000,00 | 2026-11-26 | 9.3 u | 23 | 11 | 12 | €6,84 | €3,65 (11x) | **€3,19** | 0.06% | €18,08 | €21,27 | 0.43% |
 | bitvavo - kraken | €5.000,00 | 2026-11-27 | 8.1 u | 12 | 6 | 6 | €1,69 | €3,04 (7x) | **€-1,35** | -0.03% | €36,22 | €34,87 | 0.70% |
-| bitvavo - kraken | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-74,86 | €-74,86 | -1.50% |
-| bitvavo - kraken | €5.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,18 | €1,18 | 0.02% |
+| bitvavo - kraken | €5.000,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-74,86 | €-74,86 | -1.50% |
+| bitvavo - kraken | €5.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,08 | €0,08 | 0.00% |
 | bitvavo - kucoin | €100,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,51 | €-0,51 | -0.51% |
 | bitvavo - kucoin | €100,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,82 | €-1,82 | -1.82% |
 | bitvavo - kucoin | €100,00 | 2026-11-21 | 22.9 u | 7 | 5 | 2 | €0,04 | €0,00 (0x) | **€0,04** | 0.04% | €0,71 | €0,76 | 0.76% |
@@ -294,7 +294,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kucoin | €100,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,08 | €0,08 | 0.08% |
 | bitvavo - kucoin | €100,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,36 | €-0,36 | -0.36% |
 | bitvavo - kucoin | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,23 | €-0,23 | -0.23% |
-| bitvavo - kucoin | €100,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,05 | €-0,05 | -0.05% |
+| bitvavo - kucoin | €100,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,05 | €0,00 (0x) | **€0,05** | 0.05% | €-0,06 | €-0,01 | -0.01% |
 | bitvavo - kucoin | €150,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,77 | €-0,77 | -0.51% |
 | bitvavo - kucoin | €150,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,73 | €-2,73 | -1.82% |
 | bitvavo - kucoin | €150,00 | 2026-11-21 | 22.9 u | 7 | 5 | 2 | €0,07 | €0,00 (0x) | **€0,07** | 0.04% | €1,07 | €1,14 | 0.76% |
@@ -305,7 +305,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kucoin | €150,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,12 | €0,12 | 0.08% |
 | bitvavo - kucoin | €150,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,55 | €-0,55 | -0.36% |
 | bitvavo - kucoin | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,34 | €-0,34 | -0.23% |
-| bitvavo - kucoin | €150,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,08 | €-0,08 | -0.05% |
+| bitvavo - kucoin | €150,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,07 | €0,00 (0x) | **€0,07** | 0.05% | €-0,09 | €-0,02 | -0.01% |
 | bitvavo - kucoin | €200,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,02 | €-1,02 | -0.51% |
 | bitvavo - kucoin | €200,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,65 | €-3,65 | -1.82% |
 | bitvavo - kucoin | €200,00 | 2026-11-21 | 22.9 u | 7 | 5 | 2 | €0,09 | €0,00 (0x) | **€0,09** | 0.04% | €1,43 | €1,52 | 0.76% |
@@ -316,7 +316,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kucoin | €200,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,16 | €0,16 | 0.08% |
 | bitvavo - kucoin | €200,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,73 | €-0,73 | -0.36% |
 | bitvavo - kucoin | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,45 | €-0,45 | -0.23% |
-| bitvavo - kucoin | €200,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,11 | €-0,11 | -0.05% |
+| bitvavo - kucoin | €200,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,10 | €0,00 (0x) | **€0,10** | 0.05% | €-0,12 | €-0,02 | -0.01% |
 | bitvavo - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-10,25 | €-10,25 | -0.51% |
 | bitvavo - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-36,46 | €-36,46 | -1.82% |
 | bitvavo - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 7 | 4 | 3 | €0,91 | €2,73 (3x) | **€-1,82** | -0.09% | €14,23 | €12,41 | 0.62% |
@@ -327,7 +327,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,64 | €1,64 | 0.08% |
 | bitvavo - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-7,26 | €-7,26 | -0.36% |
 | bitvavo - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,53 | €-4,53 | -0.23% |
-| bitvavo - kucoin | €2.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,06 | €-1,06 | -0.05% |
+| bitvavo - kucoin | €2.000,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €0,56 | €0,00 (0x) | **€0,56** | 0.03% | €-1,21 | €-0,66 | -0.03% |
 | bitvavo - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-25,62 | €-25,62 | -0.51% |
 | bitvavo - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-91,15 | €-91,15 | -1.82% |
 | bitvavo - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 7 | 4 | 3 | €2,24 | €2,73 (3x) | **€-0,49** | -0.01% | €35,66 | €35,17 | 0.70% |
@@ -338,62 +338,62 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitvavo - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €4,10 | €4,10 | 0.08% |
 | bitvavo - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-18,16 | €-18,16 | -0.36% |
 | bitvavo - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-11,35 | €-11,35 | -0.23% |
-| bitvavo - kucoin | €5.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,65 | €-2,65 | -0.05% |
-| gate - kucoin | €100,00 | 2026-11-19 | 14.9 u | 25 | 25 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,37 | €-0,37 | -0.37% |
-| gate - kucoin | €100,00 | 2026-11-20 | 22.8 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,38 | €-0,38 | -0.38% |
-| gate - kucoin | €100,00 | 2026-11-21 | 22.9 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,17 | €-2,17 | -2.17% |
-| gate - kucoin | €100,00 | 2026-11-22 | 22.1 u | 28 | 28 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,54 | €-1,54 | -1.54% |
-| gate - kucoin | €100,00 | 2026-11-23 | 19.7 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,58 | €-0,58 | -0.58% |
-| gate - kucoin | €100,00 | 2026-11-24 | 19.5 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,43 | €-0,43 | -0.43% |
-| gate - kucoin | €100,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,06 | €0,06 | 0.06% |
-| gate - kucoin | €100,00 | 2026-11-26 | 9.3 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,62 | €0,62 | 0.62% |
+| bitvavo - kucoin | €5.000,00 | 2026-11-29 | 2.5 u | 1 | 0 | 1 | €1,39 | €5,03 (1x) | **€-3,64** | -0.07% | €-3,03 | €-6,67 | -0.13% |
+| gate - kucoin | €100,00 | 2026-11-19 | 14.9 u | 25 | 25 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,39 | €-0,39 | -0.39% |
+| gate - kucoin | €100,00 | 2026-11-20 | 22.8 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,56 | €-0,56 | -0.56% |
+| gate - kucoin | €100,00 | 2026-11-21 | 22.9 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,11 | €-2,11 | -2.11% |
+| gate - kucoin | €100,00 | 2026-11-22 | 22.1 u | 28 | 28 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,52 | €-1,52 | -1.52% |
+| gate - kucoin | €100,00 | 2026-11-23 | 19.7 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,55 | €-0,55 | -0.55% |
+| gate - kucoin | €100,00 | 2026-11-24 | 19.5 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,42 | €-0,42 | -0.42% |
+| gate - kucoin | €100,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,05 | €0,05 | 0.05% |
+| gate - kucoin | €100,00 | 2026-11-26 | 9.3 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,64 | €0,64 | 0.64% |
 | gate - kucoin | €100,00 | 2026-11-27 | 8.1 u | 8 | 8 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,57 | €-0,57 | -0.57% |
-| gate - kucoin | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,37 | €-0,37 | -0.37% |
-| gate - kucoin | €100,00 | 2026-11-29 | 1.4 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,03 | €-0,03 | -0.03% |
-| gate - kucoin | €150,00 | 2026-11-19 | 14.9 u | 25 | 25 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,56 | €-0,56 | -0.37% |
-| gate - kucoin | €150,00 | 2026-11-20 | 22.8 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,57 | €-0,57 | -0.38% |
-| gate - kucoin | €150,00 | 2026-11-21 | 22.9 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,26 | €-3,26 | -2.17% |
-| gate - kucoin | €150,00 | 2026-11-22 | 22.1 u | 28 | 28 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,31 | €-2,31 | -1.54% |
-| gate - kucoin | €150,00 | 2026-11-23 | 19.7 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,87 | €-0,87 | -0.58% |
-| gate - kucoin | €150,00 | 2026-11-24 | 19.5 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,64 | €-0,64 | -0.43% |
-| gate - kucoin | €150,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,08 | €0,08 | 0.06% |
-| gate - kucoin | €150,00 | 2026-11-26 | 9.3 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,94 | €0,94 | 0.62% |
+| gate - kucoin | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,38 | €-0,38 | -0.38% |
+| gate - kucoin | €100,00 | 2026-11-29 | 2.5 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,20 | €-0,20 | -0.20% |
+| gate - kucoin | €150,00 | 2026-11-19 | 14.9 u | 25 | 25 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,58 | €-0,58 | -0.39% |
+| gate - kucoin | €150,00 | 2026-11-20 | 22.8 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,83 | €-0,83 | -0.56% |
+| gate - kucoin | €150,00 | 2026-11-21 | 22.9 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,16 | €-3,16 | -2.11% |
+| gate - kucoin | €150,00 | 2026-11-22 | 22.1 u | 28 | 28 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,27 | €-2,27 | -1.52% |
+| gate - kucoin | €150,00 | 2026-11-23 | 19.7 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,82 | €-0,82 | -0.55% |
+| gate - kucoin | €150,00 | 2026-11-24 | 19.5 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,63 | €-0,63 | -0.42% |
+| gate - kucoin | €150,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,07 | €0,07 | 0.05% |
+| gate - kucoin | €150,00 | 2026-11-26 | 9.3 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,96 | €0,96 | 0.64% |
 | gate - kucoin | €150,00 | 2026-11-27 | 8.1 u | 8 | 8 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,86 | €-0,86 | -0.57% |
-| gate - kucoin | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,55 | €-0,55 | -0.37% |
-| gate - kucoin | €150,00 | 2026-11-29 | 1.4 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,05 | €-0,05 | -0.03% |
-| gate - kucoin | €200,00 | 2026-11-19 | 14.9 u | 25 | 25 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,74 | €-0,74 | -0.37% |
-| gate - kucoin | €200,00 | 2026-11-20 | 22.8 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,76 | €-0,76 | -0.38% |
-| gate - kucoin | €200,00 | 2026-11-21 | 22.9 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,34 | €-4,34 | -2.17% |
-| gate - kucoin | €200,00 | 2026-11-22 | 22.1 u | 28 | 28 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,08 | €-3,08 | -1.54% |
-| gate - kucoin | €200,00 | 2026-11-23 | 19.7 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,16 | €-1,16 | -0.58% |
-| gate - kucoin | €200,00 | 2026-11-24 | 19.5 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,86 | €-0,86 | -0.43% |
-| gate - kucoin | €200,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,11 | €0,11 | 0.06% |
-| gate - kucoin | €200,00 | 2026-11-26 | 9.3 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,25 | €1,25 | 0.62% |
-| gate - kucoin | €200,00 | 2026-11-27 | 8.1 u | 8 | 8 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,15 | €-1,15 | -0.57% |
-| gate - kucoin | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,74 | €-0,74 | -0.37% |
-| gate - kucoin | €200,00 | 2026-11-29 | 1.4 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,07 | €-0,07 | -0.03% |
-| gate - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 25 | 17 | 8 | €0,71 | €0,00 (0x) | **€0,71** | 0.04% | €-7,41 | €-6,70 | -0.34% |
-| gate - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 46 | 25 | 21 | €4,78 | €0,05 (3x) | **€4,72** | 0.24% | €-7,61 | €-2,89 | -0.14% |
-| gate - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 46 | 34 | 12 | €2,33 | €0,01 (1x) | **€2,31** | 0.12% | €-43,43 | €-41,11 | -2.06% |
-| gate - kucoin | €2.000,00 | 2026-11-22 | 22.1 u | 28 | 21 | 7 | €0,56 | €0,01 (2x) | **€0,55** | 0.03% | €-30,84 | €-30,29 | -1.51% |
-| gate - kucoin | €2.000,00 | 2026-11-23 | 19.7 u | 32 | 26 | 6 | €0,78 | €0,00 (0x) | **€0,78** | 0.04% | €-11,62 | €-10,84 | -0.54% |
-| gate - kucoin | €2.000,00 | 2026-11-24 | 19.5 u | 20 | 19 | 1 | €0,25 | €0,10 (1x) | **€0,15** | 0.01% | €-8,59 | €-8,43 | -0.42% |
-| gate - kucoin | €2.000,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,11 | €1,11 | 0.06% |
-| gate - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 7 | 5 | 2 | €0,68 | €0,00 (0x) | **€0,68** | 0.03% | €12,47 | €13,15 | 0.66% |
-| gate - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 8 | 4 | 4 | €2,30 | €0,00 (0x) | **€2,30** | 0.11% | €-11,47 | €-9,18 | -0.46% |
-| gate - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-7,38 | €-7,38 | -0.37% |
-| gate - kucoin | €2.000,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,22 | €0,00 (0x) | **€0,22** | 0.01% | €-0,65 | €-0,43 | -0.02% |
-| gate - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 25 | 10 | 15 | €2,41 | €2,12 (12x) | **€0,29** | 0.01% | €-18,52 | €-18,23 | -0.36% |
-| gate - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 46 | 16 | 30 | €12,53 | €2,32 (17x) | **€10,21** | 0.20% | €-19,01 | €-8,80 | -0.18% |
-| gate - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 46 | 15 | 31 | €8,21 | €3,29 (21x) | **€4,92** | 0.10% | €-108,48 | €-103,57 | -2.07% |
-| gate - kucoin | €5.000,00 | 2026-11-22 | 22.1 u | 28 | 6 | 22 | €3,09 | €2,38 (17x) | **€0,71** | 0.01% | €-77,03 | €-76,32 | -1.53% |
-| gate - kucoin | €5.000,00 | 2026-11-23 | 19.7 u | 32 | 16 | 16 | €3,14 | €1,86 (12x) | **€1,28** | 0.03% | €-29,25 | €-27,97 | -0.56% |
-| gate - kucoin | €5.000,00 | 2026-11-24 | 19.5 u | 20 | 6 | 14 | €2,66 | €2,03 (13x) | **€0,63** | 0.01% | €-21,26 | €-20,63 | -0.41% |
-| gate - kucoin | €5.000,00 | 2026-11-25 | 3.3 u | 2 | 0 | 2 | €0,12 | €0,32 (2x) | **€-0,20** | -0.00% | €2,71 | €2,50 | 0.05% |
-| gate - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 7 | 2 | 5 | €2,05 | €0,48 (3x) | **€1,57** | 0.03% | €31,10 | €32,67 | 0.65% |
-| gate - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 8 | 2 | 6 | €5,84 | €0,32 (2x) | **€5,52** | 0.11% | €-28,68 | €-23,16 | -0.46% |
-| gate - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-17,82 | €-17,82 | -0.36% |
-| gate - kucoin | €5.000,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,55 | €0,00 (0x) | **€0,55** | 0.01% | €-1,55 | €-1,00 | -0.02% |
+| gate - kucoin | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,57 | €-0,57 | -0.38% |
+| gate - kucoin | €150,00 | 2026-11-29 | 2.5 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,29 | €-0,29 | -0.20% |
+| gate - kucoin | €200,00 | 2026-11-19 | 14.9 u | 25 | 25 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,77 | €-0,77 | -0.39% |
+| gate - kucoin | €200,00 | 2026-11-20 | 22.8 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,11 | €-1,11 | -0.56% |
+| gate - kucoin | €200,00 | 2026-11-21 | 22.9 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,21 | €-4,21 | -2.11% |
+| gate - kucoin | €200,00 | 2026-11-22 | 22.1 u | 28 | 28 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,03 | €-3,03 | -1.52% |
+| gate - kucoin | €200,00 | 2026-11-23 | 19.7 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,10 | €-1,10 | -0.55% |
+| gate - kucoin | €200,00 | 2026-11-24 | 19.5 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,85 | €-0,85 | -0.42% |
+| gate - kucoin | €200,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,09 | €0,09 | 0.05% |
+| gate - kucoin | €200,00 | 2026-11-26 | 9.3 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,28 | €1,28 | 0.64% |
+| gate - kucoin | €200,00 | 2026-11-27 | 8.1 u | 8 | 8 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,14 | €-1,14 | -0.57% |
+| gate - kucoin | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,76 | €-0,76 | -0.38% |
+| gate - kucoin | €200,00 | 2026-11-29 | 2.5 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,39 | €-0,39 | -0.20% |
+| gate - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 25 | 17 | 8 | €0,69 | €0,00 (0x) | **€0,69** | 0.03% | €-7,75 | €-7,05 | -0.35% |
+| gate - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 46 | 25 | 21 | €4,68 | €0,05 (3x) | **€4,63** | 0.23% | €-11,12 | €-6,49 | -0.32% |
+| gate - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 46 | 34 | 12 | €2,28 | €0,01 (1x) | **€2,27** | 0.11% | €-42,12 | €-39,85 | -1.99% |
+| gate - kucoin | €2.000,00 | 2026-11-22 | 22.1 u | 28 | 21 | 7 | €0,55 | €0,01 (2x) | **€0,53** | 0.03% | €-30,31 | €-29,77 | -1.49% |
+| gate - kucoin | €2.000,00 | 2026-11-23 | 19.7 u | 32 | 26 | 6 | €0,76 | €0,00 (0x) | **€0,76** | 0.04% | €-10,99 | €-10,23 | -0.51% |
+| gate - kucoin | €2.000,00 | 2026-11-24 | 19.5 u | 20 | 19 | 1 | €0,25 | €0,00 (0x) | **€0,25** | 0.01% | €-8,46 | €-8,21 | -0.41% |
+| gate - kucoin | €2.000,00 | 2026-11-25 | 3.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,91 | €0,91 | 0.05% |
+| gate - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 7 | 5 | 2 | €0,66 | €0,00 (0x) | **€0,66** | 0.03% | €12,80 | €13,46 | 0.67% |
+| gate - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 8 | 4 | 4 | €2,25 | €0,00 (0x) | **€2,25** | 0.11% | €-11,42 | €-9,17 | -0.46% |
+| gate - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-7,59 | €-7,59 | -0.38% |
+| gate - kucoin | €2.000,00 | 2026-11-29 | 2.5 u | 2 | 0 | 2 | €0,28 | €0,00 (1x) | **€0,28** | 0.01% | €-3,92 | €-3,64 | -0.18% |
+| gate - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 25 | 9 | 16 | €2,61 | €2,08 (12x) | **€0,53** | 0.01% | €-19,36 | €-18,83 | -0.38% |
+| gate - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 46 | 16 | 30 | €12,28 | €2,32 (17x) | **€9,96** | 0.20% | €-27,77 | €-17,81 | -0.36% |
+| gate - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 46 | 15 | 31 | €8,04 | €3,29 (21x) | **€4,75** | 0.10% | €-105,21 | €-100,46 | -2.01% |
+| gate - kucoin | €5.000,00 | 2026-11-22 | 22.1 u | 28 | 6 | 22 | €3,02 | €2,38 (17x) | **€0,65** | 0.01% | €-75,71 | €-75,06 | -1.50% |
+| gate - kucoin | €5.000,00 | 2026-11-23 | 19.7 u | 32 | 16 | 16 | €3,07 | €1,86 (12x) | **€1,22** | 0.02% | €-27,68 | €-26,46 | -0.53% |
+| gate - kucoin | €5.000,00 | 2026-11-24 | 19.5 u | 20 | 6 | 14 | €2,60 | €2,03 (13x) | **€0,57** | 0.01% | €-20,94 | €-20,37 | -0.41% |
+| gate - kucoin | €5.000,00 | 2026-11-25 | 3.3 u | 2 | 0 | 2 | €0,12 | €0,32 (2x) | **€-0,20** | -0.00% | €2,21 | €2,00 | 0.04% |
+| gate - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 7 | 2 | 5 | €2,01 | €0,48 (3x) | **€1,53** | 0.03% | €31,90 | €33,43 | 0.67% |
+| gate - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 8 | 2 | 6 | €5,72 | €0,32 (2x) | **€5,40** | 0.11% | €-28,55 | €-23,15 | -0.46% |
+| gate - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-18,34 | €-18,34 | -0.37% |
+| gate - kucoin | €5.000,00 | 2026-11-29 | 2.5 u | 2 | 0 | 2 | €0,70 | €0,00 (1x) | **€0,70** | 0.01% | €-9,72 | €-9,02 | -0.18% |
 | kraken - kucoin | €100,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,17 | €0,17 | 0.17% |
 | kraken - kucoin | €100,00 | 2026-11-20 | 22.8 u | 15 | 13 | 2 | €0,03 | €0,01 (1x) | **€0,02** | 0.02% | €0,15 | €0,17 | 0.17% |
 | kraken - kucoin | €100,00 | 2026-11-21 | 22.9 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,21 | €-0,21 | -0.21% |
@@ -404,7 +404,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | kraken - kucoin | €100,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,02 | €-0,02 | -0.02% |
 | kraken - kucoin | €100,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,11 | €0,11 | 0.11% |
 | kraken - kucoin | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,19 | €-0,19 | -0.19% |
-| kraken - kucoin | €100,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,00 | €0,00 | 0.00% |
+| kraken - kucoin | €100,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,02 | €0,02 | 0.02% |
 | kraken - kucoin | €150,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,26 | €0,26 | 0.17% |
 | kraken - kucoin | €150,00 | 2026-11-20 | 22.8 u | 15 | 13 | 2 | €0,05 | €0,01 (1x) | **€0,04** | 0.02% | €0,23 | €0,26 | 0.18% |
 | kraken - kucoin | €150,00 | 2026-11-21 | 22.9 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,31 | €-0,31 | -0.21% |
@@ -415,7 +415,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | kraken - kucoin | €150,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,04 | €-0,04 | -0.02% |
 | kraken - kucoin | €150,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,17 | €0,17 | 0.11% |
 | kraken - kucoin | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,29 | €-0,29 | -0.19% |
-| kraken - kucoin | €150,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,00 | €0,00 | 0.00% |
+| kraken - kucoin | €150,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,03 | €0,03 | 0.02% |
 | kraken - kucoin | €200,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,34 | €0,34 | 0.17% |
 | kraken - kucoin | €200,00 | 2026-11-20 | 22.8 u | 15 | 13 | 2 | €0,06 | €0,24 (2x) | **€-0,18** | -0.09% | €0,30 | €0,12 | 0.06% |
 | kraken - kucoin | €200,00 | 2026-11-21 | 22.9 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,42 | €-0,42 | -0.21% |
@@ -426,7 +426,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | kraken - kucoin | €200,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,05 | €-0,05 | -0.02% |
 | kraken - kucoin | €200,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,22 | €0,22 | 0.11% |
 | kraken - kucoin | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,38 | €-0,38 | -0.19% |
-| kraken - kucoin | €200,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,01 | €0,01 | 0.00% |
+| kraken - kucoin | €200,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,04 | €0,04 | 0.02% |
 | kraken - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €3,41 | €3,41 | 0.17% |
 | kraken - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 15 | 13 | 2 | €0,61 | €1,24 (3x) | **€-0,63** | -0.03% | €3,02 | €2,39 | 0.12% |
 | kraken - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,17 | €-4,17 | -0.21% |
@@ -437,7 +437,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | kraken - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,49 | €-0,49 | -0.02% |
 | kraken - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €2,25 | €2,25 | 0.11% |
 | kraken - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,84 | €-3,84 | -0.19% |
-| kraken - kucoin | €2.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,05 | €0,05 | 0.00% |
+| kraken - kucoin | €2.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,44 | €0,44 | 0.02% |
 | kraken - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €8,52 | €8,52 | 0.17% |
 | kraken - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 15 | 13 | 2 | €1,53 | €1,24 (3x) | **€0,28** | 0.01% | €7,55 | €7,84 | 0.16% |
 | kraken - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 12 | 12 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-10,44 | €-10,44 | -0.21% |
@@ -448,7 +448,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | kraken - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,24 | €-1,24 | -0.02% |
 | kraken - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €5,63 | €5,63 | 0.11% |
 | kraken - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-9,61 | €-9,61 | -0.19% |
-| kraken - kucoin | €5.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,14 | €0,14 | 0.00% |
+| kraken - kucoin | €5.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,10 | €1,10 | 0.02% |
 
 - bitstamp - kraken, €100,00: munten IMX, SKY; bruto zonder voorraadgrens zou €28,18 zijn, met voorraad €1,06 (GEZIEN boek, GOK model).
 - bitstamp - kraken, €150,00: munten IMX, SKY; bruto zonder voorraadgrens zou €27,88 zijn, met voorraad €1,58 (GEZIEN boek, GOK model).
@@ -460,21 +460,21 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 - bitstamp - kucoin, €200,00: munten USDC, USDT; bruto zonder voorraadgrens zou €14,15 zijn, met voorraad €0,05 (GEZIEN boek, GOK model).
 - bitstamp - kucoin, €2.000,00: munten USDC, USDT; bruto zonder voorraadgrens zou €14,15 zijn, met voorraad €0,48 (GEZIEN boek, GOK model).
 - bitstamp - kucoin, €5.000,00: munten USDC, USDT; bruto zonder voorraadgrens zou €14,15 zijn, met voorraad €1,16 (GEZIEN boek, GOK model).
-- bitvavo - kraken, €100,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.710,27 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitvavo - kraken, €150,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.710,27 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitvavo - kraken, €200,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.710,27 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitvavo - kraken, €2.000,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.696,66 zijn, met voorraad €16,25 (GEZIEN boek, GOK model).
-- bitvavo - kraken, €5.000,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.613,62 zijn, met voorraad €122,23 (GEZIEN boek, GOK model).
-- bitvavo - kucoin, €100,00: munten ETH, USDC; bruto zonder voorraadgrens zou €19,28 zijn, met voorraad €0,04 (GEZIEN boek, GOK model).
-- bitvavo - kucoin, €150,00: munten ETH, USDC; bruto zonder voorraadgrens zou €19,28 zijn, met voorraad €0,07 (GEZIEN boek, GOK model).
-- bitvavo - kucoin, €200,00: munten ETH, USDC; bruto zonder voorraadgrens zou €19,28 zijn, met voorraad €0,09 (GEZIEN boek, GOK model).
-- bitvavo - kucoin, €2.000,00: munten ETH, USDC; bruto zonder voorraadgrens zou €19,28 zijn, met voorraad €0,91 (GEZIEN boek, GOK model).
-- bitvavo - kucoin, €5.000,00: munten ETH, USDC; bruto zonder voorraadgrens zou €19,28 zijn, met voorraad €2,24 (GEZIEN boek, GOK model).
-- gate - kucoin, €100,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €742,41 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- gate - kucoin, €150,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €742,41 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- gate - kucoin, €200,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €742,41 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- gate - kucoin, €2.000,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €741,57 zijn, met voorraad €12,59 (GEZIEN boek, GOK model).
-- gate - kucoin, €5.000,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €740,08 zijn, met voorraad €40,59 (GEZIEN boek, GOK model).
+- bitvavo - kraken, €100,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.718,62 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitvavo - kraken, €150,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.718,62 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitvavo - kraken, €200,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.718,62 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitvavo - kraken, €2.000,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.705,01 zijn, met voorraad €16,25 (GEZIEN boek, GOK model).
+- bitvavo - kraken, €5.000,00: munten AERO, AVA, BABY, BTT, CVX, CYBER, DYM, GMT, KERNEL, LUNA, MERL, MLN, PROMPT, VELO, ZRC; bruto zonder voorraadgrens zou €5.621,98 zijn, met voorraad €122,23 (GEZIEN boek, GOK model).
+- bitvavo - kucoin, €100,00: munten ETH, USDC; bruto zonder voorraadgrens zou €24,36 zijn, met voorraad €0,09 (GEZIEN boek, GOK model).
+- bitvavo - kucoin, €150,00: munten ETH, USDC; bruto zonder voorraadgrens zou €24,36 zijn, met voorraad €0,14 (GEZIEN boek, GOK model).
+- bitvavo - kucoin, €200,00: munten ETH, USDC; bruto zonder voorraadgrens zou €24,36 zijn, met voorraad €0,19 (GEZIEN boek, GOK model).
+- bitvavo - kucoin, €2.000,00: munten ETH, USDC; bruto zonder voorraadgrens zou €24,36 zijn, met voorraad €1,46 (GEZIEN boek, GOK model).
+- bitvavo - kucoin, €5.000,00: munten ETH, USDC; bruto zonder voorraadgrens zou €24,36 zijn, met voorraad €3,63 (GEZIEN boek, GOK model).
+- gate - kucoin, €100,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LAT, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €743,71 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- gate - kucoin, €150,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LAT, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €743,71 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- gate - kucoin, €200,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LAT, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €743,71 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- gate - kucoin, €2.000,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LAT, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €742,88 zijn, met voorraad €12,41 (GEZIEN boek, GOK model).
+- gate - kucoin, €5.000,00: munten ALKIMI, AVAIL, BARD, CAMP, CCD, CHEQ, CHR, CTC, CWEB, CYBER, DCR, DMTR, EDEN, ENSO, EPIC, ERG, ESPORTS, EVAA, FTT, HAEDAL, HIGH, HTR, IKA, IR, JST, KAVA, KLV, KYO, LAT, LSK, LUNC, NAKA, NES, NIM, ON, ORAI, OVR, PEOPLE, POKT, POND, RARI, SD, SOUL, STREAM, SUPRA, USDS, USTC, VERONA, XR, XU3O8; bruto zonder voorraadgrens zou €741,43 zijn, met voorraad €40,18 (GEZIEN boek, GOK model).
 - kraken - kucoin, €100,00: munten USDC, USDT; bruto zonder voorraadgrens zou €120,83 zijn, met voorraad €0,03 (GEZIEN boek, GOK model).
 - kraken - kucoin, €150,00: munten USDC, USDT; bruto zonder voorraadgrens zou €120,83 zijn, met voorraad €0,05 (GEZIEN boek, GOK model).
 - kraken - kucoin, €200,00: munten USDC, USDT; bruto zonder voorraadgrens zou €120,82 zijn, met voorraad €0,06 (GEZIEN boek, GOK model).
@@ -495,7 +495,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitget - htx | €100,00 | 2026-11-26 | 9.3 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €100,00 | 2026-11-27 | 8.1 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €100,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
-| bitget - htx | €100,00 | 2026-11-29 | 1.4 u | 5 | 5 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
+| bitget - htx | €100,00 | 2026-11-29 | 2.5 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €150,00 | 2026-11-19 | 14.9 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €150,00 | 2026-11-20 | 22.8 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €150,00 | 2026-11-21 | 22.9 u | 47 | 47 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
@@ -506,7 +506,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitget - htx | €150,00 | 2026-11-26 | 9.3 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €150,00 | 2026-11-27 | 8.1 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €150,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
-| bitget - htx | €150,00 | 2026-11-29 | 1.4 u | 5 | 5 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
+| bitget - htx | €150,00 | 2026-11-29 | 2.5 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €200,00 | 2026-11-19 | 14.9 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €200,00 | 2026-11-20 | 22.8 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €200,00 | 2026-11-21 | 22.9 u | 47 | 47 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
@@ -517,7 +517,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitget - htx | €200,00 | 2026-11-26 | 9.3 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €200,00 | 2026-11-27 | 8.1 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €200,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
-| bitget - htx | €200,00 | 2026-11-29 | 1.4 u | 5 | 5 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
+| bitget - htx | €200,00 | 2026-11-29 | 2.5 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €2.000,00 | 2026-11-19 | 14.9 u | 20 | 20 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €2.000,00 | 2026-11-20 | 22.8 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €2.000,00 | 2026-11-21 | 22.9 u | 47 | 47 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
@@ -528,7 +528,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitget - htx | €2.000,00 | 2026-11-26 | 9.3 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €2.000,00 | 2026-11-27 | 8.1 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €2.000,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
-| bitget - htx | €2.000,00 | 2026-11-29 | 1.4 u | 5 | 5 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
+| bitget - htx | €2.000,00 | 2026-11-29 | 2.5 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €5.000,00 | 2026-11-19 | 14.9 u | 20 | 6 | 14 | €1,15 | €0,70 (10x) | **€0,46** | 0.01% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €5.000,00 | 2026-11-20 | 22.8 u | 39 | 8 | 31 | €6,39 | €0,64 (26x) | **€5,74** | 0.11% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €5.000,00 | 2026-11-21 | 22.9 u | 47 | 8 | 39 | €3,56 | €1,59 (31x) | **€1,97** | 0.04% | onbekend | onbekend* | onbekend* |
@@ -539,7 +539,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | bitget - htx | €5.000,00 | 2026-11-26 | 9.3 u | 4 | 2 | 2 | €0,10 | €0,17 (2x) | **€-0,07** | -0.00% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €5.000,00 | 2026-11-27 | 8.1 u | 16 | 4 | 12 | €1,34 | €0,45 (10x) | **€0,89** | 0.02% | onbekend | onbekend* | onbekend* |
 | bitget - htx | €5.000,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | onbekend | onbekend* | onbekend* |
-| bitget - htx | €5.000,00 | 2026-11-29 | 1.4 u | 5 | 3 | 2 | €0,32 | €0,15 (2x) | **€0,16** | 0.00% | onbekend | onbekend* | onbekend* |
+| bitget - htx | €5.000,00 | 2026-11-29 | 2.5 u | 7 | 4 | 3 | €0,38 | €0,30 (3x) | **€0,08** | 0.00% | onbekend | onbekend* | onbekend* |
 | htx - kucoin | €100,00 | 2026-11-19 | 14.9 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,11 | €-1,11 | -1.11% |
 | htx - kucoin | €100,00 | 2026-11-20 | 22.8 u | 42 | 42 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,96 | €-2,96 | -2.96% |
 | htx - kucoin | €100,00 | 2026-11-21 | 22.9 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,17 | €-0,17 | -0.17% |
@@ -550,7 +550,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - kucoin | €100,00 | 2026-11-26 | 9.3 u | 9 | 9 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,27 | €0,27 | 0.27% |
 | htx - kucoin | €100,00 | 2026-11-27 | 8.1 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,15 | €0,15 | 0.15% |
 | htx - kucoin | €100,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,11 | €-1,11 | -1.11% |
-| htx - kucoin | €100,00 | 2026-11-29 | 1.4 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,13 | €0,13 | 0.13% |
+| htx - kucoin | €100,00 | 2026-11-29 | 2.5 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,10 | €0,10 | 0.10% |
 | htx - kucoin | €150,00 | 2026-11-19 | 14.9 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,66 | €-1,66 | -1.11% |
 | htx - kucoin | €150,00 | 2026-11-20 | 22.8 u | 42 | 42 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,44 | €-4,44 | -2.96% |
 | htx - kucoin | €150,00 | 2026-11-21 | 22.9 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,26 | €-0,26 | -0.17% |
@@ -561,7 +561,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - kucoin | €150,00 | 2026-11-26 | 9.3 u | 9 | 9 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,40 | €0,40 | 0.27% |
 | htx - kucoin | €150,00 | 2026-11-27 | 8.1 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,22 | €0,22 | 0.15% |
 | htx - kucoin | €150,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,67 | €-1,67 | -1.11% |
-| htx - kucoin | €150,00 | 2026-11-29 | 1.4 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,19 | €0,19 | 0.13% |
+| htx - kucoin | €150,00 | 2026-11-29 | 2.5 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,14 | €0,14 | 0.10% |
 | htx - kucoin | €200,00 | 2026-11-19 | 14.9 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,22 | €-2,22 | -1.11% |
 | htx - kucoin | €200,00 | 2026-11-20 | 22.8 u | 42 | 42 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-5,92 | €-5,92 | -2.96% |
 | htx - kucoin | €200,00 | 2026-11-21 | 22.9 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,35 | €-0,35 | -0.17% |
@@ -572,7 +572,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - kucoin | €200,00 | 2026-11-26 | 9.3 u | 9 | 9 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,53 | €0,53 | 0.27% |
 | htx - kucoin | €200,00 | 2026-11-27 | 8.1 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,29 | €0,29 | 0.15% |
 | htx - kucoin | €200,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,22 | €-2,22 | -1.11% |
-| htx - kucoin | €200,00 | 2026-11-29 | 1.4 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,25 | €0,25 | 0.13% |
+| htx - kucoin | €200,00 | 2026-11-29 | 2.5 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,19 | €0,19 | 0.10% |
 | htx - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-22,19 | €-22,19 | -1.11% |
 | htx - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 42 | 42 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-59,19 | €-59,19 | -2.96% |
 | htx - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,46 | €-3,46 | -0.17% |
@@ -583,7 +583,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 9 | 9 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €5,33 | €5,33 | 0.27% |
 | htx - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 7 | 7 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €2,93 | €2,93 | 0.15% |
 | htx - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-22,25 | €-22,25 | -1.11% |
-| htx - kucoin | €2.000,00 | 2026-11-29 | 1.4 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €2,54 | €2,54 | 0.13% |
+| htx - kucoin | €2.000,00 | 2026-11-29 | 2.5 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,92 | €1,92 | 0.10% |
 | htx - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 16 | 9 | 7 | €1,16 | €0,00 (1x) | **€1,16** | 0.02% | €-55,47 | €-54,31 | -1.09% |
 | htx - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 42 | 24 | 18 | €6,78 | €0,00 (1x) | **€6,78** | 0.14% | €-147,98 | €-141,20 | -2.82% |
 | htx - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 32 | 13 | 19 | €2,24 | €0,11 (4x) | **€2,13** | 0.04% | €-8,66 | €-6,53 | -0.13% |
@@ -594,7 +594,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 9 | 7 | 2 | €0,10 | €0,00 (2x) | **€0,10** | 0.00% | €13,32 | €13,42 | 0.27% |
 | htx - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 7 | 3 | 4 | €0,56 | €0,02 (2x) | **€0,54** | 0.01% | €7,34 | €7,88 | 0.16% |
 | htx - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-55,60 | €-55,60 | -1.11% |
-| htx - kucoin | €5.000,00 | 2026-11-29 | 1.4 u | 1 | 0 | 1 | €0,05 | €0,00 (0x) | **€0,05** | 0.00% | €6,36 | €6,41 | 0.13% |
+| htx - kucoin | €5.000,00 | 2026-11-29 | 2.5 u | 2 | 1 | 1 | €0,05 | €0,00 (0x) | **€0,05** | 0.00% | €4,80 | €4,85 | 0.10% |
 | gate - htx | €100,00 | 2026-11-19 | 14.9 u | 19 | 19 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,87 | €-0,87 | -0.87% |
 | gate - htx | €100,00 | 2026-11-20 | 22.8 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,67 | €-2,67 | -2.67% |
 | gate - htx | €100,00 | 2026-11-21 | 22.9 u | 36 | 36 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,18 | €-0,18 | -0.18% |
@@ -605,7 +605,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | gate - htx | €100,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,03 | €1,03 | 1.03% |
 | gate - htx | €100,00 | 2026-11-27 | 8.1 u | 5 | 5 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,13 | €0,13 | 0.13% |
 | gate - htx | €100,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,43 | €-1,43 | -1.43% |
-| gate - htx | €100,00 | 2026-11-29 | 1.4 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,02 | €0,02 | 0.02% |
+| gate - htx | €100,00 | 2026-11-29 | 2.5 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,01 | €-0,01 | -0.01% |
 | gate - htx | €150,00 | 2026-11-19 | 14.9 u | 19 | 19 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,31 | €-1,31 | -0.87% |
 | gate - htx | €150,00 | 2026-11-20 | 22.8 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,01 | €-4,01 | -2.67% |
 | gate - htx | €150,00 | 2026-11-21 | 22.9 u | 36 | 36 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,27 | €-0,27 | -0.18% |
@@ -616,7 +616,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | gate - htx | €150,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,54 | €1,54 | 1.03% |
 | gate - htx | €150,00 | 2026-11-27 | 8.1 u | 5 | 5 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,20 | €0,20 | 0.13% |
 | gate - htx | €150,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,15 | €-2,15 | -1.43% |
-| gate - htx | €150,00 | 2026-11-29 | 1.4 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,03 | €0,03 | 0.02% |
+| gate - htx | €150,00 | 2026-11-29 | 2.5 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,01 | €-0,01 | -0.01% |
 | gate - htx | €200,00 | 2026-11-19 | 14.9 u | 19 | 19 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,75 | €-1,75 | -0.87% |
 | gate - htx | €200,00 | 2026-11-20 | 22.8 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-5,35 | €-5,35 | -2.67% |
 | gate - htx | €200,00 | 2026-11-21 | 22.9 u | 36 | 36 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,36 | €-0,36 | -0.18% |
@@ -627,7 +627,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | gate - htx | €200,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €2,06 | €2,06 | 1.03% |
 | gate - htx | €200,00 | 2026-11-27 | 8.1 u | 5 | 5 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,27 | €0,27 | 0.13% |
 | gate - htx | €200,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,86 | €-2,86 | -1.43% |
-| gate - htx | €200,00 | 2026-11-29 | 1.4 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,04 | €0,04 | 0.02% |
+| gate - htx | €200,00 | 2026-11-29 | 2.5 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,02 | €-0,02 | -0.01% |
 | gate - htx | €2.000,00 | 2026-11-19 | 14.9 u | 19 | 19 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-17,50 | €-17,50 | -0.87% |
 | gate - htx | €2.000,00 | 2026-11-20 | 22.8 u | 32 | 32 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-53,48 | €-53,48 | -2.67% |
 | gate - htx | €2.000,00 | 2026-11-21 | 22.9 u | 36 | 36 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,58 | €-3,58 | -0.18% |
@@ -638,7 +638,7 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | gate - htx | €2.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €20,58 | €20,58 | 1.03% |
 | gate - htx | €2.000,00 | 2026-11-27 | 8.1 u | 5 | 4 | 1 | €0,12 | €0,00 (1x) | **€0,12** | 0.01% | €2,67 | €2,79 | 0.14% |
 | gate - htx | €2.000,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-28,61 | €-28,61 | -1.43% |
-| gate - htx | €2.000,00 | 2026-11-29 | 1.4 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,36 | €0,36 | 0.02% |
+| gate - htx | €2.000,00 | 2026-11-29 | 2.5 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,15 | €-0,15 | -0.01% |
 | gate - htx | €5.000,00 | 2026-11-19 | 14.9 u | 19 | 14 | 5 | €0,85 | €0,17 (1x) | **€0,68** | 0.01% | €-43,74 | €-43,06 | -0.86% |
 | gate - htx | €5.000,00 | 2026-11-20 | 22.8 u | 32 | 12 | 20 | €6,34 | €0,66 (8x) | **€5,68** | 0.11% | €-133,69 | €-128,01 | -2.56% |
 | gate - htx | €5.000,00 | 2026-11-21 | 22.9 u | 36 | 13 | 23 | €4,29 | €1,00 (14x) | **€3,29** | 0.07% | €-8,95 | €-5,67 | -0.11% |
@@ -649,62 +649,62 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | gate - htx | €5.000,00 | 2026-11-26 | 9.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €51,42 | €51,42 | 1.03% |
 | gate - htx | €5.000,00 | 2026-11-27 | 8.1 u | 5 | 2 | 3 | €0,59 | €0,14 (2x) | **€0,45** | 0.01% | €6,66 | €7,11 | 0.14% |
 | gate - htx | €5.000,00 | 2026-11-28 | 0.1 u | 2 | 1 | 1 | €0,05 | €0,00 (1x) | **€0,05** | 0.00% | €-71,42 | €-71,37 | -1.43% |
-| gate - htx | €5.000,00 | 2026-11-29 | 1.4 u | 2 | 0 | 2 | €0,09 | €0,00 (1x) | **€0,08** | 0.00% | €0,90 | €0,98 | 0.02% |
-| bitget - kucoin | €100,00 | 2026-11-19 | 14.9 u | 21 | 21 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,10 | €-0,10 | -0.10% |
-| bitget - kucoin | €100,00 | 2026-11-20 | 22.8 u | 24 | 24 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,51 | €-1,51 | -1.51% |
-| bitget - kucoin | €100,00 | 2026-11-21 | 22.9 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,51 | €-0,51 | -0.51% |
-| bitget - kucoin | €100,00 | 2026-11-22 | 22.1 u | 49 | 49 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,99 | €-0,99 | -0.99% |
-| bitget - kucoin | €100,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,17 | €-0,17 | -0.17% |
-| bitget - kucoin | €100,00 | 2026-11-24 | 19.5 u | 63 | 63 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,29 | €0,29 | 0.29% |
-| bitget - kucoin | €100,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,02 | €1,02 | 1.02% |
+| gate - htx | €5.000,00 | 2026-11-29 | 2.5 u | 4 | 2 | 2 | €0,09 | €0,00 (1x) | **€0,08** | 0.00% | €-0,39 | €-0,30 | -0.01% |
+| bitget - kucoin | €100,00 | 2026-11-19 | 14.9 u | 21 | 21 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,14 | €-0,14 | -0.14% |
+| bitget - kucoin | €100,00 | 2026-11-20 | 22.8 u | 24 | 24 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,60 | €-1,60 | -1.60% |
+| bitget - kucoin | €100,00 | 2026-11-21 | 22.9 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,48 | €-0,48 | -0.48% |
+| bitget - kucoin | €100,00 | 2026-11-22 | 22.1 u | 49 | 49 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,95 | €-0,95 | -0.95% |
+| bitget - kucoin | €100,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,14 | €-0,14 | -0.14% |
+| bitget - kucoin | €100,00 | 2026-11-24 | 19.5 u | 63 | 63 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,26 | €0,26 | 0.26% |
+| bitget - kucoin | €100,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,01 | €1,01 | 1.01% |
 | bitget - kucoin | €100,00 | 2026-11-26 | 9.3 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,82 | €-0,82 | -0.82% |
-| bitget - kucoin | €100,00 | 2026-11-27 | 8.1 u | 14 | 14 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,15 | €-0,15 | -0.15% |
+| bitget - kucoin | €100,00 | 2026-11-27 | 8.1 u | 14 | 14 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,16 | €-0,16 | -0.16% |
 | bitget - kucoin | €100,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,32 | €-1,32 | -1.32% |
-| bitget - kucoin | €100,00 | 2026-11-29 | 1.4 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,03 | €-0,03 | -0.03% |
-| bitget - kucoin | €150,00 | 2026-11-19 | 14.9 u | 21 | 21 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,15 | €-0,15 | -0.10% |
-| bitget - kucoin | €150,00 | 2026-11-20 | 22.8 u | 24 | 24 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,26 | €-2,26 | -1.51% |
-| bitget - kucoin | €150,00 | 2026-11-21 | 22.9 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,77 | €-0,77 | -0.51% |
-| bitget - kucoin | €150,00 | 2026-11-22 | 22.1 u | 49 | 49 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,49 | €-1,49 | -0.99% |
-| bitget - kucoin | €150,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,26 | €-0,26 | -0.17% |
-| bitget - kucoin | €150,00 | 2026-11-24 | 19.5 u | 63 | 63 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,43 | €0,43 | 0.29% |
-| bitget - kucoin | €150,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,54 | €1,54 | 1.02% |
-| bitget - kucoin | €150,00 | 2026-11-26 | 9.3 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,22 | €-1,22 | -0.82% |
-| bitget - kucoin | €150,00 | 2026-11-27 | 8.1 u | 14 | 14 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,23 | €-0,23 | -0.15% |
-| bitget - kucoin | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,98 | €-1,98 | -1.32% |
-| bitget - kucoin | €150,00 | 2026-11-29 | 1.4 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,05 | €-0,05 | -0.03% |
-| bitget - kucoin | €200,00 | 2026-11-19 | 14.9 u | 21 | 21 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,20 | €-0,20 | -0.10% |
-| bitget - kucoin | €200,00 | 2026-11-20 | 22.8 u | 24 | 24 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,02 | €-3,02 | -1.51% |
-| bitget - kucoin | €200,00 | 2026-11-21 | 22.9 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,03 | €-1,03 | -0.51% |
-| bitget - kucoin | €200,00 | 2026-11-22 | 22.1 u | 49 | 49 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,98 | €-1,98 | -0.99% |
-| bitget - kucoin | €200,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,35 | €-0,35 | -0.17% |
-| bitget - kucoin | €200,00 | 2026-11-24 | 19.5 u | 63 | 63 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,58 | €0,58 | 0.29% |
-| bitget - kucoin | €200,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €2,05 | €2,05 | 1.02% |
+| bitget - kucoin | €100,00 | 2026-11-29 | 2.5 u | 6 | 6 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,09 | €0,09 | 0.09% |
+| bitget - kucoin | €150,00 | 2026-11-19 | 14.9 u | 21 | 21 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,21 | €-0,21 | -0.14% |
+| bitget - kucoin | €150,00 | 2026-11-20 | 22.8 u | 24 | 24 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,39 | €-2,39 | -1.60% |
+| bitget - kucoin | €150,00 | 2026-11-21 | 22.9 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,72 | €-0,72 | -0.48% |
+| bitget - kucoin | €150,00 | 2026-11-22 | 22.1 u | 49 | 49 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,43 | €-1,43 | -0.95% |
+| bitget - kucoin | €150,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,21 | €-0,21 | -0.14% |
+| bitget - kucoin | €150,00 | 2026-11-24 | 19.5 u | 63 | 63 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,38 | €0,38 | 0.26% |
+| bitget - kucoin | €150,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,51 | €1,51 | 1.01% |
+| bitget - kucoin | €150,00 | 2026-11-26 | 9.3 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,23 | €-1,23 | -0.82% |
+| bitget - kucoin | €150,00 | 2026-11-27 | 8.1 u | 14 | 14 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,24 | €-0,24 | -0.16% |
+| bitget - kucoin | €150,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,99 | €-1,99 | -1.32% |
+| bitget - kucoin | €150,00 | 2026-11-29 | 2.5 u | 6 | 6 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,14 | €0,14 | 0.09% |
+| bitget - kucoin | €200,00 | 2026-11-19 | 14.9 u | 21 | 21 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,28 | €-0,28 | -0.14% |
+| bitget - kucoin | €200,00 | 2026-11-20 | 22.8 u | 24 | 24 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,19 | €-3,19 | -1.60% |
+| bitget - kucoin | €200,00 | 2026-11-21 | 22.9 u | 39 | 39 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,96 | €-0,96 | -0.48% |
+| bitget - kucoin | €200,00 | 2026-11-22 | 22.1 u | 49 | 49 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,90 | €-1,90 | -0.95% |
+| bitget - kucoin | €200,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,28 | €-0,28 | -0.14% |
+| bitget - kucoin | €200,00 | 2026-11-24 | 19.5 u | 63 | 63 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,51 | €0,51 | 0.26% |
+| bitget - kucoin | €200,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €2,02 | €2,02 | 1.01% |
 | bitget - kucoin | €200,00 | 2026-11-26 | 9.3 u | 16 | 16 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,63 | €-1,63 | -0.82% |
-| bitget - kucoin | €200,00 | 2026-11-27 | 8.1 u | 14 | 14 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,31 | €-0,31 | -0.15% |
-| bitget - kucoin | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,64 | €-2,64 | -1.32% |
-| bitget - kucoin | €200,00 | 2026-11-29 | 1.4 u | 4 | 4 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,06 | €-0,06 | -0.03% |
-| bitget - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 21 | 16 | 5 | €0,27 | €0,00 (0x) | **€0,27** | 0.01% | €-2,05 | €-1,78 | -0.09% |
-| bitget - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 24 | 17 | 7 | €0,90 | €0,00 (2x) | **€0,89** | 0.04% | €-30,17 | €-29,27 | -1.46% |
-| bitget - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 39 | 23 | 16 | €0,38 | €0,55 (8x) | **€-0,17** | -0.01% | €-10,30 | €-10,47 | -0.52% |
-| bitget - kucoin | €2.000,00 | 2026-11-22 | 22.1 u | 49 | 43 | 6 | €0,37 | €1,16 (4x) | **€-0,79** | -0.04% | €-19,84 | €-20,63 | -1.03% |
-| bitget - kucoin | €2.000,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-3,49 | €-3,49 | -0.17% |
-| bitget - kucoin | €2.000,00 | 2026-11-24 | 19.5 u | 63 | 57 | 6 | €1,83 | €0,00 (0x) | **€1,83** | 0.09% | €5,78 | €7,61 | 0.38% |
-| bitget - kucoin | €2.000,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €20,48 | €20,48 | 1.02% |
-| bitget - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 16 | 11 | 5 | €0,09 | €0,23 (3x) | **€-0,14** | -0.01% | €-16,32 | €-16,45 | -0.82% |
-| bitget - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 14 | 5 | 9 | €0,15 | €1,54 (8x) | **€-1,39** | -0.07% | €-3,03 | €-4,42 | -0.22% |
-| bitget - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-26,39 | €-26,39 | -1.32% |
-| bitget - kucoin | €2.000,00 | 2026-11-29 | 1.4 u | 4 | 2 | 2 | €0,40 | €0,00 (0x) | **€0,40** | 0.02% | €-0,62 | €-0,22 | -0.01% |
-| bitget - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 21 | 8 | 13 | €2,55 | €1,96 (11x) | **€0,59** | 0.01% | €-5,10 | €-4,51 | -0.09% |
-| bitget - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 24 | 6 | 18 | €5,12 | €1,81 (11x) | **€3,31** | 0.07% | €-75,34 | €-72,03 | -1.44% |
-| bitget - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 39 | 12 | 27 | €3,57 | €3,88 (21x) | **€-0,32** | -0.01% | €-25,63 | €-25,95 | -0.52% |
-| bitget - kucoin | €5.000,00 | 2026-11-22 | 22.1 u | 49 | 41 | 8 | €1,38 | €0,01 (3x) | **€1,37** | 0.03% | €-49,47 | €-48,10 | -0.96% |
-| bitget - kucoin | €5.000,00 | 2026-11-23 | 19.7 u | 46 | 37 | 9 | €0,53 | €1,00 (6x) | **€-0,47** | -0.01% | €-8,79 | €-9,26 | -0.19% |
-| bitget - kucoin | €5.000,00 | 2026-11-24 | 19.5 u | 63 | 54 | 9 | €5,18 | €0,31 (3x) | **€4,87** | 0.10% | €14,37 | €19,25 | 0.38% |
-| bitget - kucoin | €5.000,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €51,24 | €51,24 | 1.02% |
-| bitget - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 16 | 7 | 9 | €0,34 | €2,34 (9x) | **€-2,01** | -0.04% | €-40,76 | €-42,77 | -0.86% |
-| bitget - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 14 | 10 | 4 | €0,47 | €0,08 (1x) | **€0,39** | 0.01% | €-7,46 | €-7,06 | -0.14% |
-| bitget - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-65,70 | €-65,70 | -1.31% |
-| bitget - kucoin | €5.000,00 | 2026-11-29 | 1.4 u | 4 | 3 | 1 | €0,89 | €0,00 (0x) | **€0,89** | 0.02% | €-1,52 | €-0,63 | -0.01% |
+| bitget - kucoin | €200,00 | 2026-11-27 | 8.1 u | 14 | 14 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,31 | €-0,31 | -0.16% |
+| bitget - kucoin | €200,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,65 | €-2,65 | -1.32% |
+| bitget - kucoin | €200,00 | 2026-11-29 | 2.5 u | 6 | 6 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,19 | €0,19 | 0.09% |
+| bitget - kucoin | €2.000,00 | 2026-11-19 | 14.9 u | 21 | 16 | 5 | €0,26 | €0,00 (0x) | **€0,26** | 0.01% | €-2,78 | €-2,52 | -0.13% |
+| bitget - kucoin | €2.000,00 | 2026-11-20 | 22.8 u | 24 | 17 | 7 | €0,88 | €0,00 (2x) | **€0,87** | 0.04% | €-31,90 | €-31,03 | -1.55% |
+| bitget - kucoin | €2.000,00 | 2026-11-21 | 22.9 u | 39 | 23 | 16 | €0,37 | €0,55 (8x) | **€-0,18** | -0.01% | €-9,56 | €-9,73 | -0.49% |
+| bitget - kucoin | €2.000,00 | 2026-11-22 | 22.1 u | 49 | 43 | 6 | €0,36 | €1,16 (4x) | **€-0,80** | -0.04% | €-19,04 | €-19,84 | -0.99% |
+| bitget - kucoin | €2.000,00 | 2026-11-23 | 19.7 u | 46 | 46 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,75 | €-2,75 | -0.14% |
+| bitget - kucoin | €2.000,00 | 2026-11-24 | 19.5 u | 63 | 57 | 6 | €1,79 | €0,00 (0x) | **€1,79** | 0.09% | €5,13 | €6,92 | 0.35% |
+| bitget - kucoin | €2.000,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €20,18 | €20,18 | 1.01% |
+| bitget - kucoin | €2.000,00 | 2026-11-26 | 9.3 u | 16 | 11 | 5 | €0,09 | €0,23 (3x) | **€-0,14** | -0.01% | €-16,34 | €-16,48 | -0.82% |
+| bitget - kucoin | €2.000,00 | 2026-11-27 | 8.1 u | 14 | 6 | 8 | €0,14 | €1,46 (7x) | **€-1,32** | -0.07% | €-3,11 | €-4,43 | -0.22% |
+| bitget - kucoin | €2.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-26,50 | €-26,50 | -1.33% |
+| bitget - kucoin | €2.000,00 | 2026-11-29 | 2.5 u | 6 | 4 | 2 | €0,39 | €0,00 (0x) | **€0,39** | 0.02% | €1,88 | €2,27 | 0.11% |
+| bitget - kucoin | €5.000,00 | 2026-11-19 | 14.9 u | 21 | 8 | 13 | €2,49 | €1,96 (11x) | **€0,53** | 0.01% | €-6,94 | €-6,41 | -0.13% |
+| bitget - kucoin | €5.000,00 | 2026-11-20 | 22.8 u | 24 | 6 | 18 | €5,00 | €1,81 (11x) | **€3,19** | 0.06% | €-79,67 | €-76,48 | -1.53% |
+| bitget - kucoin | €5.000,00 | 2026-11-21 | 22.9 u | 39 | 12 | 27 | €3,48 | €3,88 (21x) | **€-0,40** | -0.01% | €-23,78 | €-24,18 | -0.48% |
+| bitget - kucoin | €5.000,00 | 2026-11-22 | 22.1 u | 49 | 41 | 8 | €1,32 | €0,01 (3x) | **€1,31** | 0.03% | €-47,47 | €-46,17 | -0.92% |
+| bitget - kucoin | €5.000,00 | 2026-11-23 | 19.7 u | 46 | 37 | 9 | €0,52 | €1,00 (6x) | **€-0,48** | -0.01% | €-6,92 | €-7,41 | -0.15% |
+| bitget - kucoin | €5.000,00 | 2026-11-24 | 19.5 u | 63 | 54 | 9 | €5,06 | €0,31 (3x) | **€4,76** | 0.10% | €12,76 | €17,51 | 0.35% |
+| bitget - kucoin | €5.000,00 | 2026-11-25 | 3.3 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €50,48 | €50,48 | 1.01% |
+| bitget - kucoin | €5.000,00 | 2026-11-26 | 9.3 u | 16 | 7 | 9 | €0,33 | €2,34 (9x) | **€-2,01** | -0.04% | €-40,81 | €-42,82 | -0.86% |
+| bitget - kucoin | €5.000,00 | 2026-11-27 | 8.1 u | 14 | 10 | 4 | €0,46 | €0,08 (1x) | **€0,38** | 0.01% | €-7,64 | €-7,26 | -0.15% |
+| bitget - kucoin | €5.000,00 | 2026-11-28 | 0.1 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-65,98 | €-65,98 | -1.32% |
+| bitget - kucoin | €5.000,00 | 2026-11-29 | 2.5 u | 6 | 5 | 1 | €0,87 | €0,00 (0x) | **€0,87** | 0.02% | €4,73 | €5,60 | 0.11% |
 | htx - xt | €100,00 | 2026-11-19 | 14.9 u | 18 | 18 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,21 | €-1,21 | -1.21% |
 | htx - xt | €100,00 | 2026-11-20 | 22.8 u | 17 | 17 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,71 | €-2,71 | -2.71% |
 | htx - xt | €100,00 | 2026-11-21 | 22.9 u | 15 | 15 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,47 | €-0,47 | -0.47% |
@@ -714,8 +714,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - xt | €100,00 | 2026-11-25 | 3.3 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,54 | €0,54 | 0.54% |
 | htx - xt | €100,00 | 2026-11-26 | 9.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,67 | €0,67 | 0.67% |
 | htx - xt | €100,00 | 2026-11-27 | 8.1 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,06 | €-0,06 | -0.06% |
-| htx - xt | €100,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,33 | €-1,33 | -1.33% |
-| htx - xt | €100,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,09 | €-0,09 | -0.09% |
+| htx - xt | €100,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,33 | €-1,33 | -1.33% |
+| htx - xt | €100,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,02 | €-0,02 | -0.02% |
 | htx - xt | €150,00 | 2026-11-19 | 14.9 u | 18 | 18 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,81 | €-1,81 | -1.21% |
 | htx - xt | €150,00 | 2026-11-20 | 22.8 u | 17 | 17 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,06 | €-4,06 | -2.71% |
 | htx - xt | €150,00 | 2026-11-21 | 22.9 u | 15 | 15 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,71 | €-0,71 | -0.47% |
@@ -725,8 +725,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - xt | €150,00 | 2026-11-25 | 3.3 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €0,81 | €0,81 | 0.54% |
 | htx - xt | €150,00 | 2026-11-26 | 9.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,00 | €1,00 | 0.67% |
 | htx - xt | €150,00 | 2026-11-27 | 8.1 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,09 | €-0,09 | -0.06% |
-| htx - xt | €150,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,00 | €-2,00 | -1.33% |
-| htx - xt | €150,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,13 | €-0,13 | -0.09% |
+| htx - xt | €150,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,00 | €-2,00 | -1.33% |
+| htx - xt | €150,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,03 | €-0,03 | -0.02% |
 | htx - xt | €200,00 | 2026-11-19 | 14.9 u | 18 | 18 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,42 | €-2,42 | -1.21% |
 | htx - xt | €200,00 | 2026-11-20 | 22.8 u | 17 | 17 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-5,42 | €-5,42 | -2.71% |
 | htx - xt | €200,00 | 2026-11-21 | 22.9 u | 15 | 15 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,94 | €-0,94 | -0.47% |
@@ -736,8 +736,8 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - xt | €200,00 | 2026-11-25 | 3.3 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,08 | €1,08 | 0.54% |
 | htx - xt | €200,00 | 2026-11-26 | 9.3 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €1,33 | €1,33 | 0.67% |
 | htx - xt | €200,00 | 2026-11-27 | 8.1 u | 3 | 3 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,12 | €-0,12 | -0.06% |
-| htx - xt | €200,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,67 | €-2,67 | -1.33% |
-| htx - xt | €200,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,18 | €-0,18 | -0.09% |
+| htx - xt | €200,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-2,67 | €-2,67 | -1.33% |
+| htx - xt | €200,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,04 | €-0,04 | -0.02% |
 | htx - xt | €2.000,00 | 2026-11-19 | 14.9 u | 18 | 14 | 4 | €0,58 | €0,00 (0x) | **€0,58** | 0.03% | €-24,19 | €-23,61 | -1.18% |
 | htx - xt | €2.000,00 | 2026-11-20 | 22.8 u | 17 | 9 | 8 | €3,43 | €0,12 (2x) | **€3,31** | 0.17% | €-54,15 | €-50,85 | -2.54% |
 | htx - xt | €2.000,00 | 2026-11-21 | 22.9 u | 15 | 7 | 8 | €2,70 | €0,01 (1x) | **€2,69** | 0.13% | €-9,42 | €-6,73 | -0.34% |
@@ -747,62 +747,62 @@ Per beurspaar: geld en munten op beide beurzen, elke echte kans uitgevoerd tegen
 | htx - xt | €2.000,00 | 2026-11-25 | 3.3 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €10,83 | €10,83 | 0.54% |
 | htx - xt | €2.000,00 | 2026-11-26 | 9.3 u | 2 | 1 | 1 | €0,05 | €0,01 (1x) | **€0,04** | 0.00% | €13,33 | €13,37 | 0.67% |
 | htx - xt | €2.000,00 | 2026-11-27 | 8.1 u | 3 | 0 | 3 | €0,48 | €0,00 (0x) | **€0,48** | 0.02% | €-1,24 | €-0,75 | -0.04% |
-| htx - xt | €2.000,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-26,66 | €-26,66 | -1.33% |
-| htx - xt | €2.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-1,76 | €-1,76 | -0.09% |
-| htx - xt | €5.000,00 | 2026-11-19 | 14.9 u | 18 | 5 | 13 | €5,44 | €3,84 (10x) | **€1,60** | 0.03% | €-60,51 | €-58,91 | -1.18% |
-| htx - xt | €5.000,00 | 2026-11-20 | 22.8 u | 17 | 4 | 13 | €11,07 | €1,66 (6x) | **€9,41** | 0.19% | €-135,21 | €-125,80 | -2.52% |
-| htx - xt | €5.000,00 | 2026-11-21 | 22.9 u | 15 | 7 | 8 | €6,76 | €0,01 (1x) | **€6,75** | 0.13% | €-22,88 | €-16,13 | -0.32% |
-| htx - xt | €5.000,00 | 2026-11-22 | 22.1 u | 15 | 10 | 5 | €3,43 | €0,11 (1x) | **€3,31** | 0.07% | €-17,59 | €-14,27 | -0.29% |
+| htx - xt | €2.000,00 | 2026-11-28 | 0.1 u | 2 | 2 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-26,66 | €-26,66 | -1.33% |
+| htx - xt | €2.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,35 | €-0,35 | -0.02% |
+| htx - xt | €5.000,00 | 2026-11-19 | 14.9 u | 18 | 5 | 13 | €5,44 | €3,81 (10x) | **€1,63** | 0.03% | €-60,51 | €-58,88 | -1.18% |
+| htx - xt | €5.000,00 | 2026-11-20 | 22.8 u | 17 | 4 | 13 | €11,07 | €1,65 (6x) | **€9,42** | 0.19% | €-135,21 | €-125,79 | -2.52% |
+| htx - xt | €5.000,00 | 2026-11-21 | 22.9 u | 15 | 7 | 8 | €6,76 | €0,01 (1x) | **€6,75** | 0.13% | €-22,88 | €-16,14 | -0.32% |
+| htx - xt | €5.000,00 | 2026-11-22 | 22.1 u | 15 | 10 | 5 | €3,43 | €0,11 (1x) | **€3,31** | 0.07% | €-17,59 | €-14,28 | -0.29% |
 | htx - xt | €5.000,00 | 2026-11-23 | 19.7 u | 9 | 6 | 3 | €1,18 | €0,27 (1x) | **€0,91** | 0.02% | €37,48 | €38,39 | 0.77% |
-| htx - xt | €5.000,00 | 2026-11-24 | 19.5 u | 5 | 4 | 1 | €0,43 | €0,38 (1x) | **€0,04** | 0.00% | €-20,81 | €-20,76 | -0.42% |
+| htx - xt | €5.000,00 | 2026-11-24 | 19.5 u | 5 | 4 | 1 | €0,43 | €0,38 (1x) | **€0,05** | 0.00% | €-20,80 | €-20,76 | -0.42% |
 | htx - xt | €5.000,00 | 2026-11-25 | 3.3 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €26,93 | €26,93 | 0.54% |
 | htx - xt | €5.000,00 | 2026-11-26 | 9.3 u | 2 | 1 | 1 | €0,13 | €0,01 (1x) | **€0,12** | 0.00% | €33,28 | €33,40 | 0.67% |
 | htx - xt | €5.000,00 | 2026-11-27 | 8.1 u | 3 | 0 | 3 | €1,21 | €0,00 (0x) | **€1,21** | 0.02% | €-2,97 | €-1,76 | -0.04% |
-| htx - xt | €5.000,00 | 2026-11-28 | 0.1 u | 1 | 1 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-66,67 | €-66,67 | -1.33% |
-| htx - xt | €5.000,00 | 2026-11-29 | 1.4 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-4,46 | €-4,46 | -0.09% |
+| htx - xt | €5.000,00 | 2026-11-28 | 0.1 u | 2 | 1 | 1 | €0,28 | €0,00 (0x) | **€0,28** | 0.01% | €-66,67 | €-66,38 | -1.33% |
+| htx - xt | €5.000,00 | 2026-11-29 | 2.5 u | 0 | 0 | 0 | €0,00 | €0,00 (0x) | **€0,00** | 0.00% | €-0,91 | €-0,91 | -0.02% |
 
-- bitget - htx, €100,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.901,05 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitget - htx, €150,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.901,05 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitget - htx, €200,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.901,05 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitget - htx, €2.000,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.901,05 zijn, met voorraad €0,05 (GEZIEN boek, GOK model).
-- bitget - htx, €5.000,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.900,41 zijn, met voorraad €21,25 (GEZIEN boek, GOK model).
-- htx - kucoin, €100,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.523,51 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- htx - kucoin, €150,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.523,51 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- htx - kucoin, €200,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.523,51 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- htx - kucoin, €2.000,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.523,51 zijn, met voorraad €0,05 (GEZIEN boek, GOK model).
-- htx - kucoin, €5.000,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.522,84 zijn, met voorraad €19,94 (GEZIEN boek, GOK model).
-- gate - htx, €100,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €910,79 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- gate - htx, €150,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €910,79 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- gate - htx, €200,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €910,79 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- gate - htx, €2.000,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €910,79 zijn, met voorraad €0,59 (GEZIEN boek, GOK model).
-- gate - htx, €5.000,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €910,08 zijn, met voorraad €23,59 (GEZIEN boek, GOK model).
-- bitget - kucoin, €100,00: munten ACE, AI, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.083,81 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitget - kucoin, €150,00: munten ACE, AI, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.083,81 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitget - kucoin, €200,00: munten ACE, AI, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.083,81 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- bitget - kucoin, €2.000,00: munten ACE, AI, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.083,71 zijn, met voorraad €4,39 (GEZIEN boek, GOK model).
-- bitget - kucoin, €5.000,00: munten ACE, AI, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.082,26 zijn, met voorraad €20,03 (GEZIEN boek, GOK model).
-- htx - xt, €100,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €948,64 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- htx - xt, €150,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €948,64 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- htx - xt, €200,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €948,64 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
-- htx - xt, €2.000,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €948,44 zijn, met voorraad €9,26 (GEZIEN boek, GOK model).
-- htx - xt, €5.000,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €947,28 zijn, met voorraad €29,63 (GEZIEN boek, GOK model).
+- bitget - htx, €100,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.919,16 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitget - htx, €150,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.919,16 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitget - htx, €200,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.919,16 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitget - htx, €2.000,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.919,16 zijn, met voorraad €0,05 (GEZIEN boek, GOK model).
+- bitget - htx, €5.000,00: munten AB, ACN, AI, ALGO, ANIME, AR, ATOM, BABY, BIO, BONK, BSV, BTT, CBK, CFX, CORE, DYDX, ENA, ENJ, ENS, ENSO, GALA, GRAM, HAEDAL, HBAR, HIVE, INJ, IOST, JASMY, JOE, KAITO, KAS, KSM, LAT, LINK, LISTA, LIT, LUNA, LUNC, M, MANTA, MAPO, MEME, MINA, MOVR, NES, NPC, O, ONDO, PCI, PEOPLE, PONS, PUFFER, PUMP, QNT, RIVER, S, SAND, SHIB, SNEK, SOMI, SSV, TAO, TIA, TLOS, USTC, VIRTUAL, WARD, WLD, XDC, XTZ, ZEN; bruto zonder voorraadgrens zou €1.918,52 zijn, met voorraad €21,31 (GEZIEN boek, GOK model).
+- htx - kucoin, €100,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.544,18 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- htx - kucoin, €150,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.544,18 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- htx - kucoin, €200,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.544,18 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- htx - kucoin, €2.000,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.544,18 zijn, met voorraad €0,05 (GEZIEN boek, GOK model).
+- htx - kucoin, €5.000,00: munten ACN, AI, ALGO, ANIME, APT, AR, ATOM, BIO, BONK, BRISE, BSV, BTT, CAP, CELO, CFX, CHIP, CVX, DCR, DYDX, ELA, ENJ, ENS, ENSO, FET, HAEDAL, INJ, JASMY, JST, KSM, LAT, LISTA, LTC, LUNA, LUNC, MANTRA, MAPO, MEME, MINA, MOVR, NES, NIGHT, NPC, ONE, PEOPLE, PONS, PUMP, QNT, RUNE, SAND, SD, SHIB, SOMI, SSV, TAO, TLOS, TRAC, USDS, USTC, VIRTUAL, WAN, WARD, WIN, WLD, XCH, XCN, XDC, XEC, XMR, XTZ, ZBCN; bruto zonder voorraadgrens zou €1.543,51 zijn, met voorraad €19,94 (GEZIEN boek, GOK model).
+- gate - htx, €100,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €919,94 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- gate - htx, €150,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €919,94 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- gate - htx, €200,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €919,94 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- gate - htx, €2.000,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €919,94 zijn, met voorraad €0,59 (GEZIEN boek, GOK model).
+- gate - htx, €5.000,00: munten AKT, ALGO, APEPE, APT, AR, ATOM, BIO, BRISE, BSV, BTT, CBK, CELO, CORE, CRTS, CVX, DKA, ENJ, ENS, ENSO, GOMINING, GT, HAEDAL, HBAR, HIVE, INJ, KAS, KCT, KSM, LAT, LINK, LUNA, LUNC, M, MBX, MEGA, MEME, MOVR, NES, NPC, OSMO, PENGU, PEOPLE, PONS, PYR, QNT, SAND, SC, SD, SEI, SHIB, SOMI, SSV, TLOS, ULTIMA, VIRTUAL, WARD, WLD, XCH, XCN, XDC, ZBCN; bruto zonder voorraadgrens zou €919,24 zijn, met voorraad €23,59 (GEZIEN boek, GOK model).
+- bitget - kucoin, €100,00: munten ACE, AI, AR, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.085,34 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitget - kucoin, €150,00: munten ACE, AI, AR, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.085,34 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitget - kucoin, €200,00: munten ACE, AI, AR, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.085,34 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- bitget - kucoin, €2.000,00: munten ACE, AI, AR, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.085,24 zijn, met voorraad €4,28 (GEZIEN boek, GOK model).
+- bitget - kucoin, €5.000,00: munten ACE, AI, AR, BARD, BTC, CARV, CHR, DMC, EDEN, EGL1, ENJ, ENSO, ETH, HMSTR, HYPER, IOST, IR, JST, KAVA, KLV, KNC, LAT, LISTA, LUNC, MASK, MHA, MMT, MOCA, MTX, NES, NOM, ONDO, PEOPLE, PROVE, PYUSD, SNEK, TAC, TLOS, USDC, USDT, USTC, VERONA, VOOI, WCT; bruto zonder voorraadgrens zou €1.083,82 zijn, met voorraad €19,54 (GEZIEN boek, GOK model).
+- htx - xt, €100,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €952,96 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- htx - xt, €150,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €952,96 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- htx - xt, €200,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €952,96 zijn, met voorraad €0,00 (GEZIEN boek, GOK model).
+- htx - xt, €2.000,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €952,76 zijn, met voorraad €9,26 (GEZIEN boek, GOK model).
+- htx - xt, €5.000,00: munten ALGO, APEPE, APT, AR, BIO, BSV, CARV, CBK, CELO, CFX, GT, HBAR, INJ, KSM, LUNA, LUNC, MEME, MINA, PENGU, PEOPLE, RAIN, SC, SEI, SHIB, SOMI, TLOS, XCH, XDC, XMR; bruto zonder voorraadgrens zou €951,60 zijn, met voorraad €29,92 (GEZIEN boek, GOK model).
 
 ### Andere keuzes bij bitvavo - kraken (netto handel, alle dagen samen; GOK)
 
 | Keuze | Inleg | Kansen | Gemist | Bruto winst | Kosten terugschuiven | Netto handel |
 |---|---|---|---|---|---|---|
-| standaard (schuifdrempel 25%, kostengrens 1%) | €150,00 | 218 | 218 | €0,00 | €0,00 | **€0,00** |
-| standaard (schuifdrempel 25%, kostengrens 1%) | €2.000,00 | 218 | 191 | €16,25 | €7,00 | **€9,25** |
-| schuifdrempel 10% | €150,00 | 218 | 218 | €0,00 | €0,00 | **€0,00** |
-| schuifdrempel 10% | €2.000,00 | 218 | 191 | €15,30 | €5,68 | **€9,62** |
-| schuifdrempel 40% | €150,00 | 218 | 218 | €0,00 | €0,00 | **€0,00** |
-| schuifdrempel 40% | €2.000,00 | 218 | 191 | €16,25 | €7,00 | **€9,25** |
-| kostengrens 2% (achteraf vergeleken) | €150,00 | 218 | 218 | €0,00 | €0,00 | **€0,00** |
-| kostengrens 2% (achteraf vergeleken) | €2.000,00 | 218 | 129 | €46,73 | €30,88 | **€15,85** |
-| kostengrens 5% (achteraf vergeleken) | €150,00 | 218 | 218 | €0,00 | €0,00 | **€0,00** |
-| kostengrens 5% (achteraf vergeleken) | €2.000,00 | 218 | 93 | €51,89 | €75,48 | **€-23,60** |
-| alleen MERL en GMT (meer voorraad per munt, achteraf gekozen) | €150,00 | 177 | 175 | €0,19 | €0,00 | **€0,19** |
-| alleen MERL en GMT (meer voorraad per munt, achteraf gekozen) | €2.000,00 | 177 | 60 | €287,59 | €111,48 | **€176,11** |
+| standaard (schuifdrempel 25%, kostengrens 1%) | €150,00 | 219 | 219 | €0,00 | €0,00 | **€0,00** |
+| standaard (schuifdrempel 25%, kostengrens 1%) | €2.000,00 | 219 | 192 | €16,25 | €7,00 | **€9,25** |
+| schuifdrempel 10% | €150,00 | 219 | 219 | €0,00 | €0,00 | **€0,00** |
+| schuifdrempel 10% | €2.000,00 | 219 | 192 | €15,30 | €5,68 | **€9,62** |
+| schuifdrempel 40% | €150,00 | 219 | 219 | €0,00 | €0,00 | **€0,00** |
+| schuifdrempel 40% | €2.000,00 | 219 | 192 | €16,25 | €7,00 | **€9,25** |
+| kostengrens 2% (achteraf vergeleken) | €150,00 | 219 | 219 | €0,00 | €0,00 | **€0,00** |
+| kostengrens 2% (achteraf vergeleken) | €2.000,00 | 219 | 130 | €46,73 | €30,88 | **€15,85** |
+| kostengrens 5% (achteraf vergeleken) | €150,00 | 219 | 219 | €0,00 | €0,00 | **€0,00** |
+| kostengrens 5% (achteraf vergeleken) | €2.000,00 | 219 | 93 | €52,05 | €75,48 | **€-23,43** |
+| alleen MERL en GMT (meer voorraad per munt, achteraf gekozen) | €150,00 | 178 | 176 | €0,19 | €0,00 | **€0,19** |
+| alleen MERL en GMT (meer voorraad per munt, achteraf gekozen) | €2.000,00 | 178 | 60 | €289,03 | €113,46 | **€175,57** |
 
 Kostengrens: terugschuiven mag alleen als de opnamekosten hooguit dat deel van het bedrag zijn. De standaard van 1% is **achteraf** gekozen, nadat bleek dat bij 5% de kosten de winst opaten; de rijen met 2% en 5% laten zien hoeveel de uitkomst van die ene regel afhangt. Bij "alleen ..." tellen de kansen in andere munten niet mee (je hebt die munten dan niet).
 
@@ -822,7 +822,7 @@ Dag en Gemeten: de kansen komen alleen uit de uren dat de scanner mat (GEZIEN); 
 
 ## Over de meting
 
-- Opnamekosten bij de echte kansen: 642 van een netwerk dat aan beide kanten open is, 431 van de beurs zelf (laagste open netwerk), 232 geschat uit wat andere beurzen voor die munt vragen (GOK). Onbekende opnamekosten tellen niet als echte kans.
+- Opnamekosten bij de echte kansen: 644 van een netwerk dat aan beide kanten open is, 434 van de beurs zelf (laagste open netwerk), 234 geschat uit wat andere beurzen voor die munt vragen (GOK). Onbekende opnamekosten tellen niet als echte kans.
 - Netwerk: KuCoin, Gate, Bitget, HTX, XT, Bitstamp, Bitvavo en Poloniex geven hun netwerken per munt. Als beide beurzen dat doen en de namen te koppelen zijn, moet er een netwerk zijn dat aan beide kanten open is. Anders is het netwerk "niet te koppelen" en telt de kans mee (staat apart in de trechter).
 - De duur is gemeten in stappen van ±20 seconden; een kans kan een paar rondes eerder begonnen zijn dan we zagen.
 - Takerkosten: uit de API waar die ze per paar geeft, anders het standaardtarief uit de README (deels GOK).
