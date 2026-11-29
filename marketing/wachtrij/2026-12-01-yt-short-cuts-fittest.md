@@ -40,3 +40,9 @@ Bron per bewering: "splits it to fit the bed" en "pins" uit het paneel in de opn
 - Daan M2: band bovenin bij de klik op Make fit test; knop, muis en "Fit test: print this first" zichtbaar (`r2/klik-make-fit-test-540.jpg`).
 - Daan M3: "Make fit test: one small block" 3,0 s; ingezoomd blok vanaf ±11,5 s (was 13 s).
 - 21 beelden zelf bekeken (`commercie/filmpjes/regisseur-35/strook.jpg`, 1 per seconde) en 3 groot (eerste beeld, klik, ingezoomd blok).
+
+## Versie met eindbeeld (Regisseur, 29 nov ±10:25 NL, #512)
+- bestand: `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest-eind.mp4` (1080x1920, 30/1, 657 beelden, 21,90 s; 0 tijdstempels buiten 1/30 s; GEZIEN met ffprobe). Tot 20,4 s precies de gekeurde film (muziek op dezelfde plek, correlatie 0,999, verschuiving 0 ms, GEZIEN); dan 0,2 s overvloei naar 1,5 s eindbeeld: "Click Cuts" groot, "add-on for Blender", geel label "link in related video" met pijl naar linksonder. Achtergrond: vervaagd beeld uit de eigen opname (16,9 s). Muziek Deep Urban loopt door tot 21,9 s en zwakt de laatste 0,8 s af.
+- geluid_check GOED (gemiddeld -13,4 dB, piek -1,5 dB). Eindbeeld en strook zelf bekeken (`commercie/filmpjes/regisseur-36/strook.jpg`, 11 beelden).
+- **Voorwaarde plaatsen:** deze versie alleen met een gerelateerde video eraan. Click Cuts heeft nog geen lange video (#332, wacht op de stem van Max). Tot dan: de gekeurde versie zonder eindbeeld, of wachten. Lijst: `marketing/shorts-naar-winkel.md`.
+- keuring: Daan #518.
