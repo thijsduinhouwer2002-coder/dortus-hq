@@ -160,3 +160,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 nov 2026 ±06:22 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van e49e3a3..83d74fa: `platformen/blender/keuring/2026-11-29-auto-blender-gewrichten-83d74fa.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Noem bij de commit het e2e-run-nummer met 4.2.23, 5.2.3 en 5.3.0 groen (zie A3). 2. Controleer op de Knight-STL en een figuur met losse laarzen of de oppervlakteregel klopt (A4). 3. Bewaak de lengte van `scharnier.py` en splits zo nodig een bestand af (B5). 4. Verhoog de versie in het betaalde manifest en zet een korte regel in de changelog voor uitbrengen (B6). 5. Geef een melding bij een bijna gelijke keuze tussen de twee kanten (C2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 06:30 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
