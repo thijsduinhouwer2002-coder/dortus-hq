@@ -17,7 +17,7 @@ from . import cursor_lid
 _oud = [None]
 _oud_markeer = [None]
 LAATSTE = [""]
-PRESET = [False]  # issue 419: True tijdens de knop van een figuurpreset (Shoulder, Hip, Neck), zie cursor_lid._binnen_lid
+PRESET = [False]  # issue 419: True tijdens de knop van een figuurpreset; kogel: cursor_lid._binnen_lid, scharnier (1.2.12): scharnier.lid_naar_buiten
 
 
 def _bvh(context):
