@@ -7,7 +7,7 @@
 5.0 HOL2 klik op 358,113: niveau 2
 5.0 HOL2 gloop loopt naar niveau 2 x 358 (klik)
 8.8 HOL2 held Lot (held1) komt binnen via de tuin
-10.0 HOL2 beelden 122 in 10.0 s, helden 2, goud 25, muisbewegingen 0
+10.1 HOL2 beelden 122 in 10.1 s, helden 2, goud 25, muisbewegingen 0
 20.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0
 22.0 HOL2 klik op 512,65: niveau 1
 22.0 HOL2 gloop loopt naar niveau 1 x 512 (klik)
@@ -17,7 +17,7 @@
 30.5 HOL2 film gloop x=345 na 2,5 s stille muis
 31.1 HOL2 gloop gaat verder (muis 3 s stil) gloop x=345
 34.0 HOL2 film gloop x=327 na 6 s stille muis (loopt weer)
-34.4 HOL2 gloop is op niveau 1
-38.9 HOL2 Bert ziet de schat, pakt nog niets en vlucht zonder hoed (goud 25)
-40.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0
-40.0 HOL2 einde na 40 s, goud=25, hoeden=0, kopen=0, oogsten=0, verdiepingen open=2
+34.5 HOL2 gloop is op niveau 1
+39.0 HOL2 Bert ziet de schat, pakt nog niets en vlucht zonder hoed (goud 25)
+40.1 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0
+40.1 HOL2 einde na 40 s, goud=25, hoeden=0, kopen=0, oogsten=0, verdiepingen open=2
