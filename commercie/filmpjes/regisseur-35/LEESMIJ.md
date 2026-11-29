@@ -8,3 +8,9 @@ Lokaal opgenomen (cloudsessie, 29 nov 2026 ±01:50 NL): Blender 5.3.0 met interf
   `python3 montage35.py <opnamemap> 623.mp3 175.9 <uit.mp4> poppins ontwerp/cuts-short-fittest/beelden/short-fittest-r1-1080x1920.jpg`
 - `film.json`, `opname.log.gz`, `strook.jpg` (1 beeld per seconde) horen bij `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest.mp4` (opname 6; 1 tot 5 waren proeven: blok buiten beeld, draai overschreven, blok te groot ingezoomd, Shift-klik viel weg).
 - Workflow `.github/workflows/regisseur-35.yml` doet dezelfde keten in Actions (release `regisseur-35`), als controle dat het ook buiten deze sessie werkt.
+
+## r2 (29 nov ±04:45 NL, na Daan nee 7 in #469)
+- M1: na het kiezen van blok en pennen echte N-toets (zijbalk weg), numpad /, numpad 1, 4 x numpad 8, numpad ., twee wieltikken op een berekend punt zodat het blok midden in het volle venster staat (x 110 tot 969); N terug voor Export fit test. Cavity BOTH (valley 2,5, curvature 2,0, ssao-afstand 1 mm): zonder dat zag je in ortho alleen de liggende streepjes van de getallen. Proef: `r2/proef-schaduw.jpg` (links boven is gekozen).
+- M2: `montage35.py` kan per zin een hoogte; "Make fit test: one small block" staat bovenin (y 360).
+- M3: die zin 3,0 s, de stap van blok gemaakt naar ingezoomd blok sneller (draai 0,6 s, kortere pauzes).
+- Les: `ffmpeg -ss` op `scherm-ruw.ts` geeft een verkeerd beeld (mpegts zoekt slecht); kies beelden met `select=eq(n,...)`.

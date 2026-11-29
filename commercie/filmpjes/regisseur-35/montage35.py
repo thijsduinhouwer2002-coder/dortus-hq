@@ -22,15 +22,15 @@ FONTS = {   # alle drie SIL Open Font License 1.1, uit github.com/google/fonts (
 BOVEN_Y = 1690
 VOORAF = 15          # 0,5 s eerste beeld van de Beeldmaker
 # (vanaf deel, regels): elke zin staat tot de volgende begint; tijden komen uit film.json "delen"
-ZINNEN = [
+ZINNEN = [   # (deel[+/-s], regels[, y midden]); r2 na Daan #469: M2 band boven bij de klik op Make fit test, M3 hooguit ±3 s
     ("start", ["Too big for your printer?"]),
     ("knop Split to fit", ["Split it to fit the bed"]),
-    ("meer", ["Make fit test:", "one small block"]),   # r1 had hier "But before the big print:", maar 0,9 s was te kort om te lezen
-    ("voorkant", ["4 clearances, 4 pins"]),
-    ("voorkant+1.5", ["Print this block first"]),   # +s: zoveel seconden na dat deel (anders stond hij maar 0,8 s)
+    ("meer", ["Make fit test:", "one small block"], 360),   # boven: de klik op Make fit test (onderin het paneel) blijft zichtbaar
+    ("blok gekozen-0.4", ["4 clearances, 4 pins"]),
+    ("voorkant+1.6", ["Print this block first"]),
     ("export", ["Every printer is different"]),
 ]
-BOVEN = [r for _, rr in ZINNEN for r in rr]
+BOVEN = [r for z in ZINNEN for r in z[1]]
 SLOT = ["Click Cuts,", "add-on for Blender"]
 SLOT_SEC = 3.0
 SLOT_Y = 1500
@@ -64,11 +64,11 @@ def tekst_png(naam, regels, grootte, y_mid):
     return im
 
 
-def hook_laag(naam, regels=None):
+def hook_laag(naam, regels=None, y=BOVEN_Y):
     regels = regels or BOVEN[:1]
-    tekst = tekst_png(naam, regels, 100 if len(regels) > 1 else 104, BOVEN_Y)
+    tekst = tekst_png(naam, regels, 100 if len(regels) > 1 else 104, y)
     band = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(band).rounded_rectangle((24, BOVEN_Y - 150, W - 24, BOVEN_Y + 150), radius=34, fill=(10, 10, 12, 200))
+    ImageDraw.Draw(band).rounded_rectangle((24, y - 150, W - 24, y + 150), radius=34, fill=(10, 10, 12, 200))
     return Image.alpha_composite(band, tekst)
 
 
@@ -178,10 +178,15 @@ def main():
     slot, pl = slot_laag(naam), pijl()
     d = film["delen"]
     def tijd_van(k):
-        naam, _, plus = k.partition("+")
-        return d[naam] + (float(plus) if plus else 0.0)
-    van = [int(round(tijd_van(k) * FPS)) for k, _ in ZINNEN]
-    boven = [(van[j], van[j + 1] if j + 1 < len(van) else n, hook_laag(naam, ZINNEN[j][1])) for j in range(len(ZINNEN))]
+        for teken in "+-":
+            if teken in k[1:]:
+                naam_, _, s_ = k.rpartition(teken)
+                if naam_ in d:
+                    return d[naam_] + (float(s_) if teken == "+" else -float(s_))
+        return d[k]
+    van = [int(round(tijd_van(z[0]) * FPS)) for z in ZINNEN]
+    boven = [(van[j], van[j + 1] if j + 1 < len(van) else n,
+              hook_laag(naam, ZINNEN[j][1], ZINNEN[j][2] if len(ZINNEN[j]) > 2 else BOVEN_Y)) for j in range(len(ZINNEN))]
     tijden = [[ZINNEN[j][1], round((van[j] + VOORAF) / FPS, 2)] for j in range(len(ZINNEN))]
     tmp = uit.with_suffix(".beeld.mp4")
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",

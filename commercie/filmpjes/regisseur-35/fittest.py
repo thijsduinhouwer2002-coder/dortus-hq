@@ -292,7 +292,10 @@ def kijk():
     sp = gebied.spaces.active
     sp.shading.type, sp.shading.light, sp.shading.color_type = "SOLID", "STUDIO", "OBJECT"
     sp.shading.show_cavity = True
-    sp.shading.cavity_type = "WORLD"
+    sp.shading.cavity_type = "BOTH"   # r2 (Daan #469 M1): gegraveerde getallen leesbaar, proef sch2 in de LEESMIJ
+    sp.shading.cavity_valley_factor = 2.5
+    sp.shading.curvature_valley_factor = 2.0
+    bpy.context.scene.display.matcap_ssao_distance = 1.0
     sp.shading.show_shadows = False
     sp.shading.wireframe_color_type = "OBJECT"
     sp.clip_start, sp.clip_end = 0.5, 100000
@@ -572,31 +575,31 @@ def verloop():
     film["metingen"]["blok_mm"] = [round(v, 1) for v in blok.dimensions]
     film["metingen"]["spelingen"] = list(blok.get("sj_spelingen", []))
     deel("blok gemaakt")
-    yield 0.4
+    yield 0.2
     # 4. het blok staat achter het paard op de vloer: de gebruiker draait naar boven (dan ligt het naast de stukken),
-    #    klikt blok en pennen, en zet de lokale weergave aan (numpad /) zodat alleen de proef in beeld staat
+    #    klikt blok en pennen. Sneller dan r1 (Daan #469 M3: na de klik meteen naar het grote blok).
     _, gebied = gebied_3d()
     rv = gebied.spaces.active.region_3d
-    yield from naar(midden_x - 100, w[1] + int(w[3] * 0.6), 0.25)
-    yield from sleep_middel(60, 300, 1.0)   # echte draai met de middelste knop: Blender kantelt naar boven
-    yield kader([blok, pennen], 0.5, factor=float(os.environ.get("CC_BOVEN_F", "4.5")))
-    yield 0.15
+    yield from naar(midden_x - 100, w[1] + int(w[3] * 0.6), 0.22)
+    yield from sleep_middel(60, 300, 0.6)   # echte draai met de middelste knop: Blender kantelt naar boven
+    yield kader([blok, pennen], 0.35, factor=float(os.environ.get("CC_BOVEN_F", "4.5")))
+    yield 0.05
     film["metingen"]["boven_blok"] = [punt_op(blok, 0.9), punt_op(pennen, 0.9)]
     bb = [blok.matrix_world @ Vector(c) for c in blok.bound_box]
     bmn = Vector([min(p[i] for p in bb) for i in range(3)])
     bmx = Vector([max(p[i] for p in bb) for i in range(3)])
     q = scherm_punt(((bmn.x + bmx.x) / 2, (bmn.y + bmx.y) / 2, bmx.z))   # bovenvlak tussen gat 2 en 3: altijd dicht
     if q:
-        yield from naar(*q)
-        yield 0.06
+        yield from naar(*q, 0.3)
+        yield 0.05
         klik()
-        yield 0.12
+        yield 0.08
     q = punt_op(pennen, 0.9)
     if q:
-        yield from naar(*q, 0.3)
-        yield 0.06
+        yield from naar(*q, 0.22)
+        yield 0.04
         yield from shift_klik()
-        yield 0.3
+        yield 0.12
     blok, pennen = bpy.data.objects.get(blok.name, blok), bpy.data.objects.get(pennen.name, pennen)
     film["metingen"]["gekozen"] = [o.name for o in bpy.context.selected_objects]
     if not (blok.select_get() and pennen.select_get()):
@@ -607,29 +610,46 @@ def verloop():
         pennen.select_set(True)
         bpy.context.view_layer.objects.active = blok
     deel("blok gekozen")
-    yield from naar(midden_x, w[1] + int(w[3] * 0.55), 0.25)
+    yield from naar(midden_x, w[1] + int(w[3] * 0.5), 0.2)
+    # 5. zijbalk weg met de echte N-toets (Daan #469 M1: het blok moet de hele breedte krijgen), lokale weergave
+    #    (numpad /), vooraanzicht (numpad 1), een paar stappen naar boven kantelen (numpad 8) zodat de gegraveerde
+    #    getallen leesbaar zijn, en numpad . zodat blok en pennen het venster vullen
+    xtoets("n")
+    yield 0.15
+    if bpy.context.screen and gebied_3d()[1].spaces.active.show_region_ui:
+        film["vangnet"].append("zijbalk weg")
+        gebied_3d()[1].spaces.active.show_region_ui = False
+    deel("zijbalk weg")
     xtoets("KP_Divide")
-    yield 0.3
+    yield 0.22
     deel("lokaal")
     _, gebied = gebied_3d()
     rv = gebied.spaces.active.region_3d   # opnieuw ophalen: na numpad / houdt de oude verwijzing de weergave niet vast
     film["metingen"]["lokaal_rv"] = [list(rv.view_rotation), rv.view_distance, rv.is_perspective]
-    # 5. naar de voorkant met echte toetsen: numpad 1 (vooraanzicht), dan numpad 8 kantelt een paar stappen naar
-    #    boven, zodat de gaten en de getallen leesbaar zijn; met het wiel iets dichterbij
     xtoets("KP_1")
-    yield 0.35
-    for _ in range(int(os.environ.get("CC_KANTEL", "3"))):
+    yield 0.2
+    for _ in range(int(os.environ.get("CC_KANTEL", "4"))):
         xtoets(os.environ.get("CC_KANTEL_TOETS", "KP_8"))
-        yield 0.22
+        yield 0.1
+    xtoets("KP_Decimal")
+    yield 0.2
     _, gebied = gebied_3d()
     rv = gebied.spaces.active.region_3d
-    q = scherm_punt(tuple(sum((o.matrix_world @ Vector(c) for o in (blok,) for c in o.bound_box), Vector()) / 8))
-    if q:
-        yield from naar(q[0], q[1] + 20, 0.3)
+    # muis op het punt waar twee wieltikken (zoom naar de muis, samen ±1,44 keer, GEZIEN 141 naar 98) het blok
+    # midden in het venster laten uitkomen; anders plakt het blok tegen de linkerrand
+    bs = [scherm_punt(tuple(blok.matrix_world @ Vector(c))) for c in blok.bound_box]
+    bs = [b for b in bs if b]
+    if bs:
+        L, R = min(b[0] for b in bs), max(b[0] for b in bs)
+        my = (min(b[1] for b in bs) + max(b[1] for b in bs)) // 2
+        f_ = 1.44
+        mx_ = (f_ * (L + R) - 1080) / (2 * (f_ - 1))
+        yield from naar(max(40, min(1040, mx_)), my, 0.25)
     yield from wiel(True, int(os.environ.get("CC_WIEL", "2")))
     deel("voorkant")
     film["metingen"]["voor_rv"] = [list(rv.view_rotation), list(rv.view_location), rv.view_distance, rv.is_perspective]
-    yield 0.3
+    film["metingen"]["blok_scherm"] = [scherm_punt(tuple(blok.matrix_world @ Vector(c))) for c in blok.bound_box]
+    yield 0.25
     # muis wijst de vier getallen langs
     import json as _j
     nums = []
@@ -639,10 +659,17 @@ def verloop():
     nums = [n for n in nums if n]
     film["metingen"]["getallen_scherm"] = nums
     for n in nums:
-        yield from naar(n[0], n[1] + 30, 0.3, boog=0.3)
-        yield 0.3
+        yield from naar(n[0], n[1] + 40, 0.32, boog=0.3)
+        yield 0.35
     deel("getallen")
-    # 6. Export fit test
+    # 6. zijbalk terug (N) en Export fit test
+    yield from naar(midden_x, w[1] + int(w[3] * 0.4), 0.2)
+    xtoets("n")
+    yield 0.25
+    if not gebied_3d()[1].spaces.active.show_region_ui:
+        film["vangnet"].append("zijbalk terug")
+        gebied_3d()[1].spaces.active.show_region_ui = True
+    deel("zijbalk terug")
     teken()
     yield from druk("Export fit test")
     yield 0.2
