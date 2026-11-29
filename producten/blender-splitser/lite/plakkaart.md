@@ -9,9 +9,9 @@ Productbouwer, zo 29 nov 2026, issue #556. Plakken door de hoofdchat, pas na een
 |---|---|
 | Bestand | `producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.0.zip` |
 | Raw (na samenvoegen op main) | https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.0.zip |
-| Grootte | 22.829 bytes (GEZIEN) |
-| sha256 | `7edc108e2462ff4d592ad63e23b303058396cb9ee0c9971529dc9b6f26365893` (GEZIEN) |
-| Bron | artefact van e2e-run 46302009386 (Blender 5.3.0), commit fd96fc5; dezelfde run groen in 4.2.23 en 5.3.0, 203 toetsen OK per versie, `blender --command extension validate` groen |
+| Grootte | 24.847 bytes (GEZIEN) |
+| sha256 | `1f420c0ae40e25b448850ab8a0bfc83e95c395eb3462889413c4c2b710a792ce` (GEZIEN) |
+| Bron | artefact van e2e-run 46312908995 (Blender 5.3.0), commit 0c465b6; dezelfde run groen in 4.2.23 en 5.3.0, 218 toetsen OK per versie, `blender --command extension validate` groen |
 
 Niet uitpakken, niet hernoemen. Narekenen: `sha256sum click_cuts_lite-1.0.0.zip`.
 
