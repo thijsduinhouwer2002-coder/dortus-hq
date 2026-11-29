@@ -1,0 +1,130 @@
+name: Pro heldenfilm (bovenaan de winkelpagina)
+
+# 29 nov 2026, hoofdchat (issue #418, Thijs 11:21: "dat filmpje moet echt top top kwaliteit zijn").
+# Opzet: de echte knop Figure from rig van Click Joints Pro op de robot (zip van deze commit), elke beweging als
+# keyframe in film.blend (ontwerp/pro-film-held/bron/film.py). Daarna 20 machines tegelijk, elk een stuk van de
+# 335 beelden in Cycles. Samen: beelden als jpg (ffmpeg q 2) in een tar, film.json en een kaal voorbeeld-mp4 in
+# release pro-film-held-1. De tekst komt erop met tekst_film.py. Niets wordt geplaatst, niets kost geld.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/pro-film-held.yml"]
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Samples per beeld (standaard 64)"
+        default: "64"
+
+permissions:
+  contents: write
+
+env:
+  TAG: pro-film-held-1
+  B: release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+
+jobs:
+  opzet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.0 en de Pro-zip
+        run: |
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null || true
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          (cd producten/blender-gewrichten && PRO_VERSIE=1.2.9 bash e2e/maak_zip.sh betaald)
+          sha256sum /tmp/click_joints_betaald.zip
+      - name: Figure from rig en keyframes
+        env:
+          SAMPLES: ${{ github.event.inputs.samples || '64' }}
+          BLENDER_USER_RESOURCES: /tmp/cj
+          BLENDER_USER_CONFIG: /tmp/cj/config
+          BLENDER_USER_EXTENSIONS: /tmp/cj/extensions
+          CJ_HALS: rond
+        run: |
+          case "$SAMPLES" in ''|*[!0-9]*) SAMPLES=64 ;; esac
+          mkdir -p /tmp/film
+          timeout 2000 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-film-held/bron/film.py -- /tmp/click_joints_betaald.zip /tmp/film "$SAMPLES" 2>&1 | tee /tmp/film/opzet.log | grep -E "^\[|Traceback|Error" | cut -c1-400
+          [ -s /tmp/film/film.blend ] || { echo "FOUT: geen film.blend"; exit 1; }
+          python3 -c "import json; d=json.load(open('/tmp/film/film.json')); print('GEWRICHTEN', len(d['gewrichten']), 'KNIE', d['knie'], d['knie_graden'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-opzet
+          path: /tmp/film/
+          retention-days: 3
+
+  render:
+    needs: opzet
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        deel: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Blender 5.3.0
+        run: |
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null || true
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-opzet
+          path: /tmp/film
+      - name: Render stuk ${{ matrix.deel }}
+        run: |
+          D=${{ matrix.deel }}
+          A=$(( D * 17 )); E=$(( A + 16 )); [ $E -gt 334 ] && E=334
+          echo "beelden $A tot $E"
+          mkdir -p /tmp/uit
+          /tmp/blender/blender -b /tmp/film/film.blend -o /tmp/uit/f_#### -F PNG -s $A -e $E -a 2>&1 | grep -E "Saved|Error|Traceback" | cut -c1-200
+          n=$(ls /tmp/uit/*.png | wc -l); echo "gerenderd $n"; [ "$n" -eq $(( E - A + 1 )) ] || { echo "FOUT: niet alle beelden"; exit 1; }
+          for f in /tmp/uit/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beelden-${{ matrix.deel }}
+          path: /tmp/uit/
+          retention-days: 3
+
+  samen:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: beelden-*
+          path: /tmp/beelden
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-opzet
+          path: /tmp/film
+      - name: Tar en kaal voorbeeld
+        run: |
+          n=$(ls /tmp/beelden/*.jpg | wc -l); echo "beelden $n"; [ "$n" -eq 335 ] || { echo "FOUT: $n van 335"; exit 1; }
+          tar -cf /tmp/film-beelden.tar -C /tmp/beelden .
+          ffmpeg -v error -y -framerate 30 -start_number 0 -i /tmp/beelden/f_%04d.jpg -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p /tmp/film-kaal.mp4
+          cp /tmp/film/film.json /tmp/film.json
+          ls -la /tmp/film-beelden.tar /tmp/film-kaal.mp4
+      - name: In release pro-film-held-1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' "Heldenfilm Click Joints Pro, 29 nov 2026, hoofdchat Dortus (issue #418)." "Blender 5.3.0, Cycles, in deze workflow. Geen AI-beeld, geen foto van een echte print." "Figuur: de robot uit commercie/filmpjes/studio/figuur_robot.py (eigen werk). Gewrichten: de echte knop Figure from rig van Click Joints Pro (zip van commit $GITHUB_SHA)." "film.json: wat de add-on meldde. Werkmateriaal, niets geplaatst." > /tmp/notes.md
+          for i in 1 2 3; do
+            if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/film-beelden.tar /tmp/film-kaal.mp4 /tmp/film.json --clobber -R "$GITHUB_REPOSITORY" && break
+            else
+              gh release create "$TAG" /tmp/film-beelden.tar /tmp/film-kaal.mp4 /tmp/film.json -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Pro heldenfilm 1" --notes-file /tmp/notes.md && break
+            fi
+            sleep 20
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[] | .name + " " + (.size|tostring))'
