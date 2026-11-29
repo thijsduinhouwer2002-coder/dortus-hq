@@ -2,7 +2,7 @@
 
 Door de Verspreider, zo 29 nov 2026 ±06:45 NL (run 90). Niets verstuurd, niemand benaderd. Naam met `-codes` zoals de vorige dagen. Maandag 30 nov is vol (30 van 30 als #489 ja is), dus dit is de dagbundel van dinsdag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: Daan ja (#491). Mail 4 en 5: nakeuring #501. Mail 6 tot 9: nakeuring #504.
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: Daan ja (#491). Mail 4 en 5: Daan ja (#501). Mail 6 tot 9: nakeuring #504. Mail 10 tot 13 (dinsdag): nakeuring #509.
 
 **Verdeling (hoofdmanager #381, zo 29 nov 06:40):** mail 1 tot 9 van dit bestand gaan **ma 30 nov** mee, zodat maandag op 30 komt (mail 1 tot 9 van `bundel-2026-11-30-codes.md` gingen al zondag). Stand zo 29 nov ±08:30 NL: mail 1 tot 3 Daan ja (#491), mail 4 en 5 bij Daan (#501), mail 6 tot 9 bij Daan (#504). Dinsdag begint daarna bij mail 10.
 
@@ -211,3 +211,92 @@ Dortus, dortus.com
 - Adres wel, past niet of te zwak: Nikolai Aksenov (63,4K, auto's, body kit één keer), Enpix (5K, auto's in Blender, geen printen), MateoTechLab (44,6K, elektronica), Phraxdust (laatste print 2018), The Papa Romeo (geen printkanaal meer), DDD Lab (36,1K, Tinkercad en Fusion, stil sinds feb 2025), 동찌 DongZZi (55,3K, heeft een extra grote printer, Blender niet gezien), ArtByAdrock (172K, beton), The Printing Goes Ever On (studio met eigen minis, zakelijk adres op hun site; weinig reden om te splitsen), AI- en techkanalen.
 - Reserve met adres (volgende dag): GREATESTMOON / 3D-MakerWorld (763 abonnees, eigen Proto 9-actiefiguren op MakerWorld met duizenden downloads, DERDEN; laatste upload nov 2025, Blender niet gezien; Pro), 안심팩토리 Jisun (12,5K, art toys in Nomad Sculpt, video over parts splitsen; Click Cuts zwak omdat ze niet in Blender werkt), Kiyo's 3D Printing Crafts (1,88K, nog niet bekeken).
 - Geblokkeerd voor curl: Cults3D (403), MyMiniFactory (403 en API met sleutel), Patreon-profielen, Instructables (alleen js).
+
+## Run 93 (zo 29 nov ±09:00 tot 09:50 NL): mail 10 tot 13, dagteller di 1 dec
+Gezien met curl: adresregel en abonnees op /about, video's en beschrijvingen via de YouTube-feed of de zoekfunctie op het kanaal, titel en kanaal via oEmbed. Live pagina's Click Cuts en Pro opnieuw nagekeken (curl ±09:00 NL): Click Cuts "fits your bed, with pins, pin holes", "it starts at a clearance that suits your material, from 0.10 mm for resin" (Fit test); Pro "every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck". Geen van de vier staat in `lijst.md`, `geplaatst.md` of een eerdere bundel als benaderd (grep op naam, handle en domein, ±09:45 NL). Let op voor Daan: Sumerin Lab staat in run 90 bij "past niet of te zwak" (printertests); nu gevonden: een eigen short over precies dit probleem, daarom toch voorgesteld. `[CODE]`: "Outreach Click Cuts" voor 10, 11 en 13, "Outreach Pro" voor 12. Verwachting (GOK): 0 tot 1 antwoord op deze vier.
+
+## 10. Sumerin Lab (Илья Сумерин) · [kanaal](https://www.youtube.com/@SumerinLab), 9,54K abonnees (DERDEN, YouTube, 29 nov), Russisch
+Waarom: kanaal over 3D-printen voor beginners en makers, wekelijks actief (laatste video 17 nov, feed GEZIEN). Short "ИДЕАЛЬНОЕ СОЕДИНЕНИЕ БЕЗ МОДЕЛИРОВАНИЯ" ("perfecte verbinding zonder modelleren", oEmbed GEZIEN; 52.573 weergaven, 5 maanden oud, DERDEN): de beschrijving zegt dat hij twee delen verbindt met de functie CUT in OrcaSlicer of Bambu Studio (zoekresultaat op zijn kanaal GEZIEN). Hij gebruikt ook Blender in zijn video's. Precies het probleem van Click Cuts: middel tot sterk. Naam Илья (Ilya) staat in de kanaalbeschrijving. Adres: in de kanaalbeschrijving, regel "По вопросам сотрудничества" (voor samenwerking), Почта (https://www.youtube.com/@SumerinLab/about).
+
+Onderwerp: `Your slicer cut joint short: a free Click Cuts license`
+```
+Hi Ilya,
+
+Your short on joining two parts with the Cut tool in OrcaSlicer and Bambu Studio (https://www.youtube.com/shorts/5TXNxr0594g) shows the trick a lot of people need once a model is too big for one print.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 11. TsutomuNiki / つとむニキ · [kanaal](https://www.youtube.com/@TsutomuNiki), 45,8K abonnees (DERDEN, YouTube, 29 nov), Japans
+Waarom: gereedschapsontwerper die Gundams van nul af (full scratch) ontwerpt en op een resinprinter print, ook zelf transformerende modellen; zijn Gaza D-video draagt #blender #b3d (feed GEZIEN). "ガンダム・シュバルゼッテをフルスクラッチしてみた。 【Nova3D Whale4 Ultra 16K】" (oEmbed GEZIEN, ±10 maanden oud): de Schwarzette van nul af, geprint op een resinprinter. Een volledig zelf ontworpen Gundam moet in veel delen die op een resinplaat passen: Click Cuts, middel tot sterk. **Let op:** laatste upload 16 mrt 2026 (feed GEZIEN), dus 8 maanden stil; kans op antwoord kleiner (GOK). Geen Engelse voornaam, dus "Hi TsutomuNiki". Adres: in de kanaalbeschrijving, regel "連絡はこちらから" (contact hier) (https://www.youtube.com/@TsutomuNiki/about).
+
+Onderwerp: `Your full scratch Schwarzette: a free Click Cuts license`
+```
+Hi TsutomuNiki,
+
+Your full scratch Gundam Schwarzette on the Whale4 Ultra (https://www.youtube.com/watch?v=v329H_tX1DU) is the kind of build where one big design has to become many parts that each fit a resin plate.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF, and the pin clearance starts at a value that suits your material, from 0.10 mm for resin.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 12. 6D Creation (6D 육디) · [kanaal](https://www.youtube.com/@6DCreation), 74,5K abonnees (DERDEN, YouTube, 29 nov), Koreaans
+Waarom: maker met 25 jaar ervaring in modelbouw die sinds dit jaar met een 3D-printer transformerende robots ontwerpt en print, vaak gratis op MakerWorld (feed GEZIEN). "3D 프린터로 또 변신로봇 만들기" ("weer een transformerende robot maken met een 3D-printer", 19 nov, oEmbed GEZIEN): de RoboPrinter X2D, met in de beschrijving het ontwerp van frame tot transformatie. Veel gewrichten en scharnieren: Pro, middel. **Let op voor Daan:** Blender niet gezien in zijn beschrijvingen; de mail zegt eerlijk dat het een Blender-add-on voor gerigde figuren is. Gesponsord door Bambu Lab (video's van juli), wij bieden alleen een gratis licentie. Geen Engelse naam, dus "Hi 6D". Adres: in de kanaalbeschrijving, regel "이메일" (e-mail), en onder "Contact" in elke videobeschrijving (https://www.youtube.com/@6DCreation/about).
+
+Onderwerp: `Your RoboPrinter X2D: a free Click Joints Pro license`
+```
+Hi 6D,
+
+Your RoboPrinter X2D (https://www.youtube.com/watch?v=UYQz5KliKTE), a printer that turns into a robot, is full of the joints that make a printed figure poseable.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 13. Garrac · [kanaal](https://www.youtube.com/@The_garrac), 18,6K abonnees (DERDEN, YouTube, 29 nov)
+Waarom: print props op ware grootte uit games en series (Ninjago, Pixel Gun 3D, Skylanders), bijna dagelijks actief (feed GEZIEN). "Creating the Obsidian MEGA Weapon | NINJAGO 🐉" (20 nov, oEmbed GEZIEN): vier wapens samengevoegd tot één groot wapen. Lange props die niet in één keer op het bed passen: Click Cuts, middel. **Let op voor Daan:** Blender niet gezien (zoeken op "blender" in zijn kanaal gaf niets); de mail zegt eerlijk dat het een Blender-add-on is. Adres: in de kanaalbeschrijving, regel "Need to get a hold of me for business reasons? Email me at" (https://www.youtube.com/@The_garrac/about).
+
+Onderwerp: `Your Obsidian MEGA weapon: a free Click Cuts license`
+```
+Hi Garrac,
+
+Your Obsidian MEGA Weapon build (https://www.youtube.com/watch?v=7VNslnEUXH0), four weapons combined into one, is the kind of prop that only fits a printer once it is cut into parts.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+### Run 93: niet gekozen
+- Al eerder gehad of afgewezen (grep): Fotis Mint, Andrew Sink, Austin's Lab, Aladdin's Lab, Maker Eunny (= 메이커 다은쌤).
+- Adres wel, past niet of te zwak: 3D Print Bunny (kleine kunstprints, geen figuren of grote modellen), Alan Balodi (105K, ZBrush en Maya), Rubi Gamingx (Godzilla-gaming), Genuris (8,5K, schildert geprinte figuren van anderen), Dr.J (figuren via AI-modellen), Teacher Xiao Huang (nu Arduino), Newtle Kim (toetsenborden), GUNPLA_BO (53,6K, printerreviews, Blender niet gezien), ChiChaArt (Blender-docent, geen printen, stil sinds 2024), 3DArtist_Kong (gestopt), Kiyo's 3D Printing Crafts (muziekfidgets, geen Blender).
+- Geen openbaar adres: Molodos (adres achter de knop), jaztermareal (gesplitste helmen 1:1, Printables; Click Cuts sterk, B), Stigern, DragonArtist15.
+- Werkende hoek: zoeken op het kanaal zelf (`/@kanaal/search?query=`) vindt video's die niet in de feed staan; Japanse zoekopdrachten op full scratch Gundam; MakerWorld-zoek-API gaf makernamen maar zelden een adres.
