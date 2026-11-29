@@ -134,4 +134,21 @@ Waarom nu: de proef (#401, Daan #414 ja) loopt, schuift en scharrelt, maar je ku
 - Focus en rust zoals de proef nu: bouwen en oogsten met één klik, geen toets nodig, geen venster dat de focus pakt; het keuzebordje sluit vanzelf na 5 s of bij een klik ernaast.
 - CPU niet meer dan de proef nu, binnen één run tegen een placebo gemeten.
 
+**Getallen zoals Olaf ze vastzette (#462, koper 12 zaden, GEZIEN in `platformen/steam/data/hol2-kernlus/LEESMIJ.md` op de tak `hol2-proef`; deze gaan voor de tabel hierboven):** valluik 20, stekelput 35, tuinbed 25; helden elke 8 tot 13 s (eerste 2 min 4 tot 7 s); een held die de schat haalt pakt 2 goud en vlucht zonder hoed (Daan #463 moet 1, zo heeft een val zin); een hoed bij volle bedden gaat meteen naar de toren (moet 3); het keuzebordje is per keuze een vak van 18 x 15 spelpx binnen de strook (moet 2); verdieping 3 bij 38 hoeden, 4 bij 80.
+
+### 8b. Iets om te kopen na verdieping 3 (Sanne, 29 nov, na Daan #468 en Olaf #462)
+
+Het gat (GEZIEN, koper 12 zaden, 900 s): na ±5 minuten liggen alle plekken op de route vol en loopt het goud op tot 493 tot 959 aan het eind (mediaan 698). Dan is de lus geen lus meer: je verdient, maar het doet niets. Rusty lost dit op met robots die je blijft verbeteren, Fallout Shelter met kamers die je opwaardeert naar niveau 2 en 3 (lat, kopje Hol 2.0, DERDEN). Wij nemen allebei, met wat we al hebben, dus geen nieuw soort bouwsel:
+
+| uitgave | waar je klikt | wat je ziet | wat het doet | prijs (GOK, Olaf zet vast) |
+|---|---|---|---|---|
+| **val opwaarderen** | klik op een val die er al staat: hetzelfde keuzebordje, met één vak "pijl omhoog + prijs" | niveau 2 krijgt een ijzeren rand van 1 spelpx om het luik of de put, niveau 3 een gouden; bij de koop de gouden flits zoals nu | per niveau +10 procentpunt vangkans (hoogstens 95%) en +2 goud per vangst | niveau 2 is 2 keer de bouwprijs, niveau 3 is 4 keer (luik 40 en 80, stekels 70 en 140); een brede val het dubbele, want hij is twee vakken |
+| **Gloop groeien** | de troon of het goudgetal (vaste plek, punt 3), dus het kaartje | Gloop wordt 2 spelpx groter (20, 22, 24, 26) en springt één keer blij | per groei +2 goud per oogst, en Gloop loopt sneller naar een rijpe hoed als hij scharrelt | 100, 200, 400; in de proef hoogstens 3 keer |
+
+Waarom deze twee: opwaarderen geeft elke val die je al bouwde een tweede en derde leven, en je ziet het meteen aan de rand. Gloop groeien is wat het echte spel al doet ("Click Gloop to grow him.", het kaartje), dus Thijs herkent het en het past bij het weekdoel: je voelt je de baas van een monster dat groter wordt. Groter dan 26 px niet, want dan past hij niet meer goed in een verdieping van 44 px met zijn troon.
+
+**Doel op het bord na verdieping 3:** eerst het goedkoopste wat je nog niet kunt betalen, bijvoorbeeld "Upgrade a trap: 40" of "Grow Gloop: 100" (concept, tekst is van Thijs). Eén keer bij verdieping 3 een korte regel met de pijl op een val: "Click a trap to make it stronger."
+
+**Eisen erbij (zelfde koper, 15 min, minstens 8 zaden, mediaan en slechtste):** de koper koopt in deze volgorde: oogsten, een bed als alle bedden vol zijn, een val op een lege plek op de route, de goedkoopste opwaardering, Gloop groeien. Dan moet: (1) na minuut 5 tot minuut 15 nooit meer dan 180 s tussen twee kopen; (2) goud aan het eind mediaan onder 150; (3) verdieping 3 nog steeds tussen minuut 6 en 12 (opwaarderen vangt meer, dus misschien moet 38 omhoog); (4) de eisen van punt 8 blijven kloppen.
+
 **Niet in de proef (later, na de ja van Thijs):** rampen die doorlopen naar de buren, reuzen, robijnen, de save van main overzetten, meer dan 3 soorten bouwsels.
