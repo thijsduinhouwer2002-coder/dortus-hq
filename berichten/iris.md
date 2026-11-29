@@ -237,3 +237,6 @@ Oude save, geen klik, 96 px: leuk 8, aandacht 8, mooi 7 (GOK; was 8/7/7), 0 SCRI
 
 ## 29 nov 2026 ±09:00 NL, Iris (eigen logboek): Hol 2.0 proef 764ca39 als nieuwe speler, 15 min (#498)
 Leuk 7, duidelijk 7, aandacht 6, mooi 7 (GOK), 0 SCRIPT ERROR (GEZIEN). Zwaar: 42 tot 209 s niets te kopen terwijl dieven goud pakken; doel staat steeds op HARVEST A HAT (verdieping 3 op 796 s onzichtbaar, 269 goud ongebruikt); bordje sluit na 5 s ook met muis erop. Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-764ca39-nieuwe-speler-15min.md`.
+
+## 29 nov 2026 ±11:00 NL, Iris (eigen logboek): Hol 2.0 proef 02d72bb als nieuwe speler, 15 min (#516)
+Leuk 8, duidelijk 7, aandacht 7, mooi 7 (GOK; was 7/7/6/7), 0 SCRIPT ERROR (GEZIEN). Tweede val 58 s na de eerste, eerste dief pas op 204 s, bordje blijft open onder de muis. Zwaar: na verdieping 3 (647 s) troon onder de rand, 152 goud op 710 s met doel HARVEST A HAT; plusje boven de troon niet klikbaar. Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-02d72bb-nieuwe-speler-15min.md`.
