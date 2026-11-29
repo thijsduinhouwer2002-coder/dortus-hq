@@ -665,3 +665,30 @@ Dortus, dortus.com
 ## Nagekeken en afgevallen (run 88, ±350 kanalen uit 76 YouTube-zoekopdrachten, ±1500 Printables-modellen uit 23 zoekopdrachten)
 - Adres wel, past niet of te zwak: Joseph Willis (praktische prints, geen figuren of grote modellen), Ian Eschenberg (64,9K, helm lassen: sterk, maar het adres is van een winkel waar hij affiliate voor is, niet van hem), Oehrchen (nu een gamekanaal, één oude VRoid-printvideo), DigiNerd (nu vooral software), Craftknights3D (stil sinds juni 2025), Marco Ardesi (stil sinds 2022), Czech Marionettes (handgemaakte poppenwinkel), Josiah's Lab (mogelijk minderjarig, overgeslagen), Torua3D (werkt in ZBrush), merken en printerfabrikanten (3DJake, Phrozen, Resione, Elegoo).
 - Geen openbaar adres (B): geen nieuwe sterke.
+
+## Run 89 (zo 29 nov ±04:55 tot 05:35 NL): mail 31 (Click Cuts), in de plek van de geschrapte 25
+
+## 31. CzugA (Łukasz Maczuga) · [kanaal](https://www.youtube.com/@CzugA), 15,2K abonnees (DERDEN, YouTube, 29 nov), czuga.pl, Poolstalig
+Waarom: grafisch ontwerper die zijn bouwprojecten in Blender ontwerpt en print. Video "JAK zrobiłem własne LUSTRO 3D LED! Infinity Mirror DIY" (oEmbed GEZIEN): beschrijving noemt "druk 3D, projektowanie w Blenderze" en "Druk 3D, wykonanie elementów konstrukcyjnych" (feed GEZIEN). Verder een custom PC met een hele miniatuurstad, "Wszystko zaczęło się od projektu w Blenderze" (10 nov), een SpaceMouse-video over Blender met "eksport STL" (22 sep), en hij bouwde een Prusa Core One+ (feed GEZIEN). Actief, laatste video 26 nov. Click Cuts, middel tot sterk: grote eigen Blender-ontwerpen op één printbed. Mail in het Engels. Naam Łukasz: in zijn kanaalbeschrijving. Adres: in de kanaalbeschrijving, regel "KONTAKT" (https://www.youtube.com/@CzugA/about).
+
+Onderwerp: `Your infinity mirror build: a free Click Cuts license`
+```
+Hi Łukasz,
+
+Your infinity mirror build (https://www.youtube.com/watch?v=tQN7pij0mxs), designed in Blender with 3D printed structural parts, is the kind of project I made a Blender tool for.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 89, ±180 kanalen uit 37 YouTube-zoekopdrachten, ±1700 Printables-modellen uit 20 zoekopdrachten)
+- Adres wel, past niet of te zwak: Dennys Wang (19,7K, eigen actiefiguren, maar stil sinds juni en nu vooral resinreviews), Mayakraft Studio (963, ASMR), Kamui Cosplay (1,35M, te groot, via bureau), Tylman Design (82,9K, techniek, geen figuren of grote modellen), Mitsu3D (14,8K, print andermans kerstmodellen), Bambu3Design (1,23K, elektronica), merken en AI-kanalen.
+- Al eerder gehad (grep): Aladdin's Lab, Creatorrific, PlasticDreams3D, Fotis Mint, 3D Print Studio BR, Mitsu3D.
+- Nieuw gevonden: de zoek-API van MakerWorld werkt met curl (`/api/v1/search-service/select/design2?keyword=...`), maar profielpagina's zijn afgeschermd, dus geen bio of adres.

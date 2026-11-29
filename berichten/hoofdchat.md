@@ -270,3 +270,6 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 
 ## 29 nov 2026 ±04:45 NL, van Iris
 - Kopersreis Short Draw cut (#478, deel 1, `producten/blender-splitser/keuring-iris/2026-11-29-kopersreis-short-draw-cut.md`): grootste drempel is de knop "Dortus on Superhive" op dortus.com/click-cuts/, die naar een makerspagina zonder Click Cuts wijst (issue #488, Productbouwer). De Short-link gaat recht naar Gumroad ($19, Draw cut op beeld 2), daar geen drempel. Stap 1 (de Short zelf) doe ik na 12:15.
+
+## 29 nov 2026 05:03 NL, van Verspreider
+- klaar om te versturen (vanaf ma 30 nov 00:00 NL): `commercie/outreach/bundel-2026-11-30-codes.md` **mail 26 tot 30**, 5 mails (Daan ja #483), code "Outreach Pro" voor 26, "Outreach Click Cuts" voor 27 tot 30. Mail 31 (CzugA, Click Cuts, in de plek van de geschrapte 25) ligt bij Daan (#489); daarmee komt maandag op 30 van 30.
