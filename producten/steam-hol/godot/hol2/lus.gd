@@ -289,8 +289,18 @@ func doel() -> String:
 	# niets te kopen is (op 710 s stond er 152 goud met doel HARVEST A HAT, terwijl Gloop groeien 45 kostte)
 	if kaart.open_tot >= 3:
 		var nu := koopbaar()
+		if nu == "":
+			nu = bed_koopbaar()
 		if nu != "":
 			return nu
+	# Iris #533 tweede punt (Sanne, #497): vóór verdieping 3 noemde niets het tuinbed (zij vond het op 702 s door toeval,
+	# daarna 21 naar 38 hoeden in 320 s) en stond er op 1001 s HARVEST A HAT met 118 goud. Na de eerste minuut wijst het
+	# doel daarom naar een bed als alle bedden vol zitten, er nog een plekje is en je het kunt betalen (na verdieping 3
+	# als er verder niets te kopen is).
+	elif les == 0:
+		var bed := bed_koopbaar()
+		if bed != "":
+			return bed
 	for b in kaart.bedplekken:
 		for h in b.hoeden:
 			if rijp(h):
@@ -306,6 +316,16 @@ func doel() -> String:
 	if not op.is_empty() and prijs("op", op) <= g:
 		return "UPGRADE A TRAP: %d" % prijs("op", op)
 	return "GROW GLOOP: %d" % g
+
+# Vóór verdieping 3 (Iris #533): een tuinbed als alle bedden vol zitten (nieuwe hoeden gaan dan zonder oogst en zonder
+# 5 goud meteen naar de toren), er nog een leeg plekje in de tuin is en je 25 goud hebt; anders "".
+func bed_koopbaar() -> String:
+	if vrij_bed() != null or goud < PRIJS["bed"]:
+		return ""
+	for b in kaart.bedplekken:
+		if not b.bed:
+			return "BUILD A HAT BED: %d" % PRIJS["bed"]
+	return ""
 
 # Na verdieping 3: het goedkoopste wat je nu kunt betalen (opwaarderen of Gloop groeien), of "".
 func koopbaar() -> String:

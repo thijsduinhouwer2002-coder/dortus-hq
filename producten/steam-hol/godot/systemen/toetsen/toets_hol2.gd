@@ -300,6 +300,25 @@ func _kernlus() -> void:
 	gloop.x = nep.x
 	lus.werk(1.0, gloop)
 	ok(bedden[0].hoeden.is_empty() and lus.hoeden.size() == 3, "Gloop oogst een rijpe hoed als hij erlangs scharrelt")
+	# Iris #533 (Sanne, #497): vóór verdieping 3 noemt het doel een tuinbed als alle bedden vol zitten en je 25 goud hebt
+	var goud_b: int = lus.goud
+	var vol: Array = []
+	for b in k.bedplekken:
+		vol.append(b.hoeden.duplicate(true))
+		if b.bed:
+			while b.hoeden.size() < L.PLEK_BED:
+				b.hoeden.append({"soort": 0, "t": 0.0})
+	lus.goud = 25
+	ok(lus.les == 0 and lus.doel() == "BUILD A HAT BED: 25", "bedden vol en 25 goud: doel BUILD A HAT BED: 25 (%s)" % lus.doel())
+	lus.goud = 24
+	ok(lus.doel() != "BUILD A HAT BED: 25", "met 24 goud geen bed als doel (%s)" % lus.doel())
+	lus.goud = 118
+	k.bedplekken.filter(func(b): return b.bed)[0].hoeden[0].t = 999.0
+	ok(lus.doel() == "BUILD A HAT BED: 25", "met 118 goud en een rijpe hoed eerst het bed, niet HARVEST A HAT (Iris 1001 s: %s)" % lus.doel())
+	for i in k.bedplekken.size():
+		k.bedplekken[i].hoeden = vol[i]
+	ok(lus.doel() != "BUILD A HAT BED: 25", "is er nog plek in een bed, dan geen bed als doel (%s)" % lus.doel())
+	lus.goud = goud_b
 	# tuinbed kopen
 	var leeg = k.bedplekken.filter(func(b): return not b.bed)[0]
 	ok(lus.open_menu(leeg, true) and lus.menu.opties == ["bed"] and lus.koop(leeg, "bed") and leeg.bed, "leeg plekje in de tuin: tuinbed voor 25")
