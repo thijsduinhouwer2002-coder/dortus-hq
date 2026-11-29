@@ -39,3 +39,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 28 nov ±22:55 #20: MoldForge uitgeplozen (`organisatie/lat/broncode/moldforge.md`), Export zonder waarschuwing bij rode stukken als #440 bij Productbouwer, ladder bij #426.
 - 29 nov ±00:35 #20: Export Paper Model uitgeplozen (`organisatie/lat/broncode/export-paper-model.md`), gegraveerde 6 en 9 ondersteboven gelijk als #456 bij Productbouwer.
 - 29 nov ±03:45 #20: Cell Fracture uitgeplozen (`organisatie/lat/broncode/cell-fracture.md`), Split to fit in het rechtsklikmenu als #496 bij Productbouwer.
+- 29 nov ±09:30 #20: PolyZamboni uitgeplozen (`organisatie/lat/broncode/polyzamboni.md`), nummers als bouwvolgorde als #511 bij Productbouwer.
