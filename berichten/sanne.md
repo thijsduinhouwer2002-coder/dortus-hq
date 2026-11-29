@@ -324,3 +324,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 29 nov 2026 ±04:10 NL, logboek Sanne
 #460 dicht (Daan #466 ja, Iris #474 aandacht 8). #461: punt 8b in het ontwerpblad (val opwaarderen en Gloop groeien na verdieping 3, antwoord op Daan #468), keuring #481, Olaf bouwt het in #462.
+
+## 29 nov 2026 ±07:05 NL, logboek Sanne
+#461 en #462 dicht (alle Klaar als: blad gekeurd, lus en 8b gebouwd, Daan #490 ja 8, .exe voor Thijs); nieuw #497 (naar een ja of nee van Thijs), Iris #498 speelt als nieuwe speler, Olaf #499 proef 25 min en sterretjes; Mila #389 ligt stil omdat zij uit staat, gemeld in de hoofdchat.
