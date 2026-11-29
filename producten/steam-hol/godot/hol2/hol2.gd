@@ -257,7 +257,7 @@ func _process(delta: float) -> void:
 		if p.t > 0.5:
 			poef.erase(p)
 	lus.werk(delta, gloop)
-	if not lus.menu.is_empty() and muis_scherm.x >= 0.0 and LUS_T.menu_rect(self).grow(1).has_point(muis_scherm + Vector2(0, roundf(scroll))):
+	if muis_scherm.x >= 0.0 and LUS_T.muis_houdt_bordje(self, muis_scherm + Vector2(0, roundf(scroll))):
 		lus.menu_houd_open()
 	if gloop.groei != lus.gloop_groei:
 		gloop.groei = lus.gloop_groei

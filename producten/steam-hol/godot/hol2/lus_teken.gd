@@ -21,6 +21,8 @@ const F := {
 }
 const BORD := preload("res://hol2/bord.gd")
 const LUS := preload("res://hol2/lus.gd")
+const MUIS := preload("res://hol2/muis.gd")
+const KADER := 2.0   # dikte van het gouden les-kader in spelpx (Daan #510 kan 2: 1 viel op 1x weg tegen het grijze vak)
 
 static var _kleur_hoed: Array = []   # hoofdkleur per hoed uit hoeden.png, één keer uitgerekend
 
@@ -70,6 +72,26 @@ static func menu_rect(s) -> Rect2:
 		r = Rect2(m.plek.x + s.kaart.PLEK / 2.0 - w / 2.0, s.kaart.voet_y(m.plek.niveau) - 13 - CEL.y - 2, w, CEL.y + 2)
 	r.position.x = clampf(r.position.x, 2.0, s.breed - 100.0 - w)
 	return r
+
+# Issue #532 (Iris #516): het bordje blijft open zolang de muis op het bordje staat, of op de plek, val of het bedvak
+# waar het bij hoort (bij Gloop groeien: de troon of het plusje). wp in spelpixels van de wereld.
+static func muis_houdt_bordje(s, wp: Vector2) -> bool:
+	var m: Dictionary = s.lus.menu
+	if m.is_empty() or wp.x < 0.0:
+		return false
+	if menu_rect(s).grow(1).has_point(wp):
+		return true
+	if m.bed:
+		return bed_rect(s, m.plek).grow(1).has_point(wp)
+	if m.plek.get("gloop", false):
+		return MUIS.op_plus(s, wp) or MUIS.op_troon(s, wp)
+	return plek_rect(s, m.plek).grow(1).has_point(wp)
+
+# De vier stroken van het les-kader: KADER spelpx breed, net buiten het doel.
+static func les_kader(doel: Rect2) -> Array:
+	var o := doel.grow(KADER)
+	return [Rect2(o.position, Vector2(o.size.x, KADER)), Rect2(o.position.x, o.end.y - KADER, o.size.x, KADER),
+		Rect2(o.position, Vector2(KADER, o.size.y)), Rect2(o.end.x - KADER, o.position.y, KADER, o.size.y)]
 
 static func cel_rect(s, i: int) -> Rect2:
 	var r := menu_rect(s)
@@ -233,10 +255,11 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 			txt = "CLICK A TRAP TO MAKE IT STRONGER."
 	if doel.size == Vector2.ZERO or not lus.menu.is_empty():
 		return
-	laag.draw_rect(Rect2(doel.position - Vector2(0.5, 0.5), doel.size + Vector2.ONE), GOUD, false, 1.0)
+	for r in les_kader(doel):
+		laag.draw_rect(r, GOUD)
 	var wip := int(s.t * 3.0) % 2
 	var ax := floorf(doel.get_center().x)
-	var ay := doel.position.y - 5 - wip
+	var ay := doel.position.y - 6 - wip
 	for i in 3:
 		laag.draw_rect(Rect2(ax - 2 + i, ay + i, 5 - 2 * i, 1), GOUD)
 	var w := breedte(txt)
