@@ -1,7 +1,11 @@
 {
-  "titel": "Click Joints Pro, galerijbeeld 'One figure. Every pose.' op Superhive (issue #546, gat 3 uit de lat), ronde 1",
+  "titel": "Click Joints Pro, galerijbeeld 'One figure. Every pose.' op Superhive (issue #546, gat 3 uit de lat), ronde 2 (close-ups van het echte kniescharnier, wens Gemini)",
   "rol": "You design figures and action figures in Blender to 3D print at home. You are browsing the Superhive (Blender Market) store for an add-on that helps you turn your models into printable parts. You are now looking at the gallery images on the product pages to see what each add-on really does.",
   "ons": [
+    {
+      "naam": "drie houdingen met close-ups van het echte kniescharnier en 0.20 mm speling",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-galerij/beelden/houdingen-r2-2400x1200.jpg"
+    },
     {
       "naam": "zelfde gedetailleerde figuur in drie houdingen (stand, run, kneel) met graden",
       "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-galerij/beelden/houdingen-2400x1200.jpg"

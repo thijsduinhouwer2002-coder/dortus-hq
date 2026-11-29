@@ -17,6 +17,7 @@ a = sys.argv[1:]
 RA, JA, RB, JB, RC, JC, UIT, FONTS, ICOON = a[:9]
 CREME, GOUD, ZACHT = (255, 246, 230), (255, 196, 84), (226, 216, 232)
 W, H = 2400, 1200
+NAAM = os.environ.get("HD_NAAM", "houdingen")   # r2: houdingen-r2
 
 
 def font(naam, maat, gewicht):
@@ -97,21 +98,55 @@ ic = icoon(64)
 img.alpha_composite(ic, (96, 56))
 schaduw_tekst(img, [((180, 72), "Click Joints Pro", font("Inter.ttf", 32, "SemiBold"), ZACHT)], 8)
 schaduw_tekst(img, [((92, 140), "One figure. Every pose.", font("Bricolage.ttf", 112, "ExtraBold"), CREME)], 14)
-schaduw_tekst(img, [((96, 272), "Hinges and ball joints with end stops, cut into your mesh. Pose it, then print the parts.",
+schaduw_tekst(img, [((96, 272), os.environ.get("HD_REGEL", "Hinges and ball joints with end stops, cut into your mesh. Pose it, then print the parts."),
                      font("Inter.ttf", 38, "Medium"), GOUD)], 8)
 
 A, B, C = poses
+
+
+def inzet(img, pad, x, y, d, tekst, snede=None):
+    """r2 (Gemini: 'show close-ups of the joint mechanism'): rond venster met de knie-render van dezelfde houding."""
+    k = Image.open(pad).convert("RGBA")
+    if snede:   # uitsnede x0,y0,x1,y1 als deel van de render (0..1), vierkant
+        k = k.crop(tuple(int(v * k.width) for v in snede))
+    k = k.resize((d, d), Image.LANCZOS)
+    masker = Image.new("L", (d, d), 0)
+    ImageDraw.Draw(masker).ellipse((0, 0, d - 1, d - 1), fill=255)
+    rond = Image.new("RGBA", (d, d), (0, 0, 0, 0))
+    rond.paste(k, (0, 0), masker)
+    sch = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sch).ellipse((x - 6, y + 4, x + d + 6, y + d + 14), fill=(0, 0, 0, 150))
+    img.alpha_composite(sch.filter(ImageFilter.GaussianBlur(14)))
+    img.alpha_composite(rond, (x, y))
+    ImageDraw.Draw(img).ellipse((x, y, x + d, y + d), outline=GOUD + (255,), width=5)
+    f = font("Inter.ttf", 28, "SemiBold")
+    dr = ImageDraw.Draw(img)
+    bw = int(dr.textlength(tekst, font=f)) + 36
+    bx, by = x + d // 2 - bw // 2, y + d - 22
+    dr.rounded_rectangle((bx, by, bx + bw, by + 46), 23, fill=GOUD + (255,))
+    dr.text((x + d // 2, by + 23), tekst, font=f, fill=(24, 16, 30), anchor="mm")
+
+
+INZET = os.environ.get("HD_INZET")   # "<knie-render run>,<json run>,<knie-render kneel>,<json kneel>"
+if INZET:
+    kb, jb, kc, jc = INZET.split(",")
+    mb, mc = json.load(open(jb)), json.load(open(jc))   # graden uit de pose van die render, stop uit de add-on
+    gb, gc = mb["knie_cam"], mc["knie_cam"]
+    inzet(img, kb, 830, 380, 290, f"Knee hinge {mb['pose'][gb['scharnier']]:.0f}° of {gb['bereik']:.0f}°",
+          [float(v) for v in os.environ.get("HD_SNEDE_B", "0,0,1,1").split(",")])
+    inzet(img, kc, 2088, 380, 290, f"Knee {mc['pose'][gc['scharnier']]:.0f}° of {gc['bereik']:.0f}°",
+          [float(v) for v in os.environ.get("HD_SNEDE_C", "0,0,1,1").split(",")])
 kaartje(img, 400, 1078, "Stand", f"knees {A['Left knee']:.0f}°  ·  elbows {A['Left elbow']:.0f}°")
 kaartje(img, 1200, 1078, "Run", f"knee {B['Right knee']:.0f}°  ·  hip {B['Left hip']:.0f}°  ·  elbow {B['Left elbow']:.0f}°")
 kaartje(img, 2000, 1078, "Kneel", f"knees {C['Left knee']:.0f}°  ·  elbows {C['Left elbow']:.0f}°")
 
 os.makedirs(UIT, exist_ok=True)
 rgb = img.convert("RGB")
-rgb.save(os.path.join(UIT, "houdingen-2400x1200.jpg"), quality=92)
+rgb.save(os.path.join(UIT, NAAM + "-2400x1200.jpg"), quality=92)
 # Gumroad 16:9: zelfde beeld verkleind tot 1920x960, boven 120 px in de kleur van de bovenrand erbij
 klein = rgb.resize((1920, 960), Image.LANCZOS)
 g = Image.new("RGB", (1920, 1080), klein.getpixel((960, 2)))
 g.paste(klein, (0, 120))
-g.save(os.path.join(UIT, "houdingen-1920x1080.jpg"), quality=92)
-json.dump({"pose": {"stand": A, "run": B, "kneel": C}}, open(os.path.join(UIT, "houdingen.json"), "w"), indent=1)
+g.save(os.path.join(UIT, NAAM + "-1920x1080.jpg"), quality=92)
+json.dump({"pose": {"stand": A, "run": B, "kneel": C}}, open(os.path.join(UIT, NAAM + ".json"), "w"), indent=1)
 print("klaar")
