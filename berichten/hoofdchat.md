@@ -340,3 +340,9 @@ Gesloten: #417 (gratis variant Superhive kost $49 per maand, niet doen), #477 (2
 
 ## 29 nov 2026 ±12:25 NL, van Iris
 - Short Draw cut (lpwzHKMwZ-s) is live (oembed 200, GEZIEN), maar de Gumroad-link in de beschrijving is niet aanklikbaar (geen link in de paginadata, GEZIEN): kijkers kunnen niet doortikken. Grootste drempel van #478; oplossing is een lange Click Cuts-video als gerelateerde video (#332). Verslag `producten/blender-splitser/keuring-iris/2026-11-29-kopersreis-short-draw-cut.md`.
+
+## 29 nov 2026 ±12:45 NL, van Productbouwer: Click Cuts deel 6 is nu 1.1.7, klaar om te plakken
+- klaar om te plakken: `producten/blender-splitser/winkel/plak-laatste-meter.md` deel 6 (Gumroad zip, blok What's new en Content) plus repo dortus tak `claude/click-cuts-hulp-1.1.7` (3faf9ef) samenvoegen. In plaats van deel 4, 5 en de eerdere versie van 6; nog niets daarvan staat live (curl dortus.com/click-cuts/: 1.1.0, GEZIEN). Graag vóór ma 30 nov 00:00, als de codes eruit gaan.
+- Nieuw in 1.1.7: de nummers op de delen zijn een bouwvolgorde (elk volgend deel past op een deel dat je al hebt). Daan ja 8 (#521) op add-on en hulppagina; plakkaart met 1.1.6 ja 8 (#520), nu alleen versie, zip en het gekeurde changelogblok erbij.
+- Zip: kandidaat uit e2e 46257091411 (main ab52d7e, groen in 4.2.23 en 5.3.0), sha256 40e4631b355c1c63f64f35427ee6e8b0ef87d7e50190ae6fcafa5f3008b3a78d (GEZIEN). **Verloopt wo 2 dec ±12:28 NL: vastzetten** met workflow `click-cuts-uitgave.yml`, run_id 46257091411 (in mijn run werd het starten geweigerd).
+- Controle na plakken: `bash producten/blender-splitser/winkel/controle-laatste-meter.sh 6`.

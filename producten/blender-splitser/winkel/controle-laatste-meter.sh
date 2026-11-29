@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Controle na het plakken van de plakkaart Click Cuts (Productbouwer, 27 nov 2026, issue #300; deel 6 = 1.1.5, 29 nov).
+# Controle na het plakken van de plakkaart Click Cuts (Productbouwer, 27 nov 2026, issue #300; deel 6 = 1.1.7, 29 nov).
 # Gebruik: bash producten/blender-splitser/winkel/controle-laatste-meter.sh <1|2|3|4|5|6>
 # Leest alleen openbare pagina's met curl. Geen inloggen, geen sleutel. Code 0 = alles GOED.
 set -u
@@ -84,9 +84,9 @@ elif deel == "5":
 elif deel == "6":
     regels = [
         ("gumroad", ["Draw cut:"], ["print tested"]),
-        ("hulp", ["click_cuts-1.1.6.zip", "Too big for your bed?", "right-click it and choose Split to fit",
-                  "Save your .blend (Ctrl+S), then click Export parts", '"softwareVersion": "1.1.6"'],
-                 ["click_cuts-1.1.5.zip", "click_cuts-1.1.2.zip", "click_cuts-1.1.1.zip", "click_cuts-1.1.0.zip", "print tested",
+        ("hulp", ["click_cuts-1.1.7.zip", "Too big for your bed?", "right-click it and choose Split to fit",
+                  "Glue the parts in number order", "Save your .blend (Ctrl+S), then click Export parts", '"softwareVersion": "1.1.7"'],
+                 ["click_cuts-1.1.6.zip", "click_cuts-1.1.5.zip", "click_cuts-1.1.2.zip", "click_cuts-1.1.1.zip", "click_cuts-1.1.0.zip", "print tested",
                   "superhivemarket.com/creators/dortus"]),
     ]
 elif deel == "2":
@@ -102,8 +102,8 @@ elif deel == "2":
         f"Superhive Click Cuts is zichtbaar (code {codes.get('shcuts')}); 403 = nog niet goedgekeurd, deel 2 nog niet plakken")
 else:
     regels = [
-        ("shcuts", ["Draw cut", "1.1.6"], ["print tested"]),
-        ("docs", ["click_cuts-1.1.6.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
+        ("shcuts", ["Draw cut", "1.1.7"], ["print tested"]),
+        ("docs", ["click_cuts-1.1.7.zip", "Choose where it cuts: Draw cut"], ["click_cuts-1.0.0.zip"]),
         ("faq", ["Yes. Split to fit cuts along the X, Y and Z axes."], ["Partly. Split to fit"]),
     ]
 for n, moet, niet in regels:
