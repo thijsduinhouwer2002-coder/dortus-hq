@@ -535,7 +535,7 @@ Thijs
 Dortus, dortus.com
 ```
 
-## 25. Joshua Schiergens 3D · [kanaal](https://www.youtube.com/@Joshua_Schiergens_3D), 461 abonnees (DERDEN, YouTube, 29 nov)
+## 25. GESCHRAPT (Daan nee, #475: verzonnen gevoel en geen echte haak), niet versturen. Joshua Schiergens 3D · [kanaal](https://www.youtube.com/@Joshua_Schiergens_3D), 461 abonnees (DERDEN, YouTube, 29 nov)
 Waarom: maakt overzichten voor printerbezitters, zoals "The 8 Best 3D Modeling Programs for 3D Printing (Beginner → Pro)" (oEmbed GEZIEN) en "Top 10 Apps Every 3D Printer Owner Needs" (feed GEZIEN). Klein kanaal (onder 1K), maar zulke lijstjes zijn precies waar een add-on in terechtkomt. Of Blender in zijn lijst staat heb ik niet gezien, dus de mail beweert dat niet. Zwak tot middel. Adres: in de kanaalbeschrijving, impressum, regel "Mail" (https://www.youtube.com/@Joshua_Schiergens_3D/about).
 
 Onderwerp: `For your 3D printing software roundups: a free Click Cuts license`
@@ -560,7 +560,7 @@ Dortus, dortus.com
 - Geen openbaar adres (B): CraftyGecko (25,1K, eigen Ben 10-figuren geprint: Pro sterk, winkel zonder adres), Dio-Bolic Studios (31,3K, "How to Split BIG STLs": Click Cuts sterk), Mofutora Modeling (2,61K, animefiguren in Blender: Pro), Hobbytime (4,7K, volledige pantser op kleine printer), fischer3d (9,22K, connectoren in Orca), 3D Revolution (57,7K, Bambu cut tool), Dax79 (6,55K, Pyramid Head-helm), gvetech (18,1K, He-Man-zwaard), ninjagillyart (7,85K, figuren).
 
 ## Run 88 (zo 29 nov ±04:00 tot 04:45 NL): mail 26 tot 30 (1 Pro, 4 Click Cuts)
-Daarmee is bundel ma 30 nov vol (30 van 30). Nagekeken met curl op 29 nov ±04:30 NL: titels via YouTube oEmbed of de kanaalfeed GEZIEN, productzinnen op https://duinhouwer8.gumroad.com/l/click-joints-pro en https://duinhouwer8.gumroad.com/l/click-cuts (GEZIEN). Code: "Outreach Pro" voor 26, "Outreach Click Cuts" voor 27 tot 30.
+Bundel ma 30 nov: 29 van 30 (25 geschrapt door Daan, #475). Nagekeken met curl op 29 nov ±04:30 NL: titels via YouTube oEmbed of de kanaalfeed GEZIEN, productzinnen op https://duinhouwer8.gumroad.com/l/click-joints-pro en https://duinhouwer8.gumroad.com/l/click-cuts (GEZIEN). Code: "Outreach Pro" voor 26, "Outreach Click Cuts" voor 27 tot 30.
 
 ## 26. I COULD DO THAT. DIY (The Honey Doll) · [kanaal](https://www.youtube.com/@ICOULDDOTHATDIY), 11,1K abonnees (DERDEN, YouTube, 29 nov), thehoneydoll.com
 Waarom: ontwerpt en print eigen ball jointed dolls; in de videobeschrijvingen staat "Doll created and designed in Blender" en "Elegoo 3D printer" (feed GEZIEN). Video "LET'S DESIGN A BRAND NEW DOLL USING RESIONE TH-BJD RESIN!!!" (16 aug 2025, feed GEZIEN). Laatste video 20 dec 2025, dus het kanaal is een tijd stil; de winkel thehoneydoll.com draait wel. Pro sterk op het onderwerp. Let op: hun poppen worden met elastiek geregen; de mail beweert niet dat Pro daarvoor gemaakt is. Geen persoonsnaam gezien. Adres: op de eigen winkel, pagina Contact (https://thehoneydoll.com/contact).

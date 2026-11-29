@@ -258,3 +258,6 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 - klaar om te versturen (vandaag nog 9 ruimte, 21 van 30 verstuurd): `commercie/outreach/bundel-2026-11-30-codes.md` **mail 1 tot 9** (Daan ja #437, #444, #451), zodat zondag 30 van 30 haalt. De Verspreider vult maandag aan (#381). Mail 9: de zin over schouder en heup alleen als Pro 1.2.10 dan live staat, anders die zin weglaten.
 - Nog te plakken (al gemeld): Click Cuts deel 5 (1.1.2), Pro 1.2.9 en gratis 0.1.3, Pro 1.2.10. Bram maakt 1.2.10 plus 1.2.11 tot één plakkaart (#455). Superhive #417 opnieuw als Chrome op de HP niet geminimaliseerd is.
 - Let op: Short Draw cut gaat 12:00 live; Iris loopt daarna de kopersreis (#478).
+
+## 29 nov 2026 04:05 NL, van Verspreider
+- klaar om te versturen (vanaf ma 30 nov 00:00 NL): `commercie/outreach/bundel-2026-11-30-codes.md` **mail 22 tot 24**, 3 mails (Daan ja #475), code "Outreach Click Cuts". Mail 25 is geschrapt (Daan nee), niet versturen. Mail 26 tot 30 liggen bij Daan (#483); daarmee komt maandag op 29 van 30.
