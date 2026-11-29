@@ -558,3 +558,110 @@ Dortus, dortus.com
 ## Nagekeken en afgevallen (run 87, ±600 kanalen uit 75 YouTube-zoekopdrachten, ±700 Printables-modellen uit 36 zoekopdrachten)
 - Adres wel, past niet of te zwak: Fenris3D (Italiaanse Blender-tutorials, geen printen), RePrint (printerreviews), 3D Printscape (reviews, test vooral AI-gereedschap), Extrudinary Designs (kit cards en auto's), Army of Won / RangerWorx (eigen helmbouwer in de browser, concurrent), MomDoll (genaaide poppen), Labcraft Studio (stickers), YGK3D (reviews), hugorivest3d (animatie).
 - Geen openbaar adres (B): CraftyGecko (25,1K, eigen Ben 10-figuren geprint: Pro sterk, winkel zonder adres), Dio-Bolic Studios (31,3K, "How to Split BIG STLs": Click Cuts sterk), Mofutora Modeling (2,61K, animefiguren in Blender: Pro), Hobbytime (4,7K, volledige pantser op kleine printer), fischer3d (9,22K, connectoren in Orca), 3D Revolution (57,7K, Bambu cut tool), Dax79 (6,55K, Pyramid Head-helm), gvetech (18,1K, He-Man-zwaard), ninjagillyart (7,85K, figuren).
+
+## Run 88 (zo 29 nov ±04:00 tot 04:45 NL): mail 26 tot 30 (1 Pro, 4 Click Cuts)
+Daarmee is bundel ma 30 nov vol (30 van 30). Nagekeken met curl op 29 nov ±04:30 NL: titels via YouTube oEmbed of de kanaalfeed GEZIEN, productzinnen op https://duinhouwer8.gumroad.com/l/click-joints-pro en https://duinhouwer8.gumroad.com/l/click-cuts (GEZIEN). Code: "Outreach Pro" voor 26, "Outreach Click Cuts" voor 27 tot 30.
+
+## 26. I COULD DO THAT. DIY (The Honey Doll) · [kanaal](https://www.youtube.com/@ICOULDDOTHATDIY), 11,1K abonnees (DERDEN, YouTube, 29 nov), thehoneydoll.com
+Waarom: ontwerpt en print eigen ball jointed dolls; in de videobeschrijvingen staat "Doll created and designed in Blender" en "Elegoo 3D printer" (feed GEZIEN). Video "LET'S DESIGN A BRAND NEW DOLL USING RESIONE TH-BJD RESIN!!!" (16 aug 2025, feed GEZIEN). Laatste video 20 dec 2025, dus het kanaal is een tijd stil; de winkel thehoneydoll.com draait wel. Pro sterk op het onderwerp. Let op: hun poppen worden met elastiek geregen; de mail beweert niet dat Pro daarvoor gemaakt is. Geen persoonsnaam gezien. Adres: op de eigen winkel, pagina Contact (https://thehoneydoll.com/contact).
+
+Onderwerp: `Your Blender-designed BJDs: a free Click Joints Pro license`
+```
+Hi there,
+
+Your video designing a brand new fashion BJD and printing it in TH-BJD resin (https://www.youtube.com/watch?v=Ki9VfOAgubI) caught my eye, especially that you design your dolls yourself in Blender.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. Already split a body into parts? Put the 3D cursor on a knee or elbow and it cuts the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 27. The Imperial Saint · [kanaal](https://www.youtube.com/@TheImperialSaint), 130K abonnees (DERDEN, YouTube, 29 nov), theimperialsaint.com
+Waarom: video "I Built the World's Largest 3D Printed Warhammer Mini" (oEmbed GEZIEN); het kanaal print elke dag Warhammer-modellen (feed GEZIEN, laatste 28 nov). Een mini opschalen tot reuzenformaat is precies het werk van Click Cuts. Boven de 100K (130K), net als 22; bij twijfel schrappen. Of hij in Blender werkt heb ik niet gezien, dus de mail zegt eerlijk dat het een Blender-add-on is. Geen persoonsnaam gezien. Adres: op zijn site, regel "Business inquiries" (https://mmm.theimperialsaint.com).
+
+Onderwerp: `Your giant Warhammer mini: a free Click Cuts license`
+```
+Hi there,
+
+Your build of the world's largest 3D printed Warhammer mini (https://www.youtube.com/watch?v=9kAh1AAqDdI) is exactly the kind of project I built a tool for: a model that is far too big for one print.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It's made for busts, cosplay props, terrain and statues, and exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 28. Stay Ready To 3D Print (Lawrence) · [kanaal](https://www.youtube.com/@stayreadyto3dprint), 59,7K abonnees (DERDEN, YouTube, 29 nov), stayreadyto3dprint.com
+Waarom: video "3D Printing Large Models: 2 Easy Methods Anyone Can Do" (oEmbed GEZIEN); tutorials over printen en een eigen printbedrijf (kanaalbeschrijving GEZIEN). Zijn kijkers printen grote modellen: Click Cuts. Middel tot sterk. Welke twee methodes hij laat zien heb ik niet gezien, dus de mail noemt ze niet. Naam Lawrence: kanaalbeschrijving ("Hey, I'm Lawrence"). Adres: in de kanaalbeschrijving, adres "partnerships" (https://www.youtube.com/@stayreadyto3dprint/about).
+
+Onderwerp: `Your "3D Printing Large Models" video: a free Click Cuts license`
+```
+Hi Lawrence,
+
+Your video on two easy methods for 3D printing large models (https://www.youtube.com/watch?v=XCjV2WZUpwA) is right on the problem I built a tool for.
+
+Click Cuts is a Blender add-on that splits a model into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Where a slicer cuts one plane at a time and you set every cut and connector yourself, Click Cuts plans all the cuts, checks each part (green fits, orange or red tells you why) and uses the clearance from your own fit test print. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 29. WohuM Tech · [kanaal](https://www.youtube.com/@WohuM_TECH), 4,83K abonnees (DERDEN, YouTube, 29 nov), wohum.pl, Poolstalig
+Waarom: video "Podziel i połącz model w Orca Slicer/Bambu Studio" (een model splitsen en verbinden in Orca Slicer en Bambu Studio, oEmbed GEZIEN); actief, bijna elke week een printvideo (feed GEZIEN, laatste 28 nov). Click Cuts, middel tot sterk. Mail in het Engels, zoals bij de Duitstalige kanalen. Geen persoonsnaam gezien. Adres: als link in de kanaalgegevens (https://www.youtube.com/@WohuM_TECH/about).
+
+Onderwerp: `Your Orca and Bambu Studio splitting video: a free Click Cuts license`
+```
+Hi there,
+
+Your video on splitting and joining a model in Orca Slicer and Bambu Studio (https://www.youtube.com/watch?v=cQBIEjU7LhY) covers the same job as a tool I built, so I'd love your opinion on it.
+
+Click Cuts is a Blender add-on that splits a model into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Where a slicer cuts one plane at a time and you set every cut and connector yourself, Click Cuts plans all the cuts, checks each part (green fits, orange or red tells you why) and uses the clearance from your own fit test print. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 30. TheLayeredWorkshop (Pete) · [kanaal](https://www.youtube.com/@TheLayeredWorkshop), 7,98K abonnees (DERDEN, YouTube, 29 nov), thelayeredworkshop.com
+Waarom: video "This Glue Actually MELTS 3D Prints Together" (oEmbed GEZIEN): onderdelen van een print aan elkaar zetten. Verder reviews, nieuws en decorprojecten (feed GEZIEN, laatste 28 nov). Middel; zwakker dan 26 tot 29, bij twijfel schrappen. Naam Pete: op zijn contactpagina. Adres: op zijn site, pagina Contact, zin "I personally read every email" (https://thelayeredworkshop.com/contact).
+
+Onderwerp: `Your glue video: a free Click Cuts license`
+```
+Hi Pete,
+
+Your video on a glue that actually melts 3D prints together (https://www.youtube.com/watch?v=qa8l6Gq5Gc0) made me think of the step just before the glue: getting the parts to line up.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces, so you know which part goes where. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 88, ±350 kanalen uit 76 YouTube-zoekopdrachten, ±1500 Printables-modellen uit 23 zoekopdrachten)
+- Adres wel, past niet of te zwak: Joseph Willis (praktische prints, geen figuren of grote modellen), Ian Eschenberg (64,9K, helm lassen: sterk, maar het adres is van een winkel waar hij affiliate voor is, niet van hem), Oehrchen (nu een gamekanaal, één oude VRoid-printvideo), DigiNerd (nu vooral software), Craftknights3D (stil sinds juni 2025), Marco Ardesi (stil sinds 2022), Czech Marionettes (handgemaakte poppenwinkel), Josiah's Lab (mogelijk minderjarig, overgeslagen), Torua3D (werkt in ZBrush), merken en printerfabrikanten (3DJake, Phrozen, Resione, Elegoo).
+- Geen openbaar adres (B): geen nieuwe sterke.
