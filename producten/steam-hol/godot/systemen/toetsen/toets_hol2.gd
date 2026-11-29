@@ -259,7 +259,23 @@ func _kernlus() -> void:
 	lus.vang(5, {"breed": false})
 	lus.vang(6, {"breed": false})
 	ok(bedden[0].hoeden.size() == 2 and lus.hoeden.size() == 1, "bed vol (2): de derde hoed gaat meteen naar de toren")
-	ok(lus.steel() == 2, "een held die de schat haalt pakt 2 goud en laat geen hoed achter")
+	ok(lus.max_helden() == 10, "met een val staan er tot 10 helden in het hol")
+	var g_st: int = lus.goud
+	ok(lus.steel() == 0 and lus.goud == g_st, "in de eerste 3 minuten pakt een held niets van de schat (Iris #498 punt 1)")
+	var t_oud: float = lus.t
+	lus.t = 180.0
+	ok(lus.steel() == 2, "na 3 minuten pakt een held die de schat haalt 2 goud en laat geen hoed achter")
+	lus.t = t_oud
+	lus.open_menu(k.vallen[0].plekken[0], false)
+	lus.t = t_oud + 4.0
+	lus.menu_houd_open()
+	lus.t = t_oud + 8.0
+	lus.werk(0.0, null)
+	ok(not lus.menu.is_empty(), "bordje blijft open zolang de muis erop staat (Iris #498 punt 3)")
+	lus.t = t_oud + 9.5
+	lus.werk(0.0, null)
+	ok(lus.menu.is_empty(), "muis eraf: bordje sluit 5 s na de laatste keer dat de muis erop stond")
+	lus.t = t_oud
 	ok(L.hoed_x(bedden[0], 1) - L.hoed_x(bedden[0], 0) == 10.0, "twee hoeden in een bed 10 spelpx uit elkaar (paddenstoel van 10 breed)")
 	# groeien en oogsten
 	lus.werk(30.0, null)

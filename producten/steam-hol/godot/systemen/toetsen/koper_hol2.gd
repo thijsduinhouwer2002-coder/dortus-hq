@@ -9,6 +9,8 @@ extends SceneTree
 #   koper=b (lui, hier gelden de eisen): kijkt maar eens per 45 s, oogst dan alles en koopt het duurste wat hij kan
 #           betalen, en dat opnieuw tot hij niets meer kan betalen (bouwen, bed, opwaarderen of Gloop).
 #   koper=b1: als b, maar één koop per keer kijken (ter vergelijking).
+#   koper=n: nieuwe speler zoals Iris in #498 (Sanne, #497): doet de eerste 42 s niets (lezen, klikken, Gloop loopt
+#           erheen), kijkt daarna elke 10 s en doet dan wat koper a doet. Voor de eerste 3 minuten (koop2_s).
 # Gebruik: godot --headless --path . -s systemen/toetsen/koper_hol2.gd -- zaden=12 duur=1500 koper=b [gloop=45/65/85] [uit=<pad.csv>]
 # KOPER_LOG=1 drukt per zaad alle kopen af.
 
@@ -62,7 +64,7 @@ func _run(zaad: int, duur: float, koper: String, gloop: String) -> String:
 	while t < duur:
 		lus.werk(STAP, null)
 		volgende -= STAP
-		if volgende <= 0.0 and helden.size() < 10:
+		if volgende <= 0.0 and helden.size() < lus.max_helden():
 			var h = load("res://hol2/held2.gd").new()
 			h.start(kaart, rng, "held0", "h%d" % n, lus.held_kant(rng))
 			n += 1
@@ -79,14 +81,16 @@ func _run(zaad: int, duur: float, koper: String, gloop: String) -> String:
 				helden.erase(h)
 		# de koper kijkt elke seconde (a) of elke 45 s (b)
 		bezig += STAP
-		if bezig >= (1.0 if koper == "a" else 45.0) - 0.001:
+		if koper == "n" and t < 42.0:
+			bezig = 0.0
+		if bezig >= ({"a": 1.0, "n": 10.0}.get(koper, 45.0)) - 0.001:
 			bezig = 0.0
 			var deed := false
 			for b in kaart.bedplekken:
 				for i in range(b.hoeden.size() - 1, -1, -1):
 					if lus.oogst(b, i, "koper"):
 						deed = true
-			if koper == "a":
+			if koper == "a" or koper == "n":
 				deed = _koop_a(lus, kaart) or deed
 			elif koper == "b1":   # nog strenger: één koop per keer kijken
 				deed = _koop_b(lus, kaart) or deed

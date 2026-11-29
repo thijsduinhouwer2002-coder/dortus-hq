@@ -223,7 +223,7 @@ func _process(delta: float) -> void:
 		gloop.werk(delta)
 	# helden
 	volgende_held -= delta
-	if volgende_held <= 0.0 and helden.size() < 10:
+	if volgende_held <= 0.0 and helden.size() < lus.max_helden():
 		var h = HELD.new()
 		var s: String = SOORTEN[held_n % SOORTEN.size()]
 		h.start(kaart, rng, s, NAMEN[held_n % NAMEN.size()], lus.held_kant(rng))
@@ -240,7 +240,10 @@ func _process(delta: float) -> void:
 					"brede " if h.val.breed else "", h.val.soort, h.niveau, goud, hoeden.size()])
 			"schat":
 				var n: int = lus.steel()
-				log_regel("HOL2 %s pakt %d goud van de schat en vlucht zonder hoed (goud %d)" % [h.naam, n, goud])
+				if n == 0 and lus.t < lus.STEEL_VANAF:
+					log_regel("HOL2 %s ziet de schat, pakt nog niets en vlucht zonder hoed (goud %d)" % [h.naam, goud])
+				else:
+					log_regel("HOL2 %s pakt %d goud van de schat en vlucht zonder hoed (goud %d)" % [h.naam, n, goud])
 			"weg":
 				log_regel("HOL2 %s gaat de tuin uit" % h.naam)
 		if h.weg:
@@ -254,6 +257,8 @@ func _process(delta: float) -> void:
 		if p.t > 0.5:
 			poef.erase(p)
 	lus.werk(delta, gloop)
+	if not lus.menu.is_empty() and muis_scherm.x >= 0.0 and LUS_T.menu_rect(self).grow(1).has_point(muis_scherm + Vector2(0, roundf(scroll))):
+		lus.menu_houd_open()
 	if gloop.groei != lus.gloop_groei:
 		gloop.groei = lus.gloop_groei
 		gloop.groei_t = gloop.t

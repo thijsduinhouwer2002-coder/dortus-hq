@@ -14,6 +14,9 @@ const BREED_KANS := 0.15
 const GOUD_VANG := 9
 const GOUD_BREED := 3
 const STEEL := 2            # goud dat een held van de schat pakt als niemand hem vangt
+# Iris #498 punt 1 (Sanne, #497): in de eerste 3 minuten pakt een held niets van de schat. De helden die binnenkwamen
+# voor je eerste val stond, haalden anders allemaal de schat en je goud liep van 23 naar 5 (42 tot 209 s niets te kopen).
+const STEEL_VANAF := 180.0
 const GROEI := 60.0         # s tot een hoed rijp is
 const OOGST := 5
 const PLEK_BED := 2         # hoeden per tuinbed
@@ -31,6 +34,11 @@ const OP_GOUD := 2
 var GLOOP_PRIJS: Array = [45, 65, 85]   # var zodat koper_hol2.gd andere prijzen kan proberen (#499)
 const GLOOP_OOGST := 2
 const HELD_START := 120.0   # in de eerste 2 minuten komen ze vaker (om de 4 tot 7 s), zodat je eerste val snel iets doet
+
+# Iris #498 punt 1: zolang er nog geen val staat, lopen er hoogstens 2 helden in het hol (anders zit het vol met
+# helden die al langs je plek zijn en komt je eerste val pas na minuten aan de beurt); daarna 10 zoals altijd.
+func max_helden() -> int:
+	return 2 if kaart.vallen.is_empty() else 10
 
 func held_wacht(rng: RandomNumberGenerator) -> float:
 	return rng.randf_range(4.0, 7.0) if t < HELD_START else rng.randf_range(HELD_MIN, HELD_MAX)
@@ -194,6 +202,8 @@ func vang(soort_hoed: int, val: Dictionary) -> void:
 	_dieper()
 
 func steel() -> int:
+	if t < STEEL_VANAF:
+		return 0
 	var n := mini(goud, STEEL)
 	goud -= n
 	return n
@@ -255,6 +265,11 @@ func werk(delta: float, gloop) -> void:
 				les = 3
 	if not menu.is_empty() and t - menu.t > MENU_DUUR:
 		menu = {}
+
+# Iris #498 punt 3: zolang de muis op het bordje staat, blijft het open (hol2.gd roept dit elke stap aan).
+func menu_houd_open() -> void:
+	if not menu.is_empty():
+		menu.t = t
 
 # Het volgende doel in gewone woorden, rechts naast het goud (spelerstekst is concept tot Thijs hem schrijft).
 func doel() -> String:
