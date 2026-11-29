@@ -44,7 +44,7 @@ Lengte: beide zijn geen Short (youtube.com/shorts/<id> stuurt door, 303), dus la
 
 | Concept | Product | Staat | Gerelateerde video |
 |---|---|---|---|
-| `2026-12-01-yt-short-cuts-fittest.md` (Test fit first) | Click Cuts | groen (Daan ja #480). **Nieuwe versie met eindbeeld** `2026-12-01-yt-short-cuts-fittest-eind.mp4` ligt bij Daan | lange Click Cuts-video (#332) zodra die er is |
+| `2026-12-01-yt-short-cuts-fittest.md` (Test fit first) | Click Cuts | groen (Daan ja #480). **Nieuwe versie met eindbeeld** `2026-12-01-yt-short-cuts-fittest-eind.mp4`: Daan ja 8 (#518), alleen plaatsen met een gerelateerde video eraan; tot dan de versie zonder eindbeeld | lange Click Cuts-video (#332) zodra die er is |
 | `2026-12-01-yt-short-cuts-paard.md` (Too big for your printer?) | Click Cuts | concept, eerste beeld GESLAAGD, Daan ja #292 | lange Click Cuts-video (#332) |
 | `2026-11-27-yt-short-pro-sale-een-knop.md`, `...-eindstop.md` | Pro | "klaar om te plakken" sinds 25 nov, sale-tekst tot 1 dec | 4-3l3MZZWPc / m3sNvDOJYQ0 als ze toch uitgaan |
 | alle tip-reeks, cc-fit, cc-pas, cc-nummers, pro-al-gesplitst | | vervallen (Thijs 27 nov 16:20) | n.v.t. |
@@ -57,3 +57,5 @@ De twee lange video's noemen in regel 3 "25% off until Tuesday 1 December" met d
 ## Eindbeeld
 
 Elke nieuwe Short eindigt met 1,5 s eindbeeld: productnaam groot, "add-on for Blender", geel label "link in related video" met een pijl naar linksonder (waar YouTube de gerelateerde video toont). Proef: `commercie/filmpjes/regisseur-36/eind-cuts-1080x1920.jpg` en `eind-pro-1080x1920.jpg` (achtergrond: een vervaagd beeld uit de echte opname; Poppins ExtraBold, OFL). Komt het eindbeeld van de Beeldmaker (#513), dan vervangt dat dit. Een Short met "link in related video" gaat alleen uit als die gerelateerde video er echt aan hangt.
+
+**Voor de volgende Short (Daan #518, kan-punten):** laat de band onderin met de productnaam weg zodra er een eindbeeld komt (scheelt 1,5 s), en geef het eindbeeld 2 s als de tekst op het label langer is dan 3 woorden.

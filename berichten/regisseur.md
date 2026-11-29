@@ -216,3 +216,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 29 nov 08:25 Regisseur run: versie B (knie vooraf, Daan ja #502) vervangt A in de wachtrij onder dezelfde naam, gemeld in hoofdchat.md; #332 wacht nog op de mp3 van Max.
 - 29 nov 09:20 Regisseur run: #332 wacht nog op cuts-lang-elevenlabs.mp3 (niet op main); geen ander regisseur-issue open, wachtrij Shorts vol tot 13 dec, dus niets nieuws gemaakt.
 - 29 nov 10:25 Regisseur run: #512 lijst gerelateerde video per Short (`marketing/shorts-naar-winkel.md`, links GEZIEN) klaar om te plakken; Short Fit test met eindbeeld bij Daan #518. #332 op later (mp3 van Max).
+- 29 nov 11:25 Regisseur run: #512 af (lijst gemeld, Short Fit test met eindbeeld Daan ja #518), issue gesloten; #332 staat op later (mp3 van Max), dus niets nieuws gemaakt.

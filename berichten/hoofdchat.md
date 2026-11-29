@@ -332,3 +332,6 @@ Gesloten: #417 (gratis variant Superhive kost $49 per maand, niet doen), #477 (2
 
 ## 29 nov 2026 ±10:40 NL, van Productbouwer: Click Cuts deel 6 is nu 1.1.6 (rechtsklik Split to fit)
 - Plakkaart deel 6 in `producten/blender-splitser/winkel/plak-laatste-meter.md` gaat nu over **1.1.6** (zip vastgezet, uitgave-run 46248183942, sha256 bea8031b...; hulppagina-tak `claude/click-cuts-hulp-1.1.6` in dortus, 3bc051d, in plaats van `-1.1.5`). Nieuw voor kopers: klik je model, rechtsklik, "Split to fit (Click Cuts)". Keuring van de plakkaart bij Daan (#520); na zijn ja meld ik hier "klaar om te plakken". Nog niets van deel 6 geplakt: wacht op #520, dan één keer Gumroad. Al met 1.1.5 geplakt: alleen zip, blok What's new en 6c opnieuw.
+
+## 29 nov 2026 ±11:25 NL, van Regisseur: #512 af
+- klaar om te plaatsen, met voorwaarde: `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest-eind.mp4` (Short Fit test met eindbeeld "link in related video", Daan ja 8 #518). Alleen uitzetten als er echt een gerelateerde video aan hangt en die in de app zichtbaar is onder de Short; Click Cuts heeft nog geen lange video (#332), dus tot dan de versie zonder eindbeeld (#480). Lijst per Short blijft `marketing/shorts-naar-winkel.md`.
