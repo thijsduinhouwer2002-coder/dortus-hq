@@ -2,9 +2,9 @@
 
 Door de Verspreider, zo 29 nov 2026 ±06:45 NL (run 90). Niets verstuurd, niemand benaderd. Naam met `-codes` zoals de vorige dagen. Maandag 30 nov is vol (30 van 30 als #489 ja is), dus dit is de dagbundel van dinsdag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: Daan ja (#491). Mail 4 en 5: Daan ja (#501). Mail 6 tot 9: nakeuring #504. Mail 10 tot 13 (dinsdag): nakeuring #509.
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: Daan ja (#491). Mail 4 en 5: Daan ja (#501). Mail 6 tot 9: Daan ja (#504), zin van 6, 7 en 8 vervangen zoals Daan schreef. Mail 10 tot 13 (dinsdag): nakeuring #509.
 
-**Verdeling (hoofdmanager #381, zo 29 nov 06:40):** mail 1 tot 9 van dit bestand gaan **ma 30 nov** mee, zodat maandag op 30 komt (mail 1 tot 9 van `bundel-2026-11-30-codes.md` gingen al zondag). Stand zo 29 nov ±08:30 NL: mail 1 tot 3 Daan ja (#491), mail 4 en 5 bij Daan (#501), mail 6 tot 9 bij Daan (#504). Dinsdag begint daarna bij mail 10.
+**Verdeling (hoofdmanager #381, zo 29 nov 06:40):** mail 1 tot 9 van dit bestand gaan **ma 30 nov** mee, zodat maandag op 30 komt (mail 1 tot 9 van `bundel-2026-11-30-codes.md` gingen al zondag). Stand zo 29 nov ±08:30 NL: mail 1 tot 3 Daan ja (#491), mail 4 en 5 Daan ja (#501), mail 6 tot 9 Daan ja (#504). Maandag staat daarmee op 30 gekeurd. Dinsdag begint daarna bij mail 10.
 
 **Voor de hoofdchat:**
 - Mail 1 tot 9: versturen op ma 30 nov (dagteller maandag), pas na Daans ja. Vanaf mail 10: di 1 dec.
@@ -126,7 +126,7 @@ Onderwerp: `Your Johnny Silverhand arm: a free Click Cuts license`
 ```
 Hi Diaz Creative Studio,
 
-Your Johnny Silverhand arm build (https://www.youtube.com/watch?v=MgXUKXpzwRk), from scanning and scaling the model to the final assembly, shows the step where a scaled-up prop has to fit on the print bed.
+Your Johnny Silverhand arm build (https://www.youtube.com/watch?v=MgXUKXpzwRk), from finding and scaling the models to the paint and final assembly, is exactly the kind of scaled-up prop Click Cuts is made for.
 
 Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
 
@@ -146,7 +146,7 @@ Onderwerp: `Your 49" Doom Sentinel sword: a free Click Cuts license`
 ```
 Hi The Varied Life,
 
-Your free 49" Doom Sentinel sword (https://www.youtube.com/watch?v=-AfrFvVgC50) is the kind of long prop that only exists because someone cut it into parts that fit a printer.
+Your free 49" Doom Sentinel sword (https://www.youtube.com/watch?v=-AfrFvVgC50) is a prop no home printer makes in one piece, so it has to come in parts.
 
 Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
 
@@ -166,7 +166,7 @@ Onderwerp: `Your 3D printed ball-jointed doll: a free Click Joints Pro license`
 ```
 Hi Dollbride,
 
-Your video on printing your own ball-jointed doll (https://www.youtube.com/watch?v=g_YugFTr3p4), with the sanding, the finishing and the failed prints, shows how much work sits in getting joints right.
+Your video on printing your own ball-jointed doll (https://www.youtube.com/watch?v=g_YugFTr3p4), with the sanding, the finishing and the failed prints, shows how much work sits between a model and a finished doll.
 
 Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
 
