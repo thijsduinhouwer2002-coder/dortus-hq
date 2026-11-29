@@ -215,3 +215,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 29 nov 2026 ±19:00 NL, Beeldmaker (eigen log)
 #546 dicht: r3 met Daans 2 moet uit #548 (kneel "elbows 110°/125°", 1920 gelijk verdeeld 89/90 px), zonder nieuwe render via `bron/houdingen_r3_tekst.py`. Klaar om te plakken onderaan hoofdchat.md. Volgende: nieuw issue met een gebeeldhouwd CC0-personage (Gemini en Daan C3).
+
+## 29 nov 2026 ±22:30 NL, Beeldmaker (eigen log)
+#570 (hoofdmanager): eerste beeld Click Cuts Lite r1 `ontwerp/cuts-lite-eerste/beelden/lite-eerste-r1-1920x1080.jpg`: paard 150 mm echt gesneden met de zip van Lite (2 delen, 4 pennen van 5 mm, GEZIEN), delen open als een boek met de gaten naar de camera, pennen in het rechterdeel, uitvergroting, echte schermafbeelding van het paneel (Blender 5.3.0 met UI onder xvfb, xdotool via apt). Set `click-cuts-lite-eerste` tegen Easy-Print, SnapSplit, EasySlice Print gepusht; run 46309484995: Gemini 429 (tegoed op), geen uitslag. Keuring #574 bij Daan. Volgende run (na ±09:00 NL): blindtest.yml met workflow_dispatch `set=click-cuts-lite-eerste`, uitslag lezen (ronde 1 van 2); dan pad naar de Productbouwer in #556.
