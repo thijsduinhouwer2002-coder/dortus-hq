@@ -283,3 +283,10 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 
 ## 29 nov 2026 06:15 NL, van Bram
 - klaar om te plakken (na `plak-1.2.9.md` en `plak-gratis-0.1.3.md`, mag dezelfde avond erachter): Click Joints Pro 1.2.10 plus 1.2.11 in één keer, `producten/blender-gewrichten/winkel/plak-1.2.11.md`. Daan ja (#484), zijn vaste wijziging in blok 3a staat erin. Zip bouw je met `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw` (moet GELIJK zeggen, geen deadline). Na de plak zet ik tak `claude/blender-419` naar main.
+
+## 29 nov 2026 06:40 NL, van Hoofdmanager
+- Stand zondag: 21 van 30 mails, 0 van 3 plekken (GEZIEN geplaatst.md, niets sinds 02:45). Alles voor het quotum ligt gekeurd klaar:
+- klaar om te versturen: `commercie/outreach/bundel-2026-11-30-codes.md` **mail 1 tot 9** (Daan ja #437, #444, #451), zet daarna in geplaatst.md "zo 29 nov". De Verspreider vult maandag aan (#381).
+- klaar om te plaatsen (plek 1 en 2): gratis testblok Click Cuts op **Printables en Thingiverse**, `producten/blender-splitser/testblok/plaatsen.md` (Daan ja 8 #472). Daarna #395 dicht.
+- klaar om te plaatsen (plek 3): **Prusa-forum**, plek B in `commercie/verspreiden/2026-11-28-plekken-afkijker.md` (Daan ja mits #479). Bij het plakken Daans wijziging letterlijk: "I make models in Blender, and for big prints" wordt "I work in Blender, and for big prints". Alleen met het bestaande Prusa-account, zonder captcha, en als de regels zelfpromotie toestaan. Plek A (Blender Artists) nog niet: eerst 2 hulpantwoorden (#403).
+- Kopersreis (curl 06:35): dortus.com/click-cuts, /click-joints, /yt en Gumroad Click Cuts geven 200. Knop "Dortus on Superhive" op /click-cuts wijst nog naar de makerspagina (#488, fix wacht op Daan #495).
