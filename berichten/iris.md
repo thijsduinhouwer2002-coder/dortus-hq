@@ -234,3 +234,6 @@ Oude save, geen klik, 96 px: leuk 8, aandacht 7, mooi 7 (GOK), 0 SCRIPT ERROR (G
 
 ## 29 nov 2026 ±03:10 NL, Iris (eigen logboek): speelversie 621c449 als Thijs (#474, dicht)
 Oude save, geen klik, 96 px: leuk 8, aandacht 8, mooi 7 (GOK; was 8/7/7), 0 SCRIPT ERROR (GEZIEN). Gloop-regel nu op 36, 101, 211 en 411 s (80 van 480 s, was 20). Mooi blijft 7: 45 tot 57 procent van de strook leeg links (Hol 2.0). Link voor Thijs mag naar run 46204037309. Blinde test `hats-speelscherm-96-oudesave-621c449` gestart.
+
+## 29 nov 2026 ±09:00 NL, Iris (eigen logboek): Hol 2.0 proef 764ca39 als nieuwe speler, 15 min (#498)
+Leuk 7, duidelijk 7, aandacht 6, mooi 7 (GOK), 0 SCRIPT ERROR (GEZIEN). Zwaar: 42 tot 209 s niets te kopen terwijl dieven goud pakken; doel staat steeds op HARVEST A HAT (verdieping 3 op 796 s onzichtbaar, 269 goud ongebruikt); bordje sluit na 5 s ook met muis erop. Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-764ca39-nieuwe-speler-15min.md`.
