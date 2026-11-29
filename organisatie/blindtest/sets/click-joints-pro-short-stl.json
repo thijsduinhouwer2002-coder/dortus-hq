@@ -1,0 +1,28 @@
+{
+  "titel": "Short Click Joints Pro STL zonder rig (#477, regisseur-34): eerste beeld r1a NO RIG? ADD JOINTS en r1b ANY STL GETS JOINTS, Knight met knie en elleboog uit de echte knoppen, tegen 3 echte Shorts uit de top op YouTube (29 nov)",
+  "rol": "You design or download 3D models and 3D print figures at home. You use Blender a little. You are scrolling YouTube Shorts about 3D printing. Which of these first frames makes you stop and watch?",
+  "ons": [
+    {
+      "naam": "r1a figuur met knie en elleboog in turquoise, kop NO RIG? ADD JOINTS, knoppen Figure joints",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-short-stl/beelden/short-stl-r1a-1080x1920.jpg"
+    },
+    {
+      "naam": "r1b zelfde beeld, kop ANY STL GETS JOINTS",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-short-stl/beelden/short-stl-r1b-1080x1920.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "3D Printed T13 Action Figure #Shorts (1.5M views, curl 29 nov)",
+      "url": "https://i.ytimg.com/vi/83chURmnMLU/oar2.jpg"
+    },
+    {
+      "naam": "4 SPOOKY Articulating Skeleton 3D Prints (1.1M views, curl 29 nov)",
+      "url": "https://i.ytimg.com/vi/bQT38ujLEnM/oar2.jpg"
+    },
+    {
+      "naam": "3d printed Joint - No assembly needed!? (56K views, curl 29 nov)",
+      "url": "https://i.ytimg.com/vi/SSrYCnrmWFk/oar2.jpg"
+    }
+  ]
+}
