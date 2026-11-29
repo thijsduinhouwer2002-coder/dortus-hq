@@ -2,7 +2,7 @@
  "stem": {
   "soort": "stil"
  },
- "lengte": 88.85,
+ "lengte": 89.85,
  "zinnen": [
   {
    "nr": 1,
@@ -142,35 +142,35 @@
    "tekst": "Green: fits the bed, watertight, / enough wall around its holes.",
    "hoofdstuk": "Check and export",
    "begin": 65.95,
-   "eind": 70.95
+   "eind": 71.95
   },
   {
    "nr": 21,
    "tekst": "Exploded view: check every cut.",
    "hoofdstuk": "Check and export",
-   "begin": 71.25,
-   "eind": 74.85
+   "begin": 72.25,
+   "eind": 75.85
   },
   {
    "nr": 22,
    "tekst": "Export parts: / one STL file per part.",
    "hoofdstuk": "Check and export",
-   "begin": 75.15,
-   "eind": 79.55
+   "begin": 76.15,
+   "eind": 80.55
   },
   {
    "nr": 23,
    "tekst": "Blender 4.2 and newer.",
    "hoofdstuk": "Where to get it",
-   "begin": 80.15,
-   "eind": 82.75
+   "begin": 81.15,
+   "eind": 83.75
   },
   {
    "nr": 24,
    "tekst": "Click Cuts: link in the description.",
    "hoofdstuk": "Where to get it",
-   "begin": 83.05,
-   "eind": 86.45
+   "begin": 84.05,
+   "eind": 87.45
   }
  ],
  "hoofdstukken": [
@@ -196,7 +196,7 @@
   },
   {
    "naam": "Where to get it",
-   "begin": 80.15
+   "begin": 81.15
   }
  ]
 }
