@@ -1,0 +1,274 @@
+# gemaakt: 2026-11-29T17:50:45Z
+# workflow: Blender splitser e2e (Click Cuts, echte Blender) (.github/workflows/blender-splitser-e2e.yml)
+# run: 46291298664 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46291298664
+# commit: 7882c795 tak claude/click-cuts-1.1.9 gestart door push
+# mislukte stappen: e2e (4.2.23): Schermafbeelding van het paneel (echte interface); e2e (5.3.0): Schermafbeelding van het paneel (echte interface)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Schermafbeelding van het paneel (echte interface) (laatste 132 van 132 regels) =====
+##[group]Run [ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+[ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend 2>&1 | tee /tmp/paneel.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/paneel.log | head -20 || true
+grep -q "PANEEL OK" /tmp/paneel.log || { echo "FOUT: geen schermafbeelding van het paneel"; exit 1; }
+grep -q "PANEEL START OK" /tmp/paneel.log || { echo "FOUT: geen beeld van de beginstand (issue #69)"; exit 1; }
+grep -q "TEKENEN OK" /tmp/paneel.log || { echo "FOUT: Draw cut met de muis gaf geen snedevlak (issue #208)"; exit 1; }
+grep -q "TEKENEN PLEK OK" /tmp/paneel.log || { echo "FOUT: snedevlak ligt niet op de getrokken lijn (issue #208)"; exit 1; }
+grep -q "TEKENEN ERAF OK" /tmp/paneel.log || { echo "FOUT: na Draw cut licht niet op wat eraf gaat (keuring #212 M1)"; exit 1; }
+grep -q "MENU GRIJS OK" /tmp/paneel.log || { echo "FOUT: rechtsklik zonder keuze geeft geen grijze regel (issue #496)"; exit 1; }
+grep -q "MENU OK" /tmp/paneel.log || { echo "FOUT: Split to fit uit het rechtsklikmenu gaf geen stukken of geen tabblad Click Cuts (issue #496)"; exit 1; }
+# keuring #409 M1: Blender without a file (a never saved .blend), picture of the lines under Export parts
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend nooit 2>&1 | tee /tmp/nooit.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/nooit.log | head -20 || true
+grep -q "PANEEL NIET OPGESLAGEN OK" /tmp/nooit.log || { echo "FOUT: geen beeld van de regels onder Export parts bij een nooit opgeslagen .blend (keuring #409 M1)"; exit 1; }
+# #529 deel 3: a 3D text is active, picture of the line "This is text, not a mesh" and Convert to mesh
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend tekst 2>&1 | tee /tmp/tekst.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/tekst.log | head -20 || true
+grep -q "PANEEL TEKST OK" /tmp/tekst.log || { echo "FOUT: geen beeld van de regel bij een tekstobject (#529)"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: splitser-kern-1
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/sj_ui
+  BLENDER_USER_CONFIG: /tmp/sj_ui/config
+  BLENDER_USER_EXTENSIONS: /tmp/sj_ui/extensions
+##[endgroup]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Writing userprefs: "/tmp/sj_ui/config/userpref.blend" ok
+Info: Total files 0 | Changed 0 | Failed 0
+Info: Preferences saved
+Info: Saved "start.blend"
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-meer.png
+[sj-scherm] PANEEL PROEF OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-proef.png
+[sj-scherm] PANEEL STAP4 OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-stap4.png
+[sj-scherm] noten: voorbeeldnoten gezet (deze Split had geen noten)
+[sj-scherm] PANEEL NOTEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-noten.png
+[sj-scherm] tekenen: operator {'RUNNING_MODAL'}, stuk Piece 07, lijn x 577, y 338 tot 658
+Read blend: "/tmp/start.blend"
+Info: Cut placed: the lit part comes off. Press Cut piece, or Flip side for the other part
+[sj-scherm] tekenen: muis in de operator ['NONE NOTHING 145 448', 'MOUSEMOVE NOTHING -719 658', 'LEFTMOUSE PRESS -719 658', 'MOUSEMOVE NOTHING -719 594', 'MOUSEMOVE NOTHING -719 530', 'MOUSEMOVE NOTHING -719 466', 'MOUSEMOVE NOTHING -719 402', 'MOUSEMOVE NOTHING -719 337', 'LEFTMOUSE RELEASE -719 337']
+[sj-scherm] TEKENEN OK: 1 snedevlak voor Piece 07
+[sj-scherm] TEKENEN PLEK OK: vlak op het scherm x 576 tot 576, y 335 tot 660; lijn x 577, y 338 tot 658
+[sj-scherm] TEKENEN ERAF OK: 11132 driehoeken licht op, pijl (576, 498, 503, 498), fout None
+Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole
+[sj-scherm] TEKENEN SNEDE FOUT: Cut piece Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole, 8 naar 8 stukken
+[sj-scherm] PANEEL START OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-start.png
+[sj-scherm] PANEEL LEEG OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-leeg.png
+[sj-scherm] MENU GRIJS OK poll grijs True /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/menu-grijs.png
+[sj-scherm] MENU RECHTSKLIK OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/menu-rechtsklik.png
+Info: 8 parts, all fit the bed. 48 pins, 0.10 mm clearance
+Info: 8 pieces, 3 cuts. Move a cut with G if you like.
+Info: 8 pieces, 48 pins, all fit
+[sj-scherm] MENU OK 8 stukken, zijbalk open True, tabblad Click Cuts, via menu /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/menu-na-split.png
+Saved session recovery to "/tmp/quit.blend"
+Writing userprefs: "/tmp/sj_ui/config/userpref.blend" ok
+Info: Preferences saved
+
+Blender quit
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-meer.png
+[sj-scherm] PANEEL PROEF OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-proef.png
+[sj-scherm] PANEEL STAP4 OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-stap4.png
+[sj-scherm] noten: voorbeeldnoten gezet (deze Split had geen noten)
+[sj-scherm] PANEEL NOTEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-noten.png
+[sj-scherm] tekenen: operator {'RUNNING_MODAL'}, stuk Piece 07, lijn x 577, y 338 tot 658
+[sj-scherm] tekenen: muis in de operator ['NONE NOTHING 145 448', 'MOUSEMOVE NOTHING -719 658', 'LEFTMOUSE PRESS -719 658', 'MOUSEMOVE NOTHING -719 594', 'MOUSEMOVE NOTHING -719 530', 'MOUSEMOVE NOTHING -719 466', 'MOUSEMOVE NOTHING -719 402', 'MOUSEMOVE NOTHING -719 337', 'LEFTMOUSE RELEASE -719 337']
+[sj-scherm] TEKENEN OK: 1 snedevlak voor Piece 07
+[sj-scherm] TEKENEN PLEK OK: vlak op het scherm x 576 tot 576, y 335 tot 660; lijn x 577, y 338 tot 658
+[sj-scherm] TEKENEN ERAF OK: 11132 driehoeken licht op, pijl (576, 498, 503, 498), fout None
+Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole
+[sj-scherm] TEKENEN SNEDE FOUT: Cut piece Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole, 8 naar 8 stukken
+[sj-scherm] PANEEL START OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-start.png
+[sj-scherm] PANEEL LEEG OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-leeg.png
+[sj-scherm] MENU GRIJS OK poll grijs True /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/menu-grijs.png
+[sj-scherm] MENU RECHTSKLIK OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/menu-rechtsklik.png
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] niet opgeslagen: filepath '', regel True, zijbalk 291 px breed
+[sj-scherm] PANEEL NIET OPGESLAGEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-niet-opgeslagen.png
+Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] niet opgeslagen: filepath '', regel True, zijbalk 291 px breed
+[sj-scherm] PANEEL NIET OPGESLAGEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/paneel-niet-opgeslagen.png
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[sj-scherm] PANEEL FOUT ReferenceError('StructRNA of type Object has been removed')
+Read blend: "/tmp/start.blend"
+Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
+[sj-scherm] PANEEL FOUT ReferenceError('StructRNA of type Object has been removed')
+FOUT: geen beeld van de regel bij een tekstobject (#529)
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Schermafbeelding van het paneel (echte interface) (laatste 131 van 131 regels) =====
+##[group]Run [ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+[ -s /tmp/sj_uit/suzanne.blend ] || { echo "geen suzanne.blend"; exit 1; }
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend 2>&1 | tee /tmp/paneel.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/paneel.log | head -20 || true
+grep -q "PANEEL OK" /tmp/paneel.log || { echo "FOUT: geen schermafbeelding van het paneel"; exit 1; }
+grep -q "PANEEL START OK" /tmp/paneel.log || { echo "FOUT: geen beeld van de beginstand (issue #69)"; exit 1; }
+grep -q "TEKENEN OK" /tmp/paneel.log || { echo "FOUT: Draw cut met de muis gaf geen snedevlak (issue #208)"; exit 1; }
+grep -q "TEKENEN PLEK OK" /tmp/paneel.log || { echo "FOUT: snedevlak ligt niet op de getrokken lijn (issue #208)"; exit 1; }
+grep -q "TEKENEN ERAF OK" /tmp/paneel.log || { echo "FOUT: na Draw cut licht niet op wat eraf gaat (keuring #212 M1)"; exit 1; }
+grep -q "MENU GRIJS OK" /tmp/paneel.log || { echo "FOUT: rechtsklik zonder keuze geeft geen grijze regel (issue #496)"; exit 1; }
+grep -q "MENU OK" /tmp/paneel.log || { echo "FOUT: Split to fit uit het rechtsklikmenu gaf geen stukken of geen tabblad Click Cuts (issue #496)"; exit 1; }
+# keuring #409 M1: Blender without a file (a never saved .blend), picture of the lines under Export parts
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend nooit 2>&1 | tee /tmp/nooit.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/nooit.log | head -20 || true
+grep -q "PANEEL NIET OPGESLAGEN OK" /tmp/nooit.log || { echo "FOUT: geen beeld van de regels onder Export parts bij een nooit opgeslagen .blend (keuring #409 M1)"; exit 1; }
+# #529 deel 3: a 3D text is active, picture of the line "This is text, not a mesh" and Convert to mesh
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend tekst 2>&1 | tee /tmp/tekst.log || true
+grep "\[sj-scherm\]\|Traceback\|Error" /tmp/tekst.log | head -20 || true
+grep -q "PANEEL TEKST OK" /tmp/tekst.log || { echo "FOUT: geen beeld van de regel bij een tekstobject (#529)"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: splitser-kern-1
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/sj_ui
+  BLENDER_USER_CONFIG: /tmp/sj_ui/config
+  BLENDER_USER_EXTENSIONS: /tmp/sj_ui/extensions
+##[endgroup]
+00:00.259  blend            | Writing user preferences: "/tmp/sj_ui/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.952  blend            | Read blend: "/tmp/start.blend"
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-meer.png
+[sj-scherm] PANEEL PROEF OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-proef.png
+[sj-scherm] PANEEL STAP4 OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-stap4.png
+[sj-scherm] noten: voorbeeldnoten gezet (deze Split had geen noten)
+[sj-scherm] PANEEL NOTEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-noten.png
+[sj-scherm] tekenen: operator {'RUNNING_MODAL'}, stuk Piece 07, lijn x 571, y 338 tot 658
+00:30.836  operator         | Cut placed: the lit part comes off. Press Cut piece, or Flip side for the other part
+[sj-scherm] tekenen: muis in de operator ['NONE NOTHING 146 448', 'MOUSEMOVE NOTHING -712 658', 'LEFTMOUSE PRESS -712 658', 'MOUSEMOVE NOTHING -712 594', 'MOUSEMOVE NOTHING -712 530', 'MOUSEMOVE NOTHING -712 466', 'MOUSEMOVE NOTHING -712 402', 'MOUSEMOVE NOTHING -712 337', 'LEFTMOUSE RELEASE -712 337']
+[sj-scherm] TEKENEN OK: 1 snedevlak voor Piece 07
+[sj-scherm] TEKENEN PLEK OK: vlak op het scherm x 570 tot 570, y 335 tot 660; lijn x 571, y 338 tot 658
+[sj-scherm] TEKENEN ERAF OK: 11064 driehoeken licht op, pijl (570, 498, 497, 497), fout None
+Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole
+[sj-scherm] TEKENEN SNEDE FOUT: Cut piece Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole, 8 naar 8 stukken
+[sj-scherm] PANEEL START OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-start.png
+[sj-scherm] PANEEL LEEG OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-leeg.png
+[sj-scherm] MENU GRIJS OK poll grijs True /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/menu-grijs.png
+[sj-scherm] MENU RECHTSKLIK OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/menu-rechtsklik.png
+00:42.081  operator         | 8 parts, all fit the bed. 48 pins, 0.10 mm clearance
+Info: 8 pieces, 3 cuts. Move a cut with G if you like.
+Info: 8 pieces, 48 pins, all fit
+[sj-scherm] MENU OK 8 stukken, zijbalk open True, tabblad Click Cuts, via menu /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/menu-na-split.png
+00:44.505  blend            | Saved session recovery to "/tmp/quit.blend"
+00:44.505  blend            | Writing user preferences: "/tmp/sj_ui/config/userpref.blend" 
+00:44.506  reports          | Preferences saved
+
+Blender quit
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] PANEEL OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-x.png
+[sj-scherm] hars: speling 0.10
+[sj-scherm] PANEEL MEER OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-meer.png
+[sj-scherm] PANEEL PROEF OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-proef.png
+[sj-scherm] PANEEL STAP4 OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-stap4.png
+[sj-scherm] noten: voorbeeldnoten gezet (deze Split had geen noten)
+[sj-scherm] PANEEL NOTEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-noten.png
+[sj-scherm] tekenen: operator {'RUNNING_MODAL'}, stuk Piece 07, lijn x 571, y 338 tot 658
+[sj-scherm] tekenen: muis in de operator ['NONE NOTHING 146 448', 'MOUSEMOVE NOTHING -712 658', 'LEFTMOUSE PRESS -712 658', 'MOUSEMOVE NOTHING -712 594', 'MOUSEMOVE NOTHING -712 530', 'MOUSEMOVE NOTHING -712 466', 'MOUSEMOVE NOTHING -712 402', 'MOUSEMOVE NOTHING -712 337', 'LEFTMOUSE RELEASE -712 337']
+[sj-scherm] TEKENEN OK: 1 snedevlak voor Piece 07
+[sj-scherm] TEKENEN PLEK OK: vlak op het scherm x 570 tot 570, y 335 tot 660; lijn x 571, y 338 tot 658
+[sj-scherm] TEKENEN ERAF OK: 11064 driehoeken licht op, pijl (570, 498, 497, 497), fout None
+Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole
+[sj-scherm] TEKENEN SNEDE FOUT: Cut piece Error: The free cut goes through a pin hole of Piece 07 (to piece 4). Move it at least 1.2 mm away from the hole, 8 naar 8 stukken
+[sj-scherm] PANEEL START OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-start.png
+[sj-scherm] PANEEL LEEG OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-leeg.png
+[sj-scherm] MENU GRIJS OK poll grijs True /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/menu-grijs.png
+[sj-scherm] MENU RECHTSKLIK OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/menu-rechtsklik.png
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] niet opgeslagen: filepath '', regel True, zijbalk 292 px breed
+[sj-scherm] PANEEL NIET OPGESLAGEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-niet-opgeslagen.png
+00:08.062  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
+[sj-scherm] klaar: 8 stukken, statussen ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen']
+[sj-scherm] TABBLAD OK
+[sj-scherm] niet opgeslagen: filepath '', regel True, zijbalk 292 px breed
+[sj-scherm] PANEEL NIET OPGESLAGEN OK /home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/5.3.0/paneel-niet-opgeslagen.png
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.438  blend            | Read blend: "/tmp/start.blend"
+[sj-scherm] PANEEL FOUT ReferenceError('StructRNA of type Object has been removed')
+00:02.820  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
+[sj-scherm] PANEEL FOUT ReferenceError('StructRNA of type Object has been removed')
+FOUT: geen beeld van de regel bij een tekstobject (#529)
+##[error]Process completed with exit code 1.
