@@ -28,8 +28,11 @@ KERNEN = {
     "ANKLE": ("foot",),
     "NECK": ("neck", "spine.004", "spine_004", "neck_01", "neck01", "necktwist01", "neck1"),
 }
-VOORVOEGSELS = ("def-", "org-", "mch-", "mixamorig:", "mixamorig1:", "mixamorig2:", "bip01 ", "bip ",
-                "cc_base_", "j_bip_")
+VOORVOEGSELS = ("def-", "org-", "mch-", "bip01 ", "bip ", "cc_base_", "j_bip_")
+# 29 nov (#526): elk Mixamo-voorvoegsel. Alles tot en met de laatste ":" is een FBX-namespace (mixamorig:,
+# mixamorig7:, Armature_mixamorig:); "mixamorig<cijfers>_" vooraan is dezelfde namespace met een _ (na export
+# naar formaten zonder ":"). Rigify, Unreal, Daz, CC, VRoid en ARP hebben geen ":", dus die blijven gelijk.
+_MIXAMO_ = re.compile(r"^mixamorig\d*_")
 # 16 nov run 13: ook Unreal (upperarm_l, calf_l, neck_01), Character Creator (CC_Base_L_Upperarm), VRoid
 # (J_Bip_L_UpperArm), 3ds Max Biped (Bip01 L Thigh) en Daz (lShldrBend, lForearmBend, lThighBend, lShin).
 
@@ -37,6 +40,7 @@ VOORVOEGSELS = ("def-", "org-", "mch-", "mixamorig:", "mixamorig1:", "mixamorig2
 def kant_en_kern(botnaam):
     """("L"/"R"/"", kern) uit een botnaam, bijvoorbeeld "mixamorig:LeftForeArm" -> ("L", "forearm")."""
     n = botnaam.strip().lower()
+    n = _MIXAMO_.sub("", n.rsplit(":", 1)[-1])
     # 17 nov run 25: Auto-Rig Pro (Lars, verhaal 26): "forearm_stretch.l", "c_leg_fk.r", "thigh_ref.l", "neck.x".
     # Kant .l/.r/.x achteraan, c_ vooraan alleen bij een ARP-achtervoegsel; twist-botten tellen niet (dubbel).
     m = re.match(r"^(c_)?([a-z]+?)(_stretch|_fk|_ref)?\.([lrx])$", n)

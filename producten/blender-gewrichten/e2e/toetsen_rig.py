@@ -4,7 +4,7 @@ Figuur zoals toetsen_een_lid (benen r 7 mm, 18 mm uit elkaar, romp), Armature-mo
 thigh.L/R en shin.L/R (knie op z = 30). Op shin.L Limit Rotation X 0 tot 120 graden, op shin.R niets.
 Heupen staan in de rig maar liggen in de romp-overgang: die mogen eerlijk overgeslagen worden of lukken; de toets
 eist alleen de knieën. Eisen:
-- naamregels: Mixamo, Rigify, Unreal, Character Creator, VRoid, Biped, Daz en gewone namen herkend, Hips/Spine/LeftHand niet;
+- naamregels (lijst in toets_namen.py): Mixamo met elk voorvoegsel, Rigify, Unreal, Character Creator, VRoid, Biped, Daz en gewone namen herkend, Hips/Spine/LeftHand niet;
 - Left knee: scharnier met eindstop 120 (stand 120), label "from rig", buigkant = +Z van het bot;
 - Right knee: shin.R heeft alleen een grens in wereldruimte (telt niet), dus spiegelen: hetzelfde bereik als links
   (120), label "mirrored" (hoofdchat 16 nov, spiegelen); spiegel_stops los getoetst (eigen grens gaat voor,
@@ -16,6 +16,7 @@ Gebruik: blender -b --factory-startup --python e2e/toetsen_rig.py -- <betaalde z
 """
 import importlib
 import math
+import os
 import sys
 
 import bmesh
@@ -103,22 +104,14 @@ def main():
     rigm = importlib.import_module("bl_ext.user_default.click_joints.betaald.rig")
     fig = importlib.import_module("bl_ext.user_default.click_joints.betaald.figuur")
     log(f"Blender {bpy.app.version_string}")
-    verwacht = {"mixamorig:LeftForeArm": "ELBOW", "mixamorig:RightUpLeg": "HIP", "mixamorig:RightLeg": "KNEE",
-                "mixamorig:Neck": "NECK", "upper_arm.L": "SHOULDER", "DEF-shin.R": "KNEE", "spine.004": "NECK",
-                "Calf_L": "KNEE", "Hips": None, "Spine": None, "mixamorig:LeftHand": None, "Leg": None,
-                # 16 nov run 13: Unreal, Character Creator, VRoid, 3ds Max Biped, Daz
-                "upperarm_l": "SHOULDER", "neck_01": "NECK", "CC_Base_L_Forearm": "ELBOW", "CC_Base_R_Calf": "KNEE",
-                "J_Bip_L_UpperLeg": "HIP", "J_Bip_C_Neck": "NECK", "Bip01 L Thigh": "HIP", "Bip01 R Calf": "KNEE",
-                "lShldrBend": "SHOULDER", "rForearmBend": "ELBOW", "lShin": "KNEE", "lHand": None,
-                "clavicle_l": None, "CC_Base_L_Hand": None,
-                # 17 nov run 25: Auto-Rig Pro (vervormend _stretch, FK c_..._fk, referentie _ref, midden .x)
-                "forearm_stretch.l": "ELBOW", "arm_stretch.r": "SHOULDER", "thigh_stretch.l": "HIP",
-                "leg_stretch.r": "KNEE", "c_forearm_fk.l": "ELBOW", "c_leg_fk.r": "KNEE", "thigh_ref.l": "HIP",
-                "neck.x": "NECK", "c_neck.x": "NECK", "forearm_twist.l": None, "leg_twist.r": None,
-                "c_hand_fk.l": None, "c_thigh_b.l": None}
+    # Eén lijst met de toets zonder Blender (e2e/toets_namen.py, #526: ook elk Mixamo-voorvoegsel)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from toets_namen import NAAM, VERWACHT
+    verwacht = VERWACHT
     for naam, sleutel in verwacht.items():
         h = rigm.herken(naam)
-        check((h[0] if h else None) == sleutel, f"naam {naam} -> {h}")
+        check((h[0] if h else None) == sleutel and (naam not in NAAM or (h and h[1] == NAAM[naam])),
+              f"naam {naam} -> {h}")
     sp = rigm.spiegel_stops({"Left knee": (120, 1), "Right knee": None, "Left elbow": None, "Right elbow": None,
                              "Left hip": None, "Neck": None})
     check(sp["Right knee"] == ((120, 1), "mirrored") and sp["Left knee"] == ((120, 1), "from rig"),

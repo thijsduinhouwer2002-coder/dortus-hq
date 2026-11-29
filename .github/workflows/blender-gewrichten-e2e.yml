@@ -115,6 +115,7 @@ jobs:
         run: |
           bash e2e/maak_zip.sh betaald
           python3 -I e2e/toets_zips.py /tmp/click_joints.zip /tmp/click_joints_betaald.zip
+          python3 -I e2e/toets_namen.py  # #526: naamregels van Figure from rig zonder Blender
           /tmp/blender/blender --command extension validate /tmp/click_joints_betaald.zip
           /tmp/blender/blender -b --factory-startup --python e2e/test_betaald.py -- /tmp/click_joints_betaald.zip /tmp/click_joints.zip
           # De betaalde zip hoort NIET bij de schermen (die gaan openbaar naar de tak schermen): eigen map en eigen
