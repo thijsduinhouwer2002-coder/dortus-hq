@@ -2,7 +2,7 @@
 
 Door de Verspreider, za 28 nov 2026 ±21:30 NL (run 81). Niets verstuurd, niemand benaderd. Naam met `-codes` omdat `bundel-2026-11-30.md` een oude bundel van 26 nov is (Stack Exchange, Katsby, 3D Jesus); die laat ik staan. Zondag 29 nov is vol (30 van 30), dus dit is de dagbundel van maandag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: nakeuring in #453 (label daan).
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: nakeuring in #453 (label daan). Mail 13 tot 17: nakeuring in #467.
 
 **Voor de hoofdchat:**
 - Versturen vanaf ma 30 nov 00:00 NL (dagteller van maandag).
@@ -275,3 +275,111 @@ Dortus, dortus.com
 - Adres wel, past niet: How To by Lou (algemene techniek, figuur uit een foto), 3Dprintstudiobr (adres is een betaalsleutel, geen contact), Shnoudles (knuffels), tresdglasses en Alinwan Studios (Blender zonder printen), Eon3d_ (vaste chibi-prints op Printables), marjers (softwarebouwer met massamodellen), Kurachocolat (27 abonnees, al afgewezen).
 - Geen openbaar adres: Sonia Verdu (site werkt weer, maar alleen een contactformulier), jason welsh / nerditorium (2,7K, "Blender for 3D Printing: The Ball Joint Example": past precies), The Parabox (20,5K, Blender en Lychee), soozafone (Dummy 13, ontwerpt in CAD), PeterFarell (Blender-docent op Printables), Mokuna Choi (site verlopen), AngelMaker (33,4K, filament-actiefiguren), Kathy Millatt (dioramas: reserve Click Cuts bij code 3, site kathymillatt.co.uk niet nagekeken).
 - La Biche-Renard (opleider, Fusion), See Learn (stop-motionstudio zonder printwerk), Evy Benita (illustrator): passen niet.
+
+## Aanvulling run 85, zo 29 nov ±00:55 tot 01:50 NL (1 Pro, 4 Click Cuts)
+Gezien met curl, zo 29 nov ±01:00 tot 01:40 NL: adresregel en abonnees op de kanaalpagina (/about) of de eigen site, nieuwste video's via de YouTube-feed, elke genoemde video via YouTube oEmbed of de zoekpagina (titel, kanaal en leeftijd kloppen). Live pagina's Pro en Click Cuts opnieuw nagekeken (curl ±01:35 NL): alle productzinnen uit het sjabloon staan er nog. In de repo nagekeken: geen van de vijf staat in `lijst.md`, `geplaatst.md`, een bundel of een outreachbestand (grep op naam en handle). **Click Cuts mag weer:** de hoofdchat hoogde "Outreach Click Cuts" op naar 40 keer, 0 gebruikt (`commercie/geplaatst.md`, 29 nov ±00:30). Gebruik voor mail 14 tot 17 dus die code. Verwachting (GOK): 0 tot 1 antwoord op deze vijf.
+
+## 13. Caleb Kraft · [kanaal](https://www.youtube.com/@CalebKraftmakes), 13,9K abonnees (DERDEN, YouTube, 29 nov), calebkraft.com
+Waarom: maker en schrijver over maken (boek en luisterboek op zijn site), print veel; video "Figuring out figure joint modeling in nomad" (oEmbed GEZIEN): hij zoekt zelf uit hoe je gewrichten in een figuur modelleert. Pro, sterk op het onderwerp; hij werkt in Nomad, dus de mail zegt eerlijk dat het een Blender-add-on is. Naam Caleb: kanaalnaam. Adres: op zijn eigen site, link "mailto" in de kop of voet van https://calebkraft.com (GEZIEN).
+
+Onderwerp: `Your figure joint video: free Click Joints Pro license`
+```
+Hi Caleb,
+
+Your video figuring out joint modeling for a figure in Nomad (https://www.youtube.com/watch?v=2qgIXLciUQE) is the exact puzzle we built a tool for, in case you ever bring a figure over to Blender.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different. For a shoulder or hip without a rig, put the 3D cursor inside the arm or leg, not on the surface.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 14. Deutsche Tutorials (Scheidle-Design) · [kanaal](https://www.youtube.com/@deutschetutorials), 2,07K abonnees (DERDEN, YouTube, 29 nov), Duitstalig
+Waarom: Blender-docent in het Duits met een reeks voor beginners; net "Blender STL schneiden: STL-Datei schneiden & teilen in Blender, Einfaches Tutorial für 3D-Druck" (19 nov, feed GEZIEN) en eerder "Wandstärke messen in Blender: 3D-Druck Tutorial" (28 aug). Modellen in Blender splitsen voor de printer en wanddikte: Click Cuts, sterk. Geen persoonsnaam in de mail (de naam in het impressum zet ik niet in de repo), dus "Hi". Adres: impressum, regel "Kontakt" (https://scheidle-design.de/impressum, gelinkt vanaf de kanaalpagina).
+
+Onderwerp: `Your STL splitting tutorial: free Click Cuts license`
+```
+Hi,
+
+Your tutorial on cutting and splitting an STL in Blender for 3D printing (https://www.youtube.com/watch?v=GEGBg7NxYEg), after your video on measuring wall thickness, covers the same two problems our add-on is about.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 15. Manbo · [kanaal](https://www.youtube.com/@Manbo3D), 36,8K abonnees (DERDEN, YouTube, 29 nov), Duitstalig
+Waarom: 3D-printkanaal (tests van printers, Formnext); zijn video "How to Cut STL Files Like a Pro - With Connectors & Pins" (5 jaar oud, 88.207 weergaven, zoekpagina GEZIEN) gaat precies over wat Click Cuts doet. Zijn beschrijving vraagt makers die software maakten om zich te melden. Click Cuts, sterk. Naam Manbo: kanaalnaam. Adres: in de kanaalbeschrijving (https://www.youtube.com/@Manbo3D/about).
+
+Onderwerp: `Cutting STL files with pins: free Click Cuts license`
+```
+Hi Manbo,
+
+Your video on cutting STL files with connectors and pins (https://www.youtube.com/watch?v=pPlcYUEcoes) has helped a lot of people split their prints (88,000 views), and your channel page asks people who made software to get in touch, so here I am.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 16. Lion's Art World · [kanaal](https://www.youtube.com/@lionsartworld), 14,7K abonnees (DERDEN, YouTube, 29 nov), lions-art-world.com, Duitstalig
+Waarom: maker die printers test en eigen projecten print (wekelijkse "Slicer Samstag", feed GEZIEN 28 nov); video "3D-Druck: Stecksysteme & Verbindungen ohne Kleber!" (1 jaar oud, 31.807 weergaven, zoekpagina GEZIEN): delen verbinden zonder lijm. Click Cuts zet pinnen of magneetgaten op de snijvlakken: sterk. Naam Lion: kanaalbeschrijving ("ich bin Lion"). Adres: in de kanaalbeschrijving (https://www.youtube.com/@lionsartworld/about).
+
+Onderwerp: `Your glue-free connectors video: free Click Cuts license`
+```
+Hi Lion,
+
+Your video on plug connections for 3D prints without glue (https://www.youtube.com/watch?v=hi8cPgoEKd0) made me think you'd have an opinion on how we put pins into split models.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 17. Outer World Workshop · [kanaal](https://www.youtube.com/@outerworldworkshop), 1,87K abonnees (DERDEN, YouTube, 29 nov)
+Waarom: maakt Star Wars- en sci-fi-props en kamerdecor, nog actief (28 nov, feed GEZIEN); "3d printed life size Han Solo in Carbonite replica Part 1" (3 jaar oud, 10.181 weergaven, zoekpagina GEZIEN). Levensgrote props uit een thuisprinter: Click Cuts, middelmatig tot sterk (we weten niet of hij in Blender werkt). Geen persoonsnaam gezien, dus "Hi there". Adres: in de kanaalbeschrijving, regel "email" (https://www.youtube.com/@outerworldworkshop/about).
+
+Onderwerp: `Your life size Han Solo in carbonite: free Click Cuts license`
+```
+Hi there,
+
+Your life size Han Solo in carbonite (https://www.youtube.com/watch?v=lOj3yZ-iMjM) is the kind of prop that has to come off a home printer in a lot of parts.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 85, ±420 kanalen uit 64 YouTube-zoekopdrachten, ±400 Printables-modellen, 3 webzoekopdrachten)
+- Adres wel, past niet of te zwak: Eidos Edge Studio (bouwt zelf Blender-add-ons, hard surface), Apprendre Blender en La Nouvelle École (algemeen Blender), studio cherii (vaste art toys), Collecti Craft en Meshy-video's (AI), Francesco Milanese (archviz, splitsen niet voor printen), sebilgi (gamemaker), OrigoWorld3D en Mitsu3D (slicers), Riesen Consulting (Bambu Studio), 안심팩토리 (Nomad, geen Blender), Kurachocolat (27 abonnees).
+- Geen openbaar adres: Nunn Breakable (3,96K, "Turn ANY 3D Model Into an ACTION FIGURE, Blender Auto Joints": past precies, B), Andrew Sink (48,1K), Kmech (mechs, site zonder adres), Lomi's Playground, Cleave Blender (verkoopt zelf een splitstool).
+- Al eerder benaderd of gewogen: Maker Hacks, Wylfi, GameVetz, Ninnhoo, Whispering Grass, Azrach Toys, MetalBricks.
