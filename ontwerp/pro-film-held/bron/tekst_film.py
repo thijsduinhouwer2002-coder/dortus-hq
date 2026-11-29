@@ -183,11 +183,11 @@ def knie_label(img, f):
 _kaart = None
 
 
-def eindkaart(basis, f):
-    """Laatste beeld wazig en donker, in het midden merk, slagzin en twee feiten."""
+def eindkaart(basis, rauw, f):
+    """Laatste beeld wazig en donker (de render zonder tekst), in het midden merk, slagzin en twee feiten."""
     global _kaart
     if _kaart is None:
-        b = basis.filter(ImageFilter.GaussianBlur(16))
+        b = rauw.filter(ImageFilter.GaussianBlur(16))
         b = Image.blend(b, Image.new("RGBA", (W, H), (10, 6, 14, 255)), 0.58)
         laag = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ic = icoon(150)
@@ -219,7 +219,7 @@ def main():
            "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p",
            "-movflags", "+faststart", UIT + ".tmp.mp4"]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    laatste = None
+    laatste = laatste_rauw = None
     for f in range(TOTAAL):
         if f <= EIND:
             pad = os.path.join(FRAMES, f"f_{f:04d}.png")
@@ -228,15 +228,15 @@ def main():
             img = Image.open(pad).convert("RGBA")
             if img.size != (W, H):
                 img = img.resize((W, H), Image.LANCZOS)
-            laatste = img.copy()
+            rauw = img.copy()
             links_donker(img)
             merk(img)
             zinnen(img, f)
             knie_label(img, f)
             if f == EIND:
-                laatste = img.copy()
+                laatste, laatste_rauw = img.copy(), rauw
         else:
-            img = eindkaart(laatste, f)
+            img = eindkaart(laatste, laatste_rauw, f)
         p.stdin.write(img.convert("RGB").tobytes())
         if f in (0, 80, 150, 240, 300, 380):
             img.convert("RGB").save(UIT.replace(".mp4", f"-beeld{f:03d}.jpg"), quality=92)

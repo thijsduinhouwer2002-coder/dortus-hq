@@ -22,7 +22,7 @@ import sys
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 HB = os.path.abspath(os.path.join(HIER, "..", "..", "pro-hoofdbeeld-robot", "bron", "hoofdbeeld.py"))
@@ -102,7 +102,7 @@ def staat(f):
         return HELD, UIT_MM * stuk(f, 74, 112), goud, gloed
     if f < 270:
         u = UIT_MM * (1 - stuk(f, 185, 212))
-        k = stuk(f, 205, 245, uit_glad)
+        k = stuk(f, 205, 245)
         return meng(HELD, KNIE_POSE, k), u, goud, gloed
     return meng(KNIE_POSE, HELD, stuk(f, 270, 305)), 0.0, goud, gloed
 
@@ -168,6 +168,15 @@ def main():
     gl = bpy.data.objects["hb_gloed"]
     knie_plek = G["AS_PLEK"].get(KNIE)
     knie_scherm = {}
+    # rechtervoet blijft op de vloer (poseer zet het laagste punt op 0; als de teen van het gebogen been even lager
+    # komt dan de voet, sprong het hele figuur een beeld omhoog: ronde 1, beeld 206, 211 en 291)
+    import numpy as np
+    voet = R._deel_b("Right knee")
+    co = np.empty(len(voet.data.vertices) * 3)
+    voet.data.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    kop = R._deel_b("Neck")
+    kop_scherm = {}
     for o in delen:
         o.rotation_mode = "QUATERNION"
     vorige = {}
@@ -175,6 +184,12 @@ def main():
     for f in range(0, EIND + 1):
         pose, uit, goud, gloed = staat(f)
         gebruikt = R.poseer(delen, pose, uit=uit, scharnier=scharnier)
+        M = np.array(voet.matrix_world)
+        rz = float((co @ M[2, :3]).min() + M[2, 3])
+        if abs(rz) > 1e-6:
+            for o in delen:
+                o.matrix_world = Matrix.Translation((0, 0, -rz)) @ o.matrix_world
+            bpy.context.view_layer.update()
         if f in (100, 250, 269):   # 250 en 269: knie op de stop
             knie_graden.append((f, gebruikt.get(KNIE)))
         for o in delen:
@@ -201,6 +216,8 @@ def main():
         raak = cam.location + straal * ((1250 - cam.location.y) / straal.y)
         gl.location = (raak.x, 1250, mid.z + 0.35 * h)
         gl.keyframe_insert("location", frame=f)
+        p = world_to_camera_view(sc, cam, kop.matrix_world.to_translation())
+        kop_scherm[f] = [round(p.x * 1920, 2), round((1 - p.y) * 1080, 2)]
         if knie_plek and 200 <= f <= 270:   # waar de knie in beeld staat, voor het label in tekst_film.py
             drager = bpy.data.objects[knie_plek[0]]
             p = world_to_camera_view(sc, cam, drager.matrix_world @ knie_plek[1])
@@ -214,6 +231,7 @@ def main():
             log("beeld", f)
     meting["knie_graden"] = knie_graden
     meting["knie_scherm"] = knie_scherm
+    meting["kop_scherm"] = kop_scherm
     sc.frame_set(0)
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGB"

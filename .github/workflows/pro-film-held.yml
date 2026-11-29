@@ -4,7 +4,7 @@ name: Pro heldenfilm (bovenaan de winkelpagina)
 # Opzet: de echte knop Figure from rig van Click Joints Pro op de robot (zip van deze commit), elke beweging als
 # keyframe in film.blend (ontwerp/pro-film-held/bron/film.py). Daarna 20 machines tegelijk, elk een stuk van de
 # 335 beelden in Cycles. Samen: beelden als jpg (ffmpeg q 2) in een tar, film.json en een kaal voorbeeld-mp4 in
-# release pro-film-held-1. Ronde 2: ffmpeg staat niet op de runner, dus pas in de samen-job (apt). De tekst komt erop met tekst_film.py. Niets wordt geplaatst, niets kost geld.
+# release pro-film-held-1. Ronde 3: voet op de vloer. Ronde 2: ffmpeg staat niet op de runner, dus pas in de samen-job (apt). De tekst komt erop met tekst_film.py. Niets wordt geplaatst, niets kost geld.
 on:
   push:
     branches: [main]
