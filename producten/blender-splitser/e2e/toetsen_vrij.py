@@ -38,6 +38,105 @@ def torso_met_arm():
     return modellen.waterdicht(ob, 0.5)
 
 
+def blok_met_poten():
+    """Issue #422: a block (60 x 60 x 10 mm) with two legs (10 x 10 x 40 mm) one behind the other in the front
+    view (looking along +Y): the near leg at y 5 to 15, the far leg at y 45 to 55, both at x 25 to 35."""
+    bm = bmesh.new()
+    for mn, mx in (((0, 0, 0), (60, 60, 10)), ((25, 5, 8), (35, 15, 50)), ((25, 45, 8), (35, 55, 50))):
+        t = bmesh.new()
+        bmesh.ops.create_cube(t, size=1.0)
+        for v in t.verts:
+            v.co = Vector((mx[i] if v.co[i] > 0 else mn[i]) for i in range(3))
+        me = bpy.data.meshes.new("t")
+        t.to_mesh(me)
+        t.free()
+        bm.from_mesh(me)
+        bpy.data.meshes.remove(me)
+    ob = modellen._object("Table", bm)
+    return modellen.waterdicht(ob, 0.5)
+
+
+def band(uitmap=None):
+    """Issue #422: a line drawn in the front view over the near leg cuts only the near leg; the far leg, right
+    behind it in the view, stays whole on the block. Same calls as the modal operator (vlak_uit_lijn with the
+    triangles of the piece, zet_vlak), then Cut piece. Also: Flip side on a drawn cut measures the band of the
+    other part again, and back."""
+    import importlib
+    vs = importlib.import_module("bl_ext.user_default.click_cuts.vrije_snede")
+    modellen.mm_scene()
+    inst = bpy.context.scene.split_joints
+    inst.printer = "A1MINI"
+    inst.speling_mm = 0.2
+    ob = blok_met_poten()
+    modellen.actief(ob)
+    bpy.ops.split_joints.plan()
+    bpy.ops.split_joints.split()
+    lijst = stukken()
+    if not stap("band: split geeft 1 stuk", len(lijst) == 1, f"{len(lijst)} stukken"):
+        return
+    stuk = lijst[0]
+    vol_voor = controle_volume(stuk)
+    modellen.actief(stuk)
+    d = Vector(stuk.matrix_world.translation)
+    kader = vs.vlak_uit_lijn((15.0 + d.x, -60.0 + d.y, 30.0 + d.z), (45.0 + d.x, -60.0 + d.y, 30.0 + d.z), (0.0, 1.0, 0.0),
+                             vs.punten_wereld(stuk), marge=1.0, tri=vs.driehoeken(stuk))
+    snede = vs.zet_vlak(bpy.context, stuk, *kader)
+    snede["sj_getekend"] = True
+    bpy.context.view_layer.update()
+
+    def diepte():
+        ys = [(snede.matrix_world @ v.co).y - d.y for v in snede.data.vertices]
+        return min(ys), max(ys)
+
+    y0, y1 = diepte()
+    stap("band: rechthoek reikt alleen over het voorste pootje (y tot halverwege de lege ruimte)",
+         3.0 < y0 < 5.5 and 28.0 < y1 < 32.0, f"y {y0:.1f} tot {y1:.1f}")
+    modellen.actief(snede)
+    tris, _m = vs._eraf_wereld(stuk, snede)
+    ys_l = [p[1] - d.y for p in tris] if tris else []
+    zs_l = [p[2] - d.z for p in tris] if tris else []
+    stap("band: oplichtend deel is alleen het voorste pootje", bool(ys_l) and max(ys_l) < 16.5 and min(zs_l) > 29.0,
+         f"{len(tris or []) // 3} driehoeken, y tot {max(ys_l or [0]):.1f}, z vanaf {min(zs_l or [0]):.1f}")
+    # Flip side: the block side has its own band (the whole depth), and back again to the near leg
+    bpy.ops.split_joints.vrije_snede_om()
+    bpy.context.view_layer.update()
+    f0, f1 = diepte()
+    stap("band: Flip side meet de band van het andere deel opnieuw (hele blok)", f0 < 0.0 and f1 > 60.0, f"y {f0:.1f} tot {f1:.1f}")
+    bpy.ops.split_joints.vrije_snede_om()
+    bpy.context.view_layer.update()
+    t0, t1 = diepte()
+    stap("band: twee keer Flip side is terug bij het voorste pootje", abs(t0 - y0) < 0.01 and abs(t1 - y1) < 0.01,
+         f"y {t0:.1f} tot {t1:.1f}")
+    r = knip()
+    lijst = stukken()
+    if not stap("band: snijden geeft 2 stukken", r == {"FINISHED"} and len(lijst) == 2, f"{r} {len(lijst)} '{LAATSTE[0][:90]}'"):
+        return
+    a, b = sorted(lijst, key=lambda o: o["sj_stuk"])
+    yb = [v.co.y for v in b.data.vertices]
+    zb = [v.co.z for v in b.data.vertices]
+    stap("band: nieuw stuk is alleen het voorste pooteinde", max(yb) < 16.0 and min(yb) > 4.0 and min(zb) > 29.0,
+         f"y {min(yb):.1f} tot {max(yb):.1f}, z vanaf {min(zb):.1f}")
+    achter = [v.co for v in a.data.vertices if v.co.y > 40.0]
+    stap("band: achterste pootje blijft heel aan het blok (tot z 50)", bool(achter) and max(c.z for c in achter) > 49.0,
+         f"z tot {max((c.z for c in achter), default=0):.1f}")
+    vb, va = controle_volume(b), controle_volume(a)
+    stap("band: volume nieuw stuk is één pooteinde (10 x 10 x 20 mm, gat eraf)", 1500.0 < vb < 2100.0, f"{vb:.0f} mm3")
+    stap("band: volumes tellen op (pengat en pen verschillen hooguit 300 mm3)", abs(va + vb - vol_voor) < 300.0,
+         f"{va:.0f} + {vb:.0f} tegen {vol_voor:.0f}")
+    for o in (a, b):
+        stap(f"band stuk {o['sj_stuk']}: dicht en groen", dicht(o)[0] and o.get("sj_status") == "groen", f"{o.get('sj_status')}")
+    if uitmap:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(uitmap, "band.blend"))
+
+
+def controle_volume(ob):
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    v = abs(bm.calc_volume())
+    bm.free()
+    return v
+
+
 def boom(ob):
     bm = bmesh.new()
     bm.from_mesh(ob.data)
@@ -268,6 +367,7 @@ if __name__ == "__main__":
         bpy.ops.extensions.package_install_files(filepath=args[0], repo="user_default", enable_on_install=True)
         alles(args[1] if len(args) > 1 else None)
         tekenen(args[1] if len(args) > 1 else None)
+        band(args[1] if len(args) > 1 else None)
     except Exception:
         traceback.print_exc()
         fouten.append("onverwachte fout")

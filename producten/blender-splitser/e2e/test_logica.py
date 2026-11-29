@@ -429,6 +429,32 @@ opp = sum(0.5 * np.linalg.norm(np.cross(t[1] - t[0], t[2] - t[0])) for t in h)
 stap("tekenen: afgeknipt deel heeft driekwart van de oppervlakte (punt links valt weg)", abs(opp - 30.0) < 1e-6, f"{opp:.3f} mm2 (heel 40)")
 h3 = lijn.eraf_hoeken(proef, tri3, R, o, a, b)
 stap("tekenen: hele driehoeken blijven heel", len(h3) == 1 and np.allclose(h3[0], proef[:3]))
+# issue #422: two legs one behind the other in the view; a line over the near leg leaves the far leg alone
+blok_v, blok_f = doos((0, 0, 0), (60, 60, 10))
+voor_v, voor_f = doos((25, 5, 10), (35, 15, 50))
+achter_v, achter_f = doos((25, 45, 10), (35, 55, 50))
+poten = np.vstack([blok_v, voor_v, achter_v])
+poten_f = np.vstack([blok_f, voor_f + 8, achter_f + 16])
+R, o, a, b = lijn.vlak_uit_lijn((15, -30, 30), (45, -30, 30), (0, 1, 0), poten, marge=1.0, tri=poten_f)
+stap("band #422: pijl naar het pooteinde (+Z)", np.allclose(R[:, 2], [0, 0, 1], atol=1e-9), f"{np.round(R[:, 2], 3)}")
+stap("band #422: diepte is het voorste pootje tot halverwege de lege ruimte (y 4 tot 30)",
+     abs((o[1] - b) - 4.0) < 1e-9 and abs((o[1] + b) - 30.0) < 1e-9, f"y {o[1] - b:.2f} tot {o[1] + b:.2f}")
+m = lijn.deel_eraf(poten, poten_f, R, o, a, b)
+mid = poten[poten_f].mean(axis=1)
+stap("band #422: alleen het voorste pootje licht op", m.any() and (mid[m, 1] < 16).all() and (mid[m, 2] > 30).all(),
+     f"{int(m.sum())} driehoeken, y tot {mid[m, 1].max() if m.any() else 0:.1f}")
+R0, o0, a0, b0 = lijn.vlak_uit_lijn((15, -30, 30), (45, -30, 30), (0, 1, 0), poten, marge=1.0)
+stap("band #422: zonder driehoeken de oude diepte (hele stuk)", abs(b0 - 31.0) < 1e-9, f"b {b0}")
+# a line over one body (torso with arm): with triangles the arrow and the cut stay as they were
+arm_f = doos((15, -8, 22), (80, 8, 38))[1]
+romp_t = np.vstack([torso_v, arm_v])
+romp_f = np.vstack([doos((-20, -20, 0), (20, 20, 40))[1], arm_f + 8])
+R, o, a, b = lijn.vlak_uit_lijn((50, -30, 15), (50, -30, 45), (0, 1, 0), romp_t, marge=1.0, tri=romp_f)
+stap("band #422: lijn over de arm: pijl naar het armeinde, vlak op x = 50, diepte de arm plus 1 mm",
+     np.allclose(R[:, 2], [1, 0, 0], atol=1e-9) and abs(o[0] - 50.0) < 1e-9 and abs(b - 9.0) < 1e-9 and abs(o[1]) < 1e-9,
+     f"pijl {np.round(R[:, 2], 3)} o {np.round(o, 3)} b {b}")
+m = lijn.deel_eraf(proef, tri3, R, o, a, b)
+stap("band #422: lijn over de arm: alleen het armeinde licht op", m.tolist() == [True, False, False], f"{m.tolist()}")
 
 # #440: warning at Export for red pieces only (orange and green say nothing)
 g = {"sj_stuk": 1, "sj_status": "groen", "sj_past": True, "sj_gesloten": True, "sj_wand_mm": 2.0}

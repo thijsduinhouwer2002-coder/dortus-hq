@@ -277,7 +277,7 @@ def main():
             stap(f"{naam}: geen fout", False)
     for naam, f in (("buis", te_klein), ("extra", lambda: toetsen_extra.alles(model, uitmap)),
                     ("passing", lambda: toetsen_passing.alles(uitmap)), ("vrij", lambda: toetsen_vrij.alles(uitmap)),
-                    ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)),
+                    ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)), ("band", lambda: toetsen_vrij.band(uitmap)),
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap))):
         try:
             f()
