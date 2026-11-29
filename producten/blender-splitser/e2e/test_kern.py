@@ -96,6 +96,13 @@ def toets_stukken(naam, verwacht_pennen=True):
                  lb["tekst"].split("-")[0] == str(ob["sj_stuk"]))
             n = label_punten(ob, lb, ob["sj_label_diepte_mm"])
             stap(f"{naam} stuk {ob['sj_stuk']}: nummer {lb['tekst']} verdiept in het vlak", n >= 8, f"{n} punten op de bodem")
+    # #511: numbers are a build order, every piece from 2 on touches a lower number (measured on the meshes)
+    for ob in lijst:
+        nr = int(ob["sj_stuk"])
+        if nr >= 2:
+            buren = verwachte_buren(ob, lijst)
+            stap(f"{naam} stuk {nr}: past op een deel met een lager nummer (bouwvolgorde)", any(b < nr for b in buren),
+                 f"buren {sorted(buren)}")
     return lijst
 
 
@@ -264,7 +271,7 @@ def main():
     for op in ("plan", "split", "exporteer", "maak_gesloten", "snede_erbij", "snede_weg", "vrije_snede_erbij",
                "vrije_snede", "vrije_snede_tekenen", "vrije_snede_om", "split_to_fit"):
         stap(f"operator split_joints.{op} bestaat", op in dir(bpy.ops.split_joints))
-    for naam, maak in (("suzanne", modellen.suzanne), ("vaas", lambda: modellen.vaas(vaas_pad)),
+    for naam, maak in (("suzanne", modellen.suzanne), ("haak", modellen.haak), ("vaas", lambda: modellen.vaas(vaas_pad)),
                        ("schedel", lambda: modellen.schedel(schedel_pad))):
         try:
             modellen.mm_scene()

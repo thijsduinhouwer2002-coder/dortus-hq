@@ -11,7 +11,7 @@ Opmaak zoals de Docs-tab van Click Joints Pro: de woorden voor de dubbele punt a
 ```
 Getting started
 
-Install: open Blender 4.2 or newer. Drag click_cuts-1.1.6.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the FAQ. Updating later? Install the new zip the same way.
+Install: open Blender 4.2 or newer. Drag click_cuts-1.1.7.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the FAQ. Updating later? Install the new zip the same way.
 
 Open the panel: in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.
 
@@ -84,7 +84,7 @@ Split to fit does everything below in one click. Open More settings to change it
 
 3 Joints and numbers: Joint (Pins or Magnets). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.
 
-4 Check and export: every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). STL or 3MF, Lay parts flat, Folder, and Export.
+4 Check and export: every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. STL or 3MF, Lay parts flat, Folder, and Export.
 
 
 Big models
@@ -103,7 +103,8 @@ Questions or bugs: send a message through the store or mail thijs@dortus.com. Pl
 |---|---|
 | Slepen naar het Blender-venster (issue #250, Daan ja #254) | Blender 4.2 handboek: "Use the drop-down menu in the top right, or drag-and-drop an extension .zip package into Blender" (DERDEN, https://docs.blender.org/manual/en/4.2/editors/preferences/extensions.html); werkt dus vanaf onze minimumversie |
 | Blender 4.2 or newer, Install from Disk, zip niet uitpakken | `blender_manifest.toml` `blender_version_min = "4.2.0"`; zelfde installatiezin als de gekeurde Docs-tab van Pro (`platformen/blender/superhive/docs-tab-1.2.9.md`, Daan #130) |
-| `click_cuts-1.1.6.zip` | zipnaam volgt de versie; versie 1.1.6 in het manifest (`blender_manifest.toml` r. 3) |
+| `click_cuts-1.1.7.zip` | zipnaam volgt de versie; versie 1.1.7 in het manifest (`blender_manifest.toml` r. 3) |
+| Glue the parts in number order: each next part fits onto one you already have (issue #511) | `volgorde.py`: nummers in brede zoektocht over de paren met een echt snijvlak, vanaf het onderste stuk; `paneel.py` stap 4 zegt dezelfde zin; e2e meet per stuk vanaf 2 een buur met een lager nummer op de meshes |
 | N, tab Click Cuts | `paneel.py` `bl_category = "Click Cuts"`, `bl_region_type = "UI"` |
 | Your printer, Custom size, X Y Z, "Bed size in mm" | `paneel.py` r. 32 tot 39; `printers.py` `EIGEN` label "Custom size" |
 | "Statue: 500 faces", "(closed)" | `in_een_klik.model_tekst`; "(closed)" voor de dichte kopie |

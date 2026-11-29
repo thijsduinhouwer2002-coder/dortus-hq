@@ -21,6 +21,7 @@ kleuren = importlib.import_module("split_joints.kleuren")
 plat = importlib.import_module("split_joints.plat")
 lijn = importlib.import_module("split_joints.lijn")
 rood = importlib.import_module("split_joints.rood")
+volgorde = importlib.import_module("split_joints.volgorde")
 
 fouten = []
 
@@ -516,6 +517,67 @@ stap("rood: een stuk met twee redenen", t == "Piece 5 needs attention: too big a
 t = rood.tekst([r3, r5, r7])
 stap("rood: verschillende redenen per nummer", t == "Pieces 3, 5 and 7 need attention: 3 not watertight, "
      "5 too big and wall 0.5 mm at a hole, 7 not watertight. Fix them or print at your own risk", t)
+
+# #511: numbers as build order. A hook (C seen from the front): column up, row across the top, a part hanging
+# down at the right. Old order (z, y, x) gave piece 3 to the hanging part, which only touches piece 6.
+def prisma(omtrek, rechthoeken, y0, y1):
+    """Closed mesh: outline (x, z) extruded along y; caps from rectangles (x0, z0, x1, z1) that tile the outline."""
+    pts, tri = [], []
+    def p(x, y, z):
+        pts.append((x, y, z))
+        return len(pts) - 1
+    n = len(omtrek)
+    for i in range(n):
+        (xa, za), (xb, zb) = omtrek[i], omtrek[(i + 1) % n]
+        a, b, c, d = p(xa, y0, za), p(xb, y0, zb), p(xb, y1, zb), p(xa, y1, za)
+        tri += [(a, b, c), (a, c, d)]
+    for x0, z0, x1, z1 in rechthoeken:
+        for y in (y0, y1):
+            a, b, c, d = p(x0, y, z0), p(x1, y, z0), p(x1, y, z1), p(x0, y, z1)
+            tri += [(a, b, c), (a, c, d)]
+    return np.array(pts, dtype=float), np.array(tri)
+
+
+haak_omtrek = [(10, 10), (90, 10), (90, 210), (210, 210), (210, 110), (290, 110), (290, 290), (10, 290)]
+haak_pt, haak_tri = prisma(haak_omtrek, [(10, 10, 90, 290), (90, 210, 210, 290), (210, 110, 290, 290)], 10, 90)
+haak_grenzen = [[0, 100, 200, 300], [0, 100], [0, 100, 200, 300]]
+haak_cellen = {}
+for ijk in [(0, 0, 0), (0, 0, 1), (0, 0, 2), (1, 0, 2), (2, 0, 2), (2, 0, 1)]:
+    haak_cellen[ijk] = (tuple(haak_grenzen[a][ijk[a]] for a in range(3)), tuple(haak_grenzen[a][ijk[a] + 1] for a in range(3)))
+haak_paren = volgorde.buren(haak_pt, haak_tri, haak_cellen, haak_grenzen)
+verwacht_paren = {((0, 0, 0), (0, 0, 1)), ((0, 0, 1), (0, 0, 2)), ((0, 0, 2), (1, 0, 2)), ((1, 0, 2), (2, 0, 2)), ((2, 0, 1), (2, 0, 2))}
+stap("bouwvolgorde #511: haak heeft precies 5 snijvlakken, (0,0,1) en (2,0,1) raken elkaar niet", haak_paren == verwacht_paren,
+     f"{sorted(haak_paren)}")
+
+
+def elk_past(rij, paren):
+    """Every piece from number 2 on shares a cut face with a lower number."""
+    nr = {c: i for i, c in enumerate(rij)}
+    goed = [any((nr[c] > nr[b]) for p, q in paren for b in ((q,) if p == c else (p,) if q == c else ())) for c in rij[1:]]
+    return all(goed), [i + 2 for i, g in enumerate(goed) if not g]
+
+
+oud = sorted(haak_cellen, key=lambda t: (t[2], t[1], t[0]))
+oud_ok, oud_los = elk_past(oud, haak_paren)
+stap("bouwvolgorde #511: de oude volgorde had een los nummer (de toets ziet het probleem)", not oud_ok, f"los {oud_los}")
+nieuw = volgorde.bouwvolgorde(haak_cellen, haak_paren)
+nieuw_ok, nieuw_los = elk_past(nieuw, haak_paren)
+stap("bouwvolgorde #511: haak, elk deel vanaf 2 past op een lager nummer", nieuw_ok and len(nieuw) == 6, f"{nieuw} los {nieuw_los}")
+stap("bouwvolgorde #511: begint bij het onderste deel, het hangende deel als laatste", nieuw[0] == (0, 0, 0) and nieuw[-1] == (2, 0, 1), f"{nieuw}")
+
+# a block of 3 x 2 x 2 cells, all touching: same rule, and the start stays the lowest (z, y, x)
+blok = {(i, j, k): None for i in range(3) for j in range(2) for k in range(2)}
+blok_paren = {(p, tuple(p[b] + (1 if b == a else 0) for b in range(3))) for p in blok for a in range(3)
+              if tuple(p[b] + (1 if b == a else 0) for b in range(3)) in blok}
+blok_rij = volgorde.bouwvolgorde(blok, blok_paren)
+stap("bouwvolgorde #511: blok 3x2x2, elk deel vanaf 2 past op een lager nummer, start (0,0,0)",
+     elk_past(blok_rij, blok_paren)[0] and blok_rij[0] == (0, 0, 0) and len(blok_rij) == 12, f"{blok_rij}")
+
+# a loose piece (no cut face with the rest) only comes after everything that hangs together
+los = dict(haak_cellen)
+los[(1, 0, 0)] = None
+los_rij = volgorde.bouwvolgorde(los, haak_paren)
+stap("bouwvolgorde #511: een los deel komt pas na de rest", los_rij[-1] == (1, 0, 0) and los_rij[:-1] == nieuw, f"{los_rij}")
 
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)

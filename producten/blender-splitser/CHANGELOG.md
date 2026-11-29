@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.7
+- Better: the part numbers are now a build order. Glue the parts in number order: each next part fits onto one you already have. Before, a hanging part like an arm or a hook could get a low number while it only touched a part with a higher one.
+
 ## 1.1.6
 - New: click your model, right-click it and choose Split to fit (Click Cuts), or find it at the bottom of the Object menu. It cuts the same parts as the button in the panel and opens the Click Cuts tab in the sidebar, so you no longer need to know about N. With nothing selected the line is grey and says what to do.
 
