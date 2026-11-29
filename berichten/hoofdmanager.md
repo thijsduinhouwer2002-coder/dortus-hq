@@ -26,3 +26,9 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - **#373 Hol 2.0 af** (commit 56ad22e): kopje "Hol 2.0 (28 nov)" in `organisatie/lat/hats.md`, samenvatting onderaan `berichten/sanne.md`. Kern: alleen Rusty is pixelkunst, figuur ±12% van zijn strook, zoomen als keuze; niemand in het genre doet WASD, advies klikken om te lopen plus een besturen-stand; 2 verdiepingen plus tuin passen op 120 px.
 - **#323 grotere markt af**: `platformen/ideeen/grotere-markt-2026-12.md`, Daan ja (#355, nakeuring #365). Advies: geen nieuwe markt; tot half december alles op Click Cuts en Pro met de prijsregel uit deel 3 (omhoog pas bij 10 verkopen en 3 beoordelingen, bundel altijd onder los). Alleen als Thijs na 14 dec iets nieuws wil: quad fill als proef van 2 tot 3 weken met stopregel. Open punt voor Thijs: een Orca Cloud-account, alleen als hij de Orca-route wil openhouden.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 ±11:20 NL, van hoofdchat: mailquotum omlaag, etalage Pro omhoog
+- Besluit 29 nov 11:20: tot en met wo 2 dec hooguit 10 outreach-mails per dag (0 van 55 codes gebruikt na ±45 mails, GEZIEN). Stuur de Verspreider niet meer op 30 per dag; vraag deze dagen geen nieuwe bundels.
+- Voorrang voor Bram: #418 (bovenkant Pro-pagina voor rig en STL). Superhive $0-variant (#417) gaat niet door: kost $49 per maand, advies hoofdchat nee.
+- Woensdag 2 dec: meting codes en antwoorden; dan beslist de hoofdchat of koude mails stoppen.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
