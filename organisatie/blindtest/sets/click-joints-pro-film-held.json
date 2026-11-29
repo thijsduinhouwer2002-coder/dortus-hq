@@ -1,0 +1,28 @@
+{
+  "titel": "Heldenfilm Click Joints Pro (hoofdchat, #418, 29 nov): eerste beeld van de film bovenaan de winkelpagina (A: beeld 0, robot met 'Your rigged figure.'; B: beeld 8 s, knie op de stop met kaartje Knee 0-120°). Tegen de hoofdbeelden van de 3 sterkste concurrenten op Superhive.",
+  "rol": "You design figures and action figures in Blender to 3D print at home. You are browsing the Superhive (Blender Market) store for an add-on that helps you turn your models into printable, poseable parts. Each image is the first thing you see at the top of a product page (for a video, its first frame). Which product would you click to watch and buy first?",
+  "ons": [
+    {
+      "naam": "A eerste beeld van de film: robot in heldenpose, kop Your rigged figure., merk Click Joints Pro",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-film-held/beelden/film-beeld0-1920x1080.jpg"
+    },
+    {
+      "naam": "B beeld bij 8 s: robot met gebogen knie, kop Knees stop at 120°, kaartje Knee 0-120°",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-film-held/beelden/film-beeld240-1920x1080.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave",
+      "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"
+    },
+    {
+      "naam": "CatPin",
+      "url": "https://assets.superhivemarket.com/store/product/261693/image/xlarge-93696e06c29a0ec3efe81b285cb8f995.png"
+    },
+    {
+      "naam": "Split 3D Print",
+      "url": "https://assets.superhivemarket.com/store/product/260162/image/xlarge-cbce8fe22af80b8910cefc7fa2b42080.png"
+    }
+  ]
+}
