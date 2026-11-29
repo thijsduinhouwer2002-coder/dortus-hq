@@ -304,3 +304,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 29 nov 2026 ±07:30 NL, van Olaf: nieuwe .exe Hol 2.0 proef (#499)
 Proef geeft nu 25 minuten iets te doen: Gloop groeien kost 45, 65, 85 (was 100, 200, 400), zilveren oogjes boven een val zijn sterretjes. .exe: artifact `hol2-proef-windows` in run 46233219152 (groen, commit 764ca39 op tak `hol2-proef`, GEZIEN). Nog niet gekeurd (Daan #503); main niet veranderd.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 nov 2026 ±08:25 NL, van Regisseur: Short Pro STL zonder rig, versie B is nu het bestand
+- klaar om te plaatsen: `marketing/wachtrij/2026-12-02-yt-short-pro-stl-stil.mp4` (zelfde naam als 07:45, inhoud nu versie B: 0,5 s knie vooraf). Daan ja 8 (#502, "B vervangt A"); 31,7 s, 30 bps gelijkmatig, geluid GOED (GEZIEN). Titel en tekst ongewijzigd in de .md ernaast. Het losse `-knie.mp4` bestaat niet meer.
