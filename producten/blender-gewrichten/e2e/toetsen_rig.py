@@ -106,12 +106,13 @@ def main():
     log(f"Blender {bpy.app.version_string}")
     # Eén lijst met de toets zonder Blender (e2e/toets_namen.py, #526: ook elk Mixamo-voorvoegsel)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from toets_namen import NAAM, VERWACHT
-    verwacht = VERWACHT
-    for naam, sleutel in verwacht.items():
-        h = rigm.herken(naam)
-        check((h[0] if h else None) == sleutel and (naam not in NAAM or (h and h[1] == NAAM[naam])),
-              f"naam {naam} -> {h}")
+    from toets_namen import toets
+    regels = []
+    n, fout = toets(rigm.herken, rigm.knie_kanten, regels.append)
+    for r in regels:
+        if "FOUT" in r:
+            log(r)
+    check(fout == 0, f"naamregels in Blender: {n} namen, {fout} FOUT")
     sp = rigm.spiegel_stops({"Left knee": (120, 1), "Right knee": None, "Left elbow": None, "Right elbow": None,
                              "Left hip": None, "Neck": None})
     check(sp["Right knee"] == ((120, 1), "mirrored") and sp["Left knee"] == ((120, 1), "from rig"),

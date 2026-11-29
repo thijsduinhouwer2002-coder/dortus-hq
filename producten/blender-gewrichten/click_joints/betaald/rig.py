@@ -1,7 +1,7 @@
 """Pro 1.1 stap 2b "Figure from rig" (ontwerp-1.1.md): de rig lezen en per gekozen bot het juiste gewricht.
 
-Botnamen: Rigify (metarig en DEF-/ORG-), Mixamo (mixamorig:), en gewone namen (upper_arm, forearm, thigh, shin,
-calf, ...). De kant komt uit .L/_L/.R/_R/Left/Right. Standaard alleen schouders, ellebogen, heupen, knieën en de
+Botnamen: Rigify (metarig en DEF-/ORG-), Mixamo (elk voorvoegsel), MMD (Japans en Engels), en gewone namen
+(upper_arm, forearm, thigh, shin, calf, knee, elbow, ...). De kant komt uit .L/_L/.R/_R/Left/Right. Standaard alleen schouders, ellebogen, heupen, knieën en de
 nek; enkels via "More bones".
 
 Per bot (pose-matrix in wereld, dus een geposeerde figuur telt zoals hij staat):
@@ -20,14 +20,21 @@ from mathutils import Matrix, Vector
 STANDAARD = ("SHOULDER", "ELBOW", "HIP", "KNEE", "NECK")
 NAMEN = {"SHOULDER": "shoulder", "ELBOW": "elbow", "HIP": "hip", "KNEE": "knee", "ANKLE": "ankle", "NECK": "neck"}
 # Kern van de botnaam (kleine letters, zonder kant en voorvoegsel) -> preset
+# 29 nov (#542, Retarget en MMD Tools): ook knee/elbow/ankle (CloudRig, gewone namen), neckLower (Daz 8) en de
+# Japanse MMD-namen zoals MMD Tools ze standaard importeert (腕.L, ひじ.L, 足.L, ひざ.L, 足首.L, 首; 左/右 vooraan
+# kan ook). 足 is bij MMD altijd het bovenbeen, dus de heup. 足D telt als 足 (zelfde plek), 足IK telt niet.
 KERNEN = {
-    "SHOULDER": ("upper_arm", "upperarm", "arm", "upper arm", "shldrbend", "shldr"),
-    "ELBOW": ("forearm", "lowerarm", "lower_arm", "fore_arm", "lower arm", "forearmbend"),
-    "HIP": ("thigh", "upleg", "upperleg", "upper_leg", "up_leg", "upper leg", "thighbend"),
-    "KNEE": ("shin", "calf", "leg", "lowerleg", "lower_leg", "lower leg"),
-    "ANKLE": ("foot",),
-    "NECK": ("neck", "spine.004", "spine_004", "neck_01", "neck01", "necktwist01", "neck1"),
+    "SHOULDER": ("upper_arm", "upperarm", "arm", "upper arm", "shldrbend", "shldr", "腕", "うで"),
+    "ELBOW": ("forearm", "lowerarm", "lower_arm", "fore_arm", "lower arm", "forearmbend", "elbow", "ひじ", "肘"),
+    "HIP": ("thigh", "upleg", "upperleg", "upper_leg", "up_leg", "upper leg", "thighbend", "足"),
+    "KNEE": ("shin", "calf", "leg", "lowerleg", "lower_leg", "lower leg", "knee", "ひざ", "膝"),
+    "ANKLE": ("foot", "ankle", "足首"),
+    "NECK": ("neck", "spine.004", "spine_004", "neck_01", "neck01", "necktwist01", "neck1", "necklower", "首"),
 }
+# Een bot dat echt "knie" heet. Heeft dezelfde kant er een, dan is "leg" daar het bovenbeen (MMD in het Engels:
+# Leg.L plus Knee.L), niet de knie (Mixamo: LeftUpLeg plus LeftLeg, geen knee). Zo doet Retarget het ook: eerst
+# naar het hele skelet kijken (preset_handler.py r. 75 tot 104).
+KNIE_ECHT = ("knee", "ひざ", "膝")
 VOORVOEGSELS = ("def-", "org-", "mch-", "bip01 ", "bip ", "cc_base_", "j_bip_")
 # 29 nov (#526): elk Mixamo-voorvoegsel. Alles tot en met de laatste ":" is een FBX-namespace (mixamorig:,
 # mixamorig7:, Armature_mixamorig:); "mixamorig<cijfers>_" vooraan is dezelfde namespace met een _ (na export
@@ -40,7 +47,9 @@ _MIXAMO_ = re.compile(r"^mixamorig\d*_")
 def kant_en_kern(botnaam):
     """("L"/"R"/"", kern) uit een botnaam, bijvoorbeeld "mixamorig:LeftForeArm" -> ("L", "forearm")."""
     n = botnaam.strip().lower()
-    n = _MIXAMO_.sub("", n.rsplit(":", 1)[-1])
+    n = _MIXAMO_.sub("", n.rsplit(":", 1)[-1]).strip()
+    if n[:1] in ("左", "右"):  # MMD zonder omzetten naar .L/.R: 左腕, 右ひざ
+        return ("L" if n[0] == "左" else "R"), n[1:].strip("._ ")
     # 17 nov run 25: Auto-Rig Pro (Lars, verhaal 26): "forearm_stretch.l", "c_leg_fk.r", "thigh_ref.l", "neck.x".
     # Kant .l/.r/.x achteraan, c_ vooraan alleen bij een ARP-achtervoegsel; twist-botten tellen niet (dubbel).
     m = re.match(r"^(c_)?([a-z]+?)(_stretch|_fk|_ref)?\.([lrx])$", n)
@@ -62,16 +71,39 @@ def kant_en_kern(botnaam):
         m = re.match(r"^(left|right)[_ .]?", n)
         if m:
             kant, n = ("L" if m.group(1) == "left" else "R"), n[m.end():]
-    return kant, n.strip("._ ")
+    n = n.strip("._ ")
+    # CloudRig: volgnummer achteraan (DEF-Thigh_1.L, DEF-Knee_1.L); alleen weg als er dan een kern overblijft, want
+    # neck_01 en spine_004 zijn zelf kernen.
+    m = re.match(r"^(.+?)_\d+$", n)
+    if m and n not in _alle_kernen() and m.group(1) in _alle_kernen():
+        n = m.group(1)
+    # MMD "D"-botten (足D.L, ひざD.L, 足首D.L): de vervormende kopie op dezelfde plek, dus hetzelfde gewricht.
+    # Alleen bij Japanse kernen; 足IK blijft onbekend (IK is een doel, geen gewricht).
+    if n.endswith("d") and not n[:-1].isascii() and n[:-1] in _alle_kernen():
+        n = n[:-1]
+    return kant, n
+
+
+def knie_kanten(botnamen):
+    """De kanten ("L", "R") met een bot dat echt knie heet; zie KNIE_ECHT."""
+    uit = set()
+    for b in botnamen:
+        kant, kern = kant_en_kern(b)
+        if kern in KNIE_ECHT and kant:
+            uit.add(kant)
+    return frozenset(uit)
 
 
 def _alle_kernen():
     return {k for kernen in KERNEN.values() for k in kernen}
 
 
-def herken(botnaam):
-    """(preset, "Left knee") of None als het bot geen bekend gewricht is."""
+def herken(botnaam, knie=frozenset()):
+    """(preset, "Left knee") of None als het bot geen bekend gewricht is. knie: uitkomst van knie_kanten() voor het
+    hele skelet; op die kanten is "leg" de heup."""
     kant, kern = kant_en_kern(botnaam)
+    if kern == "leg" and kant and kant in knie:
+        return "HIP", f"{'Left' if kant == 'L' else 'Right'} hip"
     for sleutel, kernen in KERNEN.items():
         if kern in kernen:
             if sleutel != "NECK" and not kant:
@@ -85,8 +117,9 @@ def herken(botnaam):
 def gewrichten(armature, meer=False):
     """Lijst [(botnaam, preset, naam)] in de volgorde van de botten, standaard alleen STANDAARD; één per naam."""
     uit, gezien = [], set()
+    knie = knie_kanten(b.name for b in armature.data.bones)
     for bot in armature.data.bones:
-        h = herken(bot.name)
+        h = herken(bot.name, knie)
         if h is None or (not meer and h[0] not in STANDAARD) or h[1] in gezien:
             continue
         # Rigify heeft dezelfde naam als DEF-, ORG- en metarig: de eerste met een vervormend bot gaat voor.
@@ -545,7 +578,8 @@ def kogel_fout(context, armature, naam, nieuw):
     dg = context.evaluated_depsgraph_get()
     # Het lid is het deel waar het eigen bot (op driekwart) in ligt, niet vast deel B: welke kant A of B heet hangt
     # aan de stand van de cursor, en in 5.2.3 was B bij de linkerheup de romp (run 15: vals "both arms").
-    eigen = next((pb for pb in armature.pose.bones if (herken(pb.name) or (None, ""))[1] == naam), None)
+    knie = knie_kanten(pb.name for pb in armature.pose.bones)
+    eigen = next((pb for pb in armature.pose.bones if (herken(pb.name, knie) or (None, ""))[1] == naam), None)
     b = None
     if eigen is not None:
         mw = armature.matrix_world
@@ -555,9 +589,9 @@ def kogel_fout(context, armature, naam, nieuw):
         return None
     # Alleen botten van hetzelfde soort lid tellen (een heup kan geen arm meenemen; run 17 gaf vals "both arms").
     benen = ("HIP", "KNEE", "ANKLE")
-    eigen_soort = (herken(eigen.name) or ("",))[0]
+    eigen_soort = (herken(eigen.name, knie) or ("",))[0]
     for pb in armature.pose.bones:
-        h = herken(pb.name)
+        h = herken(pb.name, knie)
         if h is None or not h[1].startswith(andere_kant + " "):
             continue
         if (h[0] in benen) != (eigen_soort in benen):
