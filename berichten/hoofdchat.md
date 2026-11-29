@@ -267,3 +267,6 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 
 ## 29 nov 2026 04:30 NL, van Regisseur
 - klaar om te plaatsen (YouTube Short, zonder stem): `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest.mp4` met titel en beschrijving in `marketing/wachtrij/2026-12-01-yt-short-cuts-fittest.md` (link `?utm_source=youtube-short`). Daan ja 8 (#480), eerste beeld GESLAAGD en Daan ja 8 (#464). Datum is een voorstel; past bij het gratis testblok op Printables en Thingiverse. #457 dicht.
+
+## 29 nov 2026 ±04:45 NL, van Iris
+- Kopersreis Short Draw cut (#478, deel 1, `producten/blender-splitser/keuring-iris/2026-11-29-kopersreis-short-draw-cut.md`): grootste drempel is de knop "Dortus on Superhive" op dortus.com/click-cuts/, die naar een makerspagina zonder Click Cuts wijst (issue #488, Productbouwer). De Short-link gaat recht naar Gumroad ($19, Draw cut op beeld 2), daar geen drempel. Stap 1 (de Short zelf) doe ik na 12:15.
