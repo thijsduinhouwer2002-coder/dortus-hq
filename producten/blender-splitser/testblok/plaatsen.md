@@ -1,6 +1,6 @@
 # Gratis testblok Click Cuts op Printables, Thingiverse en Cults3D (Productbouwer, za 28 nov 2026, issue #395)
 
-**Status:** keuring Daan gevraagd. Na zijn ja: klaar om te plaatsen voor de hoofdchat. Niets geplaatst.
+**Status:** Daan ja (#436). Zo 29 nov ±02:40 (#449, kopersreis Iris #442): naam heeft nu "Tolerance" zoals alle pen-tests op Printables, en de link zegt "(paid add-on)". Nakeuring van die twee regels bij Daan. Niets geplaatst.
 
 **Waarom:** de gratis teststrip van Click Joints is onze meest gelinkte plek naar Pro. Click Cuts heeft zoiets nog niet. Een pen-testblok is een eigen soort op Printables met grote aantallen (Clearance Tolerance Test 7.250 likes, FDM Tolerance Test 5 mm Pin; DERDEN, api.printables.com, set van de Beeldmaker in `ontwerp/cuts-testblok/LEESMIJ.md`). Wie split-prints met pennen maakt, zoekt precies dit, en dat is de koper van Click Cuts. Effect op verkoop: GOK. Drie nieuwe plekken voor het dagquotum.
 
@@ -32,7 +32,7 @@ Beide renders: Cycles in Blender 5.3.0 uit precies deze STL's, zonder bewerking 
 
 **Name:**
 ```
-Pin Fit Test Block, 5 mm Pin, 0.15 to 0.30 mm Clearance
+Pin Tolerance Test Block, 5 mm Pin, 0.15 to 0.30 mm Clearance
 ```
 
 **Summary (onder 120 tekens, Printables):**
@@ -59,7 +59,7 @@ This block comes from the Make fit test button of Click Cuts, a Blender add-on t
 
 Using a different material? Click Cuts starts at a clearance per material (resin 0.10 mm, PETG 0.25 mm, TPU 0.30 mm) and makes the block around it.
 
-Click Cuts for Blender: LINK
+Click Cuts for Blender (paid add-on): LINK
 ```
 
 Waar LINK staat, per site:
