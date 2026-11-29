@@ -120,7 +120,7 @@ def stap():
         if staat["stap"] == 1:
             if tabblad():
                 log("TABBLAD OK")
-                staat["stap"] = 20 if NOOIT else 30 if TEKST else 2
+                staat["stap"] = 20 if NOOIT else 90 if TEKST else 2
                 return 1.5
             if staat["pogingen"] > 14:
                 log("PANEEL FOUT: tabblad Click Cuts niet actief")
@@ -141,7 +141,7 @@ def stap():
             log(f"{'PANEEL NIET OPGESLAGEN OK' if ok else 'PANEEL NIET OPGESLAGEN FOUT'} {pad}")
             bpy.ops.wm.quit_blender()
             return None
-        if staat["stap"] == 30:
+        if staat["stap"] == 90:
             import importlib
             kik = importlib.import_module("bl_ext.user_default.click_cuts.in_een_klik")
             regel = kik.geen_mesh_tekst(bpy.context)
