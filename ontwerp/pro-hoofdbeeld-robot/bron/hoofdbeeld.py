@@ -276,6 +276,9 @@ def scene(delen):
                  max((o.matrix_world @ Vector(c)).z for o in delen for c in o.bound_box)))
     mid = (lo + hi) / 2
     h = hi.z - lo.z
+    if os.environ.get("HB_VAST_H"):   # #546: vaste kaderhoogte (mm) vanaf de vloer, zodat elke houding even groot in beeld staat
+        h = float(os.environ["HB_VAST_H"])
+        mid = Vector((mid.x, mid.y, lo.z + h / 2))
     meting["kader"] = [list(lo), list(hi)]
     # vloer: donker glanzend, pruim
     bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, lo.z))

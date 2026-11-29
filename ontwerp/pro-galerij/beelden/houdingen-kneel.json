@@ -1,0 +1,166 @@
+{
+ "figuur": "/tmp/fig/held-r3.blend",
+ "uit_mm": 3.0,
+ "knop_s": 171.9,
+ "gewrichten": [
+  "Left knee · Hinge · 0–135° · preset",
+  "Right knee · Hinge · 0–135° · preset",
+  "Left elbow · Hinge · 0–135° · preset",
+  "Right elbow · Hinge · 0–135° · preset",
+  "Left hip · Ball · ±20° · preset",
+  "Right hip · Ball · ±20° · preset",
+  "Neck · Ball · ±20° · preset"
+ ],
+ "records": [
+  {
+   "naam": "Left knee",
+   "soort": "HINGE",
+   "graden": 135.0,
+   "punt": [
+    13.3554,
+    5.9533,
+    62.6885
+   ]
+  },
+  {
+   "naam": "Right knee",
+   "soort": "HINGE",
+   "graden": 135.4,
+   "punt": [
+    -13.3765,
+    6.0291,
+    62.6576
+   ]
+  },
+  {
+   "naam": "Left elbow",
+   "soort": "HINGE",
+   "graden": 135.0,
+   "punt": [
+    41.2875,
+    2.9854,
+    134.4886
+   ]
+  },
+  {
+   "naam": "Right elbow",
+   "soort": "HINGE",
+   "graden": 135.0,
+   "punt": [
+    -41.2516,
+    2.989,
+    134.5085
+   ]
+  },
+  {
+   "naam": "Left hip",
+   "soort": "BALL",
+   "graden": 20.0,
+   "punt": [
+    12.7877,
+    1.0704,
+    96.0956
+   ]
+  },
+  {
+   "naam": "Right hip",
+   "soort": "BALL",
+   "graden": 20.0,
+   "punt": [
+    -12.7973,
+    1.0685,
+    96.0761
+   ]
+  },
+  {
+   "naam": "Neck",
+   "soort": "BALL",
+   "graden": 20.0,
+   "punt": [
+    -0.0016,
+    2.0736,
+    185.2029
+   ]
+  }
+ ],
+ "deelkleur": {
+  "romp": "6EC6C0",
+  "kop_los": "F4D03F",
+  "bovenarm": "B9A3E3",
+  "onderarm": "B9A3E3",
+  "dij": "F08A7E",
+  "scheen": "7FA8E8"
+ },
+ "goud_vlakken": 14266,
+ "nek_kleur": {
+  "factor": 0.78,
+  "straal_mm": 24.0,
+  "vlakken": 3854
+ },
+ "pose": {
+  "Neck": 10.0,
+  "Left hip": 20.0,
+  "Right hip": 20.0,
+  "Left elbow": 125.0,
+  "Right elbow": 110.0,
+  "Left knee": 130.0,
+  "Right knee": 130.0
+ },
+ "kader": [
+  [
+   -68.28428649902344,
+   -23.85781478881836,
+   -11.93234634399414
+  ],
+  [
+   67.8033447265625,
+   59.91499328613281,
+   172.0594482421875
+  ]
+ ],
+ "labels": {
+  "Left knee": {
+   "x": 0.5916,
+   "y": 0.8355,
+   "soort": "SCHARNIER",
+   "graden": 135.04
+  },
+  "Right knee": {
+   "x": 0.5059,
+   "y": 0.8555,
+   "soort": "SCHARNIER",
+   "graden": 135.39
+  },
+  "Left elbow": {
+   "x": 0.6661,
+   "y": 0.6478,
+   "soort": "SCHARNIER",
+   "graden": 134.96
+  },
+  "Right elbow": {
+   "x": 0.4,
+   "y": 0.6727,
+   "soort": "SCHARNIER",
+   "graden": 134.96
+  },
+  "Left hip": {
+   "x": 0.5786,
+   "y": 0.7753,
+   "soort": "KOGEL",
+   "graden": null
+  },
+  "Right hip": {
+   "x": 0.4946,
+   "y": 0.7852,
+   "soort": "KOGEL",
+   "graden": null
+  },
+  "Neck": {
+   "x": 0.5416,
+   "y": 0.515,
+   "soort": "KOGEL",
+   "graden": null
+  }
+ },
+ "render_s": 163.9
+}

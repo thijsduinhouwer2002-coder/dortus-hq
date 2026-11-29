@@ -115,3 +115,16 @@ KT_KOGEL=1542,330 KT_KOGEL_DX=60 KT_KOM=1585,560 KT_KOM_PIL=1712,470 python3 ont
 KT_KOGEL=1913,366 KT_KOGEL_DX=67 KT_KOM=1961,622 KT_KOM_PIL=2102,522 python3 ontwerp/pro-galerij/bron/kom_kogel_tekst.py <uit2>/kom-kogel-render.png <uit2>/kom-kogel.json beelden/kom-kogel-2400x1200.jpg <fonts> ontwerp/click-joints/bron/icoon.svg
 ```
 Fonts: Bricolage Grotesque en Inter (OFL), variabel, uit de npm-pakketten @fontsource-variable (latin, naar ttf gezet met fonttools). Blinde test niet opnieuw (Daan #338: alleen knie en maat veranderen).
+
+## Beeld houdingen (issue #546, 29 nov ±16:30): `houdingen-*`, "One figure. Every pose."
+Waarom: gat 3 uit `organisatie/lat/click-joints-pro.md` (Cleave toont orks en ridders, wij een gladde robot; de rechters vragen een gedetailleerd personage). Hetzelfde figuur als het held-hoofdbeeld (Blender Human Base Meshes v1.4.1, `GEO-body_male_realistic`, CC0 1.0, bron en licentie in `../pro-hoofdbeeld-held/bron/LICENTIE-figuur.md`), met de gewrichten van de echte knop Figure from rig (zip van main, 7 gewrichten: knieën en ellebogen scharnier 0–135°, heupen en nek kogel ±20°, GEZIEN in `beelden/houdingen-*.json`). Drie keer geposeerd met de pose van de add-on, binnen dat bereik: Stand (knieën 4°, ellebogen 12°), Run (knie 100°, heup 20°, elleboog 100°), Kneel (knieën 130°, ellebogen 125°). Delen 3 mm uit elkaar zodat de gouden gewrichten zichtbaar blijven. Alles is een render (Blender 5.3.0, Cycles 48 samples, 800x1200 per houding, ±165 s elk, lokaal); geen AI-beeld, geen foto van een print.
+```
+HELD_HALS=-0.01,0.845 HELD_KIN=-0.045,0.875 HELD_KLEUR=0 blender -b --factory-startup --python ../pro-hoofdbeeld-held/bron/maak_held.py -- human_base_meshes_bundle.blend <fig>/held-r3.blend 2
+K='{"romp": "6EC6C0", "kop_los": "F4D03F", "bovenarm": "B9A3E3", "onderarm": "B9A3E3", "dij": "F08A7E", "scheen": "7FA8E8"}'
+HB_NEK_TINT=0.78 HB_KOGEL_MINST="Left hip,Right hip" HB_DEELKLEUR="$K" HB_POSE="<pose uit houdingen-*.json>" HB_FIGUUR=<fig>/held-r3.blend \
+  HB_UIT=3 HB_LICHT=2.6 HB_VUL=0.64 HB_DRAAI=<-15 stand, -55 run, -35 kneel> HB_KANTEL=9 HB_SHIFT=0 HB_W=800 HB_H=1200 HB_VAST_H=238 HB_SHIFT_Y=0.085 HB_NAAM=<hA|hB|hC> \
+  blender -b --factory-startup --python ../pro-hoofdbeeld-robot/bron/hoofdbeeld.py -- <pro-zip> <uit> 48 100
+python3 bron/houdingen.py <uit>/hA-render.png <uit>/hA.json <uit>/hB-render.png <uit>/hB.json <uit>/hC-render.png <uit>/hC.json beelden <fonts Bricolage.ttf en Inter.ttf> ../click-joints/bron/icoon.svg
+```
+Nieuw in `hoofdbeeld.py`: `HB_VAST_H` (vaste kaderhoogte vanaf de vloer, alleen aan met die variabele), zodat elke houding op dezelfde schaal staat. Parallel renderen: per run een eigen `BLENDER_USER_RESOURCES`, anders botst de extensie-installatie.
+Blinde test: set `organisatie/blindtest/sets/click-joints-pro-galerij-houdingen.json` (zelfde drie concurrenten als delen).
