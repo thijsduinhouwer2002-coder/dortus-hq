@@ -36,7 +36,7 @@ Hi all. I'm Thijs from Dortus, and I make Click Cuts, a paid add-on. Before the 
 1. Set the scene to millimetres (Scene Properties > Units: Unit Scale 0.001, Length Millimeters) and apply scale (Ctrl+A > Scale), so your sizes match the slicer.
 2. Cut where a seam hides: under the chin, at a belt, where an arm meets a sleeve. Avoid cutting through a face or thin details.
 3. For a straight cut: duplicate the object, Edit Mode, select all, Mesh > Bisect with Fill and Clear Inner on one copy, and the same plane with Fill and Clear Outer on the other.
-4. Pins: a small cylinder on the cut face, half in each part. Duplicate it, scale the copy up by your clearance, and use it in a Boolean Difference on both parts. Print the small cylinder as the pin. Holes always print a bit smaller than you drew them, so print a small test first.
+4. Pins: a small cylinder on the cut face, half in each part. Duplicate it, make the copy wider by your clearance (try 0.2 to 0.3 mm on the diameter), and use it in a Boolean Difference on both parts. Print the small cylinder as the pin. Holes usually print a bit smaller than you drew them, so print a small test first.
 5. Check both parts with the 3D Print Toolbox (Checks > Solid) before export.
 
 That is fine for a bust in two parts. It gets slow when a statue needs eight parts to fit your bed.
@@ -81,7 +81,7 @@ Splitting big models into bed-sized parts inside Blender (Click Cuts, paid add-o
 ```
 Hi everyone. If you only need one or two cuts, PrusaSlicer's own Cut tool is great: it cuts at any angle and adds plug, dowel or snap connectors. No add-on needed.
 
-I make models in Blender, and for big prints that need many parts I wanted the splitting done before export, so I made Click Cuts (paid Blender add-on, I'm the developer, Thijs from Dortus).
+I work in Blender, and for big prints that need many parts I wanted the splitting done before export, so I made Click Cuts (paid Blender add-on, I'm the developer, Thijs from Dortus).
 
 How it differs from cutting in the slicer:
 - You pick your printer (9 presets, or type your own bed size) and press Split to fit. It plans all the cuts so every part fits your bed, instead of you placing each cut.
@@ -119,3 +119,41 @@ Curious how you handle this now: do you split in your modeling program or in Pru
 - **Bed Fit Splitter** (Sharkie, Gumroad): bed-preset, minste gelijke delen, deuvels, één STL per deel in de beste printstand, een print_plan.txt met alle verbindingen; nu in een bundel "3D Print Suite" van 18 add-ons (GEZIEN, t/1653313, 6 nov).
 - **STL Splitter** (stlsplitter.com, gratis in de browser): splitst STL en 3MF tot ze op je bed passen, met uitlijnpennen en printerpresets, alles lokaal (GEZIEN, awesome-3d-printing readme r. 412).
 - **299 Tools** (gratis suite voor figuren, o.a. Auto Segment) en **SlicerJoint Pro**, **Meshsmith** (release-draadjes op Blender Artists, GEZIEN zoekresultaat). Volgende run lees ik die drie na voor de lat.
+
+## Plek A, de 2 hulpantwoorden vooraf (Daan mits 1, #479)
+
+Door de Afkijker, zo 29 nov ±18:45 NL. Niets geplaatst. Daans tekstwijzigingen (A stap 4, B de zin over Blender) staan nu letterlijk hierboven. Beide antwoorden: geen link, geen product, geen Dortus, geen AI. Plaatsen met het account van Thijs op Blender Artists, eerst deze twee, de post van Click Cuts op zijn vroegst een paar dagen later. Beide draadjes zijn open (curl `t/<id>.json`, `closed: false`, GEZIEN 29 nov ±18:30 NL) en staan in Modeling, een hulpcategorie (categorie 37, GEZIEN `c/37/show.json`).
+
+### Antwoord 1: printklare romp in delen, naden vervormen door displacement
+
+**Draadje:** "Help creating platings and bits onto a 3d printed battleship model", https://blenderartists.org/t/1657933 (geopend 17 nov, laatste post 28 nov, 9 posts, geen opgelost-vinkje, GEZIEN). De vrager (Lumille) heeft de romp al in delen gesneden voor de printer, en in post 6 en 7 schrijft ze dat de naden vervormen door de displacement en dat ze niet weet hoe ze displacement uit nodes kan "applyen". Antwoord als reactie op post 7 (dan krijgt zij een melding; post 8 klaagt dat ze die eerder miste).
+
+> The seams split open because each part is displaced on its own. Displacement pushes along the normals, and right at a cut the two halves have different normals, so the edges move apart. It usually works much better to do the detail on the whole hull first and cut it into print parts last:
+>
+> 1. Join the parts back into one object, or go back to the hull before you sliced it.
+> 2. Voxel remesh it (Object Data Properties > Remesh) to get the even grid.
+> 3. Put the displacement in a Displace modifier, not in the material. Displacement in the shader only exists when you render, so there is nothing to apply for the printer. A Displace modifier or a Geometry Nodes setup you can apply: Object > Apply > Visual Geometry to Mesh.
+> 4. Only then cut the hull into parts. The new cut faces are flat, so nothing gets distorted along the seams.
+>
+> One catch: a remesh throws away the UVs, so after step 2 your original image textures won't line up anymore. Use a procedural texture (or Local/Object coordinates in the Displace modifier) for the plating, or skip the remesh and subdivide the original hull if you really need those textures. And if the full hull gets too heavy, test the look on a lower remesh resolution first and only go fine for the final version.
+
+**Herkomst:** de vraag en de klachten staan letterlijk in post 6 en 7 van het draadje (GEZIEN). Dat remesh de UV's weggooit zegt etn249 in post 5 van hetzelfde draadje (GEZIEN). Menupaden zijn de standaard van Blender 4.x (Remesh in Object Data Properties, "Visual Geometry to Mesh" in het menu Object > Apply); GOK op de exacte plek in de nieuwste Blender, Daan of de hoofdchat kijkt het na in Blender als dat kan.
+
+### Antwoord 2: een kubus en een cilinder met halve bol printen, Blender in plaats van FreeCAD
+
+**Draadje:** "Can Blender be used as an alternative to freecad", https://blenderartists.org/t/1658974 (geopend 29 nov, 23 posts, geen opgelost-vinkje, GEZIEN). In post 16 schrijft de vrager (Joe232): "I want to 3D print some objects, cube and a nearly cylinder with a semi sphere attached to it". Niemand gaf tot nu toe concrete stappen; de antwoorden gaan over welk CAD-programma. Antwoord als reactie op post 16.
+
+> For a cube and a cylinder with a half sphere on top, Blender will do fine. A few settings make it behave a lot more like a CAD tool for printing:
+>
+> 1. Scene Properties > Units: Unit Scale 0.001 and Length Millimeters. Now 1 unit is 1 mm, so the numbers you type are the numbers your slicer gets.
+> 2. Type sizes in the N panel (Item > Dimensions) instead of dragging. For the round part, add a Cylinder and a UV Sphere with the same radius and plenty of segments (64 or more, otherwise you will see the flat faces in the print). Move the sphere so its center sits on the top face of the cylinder, then join them with a Boolean modifier set to Union and apply it.
+> 3. Once the size is right, apply the scale (Ctrl+A > Scale), so modifiers like Bevel work in real millimeters.
+> 4. Check the result with the free 3D Print Toolbox extension (Preferences > Get Extensions). It flags non-manifold edges, intersecting faces and walls that are too thin.
+> 5. File > Export > STL, and check the size once in your slicer. If it comes in 1000 times too big or too small, look at the Unit Scale or the Scale in the exporter.
+>
+> Where real CAD clearly wins is when you want to change a part later by typing a new number (a hole diameter, a wall thickness) and have the rest follow. For simple shapes like these you won't miss it.
+
+**Herkomst:** de vraag staat letterlijk in post 16 (GEZIEN). 3D Print Toolbox is een gratis extensie op https://extensions.blender.org/add-ons/print3d-toolbox/ (200, titel "3D Print Toolbox", GEZIEN 29 nov ±18:35 NL); welke controles hij heeft (non-manifold, intersections, thickness) is GOK uit de bekende werking, niet nagelezen op de pagina. Unit Scale 0.001 met Millimeters en de exportschaal zijn standaard Blender (GOK op de exacte naam van het vinkje in de exporter, daarom noemt de tekst alleen "Scale"). De slotzin over parametrisch zegt ook unskilled in post 4 en chrisd in post 21 (GEZIEN), dus hij botst niet met het draadje.
+
+### Waarom deze twee
+De hoofdmanager vroeg vragen over splitsen of pinnen voor printen van de laatste week. Op de laatste 8 pagina's van `latest.json` (240 draadjes, GEZIEN) staan sinds 21 nov geen open vragen over pinnen of passend splitsen; dit zijn de twee echte printvragen die nog antwoord kunnen gebruiken. Antwoord 1 gaat over een romp die in delen geprint wordt, antwoord 2 over printklaar maken. Het draadje over remeshen van kapotte meshes (t/1659000) liet ik liggen: daar staan al grappen en geen vraag waar wij iets eerlijks aan toevoegen.
