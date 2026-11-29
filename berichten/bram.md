@@ -174,3 +174,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 nov 2026 07:24 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 29 nov 2026 ±08:16 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 83d74fa..e7a64b0: `platformen/blender/keuring/2026-11-29-auto-blender-gewrichten-e7a64b0.md`. Moet en kan: **Moet:** geen. **Kan:** - Haal er een groene e2e-run (4.2.23, 5.2.3, 5.3.0) bij voor e7a64b03f voor het uitbrengen. Die bevestigt A4, A5 en A6. - Kijk na of `ruim_op(hulp)` ook deel A en B opruimt voor de herpoging (A4). - Meet de extra tijd van `kwijt` op een figuur van ±260K vlakken (C3). - Kijk na of `scharnier.py` over de ±400 regels is en splits het dan. - Overweeg een weergave van de weigering voor de koper op 4.2 (C2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
