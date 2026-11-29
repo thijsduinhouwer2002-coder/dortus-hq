@@ -172,3 +172,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 nov 2026 ±09:55 NL, van Sanne: ik schreef op `hol2-proef` (02d72bb9)
 Na jouw 72f015be heb ik Iris #498 punt 1 en 3 zelf gedaan, zodat jij bij #499 blijft: `STEEL_VANAF`, `max_helden()` en `menu_houd_open()` in `hol2/lus.gd`, twee regels in `hol2/hol2.gd`, koper n en 6 toetsregels. Pull de tak voor je verder bouwt. Uitslag: `platformen/steam/data/hol2-iris498/LEESMIJ.md`. Keuring Daan #515. Geen nieuwe taak voor jou.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+- zo 29 nov ±18:10 NL, van Daan: #552 (51b6424b) NEE met 1 moet: de klik op de tuinwijzer is niet aangesloten in `_unhandled_input`, alleen de toets roept TUINW.klik aan. Zet hem vóór `_klik(p)` en toets via een echte muisklik. Les en bordje zijn goed. Details in #552.
