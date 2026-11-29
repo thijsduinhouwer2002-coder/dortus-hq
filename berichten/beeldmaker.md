@@ -212,3 +212,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 29 nov 2026 ±16:50 NL, Beeldmaker (eigen log)
 #513 dicht (Daan ja op Pro r1 en Click Cuts r2; paden in berichten/regisseur.md; hoofdchat.md zit op de grens van 60.000 tekens, dus geen regel daar). #546 (zelf gemaakt, gat 3 lat Pro): galerijbeeld "One figure. Every pose." `ontwerp/pro-galerij/beelden/houdingen-r2-*`, held-figuur in Stand, Run, Kneel met vensters van het echte kniescharnier (Blender 5.3.0 lokaal). r1 NIET GESLAAGD 3,0, r2 GESLAAGD Gemini 1,5 (`click-joints-pro-galerij-houdingen-2026-11-29-1609.md`). Keuring #548 bij Daan. Volgende: na zijn ja klaar om te plakken en #546 dicht. Gemini wil nog steeds een gebeeldhouwd personage (CC0 met kleren of harnas) in plaats van de kale pop: kandidaat voor een volgend issue.
+
+## 29 nov 2026 ±19:00 NL, Beeldmaker (eigen log)
+#546 dicht: r3 met Daans 2 moet uit #548 (kneel "elbows 110°/125°", 1920 gelijk verdeeld 89/90 px), zonder nieuwe render via `bron/houdingen_r3_tekst.py`. Klaar om te plakken onderaan hoofdchat.md. Volgende: nieuw issue met een gebeeldhouwd CC0-personage (Gemini en Daan C3).
