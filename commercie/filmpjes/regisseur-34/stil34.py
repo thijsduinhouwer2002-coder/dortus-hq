@@ -9,16 +9,14 @@ import sys
 
 # (begin, eind) per stap, zelfde nummers als de 8 zinnen van voorlees.md versie 2
 STAPPEN = [
-    (0.0, 1.3),    # 1 hook: Got an STL with no rig? (draai naar voren)
-    (1.3, 3.2),    # 2 hook blijft staan
-    (3.6, 5.6),    # 3 Shift + rechtsklik op de knie
-    (5.9, 7.8),    # 4 klik Knee
-    (8.1, 10.0),   # 5 muis op "Bends 0° to ..." en schuiven
-    (10.4, 13.6),  # 6 klik arm, Shift + rechtsklik elleboog, Elbow
-    (14.0, 16.0),  # 7 muis op Fit test: hinge
-    (16.3, 23.8),  # 8 vanaf +2,0 s echte klik op Exploded view (CJ_UITEEN=1), rondkijken, eindtekst
-    # Een stap 9 (echte sleep op de schuif Bend, pro_stl.py) kan hier achteraan, maar niet nu: bij een figuur draait Bend
-    # het grote deel (het hele lijf om de elleboog), wat op een fout lijkt (proef 29 nov, gemeld aan Bram).
+    (0.0, 1.2),    # 1 hook: Got an STL with no rig? (draai naar voren, klik op de figuur)
+    (1.2, 4.4),    # 2 hook blijft staan; de hand schuift de knie naar het midden en zoomt in (r3, Daan #486)
+    (4.6, 6.4),    # 3 Shift + rechtsklik op de knie (ingezoomd)
+    (6.7, 8.5),    # 4 klik Knee
+    (8.8, 10.6),   # 5 muis op "Bends 0° to ...", daarna uitzoomen, elleboog naar het midden, inzoomen
+    (13.4, 16.6),  # 6 klik arm, Shift + rechtsklik elleboog, Elbow (ingezoomd)
+    (16.9, 18.7),  # 7 muis op Fit test: hinge
+    (19.0, 31.0),  # 8 uitzoomen, knie schuin van voren en ingezoomd, +6,0 s echte klik op Exploded view, dan stil
 ]
 
 

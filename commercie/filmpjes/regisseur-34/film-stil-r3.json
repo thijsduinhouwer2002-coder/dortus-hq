@@ -1,0 +1,244 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "knie_cursor": 5.4,
+  "knop Knee": 7.633,
+  "lijst": 9.267,
+  "knop Elbow": 16.7,
+  "elbow": 16.967,
+  "fit test": 17.6,
+  "knop Exploded view": 25.667,
+  "uiteen": 25.967,
+  "eind": 31.2
+ },
+ "kliks": [
+  1.9,
+  5.867,
+  7.633,
+  14.933,
+  15.767,
+  16.7,
+  25.667
+ ],
+ "metingen": {
+  "figuur_mm": [
+   303.5,
+   61.7,
+   250.0
+  ],
+  "actief_been": "knight",
+  "zoom": [
+   [
+    4.67,
+    390,
+    390
+   ],
+   [
+    12.03,
+    136,
+    136
+   ],
+   [
+    14.57,
+    313,
+    312
+   ],
+   [
+    20.57,
+    117,
+    117
+   ],
+   [
+    25.17,
+    330,
+    331
+   ]
+  ],
+  "cursor_knie": [
+   24.4,
+   -11.7,
+   46.2
+  ],
+  "knie_px": 391,
+  "knee_delen": 2,
+  "knee_maten": {
+   "knight_A": [
+    19,
+    31,
+    51
+   ],
+   "knight_B": [
+    304,
+    62,
+    250
+   ]
+  },
+  "knee_regel": "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.6, \"herkomst\": \"preset\", \"punt\": [21.4114, 0.0312, 44.7258]}]",
+  "actief_arm": "knight_B",
+  "cursor_elleboog": [
+   60.5,
+   -3.9,
+   163.5
+  ],
+  "elleboog_px": 313,
+  "elbow_delen": [
+   2,
+   3
+  ],
+  "elleboog_scherm": [
+   [
+    291,
+    1005
+   ],
+   607
+  ],
+  "fit_test_knop": [
+   927,
+   742
+  ],
+  "uit_elkaar": true,
+  "onderbeen_na": [
+   21.0,
+   -0.0,
+   39.3
+  ],
+  "delen_na": 3,
+  "regels": [
+   "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.6, \"herkomst\": \"preset\", \"punt\": [21.4114, 0.0312, 44.7258]}, {\"nr\": 2, \"naam\": \"Elbow\", \"preset\": \"ELBOW\", \"soort\": \"HINGE\", \"graden\": 135.0, \"herkomst\": \"preset\", \"punt\": [60.6499, 3.5783, 164.0111]}]",
+   "[{\"nr\": 1, \"naam\": \"Knee\", \"preset\": \"KNEE\", \"soort\": \"HINGE\", \"graden\": 122.6, \"herkomst\": \"preset\", \"punt\": [21.4114, 0.0312, 44.7258]}]"
+  ]
+ },
+ "vangnet": [],
+ "laat": [
+  [
+   "zin 6+0.3",
+   0.87
+  ]
+ ],
+ "echt": true,
+ "zoomspoor": [
+  [
+   [
+    989,
+    78
+   ],
+   [
+    959,
+    84
+   ],
+   [
+    714,
+    197
+   ],
+   [
+    624,
+    390
+   ]
+  ],
+  [
+   [
+    989,
+    391
+   ],
+   [
+    1019,
+    366
+   ],
+   [
+    1654,
+    161
+   ],
+   [
+    1862,
+    136
+   ]
+  ],
+  [
+   [
+    989,
+    139
+   ],
+   [
+    959,
+    149
+   ],
+   [
+    785,
+    255
+   ],
+   [
+    740,
+    313
+   ]
+  ],
+  [
+   [
+    989,
+    313
+   ],
+   [
+    1019,
+    293
+   ],
+   [
+    1584,
+    133
+   ],
+   [
+    1725,
+    117
+   ]
+  ],
+  [
+   [
+    989,
+    115
+   ],
+   [
+    959,
+    123
+   ],
+   [
+    742,
+    250
+   ],
+   [
+    691,
+    330
+   ]
+  ]
+ ],
+ "kliksync": [
+  {
+   "knop": "Shift+rechts knie",
+   "zin": 3,
+   "na_begin": 1.43,
+   "zin_duur": 1.8
+  },
+  {
+   "knop": "Knee",
+   "zin": 4,
+   "na_begin": 0.93,
+   "zin_duur": 1.8
+  },
+  {
+   "knop": "klik arm",
+   "zin": 6,
+   "na_begin": 1.67,
+   "zin_duur": 3.2
+  },
+  {
+   "knop": "Shift+rechts elleboog",
+   "zin": 6,
+   "na_begin": 2.53,
+   "zin_duur": 3.2
+  },
+  {
+   "knop": "Elbow",
+   "zin": 6,
+   "na_begin": 3.3,
+   "zin_duur": 3.2
+  }
+ ]
+}

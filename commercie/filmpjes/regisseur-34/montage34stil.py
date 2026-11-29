@@ -32,7 +32,7 @@ ZINNEN = [
     ("6", ["Elbow: click the arm,", "same two steps"]),
     ("7", ["Print the Fit test first"]),
     ("8", ["Every printer is different"]),
-    ("8+2.1", ["Exploded view:", "see the parts"]),
+    ("8+5.9", ["Exploded view:", "see the parts"]),
 ]
 BOVEN = [r for z in ZINNEN for r in z[1]]
 SLOT = ["Click Joints Pro,", "add-on for Blender"]

@@ -387,6 +387,74 @@ def delen():
     return [o for o in bpy.context.scene.objects if o.get("cj_deel") in ("A", "B") and o.visible_get()]
 
 
+def maat_px(p, mm=30.0):
+    """Hoe breed `mm` millimeter rond punt p nu op het scherm is (langs de schermhorizontaal), in pixels."""
+    _, gebied = gebied_3d()
+    rechts = gebied.spaces.active.region_3d.view_rotation @ Vector((1, 0, 0))
+    a_ = scherm_punt(tuple(Vector(p) - rechts * mm / 2))
+    b_ = scherm_punt(tuple(Vector(p) + rechts * mm / 2))
+    return math.hypot(b_[0] - a_[0], b_[1] - a_[1]) if a_ and b_ else 0.0
+
+
+RICHTING = {"zoom": 1}
+
+
+def zoom_hand(p, doel_px, duur, mm=30.0):
+    """Echt inzoomen zoals een gebruiker: Ctrl vast, middelste muisknop vast, muis omhoog of omlaag tot `mm` rond p
+    `doel_px` breed is (Daan #486: het gewricht vult minstens een derde van de breedte).
+    Blender (Dolly) schuift de afstand recht evenredig met de muis, dus 1/breedte loopt recht met y (proef 29 nov:
+    per 40 px steeds ±0,0011). Eerst een klein proefstukje om die helling te meten, dan één zachte glijbeweging naar de
+    berekende plek (geen sprong, geen schieten voorbij), en zo nodig één kleine bijsturing."""
+    code = D.keysym_to_keycode(XK.string_to_keysym("Control_L"))
+    xtest.fake_input(D, X.KeyPress, code)
+    D.sync()
+    yield 2.0 / FPS
+    xknop(2, True)
+    yield 1.0 / FPS
+    spoor = []
+    teken()
+    y0, m0 = float(MUIS["y"]), maat_px(p, mm)
+    richting = -1.0 if doel_px > m0 else 1.0      # omhoog = inzoomen
+    yield glij(MUIS["x"], y0 + richting * 30, 6.0 / FPS, boog=0)
+    yield 4.0 / FPS                                # Blender loopt een paar beelden achter
+    teken()
+    y1, m1 = float(MUIS["y"]), maat_px(p, mm)
+    spoor += [[round(y0), round(m0)], [round(y1), round(m1)]]
+    for ronde in range(2):
+        if m1 <= 0 or abs(doel_px / m1 - 1) < 0.05:
+            break
+        helling = (1 / m1 - 1 / m0) / (y1 - y0) if abs(y1 - y0) > 0.5 and m0 > 0 else 0.0
+        if abs(helling) < 1e-9:
+            break
+        deel_ = 0.8 if ronde == 0 else 1.0       # eerst 80 %: bij inzoomen ligt het gewricht zelf vlak achter het doel
+        y_doel = max(130.0, min(1880.0, y1 + deel_ * (1 / doel_px - 1 / m1) / helling))
+        yield glij(MUIS["x"] + (6 if ronde == 0 else -4), y_doel, duur if ronde == 0 else 0.3, boog=0.1)
+        yield 4.0 / FPS
+        teken()
+        y0, m0 = y1, m1
+        y1, m1 = float(MUIS["y"]), maat_px(p, mm)
+        spoor.append([round(y1), round(m1)])
+    xknop(2, False)
+    yield 1.0 / FPS
+    xtest.fake_input(D, X.KeyRelease, code)
+    D.sync()
+    yield 1.0 / FPS
+    film["metingen"].setdefault("zoom", []).append([round(tijd(), 2), round(maat_px(p, mm)), doel_px])
+    film.setdefault("zoomspoor", []).append(spoor)
+
+
+def naar_midden(p, duur=0.45, fx=0.5):
+    """Echte schuif (Shift + middelste knop) van punt p naar het midden van de weergave."""
+    teken()
+    q = scherm_punt(tuple(p))
+    w = rect("WINDOW")
+    if not q:
+        return
+    mx, my = w[0] + int(w[2] * fx), w[1] + int(w[3] * 0.5)
+    yield from naar(*q, 0.3)
+    yield from sleep_pan(mx - q[0], my - q[1], duur)
+
+
 def shift_rechts(p):
     """Echte Shift + rechtsklik op scherm-punt p (de muis glijdt er eerst heen)."""
     yield from naar(*p)
@@ -459,6 +527,7 @@ def opzet():
 def verloop():
     ob = yield from opzet()
     sc = bpy.context.scene
+    bpy.context.preferences.inputs.use_zoom_to_mouse = False   # zoom naar het midden: eerst schuift de hand het doel daar
     midden = Vector((0, 0, float(os.environ.get("CJ_MID_Z", "125"))))
     afstand = float(os.environ.get("CJ_AFSTAND", "470"))
     zet_weergave(-28, 80, midden, afstand)
@@ -468,21 +537,23 @@ def verloop():
     teken()
     begin_opname()
     deel("start")
-    # hook (zin 1 en 2): de hand draait de weergave naar voren
-    yield from sleep_middel(150, -10, 1.3)
-    yield 0.3
+    GROOT = int(os.environ.get("CJ_GROOT", "390"))   # 30 mm rond het gewricht in pixels (beeld is 1080 breed)
+    # hook (r3, Daan #486 kan 2: korter): de hand draait de weergave snel naar voren
+    yield from sleep_middel(150, -10, 0.6)
     _, gebied = gebied_3d()
     rv = gebied.spaces.active.region_3d
     van = rv.view_rotation.copy()
     naar_rot = Quaternion((0, 0, 1), math.radians(0)) @ Quaternion((1, 0, 0), math.radians(84))
-    yield anim(0.6, lambda e: setattr(rv, "view_rotation", van.slerp(naar_rot, e)))
-    yield 0.6
-    # eind zin 2: figuur aanklikken, dan zijn de knoppen actief
-    yield from op(3, -0.9)
+    yield anim(0.4, lambda e: setattr(rv, "view_rotation", van.slerp(naar_rot, e)))
+    yield 0.45
+    # nog in de hook: figuur aanklikken, knie naar het midden schuiven en inzoomen (Daan #486 moet 1)
     teken()
     act = yield from klik_op(KNIE + Vector((0, 0, 14)), "been")
     if act is None:
         film["vangnet"].append("figuur kiezen")
+    yield from naar_midden(KNIE, 0.4)          # zoomen gaat naar het midden van de weergave
+    yield from zoom_hand(KNIE, GROOT, 0.7)
+    yield from naar_midden(KNIE, 0.25, 0.36)   # dan iets naar links: het label "Knee 0-122°" komt rechts ervan
     # zin 3: "Shift and right click on the knee"
     yield from op(3, 0.45)
     deel("knie_cursor")
@@ -492,6 +563,7 @@ def verloop():
     sync("Shift+rechts knie", 3)
     if abs(sc.cursor.location.z - KNIE.z) > 12:
         film["vangnet"].append("cursor knie")
+    film["metingen"]["knie_px"] = round(maat_px(KNIE))
     # zin 4: "Now click Knee"
     yield from op(4, 0.3)
     yield from druk("Knee")
@@ -504,7 +576,7 @@ def verloop():
         film["vangnet"].append("knee")
     else:
         for o in d:
-            o.color = srgb(KLEUR)   # zelfde kleur als de figuur (alleen weergave)
+            o.color = srgb(KLEUR)
         film["metingen"]["knee_regel"] = d[0].get("cj_gewrichten")
     # zin 5: muis wijst in het paneel "Bends 0° to ..." aan
     yield from op(5, 0.0)
@@ -515,15 +587,16 @@ def verloop():
     else:
         film["vangnet"].append("regel bends")
     deel("lijst")
-    yield 1.1
-    # nog in zin 5: de hand schuift de weergave (Shift + middelste knop) zodat het label van de elleboog straks heel
-    # in beeld staat (Daan #434: "Elbow 0-13" viel half buiten de rand)
+    yield 0.9
+    # naar de elleboog: uitzoomen, elleboog naar het midden, weer inzoomen (zin 6 begint als hij groot staat)
     w = rect("WINDOW")
-    yield from naar(w[0] + int(w[2] * 0.6), w[1] + int(w[3] * 0.45), 0.35)
-    yield from sleep_pan(-int(os.environ.get("CJ_PAN", "110")), 0, 0.5)
+    yield from naar(w[0] + w[2] // 2, w[1] + w[3] // 2, 0.3)
+    yield from zoom_hand(KNIE, int(GROOT * 0.35), 0.5)
+    yield from naar_midden(ELLEBOOG, 0.4)
+    yield from zoom_hand(ELLEBOOG, int(GROOT * 0.8), 0.6)
     # zin 6: "Elbow? Click the arm, then the same two steps."
     arm = ELLEBOOG + Vector((-18, -6, 2))
-    yield from op(6, 0.55)
+    yield from op(6, 0.3)
     act = yield from klik_op(arm, "arm")
     sync("klik arm", 6)
     if not act or act.get("cj_deel") is None:
@@ -532,6 +605,7 @@ def verloop():
     teken()
     film["metingen"]["cursor_elleboog"] = yield from shift_rechts(scherm_punt(tuple(ELLEBOOG + Vector((0, -10, 0)))))
     sync("Shift+rechts elleboog", 6)
+    film["metingen"]["elleboog_px"] = round(maat_px(ELLEBOOG))
     yield 0.15
     n_voor = len(delen())
     yield from druk("Elbow")
@@ -543,34 +617,9 @@ def verloop():
     for o in delen():
         o.color = srgb(KLEUR)
     deel("elbow")
-    # label van de elleboog heel in beeld? (rechts van het label moet binnen de weergave vallen)
     pe = scherm_punt(tuple(ELLEBOOG))
     w = rect("WINDOW")
     film["metingen"]["elleboog_scherm"] = [pe, w[0] + w[2]] if pe else None
-    # stap 9 (alleen de stille versie, stil34.py): echte sleep op de schuif "Bend" in het paneel, zodat je het gewricht
-    # ziet buigen (Daan #482: "ik zie geen gewricht"). Bend buigt deel B alleen in de weergave (scharnier_boog.py).
-    if TIJDEN and len(TIJDEN["zinnen"]) >= 9:
-        yield from op(9, 0.2)
-        teken()
-        q = ocr("Bend", niet="range", laatste=True)
-        film["metingen"]["bend_schuif"] = q
-        if q:
-            yield from naar(q[0] - 30, q[1], 0.4)
-            yield 0.1
-            xknop(1, True)
-            film["kliks"].append(round(tijd(), 3))
-            yield 1.0 / FPS
-            yield glij(MUIS["x"] + int(os.environ.get("CJ_BUIG_PX", "230")), MUIS["y"], 1.1, boog=0.05)
-            yield 0.05
-            xknop(1, False)
-            sync("sleep Bend", 9)
-            yield 0.1
-            film["metingen"]["bend_graden"] = round(float(bpy.context.window_manager.cj_scharnier_pose), 1)
-            if film["metingen"]["bend_graden"] < 20:
-                film["vangnet"].append("bend")
-            deel("bend")
-        else:
-            film["vangnet"].append("schuif bend")
     # zin 7: "Print the Fit test strip first": muis naar de knop Fit test: hinge in het paneel (niet klikken)
     yield from op(7, 0.2)
     teken()
@@ -579,25 +628,48 @@ def verloop():
     if q:
         yield from naar(*q, 0.5)
         deel("fit test")
-    # zin 8: rondkijken tot het eind
+    # zin 8 (Daan #486 moet 2): uitzoomen, knie naar het midden, schuin van voren draaien, inzoomen, echte klik op
+    # Exploded view en dan minstens 2,5 s stil op het losse onderbeen met het scharnier
     yield from op(8, -0.3)
+    w = rect("WINDOW")
+    yield from naar(w[0] + w[2] // 2, w[1] + w[3] // 2, 0.3)
+    yield from zoom_hand(ELLEBOOG, int(GROOT * 0.3), 0.5)
+    yield from naar_midden(KNIE, 0.4)
+    rv = gebied_3d()[1].spaces.active.region_3d
+    van = rv.view_rotation.copy()
+    schuin = Quaternion((0, 0, 1), math.radians(float(os.environ.get("CJ_SCHUIN", "-32")))) @ \
+        Quaternion((1, 0, 0), math.radians(74))
+    yield from sleep_middel(-120, -40, 0.6)      # de hand draait; de eindstand ligt vast zodat de knie in beeld blijft
+    van2 = rv.view_rotation.copy()
+    yield anim(0.3, lambda e: setattr(rv, "view_rotation", van2.slerp(schuin, e)))
+    yield 0.35
+    yield from naar_midden(KNIE, 0.3)
+    yield from zoom_hand(KNIE, int(GROOT * 0.85), 0.6)
     if os.environ.get("CJ_UITEEN") == "1":
-        yield from op(8, 2.0)
-        # stille versie: echte klik op Exploded view, dan zie je de delen en het scharnier los (Daan #482: toon het gewricht)
+        yield from op(8, float(os.environ.get("CJ_UITEEN_NA", "6.0")))
         yield from druk("Exploded view")
-        yield 0.5
+        yield 0.3
         film["metingen"]["uit_elkaar"] = bool(sc.click_joints.uit_elkaar)
         if not sc.click_joints.uit_elkaar:
             film["vangnet"].append("exploded view")
-    w = rect("WINDOW")
-    yield from naar(w[0] + int(w[2] * 0.55), w[1] + int(w[3] * 0.55), 0.3)
-    yield from sleep_middel(-150, 0, 2.0)
-    yield 0.2
-    yield from sleep_middel(-110, 0, 1.8)
+        deel("uiteen")
+        # de hand schuift het losse onderbeen met het scharnier naar het midden, dan rust erop (geen draai meer)
+        teken()
+        onder = bpy.context.scene.objects.get("knight_A")
+        if onder is not None:
+            hoeken = [onder.matrix_world @ Vector(h) for h in onder.bound_box]
+            top = max(h.z for h in hoeken)
+            mid = sum(hoeken, Vector()) / 8
+            doel = Vector((mid.x, mid.y, top - 12))
+            film["metingen"]["onderbeen_na"] = [round(v, 1) for v in doel]
+            yield from naar_midden(doel, 0.4, 0.42)
+            q = scherm_punt(tuple(doel))
+            if q:
+                yield from naar(q[0] + 150, q[1] + 220, 0.35)
     if TIJDEN:
         yield from wacht(TIJDEN["lengte"] + 0.2, "eind")
     else:
-        yield 0.3
+        yield 2.5
     deel("eind")
     einde_opname()
     film["metingen"]["delen_na"] = len(delen())
