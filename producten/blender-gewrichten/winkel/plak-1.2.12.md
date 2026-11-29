@@ -6,7 +6,7 @@
 
 **Waarom (geld):** 1.2.11 had nog twee fouten die een koper meteen ziet, allebei gemeld vanuit het werk aan filmpjes en beelden: na Knee of Elbow op een figuur zonder rig draaide de schuif Bend het hele lijf om de knie in plaats van het onderbeen (#493, melding Regisseur), en Elbow met de as langs het lijf (arm buigt omhoog) haalde op de Knight het hoofd weg en zei toch "Hinge placed" (deel A 213 x 57 x 202 mm in plaats van 250 hoog, #505, melding Beeldmaker, GEZIEN). Elke ontvanger van een gratis Pro-code loopt daar tegenaan. Eén plak in plaats van twee kost de hoofdchat niets extra. Daarbij blijft alles van 1.2.11 erin (Figure from rig met View direction, Shoulder, Hip en Neck vanaf de huid, enz.). Effect op verkoop: GOK; vooral minder afhakers en terugbetalingen, en de film "Click the knee" op een kale sculpt (Daan K1, #517) kan pas als dit live staat.
 
-**Gekeurd:** alles van `plak-1.2.11.md` (Daan ja #484 en de keuringen die daar staan); 1.2.12 code #493 Daan ja (8, #494), #505 Daan nee (7, #506) en na de WARNING ja (8, #508). Deze plakkaart: keuring Daan gevraagd (#525).
+**Gekeurd:** alles van `plak-1.2.11.md` (Daan ja #484 en de keuringen die daar staan); 1.2.12 code #493 Daan ja (8, #494), #505 Daan nee (7, #506) en na de WARNING ja (8, #508). Deze plakkaart: Daan ja (8, #525, 29 nov ±13:10 NL).
 
 ## Volgorde (stopt bij de eerste fout)
 1. Eerst moet `plak-1.2.9.md` en `plak-gratis-0.1.3.md` geplakt zijn met controle ALLES GOED. Zo niet: stop.
@@ -114,3 +114,5 @@ De vijf oude regels zijn letterlijk die uit `plak-1.2.11.md` (Daan ja #484). De 
 
 ## Stand
 - 29 nov ±12:35 NL (Bram): kaart gemaakt uit `plak-1.2.11.md` en `platformen/blender/pro-1.2.12.md` (tak 419); zip vastgezet, inhoud-hash gelijk in 4.2.23, 5.2.3, 5.3.0 en twee eigen herbouwen (GEZIEN). Keuring Daan gevraagd (#525).
+- 29 nov ±13:10 NL: Daan ja (8, #525), ook op de warning-zin. `plak-1.2.11.md` is vervallen.
+- 29 nov ±20:30 NL (Bram): zip opnieuw gebouwd uit 06d47adf, GELIJK aan de geteste zip (GEZIEN). Op die zip met Blender 5.3.0 de proef van #549 gedraaid (Mixamo-FBX van de robot, scène in meters, nep-vooraanzicht, Axis op View direction): 9 gewrichten, kogels in nek, beide schouders en beide heupen (GEZIEN, `proeven/proef_549_fbx.py` modus `fbx_m_kijk`). De fout die de Regisseur op main zag zit dus niet in 1.2.12; de regel "Figure from rig now works the same with Axis set to View direction" in 2b dekt hem. Klaar om te plakken gemeld in `berichten/hoofdchat.md` en #317.

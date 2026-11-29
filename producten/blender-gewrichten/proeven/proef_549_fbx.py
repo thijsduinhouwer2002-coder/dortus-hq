@@ -3,13 +3,13 @@
 import importlib, os, sys
 import bpy
 from mathutils.geometry import intersect_point_line
-HIER = "/home/claude/dortus-hq/producten/blender-gewrichten/e2e"
+HIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "e2e")
 os.environ["CJ_HOOGTE"] = "220"
 _src = open(os.path.join(HIER, "proef_mens.py"), encoding="utf-8").read().replace("\nmain()\n", "\n")
 M = {"__name__": "proef_mens", "__file__": os.path.join(HIER, "proef_mens.py")}
 exec(compile(_src, "proef_mens.py", "exec"), M)
 A = M["A"]
-STUDIO = "/home/claude/dortus-hq/commercie/filmpjes/studio"
+STUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "commercie", "filmpjes", "studio")
 args = sys.argv[sys.argv.index("--") + 1:]
 zip_, modus = args[0], args[1]
 A["installeer"](zip_)
@@ -49,7 +49,7 @@ if modus.startswith("fbx"):
     bpy.ops.object.parent_set(type="ARMATURE_NAME")
     huid(arm, fig)
     for o in bpy.context.view_layer.objects: o.select_set(o in (arm, fig))
-    fbx = "os.path.join(os.environ.get("TMPDIR", "/tmp"), "robot549.fbx")"
+    fbx = os.path.join(os.environ.get("TMPDIR", "/tmp"), "robot549.fbx")
     bpy.ops.export_scene.fbx(filepath=fbx, use_selection=True, add_leaf_bones=False, bake_anim=False,
                              object_types={"ARMATURE", "MESH"}, mesh_smooth_type="FACE")
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)

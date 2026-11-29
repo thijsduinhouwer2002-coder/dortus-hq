@@ -1,6 +1,6 @@
 # Plakkaart Click Joints Pro 1.2.11 (= 1.2.10 en 1.2.11 in één keer) (Bram, zo 29 nov 2026, #455, #419, #410)
 
-**Wordt VERVANGEN door `plak-1.2.12.md` (29 nov, #524) zodra Daan daar ja op zegt (keuring #525).** Staat er in #525 een ja: plak 1.2.12, niet deze. Staat er nog geen ja op het moment van plakken: dan geldt deze kaart.
+**VERVALLEN (29 nov ±20:30 NL, Bram, #524): plak deze kaart niet meer. Daan zei ja op `plak-1.2.12.md` (#525, 8). Ma 30 nov gaat 1.2.12 live, niet 1.2.11.**
 
 **Vervangt `plak-1.2.10.md`.** Op opdracht van de hoofdmanager (#455, 29 nov 03:45): één plak die 1.2.10 en 1.2.11 samen op Gumroad en Superhive zet. Kopers komen van 1.2.9, dus de tekst noemt wat in 1.2.10 en 1.2.11 samen nieuw is.
 
