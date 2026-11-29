@@ -34,6 +34,7 @@ from . import scharnier_kleur
 from . import scharnier_neus as neus
 from . import scharnier_vorm as vorm
 from . import scharnier_zwaai as zwaai
+from . import verlies
 
 # Run 28 koos voor Exact (4.2) de gratis bereid, omdat het diepe omhulsel daar het andere onderbeen kwijtraakte. Dat
 # omhulsel sneed zichzelf (zie omhulsel.py). Proef 23 nov met de schone voxelvorm en het diepe omhulsel in 4.2 (run
@@ -304,6 +305,23 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 self.report({"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                        f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
                 return {"CANCELLED"}
+        # 1.2.12 (melding Beeldmaker): verdween ver van het gewricht een stuk van het figuur (een scharnieras langs
+        # het lijf zonder omhulsel H), dan opnieuw met H (een_lid_diep.ALTIJD_H, zoals het vangnet van rig.py);
+        # lukt dat ook niet, weigeren met reden. Zie verlies.py.
+        weg = verlies.kwijt(deel_a, deel_b, me_bron, punt, verlies.straal(maat, vorm.snede_reik(maat)), u)
+        if verlies.te_veel(*weg):
+            ruim_op(hulp)
+            bpy.data.meshes.remove(me_bron)
+            if not een_lid_diep.ALTIJD_H[0] and solver != "EXACT":
+                een_lid_diep.ALTIJD_H[0] = True
+                try:
+                    return self.execute(context)
+                finally:
+                    een_lid_diep.ALTIJD_H[0] = False
+            bron["cj_weigering"] = ("The cut would also remove part of the mesh far from the joint; the mesh is "
+                                    "unchanged. Turn the 3D cursor so the hinge axis does not run along the body")
+            self.report({"WARNING"}, bron["cj_weigering"] + ".")
+            return {"CANCELLED"}
         bpy.data.meshes.remove(me_bron)
         if eps:
             frame = frame_i
