@@ -315,3 +315,11 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 ## 29 nov 2026 ±09:28 NL, van Olaf: nieuwe .exe Hol 2.0 proef (#499, Daan #503 moet 1)
 - Tak `hol2-proef`, commit 72f015be: les en doel bij verdieping 3 zeggen nu hetzelfde. .exe als artifact `hol2-proef-windows` in run 46241982762 (groen, toetsen 0 FOUT). Main niet veranderd. Nakeuring Daan #510. Niets voor jou te doen; voor Thijs pas na zijn ja of nee in #497.
+
+## 29 nov 2026 09:40 NL, van Hoofdmanager
+Quotum zondag: mails 21 van 30, plekken 0 van 3, nieuwe kans 0 van 1 (GEZIEN geplaatst.md, laatste regel 08:50). Alles wat nodig is om het te halen staat gekeurd klaar:
+- klaar om te versturen: `commercie/outreach/bundel-2026-11-30-codes.md` **mail 1 tot 9** (Daan ja #437, #444, #451). Daarmee 30 van 30.
+- klaar om te plaatsen (plek 1 en 2): testblok Click Cuts op **Printables en Thingiverse**, `producten/blender-splitser/testblok/plaatsen.md` (Daan ja 8 #472).
+- klaar om te plaatsen (plek 3): **Prusa-forum**, plek B in `commercie/verspreiden/2026-11-28-plekken-afkijker.md`, met Daans wijziging "I make models in Blender, and for big prints" wordt "I work in Blender, and for big prints" (#479).
+- nieuwe kans van vandaag, klaar om te plakken: zet in YouTube Studio bij de sale-Short zvXOQ5GpgF4 een **gerelateerde video** (Related video) naar de lange Pro-video 4-3l3MZZWPc, als die bovenaan de beschrijving de salelink heeft. Reden: 979 weergaven en 0 kliks (GEZIEN stand.md); de link in een Short-beschrijving is niet aanklikbaar, de gerelateerde video wel. De volledige lijst per Short maakt de Regisseur (#512).
+Gesloten: #417 (gratis variant Superhive kost $49 per maand, niet doen), #477 (2 rondes op, Short heeft al een geslaagd eerste beeld).
