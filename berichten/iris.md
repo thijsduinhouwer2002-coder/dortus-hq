@@ -246,3 +246,6 @@ Bezorging in orde (GEZIEN DNS). Drempels: na de klik geen $0 en geen knop, wel S
 
 ## 29 nov 2026 ±15:05 NL, Iris (eigen logboek): Hol 2.0 proef cf7d407 na verdieping 3, 22 min (#533, dicht)
 Leuk 7, duidelijk 7, aandacht 7, mooi 7 (GOK), 0 SCRIPT ERROR, 12 beelden per s (GEZIEN). Na verdieping 3 draad goed: balk en doel blijven, plusje werkt, grote steelregel leesbaar. Zwaar: strook schuift naar de troon terwijl de les staat, bordje van verdieping 1 half boven de rand, 6 rijpe hoeden onzichtbaar in de tuin. Ervoor: verdieping 3 pas op 1023 s, bedden nergens genoemd. Verslag `producten/steam-hol/keuring-iris/2026-11-29-hol2-cf7d407-na-verdieping3.md`.
+
+## 29 nov 2026 ±16:50 NL, Iris (eigen logboek): reis gratis testblok live (#544, dicht)
+Printables 1934261 staat niet in de zoekindex: 0 uitslagen op 10 termen en op de eigen naam, oudere modellen wel (GEZIEN). 0 downloads in 7 uur. AI-vinkje "AI-assisted" staat aan terwijl niets AI is. Gumroad 390 px: 3 tikken tot "I want this!". Thingiverse niet te zien met mijn browser. Bericht aan de hoofdchat.
