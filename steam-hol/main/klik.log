@@ -1,31 +1,30 @@
-HOL balk gestart, pid 1256, hoogte 96
+HOL balk gestart, pid 3352, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1795946783
+HOL zaad 1795948133
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Siem)
-HOL held binnen: Siem
+HOL begin: vallen (Tibbe)
+HOL held binnen: Tibbe
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Siem is here for your gold.
+HOL kroniek 2.5 (wacht 0.5): Tibbe knocks first. Polite.
 HOL klik op (200, 90): niets
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Siem is here for your gold.
-HOL kroniek 7.0 (wacht 0.0): Siem left gold and one boot. +9
+HOL kroniek zelfde held vervangen: Tibbe knocks first. Polite.
+HOL kroniek 7.0 (wacht 0.0): Tibbe left gold and one boot. +9
 HOL zicht 7.0 0
-HOL begin: opgegeten (Rik)
-HOL held binnen: Rik
-HOL zicht 7.5 1
+HOL begin: opgegeten (Geert)
+HOL held binnen: Geert
+HOL zicht 8.2 1
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
 HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
-HOL leven goudstof t=9.5 x=324 y=30
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=2654
-HOL kroniek vervallen 10.5: Rik says this is a quick one.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=85 script_ms=687
-HOL leven stofje t=21.9 x=184 y=26
-HOL reeks 2 (+0, t 23.8)
-HOL kroniek 23.8 (wacht 0.0): Gloop ate Rik. Kept the crown. +9
-HOL zicht 23.9 0
-HOL einde na 25 s, fps=24, goud=38, terugkomers=0
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=136 script_ms=2740
+HOL kroniek vervallen 11.3: Geert read about you in a tavern.
+HOL leven stofje t=11.8 x=184 y=26
+HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=658
+HOL reeks 2 (+0, t 24.5)
+HOL kroniek 24.5 (wacht 0.0): Gloop ate Geert. Kept the crown. +9
+HOL zicht 24.5 0
+HOL einde na 25 s, fps=15, goud=38, terugkomers=0
