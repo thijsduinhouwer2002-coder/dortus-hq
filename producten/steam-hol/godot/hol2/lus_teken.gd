@@ -90,7 +90,12 @@ static func muis_houdt_bordje(s, wp: Vector2) -> bool:
 		return bed_rect(s, m.plek).grow(1).has_point(wp)
 	if m.plek.get("gloop", false):
 		return MUIS.op_plus(s, wp) or MUIS.op_troon(s, wp)
-	return plek_rect(s, m.plek).grow(1).has_point(wp)
+	var pr := plek_rect(s, m.plek)
+	if pr.grow(1).has_point(wp):
+		return true
+	# Iris #565: staat het bordje onder de val, dan houdt ook de strook over de vloerbalk ertussen het open
+	var mr := menu_rect(s)
+	return mr.position.y > pr.end.y and Rect2(pr.position.x - 1.0, pr.end.y, pr.size.x + 2.0, mr.position.y - pr.end.y).has_point(wp)
 
 # De vier stroken van het les-kader: KADER spelpx breed, net buiten het doel.
 static func les_kader(doel: Rect2) -> Array:

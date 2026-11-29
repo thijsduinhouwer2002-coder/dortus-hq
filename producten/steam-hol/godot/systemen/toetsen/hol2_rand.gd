@@ -46,6 +46,19 @@ static func toets(t, k, lus) -> void:
 		and r.position.y > pr.end.y, "bordje van verdieping 1 bij de troon: onder de val, helemaal in beeld (y %d tot %d, beeld %d tot %d; was %d)" % [r.position.y, r.end.y, rust, rust + 120, boven.position.y])
 	t.ok(LUS_T.muis_houdt_bordje(s, LUS_T.cel_rect(s, 0).get_center()) and LUS_T.muis_houdt_bordje(s, pr.get_center()),
 		"bordje eronder: muis op het bordje of de val houdt het open")
+	# Iris #565: de muis gaat recht omlaag van de val naar het bordje, door het gaatje over de vloerbalk; elke stap houdt het open
+	var gat_dicht := true
+	var y0: int = int(pr.position.y)
+	while y0 <= int(r.end.y) - 1:
+		var mp := Vector2(pr.get_center().x, y0 + 0.5)
+		if not LUS_T.muis_houdt_bordje(s, mp):
+			gat_dicht = false
+			t.ok(false, "muis op %d,%d tussen val (tot %d) en bordje (vanaf %d) houdt het bordje niet open" % [int(mp.x), int(mp.y), int(pr.end.y), int(r.position.y)])
+			break
+		y0 += 1
+	if gat_dicht:
+		t.ok(true, "muis recht omlaag van val naar bordje (y %d tot %d) houdt het bordje elke stap open" % [int(pr.position.y), int(r.end.y)])
+	t.ok(not LUS_T.muis_houdt_bordje(s, Vector2(pr.position.x - 30.0, pr.end.y + 2.0)), "naast de val op de vloerbalk houdt het bordje niet open")
 	lus.menu = {}
 	# tuinwijzer: twee rijpe hoeden in het eerste bed
 	var bed: Dictionary = k.bedplekken.filter(func(b): return b.bed)[0] if k.bedplekken.any(func(b): return b.bed) else k.bedplekken[0]

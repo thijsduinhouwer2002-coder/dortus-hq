@@ -25,3 +25,7 @@ De 11 van main en toets_hol2: 0 FOUT (GEZIEN, lokaal Godot 4.3 Linux). Nieuw: `s
 ## Nakeuring Daan #552 (moet 1)
 
 De klik op de tuinwijzer liep niet door de echte invoer: alleen de toets riep `TUINW.klik` aan, en in het spel viel de klik door naar het hol. Nu staat `TUINW.klik(self, event.position)` in `_unhandled_input` na de stuurknop en de pijltjes en vóór `_klik(p)`. Nieuwe toetsregel in `hol2_rand.gd`: een echt `hol2.gd` (niet in de boom) krijgt een `InputEventMouseButton` op het plaatje en de strook moet naar de tuin. Met de regel in `hol2.gd` weggehaald wordt die toets rood ("schuift naar de tuin (48)", GEZIEN); met de regel erin 0 FOUT. Alle 12 toetsen 0 FOUT (GEZIEN, Godot 4.3 Linux).
+
+## Iris #565: muis door het gaatje tussen val en bordje
+
+Staat het bordje van verdieping 1 onder de val (strook bij de troon), dan lag er tussen het klikvak van de val (tot y 71) en het bordje (vanaf y 74) een strook van 3 spelpx over de vloerbalk waar de muis het bordje niet openhield (GEZIEN: nieuwe toetsregel rood op 188,71). Na 5 s zonder houden sloot het bordje, en een klik daarna ging naar het hol. Of dat precies Iris' klik op 69,1 s was, is een GOK: het bordje ging open op 60,8 s, 8,3 s ervoor. Nu houdt ook die strook (zo breed als de val plus 1 aan elke kant) het bordje open; naast de val op de balk niet. Toetsregels in `hol2_rand.gd`: muis recht omlaag van val naar bordje, elke spelpx houdt het open; naast de val niet. 12 toetsen 0 FOUT (GEZIEN, Godot 4.3 Linux).
