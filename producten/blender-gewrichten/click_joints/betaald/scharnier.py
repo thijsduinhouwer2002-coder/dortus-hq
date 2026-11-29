@@ -306,22 +306,16 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                                        f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
                 return {"CANCELLED"}
         # 1.2.12 (melding Beeldmaker): verdween ver van het gewricht een stuk van het figuur (een scharnieras langs
-        # het lijf zonder omhulsel H), dan opnieuw met H (een_lid_diep.ALTIJD_H, zoals het vangnet van rig.py);
-        # lukt dat ook niet, weigeren met reden. Zie verlies.py.
-        weg = verlies.kwijt(deel_a, deel_b, me_bron, punt, verlies.straal(maat, vorm.snede_reik(maat)), u)
-        if verlies.te_veel(*weg):
-            ruim_op(hulp)
-            bpy.data.meshes.remove(me_bron)
-            if not een_lid_diep.ALTIJD_H[0] and solver != "EXACT":
-                een_lid_diep.ALTIJD_H[0] = True
-                try:
-                    return self.execute(context)
-                finally:
-                    een_lid_diep.ALTIJD_H[0] = False
-            bron["cj_weigering"] = ("The cut would also remove part of the mesh far from the joint; the mesh is "
-                                    "unchanged. Turn the 3D cursor so the hinge axis does not run along the body")
-            self.report({"WARNING"}, bron["cj_weigering"] + ".")
-            return {"CANCELLED"}
+        # het lijf zonder omhulsel H), dan opnieuw met H (een_lid_diep.ALTIJD_H, zoals het vangnet van rig.py).
+        # Lukt dat niet, dan de snede zoals voor 1.2.12 (nooit slechter dan nu live). Zie verlies.py.
+        if not verlies.ZONDER[0] and solver != "EXACT":
+            weg = verlies.kwijt(deel_a, deel_b, me_bron, punt, verlies.straal(maat, vorm.snede_reik(maat)), u)
+            if verlies.te_veel(*weg):
+                ruim_op(hulp)
+                bpy.data.meshes.remove(me_bron)
+                if verlies.MET_H[0]:  # ook met H een stuk kwijt: de aanroeper valt terug op de oude snede
+                    return {"CANCELLED"}
+                return verlies.opnieuw(self, context)
         bpy.data.meshes.remove(me_bron)
         if eps:
             frame = frame_i
