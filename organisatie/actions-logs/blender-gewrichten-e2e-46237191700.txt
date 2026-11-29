@@ -1,0 +1,613 @@
+# gemaakt: 2026-11-29T07:27:18Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 46237191700 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46237191700
+# commit: e7a64b03 tak claude/blender-419 gestart door push
+# mislukte stappen: e2e (4.2.23): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (5.3.0): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (5.2.3): Betaalde build (twee zips uit één bron, weigering naast de gratis)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 614 regels) =====
+[cj-betaald] OK afstand: deel van een scharnier draagt cj_scharnieren met zijn snijpunt [0.0] [0.0]
+Timer 'STL Export' took 0.36 ms
+Timer 'STL Export' took 0.36 ms
+Timer 'STL Export' took 0.44 ms
+Timer 'STL Export' took 0.38 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.42 ms
+Timer 'STL Export' took 0.54 ms
+Timer 'STL Export' took 0.42 ms
+Timer 'STL Export' took 0.47 ms
+Timer 'STL Export' took 0.41 ms
+Timer 'STL Export' took 0.45 ms
+Timer 'STL Export' took 0.38 ms
+Timer 'STL Export' took 0.43 ms
+Timer 'STL Export' took 0.42 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.39 ms
+Warning: Too close to another joint (keep 17 mm apart).
+[cj-betaald] METING afstand (a1) kogel op 16.448 mm van het scharnier: uitslag={'CANCELLED'}, cj_te_dicht_mm=17, nieuw []
+[cj-betaald] OK afstand (a1): kogel 16.448 mm van het scharnier (grens - 0,2) geweigerd met keep 17 mm kreeg 17, nieuw 0
+[cj-betaald] OK afstand (a1): melding precies 'Too close ...'
+[cj-betaald] OK afstand (a1): beide delen van het scharnier heel
+Info: Joint placed. Good fit. 0.57 s.
+[cj-betaald] METING afstand (a1) kogel op 16.848 mm van het scharnier: uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s1_B_A', 's1_B_B']
+[cj-betaald] OK afstand (a1): kogel 16.848 mm van het scharnier (grens + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (a1): deel A van de kogel (kant van het scharnier) erft het scharnier, deel B niet A [0.0] B []
+[cj-betaald] OK afstand (a1): deel A van het scharnier heel
+[cj-betaald] METING afstand (a2): grens komkant 12.548 mm, N 13
+Warning: Too close to another joint (keep 13 mm apart).
+[cj-betaald] METING afstand (a2) scharnier op 12.348 mm van het kogelmidden: uitslag={'CANCELLED'}, cj_te_dicht_mm=13, nieuw []
+[cj-betaald] OK afstand (a2): scharnier 12.348 mm van de kogel (grens - 0,2) geweigerd met keep 13 mm kreeg 13, nieuw 0
+[cj-betaald] OK afstand (a2): melding precies 'Too close ...'
+[cj-betaald] OK afstand (a2): beide delen van de kogel heel
+Info: Hinge placed. Bends 0° to 115°. 0.691 s.
+[cj-betaald] METING afstand (a2) scharnier op 12.748 mm van het kogelmidden: uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s2_B_A', 's2_B_B']
+[cj-betaald] OK afstand (a2): scharnier 12.748 mm van de kogel (grens + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (a2): deel A van de kogel heel
+[cj-betaald] OK afstand (a2): kom heel (geen nieuwe hoekpunten binnen r + s + 0,45 mm) 0 nieuw
+Info: Hinge placed. Bends 0° to 115°. 0.588 s.
+Info: Hinge placed. Bends 0° to 115°. 0.639 s.
+[cj-betaald] OK afstand (b): tweede scharnier op 43.394 mm geplaatst {'FINISHED'}
+[cj-betaald] METING afstand (b): reik 10.348 mm, cj_scharnieren s3_A [0.0], s3_B_A [0.0, 43.394], s3_B_B [43.394], cj_snijpunt middendeel 43.394
+[cj-betaald] OK afstand (b): middendeel draagt beide snijpunten [0.0, 43.394]
+[cj-betaald] OK afstand (b): buitenste deel alleen het tweede [43.394]
+[cj-betaald] OK afstand (b): oude enkele sleutel cj_snijpunt blijft (laatste scharnier) 43.394003
+[cj-betaald] OK afstand (b): deel met alleen de oude sleutels telt als een scharnier [(Vector((1.0, 2.0, 3.0)), 4.0, 0.5)]
+Warning: There is already a hinge here. Undo first, or use Flip bend in the Redo panel right after placing.
+[cj-betaald] OK afstand (b): derde scharnier op 0,5 mm (bij het eerste, niet het laatste): 'already a hinge here' {'CANCELLED'} nieuw 0
+Warning: Too close to another joint (keep 21 mm apart).
+[cj-betaald] METING afstand (b) derde scharnier op x=20.497 mm (tot het tweede 22.897 mm): uitslag={'CANCELLED'}, cj_te_dicht_mm=21, nieuw []
+[cj-betaald] OK afstand (b): derde scharnier op 20.497 mm (2 reik - 0,2 van het eerste) geweigerd met keep 21 mm kreeg 21, nieuw 0
+[cj-betaald] OK afstand (b): melding precies 'Too close ...'
+Info: Hinge placed. Bends 0° to 115°. 0.696 s.
+[cj-betaald] METING afstand (b) derde scharnier op x=20.897 mm (tot het tweede 22.497 mm): uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s3_B_A_A', 's3_B_A_B']
+[cj-betaald] OK afstand (b): derde scharnier op 20.897 mm (2 reik + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (b): nieuwe delen erven de juiste punten (A: eerste en derde, B: derde en tweede) A [0.0, 20.897] B [20.897, 43.394]
+[cj-betaald] OK afstand (b): de andere delen (s3_A en het buitenste) heel en onveranderd
+[cj-betaald] OK paneel zonder rig: geen Figure from rig bovenaan
+[cj-betaald] paneel: Rig found: paneel_rig | click_joints.figuur_uit_rig | More bones (ankles too) | 1  Place | Mesh: paneel_lijf | Mesh is 0.02 mm in size | Expected 5 to 500 mm: is the unit right? | Convert to mm | Shift + right click sets the 3D cursor | as_bron | Check mesh | 2  Joint | soort | kogel_mm | kogel_auto | speling_mm | Not sure? Print a fit test first: | Fit test: ball | Fit test: hinge | Place joint | Or a hinge that bends up to: | 90° | 115° | 135° | cj_flip_bend | uit_elkaar | 3  Fit and export | No joint yet | exportmap | formaat | Export STL
+[cj-betaald] OK paneel met rig: Figure from rig vóór stap 1 (0, 3)
+[cj-betaald] OK paneel met rig: grote knop Figure from rig bovenaan (1)
+[cj-betaald] OK paneel: proefstrip in stap 2 tussen Clearance en Place joint (15, 16, 19)
+[cj-betaald] OK paneel: scharnier in stap 2 onder Place joint, vóór stap 3 (19, 20, 26)
+[cj-betaald] OK paneel: niets van Pro meer onder Export
+[cj-betaald] OK beoordelen: Pro wijst naar Superhive en Gumroad
+[cj-betaald] OK beoordelen: gratis wijst naar Blender Extensions
+[cj-betaald] OK beoordelen: niet zonder goed resultaat
+[cj-betaald] OK beoordelen: Good fit telt
+[cj-betaald] OK beoordelen: nog niet vóór een export (issue 100)
+[cj-betaald] OK beoordelen: wel na Good fit en export
+[cj-betaald] OK beoordelen: regel en twee knoppen boven Report a problem [('label', 'Happy with it? Leave a rating:'), ('op', 'Superhive'), ('op', 'Gumroad'), ('op', ''), ('op', 'click_joints.meld')]
+[cj-betaald] OK beoordelen: winkels en kruisje gaan via click_joints.beoordeel (onthoudt de klik) ['click_joints.beoordeel', 'click_joints.beoordeel', 'click_joints.beoordeel', 'click_joints.meld']
+[cj-betaald] OK beoordelen: kruisje werkt {'FINISHED'}
+[cj-betaald] OK beoordelen: na een klik weg, Report a problem blijft [('op', 'click_joints.meld')]
+[cj-paneel] merkje: /tmp/cj_betaald/extensions/.user/user_default/click_joints/rating_asked
+[cj-betaald] OK beoordelen: ook in een ander bestand weg (merkje in de extensiemap) /tmp/cj_betaald/extensions/.user/user_default/click_joints/rating_asked
+[cj-betaald] OK scharnier geplaatst: stap 3 zegt Hinge placed (23, 25)
+Info: Joint placed. Good fit. 0.567 s.
+Info: Shoulder: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel SHOULDER na Shift-klik op de huid: geplaatst {'FINISHED'} punt (20.0, -17.99, 0.37) passing groen
+[cj-betaald] OK kogel SHOULDER: as langs het lid naar het eind (< 3 graden van +X) as (1.0, -0.0, 0.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel SHOULDER: snijpunt in het midden van het lid (< 0.5 mm) snijpunt (20.01, -0.0, 0.0)
+[cj-betaald] OK kogel SHOULDER: deel B is het eind van het lid A (96, 36, 36) B (28, 36, 36)
+Info: Joint placed. Good fit. 0.572 s.
+Info: Hip: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel HIP na Shift-klik op de huid: geplaatst {'FINISHED'} punt (20.0, -17.99, 0.37) passing groen
+[cj-betaald] OK kogel HIP: as langs het lid naar het eind (< 3 graden van +X) as (1.0, -0.0, 0.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel HIP: snijpunt in het midden van het lid (< 0.5 mm) snijpunt (20.01, -0.0, 0.0)
+[cj-betaald] OK kogel HIP: deel B is het eind van het lid A (96, 36, 36) B (28, 36, 36)
+Info: Joint placed. Good fit. 0.872 s.
+Info: Shoulder: ball, ±20°. Axis turned along the limb (you look at it from the side).
+[cj-betaald] OK kogel SHOULDER met de cursor binnen het lid, vooraanzicht: geplaatst {'FINISHED'} passing groen
+[cj-betaald] OK kogel SHOULDER binnen: as langs het lid naar het eind (< 3 graden van +X), punt blijft as (1.0, -0.0, 0.0) snijpunt (20.01, -4.0, 3.0) bijgesteld 'Axis turned along the limb (you look at it from the side)'
+[cj-betaald] OK kogel SHOULDER binnen: geen voor- en achterhelft, deel B is het eind van het lid A (81, 36, 36) B (44, 36, 36)
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-betaald] OK Place joint met de cursor binnen het lid: punt en as zoals de kern (kijkrichting) {'FINISHED'} as (0.0, 1.0, 0.0) snijpunt (20.0, -3.99, 3.0)
+Info: Joint placed. Good fit. 0.867 s.
+Info: Shoulder: ball, ±20°.
+[cj-betaald] OK kogel SHOULDER binnen, je kijkt langs het lid: as blijft de kijkrichting {'FINISHED'} as (1.0, 0.0, 0.0)
+Info: Joint placed. Good fit. 0.603 s.
+Info: Neck: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel NECK na Shift-klik op de nek: geplaatst, Good fit {'FINISHED'} punt (0.37, -11.99, 40.0) passing groen
+[cj-betaald] OK kogel NECK: as omhoog langs de nek (< 3 graden van +Z) as (-0.0, -0.0, 1.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel NECK: snijpunt in het midden van de nek (< 0.5 mm) en in de nek (z 30 tot 50) snijpunt (0.0, -0.0, 40.01)
+[cj-betaald] OK kogel NECK: deel B is het hoofd (boven, kleiner dan het lijf) A (60, 60, 97) B (44, 44, 49)
+Info: Hinge placed. Bends 0° to 135°. 0.588 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.57 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.4, 0.0, -97.3): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.559 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.0, 0.3, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.571 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elbow met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 90°. 0.903 s.
+Info: Ankle: hinge, 0–90°.
+[cj-betaald] OK ankle met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Warning: Put the 3D cursor inside the mesh to place a hinge.
+Error: Put the 3D cursor inside the mesh to place a hinge
+[cj-betaald] OK knie met de cursor buiten het been: geen gewricht {'CANCELLED'} Error: Put the 3D cursor inside the mesh to place a hinge
+Warning: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body.
+Error: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body
+[cj-betaald] melding: Error: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body
+
+[cj-betaald] FOUT knie cursor-Z naar het lijf: scharnier geplaatst {'CANCELLED'}
+Warning: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body.
+Error: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body
+[cj-betaald] melding: Error: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body
+
+[cj-betaald] FOUT knie cursor-Z naar het eind: scharnier geplaatst {'CANCELLED'}
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/test_betaald.py", line 87, in main
+    toetsen_elleboog_lijf.toets(stap, eigen)  # 1.2.12 (Beeldmaker 29 nov): Elbow haalt niets ver weg (hoofd Knight)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_elleboog_lijf.py", line 84, in toets
+    stl, gew = _knight()
+               ^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_elleboog_lijf.py", line 30, in _knight
+    with open(os.path.join(map_, "gewrichten.json")) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cj_knight_nmg4f5hq/gewrichten.json'
+Warning: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body.
+Error: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body
+[cj-betaald] melding: Error: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body
+
+[cj-betaald] FOUT knie na Shift-klik op de huid: scharnier geplaatst {'CANCELLED'}
+Warning: The cut would also remove part of the mesh far from the joint; the mesh is unchanged. Turn the 3D cursor so the hinge axis does not run along the body.
+[cj-betaald] FOUT knie Place hinge (geen preset), cursor-Z naar het lijf: scharnier geplaatst {'CANCELLED'}
+[cj-betaald] FOUT toetsen elleboog niets ver weg liepen zonder fout
+[cj-betaald] OK maat 238000.0 mm leest als '238,000' (zonder e+), gekregen '238,000'
+[cj-betaald] OK maat 80000.0 mm leest als '80,000' (zonder e+), gekregen '80,000'
+[cj-betaald] OK maat 2500.0 mm leest als '2,500' (zonder e+), gekregen '2,500'
+[cj-betaald] OK maat 238.0 mm leest als '238' (zonder e+), gekregen '238'
+[cj-betaald] OK maat 12.5 mm leest als '12.5' (zonder e+), gekregen '12.5'
+[cj-betaald] OK maat 0.08 mm leest als '0.08' (zonder e+), gekregen '0.08'
+[cj-betaald] OK maat 2e-05 mm leest als 'less than 0.0001' (zonder e+), gekregen 'less than 0.0001'
+[cj-betaald] OK Pro omhult schaal.maat_mm zolang hij aan staat
+[cj-betaald] OK paneel zegt de maat zonder e+: 'Mesh is 238,000 mm in size' Mesh is 238,000 mm in size
+[cj-betaald] OK waarschuwing en knop Convert to mm staan er nog
+Info: Unit scale 0.001: the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK Convert to mm werkt en zegt 'was 238,000 mm': {'FINISHED'} [238000.0, 238.0000113043934] '238,000' the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK betaalde omhult gewricht.te_dicht en gewricht.markeer zolang hij aan staat
+[cj-betaald] OK betaalde omhult gewricht.as_en_punt zolang hij aan staat (issue 410)
+[cj-betaald] OK andere_versies ziet gratis naast betaald
+[cj-betaald] OK andere_versies negeert zichzelf en andere add-ons
+[cj-betaald] OK betaalde omhult addon_utils.enable zolang hij aan staat
+[cj-betaald] OK uitzetten zet addon_utils.enable terug
+[cj-betaald] OK uitzetten zet gewricht.te_dicht en gewricht.markeer terug
+[cj-betaald] OK uitzetten zet gewricht.as_en_punt terug
+Info: Added User Repository "cj_gratis"
+STATUS Installed "click_joints"
+[cj-betaald] OK gratis staat aan in eigen repository ['bl_ext.cj_gratis.click_joints']
+Click Joints: Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis aan, dan Pro aan: Pro staat aan, gratis uit ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (a) geen foutmelding bij aanzetten
+[cj-betaald] OK (a) melding: gratis uitgezet Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis ook uit de voorkeuren (blijft uit na herstart)
+[cj-betaald] OK (a) gratis is niet verwijderd (zit nog in zijn repository)
+[cj-betaald] OK (a) Pro werkt (scharnier, paneel, scene.click_joints, omhulsel)
+[cj-betaald] OK (a) regel in het paneel bovenaan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (a) winkellinks van Pro (Superhive en Gumroad)
+[cj-betaald] OK (a) paneel toont de regel als eerste [('label', 'Free Click Joints was turned off; Pro includes everything in it.'), ('label', '1  Place'), ('label', 'Mesh: Cube')]
+Click Joints: Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) betaald aan, dan gratis: betaalde is uit ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) gratis staat aan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) weigermelding gegeven Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) gratis werkt (operators, paneel, scene.click_joints)
+[cj-betaald] OK (b) gratis vraagt om een beoordeling op Blender Extensions (issue 70)
+[cj-betaald] OK (b) betaald uit: zijn winkellinks zijn teruggezet
+[cj-betaald] OK (b) omhulsel opgeruimd
+[cj-betaald] OK (b) betaald uit: regel van de overname weg (GRATIS_UIT leeg) []
+[cj-betaald] OK (b) gratis instelling leesbaar
+[cj-betaald] OK (b) gratis weer uit, dan kan betaald weer aan ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (b) betaald werkt weer
+[cj-betaald] OK (b) betaald weer aan: Superhive en Gumroad
+[cj-betaald] klaar: 5 FOUT
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 635 regels) =====
+[cj-betaald] OK afstand: deel van een scharnier draagt cj_scharnieren met zijn snijpunt [0.0] [0.0]
+Timer 'STL Export' took 0.91 ms
+Timer 'STL Export' took 0.83 ms
+Timer 'STL Export' took 1.04 ms
+Timer 'STL Export' took 0.84 ms
+Timer 'STL Export' took 1.05 ms
+Timer 'STL Export' took 1.05 ms
+Timer 'STL Export' took 1.06 ms
+Timer 'STL Export' took 0.95 ms
+Timer 'STL Export' took 1.03 ms
+Timer 'STL Export' took 0.93 ms
+Timer 'STL Export' took 1.00 ms
+Timer 'STL Export' took 0.95 ms
+Timer 'STL Export' took 1.00 ms
+Timer 'STL Export' took 0.93 ms
+Timer 'STL Export' took 0.98 ms
+Timer 'STL Export' took 0.92 ms
+Warning: Too close to another joint (keep 17 mm apart).
+[cj-betaald] METING afstand (a1) kogel op 16.448 mm van het scharnier: uitslag={'CANCELLED'}, cj_te_dicht_mm=17, nieuw []
+[cj-betaald] OK afstand (a1): kogel 16.448 mm van het scharnier (grens - 0,2) geweigerd met keep 17 mm kreeg 17, nieuw 0
+[cj-betaald] OK afstand (a1): melding precies 'Too close ...'
+[cj-betaald] OK afstand (a1): beide delen van het scharnier heel
+Info: Joint placed. Good fit. 0.267 s.
+[cj-betaald] METING afstand (a1) kogel op 16.848 mm van het scharnier: uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s1_B_A', 's1_B_B']
+[cj-betaald] OK afstand (a1): kogel 16.848 mm van het scharnier (grens + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (a1): deel A van de kogel (kant van het scharnier) erft het scharnier, deel B niet A [0.0] B []
+[cj-betaald] OK afstand (a1): deel A van het scharnier heel
+[cj-betaald] METING afstand (a2): grens komkant 12.548 mm, N 13
+Warning: Too close to another joint (keep 13 mm apart).
+[cj-betaald] METING afstand (a2) scharnier op 12.348 mm van het kogelmidden: uitslag={'CANCELLED'}, cj_te_dicht_mm=13, nieuw []
+[cj-betaald] OK afstand (a2): scharnier 12.348 mm van de kogel (grens - 0,2) geweigerd met keep 13 mm kreeg 13, nieuw 0
+[cj-betaald] OK afstand (a2): melding precies 'Too close ...'
+[cj-betaald] OK afstand (a2): beide delen van de kogel heel
+Info: Hinge placed. Bends 0° to 115°. 0.375 s.
+[cj-betaald] METING afstand (a2) scharnier op 12.748 mm van het kogelmidden: uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s2_B_A', 's2_B_B']
+[cj-betaald] OK afstand (a2): scharnier 12.748 mm van de kogel (grens + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (a2): deel A van de kogel heel
+[cj-betaald] OK afstand (a2): kom heel (geen nieuwe hoekpunten binnen r + s + 0,45 mm) 0 nieuw
+Info: Hinge placed. Bends 0° to 115°. 0.34 s.
+Info: Hinge placed. Bends 0° to 115°. 0.353 s.
+[cj-betaald] OK afstand (b): tweede scharnier op 43.394 mm geplaatst {'FINISHED'}
+[cj-betaald] METING afstand (b): reik 10.348 mm, cj_scharnieren s3_A [0.0], s3_B_A [0.0, 43.394], s3_B_B [43.394], cj_snijpunt middendeel 43.394
+[cj-betaald] OK afstand (b): middendeel draagt beide snijpunten [0.0, 43.394]
+[cj-betaald] OK afstand (b): buitenste deel alleen het tweede [43.394]
+[cj-betaald] OK afstand (b): oude enkele sleutel cj_snijpunt blijft (laatste scharnier) 43.394003
+[cj-betaald] OK afstand (b): deel met alleen de oude sleutels telt als een scharnier [(Vector((1.0, 2.0, 3.0)), 4.0, 0.5)]
+Warning: There is already a hinge here. Undo first, or use Flip bend in the Redo panel right after placing.
+[cj-betaald] OK afstand (b): derde scharnier op 0,5 mm (bij het eerste, niet het laatste): 'already a hinge here' {'CANCELLED'} nieuw 0
+Warning: Too close to another joint (keep 21 mm apart).
+[cj-betaald] METING afstand (b) derde scharnier op x=20.497 mm (tot het tweede 22.897 mm): uitslag={'CANCELLED'}, cj_te_dicht_mm=21, nieuw []
+[cj-betaald] OK afstand (b): derde scharnier op 20.497 mm (2 reik - 0,2 van het eerste) geweigerd met keep 21 mm kreeg 21, nieuw 0
+[cj-betaald] OK afstand (b): melding precies 'Too close ...'
+Info: Hinge placed. Bends 0° to 115°. 0.373 s.
+[cj-betaald] METING afstand (b) derde scharnier op x=20.897 mm (tot het tweede 22.497 mm): uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s3_B_A_A', 's3_B_A_B']
+[cj-betaald] OK afstand (b): derde scharnier op 20.897 mm (2 reik + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (b): nieuwe delen erven de juiste punten (A: eerste en derde, B: derde en tweede) A [0.0, 20.897] B [20.897, 43.394]
+[cj-betaald] OK afstand (b): de andere delen (s3_A en het buitenste) heel en onveranderd
+[cj-betaald] OK paneel zonder rig: geen Figure from rig bovenaan
+[cj-betaald] paneel: Rig found: paneel_rig | click_joints.figuur_uit_rig | More bones (ankles too) | 1  Place | Mesh: paneel_lijf | Mesh is 0.02 mm in size | Expected 5 to 500 mm: is the unit right? | Convert to mm | Shift + right click sets the 3D cursor | as_bron | Check mesh | 2  Joint | soort | kogel_mm | kogel_auto | speling_mm | Not sure? Print a fit test first: | Fit test: ball | Fit test: hinge | Place joint | Or a hinge that bends up to: | 90° | 115° | 135° | cj_flip_bend | uit_elkaar | 3  Fit and export | No joint yet | exportmap | formaat | Export STL
+[cj-betaald] OK paneel met rig: Figure from rig vóór stap 1 (0, 3)
+[cj-betaald] OK paneel met rig: grote knop Figure from rig bovenaan (1)
+[cj-betaald] OK paneel: proefstrip in stap 2 tussen Clearance en Place joint (15, 16, 19)
+[cj-betaald] OK paneel: scharnier in stap 2 onder Place joint, vóór stap 3 (19, 20, 26)
+[cj-betaald] OK paneel: niets van Pro meer onder Export
+[cj-betaald] OK beoordelen: Pro wijst naar Superhive en Gumroad
+[cj-betaald] OK beoordelen: gratis wijst naar Blender Extensions
+[cj-betaald] OK beoordelen: niet zonder goed resultaat
+[cj-betaald] OK beoordelen: Good fit telt
+[cj-betaald] OK beoordelen: nog niet vóór een export (issue 100)
+[cj-betaald] OK beoordelen: wel na Good fit en export
+[cj-betaald] OK beoordelen: regel en twee knoppen boven Report a problem [('label', 'Happy with it? Leave a rating:'), ('op', 'Superhive'), ('op', 'Gumroad'), ('op', ''), ('op', 'click_joints.meld')]
+[cj-betaald] OK beoordelen: winkels en kruisje gaan via click_joints.beoordeel (onthoudt de klik) ['click_joints.beoordeel', 'click_joints.beoordeel', 'click_joints.beoordeel', 'click_joints.meld']
+[cj-betaald] OK beoordelen: kruisje werkt {'FINISHED'}
+[cj-betaald] OK beoordelen: na een klik weg, Report a problem blijft [('op', 'click_joints.meld')]
+[cj-paneel] merkje: /tmp/cj_betaald/extensions/.user/user_default/click_joints/rating_asked
+[cj-betaald] OK beoordelen: ook in een ander bestand weg (merkje in de extensiemap) /tmp/cj_betaald/extensions/.user/user_default/click_joints/rating_asked
+[cj-betaald] OK scharnier geplaatst: stap 3 zegt Hinge placed (23, 25)
+Info: Joint placed. Good fit. 0.252 s.
+Info: Shoulder: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel SHOULDER na Shift-klik op de huid: geplaatst {'FINISHED'} punt (20.0, -17.99, 0.37) passing groen
+[cj-betaald] OK kogel SHOULDER: as langs het lid naar het eind (< 3 graden van +X) as (1.0, -0.0, 0.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel SHOULDER: snijpunt in het midden van het lid (< 0.5 mm) snijpunt (20.01, -0.0, 0.0)
+[cj-betaald] OK kogel SHOULDER: deel B is het eind van het lid A (96, 36, 36) B (28, 36, 36)
+Info: Joint placed. Good fit. 0.253 s.
+Info: Hip: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel HIP na Shift-klik op de huid: geplaatst {'FINISHED'} punt (20.0, -17.99, 0.37) passing groen
+[cj-betaald] OK kogel HIP: as langs het lid naar het eind (< 3 graden van +X) as (1.0, -0.0, 0.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel HIP: snijpunt in het midden van het lid (< 0.5 mm) snijpunt (20.01, -0.0, 0.0)
+[cj-betaald] OK kogel HIP: deel B is het eind van het lid A (96, 36, 36) B (28, 36, 36)
+Info: Joint placed. Good fit. 0.604 s.
+Info: Shoulder: ball, ±20°. Axis turned along the limb (you look at it from the side).
+[cj-betaald] OK kogel SHOULDER met de cursor binnen het lid, vooraanzicht: geplaatst {'FINISHED'} passing groen
+[cj-betaald] OK kogel SHOULDER binnen: as langs het lid naar het eind (< 3 graden van +X), punt blijft as (1.0, -0.0, 0.0) snijpunt (20.01, -4.0, 3.0) bijgesteld 'Axis turned along the limb (you look at it from the side)'
+[cj-betaald] OK kogel SHOULDER binnen: geen voor- en achterhelft, deel B is het eind van het lid A (81, 36, 36) B (44, 36, 36)
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-betaald] OK Place joint met de cursor binnen het lid: punt en as zoals de kern (kijkrichting) {'FINISHED'} as (0.0, 1.0, 0.0) snijpunt (20.0, -3.99, 3.0)
+Info: Joint placed. Good fit. 0.601 s.
+Info: Shoulder: ball, ±20°.
+[cj-betaald] OK kogel SHOULDER binnen, je kijkt langs het lid: as blijft de kijkrichting {'FINISHED'} as (1.0, 0.0, 0.0)
+Info: Joint placed. Good fit. 0.301 s.
+Info: Neck: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel NECK na Shift-klik op de nek: geplaatst, Good fit {'FINISHED'} punt (0.37, -11.99, 40.0) passing groen
+[cj-betaald] OK kogel NECK: as omhoog langs de nek (< 3 graden van +Z) as (-0.0, -0.0, 1.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel NECK: snijpunt in het midden van de nek (< 0.5 mm) en in de nek (z 30 tot 50) snijpunt (0.0, -0.0, 40.01)
+[cj-betaald] OK kogel NECK: deel B is het hoofd (boven, kleiner dan het lijf) A (60, 60, 97) B (44, 44, 49)
+Info: Hinge placed. Bends 0° to 135°. 0.266 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.265 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.4, 0.0, -97.3): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.259 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.0, 0.3, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.266 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elbow met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 90°. 0.212 s.
+Info: Ankle: hinge, 0–90°.
+[cj-betaald] OK ankle met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Warning: Put the 3D cursor inside the mesh to place a hinge.
+Error: Put the 3D cursor inside the mesh to place a hinge
+[cj-betaald] OK knie met de cursor buiten het been: geen gewricht {'CANCELLED'} Error: Put the 3D cursor inside the mesh to place a hinge
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie cursor-Z naar het lijf: scharnier geplaatst {'CANCELLED'}
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie cursor-Z naar het eind: scharnier geplaatst {'CANCELLED'}
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie na Shift-klik op de huid: scharnier geplaatst {'CANCELLED'}
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie Place hinge (geen preset), cursor-Z naar het lijf: scharnier geplaatst {'CANCELLED'}
+Info: Hinge placed. Bends 0° to 135°. 0.458 s.
+Timer 'STL Import' took 0.56 ms
+Timer 'STL Import' took 0.52 ms
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elleboog Knight, arm buigt omhoog (as-bron 3D cursor): niets ver van het gewricht kwijt (hoogte 250.0 mm blijft) na 250.0 mm, {'FINISHED'}, delen {'figure_A': (213, 62, 250), 'figure_B': (97, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt omhoog (as-bron 3D cursor): scharnier geplaatst {'FINISHED'}, delen {'figure_A': (213, 62, 250), 'figure_B': (97, 33, 22)}
+Info: Hinge placed. Bends 0° to 135°. 0.218 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elleboog Knight, arm buigt naar voren zoals in de Short: niets ver van het gewricht kwijt (hoogte 250.0 mm blijft) na 250.0 mm, {'FINISHED'}, delen {'figure_A': (212, 62, 250), 'figure_B': (96, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt naar voren zoals in de Short: scharnier geplaatst {'FINISHED'}, delen {'figure_A': (212, 62, 250), 'figure_B': (96, 33, 22)}
+[cj-betaald] OK maat 238000.0 mm leest als '238,000' (zonder e+), gekregen '238,000'
+[cj-betaald] OK maat 80000.0 mm leest als '80,000' (zonder e+), gekregen '80,000'
+[cj-betaald] OK maat 2500.0 mm leest als '2,500' (zonder e+), gekregen '2,500'
+[cj-betaald] OK maat 238.0 mm leest als '238' (zonder e+), gekregen '238'
+[cj-betaald] OK maat 12.5 mm leest als '12.5' (zonder e+), gekregen '12.5'
+[cj-betaald] OK maat 0.08 mm leest als '0.08' (zonder e+), gekregen '0.08'
+[cj-betaald] OK maat 2e-05 mm leest als 'less than 0.0001' (zonder e+), gekregen 'less than 0.0001'
+[cj-betaald] OK Pro omhult schaal.maat_mm zolang hij aan staat
+[cj-betaald] OK paneel zegt de maat zonder e+: 'Mesh is 238,000 mm in size' Mesh is 238,000 mm in size
+[cj-betaald] OK waarschuwing en knop Convert to mm staan er nog
+Info: Unit scale 0.001: the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK Convert to mm werkt en zegt 'was 238,000 mm': {'FINISHED'} [238000.0, 238.0000113043934] '238,000' the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK betaalde omhult gewricht.te_dicht en gewricht.markeer zolang hij aan staat
+[cj-betaald] OK betaalde omhult gewricht.as_en_punt zolang hij aan staat (issue 410)
+[cj-betaald] OK andere_versies ziet gratis naast betaald
+[cj-betaald] OK andere_versies negeert zichzelf en andere add-ons
+[cj-betaald] OK betaalde omhult addon_utils.enable zolang hij aan staat
+[cj-betaald] OK uitzetten zet addon_utils.enable terug
+[cj-betaald] OK uitzetten zet gewricht.te_dicht en gewricht.markeer terug
+[cj-betaald] OK uitzetten zet gewricht.as_en_punt terug
+Info: Added User Repository "cj_gratis"
+STATUS Installed "click_joints"
+[cj-betaald] OK gratis staat aan in eigen repository ['bl_ext.cj_gratis.click_joints']
+Click Joints: Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis aan, dan Pro aan: Pro staat aan, gratis uit ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (a) geen foutmelding bij aanzetten
+[cj-betaald] OK (a) melding: gratis uitgezet Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis ook uit de voorkeuren (blijft uit na herstart)
+[cj-betaald] OK (a) gratis is niet verwijderd (zit nog in zijn repository)
+[cj-betaald] OK (a) Pro werkt (scharnier, paneel, scene.click_joints, omhulsel)
+[cj-betaald] OK (a) regel in het paneel bovenaan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (a) winkellinks van Pro (Superhive en Gumroad)
+[cj-betaald] OK (a) paneel toont de regel als eerste [('label', 'Free Click Joints was turned off; Pro includes everything in it.'), ('label', '1  Place'), ('label', 'Mesh: Cube')]
+Click Joints: Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) betaald aan, dan gratis: betaalde is uit ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) gratis staat aan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) weigermelding gegeven Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) gratis werkt (operators, paneel, scene.click_joints)
+[cj-betaald] OK (b) gratis vraagt om een beoordeling op Blender Extensions (issue 70)
+[cj-betaald] OK (b) betaald uit: zijn winkellinks zijn teruggezet
+[cj-betaald] OK (b) omhulsel opgeruimd
+[cj-betaald] OK (b) betaald uit: regel van de overname weg (GRATIS_UIT leeg) []
+[cj-betaald] OK (b) gratis instelling leesbaar
+[cj-betaald] OK (b) gratis weer uit, dan kan betaald weer aan ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (b) betaald werkt weer
+[cj-betaald] OK (b) betaald weer aan: Superhive en Gumroad
+[cj-betaald] klaar: 4 FOUT
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 635 regels) =====
+[cj-betaald] OK afstand: deel van een scharnier draagt cj_scharnieren met zijn snijpunt [0.0] [0.0]
+Timer 'STL Export' took 0.80 ms
+Timer 'STL Export' took 0.64 ms
+Timer 'STL Export' took 0.96 ms
+Timer 'STL Export' took 0.69 ms
+Timer 'STL Export' took 1.15 ms
+Timer 'STL Export' took 0.79 ms
+Timer 'STL Export' took 1.11 ms
+Timer 'STL Export' took 0.84 ms
+Timer 'STL Export' took 1.14 ms
+Timer 'STL Export' took 0.87 ms
+Timer 'STL Export' took 0.93 ms
+Timer 'STL Export' took 0.82 ms
+Timer 'STL Export' took 0.99 ms
+Timer 'STL Export' took 0.97 ms
+Timer 'STL Export' took 0.90 ms
+Timer 'STL Export' took 0.78 ms
+Warning: Too close to another joint (keep 17 mm apart).
+[cj-betaald] METING afstand (a1) kogel op 16.448 mm van het scharnier: uitslag={'CANCELLED'}, cj_te_dicht_mm=17, nieuw []
+[cj-betaald] OK afstand (a1): kogel 16.448 mm van het scharnier (grens - 0,2) geweigerd met keep 17 mm kreeg 17, nieuw 0
+[cj-betaald] OK afstand (a1): melding precies 'Too close ...'
+[cj-betaald] OK afstand (a1): beide delen van het scharnier heel
+Info: Joint placed. Good fit. 0.167 s.
+[cj-betaald] METING afstand (a1) kogel op 16.848 mm van het scharnier: uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s1_B_A', 's1_B_B']
+[cj-betaald] OK afstand (a1): kogel 16.848 mm van het scharnier (grens + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (a1): deel A van de kogel (kant van het scharnier) erft het scharnier, deel B niet A [0.0] B []
+[cj-betaald] OK afstand (a1): deel A van het scharnier heel
+[cj-betaald] METING afstand (a2): grens komkant 12.548 mm, N 13
+Warning: Too close to another joint (keep 13 mm apart).
+[cj-betaald] METING afstand (a2) scharnier op 12.348 mm van het kogelmidden: uitslag={'CANCELLED'}, cj_te_dicht_mm=13, nieuw []
+[cj-betaald] OK afstand (a2): scharnier 12.348 mm van de kogel (grens - 0,2) geweigerd met keep 13 mm kreeg 13, nieuw 0
+[cj-betaald] OK afstand (a2): melding precies 'Too close ...'
+[cj-betaald] OK afstand (a2): beide delen van de kogel heel
+Info: Hinge placed. Bends 0° to 115°. 0.25 s.
+[cj-betaald] METING afstand (a2) scharnier op 12.748 mm van het kogelmidden: uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s2_B_A', 's2_B_B']
+[cj-betaald] OK afstand (a2): scharnier 12.748 mm van de kogel (grens + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (a2): deel A van de kogel heel
+[cj-betaald] OK afstand (a2): kom heel (geen nieuwe hoekpunten binnen r + s + 0,45 mm) 0 nieuw
+Info: Hinge placed. Bends 0° to 115°. 0.227 s.
+Info: Hinge placed. Bends 0° to 115°. 0.24 s.
+[cj-betaald] OK afstand (b): tweede scharnier op 43.394 mm geplaatst {'FINISHED'}
+[cj-betaald] METING afstand (b): reik 10.348 mm, cj_scharnieren s3_A [0.0], s3_B_A [0.0, 43.394], s3_B_B [43.394], cj_snijpunt middendeel 43.394
+[cj-betaald] OK afstand (b): middendeel draagt beide snijpunten [0.0, 43.394]
+[cj-betaald] OK afstand (b): buitenste deel alleen het tweede [43.394]
+[cj-betaald] OK afstand (b): oude enkele sleutel cj_snijpunt blijft (laatste scharnier) 43.394003
+[cj-betaald] OK afstand (b): deel met alleen de oude sleutels telt als een scharnier [(Vector((1.0, 2.0, 3.0)), 4.0, 0.5)]
+Warning: There is already a hinge here. Undo first, or use Flip bend in the Redo panel right after placing.
+[cj-betaald] OK afstand (b): derde scharnier op 0,5 mm (bij het eerste, niet het laatste): 'already a hinge here' {'CANCELLED'} nieuw 0
+Warning: Too close to another joint (keep 21 mm apart).
+[cj-betaald] METING afstand (b) derde scharnier op x=20.497 mm (tot het tweede 22.897 mm): uitslag={'CANCELLED'}, cj_te_dicht_mm=21, nieuw []
+[cj-betaald] OK afstand (b): derde scharnier op 20.497 mm (2 reik - 0,2 van het eerste) geweigerd met keep 21 mm kreeg 21, nieuw 0
+[cj-betaald] OK afstand (b): melding precies 'Too close ...'
+Info: Hinge placed. Bends 0° to 115°. 0.253 s.
+[cj-betaald] METING afstand (b) derde scharnier op x=20.897 mm (tot het tweede 22.497 mm): uitslag={'FINISHED'}, cj_te_dicht_mm=None, nieuw ['s3_B_A_A', 's3_B_A_B']
+[cj-betaald] OK afstand (b): derde scharnier op 20.897 mm (2 reik + 0,2) geplaatst, twee gesloten delen {'FINISHED'}
+[cj-betaald] OK afstand (b): nieuwe delen erven de juiste punten (A: eerste en derde, B: derde en tweede) A [0.0, 20.897] B [20.897, 43.394]
+[cj-betaald] OK afstand (b): de andere delen (s3_A en het buitenste) heel en onveranderd
+[cj-betaald] OK paneel zonder rig: geen Figure from rig bovenaan
+[cj-betaald] paneel: Rig found: paneel_rig | click_joints.figuur_uit_rig | More bones (ankles too) | 1  Place | Mesh: paneel_lijf | Mesh is 0.02 mm in size | Expected 5 to 500 mm: is the unit right? | Convert to mm | Shift + right click sets the 3D cursor | as_bron | Check mesh | 2  Joint | soort | kogel_mm | kogel_auto | speling_mm | Not sure? Print a fit test first: | Fit test: ball | Fit test: hinge | Place joint | Or a hinge that bends up to: | 90° | 115° | 135° | cj_flip_bend | uit_elkaar | 3  Fit and export | No joint yet | exportmap | formaat | Export STL
+[cj-betaald] OK paneel met rig: Figure from rig vóór stap 1 (0, 3)
+[cj-betaald] OK paneel met rig: grote knop Figure from rig bovenaan (1)
+[cj-betaald] OK paneel: proefstrip in stap 2 tussen Clearance en Place joint (15, 16, 19)
+[cj-betaald] OK paneel: scharnier in stap 2 onder Place joint, vóór stap 3 (19, 20, 26)
+[cj-betaald] OK paneel: niets van Pro meer onder Export
+[cj-betaald] OK beoordelen: Pro wijst naar Superhive en Gumroad
+[cj-betaald] OK beoordelen: gratis wijst naar Blender Extensions
+[cj-betaald] OK beoordelen: niet zonder goed resultaat
+[cj-betaald] OK beoordelen: Good fit telt
+[cj-betaald] OK beoordelen: nog niet vóór een export (issue 100)
+[cj-betaald] OK beoordelen: wel na Good fit en export
+[cj-betaald] OK beoordelen: regel en twee knoppen boven Report a problem [('label', 'Happy with it? Leave a rating:'), ('op', 'Superhive'), ('op', 'Gumroad'), ('op', ''), ('op', 'click_joints.meld')]
+[cj-betaald] OK beoordelen: winkels en kruisje gaan via click_joints.beoordeel (onthoudt de klik) ['click_joints.beoordeel', 'click_joints.beoordeel', 'click_joints.beoordeel', 'click_joints.meld']
+[cj-betaald] OK beoordelen: kruisje werkt {'FINISHED'}
+[cj-betaald] OK beoordelen: na een klik weg, Report a problem blijft [('op', 'click_joints.meld')]
+[cj-paneel] merkje: /tmp/cj_betaald/extensions/.user/user_default/click_joints/rating_asked
+[cj-betaald] OK beoordelen: ook in een ander bestand weg (merkje in de extensiemap) /tmp/cj_betaald/extensions/.user/user_default/click_joints/rating_asked
+[cj-betaald] OK scharnier geplaatst: stap 3 zegt Hinge placed (23, 25)
+Info: Joint placed. Good fit. 0.155 s.
+Info: Shoulder: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel SHOULDER na Shift-klik op de huid: geplaatst {'FINISHED'} punt (20.0, -17.99, 0.37) passing groen
+[cj-betaald] OK kogel SHOULDER: as langs het lid naar het eind (< 3 graden van +X) as (1.0, -0.0, 0.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel SHOULDER: snijpunt in het midden van het lid (< 0.5 mm) snijpunt (20.01, -0.0, 0.0)
+[cj-betaald] OK kogel SHOULDER: deel B is het eind van het lid A (96, 36, 36) B (28, 36, 36)
+Info: Joint placed. Good fit. 0.157 s.
+Info: Hip: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel HIP na Shift-klik op de huid: geplaatst {'FINISHED'} punt (20.0, -17.99, 0.37) passing groen
+[cj-betaald] OK kogel HIP: as langs het lid naar het eind (< 3 graden van +X) as (1.0, -0.0, 0.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel HIP: snijpunt in het midden van het lid (< 0.5 mm) snijpunt (20.01, -0.0, 0.0)
+[cj-betaald] OK kogel HIP: deel B is het eind van het lid A (96, 36, 36) B (28, 36, 36)
+Info: Joint placed. Good fit. 0.362 s.
+Info: Shoulder: ball, ±20°. Axis turned along the limb (you look at it from the side).
+[cj-betaald] OK kogel SHOULDER met de cursor binnen het lid, vooraanzicht: geplaatst {'FINISHED'} passing groen
+[cj-betaald] OK kogel SHOULDER binnen: as langs het lid naar het eind (< 3 graden van +X), punt blijft as (1.0, -0.0, 0.0) snijpunt (20.01, -4.0, 3.0) bijgesteld 'Axis turned along the limb (you look at it from the side)'
+[cj-betaald] OK kogel SHOULDER binnen: geen voor- en achterhelft, deel B is het eind van het lid A (81, 36, 36) B (44, 36, 36)
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-betaald] OK Place joint met de cursor binnen het lid: punt en as zoals de kern (kijkrichting) {'FINISHED'} as (0.0, 1.0, 0.0) snijpunt (20.0, -3.99, 3.0)
+Info: Joint placed. Good fit. 0.363 s.
+Info: Shoulder: ball, ±20°.
+[cj-betaald] OK kogel SHOULDER binnen, je kijkt langs het lid: as blijft de kijkrichting {'FINISHED'} as (1.0, 0.0, 0.0)
+Info: Joint placed. Good fit. 0.191 s.
+Info: Neck: ball, ±30°. Cursor on the surface: joint axis along the limb and centred in the limb.
+[cj-betaald] OK kogel NECK na Shift-klik op de nek: geplaatst, Good fit {'FINISHED'} punt (0.37, -11.99, 40.0) passing groen
+[cj-betaald] OK kogel NECK: as omhoog langs de nek (< 3 graden van +Z) as (-0.0, -0.0, 1.0), bijgesteld 'joint axis along the limb and centred in the limb'
+[cj-betaald] OK kogel NECK: snijpunt in het midden van de nek (< 0.5 mm) en in de nek (z 30 tot 50) snijpunt (0.0, -0.0, 40.01)
+[cj-betaald] OK kogel NECK: deel B is het hoofd (boven, kleiner dan het lijf) A (60, 60, 97) B (44, 44, 49)
+Info: Hinge placed. Bends 0° to 135°. 0.205 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.179 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.4, 0.0, -97.3): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.175 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knee met de cursor op de as van een laagpoly been (-22.0, 0.3, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 135°. 0.18 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elbow met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 90°. 0.141 s.
+Info: Ankle: hinge, 0–90°.
+[cj-betaald] OK ankle met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Warning: Put the 3D cursor inside the mesh to place a hinge.
+Error: Put the 3D cursor inside the mesh to place a hinge
+[cj-betaald] OK knie met de cursor buiten het been: geen gewricht {'CANCELLED'} Error: Put the 3D cursor inside the mesh to place a hinge
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie cursor-Z naar het lijf: scharnier geplaatst {'CANCELLED'}
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie cursor-Z naar het eind: scharnier geplaatst {'CANCELLED'}
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie na Shift-klik op de huid: scharnier geplaatst {'CANCELLED'}
+Error: The parts overlap before they move; the mesh is unchanged.
+[cj-betaald] melding: Error: The parts overlap before they move; the mesh is unchanged.
+
+[cj-betaald] FOUT knie Place hinge (geen preset), cursor-Z naar het lijf: scharnier geplaatst {'CANCELLED'}
+Info: Hinge placed. Bends 0° to 135°. 0.302 s.
+Timer 'STL Import' took 0.40 ms
+Timer 'STL Import' took 0.45 ms
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elleboog Knight, arm buigt omhoog (as-bron 3D cursor): niets ver van het gewricht kwijt (hoogte 250.0 mm blijft) na 250.0 mm, {'FINISHED'}, delen {'figure_A': (213, 62, 250), 'figure_B': (97, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt omhoog (as-bron 3D cursor): scharnier geplaatst {'FINISHED'}, delen {'figure_A': (213, 62, 250), 'figure_B': (97, 33, 22)}
+Info: Hinge placed. Bends 0° to 135°. 0.138 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elleboog Knight, arm buigt naar voren zoals in de Short: niets ver van het gewricht kwijt (hoogte 250.0 mm blijft) na 250.0 mm, {'FINISHED'}, delen {'figure_A': (212, 62, 250), 'figure_B': (96, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt naar voren zoals in de Short: scharnier geplaatst {'FINISHED'}, delen {'figure_A': (212, 62, 250), 'figure_B': (96, 33, 22)}
+[cj-betaald] OK maat 238000.0 mm leest als '238,000' (zonder e+), gekregen '238,000'
+[cj-betaald] OK maat 80000.0 mm leest als '80,000' (zonder e+), gekregen '80,000'
+[cj-betaald] OK maat 2500.0 mm leest als '2,500' (zonder e+), gekregen '2,500'
+[cj-betaald] OK maat 238.0 mm leest als '238' (zonder e+), gekregen '238'
+[cj-betaald] OK maat 12.5 mm leest als '12.5' (zonder e+), gekregen '12.5'
+[cj-betaald] OK maat 0.08 mm leest als '0.08' (zonder e+), gekregen '0.08'
+[cj-betaald] OK maat 2e-05 mm leest als 'less than 0.0001' (zonder e+), gekregen 'less than 0.0001'
+[cj-betaald] OK Pro omhult schaal.maat_mm zolang hij aan staat
+[cj-betaald] OK paneel zegt de maat zonder e+: 'Mesh is 238,000 mm in size' Mesh is 238,000 mm in size
+[cj-betaald] OK waarschuwing en knop Convert to mm staan er nog
+Info: Unit scale 0.001: the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK Convert to mm werkt en zegt 'was 238,000 mm': {'FINISHED'} [238000.0, 238.0000113043934] '238,000' the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK betaalde omhult gewricht.te_dicht en gewricht.markeer zolang hij aan staat
+[cj-betaald] OK betaalde omhult gewricht.as_en_punt zolang hij aan staat (issue 410)
+[cj-betaald] OK andere_versies ziet gratis naast betaald
+[cj-betaald] OK andere_versies negeert zichzelf en andere add-ons
+[cj-betaald] OK betaalde omhult addon_utils.enable zolang hij aan staat
+[cj-betaald] OK uitzetten zet addon_utils.enable terug
+[cj-betaald] OK uitzetten zet gewricht.te_dicht en gewricht.markeer terug
+[cj-betaald] OK uitzetten zet gewricht.as_en_punt terug
+Info: Added User Repository "cj_gratis"
+STATUS Installed "click_joints"
+[cj-betaald] OK gratis staat aan in eigen repository ['bl_ext.cj_gratis.click_joints']
+Click Joints: Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis aan, dan Pro aan: Pro staat aan, gratis uit ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (a) geen foutmelding bij aanzetten
+[cj-betaald] OK (a) melding: gratis uitgezet Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis ook uit de voorkeuren (blijft uit na herstart)
+[cj-betaald] OK (a) gratis is niet verwijderd (zit nog in zijn repository)
+[cj-betaald] OK (a) Pro werkt (scharnier, paneel, scene.click_joints, omhulsel)
+[cj-betaald] OK (a) regel in het paneel bovenaan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (a) winkellinks van Pro (Superhive en Gumroad)
+[cj-betaald] OK (a) paneel toont de regel als eerste [('label', 'Free Click Joints was turned off; Pro includes everything in it.'), ('label', '1  Place'), ('label', 'Mesh: Cube')]
+Click Joints: Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) betaald aan, dan gratis: betaalde is uit ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) gratis staat aan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) weigermelding gegeven Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) gratis werkt (operators, paneel, scene.click_joints)
+[cj-betaald] OK (b) gratis vraagt om een beoordeling op Blender Extensions (issue 70)
+[cj-betaald] OK (b) betaald uit: zijn winkellinks zijn teruggezet
+[cj-betaald] OK (b) omhulsel opgeruimd
+[cj-betaald] OK (b) betaald uit: regel van de overname weg (GRATIS_UIT leeg) []
+[cj-betaald] OK (b) gratis instelling leesbaar
+[cj-betaald] OK (b) gratis weer uit, dan kan betaald weer aan ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (b) betaald werkt weer
+[cj-betaald] OK (b) betaald weer aan: Superhive en Gumroad
+[cj-betaald] klaar: 4 FOUT
+##[error]Process completed with exit code 1.
