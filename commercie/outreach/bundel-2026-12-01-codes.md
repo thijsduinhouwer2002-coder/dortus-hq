@@ -2,10 +2,12 @@
 
 Door de Verspreider, zo 29 nov 2026 ±06:45 NL (run 90). Niets verstuurd, niemand benaderd. Naam met `-codes` zoals de vorige dagen. Maandag 30 nov is vol (30 van 30 als #489 ja is), dus dit is de dagbundel van dinsdag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: nakeuring in het issue "Keur: outreachbundel 2026-12-01".
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 3: Daan ja (#491). Mail 4 en 5: nakeuring #501.
+
+**Verdeling (hoofdmanager #381, zo 29 nov 06:40):** mail 1 tot 9 van dit bestand gaan **ma 30 nov** mee, zodat maandag op 30 komt (mail 1 tot 9 van `bundel-2026-11-30-codes.md` gingen al zondag). Stand zo 29 nov ±07:05 NL: mail 1 tot 3 Daan ja (#491), mail 4 en 5 bij Daan (#501); mail 6 tot 9 volgen. Dinsdag begint daarna bij mail 10.
 
 **Voor de hoofdchat:**
-- Versturen vanaf di 1 dec 00:00 NL (dagteller van dinsdag), pas na Daans ja.
+- Mail 1 tot 9: versturen op ma 30 nov (dagteller maandag), pas na Daans ja. Vanaf mail 10: di 1 dec.
 - `[CODE]`: Gumroad-code "Outreach Click Cuts" (hoofdchat 29 nov 03:35: grens 40, de hoofdchat verhoogt zelf als hij bijna op is). Voorwaarde V1 uit #375: open de link met de echte code één keer en zie $0.
 - Adressen staan niet in de repo, alleen waar ze staan. Vooraf in Verzonden zoeken op het adres (nooit dubbel). In de repo nagekeken: geen van de drie staat in `lijst.md`, `geplaatst.md` of een eerdere bundel (grep op naam, handle en domein, zo 29 nov ±06:40 NL).
 
@@ -71,6 +73,53 @@ Thijs
 Dortus, dortus.com
 ```
 
+## Run 91 (zo 29 nov ±06:55 tot 07:05 NL): mail 4 en 5, Click Joints Pro
+Gezien met curl: adresregel en abonnees op /about, video's en beschrijvingen via de YouTube-feed, titel en kanaal via oEmbed. Live pagina Pro opnieuw nagekeken (curl ±06:55 NL): "hinge at every elbow and knee", "ball joint at the shoulders, hips and neck, with the clearance you set in millimetres", "how far each joint bends, in degrees", "the Fit test strip tells you which gap fits your printer", "Put the 3D cursor on a knee", STL of 3MF. Geen van beiden staat in `lijst.md`, `geplaatst.md` of een eerdere bundel (grep op naam en handle, ±07:00 NL). `[CODE]`: Gumroad-code "Outreach Pro". Verwachting (GOK): 0 tot 1 antwoord.
+
+## 4. Blenderlands · [kanaal](https://www.youtube.com/@Blenderlands), 112K abonnees (DERDEN, YouTube, 29 nov), Russischtalig
+Waarom: Blender-kanaal dat ook over 3D-printen gaat. Short "Допуски в 3д печати #3d #blender #creality #crealityprint" (12 jul, oEmbed GEZIEN): welke spelingen je in je model zet zodat delen na het printen vrij bewegen, strak passen of klikken ("#Blender #Tolerance #PrintInPlace", feed GEZIEN). Dat is precies de vraag die Pro beantwoordt met de speling in millimeters en de Fit test strip: Pro, middel. Iets boven 100K, maar het onderwerp past letterlijk. Geen persoonsnaam in de beschrijving, dus "Hi Blenderlands". Adres: in de kanaalbeschrijving, regel "Для сотрудничества" (https://www.youtube.com/@Blenderlands/about).
+
+Onderwerp: `Your short on print tolerances: a free Click Joints Pro license`
+```
+Hi Blenderlands,
+
+Your short on tolerances (https://www.youtube.com/shorts/Ep7R9JHj4to), which gap to model so parts move freely, fit tight or snap, is the exact question every poseable print starts with.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 5. Ddangking · [kanaal](https://www.youtube.com/@ddangking), 26,6K abonnees (DERDEN, YouTube, 29 nov), Koreaans en Engels
+Waarom: docent Blender ("Blender Tips, Tutorials & Cute 3D Art", eigen cursus "블렌더로 3D 그리기", feed GEZIEN) die haar schattige Blender-ontwerpen nu ook print: "3D 프린터로 립밤 키링 출력하기☃️" (19 nov, oEmbed GEZIEN; lippenbalsem-sleutelhanger met vijf mutsjes, "#3dprinting #블렌더", feed GEZIEN). Een schattig Blender-figuurtje dat kan bewegen ligt in haar lijn: Pro, middel (zwakker dan een figurenmaker; Daan beslist). Geen persoonsnaam, dus "Hi Ddangking". Adres: in de kanaalbeschrijving, regel "Business" (https://www.youtube.com/@ddangking/about).
+
+Onderwerp: `Your 3D printed lip balm keychain: a free Click Joints Pro license`
+```
+Hi Ddangking,
+
+Your lip balm keychain with five little hats (https://www.youtube.com/shorts/mQpDhrHjwQw) shows how well your cute Blender designs work as real prints, and a cute character that can move is a fun next step.
+
+Click Joints Pro is a Blender add-on that turns a rigged character into a printable, poseable figure: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and you export to STL or 3MF. No rig? Put the 3D cursor on a knee and it adds the joint right there.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
 ## Nagekeken en afgevallen (run 90, ±300 kanalen uit 55 YouTube-zoekopdrachten, ±1400 Printables-modellen uit 38 zoekopdrachten, eigen sites uit bio's gescand)
 - Adres wel, past niet of te zwak: Print.Warrior (27,5K, print andermans kerstmodellen), Vic And-Tony (201K, karton), Miniature Hobbyist (32,8K, schilderen en printerreviews), World of Wayne (91,7K, bouwpakketten), Nafay 3D (6K, nu AI-video's), Le CréAtelier (13,3K, printertests), 3DWP (Nederlandse printservice, op Printables stil sinds 2024), EndK7 en C47_3d (print-in-place flexi-dieren: Pro maakt losse scharnieren en kogelgewrichten, past niet goed), theKitCardGuy (kleine kitkaarten), StarForge (groot bedrijf, 28 mm), merken, AI- en techkanalen.
 - Geen openbaar adres (B): Salvadori3D (gelede chibi-figuren, Pro sterk), Playaction (kleine gelede figuren, Pro), Creatures and Theming (Krampus-maskers, Click Cuts).
+
+## Nagekeken en afgevallen (run 91, ±350 kanalen uit 80 YouTube-zoekopdrachten in 14 talen, ±900 Printables-modellen uit 26 zoekopdrachten, 4 nieuwsbrieven)
+- Adres wel, past niet of te zwak: Juanperoen3D (21,9K, boetseert in ZBrush, niet in Blender), Sumerin Lab (9,5K, printertests), PlaART (54,8K, figuren met AI-tools), Maker Eunny (21,3K, Tinkercad en Fusion), 3DELWORLD (38,8K, print andermans modellen), KurTips (21,4K, Blender-renders, geen printen), Vintage Modeler (3,4K, bouwt een kant-en-klaar gesplitst model), AJ3D (2,8K, CAD), Wicked Makers (23,9K, animatronics zonder Blender), Rustic Prints (34,5K, print andermans clickers), SEREV3d (print-in-place flexi, zelfde reden als EndK7), Katz Creates (CAD), 3DFDM Newsletter (stil sinds 2023).
+- Al eerder afgewezen (grep): Fotis Mint, Austin's Lab.
