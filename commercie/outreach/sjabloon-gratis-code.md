@@ -54,3 +54,18 @@ Zelfde opbouw, maar het aanbod is: "Happy to give you a free license to try it, 
 ## Herkomst van elke productzin (live, curl za 28 nov ±10:58 NL)
 - Pro: "hinge at every elbow and knee that stops where your rig stops", "ball joint at the shoulders, hips and neck, with the clearance you set in millimetres", "how far each joint bends, in degrees", "export to STL or 3MF", "Put the 3D cursor on a knee", "Print the Fit test strip first: every printer is different."
 - Click Cuts: "each part fits your bed, with pins, pin holes and an engraved part number on the cut faces", "switch Joint to Magnets", "Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason", "Export all parts and pins as STL or 3MF", "Print the small fit test block first".
+
+## Aanvulling zo 29 nov ±15:20 NL: demo en stappen naar $0 (Iris #528)
+Door de Verspreider. Grond: reis van een mail-ontvanger (`producten/blender-splitser/keuring-iris/2026-11-29-reis-ontvanger.md`): 0 van 55 codes verzilverd (DERDEN, Iris en Gumroad); na de klik zie je eerst een veld "Your email address / Subscribe", de balk zegt "Choose an option" en geen versie is voorgekozen (GEZIEN door Iris). Geldt voor elke mail die nog niet verstuurd is (rest van `bundel-2026-11-30-codes.md` en `bundel-2026-12-01-codes.md`) en voor alle nieuwe mails. De hoofdchat zet de twee regels erin bij het versturen; de rest van elke gekeurde mail blijft gelijk.
+
+**Regel 1, direct na de eerste zin (de zin over hun video):**
+- Click Cuts: `Short demo: https://youtube.com/shorts/lpwzHKMwZ-s`
+- Pro: `Short demo: https://youtu.be/awtDyH5hOPI`
+
+**Regel 2, direct na de regel met de link `.../[CODE]`:**
+- Click Cuts: `On that page, pick Standard and press "I want this!" (it shows $0), then enter your email. The Subscribe box at the top is our newsletter, you can skip it.`
+- Pro: `On that page, pick Personal and press "I want this!" (it shows $0), then enter your email. The Subscribe box at the top is our newsletter, you can skip it.`
+
+**Herkomst (curl zo 29 nov ±15:10 NL, GEZIEN):** de Click Cuts-pagina heeft de versies Standard en Supporter, de Pro-pagina Personal, Supporter en Studio. De codes gelden voor "Click Cuts Standard" en "Pro Personal" (`commercie/geplaatst.md`, 28 nov 10:15); dat de codelink Standard en Personal op $0 zet, zag de hoofdchat op 28 nov (geplaatst.md, "V1 gedaan", GEZIEN). Of Supporter met de code ook $0 wordt, is niet bekend (GOK), daarom noemen we Standard en Personal. Demo's: oEmbed van lpwzHKMwZ-s geeft "No seam through the face? Draw your own cut | Blender" van Dortus; awtDyH5hOPI is "Rigged character to poseable 3D print in Blender: one button" (kanaalfeed @Dortusapps, 414 weergaven, GEZIEN). Geen lengte in seconden genoemd, want niet nagemeten.
+
+**Let op:** de beschrijving van awtDyH5hOPI noemt de sale tot di 1 dec. Mails na 1 dec verwijzen dus naar een film met een verlopen saleregel in de beschrijving; de film zelf is goed. Tot er een Pro-demo zonder saletekst is, is dat de beste keus (GOK).
