@@ -63,8 +63,10 @@ Door de Verspreider. Grond: reis van een mail-ontvanger (`producten/blender-spli
 - Pro: `Short demo: https://youtu.be/awtDyH5hOPI`
 
 **Regel 2, direct na de regel met de link `.../[CODE]`:**
-- Click Cuts: `On that page, pick Standard and press "I want this!" (it shows $0), then enter your email. The Subscribe box at the top is our newsletter, you can skip it.`
-- Pro: `On that page, pick Personal and press "I want this!" (it shows $0), then enter your email. The Subscribe box at the top is our newsletter, you can skip it.`
+- Click Cuts: `On that page, pick Standard: the price drops to $0. Then press "I want this!" and enter your email. You can skip the Subscribe box at the top.`
+- Pro: `On that page, pick Personal: the price drops to $0. Then press "I want this!" and enter your email. You can skip the Subscribe box at the top.`
+
+**Daan ja 8 (#540, 15:35 NL), met zijn zin voor regel 2 (volgorde zoals de lezer het ziet; "newsletter" weg, want niet zeker).**
 
 **Herkomst (curl zo 29 nov ±15:10 NL, GEZIEN):** de Click Cuts-pagina heeft de versies Standard en Supporter, de Pro-pagina Personal, Supporter en Studio. De codes gelden voor "Click Cuts Standard" en "Pro Personal" (`commercie/geplaatst.md`, 28 nov 10:15); dat de codelink Standard en Personal op $0 zet, zag de hoofdchat op 28 nov (geplaatst.md, "V1 gedaan", GEZIEN). Of Supporter met de code ook $0 wordt, is niet bekend (GOK), daarom noemen we Standard en Personal. Demo's: oEmbed van lpwzHKMwZ-s geeft "No seam through the face? Draw your own cut | Blender" van Dortus; awtDyH5hOPI is "Rigged character to poseable 3D print in Blender: one button" (kanaalfeed @Dortusapps, 414 weergaven, GEZIEN). Geen lengte in seconden genoemd, want niet nagemeten.
 

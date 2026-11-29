@@ -1,0 +1,28 @@
+{
+  "titel": "Ball Joint Tolerance Test (gratis strip Click Joints), hoofdbeeld voor Thangs en Cults3D (Daan #537)",
+  "rol": "You are a maker about to print an articulated figure and you want a ball joint tolerance test first, so the joints turn smoothly on your printer. You are browsing free models on a 3D model site and look at the first picture of each model. Pick the test you would download and print first.",
+  "ons": [
+    {
+      "naam": "Strip live op Printables (uitleg2-tekst)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/verspreiden/beeld/strip-hoofdbeeld-printables.png"
+    },
+    {
+      "naam": "Strip met label 20 bij het middelste paar",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/verspreiden/beeld/strip-hoofdbeeld-20.png"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Simple Push Fit Joint Tolerance/Fit Test (Printables 202568, 445 downloads)",
+      "url": "https://media.printables.com/media/prints/202568/images/1864283_5bd8d173-6995-406a-a812-8b846ef5f8b3/large_display_final_display_photos_202568.jpg"
+    },
+    {
+      "naam": "Ball joint test print (Printables 1172889, 46 downloads)",
+      "url": "https://media.printables.com/media/prints/1172889/images/8830460_d0cce825-8acf-4580-b594-3215dfe20fde_658ef008-124f-4a48-98d6-27127038eeb9/pxl_20250201_0919407192.jpg"
+    },
+    {
+      "naam": "Print in place ball joint tolerance test piece (Printables 1656213, 20 downloads)",
+      "url": "https://media.printables.com/media/prints/fd84b03f-f5d9-4eb5-92cd-3a86708aba40/images/12446078_0c54b3a8-7df1-4f9f-b60b-366fab73ae38_6b612af9-19d9-475b-9076-59b478747d08/2026-03-30-13_57_47-ball-joint-test-piece-12mm-balls-freecad-110.png"
+    }
+  ]
+}

@@ -2,6 +2,14 @@
 
 Door de Verspreider, zo 29 nov 2026 ±14:20 NL (run 98, issue #381: elke dag 3 plekken gekeurd klaar). Niets geplaatst. Keuring: Daan (issue "Keur: plekken di 1 dec Thangs en Cults3D, Click Joints"). Na zijn ja meld ik het onderaan `berichten/hoofdchat.md` als "klaar om te plaatsen (di 1 dec)".
 
+## Stand na keuring (Daan #537, zo 29 nov 15:05 NL)
+- **Plek 2: JA (8), klaar om te plaatsen di 1 dec.** Zolang plek 1 niet live staat, gebruik in de regel over de tolerantietest de Printables-link (Daans keuze, geen nieuwe keuring nodig):
+```
+Not sure which clearance fits your printer? Print the Ball Joint Tolerance Test first: https://www.printables.com/model/1929497
+```
+- **Plek 1 en 3: tekst JA (8), beeld wacht op de blinde test.** Beeld nu in de repo: `commercie/verspreiden/beeld/strip-hoofdbeeld-printables.png` (van de live Printables-pagina, 1600 x 1200) en een tweede kandidaat met een label "20" bij het middelste paar (`strip-hoofdbeeld-20.png`, Daans opmerking dat 20 ontbrak). Set: `organisatie/blindtest/sets/strip-tolerantie-hoofdbeeld.json`, tegen de drie meest gedownloade gewricht-tolerantietests op Printables (202568 met 445, 1172889 met 46, 1656213 met 20 downloads; DERDEN, Printables-API zo 29 nov ±15:55 NL). Bij GESLAAGD: de geslaagde kandidaat als beeld 1, en plek 1 en 3 mogen door (melding in hoofdchat.md). Niet geslaagd: beeld verbeteren met "Beter maken".
+- Alle drie hangen nog aan het account (Thangs, Cults3D): pas na een ja van Thijs.
+
 ## Waarom deze drie
 - Maandag komt het testblok van **Click Cuts** op Thangs en Cults3D (#534). Dinsdag volgen de twee gratis dingen van **Click Joints** die al op Printables en Thingiverse staan: de **Ball Joint Tolerance Test** (Printables 1929497, Thingiverse 7441890) en het **gratis add-on met voorbeeldgewricht** (Printables 1931596, Thingiverse vanaf ma 30 nov, Daan ja #523). Zo staat elk gratis ding van ons op alle vier de grote modelsites, zonder één nieuwe productzin.
 - Thangs heeft een publiek voor beweegbare figuren: op "ball joint test" en "ball joint tolerance" komen vooral gelede modellen boven (Giant Vase Spider 303 downloads, MWO Timberwolf 334, Blokkheadz Creeper 671; DERDEN, Thangs-zoek-API `search-by-text`, zo 29 nov ±14:05 NL). Een losse kogelgewricht-tolerantietest staat er niet tussen (GEZIEN, zelfde zoekopdracht): ons gat.
