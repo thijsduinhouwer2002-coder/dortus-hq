@@ -15,7 +15,7 @@
 - gemaakt_door: Regisseur (29 nov 2026)
 
 ## Titel
-How to split a model for 3D printing in Blender (with pins that fit)
+How to split a model for 3D printing in Blender (with pins and a fit test)
 
 ## Tekst
 ```
@@ -23,7 +23,7 @@ https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=youtube-long
 
 How to split a model for 3D printing in Blender: cut it into parts that fit your printer bed, and put pins in every cut so the parts line up again.
 
-In this video: Click Cuts, an add-on for Blender, on a horse statue that is too tall for a Bambu Lab A1. Pick your printer, click Split to fit, and every part fits the bed, with pins, pin holes and a part number on the cut faces. Want a cut somewhere else? Draw cut lets you drag a line across a part. Then make the fit test, so the pins fit your printer, and export one STL file per part.
+In this video: Click Cuts, an add-on for Blender, on a horse statue that is too tall for a Bambu Lab A1. Pick your printer, click Split to fit, and every part fits the bed, with pins, pin holes and a part number on the cut faces. Want a cut somewhere else? Draw cut lets you drag a line across a part. Then make the fit test, so you can pick the clearance for your printer, and export one STL file per part.
 
 Print the Fit test strip first: every printer is different.
 

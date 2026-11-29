@@ -32,7 +32,7 @@ Nummers en hoofdstukken zijn gelijk aan `regisseur-32/voorlees.md`, zodat `regis
 19. [3.0] Saved for this printer / and material.
 
 **Check and export**
-20. [5.0] Green: fits the bed, watertight, / enough wall around its holes.
+20. [6.0] Green: fits the bed, watertight, / enough wall around its holes.
 21. [3.6] Exploded view: check every cut.
 22. [4.4] Export parts: / one STL file per part.
 

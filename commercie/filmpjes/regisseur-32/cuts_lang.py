@@ -799,8 +799,35 @@ def verloop():
                 q4 = q or q4
                 break
             q4 = q
+        # Daan #536 moet 1: bij "Green: ..." echt iets groen. Klik Colors op "Check" (naast "Per piece") en laat het
+        # paard zien, zodat elk deel de kleur van zijn status krijgt (controle.KLEUREN, groen bij past/dicht/wand).
+        qc = None
         if q4:
-            yield from naar(z[0] + z[2] // 2 - 40, min(q4[1] + int(36 * UI), z[1] + z[3] - 60), 0.45)
+            z = rect("UI")
+            qc = ocr("Check", vak=[z[0], max(z[1], q4[1] - int(16 * UI)), z[2], int(32 * UI)])
+        if qc:
+            yield from naar(*qc, 0.45)
+            yield 0.15
+            klik()
+            deel("knop Check")
+            sync("Check", 20)
+        for _ in range(8):
+            yield 1.0 / FPS
+            if inst.kleur == "CHECK":
+                break
+        if inst.kleur != "CHECK":
+            film["vangnet"].append("check")
+            inst.kleur = "CHECK"
+        film["metingen"]["check_status"] = sorted(str(o.get("sj_status")) for o in stukken())
+        if q4:   # even langs de lijst met groene vinkjes
+            yield from naar(z[0] + z[2] // 2 - 40, min(q4[1] + int(60 * UI), z[1] + z[3] - 60), 0.4)
+            yield 0.5
+        yield from naar(midden_x, w[1] + int(w[3] * 0.55), 0.4)
+        rot_g = Quaternion((0, 0, 1), math.radians(28)) @ Quaternion((1, 0, 0), math.radians(72))
+        yield kader(stukken(), 0.9, factor=0.95, rot=rot_g)
+        deel("paard groen")
+        yield from op(21, -0.2)
+        yield from naar(z[0] + z[2] // 2, z[1] + int(z[3] * 0.4), 0.3)
         yield from op(21, 0.1)
     q = yield from druk("Exploded view", scrol=-24)
     sync("Exploded view", 21)
