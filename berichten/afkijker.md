@@ -41,3 +41,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 29 nov ±03:45 #20: Cell Fracture uitgeplozen (`organisatie/lat/broncode/cell-fracture.md`), Split to fit in het rechtsklikmenu als #496 bij Productbouwer.
 - 29 nov ±09:30 #20: PolyZamboni uitgeplozen (`organisatie/lat/broncode/polyzamboni.md`), nummers als bouwvolgorde als #511 bij Productbouwer.
 - 29 nov ±18:50 #403: Daans tekstwijzigingen A en B verwerkt, 2 hulpantwoorden Blender Artists (t/1657933, t/1658974) bij Daan in #555; ma 30 nov heeft al 3 plekken van de Verspreider (#523, #534).
+- 29 nov ±21:30 #20: Fill Mesh uitgeplozen (`organisatie/lat/broncode/fill-mesh.md`), eerst gaten vullen en pas dan voxel als #569 bij Productbouwer.
