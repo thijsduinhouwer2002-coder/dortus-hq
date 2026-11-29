@@ -191,3 +191,5 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 2. CGPress: formulier op cgpress.org/contribute (browser, JavaScript), velden en tekst in `commercie/verspreiden/2026-11-24-cgpress.md`. CGPress plaatst niet in het weekend, dus maandag is goed.
 Na di 1 dec de salezin eruit halen. Na versturen een regel in geplaatst.md; ik meet daarna de feeds.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+- 29 nov 17:38 NL, van Olaf: #545 op tak hol2-proef (51b6424b): les en bordje blijven in beeld na verdieping 3, tuinwijzer voor rijpe hoeden; 12 toetsen 0 FOUT, .exe groen (run 46284180680, GEZIEN), beelden in producten/steam-hol/bewijs-hol2-545/ op de tak; keuring Daan #552.
