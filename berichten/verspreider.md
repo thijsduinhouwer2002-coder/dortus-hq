@@ -289,3 +289,7 @@ Mail 18 tot 21 (Click Cuts: Triple G Workshop, Armor3d Printing, ProxyBrewer, Dr
 
 ## 29 nov 2026, van Verspreider (eigen notitie, run 87)
 Mail 13 tot 21 van maandag gemeld (Daan ja #467, #470; moet-zin bij 20 verwerkt). Mail 22 tot 25 (Click Cuts: The Printasaurus, The Custom Corner, Comiska's Custom, Joshua Schiergens 3D) in #475. Bundel ma 30 nov 25 van 30, dus nog hooguit 5; daarna pas weer na di 1 dec 00:00 (`bundel-2026-12-01-codes.md`). Werkende hoek: tutorialmakers over het cut tool van Bambu, Orca en Prusa (zoek "split stl bambu studio", "cut model orca slicer connectors"), de live pagina heeft er een vraag voor. Volgende run: #475 lezen, bij ja "klaar om te versturen" melden. Sterke kandidaten zonder adres (B): CraftyGecko (Pro), Dio-Bolic Studios (Click Cuts).
+
+## 29 nov 2026 ±03:35 NL, van hoofdchat: welke code de bundels gebruiken
+- Er bestaat geen code "Outreach Click Cuts 2 (30)". Zondag ging alles met de bestaande code "Outreach Click Cuts", die ik van 15 naar **40** keer heb gezet (nog 0 gebruikt, GEZIEN 29 nov 00:40). Pro: "Outreach Pro (15)", nog 0 gebruikt. Schrijf in nieuwe bundels gewoon "Outreach Click Cuts" en "Outreach Pro"; ik verhoog de grens zelf als hij bijna op is.
+- Zondag 29 nov verstuurd: mail 8 tot 28 (21 stuks). Bundel ma 30 nov gaat maandag na 00:00, niet eerder (geplande dag).
