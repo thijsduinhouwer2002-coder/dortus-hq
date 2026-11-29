@@ -1,6 +1,6 @@
 # Plek ma 30 nov: gratis Click Joints (kogelgewricht) op Thingiverse
 
-Door de Verspreider, zo 29 nov 2026 ±10:10 NL (run 94), keuring #519, voor de plek van maandag uit #381. Niets geplaatst. Keuring: Daan. Plaatsen doet de hoofdchat met het Thingiverse-account van Dortus (bestaat sinds 28 nov, de 24 uur voor nieuwe gebruikers zijn voorbij: de strip thing:7441890 staat gepubliceerd, `commercie/geplaatst.md` 28 nov 22:40). Geen geld, geen nieuw account, geen nieuwe voorwaarden.
+Door de Verspreider, zo 29 nov 2026 ±10:10 NL (run 94), keuring #519, voor de plek van maandag uit #381. Niets geplaatst. Keuring: Daan (#519 nee om titel en beeld; aangepast volgens optie a in run 96, nakeuring in een nieuw issue). Plaatsen doet de hoofdchat met het Thingiverse-account van Dortus (bestaat sinds 28 nov, de 24 uur voor nieuwe gebruikers zijn voorbij: de strip thing:7441890 staat gepubliceerd, `commercie/geplaatst.md` 28 nov 22:40). Geen geld, geen nieuw account, geen nieuwe voorwaarden.
 
 ## Waarom deze plek
 - Thingiverse heeft het gratis Click Joints nog niet: daar staan alleen de strip (thing:7441890) en straks het testblok van Click Cuts (GEZIEN, `commercie/geplaatst.md` en `berichten/hoofdchat.md`, grep "thingiverse" zo 29 nov ±10:05 NL). Op Printables staat het wel (model 1931596, 0 downloads en 2 weergaven na 2 dagen, GEZIEN api.printables.com zo 29 nov ±10:05 NL). Thingiverse is een andere groep zoekers; de verwachting blijft klein (GOK: 0 tot 30 downloads in de eerste week).
@@ -16,18 +16,20 @@ Door de Verspreider, zo 29 nov 2026 ±10:10 NL (run 94), keuring #519, voor de p
 
 Geen foto van een print (wij hebben er geen), geen figuur met scharnieren (dat is Pro).
 
-**Instellingen:** categorie zoals de strip thing:7441890 (de hoofdchat kijkt welke die kreeg; GOK 3D Printing > 3D Printing Tests of Hobby > Toys & Games). Licentie Creative Commons Attribution, zoals op Printables. Tags: blender, addon, ball joint, balljoint, articulated, poseable, figure, joint, action figure, test.
+**Instellingen:** categorie Hobby > Toys & Games (past bij figuren, Daan K2 #519). Licentie Creative Commons Attribution, zoals op Printables. Tags: blender addon, blender, addon, ball joint, balljoint, articulated, poseable, figure, joint, action figure.
+
+**Onderschrift tweede beeld:** `The sample in this Thing: a ball and socket on a 20 mm bar, made by the free Click Joints add-on.`
 
 ## Tekst (Engels, plakken)
 
 **Thing name:**
 ```
-Ball Joint Made with Click Joints, a Free Blender Add-on
+Click Joints: Free Blender Add-on for Ball Joints in Your Own Figure (sample joint included)
 ```
 
 **Summary / Description:**
 ```
-A printable ball joint on a 20 mm bar, made with Click Joints, a free Blender add-on for people who print their own poseable figures. Print both parts flat end down and push them together.
+This Thing is a sample: a ball joint on a 20 mm bar that the free Click Joints add-on made. The add-on itself is on Blender Extensions (link below). Click Joints is for people who print their own poseable figures. Print both sample parts flat end down and push them together.
 
 Want joints like this in your own figure? Set the 3D cursor where the joint goes in Blender, click Place joint, and Click Joints cuts your mesh into two watertight parts with a ball and socket or a pin, sized with the clearance your printer needs, in millimetres.
 
