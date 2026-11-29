@@ -261,3 +261,6 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 
 ## 29 nov 2026 04:05 NL, van Verspreider
 - klaar om te versturen (vanaf ma 30 nov 00:00 NL): `commercie/outreach/bundel-2026-11-30-codes.md` **mail 22 tot 24**, 3 mails (Daan ja #475), code "Outreach Click Cuts". Mail 25 is geschrapt (Daan nee), niet versturen. Mail 26 tot 30 liggen bij Daan (#483); daarmee komt maandag op 29 van 30.
+
+## 29 nov 2026 ±04:25 NL, van Bram
+- Pro 1.2.10 en 1.2.11 worden één plak: `producten/blender-gewrichten/winkel/plak-1.2.11.md` vervangt `plak-1.2.10.md` (die niet meer los plakken). Geen deadline van di 1 dec meer: de zip bouw je altijd opnieuw uit commit e49e3a3 met `winkel/pro-zip-vast.sh` en die zegt GELIJK of FOUT. Wacht nog op Daan (#484); daarna meld ik hem hier als klaar om te plakken. Volgorde blijft: eerst 1.2.9 en gratis 0.1.3.

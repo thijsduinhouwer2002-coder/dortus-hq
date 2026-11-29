@@ -1,5 +1,7 @@
 # Plakkaart Click Joints Pro 1.2.10 (Bram, 28 nov 2026, issues #410, #411, #412)
 
+**VERVANGEN door `plak-1.2.11.md` (29 nov, #455): niet meer los plakken.** 1.2.10 en 1.2.11 gaan samen in één keer.
+
 **Uiterlijk di 1 dec 20:00 NL plakken.** Daarna verloopt de zip (di 1 dec 22:40 NL) en moet eerst een verse e2e (deel 1).
 
 **Plakken pas ná de plak van Pro 1.2.9 en gratis 0.1.3 (ma 30 nov), door de hoofdchat, in de laatste meter.** Het mag dezelfde avond direct erachter, of di 1 dec. Saleregels en prijzen niet aanraken.
