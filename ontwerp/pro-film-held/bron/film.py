@@ -43,7 +43,7 @@ exec(compile(_bron, HB, "exec"), G)
 R, S, meting = G["R"], G["S"], G["meting"]
 
 FPS = 30
-EIND = 334            # laatste gerenderde beeld
+EIND = 300            # laatste gerenderde beeld (versie 2, Daan #551)
 UIT_MM = float(os.environ.get("FILM_UIT", "24"))
 KNIE = os.environ.get("FILM_KNIE", "Left knee")
 
@@ -89,36 +89,62 @@ HELD = R.HELD
 HEUP = KNIE.replace("knee", "hip")
 # been naar voren (kogel van de heup, binnen zijn bereik) en de knie verder dan de stop gevraagd: de add-on houdt hem op
 # zijn eindstop, zo zie je de stop echt
-KNIE_POSE = dict(HELD, **{KNIE: 150.0, HEUP: [((0, 1, 0), -9.0), ((1, 0, 0), -20.0)]})
+KNIE_POSE = dict(HELD, **{KNIE: 135.0, HEUP: [((0, 1, 0), -9.0), ((1, 0, 0), -20.0)]})
+
+
+KLIK = 36   # klik op Figure from rig (Daan #551 C3: opening korter)
 
 
 def staat(f):
-    """(pose, uit_mm, goud 0..1, gloed) voor beeld f. Klik op beeld 68: goud, en meteen uit elkaar."""
-    goud = stuk(f, 68, 78)
-    gloed = math.sin(math.pi * stuk(f, 68, 96, lambda t: t)) if 68 <= f <= 96 else 0.0
-    if f < 74:
-        return HELD, 0.0, goud, gloed
-    if f < 185:
-        return HELD, UIT_MM * stuk(f, 74, 112), goud, gloed
-    if f < 270:
-        u = UIT_MM * (1 - stuk(f, 185, 212))
-        k = stuk(f, 205, 245)
+    """(pose, uit_mm, goud 0..1, gloed) voor beeld f. Klik: goud, en meteen uit elkaar."""
+    goud = stuk(f, KLIK, KLIK + 10)
+    gloed = math.sin(math.pi * stuk(f, KLIK, KLIK + 28, lambda t: t)) if KLIK <= f <= KLIK + 28 else 0.0
+    if f < 160:
+        return HELD, UIT_MM * stuk(f, KLIK + 6, 80), goud, gloed
+    if f < 250:
+        u = UIT_MM * (1 - stuk(f, 160, 185))
+        k = stuk(f, 185, 228)   # vraagt 135, de add-on houdt hem op de stop van 120 (±beeld 218)
         return meng(HELD, KNIE_POSE, k), u, goud, gloed
-    return meng(KNIE_POSE, HELD, stuk(f, 270, 305)), 0.0, goud, gloed
+    return meng(KNIE_POSE, HELD, stuk(f, 250, 285)), 0.0, goud, gloed
+
+
+# camera: sleutels (beeld, draai, kantel, afstand x, doelhoogte als deel van h, shift_x), Catmull-Rom ertussen, dus
+# nergens stilstand of een knik (Daan #551 C4). 80 tot 150: dicht op heup en knie (Daan #551 C1).
+CAM = [
+    (0, -32, 7, 1.04, 0.50, -0.20),
+    (KLIK, -26, 7, 1.02, 0.50, -0.20),
+    (80, -14, 9, 1.24, 0.60, -0.20),
+    (112, -2, 8, 0.80, 0.54, -0.17),
+    (150, 12, 7, 0.76, 0.52, -0.17),
+    (185, 40, 7, 0.95, 0.46, -0.17),
+    (225, 56, 6, 0.90, 0.44, -0.15),
+    (250, 58, 6, 0.90, 0.44, -0.15),
+    (300, -22, 7, 1.00, 0.50, -0.20),
+]
 
 
 def camera_staat(f):
-    """(draai, kantel, afstand x, doelhoogte als deel van h, shift_x)."""
-    if f < 74:
-        return lerp(-32, -22, f / 74.0), 7, lerp(1.04, 1.0, f / 74.0), 0.5, -0.2
-    if f < 185:
-        t, u = stuk(f, 74, 185), stuk(f, 74, 112)
-        return lerp(-22, 30, t), lerp(7, 10, t), lerp(1.0, 1.24, u), lerp(0.5, 0.6, u), -0.2
-    if f < 270:
-        t = stuk(f, 185, 235)
-        return lerp(30, 58, t), lerp(10, 6, t), lerp(1.24, 0.88, t), lerp(0.6, 0.44, t), lerp(-0.2, -0.15, t)
-    t = stuk(f, 270, 322)
-    return lerp(58, -22, t), lerp(6, 7, t), lerp(0.88, 1.0, t), lerp(0.44, 0.5, t), lerp(-0.15, -0.2, t)
+    """(draai, kantel, afstand x, doelhoogte, shift_x) op beeld f."""
+    k = CAM
+    if f <= k[0][0]:
+        return k[0][1:]
+    if f >= k[-1][0]:
+        return k[-1][1:]
+    i = max(j for j in range(len(k) - 1) if k[j][0] <= f)
+    p0, p1, p2, p3 = k[max(i - 1, 0)], k[i], k[i + 1], k[min(i + 2, len(k) - 1)]
+    t = (f - p1[0]) / float(p2[0] - p1[0])
+    uit = []
+    for c in range(1, 6):
+        # tangenten per beeld (niet-uniforme Catmull-Rom), dan Hermite
+        m1 = (p2[c] - p0[c]) / float(max(p2[0] - p0[0], 1)) * (p2[0] - p1[0])
+        m2 = (p3[c] - p1[c]) / float(max(p3[0] - p1[0], 1)) * (p2[0] - p1[0])
+        if i == 0:
+            m1 = 0.0 if c else m1
+        if i + 1 == len(k) - 1:
+            m2 = 0.0
+        t2, t3 = t * t, t * t * t
+        uit.append((2 * t3 - 3 * t2 + 1) * p1[c] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2[c] + (t3 - t2) * m2)
+    return tuple(uit)
 
 
 def main():
@@ -126,6 +152,17 @@ def main():
     R.kleur_herstel(delen)
     S.plastic(delen, gewricht="contrast", gewricht_kleur=R.GEWRICHT)
     G["goud_gewrichten"](delen)
+    # ankers voor de labels in tekst_film.py: per gewricht het deel met het meeste goud en het midden van dat goud
+    # (lokaal, dus het volgt het deel); scharnieren op hun as (AS_PLEK), zoals labels() in hoofdbeeld.py
+    from collections import Counter
+    ankers = {}
+    for gn, lijst in G["GOUD_PLEK"].items():
+        on = Counter(x[0] for x in lijst).most_common(1)[0][0]
+        ob = bpy.data.objects[on]
+        pts = [ob.data.polygons[pi].center for o_, pi in lijst if o_ == on]
+        ankers[gn] = (on, sum(pts, Vector()) / len(pts))
+    for gn, (an, lp, _la) in G["AS_PLEK"].items():
+        ankers[gn] = (an, lp.copy())
     buig = G["buig"]
     scharnier = lambda n, g: buig(n, g)  # noqa: E731
     meting["pose_held"] = R.poseer(delen, HELD, uit=0.0, scharnier=scharnier)
@@ -176,7 +213,7 @@ def main():
     voet.data.vertices.foreach_get("co", co)
     co = co.reshape(-1, 3)
     kop = R._deel_b("Neck")
-    kop_scherm = {}
+    kop_scherm, scherm, knie_hoek = {}, {}, {}
     for o in delen:
         o.rotation_mode = "QUATERNION"
     vorige = {}
@@ -190,8 +227,9 @@ def main():
             for o in delen:
                 o.matrix_world = Matrix.Translation((0, 0, -rz)) @ o.matrix_world
             bpy.context.view_layer.update()
-        if f in (100, 250, 269):   # 250 en 269: knie op de stop
+        if f in (100, 225, 249):   # 225 en 249: knie op de stop
             knie_graden.append((f, gebruikt.get(KNIE)))
+        knie_hoek[f] = gebruikt.get(KNIE)
         for o in delen:
             q = o.matrix_world.to_quaternion()
             if o.name in vorige and q.dot(vorige[o.name]) < 0:
@@ -218,10 +256,16 @@ def main():
         gl.keyframe_insert("location", frame=f)
         p = world_to_camera_view(sc, cam, kop.matrix_world.to_translation())
         kop_scherm[f] = [round(p.x * 1920, 2), round((1 - p.y) * 1080, 2)]
-        if knie_plek and 200 <= f <= 270:   # waar de knie in beeld staat, voor het label in tekst_film.py
+        if knie_plek and 175 <= f <= 260:   # waar de knie in beeld staat, voor de graden in tekst_film.py
             drager = bpy.data.objects[knie_plek[0]]
             p = world_to_camera_view(sc, cam, drager.matrix_world @ knie_plek[1])
             knie_scherm[f] = [round(p.x * sc.render.resolution_x, 1), round((1 - p.y) * sc.render.resolution_y, 1)]
+        if 70 <= f <= 170:   # labels bij heup en knie tijdens het inzoomen
+            for gn in (HEUP, KNIE):
+                if gn in ankers:
+                    on, lp = ankers[gn]
+                    p = world_to_camera_view(sc, cam, bpy.data.objects[on].matrix_world @ lp)
+                    scherm.setdefault(gn, {})[f] = [round(p.x * 1920, 1), round((1 - p.y) * 1080, 1)]
         bsdf.inputs["Base Color"].default_value = tuple(lerp(grijs[i], goud_kl[i], goud) for i in range(4))
         bsdf.inputs["Metallic"].default_value = metaal * goud
         bsdf.inputs["Emission Strength"].default_value = 3.0 * gloed
@@ -232,6 +276,8 @@ def main():
     meting["knie_graden"] = knie_graden
     meting["knie_scherm"] = knie_scherm
     meting["kop_scherm"] = kop_scherm
+    meting["scherm"] = scherm
+    meting["knie_hoek"] = knie_hoek
     sc.frame_set(0)
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGB"

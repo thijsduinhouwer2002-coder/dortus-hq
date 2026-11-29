@@ -3,7 +3,7 @@
 python3 tekst_film.py <framesmap> <film.json> <fontmap> <icoon.svg> <uit.mp4>
 
 framesmap: f_0000.png tot f_0334.png uit film.blend. Eerst 1 s openingskaart (figuur uit elkaar, beeld HAAK_BRON),
-dan het verhaal en de eindkaart: 420 beelden, 14 s. Muziek: de inzet moet op beeld 98 (klik) vallen. Alle getallen (aantal gewrichten, stop van de knie) komen uit
+dan het verhaal en de eindkaart: 386 beelden, 12,9 s. Muziek: de inzet moet op beeld 66 (klik, 2,2 s) vallen. Alle getallen (aantal gewrichten, stop van de knie) komen uit
 film.json, dus uit wat de add-on zelf meldde. Zelfde letters en kleuren als het GESLAAGDE hoofdbeeld.
 """
 import json
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FRAMES, META, FONTS, ICOON, UIT = sys.argv[1:6]
 W, H, FPS = 1920, 1080, 30
-EIND, TOTAAL = 334, 390
+EIND, TOTAAL, KLIK = 300, 356, 36   # versie 2 (Daan #551): kortere opening, klik op beeld 36
 HAAK, HAAK_BRON, HAAK_OVER = 30, int(os.environ.get("FILM_HAAK_BRON", "140")), 10   # openingskaart (1 s), blinde test 29 nov 15:10
 CREME, GOUD, ZACHT, DONKER = (255, 246, 230), (255, 196, 84), (226, 216, 232), (24, 16, 30)
 meta = json.load(open(META, encoding="utf-8"))
@@ -99,21 +99,21 @@ def merk(img):
 
 # (van, tot, regels groot [(tekst, kleur)], onderregel)
 ZINNEN = [
-    (0, 56, [("Your rigged", CREME), ("figure.", CREME)], None),
-    (60, 102, [("One click.", CREME)], "knop"),
-    (104, 180, [(f"{N} joints.", CREME)], "Ball joints and hinges, as separate parts."),
-    (214, 266, [("Knees stop", CREME), (f"at {STOP}°.", GOUD)], "The bend range comes from your rig."),
-    (282, EIND + 1, [("Rig in.", CREME), ("Joints out.", GOUD)], None),
+    (0, 30, [("Your rigged", CREME), ("figure.", CREME)], None),
+    (28, 72, [("One click.", CREME)], "knop"),
+    (74, 152, [(f"{N} joints.", CREME)], "Ball joints and hinges, as separate parts."),
+    (186, 250, [("Knees stop", CREME), (f"at {STOP}°.", GOUD)], "The bend range comes from your rig."),
+    (262, EIND + 1, [("Rig in.", CREME), ("Joints out.", GOUD)], None),
 ]
 
 
 def knop(laag, x, y, f):
-    """Knop zoals in het paneel van de add-on, met een muis die erop klikt (klik op beeld 68)."""
+    """Knop zoals in het paneel van de add-on, met een muis die erop klikt (klik op beeld KLIK)."""
     d = ImageDraw.Draw(laag)
     tekst = "Figure from rig"
     bb = d.textbbox((0, 0), tekst, font=F_KNOP)
     bw, bh = bb[2] - bb[0] + 64, 58
-    ingedrukt = 68 <= f <= 73
+    ingedrukt = KLIK <= f <= KLIK + 5
     vul = (84, 120, 200, 255) if ingedrukt else (71, 114, 179, 255)
     sch = Image.new("RGBA", laag.size, (0, 0, 0, 0))
     ImageDraw.Draw(sch).rounded_rectangle((x, y + 6, x + bw, y + bh + 6), radius=10, fill=(0, 0, 0, 150))
@@ -122,10 +122,10 @@ def knop(laag, x, y, f):
     d.rounded_rectangle((x, y, x + bw, y + bh), radius=10, fill=vul, outline=(140, 170, 230, 255), width=2)
     d.text((x + 32, y + bh // 2), tekst, font=F_KNOP, fill=(255, 255, 255, 255), anchor="lm")
     if ingedrukt:   # korte gouden ring rond de knop bij de klik
-        g = int(255 * (1 - (f - 68) / 6))
+        g = int(255 * (1 - (f - KLIK) / 6))
         d.rounded_rectangle((x - 6, y - 6, x + bw + 6, y + bh + 6), radius=14, outline=GOUD + (g,), width=3)
-    # muis: komt van rechtsonder aanglijden, staat op de knop bij beeld 66
-    t = glad_uit((f - 60) / 6.0)
+    # muis: komt van rechtsonder aanglijden, staat op de knop twee beelden voor de klik
+    t = glad_uit((f - (KLIK - 8)) / 6.0)
     mx = int(x + bw * 0.72 + (1 - t) * 260)
     my = int(y + bh * 0.62 + (1 - t) * 150)
     s = 0.86 if ingedrukt else 1.0
@@ -158,28 +158,66 @@ def zinnen(img, f):
 
 
 KNIE_SCHERM = {int(k): v for k, v in (meta.get("knie_scherm") or {}).items()}
+KNIE_HOEK = {int(k): v for k, v in (meta.get("knie_hoek") or {}).items()}
+SCHERM = {n: {int(k): v for k, v in d.items()} for n, d in (meta.get("scherm") or {}).items()}
+STOP_BEELD = min((f for f, g in KNIE_HOEK.items() if f > 150 and g is not None and g >= STOP - 0.5), default=None)
+HEUP_BEREIK = next((r.split(" · ")[2] for r in meta.get("gewrichten", []) if r.startswith("Left hip")), "")
 
 
-def knie_label(img, f):
-    """Plaatje bij de knie (positie per beeld uit film.json), zodra hij op zijn stop staat."""
-    if not (232 <= f < 268) or f not in KNIE_SCHERM:
-        return
-    a = min(glad_uit((f - 232) / 8.0), (268 - f) / 6.0)
-    px, py = KNIE_SCHERM[f]
-    laag = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+def pil(laag, px, py, tekst, kant="r", rand=2, gloed=0.0, ring=None, dy=0):
+    """Kaartje met lijntje en stip naar (px, py). ring: 0..1, een meter links in het kaartje (graden van de knie)."""
     d = ImageDraw.Draw(laag)
-    tekst = f"Knee 0–{STOP}°"
     bb = d.textbbox((0, 0), tekst, font=F_PIL)
-    bw, bh = bb[2] - bb[0] + 40, 60
-    bx, by = int(px - 150 - bw), int(py - bh / 2 - 40)
+    extra = 56 if ring is not None else 0
+    bw, bh = bb[2] - bb[0] + 40 + extra, 60
+    bx = int(px + 130) if kant == "r" else int(px - 130 - bw)
+    by = int(py - bh / 2 + dy)
     sch = Image.new("RGBA", laag.size, (0, 0, 0, 0))
     ImageDraw.Draw(sch).rounded_rectangle((bx, by + 6, bx + bw, by + bh + 6), radius=bh // 2, fill=(0, 0, 0, 150))
-    laag.alpha_composite(sch.filter(ImageFilter.GaussianBlur(10)))
+    if gloed > 0:
+        ImageDraw.Draw(sch).rounded_rectangle((bx - 8, by - 8, bx + bw + 8, by + bh + 8), radius=bh // 2 + 8,
+                                              fill=GOUD + (int(200 * gloed),))
+    laag.alpha_composite(sch.filter(ImageFilter.GaussianBlur(12)))
     d = ImageDraw.Draw(laag)
-    d.line((px, py, bx + bw, by + bh // 2), fill=GOUD + (255,), width=3)
+    lx = bx if kant == "r" else bx + bw
+    d.line((px, py, lx, by + bh // 2), fill=GOUD + (255,), width=3)
     d.ellipse((px - 10, py - 10, px + 10, py + 10), fill=GOUD + (255,), outline=(20, 12, 24, 255), width=3)
-    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2, fill=DONKER + (235,), outline=GOUD + (255,), width=2)
-    d.text((bx + 20, by + bh // 2), tekst, font=F_PIL, fill=CREME, anchor="lm")
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2, fill=DONKER + (240,), outline=GOUD + (255,), width=rand)
+    tx = bx + 20
+    if ring is not None:
+        cx, cy, r = bx + 34, by + bh // 2, 17
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(90, 80, 100, 255), width=5)
+        if ring > 0.005:
+            d.arc((cx - r, cy - r, cx + r, cy + r), -90, -90 + 360 * min(ring, 1.0), fill=GOUD + (255,), width=5)
+        tx += extra
+    d.text((tx, by + bh // 2), tekst, font=F_PIL, fill=CREME, anchor="lm")
+
+
+def labels_in(img, f):
+    """Tijdens het inzoomen (beeld 96 tot 158): heupkogel en kniescharnier met hun bereik (Daan #551 C1)."""
+    if not (96 <= f < 158):
+        return
+    a = min(glad_uit((f - 96) / 9.0), (158 - f) / 7.0)
+    laag = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for naam, tekst in (("Left hip", f"Ball {HEUP_BEREIK}"), ("Left knee", f"Hinge 0–{STOP}°")):
+        if naam in SCHERM and f in SCHERM[naam]:
+            px, py = SCHERM[naam][f]
+            pil(laag, px, py, tekst, "r")
+    img.alpha_composite(met_alfa(laag, a))
+
+
+def knie_teller(img, f):
+    """Graden van de knie lopen mee (uit film.json, wat de add-on gaf) en tikken aan op de stop (Daan #551 C2)."""
+    if not (186 <= f < 250) or f not in KNIE_SCHERM or KNIE_HOEK.get(f) is None:
+        return
+    a = min(glad_uit((f - 186) / 8.0), (250 - f) / 6.0)
+    g = float(KNIE_HOEK[f])
+    op_stop = STOP_BEELD is not None and f >= STOP_BEELD
+    tik = max(0.0, 1 - (f - STOP_BEELD) / 10.0) if op_stop else 0.0
+    tekst = f"Knee {round(g)}°" + ("  stop" if op_stop else "")
+    laag = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    px, py = KNIE_SCHERM[f]
+    pil(laag, px, py, tekst, "l", rand=2 + int(3 * tik), gloed=tik, ring=g / max(STOP, 1), dy=-120)
     img.alpha_composite(met_alfa(laag, a))
 
 
@@ -312,13 +350,14 @@ def main():
             links_donker(img)
             merk(img)
             zinnen(img, f)
-            knie_label(img, f)
+            labels_in(img, f)
+            knie_teller(img, f)
             if f == EIND:
                 laatste, laatste_rauw = img.copy(), rauw
         else:
             img = eindkaart(laatste, laatste_rauw, f)
         p.stdin.write(img.convert("RGB").tobytes())
-        if f in (0, 80, 150, 240, 300, 380):
+        if f in (0, 50, 120, 200, 230, 280, 350):
             img.convert("RGB").save(UIT.replace(".mp4", f"-beeld{f:03d}.jpg"), quality=92)
     p.stdin.close()
     if p.wait() != 0:
