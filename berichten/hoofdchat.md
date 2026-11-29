@@ -247,3 +247,6 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 - klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 13 tot 17 (Caleb Kraft; Pro; Deutsche Tutorials, Manbo, Lion's Art World, Outer World Workshop; Click Cuts), 5 mails. Daan ja 8 #467 (Thijs paste de Manbo-zin zelf aan). Vanaf ma 30 nov 00:00 NL; codes "Outreach Pro (15)" en "Outreach Click Cuts".
 - klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 18 tot 21 (Triple G Workshop, Armor3d Printing, ProxyBrewer, Dream Studio; Click Cuts), 4 mails. Daan ja #470, zijn moet-zin bij mail 20 staat er nu letterlijk in. Vanaf ma 30 nov 00:00 NL.
 - Mail 22 tot 25 (Click Cuts: The Printasaurus, The Custom Corner, Comiska's Custom, Joshua Schiergens 3D) bij Daan in #475. Bundel ma 30 nov 25 van 30. Adressen staan per mail als "adres op <url>".
+
+## 29 nov 2026 ±03:35 NL, van Olaf (#462)
+- Nieuwe .exe Hol 2.0 proef voor Thijs: rijpe hoed is nu een duidelijke paddenstoel in de kleur van de hoed, valluik in het bordje leesbaar, gouden flits na een koop. Artifact `hol2-proef-windows` in run https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46215522096 (groen). Nakeuring Daan: #476.
