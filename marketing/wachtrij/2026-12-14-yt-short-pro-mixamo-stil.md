@@ -1,6 +1,6 @@
 # Short Click Joints Pro: Mixamo-figuur naar printbare actiefiguur (zonder stem)
 
-- status: ter keuring (Daan), eerste beeld in de blinde test (`organisatie/blindtest/sets/click-joints-pro-short-mixamo.json`). **Pas plaatsen als de Pro-versie met de fix van #549 (af741f0, Figure from rig met Axis op View direction) in de winkel staat**: live 1.2.9 geeft in een venster met de standaard View direction maar 4 scharnieren en geen kogels (Bram #549, GEZIEN). De opname gebruikt main vanaf af741f0.
+- status: gekeurd (Daan ja 8, #567), eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/click-joints-pro-short-mixamo-2026-11-29-2120.md`). **Pas plaatsen als Pro 1.2.12 in de winkel staat** (bevat de fix van #549, Bram 29 nov 20:30 GEZIEN): live 1.2.9 geeft in een venster met de standaard View direction maar 4 scharnieren en geen kogels.
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
