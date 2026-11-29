@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-419)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 37 plaatjes vergeleken)
-Referentie: referentie uit run 46200779897, commit cdfc28a10cf30c979e9743e5c646b93471ef9bc9, commitdatum 1795907597, 2026-11-28T23:41:51Z
+Referentie: referentie uit run 46210418038, commit e49e3a38e9e0233ad0f142fc0f5f375a1f897ff2, commitdatum 1795914890, 2026-11-29T01:37:45Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -30,14 +30,14 @@ Referentie: referentie uit run 46200779897, commit cdfc28a10cf30c979e9743e5c646b
 | 3-kijkrichting-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 17 px (0.001%), ruis | |
-| 6-rood-x.png | gelijk | |
+| 6-rood-x.png | 23 px (0.001%), ruis | |
 | 7-plat-x.png | 24 px (0.001%), ruis | |
-| 8-winkel-x.png | 72 px (0.003%), ruis | |
+| 8-winkel-x.png | 98 px (0.005%), ruis | |
 | 9-winkel-rood-x.png | 64 px (0.003%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
 | d2-venster.png | gelijk | |
-| p13-d-x.png | 57 px (0.003%), ruis | |
-| p13-e-x.png | 8 px (0.000%), ruis | |
-| p14b-e-x.png | 9 px (0.000%), ruis | |
+| p13-d-x.png | 40 px (0.002%), ruis | |
+| p13-e-x.png | 1 px (0.000%), ruis | |
+| p14b-e-x.png | 7 px (0.000%), ruis | |
