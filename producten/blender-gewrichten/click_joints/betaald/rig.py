@@ -649,6 +649,20 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         return ob is not None and ob.type == "MESH"
 
     def execute(self, context):
+        # 1.2.11 (issue 455): de rig zet de cursor per bot (Z langs het bot, X de scharnieras uit de rig). Met
+        # as-bron View direction kozen de kern en het scharnier vanuit het paneel de kijkrichting: in een
+        # vooraanzicht vielen alle kogels af en bogen de knieën zijwaarts (e2e/toetsen_rig_kijk.py). Tijdens deze
+        # knop dus altijd de cursor als as, daarna de keuze van de koper terug.
+        inst = context.scene.click_joints
+        oud_as = inst.as_bron
+        inst.as_bron = "CURSOR"
+        try:
+            return self._uit_rig(context)
+        finally:
+            if inst.as_bron != oud_as:
+                inst.as_bron = oud_as
+
+    def _uit_rig(self, context):
         from . import figuur
         from ..eigenschappen import eenheid_per_mm
         mesh = context.active_object
