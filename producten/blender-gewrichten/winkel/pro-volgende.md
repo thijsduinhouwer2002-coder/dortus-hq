@@ -6,4 +6,4 @@ Wat al op main staat en mee gaat in de eerstvolgende Pro-versie. 1.2.12 blijft d
 - Figure from rig reads every Mixamo prefix, like mixamorig7: or mixamorig_, so those rigs no longer say "no joints found". (#526)
 
 ## Voor de volgende tekstronde (FAQ)
-- Blender-fout `acquire(): cookie doesn't exist! (when it should)` bij Install from Disk: één FAQ-vraag met de stappen (kan-punt uit #526; Mixamo Rig heeft hem in zijn README).
+- Blender-fout `acquire(): cookie doesn't exist! (when it should)` bij Install from Disk: één FAQ-vraag met de stappen (kan-punt uit #526; Mixamo Rig heeft hem in zijn README, DERDEN: README.md in hun zip 1.2.3 van https://extensions.blender.org/add-ons/mixamo-rig/, gelezen in `organisatie/lat/broncode/mixamo-rig.md`).
