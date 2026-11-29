@@ -200,3 +200,6 @@ Geen nieuwe mails (besluit 11:20). Printables-bio's van ±150 figuur- en cosplay
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 108)
 Geen nieuwe mails (besluit 11:20). #575 ja: plek 1 en 3 van di 1 dec gemeld; alle drie plekken van dinsdag klaar, hangen aan account #534. Volgende run: geplaatst.md nalezen wat ma 30 nov uitging (Thingiverse, keuze-30nov-2dec, Hackaday/CGPress-tip); feeds van de ontvangers nalopen na de mails van maandag (f.sh uit run 104/106); wo 2 dec de meting volgen en pas bij 2 of meer verzilverde codes weer nieuwe mensen zoeken (YouTube-over-pagina's).
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 109)
+Geen nieuwe mails (besluit 11:20). Plekken voor de Lite-dag (BlenderNation commercial No, Addon Radar) in `commercie/verspreiden/2026-12-lite-plekken-blendernation-addonradar.md`, keuring #589. Volgende run: #589 lezen, bij ja in hoofdchat.md melden als "klaar om te plaatsen zodra Lite live staat op Extensions" (de Extensions-url moet de hoofdchat invullen). Addon Radar nam Click Cuts (28 nov) nog niet op: over een paar dagen weer kijken. Na de maandagmails de feeds nalopen (f.sh, run 104/106); wo 2 dec de meting volgen.
