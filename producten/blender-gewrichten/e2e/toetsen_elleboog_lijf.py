@@ -76,6 +76,10 @@ def _geval(stap, naam, stl, lid, h, moet_plaatsen):
     if moet_plaatsen:
         geplaatst = uitslag == {"FINISHED"} and len(delen) == 2 and ob.name not in delen
         stap(f"elleboog {naam}: scharnier geplaatst", geplaatst, f"{uitslag}, delen {delen}")
+        a = bpy.data.objects.get(ob.name + "_A")
+        melding = a.get("cj_melding", "") if a is not None else ""
+        stap(f"elleboog {naam}: geen waarschuwing over verlies in de melding (keuring Daan #506)",
+             a is not None and "away from the joint" not in melding, repr(melding))
 
 
 def toets(stap, eigen):

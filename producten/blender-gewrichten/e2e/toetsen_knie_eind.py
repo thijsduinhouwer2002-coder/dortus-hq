@@ -21,6 +21,7 @@ from hulp_scharnier import cursor as _cursor
 
 KIJK = Vector((0, 1, 0))
 KNIE = Vector((30.0, 0.0, 0.0))
+TERUG = [False]  # True met Manifold: de verlies-controle valt hier terug op de oude snede met WARNING
 
 
 class _Kijk:
@@ -84,12 +85,18 @@ def _geval(stap, naam, punt, assen, knop="PRESET", b_eind=True):
     stap(f"knie {naam}: {wat}", eind == b_eind,
          f"A {tuple(round(c) for c in a.dimensions)} midden x {round(_midden(a).x)}, "
          f"B {tuple(round(c) for c in b.dimensions)} midden x {round(_midden(b).x)}, as {tuple(round(c, 3) for c in b['cj_as'])}")
+    # 1.2.12 (#505, keuring Daan #506): hier neemt de stop een rand van het dikke lijf mee (verlies.py), H lukt niet,
+    # dus de oude snede, en die zegt dat met een WARNING. Alleen met Manifold; met Exact (4.2) geen controle.
+    terug = TERUG[0]
+    stap(f"knie {naam}: melding zegt {'wel' if terug else 'niet'} dat de snede ver van het gewricht iets veranderde",
+         ("away from the joint" in b.get("cj_melding", "")) == terug, f"{b.get('cj_melding')!r}, {b.get('cj_verlies')}")
     return Vector(b["cj_buigkant"]).normalized()
 
 
 def toets(stap, eigen):
     gewricht = sys.modules[eigen + ".gewricht"]
     scharnier = sys.modules[eigen + ".betaald.scharnier"]  # haalt kijk_regio zelf binnen (from ..gewricht import)
+    TERUG[0] = gewricht.solver_naam() != "EXACT"
     oud, oud_s = gewricht.kijk_regio, scharnier.kijk_regio
     gewricht.kijk_regio = scharnier.kijk_regio = lambda _context: _Kijk()
     try:

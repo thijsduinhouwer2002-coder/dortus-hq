@@ -315,6 +315,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 bpy.data.meshes.remove(me_bron)
                 if verlies.MET_H[0]:  # ook met H een stuk kwijt: de aanroeper valt terug op de oude snede
                     return {"CANCELLED"}
+                verlies.LAATST[0] = weg
                 return verlies.opnieuw(self, context)
         bpy.data.meshes.remove(me_bron)
         if eps:
@@ -381,10 +382,16 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         melding = f"{kop}. {beweeg.tekst(voor, maat['stand'])}."
         if beweeg.geen_stop(voor):
             melding = f"{kop}, but no end stop was found. Check the shape near the joint."
+        terug = verlies.ZONDER[0]  # 1.2.12 (keuring Daan #506): de oude snede na een verlies, nooit stil
+        if terug:
+            melding = f"{melding} {verlies.MELD_TERUG}"
         for deel in (deel_a, deel_b):
             deel["cj_melding"] = melding
+            if terug:
+                deel["cj_verlies"] = list(verlies.LAATST[0])
         extra = f" Cursor on the surface: {bijgesteld}." if bijgesteld else ""  # 1.2.7, cursor_lid.py
-        self.report({"WARNING"} if beweeg.geen_stop(voor) else {"INFO"}, f"{melding}{extra} {gegevens['cj_duur_s']} s.")
+        self.report({"WARNING"} if beweeg.geen_stop(voor) or terug else {"INFO"},
+                    f"{melding}{extra} {gegevens['cj_duur_s']} s.")
         return {"FINISHED"}
 
 

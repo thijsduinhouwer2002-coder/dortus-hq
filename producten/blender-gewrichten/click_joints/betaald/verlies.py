@@ -17,6 +17,10 @@ from mathutils.bvhtree import BVHTree
 
 MET_H = [False]     # True tijdens de tweede poging met omhulsel H (opnieuw)
 ZONDER = [False]    # True: geen controle, de snede zoals voor 1.2.12 (laatste terugval van opnieuw)
+LAATST = [(0, 0)]   # (weg, nagekeken) van de eerste snede, voor de melding en cj_verlies na de terugval
+# Keuring Daan #506: de terugval op de oude snede is nooit stil. WARNING, geen ERROR (dan geeft bpy.ops een RuntimeError).
+MELD_TERUG = ("But the cut also changed the mesh away from the joint. Check the figure, or Undo and turn the 3D "
+              "cursor so the hinge axis does not run along the body.")
 MAX_PROEF = 20000   # hooguit zoveel punten van de bron nakijken (elk k-de punt), ook op een figuur van 266K vlakken
 GRENS = 0.01       # meer dan dit deel van de nagekeken punten weg: een stuk van het figuur is kwijt
 TOL_MM = 0.05       # zo dicht moet een punt bij de huid van A of B liggen (herstel.na_exact voegt tot 0,01 mm samen)
@@ -59,7 +63,7 @@ def opnieuw(op, context):
     """Tweede poging van Place hinge met omhulsel H ook bij één lus (een_lid_diep.ALTIJD_H). Lukt die niet (geen
     scharnier, of ook met H een stuk kwijt), dan de snede zoals voor 1.2.12: niet slechter dan wat nu live staat. Op
     de toets van 493 (draaivorm, lijf straal 45 dicht bij de knie) neemt de stop een rand van het lijf mee en geeft
-    H "parts overlap"; daar blijft het oude scharnier (GEZIEN 29 nov, lokaal 5.3.0)."""
+    H "parts overlap"; daar blijft het oude scharnier (GEZIEN 29 nov, lokaal 5.3.0), met MELD_TERUG als WARNING."""
     from . import een_lid_diep
     al_h = een_lid_diep.ALTIJD_H[0]  # het vangnet van rig.py zet H zelf al aan: dan alleen de oude snede
     if not al_h:
@@ -86,8 +90,9 @@ class _Stil:
     geeft opnieuw de meldingen alsnog door."""
 
     def __init__(self, op):
-        for k in ("stand", "flip_bend", "graden", "kijk_richting", "kijk_omhoog"):
-            setattr(self, k, getattr(op, k))
+        for p in op.properties.bl_rna.properties:  # kan-punt Daan #506: alle eigenschappen, ook een die er later bij komt
+            if p.identifier != "rna_type":
+                setattr(self, p.identifier, getattr(op, p.identifier))
         self.berichten = []
 
     def report(self, soort, tekst):
