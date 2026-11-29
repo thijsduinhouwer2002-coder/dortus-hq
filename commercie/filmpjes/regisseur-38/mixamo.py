@@ -585,7 +585,7 @@ def importeer():
     """Echte import: File > Import > FBX (.fbx) met de muis, in de bestandskiezer dubbelklik op robot.fbx."""
     scherm = [0, 0, 1080, 1920]
     teken()
-    q = ocr("File", vak=[0, 0, 1080, 80])
+    q = ocr("File", vak=[0, 0, 1080, 80]) or ocr("fi", vak=[0, 0, 1080, 80])   # proef 1: tesseract leest "fi"
     if not q:
         film["vangnet"].append("menu File")
         return False
@@ -642,7 +642,7 @@ def verloop():
     w = rect("WINDOW")
     xzet(w[0] + int(w[2] * 0.62), w[1] + int(w[3] * 0.55))
     yield 0.6
-    GROOT = int(os.environ.get("CJ_GROOT", "330"))
+    GROOT = int(os.environ.get("CJ_GROOT", "300"))
     ok = yield from importeer()
     if not K["rec"]:
         begin_opname()
@@ -664,7 +664,7 @@ def verloop():
         o.select_set(False)
     sc.view_layers[0].objects.active = None
     # weergave: Blender zet na een import de weergave niet zelf; de hand draait meteen naar de figuur (schuin voor)
-    zet_weergave(-24, 80, midden + Vector((0, 0, hoogte * 0.04)), hoogte * 2.15)
+    zet_weergave(-24, 80, midden + Vector((0, 0, hoogte * 0.02)), hoogte * 1.45)   # proef 1: 2,15 was te klein
     yield 0.2
     yield from sleep_middel(-90, 0, 0.5)
     rv = gebied_3d()[1].spaces.active.region_3d
@@ -744,7 +744,7 @@ def verloop():
     film["metingen"]["heup"] = [round(v, 1) for v in heup]
     yield from op(6, 0.0)
     yield from naar_midden(heup, 0.45)
-    yield from zoom_hand(heup, GROOT, 0.8, mm=40.0)
+    yield from zoom_hand(heup, GROOT, 0.8, mm=70.0)   # proef 1: 40 mm op 330 px zat in het been
     q = scherm_punt(tuple(heup))
     if q:
         yield from naar(q[0] + 160, q[1] + 200, 0.4)
