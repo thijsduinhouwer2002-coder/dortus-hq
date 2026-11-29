@@ -2,7 +2,7 @@
 
 Door de Verspreider, za 28 nov 2026 ±21:30 NL (run 81). Niets verstuurd, niemand benaderd. Naam met `-codes` omdat `bundel-2026-11-30.md` een oude bundel van 26 nov is (Stack Exchange, Katsby, 3D Jesus); die laat ik staan. Zondag 29 nov is vol (30 van 30), dus dit is de dagbundel van maandag. Wordt per run aangevuld tot hooguit 30.
 
-**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: Daan ja in #453 (kan-punt 1 bij mail 11 verwerkt, run 85). Mail 13 tot 17: nakeuring in #467.
+**Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: Daan ja in #453 (kan-punt 1 bij mail 11 verwerkt, run 85). Mail 13 tot 17: nakeuring in #467. Mail 18 tot 21: nakeuring in #470.
 
 **Voor de hoofdchat:**
 - Versturen vanaf ma 30 nov 00:00 NL (dagteller van maandag).
@@ -383,3 +383,91 @@ Dortus, dortus.com
 - Adres wel, past niet of te zwak: Eidos Edge Studio (bouwt zelf Blender-add-ons, hard surface), Apprendre Blender en La Nouvelle École (algemeen Blender), studio cherii (vaste art toys), Collecti Craft en Meshy-video's (AI), Francesco Milanese (archviz, splitsen niet voor printen), sebilgi (gamemaker), OrigoWorld3D en Mitsu3D (slicers), Riesen Consulting (Bambu Studio), 안심팩토리 (Nomad, geen Blender), Kurachocolat (27 abonnees).
 - Geen openbaar adres: Nunn Breakable (3,96K, "Turn ANY 3D Model Into an ACTION FIGURE, Blender Auto Joints": past precies, B), Andrew Sink (48,1K), Kmech (mechs, site zonder adres), Lomi's Playground, Cleave Blender (verkoopt zelf een splitstool).
 - Al eerder benaderd of gewogen: Maker Hacks, Wylfi, GameVetz, Ninnhoo, Whispering Grass, Azrach Toys, MetalBricks.
+
+## Aanvulling run 86, zo 29 nov ±01:55 tot 02:15 NL (4 Click Cuts)
+Gezien met curl, zo 29 nov ±01:55 tot 02:05 NL: adresregel en abonnees op de kanaalpagina (/about), de eigen site of het Printables-profiel; nieuwste video's via de YouTube-feed; elke genoemde video via YouTube oEmbed (titel en kanaal kloppen); het Printables-model via de Printables-API. Live pagina Click Cuts opnieuw nagekeken (curl ±02:02 NL): "fits your bed", "engraved part number", "Magnets", "watertight", "STL or 3MF", "fit test block" en "Made for busts, cosplay props, terrain and statues that are too big for one print" staan er. In de repo nagekeken: geen van de vier staat als benaderd in `lijst.md`, `geplaatst.md`, een bundel of een outreachbestand (grep op naam en handle). ProxyBrewer stond op 20 en 26 nov als "geen adres" afgevallen; nu staat er een adres op zijn eigen site en maakt hij zelf gratis Blender-add-ons voor printen, daarom nu wel. Code: "Outreach Click Cuts" (40 keer; mail 14 tot 17 gebruiken er 4, deze 4 erbij geeft 8). Verwachting (GOK): 0 tot 1 antwoord op deze vier.
+
+## 18. Triple G Workshop · [Printables](https://www.printables.com/@TripleGWorkshop), 11.018 volgers (DERDEN, Printables-API, 29 nov), [kanaal](https://www.youtube.com/@triplegworkshop) 493 abonnees
+Waarom: maakt grote prints om te delen: "Life-Sized Deadpool Head (Eastman)" op Printables (1.235 downloads, 180 likes, DERDEN) en een beer van 7 voet met een eigen montagevideo ("Full Assembly Video for my 7 foot rearing grizzly model - 3D Printing Big Things", oEmbed GEZIEN, 24 nov 2025). Levensgrote modellen moeten in delen van een gewoon bed komen: Click Cuts, sterk. Geen persoonsnaam gezien, dus "Hi Triple G Workshop". Adres: in de bio van het Printables-profiel, zin "Yes, I DO accept custom work! Email me" (https://www.printables.com/@TripleGWorkshop).
+
+Onderwerp: `Your life-sized Deadpool head: free Click Cuts license`
+```
+Hi Triple G Workshop,
+
+Your life-sized Deadpool head (https://www.printables.com/model/350015-life-sized-deadpool-head-eastman) and the 7 foot grizzly assembly video (https://www.youtube.com/watch?v=ncN3270QURQ) are exactly the kind of builds that have to come off a home printer in parts.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 19. Armor3d Printing · [kanaal](https://www.youtube.com/@Armor3dprinting), 2,35K abonnees (DERDEN, YouTube, 29 nov), armor3dprinting.com
+Waarom: printerbouw en propmaken; livestream "3D Printed LIFE-SIZE Gambit! | X-Men Statue Build LIVE" (2 sep, 1.141 weergaven, feed en oEmbed GEZIEN) en daarvoor "Life Size build in progress" (3 aug). Een levensgroot beeld in delen: Click Cuts, sterk. Nu vooral printer-upgrades (Prusa Core One L, 20 nov), dus de zin gaat over het beeld. Naam David: staat bij het adres in de kanaalbeschrijving. Adres: in de kanaalbeschrijving, regel "For collaboration opportunities, please reach out to me via email" (https://www.youtube.com/@Armor3dprinting/about).
+
+Onderwerp: `Your life-size Gambit build: free Click Cuts license`
+```
+Hi David,
+
+Your live build of the life-size Gambit statue (https://www.youtube.com/watch?v=NlDSefZ-FM0) is the kind of project where the hard part is often cutting the model into pieces your printers can actually take.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 20. ProxyBrewer · [kanaal](https://www.youtube.com/@proxybrewer), 1,74K abonnees (DERDEN, YouTube, 29 nov), proxybrewer.com
+Waarom: maakt Blender-tutorials voor 3D-printen en sinds oktober eigen gratis Blender-add-ons voor printers: "Bas-Relief Tool for 3D Printing in Blender" (20 okt), "Conform Decals Tool for 3D printing in Blender" (22 okt) en "Presupport resin minis in one click (free, no install)" (28 nov), alle drie oEmbed GEZIEN. Hij is zelf een maker van printgereedschap in Blender, dus zijn oordeel weegt. Hij print vooral kleine resin-minis; de mail noemt daarom eerlijk dat Click Cuts voor stukken is die te groot zijn (busten, grote monsters, terrein; staat zo op de live pagina). Middel, geen sterk. Geen persoonsnaam gezien, dus "Hi ProxyBrewer". Adres: op zijn eigen site, pagina Contact, "Contact the studio" (https://proxybrewer.com/contact).
+
+Onderwerp: `Your free Blender print tools: a free Click Cuts license`
+```
+Hi ProxyBrewer,
+
+Your Bas-Relief and Conform Decals tools for 3D printing in Blender (https://www.youtube.com/watch?v=1I5yCk4c4ns) made me think you'd be a sharp judge of another Blender add-on for printing.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF. It's made for busts, props, terrain and statues that are too big for one print, so less for a single mini and more for a bust or a big monster on a small plate.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 21. Dream Studio / Golden Armor (chaucer44) · [kanaal](https://www.youtube.com/@chaucer44), 18,3K abonnees (DERDEN, YouTube, 29 nov), goldenarmor.com
+Waarom: productiestudio (werk in The Mandalorian volgens de kanaalbeschrijving, DERDEN) die digitale helmmodellen en modelkits om te printen verkoopt; "Star Wars Y-WING PILOT HELMET Digital 3d print model Demo." (1 nov) en "A WING HELMET 3D PRINT MODEL KIT" (5 nov), feed en oEmbed GEZIEN. Wie draagbare helmen als printbestand verkoopt, deelt ze op voor gewone bedden: Click Cuts. Grootte van de helmdelen niet nagemeten, dus de zin zegt "usually" als redenering (GOK). Geen persoonsnaam gezien, dus "Hi Dream Studio team". Adres: op de eigen winkel, zin "EMAIL ... with any questions" (https://goldenarmor.com/pages/contact).
+
+Onderwerp: `Your Y-wing pilot helmet file: free Click Cuts license`
+```
+Hi Dream Studio team,
+
+Your digital Y-wing pilot helmet model (https://www.youtube.com/watch?v=jXt6GEZxWQA) is the kind of wearable piece that usually has to be cut into parts before it fits a home printer.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 86, ±230 kanalen uit 21 YouTube-zoekopdrachten, ±600 Printables-modellen uit 34 zoekopdrachten)
+- Adres wel, past niet of te zwak: StarLabs3D (huisspullen, stil sinds mei), Fotis Mint (14,4K, beeldhouwer van dioramas, werkt niet zichtbaar in Blender), Ask Simon (algemene reviews), Blue Rose 3DP (deelt andermans modellen), JakeWars (recensent).
+- Geen openbaar adres: My 3D Print Lab (19,7K, "make (almost) any 3D print articulated": Pro, site verwijst naar YouTube), 3D Printing Professor (65,5K, kogelgewrichten: alleen Mastodon), Darkwing dad (20,3K, levensgrote Vecna: alleen Etsy), Phatbytes (12,3K, 1,5 m reus), InitMakes (45,1K), David van Prusa (36,8K, levensgrote Mewtwo), LayerLux3D (levensgrote armen, alleen Linktree), Hawk Worley, Fitzdizzel48, Vgears Workshop, Sam Makes Toys, Roborovski, Nectar Mechanics.
+- Al eerder gewogen: Abe Leal 3D, Aqua Cat, Filaments Folly, Avionyx, Toast, KYNStudio, Painted4Combat, Lomi's Playground, Austin's Lab.
