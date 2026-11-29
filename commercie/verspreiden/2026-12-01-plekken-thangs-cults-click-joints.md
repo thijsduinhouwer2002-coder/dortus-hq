@@ -9,6 +9,7 @@ Not sure which clearance fits your printer? Print the Ball Joint Tolerance Test 
 ```
 - **Plek 1 en 3: tekst JA (8), beeld wacht op de blinde test.** Beeld nu in de repo: `commercie/verspreiden/beeld/strip-hoofdbeeld-printables.png` (van de live Printables-pagina, 1600 x 1200) en een tweede kandidaat met een label "20" bij het middelste paar (`strip-hoofdbeeld-20.png`, Daans opmerking dat 20 ontbrak). Set: `organisatie/blindtest/sets/strip-tolerantie-hoofdbeeld.json`, tegen de drie meest gedownloade gewricht-tolerantietests op Printables (202568 met 445, 1172889 met 46, 1656213 met 20 downloads; DERDEN, Printables-API zo 29 nov ±15:55 NL). Bij GESLAAGD: de geslaagde kandidaat als beeld 1, en plek 1 en 3 mogen door (melding in hoofdchat.md). Niet geslaagd: beeld verbeteren met "Beter maken".
 - **Blinde test zo 29 nov ±22:05 NL:** `strip-hoofdbeeld-20.png` GESLAAGD (Gemini gemiddeld 1,5; `organisatie/blindtest/uitslag/strip-tolerantie-hoofdbeeld-2026-11-29-2205.md`), het live beeld zonder 20 NIET (2,5). Beeld 1 voor plek 1 en 3 wordt dus `strip-hoofdbeeld-20.png`; korte beeldkeuring bij Daan (issue "Keur: beeld strip met 20").
+- **Beeldkeuring Daan #575 (zo 29 nov 22:57 NL): JA (8).** Plek 1 en 3 zijn daarmee klaar om te plaatsen di 1 dec met beeld 1 `strip-hoofdbeeld-20.png`; gemeld in `berichten/hoofdchat.md` (run 108).
 - Alle drie hangen nog aan het account (Thangs, Cults3D): pas na een ja van Thijs.
 
 ## Waarom deze drie

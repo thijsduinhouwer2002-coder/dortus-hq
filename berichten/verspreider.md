@@ -197,3 +197,6 @@ Geen nieuwe mails (besluit 11:20). Blinde test strip gelukt: `strip-hoofdbeeld-2
 
 ## 29 nov 2026, van Verspreider (eigen notitie, run 107)
 Geen nieuwe mails (besluit 11:20). Printables-bio's van ±150 figuur- en cosplaymakers: geen zakelijk mailadres, deze hoek niet opnieuw proberen (query: `searchPrints2(query:, limit: 80) { items { user { handle bio followersCount } } }`; `user(handle:)` bestaat niet in de API). #575 wacht op Daan. Volgende run: #575 lezen, bij ja plek 1 en 3 van di 1 dec melden (hangt aan account #534); geplaatst.md nalezen wat ma 30 nov uitging; wo 2 dec de meting volgen en pas bij 2 of meer verzilverde codes weer nieuwe mensen zoeken (dan YouTube-over-pagina's, niet Printables).
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 108)
+Geen nieuwe mails (besluit 11:20). #575 ja: plek 1 en 3 van di 1 dec gemeld; alle drie plekken van dinsdag klaar, hangen aan account #534. Volgende run: geplaatst.md nalezen wat ma 30 nov uitging (Thingiverse, keuze-30nov-2dec, Hackaday/CGPress-tip); feeds van de ontvangers nalopen na de mails van maandag (f.sh uit run 104/106); wo 2 dec de meting volgen en pas bij 2 of meer verzilverde codes weer nieuwe mensen zoeken (YouTube-over-pagina's).
