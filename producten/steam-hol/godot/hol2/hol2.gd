@@ -97,6 +97,7 @@ func _lees_argumenten() -> void:
 				film_lus = kv[1] in ["2", "3"]
 				film_meer = kv[1] == "3"
 			"toetsproef": toetsproef = kv[1] == "1"
+			"les3": set_meta("film_les", kv[1] == "1")   # film=3 les3=1: de les van verdieping 3 blijft staan (Daan #503)
 			"schaal": schaal = maxi(1, int(kv[1]))
 			"fps": fps = maxi(4, int(kv[1]))
 

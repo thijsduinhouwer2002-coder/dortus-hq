@@ -141,6 +141,10 @@ static func stap_meer(s) -> void:
 		lus.flits = {}
 		s.log_regel("HOL2 film 8b: verdieping 1 en 2 met niveau 1, 2, 3 naast elkaar")
 		s.film_stap = 1
+		if s.get_meta("film_les", false):   # beeld van les en doel samen (Daan #503 moet 1): niets meer klikken
+			lus.les_op_t = lus.t
+			s.log_regel("HOL2 film les3: les '%s' en doel '%s'" % ["CLICK A TRAP TO MAKE IT STRONGER.", lus.doel()])
+			s.film_stap = 99
 	elif s.film_stap == 1 and s.t >= 4.0:
 		s.muis_film = LT.plek_rect(s, s.get_meta("film_plek")).get_center() - Vector2(0, roundf(s.scroll))
 		s.film_stap = 2

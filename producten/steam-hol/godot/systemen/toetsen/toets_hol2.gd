@@ -303,9 +303,12 @@ func _kernlus() -> void:
 func _meer(k, lus, L, p: Dictionary) -> void:
 	var v: Dictionary = p.val
 	ok(lus.les_op_t == lus.t and lus.goedkoopste_op() == v.plekken[0], "bij verdieping 3 één keer de les 'make it stronger' op de goedkoopste val")
-	# #499: Gloop groei 1 kost nu 45, dus dat is hier goedkoper dan de opwaardering van 80
-	var verwacht: String = "UPGRADE A TRAP: %d" % lus.prijs("op", lus.goedkoopste_op()) if lus.prijs("op", lus.goedkoopste_op()) <= lus.prijs("gloop", {}) else "GROW GLOOP: %d" % lus.prijs("gloop", {})
-	ok(lus.doel() == verwacht and verwacht == "GROW GLOOP: 45", "doel na verdieping 3: het goedkoopste (%s)" % lus.doel())
+	# Daan #503 moet 1: zolang de les staat, wijst het doel ook naar de val (niet naar Gloop van 45)
+	ok(lus.doel() == "UPGRADE A TRAP: 80", "doel volgt de les tot de eerste opwaardering (%s)" % lus.doel())
+	var t0: float = lus.t
+	lus.t = t0 + 31.0
+	ok(not lus.les_op_actief() and lus.doel() == "GROW GLOOP: 45", "na 30 s is de les weg en wijst het doel naar het goedkoopste (%s)" % lus.doel())
+	lus.t = t0
 	lus.goud = 79
 	ok(not lus.koop(p, "op") and v.lv == 1, "brede valluik naar niveau 2 kost 80 (2 x 20 x 2): met 79 niet")
 	lus.goud = 80

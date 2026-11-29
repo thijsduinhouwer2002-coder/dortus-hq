@@ -260,6 +260,10 @@ func werk(delta: float, gloop) -> void:
 func doel() -> String:
 	if kaart.vallen.is_empty():
 		return "BUILD A TRAP"
+	# Daan #503 moet 1: zolang de les 'make it stronger' staat (30 s of tot de eerste opwaardering), zegt het doel
+	# hetzelfde, ook als er een hoed rijp is of nog een verdieping 4 komt
+	if les_op_actief() and not goedkoopste_op().is_empty():
+		return "UPGRADE A TRAP: %d" % prijs("op", goedkoopste_op())
 	for b in kaart.bedplekken:
 		for h in b.hoeden:
 			if rijp(h):
@@ -275,6 +279,10 @@ func doel() -> String:
 	if not op.is_empty() and prijs("op", op) <= g:
 		return "UPGRADE A TRAP: %d" % prijs("op", op)
 	return "GROW GLOOP: %d" % g
+
+# De les van verdieping 3 staat 30 s, of tot de eerste opwaardering (zelfde grens als lus_teken).
+func les_op_actief() -> bool:
+	return les_op_t >= 0.0 and t - les_op_t <= 30.0
 
 # De val met de goedkoopste volgende opwaardering (een plek ervan), of {}.
 func goedkoopste_op() -> Dictionary:

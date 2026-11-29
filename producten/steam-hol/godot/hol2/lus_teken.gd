@@ -224,7 +224,7 @@ static func _teken_les(s, laag: CanvasItem) -> void:
 						doel = hoed_rect(s, b, i)
 			txt = "CLICK THE HAT TO HARVEST."
 		0:   # 8b: één keer bij verdieping 3, tot je iets opwaardeert of na 30 s
-			if lus.t - lus.les_op_t > 30.0:
+			if not lus.les_op_actief():
 				return
 			var op: Dictionary = lus.goedkoopste_op()
 			if op.is_empty():
