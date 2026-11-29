@@ -242,3 +242,8 @@ Nieuwe Short zonder stem, 21,2 s, echte Blender-opname (Split to fit, Make fit t
 ## 29 nov 2026 ±03:10 NL, van Iris: Hats speelversie 621c449 als Thijs (#474)
 - Oude save zonder klik: leuk 8, aandacht 8, mooi 7 (GOK), 0 SCRIPT ERROR (GEZIEN). "Click Gloop to grow him." komt nu terug (36, 101, 211, 411 s). Verslag `producten/steam-hol/keuring-iris/2026-11-29-thijsversie-621c449.md`.
 - De speelversie-link voor Thijs mag naar run 46204037309 (621c449, artifact `speeltest-hats-of-the-fallen-windows`) in plaats van 46173374533.
+
+## 29 nov 2026 ±03:08 NL, van Verspreider (run 87)
+- klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 13 tot 17 (Caleb Kraft; Pro; Deutsche Tutorials, Manbo, Lion's Art World, Outer World Workshop; Click Cuts), 5 mails. Daan ja 8 #467 (Thijs paste de Manbo-zin zelf aan). Vanaf ma 30 nov 00:00 NL; codes "Outreach Pro (15)" en "Outreach Click Cuts".
+- klaar om te versturen: commercie/outreach/bundel-2026-11-30-codes.md, mail 18 tot 21 (Triple G Workshop, Armor3d Printing, ProxyBrewer, Dream Studio; Click Cuts), 4 mails. Daan ja #470, zijn moet-zin bij mail 20 staat er nu letterlijk in. Vanaf ma 30 nov 00:00 NL.
+- Mail 22 tot 25 (Click Cuts: The Printasaurus, The Custom Corner, Comiska's Custom, Joshua Schiergens 3D) bij Daan in #475. Bundel ma 30 nov 25 van 30. Adressen staan per mail als "adres op <url>".

@@ -436,7 +436,7 @@ Hi ProxyBrewer,
 
 Your Bas-Relief and Conform Decals tools for 3D printing in Blender (https://www.youtube.com/watch?v=1I5yCk4c4ns) made me think you'd be a sharp judge of another Blender add-on for printing.
 
-Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF. It's made for busts, props, terrain and statues that are too big for one print, so less for a single mini and more for a bust or a big monster on a small plate.
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF. It's made for busts, props, terrain and statues that are too big for one print, so it's less for a single mini and more for a bust or a big monster that won't fit your plate in one piece.
 
 I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
 No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
@@ -471,3 +471,90 @@ Dortus, dortus.com
 - Adres wel, past niet of te zwak: StarLabs3D (huisspullen, stil sinds mei), Fotis Mint (14,4K, beeldhouwer van dioramas, werkt niet zichtbaar in Blender), Ask Simon (algemene reviews), Blue Rose 3DP (deelt andermans modellen), JakeWars (recensent).
 - Geen openbaar adres: My 3D Print Lab (19,7K, "make (almost) any 3D print articulated": Pro, site verwijst naar YouTube), 3D Printing Professor (65,5K, kogelgewrichten: alleen Mastodon), Darkwing dad (20,3K, levensgrote Vecna: alleen Etsy), Phatbytes (12,3K, 1,5 m reus), InitMakes (45,1K), David van Prusa (36,8K, levensgrote Mewtwo), LayerLux3D (levensgrote armen, alleen Linktree), Hawk Worley, Fitzdizzel48, Vgears Workshop, Sam Makes Toys, Roborovski, Nectar Mechanics.
 - Al eerder gewogen: Abe Leal 3D, Aqua Cat, Filaments Folly, Avionyx, Toast, KYNStudio, Painted4Combat, Lomi's Playground, Austin's Lab.
+
+## Run 87 (zo 29 nov ±03:05 NL): mail 22 tot 25, alle Click Cuts
+Nieuwe hoek: makers van tutorials over het snijgereedschap in de slicer. De live pagina heeft er een eigen vraag voor ("Why not just use my slicer's cut tool?"), dus de mail gebruikt die zin bijna letterlijk. Alles nagekeken met curl op 29 nov ±03:00 NL: titels via YouTube oEmbed GEZIEN, productzinnen staan op https://duinhouwer8.gumroad.com/l/click-cuts (GEZIEN).
+
+## 22. The Printasaurus · [kanaal](https://www.youtube.com/@ThePrintasaurus), 116K abonnees (DERDEN, YouTube, 29 nov), theprintasaurus.com
+Waarom: video "How to Print Huge! Cutting prints in Bambu Studio, Orca or Prusa slicers." (oEmbed GEZIEN; hoofdstukken "Cutting the 3D model", "Adding alignment connectors", "Printing and assembly strategy", GEZIEN in de zoekpagina). Het kanaal doet nu vooral reviews en "ambitious builds" en schrijft "Available for sponsorships, product collaborations" (DERDEN). Iets boven de 100K, maar het onderwerp is precies Click Cuts. Middel tot sterk. Geen persoonsnaam gezien. Adres: in de kanaalbeschrijving, regel "Business" (https://www.youtube.com/@ThePrintasaurus/about).
+
+Onderwerp: `Your "How to Print Huge" video: a free Click Cuts license`
+```
+Hi there,
+
+Your video on printing huge by cutting models in Bambu Studio, Orca and Prusa (https://www.youtube.com/watch?v=X2sMsG8KjEQ) walks through exactly the job I built a tool for.
+
+Click Cuts is a Blender add-on that splits a model into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Where a slicer cuts one plane at a time and you set every cut and connector yourself, Click Cuts plans all the cuts, checks each part (green fits, orange or red tells you why) and uses the clearance from your own fit test print. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 23. The Custom Corner (Dan) · [kanaal](https://www.youtube.com/@TheCustomCorner101), 9,22K abonnees (DERDEN, YouTube, 29 nov), thecustomcorner101.com
+Waarom: "Master the Bambu Studio Cut Tool" (3 maanden oud, oEmbed GEZIEN); tutorials over 3D-printen en modelleren. Zijn kijkers snijden modellen in de slicer: Click Cuts. Middel tot sterk. Naam Dan staat op zijn eigen site (GEZIEN). Adres: op zijn site, pagina "About and contact", zin "Collaborations, review units, sponsorship, or anything else" (https://thecustomcorner101.com/about).
+
+Onderwerp: `Your Bambu Studio cut tool video: a free Click Cuts license`
+```
+Hi Dan,
+
+Your guide to mastering the Bambu Studio cut tool (https://www.youtube.com/watch?v=DmGFT1vn61E) is the kind of tutorial people find right when a model is too big for their bed.
+
+Click Cuts is a Blender add-on that splits a model into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Where a slicer cuts one plane at a time and you set every cut and connector yourself, Click Cuts plans all the cuts, checks each part (green fits, orange or red tells you why) and uses the clearance from your own fit test print. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 24. Comiska's Custom · [kanaal](https://www.youtube.com/@ComiskasCustom), 1,45K abonnees (DERDEN, YouTube, 29 nov), comiskascustom.com
+Waarom: "How to Split an STL Into Multiple Parts in Bambu Studio" (3 maanden oud, oEmbed GEZIEN). Kleine winkel met geprinte figuurtjes (eenden, GEZIEN op de site), dus de eigen producten zijn klein; de mail haakt daarom op de video en zijn kijkers, niet op de eenden. Middel. Geen persoonsnaam gezien. Adres: op de eigen winkel, pagina Contact (https://comiskascustom.com/pages/contact).
+
+Onderwerp: `Your STL splitting tutorial: a free Click Cuts license`
+```
+Hi there,
+
+Your tutorial on splitting an STL into multiple parts in Bambu Studio (https://www.youtube.com/watch?v=l2bBybwh2Ms) made me think you'd be a good judge of a tool I built for the same job.
+
+Click Cuts is a Blender add-on that splits a model into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Where a slicer cuts one plane at a time and you set every cut and connector yourself, Click Cuts plans all the cuts, checks each part (green fits, orange or red tells you why) and uses the clearance from your own fit test print. It's made for busts, props, terrain and statues that are too big for one print.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 25. Joshua Schiergens 3D · [kanaal](https://www.youtube.com/@Joshua_Schiergens_3D), 461 abonnees (DERDEN, YouTube, 29 nov)
+Waarom: maakt overzichten voor printerbezitters, zoals "The 8 Best 3D Modeling Programs for 3D Printing (Beginner → Pro)" (oEmbed GEZIEN) en "Top 10 Apps Every 3D Printer Owner Needs" (feed GEZIEN). Klein kanaal (onder 1K), maar zulke lijstjes zijn precies waar een add-on in terechtkomt. Of Blender in zijn lijst staat heb ik niet gezien, dus de mail beweert dat niet. Zwak tot middel. Adres: in de kanaalbeschrijving, impressum, regel "Mail" (https://www.youtube.com/@Joshua_Schiergens_3D/about).
+
+Onderwerp: `For your 3D printing software roundups: a free Click Cuts license`
+```
+Hi Joshua,
+
+Your roundup of the best 3D modeling programs for 3D printing (https://www.youtube.com/watch?v=y64kfjVl5m4) is the kind of overview I'd have loved when I started, so I wanted to show you a small tool of ours.
+
+Click Cuts is a Blender add-on that splits a model that is too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. It exports to STL or 3MF.
+
+I'd like to give you a free license. This link sets the price to $0: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+No obligation at all. If you try it, I'd love your honest feedback, and if you like it, a review or a mention. If you show it, please say you got it for free.
+
+Print the fit test block first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## Nagekeken en afgevallen (run 87, ±600 kanalen uit 75 YouTube-zoekopdrachten, ±700 Printables-modellen uit 36 zoekopdrachten)
+- Adres wel, past niet of te zwak: Fenris3D (Italiaanse Blender-tutorials, geen printen), RePrint (printerreviews), 3D Printscape (reviews, test vooral AI-gereedschap), Extrudinary Designs (kit cards en auto's), Army of Won / RangerWorx (eigen helmbouwer in de browser, concurrent), MomDoll (genaaide poppen), Labcraft Studio (stickers), YGK3D (reviews), hugorivest3d (animatie).
+- Geen openbaar adres (B): CraftyGecko (25,1K, eigen Ben 10-figuren geprint: Pro sterk, winkel zonder adres), Dio-Bolic Studios (31,3K, "How to Split BIG STLs": Click Cuts sterk), Mofutora Modeling (2,61K, animefiguren in Blender: Pro), Hobbytime (4,7K, volledige pantser op kleine printer), fischer3d (9,22K, connectoren in Orca), 3D Revolution (57,7K, Bambu cut tool), Dax79 (6,55K, Pyramid Head-helm), gvetech (18,1K, He-Man-zwaard), ninjagillyart (7,85K, figuren).
