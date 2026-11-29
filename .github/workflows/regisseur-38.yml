@@ -1,0 +1,91 @@
+name: "Regisseur 38 (Short Pro Mixamo-rig naar actiefiguur, zonder stem: echte Blender-opname)"
+
+# 29 nov 2026, Regisseur (issue #543). Keten van regisseur-34-stil: Blender 5.3 met interface onder Xvfb 1080x1920,
+# Pro van main, de robot van Dortus met Mixamo-botnamen als FBX (mixamo.py schrijft hem vóór de opname weg), echte muis:
+# File > Import > FBX, Figure from rig, Exploded view. Tekstkaarten, eindbeeld en muziek (montage38.py), controles
+# ffprobe en geluid_check. Alles in release regisseur-38. Niets geplaatst.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/regisseur-38.yml", "commercie/filmpjes/regisseur-38/mixamo.py", "commercie/filmpjes/regisseur-38/stil38.py", "commercie/filmpjes/regisseur-38/montage38.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: regisseur-38
+  MAP: commercie/filmpjes/regisseur-38
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Systeempakketten (apt-snel)
+        uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip ffmpeg tesseract-ocr x11-xserver-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python-pakketten
+        run: |
+          python3 -m pip install --target /tmp/pylib mss==9.0.2 python-xlib
+          python3 -m pip install -q numpy pillow
+      - name: Blender 5.3.0, Pro-zip en muziek
+        run: |
+          V="5.3.0"; KORT="5.3"; B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          bash producten/blender-gewrichten/e2e/maak_zip.sh betaald
+          sha256sum /tmp/click_joints_betaald.zip
+          curl -fsSL --retry 3 -o /tmp/623.mp3 https://assets.mixkit.co/music/623/623.mp3
+          python3 $MAP/stil38.py /tmp/tijden
+      - name: Opnemen (echt scherm 1080x1920, 30 bps)
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          CJ_PYLIB: /tmp/pylib
+          CJ_TIJDEN: /tmp/tijden/tijden.json
+          BLENDER_USER_RESOURCES: /tmp/cj
+          BLENDER_USER_CONFIG: /tmp/cj/config
+          BLENDER_USER_EXTENSIONS: /tmp/cj/ext
+        run: |
+          /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+          mkdir -p /tmp/klaar
+          timeout 1500 xvfb-run -a --server-args="-screen 0 1080x1920x24 -noreset" /tmp/blender/blender --gpu-backend opengl -p 0 0 1080 1920 /tmp/start.blend \
+            --python $MAP/mixamo.py -- /tmp/opn /tmp/click_joints_betaald.zip $GITHUB_WORKSPACE/commercie/filmpjes/studio 2>&1 | tee /tmp/klaar/opname.log | grep -E "KORT|Traceback|Error" || true
+          [ -s /tmp/opn/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+          gzip -9 /tmp/klaar/opname.log
+      - name: Montage
+        run: |
+          python3 $MAP/montage38.py /tmp/opn /tmp/623.mp3 175.9 /tmp/klaar/pro-mixamo.mp4 poppins ${EERSTE:--} /tmp/tijden/tijden.json ontwerp/shorts-eindbeeld/beelden/eindbeeld-pro-r1-1080x1920.jpg
+          cp /tmp/opn/film.json /tmp/opn/scherm-ruw.ts /tmp/opn/muis.txt /tmp/tijden/tijden.json /tmp/klaar/
+          ffmpeg -v error -y -i /tmp/klaar/pro-mixamo.mp4 -vf "fps=1,scale=216:-1,tile=13x2" -frames:v 1 /tmp/klaar/strook.jpg
+      - name: Controles (ffprobe, geluid)
+        run: |
+          cd /tmp/klaar; ok=0
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 pro-mixamo.mp4 | tee ffprobe.txt
+          ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 pro-mixamo.mp4 | sort -n | awk 'NR>1{d=$1-p; if (d<0.030||d>0.037) b++} {p=$1} END{print "tijdstempels buiten 1/30 s:", b+0}' | tee -a ffprobe.txt
+          grep -q "tijdstempels buiten 1/30 s: 0" ffprobe.txt || ok=1
+          python3 $GITHUB_WORKSPACE/organisatie/controle/geluid_check.py pro-mixamo.mp4 | tee geluid_check.txt
+          grep -q "FOUT" geluid_check.txt && ok=1
+          python3 -c "import json; f=json.load(open('film.json')); print('vangnet:', f['vangnet']); print(json.dumps(f['metingen']))" | tee vangnet.txt
+          exit $ok
+      - name: In de release zetten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/klaar 2>/dev/null || exit 1
+          echo "Short Pro Mixamo-rig (regisseur-38): echte Blender-opname zonder stem, staand 1080x1920. Controles: ffprobe.txt, geluid_check.txt, vangnet.txt. Niets geplaatst." > /tmp/notes.md
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regisseur 38 (Short Pro Mixamo-rig)" --notes-file /tmp/notes.md
+          for f in pro-mixamo.mp4 $(ls | grep -v '^pro-mixamo.mp4$'); do
+            [ -s "$f" ] || { echo "leeg, overgeslagen: $f"; continue; }
+            gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+          done
