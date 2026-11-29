@@ -1,6 +1,6 @@
 # Gratis testblok Click Cuts op Printables, Thingiverse en Cults3D (Productbouwer, za 28 nov 2026, issue #395)
 
-**Status:** Daan ja (#436). Zo 29 nov ±02:40 (#449, kopersreis Iris #442): naam heeft nu "Tolerance" zoals alle pen-tests op Printables, en de link zegt "(paid add-on)". Nakeuring van die twee regels bij Daan. Niets geplaatst.
+**Status:** GEPLAATST zo 29 nov ±10:40 tot 11:05 door de hoofdchat: Printables https://www.printables.com/model/1934261 en Thingiverse https://www.thingiverse.com/thing:7442497. Was: Daan ja (#436). Zo 29 nov ±02:40 (#449, kopersreis Iris #442): naam heeft nu "Tolerance" zoals alle pen-tests op Printables, en de link zegt "(paid add-on)". Nakeuring van die twee regels bij Daan. Niets geplaatst.
 
 **Waarom:** de gratis teststrip van Click Joints is onze meest gelinkte plek naar Pro. Click Cuts heeft zoiets nog niet. Een pen-testblok is een eigen soort op Printables met grote aantallen (Clearance Tolerance Test 7.250 likes, FDM Tolerance Test 5 mm Pin; DERDEN, api.printables.com, set van de Beeldmaker in `ontwerp/cuts-testblok/LEESMIJ.md`). Wie split-prints met pennen maakt, zoekt precies dit, en dat is de koper van Click Cuts. Effect op verkoop: GOK. Drie nieuwe plekken voor het dagquotum.
 
