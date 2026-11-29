@@ -1,0 +1,202 @@
+{
+ "stem": {
+  "soort": "stil"
+ },
+ "lengte": 88.85,
+ "zinnen": [
+  {
+   "nr": 1,
+   "tekst": "Split a model for 3D printing?",
+   "hoofdstuk": "The short answer",
+   "begin": 0.35,
+   "eind": 2.82
+  },
+  {
+   "nr": 2,
+   "tekst": "Cut it to fit your bed, / with pins that line up.",
+   "hoofdstuk": "The short answer",
+   "begin": 3.12,
+   "eind": 6.94
+  },
+  {
+   "nr": 3,
+   "tekst": "Here with Click Cuts for Blender.",
+   "hoofdstuk": "The short answer",
+   "begin": 7.24,
+   "eind": 9.71
+  },
+  {
+   "nr": 4,
+   "tekst": "Press N: the Click Cuts tab.",
+   "hoofdstuk": "Pick your printer and split",
+   "begin": 10.31,
+   "eind": 12.78
+  },
+  {
+   "nr": 5,
+   "tekst": "Pick your printer or bed size.",
+   "hoofdstuk": "Pick your printer and split",
+   "begin": 13.08,
+   "eind": 16.08
+  },
+  {
+   "nr": 6,
+   "tekst": "Click your model.",
+   "hoofdstuk": "Pick your printer and split",
+   "begin": 16.38,
+   "eind": 18.98
+  },
+  {
+   "nr": 7,
+   "tekst": "Click Split to fit.",
+   "hoofdstuk": "Pick your printer and split",
+   "begin": 19.28,
+   "eind": 21.28
+  },
+  {
+   "nr": 8,
+   "tekst": "Parts that fit, pins, holes, / and a number on every cut.",
+   "hoofdstuk": "Pick your printer and split",
+   "begin": 21.58,
+   "eind": 25.98
+  },
+  {
+   "nr": 9,
+   "tekst": "Result box: parts and pins.",
+   "hoofdstuk": "Pick your printer and split",
+   "begin": 26.28,
+   "eind": 29.08
+  },
+  {
+   "nr": 10,
+   "tekst": "Want a cut through the neck?",
+   "hoofdstuk": "Draw your own cut",
+   "begin": 29.68,
+   "eind": 32.15
+  },
+  {
+   "nr": 11,
+   "tekst": "Click Draw cut, drag a line.",
+   "hoofdstuk": "Draw your own cut",
+   "begin": 32.45,
+   "eind": 35.85
+  },
+  {
+   "nr": 12,
+   "tekst": "White comes off. / Wrong side? Click Flip side.",
+   "hoofdstuk": "Draw your own cut",
+   "begin": 36.15,
+   "eind": 39.95
+  },
+  {
+   "nr": 13,
+   "tekst": "Cut piece: pins and numbers too.",
+   "hoofdstuk": "Draw your own cut",
+   "begin": 40.25,
+   "eind": 43.45
+  },
+  {
+   "nr": 14,
+   "tekst": "Holes must fit your printer.",
+   "hoofdstuk": "Pins that fit your printer",
+   "begin": 44.05,
+   "eind": 46.45
+  },
+  {
+   "nr": 15,
+   "tekst": "More settings, Make fit test.",
+   "hoofdstuk": "Pins that fit your printer",
+   "begin": 46.75,
+   "eind": 49.55
+  },
+  {
+   "nr": 16,
+   "tekst": "Four holes, clearance engraved, / plus four pins.",
+   "hoofdstuk": "Pins that fit your printer",
+   "begin": 49.85,
+   "eind": 54.25
+  },
+  {
+   "nr": 17,
+   "tekst": "Print the Fit test strip first: / every printer is different.",
+   "hoofdstuk": "Pins that fit your printer",
+   "begin": 54.55,
+   "eind": 58.15
+  },
+  {
+   "nr": 18,
+   "tekst": "Click the clearance: / in by hand, no wobble.",
+   "hoofdstuk": "Pins that fit your printer",
+   "begin": 58.45,
+   "eind": 62.05
+  },
+  {
+   "nr": 19,
+   "tekst": "Saved for this printer / and material.",
+   "hoofdstuk": "Pins that fit your printer",
+   "begin": 62.35,
+   "eind": 65.35
+  },
+  {
+   "nr": 20,
+   "tekst": "Green: fits the bed, watertight, / enough wall around its holes.",
+   "hoofdstuk": "Check and export",
+   "begin": 65.95,
+   "eind": 70.95
+  },
+  {
+   "nr": 21,
+   "tekst": "Exploded view: check every cut.",
+   "hoofdstuk": "Check and export",
+   "begin": 71.25,
+   "eind": 74.85
+  },
+  {
+   "nr": 22,
+   "tekst": "Export parts: / one STL file per part.",
+   "hoofdstuk": "Check and export",
+   "begin": 75.15,
+   "eind": 79.55
+  },
+  {
+   "nr": 23,
+   "tekst": "Blender 4.2 and newer.",
+   "hoofdstuk": "Where to get it",
+   "begin": 80.15,
+   "eind": 82.75
+  },
+  {
+   "nr": 24,
+   "tekst": "Click Cuts: link in the description.",
+   "hoofdstuk": "Where to get it",
+   "begin": 83.05,
+   "eind": 86.45
+  }
+ ],
+ "hoofdstukken": [
+  {
+   "naam": "The short answer",
+   "begin": 0.35
+  },
+  {
+   "naam": "Pick your printer and split",
+   "begin": 10.31
+  },
+  {
+   "naam": "Draw your own cut",
+   "begin": 29.68
+  },
+  {
+   "naam": "Pins that fit your printer",
+   "begin": 44.05
+  },
+  {
+   "naam": "Check and export",
+   "begin": 65.95
+  },
+  {
+   "naam": "Where to get it",
+   "begin": 80.15
+  }
+ ]
+}

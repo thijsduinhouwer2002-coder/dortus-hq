@@ -1,0 +1,179 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "antwoord": 7.0,
+  "h2": 9.867,
+  "toets N": 10.767,
+  "knop Bambu Lab A1 mini": 14.233,
+  "paard gekozen": 17.333,
+  "knop Split to fit": 19.867,
+  "gesplitst": 19.9,
+  "h2 eind": 29.067,
+  "h3": 29.067,
+  "knop Draw cut": 33.933,
+  "lijn getrokken": 36.533,
+  "knop Flip side": 40.6,
+  "knop Cut piece": 41.833,
+  "gesneden": 41.867,
+  "h3 eind": 46.833,
+  "h4": 46.833,
+  "knop More settings": 47.433,
+  "knop Make fit test": 48.933,
+  "proef dichtbij": 50.833,
+  "knop 0.20": 61.2,
+  "h4 eind": 62.4,
+  "h5": 62.4,
+  "knop Exploded view": 71.7,
+  "knop Export parts": 77.267,
+  "geexporteerd": 77.3,
+  "h6": 79.2,
+  "eind": 88.8
+ },
+ "kliks": [
+  14.233,
+  15.233,
+  17.2,
+  19.867,
+  32.833,
+  33.933,
+  38.967,
+  40.6,
+  41.833,
+  47.433,
+  48.933,
+  61.2,
+  71.7,
+  77.267
+ ],
+ "metingen": {
+  "paard_mm": [
+   385.3,
+   254.8,
+   520.0
+  ],
+  "weergave": [
+   74,
+   96,
+   1502,
+   880
+  ],
+  "split_echte_s": 23.2,
+  "stukken": 12,
+  "pennen": 48,
+  "groen": 12,
+  "uitslag": "",
+  "draw_stuk": "Piece 08",
+  "lijn": [
+   [
+    486,
+    598
+   ],
+   [
+    696,
+    547
+   ]
+  ],
+  "snedevlak": 1,
+  "draw_voor_na": [
+   12,
+   13
+  ],
+  "proef": 2,
+  "speling": 0.2,
+  "export": [
+   "piece_01.stl",
+   "piece_02.stl",
+   "piece_03.stl",
+   "piece_04.stl",
+   "piece_05.stl",
+   "piece_06.stl",
+   "piece_07.stl",
+   "piece_08.stl",
+   "piece_09.stl",
+   "piece_10.stl",
+   "piece_11.stl",
+   "piece_12.stl",
+   "piece_13.stl",
+   "pins_5mm_x48.stl"
+  ]
+ },
+ "vangnet": [],
+ "echt": true,
+ "laat": [
+  [
+   "zin 13+0.2",
+   1.05
+  ],
+  [
+   "zin 22+-1.3",
+   1.05
+  ],
+  [
+   "zin 22+0.9",
+   1.22
+  ]
+ ],
+ "kliksync": [
+  {
+   "knop": "N",
+   "zin": 4,
+   "na_begin": 0.46,
+   "zin_duur": 2.47
+  },
+  {
+   "knop": "Split to fit",
+   "zin": 7,
+   "na_begin": 0.59,
+   "zin_duur": 2.0
+  },
+  {
+   "knop": "Draw cut",
+   "zin": 11,
+   "na_begin": 1.48,
+   "zin_duur": 3.4
+  },
+  {
+   "knop": "Flip side",
+   "zin": 12,
+   "na_begin": 2.82,
+   "zin_duur": 3.8
+  },
+  {
+   "knop": "Cut piece",
+   "zin": 13,
+   "na_begin": 1.58,
+   "zin_duur": 3.2
+  },
+  {
+   "knop": "More settings",
+   "zin": 15,
+   "na_begin": 0.68,
+   "zin_duur": 2.8
+  },
+  {
+   "knop": "Make fit test",
+   "zin": 15,
+   "na_begin": 2.18,
+   "zin_duur": 2.8
+  },
+  {
+   "knop": "0.20",
+   "zin": 18,
+   "na_begin": 2.75,
+   "zin_duur": 3.6
+  },
+  {
+   "knop": "Exploded view",
+   "zin": 21,
+   "na_begin": 0.45,
+   "zin_duur": 3.6
+  },
+  {
+   "knop": "Export parts",
+   "zin": 22,
+   "na_begin": 2.12,
+   "zin_duur": 4.4
+  }
+ ]
+}
