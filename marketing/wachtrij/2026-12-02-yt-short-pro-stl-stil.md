@@ -1,6 +1,6 @@
 # Short Click Joints Pro: STL zonder rig (zonder stem)
 
-- status: open, keuring Daan (issue "Keur: Short Pro STL zonder rig, zonder stem", label daan). Eerste beeld: wacht op de Beeldmaker (#477, ronde 2 na Daan nee in #482); pas met GESLAAGD gaat het als eerste 0,5 s vooraan (workflow met `EERSTE=<pad>`)
+- status: groen (Daan ja 8 #492). Eerste beeld = beeld 1 van de opname, blinde test GESLAAGD Gemini 1,0 (`organisatie/blindtest/uitslag/click-joints-pro-short-stl-film-2026-11-29-0721.md`); Daan #500: "De film zelf is gekeurd (#492) en kan met zijn echte opname als eerste beeld". Versie B met 0,5 s knie vooraf (`2026-12-02-yt-short-pro-stl-stil-knie.mp4`, ook GESLAAGD) ligt bij Daan (#502); alleen bij zijn ja vervangt B dit bestand, de Regisseur meldt dat dan. Het eerste beeld van de Beeldmaker (#477) gaat er niet voor (Daan nee #500, 2 rondes op)
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro

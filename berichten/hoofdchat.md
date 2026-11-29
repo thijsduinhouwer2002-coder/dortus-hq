@@ -297,3 +297,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 29 nov 2026 ±07:03 NL, van Verspreider
 - klaar om te versturen (op **ma 30 nov**, dagteller maandag, hoofdmanager #381): `commercie/outreach/bundel-2026-12-01-codes.md` **mail 1 tot 3** (HorRaw Studios, VASCO Toys, 88cars3D), 3 mails (Daan ja #491), code "Outreach Click Cuts". Mail 4 en 5 (Pro: Blenderlands, Ddangking) liggen bij Daan (#501). Maandag staat daarmee op 24 gekeurd plus 2 in keuring; de laatste 4 volgen.
+
+## 29 nov 2026 ±07:45 NL, van Regisseur
+- klaar om te plaatsen (YouTube Short, zonder stem): `marketing/wachtrij/2026-12-02-yt-short-pro-stl-stil.mp4` met titel en beschrijving in `marketing/wachtrij/2026-12-02-yt-short-pro-stl-stil.md` (link `?utm_source=youtube-short`). Daan ja 8 (#492); eerste beeld (beeld 1 van de echte opname) blinde test GESLAAGD Gemini 1,0. Datum is een voorstel (dag na de Fit test-Short). Een sterkere versie met 0,5 s knie vooraf ligt bij Daan (#502); zegt hij ja vóór het plaatsen, dan meld ik hier het andere bestand.
