@@ -4,6 +4,9 @@ Door de Verspreider, za 28 nov 2026 ±21:30 NL (run 81). Niets verstuurd, nieman
 
 **Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md` (Daan ja, #375). Mail 1 tot 4: Daan ja in #437 (moet-punt bij mail 3 verwerkt, run 82). Mail 5 tot 8: Daan ja in #444. Mail 9: Daan ja in #451. Mail 10 tot 12: Daan ja in #453 (kan-punt 1 bij mail 11 verwerkt, run 85). Mail 13 tot 17: nakeuring in #467. Mail 18 tot 21: nakeuring in #470.
 
+
+**zo 29 nov ±09:35 tot 10:05 hoofdchat: mail 1 tot 9 VERSTUURD op zondag (hoofdmanager: zondag naar 30 van 30), elk één keer in Verzonden (GEZIEN). Maandag begint bij mail 10.**
+
 **Voor de hoofdchat:**
 - Versturen vanaf ma 30 nov 00:00 NL (dagteller van maandag).
 - `[CODE]`: de Gumroad-code "Outreach Click Cuts 2 (30)". Mail 7 tot 28 van zondag gebruiken er 22, dus er zijn er nog ±8 (GOK: als elke ontvanger verzilvert). Is hij op: niet versturen en melden (regel uit het sjabloon). Voorwaarde V1 uit #375: open de link met de echte code één keer en zie $0.
