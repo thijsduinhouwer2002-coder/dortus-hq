@@ -37,6 +37,15 @@ def xdo(*a):
     subprocess.run(["xdotool", *a], capture_output=True, text=True)
 
 
+def rechtsklik():
+    """Right mouse button in the middle of the viewport, as a buyer opens the object menu."""
+    venster, gebied, ui, hoofd = gebied_3d()
+    x = venster.x + hoofd.x + hoofd.width // 2
+    y = venster.y + venster.height - (hoofd.y + hoofd.height // 2)
+    xdo("mousemove", str(x), str(y))
+    xdo("click", "3")
+
+
 def klaarzetten():
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
     for ob in list(bpy.data.objects):
@@ -317,10 +326,71 @@ def stap():
                     a.tag_redraw()
             staat["stap"] = 6
             return 1.5
-        pad = os.path.join(uitmap, "paneel-leeg.png")
-        subprocess.run(["import", "-window", "root", pad], capture_output=True)
-        ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
-        log(f"{'PANEEL LEEG OK' if ok else 'PANEEL LEEG FOUT'} {pad}")
+        if staat["stap"] == 6:
+            pad = os.path.join(uitmap, "paneel-leeg.png")
+            subprocess.run(["import", "-window", "root", pad], capture_output=True)
+            ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
+            log(f"{'PANEEL LEEG OK' if ok else 'PANEEL LEEG FOUT'} {pad}")
+            # issue #496: right-click with nothing selected, the line Split to fit (Click Cuts) is grey
+            rechtsklik()
+            staat["stap"] = 60
+            return 1.0
+        if staat["stap"] == 60:
+            pad = os.path.join(uitmap, "menu-grijs.png")
+            subprocess.run(["import", "-window", "root", pad], capture_output=True)
+            grijs = not bpy.ops.split_joints.split_to_fit_menu.poll()
+            ok = grijs and os.path.exists(pad) and os.path.getsize(pad) > 20000
+            log(f"{'MENU GRIJS OK' if ok else 'MENU GRIJS FOUT'} poll grijs {grijs} {pad}")
+            xdo("key", "Escape")
+            # a box that is too big for the A1 mini, selected, and the sidebar closed: the buyer never pressed N
+            for ob in list(bpy.data.objects):
+                bpy.data.objects.remove(ob)
+            s = bpy.context.scene
+            s.split_joints.printer = "A1MINI"
+            s.split_joints.uitslag = ""
+            venster, gebied, ui, hoofd = gebied_3d()
+            with bpy.context.temp_override(window=venster, area=gebied, region=hoofd):
+                bpy.ops.mesh.primitive_cube_add(size=300.0, location=(0.0, 0.0, 150.0))
+                bpy.context.view_layer.objects.active.name = "Statue"
+                bpy.ops.view3d.view_all()
+            gebied.spaces.active.show_region_ui = False
+            staat["stap"] = 61
+            return 1.0
+        if staat["stap"] == 61:
+            rechtsklik()
+            staat["stap"] = 62
+            return 1.0
+        if staat["stap"] == 62:
+            pad = os.path.join(uitmap, "menu-rechtsklik.png")
+            subprocess.run(["import", "-window", "root", pad], capture_output=True)
+            aan = bpy.ops.split_joints.split_to_fit_menu.poll()
+            log(f"{'MENU RECHTSKLIK OK' if aan and os.path.getsize(pad) > 20000 else 'MENU RECHTSKLIK FOUT'} {pad}")
+            # pick the line with the keyboard: it is the last line, so Up from the top wraps round to it
+            xdo("key", "Up")
+            staat["stap"] = 63
+            return 1.0
+        if staat["stap"] == 63:
+            subprocess.run(["import", "-window", "root", os.path.join(uitmap, "menu-kies.png")], capture_output=True)
+            xdo("key", "Return")
+            staat["stap"] = 64
+            return 4.0
+        if staat["stap"] == 64:
+            venster, gebied, ui, hoofd = gebied_3d()
+            stukken = [o for o in bpy.data.objects if o.get("sj_stuk")]
+            if not stukken and staat.get("menu_hand") is None:
+                # the keyboard did not reach the line: run it in the viewport as the click would
+                log("menu: Up en Enter in het menu gaven geen stukken, regel zelf gestart in de viewport")
+                staat["menu_hand"] = True
+                with bpy.context.temp_override(window=venster, area=gebied, region=hoofd):
+                    bpy.ops.split_joints.split_to_fit_menu("EXEC_DEFAULT")
+                return 2.0
+            pad = os.path.join(uitmap, "menu-na-split.png")
+            subprocess.run(["import", "-window", "root", pad], capture_output=True)
+            open_ = gebied.spaces.active.show_region_ui
+            tab = ui.active_panel_category
+            ok = bool(stukken) and open_ and tab == DOEL and os.path.getsize(pad) > 20000
+            log(f"{'MENU OK' if ok else 'MENU FOUT'} {len(stukken)} stukken, zijbalk open {open_}, tabblad {tab}, "
+                f"via {'operator' if staat.get('menu_hand') else 'menu'} {pad}")
     except Exception as e:
         log(f"PANEEL FOUT {e!r}")
     bpy.ops.wm.quit_blender()

@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.6
+- New: right-click your model and choose Split to fit (Click Cuts), or find it at the bottom of the Object menu. It cuts the same parts as the button in the panel and opens the Click Cuts tab in the sidebar, so you no longer need to know about N. With nothing selected the line is grey and says what to do.
+
 ## 1.1.5
 - Fixed: a printed piece has no top, and in the engraved numbers a 6 upside down looks like a 9. A number that reads as another one upside down now gets a dot after it, like "6-8.", so you never put piece 6 against piece 9.
 

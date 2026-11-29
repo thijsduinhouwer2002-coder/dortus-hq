@@ -13,7 +13,7 @@ Which Blender versions does it work with?
 4.2 and newer, as an extension. Tested in Blender 4.2 and 5.3 on every change.
 
 How do I install it?
-Drag click_cuts-1.1.5.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab.
+Drag click_cuts-1.1.5.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or right-click your model and choose Split to fit.
 
 The install failed or I got a folder instead of a zip. What now?
 Safari on a Mac can unzip downloads by itself, and Blender cannot install a folder. Download it again with another browser, such as Chrome or Firefox, and drag the zip into Blender without opening it. Also check your Blender version: click the Blender logo at the top left, then About Blender. Click Cuts needs Blender 4.2 or newer and does not install in older versions. Still stuck? Send a message through the store with your Blender version and a screenshot of the error.

@@ -8,7 +8,7 @@ HULP = "https://dortus.com/click-cuts/"
 
 # operator -> part of the guide (anchors on dortus.com/click-cuts/)
 STUKKEN = (
-    ("bpy.ops.split_joints.split_to_fit", "#first-split"),
+    ("bpy.ops.split_joints.split_to_fit*", "#first-split"),
     ("bpy.ops.split_joints.exporteer", "#first-split"),
     ("bpy.ops.split_joints.zet_om_mm", "#faq"),
     ("bpy.ops.split_joints.passing_*", "#fit-test"),
