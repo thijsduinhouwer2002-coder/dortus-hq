@@ -1,0 +1,91 @@
+{
+ "blender": "5.3.0",
+ "figuur_mm": [
+  303.5,
+  61.7,
+  250.0
+ ],
+ "knee": "{'FINISHED'}",
+ "na_knee": [
+  "knight_A",
+  "knight_B"
+ ],
+ "elbow": "{'FINISHED'}",
+ "elbow2": "{'FINISHED'}",
+ "delen": {
+  "knight_B": [
+   18,
+   20,
+   48
+  ],
+  "knight_A_B": [
+   96,
+   33,
+   22
+  ],
+  "knight_A_A_A": [
+   121,
+   54,
+   250
+  ],
+  "knight_A_A_B": [
+   96,
+   33,
+   22
+  ]
+ },
+ "gewrichten": {
+  "Knee": 135.2,
+  "Elbow": 135.0
+ },
+ "exploded": false,
+ "pose": {
+  "knight_B": [
+   80.0,
+   [
+    23.6,
+    -7.8,
+    46.0
+   ]
+  ],
+  "knight_A_B": [
+   95.0,
+   [
+    -57.5,
+    1.2,
+    164.4
+   ]
+  ],
+  "knight_A_A_B": [
+   95.0,
+   [
+    57.7,
+    -1.2,
+    164.4
+   ]
+  ]
+ },
+ "zichtbaar": [
+  "knight_B",
+  "knight_A_B",
+  "knight_A_A_A",
+  "knight_A_A_B"
+ ],
+ "schermpunten": {
+  "knight_B": [
+   647,
+   929,
+   80.0
+  ],
+  "knight_A_B": [
+   331,
+   544,
+   95.0
+  ],
+  "knight_A_A_B": [
+   748,
+   423,
+   95.0
+  ]
+ }
+}
