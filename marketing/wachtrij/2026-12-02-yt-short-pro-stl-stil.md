@@ -1,6 +1,6 @@
 # Short Click Joints Pro: STL zonder rig (zonder stem)
 
-- status: groen (Daan ja 8 #492 op de film, ja 8 #502 op versie B). Dit bestand IS nu versie B: de eerste 0,5 s staat de knie met 'Knee 0–123°' (beeld 9 s uit dezelfde echte opname), daarna de film; blinde test GESLAAGD Gemini 1,0 (`organisatie/blindtest/uitslag/click-joints-pro-short-stl-film-2026-11-29-0721.md`). Versie A (begin T-houding) is vervangen en gaat niet online (Daan #502). Het eerste beeld van de Beeldmaker (#477) gaat er niet voor (Daan nee #500)
+- status: ingepland (YouTube, wo 2 dec 2026 17:00 NL, https://youtube.com/shorts/EXUnYa1Bvvk, hoofdchat 29 nov ±08:45; upload 720x1280 op 650k omdat de upload-grens 3,8 MB is). Was: groen (Daan ja 8 #492 op de film, ja 8 #502 op versie B). Dit bestand IS nu versie B: de eerste 0,5 s staat de knie met 'Knee 0–123°' (beeld 9 s uit dezelfde echte opname), daarna de film; blinde test GESLAAGD Gemini 1,0 (`organisatie/blindtest/uitslag/click-joints-pro-short-stl-film-2026-11-29-0721.md`). Versie A (begin T-houding) is vervangen en gaat niet online (Daan #502). Het eerste beeld van de Beeldmaker (#477) gaat er niet voor (Daan nee #500)
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
