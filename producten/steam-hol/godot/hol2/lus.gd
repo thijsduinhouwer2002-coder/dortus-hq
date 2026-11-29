@@ -327,6 +327,16 @@ func bed_koopbaar() -> String:
 			return "BUILD A HAT BED: %d" % PRIJS["bed"]
 	return ""
 
+# Daan #547 kan 2 (Sanne, #497): het lege bedplekje waar het doel BUILD A HAT BED naar wijst (het eerste lege), of
+# null. Het doel staat rechtsboven en het vak links in de tuin (±1800 px uit elkaar op 1x), dus het vak licht op.
+func bed_doel_plek():
+	if not doel().begins_with("BUILD A HAT BED"):
+		return null
+	for b in kaart.bedplekken:
+		if not b.bed:
+			return b
+	return null
+
 # Na verdieping 3: het goedkoopste wat je nu kunt betalen (opwaarderen of Gloop groeien), of "".
 func koopbaar() -> String:
 	var op := goedkoopste_op()

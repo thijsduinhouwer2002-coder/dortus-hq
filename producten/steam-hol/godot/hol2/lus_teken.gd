@@ -178,6 +178,24 @@ static func teken_leven(s) -> void:
 			var c := (r.get_center()).floor()
 			laag.draw_rect(Rect2(c + Vector2(-2, 0), Vector2(5, 1)), GOUD)
 			laag.draw_rect(Rect2(c + Vector2(0, -2), Vector2(1, 5)), GOUD)
+	# Daan #547 kan 2 (Sanne, #497): noemt het doel het tuinbed, dan ademt het lege vak met een gouden rand en een
+	# plusje, zodat doel (rechtsboven) en plek (links in de tuin) bij elkaar horen; klik erop opent het bordje zoals altijd
+	if lus.menu.is_empty():
+		var bd = lus.bed_doel_plek()
+		if bd != null:
+			var br: Rect2 = bed_rect(s, bd)
+			var a: float = 0.4 + 0.6 * absf(sin(lus.t * 2.5))
+			laag.draw_rect(br, Color(GOUD, 0.16 * a))
+			laag.draw_rect(Rect2(br.position + Vector2(0.5, 0.5), br.size - Vector2.ONE), Color(GOUD, a), false, 1.0)
+			var bc := (br.get_center()).floor()
+			laag.draw_rect(Rect2(bc + Vector2(-2, 0), Vector2(5, 1)), Color(GOUD, a))
+			laag.draw_rect(Rect2(bc + Vector2(0, -2), Vector2(1, 5)), Color(GOUD, a))
+			# een gouden pijl die erboven op en neer wipt, zodat je het vak op 1x vindt tussen het gras
+			var wip: float = roundf(absf(sin(lus.t * 3.0)) * 2.0)
+			var pt := Vector2(bc.x, br.position.y - 2 - wip)
+			laag.draw_rect(Rect2(pt.x - 1, pt.y - 7, 3, 3), GOUD)
+			for i in 3:
+				laag.draw_rect(Rect2(pt.x - 2 + i, pt.y - 4 + i, 5 - 2 * i, 1), GOUD)
 	# net gekocht: 0,6 s een gouden flits op de plek, zodat je ziet wat je kocht (Daan #468 kan 4)
 	if not lus.flits.is_empty() and lus.t - lus.flits.t < 0.6:
 		var fr: Rect2 = bed_rect(s, lus.flits.plek) if lus.flits.bed else plek_rect(s, lus.flits.plek)

@@ -64,4 +64,36 @@ static func toets(t, k, lus) -> void:
 		"klik op de tuinwijzer schuift naar de tuin, een klik in het hol niet")
 	bed.hoeden = oud
 	bed.bed = was_bed
+	# Daan #547 kan 1 en 2 (Sanne, #497): doel BUILD A HAT BED wijst naar het eerste lege vak, tuinwijzer erboven
+	var bewaar_bed: Array = k.bedplekken.map(func(b): return [b.bed, b.hoeden.duplicate(true)])
+	var g_oud: int = lus.goud
+	var les_bed: int = lus.les
+	for b in k.bedplekken:
+		b.bed = false
+		b.hoeden = []
+	k.bedplekken[0].bed = true
+	for i in lus.PLEK_BED:
+		k.bedplekken[0].hoeden.append({"soort": 2, "t": 1.0})
+	lus.les = 0
+	lus.goud = lus.PRIJS["bed"]
+	var bd = lus.bed_doel_plek()
+	t.ok(bd != null and is_same(bd, k.bedplekken[1]) and lus.doel().begins_with("BUILD A HAT BED"),
+		"doel noemt het bed: het eerste lege vak licht op (%s)" % lus.doel())
+	s.scroll = rust
+	var pb: Array = TUINW.plaatjes(s).filter(func(q): return q.get("bed", false))
+	t.ok(pb.size() == 1 and absf(pb[0].r.get_center().x - (k.bedplekken[1].x + k.BED_B / 2.0)) < 2.0 and pb[0].r.position.y >= 0.0,
+		"strook bij de troon en doel het bed: tuinwijzer met bedje boven het lege vak")
+	s.scroll_doel = rust
+	t.ok(TUINW.klik(s, pb[0].r.get_center()) and s.scroll_doel == 0.0 if pb.size() == 1 else false,
+		"klik op het bedje in de tuinwijzer schuift naar de tuin")
+	s.scroll = 0.0
+	t.ok(TUINW.plaatjes(s).is_empty(), "strook bij de tuin: geen bedje bovenin (je ziet het lege vak zelf)")
+	lus.goud = lus.PRIJS["bed"] - 1
+	s.scroll = rust
+	t.ok(lus.bed_doel_plek() == null and TUINW.plaatjes(s).is_empty(), "24 goud: geen oplichtend vak en geen bedje bovenin")
+	for i in k.bedplekken.size():
+		k.bedplekken[i].bed = bewaar_bed[i][0]
+		k.bedplekken[i].hoeden = bewaar_bed[i][1]
+	lus.goud = g_oud
+	lus.les = les_bed
 	lus.les_op_t = les_t
