@@ -140,6 +140,9 @@ def _maat_get(ob):
     return max(lengtes) / eenheid_per_mm(_plek_scene(ob))
 
 
+maat_mm = _maat_get  # the same measure for the panel line "Size changed" (Daan #693 K1)
+
+
 def _maat_set(ob, waarde):
     """Scale the model evenly so its longest side is waarde mm. Object scale, not applied: Split to fit cuts a
     scaled model the same as any other (1.1.8, #529), and Ctrl+Z gives the old size back."""
@@ -160,7 +163,7 @@ def koppel():
     bpy.types.Object.sj_maat_mm = FloatProperty(
         name="Print size", description="Longest side of the model in mm. Type the size you want to print, "
         "the model scales evenly to it. Then press Split to fit",
-        get=_maat_get, set=_maat_set, min=0.1, max=100000.0, soft_min=1.0, precision=0, step=100)
+        get=_maat_get, set=_maat_set, min=0.1, max=1.0e9, soft_min=1.0, soft_max=100000.0, precision=0, step=100)
 
 
 def ontkoppel():
