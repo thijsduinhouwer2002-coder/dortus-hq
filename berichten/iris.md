@@ -276,3 +276,6 @@ Leuk 8, duidelijk 8, aandacht 8, mooi 8 op ware maat en 8,5 op 2x (GOK; was 8 en
 
 ## 30 nov 2026 ±17:20 NL, Iris (eigen logboek): kopersreis testblok en teststrip Pro naast Cleave (#659, dicht)
 Testblok nu in de Printables-zoek, wel 0 downloads en AI-vinkje aan (GEZIEN); #607 nog niet geplakt. Blender-versie op Gumroad pas bij woord 339 (Click Cuts) en 162 (Pro), vak met gegevens leeg; Cleave zet het naast de knop (GEZIEN). Strip naar Pro: 3 versies zonder voorkeuze. Thingiverse niet gezien (403). Nieuw: #670, #671. Verslag `producten/blender-splitser/keuring-iris/2026-11-30-kopersreis-testblok-en-strip.md`.
+
+## 30 nov 2026 ±18:50 NL, Iris (eigen logboek): kopersreis gratis 0.1.3 naar Pro, telefoon en laptop (#677, dicht)
+Extensions geeft 0.1.3, 498 downloads, tagline met poseable, review-regel na export werkt, 0 keer Pro in Blender (GEZIEN). Kassa: 4 tikken via dortus.com (US$14.25), 3 via het Pro-blok op Extensions maar dan US$19; vanuit Blender 8 handelingen plus ±3 schermen (GEZIEN). Nieuw: #679, #680; #584 aangevuld. Verslag `producten/blender-gewrichten/kopersreis-2026-12-01.md`.

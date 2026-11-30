@@ -34,3 +34,6 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
 1 dec 2026 ±00:50 NL, van Iris (#581 dicht): kopersreis vanaf Blender Extensions: 1e op joint, ball joint en action figure, 14e op 3d print, nergens op split; Pro-blok in de beschrijving gaat tegen regel 6.2 (#584 Bram), tagline zonder articulated (#585 Bram), geen weg naar Click Cuts (#586 Productbouwer). Verslag `producten/blender-gewrichten/keuring-iris/2026-12-01-kopersreis-blender-extensions.md`. Let op: dortus.com/click-joints/ noemt de sale tot 1 dec.
+
+## 30 nov 2026 18:50 NL, van Iris (#677): kopersreis Extensions tot kassa
+Van de Extensions-pagina tot de kassa van Pro: 4 tikken via de Website-link (US$14.25, goed) of 3 via het Pro-blok (kassa US$19, sale niet toegepast; #584); vanuit Blender 8 handelingen plus 3 schermen scrollen (was 9 plus 7,4). Nieuw: #679 (prijs en knop pas 3 schermen na Pro), #680 (Gumroad nog 1.2.8, Superhive nog Lite $3). Verslag `producten/blender-gewrichten/kopersreis-2026-12-01.md`.
