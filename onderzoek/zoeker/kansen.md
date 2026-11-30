@@ -11,12 +11,69 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 3 | Zachte fysica, jiggle en veerbotten (herhaalmeting) | Z1 | hieronder, kans 2 |
 | 3 | Abonnement met verkooplicentie voor doorverkopers (merchant tier) | Z2 | `kansen-2.md`, kans 4 |
 | 3 | Beweegbare skeletten uit vrije museumscans op ons Printables-account | Z2 | `kansen-2.md`, kans 5 |
+| 3 | Meedoen aan Printables-wedstrijden met beweegbare figuren uit Pro | Z2 | `kansen-2.md`, kans 6 |
 | 2 | Gewichten en skinning herstellen (herhaalmeting) | Z1 | hieronder, kans 1 |
 | 2 | Printbare STL-pakketten in onze Superhive-winkel | Z2 | `kansen-2.md`, kans 2 |
 | 2 | Riggen plus kant-en-klare animaties (Mixamo in Blender) | Z1 | hieronder, kans 3 |
 | 2 | Uitvouwen naar bouwplaat voor papier en schuim (Pepakura in Blender) | Z1 | hieronder, kans 4 |
 | 2 | Printtexturen in Blender (Surface Lab; buiten Blender gratis BumpMesh) | Z1 | hieronder, kans 5 |
 | 2 | CAD in en uit Blender (STEP importeren en exporteren, precies modelleren) | Z1 | hieronder, kans 6 |
+| 2 | Draagbare grote prints (cosplayhelmen, protogenkoppen) als STL, gesneden met Click Cuts | Z2 | `kansen-2.md`, kans 7 |
+| 2 | Rig klaarmaken voor Unreal, Unity en Godot (Game Rig Tools, Uefy) | Z1 | hieronder, kans 7 |
+
+---
+
+## Kans 7: een rig klaarmaken voor de game-engine (Rigify of eigen rig naar Unreal, Unity en Godot: deform-rig, botnamen, Humanoid), "Game Rig Tools" (ma 30 nov, run ±23:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: eigen keuze na de vaste volgorde, en de enige hoek die direct op onze kern bouwt: Click Joints Pro leest rigs en herkent botnamen (Mixamo, Rigify, VRoid). Wie een Rigify-rig naar Unreal of Unity brengt, moet precies dat: de rig lezen, de vervormende botten eruit halen, hernoemen naar het skelet van de engine. Nagekeken: niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of `kansen-2.md` (kans 3 ging over animaties en retargeten, niet over exporteren; VTuber-software op 9 nov is iets anders). Uitkomst: de vraag is er, maar die is al jaren gratis opgelost door twee makers met een eigen kanaal (Game Rig Tools van CGDive, 939 ratings; Mr Mannequins Tools, 797 ratings, beide gratis op Gumroad), en sinds april staat er ook een gratis Unity Rig op Extensions met 12.636 downloads. Van de nieuwe betaalde exporteurs van het laatste jaar staat bijna alles op 0 tot 30.
+
+### Hoe gemeten (GEZIEN, 30 nov ±23:25 tot 23:45 NL)
+- Superhive-zoekopdracht voor "unreal", "unity export", "game engine", "rigify unreal", "uefy", "ue5", "mannequin", "game rig", "fbx export" en "export to unreal", pagina 1 tot 5: 933 verschillende producten; van 919 de productpagina gelezen (scripts van kans 1, 2 tot 6 tegelijk). Data: `onderzoek/zoeker/data/superhive-game-export-zoek-2026-11-30.jsonl`. Daarvan 239 add-ons die zowel een engine als rig, botten, gewichten of animatie noemen; 127 daarvan jonger dan ±1 jaar. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: dezelfde producten opgezocht in de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, release `archief-beelden-2026-11-22`).
+- extensions.blender.org: zoekwoorden "unreal", "unity", "game rig", "rigify", "godot", "game engine", daarna de pagina's van de treffers. Gumroad-zoek-API: "uefy", "game rig tools", "rigify unreal", "rigify to unity", "unreal mannequin blender". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **De gratis muur is groot en oud** (DERDEN, Gumroad-zoek-API): [Game Rig Tools](https://toshicg.gumroad.com/l/game_rig_tools) van CGDive (Todor), gratis of zelf een bedrag, **939 ratings, 5,0**; [Mr Mannequins Tools](https://jimkroovy.gumroad.com/l/MrMannequinsTools), gratis, **797 ratings**. Op Superhive staat Game Rig Tools ook voor $14,99 met **1.100+** verkopen in ruim 5 jaar (GEZIEN). CGDive heeft een eigen YouTube-kanaal met cursussen over riggen (GOK: de bron van die verkopen).
+- **Extensions, gratis** (GEZIEN, 30 nov): [Unity Rig](https://extensions.blender.org/add-ons/unity-rig/) (Unity Humanoid-rigs maken en Rigify omzetten) gepubliceerd 17 apr 2026, **12.636 downloads**, GOK ±55 per dag; [Rigi-All](https://extensions.blender.org/add-ons/rigi-all/) (Rigify sneller) 46.864 sinds okt 2025; [Unreal PSK/PSA](https://extensions.blender.org/add-ons/io-scene-psk-psa/) 146.853 sinds jun 2024; [Mesh2Rig](https://extensions.blender.org/add-ons/mesh2rig/) 16.701. Daarnaast levert Epic zelf gratis Send to Unreal (DERDEN, algemeen bekend, niet nagemeten) en doet Auto-Rig Pro (72.000+, kans 3) de export naar engines er al bij.
+- **Betaald en oud** (GEZIEN, Superhive): Mr Mannequins Tools 200+ ($15, 6 jaar), Arigify 100+ ($30, 6 jaar, op Gumroad 6 ratings), Unreal Skeleton to Rigify 80+ ($10, 4 jaar), Rig2U5 80+ ($35, 2 jaar). Breder exporteren: Better FBX Importer & Exporter 13.000+ ($25, 7 jaar), PolyLink 900+ ($5, 2 jaar), Blender for Unreal Engine 800+ ($60, 7 jaar).
+- **Nieuwkomers van het laatste jaar** (GEZIEN, 30 nov; tussen haakjes 15 nov): [Rigify Exporter](https://superhivemarket.com/products/rigify-exporter) 10+ ($14, 11 maanden), [RigPort](https://superhivemarket.com/products/rigport) 0 tot 9 (0 tot 9; $15, 2 maanden, precies "een aparte export-rig naast je Rigify-rig"), [Rig Export Preflight](https://superhivemarket.com/products/rig-export-preflight) 0 tot 9 (0 tot 9; $15, rigs nakijken en herstellen voor Unreal, Unity, Godot), Rig to Unreal Engine 0 tot 9 (0 tot 9; $20), Epsinym's Rig to Game Rig Converter 0 tot 9 (0 tot 9; $25, 4 maanden), QuickMo 0 tot 9 ($35), Cross-Engine Bridge 0 tot 9 ($49,99), BlendUnreal 10+ (10+). Eén maker (Mykola Piatkov, winkel skava) zette in 6 maanden **78 producten** neer, waaronder AvatarForge (Unity Humanoid), RagdollForge, RootForge, BoneBake: alle die ik las op 0 tot 9.
+- **Wat wel groeit** (GEZIEN): [Rig2Motion](https://superhivemarket.com/products/rig2motion) van 10+ naar **70+** in 15 dagen (riggen, 308 animaties en export naar Unreal en Unity voor $14; al in kans 3: een merkwinkel met 20 producten en een pakket animaties, geen losse exporteur). Instant Rigger and Animator van 10+ naar 30+ ($39, 2.900+ animaties). Wat verkoopt is dus "riggen plus animaties", niet de exportstap alleen.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): weinig. "How am I supposed to be converting a UE5.8 skeletal mesh into a Rigify rig" (7 sep, 11 berichten, https://blenderartists.org/t/1652274), "Animation bake is not played in Unity the same way" (11 jun, 2 berichten), en een gratis open "UE to Rigify, Blender 5 Compatibility Repair" (22 okt, https://blenderartists.org/t/1655689). Wie vastloopt, krijgt een gratis antwoord.
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen of gebruik | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| [Game Rig Tools](https://toshicg.gumroad.com/l/game_rig_tools) (CGDive) | gratis op Gumroad, $14,99 op Superhive | 939 ratings (Gumroad), 1.100+ (Superhive, 10 ratings) | ±5 jaar | game-rig uit Rigify in een paar klikken, botten hernoemen, animaties bakken |
+| [Unity Rig](https://extensions.blender.org/add-ons/unity-rig/) (Extensions) | gratis | 12.636 downloads | sinds 17 apr 2026, 5 maanden geleden bijgewerkt | Unity Humanoid-rig maken, Rigify omzetten, vingers koppelen |
+| [Mr Mannequins Tools](https://jimkroovy.gumroad.com/l/MrMannequinsTools) (Jim Kroovy) | gratis op Gumroad, $15 op Superhive | 797 ratings (Gumroad), 200+ (Superhive) | ±6 jaar | riggen op het Unreal-mannequinskelet, import en export naar Unreal |
+
+Grote spelers: ja. Auto-Rig Pro (72.000+) doet het als onderdeel, Epic levert Send to Unreal gratis, en CGDive heeft het met een eigen kanaal al jaren gratis opgelost.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Onze botnaamherkenning uit Click Joints Pro is hier precies het basiswerk, maar dat kunnen de drie gratis tools al jaren, en zij hebben de engine-kant (Unreal-mannequin, Unity Humanoid, root motion) die wij nergens getest hebben. Wij hebben geen Unreal of Unity in onze testopstelling en geen gamekopers. De nieuwkomers die precies ons idee hebben (RigPort, Rig Export Preflight, Rigify Exporter) staan op 0 tot 10.
+
+### Hoe we de kopers bereiken
+- De kopers zijn indie-gamemakers. Onze kanalen raken printers: gratis Click Joints op Extensions 502 downloads (GEZIEN, kans 5), YouTube ±9.400 weergaven in totaal (opdracht Zoeker), Click Cuts net live. Daar zit GOK hooguit een paar procent gamemakers tussen.
+- Op Superhive zouden we nummer 9 of 10 zijn tussen exporteurs van de laatste maanden op 0 tot 10, plus 78 producten van één maker in dezelfde hoek (GEZIEN).
+- GOK: met wat we hebben bereiken we in 3 maanden 50 tot 200 gamemakers die een exporteur zoeken.
+
+### Bouwtijd
+GOK 2 tot 3 weken voor een export-rig maker voor Rigify en Mixamo naar Unreal-mannequin en Unity Humanoid, maar testen kan alleen met Unreal en Unity (zwaar, niet op onze Linux-runners zonder moeite). Op het niveau van Game Rig Tools: niet binnen 2 weken.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $60 (0 tot 5 verkopen keer $15 keer 0,7, zoals RigPort, Rig Export Preflight en Rig to Unreal Engine).
+- Midden: $105 (10 verkopen keer $15 keer 0,7; Rigify Exporter haalde 10+ in 11 maanden, BlendUnreal 10+ in 3 maanden).
+- Hoog: $650 (60 verkopen keer $15 keer 0,7; alleen als we de snelheid van Rig2Motion halen, en dat lukte daar met 308 animaties erbij en een winkel van 20 producten).
+
+### Stopregel
+Dood zolang Game Rig Tools en Mr Mannequins gratis op Gumroad staan en Unity Rig op Extensions bijgewerkt wordt. Opnieuw kijken als (a) een losse exporteur zonder animatiepakket (RigPort, Rig Export Preflight, Rigify Exporter) vóór half februari 2027 de 100+ haalt (zelfde scripts), of (b) kopers van Pro vragen om export naar een game-engine (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Patroon voor de zevende keer:** in deze hoek wint de oude maker met eigen kanaal (CGDive met cursussen, Jim Kroovy) of het gratis gereedschap. Een maker die in 6 maanden 78 add-ons neerzet (skava) verkoopt er geen enkele boven 0 tot 9: veel producten zonder kanaal levert niets op. Voor de top 3 van woensdag: dit steunt dat een nieuwe add-on zonder kanaal niet de weg is; bouwen op wat er al staat wel.
+- **Rig2Motion blijft de enige nieuwkomer die snel groeit in de riggenhoek** (10+ naar 70+ in 15 dagen). Kenmerk: één knop voor riggen, gewichten en animaties samen, $9 tot $14. Voor de lat van Pro: kijk mee met wat Rig2Motion op zijn productpagina belooft over gewichten, want dat is waar Pro rigs leest.
+- **Klein signaal voor Click Joints:** Mesh2Rig (16.701) en Rigi-All (46.864) laten zien dat gratis rig-hulpjes op Extensions veel downloads halen; dat is het soort bereik dat de gratis Click Joints (502) nog niet heeft.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (919 stuks), extensions.blender.org zoekpagina's en `/add-ons/unity-rig/`, `/add-ons/rigi-all/`, `/add-ons/io-scene-psk-psa/`, `/add-ons/mesh2rig/`, `/add-ons/bbone-to-bones/`, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` (alle met curl, 30 nov ±23:25 tot 23:45 NL).
 
 ---
 
