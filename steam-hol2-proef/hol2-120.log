@@ -1,6 +1,6 @@
 0.0 HOL2 gloop snuffelen (plek vloer)
-0.0 HOL2 gloop venster x=866 y=110
-0.0 HOL2 stuurknop venster x=941 y=14
+0.0 HOL2 gloop venster x=866 y=108
+0.0 HOL2 stuurknop venster x=941 y=12
 0.0 HOL2 start hoogte=120 schaal=1 spelpixels=1024x120 verdiepingen=3 wereld=170 venster=(1024, 120) zaad=7
 2.0 HOL2 held Bert (held0) komt binnen via de tuin
 3.0 HOL2 gloop wandelen (plek vloer)
@@ -11,7 +11,7 @@
 20.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0
 22.0 HOL2 klik op 512,65: niveau 1
 22.0 HOL2 gloop loopt naar niveau 1 x 512 (klik)
-26.5 HOL2 gloop is op niveau 1
+26.4 HOL2 gloop is op niveau 1
 28.0 HOL2 gloop staat stil (muis bij Gloop) gloop x=366
 29.0 HOL2 film gloop x=367 na 1 s muis
 30.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0

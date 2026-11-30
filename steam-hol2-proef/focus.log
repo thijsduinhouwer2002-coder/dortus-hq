@@ -1,6 +1,6 @@
 0.0 HOL2 gloop snuffelen (plek vloer)
-0.0 HOL2 gloop venster x=866 y=110
-0.0 HOL2 stuurknop venster x=941 y=14
+0.0 HOL2 gloop venster x=866 y=108
+0.0 HOL2 stuurknop venster x=941 y=12
 0.0 HOL2 start hoogte=120 schaal=1 spelpixels=1024x120 verdiepingen=3 wereld=170 venster=(1024, 120) zaad=7
 2.0 HOL2 held Bert (held0) komt binnen via de tuin
 7.8 HOL2 muisbeweging aangekomen (focus ja)
@@ -12,18 +12,18 @@
 12.2 HOL2 gloop staat stil (muis bij Gloop) gloop x=866
 12.4 HOL2 klik op Gloop (in het echte spel opent dit zijn kaartje; sturen gaat met de stuurknop)
 13.5 HOL2 gloop gaat verder (muis weg) gloop x=866
-13.7 HOL2 besturen aan (stuurknop) gloop x=866 niveau=2 vorig venster 328074
-16.6 HOL2 gloop wandelen (plek vloer)
-16.6 HOL2 besturen uit (Esc) gloop x=911 niveau=2 focus terug naar 328074 (Notepad, vorig venster, weg 1)
+13.6 HOL2 besturen aan (stuurknop) gloop x=866 niveau=2 vorig venster 262448
+16.5 HOL2 gloop wandelen (plek vloer)
+16.5 HOL2 besturen uit (Esc) gloop x=908 niveau=2 focus terug naar 262448 (Notepad, vorig venster, weg 1)
 20.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 7
-26.8 HOL2 schuift terug naar 0
-26.8 HOL2 muisbeweging aangekomen (focus nee)
-30.1 HOL2 beelden 121 in 10.1 s, helden 2, goud 25, muisbewegingen 1
-30.1 HOL2 muisbeweging aangekomen (focus nee)
-30.3 HOL2 besturen aan (stuurknop) gloop x=911 niveau=2 vorig venster 328074
+26.7 HOL2 schuift terug naar 2
+26.7 HOL2 muisbeweging aangekomen (focus nee)
+30.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 3
+30.0 HOL2 muisbeweging aangekomen (focus nee)
+30.3 HOL2 besturen aan (stuurknop) gloop x=908 niveau=2 vorig venster 262448
 39.1 HOL2 Bert ziet de schat, pakt nog niets en vlucht zonder hoed (goud 25)
-40.2 HOL2 beelden 121 in 10.1 s, helden 2, goud 25, muisbewegingen 4
+40.1 HOL2 beelden 121 in 10.1 s, helden 2, goud 25, muisbewegingen 5
 40.4 HOL2 gloop wandelen (plek vloer)
-40.4 HOL2 besturen uit (10 s geen toets) gloop x=911 niveau=2 focus terug naar 328074 (Notepad, vorig venster, weg 1)
+40.4 HOL2 besturen uit (10 s geen toets) gloop x=908 niveau=2 focus terug naar 262448 (Notepad, vorig venster, weg 1)
 40.4 HOL2 muisbeweging aangekomen (focus ja)
 41.0 HOL2 Lot ziet de schat, pakt nog niets en vlucht zonder hoed (goud 25)
