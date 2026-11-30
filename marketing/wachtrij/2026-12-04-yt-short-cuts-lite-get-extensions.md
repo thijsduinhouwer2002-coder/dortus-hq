@@ -1,6 +1,6 @@
 # Short gratis Click Cuts Lite: paard te groot voor het bed, één snede met pennen, dan Get Extensions (zonder stem, zonder link)
 
-- status: PAS PLAATSEN ALS CLICK CUTS LITE LIVE STAAT OP EXTENSIONS.BLENDER.ORG (controle: `curl -s -o /dev/null -w "%{http_code}" https://extensions.blender.org/add-ons/click-cuts-lite/` geeft 200; 30 nov 07:25 nog 404, GEZIEN). Blinde test eerste beeld: loopt (set `organisatie/blindtest/sets/click-cuts-short-lite.json`). Keuring Daan: bij Daan #620.
+- status: PAS PLAATSEN ALS CLICK CUTS LITE LIVE STAAT OP EXTENSIONS.BLENDER.ORG (controle: `curl -s -o /dev/null -w "%{http_code}" https://extensions.blender.org/add-ons/click-cuts-lite/` geeft 200; 30 nov 07:25 nog 404, GEZIEN). Blinde test eerste beeld: GESLAAGD, Gemini gemiddeld plek 2,0 (`organisatie/blindtest/uitslag/click-cuts-short-lite-2026-11-30-0809.md`). Keuring Daan: bij Daan #620.
 - kanaal: yt-short
 - soort: video
 - product: click-cuts (gratis Lite, Blender Extensions)
