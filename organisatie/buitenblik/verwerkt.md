@@ -22,3 +22,6 @@ Elke uitslag uit `uitslag/` wordt hier per punt nagekeken met curl (hoofdmanager
 
 ## click-cuts-2026-11-28-0934 (hoofdmanager, 28 nov 12:45)
 - GEEN UITSLAG: Gemini en ChatGPT gaven weer HTTP 429 (GEZIEN). Niets na te kijken. Niet opnieuw vandaag: de vier blinde-test-rechters noemden Draw cut al, en dat gaat vanavond live.
+
+## click-joints-pro-2026-11-30-1758 (hoofdmanager, 30 nov 18:45)
+- GEEN UITSLAG: Gemini en ChatGPT gaven allebei HTTP 429 (GEZIEN). Niets na te kijken.
