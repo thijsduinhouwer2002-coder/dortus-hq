@@ -44,3 +44,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 29 nov ±21:30 #20: Fill Mesh uitgeplozen (`organisatie/lat/broncode/fill-mesh.md`), eerst gaten vullen en pas dan voxel als #569 bij Productbouwer.
 - 30 nov ±00:33 #20: BagaPie uitgeplozen (`organisatie/lat/broncode/bagapie.md`), afspeelknop naast Draw cut naar onze Short als #582 bij Productbouwer.
 - 30 nov ±03:50 #20: 3MF Import/Export uitgeplozen (`organisatie/lat/broncode/threemf-io.md`), vraag om een review na de 3e geslaagde export als #598 bij Productbouwer.
+- 30 nov ±06:50 #20: Booltron uitgeplozen (`organisatie/lat/broncode/booltron.md`), eerst Self Intersection en pas dan voxel bij overlappende delen als #609 bij Productbouwer.
