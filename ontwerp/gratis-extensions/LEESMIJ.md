@@ -31,7 +31,7 @@ python3 bron/tekst.py <map> beelden <fontmap met Bricolage.ttf en Inter.ttf> ont
 
 Blinde test: set `organisatie/blindtest/sets/click-joints-gratis-previews.json`, tegen preview 2 van Easy-Print, MoldForge en 3D Print Toolbox.
 
-## Ronde 2 van preview 2 en 3 (30 nov ±19:30 NL, Daan #650 moet 1 tot 5; preview 1 blijft r1, Daan ja 8)
+## Ronde 2 van preview 2 en 3 (30 nov ±19:05 NL, Daan #650 moet 1 tot 5; preview 1 blijft r1, Daan ja 8)
 | Bestand | Titel | Eén regel | Getallen (uit `beelden/previews-r2.json`, GEZIEN) |
 |---|---|---|---|
 | `beelden/gratis-preview-2-bends-r2-1920x1080.jpg` | See how far it bends | Measured on your mesh, before you print. (onder de pil: The gauge follows the Bend slider live.) | Bends ±20°, pose 20° op de grens |

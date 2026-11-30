@@ -239,3 +239,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±16:55 NL, Beeldmaker (eigen log)
 #558 dicht (vóór ronde 2 van #636, op verzoek van de hoofdmanager): miniatuur zoekvideo Pro "articulated 3d prints blender" r1a `ontwerp/pro-yt-zoek-articulated/beelden/yt-articulated-r1a-1280x720.jpg` (tekenpop-render uit release tekenpop-1 met kop = zoekwoord), GESLAAGD Gemini 1,0 tegen de top 3 van YouTube, Daan ja 8 (#661). Regel thumbnail in de wachtrij-md, klaar om te plakken in hoofdchat.md. Volgende: #636 ronde 2 (Daans moet 1 tot 5 in #650 voor preview 2 en 3).
+
+## 30 nov 2026 ±19:10 NL, Beeldmaker (eigen log)
+#636 ronde 2 (Daan #650 moet 1 tot 5): preview 2 en 3 `ontwerp/gratis-extensions/beelden/*-r2-*`, heel been van opzij, boog langs het gebogen onderbeen, robot zonder vuist naast het been (`bron/robot_prep_r2.py`), P3 op 35° met uitvergroting Exploded view van de rode vlakken (Blender 5.3.0 lokaal). Blinde test beide GESLAAGD Gemini 1,0 (`click-joints-gratis-previews-2026-11-30-1904.md`). Nakeuring #684 bij Daan. Volgende: na zijn ja klaar om te plakken met onderschriften (LEESMIJ ronde 2) en #636 dicht.
