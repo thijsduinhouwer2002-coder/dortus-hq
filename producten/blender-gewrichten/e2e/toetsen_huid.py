@@ -13,7 +13,7 @@ kijk_richting, want in Blender zonder venster is er geen 3D-weergave:
    van de linkerknie met View direction en van de rechterknie met 3D cursor: Good fit, twee gesloten delen,
    snijpunt binnen 3 mm (x, y) van het kniepunt, as binnen 15 graden van omhoog. Ter vergelijking wordt ook de
    oude stand gelogd (zonder kijker, dus zonder bijstellen): dat moet de melding van de Regisseur geven.
-3. Schuin kijken (keuring Daan #614, moet 1): staaf r 6 mm langs X (120 mm lang) met View direction, bekeken onder
+3. Schuin kijken (keuring Daan #614, moet 1): staaf r 6 mm langs X (40 mm) met View direction, bekeken onder
    20, 45 en 60 graden met de staaf, punt op de huid: geplaatst met de as binnen 10 graden van de staaf, of een
    weigering; nooit een snede in de lengte met Good fit. En de robotknie vanuit een schuin bovenaanzicht
    (kijk (0, 0.8, -0.6)): Good fit, snijpunt binnen 3 mm (x, y) van de knie, as binnen 15 graden van omhoog.
@@ -113,7 +113,7 @@ def schuin():
         for ob in list(bpy.data.objects):
             bpy.data.objects.remove(ob)
         figuren.mm_scene()
-        st = figuren.staaf("huid_schuin", 6.0, lengte=120.0)
+        st = figuren.staaf("huid_schuin", 6.0)
         doel = Vector((0.0, 0.0, 0.37))
         hit = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), doel - kijk * 200.0, kijk)
         stap(f"huid schuin {graden}: straal raakt de huid", bool(hit[0]))
