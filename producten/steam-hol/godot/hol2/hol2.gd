@@ -159,6 +159,9 @@ func _ready() -> void:
 	lus = LUS.new()
 	lus.log_f = log_regel
 	lus.maak(kaart)
+	kaart.dood = func(p: Dictionary) -> bool:
+		var kk: Array = lus.kant_cached(p)
+		return not kk[0] and not kk[1]
 	var achter := Sprite2D.new()
 	achter.centered = false
 	achter.texture = bak.get_texture()

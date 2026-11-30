@@ -28,6 +28,7 @@ var bloemen: Array = []  # [{x, soort}]
 var troon_x := 0
 var troon_niveau := 2
 var tex: Texture2D
+var dood := Callable()   # Iris #623/#655: zegt per lege plek of er nooit een held langskomt (hol2.gd zet hem, lus.kant_cached)
 var vak: Dictionary = {}
 
 static func voet_y(niveau: int) -> int:
@@ -186,9 +187,13 @@ func _draw() -> void:
 		_vul("ladder", Rect2(l.x, y0, LAD_B, y1 - y0))
 	_tegel("troon", Vector2(troon_x, voet_y(troon_niveau) - 16))
 	# lege bouwplekken (#462): grijs vak met een stippellijn; lege bedplekken in de tuin net zo, bedden als donkere aarde
+	# Een plek waar nooit een held langskomt, was een donker vak (29 nov); op ware maat las dat als een rooster dat in
+	# bijna elke kamer terugkwam (Iris #623 en #655). Nu wijkt zo'n plek terug in de wand: geen vlak, alleen een vage
+	# stippellijn. Plekken met voetstapjes houden het lichte vak en springen er zo juist meer uit.
 	for p in plekken:
 		if p.niveau <= open_tot and p.val.is_empty():
-			_stippel(Rect2(p.x + 1, voet_y(p.niveau) - 11, PLEK - 2, 11))
+			var stil: bool = dood.is_valid() and dood.call(p)
+			_stippel(Rect2(p.x + 1, voet_y(p.niveau) - 11, PLEK - 2, 11), stil)
 	for b in bedplekken:
 		if b.bed:
 			draw_rect(Rect2(b.x, TUIN - 3, BED_B, 4), Color8(58, 38, 28))
@@ -198,9 +203,10 @@ func _draw() -> void:
 		else:
 			_stippel(Rect2(b.x + 1, TUIN - 9, BED_B - 2, 9))
 
-func _stippel(r: Rect2) -> void:
-	draw_rect(r, Color(0.2, 0.12, 0.08, 0.3))   # donker vak met lichte stippen: leesbaar op de warme wand (#497)
-	var k := Color(1.0, 0.93, 0.78, 0.85)
+func _stippel(r: Rect2, stil: bool = false) -> void:
+	if not stil:
+		draw_rect(r, Color(0.2, 0.12, 0.08, 0.3))   # donker vak met lichte stippen: leesbaar op de warme wand (#497)
+	var k := Color(1.0, 0.93, 0.78, 0.3 if stil else 0.85)
 	var x := r.position.x
 	while x < r.end.x:
 		draw_rect(Rect2(x, r.position.y, 1, 1), k)

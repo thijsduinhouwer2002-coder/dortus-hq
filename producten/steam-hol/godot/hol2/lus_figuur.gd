@@ -11,7 +11,7 @@ static var _kleur_hoed: Array = []   # hoofdkleur per hoed uit hoeden.png, één
 
 # Sanne 29 nov (#497, Iris #533 tweede punt): een nieuwe speler zag niet waar de helden lopen (haar eerste 5 vallen
 # links, de helden rechts, verdieping 3 pas op 1023 s). Op een lege plek waar helden langskomen staan nu voetstapjes in
-# de looprichting (één rijtje per kant); een lege plek waar niemand komt wordt donker. Koper s (plek op de gok) haalt
+# de looprichting (één rijtje per kant); een lege plek waar niemand komt wijkt terug in de wand (vage stippellijn, Iris #623). Koper s (plek op de gok) haalt
 # verdieping 3 mediaan op 691,5 s, koper v (alleen plekken met voetstapjes) op 542 s (koper_hol2.gd, 12 zaden).
 const VOET := Color(0.93, 0.88, 0.76, 0.9)
 static func voetstappen(s, laag: CanvasItem) -> void:
@@ -23,8 +23,7 @@ static func voetstappen(s, laag: CanvasItem) -> void:
 		var kant: Array = lus.kant_cached(p)
 		var voet: float = k.voet_y(p.niveau)
 		if not kant[0] and not kant[1]:
-			laag.draw_rect(Rect2(p.x + 1, voet - 11, k.PLEK - 2, 11), Color(0.04, 0.03, 0.05, 0.45))
-			continue
+			continue   # Iris #623: geen donker vak meer; de kaart tekent zo'n plek vaag (kaart.dood)
 		# een rijtje van 3 stapjes (2 x 1 spelpx, links en rechts voet om en om); van rechts een rij hoger
 		for si in 2:
 			if not kant[si]:
