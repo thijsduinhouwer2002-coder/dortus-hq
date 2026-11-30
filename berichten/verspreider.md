@@ -218,3 +218,6 @@ Geen nieuwe mails (besluit 11:20). #381 gesloten; geen open verspreider-issues m
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 114)
 Geen nieuwe mails (besluit 11:20), geen open issues, geen nieuwe antwoorden; Addon Radar Click Cuts nog 404. Volgende run (na ±09:00 NL): geplaatst.md nalezen of de 10 maandagmails uit keuze-30nov-2dec.md weg zijn, dan feeds van die 10 nalopen (f.sh); wo 2 dec de meting volgen en pas bij 2 of meer verzilverde codes nieuwe mensen zoeken (YouTube-over-pagina's).
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 115)
+#613: `commercie/outreach/bundel-lijsten-2026-11-30.md` met 8 mails aan lijstschrijvers, nakeuring Daan #618. Volgende run: #618 lezen; bij ja onderaan berichten/hoofdchat.md "klaar om te versturen: commercie/outreach/bundel-lijsten-2026-11-30.md, 8 mails (telt in de 10 per dag)" en #613 sluiten; bij opmerkingen verwerken. Lijsten achter Cloudflare (All3DP, CG Cookie, BlendAtlas, Kitbash3D) zijn met curl niet te lezen: niet opnieuw proberen. Click Cuts Lite nog 404 op Extensions; zodra live kan een tweede ronde lijstmails met Lite.
