@@ -87,6 +87,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             # issue #208: choose where a piece is cut, right under the result (not hidden in More settings)
             rij = layout.row(align=True)
             rij.operator("split_joints.vrije_snede_tekenen", text="Draw cut", icon=icoon("GREASEPENCIL", "LINE_DATA"))
+            hulp.video_knop(rij)  # #582: PLAY opens our Short of Draw cut, like BagaPie's Tutorial button
             rij.operator("split_joints.vrije_snede", text="Cut piece", icon="MOD_BOOLEAN")
             if vrije_snede.stuk_van(context)[1] is not None:  # keuring #212 K1: the other part, without R 180
                 layout.operator("split_joints.vrije_snede_om", text="Flip side", icon=icoon("ARROW_LEFTRIGHT", "UV_SYNC_SELECT"))

@@ -1,7 +1,13 @@
-"""Help (issue #268): the ? in the panel header and right click > Online Manual lead to dortus.com/click-cuts/."""
+"""Help (issue #268): the ? in the panel header and right click > Online Manual lead to dortus.com/click-cuts/.
+Video (#582): PLAY next to Draw cut hands our Short to the browser, checked with a fake, no network."""
+import os
+import types
+
 import bpy
 
 from hulp import stap
+
+KORT = "https://youtube.com/shorts/lpwzHKMwZ-s"  # live since 29 nov (commercie/geplaatst.md)
 
 VERWACHT = {
     "bpy.ops.split_joints.split_to_fit": "#first-split",
@@ -21,3 +27,57 @@ def alles(uitmap):
         stap(f"handboek {rna_id}", url == "https://dortus.com/click-cuts/" + anker, f"{url}")
     paneel = bpy.types.SPLIT_JOINTS_PT_paneel
     stap("paneel heeft een ?-knop in de kop", hasattr(paneel, "draw_header_preset"))
+
+
+class _NepLaag:
+    """Stands in for a UILayout: records every operator button with the row it is in (#582)."""
+
+    def __init__(self, log):
+        self._log = log
+
+    def __getattr__(self, naam):
+        if naam in ("row", "column", "box", "split", "grid_flow", "column_flow"):
+            return lambda *a, **k: _NepLaag(self._log)
+        if naam == "operator":
+            def knop(idname, **k):
+                uit = types.SimpleNamespace()
+                self._log.append((id(self), idname, k.get("icon"), k.get("text"), uit))
+                return uit
+            return knop
+        return lambda *a, **k: types.SimpleNamespace()
+
+
+def video(uitmap=None):
+    """#582: a PLAY button right after Draw cut opens our own Short of Draw cut, only on a click."""
+    import importlib
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import modellen
+    h = importlib.import_module("bl_ext.user_default.click_cuts.hulp")
+    p = importlib.import_module("bl_ext.user_default.click_cuts.paneel")
+    stap("video: link is onze Short van Draw cut", h.VIDEO_DRAW_CUT == KORT, h.VIDEO_DRAW_CUT)
+    stap("video: knoptip zegt wat het is", bpy.types.SPLIT_JOINTS_OT_video_draw_cut.bl_description
+         == "Watch Draw cut (short video)")
+    gezien = []
+    oud = h.open_link
+    h.open_link = gezien.append  # fake: no browser, no network in the test
+    try:
+        r = bpy.ops.split_joints.video_draw_cut()
+    finally:
+        h.open_link = oud
+    stap("video: klik geeft precies die link door, één keer", r == {"FINISHED"} and gezien == [KORT], f"{r} {gezien}")
+
+    s = modellen.mm_scene()
+    s.split_joints.printer = "A1MINI"
+    ob = modellen.doos(500.0, 150.0, 120.0)
+    modellen.actief(ob)
+    r = bpy.ops.split_joints.split_to_fit()
+    log_ = []
+    p.SPLIT_JOINTS_PT_paneel.draw(types.SimpleNamespace(layout=_NepLaag(log_)), bpy.context)
+    namen = [k[1] for k in log_]
+    i = namen.index("split_joints.vrije_snede_tekenen") if "split_joints.vrije_snede_tekenen" in namen else -1
+    na = log_[i + 1] if 0 <= i < len(log_) - 1 else None
+    stap("video: PLAY staat direct na Draw cut in dezelfde rij, zonder tekst",
+         na is not None and na[1] == "split_joints.video_draw_cut" and na[0] == log_[i][0] and na[2] == "PLAY"
+         and na[3] == "", f"{r} {namen}")
+    stap("video: één PLAY-knop in het paneel", namen.count("split_joints.video_draw_cut") == 1, f"{namen}")
