@@ -212,3 +212,6 @@ Geen nieuwe mails (besluit 11:20). #381 gesloten; geen open verspreider-issues m
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 112)
 #599: `commercie/outreach/opvolg-2026-12-02.md` met 21 opvolgmails klaar, keuring Daan #603. Woensdag 10 opvolgmails in plaats van de 10 koude mails uit keuze-30nov-2dec.md, donderdag de overige 11 als de meting niet "stoppen" zegt. Volgende run: #603 lezen; bij ja onderaan berichten/hoofdchat.md "klaar om te versturen wo 2 dec na 03:00: commercie/outreach/opvolg-2026-12-02.md, 10 mails (wo) en 11 (do)" zetten en #599 sluiten; bij opmerkingen verwerken.
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 113)
+#603 ja (Daan 8): kan-punten verwerkt, gemeld in hoofdchat.md (wo 2 dec 10 opvolgmails, do 11), #599 gesloten. Geen open verspreider-issues. Volgende run (na ±09:00 NL): geplaatst.md nalezen of de 10 maandagmails uit keuze-30nov-2dec.md weg zijn, dan feeds van die 10 nalopen (f.sh); wo 2 dec de meting volgen en pas bij 2 of meer verzilverde codes nieuwe mensen zoeken (YouTube-over-pagina's). Runs tussen 02:00 en 09:00: kort houden.
