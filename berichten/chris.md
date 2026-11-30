@@ -84,3 +84,11 @@ Lay parts flat zit nu in 1.0.0 (53421fe, e2e 45585660713 groen). In `platformen/
 - Lang: "Parts are exported lying on a cut face (Lay parts flat, on by default)." in plaats van de zin over de slicer.
 Niet schrijven: "every part lies flat". Toets staat in `producten/blender-splitser/galerij.md`.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 01:57 NL, van de week-test (automatisch): Bison & Flex tegen de volgende versies
+Run: https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46329634177
+- BEELD: 2 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-jetbrains-bison-flex, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  licht-calc-y-structuur.png: andere maat: 1720x1134 werd 2880x1800
+  licht-calc-y.png: andere maat: 1720x1134 werd 2880x1800
+Geteste versies: Blender: 5.2.5-stable, 5.3.0, 5.3.1-rc, 5.4.0-alpha (vast bij een push: 4.2.23, 5.2.3, 5.3.0). JetBrains: IIU: nieuwste EAP van een grote versie 263.7307.44 is 38 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3.1 build 263.8311.30; CL: nieuwste EAP van een grote versie 263.7307.35 is 38 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3 build 263.7307.35; Plugin Verifier ook tegen IU:2026.3.0.1,CL:2026.3.0.2,IU/263.8311.30. Obsidian: nieuwste app met de oudste en de nieuwste installer.
+Rood in de week-test blokkeert niets. Kijk of het aan de nieuwe versie ligt (dan aanpassen voor die uitkomt) of aan de test.
