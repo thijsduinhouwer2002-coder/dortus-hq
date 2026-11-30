@@ -1,26 +1,26 @@
-HOL balk gestart, pid 3536, hoogte 120
-HOL weg geweest 28802 s (klok terug: false): goud voor 29, helden 115, erbij 565, hoeden 46
-HOL weg faam afgekapt 4 van 75 (hooguit 2 niveaus)
+HOL balk gestart, pid 880, hoogte 120
+HOL weg geweest 28802 s (klok terug: false): goud voor 29, helden 115, erbij 541, hoeden 35
+HOL weg faam afgekapt 4 van 71 (hooguit 2 niveaus)
 HOL hol-niveau 2 (faam 5, t 0.0)
 HOL hol-niveau 3 (faam 5, t 0.0)
-HOL hoeden van de nacht 46 (vallen vanaf 1.0 s, toren nu 0)
-HOL berg zichtbaar 0 -> 12
-HOL kroniek 0.0 (wacht 0.0): 115 came, 75 fell, 46 hats. +565 gold.
+HOL hoeden van de nacht 35 (vallen vanaf 1.0 s, toren nu 0)
+HOL berg zichtbaar 0 -> 9
+HOL kroniek 0.0 (wacht 0.0): 115 came, 71 fell, 35 hats. +541 gold.
 HOL optocht wip, geen poef; helden [3]; duur 0.0 s
-HOL opslag geladen: 0 terugkomers, 594 goud, faam 5
+HOL opslag geladen: 0 terugkomers, 570 goud, faam 5
 HOL uitleg stap 2 t=0.0 Click the dirt to dig.
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1796028321
+HOL zaad 1796047096
 HOL balk aan
 HOL grond zacht
-HOL gloop ring aan na 0.1 s (goud 594)
-HOL eerste koop mogelijk na 15 s speeltijd (goud 594)
+HOL gloop ring aan na 0.1 s (goud 570)
+HOL eerste koop mogelijk na 15 s speeltijd (goud 570)
 HOL bordje wip na weg (niveau 3)
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vluchten (Kobus)
-HOL held binnen: Kobus
-HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Kobus has a map. It is wrong.
-HOL leven mot t=7.1 x=72 y=26
-HOL meting t=10 beelden=119 helden=1 hol_vast=12 langste_ms=144 script_ms=1859
-HOL einde na 15 s, fps=12, goud=594, terugkomers=0
+HOL begin: vluchten (Teun)
+HOL held binnen: Teun
+HOL zicht 2.2 1
+HOL kroniek 2.6 (wacht 0.5): Teun is here for your gold.
+HOL meting t=10 beelden=120 helden=1 hol_vast=12 langste_ms=133 script_ms=1782
+HOL leven stofje t=13.0 x=72 y=26
+HOL einde na 15 s, fps=12, goud=570, terugkomers=0
