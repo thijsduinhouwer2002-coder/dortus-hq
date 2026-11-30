@@ -1,5 +1,14 @@
 # Stand van de Meter
 
+**ma 30 nov 2026, 08:50 NL, ochtend na het saleweekend** (scorebord-run 46375592723, 07:43 UTC)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Click Cuts 0, CYBER25 0, outreach-codes 0 van 30 (GEZIEN, offer_codes).
+- Week 23 tot 29 nov: 1 betaalde verkoop ($7,22, Superhive-affiliate), saleweekend 0 (GEZIEN). Weekanalyse bovenaan `wat-werkt.md`.
+- Groeit: YouTube 9.446 in de RSS (+227 sinds gisteren, +4.313 in 7 dagen); de Draw your own cut-Short lpwzHKMwZ-s 273 naar 457 (+184 in de nacht) (GEZIEN, RSS).
+- Blender gratis 473 downloads (+11, +126 in 7 dagen, vorige week +176); Bison & Flex 46 (+4); Rollwright 59 (+1) (GEZIEN).
+- Groeit niet: TikTok 1.309 (8 dagen gelijk), Kit 0, Discord 2, Garmin gelijk, Gumroad gratis 0 (GEZIEN).
+- dortus.com zondag hele dag 15 bezoeken (8 op /yt, 5 op Click Joints), vandaag tot 08:42 1; verwijzer alleen bing.com 1 (GEZIEN, Amami).
+- Opvallend: de koopknoppen op /yt en de voorpagina hebben geen data-umami-event (GEZIEN, curl 08:45). De "0 kliks op /yt" van het weekend was dus niet gemeten maar onbekend; issue #624 bij Bram.
+
 **zo 29 nov 2026, 19:50 NL, saleweekend dag 3 avond** (scorebord-run 46296674871, 18:45 UTC)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via een Superhive-affiliate) (GEZIEN). Click Cuts Gumroad 0, upsells 0 (GEZIEN).
 - Sale per bron (issue #318), heel weekend vr tot zo 19:45: CYBER25 0, salelink 0, utm 0, Superhive-sale 0 (GEZIEN, offer_codes 18:45 UTC; geen Superhive-melding in de repo). Sale staat nog aan: Superhive $7,80 on_sale true, dortus.com/yt wijst door (GEZIEN, curl 19:48).

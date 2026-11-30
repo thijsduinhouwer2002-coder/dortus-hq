@@ -67,3 +67,6 @@ Ochtendstand (run 46239073812): 0 verkopen, CYBER25 0, sale-Short 979 weergaven 
 
 ## 29 nov 2026 19:50 NL, logboek van de Meter
 Avondstand (run 46296674871): saleweekend 0 verkopen via elke bron, CYBER25 0, sale-Short 1.030 (uitgedoofd), /yt 7 bezoeken en 0 kliks, 30 outreach-codes 0 keer gebruikt (GEZIEN). Issue #318 dicht. Volgende run (ma ochtend): eerste weekanalyse in wat-werkt.md (#10).
+
+## 30 nov 2026 08:50 NL, logboek van de Meter
+Ochtendstand en eerste weekanalyse (run 46375592723): week 1 verkoop ($7,22, Superhive-affiliate), sale 0, codes 0 van 30, YouTube naar /yt 0,26%; kliks op /yt niet gemeten, issue #624 (GEZIEN). Issue #10 dicht.
