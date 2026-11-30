@@ -118,8 +118,8 @@ def toets(stap, eigen):
     meld.EXPORT_NODIG[0] = False  # zoals in de gratis build, waar Pro dit nooit op True zet
     stap("beoordelen: gratis wel na Good fit zonder export (issue 660)",
          "cj_laatste_export" not in scene and meld.vraag_beoordeling(scene))
-    lijf["cj_passing"] = "geel"
-    stap("beoordelen: gratis niet bij een krappe passing (geel)", not meld.vraag_beoordeling(scene))
+    lijf["cj_passing"] = "oranje"
+    stap("beoordelen: Tight (oranje) telt niet als Good fit", not meld.goed_resultaat([lijf]))
     lijf["cj_passing"] = "groen"
     meld.EXPORT_NODIG[0] = True
     scene["cj_laatste_export"] = ["/tmp/paneel_lijf_A.stl"]  # wat exporteer.py na het schrijven zet
