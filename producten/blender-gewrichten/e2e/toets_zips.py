@@ -62,10 +62,12 @@ for n in namen:
 # Opnieuw 26 nov (Olaf, issue 115): manifest naar 0.1.2, tagline en tag Sculpt uit de gekeurde tak claude/blender-0.1.2b. Geen Pro-regel in de extensions-zip (regels 6.1 en 6.3), die zit alleen in de direct-zip.
 # Opnieuw 27 nov (Bram, issue 306): een_lid.py controleert of het omhulsel het hele lid bevat (tenen van Human Base Meshes
 # bleven als losse stukjes in deel A) en valt dan terug op een voxelvorm; manifest naar 0.1.3. Wacht op keuring Daan.
+# Opnieuw 30 nov (Bram, issue 585): alleen de tagline van 0.1.3, met "articulated" en "poseable" zodat het zoekvak in
+# Blender (zoekt in naam en tagline) ons vindt op de woorden van de koper. Code gelijk.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "5019f44b4c76232c138460f632a9524fb1edce0750b508eb2066419a910d1da7",
+    "blender_manifest.toml": "38db9997053b201847b1e776c39e221e94f32a0e244acd0eee1ac7ce3fb60623",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
@@ -86,6 +88,13 @@ GEKEURD = {
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]
 stap("gratis zip gelijk aan de gekeurde stand 014172e (sha256 per bestand)", not anders, "; ".join(anders))
+
+man_g = zg.read("blender_manifest.toml").decode()
+tag_g = [r.split('"')[1] for r in man_g.splitlines() if r.startswith("tagline")]
+stap("gratis tagline hooguit 64 tekens, zonder punt, met articulated of poseable, ball joint en 3d print (#585)",
+     len(tag_g) == 1 and len(tag_g[0]) <= 64 and not tag_g[0].endswith(".")
+     and ("articulated" in tag_g[0].lower() or "poseable" in tag_g[0].lower())
+     and "ball joint" in tag_g[0].lower() and "3d print" in tag_g[0].lower(), tag_g[0] if tag_g else "geen tagline")
 
 zb = zipfile.ZipFile(betaald)
 nb = zb.namelist()
