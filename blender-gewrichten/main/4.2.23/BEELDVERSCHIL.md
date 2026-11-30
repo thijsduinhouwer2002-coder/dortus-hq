@@ -1,11 +1,11 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 37 plaatjes vergeleken)
-Referentie: referentie uit run 46511298565, commit b0a44eb9d0250b36e8fb3c56ed510357478ad015, commitdatum 1796072112, 2026-11-30T21:28:51Z
+GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 37 plaatjes vergeleken)
+Referentie: referentie uit run 46514137659, commit 738fa4c730b80fcbc85cfed5b8a12fae03727349, commitdatum 1796073077, 2026-11-30T21:40:03Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
-| 10-winkel-paneel-x.png | gelijk | |
+| 10-winkel-paneel-x.png | 12557 px (0.606%), x 1637 tot 1889, y 823 tot 895 | GROOT |
 | 11-scharnier-x.png | gelijk | |
 | 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
@@ -23,13 +23,13 @@ Referentie: referentie uit run 46511298565, commit b0a44eb9d0250b36e8fb3c56ed510
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | gelijk | |
+| 2-gewricht-x.png | 1953 px (0.094%), x 659 tot 1541, y 322 tot 966 | GROOT |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 9 px (0.000%), ruis | |
+| 5-waaier-x.png | 53 px (0.003%), ruis | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 110 px (0.005%), ruis | |
 | 8-winkel-x.png | 58 px (0.003%), ruis | |
