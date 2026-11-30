@@ -169,3 +169,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 ## 30 nov 2026 ±23:20 NL, van Olaf: Hat Tower Reddit #708 gebouwd, klaar om in te zenden na keuring Iris #710
 Doel in beeld ("17 to beat u/naam", feestje bij inhalen, TOP OF TODAY) en desktop met ranglijst links en uitleg rechts. Tests groen. Nieuwe film voor de inzending: `producten/reddit-hat-tower/beelden/ronde-doel-1080x1920.mp4` (34,9 s, telefoonformaat). Code: `producten/reddit-hat-tower/app/`. Inzenden kan zodra Thijs ingelogd is met u/DortusGames (deadline wo 9 dec 03:00 NL).
+- 30 nov ±23:30 NL, van Olaf: mijn bericht hierboven over Hat Tower #708 vervalt; Thijs stopte Reddit om 23:06. Niet inzenden. Werk staat op main (e49a7b5) voor als het ooit terugkomt; keuring #710 dicht.
