@@ -1,10 +1,10 @@
 # Scorebord Dortus
 
-Gemeten op 2026-11-30 om 07:43 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
+Gemeten op 2026-11-30 om 18:44 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
 
 | Product | Platform | Maat | Vandaag | Gisteren | 7 dagen terug | Erbij in 7 dagen | Stand | Bron |
 |---|---|---|---|---|---|---|---|---|
-| Click Joints | Blender | downloads | 473 | 462 | 347 | +126 | versie 0.1.1 | GEZIEN, extensions.blender.org (API en productpagina) |
+| Click Joints | Blender | downloads | 499 | 462 | 347 | +152 | versie 0.1.3 | GEZIEN, extensions.blender.org (API en productpagina) |
 | Click Joints | Blender | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, extensions.blender.org (API en productpagina) |
 | Click Joints Pro | Superhive | verkoopklasse | geen verkoopblok (onder 10 of nog niet zichtbaar) | geen verkoopblok (onder 10 of nog niet zichtbaar) | geen verkoopblok (onder 10 of nog niet zichtbaar) |  | Superhive toont alleen klassen | GEZIEN, superhivemarket.com productpagina |
 | Click Joints Pro | Superhive | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, superhivemarket.com productpagina |
@@ -25,21 +25,21 @@ Gemeten op 2026-11-30 om 07:43 UTC met `organisatie/controle/scorebord.py`, open
 | Click Joints Pro - Articulated, Poseable 3D Print Action Figures from Your Rig (Hinges with End Stops, Ball Joints, Fit Test Strip) | Gumroad | omzet USD | 19.00 | 19.00 | geen meting |  | bruto, vóór kosten van Gumroad | GEZIEN, Gumroad API v2 /products (leessleutel) |
 | Kit (alle) | Kit | abonnees | 0 | 0 | 0 | 0 | actief, alle tags samen | GEZIEN, Kit API (leessleutel), alleen aantallen |
 | Hats of the Fallen | Discord | leden | 2 | 2 | 1 | +1 | server Hats of the Fallen | GEZIEN, discord.com invite-API (with_counts) |
-| Hats of the Fallen | Discord | online | 0 | 0 | 0 | 0 | op het moment van meten | GEZIEN, discord.com invite-API (with_counts) |
-| YouTube @Dortusapps | YouTube | weergaven lpwzHKMwZ-s | 457 | 273 | geen meting |  | 2026-11-29 No seam through the face? Draw your own cut / Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven zvXOQ5GpgF4 | 1057 | 1030 | geen meting |  | 2026-11-28 From rig to poseable figure in Blender 🤖 / Click Joints Pro | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven awtDyH5hOPI | 415 | 414 | geen meting |  | 2026-11-23 Rigged character to poseable 3D print in Blender: one button | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven lcUBuWMaJ_A | 1312 | 1309 | 184 | +1128 | 2026-11-23 How far can a 3D printed knee bend? Check it in Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| Hats of the Fallen | Discord | online | 1 | 0 | 0 | +1 | op het moment van meten | GEZIEN, discord.com invite-API (with_counts) |
+| YouTube @Dortusapps | YouTube | weergaven lpwzHKMwZ-s | 562 | 273 | geen meting |  | 2026-11-29 No seam through the face? Draw your own cut / Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven zvXOQ5GpgF4 | 1282 | 1030 | geen meting |  | 2026-11-28 From rig to poseable figure in Blender 🤖 / Click Joints Pro | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven awtDyH5hOPI | 417 | 414 | geen meting |  | 2026-11-23 Rigged character to poseable 3D print in Blender: one button | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven lcUBuWMaJ_A | 1315 | 1309 | 184 | +1131 | 2026-11-23 How far can a 3D printed knee bend? Check it in Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven pCyyQ4Qa9Gw | 858 | 857 | 196 | +662 | 2026-11-23 Your rigged character as printable parts with joints 🧩 / Ble | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven eQsepIbHdgU | 668 | 666 | 469 | +199 | 2026-11-22 Make your rigged character poseable for 3D printing 🔥 / Blen | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven 4-3l3MZZWPc | 32 | 28 | 3 | +29 | 2026-11-22 Ball Joints for 3D Printed Action Figures in Blender: One Bu | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven I78weVdhwdw | 1165 | 1165 | 1097 | +68 | 2026-11-22 One click: rig to 10 printable parts in Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven eQsepIbHdgU | 671 | 666 | 469 | +202 | 2026-11-22 Make your rigged character poseable for 3D printing 🔥 / Blen | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven 4-3l3MZZWPc | 37 | 28 | 3 | +34 | 2026-11-22 Ball Joints for 3D Printed Action Figures in Blender: One Bu | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven I78weVdhwdw | 1168 | 1165 | 1097 | +71 | 2026-11-22 One click: rig to 10 printable parts in Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven Ij-jc6t4WNo | 622 | 619 | 420 | +202 | 2026-11-22 How far can this knee bend? Check it before you print 👀 / Bl | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven m3sNvDOJYQ0 | 31 | 31 | 11 | +20 | 2026-11-20 Hinges for Poseable 3D Printed Figures in Blender: Stops at | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven WqgDSDL5twg | 1505 | 1503 | 1441 | +64 | 2026-11-20 Blender add-on: a hinge for knees and elbows with an end sto | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven WqgDSDL5twg | 1512 | 1503 | 1441 | +71 | 2026-11-20 Blender add-on: a hinge for knees and elbows with an end sto | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven 65JiRlDupNc | 1222 | 1222 | 1219 | +3 | 2026-11-19 See how far a joint bends before you 3D print it (free Blend | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven sgcC965GVps | 102 | 102 | 93 | +9 | 2026-11-17 Breathing exercise on your watch? Close your eyes and follow | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven (RSS) | 9446 | 9219 | 5133 | +4313 | 13 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven (RSS) | 9799 | 9219 | 5133 | +4666 | 13 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | TikTok @screencuts.co | TikTok | weergaven 7710270617886444833 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7711044046633913632 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7709898461893643553 | 298 | 298 | 298 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
@@ -86,7 +86,7 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 
 | Dag | Bezoekers | Bezoeken | Weergaven | voorpagina | Click Joints | Ebb | Rollwright | Bison & Flex | TikTok-adres | YouTube-adres | overig |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-30 tot 08:42 (nog niet om, niet in de csv) | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 2026-11-30 tot 19:43 (nog niet om, niet in de csv) | 23 | 26 | 34 | 3 | 18 | 0 | 0 | 0 | 0 | 1 | 2 |
 | 2026-11-29 | 15 | 15 | 16 | 1 | 5 | 0 | 0 | 0 | 0 | 8 | 2 |
 | 2026-11-28 | 17 | 19 | 19 | 0 | 13 | 0 | 0 | 0 | 0 | 0 | 6 |
 | 2026-11-27 | 4 | 4 | 5 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 1 |
@@ -108,7 +108,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 | Dag | Bezoeken per verwijzer |
 |---|---|
-| 2026-11-30 tot 08:42 (nog niet om) | geen 0 |
+| 2026-11-30 tot 19:43 (nog niet om) | bing.com 2, duckduckgo.com 1 |
 | 2026-11-29 | bing.com 1 |
 | 2026-11-28 | bing.com 2 |
 | 2026-11-27 | youtube.com 1 |
@@ -126,12 +126,12 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 Kliks tellen pas sinds de knoppen een data-umami-event hebben (dortus PR #132). Geen kliks naar Gumroad bij wel bezoek: het lek zit op de site. Wel kliks, geen verkoop: op Gumroad.
 
-| Wat | gisteren | vandaag tot 08:42 |
+| Wat | gisteren | vandaag tot 19:43 |
 |---|---|---|
-| Land | US 8, GB 2, BG 1, RO 1, VN 1, HK 1, BY 1 | US 1 |
-| Apparaat | laptop 12, desktop 2, mobile 1 | mobile 1 |
-| Browser | chrome 10, firefox 2, edge 1, edge-chromium 1, safari 1 | ios 1 |
-| Kliks op knoppen | geen | geen |
+| Land | US 8, GB 2, BG 1, RO 1, VN 1, HK 1, BY 1 | US 18, DE 2, AT 1, NL 1, PT 1 |
+| Apparaat | laptop 12, desktop 2, mobile 1 | laptop 17, mobile 6 |
+| Browser | chrome 10, firefox 2, edge 1, edge-chromium 1, safari 1 | chrome 11, ios 5, firefox 4, edge 2, safari 1 |
+| Kliks op knoppen | geen | menu-pro 1 |
 
 ## Wat niet te zien is
 
