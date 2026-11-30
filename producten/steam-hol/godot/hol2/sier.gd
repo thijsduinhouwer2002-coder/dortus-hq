@@ -21,10 +21,12 @@ const STAAL_L := Color8(218, 224, 232)
 const STAAL_D := Color8(120, 126, 140)
 const MOS := [Color8(86, 150, 70), Color8(110, 176, 84), Color8(66, 120, 58)]
 
+static var thema_n := {}   # per kamer hoeveel themastukken er staan (voor de toets)
 static var doek   # waar op getekend wordt: de kaart zelf, of in de toets een opnemer (hol2_sier.gd)
 
 static func teken(k, op = null) -> void:
 	doek = k if op == null else op
+	thema_n = {}
 	var r := RandomNumberGenerator.new()
 	r.seed = 4977
 	# 0. Daan #602 kan 1: drie wandtinten, zodat buren ook van ver verschillen (zacht, dekt niets af)
@@ -71,6 +73,7 @@ static func teken(k, op = null) -> void:
 				_spin(k, pl.x, y0)
 			else:
 				_stuk(k, stuk, pl.x, vloer)
+			thema_n[ki] = _thema(k, stuk, pl, kam, y0, vloer, ki % 3 == 2)
 		# Daan #602 moet 2: vlag en plank niet meer in elke kamer op dezelfde plek; drie indelingen, buren nooit gelijk
 		var lay: int = ki % 3
 		var ver := m + 34 if st_links else m - 42    # wandplek aan de kant zonder stuk
@@ -295,6 +298,133 @@ static func _stuk(k, stuk: String, x: int, v: int) -> void:
 			_r(x + 1, v - 14, 6, 1, VLAG[2]); _r(x + 2, v - 16, 4, 2, VLAG[2])
 			_r(x + 10, v - 14, 6, 1, GOUD); _r(x + 11, v - 16, 4, 2, Color8(214, 164, 50))
 			_r(x + 11, v - 1, 5, 1, VLAG[3]); _r(x + 12, v - 3, 3, 2, VLAG[3])
+
+# Daan #617 moet 1: het thema in de hele kamer. Rond het eigen stuk 2 tot 3 kleinere stukken in hetzelfde thema,
+# naar het midden toe (tot de bouwplekken), op de vloer en aan de wand. Elk stuk alleen als het vrij staat.
+# Per thema: [naam, breedte, op de wand (true) of de vloer]
+const THEMA := {
+	"bed": [["kastje", 7, false], ["kleed", 18, false], ["lijst", 9, true]],
+	"schat": [["munten", 7, false], ["kandelaar", 5, false], ["munten2", 9, false]],
+	"kookpot": [["tafel", 15, false], ["potten", 13, true], ["zak", 6, false]],
+	"boeken": [["stoel", 9, false], ["stapel", 7, false], ["perkament", 8, true]],
+	"harnas": [["speren", 9, false], ["schild", 9, true], ["helm", 6, false]],
+	"spin": [["webje", 7, false], ["cocon", 4, true], ["webje2", 7, true]],
+	"botten": [["kapot_schild", 8, false], ["botjes", 7, false], ["krassen", 9, true]],
+	"hoedenrek": [["spiegel", 8, false], ["dozen", 9, false], ["haak", 7, true]],
+}
+
+static func _thema(k, stuk: String, pl: Dictionary, kam: Dictionary, y0: int, vloer: int, hal: bool) -> int:
+	var n := 0
+	var m := int((kam.x0 + kam.x1) / 2.0)
+	var rand_x: int = pl.x + pl.w + 4 if pl.links else pl.x - 4
+	if stuk == "spin":   # het web hangt bovenin; op de vloer eronder is nog plek
+		rand_x = pl.x if pl.links else pl.x + pl.w
+	for d in THEMA[stuk]:
+		var w: int = d[1]
+		var x: int = rand_x if pl.links else rand_x - w
+		if x < kam.x0 + 3 or x + w > kam.x1 - 3 or not _vrij(k, x, w, kam.niveau):
+			continue
+		if hal and d[2] and (x + w > m - 33 if pl.links else x < m + 33):   # niet tegen de hoge vlaggen van de hal
+			continue
+		_klein(d[0], x, y0, vloer)
+		n += 1
+		if not d[2] or stuk == "spin":
+			rand_x += (w + 3) if pl.links else -(w + 3)
+	return n
+
+static func _klein(naam: String, x: int, y0: int, v: int) -> void:
+	match naam:
+		"kastje":   # nachtkastje met een brandende kaars
+			_r(x, v - 7, 7, 7, HOUT); _r(x, v - 7, 7, 1, Color8(160, 112, 66)); _r(x + 1, v - 4, 5, 1, HOUT_D); _r(x + 3, v - 3, 1, 1, GOUD)
+			_r(x + 3, v - 11, 1, 4, Color8(240, 232, 210)); _r(x + 3, v - 12, 1, 1, Color8(255, 200, 80))
+			_r(x + 1, v - 14, 5, 5, Color(1.0, 0.8, 0.45, 0.12))
+		"kleed":   # rond kleedje op de vloer met een rand
+			_r(x, v - 1, 18, 1, Color8(64, 104, 178)); _r(x + 2, v - 2, 14, 1, Color8(64, 104, 178))
+			_r(x + 4, v - 2, 10, 1, Color8(240, 200, 80)); _r(x + 7, v - 1, 4, 1, Color8(178, 58, 62))
+		"lijst":   # schilderijtje van een hoed in een gouden lijst
+			var y := y0 + 13
+			_r(x, y, 9, 8, Color8(196, 150, 60)); _r(x + 1, y + 1, 7, 6, Color8(150, 196, 226))
+			_r(x + 1, y + 5, 7, 2, Color8(110, 176, 84)); _r(x + 2, y + 4, 5, 1, VLAG[3]); _r(x + 3, y + 2, 3, 2, VLAG[3])
+		"munten", "munten2":   # losse hoopjes goud
+			var b := 7 if naam == "munten" else 9
+			_r(x, v - 2, b, 2, Color8(214, 164, 50)); _r(x + 1, v - 3, b - 2, 1, GOUD); _r(x + 2, v - 4, b - 4, 1, GOUD)
+			_r(x + 2, v - 3, 1, 1, Color8(255, 248, 210))
+			if naam == "munten2":
+				_r(x + 6, v - 5, 2, 2, Color8(230, 70, 80))   # een robijn op de hoop
+		"kandelaar":   # gouden kandelaar met drie kaarsen
+			_r(x, v - 1, 5, 1, Color8(214, 164, 50)); _r(x + 2, v - 8, 1, 7, Color8(214, 164, 50)); _r(x, v - 8, 5, 1, GOUD)
+			for cx in [x, x + 2, x + 4]:
+				_r(cx, v - 11, 1, 3, Color8(240, 232, 210)); _r(cx, v - 12, 1, 1, Color8(255, 200, 80))
+			_r(x - 2, v - 15, 9, 6, Color(1.0, 0.8, 0.45, 0.12))
+		"tafel":   # tafel met twee kommen en een brood
+			_r(x, v - 7, 15, 2, HOUT); _r(x, v - 7, 15, 1, Color8(160, 112, 66)); _r(x + 1, v - 5, 1, 5, HOUT_D); _r(x + 13, v - 5, 1, 5, HOUT_D)
+			_r(x + 2, v - 9, 4, 2, Color8(214, 214, 220)); _r(x + 3, v - 9, 2, 1, Color8(120, 200, 90))
+			_r(x + 9, v - 9, 5, 2, Color8(200, 140, 70)); _r(x + 10, v - 10, 3, 1, Color8(226, 170, 96))
+		"potten":   # plank aan de wand met potten en een hangende pan
+			var y := y0 + 15
+			_r(x, y, 13, 2, HOUT); _r(x, y + 1, 13, 1, HOUT_D)
+			_r(x + 1, y - 4, 3, 4, Color8(176, 98, 60)); _r(x + 5, y - 3, 3, 3, Color8(214, 214, 220)); _r(x + 9, y - 5, 3, 5, Color8(96, 140, 90))
+			_r(x + 1, y - 5, 3, 1, HOUT_D); _r(x + 9, y - 6, 3, 1, HOUT_D)
+			_r(x + 5, y + 3, 1, 3, STAAL_D); _r(x + 3, y + 6, 5, 2, Color8(60, 58, 66))
+		"zak":   # zak meel
+			_r(x, v - 6, 6, 6, Color8(226, 210, 170)); _r(x + 1, v - 7, 4, 1, Color8(226, 210, 170)); _r(x + 2, v - 8, 2, 1, Color8(176, 156, 120))
+			_r(x, v - 6, 1, 6, Color8(190, 172, 132)); _r(x + 2, v - 4, 2, 1, Color8(176, 156, 120))
+		"stoel":   # leesstoel met hoge rug en rode zitting
+			_r(x, v - 12, 2, 12, HOUT_D); _r(x, v - 13, 2, 1, HOUT)
+			_r(x + 2, v - 6, 7, 2, Color8(178, 58, 62)); _r(x + 2, v - 6, 7, 1, Color8(220, 96, 96))
+			_r(x + 2, v - 11, 2, 5, Color8(150, 40, 48)); _r(x + 7, v - 4, 2, 4, HOUT_D); _r(x + 2, v - 4, 1, 4, HOUT_D)
+		"stapel":   # stapel boeken op de vloer
+			_r(x, v - 2, 7, 2, VLAG[1]); _r(x + 1, v - 4, 6, 2, VLAG[2]); _r(x, v - 6, 6, 2, Color8(196, 60, 66))
+			_r(x + 6, v - 2, 1, 2, Color8(236, 228, 206)); _r(x, v - 4, 1, 2, Color8(236, 228, 206)); _r(x + 5, v - 6, 1, 2, Color8(236, 228, 206))
+		"perkament":   # oude kaart aan de wand
+			var y := y0 + 12
+			_r(x, y, 8, 9, Color8(232, 214, 168)); _r(x, y, 8, 1, Color8(200, 178, 130)); _r(x, y + 8, 8, 1, Color8(200, 178, 130))
+			_r(x + 2, y + 3, 3, 1, Color8(140, 110, 80)); _r(x + 4, y + 4, 1, 2, Color8(140, 110, 80)); _r(x + 5, y + 6, 1, 1, Color8(200, 60, 60))
+		"speren":   # rek met drie speren
+			_r(x, v - 2, 9, 2, HOUT_D); _r(x, v - 10, 9, 1, HOUT_D)
+			for sx in [x + 1, x + 4, x + 7]:
+				_r(sx, v - 17, 1, 15, HOUT); _r(sx, v - 19, 1, 2, STAAL_L)
+		"schild":   # rond schild aan de wand
+			var y := y0 + 12
+			_r(x + 1, y, 7, 9, VLAG[1]); _r(x, y + 1, 9, 7, VLAG[1]); _r(x + 4, y, 1, 9, GOUD); _r(x, y + 4, 9, 1, GOUD)
+			_r(x + 3, y + 3, 3, 3, STAAL_L)
+		"helm":   # losse helm op de vloer
+			_r(x, v - 4, 6, 4, STAAL); _r(x, v - 4, 1, 4, STAAL_L); _r(x + 1, v - 5, 4, 1, STAAL); _r(x + 1, v - 2, 4, 1, Color8(36, 32, 40))
+		"webje", "webje2":   # klein web in een hoek
+			var kl := Color(0.95, 0.93, 0.9, 0.55)
+			var y := v - 7 if naam == "webje" else y0 + 14
+			for i in 7:
+				_r(x + i, y + i, 1, 1, kl); _r(x + 6 - i, y + i, 1, 1, kl)
+			_r(x + 3, y, 1, 7, kl); _r(x, y + 3, 7, 1, kl)
+			if naam == "webje":
+				_r(x + 3, y + 3, 1, 1, Color8(28, 22, 28))
+		"cocon":   # ingesponnen vlieg aan een draad
+			_r(x + 1, y0 + 1, 1, 8, Color(0.95, 0.93, 0.9, 0.6)); _r(x, y0 + 9, 3, 5, Color8(236, 232, 222)); _r(x + 1, y0 + 14, 1, 1, Color8(236, 232, 222))
+			_r(x, y0 + 11, 3, 1, Color8(196, 190, 176))
+		"kapot_schild":   # kapot schild tegen de wand
+			_r(x + 1, v - 8, 6, 8, Color8(178, 58, 62)); _r(x, v - 7, 1, 6, Color8(150, 40, 48)); _r(x + 3, v - 8, 1, 8, GOUD)
+			_r(x + 5, v - 8, 2, 3, Color8(84, 56, 34)); _r(x + 4, v - 5, 1, 1, Color8(84, 56, 34)); _r(x + 7, v - 2, 1, 2, Color8(178, 58, 62))
+		"botjes":   # losse botten op de vloer
+			_r(x, v - 1, 5, 1, BOT); _r(x, v - 2, 1, 1, BOT); _r(x + 4, v - 2, 1, 1, BOT)
+			_r(x + 3, v - 3, 4, 1, BOT_D); _r(x + 5, v - 4, 2, 1, BOT)
+		"krassen":   # turfstreepjes in de muur: hoeveel dagen hij het volhield
+			var y := y0 + 15
+			for i in 4:
+				_r(x + i * 2, y, 1, 6, Color8(70, 50, 40))
+			_r(x, y + 3, 8, 1, Color8(70, 50, 40))
+		"spiegel":   # staande spiegel om je hoed te passen
+			_r(x, v - 16, 8, 1, Color8(196, 150, 60)); _r(x, v - 16, 1, 14, Color8(196, 150, 60)); _r(x + 7, v - 16, 1, 14, Color8(196, 150, 60))
+			_r(x, v - 3, 8, 1, Color8(196, 150, 60)); _r(x + 1, v - 15, 6, 12, Color8(170, 206, 226))
+			_r(x + 2, v - 14, 1, 4, Color(1, 1, 1, 0.8)); _r(x + 3, v - 13, 1, 2, Color(1, 1, 1, 0.6))
+			_r(x + 1, v - 2, 1, 2, HOUT_D); _r(x + 6, v - 2, 1, 2, HOUT_D)
+		"dozen":   # twee hoedendozen op elkaar
+			_r(x, v - 5, 9, 5, Color8(200, 120, 170)); _r(x, v - 5, 9, 1, Color8(230, 160, 200)); _r(x + 4, v - 5, 1, 5, GOUD)
+			_r(x + 1, v - 9, 7, 4, Color8(96, 160, 200)); _r(x + 1, v - 9, 7, 1, Color8(150, 200, 230)); _r(x + 4, v - 9, 1, 4, Color8(240, 232, 210))
+		"haak":   # haakjes aan de wand met een sjaal en een hoedje
+			var y := y0 + 13
+			_r(x, y, 7, 1, HOUT_D); _r(x + 1, y + 1, 1, 1, STAAL_D); _r(x + 5, y + 1, 1, 1, STAAL_D)
+			_r(x + 1, y + 2, 2, 8, Color8(110, 176, 84)); _r(x + 1, y + 9, 1, 2, Color8(110, 176, 84))
+			_r(x + 4, y + 4, 3, 1, VLAG[0]); _r(x + 5, y + 2, 1, 2, VLAG[0])
 
 # een groot web in de bovenhoek van de kamer met een dikke spin aan een draadje
 static func _spin(k, x: int, y0: int) -> void:

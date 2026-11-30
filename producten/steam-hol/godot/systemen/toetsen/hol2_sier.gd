@@ -95,3 +95,15 @@ static func toets(t, k, _lus) -> void:
 		if bb.size.y < 14 or bb.position.x < -1 or bb.end.x > S.BREED[st] + 1:
 			klein.append("%s %dx%d" % [st, bb.size.x, bb.size.y])
 	t.ok(klein.is_empty(), "sier: elk eigen stuk minstens 14 spelpx hoog en binnen zijn breedte (%s)" % ", ".join(klein))
+	# Daan #617 moet 1: het thema in de hele kamer. Elke open kamer met een eigen stuk heeft er minstens 2 kleinere
+	# themastukken bij (nachtkastje, munthoopjes, tafel, leesstoel, speren, webjes, kapot schild, spiegel ...)
+	S.teken(k, Opnemer.new())
+	var dun := []
+	var met := 0
+	for ki in k.kamers.size():
+		if k.kamers[ki].niveau > k.open_tot or not S.plek_stuk(k, ki).vrij:
+			continue
+		met += 1
+		if S.thema_n.get(ki, 0) < 2:
+			dun.append("kamer %d: %d" % [ki, S.thema_n.get(ki, 0)])
+	t.ok(met > 0 and dun.is_empty(), "sier: elke kamer met een eigen stuk heeft minstens 2 themastukken erbij (%d kamers; te dun: %s)" % [met, ", ".join(dun)])

@@ -1,32 +1,36 @@
-; Het Hol (werknaam), Steam-bureaublad-spel van Dortus. Kern: Olaf. Systemen: Bram. Kunst: Daan.
-; Wie waar schrijft: platformen/steam/taken.md.
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
 config_version=5
 
 [application]
+
 config/name="Het Hol"
-; tak hol2-proef (#388): de proef start standaard; het hol van nu met res://main.tscn als scène-argument
 run/main_scene="res://hol2/hol2.tscn"
-config/features=PackedStringArray("4.3")
-; demo en volle spel delen de save (demo-einde, ontwerp.md): %APPDATA%/Dortus/Het Hol
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Dortus/Het Hol"
-; eigen icoon in de taakbalk in plaats van het Godot-robotje (moet Daan 14 nov, ontwerp/steam/icoon/)
+config/features=PackedStringArray("4.3")
 config/icon="res://kunst/icoon.png"
 config/windows_native_icon="res://kunst/icoon.ico"
 
 [display]
+
 window/size/viewport_width=1280
 window/size/viewport_height=120
 window/size/borderless=true
 window/size/always_on_top=true
-; niet de focus pakken bij de start (anders knippert de taakbalkknop, moet Daan 14 nov); klikken werken wel,
-; toetsen gebruikt het spel niet
-window/size/no_focus=true
 window/size/transparent=true
-window/per_pixel_transparency/allowed=true
+window/size/no_focus=true
 window/energy_saving/keep_screen_on=false
+window/per_pixel_transparency/allowed=true
 
 [rendering]
+
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 viewport/transparent_background=true
-textures/canvas_textures/default_texture_filter=0
