@@ -142,7 +142,7 @@ def gelijke_code():
     """The copied modules must stay the same as in Click Cuts (one place to fix a bug)."""
     cc = os.path.join(HIER, "..", "..", "split_joints")
     lite = os.path.join(HIER, "..", "click_cuts_lite")
-    for f in ("doorsnede.py", "verbinders.py", "verbind_3d.py", "vormen.py"):
+    for f in ("doorsnede.py", "verbinders.py", "verbind_3d.py", "vormen.py", "beoordeel.py"):
         a, b = open(os.path.join(cc, f)).read(), open(os.path.join(lite, f)).read()
         stap(f"code {f} gelijk aan Click Cuts", a == b)
     import ast
@@ -151,6 +151,45 @@ def gelijke_code():
     for n in ast.parse(open(os.path.join(lite, "snijden.py")).read()).body:
         if isinstance(n, ast.FunctionDef):
             stap(f"code snijden.{n.name} gelijk aan Click Cuts", cc_f.get(n.name) == ast.unparse(n))
+
+
+def toets_beoordeel():
+    """#598: the rating question comes after the 3rd good cut, not before; a refused cut does not count; Later
+    asks again after 3 more; after Don't ask again never, and that choice is in the file in the user folder."""
+    import importlib
+    b = importlib.import_module("bl_ext.user_default.click_cuts_lite.beoordeel")
+    stap("beoordeel: link naar de reviews op Extensions",
+         b.WINKEL == ("Blender Extensions", "https://extensions.blender.org/add-ons/click-cuts-lite/reviews/"), repr(b.WINKEL))
+    stap("beoordeel: titel", bpy.types.CLICK_CUTS_LITE_OT_rate_prompt.bl_label == "Enjoying Click Cuts Lite?")
+    pad = b._pad()
+    if pad and os.path.exists(pad):
+        os.remove(pad)
+    b._GEHEUGEN.clear()
+    b.GEPLAND.clear()
+
+    def keer(n=1):
+        for _ in range(n):
+            leeg_mm()
+            snij("beoordeel", doos(120, 80, 60), 0, 0.0)
+
+    keer(2)
+    stap("beoordeel: 2 snedes geen vraag", not b.GEPLAND and b.stand()["aantal"] == 2, f"{b.GEPLAND} {b.stand()}")
+    leeg_mm()
+    snij("beoordeel buiten", doos(120, 80, 60), 0, 500.0)  # plane outside the model: refused
+    stap("beoordeel: geweigerde snede telt niet", not b.GEPLAND and b.stand()["aantal"] == 2, repr(b.stand()))
+    keer()
+    stap("beoordeel: 3e snede geeft de vraag", b.GEPLAND == [3], repr(b.GEPLAND))
+    bpy.ops.click_cuts_lite.rate_choice(keuze="later")
+    keer(2)
+    stap("beoordeel: na Later geen vraag bij 4 en 5", b.GEPLAND == [3], repr(b.GEPLAND))
+    keer()
+    stap("beoordeel: na Later weer bij 6", b.GEPLAND == [3, 6], repr(b.GEPLAND))
+    bpy.ops.click_cuts_lite.rate_choice(keuze="never")
+    keer(4)
+    stap("beoordeel: na Don't ask again nooit meer", b.GEPLAND == [3, 6], repr(b.GEPLAND))
+    b._GEHEUGEN.clear()
+    stap("beoordeel: keuze staat in het bestand", bool(pad) and os.path.exists(pad) and b.stand()["klaar"] is True,
+         repr(b.stand()))
 
 
 def main():
@@ -331,6 +370,8 @@ def main():
         ob = bpy.context.view_layer.objects.active
         r, delen, pins = snij("schedel", ob)
         keur("schedel", delen, pins)
+
+    toets_beoordeel()
 
     # Click Cuts next to it
     if cc_zip != "-":

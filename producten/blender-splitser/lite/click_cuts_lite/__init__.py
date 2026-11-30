@@ -10,7 +10,7 @@ import bpy
 import numpy as np
 from bpy.props import EnumProperty, FloatProperty, PointerProperty, StringProperty
 
-from . import snijden, verbind_3d, vormen
+from . import beoordeel, snijden, verbind_3d, vormen
 
 PLAAT = "Click Cuts Lite cut"
 KANT = "Click Cuts Lite side"
@@ -548,6 +548,8 @@ class CCL_OT_snij(bpy.types.Operator):
         scene["ccl_duur_s"] = round(time.time() - t0, 2)
         schoon = tekst.lstrip("!").replace("\n", ". ")
         self.report({"WARNING"} if open_delen or meldingen or not n_pen else {"INFO"}, schoon)
+        if not open_delen:  # #598: the 3rd cut with two closed parts asks for a rating, after this is done
+            beoordeel.geslaagd()
         return {"FINISHED"}
 
 
@@ -612,7 +614,7 @@ class CCL_PT_paneel(bpy.types.Panel):
                 vak.label(text="Export: File, Export, STL (selection only)")
 
 
-KLASSEN = (CCL_Instellingen, CCL_OT_snede, CCL_OT_dicht, CCL_OT_schaal, CCL_OT_snij, CCL_PT_paneel)
+KLASSEN = (CCL_Instellingen, CCL_OT_snede, CCL_OT_dicht, CCL_OT_schaal, CCL_OT_snij, CCL_PT_paneel) + beoordeel.KLASSEN
 
 
 def register():

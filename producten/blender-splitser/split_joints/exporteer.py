@@ -8,7 +8,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-from . import drie_mf, plat, rood
+from . import beoordeel, drie_mf, plat, rood
 from .eigenschappen import bed, eenheid_per_mm
 from .uit_elkaar import echte_plek
 
@@ -170,6 +170,8 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
         if waarschuwing:
             melding += ". " + waarschuwing
         self.report({"WARNING"} if waarschuwing or niet_opgeslagen(context.scene) else {"INFO"}, melding)
+        if not waarschuwing:  # #598: the 3rd export without a red piece asks for a rating, after this is done
+            beoordeel.geslaagd()
         return {"FINISHED"}
 
 

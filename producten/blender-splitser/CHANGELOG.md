@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.11
+- New: after your third export without a red part, a small window asks if you would like to rate Click Cuts. Rate opens the page in your browser, Later asks again after three more exports, and Don't ask again means it never comes back, also in other files. It never shows up in the middle of your work.
+
 ## 1.1.10
 - New: a small film button after Draw cut and Cut piece opens a short video that shows how to draw your own cut. It only opens your browser when you click it.
 - Better: an open model (like Suzanne with her open eyes) is now closed by filling only its holes, so it keeps all its detail: sharp edges, letters and fingers stay as they were. Only when that is not enough (a broken mesh) does Click Cuts make a voxel copy, as before. The panel says which way it went, like "4 holes closed, the model keeps its detail".
