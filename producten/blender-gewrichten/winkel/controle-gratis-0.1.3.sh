@@ -8,7 +8,7 @@ set -u
 UA="Mozilla/5.0"
 T=$(mktemp -d)
 fout=0
-direct_sha="7a943b6946932a9c6c279481c7d5ed9aa0861fc34625ff363f761449653680df"
+direct_sha="c312fc75bd9aff261dcf403922f183dab409328fe1e510cae970c56ac40974ac"
 
 # 1. dortus.com: de gratis download is de direct-zip 0.1.3
 curl -sL -A "$UA" -o "$T/free.zip" https://dortus.com/click-joints/click-joints-free.zip
@@ -33,6 +33,17 @@ else echo "GOED  Gumroad gratis bereikbaar, zonder 'print tested' (zip zelf: met
 curl -sL -A "$UA" -o "$T/ext.html" https://extensions.blender.org/add-ons/click-joints/
 if grep -q "0\.1\.3" "$T/ext.html"; then echo "GOED  extensions.blender.org toont 0.1.3"
 else echo "WACHT extensions.blender.org toont nog geen 0.1.3 (moderator; geen fout)"; fi
+
+# 4b. Tagline (#585): het zoekvak in Blender zoekt in naam en tagline; na goedkeuring moet "articulated" erin staan.
+tag=$(curl -sL -A "$UA" "https://extensions.blender.org/api/v1/extensions/" | python3 -c "
+import json, sys
+d = json.load(sys.stdin)
+print(next((x['version'] + ' ' + x['tagline'] for x in d['data'] if x['id'] == 'click_joints'), ''))" 2>/dev/null)
+case "$tag" in
+  0.1.3*rticulated*) echo "GOED  tagline in Blender: ${tag#* }" ;;
+  0.1.3*) echo "FOUT  tagline zonder articulated: $tag"; fout=1 ;;
+  *) echo "WACHT tagline: lijst noemt nog $tag (moderator; geen fout)" ;;
+esac
 
 # 5. Sleeplink (#380): Blender vindt een gesleepte link alleen als hij gelijk is aan de archive_url
 #    van de NIEUWSTE versie op het platform. Oude link = "not found" bij de gebruiker.

@@ -15,7 +15,7 @@ Lite heeft 0 kopers, dus niemand verliest iets. Liefst de bestaande variant Lite
 | Naam | `Click Joints Free` |
 | Prijs | `0` (gratis; Split doet dit ook, dus Superhive staat het toe) |
 | Sale | geen (de sale van 35% geldt alleen voor Personal en Studio) |
-| Bestand | `producten/blender-gewrichten/uitgave/click_joints_direct-0.1.3.zip` (51.270 bytes, sha256 `7a943b6946932a9c6c279481c7d5ed9aa0861fc34625ff363f761449653680df`, GEZIEN). Als nieuwe versie 0.1.3, met de releasenotes uit deel 2 van `plak-gratis-0.1.3.md` als changelog. Niet uitpakken, niet hernoemen. |
+| Bestand | `producten/blender-gewrichten/uitgave/click_joints_direct-0.1.3.zip` (51.273 bytes, sha256 `c312fc75bd9aff261dcf403922f183dab409328fe1e510cae970c56ac40974ac`, GEZIEN). Als nieuwe versie 0.1.3, met de releasenotes uit deel 2 van `plak-gratis-0.1.3.md` als changelog. Niet uitpakken, niet hernoemen. |
 
 Beschrijving van de variant (letterlijk):
 ```
