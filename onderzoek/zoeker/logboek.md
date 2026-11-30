@@ -1,3 +1,4 @@
 # Logboek zoekers (Z1 Blender-add-ons, Z2 3D-printen)
 
 - 30 nov 17:04 Z2: kans 1 eigen beweegbare figuren als STL op Gumroad, cijfer 3 (geen printfoto, Dummy 13-wereld gratis: 1.205 modellen, 0 betaald). Zie kansen-2.md
+- 30 nov 17:45 Z1: kans 1 gewichten en skinning herstellen (herhaalmeting 474 Superhive-producten), cijfer 2: alle 10 opspoor- en herstelgereedschappen nog 0 tot 9, Adaptive Auto Skinning 900+ naar 1.100+ in 2 weken. Zie kansen.md
