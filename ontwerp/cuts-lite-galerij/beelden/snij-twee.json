@@ -1,0 +1,97 @@
+{
+ "model_mm": [
+  207.5,
+  137.2,
+  280.0
+ ],
+ "knoppen": [
+  [
+   "Make watertight copy",
+   [
+    "FINISHED"
+   ]
+  ],
+  [
+   "Add cut",
+   [
+    "FINISHED"
+   ]
+  ],
+  [
+   "Cut with pins",
+   [
+    "FINISHED"
+   ]
+  ],
+  [
+   "Add cut",
+   [
+    "FINISHED"
+   ]
+  ],
+  [
+   "Cut with pins",
+   [
+    "FINISHED"
+   ]
+  ]
+ ],
+ "snedes": [
+  {
+   "stuk": -1,
+   "as": "2",
+   "plek_mm": 120,
+   "paneel": "2 parts, 3 pins of 5 mm\nClearance 0.20 mm per side"
+  },
+  {
+   "stuk": 1,
+   "as": "0",
+   "plek_mm": -35,
+   "paneel": "2 parts, 2 pins of 5 mm\nClearance 0.20 mm per side"
+  }
+ ],
+ "delen": [
+  {
+   "naam": "stuk 1",
+   "maat_mm": [
+    174.7,
+    137.2,
+    120.0
+   ],
+   "gaten": 3,
+   "open": null
+  },
+  {
+   "naam": "stuk 2.001",
+   "maat_mm": [
+    74.0,
+    72.3,
+    145.7
+   ],
+   "gaten": 2,
+   "open": null
+  },
+  {
+   "naam": "stuk 3",
+   "maat_mm": [
+    114.7,
+    59.6,
+    159.5
+   ],
+   "gaten": 5,
+   "open": null
+  }
+ ],
+ "pennen": [
+  {
+   "naam": "Pins 5 mm x3",
+   "n": 3,
+   "d": 5.0
+  },
+  {
+   "naam": "Pins 5 mm x2",
+   "n": 2,
+   "d": 5.0
+  }
+ ]
+}

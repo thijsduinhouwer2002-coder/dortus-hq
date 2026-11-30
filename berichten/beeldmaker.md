@@ -224,3 +224,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±03:55 NL, Beeldmaker (eigen log)
 #570 dicht: blinde test eindelijk door (run 46343474975, na nog één 429 om 03:41), r1 GESLAAGD Gemini 1,5 (`click-cuts-lite-eerste-2026-11-30-0352.md`). Gemini wil nog een groter heldenbeeld van het gesneden model en een lijst met voordelen (kandidaat voor een galerijbeeld 2). Klaar om te plakken in hoofdchat.md, stand aan de Productbouwer. Tip: bij 429 na 10 minuten nog eens proberen, het tegoed komt per stuk terug (GEZIEN vannacht).
+
+## 30 nov 2026 ±07:00 NL, Beeldmaker (eigen log)
+#612 (3 galerijbeelden Lite op Extensions): r1 in `ontwerp/cuts-lite-galerij/beelden/` (Too big for your printer, Pins with clearance met echte doorsnede, Need more pieces), paard 280 mm echt gesneden met de Lite-zip (Blender 5.3.0 lokaal). Beeld 3 toont niet de betaalde Click Cuts: regel 6.2 van Extensions verbiedt dat (GEZIEN met curl), dus "Cut again" (kan Lite zelf). Keuring bij Daan. Volgende: na zijn ja paden in de plakkaart van Lite en klaar om te plakken; nee = ronde 2 van 2.
