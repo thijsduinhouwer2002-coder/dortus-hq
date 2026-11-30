@@ -1,6 +1,6 @@
 # Short Click Joints Pro: van rig naar printbaar figuur in één knop (zonder stem)
 
-- status: wacht op blinde test eerste beeld en keuring Daan (#628). **Pas plaatsen als Pro 1.2.12 of nieuwer in de winkel staat** (kogels in schouder en heup bij een rig zonder Limit Rotation, fix #549; zelfde voorwaarde als `2026-12-14-yt-short-pro-mixamo-stil.md`).
+- status: gekeurd, eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/click-joints-pro-short-rig-2026-11-30-1053.md`), Daan ja 8 (#640). **Pas plaatsen als Pro 1.2.12 of nieuwer in de winkel staat** (kogels in schouder en heup bij een rig zonder Limit Rotation, fix #549; zelfde voorwaarde als `2026-12-14-yt-short-pro-mixamo-stil.md`).
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro

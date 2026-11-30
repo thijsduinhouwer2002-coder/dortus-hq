@@ -11,3 +11,6 @@ Stand ma 30 nov 2026 ±11:05 NL.
 - Proef 2: bestandskiezer kapt de namen af bij 1080 breed ("click_joi..."), OCR vond de map niet. Nu T en N in de kiezer.
 - Proef 3 (= r1): vangnet leeg. 816 beelden opname, Figure from rig 9 gewrichten (2 scharnieren uit de rig, 2 gespiegeld, 5 kogels als preset), 19 delen, Export 10 STL-bestanden (`film-r1.json`). Film 30,6 s, 918 beelden, 0 tijdstempels buiten 1/30 s, geluid GOED (-13,5 dB, piek -2,1 dB). `strook-r1.jpg`.
 - Eerlijk: het pad in de kiezer is `/root/Documents/robot/` (lokaal als root opgenomen). Op de runner wordt dat `/home/runner/...`.
+
+## Keuring
+- Daan ja 8 (#640, 30 nov ±11:35). Kan: het pad `/root/Documents/robot/` in de kiezer leest als een server; bij een volgende opname `CJ_FIGMAP` onder een gewone gebruikersmap (bijvoorbeeld `/home/<naam>/Documents/robot`).
