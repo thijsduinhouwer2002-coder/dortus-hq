@@ -848,9 +848,9 @@ def verloop():
     yield kader(stukken(), 0.8, factor=0.95, rot=rot5)
     if TIJDEN:
         # Op de stem: de knop al zoeken (scrollen) in de pauze vóór zin 22 en klikken als "Export parts" klinkt
-        # (proef r3: scrollen na de zin, klik ±2 s laat).
-        yield from sleep_middel(-160, 0, 1.6)
-        yield from op(22, -1.3, draai=True)
+        # (proef r3: scrollen na de zin, klik ±2 s laat). 30 nov: zoeken 0,5 s eerder, proef 46399172391 klikte 0,4 s laat.
+        yield from sleep_middel(-160, 0, 1.2)
+        yield from op(22, -1.8, draai=True)
         q = yield from knop("Export parts", scrol=40, stap=4)
         if q:
             yield from naar(*q, 0.4)
