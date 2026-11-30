@@ -261,3 +261,6 @@ Leuk 8, duidelijk 8, aandacht 8, mooi 8 op 2x en 7 op ware maat (GOK; was mooi 7
 
 ## 30 nov 2026 ±04:40 NL, Iris (eigen logboek): kopersreis testblok tot de kassa (#601, dicht)
 Printables 1934261 na 22 uur nog niet in de zoek, 0 downloads, AI-vinkje aan (GEZIEN): bij de hoofdchat. Link met utm en "paid" klopt, $19 klopt met de introprijs, CYBER25 geldt niet voor Click Cuts (GEZIEN). Drempels #607 (met `option=` 1 tik in plaats van 3, GEZIEN) en #608 (introprijs niet zichtbaar) bij de Productbouwer. Verslag `producten/blender-splitser/kopersreis-testblok.md`.
+
+## 30 nov 2026 ±07:20 NL, Iris (eigen logboek): kopersreis telefoon sale-Short tot kassa (#610, dicht)
+iPhone 13 met echte tikken: 5 tikken plus 13 tekens typen van Short tot kassa, vanaf /yt 4; met `option=` 2 (GEZIEN). Kassa geeft US$14.25 goed, /yt zegt nog $19 (#572). Short nog zonder Related video (GEZIEN). Nieuw: #615 (voorkeuze en utm), #616 (Subscribe-blok, oude omslag in kassa). Verslag `producten/blender-gewrichten/kopersreis-telefoon.md`.
