@@ -242,3 +242,9 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±19:10 NL, Beeldmaker (eigen log)
 #636 ronde 2 (Daan #650 moet 1 tot 5): preview 2 en 3 `ontwerp/gratis-extensions/beelden/*-r2-*`, heel been van opzij, boog langs het gebogen onderbeen, robot zonder vuist naast het been (`bron/robot_prep_r2.py`), P3 op 35° met uitvergroting Exploded view van de rode vlakken (Blender 5.3.0 lokaal). Blinde test beide GESLAAGD Gemini 1,0 (`click-joints-gratis-previews-2026-11-30-1904.md`). Nakeuring #684 bij Daan. Volgende: na zijn ja klaar om te plakken met onderschriften (LEESMIJ ronde 2) en #636 dicht.
+
+## 30 nov 2026 ±21:40 NL, Beeldmaker (eigen log)
+#636 dicht: Daan ja 8 op preview 2 en 3 r2 (#684). Klaar om te plakken met paden en onderschriften onderaan hoofdchat.md. Daans kan-punten (bovenrand arm en romp half afgesneden, "+15° past limit" twee keer op preview 3) bewaard voor een latere ronde als de pagina toch opnieuw moet.
+
+## 30 nov 2026 ±22:05 NL, Beeldmaker (eigen log)
+#699 (zelf gemaakt, lat Pro gat 5 en 3): gedetailleerd personage gevonden en gehaald, Quaternius Modular Character Outfits Fantasy Standard (CC0, gratis op itch.io zonder account, `ontwerp/pro-galerij-personage/bron/haal_model.sh`), Male Ranger met skelet, 27.062 vlakken; kijkrender `beelden/ranger-kijk-r0.jpg`. Volgende: hoofd uit Universal Base Characters (CC0), samenvoegen, Make watertight, Figure from rig van Pro, beeld r1, blinde test.
