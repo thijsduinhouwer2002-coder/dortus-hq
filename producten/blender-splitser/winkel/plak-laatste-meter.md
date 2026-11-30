@@ -288,6 +288,7 @@ Pas als Superhive Click Cuts op Approved staat (anders blokkeert een wijziging d
 3. Beschrijving: de twee regels Draw cut en Fit test uit 1c (gelijk aan `update-1.1.md` punt 4).
 4. Docs-tab en FAQ-tab: het hele blok "Tekst voor de tab" uit `winkel/docs.md` en `winkel/faq.md` op main (1.1-versie), met in de installzin de zipnaam `click_cuts_superhive-1.1.11.zip`. De FAQ-tab heeft daarmee ook "Yes" bij zelf kiezen waar het snijdt.
 5. Product Images: `ontwerp/cuts-galerij/beelden/tekenen-2400x1200.jpg` (2:1, zoals Superhive vraagt) erbij, op plek 2 na het hoofdbeeld.
+6. Titel (nog geen plaktekst): de zoekwoorden uit #647 ("split" of "cut a model into parts", "connector pins") horen ook in de Superhive-titel. Hoofdchat: meld Approved aan de Productbouwer, die de titel maakt en laat keuren. Tot dan de titel niet wijzigen.
 
 ### Controle deel 3
 `bash producten/blender-splitser/winkel/controle-laatste-meter.sh 3`
