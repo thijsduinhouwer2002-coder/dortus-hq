@@ -1,6 +1,6 @@
 # Short Click Cuts: Too big for your bed? Split it to fit (zonder stem, met eindbeeld en prijs)
 
-- status: klaar om te plaatsen (Daan ja 8 #578; blinde test eerste beeld GESLAAGD Gemini 2,0, `organisatie/blindtest/uitslag/click-cuts-short-bed-2026-11-29-2243.md`); ronde 2 met C1 en C2 van Daan, alleen tekst in beeld anders
+- status: ingepland (YouTube Studio, zo 6 dec 12:00, https://youtube.com/shorts/V4acsu2wQq8 (Related video lpwzHKMwZ-s nog zetten vóór 6 dec, hoofdchat-ronde); hoofdchat 30 nov ±21:00). Was: klaar om te plaatsen (Daan ja 8 #578; blinde test eerste beeld GESLAAGD Gemini 2,0, `organisatie/blindtest/uitslag/click-cuts-short-bed-2026-11-29-2243.md`); ronde 2 met C1 en C2 van Daan, alleen tekst in beeld anders
 - kanaal: yt-short
 - soort: video
 - product: click-cuts

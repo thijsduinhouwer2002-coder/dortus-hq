@@ -1,6 +1,6 @@
 # Short Click Joints Pro: Mixamo-figuur naar printbare actiefiguur (zonder stem)
 
-- status: gekeurd (Daan ja 8, #567), eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/click-joints-pro-short-mixamo-2026-11-29-2120.md`). **Pas plaatsen als Pro 1.2.12 in de winkel staat** (bevat de fix van #549, Bram 29 nov 20:30 GEZIEN): live 1.2.9 geeft in een venster met de standaard View direction maar 4 scharnieren en geen kogels.
+- status: ingepland (YouTube Studio, wo 2 dec 12:00, https://youtube.com/shorts/kZ2sTZCJ4fk; hoofdchat 30 nov ±21:00). Was: gekeurd (Daan ja 8, #567), eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/click-joints-pro-short-mixamo-2026-11-29-2120.md`). **Pas plaatsen als Pro 1.2.12 in de winkel staat** (bevat de fix van #549, Bram 29 nov 20:30 GEZIEN): live 1.2.9 geeft in een venster met de standaard View direction maar 4 scharnieren en geen kogels.
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro

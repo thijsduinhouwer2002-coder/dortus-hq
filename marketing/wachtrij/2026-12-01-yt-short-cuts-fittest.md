@@ -1,6 +1,6 @@
 # Short Click Cuts: Test fit first (zonder stem)
 
-- status: groen, klaar om te plaatsen (Daan ja 8 in #480 na nee 7 in #469; eerste beeld Daan ja 8 in #464). Zelfde film uit workflow regisseur-35, release `regisseur-35`
+- status: ingepland (YouTube Studio, vr 4 dec 12:00 (bestand zonder eindbeeld, de gekeurde versie); hoofdchat 30 nov ±21:00). Was: groen, klaar om te plaatsen (Daan ja 8 in #480 na nee 7 in #469; eerste beeld Daan ja 8 in #464). Zelfde film uit workflow regisseur-35, release `regisseur-35`
 - kanaal: yt-short
 - soort: video
 - product: click-cuts
