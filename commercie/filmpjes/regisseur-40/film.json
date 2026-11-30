@@ -1,0 +1,104 @@
+{
+ "fps": 30,
+ "delen": {
+  "A_start": 0.0,
+  "A_edit": 1.1,
+  "A_prefs": 2.033,
+  "knop Get Extensions": 3.133,
+  "A_zoek": 4.967,
+  "A_getypt": 6.4,
+  "A_install": 7.967,
+  "A_klaar": 8.2,
+  "A_eind": 10.5,
+  "B_start": 20.1,
+  "B_place": 25.1,
+  "knop Place joint": 25.6,
+  "B_uitslag": 25.8,
+  "B_buig": 27.667,
+  "eind": 31.833
+ },
+ "kliks": [
+  1.1,
+  2.033,
+  3.133,
+  4.967,
+  7.967,
+  21.4,
+  25.6
+ ],
+ "metingen": {
+  "figuur_mm": [
+   148.3,
+   42.2,
+   220.4
+  ],
+  "rij_click_joints": [
+   419,
+   954
+  ],
+  "geinstalleerd_na_s": 0.23,
+  "versie": [
+   [
+    0,
+    1,
+    1
+   ]
+  ],
+  "actief_been": "Robot",
+  "zoom": [
+   [
+    24.17,
+    389,
+    390
+   ]
+  ],
+  "cursor_knie": [
+   18.5,
+   -1.0,
+   57.0
+  ],
+  "delen": 2,
+  "passing": "groen",
+  "kogel_r": 6.499999691266581,
+  "grens": 20.5,
+  "buig": [
+   20.4,
+   20.4,
+   20.4,
+   20.4,
+   20.4,
+   20.4,
+   20.4,
+   20.4
+  ],
+  "bends": 20,
+  "schuif": [
+   651,
+   1144
+  ],
+  "pose_graden": 24.9
+ },
+ "vangnet": [],
+ "laat": [],
+ "echt": true,
+ "zoomspoor": [
+  [
+   [
+    989,
+    144
+   ],
+   [
+    959,
+    154
+   ],
+   [
+    750,
+    296
+   ],
+   [
+    695,
+    389
+   ]
+  ]
+ ]
+}
