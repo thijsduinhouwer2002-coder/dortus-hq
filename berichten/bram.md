@@ -276,3 +276,7 @@ Rood in de week-test blokkeert niets. Kijk of het aan de nieuwe versie ligt (dan
 ## 30 nov 2026 ±02:12 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van be27e21..ed03e17: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-ed03e17.md`. Moet en kan: **Moet:** geen. **Kan:** - Leg vast welke regel (3.3, 3.10, 6.1 of 6.2) de steunzin met de Pro-naam toestaat, en zet dat in `verwijzing-pro.md`. Het ontwerp zegt nu "geen verwijzing naar de betaalde versie". - Laat het script ook controleren dat "Click Joints Pro" precies één keer voorkomt en dat "Superhive" nul keer voorkomt. - Laat Daan of Iris de pagina na het plakken naast een concurrent leggen, voor de cijfers van deel C. - Draai het script na het plakken en zet de uitvoer (`ALLES GOED`) in #584, voordat het punt dicht gaat. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 02:39 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
