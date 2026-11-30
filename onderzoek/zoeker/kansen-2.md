@@ -4,6 +4,53 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 8: beweegbaar maken in opdracht voor makers van statische figuren en beelden (dienst of omzetdeling, met Click Joints Pro) (ma 30 nov, run ±23:55 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: makers van stilstaande figuren (beelden, bustes, fan-art) laten ons hun model beweegbaar maken met Click Joints Pro, tegen een vast bedrag per model of een deel van de verkoop. Dat bouwt helemaal op onze eigen code en vraagt geen printer van ons. Maar ik vond geen vraag: in 9.331 reacties onder de 150 meest gedownloade stilstaande figuren op Printables vraagt **niemand** om een beweegbare versie. De makers die wel geld verdienen aan beweegbare figuren (kans 4) ontwerpen de gewrichten zelf vanaf het begin. En een verkoopmail aan makers valt niet onder de vaste ja (die geldt alleen voor mails met een gratis code).
+
+Waarom deze kans: nog niet gedaan in `onderzocht.md`, `verkenner/kansen/`, `kansen.md` of kansen 1 tot 7. Kans 1 tot 7 gingen over zelf bestanden verkopen of plaatsen; dit is de enige vorm waarbij wij niet zelf de ontwerper hoeven te zijn.
+
+### Hoe gemeten (GEZIEN, 30 nov ±23:30 tot 23:55 NL)
+- Printables-API (`searchPrints2`, met curl): 10 zoektermen (statue, figure, bust, knight, dragon figure, anime figure en meer), 1.469 unieke modellen; 1.334 zonder articulated, flexi, poseable, jointed of print in place in de naam ("statisch"), 135 met ("beweegbaar").
+- Van de 150 meest gedownloade statische modellen met reacties alle reacties gelezen (`comments`, tot 500 per model): 9.331 reacties, samen 941.341 downloads. Gezocht op articulat, poseable, posable, movable, jointed, joint(s), flexi, ball joint en "move the arm/leg/head". Ruwe treffers: `onderzoek/zoeker/data/printables-statische-figuren-reacties-beweegbaar-2026-11-30.tsv`, scripts `printables-figuren-zoek-script.py` en `printables-reacties-script.py`.
+
+### De vraag
+- **0 van 9.331 reacties vraagt om een beweegbare versie** (GEZIEN). Er zijn 23 treffers bij 8 modellen, maar dat zijn "flexible filament", lijmnaden ("joints") of modellen die al beweegbaar zijn zonder dat het in de naam staat (Dummy 13-harnas, Loftyo). Wie een buste of beeld download, wil een buste of beeld.
+- **Beweegbaar trekt wel meer downloads:** modellen uit 2026 in deze set, mediaan 300 downloads bij beweegbaar (n=55) tegen 108 bij statisch (n=354) (GEZIEN). Dat is bereik, geen geld, en het komt door beweegbare ontwerpen, niet door omgebouwde beelden.
+- **Ombouw van stilstaand naar beweegbaar bestaat amper als remix:** zoeken op articulated version, articulated remix, poseable remix en articulated conversion geeft 77 remixen met beweegbaar in de naam, mediaan 159 downloads; de grootste zijn remixen van modellen die al beweegbaar waren (Articulated Axolotl Multicolor 88.003, Crystal Night Dragon low poly 28.314) (GEZIEN). "articulated conversion": 1 resultaat.
+- **Niemand verkoopt deze dienst zichtbaar:** Gumroad op articulation service, articulated commission, custom articulated: 0 aanbiedingen voor ombouw (GEZIEN, zoek-API). Fiverr en Upwork gaven 403; niet omzeild, dus daar kon ik vraag en prijs niet meten.
+
+### Het aanbod (de 3 sterkste in deze hoek)
+1. **De makers zelf.** Flexi Factory (7.389 betaalde leden), Cinderwing3D (6.307) en MatMire Makes (5.056) ontwerpen beweegbaar vanaf de schets (GEZIEN in kans 4). Zij hebben geen ombouw nodig.
+2. **Gereedschap om het zelf te doen:** CatPin op Gumroad $21, 88 beoordelingen (GEZIEN 30 nov, staat al in de lat van Click Cuts en Pro), en onze eigen Click Joints Pro. Wie wil ombouwen, koopt het gereedschap, geen dienst.
+3. **Freelancers op Fiverr en Upwork:** niet te meten (403).
+
+### Waarom wij zouden winnen
+**Geen voordeel bij de koper.** Ons voordeel is snelheid met eigen code, maar dat helpt alleen als er vraag is, en die zag ik niet. Bovendien willen makers die zo'n ombouw zouden kopen eerst een geslaagde print zien; wij hebben geen printer en printen niet zelf, dus dat verlaagt het cijfer. Fan-art (Darth Vader, Batman, Yoda staan bovenaan) mogen we sowieso niet ombouwen en verkopen.
+
+### Hoe we de kopers bereiken
+- Makers benaderen kan alleen per mail of bericht. De vaste ja van Thijs (28 nov 10:02) geldt voor mails met een gratis code voor Pro of Click Cuts; een mail die een betaalde dienst aanbiedt, vraagt een nieuwe ja per tekst (regel 4).
+- Onze kanalen bereiken deze makers nauwelijks: YouTube ±9.400 weergaven in totaal, Printables 314 downloads van het testblok (GEZIEN, bord en 22 nov). GOK: 30 mails geven 0 tot 2 antwoorden.
+
+### Bouwtijd
+Niets te bouwen; per model GOK 1 tot 3 uur ombouw met Click Joints Pro plus renders. Kan binnen 2 weken starten, maar alleen met een ja van Thijs op de mails en een manier van betalen (Gumroad-product "ombouw", of een factuur).
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: € 0 (geen maker wil het; geen vraag gevonden).
+- Midden: € 75 (1 opdracht à € 75).
+- Hoog: € 600 (8 opdrachten à € 75, of 1 omzetdeling met een maker met ±1.000 leden; vraagt een testprint die laat zien dat onze gewrichten werken).
+
+### Stopregel
+Al onderuit: 0 vragen in 9.331 reacties. Opnieuw alleen als (a) Fiverr of Upwork toch leesbaar wordt en daar 20+ betaalde ombouwopdrachten per maand staan, of (b) een maker zelf om ombouw vraagt na een outreach-mail met een gratis code (dan meldt de hoofdchat dat).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de etalage van Pro: de klacht bij beweegbare figuren is de pasvorm van de gewrichten.** Uit dezelfde reacties: "the joints are so loose and the toy just falls apart" (Dummy 13-harnas, 24 jul 2024), "the joints being way too hard so had to make a lot of force" en "The shoulder joints were extremely hard to put in" (Loftyo, juli 2026), "Took a lot of sanding the joints to get them to fit" (Batman TAS, 2023) (GEZIEN, zelfde tsv). Te los of te strak is precies wat een instelbare speling oplost. Niet getest; voor de lat van Pro en de schrijver van de winkeltekst, zonder te beweren dat het klikt (regel 5).
+- **Loftyo (jul 2026, 9.705 downloads)** kreeg een gebruiker die zelf een versie zonder lijm maakte ("the ball pins are pre-fused into the joints"). Ook dat is een wens die bij Pro past: gewrichten zonder lijm.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (`searchPrints2` en `comments`, met curl op 30 nov ±23:30 tot 23:55 NL), Gumroad-zoek-API `gumroad.com/products/search` (zelfde tijd). fiverr.com, upwork.com en reddit.com gaven 403; niet omzeild.
+
+---
+
 ## Kans 7: draagbare grote prints (cosplayhelmen, maskers, protogen- en fursuitkoppen) als STL, al in bedpassende delen gesneden met Click Cuts (ma 30 nov, run ±22:55 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: een helm of kop is te groot voor een gewoon printbed, dus wie hem print moet hem in delen snijden; wij verkopen hem kant-en-klaar gesneden (Click Cuts), met pennen en passende naden. Maar betaald verkoopt dit bijna niet: op Printables hebben 215 van 225 betaalde cosplay-, protogen- en fursuitmodellen **nul makes** (samen 22 makes), en alles wat wel loopt is fan-art van een bekend merk (Star Wars, Marvel, Dark Souls). Dat mogen wij niet verkopen. Eigen ontwerpen halen een mediaan van 31 downloads, gratis. Geen beeldhouwer, geen printer (een helm moet passen op een hoofd, dat wil een koper op een foto zien), en geen kanaal naar cosplayers.
