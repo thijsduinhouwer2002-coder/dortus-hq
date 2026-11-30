@@ -204,3 +204,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 30 nov 2026 ±18:51 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 75a56e8..67effd0: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-67effd0.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer de 15 schermfoto's op een zichtbaar e-mailadres of betaalgegevens in de Gumroad-kassa (deel B, rij 5). - Laat `reis2.py` het meegecommitte `xdo.py` aanroepen en haal de dode `n == 3.5`-tak en de lege lussen weg (deel B, rij 3). - Vervang het label "KAART" door GEZIEN of GOK. - Zet de grep op de zip als regel in het verslag, zodat "Pro: 0 keer" herhaalbaar is. - Geef het bestand dezelfde datum als de titel: het heet 2026-12-01 maar de reis is van 30 november. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 20:42 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
