@@ -43,3 +43,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 29 nov ±18:50 #403: Daans tekstwijzigingen A en B verwerkt, 2 hulpantwoorden Blender Artists (t/1657933, t/1658974) bij Daan in #555; ma 30 nov heeft al 3 plekken van de Verspreider (#523, #534).
 - 29 nov ±21:30 #20: Fill Mesh uitgeplozen (`organisatie/lat/broncode/fill-mesh.md`), eerst gaten vullen en pas dan voxel als #569 bij Productbouwer.
 - 30 nov ±00:33 #20: BagaPie uitgeplozen (`organisatie/lat/broncode/bagapie.md`), afspeelknop naast Draw cut naar onze Short als #582 bij Productbouwer.
+- 30 nov ±03:50 #20: 3MF Import/Export uitgeplozen (`organisatie/lat/broncode/threemf-io.md`), vraag om een review na de 3e geslaagde export als #598 bij Productbouwer.
