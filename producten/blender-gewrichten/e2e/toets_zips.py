@@ -72,17 +72,19 @@ for n in namen:
 # Opnieuw 30 nov middag (Bram, issue 593): kantel kiest op de kleinste gemiddelde breedte in plaats van de grootste (robotknie schuin van boven).
 # Opnieuw 30 nov (Bram, issue 660): meld.py vraagt in de gratis versie al na het eerste gewricht met Good fit, zonder export
 # (Pro zet EXPORT_NODIG en houdt issue 100). Nog steeds één regel, één keer, nergens de betaalde versie.
+# Opnieuw 1 dec (Bram, issue 660 en 689): gratis 0.1.4 op tak claude/blender-014 = 0.1.3 + #639 (website) + #593
+# (cursor op de huid, gewricht.py en cursor_lid.py) + #660 (meld.py). Manifest naar 0.1.4. Nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "d79d96788808cb2044d257ede90ed3c1f2d28546ef92ae6f76fac1f242af292c",
+    "blender_manifest.toml": "82121f76c835b04dbbc43ad3c5d9a88e2a2939b4ac417a59892be4e01221145e",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
     "gesloten.py": "b1ef9a537c311735387be2b0c9a7eaac18f0d518de3a83b9aab393df17d65902",
     "een_lid.py": "549b2fcd0f19543edf92095f8e44e7a6fd9cfa8ac71171f679cb12f726d96674",
-    "gewricht.py": "4762e9be3bda78faf36794fca1207798a47723829e7c9ec13d1c07444d202ce5",
+    "gewricht.py": "15f69fcb3884feabc8cb028e987a6762a69f6beb88ffec679cf55724db759117",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",

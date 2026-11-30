@@ -5,7 +5,16 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
-## 0.1.3 (not released yet)
+## 0.1.4 (not released yet)
+
+### Added
+- Place joint with the 3D cursor on the surface of a limb (Shift + right click on the skin) now moves the joint to the middle of that limb and lines it up with the limb, also when you look at it from an angle.
+- After your first joint with a Good fit, one small line at the bottom of the panel links to the reviews on Blender Extensions. Click the link or the X and it does not ask again. No popups.
+
+### Changed
+- The Website button in Preferences opens dortus.com/click-joints with a tag that shows the visit came from Blender. Nothing is sent by the add-on itself.
+
+## 0.1.3 (2026-11-30)
 
 ### Fixed
 - A knee joint on a figure with separate toes (for example Blender's Human Base Meshes) no longer leaves small loose pieces of the toes in the body part. The whole foot stays with the lower leg.
