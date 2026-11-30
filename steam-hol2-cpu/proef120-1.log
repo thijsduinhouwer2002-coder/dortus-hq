@@ -1,0 +1,15 @@
+0.0 HOL2 gloop naar_troon (plek vloer)
+0.0 HOL2 gloop venster x=866 y=108
+0.0 HOL2 stuurknop venster x=941 y=12
+0.0 HOL2 start hoogte=120 schaal=1 spelpixels=1024x120 verdiepingen=3 wereld=170 venster=(1024, 120) zaad=5
+2.0 HOL2 held Bert (held0) komt binnen via de tuin
+8.4 HOL2 gloop zitten (plek troon)
+8.5 HOL2 held Lot (held1) komt binnen via de tuin
+10.0 HOL2 beelden 121 in 10.0 s, helden 2, goud 25, muisbewegingen 0
+19.1 HOL2 gloop tellen (plek troon)
+20.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0
+22.1 HOL2 gloop zitten (plek troon)
+30.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 25, muisbewegingen 0
+32.7 HOL2 gloop opstaan (plek troon)
+33.8 HOL2 gloop wandelen (plek vloer)
+35.1 HOL2 gloop wandelen (plek vloer)
