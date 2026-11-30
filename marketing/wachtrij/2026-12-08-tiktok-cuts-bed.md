@@ -1,0 +1,28 @@
+# TikTok di 8 dec: cuts-bed
+
+- status: klaar om te plaatsen (TikTok, Maker van Roep)
+- kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
+- soort: video
+- product: click-cuts
+- bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-08-tiktok-cuts-bed-geluid.mp4
+- bron-Short: `marketing/wachtrij/2026-12-03-yt-short-cuts-bed-stil.md`
+- lengte: 17,2 s, staand 1080x1920, 30/1, 515 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 30 nov)
+- geluid_check: GOED (gemiddeld -13,3 dB, piek -2,1 dB), 30 nov 2026 ±22:30 NL op dit bestand
+- tijd: 2026-12-08T18:00:00+01:00
+- doel: https://dortus.com/click-cuts/?utm_source=tiktok&utm_medium=video&utm_campaign=cuts-bed-dec08 (in de tekst staat het over te typen adres zonder https; TikTok heeft geen klikbare link)
+- isAigc: false
+- eerste reactie: leeg
+- gemaakt_door: Regisseur (issue #696)
+
+## Tekst (140 tekens, 5 hashtags)
+```
+Too big for your bed? Click Cuts splits it into numbered parts with pins. dortus.com/click-cuts #blender #3dprinting #b3d #3dprint #bambulab
+```
+
+## Keuring
+- Origineel: Daan ja 8 #578, eerste beeld GESLAAGD. TikTok-versie: zelfde film tot beeld 515, eindbeeld ($19, 'Link in related video') eraf; niets nieuws in beeld, eerste beeld gelijk
+- Beeld: geen YouTube-eindkaart, geen 'link in description' of 'link in related video', geen prijs of korting in beeld (zelf bekeken: beeld om de 2 s plus het laatste beeld, GEZIEN 30 nov).
+- Tekst: geen 'print tested', geen AI, geen https of 'link in bio' (controle in `commercie/filmpjes/regisseur-26/tiktok/maak_md.py`).
+
+## Na plaatsen
+(alleen de Maker: regel onderaan `commercie/geplaatst.md`)

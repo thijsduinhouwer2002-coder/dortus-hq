@@ -1,0 +1,29 @@
+# TikTok zo 6 dec: pro-een-knop
+
+- status: concept, wacht op nakeuring Daan #702
+- kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
+- soort: video
+- product: click-joints-pro
+- bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-06-tiktok-pro-een-knop-geluid.mp4
+- bron-Short: `marketing/wachtrij/2026-11-27-yt-short-pro-sale-een-knop.md`
+- lengte: 24,9 s, staand 1080x1920, 30/1, 746 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 30 nov)
+- geluid_check: GOED (gemiddeld -17,4 dB, piek -1,4 dB), 30 nov 2026 ±22:30 NL op dit bestand
+- tijd: 2026-12-06T18:00:00+01:00
+- doel: https://dortus.com/tt/?utm_source=tiktok&utm_medium=video&utm_campaign=pro-een-knop-dec06 (in de tekst staat het over te typen adres zonder https; TikTok heeft geen klikbare link)
+- isAigc: true (stem Max van ElevenLabs; geen tekst over AI in de beschrijving)
+- eerste reactie: leeg
+- gemaakt_door: Regisseur (issue #696)
+- voorwaarde: Alleen plaatsen als de nakeuring van Daan ja is en het eerste beeld zonder plaatje GESLAAGD staat.
+
+## Tekst (141 tekens, 5 hashtags)
+```
+Still cutting your figure apart by hand? Figure from rig does it in one click. dortus.com/tt #blender #3dprinting #b3d #rigging #actionfigure
+```
+
+## Keuring
+- Origineel: Daan ja #111, eerste beeld GESLAAGD (Gemini 1,0, ChatGPT 1,0). TikTok-versie zonder sale: nakeuring Daan #702 en blinde test van het eerste beeld zonder geel plaatje (set pro-tiktok-zonder-sale)
+- Beeld: geen YouTube-eindkaart, geen 'link in description' of 'link in related video', geen prijs of korting in beeld (zelf bekeken: beeld om de 2 s plus het laatste beeld, GEZIEN 30 nov).
+- Tekst: geen 'print tested', geen AI, geen https of 'link in bio' (controle in `commercie/filmpjes/regisseur-26/tiktok/maak_md.py`).
+
+## Na plaatsen
+(alleen de Maker: regel onderaan `commercie/geplaatst.md`)
