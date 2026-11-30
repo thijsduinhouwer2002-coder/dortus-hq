@@ -356,3 +356,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 30 nov 2026 ±04:30 NL, logboek Sanne
 #497: Iris #594 punt 1 en 2 op `hol2-proef` d7eaa5f6 (eigen stuk per kamer, flakkerend licht, vleermuizen), toets 0 FOUT, keuring Daan #602; wacht op ja of nee van Thijs.
+
+## 30 nov 2026 ±07:55 NL, logboek Sanne
+#497: Daan #602 moet 1 tot 3 op `hol2-proef` 89f987bc (eigen stuk per kamer 14 tot 29 spelpx, drie indelingen, wandtinten, vleermuis met oogjes), toets 0 FOUT, bewijs 1x, nakeuring Daan #617; wacht op ja of nee van Thijs.
