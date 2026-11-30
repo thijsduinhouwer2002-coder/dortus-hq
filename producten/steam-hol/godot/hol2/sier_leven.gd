@@ -4,9 +4,9 @@
 # Wordt elk beeld getekend in de levende laag (bord.gd), een paar kleine rechthoeken per fakkel en per vleermuis.
 extends RefCounted
 
-const VLEER := Color8(58, 40, 66)
-const VLEER_L := Color8(92, 70, 104)
-const OOG := Color8(250, 120, 140)
+const VLEER := Color8(30, 22, 36)     # bijna zwart: valt op tegen de lichte zandsteen (Daan #602 kan 2)
+const VLEER_L := Color8(62, 46, 76)
+const OOG := Color8(255, 222, 96)     # twee gele oogjes, ook op ware maat te zien
 const RONDE := 22.0   # s: zo lang vliegt en hangt één vleermuis samen
 
 static func teken(s, laag: CanvasItem, boven: float, onder: float) -> void:
@@ -54,12 +54,14 @@ static func _teken_vleer(laag: CanvasItem, p: Vector2, vleugel: int, hangt: bool
 		laag.draw_rect(Rect2(p.x, p.y, 1, 1), VLEER)
 		laag.draw_rect(Rect2(p.x - 1, p.y + 1, 3, 3), VLEER)
 		laag.draw_rect(Rect2(p.x, p.y + 4, 1, 1), VLEER)
-		laag.draw_rect(Rect2(p.x - 1, p.y + 2, 1, 1), VLEER_L)
+		laag.draw_rect(Rect2(p.x - 1, p.y + 3, 1, 1), OOG)
+		laag.draw_rect(Rect2(p.x + 1, p.y + 3, 1, 1), OOG)
 		return
 	laag.draw_rect(Rect2(p.x - 1, p.y - 1, 3, 3), VLEER)
 	laag.draw_rect(Rect2(p.x - 1, p.y - 2, 1, 1), VLEER)
 	laag.draw_rect(Rect2(p.x + 1, p.y - 2, 1, 1), VLEER)
-	laag.draw_rect(Rect2(p.x, p.y, 1, 1), OOG)
+	laag.draw_rect(Rect2(p.x - 1, p.y, 1, 1), OOG)
+	laag.draw_rect(Rect2(p.x + 1, p.y, 1, 1), OOG)
 	if vleugel == 1:   # vleugels omhoog
 		laag.draw_rect(Rect2(p.x - 4, p.y - 3, 3, 1), VLEER_L)
 		laag.draw_rect(Rect2(p.x - 2, p.y - 2, 1, 1), VLEER_L)

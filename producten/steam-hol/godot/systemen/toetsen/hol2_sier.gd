@@ -52,8 +52,7 @@ static func toets(t, k, _lus) -> void:
 		vorige = st
 		if km.niveau > k.open_tot:
 			continue
-		var sx: int = km.x0 + 13 if ki % 2 == 0 else km.x1 - 27
-		if (st == "spin" and S._lad_vrij(k, sx, 12, km.niveau)) or (st != "spin" and S._vrij(k, sx, 13, km.niveau)):
+		if S.plek_stuk(k, ki).vrij:
 			met_stuk += 1
 	t.ok(buren_gelijk == 0 and met_stuk * 3 >= open_kamers * 2, "sier: eigen stuk in %d van %d open kamers, buren nooit gelijk (%d)" % [met_stuk, open_kamers, buren_gelijk])
 	# Iris #594: vleermuizen bewegen, blijven in hun kamer onder het plafond, en het fakkellicht flakkert zacht
@@ -80,3 +79,19 @@ static func toets(t, k, _lus) -> void:
 		fl_max = maxf(fl_max, f)
 	t.ok(buiten == 0 and stil == 0 and fl_min > 0.02 and fl_max < 0.14 and fl_max - fl_min > 0.05,
 		"sier: vleermuis in kamer onder het plafond (%d buiten), beweegt (%d stil), licht %.2f tot %.2f" % [buiten, stil, fl_min, fl_max])
+	# Daan #602 moet 1: elk eigen stuk is minstens 14 spelpx hoog (groter dan vlag 12, ton 9 en kist 7) en blijft binnen
+	# zijn breedte, zodat het op ware maat leest en nooit over een bouwplek valt
+	var klein := []
+	for st in S.STUK:
+		var o := Opnemer.new()
+		S.doek = o
+		if st == "spin":
+			S._spin(k, 0, 0)
+		else:
+			S._stuk(k, st, 0, 100)
+		var bb := Rect2()
+		for a in o.rects:
+			bb = a[0] if bb.size == Vector2.ZERO else bb.merge(a[0])
+		if bb.size.y < 14 or bb.position.x < -1 or bb.end.x > S.BREED[st] + 1:
+			klein.append("%s %dx%d" % [st, bb.size.x, bb.size.y])
+	t.ok(klein.is_empty(), "sier: elk eigen stuk minstens 14 spelpx hoog en binnen zijn breedte (%s)" % ", ".join(klein))
