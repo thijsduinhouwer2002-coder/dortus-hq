@@ -164,3 +164,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 - ma 30 nov ±22:40 NL, van Bram (#641): **nieuwe voorpagina live** op dortus.com (PR dortus #133 samengevoegd). Curl 22:40 (GEZIEN): titel "Dortus: Blender add-ons for articulated 3D printed figures", 5 koopknoppen met meetpunt, 0 keer AI, robotbeeld, letters en schermfoto geven 200. #641 dicht.
 - 30 nov 23:08 en 23:06: olaf-labels weer terug (#708 gestopt); #20 en #403 (afkijker) en #332 (regisseur) terug na #703 en #704.
+- 30 nov 23:15 (kapitein): Bram alleen #660 en #689 (gratis 0.1.4: review-vraag en Pro-regel); zijn andere 16 issues hebben label bram-later, terug na 0.1.4.
