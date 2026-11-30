@@ -28,10 +28,28 @@ def _manifest():
 
 ID, NAAM = _manifest()
 KORT = NAAM.split(":")[0]  # "Click Cuts Lite: Split for 3D Print" -> "Click Cuts Lite"
-# Lite lives on Blender Extensions (reviews page of the extension); Click Cuts is sold on Gumroad, where a buyer
-# rates on the product page. Both links checked with curl (the Lite page exists once it is approved).
-WINKEL = (("Blender Extensions", f"https://extensions.blender.org/add-ons/{ID.replace('_', '-')}/reviews/")
-          if ID.endswith("_lite") else ("Gumroad", "https://duinhouwer8.gumroad.com/l/click-cuts"))
+
+
+def winkel(ext_id, soort=""):
+    """Where a user can rate. Lite lives on Blender Extensions (reviews page of the extension). Click Cuts is sold
+    on Gumroad (rate on the product page) and on Superhive: a buyer can only rate where he bought it (Daan #637),
+    so the Superhive zip carries a file winkel.txt with "superhive" (e2e/maak_zip.sh superhive)."""
+    if ext_id.endswith("_lite"):
+        return "Blender Extensions", f"https://extensions.blender.org/add-ons/{ext_id.replace('_', '-')}/reviews/"
+    if soort == "superhive":
+        return "Superhive", "https://superhivemarket.com/products/click-cuts"
+    return "Gumroad", "https://duinhouwer8.gumroad.com/l/click-cuts"
+
+
+def _soort():
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "winkel.txt"), encoding="utf-8") as f:
+            return f.read().strip().lower()
+    except OSError:
+        return ""
+
+
+WINKEL = winkel(ID, _soort())
 
 _GEHEUGEN = {}  # used when the add-on does not run as an extension (no user folder): this session only
 GEPLAND = []  # e2e: one entry per question that was due (also in background mode, where no window can open)
@@ -54,7 +72,8 @@ def stand():
                 s.update(json.load(f))
         else:
             s.update(_GEHEUGEN)
-    except (OSError, ValueError):
+    except (OSError, ValueError, TypeError):  # TypeError: the file holds something else than an object
+        s = {"aantal": 0, "volgende": DREMPEL, "klaar": False}
         s.update(_GEHEUGEN)
     return s
 
@@ -106,13 +125,16 @@ def geslaagd():
 
 
 def kies(keuze):
-    """'rate', 'later' or 'never'."""
-    s = stand()
-    if keuze == "later":
-        s["volgende"] = int(s["aantal"]) + DREMPEL
-    else:
-        s["klaar"] = True
-    bewaar(s)
+    """'rate', 'later' or 'never'. Never raises (a broken rating.json just means: ask again later)."""
+    try:
+        s = stand()
+        if keuze == "later":
+            s["volgende"] = int(s["aantal"]) + DREMPEL
+        else:
+            s["klaar"] = True
+        bewaar(s)
+    except Exception:
+        pass
 
 
 class Keuze(bpy.types.Operator):
@@ -126,7 +148,7 @@ class Keuze(bpy.types.Operator):
     @classmethod
     def description(cls, _context, properties):
         return {"rate": f"Open the {WINKEL[0]} page in your browser to leave a rating",
-                "later": f"Ask again after {DREMPEL} more", "never": "Don't ask again"}[properties.keuze]
+                "later": f"Ask again after {DREMPEL} more good results", "never": "Don't ask again"}[properties.keuze]
 
     def execute(self, context):
         if self.keuze == "rate":
@@ -155,7 +177,7 @@ class Vraag(bpy.types.Operator):
         knop.scale_y = 1.3
         knop.operator(Keuze.bl_idname, text=f"Rate on {WINKEL[0]} (opens browser)", icon="URL").keuze = "rate"
         rij = kol.row(align=True)
-        rij.operator(Keuze.bl_idname, text=f"Later ({DREMPEL} more)").keuze = "later"
+        rij.operator(Keuze.bl_idname, text="Later").keuze = "later"
         rij.operator(Keuze.bl_idname, text="Don't ask again").keuze = "never"
 
 

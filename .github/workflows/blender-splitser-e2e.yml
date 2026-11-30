@@ -59,6 +59,8 @@ jobs:
         run: |
           bash e2e/maak_zip.sh
           /tmp/blender/blender --command extension validate /tmp/click_cuts.zip
+          bash e2e/maak_zip.sh superhive
+          /tmp/blender/blender --command extension validate /tmp/click_cuts_superhive.zip
       - name: Test zonder scherm (passen, waterdicht, pen in gat, nummers, export)
         env:
           BLENDER_USER_RESOURCES: /tmp/sj
@@ -134,6 +136,7 @@ jobs:
         run: |
           V=$(sed -n 's/^version = "\(.*\)"/\1/p' split_joints/blender_manifest.toml)
           mkdir -p /tmp/kandidaat && cp /tmp/click_cuts.zip "/tmp/kandidaat/click_cuts-$V.zip"
+          cp /tmp/click_cuts_superhive.zip "/tmp/kandidaat/click_cuts_superhive-$V.zip"  # #637: vraag linkt naar Superhive
           (cd /tmp/kandidaat && sha256sum * | tee SHA256SUMS.txt)
       - name: Kandidaat-zip als artefact (3 dagen, besluit Thijs 15 nov 19:52)
         if: success() && matrix.blender == '5.3.0'

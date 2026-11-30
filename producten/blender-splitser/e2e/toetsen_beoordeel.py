@@ -41,6 +41,28 @@ def alles(uitmap=None):
     stap("beoordeel: link naar Gumroad", b.WINKEL == ("Gumroad", "https://duinhouwer8.gumroad.com/l/click-cuts"),
          repr(b.WINKEL))
     stap("beoordeel: titel", bpy.types.CLICK_CUTS_OT_rate_prompt.bl_label == "Enjoying Click Cuts?")
+    # #637: a Superhive buyer can only rate on Superhive; the Superhive zip carries winkel.txt
+    stap("beoordeel: Superhive-zip linkt naar Superhive",
+         b.winkel("click_cuts", "superhive") == ("Superhive", "https://superhivemarket.com/products/click-cuts"))
+    stap("beoordeel: zonder winkel.txt Gumroad", b.winkel("click_cuts", "") == b.WINKEL)
+    stap("beoordeel: Lite blijft Extensions", b.winkel("click_cuts_lite", "superhive")[0] == "Blender Extensions")
+    sh = os.environ.get("CC_SUPERHIVE_ZIP", "/tmp/click_cuts_superhive.zip")
+    if os.path.exists(sh):
+        import zipfile
+        with zipfile.ZipFile(sh) as z:
+            stap("beoordeel: winkel.txt in de Superhive-zip", z.read("winkel.txt").decode().strip() == "superhive")
+    # #637 kan: a broken rating.json never breaks a button
+    schoon(b)
+    pad = b._pad(maak=True)
+    if pad:
+        with open(pad, "w") as f:
+            f.write("[1, 2]")
+        fout = None
+        try:
+            bpy.ops.click_cuts.rate_choice(keuze="later")
+        except Exception as e:  # noqa: BLE001
+            fout = e
+        stap("beoordeel: kapot rating.json breekt de knop niet", fout is None, repr(fout))
     schoon(b)
     s, ob = doos_scene()
     bpy.ops.split_joints.split_to_fit()
