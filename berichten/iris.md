@@ -267,3 +267,6 @@ iPhone 13 met echte tikken: 5 tikken plus 13 tekens typen van Short tot kassa, v
 
 ## 30 nov 2026 ±09:30 NL, Iris (eigen logboek): Hol 2.0 proef 89f987b, eigen stuk per kamer (#623)
 Leuk 8, duidelijk 8, aandacht 8, mooi 8 op ware maat en 2x (GOK; was mooi 7 op ware maat), 0 SCRIPT ERROR, 120 beelden per 10 s (GEZIEN). Kamers lezen op 1x als verschillende kamers, vleermuizen zichtbaar (GEZIEN). Rest: dubbele donkere roosters in 10 van 14 kamers, kale aarde, zwarte band boven het gras. Blinde test `hats-speelscherm-hol2-89f987b` met een inzoomversie gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-30-hol2-89f987b-eigen-stuk.md`.
+
+## 30 nov 2026 ±10:50 NL, Iris (eigen logboek): kopersreis gratis Click Joints naar Pro in Blender 5.3 (#626, dicht)
+Nieuwe gebruiker krijgt 0.1.1 (GEZIEN); gebruik in één keer goed (Good fit, 2 STL). In Blender 0 keer Pro, zoals de regels eisen; enige weg is "Website: dortus.com" op de kaart, daarna Pro pas na 7,4 schermen en niet in het menu: 9 handelingen tot de kassa (GEZIEN). Nieuw: #638 (dortus.com/click-joints), #639 (utm in het manifest), beide Bram. Verslag `producten/blender-gewrichten/keuring-iris/2026-11-30-kopersreis-in-blender.md`.
