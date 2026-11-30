@@ -41,10 +41,65 @@ def is_gesloten(bron):
         ob_e.to_mesh_clear()
 
 
+def gat_lussen(bm):
+    """Loops of open edges (an edge with exactly 1 face). An edge with 3 or more faces is not a hole and is left
+    alone. Where more than 2 open edges meet in one point, a loop never crosses over to another hole there
+    (Fill Mesh goes wrong at such a point, #569): that hole is skipped and the voxel copy takes over."""
+    rand = {e for e in bm.edges if e.is_boundary}
+    lussen, gezien = [], set()
+    for start in rand:
+        if start in gezien:
+            continue
+        lus, e, v = [start], start, start.verts[1]
+        gezien.add(start)
+        kapot = False
+        while v is not start.verts[0]:
+            verder = [x for x in v.link_edges if x in rand and x is not e]
+            if len(verder) != 1:  # a point where holes touch, or a loose end
+                kapot = True
+                break
+            e = verder[0]
+            if e in gezien:
+                kapot = True
+                break
+            gezien.add(e)
+            lus.append(e)
+            v = e.other_vert(v)
+        if not kapot and len(lus) >= 3:
+            lussen.append(lus)
+    return lussen, len(rand)
+
+
+def vul_gaten(me):
+    """Closes the holes of a mesh in place, like Fill Mesh (#569): per loop a triangle fill, else holes_fill.
+    Returns the number of holes closed; the caller checks with is_gesloten whether the mesh is now watertight.
+    The rest of the model keeps every vertex as it was (no voxel)."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    try:
+        lussen, n_rand = gat_lussen(bm)
+        if not n_rand or sum(len(lus) for lus in lussen) != n_rand:
+            return 0  # no open edges, or holes that touch: leave it to the voxel copy
+        for lus in lussen:
+            uit = bmesh.ops.triangle_fill(bm, edges=lus, use_beauty=True, use_dissolve=False)
+            if not uit["geom"]:
+                vlakken = list(bmesh.ops.holes_fill(bm, edges=lus, sides=0)["faces"])
+                if not vlakken:
+                    return 0  # this hole will not fill: leave the mesh as it was, the voxel copy takes over
+                bmesh.ops.triangulate(bm, faces=vlakken)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)  # the filled faces point outward like their neighbours
+        bm.to_mesh(me)
+        me.update()
+        return len(lussen)
+    finally:
+        bm.free()
+
+
 class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
     bl_idname = "split_joints.maak_gesloten"
     bl_label = "Make watertight"
-    bl_description = "Make a watertight copy with a voxel remesh. The original is kept, hidden"
+    bl_description = ("Make a watertight copy: first only the holes are closed, the model keeps its detail. If that "
+                      "is not enough, a voxel remesh. The original is kept, hidden")
     bl_options = {"REGISTER", "UNDO"}
 
     @classmethod
@@ -64,6 +119,13 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         # #529: remesh in world space. With an unapplied scale (S 0.5 in Object Mode) the voxel size was
         # taken in the object's own units and the copy came out as a coarse lump (2 pieces, no pins).
         basis.transform(bron.matrix_world)
+        # #569: first only close the holes (Fill Mesh). Watertight: use that copy, the detail stays.
+        gevuld = basis.copy()
+        n_gaten = vul_gaten(gevuld)
+        if n_gaten and is_gesloten(gevuld)[0]:
+            bpy.data.meshes.remove(basis)
+            return self._klaar(context, bron, gevuld, n_gaten)
+        bpy.data.meshes.remove(gevuld)
         tijdelijk = bpy.data.objects.new(bron.name + "_sj_tmp", basis)
         context.scene.collection.objects.link(tijdelijk)
         mod = tijdelijk.modifiers.new("sj_remesh", "REMESH")
@@ -73,17 +135,23 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         me = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
         bpy.data.objects.remove(tijdelijk)
         bpy.data.meshes.remove(basis)
+        ok, fout = is_gesloten(me)
+        if not ok:
+            bpy.data.meshes.remove(me)
+            self.report({"ERROR"}, f"Make watertight failed ({fout} bad edges). Try a larger voxel size.")
+            return {"CANCELLED"}
+        return self._klaar(context, bron, me, 0)
+
+    def _klaar(self, context, bron, me, n_gaten):
+        """Links the watertight mesh as bron_watertight, hides the original and says which way it went (#569)."""
         me.name = bron.name + "_watertight"
         kopie = bpy.data.objects.new(bron.name + "_watertight", me)
         for c in bron.users_collection:
             c.objects.link(kopie)
         kopie["sj_bron"] = bron.name  # keuring K2 (oranje-k5-k6): the own model comes back, not this copy
-        ok, fout = is_gesloten(me)
-        if not ok:
-            bpy.data.objects.remove(kopie)
-            bpy.data.meshes.remove(me)
-            self.report({"ERROR"}, f"Make watertight failed ({fout} bad edges). Try a larger voxel size.")
-            return {"CANCELLED"}
+        weg = gesloten_weg(n_gaten)
+        kopie["sj_dicht_weg"] = weg
+        context.scene["sj_dicht_weg"] = weg
         bron.hide_set(True)
         context.view_layer.update()
         for o in context.view_layer.objects:
@@ -91,8 +159,17 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
                 o.select_set(False)
         kopie.select_set(True)
         context.view_layer.objects.active = kopie
-        self.report({"INFO"}, f"Watertight copy {kopie.name} made ({len(me.polygons)} faces)")
+        self.report({"INFO"}, f"{weg[0].upper()}{weg[1:]}: {kopie.name}, {len(me.polygons):,} faces")
         return {"FINISHED"}
+
+
+def gesloten_weg(n_gaten):
+    """Plain words for the way the copy was made (#569)."""
+    if n_gaten == 1:
+        return "1 hole closed, the model keeps its detail"
+    if n_gaten:
+        return f"{n_gaten} holes closed, the model keeps its detail"
+    return "closed copy made (voxel)"
 
 
 KLASSEN = (SPLIT_JOINTS_OT_maak_gesloten,)

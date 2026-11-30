@@ -49,6 +49,18 @@ def model_tekst(naam, n):
 
 GEEN_MODEL = "Click your model in the viewport"
 
+# #529 kopersreis deel 3: a text, curve, surface or metaball is not a mesh, so Split to fit stayed grey and the
+# panel said "Click your model in the viewport" while the buyer had just clicked it (a name sign, a logo).
+OMZETBAAR = {"FONT": "text", "CURVE": "a curve", "SURFACE": "a surface", "META": "a metaball"}
+
+
+def geen_mesh_tekst(context):
+    """Short line that says the active object is not a mesh yet, or None."""
+    ob = context.active_object
+    if ob is None or ob.type not in OMZETBAAR:
+        return None
+    return f"This is {OMZETBAAR[ob.type]}, not a mesh"
+
 
 ZWAAR_VLAKKEN = 1_000_000
 # Seconds per million faces for Split to fit, from the speed test on the 1M face skull scan (e2e/snelheid.py):
@@ -172,7 +184,7 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
                 inst.uitslag = "The model is open and could not be made watertight. Try a larger voxel size"
                 self.report({"ERROR"}, inst.uitslag)
                 return {"CANCELLED"}
-            stappen.append("watertight copy made")
+            stappen.append(scene.get("sj_dicht_weg") or "closed copy made (voxel)")  # #569: which way it went
             ob = context.active_object
         # keuring K5 (oranje-k5-k6): cuts moved by hand on this same model are kept, not planned again
         eigen_snedes = snedes.verschoven(scene) and scene.get("sj_gesneden_model") == ob.name
@@ -219,7 +231,9 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         inst.uitslag = ""  # the panel shows the live result of the pieces
         scene["sj_klik_stappen"] = ", ".join(stappen)
         overlap = [s for s in stappen if s.startswith("parts of the model overlapped")]
-        voor = (overlap[0][0].upper() + overlap[0][1:] + ". ") if overlap else ""  # MoldForge: say what you changed
+        dicht = [s for s in stappen if s.endswith(("keeps its detail", "(voxel)"))]  # #569: which way it went
+        gezegd = (overlap or dicht)
+        voor = (gezegd[0][0].upper() + gezegd[0][1:] + ". ") if gezegd else ""  # MoldForge: say what you changed
         self.report({"INFO"} if goed else {"WARNING"}, f"{voor}{hoofd}. {detail}")
         return {"FINISHED"}
 

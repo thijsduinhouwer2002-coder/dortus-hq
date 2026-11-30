@@ -1,5 +1,12 @@
 # Click Cuts changelog
 
+## 1.1.10
+- New: a small film button after Draw cut and Cut piece opens a short video that shows how to draw your own cut. It only opens your browser when you click it.
+- Better: an open model (like Suzanne with her open eyes) is now closed by filling only its holes, so it keeps all its detail: sharp edges, letters and fingers stay as they were. Only when that is not enough (a broken mesh) does Click Cuts make a voxel copy, as before. The panel says which way it went, like "4 holes closed, the model keeps its detail".
+
+## 1.1.9
+- Better: if you click a text, curve or other object that is not a mesh (like a name sign or a logo), the panel now says so, like "This is text, not a mesh", and gives a Convert to mesh button. Before, Split to fit stayed grey and the panel said "Click your model in the viewport" while you had just clicked it.
+
 ## 1.1.8
 - Fixed: a model you scaled or mirrored in Object Mode (like S 0.5 or S X -1) without applying the scale now splits the same as any other model. Before, an open model scaled this way came out as two almost empty parts without pins, and a mirrored model lost its pins.
 

@@ -30,3 +30,21 @@ Gemeten op Suzanne 398 x 240 x 287 mm, printer A1 (GEZIEN, log van beide runs):
 
 ## Niet getest
 Draw cut met de muis (zit in de e2e), Blender 5.x lokaal (de CI doet 5.3.0), en de koop zelf op Gumroad (achter inloggen).
+
+## Deel 3: wat een koper nog meer aanklikt (`kopersreis_deel3.py`, zo 29 nov ±19:30 NL, 1.1.8 van main)
+Blender 4.2.23 LTS, achtergrond, schone gebruikersmap, printer A1 (GEZIEN, log van de run).
+
+| Stap | 1.1.8 |
+|---|---|
+| Halve figuur met Mirror-modifier niet toegepast | GOED, zelfde stukken en volume als de hele figuur (6.771.282 tegen 6.771.285 mm³) |
+| Halve bol 300 mm met Solidify 3 mm niet toegepast | GOED, 4 stukken; melding "too small for a pin ... Glue this joint" (wand 2,5 mm) |
+| Model nog in Edit Mode | GOED, 4 stukken |
+| Scene in inches, model ±12 inch | GOED, 2 stukken van 152 x 183 x 218 mm, 4 pennen |
+| Model onder een empty met schaal 100 en rotatie X 90 (GLB/FBX-import) | GOED, maat 398 x 240 x 287 mm, 4 stukken |
+| Twee losse figuren geselecteerd | GOED, alleen de actieve wordt gesneden en het paneel noemt die vooraf |
+| Gekoppelde kopie (Alt+D) | GOED, de andere kopie blijft heel |
+| **3D-tekst (naambord, logo)** | **DREMPEL: Split to fit grijs en het paneel zegt "Click your model in the viewport", terwijl de koper de tekst net aanklikte** |
+
+**Fix 1.1.9 (tak `claude/click-cuts-1.1.9`):** bij een tekst, curve, surface of metaball zegt het paneel "This is text, not a mesh" (of "a curve", ...) met een knop Convert to mesh (de gewone Blender-knop Object > Convert > Mesh). Het rechtsklikmenu zegt bij een grijze regel hetzelfde. Na de knop geeft Split to fit stukken (tekst 423 mm breed: 2 stukken, GEZIEN). Nieuwe e2e-toetsen: `toetsen_extra.tekst_geen_mesh` en een paneelfoto `paneel-tekst.png` (`scherm_paneel.py ... tekst`). Lokaal in 4.2.23: 0 FOUT, paneelfoto gezien.
+
+Niet getest in deel 3: Ctrl+Z na Split to fit (undo staat uit in de achtergrond van Blender).

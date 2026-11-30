@@ -41,10 +41,19 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             rij.prop(inst, "eigen_y", text="Y")
             rij.prop(inst, "eigen_z", text="Z")
         model = in_een_klik.kies_model(context)
-        if model is None:  # issue #69: say why Split to fit is grey, instead of a grey button alone
+        geen_mesh = in_een_klik.geen_mesh_tekst(context) if model is None else None
+        if geen_mesh:  # #529: a text or curve was clicked; name it and give the one button that fixes it
+            layout.label(text=geen_mesh, icon="INFO")
+            layout.operator("object.convert", text="Convert to mesh", icon="MESH_DATA").target = "MESH"
+        elif model is None:  # issue #69: say why Split to fit is grey, instead of a grey button alone
             layout.label(text=in_een_klik.GEEN_MODEL, icon="RESTRICT_SELECT_OFF")
         elif model.type == "MESH":
             layout.label(text=in_een_klik.model_tekst(model.name, len(model.data.polygons)), icon="MESH_DATA")
+            if model.get("sj_dicht_weg"):  # #569: say which way the closed copy was made, in plain words
+                weg = model["sj_dicht_weg"]
+                kol = layout.column(align=True)
+                for deel in weg.split(", "):  # two short lines: one was cut off (#582 photo)
+                    kol.label(text=deel[0].upper() + deel[1:], icon="BLANK1")  # keuring #595 K1: each line a capital
         rij = layout.row()
         rij.scale_y = 2.0
         # depress: the only highlighted button, so the eye lands here first (keuring C2)
@@ -79,9 +88,12 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                 vak.label(text="Split to fit again")
         if uit and any(o.get("sj_stuk") for o in scene.objects):
             # issue #208: choose where a piece is cut, right under the result (not hidden in More settings)
-            rij = layout.row(align=True)
+            buiten = layout.row()
+            rij = buiten.row(align=True)
             rij.operator("split_joints.vrije_snede_tekenen", text="Draw cut", icon=icoon("GREASEPENCIL", "LINE_DATA"))
             rij.operator("split_joints.vrije_snede", text="Cut piece", icon="MOD_BOOLEAN")
+            # #582, keuring #595 M1: the video button stands apart after the work steps, so it is not read as "run"
+            hulp.video_knop(buiten.row())
             if vrije_snede.stuk_van(context)[1] is not None:  # keuring #212 K1: the other part, without R 180
                 layout.operator("split_joints.vrije_snede_om", text="Flip side", icon=icoon("ARROW_LEFTRIGHT", "UV_SYNC_SELECT"))
         if uit:

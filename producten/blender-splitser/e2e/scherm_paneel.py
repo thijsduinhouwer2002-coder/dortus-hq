@@ -14,6 +14,8 @@ uitmap, zip_pad, blend = args[0], args[1], args[2]
 # keuring #409 M1: "nooit" = Blender started without a file (never saved .blend), one picture of the lines
 # under Export parts, then quit
 NOOIT = len(args) > 3 and args[3] == "nooit"
+# #529 deel 3: "tekst" = a 3D text is the active object, one picture of the line and the Convert to mesh button
+TEKST = len(args) > 3 and args[3] == "tekst"
 os.makedirs(uitmap, exist_ok=True)
 DOEL = "Click Cuts"
 staat = {"stap": 0, "pogingen": 0}
@@ -82,6 +84,17 @@ def klaarzetten():
         bpy.ops.view3d.view_orbit(angle=0.5, type="ORBITUP")
         bpy.ops.view3d.view_orbit(angle=0.6, type="ORBITLEFT")
         bpy.ops.view3d.view_all()
+    if TEKST:
+        for o in list(s.objects):
+            bpy.data.objects.remove(o)
+        stukken = []  # the removed pieces may not be read again (ReferenceError in the log line below)
+        s.split_joints.bron = ""
+        bpy.ops.object.text_add()
+        t = bpy.context.active_object
+        t.data.body, t.data.extrude, t.scale = "SIGN", 0.08, (200.0, 200.0, 200.0)
+        t.select_set(True)
+        with bpy.context.temp_override(window=venster, area=gebied, region=hoofd):
+            bpy.ops.view3d.view_all()
     log(f"klaar: {len(stukken)} stukken, statussen {[o.get('sj_status') for o in stukken]}")
 
 
@@ -108,7 +121,7 @@ def stap():
         if staat["stap"] == 1:
             if tabblad():
                 log("TABBLAD OK")
-                staat["stap"] = 20 if NOOIT else 2
+                staat["stap"] = 20 if NOOIT else 90 if TEKST else 2
                 return 1.5
             if staat["pogingen"] > 14:
                 log("PANEEL FOUT: tabblad Click Cuts niet actief")
@@ -127,6 +140,16 @@ def stap():
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = regel and os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL NIET OPGESLAGEN OK' if ok else 'PANEEL NIET OPGESLAGEN FOUT'} {pad}")
+            bpy.ops.wm.quit_blender()
+            return None
+        if staat["stap"] == 90:
+            import importlib
+            kik = importlib.import_module("bl_ext.user_default.click_cuts.in_een_klik")
+            regel = kik.geen_mesh_tekst(bpy.context)
+            pad = os.path.join(uitmap, "paneel-tekst.png")
+            subprocess.run(["import", "-window", "root", pad], capture_output=True)
+            ok = regel == "This is text, not a mesh" and os.path.exists(pad) and os.path.getsize(pad) > 20000
+            log(f"{'PANEEL TEKST OK' if ok else 'PANEEL TEKST FOUT'} {regel!r} {pad}")
             bpy.ops.wm.quit_blender()
             return None
         if staat["stap"] == 2:

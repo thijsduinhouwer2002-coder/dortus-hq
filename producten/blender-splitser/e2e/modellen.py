@@ -46,8 +46,27 @@ def doos(dx, dy, dz, naam="Box"):
     return _object(naam, bm)
 
 
+def doos_kapot(dx, dy, dz, naam="Broken box"):
+    """Box with the top face gone (a hole) and a loose fin on a bottom edge (an edge with 3 faces): filling the hole
+    alone does not make it watertight, so Make watertight must fall back to the voxel copy (#569). No voxel."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bm.transform(Matrix.Translation((0, 0, dz / 2)) @ Matrix.Diagonal((dx, dy, dz, 1.0)))
+    bm.faces.ensure_lookup_table()
+    boven = max(bm.faces, key=lambda f: f.calc_center_median().z)
+    bm.faces.remove(boven)
+    rand = min((e for e in bm.edges if not e.is_boundary),
+               key=lambda e: (sum(v.co.z for v in e.verts), -abs(e.verts[0].co.x - e.verts[1].co.x)))
+    a, b = rand.verts
+    c = bm.verts.new((b.co.x, b.co.y - dy * 0.3, b.co.z))
+    d = bm.verts.new((a.co.x, a.co.y - dy * 0.3, a.co.z))
+    bm.faces.new((a, b, c, d))
+    return _object(naam, bm)
+
+
 def suzanne_open(breedte):
-    """Suzanne as Blender makes her: not watertight (open eyes and edges with more than 2 faces). No voxel."""
+    """Suzanne as Blender makes her: not watertight, 4 open loops at the eyes (42 open edges, no edge with more than
+    2 faces, GEZIEN in 4.2 for #569). No voxel."""
     bm = bmesh.new()
     bmesh.ops.create_monkey(bm)
     ob = _object("Suzanne open", bm)

@@ -36,7 +36,7 @@ def main():
             fouten.append(f"changelog 1.1.0 heeft {len(uit_log)} regels (hooguit 5)")
 
     # 2b. blok "What's new in 1.1.1" op de plakkaart (deel 4b) = kop 1.1.1 van de changelog (28 nov, #386)
-    m11 = re.search(r"## 1\.1\.1[^\n]*\n(.*?)\n## ", log, flags=re.S)
+    m11 = re.search(r"## 1\.1\.1(?!\d)[^\n]*\n(.*?)\n## ", log, flags=re.S)
     kaart = (HIER / "plak-laatste-meter.md").read_text()
     b11 = re.search(r"```\nWhat's new in 1\.1\.1\n(.*?)\n\n", kaart, flags=re.S)
     if m11 and b11:
@@ -55,13 +55,13 @@ def main():
         fouten.append("kop 1.1.2 in de changelog, maar geen blok What's new in 1.1.2 op de plakkaart")
 
     # 2d. deel 6 (29 nov, #422 #456 #496): één blok "What's new in 1.1.6" tot en met 1.1.1, elk stuk = de changelog
-    b6 = re.search(r"```\n(What's new in 1\.1\.8\n.*?)```", kaart, flags=re.S)
+    b6 = re.search(r"```\n(What's new in 1\.1\.10\n.*?)```", kaart, flags=re.S)
     if not b6:
-        fouten.append("geen blok What's new in 1.1.8 (deel 6) op de plakkaart")
+        fouten.append("geen blok What's new in 1.1.10 (deel 6) op de plakkaart")
     else:
-        stukken = dict(re.findall(r"What's new in (1\.1\.\d)\n(.*?)(?:\n\n|\Z)", b6.group(1), flags=re.S))
-        for v in ["1.1.8", "1.1.7", "1.1.6", "1.1.5", "1.1.4", "1.1.3", "1.1.2", "1.1.1"]:
-            mv = re.search(r"## " + re.escape(v) + r"[^\n]*\n(.*?)\n## ", log, flags=re.S)
+        stukken = dict(re.findall(r"What's new in (1\.1\.\d+)\n(.*?)(?:\n\n|\Z)", b6.group(1), flags=re.S))
+        for v in ["1.1.10", "1.1.9", "1.1.8", "1.1.7", "1.1.6", "1.1.5", "1.1.4", "1.1.3", "1.1.2", "1.1.1"]:
+            mv = re.search(r"## " + re.escape(v) + r"(?!\d)[^\n]*\n(.*?)\n## ", log, flags=re.S)
             uit_log = [r for r in mv.group(1).splitlines() if r.strip()] if mv else None
             if uit_log != stukken.get(v, "").strip().splitlines():
                 fouten.append(f"deel 6: blok What's new in {v} wijkt af van CHANGELOG.md {v}")

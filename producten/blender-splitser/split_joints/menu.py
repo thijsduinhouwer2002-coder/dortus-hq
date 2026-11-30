@@ -77,7 +77,8 @@ class SPLIT_JOINTS_OT_split_to_fit_menu(bpy.types.Operator):
             cls.poll_message_set(GEEN_KEUZE)
             return False
         if in_een_klik.kies_model(context) is None:
-            cls.poll_message_set(GEEN_KEUZE)
+            geen_mesh = in_een_klik.geen_mesh_tekst(context)  # #529: say what is wrong with what they clicked
+            cls.poll_message_set(f"{geen_mesh}: use Object > Convert > Mesh first" if geen_mesh else GEEN_KEUZE)
             return False
         return True
 
