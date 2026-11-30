@@ -10,10 +10,65 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 3 | Eigen beweegbare figuren als STL op onze Gumroad | Z2 | `kansen-2.md`, kans 1 |
 | 3 | Zachte fysica, jiggle en veerbotten (herhaalmeting) | Z1 | hieronder, kans 2 |
 | 3 | Abonnement met verkooplicentie voor doorverkopers (merchant tier) | Z2 | `kansen-2.md`, kans 4 |
+| 3 | Beweegbare skeletten uit vrije museumscans op ons Printables-account | Z2 | `kansen-2.md`, kans 5 |
 | 2 | Gewichten en skinning herstellen (herhaalmeting) | Z1 | hieronder, kans 1 |
 | 2 | Printbare STL-pakketten in onze Superhive-winkel | Z2 | `kansen-2.md`, kans 2 |
 | 2 | Riggen plus kant-en-klare animaties (Mixamo in Blender) | Z1 | hieronder, kans 3 |
 | 2 | Uitvouwen naar bouwplaat voor papier en schuim (Pepakura in Blender) | Z1 | hieronder, kans 4 |
+| 2 | Printtexturen in Blender (Surface Lab; buiten Blender gratis BumpMesh) | Z1 | hieronder, kans 5 |
+
+---
+
+## Kans 5: printtexturen in Blender, een echt reliëf (hout, leer, ruitjes, kristal) op een printmodel, "Surface Lab" (ma 30 nov, run ±21:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: bijvangst van Zoeker 2 (kans 2): op Superhive kopen printers gereedschap, en Surface Lab (printtexturen) haalde 200+ in 7 maanden met een maker zonder publiek. Nagekeken: niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of `kansen-2.md`; de Afkijker bekeek Surface Lab alleen voor de winkelpagina en de uitlegvideo's (`platformen/ideeen/afkijken-2-2026-11-21/doorlopend/2026-11-24-doublegum-surface-lab.md`), en reliëf uit een plaatje viel al af op 16 nov (`platformen/blender-2/onderzoek-kandidaten.md`, idee 4). Uitkomst: de vraag naar texturen op prints is enorm, maar die ligt buiten Blender, en daar is sinds april 2026 een gratis, open en zeer goed bijgewerkt hulpmiddel van een van de grootste printkanalen. In Blender verkoopt precies één betaald product, en dat staat nu in de uitverkoop.
+
+### Hoe gemeten (GEZIEN, 30 nov ±21:25 tot 21:32 NL)
+- Superhive-zoekopdracht voor "3d print texture", "surface texture", "knurl", "displacement", "fuzzy skin", "texture pattern", "tileable displacement", "voronoi", "lattice" en "pattern generator", pagina 1 tot 5: 866 verschillende producten, van elk de productpagina gelezen met de scripts van kans 1 (4 tegelijk; 43 pagina's gaven niets terug). Data: `onderzoek/zoeker/data/superhive-printtextuur-zoek-2026-11-30.jsonl`. Daarvan noemen 41 zowel printen als textuur, reliëf of patroon in kop of omschrijving. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- extensions.blender.org: zoekwoorden "3d print", "texture", "fuzzy", "displacement", "knurl", "surface".
+- Gumroad-zoek-API: "3d print texture blender", "texture stl", "fuzzy skin". Buiten Blender: bumpmesh.com en de blog van CNC Kitchen. Blender Artists gaf geen JSON terug; niet omzeild. GitHub van BumpMesh viel buiten de toegang van deze run; niet omzeild.
+
+### De vraag
+- **Buiten Blender groot** (DERDEN): [BumpMesh](https://bumpmesh.com) van CNC Kitchen (Stefan Hermann), gratis in de browser, open (AGPL), sinds april 2026. Op 11 juli schrijft hij: "Almost half a million people watched the video, tens of thousands tried it out, and hundreds of comments, emails, issues, and pull requests" ([blog](https://www.cnckitchen.com/blog/half-a-million-views-later-bumpmesh-is-way-better)). Zijn eigen doel: textuur op een print "without having to learn Blender". Sinds juli kan het STEP en 3MF, controle van de mesh, remeshen, overhangbescherming, lagen van texturen, logo's één keer plaatsen.
+- **En nu ook in de slicer** (GEZIEN eerder, `platformen/ideeen/grotere-markt-2026-12/route-b.md`): "BumpMesh Textures" was eind november de snelst groeiende plugin in de nieuwe plugin-hub van OrcaSlicer, +2.283 abonnees in 7 dagen, meer dan elke andere.
+- **In Blender klein** (GEZIEN, Superhive): van de 41 printtextuur-producten halen er 4 echte printgereedschappen 100+: [Bildeform](https://superhivemarket.com/products/bildeform) (reliëf, al eerder afgewezen) 500+, [Surface Lab](https://superhivemarket.com/products/surface-lab) 200+, [Lattice Generator for 3D Printing](https://superhivemarket.com/products/lattice-generator-for-3d-printing) 100+, en de render-shaders "3D Print Shaders" 300+ (laat iets eruitzien als een print, maakt geen print). De tweede printtextuur-add-on, [3D Printable Surface Texture](https://superhivemarket.com/products/3d-printable-surface-texture) van anthromod ($20), staat na ruim een jaar op 10; Engraver ($12) ook op 10. Nieuw sinds november: Knurl & Knob Maker ($12, 23 dagen) en Maker Generators Bundle ($44, 18 dagen), beide 0 tot 9.
+- **Gumroad** (DERDEN, zoek-API): geen enkele textuur-voor-print-add-on met ratings. Wel kleurprinten uit Blender (ColorStack $20, 3 ratings; Full Color Halftone $15, 2 ratings; Mural $29, 0).
+- **Extensions** (GEZIEN): bij de zes zoekwoorden geen gratis add-on die een printtextuur maakt. Gratis in Blender zelf: Tissue (patronen op een oppervlak) en geometry nodes met een displace; dat vraagt kennis.
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen of gebruik | Laatste update | Wat het is |
+|---|---|---|---|---|
+| [BumpMesh](https://bumpmesh.com) (CNC Kitchen, buiten Blender) | gratis, open | ±500.000 kijkers, "tens of thousands" gebruikers (DERDEN); plugin in OrcaSlicer +2.283 in 7 dagen | juli 2026 grote update, daarna door (GOK op de blog) | STL, OBJ, 3MF, STEP erin, textuur uit een bibliotheek of eigen plaatje, maskers op hoek, alles in de browser |
+| [Surface Lab](https://superhivemarket.com/products/surface-lab) (DoubleGum, één maker) | $20, nu $13 in de uitverkoop | 200+, 5 ratings, gemiddeld 5 | 8 maanden oud, Blender 5.0 tot 5.2 | elke naadloze textuur als reliëf, 30+ meegeleverd, slepen en loslaten, geen UV nodig |
+| [Lattice Generator for 3D Printing](https://superhivemarket.com/products/lattice-generator-for-3d-printing) (anthromod) | $60 | 100+, 4 ratings | ±2 jaar oud | roosters en vulpatronen in een model |
+
+Grote speler: ja. CNC Kitchen is een van de grootste printkanalen op YouTube (GOK op de 500.000 kijkers van één video) en geeft het gratis weg, nu ook in de slicer. Binnen Blender is Surface Lab de enige die verkoopt, en hij zakt al in prijs.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** De koper van een printtextuur hoeft Blender niet meer te openen: BumpMesh doet het gratis in de browser en in OrcaSlicer. De kleine groep die het in Blender wil, heeft Surface Lab (5 van 5 sterren) voor $13. Wij kennen meshes bewerken, maar displace op een printmodel is geen moeilijk vak; het werk zit in de bibliotheek van texturen en in printfoto's, en die hebben wij niet (geen printer, regel 5).
+
+### Hoe we de kopers bereiken
+- Gratis Click Joints op Extensions: 502 downloads (GEZIEN, 30 nov, [pagina](https://extensions.blender.org/add-ons/click-joints/)). YouTube ±9.400 weergaven totaal (GEZIEN, bord). Dat zijn mensen die in Blender printen: de goede groep, maar klein.
+- Op Superhive staat Surface Lab op plek 1 voor "3d print" en "texture 3d print" (GEZIEN 24 nov, Afkijker); wij zouden daaronder komen.
+- Wie texturen zoekt, vindt op YouTube eerst de BumpMesh-video met ±500.000 kijkers (DERDEN). Daar komen wij niet tussen. GOK: met wat we hebben bereiken we in 3 maanden 200 tot 500 Blender-printers die dit zoeken.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een add-on op het niveau van Surface Lab (displace met remesh, 30 naadloze texturen, maskers, export). Kan binnen 2 weken, maar zonder printfoto's staat de winkelpagina niet naast die van Surface Lab of BumpMesh.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $80 (0 tot 9 verkopen keer $13 keer 0,7, zoals anthromod en Engraver die in een jaar op 10 bleven).
+- Midden: $170 (20 verkopen keer $12 keer 0,7; Surface Lab haalde ±30 per maand als enige, wij zouden de tweede zijn).
+- Hoog: $630 (60 verkopen keer $15 keer 0,7; alleen als we Surface Lab inhalen op Superhive, met 5 van 5 sterren en een prijs van $13 tegenover ons).
+
+### Stopregel
+Dood zolang BumpMesh gratis is en in OrcaSlicer zit. Opnieuw kijken als (a) BumpMesh stopt of betaald wordt, of (b) Surface Lab vóór half februari 2027 van 200+ naar 500+ gaat (één curl), wat zou laten zien dat de Blender-groep groeit ondanks de gratis tool, of (c) kopers van Click Cuts of Pro om textuur op de delen vragen (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de lat van Click Cuts en Pro:** BumpMesh doet wat wij missen bij elke import: een snelle mesh-check met uitleg ("BumpMesh can't repair it for you, but at least you know before texturing why the result is going to look bad") en remeshen tegen naaldvormige driehoeken. En een update-venster dat bij openen laat zien wat er nieuw is. Voor de Afkijker; €0.
+- **Verhaal voor de Verspreider:** CNC Kitchen bouwde in 3 maanden een open project met honderden bijdragen door één video, een gratis tool en elke week iets nieuws. Hetzelfde patroon als Papercraft Pro (kans 4) en pamir-bal (kans 2). Wat hij erbij krijgt: steun via "support the project" en een groter kanaal, geen verkoop.
+- **Kleurprinten vanuit Blender** is een opkomend hoekje op Gumroad (ColorStack, Full Color Halftone, Mural, alle 2026, 0 tot 3 ratings). Te klein en te jong om te meten; volgende week nog eens kijken met dezelfde zoekopdracht.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (866 stuks), extensions.blender.org zoekpagina's en `/add-ons/click-joints/`, Gumroad-zoek-API `gumroad.com/products/search`, `bumpmesh.com`, `cnckitchen.com/blog/half-a-million-views-later-bumpmesh-is-way-better` (alle met curl, 30 nov ±21:25 tot 21:32 NL). Blender Artists gaf geen JSON terug; GitHub van BumpMesh buiten de toegang van deze run; beide niet omzeild.
 
 ---
 
