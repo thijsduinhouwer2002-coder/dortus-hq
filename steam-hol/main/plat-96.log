@@ -1,27 +1,28 @@
-HOL balk gestart, pid 3932, hoogte 96
+HOL balk gestart, pid 3484, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1796003754
+HOL zaad 1796025366
 HOL balk aan
 HOL grond zacht
 HOL plat zonder regel (2 keer gemeld)
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Teun)
-HOL held binnen: Teun
+HOL begin: vallen (Merel)
+HOL held binnen: Merel
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Teun says this is a quick one.
+HOL kroniek 2.5 (wacht 0.5): Merel climbs into your hole.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Teun says this is a quick one.
-HOL kroniek 7.0 (wacht 0.0): Teun took the short way down. +9
+HOL leven stofje t=5.8 x=184 y=26
+HOL kroniek zelfde held vervangen: Merel climbs into your hole.
+HOL kroniek 7.0 (wacht 0.0): Merel left gold and one boot. +9
 HOL zicht 7.0 0
-HOL begin: vluchten (Rik)
-HOL held binnen: Rik
-HOL zicht 8.6 1
+HOL begin: vluchten (Mara)
+HOL held binnen: Mara
+HOL zicht 7.3 1
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
-HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=2952
-HOL kroniek vervallen 11.6: Rik read about you in a tavern.
-HOL leven goudstof t=14.0 x=324 y=30
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=610
+HOL kroniek 9.5 (wacht 2.6): First hero in the pit!
+HOL meting t=10 beelden=149 helden=1 hol_vast=3 langste_ms=133 script_ms=3123
+HOL kroniek vervallen 10.4: Mara knocks first. Polite.
+HOL leven mot t=19.5 x=184 y=26
+HOL meting t=20 beelden=121 helden=1 hol_vast=3 langste_ms=83 script_ms=662
 HOL einde na 24 s, fps=12, goud=29, terugkomers=0

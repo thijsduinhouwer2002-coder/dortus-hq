@@ -1,8 +1,8 @@
-HOL balk gestart, pid 7264, hoogte 200
+HOL balk gestart, pid 4144, hoogte 200
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=200 schaal=5 spelpixels=204x40 venster=(1024, 200) pos=(0, 520) held=res://systemen/held.gd
-HOL zaad 1796004078
+HOL zaad 1796025698
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=-1
@@ -12,7 +12,6 @@ HOL zicht 2.1 1
 HOL kroniek 2.5 (wacht 0.5): Femke climbs into your hole.
 HOL uitleg stap 1 t=4.0 
 HOL kroniek zelfde held vervangen: Femke climbs into your hole.
-HOL kroniek 4.7 (wacht 0.0): Femke will not be leaving. +9
+HOL kroniek 4.7 (wacht 0.0): Femke stays forever. +9
 HOL zicht 4.8 0
-HOL leven stofje t=5.2 x=40 y=26
 HOL einde na 6 s, fps=24, goud=29, terugkomers=0
