@@ -273,3 +273,6 @@ Nieuwe gebruiker krijgt 0.1.1 (GEZIEN); gebruik in één keer goed (Good fit, 2 
 
 ## 30 nov 2026 ±15:20 NL, Iris (eigen logboek): Hol 2.0 proef d35eb8b, thema in de hele kamer (#655)
 Leuk 8, duidelijk 8, aandacht 8, mooi 8 op ware maat en 8,5 op 2x (GOK; was 8 en 8), 0 SCRIPT ERROR, 120 beelden per 10 s, echte klik kwam aan (GEZIEN). Bibliotheek en spinnenkamer lezen nu van ver. Voor een 9: 2 van 13 kamers nog leeg, gelijke thema's staan als stempel naast elkaar, kale aarde. Blinde test `hats-speelscherm-hol2-d35eb8b` gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-30-hol2-d35eb8b-thema-kamer.md`.
+
+## 30 nov 2026 ±17:20 NL, Iris (eigen logboek): kopersreis testblok en teststrip Pro naast Cleave (#659, dicht)
+Testblok nu in de Printables-zoek, wel 0 downloads en AI-vinkje aan (GEZIEN); #607 nog niet geplakt. Blender-versie op Gumroad pas bij woord 339 (Click Cuts) en 162 (Pro), vak met gegevens leeg; Cleave zet het naast de knop (GEZIEN). Strip naar Pro: 3 versies zonder voorkeuze. Thingiverse niet gezien (403). Nieuw: #670, #671. Verslag `producten/blender-splitser/keuring-iris/2026-11-30-kopersreis-testblok-en-strip.md`.
