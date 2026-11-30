@@ -118,3 +118,21 @@ static func toets(t, k, _lus) -> void:
 		if S.thema_n.get(ki, 0) < 3:
 			dun2.append("%s kamer %d: %d" % [st2, ki, S.thema_n.get(ki, 0)])
 	t.ok(n2 > 0 and dun2.is_empty(), "sier: bibliotheek en spinnenkamer minstens 3 themastukken (%d kamers; te dun: %s)" % [n2, ", ".join(dun2)])
+	# Iris #655 punt 1 en 2: geen lege kamer meer (alleen de troonkamer mag zonder eigen stuk), en komt een thema
+	# twee keer terug in één strook, dan staat het de tweede keer aan de andere kant (geen stempel)
+	var leeg := []
+	var stempel := []
+	var kant := {}
+	for ki in k.kamers.size():
+		var km3: Dictionary = k.kamers[ki]
+		if km3.niveau > k.open_tot:
+			continue
+		var p3: Dictionary = S.plek_stuk(k, ki)
+		var troonkamer: bool = km3.niveau == k.troon_niveau and km3.x1 > k.troon_x - 40
+		if not p3.vrij and not troonkamer:
+			leeg.append(str(ki))
+		if p3.vrij:
+			if kant.has(p3.stuk) and kant[p3.stuk] == p3.links and not p3.get("geschoven", false):
+				stempel.append("%s kamer %d" % [p3.stuk, ki])
+			kant[p3.stuk] = p3.links
+	t.ok(leeg.is_empty() and stempel.is_empty(), "sier: elke open kamer een eigen stuk (leeg: %s) en een thema dat terugkomt staat gespiegeld (stempel: %s)" % [", ".join(leeg), ", ".join(stempel)])

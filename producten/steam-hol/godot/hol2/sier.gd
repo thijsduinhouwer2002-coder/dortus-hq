@@ -202,17 +202,34 @@ static func _vrij(k, x: int, w: int, v: int) -> bool:
 	for p in k.plekken:
 		if p.niveau == v and x + w > p.x - 3 and x < p.x + k.PLEK + 3:
 			return false
-	return x > 2 and x + w < k.troon_x - 20
+	# Iris #655: de troon staat op één verdieping; daarboven en -onder mag de kamer tot de rand gevuld worden
+	return x > 2 and (x + w < k.troon_x - 20 or v != k.troon_niveau) and x + w < k.breed - 2
 
 # waar het eigen stuk van kamer ki staat; ook gebruikt door de toets (hol2_sier.gd)
 static func plek_stuk(k, ki: int) -> Dictionary:
 	var kam: Dictionary = k.kamers[ki]
 	var stuk: String = STUK[ki % STUK.size()]
 	var w: int = BREED[stuk]
-	var links: bool = ki % 2 == 0
+	# Iris #655 punt 2: hetzelfde thema komt pas na 8 kamers terug, en dan gespiegeld (stuk aan de andere kant),
+	# zodat twee bibliotheken in één strook geen stempel zijn
+	var links: bool = (ki % 2 == 0) != (int(ki / STUK.size()) % 2 == 1)
+	var vrij_op := func(xx: int) -> bool: return _lad_vrij(k, xx, w, kam.niveau) if stuk == "spin" else _vrij(k, xx, w, kam.niveau)
 	var x: int = kam.x0 + 16 if links else kam.x1 - 16 - w
-	var vrij: bool = _lad_vrij(k, x, w, kam.niveau) if stuk == "spin" else _vrij(k, x, w, kam.niveau)
-	return {"stuk": stuk, "x": x, "w": w, "links": links, "vrij": vrij}
+	if vrij_op.call(x):
+		return {"stuk": stuk, "x": x, "w": w, "links": links, "vrij": true, "geschoven": false}
+	# Iris #655 punt 1: geen lege kamer meer. Staat een ladder of bouwplek in de weg, schuif het stuk naar het midden
+	# (tot 40 px), en lukt dat niet, probeer de andere kant
+	var m := int((kam.x0 + kam.x1) / 2.0)
+	for kant in [links, not links]:
+		var xx: int = kam.x0 + 16 if kant else kam.x1 - 16 - w
+		var stap := 0
+		while stap <= 40:
+			var binnen: bool = xx >= kam.x0 + 3 and xx + w <= kam.x1 - 3 and (xx + w <= m + 12 if kant else xx >= m - 12)
+			if binnen and vrij_op.call(xx):
+				return {"stuk": stuk, "x": xx, "w": w, "links": kant, "vrij": true, "geschoven": true}
+			stap += 2
+			xx += 2 if kant else -2
+	return {"stuk": stuk, "x": x, "w": w, "links": links, "vrij": false, "geschoven": false}
 
 static func _r(x: int, y: int, w: int, h: int, kl: Color) -> void:
 	doek.draw_rect(Rect2(x, y, w, h), kl)
@@ -304,7 +321,7 @@ static func _stuk(k, stuk: String, x: int, v: int) -> void:
 # Per thema: [naam, breedte, op de wand (true) of de vloer]
 const THEMA := {
 	"bed": [["kastje", 7, false], ["kleed", 18, false], ["lijst", 9, true]],
-	"schat": [["munten", 7, false], ["kandelaar", 5, false], ["munten2", 9, false]],
+	"schat": [["munten", 7, false], ["kandelaar", 5, false], ["munten2", 9, false], ["beker", 7, true]],
 	"kookpot": [["tafel", 15, false], ["potten", 13, true], ["zak", 6, false]],
 	"boeken": [["stoel", 9, false], ["perkament", 10, true], ["lessenaar", 9, false], ["kast2", 15, false], ["globe", 7, false], ["stapel", 7, false]],
 	"harnas": [["speren", 9, false], ["schild", 9, true], ["helm", 6, false]],
@@ -316,6 +333,7 @@ const THEMA := {
 static func _thema(k, stuk: String, pl: Dictionary, kam: Dictionary, y0: int, vloer: int, hal: bool) -> int:
 	var n := 0
 	var m := int((kam.x0 + kam.x1) / 2.0)
+	var gezet := []
 	var rand_x: int = pl.x + pl.w + 4 if pl.links else pl.x - 4
 	if stuk == "spin":   # het web hangt bovenin; op de vloer eronder is nog plek
 		rand_x = pl.x if pl.links else pl.x + pl.w
@@ -325,7 +343,7 @@ static func _thema(k, stuk: String, pl: Dictionary, kam: Dictionary, y0: int, vl
 		# Daan #631: staat er een ladder of bouwplek in de weg, schuif dan verder (tot 40 px), maar blijf aan de kant van het stuk
 		# alleen in bibliotheek en spinnenkamer, de andere zes blijven zoals Daan ze goedkeurde. Een stuk aan de wand hangt
 		# boven de bouwplek, dus daar telt alleen de ladder.
-		var los: bool = stuk in ["boeken", "spin"]
+		var los: bool = true   # Iris #655: overal schuiven als iets in de weg staat (was alleen bibliotheek en spinnenkamer)
 		if not los:
 			if x < kam.x0 + 3 or x + w > kam.x1 - 3 or not _vrij(k, x, w, kam.niveau):
 				continue
@@ -341,9 +359,32 @@ static func _thema(k, stuk: String, pl: Dictionary, kam: Dictionary, y0: int, vl
 		if hal and d[2] and (x + w > m - 33 if pl.links else x < m + 33):   # niet tegen de hoge vlaggen van de hal
 			continue
 		_klein(d[0], x, y0, vloer)
+		gezet.append(d[0])
 		n += 1
 		if not d[2] or stuk == "spin":
 			rand_x += (w + 3) if pl.links else -(w + 3)
+	# Iris #655: in een smalle kamer staat de bouwplek vlak naast het stuk; zet wat niet paste dan tussen stuk en muur
+	var genoeg := 3 if stuk in ["boeken", "spin"] else 2
+	if n < genoeg:
+		var gx0: int = kam.x0 + 3 if pl.links else pl.x + pl.w + 2
+		var gx1: int = pl.x - 2 if pl.links else kam.x1 - 3
+		for d in THEMA[stuk]:
+			var w: int = d[1]
+			if n >= genoeg or d[0] in gezet or gx1 - gx0 < w:
+				continue
+			var x: int = gx1 - w if pl.links else gx0   # tegen het stuk aan, en schuif naar de muur als er een ladder staat
+			var vrij_g := func(xx: int) -> bool: return _lad_vrij(k, xx, w, kam.niveau) if d[2] else _vrij(k, xx, w, kam.niveau)
+			while not vrij_g.call(x) and (x - 2 >= gx0 if pl.links else x + w + 2 <= gx1):
+				x += -2 if pl.links else 2
+			if not vrij_g.call(x):
+				continue
+			_klein(d[0], x, y0, vloer)
+			gezet.append(d[0])
+			n += 1
+			if pl.links:
+				gx1 = x - 2
+			else:
+				gx0 = x + w + 2
 	return n
 
 static func _klein(naam: String, x: int, y0: int, v: int) -> void:
@@ -365,6 +406,12 @@ static func _klein(naam: String, x: int, y0: int, v: int) -> void:
 			_r(x + 2, v - 3, 1, 1, Color8(255, 248, 210))
 			if naam == "munten2":
 				_r(x + 6, v - 5, 2, 2, Color8(230, 70, 80))   # een robijn op de hoop
+		"beker":   # Iris #655: plankje aan de wand met een gouden beker en een kroontje (past ook naast de troon)
+			var y := y0 + 20
+			_r(x, y, 7, 1, HOUT); _r(x, y + 1, 7, 1, HOUT_D); _r(x + 1, y + 2, 1, 1, HOUT_D)
+			_r(x + 1, y - 4, 3, 2, GOUD); _r(x + 2, y - 2, 1, 1, Color8(214, 164, 50)); _r(x + 1, y - 1, 3, 1, Color8(214, 164, 50))
+			_r(x + 1, y - 4, 1, 1, Color8(255, 248, 210))
+			_r(x + 5, y - 2, 2, 2, GOUD); _r(x + 5, y - 3, 1, 1, GOUD); _r(x + 6, y - 3, 1, 1, Color8(230, 70, 80))
 		"kandelaar":   # gouden kandelaar met drie kaarsen
 			_r(x, v - 1, 5, 1, Color8(214, 164, 50)); _r(x + 2, v - 8, 1, 7, Color8(214, 164, 50)); _r(x, v - 8, 5, 1, GOUD)
 			for cx in [x, x + 2, x + 4]:
