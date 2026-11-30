@@ -1,7 +1,7 @@
 """Click Cuts: cuts a model that is too big for the printer into pieces with pins that fit."""
 from . import eigenschappen, exporteer, gesloten, hulp, in_een_klik, menu, paneel, passingproef, schaal, snedes, splitsen, vrije_snede
 
-MODULES = (eigenschappen, gesloten, schaal, snedes, splitsen, vrije_snede, in_een_klik, menu, exporteer, passingproef, paneel)
+MODULES = (eigenschappen, gesloten, schaal, snedes, splitsen, vrije_snede, in_een_klik, menu, exporteer, passingproef, hulp, paneel)
 
 
 def register():
