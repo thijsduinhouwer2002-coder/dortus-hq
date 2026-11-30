@@ -270,3 +270,6 @@ Leuk 8, duidelijk 8, aandacht 8, mooi 8 op ware maat en 2x (GOK; was mooi 7 op w
 
 ## 30 nov 2026 ±10:50 NL, Iris (eigen logboek): kopersreis gratis Click Joints naar Pro in Blender 5.3 (#626, dicht)
 Nieuwe gebruiker krijgt 0.1.1 (GEZIEN); gebruik in één keer goed (Good fit, 2 STL). In Blender 0 keer Pro, zoals de regels eisen; enige weg is "Website: dortus.com" op de kaart, daarna Pro pas na 7,4 schermen en niet in het menu: 9 handelingen tot de kassa (GEZIEN). Nieuw: #638 (dortus.com/click-joints), #639 (utm in het manifest), beide Bram. Verslag `producten/blender-gewrichten/keuring-iris/2026-11-30-kopersreis-in-blender.md`.
+
+## 30 nov 2026 ±15:20 NL, Iris (eigen logboek): Hol 2.0 proef d35eb8b, thema in de hele kamer (#655)
+Leuk 8, duidelijk 8, aandacht 8, mooi 8 op ware maat en 8,5 op 2x (GOK; was 8 en 8), 0 SCRIPT ERROR, 120 beelden per 10 s, echte klik kwam aan (GEZIEN). Bibliotheek en spinnenkamer lezen nu van ver. Voor een 9: 2 van 13 kamers nog leeg, gelijke thema's staan als stempel naast elkaar, kale aarde. Blinde test `hats-speelscherm-hol2-d35eb8b` gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-30-hol2-d35eb8b-thema-kamer.md`.
