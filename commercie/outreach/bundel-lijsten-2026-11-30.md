@@ -1,10 +1,10 @@
 # Outreachbundel lijsten, ma 30 nov 2026 (issue #613)
 
-Door de Verspreider, ma 30 nov ±07:45 NL. 8 mails aan schrijvers van lijsten en gidsen met Blender-add-ons (voor 3D-printen of algemeen, 2026). Doel: een vermelding van de gratis Click Joints in een artikel dat al op Google staat; het aanbod is een gratis licentie voor Pro of Click Cuts om te testen.
+Door de Verspreider, ma 30 nov ±07:45 NL. 10 mails (8 in run 115, nr. 9 en 10 in run 116) aan schrijvers van lijsten en gidsen met Blender-add-ons (voor 3D-printen of algemeen, 2026). Doel: een vermelding van de gratis Click Joints in een artikel dat al op Google staat; het aanbod is een gratis licentie voor Pro of Click Cuts om te testen.
 
 **Grond:** vaste ja van Thijs voor outreach met een gratis code (`organisatie/besluiten.md` 28 nov 10:02; CLAUDE.md regel 4). Telt mee in het maximum van 10 per dag (besluit 29 nov 11:20). **Sjabloon:** `commercie/outreach/sjabloon-gratis-code.md`, variant voor redacties (geen vraag om review of vermelding van het betaalde product; wel het voorstel de gratis add-on op te nemen, want daar gaat het artikel over). Demo-regel en $0-regel uit de aanvulling van 29 nov staan er al in. **Keuring:** nakeuring Daan, issue "Keur: outreachbundel lijsten 2026-11-30".
 
-**Waarom 8 en niet 10:** de andere gevonden lijsten vallen af: All3DP, CG Cookie, BlendAtlas en Kitbash3D zijn met curl niet te lezen (Cloudflare), dus geen adres te zien; Concept Art Empire heet "2026" maar is van 2019 (modified_time); thehandymanhaven is een namaaklijst vol drakeneieren en polo's; Getly noemt alleen eigen winkelaanbod; 3S Farm en JLC3DP tonen geen adres; Team of Keys verkoopt licentiesleutels; BlenderNation, 80.lv en Blender Base Camp zijn al eerder benaderd. Liever 8 die passen dan 10 met opvulling.
+**Eerst 8, nu 10:** in run 116 kwamen Renderu (nieuws over gratis Blender-tools voor printen) en 3D Tech Valley (softwaregids, alleen formulier) erbij. Ook bekeken en afgevallen in run 116: 3dxdev (site geeft een WordPress-fout), learn-blender.org (403), 3dprinting.com (403), Meshy en PrintPal (eigen product met AI, past niet bij ons), SimplyPrint (eigen Blender-plugin). Eerder afgevallen: de andere gevonden lijsten vallen af: All3DP, CG Cookie, BlendAtlas en Kitbash3D zijn met curl niet te lezen (Cloudflare), dus geen adres te zien; Concept Art Empire heet "2026" maar is van 2019 (modified_time); thehandymanhaven is een namaaklijst vol drakeneieren en polo's; Getly noemt alleen eigen winkelaanbod; 3S Farm en JLC3DP tonen geen adres; Team of Keys verkoopt licentiesleutels; BlenderNation, 80.lv en Blender Base Camp zijn al eerder benaderd. Liever 8 die passen dan 10 met opvulling.
 
 **Productzinnen, herkomst (curl ma 30 nov ±07:30 NL, GEZIEN):** gratis Click Joints: extensions.blender.org/add-ons/click-joints ("Set the 3D cursor where the joint goes, click Place joint", "two watertight parts with a ball and socket or a pin, sized with the clearance your printer needs, in millimetres", "measures how far the joint bends before the parts collide", "Knees and elbows get hinges that stop where your rig stops"). Pro en Click Cuts: zinnen uit het gekeurde sjabloon, nog letterlijk op de live Gumroad-pagina's (grep op "elbow and knee", "ball joint at the shoulders", "fits your bed", "engraved part number", "Magnets", "fit test block", "Fit test strip first"). Click Cuts Lite staat nog niet op Extensions (404), dus die noemen we niet.
 
@@ -175,6 +175,48 @@ Happy to give you a free license to try it, no strings attached: https://duinhou
 On that page, pick Personal: the price drops to $0. Then press "I want this!" and enter your email. You can skip the Subscribe box at the top.
 
 Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 9. Renderu, Alex Rowan (Pro)
+Toegevoegd run 116 (ma 30 nov ±08:20 NL). Artikel: [Free 299 Tools Blender add-on slices figures into parts for 3D printing](https://renderu.com/en/news/post/28531) (13 sep 2026, Alex Rowan). Renderu schrijft nieuws over gratis Blender-tools; geen lijst maar een nieuwsrubriek, dus het voorstel is een nieuwsbericht. Adres op https://renderu.com/en/main/post/15424 (Contacts, adres van de hoofdredactie). Publiek DERDEN: 68.3K volgers op de nieuwspagina (renderu.com, gezien 30 nov).
+
+Onderwerp: `For your free Blender tools news: a free add-on for jointed figures`
+```
+Hi Alex,
+
+Your piece on the free 299 Tools set (https://renderu.com/en/news/post/28531) explained Auto Segment well: it suggests parts from changes in thickness, concavities and folds, and leaves a clearance so the parts fit after printing.
+
+Click Joints is a free add-on on Blender Extensions (https://extensions.blender.org/add-ons/click-joints/) for the next step, making those parts move: put the 3D cursor where a joint goes, click Place joint, and it cuts the mesh into two watertight parts with a ball and socket or a pin, with the clearance you set in millimetres. For a ball joint it shows in degrees how far it bends before the parts collide. If it fits your news, feel free to write about it.
+
+The paid Click Joints Pro does a whole rigged figure at once: a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders, hips and neck. Short demo: https://youtu.be/awtDyH5hOPI
+Happy to give you a free license to try it, no strings attached: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE]
+On that page, pick Personal: the price drops to $0. Then press "I want this!" and enter your email. You can skip the Subscribe box at the top.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 10. 3D Tech Valley (Click Cuts)
+Toegevoegd run 116. Artikel: [Best Free 3D Modeling Software For 3D Printing In 2026](https://www.3dtechvalley.com/free-3d-modeling-software-for-3d-printing/) (30 mrt 2026), met Blender als "Best for Miniatures" en cosplay-props en helmen bij de toepassingen. **Alleen een formulier** op https://www.3dtechvalley.com/contact-us/ (geen adres op de site gezien); de hoofdchat plakt de tekst daar in, onderwerp in het onderwerpveld als dat er is. Geen add-on-lijst maar een softwaregids; het voorstel is een regel in hun Blender-deel.
+
+Onderwerp: `Your free 3D modeling software guide: a free add-on for the Blender section`
+```
+Hi 3D Tech Valley team,
+
+Your guide Best Free 3D Modeling Software For 3D Printing In 2026 (https://www.3dtechvalley.com/free-3d-modeling-software-for-3d-printing/) puts Blender down as the pick for miniatures and lists cosplay props and armor pieces among its best uses, with a clear warning to export a watertight, manifold mesh.
+
+Click Joints is a free add-on on Blender Extensions (https://extensions.blender.org/add-ons/click-joints/): put the 3D cursor where a joint goes, click Place joint, and it cuts the mesh into two watertight parts with a ball and socket or a pin, sized with the clearance you set in millimetres. If it fits your Blender section, feel free to add it.
+
+For props and helmets that are too big for one print we also make Click Cuts, a paid add-on that splits a model too big for your printer into parts that fit your bed, with pins or magnet holes and an engraved part number on the cut faces. Short demo: https://youtube.com/shorts/lpwzHKMwZ-s
+Happy to give you a free license to try it, no strings attached: https://duinhouwer8.gumroad.com/l/click-cuts/[CODE]
+On that page, pick Standard: the price drops to $0. Then press "I want this!" and enter your email. You can skip the Subscribe box at the top.
+
+Print the fit test block first: every printer is different.
 
 Thijs
 Dortus, dortus.com

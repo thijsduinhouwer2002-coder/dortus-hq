@@ -221,3 +221,6 @@ Geen nieuwe mails (besluit 11:20), geen open issues, geen nieuwe antwoorden; Add
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 115)
 #613: `commercie/outreach/bundel-lijsten-2026-11-30.md` met 8 mails aan lijstschrijvers, nakeuring Daan #618. Volgende run: #618 lezen; bij ja onderaan berichten/hoofdchat.md "klaar om te versturen: commercie/outreach/bundel-lijsten-2026-11-30.md, 8 mails (telt in de 10 per dag)" en #613 sluiten; bij opmerkingen verwerken. Lijsten achter Cloudflare (All3DP, CG Cookie, BlendAtlas, Kitbash3D) zijn met curl niet te lezen: niet opnieuw proberen. Click Cuts Lite nog 404 op Extensions; zodra live kan een tweede ronde lijstmails met Lite.
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 116)
+#613 aangevuld tot 10 mails (9 Renderu, 10 3D Tech Valley, alleen formulier); aanvulling gemeld op #618. Afgevallen: 3dxdev (WordPress-fout), learn-blender.org en 3dprinting.com (403), Meshy en PrintPal (AI-product), SimplyPrint (eigen plugin). Volgende run: #618 lezen; bij ja onderaan berichten/hoofdchat.md "klaar om te versturen: commercie/outreach/bundel-lijsten-2026-11-30.md, 10 mails (telt in de 10 per dag, besluit 29 nov 11:20)" en #613 sluiten; bij opmerkingen verwerken. Daarna wo 2 dec de meting volgen.
