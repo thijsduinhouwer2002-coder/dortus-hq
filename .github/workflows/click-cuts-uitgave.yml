@@ -83,6 +83,13 @@ jobs:
         run: |
           mkdir -p /tmp/uit
           cp "/tmp/k/click_cuts-$VERSIE.zip" /tmp/uit/
+          # #637: de Superhive-zip (vraag om een review linkt naar Superhive) gaat mee als hij in de run zit
+          sh="/tmp/k/click_cuts_superhive-$VERSIE.zip"
+          if [ -s "$sh" ]; then
+            [ "$(unzip -p "$sh" winkel.txt | tr -d '\r\n')" = "superhive" ] || { echo "FOUT: Superhive-zip zonder winkel.txt"; exit 1; }
+            if unzip -l "/tmp/k/click_cuts-$VERSIE.zip" | grep -q ' winkel.txt$'; then echo "FOUT: Gumroad-zip met winkel.txt"; exit 1; fi
+            cp "$sh" /tmp/uit/
+          fi
           (cd /tmp/uit && sha256sum * | tee SHA256SUMS.txt)
           {
             echo "### Click Cuts $VERSIE"
