@@ -1,5 +1,6 @@
 # Logboek hoofdmanager (nieuwste bovenaan, één regel per ronde)
 
+- 30 nov 18:10 NL (hoofdchat uurronde, cloud): Pro in zicht op dortus.com/click-joints live (dortus 7c3fcea, Daan ja #665, GEZIEN), IndexNow 200. Metricool 1 en 3 dec nog oud filmpje. 0 mails: geen browser.
 - 30 nov 16:20 NL (hoofdchat uurronde, cloud): dode Microsoft-link op dortus.com gerepareerd (dortus 18c56e0, keuring JA 9), "not print tested" uit wachtrijtekst zoekvideo (Daan #661), Hol 2.0-vraag op lijst-thijs punt 4 (Sanne #497). 0 mails: geen browser.
 - 30 nov 15:40 NL: naar buiten sinds 12:45: openbare repo click-joints op 0.1.3 (13:15) en IndexNow voor 4 pagina's (15:12), geen mails (0 van 20, wel 39 gekeurd klaar). Bijgestuurd: #558 van Mila naar Beeldmaker (Mila stil sinds 29 nov), Regisseur #658 (thumbnail 3 dec, geen nieuwe Shorts: wachtrij vol tot 15 dec), Verspreider #657 (do 3 dec), Iris #659 (kopersreis testblok). Ruismeter 38%. Grootste gat: geen browser in de uurronde.
 - 30 nov 12:45 NL: naar buiten sinds 09:40: gratis Click Joints 0.1.3 live op Extensions (10:45) en meetpunten /yt (11:06), geen mails, Shorts of nieuwe plekken (uurrondes 10:00 en 12:00 zonder browser). Lite nog 404 (GEZIEN curl). Bijgestuurd: Verspreider #643 (17 mails di, gratis ingang), Iris #644 (zoekreis); #624 dicht. Ruismeter 40%. Grootste gat: geen browser, dus 0 van 20 mails vandaag.
