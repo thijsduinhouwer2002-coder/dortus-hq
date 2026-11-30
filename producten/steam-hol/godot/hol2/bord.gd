@@ -8,6 +8,7 @@ const CIJFERS := ["111101101101111", "010110010010111", "111001111100111", "1110
 const GOUD := Color8(246, 204, 76)
 const DONKER := Color(0.08, 0.06, 0.07)
 const MUIS := preload("res://hol2/muis.gd")
+const SIER_LEVEN := preload("res://hol2/sier_leven.gd")
 # kleine letters van 5 hoog voor de uitleg bij de stuurknop (Daan #407 kan 2)
 const LETTERS := {
 	"S": ["111", "100", "111", "001", "111"], "T": ["111", "010", "010", "010", "010"],
@@ -32,6 +33,7 @@ static func teken_leven(s) -> void:
 	var k = s.kaart
 	var boven: float = s.scroll - 50.0
 	var onder: float = s.scroll + s.spel_h + 20.0
+	SIER_LEVEN.teken(s, laag, boven, onder)   # flakkerend fakkellicht en vleermuizen (Sanne #497, Iris #594)
 	for v in k.vallen:
 		var y: float = k.voet_y(v.niveau)
 		if y < boven or y > onder:

@@ -39,3 +39,44 @@ static func toets(t, k, _lus) -> void:
 	var zelfde := Opnemer.new()
 	load("res://hol2/sier.gd").teken(k, zelfde)
 	t.ok(zelfde.rects.size() == op.rects.size(), "sier: elke keer precies hetzelfde (vast zaad, de kaart en balans blijven gelijk)")
+	# Iris #594: elke kamer een eigen stuk, buren nooit gelijk, en het meeste daarvan heeft echt plek
+	var S = load("res://hol2/sier.gd")
+	var met_stuk := 0
+	var buren_gelijk := 0
+	var vorige := ""
+	for ki in k.kamers.size():
+		var km: Dictionary = k.kamers[ki]
+		var st: String = S.STUK[ki % S.STUK.size()]
+		if ki > 0 and k.kamers[ki - 1].niveau == km.niveau and st == vorige:
+			buren_gelijk += 1
+		vorige = st
+		if km.niveau > k.open_tot:
+			continue
+		var sx: int = km.x0 + 13 if ki % 2 == 0 else km.x1 - 27
+		if (st == "spin" and S._lad_vrij(k, sx, 12, km.niveau)) or (st != "spin" and S._vrij(k, sx, 13, km.niveau)):
+			met_stuk += 1
+	t.ok(buren_gelijk == 0 and met_stuk * 3 >= open_kamers * 2, "sier: eigen stuk in %d van %d open kamers, buren nooit gelijk (%d)" % [met_stuk, open_kamers, buren_gelijk])
+	# Iris #594: vleermuizen bewegen, blijven in hun kamer onder het plafond, en het fakkellicht flakkert zacht
+	var L = load("res://hol2/sier_leven.gd")
+	var buiten := 0
+	var stil := 0
+	for ki in k.kamers.size():
+		var km: Dictionary = k.kamers[ki]
+		var y0: float = k.voet_y(km.niveau) - k.VERD + 3
+		var a: Vector2 = L.vleermuis(3.0, ki, km, y0).pos
+		if a == L.vleermuis(4.0, ki, km, y0).pos and not L.vleermuis(3.0, ki, km, y0).hangt:
+			stil += 1
+		for tt in range(0, 60):
+			var b: Dictionary = L.vleermuis(tt * 0.37, ki, km, y0)
+			var p: Vector2 = b.pos
+			var top: float = p.y if b.hangt else p.y - 3
+			if p.x - 5 < km.x0 or top < y0 or p.x + 6 > km.x1 or p.y + 5 > k.voet_y(km.niveau) - 14:
+				buiten += 1
+	var fl_min := 1.0
+	var fl_max := 0.0
+	for i in 400:
+		var f: float = L.flakker(i * 0.05, i % 7)
+		fl_min = minf(fl_min, f)
+		fl_max = maxf(fl_max, f)
+	t.ok(buiten == 0 and stil == 0 and fl_min > 0.02 and fl_max < 0.14 and fl_max - fl_min > 0.05,
+		"sier: vleermuis in kamer onder het plafond (%d buiten), beweegt (%d stil), licht %.2f tot %.2f" % [buiten, stil, fl_min, fl_max])
