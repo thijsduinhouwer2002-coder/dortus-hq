@@ -4,8 +4,8 @@ Waarom: wie op de pagina van Lite komt, beslist op de beelden onder het eerste b
 
 | Plek | Bestand | Titel | Regel |
 |---|---|---|---|
-| 2 | `beelden/lite-galerij-1-te-groot-r1-1920x1080.jpg` | Too big for your printer? Cut it. | One straight cut with pins. Both parts fit a 256 mm printer. |
-| 3 | `beelden/lite-galerij-2-pennen-r1-1920x1080.jpg` | Pins with clearance | Round 5 mm pins, placed where the wall is thick. |
+| 2 | `beelden/lite-galerij-1-te-groot-r2-1920x1080.jpg` | Too big for your printer? Cut it. | One straight cut with pins. Both parts fit a 256 mm build volume. |
+| 3 | `beelden/lite-galerij-2-pennen-r2-1920x1080.jpg` | Pins with clearance | Round 5 mm pins, placed where the wall is thick. |
 | 4 | `beelden/lite-galerij-3-nog-eens-r1-1920x1080.jpg` | Need more pieces? Cut again. | Click a part and cut it again, with new pins. |
 
 Plek 1 blijft het eerste beeld van #570. De drie schermafbeeldingen van de Productbouwer (`producten/blender-splitser/lite/winkel/lite-*.png`) kunnen daarna als 5 tot 7.
@@ -30,3 +30,17 @@ LT_UITEEN=0.35 LT_DRAAI=0.45 LT_XB=0.38,0.97 LT_YB=0.04,0.96 blender -b twee.ble
 python3 bron/tekst.py <bed|pen|meer> <render.png> <render.json> <snij.json> <uit.jpg> producten/blender-splitser/merk/icoon.svg
 ```
 Blinde test: niet nodig voor beelden onder het eerste beeld (issue #612). Keuring: Daan.
+
+## Ronde 2 (30 nov, Daan #619: 2 moet-punten)
+- Beeld 1 (M1): camera op 262 mm hoogte (`LT_CAMZ`), net boven de bovenrand van het bouwvolume, zodat het bovenvlak een lijn is en het rode stuk boven 256 mm er zichtbaar uitsteekt. Plus een rode lijn met "256 mm" over die rand (`LT_GRENS=1`). Kan-punten: onderste deel nu oranje F59A3A (was F0735E, bijna het rood links), regel zegt "a 256 mm build volume".
+- Beeld 2 (M2): doorsnede door de middelste pen (`LT_GAT=2`, schoon vlak zonder rand van het model), delen tegen elkaar (`LT_INZET_OP=0`, geen donkere band meer), snijvlakken in de kleur van hun deel (boven blauw, onder oranje), gatwanden donker (0E0814) zodat de spleet van 0,20 mm per kant en de 0,3 mm boven en onder de pen een zwarte lijn langs de pen is. Beide gaten zijn nu heel te zien (14,6 mm uitsnede). Labels TOP PART, BOTTOM PART, PIN in het vak.
+- Snede opnieuw gemaakt met dezelfde zip en hetzelfde model; `snij-een.json` is precies gelijk aan ronde 1 (GEZIEN, diff leeg).
+- Beeld 3 onveranderd (Daan: niet aanraken).
+
+```
+LT_K1=F59A3A LT_CAMZ=262 LT_KANTEL=0.15 LT_XB=0.04,0.96 LT_YB=0.07,0.70 blender -b een.blend --python bron/render.py -- bed bed.png bed.json 40 100
+LT_GAT=2 LT_K1=F59A3A LT_ZVAK=95,175 LT_OP=35 LT_KANTEL=0.75 LT_XB=0.03,0.58 LT_YB=0.05,0.80 LT_INZET_OP=0 LT_INZET_ZM=0 LT_INZET_PX=900 blender -b een.blend --python bron/render.py -- pen pen.png pen.json 40 100
+LT_GRENS=1 LT_REGEL1="One straight cut with pins. Both parts fit a 256 mm build volume." python3 bron/tekst.py bed bed.png bed.json snij-een.json <uit.jpg> producten/blender-splitser/merk/icoon.svg
+LT_CROP=820 LT_CROP_DX=0 LT_CROP_DZ=0 LT_DELEN=1 python3 bron/tekst.py pen pen.png pen.json snij-een.json <uit.jpg> producten/blender-splitser/merk/icoon.svg
+```
+Rendertijd lokaal (2 kernen, Cycles 40 samples): bed 4 min, pen 4,5 min (GEZIEN).

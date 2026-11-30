@@ -85,8 +85,18 @@ pen_d = sm["pennen"][0]["d"]
 if MODUS == "bed":
     hoog = rm["heel_mm"][2]
     dh = sorted(round(d[2]) for d in rm["delen_mm"])
-    kop(img, "Too big for your printer? Cut it.", f"One straight cut with pins. Both parts fit a 256 mm printer.")
+    regel1 = os.environ.get("LT_REGEL1", "One straight cut with pins. Both parts fit a 256 mm printer.")
+    kop(img, "Too big for your printer? Cut it.", regel1)
     px = rm["px"]
+    if os.environ.get("LT_GRENS") == "1":  # ronde 2 (Daan #619 M1): rode lijn op 256 mm over de bovenrand links
+        lt = px["links_top"]
+        bw = int(os.environ.get("LT_GRENS_HALF", "360"))
+        gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(gl).line((lt[0] - bw, lt[1], lt[0] + bw, lt[1]), fill=ROOD + (230,), width=10)
+        img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(6)))
+        dd = ImageDraw.Draw(img)
+        dd.line((lt[0] - bw, lt[1], lt[0] + bw, lt[1]), fill=ROOD, width=4)
+        tekst(img, (lt[0] + bw + 14, lt[1]), "256 mm", font("Poppins-SemiBold.ttf", 30), ROOD, anchor="lm")
     label(img, (px["links_top"][0] + 30, 272), f"{hoog:.0f} mm tall: too big for 256 mm", ROOD, ROOD)
     label(img, (px["rechts_top"][0] - 30, 272), f"2 parts: {dh[0]} and {dh[1]} mm tall", GOUD, GOUD)
     k = rm["px"]["kop"]
@@ -100,7 +110,8 @@ elif MODUS == "pen":
     mpx = 1 / ds["mm_per_px"]
     cx, cy = ds["midden_px"]
     C = int(os.environ.get("LT_CROP", "620"))
-    ox, oy = int(cx + 1.2 * mpx - C / 2), min(int(cy + 1.0 * mpx - C / 2), src.height - C)
+    dx, dz = float(os.environ.get("LT_CROP_DX", "1.2")), float(os.environ.get("LT_CROP_DZ", "1.0"))
+    ox, oy = int(cx + dx * mpx - C / 2), min(int(cy + dz * mpx - C / 2), src.height - C)
     crop = src.crop((ox, oy, ox + C, oy + C))
     N = int(os.environ.get("LT_INZET_N", "500"))
     f = N / C
@@ -136,8 +147,17 @@ elif MODUS == "pen":
     d.line((bx, by, X0 + N + 30, by), fill=GOUD, width=3)
     d.ellipse((bx - 9, by - 9, bx + 9, by + 9), outline=GOUD, width=3)
     label(img, (X0 + N + 30, by), f"{lucht:.1f} mm under the pin", CREME, GOUD, maat=30, anchor="lm")
+    if os.environ.get("LT_DELEN") == "1":  # ronde 2 (Daan #619 M2): zeg welk vlak welk deel is
+        fd = font("Poppins-Bold.ttf", 24)
+        for zmm, t_ in ((3.5, "TOP\nPART"), (-3.5, "BOTTOM\nPART")):
+            ty = naar(0.0, zmm)[1]
+            for j, rg in enumerate(t_.split("\n")):
+                tekst(img, (X0 + 22, ty + (j - 0.5) * 30), rg, fd, (255, 255, 255), anchor="lm", schaduw=150)
+        px_, py_ = naar(0.0, 0.0)
+        d = ImageDraw.Draw(img)
+        d.text((px_, py_), "PIN", font=fd, fill=(70, 52, 30), anchor="mm")
     fl = font("Poppins-Medium.ttf", 28)
-    tekst(img, (X0 + 4, Y0 + N + 26), "Cut through one pin and its two holes", fl, ZACHT)
+    tekst(img, (X0 + 4, Y0 + N + 26), os.environ.get("LT_ONDERSCHRIFT", "Cut through one pin and its two holes"), fl, ZACHT)
     # startwaarde per materiaal
     tekst(img, (X0 + 4, Y0 + N + 82), "Start clearance per material, per side:", font("Poppins-SemiBold.ttf", 30), CREME)
     tekst(img, (X0 + 4, Y0 + N + 124), "PLA 0.20 · PETG 0.25 · ABS/ASA 0.25", font("Poppins-Medium.ttf", 30), GOUD)

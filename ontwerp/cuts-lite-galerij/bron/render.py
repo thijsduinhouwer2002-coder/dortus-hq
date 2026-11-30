@@ -326,6 +326,8 @@ richting = Vector((float(os.environ.get("LT_DRAAI", "0.0")), -1.0, float(os.envi
 afst = (hi - lo).length * 2.0
 for _ in range(150):
     cam.location = mid + richting.normalized() * afst
+    if os.environ.get("LT_CAMZ"):  # ronde 2: camera op hoogte van de bovenrand van het bouwvolume (Daan #619 M1)
+        cam.location.z = float(os.environ["LT_CAMZ"])
     cam.rotation_euler = (mid - cam.location).to_track_quat("-Z", "Y").to_euler()
     bpy.context.view_layer.update()
     uv = [world_to_camera_view(s, cam, p) for p in pts]
@@ -373,7 +375,25 @@ if MODUS == "pen":
     gg = inzet_doel
     p = Vector(gg["p"])
     onder = stukken[0]
-    snij = plastic("snijvlak", srgb("FFC2B6"), rough=0.6, coat=0.0)
+    # ronde 2 (Daan #619 M2): snijvlakken in de kleur van hun deel, gatwanden donker zodat de spleet een lijn wordt
+    snij = plastic("snijvlak", KL[0], rough=0.6, coat=0.0)
+    wandm = plastic("gatwand", srgb(os.environ.get("LT_GATWAND", "0E0814")), rough=0.9, coat=0.0)
+    ax = {"0": 0, "1": 1, "2": 2}.get(str(gg["as"]), 2)
+
+    def gatwand_donker(o):
+        """Vlakken van het gat (binnen r_gat + 0,1 mm van de as en niet dieper dan het gat) krijgen de donkere stof."""
+        o.data.materials.append(wandm)
+        idx = len(o.data.materials) - 1
+        mw = o.matrix_world
+        n = 0
+        for f in o.data.polygons:
+            c = mw @ f.center
+            d = c - p
+            radiaal = math.sqrt(sum(d[k] ** 2 for k in range(3) if k != ax))
+            if radiaal < gg["r_gat"] + 0.1 and abs(d[ax]) <= gg["diepte"] + 0.1:
+                f.material_index = idx
+                n += 1
+        return n
     snij_goud = plastic("snijvlak_goud", srgb("FFE7A3"), rough=0.5, coat=0.0)
     for o in s.objects:
         if o.type == "MESH" and o.name != "wand":
@@ -388,6 +408,7 @@ if MODUS == "pen":
     kop.data = onder.data.copy()
     s.collection.objects.link(kop)
     kop.hide_render = False
+    meta_wand = [gatwand_donker(kop)]
     m1 = kop.modifiers.new("blok", "BOOLEAN")
     m1.operation, m1.object, m1.solver = "INTERSECT", blok, SOLV
     # helft naar de camera weg: alles met y < p.y
@@ -426,6 +447,8 @@ if MODUS == "pen":
         s.collection.objects.link(bo)
         bo.hide_render = False
         bo.matrix_world = Matrix.Translation(Vector((0, 0, float(os.environ.get("LT_INZET_OP", "4")))))
+        bpy.context.view_layer.update()
+        meta_wand.append(gatwand_donker(bo))
         blok2 = blok.copy()
         s.collection.objects.link(blok2)
         blok2.matrix_world = Matrix.Translation(Vector((0, 0, float(os.environ.get("LT_INZET_OP", "4"))))) @ blok.matrix_world
@@ -435,7 +458,7 @@ if MODUS == "pen":
         h3 = helft.copy()
         h3.data = helft.data.copy()
         h3.data.materials.clear()
-        h3.data.materials.append(plastic("snijvlak2", srgb("BBC8FF"), rough=0.6, coat=0.0))
+        h3.data.materials.append(plastic("snijvlak2", KL[1], rough=0.6, coat=0.0))
         s.collection.objects.link(h3)
         h3.hide_render = True
         b2 = bo.modifiers.new("helft", "BOOLEAN")
@@ -461,7 +484,8 @@ if MODUS == "pen":
     mm_px = N / OS
     meta["doorsnede"] = {"pad": inzet, "px": N, "mm_per_px": 1 / mm_px,
                          "midden_px": [N / 2, N / 2 + ZM * mm_px],
-                         "r_pen": gg["pen_d"] / 2, "r_gat": gg["r_gat"], "diepte": gg["diepte"]}
+                         "r_pen": gg["pen_d"] / 2, "r_gat": gg["r_gat"], "diepte": gg["diepte"],
+                         "zm": ZM, "inzet_op": float(os.environ.get("LT_INZET_OP", "4")), "gatwand_vlakken": meta_wand}
 
 json.dump(meta, open(META, "w"), indent=1)
 log("klaar", UIT, json.dumps({k: v for k, v in meta.items() if k != "vak"}))

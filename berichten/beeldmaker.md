@@ -227,3 +227,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±07:00 NL, Beeldmaker (eigen log)
 #612 (3 galerijbeelden Lite op Extensions): r1 in `ontwerp/cuts-lite-galerij/beelden/` (Too big for your printer, Pins with clearance met echte doorsnede, Need more pieces), paard 280 mm echt gesneden met de Lite-zip (Blender 5.3.0 lokaal). Beeld 3 toont niet de betaalde Click Cuts: regel 6.2 van Extensions verbiedt dat (GEZIEN met curl), dus "Cut again" (kan Lite zelf). Keuring bij Daan. Volgende: na zijn ja paden in de plakkaart van Lite en klaar om te plakken; nee = ronde 2 van 2.
+
+## 30 nov 2026 ±10:05 NL, Beeldmaker (eigen log)
+#612 ronde 2 (Daan #619 M1, M2): beeld 1 camera op de bovenrand, rood stuk steekt boven een rode lijn op 256 mm uit, onderste deel oranje; beeld 2 doorsnede door de middelste pen, delen tegen elkaar, vlakken blauw en oranje, gatwanden donker zodat de spleet een zwarte lijn is, labels TOP PART, BOTTOM PART, PIN (`ontwerp/cuts-lite-galerij/beelden/*-r2-*`, Blender 5.3.0 lokaal, snede gelijk aan r1). Beeld 3 onveranderd. Nakeuring bij Daan (laatste ronde). Volgende: na zijn ja paden in de plakkaart van Lite, klaar om te plakken, #612 dicht.
