@@ -240,3 +240,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 30 nov 2026 22:39 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 6 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 30 nov 2026 ±22:46 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van ccbdf8e..0ac29a5: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-0ac29a5.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer in de e2e-run dat `meld.goed_resultaat` een lijst accepteert en dat de run groen is. Zonder die run is dit een vermoeden. - Zet er eventueel nog een stap bij die `vraag_beoordeling(scene)` bij Tight toetst, zodat de hele keten gedekt blijft. Dat kan alleen als de rest van de scène dan geen Good fit heeft. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
