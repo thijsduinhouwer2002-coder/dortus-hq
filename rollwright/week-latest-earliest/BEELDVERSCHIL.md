@@ -1,13 +1,13 @@
 ## Beeldvergelijking Rollwright, Obsidian latest met installer earliest (week-latest-earliest)
 GROOT: 0 (grens 0.4% van de pixels, drempel 24/255 per kanaal; 87 plaatjes vergeleken; niet meegeteld: * [50, 755, 345, 800]; * [290, 0, 610, 28]; m10-* [880, 28, 1024, 105]; l1-* [845, 126, 930, 150]; l1-* [0, 40, 345, 750]; l1-* [940, 30, 1024, 90]; l1-logboek.png [765, 186, 845, 210]; l1-logboek.png [765, 270, 845, 294]; l1-logboek-tekst.png [765, 218, 845, 236]; l1-logboek-tekst.png [765, 288, 845, 306]; l1-logboek-tekst.png [765, 372, 845, 390])
-Referentie: referentie uit run 44422987860, commit 190d9d544a1fa1a29f78fbd8e5b3756a89ee6165, 2026-11-18T23:48:21Z
+Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d37047468f608b07c0, commitdatum 1795392492, 2026-11-23T00:16:21Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-leesweergave.png | gelijk | |
 | b1-bewaren-voor-herstart.png | gelijk | |
-| b2-bewaren-na-herstart.png | 20 px (0.002%), ruis | |
-| b3-klik-en-herstart.png | 951 px (0.116%), ruis | |
+| b2-bewaren-na-herstart.png | 40 px (0.005%), ruis | |
+| b3-klik-en-herstart.png | 2036 px (0.249%), ruis | |
 | blok-lezen-donker.png | gelijk | |
 | blok-lezen.png | gelijk | |
 | blok-live-preview-donker.png | gelijk | |
@@ -18,22 +18,22 @@ Referentie: referentie uit run 44422987860, commit 190d9d544a1fa1a29f78fbd8e5b37
 | classic-rustig-fumble-licht.png | gelijk | |
 | classic-rustig-naast-arcane.png | gelijk | |
 | classic-rustig-naast-parchment.png | gelijk | |
-| crit-crit-donker.png | 714 px (0.087%), ruis | |
-| crit-crit-licht.png | 722 px (0.088%), ruis | |
-| crit-fumble-donker.png | 1182 px (0.144%), ruis | |
-| crit-fumble-licht.png | 1210 px (0.148%), ruis | |
-| g1-geschiedenis-lezen.png | 2634 px (0.322%), ruis | |
-| g2-geschiedenis-vier-keer-lezen.png | 2152 px (0.263%), ruis | |
-| g3-geschiedenis-live-preview.png | 2045 px (0.250%), ruis | |
-| g4-geschiedenis-vier-keer-live-preview.png | 2361 px (0.288%), ruis | |
-| l1-logboek-tekst.png | 87 px (0.011%), ruis | |
-| l1-logboek.png | gelijk | |
+| crit-crit-donker.png | 257 px (0.031%), ruis | |
+| crit-crit-licht.png | 263 px (0.032%), ruis | |
+| crit-fumble-donker.png | 427 px (0.052%), ruis | |
+| crit-fumble-licht.png | 441 px (0.054%), ruis | |
+| g1-geschiedenis-lezen.png | 1728 px (0.211%), ruis | |
+| g2-geschiedenis-vier-keer-lezen.png | 957 px (0.117%), ruis | |
+| g3-geschiedenis-live-preview.png | 427 px (0.052%), ruis | |
+| g4-geschiedenis-vier-keer-live-preview.png | 698 px (0.085%), ruis | |
+| l1-logboek-tekst.png | gelijk | |
+| l1-logboek.png | 60 px (0.007%), ruis | |
 | lijst-1-lezen-donker.png | gelijk | |
 | lijst-1-lezen.png | gelijk | |
 | lijst-2-live-preview-donker.png | gelijk | |
 | lijst-2-live-preview.png | gelijk | |
-| lijst-3-geschiedenis-donker.png | 1819 px (0.189%), ruis | |
-| lijst-3-geschiedenis.png | 1858 px (0.194%), ruis | |
+| lijst-3-geschiedenis-donker.png | 594 px (0.062%), ruis | |
+| lijst-3-geschiedenis.png | 636 px (0.066%), ruis | |
 | m1-venster-live-preview.png | gelijk | |
 | m10-ingevoegd-melding.png | gelijk | |
 | m10-venster-zonder-formule.png | gelijk | |
@@ -50,8 +50,8 @@ Referentie: referentie uit run 44422987860, commit 190d9d544a1fa1a29f78fbd8e5b37
 | parchment-nat20-licht.png | gelijk | |
 | s1-secties-lezen.png | gelijk | |
 | s2-secties-live-preview.png | gelijk | |
-| s3-ctrl-klik-lezen.png | gelijk | |
-| s4-ctrl-klik-live-preview.png | gelijk | |
+| s3-ctrl-klik-lezen.png | 176 px (0.021%), ruis | |
+| s4-ctrl-klik-live-preview.png | 276 px (0.034%), ruis | |
 | skin-tegels-donker.png | gelijk | |
 | skin-tegels-licht.png | gelijk | |
 | skins-parchment-donker.png | gelijk | |
@@ -78,8 +78,8 @@ Referentie: referentie uit run 44422987860, commit 190d9d544a1fa1a29f78fbd8e5b37
 | winkel-1-lezen.png | gelijk | |
 | winkel-2-live-preview-donker.png | gelijk | |
 | winkel-2-live-preview.png | gelijk | |
-| winkel-3-geschiedenis-donker.png | 1819 px (0.222%), ruis | |
-| winkel-3-geschiedenis.png | 1858 px (0.227%), ruis | |
+| winkel-3-geschiedenis-donker.png | 594 px (0.073%), ruis | |
+| winkel-3-geschiedenis.png | 636 px (0.078%), ruis | |
 | z1-zichzelf-lezen.png | gelijk | |
 | z2-zichzelf-live-preview.png | gelijk | |
 | z3-zichzelf-ingevoegd.png | gelijk | |
