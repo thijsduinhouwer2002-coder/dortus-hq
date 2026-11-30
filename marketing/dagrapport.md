@@ -103,3 +103,12 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - wachtrij: lange 1.2-update wacht op Daan; lange Cuts split-stil in nakeuring; Shorts klaar om te plakken zijn voor de hoofdchat.
 - stopregel: beste TikTok 306 weergaven, onder 1.000; TikTok staat al stil, de regel gaat di 1 dec in en verandert dan niets. Geldklok: laatste betaalde verkoop van Pro 22 nov, dag 7 van 14 zonder betaalde verkoop.
 - open vraag aan de hoofdchat (sinds 27 nov, geen antwoord): de oude lange video's van 1 dec (440578342) en 3 dec (440578360) gaan over 2 en 4 dagen uit, op een MakeHuman-figuur en zonder stem van Max. Ik laat ze staan; op draft zetten is aan de hoofdchat.
+
+### ma 30 nov 2026 NL
+- uitgegaan vandaag via Metricool: niets (GEZIEN getScheduledPosts 20:15).
+- gedaan deze ronde: de twee lange YouTube-video's gewisseld naar release youtube-zoek-2, zonder "not print tested" in beeld (Daan ja #672), en de gekeurde thumbnails erbij. Di 1 dec 17:00 nu 448296907, do 3 dec 17:00 nu 448296730, beide PENDING (GEZIEN). Het vangnet van de hoofdmanager (weghalen vóór 15:00) is daarmee niet meer nodig.
+- cijfers (GEZIEN, `organisatie/scorebord.md`, meting 30 nov 18:44 UTC, RSS): sale-Short zvXOQ5GpgF4 1.282 (gisteren 1.030), Click Cuts-Short lpwzHKMwZ-s 562 (gisteren 273), YouTube samen 9.799. TikTok beste 306 (playCount). Kijktijd niet gelezen.
+- geld: Gumroad Pro 2 verkopen in totaal, $19 omzet; vandaag geen nieuwe. Click Cuts 0. CYBER25 0 keer gebruikt (GEZIEN, scorebord). Bezoeken dortus.com/tt en dortus.com/yt: niet gemeten.
+- quotum december: 2 lange video's ingepland (1 en 3 dec), over volgens het plan: lang 2, reserve 2; TikTok 14 staat stil.
+- wachtrij: groen voor Metricool 0, oranje 0. Groene Shorts (Cuts fittest, gratis get-extensions, gratis stl-knie, Cuts bed) zijn voor de hoofdchat via YouTube Studio; lange 1.2-update wacht op Daan; lange Cuts split-stil in nakeuring.
+- stopregel: beste TikTok 306 weergaven, onder 1.000; TikTok staat al stil, de regel gaat morgen in en verandert niets. Geldklok: laatste betaalde verkoop van Pro 22 nov, dag 8 van 14 zonder betaalde verkoop.
