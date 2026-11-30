@@ -6,7 +6,7 @@ import math
 import bpy
 
 from . import gesloten, snedes
-from .eigenschappen import eenheid_per_mm, magneten
+from .eigenschappen import magneten, maat_mm
 
 
 def _maak_actief(context, ob):
@@ -125,7 +125,7 @@ def maat_anders(scene, ob):
     """True when the model got another Print size after the last Split (#692), so the panel says: split again."""
     if ob is None or "sj_maat_bij_split" not in scene or scene.get("sj_gesneden_model") != ob.name:
         return False
-    nu = max(ob.dimensions) / eenheid_per_mm(scene)
+    nu = maat_mm(ob)  # with the parent's scale, like the field (Daan #693 K1)
     return abs(nu - float(scene["sj_maat_bij_split"])) > max(0.01, nu * 1e-4)  # rounding to 0.001 mm is no change
 
 

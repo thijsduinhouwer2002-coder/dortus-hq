@@ -18,12 +18,14 @@ Measured on the meshes, not on what the add-on says:
   piece and the reason; all green gives no warning (#440);
 - a model in mm in a meter scene is refused at once with a line that says what to do;
 - sj_plek_mm reads and writes the cut position in mm (mm scene and meter scene)."""
+import math
 import os
 import sys
 import time
 import traceback
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
@@ -341,6 +343,7 @@ def alles(uitmap=None):
 
     # #692: Print size (mm) next to the model, in a meter scene and in a mm scene
     ikl = importlib.import_module("bl_ext.user_default.click_cuts.in_een_klik")
+    eig = importlib.import_module("bl_ext.user_default.click_cuts.eigenschappen")
     for scene_maker, naam in ((modellen.meter_scene, "m"), (modellen.mm_scene, "mm")):
         s = scene_maker()
         s.split_joints.printer = "A1MINI"
@@ -355,7 +358,7 @@ def alles(uitmap=None):
         ob.sj_maat_mm = 300.0
         ob.sj_maat_mm = 300.0  # twice without an update (dragging the field): must stay 300, not 180
         bpy.context.view_layer.update()
-        echt = max(ob.dimensions) / ikl.eenheid_per_mm(s)
+        echt = max(ob.dimensions) / eig.eenheid_per_mm(s)
         stap(f"maat: Print size 300 geeft 300 mm in een {naam}-scene", abs(echt - 300.0) < 0.01
              and abs(ob.sj_maat_mm - 300.0) < 0.01 and abs(ob.dimensions[1] / ob.dimensions[0] - 0.3) < 1e-6,
              f"{echt} {tuple(ob.dimensions)}")
@@ -381,6 +384,42 @@ def alles(uitmap=None):
         stap(f"maat: opnieuw splitsen op 600 mm, alles past ({naam})", r == {"FINISHED"} and len(stukken()) > n1
              and groot <= max(A1MINI) + 0.05 and not ikl.maat_anders(s, ob), f"{r} {len(stukken())} {groot:.1f}")
     SCHAAL[0] = 1.0
+
+    # Daan #693 K2: a mm model in a meter scene (1000 times too big) shows its real size, not a clamped 100000
+    s = modellen.meter_scene()
+    ob = modellen.doos(500.0, 150.0, 120.0)
+    modellen.actief(ob)
+    stap("maat: 1000 keer te groot toont 500000 mm", abs(ob.sj_maat_mm - 500000.0) < 1.0, f"{ob.sj_maat_mm}")
+
+    # Daan #693 K1: FBX-like parent (empty, scale 0.01, X 90 degrees; child scale 100)
+    s = modellen.mm_scene()
+    s.split_joints.printer = "A1MINI"
+    ouder = bpy.data.objects.new("FBX root", None)
+    s.collection.objects.link(ouder)
+    ouder.scale = (0.01, 0.01, 0.01)
+    ouder.rotation_euler = (math.radians(90.0), 0.0, 0.0)
+    ob = modellen.doos(500.0, 150.0, 120.0)
+    ob.parent = ouder
+    ob.scale = (100.0, 100.0, 100.0)
+    bpy.context.view_layer.update()
+    modellen.actief(ob)
+    ob.sj_maat_mm = 300.0
+    bpy.context.view_layer.update()
+    hoeken = [ob.matrix_world @ Vector(h) for h in ob.bound_box]
+    wereld = max(max(h[i] for h in hoeken) - min(h[i] for h in hoeken) for i in range(3))
+    stap("maat: FBX-ouder, Print size 300 geeft 300 mm", abs(wereld - 300.0) < 0.01 and abs(ob.sj_maat_mm - 300.0) < 0.01,
+         f"{wereld} {ob.sj_maat_mm}")
+    try:
+        r = bpy.ops.split_joints.split_to_fit()
+    except RuntimeError as e:
+        log(f"maat: melding {e}")
+        r = {"CANCELLED"}
+    def wereldmaat(o):
+        hk = [o.matrix_world @ Vector(h) for h in o.bound_box]
+        return [max(h[i] for h in hk) - min(h[i] for h in hk) for i in range(3)]
+    groot = max(max(wereldmaat(o)) for o in stukken()) if stukken() else 0.0
+    stap("maat: FBX-ouder, splitsen past op de A1 mini", r == {"FINISHED"} and len(stukken()) >= 2
+         and groot <= max(A1MINI) + 0.05 and not ikl.maat_anders(s, ob), f"{r} {len(stukken())} {groot:.1f}")
 
     # #385: the default cube of a new scene (2 m) is too big but not 1000 times: name size and way out
     s = modellen.meter_scene()
