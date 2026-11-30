@@ -1,5 +1,25 @@
 # Wat werkt en wat niet (de Meter, elke maandag)
 
+## Wat brengt gratis downloads? (issue #627, ma 30 nov 19:55 NL)
+
+Downloads van gratis Click Joints op extensions.blender.org per dag, naast wat er die dag naar buiten ging. Downloads en YouTube: avondstand min avondstand van de dag ervoor (GEZIEN, scorebord en `stand.md`). YouTube is het totaal in de RSS. Plaatsingen uit `commercie/geplaatst.md`. Uitgerekend in Python.
+
+| Dag | Downloads erbij | YouTube erbij | Wat ging naar buiten |
+|---|---|---|---|
+| wo 18 tot zo 22 nov | ±21 per dag (GOK: 196 op 17 nov tot 316 op 22 nov, verdeeld) | onbekend per dag | 18 nov BlenderNation (25 bezoeken op dortus.com), 19 nov Short 65JiRlDupNc, 20 nov Short WqgDSDL5twg en lange video, 22 nov 3 Shorts en lange video |
+| ma 23 nov | 31 | +2.482 | 3 Shorts (lcUBuWMaJ_A, pCyyQ4Qa9Gw, awtDyH5hOPI), 6 makersmails |
+| di 24 nov | 29 | +2.082 | zelfde Shorts lopen door (lcUBuWMaJ_A 184 naar 1.206), mail 80.lv, eerste zin Extensions nieuw |
+| wo 25 nov | 17 | +414 | Printables teststrip (avond), tip Digital Production, Ebb-forum |
+| do 26 nov | 13 | +118 | 7 makersmails, CG Channel |
+| vr 27 nov | 12 | +67 | Reddit r/blender (13:20), Printables gratis Click Joints (18:00), Click Cuts live, sale |
+| za 28 nov | 21 | +58 (sale-Short om 19:00, telt vooral op 29 nov) | 30 outreach-mails, Addon Radar, Thingiverse (22:40) |
+| zo 29 nov | 23 | +1.347 | sale-Short zvXOQ5GpgF4 (±980 in de nacht), Short lpwzHKMwZ-s, 30 outreach-mails, testblok Click Cuts op 2 plekken |
+| ma 30 nov | 37 (26 na 08:43) | +580 | **gratis 0.1.3 live op Extensions (±10:50)**, Pro in zicht op dortus.com/click-joints, IndexNow |
+
+Samenhang (GEZIEN, uitgerekend): downloads per dag en YouTube-weergaven per dag gaan sterk samen op 23 tot 29 nov (correlatie 0,92 over 7 dagen); met 30 nov erbij 0,61, omdat die dag de nieuwe versie de groei gaf en niet YouTube. Mails (60 op 28 en 29 nov), Reddit, Printables en Thingiverse gaven geen zichtbare sprong: die dagen lagen op 12 tot 23, rond het gemiddelde (GEZIEN). Of de kijkers zelf downloaden of dat YouTube en Extensions dezelfde zoekers bereiken, is niet te zien: Extensions geeft geen verwijzer (GOK).
+
+**In 3 zinnen:** de meeste extra downloads kwamen op 23 en 24 nov (31 en 29, tegen 12 tot 17 in de dagen erna) toen de Shorts over de gratis add-on ("How far can a 3D printed knee bend?", "Your rigged character as printable parts") samen 4.500 weergaven haalden; de tweede piek is vandaag (37) op de dag dat versie 0.1.3 live ging. Mails, Reddit en modelsites gingen niet samen met extra downloads. De hoofdchat moet deze week dus vaker een Short plaatsen die de gratis add-on laat zien in het recept van lcUBuWMaJ_A en pCyyQ4Qa9Gw (vraag in de titel, één handeling in beeld), en elke week een kleine gratis versie op Extensions uitbrengen, want een update zet ons bovenaan "nieuw bijgewerkt" (GOK, dat volgt uit één dag).
+
 ## Week 48: ma 23 tot zo 29 nov 2026, met het saleweekend (vr 27 tot zo 29)
 
 Gemaakt ma 30 nov 08:50 NL. Getallen uitgerekend in Python uit `organisatie/scorebord-data.csv`, `organisatie/meten/dag.csv`, `organisatie/meten/verkopen*.csv` en het scorebord van run 46375592723. "Vorige week" is ma 16 tot zo 22 nov. Het scorebord meet 's ochtends, dus "erbij in de week" is de meting van 30 nov min die van 23 nov.

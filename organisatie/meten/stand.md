@@ -1,5 +1,13 @@
 # Stand van de Meter
 
+**ma 30 nov 2026, 19:55 NL, avond** (scorebord-run 46486822415, 18:44 UTC)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Click Cuts 0, CYBER25 0, outreach-codes 0 van 30 (GEZIEN, offer_codes); geen Superhive-melding in de repo.
+- Groeit: Blender gratis 499 downloads, +26 sinds vanochtend en +37 sinds gisteravond, de beste dag sinds de meting per dag; 0.1.3 ging ±10:50 live (GEZIEN). YouTube 9.799 in de RSS (+353 sinds vanochtend), lpwzHKMwZ-s 562, sale-Short zvXOQ5GpgF4 1.282 (+225) (GEZIEN).
+- dortus.com tot 19:43: 26 bezoeken, de beste dag sinds 20 nov, 18 op Click Joints, 1 op /yt; verwijzers bing 2, duckduckgo 1 (GEZIEN, Amami).
+- Eerste gemeten klik op een knop: menu-pro 1 (het nieuwe "Pro" in het menu van /click-joints) (GEZIEN, Amami). Nog geen klik op een koopknop.
+- Groeit niet: TikTok 1.309 (9 dagen gelijk), Kit 0, Discord 2, Garmin, Rollwright 59, Bison & Flex 46 (GEZIEN).
+- Opvallend (issue #627): downloads per dag gingen op 23 tot 29 nov samen met YouTube-weergaven per dag (correlatie 0,92), niet met mails of modelsites. Tabel bovenaan `wat-werkt.md`.
+
 **ma 30 nov 2026, 08:50 NL, ochtend na het saleweekend** (scorebord-run 46375592723, 07:43 UTC)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Click Cuts 0, CYBER25 0, outreach-codes 0 van 30 (GEZIEN, offer_codes).
 - Week 23 tot 29 nov: 1 betaalde verkoop ($7,22, Superhive-affiliate), saleweekend 0 (GEZIEN). Weekanalyse bovenaan `wat-werkt.md`.
