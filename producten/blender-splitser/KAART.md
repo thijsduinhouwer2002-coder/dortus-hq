@@ -1,5 +1,7 @@
 # Kaart: Click Cuts (Blender)
 
+**Weekdoel (30 nov tot 6 dec, hoofdmanager ma 30 nov 09:40):** (1) Click Cuts Lite live op extensions.blender.org en 100 downloads (nu 0, nog niet live, GEZIEN curl 404). (2) De eerste betaalde Click Cuts-verkoop (nu 0, GEZIEN); die opent ook Gumroad Discover. (3) De weg Lite naar Click Cuts zonder drempel (#607, #608).
+
 **Weekdoel (24 nov tot 1 dec):** klaar om uit te brengen: zip af (do 27 nov), e2e groen in 4.2 en 5.3, winkeltekst en hoofdbeeld GESLAAGD in de blinde test tegen Split 3D Print, Cleave en SnapSplit. Live in de week van 30 nov op Gumroad en Superhive. **Bijgesteld 26 nov 15:45 (hoofdmanager):** Superhive keurt 3 tot 5 dagen (DERDEN, #188), dus Superhive ingediend vóór vr 27 nov, Gumroad live ma 30 nov. **Bijgesteld 27 nov 06:45 (hoofdmanager):** Superhive is op vr 27 nov ochtend nog niet ingediend (commercie/geplaatst.md, GEZIEN), dus live op Superhive wordt op zijn vroegst wo 2 dec (GOK). Doel nu: zip vastgezet vóór zo 29 nov 12:27, Superhive ingediend vr 27 nov avond, Gumroad live ma 30 nov. **Bijgesteld 27 nov 15:40 (hoofdmanager):** live op Gumroad en ingediend op Superhive, drie dagen vóór plan. Weekdoel nu: **de eerste betaalde verkoop van Click Cuts vóór di 1 dec**, met de lanceer-Short live (#135, Regisseur) en Click Cuts vindbaar vanaf dortus.com en de Pro-pagina's (#284, Productbouwer).
 
 **Team:** Productbouwer (eigenaar, bouwt en beslist), Beeldmaker (beelden), Daan (keurt). Taken: GitHub-issues met label `click-cuts`.

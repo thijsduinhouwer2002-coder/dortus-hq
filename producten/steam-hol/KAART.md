@@ -1,5 +1,7 @@
 # Kaart: Hats of the Fallen (Steam)
 
+**Weekdoel (30 nov tot 6 dec, hoofdmanager ma 30 nov 09:40):** een ja of nee van Thijs op Hol 2.0 (#497) op basis van de gekeurde proef 89f987b. Geen nieuwe functies tot die ja er is; Hats brengt nu geen bereik.
+
 **Weekdoel (25 nov tot 1 dec, bijgesteld door de hoofdmanager na het spelen van Thijs op 24 nov):** Thijs kan Hats naast zijn werk aan laten staan zonder dat het in de weg zit (app-balk, #24), hij voelt zich de baas (helden lopen echt, een val doet altijd zichtbaar iets, minder en grotere tekst: #25, #26), en Iris geeft "leuk" minstens een 8. Taken: issue #19 (Sanne, plan bovenaan `platformen/steam/spelgevoel.md` sinds 25 nov), met sinds 25 nov 04:00 een bouwblad met alle getallen voor #25 en #26 (loopsnelheid per soort, val doet altijd iets, eerste minuut in 5 stappen, ritme met rust), Olaf #24, Mila #32 (loopbeelden). Daarna `inhoud-100.md`.
 
 **Team:** Sanne (eigenaar: ontwerp, weekdoel, beslist), Olaf (bouwt), Mila (kunst: 3D uit code in Blender), Iris (speelkeurder). Taken: GitHub-issues met label `hats`.
