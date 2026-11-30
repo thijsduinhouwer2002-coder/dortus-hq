@@ -4,6 +4,58 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 6: meedoen aan de wedstrijden van Printables met beweegbare figuren uit Click Joints Pro, voor bereik en een kans op een printer (ma 30 nov, run ±21:55 NL)
+
+**Cijfer: 3 van 10.** Nee als geldkans: een wedstrijd levert geen contant geld op, alleen een printer (1e plek) of Prusameters (filamenttegoed). Toch het bekijken waard, want de prijs is precies wat ons bij kans 1, 4 en 5 tegenhield: een printer. Printables hield in 2026 al 39 wedstrijden, mediaan 234 inzendingen, en bij minstens 18 daarvan was de 1e prijs een Prusa-printer. Maar bijna elke winnaar print zelf en laat dat zien, de jury weegt "printbaarheid" mee, en zonder printer staan wij met alleen renders achteraan.
+
+Waarom deze kans: niet eerder onderzocht (grep op contest, wedstrijd, competition in `onderzoek/`: alleen andere platformen). Kans 5 vond dat een gratis model op Printables veel bereik kan halen; wedstrijden zijn de plek waar Printables zelf modellen in de etalage zet. En het past bij wat we hebben: ons Printables-account en Click Joints Pro, zonder geld en zonder nieuw account.
+
+### Hoe gemeten (GEZIEN, 30 nov ±21:55 tot 22:30 NL)
+- Printables-API (`api.printables.com/graphql/`, veld `competitions` met `results`, `placement`, `printsCount`, `openFrom`, `openTo`, `description`): de laatste 100 wedstrijden (5 apr 2024 tot nu), samen 44.306 inzendingen en 961 winnende of genoemde modellen. Ruwe lijst: `onderzoek/zoeker/data/printables-wedstrijden-winnaars-2026-11-30.tsv`.
+- Van de 15 winnaars van een 1e plek met 0 makes de beschrijving gelezen (woorden als printed, tested, prototype).
+- Prijzen van de printers op prusa3d.com (productpagina, veld "price"; munt staat er niet bij).
+
+### De vraag (wat is er te winnen, en hoe druk is het)
+- **Veel wedstrijden met een printer als prijs (GEZIEN):** in 2026 39 wedstrijden, 11.970 inzendingen, mediaan 234 per wedstrijd (kleinste 58). Bij minstens 18 was de 1e prijs een printer (bij 17 wedstrijden kon ik de prijs niet uit de tekst halen): Original Prusa MK4S kit (prijsveld 709 op prusa3d.com) of Prusa CORE One+ kit; de feestwedstrijd van nu geeft een Prusa CORE One L+ (prijsveld 1999). 2e en 3e plek: 700 tot 2.100 Prusameters (350 = tegoedbon voor 1 rol filament, GEZIEN 8 nov in `onderzoek/verkenner/voorstellen/printables.md`).
+- **Nu open (GEZIEN):** Winter Holidays Decorations 2026, inzenden tot 24 dec, al 684 inzendingen (vorig jaar eindstand 2.494); Pimoroni Badgeware Cyberdecks tot 9 dec (91, vraagt hun hardware); MERKUR Mercury Rover tot 6 dec (58, vraagt hun bouwdoos). Rond eind januari komt Valentine's Classics (2026: 1.108 inzendingen) en in maart Easter (825).
+- **Beweegbare figuren winnen mee (GEZIEN):** Halloween 2025, 1e plek "Print in Place Fully Articulated Skeleton Hand" van KOGI3D (27.878 downloads). Halloween 2026 had als thema "Make It Move" (372 inzendingen, 1e prijs MK4S kit, en "clear photos or renders" mocht uitdrukkelijk). Over 100 wedstrijden staan 20 beweegbare of flexibele modellen bij de genoemden, vaak van dezelfde makers (KOGI3D, biocraftlab, bigovereasy).
+- **De jury kijkt niet naar makes (GEZIEN):** 15 van de 94 winnaars van een 1e plek hadden 0 makes, 23 hooguit 1. Winter Holidays 2024 won met 549 downloads en 0 makes. Een nieuw account zonder volgers kan dus winnen.
+- **Maar winnaars printen zelf (GEZIEN):** van die 15 winnaars zonder makes noemen er 9 in hun tekst dat ze printten, testten of een prototype maakten; de rest zegt het niet, maar toont foto's (GOK, niet nagekeken per beeld). Een sponsorwedstrijd (Camera Accessories, aug 2026) eiste "at least one photo of a printed proof-of-concept". De jury van Halloween gaf 15 van de 100 punten voor "Printability & Practicality". Geen enkele winnaar gevonden die alleen renders had.
+
+### Het aanbod (de 3 sterkste tegenspelers)
+- **ThorinOakenshield:** 16 keer bij de winnaars in 100 wedstrijden, o.a. 1e plek Easter 2026 (Cute Easter Bunny, 6.959 downloads, 59 makes).
+- **KOGI3D:** beweegbare figuren print-in-place, 1e plek Halloween 2025, ook genoemd in Halloween 2026 (Articulated Frankenstein Hand) en Winter 2025 (Articulated Reindeer). Zelfde maker als in kans 5.
+- **bigovereasy:** 11 keer bij de winnaars, flexibele modellen (Flexible Baby Carrot Keychain 4.517 downloads).
+Alle drie printen zelf en tonen makes. 705 verschillende makers stonden bij de winnaars; het is geen gesloten club, wel een veld van mensen met een printer.
+
+### Waarom wij zouden winnen
+**Geen echt voordeel.** Click Joints Pro maakt sneller een figuur beweegbaar, maar de winnaars zijn juist print-in-place (geen in elkaar zetten), eigen ontwerpen en getest op de printer. Wij hebben geen beeldhouwer (en AI-modellen mogen niet, regel 5) en geen printer, dus geen bewijs dat het past. Een open CC-licentie is verplicht (Halloween), dus een ingezonden ontwerp kunnen we daarna niet meer verkopen.
+
+### Hoe we de kopers bereiken
+- Ons Printables-account (ThijsDortus) heeft 3 modellen uit 27 tot 30 nov, met 0 tot 1 download per model in de API (GEZIEN 30 nov 22:00; het telt mogelijk met vertraging). Een wedstrijd zet ons model in een galerij met honderden tot 2.500 andere; de genoemde modellen halen een mediaan van 494 downloads, de 1e plekken 1.547 (GEZIEN, maar dat zijn de besten, dus geen maat voor een gewone inzending).
+- GOK: een gewone inzending zonder printfoto haalt 50 tot 300 downloads; met "gemaakt met Click Joints Pro" en een link 1 tot 5 bezoeken naar de winkel per inzending.
+- Plaatsen doet de hoofdchat (CLAUDE.md regel 4, na keuring door een ander). Een gewonnen printer moet naar een adres; dat geeft alleen Thijs, en of hij dat wil is zijn keus.
+
+### Bouwtijd
+GOK 2 tot 4 dagen per inzending (eigen eenvoudig ontwerp, gewrichten met Click Joints Pro, renders, beschrijving, keuring). Kan binnen 2 weken: de feestwedstrijd loopt tot 24 dec.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: €0 (renders tussen 2.500 inzendingen met printfoto's, geen plek, enkele downloads).
+- Midden: ±$40 contant plus wat filament: 3 inzendingen × 150 downloads = 450 bezoekers van het model, 1% klikt door en 1 tot 2 kopen Pro à $19; Prusameters uit downloads (10 tot 200 per model per 30 dagen) samen minder dan 1 rol.
+- Hoog: een printer (MK4S kit, prijsveld 709) plus ±$100 uit Pro. Rekensom kans: 5 inzendingen in kleinere wedstrijden (±234 inzendingen, 3 juryplekken = 1,3% per inzending bij toeval); zonder printfoto GOK 0,3 tot 0,5% per inzending, dus 1,5 tot 2,5% kans op één printer in 3 maanden. Verwachte waarde dus ±€15, geen geld.
+
+### Stopregel
+Onderuit zolang we geen printer hebben: de winnaars printen en de jury telt printbaarheid. Twee dingen kunnen het cijfer veranderen: (a) de algemene wedstrijdregels van Printables zeggen dat renders zonder print gewoon meetellen (niet gelezen; alleen de tekst per wedstrijd, en die eist soms een printfoto), of (b) er komt alsnog een testprint (besluit Thijs, `commercie/blender-click-joints/echte-print-2026-11-20.md`), want met één echte printfoto stijgt de kans per inzending en is dit de goedkoopste route naar een eigen printer. Wie het toch probeert: één inzending in de feestwedstrijd, en haalt die in 3 weken geen 100 downloads, niet opnieuw.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de lat van Pro:** wedstrijden van Printables vragen telkens om iets wat beweegt (Halloween 2026 "Make It Move", Geared Spinners, Flex It, Mini Robots). De winnende beweegbare modellen zijn print-in-place. Dezelfde les als kans 5: een print-in-place stand in Pro zou een gat dichten. Niet nagegaan of Pro dat al kan.
+- **Voor de hoofdchat:** de feestwedstrijd heeft een prijs "Community's Picks" (500 Prusameters voor de 5 inzendingen met de meeste makes) en eindigt 24 dec. Als ooit een printer of testprint komt, is een wedstrijd de plek met het meeste gratis bereik op Printables.
+- Ons testblok "Ball Joint Tolerance Test" op Printables telt nu 1 download in de API (GEZIEN 30 nov 22:00); de 314 downloads uit kans 5 en de lat zijn een andere telling of een ander model. Niet uitgezocht.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (competitions, results, print), [prusa3d.com CORE One L](https://www.prusa3d.com/product/prusa-core-one-l/) en [MK4S kit](https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/) (prijsveld); alles met curl gelezen op 30 nov ±21:55 tot 22:30 NL. De algemene wedstrijdregels van Printables niet gevonden of gelezen.
+
+---
+
 ## Kans 5: beweegbare skeletten (dieren en dinosaurussen) uit vrije museumscans, gratis op ons Printables-account met een betaald pakket ernaast (ma 30 nov, run ±20:55 NL)
 
 **Cijfer: 3 van 10.** Nee als geldkans, wel een bruikbaar bereikmiddel. Beweegbare skeletten zijn in 2026 het snelst groeiende figuuronderwerp op Printables: een nieuw skeletmodel uit 2026 haalt een mediaan van 233 downloads, twintig keer de gewone mediaan van 11. Maar dat bereik wordt bijna geen geld: de maker met 122.733 downloads aan skeletten heeft 27 betalende leden op Patreon. En het bezwaar "geen beeldhouwer" valt maar half weg: vrije museumscans (CC0) bestaan, maar bijna geen complete skeletten, en een gescand bot is te dun en te fijn voor klikgewrichten zonder testprint.
