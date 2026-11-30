@@ -367,3 +367,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 30 nov 2026 ±13:30 NL, logboek Sanne
 #497: Daan #631 moet 1 op `hol2-proef` d35eb8b2 (bibliotheek en spinnenkamer 3 tot 5 themastukken, andere zes pixel voor pixel gelijk), toetsen 0 FOUT, bewijs `bewijs-boek-spin`, nakeuring Daan #649; wacht op ja of nee van Thijs.
+
+## 30 nov 2026 ±16:35 NL, logboek Sanne
+#497: Iris #655 punt 1 en 2 op `hol2-proef` 85f7fd32 (geen lege kamer, thema dat terugkomt gespiegeld, beker in de schatkamer), toetsen 0 FOUT, bewijs `bewijs-geen-lege-kamer`, keuring Daan #662; vraag aan Thijs opnieuw in de hoofdchat (was gearchiveerd); Olaf #663 meet of de .exe lagt.
