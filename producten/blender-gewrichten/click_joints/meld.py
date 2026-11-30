@@ -59,8 +59,8 @@ BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-o
 BEOORDEEL = list(BEOORDEEL_GRATIS)
 MERK = "rating_asked"
 # Issue 660: in de gratis versie is het eerste gewricht met Good fit al het eerste succes. Wie vastloopt vóór een
-# export zag de vraag nooit (0 reviews op 496 downloads, en zonder review onderaan elke tag op Extensions). Pro zet
-# dit op True en houdt de eis van issue 100 (vraag na een export); bij uitzetten van Pro weer False.
+# export zag de vraag nooit (0 reviews op 496 downloads, en zonder review onderaan elke tag op Extensions). Een andere
+# build mag dit op True zetten (dan geldt issue 100: vraag pas na een export) en zet het bij uitzetten terug.
 EXPORT_NODIG = [False]
 
 
@@ -103,7 +103,8 @@ def onthoud(scene):
 
 
 def vraag_beoordeling(scene):
-    """Regel tonen: Good fit en nog niet geklikt. Pro wacht ook op een export (exporteer.py zet cj_laatste_export)."""
+    """Regel tonen: Good fit en nog niet geklikt. Met EXPORT_NODIG ook pas na een export (exporteer.py zet
+    cj_laatste_export)."""
     if EXPORT_NODIG[0] and "cj_laatste_export" not in scene:
         return False
     return goed_resultaat(scene.objects) and not al_gevraagd(scene)
