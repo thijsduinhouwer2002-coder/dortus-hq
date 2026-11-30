@@ -31,7 +31,13 @@ Niet erin: "any slicer" (niet door ons getest, dus weggelaten), aantal verkopen 
 
 > For Blender 4.2 to 5.3.
 
-Verder niets aanpassen. De regel "Blender 4.2 and newer. Tested in Blender 4.2 and 5.3 on every change." verderop blijft staan.
+**4. Description, verderop (kan-punt Daan #674):** vervang de regel "Blender 4.2 and newer. Tested in Blender 4.2 and 5.3 on every change." door:
+
+> Tested in Blender 4.2 and 5.3 on every change.
+
+Zo staat "4.2" niet vier keer op de pagina. Verder niets aanpassen.
+
+**Stand:** Daan ja 8 (#674, ma 30 nov). Klaar om te plakken.
 
 ## Controle na het plakken
 ```
