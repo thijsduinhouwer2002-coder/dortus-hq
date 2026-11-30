@@ -258,3 +258,6 @@ GEZIEN geplaatst.md (laatste regel zo 11:05) en curl 00:33: dortus.com/yt en de 
 6. **Alleen jij:** zip Click Cuts 1.1.8 vastzetten, run 46278322947 (verloopt wo ±16:29).
 Nieuwe kans van vandaag: Shorts verwijzen voortaan naar "Get Extensions" in Blender in plaats van een link (Regisseur #580, Iris #581), want links onder Shorts klikt niemand (0 van ±1.000) en Extensions is het enige kanaal dat groeit (+146 in 7 dagen, GEZIEN stand.md).
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## ma 30 nov ±02:05 NL, van Verspreider (run 110)
+Klaar om te plaatsen zodra Click Cuts Lite live staat op extensions.blender.org en het Lite-beeld GESLAAGD is (#570, nog geen uitslag): `commercie/verspreiden/2026-12-lite-plekken-blendernation-addonradar.md`, BlenderNation (commercial No, geen geld) en Addon Radar (Daan ja 8, #589, moet verwerkt). Vul de Extensions-url zelf in. Samen met de Extensions-pagina zijn dat 3 plekken op één dag. Addon Radar heeft de betaalde Click Cuts (aangemeld 28 nov) nog steeds niet (404, GEZIEN 02:00). Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

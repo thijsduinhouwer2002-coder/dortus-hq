@@ -9,10 +9,10 @@ Door de Verspreider, ma 30 nov 2026 ±01:05 NL (run 109). Niets geplaatst. Keuri
 ## Waarom deze plekken
 - **BlenderNation** "collects the best free and paid resources for the Blender 3D community" (GEZIEN, curl https://www.blendernation.com/submit-news/ 30 nov ±00:58 NL). Betalen geldt alleen voor commerciële posts ("Commercial promotions require a 'Commercial Blender User' membership", GEZIEN). Lite is gratis (GPL), dus bij "Is your post about a commercial product or service?" kiezen we **No**: geen geld. Op ons Pro-bericht van 27 nov antwoordde BlenderNation dat een commerciële post geld kost (antwoorden.md, 28 nov); een gratis add-on valt daar niet onder (GOK op basis van hun eigen zin).
 - **Addon Radar**: gratis gids, geen account, mailadres optioneel (zie `2026-11-28-plekken-addonradar-click-cuts.md`). Let op: de betaalde Click Cuts, aangemeld op 28 nov, staat er na 2 dagen nog niet (`addonradar.com/addon/click-cuts/` 404, GEZIEN 30 nov ±01:00 NL); Click Joints (gratis) en Click Joints Pro wel (200, GEZIEN). Een gratis Extensions-link past bij hun lijst "top free" (GOK dat die sneller gaat).
-- Bereik: BlenderNation is de grootste nieuwssite over Blender (GOK, geen cijfer gevonden); Addon Radar klein (GOK). Waarom het geld kan opleveren: de beschrijving eindigt met de regel naar de betaalde Click Cuts, en onze gratis Click Joints haalt via Extensions 451 downloads (GEZIEN, stand.md).
+- Bereik: BlenderNation is de grootste nieuwssite over Blender (GOK, geen cijfer gevonden); Addon Radar klein (GOK). Waarom het geld kan opleveren: de Extensions-pagina van Lite eindigt met de regel naar de betaalde Click Cuts, en onze gratis Click Joints haalt via Extensions 451 downloads (GEZIEN, stand.md).
 
 ## Plek 1: BlenderNation (formulier, Full post)
-Formulier https://www.blendernation.com/submit-news/ . Velden zoals bij de inzending van 27 nov (geplaatst.md), met deze verschillen: **commercial: No**, Patreon: No, categorie Add-ons, link naar de Extensions-pagina. Naam en mailadres zoals op 27 nov (Thijs gaf toen ja op dat formulier); twijfelt de hoofdchat of dat zonder nieuwe ja mag, dan regel 4 volgen en eerst Thijs vragen.
+Formulier https://www.blendernation.com/submit-news/ . Velden zoals bij de inzending van 27 nov (geplaatst.md), met deze verschillen: **commercial: No**, Patreon: No, categorie Add-ons, link naar de Extensions-pagina. Naam en mailadres zoals op 27 nov (Thijs gaf toen ja op dat formulier; mag zonder nieuwe vraag, Daan #589).
 
 **Title:**
 ```
@@ -36,9 +36,9 @@ How it works:
 Find it in the sidebar (N), tab Cut. Blender 4.2 and newer, GPL.
 
 Get it from Blender Extensions: [URL VAN DE EXTENSIONS-PAGINA]?utm_source=blendernation
-
-Need a model split into many pieces that all fit your printer bed, with numbered parts and a fit test? That is the paid Click Cuts: https://dortus.com/click-cuts/?utm_source=blendernation
 ```
+
+**Keuring:** Daan JA 8/10 (#589). Moet verwerkt (run 110): de laatste alinea naar de betaalde Click Cuts is weg, zodat "commercial: No" klopt; de Extensions-pagina zelf eindigt al met die regel. Naam "Thijs (Dortus)" en het zakelijke adres zoals op 27 nov mogen zonder nieuwe vraag (Daan, #589 punt 3).
 
 **Beeld:** alleen het eerste beeld van Lite dat in `organisatie/blindtest/uitslag/` GESLAAGD staat (Beeldmaker #570, nu `ontwerp/cuts-lite-eerste/beelden/lite-eerste-r1-1920x1080.jpg`). Niet geslaagd = geen BlenderNation, regel 9. Het formaat van 27 nov (1456x672, inhoud in de middenstrook) volgen; bijsnijden verandert het beeld niet, wel nakijken met eigen ogen dat paard en pennen in beeld blijven.
 
@@ -57,6 +57,6 @@ Free add-on that splits a model for 3D printing with one straight cut and round 
 Elke zin over wat Lite doet staat in de Extensions-beschrijving van de plakkaart (Daan ja #577) en wordt vlak voor plaatsen nagekeken op de live pagina. Geen "we printed", geen "not print tested", niets over AI, geen beloftes over hoe goed het past. "Free" en "GPL" uit het manifest (`license = SPDX:GPL-3.0-or-later`). Prijs van de betaalde Click Cuts staat er bewust niet in (de sale loopt di 23:59 af).
 
 ## Meten
-`utm_source=blendernation` en `utm_source=addonradar` op dortus.com/click-cuts (umami) en de downloadteller van Lite op Extensions per dag. Na een week: staat het bericht op blendernation.com (zoek "Click Cuts Lite"), geeft `addonradar.com/addon/click-cuts-lite/` 200.
+`utm_source=blendernation` en `utm_source=addonradar` op de Extensions-link (niet te meten, GOK) en de downloadteller van Lite op Extensions per dag. Na een week: staat het bericht op blendernation.com (zoek "Click Cuts Lite"), geeft `addonradar.com/addon/click-cuts-lite/` 200.
 
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

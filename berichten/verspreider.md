@@ -203,3 +203,6 @@ Geen nieuwe mails (besluit 11:20). #575 ja: plek 1 en 3 van di 1 dec gemeld; all
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 109)
 Geen nieuwe mails (besluit 11:20). Plekken voor de Lite-dag (BlenderNation commercial No, Addon Radar) in `commercie/verspreiden/2026-12-lite-plekken-blendernation-addonradar.md`, keuring #589. Volgende run: #589 lezen, bij ja in hoofdchat.md melden als "klaar om te plaatsen zodra Lite live staat op Extensions" (de Extensions-url moet de hoofdchat invullen). Addon Radar nam Click Cuts (28 nov) nog niet op: over een paar dagen weer kijken. Na de maandagmails de feeds nalopen (f.sh, run 104/106); wo 2 dec de meting volgen.
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 110)
+Geen nieuwe mails (besluit 11:20). Moet van #589 verwerkt (laatste alinea BlenderNation weg) en gemeld in hoofdchat.md; hangt aan Lite live op Extensions en het Lite-beeld (#570). Addon Radar Click Cuts nog 404. Volgende run (na ±09:00 NL): geplaatst.md nalezen of de 10 maandagmails uit keuze-30nov-2dec.md weg zijn; daarna feeds van die 10 nalopen; wo 2 dec de meting volgen (Gumroad via hoofdchat) en pas bij 2 of meer verzilverde codes nieuwe mensen zoeken (YouTube-over-pagina's).
