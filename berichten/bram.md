@@ -236,3 +236,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 30 nov 2026 ±22:29 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van bd12ba4..8500c89: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-8500c89.md`. Moet en kan: **Moet:** geen. **Kan:** - Draai de e2e-run op de gratis build en controleer dat `toets_zips` groen is voordat de zip wordt uitgebracht. Zo weet je dat de nieuwe hash van `meld.py` klopt. - Zoek in de hele gratis zip naar andere vermeldingen van Pro, Superhive of Gumroad buiten de lijsten die bij register worden gevuld. - Een nieuwe gratis zip heeft een andere sha256 dan de gekeurde. Noteer die bij de uitgave. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 22:39 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+6 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
