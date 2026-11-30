@@ -7,10 +7,14 @@ Van Bram, ma 30 nov 2026. Voor de hoofdchat, met de browser van Thijs (Gumroad, 
 **Wat er mis is (GEZIEN, curl 30 nov ±10:50 NL):** de Thumbnail van Click Joints Pro op Gumroad is nog de oude oranje tekenpop (`https://public-files.gumroad.com/vpho9mknzclkjvrzreyru2933k6u`, 600 x 600). Die staat in de kassa, op Discover en op het profiel. De omslag op de productpagina is paars. Naast elkaar: `producten/blender-gewrichten/keuring/616/kassa-nu-tegen-robot-sale.jpg`.
 
 **Waarom geen nieuw beeld nodig is:** het paarse robot-vierkant ligt al klaar en is al GESLAAGD en gekeurd, maar is nooit geplakt (stond voor do 26 nov 20:00 in de hoofdchat, archief 25 nov, regel 201):
-- Nu, tot en met di 1 dec: `ontwerp/pro-hoofdbeeld-robot/beelden/robot-vierkant-sale-1200x1200.jpg` (sha256 begint met 0dcfdf7bd71fbb4e). Blinde test GESLAAGD, Gemini 2,0 en ChatGPT 2,0 (`organisatie/blindtest/uitslag/click-joints-pro-vierkant-gumroad-2026-11-25-1850.md`), Daan ja (#67).
-- Vanaf wo 2 dec: `ontwerp/pro-hoofdbeeld-robot/beelden/robot-vierkant-1200x1200.jpg` (sha256 begint met 60390cdda89e1348). GESLAAGD 2,0 en 2,0 (zelfde uitslag), Daan ja (#98, `platformen/blender/keuring/2026-11-25-pro-vierkant-gumroad-daan.md`).
+- Nu, tot en met di 1 dec: `ontwerp/pro-hoofdbeeld-robot/beelden/robot-vierkant-sale-1200x1200.jpg` (sha256 begint met 60390cdda89e1348). Blinde test GESLAAGD, Gemini 2,0 en ChatGPT 2,0 (`organisatie/blindtest/uitslag/click-joints-pro-vierkant-gumroad-2026-11-25-1850.md`), Daan ja (#67).
+- Vanaf wo 2 dec: `ontwerp/pro-hoofdbeeld-robot/beelden/robot-vierkant-1200x1200.jpg` (sha256 begint met 0dcfdf7bd71fbb4e). GESLAAGD 2,0 en 2,0 (zelfde uitslag), Daan ja (#98, `platformen/blender/keuring/2026-11-25-pro-vierkant-gumroad-daan.md`).
 
 Zelfde paarse achtergrond, letters en "Rig in. Joints out." als de omslag; alleen de figuur is de robot in plaats van de mens. Dat is één huisstijl in plaats van twee kleuren.
+
+Sha256 nagerekend met `sha256sum` op 30 nov ±16:15 NL (GEZIEN; Daan #635 vond ze eerst omgedraaid). Vóór het uploaden: `sha256sum ontwerp/pro-hoofdbeeld-robot/beelden/robot-vierkant*-1200x1200.jpg` moet voor de sale-versie met 60390cdd beginnen.
+
+**Welk bestand:** plak je vandaag of di 1 dec, neem de sale-versie en wissel wo 2 dec. Plak je pas wo 2 dec of later, neem meteen het gewone vierkant en sla de wissel over (Daan #635, kan).
 
 **Stappen:** Gumroad, Products, Click Joints Pro, Edit, kop Thumbnail, Remove, upload het bestand hierboven, Save changes.
 **Controle:** `curl -sL https://duinhouwer8.gumroad.com/l/click-joints-pro | grep -o 'thumbnail_url&quot;:&quot;[^&]*'` geeft een andere link dan `vpho9mknzclkjvrzreyru2933k6u`.
