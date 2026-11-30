@@ -13,6 +13,17 @@ const HOUT := Color8(122, 84, 50)
 const HOUT_D := Color8(84, 56, 34)
 const STUK := ["bed", "schat", "kookpot", "boeken", "spin", "harnas", "botten", "hoedenrek"]
 const TINT := [Color(0, 0, 0, 0), Color(0.46, 0.58, 0.82, 0.13), Color(0.86, 0.42, 0.32, 0.12)]
+# Mila #688: wandkleur per thema (zie stap 0 in teken); alpha onder 0,3, dus niet dekkend (toets hol2_sier)
+const WAND_TINT := {
+	"schat": Color(1.0, 0.76, 0.12, 0.28),      # schatkamer: goud
+	"kookpot": Color(1.0, 0.44, 0.16, 0.26),    # werkplaats en keuken: oranje
+	"bed": Color(1.0, 0.46, 0.56, 0.24),        # slaapkamer: roze
+	"boeken": Color(0.14, 0.62, 0.62, 0.28),    # bibliotheek: blauwgroen
+	"spin": Color(0.20, 0.24, 0.62, 0.28),      # kerker met spin: koel blauw
+	"harnas": Color(0.32, 0.54, 0.96, 0.28),    # wapenkamer: staalblauw
+	"botten": Color(0.32, 0.22, 0.60, 0.28),    # kerker met geraamte: koel paars
+	"hoedenrek": Color(0.74, 0.38, 0.96, 0.27), # hoedenkamer: lila
+}
 const BREED := {"bed": 24, "schat": 26, "kookpot": 20, "boeken": 24, "spin": 22, "harnas": 16, "botten": 22, "hoedenrek": 16}
 const BOT := Color8(228, 220, 198)
 const BOT_D := Color8(176, 166, 146)
@@ -29,13 +40,18 @@ static func teken(k, op = null) -> void:
 	thema_n = {}
 	var r := RandomNumberGenerator.new()
 	r.seed = 4977
-	# 0. Daan #602 kan 1: drie wandtinten, zodat buren ook van ver verschillen (zacht, dekt niets af)
+	# 0. Mila #688: elke kamer de kleur van zijn thema (was: drie zachte tinten om en om, Daan #602 kan 1). Op de
+	# lichte crème wand leest dat op ware maat als een eigen sfeer: schatkamer goud, werkplaats oranje, kerker koel
+	# blauw, wapenkamer staal. Buren hebben nooit hetzelfde thema, dus ook nooit dezelfde kleur.
 	for kam in k.kamers:
-		var ti: int = k.kamers.find(kam) % 3
-		if kam.niveau > k.open_tot or ti == 0:
+		if kam.niveau > k.open_tot:
 			continue
 		var y_0: int = k.voet_y(kam.niveau) - VERD + 3
-		doek.draw_rect(Rect2(kam.x0, y_0, kam.x1 - kam.x0, VERD - 3), TINT[ti])
+		var st: String = STUK[k.kamers.find(kam) % STUK.size()]
+		doek.draw_rect(Rect2(kam.x0, y_0, kam.x1 - kam.x0, VERD - 3), WAND_TINT[st])
+		# licht van boven: de bovenste rij stenen een tint lichter, de onderste schaduw bij de vloer
+		doek.draw_rect(Rect2(kam.x0, y_0, kam.x1 - kam.x0, 6), Color(1.0, 0.97, 0.88, 0.16))
+		doek.draw_rect(Rect2(kam.x0, y_0 + VERD - 6, kam.x1 - kam.x0, 3), Color(0.3, 0.16, 0.1, 0.12))
 	# 1. warme gloed rond elke fakkel (drie lagen, getrapt zoals pixelkunst)
 	for f in k.fakkels:
 		var kam = _kamer_bij(k, f)
@@ -43,8 +59,8 @@ static func teken(k, op = null) -> void:
 			continue
 		var c: Vector2 = f + Vector2(2, 3)
 		var klem := Rect2(kam.x0, k.voet_y(kam.niveau) - VERD + 3, kam.x1 - kam.x0, VERD - 3)
-		for laag in [[30, 0.07], [20, 0.08], [11, 0.10]]:
-			_gloed(k, c, laag[0], Color(1.0, 0.78, 0.45, laag[1]), klem)
+		for laag in [[32, 0.09], [21, 0.11], [12, 0.15]]:   # Mila #688: feller (was 0,07 / 0,08 / 0,10)
+			_gloed(k, c, laag[0], Color(1.0, 0.82, 0.42, laag[1]), klem)
 	# 2. per kamer: mos aan de bovenrand, spinrag, en iets aan de wand en op de vloer
 	for kam in k.kamers:
 		if kam.niveau > k.open_tot:
@@ -107,7 +123,7 @@ static func teken(k, op = null) -> void:
 				if r.randf() < 0.08:
 					var lang := r.randi_range(4, 12)
 					for i in lang:
-						doek.draw_rect(Rect2(x + (1 if i > lang / 2 else 0), y0 + i, 1, 1), Color8(62, 40, 26))
+						doek.draw_rect(Rect2(x + (1 if i > lang / 2 else 0), y0 + i, 1, 1), Color8(98, 60, 36))
 				elif r.randf() < 0.05:
 					_paddo(k, x, k.voet_y(v), r)
 			x += 3

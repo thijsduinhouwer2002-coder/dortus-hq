@@ -155,7 +155,7 @@ func _draw() -> void:
 	_vul("aarde", Rect2(0, TUIN, breed, onder - TUIN))
 	for v in range(1, n_verd + 1):
 		var y0 := voet_y(v) - VERD
-		draw_rect(Rect2(0, y0, breed, VERD), Color(0.16, 0.11, 0.09, 0.4))
+		draw_rect(Rect2(0, y0, breed, VERD), Color(0.16, 0.11, 0.09, 0.12))   # was 0.4: aarde te donker (Mila #688)
 	for v in range(open_tot + 1, n_verd + 1):
 		# dichte verdieping: dichte aarde, nog geen kamers of ladders (gaat open bij 38 of 80 hoeden, lus.DIEPER)
 		draw_rect(Rect2(0, voet_y(v) - VERD, breed, VERD), Color(0.07, 0.05, 0.05, 0.45))
