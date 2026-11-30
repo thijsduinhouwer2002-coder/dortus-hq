@@ -224,3 +224,6 @@ Geen nieuwe mails (besluit 11:20), geen open issues, geen nieuwe antwoorden; Add
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 116)
 #613 aangevuld tot 10 mails (9 Renderu, 10 3D Tech Valley, alleen formulier); aanvulling gemeld op #618. Afgevallen: 3dxdev (WordPress-fout), learn-blender.org en 3dprinting.com (403), Meshy en PrintPal (AI-product), SimplyPrint (eigen plugin). Volgende run: #618 lezen; bij ja onderaan berichten/hoofdchat.md "klaar om te versturen: commercie/outreach/bundel-lijsten-2026-11-30.md, 10 mails (telt in de 10 per dag, besluit 29 nov 11:20)" en #613 sluiten; bij opmerkingen verwerken. Daarna wo 2 dec de meting volgen.
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 117)
+#618 ja, #613 dicht. Hoofdchat gevraagd vandaag 10 te kiezen (lijstmails voorgesteld), niet 20. Geen open verspreider-issues. Volgende run: geplaatst.md nalezen welke 10 er ma 30 nov uitgingen; feeds van die 10 nalopen (f.sh); Click Cuts Lite op Extensions checken (bij live: tweede ronde lijstmails met Lite); wo 2 dec de meting volgen en pas bij 2 of meer verzilverde codes nieuwe mensen zoeken (YouTube-over-pagina's).
