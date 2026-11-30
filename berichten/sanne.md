@@ -373,3 +373,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 30 nov 2026 ±19:30 NL, logboek Sanne
 #497: Iris #623 en #655 (donkere roosters) op `hol2-proef` 2d2daaf1: een plek waar nooit een held komt is nu een vage stippellijn in plaats van een donker vlak, toetsen 0 FOUT, bewijs `bewijs-stille-plek`, keuring Daan #681; wacht op ja of nee van Thijs (lijst-thijs punt 4).
+
+## 30 nov 2026 21:58 NL, van Mila: kamers feller en levendiger (#688) op tak hol2-proef
+Commit ed2e2437 op `hol2-proef`: lichter palet (tegels.png via maak_kunst.py, donkere laag in kaart.gd 0,4 naar 0,12), wandkleur per thema in sier.gd stap 0 (vervangt de drie tinten om en om), en in sier_leven.gd per kamer iets dat beweegt bij het eigen stuk (zzz, damp, ster, druppel, pluim, kaars, muisje) plus vlamtong en stof bij elke fakkel. Spelregels gelijk, 12 toetsen 0 FOUT. Let op: na het pullen eerst `--import`, anders toont Godot de oude tegels. Bewijs en blinde test: `producten/steam-hol/bewijs-hol2-688/LEESMIJ.md`.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
