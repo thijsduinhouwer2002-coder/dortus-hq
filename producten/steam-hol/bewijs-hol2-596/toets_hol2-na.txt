@@ -1,0 +1,146 @@
+[hol2] OK ladder tussen niveau 0 en 1
+[hol2] OK ladder tussen niveau 1 en 2
+[hol2] OK ladder tussen niveau 2 en 3
+[hol2] OK 36 bouwplekken, geen op een ladder (0)
+[hol2] OK maten uit het ontwerpblad (22, 70, 118)
+[hol2] OK klik-y naar niveau
+[hol2] OK klik naar niveau 0 x 300: aangekomen in 62 s (niveau 0 x 300)
+[hol2] OK klik naar niveau 3 x 1500: aangekomen in 87 s (niveau 3 x 1500)
+[hol2] OK klik naar niveau 1 x 100: aangekomen in 89 s (niveau 1 x 100)
+[hol2] OK klik naar niveau 2 x 1900: aangekomen in 72 s (niveau 2 x 1900)
+[hol2] OK start: 25 goud, één gratis tuinbed, doel 'BUILD A TRAP', les stap 1
+[hol2] OK les wijst een lege plek op verdieping 1 aan waar helden langskomen
+[hol2] OK klik op een lege kamer: bordje met valluik en stekelput
+[hol2] OK stekelput (35) kan niet met 25 goud
+[hol2] OK valluik gebouwd voor 20, bordje dicht
+[hol2] OK klik op een val: bordje met opwaarderen naar niveau 2 voor 40 (8b)
+[hol2] OK tweede val zet de zekere klok niet opnieuw (Daan #468 kan 1) en geeft een gouden flits op de plek
+[hol2] OK twee valluiken naast elkaar smelten tot één brede val (kans 0,65)
+[hol2] OK brede val vangt: 9 + 3 goud, hoed in het tuinbed, les stap 2
+[hol2] OK bed vol (2): de derde hoed gaat meteen naar de toren
+[hol2] OK met een val staan er tot 10 helden in het hol
+[hol2] OK in de eerste 3 minuten pakt een held niets van de schat (Iris #498 punt 1)
+[hol2] OK na 3 minuten pakt een held die de schat haalt 2 goud en laat geen hoed achter
+[hol2] OK het eerste stelen geeft één keer de grote regel (Daan #515 kan 1)
+[hol2] OK het tweede stelen geeft geen grote regel meer
+[hol2] OK bordje blijft open zolang de muis erop staat (Iris #498 punt 3)
+[hol2] OK muis eraf: bordje sluit 5 s na de laatste keer dat de muis erop stond
+[hol2] OK twee hoeden in een bed 10 spelpx uit elkaar (paddenstoel van 10 breed)
+[hol2] OK na 30 s nog niet rijp
+[hol2] OK na 61 s rijp: les stap 3 en doel 'HARVEST A HAT'
+[hol2] OK oogst: 5 goud, hoed naar de toren, les klaar
+[hol2] OK Gloop oogst een rijpe hoed als hij erlangs scharrelt
+[hol2] OK bedden vol en 25 goud: doel BUILD A HAT BED: 25 (BUILD A HAT BED: 25)
+[hol2] OK met 24 goud geen bed als doel (3/38 HATS: DIG DEEPER)
+[hol2] OK met 118 goud en een rijpe hoed eerst het bed, niet HARVEST A HAT (Iris 1001 s: BUILD A HAT BED: 25)
+[hol2] OK is er nog plek in een bed, dan geen bed als doel (3/38 HATS: DIG DEEPER)
+[hol2] OK leeg plekje in de tuin: tuinbed voor 25
+[hol2] OK verdieping 3 dicht: geen ladder, klik blijft op 2
+[hol2] OK doel telt naar verdieping 3 (37/38 HATS: DIG DEEPER)
+[hol2] OK bij 38 hoeden gaat verdieping 3 open, de schat zakt mee en de ladder is er
+[hol2] OK geen bordje open: de muis houdt niets open
+[hol2] OK muis op de val onder het bordje houdt het open, 40 spelpx ernaast niet (Iris #516)
+[hol2] OK bordje staat na 9 s met de muis op de val nog open (was dicht na 5 s)
+[hol2] OK muis van de val af: bordje sluit 5 s later
+[hol2] OK open bordje met de muis op de val: klik ernaast of nog eens op de val sluit het, en het blijft dicht
+[hol2] OK daarna weer op de val klikken opent het bordje opnieuw
+[hol2] OK ook in de tuin: muis op het lege bedvak houdt het bordje open
+[hol2] OK les-kader: 4 stroken van 2 spelpx, net buiten het doel (Daan #510 kan 2, was 1)
+[hol2] OK na verdieping 3 rust de strook 50 spelpx omlaag, troonvloer met luiken heel in beeld (50, #588)
+[hol2] OK les 'make it stronger' staat: strook schuift niet vanzelf naar de troon
+[hol2] OK les weg en geen bordje: strook mag naar de troon
+[hol2] OK les 'build a trap' (y 58): terug naar de tuin mag, omlaag naar de troon niet
+[hol2] OK bordje open: strook schuift niet vanzelf
+[hol2] OK bordje van verdieping 1 bij de troon: onder de val, helemaal in beeld (y 75 tot 92, beeld 50 tot 170; was 40)
+[hol2] OK bordje eronder: muis op het bordje of de val houdt het open
+[hol2] OK muis recht omlaag van val naar bordje (y 58 tot 92) houdt het bordje elke stap open
+[hol2] OK naast de val op de vloerbalk houdt het bordje niet open
+[hol2] OK strook bij de tuin: geen tuinwijzer (je ziet de hoeden zelf)
+[hol2] OK strook bij de troon: tuinwijzer boven het bed met 2 rijpe hoeden
+[hol2] OK klik op de tuinwijzer schuift naar de tuin, een klik in het hol niet
+[hol2] OK echte muisklik op de tuinwijzer (door _unhandled_input van hol2.gd) schuift naar de tuin (0)
+[hol2] OK doel noemt het bed: het eerste lege vak licht op (BUILD A HAT BED: 25)
+[hol2] OK strook bij de troon en doel het bed: tuinwijzer met bedje boven het lege vak
+[hol2] OK klik op het bedje in de tuinwijzer schuift naar de tuin
+[hol2] OK strook bij de tuin: geen bedje bovenin (je ziet het lege vak zelf)
+[hol2] OK 24 goud: geen oplichtend vak en geen bedje bovenin
+[hol2] OK voetstapjes: kant_cached zegt per plek hetzelfde als route_kant
+[hol2] OK voetstapjes: er zijn plekken met (17) en zonder (13) helden erlangs
+[hol2] OK voetstapjes: na het zakken van de schat opnieuw berekend
+[hol2] OK sier: niets dekkends op een bouwplek (0 keer)
+[hol2] OK sier: niets dekkends op een ladder (0 keer)
+[hol2] OK sier: gloed bij fakkels (1444) en een vlag in minstens 1 op 3 kamers (16 van 18)
+[hol2] OK sier: elke keer precies hetzelfde (vast zaad, de kaart en balans blijven gelijk)
+[hol2] OK klik op de vloerlijn onder de val (y 70 tot 74) opent zijn bordje
+[hol2] OK muis op de vloerlijn onder de val houdt het bordje open
+[hol2] OK klik op de vloer 4 spelpx naast de val gaat het hol in
+[hol2] OK hoogte 120, 2 open, rust (schuif 2): 20 vallen helemaal in beeld
+[hol2] OK hoogte 120, 2 open, tuin (schuif 2): 20 vallen helemaal in beeld
+[hol2] OK hoogte 120, 3 open, rust (schuif 50): 31 vallen helemaal in beeld
+[hol2] OK hoogte 120, 3 open, tuin (schuif 2): 20 vallen helemaal in beeld
+[hol2] OK hoogte 168, 2 open, rust (schuif 0): 20 vallen helemaal in beeld
+[hol2] OK hoogte 168, 2 open, tuin (schuif 0): 20 vallen helemaal in beeld
+[hol2] OK hoogte 168, 3 open, rust (schuif 2): 31 vallen helemaal in beeld
+[hol2] OK hoogte 168, 3 open, tuin (schuif 2): 31 vallen helemaal in beeld
+[hol2] OK hoogte 168, 4 open, rust (schuif 50): 45 vallen helemaal in beeld
+[hol2] OK hoogte 168, 4 open, tuin (schuif 2): 31 vallen helemaal in beeld
+[hol2] OK hoogte 216, 2 open, rust (schuif 0): 20 vallen helemaal in beeld
+[hol2] OK hoogte 216, 2 open, tuin (schuif 0): 20 vallen helemaal in beeld
+[hol2] OK hoogte 216, 3 open, rust (schuif 0): 31 vallen helemaal in beeld
+[hol2] OK hoogte 216, 3 open, tuin (schuif 0): 31 vallen helemaal in beeld
+[hol2] OK hoogte 216, 4 open, rust (schuif 2): 45 vallen helemaal in beeld
+[hol2] OK hoogte 216, 4 open, tuin (schuif 2): 45 vallen helemaal in beeld
+[hol2] OK hoogte 120: wiel en pijltje, 36720 rustplekken, nooit een vloer half op de onderrand
+[hol2] OK hoogte 168: wiel en pijltje, 55800 rustplekken, nooit een vloer half op de onderrand
+[hol2] OK hoogte 216: wiel en pijltje, 56520 rustplekken, nooit een vloer half op de onderrand
+[hol2] OK bij verdieping 3 één keer de les 'make it stronger' op de goedkoopste val
+[hol2] OK doel volgt de les tot de eerste opwaardering (UPGRADE A TRAP: 80)
+[hol2] OK na 30 s is de les weg en wijst het doel naar het goedkoopste (GROW GLOOP: 45)
+[hol2] OK brede valluik naar niveau 2 kost 80 (2 x 20 x 2): met 79 niet
+[hol2] OK niveau 2: kans 0,65 naar 0,75, les weg
+[hol2] OK brede val op niveau 2 vangt 9 + 3 + 2 goud
+[hol2] OK niveau 3 voor 160: kans 0,85
+[hol2] OK niveau 3 is het hoogste: geen bordje meer
+[hol2] OK stekels 35, niveau 2 voor 70, 3 voor 140: kans hoogstens 0,95
+[hol2] OK een opgewaardeerde val smelt niet met een nieuwe buur
+[hol2] OK troon: bordje Gloop groeien voor 45
+[hol2] OK met 44 groeit Gloop niet
+[hol2] OK Gloop groeit 3 keer voor 45, 65 en 85
+[hol2] OK na 3 keer groeit hij niet verder (26 px)
+[hol2] OK na verdieping 3 met 152 goud en een rijpe hoed: doel GROW GLOOP: 45 (GROW GLOOP: 45)
+[hol2] OK het plusje (7 spelpx boven het klikvak van de troon) heeft een eigen klikvak (Iris #516)
+[hol2] OK met 44 goud is er niets te kopen: doel HARVEST A HAT (HARVEST A HAT)
+[hol2] OK het goedkoopste betaalbare wint (val 70, Gloop 45: GROW GLOOP: 45)
+[hol2] OK balk schuift mee omhoog tot 3 spelpx en blijft dan staan
+[hol2] OK op 120 spelpx schuift de rustplek na verdieping 3 naar 50 (troonvloer met luiken heel in beeld, #588)
+[hol2] OK oogst na 3 keer groeien: 5 + 3 x 2 goud
+[hol2] OK Gloop staat nooit lang stil zonder gedraging (langst 1.1 s)
+[hol2] OK minstens 8 soorten gedrag in 15 min (10: naar_troon, zitten, opstaan, snuffelen, wandelen, klimmen, slapen, tellen, spugen, ploppen)
+[hol2] OK helden vallen op verdieping 1 (19) en 2 (45)
+[hol2] OK geen held blijft langer dan 400 s hangen (0)
+[hol2] info: 71 helden, schat gepakt 3 keer
+[hol2] OK S klimt niet zonder ladder
+[hol2] OK S klimt bij een ladder naar beneden
+[hol2] OK na het klimmen op verdieping 2 (2)
+[hol2] OK schaal 1 op (1920, 1080): 120 spelpx, venster 120, breed 1920, 3 lagen in beeld
+[hol2] OK schaal 2 op (3840, 2160): 120 spelpx, venster 240, breed 1920, 3 lagen in beeld
+[hol2] OK schaal 3 op (5760, 3240): 120 spelpx, venster 360, breed 1920, 3 lagen in beeld
+[hol2] OK te grote schaal op een klein scherm gaat omlaag (schaal 1)
+[hol2] OK 96 spelpx 2 lagen, 240 spelpx 5 lagen
+[hol2] OK Height 96 wordt 120 spelpx, 3 lagen in beeld en één verdieping eronder om te schuiven
+[hol2] OK Height 120 wordt 120 spelpx, 3 lagen in beeld en één verdieping eronder om te schuiven
+[hol2] OK Height 150 wordt 168 spelpx, 4 lagen in beeld en één verdieping eronder om te schuiven
+[hol2] OK Height 168 wordt 168 spelpx, 4 lagen in beeld en één verdieping eronder om te schuiven
+[hol2] OK Height 200 wordt 216 spelpx, 5 lagen in beeld en één verdieping eronder om te schuiven
+[hol2] OK Height 216 wordt 216 spelpx, 5 lagen in beeld en één verdieping eronder om te schuiven
+[hol2] OK Height 240 wordt 216 spelpx, 5 lagen in beeld en één verdieping eronder om te schuiven
+[hol2] OK muis bij Gloop: hij staat stil op x 426 en kijkt naar de muis
+[hol2] OK muis weg: Gloop loopt verder (x 426 naar 478)
+[hol2] OK muis bij Gloop tijdens een klim: hij klimt hem af (niveau 2)
+[hol2] OK klikvak is het lijf (18 breed) plus 4 spelpx
+[hol2] OK stilliggende muis: telt 2,9 s nog, na 3,2 s niet meer, bij een nieuwe beweging weer (true true false true)
+[hol2] OK log zegt waarom Gloop verder gaat (muis 3 s stil)
+[hol2] OK pijltjes: klikvak 14 x 12, boven en onder los, onderste tot de rand van de strook
+[hol2] OK pijltjes: plaatje van 9 binnen het klikvak, de twee dicht bij elkaar (2 spelpx ertussen)
+[hol2] OK focus-hulpje doet niets buiten Windows
+[hol2] FOUT 0

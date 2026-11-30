@@ -17,6 +17,8 @@ static func werk(s, delta: float) -> void:
 		s.scroll_doel = rust(s)   # 10 s zonder muis: terug naar de rustplek (tuin, of troon na verdieping 3); niet als les of bordje staat (#545)
 		s.log_regel("HOL2 schuift terug naar %d" % int(s.scroll_doel))
 	s.scroll_doel = maxf(s.scroll_doel, min_scroll(s))   # #588: ook na wiel, pijltje, tuinwijzer of film
+	if not s.besturen:
+		s.scroll_doel = stap(s.kaart, s.spel_h, s.max_scroll, s.scroll_doel, 0.0)   # #596: ook na de besturen-stand
 	var oud := roundf(s.scroll)
 	s.scroll = move_toward(s.scroll, s.scroll_doel, maxf(24.0, absf(s.scroll_doel - s.scroll) * 3.0) * delta)
 	s.wereld.position.y = -roundf(s.scroll)
@@ -37,6 +39,21 @@ static func rust_voor(k, h: float, max_s: float) -> float:
 # onder de onderrand (op hoogte 120 is dat 2 spelpx; boven in de lucht gaan klikken toch door naar het venster erachter)
 static func min_scroll(s) -> float:
 	return s.kaart.heel_scroll(0.0, s.spel_h, s.max_scroll)
+
+# #596 (Daan #590 kan 1): een wielstap of pijltje (d spelpx, min omhoog) vanaf schuifdoel oud. Nooit een rustplek met de
+# vloerbalk van een open verdieping half onder de onderrand: omlaag door tot hij heel te zien is, omhoog tot hij net weg is.
+# d = 0 (na de besturen-stand, waar de camera Gloop op elke hele spelpx volgt) telt als omlaag.
+static func stap(k, h: float, max_s: float, oud: float, d: float) -> float:
+	var v := clampf(oud + d, 0.0, max_s)
+	for n in range(1, k.open_tot + 1):
+		var f := float(KAART.voet_y(n))
+		if f < v + h and f + KAART.BALK > v + h:
+			return clampf(f - h, 0.0, max_s) if d < 0.0 else clampf(f + KAART.BALK - h, 0.0, max_s)
+	return v
+
+# wielstap of pijltje in het spel (hol2.gd, muis.gd)
+static func schuif_stap(s, d: float) -> void:
+	s.scroll_doel = maxf(stap(s.kaart, s.spel_h, s.max_scroll, s.scroll_doel, d), min_scroll(s))
 
 # Klikken gaan door de lucht boven de tuin heen naar het venster erachter.
 static func muisvlak(s) -> void:

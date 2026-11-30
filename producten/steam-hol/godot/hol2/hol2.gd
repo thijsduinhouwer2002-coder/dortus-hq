@@ -19,7 +19,8 @@ const FILM := preload("res://hol2/film.gd")
 const LUS := preload("res://hol2/lus.gd")
 const LUS_T := preload("res://hol2/lus_teken.gd")
 const TUINW := preload("res://hol2/tuinwijzer.gd")
-const SCHUIF := preload("res://hol2/schuif.gd")   # schuiven, rustplek en klikvlak van de muis (#588: uit dit bestand)
+const SCHUIF := preload("res://hol2/schuif.gd")
+const INVOER := preload("res://hol2/invoer.gd")   # schuiven, rustplek en klikvlak van de muis (#588: uit dit bestand)
 const HOOGTES := [120, 168, 216]   # Height = aantal verdiepingen (ontwerpblad punt 1, Sanne #401)
 const SOORTEN := ["held0", "held1", "held2", "dief", "bard", "heks", "ridder"]
 const NAMEN := ["Bert", "Lot", "Fenna", "Joost", "Mira", "Kees", "Ada", "Wout", "Noor", "Pim", "Saar", "Teun"]
@@ -304,48 +305,7 @@ func _muisvlak() -> void:
 	SCHUIF.muisvlak(self)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		var p: Vector2 = event.position + Vector2(0, roundf(scroll))
-		match event.button_index:
-			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
-				muis_t = t
-				var d := -12.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 12.0
-				scroll_doel = clampf(scroll_doel + d, 0.0, max_scroll)
-				log_regel("HOL2 schuif naar %d" % int(scroll_doel))
-			MOUSE_BUTTON_LEFT:
-				muis_t = t
-				if BORD.knop_rect(self).grow(1).has_point(event.position):
-					_zet_besturen(not besturen, "stuurknop")
-				elif MUIS.klik_pijl(self, event.position):
-					pass
-				elif TUINW.klik(self, event.position):   # Daan #552: schermcoordinaten, vóór de klik in het hol
-					pass
-				else:
-					_klik(p)
-			MOUSE_BUTTON_RIGHT:
-				# proef: geen menu of systeemvak, rechtsklik stopt (staat in LEES-MIJ-EERST.txt)
-				log_regel("HOL2 stop met rechtsklik")
-				get_tree().quit()
-	elif event is InputEventMouseMotion:
-		muis_t = t
-		MUIS.beweging(self)
-	elif event is InputEventKey and besturen:
-		# plek op het toetsenbord (WASD ook op azerty); zonder scancode (sommige hulpprogramma's) de letter zelf
-		var k: int = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
-		if event.pressed:
-			toets_t = 0.0
-		match k:
-			KEY_A, KEY_LEFT: links = event.pressed
-			KEY_D, KEY_RIGHT: rechts = event.pressed
-			KEY_W, KEY_UP:
-				if event.pressed and not event.echo:
-					gloop.klim_toets(true)
-			KEY_S, KEY_DOWN:
-				if event.pressed and not event.echo:
-					gloop.klim_toets(false)
-			KEY_ESCAPE:
-				if event.pressed:
-					_zet_besturen(false, "Esc")
+	INVOER.invoer(self, event)   # wiel, klikken en WASD (#596: uit dit bestand)
 
 func _klik(p: Vector2) -> void:
 	if LUS_T.klik(self, p):

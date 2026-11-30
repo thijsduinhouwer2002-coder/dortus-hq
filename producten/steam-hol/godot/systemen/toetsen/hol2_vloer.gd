@@ -12,6 +12,7 @@ const SCHUIF := preload("res://hol2/schuif.gd")
 static func toets(t, k, lus) -> void:
 	_klik_vloer(t, k, lus)
 	_onderrand(t)
+	_wiel(t)
 
 static func _klik_vloer(t, k, lus) -> void:
 	var gs := GDScript.new()
@@ -86,4 +87,58 @@ static func _onderrand(t) -> void:
 						break
 				t.ok(mis == "" and v >= 0.0 and v <= max_s, "hoogte %d, %d open, %s (schuif %d): %d vallen helemaal in beeld%s" % [h, open, naam,
 					int(v), gezien, "" if mis == "" else ", maar " + mis])
+		k.free()
+
+# #596 (Daan #590 kan 1): wiel (12) en pijltje (48) omhoog en omlaag, vanaf tuin en rust, komen nooit tot rust met de
+# vloerbalk van een open verdieping half onder de onderrand; omlaag komt de strook onderaan, omhoog weer bij het begin.
+# Tuin, rust, wiel en pijltje liggen allemaal op 2 mod 12 (vloer 22 + 48n), dus het gat zit in een start na de
+# besturen-stand, waar de camera Gloop volgt en op elke hele spelpx kan staan: daarom ook vanaf elke hele stand.
+static func _wiel(t) -> void:
+	var rng := RandomNumberGenerator.new()
+	for h in HOL2.HOOGTES:
+		var m: Dictionary = HOL2.maten(h, 1, Vector2i(1920, 1080))
+		var n: int = m.n_verd
+		var k = KAART.new()
+		rng.seed = 13
+		k.maak(1920, n, rng)
+		var max_s: float = maxf(0.0, KAART.hoogte_wereld(n) - h)
+		var mis := ""
+		var standen := 0
+		for open in range(2, mini(n, 4) + 1):
+			k.open_tot = open
+			k.troon_niveau = open
+			var lo: float = k.heel_scroll(0.0, h, max_s)
+			for d in [12.0, 48.0]:
+				var begin := [lo, SCHUIF.rust_voor(k, h, max_s)]
+				for x in range(int(lo), int(max_s) + 1):
+					begin.append(float(x))
+				for start0 in begin:
+					var start: float = start0
+					for richting in [1.0, -1.0, 1.0]:
+						var v: float = start
+						for i in 60:
+							var nu: float = maxf(SCHUIF.stap(k, h, max_s, v, d * richting), lo)
+							standen += 1
+							if (nu - v) * richting < 0.0:
+								mis = "stap %+d vanaf %d gaat de verkeerde kant op (%d)" % [int(d * richting), int(v), int(nu)]
+							for niv in range(1, open + 1):
+								var f: float = KAART.voet_y(niv)
+								if f < nu + h and f + KAART.BALK > nu + h and nu < max_s:
+									mis = "%d open, stap %+d vanaf %d: rust %d, vloer van verdieping %d (%d tot %d) half op de onderrand %d" % [
+										open, int(d * richting), int(v), int(nu), niv, int(f), int(f) + KAART.BALK, int(nu + h)]
+							v = nu
+							if mis != "":
+								break
+						if mis == "" and richting > 0.0 and v < max_s:
+							mis = "%d open, 60 stappen van %d omlaag komen niet onderaan (%d van %d)" % [open, int(d), int(v), int(max_s)]
+						if mis == "" and richting < 0.0 and v > lo:
+							mis = "%d open, 60 stappen van %d omhoog komen niet bovenaan (%d, begin %d)" % [open, int(d), int(v), int(lo)]
+						start = v
+						if mis != "":
+							break
+					if mis != "": break
+				if mis != "": break
+			if mis != "": break
+		t.ok(mis == "", "hoogte %d: wiel en pijltje, %d rustplekken, nooit een vloer half op de onderrand%s" % [h, standen,
+			"" if mis == "" else ", maar " + mis])
 		k.free()

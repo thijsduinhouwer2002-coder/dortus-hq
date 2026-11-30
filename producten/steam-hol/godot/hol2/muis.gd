@@ -9,6 +9,7 @@
 # stopt ook als het venster geen bewegingen krijgt. Statische functies met hol2.gd als eerste argument (`s`).
 extends RefCounted
 
+const SCHUIF := preload("res://hol2/schuif.gd")
 const RAND := 4.0
 const PLAAT := 9.0     # donker plaatje achter het pijltje van 7
 const VAK := Vector2(14, 12)   # klikvak per pijltje: de onderste 24 spelpx van de rechterrand, boven en onder
@@ -79,7 +80,7 @@ static func klik_pijl(s, p: Vector2) -> bool:
 	var r: Array = pijlen(s)
 	for i in 2:
 		if pijl_aan(s, i) and r[i].has_point(p):
-			s.scroll_doel = clampf(s.scroll_doel + (-48.0 if i == 0 else 48.0), 0.0, s.max_scroll)
+			SCHUIF.schuif_stap(s, -48.0 if i == 0 else 48.0)   # #596: nooit een vloer half op de onderrand
 			s.log_regel("HOL2 pijltje %s, schuif naar %d" % ["omhoog" if i == 0 else "omlaag", int(s.scroll_doel)])
 			return true
 	return false
