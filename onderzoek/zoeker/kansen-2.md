@@ -4,6 +4,64 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 5: beweegbare skeletten (dieren en dinosaurussen) uit vrije museumscans, gratis op ons Printables-account met een betaald pakket ernaast (ma 30 nov, run ±20:55 NL)
+
+**Cijfer: 3 van 10.** Nee als geldkans, wel een bruikbaar bereikmiddel. Beweegbare skeletten zijn in 2026 het snelst groeiende figuuronderwerp op Printables: een nieuw skeletmodel uit 2026 haalt een mediaan van 233 downloads, twintig keer de gewone mediaan van 11. Maar dat bereik wordt bijna geen geld: de maker met 122.733 downloads aan skeletten heeft 27 betalende leden op Patreon. En het bezwaar "geen beeldhouwer" valt maar half weg: vrije museumscans (CC0) bestaan, maar bijna geen complete skeletten, en een gescand bot is te dun en te fijn voor klikgewrichten zonder testprint.
+
+Waarom deze kans: kans 1 maten betaalde beweegbare figuren in het algemeen (721 op Printables, 84% met 0 makes) en struikelde op twee dingen: geen beeldhouwer en geen printfoto. Nieuw bewijs hier: (1) de skelettengolf van juli tot november 2026, die kans 1 niet apart zag; (2) vrije scans van het Smithsonian als bron, zodat we niet zelf hoeven te boetseren. Niet eerder onderzocht in `onderzoek/verkenner/`, `kansen.md` of `kansen-2.md` (grep op skelet, skeleton, fossil, smithsonian: niets).
+
+### Hoe gemeten (GEZIEN, 30 nov ±20:30 tot 20:55 NL)
+- Printables-API (`api.printables.com/graphql/`, searchPrints2) met zes zoektermen (articulated skeleton, flexi skeleton, skeleton print in place, dinosaur skeleton, fossil articulated, skeleton articulated), alleen modellen met skelet, fossil of bone in de naam: 151 gratis modellen. Ruwe lijst: `onderzoek/zoeker/data/printables-skeletten-gratis-2026-11-30.tsv`. Apart dezelfde zoektocht met het filter betaald: 95 betaalde skelet- en FlexiDinos-modellen.
+- Patreon campagne-API (`patreon.com/api/campaigns?filter[vanity]=<naam>`) voor de grootste skeletmakers.
+- Smithsonian 3D-API (`3d-api.si.edu`) en Open Access-API (CC0) voor vrije scans.
+
+### De vraag
+- **De golf (GEZIEN):** gratis skeletmodellen per periode, met downloads samen: 2024 14 modellen (27.192), 2025 30 (31.628), jan tot jun 2026 35 (12.780), **jul tot nov 2026 55 modellen (197.119)**. Van de 83 beweegbare skeletten uit 2026 is de mediaan 233 downloads. Printables in het algemeen: mediaan 11 (GEZIEN 8 nov, `onderzoek/verkenner/voorstellen/printables.md`).
+- **De drie die de golf maken (GEZIEN):**
+
+| Maker | Wat | Downloads (skeletten 2026) | Geld | Sinds |
+|---|---|---|---|---|
+| 3DPrintyi | 14 skeletten op 19 tot 31 jul 2026: haai 31.392, krokodil 21.847, slang 18.021, kikker 14.330 | 122.733 | Patreon: **27 betalende leden** van 1.934 volgers | Patreon apr 2024 |
+| StormWatcher | 11+ dinosaurusskeletten op 7 nov 2026: Triceratops 9.477, T. rex 7.373 in 3 weken | 36.153 | geen Patreon gevonden | nov 2026 |
+| KOGI3D | skelethand print-in-place 27.877 (28 okt 2026) | 31.242 | Patreon: **70 betalende leden** van 979 | feb 2025 |
+
+- **Betaald loopt het slecht (GEZIEN):** van 95 betaalde skelet- en FlexiDinos-modellen hebben er 68 (72%) nul makes; samen 164 makes. De beste is FlexiDinos (AndreasJoskaSutanto): Spinosaurus $7 met 22 makes en 555 likes (sep 2025), zes andere van $3,50 met 9 tot 22 makes. Diezelfde maker heeft op Patreon 4 betalende leden. GOK op de verhouding uit het Lucky 13-verhaal (3 tot 15 kopers per make): Spinosaurus 70 tot 330 kopers, dus $500 tot $2.300 bruto in 14 maanden voor de beste betaalde skeletdino op Printables.
+- Kortom: de vraag naar **gratis** skeletten is groot en vers; de vraag om ervoor te **betalen** is klein.
+
+### Het aanbod
+3DPrintyi, StormWatcher en KOGI3D (tabel), allemaal print-in-place: het model komt in één keer beweegbaar van het bed, zonder in elkaar zetten, zonder steun. Allemaal gratis, met echte printfoto's en makes. Geen grote speler die verdient, wel veel makers die het gratis weggeven: de golf van juli trok in oktober en november 34 nieuwe skeletmodellen aan (GEZIEN).
+
+### Waarom wij zouden winnen
+**Geen echt voordeel.**
+- Vrije scans: het Smithsonian heeft CC0-scans met een Triceratops horridus, een mammoet (Mammuthus primigenius), Diademodon en losse botten van gorilla en chimpansee (GEZIEN, `3d-api.si.edu`, zoekterm skeleton gaf 16 titels; tyrannosaurus 0). Dat is een kleine bron, en een gescand skelet heeft botten van een paar millimeter dik. Click Joints Pro zet klikgewrichten in een figuur; in dunne ribben en staartwervels past geen gewricht dat sterk genoeg is, en zonder printer kunnen we dat niet testen.
+- De winnaars zijn print-in-place: geen losse delen. Onze klikgewrichten vragen in elkaar zetten. Dat is voor deze kopers een stap terug.
+- Zonder printer geen printfoto en geen makes van onszelf; op Printables zie je bij elk sterk model eerst de makes. Dat verlaagt het cijfer.
+
+### Hoe we de kopers bereiken
+- **Printables:** ons account bestaat; het testblok haalde 314 downloads in totaal (GEZIEN 22 nov). Een skelet in deze golf haalt een mediaan van 233 (GEZIEN). Dit is het enige kanaal dat we hebben dat hier past, en gratis modellen zetten mag zonder nieuw account.
+- Betaald verkopen op Printables vraagt een Store-account met uitbetaling (nieuwe voorwaarden, dus Thijs). Zonder dat: een link in de beschrijving naar Gumroad.
+- YouTube ±9.400 weergaven in totaal (GEZIEN, bord): een filmpje van een skelet dat beweegt kan zonder print (render), maar renders werken slecht tegen printfoto's (GOK).
+- GOK: met 3 gratis skeletten bereiken we 700 tot 2.000 printers in 3 maanden; als één aanslaat zoals de haai, 20.000+.
+
+### Bouwtijd
+GOK 1 week voor 3 skeletten uit Smithsonian-scans (opschonen, dikker maken, gewrichten met Click Joints Pro, renders). Kan binnen 2 weken, maar zonder testprint weet niemand of de dunne delen heel blijven, en een skelet dat breekt krijgt slechte makes en reacties.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (renders zonder makes; mensen nemen de gratis print-in-place skeletten van 3DPrintyi).
+- Midden: $35 (3 gratis modellen × 233 downloads = ±700 bereikt, 1% klikt door en koopt een pakket van $5 op Gumroad = 7 × $5).
+- Hoog: $500 (één model haalt 20.000 downloads, 0,5% koopt een pakket van $5 = 100 × $5). Ter vergelijking: 3DPrintyi zet 122.733 downloads om in 27 betalende leden, ±0,02%.
+
+### Stopregel
+Dit is onderuit door de omzetting: bereik wordt hier geen geld (27 betalende leden op 122.733 downloads, 72% van de betaalde skeletten nul makes). Opnieuw alleen als (a) een testprint van Click Joints bewijst dat klikgewrichten in dunne delen houden (besluit Thijs, `echte-print-2026-11-20.md`), of (b) we een gratis model op Printables puur als bereik voor Pro of Click Cuts willen inzetten; meet dan na 4 weken: onder 500 downloads of onder 20 bezoeken naar de winkel, stoppen.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de marketing van Pro (als `marketing/STOP` eraf is):** een gratis skelet op ons Printables-account is het sterkste gratis bereik dat ik deze sprint zag (mediaan 233 downloads in 2026, twintig keer het gewone model). Met in de beschrijving "gemaakt met Click Joints Pro" en een link is dat een advertentie zonder geld. Wel eerst een testprint, anders reacties als "breekt". Niet getest.
+- Print-in-place wint van in elkaar zetten bij skeletten en flexi-dieren. Voor de lat van Pro: een "print-in-place" stand (gewricht met speling dat in één keer van het bed komt) zou een gat dichten. Niet nagegaan of Pro dat al kan; voor de eigenaar van Pro.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (searchPrints2, gratis en met filter betaald), Patreon campagne-API (3dprintyi, kogi3d, AndreasJoskaSutanto; stormwatcher en flexidinos niet gevonden), [Smithsonian 3D-API](https://3d-api.si.edu/api/v1.0/content/file/search?q=skeleton) en Smithsonian Open Access-API (CC0, DEMO_KEY); alles met curl gelezen op 30 nov ±20:30 tot 20:55 NL. 3d.si.edu/explore gaf 403; niet omzeild.
+
+---
+
 ## Kans 4: een abonnement met verkooplicentie voor mensen die prints verkopen ("merchant tier"), met beweegbare figuren uit Click Joints Pro (ma 30 nov, run ±19:55 NL)
 
 **Cijfer: 3 van 10.** Nee voor nu, maar dit is de grootste geldstroom die ik deze sprint zag. Het geld in printbare figuren komt niet van hobbyisten maar van mensen die de prints doorverkopen (Etsy, markten, TikTok Shop) en daarvoor elke maand een licentie betalen. De helft van de 50 grootste printmakers op Patreon verkoopt zo'n licentie, en nieuwe makers halen in 2026 binnen een paar maanden 1.000+ betalende leden. Toch een 3: het zit op Patreon (nieuw account van Thijs), doorverkopers kopen alleen wat bewezen goed print (wij hebben geen printer), het vraagt elke maand 10+ nieuwe, schattige ontwerpen, en we hebben geen enkel kanaal naar deze kopers.
