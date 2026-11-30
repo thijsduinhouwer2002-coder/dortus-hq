@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "click_cuts_lite"
-version = "1.0.1"
+version = "1.0.2"
 name = "Click Cuts Lite: Split for 3D Print"
 tagline = "Split a model for 3D print with pin connectors and clearance"
 maintainer = "Dortus <thijs@dortus.com>"

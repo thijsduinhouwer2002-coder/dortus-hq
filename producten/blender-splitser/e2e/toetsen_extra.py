@@ -146,10 +146,11 @@ def _een_klik(schaal):
 
 def schaal_niet_toegepast():
     basis = _een_klik((1.0, 1.0, 1.0))
-    stap("schaal: basis zonder schaal heeft stukken en pennen", basis[1] >= 2 and basis[3] == 1, str(basis))
+    stap("schaal: basis zonder schaal heeft stukken en pennen", basis[1] >= 2 and basis[3] >= 1, str(basis))
     for naam, sc in (("S 0.5", (0.5, 0.5, 0.5)), ("S Y 0.5", (1.0, 0.5, 1.0)), ("S X -1", (-1.0, 1.0, 1.0))):
         r, n, vol, pen = _een_klik(sc)
-        stap(f"schaal {naam}: zelfde stukken, pennen en volume als zonder", n == basis[1] and pen == 1
+        # pen plates: one per diameter and shape (round, and D-pins since #695), the same count as without scale
+        stap(f"schaal {naam}: zelfde stukken, pennen en volume als zonder", n == basis[1] and pen == basis[3]
              and abs(vol - basis[2]) < 0.03 * abs(basis[2]), f"{r} {n} stukken, volume {vol:.0f} tegen {basis[2]:.0f}")
 
 

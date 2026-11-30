@@ -15,7 +15,7 @@ import bpy
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HIER, "..", "..", "e2e"))
-from hulp import dicht, fouten, gat_maten, log, pennen, stap  # noqa: E402
+from hulp import dicht, fouten, gat_maten, gat_vlak, log, pennen, stap  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:]
 zip_pad, cc_zip, schedel_pad = args[0], args[1], args[2]
@@ -123,6 +123,11 @@ def keur(naam, delen, pins, speling=0.2, min_pennen=1):
             stap(f"{naam}: speling gat {d.name}", speling - 0.005 <= sp <= speling + 0.02, f"({sp:.3f} mm)")
             stap(f"{naam}: diepte gat {d.name}", diepte is not None and diepte >= g["diepte"] - 0.05,
                  f"({diepte} tegen {g['diepte']:.2f})")
+            if g.get("vorm") == "D":  # #695: flat of the D-hole keeps the clearance too
+                vlak = gat_vlak(d, g)
+                doel = 0.35 * g["pen_d"] + speling
+                stap(f"{naam}: D-gat vlakke kant {d.name}", vlak is not None and doel - 0.005 <= vlak <= doel + 0.02,
+                     f"({vlak} tegen {doel:.3f})")
             alle.append((round(g["p"][0], 2), round(g["p"][1], 2), round(g["p"][2], 2), g["teken"]))
     plekken = {}
     for x, y, z, t in alle:
