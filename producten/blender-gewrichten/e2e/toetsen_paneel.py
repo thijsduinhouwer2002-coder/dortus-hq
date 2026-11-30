@@ -4,7 +4,8 @@ Het hoofdpaneel tekent in een nep-layout die elke regel en knop in volgorde opsc
 1. met een rig aan je mesh staat "Figure from rig" bovenaan, vóór stap 1 (zonder rig niet);
 2. de proefstrip staat in stap 2 onder Clearance en vóór Place joint;
 3. het scharnier staat in stap 2 onder Place joint en vóór stap 3 (niet meer los onder Export);
-4. de regel om te beoordelen komt pas na een goed resultaat én een export, met de twee winkels van Pro, en is weg na een
+4. de regel om te beoordelen komt in Pro pas na een goed resultaat én een export (gratis al na Good fit, issue 660),
+   met de twee winkels van Pro, en is weg na een
    klik op een winkel (issue 100);
 5. bij een geplaatst scharnier zegt stap 3 "Hinge placed" (Daan #83 C2: stap 2 houdt Ball blauw voor het volgende).
 Aangeroepen vanuit test_betaald.py met toets(stap, eigen)."""
@@ -113,7 +114,14 @@ def toets(stap, eigen):
     stap("beoordelen: niet zonder goed resultaat", not meld.goed_resultaat([lijf]) and not meld.vraag_beoordeling(scene))
     lijf["cj_passing"] = "groen"
     stap("beoordelen: Good fit telt", meld.goed_resultaat([lijf]))
-    stap("beoordelen: nog niet vóór een export (issue 100)", not meld.vraag_beoordeling(scene))
+    stap("beoordelen: Pro nog niet vóór een export (issue 100)", meld.EXPORT_NODIG[0] and not meld.vraag_beoordeling(scene))
+    meld.EXPORT_NODIG[0] = False  # zoals in de gratis build, waar Pro dit nooit op True zet
+    stap("beoordelen: gratis wel na Good fit zonder export (issue 660)",
+         "cj_laatste_export" not in scene and meld.vraag_beoordeling(scene))
+    lijf["cj_passing"] = "geel"
+    stap("beoordelen: gratis niet bij een krappe passing (geel)", not meld.vraag_beoordeling(scene))
+    lijf["cj_passing"] = "groen"
+    meld.EXPORT_NODIG[0] = True
     scene["cj_laatste_export"] = ["/tmp/paneel_lijf_A.stl"]  # wat exporteer.py na het schrijven zet
     stap("beoordelen: wel na Good fit en export", meld.vraag_beoordeling(scene))
     log = []

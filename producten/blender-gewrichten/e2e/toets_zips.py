@@ -70,6 +70,8 @@ for n in namen:
 # betaalde versie); gewricht.py schuift een cursor op de huid (Shift + rechtsklik) naar het midden van het lid. Gaat mee in gratis 0.1.4.
 # Opnieuw 30 nov (Bram, keuring Daan 614): cursor_lid.py kantelt de geschatte lidas ook uit het schermvlak (schuin kijken).
 # Opnieuw 30 nov middag (Bram, issue 593): kantel kiest op de kleinste gemiddelde breedte in plaats van de grootste (robotknie schuin van boven).
+# Opnieuw 30 nov (Bram, issue 660): meld.py vraagt in de gratis versie al na het eerste gewricht met Good fit, zonder export
+# (Pro zet EXPORT_NODIG en houdt issue 100). Nog steeds één regel, één keer, nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
@@ -84,7 +86,7 @@ GEKEURD = {
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
-    "meld.py": "716ca1380e22a19e7e0edfd1414dab38b4374e92be8f190fec7b0838d7c1e0c0",
+    "meld.py": "24fc29a00f7ed90763a5018538251ba48373b7f8f28a4b0faa8127752877a366",
     "paneel.py": "a8873a1b0f8c1b0e0aef6fd46530f46fbeee6a1ec74d9d8073f39b3c55c4b75b",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "bfcd37332fd8edd4e751cf4b44d03925ff66436b66e70c75e32670d735ac6c85",
