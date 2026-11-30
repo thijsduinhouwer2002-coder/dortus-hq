@@ -174,6 +174,7 @@ def register(eigen=None):
         if teken_overgenomen not in kern.BOVEN:
             kern.BOVEN.insert(0, teken_overgenomen)  # issue 114: boven Figure from rig
     meld.BEOORDEEL[:] = WINKELS
+    meld.EXPORT_NODIG[0] = True  # issue 660: Pro vraagt pas na een export (issue 100), gratis al na Good fit
     scharnier_boog.register()  # eis 8: gradenboog en pose-schuif van het scharnier
     labels.register()  # mooier overlay 23 nov: schakelaar Labels (Selected / All / None) bij een figuur
     figuur_teken.register()  # 1.1: figuurkogel klein en groen, één getal buiten het lid (gratis deel onveranderd)
@@ -211,6 +212,7 @@ def unregister():
             kern.BOVEN.remove(teken_overgenomen)
     GRATIS_UIT[:] = []  # kan-punt keurder f43c3c6: de regel blijft niet staan als Pro weer aan gaat
     meld.BEOORDEEL[:] = meld.BEOORDEEL_GRATIS
+    meld.EXPORT_NODIG[0] = False
     if hasattr(bpy.types.WindowManager, "cj_flip_bend"):
         del bpy.types.WindowManager.cj_flip_bend
     for k in reversed(KLASSEN):

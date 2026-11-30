@@ -58,6 +58,10 @@ def url_hier():
 BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
 BEOORDEEL = list(BEOORDEEL_GRATIS)
 MERK = "rating_asked"
+# Issue 660: in de gratis versie is het eerste gewricht met Good fit al het eerste succes. Wie vastloopt vóór een
+# export zag de vraag nooit (0 reviews op 496 downloads, en zonder review onderaan elke tag op Extensions). Pro zet
+# dit op True en houdt de eis van issue 100 (vraag na een export); bij uitzetten van Pro weer False.
+EXPORT_NODIG = [False]
 
 
 def goed_resultaat(objecten):
@@ -99,8 +103,10 @@ def onthoud(scene):
 
 
 def vraag_beoordeling(scene):
-    """Regel tonen: er is geëxporteerd (exporteer.py zet cj_laatste_export), Good fit, en nog niet geklikt."""
-    return "cj_laatste_export" in scene and goed_resultaat(scene.objects) and not al_gevraagd(scene)
+    """Regel tonen: Good fit en nog niet geklikt. Pro wacht ook op een export (exporteer.py zet cj_laatste_export)."""
+    if EXPORT_NODIG[0] and "cj_laatste_export" not in scene:
+        return False
+    return goed_resultaat(scene.objects) and not al_gevraagd(scene)
 
 
 class CLICK_JOINTS_OT_beoordeel(bpy.types.Operator):
