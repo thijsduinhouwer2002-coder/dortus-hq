@@ -3,7 +3,8 @@ blender --gpu-backend opengl /tmp/start.blend --python lite/e2e/scherm_lite.py -
 Installs Lite, makes a watertight Suzanne of 300 mm, opens the sidebar on the tab Cut (Ctrl + mouse wheel with
 xdotool, as in the Click Cuts screen test), and takes three pictures: lite-start.png (open Suzanne: the red line
 and the button), lite-snede.png (standard Solid view: the orange plane, the light orange side of part 2, axis and position), lite-na.png (after Cut with pins: the
-result line, the parts a little apart so holes and pins show). Logs LITE <name> OK per picture."""
+result line, the parts a little apart so holes and pins show), lite-vraag.png (#598: the rating window after
+the 3rd good cut, opened the real way through a timer). Logs LITE <name> OK per picture."""
 import os
 import subprocess
 import sys
@@ -157,6 +158,18 @@ def stap():
             return 2.0
         if staat["stap"] == 4:
             foto("na", staat["n"] == 2 and not inst.uitslag.startswith("!"))
+            # #598: the real way in: this is the 3rd good cut, so geslaagd() opens the window through a timer
+            import importlib
+            b = importlib.import_module("bl_ext.user_default.click_cuts_lite.beoordeel")
+            b.bewaar({"aantal": 2, "volgende": 3, "klaar": False})
+            venster, gebied, ui, hoofd = gebied_3d()
+            xdo("mousemove", str(venster.x + gebied.x + gebied.width // 2),
+                str(venster.y + venster.height - (gebied.y + gebied.height // 2)))
+            staat["vraag"] = b.geslaagd()
+            staat["stap"] = 5
+            return 2.0
+        if staat["stap"] == 5:
+            foto("vraag", staat["vraag"])
     except Exception as e:
         log(f"LITE FOUT {e!r}")
     bpy.ops.wm.quit_blender()

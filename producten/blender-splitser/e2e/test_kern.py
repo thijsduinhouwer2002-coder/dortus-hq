@@ -13,6 +13,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
+import toetsen_beoordeel  # noqa: E402
 import toetsen_extra  # noqa: E402
 import toetsen_hulp  # noqa: E402
 import toetsen_klik  # noqa: E402
@@ -287,7 +288,7 @@ def main():
                     ("passing", lambda: toetsen_passing.alles(uitmap)), ("vrij", lambda: toetsen_vrij.alles(uitmap)),
                     ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)), ("band", lambda: toetsen_vrij.band(uitmap)),
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)),
-                    ("menu", lambda: toetsen_menu.alles(uitmap))):
+                    ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap))):
         try:
             f()
         except Exception:
