@@ -1,6 +1,6 @@
 # Short gratis Click Joints: knie met kogel, dan de echte weg Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: blinde test eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/click-joints-short-gratis-2026-11-30-0204.md`); wacht op keuring Daan #591, daarna klaar om te plaatsen
+- status: klaar om te plaatsen. Blinde test eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/click-joints-short-gratis-2026-11-30-0204.md`); Daan ja 8 (#591, 30 nov ±03:15 NL, moet: niets)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)
