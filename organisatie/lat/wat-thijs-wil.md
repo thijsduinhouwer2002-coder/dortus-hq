@@ -58,3 +58,10 @@ Over de sale-Shorts: "opzich prima", maar te veel stilstaand beeld. Meer bewegin
 
 ## Altijd de links erbij (Thijs 27 nov 2026 09:50)
 "geef alle linken altijd". Elke keer dat we Thijs iets vragen of melden: de directe link erbij (naar de pagina, de instelling, het bestand op GitHub, de bron). Ook in berichten van agents aan de hoofdchat die naar Thijs gaan.
+
+## Shorts zijn regel 1, 2 en 3 (Thijs 30 nov 22:41)
+"Op TikTok en evt. Insta goede shorts maken met een goede hook, dat is het allerbelangrijkst, alsof het echt door een mens is gemaakt, dat moet echt regel 1, 2 en 3 zijn." Waarom: lange video's halen bij ons 30 tot 40 weergaven, Shorts 400 tot 1.500 (GEZIEN, YouTube Studio 30 nov). Wat dat betekent voor elke Short:
+1. **Hook in de eerste 1 tot 2 seconden**, beeld en tekst samen, ook zonder geluid te snappen. Begin midden in de actie (het figuur buigt al, de snede valt al), niet met een titel of logo. Spreek de kijker aan met "you", niet "we" of "I". Volgens bronnen beslist ±70% van de kijkers binnen 2 seconden (DERDEN, https://shortsfast.com/blog/faceless-shorts-hooks-retention-2026/), en beweging plus duidelijke tekst in de eerste 2 seconden geeft tot 50% meer kijkers na 3 seconden (DERDEN, https://nestscale.com/blog/increase-tiktok-hook-rate.html).
+2. **Alsof een mens het maakte:** echte Blender-opname met echte muis, gewone pauzes, een stem (Max), geen perfecte animatie die op een advertentie lijkt. Geen AI-stem, geen AI-beeld.
+3. **Kort en één belofte:** het beste onder 15 tot 20 seconden, één probleem en één oplossing, de belofte uit de hook wordt in beeld waargemaakt.
+Eerlijk blijven (regel 5): wij printen niet, dus geen beelden die doen alsof we printten.
