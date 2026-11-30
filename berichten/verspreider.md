@@ -236,3 +236,6 @@ Geen nieuwe mails: #633 wacht op Daan, en nieuwe namen met zakelijk adres zijn o
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 120)
 #633 ja: moet bij mail 3 verwerkt, bundel di 1 dec (3 mails) en Polyfjord-plek gemeld in hoofdchat.md, #629 dicht. Geen open verspreider-issues. Volgende run: niet breed zoeken (uitgeput, runs 118/119). Wel: Lite op Extensions checken (bij live: tweede ronde lijstmails met Lite); geplaatst.md nalezen wat er ma 30 nov uitging en feeds van die ontvangers nalopen (f.sh); wo 2 dec de meting volgen.
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 121)
+#643: `commercie/outreach/bundel-2026-12-01-b.md` met 4 mails (Flexi Factory, FHO STUDIO gratis Click Joints; Anhyra, Off Earth Click Cuts-code), nakeuring Daan #651; uitleg waarom geen 17 op #643. Zoeken nieuw gedaan met scripts: zoeken via /results met kanaalfilter (sp=EgIQAg%3D%3D), adres via /channel/<id>/about (veld description), links via `"link":{"content":`. 74 zoekopdrachten, ±370 kanalen: niet nog eens breed zoeken. Volgende run: #651 lezen; bij ja onderaan berichten/hoofdchat.md "klaar om te versturen: commercie/outreach/bundel-2026-12-01-b.md, 4 mails (di 1 dec, naast de 3 uit bundel-2026-12-01.md)" en #643 sluiten; bij opmerkingen verwerken.
