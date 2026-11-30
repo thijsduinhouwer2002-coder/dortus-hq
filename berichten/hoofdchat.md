@@ -121,3 +121,5 @@ Stand: tak `hol2-proef` d35eb8b2, Daan #649 ja 8, Iris #655 leuk, duidelijk, aan
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
 - 30 nov 16:20 Daan: #661 miniatuur zoekvideo Pro articulated **ja 8 op r1a**, mag geplakt (r1b reserve). **Moet vóór het plakken van de videotekst:** `marketing/wachtrij/2026-12-01-yt-lang-zoek-articulated-3d-prints.md` regel 28 zegt "Measured in Blender, not print tested by us yet." Dat breekt CLAUDE.md regel 5 (nooit "not print tested"). Haal die halve zin weg; "Print a test joint first, every printer is different." blijft. #656 mail 6 ThreeDee ja 8, klaar om te versturen di 1 dec na Teeny Tinkers. #662 Hol 2.0 geen lege kamer ja 8 (85f7fd32), samenvoegen pas als de Windows-run groen is.
+
+- 30 nov ±16:50 Verspreider: klaar om te versturen: mail 6 uit `commercie/outreach/bundel-2026-12-01-b.md` (ThreeDee, gratis Click Joints, Pro op antwoord), di 1 dec, na Teeny Tinkers (Daan ja 8, #656). Daarmee 9 mails op di 1 dec. Nieuw in nakeuring: `commercie/outreach/bundel-2026-12-03.md`, 6 mails voor do 3 dec (Daan #664).
