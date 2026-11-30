@@ -1,17 +1,17 @@
-HOL balk gestart, pid 7248, hoogte 120
-HOL weg geweest 0 s (klok terug: true): goud voor 522, helden 0, erbij 0, hoeden 0
-HOL opslag geladen: 0 terugkomers, 522 goud, faam 5
+HOL balk gestart, pid 5920, hoogte 120
+HOL weg geweest 0 s (klok terug: true): goud voor 642, helden 0, erbij 0, hoeden 0
+HOL opslag geladen: 0 terugkomers, 642 goud, faam 5
 HOL uitleg stap 2 t=0.0 Click the dirt to dig.
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1796076023
+HOL zaad 1796078300
 HOL balk aan
 HOL grond zacht
-HOL gloop ring aan na 0.1 s (goud 522)
-HOL eerste koop mogelijk na 30 s speeltijd (goud 522)
+HOL gloop ring aan na 0.1 s (goud 642)
+HOL eerste koop mogelijk na 30 s speeltijd (goud 642)
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL kroniek 2.1 (wacht 0.0): Femke climbs into your hole.
-HOL begin: doorlopen (Femke)
-HOL held binnen: Femke
-HOL zicht 2.2 1
-HOL leven mot t=7.2 x=72 y=26
-HOL einde na 8 s, fps=12, goud=522, terugkomers=0
+HOL kroniek 2.0 (wacht 0.0): Rik says this is a quick one.
+HOL begin: doorlopen (Rik)
+HOL held binnen: Rik
+HOL zicht 2.1 1
+HOL leven mot t=7.5 x=72 y=26
+HOL einde na 8 s, fps=12, goud=642, terugkomers=0
