@@ -96,9 +96,9 @@ Gekeurd: Daan ja op #400, #409, #421 (1.1.1), #448 (1.1.2), #465 (1.1.3), #473 e
 | | |
 |---|---|
 | Bestand | `click_cuts-1.1.11.zip` (de Gumroad-zip; de vraag om een review linkt naar Gumroad) |
-| Waar | ZIPWAAR |
-| Groen in | Blender 4.2.23 en 5.3.0 (e2e ZIPRUN op main, commit ZIPSHA, beide jobs `success`, GEZIEN) |
-| sha256 | `ZIPHASH` (GEZIEN) |
+| Waar | **Vastgezet tot wo 30 dec** (ma 30 nov ±12:40 NL, Productbouwer): artefact `click-cuts-zip-1.1.11` uit uitgave-run **46411305717** (van e2e-run 46410341951 op main, commit 2c5883c), ingelogd te downloaden via https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46411305717 . In hetzelfde artefact zit ook `click_cuts_superhive-1.1.11.zip` voor deel 3. De zip van 1.1.10 (46360855231) hoeft niet meer. |
+| Groen in | Blender 4.2.23 en 5.3.0 (e2e 46410341951 op main, commit 2c5883c, beide jobs `success`, GEZIEN) |
+| sha256 | `daffaab600af30573e18974b833924b8abdee8c888bd1f4b90e1a5227e89afc5` (GEZIEN: zelf gedownload uit de kandidaat en uit het vastgezette artefact, gelijk) |
 | Nagekeken | 87.395 bytes, 30 bestanden, geen `winkel.txt`; `blender_manifest.toml`: `version = "1.1.11"`, `name = "Click Cuts"` (GEZIEN) |
 
 Niet uitpakken, niet hernoemen. Na het downloaden: `sha256sum click_cuts-1.1.11.zip` moet de waarde hierboven geven. **Niet voor Superhive:** daar hoort `click_cuts_superhive-1.1.11.zip` uit hetzelfde artefact (deel 3, Daan #637: een Superhive-koper kan op Gumroad niet beoordelen).
@@ -283,7 +283,7 @@ Kijkt: Superhive Click Cuts geeft een productpagina (nu nog 403 "Access forbidde
 
 ## Deel 3. Na de goedkeuring van 1.0.0: Superhive naar 1.1.11 (eigen zip)
 Pas als Superhive Click Cuts op Approved staat (anders blokkeert een wijziging de keuring). Alles staat al in `winkel/update-1.1.md` (Daan ja #249), met deze aanvullingen:
-1. Nieuwe versie uploaden: **`click_cuts_superhive-1.1.11.zip`** uit hetzelfde artefact als 6a (sha256 `SHHASH`, GEZIEN), Blender 4.2 en nieuwer. **Niet** `click_cuts-1.1.11.zip`: die vraagt om een review op Gumroad, en wie op Superhive kocht kan daar niet beoordelen (Daan moet #637). De Superhive-zip is dezelfde zip plus één bestand `winkel.txt`, zodat de vraag naar https://superhivemarket.com/products/click-cuts linkt (e2e toetst dat). Niet hernoemen.
+1. Nieuwe versie uploaden: **`click_cuts_superhive-1.1.11.zip`** uit hetzelfde artefact als 6a (sha256 `0c8f103c6c3498aa5d1eb12b99faaac338e5f3db22ca4dc06902acbf80c53686`, GEZIEN), Blender 4.2 en nieuwer. **Niet** `click_cuts-1.1.11.zip`: die vraagt om een review op Gumroad, en wie op Superhive kocht kan daar niet beoordelen (Daan moet #637). De Superhive-zip is dezelfde zip plus één bestand `winkel.txt`, zodat de vraag naar https://superhivemarket.com/products/click-cuts linkt (e2e toetst dat). Niet hernoemen.
 2. Update log bovenaan: eerst het blok uit 6b (zonder de laatste regel "New in 1.1.0"), daaronder blok 3 uit `update-1.1.md`.
 3. Beschrijving: de twee regels Draw cut en Fit test uit 1c (gelijk aan `update-1.1.md` punt 4).
 4. Docs-tab en FAQ-tab: het hele blok "Tekst voor de tab" uit `winkel/docs.md` en `winkel/faq.md` op main (1.1-versie), met in de installzin de zipnaam `click_cuts_superhive-1.1.11.zip`. De FAQ-tab heeft daarmee ook "Yes" bij zelf kiezen waar het snijdt.
