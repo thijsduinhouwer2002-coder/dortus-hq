@@ -1,6 +1,6 @@
 # TikTok zo 6 dec: pro-een-knop
 
-- status: concept, wacht op nakeuring Daan (slotbeeld) en blinde test pro-tiktok-zonder-sale
+- status: slotbeeld Daan ja 8 (#711); wacht alleen op de blinde test pro-tiktok-zonder-sale (Gemini-quotum op, opnieuw na 09:00 NL)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro

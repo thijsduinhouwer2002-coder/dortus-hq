@@ -1,6 +1,6 @@
 # TikTok ma 14 dec: cuts-lite-gratis
 
-- status: klaar om te plaatsen (TikTok, Maker van Roep)
+- status: klaar om te plaatsen ZODRA Click Cuts Lite live staat (1 dec 00:25 NL nog 404, GEZIEN; TikTok, Maker van Roep)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-cuts (gratis Lite)

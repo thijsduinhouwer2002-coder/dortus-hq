@@ -1,6 +1,6 @@
 # TikTok di 1 dec: pro-rig-naar-figuur
 
-- status: keuring Daan #702 (TikTok-tekst), daarna klaar om te plaatsen
+- status: klaar om te plaatsen (Daan ja 8 #702, TikTok, Maker van Roep)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro

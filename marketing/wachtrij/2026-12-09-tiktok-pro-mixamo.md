@@ -1,6 +1,6 @@
 # TikTok wo 9 dec: pro-mixamo
 
-- status: klaar om te plaatsen (TikTok, Maker van Roep)
+- status: klaar om te plaatsen ZODRA Pro 1.2.12 of nieuwer in de winkel staat (zie voorwaarde; TikTok, Maker van Roep)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
