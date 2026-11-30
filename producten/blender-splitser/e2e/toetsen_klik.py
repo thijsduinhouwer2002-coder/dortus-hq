@@ -339,6 +339,49 @@ def alles(uitmap=None):
         r = {"CANCELLED"}
     stap("klik: na Convert to mm snijdt hij wel", r == {"FINISHED"} and len(stukken()) >= 2, f"{r} {len(stukken())}")
 
+    # #692: Print size (mm) next to the model, in a meter scene and in a mm scene
+    ikl = importlib.import_module("bl_ext.user_default.click_cuts.in_een_klik")
+    for scene_maker, naam in ((modellen.meter_scene, "m"), (modellen.mm_scene, "mm")):
+        s = scene_maker()
+        s.split_joints.printer = "A1MINI"
+        SCHAAL[0] = 1000.0 if naam == "m" else 1.0  # maat() gives mm from the scene units
+        ob = modellen.doos(500.0, 150.0, 120.0)
+        modellen.actief(ob)
+        if naam == "m":
+            try:
+                bpy.ops.split_joints.split_to_fit()
+            except RuntimeError:
+                pass
+        ob.sj_maat_mm = 300.0
+        ob.sj_maat_mm = 300.0  # twice without an update (dragging the field): must stay 300, not 180
+        bpy.context.view_layer.update()
+        echt = max(ob.dimensions) / ikl.eenheid_per_mm(s)
+        stap(f"maat: Print size 300 geeft 300 mm in een {naam}-scene", abs(echt - 300.0) < 0.01
+             and abs(ob.sj_maat_mm - 300.0) < 0.01 and abs(ob.dimensions[1] / ob.dimensions[0] - 0.3) < 1e-6,
+             f"{echt} {tuple(ob.dimensions)}")
+        stap(f"maat: geen rode regel meer ({naam})", s.split_joints.uitslag == "", f"'{s.split_joints.uitslag}'")
+        try:
+            r = bpy.ops.split_joints.split_to_fit()
+        except RuntimeError as e:
+            log(f"maat: melding {e}")
+            r = {"CANCELLED"}
+        n1 = len(stukken())
+        stap(f"maat: na Print size snijdt hij ({naam})", r == {"FINISHED"} and n1 >= 2
+             and not ikl.maat_anders(s, ob), f"{r} {n1}")
+        ob.sj_maat_mm = 600.0
+        bpy.context.view_layer.update()
+        stap(f"maat: nieuwe maat na split wordt gezien ({naam})", ikl.maat_anders(s, ob), f"{max(ob.dimensions)}")
+        modellen.actief(ob)
+        try:
+            r = bpy.ops.split_joints.split_to_fit()
+        except RuntimeError as e:
+            log(f"maat: melding {e}")
+            r = {"CANCELLED"}
+        groot = max(max(maat(o)) for o in stukken()) if stukken() else 0.0
+        stap(f"maat: opnieuw splitsen op 600 mm, alles past ({naam})", r == {"FINISHED"} and len(stukken()) > n1
+             and groot <= max(A1MINI) + 0.05 and not ikl.maat_anders(s, ob), f"{r} {len(stukken())} {groot:.1f}")
+    SCHAAL[0] = 1.0
+
     # #385: the default cube of a new scene (2 m) is too big but not 1000 times: name size and way out
     s = modellen.meter_scene()
     s.split_joints.printer = "A1"

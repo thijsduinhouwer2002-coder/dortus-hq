@@ -127,14 +127,44 @@ def _plek_set(ob, waarde):
         ob.location[int(ob["sj_as"])] = waarde * eenheid_per_mm(_plek_scene(ob))
 
 
+def _maat_get(ob):
+    """Longest side of the model in mm, as it will be printed (#692, BedSplit step 2 in the lat). From the bound box
+    and the scale itself, not ob.dimensions: that one only follows a new scale after the next update, so dragging
+    the field would count the old size twice."""
+    hoeken = [tuple(h) for h in ob.bound_box]
+    schaal = [abs(ob.scale[i] * ob.delta_scale[i]) for i in range(3)]
+    if ob.parent is not None:
+        ouder = ob.parent.matrix_world.to_scale()
+        schaal = [schaal[i] * abs(ouder[i]) for i in range(3)]
+    lengtes = [(max(h[i] for h in hoeken) - min(h[i] for h in hoeken)) * schaal[i] for i in range(3)]
+    return max(lengtes) / eenheid_per_mm(_plek_scene(ob))
+
+
+def _maat_set(ob, waarde):
+    """Scale the model evenly so its longest side is waarde mm. Object scale, not applied: Split to fit cuts a
+    scaled model the same as any other (1.1.8, #529), and Ctrl+Z gives the old size back."""
+    nu = _maat_get(ob)
+    if nu <= 0.0 or waarde <= 0.0:
+        return
+    ob.scale = ob.scale * (waarde / nu)
+    inst = _plek_scene(ob).split_joints
+    if inst.uitslag.startswith("Wrong unit"):
+        inst.uitslag = ""  # the red line of Split to fit is solved, like Convert to mm does (keuring C5)
+
+
 def koppel():
     bpy.types.Scene.split_joints = PointerProperty(type=SplitJointsInstellingen)
     bpy.types.Object.sj_plek_mm = FloatProperty(
         name="Position", description="Where the cut lies along its axis, in mm (drag or type, G also works)",
         get=_plek_get, set=_plek_set, precision=1, step=10)
+    bpy.types.Object.sj_maat_mm = FloatProperty(
+        name="Print size", description="Longest side of the model in mm. Type the size you want to print, "
+        "the model scales evenly to it. Then press Split to fit",
+        get=_maat_get, set=_maat_set, min=0.1, max=100000.0, soft_min=1.0, precision=0, step=100)
 
 
 def ontkoppel():
+    del bpy.types.Object.sj_maat_mm
     del bpy.types.Object.sj_plek_mm
     del bpy.types.Scene.split_joints
 

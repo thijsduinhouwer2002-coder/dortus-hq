@@ -6,7 +6,7 @@ import math
 import bpy
 
 from . import gesloten, snedes
-from .eigenschappen import magneten
+from .eigenschappen import eenheid_per_mm, magneten
 
 
 def _maak_actief(context, ob):
@@ -121,6 +121,14 @@ def speling_anders(scene):
     return abs(speling_bij_split(scene) - scene.split_joints.speling_mm) > 0.0005  # typed 0.1234 is not a change (Daan #229 K1)
 
 
+def maat_anders(scene, ob):
+    """True when the model got another Print size after the last Split (#692), so the panel says: split again."""
+    if ob is None or "sj_maat_bij_split" not in scene or scene.get("sj_gesneden_model") != ob.name:
+        return False
+    nu = max(ob.dimensions) / eenheid_per_mm(scene)
+    return abs(nu - float(scene["sj_maat_bij_split"])) > max(0.01, nu * 1e-4)  # rounding to 0.001 mm is no change
+
+
 def uitslag_tekst(scene):
     """(main line, detail line, ok) from the pieces in the scene, or None when there are none."""
     stukken = [o for o in scene.objects if o.get("sj_stuk")]
@@ -174,7 +182,7 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         _maak_actief(context, ob)
         melding = snedes.te_groot_tekst(ob, scene)
         if melding:
-            inst.uitslag = "Wrong unit? Open More settings and use Convert to mm"
+            inst.uitslag = "Wrong unit? Type the Print size above\nor use Convert to mm in More settings"  # #692
             self.report({"ERROR"}, melding)
             return {"CANCELLED"}
         stappen = []
@@ -187,7 +195,8 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
             stappen.append(scene.get("sj_dicht_weg") or "closed copy made (voxel)")  # #569: which way it went
             ob = context.active_object
         # keuring K5 (oranje-k5-k6): cuts moved by hand on this same model are kept, not planned again
-        eigen_snedes = snedes.verschoven(scene) and scene.get("sj_gesneden_model") == ob.name
+        # #692: after a new Print size the old cuts no longer fit the model, so they are planned again
+        eigen_snedes = snedes.verschoven(scene) and scene.get("sj_gesneden_model") == ob.name and not maat_anders(scene, ob)
         if eigen_snedes:
             stappen.append("kept your moved cuts")
         else:

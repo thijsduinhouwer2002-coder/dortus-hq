@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.12
+- New: a Print size (mm) field right under your model shows its longest side in millimeters. Type the size you want to print, like 300, and the model scales evenly to it. No unit settings or scale maths, also for a model that came in 1,000 times too big. If you change the size after a split, the panel says: press Split to fit again.
+
 ## 1.1.11
 - New: after your third export without a red part, a small window asks if you would like to rate Click Cuts. Rate opens the page in your browser, Later asks again after three more exports, and Don't ask again means it never comes back, also in other files. It never shows up in the middle of your work.
 
