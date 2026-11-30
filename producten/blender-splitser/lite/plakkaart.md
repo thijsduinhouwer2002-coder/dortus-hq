@@ -1,19 +1,21 @@
-# Plakkaart: Click Cuts Lite 1.0.0 op extensions.blender.org (nieuwe extensie)
+# Plakkaart: Click Cuts Lite 1.0.1 op extensions.blender.org (nieuwe extensie)
 
 Productbouwer, zo 29 nov 2026, issue #556. Plakken door de hoofdchat. Code en tekst gekeurd: Daan ja (8) in #577 (nakeuring van #566), plan ja in #564. Inloggen doet Thijs; zijn account staat bij Thijs.
 
 **Waarom (geld):** zoekers op "split", "3d print" en "connector" vinden op Extensions nu alleen gratis concurrenten (Easy-Print ±67 downloads per dag, GOK uit GEZIEN; zie `plan.md`). Onze gratis Click Joints haalt via Extensions 451 downloads (GEZIEN, stand.md). Lite zet Click Cuts in die zoekresultaten, met één regel naar dortus.com/click-cuts/ in de beschrijving.
 
 ## 1. De zip
+**Naar 1.0.1 gezet ma 30 nov ±12:45 NL (Productbouwer, #598, Daan ja 8 #637):** 1.0.1 is 1.0.0 plus één ding: na de 3e geslaagde snede vraagt een klein venster om een review (Rate on Blender Extensions / Later / Don't ask again; na Rate of Don't ask again nooit meer). Lite staat nog niet op Extensions, dus **dien meteen 1.0.1 in** in plaats van 1.0.0: zo gaat de vraag vanaf de eerste download mee en hoeft er geen tweede versie geplakt te worden. Was 1.0.0 al ingediend: wacht op de goedkeuring en upload dan 1.0.1 als nieuwe versie (releasenote: "After your third good cut, a small window asks if you would like to rate Click Cuts Lite. Later asks again after three more, Don't ask again means it never comes back.").
+
 | | |
 |---|---|
-| Bestand | `producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.0.zip` |
-| Raw (na samenvoegen op main) | https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.0.zip |
-| Grootte | 24.847 bytes (GEZIEN) |
-| sha256 | `1f420c0ae40e25b448850ab8a0bfc83e95c395eb3462889413c4c2b710a792ce` (GEZIEN) |
-| Bron | artefact van e2e-run 46312908995 (Blender 5.3.0), commit 0c465b6; dezelfde run groen in 4.2.23 en 5.3.0, 218 toetsen OK per versie, `blender --command extension validate` groen |
+| Bestand | `producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.1.zip` |
+| Raw (na samenvoegen op main) | https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/lite/uitgave/click_cuts_lite-1.0.1.zip |
+| Grootte | 27.691 bytes (GEZIEN) |
+| sha256 | `dd83733c8150ccc7ffd246d0558b6c54b7060a09e3a05fe862dbf3e4f835511e` (GEZIEN) |
+| Bron | artefact van Lite-e2e-run 46409264029 (Blender 5.3.0), commit 053a3bf; dezelfde run groen in 4.2.23 en 5.3.0, `blender --command extension validate` groen |
 
-Niet uitpakken, niet hernoemen. Narekenen: `sha256sum click_cuts_lite-1.0.0.zip`.
+Niet uitpakken, niet hernoemen. Narekenen: `sha256sum click_cuts_lite-1.0.1.zip`. De oude `click_cuts_lite-1.0.0.zip` (sha256 `1f420c0a...`, e2e 46312908995) blijft in de map staan maar hoeft niet meer.
 
 ## 2. Indienen
 1. https://extensions.blender.org/submit/ , zip kiezen. Naam, tagline, versie, licentie (GPL-3.0-or-later) en tags (Mesh, Modeling, Object) komen uit het manifest.
