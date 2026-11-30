@@ -5,6 +5,7 @@ Wat al op main staat en mee gaat in de eerstvolgende Pro-versie. 1.2.12 blijft d
 ## Changelog (Engels, voor Version History en Gumroad)
 - Figure from rig reads every Mixamo prefix, like mixamorig7: or mixamorig_, so those rigs no longer say "no joints found". (#526)
 - Figure from rig now reads MMD bone names (Japanese from MMD Tools, and English), plus plain names like Knee.L and Elbow.R, and CloudRig rigs. On MMD rigs in English, Leg.L is now a hip joint instead of a knee. (#542; tekst volgens Daan Moet 1 en C2 in #550)
+- Figure from rig now reads rigs from MPFB (MakeHuman), including the default rig: shoulders, elbows, hips, knees and neck, and knees and elbows stop at the bend limits from MPFB's rig helpers. OpenPose rigs from MPFB now get their joints in the right place. (#625)
 - (#549 komt hier niet: dezelfde fix zit al in 1.2.12 als #455, met de regel "Figure from rig now works the same with Axis set to View direction". Bij het samenvoegen van tak `claude/blender-419` met main de twee versies van `as_bron` en `e2e/toetsen_rig_kijk.py` tot één maken.)
 
 ## Voor de volgende tekstronde (FAQ)

@@ -77,6 +77,11 @@ def kant_en_kern(botnaam):
     m = re.match(r"^(.+?)_\d+$", n)
     if m and n not in _alle_kernen() and m.group(1) in _alle_kernen():
         n = m.group(1)
+    # 30 nov (#625): MPFB (MakeHuman) splitst elk lid in 01 (gewricht op de kop) en 02 (draaistuk midden in het lid):
+    # upperarm01.L, lowerleg01.L. Alleen 01 direct vast aan een kern telt; upperarm02 en shoulder01 blijven onbekend,
+    # neck01 is zelf een kern.
+    if n.endswith("01") and n not in _alle_kernen() and n[:-2] in _alle_kernen():
+        n = n[:-2]
     # MMD "D"-botten (足D.L, ひざD.L, 足首D.L): de vervormende kopie op dezelfde plek, dus hetzelfde gewricht.
     # Alleen bij Japanse kernen; 足IK blijft onbekend (IK is een doel, geen gewricht).
     if n.endswith("d") and not n[:-1].isascii() and n[:-1] in _alle_kernen():
@@ -84,10 +89,21 @@ def kant_en_kern(botnaam):
     return kant, n
 
 
+# 30 nov (#625): OpenPose (BODY_25, zoals MPFB hem maakt) noemt elk bot naar zijn eindpunt: LElbow loopt van de
+# schouder naar de elleboog, LWrist van de elleboog naar de pols. Een bot LWrist kan alleen zo bestaan (na de pols komt
+# in BODY_25 geen punt meer), dus een skelet met LWrist of RWrist lezen we zo. LShoulder en LHip lopen vanuit het midden
+# van de romp en zijn geen gewricht.
+OPENPOSE = "OPENPOSE"
+OPENPOSE_STAART = {"elbow": "SHOULDER", "wrist": "ELBOW", "knee": "HIP", "ankle": "KNEE", "bigtoe": "ANKLE"}
+_OPENPOSE_NAAM = re.compile(r"^([lr])(shoulder|elbow|wrist|hip|knee|ankle|bigtoe|smalltoe|heel|eye|ear)$")
+
+
 def knie_kanten(botnamen):
-    """De kanten ("L", "R") met een bot dat echt knie heet; zie KNIE_ECHT."""
+    """De kanten ("L", "R") met een bot dat echt knie heet (zie KNIE_ECHT), plus OPENPOSE als het skelet OpenPose is."""
     uit = set()
     for b in botnamen:
+        if b.strip().lower() in ("lwrist", "rwrist"):
+            uit.add(OPENPOSE)
         kant, kern = kant_en_kern(b)
         if kern in KNIE_ECHT and kant:
             uit.add(kant)
@@ -100,7 +116,14 @@ def _alle_kernen():
 
 def herken(botnaam, knie=frozenset()):
     """(preset, "Left knee") of None als het bot geen bekend gewricht is. knie: uitkomst van knie_kanten() voor het
-    hele skelet; op die kanten is "leg" de heup."""
+    hele skelet; op die kanten is "leg" de heup, en met OPENPOSE erin geldt OPENPOSE_STAART."""
+    if OPENPOSE in knie:
+        m = _OPENPOSE_NAAM.match(botnaam.strip().lower())
+        if m:
+            sleutel = OPENPOSE_STAART.get(m.group(2))
+            if sleutel is None:
+                return None
+            return sleutel, f"{'Left' if m.group(1) == 'l' else 'Right'} {NAMEN[sleutel]}"
     kant, kern = kant_en_kern(botnaam)
     if kern == "leg" and kant and kant in knie:
         return "HIP", f"{'Left' if kant == 'L' else 'Right'} hip"

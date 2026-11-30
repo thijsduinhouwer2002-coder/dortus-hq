@@ -1,4 +1,4 @@
-"""Naamregels van "Figure from rig" zonder Blender (#526 en #542, 29 nov).
+"""Naamregels van "Figure from rig" zonder Blender (#526 en #542, 29 nov; hele MPFB-skeletten #625, 30 nov).
 
 Leest het deel van click_joints/betaald/rig.py boven de operator (dat deel gebruikt geen bpy) met een lege
 mathutils, en toetst herken() op alle botnamen uit VERWACHT. toetsen_rig.py toetst dezelfde lijst in Blender.
@@ -37,6 +37,12 @@ VERWACHT = {
     "Knee.L": "KNEE", "knee_L": "KNEE", "Elbow.R": "ELBOW", "ankle_L": "ANKLE", "Ankle.L": "ANKLE",
     "DEF-Thigh_1.L": "HIP", "DEF-Knee_1.L": "KNEE", "DEF-UpperArm_1.L": "SHOULDER", "DEF-Forearm_1.R": "ELBOW",
     "Knee.R": "KNEE", "neckLower": "NECK", "Leg.L": "KNEE", "spine_1": None,
+    # 30 nov #625: MPFB Default, alleen het 01-bot is het gewricht; 02 is het draaistuk, shoulder01 het schouderblad
+    "upperarm01.L": "SHOULDER", "lowerarm01.R": "ELBOW", "upperleg01.L": "HIP", "lowerleg01.R": "KNEE",
+    "neck01": "NECK", "upperarm02.L": None, "lowerarm02.R": None, "upperleg02.L": None, "lowerleg02.R": None,
+    "shoulder01.L": None, "spine01": None, "foot.L": "ANKLE",
+    # zonder OpenPose-skelet blijven LShoulder en LHip onbekend (geen kern)
+    "LShoulder": None, "LHip": None,
 }
 # Namen die hun betekenis uit het hele skelet halen (#542): (alle botten, {bot: verwachte soort})
 IN_RIG = [
@@ -50,6 +56,44 @@ IN_RIG = [
     # Alleen links een knee: rechts blijft Leg de knie
     (["Leg.L", "Knee.L", "Leg.R"], {"Leg.L": "HIP", "Leg.R": "KNEE"}),
 ]
+# 30 nov #625: hele skeletten van MPFB 2.0.18 (MakeHuman voor Blender; alleen de botnamen, uit de zip van Extensions,
+# data/rigs/standard/, GPL-3). Default (no toes) is de standaard van "Add rig". Gewricht op de kop van het 01-bot,
+# het 02-bot is een draaistuk midden in het lid en telt niet. OpenPose noemt elk bot naar zijn eindpunt: LElbow loopt
+# van de schouder naar de elleboog, dus LElbow is de schouder.
+# Default (no toes), 137 botten
+MPFB_DEFAULT_NO_TOES = ('breast.L', 'breast.R', 'clavicle.L', 'clavicle.R', 'eye.L', 'eye.R', 'finger1-1.L',
+    'finger1-1.R', 'finger1-2.L', 'finger1-2.R', 'finger1-3.L', 'finger1-3.R', 'finger2-1.L', 'finger2-1.R',
+    'finger2-2.L', 'finger2-2.R', 'finger2-3.L', 'finger2-3.R', 'finger3-1.L', 'finger3-1.R', 'finger3-2.L',
+    'finger3-2.R', 'finger3-3.L', 'finger3-3.R', 'finger4-1.L', 'finger4-1.R', 'finger4-2.L', 'finger4-2.R',
+    'finger4-3.L', 'finger4-3.R', 'finger5-1.L', 'finger5-1.R', 'finger5-2.L', 'finger5-2.R', 'finger5-3.L',
+    'finger5-3.R', 'foot.L', 'foot.R', 'head', 'jaw', 'levator02.L', 'levator02.R', 'levator03.L', 'levator03.R',
+    'levator04.L', 'levator04.R', 'levator05.L', 'levator05.R', 'levator06.L', 'levator06.R', 'lowerarm01.L',
+    'lowerarm01.R', 'lowerarm02.L', 'lowerarm02.R', 'lowerleg01.L', 'lowerleg01.R', 'lowerleg02.L', 'lowerleg02.R',
+    'metacarpal1.L', 'metacarpal1.R', 'metacarpal2.L', 'metacarpal2.R', 'metacarpal3.L', 'metacarpal3.R',
+    'metacarpal4.L', 'metacarpal4.R', 'neck01', 'neck02', 'neck03', 'oculi01.L', 'oculi01.R', 'oculi02.L',
+    'oculi02.R', 'orbicularis03.L', 'orbicularis03.R', 'orbicularis04.L', 'orbicularis04.R', 'oris01', 'oris02',
+    'oris03.L', 'oris03.R', 'oris04.L', 'oris04.R', 'oris05', 'oris06', 'oris06.L', 'oris06.R', 'oris07.L',
+    'oris07.R', 'pelvis.L', 'pelvis.R', 'risorius02.L', 'risorius02.R', 'risorius03.L', 'risorius03.R', 'root',
+    'shoulder01.L', 'shoulder01.R', 'special01', 'special03', 'special04', 'special05.L', 'special05.R',
+    'special06.L', 'special06.R', 'spine01', 'spine02', 'spine03', 'spine04', 'spine05', 'temporalis01.L',
+    'temporalis01.R', 'temporalis02.L', 'temporalis02.R', 'toe1-1.L', 'toe1-1.R', 'tongue00', 'tongue01', 'tongue02',
+    'tongue03', 'tongue04', 'tongue05.L', 'tongue05.R', 'tongue06.L', 'tongue06.R', 'tongue07.L', 'tongue07.R',
+    'upperarm01.L', 'upperarm01.R', 'upperarm02.L', 'upperarm02.R', 'upperleg01.L', 'upperleg01.R', 'upperleg02.L',
+    'upperleg02.R', 'wrist.L', 'wrist.R')
+# OpenPose (BODY_25), 24 botten
+MPFB_OPENPOSE = ('LAnkle', 'LBigToe', 'LEar', 'LElbow', 'LEye', 'LHeel', 'LHip', 'LKnee', 'LShoulder', 'LSmallToe',
+    'LWrist', 'MidHip', 'Neck', 'RAnkle', 'RBigToe', 'REar', 'RElbow', 'REye', 'RHeel', 'RHip', 'RKnee', 'RShoulder',
+    'RSmallToe', 'RWrist')
+HELE_SKELETTEN = [
+    ("MPFB Default (no toes)", MPFB_DEFAULT_NO_TOES,
+     {"upperarm01.L": "Left shoulder", "upperarm01.R": "Right shoulder", "lowerarm01.L": "Left elbow",
+      "lowerarm01.R": "Right elbow", "upperleg01.L": "Left hip", "upperleg01.R": "Right hip",
+      "lowerleg01.L": "Left knee", "lowerleg01.R": "Right knee", "neck01": "Neck"}),
+    ("MPFB OpenPose", MPFB_OPENPOSE,
+     {"LElbow": "Left shoulder", "RElbow": "Right shoulder", "LWrist": "Left elbow", "RWrist": "Right elbow",
+      "LKnee": "Left hip", "RKnee": "Right hip", "LAnkle": "Left knee", "RAnkle": "Right knee", "Neck": "Neck"}),
+]
+STANDAARD_SOORTEN = ("SHOULDER", "ELBOW", "HIP", "KNEE", "NECK")
 # Naast de soort ook de leesbare naam voor de vier namen uit het issue
 NAAM = {"mixamorig3:LeftLeg": "Left knee", "mixamorig12:RightUpLeg": "Right hip",
         "mixamorig_LeftLeg": "Left knee", "Armature_mixamorig:LeftLeg": "Left knee"}
@@ -83,6 +127,18 @@ def toets(herken, knie_kanten, uit=print):
             uit(f"[cj-namen] {'OK  ' if goed else 'FOUT'} {naam} (in rig met {', '.join(botten[:3])} ...) -> {h}")
             fout += not goed
             n += 1
+    # Hele skeletten (#625): precies de 9 standaardgewrichten op de goede botten, één per naam, verder niets
+    for titel, botten, verwacht in HELE_SKELETTEN:
+        knie = knie_kanten(botten)
+        gevonden = {}
+        for b in botten:
+            h = herken(b, knie)
+            if h and h[0] in STANDAARD_SOORTEN:
+                gevonden.setdefault(b, h[1])
+        goed = gevonden == verwacht
+        uit(f"[cj-namen] {'OK  ' if goed else 'FOUT'} {titel}: {len(set(gevonden.values()))} van 9 -> {gevonden}")
+        fout += not goed
+        n += 1
     return n, fout
 
 
