@@ -248,3 +248,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 30 nov 2026 23:19 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 6 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 1 dec 2026 ±00:22 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 9e6c47e..a3dc220: `platformen/blender/keuring/2026-12-01-auto-blender-gewrichten-a3dc220.md`. Moet en kan: **Moet:** geen. **Kan:** - Voor het indienen op extensions.blender.org: een keuring van de codewijzigingen voor #593, #639 en #660 (`gewricht.py`, `cursor_lid.py`, `meld.py`, de Website-knop). Die zitten niet in dit bereik, en ik kan alleen de documentatie en de hashes zien. - Bevestig dat de toets_zips-run groen is voor a3dc220. Dat bewijst dat de nieuwe hashes kloppen en dat de gratis zip de betaalde versie niet noemt. - Zet een akkoord voor gratis 0.1.4 in `ontwerp.md` voor het uitbrengen, zoals bij eerdere versies. - Controleer of architectuur.md ook #593 en #639 beschrijft (in het afgekap Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
