@@ -221,3 +221,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±00:45 NL, Beeldmaker (eigen log)
 #570: blindtest.yml opnieuw gestart (run 46324476347, `set=click-cuts-lite-eerste`): Gemini weer 429, geen uitslag. Beeld r1 blijft ongewijzigd (Daan #574: beeld ja, alleen GESLAAGD ontbreekt; zonder wijziging geen nieuwe keuring). Volgende run na ±09:00 NL: zelfde workflow_dispatch, uitslag lezen; GESLAAGD = pad in #556 en `producten/blender-splitser/lite/plakkaart.md` via de Productbouwer, #570 dicht.
+
+## 30 nov 2026 ±03:55 NL, Beeldmaker (eigen log)
+#570 dicht: blinde test eindelijk door (run 46343474975, na nog één 429 om 03:41), r1 GESLAAGD Gemini 1,5 (`click-cuts-lite-eerste-2026-11-30-0352.md`). Gemini wil nog een groter heldenbeeld van het gesneden model en een lijst met voordelen (kandidaat voor een galerijbeeld 2). Klaar om te plakken in hoofdchat.md, stand aan de Productbouwer. Tip: bij 429 na 10 minuten nog eens proberen, het tegoed komt per stuk terug (GEZIEN vannacht).
