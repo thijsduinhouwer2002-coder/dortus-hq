@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (main)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 37 plaatjes vergeleken)
-Referentie: referentie uit run 46412090598, commit 0bc3ec5d54cf83929258721d7a53144ac6b32c98, commitdatum 1796039073, 2026-11-30T12:06:46Z
+Referentie: referentie uit run 46427134258, commit 8bf2f7f7f5184e1a8c71fd1281ad65c377e13d9e, commitdatum 1796044725, 2026-11-30T13:35:54Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -9,7 +9,7 @@ Referentie: referentie uit run 46412090598, commit 0bc3ec5d54cf83929258721d7a531
 | 11-scharnier-x.png | gelijk | |
 | 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | 31 px (0.001%), ruis | |
-| 13-pro-knie-x.png | gelijk | |
+| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
 | 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
 | 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
@@ -29,8 +29,8 @@ Referentie: referentie uit run 46412090598, commit 0bc3ec5d54cf83929258721d7a531
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 17 px (0.001%), ruis | |
-| 6-rood-x.png | gelijk | |
+| 5-waaier-x.png | 6 px (0.000%), ruis | |
+| 6-rood-x.png | 23 px (0.001%), ruis | |
 | 7-plat-x.png | 114 px (0.005%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
 | 9-winkel-rood-x.png | 64 px (0.003%), ruis | |
