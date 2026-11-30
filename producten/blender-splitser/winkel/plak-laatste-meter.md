@@ -96,9 +96,10 @@ Gekeurd: Daan ja op #400, #409, #421 (1.1.1), #448 (1.1.2), #465 (1.1.3), #473 e
 | | |
 |---|---|
 | Bestand | `click_cuts-1.1.10.zip` |
-| Waar | Kandidaat: artefact `click-cuts-kandidaat` uit de e2e-run op main van de merge van 1.1.10 (Productbouwer zet het runnummer, de sha256 en de vervaldatum hier zodra die run groen is). Vastzetten (hoofdchat): workflow `click-cuts-uitgave.yml` starten met dat `run_id`; dat geeft artefact `click-cuts-zip-1.1.10`, 30 dagen bewaard. Zelfde zip voor Superhive (deel 3). De zip van 1.1.8 (46278322947) hoeft dan niet meer vast. |
-| Groen in | Blender 4.2.23 en 5.3.0 op de tak: e2e 46346954279 (commit 0ee1ef98, beide jobs `success`, GEZIEN); op main volgt |
-| sha256 | volgt (zelf downloaden en `sha256sum -c SHA256SUMS.txt`) |
+| Waar | **Vastgezet tot wo 30 dec** (ma 30 nov ±06:38 NL, Productbouwer): artefact `click-cuts-zip-1.1.10` uit uitgave-run **46360855231** (van e2e-run 46359654272 op main, commit 3791c207), ingelogd te downloaden via https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46360855231 . Niets meer vast te zetten; de zip van 1.1.8 (46278322947) hoeft niet meer vast. Zelfde zip voor Superhive (deel 3). |
+| Groen in | Blender 4.2.23 en 5.3.0 (e2e 46359654272 op main, commit 3791c207, beide jobs `success`, GEZIEN) |
+| sha256 | `bdf47ccfbc82e0a79569edc1025265e32d67656670eea9e85d6912c12db30a11` (GEZIEN: zelf gedownload uit de kandidaat en uit het vastgezette artefact, `sha256sum -c SHA256SUMS.txt` OK) |
+| Nagekeken | 84.555 bytes, 29 bestanden; `blender_manifest.toml`: `version = "1.1.10"`, `name = "Click Cuts"`; `hulp.py` heeft de link naar de Short lpwzHKMwZ-s (GEZIEN) |
 
 Niet uitpakken, niet hernoemen. Na het downloaden: `sha256sum click_cuts-1.1.10.zip` moet de waarde hierboven geven.
 
