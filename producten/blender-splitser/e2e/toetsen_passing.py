@@ -8,7 +8,7 @@ import os
 import bpy
 
 import modellen
-from hulp import SCHAAL, bestaat, dicht, gat_maten, label_punten, lees_3mf, lees_stl, log, maat, past, pennen, stap
+from hulp import SCHAAL, bestaat, dicht, gat_maten, gat_vlak, label_punten, lees_3mf, lees_stl, log, maat, past, pen_vormen, pennen, stap
 
 BED = (176.0, 176.0, 178.0)
 PAKKET = "bl_ext.user_default.click_cuts"
@@ -52,6 +52,10 @@ def toets_blok(naam, speling, pen_d=5.0, pen_lengte=12.0):
              f"{r - straal_pen:.3f}")
         stap(f"{naam} gat {g['speling']:.2f}: diep genoeg voor een halve pen", d is not None and d >= pen_lengte / 2.0,
              f"diepte {d}")
+        vlak = gat_vlak(blok, g)  # #695: the block has the D-hole a small face gets
+        doel_v = 0.35 * pen_d + g["speling"]
+        stap(f"{naam} gat {g['speling']:.2f}: D-gat vlakke kant", vlak is not None and doel_v - 0.005 <= vlak <= doel_v + 0.02,
+             f"gemeten {vlak}, doel {doel_v:.3f}")
         lb = {"tekst": f"{g['speling']:.2f}", "p": [g["p"][0], g["p"][1] - (pen_d / 2.0 + verwacht[-1] + 1.5 + 2.0),
                                                     g["p"][2]], "as": 2, "teken": 1, "h": 4.0}
         n = label_punten(blok, lb, 0.6)
@@ -61,6 +65,9 @@ def toets_blok(naam, speling, pen_d=5.0, pen_lengte=12.0):
                                                                               abs(lengte - pen_lengte) < 0.01
                                                                               for r, lengte in lijst),
          f"{[(round(r, 3), round(lengte, 2)) for r, lengte in lijst]}")
+    vormen_ = pen_vormen(pen)
+    stap(f"{naam}: vier D-pennen (vlakke kant op 0,35 x d)", len(vormen_) == 4 and
+         all(abs(v - 0.35 * pen_d) < 0.01 for _r, v in vormen_), f"{[(round(r, 3), round(v, 3)) for r, v in vormen_]}")
     return blok, pen
 
 

@@ -216,6 +216,35 @@ res = verbinders.plan_vlak(us, vs, binnen, kl, lab, n, mo10, lambda u, v_, r: Fa
 stap("magneet 3D-toets weigert: geen gat, melding over de wand", not res["pennen"]
      and res["melding"].startswith("no safe spot for a magnet"), res["melding"])
 
+# 7c. D-pin (#695): a face with room for one pin gets a D-pin, two or more pins stay round, magnets stay round
+v_arm, f_arm = doos((0, 0, 0), (100, 12, 12))
+segs = doorsnede.snijlijnen(v_arm, f_arm, 0, 50.0)
+us, vs, binnen = doorsnede.raster(segs, (-2, -2, 14, 14), 0.25)
+kl_a = doorsnede.klaring(us, vs, binnen)
+lab_a, n_a = doorsnede.eilanden(binnen)
+res = verbinders.plan_vlak(us, vs, binnen, kl_a, lab_a, n_a, opties, lambda u, v_, r: True, "1-2")[0]
+stap("arm 12 x 12 (144 mm2, onder 900): 1 pen van 5 mm, een D-pen", len(res["pennen"]) == 1 and res["pennen"][0][2] == 5.0
+     and res["d_pen"] is True, f"{res['pennen']} d_pen {res['d_pen']}")
+res = verbinders.plan_vlak(us, vs, binnen, kl_a, lab_a, n_a, dict(mo, wand=0.8), lambda u, v_, r: True, "1-2")[0]
+stap("arm met magneet: geen D", res["d_pen"] is False, str(res["pennen"]))
+segs = doorsnede.snijlijnen(v, f, 0, 100.0)
+us, vs, binnen = doorsnede.raster(segs, (-10, -10, 160, 130), 1.0)
+kl_g = doorsnede.klaring(us, vs, binnen)
+lab_g, n_g = doorsnede.eilanden(binnen)
+res = verbinders.plan_vlak(us, vs, binnen, kl_g, lab_g, n_g, opties, lambda u, v_, r: True, "2-3")[0]
+stap("groot vlak: pennen blijven rond", len(res["pennen"]) >= 2 and res["d_pen"] is False, str(len(res["pennen"])))
+res = verbinders.plan_vlak(us, vs, binnen, kl_g, lab_g, n_g, opties, lambda u, v_, r: False, "2-3")[0]
+stap("geen pen: ook geen D", res["d_pen"] is False)
+omtrek = verbinders.d_profiel(2.5, verbinders.d_vlak_pen(5.0), 24)
+stap("D-omtrek: punten op de cirkel, vlakke kant op 1,75", all(abs(math.hypot(x, y) - 2.5) < 1e-9 for x, y in omtrek)
+     and abs(omtrek[0][0] - 1.75) < 1e-9 and abs(omtrek[-1][0] - 1.75) < 1e-9 and max(x for x, _y in omtrek) <= 1.75 + 1e-9
+     and abs(omtrek[12][0] + 2.5) < 1e-9, f"{omtrek[0]} {omtrek[12]}")
+stap("D-gat: zelfde speling op de vlakke kant", abs(verbinders.d_vlak_gat(5.0, 0.2) - verbinders.d_vlak_pen(5.0) - 0.2) < 1e-9)
+stap("D-pen past maar op een manier: ronde kant breder dan de vlakke kant van het gat bij elke speling tot 0,5",
+     all(2.5 > verbinders.d_vlak_gat(5.0, s_) + 0.2 for s_ in (0.0, 0.1, 0.2, 0.3, 0.5)) and
+     all(d_ / 2 > verbinders.d_vlak_gat(d_, 0.3) for d_ in (3.0, 4.0, 5.0, 6.0, 8.0)))
+stap("passing: D_VLAK gelijk in passing en verbinders", passing.D_VLAK == verbinders.D_VLAK)
+
 # 8. fit test: clearances, saved values per printer and material, block layout
 stap("passing: 0,20 geeft 0,15 tot 0,30", passing.spelingen(0.2) == [0.15, 0.2, 0.25, 0.3], str(passing.spelingen(0.2)))
 stap("passing: nooit onder 0", passing.spelingen(0.02) == [0.0, 0.05, 0.1, 0.15], str(passing.spelingen(0.02)))

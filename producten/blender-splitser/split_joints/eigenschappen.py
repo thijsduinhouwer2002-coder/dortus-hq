@@ -49,7 +49,7 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
         default=2.0, min=0.0, max=30.0, precision=1)
     verbinder: EnumProperty(
         name="Joint", description="What holds the pieces together",
-        items=(("PIN", "Pins", "Printed round pins in holes on both sides of every cut"),
+        items=(("PIN", "Pins", "Printed pins in holes on both sides of every cut. A face with room for one pin gets a D-pin (one flat side), so the part cannot turn"),
                ("MAGNET", "Magnets", "A hole for a disc magnet on both sides of every cut. Magnets are not included")),
         default="PIN")
     magneet: EnumProperty(

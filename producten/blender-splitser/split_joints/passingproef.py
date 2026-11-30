@@ -189,7 +189,7 @@ class SPLIT_JOINTS_OT_passing_maak(bpy.types.Operator):
             stap = inst.pen_mm + 4.0
             voet = (mx[0] + 6.0 + inst.pen_mm / 2.0, mn[1] + inst.pen_mm / 2.0 + 1.0, 0.0)
             pennen, _breed = splitsen.pennen_object("Fit test pins", inst.pen_mm, passing.AANTAL, inst.pen_lengte_mm,
-                                                    voet, u, col)
+                                                    voet, u, col, "D")
         finally:
             for ob in list(hulp.objects):
                 splitsen.weg(ob)
@@ -205,6 +205,7 @@ class SPLIT_JOINTS_OT_passing_maak(bpy.types.Operator):
         blok["sj_materiaal"] = inst.materiaal
         blok["sj_gesloten"] = bool(dicht)
         pennen["sj_aantal"] = passing.AANTAL
+        pennen["sj_pen_vorm"] = "D"
         # the model stays active and selected (keurder M1): Plan cuts and Split keep working on the model
         blok.select_set(False)
         pennen.select_set(False)

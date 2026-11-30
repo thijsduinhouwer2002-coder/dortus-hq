@@ -13,6 +13,7 @@ LETTER_MM = 4.0      # height of the engraved clearance
 GRAVEER_MM = 0.6     # engraving depth
 VLOER_MM = 2.0       # material under the deepest hole
 RUIMTE_MM = 1.5      # gap between hole and its number
+D_VLAK = 0.35        # flat side of the D-pin at this times the diameter from the axis (same as verbinders.D_VLAK)
 
 MATERIALEN = (
     ("PLA", "PLA", "PLA and PLA+"),
@@ -98,8 +99,10 @@ def maten(pen_d, pen_lengte, wand, s, extra_diepte):
     gaten, nummers = [], []
     for k, sp in enumerate(lijst):
         x = (k + 0.5) * cel
+        # D-holes and D-pins (#695): the block tests the pin a buyer gets on a small face, and its arc is the same
+        # fit as a round pin, so the clearance saved here holds for both. Flat side toward +X.
         gaten.append({"p": [x, 0.0, hoogte], "as": 2, "teken": 1, "r_gat": pen_d / 2.0 + sp, "diepte": diepte,
-                      "pen_d": pen_d, "speling": sp})
+                      "pen_d": pen_d, "speling": sp, "vorm": "D", "vlak_as": 0, "vlak": D_VLAK * pen_d + sp})
         nummers.append({"tekst": tekst(sp), "p": [x, -(r_max + RUIMTE_MM + LETTER_MM / 2.0), hoogte],
                         "as": 2, "teken": 1, "h": LETTER_MM, "breed": cel - 1.0})
     return {"mn": [0.0, y_voor, 0.0], "mx": [AANTAL * cel, y_achter, hoogte], "gaten": gaten,

@@ -11,6 +11,11 @@ import numpy as np
 
 LABEL_HOOGTES = (8.0, 6.0, 5.0, 4.0, 3.0, 2.5)  # text height in mm, largest that fits
 MAX_PENNEN = 4
+# A face with room for only one pin gets a D-pin: round with one flat side, in a hole of the same D shape, so the
+# piece cannot turn around it while the glue sets (issue #695, lat: "Pen draait", CatPin "a cylindrical one with
+# a flat side, so it doesn't misalign"). The flat lies D_VLAK x d from the axis; the hole keeps the clearance all
+# around, so its flat lies D_VLAK x d + clearance from the axis. Two or more pins stay round: they hold already.
+D_VLAK = 0.35
 # Magnet sizes (diameter x thickness in mm) that are sold as standard neodymium discs. Key = what the panel shows.
 MAGNETEN = (("5x2", 5.0, 2.0), ("6x2", 6.0, 2.0), ("6x3", 6.0, 3.0), ("8x3", 8.0, 3.0), ("10x3", 10.0, 3.0))
 MAGNEET_LUCHT_MM = 0.3  # each magnet hole is this much deeper than the magnet: room for glue, and for a bridged
@@ -32,6 +37,24 @@ def magneet_opties(sleutel, speling, wand):
     d, t = magneet_maat(sleutel)
     return {"pen_d": d, "speling": speling / 2.0, "wand": max(wand, MAGNEET_WAND_MM), "auto": False, "min_d": d,
             "diepte": t + MAGNEET_LUCHT_MM, "soort": "magneet", "magneet": sleutel, "naam": f"{sleutel} mm magnet"}
+
+
+def d_vlak_pen(d):
+    """Distance (mm) from the axis to the flat side of a D-pin of diameter d."""
+    return D_VLAK * d
+
+
+def d_vlak_gat(d, speling):
+    """Distance (mm) from the axis to the flat side of the hole for a D-pin: same clearance as around the arc."""
+    return D_VLAK * d + speling
+
+
+def d_profiel(r, vlak, n):
+    """Outline of a D (2D points, counterclockwise): an arc of radius r from the flat side round to the flat side,
+    n + 1 points, closed by the straight flat at x = vlak. The flat points +x."""
+    a0 = math.acos(max(-1.0, min(1.0, vlak / r)))
+    return [(r * math.cos(a0 + (2 * math.pi - 2 * a0) * k / n), r * math.sin(a0 + (2 * math.pi - 2 * a0) * k / n))
+            for k in range(n + 1)]
 
 
 def doel_aantal(oppervlak, d):
@@ -154,7 +177,8 @@ def plan_vlak(us, vs, binnen, kl, labels, n_eil, opties, toets, tekst):
 
     opties: dict with pen_d (mm), speling, wand, auto (bool), min_d (mm).
     toets(u, v, r_gat) -> bool: the 3D check for a hole at (u, v).
-    Returns a list per island: dict(oppervlak, pennen [(u, v, d)], label (u, v, h) or None, melding or None)."""
+    Returns a list per island: dict(oppervlak, pennen [(u, v, d)], label (u, v, h) or None, melding or None,
+    d_pen: True when the island has exactly one pin, which then is a D-pin)."""
     gu, gv = np.meshgrid(us, vs)
     hu = (us[1] - us[0]) if len(us) > 1 else 1.0
     hv = (vs[1] - vs[0]) if len(vs) > 1 else 1.0
@@ -163,7 +187,7 @@ def plan_vlak(us, vs, binnen, kl, labels, n_eil, opties, toets, tekst):
         m = labels == e
         pu, pv, k = gu[m], gv[m], kl[m]
         opp = float(m.sum() * hu * hv)
-        res = {"oppervlak": opp, "pennen": [], "label": None, "melding": None, "eiland": e}
+        res = {"oppervlak": opp, "pennen": [], "label": None, "melding": None, "eiland": e, "d_pen": False}
         maten = [opties["pen_d"]]
         if opties.get("auto", True):
             d = opties["pen_d"] - 1.0
@@ -177,6 +201,7 @@ def plan_vlak(us, vs, binnen, kl, labels, n_eil, opties, toets, tekst):
             gekozen = kies_pennen(pu, pv, k, nodig, n, lambda i: toets(float(pu[i]), float(pv[i]), r_gat))
             if gekozen:
                 res["pennen"] = [(float(pu[i]), float(pv[i]), d) for i in gekozen]
+                res["d_pen"] = len(gekozen) == 1 and opties.get("soort", "pen") != "magneet"
                 break
         if not res["pennen"]:
             res["melding"] = melding_geen_pen(k, min(maten), opties)

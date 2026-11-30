@@ -38,7 +38,8 @@ def hint(scene):
 def bestandsnaam(ob):
     if ob.get("sj_stuk"):
         return f"piece_{int(ob['sj_stuk']):02d}"
-    return f"pins_{ob['sj_pen_d']:g}mm_x{int(ob['sj_pennen'])}".replace(".", "_")
+    soort = "dpins" if ob.get("sj_pen_vorm") == "D" else "pins"
+    return f"{soort}_{ob['sj_pen_d']:g}mm_x{int(ob['sj_pennen'])}".replace(".", "_")
 
 
 def onderdelen(context):
