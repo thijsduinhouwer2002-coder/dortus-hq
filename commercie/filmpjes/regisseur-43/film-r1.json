@@ -1,0 +1,171 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "knop Figure from rig": 7.033,
+  "knop Exploded view": 15.367,
+  "uiteen": 15.367,
+  "export": 18.533,
+  "kiezer": 21.033,
+  "map": 22.667,
+  "kiezer_dicht": 25.4,
+  "eind": 27.6
+ },
+ "kliks": [
+  6.0,
+  7.033,
+  15.367,
+  18.533,
+  19.533,
+  21.033,
+  22.667
+ ],
+ "metingen": {
+  "botten": [
+   "spine",
+   "spine.001",
+   "spine.002",
+   "spine.003",
+   "spine.004",
+   "spine.006",
+   "shoulder.L",
+   "upper_arm.L",
+   "forearm.L",
+   "hand.L",
+   "shoulder.R",
+   "upper_arm.R",
+   "forearm.R",
+   "hand.R",
+   "thigh.L",
+   "shin.L",
+   "foot.L",
+   "thigh.R",
+   "shin.R",
+   "foot.R"
+  ],
+  "huid": [
+   "ARMATURE"
+  ],
+  "figuur_mm": [
+   148.3,
+   42.2,
+   220.4
+  ],
+  "actief_figuur": "Robot",
+  "delen": 19,
+  "gewrichten": 9,
+  "regels": [
+   "Left elbow \u00b7 Hinge \u00b7 0\u2013140\u00b0 \u00b7 from rig",
+   "Right elbow \u00b7 Hinge \u00b7 0\u2013140\u00b0 \u00b7 mirror",
+   "Left knee \u00b7 Hinge \u00b7 0\u2013120\u00b0 \u00b7 from rig",
+   "Right knee \u00b7 Hinge \u00b7 0\u2013120\u00b0 \u00b7 mirror",
+   "Neck \u00b7 Ball \u00b7 \u00b120\u00b0 \u00b7 preset",
+   "Left shoulder \u00b7 Ball \u00b7 \u00b130\u00b0 \u00b7 preset",
+   "Right shoulder \u00b7 Ball \u00b7 \u00b130\u00b0 \u00b7 preset",
+   "Left hip \u00b7 Ball \u00b7 \u00b122\u00b0 \u00b7 preset",
+   "Right hip \u00b7 Ball \u00b7 \u00b130\u00b0 \u00b7 preset"
+  ],
+  "samenvatting": "9 joints \u00b7 2 rig \u00b7 2 mirror \u00b7 5 preset",
+  "actief_na_rig": "Robot_A_A_A_A_A_A_A_A_A",
+  "lijst_ocr": [
+   683,
+   1425
+  ],
+  "wielzoom": [
+   107,
+   127,
+   151,
+   178,
+   211,
+   248,
+   291,
+   340,
+   395,
+   458
+  ],
+  "uit_elkaar": true,
+  "export_ocr": [
+   842,
+   1445
+  ],
+  "export_bestanden": [
+   "Robot_B.stl",
+   "Robot_A_B.stl",
+   "Robot_A_A_B.stl",
+   "Robot_A_A_A_B.stl",
+   "Robot_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_A_A_A_A_A.stl",
+   "Robot_A_A_A_A_A_A_A_A_B.stl"
+  ],
+  "export_map": [
+   "Robot_A_A_A_A_A_A_A_A_A.stl",
+   "Robot_A_A_A_A_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_A_B.stl",
+   "Robot_A_A_A_A_B.stl",
+   "Robot_A_A_A_B.stl",
+   "Robot_A_A_B.stl",
+   "Robot_A_B.stl",
+   "Robot_B.stl"
+  ],
+  "kiezer_map": [
+   111,
+   248
+  ],
+  "kiezer_lijst": [
+   318,
+   286
+  ]
+ },
+ "vangnet": [],
+ "laat": [
+  [
+   "zin 7+0.0",
+   1.8
+  ],
+  [
+   "eind",
+   0.4
+  ]
+ ],
+ "echt": true,
+ "kliksync": [
+  {
+   "knop": "Figure from rig",
+   "zin": 3,
+   "na_begin": 1.63,
+   "zin_duur": 2.8
+  }
+ ],
+ "lijst_inzet": [
+  9.8,
+  11.1,
+  [
+   607,
+   1389,
+   473,
+   480
+  ]
+ ],
+ "kiezer_vak": [
+  23.067,
+  [
+   318,
+   286
+  ]
+ ],
+ "kiezer_inzet": [
+  23.167,
+  25.3,
+  [
+   0,
+   226,
+   720,
+   382
+  ]
+ ]
+}
