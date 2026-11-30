@@ -10,7 +10,7 @@ Hier twee stappen, alleen voor die gevallen:
    smalste. De smalste richting is plaatselijk (de doorsnede van de knie); de langste kan een voet of romp raken.
    Daarna kantel: de echte lidas ligt in het vlak van die schermas en de kijkrichting (dwars op de smalste), maar
    kijk je schuin, dan steekt hij uit het schermvlak. We kantelen de as naar de kijkrichting (-85 tot +90 graden,
-   per 5 en dan per 1) en kiezen de stand met de kleinste grootste breedte in het snijvlak: loodrecht op een lid
+   per 5 en dan per 1) en kiezen de stand met de kleinste gemiddelde breedte in het snijvlak: loodrecht op een lid
    is de doorsnede het kleinst (keuring Daan #614, moet 1).
 2. naar_midden: ligt het punt op de huid (binnen RAND_MM), dan schuift het naar het midden van de doorsnede
    loodrecht op het lid: eerst langs de kijkrichting (voorkant en achterkant), dan dwars daarop.
@@ -87,21 +87,25 @@ def lid_uit_vorm(bvh, punt, kijk):
     return k.cross(beste[1]).normalized(), beste[1]
 
 
-def _grootste_breedte(bvh, punt, as_):
-    """Grootste breedte in het vlak loodrecht op as_ door punt (STAPPEN richtingen), of None als te veel stralen missen."""
+def _gemiddelde_breedte(bvh, punt, as_):
+    """Gemiddelde breedte in het vlak loodrecht op as_ door punt (STAPPEN richtingen), of None als te veel stralen
+    missen. Gemiddelde en niet de grootste: bij een knie is de grootste breedte over 35 graden kanteling bijna gelijk
+    (knieschijf, dij erboven), zodat een toevallig minimum de as 31 graden scheef zette (robot schuin van boven,
+    e2e 46372464832). Het gemiddelde daalt wel netjes naar loodrecht op het lid (lokaal 5.3.0: 8 kijkrichtingen
+    binnen 5 graden, GEZIEN)."""
     e1, e2 = _basis(as_)
-    grootste, geldig = 0.0, 0
+    som, geldig = 0.0, 0
     for i in range(STAPPEN):
         a = math.pi * i / STAPPEN
         b = _breedte(bvh, punt, (e1 * math.cos(a) + e2 * math.sin(a)).normalized())
         if b is not None:
             geldig += 1
-            grootste = max(grootste, b[0])
-    return grootste if geldig >= STAPPEN // 2 else None
+            som += b[0]
+    return som / geldig if geldig >= STAPPEN // 2 else None
 
 
 def kantel(bvh, punt, lid0, kijk):
-    """Lidas uit het schermvlak gekanteld naar de kijkrichting: de stand met de kleinste doorsnede. lid0 staat
+    """Lidas uit het schermvlak gekanteld naar de kijkrichting: de stand met de kleinste gemiddelde breedte. lid0 staat
     loodrecht op de kijkrichting (uit lid_uit_vorm); bij +90 graden is de as de kijkrichting zelf (je kijkt langs
     het lid). Eerst per 5 graden, dan per graad rond de beste. Geeft lid0 terug als geen stand meetbaar is."""
     l0, k = lid0.normalized(), kijk.normalized()
@@ -112,7 +116,7 @@ def kantel(bvh, punt, lid0, kijk):
 
     beste = None
     for graden in list(range(-85, 91, 5)):
-        g = _grootste_breedte(bvh, punt, as_bij(graden))
+        g = _gemiddelde_breedte(bvh, punt, as_bij(graden))
         if g is not None and (beste is None or g < beste[0] - 1e-9):
             beste = (g, graden)
     if beste is None:
@@ -121,7 +125,7 @@ def kantel(bvh, punt, lid0, kijk):
     for graden in range(midden - 4, midden + 5):
         if graden == midden or graden < -90 or graden > 90:
             continue
-        g = _grootste_breedte(bvh, punt, as_bij(graden))
+        g = _gemiddelde_breedte(bvh, punt, as_bij(graden))
         if g is not None and g < beste[0] - 1e-9:
             beste = (g, graden)
     return as_bij(beste[1])
