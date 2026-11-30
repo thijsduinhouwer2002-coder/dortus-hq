@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.13
+- Better: where a cut face only has room for one pin, like an arm, a neck or a leg, that pin is now a D-pin: round with one flat side, in a hole of the same shape on both parts. It goes in one way only, so the part cannot turn around the pin while the glue sets. Faces with two or more pins keep round pins. The fit test block now has D-holes and D-pins too, so the clearance you pick there is the one your parts get.
+
 ## 1.1.12
 - New: a Print size (mm) field right under your model shows its longest side in millimeters. Type the size you want to print, like 300, and the model scales evenly to it. No unit settings or scale maths, also for a model that came in 1,000 times too big. If you change the size after a split, the panel says: press Split to fit again.
 

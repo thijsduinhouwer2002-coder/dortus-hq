@@ -60,19 +60,24 @@ def boom(ob):
 
 
 def gat_maten(ob, g):
-    """(smallest radius, depth) of one hole, measured with rays in the finished piece."""
+    """(smallest radius, depth) of one hole, measured with rays in the finished piece. For a D-hole (#695) the
+    radius is measured on the round side only (rays at least 60 degrees away from the flat); gat_vlak measures
+    the flat."""
     b = boom(ob)
     k = SCHAAL[0]
     n = as_vec(g["as"])
     richting = -n * g["teken"]
     p = Vector(g["p"]) / k
     e1, e2 = as_vec((g["as"] + 1) % 3), as_vec((g["as"] + 2) % 3)
+    vlak_dir = as_vec(g["vlak_as"]) if g.get("vorm") == "D" else None
     straal = math.inf
     for z in (0.25, 0.5, 0.75):
         midden = p + richting * (g["diepte"] * z / k)
         for j in range(64):
             hoek = 2 * math.pi * (j + 0.5) / 64
             d = e1 * math.cos(hoek) + e2 * math.sin(hoek)
+            if vlak_dir is not None and d.dot(vlak_dir) > 0.5:
+                continue
             hit = b.ray_cast(midden, d, 50.0 / k)
             if hit[0] is None:
                 return None, None
@@ -82,8 +87,40 @@ def gat_maten(ob, g):
     return straal, diepte
 
 
-def pennen(ob):
-    """Per loose pin: (largest radius from its axis, length)."""
+def gat_vlak(ob, g):
+    """Distance (mm) from the axis of a D-hole to its flat side, with rays toward the flat at three depths
+    (smallest of the three), or None when a ray finds nothing."""
+    b = boom(ob)
+    k = SCHAAL[0]
+    richting = -as_vec(g["as"]) * g["teken"]
+    p = Vector(g["p"]) / k
+    vlak_dir = as_vec(g["vlak_as"])
+    uit = math.inf
+    for z in (0.25, 0.5, 0.75):
+        hit = b.ray_cast(p + richting * (g["diepte"] * z / k), vlak_dir, 50.0 / k)
+        if hit[0] is None:
+            return None
+        uit = min(uit, hit[3] * k)
+    return uit
+
+
+def pen_vormen(ob):
+    """Per loose pin: (radius, distance from the axis to the side facing +x). For a round pin the second is
+    about the radius, for a D-pin (#695) it is the flat. The axis is found from three points of the full ring:
+    the point with the smallest x (right opposite the flat) and the highest and lowest y."""
+    uit = []
+    for groep in _groepen(ob):
+        a = min(groep, key=lambda p: p.x)
+        b2 = max(groep, key=lambda p: p.y)
+        c = min(groep, key=lambda p: p.y)
+        cy = (b2.y + c.y) / 2.0
+        dy = b2.y - cy
+        cx = (b2.x ** 2 + dy ** 2 - a.x ** 2) / (2.0 * (b2.x - a.x))
+        uit.append(((cx - a.x) * SCHAAL[0], (max(p.x for p in groep) - cx) * SCHAAL[0]))
+    return uit
+
+
+def _groepen(ob):
     bm = bmesh.new()
     bm.from_mesh(ob.data)
     bm.verts.ensure_lookup_table()
@@ -101,13 +138,19 @@ def pennen(ob):
                 if w.index not in gezien:
                     gezien.add(w.index)
                     rij.append(w)
-        cx = (max(p.x for p in groep) + min(p.x for p in groep)) / 2
-        cy = (max(p.y for p in groep) + min(p.y for p in groep)) / 2
-        r = max(math.hypot(p.x - cx, p.y - cy) for p in groep) * SCHAAL[0]
-        lengte = (max(p.z for p in groep) - min(p.z for p in groep)) * SCHAAL[0]
-        uit.append((r, lengte))
+        uit.append(groep)
     bm.free()
     return uit
+
+
+def pennen(ob):
+    """Per loose pin: (largest radius from its axis, length). The axis comes from pen_vormen, so a D-pin
+    (center not in the middle of its bounding box) is measured right too."""
+    return [(r, lengte) for (r, _v), lengte in zip(pen_vormen(ob), _lengtes(ob))]
+
+
+def _lengtes(ob):
+    return [(max(p.z for p in g) - min(p.z for p in g)) * SCHAAL[0] for g in _groepen(ob)]
 
 
 def label_punten(ob, lb, diepte):

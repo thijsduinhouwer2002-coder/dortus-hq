@@ -22,7 +22,7 @@ Why not just use my slicer's cut tool?
 A slicer cuts one plane at a time, and you set every cut and connector yourself. Click Cuts plans all the cuts so every part fits your bed, checks each part (green fits, orange or red tells you why), numbers the parts, and uses the clearance from your own fit test print.
 
 Which connectors?
-Round pins, or holes for disc magnets (5x2, 6x2, 6x3, 8x3 or 10x3 mm; you buy the magnets). The magnet hole gets your clearance on the diameter and 0.3 mm extra depth for glue. No dovetails or snap keys.
+Round pins (where a face only has room for one pin, a D-pin with one flat side, so the part cannot turn), or holes for disc magnets (5x2, 6x2, 6x3, 8x3 or 10x3 mm; you buy the magnets). The magnet hole gets your clearance on the diameter and 0.3 mm extra depth for glue. No dovetails or snap keys.
 
 How do I glue the magnets?
 Glue the magnets with matching poles: stick a magnet to the one already glued before you press it in.

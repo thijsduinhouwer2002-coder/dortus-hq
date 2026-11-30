@@ -14,6 +14,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
 import toetsen_beoordeel  # noqa: E402
+import toetsen_dpen  # noqa: E402
 import toetsen_extra  # noqa: E402
 import toetsen_hulp  # noqa: E402
 import toetsen_klik  # noqa: E402
@@ -22,8 +23,8 @@ import toetsen_magneet  # noqa: E402
 import toetsen_menu  # noqa: E402
 import toetsen_passing  # noqa: E402
 import toetsen_vrij  # noqa: E402
-from hulp import (SCHAAL, bestaat, dicht, fouten, gat_maten, gaten, label_punten, labels, lees_3mf,  # noqa: E402
-                  lees_stl, log, maat, past, pen_objecten, pennen, raakvlak, stap, stukken)
+from hulp import (SCHAAL, bestaat, dicht, fouten, gat_maten, gat_vlak, gaten, label_punten, labels, lees_3mf,  # noqa: E402
+                  lees_stl, log, maat, past, pen_objecten, pen_vormen, pennen, raakvlak, stap, stukken)
 
 args = sys.argv[sys.argv.index("--") + 1:]
 zip_pad, vaas_pad, schedel_pad, uitmap = args[0], args[1], args[2], args[3]
@@ -72,6 +73,11 @@ def toets_stukken(naam, verwacht_pennen=True):
         speling = straal - r_pen
         stap(f"{naam} stuk {ob['sj_stuk']}: speling gat {speling:.3f} mm", SPELING - 0.005 <= speling <= SPELING + 0.02,
              f"gat r {straal:.3f}, pen r {r_pen:.3f}, diepte {diepte:.2f}")
+        if g.get("vorm") == "D":  # #695: the flat of a D-hole keeps the same clearance as the arc
+            vlak = gat_vlak(ob, g)
+            doel = 0.35 * g["pen_d"] + SPELING
+            stap(f"{naam} stuk {ob['sj_stuk']}: D-gat vlakke kant op {doel:.2f} mm", vlak is not None and
+                 doel - 0.005 <= vlak <= doel + 0.02, f"gemeten {vlak}")
         sleutel = (round(g["p"][0], 3), round(g["p"][1], 3), round(g["p"][2], 3))
         per_snede.setdefault(sleutel, []).append((diepte, g["pen_d"]))
     for sleutel, lijst_d in per_snede.items():
@@ -85,6 +91,13 @@ def toets_stukken(naam, verwacht_pennen=True):
     for (r, ln) in pen_lijst:
         if not any(abs(r - g["pen_d"] / 2) < 0.01 for _o, g in alle_gaten):
             stap(f"{naam}: pen r {r:.3f} hoort bij een gat", False)
+    # #695: as many D-pins as D-hole pairs, and as many round pins as round pairs
+    d_paren = sum(1 for _o, g in alle_gaten if g.get("vorm") == "D") // 2
+    d_pennen = [v for po in pen_objecten() if po.get("sj_pen_vorm") == "D" for v in pen_vormen(po)]
+    stap(f"{naam}: aantal D-pennen gelijk aan de D-gatenparen", len(d_pennen) == d_paren,
+         f"{len(d_pennen)} D-pennen, {d_paren} paren")
+    for (r, vlak) in d_pennen:
+        stap(f"{naam}: D-pen vlakke kant op 0,35 x d", abs(vlak - 0.7 * r) < 0.01, f"r {r:.3f}, vlak {vlak:.3f}")
     # numbers: one on every cut face the piece shares with a neighbor (keuring M3), each really engraved
     for ob in lijst:
         lbs = labels(ob)
@@ -287,7 +300,7 @@ def main():
     for naam, f in (("buis", te_klein), ("extra", lambda: toetsen_extra.alles(model, uitmap)),
                     ("passing", lambda: toetsen_passing.alles(uitmap)), ("vrij", lambda: toetsen_vrij.alles(uitmap)),
                     ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)), ("band", lambda: toetsen_vrij.band(uitmap)),
-                    ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)),
+                    ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)), ("dpen", lambda: toetsen_dpen.alles(uitmap)),
                     ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap))):
         try:
             f()

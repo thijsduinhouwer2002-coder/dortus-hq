@@ -290,12 +290,13 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     if pennen:
         pts = np.array([tuple(v.co) for s in alle for v in s.data.vertices]) / u
         x = float(pts[:, 0].max()) + 20.0
-        for d, aantal in pennen:
-            pob, breed = splitsen.pennen_object(f"Pins {d:g} mm x{aantal} (free cut {nr_a}-{nr_b})", d, aantal,
+        for d, vorm, aantal in pennen:
+            pob, breed = splitsen.pennen_object(f"{splitsen.pen_naam(d, aantal, vorm)} (free cut {nr_a}-{nr_b})", d, aantal,
                                                 inst.pen_lengte_mm, (x, float(pts[:, 1].max()) + 20.0,
-                                                                     float(pts[:, 2].min())), u, col)
+                                                                     float(pts[:, 2].min())), u, col, vorm)
             pob["sj_pennen"] = aantal
             pob["sj_pen_d"] = d
+            pob["sj_pen_vorm"] = vorm
             pob["sj_pen_lengte"] = inst.pen_lengte_mm
             x += breed + 10.0
     splitsen.weg(stuk)
@@ -307,7 +308,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     a_ob.name = f"Piece {nr_a:02d}"
     if meldingen:
         inst.meldingen = "\n".join(([inst.meldingen] if inst.meldingen else []) + meldingen)
-    return a_ob, b_ob, pob, sum(n for _d, n in pennen)
+    return a_ob, b_ob, pob, sum(n for _d, _v, n in pennen)
 
 
 def zet_vlak(context, stuk, R, o, a, b, snede=None):

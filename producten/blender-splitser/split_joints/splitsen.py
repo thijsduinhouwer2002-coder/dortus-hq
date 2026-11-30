@@ -11,7 +11,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-from . import controle, kleuren, plan, snedes, uit_elkaar, verbind_3d, vormen
+from . import controle, kleuren, plan, snedes, uit_elkaar, verbind_3d, verbinders, vormen
 from . import volgorde as volgorde_mod
 from .eigenschappen import bed, eenheid_per_mm, maat_mm, verbind_opties
 from .gesloten import foute_randen, is_gesloten
@@ -225,7 +225,7 @@ def nieuwe_collectie(naam, scene):
 def gat_object(naam, gaten, u, col):
     bm = bmesh.new()
     for g in gaten:
-        vormen.gat_bmesh(bm, g["p"], g["as"], g["r_gat"], g["diepte"], u)
+        vormen.gat_bmesh(bm, g["p"], g["as"], g["r_gat"], g["diepte"], u, g.get("vlak"), g.get("vlak_as"))
     me = bpy.data.meshes.new(naam)
     bm.to_mesh(me)
     bm.free()
@@ -259,15 +259,21 @@ def label_object(naam, labels, diepte, u, col, meldingen):
     return ob
 
 
-def pennen_object(naam, d, aantal, lengte, voet_mm, u, col):
-    """All pins of one diameter standing on a small grid, ready to print in one go."""
+def pen_naam(d, aantal, vorm="rond"):
+    """Name of a pin plate: "Pins 5 mm x6", or "D-pins 5 mm x2" for pins with a flat side."""
+    return f"{'D-pins' if vorm == 'D' else 'Pins'} {d:g} mm x{aantal}"
+
+
+def pennen_object(naam, d, aantal, lengte, voet_mm, u, col, vorm="rond"):
+    """All pins of one diameter (and shape) standing on a small grid, ready to print in one go."""
+    vlak = verbinders.d_vlak_pen(d) if vorm == "D" else None
     bm = bmesh.new()
     kol = max(1, int(aantal ** 0.5 + 0.999))
     stap = d + 4.0
     for k in range(aantal):
         x = voet_mm[0] + (k % kol) * stap
         y = voet_mm[1] + (k // kol) * stap
-        vormen.pen_bmesh(bm, (x, y, voet_mm[2]), d, lengte, u)
+        vormen.pen_bmesh(bm, (x, y, voet_mm[2]), d, lengte, u, vlak)
     me = bpy.data.meshes.new(naam)
     bm.to_mesh(me)
     bm.free()
@@ -403,10 +409,12 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             weg(o)
         bpy.data.collections.remove(hulp)
         x = hi[0] + 20.0
-        for d, aantal in pennen:
-            pob, breed = pennen_object(f"Pins {d:g} mm x{aantal}", d, aantal, inst.pen_lengte_mm, (x, lo[1], lo[2]), u, col)
+        for d, vorm, aantal in pennen:
+            pob, breed = pennen_object(pen_naam(d, aantal, vorm), d, aantal, inst.pen_lengte_mm, (x, lo[1], lo[2]), u,
+                                       col, vorm)
             pob["sj_pennen"] = aantal
             pob["sj_pen_d"] = d
+            pob["sj_pen_vorm"] = vorm
             pob["sj_pen_lengte"] = inst.pen_lengte_mm
             controle.kleur(pob, "groen")
             x += breed + 10.0
@@ -433,7 +441,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             n_mag = sum(len(gaten.get(ijk, [])) for ijk in volgorde)
             tekst = f"{len(stukken)} pieces, holes for {n_mag} magnets of {inst.magneet} mm"
         else:
-            tekst = f"{len(stukken)} pieces, {sum(a for _d, a in pennen)} pins"
+            tekst = f"{len(stukken)} pieces, {sum(a for _d, _v, a in pennen)} pins"
         tekst += f", {rood} need attention" if rood else ", all fit"
         if meldingen:
             tekst += f". {len(meldingen)} notes in the panel"
