@@ -4,6 +4,56 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 7: draagbare grote prints (cosplayhelmen, maskers, protogen- en fursuitkoppen) als STL, al in bedpassende delen gesneden met Click Cuts (ma 30 nov, run ±22:55 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: een helm of kop is te groot voor een gewoon printbed, dus wie hem print moet hem in delen snijden; wij verkopen hem kant-en-klaar gesneden (Click Cuts), met pennen en passende naden. Maar betaald verkoopt dit bijna niet: op Printables hebben 215 van 225 betaalde cosplay-, protogen- en fursuitmodellen **nul makes** (samen 22 makes), en alles wat wel loopt is fan-art van een bekend merk (Star Wars, Marvel, Dark Souls). Dat mogen wij niet verkopen. Eigen ontwerpen halen een mediaan van 31 downloads, gratis. Geen beeldhouwer, geen printer (een helm moet passen op een hoofd, dat wil een koper op een foto zien), en geen kanaal naar cosplayers.
+
+Waarom deze kans: Zoeker 1 schreef in kans 4 als bijvangst "cosplayers betalen voor gereedschap, wie een helm print moet hem in delen snijden: dat is Click Cuts". Kans 3 (Click Cuts als webtool) keek naar het gereedschap; dit keek naar het andere eind: de bestanden zelf verkopen. Niet eerder onderzocht in `onderzoek/verkenner/`, `kansen.md` of `kansen-2.md` (grep op cosplay, protogen, fursuit, helmet: alleen die bijvangst en de Armorsmith-meting van Zoeker 1).
+
+### Hoe gemeten (GEZIEN, 30 nov ±22:55 tot 23:20 NL)
+- Gumroad-zoek-API (`gumroad.com/products/search`, alle pagina's) met 16 zoektermen (cosplay stl, helmet stl, cosplay helmet, cosplay armor stl, wearable stl, mask stl, props stl, protogen, protogen head, fursuit base, synth head en meer): 750 producten. Ruwe lijst: `onderzoek/zoeker/data/gumroad-cosplay-protogen-2026-11-30.tsv`.
+- Printables-API (`api.printables.com/graphql/`, searchPrints2) met 10 zoektermen, gratis (514 modellen) en met het filter `paid:paid` (225 betaalde modellen). Ruwe lijsten: `printables-cosplay-fursuit-gratis-2026-11-30.tsv` en `printables-cosplay-fursuit-betaald-2026-11-30.tsv`, script `printables-zoek-betaald-script.py`.
+- Etsy, waar fursuitkoppen en cosplaybestanden het meest verkopen (GOK), geeft 403 met curl (zie kans 1); niet omzeild. Dat is een gat in dit bewijs.
+
+### De vraag
+- **Gratis is er veel vraag, maar naar merken (GEZIEN, Printables):** de top 6 gratis draagbare modellen zijn allemaal fan-art: Mandalorian-pak 12.049 downloads, Darth Vader-helm 11.319, Clone trooper-helm 10.820, Dr Doom-masker 7.134, Iron Man-helm 6.101 (scharnierend). Het beste eigen ontwerp: Oni Mask Sculpt 4.710 (Abel Cano Montero, nov 2024). Van 144 draagbare modellen uit 2026 is de mediaan **31 downloads** (Printables in het algemeen 11; skeletten uit kans 5: 233).
+- **Betaald nauwelijks (GEZIEN, Printables):** 225 betaalde modellen in deze zoektermen, 215 met 0 makes, samen 22 makes. De beste: Wearable Close Helmet (ridderhelm 16e eeuw, $14, 8 makes, 459 likes, aug 2025) en Chainsaw Man Denji-helm ($13,30, 6 makes). ABYSS ART STUDIO verkoopt complete harnassen van $27 tot $77 (Dark Souls, Berserk, Diablo, allemaal "fan art"), 0 makes. Protogen betaald: 3 modellen; fursuit betaald: 17.
+- **Gumroad (GEZIEN):** betaalde draagbare printbestanden met 10+ ratings: 5, en alle 5 merkfiguren: Wicked x Uncle Jessy Magneto-helm $10 (49 ratings; Wicked heeft een licentie van Marvel), Star Lord-pakket $30 (18), Professor X-helm $20 (16), NYMPHA Lucy (Elfen Lied) $20 (18), Dark Fire Designs Bounty Hunting Hermit $7 (15). Wat bij cosplay echt verkoopt op Gumroad zijn geen STL's: Lost Wax foampatronen (bundel $34,99, 636 ratings) en Armorsmith Designer ($40, 566).
+- **Protogen- en fursuitkoppen (GEZIEN):** een eigen soort waar geen merk op zit, dus vrij te maken. Maar de printbare koppen zijn gratis: Coela Can't! zet 5 protogens gratis op Gumroad (24, 17, 10, 5, 5 ratings), b0xcat "Protogen head (3d files)" gratis (86 ratings), KOINU reference base gratis (179). Betaald: Snowkat SK3 Protogen $25, 0 ratings; Muridae-kop $12,20, Chimereon-kop $10, beide 0. Op Printables: Tioh zet sinds 2021 tientallen fursuitkoppen gratis neer (beste 1.521 downloads). Het geld in protogens zit in VRChat-avatars (NKD Protogen $40, 362 ratings), niet in printbestanden.
+
+### Het aanbod (de 3 sterkste)
+- **Wicked (wickedcomputers)**: licentie van Marvel, samen met Uncle Jessy (YouTube-printkanaal); Magneto $10 met 49 ratings, "Tested and ready for 3D printing" met echte prints. Een merk met licentie; daar kunnen wij niet tegenop.
+- **ABYSS ART STUDIO** (Printables, betaald): de grootste in complete harnassen, 10+ sets van $11 tot $77, laatste 20 jul 2026; samen 2 makes. Laat zien hoe weinig betaald loopt, zelfs met mooi werk.
+- **Gratis makers** (Christian: Clone troopers 10.820 en 6.916; Tioh: fursuitkoppen; Coela Can't!: protogens). Die zetten de prijs op nul.
+Alle sterke modellen hebben foto's van een echte print, vaak op een hoofd.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Al gesneden is fijn, maar de sterke modellen zijn al in delen (Iron Man "Articulated", "Split version V2" Clone trooper-helm van jaztermareal, Tioh in delen), en wie een helm print, kan zelf snijden in zijn slicer (kans 3). Wat kopers hier kiezen is het ontwerp (een bekend merk of een mooi beeldhouwwerk) en het bewijs dat hij op een hoofd past. Wij hebben geen beeldhouwer, geen AI-modellen (regel 5), geen recht op merken, en geen printer en printen niet zelf. Dat laatste weegt hier extra: een helm die niet past, is onbruikbaar.
+
+### Hoe we de kopers bereiken
+- **Geen kanaal dat past.** Cosplayers zitten op Reddit, Instagram, TikTok en conventies; furries op Twitter/X, Telegram en Discord. Wij hebben YouTube ±9.400 weergaven in totaal (GEZIEN, bord), Printables 3 modellen met 0 tot 1 download per model in de API (GEZIEN 30 nov 22:00, kans 6), Gumroad zonder Discover tot $100 omzet.
+- GOK: een eigen helm gratis op Printables haalt de mediaan van 31 downloads in een paar maanden; 1% klikt naar een betaald pakket = 0 tot 1 koper.
+
+### Bouwtijd
+GOK 1 tot 2 weken per eigen helm of kop (ontwerp of aankoop van een vrij basismodel, snijden met Click Cuts, renders, keuring). Kan binnen 2 weken, maar zonder beeldhouwer wordt het ontwerp zwak, en zonder testprint weet niemand of hij past.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals 215 van 225 betaalde modellen op Printables).
+- Midden: $25 (2 eigen helmen à $12, samen 2 verkopen; de beste betaalde ridderhelm op Printables haalde 8 makes in 15 maanden, GOK 25 tot 120 kopers bij 3 tot 15 kopers per make uit het Lucky 13-verhaal, en dat is de top).
+- Hoog: $300 (één helm slaat aan als de ridderhelm: 25 kopers × $12). Rekensom kans daarop: 1 van 225 betaalde modellen haalde dit, dus GOK onder 1%.
+
+### Stopregel
+Onderuit door twee feiten: wat verkoopt is fan-art van merken (mogen wij niet), en betaald heeft 96% nul makes. Opnieuw alleen als (a) Etsy te meten blijkt en daar eigen, merkvrije fursuitkoppen of helmen aantoonbaar verkopen (honderden verkopen per winkel, met link), én (b) er een testprint komt (besluit Thijs, `commercie/blender-click-joints/echte-print-2026-11-20.md`). Beide nodig.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de etalage van Click Cuts:** een gratis, merkvrij draagbaar model (bijvoorbeeld een vrije ridderhelm) dat met Click Cuts in delen is gesneden, op ons Printables-account met "gesneden met Click Cuts" en een link, laat precies zien wat Click Cuts doet. Draagbare modellen halen in 2026 een mediaan van 31 downloads tegen 11 gewoon; minder dan een skelet (233), dus voor bereik is kans 5 sterker. Pas zinvol als `marketing/STOP` eraf is.
+- **Voor de lat van Click Cuts:** de Iron Man-helm met 6.101 downloads heet "Articulated, Wearable": scharnierende delen in een draagbaar model. Dat is waar Click Cuts (snijden) en Click Joints (scharnieren) samenkomen. Niet nagegaan of een van beide dat al kan.
+- Wicked werkt met Uncle Jessy (YouTube) om bestanden te verkopen: een printkanaal als verkoopkanaal. Voor als we ooit een YouTuber met printer zoeken; geld of benaderen ligt bij Thijs.
+
+Bronnen: Gumroad-zoek-API `gumroad.com/products/search` (16 zoektermen), Printables-API `api.printables.com/graphql/` (searchPrints2, gratis en `paid:paid`), Patreon campagne-API (Tioh, snowkat, arkoss: geen campagne gevonden); alles met curl gelezen op 30 nov ±22:55 tot 23:20 NL. Etsy gaf 403; niet omzeild.
+
+---
+
 ## Kans 6: meedoen aan de wedstrijden van Printables met beweegbare figuren uit Click Joints Pro, voor bereik en een kans op een printer (ma 30 nov, run ±21:55 NL)
 
 **Cijfer: 3 van 10.** Nee als geldkans: een wedstrijd levert geen contant geld op, alleen een printer (1e plek) of Prusameters (filamenttegoed). Toch het bekijken waard, want de prijs is precies wat ons bij kans 1, 4 en 5 tegenhield: een printer. Printables hield in 2026 al 39 wedstrijden, mediaan 234 inzendingen, en bij minstens 18 daarvan was de 1e prijs een Prusa-printer. Maar bijna elke winnaar print zelf en laat dat zien, de jury weegt "printbaarheid" mee, en zonder printer staan wij met alleen renders achteraan.
