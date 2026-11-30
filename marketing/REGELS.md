@@ -5,7 +5,7 @@
 > **Lat voor elk filmpje (Thijs 24 nov 18:00):** niets online zonder de stem van Max (ElevenLabs, opgenomen door de hoofdchat) en zonder een eerste beeld dat eruitziet als "een mooi stuk techniek" (groot in beeld, geen lege grijze ruimte, geen MakeHuman-figuur). De keurder kijkt het eerste beeld groot en vraagt: zou ik stoppen met scrollen? Nee = rood.
 
 
-> **TikTok staat stil (Thijs 24 nov 17:50: "kut tiktoks die niemand kijkt").** Plan geen TikTok in en maak geen TikTok-concepten tot de hoofdchat deze regel weghaalt. De 3 geplande TikToks (24, 25, 27 nov) zijn door de hoofdchat op concept (draft) gezet in Metricool. TikTok komt pas terug met filmpjes die op YouTube al bewezen goed lopen (Regisseur, stem Max), en alleen na keuring. Lange YouTube-video's gaan gewoon door.
+> **TikTok weer aan (Thijs 30 nov 20:56: "ja", na stil sinds 24 nov).** De Maker zet de gekeurde YouTube Shorts (status klaar om te plaatsen, groen of gekeurd, eerste beeld GESLAAGD) ook op TikTok @dortusstudio, hooguit 1 per dag, met de vaste TikTok-regels hieronder (dortus.com/tt, geen link, geen eerste reactie). Eerst de Shorts die op YouTube het best liepen (sale-Short zvXOQ5GpgF4 1.282, Click Cuts-Short lpwzHKMwZ-s 562, GEZIEN 30 nov). De stopregel voor TikTok telt vanaf ma 14 dec in plaats van 1 dec, zodat de nieuwe reeks twee weken krijgt. Lange YouTube-video's gaan gewoon door.
 
 
 Gemaakt 19 nov 2026 door een bouwer, volgens de keuring van 19 nov (`platformen/ideeen/marketing-tak-2026-11-19/KEURING.md`), het ontwerp van onderzoeker B (`B-ontwerp.md`, run 5 tot 7) en de keuring van deze opzet (`marketing/KEURING.md`). Wie deze regels wil veranderen: een regel onderaan `organisatie/besluiten.md` en een bericht aan de hoofdchat.
@@ -117,7 +117,7 @@ Metricool Free: **20 posts per maand voor het hele merk** (alle kanalen samen, G
 - **Reserve:** alleen voor spoed, op besluit van de hoofdchat (een mislukte post opnieuw, een Cyber Sale-post na oranje, een Short).
 
 ## Stopregel (staat ook als stap in de Maker-opdracht)
-- **TikTok Click Joints, vanaf di 1 dec 2026:** staat er geen TikTok met meer dan 1.000 weergaven en gemiddeld meer dan 5 seconden kijktijd, dan plant de Maker geen TikTok meer in en meldt hij het de hoofdchat. Het TikTok-deel van het quotum van december gaat dan naar lange YouTube-video's of een andere vorm, op besluit van de hoofdchat. Nulmeting: onze beste TikTok staat op 305 weergaven (GEZIEN, keuring 19 nov 07:15 UTC, video 7709157242309774625).
+- **TikTok Click Joints, vanaf ma 14 dec 2026 (verschoven, Thijs 30 nov 20:56):** staat er geen TikTok met meer dan 1.000 weergaven en gemiddeld meer dan 5 seconden kijktijd, dan plant de Maker geen TikTok meer in en meldt hij het de hoofdchat. Het TikTok-deel van het quotum van december gaat dan naar lange YouTube-video's of een andere vorm, op besluit van de hoofdchat. Nulmeting: onze beste TikTok staat op 305 weergaven (GEZIEN, keuring 19 nov 07:15 UTC, video 7709157242309774625).
 - **Geld:** 14 dagen achter elkaar posts zonder één verkoop van Pro (Gumroad, uit `organisatie/scorebord.md`): melden in het dagrapport en aan de hoofdchat; de hoofdchat kiest een andere vorm.
 - **Noodrem:** `marketing/STOP` (mag Thijs of de hoofdchat aanmaken) zet de hele tak stil. Mislukt een post of komt er een klacht: de hoofdchat haalt hem weg en meldt het Thijs.
 
