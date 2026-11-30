@@ -280,3 +280,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 30 nov 2026 02:39 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 30 nov 2026 ±04:12 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van f893c68..6084c38: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-6084c38.md`. Moet en kan: **Moet** 1. Deel C zit onder de 8 en is niet naast een concurrent gelegd. Dat is verplicht bij alles wat een klant ziet. Daan moet de tagline naast die van Cleave en Cut Flex leggen. Zijn er twee alternatieven, dan beslist hij welke het wordt (bijvoorbeeld "Make articulated, poseable 3D print figures: ball joints and bend range", mits die binnen 64 tekens blijft). **Kan** 1. Pas het stap-label in `toets_zips.py` aan, zodat duidelijk is dat de pin sinds 0.1.3 een nieuwere stand dan 014172e volgt. 2. Zet bij de zoekclaim in het commentaar een bron (GEZIEN, DERDEN of GOK) en meet of de nieuwe woo Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
