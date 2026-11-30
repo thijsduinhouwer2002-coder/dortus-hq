@@ -137,6 +137,13 @@ func _init() -> void:
 		var m: Dictionary = H2.maten(120, sc[0], sc[1])
 		ok(m.spel_h == 120 and m.venster_h == 120 * sc[0] and m.breed == 1920 and H2.lagen_in_beeld(m.spel_h) == 3,
 			"schaal %d op %s: 120 spelpx, venster %d, breed %d, %d lagen in beeld" % [sc[0], sc[1], m.venster_h, m.breed, H2.lagen_in_beeld(m.spel_h)])
+	# standaard groter (#687): op 1080 schaal 2, dus 240 schermpx (Rusty ±290); de maat past altijd op het scherm
+	for ss in [[720, 1], [768, 1], [1080, 2], [1200, 2], [1440, 3], [2160, 4]]:
+		var sc: int = H2.standaard_schaal(ss[0])
+		var mm: Dictionary = H2.maten(216, sc, Vector2i(1920, ss[0]))
+		ok(sc == ss[1] and mm.venster_h <= ss[0] / 2, "scherm %d hoog: standaard schaal %d, strook 120 is %d schermpx, Height 216 past (%d)" % [ss[0], sc, 120 * sc, mm.venster_h])
+	var m1080: Dictionary = H2.maten(120, H2.standaard_schaal(1080), Vector2i(1920, 1080))
+	ok(m1080.venster_h == 240 and m1080.breed == 960 and m1080.spel_h == 120, "1080p: venster 240, 960 spelpx breed, 120 spelpx hoog")
 	var klein: Dictionary = H2.maten(240, 3, Vector2i(1280, 720))
 	ok(klein.venster_h <= 360 and klein.spel_h == 240, "te grote schaal op een klein scherm gaat omlaag (schaal %d)" % klein.schaal)
 	ok(H2.lagen_in_beeld(96) == 2 and H2.lagen_in_beeld(240) == 5, "96 spelpx 2 lagen, 240 spelpx 5 lagen")

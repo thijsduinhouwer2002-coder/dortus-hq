@@ -6,7 +6,7 @@
 # Retro: tekenen op breedte x spel_h spelpixels en vergroten met een heel getal (rekstand viewport), figuren op hele px.
 # Startargumenten na "--": hoogte=120 (120, 168 of 216 spelpixels = 2, 3 of 4 verdiepingen in beeld; andere getallen
 # gaan naar de dichtstbijzijnde; het venster is hoogte x schaal) duur=<s> log=<pad> zaad=<n>
-# film=1 schaal=<n> fps=<n> toetsproef=1 (Gloop staat stil tot de besturen-stand, voor de Windows-run van #401)
+# film=1 schaal=<n> (zonder: 1 per 540 schermpx, op 1080 dus 2, #687) fps=<n> toetsproef=1 (Gloop staat stil tot de besturen-stand, voor de Windows-run van #401)
 extends Node2D
 
 const KAART := preload("res://hol2/kaart.gd")
@@ -110,7 +110,7 @@ func _ready() -> void:
 	_lees_argumenten()
 	var scherm := DisplayServer.screen_get_usable_rect()
 	if schaal == 0:
-		schaal = maxi(1, int(round(DisplayServer.screen_get_size().y / 1080.0)))
+		schaal = standaard_schaal(DisplayServer.screen_get_size().y)
 	var m := maten(hoogte, schaal, scherm.size)
 	schaal = m.schaal
 	breed = m.breed
@@ -200,6 +200,12 @@ static func maten(h: int, s: int, scherm: Vector2i) -> Dictionary:
 		s -= 1
 	return {"schaal": s, "spel_h": h, "venster_h": h * s, "breed": int(scherm.x / s),
 		"n_verd": maxi(3, int(ceil((h - 26) / 48.0)) + 1)}
+
+# Zonder schaal=<n> (#687, Thijs 30 nov "aan de kleine kant"): een schaal per 540 schermpx hoogte, dus op 1080
+# schaal 2 en een strook van 240 schermpx (Rusty ±290, GEZIEN in organisatie/lat/hats.md). Gloop, helden en kamers
+# groeien mee, het hol in beeld blijft gelijk. Kleiner: startargument schaal=1 (120 schermpx, zoals tot nu).
+static func standaard_schaal(scherm_h: int) -> int:
+	return maxi(1, int(round(scherm_h / 540.0)))
 
 # Height kiest het aantal verdiepingen: 120, 168 of 216 spelpx (tuin plus 2, 3 of 4 verdiepingen). Een ander getal
 # (een oud startargument zoals 96 of 240) gaat naar de dichtstbijzijnde.

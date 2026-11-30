@@ -4,13 +4,15 @@ Dit is een proef om te voelen, niet het spel. Je save van het gewone spel blijft
 zoals hij is; de proef bewaart niets.
 
 Wat is nieuw
-- Alles is kleiner, dus het hol is groter: een tuin, verdieping 1 en verdieping 2
-  in een strook van 120 px. Gloop is 20 px, helden 16 px.
+- Een tuin, verdieping 1 en verdieping 2 in één strook. Op een scherm van
+  1920x1080 is die strook 240 px hoog (ongeveer zo groot als Rusty's Retirement);
+  Gloop, helden en kamers zijn mee gegroeid. Te groot? Maak een snelkoppeling met
+  als doel HetHol.exe -- schaal=1 (120 px, alles half zo groot).
 - Muiswiel boven het hol: schuif naar beneden naar verdieping 3. Geen wiel?
   De pijltjes rechtsonder doen hetzelfde. Na 10 s zonder muis schuift het
   beeld vanzelf terug.
 - Meer verdiepingen in beeld: maak een snelkoppeling met als doel
-  HetHol.exe -- hoogte=168 (3 verdiepingen) of -- hoogte=216 (4). Alles blijft even klein; je ziet alleen meer hol.
+  HetHol.exe -- hoogte=168 (3 verdiepingen) of -- hoogte=216 (4). Alles blijft even groot; je ziet alleen meer hol.
 - Klik ergens in het hol: Gloop loopt erheen, via de ladders.
 - Muis bij Gloop: hij blijft staan en kijkt je aan.
 - Klik op het knopje met de vier pijltjes, links van goud: besturen.
