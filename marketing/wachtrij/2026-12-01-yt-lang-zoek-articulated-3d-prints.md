@@ -26,7 +26,7 @@ How to make articulated 3D prints in Blender, the short answer: cut the model wh
 
 In this video we do it on a rigged figure with Click Joints Pro 1.1. One button (Figure from rig) cuts the figure at every joint: a hinge with an end stop at elbows and knees, a ball joint at shoulders, hips and neck. Next to each joint you see how far it bends, in degrees. Exploded view shows every part before you print, clearance is 0.2 mm by default, and every part exports as STL or 3MF.
 
-Measured in Blender, not print tested by us yet. Print a test joint first, every printer is different. Recorded in Blender 5.3 with the add-on itself, on a MakeHuman figure (CC0) with a simple 20-bone rig. Works best on figures with separate arms and legs, about 200 mm tall or more.
+Measured in Blender. Print a test joint first, every printer is different. Recorded in Blender 5.3 with the add-on itself, on a MakeHuman figure (CC0) with a simple 20-bone rig. Works best on figures with separate arms and legs, about 200 mm tall or more.
 
 0:00 The short answer
 0:12 Cut where it bends
