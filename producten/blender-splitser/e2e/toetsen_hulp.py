@@ -56,8 +56,8 @@ def video(uitmap=None):
     h = importlib.import_module("bl_ext.user_default.click_cuts.hulp")
     p = importlib.import_module("bl_ext.user_default.click_cuts.paneel")
     stap("video: link is onze Short van Draw cut", h.VIDEO_DRAW_CUT == KORT, h.VIDEO_DRAW_CUT)
-    stap("video: knoptip zegt wat het is", bpy.types.SPLIT_JOINTS_OT_video_draw_cut.bl_description
-         == "Watch Draw cut (short video)")
+    tip = bpy.ops.split_joints.video_draw_cut.get_rna_type().description
+    stap("video: knoptip zegt wat het is", tip == "Watch Draw cut (short video)", tip)
     gezien = []
     oud = h.open_link
     h.open_link = gezien.append  # fake: no browser, no network in the test
