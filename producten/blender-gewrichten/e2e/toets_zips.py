@@ -60,8 +60,11 @@ for n in namen:
 # Opnieuw 25 nov (Bram, issue 100): meld.py vraagt pas na een export, en niet meer na een klik op de winkel (merkje in de
 # gebruikersmap van de extensie), met een kruisje "Don't ask again". Geen netwerk vanzelf, nergens de betaalde versie.
 # Opnieuw 26 nov (Olaf, issue 115): manifest naar 0.1.2, tagline en tag Sculpt uit de gekeurde tak claude/blender-0.1.2b. Geen Pro-regel in de extensions-zip (regels 6.1 en 6.3), die zit alleen in de direct-zip.
+# Opnieuw 30 nov (Bram, issue 593): cursor_lid.py komt uit betaald/ naar het gratis deel (docstring zonder verwijzing naar de
+# betaalde versie); gewricht.py schuift een cursor op de huid (Shift + rechtsklik) naar het midden van het lid. Gaat mee in gratis 0.1.4.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
+    "cursor_lid.py": "da45c0c843a9efc87e3898c9e1c45dd74ab84ffcfa4dfdb76a5a58bc041180ac",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
     "blender_manifest.toml": "fc806d2d6ffd931b0f989469c4d4150129a12805f7e4932dfa2fe21501772525",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
@@ -69,7 +72,7 @@ GEKEURD = {
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
     "gesloten.py": "b1ef9a537c311735387be2b0c9a7eaac18f0d518de3a83b9aab393df17d65902",
     "een_lid.py": "354b26d7ddf7e4fc3b44e95e1f8498bf7861700123bba5d34f9841d24d0f1f2a",
-    "gewricht.py": "4762e9be3bda78faf36794fca1207798a47723829e7c9ec13d1c07444d202ce5",
+    "gewricht.py": "15f69fcb3884feabc8cb028e987a6762a69f6beb88ffec679cf55724db759117",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",

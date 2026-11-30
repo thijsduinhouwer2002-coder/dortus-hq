@@ -1,18 +1,18 @@
-"""Pro 1.2.7: scharnier na Shift + rechtsklik (melding Regisseur 24 nov, opname clip 3).
+"""Cursor op de huid naar het midden van het lid (Shift + rechtsklik).
 
 Shift + rechtsklik zet de 3D-cursor op de huid, met de standaard keymap gedraaid naar de kijker (orientation VIEW):
-de Z-as van de cursor wijst dan langs de kijkrichting. Met as-bron View direction gaf dat "Look at the joint from
-the side" (lidas langs de kijkrichting) en met een rechte cursor "Too thin" (punt op de huid, breedte bijna 0).
+de Z-as van de cursor wijst dan langs de kijkrichting. Op de huid is het lid voor een gewricht bijna 0 mm breed
+("Too thin here"), en een lidas langs de kijkrichting snijdt het figuur van voor naar achter.
 
 Hier twee stappen, alleen voor die gevallen:
-1. lid_uit_vorm: ligt de cursor-Z binnen 30 graden van de kijkrichting, dan schatten we de lidas uit het figuur.
+1. lid_uit_vorm: ligt de lidas binnen 30 graden van de kijkrichting, dan schatten we de lidas uit het figuur.
    In het vlak van het scherm door het punt meten we de breedte in 36 richtingen; het lid loopt dwars op de
    smalste. De smalste richting is plaatselijk (de doorsnede van de knie); de langste kan een voet of romp raken.
 2. naar_midden: ligt het punt op de huid (binnen RAND_MM), dan schuift het naar het midden van de doorsnede
    loodrecht op het lid: eerst langs de kijkrichting (voorkant en achterkant), dan dwars daarop.
 Alleen als het punt op de huid ligt (het kenmerk van Shift + rechtsklik). Een cursor binnen het figuur blijft zoals
-hij was, ook de weigering bij een lidas langs de kijkrichting (toetsen_kijk): rig.py, de presets uit scripts en de
-e2e zetten de cursor zelf binnen het lid. Met as-bron Cursor verandert er niets."""
+hij was: scripts en de e2e zetten de cursor zelf binnen het lid. Zonder kijkrichting verandert er niets.
+Gebruikt door gewricht.py (Place joint, sinds 0.1.4) en door de scharnier-operator."""
 import math
 
 from mathutils import Vector
