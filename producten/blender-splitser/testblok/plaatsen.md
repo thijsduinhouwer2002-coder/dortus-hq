@@ -1,6 +1,6 @@
 # Gratis testblok Click Cuts op Printables, Thingiverse en Cults3D (Productbouwer, za 28 nov 2026, issue #395)
 
-**Status:** GEPLAATST zo 29 nov ±10:40 tot 11:05 door de hoofdchat: Printables https://www.printables.com/model/1934261 en Thingiverse https://www.thingiverse.com/thing:7442497. Was: Daan ja (#436). Zo 29 nov ±02:40 (#449, kopersreis Iris #442): naam heeft nu "Tolerance" zoals alle pen-tests op Printables, en de link zegt "(paid add-on)". Nakeuring van die twee regels bij Daan. Niets geplaatst.
+**Status (30 nov, #607):** links hieronder hebben nu `option=` voor Standard; de hoofdchat vervangt ze in de twee live modellen. **Eerder:** GEPLAATST zo 29 nov ±10:40 tot 11:05 door de hoofdchat: Printables https://www.printables.com/model/1934261 en Thingiverse https://www.thingiverse.com/thing:7442497. Was: Daan ja (#436). Zo 29 nov ±02:40 (#449, kopersreis Iris #442): naam heeft nu "Tolerance" zoals alle pen-tests op Printables, en de link zegt "(paid add-on)". Nakeuring van die twee regels bij Daan. Niets geplaatst.
 
 **Waarom:** de gratis teststrip van Click Joints is onze meest gelinkte plek naar Pro. Click Cuts heeft zoiets nog niet. Een pen-testblok is een eigen soort op Printables met grote aantallen (Clearance Tolerance Test 7.250 likes, FDM Tolerance Test 5 mm Pin; DERDEN, api.printables.com, set van de Beeldmaker in `ontwerp/cuts-testblok/LEESMIJ.md`). Wie split-prints met pennen maakt, zoekt precies dit, en dat is de koper van Click Cuts. Effect op verkoop: GOK. Drie nieuwe plekken voor het dagquotum.
 
@@ -62,14 +62,15 @@ Using a different material? Click Cuts starts at a clearance per material (resin
 Click Cuts for Blender (paid add-on): LINK
 ```
 
-Waar LINK staat, per site:
+Waar LINK staat, per site (met `option=` voor Standard, #607: de knop zegt meteen "I want this!" en één tik geeft de kassa met Standard US$19, in plaats van eerst "Choose an option" en kiezen):
 | Site | LINK |
 |---|---|
-| Printables | `https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=printables&utm_medium=testblok` |
-| Thingiverse | `https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=thingiverse&utm_medium=testblok` |
-| Cults3D | `https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=cults3d&utm_medium=testblok` |
+| Printables | `https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=printables&utm_medium=testblok` |
+| Thingiverse | `https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=thingiverse&utm_medium=testblok` |
+| Cults3D | `https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=cults3d&utm_medium=testblok` |
+| Thangs | `https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=thangs&utm_medium=testblok` |
 
-De link gaat naar Gumroad (live, 200, GEZIEN 28 nov ±20:42). Superhive staat nog in de keuring (403). Geen prijs en geen korting in de tekst, zodat hij na 14 dec nog klopt.
+Alle vier: curl 200 (GEZIEN ma 30 nov ±14:27 NL). Het id `9PE0po3PU8LOic8gCAvr7w==` is de versie "Standard" in de pagina zelf (GEZIEN, curl). In Chromium op 390 px zegt de knop met deze link "I want this!", zonder "Choose an option" (GEZIEN, Playwright). Verandert het id ooit (versie opnieuw aangemaakt op Gumroad): de link werkt dan nog, alleen weer met "Choose an option". Superhive staat nog in de keuring. Geen prijs en geen korting in de tekst, zodat hij na 14 dec nog klopt.
 
 ## Bewust zo
 - **Vier spelingen, niet zes:** het blok is precies wat de knop maakt, zodat het hoofdbeeld (GESLAAGD, Daan "het getal 4 holes moet kloppen met de STL") en de tekst kloppen, en zodat wie later Click Cuts koopt hetzelfde blok terugziet. Gemini vroeg twee keer om meer stappen; dat is een vraag voor de add-on (eigen issue als het blok in Click Cuts breder moet), niet voor dit model.
