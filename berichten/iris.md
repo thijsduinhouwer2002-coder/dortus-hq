@@ -264,3 +264,6 @@ Printables 1934261 na 22 uur nog niet in de zoek, 0 downloads, AI-vinkje aan (GE
 
 ## 30 nov 2026 ±07:20 NL, Iris (eigen logboek): kopersreis telefoon sale-Short tot kassa (#610, dicht)
 iPhone 13 met echte tikken: 5 tikken plus 13 tekens typen van Short tot kassa, vanaf /yt 4; met `option=` 2 (GEZIEN). Kassa geeft US$14.25 goed, /yt zegt nog $19 (#572). Short nog zonder Related video (GEZIEN). Nieuw: #615 (voorkeuze en utm), #616 (Subscribe-blok, oude omslag in kassa). Verslag `producten/blender-gewrichten/kopersreis-telefoon.md`.
+
+## 30 nov 2026 ±09:30 NL, Iris (eigen logboek): Hol 2.0 proef 89f987b, eigen stuk per kamer (#623)
+Leuk 8, duidelijk 8, aandacht 8, mooi 8 op ware maat en 2x (GOK; was mooi 7 op ware maat), 0 SCRIPT ERROR, 120 beelden per 10 s (GEZIEN). Kamers lezen op 1x als verschillende kamers, vleermuizen zichtbaar (GEZIEN). Rest: dubbele donkere roosters in 10 van 14 kamers, kale aarde, zwarte band boven het gras. Blinde test `hats-speelscherm-hol2-89f987b` met een inzoomversie gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-30-hol2-89f987b-eigen-stuk.md`.

@@ -1,0 +1,47 @@
+0.0 HOL2 gloop wandelen (plek vloer)
+0.0 HOL2 gloop venster x=3524 y=216
+0.0 HOL2 stuurknop venster x=3674 y=24
+0.0 HOL2 start hoogte=120 schaal=2 spelpixels=1920x120 verdiepingen=3 wereld=170 venster=(3840, 240) zaad=11
+1.0 HOL2 dieper: verdieping 3 open bij 38 hoeden
+1.0 HOL2 koop luik op verdieping 1 x 177 (goud 4980)
+1.0 HOL2 koop luik op verdieping 1 x 451 (goud 4960)
+1.0 HOL2 koop luik op verdieping 1 x 453 naar niveau 2 (kans 60%) (goud 4920)
+1.0 HOL2 koop luik op verdieping 1 x 757 (goud 4900)
+1.0 HOL2 koop luik op verdieping 1 x 759 naar niveau 2 (kans 60%) (goud 4860)
+1.0 HOL2 koop luik op verdieping 1 x 759 naar niveau 3 (kans 70%) (goud 4780)
+1.0 HOL2 koop luik op verdieping 1 x 1405 (goud 4760)
+1.0 HOL2 koop stekels op verdieping 2 x 144 (goud 4725)
+1.0 HOL2 koop stekels op verdieping 2 x 457 (goud 4690)
+1.0 HOL2 koop stekels op verdieping 2 x 459 naar niveau 2 (kans 90%) (goud 4620)
+1.0 HOL2 koop stekels op verdieping 2 x 766 (goud 4585)
+1.0 HOL2 koop stekels op verdieping 2 x 768 naar niveau 2 (kans 90%) (goud 4515)
+1.0 HOL2 koop stekels op verdieping 2 x 768 naar niveau 3 (kans 95%) (goud 4375)
+1.0 HOL2 koop stekels op verdieping 2 x 1423 (goud 4340)
+1.0 HOL2 film 8b: verdieping 1 en 2 met niveau 1, 2, 3 naast elkaar
+1.0 HOL2 schuift terug naar 50
+2.1 HOL2 held Bert (held0) komt binnen via de tuin
+5.1 HOL2 keuzebordje open op verdieping 1 x 1405
+6.8 HOL2 held Lot (held1) komt binnen via de tuin
+8.1 HOL2 koop luik op verdieping 1 x 1407 naar niveau 2 (kans 60%) (goud 90)
+10.0 HOL2 beelden 120 in 10.0 s, helden 2, goud 130, muisbewegingen 0
+12.0 HOL2 klik op de troon: bordje Gloop groeien (45)
+13.2 HOL2 held Fenna (held2) komt binnen via de tuin
+15.0 HOL2 koop gloop groeit naar 22 px (goud 85)
+19.8 HOL2 held Joost (dief) komt binnen via de tuin
+20.0 HOL2 beelden 120 in 10.0 s, helden 4, goud 85, muisbewegingen 0
+24.4 HOL2 held Mira (bard) komt binnen via de tuin
+28.9 HOL2 held Kees (heks) komt binnen via de tuin
+30.0 HOL2 beelden 120 in 10.0 s, helden 6, goud 85, muisbewegingen 0
+34.2 HOL2 held Ada (ridder) komt binnen via de tuin
+39.6 HOL2 held Wout (held0) komt binnen via de tuin
+40.0 HOL2 beelden 120 in 10.0 s, helden 8, goud 85, muisbewegingen 0
+40.4 HOL2 val: Lot valt in een stekels op verdieping 2 (goud 96, hoeden 38)
+44.3 HOL2 val: Mira valt in een luik op verdieping 1 (goud 107, hoeden 38)
+45.3 HOL2 held Noor (held1) komt binnen via de tuin
+46.6 HOL2 val: Bert valt in een luik op verdieping 1 (goud 118, hoeden 39)
+50.0 HOL2 beelden 120 in 10.0 s, helden 6, goud 118, muisbewegingen 0
+51.5 HOL2 held Pim (held2) komt binnen via de tuin
+55.6 HOL2 held Saar (dief) komt binnen via de tuin
+57.7 HOL2 val: Fenna valt in een luik op verdieping 1 (goud 129, hoeden 40)
+60.0 HOL2 beelden 120 in 10.0 s, helden 7, goud 129, muisbewegingen 0
+60.0 HOL2 einde na 60 s, goud=129, hoeden=40, kopen=16, oogsten=0, verdiepingen open=3
