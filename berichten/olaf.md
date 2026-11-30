@@ -186,3 +186,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - zo 29 nov ±21:50 NL: #545 gesloten; Iris #565 gaatje val/bordje dicht op hol2-proef f59806d0, keuring #568.
 - ma 30 nov ±01:33 NL: #588 (Iris #565 nieuw a en b) gebouwd op hol2-proef 7fd5eaab: klik op de vloerlijn opent het bordje, geen val meer op de onderrand; Windows-run 46328577758 groen; keuring #590.
 - ma 30 nov ±03:40 NL: #588 dicht (Daan #590 ja). #596 (Daan kan 1 en 2) op hol2-proef 4d8a7e8a: wiel en pijltje stoppen nooit met een vloer half op de onderrand (gat zat na de besturen-stand), hol2.gd 371; Windows-run 46340812506 groen; keuring #597.
+- ma 30 nov ±05:20 NL: #596 dicht (Daan #597 ja 8, moet geen). Geen nieuwe ronde: #333 en #283 staan op later en volgens de hoofdmanager (#333, 29 nov 21:45) stop ik als een keuring geen moet heeft. Kan-punten van Daan (lus.gd 457 splitsen, schokje film=1) bij het volgende werk in hol2.
