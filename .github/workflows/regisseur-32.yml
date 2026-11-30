@@ -26,6 +26,8 @@ env:
   KOKORO_ONNX_SHA: beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a
   KOKORO_VOICES_SHA: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
   MAP: commercie/filmpjes/regisseur-32
+  # 30 nov: werkmap als gewone gebruikersmap; de statusregel na Export parts toont dit pad (was /tmp/opn: leest als server, kan-punt Daan #640)
+  OPN: /home/maker/Documents/Prints/horse
 
 jobs:
   film:
@@ -106,15 +108,16 @@ jobs:
         run: |
           /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
           mkdir -p /tmp/klaar
+          sudo mkdir -p "$OPN" && sudo chown -R "$(id -u):$(id -g)" /home/maker
           timeout 6600 xvfb-run -a --server-args="-screen 0 1920x1080x24 -noreset" /tmp/blender/blender --gpu-backend opengl -p 0 0 1920 1080 /tmp/start.blend \
-            --python $MAP/cuts_lang.py -- /tmp/opn /tmp/click_cuts.zip /tmp/mod/horse_statue_01 2>&1 | tee /tmp/klaar/opname.log | grep -E "KORT|Traceback|Error" || true
-          [ -s /tmp/opn/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+            --python $MAP/cuts_lang.py -- $OPN /tmp/click_cuts.zip /tmp/mod/horse_statue_01 2>&1 | tee /tmp/klaar/opname.log | grep -E "KORT|Traceback|Error" || true
+          [ -s $OPN/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
           gzip -9 /tmp/klaar/opname.log
       - name: Montage
         if: steps.stem.outputs.ok == '1'
         run: |
-          python3 $MAP/monteer_lang.py /tmp/opn /tmp/tijden /tmp/klaar/cuts-lang.mp4
-          cp /tmp/opn/film.json /tmp/klaar/film.json; cp /tmp/tijden/tijden.json /tmp/klaar/
+          python3 $MAP/monteer_lang.py $OPN /tmp/tijden /tmp/klaar/cuts-lang.mp4
+          cp $OPN/film.json /tmp/klaar/film.json; cp /tmp/tijden/tijden.json /tmp/klaar/
           ffmpeg -v error -y -i /tmp/klaar/cuts-lang.mp4 -vf "fps=12/$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/klaar/cuts-lang.mp4),scale=480:-1,tile=4x3" -frames:v 1 /tmp/klaar/overzicht.jpg
           ffmpeg -v error -y -i /tmp/klaar/cuts-lang.mp4 -frames:v 1 -q:v 2 /tmp/klaar/eerste-beeld.jpg
       - name: Controles (ffprobe, geluid, whisper)
