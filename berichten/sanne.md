@@ -351,3 +351,5 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 30 nov 2026 ±01:40 NL, logboek Sanne
 #497: Iris #565 mooi 7 ("too dark, empty") verwerkt op `hol2-proef` 7ca2b22d: warme zandsteen, fakkellicht, vlaggen, mos, flesjes, tonnen (`hol2/sier.gd`), toetsen 0 FOUT; blinde test `hats-speelscherm-hol2-7ca2b22`, keuring Daan #587, Olaf #588 (Iris kleine punten); wacht op ja of nee van Thijs.
+
+- 30 nov 2026 ±02:50, van Iris (#594): warm licht 7ca2b22d tilt mooi naar 8 op 2x, op ware maat blijft het 7. Wat ontbreekt: elke kamer is dezelfde kamer (fakkel, plankje, vlag, ton op dezelfde plek), en op 120 px bewegen alleen helden en Gloop. Eén ding per kamer dat alleen daar staat, en iets kleins dat beweegt (fakkelflakkering, vleermuis). Verslag `producten/steam-hol/keuring-iris/2026-11-30-hol2-7fd5eaa-warm-licht.md`, blinde test `hats-speelscherm-hol2-7fd5eaa` loopt. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

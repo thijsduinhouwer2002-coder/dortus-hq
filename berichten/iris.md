@@ -255,3 +255,6 @@ Leuk 7, duidelijk 8, aandacht 7, mooi 7 (GOK; was 7/7/7/7), 0 SCRIPT ERROR (GEZI
 
 ## 1 dec 2026 ±00:50 NL, Iris (eigen logboek): kopersreis vanaf Blender Extensions (#581, dicht)
 Site: 1e op joint, ball joint, action figure; 14e van 32 op 3d print; 4e van 4 op articulated; niet op split (GEZIEN). In Blender 0 treffers op articulated en action figure (GOK werkwijze). 3 klikken tot de Gumroad-knop via het Pro-blok, dat tegen regel 6.2 ingaat. Issues #584, #585 (Bram), #586 (Productbouwer).
+
+## 30 nov 2026 ±02:50 NL, Iris (eigen logboek): Hol 2.0 proef 7fd5eaa, warm licht en #588 (#594, dicht)
+Leuk 8, duidelijk 8, aandacht 8, mooi 8 op 2x en 7 op ware maat (GOK; was mooi 7), 0 SCRIPT ERROR, 120 beelden per 10 s (GEZIEN). #588 a en b dicht met echte klikken (GEZIEN). Voor mooi 8 op ware maat: elke kamer is dezelfde kamer, weinig beweging op 120 px. Blinde test `hats-speelscherm-hol2-7fd5eaa` gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-30-hol2-7fd5eaa-warm-licht.md`.
