@@ -4,7 +4,7 @@
 - kanaal: yt-lang
 - soort: video
 - product: click-joints-pro
-- bestand: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/youtube-zoek-1/zoek-a-articulated-3d-prints-blender-geluid.mp4
+- bestand: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/youtube-zoek-2/zoek-a-articulated-3d-prints-blender-geluid.mp4 (zonder "not print tested" in beeld, Daan ja #672; youtube-zoek-1 heeft die zin wel in beeld, controle #678; in Metricool 440578342 stond om 18:10 nog youtube-zoek-1)
 - thumbnail: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-yt-zoek-articulated/beelden/yt-articulated-r1a-1280x720.jpg (1280x720, `ontwerp/pro-yt-zoek-articulated/`, blinde test GESLAAGD Gemini 1,0 `organisatie/blindtest/uitslag/click-joints-pro-yt-articulated-2026-11-30-1542.md`, Daan ja 8 #661, Beeldmaker #558)
 - geluid_check: GOED (gemiddeld -16,3 dB, piek -0,6 dB), 21 nov 2026 ±13:30 NL, `geluid_check.txt` in release youtube-zoek-1 (run 44901209695, groen)
 - lengte: 1:45, liggend 1920x1080
@@ -51,7 +51,7 @@ Click Joints Pro, one button from a rigged figure to printable parts with joints
 - Beeld: geknipt uit de echte opname van release `youtube-pro-3` (`opname-ruw.mkv`, Blender 5.3.0, betaalde add-on 1.1.0, opname run 44749515895, gekeurd groen door de Roep-Keurder 20 nov). Script `commercie/filmpjes/youtube-zoek/maak_zoek.py` (video a), workflow `.github/workflows/youtube-zoek.yml`, release `youtube-zoek-1`. Geen AI-beeld, geen stem, geen persoon. Geluid met code (`commercie/filmpjes/geluid/geluid.py`).
 - 9 gewrichten, knie 120, elleboog 140, 10 delen als 3MF: `film.json` in release `youtube-pro-3` (metingen), GEZIEN.
 - 220 mm, 20 botten: zie de bronnen van `2026-11-23-yt-lang-pro-rig-to-figure.md` (zelfde opname).
-- Clearance 0.2 mm, "about 200 mm", presets zonder rig, "Not print tested by us yet": Gumroad-tekst 1.1 `platformen/blender-2/gumroad-1.1.md` (gekeurd Daan).
+- Clearance 0.2 mm, "about 200 mm", presets zonder rig: Gumroad-tekst 1.1 `platformen/blender-2/gumroad-1.1.md` (gekeurd Daan).
 - Gratis versie op extensions.blender.org: `commercie/blender-click-joints/`.
 - Zelf bekeken (skill kijken): overzicht van 12 beelden (`zoek-a-overzicht.jpg`) en beelden op 3, 20, 40, 60, 75 en 98 s: antwoord in drie regels leesbaar, vergroting van knop, lijst, Hinge en export leesbaar, eindkaart met dortus.com/yt. Kan: het titelvak raakt het label "Right knee: bends 0° to 120°" bovenin de eerste 12 s.
 - Niet gelijk aan een post van de laatste 14 dagen: zelfde opname als de video van 23 nov, maar andere titel, opbouw (antwoord eerst, zoekvraag als onderwerp) en tekst; ligt 8 dagen later. Keurder beslist.

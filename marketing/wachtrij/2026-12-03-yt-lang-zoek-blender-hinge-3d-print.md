@@ -50,7 +50,7 @@ Click Joints Pro, a hinge with an end stop for 3D printing in Blender: https://d
 - Zoekvraag: YouTube-suggestie "blender hinge 3d print" bij `curl "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=blender+hinge"`, 21 nov 2026 ±12:40 NL, GEZIEN.
 - Beeld: geknipt uit de echte opname van release `youtube-pro-3` (`opname-ruw.mkv`, Blender 5.3.0, betaalde add-on 1.1.0, opname run 44749515895). Script `commercie/filmpjes/youtube-zoek/maak_zoek.py` (video b), workflow `.github/workflows/youtube-zoek.yml`, release `youtube-zoek-1`. Geen AI-beeld, geen stem, geen persoon.
 - Knie stopt op 120, rood voorbij de stop (132, 7 rode vlakken), weg na terug: `film.json` in release `youtube-pro-3`, GEZIEN.
-- Limit Rotation, mirror, preset, presets Elbow en Knee, clearance 0.2 mm, "Not print tested by us yet": `platformen/blender-2/gumroad-1.1.md` (gekeurd Daan).
+- Limit Rotation, mirror, preset, presets Elbow en Knee, clearance 0.2 mm: `platformen/blender-2/gumroad-1.1.md` (gekeurd Daan).
 - Zelf bekeken (skill kijken): beeld op 4 s (antwoord in drie regels leesbaar, label "Right knee" vrij van het titelvak), overzicht `zoek-b-overzicht.jpg`.
 - Verschil met eerdere posts: de lange video van 20 nov ging over het losse scharnier (andere opname), die van 23 nov over Figure from rig. Deze heeft de zoekvraag als titel en het antwoord eerst. Keurder beslist over punt 8.
 
