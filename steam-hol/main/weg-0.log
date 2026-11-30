@@ -1,25 +1,25 @@
-HOL balk gestart, pid 3140, hoogte 120
+HOL balk gestart, pid 9664, hoogte 120
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1796051021
+HOL zaad 1796072994
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vallen (Gerda)
-HOL held binnen: Gerda
+HOL begin: vallen (Siem)
+HOL held binnen: Siem
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Gerda climbs into your hole.
+HOL kroniek 2.5 (wacht 0.5): Siem knocks first. Polite.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Gerda climbs into your hole.
-HOL kroniek 7.0 (wacht 0.0): Gerda stays forever. +9
+HOL kroniek zelfde held vervangen: Siem knocks first. Polite.
+HOL kroniek 7.0 (wacht 0.0): Siem will not be leaving. +9
 HOL zicht 7.0 0
-HOL begin: opgegeten (Bram)
-HOL held binnen: Bram
+HOL begin: opgegeten (Mara)
+HOL held binnen: Mara
 HOL zicht 7.9 1
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
-HOL leven goudstof t=8.8 x=212 y=30
 HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=145 script_ms=2912
-HOL kroniek vervallen 10.9: Bram brought a torch. And hope.
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=143 script_ms=2989
+HOL kroniek vervallen 10.9: Mara has a map. It is wrong.
+HOL leven stofje t=14.6 x=72 y=26
 HOL einde na 15 s, fps=12, goud=29, terugkomers=0
