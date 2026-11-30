@@ -1,5 +1,7 @@
 # Ontwerpblad Hol 2.0 (Sanne, 28 nov, issue #371; bijgewerkt na Daan #390)
 
+**30 nov: Thijs zei ja op Hol 2.0. Het plan om er een echt spel van te maken (doel per sessie, iets nieuws elke 1 tot 3 min, reden om terug te komen, planning tot 18 dec) staat in `BOUWPLAN.md` hiernaast (#686).**
+
 Voor de wens van Thijs (28 nov 10:37 tot 11:01): alles kleiner zodat het hol veel groter kan, Gloop zelf besturen, 2 verdiepingen, een tuin, "een soort Fallout Shelter", iets meer retro, en minder lag. Bronnen: `organisatie/lat/hats.md` kopje "Hol 2.0 (28 nov)" (Afkijker, #373) en het beeld van Rusty dat Thijs stuurde (`organisatie/lat/beelden/hats/rusty-bureaublad-van-thijs-28nov.png`).
 
 Beelden (maak opnieuw met `python3 maak_schets.py`):

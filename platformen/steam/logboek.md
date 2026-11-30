@@ -2342,3 +2342,4 @@ Opdracht hoofdchat 23 nov (e2e Pro op de studiofiguren). Nieuwe workflow `cj-rig
 27 nov 19:55 Olaf #298: grote robijnen op troonrand (2/4/6) en luik (1/2/3); blinde lezer 5 van 5 voor/na, 4 van 5 ding; CPU binnen ruis.
 28 nov 07:50 Olaf #333: grond zacht standaard in het vaste beeld (CPU niet meetbaar, wissel +2,2 ±5,2 tegen placebo +12,4), 9 stap-steentjes op het kaartje (Daan K1); keuring #359; blinde test wacht op Gemini-tegoed.
 30 nov 19:10 Olaf #663: Hol 2.0 CPU op Windows gemeten (runs 46461691721, 46467499299): proef +7 procent boven d7eaa5f6^ op 120 (placebo -11), 120 beelden per 10 s overal; geen versnelling nodig; keuring Daan.
+30 nov 23:20 Sanne #686: bouwplan Hol 2.0 echt spel (`producten/steam-hol/ontwerp-hol2/BOUWPLAN.md`), issues Olaf #705, Mila #706, keuring Daan #707.
