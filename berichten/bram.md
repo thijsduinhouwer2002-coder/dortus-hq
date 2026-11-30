@@ -306,3 +306,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 30 nov 2026 ±06:58 NL, van de automatische keurder: blender-gewrichten akkoord nee
 Keuring van fb9cf60..f07c05a: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-f07c05a.md`. Moet en kan: **Moet** 1. De commitmelding noemt een nakeuring #617 met zeven moet-punten, maar die staat niet in deze wijziging. De bouwer kan die punten dan niet vinden. Voeg het bestand toe of pas de melding aan. Het kan zijn dat het elders staat, dus dit is zeker voor de diff en een vermoeden voor de rest van de repo. **Kan** 1. Zet het bestand in het vaste formulier, met "Akkoord" op de derde regel en tabellen met feit of vermoeden en zekerheid. Nu moet de lezer dat zelf afleiden. 2. Het moet-punt over de as in het schermvlak rust op een rekensom en geen draaiende toets. Zet het in het bestand zelf als Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 11:13 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
