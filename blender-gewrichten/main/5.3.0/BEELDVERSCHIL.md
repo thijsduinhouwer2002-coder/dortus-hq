@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (main)
 GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 37 plaatjes vergeleken)
-Referentie: referentie uit run 46389219098, commit db0076f8d431502d372beb77a2d2db75b275f973, commitdatum 1796030149, 2026-11-30T09:40:01Z
+Referentie: referentie uit run 46395193102, commit b3120926b426f6aea77afa08c5fe824417e14528, commitdatum 1796032542, 2026-11-30T10:10:52Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -8,8 +8,8 @@ Referentie: referentie uit run 46389219098, commit db0076f8d431502d372beb77a2d2d
 | 10-winkel-paneel-x.png | gelijk | |
 | 11-scharnier-x.png | gelijk | |
 | 12-scharnier-rood-x.png | gelijk | |
-| 13-pro-knie-schoon-x.png | gelijk | |
-| 13-pro-knie-x.png | gelijk | |
+| 13-pro-knie-schoon-x.png | 31 px (0.001%), ruis | |
+| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
 | 13d-pro-knie-dicht-x.png | 146 px (0.007%), ruis | |
 | 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
@@ -33,11 +33,11 @@ Referentie: referentie uit run 46389219098, commit db0076f8d431502d372beb77a2d2d
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 114 px (0.005%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
-| 9-winkel-rood-x.png | 47 px (0.002%), ruis | |
+| 9-winkel-rood-x.png | 64 px (0.003%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
 | d2-venster.png | gelijk | |
 | p13-d-x.png | 57 px (0.003%), ruis | |
 | p13-e-x.png | 8 px (0.000%), ruis | |
-| p14b-e-x.png | 7 px (0.000%), ruis | |
+| p14b-e-x.png | 9 px (0.000%), ruis | |
