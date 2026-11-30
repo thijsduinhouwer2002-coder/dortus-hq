@@ -1,0 +1,122 @@
+{
+ "fps": 30,
+ "delen": {
+  "A_start": 0.0,
+  "A_edit": 1.1,
+  "A_prefs": 2.033,
+  "knop Get Extensions": 3.133,
+  "A_menu": 5.067,
+  "A_disk": 6.033,
+  "A_zip": 7.333,
+  "A_install": 8.367,
+  "A_klaar": 8.533,
+  "A_eind": 10.933,
+  "B_start": 20.533,
+  "B_draai": 22.2,
+  "B_kies": 22.667,
+  "knop Make watertight copy": 23.7,
+  "B_dicht": 23.767,
+  "knop Add cut": 24.967,
+  "B_plaat": 25.267,
+  "knop Cut with pins": 26.667,
+  "B_uitslag": 26.733,
+  "B_g": 29.5,
+  "B_verplaatst": 32.033,
+  "B_draai2": 34.133,
+  "eind": 36.733
+ },
+ "kliks": [
+  1.1,
+  2.033,
+  3.133,
+  5.067,
+  6.033,
+  7.333,
+  8.367,
+  22.667,
+  23.7,
+  24.967,
+  26.667,
+  29.233
+ ],
+ "metingen": {
+  "paard_mm": [
+   244.5,
+   161.7,
+   330.0
+  ],
+  "zoekveld": [
+   500,
+   832
+  ],
+  "menu_ikoon": [
+   1046,
+   832
+  ],
+  "bestand_venster": "Blender File View",
+  "bestand_zijbalk_dicht": true,
+  "versie": [
+   [
+    1,
+    0,
+    0
+   ]
+  ],
+  "rij_lite": [
+   435,
+   954
+  ],
+  "b_weergave": [
+   789,
+   [
+    277,
+    1000
+   ],
+   470
+  ],
+  "dicht": "Horse_watertight",
+  "dicht_pogingen": "[(0.83, True, True, 1373767)]",
+  "plaat": true,
+  "delen": 2,
+  "deel_mm": [
+   [
+    222.6,
+    161.7,
+    164.7
+   ],
+   [
+    203.1,
+    89.7,
+    164.7
+   ]
+  ],
+  "pennen": 3,
+  "pen_d": [
+   5.0
+  ],
+  "uitslag": "2 parts, 3 pins of 5 mm\nClearance 0.20 mm per side\nno safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint",
+  "speling": 0.2,
+  "actief_deel2": "Horse_watertight part 2",
+  "deel2_plek": [
+   -240.0,
+   0.0,
+   -165.0
+  ],
+  "deel2_laag": -0.3,
+  "na_schuif": [
+   [
+    274,
+    988
+   ],
+   [
+    0,
+    99,
+    555,
+    1781
+   ]
+  ]
+ },
+ "vangnet": [],
+ "laat": [],
+ "echt": true
+}
