@@ -233,3 +233,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±12:40 NL, Beeldmaker (eigen log)
 #612 dicht: Daan ja 8,5 op alle drie (#632). Paden in de plakkaart van Lite (stap 3, na het eerste beeld) en klaar om te plakken onderaan hoofdchat.md. Volgende: #636 (featured image en 3 previews gratis Click Joints op Extensions).
+
+## 30 nov 2026 ±13:10 NL, Beeldmaker (eigen log)
+#636 r1: 3 previews gratis Click Joints in de robotstudio (`ontwerp/gratis-extensions/beelden/`, echte Place joint van gratis 0.1.3 op de robot, Blender 5.3.0 lokaal). Blinde test alle drie GESLAAGD Gemini 1,0 (`click-joints-gratis-previews-2026-11-30-1300.md`). Keuring #650 bij Daan. Volgende: na zijn ja klaar om te plakken met onderschriften (staan in LEESMIJ) en #636 dicht; nee = ronde 2 (Gemini: doorsnede van het mechanisme).
