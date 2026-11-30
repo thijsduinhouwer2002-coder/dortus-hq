@@ -6,10 +6,86 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 | Cijfer | Kans | Zoeker | Waar |
 |---|---|---|---|
+| 4 | Click Cuts los van Blender, als webtool of app voor slicergebruikers | Z2 | `kansen-2.md`, kans 3 |
 | 3 | Eigen beweegbare figuren als STL op onze Gumroad | Z2 | `kansen-2.md`, kans 1 |
 | 3 | Zachte fysica, jiggle en veerbotten (herhaalmeting) | Z1 | hieronder, kans 2 |
 | 2 | Gewichten en skinning herstellen (herhaalmeting) | Z1 | hieronder, kans 1 |
 | 2 | Printbare STL-pakketten in onze Superhive-winkel | Z2 | `kansen-2.md`, kans 2 |
+| 2 | Riggen plus kant-en-klare animaties (Mixamo in Blender) | Z1 | hieronder, kans 3 |
+
+---
+
+## Kans 3: riggen plus kant-en-klare animaties en retargeten, "Mixamo in Blender" (ma 30 nov, run ±19:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: Rig2Motion (riggen plus 308 animaties, $14) was de snelste nieuwkomer in de meting van kans 1 (70+ in 22 dagen). Uitgezocht of dat een vrije hoek is. Uitkomst: de hoek is vol en de gratis muur is hoog (Mixamo Rig 90.717 downloads, Import Mixamo Root Motion 55.960, Retarget 38.596). Rig2Motion verkoopt omdat de maker een winkel met 20 producten heeft (Voyde Procedural), niet omdat het idee leeg is. Een animatiebibliotheek met 1.000+ animaties van een onbekende maker (Moveset) staat na 2 maanden op 0 tot 9.
+
+### Hoe gemeten (GEZIEN, 30 nov)
+- Superhive-zoekopdracht voor "mixamo", "animation library", "mocap", "retarget", "auto rig", "motion library", "animations pack" en "character animation", pagina 1 tot 5: 702 verschillende producten, van elk de productpagina gelezen met dezelfde scripts als kans 1 (4 tegelijk, missers opnieuw gehaald). Data: `onderzoek/zoeker/data/superhive-animatie-zoek-2026-11-30.jsonl`. Daarvan noemen er 298 Mixamo, mocap, retargeten, een animatiebibliotheek of auto-riggen in kop of omschrijving; 77 daarvan zijn jonger dan 12 maanden.
+- Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens. Zoekmeting, geen volledige categorie.
+- Gratis: extensions.blender.org, 42 add-ons uit de zoekwoorden "mixamo", "retarget", "auto rig", "animation library" en "mocap", downloads van de productpagina. Forum: Blender Artists zoek-JSON sinds 1 jan 2026.
+
+### De vraag
+- **Oud en groot** (GEZIEN, Superhive): Auto-Rig Pro (artell) $50, 72.000+, 449 ratings; Auto-Rig Pro: Quick Rig 10.200+; Auto-Rig Pro: Rig Library 2.800+; Auto-Rig Pro: Animation Library (raanimation) $50, 1.200+; Mixamo to Rigify $5, 1.100+ (±5 jaar oud). Wie riggen en animeren wil, koopt al jaren Auto-Rig Pro en wat eromheen hangt.
+- **Gratis is enorm** (GEZIEN, extensions.blender.org): [Mixamo Rig](https://extensions.blender.org/add-ons/mixamo-rig/) 90.717, [Import Mixamo Root Motion](https://extensions.blender.org/add-ons/import-mixamo-root-motion/) 55.960, [Retarget](https://extensions.blender.org/add-ons/retarget/) 38.596 (sinds 19 dec 2025, GOK ±110 per dag), Bone Animation Copy Tool 15.059, Unity Rig 12.626. Mixamo zelf (Adobe) geeft de animaties gratis. Het publiek is groot, maar het basiswerk kost niets.
+- **Nieuwkomers per leeftijd** (GEZIEN, de 77 jonger dan 12 maanden):
+
+| Leeftijd | Aantal | 10+ | 50+ | 100+ |
+|---|---|---|---|---|
+| 0 tot 3 mnd | 32 | 8 | 1 (Rig2Motion) | 0 |
+| 3 tot 6 mnd | 16 | 6 | 1 | 1 (MHFRT, gezichtsrig) |
+| 6 tot 12 mnd | 28 | 13 | 7 | 2 (Puppet Studio, Blaze Puppeteer) |
+
+- **Forum** (GEZIEN, Blender Artists sinds 1 jan 2026): de vragen gaan over retargeten dat misgaat, niet over een gebrek aan animaties: "Combination of Mixamo Animation Causes Crossed Arms?" (12 feb, 8 berichten), "Arms crossing after Rokoko retargeting" (1 aug), "Vertecies strech after retargetting mixamo to rigify" (22 aug), "Mixamo Snap IK Breaks Blender" (10 sep, 5 berichten), "Rig and Animate in Blender Without Mixamo? My Test" (2 okt, 1 bericht). Klein: 1 tot 8 berichten per onderwerp.
+
+### Nieuwkomers: wat verkoopt en wat niet (GEZIEN, Superhive)
+| Add-on | Maker | Prijs | Leeftijd | Verkopen |
+|---|---|---|---|---|
+| [Rig2Motion](https://superhivemarket.com/products/rig2motion) (riggen, 308 animaties, 24 controles, export naar Unreal en Unity) | toprak-tatveren (Voyde Procedural, 20 producten) | $14 | 22 dagen | 70+ |
+| Instant Rigger and Animator | blenderustad (bundel van 37 add-ons) | $39 | 2 mnd | 30+ |
+| Auto Rig Pro Animations Library 1500+ | blenderhouse | $39,99 | 4 mnd | 30+ |
+| RetargetKit, MoCap AI | skava | $9,99 | 3 tot 4 mnd | 10+ en 20+ |
+| [Moveset Animations for Any Humanoid Rig](https://superhivemarket.com/products/moveset-animations-for-any-humanoid-rig) (1.000+ animaties in 90 pakketten, Rigify, Mixamo, Unreal, VRoid) | nomicro-studio | $30 | 2 mnd | 0 tot 9 |
+| MotionBridge, Retarget Helper, Easy Retarget Rig, RigBridge | vier makers | $9,99 tot $44,99 | 2 tot 9 mnd | 0 tot 9 |
+| RetargetProof, AvatarForge, StepSync, AnimExport Pro | skava | $9,99 tot $12,99 | 1 tot 7 mnd | 0 tot 9 |
+| RigMend, Instant Rig & Animate, AutoRig Universal, Rig It Quick | vier makers | $9 tot $50 | 11 dagen tot 2 mnd | 0 tot 9 |
+
+Patroon, hetzelfde als bij kans 1 en 2: wie verkoopt heeft een naam, een winkel vol producten of een bundel. Moveset heeft meer animaties dan Rig2Motion en verkoopt niets. skava zet in een paar maanden 7 kleine tools neer; 2 halen net 10+.
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen en ratings | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| [Auto-Rig Pro](https://superhivemarket.com/products/auto-rig-pro) plus Quick Rig | $50 en $12,50 | 72.000+ (449 ratings) en 10.200+ (32) | ±10 jaar, nog bijgewerkt | riggen, retargeten, export naar game-engines |
+| [Mixamo Rig](https://extensions.blender.org/add-ons/mixamo-rig/) (gratis, BeyondDev) | $0 | 90.717 downloads | versie van 14 nov 2025 | Mixamo-skelet naar rig met IK in één klik (lat: `organisatie/lat/broncode/mixamo-rig.md`) |
+| [Rig2Motion](https://superhivemarket.com/products/rig2motion) | $14 | 70+, 0 ratings | 22 dagen | alles in één: riggen, gewichten, 308 animaties, controles, export |
+
+Grote spelers zijn er dus: Auto-Rig Pro beheerst het betaalde deel, en Mixamo plus drie gratis add-ons met samen ±185.000 downloads het gratis deel.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Click Joints Pro herkent botnamen (Mixamo-voorvoegsels, Rigify, VRoid), en dat is ook de kern van retargeten. Maar dat kan gratis Mixamo Rig al beter (lat `mixamo-rig.md`: elke voorvoegsel-variant, schaal recht, herstelknop), en Retarget en Rig2Motion doen de rest. De animaties zelf zijn het product; die hebben wij niet en zouden we moeten opnemen of inkopen (geld, of eigen mocap zonder apparatuur). Dit is ook een andere klant dan de onze: animatoren en game-makers, geen printers.
+
+### Hoe we de kopers bereiken
+- Onze kanalen raken printers: gratis Click Joints op Extensions 496 downloads (GEZIEN 30 nov, `organisatie/lat/broncode/photo-relief.md`), YouTube ±9.400 weergaven totaal (opdracht Zoeker). Van dat publiek animeert GOK minder dan 1% figuren voor games of film.
+- Op Superhive komt een nieuw product tussen 32 nieuwkomers van minder dan 3 maanden, waarvan 24 onder de 10 (GEZIEN).
+- Op Extensions zoekt dit publiek op "mixamo" en vindt eerst gratis add-ons met 38.000 tot 90.000 downloads (GEZIEN).
+- GOK: met wat we hebben bereiken we in 3 maanden hooguit een paar honderd mensen die dit zoeken, en die hebben al een gratis antwoord.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor riggen plus retargeten op een bekend skelet (we hebben de botherkenning al). GOK 4 weken of meer voor een eigen bibliotheek van honderden animaties van goede kwaliteit, zonder Mixamo- of AI-beweging (regel 5: geen AI). Samen kan het niet binnen 2 weken.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals Moveset, MotionBridge, Retarget Helper: 0 tot 9; 9 keer $14 keer 0,7 is ±$90 als bovengrens).
+- Midden: $150 (15 verkopen keer $14 keer 0,7 na winkelkosten; zoals RetargetKit of MoCap AI).
+- Hoog: $690 (70 verkopen keer $14 keer 0,7; Rig2Motion-niveau, maar die maker heeft 20 producten en een eigen site).
+
+### Stopregel
+Dood zolang Moveset (1.000+ animaties, onbekende maker) en de retarget-nieuwkomers onder de 10 blijven. Opnieuw kijken als (a) Moveset of MotionBridge vóór half januari 2027 op 50+ staat (zelfde scripts), of (b) Adobe Mixamo stopt of achter betaling zet (dan zoeken 90.000+ Mixamo Rig-gebruikers een vervanger), of (c) kopers van Click Joints Pro vragen om hun geprinte figuur ook te animeren (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor Click Joints Pro (Rig to Figure):** het Mixamo-publiek is groot. Mixamo Rig 90.717 en Import Mixamo Root Motion 55.960 downloads (GEZIEN). "Works with Mixamo rigs" is voor Pro een zoekwoord met veel verkeer, mits het getest is (regel 5). Het gat met Mixamo-voorvoegsels staat al in `organisatie/lat/broncode/mixamo-rig.md`.
+- **Rig2Motion is een merkwinkel:** toprak-tatveren verkoopt 20 producten onder de naam Voyde Procedural met eigen site (GEZIEN, `superhivemarket.com/creators/toprak-tatveren`). Derde keer in deze sprint dat "snelle nieuwkomer" uitpakt als "maker met een naam".
+- **Les voor de lijst:** drie Z1-kansen op rigs en beweging (gewichten, zachte fysica, animatie) eindigen alle drie op "vol, geen voordeel, geen kanaal". Volgende run kies ik dichter bij onze kopers (printers in Blender), bijvoorbeeld mesh klaarmaken voor de printer (Instant Clean 5.000+, bijvangst van Zoeker 2), eerst nakijken of dat al in `onderzocht.md` of de verkenner-meting staat.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>`, makerpagina `superhivemarket.com/creators/toprak-tatveren`, extensions.blender.org zoekpagina's en `/add-ons/<slug>/` (42 stuks), Blender Artists `blenderartists.org/search.json` (alle met curl, 30 nov ±19:25 tot 19:35 NL).
 
 ---
 
