@@ -207,6 +207,45 @@ def boog_px(cam, a, graden, M):
             "rood_vlak": [p(x) for x in v["rood_vlak"]], "streepjes": [[g, p(x0), p(x1)] for g, x0, x1 in v["streepjes"]]}
 
 
+def boog_dij_px(cam, a, graden):
+    """Ronde 2 (Daan #650 moet 1): dezelfde meting als gradenboog.vorm (getal, grens, pose, rood, tekst komen
+    uit vorm zelf), maar getekend vanaf het bovenbeen in plaats van vanaf het stilstaande onderbeen. Nul is het
+    verlengde van het bovenbeen door de knie (gestrekt been), de boog loopt naar het onderbeen, de pose-lijn ligt
+    langs het onderbeen. Punt bij hoek psi: 2c - _punt(c, as, r, R, pose - psi), met _punt uit de add-on."""
+    gb = importlib.import_module("bl_ext.user_default.click_joints.gradenboog")
+    v = gb.vorm(a, RICHTING, graden)
+    if v is None:
+        return None
+    c, as_, r = v["centrum"], v["as"], v["richting"]
+    R = gb.STRAAL * a["cj_kogel_r"] * float(os.environ.get("PV_BOOG_SCHAAL", "1"))   # groter: leesbaar op 480 breed
+    n = v["getal"]
+
+    def q(psi, f=1.0):
+        return px(cam, 2 * c - gb._punt(c, as_, r, R * f, graden - psi))
+    rood = []
+    if v["voorbij"]:
+        st = max(1, int(math.ceil(graden - n)))
+        rood = [q(n + (graden - n) * i / st) for i in range(st + 1)]
+    return {"getal": n, "tekst": v["tekst"], "voorbij": v["voorbij"], "voorbij_tekst": v["voorbij_tekst"],
+            "centrum": px(cam, c), "as_eind": q(0), "grens_eind": q(n), "label": q(n, 1.22 if not v["voorbij"] else 1.22),
+            "pose_eind": q(graden, gb.POSE_LANG) if graden > 0 else None, "boog": [q(i) for i in range(n + 1)],
+            "rood_vlak": rood, "streepjes": [[g, q(g), q(g, 1.1)] for g in range(0, n + 1, gb.STREEP)],
+            "getekend_vanaf": "bovenbeen", "schaal": float(os.environ.get("PV_BOOG_SCHAAL", "1"))}
+
+
+def rode_vlakken_px(cam, delen):
+    """Middelpunten van de vlakken die de add-on rood zette (materiaal met 'rood' of 'Red' in de naam)."""
+    uit = []
+    for o in delen:
+        mw = o.matrix_world
+        namen = [(m.name if m else "") for m in o.data.materials]
+        for pg in o.data.polygons:
+            nm = namen[pg.material_index] if pg.material_index < len(namen) else ""
+            if "ood" in nm or "Red" in nm or "red" in nm or "Too" in nm:
+                uit.append(px(cam, mw @ pg.center))
+    return uit
+
+
 def render(naam):
     sc = bpy.context.scene
     sc.render.filepath = os.path.join(UIT, f"pv-{naam}-render.png")
@@ -297,9 +336,38 @@ def main():
         # de vorm van de boog hoort bij deel A (onderbeen); de camera draaide mee met B, dus de boog in beeld met Mi?
         # Nee: punten blijven in wereldcoördinaten, de camera kijkt er gewoon naar.
         meting[naam] = {"pose": round(float(b.get("cj_pose_graden", 0)), 1), "richting": RICHTING, "rode_vlakken": rood,
-                        "boog": boog_px(cam, a, g, Matrix())}
+                        "boog": boog_px(cam, a, g, Matrix()),
+                        "boog_dij": boog_dij_px(cam, a, g),
+                        "rood_px": rode_vlakken_px(cam, (a, b)),
+                        "materialen": sorted({m.name for o in (a, b) for m in o.data.materials if m}),
+                        "voet_px": px(cam, M @ Vector((KNIE.x, KNIE.y, lo.z)) if False else Vector((KNIE.x, KNIE.y, lo.z))),
+                        "heup_px": px(cam, M @ Vector((KNIE.x, KNIE.y, KNIE.z + 45)))}
         log(naam, meting[naam]["pose"], "rood", rood, meting[naam]["boog"]["tekst"] if meting[naam]["boog"] else None)
         render(naam)
+        lampen_weg()
+    if "zoom" in SHOTS:
+        # Ronde 2 (Daan #650 moet 3): uitvergroting van de vlakken die de add-on rood zette, zelfde pose als "rood".
+        g = float(os.environ.get("PV_ROOD", "25"))
+        pose(g, uit=os.environ.get("PV_ZOOM_UIT") == "1")
+        M = M_van(g)
+        pts, nrm = [], Vector()
+        for o in (a, b):
+            namen = [(m.name if m else "") for m in o.data.materials]
+            for pg in o.data.polygons:
+                if "Too" in (namen[pg.material_index] if pg.material_index < len(namen) else ""):
+                    pts.append(o.matrix_world @ pg.center)
+                    nrm += o.matrix_world.to_3x3() @ pg.normal
+        mid_r = sum(pts, Vector()) / len(pts)
+        nrm.normalize()
+        w = (nrm * float(os.environ.get("PV_ZOOM_N", "1")) + (M.to_3x3() @ rn) * float(os.environ.get("PV_ZOOM_ZIJ", "0.6"))).normalized()
+        knie_lampen(M)
+        lamp("zk", mid_r + w * 120 + Vector((0, 0, 60)), mid_r, 60, float(os.environ.get("PV_LICHT", "3")) * 0.6e5, "FFF3E2")
+        kijk(cam, mid_r + w * float(os.environ.get("PV_ZOOM_AFST", "160")), mid_r, 85, M=None)
+        meting["zoom"] = {"rode_vlakken": len(pts), "midden_px": px(cam, mid_r), "normaal": list(nrm), "uit_elkaar": os.environ.get("PV_ZOOM_UIT") == "1"}
+        vt = sc.view_settings.view_transform
+        sc.view_settings.view_transform = "Standard"   # rood zoals in de viewport (AgX maakt het felle rood roze)
+        render("zoom")
+        sc.view_settings.view_transform = vt
         lampen_weg()
     json.dump(meting, open(os.path.join(UIT, "previews.json"), "w"), indent=1, default=str)
     if os.environ.get("PV_BEWAAR"):

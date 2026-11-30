@@ -1,18 +1,14 @@
 {
-  "titel": "Gratis Click Joints, 3 previews op Blender Extensions in de robotstudio (issue #636)",
+  "titel": "Gratis Click Joints, preview 2 en 3 ronde 2 (issue #636, Daan #650)",
   "rol": "You use Blender and own a home 3D printer. You want to print an action figure whose knees and elbows really bend. On extensions.blender.org you open the pages of free add-ons for 3D printing and look through the preview images below the first image. Based on this preview image alone, which add-on would you install first?",
   "ons": [
     {
-      "naam": "r1 preview 1: Ball joints in one click, robot met Exploded view en uitvergroting van de kogel, Good fit, wand, speling",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/gratis-extensions/beelden/gratis-preview-1-place-r1-1920x1080.jpg"
+      "naam": "r2 preview 2: See how far it bends, heel been op 20° met de gradenboog langs het onderbeen, Bends ±20°",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/gratis-extensions/beelden/gratis-preview-2-bends-r2-1920x1080.jpg"
     },
     {
-      "naam": "r1 preview 2: See how far it bends, knie op de grens met de gradenboog van de add-on, Bends ±20°",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/gratis-extensions/beelden/gratis-preview-2-bends-r1-1920x1080.jpg"
-    },
-    {
-      "naam": "r1 preview 3: Too far? It turns red, knie 5° voorbij de grens met rood vlak en +5° past limit",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/gratis-extensions/beelden/gratis-preview-3-te-ver-r1-1920x1080.jpg"
+      "naam": "r2 preview 3: Too far? It turns red, been op 35° met rood vlak, +15° past limit, uitvergroting Exploded view met de rode vlakken",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/gratis-extensions/beelden/gratis-preview-3-te-ver-r2-1920x1080.jpg"
     }
   ],
   "concurrenten": [
