@@ -414,6 +414,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         scene["sj_gesneden_model"] = ob.name
         scene["sj_snedes_bij_split"] = json.dumps(snedes.handtekening(scene))
         scene["sj_speling_bij_split"] = round(inst.speling_mm, 3)  # result box names what was cut (#227)
+        scene["sj_maat_bij_split"] = round(max(ob.dimensions) / eenheid_per_mm(scene), 3)  # #692: size changed after
         for s in snedes.snede_objecten(scene):
             s.hide_set(True)
         scene["sj_midden_mm"] = [(lo[a] + hi[a]) / 2.0 for a in range(3)]
