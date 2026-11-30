@@ -1,6 +1,6 @@
 # TikTok wo 2 dec: cuts-draw-cut
 
-- status: keuring Daan #702 (TikTok-tekst), daarna klaar om te plaatsen
+- status: klaar om te plaatsen (Daan ja 8 #702; #3dprint eruit op zijn kan-punt)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-cuts
@@ -14,9 +14,9 @@
 - eerste reactie: leeg
 - gemaakt_door: Regisseur (issue #696)
 
-## Tekst (143 tekens, 5 hashtags)
+## Tekst (134 tekens, 4 hashtags)
 ```
-No seam through the face? Draw your own cut with Click Cuts for Blender. dortus.com/click-cuts #blender #3dprinting #b3d #3dprint #blenderaddon
+No seam through the face? Draw your own cut with Click Cuts for Blender. dortus.com/click-cuts #blender #3dprinting #b3d #blenderaddon
 ```
 
 ## Keuring

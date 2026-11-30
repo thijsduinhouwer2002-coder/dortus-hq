@@ -1,13 +1,13 @@
 # TikTok vr 11 dec: pro-eindstop
 
-- status: concept, wacht op nakeuring Daan #702
+- status: concept, wacht op nakeuring Daan (slotbeeld) en blinde test pro-tiktok-zonder-sale
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
 - bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-11-tiktok-pro-eindstop-geluid.mp4
 - bron-Short: `marketing/wachtrij/2026-11-27-yt-short-pro-sale-eindstop.md`
-- lengte: 23,9 s, staand 1080x1920, 30/1, 717 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 30 nov)
-- geluid_check: GOED (gemiddeld -17,9 dB, piek -1,4 dB), 30 nov 2026 ±22:30 NL op dit bestand
+- lengte: 25,6 s, staand 1080x1920, 30/1, 768 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 30 nov ±23:40 NL; slotbeeld 1,7 s met 0,3 s overvloei, studio-render "Click Joints Pro, add-on for Blender" uit v8c, M1 Daan #702)
+- geluid_check: GOED (gemiddeld -18,2 dB, piek -1,4 dB), 30 nov 2026 ±23:40 NL op dit bestand
 - tijd: 2026-12-11T18:00:00+01:00
 - doel: https://dortus.com/tt/?utm_source=tiktok&utm_medium=video&utm_campaign=pro-eindstop-dec11 (in de tekst staat het over te typen adres zonder https; TikTok heeft geen klikbare link)
 - isAigc: true (stem Max van ElevenLabs; geen tekst over AI in de beschrijving)
