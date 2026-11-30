@@ -2,7 +2,7 @@
 
 Eén agent, eens per dag (voorstel 11:23 NL), die per run één nieuwe kans diep uitzoekt. Geen lijst van tien oppervlakkige kansen. Les van 8 tot 17 nov: vier zoekers tegelijk gaven veel zesjes en elke dag een nieuwe richting, en het beste advies (gewichten en skinning herstellen, Vera 15 nov) bleef liggen.
 
-**Status:** de geplande taak is nog niet aangemaakt. De veiligheidscontrole hield het aanmaken op 30 nov 16:45 tegen; Thijs geeft eerst een uitdrukkelijk ja.
+**Status:** aan sinds 30 nov 16:45 (Thijs: "ja sprint"). Sprint van 2 dagen, elke 2 uur, op :23 (geplande taak trig_013Xr5vDqc25mSkQNynvJPC6). Op wo 2 dec om 20:30 zet de hoofdchat hem op eens per dag (11:23).
 
 **Bouwt voort op wat we al hebben:** Blender-add-ons in Python, rigs lezen en meshes bewerken, 3D-printen, onze winkels (Extensions, Superhive, Gumroad) en het YouTube-kanaal.
 
