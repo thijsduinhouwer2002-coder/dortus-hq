@@ -4,7 +4,8 @@
 - kanaal: yt-lang
 - soort: video
 - product: click-joints-pro
-- bestand: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/youtube-zoek-1/zoek-b-blender-hinge-3d-print-geluid.mp4
+- bestand: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/youtube-zoek-2/zoek-b-blender-hinge-3d-print-geluid.mp4 (zonder "not print tested" in beeld, Daan ja #672; in Metricool 440578360 staat nog youtube-zoek-1, wisselen vóór do 3 dec 17:00)
+- thumbnail: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-yt-zoek-scharnier/beelden/zoek-scharnier-a-1280x720.jpg (1280x720, `ontwerp/pro-yt-zoek-scharnier/`, echte render met echt paneel, blinde test GESLAAGD Gemini 1,0 `organisatie/blindtest/uitslag/click-joints-pro-yt-zoek-scharnier-2026-11-30-1624.md`, Daan ja 8 #668, Regisseur #658)
 - geluid_check: GOED (gemiddeld -16,3 dB, piek -1,1 dB), 21 nov 2026 ±13:30 NL, `geluid_check.txt` in release youtube-zoek-1 (run 44901209695, groen)
 - lengte: 1:50, liggend 1920x1080
 - tijd: 2026-12-03T17:00:00+01:00
@@ -25,7 +26,7 @@ Blender hinge for 3D printing, the short answer: cut the part where it should be
 
 In this video we do it with Click Joints Pro 1.1 on a rigged figure: elbows and knees get a hinge, and each hinge takes its range from Limit Rotation in your rig (no limit on one side: it takes the other side, no limit at all: a preset). Drag Bend to check it: the knee stops at 120 degrees, and past the stop the arc turns red and shows how far you went. Then Exploded view and export every part as STL or 3MF.
 
-Measured in Blender, not print tested by us yet. Print a test joint first, every printer is different. Recorded in Blender 5.3 with the add-on itself, on a MakeHuman figure (CC0) with a simple 20-bone rig. Clearance is 0.2 mm by default.
+Measured in Blender. Print a test joint first, every printer is different. Recorded in Blender 5.3 with the add-on itself, on a MakeHuman figure (CC0) with a simple 20-bone rig. Clearance is 0.2 mm by default.
 
 0:00 The short answer
 0:10 Place the hinges
