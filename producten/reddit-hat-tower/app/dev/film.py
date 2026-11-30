@@ -86,7 +86,7 @@ def na(t):
 OVER = 0.3  # korte overgang op de knip
 
 
-def tekst(s, van, tot, grootte=66, y="h*0.17", kleur="white", x="(w-text_w)/2"):
+def tekst(s, van, tot, grootte=66, y="h*0.34", kleur="white", x="(w-text_w)/2"):
     return (
         f"drawtext=fontfile={LETTER}:text='{s}':fontsize={grootte}:fontcolor={kleur}:borderw=9:bordercolor=0x2b1206:"
         f"x={x}:y={y}:enable='between(t,{van:.2f},{tot:.2f})'"
@@ -99,11 +99,11 @@ lengte = duur - (b - a) - OVER
 slot = lengte - 2.2  # laatste 2,2 s: de eindkaart
 rechts = "w-text_w-50"  # titel rechts, zodat de eerste held (van links) niet over de G valt
 teksten = [
-    tekst("Gloop's Hat Tower".replace("'", "\u2019"), 0.0, 2.4, 100, "h*0.13", "0x6fe0b0", rechts),
-    tekst("a daily game on Reddit", 0.0, 2.4, 56, "h*0.13+120", "white", rechts),
+    tekst("Gloop's Hat Tower".replace("'", "\u2019"), 0.0, 2.4, 100, "h*0.30", "0x6fe0b0", rechts),
+    tekst("a daily game on Reddit", 0.0, 2.4, 56, "h*0.30+120", "white", rechts),
     tekst("One tap. 30 seconds.", 2.6, 6.0),
     tekst("Perfect gulps stack more hats", 6.6, knip),
-    tekst("Same tower for everyone today", knip + OVER, knip + OVER + 4.2),
+    tekst("Pass today\u2019s players live", knip + OVER, knip + OVER + 4.2),
     tekst("Every subreddit builds one tower", knip + OVER + 4.8, na(e) - 0.4),
     tekst("Share your run.", na(t_vel_s) - OVER + 0.2, slot, 64, "h*0.05"),
 ]

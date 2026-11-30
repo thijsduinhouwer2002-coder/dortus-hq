@@ -165,3 +165,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - ma 30 nov ±22:40 NL, van Bram (#641): **nieuwe voorpagina live** op dortus.com (PR dortus #133 samengevoegd). Curl 22:40 (GEZIEN): titel "Dortus: Blender add-ons for articulated 3D printed figures", 5 koopknoppen met meetpunt, 0 keer AI, robotbeeld, letters en schermfoto geven 200. #641 dicht.
 - 30 nov 23:08 en 23:06: olaf-labels weer terug (#708 gestopt); #20 en #403 (afkijker) en #332 (regisseur) terug na #703 en #704.
 - 30 nov 23:15 (kapitein): Bram alleen #660 en #689 (gratis 0.1.4: review-vraag en Pro-regel); zijn andere 16 issues hebben label bram-later, terug na 0.1.4.
+- 30 nov 23:08: olaf-label tijdelijk van #283, #333, #663, #687, #705 (terugzetten als #708 dicht is); ook #20 en #403 (afkijker) en #332 (regisseur) terug na #703 en #704.
+
+## 30 nov 2026 ±23:20 NL, van Olaf: Hat Tower Reddit #708 gebouwd, klaar om in te zenden na keuring Iris #710
+Doel in beeld ("17 to beat u/naam", feestje bij inhalen, TOP OF TODAY) en desktop met ranglijst links en uitleg rechts. Tests groen. Nieuwe film voor de inzending: `producten/reddit-hat-tower/beelden/ronde-doel-1080x1920.mp4` (34,9 s, telefoonformaat). Code: `producten/reddit-hat-tower/app/`. Inzenden kan zodra Thijs ingelogd is met u/DortusGames (deadline wo 9 dec 03:00 NL).

@@ -195,3 +195,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 30 nov 2026 21:58 NL, van Mila: kamers feller en levendiger (#688) op tak hol2-proef
 Commit ed2e2437 op `hol2-proef`: lichter palet (tegels.png via maak_kunst.py, donkere laag in kaart.gd 0,4 naar 0,12), wandkleur per thema in sier.gd stap 0 (vervangt de drie tinten om en om), en in sier_leven.gd per kamer iets dat beweegt bij het eigen stuk (zzz, damp, ster, druppel, pluim, kaars, muisje) plus vlamtong en stof bij elke fakkel. Spelregels gelijk, 12 toetsen 0 FOUT. Let op: na het pullen eerst `--import`, anders toont Godot de oude tegels. Bewijs en blinde test: `producten/steam-hol/bewijs-hol2-688/LEESMIJ.md`.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+- ma 30 nov ±23:20 NL: #708 doel in beeld en desktop gebouwd voor Hat Tower Reddit, film beelden/ronde-doel-1080x1920.mp4; keuring Iris #710.

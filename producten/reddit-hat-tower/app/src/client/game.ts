@@ -3,6 +3,7 @@
 // Eerst de filmklok (doet alleen iets met ?film=1), vóór de rest de tijd gaat lezen.
 import './filmklok.ts'
 import type {InitRsp, ScoreRsp, UitslagOpslag} from '../shared/api.ts'
+import {doelRijen} from '../shared/doel.ts'
 import {
   begin,
   dagDatum,
@@ -17,6 +18,8 @@ import {
   stap,
   Toestand,
 } from '../shared/spel.ts'
+import {CX} from './basis.ts'
+import {Doel} from './doel.ts'
 import * as geluid from './geluid.ts'
 import {laadKunst} from './kunst.ts'
 import {haalInit, stuurScore, stuurStart} from './net.ts'
@@ -32,6 +35,8 @@ const canvas = $<HTMLCanvasElement>('canvas')
 const startLaag = $('start')
 const eindLaag = $('einde')
 const tikHint = $('tik-hint')
+const zijTop = $('zij-top')
+const doel = new Doel()
 
 type Modus = 'dag' | 'oefen'
 const FILM = new URLSearchParams(location.search).has('film')
@@ -120,6 +125,9 @@ function toonStart(): void {
       : `Be the first in r/${info?.subreddit ?? 'here'} to stack a hat today.`
   $('reeks').textContent =
     info && info.dagenOpRij > 1 ? `${info.dagenOpRij} days in a row` : ''
+  vulZij()
+  doel.zet(doelRijen(info?.top ?? [], info?.naam, true, 0))
+  doel.lijst(zijTop, al && !al.afgebroken ? al.hoeden : undefined)
   // Achter het startscherm staat Gloop met een kleine toren: je ziet meteen waar het om gaat.
   p = nieuwPotje(dag)
   volgorde = hoedVolgorde(dag)
@@ -140,6 +148,14 @@ function start(nieuweModus: Modus): void {
   volgorde = hoedVolgorde(modus === 'dag' ? dag : vandaagDag())
   beeld = vulBeeld(nieuwBeeld())
   begin(p)
+  doel.zet(
+    doelRijen(
+      info?.top ?? [],
+      info?.naam,
+      modus === 'dag',
+      info?.besteOoit ?? 0,
+    ),
+  )
   pauzeMs = 0
   startEcht = Date.now()
   startKlok = performance.now()
@@ -190,6 +206,7 @@ function verwerkGebeurtenis(nu: number): void {
     else geluid.gulp(soort === 'raak', p.reeks)
     navigator.vibrate?.(soort === 'raak' ? 22 : 10)
     tikHint.hidden = true
+    doel.na(p.hoeden - p.winst, p.hoeden, beeld, nu)
   } else if (soort === 'lucht') {
     geluid.lucht()
   } else if (soort === 'mis') {
@@ -223,7 +240,23 @@ function lus(t: number): void {
   const dt = Math.min(50, t - vorigBeeld)
   vorigBeeld = t
   scene.teken(p, beeld, volgorde, dt, t)
+  if (p.toestand !== Toestand.Klaar && p.toestand !== Toestand.Einde) {
+    // Het doel staat onder de teller en wijkt met hem uit voor een hoge toren.
+    const midden = scene.torenTop(beeld.toren, volgorde) < 100 ? 92 : CX
+    doel.teken(scene.ctx, p.hoeden, midden, t)
+    doel.lijst(zijTop, p.hoeden)
+  }
   requestAnimationFrame(lus)
+}
+
+/** De kolommen naast het spel op een breed scherm: uitleg en de dag. */
+function vulZij(): void {
+  $('zij-dag').textContent = $('dag-titel').textContent ?? ''
+  $('zij-regel').textContent = $('dag-regel').textContent ?? ''
+  $('zij-uitleg').textContent = $('dag-uitleg').textContent ?? ''
+  $('zij-goud').textContent = $('dag-goud').textContent ?? ''
+  $('zij-samen').textContent = $('samen').textContent ?? ''
+  $('zij-reeks').textContent = $('reeks').textContent ?? ''
 }
 
 // ---------- uitslag ----------

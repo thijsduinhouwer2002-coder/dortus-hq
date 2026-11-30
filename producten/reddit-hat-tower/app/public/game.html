@@ -20,6 +20,11 @@
     <link rel="icon" href="data:,">
   </head>
   <body class="spel">
+    <aside class="zij zij-links" aria-label="Today's tallest towers">
+      <h2>Today's tallest towers</h2>
+      <ol id="zij-top" class="zij-top"></ol>
+      <p class="zij-klein">Your tower climbs this list while you play.</p>
+    </aside>
     <div id="stage">
       <canvas
         id="canvas"
@@ -116,6 +121,23 @@
         Sound on
       </button>
     </div>
+    <aside class="zij zij-rechts" aria-label="How to play">
+      <h2>How to play</h2>
+      <ol class="zij-stappen">
+        <li>A hero drops toward Gloop.</li>
+        <li>Tap, click or press space when he reaches the mouth.</li>
+        <li>Perfect gulps in a row stack more hats.</li>
+      </ol>
+      <p class="zij-klein">30 seconds. Missing never costs a hat.</p>
+      <h2>
+        <span id="zij-dag">Tower</span>:
+        <span id="zij-regel" class="regelnaam"></span>
+      </h2>
+      <p id="zij-uitleg"></p>
+      <p id="zij-goud" class="goud"></p>
+      <p id="zij-samen" class="zij-samen"></p>
+      <p id="zij-reeks" class="reeks"></p>
+    </aside>
     <script src="game.js" type="module"></script>
   </body>
 </html>

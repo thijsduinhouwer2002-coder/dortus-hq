@@ -134,3 +134,8 @@ PROEF=1 npm run local      # http://localhost:5173/splash.html en /game.html
 4. Los daarvan (mag op hetzelfde moment): **Devpost-account en "Join Hackathon"** op redditgameofday2026.devpost.com, ±10 min, uiterlijk ma 23 nov (daarmee accepteert hij de regels).
 
 Kosten: geen. Geen geld nodig voor Devvit, Devpost of de test-subreddit.
+
+## 30 nov 2026, Olaf (#708): doel in beeld en desktop
+- Tijdens de ronde staat onder de teller wie je moet halen ("17 to beat u/naam, #7"); haal je iemand in, dan "PASSED u/naam! place 3 now" met goud en een klank, bovenaan "TOP OF TODAY!". Oefenen speelt tegen je eigen uitslag van vandaag of je beste ooit.
+- Desktop (breder dan 5:4 en minstens 820 px): links de ranglijst van vandaag met je eigen rij die live meeklimt, rechts uitleg en de dagregel. In de strook staan dan alleen titel, dag en knoppen, dus geen tekst meer over de toren (GEZIEN, `beelden/8-desktop-doel-inhalen.png`, `beelden/9-desktop-start.png`).
+- `npm test` groen: 29 toetsen, waarvan 6 nieuw voor het doel (GEZIEN). Nieuwe film `beelden/ronde-doel-1080x1920.mp4` (34,9 s, met 4 keer inhalen en TOP OF TODAY; GEZIEN als blad). Teksten van het filmpje staan nu lager, zodat ze het doel niet bedekken.

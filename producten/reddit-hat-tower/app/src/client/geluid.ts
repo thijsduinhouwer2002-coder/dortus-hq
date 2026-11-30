@@ -16,6 +16,7 @@ type Klank =
   | 'start'
   | 'boing'
   | 'wie'
+  | 'inhaal'
 
 export function geluidAan(): boolean {
   return aan
@@ -107,6 +108,13 @@ const KLANKEN: Record<Klank, (c: Doel, t: number, arg: number[]) => void> = {
     toon(c, t, 220, 660, 0.18, 'triangle', 0.22)
     toon(c, t, 440, 880, 0.12, 'sine', 0.12, 0.12)
   },
+  // Je haalt iemand in op de ranglijst: drie snelle tonen omhoog, met een vierde als je bovenaan komt.
+  inhaal: (c, t, [boven = 0]) => {
+    toon(c, t, 587, 587, 0.09, 'triangle', 0.18)
+    toon(c, t, 740, 740, 0.09, 'triangle', 0.18, 0.07)
+    toon(c, t, 880, 880, 0.16, 'triangle', 0.2, 0.14)
+    if (boven) toon(c, t, 1175, 1175, 0.24, 'triangle', 0.18, 0.24)
+  },
   einde: (c, t) => {
     toon(c, t, 523, 523, 0.12, 'triangle', 0.2)
     toon(c, t, 659, 659, 0.12, 'triangle', 0.2, 0.12)
@@ -130,6 +138,7 @@ export const land = (): void => speel('land')
 export const start = (): void => speel('start')
 export const boing = (): void => speel('boing')
 export const wie = (soort: number): void => speel('wie', [soort])
+export const inhaal = (boven: boolean): void => speel('inhaal', [boven ? 1 : 0])
 
 /** Alleen voor het filmpje: rendert alle gespeelde klanken vanaf `vanaf` (performance.now) tot een WAV (base64). */
 async function filmGeluid(vanaf: number, seconden: number): Promise<string> {
