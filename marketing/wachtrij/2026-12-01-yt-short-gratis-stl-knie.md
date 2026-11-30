@@ -1,6 +1,6 @@
 # Short gratis Click Joints: figuur-STL zonder gewrichten krijgt een knie met kogel, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: wacht op blinde test eerste beeld (`organisatie/blindtest/sets/click-joints-short-gratis-stl.json`) en keuring Daan
+- status: blinde test eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/click-joints-short-gratis-stl-2026-11-30-0435.md`); wacht op keuring Daan #606
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)
