@@ -46,3 +46,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 30 nov ±03:50 #20: 3MF Import/Export uitgeplozen (`organisatie/lat/broncode/threemf-io.md`), vraag om een review na de 3e geslaagde export als #598 bij Productbouwer.
 - 30 nov ±06:50 #20: Booltron uitgeplozen (`organisatie/lat/broncode/booltron.md`), eerst Self Intersection en pas dan voxel bij overlappende delen als #609 bij Productbouwer.
 - 30 nov ±15:55 #20: Photo Relief uitgeplozen (`organisatie/lat/broncode/photo-relief.md`), Extensions sorteert op beoordeling en Click Joints staat met 0 reviews onderaan in elke tag: review-vraag al na eerste Good fit als #660 bij Bram.
+- 1 dec ±01:00 #703: hooks-onderzoek (20 voorbeelden, eigen vergelijking, 5 patronen) in `marketing/hooks-onderzoek.md`, bericht aan Regisseur.
