@@ -1,7 +1,7 @@
 """Help: a ? button in the panel header and right click > Online Manual on every Click Cuts button.
 
 Both open the guide on dortus.com in the browser (Blender's own wm.url_open). Click Cuts itself makes no
-network connection. A PLAY button next to Draw cut opens our short video of that tool, also only on a
+network connection. A film button after Draw cut and Cut piece opens our short video of that tool, also only on a
 click. Gap from the lat (organisatie/lat/click-cuts.md, Paneel): Cleave has a ? button."""
 import bpy
 
@@ -53,7 +53,7 @@ class SPLIT_JOINTS_OT_video_draw_cut(bpy.types.Operator):
 
 
 def video_knop(layout):
-    layout.operator("split_joints.video_draw_cut", text="", icon="PLAY")
+    layout.operator("split_joints.video_draw_cut", text="", icon="FILE_MOVIE")  # keuring #595 K2: a film, not "play"
 
 
 def koppel():

@@ -1,5 +1,5 @@
 """Help (issue #268): the ? in the panel header and right click > Online Manual lead to dortus.com/click-cuts/.
-Video (#582): PLAY next to Draw cut hands our Short to the browser, checked with a fake, no network."""
+Video (#582): the film button after Cut piece hands our Short to the browser, checked with a fake, no network."""
 import os
 import types
 
@@ -48,7 +48,7 @@ class _NepLaag:
 
 
 def video(uitmap=None):
-    """#582: a PLAY button right after Draw cut opens our own Short of Draw cut, only on a click."""
+    """#582: a film button right after Cut piece opens our own Short of Draw cut, only on a click."""
     import importlib
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -76,8 +76,10 @@ def video(uitmap=None):
     p.SPLIT_JOINTS_PT_paneel.draw(types.SimpleNamespace(layout=_NepLaag(log_)), bpy.context)
     namen = [k[1] for k in log_]
     i = namen.index("split_joints.vrije_snede_tekenen") if "split_joints.vrije_snede_tekenen" in namen else -1
-    na = log_[i + 1] if 0 <= i < len(log_) - 1 else None
-    stap("video: PLAY staat direct na Draw cut in dezelfde rij, zonder tekst",
-         na is not None and na[1] == "split_joints.video_draw_cut" and na[0] == log_[i][0] and na[2] == "PLAY"
-         and na[3] == "", f"{r} {namen}")
-    stap("video: één PLAY-knop in het paneel", namen.count("split_joints.video_draw_cut") == 1, f"{namen}")
+    j = namen.index("split_joints.vrije_snede") if "split_joints.vrije_snede" in namen else -1
+    v = namen.index("split_joints.video_draw_cut") if "split_joints.video_draw_cut" in namen else -1
+    # keuring #595 M1: Draw cut and Cut piece together, the film button straight after Cut piece in its own row
+    stap("video: filmknop direct na Cut piece, apart van de werkrij, zonder tekst",
+         i >= 0 and j == i + 1 and v == j + 1 and log_[i][0] == log_[j][0] and log_[v][0] != log_[j][0]
+         and log_[v][2] == "FILE_MOVIE" and log_[v][3] == "", f"{r} {[(k[0] % 1000, k[1], k[2]) for k in log_]}")
+    stap("video: één filmknop in het paneel", namen.count("split_joints.video_draw_cut") == 1, f"{namen}")
