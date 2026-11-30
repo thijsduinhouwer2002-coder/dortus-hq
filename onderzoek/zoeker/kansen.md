@@ -20,6 +20,65 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | CAD in en uit Blender (STEP importeren en exporteren, precies modelleren) | Z1 | hieronder, kans 6 |
 | 2 | Draagbare grote prints (cosplayhelmen, protogenkoppen) als STL, gesneden met Click Cuts | Z2 | `kansen-2.md`, kans 7 |
 | 2 | Rig klaarmaken voor Unreal, Unity en Godot (Game Rig Tools, Uefy) | Z1 | hieronder, kans 7 |
+| 2 | Miniaturen poseren en printklaar maken: voetstuk, hol maken voor hars, wanddikte ("Pose to Print") | Z1 | hieronder, kans 8 |
+
+---
+
+## Kans 8: miniaturen voor tafelspellen poseren en printklaar maken (rig in pose naar één dicht stuk, voetstuk, hol maken met afvoergaten voor hars, wanddikte nakijken), "Pose to Print" (di 1 dec, run ±00:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: eigen keuze, dicht bij onze kern. Click Joints Pro leest rigs en maakt er een printbare figuur van; een vaste miniatuur (28 tot 32 mm, op een voetstuk, hol voor hars) is de stap ernaast, en tafelspelers zijn een grote printgroep. Nagekeken: niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of `kansen-2.md`. Wel gemeld op 17 nov (BOOTH, `onderzoek/verkenner/voorstellen/booth.md`): Pose to Print als concurrent van Pro 1.1 "Rig to Figure"; nu voor het eerst als eigen kans gemeten. Uitkomst: in de hele hoek printvoorbereiding verkoopt in Blender alleen het splitsen (Cleave, CatPin: het terrein van Click Cuts). Poseren naar een miniatuur, voetstukken, hol maken en wanddikte: alle nieuwkomers van de laatste 4 maanden staan op 0 tot 9, ook een maker met 21 printadd-ons en een bundel van $119. De gratis 3D Print Toolbox heeft 707.184 downloads.
+
+### Hoe gemeten (GEZIEN, 1 dec ±00:25 tot 00:50 NL)
+- Superhive-zoekopdracht voor "miniature", "tabletop", "28mm", "resin print", "hollow", "miniature base", "wargaming", "d&d", "pose for print" en "printable figure", pagina 1 tot 5: 821 verschillende producten; van 717 de productpagina gelezen (scripts van kans 1, 3 tegelijk, 104 gaven geen antwoord). Data: `onderzoek/zoeker/data/superhive-miniaturen-hars-zoek-2026-12-01.jsonl`. Daarvan 272 met een printwoord in kop of omschrijving, 62 betaalde gereedschappen (geen modellen), 34 jonger dan ±1 jaar. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: dezelfde producten opgezocht in de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, uit `onderzoek-data.zip` in de release `archief-beelden-2026-11-22`).
+- extensions.blender.org: de open lijst van alle 1.719 extensies doorzocht op miniature, tabletop, hollow, resin, 3d print, printable, pose; van de treffers de downloads gelezen. Gumroad-zoek-API: "miniature blender addon", "pose to print", "resin hollow blender", "tabletop miniature blender", "mini base blender". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **Tafelspelers printen veel, maar niet in Blender.** Buiten Blender is dit het terrein van slicers die hol maken en steunen zetten (Lychee, Chitubox) en van webdiensten voor eigen helden (HeroForge). Daar heb ik geen cijfers van gemeten (GOK: de grote vraag zit daar). In Blender zelf is het signaal klein.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): "Scale My Models and Edit them Slightly to be Heroic Scale" (22 sep, 3 berichten, https://blenderartists.org/t/1653386), "I'd like to make a complex model hollow but with a specified wall thickness" (28 sep, 12 berichten, https://blenderartists.org/t/1653755), "Help Creating a Custom Articulated 3D-Printable Figure" (31 okt, 4 berichten, https://blenderartists.org/t/1656400; dat is Pro). En een gratis pakket "299 Tools, Free Blender Tools for Figure 3D Printing" (9 sep, https://blenderartists.org/t/1652392). Weinig vragen, en wie vraagt krijgt een gratis antwoord.
+- **Gumroad** (DERDEN, zoek-API): 0 Blender-add-ons voor miniaturen, hol maken of voetstukken met ratings. Het enige treffer voor tafelminiaturen is een ZBrush-cursus (3 ratings).
+- **Extensions, gratis** (GEZIEN, 1 dec): [3D Print Toolbox](https://extensions.blender.org/add-ons/print3d-toolbox/) (officieel, nakijken op dikte, overhang en gaten, hol maken) **707.184 downloads** sinds mei 2024; [Print Prep](https://extensions.blender.org/add-ons/print-prep/) 1.103 sinds 21 sep; [MiniSlicer](https://extensions.blender.org/add-ons/minislicer/) (hars-slicer voor Phrozen) 937 sinds 10 jul; [Sculpt Join](https://extensions.blender.org/add-ons/sculpt-join/) 1.064 sinds 10 nov. Ter vergelijking, het splitsen: [Easy-Print](https://extensions.blender.org/add-ons/easy-print/) 8.276, [EasySlice Print](https://extensions.blender.org/add-ons/easy-slice-print/) 7.789, [MoldForge](https://extensions.blender.org/add-ons/moldforge/) 7.941.
+
+### Wat niet verkoopt (GEZIEN, Superhive 1 dec; tussen haakjes 15 nov)
+- [Pose to Print](https://superhivemarket.com/products/pose-to-print) (Meshwright): precies dit idee, "pose a rigged, dressed character, pick a size and a base, press one button", STL en 3MF in mm. **0 tot 9** na 28 dagen (0 tot 9), prijs van $18 naar $24. Op BOOTH sinds 3 nov 3 likes (17 nov, verkenner). Meshwright is een winkel met tientallen VRChat-hulpjes.
+- Hanru Croucamp (winkel sonneblomdigitaal): 21 printadd-ons in ±1 maand plus de [3D Print Suite-bundel](https://superhivemarket.com/products/3d-print-suite-bundle) ($139 op 15 nov, nu $119). [Mini Base Maker](https://superhivemarket.com/products/mini-base-maker) ($12, voetstukken voor tafelminiaturen), [Resin Hollow & Drain Holes](https://superhivemarket.com/products/resin-hollow-drain-holes) ($12), [Wall Thickness Checker](https://superhivemarket.com/products/wall-thickness-checker) ($12), Filament & Resin Estimator ($1): **alle 0 tot 9**, ook de bundel.
+- Hollow Object Creator ($10, 4 maanden) 0 tot 9; KV Slicer ($30, hars-slicer in Blender, 4 maanden) 0 tot 9; Key Cleaver ($7,99) 0 tot 9; RegoSplit ($24, 2 maanden, maker met 19 producten) 0 tot 9.
+- Wat wel iets haalt, is oud of breed: [MeshSmith](https://superhivemarket.com/products/meshsmith) 20+ (20+; $15, 5 maanden, printvoorbereiding in één paneel), 3D Slicer Suite 10+ (7 maanden), PrintPrep 10+ ($20, ruim 1 jaar, "thicken thin parts, hollow, split"), [Resin Print Toolkit](https://superhivemarket.com/products/resin-print-toolkit) 50+ ($5, ±2 jaar, steunen en hol maken), Hollow Geometry Node Tool 50+ ($10, ±2 jaar), [Print Support Pro](https://superhivemarket.com/products/printsupportpro) 70+ ($30, ±2 jaar).
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen of gebruik | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| [3D Print Toolbox](https://extensions.blender.org/add-ons/print3d-toolbox/) (Blender zelf) | gratis | 707.184 downloads | sinds mei 2024 op Extensions, al jaren in Blender | dikte, overhang, gaten nakijken en herstellen, hol maken, exporteren |
+| [Print Support Pro](https://superhivemarket.com/products/printsupportpro) (ducklabo) | $30 | 70+ | ±2 jaar | steunpilaren voor hars plaatsen in Blender |
+| [Resin Print Toolkit](https://superhivemarket.com/products/resin-print-toolkit) (adriflex) | $5 | 50+, 1 rating | ±2 jaar | steunen, hol maken en verstevigen voor hars |
+
+Grote spelers: in Blender niemand die verkoopt; de gratis Toolbox doet het basiswerk. Buiten Blender doen de hars-slicers (Lychee, Chitubox) hol maken, afvoergaten en steunen al bij het printen, en daar zit de tafelspeler (GOK, algemeen bekend, niet gemeten).
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Het enige wat wij meebrengen is dat Pro een rig leest en er één printbaar stuk van maakt, en precies dat belooft Pose to Print al, op 0 tot 9. Hol maken, afvoergaten en wanddikte doen de gratis Toolbox en de slicer van de koper. Wij printen zelf niet, dus een miniatuur van 28 mm met dunne zwaarden en vingers kunnen we niet laten zien als geprint (regel 5).
+
+### Hoe we de kopers bereiken
+- De kopers zijn tafelspelers met een harsprinter. Onze kanalen: gratis Click Joints op Extensions **505 downloads** (GEZIEN, 1 dec, extensions.blender.org/add-ons/click-joints), Pro 2 betaalde verkopen in totaal (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker), Click Cuts net live. Dat zijn makers van beweegbare figuren en splitsers, GOK hooguit 10 tot 20% tafelspelers.
+- Op Superhive zouden we naast Pose to Print en 21 producten van één maker staan, alle op 0 tot 9 (GEZIEN).
+- GOK: met wat we hebben bereiken we in 3 maanden 50 tot 150 mensen die een miniatuur uit Blender willen printen.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een knop in Pro "vaste pose naar miniatuur" (rig in pose, alles samenvoegen tot één dicht stuk, schaal in mm, rond voetstuk), want rig lezen en dichtmaken hebben we al. Hol maken met afvoergaten en een wanddiktekaart erbij: nog 1 tot 2 weken. Kan binnen 2 weken als functie, niet als eigen product op het niveau van een slicer.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $50 (0 tot 5 verkopen keer $12 keer 0,7, zoals Pose to Print, Mini Base Maker en Resin Hollow).
+- Midden: $85 (10 verkopen keer $12 keer 0,7; MeshSmith haalde 20+ in 5 maanden, 3D Slicer Suite 10+ in 7).
+- Hoog: $315 (30 verkopen keer $15 keer 0,7; alleen als we sneller gaan dan alle oude hars-gereedschappen, die 50+ tot 70+ haalden in 2 jaar).
+
+### Stopregel
+Dood zolang Pose to Print, Mini Base Maker en Resin Hollow & Drain Holes op 0 tot 9 staan. Opnieuw kijken als (a) een van die drie vóór half februari 2027 de 30+ haalt (zelfde scripts), of (b) kopers van Pro of Click Cuts vragen om een vaste miniatuur of een voetstuk (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Cleave groeide van 100+ naar 400+ in 16 dagen** (GEZIEN: 15 nov 100+ in de meting van Vera, 1 dec 400+), CatPin van 400+ naar 500+ in dezelfde tijd. In de hele hoek printvoorbereiding (62 betaalde gereedschappen) is splitsen het enige wat verkoopt. Dat steunt de keuze voor Click Cuts; voor de lat van Click Cuts (`organisatie/lat/click-cuts.md`): daar staat Cleave al op 400+, nieuw is het tempo: GOK ±12 tot 19 verkopen per dag (200 tot 300 in 16 dagen, het blok is grof).
+- **Patroon voor de achtste keer:** een maker met 21 printadd-ons en een bundel (Hanru Croucamp) verkoopt na een maand niets, net als skava met 78 game-add-ons (kans 7). Veel kleine add-ons zonder kanaal leveren niets op.
+- **Voor Pro:** Pose to Print belooft "printable hair, engraved anime eyes and a magnet base" voor $24. Wie de lat van Pro bijwerkt, kan meekijken of een van die drie een gat is; nu verkoopt het niet, dus geen reden om te bouwen.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (717 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de treffers, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` (alle met curl, 1 dec ±00:25 tot 00:50 NL).
 
 ---
 
