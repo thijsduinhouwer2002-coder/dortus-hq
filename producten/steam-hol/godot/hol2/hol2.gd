@@ -19,6 +19,7 @@ const FILM := preload("res://hol2/film.gd")
 const LUS := preload("res://hol2/lus.gd")
 const LUS_T := preload("res://hol2/lus_teken.gd")
 const TUINW := preload("res://hol2/tuinwijzer.gd")
+const SCHUIF := preload("res://hol2/schuif.gd")   # schuiven, rustplek en klikvlak van de muis (#588: uit dit bestand)
 const HOOGTES := [120, 168, 216]   # Height = aantal verdiepingen (ontwerpblad punt 1, Sanne #401)
 const SOORTEN := ["held0", "held1", "held2", "dief", "bard", "heks", "ridder"]
 const NAMEN := ["Bert", "Lot", "Fenna", "Joost", "Mira", "Kees", "Ada", "Wout", "Noor", "Pim", "Saar", "Teun"]
@@ -162,6 +163,9 @@ func _ready() -> void:
 	achter.texture = bak.get_texture()
 	wereld.add_child(achter)
 	max_scroll = maxf(0.0, KAART.hoogte_wereld(n_verd) - spel_h)
+	scroll = min_scroll()   # #588: de vloer van de onderste open verdieping heel in beeld, ook bij de start
+	scroll_doel = scroll
+	wereld.position.y = -roundf(scroll)
 	leven = Node2D.new()
 	leven.draw.connect(_teken_leven)
 	wereld.add_child(leven)
@@ -176,7 +180,7 @@ func _ready() -> void:
 	gloop.zet(kaart, kaart.troon_niveau, kaart.troon_x - 8)
 	gloop.kies()
 	_muisvlak()
-	var gp: Vector2 = (gloop.pos() + Vector2(0, -8)) * schaal
+	var gp: Vector2 = (gloop.pos() + Vector2(0, -8 - roundf(scroll))) * schaal
 	log_regel("HOL2 gloop venster x=%d y=%d" % [int(gp.x), int(gp.y)])
 	var kp: Vector2 = (BORD.knop_rect(self).get_center()) * schaal
 	log_regel("HOL2 stuurknop venster x=%d y=%d" % [int(kp.x), int(kp.y)])
@@ -288,32 +292,16 @@ func _process(delta: float) -> void:
 		get_tree().quit()
 
 func _werk_scroll(delta: float) -> void:
-	if besturen:
-		# de camera volgt Gloop als hij onder de strook loopt
-		scroll_doel = clampf(gloop.y - spel_h + 10.0, 0.0, max_scroll) if gloop.y > spel_h - 6 + scroll_doel else scroll_doel
-		if gloop.y - 30.0 < scroll_doel:
-			scroll_doel = clampf(gloop.y - 30.0, 0.0, max_scroll)
-	elif t - muis_t > 10.0 and scroll_doel != rust_scroll() and not LUS_T.houdt_strook(self, rust_scroll()):
-		scroll_doel = rust_scroll()   # 10 s zonder muis: terug naar de rustplek (tuin, of troon na verdieping 3); niet als les of bordje staat (#545)
-		log_regel("HOL2 schuift terug naar %d" % int(scroll_doel))
-	var oud := roundf(scroll)
-	scroll = move_toward(scroll, scroll_doel, maxf(24.0, absf(scroll_doel - scroll) * 3.0) * delta)
-	wereld.position.y = -roundf(scroll)
-	if roundf(scroll) != oud and (oud < 8.0) != (roundf(scroll) < 8.0):
-		_muisvlak()
+	SCHUIF.werk(self, delta)
 
-# Iris #516 (Sanne, #497): na verdieping 3 staat de troon met Gloop en zijn plusje onder de rand van 120 spelpx.
-# Dan is de rustplek zo ver omlaag dat de troonvloer in beeld is (de balk met goud en doel blijft bovenin staan,
-# bord.gd balk_y); daarvoor de tuin (0).
 func rust_scroll() -> float:
-	var v: float = KAART.voet_y(kaart.troon_niveau) + 2.0
-	return clampf(v - spel_h, 0.0, max_scroll) if v > spel_h else 0.0
+	return SCHUIF.rust(self)
 
-# Klikken gaan door de lucht boven de tuin heen naar het venster erachter.
+func min_scroll() -> float:
+	return SCHUIF.min_scroll(self)
+
 func _muisvlak() -> void:
-	var top := maxi(0, 8 - int(roundf(scroll))) * schaal
-	var w := DisplayServer.window_get_size()
-	DisplayServer.window_set_mouse_passthrough(PackedVector2Array([Vector2(0, top), Vector2(w.x, top), Vector2(w.x, w.y), Vector2(0, w.y)]))
+	SCHUIF.muisvlak(self)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:

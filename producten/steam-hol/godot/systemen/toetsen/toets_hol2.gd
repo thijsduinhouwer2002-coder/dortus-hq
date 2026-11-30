@@ -340,6 +340,7 @@ func _kernlus() -> void:
 	load("res://systemen/toetsen/hol2_rand.gd").toets(self, k, lus)        # #545: les, bordje en tuin in beeld
 	load("res://systemen/toetsen/hol2_voet.gd").toets(self, k, lus)        # #497: voetstapjes waar helden lopen
 	load("res://systemen/toetsen/hol2_sier.gd").toets(self, k, lus)        # #497: warm licht en leven (Iris #565 mooi)
+	load("res://systemen/toetsen/hol2_vloer.gd").toets(self, k, lus)       # #588: klik op de vloerlijn, val niet op de onderrand
 	_meer(k, lus, L, p)
 	k.free()
 	quit(1 if fout > 0 else 0)
@@ -375,7 +376,7 @@ func _koopbaar(k, lus, b) -> void:
 	var BORD := load("res://hol2/bord.gd")
 	ok(BORD.balk_y({"scroll": 0.0}) == 11.0 and BORD.balk_y({"scroll": 48.0}) == 3.0 and BORD.balk_y({"scroll": 5.0}) == 6.0,
 		"balk schuift mee omhoog tot 3 spelpx en blijft dan staan")
-	ok(k.voet_y(3) + 2 - 120 == 48, "op 120 spelpx schuift de rustplek na verdieping 3 naar 48 (troonvloer in beeld)")
+	ok(k.voet_y(3) + 4 - 120 == 50, "op 120 spelpx schuift de rustplek na verdieping 3 naar 50 (troonvloer met luiken heel in beeld, #588)")
 
 # Punt 8b (Sanne, Daan #481): opwaarderen en Gloop groeien.
 func _meer(k, lus, L, p: Dictionary) -> void:

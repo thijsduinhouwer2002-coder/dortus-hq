@@ -15,8 +15,8 @@ static func toets(t, k, lus) -> void:
 	var s = gs.new()
 	s.lus = lus
 	s.kaart = k
-	var rust: float = clampf(k.voet_y(k.troon_niveau) + 2.0 - 120.0, 0.0, k.hoogte_wereld(3) - 120.0)
-	t.ok(k.troon_niveau == 3 and rust == 48.0, "na verdieping 3 rust de strook 48 spelpx omlaag (%d)" % rust)
+	var rust: float = load("res://hol2/schuif.gd").rust_voor(k, 120.0, k.hoogte_wereld(3) - 120.0)
+	t.ok(k.troon_niveau == 3 and rust == 50.0, "na verdieping 3 rust de strook 50 spelpx omlaag, troonvloer met luiken heel in beeld (%d, #588)" % rust)
 	# les van verdieping 3 staat: strook blijft staan; na 30 s niet meer
 	lus.menu = {}
 	var les_t: float = lus.les_op_t
@@ -31,7 +31,7 @@ static func toets(t, k, lus) -> void:
 	k.vallen.clear()
 	var l1: Dictionary = LUS_T.les_nu(s)
 	t.ok(not l1.is_empty() and not LUS_T.houdt_strook(s, 0.0) and LUS_T.houdt_strook(s, rust),
-		"les 'build a trap' (y %d): terug naar de tuin mag, omlaag naar 48 niet" % l1.get("doel", Rect2()).position.y)
+		"les 'build a trap' (y %d): terug naar de tuin mag, omlaag naar de troon niet" % l1.get("doel", Rect2()).position.y)
 	k.vallen.assign(vallen_oud)
 	lus.les = les_oud
 	# bordje op verdieping 1 met de strook bij de troon

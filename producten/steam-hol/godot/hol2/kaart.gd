@@ -47,6 +47,15 @@ func niveau_bij(y: float) -> int:
 			return n
 	return open_tot
 
+# Iris #565 nieuw b: een luik ligt in de vloerbalk (voet tot voet + 4). Staat bij schuifstand v de balk van een open
+# verdieping half onder de onderrand van de strook (h spelpx hoog), dan schuift het net zo ver omlaag dat hij heel te zien is.
+func heel_scroll(v: float, h: float, max_s: float) -> float:
+	for n in range(1, open_tot + 1):
+		var f := voet_y(n)
+		if f < v + h and f + BALK > v + h:
+			return clampf(f + BALK - h, 0.0, max_s)
+	return v
+
 func maak(w: int, n: int, rng: RandomNumberGenerator) -> void:
 	breed = w
 	n_verd = n
