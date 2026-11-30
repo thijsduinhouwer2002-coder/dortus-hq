@@ -68,9 +68,10 @@ for n in namen:
 # zodat de Meter de klik op "Website" in de voorkeuren van Blender ziet. Geen tekst over Pro, code gelijk. Voor 0.1.4.
 # Opnieuw 30 nov (Bram, issue 593): cursor_lid.py komt uit betaald/ naar het gratis deel (docstring zonder verwijzing naar de
 # betaalde versie); gewricht.py schuift een cursor op de huid (Shift + rechtsklik) naar het midden van het lid. Gaat mee in gratis 0.1.4.
+# Opnieuw 30 nov (Bram, keuring Daan 614): cursor_lid.py kantelt de geschatte lidas ook uit het schermvlak (schuin kijken).
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
-    "cursor_lid.py": "da45c0c843a9efc87e3898c9e1c45dd74ab84ffcfa4dfdb76a5a58bc041180ac",
+    "cursor_lid.py": "472eeef6a6a0df14b4b8593a5d90338cd83b0d7b362879f76ca0a3256526fcf8",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
     "blender_manifest.toml": "d79d96788808cb2044d257ede90ed3c1f2d28546ef92ae6f76fac1f242af292c",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",

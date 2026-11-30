@@ -13,6 +13,10 @@ kijk_richting, want in Blender zonder venster is er geen 3D-weergave:
    van de linkerknie met View direction en van de rechterknie met 3D cursor: Good fit, twee gesloten delen,
    snijpunt binnen 3 mm (x, y) van het kniepunt, as binnen 15 graden van omhoog. Ter vergelijking wordt ook de
    oude stand gelogd (zonder kijker, dus zonder bijstellen): dat moet de melding van de Regisseur geven.
+3. Schuin kijken (keuring Daan #614, moet 1): staaf r 6 mm langs X (120 mm lang) met View direction, bekeken onder
+   20, 45 en 60 graden met de staaf, punt op de huid: geplaatst met de as binnen 10 graden van de staaf, of een
+   weigering; nooit een snede in de lengte met Good fit. En de robotknie vanuit een schuin bovenaanzicht
+   (kijk (0, 0.8, -0.6)): Good fit, snijpunt binnen 3 mm (x, y) van de knie, as binnen 15 graden van omhoog.
 Wist de scene (de robot ruimt alles op), dus als laatste aanroepen."""
 import math
 import os
@@ -102,6 +106,38 @@ def staaf():
     weg(lijst)
 
 
+def schuin():
+    for graden in (20, 45, 60):
+        t = math.radians(graden)
+        kijk = Vector((math.cos(t), math.sin(t), 0.0))
+        for ob in list(bpy.data.objects):
+            bpy.data.objects.remove(ob)
+        figuren.mm_scene()
+        st = figuren.staaf("huid_schuin", 6.0, lengte=120.0)
+        doel = Vector((0.0, 0.0, 0.37))
+        hit = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), doel - kijk * 200.0, kijk)
+        stap(f"huid schuin {graden}: straal raakt de huid", bool(hit[0]))
+        if not hit[0]:
+            continue
+        punt = hit[1]
+        _cursor(punt, -kijk)
+        r, lijst, rood = _plaats(st, "KIJK", kijk=kijk)
+        a = _uitslag(f"schuin {graden}", r, lijst, rood)
+        geplaatst = r == {"FINISHED"} and len(lijst) == 2 and a is not None
+        if not geplaatst:
+            log(f"HUID schuin {graden}: geweigerd ({r}), mag volgens Daan")
+            stap(f"huid schuin {graden}: geweigerd zonder delen", len(lijst) == 0)
+            weg(lijst + rood)
+            continue
+        as_ = Vector(a["cj_as"]).normalized()
+        hoek = math.degrees(math.acos(min(1.0, abs(as_.x))))
+        log(f"HUID schuin {graden}: punt {tuple(round(c, 2) for c in punt)}, as {tuple(round(c, 3) for c in as_)}, "
+            f"hoek met de staaf {hoek:.1f}, passing {a.get('cj_passing')}")
+        stap(f"huid schuin {graden}: as langs de staaf (< 10 graden, {hoek:.1f})", hoek < 10.0)
+        stap(f"huid schuin {graden}: delen gesloten", all(meting(d)[0] == 0 for d in lijst))
+        weg(lijst + rood)
+
+
 def robot():
     sys.path.insert(0, STUDIO)
     import figuur_robot as R
@@ -120,22 +156,25 @@ def robot():
     bpy.context.view_layer.update()
     fout, vol = meting(fig)
     stap(f"huid robot: gesloten figuur zonder rig (foute_randen={fout})", fout == 0 and vol > 0)
-    for sleutel, as_bron in (("l-knee", "KIJK"), ("r-knee", "CURSOR")):
+    schuin_boven = Vector((0.0, 0.8, -0.6)).normalized()
+    for sleutel, as_bron, kijk in (("l-knee", "KIJK", KIJK), ("r-knee", "CURSOR", KIJK), ("l-knee", "KIJK", schuin_boven)):
         knie = Vector(p[sleutel])
+        if kijk is not KIJK:
+            sleutel = sleutel + " schuin boven"
         dg = bpy.context.evaluated_depsgraph_get()
-        hit = sc.ray_cast(dg, knie - KIJK * 200.0, KIJK)
+        hit = sc.ray_cast(dg, knie - kijk * 200.0, kijk)
         stap(f"huid robot {sleutel}: Shift-klik raakt de voorkant van de knie", bool(hit[0]))
         if not hit[0]:
             continue
         punt = hit[1]
         # Ter vergelijking het oude gedrag: zonder kijker wordt niets bijgesteld (zo werkte 0.1.3 altijd).
-        _cursor(punt, -KIJK)
+        _cursor(punt, -kijk)
         r0, l0, rood0 = _plaats(fig, "CURSOR", kijk=Vector((0, 0, 0)))
         log(f"HUID robot {sleutel} zonder bijstellen (oud gedrag): uitslag {r0}, delen {len(l0)}, rood {len(rood0)}")
         weg(l0 + rood0)
         fig.hide_set(False)
-        _cursor(punt, -KIJK)
-        r, lijst, rood = _plaats(fig, as_bron)
+        _cursor(punt, -kijk)
+        r, lijst, rood = _plaats(fig, as_bron, kijk=kijk)
         a = _uitslag(f"robot {sleutel} {as_bron}", r, lijst, rood)
         ok = r == {"FINISHED"} and len(lijst) == 2 and a is not None
         stap(f"huid robot {sleutel} ({as_bron}): geplaatst, twee delen", ok)
@@ -156,4 +195,5 @@ def robot():
 
 def alles():
     staaf()
+    schuin()
     robot()
