@@ -39,6 +39,11 @@ Need a model split into many pieces that all fit your printer bed, with numbered
 ```
 3. **Beelden**, in deze volgorde:
    1. **Eerste beeld (kaart in de zoeklijst): van de Beeldmaker (#570).** Nu `ontwerp/cuts-lite-eerste/beelden/lite-eerste-r1-1920x1080.jpg` (op main, 5ba77bd): het paard open als een boek, gaten naar de camera, pennen erin, gemaakt met de Lite-zip. **Pas plakken als het in `organisatie/blindtest/uitslag/` GESLAAGD staat; anders deze extensie nog niet indienen** (regel 9). Daan gaf het beeld zelf een 8 en zei in #574: na GESLAAGD mag het zonder nieuwe keuring, mits het beeld niet verandert. Stand 30 nov 00:30: de blinde test gaf nog geen uitslag (run 46309484995, Gemini 429); opnieuw starten na ±09:00 NL. Komt er een betere ronde, dan geldt het pad dat de Beeldmaker in #570 meldt.
+   **Daarna de 3 galerijbeelden van de Beeldmaker (#612, Daan ja 8,5 op alle drie in #619 en #632; geen blinde test nodig onder het eerste beeld):**
+   - `ontwerp/cuts-lite-galerij/beelden/lite-galerij-1-te-groot-r2-1920x1080.jpg`: "Too big for your printer? Cut it." Paard van 280 mm steekt boven 256 mm uit, de 2 delen passen wel.
+   - `ontwerp/cuts-lite-galerij/beelden/lite-galerij-2-pennen-r2-1920x1080.jpg`: "Pins with clearance." Doorsnede door een pen, 0.20 mm per kant, startwaarde per materiaal.
+   - `ontwerp/cuts-lite-galerij/beelden/lite-galerij-3-nog-eens-r1-1920x1080.jpg`: "Need more pieces? Cut again." 2 snedes, 3 delen, 5 pennen.
+   Alle drie echt gesneden met de Lite-zip in Blender 5.3.0 en tonen alleen wat Lite zelf kan (regel 6.2). Daarna de schermafbeeldingen:
    2. `producten/blender-splitser/lite/winkel/lite-snede.png`: het oranje vlak, het oranje deel 2 en de knoppen X, Y, Z en Position (standaard Solid-weergave).
    3. `producten/blender-splitser/lite/winkel/lite-start.png`: open model, rode regel en de knop Make watertight copy.
    4. `producten/blender-splitser/lite/winkel/lite-na.png`: twee delen met gaten en vier pennen, uitslag "2 parts, 4 pins of 5 mm".
