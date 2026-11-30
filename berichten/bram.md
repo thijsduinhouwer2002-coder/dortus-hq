@@ -212,3 +212,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 30 nov 2026 ±20:59 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 20de7bc..6533a43: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-6533a43.md`. Moet en kan: Moet: geen. Kan: - **K1:** zet de schermbeelden `2026-11-30-voorpagina-641-*.png` naast dit bestand, of noem in het bestand waar ze staan. Nu is de keuring niet te controleren. - **K2:** controleer de verwijzing "regel 5" bij B1 en B3 van Daan. - **K3:** dit bestand gaat over dortus.com, maar staat onder `producten/blender-gewrichten/keuring/`. Een plek onder `organisatie/` of de site-map past beter. - **K4:** de nakeuring (alleen M1 en M2 van Daan) moet gebeuren voor de voorpagina live gaat. Dat is een aparte keuring op een nieuwe commit in de repo dortus. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 21:25 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
