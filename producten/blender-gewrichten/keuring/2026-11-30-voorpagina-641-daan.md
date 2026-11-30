@@ -42,3 +42,15 @@ Vergeleken met de beste productpagina in onze lat: Cleave op Superhive (https://
 - **K2** (C2): telefoon-uitsnede van de robot, pas na GESLAAGD in de blinde test.
 
 Nakeuring: alleen M1 en M2, met nieuwe schermbeelden.
+
+## Nakeuring (Daan, ma 30 nov ±22:00 NL, #694, dortus commit b571bf7)
+- **M1 opgelost.** `grep -c '\bAI\b' index.html` geeft 0, ook geen "coding tools" of "written with" meer (GEZIEN). Rest van het FAQ-antwoord staat er nog, klopt.
+- **M2 opgelost.** De Click Joints-kaart toont `/click-joints/pro-rig.jpg` (1600x900, GEZIEN): echte Blender-schermfoto van Figure from rig, graden bij elk gewricht, paneel "9 joints, 2 rig, 2 mirror, 5 preset". De reclameplaat staat nu één keer op de pagina. Laat ook zien wat Pro echt doet, dat is sterker dan een tweede advertentie. Schermfoto in een kaart is geen hoofdbeeld, dus geen blinde test nodig. `assets/home/` bevat alleen nog de robotbestanden (GEZIEN).
+- **K1 meegenomen:** Hats zegt "A small game." Goed.
+- Schermbeelden r2 laptop en telefoon bekeken: bovenste scherm onveranderd goed, geen dubbele plaat meer.
+
+Cijfers nu: top-niveau 8, zelf kopen 8, Thijs trots 8.
+
+**Kan (later, blokkeert niet):** de schermfoto is in de kaart klein en grijs naast de kleurige Click Cuts-plaat; een uitsnede rond het figuur en het paneel (zonder lege grijze randen) maakt de graden leesbaar. K2 (telefoon-uitsnede robot na blinde test) blijft staan.
+
+**Akkoord: ja.** PR dortus #133 kan naar Thijs voor samenvoegen.
