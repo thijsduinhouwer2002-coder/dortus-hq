@@ -145,7 +145,7 @@ def kaart(naam, regels, duur):
 KAART_S = 3.5
 vak = f":box=1:boxcolor={BG}@0.85:boxborderw=18"
 klein = f":box=1:boxcolor={BG}@0.80:boxborderw=12"
-VOET = "Shown with Click Joints Pro 1.1 in Blender 5.3. Measured in Blender, not print tested by us yet."
+VOET = "Shown with Click Joints Pro 1.1 in Blender 5.3. Print a test joint first: every printer is different."
 
 
 class Film:
@@ -196,7 +196,7 @@ class Film:
                                      (onderwerp, 50, GRIJS, 430, False),
                                      ("dortus.com/yt", 84, MINT, 560, True),
                                      ("Link in the description.", 40, GRIJS, 690, False),
-                                     ("Measured in Blender, not print tested by us yet.", 34, GRIJS, 800, False)], 12.0)
+                                     ("Print a test joint first: every printer is different.", 34, GRIJS, 800, False)], 12.0)
         self.voeg(k, 12.0, (0.0,))
 
     def klaar(self):
@@ -280,7 +280,7 @@ def export(f, h):
 
 
 GOED = ["Best on figures with separate arms and legs, about 200 mm tall.",
-        "Measured in Blender, not print tested by us yet.",
+        "Check every joint in Exploded view before you export.",
         "Print a test joint first: every printer is different."]
 RIG = "A rigged figure, 220 mm tall, 20 bones: the bones show where it bends."
 LIJST = f"{N_GEW} joints: hinges at elbows and knees, ball joints at shoulders, hips and neck."

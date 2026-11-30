@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 env:
-  TAG: youtube-zoek-1
+  TAG: youtube-zoek-2
 
 jobs:
   video:
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: youtube-zoek-1
+          name: youtube-zoek-2
           path: /tmp/klaar
       - name: In de release zetten
         env:
@@ -54,5 +54,5 @@ jobs:
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" /tmp/klaar/* --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" /tmp/klaar/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "YouTube zoekvragen 1" --notes-file /tmp/notes.md
+            gh release create "$TAG" /tmp/klaar/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "YouTube zoekvragen 2 (zonder not print tested)" --notes-file /tmp/notes.md
           fi
