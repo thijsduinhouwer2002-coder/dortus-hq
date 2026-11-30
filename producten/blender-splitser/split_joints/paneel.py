@@ -54,6 +54,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                 kol = layout.column(align=True)
                 for deel in weg.split(", "):  # two short lines: one was cut off (#582 photo)
                     kol.label(text=deel[0].upper() + deel[1:], icon="BLANK1")  # keuring #595 K1: each line a capital
+            # #692: type the size you want to print (BedSplit step 2), no unit or scale maths
+            layout.prop(model, "sj_maat_mm", text="Print size (mm)")
         rij = layout.row()
         rij.scale_y = 2.0
         # depress: the only highlighted button, so the eye lands here first (keuring C2)
@@ -80,7 +82,10 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             noten = in_een_klik.noten_regel(inst.meldingen, inst.meer)
             if noten:
                 vak.label(text=noten, icon="INFO")
-            if snedes.verschoven(scene):  # keuring K6: only after a moved cut, and name the button
+            if in_een_klik.maat_anders(scene, in_een_klik.kies_model(context)):  # #692
+                vak.label(text="Size changed: press", icon="INFO")
+                vak.label(text="Split to fit again")
+            elif snedes.verschoven(scene):  # keuring K6: only after a moved cut, and name the button
                 vak.label(text="Cuts changed: press", icon="INFO")
                 vak.label(text="Split to fit again")  # two lines: one was cut off (keuring M2); keeps the cuts
             elif in_een_klik.speling_anders(scene):  # #227: another material can change the clearance
