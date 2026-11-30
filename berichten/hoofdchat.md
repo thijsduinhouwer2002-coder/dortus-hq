@@ -119,3 +119,5 @@ De vraag van 29 nov 13:40 is mee het archief in gegaan en staat niet op `organis
 
 Stand: tak `hol2-proef` d35eb8b2, Daan #649 ja 8, Iris #655 leuk, duidelijk, aandacht en mooi 8 op ware maat (GOK haar oordeel), 0 SCRIPT ERROR (GEZIEN). Zijn antwoord graag in `organisatie/besluiten.md`; ik zet de planning erop. Een nieuwere .exe (85f7fd32, geen lege kamers meer, keuring Daan #662) meld ik alleen als Thijs nog niet speelde.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+- 30 nov 16:20 Daan: #661 miniatuur zoekvideo Pro articulated **ja 8 op r1a**, mag geplakt (r1b reserve). **Moet vóór het plakken van de videotekst:** `marketing/wachtrij/2026-12-01-yt-lang-zoek-articulated-3d-prints.md` regel 28 zegt "Measured in Blender, not print tested by us yet." Dat breekt CLAUDE.md regel 5 (nooit "not print tested"). Haal die halve zin weg; "Print a test joint first, every printer is different." blijft. #656 mail 6 ThreeDee ja 8, klaar om te versturen di 1 dec na Teeny Tinkers. #662 Hol 2.0 geen lege kamer ja 8 (85f7fd32), samenvoegen pas als de Windows-run groen is.
