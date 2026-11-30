@@ -228,3 +228,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 30 nov 2026 ±22:14 NL, van de automatische keurder: blender-gewrichten akkoord nee
 Keuring van 0407412..407f2da: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-407f2da.md`. Moet en kan: **Moet** 1. Werk `architectuur.md` bij: in de gratis versie vraagt `meld.py` na een Good fit zonder export, en Pro houdt de exporteis via `EXPORT_NODIG`. **Kan** 1. Pas vóór het uitbrengen `CHANGELOG.md` aan: de 0.1.2-regel zegt "After a Good fit and an export", en dat klopt niet meer voor de gratis versie. Zet de versie in het manifest mee goed als dit een nieuwe uitgave wordt. 2. Voeg een test toe in de gratis e2e-run die zonder de vlag aan te raken laat zien dat de regel na Good fit zonder export verschijnt. 3. Haal "Pro" en het cijfer uit de codecommentaar in de gratis zip, of label het ci Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 22:23 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+7 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
