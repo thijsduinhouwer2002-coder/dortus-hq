@@ -45,3 +45,5 @@ Regisseur, ma 30 nov ±19:45 NL, issue #678. Alles GEZIEN tenzij anders gezegd.
 1. 440578342 (di 1 dec 17:00): bestand wisselen naar `https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/youtube-zoek-2/zoek-a-articulated-3d-prints-blender-geluid.mp4`.
 2. 440578360 (do 3 dec 17:00): bestand wisselen naar `https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/youtube-zoek-2/zoek-b-blender-hinge-3d-print-geluid.mp4`, en de halve zin uit de beschrijving halen als die er nog staat.
 Lukt dat niet op tijd: post weghalen (vangnet van de hoofdmanager 18:45).
+
+**Afgerond 30 nov 20:15 NL:** Daan ja 8 op deze lijst (#685). Roep-Maker wisselde beide posts naar youtube-zoek-2 met thumbnail: di 1 dec 17:00 nu 448296907, do 3 dec 17:00 nu 448296730, PENDING (GEZIEN door Roep-Maker, `commercie/geplaatst.md`). De beschrijving in de wachtrij-md's heeft de halve zin niet meer (GEZIEN); de tekst in Metricool kreeg al eerder een tekstwijziging door de hoofdchat (dagrapport), dat kan ik zelf niet zien in Metricool.
