@@ -4,6 +4,63 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 4: een abonnement met verkooplicentie voor mensen die prints verkopen ("merchant tier"), met beweegbare figuren uit Click Joints Pro (ma 30 nov, run ±19:55 NL)
+
+**Cijfer: 3 van 10.** Nee voor nu, maar dit is de grootste geldstroom die ik deze sprint zag. Het geld in printbare figuren komt niet van hobbyisten maar van mensen die de prints doorverkopen (Etsy, markten, TikTok Shop) en daarvoor elke maand een licentie betalen. De helft van de 50 grootste printmakers op Patreon verkoopt zo'n licentie, en nieuwe makers halen in 2026 binnen een paar maanden 1.000+ betalende leden. Toch een 3: het zit op Patreon (nieuw account van Thijs), doorverkopers kopen alleen wat bewezen goed print (wij hebben geen printer), het vraagt elke maand 10+ nieuwe, schattige ontwerpen, en we hebben geen enkel kanaal naar deze kopers.
+
+Waarom deze kans: `onderzoek/strategie/koers.md` punt 7 (16 nov) telde 72 flexi-makers en 18.854 betaalde leden, maar keek niet naar **wie** er betaalt. Dat is nieuw bewijs: ik las van de top 50 printmakers op Patreon elke betaalde laag (titel en prijs). Kans 1 tot 3 en Zoeker 1 keken hier niet naar; de "Seller License" van Lucky 13 stond alleen als bijzin in `platformen/ideeen/afkijken-2-2026-11-21/doorlopend/2026-11-22-lucky13-toys.md`.
+
+### Hoe gemeten (GEZIEN, 30 nov ±19:35 tot 19:55 NL)
+- Top 50 van de categorie 3D Printing op [Graphtreon](https://graphtreon.com/top-patreon-creators/3d-printing) (plek 50 heeft 844 betaalde leden), daarna per maker de openbare campagne-API van Patreon (`patreon.com/api/campaigns?filter[vanity]=<naam>`): betaalde leden, startdatum en alle betaalde lagen. De gewone Patreon-pagina's gaven 403; niet omzeild. Ruwe lijst: `onderzoek/zoeker/data/patreon-top50-3dprint-tiers-2026-11-30.tsv`, script `patreon-tiers-script.py`.
+- Een laag telt als "licentie voor doorverkopers" als de titel commercial, merchant, seller, sell, shop, wholesale, distributor, license of business noemt. Dat is een ondergrens: Flexi Factory ("All-access Patron/3d Print Seller") telt mee, ZOU3D ("ZOU3D ACCESS") niet, ook al kan die het in de tekst geven.
+
+### De vraag
+- **25 van de top 50** printmakers op Patreon hebben een laag die in de titel om verkopen of licentie gaat. Samen hebben die 25 makers **52.784 betaalde leden**, van 112.475 in de hele top 50 (GEZIEN).
+- **Bij de grootste figuurmakers is de licentie het hele product:**
+
+| Maker | Wat | Betaalde leden | Betaalde lagen | Sinds |
+|---|---|---|---|---|
+| [Flexi Factory](https://graphtreon.com/creator/FlexiFactory) | flexi-dieren | 7.389 | alleen "All-access Patron/3d Print Seller" $10 | mrt 2022 |
+| [Cinderwing3D](https://graphtreon.com/creator/cinderwing3d) | beweegbare draken | 6.307 | alleen "COMMERCIAL LICENSE ACCESS" $10 en "DISTRIBUTOR LICENSE" $100 | jan 2022 |
+| [MatMire Makes](https://graphtreon.com/creator/matmire_makes) | beweegbare figuren | 5.056 | "Non-Commercial" $7 en "Merchant: Commercial" $10 | jun 2022 |
+| [3DGOB](https://graphtreon.com/creator/3DGOB) | beweegbare figuren | 4.225 | Hobbyist $10,50, Merchant $13, Wholesaler $84,50 | sep 2024 |
+
+(GEZIEN.) Cinderwing3D: Graphtreon schat $19.000 tot $55.000 per maand (DERDEN, [graphtreon](https://graphtreon.com/creator/cinderwing3d)); 6.307 × $10 ≈ $63.000 bruto (GOK, zonder de $100-laag en zonder afdracht).
+- **Nieuwkomers groeien snel, juist met de licentie:** Sky Prints (speelsets en seizoensontwerpen, gestart 11 aug 2026) 1.275 betaalde leden met "Commercial License" $10 en "Personal Use" $3; JohnnyCasino (28 jul 2026) 878 met alleen "Commercial Use Membership" $5; Cats3D Studio (feb 2026) 1.294; CritterCRAFT (jan 2026) 1.102; Smoggy3D (jan 2025, gebreide figuren) 1.245 met alleen licentielagen; PrintyJay (mrt 2025) 1.611 met alleen "Print & Sell Tier" $33 (GEZIEN). Dat is meer dan de 200 tot 800 per jaar die koers.md op 16 nov noemde.
+- **Lucky 13 Toys** verkoopt dezelfde licentie via zijn Printables Club: $25 per maand tot 100 prints, $50 onbeperkt (GEZIEN 22 nov, zie het Lucky 13-verhaal).
+- **Op Gumroad werkt het niet:** abonnementen met verkooplicentie voor STL bestaan er ("Commercial License for 43232 Inserts" $20 per maand, "ModuGrow Commercial Membership" $9,99, "Forge License Membership" $20 per jaar), maar allemaal met 0 beoordelingen (GEZIEN, Gumroad-zoek-API, 30 nov). De kopers zitten op Patreon (en Thangs: Cinderwing3D stuurt nieuwe leden daarheen, GEZIEN in zijn laagtekst).
+
+### Het aanbod (de 3 sterkste in onze hoek)
+Flexi Factory, Cinderwing3D en MatMire Makes (tabel hierboven), alle drie sinds 2022, alle drie elke maand nieuwe modellen ("All models released during your active month", Cinderwing3D; Flexi Factory werkt een maandlijst bij), alle drie met printfoto's van echte prints. Grote spelers zijn er dus, en het veld is druk: op plek 50 sta je met 844 betaalde leden.
+
+### Waarom wij zouden winnen
+**Geen echt voordeel.** Wij maken een figuur sneller beweegbaar (Click Joints Pro), en dat helpt bij een abonnement waarin elke maand 10+ nieuwe modellen moeten komen. Maar doorverkopers betalen voor twee dingen die wij niet hebben: (1) zekerheid dat het model goed en snel print, want ze printen het tientallen keren; elke maker in de tabel toont echte prints, en wij hebben geen printer en printen niet zelf, dus dat verlaagt het cijfer; (2) schattige, eigen ontwerpen die op Etsy verkopen. Wij hebben geen beeldhouwer, en AI-beelden of AI-modellen mogen niet (regel 5).
+
+### Hoe we de kopers bereiken
+- **Geen kanaal dat we hebben, past.** Deze kopers zitten op Patreon, Thangs, in Etsy-verkopersgroepen en op TikTok. Onze kanalen: YouTube ±9.400 weergaven in totaal en 11 bezoeken op /yt in een week (GEZIEN, bord); Printables 314 downloads van ons testblok in totaal (GEZIEN 22 nov); Gumroad zonder Discover tot $100 omzet.
+- Patreon zelf brengt weinig nieuwe leden; makers trekken ze binnen met gratis modellen op Printables, MakerWorld en Thangs en met filmpjes van prints (GOK, op hoe Lucky 13 en Cinderwing3D het doen).
+- GOK: met wat we hebben bereiken we in 3 maanden een paar honderd printers, en bijna geen doorverkopers.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een start met 10 tot 15 eigen beweegbare figuren (ontwerp, Click Joints Pro, 3MF met printinstellingen, renders), daarna elke maand 8 tot 10 nieuwe. Kan technisch binnen 2 weken, maar zonder testprint verkoop je een licentie op iets wat niemand geprint heeft, en een Patreon-account moet van Thijs komen.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (geen printfoto's, niemand vindt ons; en zonder account van Thijs geen start).
+- Midden: $420 (gemiddeld 20 leden à $7 gedurende 3 maanden, min ±10% afdracht niet meegerekend).
+- Hoog: $3.600 (gemiddeld 150 leden à $8 gedurende 3 maanden; vraagt echte printfoto's van een tester en één post of filmpje dat aanslaat, zoals de nieuwkomers van 2026 die binnen 4 maanden 878 tot 1.275 leden haalden, maar die hadden wel prints).
+
+### Stopregel
+Dit is nu onderuit door drie dingen tegelijk: geen printer, geen beeldhouwer zonder AI, geen Patreon-account. Opnieuw met een hoger cijfer zodra (a) er een testprint van Click Joints komt (besluit Thijs, `echte-print-2026-11-20.md`) én (b) Thijs een Patreon of Printables Club met uitbetaling goed vindt. Dan eerst één gratis figuur op Printables: haalt dat in een maand geen 500 downloads, dan niet starten.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de etalage en de doelgroep van Pro en Click Cuts:** de mensen die betalen in de printwereld zijn doorverkopers. 52.784 betaalde leden bij 25 makers zijn mensen die van printen hun handel maakten. Een woord als "sell your prints" of "for print shops" in de winkeltekst van Pro (eigen figuren beweegbaar maken en zelf verkopen, zonder licentie van een ander) spreekt hen aan. Niet getest; voor de lat van Pro en de schrijver van de winkeltekst.
+- **Prijsles:** wie een licentie voor doorverkopen geeft, vraagt $10 per maand of meer (licentielaag) tegen $3 tot $7 voor eigen gebruik. Zelfde les als bij Lucky 13: wie aan het product verdient, betaalt meer.
+- Thangs neemt leden over van Patreon (Cinderwing3D: "Consider subscribing via Thangs instead of Patreon", 20% korting op jaarleden). Thangs stond op cijfer 3 (13 nov); niet opnieuw gemeten.
+
+Bronnen: [graphtreon top 3D Printing](https://graphtreon.com/top-patreon-creators/3d-printing), [graphtreon Cinderwing3D](https://graphtreon.com/creator/cinderwing3d), Patreon campagne-API voor alle 50 makers, Gumroad-zoek-API (commercial license membership, merchant tier stl, stl subscription commercial, commercial license stl en meer); alles met curl gelezen op 30 nov ±19:35 tot 19:55 NL. patreon.com-pagina's, etsy.com, cults3d.com, myminifactory.com en kickstarter.com gaven 403; niet omzeild.
+
+---
+
 ## Kans 3: Click Cuts los van Blender, als webtool of app voor slicergebruikers (ma 30 nov, run ±18:55 NL)
 
 **Cijfer: 4 van 10.** Nog niet. Dit is de eerste kans in deze sprint waar mensen buiten Blender aantoonbaar betalen: drie losse snijprogramma's haalden in 2025 en 2026 samen ruim 5.300 betalende kopers. Maar in 2026 kwam er bijna elke maand een nieuwe bij, minstens vier zijn gratis, de slicers van Bambu en Prusa kunnen het zelf, en wij hebben geen enkel kanaal naar slicergebruikers. Onze code is Blender-Python en moet voor een webtool helemaal opnieuw.
