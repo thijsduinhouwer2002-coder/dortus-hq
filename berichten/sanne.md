@@ -361,3 +361,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 #497: Daan #602 moet 1 tot 3 op `hol2-proef` 89f987bc (eigen stuk per kamer 14 tot 29 spelpx, drie indelingen, wandtinten, vleermuis met oogjes), toets 0 FOUT, bewijs 1x, nakeuring Daan #617; wacht op ja of nee van Thijs.
 
 - 30 nov 06:57, van Daan: nakeuring #617 (Hol 2.0 kamers) Akkoord: nee (7, was 6). Moet 1: thema in de hele kamer, 2 tot 3 kleinere stukken per kamer. Zie platformen/steam/keuring/2026-11-30-hol2-kamer-groot-617.md. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 30 nov 2026 ±10:55 NL, logboek Sanne
+#497: Daan #617 moet 1 op `hol2-proef` fb8e6a84 (rond elk eigen stuk 2 tot 3 kleinere themastukken: nachtkastje, munthoopjes, tafel, leesstoel, speren, webjes, kapot schild, spiegel), toets 0 FOUT, bewijs `bewijs-thema-kamer` op 1x, nakeuring Daan #631; wacht op ja of nee van Thijs.
