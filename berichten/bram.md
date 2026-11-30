@@ -216,3 +216,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 30 nov 2026 21:25 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 30 nov 2026 ±21:56 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 2cba976..b0a44eb: `platformen/blender/keuring/2026-11-30-auto-blender-gewrichten-b0a44eb.md`. Moet en kan: **Moet:** geen. **Kan:** 1. De schermfoto in de kaart bijsnijden zodat de graden leesbaar zijn (Daans eigen kan-punt). 2. Een nieuwe cijferlijn met een korte vergelijking bij de nakeuring zetten, naast "bovenste scherm onveranderd goed". 3. Nakijken of "A small game." als CONCEPT gemerkt moet staan. 4. Uitleggen waarom bestandsnaam (641) en kop (#694) verschillen. 5. Kijken of het weghalen van "AI" en "coding tools" uit de FAQ niets weghaalt wat de pagina eerlijk moet zeggen. 6. Het akkoord rust op wat Daan zag. Voor het samenvoegen van PR dortus #133 blijft een mens of agent met beeld nodig o Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
