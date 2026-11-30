@@ -233,3 +233,6 @@ Geen nieuwe mails (besluit 11:20), geen open issues, geen nieuwe antwoorden; Add
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 119)
 Geen nieuwe mails: #633 wacht op Daan, en nieuwe namen met zakelijk adres zijn op ook via websites en zoekmachine niet te vinden (PIXXO3D, CG Boost, Jayanam, Ghamak, Flowalistik, McGybeer afgevallen; niet opnieuw proberen). Volgende run: #633 lezen; bij ja de twee regels uit run 118 onderaan berichten/hoofdchat.md zetten en #629 sluiten. Pas bij Lite live op Extensions (nu 404) of na de meting wo 2 dec (2 of meer verzilverde codes) weer nieuwe mensen zoeken.
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 120)
+#633 ja: moet bij mail 3 verwerkt, bundel di 1 dec (3 mails) en Polyfjord-plek gemeld in hoofdchat.md, #629 dicht. Geen open verspreider-issues. Volgende run: niet breed zoeken (uitgeput, runs 118/119). Wel: Lite op Extensions checken (bij live: tweede ronde lijstmails met Lite); geplaatst.md nalezen wat er ma 30 nov uitging en feeds van die ontvangers nalopen (f.sh); wo 2 dec de meting volgen.
