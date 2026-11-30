@@ -4,6 +4,58 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 3: Click Cuts los van Blender, als webtool of app voor slicergebruikers (ma 30 nov, run ±18:55 NL)
+
+**Cijfer: 4 van 10.** Nog niet. Dit is de eerste kans in deze sprint waar mensen buiten Blender aantoonbaar betalen: drie losse snijprogramma's haalden in 2025 en 2026 samen ruim 5.300 betalende kopers. Maar in 2026 kwam er bijna elke maand een nieuwe bij, minstens vier zijn gratis, de slicers van Bambu en Prusa kunnen het zelf, en wij hebben geen enkel kanaal naar slicergebruikers. Onze code is Blender-Python en moet voor een webtool helemaal opnieuw.
+
+Waarom deze kans: kans 1 en 2 gingen over printbestanden verkopen, en daar faalt het op printfoto's. Een gereedschap heeft dat probleem minder (het werkt op het scherm), en Click Cuts doet het al in Blender: printer kiezen, één klik, alles past, met pen of magneetgat, nummers en een passingproef. De vraag was: hoe groot is dezelfde vraag bij de miljoenen printers die geen Blender gebruiken? `producten/blender-splitser/concurrentie.md` noemt een paar webtools (regel 84) maar telde geen geld; Zoeker 1 en `onderzoek/verkenner/` keken hier niet naar.
+
+### De vraag
+- **Er wordt echt voor betaald, buiten Blender:**
+  - Audja (Estland, beta sinds 23 juni 2026, snijden plus verven en repareren): 2.558 lifetime-licenties van $49 tot $99 tot 16 sep 2026, 10.700 aanmeldingen, 4.002 actief per maand (DERDEN, eigen teller van de maker, [audja-blog](https://makers.audja.com/blog/audja-vs-split3r-vs-luban-splitting-big-models)). Rekensom GOK: 1.000 × $49 + 1.000 × $79 + 558 × $99 ≈ $183.000 in drie maanden.
+  - Split3r (Frankrijk): 2.459 backers op Kickstarter in sep 2025, ruim € 111.000, nu € 60 en € 95 lifetime (DERDEN, zelfde blog).
+  - ModelSplitter (Nick, VK): Kickstarter 3 nov tot 3 dec 2026, £ 11.794 van 332 backers, gemiddeld £ 35, 472% van het doel (DERDEN, [PledgeBox-tracker](https://www.pledgebox.com/projects/modelsplitter), curl 30 nov ±18:50 NL). Dat is nu, deze maand.
+  - LuBan3D (sinds 2019): $30 per maand, $150 per jaar, $750 voor altijd (DERDEN, [splicestl](https://splicestl.com/split-stl-luban), prijzen nagekeken 13 okt 2026).
+- **Vraag op het forum van Bambu, 20 apr 2026:** "add a function for cutting large models. For example, like Luban3D. It cuts oversized models to size, adds connectors, and numbers the parts" en "you only set the size of your print area, and it cuts it with one click" (GEZIEN, [forum.bambulab.com](https://forum.bambulab.com/t/cutting-big-models-like-luban3d/250540)). Dat is letterlijk wat Click Cuts doet.
+- Ter vergelijking, in Blender: Cleave 300+ en Split 3D Print 400+ op Superhive (GEZIEN 23 nov, lat Click Cuts). De markt buiten Blender is dus minstens 5 keer zo groot (GOK, op de kopers hierboven).
+
+### Het aanbod (de 3 sterkste, plus de gratis muur)
+| Maker | Wat | Prijs | Bewijs | Laatste update |
+|---|---|---|---|---|
+| Audja | app Windows en Mac, snijden, verbinders, verven, repareren, 25 talen | gratis beta, lifetime $99 tot $149, daarna $8,99 per maand | 2.558 licenties, 21.168 downloads (DERDEN) | beta 4.3, sep 2026 |
+| Split3r | app Windows, Linux, Mac-beta, beste verbinders volgens Audja zelf | € 60 en € 95 | 2.459 backers, € 111.000+ (DERDEN) | 1.5.0, 5 builds jun tot sep 2026 |
+| ModelSplitter | webtool met tekenen van een naad (band, touw, vlak, "Auto multi-plane, cuts that fit my printer"), sleutels en magneetgaten | gratis publieke beta, Kickstarter £ 35 gemiddeld | 332 backers (DERDEN); site GEZIEN ([modelsplitter.com](https://modelsplitter.com/)) | Snap 1.0.2 op 8 nov 2026 (GEZIEN, [Snapcraft](https://snapcraft.io/model-splitter)) |
+
+**De gratis muur (GEZIEN of DERDEN):** splicestl (gratis in de browser, 9 soorten verbinding, 152 printers), 3D Splitter (gratis in de browser sinds dec 2025, printerprofielen, zwaluwstaart en gaten, [Notebookcheck](https://www.notebookcheck.net/3D-printing-big-stuff-on-small-printers-made-easy-with-new-free-browser-based-tool.1184411.0.html)), PartFit 3D (gratis, Product Hunt, 7 stemmen, [hunted.space](https://www.hunted.space/product/partfit-3d)), Meshy "3D Splitter, Auto Split into Printable Parts" (gratis bij een groot bedrijf), en het Cut Tool met verbinders in Bambu Studio, PrusaSlicer en Orca ([Bambu-wiki](https://wiki.bambulab.com/en/software/bambu-studio/cut-tool)). Bambu Lab onderzoekt zelf automatisch knippen (DERDEN, kop van all3dp, pagina gaf 403, niet omzeild). Grote spelers zijn er dus: Bambu kan dit morgen gratis in de slicer zetten.
+
+### Waarom wij zouden winnen
+**Geen echt voordeel.** Onze één-klik-passing, nummers en passingproef zijn goed, maar Audja, LuBan, 3D Splitter en ModelSplitter doen "past op je bed" ook al automatisch, en LuBan nummert ook. Ons enige pluspunt is dat het snijden bij ons al werkt en getest is (e2e in Blender 4.2 en 5.3). Dat telt maar half, want voor een webtool moet alles opnieuw in JavaScript met een booleaanse bibliotheek in de browser (GOK: manifold-3d). Zonder printer kunnen wij ook geen foto van een in elkaar gezet beeld laten zien, terwijl Split3r en Audja dat wel doen; dat verlaagt het cijfer.
+
+### Hoe we de kopers bereiken
+- **Geen kanaal dat we hebben, past.** YouTube ±9.400 weergaven in totaal en 11 bezoeken op /yt in een week (GEZIEN, bord). Printables: 314 downloads van ons testblok in totaal (GEZIEN 22 nov). Gumroad Discover pas na $100 omzet.
+- De concurrenten kwamen binnen via Kickstarter (nieuw account, mag niet), pers (Notebookcheck, Fabbaloo, 3DPrint.com: daar zouden we iemand moeten benaderen, alleen via de hoofdchat met de vaste regels) en Reddit-posts (r/BambuLab, alleen via Thijs).
+- GOK: een gratis webtool op dortus.com/click-cuts met een betaalde knop haalt zonder pers ±50 tot 300 bezoekers per maand via zoeken, waarvan 1 tot 3% koopt.
+
+### Bouwtijd
+GOK 2 tot 3 weken voor een webtool die het kernwerk doet (STL inladen, printer kiezen, vlakke sneden tot alles past, ronde pen, nummer, STL of 3MF eruit), en dan nog zonder naad langs de vorm, verven of reparatie. Kan dus net niet binnen 2 weken op het niveau van de beste concurrent, en regel 10 van CLAUDE.md vraagt dat niveau eerst.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (gratis tools en de slicer winnen, niemand vindt ons).
+- Midden: $570 (30 verkopen à $19 via een gratis webtool met betaalde export, vooral via zoeken en de bestaande Click Cuts-pagina).
+- Hoog: $5.000 (200 à $25; vraagt één aanslaande Reddit-post of persstuk, zoals ModelSplitter 332 kopers in een maand haalde met Kickstarter).
+
+### Stopregel
+Dood zodra Bambu Studio of Orca een knop "cut to fit plate" met verbinders krijgt (de vraag van 20 apr 2026 is precies dat), of als we geen kanaal naar slicergebruikers vinden dat zonder nieuw account werkt. Opnieuw met een hoger cijfer als (a) Click Cuts in Blender eerst verkoopt (10+ verkopen, dan weten we dat de aanpak aanslaat) en (b) ModelSplitter na de Kickstarter laat zien dat een webtool zonder groot bedrijf erachter blijft verkopen.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de Productbouwer en de lat van Click Cuts:** buiten Blender kost een snijprogramma € 60 tot $149 voor altijd (Split3r, Audja) of $150 per jaar (LuBan). Click Cuts staat op $19. Wie printers bedient, betaalt dus meer dan wij vragen; dat steunt het voorstel van $24 in de lat. Audja en Split3r staan nog niet in `organisatie/lat/click-cuts.md`.
+- **Voor de etalage van Click Cuts:** de zin van de Bambu-vraag ("set the size of your print area, and it cuts it with one click") is een kant-en-klare winkelzin in de woorden van een koper.
+- ModelSplitter laat verbinders kiezen op "Keeps the drawn step" en "Chamfer, tapered plug": dat is hetzelfde gat als regel 98 van `concurrentie.md` (pen die plat ligt).
+
+Bronnen: [audja-blog](https://makers.audja.com/blog/audja-vs-split3r-vs-luban-splitting-big-models), [splicestl over LuBan](https://splicestl.com/split-stl-luban), [PledgeBox ModelSplitter](https://www.pledgebox.com/projects/modelsplitter), [modelsplitter.com](https://modelsplitter.com/), [Snapcraft](https://snapcraft.io/model-splitter), [Bambu-forum](https://forum.bambulab.com/t/cutting-big-models-like-luban3d/250540), [Bambu-wiki Cut Tool](https://wiki.bambulab.com/en/software/bambu-studio/cut-tool), [Notebookcheck](https://www.notebookcheck.net/3D-printing-big-stuff-on-small-printers-made-easy-with-new-free-browser-based-tool.1184411.0.html), [hunted.space PartFit](https://www.hunted.space/product/partfit-3d); alles met curl gelezen op 30 nov ±18:40 tot 18:55 NL. luban3d.com, alternativeto.net, all3dp.com, fabbaloo.com, meshy.ai en backerkit.com gaven 403 of een Cloudflare-uitdaging; niet omzeild. audja.com laadt alleen in de browser; interne API niet gelezen.
+
+---
+
 ## Kans 2: printbare STL-pakketten verkopen in onze eigen Superhive-winkel (ma 30 nov, run ±18:30 NL)
 
 **Cijfer: 2 van 10.** Nee. Superhive heeft een eigen afdeling "3D Printable" met 1.528 producten, maar daar koopt bijna niemand een printbestand. Van de 328 producten uit de laatste 6 maanden haalt geen enkel echt printmodel 10 verkopen.
