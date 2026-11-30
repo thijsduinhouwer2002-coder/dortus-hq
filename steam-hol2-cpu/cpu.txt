@@ -1,8 +1,8 @@
-Hol 2.0 CPU-meting, commit f93e6d14ee399846e0f33b0d805840688adc44fc, run 46461691721; proef = deze commit, voor = 4d8a7e8a (d7eaa5f6^), main = origin/main
-main96 : CPU-s per 10 s 1.206 / 1.144 / 2.125 / 1.831 gemiddeld 1.576 ; beelden per 10 s 120 / 120 / 120 / 120 gemiddeld 120
-voor120 : CPU-s per 10 s 0.719 / 0.119 / 0.094 / 1.662 gemiddeld 0.648 ; beelden per 10 s 120 / 120 / 120 / 120 gemiddeld 120
-proef120 : CPU-s per 10 s 0.231 / 0.906 / 0.487 / 1.65 gemiddeld 0.818 ; beelden per 10 s 120 / 120 / 120 / 120 gemiddeld 120
-proef120b : CPU-s per 10 s 1.7 / 0.181 / 0.887 / 1.556 gemiddeld 1.081 ; beelden per 10 s 120 / 120 / 120 / 120 gemiddeld 120
-voor216 : CPU-s per 10 s 0.456 / 0.306 / 2.137 / 2.219 gemiddeld 1.28 ; beelden per 10 s 120 / 120 / 120 / 120 gemiddeld 120
-proef216 : CPU-s per 10 s 2.181 / 1.756 / 0.894 / 0.212 gemiddeld 1.261 ; beelden per 10 s 120 / 120 / 120 / 120 gemiddeld 120
-proef216b : CPU-s per 10 s 0.937 / 0.206 / 2.081 / 1.544 gemiddeld 1.192 ; beelden per 10 s 120 / 120 / 120 / 120 gemiddeld 120
+Hol 2.0 CPU-meting, commit 66b80b63b6eaa745b785a05bb14f18aaa17901ff, run 46467499299; proef = deze commit, voor = 4d8a7e8a (d7eaa5f6^), main = origin/main
+main96 : CPU-s per 10 s 2.321 / 2.038 / 1.32 / 2.187 / 2.272 / 1.093 / 2.225 / 2.155 gemiddeld 1.951 ; beelden per 10 s 120 / 120 / 120 / 120 / 120 / 120 / 120 / 120 gemiddeld 120
+voor120 : CPU-s per 10 s 0.133 / 0.258 / 1.921 / 0.508 / 0.57 / 1.523 / 1.226 / 1.96 gemiddeld 1.012 ; beelden per 10 s 120 / 120 / 120 / 120 / 120 / 120 / 120 / 120 gemiddeld 120
+proef120 : CPU-s per 10 s 1.663 / 1.976 / 0.765 / 2.038 / 1.335 / 1.898 / 1.929 / 0.383 gemiddeld 1.498 ; beelden per 10 s 120 / 120 / 120 / 120 / 120 / 120 / 120 / 120 gemiddeld 120
+proef120b : CPU-s per 10 s 1.726 / 0.64 / 1.312 / 0.648 / 1.874 / 1.249 / 0.664 / 0.25 gemiddeld 1.045 ; beelden per 10 s 120 / 120 / 120 / 120 / 120 / 120 / 120 / 120 gemiddeld 120
+voor216 : CPU-s per 10 s 1.656 / 1.788 / 0.515 / 2.163 / 2.116 / 1.733 / 1.741 / 1.57 gemiddeld 1.66 ; beelden per 10 s 120 / 120 / 120 / 120 / 120 / 120 / 120 / 120 gemiddeld 120
+proef216 : CPU-s per 10 s 1.827 / 1.476 / 0.726 / 0.585 / 0.945 / 0.757 / 1.281 / 1.452 gemiddeld 1.131 ; beelden per 10 s 120 / 120 / 120 / 120 / 120 / 120 / 120 / 120 gemiddeld 120
+proef216b : CPU-s per 10 s 2.155 / 1.437 / 1.78 / 1.718 / 2.015 / 1.07 / 2.062 / 2.03 gemiddeld 1.783 ; beelden per 10 s 120 / 120 / 120 / 120 / 120 / 120 / 120 / 120 gemiddeld 120
