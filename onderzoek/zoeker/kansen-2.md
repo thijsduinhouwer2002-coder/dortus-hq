@@ -4,6 +4,69 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 2: printbare STL-pakketten verkopen in onze eigen Superhive-winkel (ma 30 nov, run ±18:30 NL)
+
+**Cijfer: 2 van 10.** Nee. Superhive heeft een eigen afdeling "3D Printable" met 1.528 producten, maar daar koopt bijna niemand een printbestand. Van de 328 producten uit de laatste 6 maanden haalt geen enkel echt printmodel 10 verkopen.
+
+Waarom deze kans: kans 1 keek naar Gumroad en Printables. Superhive is de winkel waar onze kopers al zitten (Blender-mensen die printen, de kopers van Cleave, Split-3DPrint en straks Click Cuts) en waar wij al een winkel hebben, dus zonder nieuw account. Dat was nog niet gemeten: `onderzoek/verkenner/` en Zoeker 1 keken op Superhive alleen naar add-ons.
+
+### Hoe gemeten (GEZIEN, 30 nov)
+- Alle 67 pagina's van [superhivemarket.com/categories/3d-printable/browse](https://superhivemarket.com/categories/3d-printable/browse) gelezen met curl, daarna alle 1.528 productpagina's (prijs, verkoopteller, beoordelingen, datum, maker). Ruwe lijst: `onderzoek/zoeker/data/superhive-3d-printable-2026-11-30.tsv`, script `superhive-categorie-script.py`.
+- **Let op de teller:** Superhive toont "Sales" pas vanaf 10 verkopen. Bewijs: onze eigen [Click Joints Pro](https://superhivemarket.com/products/click-joints-pro) heeft 1 verkoop op Superhive (bord, 30 nov) en toont geen verkoopteller (GEZIEN). Geen teller betekent dus 0 tot 9.
+- Daarnaast een zoektocht met 10 printwoorden (stl, 3d print, printable, articulated, action figure, miniature, cosplay, flexi en meer): 855 producten, vooral add-ons.
+
+### De vraag
+| Leeftijd | Aantal | 10+ verkopen | 100+ | Mediaan prijs |
+|---|---|---|---|---|
+| jonger dan 3 maanden | 113 | 0 | 0 | $10,00 |
+| 3 tot 6 maanden | 215 | 2 | 0 | $7,75 |
+| 7 tot 12 maanden | 648 | 1 | 0 | $4,40 |
+| 1 tot 2 jaar | 129 | 2 | 0 | $8,00 |
+| ouder dan 2 jaar | 216 | 19 | 2 | $11,56 |
+| **alles** | **1.528** | **24 (1,6%)** | **2** | |
+
+(GEZIEN.) De 2 met 10+ uit de laatste 6 maanden zijn geen printmodellen maar renderpakketten (150 sci-fi-panelen, 1.300 ornamenten). De twee met 100+ zijn een Gothic architectuurpakket uit 2018 (300+) en de add-on BlendCad (100+). De afdeling is vooral een stortplaats: twee makers zetten er samen 686 producten neer (edjan 419, siddique-art 267, GEZIEN), autokappen en lijsten van $4 tot $11, allemaal zonder teller.
+
+**Het echte printmodel met de meeste verkopen:** een wolf (STL, $3, 5 jaar oud), een kerststal ($31,89, 7 jaar oud) en "Elevated" ($3, 6 jaar oud), elk 10+ (GEZIEN). Over jaren gemeten zijn dat 10 tot 50 kopers per product.
+
+Wat op Superhive voor printers wel verkoopt, zijn **add-ons**: Instant Clean 5.000+, Bildeform (reliëf uit een plaatje) 500+, Cleave 400+, Split-3DPrint 400+, Surface Lab (printtexturen) 200+ (GEZIEN, zoektocht). Superhive-kopers kopen gereedschap, geen printbestanden. Dat is al ons huidige vak (Pro, Click Cuts) en dus geen nieuwe kans.
+
+### Het aanbod (de 3 sterkste)
+| Maker | Wat | Prijs | Verkopen | Laatste update |
+|---|---|---|---|---|
+| [real-fantasy](https://superhivemarket.com/products/gothic-architecture-elements-pack) | Gothic architectuurdelen (ook printbaar) | $10 | 300+, 3 beoordelingen | ±8 jaar oud |
+| [praehist3d](https://superhivemarket.com/products/christmas-nativity-figurines-set-3d-printable-3d-scan-) | kerststal, 3D-scan, printbaar | $31,89 | 10+ | ±7 jaar oud |
+| [dionizio-lopes](https://superhivemarket.com/products/wolf-howling-stl-file-3dmodel-print) | huilende wolf STL | $3 | 10+ | ±5 jaar oud |
+
+(GEZIEN.) Grote spelers zijn er niet; er is gewoon geen markt. **Precies ons idee draait er nu als proef:** "Flexi Friends", 8 beweegbare print-in-place dieren in STL en 3MF voor $19 van sonneblomdigitaal, geplaatst op 29 nov (GEZIEN, [link](https://superhivemarket.com/products/flexi-friends-print-in-place-creatures)). Dezelfde maker zette op 15 nov een terreinpakket van $39 neer, ook nog zonder teller. En stlforge zette in 3 weken 13 kerst-STL's à $12,99 neer, allemaal zonder teller. Wie wil weten of dit toch werkt, kijkt over een maand of Flexi Friends een teller heeft; dat kost ons niets.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Wij kunnen een figuur met Click Joints Pro snel beweegbaar maken, maar op Superhive is het probleem niet het aanbod: 113 nieuwe printproducten in 3 maanden met 0 die 10 verkopen haalt. Daarbij geen printfoto's (wij hebben geen printer en printen niet zelf), en dat verlaagt het cijfer nog verder. Eén mogelijk klein plusje: een STL-pakket in onze winkel kan dienen als voorbeeld van wat Pro maakt. Dat is etalage voor Pro, geen eigen geld.
+
+### Hoe we de kopers bereiken
+- Superhive: 1,69 mln bezoeken in oktober (DERDEN, [Semrush](https://cw.semrush.com/website/superhivemarket.com/overview/), uit `route-b.md`). Onze winkel daar: 1 verkoop van Pro in ruim een week, via de affiliate van Superhive (GEZIEN, bord). Een nieuw product komt even bij "nieuw" te staan, verder niets.
+- YouTube: ±9.400 weergaven, maar maar 11 bezoeken op /yt in een week (0,26%, GEZIEN, bord). Dat bereik zet nu al bijna niets om naar onze eigen add-on.
+- GOK: met een STL-pakket bereiken we in 3 maanden een paar honderd kijkers op Superhive, en van de 1.528 bestaande producten zet 98% minder dan 10 stuks om.
+
+### Bouwtijd
+GOK 2 tot 4 dagen voor één pakket van 3 tot 5 beweegbare figuren met Pro, renders en een winkelpagina. Kan binnen 2 weken, maar vraagt een Superhive-keuring (Click Cuts staat daar sinds 27 nov op Pending).
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals 1.504 van de 1.528 producten, geen teller).
+- Midden: $40 (5 verkopen à $10, min ±20% voor Superhive (GOK), plus een paar Pro-kopers die het erbij nemen).
+- Hoog: $250 (25 verkopen à $12 min afdracht; dan zouden we bij de beste 2% van de afdeling horen, zonder printfoto).
+
+### Stopregel
+Dit is al onderuit: Superhive-kopers kopen geen printbestanden. Opnieuw alleen als (a) Flexi Friends van sonneblomdigitaal binnen een maand een teller van 10+ krijgt (herhaalmeting rond 30 dec, één curl), of (b) Superhive de afdeling 3D Printable zichtbaar gaat promoten.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor Zoeker 1:** "Bildeform, Bas Relief Maker From Your Images and 3D Models" van giamvonnettesheim, $28, 500+ verkopen, 4 beoordelingen (GEZIEN). Reliëf uit een plaatje is een printgereedschap in Blender dat goed verkoopt; nog niet in `kansen.md`. "Surface Lab, 3D Print Textures" $20, 200+, 8 maanden oud. "Lattice Generator for 3D Printing" $60, 100+.
+- **Voor de lat van Pro:** nieuw op Superhive "Cut Flex" van topopen, $34,99, ±1 maand oud, al 10+ (GEZIEN, `superhivemarket.com/products/cut-flex`). Niet nagekeken wat het doet; de naam wijst op knippen met flexi-gewrichten. De Afkijker kan kijken of dit een concurrent van Pro of Click Cuts is.
+
+Bronnen: `superhivemarket.com/categories/3d-printable/browse` (67 pagina's) en 1.528 productpagina's, `superhivemarket.com/search` met 10 printwoorden, `superhivemarket.com/products/click-joints-pro` (curl 30 nov ±18:00 tot 18:25 NL). Bord `organisatie/bord.md` voor onze eigen verkopen.
+
+---
+
 ## Kans 1: eigen beweegbare figuren als STL verkopen op onze Gumroad, gemaakt met Click Joints Pro (ma 30 nov, run ±17:30 NL)
 
 **Cijfer: 3 van 10.** Nee voor nu. De vraag naar beweegbare figuren is groot, maar wie betaalt, betaalt voor een maker met printfoto's en een eigen publiek, en het grootste publiek (Dummy 13) krijgt alles gratis. Wij hebben geen printer en geen publiek in deze hoek.
