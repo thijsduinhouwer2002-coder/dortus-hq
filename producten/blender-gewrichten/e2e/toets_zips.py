@@ -64,10 +64,12 @@ for n in namen:
 # bleven als losse stukjes in deel A) en valt dan terug op een voxelvorm; manifest naar 0.1.3. Wacht op keuring Daan.
 # Opnieuw 30 nov (Bram, issue 585): alleen de tagline van 0.1.3, met "articulated" en "poseable" zodat het zoekvak in
 # Blender (zoekt in naam en tagline) ons vindt op de woorden van de koper. Code gelijk.
+# Opnieuw 30 nov (Bram, issue 639): alleen de website in het manifest krijgt utm_source=blender&utm_medium=addon-prefs,
+# zodat de Meter de klik op "Website" in de voorkeuren van Blender ziet. Geen tekst over Pro, code gelijk. Voor 0.1.4.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "38db9997053b201847b1e776c39e221e94f32a0e244acd0eee1ac7ce3fb60623",
+    "blender_manifest.toml": "d79d96788808cb2044d257ede90ed3c1f2d28546ef92ae6f76fac1f242af292c",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
@@ -95,6 +97,10 @@ stap("gratis tagline hooguit 64 tekens, zonder punt, met articulated of poseable
      len(tag_g) == 1 and len(tag_g[0]) <= 64 and not tag_g[0].endswith(".")
      and ("articulated" in tag_g[0].lower() or "poseable" in tag_g[0].lower())
      and "ball joint" in tag_g[0].lower() and "3d print" in tag_g[0].lower(), tag_g[0] if tag_g else "geen tagline")
+
+web_g = [r.split('"')[1] for r in man_g.splitlines() if r.startswith("website")]
+stap("gratis website met utm_source=blender en utm_medium=addon-prefs, geldige URL tot 200 tekens (#639)",
+     web_g == ["https://dortus.com/click-joints/?utm_source=blender&utm_medium=addon-prefs"], web_g[0] if web_g else "geen website")
 
 zb = zipfile.ZipFile(betaald)
 nb = zb.namelist()
