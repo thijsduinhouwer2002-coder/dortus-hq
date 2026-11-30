@@ -41,6 +41,8 @@
 - Wo 2 dec 10:00: Superhive-prijzen naar $19 en $59: trig_01A8XEjnU9DM3df532EdmbHJ.
 - Meetprojecten van Thijs zelf (los van Dortus): schaduwbot, koersverschil-scanner, driehoek-meter, kansenradar; rapport scanner wo 26 nov, schaduwbot do 3 dec.
 
+**Uurronde hoofdchat (30 nov 10:10):** draait in de cloud zonder HP, dus kan niet mailen, plaatsen of plakken tot Thijs 'Require this computer' aanzet (lijst-thijs punt 1). Rondes 09:10 (sale en tegel via git) en 10:00 (niets naar buiten mogelijk, GEZIEN).
+
 **Sale op dortus.com (30 nov 09:18, hoofdchat):** /yt en voorpagina tonen $14.25 met Personal voorgekozen (GEZIEN curl); Click Cuts-tegel op de voorpagina live. Terugzetten wo 2 dec: tak `claude/cyber25-terug-optie` in dortus.
 
 ## Wat de hoofdchat Thijs beloofde (open)
