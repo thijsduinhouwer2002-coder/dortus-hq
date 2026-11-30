@@ -7,7 +7,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-from . import vormen
+from . import verbinders, vormen
 
 def foute_randen(me):
     """Number of edges that do not have exactly 2 faces (open or non-manifold)."""
@@ -221,7 +221,7 @@ def weg(ob):
 def gat_object(naam, gaten, u, col):
     bm = bmesh.new()
     for g in gaten:
-        vormen.gat_bmesh(bm, g["p"], g["as"], g["r_gat"], g["diepte"], u)
+        vormen.gat_bmesh(bm, g["p"], g["as"], g["r_gat"], g["diepte"], u, g.get("vlak"), g.get("vlak_as"))
     me = bpy.data.meshes.new(naam)
     bm.to_mesh(me)
     bm.free()
@@ -230,15 +230,21 @@ def gat_object(naam, gaten, u, col):
     return ob
 
 
-def pennen_object(naam, d, aantal, lengte, voet_mm, u, col):
-    """All pins of one diameter standing on a small grid, ready to print in one go."""
+def pen_naam(d, aantal, vorm="rond"):
+    """Name of a pin plate: "Pins 5 mm x6", or "D-pins 5 mm x2" for pins with a flat side."""
+    return f"{'D-pins' if vorm == 'D' else 'Pins'} {d:g} mm x{aantal}"
+
+
+def pennen_object(naam, d, aantal, lengte, voet_mm, u, col, vorm="rond"):
+    """All pins of one diameter (and shape) standing on a small grid, ready to print in one go."""
+    vlak = verbinders.d_vlak_pen(d) if vorm == "D" else None
     bm = bmesh.new()
     kol = max(1, int(aantal ** 0.5 + 0.999))
     stap = d + 4.0
     for k in range(aantal):
         x = voet_mm[0] + (k % kol) * stap
         y = voet_mm[1] + (k // kol) * stap
-        vormen.pen_bmesh(bm, (x, y, voet_mm[2]), d, lengte, u)
+        vormen.pen_bmesh(bm, (x, y, voet_mm[2]), d, lengte, u, vlak)
     me = bpy.data.meshes.new(naam)
     bm.to_mesh(me)
     bm.free()

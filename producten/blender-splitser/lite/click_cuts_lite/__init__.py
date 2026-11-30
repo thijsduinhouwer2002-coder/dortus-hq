@@ -516,11 +516,12 @@ class CCL_OT_snij(bpy.types.Operator):
             snijden.weg(o)
         bpy.data.collections.remove(hulp)
         x = float(hi[0]) + 20.0
-        for d, aantal in pennen:
-            pob, breed = snijden.pennen_object(f"Pins {d:g} mm x{aantal}", d, aantal, inst.pen_lengte_mm,
-                                               (x, float(lo[1]), float(lo[2])), u, col)
+        for d, vorm, aantal in pennen:
+            pob, breed = snijden.pennen_object(snijden.pen_naam(d, aantal, vorm), d, aantal, inst.pen_lengte_mm,
+                                               (x, float(lo[1]), float(lo[2])), u, col, vorm)
             pob["ccl_pennen"] = aantal
             pob["ccl_pen_d"] = d
+            pob["ccl_pen_vorm"] = vorm
             x += breed + 10.0
         ob.hide_set(True)
         weg_plaat(scene)
@@ -531,10 +532,13 @@ class CCL_OT_snij(bpy.types.Operator):
         for s in stukken:
             s.select_set(True)
         context.view_layer.objects.active = stukken[0]
-        n_pen = sum(a for _d, a in pennen)
-        maten = ", ".join(f"{d:g} mm" for d, _a in pennen)
+        n_pen = sum(a for _d, _v, a in pennen)
+        maten = ", ".join(dict.fromkeys(f"{d:g} mm" for d, _v, _a in pennen))
         if n_pen:
-            tekst = f"2 parts, {n_pen} pins of {maten}\nClearance {inst.speling_mm:.2f} mm per side"
+            woord = "pin" if n_pen == 1 else "pins"
+            if any(v == "D" for _d, v, _a in pennen):  # #695: one pin on a small face, flat side so it cannot turn
+                woord = "D-pin (fits one way)" if n_pen == 1 else "pins, D-pins fit one way"
+            tekst = f"2 parts, {n_pen} {woord} of {maten}\nClearance {inst.speling_mm:.2f} mm per side"
         else:
             tekst = "2 parts, no room for a pin\nGlue this joint, or make the pins smaller"
         if meldingen and n_pen:
