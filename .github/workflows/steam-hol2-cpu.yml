@@ -2,12 +2,12 @@ name: Hol 2.0 CPU-meting (tak hol2-proef, Windows)
 
 # Olaf, 30 nov 2026 (issue #663, Sanne #497): kost het leven in de kamers (sier, fakkellicht, vleermuizen) op Windows
 # te veel CPU? Drie echte .exe's in één job: de nieuwste proef (deze commit), de proef van vóór het leven in de kamers
-# (d7eaa5f6^ = 4d8a7e8a) en main (het hol van nu op 96 px). Om en om gestart, elke start 12 s opwarmen en 25 s meten,
+# (d7eaa5f6^ = 4d8a7e8a) en main (het hol van nu op 96 px). Om en om gestart, elke start 12 s opwarmen en 20 s meten,
 # met een placebo (de proef twee keer, zodat je ziet hoeveel de meting zelf schommelt). CPU-seconden per 10 s uit
 # TotalProcessorTime, beelden per 10 s uit --print-fps (en voor Hol 2.0 ook uit "HOL2 beelden" in het eigen log).
 # Start: een push op hol2-proef die dit bestand verandert (verhoog RONDE hieronder). Uitslag op tak schermen,
 # map steam-hol2-cpu/.
-# RONDE 1
+# RONDE 2 (ronde 1, run 46461691721: veel ruis, 0,09 tot 2,2 voor dezelfde stand; nu 8 rondes en per seconde)
 on:
   push:
     branches: [hol2-proef]
@@ -83,7 +83,7 @@ jobs:
             "proef216b" = @("proef", "--print-fps -- hoogte=216 fps=12 zaad=5")
           }
           $cpu = @{}; $bld = @{}; foreach ($k in $standen.Keys) { $cpu[$k] = @(); $bld[$k] = @() }
-          foreach ($ronde in 1..4) {
+          foreach ($ronde in 1..8) {
             foreach ($k in $standen.Keys) {
               $exe = Join-Path $bouw "$($standen[$k][0])/HetHol.exe"
               $lg = Join-Path $uit "$k-$ronde.log"; $so = Join-Path $uit "$k-$ronde.out"
@@ -91,8 +91,10 @@ jobs:
               Start-Sleep 12
               $p.Refresh(); $c1 = $p.TotalProcessorTime.TotalSeconds; $t1 = Get-Date
               $n1 = (Select-String -Path $so -Pattern "Project FPS: (\d+)" -ErrorAction SilentlyContinue | Measure-Object).Count
-              Start-Sleep 25
+              $ps = @(); $cv = $c1
+              foreach ($sec in 1..20) { Start-Sleep 1; $p.Refresh(); $cn = $p.TotalProcessorTime.TotalSeconds; $ps += [math]::Round(($cn - $cv) * 10, 2); $cv = $cn }
               $p.Refresh(); $c2 = $p.TotalProcessorTime.TotalSeconds; $dt = ((Get-Date) - $t1).TotalSeconds
+              "ronde $ronde $k per-seconde " + ($ps -join ' ') | Add-Content "$uit/per-seconde.txt"
               $fps = @(Select-String -Path $so -Pattern "Project FPS: (\d+)" -ErrorAction SilentlyContinue | ForEach-Object { [int]$_.Matches[0].Groups[1].Value })
               Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
               Start-Sleep 2
