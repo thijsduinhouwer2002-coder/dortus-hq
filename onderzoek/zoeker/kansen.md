@@ -9,9 +9,63 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 4 | Click Cuts los van Blender, als webtool of app voor slicergebruikers | Z2 | `kansen-2.md`, kans 3 |
 | 3 | Eigen beweegbare figuren als STL op onze Gumroad | Z2 | `kansen-2.md`, kans 1 |
 | 3 | Zachte fysica, jiggle en veerbotten (herhaalmeting) | Z1 | hieronder, kans 2 |
+| 3 | Abonnement met verkooplicentie voor doorverkopers (merchant tier) | Z2 | `kansen-2.md`, kans 4 |
 | 2 | Gewichten en skinning herstellen (herhaalmeting) | Z1 | hieronder, kans 1 |
 | 2 | Printbare STL-pakketten in onze Superhive-winkel | Z2 | `kansen-2.md`, kans 2 |
 | 2 | Riggen plus kant-en-klare animaties (Mixamo in Blender) | Z1 | hieronder, kans 3 |
+| 2 | Uitvouwen naar bouwplaat voor papier en schuim (Pepakura in Blender) | Z1 | hieronder, kans 4 |
+
+---
+
+## Kans 4: uitvouwen naar een bouwplaat voor papier, karton en EVA-schuim, "Pepakura in Blender" (ma 30 nov, run ±20:24 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: les van kans 3, dichter bij onze kopers kiezen. Uitvouwen ligt naast Click Cuts (een model in genummerde delen die je weer in elkaar zet) en cosplayers zijn een bekende kopersgroep van splitsers (Cleave noemt "cosplay props" in zijn eerste zin, `organisatie/ideeen-kwartier.md`). Nagekeken: niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of `kansen-2.md`; de Afkijker las alleen de code van PolyZamboni en Export Paper Model voor Click Cuts (`organisatie/lat/broncode/`). Uitkomst: buiten Blender wordt voor dit gereedschap betaald, binnen Blender niet. Daar is alles gratis, en sinds 24 okt is er een nieuwe gratis add-on die precies doet wat wij zouden bouwen en elke week bijwerkt.
+
+### Hoe gemeten (GEZIEN, 30 nov ±20:24 tot 20:31 NL)
+- Superhive-zoekopdracht voor "papercraft", "unfold", "pepakura", "paper model", "foam armor", "cosplay", "eva foam", "foam pattern", "sewing pattern" en "unwrap pattern", pagina 1 tot 5: 684 verschillende producten, van elk de productpagina gelezen met de scripts van kans 1 (4 tegelijk). Data: `onderzoek/zoeker/data/superhive-papercraft-zoek-2026-11-30.jsonl`. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- extensions.blender.org: zoekwoorden "papercraft", "unfold", "paper", "pepakura", "foam", "cosplay", "sewing"; downloads en datums van de productpagina.
+- Gumroad-zoek-API voor "pepakura", "papercraft blender", "foam pattern blender", "unfold blender addon", "eva foam template". Blender Artists zoek-JSON sinds 1 jan 2026. Reddit gaf 403; niet omzeild.
+
+### De vraag
+- **Gratis in Blender is groot en groeit** (GEZIEN, productpagina's): [Export Paper Model](https://extensions.blender.org/add-ons/export-paper-model/) 61.733 downloads (8 nov: 59.978, dus ±80 per dag), laatste update okt 2025. [PolyZamboni](https://extensions.blender.org/add-ons/polyzamboni/) 13.105 (16 reviews, 4,5). Nieuw: [Papercraft Pro](https://extensions.blender.org/add-ons/papercraft-pro/) 2.090 in 37 dagen (±56 per dag), [Pop-Up Pro](https://extensions.blender.org/add-ons/popup-pro/) 429 in 29 dagen, [Polyshell Builder](https://extensions.blender.org/add-ons/polyshell-builder/) 441 in 2 maanden.
+- **Betaald in Blender verkoopt bijna niets** (GEZIEN, Superhive): van de 684 producten is er geen enkele betaalde uitvouw- of bouwplaat-add-on voor papier of schuim. Het dichtstbij: [Sliceform PopUp Tools](https://superhivemarket.com/products/sliceform-popup-tools) $27, 80+ in ruim 1 jaar, 1 rating; Geometry Node Unfold/Unwrap $8, 100+ in ruim 3 jaar. Naaipatronen zijn een andere klus: Garment Studio $46, 30+ in 12 dagen; Easy Cloth $19, 0 tot 9.
+- **Betaald buiten Blender wel** (DERDEN, Gumroad-zoek-API): [Armorsmith Designer](https://gumroad.com/products/search?query=pepakura) van The Armored Garage, $40, 566 ratings, gemiddeld 4,4 (lijf op maat, harnas passend maken, bouwplaat of print). Pepakura Designer zelf is betaald en alleen voor Windows (GOK, niet nagemeten: de site niet gelezen). Wie betaalt zijn cosplayers, niet Blender-gebruikers.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jan 2026): 0 onderwerpen op "pepakura" en "foam armor", 2 op "papercraft" (geen van beide een vraag naar gereedschap). Dit publiek vraagt niet op Blender-fora.
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Downloads of verkopen | Laatste update | Wat het is |
+|---|---|---|---|---|
+| [Papercraft Pro](https://extensions.blender.org/add-ons/papercraft-pro/) (Liatach) | gratis, ko-fi | 2.090 in 37 dagen, 3 ratings | 23 nov 2026 (versie 0.18, elke week nieuw) | uitvouwen met lipjes, sneden bewerken "Pepakura style", textuur op de pagina's, SVG voor Cricut (snijden en rillen apart), dik materiaal met verstek, vouwfilmpje |
+| [Export Paper Model](https://extensions.blender.org/add-ons/export-paper-model/) | gratis | 61.733 | okt 2025 | de klassieker, bouwplaat als PDF of SVG |
+| [Armorsmith Designer](https://gumroad.com/products/search?query=pepakura) (buiten Blender) | $40 | 566 ratings (DERDEN) | niet gelezen | harnas op lijfmaat, bouwplaat voor schuim of print |
+
+Grote spelers zijn er: buiten Blender Pepakura en Armorsmith, binnen Blender drie gratis add-ons, waarvan één nieuw, sterk en snel bijgewerkt. Papercraft Pro doet al dik materiaal (schuim) en snijmachines.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Click Cuts snijdt een model in delen met nummers, maar uitvouwen naar een plat vel is andere wiskunde, en Papercraft Pro heeft die al gratis, inclusief de nummering die PolyZamboni beter doet dan wij (`organisatie/lat/broncode/polyzamboni.md`). Een betaalde versie naast drie gratis add-ons met samen ±77.000 downloads verkoopt in Blender niet (Sliceform 80+ in ruim een jaar).
+
+### Hoe we de kopers bereiken
+- Onze kanalen raken mensen die printen: gratis Click Joints op Extensions 496 downloads, YouTube ±9.400 weergaven totaal (GEZIEN 30 nov, kans 3). Papier- en schuimbouwers zitten daar nauwelijks (GOK minder dan 5%).
+- Op Extensions zoeken ze op "papercraft" en vinden eerst drie gratis add-ons (GEZIEN). Op Superhive bestaat de hoek bijna niet, dus daar zoekt niemand (GOK, op basis van 0 betaalde producten met 10+).
+- Cosplayers zitten op Reddit en Discord, waar wij niet plaatsen buiten wat de hoofdchat doet. GOK: in 3 maanden bereiken we met wat we hebben hooguit 100 tot 300 mensen die dit zoeken.
+
+### Bouwtijd
+GOK 2 tot 3 weken voor uitvouwen met lipjes, nummers en SVG op het niveau van Papercraft Pro (die is na 18 versies nog niet af). Niet binnen 2 weken op het niveau van de beste.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $120 (0 tot 9 verkopen keer $19 keer 0,7 na winkelkosten, zoals de meeste Superhive-nieuwkomers zonder naam).
+- Midden: $200 (15 verkopen keer $19 keer 0,7; Sliceform haalde 80 in ruim een jaar, dus ±20 per kwartaal).
+- Hoog: $800 (60 verkopen keer $19 keer 0,7; alleen als cosplayers buiten Blender ons vinden, zoals Armorsmith, en daar hebben we geen kanaal voor).
+
+### Stopregel
+Dood zolang er in Blender een gratis uitvouw-add-on is die elke maand bijwerkt (nu Papercraft Pro). Opnieuw kijken als (a) Papercraft Pro vóór half februari 2027 een betaalde versie krijgt of stopt met bijwerken terwijl de downloads doorlopen, of (b) een betaalde uitvouw-add-on op Superhive of Gumroad 100+ haalt (zelfde scripts), of (c) kopers van Click Cuts vragen om een bouwplaat in plaats van een print (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor Click Cuts (lat en winkeltekst):** cosplayers betalen voor gereedschap: Armorsmith Designer $40 met 566 ratings (DERDEN, Gumroad). Wie een helm of harnas print, moet het in delen snijden: dat is Click Cuts. "Cosplay helmets and armor" als kopersgroep in de eerste zin, zoals Cleave, en als zoekwoord. Niet getest; voor de schrijver van de winkeltekst en de Verspreider.
+- **Voor de lat van Click Cuts:** [Polyshell Builder](https://extensions.blender.org/add-ons/polyshell-builder/) (gratis, 441 downloads sinds 29 sep) maakt van een low-poly model printbare panelen met sleutels, legt ze op je bedmaat, schrijft STL per plaat en een PDF-bouwgids met uitgevouwen naadkaart, en controleert elk deel tegen elk ander deel. Dat bouwgidsje en de controle zijn wat Click Cuts mist (zie ook de nummervolgorde in `polyzamboni.md`). Voor de Afkijker.
+- **Papercraft Pro groeit sneller per dag dan Click Joints** (±56 tegen ±23, GEZIEN): weer een maker die elke week een nieuwe versie uitbrengt en een zustertool (Pop-Up Pro) erbij zet. Zelfde patroon als pamir-bal bij kans 2: een eigen reeks bouwt het publiek op.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>`, extensions.blender.org zoekpagina's en `/add-ons/export-paper-model/`, `/polyzamboni/`, `/papercraft-pro/`, `/popup-pro/`, `/polyshell-builder/`, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` (alle met curl, 30 nov ±20:24 tot 20:31 NL). reddit.com gaf 403; niet omzeild.
 
 ---
 
