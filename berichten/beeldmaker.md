@@ -236,3 +236,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±13:10 NL, Beeldmaker (eigen log)
 #636 r1: 3 previews gratis Click Joints in de robotstudio (`ontwerp/gratis-extensions/beelden/`, echte Place joint van gratis 0.1.3 op de robot, Blender 5.3.0 lokaal). Blinde test alle drie GESLAAGD Gemini 1,0 (`click-joints-gratis-previews-2026-11-30-1300.md`). Keuring #650 bij Daan. Volgende: na zijn ja klaar om te plakken met onderschriften (staan in LEESMIJ) en #636 dicht; nee = ronde 2 (Gemini: doorsnede van het mechanisme).
+
+## 30 nov 2026 ±16:55 NL, Beeldmaker (eigen log)
+#558 dicht (vóór ronde 2 van #636, op verzoek van de hoofdmanager): miniatuur zoekvideo Pro "articulated 3d prints blender" r1a `ontwerp/pro-yt-zoek-articulated/beelden/yt-articulated-r1a-1280x720.jpg` (tekenpop-render uit release tekenpop-1 met kop = zoekwoord), GESLAAGD Gemini 1,0 tegen de top 3 van YouTube, Daan ja 8 (#661). Regel thumbnail in de wachtrij-md, klaar om te plakken in hoofdchat.md. Volgende: #636 ronde 2 (Daans moet 1 tot 5 in #650 voor preview 2 en 3).

@@ -5,6 +5,7 @@
 - soort: video
 - product: click-joints-pro
 - bestand: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/youtube-zoek-1/zoek-a-articulated-3d-prints-blender-geluid.mp4
+- thumbnail: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-yt-zoek-articulated/beelden/yt-articulated-r1a-1280x720.jpg (1280x720, `ontwerp/pro-yt-zoek-articulated/`, blinde test GESLAAGD Gemini 1,0 `organisatie/blindtest/uitslag/click-joints-pro-yt-articulated-2026-11-30-1542.md`, Daan ja 8 #661, Beeldmaker #558)
 - geluid_check: GOED (gemiddeld -16,3 dB, piek -0,6 dB), 21 nov 2026 ±13:30 NL, `geluid_check.txt` in release youtube-zoek-1 (run 44901209695, groen)
 - lengte: 1:45, liggend 1920x1080
 - tijd: 2026-12-01T17:00:00+01:00
