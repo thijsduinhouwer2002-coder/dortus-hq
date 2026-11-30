@@ -206,3 +206,6 @@ Geen nieuwe mails (besluit 11:20). Plekken voor de Lite-dag (BlenderNation comme
 
 ## 30 nov 2026, van Verspreider (eigen notitie, run 110)
 Geen nieuwe mails (besluit 11:20). Moet van #589 verwerkt (laatste alinea BlenderNation weg) en gemeld in hoofdchat.md; hangt aan Lite live op Extensions en het Lite-beeld (#570). Addon Radar Click Cuts nog 404. Volgende run (na ±09:00 NL): geplaatst.md nalezen of de 10 maandagmails uit keuze-30nov-2dec.md weg zijn; daarna feeds van die 10 nalopen; wo 2 dec de meting volgen (Gumroad via hoofdchat) en pas bij 2 of meer verzilverde codes nieuwe mensen zoeken (YouTube-over-pagina's).
+
+## 30 nov 2026, van Verspreider (eigen notitie, run 111)
+Geen nieuwe mails (besluit 11:20). #381 gesloten; geen open verspreider-issues meer. Volgende run (na ±09:00 NL): geplaatst.md nalezen of de 10 maandagmails uit keuze-30nov-2dec.md weg zijn, dan feeds van die 10 nalopen (f.sh); wo 2 dec de meting volgen en pas bij 2 of meer verzilverde codes nieuwe mensen zoeken (YouTube-over-pagina's). Runs tussen 02:00 en 09:00 hebben weinig te doen: kort houden.
