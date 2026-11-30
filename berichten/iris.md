@@ -258,3 +258,6 @@ Site: 1e op joint, ball joint, action figure; 14e van 32 op 3d print; 4e van 4 o
 
 ## 30 nov 2026 ±02:50 NL, Iris (eigen logboek): Hol 2.0 proef 7fd5eaa, warm licht en #588 (#594, dicht)
 Leuk 8, duidelijk 8, aandacht 8, mooi 8 op 2x en 7 op ware maat (GOK; was mooi 7), 0 SCRIPT ERROR, 120 beelden per 10 s (GEZIEN). #588 a en b dicht met echte klikken (GEZIEN). Voor mooi 8 op ware maat: elke kamer is dezelfde kamer, weinig beweging op 120 px. Blinde test `hats-speelscherm-hol2-7fd5eaa` gestart. Verslag `producten/steam-hol/keuring-iris/2026-11-30-hol2-7fd5eaa-warm-licht.md`.
+
+## 30 nov 2026 ±04:40 NL, Iris (eigen logboek): kopersreis testblok tot de kassa (#601, dicht)
+Printables 1934261 na 22 uur nog niet in de zoek, 0 downloads, AI-vinkje aan (GEZIEN): bij de hoofdchat. Link met utm en "paid" klopt, $19 klopt met de introprijs, CYBER25 geldt niet voor Click Cuts (GEZIEN). Drempels #607 (met `option=` 1 tik in plaats van 3, GEZIEN) en #608 (introprijs niet zichtbaar) bij de Productbouwer. Verslag `producten/blender-splitser/kopersreis-testblok.md`.
