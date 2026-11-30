@@ -306,9 +306,9 @@ const THEMA := {
 	"bed": [["kastje", 7, false], ["kleed", 18, false], ["lijst", 9, true]],
 	"schat": [["munten", 7, false], ["kandelaar", 5, false], ["munten2", 9, false]],
 	"kookpot": [["tafel", 15, false], ["potten", 13, true], ["zak", 6, false]],
-	"boeken": [["stoel", 9, false], ["stapel", 7, false], ["perkament", 8, true]],
+	"boeken": [["stoel", 9, false], ["perkament", 10, true], ["lessenaar", 9, false], ["kast2", 15, false], ["globe", 7, false], ["stapel", 7, false]],
 	"harnas": [["speren", 9, false], ["schild", 9, true], ["helm", 6, false]],
-	"spin": [["webje", 7, false], ["cocon", 4, true], ["webje2", 7, true]],
+	"spin": [["vloerweb", 15, false], ["kistweb", 11, false], ["cocons", 11, true], ["botdraad", 9, false], ["eieren", 7, false], ["webje2", 7, true]],
 	"botten": [["kapot_schild", 8, false], ["botjes", 7, false], ["krassen", 9, true]],
 	"hoedenrek": [["spiegel", 8, false], ["dozen", 9, false], ["haak", 7, true]],
 }
@@ -322,8 +322,22 @@ static func _thema(k, stuk: String, pl: Dictionary, kam: Dictionary, y0: int, vl
 	for d in THEMA[stuk]:
 		var w: int = d[1]
 		var x: int = rand_x if pl.links else rand_x - w
-		if x < kam.x0 + 3 or x + w > kam.x1 - 3 or not _vrij(k, x, w, kam.niveau):
-			continue
+		# Daan #631: staat er een ladder of bouwplek in de weg, schuif dan verder (tot 40 px), maar blijf aan de kant van het stuk
+		# alleen in bibliotheek en spinnenkamer, de andere zes blijven zoals Daan ze goedkeurde. Een stuk aan de wand hangt
+		# boven de bouwplek, dus daar telt alleen de ladder.
+		var los: bool = stuk in ["boeken", "spin"]
+		if not los:
+			if x < kam.x0 + 3 or x + w > kam.x1 - 3 or not _vrij(k, x, w, kam.niveau):
+				continue
+		else:
+			var vrij_hier := func(xx: int) -> bool: return _lad_vrij(k, xx, w, kam.niveau) if d[2] else _vrij(k, xx, w, kam.niveau)
+			var stap := 0
+			while stap < 40 and not vrij_hier.call(x):
+				stap += 2
+				x += 2 if pl.links else -2
+			if not vrij_hier.call(x) or x < kam.x0 + 3 or x + w > kam.x1 - 3 or (x + w > m + 20 if pl.links else x < m - 20):
+				continue
+			rand_x = x if pl.links else x + w
 		if hal and d[2] and (x + w > m - 33 if pl.links else x < m + 33):   # niet tegen de hoge vlaggen van de hal
 			continue
 		_klein(d[0], x, y0, vloer)
@@ -376,10 +390,39 @@ static func _klein(naam: String, x: int, y0: int, v: int) -> void:
 		"stapel":   # stapel boeken op de vloer
 			_r(x, v - 2, 7, 2, VLAG[1]); _r(x + 1, v - 4, 6, 2, VLAG[2]); _r(x, v - 6, 6, 2, Color8(196, 60, 66))
 			_r(x + 6, v - 2, 1, 2, Color8(236, 228, 206)); _r(x, v - 4, 1, 2, Color8(236, 228, 206)); _r(x + 5, v - 6, 1, 2, Color8(236, 228, 206))
-		"perkament":   # oude kaart aan de wand
-			var y := y0 + 12
-			_r(x, y, 8, 9, Color8(232, 214, 168)); _r(x, y, 8, 1, Color8(200, 178, 130)); _r(x, y + 8, 8, 1, Color8(200, 178, 130))
-			_r(x + 2, y + 3, 3, 1, Color8(140, 110, 80)); _r(x + 4, y + 4, 1, 2, Color8(140, 110, 80)); _r(x + 5, y + 6, 1, 1, Color8(200, 60, 60))
+		"perkament":   # oude kaart aan de wand, met opgerolde randen, een pad en een rood kruis (Daan #631: groter, leest op 1x)
+			var y := y0 + 10
+			_r(x, y, 10, 11, Color8(232, 214, 168)); _r(x - 1, y, 12, 2, Color8(200, 178, 130)); _r(x - 1, y + 10, 12, 2, Color8(200, 178, 130))
+			_r(x + 1, y + 3, 3, 1, Color8(110, 150, 190)); _r(x + 1, y + 4, 2, 2, Color8(110, 150, 190))
+			_r(x + 3, y + 4, 3, 1, Color8(120, 90, 60)); _r(x + 5, y + 5, 1, 2, Color8(120, 90, 60)); _r(x + 6, y + 7, 2, 1, Color8(120, 90, 60))
+			_r(x + 7, y + 6, 1, 1, Color8(210, 50, 50)); _r(x + 8, y + 7, 1, 1, Color8(210, 50, 50)); _r(x + 6, y + 8, 1, 1, Color8(210, 50, 50)); _r(x + 8, y + 5, 1, 1, Color8(210, 50, 50))
+		"lessenaar":   # leesstandaard met een open boek en een ganzenveer
+			_r(x + 1, v - 1, 7, 1, HOUT_D); _r(x + 4, v - 9, 1, 8, HOUT_D)
+			_r(x, v - 11, 9, 2, HOUT); _r(x, v - 9, 9, 1, HOUT_D)
+			_r(x, v - 13, 4, 2, Color8(244, 238, 222)); _r(x + 5, v - 13, 4, 2, Color8(244, 238, 222)); _r(x + 4, v - 13, 1, 2, Color8(150, 40, 48))
+			_r(x + 1, v - 13, 2, 1, Color8(150, 140, 130)); _r(x + 6, v - 13, 2, 1, Color8(150, 140, 130))
+			_r(x + 8, v - 17, 1, 4, Color8(250, 250, 250)); _r(x + 7, v - 16, 1, 2, Color8(220, 220, 228))
+		"kast2":   # lage brede boekenkast met twee planken, een schedel en een kaars erop
+			_r(x, v - 13, 15, 1, HOUT); _r(x, v - 12, 15, 12, HOUT_D); _r(x + 1, v - 11, 13, 10, Color8(70, 46, 30))
+			for rij in 2:
+				var by: int = v - 11 + rij * 5
+				var bx := x + 1
+				var i := 0
+				while bx < x + 13:
+					var kl: Color = DRANK[(i + rij * 3 + 1) % DRANK.size()].darkened(0.1)
+					var h := 4 if (i + rij) % 3 else 3
+					_r(bx, by + 4 - h, 1, h, kl)
+					bx += 2 if i % 4 == 3 else 1
+					i += 1
+				_r(x + 1, by + 4, 13, 1, HOUT)
+			_r(x + 2, v - 16, 3, 3, BOT); _r(x + 2, v - 15, 1, 1, Color8(40, 30, 30)); _r(x + 4, v - 15, 1, 1, Color8(40, 30, 30))
+			_r(x + 11, v - 17, 1, 4, Color8(240, 232, 210)); _r(x + 11, v - 18, 1, 1, Color8(255, 210, 90))
+			_r(x + 8, v - 21, 7, 7, Color(1.0, 0.8, 0.45, 0.12))
+		"globe":   # wereldbol op een houten voet
+			_r(x + 1, v - 1, 5, 1, HOUT_D); _r(x + 3, v - 4, 1, 3, HOUT_D)
+			_r(x + 1, v - 10, 5, 6, Color8(80, 140, 200)); _r(x, v - 9, 7, 4, Color8(80, 140, 200))
+			_r(x + 2, v - 9, 2, 2, Color8(110, 176, 84)); _r(x + 4, v - 7, 2, 2, Color8(110, 176, 84)); _r(x + 1, v - 6, 1, 1, Color8(110, 176, 84))
+			_r(x + 6, v - 11, 1, 8, Color8(196, 150, 60)); _r(x + 3, v - 11, 3, 1, Color8(196, 150, 60))
 		"speren":   # rek met drie speren
 			_r(x, v - 2, 9, 2, HOUT_D); _r(x, v - 10, 9, 1, HOUT_D)
 			for sx in [x + 1, x + 4, x + 7]:
@@ -398,6 +441,46 @@ static func _klein(naam: String, x: int, y0: int, v: int) -> void:
 			_r(x + 3, y, 1, 7, kl); _r(x, y + 3, 7, 1, kl)
 			if naam == "webje":
 				_r(x + 3, y + 3, 1, 1, Color8(28, 22, 28))
+		"cocons":   # drie ingesponnen prooien aan draden van het plafond, groot en licht (Daan #631: los van het web)
+			var dr := Color(0.95, 0.93, 0.9, 0.7)
+			var wit := Color8(246, 244, 236)
+			var sch := Color8(204, 198, 186)
+			for c in [[0, 6, 8], [4, 11, 7], [8, 4, 6]]:
+				var cx: int = x + c[0]
+				var cy: int = y0 + c[1]
+				_r(cx + 1, y0, 1, cy - y0, dr)
+				_r(cx, cy, 3, c[2], wit); _r(cx + 1, cy + c[2], 1, 1, wit)
+				_r(cx, cy + 2, 3, 1, sch); _r(cx, cy + c[2] - 2, 3, 1, sch); _r(cx + 2, cy, 1, c[2], sch)
+		"vloerweb":   # groot web in de vloerhoek, met een tweede spin erin
+			var kl := Color(0.95, 0.93, 0.9, 0.62)
+			var c := Vector2(x + 7, v - 1)
+			for hoek in [190.0, 215.0, 240.0, 270.0, 300.0, 325.0, 350.0]:
+				for rr in range(1, 9):
+					var q: Vector2 = c + Vector2(cos(deg_to_rad(hoek)), sin(deg_to_rad(hoek))) * rr
+					_r(int(q.x), int(q.y), 1, 1, kl)
+			for rr in [3, 5, 8]:
+				for g in range(190, 351, 12):
+					var q: Vector2 = c + Vector2(cos(deg_to_rad(g)), sin(deg_to_rad(g))) * rr
+					_r(int(q.x), int(q.y), 1, 1, kl)
+			var zw := Color8(28, 22, 28)
+			_r(x + 9, v - 7, 3, 2, zw); _r(x + 8, v - 8, 1, 1, zw); _r(x + 12, v - 8, 1, 1, zw); _r(x + 8, v - 5, 1, 1, zw); _r(x + 12, v - 5, 1, 1, zw)
+			_r(x + 10, v - 7, 1, 1, Color8(230, 70, 80))
+		"kistweb":   # een kistje helemaal ingesponnen, er steekt nog een munt uit
+			_r(x + 1, v - 8, 9, 8, Color8(136, 92, 54)); _r(x + 1, v - 8, 9, 1, Color8(172, 122, 72)); _r(x + 1, v - 5, 9, 1, HOUT_D)
+			var wd := Color(0.97, 0.96, 0.92, 0.8)
+			for i in 8:
+				_r(x + 1 + i, v - 8 + i, 1, 1, wd); _r(x + 9 - i, v - 8 + i, 1, 1, wd)
+			_r(x, v - 6, 11, 1, wd); _r(x, v - 3, 11, 1, wd); _r(x + 5, v - 9, 1, 9, wd)
+			_r(x + 8, v - 10, 2, 2, GOUD)
+		"botdraad":   # schedel en botjes vastgeplakt in draad
+			_r(x + 1, v - 5, 5, 4, BOT); _r(x + 2, v - 4, 1, 1, Color8(40, 30, 30)); _r(x + 4, v - 4, 1, 1, Color8(40, 30, 30)); _r(x + 2, v - 1, 3, 1, BOT_D)
+			_r(x + 5, v - 1, 4, 1, BOT); _r(x + 7, v - 3, 1, 2, BOT)
+			var wd2 := Color(0.97, 0.96, 0.92, 0.75)
+			_r(x, v - 3, 9, 1, wd2); _r(x + 3, v - 7, 1, 7, wd2); _r(x + 8, v - 6, 1, 6, wd2)
+		"eieren":   # een hoopje witte spinneneitjes
+			var e := Color8(244, 240, 226)
+			_r(x, v - 2, 3, 2, e); _r(x + 4, v - 2, 3, 2, e); _r(x + 2, v - 4, 3, 2, e)
+			_r(x + 1, v - 2, 1, 1, Color8(204, 198, 186)); _r(x + 5, v - 2, 1, 1, Color8(204, 198, 186)); _r(x + 3, v - 4, 1, 1, Color8(204, 198, 186))
 		"cocon":   # ingesponnen vlieg aan een draad
 			_r(x + 1, y0 + 1, 1, 8, Color(0.95, 0.93, 0.9, 0.6)); _r(x, y0 + 9, 3, 5, Color8(236, 232, 222)); _r(x + 1, y0 + 14, 1, 1, Color8(236, 232, 222))
 			_r(x, y0 + 11, 3, 1, Color8(196, 190, 176))

@@ -107,3 +107,14 @@ static func toets(t, k, _lus) -> void:
 		if S.thema_n.get(ki, 0) < 2:
 			dun.append("kamer %d: %d" % [ki, S.thema_n.get(ki, 0)])
 	t.ok(met > 0 and dun.is_empty(), "sier: elke kamer met een eigen stuk heeft minstens 2 themastukken erbij (%d kamers; te dun: %s)" % [met, ", ".join(dun)])
+	# Daan #631 moet 1: bibliotheek en spinnenkamer op het niveau van de andere zes; daar minstens 3 themastukken
+	var dun2 := []
+	var n2 := 0
+	for ki in k.kamers.size():
+		var st2: String = S.STUK[ki % S.STUK.size()]
+		if not (st2 in ["boeken", "spin"]) or k.kamers[ki].niveau > k.open_tot or not S.plek_stuk(k, ki).vrij:
+			continue
+		n2 += 1
+		if S.thema_n.get(ki, 0) < 3:
+			dun2.append("%s kamer %d: %d" % [st2, ki, S.thema_n.get(ki, 0)])
+	t.ok(n2 > 0 and dun2.is_empty(), "sier: bibliotheek en spinnenkamer minstens 3 themastukken (%d kamers; te dun: %s)" % [n2, ", ".join(dun2)])
