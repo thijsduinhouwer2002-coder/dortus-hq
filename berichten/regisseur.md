@@ -235,3 +235,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 30 nov 03:25 Regisseur run: #580 af (Daan ja 8 #591), klaar om te plaatsen in hoofdchat.md, issue dicht; #332 blijft op later (mp3 van Max niet op main).
 - 30 nov 04:40 Regisseur run: #600 Short gratis Click Joints aan een figuur-STL zonder stem (echte opname, STL zonder rig, Place joint knie, Get Extensions 6,6 s met band hoger (K1, K2); 20,9 s, 30 bps gelijkmatig, geluid GOED, vangnet leeg); blinde test eerste beeld loopt, keuring Daan #606.
 - 30 nov 04:50 Regisseur run: #600 blinde test eerste beeld GESLAAGD (Gemini 1,0); wacht op Daan #606.
+- 30 nov 05:35 Regisseur run: #600 af (Daan ja 8 #606, eerste beeld GESLAAGD), klaar om te plaatsen in hoofdchat.md, issue dicht; C1 en C3 niet gedaan (ruwe opname weg), gaan met C2 mee in de volgende Short. #332 blijft op later (mp3 van Max niet op main).

@@ -20,3 +20,6 @@ Aanroep (zoals regisseur-40):
 
 ## Controle (GEZIEN)
 ffprobe 1080x1920, 30/1, 626 beelden, 20,87 s, 0 tijdstempels buiten 1/30 s; geluid_check GOED (-13,4 dB gemiddeld, piek -2,1 dB); 21 beelden in `strook.jpg` en 3 groot bekeken (eerste beeld, Install met "Installed click_joints", uitslag).
+
+## Keuring
+Daan ja 8 (#606, formulier `platformen/blender/keuring/2026-11-30-short-gratis-stl-knie-606.md`). Zijn kan-punten C1 (haak na ±2,5 s laten overgaan in de klik op het been) en C3 ("Too far? It turns red" ±1,5 s in plaats van 3 s) zijn in deze versie niet gedaan: de ruwe opname (`scherm-ruw.ts`) stond alleen in de cloudsessie van 30 nov ±04:30 en is weg, en knippen in de mp4 geeft een springende muis. Ze gaan mee in de volgende Short, samen met C2 (het onderbeen echt ±20° laten kantelen, zodat je "poseable" ziet).

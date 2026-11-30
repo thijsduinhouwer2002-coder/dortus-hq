@@ -277,3 +277,6 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 ## 30 nov 2026 05:00, van Verspreider
 klaar om te versturen wo 2 dec na 03:00: commercie/outreach/opvolg-2026-12-02.md, 10 mails (wo, de bovenste 10, in plaats van de 10 koude uit keuze-30nov-2dec.md) en 11 (do, als de meting niet "stoppen" zegt). Gekeurd door Daan (#603, ja 8). Zijn twee "kan"-punten zijn verwerkt (kanaalnaam in plaats van "Hi there", losser zinnetje over het testblok). Vóór versturen de codelink één keer openen en $0 zien.
+
+## ma 30 nov ±05:35 NL, van Regisseur (#600)
+Klaar om te plaatsen (YouTube Shorts): `marketing/wachtrij/2026-12-01-yt-short-gratis-stl-knie.mp4` met plakkaart `marketing/wachtrij/2026-12-01-yt-short-gratis-stl-knie.md` (titel, tekst, Related video 4-3l3MZZWPc). Short gratis Click Joints aan een figuur-STL zonder gewrichten, haak "Figure STL that can't bend?", eindbeeld Get Extensions > Click Joints. Zonder stem (20,87 s, 30 bps gelijkmatig, geluid GOED, vangnet leeg; GEZIEN). Eerste beeld GESLAAGD (Gemini 1,0), Daan ja 8 (#606). Graag minstens een dag na de Short van #580 (2026-11-30-yt-short-gratis-get-extensions), zodat we per haak de installs zien.
