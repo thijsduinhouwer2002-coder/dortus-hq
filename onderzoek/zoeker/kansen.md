@@ -16,6 +16,61 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Riggen plus kant-en-klare animaties (Mixamo in Blender) | Z1 | hieronder, kans 3 |
 | 2 | Uitvouwen naar bouwplaat voor papier en schuim (Pepakura in Blender) | Z1 | hieronder, kans 4 |
 | 2 | Printtexturen in Blender (Surface Lab; buiten Blender gratis BumpMesh) | Z1 | hieronder, kans 5 |
+| 2 | CAD in en uit Blender (STEP importeren en exporteren, precies modelleren) | Z1 | hieronder, kans 6 |
+
+---
+
+## Kans 6: CAD in en uit Blender (STEP importeren en exporteren, precies modelleren voor functionele prints) (ma 30 nov, run ±22:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: eigen keuze na de vaste volgorde. In de meting van Vera (15 nov) staan in de hoek import en export drie CAD-add-ons met 100+ in 5 tot 6 maanden, en wie functionele onderdelen print, werkt met STEP-bestanden (Bambu Studio en BumpMesh lezen STEP). Dat ligt naast Click Cuts. Nagekeken: niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of `kansen-2.md`; Rhino-plugins (8 nov) en SketchUp (9 nov) zijn andere winkels. Uitkomst: er wordt betaald, maar alleen bij wie er vroeg bij was. Sinds juni staat er een gratis STEP-importer op Extensions met bijna 40.000 downloads, en in de laatste twee maanden kwamen er minstens 8 nieuwe betaalde CAD-add-ons bij die alle op 0 tot 10 staan. Niemand in deze hoek groeide in de afgelopen twee weken.
+
+### Hoe gemeten (GEZIEN, 30 nov ±22:25 tot 22:31 NL)
+- Superhive-zoekopdracht voor "step", "stp", "cad import", "iges", "cad", "nurbs", "brep", "solidworks", "fusion 360" en "step export", pagina 1 tot 5: 658 verschillende producten, van elk de productpagina gelezen met de scripts van kans 1 (6 tegelijk; 640 gaven antwoord). Data: `onderzoek/zoeker/data/superhive-cad-step-zoek-2026-11-30.jsonl`. Daarvan noemen 127 CAD, STEP, NURBS of een CAD-programma in kop of omschrijving. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: dezelfde producten opgezocht in de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, uit de release `archief-beelden-2026-11-22`).
+- extensions.blender.org: zoekwoorden "step", "cad", "stp", "nurbs", "iges", daarna de pagina's van de treffers.
+- Gumroad-zoek-API: "step importer blender", "cad blender", "step blender", "export step blender". Blender Artists zoek-JSON: "step file" sinds 1 sep 2026.
+
+### De vraag
+- **Er is echte belangstelling, maar die gaat naar gratis** (GEZIEN, Extensions 30 nov): [STEP Importer](https://extensions.blender.org/add-ons/step-importer/) (STEP, STP en IGES in Blender, geen ander programma nodig), gepubliceerd 16 juni 2026, **39.789 downloads**, 15 ratings. Dat is GOK ±240 per dag. Daarnaast [STEP Forge](https://extensions.blender.org/add-ons/step-forge/) (STEP in en uit, puur Python) 4.445 sinds 17 sep, 2 dagen geleden bijgewerkt; [CAD Sketcher](https://extensions.blender.org/add-ons/cad-sketcher/) 11.311 op Extensions en 1.353 ratings op Gumroad (gratis); [SLDPRT Import](https://extensions.blender.org/add-ons/sldprt-import/) (SolidWorks-onderdelen, 15 nov) 232.
+- **Betaald, bij wie er 5 tot 12 maanden geleden was** (GEZIEN, Superhive): [Forge: CAD Precision Modelling](https://superhivemarket.com/products/forge-cad-precision-modelling-in-blender) 300+ ($49, 6 ratings, 5 maanden), [Seamless CAD](https://superhivemarket.com/products/seamless-cad) 300+ ($14,90, 2 ratings, 4 maanden, alleen Windows, beta), [Angel STEP](https://superhivemarket.com/products/angel-step-cad-importer) 100+ ($25, 6 maanden), [Step Importer 3.0](https://superhivemarket.com/products/step-importer-for-blender-import-step-stp-cad-files) 100+ ($20, 6 maanden), [MStep](https://superhivemarket.com/products/mstep) 100+ ($15, ±1 jaar). Oud: Construction Lines 7.400+ ($11, ±6 jaar).
+- **Stilstand in twee weken** (GEZIEN, 15 nov tegen 30 nov): Forge 300+ naar 300+, Seamless CAD 300+ naar 300+, Angel STEP 100+ naar 100+, Step Importer 3.0 100+ naar 100+, StepXpert 10+ naar 10+, CADPrep 10+ naar 10+. Alleen DimFlow (maten in beeld, $19) ging van 20+ naar 30+. Let op: het blok is grof, dus "geen stap" kan tot ±99 verkopen verschil verbergen bij 100+ en ±99 bij 300+ (GOK).
+- **De vloed** (GEZIEN, Superhive): van 71 betaalde CAD- en precisie-add-ons jonger dan 7 maanden halen er 2 de 300+, 3 de 100+ en de rest 0 tot 40. Nieuw in de laatste 2 maanden, alle 0 tot 10: Export True .STEP/STP ($16, 10+), StepView ($39), STEPDock ($19), Fusion Native Importer ($19), CAD2Quad ($36), CAD Surface Studio ($12), Measurix ($25), Curve Doctor ($29), en van sonneblomdigitaal STL CAD Cleaner ($12) en Print Repair Pack ($39). Op Blender Artists kwamen er nog twee bij: CADder (vroeger STEPper, 18 sep, https://blenderartists.org/t/1653130) en STEPBridge (25 nov, https://blenderartists.org/t/1658653).
+- **Gumroad** (DERDEN, zoek-API): Export IGES van Digital Sculptors ($10, 105 ratings, 4,5) is de enige met veel ratings; dezelfde maker heeft ook Import CAD, Export3DM en ImportAlias. STEP IMPORTER for Blender ($20) en STEPvanced ($10) staan op 0 ratings.
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen of gebruik | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| [STEP Importer](https://extensions.blender.org/add-ons/step-importer/) (Extensions) | gratis | 39.789 downloads, 15 ratings | sinds 16 jun 2026, 4 maanden geleden bijgewerkt | STEP, STP, IGES slepen en loslaten, onderdelen later opnieuw fijner maken, via Cascadio |
+| [Forge](https://superhivemarket.com/products/forge-cad-precision-modelling-in-blender) (rendercraft) | $49 | 300+, 6 ratings | 5 maanden | NURBS en BRep-modelleren in Blender, afrondingen, booleans, STEP en IGES in en uit |
+| [Seamless CAD](https://superhivemarket.com/products/seamless-cad) (hugu29_works) | $14,90 | 300+, 2 ratings | 4 maanden; dezelfde maker zette gisteren Spline Surface neer, al 40+ ($5) | parametrisch met een boom van stappen, OpenCASCADE, STEP in en uit, alleen Windows |
+
+Grote spelers: in Blender niet één, wel een gratis muur (STEP Importer, STEP Forge, CAD Sketcher). Buiten Blender is dit het terrein van Fusion, Onshape en FreeCAD, waar wie functioneel print al ontwerpt.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Een echte CAD-kern (OpenCASCADE of iets als Cascadio) is een groot, moeilijk stuk werk per besturingssysteem, en dat hebben wij nergens gedaan. Wat wij kunnen (rigs lezen, meshes knippen en verbinden) heeft hier niets aan. Importeren is gratis opgelost; precies modelleren doen Forge en Seamless CAD, en wie dat serieus wil, opent Fusion of FreeCAD. STEP uitvoeren uit Click Cuts zou een knop in Click Cuts kunnen zijn, geen eigen product: STEP Forge doet dat al gratis.
+
+### Hoe we de kopers bereiken
+- De kopers zijn ontwerpers van functionele onderdelen en mensen die CAD naar render brengen (archviz, productbeelden). Onze kanalen raken printers die figuren en delen knippen: gratis Click Joints op Extensions 502 downloads (GEZIEN, kans 5), YouTube ±9.400 weergaven in totaal (opdracht Zoeker), Click Cuts net live.
+- Op Superhive zouden wij nummer 11 of 12 van de laatste 2 maanden zijn, tussen 10 nieuwkomers op 0 tot 10 (GEZIEN). Op Extensions staat de gratis importer met 39.789 bovenaan.
+- GOK: met wat we hebben bereiken we in 3 maanden hooguit 100 tot 300 mensen die CAD in Blender zoeken.
+
+### Bouwtijd
+GOK 3 tot 6 weken voor een STEP-importer of -exporter op het niveau van de gratis STEP Importer (een kern meeleveren voor Windows, Mac en Linux, toetsen op echte bestanden); 2 tot 3 maanden voor iets als Forge. Kan niet binnen 2 weken op het niveau van de beste.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $100 (0 tot 9 verkopen keer $16 keer 0,7, zoals de 10 nieuwkomers van de laatste 2 maanden).
+- Midden: $140 (12 verkopen keer $16 keer 0,7; Export True .STEP/STP haalde 10+ in 30 dagen).
+- Hoog: $1.000 (60 verkopen keer $24 keer 0,7; alleen als we de snelheid van Angel STEP of Step Importer 3.0 halen, ±17 per maand, en die hadden de winkel nog voor zich).
+
+### Stopregel
+Dood zolang de gratis STEP Importer en STEP Forge op Extensions staan en bijgewerkt worden. Opnieuw kijken als (a) een van de nieuwkomers (StepView, STEPDock, Export True .STEP/STP, CAD2Quad) vóór half februari 2027 de 100+ haalt (zelfde scripts), of (b) kopers van Click Cuts vragen om STEP in of uit (nu geen enkel signaal; dan als knop in Click Cuts, niet als nieuw product).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de lat van Click Cuts:** sonneblomdigitaal (de maker van Flexi Friends, zie Z2 kans 2) zette gisteren een "Print Repair Pack" van 5 add-ons ($39) en eerder STL CAD Cleaner ($12) neer. Dezelfde maker vult in een maand de hele printhoek; nog alles 0 tot 9. Over een maand nog eens kijken (één curl).
+- **Patroon bevestigd:** voor de zesde keer deze sprint wint in Blender de vroege maker of het gratis gereedschap, en staat elke nieuwkomer van de laatste 2 maanden op 0 tot 10. Voor de top 3 van woensdag: een nieuwe Blender-add-on zonder eigen kanaal haalt in 3 maanden GOK hooguit $100 tot $200. De kansen van Z2 die bouwen op wat er al staat (Click Cuts, Pro) wegen daardoor zwaarder dan elke nieuwe add-on.
+- **Klein signaal:** Spline Surface van hugu29_works (de maker van Seamless CAD) haalde 40+ op de eerste dag voor $5 (GEZIEN). Een maker met eerdere kopers verkoopt meteen; dat is het effect van een eigen lijst van kopers, wat wij nog niet hebben.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (658 stuks), extensions.blender.org zoekpagina's en `/add-ons/step-importer/`, `/add-ons/step-forge/`, `/add-ons/cad-sketcher/`, `/add-ons/sldprt-import/`, Gumroad-zoek-API `gumroad.com/products/search` en `dsculptor.gumroad.com`, Blender Artists `blenderartists.org/search.json` (alle met curl, 30 nov ±22:25 tot 22:31 NL).
 
 ---
 
