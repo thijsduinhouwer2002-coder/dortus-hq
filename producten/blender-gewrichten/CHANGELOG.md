@@ -8,7 +8,7 @@ Write each line from the user's side, at most 5 lines per version.
 ## 0.1.4 (not released yet)
 
 ### Added
-- Place joint with the 3D cursor on the surface of a limb (Shift + right click on the skin) now moves the joint to the middle of that limb and lines it up with the limb, also when you look at it from an angle.
+- Shift + right click on the skin of a limb and click Place joint: the joint now moves to the middle of that limb and lines up with it, also from an angle.
 - After your first joint with a Good fit, one small line at the bottom of the panel links to the reviews on Blender Extensions. Click the link or the X and it does not ask again. No popups.
 
 ### Changed
