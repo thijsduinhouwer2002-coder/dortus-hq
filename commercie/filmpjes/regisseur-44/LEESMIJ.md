@@ -1,0 +1,9 @@
+# Regisseur 44: hook-variant b van de TikTok van 1 dec (issue #704)
+
+Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieuw begin volgens patroon 2 uit `marketing/hooks-onderzoek.md` (eindresultaat eerst, dan "this is how") en de 4 punten van de hoofdchat in #704.
+
+- Opname: echt, opnieuw opgenomen op 1 dec ±01:30 NL in deze sessie: Blender 5.3.0 met interface onder Xvfb 1080x1920, Pro van main, `regisseur-30b/proces8.py` (zelfde verloop als v8c), echte muis met xdotool, beeld voor beeld 30 bps. Alleen `CJ_DX3=40`: de laatste draai is korter, zodat het gekleurde figuur in pose van voren en van opzij in beeld komt. Commando: `neem_op.sh`; log `opname-hook-b.log.gz`; delen `film-hook-b.json` (vangnet leeg).
+- Montage: `hook_v8c.py` met `plan.json`. Begin (2,6 s): het gekleurde figuur van voren, dat gaat poseren, ingezoomd. Dan klik op Figure from rig, delen in kleur, knie met eindstop, rood voorbij de stop, telkens ingezoomd op wat telt. Tekst wisselt per moment. Slot: de studio-render uit v8c (5,5 s, al gekeurd).
+- Nu: stille versie met de muziek van v8c (Mixkit, al gekeurd). Met stem: voorleestekst in `stem.txt`; zodra `tiktok-rig-hook-b-elevenlabs.mp3` hier staat, opnieuw opnemen (`neem_op.sh`, ±7 min) en `python3 hook_v8c.py /tmp/opn <v8c.mp4> uit.mp4 tiktok-rig-hook-b-elevenlabs.mp3`, daarna de tijden in plan.json op de zinnen zetten.
+- Controle (GEZIEN 1 dec): 15,37 s, 461 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (gemiddeld -13,5 dB, piek -2,5 dB). mpdecimate laat 43 bijna gelijke beelden vallen: dat zijn echte rustmomenten (muis staat stil voor de klik en naast de schuif), de gekeurde v8c heeft er 47.
+- Blinde test: set `blindtest-set-hook-b.json` staat klaar; na 09:00 NL naar `organisatie/blindtest/sets/` (Gemini-quotum, zie #711).

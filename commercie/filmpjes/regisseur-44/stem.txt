@@ -1,0 +1,7 @@
+This is how you turn a rigged character into a poseable figure.
+One click: Figure from rig.
+Every joint gets a hinge or a ball.
+Knees stop at the limit from your rig.
+Go too far, and red shows where parts would hit.
+Print the Fit test strip first: every printer is different.
+Click Joints Pro, add-on for Blender.
