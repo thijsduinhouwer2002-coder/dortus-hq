@@ -2,6 +2,7 @@
 Same way of writing as Click Joints (exporteer.py and drie_mf.py)."""
 import json
 import os
+from contextlib import contextmanager
 import tempfile
 
 import bpy
@@ -108,6 +109,21 @@ def plat_matrix(ob, u, bed_mm):
     return d @ ob.matrix_world, rang
 
 
+@contextmanager
+def _terug_verborgen(lijst):
+    """Shows what Assemble clip hid from the render while the export writes, and always hides it again."""
+    try:
+        for o in lijst:
+            o.hide_render = False
+        yield
+    finally:
+        for o in lijst:
+            try:
+                o.hide_render = True
+            except ReferenceError:
+                pass
+
+
 class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
     bl_idname = "split_joints.exporteer"
     bl_label = "Export"
@@ -131,7 +147,9 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
         leg_plat = context.scene.split_joints.plat
         bed_mm = bed(context.scene)
         u = eenheid_per_mm(context.scene)
-        with echte_plek([o for o in lijst if o.get("sj_stuk")]):
+        # #722: Assemble clip keeps the pin plates out of the render; Blender 5.x then writes an empty STL
+        verborgen = [o for o in lijst if o.hide_render]
+        with _terug_verborgen(verborgen), echte_plek([o for o in lijst if o.get("sj_stuk")]):
             for ob in lijst:
                 oud = ob.matrix_basis.copy()
                 try:

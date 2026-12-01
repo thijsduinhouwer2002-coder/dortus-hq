@@ -179,6 +179,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         stukken = sorted((o for o in scene.objects if o.get("sj_stuk")), key=lambda o: o["sj_stuk"])
         if stukken:
             stap.prop(inst, "uit_elkaar")
+            if len(stukken) > 1:  # #722: the pieces fly in, camera and light, 9:16 for a Short
+                stap.operator("split_joints.assemble_clip", text="Assemble clip", icon="CAMERA_DATA")
             rij = stap.row(align=True)
             rij.prop(inst, "kleur", expand=True)
             kol = stap.column(align=True)
