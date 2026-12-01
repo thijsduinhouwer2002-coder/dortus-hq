@@ -112,3 +112,12 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - quotum december: 2 lange video's ingepland (1 en 3 dec), over volgens het plan: lang 2, reserve 2; TikTok 14 staat stil.
 - wachtrij: groen voor Metricool 0, oranje 0. Groene Shorts (Cuts fittest, gratis get-extensions, gratis stl-knie, Cuts bed) zijn voor de hoofdchat via YouTube Studio; lange 1.2-update wacht op Daan; lange Cuts split-stil in nakeuring.
 - stopregel: beste TikTok 306 weergaven, onder 1.000; TikTok staat al stil, de regel gaat morgen in en verandert niets. Geldklok: laatste betaalde verkoop van Pro 22 nov, dag 8 van 14 zonder betaalde verkoop.
+
+### di 1 dec 2026 NL
+- uitgegaan vandaag via Metricool: lange video "How to make articulated 3D prints in Blender", https://www.youtube.com/watch?v=mpR4AGRZDs8 (448296907, PUBLISHED 17:00, GEZIEN getScheduledPosts 20:15). Shorts uit YouTube Studio plaatst de hoofdchat (zie `commercie/geplaatst.md`).
+- cijfers: weergaven van de nieuwe video niet gelezen (RSS gaf om 20:15 geen antwoord). Scorebord 1 dec 07:42 UTC (GEZIEN): sale-Short zvXOQ5GpgF4 1.300, Click Cuts-Short lpwzHKMwZ-s 674. Kijktijd niet gelezen.
+- geld: Gumroad Pro 2 verkopen in totaal, $19 omzet; geen nieuwe (GEZIEN, scorebord 07:42 UTC). Click Cuts 0. Bezoeken dortus.com/tt en dortus.com/yt: niet gemeten.
+- ingepland deze ronde: niets. De TikTok-hooks (b3, c2, d3, e2, f, g) en de gedateerde TikToks staan op open of "klaar om te plaatsen" met een ja van Daan, maar zonder groen van de Keurder van Roep (geen commit "Roep-Keurder:" sinds 3 dagen) en zonder Oranje-besluit; de hoofdchat zei 15:20 dat de Keurder van Roep ze vanavond 20:43 keurt. Let op voor de Keurder: e2 en g hebben 4 hashtags, de techniek-check vraagt 5 tot 7.
+- quotum december: 1 lange video geplaatst, 1 ingepland (do 3 dec 17:00, 448296730, PENDING); over volgens het plan: TikTok 14, lang 2, reserve 2.
+- wachtrij: groen voor Metricool 0, oranje 0. Klaar na keuring: 6 TikTok-hooks en de TikToks van 2 tot 14 dec.
+- stopregel: TikTok telt vanaf ma 14 dec (Thijs 30 nov); beste TikTok 306 weergaven. Geldklok: laatste betaalde verkoop van Pro 22 nov, dag 9 van 14 zonder betaalde verkoop.

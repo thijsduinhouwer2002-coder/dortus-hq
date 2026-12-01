@@ -1,6 +1,6 @@
 # How to make articulated 3D prints in Blender (zoekvraag-video 1)
 
-- status: ingepland
+- status: geplaatst
 - kanaal: yt-lang
 - soort: video
 - product: click-joints-pro
@@ -79,3 +79,7 @@ Click Joints Pro, one button from a rigged figure to printable parts with joints
 - ingepland: 22 nov 2026 20:15 NL, Metricool-nummer 437867666, moment 2026-12-01 17:00 NL, status PENDING (GEZIEN createScheduledPost). Keuring groen Roep-Keurder commit c71ce042. Techniek: media GET 206 (HEAD 401 op de opslagserver, zoals de Keurder zag), geen < of >, geen Gumroad, https://dortus.com/yt/ op regel 1 en in de eerste reactie.
 - gelezen: 24 nov 2026 20:15 NL: hoofdchat paste de tekst aan op 24 nov 17:51 (Fit test-zin), Metricool-nummer nu 440578342, moment ongewijzigd, PENDING, geen draft (GEZIEN getScheduledPosts).
 - gewisseld: 30 nov 2026 20:15 NL door Roep-Maker: bestand nu youtube-zoek-2 (zonder de verboden zin in beeld, Daan ja #672) en thumbnail yt-articulated-r1a-1280x720.jpg erbij (blinde test GESLAAGD, Daan ja). Metricool-nummer was 440578342, nu 448296907; tekst, titel, eerste reactie en moment ongewijzigd; PENDING (GEZIEN updateScheduledPost). Media GET 206, thumbnail 200 (curl).
+- gelezen: 1 dec 2026 20:15 NL, Metricool 448296907 status PUBLISHED (GEZIEN getScheduledPosts)
+- adres: https://www.youtube.com/watch?v=mpR4AGRZDs8
+- handle klopt: ja (@Dortusapps, Metricool publicUrl; RSS gaf deze ronde geen antwoord, controle via RSS in de volgende ronde)
+- cijfers: nog niet gelezen (RSS onbereikbaar 20:15), volgt in het dagrapport van morgen
