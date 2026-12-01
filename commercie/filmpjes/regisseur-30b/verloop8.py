@@ -366,6 +366,11 @@ def verloop_pro():
     volg = sorted(delen, key=lambda o: (o.matrix_world @ Vector(o.bound_box[0])).z + o.dimensions.z / 2)
     yield from naar(rust[0] - 160, rust[1] + 80, 0.3)
     deel("kleur")
+    if os.environ.get("CJ_N_KLEUR") == "1":
+        # regisseur-44 r2 (Daan #718): echte toets N met de muis in de weergave, de zijbalk gaat dicht, zodat het
+        # eindresultaat (kleur en pose) zonder paneel in beeld staat
+        xdo("key", "n")
+        film["metingen"]["n_toets"] = round(T["t"], 3)
     gekleurd = {"n": 0}
 
     def kleur(t):

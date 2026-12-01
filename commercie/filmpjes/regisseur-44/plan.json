@@ -2,35 +2,35 @@
  "uitleg": "Tijden van/tot zijn delen uit film.json (plus verschuiving in s); zoom: [t in stuk, midden x, midden y, breedte uitsnede] in schermpixels 1080x1920; tekst van/tot in s binnen het stuk.",
  "stukken": [
   {
-   "naam": "hook: eindresultaat eerst (kleur en pose)",
+   "naam": "hook: eindresultaat eerst (kleur en pose), zijbalk dicht met de echte toets N",
    "van": "kleur",
-   "van_plus": 1.5,
-   "sec": 2.6,
+   "van_plus": 1.85,
+   "sec": 2.3,
    "zoom": [
     [
      0,
-     330,
-     950,
+     510,
+     990,
      860
     ],
     [
-     2.6,
-     330,
-     950,
-     790
+     2.3,
+     510,
+     990,
+     825
     ]
    ],
    "tekst": [
     {
      "van": 0,
-     "tot": 2.6,
+     "tot": 2.3,
      "regels": [
       "This is how you turn",
       "a rigged character",
       "into a poseable figure"
      ],
      "g": 80,
-     "y": 290,
+     "y": 270,
      "geel": [
       2
      ]
@@ -41,7 +41,7 @@
    "naam": "klik, knie, rood",
    "van": "start",
    "tot": "kleur",
-   "tot_plus": 0.32,
+   "tot_plus": 0.0,
    "zoom": [
     [
      0,
@@ -58,14 +58,14 @@
     [
      1.45,
      330,
-     883,
-     760
+     1000,
+     1000
     ],
     [
      3.4,
      330,
-     883,
-     760
+     1000,
+     1000
     ],
     [
      3.95,
@@ -81,9 +81,9 @@
     ],
     [
      6.9,
-     330,
-     883,
-     760
+     360,
+     880,
+     860
     ]
    ],
    "tekst": [
@@ -94,10 +94,12 @@
       "One click:",
       "Figure from rig"
      ],
-     "y": 330,
+     "y": 300,
      "geel": [
       1
-     ]
+     ],
+     "x": 370,
+     "g": 76
     },
     {
      "van": 1.5,
@@ -106,7 +108,9 @@
       "Every joint gets",
       "a hinge or a ball"
      ],
-     "y": 330
+     "y": 300,
+     "x": 370,
+     "g": 76
     },
     {
      "van": 3.5,
@@ -115,7 +119,9 @@
       "Knees stop at",
       "your rig's limit"
      ],
-     "y": 330
+     "y": 300,
+     "x": 370,
+     "g": 76
     },
     {
      "van": 5.5,
@@ -124,10 +130,12 @@
       "Too far? Red shows",
       "where parts hit"
      ],
-     "y": 330,
+     "y": 300,
      "geel": [
       0
-     ]
+     ],
+     "x": 370,
+     "g": 76
     }
    ]
   }

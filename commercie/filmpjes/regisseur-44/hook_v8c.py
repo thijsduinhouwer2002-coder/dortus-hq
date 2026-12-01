@@ -31,14 +31,14 @@ def font(g):
     return ImageFont.load_default()
 
 
-def tekst_laag(regels, g=96, y_mid=560, geel=()):
+def tekst_laag(regels, g=96, y_mid=560, geel=(), x_mid=W / 2):
     f = font(g)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     lh = int(g * 1.18)
     y = y_mid - lh * len(regels) / 2
     for i, r in enumerate(regels):
-        x = (W - d.textlength(r, font=f)) / 2
+        x = x_mid - d.textlength(r, font=f) / 2
         kleur = (255, 214, 64) if i in geel else (255, 255, 255)
         d.text((x + 4, y + 5), r, font=f, fill=(0, 0, 0, 150))
         d.text((x, y), r, font=f, fill=kleur, stroke_width=6, stroke_fill=(12, 12, 12))
@@ -107,7 +107,7 @@ def main():
         tot = d[stuk["tot"]] + stuk.get("tot_plus", 0.0) if "tot" in stuk else van + stuk["sec"]
         n = int(round((tot - van) * FPS))
         i0 = int(round(van * FPS))
-        lagen = [(t0, t1, tekst_laag(r["regels"], r.get("g", 96), r.get("y", 560), tuple(r.get("geel", []))))
+        lagen = [(t0, t1, tekst_laag(r["regels"], r.get("g", 96), r.get("y", 560), tuple(r.get("geel", [])), r.get("x", W / 2)))
                  for r in stuk["tekst"] for t0, t1 in [(r["van"], r["tot"])]]
         zoom = stuk["zoom"]          # lijst van [t, cx, cy, w]
         laatst = None
