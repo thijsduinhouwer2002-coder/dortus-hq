@@ -29,6 +29,76 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Gewrichtenpakket voor ontwerpers (losse klik- en kogelgewrichten als STL en STEP) | Z2 | `kansen-2.md`, kans 11 |
 | 2 | Gereedschap voor animators (animatielagen, rig picker, graph editor, onion skin) | Z1 | hieronder, kans 11 |
 | 2 | Breken en vernielen (fracture, scherven, rigid bodies; RBDLab 6.200+, gratis Cell Fracture 389.714 downloads) | Z1 | hieronder, kans 12 |
+| 2 | Kleding en doek (passend op een rig, naaipatronen, doeksimulatie; Simply Cloth 19.200+, gratis Vertex Group Assistant 12.294) | Z1 | hieronder, kans 13 |
+
+---
+
+## Kans 13: kleding en doek in Blender (kleding passend op een rig zetten, gewichten van kleding, naaipatronen en draperen, doeksimulatie) (di 1 dec, run ±05:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze. Kleding passend maken op een gerigd lijf ligt naast ons werk (rigs lezen, gewichten), en met de nieuwe doeksolver van Blender vragen mensen op het forum om "Marvelous Designer in Blender". Nagekeken dat het nergens stond: in `onderzocht.md` alleen CLO-SET (15 nov, niet te meten), in `kansen.md` alleen losse namen als bijvangst (RadFit, EverCloth, Garment Studio), niets in `kansen-2.md`. Uitkomst: twee oude reuzen (Simply Cloth 19.200+, DivineCut 7.200+), op Gumroad Garment Tool met 228 beoordelingen, een gratis passer met 12.294 downloads, en van de jonge kledinggereedschappen haalt alleen een scheureffect de 800+. De rest van het jaar staat op 0 tot 100+.
+
+### Hoe gemeten (GEZIEN, 1 dec ±05:00 tot 05:30 NL)
+- Superhive-zoekopdracht voor "cloth", "garment", "clothing", "outfit", "sewing", "fabric", "dress" en "cloth simulation", pagina 1 tot 5: 806 verschillende producten, van alle 806 de productpagina gelezen (scripts van kans 1, 8 tegelijk). 515 met een kledingwoord in de titel; daar zitten veel kant-en-klare kledingmodellen en penselen tussen, de gereedschappen heb ik met de hand eruit gehaald. Data: `onderzoek/zoeker/data/superhive-kleding-doek-zoek-2026-12-01.jsonl`. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: vergeleken met de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, release `archief-beelden-2026-11-22`; alleen producten jonger dan 6 maanden).
+- extensions.blender.org: de open lijst (1.719 extensies) doorzocht op cloth, garment, clothing, outfit, sew, fabric, dress, costume, wear, drape, tailor en shrinkwrap; van elke treffer de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-kleding-doek-2026-12-01.jsonl`. Gumroad-zoek-API: "blender clothing addon", "blender cloth addon", "blender garment", "avatar clothing fit blender". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **Oud en groot** (GEZIEN, Superhive): [Simply Cloth](https://superhivemarket.com/products/simply-cloth) 19.200+ ($45, 195 ratings, ruim 6 jaar; op 29 nov kwam versie 3.0 uit, https://blenderartists.org/t/1658993), [DivineCut](https://superhivemarket.com/products/divine-cut-smart-cloth-generator) 7.200+ ($39,75, 123 ratings, ruim 2 jaar), Clothes in Motion 900+, Simply Clothing Pack 800+, Cloth Weaver 800+, Blender Inflate 600+ ($4,90), ClothFX 600+, Cloth to Shape Keys 500+. Dit is na gewichten en retopologie een van de grootste hoeken die ik deze sprint mat.
+- **Gumroad** (GEZIEN, zoek-API): Garment Tool van bartoszstyperek $40, 228 beoordelingen, 4,8 (dezelfde maker heeft Hair Tool met 1.012 en Weight Paint Tools met 108); NullFit Pro $20, 5 beoordelingen; Garment Studio $30, 4 beoordelingen; Adaptive Auto Skinning $35, 8.
+- **Gratis** (GEZIEN, [Extensions](https://extensions.blender.org/add-ons/vertex-group-assistant/)): Vertex Group Assistant ("Simplifies clothing rigging for avatars") 12.294 downloads, sinds jan 2025; ClothDrop Reborn 8.398 (jun 2026); Unravel 1.983 in 6 weken (scheuren en rafels, okt 2026); Devil Designer 1.172 in 4 weken ("Draft, sew, and drape clothing patterns", gratis, 31 okt 2026). Dat laatste is precies het patroonidee, nu al gratis.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): "Blender cloth simulation to be used like marvelous designer" (4 sep, 16 berichten, 740 keer bekeken, https://blenderartists.org/t/1652127); "Is there a way to make Blender replace CLO3D?" (3 sep, 2 berichten, https://blenderartists.org/t/1652052); "Cloth parenting to rigged (rigify) mesh?" (2 nov, 9 berichten, https://blenderartists.org/t/1656557); "Right way to prevent Clothing Clipping" (4 mei, 9 berichten, https://blenderartists.org/t/1639772); "How to transfer bone weights?" (6 aug, 2 berichten). Aankondigingen: "A new cloth simulation add-on" (3 okt, 13 berichten, https://blenderartists.org/t/1654216), BoneBake (27 okt, 1 bericht, https://blenderartists.org/t/1656049). Uit 1652127: de nieuwe XPBD-doeksolver van Blender is beter en sneller maar heeft nog geen naden en geen zelfbotsing; daar zit nu de ruimte voor nieuwe add-ons.
+
+### Nieuwkomers van het laatste jaar (GEZIEN, kledinggereedschappen, met de hand geteld; tussen haakjes 15 nov)
+| Add-on | Maker | Prijs | Leeftijd | Verkopen |
+|---|---|---|---|---|
+| [Cloth Ripper](https://superhivemarket.com/products/cloth-ripper) (scheuren, Geometry Nodes) | massxrz | $14 | ±1 jaar | 800+ |
+| [RadFit](https://superhivemarket.com/products/radfit--fit-any-outfit-to-any-body) (kleding passend op elk lijf, gewichten overzetten) | arttalentstudio | $19 | 2 mnd | 100+ (100+, stil sinds 15 nov) |
+| [FitClick](https://superhivemarket.com/products/fitclick) (kleding aan een rig hangen zonder gewichten verven) | fitclick | $10 | ±1 jaar | 100+ |
+| Cascade Plus (doek in één klik) | limitlesscreative | $59 | ±1 jaar | 80+ |
+| Fabric Decorator | massxrz | $20 | 11 mnd | 60+ |
+| [Garment Studio](https://superhivemarket.com/products/garment-studio) (patronen tekenen, naaien, draperen; alleen NVIDIA en Windows) | george-zaky | $46 (bèta, 50% korting) | 12 dagen | 30+ |
+| Outfit Refit (VRChat-kleding op een andere avatar) | meshwright | $19 | 2 mnd | 30+ (10+) |
+| Cloth NeXt | polyworks | $19,99 | 4 mnd | 30+ (20+) |
+| Weave It | toprak-tatveren | $12 | 1 mnd | 30+ (10+) |
+| Tensor-Cloth | twosolverstudio | $35 | 8 mnd | 20+ |
+| Tatters, Thread Craft, Fast Cloth Dynamics, 10 Procedural Cloth Pack | vier makers | $8 tot $25 | 2 tot 5 mnd | 10 tot 10+ |
+| Cloth Flow, Easy Cloth, SimLift, WeightPilot, Fit Pro, DrapeFix, Outfit Refit + ClipFix, VRChat Avatar Kit, Loop Merge Zipper | zeven makers | $9 tot $45 | 8 dagen tot 2 mnd | alle 0 tot 9 |
+
+Patroon: de passers (kleding op een rig, gewichten overzetten) halen hooguit 100+ en staan dan stil (RadFit), en de nieuwste vier (WeightPilot $29, Fit Pro $9, DrapeFix, ClipFix) staan op 0 tot 9. Patronen naaien verkoopt in de eerste weken (Garment Studio 30+ in 12 dagen voor $46), maar er staat al een gratis versie naast (Devil Designer 1.172 downloads) en Garment Tool heeft 228 beoordelingen op Gumroad.
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen | Laatste update | Wat het is |
+|---|---|---|---|---|
+| [Simply Cloth](https://superhivemarket.com/products/simply-cloth) (vjaceslavt) | $45 | 19.200+, 195 ratings | versie 3.0 op 29 nov 2026 | alles rond doek: kleding maken, simuleren, naden, presets |
+| [DivineCut](https://superhivemarket.com/products/divine-cut-smart-cloth-generator) (xane-studios) | $39,75 | 7.200+, 123 ratings | ruim 2 jaar, nog verkocht | kleding uit een lijf snijden met een paar klikken |
+| Garment Tool (bartoszstyperek, Gumroad) | $40 | 228 beoordelingen, 4,8 | maker actief (Hair Tool 1.012 beoordelingen) | patronen naaien en draperen |
+
+Grote spelers zijn er: Simply Cloth heeft net een nieuwe versie, en voor kleding passend maken is Vertex Group Assistant gratis.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Het stuk dat bij ons past (kleding passend op een gerigd lijf, gewichten overzetten) is dezelfde hoek als kans 1 (gewichten en skinning, cijfer 2): gratis passers met duizenden downloads en vier nieuwe betaalde passers op 0 tot 9. Click Joints Pro leest rigs om een stilstaand figuur in printbare delen te knippen; kleding die meebeweegt raakt dat niet. Patronen naaien vraagt een doeksolver met naden en een gevoel voor stof dat wij niet hebben en niet kunnen keuren.
+
+### Hoe we de kopers bereiken
+- De kopers zijn karaktermakers, VRChat-spelers (Outfit Refit, RadFit, de avatars op Gumroad) en modeontwerpers (Garment Studio, CLO-vragen). Onze kanalen raken printers: gratis Click Joints op Extensions 505 downloads (GEZIEN, kans 8), Pro 2 betaalde verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). GOK: hooguit 2 tot 5% van dat publiek maakt gekleed karakterwerk.
+- Een raakvlak met printen is er wel (cosplay), maar Z2 kans 7 liet zien dat draagbare prints als STL nauwelijks verkopen.
+- GOK: met wat we hebben bereiken we in 3 maanden 100 tot 300 mensen die dit zoeken.
+
+### Bouwtijd
+GOK 1 week voor een eenvoudige passer (kleding op een rig, gewichten overzetten met de ingebouwde Data Transfer, inzakken tegen doorsteken); dat kan binnen 2 weken, maar dan zijn we FitClick of de gratis Vertex Group Assistant. Patronen tekenen, naaien en draperen op het niveau van Garment Tool: GOK 6 weken of meer, en de nieuwe XPBD-solver mist nog naden.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $70 (0 tot 5 verkopen keer $19 keer 0,7; zo staan negen van de jongste kledinggereedschappen).
+- Midden: $400 (30 verkopen keer $19 keer 0,7; zoals Outfit Refit en Cloth NeXt na 2 tot 4 maanden).
+- Hoog: $1.400 (100 verkopen keer $19 keer 0,7; zoals RadFit en FitClick, die daarna stilvallen).
+
+### Stopregel
+Dood zolang Vertex Group Assistant gratis blijft en geen nieuwe passer zonder bekende naam boven de 200+ komt. Opnieuw kijken als (a) Blender naden en zelfbotsing in de XPBD-solver zet en Simply Cloth en Garment Tool weken niet bijwerken (dan is er een overstapgat), of (b) Garment Studio boven de 300+ komt terwijl het alleen op NVIDIA en Windows werkt; dan is er vraag naar patronen op elke computer, maar ook dan blijft het een klus zonder ons voordeel.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor kans 1 (gewichten):** de nieuwste betaalde gewichtenhulp voor kleding en harnassen, WeightPilot ($29, "never paint a bone influence by hand", 26 dagen, 1 rating), staat op 0 tot 9. Zelfde beeld als op 30 nov: in deze hoek wint gratis.
+- **Patroon voor de dertiende keer:** de verkopers van het jaar (Cloth Ripper, Simply Cloth 3.0) zijn oude namen of makers met meer producten; nieuwe makers zonder kanaal blijven op 0 tot 9.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (806 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de treffers, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` en `blenderartists.org/t/1652127.json` (alle met curl, 1 dec ±05:00 tot 05:30 NL).
 
 ---
 
