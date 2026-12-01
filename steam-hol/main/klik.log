@@ -1,31 +1,27 @@
-HOL balk gestart, pid 7792, hoogte 96
+HOL balk gestart, pid 3244, hoogte 96
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=96 schaal=2 spelpixels=512x48 venster=(1024, 96) pos=(0, 624) held=res://systemen/held.gd
-HOL zaad 1796078073
+HOL zaad 1796085274
 HOL balk aan
 HOL grond zacht
 HOL muisvlak via de balk, lucht vrij op x=200
-HOL begin: vallen (Fenna)
-HOL held binnen: Fenna
+HOL begin: vallen (Henk)
+HOL held binnen: Henk
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Fenna read about you in a tavern.
-HOL klik op (200, 90): niets
+HOL kroniek 2.5 (wacht 0.5): Henk is here for your gold.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Fenna read about you in a tavern.
-HOL kroniek 7.0 (wacht 0.0): Fenna will not be leaving. +9
+HOL klik op (200, 90): niets
+HOL kroniek zelfde held vervangen: Henk is here for your gold.
+HOL kroniek 7.0 (wacht 0.0): Henk took the short way down. +9
 HOL zicht 7.0 0
-HOL leven mot t=7.0 x=184 y=26
-HOL begin: opgegeten (Wout)
-HOL held binnen: Wout
-HOL zicht 7.2 1
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
+HOL begin: opgegeten (Femke)
+HOL held binnen: Femke
+HOL zicht 9.1 1
 HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=142 script_ms=2790
-HOL kroniek vervallen 10.2: Wout knocks first. Polite.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=563
-HOL leven stofje t=21.7 x=184 y=26
-HOL reeks 2 (+0, t 23.5)
-HOL kroniek 23.5 (wacht 0.0): Gloop ate Wout. Kept the crown. +9
-HOL zicht 23.5 0
-HOL einde na 25 s, fps=24, goud=38, terugkomers=0
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=133 script_ms=2942
+HOL leven mot t=10.9 x=184 y=26
+HOL kroniek vervallen 12.1: Femke climbs into your hole.
+HOL meting t=20 beelden=121 helden=1 hol_vast=3 langste_ms=83 script_ms=589
+HOL einde na 25 s, fps=12, goud=29, terugkomers=0
