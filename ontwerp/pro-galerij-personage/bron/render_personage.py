@@ -40,6 +40,33 @@ def laad_ranger(pad, hoogte_mm=220.0, weg=(), **_kw):   # laad_figuur geeft arme
 
 
 FL.laad = laad_ranger
+
+BENEN = float(os.environ.get("PG_BENEN", "7"))
+_armen = FL.armen_omlaag
+
+
+def armen_en_benen(arm, graden):
+    """Armen omlaag zoals altijd, en de dijen PG_BENEN graden naar buiten: in de T-houding raken de laarzen elkaar,
+    dan zegt Figure from rig bij de knieen "joined to another part of the mesh on both sides" (GEZIEN proef 3)."""
+    import math
+    from mathutils import Matrix
+    _armen(arm, graden)
+    if not BENEN:
+        return
+    mw = arm.matrix_world
+    for pb in arm.pose.bones:
+        if not pb.name.lower().startswith("thigh"):
+            continue
+        kop = mw @ pb.head
+        teken = 1.0 if kop.x > 0 else -1.0
+        r = Matrix.Translation(kop) @ Matrix.Rotation(-math.radians(BENEN) * teken, 4, "Y") @ Matrix.Translation(-kop)
+        pb.matrix = mw.inverted() @ r @ mw @ pb.matrix
+        bpy.context.view_layer.update()
+    log(f"benen {BENEN} graden naar buiten")
+
+
+FL.armen_omlaag = armen_en_benen
+meting["benen_buiten"] = BENEN
 meting["armen_omlaag"] = ARMEN
 meting["voxel_mm"] = VOXEL
 
@@ -49,9 +76,8 @@ _kleur_terug = FL.kleur_terug
 def kleur_en_uv_terug(bron_me, bron_mw, doel):
     t0 = time.time()
     log(f"kleur_terug start ({len(doel.data.polygons)} vlakken)")
-    _kleur_terug(bron_me, bron_mw, doel)
-    log(f"kleur_terug klaar {time.time() - t0:.0f} s")
     if not bron_me.uv_layers:
+        _kleur_terug(bron_me, bron_mw, doel)
         return
     # Eigen overdracht (Data Transfer bleef op 190.000 vlakken na 10 minuten hangen): per vlak van de gesloten mesh het
     # dichtstbijzijnde driehoekje van het origineel, en per hoek de UV uit de barycentrische plek op dat driehoekje.
@@ -64,9 +90,14 @@ def kleur_en_uv_terug(bron_me, bron_mw, doel):
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     uvl = bm.loops.layers.uv.get("UVMap") or bm.loops.layers.uv.active
     bm.faces.ensure_lookup_table()
-    pos = [[bron_mw @ l.vert.co for l in f.loops] for f in bm.faces]
+    # Vlakken van het lijf (materiaal PG_LIJF uit maak_figuur.py) tellen niet mee: kleur en UV komen van kleding en hoofd.
+    lijf = {i for i, m in enumerate(bron_me.materials) if m is not None and m.name.startswith("PG_LIJF")}
+    faces = [f for f in bm.faces if f.material_index not in lijf] or list(bm.faces)
+    meting["lijf_vlakken_overgeslagen"] = len(bm.faces) - len(faces)
+    pos = [[bron_mw @ l.vert.co for l in f.loops] for f in faces]
     tri_p = np.array([[tuple(v) for v in t] for t in pos], dtype=np.float64)
-    tri_uv = np.array([[tuple(l[uvl].uv) for l in f.loops] for f in bm.faces], dtype=np.float64)
+    tri_uv = np.array([[tuple(l[uvl].uv) for l in f.loops] for f in faces], dtype=np.float64)
+    tri_mat = np.array([f.material_index for f in faces], dtype=np.int64)
     bvh = BVHTree.FromPolygons([tuple(v) for t in pos for v in t], [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(len(pos))])
     bm.free()
     me = doel.data
@@ -81,7 +112,13 @@ def kleur_en_uv_terug(bron_me, bron_mw, doel):
     for i, c in enumerate(centra):
         _p, _n, k, _d = bvh.find_nearest(c)
         tri_i[i] = k if k is not None else 0
-    tot = np.empty(n_f, dtype=np.int64)
+    me.materials.clear()
+    for m in bron_me.materials:
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", tri_mat[tri_i].astype(np.int32))
+    me.polygons.foreach_set("use_smooth", np.ones(n_f, dtype=bool))
+    log(f"kleur_terug klaar {time.time() - t0:.0f} s")
+    tot =np.empty(n_f, dtype=np.int64)
     me.polygons.foreach_get("loop_total", tot)
     per_loop = np.repeat(tri_i, tot)
     lv = np.empty(len(me.loops), dtype=np.int64)
@@ -139,7 +176,47 @@ def kleur_en_uv_terug(bron_me, bron_mw, doel):
 FL.kleur_terug = kleur_en_uv_terug
 
 
+BUITEN = float(os.environ.get("PG_BUITEN", "1.2"))
+
+
+def buitenkant_terug(delen):
+    """Proef 9 (GEZIEN, insp5): na de sneden had een groot stuk mouw het materiaal van de gewrichten, zodat de hele
+    bovenarm goud werd. Vlakken die op de buitenkant van de gesloten mesh liggen (binnen PG_BUITEN mm; proef 10 met 0,3 mm liet de mouw nog goud) zijn geen snijvlak:
+    die krijgen het materiaal van het dichtstbijzijnde vlak van de gesloten mesh terug. Alleen echte snijvlakken
+    (binnen in het volume) houden de kleur van het gewricht. De vorm verandert niet."""
+    from mathutils.bvhtree import BVHTree
+    bron = bpy.data.objects.get("Figuur_gesloten")
+    if bron is None:
+        return
+    me = bron.data
+    mw = bron.matrix_world
+    bvh = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    bmats = [m.name if m else "" for m in me.materials]
+    bidx = [p.material_index for p in me.polygons]
+    terug = 0
+    for o in delen:
+        namen = [m.name if m else "" for m in o.data.materials]
+        gew = {i for i, n in enumerate(namen) if n.startswith("Click Joints") or n.startswith("pla_grijs") or not n}
+        if not gew:
+            continue
+        omw = o.matrix_world
+        for p in o.data.polygons:
+            if p.material_index not in gew:
+                continue
+            _c, _n, k, d = bvh.find_nearest(omw @ p.center)
+            if k is None or d > BUITEN:
+                continue
+            n = bmats[bidx[k]]
+            if n in namen:
+                p.material_index = namen.index(n)
+                terug += 1
+        o.data.update()
+    meting["buitenkant_terug"] = terug
+    log(f"buitenkant terug: {terug} vlakken")
+
+
 def plastic_met_textuur(delen, gewricht="contrast", gewricht_kleur=None):
+    buitenkant_terug(delen)
     gezien = set()
     for o in delen:
         for i, m in enumerate(o.data.materials):
@@ -165,6 +242,18 @@ def plastic_met_textuur(delen, gewricht="contrast", gewricht_kleur=None):
             for l in list(m.node_tree.links):
                 if l.to_node == b and l.to_socket.name == "Metallic":
                     m.node_tree.links.remove(l)
+            # De echte oorzaak van het zwarte figuur (GEZIEN 1 dec, insp.py): de glTF-import zet Base Color op
+            # Mix(textuur, Color Attribute). Na Make watertight heeft de nieuwe mesh die kleurlaag niet meer, dus de
+            # Mix gaf zwart. De textuur gaat nu direct naar Base Color.
+            nt = m.node_tree
+            for l in list(nt.links):
+                if l.to_node == b and l.to_socket.name == "Base Color" and l.from_node.type == "MIX":
+                    mix = l.from_node
+                    tex = next((k.from_socket for k in nt.links if k.to_node == mix
+                                and k.from_node.type == "TEX_IMAGE"), None)
+                    if tex is not None:
+                        nt.links.remove(l)
+                        nt.links.new(tex, b.inputs["Base Color"])
             for k, v in (("Roughness", 0.5), ("Coat Weight", 0.18), ("Coat Roughness", 0.2), ("Metallic", 0.0)):
                 if k in b.inputs and not b.inputs[k].is_linked:
                     b.inputs[k].default_value = v

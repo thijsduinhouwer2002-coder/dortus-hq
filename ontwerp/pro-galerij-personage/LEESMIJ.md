@@ -29,3 +29,17 @@ Waarom: in elke blinde test missen Gemini en ChatGPT bij ons "een gedetailleerd 
 5. Blinde test tegen galerijbeelden van Cleave, CatPin en Split 3D Print, dan keuring bij Daan.
 
 Eerlijk: render, geen foto van een print; geen AI-beeld; model CC0 met bron hierboven.
+
+## Proef 5 tot 11 (1 dec ±03:40 tot 05:10 NL, Blender 5.3.0 lokaal)
+- **Zwart figuur opgelost** (GEZIEN, `insp.py`-uitdraai): de glTF-import zet Base Color op Mix(textuur x Color Attribute). Na Make watertight is die kleurlaag weg, dus de vermenigvuldiging gaf zwart. `render_personage.py` koppelt de textuur nu direct aan Base Color.
+- **Lijf door de kleding:** het Superhero-lijf is breder dan de Ranger en stak door (buikspieren, donker pak; proef 5). Meer krimp (3 cm) maakte de benen hol, dan vielen ook de heupen weg (proef 6). Nu krijgt het lijf in `maak_figuur.py` een eigen materiaal PG_LIJF en neemt de overdracht kleur en UV alleen van kleding en hoofd (proef 7).
+- **Benen 10 graden uit elkaar** (PG_BENEN): heupen nu kogel ±25° allebei (eerst links ±3°). Knieën nog steeds overgeslagen: "joined to another part of the mesh on both sides of the cut" (vermoedelijk de wijde laarsranden bij de knie).
+- Licht HB_LICHT 2.2: de broek is donkergroen (textuur 0,03 0,11 0,05 lineair, GEZIEN), niet zwart.
+- `buitenkant_terug`: vlakken op de buitenkant die na de sneden het materiaal van een gewricht kregen, krijgen hun kleding terug (4.445 vlakken, onder andere een grijze band op de heup).
+- Stand `beelden/ranger-proef11.jpg` (r1 op 2400x1350, 48 samples, verkleind): personage ziet er goed uit, maar **nog niet klaar voor de blinde test**: (1) beide bovenarmen renderen wit en dat is nog niet verklaard (de textuur geeft daar groen, GEZIEN insp5); (2) je ziet geen enkel gewricht, dus het beeld vertelt niet wat Pro doet; (3) uitvergroting: HB_KNIE_CAM werkt hier niet (AS_PLEK zoekt een schouder, die is overgeslagen).
+- `bron/opmaak.py` staat klaar: titel "Your character, ready to pose", één regel, uitvergroting van de linkerelleboog met het label uit de json.
+
+## Volgende run
+1. Witte bovenarm: met HB_BEWAAR=1 de bovenarm-vlakken van de romp nalopen (materiaal, UV, normaal); verdenking: de laklaag of de normal map op die vlakken, of een tweede UV-laag van Male_Ranger_Arms.
+2. Gewrichten zichtbaar: HB_UIT 6 tot 10 mm (licht uit elkaar) zodat goud bij ellebogen en heupen te zien is.
+3. Uitvergroting: tweede render met HB_RAND rond de elleboog op 250 procent, dan `opmaak.py`, blinde test, Daan.

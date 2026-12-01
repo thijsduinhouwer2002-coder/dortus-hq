@@ -56,6 +56,18 @@ for o in [o for o in h_obs if o.type == "MESH"]:
         for v in bm.verts:
             if v.index not in houd:
                 v.co -= v.normal * krimp
+        # Het lijf (Superhero) is breder dan de Ranger en steekt op plekken door de kleding (proef 5: buikspieren en
+        # donker pak in beeld, GEZIEN). Daarom krijgen de vlakken van het lijf een eigen materiaal: render_personage.py
+        # neemt kleur en UV dan alleen van kleding en hoofd, het lijf zit er alleen voor het volume.
+        lijf_mat = None
+        if o.data.materials:
+            lijf_mat = o.data.materials[0].copy()
+            lijf_mat.name = "PG_LIJF"
+            o.data.materials.append(lijf_mat)
+            li = len(o.data.materials) - 1
+            for f in bm.faces:
+                if not all(v.index in houd for v in f.verts):
+                    f.material_index = li
         bm.to_mesh(o.data)
         bm.free()
         print("[prep] hoofd vlakken", len(o.data.polygons))

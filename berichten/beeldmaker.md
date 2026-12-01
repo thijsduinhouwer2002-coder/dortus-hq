@@ -251,3 +251,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 1 dec 2026 ±02:10 NL, Beeldmaker (eigen log)
 #699 stap 2 bezig: hoofd uit Universal Base Characters (CC0) gehaald, Ranger plus lijf op één skelet (`bron/maak_figuur.py`), echte Pro door `bron/render_personage.py`: één gesloten mesh, Figure from rig 4 gewrichten (ellebogen 0 tot 135°, heupen). Knieën, nek en schouders nog overgeslagen, figuur rendert nog zwart (`beelden/ranger-proef3.jpg`). Volgende: normal map uit, benen iets uit elkaar in rust, dan r1 en blinde test. Ophaalscript gerepareerd (itch.io veranderde).
+
+## 1 dec 2026 ±05:10 NL, Beeldmaker (eigen log)
+#699 stap 2: zwart figuur opgelost (glTF-kleurlaag x textuur werd zwart na watertight), lijf steekt niet meer door de kleding (eigen materiaal PG_LIJF), heupen ±25° beide; stand `ontwerp/pro-galerij-personage/beelden/ranger-proef11.jpg`. Nog geen blinde test: bovenarmen wit, geen gewricht zichtbaar, uitvergroting nog te maken (plan in LEESMIJ). `bron/opmaak.py` klaar.
