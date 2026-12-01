@@ -5,7 +5,8 @@
 - soort: video
 - product: click-joints (gratis)
 - bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-01-yt-short-gratis-stl-knie.mp4
-- nieuwe versie (Regisseur 1 dec, #704): eerste seconde stond stil, nu een rustige inzoom op de echte opname vanaf beeld 1; eerste beeld gelijk, tekst en lengte gelijk. Bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-44/naloop/2026-12-07-tiktok-gratis-stl-knie-beweegt.mp4 . WACHT OP KEURING Daan (zie `commercie/filmpjes/regisseur-44/naloop/LEESMIJ.md`). Tot die ja plaatst de Maker het oude bestand hierboven; na de ja dit bestand.
+- nieuwe versie (Regisseur 1 dec, #704): eerste seconde stond stil, nu een rustige inzoom op de echte opname vanaf beeld 1; eerste beeld gelijk, tekst en lengte gelijk. Bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-44/naloop/2026-12-07-tiktok-gratis-stl-knie-beweegt.mp4 . Daan ja #753: de Maker plaatst dit bestand in plaats van het oude (tot ronde 2 hieronder gekeurd is).
+- ronde 2 (Regisseur 1 dec ±14:27 NL, na Daan #753 hook 6,5): beeld 0, dan meteen de cursor op weg naar de knie, selectie op 0,43 s, camera beweegt vanaf 0,93 s; 19,97 s, 599 beelden; 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (GEZIEN). Bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-44/naloop/2026-12-07-tiktok-gratis-stl-knie-r2.mp4 . WACHT OP NAKEURING Daan. Tot die ja plaatst de Maker het 'beweegt'-bestand hierboven (Daan ja #753); na de ja dit bestand.
 - bron-Short: `marketing/wachtrij/2026-12-01-yt-short-gratis-stl-knie.md`
 - lengte: 20,9 s, staand 1080x1920, 30/1, 626 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 30 nov)
 - geluid_check: GOED (gemiddeld -13,4 dB, piek -2,1 dB), 30 nov 2026 ±22:30 NL op dit bestand

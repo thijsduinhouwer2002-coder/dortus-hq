@@ -40,3 +40,14 @@ mpdecimate laat in de eerste 2,5 s alleen beelden vallen aan het eind van een ui
 
 ## Wachtrij
 De 5 wachtrij-md's hebben een regel "nieuwe versie" onder het bestand. Tot Daan ja zegt plaatst de Maker van Roep het oude bestand; na de ja het nieuwe. Wat al in Metricool staat, verandert niet vanzelf.
+
+## Ronde 2 voor 7, 13 en 14 dec (Daan #753: inzoom als hook 6,5; 3 en 4 dec blijven bij de "beweegt"-versie)
+Regisseur, di 1 dec ±14:27 NL. Beeld 0 gelijk (alleen opnieuw gecodeerd), daarna meteen naar de eerste handeling geknipt in de echte opname. Niets bijgetekend. Geluid: dezelfde muziek doorlopend vanaf 0 (er zitten geen klikgeluiden aan het beeld vast: de drie sporen zijn gelijk, GEZIEN), aan het eind 0,5 s uitgefaded. Script: `knip_r2.py` (beeldlijst), voor 14 dec daarna `zoom.py` (nu met ANKER_X).
+
+| Dag | Bronbeelden in volgorde | Wat de kijker in seconde 0 ziet | Beelden | Lengte | 30/1, buiten 1/30 s | geluid_check | beweging 0 tot 1 s |
+|---|---|---|---|---|---|---|---|
+| 7 dec | 0, 28 tot 625 | cursor op weg naar de knie, knie geselecteerd op 0,43 s, camera beweegt vanaf 0,93 s | 599 | 19,97 s | ja, 0 | GOED, -13,4 dB, piek -2,1 dB | 0,19 |
+| 13 dec | 0, 405 tot 447, 28 tot 57, 96 tot 842 | na het omslag de echte inzoom op de heup, label "Right hip ±30°" beweegt mee; de hookvraag blijft staan (tekstkader van beeld 0 over 405 tot 447); dan de uitleg; stil stuk 58 tot 95 eruit | 821 | 27,37 s | ja, 0 | GOED, -13,4 dB, piek -2,0 dB | 0,84 |
+| 14 dec | 0, 44 tot 776, snelle inzoom 12% in 0,4 s (beeld 1 tot 40, middelpunt x 330, y 1700 zodat de tekst stil staat) | cursor bij het paard, paard komt dichterbij, klik op het paard op 0,73 s, inzoom los bij de tekstwissel op 1,33 s | 734 | 24,47 s | ja, 0 | GOED, -13,4 dB, piek -2,1 dB | 1,77 |
+
+Alle cijfers GEZIEN (ffprobe, `beweging.py`, `geluid_check.py`). Beweging bij 7 dec is laag als getal omdat alleen cursor en selectie bewegen; de handeling zelf zit op 0,43 s. Strook: `strook-r2-begin-3.jpg` (beeld 0; 0,1; 0,3; 0,5; 1; 1,5 s; rijen 7, 13, 14 dec).

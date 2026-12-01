@@ -16,7 +16,7 @@ while True:
     m=(g>235).astype(np.uint8); m[:, :int(W*.03)]=0; m[:, int(W*.97):]=0
     rows=np.where(m.sum(axis=1)>W*0.04)[0]
     ys=rows if len(rows) else np.array([H//2])
-    cy=float(sys.argv[6]) if len(sys.argv)>6 else float(np.median(ys)); anchor=(W/2.0,cy); print('tekstrijen',ys.min(),ys.max(),'anker y',cy)
+    cy=float(sys.argv[6]) if len(sys.argv)>6 else float(np.median(ys)); anchor=(float(os.environ.get('ANKER_X',W/2.0)),cy); print('tekstrijen',ys.min(),ys.max(),'anker y',cy)
   if START<=i<EIND:
     t=min(1.0,(i-START)/RAMP); e=1-(1-t)**3; s=1+(Z-1)*e
     ax,ay=anchor
