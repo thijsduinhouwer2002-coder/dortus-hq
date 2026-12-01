@@ -127,6 +127,8 @@ def _terug_verborgen(lijst):
 def samen_naam(scene):
     """File name of the one 3MF with every part (#729): the model name, else click_cuts."""
     bron = scene.split_joints.bron
+    if bron.endswith("_watertight") and len(bron) > len("_watertight"):  # the copy of Make watertight (gesloten.py)
+        bron = bron[:-len("_watertight")]
     return (bpy.path.clean_name(bron) if bron else "click_cuts") + "_parts.3mf"
 
 
