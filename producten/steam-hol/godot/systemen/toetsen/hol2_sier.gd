@@ -44,8 +44,24 @@ static func toets(t, k, _lus) -> void:
 	var zelfde := Opnemer.new()
 	load("res://hol2/sier.gd").teken(k, zelfde)
 	t.ok(zelfde.rects.size() == op.rects.size(), "sier: elke keer precies hetzelfde (vast zaad, de kaart en balans blijven gelijk)")
-	# Iris #594: elke kamer een eigen stuk, buren nooit gelijk, en het meeste daarvan heeft echt plek
+	# Sanne 1 dec (#686, Daan #712 kan 2): de aarde tussen de kamers is niet meer kaal, maar alles daar blijft uit de
+	# kamers en boven de 20 spelpx waar helden lopen
 	var S = load("res://hol2/sier.gd")
+	var ao := Opnemer.new()
+	S.doek = ao
+	S._aarde_vol(k)
+	var in_kamer := 0
+	var te_laag := 0
+	for a in ao.rects:
+		var rr: Rect2 = a[0]
+		var v: int = k.niveau_bij(rr.position.y)
+		for km in k.kamers:
+			if km.niveau == v and rr.intersects(Rect2(km.x0 - 2, k.voet_y(v) - k.VERD, km.x1 - km.x0 + 4, k.VERD)):
+				in_kamer += 1
+		if rr.end.y > k.voet_y(v) - 20:
+			te_laag += 1
+	t.ok(S.aarde_n >= 20 and in_kamer == 0 and te_laag == 0, "sier: aarde vol (%d dingen), nooit in een kamer (%d) of waar helden lopen (%d)" % [S.aarde_n, in_kamer, te_laag])
+	# Iris #594: elke kamer een eigen stuk, buren nooit gelijk, en het meeste daarvan heeft echt plek
 	var met_stuk := 0
 	var buren_gelijk := 0
 	var vorige := ""

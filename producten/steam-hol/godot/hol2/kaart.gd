@@ -201,7 +201,24 @@ func _draw() -> void:
 			draw_rect(Rect2(b.x - 1, TUIN - 3, 1, 4), Color8(110, 78, 50))
 			draw_rect(Rect2(b.x + BED_B, TUIN - 3, 1, 4), Color8(110, 78, 50))
 		else:
-			_stippel(Rect2(b.x + 1, TUIN - 9, BED_B - 2, 9))
+			_lege_akker(b.x)
+
+# Sanne 1 dec (#686, Daan #712 kan 4): een lege bedplek was een gestippeld vakje op het gras en las op ware maat als
+# een fout. Nu is het een omgespit stukje grond met twee paaltjes en een wit labeltje: "hier kun je iets planten".
+# Lichter dan een bed (dat donkere aarde in een houten rand is), dus leeg en vol blijven uit elkaar te houden.
+func _lege_akker(x: int) -> void:
+	draw_rect(Rect2(x + 1, TUIN - 2, BED_B - 2, 3), Color8(132, 92, 60))
+	var i := 0
+	while i < BED_B - 2:
+		draw_rect(Rect2(x + 1 + i, TUIN - 3, 2, 1), Color8(156, 112, 74))   # ruggen
+		draw_rect(Rect2(x + 3 + i, TUIN - 1, 1, 1), Color8(92, 62, 40))     # voren
+		i += 4
+	for px in [x + 1, x + BED_B - 2]:
+		draw_rect(Rect2(px, TUIN - 7, 1, 6), Color8(150, 104, 62))
+		draw_rect(Rect2(px, TUIN - 7, 1, 1), Color8(190, 140, 90))
+	draw_rect(Rect2(x + 2, TUIN - 6, BED_B - 4, 1), Color(0.95, 0.92, 0.84, 0.55))   # touwtje tussen de paaltjes
+	draw_rect(Rect2(x + BED_B - 5, TUIN - 9, 3, 2), Color8(238, 232, 214))          # labeltje
+	draw_rect(Rect2(x + BED_B - 4, TUIN - 7, 1, 1), Color8(150, 104, 62))
 
 func _stippel(r: Rect2, stil: bool = false) -> void:
 	if not stil:

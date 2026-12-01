@@ -131,6 +131,72 @@ static func teken(k, op = null) -> void:
 				elif r.randf() < 0.05:
 					_paddo(k, x, k.voet_y(v), r)
 			x += 3
+	_aarde_vol(k)
+
+# 4. Sanne 1 dec (#686, Daan #712 kan 2): "Rusty heeft geen enkele lege tegel", bij ons lag tussen de kamers veel kale
+# bruine aarde. Nu zit er in de bovenste helft van die aarde om de 8 tot 16 spelpx iets: steentjes, een bot, een
+# kristal, een oude pot met munten of een wormgang. Alleen boven de 20 spelpx waar helden lopen, nooit over een ladder.
+# Eigen rng (zaad 6861), dus stap 1 tot 3, de kaart en de balans blijven precies gelijk.
+static var aarde_n := 0   # hoeveel dingen er in de aarde liggen (voor de toets)
+static func _aarde_vol(k) -> void:
+	aarde_n = 0
+	var r := RandomNumberGenerator.new()
+	r.seed = 6861
+	for v in range(1, k.open_tot + 1):
+		var y0: int = k.voet_y(v) - VERD
+		var x := 4
+		while x < k.breed - 10:
+			var w := 12
+			if not _in_kamer(k, x - 2, v) and not _in_kamer(k, x + w, v) and _lad_vrij(k, x - 2, w + 4, v):
+				var y := y0 + r.randi_range(5, 17)
+				match r.randi_range(0, 5):
+					0, 1: _steenhoop(x, y, r)
+					2: _bot(x, y)
+					3: _kristal(x, y, r)
+					4: _pot(x, y)
+					_: _wormgang(x, y, r)
+				aarde_n += 1
+				x += r.randi_range(8, 16)
+			else:
+				x += 3
+
+static func _steenhoop(x: int, y: int, r: RandomNumberGenerator) -> void:
+	var n := r.randi_range(2, 3)
+	var sx := x
+	for i in n:
+		var w := r.randi_range(3, 4)
+		var h := 2 if w == 3 else 3
+		var yy := y + (1 if i == 1 else 0)
+		_r(sx, yy, w, h, Color8(132, 118, 106))
+		_r(sx + 1, yy, w - 2, 1, Color8(176, 164, 150))
+		_r(sx, yy + h, w, 1, Color8(70, 46, 30))
+		sx += w
+static func _bot(x: int, y: int) -> void:
+	_r(x + 1, y + 1, 5, 1, BOT)
+	_r(x, y, 1, 3, BOT)
+	_r(x + 6, y, 1, 3, BOT)
+	_r(x + 1, y + 2, 5, 1, BOT_D)
+static func _kristal(x: int, y: int, r: RandomNumberGenerator) -> void:
+	var kl := Color8(110, 226, 236) if r.randf() < 0.5 else Color8(196, 128, 240)
+	_r(x, y + 2, 2, 3, kl.darkened(0.2))
+	_r(x + 2, y, 2, 5, kl)
+	_r(x + 4, y + 3, 2, 2, kl.darkened(0.2))
+	_r(x + 2, y, 1, 2, kl.lightened(0.6))
+	_r(x - 1, y + 5, 8, 1, Color8(70, 46, 30))
+static func _pot(x: int, y: int) -> void:
+	_r(x + 1, y, 4, 1, Color8(150, 82, 52))
+	_r(x, y + 1, 6, 4, Color8(176, 98, 60))
+	_r(x, y + 1, 1, 4, Color8(130, 70, 44))
+	_r(x + 1, y + 2, 1, 1, Color8(214, 138, 90))
+	_r(x + 6, y + 4, 2, 1, GOUD)    # een paar munten die eruit gerold zijn
+	_r(x + 7, y + 3, 1, 1, GOUD.lightened(0.4))
+static func _wormgang(x: int, y: int, r: RandomNumberGenerator) -> void:
+	var gy := y
+	for i in 10:
+		_r(x + i, gy, 1, 2, Color8(72, 44, 28))
+		if r.randf() < 0.35:
+			gy += 1 if gy < y + 2 else -1
+	_r(x + 9, gy, 2, 1, Color8(232, 140, 150))   # de worm kijkt aan het eind van zijn gang naar buiten
 
 static func _steen(k, x: int, y: int, r: RandomNumberGenerator) -> void:
 	var w := r.randi_range(3, 6)
