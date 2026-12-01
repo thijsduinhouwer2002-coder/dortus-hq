@@ -1,5 +1,13 @@
 # Stand van de Meter
 
+**di 1 dec 2026, 09:00 NL, ochtend** (scorebord-run 46600164766, 07:42 UTC)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Click Cuts 0, CYBER25 0, outreach-codes 0 van 30 (GEZIEN, offer_codes); geen nieuwe Superhive-melding in de repo.
+- Groeit: Blender gratis 520 downloads, +21 in de nacht, +144 in 7 dagen; 0.1.4 ging vanochtend ±08:05 tot 08:25 live (GEZIEN). YouTube 9.947 in de RSS (+148 in de nacht); lpwzHKMwZ-s 674 na 45 uur (GEZIEN). Bison & Flex 52 (+6), Rollwright 60 (+1) (GEZIEN).
+- dortus.com maandag hele dag 40 bezoeken, de beste dag sinds 18 nov (29 op Click Joints); vandaag tot 08:40 13 (6 op /yt); verwijzers bing 1, youtube.com 1 (GEZIEN, Amami).
+- Kliks: maandag menu-pro 1, vandaag gratis-extensions 2, koopknoppen 0. Sinds vandaag meten ook /yt en de voorpagina hun koopknoppen (issue #624 opgelost, GEZIEN curl) (GEZIEN, Amami).
+- Groeit niet: TikTok 1.309 (10 dagen gelijk), Kit 0, Discord 2, Garmin gelijk, Gumroad gratis 0 (GEZIEN). Geen nieuwe Short sinds 29 nov; vandaag 12:00 staat wnbd8g0cFg8 ingepland (GEZIEN, geplaatst.md).
+- Opvallend (#697): 96% van de weergaven van een Short komt in de eerste 48 uur; korte vraag (lcUBuWMaJ_A 1.260) haalt twee keer zoveel als hetzelfde onderwerp met een lange titel (608). Het lek zit op dortus.com: 39 bezoeken op /click-joints en /yt, 1 klik naar Pro, 0 op kopen (GEZIEN). Tabel in `wat-werkt.md`.
+
 **ma 30 nov 2026, 19:55 NL, avond** (scorebord-run 46486822415, 18:44 UTC)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Click Cuts 0, CYBER25 0, outreach-codes 0 van 30 (GEZIEN, offer_codes); geen Superhive-melding in de repo.
 - Groeit: Blender gratis 499 downloads, +26 sinds vanochtend en +37 sinds gisteravond, de beste dag sinds de meting per dag; 0.1.3 ging ±10:50 live (GEZIEN). YouTube 9.799 in de RSS (+353 sinds vanochtend), lpwzHKMwZ-s 562, sale-Short zvXOQ5GpgF4 1.282 (+225) (GEZIEN).

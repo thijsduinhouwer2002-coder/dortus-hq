@@ -267,3 +267,9 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - 1 dec 05:35 Regisseur run: #704 c2 Daan ja 8 (#727); variant d rig naar figuur patroon 1 (opnieuw echt opgenomen, 12,9 s, 387 beelden 30/1, 0 buiten 1/30 s, geluid GOED), keuring Daan #728, blinde test na 09:00. Stand: 3 van 6 gemaakt, 2 gekeurd, 0 GESLAAGD.
 - 1 dec 06:35 Regisseur run: #704 hook d2 na Daan nee 7 (#728): opnieuw echt opgenomen, grijze knie eruit (een lijn klik, delen, gekleurd figuur in pose, render), uitsnede zonder paneelrand; 10,9 s, 30 bps gelijkmatig, geluid GOED; nakeuring Daan, blinde test d2 na 09:00.
 - 1 dec 07:25 Regisseur run: #704 hook d3 na Daan nee 7,5 (#730): eerste 0,4 s van stuk 2 eraf (12 beelden waarin gezicht en strepen nog inladen), muziek doorlopend uit v8c; 10,5 s, 314 beelden 30/1, 0 buiten 1/30 s, geluid GOED, eerste beeld gelijk aan d2; nakeuring Daan, blinde test d2-set na 09:00.
+
+## 1 dec 2026 ±09:00 NL, van de Meter: welke Short-onderwerpen werken (#697)
+Tabel bovenaan `organisatie/meten/wat-werkt.md`. Weergaven na ±48 uur (GEZIEN, RSS en scorebord): top 3 zvXOQ5GpgF4 sale/rig naar figuur 1.282, lcUBuWMaJ_A "How far can a 3D printed knee bend?" 1.260, I78weVdhwdw "One click: rig to 10 printable parts" 1.115. Flop: awtDyH5hOPI "one button" 347, Ij-jc6t4WNo (knie, lange titel) 608, eQsepIbHdgU 625. 96% van de weergaven komt in de eerste 48 uur.
+**Maak meer van:** Shorts met een korte vraag over één probleem dat je vóór het printen ziet (recept lcUBuWMaJ_A), met de Pro-functie in het laatste beeld zoals in zvXOQ5GpgF4. Concrete belofte ("10 printable parts") werkt beter dan "one button".
+Het lek tussen gratis en Pro zit op dortus.com: 39 bezoeken op /click-joints en /yt sinds 30 nov, 1 klik naar Pro, 0 op een koopknop, 2 op gratis (GEZIEN, Amami).
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

@@ -1,5 +1,45 @@
 # Wat werkt en wat niet (de Meter, elke maandag)
 
+## Welke Short-onderwerpen werken, en waar lekt het tussen gratis en Pro? (issue #697, di 1 dec 09:00 NL)
+
+**Weergaven na ±48 uur per Short sinds 21 nov.** Meting: de scorebordstand op de tweede dag na plaatsen (36 tot 50 uur na plaatsen; zvXOQ5GpgF4 48,7 uur, lpwzHKMwZ-s 45 uur) (GEZIEN, `organisatie/scorebord-data.csv` en de RSS van 1 dec 07:45 UTC). Uitgerekend in Python. Onderwerp naar wat er in beeld komt en de titel.
+
+| Plek | Short | Onderwerp | Na ±48 uur | Nu (1 dec) | Deel van nu al na 48 uur |
+|---|---|---|---|---|---|
+| 1 | zvXOQ5GpgF4 From rig to poseable figure (28 nov) | sale Pro (laat ook de Pro-functie zien) | 1.282 | 1.300 | 99% |
+| 2 | lcUBuWMaJ_A How far can a 3D printed knee bend? (23 nov) | tip met vraag (knie buigen) | 1.260 | 1.315 | 96% |
+| 3 | I78weVdhwdw One click: rig to 10 printable parts (22 nov) | Pro-functie (rig naar onderdelen) | 1.115 | 1.169 | 95% |
+| 4 | pCyyQ4Qa9Gw Your rigged character as printable parts (23 nov) | Pro-functie | 832 | 858 | 97% |
+| 5 | lpwzHKMwZ-s No seam through the face? Draw your own cut (29 nov) | Click Cuts | 674 | 674 | 100% |
+| flop 3 | eQsepIbHdgU Make your rigged character poseable (22 nov) | Pro-functie | 625 | 672 | 93% |
+| flop 2 | Ij-jc6t4WNo How far can this knee bend? Check it before you print (22 nov) | tip met vraag (knie buigen) | 608 | 623 | 98% |
+| flop 1 | awtDyH5hOPI Rigged character to poseable 3D print: one button (23 nov) | Pro-functie | 347 | 416 | 83% |
+| niet meegeteld | I_rLY2kwKus, X9A8EW14qXk, fSmzLmRxTYY, GlHu9O-VVag (A/B-proef, ingepland 25 tot 28 nov) | tip en Pro | 0 | 0 | nooit openbaar geworden (oembed 403, niet in de RSS, GEZIEN 1 dec) |
+
+**Per onderwerp, gemiddeld na ±48 uur:**
+| Onderwerp | Shorts | Gemiddeld | Samen |
+|---|---|---|---|
+| sale Pro | 1 | 1.282 | 1.282 |
+| tip met vraag (knie buigen) | 2 | 934 | 1.868 |
+| Pro-functie (rig naar onderdelen) | 4 | 730 | 2.919 |
+| Click Cuts | 1 | 674 | 674 |
+
+- 96% van alle weergaven van deze 8 Shorts kwam in de eerste 48 uur (6.743 van 7.027, GEZIEN, uitgerekend). Een Short leeft twee dagen; daarna groeit hij nog maar enkele weergaven per dag. Elke dag een nieuwe Short is dus de enige manier om de weergaven per dag hoog te houden.
+- Zelfde onderwerp, andere titel: de knie-Short met de korte vraag (lcUBuWMaJ_A, 1.260) haalde twee keer zoveel als die met de lange titel (Ij-jc6t4WNo, 608) (GEZIEN). Bij de Pro-functie haalde de concrete belofte "rig to 10 printable parts" (1.115) drie keer zoveel als "one button" (347) (GEZIEN). Of het de titel, het eerste beeld of het tijdstip is, is met 1 Short per kant niet te zeggen (GOK).
+- De sale-Short staat bovenaan, maar is er maar één, en hij laat dezelfde rig-naar-figuur-functie zien als plek 3. Dat de sale de weergaven bracht is niet bewezen (GOK).
+
+**Waar lekt het tussen gratis en Pro (per dag sinds 30 nov):**
+| Dag | Bezoeken dortus.com | Op /yt | Op /click-joints | Kliks gratis | Kliks naar Pro (menu-pro, koopknoppen) | Verkopen Gumroad | Verkopen Superhive |
+|---|---|---|---|---|---|---|---|
+| ma 30 nov (hele dag) | 40 | 1 | 29 | 0 | menu-pro 1, koopknop 0 | 0 | 0 (geen melding in de repo) |
+| di 1 dec tot 08:41 | 13 | 6 | 3 | gratis-extensions 2 | 0 | 0 | 0 (geen melding in de repo) |
+
+Bronnen: Amami (scorebord-runs 46486822415 en 46600164766), Gumroad /v2/sales en offer_codes (GEZIEN). Sinds 1 dec hebben ook de koopknoppen op /yt en de voorpagina een data-umami-event (GEZIEN, curl 08:55 NL), dus vanaf vandaag is "0 kliks op kopen" echt gemeten. Bezoeken op de Gumroad-pagina zelf en productweergaven op Superhive zitten niet in een API die wij lezen (onbekend).
+
+**Het lek:** van 39 bezoeken op /click-joints en /yt in anderhalve dag klikte 1 keer iemand naar Pro en 0 keer op een koopknop; de klikken die er zijn gaan naar gratis (GEZIEN). Het lek zit dus op dortus.com, vóór Gumroad: kijkers komen, kiezen gratis en zien geen reden voor Pro (GOK; 2 dagen meting).
+
+**Maak meer van X (voor de Regisseur):** maak meer Shorts met een korte vraag over één probleem dat je vóór het printen ziet, in het recept van lcUBuWMaJ_A ("How far can a 3D printed knee bend?"), en laat in het laatste beeld de Pro-functie zien zoals in zvXOQ5GpgF4, want die twee haalden na 48 uur 1.260 en 1.282 tegen gemiddeld 730 voor de vier Shorts die alleen de Pro-functie lieten zien (GEZIEN).
+
 ## Wat brengt gratis downloads? (issue #627, ma 30 nov 19:55 NL)
 
 Downloads van gratis Click Joints op extensions.blender.org per dag, naast wat er die dag naar buiten ging. Downloads en YouTube: avondstand min avondstand van de dag ervoor (GEZIEN, scorebord en `stand.md`). YouTube is het totaal in de RSS. Plaatsingen uit `commercie/geplaatst.md`. Uitgerekend in Python.
