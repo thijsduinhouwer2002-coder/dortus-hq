@@ -192,6 +192,7 @@ def stap():
             return 1.5
         if staat["stap"] == 31:
             # the scroll limit of the sidebar follows the last drawn height, so scroll again after a redraw
+            bpy.context.scene.split_joints.formaat = "3MF"  # #729: the box One file, laid out on beds in the picture
             for _ in range(30):
                 xdo("click", "5")
             staat["stap"] = 32
@@ -201,6 +202,7 @@ def stap():
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL STAP4 OK' if ok else 'PANEEL STAP4 FOUT'} {pad}")
+            bpy.context.scene.split_joints.formaat = "STL"
             for _ in range(72):  # as many up as down, so a wheel that reaches the viewport ends where it began
                 xdo("click", "4")
             # Daan #240 K2: in 5.3 the wheel clicks still zoomed the viewport, so put the view back before the
