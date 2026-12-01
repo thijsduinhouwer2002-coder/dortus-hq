@@ -1,28 +1,27 @@
-HOL balk gestart, pid 796, hoogte 120
+HOL balk gestart, pid 2792, hoogte 120
 HOL kroniek 0.0 (wacht 0.0): Your hole is open. Heroes will come.
 HOL uitleg stap 0 t=0.0 Heroes want your gold. Trap them first!
 HOL start hoogte=120 schaal=3 spelpixels=341x40 venster=(1024, 120) pos=(0, 600) held=res://systemen/held.gd
-HOL zaad 1796085224
+HOL zaad 1796106807
 HOL balk aan
 HOL grond zacht
 HOL plat zonder regel (2 keer gemeld)
 HOL muisvlak via de balk, lucht vrij op x=-1
-HOL begin: vallen (Merel)
-HOL held binnen: Merel
+HOL begin: vallen (Geert)
+HOL held binnen: Geert
 HOL zicht 2.1 1
-HOL kroniek 2.5 (wacht 0.5): Merel has a map. It is wrong.
+HOL kroniek 2.5 (wacht 0.5): Geert is here for your gold.
 HOL uitleg stap 1 t=4.0 
-HOL kroniek zelfde held vervangen: Merel has a map. It is wrong.
-HOL kroniek 7.0 (wacht 0.0): Merel found the Spike Pit. Hard. +9
+HOL kroniek zelfde held vervangen: Geert is here for your gold.
+HOL kroniek 7.0 (wacht 0.0): Geert left gold and one boot. +9
 HOL zicht 7.0 0
 HOL begin: vluchten (Joost)
 HOL held binnen: Joost
 HOL uitleg stap 2 t=8.6 Click the dirt to dig.
 HOL zicht 8.6 1
 HOL kroniek 9.5 (wacht 2.5): First hero in the pit!
-HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=143 script_ms=2782
-HOL leven mot t=11.5 x=72 y=26
+HOL meting t=10 beelden=148 helden=1 hol_vast=3 langste_ms=147 script_ms=2644
 HOL kroniek vervallen 11.7: Joost climbs into your hole.
-HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=687
-HOL leven stofje t=21.5 x=72 y=26
+HOL leven mot t=11.8 x=72 y=26
+HOL meting t=20 beelden=120 helden=1 hol_vast=3 langste_ms=83 script_ms=620
 HOL einde na 24 s, fps=12, goud=29, terugkomers=0
