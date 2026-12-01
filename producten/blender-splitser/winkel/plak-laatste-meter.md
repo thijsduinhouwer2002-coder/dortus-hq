@@ -95,13 +95,13 @@ Gekeurd: Daan ja op #400, #409, #421 (1.1.1), #448 (1.1.2), #465 (1.1.3), #473 e
 ### 6a. De zip
 | | |
 |---|---|
-| Bestand | `click_cuts-1.1.14.zip` (de Gumroad-zip; de vraag om een review linkt naar Gumroad) |
-| Waar | **Nog niet vastgezet** (di 1 dec ±10:40 NL, Productbouwer: het pushen van de tag werd in deze run geweigerd). Kandidaat: artefact `click-cuts-kandidaat` in e2e-run **46616579460** op main (commit da2882f), verloopt vr 4 dec ±10:31 NL. **Hoofdchat: zet hem vast** met tag `click-cuts-uitgave-46616579460` (of de uitgave-workflow met run_id 46616579460); daarna ingelogd te downloaden via https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions . In hetzelfde artefact zit ook `click_cuts_superhive-1.1.14.zip` voor deel 3. Tot dat vastzetten blijft de vastgezette 1.1.13 (uitgave-run 46569405701) een goede terugval. |
-| Groen in | Blender 4.2.23 en 5.3.0 (e2e 46616579460 op main, commit da2882f, `success`, GEZIEN) |
-| sha256 | `d0f9dd41068fd2a1275d18b175282db29dc7eb2a46450e9c3ca45b44d165cf8c` (GEZIEN: zelf gedownload uit de kandidaat, gelijk aan `SHA256SUMS.txt`) |
-| Nagekeken | 94.760 bytes, 31 bestanden (nieuw: `clip.py`), geen `winkel.txt`; `blender_manifest.toml`: `version = "1.1.14"`, `name = "Click Cuts"` (GEZIEN) |
+| Bestand | `click_cuts-1.1.15.zip` (de Gumroad-zip; de vraag om een review linkt naar Gumroad) |
+| Waar | **Nog niet vastgezet** (di 1 dec ±15:05 NL, Productbouwer: het pushen van de tag werd ook in deze run geweigerd, HTTP 403). Kandidaat: artefact `click-cuts-kandidaat` in e2e-run **46657621228** op main (commit 9b94fbc), verloopt vr 4 dec ±14:37 NL. **Hoofdchat: zet hem vast** met tag `click-cuts-uitgave-46657621228` (of de uitgave-workflow met run_id 46657621228); daarna ingelogd te downloaden via https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions . In hetzelfde artefact zit ook `click_cuts_superhive-1.1.15.zip` voor deel 3. De kandidaat van 1.1.14 (46616579460) hoeft dan niet meer vast; tot dat vastzetten blijft de vastgezette 1.1.13 (uitgave-run 46569405701) een goede terugval. |
+| Groen in | Blender 4.2.23 en 5.3.0 (e2e 46657621228 op main, commit 9b94fbc, `success`, GEZIEN) |
+| sha256 | `2d34794c36f06dff6602541353da2612ef132d5bec66589315e804b900c36f44` (GEZIEN: zelf gedownload uit de kandidaat, gelijk aan `SHA256SUMS.txt`) |
+| Nagekeken | 98.067 bytes, 32 bestanden (nieuw: `bedden.py`), geen `winkel.txt`; `blender_manifest.toml`: `version = "1.1.15"`, `name = "Click Cuts"` (GEZIEN) |
 
-Niet uitpakken, niet hernoemen. Na het downloaden: `sha256sum click_cuts-1.1.14.zip` moet de waarde hierboven geven. **Niet voor Superhive:** daar hoort `click_cuts_superhive-1.1.14.zip` uit hetzelfde artefact (deel 3, Daan #637: een Superhive-koper kan op Gumroad niet beoordelen).
+Niet uitpakken, niet hernoemen. Na het downloaden: `sha256sum click_cuts-1.1.15.zip` moet de waarde hierboven geven. **Niet voor Superhive:** daar hoort `click_cuts_superhive-1.1.15.zip` uit hetzelfde artefact (deel 3, Daan #637: een Superhive-koper kan op Gumroad niet beoordelen).
 
 ### 6b. Gumroad, product Click Cuts, tab Content
 https://duinhouwer8.gumroad.com/l/click-cuts (Edit product, Content)
@@ -295,16 +295,16 @@ Kijkt: Superhive Click Cuts geeft een productpagina (nu nog 403 "Access forbidde
 
 ## Deel 3. Na de goedkeuring van 1.0.0: Superhive naar 1.1.15 (eigen zip)
 Pas als Superhive Click Cuts op Approved staat (anders blokkeert een wijziging de keuring). Alles staat al in `winkel/update-1.1.md` (Daan ja #249), met deze aanvullingen:
-1. Nieuwe versie uploaden: **`click_cuts_superhive-1.1.14.zip`** uit hetzelfde artefact als 6a (sha256 `8db3e693a359a383444ed3d40f30ceab84946311dccb3534a3c9a202767c3b8a`, GEZIEN, 32 bestanden met `winkel.txt`), Blender 4.2 en nieuwer. **Niet** `click_cuts-1.1.14.zip`: die vraagt om een review op Gumroad, en wie op Superhive kocht kan daar niet beoordelen (Daan moet #637). De Superhive-zip is dezelfde zip plus één bestand `winkel.txt`, zodat de vraag naar https://superhivemarket.com/products/click-cuts linkt (e2e toetst dat). Niet hernoemen.
+1. Nieuwe versie uploaden: **`click_cuts_superhive-1.1.15.zip`** uit hetzelfde artefact als 6a (sha256 `0e9168831729049f800d37ccb8895c5204e2f4b0172e30a363cd813f675d1f51`, GEZIEN, 33 bestanden met `winkel.txt`), Blender 4.2 en nieuwer. **Niet** `click_cuts-1.1.15.zip`: die vraagt om een review op Gumroad, en wie op Superhive kocht kan daar niet beoordelen (Daan moet #637). De Superhive-zip is dezelfde zip plus één bestand `winkel.txt`, zodat de vraag naar https://superhivemarket.com/products/click-cuts linkt (e2e toetst dat). Niet hernoemen.
 2. Update log bovenaan: eerst het blok uit 6b (zonder de laatste regel "New in 1.1.0"), daaronder blok 3 uit `update-1.1.md`.
 3. Beschrijving: de twee regels Draw cut en Fit test uit 1c (gelijk aan `update-1.1.md` punt 4).
-4. Docs-tab en FAQ-tab: het hele blok "Tekst voor de tab" uit `winkel/docs.md` en `winkel/faq.md` op main (1.1-versie), met in de installzin de zipnaam `click_cuts_superhive-1.1.14.zip`. De FAQ-tab heeft daarmee ook "Yes" bij zelf kiezen waar het snijdt.
+4. Docs-tab en FAQ-tab: het hele blok "Tekst voor de tab" uit `winkel/docs.md` en `winkel/faq.md` op main (1.1-versie), met in de installzin de zipnaam `click_cuts_superhive-1.1.15.zip`. De FAQ-tab heeft daarmee ook "Yes" bij zelf kiezen waar het snijdt.
 5. Product Images: `ontwerp/cuts-galerij/beelden/tekenen-2400x1200.jpg` (2:1, zoals Superhive vraagt) erbij, op plek 2 na het hoofdbeeld.
 6. Titel (nog geen plaktekst): de zoekwoorden uit #647 ("split" of "cut a model into parts", "connector pins") horen ook in de Superhive-titel. Hoofdchat: meld Approved aan de Productbouwer, die de titel maakt en laat keuren. Tot dan de titel niet wijzigen.
 
 ### Controle deel 3
 `bash producten/blender-splitser/winkel/controle-laatste-meter.sh 3`
-Kijkt: Superhive Click Cuts noemt "Draw cut" en "1.1.14"; Docs-tab heeft "click_cuts_superhive-1.1.14.zip"; FAQ-tab heeft "Yes. Split to fit cuts" en geen "Partly." meer.
+Kijkt: Superhive Click Cuts noemt "Draw cut" en "1.1.15"; Docs-tab heeft "click_cuts_superhive-1.1.15.zip"; FAQ-tab heeft "Yes. Split to fit cuts" en geen "Partly." meer.
 
 ---
 
