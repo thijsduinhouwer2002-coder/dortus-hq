@@ -35,6 +35,21 @@ plek "dortus.com/click-cuts"     "https://dortus.com/click-cuts/"
 plek "dortus.com/tt"             "https://dortus.com/tt/"
 plek "Gumroad Pro"               "https://duinhouwer8.gumroad.com/l/click-joints-pro"
 plek "Gumroad gratis"            "https://duinhouwer8.gumroad.com/l/click-joints-free"
+# Pro-link op Gumroad gratis kiest Personal voor (#752): anders "Choose an option" en een tik extra.
+curl -sL -A "$UA" -o "$TMP/gg" "https://duinhouwer8.gumroad.com/l/click-joints-free"
+kaal=$(python3 - "$TMP/gg" <<'PY'
+import html, re, sys
+s = html.unescape(html.unescape(open(sys.argv[1], encoding="utf-8").read()))
+links = re.findall(r"https://duinhouwer8\.gumroad\.com/l/click-joints-pro[^\s\"<\\]*", s)
+goed = [l for l in links if "option=1mHrvgaPRTHFGYM4QWZSCA" in l]
+# layout=profile is de kaart "meer van deze maker" van Gumroad zelf, niet onze tekst
+kaal = [l for l in links if l not in goed and "/CYBER25" not in l and "layout=profile" not in l]
+print("%d %d" % (len(goed), len(kaal)))
+PY
+)
+set -- $kaal
+if [ "${1:-0}" -ge 1 ] && [ "${2:-1}" -eq 0 ]; then echo "GOED   Gumroad gratis Pro-link: Personal voorgekozen"
+else echo "FOUT   Gumroad gratis Pro-link: ${1:-0} met option=, ${2:-?} zonder (moet 0)"; fout=1; fi
 plek "Gumroad Click Cuts"        "https://duinhouwer8.gumroad.com/l/click-cuts"
 plek "Blender Extensions"        "https://extensions.blender.org/add-ons/click-joints/"
 

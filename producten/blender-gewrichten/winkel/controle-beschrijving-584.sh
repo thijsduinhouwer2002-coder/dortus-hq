@@ -17,8 +17,8 @@ for woord in "shoulders" "hinges" "Fit test strip" "superhivemarket.com" "Want t
   n=$(printf '%s' "$besch" | grep -o "$woord" | wc -l)
   if [ "$n" -eq 0 ]; then echo "GOED  0 keer \"$woord\""; else echo "FOUT  $n keer \"$woord\""; fout=1; fi
 done
-n=$(printf '%s' "$besch" | grep -o 'href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-extensions"' | wc -l)
-if [ "$n" -eq 1 ]; then echo "GOED  1 keer de Gumroad-link"; else echo "FOUT  $n keer de Gumroad-link (moet 1)"; fout=1; fi
+n=$(printf '%s' "$besch" | grep -o 'href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=blender-extensions"' | wc -l)
+if [ "$n" -eq 1 ]; then echo "GOED  1 keer de Gumroad-link met Personal voorgekozen"; else echo "FOUT  $n keer de Gumroad-link (moet 1)"; fout=1; fi
 for zin in "stays free" "articulated, poseable" "Support: thijs@dortus.com"; do
   if printf '%s' "$besch" | grep -q "$zin"; then echo "GOED  \"$zin\" staat er"; else echo "FOUT  \"$zin\" mist"; fout=1; fi
 done

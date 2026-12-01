@@ -33,8 +33,16 @@ https://gumroad.com/products/click-joints-free/edit
   ```
   Click Joints Pro is 25% off until December 1: https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25
   ```
-  De alinea erboven ("Want a whole figure that moves? ... /l/click-joints-pro") blijft: daar staat de gewone Pro-link al.
-- **Nakijken:** controle GOED bij "Gumroad gratis".
+- **In de alinea erboven alleen de link vervangen** (#752, zelfde plakmoment). Nu eindigt hij op:
+  ```
+  ... a ball joint at shoulders, hips and neck: https://duinhouwer8.gumroad.com/l/click-joints-pro
+  ```
+  Vervang alleen die link (de rest van de zin blijft) door:
+  ```
+  https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=gumroad-free
+  ```
+  Waarom: zonder `option=` staat er op Pro "Choose an option" en moet de koper eerst Personal tikken (3 tikken tot de kassa). Met deze link staat Personal ($19) voorgekozen en ziet hij meteen "I want this!" (GEZIEN 1 dec 22:15 NL, Playwright 390 px). Maakt Gumroad er geen klikbare link van, zet hem dan als link onder de woorden "Click Joints Pro" (knop Link in de editor).
+- **Nakijken:** controle GOED bij "Gumroad gratis" en bij "Gumroad gratis Pro-link".
 
 ### 4. YouTube: 11 beschrijvingen, in elk één regel eruit
 https://studio.youtube.com/video/<id>/edit . Haal in elk filmpje alleen de saleregel weg, plus de lege regel eronder. De rest niet aanraken: titels en teksten zijn na 27 nov nog veranderd, dus het blok "Na de sale" uit `platformen/blender/youtube-beschrijvingen-2026-11-27.md` niet over de hele tekst plakken (dat zet oude teksten terug).

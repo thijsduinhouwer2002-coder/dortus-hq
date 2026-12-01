@@ -30,14 +30,14 @@ A ring on the cut shows the fit: green is a good fit, yellow is tight, red is to
 - Honest limits: a spot too thin for a ball joint, or too close to another joint, is refused with a clear message instead of a broken part
 - Tested on Blender 4.2 LTS and 5.2 LTS
 
-Click Joints is free and stays free. If it saves you time, you can support development by buying Click Joints Pro on [Gumroad](https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-extensions).
+Click Joints is free and stays free. If it saves you time, you can support development by buying Click Joints Pro on [Gumroad](https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=blender-extensions).
 
 Support: thijs@dortus.com
 ```
 
 ## Wat er verandert ten opzichte van live
 - Weg: de kop "Click Joints Pro", de alinea "Want the whole figure at once? ... Fit test strip ..." en de zin "Get Click Joints Pro on Superhive or Gumroad. This free add-on stays free and keeps working on its own."
-- Nieuw: de steunzin van 22 nov, met dezelfde Gumroad-link als nu (200, GEZIEN 30 nov 02:25 NL). Superhive gaat eruit: één link, zoals Iris vraagt.
+- Nieuw: de steunzin van 22 nov. De Gumroad-link kiest nu meteen Personal voor (`option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D`, #752), zodat de koper direct "I want this!" ziet in plaats van "Choose an option": 2 tikken tot de kassa in plaats van 3 (GEZIEN 1 dec 22:15 NL, Playwright 390 px: "I want this!", $19). Superhive gaat eruit: één link, zoals Iris vraagt.
 - De rest woord voor woord gelijk (uit de live HTML gehaald, 30 nov 02:20 NL).
 
 ## Bewust niet veranderd
