@@ -1,7 +1,7 @@
 {
  "gloop": {
-  "w": 32,
-  "h": 20,
+  "w": 38,
+  "h": 24,
   "frames": [
    "rust",
    "plat",
@@ -16,87 +16,11 @@
    "hap_groot",
    "plat_groot"
   ],
-  "anker_x": 15
+  "anker_x": 18
  },
  "held0": {
-  "w": 17,
-  "h": 16,
-  "frames": [
-   "rust",
-   "stap1",
-   "stap2",
-   "stap3",
-   "stap4",
-   "stap5",
-   "stap6",
-   "schrik",
-   "vallen",
-   "kijk",
-   "draai",
-   "sprong"
-  ],
-  "anker_x": 4
- },
- "held1": {
-  "w": 17,
-  "h": 16,
-  "frames": [
-   "rust",
-   "stap1",
-   "stap2",
-   "stap3",
-   "stap4",
-   "stap5",
-   "stap6",
-   "schrik",
-   "vallen",
-   "kijk",
-   "draai",
-   "sprong"
-  ],
-  "anker_x": 4
- },
- "held2": {
-  "w": 17,
-  "h": 16,
-  "frames": [
-   "rust",
-   "stap1",
-   "stap2",
-   "stap3",
-   "stap4",
-   "stap5",
-   "stap6",
-   "schrik",
-   "vallen",
-   "kijk",
-   "draai",
-   "sprong"
-  ],
-  "anker_x": 4
- },
- "dief": {
-  "w": 19,
-  "h": 16,
-  "frames": [
-   "rust",
-   "stap1",
-   "stap2",
-   "stap3",
-   "stap4",
-   "stap5",
-   "stap6",
-   "schrik",
-   "vallen",
-   "kijk",
-   "draai",
-   "sprong"
-  ],
-  "anker_x": 7
- },
- "bard": {
-  "w": 17,
-  "h": 16,
+  "w": 21,
+  "h": 20,
   "frames": [
    "rust",
    "stap1",
@@ -113,9 +37,9 @@
   ],
   "anker_x": 5
  },
- "heks": {
-  "w": 11,
-  "h": 16,
+ "held1": {
+  "w": 21,
+  "h": 20,
   "frames": [
    "rust",
    "stap1",
@@ -130,11 +54,87 @@
    "draai",
    "sprong"
   ],
-  "anker_x": 3
+  "anker_x": 5
+ },
+ "held2": {
+  "w": 21,
+  "h": 20,
+  "frames": [
+   "rust",
+   "stap1",
+   "stap2",
+   "stap3",
+   "stap4",
+   "stap5",
+   "stap6",
+   "schrik",
+   "vallen",
+   "kijk",
+   "draai",
+   "sprong"
+  ],
+  "anker_x": 5
+ },
+ "dief": {
+  "w": 24,
+  "h": 20,
+  "frames": [
+   "rust",
+   "stap1",
+   "stap2",
+   "stap3",
+   "stap4",
+   "stap5",
+   "stap6",
+   "schrik",
+   "vallen",
+   "kijk",
+   "draai",
+   "sprong"
+  ],
+  "anker_x": 9
+ },
+ "bard": {
+  "w": 22,
+  "h": 20,
+  "frames": [
+   "rust",
+   "stap1",
+   "stap2",
+   "stap3",
+   "stap4",
+   "stap5",
+   "stap6",
+   "schrik",
+   "vallen",
+   "kijk",
+   "draai",
+   "sprong"
+  ],
+  "anker_x": 7
+ },
+ "heks": {
+  "w": 14,
+  "h": 20,
+  "frames": [
+   "rust",
+   "stap1",
+   "stap2",
+   "stap3",
+   "stap4",
+   "stap5",
+   "stap6",
+   "schrik",
+   "vallen",
+   "kijk",
+   "draai",
+   "sprong"
+  ],
+  "anker_x": 4
  },
  "ridder": {
-  "w": 15,
-  "h": 16,
+  "w": 18,
+  "h": 20,
   "frames": [
    "rust",
    "stap1",
@@ -149,7 +149,7 @@
    "draai",
    "sprong"
   ],
-  "anker_x": 6
+  "anker_x": 7
  },
  "hoeden": {
   "w": 6,

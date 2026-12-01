@@ -41,10 +41,13 @@ def figuur(naam, h, kleuren):
     return {"w": w, "h": h, "frames": d["frames"], "anker_x": round((d.get("anker_x", cw // 2) - vak[0]) * f)}
 
 
+# #716 (blinde test 1 dec: "increase character size so the activities pop out"): helden 16 naar 20, Gloop 20 naar 24.
+HELD_H = 20
+GLOOP_H = 24
 info = {}
-info["gloop"] = figuur("gloop", 20, 8)
+info["gloop"] = figuur("gloop", GLOOP_H, 8)
 for n in ("held0", "held1", "held2", "dief", "bard", "heks", "ridder"):
-    info[n] = figuur(n, 16, 7)
+    info[n] = figuur(n, HELD_H, 7)
 info["hoeden"] = figuur("hoeden", 5, 5)
 
 # ---- tegels (vast palet) ----

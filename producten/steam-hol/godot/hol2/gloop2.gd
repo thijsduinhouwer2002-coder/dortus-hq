@@ -150,7 +150,7 @@ var groei := 0              # 8b: hoe vaak hij groeide (hol2.gd zet dit uit lus.
 var groei_t := -100.0       # zijn eigen t op het moment van groeien
 
 func lijf() -> Rect2:
-	return Rect2(x - 9, y - 16, 18, 17)
+	return Rect2(x - 11, y - 20, 22, 21)   # #716: Gloop 24 spelpx hoog (was 20, lijf 18 x 17)
 
 func werk(delta: float) -> void:
 	t += delta

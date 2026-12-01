@@ -248,7 +248,7 @@ static func _teken_menu(s, laag: CanvasItem) -> void:
 			"gloop":   # Gloop klein met een pijl omhoog (8b)
 				var gi: Dictionary = s.info.gloop
 				laag.draw_texture_rect_region(s.tex_fig.gloop, Rect2(ic + Vector2(-1, -3), Vector2(10, 10)),
-					Rect2(gi.anker_x - 9, gi.h - 18, 18, 18))
+					Rect2(gi.anker_x - 11, gi.h - 22, 22, 22))   # #716: Gloop 24 hoog
 				for j in 3:
 					laag.draw_rect(Rect2(ic + Vector2(12 - j, j - 2), Vector2(1 + 2 * j, 1)), GOUD)
 				laag.draw_rect(Rect2(ic + Vector2(12, 1), Vector2(1, 4)), GOUD)

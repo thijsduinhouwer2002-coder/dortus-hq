@@ -187,8 +187,8 @@ func _init() -> void:
 	gl.muis_dicht = false
 	var lijf: Rect2 = gl.lijf()
 	var g: Vector2 = gl.pos()
-	ok(lijf.grow(4).has_point(g + Vector2(12, -5)) and not lijf.grow(4).has_point(g + Vector2(14, -5)) and lijf.size.x == 18,
-		"klikvak is het lijf (18 breed) plus 4 spelpx")
+	ok(lijf.grow(4).has_point(g + Vector2(14, -5)) and not lijf.grow(4).has_point(g + Vector2(16, -5)) and lijf.size.x == 22,
+		"klikvak is het lijf (22 breed, Gloop 24 hoog #716) plus 4 spelpx")
 	# stilliggende muis (Daan #414 kan 1): de muis via muis.gd met een nep-hol, film-stand zodat er geen echte muis is
 	var M = load("res://hol2/muis.gd")
 	var nep := GDScript.new()
@@ -385,7 +385,11 @@ func _koopbaar(k, lus, b) -> void:
 		"balk schuift mee omhoog tot 3 spelpx en blijft dan staan")
 	# #716: rand om helden en Gloop; elke kunstpixel blijft op zijn plek (anker_x en h 1 hoger, beeld 2 breder)
 	var RAND := load("res://hol2/rand.gd")
-	var inf := {"w": 17, "h": 16, "anker_x": 4}
+	var kj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://hol2/kunst/kunst.json")).held0
+	var w0: int = kj.w
+	var h0: int = kj.h
+	var a0: int = kj.anker_x
+	var inf := {"w": w0, "h": h0, "anker_x": a0}
 	var bron: Texture2D = load("res://hol2/kunst/held0.png")
 	var tr: Texture2D = RAND.maak(bron, inf)
 	var bi: Image = bron.get_image()
@@ -393,17 +397,17 @@ func _koopbaar(k, lus, b) -> void:
 	var ti: Image = tr.get_image()
 	var zelfde := true
 	var rand_n := 0
-	for yy in 16:
-		for xx in 17:
+	for yy in h0:
+		for xx in w0:
 			if bi.get_pixel(xx, yy).a >= 0.5 and ti.get_pixel(xx + 1, yy + 1).a < 1.0:
 				zelfde = false
-	for yy in 17:
-		for xx in 19:
+	for yy in h0 + 1:
+		for xx in w0 + 2:
 			var c: Color = ti.get_pixel(xx, yy)
 			if c.a > 0.98 and c.a < 1.0:
 				rand_n += 1
-	ok(inf.w == 19 and inf.h == 17 and inf.anker_x == 5 and tr.get_width() == 12 * 19 and zelfde and rand_n > 20,
-		"rand: beeld 19 x 17, anker 5, figuur op dezelfde plek, %d randpixels in het eerste beeld" % rand_n)
+	ok(h0 == 20 and inf.w == w0 + 2 and inf.h == h0 + 1 and inf.anker_x == a0 + 1 and tr.get_width() == 12 * (w0 + 2) and zelfde and rand_n > 20,
+		"rand: held 20 hoog (#716), beeld %d x %d, anker %d, figuur" % [inf.w, inf.h, inf.anker_x] + " op dezelfde plek, %d randpixels in het eerste beeld" % rand_n)
 	ok(BORD.KAART_TUIN > BORD.balk_y({"scroll": 0.0}) + 7.0, "plank: paaltjes reiken tot in het gras (#716)")
 	ok(k.voet_y(3) + 4 - 120 == 50, "op 120 spelpx schuift de rustplek na verdieping 3 naar 50 (troonvloer met luiken heel in beeld, #588)")
 
