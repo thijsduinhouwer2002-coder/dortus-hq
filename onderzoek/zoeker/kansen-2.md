@@ -4,6 +4,63 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 10: beweegbare figuren als kit card (alle delen op één plat raam, losbreken en in elkaar klikken, zoals een modelbouwdoos) als STL, met gewrichten uit Click Joints Pro (di 1 dec, run ±01:55 NL)
+
+**Cijfer: 3 van 10.** Nee voor nu. Het idee: een kit card is een plat raampje met alle onderdelen eraan, in één keer te printen zonder steun; je breekt de delen los en klikt ze in elkaar. Die vorm is razend populair en een beweegbaar figuur past er precies in: Click Joints Pro maakt de klikgewrichten, en de delen op een raam leggen ligt dicht bij wat Click Cuts al doet. De vraag is echt groot: op Printables staan 1.323 gratis kit cards met samen 1,7 miljoen downloads, en nieuwe kit cards uit 2026 halen een mediaan van 60 downloads tegen 11 voor een gewoon model. Maar weer betaalt bijna niemand op onze plekken: 30 betaalde kit cards op Printables hebben samen 6 makes, op Gumroad heeft de beste 2 beoordelingen. Het geld zit bij één nieuwe maker op Patreon (Kadis EDR, sinds april 2026, 210 betaalde leden voor een licentie om prints te verkopen), en Patreon hebben we niet. Een kit card staat of valt met de speling tussen de delen, en die kunnen wij zonder printer niet testen; dat verlaagt het cijfer.
+
+Waarom deze kans: geen van de 9 eerdere kansen keek naar kit cards (grep op kit card en sprue in `onderzoek/`: alleen bijvangst in ruwe data, plus Rego Kit Card in de Superhive-meting van Vera, 10+). Nieuw bewijs ten opzichte van kans 1 en 4: een vorm waarin een figuur van ons zich zou onderscheiden, en een maker die er in 7 maanden een betaald publiek mee bouwde.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±01:35 tot 01:55 NL)
+- Printables-API (`searchPrints2`, gratis en betaald, 7 zoektermen, 1.488 resultaten; 1.353 met kit card of sprue in de naam): `onderzoek/zoeker/data/kitcard-printables-2026-12-01.tsv`, script `kitcard-printables-script.py`.
+- MakerWorld-zoek-API (`search-service/select/design2`, kit card en kitcard, 696 resultaten, 659 met kit card in de naam): `kitcard-makerworld-2026-12-01.tsv`. Let op: de API gaf maar 696 van de 2.403 treffers terug, gesorteerd op relevantie, dus de MakerWorld-medianen zijn te gunstig (GOK).
+- Thangs-zoek-API (3 termen, 171 kit cards): `kitcard-thangs-2026-12-01.tsv`. Gumroad-zoek-API (5 termen, 328 producten). Patreon-zoek-API (5 termen, 151 campagnes) en de campagne-API voor de drie kit card-makers.
+
+### De vraag
+- **Printables, gratis:** 1.323 kit cards, samen 1.696.496 downloads en 13.873 makes. Bovenaan Jeep Kit Card 52.005, Star Wars B1 Battle Droid 50.935, BD-1 Droid 50.475, AT-ST 45.825, Snowflake TIE Fighter Kit Card Ornament 45.389 (sep 2026) (GEZIEN).
+- **Nog altijd groot in 2026:** 216 nieuwe gratis kit cards, mediaan 60 downloads (162 zonder de ene maker die in november 54 auto's plaatste: mediaan 70,5); in kans 7 haalde een gewoon model in 2026 een mediaan van 11 (GEZIEN). Op MakerWorld haalden 229 kit cards uit 2026 in de steekproef een mediaan van 537 downloads, geen enkele op 0 (GEZIEN, maar scheef, zie boven). Ter vergelijking: een gewoon MakerWorld-model van mei tot aug 2026 haalde mediaan 6 (GEZIEN, `onderzoek/verkenner/voorstellen/makerworld.md`).
+- **Beweegbare figuren op een kit card bestaan, maar bijna alleen als Dummy 13:** 24 van 659 MakerWorld-kit cards zijn een figuur of robot, samen 284.345 downloads, en de top 8 is vrijwel allemaal Dummy 13 (Vasichkin V1 Kit Card 119.935, The3dprintlab V0.5 38.419, Vasichkin V3 36.487). Een eigen beweegbaar figuur op een kit card: BRICK Action Figure 4.643 (GEZIEN). Het gat is dus een eigen beweegbaar figuur in deze vorm.
+- **Betaald, op plekken die wij hebben:**
+  - Printables: 30 betaalde kit cards (Galactic Armory $3,50, The Kit Card Guy met commerciële licentie, enkele losse), samen **6 makes** (GEZIEN).
+  - Thangs: 115 betaalde kit cards, samen 1.067 downloads, de beste 181 (10xspace.lab Jeep Kit-Card) en Galactic Armory 43 tot 77 per model (GEZIEN).
+  - Gumroad: 2 kit cards in de naam, de beste 2 beoordelingen voor $2 (Keller Makes Things) (GEZIEN).
+- **Waar het geld wel zit:** Kadis EDR op Patreon, gestart 14 apr 2026, nu 210 betaalde leden van 1.545 (GEZIEN, campagne-API). Lagen: $3 (prints voor jezelf), $6 (prints verkopen), $16 (licentie plus meebeslissen over een Pokémon-ontwerp per maand) (GEZIEN). GOK op de omzet: 210 × gemiddeld $5 tot $7 ≈ $1.050 tot $1.470 per maand. Kadis zet de modellen gratis op MakerWorld (43 kit cards, 37.298 downloads) en verkoopt alleen de licentie. The Kit Card Guy: 80 leden, 0 betaald (GEZIEN).
+
+### Het aanbod (de 3 sterkste)
+| Maker | Wat | Prijs | Bewijs | Laatste update |
+|---|---|---|---|---|
+| [Kadis EDR](https://www.patreon.com/KadisEDR) | kit cards, ook Pokémon (fan-art), gratis op MakerWorld | Patreon $3, $6, $16 per maand | 210 betaalde leden in 7,5 maanden (GEZIEN) | MakerWorld nov 2026 (GEZIEN) |
+| Galactic Armory | Star Wars-voertuigen als kit card | $3,50 per model op Printables en Thangs, Patreon sinds 2020 | Thangs 43 tot 77 downloads per model, Printables samen 6 makes (GEZIEN); aantal betaalde leden verborgen | jun 2026 (GEZIEN) |
+| planes01 en PB94 | vliegtuigen als kit card, gratis, vaak Exclusive op MakerWorld | gratis (punten) | 27 modellen 233.503 en 36 modellen 188.700 downloads (GEZIEN) | 2026 (GEZIEN) |
+
+Grote spelers: geen bedrijf, wel een gratis muur. En een groot deel leunt op merken: 38% van de MakerWorld-downloads gaat naar titels met een merk of film (Star Wars, Jeep, DeLorean, Pokémon, Dummy 13) (GEZIEN, eigen woordlijst, ruwe telling). Dat mogen wij niet verkopen.
+
+### Waarom wij zouden winnen
+Half voordeel. Click Joints Pro maakt de gewrichten, en kit card plus beweegbaar figuur is een lege plek naast Dummy 13. Maar een kit card verkoopt op twee dingen die wij missen: een foto van het losgebroken en in elkaar geklikte figuur, en een speling die in één keer klopt op een gewone printer. In de reacties van kans 8 gingen de klachten bij beweegbare figuren juist over te losse of te strakke gewrichten. Wij hebben geen printer om dat te testen, en geen beeldhouwer zonder AI voor een eigen figuur.
+
+### Hoe we de kopers bereiken
+- Ons Printables-account: 314 downloads van het testblok in totaal (GEZIEN 22 nov, kans 3). Een kit card haalt daar in 2026 een mediaan van 60 downloads, dus een gratis kit card zou bereik geven, geen geld (GOK op de mediaan).
+- Gumroad: geen Discover vóór $100 omzet (kans 3). YouTube ±9.400 weergaven in totaal (opdracht Zoeker). Patreon en MakerWorld: geen account, en een nieuw account van Thijs mag niet.
+- Conclusie: zonder Patreon geen betaalpad dat bewezen werkt; met onze kanalen GOK 0 tot 20 kopers.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een eerste figuur op een kit card (figuur maken, gewrichten met Pro, raam met aanspuitpunten, platte print zonder steun), maar dan ongetest. Kan dus binnen 2 weken, alleen niet op het niveau van de beste concurrent (die laat een geprint exemplaar zien).
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (gratis muur, niemand vindt een betaalde kit card op Gumroad; Printables betaald gaf 30 modellen samen 6 makes).
+- Midden: $60 (20 verkopen à $3 op Printables, Thangs en Gumroad samen, zoals Galactic Armory op Thangs ±50 per model).
+- Hoog: $900 (alleen met een Patreon-licentielaag zoals Kadis: GOK 50 betaalde leden à $6 gedurende 3 maanden; vraagt een nieuw account van Thijs, dus nu buiten bereik).
+
+### Stopregel
+Dood zolang we geen printer hebben: een kit card met een speling die niet klikt, krijgt meteen slechte reacties, en de vorm draait om "breek los en klik in elkaar". Opnieuw bekijken met een hoger cijfer als (a) er een printer of een tester met printer komt (zie kans 6), en (b) Thijs ooit een Patreon toestaat; dan is Kadis (0 naar 210 betaalde leden in 7,5 maanden) het voorbeeld.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de bouwer van Click Joints Pro (geen opdracht, alleen een gegeven):** "kit card" als uitvoer bestaat in Blender al als Rego Kit Card ($24, 10+ op Superhive, Vera nov 2026), met "automatic joints, nozzle-true tolerances, sprue frames". Het is dus een functie die een concurrent al verkoopt; staat nog niet in `organisatie/lat/`. Alleen bouwen als de lat van Pro het als gat noemt (regel 10).
+- **Kerst nu:** kerst-kit cards lopen goed (Snowflake TIE Fighter Ornament 45.389 sinds sep 2026, Gingerbread House 18.200, Mini Gingerbread House op MakerWorld 13.402 downloads en 7.415 prints) (GEZIEN). Een gratis merkvrije kerst-kit card op ons Printables-account zou bereik geven, maar dat is marketing en valt onder `marketing/STOP`.
+
+Bronnen: Printables-API `api.printables.com/graphql/`, MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Thangs `thangs.com/api/models/v3/search-by-text`, Gumroad `gumroad.com/products/search`, Patreon `patreon.com/api/search`, `patreon.com/api/campaigns?filter[vanity]=KadisEDR` en `patreon.com/api/campaigns/15856373?include=rewards` (alles met curl, di 1 dec ±01:35 tot 01:55 NL); [Kadis EDR](https://www.patreon.com/KadisEDR), [The Kit Card Guy](https://www.patreon.com/TheKitCardGuy). Etsy en Cults3D niet gemeten (gaven eerder 403).
+
+---
+
 ## Kans 9: printbare kogelgewrichtpoppen (BJD, "ball-jointed dolls") als STL, met gewrichten uit Click Joints Pro (di 1 dec, run ±00:55 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: een BJD is een pop die bestaat uit kogelgewrichten, precies wat Click Joints Pro maakt. Een printbaar BJD-lichaam (basis plus een paar hoofden) als STL verkopen op onze Gumroad, of als gratis basis op Printables met een betaalde versie ernaast. De vraag groeit echt: op MakerWorld kwamen er in 2026 249 BJD-modellen bij tegen 40 in heel 2025. Maar er gaat bijna geen geld in om op plekken die wij hebben: op Gumroad heeft het beste printbare BJD-bestand 1 beoordeling, op Thangs halen 24 betaalde BJD-modellen samen 8 downloads, op Printables staat er 1 betaald. Het geld zit op Etsy en bij één maker op Patreon (Aelith, 310 betaalde leden), allebei plekken waar we geen account hebben. En een BJD verkoopt op het gezicht en op foto's van een echte geprinte pop; wij hebben geen beeldhouwer zonder AI en geen printer. Dat verlaagt het cijfer.
