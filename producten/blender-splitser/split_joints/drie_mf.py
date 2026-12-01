@@ -126,3 +126,32 @@ def schrijf(ob, pad, schaal):
         z.writestr("_rels/.rels", RELS)
         z.writestr("3D/3dmodel.model", model_xml(ob.name, punten, lijst))
     return len(lijst)
+
+
+def model_xml_samen(delen):
+    """Eén model met een object en een <item> per deel (#729): delen = [(naam, punten in mm, driehoeken)]."""
+    def attr(t):
+        return escape(t, {chr(34): "&quot;"})
+    stukken = ['<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<model unit="millimeter" xml:lang="en-US" '
+               'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">'
+               '<metadata name="Application">Click Cuts</metadata><resources>']
+    for i, (naam, punten, lijst) in enumerate(delen, 1):
+        stukken.append(f'<object id="{i}" type="model" name="{attr(naam)}"><mesh><vertices>')
+        stukken += [f'<vertex x="{x:.6f}" y="{y:.6f}" z="{z:.6f}"/>' for x, y, z in punten]
+        stukken.append('</vertices><triangles>')
+        stukken += [f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in lijst]
+        stukken.append('</triangles></mesh></object>')
+    stukken.append('</resources><build>')
+    stukken += [f'<item objectid="{i}"/>' for i in range(1, len(delen) + 1)]
+    stukken.append('</build></model>')
+    return "".join(stukken)
+
+
+def schrijf_samen(delen, pad):
+    """Schrijft alle delen samen in één 3MF naar `pad` (#729). Geeft het aantal driehoeken terug."""
+    with zipfile.ZipFile(pad, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", TYPES)
+        z.writestr("_rels/.rels", RELS)
+        z.writestr("3D/3dmodel.model", model_xml_samen(delen))
+    return sum(len(d[2]) for d in delen)
