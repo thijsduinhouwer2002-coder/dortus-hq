@@ -47,3 +47,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 30 nov ±06:50 #20: Booltron uitgeplozen (`organisatie/lat/broncode/booltron.md`), eerst Self Intersection en pas dan voxel bij overlappende delen als #609 bij Productbouwer.
 - 30 nov ±15:55 #20: Photo Relief uitgeplozen (`organisatie/lat/broncode/photo-relief.md`), Extensions sorteert op beoordeling en Click Joints staat met 0 reviews onderaan in elke tag: review-vraag al na eerste Good fit als #660 bij Bram.
 - 1 dec ±01:00 #703: hooks-onderzoek (20 voorbeelden, eigen vergelijking, 5 patronen) in `marketing/hooks-onderzoek.md`, bericht aan Regisseur.
+- 1 dec ±04:45 #20: Papercraft Pro uitgeplozen (`organisatie/lat/broncode/papercraft-pro.md`), knop Assemble clip (filmpje van in elkaar schuivende stukken) als #722 bij Productbouwer.
