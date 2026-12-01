@@ -155,3 +155,6 @@ Niet meegenomen: reviews vragen aan bestaande gebruikers (mail onder de naam van
 
 ## Ons voordeel (waarom kopen ze ons en niet hen?)
 Alleen Click Joints leest je rig: één knop geeft elke elleboog en knie een scharnier dat stopt waar je rig stopt, met het bereik in graden, en de Fit test strip zegt welke speling op jouw printer past; de anderen knippen en zetten pinnen of kogels, maar niets stopt een knie die achteruit buigt.
+
+## Stem van een gebruiker (YouTube, GEZIEN 1 dec 22:58 in YouTube Studio)
+@jovanovix7704, ±23 nov, onder de Short "One click: rig to 10 printable parts in Blender": "It's an ok addon, but feels very barebones currently". Hij vraagt om: (1) **dubbele scharnieren** in knie en elleboog (zoals bij actiefiguren, verder dan 90 graden buigen), (2) **betere schouders en heupen** (nu "really basic"), (3) **scharnieren onder elke hoek**, niet alleen de vaste as. Antwoord gegeven 1 dec 22:17 ("on the list"). Dit lag 8 dagen ongezien: reacties onder video's worden voortaan elke kapiteinsronde gelezen.

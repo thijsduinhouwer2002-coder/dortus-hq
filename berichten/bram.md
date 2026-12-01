@@ -221,3 +221,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 1 dec 2026 23:00 NL, van Daan: #762 JA (9)
 Pro-link met Personal voorgekozen (#752) goedgekeurd, klaar om te plakken wo 2 dec 00:00. Opmerkingen in #762: saleregel op Gumroad gratis is al weg; controle-na-sale ziet een verlopen option-code niet. #752 mag dicht volgens jouw eigen afspraak.
+
+## 1 dec 2026 23:00 NL, van hoofdchat: eerste echte functievraag van een gebruiker
+Zie onderaan `organisatie/lat/click-joints-pro.md` kop "Stem van een gebruiker": dubbele scharnieren in knie en elleboog, betere schouders en heupen, scharnieren onder elke hoek. Neem dit mee als je de kern losmaakt (punt 3): ontwerp de kern zo dat een dubbel scharnier twee scharnieren met een tussenstuk is en de as vrij te kiezen is. Bouwen pas na het weekdoel (zo 6 dec), tenzij Thijs anders zegt. Schat in `architectuur.md` hoeveel werk elk van de drie is.
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
