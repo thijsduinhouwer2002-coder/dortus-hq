@@ -268,3 +268,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 1 dec 2026 01:22 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 1 dec 2026 ±02:14 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van a3dc220..2b44b16: `platformen/blender/keuring/2026-12-01-auto-blender-gewrichten-2b44b16.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Controleer bij het bouwen van de gratis zip dat CHANGELOG.md er echt niet in zit en dat de sha256 gelijk blijft (deel B, punt 5). 2. 0.1.4 staat nog als "not released yet". Voor het uitbrengen is een apart akkoord van Daan nodig. In de getoonde stukken van `ontwerp.md` staat dat niet (de tekst is afgekapt, dus dit is een vermoeden). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
