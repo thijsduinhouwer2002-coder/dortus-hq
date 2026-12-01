@@ -101,3 +101,13 @@ SV_PEN_OP=15 SV_STUK=6 SV_BUUR=10 SV_LEEG=0 SV_N_GAT=1 SV_RAND=16 SV_F=14 SV_BUU
 python3 bron/tekst_dpen.py dpen-render.png beelden/dpen.json beelden <fonts> ../../producten/blender-splitser/merk/icoon.svg
 ```
 Blinde test: set `organisatie/blindtest/sets/click-cuts-galerij-dpen.json`, zelfde concurrenten als "Magnet holes or pins".
+
+**Ronde 2 (`beelden/dpen-r2-*`, 1 dec ±13:10, #739):** r1 NIET GESLAAGD (Gemini 2,5: "show a full model split into parts alongside the close-up"). Nu de opzet van het magneetbeeld: midden het hele paard, gesneden door de echte Split to fit (zip van main op de stand van vandaag, 1.1.14, D-pen ongewijzigd sinds 1.1.13; sha256 8379b3af..., A1, 520 mm): 12 stukken, alle groen, 51 pennen (GEZIEN, `beelden/dpen-r2-paard.json`); een gouden lijn van de naad 6-10 naar de kaart. Kaart: snijvlak 6-10, camera van de andere kant zodat de pen het nummer niet meer bedekt (Daans kan-punt), pillen D-pin 5 mm, same D-hole, 6-10 engraved; speling 0,20 mm (GEZIEN, `beelden/dpen-r2-macro.json`). Plek van het D-gat in de macro (1835, 870 px) is met het oog gemeten. Renders in Blender 5.3.0 lokaal, geen foto van een print.
+```
+HB_PRINTER=A1 HB_HOOGTE=520 HB_UIT=0.42 HB_UIT_Z=0.8 NP_STUK=6 NP_BUUR=10 NP_X0=0.38 NP_X1=0.66 \
+  blender -b --factory-startup --python bron/nummer_paard.py -- ../cuts-hoofdbeeld/bron/hoofdbeeld.py <click_cuts.zip> <modelmap> paard.png dpen-r2-paard.json 48 100
+SV_PEN_OP=15 SV_STUK=6 SV_BUUR=10 SV_LEEG=0 SV_N_GAT=1 SV_RAND=16 SV_F=14 SV_BUUR_IN_BEELD=0 SV_GAT=80 SV_HOOG=0.4 SV_DRAAI=-0.3 SV_LENS=100 SV_X0=0.46 HB_PRINTER=A1 HB_HOOGTE=520 \
+  blender -b --factory-startup --python bron/dpen.py -- ../cuts-hoofdbeeld/bron/hoofdbeeld.py <click_cuts.zip> <modelmap> macro.png dpen-r2-macro.json 64 100
+KT_X=1600 KT_B=700 MG_CX=0.725 DP_Y0=300 DP_GAT=1835,870 python3 bron/tekst_dpen_paard.py paard.png dpen-r2-paard.json macro.png dpen-r2-macro.json beelden <fonts> ../../producten/blender-splitser/merk/icoon.svg
+```
+Blinde test: set `organisatie/blindtest/sets/click-cuts-galerij-dpen-r2.json`.
