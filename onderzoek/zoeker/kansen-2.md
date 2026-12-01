@@ -4,6 +4,59 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 21: uitbreidingen voor Dummy 13 (harnassen, hoofden, handen, wapens en standaards die op het gratis skelet van Lucky 13 Toys klikken) als STL, gratis op Printables met een betaald pakket of een Patreon met verkooplicentie ernaast (di 1 dec, run ±12:53 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: Dummy 13 is het grootste figuuronderwerp in 3D-printen (332.177 downloads op Printables, bouwfilmpje 1,86 mln weergaven, zie `platformen/ideeen/afkijken-2-2026-11-21/B-print-publiek.md`) en de licentie (CC-BY, "Yes, you can sell it") laat toe dat anderen er onderdelen voor verkopen. Wij zouden harnassen en hoofden maken die op dat skelet passen. De meting zegt: er is een enorme stroom uitbreidingen, maar vrijwel alles is gratis, de golf zakt hard in, en de enige maker die er een betaalde Patreon omheen bouwde heeft na 7 maanden 4 betalende leden.
+
+Waarom deze kans: Dummy 13 kwam in kans 15, het plan tot half december en `route-b.md` steeds terug als "grootste figuuronderwerp", maar nooit als markt voor losse onderdelen. Niet eerder onderzocht: grep op "dummy 13" in `onderzoek/zoeker/` en `onderzoek/verkenner/` gaf alleen de Dummy 13-remix in kans 15 en de r/Dummy13-regel (280 leden).
+
+### Hoe gemeten (GEZIEN, di 1 dec ±12:55 tot 13:15 NL)
+- MakerWorld-zoek-API met 8 zoektermen (dummy 13, dummy13, dummy 13 armor, head, accessories, hands, weapon, kit), alle treffers: 2.122 unieke modellen, waarvan 1.842 met Dummy 13 in de naam. Lijst: `onderzoek/zoeker/data/dummy13-makerworld-2026-12-01.tsv`.
+- Printables-API (`searchPrints2`, gratis en betaald) met 8 zoektermen: 1.831 modellen, waarvan 1.695 gratis met "dummy" in de naam en 4 betaalde. Lijst: `dummy13-printables-2026-12-01.tsv`.
+- Thangs (200 treffers), Gumroad (3 zoektermen) en Patreon-zoeken (3 zoektermen, plus campagne en lagen via de API).
+- Cults3D gaf 403, Etsy niet gemeten (gaf eerder 403). Daar kan betaalde verkoop zitten die ik mis.
+
+### De vraag
+- **Groot, maar gratis (GEZIEN):** MakerWorld 1.842 Dummy 13-modellen samen 2.147.882 downloads; Printables 1.695 gratis samen 2.119.748. De gewilde soorten op MakerWorld: wapens 339 modellen samen 299.954 downloads, standaards 32 modellen samen 117.555 (mediaan 888, de hoogste per model), harnassen 126 samen 104.530 (mediaan 325), hoofden 252 samen 80.733 (mediaan 79), handen 100 samen 56.546.
+- **De golf zakt (GEZIEN, MakerWorld, mediaan downloads per maand van uitbrengen):** jun 2025 324, jan 2026 206, mrt 143, apr 67, jun 63, aug 58,5, okt 31, nov 12. Er komen nog steeds 45 tot 66 nieuwe modellen per maand bij, dus meer aanbod op minder aandacht. Per jaar: 2024 mediaan 521,5 (504 modellen), 2025 275 (738), 2026 73 (595). Printables idem: 2024 494, 2025 229, 2026 89. Jonge modellen hebben minder tijd gehad, maar modellen van apr tot jul 2026 staan na 4 tot 7 maanden op 63 tot 74, tegen 324 voor jun 2025.
+- **Betaald bijna niets (GEZIEN):** Printables heeft 4 betaalde treffers, alle van makers zelf en geen enkel onderdeel van een derde met makes: soozafone "Dummy 13 design files" $3,50 met 9 makes, Wild 13 (Henriticcus) $5 met 0 makes. Gumroad: geen enkel printbaar Dummy 13-bestand (alleen een gratis VRChat-avatar). Thangs: 47 modellen met Dummy 13 in de naam samen 3.943 downloads, geen betaalde.
+- **De enige betaalde Patreon eromheen (GEZIEN):** [V3.6 ARMORY](https://www.patreon.com/V36ARMORY), "Original experimental mech gear for Dummy13 fans", sinds 19 apr 2026, 15 posts, lagen $5, $10 en een "Armory Commercial License" à $15. Stand: 127 leden, waarvan **4 betalend**. En dat terwijl zijn gratis harnassen op MakerWorld goed lopen (V-ARM-003 Armor (BULL) 5.991 downloads, V-ARM-009 Undead Samurai 2.671).
+- **Een vijfde van de harnassen is merkwerk (GEZIEN):** van 132 harnas- en pakmodellen zijn er 22 duidelijk van een merk (Stormtrooper, Clone Trooper, Spider-Man, Deadpool) met samen 35.954 downloads; de bestverkochte "skins" (Dummy13 X StormTrooper 36.385) mogen wij niet maken en verkopen.
+
+### Het aanbod (de 3 sterkste)
+| Maker | Wat | Prijs | Cijfers | Laatste |
+|---|---|---|---|---|
+| [soozafone / Lucky 13 Toys](https://www.printables.com/model/981111) | Dummy 13 zelf plus accessories starter pack, standaard, vrouwelijk lijf, nu Carbon 13 en Mini Mechs | gratis; ontwerpbestanden $3,50 | v1.0 334.735 downloads en 3.099 makes op Printables; accessories starter pack 41.255; op MakerWorld v1.0 147.795 (GEZIEN) | Mini Mech #1 op 21 nov 2026 |
+| [MyStoopidStuff](https://makerworld.com/en/models/201694) | Dummy 13 Weapons Pack 2.0 | gratis | 27.145 downloads op MakerWorld, 34.482 op Printables (GEZIEN) | feb 2026 |
+| [V3.6 ARMORY](https://makerworld.com/en/models/1079637) | eigen mech-harnassen voor Dummy 13 | gratis op MakerWorld, Patreon $5 tot $15 | V-ARM-003 5.991 downloads; Patreon 4 betalend van 127 (GEZIEN) | jan 2026 op MakerWorld |
+Daarnaast de kit-card-makers (Vasichkin 119.989 downloads, The3dprintlab 38.420) en de Locking Stand van Shadymilkman (31.606). Grote spelers zijn er dus: de bedenker zelf geeft zijn uitbreidingen gratis weg, en de gemeenschap vult elk gat binnen weken, gratis.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Een harnas of hoofd dat op het skelet klikt, heeft geen nieuwe gewrichten nodig; de gewrichten zijn van Dummy 13 zelf. Click Joints Pro doet hier dus niets, en Click Cuts ook niet (de delen zijn klein). Wat bij de toppers telt, is een sterk eigen ontwerp plus printfoto's en makes (V-ARM, de standaards). Die foto's hebben wij niet: we printen niet zelf, en een harnas waarvan niemand weet of het echt om het skelet klemt, koopt niemand. Lager cijfer om die reden.
+
+### Hoe we de kopers bereiken
+- De kopers zitten op MakerWorld en Printables (GEZIEN, zie de aantallen) en kijken bouwfilmpjes op YouTube. Ons Printables-account: level 1, 0 volgers, 3 modellen (GEZIEN, kans 14). MakerWorld: geen account, dus buiten de opdracht. YouTube ±9.400 weergaven in totaal (GEZIEN, bord). r/Dummy13 heeft 280 leden (DERDEN, `B-print-publiek.md`), en Reddit kan alleen via Thijs.
+- GOK: een gratis harnas van ons op Printables haalt de 2026-mediaan (89 downloads) of minder, want nieuwe modellen staan nu op 12 tot 31 in hun eerste maanden; een betaald pakket ernaast verkoopt 0 tot 2 keer (zoals 9 makes voor de ontwerpbestanden van de bedenker zelf, met 24.875 volgers).
+
+### Bouwtijd
+GOK 3 tot 5 dagen voor een eigen harnaspakket (passen op de maten van het gratis skelet, renders, keuring); kan binnen 2 weken, maar zonder testprint weet niemand of het klemt.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals Wild 13: $5, 0 makes in 20 maanden).
+- Midden: $10 (gratis harnas op Printables, 100 downloads; betaald pakket à $5, 2 verkopen).
+- Hoog: $60 (een gratis harnas slaat aan als V-ARM-003, 6.000 downloads, en 1 op 1.500 wordt betalend lid à $5 per maand = 4 leden × 3 maanden). Rekensom van de kans daarop: dat is precies wat V3.6 ARMORY met printfoto's haalde; zonder foto en zonder volgers GOK onder 3%.
+
+### Stopregel
+Onderuit door drie feiten: de bedenker geeft zijn eigen uitbreidingen gratis, de enige Patreon met uitbreidingen heeft 4 betalende leden, en de mediaan van nieuwe modellen zakte van 324 naar 12 downloads in anderhalf jaar. Opnieuw alleen als Lucky 13 Toys een nieuw skelet uitbrengt dat een tweede golf geeft (Carbon 13 of Mini Mech boven 50.000 downloads op Printables, GEZIEN) én er een testprint is (`commercie/blender-click-joints/echte-print-2026-11-20.md`).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de etalage van Pro:** standaards zijn de best scorende soort per model (mediaan 888 downloads, Locking Stand 31.606). Als iemand ooit een gratis model van ons op Printables wil zetten om volgers te krijgen, is een standaard die voor veel figuren past de minst riskante: geen gewricht dat moet klikken, dus ook zonder testprint verdedigbaar. Dat is een etalage-idee, geen product.
+- De kopersgroep van Dummy 13 is wel precies de groep die "Dummy 13-style joints on your own character" (de Short-hoek uit `route-b.md`) zou moeten zien; de cijfers hier steunen die hoek, maar de golf zakt, dus liever snel dan later.
+
+Bronnen: MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Printables-API `api.printables.com/graphql/` (`searchPrints2`, gratis en `paid:paid`), Gumroad `gumroad.com/products/search`, Thangs `thangs.com/api/models/v3/search-by-text`, Patreon `patreon.com/api/search`, `patreon.com/api/campaigns?filter[vanity]=V36ARMORY` en `patreon.com/api/campaigns/15767701?include=rewards`; [Dummy 13 v1.0](https://www.printables.com/model/981111), [Locking Stand](https://makerworld.com/en/models/696582), [V-ARM-003](https://makerworld.com/en/models/1079637), [Dummy13 X StormTrooper](https://makerworld.com/en/models/945841); alles met curl, di 1 dec ±12:55 tot 13:15 NL. Cults3D gaf 403, Etsy niet gemeten.
+
+---
+
 ## Kans 20: beweegbare draagbare onderdelen voor cosplay (vingerklauwen en vingerverlengers, gelede staarten, vleugelframes, gelede handschoenen en harnasdelen) als STL, met de gewrichten tussen de segmenten uit Click Joints Pro (di 1 dec, run ±11:53 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: kans 7 keek naar grote draagbare prints die je moet snijden (helmen, koppen); dit kijkt naar het andere draagbare stuk, de delen die moeten **bewegen** aan je lijf (klauwen op je vingers, een staart die zwaait, vleugels die uitklappen). Daar zitten veel gewrichten tussen segmenten, en dat is precies wat Click Joints Pro maakt. De meting zegt: gratis is er een redelijke vraag naar vingerklauwen, maar staarten, vleugels en harnasdelen zijn klein, en betaald verkoopt bijna niets (Printables 19 betaalde modellen, samen 1 make). Wat het meest gedownload wordt is eenvoudig: een klauw met één scharnier per vingerkootje, gratis en in één keer geprint. Daar heeft niemand Pro voor nodig.
