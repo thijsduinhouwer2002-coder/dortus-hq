@@ -11,7 +11,7 @@ Write each line from the user's side, at most 5 lines per version.
 - Make watertight now takes the whole character: clothes, hair and other meshes on the same rig (or all selected meshes, without a rig) become one watertight mesh (one mesh, one colour), so a joint cuts the trousers along with the leg. Open parts like trouser legs and sleeves are closed first. Step 1 shows how many parts join before you click, and which ones are left out and why.
 
 ### Fixed
-- Make watertight on a large model (like a life-size character) no longer runs Blender out of memory: the voxel size grows to fit, and the message says which size it used.
+- Make watertight on a large model (like a life-size character) no longer runs Blender out of memory, also in Blender 4.2 LTS: the voxel size grows to fit, and the message says which size it used.
 
 ## 0.1.2 (2026-11-26)
 

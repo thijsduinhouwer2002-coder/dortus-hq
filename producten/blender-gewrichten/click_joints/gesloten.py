@@ -110,6 +110,29 @@ def veilige_voxel(me, voxel):
     return max(voxel, lang / MAX_VOXELS)
 
 
+# Daan #755 moet 1 (1 dec): ook met hooguit 600 voxels op de lengte liep een MPFB-mens van 1,7 m met pak in Blender
+# 4.2 LTS vol (CI 14,5 GB; lokaal GEZIEN: remesh 337.684 vlakken, daarna de eerste snede tot het geheugen op was).
+# Niet de remesh is te groot, maar wat erna komt: 4.2 heeft alleen de Exact-solver, en die booleans eten geheugen
+# naar het aantal vlakken. Figuur van 150 mm: 80.186 vlakken, onder 1 GB. In 4.5+ (Manifold) liep 337.684 goed.
+# Dus met de Exact-solver hooguit zoveel vlakken na de remesh; anders nog eens met een grotere voxel. Een brede pose
+# of dik figuur heeft meer oppervlak en dus meer vlakken: die tellen zo vanzelf mee. Op elke machine hetzelfde.
+MAX_VLAKKEN_EXACT = 120_000
+
+
+def _remesh(context, basis, naar, naam, voxel):
+    """Nieuwe mesh: basis met een voxel remesh van deze maat, op de plek naar."""
+    tijdelijk = bpy.data.objects.new(naam + "_cj_tmp", basis)
+    context.scene.collection.objects.link(tijdelijk)
+    tijdelijk.matrix_world = naar  # zonder Exploded view
+    mod = tijdelijk.modifiers.new("cj_remesh", "REMESH")
+    mod.mode = "VOXEL"
+    mod.voxel_size = voxel
+    dg = context.evaluated_depsgraph_get()  # opnieuw, want er is een object bij gekomen
+    me = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
+    bpy.data.objects.remove(tijdelijk)
+    return me
+
+
 def dichte_kopie(context, delen, voxel, naam):
     """Gesloten kopie van alle delen samen: één voxel remesh, op de plek van het eerste deel. (object, foute randen);
     object is None als het niet gesloten werd. De kopie staat in de collecties van het eerste deel."""
@@ -121,15 +144,13 @@ def dichte_kopie(context, delen, voxel, naam):
     else:
         basis = samen_mesh(context, delen, naar)
     voxel = veilige_voxel(basis, voxel)
-    tijdelijk = bpy.data.objects.new(bron.name + "_cj_tmp", basis)
-    context.scene.collection.objects.link(tijdelijk)
-    tijdelijk.matrix_world = naar  # zonder Exploded view
-    mod = tijdelijk.modifiers.new("cj_remesh", "REMESH")
-    mod.mode = "VOXEL"
-    mod.voxel_size = voxel
-    dg = context.evaluated_depsgraph_get()  # opnieuw, want er is een object bij gekomen
-    me = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
-    bpy.data.objects.remove(tijdelijk)
+    me = _remesh(context, basis, naar, bron.name, voxel)
+    from .gewricht import solver_naam  # hier, want gewricht importeert gesloten
+    if solver_naam() == "EXACT" and len(me.polygons) > MAX_VLAKKEN_EXACT:
+        # Vlakken gaan met 1 / voxel²; 5% extra zodat het in één keer onder de grens komt.
+        voxel *= (len(me.polygons) / MAX_VLAKKEN_EXACT) ** 0.5 * 1.05
+        bpy.data.meshes.remove(me)
+        me = _remesh(context, basis, naar, bron.name, voxel)
     bpy.data.meshes.remove(basis)
     me.name = naam
     ok, fout = is_gesloten(me)
@@ -141,6 +162,7 @@ def dichte_kopie(context, delen, voxel, naam):
         c.objects.link(kopie)
     kopie.matrix_world = naar
     kopie["cj_voxel"] = voxel  # wat echt gebruikt is (kan groter zijn dan de keuze, zie veilige_voxel)
+    kopie["cj_vlakken"] = len(me.polygons)  # na de remesh, vóór het snijden (MAX_VLAKKEN_EXACT)
     return kopie, 0
 
 

@@ -10,6 +10,9 @@ Gevonden met deze toets (1 dec, GEZIEN in 5.3.0):
   gewrichten kregen "joint outside the mesh". Nu dicht gesloten.py eerst de gaten (samen_mesh).
 - op ware grootte (1,7 m) liep Blender vol (voxel 0,5 mm, 3400 op de lengte, gedood na 22 s). Nu begrenst
   veilige_voxel het aantal voxels en zegt de melding welke voxel het werd.
+- daarna liep 1,7 m nog vol in Blender 4.2 LTS (Daan #755: CI 14,5 GB). De remesh gaf 337.684 vlakken en de
+  Exact-solver (de enige in 4.2) at bij de eerste snede het geheugen op. Nu met Exact hooguit 120.000 vlakken
+  (MAX_VLAKKEN_EXACT): lokaal GEZIEN 108.072 vlakken, voxel 4,89 mm, Blender onder 1,5 GB, KLAAR 0 FOUT.
 
 Eisen, op 150 mm:
 - stap 1 ziet lichaam plus pak ("Human + 1 part");
@@ -135,6 +138,12 @@ def main():
             log(f"voxel {voxel_mm:.2f} mm (keuze {inst.voxel_mm:.2f})")
             check((voxel_mm > inst.voxel_mm * 1.001) == (hoogte > 600 * inst.voxel_mm),
                   "voxel alleen groter als het model meer dan 600 voxels lang zou worden")
+            gw = importlib.import_module("bl_ext.user_default.click_joints.gewricht")
+            vlakken = kopie.get("cj_vlakken", -1)
+            log(f"solver {gw.solver_naam()}, vlakken na de remesh {vlakken}")
+            if gw.solver_naam() == "EXACT":
+                check(0 < vlakken <= gs.MAX_VLAKKEN_EXACT,
+                      f"Exact-solver: hooguit {gs.MAX_VLAKKEN_EXACT} vlakken na de remesh ({vlakken}, Daan #755)")
         # Broek mee: het pak zit in de ene dichte kopie (cj_delen) en elk deel komt uit die kopie (zelfde cj_figuur);
         # het pak zelf is niet apart gesneden. Een straal meten zegt hier niets: de broek zit maar ±0,8 mm om het been
         # (GEZIEN 1 dec: naakt been 8,18 mm, broek 8,95 mm van de beenas onder de knie op 150 mm).
