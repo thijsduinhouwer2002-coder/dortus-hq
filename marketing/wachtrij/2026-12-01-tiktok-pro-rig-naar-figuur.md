@@ -1,6 +1,6 @@
 # TikTok di 1 dec: pro-rig-naar-figuur
 
-- status: klaar om te plaatsen (Daan ja 8 #702, TikTok, Maker van Roep)
+- status: vervallen (hoofdchat 1 dec ±09:40: vervangen door hook-variant b3; deze v8c had de zwakke hook, zie #704)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
