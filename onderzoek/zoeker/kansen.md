@@ -15,6 +15,7 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 3 | Beweegbare skeletten uit vrije museumscans op ons Printables-account | Z2 | `kansen-2.md`, kans 5 |
 | 3 | Meedoen aan Printables-wedstrijden met beweegbare figuren uit Pro | Z2 | `kansen-2.md`, kans 6 |
 | 3 | Printbare tekenpop voor tekenaars (ledenpop als STL plus poseerhanden) | Z2 | `kansen-2.md`, kans 15 |
+| 3 | Book nooks (kijkdoosjes voor de boekenplank) als STL, met Blender-scripts en Click Cuts | Z2 | `kansen-2.md`, kans 18 |
 | 2 | Gewichten en skinning herstellen (herhaalmeting) | Z1 | hieronder, kans 1 |
 | 2 | Printbare STL-pakketten in onze Superhive-winkel | Z2 | `kansen-2.md`, kans 2 |
 | 2 | Riggen plus kant-en-klare animaties (Mixamo in Blender) | Z1 | hieronder, kans 3 |
@@ -35,11 +36,65 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Meerkleurig printen vanuit Blender (kleuren per filament, 3MF voor AMS en MMU; gratis 3MF Import/Export 132.980 downloads, betaalde tools 0 tot 10+) | Z1 | hieronder, kans 15 |
 | 2 | UV's uitvouwen en texturen bakken (automatisch naden, inpakken, PBR-bakken; UVPackmaster 20.200+, SimpleBake 18.400+, nieuwkomer Auto Unwrap 1.600+ in 2 mnd met getraind model, gratis Mio3 UV 328.678) | Z1 | hieronder, kans 16 |
 | 2 | Gietmallen voor siliconen en hars uit een model (gratis MoldForge 7.958 downloads en EasyMold doen alles; betaald MouldCast Studio 60+ in 9 mnd, FormArmorPro 10+) | Z1 | hieronder, kans 17 |
+| 2 | VRChat- en VRoid-avatars als printbare figuur (Pose to Print, precies dit idee, 0 tot 9 na 4 weken; kopers willen kleurenfiguren of digitaal) | Z1 | hieronder, kans 18 |
 | 2 | Betaalde speling-kalibratie voor beweegbare prints | Z2 | `kansen-2.md`, kans 12 |
 | 2 | Gesplitste versies van grote modellen voor kleine printers, met Click Cuts | Z2 | `kansen-2.md`, kans 13 |
 | 2 | Eigen Printables Club met beweegbare figuren | Z2 | `kansen-2.md`, kans 14 |
 | 2 | Flexi-maker als webtool | Z2 | `kansen-2.md`, kans 16 |
 | 2 | Beweegbare publiek-domeinfiguren (Poeh, Popeye, Frankenstein 1931) | Z2 | `kansen-2.md`, kans 17 |
+
+---
+
+## Kans 18: VRChat- en VRoid-avatars als printbare figuur (een avatar die iemand al heeft, met rig en kleding, in één keer naar een printklaar beeldje of een beweegbare figuur), voortbouwend op Click Joints Pro, dat VRoid-botnamen al herkent (di 1 dec, run ±10:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze na de vaste volgorde. Kans 9 (gezichtsanimatie) gaf de hint dat VRChat- en VRoid-avatars rigs zijn met vaste botnamen, precies wat Pro leest. De gedachte: er zijn veel mensen met een avatar waar ze aan gehecht zijn, en die willen hem misschien ook op het bureau. Nagekeken dat het nergens als kans stond: grep op vrm, vroid, vtuber en vrchat in `onderzocht.md`, de verkenner-kansen, `kansen.md` en `kansen-2.md` geeft alleen VTuber-software (9 nov, cijfer 2), BOOTH-tools (17 nov) en de hint in kans 9.
+
+### Hoe gemeten (GEZIEN, 1 dec ±10:25 tot 10:50 NL)
+- Superhive-zoekopdracht voor "vrm", "vrchat", "vroid", "avatar figure", "figurine", "avatar 3d print", "vtuber" en "action figure", pagina 1 tot 5: 491 verschillende producten, van alle 491 de productpagina gelezen (script `data/superhive-pagina-parallel-script.py`). Data: `onderzoek/zoeker/data/superhive-avatar-figuur-zoek-2026-12-01.jsonl`.
+- Extensions: de open lijst (1.719 extensies) doorzocht op vrm, vrchat, vroid, vtuber, avatar, figur, mmd en pmx; van de treffers de pagina gelezen.
+- BOOTH (de winkel waar VRChat-spelers kopen): zoeken op "3Dプリント フィギュア アバター" (27 treffers) en "アバター 3Dプリント" (492 treffers), gesorteerd op likes, van elk item de open JSON. Data: `onderzoek/zoeker/data/booth-avatar-3dprint-2026-12-01.jsonl`, script `data/booth-zoek-script.py`. BOOTH toont geen verkopen, wel likes.
+- Gumroad-zoek-API: "vrchat avatar 3d print", "vrchat figure", "vrm 3d print", "avatar figurine", "vtuber figure 3d print", "vrchat to stl".
+- MakerWorld-zoek-API: "vrchat", "vrchat avatar", "vroid", "vtuber", op downloads.
+- Forum: ask.vrchat.com (Discourse-zoek-JSON) op "3d print avatar", "3d printing", "figurine". Reddit gaf geen antwoord op curl.
+- Eén artikel: CGWorld 31 mrt 2026 over een VRChat-avatar als figuur (https://cgworld.jp/special-feature/202603-mimaki-tenju.html).
+
+### De vraag
+- **Er zijn heel veel avatars in Blender** (GEZIEN, Extensions): de gratis [VRM-add-on](https://extensions.blender.org/add-ons/vrm/) **355.977 downloads**, [MMD Tools](https://extensions.blender.org/add-ons/mmd-tools/) 647.521, Amarillo's VRM Toolkit 4.755 sinds aug 2026. Het publiek is groot.
+- **Een figuur van je avatar willen ze wel, maar digitaal of kant-en-klaar** (GEZIEN, BOOTH): [Digital Figure System](https://booth.pm/ja/items/7529349) ¥1.200, **758 likes** sinds okt 2025: je eigen aangepaste avatar als beeldje binnen VRChat. Een echte figuur verkoopt de avatarmaker zelf, in volle kleur: [まめふれんず フルカラー3Dプリントフィギュア](https://booth.pm/ja/items/6793369) ¥7.000, **1.454 likes** (apr 2025); [ちびノルム 3Dプリントフィギュア](https://booth.pm/ja/items/6712999) ¥2.000, 18 likes. CGWorld beschrijft hetzelfde: de avatarmaker levert de rig, een bedrijf met een kleurenprinter (Mimaki) poseert, maakt dik en print (DERDEN, link hierboven).
+- **Zelf printen doet bijna niemand** (GEZIEN): MakerWorld "vrchat avatar" 150 modellen, de bovenste zijn memes (Marcus the worm 3.037) en geen enkele avatarfiguur in de top 8; "vroid" geeft vazen (voronoi). Op ask.vrchat.com 0 vragen over printen in de top 12 (alleen de "Prints"-foto's in de game). Gumroad: geen enkel product dat een avatar printklaar maakt; het dichtstbij is een VTuber-STL van SaltSculpt met 2 beoordelingen.
+- **Op Superhive kopen VRChat-makers weinig** (GEZIEN): 30 add-ons met VRChat, VRoid, VRM of VTuber in titel of tekst; 26 op 0 tot 9, verder SpringFX 200+ (veerbotten, kans 2), RadFit 100+ (kleding, kans 13), FaceKeys 50+ en Outfit Refit 30+ (beide meshwright).
+
+### Het aanbod: de 3 sterkste
+| Product | Prijs | Verkopen of likes | Leeftijd | Wat het doet |
+|---|---|---|---|---|
+| [Pose to Print](https://superhivemarket.com/products/pose-to-print) (meshwright, Superhive) | $24 | **0 tot 9** | 29 dagen | precies dit idee: rig met kleding poseren, maat en voetstuk kiezen, één dicht printbaar stuk met echte wanden, printbaar haar, gegraveerde anime-ogen, magneetvoet |
+| [Pose to Print op BOOTH](https://booth.pm/ja/items/9089234) (Meshwright) | ¥2.450 | **3 likes** | 4 weken | dezelfde add-on, in het Japans, waar de VRChat-kopers zitten |
+| [CatPin](https://superhivemarket.com/products/catpin) (Superhive) | $30 | 500+ | 3 maanden | figuren snijden met pennen; geen avatar-functie, wel waar printers voor figuren betalen |
+
+Grote spelers: geen in Blender. Buiten Blender doen de avatarmakers het zelf met kleurenprinters (Mimaki), en dat is geen markt voor een add-on.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Pro herkent VRoid-botnamen en maakt beweegbare figuren, dat is één stap meer dan Pose to Print. Maar Pose to Print is precies dit, staat al op beide winkels (ook BOOTH, in het Japans) en verkoopt na 4 weken niets. De kopers printen zelf niet: ze willen een kleurenfiguur die een ander maakt, of een digitale. Een VRoid-avatar met losse kleding, haarkaarten en doorzichtige delen wordt met FDM in één kleur geen mooie figuur, en wij kunnen niet testprinten.
+
+### Hoe we de kopers bereiken
+Niet. VRChat-spelers kopen op BOOTH en Gumroad en praten op Discord en Reddit; daar hebben we geen account en geen naam (een BOOTH-winkel openen is een nieuw account, dat mag niet). Onze kanalen raken printers in Blender: gratis Click Joints op Extensions **522 downloads** (GEZIEN, 1 dec), YouTube ±9.400 weergaven in totaal (opdracht). Bereikbare avatar-kopers via een eigen kanaal: GOK 0.
+
+### Bouwtijd
+GOK 1 week als functie in Pro (VRoid-botnamen herkent hij al; nieuw is kleding en haar dicht maken en dikte geven). Kan binnen 2 weken, maar zonder printfoto is er niets te tonen.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals Pose to Print na 4 weken).
+- Midden: $50 (6 extra Pro-verkopen keer $12 keer 0,7 na winkelkosten).
+- Hoog: $400 (50 keer $12 keer 0,7; alleen als een VRChat-maker met bereik er een filmpje over maakt, en dat hebben wij niet in de hand).
+
+### Stopregel
+Dit idee is al onderuit: Pose to Print, hetzelfde idee voor $24 op Superhive en BOOTH, staat na 4 weken op 0 tot 9 verkopen en 3 likes. Opnieuw kijken alleen als Pose to Print op Superhive 50+ haalt of op BOOTH 100+ likes, of als VRChat zelf iets met fysieke figuren gaat doen (bijvoorbeeld de Avatar Marketplace met een printdienst).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Pose to Print mist in de lat van Pro** (`organisatie/lat/click-joints-pro.md`, grep op "pose to print" en "meshwright" geeft niets). Het is de meest directe concurrent: rig naar printbare figuur, $24 tegen onze $12, met printbaar haar, anime-ogen en een magneetvoet, en ook op BOOTH in het Japans. Gemeld aan Bram en de Afkijker.
+- meshwright bracht in 6 weken ±25 add-ons uit voor VRChat-avatars (Superhive) en staat ook op BOOTH; alleen FaceKeys 50+ en Outfit Refit 30+ verkopen. Ook op BOOTH lijkt avatarwerk in Blender niet vanzelf te lopen.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (491 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van vrm, mmd-tools, amarillos-vrm-toolkit, vertex-group-assistant en click-joints, BOOTH-zoekpagina's `booth.pm/ja/search/` en `booth.pm/ja/items/<id>.json`, Gumroad-zoek-API `gumroad.com/products/search`, MakerWorld-zoek-API `makerworld.com/api/v1/search-service/select/design2`, `ask.vrchat.com/search.json`, CGWorld-artikel (alle met curl, 1 dec ±10:25 tot 10:50 NL).
 
 ---
 
