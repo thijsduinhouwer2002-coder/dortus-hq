@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "46587721529"}, "van": "beeldmaker", "waarom": "uitslag blindtest personage r2 lezen"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "46587721529"
+  },
+  "van": "beeldmaker",
+  "waarom": "uitslag blindtest personage r2 lezen",
+  "uitslag": {
+    "run_id": 46588394072,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46588394072",
+    "gestart": "2026-12-01T06:10:21Z"
+  }
+}
