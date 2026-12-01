@@ -24,6 +24,8 @@ def verloop_pro():
     pr.inputs.use_auto_perspective = False
     pr.system.use_region_overlap = False        # paneel naast de weergave, de robot staat midden in de weergave
     ob, arm, p = figuur()
+    if os.environ.get("CJ_NAAM"):      # regisseur-44 c2 (Daan #724 M3): Engelse naam in het paneel
+        ob.name = ob.data.name = os.environ["CJ_NAAM"]
     naam = ob.name
     pr.view.ui_scale = UI
     pr.view.show_tooltips = False
