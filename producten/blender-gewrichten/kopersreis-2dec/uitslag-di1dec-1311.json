@@ -1,0 +1,631 @@
+[
+ {
+  "ingang": "1-yt-live",
+  "maat": "tel",
+  "tikken": 2,
+  "schermen": 1,
+  "stappen": [
+   {
+    "url": "https://dortus.com/yt/",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "14.25",
+     "14.25",
+     "Cyber Week",
+     "14.25"
+    ],
+    "prijs": [
+     "$14.25",
+     "$19"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+    "sale": [
+     "14.25",
+     "25% off",
+     "CYBER25",
+     "14.25",
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$14.25",
+     "$59",
+     "$44.25",
+     "$24",
+     "$18",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*xasncy*_ga*MTUzMzU0ODU4Mi4xNzk2MTI2ODIw*_ga_6LJN6D94N6*czE3OTYxMjY4MjAkbzEkZzAkdDE3OTYxMjY4MjEkajU5JGwwJGgw",
+    "sale": [
+     "14.25",
+     "CYBER25"
+    ],
+    "prijs": [
+     "US$19.00",
+     "US$14.25",
+     "US$0.00",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro, $14.25 (was $19)\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+  "koopY": 1266,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*xasncy*_ga*MTUzMzU0ODU4Mi4xNzk2MTI2ODIw*_ga_6LJN6D94N6*czE3OTYxMjY4MjAkbzEkZzAkdDE3OTYxMjY4MjEkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "1-yt-na",
+  "maat": "tel",
+  "tikken": 2,
+  "schermen": 1,
+  "stappen": [
+   {
+    "url": "http://localhost:8765/yt/",
+    "sale": [],
+    "prijs": [
+     "$19"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*1qnhv8v*_ga*NjQwMjY2MTc2LjE3OTYxMjY4MzU.*_ga_6LJN6D94N6*czE3OTYxMjY4MzUkbzEkZzAkdDE3OTYxMjY4MzYkajU5JGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro, $19\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+  "koopY": 1054,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*1qnhv8v*_ga*NjQwMjY2MTc2LjE3OTYxMjY4MzU.*_ga_6LJN6D94N6*czE3OTYxMjY4MzUkbzEkZzAkdDE3OTYxMjY4MzYkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "2-cj-live",
+  "maat": "tel",
+  "tikken": 2,
+  "schermen": 9,
+  "stappen": [
+   {
+    "url": "https://dortus.com/click-joints/",
+    "sale": [
+     "25% off",
+     "25% off"
+    ],
+    "prijs": [
+     "$19",
+     "$59"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+    "sale": [
+     "14.25",
+     "25% off",
+     "CYBER25",
+     "14.25",
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$14.25",
+     "$59",
+     "$44.25",
+     "$24",
+     "$18",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*wh6i7j*_ga*MTk2MTUxMDEwNC4xNzk2MTI2ODUy*_ga_6LJN6D94N6*czE3OTYxMjY4NTEkbzEkZzAkdDE3OTYxMjY4NTIkajU5JGwwJGgw",
+    "sale": [
+     "14.25",
+     "CYBER25"
+    ],
+    "prijs": [
+     "US$19.00",
+     "US$14.25",
+     "US$0.00",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro on Gumroad\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+  "koopY": 1266,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*wh6i7j*_ga*MTk2MTUxMDEwNC4xNzk2MTI2ODUy*_ga_6LJN6D94N6*czE3OTYxMjY4NTEkbzEkZzAkdDE3OTYxMjY4NTIkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "2-cj-na",
+  "maat": "tel",
+  "tikken": 2,
+  "schermen": 7,
+  "stappen": [
+   {
+    "url": "http://localhost:8765/click-joints/",
+    "sale": [],
+    "prijs": [
+     "$19",
+     "$59"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*w3hhkj*_ga*ODExMjc3OTMuMTc5NjEyNjg2Nw..*_ga_6LJN6D94N6*czE3OTYxMjY4NjYkbzEkZzAkdDE3OTYxMjY4NjgkajU4JGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro on Gumroad\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+  "koopY": 1054,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*w3hhkj*_ga*ODExMjc3OTMuMTc5NjEyNjg2Nw..*_ga_6LJN6D94N6*czE3OTYxMjY4NjYkbzEkZzAkdDE3OTYxMjY4NjgkajU4JGwwJGgw"
+ },
+ {
+  "ingang": "3-blender",
+  "maat": "tel",
+  "tikken": 3,
+  "schermen": 4,
+  "stappen": [
+   {
+    "url": "https://extensions.blender.org/add-ons/click-joints/",
+    "sale": [],
+    "prijs": [
+     "$5",
+     "$ 5",
+     "$ 10",
+     "$ 25",
+     "$ 50",
+     "$ 100",
+     "$ 250"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-extensions",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*1lk60h9*_ga*NDgxNjIwMTg2LjE3OTYxMjY4ODQ.*_ga_6LJN6D94N6*czE3OTYxMjY4ODQkbzEkZzAkdDE3OTYxMjY4ODUkajU5JGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Gumroad -> https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-extensions",
+  "kiesEerst": true,
+  "koopY": 1054,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*1lk60h9*_ga*NDgxNjIwMTg2LjE3OTYxMjY4ODQ.*_ga_6LJN6D94N6*czE3OTYxMjY4ODQkbzEkZzAkdDE3OTYxMjY4ODUkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "4-gumroad-gratis",
+  "maat": "tel",
+  "tikken": 3,
+  "schermen": 2,
+  "stappen": [
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-free",
+    "sale": [
+     "25% off",
+     "CYBER25"
+    ],
+    "prijs": [
+     "$0",
+     "$19"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*1yp5d3c*_ga*NzYzNzA5NzE0LjE3OTYxMjY4OTQ.*_ga_6LJN6D94N6*czE3OTYxMjY4OTQkbzEkZzEkdDE3OTYxMjY5MDQkajUwJGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "https://duinhouwer8.gumroad.com/l/click-joints-pr -> https://duinhouwer8.gumroad.com/l/click-joints-pro",
+  "kiesEerst": true,
+  "koopY": 1054,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*1yp5d3c*_ga*NzYzNzA5NzE0LjE3OTYxMjY4OTQ.*_ga_6LJN6D94N6*czE3OTYxMjY4OTQkbzEkZzEkdDE3OTYxMjY5MDQkajUwJGwwJGgw"
+ },
+ {
+  "ingang": "1-yt-live",
+  "maat": "lap",
+  "tikken": 2,
+  "schermen": 1,
+  "stappen": [
+   {
+    "url": "https://dortus.com/yt/",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "14.25",
+     "14.25",
+     "Cyber Week",
+     "14.25"
+    ],
+    "prijs": [
+     "$14.25",
+     "$19"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+    "sale": [
+     "14.25",
+     "25% off",
+     "CYBER25",
+     "14.25",
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$14.25",
+     "$59",
+     "$44.25",
+     "$24",
+     "$18",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*17wu4qi*_ga*MTczOTcyOTE3Mi4xNzk2MTI2OTE2*_ga_6LJN6D94N6*czE3OTYxMjY5MTYkbzEkZzAkdDE3OTYxMjY5MTckajU5JGwwJGgw",
+    "sale": [
+     "14.25",
+     "CYBER25"
+    ],
+    "prijs": [
+     "US$19.00",
+     "US$14.25",
+     "US$0.00",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro, $14.25 (was $19)\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+  "koopY": 1385,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*17wu4qi*_ga*MTczOTcyOTE3Mi4xNzk2MTI2OTE2*_ga_6LJN6D94N6*czE3OTYxMjY5MTYkbzEkZzAkdDE3OTYxMjY5MTckajU5JGwwJGgw"
+ },
+ {
+  "ingang": "1-yt-na",
+  "maat": "lap",
+  "tikken": 2,
+  "schermen": 1,
+  "stappen": [
+   {
+    "url": "http://localhost:8765/yt/",
+    "sale": [],
+    "prijs": [
+     "$19"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*cf93x3*_ga*ODgwNTQ3MjMwLjE3OTYxMjY5MzI.*_ga_6LJN6D94N6*czE3OTYxMjY5MzIkbzEkZzAkdDE3OTYxMjY5MzMkajU5JGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro, $19\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=youtube&utm_medium=short",
+  "koopY": 1261,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*cf93x3*_ga*ODgwNTQ3MjMwLjE3OTYxMjY5MzI.*_ga_6LJN6D94N6*czE3OTYxMjY5MzIkbzEkZzAkdDE3OTYxMjY5MzMkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "2-cj-live",
+  "maat": "lap",
+  "tikken": 2,
+  "schermen": 10,
+  "stappen": [
+   {
+    "url": "https://dortus.com/click-joints/",
+    "sale": [
+     "25% off",
+     "25% off"
+    ],
+    "prijs": [
+     "$19",
+     "$59"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+    "sale": [
+     "14.25",
+     "25% off",
+     "CYBER25",
+     "14.25",
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$14.25",
+     "$59",
+     "$44.25",
+     "$24",
+     "$18",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*3221hu*_ga*MTUxMTgyMTg1LjE3OTYxMjY5NDk.*_ga_6LJN6D94N6*czE3OTYxMjY5NDgkbzEkZzAkdDE3OTYxMjY5NDkkajU5JGwwJGgw",
+    "sale": [
+     "14.25",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "US$19.00",
+     "US$14.25",
+     "US$0.00",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro on Gumroad\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+  "koopY": 1385,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*3221hu*_ga*MTUxMTgyMTg1LjE3OTYxMjY5NDk.*_ga_6LJN6D94N6*czE3OTYxMjY5NDgkbzEkZzAkdDE3OTYxMjY5NDkkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "2-cj-na",
+  "maat": "lap",
+  "tikken": 2,
+  "schermen": 8,
+  "stappen": [
+   {
+    "url": "http://localhost:8765/click-joints/",
+    "sale": [],
+    "prijs": [
+     "$19",
+     "$59"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*14w4oqr*_ga*OTYwMjU3NDA0LjE3OTYxMjY5NjU.*_ga_6LJN6D94N6*czE3OTYxMjY5NjQkbzEkZzAkdDE3OTYxMjY5NjUkajU5JGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0"
+    ]
+   }
+  ],
+  "knop": "Get Click Joints Pro on Gumroad\n→ -> https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=dortus&utm_medium=click-joints&utm_campaign=pro",
+  "koopY": 1261,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*14w4oqr*_ga*OTYwMjU3NDA0LjE3OTYxMjY5NjU.*_ga_6LJN6D94N6*czE3OTYxMjY5NjQkbzEkZzAkdDE3OTYxMjY5NjUkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "3-blender",
+  "maat": "lap",
+  "tikken": 3,
+  "schermen": 2,
+  "stappen": [
+   {
+    "url": "https://extensions.blender.org/add-ons/click-joints/",
+    "sale": [],
+    "prijs": [
+     "$5",
+     "$ 5",
+     "$ 10",
+     "$ 25",
+     "$ 50",
+     "$ 100",
+     "$ 250"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-extensions",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*60wjfx*_ga*MTEyOTQyMDg3Ni4xNzk2MTI2OTgy*_ga_6LJN6D94N6*czE3OTYxMjY5ODIkbzEkZzAkdDE3OTYxMjY5ODMkajU5JGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "Gumroad -> https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-extensions",
+  "kiesEerst": true,
+  "koopY": 701,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*60wjfx*_ga*MTEyOTQyMDg3Ni4xNzk2MTI2OTgy*_ga_6LJN6D94N6*czE3OTYxMjY5ODIkbzEkZzAkdDE3OTYxMjY5ODMkajU5JGwwJGgw"
+ },
+ {
+  "ingang": "4-gumroad-gratis",
+  "maat": "lap",
+  "tikken": 3,
+  "schermen": 1,
+  "stappen": [
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-free",
+    "sale": [
+     "25% off",
+     "CYBER25"
+    ],
+    "prijs": [
+     "$0",
+     "$19"
+    ]
+   },
+   {
+    "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
+    "sale": [
+     "Cyber Week",
+     "25% off",
+     "CYBER25",
+     "14.25"
+    ],
+    "prijs": [
+     "$19",
+     "$59",
+     "$24",
+     "$14.25",
+     "$0"
+    ]
+   },
+   {
+    "url": "https://gumroad.com/checkout?_gl=1*1xazjgc*_ga*MTQ3OTYwOTIwMC4xNzk2MTI2OTkz*_ga_6LJN6D94N6*czE3OTYxMjY5OTIkbzEkZzEkdDE3OTYxMjcwMDMkajQ5JGwwJGgw",
+    "sale": [],
+    "prijs": [
+     "US$19",
+     "US$0",
+     "$19",
+     "$0"
+    ]
+   }
+  ],
+  "knop": "https://duinhouwer8.gumroad.com/l/click-joints-pr -> https://duinhouwer8.gumroad.com/l/click-joints-pro",
+  "kiesEerst": true,
+  "koopY": 701,
+  "koopknop": "I want this!",
+  "eind": "https://gumroad.com/checkout?_gl=1*1xazjgc*_ga*MTQ3OTYwOTIwMC4xNzk2MTI2OTkz*_ga_6LJN6D94N6*czE3OTYxMjY5OTIkbzEkZzEkdDE3OTYxMjcwMDMkajQ5JGwwJGgw"
+ }
+]

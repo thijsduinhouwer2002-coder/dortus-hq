@@ -279,3 +279,6 @@ Testblok nu in de Printables-zoek, wel 0 downloads en AI-vinkje aan (GEZIEN); #6
 
 ## 30 nov 2026 ±18:50 NL, Iris (eigen logboek): kopersreis gratis 0.1.3 naar Pro, telefoon en laptop (#677, dicht)
 Extensions geeft 0.1.3, 498 downloads, tagline met poseable, review-regel na export werkt, 0 keer Pro in Blender (GEZIEN). Kassa: 4 tikken via dortus.com (US$14.25), 3 via het Pro-blok op Extensions maar dan US$19; vanuit Blender 8 handelingen plus ±3 schermen (GEZIEN). Nieuw: #679, #680; #584 aangevuld. Verslag `producten/blender-gewrichten/kopersreis-2026-12-01.md`.
+
+## 1 dec 2026 ±13:20 NL, Iris (eigen logboek): nulmeting kopersreis Pro vóór het terugzetten van de sale (#725, open tot wo 2 dec)
+Vier ingangen tot de kassa op telefoon en laptop met Playwright, live en met de na-sale-tak droog samengevoegd: na de tak 2 tikken en US$19 via dortus.com, 3 tikken via Extensions en Gumroad gratis (geen voorkeuze), Gumroad-tekst houdt 4 salewoorden tot stap 2 (GEZIEN). Nieuw: #752 (Bram), #616 aangevuld. Verslag `producten/blender-gewrichten/kopersreis-na-sale-2dec.md`.
