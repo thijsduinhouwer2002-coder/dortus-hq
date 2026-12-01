@@ -4,6 +4,55 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 23: een beweegbare mini-me uit een 3D-scan (iemand scant zichzelf of een familielid met een telefoon of de nieuwe Bambu S1, rig via Mixamo, Click Joints Pro knipt er een beweegbare printfiguur van), als dienst of STL op bestelling via Gumroad (di 1 dec, run ±14:53 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding was nieuw bewijs: Bambu Lab bracht op 26 nov de scanner S1 uit, met een kant-en-klare stand voor het menselijk lichaam en één klik naar Bambu Studio. Een scan van een mens is precies het soort gesloten figuur dat Pro in delen knipt, en Pro leest Mixamo-rigs al (elk voorvoegsel sinds #526). De meting zegt: de vraag naar "een figuur van mezelf" bestaat, maar zit bij fysieke producten en gratis beeldjes, niet bij STL's; op de modelsites is ze onzichtbaar, op Gumroad bestaat ze niet, de S1 kost rond $1.700, en Pro haalt op een echt mensenlijf nog heupen en schouders niet.
+
+**Hoe gemeten (1 dec):**
+- Printables-API `searchPrints2`, gratis en betaald, en MakerWorld-zoek-API, 10 termen (3d scan figure, 3d scan person, scan of myself, mini me, photogrammetry figure, polycam, action figure of myself, custom figurine, self portrait figure, 3d scanned human). Lijsten: `onderzoek/zoeker/data/minime-printables-2026-12-01.tsv` (393 unieke) en `minime-makerworld-2026-12-01.tsv` (2.308 unieke), scripts `booknook-printables-script.py` en `booknook-makerworld-script.py` met deze termen.
+- Bambu-forum (Discourse, `search.json` en `/t/<id>.json`): de aankondiging van de S1 en de lanceringsdraad. Revopoint-forum, zelfde zoek-API.
+- Gumroad `products/search`, 5 termen. Reddit, Etsy en Fiverr gaven 403 op curl; de pagina van Hasbro Selfie Series laadt alleen met JavaScript, dus niet gemeten.
+
+**De vraag**
+- **Nieuwe scanner, nieuw publiek:** de aankondiging "Bambu Lab S1: 3D scanner, coming November" (12 okt) heeft 302 berichten en 19.256 weergaven; de lanceringsdraad (26 nov) 107 berichten en 1.521 weergaven in 5 dagen (GEZIEN, [forum](https://forum.bambulab.com/t/bambu-lab-s1-easy-in-hand-pro-in-every-scan/263398)). Bambu noemt "the human body" als een van de 14 vaste standen (GEZIEN, zelfde draad). Prijs: "$1700 price tag falls in the prosumer level", schrijft een gebruiker op 28 nov (DERDEN, zelfde draad); er zijn goedkopere scanners rond $650 (DERDEN, zelfde draad). Eén gebruiker schrijft "I mostly like to scan humans" (12 okt, GEZIEN). Verder gaat de draad over Mac-ondersteuning, AMD-kaarten, offline werken en onderdelen namaken; niemand vraagt naar figuren van mensen.
+- **Op de modelsites onzichtbaar:** van 393 Printables-treffers gaan er 24 over scans, samen een paar duizend downloads, bovenaan een draaiplateau (1.307) en een gescande hond (654); er staat geen enkel betaald scanmodel (GEZIEN). "Mini me" is daar vooral een hotend-luchtkanaal voor de Ender 3 (4.448). Op MakerWorld hebben 487 van 2.308 treffers "scan" of iets dergelijks in de titel, bovenaan een schedel uit een medische scan (20.697), scanplateaus en markers; figuren van mensen uit een scan haalt geen enkele boven 100, en beweegbaar zijn er 2, allebei robots (GEZIEN). Logisch: een scan van jezelf deel je niet, dus deze vraag kan je hier niet zien en ook niet bereiken.
+- **Op Gumroad bestaat ze niet:** "custom figure from photo" (179 treffers), "3d scan figure" (90), "custom action figure head" (97), "custom head sculpt" (75) geven VRChat-avatars en Blender-add-ons, geen enkele dienst of STL van een echt persoon; "figurine from photo stl" 0 treffers (GEZIEN, Gumroad-zoek-API).
+- **Waar de vraag wel zit (GOK, niet gemeten):** fysieke producten, zoals Hasbro Selfie Series (een actiefiguur met je eigen gezicht uit een telefoonscan, sinds 2022, rond $60, GOK uit eigen kennis) en Etsy-verkopers van beeldjes naar foto. Wie dat koopt, wil een geverfd figuur in een doos, geen bestand om zelf te printen.
+
+**Het aanbod**
+| Wie | Wat | Prijs | Bereik | Stand |
+|---|---|---|---|---|
+| Bambu Lab MakerLab "AI Scanner" en verwante foto-naar-3D-gereedschappen | foto naar printbaar model, op MakerWorld | gratis | in gebruik sinds 2024 (GEZIEN, forumtitels "Hole in Makerlab AI Scanner Model" 15 mei 2024 en "MakerLab AI Scanner" 12 jul 2025); aantallen niet gemeten | beeldjes, niet beweegbaar |
+| Hasbro Selfie Series | actiefiguur van Hasbro met jouw gezicht, fysiek verstuurd | rond $60 (GOK) | grote merkreeksen (Marvel Legends, Star Wars), GOK | niet gemeten (pagina alleen met JavaScript) |
+| Bambu Scan bij de S1 | 8 bewerkingsgereedschappen en één klik naar Bambu Studio, gratis bij de scanner | in de scanner van rond $1.700 (DERDEN) | nieuw, 26 nov 2026 (GEZIEN) | maakt een scan printklaar, niet beweegbaar |
+
+(GEZIEN waar vermeld.) Een dienst "beweegbare figuur van je eigen scan" als STL vond ik niet. Dat is geen gat maar een teken dat de koper niet bestaat: de grote spelers verkopen het fysiek (Hasbro) of geven het gratis weg met AI (MakerLab), en dat laatste mogen wij niet gebruiken.
+
+**Waarom wij zouden winnen**
+**Half voordeel, technisch, niet commercieel.** Pro knipt een gesloten figuur langs een rig in delen met gewrichten en leest Mixamo, en Mixamo rigt een gescande mens in A-houding vanzelf. Niemand anders levert die keten. Maar: op een echt mensenlijf (MPFB, 150 mm) vallen heupen en schouders nu nog af ("legs touch", "no room", GEZIEN in `producten/blender-gewrichten/KAART.md`, #675), en een scan heeft dezelfde verhoudingen. Daarbij is een pols op een figuur van 15 cm rond 5 mm dik (GOK: een pols van ±6 cm op 1,75 m, schaal 1:12), te dun voor een kogel; beweegbaar wordt pas goed vanaf ±25 cm. En voor wie een scanner van $1.700 koopt, is Pro van $19 zelf het product, geen dienst van ons.
+
+**Hoe we de kopers bereiken**
+Niet. Mensen met een eigen scan zijn niet te vinden op Printables of MakerWorld (ze delen hun scan niet, zie boven). Ons YouTube (±9.400 weergaven, GEZIEN in de opdracht) trekt Blender-mensen; het Bambu-forum is een nieuwe plek waar Dortus niets heeft, en plaatsen valt onder `marketing/STOP`. Een dienst op bestelling vraagt bovendien per klant contact en een betaalde opdracht via Gumroad met persoonlijke scans, dus persoonsgegevens van klanten (GOK op de moeite, maar een nieuw soort verantwoordelijkheid).
+
+**Bouwtijd**
+GOK: de keten scan, Mixamo, Pro werkt al voor een deel; heupen en schouders op een echt mensenlijf zijn een open gat in Pro (#675) van GOK 2 tot 5 dagen. Per klant daarna GOK 1 tot 2 uur (scan schoonmaken, A-houding, rig, knippen, controleren). Binnen 2 weken kan een proef, maar zonder printer weten we niet of het figuur werkt.
+
+**Verwachte opbrengst eerste 3 maanden (GOK)**
+- Laag: €0. Geen kanaal, geen zichtbare vraag op de plekken waar we staan.
+- Midden: ±€60. 3 bestellingen à $20 via één uitlegvideo op ons YouTube (bij ±9.400 weergaven in totaal een paar honderd kijkers, 1% bestelt).
+- Hoog: ±€400. Een Short "scan jezelf, print een beweegbare jij" slaat aan (50.000 weergaven), 20 bestellingen à $20; dat vraagt een geprinte figuur in beeld, die wij niet hebben.
+
+**Stopregel**
+Onderuit door drie feiten: de koper is onzichtbaar en onbereikbaar (geen enkel scanfiguur van een persoon boven 100 downloads, geen enkele dienst op Gumroad), het product dat mensen wel kopen is fysiek en geverfd (Hasbro) of gratis met AI (MakerLab), en Pro kan een echt mensenlijf nog niet heel knippen. Opnieuw alleen als de S1 binnen een paar maanden een eigen "figuur van een mens"-stroom op MakerWorld krijgt (gedeelde scans van mensen met duizenden downloads), of als Thijs een printer heeft en een geprinte beweegbare scan in beeld kan.
+
+**Wat wel bruikbaar is**
+- Voor de lat van Pro en de Regisseur: "Bambu S1-scan of telefoonscan, naar Mixamo, naar Figure from rig" is een gebruiksgeval dat geen concurrent van Pro laat zien, en de S1 is net uit. Als heupen en schouders op een mensenlijf werken (#675), is dat een uitlegvideo voor Pro, geen nieuw product.
+- Het gat uit #675 (heupen en schouders op een echt mens) raakt elk mensfiguur, ook scans en MPFB; dat is werk voor Pro, niet voor een nieuwe kans.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (`searchPrints2`, gratis en `paid:paid`), MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Bambu-forum `forum.bambulab.com/search.json`, `/t/260968.json` en `/t/263398.json`, Revopoint-forum `forum.revopoint3d.com/search.json`, Gumroad `gumroad.com/products/search`. Alles met curl gelezen op 1 dec 2026.
+
+---
+
 ## Kans 22: bordspel-inserts en -organizers (vakjesbakken die in de doos van een bestaand spel passen, plus deck boxes voor kaartspellen) als STL, gemaakt met Blender-scripts en zo nodig in bedpassende delen gesneden met Click Cuts, gratis of betaald op ons Printables-account en Gumroad (di 1 dec, run ±13:53 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: inserts zijn een van de grootste onderwerpen op de modelsites, functioneel (dus geen IP-gedoe met personages zoals bij figuren), en een vakjesbak is precies het soort maatwerk dat je met code in varianten kunt opbouwen. De meting zegt: de vraag is groot, maar volledig gratis; betaald verkoopt het vrijwel niet, er is een gratis generator met 504 sterren, en de koper is een bordspeler die wij met geen enkel kanaal bereiken.

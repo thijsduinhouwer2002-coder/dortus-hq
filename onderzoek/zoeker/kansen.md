@@ -49,6 +49,7 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Uitbreidingen voor Dummy 13 (harnassen, hoofden, wapens, standaards; groot maar gratis, betaald bijna niets) | Z2 | `kansen-2.md`, kans 21 |
 | 2 | Voortbeweging voor eigen rigs: loopcycli en procedurele looptjes voor mensen, dieren en wezens (Fauna Master Pro 1.200+ met eigen dieren; Moveset Free 1.519 downloads in 30 dagen maar betaald Moveset 0 tot 9) | Z1 | hieronder, kans 21 |
 | 2 | Bordspel-inserts en deck boxes als STL (groot maar gratis, betaald dood) | Z2 | `kansen-2.md`, kans 22 |
+| 2 | Beweegbare mini-me uit een 3D-scan (telefoon of nieuwe Bambu S1, via Mixamo en Pro) als dienst of STL (vraag onzichtbaar op modelsites, geen enkele dienst op Gumroad, Pro haalt heupen en schouders van een echt mens nog niet) | Z2 | `kansen-2.md`, kans 23 |
 | 2 | Karaktergeneratoren en lichaamsbases (Human Generator 17.500+, nieuwkomers AutoCharacters en Bodiez 900+ in 2 tot 3 mnd, gratis MPFB 361.712; verkoopt op beeldhouwkunst, geen voordeel) | Z1 | hieronder, kans 22 |
 
 ---
