@@ -383,6 +383,28 @@ func _koopbaar(k, lus, b) -> void:
 	var BORD := load("res://hol2/bord.gd")
 	ok(BORD.balk_y({"scroll": 0.0}) == 11.0 and BORD.balk_y({"scroll": 48.0}) == 3.0 and BORD.balk_y({"scroll": 5.0}) == 6.0,
 		"balk schuift mee omhoog tot 3 spelpx en blijft dan staan")
+	# #716: rand om helden en Gloop; elke kunstpixel blijft op zijn plek (anker_x en h 1 hoger, beeld 2 breder)
+	var RAND := load("res://hol2/rand.gd")
+	var inf := {"w": 17, "h": 16, "anker_x": 4}
+	var bron: Texture2D = load("res://hol2/kunst/held0.png")
+	var tr: Texture2D = RAND.maak(bron, inf)
+	var bi: Image = bron.get_image()
+	bi.decompress()
+	var ti: Image = tr.get_image()
+	var zelfde := true
+	var rand_n := 0
+	for yy in 16:
+		for xx in 17:
+			if bi.get_pixel(xx, yy).a >= 0.5 and ti.get_pixel(xx + 1, yy + 1).a < 1.0:
+				zelfde = false
+	for yy in 17:
+		for xx in 19:
+			var c: Color = ti.get_pixel(xx, yy)
+			if c.a > 0.98 and c.a < 1.0:
+				rand_n += 1
+	ok(inf.w == 19 and inf.h == 17 and inf.anker_x == 5 and tr.get_width() == 12 * 19 and zelfde and rand_n > 20,
+		"rand: beeld 19 x 17, anker 5, figuur op dezelfde plek, %d randpixels in het eerste beeld" % rand_n)
+	ok(BORD.KAART_TUIN > BORD.balk_y({"scroll": 0.0}) + 7.0, "plank: paaltjes reiken tot in het gras (#716)")
 	ok(k.voet_y(3) + 4 - 120 == 50, "op 120 spelpx schuift de rustplek na verdieping 3 naar 50 (troonvloer met luiken heel in beeld, #588)")
 
 # Punt 8b (Sanne, Daan #481): opwaarderen en Gloop groeien.

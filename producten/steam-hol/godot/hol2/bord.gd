@@ -123,11 +123,13 @@ static func teken_scherm(s) -> void:
 	var laag: CanvasItem = s.scherm_laag
 	var w: float = s.breed
 	var h: float = s.spel_h
-	# bord rechts in de tuin, met een donkere onderlegger zodat het op gras en lucht leest
+	# bord rechts in de tuin: één houten plank op twee paaltjes in het gras onder doel, stuurknop, goud en hoeden
+	# (#716, Daan #712 kan 3: de twee zwarte blokken hingen los op de lucht van het bureaublad)
 	var y := balk_y(s)
 	if true:
 		var x0 := w - 70.0
-		laag.draw_rect(Rect2(x0 - 3, y - 2, 64, 9), Color(0.08, 0.06, 0.07, 0.75))
+		var links: float = w - 96.0 - s.LUS_T.breedte(s.lus.doel())
+		plank(laag, Rect2(links, y - 2, w - 6.0 - links, 9), KAART_TUIN - roundf(s.scroll))
 		laag.draw_texture_rect_region(s.tex_tegels, Rect2(x0, y + 1, 3, 3), _rect("munt", s))
 		var x := _getal(laag, s.goud, Vector2(x0 + 5, y), GOUD)
 		var hi: Dictionary = s.info.hoeden
@@ -146,6 +148,23 @@ static func teken_scherm(s) -> void:
 		laag.draw_rect(Rect2(0, h - 1, w, 1), GOUD)
 		laag.draw_rect(Rect2(0, 0, 1, h), GOUD)
 		laag.draw_rect(Rect2(w - 1, 0, 1, h), GOUD)
+
+const KAART_TUIN := 22.0   # paaltjes tot hier (wereld-y), onderin het gras (kaart.gd TUIN)
+const HOUT := Color8(104, 70, 44)
+const HOUT_LICHT := Color8(146, 102, 62)
+const HOUT_RAND := Color8(42, 28, 22)
+
+# Houten plank met een donkere rand en een lichte bovenkant; de paaltjes gaan tot `grond` (scherm-y) en vallen weg
+# als de tuin uit beeld geschoven is (dan blijft alleen de plank, 3 spelpx onder de bovenrand).
+static func plank(laag: CanvasItem, r: Rect2, grond: float) -> void:
+	var onder: float = r.end.y
+	if grond > onder:
+		for px in [r.position.x + 5.0, r.end.x - 7.0]:
+			laag.draw_rect(Rect2(px, onder, 2, grond - onder), HOUT)
+			laag.draw_rect(Rect2(px + 1, onder, 1, grond - onder), HOUT_RAND)
+	laag.draw_rect(r, HOUT_RAND)
+	laag.draw_rect(r.grow(-1), HOUT)
+	laag.draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(r.size.x - 2, 1)), HOUT_LICHT)
 
 # Stuurknop (Sanne #401 punt 5, Daan #407 kan 1 en 2): vierkant van 12 spelpx links van het bord met een duidelijk
 # pijlkruis; bij hover staat er "STEER GLOOP (WASD)" naast. Een klik zet de besturen-stand aan of uit

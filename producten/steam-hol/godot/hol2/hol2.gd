@@ -20,6 +20,7 @@ const LUS := preload("res://hol2/lus.gd")
 const LUS_T := preload("res://hol2/lus_teken.gd")
 const TUINW := preload("res://hol2/tuinwijzer.gd")
 const SCHUIF := preload("res://hol2/schuif.gd")
+const RAND := preload("res://hol2/rand.gd")   # donkere rand en meer kleur om helden en Gloop (#716)
 const INVOER := preload("res://hol2/invoer.gd")   # schuiven, rustplek en klikvlak van de muis (#588: uit dit bestand)
 const HOOGTES := [120, 168, 216]   # Height = aantal verdiepingen (ontwerpblad punt 1, Sanne #401)
 const SOORTEN := ["held0", "held1", "held2", "dief", "bard", "heks", "ridder"]
@@ -138,6 +139,8 @@ func _ready() -> void:
 	tex_tegels = load("res://hol2/kunst/tegels.png")
 	for s in SOORTEN + ["gloop", "hoeden"]:
 		tex_fig[s] = load("res://hol2/kunst/%s.png" % s)
+		if s != "hoeden":
+			tex_fig[s] = RAND.maak(tex_fig[s], info[s])
 
 	var n_verd: int = m.n_verd
 	wereld = Node2D.new()

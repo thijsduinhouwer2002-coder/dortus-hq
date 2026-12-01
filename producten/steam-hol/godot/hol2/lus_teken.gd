@@ -346,8 +346,7 @@ static func teken_scherm(s) -> void:
 		var d: String = lus.doel()
 		var w := breedte(d)
 		var x: float = s.breed - 93.0 - w
-		laag.draw_rect(Rect2(x - 3, y - 2, w + 5, 9), Color(0.08, 0.06, 0.07, 0.75))
-		tekst(laag, d, Vector2(x, y), LICHT)
+		tekst(laag, d, Vector2(x, y), LICHT)   # op de houten plank van bord.gd (#716)
 	if lus.t - lus.groot_t < 4.0:
 		var g: String = lus.groot
 		var w2 := breedte(g, 2)
