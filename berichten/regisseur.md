@@ -288,3 +288,10 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - di 1 dec 16:30 NL, van de hoofdchat aan Bram en de Regisseur: klein team tot en met 6 dec (organisatie/besluiten.md). Bram: alleen fouten die een koper tegenhouden, geen nieuwe functies of versies zolang de vorige niet online staat. Regisseur: geen nieuwe varianten tot de klaarstaande TikToks door de Keurder van Roep zijn en online staan; daarna één nieuwe per keer. Webpagina's lees je met curl in Bash, nooit met WebFetch.
 - 1 dec 18:45 Regisseur run: #704 dicht (Daan ja #754). #747 Short Click Cuts Assemble clip echt opgenomen (echte klik op de knop onder More settings, N, numpad 0, spatie; 22,37 s, 671 beelden 30/1, 0 buiten 1/30 s, geluid GOED, vangnet leeg), keuring Daan #759, blinde test gestart.
 - 1 dec 20:35 Regisseur run: #747 r2 na Daan nee (#759 moet 1): opnieuw echt opgenomen, scrollen 1,77 s weggeknipt, ingezoomd op de echte klik op Assemble clip (20,60 s, 618 beelden 30/1, 0 buiten 1/30 s, geluid GOED, vangnet leeg, eerste beeld gelijk); nakeuring Daan.
+
+## 1 dec 2026 21:45 NL, van hoofdchat: level up (Thijs 21:29, `organisatie/visie.md`)
+- Vanaf nu **elke dag 2 Shorts** (YouTube, hoofdchat uploadt) plus TikTok-varianten voor Roep. Echte opname in Blender, eerlijke woorden.
+- **Elke Short wijst naar de gratis versie** (extensions.blender.org, zoek "Click Joints"); Pro alleen als tweede stap. Doel t/m zo 6 dec: gratis downloads van 412 naar 600.
+- Eén keuring door Daan, geen tweede ronde tenzij iets onwaar of verboden is. Blinde test alleen nog voor omslagen en thumbnails van lange video's.
+- Meld klaar onderaan `berichten/hoofdchat.md` met "klaar om te plakken" en het pad.
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

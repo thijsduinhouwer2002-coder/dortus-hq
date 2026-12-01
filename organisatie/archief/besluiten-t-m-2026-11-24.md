@@ -248,3 +248,7 @@
 - 30 nov 08:05, hoofdmanager (Thijs 08:05: "Ja hoofdchat elk uur"): geplande taak "Hoofdchat - uurronde: plaatsen en versturen" elk uur op :02. Plaatsen en versturen gaat nu elk uur in plaats van 4 keer per dag. Werkt pas met Chrome op de HP als Thijs bij die taak "Require this computer" aanzet.
 - 30 nov 16:45, Thijs ("ja sprint"): **Zoeker aan.** Sprint van 2 dagen, elke 2 uur één kans goed uitgezocht, alleen voortbouwend op Blender, rigs, 3D-printen en onze winkels. Tegen wo 2 dec 20:00 een top 3. Daarna eens per dag. Hij bouwt niets: woensdagavond kiezen we, naast de meting van Pro. Opdracht: `onderzoek/zoeker/opdracht.md`.
 - 30 nov 20:49, Thijs: **uurronde uit, rondes in de hoofdchat zelf** om 00:00, 04:00, 10:00, 14:00, 17:00 en 20:00 (laatste meter). Reden: de uurronde op de HP verloor de repo door "Vereist deze computer" en leverde niets op; de hoofdchat heeft repo, Chrome op de HP en de kennis van de dag. Elke ronde zet zichzelf voor de volgende dag opnieuw (send_later). Per ronde: plaatsen, plakken en mails binnen de vaste ja (hooguit 10 per dag t/m wo 2 dec).
+
+## Verplaatst 1 dec 21:45 (sale voorbij)
+- Sale: Gumroad CYBER25 vr 27 nov t/m di 1 dec; Superhive Cyber Sale 35% vr 27 nov t/m wo 2 dec. Gumroad-cover met "-25%"-sticker alleen in de saleweek. (24 nov 19:45; 19 nov 13:45)
+- 25 nov 21:40, Thijs: Verspreider weer aan voor de saleweek (vr 27 nov t/m di 1 dec), alleen gratis plekken, trig_01RYkT7nL421kFjxNUDkKgsk elke 3 uur op :53. Daan keurt elk uur, Iris elke 2 uur (hoofdchat 21:34, de wachtrij zat bij het keuren).

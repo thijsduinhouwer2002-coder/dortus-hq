@@ -25,7 +25,6 @@
 ## Producten
 **Click Joints Pro (Blender, hoofdproduct, verdient nu)**
 - Prijzen: Gumroad $19 Personal, $24 Supporter, $59 Studio. Superhive $12 en $45 tot de sale voorbij is, op wo 2 dec naar $19 en $59 (herinnering staat). Lite $3 op Superhive. (19 nov; 24 nov 09:28; 23 nov 10:45)
-- Sale: Gumroad CYBER25 vr 27 nov t/m di 1 dec; Superhive Cyber Sale 35% vr 27 nov t/m wo 2 dec. Gumroad-cover met "-25%"-sticker alleen in de saleweek. (24 nov 19:45; 19 nov 13:45)
 - Cover: de tekenpop die uit elkaar spat (blinde test 24 nov: plek 2 bij beide rechters, Cleave wint). Doel: plek 1 met een gedetailleerd personage en tekst op de nieuwe beelden. (24 nov 08:15, 21:00)
 - Gratis versie op extensions.blender.org: geen verwijzing naar Pro in Blender zelf (regels 6.1 en 6.3), alleen via dortus.com, README en Gumroad. (20 nov 14:05)
 - Betaalde builds nooit als download in een openbare release. (15 nov)
@@ -84,7 +83,6 @@
 ## Nieuwe besluiten (vanaf 24 nov 2026 22:00)
 
 - 25 nov 12:45, hoofdmanager: **prijsstap Superhive naar $19 en $59 op do 3 dec, niet wo 2 dec.** Reden: de Superhive-sale loopt t/m wo 2 dec (regel 28) en regel 27 zegt zelf "tot de sale voorbij is"; anders klopt de saletekst niet (moet van Daan, #65). De herinnering van de hoofdchat schuift mee.
-- 25 nov 21:40, Thijs: Verspreider weer aan voor de saleweek (vr 27 nov t/m di 1 dec), alleen gratis plekken, trig_01RYkT7nL421kFjxNUDkKgsk elke 3 uur op :53. Daan keurt elk uur, Iris elke 2 uur (hoofdchat 21:34, de wachtrij zat bij het keuren).
 - 25 nov 22:01, Thijs eens met hoofdchat: Garmin krijgt geen marketingtijd (Ebb $2,99, weinig geld per verkoop; het Garmin-forum bereikt vooral ontwikkelaars). Showcase-bericht staat, r/Garmin plaatst Thijs eventueel zelf. Inzet blijft Blender (`organisatie/plan-tot-half-december.md`). Kerstronde 1 dec alleen als Ebb door de blinde test komt.
 - 25 nov 22:03, Thijs: **Click Cuts introprijs $19 tot en met 14 dec** (ja). Vaste prijs daarna op basis van verkoop.
 - 25 nov 22:03, Thijs: de hoofdchat mag altijd naar main van repo dortus (dortus.com) pushen. De automatische toestemmingscontrole weigert dat toch; daarom gaat het via een pull request die Thijs met één klik samenvoegt (eerste: dortus PR #128, gekeurde Fit test strip, direct-zip en gidsen 2 en 3).
@@ -126,3 +124,4 @@
 - 1 dec 08:46 (Thijs): de Pro-alinea op de Extensions-pagina van de gratis Click Joints blijft staan, ondanks het risico onder regel 6.2 van de voorwaarden. Niet opnieuw vragen; wel melden als een moderator er iets over zegt.
 - 1 dec 16:28 (Thijs, in de chat, op voorstel hoofdchat): **klein team tot en met zo 6 dec.** Aan: hoofdchat (elke 2 uur), Daan (elke 2 uur), Regisseur (elke 2 uur), Bram (elke 2 uur, alleen fouten die een koper tegenhouden), Meter (1x per dag). Uit: Zoekers, Sanne, Olaf, Mila, Iris, Afkijker, Beeldmaker, Productbouwer, hoofdmanager. Regel: geen nieuwe versie zolang de vorige niet online staat en gemeten is. Reden: verbruik bijna op (5%), en zonder kapitein kwam er 5 uur lang niets naar buiten terwijl er wel 50 commits werden gemaakt.
 - 1 dec 17:18 (Thijs): **spreiden met dezelfde motor, route B start wo 2 dec 21:00** (als er credits zijn): een product voor printers zonder Blender op basis van onze code voor gewrichten, speling en splitsen. De Afkijker onderzoekt vooraf (#757); de hoofdchat kiest om 21:00 het beste idee en legt het voor. Click Joints blijft ernaast lopen.
+- 1 dec 21:29, Thijs: **level up** ("nieuwe ideeen nieuwe platformen betere marketing, meer strijden een betere visie", "ja alles" op aanpak, idee en team). Uitwerking hoofdchat: `organisatie/visie.md` (gratis versie groot, elke uiting naar de gratis versie, gratis Click Joints op Gumroad en BlenderKit, 2 Shorts per dag, één keuring per Short of post, weekdoel 600 gratis downloads en eerste eigen verkoop t/m 6 dec). Gaat voor oudere plannen waar het botst.
