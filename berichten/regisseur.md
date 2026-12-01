@@ -273,3 +273,4 @@ Tabel bovenaan `organisatie/meten/wat-werkt.md`. Weergaven na ±48 uur (GEZIEN, 
 **Maak meer van:** Shorts met een korte vraag over één probleem dat je vóór het printen ziet (recept lcUBuWMaJ_A), met de Pro-functie in het laatste beeld zoals in zvXOQ5GpgF4. Concrete belofte ("10 printable parts") werkt beter dan "one button".
 Het lek tussen gratis en Pro zit op dortus.com: 39 bezoeken op /click-joints en /yt sinds 30 nov, 1 klik naar Pro, 0 op een koopknop, 2 op gratis (GEZIEN, Amami).
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+- 1 dec 09:20 Regisseur run: #704 blinde tests b3, c2, d2 en pro-tiktok-zonder-sale alle GESLAAGD (Gemini 1,0; c2 na een 503 opnieuw); d3 Daan ja 8 (#732); 5 wachtrij-md's op klaar om in te plannen, gemeld in hoofdchat.md. Stand 3 van 6 varianten; volgende: e, scharnier-Short 115°.

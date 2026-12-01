@@ -1,6 +1,6 @@
 # TikTok hook-variant b3: pro-rig-naar-figuur (vrije dag, na blinde test)
 
-- status: Daan ja 8 (#721, op b2; b3 is b2 met zijn kan-punt: 0,5 s eerder geknipt, geen paneel met 'No joint yet'). Wacht alleen op de blinde test van het eerste beeld (`commercie/filmpjes/regisseur-44/blindtest-set-hook-b3.json`, start na 09:00 NL). Niet plaatsen zonder GESLAAGD.
+- status: KLAAR OM IN TE PLANNEN. Daan ja 8 (#721, op b2; b3 is b2 met zijn kan-punt). Eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/tiktok-hook-b3-2026-12-01-0902.md`).
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
