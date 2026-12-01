@@ -53,3 +53,4 @@ Volgorde, één ding tegelijk:
 2. **Kern losmaken** uit het Blender-add-on (Bram), met tests: zelfde uitkomst als nu.
 3. **Webtool** op de Click Joints-site (STL erin, gewrichten met eindstop en speling per printer, STL eruit): werkt voor elke printer, elk programma, elk land. Teksten in meerdere talen.
 4. **Fusion-add-in** (Autodesk App Store), daarna de volgende programma's.
+Uitgewerkt onderzoek (wo 2 dec ±00:00, 4 agents plus controle): `onderzoek/overal/0-advies.md` (lees dit eerst bij de sessie van wo 21:00).
