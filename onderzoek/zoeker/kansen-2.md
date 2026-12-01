@@ -4,6 +4,57 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 15: een printbare tekenpop voor tekenaars (beweegbare houten ledenpop als STL, in meerdere lichaamstypes, plus losse poseerhanden), gemaakt met Click Joints Pro en verkocht op Gumroad (di 1 dec, run ±06:53 NL)
+
+**Cijfer: 3 van 10.** Nee. Aanleiding: in de lijst van alle betaalde Printables-modellen op makes (bijvangst kans 12) staat op plek 2 PAM (Poseable Artist's Model) van soozafone, een tekenpop. Een tekenpop is een gewone, al eeuwen gekochte gebruikspop (de houten ledenpop, Body-kun), en het is precies wat Click Joints Pro doet: een mens in beweegbare delen knippen. Nagekeken: niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of eerdere kansen hier (grep op mannequin, ledenpop, tekenpop, PAM, drawing reference: alleen PAM als regel in de bijvangst van kans 12 en kans 1). De meting: printbare tekenpoppen worden gewild, maar bijna alleen gratis. Op MakerWorld staan vier tekenpoppen met samen 15.263 downloads, allemaal gratis; op Printables is PAM de enige betaalde met kopers (86 beoordelingen in 21 maanden), bij een maker met 25.048 volgers. Andere lichaamstypes (vrouw, breed, gespierd) bestaan al gratis als Dummy 13-remix. Wij hebben geen tekenaars als publiek en geen printfoto's.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±06:53 tot 07:05 NL)
+- Printables-API `searchPrints2`, gratis en betaald, 19 zoektermen (mannequin, manikin, posable, poseable, artist model, articulated hand, hand model, anatomy, body kun, drawing reference en meer): 1.609 modellen, waarvan 111 met een tekenpop, paspop of hand in de naam. `onderzoek/zoeker/data/tekenpop-printables-2026-12-01.tsv`, script `tekenpop-printables-script.py`. Daarna per model `print(id)` voor beoordelingen.
+- MakerWorld zoek-API, 12 termen: 2.056 modellen met tekenpop, paspop, poseerhand of vrouwelijke Dummy 13 in de naam. `tekenpop-makerworld-2026-12-01.tsv`, script `tekenpop-makerworld-script.py`; details van de vier tekenpoppen via `design-service/design/<id>`.
+- Thangs zoek-API (7 termen, 1.519 modellen, 186 met een treffer in de naam) en Gumroad Discover (8 termen).
+- Reddit gaf 403, Etsy en Cults3D niet gemeten (gaven eerder 403). De vraag van tekenaars zonder printer meet ik dus niet.
+
+### De vraag
+- **Gratis gewild, betaald dun.** MakerWorld, de vier tekenpoppen (GEZIEN): Manne, Articulated Art Reference Figure (Entropy, nov 2025) 7.709 downloads, 3.210 prints, 416 reacties; PLA-Boy 1.0, Posable Artist Dummy (Timberlake Creations, jan 2026) 4.479 en 1.527 prints, daarna versie 2.0 (544) en 3; FlexBuddy, Artistic Pose Mannequin (jul 2025) 2.531; samen 15.263. Alle vier gratis; drie zijn MakerWorld-exclusief (punten, geen verkoop).
+- **Poseerhanden zijn groter** (GEZIEN): MakerWorld Articulated Hand (MingGY) 48.216 downloads en 29.813 prints, Optimus Gen3 Articulated Hand 15.331, Articulated Hand MkII 12.201; Printables Print in Place Fully Articulated Skeleton Hand (KOGI3D) 27.883, Poseable Robot Hand 18.215, Poseable articulated hand model (Michael Wycoff) 9.400. Allemaal gratis; ze worden gekocht als speelgoed en fidget, niet als tekenhulp.
+- **Betaald op Printables** (GEZIEN): PAM ($6,30, feb 2025) 85 makes, 86 beoordelingen (4,57), 2.340 likes. Verder: een vrouwelijke tekenpop van 3DgarageWarriors ($5, mei 2024) 0 makes en 1 beoordeling, een Asaro-hoofd voor tekenaars ($6, jul 2024) 0 en 0, Articulated Skeleton Hand van Jopek Design (Club) 34 likes. Beoordelen kan alleen na kopen, dus PAM heeft minstens 86 kopers; met 1 op 10 tot 1 op 30 (GOK, zoals `voorstellen/printables.md`) ±860 tot 2.600.
+- **Gumroad en Thangs:** geen enkele printbare tekenpop met een beoordeling. Op Gumroad zoeken tekenaars digitaal: JustSketchMe Pro (poseer-app) 151 beoordelingen, ANASTOMIA 116 (GEZIEN). Op Thangs geen tekenpop in de top 25.
+
+### Het aanbod (de 3 sterkste)
+1. **PAM van soozafone (Lucky 13 Toys)**: $6,30 op Printables, 86 beoordelingen, sinds feb 2025; de maker van Dummy 13 met 25.048 volgers en printfoto's (GEZIEN).
+2. **Manne van Entropy**: gratis op MakerWorld, 7.709 downloads, magneetjes in voeten en handen, 3.113 volgers (GEZIEN).
+3. **PLA-Boy van Timberlake Creations**: gratis op MakerWorld, 4.479 downloads, drie versies in tien dagen, 19.579 volgers (GEZIEN).
+
+Daarbij de gratis Dummy 13-wereld zelf, met vrouwelijke en brede varianten: Dummy 13 MALE/FEMALE 9.470 downloads, Lady Dummy 13 2.589, Female body set (12 varianten) 627 (GEZIEN, MakerWorld). En buiten printen de houten ledenpop en Body-kun in elke winkel (geen cijfer).
+
+### Waarom wij zouden winnen
+Geen voordeel. Het enige wat wij sneller kunnen dan de rest is varianten maken (lichaamstypes, schalen, losse handen) met Click Joints Pro. Maar die varianten bestaan al gratis als remix, en wie betaalt kiest voor een maker met printfoto's en makes (PAM). Wij kunnen niet laten zien dat onze pop goed staat en niet omvalt, want we printen niet.
+
+### Hoe we de kopers bereiken
+- Tekenaars bereiken we niet: geen kanaal. YouTube ±9.400 weergaven in totaal, gericht op Blender-gebruikers, niet op tekenaars of printers (GEZIEN in de lat).
+- Printables: level 1, 0 volgers, 3 modellen, samen 1 download (GEZIEN 1 dec, kans 14). Gumroad: geen eigen publiek voor STL (kans 1).
+- Marketing ligt stil (`marketing/STOP`). Zelfs met marketing: PAM verkoopt dankzij 25.048 volgers; met ±1% van de volgers als koper (kans 14, GOK) hebben wij die niet.
+
+### Bouwtijd (GOK)
+Een realistische basisfiguur (vrije of eigen mesh) door Click Joints Pro, in 3 lichaamstypes plus 2 handen, renders en tekst: ±1 week. Kan binnen 2 weken. Of de pop zonder testprint goed blijft staan, weten we niet; dat is het echte werk.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals de vrouwelijke tekenpop en het Asaro-hoofd op Printables: 0 makes in ruim 2 jaar).
+- Midden: ±$40 (10 verkopen à $5, netto ±$4 na Gumroad).
+- Hoog: ±$270 (60 verkopen à $5, netto ±$4,50; dat is in 3 maanden ±70% van wat PAM in 21 maanden minstens verkocht, zonder publiek niet te verwachten).
+
+### Stopregel
+Dood zolang Manne en PLA-Boy gratis bijgewerkt worden en PAM de enige betaalde tekenpop met kopers is. Alleen opnieuw bekijken als (a) een betaalde tekenpop van een maker zonder groot publiek 20+ makes of beoordelingen haalt (zelfde scripts, eind februari 2027), of (b) Dortus een testprint met foto's krijgt.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Tekenaars kopen digitaal:** JustSketchMe Pro 151 beoordelingen op Gumroad. Wie ooit een poseerhulp wil maken, moet bij apps kijken, niet bij STL.
+- **Poseerhanden zijn het grootste beweegbare printonderwerp buiten Dummy 13** (MakerWorld 48.216 downloads voor één hand). Mooi testobject voor de etalage of een filmpje van Click Joints Pro (idee, niet getoetst).
+- PLA-Boy laat zien hoe makers op MakerWorld bereik halen: drie versies in tien dagen en een lange rij tags (Dummy 13, artists manikin, wooden mannequin). Die tagkeuze is ook bruikbaar als we ooit gratis modellen plaatsen.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (`searchPrints2`, `print`), [PAM op Printables](https://www.printables.com/model/1189615), MakerWorld `makerworld.com/api/v1/search-service/select/design2` en `design-service/design/<id>` ([Manne](https://makerworld.com/en/models/1982486), [PLA-Boy](https://makerworld.com/en/models/2248251), [FlexBuddy](https://makerworld.com/en/models/1628578)), Thangs `thangs.com/api/models/v3/search-by-text`, Gumroad `gumroad.com/products/search`; alles met curl, di 1 dec ±06:53 tot 07:05 NL. Reddit gaf 403.
+
+---
+
 ## Kans 14: een Printables Club (maandabonnement op Printables zelf, waar ons account al staat) met beweegbare figuren uit Click Joints Pro, eerst voor leden en een maand later gratis, zoals Lucky 13 met Carbon 13 (di 1 dec, run ±05:55 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: Patreon hebben we niet (kans 4), maar Printables heeft sinds aug 2023 een eigen abonnement per maker, de Club ($3 tot $100 per maand, 10% afdracht, geen maandbedrag). Ons account staat er al, dus geen nieuw platform. De meting zegt nee: de hele Club-markt op Printables is klein. Bij de 886 makers achter alle betaalde modellen die ik kon ophalen hebben 147 een Club met leden, **samen 4.270 leden**, mediaan 9 per Club; de grootste heeft 382 (op Patreon heeft één flexi-maker al 7.389). Clubs groeien alleen bij makers met duizenden volgers: leden zijn mediaan 1,1% van de volgers. Ons account heeft level 1, 0 volgers en 1 download, en een Club openen kan pas vanaf level 18 (of met een portfolio dat Prusa moet goedkeuren). Daarbovenop moet Thijs uitbetaling via Stripe koppelen en voorwaarden accepteren, en we kunnen niet printen.
