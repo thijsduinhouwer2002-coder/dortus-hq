@@ -150,8 +150,11 @@ def dichte_kopie(context, delen, voxel, naam):
     voxel = veilige_voxel(basis, voxel)
     me = _remesh(context, basis, naar, bron.name, voxel)
     from .gewricht import solver_naam  # hier, want gewricht importeert gesloten
-    if len(delen) > 1 and solver_naam() == "EXACT" and len(me.polygons) > MAX_VLAKKEN_EXACT:
-        # Vlakken gaan met 1 / voxel²; 5% extra zodat het in één keer onder de grens komt.
+    # Daan #758 kan 1: hooguit 3 keer, want één grotere voxel komt niet altijd onder de grens.
+    for _ in range(3):
+        if not (len(delen) > 1 and solver_naam() == "EXACT" and len(me.polygons) > MAX_VLAKKEN_EXACT):
+            break
+        # Vlakken gaan met 1 / voxel²; 5% extra zodat het meestal in één keer onder de grens komt.
         voxel *= (len(me.polygons) / MAX_VLAKKEN_EXACT) ** 0.5 * 1.05
         bpy.data.meshes.remove(me)
         me = _remesh(context, basis, naar, bron.name, voxel)

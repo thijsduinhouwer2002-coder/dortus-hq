@@ -68,6 +68,7 @@ for n in namen:
 # begrenst de voxels op 600 langs de langste zijde (mens van 1,7 m liep vol). Nergens de betaalde versie.
 # Opnieuw 1 dec avond (Bram, Daan #755 moet 1): gesloten.py houdt met de Exact-solver (Blender 4.2) en meer delen hooguit 120.000 vlakken
 # na de remesh (1,7 m liep in 4.2 nog vol). Nergens de betaalde versie.
+# Opnieuw 1 dec nacht (Bram, Daan #758 kan 1): die grotere voxel wordt nu hooguit 3 keer geprobeerd in plaats van 1 keer. Nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
@@ -75,7 +76,7 @@ GEKEURD = {
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
-    "gesloten.py": "6a92c3ed842a829c0e347012d8558a649fea918ee1a42bdfae1995b1acf14a7e",
+    "gesloten.py": "029dee45cfd862da9b18f1884e26966f4a37c600ecdc863d22ae91ef129827da",
     "een_lid.py": "354b26d7ddf7e4fc3b44e95e1f8498bf7861700123bba5d34f9841d24d0f1f2a",
     "gewricht.py": "4762e9be3bda78faf36794fca1207798a47723829e7c9ec13d1c07444d202ce5",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
