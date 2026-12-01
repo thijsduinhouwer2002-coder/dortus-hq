@@ -1,1 +1,11 @@
-{"workflow": "scorebord.yml", "invoer": {}, "van": "meter", "waarom": "ochtendmeting di 1 dec, issue 697"}
+{
+  "workflow": "scorebord.yml",
+  "invoer": {},
+  "van": "meter",
+  "waarom": "ochtendmeting di 1 dec, issue 697",
+  "uitslag": {
+    "run_id": 46600164766,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46600164766",
+    "gestart": "2026-12-01T07:39:35Z"
+  }
+}
