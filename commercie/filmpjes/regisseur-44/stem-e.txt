@@ -1,0 +1,6 @@
+1. Want a knee that stops at 115 degrees?
+2. It bends to 115 and stops there.
+3. Past the stop? Red shows where the parts hit.
+4. One click on 115: a hinge with an end stop.
+5. Print the Fit test strip first: every printer is different.
+6. Click Joints Pro, add-on for Blender.

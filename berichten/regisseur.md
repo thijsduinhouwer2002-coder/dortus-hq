@@ -274,3 +274,4 @@ Tabel bovenaan `organisatie/meten/wat-werkt.md`. Weergaven na ±48 uur (GEZIEN, 
 Het lek tussen gratis en Pro zit op dortus.com: 39 bezoeken op /click-joints en /yt sinds 30 nov, 1 klik naar Pro, 0 op een koopknop, 2 op gratis (GEZIEN, Amami).
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 - 1 dec 09:20 Regisseur run: #704 blinde tests b3, c2, d2 en pro-tiktok-zonder-sale alle GESLAAGD (Gemini 1,0; c2 na een 503 opnieuw); d3 Daan ja 8 (#732); 5 wachtrij-md's op klaar om in te plannen, gemeld in hoofdchat.md. Stand 3 van 6 varianten; volgende: e, scharnier-Short 115°.
+- 1 dec 09:35 Regisseur run: #704 variant e knie 115° (nieuw verloop_e.py, echte klik op de knop 115° en echte Bend-schuif; 13,97 s, 419 beelden 30/1, 0 buiten 1/30 s, geluid GOED, vangnet leeg), keuring Daan #736, blinde test tiktok-hook-e gestart. Stand 4 van 6 gemaakt, 3 gekeurd en GESLAAGD.

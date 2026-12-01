@@ -1,0 +1,144 @@
+{
+ "uitleg": "Variant e (#704): de scharnier-Short met eindstop 115 graden (WqgDSDL5twg), patroon 3 uit marketing/hooks-onderzoek.md (vraag aan de kijker, het getal en de beweging in beeld 0). Echte opname verloop_e.py: houten been, echte klik op de knop 115 graden, echte Bend-schuif tot de stop en voorbij. Tijden zijn delen uit film.json; zoom [t, midden x, midden y, breedte] in schermpixels.",
+ "stukken": [
+  {
+   "naam": "hook: knie buigt al, stopt op 115, voorbij is rood",
+   "van": "schuif",
+   "van_plus": 0.3,
+   "tot": "rood",
+   "tot_plus": 0.95,
+   "zoom": [
+    [
+     0,
+     312,
+     930,
+     600
+    ],
+    [
+     3.75,
+     316,
+     930,
+     628
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.6,
+     "regels": [
+      "Want a knee that",
+      "stops at 115°?"
+     ],
+     "g": 88,
+     "y": 330,
+     "geel": [
+      1
+     ]
+    },
+    {
+     "van": 1.6,
+     "tot": 2.6,
+     "regels": [
+      "It bends to 115°",
+      "and stops there"
+     ],
+     "g": 84,
+     "y": 330,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 2.6,
+     "tot": 3.75,
+     "regels": [
+      "Past the stop?",
+      "Red shows where it hits"
+     ],
+     "g": 80,
+     "y": 330,
+     "geel": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "zo: echte klik op 115 graden in het paneel",
+   "van": "start",
+   "van_plus": 0.0,
+   "tot": "klik",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.0,
+     600,
+     860,
+     860
+    ],
+    [
+     2.5,
+     600,
+     860,
+     860
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 2.5,
+     "regels": [
+      "One click on 115°:",
+      "a hinge with an end stop"
+     ],
+     "g": 70,
+     "y": 1640,
+     "geel": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "terug naar 0, Fit test-zin",
+   "van": "rood",
+   "van_plus": 0.95,
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     316,
+     930,
+     628
+    ],
+    [
+     1.6,
+     540,
+     960,
+     1080
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 3.2,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 1640,
+     "geel": [
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
