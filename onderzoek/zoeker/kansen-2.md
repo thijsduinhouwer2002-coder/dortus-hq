@@ -4,6 +4,62 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 13: gesplitste versies van grote populaire modellen voor kleine printers (A1 mini, Prusa Mini, Ender 3), gemaakt met Click Cuts en gratis of betaald op ons Printables-account (di 1 dec, run ±04:55 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: wie een kleine printer heeft, kan grote modellen (helmen, lampen, beelden, standaards) niet in één keer printen. Wij hebben Click Cuts, dus wij kunnen van grote, vrij gelicenseerde modellen een "split for small printers"-remix maken en die op ons Printables-account zetten, betaald of als lokker voor Click Cuts ($19). De meting zegt nee: de vraag is klein (25 van 39.995 reacties onder 200 grote modellen gaan over een te klein bed, en de helft daarvan loste het zelf op in de slicer), gesplitste remixen halen weinig (mediaan 31 downloads, de beste 391 in 4 jaar), betaald bestaat dit niet, en de meeste grote modellen hebben een licentie zonder handel (NC), dus verkopen mag niet eens.
+
+Waarom deze kans: kans 3 keek naar Click Cuts als webtool en kans 7 naar al gesneden cosplayhelmen. Nieuw is de vraag of een losse "kleine-printerversie" van bestaande grote modellen een eigen markt is (op Printables zoeken: 5.059 modellen), en het eerste getal van hoe vaak mensen in reacties om een gesplitste versie vragen. De bijvangst van kans 12 ("past op een klein bed" verkoopt bij een ATX-kast, 28 makes) gaf het zetje. grep op a1 mini, klein bed, small bed en split version in `onderzoek/`: niets eerder.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±04:30 tot 05:05 NL)
+- Printables-API `searchPrints2`, gratis en betaald, 12 zinnen (a1 mini version, split version, split for smaller printer, 180mm bed, split remix en meer) plus de volle lijst voor split (2.572), a1 mini (633), a1mini (993), smaller bed, in parts en segmented: 5.059 unieke modellen. Daaruit met de naam gefilterd: 177 "A1 mini"-versies en 432 gesplitste versies (zonder splitters, split rings, split-flap en toetsenborden). Lijst: `onderzoek/zoeker/data/printables-gesplitste-versies-2026-12-01.tsv`, script `printables-gesplitst-zoek-script.py`.
+- Reacties: de 200 meest gedownloade modellen met reacties uit 16 zoekwoorden voor grote prints (helmet, lamp, vase, planter, dragon, sword, mask, bust, statue, life size, shelf, box, stand, cosplay, organizer, terrain), samen 5.019.140 downloads en 39.995 reacties. Gezocht op split, bed, printer, a1 mini, ender, too big, doesn't fit en meer; 704 ruwe treffers, 77 die een printer of bed én snijden of passen noemen (`printables-reacties-bedmaat-2026-12-01.tsv`, script `printables-reacties-bedmaat-script.py`). Die 77 heb ik een voor een gelezen.
+- MakerWorld-zoek-API voor split for a1 mini (2.027 treffers): de top 50 is vooral Y-splitters voor filament, geen gesplitste modellen. Niet verder geteld.
+
+### De vraag
+- **Klein.** Van de 77 gelezen reacties gaan er 25 echt over een te klein bed (GEZIEN). Dat is 0,06% van de 39.995 reacties.
+- **De helft lost het zelf op:** 8 sneden het model zelf in de slicer ("Cut the long version in half with the slicer to fit my prusa mini. Worked perfectly", Ikea Skadis Shelf, 20 jul 2025), 5 schaalden het kleiner, 1 paste het bestand zelf aan. 4 klaagden zonder oplossing ("noooo im so sad it doesnt fit on my printer", Clone trooper-helm, 28 mei 2024) (GEZIEN).
+- **Echte vragen om een gesplitste versie: 6** in 6 jaar, bij 200 modellen met 5 miljoen downloads. Voorbeelden: "can you make a helmet in 2 or 3 parts? I really want to print but it wont fit!" (Mandalorian, 13 okt 2024), "Anyone able to remix a version of the base printable in 2 pieces?" (Incastro, 13 dec 2025), "hoping you will make some Prusa Mini compatible ones" (Solar System Lithophane, 18 dec 2024) (GEZIEN).
+- **Wat er al staat:** 432 gesplitste versies, samen 79.938 downloads, mediaan 45,5; 2026: 93 nieuwe, mediaan 23 (GEZIEN). Maar de toppers zijn gesplitst voor kleuren of minder steun, niet voor bedmaat: Voron Canopy Top Hat 14.392, Samurai Mask "split for multiple colors" 10.321 (GEZIEN). Alleen de versies die zeggen dat ze voor een klein bed of een kleine printer zijn: 145 stuks, samen 8.940 downloads, mediaan 31, 2026 mediaan 15,5 (GEZIEN). Ter vergelijking: alle 1.401 modellen uit 2026 in de zoekset hebben mediaan 12.
+- **Betaald:** bij 12 zoekzinnen 2 betaalde treffers, geen enkele gesplitste versie voor een klein bed met makes (GEZIEN).
+- De 177 "A1 mini"-modellen zijn bijna allemaal onderdelen vóór de printer zelf (afvalbakje, gereedschapskist, spoel); 127 in de categorie 3D Printers (GEZIEN). Geen markt voor "A1 mini-versies" van figuren of beelden.
+
+### Het aanbod (de 3 sterkste gesplitste versies voor een klein bed)
+1. **Ray gun prop, "print in parts for smaller printers"** (dmeeze, remix, CC BY, apr 2022): 391 downloads, 3 makes (GEZIEN).
+2. **invincible faceshell/mask SPLIT for smaller printers** (DragonDesign, remix, jun 2025): 356 downloads, 0 makes (GEZIEN).
+3. **Rogue One ShoreTrooper Helmet Split to fit Smaller 3D Printer** (Jace1969, remix, jul 2020): 353 downloads, 3 makes; dezelfde maker heeft ook een gesplitste Halo Reach-helm (257) (GEZIEN).
+
+Geen grote speler, wel een gratis muur: elke slicer heeft een snijgereedschap met pennen (Bambu Studio, PrusaSlicer, Orca, zie kans 3), en daarnaast gratis webtools (splicestl, 3D Splitter). Dat is precies wat de 8 zelfsnijders deden.
+
+### Waarom wij zouden winnen
+Geen voordeel. Click Cuts snijdt mooier en sneller dan het snijgereedschap in de slicer (pennen die passen, nummers in bouwvolgorde), maar een gesplitste remix is daarna gewoon een paar STL's, en die maakt elke koper zelf in 2 minuten in zijn slicer. Een remix van een NC-model mogen we niet verkopen: van de 432 gesplitste versies hebben er 191 een NC-licentie (115 NC-SA en 76 NC), en de grote helmen en beelden zijn vaak fan-art van merken (Star Wars, Halo) die we niet willen (GEZIEN, licentieveld). En we hebben geen printer: een gesplitste helm waarvan we de naden niet in het echt hebben gezien, is een gok voor de koper. Dit cijfer staat daarom lager.
+
+### Hoe we de kopers bereiken
+- Ons Printables-account: 3 modellen, samen 1 download, 0 volgers (GEZIEN in kans 12, 1 dec 04:00).
+- Een gesplitste remix wordt onder het oorspronkelijke model getoond als remix, dus een beetje bereik komt van daar. Maar de beste haalt 391 downloads in 4 jaar en de mediaan van 2026 is 15,5 (GEZIEN). 10 remixen zou in 3 maanden ±150 tot 400 downloads geven (GOK, 10 maal 15 tot 40).
+- Van die downloaders heeft maar een klein deel Blender (de doelgroep van Click Cuts). GOK 2 tot 5%, dus 3 tot 20 mensen die de link naar Click Cuts zien.
+- YouTube ±9.400 weergaven in totaal, gericht op Blender (GEZIEN in de lat).
+
+### Bouwtijd
+Per remix ±30 tot 60 minuten met Click Cuts, renders en tekst; 10 stuks 1 tot 2 dagen (GOK). Kan binnen 2 weken. Maar posten op Printables valt onder marketing, en die ligt stil (`marketing/STOP`), dus dit zou de hoofdchat moeten doen.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: €0 (remixen halen 15 downloads per stuk, niemand gaat door naar Click Cuts).
+- Midden: €17 (1 verkoop van Click Cuts à $19 via 10 remixen: 250 downloads, 3% heeft Blender, 1 op 8 daarvan koopt).
+- Hoog: €90 (5 verkopen à $19; vraagt dat één remix aanslaat zoals de ray gun en dat er Prusameters-beloning bij komt die we niet als geld rekenen).
+Verkoop van de remixen zelf: €0, want betaald bestaat dit niet en de meeste bronnen zijn NC.
+
+### Stopregel
+Alleen opnieuw bekijken als (a) er een gesplitste versie voor een klein bed ergens betaald 20+ makes of verkopen haalt, of (b) Bambu of Prusa het snijden uit de slicer haalt. Zolang 8 van de 25 mensen met dit probleem het zelf in de slicer oplossen, niet doen.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de etalage van Click Cuts:** de zinnen die echte mensen gebruiken zijn "doesn't fit on my printer", "split it in sections", "cut it to fit on my printer", "printable in 2 pieces, connect together with dovetail" en "Prusa Mini compatible" (GEZIEN, reacties hierboven). Dat zijn zoekwoorden voor de hulppagina en de winkeltekst; niet nagegaan of ze er al in staan.
+- **Wie schaalt, verliest:** 5 van de 25 schaalden kleiner en meldden nadelen ("the stand at 85% won't fit", Design Moon Lamp, 23 jan 2022). Dat is een eerlijk verkoopargument voor snijden op ware grootte.
+- **De mensen met een te klein bed zitten bij lampen, helmen, maskers en draken** (lamp 14, mask 12, dragon 14 van de 106 brede treffers) (GEZIEN). Voor wie later beeld of tekst voor Click Cuts maakt.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (`searchPrints2` gratis en betaald, `comments`), MakerWorld `makerworld.com/api/v1/search-service/select/design2`; alles met curl, di 1 dec ±04:30 tot 05:05 NL. Voorbeelden: [Ray gun prop](https://www.printables.com/model/186045), [Mandalorian-helm](https://www.printables.com/model/527750), [Incastro](https://www.printables.com/model/56992). Etsy, Cults3D en Reddit niet gemeten (gaven eerder 403).
+
+---
+
 ## Kans 12: een betaalde speling-kalibratie voor beweegbare prints (testprint plus rekenhulp die zegt welke speling jouw printer nodig heeft, zoals Califlower van Vector 3D), voortbouwend op onze testblokken op Printables en Click Joints Pro (di 1 dec, run ±03:55 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee kwam uit een nieuwe meting: ik zette alle betaalde modellen op Printables op volgorde van makes om te zien waar betaald wél verkoopt. Daar staat één printgereedschap hoog: Califlower van Vector 3D, een kalibratieprint plus rekenblad voor maat en scheefstand ($6, 59 makes, 1.806 likes). Wij hebben al twee speling-testblokken op Printables en een add-on waarin je speling instelt, dus een betaalde "speling-kalibratie" lijkt een kleine stap. Maar de vraag naar spelingtests is gratis: de grootste heeft 77.207 downloads op Printables en 14.070 op MakerWorld, en de enige betaalde spelingtest (Pin Tolerance Tester, $8) heeft 0 makes. Califlower verkoopt omdat het een echt rekenprobleem oplost (scheefstand omrekenen naar firmwarewaarden) en omdat Vector 3D een bekend kanaal heeft. Speling meten kan iedereen met een gratis blokje en zijn ogen. Wij hebben geen printer om de rekenhulp te ijken, en onze testblokken hebben samen 1 download.
