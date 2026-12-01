@@ -49,3 +49,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 1 dec ±01:00 #703: hooks-onderzoek (20 voorbeelden, eigen vergelijking, 5 patronen) in `marketing/hooks-onderzoek.md`, bericht aan Regisseur.
 - 1 dec ±04:45 #20: Papercraft Pro uitgeplozen (`organisatie/lat/broncode/papercraft-pro.md`), knop Assemble clip (filmpje van in elkaar schuivende stukken) als #722 bij Productbouwer.
 - 1 dec ±06:40 #20: Print Prep uitgeplozen (`organisatie/lat/broncode/print-prep.md`), één 3MF met alle stukken op bedden en Lite-zin tegen regel 6.2 als #729 bij Productbouwer.
+- 1 dec ±07:50 #403: 3 plekken wo 2 dec (CGDive-gids Pro, blender-addons.org Click Cuts, GitHub-topics click-joints) in `commercie/verspreiden/2026-12-02-plekken-afkijker.md`, keuring Daan #738.
