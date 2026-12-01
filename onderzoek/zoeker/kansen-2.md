@@ -4,6 +4,58 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 19: een betaalde cursus "beweegbare printfiguren ontwerpen in Blender" (videoreeks plus oefenbestanden, los of gebundeld met Click Joints Pro), verkocht in onze Superhive- en Gumroad-winkel en gevoed vanuit ons YouTube-kanaal (di 1 dec, run ±10:53 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: elke figuurkans tot nu toe (1, 9, 10, 15, 17) strandde op "wij hebben geen printer en geen printfoto's". Een cursus verkoopt kennis, geen print, en bouwt op wat we al hebben: Click Joints Pro, Click Cuts, onze winkels op Superhive en Gumroad, en het YouTube-kanaal (±9.400 weergaven, GEZIEN in de opdracht). Nagekeken: grep op cursus, course en tutorial in `onderzoek/verkenner/onderzocht.md`, `onderzoek/verkenner/kansen/` en beide kansbestanden: alleen een Kahoot-cursus (ander onderwerp) en losse vermeldingen, nooit onderzocht. De meting zegt: leren printen met Blender is enorm populair, maar gratis op YouTube; betaalde printcursussen verkopen bijna niets, ook niet van de grootste Blender-school.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±10:55 tot 11:05 NL)
+- Superhive: alle 726 producten in de categorie Training, elke productpagina gelezen (verkoopklasse, prijs, beoordelingen, datum): `onderzoek/zoeker/data/superhive-training-2026-12-01.jsonl`, script `superhive-training-script.py` plus deel 1 van `superhive-categorie-script.py`. Daarna gefilterd op 3d print, printable, printing, miniature, figurine, resin, articulated, toy, stl en tabletop in titel of beschrijving (13 treffers).
+- Gumroad: `gumroad.com/products/search` met 4 zoekzinnen ("blender 3d printing course", "3d printing blender", "print in place course", "articulated figure blender").
+- YouTube: zoekpagina (ytInitialData) voor "blender 3d printing course" en "blender articulated figure 3d print". Videopagina's zelf gaven een lege pagina (417 bytes); niet omzeild.
+- Udemy (zoekpagina en API) gaf 403 (Cloudflare, GEZIEN, curl); niet omzeild. Udemy is bovendien een nieuw account van Thijs, dus buiten de opdracht.
+
+### De vraag
+- **Leren is populair, maar gratis.** YouTube, "blender 3d printing course": Learn Blender for 3D Printing (3D Printer Academy) 1.060.838 weergaven in 4 jaar, How to Design for 3D Printing in Blender (ZeroDotCMD) 290.334, Blender Design Basics for 3D Printing (Kevandram) 175.893, 3DJake 117.868 (GEZIEN). Voor beweegbare figuren: Articulated Dragon 3d print // Blender tutorial (P1lotz) 143.870, How to Make Your Own Flexi STL Files (Nikko Industries, gratis FlexiMaker) 39.381, Blender from Scratch for Action Figures (Skillful Toys) 11.584 in 3 maanden (GEZIEN).
+- **Betaald op Superhive verkoopt het niet.** Van de 726 trainingsproducten haalt de top wel geld (Hard Surface Modeling 8.800+, Cinematic Lighting 4.000+, Mechanical Rigging van demnikoart 400+ in een jaar), maar de printcursussen staan onderaan (GEZIEN):
+  - Make It: 3D Printing With Blender and a Prusa Printer (CG Cookie, $34,99): 20+ in ruim 2 jaar, 1 beoordeling. CG Cookie is de grootste Blender-school op Superhive (Core Fundamentals 400+ in 5 maanden).
+  - Create and 3D Print Your First Character in Blender (threedee, $49): onder 10 in bijna 2 jaar, 0 beoordelingen. Dit is precies ons idee.
+  - Blender 2.79 3D Printing (yojigraphics, $40): 10+ in 8 jaar. Blender 2.8 for 3D Printing Workflow (printthatthing, $20): onder 10 in 6 jaar. Printlab van CG Cookie is gratis en heeft geen verkoopcijfer.
+  - Mediaan van de hele categorie: 10+; 281 van 726 (39%) tonen geen verkoopcijfer, dus onder 10 (GEZIEN).
+- **Op Gumroad hetzelfde beeld.** Sculpting Miniatures for 3D Printing in ZBrush (Dan Kelly, $29) 3 beoordelingen; Blender 4.2: Precise Modeling for Architecture, Engineering, and 3D Printing ($59) 2 beoordelingen (GEZIEN). Wat in deze zoekvragen wel verkoopt, zijn add-ons: CatPin (splitsen voor print, $21) 88 beoordelingen, Precision Bolts ($8) 37 (GEZIEN).
+- Forumvragen met datum heb ik niet gezocht; Reddit is niet bereikbaar zonder Thijs.
+
+### Het aanbod (de 3 sterkste)
+1. **Gratis YouTube** (3D Printer Academy, ZeroDotCMD, Kevandram): miljoenen weergaven, gratis, nieuwste ZeroDotCMD 11 maanden oud (GEZIEN). Dit is de echte concurrent: de koper leert het gratis.
+2. **Make It van CG Cookie** op Superhive: $34,99, 20+ in ruim 2 jaar, groot merk en abonnees (GEZIEN).
+3. **Nikko Industries FleXiMaker-tutorial**: gratis uitleg plus gratis gereedschap, 39.381 weergaven (GEZIEN). Voor flexi's is er ook PrintPal en Bambu Flexi Toy Maker (kans 16).
+Grote spelers zijn er niet in betaald, omdat er geen betaalde markt is; de grote spelers geven het weg.
+
+### Waarom wij zouden winnen
+Geen voordeel. Wij weten hoe je met code een figuur in delen knipt, maar een cursus verkoopt op een docent met gezicht en publiek en op getoonde prints, en wij hebben geen printer (dus geen eindresultaat in de hand om te laten zien). Click Joints Pro doet het knippen al voor de koper; een cursus die uitlegt wat de add-on automatisch doet, concurreert met ons eigen product.
+
+### Hoe we de kopers bereiken
+YouTube-kanaal ±9.400 weergaven in totaal (GEZIEN, opdracht). Als 1% van een paar duizend kijkers per maand doorklikt en 2% daarvan koopt: 0 tot 1 koper per maand (GOK). Superhive en Gumroad brengen zelf bijna niemand bij een nieuw product (Lars verhaal 16: Gumroad pas vanaf ±11 verkopen, DERDEN in `onderzoek/strategie/koers.md`).
+
+### Bouwtijd
+GOK 2 weken voor 1,5 tot 2 uur video met stem, schermopnames en oefenbestanden. Kan binnen 2 weken, maar zonder printfoto's en zonder gezicht wordt het een zwakke cursus. Valt bovendien onder regel 5: geen AI-stem of AI-persoon, dus de stem moet echt zijn.
+
+### Verwachte opbrengst in de eerste 3 maanden (GOK)
+- Laag: 0 verkopen = € 0 (zoals threedee met hetzelfde idee).
+- Midden: 5 verkopen × $30 min ±20% winkelaandeel = ±$120.
+- Hoog: 20 verkopen × $30 × 0,8 = ±$480 (CG Cookie-niveau van een jaar, in 3 maanden).
+
+### Stopregel
+Wat dit onderuit haalt is al gemeten: de enige cursus met precies dit onderwerp (threedee, $49) verkocht onder 10 in bijna 2 jaar, en CG Cookie haalt met zijn merk 20+. Opnieuw bekijken alleen als (a) een video op ons kanaal over beweegbare figuren boven 20.000 weergaven komt en in de reacties om een volledige uitleg wordt gevraagd, of (b) een betaalde cursus over beweegbare printfiguren op Superhive of Gumroad aantoonbaar 100+ verkoopt (DERDEN of GEZIEN met link).
+
+### Bijvangst
+- **Concurrent voor de lat van Pro en Click Cuts:** CatPin (AlexSokol, $21, 88 beoordelingen op Gumroad, 4,8) splitst modellen voor print met pennen (GEZIEN). Staat al in de lat van Click Cuts en Pro.
+- **YouTube-titels die werken** voor een Short of video van Pro: "Turn ANY 3D Model Into an ACTION FIGURE" (Nunn Breakable, 872 in 1 maand, over een Auto Joints-add-on) en "How to Make Your Own Flexi STL Files" (39.381). Dat laat zien dat "eigen figuur beweegbaar maken" als uitlegvideo aanslaat, gratis, als etalage voor de add-on in plaats van als cursus. Dat past bij de Regisseur, niet bij een nieuwe lijn.
+
+### Bronnen
+[Superhive Training](https://superhivemarket.com/categories/training), [Make It: 3D Printing With Blender and a Prusa Printer](https://superhivemarket.com/products/make-it--3d-printing-with-blender-and-a-prusa-printer), [Create and 3D Print Your First Character in Blender](https://superhivemarket.com/products/create-and-3d-print-your-first-character-in-blender), zoekopdracht `superhivemarket.com/search?search[q]=3d+printing+course`, Gumroad `gumroad.com/products/search?query=blender%203d%20printing%20course`, YouTube `youtube.com/results?search_query=blender+3d+printing+course` (alles met curl, di 1 dec ±10:55 tot 11:05 NL). Udemy gaf 403, niet omzeild.
+
+---
+
 ## Kans 18: book nooks (kijkdoosjes die tussen de boeken op de plank staan: steegje, klokkentoren, gotisch raam) als STL, opgebouwd met Blender-scripts en in bedpassende delen gesneden met Click Cuts, gratis op Printables met een betaald pakket of commerciële licentie ernaast (di 1 dec, run ±09:53 NL)
 
 **Cijfer: 3 van 10.** Nee, maar de beste van de figuurloze printkansen tot nu toe. Aanleiding: in de lijst van alle betaalde Printables-modellen op makes (bijvangst kans 12) staat op plek 5 een book nook, "Flying Dragon Book Nook" van 3Demon, $3,50, 63 makes en 3.170 likes (GEZIEN). Een book nook is geen figuur maar architectuur (muren, ramen, trappen, bakstenen), en dat kun je met code in Blender opbouwen, anders dan een figuur die een mens moet boetseren (het struikelblok van kans 1, 9, 10, 15 en 17). Nagekeken: grep op book nook, booknook en boekenplank in `onderzoek/` en `organisatie/`: alleen treffers in onze eigen datatabellen, nooit onderzocht. De meting zegt: de vraag is echt en groeit, er wordt voor betaald (Patreon met commerciële licentie), maar het verkoopt op foto's met lampjes erin, en die hebben wij niet.
