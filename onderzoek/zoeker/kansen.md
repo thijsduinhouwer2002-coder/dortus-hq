@@ -31,6 +31,60 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Breken en vernielen (fracture, scherven, rigid bodies; RBDLab 6.200+, gratis Cell Fracture 389.714 downloads) | Z1 | hieronder, kans 12 |
 | 2 | Kleding en doek (passend op een rig, naaipatronen, doeksimulatie; Simply Cloth 19.200+, gratis Vertex Group Assistant 12.294) | Z1 | hieronder, kans 13 |
 | 2 | Mechanisch riggen en mechanismen (tandwielen, zuigers, scharnieren, voertuigen, rupsbanden, print-in-place; Robot Designer 1.000+, gratis Wheel-O-Matic 17.693) | Z1 | hieronder, kans 14 |
+| 2 | Meerkleurig printen vanuit Blender (kleuren per filament, 3MF voor AMS en MMU; gratis 3MF Import/Export 132.980 downloads, betaalde tools 0 tot 10+) | Z1 | hieronder, kans 15 |
+
+---
+
+## Kans 15: meerkleurig printen vanuit Blender (kleuren per vlak schilderen of een getextureerd model omzetten naar een paar filamentkleuren, en dat als 3MF naar Bambu Studio, OrcaSlicer of PrusaSlicer sturen voor AMS en MMU) (di 1 dec, run ±07:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze. Meerkleurig printen groeit (AMS van Bambu, MMU van Prusa) en het is werk dat onze kopers al doen: een figuur uit Click Joints Pro of een stuk uit Click Cuts wil je in meer kleuren printen. Nagekeken dat het nergens stond: grep op 3mf, meerkleur, multicolor en AMS in `onderzocht.md`, de verkenner-kansen, `kansen.md` en `kansen-2.md` geeft alleen losse regels (3MF als exportformaat), geen kans. Uitkomst: de vraag is er, maar die is gratis en goed opgelost. De gratis 3MF Import/Export op Extensions doet sinds dit jaar precies dit (kleuren schilderen per filament, texturen bakken naar een palet, verfdata van de slicer lezen en terugschrijven) en heeft 132.980 downloads met 100 reviews. De betaalde meerkleurtools op Superhive staan allemaal op 0 tot 10+.
+
+### Hoe gemeten (GEZIEN, 1 dec ±07:25 NL)
+- Superhive-zoekopdracht voor "3mf", "multicolor", "multi color", "multi-material print", "color 3d print", "bambu", "vertex color export", "ams", "filament color" en "full color print", pagina 1 tot 5: 828 verschillende producten, van alle 828 de productpagina gelezen (script `data/superhive-pagina-parallel-script.py`). Data: `onderzoek/zoeker/data/superhive-meerkleur-3mf-zoek-2026-12-01.jsonl`. 92 noemen 3MF, meerkleur, filament, slicer of Bambu; het grootste deel is kleding en meubels met "multi color" in de naam, ±15 zijn echte printtools. Verkoopblok zoals Vera: geen blok is 0 tot 9.
+- extensions.blender.org: de open lijst (1.719 extensies) doorzocht op 3mf, multicolor, multi material, filament, bambu, prusa, slicer, vertex color en print: 38 treffers, de relevante pagina's gelezen. Gumroad-zoek-API: "blender multicolor 3mf", "multicolor 3d print blender", "bambu ams blender", "3mf blender". Blender Artists zoek-JSON sinds 1 jan 2026 op "3mf color", "multicolor print", "bambu", "multi material 3d print" en "3mf".
+
+### De vraag
+- **Groot, maar gratis** (GEZIEN, [3MF Import/Export](https://extensions.blender.org/add-ons/threemf-io/) van Clonephaze): 132.980 downloads sinds 30 jan 2026 (GOK ±430 per dag), 100 reviews waarvan 97 met 5 sterren, versie 2.7.8, een maand geleden bijgewerkt. Volgens de eigen pagina: "multi-color slicer-style paint workflows", "Built-in painting tools for filament assignment", "Bake textures, PBR materials, or procedural shaders into discrete filament colors", "Orca/Bambu modifier parts", slicerprofielen heen en terug. Dit is de hele kans, gratis.
+- **Gratis buren** (GEZIEN, Extensions 1 dec): Vertex Color Forge 5.066 (sinds jul 2026), Photo Relief (lithofaan en reliëf uit een foto) 3.907 (sinds sep), Vertex Color Studio 640, BlendSVG (SVG-tekening vlak in een mesh leggen voor meerkleurig printen) 126 in 7 dagen.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jan 2026): weinig. "Blender export for clean black/white mesh, issues with Bambu Studio" (16 jan, 6 berichten), "3mf file format for importing into another software program" (13 feb, 4 berichten), en één maker die zijn werk laat zien: "Multi-color 3D print mascot series: 8 chick figures, Blender to 3MF" (29 sep, 53 keer bekeken; hij schildert per vlak in 5 tot 6 filamentkleuren en exporteert een 3MF met verfkleuren, https://blenderartists.org/t/1653840). Niemand vraagt om een betaald gereedschap.
+
+### Het aanbod: betaalde meerkleurtools (GEZIEN, Superhive en Gumroad 1 dec)
+| Product | Maker | Prijs | Leeftijd | Verkopen |
+|---|---|---|---|---|
+| [3MF Magic Solver](https://superhivemarket.com/products/3mf-magic-solver) (3MF inlezen, schilderen, meerkleurig exporteren) | tastyvoxel | $19 | 3 mnd | 10 |
+| [Ams Splitter](https://superhivemarket.com/products/ams-splitter) | imaginacreative | $80 | 4 mnd | 10+ |
+| [Chroma 3MF](https://superhivemarket.com/products/chroma-3mf---blender-to-multicolor-3d-print) (Blender naar meerkleurige print) | ambiens | $35 | 8 mnd | 0 tot 9 |
+| Rego Spectrum (full spectrum 3MF) en Rego Scan (fotogrammetrie naar kleuren-3MF) | tastyvoxel | $39 en $89 | 17 en 4 dagen | 0 tot 9 |
+| Color Layer Splitter (kleurbanden per laaghoogte) | sonneblomdigitaal | $12 | 23 dagen | 0 tot 9 |
+| ColorStack (getextureerd model naar meerkleur, Gumroad) | Javier Herrera | $20 | onbekend | 3 beoordelingen |
+| Full Color Halftone 3D Printing (Geometry Nodes, Gumroad) | meditat | $15 | onbekend | 2 beoordelingen |
+
+Ouder en groter, maar geen meerkleurtool: [3D Printed Shader](https://superhivemarket.com/products/3d-printed-shader) 500+ in bijna 6 jaar ($9,90, een render die eruitziet als een print) en een betaalde 3MF-importeur 70+ in ruim een jaar ($8, nu ingehaald door de gratis).
+
+Grote spelers: niet betaald. De grote speler is de gratis add-on van Clonephaze, en daarnaast de slicers zelf: Bambu Studio, OrcaSlicer en PrusaSlicer hebben elk een eigen verfgereedschap voor kleuren (GOK op wat ik ken, niet gemeten), dus wie geen Blender wil, schildert in de slicer.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Wat wij goed kunnen (rig lezen, delen knippen, speling) helpt niet bij kleuren kiezen. Het gat dat een betaalde tool zou moeten dichten (texturen naar een paar filamenten, schilderen, slicerklaar wegschrijven) heeft de gratis add-on al, met 100 reviews. De zes betaalde pogingen van het laatste jaar laten zien wat er overblijft: 0 tot 10+.
+
+### Hoe we de kopers bereiken
+Op papier beter dan bij de vorige kansen, want het zijn printers, dus ons publiek: Click Joints op Extensions 516 downloads sinds 8 nov, YouTube ±9.400 weergaven (opdracht), Superhive-winkel. Maar die mensen hebben de gratis 3MF-add-on al of schilderen in de slicer. GOK: van ±500 downloaders van Click Joints betaalt hooguit 1 procent voor een losse kleurtool, dus ±5 kopers.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een tool die per deel van een figuur een filamentkleur zet en één 3MF met kleuren schrijft. Kan binnen 2 weken, maar dat is minder dan de gratis add-on al kan.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals Chroma 3MF na 8 maanden: 0 tot 9).
+- Midden: $130 (10 verkopen keer $19 keer 0,7 na winkelkosten; zoals 3MF Magic Solver na 3 maanden).
+- Hoog: $560 (40 verkopen keer $20 keer 0,7; vier keer de beste nieuwkomer, en die hebben we niet gezien).
+
+### Stopregel
+Wat dit omhoog zou halen: de gratis 3MF Import/Export stopt of breekt op een nieuwe Blender (de maker werkt hem nu maandelijks bij), of een betaalde meerkleurtool haalt 100+ binnen een half jaar (3MF Magic Solver, Ams Splitter of Chroma 3MF, zelfde script). Tot dan nee.
+
+### Bijvangst
+- **Voor Click Joints Pro (klein, geen kans):** de maker van de kuikens schildert per vlak en exporteert een 3MF met verfkleuren; de gratis add-on maakt dat de gewoonte. Als Pro een figuur als één 3MF met een kleur per deel kon schrijven (gewrichten in een andere kleur dan de ledematen), sluit dat aan bij hoe mensen nu meerkleurig printen. Dit hoort bij het al bekende punt "één 3MF met alle stukken" op `organisatie/lat/click-cuts.md` (#598 en #729); het is aan de eigenaar van Pro of het een gat uit de lat dicht.
+- **Lat Click Cuts:** gratis EasySlice Print nu 7.812 downloads (7.805 eerder vandaag, 7.581 op 28 nov); 3MF Import/Export 132.980 (132.245 op 30 nov).
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (828 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en pagina's van `threemf-io`, `blendsvg`, `yl-vertexcolforge`, `vertex-color-studio`, `photo-relief`, `print3d-toolbox`, `click-joints`, `easy-slice-print`, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` en `/t/1653840.json` (alle met curl, 1 dec ±07:25 NL).
 
 ---
 
