@@ -1,1 +1,10 @@
-{"workflow": "blindtest.yml", "invoer": {"set": "click-joints-pro-galerij-personage"}, "van": "beeldmaker", "waarom": "ronde 2 van #699, de pushrun schreef geen uitslag"}
+{
+  "workflow": "blindtest.yml",
+  "invoer": {
+    "set": "click-joints-pro-galerij-personage"
+  },
+  "van": "beeldmaker",
+  "waarom": "ronde 2 van #699, de pushrun schreef geen uitslag",
+  "fout": "workflow 'blindtest.yml' staat niet op de lijst in organisatie/controle/opdracht.py",
+  "fout_tijd": "2026-12-01T06:08:33Z"
+}
