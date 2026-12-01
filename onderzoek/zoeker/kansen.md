@@ -9,6 +9,8 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 4 | Click Cuts los van Blender, als webtool of app voor slicergebruikers | Z2 | `kansen-2.md`, kans 3 |
 | 3 | Eigen beweegbare figuren als STL op onze Gumroad | Z2 | `kansen-2.md`, kans 1 |
 | 3 | Zachte fysica, jiggle en veerbotten (herhaalmeting) | Z1 | hieronder, kans 2 |
+| 3 | Automatisch retopologiseren en remeshen (Smart Remesh 3.200+ in 3 maanden, daarachter een vloed) | Z1 | hieronder, kans 10 |
+| 3 | Beweegbare figuren als kit card (alle delen op één plat raam) | Z2 | `kansen-2.md`, kans 10 |
 | 3 | Abonnement met verkooplicentie voor doorverkopers (merchant tier) | Z2 | `kansen-2.md`, kans 4 |
 | 3 | Beweegbare skeletten uit vrije museumscans op ons Printables-account | Z2 | `kansen-2.md`, kans 5 |
 | 3 | Meedoen aan Printables-wedstrijden met beweegbare figuren uit Pro | Z2 | `kansen-2.md`, kans 6 |
@@ -22,6 +24,62 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Rig klaarmaken voor Unreal, Unity en Godot (Game Rig Tools, Uefy) | Z1 | hieronder, kans 7 |
 | 2 | Miniaturen poseren en printklaar maken: voetstuk, hol maken voor hars, wanddikte ("Pose to Print") | Z1 | hieronder, kans 8 |
 | 2 | Gezichtsanimatie: lip sync uit geluid, gezichtsrig, ARKit- en VRChat-gezichtsvormen | Z1 | hieronder, kans 9 |
+| 2 | Beweegbaar maken in opdracht voor makers van statische figuren | Z2 | `kansen-2.md`, kans 8 |
+| 2 | Printbare kogelgewrichtpoppen (BJD) als STL | Z2 | `kansen-2.md`, kans 9 |
+
+---
+
+## Kans 10: automatisch retopologiseren en remeshen in Blender (quads over een sculpt, scan of rommelige mesh, decimeren, opschonen) (di 1 dec, run ±02:25 NL)
+
+**Cijfer: 3 van 10.** Nee voor ons, maar de grootste vraag die ik deze sprint mat. Aanleiding: eigen keuze binnen meshes bewerken, de hoek die het dichtst bij wat Click Joints Pro en Click Cuts al doen (meshes inlezen en ombouwen) en die nog nergens stond (grep op retopo, remesh, decimate en quad in `onderzocht.md`, de verkenner-kansen, `kansen.md` en `kansen-2.md`: alleen bijvangst). Uitkomst: er wordt veel en al jaren betaald (RetopoFlow 12.000+, SpeedRetopo 9.000+), en één nieuwkomer brak dit jaar door (Smart Remesh 3.200+ in 3 maanden). Maar daarachter staat een vloed: van de ±60 nieuwe retopo- en remeshgereedschappen van het laatste jaar halen er 4 de 300+, de rest 0 tot 70. Wij hebben geen eigen remesher en geen kanaal naar sculptors of game-artiesten.
+
+### Hoe gemeten (GEZIEN, 1 dec ±02:25 tot 02:40 NL)
+- Superhive-zoekopdracht voor "retopology", "retopo", "remesh", "quad remesh", "decimate", "topology", "mesh cleanup", "photogrammetry", "scan cleanup" en "low poly", pagina 1 tot 5: 781 verschillende producten, van alle 781 de productpagina gelezen (scripts van kans 1, 6 tegelijk). Data: `onderzoek/zoeker/data/superhive-retopo-remesh-zoek-2026-12-01.jsonl`. 696 add-ons, waarvan 182 jonger dan ongeveer een jaar met een retopo-, remesh- of opschoonwoord (een deel daarvan zijn modellen met "clean topology" in de titel, geen gereedschap). Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: dezelfde producten opgezocht in de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, release `archief-beelden-2026-11-22`; alleen producten jonger dan 6 maanden).
+- extensions.blender.org: de open lijst (1.719 extensies) doorzocht op retopo, remesh, decimate, topology, quad, cleanup, low poly, scan en optimize: 44 add-ons, van elk de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-retopo-remesh-2026-12-01.jsonl`, script `onderzoek/zoeker/data/extensions-zoek-script.py` (let op: de pagina staat op de id in kleine letters met streepjes). Gumroad-zoek-API: "quad remesher blender", "retopology blender addon". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **Oud en groot** (GEZIEN, Superhive): [RetopoFlow 4](https://superhivemarket.com/products/retopoflow) 12.000+ ($59,99, 63 ratings), [SpeedRetopo](https://superhivemarket.com/products/speedretopo) 9.000+ ($10, bijna 7 jaar), Instant Clean 5.000+ ($12,99), BQR Boolean Quad Ready 4.800+ ($5), SoftWrap 3.800+ ($40), Tesselator 3.700+ ($8,50), DynRemesh 3.100+ ($35), Retopo Planes 2.600+ ($24,99), Quad Maker 1.200+, Quadwrap 1.200+, Resample Mesh 1.100+.
+- **De doorbraak van dit jaar** (GEZIEN, 1 dec; tussen haakjes 15 nov): [Smart Remesh](https://superhivemarket.com/products/smart-remesh) van Milad Kambari 3.200+ (2.600+), 3 maanden oud, 21 ratings gemiddeld 4. Dat is +600 in 16 dagen. Nu in de aanbieding: $11,05 in plaats van $17 (GEZIEN, prijs in de pagina). Wat het is: een eigen motor voor harde vormen (vlakke panelen worden één n-gon, scherpe randen blijven) plus Instant Meshes (open, BSD-licentie) voor organische vormen, sinds versie 1.2.2 ook op Mac en Linux. GOK: een groot deel van die 600 komt door de korting.
+- **Tweede rij nieuwkomers** (GEZIEN; tussen haakjes 15 nov): OkTopo Remesher 700+ ($24, een jaar), [Nitro Retopo](https://superhivemarket.com/products/nitro-retopo) 500+ (300+; $25, 2 maanden: segmenteren en patches tekenen op scans, sculpts en gegenereerde modellen), TopoPen 500+ (500+; $24,99, 3 maanden, stil), BWrap 300+ (200+; $29,99). Daarna valt het weg: MeshFlow Pro 100+, AutoRemesher Quad 60+, Model Optimizer Pro 50+, Wrap for Blender 40+, Polygon Crusher 9000 40+, Smart Topology Pro 40+, Fast Remesher 30+, QuadMend 30+.
+- **De vloed** (GEZIEN): op 0 tot 9 onder meer RetopoGen ($29), Quadify Premium, Pro en Ultra ($25 tot $150), Replibake ($27), AI Retopo & Optimization Studio ($39), NexTopo ($12,99), UV-Safe Decimate ($13,99), Creature Retopo ($24), QuadForge Pro ($39, "Retopology, AI Mesh Cleanup & Print Prep"), Retopo Studio ($25), RetopoMagic ($60), Remesh Preflight, SeamSmith, Smart Fill, LiveQuad, Easy Remesh, Trueshape, TopoEasy, ScanForge Studio en RetopoProof (skava). Ik tel ±45 retopo- en remeshtools van het laatste jaar onder de 30 verkopen.
+- **Gratis op Extensions** (GEZIEN, 1 dec): [PolyQuilt](https://extensions.blender.org/add-ons/polyquilt-fork/) 183.923 downloads (97 reviews), Bsurfaces 137.010, ACT Game Asset Toolset 42.982, NS Toolkit Mesh Cleanup Pro 15.483, MMGpy Remeshing 14.212 (sinds mei 2026), Topology Doctor 10.230 (sinds jan 2026). Jong: TopoPot 4.512 (sinds sep), CurioMesh 2.395 (sinds 5 nov, "quad retopology for scans"), PolyTailor 1.588 (sinds 13 nov). Daarnaast zit QuadriFlow al in Blender, en is QRemeshify gratis op Gumroad (514 ratings, GEZIEN zoek-API) en $7 op Superhive (500+).
+- **Forum** (GEZIEN, Blender Artists): "Add-ons that can remesh anything regardless of bad geometry, non-manifold, etc" (29 nov, 12 berichten, https://blenderartists.org/t/1659000): het antwoord is "nee", met als beste tips Mesh to Volume in Geometry Nodes (gratis) en Quad Remesher van Exoside. Verder vooral aankondigingen van nieuwe remeshers: QuadGuide (31 okt, https://blenderartists.org/t/1656365), SQR Smart Quad Ready (26 nov, https://blenderartists.org/t/1658738), Auto Retopo (14 nov, https://blenderartists.org/t/1657664), Fast Remesher (27 aug, https://blenderartists.org/t/1651473). Het oude draadje van Quad Remesher heeft 683 berichten (https://blenderartists.org/t/1170913).
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen of gebruik | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| Quad Remesher (Exoside) | eigen site, prijs niet gemeten | niet te meten; op het forum de standaard (683 berichten, tip in het draadje van 29 nov) | sinds 2019 | automatische quads voor Blender, Maya, 3ds Max en meer |
+| [RetopoFlow 4](https://superhivemarket.com/products/retopoflow) (Orange Turbine) | $59,99 | 12.000+, 63 ratings | ruim een jaar (versie 4; de reeks veel ouder) | retopo met de hand, als schetsen |
+| [Smart Remesh](https://superhivemarket.com/products/smart-remesh) (Milad Kambari) | $17 (nu $11,05) | 3.200+, 21 ratings, +600 in 16 dagen | 3 maanden | automatisch, harde vormen en organisch (Instant Meshes) |
+
+Grote spelers: ja. Exoside is buiten Superhive de naam, RetopoFlow en SpeedRetopo hebben de oude kopers, Smart Remesh pakt nu de nieuwe. En wat er gratis is (PolyQuilt, QuadriFlow, QRemeshify, Mesh to Volume) is goed genoeg voor veel mensen.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Wij lezen meshes in en snijden of zetten gewrichten (Pro, Click Cuts), maar een quad-remesher is een eigen vak: de waarde zit in de motor, en die hebben anderen al jaren (Exoside) of halen ze open binnen (Instant Meshes, QuadriFlow, MMG). Een wrapper om Instant Meshes doen al Smart Remesh, QRemeshify (gratis) en een tiental anderen. Het enige raakvlak: kopers van Click Cuts en Pro laden soms gescande of rommelige meshes, maar voor printen is een dichte mesh genoeg; quads hebben ze niet nodig. Daarbij mikt een groot deel van de nieuwkomers op "AI-modellen opschonen"; dat woord mogen wij nergens gebruiken (regel 5), dus die hoek valt voor ons af.
+
+### Hoe we de kopers bereiken
+- De kopers zijn sculptors, game-artiesten en mensen met scans. Onze kanalen raken printers: gratis Click Joints op Extensions 505 downloads (GEZIEN, kans 8), Pro 2 betaalde verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). GOK: hooguit 2 tot 5% van dat publiek retopologiseert.
+- Op Superhive zouden we in een zoekresultaat met ±60 nieuwe concurrenten staan; zoeken op "remesh" geeft 5 volle pagina's (GEZIEN). Smart Remesh won met een lage prijs, een korting en een duidelijke belofte (harde vormen), niet met een kanaal dat wij kunnen nadoen.
+- GOK: met wat we hebben bereiken we in 3 maanden 100 tot 300 mensen die een remesher zoeken.
+
+### Bouwtijd
+GOK 1 week voor een nette wrapper om Instant Meshes of QuadriFlow met eigen knoppen (zoals QRemeshify), maar dan zijn we nummer 20 met hetzelfde. Een eigen motor voor harde vormen op het niveau van Smart Remesh: GOK 4 tot 8 weken, en keuren kan alleen met eigen ogen op de draadmodus van tientallen modellen. Op het niveau van Smart Remesh of Exoside: niet binnen 2 weken.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $60 (0 tot 5 verkopen keer $17 keer 0,7; zo staat het merendeel van de ±45 nieuwkomers).
+- Midden: $360 (30 verkopen keer $17 keer 0,7; zoals Fast Remesher en QuadMend, 30+ in 2 tot 3 maanden).
+- Hoog: $3.600 (300 verkopen keer $17 keer 0,7; alleen als we de snelheid van BWrap of Nitro Retopo halen, en dat lukte 4 van de ±60 nieuwkomers).
+
+### Stopregel
+Dood zolang Smart Remesh bijgewerkt wordt en onder de $20 blijft, en gratis QRemeshify en PolyQuilt bestaan. Opnieuw kijken als (a) Smart Remesh na de korting terugvalt naar minder dan 100 verkopen per maand (zelfde script over een maand: als het blok op 1 jan onder 3.400+ staat, is de vraag kleiner dan het nu lijkt), of (b) kopers van Click Cuts vragen om een mesh eerst dicht en schoon te maken vóór het snijden (dan is het een functie van Click Cuts, geen nieuw product).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Patroon voor de tiende keer:** veel kleine add-ons zonder kanaal leveren niets op. Hier extra duidelijk: anvilis-storefront heeft Quadify, Quadify Bridge, Premium, Pro en Ultra ($10 tot $150), alleen het goedkoopste haalt 500+; blenderustad heeft 6 retopo-add-ons, de beste 60+; skava 4, alle 0 tot 30.
+- **Wat wel werkt bij Smart Remesh:** één duidelijke belofte op het eerste beeld ("machine parts, panels, props") met een voor-en-na in draadmodus, Mac en Linux erbij, een lage prijs plus korting, en elke versie uitgelegd op de pagina. Bruikbaar voor de etalage van Pro en Click Cuts: een voor-en-na zegt meer dan een lijst functies.
+- **Voor de lat van Click Cuts:** op het forum (29 nov) is het grootste probleem met meshes van overal "kapot, niet dicht, losse delen". Het gratis antwoord is Mesh to Volume en terug. Als Click Cuts zo'n stap ingebouwd heeft of krijgt ("maak dicht vóór snijden"), is dat een voordeel om op de pagina te zetten; NS Toolkit Mesh Cleanup Pro (15.483) en Topology Doctor (10.230) laten zien dat een gratis "check en herstel" veel gedownload wordt.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (781 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de 44 treffers, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` en `blenderartists.org/t/1659000.json` (alle met curl, 1 dec ±02:25 tot 02:40 NL).
 
 ---
 
