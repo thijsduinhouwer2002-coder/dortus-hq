@@ -1,6 +1,6 @@
 # TikTok hook-variant d: pro-rig-naar-figuur, patroon 1 (vrije dag, na blinde test)
 
-- status: d3 bij Daan (nakeuring alleen op het inladen, na nee 7,5 op d2, #730). Daarna de blinde test van het eerste beeld (`commercie/filmpjes/regisseur-44/blindtest-set-hook-d2.json`, start na 09:00 NL). Niet plaatsen zonder Daans ja en GESLAAGD.
+- status: d3 gekeurd (Daan ja 8, #732). Wacht alleen op de blinde test van het eerste beeld (`commercie/filmpjes/regisseur-44/blindtest-set-hook-d2.json`, start na 09:00 NL). Niet plaatsen zonder Daans ja en GESLAAGD.
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
