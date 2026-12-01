@@ -121,7 +121,9 @@ if HEEL:
     spel = BRONBEELD                                         # ware maat
 else:
     spel = BRONBEELD.crop((X0, 0, X0 + 960, BH)).resize((1920, SH), Image.NEAREST)
-img.paste(spel, (0, TOP))
+# waar het spel niets tekent (puur zwart in Xvfb) laat Windows het bureaublad zien (doorzichtig venster, #687/#716)
+masker = spel.convert("L").point(lambda v: 255 if v > 0 else 0) if HEEL else None
+img.paste(spel, (0, TOP), masker)
 # taakbalk (2x, of 1x bij de hele strook), altijd met het echte icoon van het spel
 k = TB / 96
 d.rectangle((0, H - TB, W, H), fill=(32, 36, 46))
