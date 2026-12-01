@@ -4,6 +4,56 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 9: printbare kogelgewrichtpoppen (BJD, "ball-jointed dolls") als STL, met gewrichten uit Click Joints Pro (di 1 dec, run ±00:55 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: een BJD is een pop die bestaat uit kogelgewrichten, precies wat Click Joints Pro maakt. Een printbaar BJD-lichaam (basis plus een paar hoofden) als STL verkopen op onze Gumroad, of als gratis basis op Printables met een betaalde versie ernaast. De vraag groeit echt: op MakerWorld kwamen er in 2026 249 BJD-modellen bij tegen 40 in heel 2025. Maar er gaat bijna geen geld in om op plekken die wij hebben: op Gumroad heeft het beste printbare BJD-bestand 1 beoordeling, op Thangs halen 24 betaalde BJD-modellen samen 8 downloads, op Printables staat er 1 betaald. Het geld zit op Etsy en bij één maker op Patreon (Aelith, 310 betaalde leden), allebei plekken waar we geen account hebben. En een BJD verkoopt op het gezicht en op foto's van een echte geprinte pop; wij hebben geen beeldhouwer zonder AI en geen printer. Dat verlaagt het cijfer.
+
+Waarom deze kans: BJD staat nergens als kans in `onderzocht.md`, `verkenner/kansen/`, `kansen.md` of kans 1 tot 8; alleen r/BJD als plek voor marketing "pas met een echte print". Het is de enige figuurwereld waar het kogelgewricht zelf het product is.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±00:30 tot 00:55 NL)
+- Printables-API (`searchPrints2`, gratis en `paid:paid`, 9 zoektermen), Thangs-zoek-API (`search-by-text`, 5 termen, 1.459 resultaten), MakerWorld-zoek-API (`search-service/select/design2`, 3 termen, 1.264 resultaten), Gumroad-zoek-API (8 termen) en Patreon-zoek-API (`api/search`, 9 termen, 252 campagnes) plus de campagne-API voor de grootste. Alleen modellen met bjd of ball jointed doll in de naam tellen mee.
+- Ruwe lijsten: `onderzoek/zoeker/data/bjd-modelsites-2026-12-01.tsv` (Printables, Thangs, MakerWorld, Gumroad) en `patreon-bjd-2026-12-01.tsv`; scripts `printables-bjd-script.py`, `thangs-bjd-script.py`, `patreon-zoek-script.py`.
+- Etsy, Cults3D en Reddit gaven 403; niet omzeild. Juist daar zit volgens de makers zelf de verkoop, dus het belangrijkste deel van de vraag kon ik niet meten.
+
+### De vraag
+- **Groeit, maar klein en gratis (GEZIEN, MakerWorld):** 290 BJD-modellen, 1 uit 2024, 40 uit 2025, 249 uit 2026. Samen 20.307 downloads en 8.229 prints. Mediaan per model: 2025 31,5 downloads, 2026 13, sinds juni 2026 9. Grootste: Homemade BJD 1.349 downloads (sep 2025), BJD 1/6 Bodhisattva Body 1.196 (jun 2026), Bjd Male Boy version 753 (mei 2026). Veel van de groei is Chinees en veel is toebehoren (stoeltjes, kleerhangers, standaards).
+- **Printables (GEZIEN):** 35 BJD-modellen, grootste "BJD body, Smart doll compatible" van Flickerwizz 2.292 downloads (sep 2024), daarna 1.247 en 1.053. Betaald: 1 model (Shira, Articulated Fairy Safira, $17, aug 2026, 4 likes).
+- **Thangs (GEZIEN):** 54 BJD-modellen, 24 betaald of voor leden, samen 8 downloads. Psychonautic zet zijn poppen er voor $25 tot $38 neer: 0 tot 1 download per pop.
+- **Gumroad (GEZIEN):** 7 printbare BJD-bestanden ($15 tot $45, € 30). Meeste beoordelingen: 1 (Chara-Printers, Mileena, € 30). De BJD-producten met beoordelingen op Gumroad zijn VRChat-avatars, geen printbestanden.
+- **Patreon (GEZIEN, campagne-API):** 22 campagnes over BJD. De enige grote voor printers is Aelith: 310 betaalde leden van 1.376, sinds 2019, lagen $10 en $15, "BJDs and BJD Accessories for you to print, customize, and sell", met Etsy als tweede inkomen. Daarna Winzerdoll 7 betaald, Psychonautic 3, Thanatoys 1. Ter vergelijking: Flexi Factory 7.389 (kans 4).
+- **Waar de verkoop wel zit (DERDEN, de makers zelf):** Psychonautic: "I design and sell ball jointed dolls on Etsy" (patreon.com/psychonautic); Aelith: "Patreon and etsy are my only source of income" (patreon.com/Aelith). Op Upwork bestaat een dienst "Custom Articulated 3D Models & BJD Dolls for 3D Printing" (upwork.com, via zoekmachine, aantal niet te zien).
+
+### Het aanbod (de 3 sterkste)
+1. **Aelith (Patreon en Etsy):** 310 betaalde leden à $10 tot $15, dus GOK ±$3.000 tot $4.600 per maand bruto. Mét verkooplicentie. Al jaren de vaste naam.
+2. **Gratis makers op MakerWorld en Printables:** Flickerwizz (Smart Doll-compatibele lichamen, 5 modellen boven 300 downloads), munch_beans (MOCHI modulair BJD-systeem 295 en BJD Starter Kit 299, sep tot okt 2026), Shira (Lantea 442 op MakerWorld, betaald $17 op Printables). Een gratis basislichaam bestaat dus al.
+3. **Etsy-winkels (Psychonautic, ReekaRose en meer):** niet te meten (403). Eerlijk: daar zitten de grote spelers, en ik weet niet hoe groot.
+
+### Waarom wij zouden winnen
+**Geen voordeel dat de koper ziet.** Ons echte pluspunt is dat Click Joints Pro snel nette kogelgewrichten met instelbare speling maakt. Maar een BJD-koper kiest op het gezicht en de lijn van het lichaam (beeldhouwwerk), en op foto's van een geprinte, opgeschuurde, beschilderde pop. Wij hebben geen beeldhouwer zonder AI (regel 5: geen AI-beelden), geen printer en printen niet zelf. Bovendien zijn de meeste BJD's met elastiek geregen, geen klikgewrichten; of klikken bij een pop van 30 cm houdt, weten we niet en mogen we niet beweren.
+
+### Hoe we de kopers bereiken
+- Onze kanalen raken deze groep nauwelijks: Printables-testblok 314 downloads (GEZIEN, bord 22 nov), YouTube ±9.400 weergaven in totaal, en Printables zelf is voor BJD een kleine plek (35 modellen, mediaan ver onder 100). GOK: een gratis BJD-basis van ons haalt 50 tot 300 downloads in 3 maanden, net als de mediaan daar.
+- r/BJD loopt via het account van Thijs en staat al op "pas met een echte print" (koers.md). Etsy en Patreon vragen een nieuw account: niet zonder Thijs.
+
+### Bouwtijd
+GOK: lichaam en gewrichten met Click Joints Pro 3 tot 5 dagen; een hoofd en gezicht van niveau Aelith of Flickerwizz is beeldhouwwerk dat wij niet hebben. Zonder testprint kan het technisch binnen 2 weken, maar niet op het niveau van de beste concurrent (hoofdregel volgorde: eerst etalage op niveau).
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: € 0 (zoals de 24 betaalde BJD-modellen op Thangs, samen 8 downloads, GEZIEN).
+- Midden: € 60 (4 verkopen à $17 op Gumroad, zoals Shira's prijs, met een gratis basis op Printables als lokker).
+- Hoog: € 450 (30 verkopen à $15: vraagt een echte geprinte pop op de foto en een plaats op Etsy of Cults3D, dus een ja van Thijs voor een account en een printer).
+
+### Stopregel
+Al onderuit: buiten Etsy en één Patreon-maker geen betaalde vraag gevonden, en wij missen beeldhouwer en printfoto. Opnieuw alleen als (a) er een printer of testprint komt (besluit Thijs, `echte-print-2026-11-20.md`) én een gratis BJD-basis van ons op Printables binnen 30 dagen boven 500 downloads komt, of (b) Etsy- of Cults3D-cijfers (DERDEN met link) laten zien dat nieuwe BJD-STL-winkels uit 2026 er 100+ verkopen halen.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor Pro en de Verspreider:** BJD-makers maken lichamen met kogelgewrichten in Meshmixer en ZBrush ("Sculpted this BJD in Meshmixer", BaneNascent op Thangs). De MakerWorld-golf (249 nieuwe in 2026) betekent nieuwe ontwerpers die gewrichten met de hand maken: een gratis-code-mail aan een paar van deze makers past onder de vaste ja, als de hoofdchat zoekt naar mensen die Blender gebruiken.
+- **Voor de lat van Pro:** "Smart doll compatible" en vaste maten (1/3, 1/4, 1/6) zijn hier het zoekwoord; maten en schaal noemen in een winkeltekst helpt gevonden worden.
+
+Bronnen: Printables-API `api.printables.com/graphql/`, Thangs `thangs.com/api/models/v3/search-by-text`, MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Gumroad `gumroad.com/products/search`, Patreon `patreon.com/api/search` en `patreon.com/api/campaigns?filter[vanity]=` (alles met curl, di 1 dec ±00:30 tot 00:55 NL); [Aelith](https://www.patreon.com/Aelith), [Psychonautic](https://www.patreon.com/psychonautic), [Upwork BJD-dienst](https://www.upwork.com/services/product/design-custom-articulated-3d-models-bjd-dolls-for-3d-printing-1954486960112069519) (via zoekmachine). etsy.com, cults3d.com en reddit.com gaven 403; niet omzeild.
+
+---
+
 ## Kans 8: beweegbaar maken in opdracht voor makers van statische figuren en beelden (dienst of omzetdeling, met Click Joints Pro) (ma 30 nov, run ±23:55 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: makers van stilstaande figuren (beelden, bustes, fan-art) laten ons hun model beweegbaar maken met Click Joints Pro, tegen een vast bedrag per model of een deel van de verkoop. Dat bouwt helemaal op onze eigen code en vraagt geen printer van ons. Maar ik vond geen vraag: in 9.331 reacties onder de 150 meest gedownloade stilstaande figuren op Printables vraagt **niemand** om een beweegbare versie. De makers die wel geld verdienen aan beweegbare figuren (kans 4) ontwerpen de gewrichten zelf vanaf het begin. En een verkoopmail aan makers valt niet onder de vaste ja (die geldt alleen voor mails met een gratis code).
