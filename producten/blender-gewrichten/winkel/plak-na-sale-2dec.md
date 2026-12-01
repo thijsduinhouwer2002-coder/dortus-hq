@@ -43,7 +43,7 @@ In deze 8 filmpjes is de regel letterlijk:
 ```
 Click Joints Pro is 25% off until Tuesday 1 December, 23:59 CET: from $14.25 instead of $19 with code CYBER25.
 ```
-awtDyH5hOPI, lcUBuWMaJ_A, pCyyQ4Qa9Gw, eQsepIbHdgU, I78weVdhwdw, Ij-jc6t4WNo, WqgDSDL5twg, en (met "at dortus.com/yt" erachter) 65JiRlDupNc. Ze houden allemaal hun gewone link (dortus.com/yt) verderop in de tekst (GEZIEN, RSS 04:12).
+awtDyH5hOPI, lcUBuWMaJ_A, pCyyQ4Qa9Gw, eQsepIbHdgU, I78weVdhwdw, Ij-jc6t4WNo en WqgDSDL5twg. In 65JiRlDupNc staat er geen punt na CYBER25 maar " at dortus.com/yt." (zoek dus op "with code CYBER25" en haal de hele regel weg). Ze houden allemaal hun gewone link (dortus.com/yt) verderop in de tekst (GEZIEN, RSS 04:12).
 
 In 4-3l3MZZWPc en m3sNvDOJYQ0 is de regel:
 ```
@@ -76,6 +76,7 @@ Superhive heeft een eigen sale (35%, tot en met wo 2 dec, geen code) die vanzelf
 
 ### 6. Wachtrij en gepland (Maker van Roep en hoofdchat)
 - In `marketing/wachtrij/2026-12-09-*`, `2026-12-10-*` en `2026-12-11-*` staat bij elk Short een "saleversie" (slotzin "25% off this week"). Die is alleen voor 26 nov tot en met 1 dec bedoeld: na de sale altijd de gewone versie.
+- De oude wachtrijbestanden van 27 en 28 nov met "25% off" of CYBER25 (`*-sale-*`, `tiktok-pro-cyber25`) zijn al geplaatst: die gaan nooit opnieuw de deur uit.
 - Hoofdchat: kijk in Metricool of er nog geplande posts zijn met CYBER25 of "25% off" (lezen en een foute post weghalen mag de hoofdchat, regel 7).
 
 ## Wat al goed is (curl di 1 dec 04:12 NL, GEZIEN)
