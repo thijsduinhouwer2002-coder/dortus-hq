@@ -13,16 +13,20 @@ const HOUT := Color8(122, 84, 50)
 const HOUT_D := Color8(84, 56, 34)
 const STUK := ["bed", "schat", "kookpot", "boeken", "spin", "harnas", "botten", "hoedenrek"]
 const TINT := [Color(0, 0, 0, 0), Color(0.46, 0.58, 0.82, 0.13), Color(0.86, 0.42, 0.32, 0.12)]
-# Mila #688: wandkleur per thema (zie stap 0 in teken); alpha onder 0,3, dus niet dekkend (toets hol2_sier)
+# Mila #688: wandkleur per thema (zie stap 0 in teken). Daan #700 moet 1 en 2: geen twee thema's die op ware maat
+# dezelfde kleur lezen. Op de warme crème wand verdween blauw en paars bij alpha 0,28 (kleinste verschil tussen twee
+# kamers was 4 in Lab, kerker en kerker); nu alpha 0,40 tot 0,44 en elke tint een eigen kleurhoek, kleinste verschil 22
+# (GEZIEN, berekend op de wandkleur 204,172,136). Onder 0,5, dus de stenen blijven zichtbaar; de bouwplekken worden
+# erna getekend (kaart.gd), dus de tint ligt er nooit overheen (toets hol2_sier).
 const WAND_TINT := {
-	"schat": Color(1.0, 0.76, 0.12, 0.28),      # schatkamer: goud
-	"kookpot": Color(1.0, 0.44, 0.16, 0.26),    # werkplaats en keuken: oranje
-	"bed": Color(1.0, 0.46, 0.56, 0.24),        # slaapkamer: roze
-	"boeken": Color(0.14, 0.62, 0.62, 0.28),    # bibliotheek: blauwgroen
-	"spin": Color(0.20, 0.24, 0.62, 0.28),      # kerker met spin: koel blauw
-	"harnas": Color(0.32, 0.54, 0.96, 0.28),    # wapenkamer: staalblauw
-	"botten": Color(0.32, 0.22, 0.60, 0.28),    # kerker met geraamte: koel paars
-	"hoedenrek": Color(0.74, 0.38, 0.96, 0.27), # hoedenkamer: lila
+	"schat": Color(1.0, 0.80, 0.10, 0.40),      # schatkamer: goud
+	"kookpot": Color(0.88, 0.18, 0.08, 0.40),   # keuken: terracotta rood (was oranje, leek op slaapkamer en goud)
+	"bed": Color(1.0, 0.46, 0.74, 0.40),        # slaapkamer: roze
+	"boeken": Color(0.24, 0.74, 0.30, 0.40),    # bibliotheek: groen
+	"spin": Color(0.08, 0.42, 0.46, 0.42),      # kerker met spin: mossig blauwgroen
+	"harnas": Color(0.40, 0.66, 1.0, 0.44),     # wapenkamer: staalblauw
+	"botten": Color(0.20, 0.14, 0.46, 0.42),    # kerker met geraamte: donker paars
+	"hoedenrek": Color(0.66, 0.22, 1.0, 0.42),  # hoedenkamer: echt paars (was lila, leek op roze)
 }
 const BREED := {"bed": 24, "schat": 26, "kookpot": 20, "boeken": 24, "spin": 22, "harnas": 16, "botten": 22, "hoedenrek": 16}
 const BOT := Color8(228, 220, 198)
@@ -41,7 +45,7 @@ static func teken(k, op = null) -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = 4977
 	# 0. Mila #688: elke kamer de kleur van zijn thema (was: drie zachte tinten om en om, Daan #602 kan 1). Op de
-	# lichte crème wand leest dat op ware maat als een eigen sfeer: schatkamer goud, werkplaats oranje, kerker koel
+	# lichte crème wand leest dat op ware maat als een eigen sfeer: schatkamer goud, keuken terracotta, kerker koel
 	# blauw, wapenkamer staal. Buren hebben nooit hetzelfde thema, dus ook nooit dezelfde kleur.
 	for kam in k.kamers:
 		if kam.niveau > k.open_tot:

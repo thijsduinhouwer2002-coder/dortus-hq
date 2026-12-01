@@ -10,7 +10,12 @@ class Opnemer:
 static func toets(t, k, _lus) -> void:
 	var op := Opnemer.new()
 	load("res://hol2/sier.gd").teken(k, op)
-	var dek: Array = op.rects.filter(func(a): return a[1].a >= 0.3)
+	# de wandtint per thema (Mila #688) vult de hele kamer onder de bouwplekken (die worden erna getekend); die telt
+	# niet als dekkend vlak, maar moet wel doorzichtig blijven (onder 0,5) zodat de stenen zichtbaar blijven
+	var tint: Array = load("res://hol2/sier.gd").WAND_TINT.values()
+	for c in tint:
+		t.ok(c.a < 0.5, "sier: wandtint doorzichtig (a=%.2f)" % c.a)
+	var dek: Array = op.rects.filter(func(a): return a[1].a >= 0.3 and not tint.has(a[1]))
 	var op_plek := 0
 	for p in k.plekken:
 		if p.niveau > k.open_tot:
