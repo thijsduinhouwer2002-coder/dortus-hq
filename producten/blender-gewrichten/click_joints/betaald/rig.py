@@ -749,6 +749,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 self.report({"ERROR"}, f"Could not join {samen} into one watertight mesh ({fout} bad edges). "
                                        "Try a larger voxel size.")
                 return {"CANCELLED"}
+            gekozen = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
+            if kopie["cj_voxel"] > gekozen * 1.001:  # groot model: grotere voxel tegen geheugen vol (veilige_voxel)
+                samen += f", voxel {kopie['cj_voxel'] / eenheid_per_mm(context.scene):.2f} mm for this large model"
             kopie.modifiers.new("Armature", "ARMATURE").object = arm  # zonder vertex groups: blijft in deze pose
             kopie["cj_gesloten"] = True
             kopie["cj_bron"] = mesh.name

@@ -80,10 +80,34 @@ def samen_mesh(context, delen, naar):
         me.transform(terug @ echte_matrix(o))
         bm.from_mesh(me)  # voegt toe aan wat er al in bm staat
         bpy.data.meshes.remove(me)
+    # Daan #745 moet 1 (echte MPFB-mens met pak, 1 dec): lichaam (mond, ogen) en kleren (hals, polsen, enkels) zijn
+    # open. De voxel remesh maakte daar losse flarden van zonder knie erin (alle 9 gewrichten "joint outside the
+    # mesh"). Eerst elk gat dichten: een pijp wordt een dichte buis om het been, de mond een vlak. Daarna één stuk.
+    gaten = [e for e in bm.edges if e.is_boundary]
+    if gaten:
+        vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
+        bmesh.ops.triangulate(bm, faces=vlakken)
     uit = bpy.data.meshes.new("cj_samen")
     bm.to_mesh(uit)
     bm.free()
     return uit
+
+
+# Daan #745 moet 1, proef 1 dec (GEZIEN, 5.3.0): een MPFB-mens op ware grootte (1,7 m) met pak kreeg voxels van
+# 0,5 mm, 3400 op de lengte; Blender liep vol (meer dan 4,5 GB) en werd na 22 s gedood, werk van de koper weg. Een
+# figuur van 150 mm heeft er 300. Langste zijde hooguit zoveel voxels; anders wordt de voxel groter (en dat meldt de knop).
+MAX_VOXELS = 600
+
+
+def veilige_voxel(me, voxel):
+    """De voxelmaat, zo nodig groter zodat de langste zijde van me niet meer dan MAX_VOXELS voxels krijgt."""
+    if not me.vertices:
+        return voxel
+    co = np.empty(len(me.vertices) * 3, dtype=np.float64)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    lang = float((co.max(axis=0) - co.min(axis=0)).max())
+    return max(voxel, lang / MAX_VOXELS)
 
 
 def dichte_kopie(context, delen, voxel, naam):
@@ -96,6 +120,7 @@ def dichte_kopie(context, delen, voxel, naam):
         basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))  # met de modifiers van het figuur
     else:
         basis = samen_mesh(context, delen, naar)
+    voxel = veilige_voxel(basis, voxel)
     tijdelijk = bpy.data.objects.new(bron.name + "_cj_tmp", basis)
     context.scene.collection.objects.link(tijdelijk)
     tijdelijk.matrix_world = naar  # zonder Exploded view
@@ -115,6 +140,7 @@ def dichte_kopie(context, delen, voxel, naam):
     for c in bron.users_collection:
         c.objects.link(kopie)
     kopie.matrix_world = naar
+    kopie["cj_voxel"] = voxel  # wat echt gebruikt is (kan groter zijn dan de keuze, zie veilige_voxel)
     return kopie, 0
 
 
@@ -212,8 +238,12 @@ class CLICK_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         kopie.select_set(True)
         context.view_layer.objects.active = kopie
         samen = delen_tekst(mee, buiten)
+        gekozen = inst.voxel_mm * eenheid_per_mm(context.scene)
+        groter = kopie["cj_voxel"] > gekozen * 1.001
         self.report({"INFO"}, f"Watertight copy {kopie.name} made ({len(me.polygons)} faces)"
-                              + (f" from {samen}" if samen else ""))
+                              + (f" from {samen}" if samen else "")
+                              + (f". Voxel raised to {kopie['cj_voxel'] / eenheid_per_mm(context.scene):.2f} mm "
+                                 "so this large model fits in memory" if groter else ""))
         return {"FINISHED"}
 
 
