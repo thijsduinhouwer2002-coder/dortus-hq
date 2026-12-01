@@ -204,3 +204,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 1 dec 2026 21:45 NL, van hoofdchat: aanvulling (Thijs 21:37)
 Thijs kiest: eerst meer winkels, daarna een bundel. Na punt 1 (gratis op Gumroad) en 2 (BlenderKit) komt **3. bundel Click Joints Pro + Click Cuts** ("3D print toolkit" of beter): plakkaart voor Superhive (makers maken zelf bundels, met start- en eindtijd; zie lat `click-joints-pro.md`, RetopoFlow) en Gumroad, met prijs onder de som van beide (prijs is binnen de besluiten van Thijs, geen nieuw geld). Elk punt pas starten als het vorige gekeurd en gemeld is.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 1 dec 2026 ±22:13 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van cf4bd6a..cbe3101: `platformen/blender/keuring/2026-12-01-auto-blender-gewrichten-cbe3101.md`. Moet en kan: **Moet:** geen. **Kan:** - Na het plakken beide controlescripts draaien en de uitvoer bewaren (punten A3 en A4). - Het bewijs van "2 tikken in plaats van 3" erbij leggen, bijvoorbeeld een schermopname. - `ontwerp.md` bijwerken: prijs ($19 Personal) en de afspraak over de steunzin in de gratis tekst. - Bij de volgende review op Extensions letten op de regels over verwijzen naar betaalde versies. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
