@@ -7,6 +7,7 @@
   "knop": 2.533,
   "klaar": 2.567,
   "meer": 5.4,
+  "wiel_klaar": 7.3,
   "clipknop": 7.933,
   "speel": 10.167,
   "clip_eind": 19.767,
@@ -41,7 +42,7 @@
    "split": null
   },
   "printer": "A1",
-  "split_echte_s": 3.2,
+  "split_echte_s": 2.7,
   "stukken": 12,
   "groen": 12,
   "pennen": 51,

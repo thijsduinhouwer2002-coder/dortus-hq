@@ -509,6 +509,7 @@ def verloop():
         yield 1.0 / FPS
     film["metingen"]["ocr_clip"] = knop_clip
     film["metingen"]["wiel_clip"] = keer
+    deel("wiel_klaar")   # r2 (Daan #759): de montage knipt het scrollen van na "meer" tot hier weg
     yield 0.25
     if knop_clip:
         yield from naar(*knop_clip)
