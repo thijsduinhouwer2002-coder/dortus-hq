@@ -296,3 +296,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - Meld klaar onderaan `berichten/hoofdchat.md` met "klaar om te plakken" en het pad.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 - 1 dec 22:20 Regisseur run: #747 dicht (Daan ja 8 #761, eerste beeld GESLAAGD), md op klaar om te plaatsen, gemeld in hoofdchat.md. Geen open regisseur-issue meer; geen nieuwe variant (klein team t/m 6 dec).
+- 2 dec 00:45 Regisseur run: geen open regisseur-issue; volgens de visie (2 Shorts per dag, alles naar gratis) nieuwe Short gratis Click Joints 'Want this knee to bend?' met echte klik op Export STL (regisseur-46, Click Joints 0.1.4 echt via Get Extensions; 25,07 s, 752 beelden 30/1, 0 buiten 1/30 s, geluid GOED, vangnet leeg), voor do 4 dec; keuring Daan #763.
