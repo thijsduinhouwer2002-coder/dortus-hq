@@ -98,6 +98,17 @@ def kleur_en_uv_terug(bron_me, bron_mw, doel):
     tri_p = np.array([[tuple(v) for v in t] for t in pos], dtype=np.float64)
     tri_uv = np.array([[tuple(l[uvl].uv) for l in f.loops] for f in faces], dtype=np.float64)
     tri_mat = np.array([f.material_index for f in faces], dtype=np.int64)
+    # Kleurlaag van de glTF (COLOR_0) ook mee: MI_Ranger.001 (mouwen) is textuur x kleurlaag; zonder die laag werden
+    # de bovenarmen wit (GEZIEN proef 11 en r1 1 dec). Per hoek, zoals de UV.
+    kl = (bm.loops.layers.float_color.active or bm.loops.layers.color.active)
+    kv = None if kl else (bm.verts.layers.float_color.active or bm.verts.layers.color.active)
+    if kl is not None:
+        tri_kl = np.array([[tuple(l[kl]) for l in f.loops] for f in faces], dtype=np.float64)
+    elif kv is not None:
+        tri_kl = np.array([[tuple(l.vert[kv]) for l in f.loops] for f in faces], dtype=np.float64)
+    else:
+        tri_kl = None
+    kl_naam = next((a.name for a in bron_me.color_attributes), "Color") if tri_kl is not None else None
     bvh = BVHTree.FromPolygons([tuple(v) for t in pos for v in t], [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(len(pos))])
     bm.free()
     me = doel.data
@@ -142,6 +153,14 @@ def kleur_en_uv_terug(bron_me, bron_mw, doel):
         me.uv_layers.remove(me.uv_layers[0])
     laag = me.uv_layers.new(name="UVMap")
     laag.data.foreach_set("uv", uv.astype(np.float32).ravel())
+    if tri_kl is not None:
+        k = tri_kl[per_loop, 0] * u[:, None] + tri_kl[per_loop, 1] * v[:, None] + tri_kl[per_loop, 2] * w[:, None]
+        for ca in list(me.color_attributes):
+            me.color_attributes.remove(ca)
+        ca = me.color_attributes.new(name=kl_naam, type="FLOAT_COLOR", domain="CORNER")
+        ca.data.foreach_set("color", np.clip(k, 0, 1).astype(np.float32).ravel())
+        meting["kleurlaag_terug"] = kl_naam
+        log(f"kleurlaag {kl_naam} terug")
     me.update()
     log(f"uv terug op {doel.name}: {n_f} vlakken in {time.time() - t0:.0f} s")
     # Alleen de grootste schil houden: holtes tussen lijf en kleding worden zo vol, losse kruimels gaan weg.
@@ -247,7 +266,7 @@ def plastic_met_textuur(delen, gewricht="contrast", gewricht_kleur=None):
             # Mix gaf zwart. De textuur gaat nu direct naar Base Color.
             nt = m.node_tree
             for l in list(nt.links):
-                if l.to_node == b and l.to_socket.name == "Base Color" and l.from_node.type == "MIX":
+                if l.to_node == b and l.to_socket.name == "Base Color" and l.from_node.type == "MIX" and not meting.get("kleurlaag_terug"):
                     mix = l.from_node
                     tex = next((k.from_socket for k in nt.links if k.to_node == mix
                                 and k.from_node.type == "TEX_IMAGE"), None)

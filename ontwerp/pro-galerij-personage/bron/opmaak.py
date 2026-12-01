@@ -20,6 +20,8 @@ gew = meta.get("gewrichten") or []
 
 
 def font(maat, gewicht):
+    if os.path.isdir(FONT):   # map met losse gewichten (Inter-Bold.otf, ...) in plaats van een variabel lettertype
+        return ImageFont.truetype(os.path.join(FONT, f"Inter-{gewicht}.otf"), maat)
     f = ImageFont.truetype(FONT, maat)
     try:
         f.set_variation_by_name(gewicht)
@@ -53,9 +55,9 @@ def maak(w, h):
         d.text((x0, y), regel, font=font(int(96 * s), "Bold"), fill=CREME)
         y += int(108 * s)
     y += int(14 * s)
-    d.text((x0, y), "Figure from rig puts working elbows and hips", font=font(int(36 * s), "Regular"), fill=ZACHT)
+    d.text((x0, y), os.environ.get("OPM_REGEL1", "Figure from rig puts working elbows and hips"), font=font(int(36 * s), "Regular"), fill=ZACHT)
     y += int(48 * s)
-    d.text((x0, y), "into a detailed, dressed model in one click.", font=font(int(36 * s), "Regular"), fill=ZACHT)
+    d.text((x0, y), os.environ.get("OPM_REGEL2", "into a detailed, dressed model in one click."), font=font(int(36 * s), "Regular"), fill=ZACHT)
     # uitvergroting
     iw, ih = int(620 * s), int(380 * s)
     ix, iy = x0, h - ih - int(110 * s)
@@ -72,7 +74,7 @@ def maak(w, h):
     beeld.paste(e, (ix, iy), masker)
     d = ImageDraw.Draw(beeld)
     d.rounded_rectangle((ix, iy, ix + iw, iy + ih), int(24 * s), outline=GOUD, width=max(2, int(3 * s)))
-    t = label_van("Left elbow")
+    t = label_van(os.environ.get("OPM_LABEL", "Left elbow"))
     f = font(int(28 * s), "SemiBold")
     tw = d.textlength(t, font=f)
     px, py = ix + int(22 * s), iy + ih - int(62 * s)
