@@ -4,6 +4,56 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 16: een flexi-maker als webtool (elk STL in de browser omzetten naar een flexi die in één keer van de printer komt), voortbouwend op de flexi-proef van 23 nov en Click Joints Pro, voor printers zonder Blender (di 1 dec, run ±07:53 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: flexi (print-in-place beweegbare dieren) is het grootste beweegbare printonderwerp, en de Flexi-maker in Blender stopte op 23 nov omdat Thijs de splitser koos (`producten/blender-product-2/keuze.md`). Die keuze keek naar Blender-kopers. Nieuw hier: dezelfde vraag buiten Blender, zoals kans 3 dat deed voor Click Cuts. Nagekeken: grep op flexi, printpal, flexyslice en makerlab in `onderzoek/`, `kansen.md` en `kansen-2.md`: alleen als bijvangst (kans 11, kans 14) en in `keuze.md`, nergens als webtool. De meting zegt nee: de vraag naar flexi-modellen is enorm, maar het gereedschap om ze te maken is er al gratis in de browser (PrintPal, met AI erbij, sinds feb 2026) en gratis bij Bambu (MakerLab Flexi Toy Maker, sinds apr 2025). De enige betaalde, FlexySliceSTL, haalde zijn doel op MakerWorld, maar modellen die met zulke gereedschappen gemaakt zijn, halen bijna niets: hooguit 875 downloads, de eigen modellen van FlexySlice 62 en 16. Wie flexi's verkoopt, verkoopt een handgemaakt ontwerp met printfoto's, niet een omgezet STL.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±07:53 tot 08:05 NL)
+- MakerWorld zoek-API, 7 termen (flexi, articulated, print in place articulated, FlexySliceSTL, FlexySlice, printpal flexi, flexi toy maker): 2.622 modellen, met het veld `customizedByMakerLab` (gemaakt in een gereedschap van Bambu). `onderzoek/zoeker/data/flexi-makerworld-2026-12-01.tsv` (script: `tekenpop-makerworld-script.py` met andere termen).
+- Bambu-forum (Discourse JSON): draad FlexySliceSTL (259062) en Flexi Toy Maker (164063), alle berichten gelezen.
+- PrintPal: toolpagina en twee blogs gelezen. flexyslice.com laadt alleen in de browser, prijzen niet te lezen. MakerWorld-crowdfunding gaf 403 en Fiverr gaf 403; niet omzeild. YouTube gaf 429.
+- Betaalde flexi op Printables uit `printables-betaald-alles-op-makes-2026-12-01.tsv` (kans 12).
+
+### De vraag
+- **Flexi-modellen zelf: enorm, maar gratis.** In de steekproef 899 modellen met flexi of articulated in de naam, samen 8.947.463 downloads; top Flexi Holding Cat 63.076, Flexi Rex 49.740, Cute wiggly Kitty 44.434 (jan 2026), Flexi Manta Ray 44.164 (feb 2026) (GEZIEN, MakerWorld). Van de 396 uit 2026 is de mediaan 3.252 downloads (GEZIEN; de zoek-API geeft eerst de populaire, dus te hoog).
+- **Betaald, Printables:** 117 betaalde modellen met flexi, articulated of print in place met minstens 2 makes; top McGybeer Articulated Dragon $5 met 34 makes, Articulated Racoon 30, FlexiDinos van AndreasJoskaSutanto 22, 22, 17, 17 (GEZIEN, data kans 12).
+- **Vraag naar het gereedschap om flexi te maken:** uitlegvideo's 23K tot 77K weergaven (GEZIEN 23 nov in `keuze.md`). Op het Bambu-forum: de Flexi Toy Maker-draad 7.391 keer bekeken, 16 likes; de FlexySliceSTL-draad 443 keer, 1 like, 4 berichten (GEZIEN). Op Fiverr en Etsy staan flexi-omzetters en STL-winkels voor printverkopers (STLFlexi, primestl met 240+ flexi-dieren op Gumroad), maar aantallen niet te lezen (403).
+- **Wat gereedschapsmodellen opbrengen** (GEZIEN, MakerWorld): Flexi Mermaid "Flexi Toy Maker" 875 downloads, Manta-sleutelhanger 340, Flexi 737 14, Banana 13, Sparky 0. FlexySliceSTL eigen modellen: Cute Dragons 62, Cute Bull 16. Parametrische flexi uit MakerLab-sjablonen: Flexigrid 41.698 (een vast raster, geen omgezet model), Parametric Flexi Rex 2.351. Een omgezet STL wint het dus niet van een handgemaakt ontwerp.
+
+### Het aanbod (de 3 sterkste)
+1. **PrintPal Flexi / Articulated Model Creator** (printpal.io, sinds 26 feb 2026): gratis in de browser, STL laden, klikken waar een gewricht komt, as en schaal kiezen, booleaans snijden en STL downloaden; erbij een AI-generator van tekst of foto naar model. Gratis lokker voor hun betaalde AI (GEZIEN).
+2. **MakerLab Flexi Toy Maker van Bambu** (sinds apr 2025): gratis, van plaatje naar flexi, met een voorbeeld dat buigt; direct naar de slicer en MakerWorld (GEZIEN, forum). Grootste speler, die het gratis houdt.
+3. **FlexySliceSTL van Tomczuk Customs** (Polen, campagne 28 sep tot 27 okt 2026 op MakerWorld): app die een STL automatisch omzet (Hex, Fish, Soft Square, later Classic Joints, Bouncy Buddy, Click Buddy), kleuren en 3MF; eenmalig, Maker- en Commercial-licentie, iPad-versie komt. "Initial funding target has already been reached" (DERDEN, maker zelf op het forum); bedrag en aantal kopers niet te lezen (403). Maker heeft eigen flexi met 15.537 downloads (GEZIEN).
+
+Daarnaast: Thangs Flexi Articulator Tool van Granite Studio, $4,50, 5 downloads (GEZIEN in kans 11).
+
+### Waarom wij zouden winnen
+Geen voordeel. Onze snijcode, speling meten en de flexi-proef zijn Blender-Python; een webtool moet alles opnieuw in JavaScript (GOK: manifold-3d), net als bij kans 3. Op het scherm doet PrintPal het basiswerk al gratis, Bambu doet het gratis voor de grootste printergroep, en FlexySliceSTL zet het automatisch om met printfoto's. Het echte gat dat een forumlid noemde (richting van de speling, en schalen sluit gewrichten; 10 sep 2026) lost onze speling-per-schaal wel op, maar dat is één functie, geen product, en zonder printer kunnen wij niet laten zien dat het klopt.
+
+### Hoe we de kopers bereiken
+- Geen kanaal dat past. YouTube ±9.400 weergaven in totaal, Blender-publiek. Printables: level 1, 0 volgers, 3 modellen (GEZIEN 1 dec, kans 14). Marketing ligt stil (`marketing/STOP`).
+- FlexySliceSTL kwam binnen via het eigen MakerWorld-account en de crowdfunding daar (account van Thijs nodig, mag niet); PrintPal via zijn AI-site en blog. GOK: een gratis webtool op dortus.com haalt zonder pers ±30 tot 200 bezoekers per maand, waarvan 1 tot 3% betaalt.
+
+### Bouwtijd (GOK)
+3 tot 4 weken voor een webtool op het niveau van PrintPal plus automatisch omzetten zoals FlexySlice (STL laden, lijn of gewrichten, print-in-place scharnier met speling, voorbeeld dat buigt, STL en 3MF eruit). Kan niet binnen 2 weken op het niveau van de beste.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (gratis PrintPal en Bambu winnen; zelfde als de Thangs-tool, 5 downloads).
+- Midden: ±$150 (10 verkopen à $15 via zoeken en de Click Joints-pagina).
+- Hoog: ±$1.500 (60 à $25; vraagt dat een printverkoper of YouTuber ons oppikt, zonder kanaal niet te verwachten).
+
+### Stopregel
+Dood zolang PrintPal en de Flexi Toy Maker gratis blijven en modellen uit zulke gereedschappen onder de 1.000 downloads blijven. Opnieuw bekijken als (a) FlexySliceSTL na de campagne openbaar 500+ kopers laat zien (eind februari 2027), of (b) Click Joints Pro in Blender eerst verkoopt en de Flexi-maker in Blender weer op tafel komt (dan als functie daarin, niet als webtool).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de lat van Click Joints Pro:** PrintPal (gratis gewrichten klikken in de browser) en FlexySliceSTL (Click Buddy, Bouncy Buddy) staan nog niet in `organisatie/lat/click-joints-pro.md`. Wie "articulated STL maker" zoekt, vindt die eerst.
+- **Het gat dat een forumlid noemde** (10 sep 2026, Bambu-forum): "the clearances are absolute millimetres, so someone who takes your output and scales it to 60% fuses every joint" en verticale spleten die dichtlopen. Onze speling per schaal is daar een antwoord op: bruikbaar als zin op de etalage van Click Joints Pro.
+- **Omgezette modellen verkopen niet, ontwerpen wel:** het beste uit een flexi-gereedschap haalt 875 downloads, een handgemaakte flexi uit 2026 mediaan ±3.000. Wie ooit flexi-STL's wil uitbrengen, moet ze ontwerpen, niet laten omzetten.
+
+Bronnen: MakerWorld `makerworld.com/api/v1/search-service/select/design2`, [Bambu-forum FlexySliceSTL](https://forum.bambulab.com/t/stl-models-into-articulated-prints-flexyslicestl/259062), [Bambu-forum Flexi Toy Maker](https://forum.bambulab.com/t/effortless-toy-making-flexi-toy-maker-now-live/164063), [PrintPal Flexi Model Creator](https://printpal.io/tools/flexi-model-creator), [PrintPal-blog flexi](https://blog.printpal.io/how-to-turn-any-3d-model-into-a-flexi-print-with-the-articulated-model-creator/), [PrintPal Tools](https://blog.printpal.io/introducing-printpal-tools-a-free-suite-of-3d-printing-selling-tools-2/), [flexyslice.com](https://flexyslice.com/); alles met curl, di 1 dec ±07:53 tot 08:05 NL. MakerWorld-crowdfunding en Fiverr gaven 403, YouTube 429; niet omzeild.
+
+---
+
 ## Kans 15: een printbare tekenpop voor tekenaars (beweegbare houten ledenpop als STL, in meerdere lichaamstypes, plus losse poseerhanden), gemaakt met Click Joints Pro en verkocht op Gumroad (di 1 dec, run ±06:53 NL)
 
 **Cijfer: 3 van 10.** Nee. Aanleiding: in de lijst van alle betaalde Printables-modellen op makes (bijvangst kans 12) staat op plek 2 PAM (Poseable Artist's Model) van soozafone, een tekenpop. Een tekenpop is een gewone, al eeuwen gekochte gebruikspop (de houten ledenpop, Body-kun), en het is precies wat Click Joints Pro doet: een mens in beweegbare delen knippen. Nagekeken: niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of eerdere kansen hier (grep op mannequin, ledenpop, tekenpop, PAM, drawing reference: alleen PAM als regel in de bijvangst van kans 12 en kans 1). De meting: printbare tekenpoppen worden gewild, maar bijna alleen gratis. Op MakerWorld staan vier tekenpoppen met samen 15.263 downloads, allemaal gratis; op Printables is PAM de enige betaalde met kopers (86 beoordelingen in 21 maanden), bij een maker met 25.048 volgers. Andere lichaamstypes (vrouw, breed, gespierd) bestaan al gratis als Dummy 13-remix. Wij hebben geen tekenaars als publiek en geen printfoto's.
