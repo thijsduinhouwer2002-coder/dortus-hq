@@ -1,40 +1,48 @@
-ronde 1 main96 cpu 1.41 beelden/10s 120 eigen-log 
-ronde 1 proef120s1 cpu 1.093 beelden/10s 120 eigen-log 121,120,120
-ronde 1 proef120s2 cpu 0.18 beelden/10s 120 eigen-log 121,120,120
-ronde 1 proef120s2b cpu 1.944 beelden/10s 120 eigen-log 121,120,120
-ronde 1 proef216s2 cpu 1.976 beelden/10s 120 eigen-log 121,120,120
-ronde 2 main96 cpu 1.007 beelden/10s 120 eigen-log 
-ronde 2 proef120s1 cpu 0.453 beelden/10s 120 eigen-log 121,120,120
-ronde 2 proef120s2 cpu 1.452 beelden/10s 120 eigen-log 121,120,120
-ronde 2 proef120s2b cpu 1.601 beelden/10s 120 eigen-log 121,120,120
-ronde 2 proef216s2 cpu 0.734 beelden/10s 120 eigen-log 121,121,121
-ronde 3 main96 cpu 1.335 beelden/10s 120 eigen-log 
-ronde 3 proef120s1 cpu 0.554 beelden/10s 120 eigen-log 121,120,120
-ronde 3 proef120s2 cpu 0.406 beelden/10s 120 eigen-log 121,120,120
-ronde 3 proef120s2b cpu 1.679 beelden/10s 120 eigen-log 121,120,120
-ronde 3 proef216s2 cpu 1.679 beelden/10s 120 eigen-log 121,120,120
-ronde 4 main96 cpu 2.366 beelden/10s 120 eigen-log 
-ronde 4 proef120s1 cpu 1.078 beelden/10s 120 eigen-log 121,120,120
-ronde 4 proef120s2 cpu 1.781 beelden/10s 120 eigen-log 121,120,120
-ronde 4 proef120s2b cpu 0.172 beelden/10s 120 eigen-log 121,120,120
-ronde 4 proef216s2 cpu 1.648 beelden/10s 120 eigen-log 121,120,120
-ronde 5 main96 cpu 1.07 beelden/10s 120 eigen-log 
-ronde 5 proef120s1 cpu 1.578 beelden/10s 120 eigen-log 121,120,120
-ronde 5 proef120s2 cpu 0.094 beelden/10s 120 eigen-log 121,120,120
-ronde 5 proef120s2b cpu 0.117 beelden/10s 120 eigen-log 121,120,120
-ronde 5 proef216s2 cpu 2.179 beelden/10s 120.5 eigen-log 121,120,120
-ronde 6 main96 cpu 1.741 beelden/10s 120 eigen-log 
-ronde 6 proef120s1 cpu 1.874 beelden/10s 120 eigen-log 121,120,120
-ronde 6 proef120s2 cpu 1.53 beelden/10s 120 eigen-log 121,120,121
-ronde 6 proef120s2b cpu 1.335 beelden/10s 120 eigen-log 121,120,120
-ronde 6 proef216s2 cpu 1.772 beelden/10s 120 eigen-log 121,120,120
-ronde 7 main96 cpu 0.765 beelden/10s 120 eigen-log 
-ronde 7 proef120s1 cpu 1.796 beelden/10s 120 eigen-log 121,120,120
-ronde 7 proef120s2 cpu 1.515 beelden/10s 120 eigen-log 121,120,120
-ronde 7 proef120s2b cpu 1.609 beelden/10s 120 eigen-log 121,120,120
-ronde 7 proef216s2 cpu 2.218 beelden/10s 120 eigen-log 121,120,120
-ronde 8 main96 cpu 2.265 beelden/10s 120 eigen-log 
-ronde 8 proef120s1 cpu 0.664 beelden/10s 120.5 eigen-log 121,120,120
-ronde 8 proef120s2 cpu 0.836 beelden/10s 120 eigen-log 121,120,120
-ronde 8 proef120s2b cpu 0.64 beelden/10s 120 eigen-log 121,120,120
-ronde 8 proef216s2 cpu 0.906 beelden/10s 120 eigen-log 121,120,120
+ronde 1 main96 cpu 0.694 beelden/10s 120 eigen-log 
+ronde 1 voor120s2 cpu 0.453 beelden/10s 120 eigen-log 121,120,120
+ronde 1 proef120s2 cpu 0.117 beelden/10s 120 eigen-log 121,120,120
+ronde 1 proef120s2b cpu 1.203 beelden/10s 120 eigen-log 121,120,120
+ronde 1 voor216s2 cpu 1.492 beelden/10s 120 eigen-log 121,120,121
+ronde 1 proef216s2 cpu 1.507 beelden/10s 120 eigen-log 121,120,120
+ronde 2 main96 cpu 0.804 beelden/10s 120 eigen-log 
+ronde 2 voor120s2 cpu 0.406 beelden/10s 120 eigen-log 121,120,120
+ronde 2 proef120s2 cpu 0.484 beelden/10s 120 eigen-log 121,120,120
+ronde 2 proef120s2b cpu 1.796 beelden/10s 120 eigen-log 121,120,120
+ronde 2 voor216s2 cpu 0.874 beelden/10s 120 eigen-log 121,121,121
+ronde 2 proef216s2 cpu 0.476 beelden/10s 120 eigen-log 121,120,120
+ronde 3 main96 cpu 0.937 beelden/10s 120 eigen-log 
+ronde 3 voor120s2 cpu 0.226 beelden/10s 120 eigen-log 121,121,121
+ronde 3 proef120s2 cpu 0.57 beelden/10s 120 eigen-log 121,120,120
+ronde 3 proef120s2b cpu 1.476 beelden/10s 120 eigen-log 121,120,120
+ronde 3 voor216s2 cpu 0.094 beelden/10s 120 eigen-log 121,120,120
+ronde 3 proef216s2 cpu 2.108 beelden/10s 120 eigen-log 121,120,120
+ronde 4 main96 cpu 0.742 beelden/10s 120 eigen-log 
+ronde 4 voor120s2 cpu 1.937 beelden/10s 120 eigen-log 121,120,120
+ronde 4 proef120s2 cpu 1.773 beelden/10s 120 eigen-log 121,120,120
+ronde 4 proef120s2b cpu 0.859 beelden/10s 120 eigen-log 121,120,120
+ronde 4 voor216s2 cpu 1.421 beelden/10s 120 eigen-log 121,120,120
+ronde 4 proef216s2 cpu 1.609 beelden/10s 120 eigen-log 121,120,120
+ronde 5 main96 cpu 0.765 beelden/10s 120 eigen-log 
+ronde 5 voor120s2 cpu 0.273 beelden/10s 120 eigen-log 121,120,120
+ronde 5 proef120s2 cpu 0.055 beelden/10s 120 eigen-log 121,120,120
+ronde 5 proef120s2b cpu 1.343 beelden/10s 120 eigen-log 121,120,120
+ronde 5 voor216s2 cpu 0.39 beelden/10s 120 eigen-log 121,120,120
+ronde 5 proef216s2 cpu 1.991 beelden/10s 120 eigen-log 121,120,121
+ronde 6 main96 cpu 0.671 beelden/10s 120 eigen-log 
+ronde 6 voor120s2 cpu 1.351 beelden/10s 120 eigen-log 121,120,120
+ronde 6 proef120s2 cpu 1.718 beelden/10s 120 eigen-log 121,120,120
+ronde 6 proef120s2b cpu 0.57 beelden/10s 120 eigen-log 121,120,120
+ronde 6 voor216s2 cpu 0.226 beelden/10s 120 eigen-log 121,120,120
+ronde 6 proef216s2 cpu 0.265 beelden/10s 120 eigen-log 121,120,120
+ronde 7 main96 cpu 0.562 beelden/10s 120 eigen-log 
+ronde 7 voor120s2 cpu 0 beelden/10s 120 eigen-log 121,120,120
+ronde 7 proef120s2 cpu 1.796 beelden/10s 120 eigen-log 121,120,120
+ronde 7 proef120s2b cpu 1.039 beelden/10s 120 eigen-log 121,120,120
+ronde 7 voor216s2 cpu 2.202 beelden/10s 120 eigen-log 121,121,120
+ronde 7 proef216s2 cpu 0.156 beelden/10s 120 eigen-log 121,120,121
+ronde 8 main96 cpu 0.859 beelden/10s 120 eigen-log 
+ronde 8 voor120s2 cpu 0.016 beelden/10s 120 eigen-log 121,120,120
+ronde 8 proef120s2 cpu 0.437 beelden/10s 120 eigen-log 121,121,120
+ronde 8 proef120s2b cpu 0.351 beelden/10s 120 eigen-log 121,120,120
+ronde 8 voor216s2 cpu 0.414 beelden/10s 120 eigen-log 121,121,120
+ronde 8 proef216s2 cpu 1.936 beelden/10s 120 eigen-log 121,120,120
