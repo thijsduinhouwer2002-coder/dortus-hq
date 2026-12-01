@@ -50,3 +50,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 1 dec ±04:45 #20: Papercraft Pro uitgeplozen (`organisatie/lat/broncode/papercraft-pro.md`), knop Assemble clip (filmpje van in elkaar schuivende stukken) als #722 bij Productbouwer.
 - 1 dec ±06:40 #20: Print Prep uitgeplozen (`organisatie/lat/broncode/print-prep.md`), één 3MF met alle stukken op bedden en Lite-zin tegen regel 6.2 als #729 bij Productbouwer.
 - 1 dec ±07:50 #403: 3 plekken wo 2 dec (CGDive-gids Pro, blender-addons.org Click Cuts, GitHub-topics click-joints) in `commercie/verspreiden/2026-12-02-plekken-afkijker.md`, keuring Daan #738.
+
+- di 1 dec 09:55, van Daan: #738 plek 1 (CGDive) en plek 2 (blender-addons.org) JA 8/10; plek 3 (GitHub-topics) ja om te doen maar telt niet als plek naar buiten. Moets in #738. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

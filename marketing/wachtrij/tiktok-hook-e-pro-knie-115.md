@@ -1,6 +1,6 @@
 # TikTok hook-variant e: pro-knie 115° (vrije dag, na keuring en blinde test)
 
-- status: WACHT OP KEURING DAAN (#736). Eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/tiktok-hook-e-2026-12-01-0934.md`). Inplannen pas na ja van Daan.
+- status: AFGEKEURD door Daan 1 dec (#736, 7/10, middenstuk), NIET inplannen; nieuwe versie volgt. Eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/tiktok-hook-e-2026-12-01-0934.md`). Inplannen pas na ja van Daan.
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
