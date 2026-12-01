@@ -23,7 +23,7 @@ Got an STL with no rig? You can still make it poseable in Blender with Click Joi
 Shift + right click on the knee to put the 3D cursor there, then click Knee: the add-on cuts a hinge with an end stop. The panel shows how far it bends, in degrees. For the elbow: click the arm and do the same two steps.
 Print the Fit test strip first: every printer is different.
 
-Click Joints Pro, add-on for Blender: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=youtube-short
+Click Joints Pro, add-on for Blender: https://dortus.com/yt/
 
 Model: Knight by Quaternius (CC0).
 Music: "Deep Urban" by Eugenio Mininni (Mixkit)

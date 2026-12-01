@@ -22,7 +22,7 @@ Mixamo character to a poseable 3D printed figure | Blender
 Got a character with a Mixamo rig? Click Joints Pro reads the Mixamo bone names and adds the joints in one click with Figure from rig: ball joints in the neck, shoulders and hips, hinges with an end stop in the elbows and knees. Exploded view shows every part on its own.
 Print the Fit test first: every printer is different.
 
-Click Joints Pro, add-on for Blender: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=youtube-short
+Click Joints Pro, add-on for Blender: https://dortus.com/yt/
 
 Music: "Deep Urban" by Eugenio Mininni (Mixkit)
 

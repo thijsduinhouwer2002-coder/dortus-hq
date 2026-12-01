@@ -10,7 +10,7 @@ T=$(mktemp -d)
 fout=0
 direct_sha="5ba27e939814624f3353171f6ce36f0c0f03198abfb59ef9020cca626573903f"
 
-# 1. dortus.com: de gratis download is de direct-zip 0.1.3
+# 1. dortus.com: de gratis download is de direct-zip 0.1.4
 curl -sL -A "$UA" -o "$T/free.zip" https://dortus.com/click-joints/click-joints-free.zip
 s=$(sha256sum "$T/free.zip" | cut -d' ' -f1)
 v=$(unzip -p "$T/free.zip" blender_manifest.toml 2>/dev/null | grep '^version' | head -1)
@@ -28,7 +28,7 @@ curl -sL -A "$UA" -o "$T/gf.html" https://duinhouwer8.gumroad.com/l/click-joints
 if grep -q "print tested" "$T/gf.html"; then echo "FOUT  Gumroad gratis zegt 'print tested'"; fout=1
 else echo "GOED  Gumroad gratis bereikbaar, zonder 'print tested' (zip zelf: met het oog)"; fi
 
-# 4. extensions.blender.org: 0.1.3 zichtbaar na goedkeuring van de moderator
+# 4. extensions.blender.org: 0.1.4 zichtbaar na goedkeuring van de moderator
 curl -sL -A "$UA" -o "$T/ext.html" https://extensions.blender.org/add-ons/click-joints/
 if grep -q "0\.1\.4" "$T/ext.html"; then echo "GOED  extensions.blender.org toont 0.1.4"
 else echo "WACHT extensions.blender.org toont nog geen 0.1.4 (moderator; geen fout)"; fi

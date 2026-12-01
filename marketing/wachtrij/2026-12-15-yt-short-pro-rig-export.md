@@ -23,7 +23,7 @@ Rigged character to 3D printable joints in one click | Blender
 Rigged a character in Blender? Click Joints Pro reads the bone names of your rig and adds the joints in one click with Figure from rig: ball joints in the neck, shoulders and hips, hinges in the elbows and knees. Exploded view shows each joint on its own, and Export STL writes one file per part.
 Print the Fit test first: every printer is different.
 
-Click Joints Pro, add-on for Blender: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=youtube-short
+Click Joints Pro, add-on for Blender: https://dortus.com/yt/
 
 Music: "Deep Urban" by Eugenio Mininni (Mixkit)
 

@@ -1,6 +1,6 @@
-# Plakkaart gratis Click Joints 0.1.4 (Bram, 1 dec 2026, issues #660, #593, #639)
+# Plakkaart gratis Click Joints 0.1.4 (Bram, 1 dec 2026, issues #660, #593, #639). Tak `claude/blender-014` staat nu op 2b44b16 (alleen CHANGELOG-regel, niet in de zip); zips uit a3dc220.
 
-**Nog niet plakken: wacht op de keuring van Daan en een groene e2e op tak `claude/blender-014`.** Daarna meld ik hem in `berichten/hoofdchat.md` als klaar om te plakken.
+**Klaar om te plakken (1 dec ±02:15 NL).** Daan akkoord ja 8 (#713), e2e 46535926626 op a3dc220 groen in 4.2.23, 5.2.3 en 5.3.0 (GEZIEN). Gemeld in `berichten/hoofdchat.md`.
 
 **Waarom (geld):** de gratis Click Joints heeft ±500 downloads en 0 reviews (GEZIEN, Extensions 30 nov). Op Extensions staat elke tag op volgorde van beoordeling, dus 0 reviews zet ons onderaan (Sculpt 21 van 22, Mesh 167 van 174, GEZIEN #660). 0.1.4 vraagt rustig om een beoordeling na het eerste gewricht met Good fit, ook zonder export (tot nu toe pas na een export, en dat haalt bijna niemand). Eén eerlijke review zet ons in Mesh ±41 plekken hoger (GOK, #660). Daarbij: een cursor op de huid geeft nu een goed gewricht in plaats van "Too thin here" (#593), en de knop Website in de voorkeuren van Blender gaat naar dortus.com met `utm_source=blender`, zodat de Meter ziet hoeveel gratis gebruikers doorklikken naar de pagina met Pro (#639).
 
@@ -16,7 +16,7 @@
 3. Superhive: deel 3, eerste blok (extensions-zip).
 4. dortus.com, Gumroad gratis en Printables: deel 3, de andere blokken (direct-zip, met de Pro-knoppen).
 5. Controle: `bash producten/blender-gewrichten/winkel/controle-gratis-0.1.4.sh` moet eindigen op `ALLES GOED`. Extensions geeft `WACHT` tot een moderator 0.1.4 goedkeurt; dat is geen fout. Proef vóór plakken (1 dec 00:40): dortus.com en Superhive FOUT, de rest GOED of WACHT, zoals verwacht (GEZIEN).
-5b. Zodra extensions.blender.org 0.1.4 toont: deel 4 (sleeplink wisselen), daarna de controle nog een keer.
+5b. Zodra extensions.blender.org 0.1.4 toont: deel 4 (sleeplink wisselen), op Superhive de Lite-zin naar "... 0.1.4 on extensions.blender.org" (deel 3), daarna de controle nog een keer.
 6. Regel in `commercie/geplaatst.md` en een reactie in #660.
 
 ## 1. De zips (op main, raw-link werkt zonder inloggen)
@@ -37,7 +37,7 @@ Gebouwd met `e2e/maak_zip.sh` (gratis en direct) uit a3dc220 op tak `claude/blen
 2. Releasenotes plakken (Engels, uit `CHANGELOG.md`, ±600 tekens, onder de grens van 1024):
 ```
 Added
-- Place joint with the 3D cursor on the surface of a limb (Shift + right click on the skin) now moves the joint to the middle of that limb and lines it up with the limb, also when you look at it from an angle.
+- Shift + right click on the skin of a limb and click Place joint: the joint now moves to the middle of that limb and lines up with it, also from an angle.
 - After your first joint with a Good fit, one small line at the bottom of the panel links to the reviews on Blender Extensions. Click the link or the X and it does not ask again. No popups.
 
 Changed
@@ -47,7 +47,7 @@ Changed
 4. Vraagt het formulier om iets anders dan zip en notes (voorwaarden, nieuwe toestemmingen): stoppen en melden in #660. Toestemming gelijk aan 0.1.3 ("Export the joint parts as STL or 3MF files"); nieuw is alleen de website (#639).
 
 ## 3. De andere plekken
-- **Superhive, licentie Lite van Click Joints Pro** (https://superhivemarket.com/products/click-joints-pro): is `winkel/plak-superhive-free.md` (#417) al geplakt, dan krijgt de variant Free de direct-zip 0.1.4 en vervalt de rest van dit blok. Zo niet: bij Lite een **nieuwe versie 0.1.4** met de **extensions-zip** en de releasenotes uit deel 2, en in de Lite-zin alleen het versienummer: "Lite is the same code as the free Click Joints 0.1.1 on extensions.blender.org" wordt "... 0.1.4 on extensions.blender.org" (GEZIEN, curl 1 dec 00:45: er staat nog 0.1.1). Pro-zip en andere teksten niet aanraken.
+- **Superhive, licentie Lite van Click Joints Pro** (https://superhivemarket.com/products/click-joints-pro): is `winkel/plak-superhive-free.md` (#417) al geplakt, dan krijgt de variant Free de direct-zip 0.1.4 en vervalt de rest van dit blok. Zo niet: bij Lite een **nieuwe versie 0.1.4** met de **extensions-zip** en de releasenotes uit deel 2, en in de Lite-zin alleen het versienummer: "Lite is the same code as the free Click Joints 0.1.1 on extensions.blender.org" wordt nu "Lite is the same code as the free Click Joints 0.1.4 (also submitted to extensions.blender.org)" (GEZIEN, curl 1 dec 00:45: er staat nog 0.1.1). Pas bij stap 5b, als de moderator 0.1.4 goedkeurde, wordt het "... 0.1.4 on extensions.blender.org" (regel 5: niets beweren wat nog niet zo is; Daan #713). Pro-zip en andere teksten niet aanraken.
 
 De direct-zip `click_joints_direct-0.1.4.zip` gaat naar:
 - **dortus.com:** in repo `dortus` het bestand `click-joints/click-joints-free.zip` vervangen (naam houden). Nu staat daar direct-0.1.3 (GEZIEN, sha256 `c312fc75...`).
