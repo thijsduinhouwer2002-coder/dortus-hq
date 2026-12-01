@@ -186,8 +186,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                 kol.label(text=f"{int(o['sj_stuk'])}: {controle.tekst(o)}", icon=ICOON.get(o.get("sj_status"), "DOT"))
             pennen = [o for o in scene.objects if o.get("sj_pennen")]
             for p in pennen:
-                if p.get("sj_pen_vorm") == "D":  # #695: one pin on a small face, flat side so the part cannot turn
-                    tekst = f"{int(p['sj_pennen'])} D-pins of {p['sj_pen_d']:g} mm (flat side, fit one way)"
+                if p.get("sj_pen_vorm") == "D":  # #695: one pin on a small face, flat side so the part cannot spin around it
+                    tekst = f"{int(p['sj_pennen'])} D-pins of {p['sj_pen_d']:g} mm, {p['sj_pen_lengte']:g} mm long (flat side, one way)"
                 else:
                     tekst = f"{int(p['sj_pennen'])} pins of {p['sj_pen_d']:g} mm, {p['sj_pen_lengte']:g} mm long"
                 kol.label(text=tekst, icon="DOT")

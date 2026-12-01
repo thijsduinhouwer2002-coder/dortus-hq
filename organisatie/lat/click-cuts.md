@@ -14,7 +14,7 @@ De 3 sterkste concurrenten op Superhive voor "model splitsen voor 3D-print", en 
 |---|---|---|---|---|---|
 | Snijdt zelf tot alles op je bed past (printer kiezen) | controleert per printer, aantal delen kies je zelf | bouwplaatcheck | nee | **ja, één knop** | voordeel |
 | Delen zoeken langs de vorm (nek, schouders) | ja | ja (Automatic Detection) | nee | nee, vlakke sneden | gat, later |
-| Verbinders | pen 4 profielen, deuvel, staaf, magneet, kogel | pen, socket, magneet, boorgat | pen, tap, zwaluwstaart, snap, eigen vorm | ronde pen of magneetgat (5x2 tot 10x3 mm, minstens 1,2 mm wand; op main 26 nov, #117) | magneet dicht (zit in 1.0.0); deuvel en D-pen nog open |
+| Verbinders | pen 4 profielen, deuvel, staaf, magneet, kogel | pen, socket, magneet, boorgat | pen, tap, zwaluwstaart, snap, eigen vorm | ronde pen of magneetgat (5x2 tot 10x3 mm, minstens 1,2 mm wand; op main 26 nov, #117) | magneet dicht (zit in 1.0.0); D-pen dicht in 1.1.13 (#695); deuvel nog open |
 | Passingproef met je eigen verbinder, onthouden per printer | nee | nee | materiaalprofielen, "test on a small sample" | **ja** | voordeel |
 | Controle per deel met reden (past, dicht, wand rond gaten) | ja, tegen printer | Mesh Check | nee | **ja, groen/oranje/rood** | gelijk of beter |
 | Onderdeelnummers gegraveerd | nee | nee | nee | **ja** | voordeel |
@@ -22,6 +22,7 @@ De 3 sterkste concurrenten op Superhive voor "model splitsen voor 3D-print", en 
 | Dichtmaken kapotte mesh | nee | Fix Mesh | nee | Make watertight (kopie) | gelijk |
 | Updates | 12 gratis sinds lancering, ±wekelijks | V4 op 11 nov | 0.2.1 | e2e in 4.2 en 5.3 bij elke wijziging | |
 | Uitleg | 2 tutorials op de pagina, 6 stappen | "Where to find it" bij elke functie | lijst | 3 stappen in het paneel | |
+| Pen draait niet (klacht "Pen draait", `producten/blender-splitser/concurrentie.md` rij 4) | ja, D-profiel (DERDEN, concurrentie.md) | Keyed Peg (DERDEN, concurrentie.md) | nee | **ja sinds 1.1.13:** een vlak met ruimte voor 1 pen krijgt een D-pen, gat en proefblok in dezelfde D-vorm (#695, GEZIEN e2e 46539246607) | dicht; CatPin-koper vroeg erom: "a cylindrical one with a flat side, so it doesn't misalign" ([Gumroad reviews](https://gumroad.com/product_reviews?product_id=WalKAmuY-liJb6dY4KvSkQ%3D%3D), DERDEN) |
 
 ## Etalage
 | | Cleave | Split | SnapSplit | Wij |
