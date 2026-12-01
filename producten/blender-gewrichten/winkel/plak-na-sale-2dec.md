@@ -9,7 +9,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## Volgorde (±20 minuten, GOK)
 
 ### 1. dortus.com: één samenvoeging (repo dortus)
-- **Erin:** tak `claude/na-sale-2dec` (4c8e015) in main van de repo dortus. Hij staat op de huidige main (42a11af, voorpagina 641) en botst nergens.
+- **Erin:** tak `claude/na-sale-2dec` (nu 26b3b42, was 4c8e015) in main van de repo dortus. Bijgekomen 1 dec 09:00 (#648, Daan ja 8, #734): op /click-joints/ titel, meta, og:description en eerste zin met "articulated action figure", alleen `click-joints/index.html`. Hij staat op de huidige main (42a11af, voorpagina 641) en botst nergens.
 - Hij bevat twee commits:
   - `9f53f3c` = de gekeurde 50def9e uit `claude/cj-pro-prijs-679` (Daan ja #720): /click-joints/ zonder CYBER25 in beide knoppen, zonder "25% off", met prijs en Gumroad-knop direct onder de kop van Pro.
   - `4c8e015` = alleen het /yt-deel van `claude/umami-terug` (geen geel label, $19, gewone Gumroad-link met Personal voorgekozen en utm, meetpunten blijven).
