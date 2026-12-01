@@ -1,0 +1,73 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "heel2": 1.367,
+  "kies": 1.7,
+  "knop": 2.533,
+  "klaar": 2.567,
+  "meer": 5.4,
+  "clipknop": 7.933,
+  "speel": 10.167,
+  "clip_eind": 19.767,
+  "eind": 20.367
+ },
+ "kliks": [
+  1.7,
+  2.533,
+  5.133,
+  7.933
+ ],
+ "metingen": {
+  "paard_mm": [
+   385.3,
+   254.8,
+   520.0
+  ],
+  "paneel": [
+   607,
+   99,
+   473,
+   1781
+  ],
+  "weergave": [
+   0,
+   99,
+   607,
+   1781
+  ],
+  "ocr": {
+   "printer": null,
+   "split": null
+  },
+  "printer": "A1",
+  "split_echte_s": 3.2,
+  "stukken": 12,
+  "groen": 12,
+  "pennen": 51,
+  "kader": [
+   [
+    35.6,
+    0.0,
+    260.0,
+    1044.8
+   ]
+  ],
+  "ocr_clip": [
+   841,
+   1143
+  ],
+  "wiel_clip": 16,
+  "clip_beelden": [
+   1,
+   229,
+   24
+  ],
+  "clip_res": [
+   1080,
+   1920
+  ]
+ },
+ "vangnet": [],
+ "echt": true
+}
