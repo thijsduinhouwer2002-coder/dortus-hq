@@ -13,3 +13,11 @@ Daan #712 (kan 1, 3, 5): "de figuren blijven klein en grijs", Gemini: "muted and
 - `figuren-met-rand-2x.png` (30 s, rechterhelft 2x) en `plank-op-gras-2x.png` (bord 2x).
 - `bureau-1080-schaal2-ware-maat.png`: op ware maat op een bureaublad, voor de blinde test (set `organisatie/blindtest/sets/hats-hol2-716-rand.json`).
 - Toetsen: de 11 van main en toets_hol2 0 FOUT, met 2 nieuwe regels in toets_hol2 (rand: beeld 19 x 17, anker 5, figuur op dezelfde plek, 35 randpixels; plank: paaltjes tot in het gras). Film 100 s: 0 SCRIPT ERROR.
+
+## Ronde 2, 1 dec ±07:40 NL (Olaf): figuren groter
+Blinde test ronde 1 (`organisatie/blindtest/uitslag/hats-hol2-716-rand-2026-12-01-0718.md`): GESLAAGD, Gemini 2 keer plek 2 (GEZIEN), maar ronde 2 zei nog "Increase color contrast and character size so the underground activities pop out more clearly". De figuren stonden dus nog als zwak punt in de opmerkingen; issue #716 vraagt dat dat weg is.
+- Tak `hol2-proef` a80190c0: helden 16 naar 20 spelpx, Gloop 20 naar 24 (`maak_kunst.py` `HELD_H` en `GLOOP_H`, dezelfde renders van Mila, tegels en hoeden gelijk: md5 gelijk, GEZIEN). Lijf en icoon van Gloop groeien mee (22 breed). Een verdieping is 44 spelpx, dus een held is nu bijna de helft van de kamer, zoals bij Rusty.
+- `itch/maak_schermen.py`: de heuvel van het bureaublad loopt nu door tot de taakbalk, zodat achter de lege lucht van de strook rechts geen zwarte balk meer staat (die stond er in ronde 1 nog).
+- Bewijs (GEZIEN, Linux, Godot 4.3, Xvfb 1920x1080, film=2, zaad 7, schaal 2): `strook-1080-groter.png` (94 s), `figuren-groter-2x.png` (30 s, rechterhelft 2x), `bureau-1080-groter-ware-maat.png` (voor de blinde test, set `hats-hol2-716-rand` ronde 2).
+- Toetsen lokaal (Linux): de 11 van main en toets_hol2 0 FOUT; toets_hol2 leest de maat nu uit `kunst.json`. Film 110 s: 0 SCRIPT ERROR.
+- CPU: elk beeld evenveel figuren, alleen iets grotere plaatjes; geen meetbaar verschil verwacht (GOK). Ronde 4 (rand en plank, run 46545434079, GEZIEN in `steam-hol2-cpu/cpu.txt` op `schermen`): proef 0,87 en 1,08 (zelfde build twee keer) tegen voor 0,58 op 120, 1,26 tegen 0,89 op 216, CPU-s per 10 s; het verschil tussen de twee gelijke builds is even groot als dat tussen voor en na, dus niet merkbaar hoger.

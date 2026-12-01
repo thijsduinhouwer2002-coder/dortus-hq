@@ -47,7 +47,7 @@ img.paste((255, 255, 255), (0, 0), wl.filter(ImageFilter.GaussianBlur(18)).point
 # heuvel net boven het hol
 hl = Image.new("L", (W, H), 0); dh = ImageDraw.Draw(hl)
 pts = [(x, TOP - 60 - 40 * math.sin(x * 0.003 + X0) - 14 * math.sin(x * 0.009)) for x in range(0, W + 8, 8)]
-dh.polygon(pts + [(W, TOP), (0, TOP)], fill=255)
+dh.polygon(pts + [(W, H - TB), (0, H - TB)], fill=255)   # tot de taakbalk: achter de lege lucht van de strook ligt ook bureaublad (#716)
 img.paste((104, 172, 110), (0, 0), hl.filter(ImageFilter.GaussianBlur(2)))
 
 # werkvenster: loopt van links of rechts buiten beeld, zoals bij een uitsnede van een groter scherm
