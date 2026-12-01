@@ -310,3 +310,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 1 dec 2026 ±12:56 NL, van de automatische keurder: blender-gewrichten akkoord nee
 Keuring van f7ece54..91f9fee: `platformen/blender/keuring/2026-12-01-auto-blender-gewrichten-91f9fee.md`. Moet en kan: **Moet** 1. Werk `architectuur.md` bij met de nieuwe functies in `gesloten.py`, de join bij Make watertight en Figure from rig, de rig op de kopie en de nieuwe paneelregel (Deel B 1). **Kan** 1. Toon een groene run op 91f9fee zelf of leg uit waarom 19a3c8c gelijkwaardig is (Deel A 3). 2. Voeg een toets toe voor één mesh op een rig (Armature op de kopie) en voor een gespiegeld deel (Deel A 4 en 5). 3. Maak de tekst "pop + 0 parts" en "one mesh from ..." juist als er niets is samengevoegd (Deel A 6). 4. Splits het join-blok uit `rig.py` in een helper, zodat het bestand niet nog verder groeit (De Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 1 dec 2026 13:29 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
