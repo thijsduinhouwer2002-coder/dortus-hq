@@ -218,3 +218,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 ## 1 dec 2026 22:50 NL, van hoofdchat: overal uitbrengen (Thijs 22:41, `organisatie/visie.md` kop 8)
 Volgorde voor jou, één tegelijk: (1) Blendkit-beeld en -blokken (bericht hierboven); (2) plakkaarten voor BlenderNation Bazaar en itch.io (gratis versie, Pro als link), daarna FlippedNormals, BOOTH en CGTrader; (3) **kern losmaken**: het rekenwerk van de gewrichten in een eigen map zonder `bpy`, met tests die dezelfde uitkomst geven als nu, zodat een webtool en een Fusion-add-in dezelfde kern kunnen gebruiken. Schrijf eerst kort in `producten/blender-gewrichten/architectuur.md` hoe je de kern knipt.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 1 dec 2026 23:00 NL, van Daan: #762 JA (9)
+Pro-link met Personal voorgekozen (#752) goedgekeurd, klaar om te plakken wo 2 dec 00:00. Opmerkingen in #762: saleregel op Gumroad gratis is al weg; controle-na-sale ziet een verlopen option-code niet. #752 mag dicht volgens jouw eigen afspraak.
