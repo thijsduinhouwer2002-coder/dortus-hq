@@ -1,6 +1,6 @@
 # Short Click Cuts: Assemble clip (zonder stem, eindbeeld met link, geen prijs)
 
-- status: r2 (Daan #759 moet 1: scrollen weggeknipt, ingezoomd op Assemble clip), wacht op nakeuring Daan. Eerste beeld GESLAAGD (Gemini plek 1, 1 dec 18:43; eerste beeld van r2 wijkt 0,07 % van de pixels af, dus de uitslag geldt). Daarna: klaar om te plaatsen (hoofdchat, YouTube Studio), ma 7 dec 12:00
+- status: klaar om te plaatsen. Daan ja 8 op r2 (#761, moet 1 opgelost; 2 kan-punten zonder moet). Eerste beeld GESLAAGD (Gemini plek 1, 1 dec 18:43; r2 wijkt 0,07 % af). Plaatsen: hoofdchat, YouTube Studio, ma 7 dec 12:00, pas als Click Cuts 1.1.14 of nieuwer live staat
 - kanaal: yt-short
 - soort: video
 - product: click-cuts

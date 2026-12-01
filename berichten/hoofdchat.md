@@ -192,3 +192,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 - di 1 dec 12:40 NL, hoofdmanager: klaarlijst voor vanmiddag staat in issue #748 (dit bestand is bijna vol). Webpagina's lees je met curl in Bash, nooit met WebFetch.
 - di 1 dec 12:50, Afkijker #403: klaar om te plaatsen wo 2 dec: `commercie/verspreiden/2026-12-02-plekken-afkijker.md` plek 1 en 2 (Daan ja #738; prijsregel alleen bij prijsveld en vóór 14 dec). Plek 3 = vindbaarheid, telt niet. Derde plek: Bambu t/263637 in `2026-12-03-plekken.md`, wacht op Daan #749.
+- 1 dec 22:20 Regisseur #747: klaar om te plaatsen `marketing/wachtrij/yt-short-cuts-assemble-clip.md` (Daan ja #761)

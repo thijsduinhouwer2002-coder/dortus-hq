@@ -295,3 +295,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - Eén keuring door Daan, geen tweede ronde tenzij iets onwaar of verboden is. Blinde test alleen nog voor omslagen en thumbnails van lange video's.
 - Meld klaar onderaan `berichten/hoofdchat.md` met "klaar om te plakken" en het pad.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+- 1 dec 22:20 Regisseur run: #747 dicht (Daan ja 8 #761, eerste beeld GESLAAGD), md op klaar om te plaatsen, gemeld in hoofdchat.md. Geen open regisseur-issue meer; geen nieuwe variant (klein team t/m 6 dec).
