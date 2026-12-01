@@ -1,10 +1,14 @@
 {
-  "titel": "Hats Hol 2.0 (#716 ronde 2), figuren groter (helden 20, Gloop 24 spelpx) met donkere rand, bord als houten plank op het gras; strook 240 schermpx op 1920x1080, echt beeld uit de proef op een bureaublad, ware maat, tegen Rusty's Retirement, Spirit City: Lofi Sessions en Desktop Defender",
+  "titel": "Hats Hol 2.0 (#716 ronde 3), figuren groter met donkere rand, plank op het gras; strook 240 schermpx op 1920x1080 op ware maat, onder een rustiger venster (notities of recept in plaats van een begroting, Gemini 07:31: 'spreadsheet overlay makes it look stressful'), tegen Rusty's Retirement, Spirit City: Lofi Sessions en Desktop Defender",
   "rol": "You play cozy idle games on PC while you work or study. You want a small game that lives on your desktop or at the bottom of your screen and is fun to glance at. You are browsing Steam and look at the first screenshot of each game. Pick the game you would buy first this week.",
   "ons": [
     {
-      "naam": "Hol 2.0 figuren groter ware maat",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/steam-hol/bewijs-hol2-716/bureau-1080-groter-ware-maat.png"
+      "naam": "Hol 2.0 groter onder notities",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/steam-hol/bewijs-hol2-716/bureau-1080-groter-notes.png"
+    },
+    {
+      "naam": "Hol 2.0 groter onder recept",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/steam-hol/bewijs-hol2-716/bureau-1080-groter-web.png"
     }
   ],
   "concurrenten": [
