@@ -4,6 +4,58 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 12: een betaalde speling-kalibratie voor beweegbare prints (testprint plus rekenhulp die zegt welke speling jouw printer nodig heeft, zoals Califlower van Vector 3D), voortbouwend op onze testblokken op Printables en Click Joints Pro (di 1 dec, run ±03:55 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee kwam uit een nieuwe meting: ik zette alle betaalde modellen op Printables op volgorde van makes om te zien waar betaald wél verkoopt. Daar staat één printgereedschap hoog: Califlower van Vector 3D, een kalibratieprint plus rekenblad voor maat en scheefstand ($6, 59 makes, 1.806 likes). Wij hebben al twee speling-testblokken op Printables en een add-on waarin je speling instelt, dus een betaalde "speling-kalibratie" lijkt een kleine stap. Maar de vraag naar spelingtests is gratis: de grootste heeft 77.207 downloads op Printables en 14.070 op MakerWorld, en de enige betaalde spelingtest (Pin Tolerance Tester, $8) heeft 0 makes. Califlower verkoopt omdat het een echt rekenprobleem oplost (scheefstand omrekenen naar firmwarewaarden) en omdat Vector 3D een bekend kanaal heeft. Speling meten kan iedereen met een gratis blokje en zijn ogen. Wij hebben geen printer om de rekenhulp te ijken, en onze testblokken hebben samen 1 download.
+
+Waarom deze kans: geen eerdere kans keek naar printgereedschap om de printer af te stellen (grep op calibrat, kalibratie, tolerance en Califlower in `onderzoek/`: niets, alleen kans 3 over Click Cuts als webtool). Nieuw bewijs: de eerste volledige lijst van betaalde Printables-modellen op makes (zie de bijvangst).
+
+### Hoe gemeten (GEZIEN, di 1 dec ±03:55 tot 04:10 NL)
+- Printables-API `morePrints` (betaald, op volgorde van makes): 2.130 betaalde modellen met 1 of meer makes, samen 7.663 makes; de lijst is volledig voor 2 of meer makes (1.170 modellen, 6.704 makes); de staart met 1 make is afgebroken. `onderzoek/zoeker/data/printables-betaald-alles-op-makes-2026-12-01.tsv`, script `printables-betaald-alles-script.py`. Let op: Printables toont bij betaalde modellen geen downloads, alleen makes en likes.
+- Printables-API `searchPrints2` (6 termen: tolerance test, clearance test, print in place tolerance, tolerance gauge, fit test, calibration; gratis en betaald; 446 modellen): `kalibratie-printables-2026-12-01.tsv`, script `kalibratie-printables-script.py`.
+- Printables `print` en `userModels` voor Califlower, Calilantern en ons eigen account; MakerWorld-zoek-API (tolerance test, 1.662 treffers); Gumroad-zoek-API (3 termen).
+
+### De vraag
+- **Spelingtests zijn gewild, maar gratis.** Printables: 260 gratis modellen met tolerantie, speling of fit test in de naam, samen 281.551 downloads. Top: Complete 3D Printer test all in one 98.336, Clearance Tolerance Test (3DMakerNoob) 77.207, Print in Place Tolerance Test (Windrose) 8.799 (GEZIEN). MakerWorld: All In One Calibration Test 44.746 downloads, Clearance tolerance test 14.070, Multi-Type Tolerance Test 3.100 (GEZIEN).
+- **Nieuwe spelingtests komen niet meer boven:** de 43 uit 2026 op Printables hebben een mediaan van 3 downloads (GEZIEN). De markt is vol.
+- **Betaald:** bij de 6 zoektermen zijn er 10 betaalde treffers op Printables; alleen de twee van Vector 3D hebben makes. Pin Tolerance Tester (InmarketSystems, $8, aug 2024) 0 makes, Hex Bit Holders + Fit Test ($5, nov 2026) 0 makes (GEZIEN). In de hele betaalde lijst staan in de categorie Test Models 5 modellen met samen 86 makes, waarvan 75 van Vector 3D (GEZIEN).
+- **Gumroad:** bij calibration stl, tolerance test en 3d printer calibration geen enkele kalibratieprint met een beoordeling; het dichtst erbij zijn printprofielgidsen van Krak Fox Studios ($12 tot $19, 3 en 4 beoordelingen) (GEZIEN).
+- Geen forumvragen gezocht (reddit.com gaf eerder 403).
+
+### Het aanbod
+1. **Califlower Mk1 van Vector 3D** ($6, 59 makes, 1.806 likes, 144 reacties; maat en scheefstand in XY met een rekenblad). Er is een Mk2 met een webcalculator, alleen in hun eigen webwinkel en duurder; Printables-kopers krijgen korting. Grote speler in deze nis (GEZIEN). Hoeveel abonnees het YouTube-kanaal van Vector 3D heeft, kon ik niet lezen.
+2. **Calilantern Mk1 van Vector 3D** ($10, 16 makes, 336 likes; alle drie de vlakken, 30 pagina's uitleg; Mk2 ook in de eigen winkel) (GEZIEN).
+3. **Clearance Tolerance Test van 3DMakerNoob** (gratis, 77.207 downloads, 995 makes, juni 2024): de standaard voor speling, en gratis (GEZIEN).
+
+### Waarom wij zouden winnen
+Geen voordeel. Het enige wat wij hebben is dat de uitkomst (bijvoorbeeld "zet 0,20 mm") direct in Click Joints Pro past. Maar Pro heeft die keuze al, en een gratis blokje geeft hetzelfde getal. Califlower verkoopt rekenwerk dat je niet met je ogen doet (scheefstand naar firmwarewaarden); bij speling kijk je gewoon welk pinnetje los draait. En een kalibratietool die niemand van ons heeft geijkt op een echte printer, verkopen we niet eerlijk. Zonder printer krijgt dit een lager cijfer.
+
+### Hoe we de kopers bereiken
+- Ons Printables-account (Thijs (Dortus)): 3 modellen, samen 1 download, 0 volgers (GEZIEN, `userModels`, 1 dec 04:00). Het nieuwe Pin Tolerance Test Block van 30 nov staat op 0.
+- YouTube: ±9.400 weergaven in totaal (GEZIEN in de lat), gericht op Blender, niet op printer afstellen (GOK).
+- Bereik: een paar tientallen mensen in 3 maanden (GOK).
+
+### Bouwtijd
+1 tot 2 dagen voor een testprint met 6 spelingen en een rekenpagina op dortus.com (GOK). Kan binnen 2 weken, maar ijken kan niet zonder printer.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: €0 (zoals Pin Tolerance Tester: 0 makes in 2 jaar).
+- Midden: €15 (5 verkopen van €3 via Printables of Gumroad).
+- Hoog: €120 (30 verkopen van €4, als een gratis versie 1.000+ downloads haalt en 3% koopt; onze huidige blokken halen 1 download).
+
+### Stopregel
+Alleen opnieuw bekijken als (a) er een printer of vaste tester komt die de rekenhulp ijkt, én (b) een betaalde spelingtest van een maker zonder groot kanaal ergens 20+ makes of verkopen haalt. Zolang de spelingtest van 3DMakerNoob gratis 77.000 downloads heeft, niet doen.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Waar betaald wél verkoopt op Printables (nieuw, voor iedereen die een product kiest):** de top 10 van alle betaalde modellen heeft samen 742 makes. Plek 1, 3 en 4 zijn van soozafone, de maker van Dummy 13: Dragon action figure ($4,90, 120 makes), PAM (Poseable Artist's Model) ($6,30, 85) en M13 THOR mecha kit ($8,40, 82). McGybeer: Articulated Dragon ($5, 34) en Articulated Racoon ($5, 30). Beweegbare figuren verkopen dus wel betaald op Printables, maar bij makers die al een groot gratis publiek hebben (Dummy 13: 334.545 downloads, kans 11). Per categorie: Action Figures & Statues 218 betaalde modellen met makes, samen 898 makes, maar maar 12 met 10+ (GEZIEN).
+- **Schuimpijl-blasters** zijn de categorie waar betaald het best werkt: Outdoor Toys, 64 modellen, 838 makes, 32 met 10+; bijna allemaal van één maker, Leedle Dynamics ($3,50 tot $5,60, tot 54 makes per model) (GEZIEN). Niet voor ons: mechaniek die je moet testen.
+- **Grote functionele behuizingen** verkopen voor $8 tot $22: Modular 10" Server Rack 108 makes, BeamCase 56, NAS CASE 6-bay 30, ATX PC Case "180 x 180 mm print volume!" 28 (GEZIEN). Dat laatste laat zien dat "past op een klein bed" een verkoopargument is; voor de etalage van Click Cuts (idee, niet getoetst).
+- **Voor de hoofdchat:** onze 3 modellen op Printables hebben in 4 dagen samen 1 download. Wie Printables als bereik voor Pro wil gebruiken, heeft daar nu niets.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (`morePrints` betaald op makes, `searchPrints2`, `print`, `userModels`), [Califlower op Printables](https://www.printables.com/model/682023), [Calilantern op Printables](https://www.printables.com/model/900441), MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Gumroad `gumroad.com/products/search`; alles met curl, di 1 dec ±03:55 tot 04:10 NL. YouTube gaf geen abonneetal; Etsy, Cults3D en Reddit niet gemeten (gaven eerder 403).
+
+---
+
 ## Kans 11: een gewrichtenpakket voor ontwerpers (losse klik- en kogelgewrichten in maten, als STL en STEP, om in je eigen beweegbare figuur te zetten), gemaakt met Click Joints Pro (di 1 dec, run ±02:54 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: niet zelf figuren maken, maar de gewrichten zelf verkopen aan mensen die figuren ontwerpen in Fusion, Tinkercad of Onshape en geen Blender gebruiken. Click Joints Pro maakt die gewrichten al; een pakket in vaste maten is snel te maken. Maar er is geen betaalde vraag: op Printables staan 4 betaalde modellen met kogelgewricht of articulatie in de naam, samen 0 makes, en op Gumroad heeft geen enkel los gewrichtenpakket een beoordeling. Losse gewrichten zijn gratis en vooral mechanisch (camerahouders, telefoonhouders, PTFE-geleiders). Wie beweegbare figuren ontwerpt, pakt de gewrichten van Dummy 13: die zijn gratis en zijn de standaard geworden ("Dummy 13 joints" staat in de naam van andere figuren). Daar staat niets tegenover dat wij beter doen.
