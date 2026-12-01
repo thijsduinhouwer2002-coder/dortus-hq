@@ -48,7 +48,8 @@ def alles(uitmap):
     platen = pen_objecten()
     stap("bedden: testblok in meerdere stukken met pennenplaten", len(lijst) >= 2 and len(platen) >= 1,
          f"{len(lijst)} stukken, {len(platen)} platen")
-    stap("bedden: vinkje One file staat standaard aan", inst.een_bestand is True)
+    standaard = type(inst).bl_rna.properties["een_bestand"].default  # test_kern switched it off in this scene
+    stap("bedden: vinkje One file staat standaard aan", standaard is True, str(standaard))
     inst.formaat = "3MF"
     inst.plat = True
     # the old way first, to compare: one 3MF per piece
