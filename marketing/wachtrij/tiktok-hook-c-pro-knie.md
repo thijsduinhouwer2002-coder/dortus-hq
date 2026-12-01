@@ -1,6 +1,6 @@
 # TikTok hook-variant c2: pro-knie (vrije dag, na keuring en blinde test)
 
-- status: groen
+- status: open
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -21,6 +21,3 @@ How far can your printed knee bend? Figure from rig gives every joint a hinge or
 
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
-
-## Oranje-besluit
-- hoofdchat 1 dec ±09:40 NL: groen. Daan keurde het filmpje (zie status hierboven), eerste beeld GESLAAGD in de blinde test (organisatie/blindtest/uitslag/), en de hoofdchat bekeek zelf de beelden 0 tot 10 s. Tekst nagekeken: geen Gumroad, geen https, geen 'link in bio', geen < of >; dortus.com/tt over te typen; bestand geeft 200. Moment 2026-12-02T18:00:00+01:00. Reden voor deze route: de Keurder van Roep draait pas om 20:43 en dan is 18:00 voorbij; Thijs wil de nieuwe hooks zo snel mogelijk op TikTok (30 nov 22:45).
