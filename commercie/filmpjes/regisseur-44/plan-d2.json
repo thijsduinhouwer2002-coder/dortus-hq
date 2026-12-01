@@ -1,0 +1,22 @@
+{
+ "uitleg": "Variant d2 (#704) na Daan nee 7 (#728): een lijn zonder terugsprong. Hook: net na de klik op Figure from rig, delen in kleur die draaien en uit elkaar gaan ('Stop cutting joints by hand', dan 'Every joint gets a hinge or a ball'). Het grijze knie-stuk is eruit (M1 en M2), dan meteen het gekleurde figuur in pose zoals de studio-render erna. Uitsnede in stuk 2 rechts van de werkbalk (M3). Tekst op y 1450 (kan).",
+ "stukken": [
+  {
+   "naam": "hook: net na de klik, delen in kleur die draaien en uit elkaar gaan",
+   "van": "knop", "van_plus": 0.3, "tot": "knop", "tot_plus": 2.47,
+   "zoom": [[0, 343, 1120, 687], [2.17, 343, 1120, 687]],
+   "tekst": [
+    {"van": 0, "tot": 1.25, "regels": ["Stop cutting joints", "by hand"], "g": 88, "y": 1450, "geel": [1]},
+    {"van": 1.25, "tot": 2.17, "regels": ["Every joint gets", "a hinge or a ball"], "g": 80, "y": 1450}
+   ]
+  },
+  {
+   "naam": "gekleurd figuur in pose, zijbalk dicht met de echte toets N",
+   "van": "kleur", "van_plus": 1.0, "tot": "eind",
+   "zoom": [[0, 500, 1020, 860], [3.2, 500, 1020, 830]],
+   "tekst": [
+    {"van": 0, "tot": 3.2, "regels": ["Then pose", "your figure"], "g": 80, "y": 270}
+   ]
+  }
+ ]
+}

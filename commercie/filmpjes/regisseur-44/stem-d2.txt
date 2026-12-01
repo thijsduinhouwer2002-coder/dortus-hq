@@ -1,0 +1,4 @@
+Stop cutting joints by hand.
+One click on Figure from rig, and every joint gets a hinge or a ball.
+Then pose your figure.
+Click Joints Pro, add-on for Blender.

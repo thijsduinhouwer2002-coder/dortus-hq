@@ -39,3 +39,13 @@ Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieu
 - Controle (GEZIEN): 12,90 s, 387 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). 20 beelden bekeken, eerste beeld groot. Strook `strook-hook-d.jpg` (0; 0,7; 1,5; 3; 6; 10 s).
 - Stem d (voor Max): `stem-d.txt`, bestandsnaam `tiktok-rig-hook-d-elevenlabs.mp3`.
 - Blinde test: `blindtest-set-hook-d.json`, na 09:00 NL naar `organisatie/blindtest/sets/` (Gemini-quotum).
+
+## Ronde 2 van d (d2), 1 dec ±06:35 NL, na Daan nee 7 (#728)
+- Opnieuw echt opgenomen in een nieuwe sessie: `neem_op.sh` ongewijzigd (Blender 5.3.0, Pro-zip van main, echte muis; 406 beelden 30/1, vangnet leeg, knie stop 119,96°, rood 135,9°, pose 0 botsingen; delen `film-hook-d2.json`).
+- M1 (verhaal loopt terug): het grijze knie-stuk is eruit. Een lijn: klik, delen in kleur die uit elkaar gaan, dan meteen het gekleurde figuur (zelfde oranje en blauw als de studio-render) dat gaat lopen, dan de studio-render. Twee looks, de tweede is de eindlook.
+- M2 (knie van voren): vervalt, er staat geen knie meer in d2. De knie van opzij zit al in c2 (#727).
+- M3 (paneelrand): stuk 2 is uitgesneden op x 70 tot 930 van de weergave na de echte toets N: geen werkbalk links, geen assenkruis of knoppen rechts, geen kopregel boven (zelf nagekeken op ware maat, beelden 66, 95, 140, 160).
+- Kan: tekst in de hook op y 1450 (was 1560). 'Right hip ±30°' staat er nog in (komt van Pro zelf in de opname).
+- Plan `plan-d2.json`. Controle (GEZIEN): 10,87 s, 326 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB); mpdecimate 29 bijna gelijke beelden (rust in de studio-render). Strook `strook-hook-d2.jpg`, eerste beeld groot bekeken. Vervangt `tiktok-rig-hook-d.mp4`.
+- Stem d2 (voor Max): `stem-d2.txt`, bestandsnaam `tiktok-rig-hook-d2-elevenlabs.mp3`.
+- Blinde test: `blindtest-set-hook-d2.json`, na 09:00 NL naar `organisatie/blindtest/sets/`.
