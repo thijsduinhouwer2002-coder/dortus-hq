@@ -5,6 +5,7 @@
 - soort: video
 - product: click-joints-pro
 - bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-02-yt-short-pro-stl-stil.mp4
+- nieuwe versie (Regisseur 1 dec, #704): eerste seconde stond stil, nu een rustige inzoom op de echte opname vanaf beeld 1; eerste beeld gelijk, tekst en lengte gelijk. Bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-44/naloop/2026-12-04-tiktok-pro-stl-knie-beweegt.mp4 . WACHT OP KEURING Daan (zie `commercie/filmpjes/regisseur-44/naloop/LEESMIJ.md`). Tot die ja plaatst de Maker het oude bestand hierboven; na de ja dit bestand.
 - bron-Short: `marketing/wachtrij/2026-12-02-yt-short-pro-stl-stil.md`
 - lengte: 31,7 s, staand 1080x1920, 30/1, 951 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 30 nov)
 - geluid_check: GOED (gemiddeld -13,6 dB, piek -1,5 dB), 30 nov 2026 ±22:30 NL op dit bestand

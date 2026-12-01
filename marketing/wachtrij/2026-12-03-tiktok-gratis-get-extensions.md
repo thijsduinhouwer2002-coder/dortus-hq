@@ -5,6 +5,7 @@
 - soort: video
 - product: click-joints (gratis)
 - bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-11-30-yt-short-gratis-get-extensions.mp4
+- nieuwe versie (Regisseur 1 dec, #704): eerste seconde stond stil, nu een rustige inzoom op de echte opname vanaf beeld 1; eerste beeld gelijk, tekst en lengte gelijk. Bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-44/naloop/2026-12-03-tiktok-gratis-get-extensions-beweegt.mp4 . WACHT OP KEURING Daan (zie `commercie/filmpjes/regisseur-44/naloop/LEESMIJ.md`). Tot die ja plaatst de Maker het oude bestand hierboven; na de ja dit bestand.
 - bron-Short: `marketing/wachtrij/2026-11-30-yt-short-gratis-get-extensions.md`
 - lengte: 24,0 s, staand 1080x1920, 30/1, 721 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 30 nov)
 - geluid_check: GOED (gemiddeld -13,4 dB, piek -2,1 dB), 30 nov 2026 ±22:30 NL op dit bestand

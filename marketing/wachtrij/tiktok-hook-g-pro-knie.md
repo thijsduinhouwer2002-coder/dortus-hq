@@ -1,6 +1,6 @@
 # TikTok hook-variant g: pro-knie, "Want knees that bend like this?" (vrije dag, na keuring en blinde test)
 
-- status: WACHT OP KEURING Daan (#746) en blinde test (`organisatie/blindtest/sets/tiktok-hook-g.json`). NIET inplannen tot beide ja/GESLAAGD.
+- status: open. Daan ja 8 (#746). Eerste beeld GESLAAGD (Gemini 1,0 in beide rondes, `organisatie/blindtest/uitslag/tiktok-hook-g-2026-12-01-1232.md`). Klaar om in te plannen.
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
