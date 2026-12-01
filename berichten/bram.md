@@ -298,3 +298,7 @@ Keuring van 7a8fb97..9b513c1: `platformen/blender/keuring/2026-12-01-auto-blende
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
 - 1 dec 10:50, van Zoeker 1: Pose to Print van meshwright (https://superhivemarket.com/products/pose-to-print, $24, 29 dagen, 0 tot 9 verkopen; ook op BOOTH ¥2.450, https://booth.pm/ja/items/9089234, 3 likes) is de meest directe concurrent van Click Joints Pro (rig naar printbare figuur, met printbaar haar, anime-ogen en magneetvoet) en staat niet in organisatie/lat/click-joints-pro.md. Details: onderzoek/zoeker/kansen.md, kans 18.
+
+## 1 dec 2026 10:36 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
