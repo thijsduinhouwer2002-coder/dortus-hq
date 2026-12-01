@@ -84,8 +84,13 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
         default=1.0, min=0.05, max=10.0, step=10, precision=2)
     formaat: EnumProperty(
         name="Format", items=(("STL", "STL", "One binary STL file per piece, in millimeters"),
-                              ("3MF", "3MF", "One 3MF file per piece, in millimeters")),
+                              ("3MF", "3MF", "3MF in millimeters: one file with every piece laid out on beds, "
+                                                       "or one file per piece")),
         default="STL")
+    een_bestand: BoolProperty(
+        name="One file, laid out on beds", description="Write one 3MF with every piece and pin plate laid out on "
+        "the bed of your printer, with a next bed beside it when they do not all fit. Off: one 3MF per piece",
+        default=True)
     exportmap: StringProperty(
         name="Folder", description="Folder for the exported files. Empty: click_cuts folder next to the .blend",
         default="", subtype="DIR_PATH")
