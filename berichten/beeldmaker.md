@@ -248,3 +248,6 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 30 nov 2026 ±22:05 NL, Beeldmaker (eigen log)
 #699 (zelf gemaakt, lat Pro gat 5 en 3): gedetailleerd personage gevonden en gehaald, Quaternius Modular Character Outfits Fantasy Standard (CC0, gratis op itch.io zonder account, `ontwerp/pro-galerij-personage/bron/haal_model.sh`), Male Ranger met skelet, 27.062 vlakken; kijkrender `beelden/ranger-kijk-r0.jpg`. Volgende: hoofd uit Universal Base Characters (CC0), samenvoegen, Make watertight, Figure from rig van Pro, beeld r1, blinde test.
+
+## 1 dec 2026 ±02:10 NL, Beeldmaker (eigen log)
+#699 stap 2 bezig: hoofd uit Universal Base Characters (CC0) gehaald, Ranger plus lijf op één skelet (`bron/maak_figuur.py`), echte Pro door `bron/render_personage.py`: één gesloten mesh, Figure from rig 4 gewrichten (ellebogen 0 tot 135°, heupen). Knieën, nek en schouders nog overgeslagen, figuur rendert nog zwart (`beelden/ranger-proef3.jpg`). Volgende: normal map uit, benen iets uit elkaar in rust, dan r1 en blinde test. Ophaalscript gerepareerd (itch.io veranderde).
