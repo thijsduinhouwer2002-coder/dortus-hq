@@ -1,0 +1,159 @@
+{
+ "uitleg": "Variant f (#704): scharnier-Short 115 graden, patroon 1 uit marketing/hooks-onderzoek.md ('Stop doing X by hand' als 'Stop guessing'). Zelfde opname-verloop als e2 (neem_op_e.sh), nieuwe tekst per moment; kan-punten Daan #742: grotere muispijl, band dichter, geen muis in het Fit test-stuk.",
+ "stukken": [
+  {
+   "naam": "hook: knie buigt al, stopt op 115, voorbij is rood",
+   "van": "schuif",
+   "van_plus": 0.3,
+   "tot": "rood",
+   "tot_plus": 0.95,
+   "zoom": [
+    [
+     0,
+     312,
+     930,
+     600
+    ],
+    [
+     3.75,
+     316,
+     930,
+     628
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.6,
+     "regels": [
+      "Stop guessing how far",
+      "your printed knee bends"
+     ],
+     "g": 78,
+     "y": 330,
+     "geel": [
+      1
+     ]
+    },
+    {
+     "van": 1.6,
+     "tot": 2.6,
+     "regels": [
+      "This one stops",
+      "right at 115°"
+     ],
+     "g": 88,
+     "y": 330,
+     "geel": [
+      1
+     ]
+    },
+    {
+     "van": 2.6,
+     "tot": 3.75,
+     "regels": [
+      "Past the stop?",
+      "Red shows where it hits"
+     ],
+     "g": 80,
+     "y": 330,
+     "geel": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "zo: echte klik op 115 graden in het paneel",
+   "van": "start",
+   "van_plus": 0.45,
+   "tot": "klik",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     840,
+     830,
+     480
+    ],
+    [
+     0.82,
+     829,
+     815,
+     440
+    ],
+    [
+     2.05,
+     829,
+     815,
+     440
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 2.05,
+     "regels": [
+      "Set the stop",
+      "with one click"
+     ],
+     "g": 84,
+     "y": 300,
+     "geel": [
+      1
+     ],
+     "band": "breed"
+    }
+   ],
+   "markering": [
+    {
+     "van": 0.8,
+     "tot": 1.45,
+     "box": [
+      768,
+      799,
+      889,
+      827
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "terug naar 0, Fit test-zin",
+   "van": "rood",
+   "van_plus": 1.2,
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     316,
+     930,
+     628
+    ],
+    [
+     2.0,
+     316,
+     925,
+     600
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 3.2,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 66,
+     "y": 330,
+     "geel": [
+      0
+     ]
+    }
+   ],
+   "muis_tot": 0
+  }
+ ],
+ "pijl_schaal": 2.0
+}

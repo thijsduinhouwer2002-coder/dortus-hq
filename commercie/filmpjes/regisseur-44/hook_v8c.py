@@ -39,9 +39,11 @@ def tekst_laag(regels, g=96, y_mid=560, geel=(), x_mid=W / 2, band=False):
     lh = int(g * 1.18)
     y = y_mid - lh * len(regels) / 2
     if band:      # donkere band achter de tekst, zodat hij niet door de knoppen van het paneel loopt
-        bw = max(d.textlength(r, font=f) for r in regels) + 2 * 40
-        d.rounded_rectangle((x_mid - bw / 2, y - 24, x_mid + bw / 2, y + lh * len(regels) + 14), radius=28,
-                            fill=(14, 14, 16, 225))
+        bw = max(d.textlength(r, font=f) for r in regels) + 2 * 48
+        if band == "breed":      # over de hele breedte, zodat er geen half paneel naast de band doorschemert
+            bw = W + 60
+        d.rounded_rectangle((x_mid - bw / 2, y - 30, x_mid + bw / 2, y + lh * len(regels) + 26), radius=28,
+                            fill=(14, 14, 16, 255 if band == "breed" else 245))
     for i, r in enumerate(regels):
         x = x_mid - d.textlength(r, font=f) / 2
         kleur = (255, 214, 64) if i in geel else (255, 255, 255)
@@ -104,7 +106,7 @@ def main():
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                             "-pix_fmt", "yuv420p", str(uit.with_suffix(".beeld.mp4"))], stdin=subprocess.PIPE)
-    pl = pijl()
+    pl = pijl(float(plan.get("pijl_schaal", 1.0)))      # grotere muispijl op de telefoon (kan Daan #742)
     tijdlijn = []
     t_uit = 0.0
     for stuk in plan["stukken"]:
@@ -132,7 +134,7 @@ def main():
                 laatst = m
             s = W / r[2]
             beeld = im.resize((W, H), Image.BICUBIC, box=(r[0], r[1], r[0] + r[2], r[1] + r[3]))
-            if m is not None:
+            if m is not None and t < stuk.get("muis_tot", 1e9):      # muis_tot: pijl weg na dit moment
                 mx, my = (m[0] - r[0]) * s, (m[1] - r[1]) * s
                 if -20 < mx < W and -20 < my < H:
                     beeld.paste(pl, (int(mx) - 2, int(my) - 2), pl)

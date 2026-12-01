@@ -1,0 +1,7 @@
+Voorleestekst hook-variant f (#704), stem Max, bestand tiktok-knie115-hook-f-elevenlabs.mp3
+1. Stop guessing how far your printed knee bends.
+2. This one stops right at 115 degrees.
+3. Past the stop? Red shows where the parts hit.
+4. Set the stop with one click.
+5. Print the Fit test strip first: every printer is different.
+6. Click Joints Pro, add-on for Blender.

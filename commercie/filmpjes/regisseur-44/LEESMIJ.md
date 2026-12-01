@@ -66,3 +66,11 @@ Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieu
 - M2: het label "Bends 0° to 115°" in de weergave (boven het been, schermregel ±210) valt in elk shot helemaal buiten de uitsnede; in het paneel staat de regel helemaal in beeld.
 - M3: stuk "Print the Fit test strip first" blijft dichtbij op het been (zelfde uitsnede als de hook, langzaam 628 naar 600), begint 0,25 s later zodat er geen rood meer in staat; geen sprong naar het brede venster. Tekst bovenin zoals in de hook.
 - Controle (GEZIEN): 13,27 s, 398 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). Eerste beeld gelijk aan e (gemiddeld verschil 0,28), dus de blinde test blijft gelden. 16 beelden in `strook-hook-e2.jpg`, het klikmoment groot bekeken.
+
+## Variant f, 1 dec ±11:45 NL (nieuwe sessie, opnieuw echt opgenomen)
+- **f** = tweede hook-variant voor de scharnier-Short met eindstop 115° (WqgDSDL5twg), patroon 1 uit `marketing/hooks-onderzoek.md` ("Stop doing X by hand", hier "Stop guessing"). e2 is Daan ja 8 (#742).
+- Opname: `neem_op_e.sh` ongewijzigd (Blender 5.3.0, Pro-zip van main, echte muis; 359 beelden, stand 115, stop 114,96°, op de stop 114,4°, rood 128,7° met 7 vlakken, vangnet leeg). Schermindeling gelijk aan e2.
+- Montage `PLAN=plan-f.json`. Tekst per moment: "Stop guessing how far / your printed knee bends" (beeld 0, knie buigt al), "This one stops / right at 115°", "Past the stop? / Red shows where it hits", dan de echte klik op 115° met "Set the stop / with one click", dan "Print the Fit test strip first" en de studio-render uit v8c.
+- Kan-punten Daan #742 verwerkt in `hook_v8c.py`: `pijl_schaal` (muispijl 2x groter), band `"breed"` over de hele breedte en dicht (geen "Diameter / Clearance" meer erdoorheen), `muis_tot` (geen muispijl in het Fit test-stuk).
+- Controle (GEZIEN): 13,23 s, 397 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). 16 beelden in `strook-hook-f.jpg`, eerste beeld en klikmoment groot bekeken.
+- Stem f (voor Max): `stem-f.txt`. Blinde test: `organisatie/blindtest/sets/tiktok-hook-f.json`.
