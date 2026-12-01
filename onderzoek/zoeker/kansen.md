@@ -46,6 +46,60 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Betaalde cursus beweegbare printfiguren ontwerpen in Blender | Z2 | `kansen-2.md`, kans 19 |
 | 2 | Beweegbare draagbare cosplaydelen (vingerklauwen, gelede staarten, vleugelframes) | Z2 | `kansen-2.md`, kans 20 |
 | 2 | Animatronica: Blender-animatie naar echte servo's (Arduino, ESP32) voor geprinte figuren en props (gratis Servo Animation 5.433 downloads, gratis Bottango buiten Blender, betaald 0) | Z1 | hieronder, kans 20 |
+| 2 | Uitbreidingen voor Dummy 13 (harnassen, hoofden, wapens, standaards; groot maar gratis, betaald bijna niets) | Z2 | `kansen-2.md`, kans 21 |
+| 2 | Voortbeweging voor eigen rigs: loopcycli en procedurele looptjes voor mensen, dieren en wezens (Fauna Master Pro 1.200+ met eigen dieren; Moveset Free 1.519 downloads in 30 dagen maar betaald Moveset 0 tot 9) | Z1 | hieronder, kans 21 |
+
+---
+
+## Kans 21: voortbeweging voor eigen rigs, loopcycli en procedurele looptjes (een rig van een mens, dier, insect of robot met een paar schuiven laten lopen, rennen of kruipen, ook langs een pad, en bakken naar een gewone actie), voortbouwend op botnamen herkennen in Click Joints Pro (di 1 dec, run ±13:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: eigen keuze. Kans 3 ging over kant-en-klare animaties voor mensen (Mixamo in Blender); deze keer de stap ernaast: een looptje *maken* voor elke rig, ook voor dieren en wezens met vier, zes of acht poten, waar Mixamo niets doet. Nagekeken: "walk", "locomotion", "gait" en "Fauna" stonden nergens; Moveset wel (kans 3, 0 tot 9). Nieuw bewijs sinds kans 3: de gratis versie van Moveset staat sinds 1 nov op Extensions. Uitkomst: wat verkoopt is een kant-en-klare dierenbibliotheek met simulatie (Fauna Master Pro), geen gereedschap. Gereedschap om zelf een looptje te maken verkoopt weinig, en gratis groeit het hard.
+
+### Hoe gemeten (GEZIEN, 1 dec ±13:25 tot 14:05 NL)
+- Superhive-zoekopdracht voor "walk cycle", "procedural animation", "locomotion", "procedural walk", "creature animation", "quadruped", "run cycle" en "gait", pagina 1 tot 5: 716 verschillende producten, van alle 716 de productpagina gelezen (scripts van kans 1, trager herhaald na blokkades). Data: `onderzoek/zoeker/data/superhive-voortbeweging-zoek-2026-12-01.jsonl`.
+- extensions.blender.org: de open lijst van alle 1.726 extensies doorzocht op walk, locomotion, gait, crawl, leg, foot, creature, moveset, stride; van de treffers de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-voortbeweging-2026-12-01.jsonl`.
+- moveset3d.com (voorpagina), de Superhive-pagina's van Moveset, Fauna Master Pro, Free Walk for Rigify. Gumroad-zoek-API: "moveset", "walk cycle blender", "procedural animation blender", "blender locomotion". Blender Artists zoek-JSON sinds 1 jan 2026: "procedural walk", "walk cycle generator", "quadruped walk", "spider walk".
+
+### De vraag
+- **Wat verkoopt is een kant-en-klare dierenbibliotheek** (GEZIEN, Superhive 1 dec): [Fauna Master Pro](https://superhivemarket.com/products/fauna-master-pro) ($50, 150+ diersoorten met eigen animaties en simulatie) **1.200+ in ongeveer een jaar, 23 ratings**, plus uitbreidingen Farms & Husbandry en Coral Reef ($20) elk 100+. Rekensom omzet: 1.200 keer $50 is minstens ±$60.000 bruto in een jaar (GOK, zonder kortingen). Ook gebundelde bibliotheken: [Auto-Rig Pro: Animation Library](https://superhivemarket.com/products/auto-rig-pro-animation-library) ($50, 150 animaties) 1.200+ in ruim 3 jaar, Auto-Rig Pro: Easy-Animations (wezens) 400+ in bijna 2 jaar.
+- **Gereedschap om zelf een looptje te maken verkoopt weinig** (GEZIEN, Superhive): [Free Walk for Rigify](https://superhivemarket.com/products/free-walk-for-rigify) ($10, loopcyclus of vrij lopen voor Rigify) **100+ in bijna 3 jaar**; Translational Walk Aid ($20) 90+ in ruim 3 jaar; Third Person Kit ($24) 70+ in een jaar; Foot Flow ($25, voetglijden herstellen) 40+ in 7 maanden; PickUp Animation Tools ($18) 40+; Walk on Path ($8, lopen langs een curve) 20+ in ruim een jaar. Moveset ($30, 1.100+ procedurele animaties voor elke mensenrig) **0 tot 9 na 2 maanden** en Moveset Animals ($25, 21 dieren) **0 tot 9 na 1 maand**, ook nu met 35% Black Friday-korting (GEZIEN, moveset3d.com). Let op: Moveset verkoopt ook op Gumroad, itch.io en de eigen site; die aantallen zijn niet openbaar.
+- **Gratis groeit hard** (GEZIEN, Extensions 1 dec): [Moveset Free](https://extensions.blender.org/add-ons/moveset/) (55 procedurele animaties voor elke mensenrig, met link naar de betaalde versie) **1.519 downloads sinds 1 nov**, dus ±51 per dag (1.519 / 30). [NK Auto IK](https://extensions.blender.org/add-ons/nk-auto-ik/) (herkent zelf benen en armen, bouwt IK en kiest de buigrichting van knie en elleboog) **2.446 sinds 29 okt**, ±74 per dag (2.446 / 33). Echte procedurele loopgereedschappen voor dieren of insecten staan niet op Extensions.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jan 2026): weinig vraag. "Quadruped walk cycle" (14 nov, 1 bericht, 32 keer bekeken, https://blenderartists.org/t/1657627; iemand animeert een geit met de hand), "Rig and Animate in Blender Without Mixamo? My Test" (2 okt, 82 keer bekeken, https://blenderartists.org/t/1654080). Een nieuwe concurrent in aanbouw: "Testing new biped system" (8 nov, 27 berichten, 429 keer bekeken, https://blenderartists.org/t/1657119), een add-on die voetstappen op een curve zet en de rig erover laat lopen.
+- **Gumroad** (DERDEN, zoek-API): geen loopgereedschap met beoordelingen; wel Foot-Work Blender Addon (gratis, 5 beoordelingen) en RealMotion Pro ($25, 12 beoordelingen; op Superhive 800+ in bijna 2 jaar, 20 ratings), een algemeen animatiehulpje.
+
+### Het aanbod: de 3 sterkste
+| Product | Prijs | Verkopen | Laatste update | Wat het is |
+|---|---|---|---|---|
+| [Fauna Master Pro](https://superhivemarket.com/products/fauna-master-pro) (lazy3d) | $50 | 1.200+, 23 ratings | uitgebracht ±1 jaar geleden, werkt in Blender 4.4 tot 5.3 (dus bijgehouden) | 150+ kant-en-klare dieren met animatie en kudde- of zwermsimulatie, losse uitbreidingspakketten |
+| [Moveset](https://superhivemarket.com/products/moveset-animations-for-any-humanoid-rig) en [Moveset Free](https://extensions.blender.org/add-ons/moveset/) (nomicro-studio) | $30 (gratis versie met 55 clips) | betaald 0 tot 9; gratis 1.519 in 30 dagen | gratis versie 5 dagen geleden (1.3.12) | procedurele animaties op elke mensenrig (Rigify, Mixamo, Unreal, VRoid of eigen botkaart), schuiven voor tempo en houding, bakken en exporteren met root motion |
+| [Free Walk for Rigify](https://superhivemarket.com/products/free-walk-for-rigify) | $10 | 100+, 4 ratings | ±3 jaar oud, Blender 3.3 tot 5.0 | loopcyclus of vrij lopen voor een Rigify-rig, met live voorbeeld |
+
+Grote spelers: voor dieren is Fauna Master Pro de vaste keuze, met een bibliotheek die wij niet kunnen maken. Voor mensen doet Moveset alles wat wij zouden bedenken (elke rig, botkaart, schuiven, export) en geeft de basis gratis weg. Mixamo blijft gratis voor kant-en-klare mensenanimaties (kans 3).
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Ons enige stukje (Pro herkent botnamen van Mixamo, Rigify en VRoid) doen Moveset en NK Auto IK al, gratis en voor elke rig. Een goed looptje maken is animatiekennis (gewicht, contact, ritme) en voor dieren per soort anders; die kennis en een bibliotheek hebben wij niet. Wat verkoopt (Fauna Master Pro) is vooral inhoud: 150 diersoorten met modellen en animaties.
+
+### Hoe we de kopers bereiken
+- De kopers zijn animators, gamemakers (Unity, Unreal, Godot) en filmmakers die een figuur of dier moeten laten lopen. Die zitten op Superhive, Extensions, YouTube-kanalen over animatie en gamedev (GOK).
+- Onze kanalen: gratis Click Joints op Extensions 505 downloads (GEZIEN, zie kans 8), Pro 2 verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). Ons publiek is printers en makers van figuren, geen animators: GOK hooguit 5% overlap.
+- GOK: met wat we hebben bereiken we in 3 maanden 100 tot 300 animators. Ter vergelijking: Moveset haalt met een gratis versie ±51 downloads per dag en verkoopt op Superhive toch 0 tot 9.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een kale loopcyclus voor mensenrigs (benen herkennen, voetbanen, heupbeweging, bakken). Voor vier- en meerpoters per soort het goede ritme (stap, draf, galop, insectengang): weken extra, en het moet er goed uitzien naast Fauna Master Pro en Moveset Animals. Kan binnen 2 weken alleen als kaal hulpje, niet op het niveau van de concurrent.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals Moveset en Moveset Animals: 0 tot 9 op Superhive na 1 tot 2 maanden).
+- Midden: $70 (10 verkopen keer $10 keer 0,7; Free Walk for Rigify haalt ±3 per maand: 100 / 34 maanden).
+- Hoog: $525 (30 verkopen keer $25 keer 0,7; alleen als een animatiekanaal op YouTube ons oppikt).
+
+### Stopregel
+Dood zolang Moveset gratis 55 clips op elke rig zet en Fauna Master Pro de dierenhoek heeft. Opnieuw kijken als (a) betaald Moveset of Moveset Animals vóór half januari 2027 op 50+ staat op Superhive (zelfde scripts), of (b) Fauna Master Pro stopt met bijhouden (geen Blender 5.4 binnen 3 maanden na uitkomst), of (c) een koper van Pro vraagt om een printfiguur die ook kan lopen in een filmpje (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor ons eigen trechtertje (gratis Click Joints naar Pro):** Moveset doet precies wat wij doen, een gratis versie op Extensions met een link naar de betaalde, en haalt ±51 gratis downloads per dag tegen 0 tot 9 betaalde verkopen op Superhive in 2 maanden. Downloads op Extensions worden dus niet vanzelf verkopen. Bij ons: 505 gratis tegen 2 Pro. Dat steunt de regel "eerst de etalage op het niveau van de beste concurrent".
+- **Voor de lat van Pro:** [NK Auto IK](https://extensions.blender.org/add-ons/nk-auto-ik/) (gratis, ±74 downloads per dag) herkent benen en armen in elke mensenrig en kiest zelf de buigrichting. Pro moet ook rigs lezen met vreemde botnamen; dezelfde aanpak (op vorm herkennen in plaats van op naam) kan Pro sterker maken bij rigs zonder Mixamo-, Rigify- of VRoid-namen. Alleen als idee voor de eigenaar van Pro.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (716 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de treffers, moveset3d.com, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` en de draadjes 1657119, 1657627 en 1654080 (alle met curl, 1 dec ±13:25 tot 14:05 NL).
 
 ---
 
