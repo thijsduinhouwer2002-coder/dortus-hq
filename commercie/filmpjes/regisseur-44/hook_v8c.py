@@ -9,6 +9,7 @@ Opmerkingen van de hoofdchat (#704) verwerkt:
 De opname is echt (regisseur-30b/proces8.py onder Xvfb, echte muis, Pro van main); de zoom is alleen uitsnijden.
     python3 hook_v8c.py <opnamemap> <v8c.mp4 voor eindrender en muziek> <uit.mp4> [stem.mp3]"""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -87,7 +88,7 @@ def meng(a, b, t):
 def main():
     opn, v8c, uit = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     stem = Path(sys.argv[4]) if len(sys.argv) > 4 else None
-    plan = json.loads((Path(__file__).parent / "plan.json").read_text())
+    plan = json.loads((Path(__file__).parent / os.environ.get("PLAN", "plan.json")).read_text())
     film = json.loads((opn / "film.json").read_text())
     start = float((opn / "start.txt").read_text().strip())
     d = {k: v - start for k, v in film["delen"].items()}

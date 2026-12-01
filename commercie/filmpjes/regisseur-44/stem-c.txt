@@ -1,0 +1,7 @@
+1. How far can your printed knee bend?
+2. Too far, and red shows where parts would hit.
+3. Check it before you print: one click, Figure from rig.
+4. Every joint gets a hinge or a ball.
+5. Then pose your figure.
+6. Print the Fit test strip first: every printer is different.
+7. Click Joints Pro, add-on for Blender.

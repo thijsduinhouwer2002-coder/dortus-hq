@@ -15,3 +15,11 @@ Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieu
 - Tekst in de Blender-shots kleiner (76) en links van het paneel (midden x 370), en lager dan de kop: 'Figure from rig' ligt niet meer over het hoofd.
 - Controle (GEZIEN): 14,73 s, 442 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,4 dB, piek -2,5 dB), vangnet leeg, 0 botsingen in de pose; mpdecimate 37 bijna gelijke beelden (rust voor de klik). 14 beelden in `strook-hook-b2.jpg` en het eerste beeld groot bekeken.
 - Blinde test: `blindtest-set-hook-b2.json`, na 09:00 NL naar `organisatie/blindtest/sets/`.
+
+## Ronde 3 (b3) en variant c, 1 dec ±03:35 NL (nieuwe sessie, opnieuw echt opgenomen)
+- Opname: `neem_op.sh` ongewijzigd (Blender 5.3.0 van download.blender.org, Pro-zip van main met `e2e/maak_zip.sh betaald`), 406 beelden 30/1, vangnet leeg, knie: stop 119,96°, rood 135,9° (13 vlakken), pose 0 botsingen (log `opname-hook-b3-c.log.gz`, delen `film-hook-b3-c.json`). Eén opname voor b3 en c.
+- Montage: `hook_v8c.py` leest nu het plan uit `PLAN` (standaard plan.json): `PLAN=plan-b3.json` en `PLAN=plan-c.json`.
+- **b3** = b2 (Daan ja 8 #721) met zijn kan-punt: het tweede stuk stopt 0,5 s eerder, zodat de uitzoom naar het paneel met 'No joint yet' (rond 9,1 s in b2) weg is. 14,23 s, 427 beelden, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,4 dB, piek -2,5 dB). Vervangt `tiktok-rig-hook-b2.mp4`. Strook `strook-hook-b3.jpg`.
+- **c** = hook-variant voor de knie-Short (lcUBuWMaJ_A, 1.316 weergaven), patroon 3 uit `marketing/hooks-onderzoek.md`: beeld 0 is de knie die al buigt, ingezoomd, met de vraag "How far can your printed knee bend?"; op 1,2 s gaat hij voorbij de stop en wordt rood ("+16° past limit", "Too far? Red shows where parts hit"). Dan "Check before you print: Figure from rig", "Every joint gets a hinge or a ball", het gekleurde figuur in pose ("Then pose your figure") en de studio-render uit v8c. 13,63 s, 409 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). Strook `strook-hook-c.jpg`, eerste beeld groot bekeken.
+- Stem c (voor Max): `stem-c.txt`, bestandsnaam `tiktok-knie-hook-c-elevenlabs.mp3`.
+- Blinde test: `blindtest-set-hook-b3.json` en `blindtest-set-hook-c.json`, na 09:00 NL naar `organisatie/blindtest/sets/` (Gemini-quotum).
