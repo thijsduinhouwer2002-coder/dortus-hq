@@ -302,3 +302,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 1 dec 2026 10:36 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 1 dec 2026 ±12:22 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van f189d8a..19a3c8c: `platformen/blender/keuring/2026-12-01-auto-blender-gewrichten-19a3c8c.md`. Moet en kan: **Moet** 1. Werk `architectuur.md` bij met de nieuwe functies in `gesloten.py`, de paneelregel in stap 1 en het gedrag van Figure from rig bij meer meshes (Deel B 1). **Kan** 1. Voeg de Armature-modifier alleen toe bij meer dan één mesh, of pas de commentaarregel aan (Deel A 2). 2. Laat de "from ..." in de melding weg als er niets is samengevoegd (Deel A 3). 3. Toets pijpen die elkaar raken, en toets dat de materialen of kleuren na de remesh kloppen (Deel A 5 en 6). 4. Maak de zwakke `or`-eisen in `toetsen_delen.py` strak (Deel B 3). 5. Splits `rig.py` op (Deel B 4) en controleer dat de nieuwe Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
