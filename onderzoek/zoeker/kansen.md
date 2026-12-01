@@ -21,6 +21,60 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Draagbare grote prints (cosplayhelmen, protogenkoppen) als STL, gesneden met Click Cuts | Z2 | `kansen-2.md`, kans 7 |
 | 2 | Rig klaarmaken voor Unreal, Unity en Godot (Game Rig Tools, Uefy) | Z1 | hieronder, kans 7 |
 | 2 | Miniaturen poseren en printklaar maken: voetstuk, hol maken voor hars, wanddikte ("Pose to Print") | Z1 | hieronder, kans 8 |
+| 2 | Gezichtsanimatie: lip sync uit geluid, gezichtsrig, ARKit- en VRChat-gezichtsvormen | Z1 | hieronder, kans 9 |
+
+---
+
+## Kans 9: gezichtsanimatie in Blender (lip sync uit geluid, gezichtsrig, de 52 ARKit-vormen en VRChat-gezichtstracking) (di 1 dec, run ±01:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: eigen keuze binnen rigs en animatie; de enige grote hoek daarvan die nog nergens stond (nagekeken met grep op lip sync, facial, viseme, arkit in `onderzocht.md`, de verkenner-kansen, `kansen.md`, `kansen-2.md` en `platformen/blender-2/`; BOOTH 9 nov ging over Unity-tools voor VRChat, niet over Blender). Uitkomst: er wordt betaald, maar één oude reus (Faceit, 10.200+ verkopen voor $78) en een gratis muur (Lip Sync op Extensions, 44.334 downloads, 35 reviews 5,0). Van de ±20 nieuwe lip sync- en gezichtsadd-ons van het laatste jaar haalt alleen LipSync Studio van skava de 70+, en dat voor $9,99. Wij hebben er niets voor in huis: geen gezichtsrig, geen geluid, geen animatiekopers.
+
+### Hoe gemeten (GEZIEN, 1 dec ±01:25 tot 01:35 NL)
+- Superhive-zoekopdracht voor "lip sync", "lipsync", "facial rig", "face rig", "facial animation", "shape keys", "blendshapes", "arkit", "face capture" en "viseme", pagina 1 tot 5: 688 verschillende producten; van 671 de productpagina gelezen (scripts van kans 1, 4 tegelijk). Data: `onderzoek/zoeker/data/superhive-gezicht-lipsync-zoek-2026-12-01.jsonl`. Daarvan 394 met een gezichts- of vormwoord, 154 jonger dan een jaar (het grootste deel kant-en-klare personages, geen gereedschap). Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: dezelfde producten opgezocht in de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, release `archief-beelden-2026-11-22`; die bevat alleen producten jonger dan 6 maanden, dus Faceit niet).
+- extensions.blender.org: de open lijst (1.559 extensies) doorzocht op lip sync, viseme, facial, shape key, blend shape, arkit, mouth, expression, mocap: 31 treffers, van elk de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-gezicht-shapekeys-2026-12-01.jsonl`. Gumroad-zoek-API: "lip sync blender", "arkit blendshapes", "vrchat face tracking", "faceit blender", "facial rig blender". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **Er wordt betaald voor gezichtswerk, al jaren** (GEZIEN, Superhive): [Faceit](https://superhivemarket.com/products/faceit) 10.200+ ($78, ruim 6 jaar, 81 ratings; op Gumroad 13 ratings 5,0), BlendCap Performance Capture 800+ ($60, 4 maanden, 18 ratings; 15 nov 700+, dus +100 in 16 dagen; maar dat is vooral lichaam uit video), Syncnix 800+ ($5, 5 jaar), Shape Key Manager Pro 800+ ($4,99, 8 jaar), Rhubarb Lipsync NG 400+ ($12, 2 jaar), MHFRT (MetaHuman-gezicht naar Blender) 300+ ($24,99, 4 maanden; 15 nov ook 300+, stil).
+- **Gratis op Extensions** (GEZIEN, 1 dec): [Lip Sync](https://extensions.blender.org/add-ons/iocgpoly-lip-sync/) 44.334 downloads, 35 reviews 5,0, sinds apr 2025 (laatste update jun 2025); Apply modifier with shape keys 34.775; SKkeeper 30.378; Pose Shape Keys 28.146; Corrective Shape Keys 27.022. Jong: ARKit Blendshape Helper 3.918 (sinds mrt 2026), Face Shape Key Rig 3.134 (sinds jul 2026, gisteren bijgewerkt).
+- **Nieuwkomers van het laatste jaar** (GEZIEN, 1 dec; tussen haakjes 15 nov): [LipSync Studio](https://superhivemarket.com/products/lipsync-studio--audio-driven-mouth-animation-for-blender) 70+ (50+; $9,99, skava), AutoLipSync Pro 40+ (30+; $25), [FaceKeys](https://superhivemarket.com/products/facekeys) 50+ (20+; $29, de 52 ARKit-vormen op een VRM-avatar voor VTubers en VRChat), Shapes, Shape Key Editor 60+ (10+; $23,99, naar een bekende Maya-tool), Advanced Facial Rigging van Blender Studio 10+ ($60, een maand), LipSyncX 10+ (10+; $39,99), AudioRig 10+ (10+; $20). Op 0 tot 9: Audio Lip-Sync Pro ($49, 5 maanden), Easy Mouth Animation ($25, 3 maanden), Toon Face ($24), Super Easy Face Animation ($19), Lipkit ($14, 7 maanden), RealFace Rig ($29), FitFace ($28), Mimika Face Capture ($24), ARKit Magic, ARKit to MetaHuman, ShapeEmote, Advanced Blendshape Editor, Morph Target Pro.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): vooral uitleg en vacatures, geen roep om een tool. "Facial Rigging: How do you decide what goes to Bones vs. Blendshapes?" (15 jun, 9 berichten, https://blenderartists.org/t/1645021), "Trying to understand Manual Face/Eyelid Rigging" (8 jun, 11 berichten, https://blenderartists.org/t/1643804), "Universal Mouth Alternative?" (10 okt, 4 berichten, https://blenderartists.org/t/1654725). Drie vacatures voor een gezichtsrigger (nov).
+- **Gumroad** (DERDEN, zoek-API): het geld van VRChat-gezichtstracking zit in avatars, niet in gereedschap: Rexouium 2.089 ratings, Novabeast 1.438 ($35), Winterpaw Canine 1.376 (gratis). Geen enkel Blender-gereedschap voor gezichten met meer dan 27 ratings (BlendCap).
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen of gebruik | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| [Faceit](https://superhivemarket.com/products/faceit) (Fynn Braren) | $78 | 10.200+ (Superhive, 81 ratings), 13 ratings Gumroad | ruim 6 jaar, Blender 3.0 tot 5.2 | gezichtsrig plus de 52 ARKit-vormen in minuten, lip sync, gezichtsopname |
+| [Lip Sync](https://extensions.blender.org/add-ons/iocgpoly-lip-sync/) (Charley3D) | gratis | 44.334 downloads, 35 reviews 5,0 | sinds apr 2025 | lip sync uit geluid, offline met Vosk, meerdere talen |
+| [BlendCap](https://superhivemarket.com/products/blendcap) (Arcomade) | $60 ($39 op Gumroad) | 800+ (18 ratings), +100 in 16 dagen | 4 maanden | lichaam, handen en gezicht uit elke video op een rig |
+
+Grote spelers: ja. Faceit is de standaard, Auto-Rig Pro (72.000+, kans 3) heeft een eigen gezichtsrig, Blender Studio verkoopt sinds een maand zelf een cursus en rig, en gratis Lip Sync heeft de reviews.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Click Joints Pro leest de botten van een lichaam om gewrichten te zetten; van gezichten, vormsleutels, geluid of klanken hebben we niets. Onze testopstelling draait zonder geluid en zonder iemand die beoordeelt of een mond goed beweegt. De ene maker die precies onze breedte probeert (meshwright: FaceKeys, Mimika, WeightFix, SwayRig, Pose to Print, 20 producten, de oudste ruim een maand oud) verkoopt alleen FaceKeys boven 0 tot 9.
+
+### Hoe we de kopers bereiken
+- De kopers zijn animators, VTubers en makers van VRChat-avatars. Onze kanalen raken printers: gratis Click Joints op Extensions 505 downloads (GEZIEN, kans 8), Pro 2 betaalde verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). GOK: minder dan 1% van dat publiek animeert gezichten.
+- Op Superhive zouden we naast ±20 nieuwe lip sync- en gezichtsadd-ons staan, waarvan 13 op 0 tot 9 (GEZIEN).
+- GOK: met wat we hebben bereiken we in 3 maanden 20 tot 100 mensen die een gezichtstool zoeken.
+
+### Bouwtijd
+GOK 2 tot 3 weken voor lip sync uit geluid op de 52 ARKit-vormen (klanken herkennen kan met een open bibliotheek, zoals de gratis Lip Sync doet), maar keuren kan alleen met eigen ogen op een bewegende mond, en de 52 vormen zelf maken op een willekeurig gezicht (wat Faceit doet) is nog weken meer. Op het niveau van Faceit: niet binnen 2 weken.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $50 (0 tot 3 verkopen keer $20 keer 0,7, zoals Lipkit, Easy Mouth Animation en Audio Lip-Sync Pro).
+- Midden: $140 (10 verkopen keer $20 keer 0,7; LipSyncX en AudioRig haalden 10+ in 2 tot 6 maanden).
+- Hoog: $700 (40 verkopen keer $25 keer 0,7; alleen als we de snelheid van LipSync Studio of FaceKeys halen, die allebei ±20 tot 30 verkopen per 2 weken doen).
+
+### Stopregel
+Dood zolang gratis Lip Sync op Extensions staat en Faceit wordt bijgewerkt. Opnieuw kijken als (a) een nieuwkomer zonder groot kanaal (Easy Mouth Animation, Toon Face, RealFace Rig) vóór half februari 2027 de 100+ haalt (zelfde scripts), of (b) kopers van Pro vragen om een gezicht of mond op een figuur (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Patroon voor de negende keer:** veel kleine add-ons zonder kanaal leveren niets op (meshwright 20 producten, 1 boven 0 tot 9; skava 78 producten, alleen LipSync Studio 70+ en AI Mocap Studio 80+). Wat er bij skava wel verkoopt, kost $9,99 of $12,99: een lage prijs lijkt bij hem het verschil.
+- **Klein en groeiend: vormsleutels voor VTubers en VRChat** (FaceKeys 20+ naar 50+ in 16 dagen, $29). Zo'n VRM-avatar is ook een rig met bekende botnamen (VRoid, die Pro al herkent). Geen kans voor nu, wel een hint voor wie de lat van Pro bijwerkt: VTubers en VRChat-makers zijn een groep die betaalt voor avatars (Gumroad: Rexouium 2.089, Novabeast 1.438 ratings) en een eigen avatar als beweegbare figuur laten printen is een idee om ooit te toetsen.
+- **Shapes (10+ naar 60+ in 16 dagen, $23,99)** groeit omdat het een bekende Maya-tool naar Blender brengt; een merk van buiten Blender werkt hier als kanaal.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (671 stuks) en `superhivemarket.com/creators/meshwright`, extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de 31 treffers, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` (alle met curl, 1 dec ±01:25 tot 01:35 NL).
 
 ---
 
