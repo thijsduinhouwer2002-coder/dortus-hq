@@ -11,7 +11,7 @@ Gevonden met deze toets (1 dec, GEZIEN in 5.3.0):
 - op ware grootte (1,7 m) liep Blender vol (voxel 0,5 mm, 3400 op de lengte, gedood na 22 s). Nu begrenst
   veilige_voxel het aantal voxels en zegt de melding welke voxel het werd.
 - daarna liep 1,7 m nog vol in Blender 4.2 LTS (Daan #755: CI 14,5 GB). De remesh gaf 337.684 vlakken en de
-  Exact-solver (de enige in 4.2) at bij de eerste snede het geheugen op. Nu met Exact hooguit 120.000 vlakken
+  Exact-solver (de enige in 4.2) at bij de eerste snede het geheugen op. Nu met Exact en meer delen hooguit 120.000 vlakken
   (MAX_VLAKKEN_EXACT): lokaal GEZIEN 108.072 vlakken, voxel 4,89 mm, Blender onder 1,5 GB, KLAAR 0 FOUT.
 
 Eisen, op 150 mm:
