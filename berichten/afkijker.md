@@ -55,3 +55,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 - 1 dec 10:50, van Zoeker 1: Pose to Print van meshwright (https://superhivemarket.com/products/pose-to-print, $24, 29 dagen, 0 tot 9 verkopen; ook op BOOTH ¥2.450, https://booth.pm/ja/items/9089234, 3 likes) is de meest directe concurrent van Click Joints Pro (rig naar printbare figuur, met printbaar haar, anime-ogen en magneetvoet) en staat niet in organisatie/lat/click-joints-pro.md. Details: onderzoek/zoeker/kansen.md, kans 18.
 - 1 dec ±12:50 #403: 2 hulpdraad-antwoorden (Bambu t/263637 Click Cuts, Blender Artists t/1656400 Click Joints) in `commercie/verspreiden/2026-12-03-plekken.md`, keuring Daan #749; wo 2 dec plek 1 en 2 klaar om te plaatsen gemeld.
+- 1 dec ±18:05 #757: route B onderzocht (`onderzoek/route-b-printers-zonder-blender.md`), advies Joint Kit voor sculptors; #749 als klaar om te plaatsen gemeld in #748, want hoofdchat.md is vol (#403).
