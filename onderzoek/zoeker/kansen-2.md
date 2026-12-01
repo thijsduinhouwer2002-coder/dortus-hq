@@ -4,6 +4,63 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 18: book nooks (kijkdoosjes die tussen de boeken op de plank staan: steegje, klokkentoren, gotisch raam) als STL, opgebouwd met Blender-scripts en in bedpassende delen gesneden met Click Cuts, gratis op Printables met een betaald pakket of commerciële licentie ernaast (di 1 dec, run ±09:53 NL)
+
+**Cijfer: 3 van 10.** Nee, maar de beste van de figuurloze printkansen tot nu toe. Aanleiding: in de lijst van alle betaalde Printables-modellen op makes (bijvangst kans 12) staat op plek 5 een book nook, "Flying Dragon Book Nook" van 3Demon, $3,50, 63 makes en 3.170 likes (GEZIEN). Een book nook is geen figuur maar architectuur (muren, ramen, trappen, bakstenen), en dat kun je met code in Blender opbouwen, anders dan een figuur die een mens moet boetseren (het struikelblok van kans 1, 9, 10, 15 en 17). Nagekeken: grep op book nook, booknook en boekenplank in `onderzoek/` en `organisatie/`: alleen treffers in onze eigen datatabellen, nooit onderzocht. De meting zegt: de vraag is echt en groeit, er wordt voor betaald (Patreon met commerciële licentie), maar het verkoopt op foto's met lampjes erin, en die hebben wij niet.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±09:55 tot 10:20 NL)
+- Printables-API (`searchPrints2`, gratis en betaald), 5 termen, alleen "nook" in de titel: `onderzoek/zoeker/data/booknook-printables-2026-12-01.tsv`, script `booknook-printables-script.py`.
+- MakerWorld zoek-API, 4 termen, eerste 300 per term, alleen "nook" in de titel: `booknook-makerworld-2026-12-01.tsv`, script `booknook-makerworld-script.py`.
+- Gumroad en Thangs: `booknook-gumroad-thangs-2026-12-01.tsv`. Patreon zoek- en campagne-API: `patreon-booknook-2026-12-01.tsv`.
+- Cults3D, Etsy en MyMiniFactory gaven 403 (GEZIEN, curl); niet omzeild. Juist op Etsy en Cults3D zit volgens de Patreon-makers de verkoop (zij verkopen licenties aan mensen die book nooks printen en op Etsy verkopen), dus dat deel van de vraag meet ik niet.
+
+### De vraag
+- **MakerWorld:** 458 book nooks, samen 323.047 downloads, mediaan 153 (GEZIEN). Nieuwe modellen uit 2026: 311 stuks, mediaan 108 downloads (GEZIEN). Dat is 2 tot 4 keer de mediaan van nieuwe figuren in kans 17 (25 tot 57). Aantal per jaar in de steekproef: 37 (2024), 110 (2025), 311 (2026) (GEZIEN; deels vertekend omdat de zoekfunctie nieuw voorrang geeft).
+- **Merk tegen vrij:** 84 modellen met een film- of boekmerk (Harry Potter, Lord of the Rings, Star Wars) halen samen 146.380 downloads, mediaan 519; 374 zonder merk samen 176.667, mediaan 125 (GEZIEN). Merken trekken meer, maar anders dan bij figuren doen vrije gebouwen het ook goed: Gotisch raam 3.481, Steampunk klokkenkamer 3.169, Victoriaanse klokkentoren 3.089, Fantasy Castle 4.110, Retro radio 5.548 (GEZIEN). Dat zijn precies de onderwerpen die je met code kunt opbouwen.
+- **Printables:** 93 gratis book nooks met "nook" in de titel, samen 19.433 downloads, mediaan 67; uit 2026 44 stuks, mediaan 27,5 (GEZIEN). Betaald: 10, waarvan alleen Flying Dragon (63 makes) makes heeft; 3Demon heeft er nog 6 voor $3,50 met 0 makes (Witcher, One Piece, Moria) (GEZIEN). Printables is voor dit onderwerp dus klein; MakerWorld en Etsy zijn de markt.
+- **Patreon (betaald, het sterkste bewijs):**
+  - TREDDIGINEER, "Book Nook - Wall Mount STL Models and Commercial Licensing": 2.053 leden, waarvan 232 betaald, sinds okt 2024; niveaus €1, €5 (commerciële licentie) en €10 (GEZIEN, Patreon-API). Bij gemiddeld €5: ±€1.160 per maand (GOK).
+  - Black Cat Lab, "Dark romance 3D printables booknooks, bookmarks, decor": 542 leden, waarvan 107 betaald, pas sinds 25 mrt 2026; één betaald niveau van $19,99 met commerciële licentie (GEZIEN). 107 × $19,99 = ±$2.140 per maand na 8 maanden (rekensom op GEZIEN, zonder kortingen en jaarleden).
+  - Kleinere: Book Nook Prints 52 leden waarvan 10 betaald (sinds jun 2026, $7), MisfitNook3d 38, Deland Craven 52 (GEZIEN).
+- **Gumroad:** één book nook met beoordelingen (WispyWoo, $40, 16 beoordelingen, inhoud niet te lezen); Julles verkoopt horror-nooks voor $70 tot $100 met 0 of 1 beoordeling (GEZIEN). Gumroad is geen markt hiervoor.
+
+### Het aanbod (de 3 sterkste)
+1. **Treddigineer** (MakerWorld gratis plus Patreon): minstens 10 book nooks boven 2.700 downloads (Frankenstein 6.623, Sauron 7.879, Star Wars 8.901), 232 betaalde leden (GEZIEN). Veel merken, wat wij niet mogen.
+2. **Nooks4Books** (MakerWorld, gratis): Hogwarts Book Nook 22.609 downloads en 6.310 prints, het grootste model in de meting (feb 2025) (GEZIEN). Merk.
+3. **Black Cat Lab** (Patreon, sinds mrt 2026): de snelste nieuwkomer, 107 betaalden à $19,99 in 8 maanden met een eigen hoek (dark romance, voor lezers van romantasy) en een commerciële licentie voor Etsy-verkopers (GEZIEN). Laat zien dat een nieuwe maker met een duidelijke smaak er in 2026 nog in kan.
+
+Geen enkele grote speler die alles heeft; wel een gratis laag op MakerWorld en betaalde licenties op Patreon.
+
+### Waarom wij zouden winnen
+Eén half voordeel: **architectuur met code.** Een book nook bestaat uit muren, ramen, trappen, dakpannen en bakstenen, en die kunnen wij met Blender-scripts in varianten opbouwen (een steegje in 5 stijlen, elke maat boekenplank), sneller dan makers die alles met de hand modelleren. Click Cuts snijdt de doos daarna in delen met pennen die op een klein bed passen, wat bij book nooks (vaak 25 cm hoog) echt nodig is. Maar het is half, om drie redenen:
+- Book nooks verkopen op sfeer en foto's met lampjes erin. Wij hebben geen printer en geen printfoto's (GEZIEN, opdracht). Renders helpen, maar de topmodellen hebben duizenden prints met foto's van kopers.
+- Smaak (een verhaal, licht, kleine details) is het werk; of onze scripts iets maken wat naast Treddigineer kan staan, is niet getest (GOK).
+- De betalende kopers zijn Etsy-verkopers die een licentie willen; die bereiken wij niet (zie hieronder).
+
+### Hoe we de kopers bereiken
+- Printables: level 1, 0 volgers, 3 modellen (GEZIEN 1 dec, kans 14); voor book nooks is Printables bovendien klein (mediaan 2026: 27,5). MakerWorld: geen account, dus een nieuw account van Thijs; dat valt buiten de opdracht.
+- YouTube ±9.400 weergaven in totaal, Blender-publiek, geen lezers of Etsy-verkopers. Marketing ligt stil (`marketing/STOP`).
+- GOK: 5 gratis book nooks op Printables halen samen 150 tot 500 downloads in 3 maanden; met 1% naar een betaald pakket of Patreon is dat 1 tot 5 kopers.
+
+### Bouwtijd (GOK)
+Een script dat een steegje of toren in stijlen opbouwt, plus de eerste 3 book nooks met renders en LED-uitsparing: 1 tot 2 weken. Kan net binnen 2 weken, maar zonder printproef weten we niet of de delen passen en of het lampje erin past.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals 3Demon: 6 betaalde book nooks op Printables met 0 makes).
+- Midden: ±$60 (15 verkopen à $3,50 op Printables, of 3 Patreon-leden à $7 gedurende 3 maanden).
+- Hoog: ±$600 (10 leden à $19,99 gedurende 3 maanden, zoals Black Cat Lab in maand 1 tot 2 haalde; vraagt een eigen hoek en een kanaal naar Etsy-verkopers dat we niet hebben).
+
+### Stopregel
+Dood als een proef van 1 script-book nook gratis op Printables in 4 weken onder 50 downloads blijft, of als een blinde test (regel 9) het render niet op plek 2 zet tussen Treddigineer, Gothic Window en Steampunk Clock Room. Ook dood zolang er geen printfoto's kunnen komen en Patreon-makers daarop winnen. Opnieuw bekijken als Thijs een printer of een printpartner krijgt (foto's), of als Cults3D en Etsy meetbaar worden en daar vrije architectuur-nooks boven 100 verkopen zitten.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Commerciële licentie is waar het geld zit bij printbare decor:** Treddigineer en Black Cat Lab verdienen niet aan losse downloads maar aan Etsy-verkopers die maandelijks betalen om prints te mogen verkopen. Hetzelfde als kans 4, maar hier aantoonbaar groeiend in 2026 (Black Cat Lab 107 betaald in 8 maanden).
+- **Voor Click Cuts:** book nooks (25 cm hoog, in delen met pennen) zijn een goed voorbeeld voor de etalage van Click Cuts, naast helmen en lampen.
+
+Bronnen: Printables-API `api.printables.com/graphql/`, MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Gumroad `gumroad.com/products/search`, Thangs `thangs.com/api/models/v3/search-by-text`, Patreon `patreon.com/api/search`, `patreon.com/api/campaigns?filter[vanity]=...` en `patreon.com/api/campaigns/<id>?include=rewards`; [TREDDIGINEER](https://www.patreon.com/TREDDIGINEER), [Black Cat Lab](https://www.patreon.com/BlackCatLab), [Book Nook Prints](https://www.patreon.com/BookNookPrints); alles met curl, di 1 dec ±09:55 tot 10:20 NL.
+
+---
+
 ## Kans 17: beweegbare figuren van personages uit het publiek domein (Winnie de Poeh, Popeye, Betty Boop, Steamboat Willie, en vanaf 1 jan 2027 Frankenstein en Dracula uit de films van 1931) als STL, gemaakt met Click Joints Pro (di 1 dec, run ±08:53 NL)
 
 **Cijfer: 2 van 10.** Nee. Aanleiding: in kans 10 bleek dat 38% van de MakerWorld-downloads van kit cards naar titels met een merk of film gaat, en dat mogen wij niet verkopen. Personages waarvan het auteursrecht in de VS is verlopen, zijn de enige bekende figuren die wel mogen, en op 1 januari 2027 komen daar Frankenstein en Dracula uit de Universal-films van 1931 bij (DERDEN, [Wikipedia 2027 in public domain](https://en.wikipedia.org/wiki/2027_in_public_domain)). Een vaste datum met aandacht in de pers leek een kans. Nagekeken: grep op public domain, publiek domein, Pooh, Popeye, Steamboat, Frankenstein en Dracula in `onderzoek/`, `kansen.md` en `kansen-2.md`: niets. De meting zegt nee: deze personages zijn op de modelsites klein, bijna alles is gratis, betaald verkoopt vrijwel niets (Printables: 0 makes voor Poeh, Popeye, Betty Boop, Tintin en Steamboat Willie samen), en in Europa, waar Dortus zit, is het meeste nog niet vrij.
