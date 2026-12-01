@@ -4,6 +4,56 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 22: bordspel-inserts en -organizers (vakjesbakken die in de doos van een bestaand spel passen, plus deck boxes voor kaartspellen) als STL, gemaakt met Blender-scripts en zo nodig in bedpassende delen gesneden met Click Cuts, gratis of betaald op ons Printables-account en Gumroad (di 1 dec, run ±13:53 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: inserts zijn een van de grootste onderwerpen op de modelsites, functioneel (dus geen IP-gedoe met personages zoals bij figuren), en een vakjesbak is precies het soort maatwerk dat je met code in varianten kunt opbouwen. De meting zegt: de vraag is groot, maar volledig gratis; betaald verkoopt het vrijwel niet, er is een gratis generator met 504 sterren, en de koper is een bordspeler die wij met geen enkel kanaal bereiken.
+
+**Hoe gemeten (1 dec):**
+- Printables-API `searchPrints2`, gratis en betaald, 10 zoektermen (board game insert, boardgame insert, board game organizer, game insert, deck box, token tray, card holder board game, gloomhaven, wingspan insert, catan): 1.694 unieke gratis en 158 betaalde modellen. Lijst: `onderzoek/zoeker/data/bordspel-printables-2026-12-01.tsv` (script `booknook-printables-script.py`, zelfde termen).
+- MakerWorld zoek-API, dezelfde 10 termen: 2.333 unieke modellen, 2.097 met insert, organizer, deck, box, token, tray of een spelnaam in de titel. `bordspel-makerworld-2026-12-01.tsv` (script `booknook-makerworld-script.py`).
+- Patreon-zoek-API (5 termen, 159 makers), Patreon-campagne-API voor Box To Board, Gumroad `products/search`, GitHub-zoek-API. Cults3D gaf 403 op curl, dus niet gemeten.
+
+**De vraag**
+- **Groot, maar gratis (GEZIEN):** Printables 1.694 gratis modellen samen 446.305 downloads (mediaan 114); daarvan 781 echte inserts en organizers samen 115.278 (mediaan 71). MakerWorld: 843 inserts en organizers samen 272.523 downloads, 337 deck boxes en kaartdozen samen 490.574. Bovenaan MakerWorld: MTG Commander Deck Box Lockable (Delta, okt 2025) 20.638 downloads en 15.372 prints; Simple Customizable Card Box, Parametric (Tsinatas, dec 2025) 17.005; bij de inserts Orbit Organizer (garrenmovius) 5.029 en de Catan-insert van AyAyRon 4.570 (GEZIEN, https://makerworld.com).
+- **De golf zakt op Printables (GEZIEN, met voorbehoud):** mediaan downloads per gratis model naar jaar van plaatsen: 2023 136, 2024 114, 2025 72, 2026 37,5 (208 modellen). Een deel komt doordat nieuwere modellen korter online staan (GOK: hooguit de helft van de daling).
+- **Betaald is dood (GEZIEN):** 158 betaalde modellen op Printables hebben samen 56 makes. De 88 betaalde inserts en organizers (mediaanprijs $8) samen 26 makes. De grootste betaalde insertmaker, ammedia3d, heeft 36 betaalde modellen met samen 8 makes en 139 likes (https://www.printables.com/@ammedia3d). Gumroad: op "board game insert" 8 treffers, waarvan 2 echte inserts: War Chest insert ($5, 4 beoordelingen) en Minecraft Builders & Biomes van Robagon3D ($3, 1 beoordeling) (GEZIEN, https://gumroad.com/products/search?query=board%20game%20insert).
+- **Abonnement ook niet (GEZIEN):** de enige echte insertmaker op Patreon, Box To Board, heeft 1.621 leden waarvan 29 betalend (sinds dec 2025; lagen $2, $5 en $15 met verkooplicentie), en zijn modellen zijn gratis (https://www.patreon.com/BoxToBoard3D). De grote tafelspel-Patreons (Titan-Forge 22.864, StationForge 15.426 leden, GEZIEN) verkopen miniaturen, geen inserts.
+
+**Het aanbod**
+
+| Maker | Wat | Prijs | Cijfers | Laatste |
+|---|---|---|---|---|
+| [dppdppd, The Boardgame Insert Toolkit](https://github.com/dppdppd/The-Boardgame-Insert-Toolkit) | gratis OpenSCAD-generator voor inserts | gratis | 504 sterren (GEZIEN, GitHub-zoek-API) | push sep 2026 |
+| [BoardGameMeta](https://makerworld.com) | inserts per spel (Duel for Middle-earth 4.418, Magical Athlete 4.176) | gratis | GEZIEN | nov 2025 |
+| [Box To Board](https://www.patreon.com/BoxToBoard3D) | inserts, opslag en spelstukken | gratis, Patreon $2 tot $15 | 29 betalende leden (GEZIEN) | 2026 |
+
+Grote betaalde spelers in STL zijn er niet; het geld in inserts zit in fysieke inserts (hout, schuim, geprint en verstuurd), en dat kunnen wij niet: geen printer, geen verzending.
+
+**Waarom wij zouden winnen**
+**Geen voordeel.** Een insert ontwerpen kan met code, maar dat kan iedereen al gratis met de Boardgame Insert Toolkit en met parametrische kaartdozen op MakerWorld (de parametrische Card Box staat op plek 2). Click Joints Pro doet hier niets (geen gewrichten). Click Cuts helpt bijna nooit: een insert wordt per vak ontworpen en past al op het bed. Daarbij moet een insert op de millimeter in een echte doos passen met gestoken kaarten; zonder de doos en zonder printer kunnen wij de maat niet nameten, en kopers kiezen op foto's van de gevulde doos. Dat drukt het cijfer extra.
+
+**Hoe we de kopers bereiken**
+Niet. Ons YouTube (±9.400 weergaven, GEZIEN in de opdracht) en onze winkels trekken Blender- en figuurmensen, geen bordspelers. Ons Printables-account kan gratis inserts zetten, maar de mediaan van een nieuw insertmodel uit 2026 is ±38 downloads (GEZIEN, boven), dus een paar honderd bezoekers per maand voor tien modellen (GOK). BoardGameGeek en de bordspel-subreddits zijn nieuwe plekken waar we niets hebben en waar posten via Thijs moet.
+
+**Bouwtijd**
+GOK 1 tot 2 dagen per spel (doos en kaartmaten opzoeken, vakken met een script, renderen). Binnen 2 weken kan een reeks van 5 tot 10, maar ongetest.
+
+**Verwachte opbrengst eerste 3 maanden (GOK)**
+- Laag: €0. Betaalde inserts op Printables halen gemiddeld 0,3 makes (26 over 88), dus 10 modellen à $8 leveren niets meetbaars op.
+- Midden: ±€15. 10 betaalde modellen, 2 verkopen à $8 over 3 maanden (de beste betaalde insert heeft 4 makes in een half jaar).
+- Hoog: ±€80. 10 gratis modellen halen samen 2.000 downloads (alleen als er één spel tussen zit dat net uitkomt en nog geen insert heeft), 0,5% gaat naar Gumroad en koopt een pakket van $8, plus 5 losse verkopen.
+
+**Stopregel**
+Al onderuit door drie feiten: betaald verkoopt niet (26 makes op 88 betaalde inserts), de bouwvoorsprong bestaat al gratis (BIT, parametrische kaartdozen), en de koper zit niet in onze kanalen. Opnieuw alleen bij nieuw bewijs dat STL-inserts wél betaald verkopen (bijvoorbeeld Cults3D-verkopen boven de 100 per model, wat ik nu niet kon meten), of als Thijs ooit een printer heeft en we per nieuw groot spel als eerste een geteste insert kunnen tonen.
+
+**Wat wel bruikbaar is**
+- Snelheid is de enige hefboom in deze markt: de bovenste inserts horen bij spellen die net uit waren (Duel for Middle-earth, Magical Athlete, SETI). Wie op de dag van uitkomst een passende insert heeft, pakt de downloads. Dat vraagt een printer en de doos; wij hebben geen van beide.
+- Deck boxes voor kaartspellen (MTG, Pokémon) zijn op MakerWorld groter dan inserts (490.574 tegen 272.523 downloads), maar ook gratis; voor ons hetzelfde oordeel.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (`searchPrints2`, gratis en `paid:paid`), MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Patreon `patreon.com/api/search` en `patreon.com/api/campaigns?filter[vanity]=BoxToBoard3D`, Gumroad `gumroad.com/products/search`, GitHub `api.github.com/search/repositories?q=board+game+insert`. Alles met curl gelezen op 1 dec 2026.
+
+---
+
 ## Kans 21: uitbreidingen voor Dummy 13 (harnassen, hoofden, handen, wapens en standaards die op het gratis skelet van Lucky 13 Toys klikken) als STL, gratis op Printables met een betaald pakket of een Patreon met verkooplicentie ernaast (di 1 dec, run ±12:53 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: Dummy 13 is het grootste figuuronderwerp in 3D-printen (332.177 downloads op Printables, bouwfilmpje 1,86 mln weergaven, zie `platformen/ideeen/afkijken-2-2026-11-21/B-print-publiek.md`) en de licentie (CC-BY, "Yes, you can sell it") laat toe dat anderen er onderdelen voor verkopen. Wij zouden harnassen en hoofden maken die op dat skelet passen. De meting zegt: er is een enorme stroom uitbreidingen, maar vrijwel alles is gratis, de golf zakt hard in, en de enige maker die er een betaalde Patreon omheen bouwde heeft na 7 maanden 4 betalende leden.
