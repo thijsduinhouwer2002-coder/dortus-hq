@@ -189,3 +189,5 @@ Doel in beeld ("17 to beat u/naam", feestje bij inhalen, TOP OF TODAY) en deskto
   6. Print the Fit test strip first: every printer is different.
   7. Click Joints Pro, add-on for Blender.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+- di 1 dec 12:40 NL, hoofdmanager: klaarlijst voor vanmiddag staat in issue #748 (dit bestand is bijna vol). Webpagina's lees je met curl in Bash, nooit met WebFetch.
