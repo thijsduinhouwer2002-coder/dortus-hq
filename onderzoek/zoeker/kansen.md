@@ -48,6 +48,60 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Animatronica: Blender-animatie naar echte servo's (Arduino, ESP32) voor geprinte figuren en props (gratis Servo Animation 5.433 downloads, gratis Bottango buiten Blender, betaald 0) | Z1 | hieronder, kans 20 |
 | 2 | Uitbreidingen voor Dummy 13 (harnassen, hoofden, wapens, standaards; groot maar gratis, betaald bijna niets) | Z2 | `kansen-2.md`, kans 21 |
 | 2 | Voortbeweging voor eigen rigs: loopcycli en procedurele looptjes voor mensen, dieren en wezens (Fauna Master Pro 1.200+ met eigen dieren; Moveset Free 1.519 downloads in 30 dagen maar betaald Moveset 0 tot 9) | Z1 | hieronder, kans 21 |
+| 2 | Bordspel-inserts en deck boxes als STL (groot maar gratis, betaald dood) | Z2 | `kansen-2.md`, kans 22 |
+| 2 | Karaktergeneratoren en lichaamsbases (Human Generator 17.500+, nieuwkomers AutoCharacters en Bodiez 900+ in 2 tot 3 mnd, gratis MPFB 361.712; verkoopt op beeldhouwkunst, geen voordeel) | Z1 | hieronder, kans 22 |
+
+---
+
+## Kans 22: karaktergeneratoren en lichaamsbases in Blender (met schuiven een mens of figuur maken: lengte, bouw, gezicht, haar, kleding, met rig erbij), voortbouwend op rigs lezen in Click Joints Pro, zodat een gemaakt figuur in één keer een beweegbare print wordt (di 1 dec, run ±14:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: eigen keuze. Pro werkt alleen als je al een figuur met rig hebt; de grootste bron van zulke figuren in Blender zijn karaktergeneratoren (Human Generator, MPFB, AutoCharacters). Twee vragen: verkoopt een eigen generator, en is "generator plus Pro" een weg naar kopers? Nagekeken: Human Generator, MPFB, CharMorph, Daz en "base mesh" stonden nergens als kans (MPFB alleen als rig in de lat van Pro). Uitkomst: dit is de eerste hoek in 22 runs waar nieuwkomers echt doorbreken, maar ze verkopen op beeldhouwwerk (lichamen, huid, haar, kleding), niet op code. Dat hebben wij niet, en printen speelt bij deze kopers geen rol.
+
+### Hoe gemeten (GEZIEN, 1 dec ±14:25 tot 14:35 NL)
+- Superhive-zoekopdracht voor "human generator", "character creator", "base mesh human", "human body", "character generator", "anatomy", "daz" en "makehuman", pagina 1 tot 5: 686 verschillende producten, van 674 de productpagina gelezen (scripts van kans 1, traag herhaald na blokkades; 12 bleven geblokkeerd). Let op: op Superhive loopt tot 2 dec de Cyber Sale, de tellers zijn dus iets opgeblazen. Data: `onderzoek/zoeker/data/superhive-karaktergenerator-zoek-2026-12-01.jsonl`.
+- extensions.blender.org: de open lijst van alle 1.726 extensies doorzocht op human, character, body, base mesh, anatomy, daz, makehuman, mpfb, charmorph, crowd, figure; van de treffers de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-karaktergenerator-2026-12-01.jsonl`.
+- Gumroad-zoek-API: "character creator blender", "base mesh blender", "human generator", "body base mesh". Blender Artists zoek-JSON sinds 1 jan 2026: "mpfb print", "human generator 3d print", "print figure from mpfb", "character creator free".
+
+### De vraag
+- **Groot en oud** (GEZIEN, Superhive): [Human Generator Ultimate](https://superhivemarket.com/products/humgen3d) ($68) **17.500+ in ruim 5 jaar, 139 ratings**, Blender 3.6 tot 5.2. Rekensom: 17.500 keer $68 is ±$1,2 mln bruto in 5 jaar, met kortingen eerder ±$0,8 mln (GOK). Ernaast Procedural Crowds ($18) 14.400+ en Population ($119,90) 1.400+ voor menigtes.
+- **Nieuwkomers breken door** (GEZIEN, Superhive): [AutoCharacters](https://superhivemarket.com/products/autocharacters-male--female-body-presets-base) ($59,99, lichaam met schuiven, rig, kleding, poses) **900+ in 2 maanden, 17 ratings**; [Bodiez](https://superhivemarket.com/products/bodiez-base-meshes) ($30, twee basislichamen met Rigify-rig en lichaamstypes) **900+ in 3 maanden**; [Eden](https://superhivemarket.com/products/eden-ultimate-charcters-studio-plus-wrap) ($59,99, lichaam, 30 kapsels, huid bakken, rig) **500+ in 15 dagen**; Customisable Male + Female Basemesh Bundle ($15) 500+ in 7 maanden. Van de 35 karaktergeneratoren en lichaamsbases jonger dan een jaar staan er 4 op 500+, 23 op 0 tot 9.
+- **Maar het hangt aan de maker, niet aan de hoek** (GEZIEN): danilgoe (maker van AutoCharacters) heeft 23 producten in deze zoektocht, 14 op 0 tot 9 en alleen AutoCharacters boven de 100; zijn generators van $99 tot $249 verkopen bijna niets. Eden is van xane-studios, die ook Divine Cut (7.200+, 123 ratings) heeft: een bestaand publiek.
+- **Gratis is enorm** (GEZIEN, Extensions 1 dec): [MPFB](https://extensions.blender.org/add-ons/mpfb/) (de opvolger van MakeHuman) **361.712 downloads sinds 19 dec 2024**, ±508 per dag (361.712 / 712 dagen), 38 reviews, bijgewerkt een maand geleden. MustardUI (paneel voor mensfiguren) 94.339.
+- **Printen speelt geen rol** (GEZIEN): de enige printproducten in de 686 zijn losse anatomiemodellen en Pose to Print en Click Joints Pro, alle 0 tot 9. Op Blender Artists sinds jan 2026 geen enkele vraag over een figuur uit MPFB of Human Generator printen. Op Gumroad geen karaktergenerator met beoordelingen (DERDEN, zoek-API); wel Adjustable Mannequin van Vertex Arcade ($5, 138 beoordelingen), dezelfde maker als de basemesh-bundel.
+
+### Het aanbod: de 3 sterkste
+| Product | Prijs | Verkopen | Laatste update | Wat het is |
+|---|---|---|---|---|
+| [Human Generator Ultimate](https://superhivemarket.com/products/humgen3d) (Oliver J Post) | $68 | 17.500+, 139 ratings | werkt in Blender 3.6 tot 5.2, dus bijgehouden | realistische mensen met schuiven, huid, haar, kleding, Rigify-rig, menigtes |
+| [AutoCharacters 3.0](https://superhivemarket.com/products/autocharacters-male--female-body-presets-base) (danilgoe) | $59,99 | 900+ in 2 maanden, 17 ratings | 3.0, Blender 3.6 tot 5.2 | lichaam vormen, rig past mee, kleding en poses, 268 assets |
+| [MPFB](https://extensions.blender.org/add-ons/mpfb/) (MakeHuman-team) | gratis | 361.712 downloads, 38 reviews | een maand geleden | volledige mensgenerator, meerdere rigs, open source |
+
+Grote spelers: Human Generator heeft al vijf jaar de betaalde top, MPFB geeft het gratis weg. De nieuwe winnaars zijn kunstenaars met een eigen stijl en vaak al een publiek.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Een generator verkoopt op hoe de lichamen, gezichten, haar en kleding eruitzien: beeldhouwwerk en textuur. Wij schrijven code en mogen geen AI-beelden of AI-personen gebruiken (regel 5); een eigen anatomisch goede set lichamen maken we niet in twee weken. "Generator plus Pro" helpt ook niet: deze kopers maken figuren voor films, spellen en renders, niet voor de printer (geen enkele printvraag op het forum, printproducten in deze hoek 0 tot 9).
+
+### Hoe we de kopers bereiken
+- De kopers zijn renderaars, animators en gamemakers. Ze zitten op Superhive (vooral via "Popular" en de sale), Extensions en YouTube-kanalen over karakters (GOK).
+- Onze kanalen: gratis Click Joints op Extensions 526 downloads (GEZIEN, 1 dec), Pro 2 verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). Ons publiek zijn printers; GOK hooguit 5% overlap met karaktermakers.
+- GOK: met wat we hebben bereiken we in 3 maanden 100 tot 300 karaktermakers. AutoCharacters en Eden halen hun verkopen met een eigen stijl, galerijen vol renders en een bestaand winkelpubliek; dat hebben wij niet.
+
+### Bouwtijd
+GOK: de code (schuiven, rig laten meegaan, shape keys) 1 tot 2 weken. De inhoud (twee anatomisch goede basislichamen met nette topologie, gezichten, handen, een paar kapsels en kledingstukken) weken tot maanden handwerk van een 3D-kunstenaar. Kan niet binnen 2 weken op het niveau van AutoCharacters of Bodiez.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals 23 van de 35 nieuwkomers: 0 tot 9).
+- Midden: $105 (10 verkopen keer $15 keer 0,7; zoals de kleinere basemesh-packs).
+- Hoog: $3.150 (150 verkopen keer $30 keer 0,7; alleen met lichamen op het niveau van Bodiez, die we niet kunnen maken).
+
+### Stopregel
+Dood zolang we geen eigen 3D-kunstenaar hebben voor lichamen en geen AI mogen gebruiken. Opnieuw kijken als (a) een koper van Pro vraagt om een kant-en-klaar printbaar basisfiguur met schuiven (nu geen enkel signaal; Z2 kans 15 tekenpop vond dat gratis), of (b) op het forum of in reviews van MPFB of Human Generator vragen opduiken over printen (zelfde zoek-JSON, half januari).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de lat van Pro (#625):** MPFB groeit met ±508 downloads per dag en is de grootste gratis bron van mensfiguren met rig in Blender. Pro herkent de standaardrig van MPFB nu maar voor 1 van 9 gewrichten (lat `click-joints-pro.md`). Ook AutoCharacters, Bodiez en Eden leveren Rigify- of Auto-Rig Pro-rigs, die Pro wel leest; dus "werkt met figuren uit Human Generator, AutoCharacters en Bodiez" kan in de winkeltekst van Pro als de eigenaar het nakijkt. Alleen als idee voor de eigenaar van Pro.
+- **Patroon voor de lijst:** in deze hoek winnen nieuwkomers wel (4 van 35 op 500+, tegen 0 tot 2 in de meeste eerdere hoeken), maar telkens met inhoud en een eigen stijl, niet met gereedschap. Dat past bij kans 21 (Fauna Master Pro) en kans 16 (Auto Unwrap met een getraind model): bij ons ontbreekt de inhoud, niet de code.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (674 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de treffers, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json` (alle met curl, 1 dec ±14:25 tot 14:35 NL).
 
 ---
 
