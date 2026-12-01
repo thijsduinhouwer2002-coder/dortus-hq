@@ -45,6 +45,59 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Filamentschilderen in Blender (HueForge in Blender; gratis Chroma Canvas van Bambu, Blender-nieuwkomers 0 tot 9) | Z1 | hieronder, kans 19 |
 | 2 | Betaalde cursus beweegbare printfiguren ontwerpen in Blender | Z2 | `kansen-2.md`, kans 19 |
 | 2 | Beweegbare draagbare cosplaydelen (vingerklauwen, gelede staarten, vleugelframes) | Z2 | `kansen-2.md`, kans 20 |
+| 2 | Animatronica: Blender-animatie naar echte servo's (Arduino, ESP32) voor geprinte figuren en props (gratis Servo Animation 5.433 downloads, gratis Bottango buiten Blender, betaald 0) | Z1 | hieronder, kans 20 |
+
+---
+
+## Kans 20: animatronica, een Blender-animatie naar echte servo's sturen (een rig animeren en de bewegingen als servostanden naar een Arduino of ESP32 sturen of exporteren, voor geprinte animatronische figuren, poppen, cosplaykoppen en props), voortbouwend op rigs lezen in Click Joints Pro en op beweegbare prints (di 1 dec, run ±12:25 NL)
+
+**Cijfer: 2 van 10.** Nee voor ons. Aanleiding: eigen keuze. Dit is de enige hoek waar rigs, Python en 3D-printen alle drie samenkomen: een geprinte figuur die echt beweegt. Nagekeken: "servo" en "animatron" staan niet in `onderzocht.md`, de verkenner-kansen, `kansen.md` of `kansen-2.md`. Uitkomst: wie dit doet, gebruikt gratis gereedschap (Servo Animation in Blender, Bottango buiten Blender), en op Superhive en Gumroad bestaat geen enkel betaald servo-gereedschap. De groep is klein en hobbymatig, en wij hebben geen kanaal naar ze.
+
+### Hoe gemeten (GEZIEN, 1 dec ±12:25 tot 12:45 NL)
+- Superhive-zoekopdracht voor "servo", "animatronic", "arduino", "robot animation", "motor control", "real robot", "serial export" en "keyframes to servo", pagina 1 tot 5: 517 verschillende producten, van alle 517 de productpagina gelezen (scripts van kans 1). Data: `onderzoek/zoeker/data/superhive-servo-animatronica-zoek-2026-12-01.jsonl`.
+- extensions.blender.org: de open lijst van alle 1.726 extensies doorzocht op servo, animatron, arduino, robot, motor, serial, esp32, hardware, midi en verwante woorden; van de treffers de pagina gelezen.
+- Gumroad-zoek-API: "blender servo", "blender animatronic", "animatronic", "servo animation". GitHub-zoek-API: "blender servo", "bottango". Blender Artists zoek-JSON: "servo", "animatronic". bottango.com voorpagina.
+
+### De vraag
+- **In Blender klein maar echt** (GEZIEN, Extensions 1 dec): [Servo Animation](https://extensions.blender.org/add-ons/servo-animation/) (animatie naar servostanden, met een eigen Arduino-bibliotheek) **5.433 downloads** sinds 28 jan 2025, dus ±8 per dag (rekensom: 5.433 / 672 dagen). [blendixserial](https://extensions.blender.org/add-ons/blendixserial/) (Blender via UART aan een apparaat) 921 sinds 27 mrt 2026 (±4 per dag). [Robotics Animation Bone Coordinate Exporter](https://extensions.blender.org/add-ons/robotics-animation-bone-coordinate-exporter/) 1.120 sinds 19 feb 2026 (±4 per dag). Ernaast, voor echte robots en onderzoek: [LinkForge](https://extensions.blender.org/add-ons/linkforge/) (ROS) 8.270 sinds 24 dec 2025 (±24 per dag), [True RoboAnimator](https://extensions.blender.org/add-ons/true-roboanimator/) (wielsnelheid naar CSV) 7.630 sinds 27 sep 2025, [Kinema](https://extensions.blender.org/add-ons/kinema/) (robotrigs uit URDF) 703 sinds 27 aug 2026. Dat laatste is een andere koper: ingenieurs en studenten, geen makers van figuren.
+- **GitHub** (GEZIEN, zoek-API 1 dec): blender-servo-animation 86 sterren (laatste push 13 sep 2026), de Arduino-bibliotheek erbij 31 sterren. Alle andere Blender-servo-projecten 0 tot 3 sterren en stil sinds 2020 tot 2022.
+- **Forum** (GEZIEN, Blender Artists): weinig. "Approaches for blender powered Animatronics" (29 okt 2025, 10 berichten, https://blenderartists.org/t/1617251; een student exporteert al zelf gewrichtshoeken naar CSV en vraagt alleen om animatietips), "Facehugger Animatronic" (14 okt 2025, 7 berichten, https://blenderartists.org/t/1615179; 122 delen in Blender ontworpen en geprint, gestuurd met een ESP32 en een app, zonder add-on), "Armored Servo Frame: Type-36 Walker Tank" (27 nov 2026, 5 berichten, https://blenderartists.org/t/1658754). Verder gaan de treffers voor "animatronic" bijna allemaal over FNAF-spelmodellen, dus figuren in een spel, niet echte servo's.
+- **Superhive** (GEZIEN, 1 dec): van 517 producten verkoopt geen enkel servo- of hardwaregereedschap. Wat over robots gaat, zijn modellen en ontwerpers voor beeld (Robot Designer 1.000+, Robots by Polyfjord 300+, al gemeten in kans 14). Dichtst bij: [Project Box Maker](https://superhivemarket.com/products/project-box-maker) ($17, printbare kastjes voor Arduino, Raspberry Pi en ESP32, 24 dagen) **0 tot 9**, en Wk_mechanics (mechanische koppelingen, nokken en automata, $27, 6 maanden) **0 tot 9**.
+- **Gumroad** (DERDEN, zoek-API): 0 servo- of animatronica-add-ons. De treffers zijn VRChat-avatars en FNAF-modellen.
+
+### Het aanbod: de 3 sterkste
+| Product | Prijs | Gebruik | Laatste update | Wat het is |
+|---|---|---|---|---|
+| [Bottango](https://www.bottango.com/) (buiten Blender) | gratis ("Powerful & Free Animatronic Animation Software", GEZIEN voorpagina 1 dec); verdient met een winkel en Patreon | niet openbaar; GitHub van de maker 62 sterren, push 21 okt 2026 (GEZIEN) | okt 2026 | eigen animatieprogramma voor servo's, steppers en lampjes, met tijdlijn, geluid en Arduino-firmware |
+| [Servo Animation](https://extensions.blender.org/add-ons/servo-animation/) | gratis | 5.433 downloads, 86 sterren | ±10 mnd geleden (versie 2.1.1) | Blender-animatie naar servostanden, live via serieel of als code voor de Arduino |
+| [blendixserial](https://extensions.blender.org/add-ons/blendixserial/) | gratis | 921 downloads | ±4 mnd geleden | Blender en een microcontroller via UART, waarden heen en terug |
+
+Grote spelers: Bottango is voor hobby-animatronica de vaste keuze buiten Blender, en gratis. In Blender doet Servo Animation het basiswerk gratis. Geen enkele betaalde concurrent gevonden, en dat is hier geen gat maar een teken: niemand betaalt voor deze stap.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Wat wij meebrengen (Pro leest een rig en maakt er een printbare beweegbare figuur van) helpt bij het ontwerpen van de delen, niet bij het sturen. Een knop "zet een servovak in dit gewricht" zou nieuw zijn, maar dat vraagt kennis van servomaten, assen en bekabeling die wij niet hebben, en we kunnen niet laten zien dat het werkt: we printen en bouwen zelf niets (regel 5). Het sturen zelf doen Servo Animation en Bottango al gratis.
+
+### Hoe we de kopers bereiken
+- De kopers zijn makers van animatronica: cosplayers met bewegende koppen, poppenspelers, Halloween-bouwers, robothobbyisten. Die zitten op Bottango, YouTube-kanalen over animatronica en elektronica, en Reddit (GOK, niet gemeten).
+- Onze kanalen: gratis Click Joints op Extensions 505 downloads (GEZIEN, zie kans 8), Pro 2 verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). Daar zit GOK hooguit 1 tot 3% elektronica-hobbyist.
+- GOK: met wat we hebben bereiken we in 3 maanden 20 tot 80 mensen die een figuur willen laten bewegen met servo's.
+
+### Bouwtijd
+GOK 1 week voor een kale versie (bot kiezen, as kiezen, hoek naar servostand, export als Arduino-code of CSV, live via serieel met pyserial). Op het niveau van Bottango (tijdlijn met geluid, steppers, firmware, veilige grenzen per servo): maanden. Kan binnen 2 weken als kaal hulpje, niet als product dat naast Bottango kan staan.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (geen betaald servo-gereedschap verkoopt op Superhive of Gumroad; Project Box Maker en Wk_mechanics op 0 tot 9).
+- Midden: $40 (6 verkopen keer $10 keer 0,7).
+- Hoog: $210 (20 verkopen keer $15 keer 0,7; alleen als een animatronica-kanaal op YouTube ons oppikt, en daar hebben we geen ingang).
+
+### Stopregel
+Dood zolang Servo Animation en Bottango gratis zijn en op Superhive geen betaald servo-gereedschap de 10+ haalt. Opnieuw kijken als (a) Bottango betaald wordt of stopt, (b) Servo Animation boven de ±20 downloads per dag komt (nu ±8; zelfde lijst van Extensions), of (c) een koper van Pro vraagt om een figuur met servo's (nu geen enkel signaal).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Project Box Maker** ($17, 24 dagen, 0 tot 9) is weer een kleine printadd-on zonder kanaal die niets verkoopt. Het patroon van kans 7, 8 en 15 houdt stand: in printvoorbereiding verkoopt in Blender alleen splitsen (Cleave), en dat steunt Click Cuts.
+- **Voor de etalage van Pro (€0, alleen als idee):** de Facehugger-maker op Blender Artists ontwierp 122 printdelen in Blender en zette er een bouwhandleiding bij. Mensen die zoiets maken, laten graag zien hoe het beweegt. Een korte Short "van rig naar printbare beweegbare figuur" past bij hun taal, maar zonder eigen printfoto blijft dat een beeld uit Blender (regel 5).
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (517 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de treffers, Gumroad-zoek-API `gumroad.com/products/search`, GitHub-zoek-API `search/repositories`, Blender Artists `blenderartists.org/search.json` en de draadjes 1617251 en 1615179, bottango.com (alle met curl of gh api, 1 dec ±12:25 tot 12:45 NL).
 
 ---
 
