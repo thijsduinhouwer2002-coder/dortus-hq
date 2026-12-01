@@ -32,12 +32,16 @@ def font(g):
     return ImageFont.load_default()
 
 
-def tekst_laag(regels, g=96, y_mid=560, geel=(), x_mid=W / 2):
+def tekst_laag(regels, g=96, y_mid=560, geel=(), x_mid=W / 2, band=False):
     f = font(g)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     lh = int(g * 1.18)
     y = y_mid - lh * len(regels) / 2
+    if band:      # donkere band achter de tekst, zodat hij niet door de knoppen van het paneel loopt
+        bw = max(d.textlength(r, font=f) for r in regels) + 2 * 40
+        d.rounded_rectangle((x_mid - bw / 2, y - 24, x_mid + bw / 2, y + lh * len(regels) + 14), radius=28,
+                            fill=(14, 14, 16, 225))
     for i, r in enumerate(regels):
         x = x_mid - d.textlength(r, font=f) / 2
         kleur = (255, 214, 64) if i in geel else (255, 255, 255)
@@ -108,7 +112,7 @@ def main():
         tot = d[stuk["tot"]] + stuk.get("tot_plus", 0.0) if "tot" in stuk else van + stuk["sec"]
         n = int(round((tot - van) * FPS))
         i0 = int(round(van * FPS))
-        lagen = [(t0, t1, tekst_laag(r["regels"], r.get("g", 96), r.get("y", 560), tuple(r.get("geel", [])), r.get("x", W / 2)))
+        lagen = [(t0, t1, tekst_laag(r["regels"], r.get("g", 96), r.get("y", 560), tuple(r.get("geel", [])), r.get("x", W / 2), r.get("band", False)))
                  for r in stuk["tekst"] for t0, t1 in [(r["van"], r["tot"])]]
         zoom = stuk["zoom"]          # lijst van [t, cx, cy, w]
         laatst = None
@@ -132,6 +136,12 @@ def main():
                 mx, my = (m[0] - r[0]) * s, (m[1] - r[1]) * s
                 if -20 < mx < W and -20 < my < H:
                     beeld.paste(pl, (int(mx) - 2, int(my) - 2), pl)
+            for mk in stuk.get("markering", []):      # korte rand om een knop op het moment van de echte klik
+                if mk["van"] <= t < mk["tot"]:
+                    x0, y0, x1, y1 = mk["box"]
+                    dr = ImageDraw.Draw(beeld)
+                    dr.rounded_rectangle(((x0 - r[0]) * s, (y0 - r[1]) * s, (x1 - r[0]) * s, (y1 - r[1]) * s),
+                                         radius=int(10 * s / 2), outline=(255, 214, 64), width=8)
             for t0, t1, laag in lagen:
                 if t0 <= t < t1:
                     beeld.paste(laag, (0, 0), laag)

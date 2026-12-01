@@ -58,3 +58,11 @@ Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieu
 - Controle (GEZIEN): 13,97 s, 419 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB); mpdecimate 60 bijna gelijke beelden (rust op de stop, op het rood en in de studio-render). 12 beelden in `strook-hook-e.jpg`, eerste beeld groot bekeken.
 - Stem e (voor Max): `stem-e.txt`, bestandsnaam `tiktok-knie115-hook-e-elevenlabs.mp3`.
 - Blinde test: `organisatie/blindtest/sets/tiktok-hook-e.json`.
+
+## Ronde 2 van e (e2), 1 dec ±10:50 NL, na Daan nee 7 (#736)
+- Opnieuw echt opgenomen in een nieuwe sessie: `neem_op_e.sh` ongewijzigd (Blender 5.3.0, Pro-zip van main, echte muis; 359 beelden, stand 115, stop 114,96°, op de stop 114,4°, rood 128,7° met 7 vlakken, vangnet leeg; `film-hook-e2.json`, log `opname-hook-e2.log.gz`).
+- Montage `PLAN=plan-e2.json`; `hook_v8c.py` kan nu een korte rand om een knop tekenen (`markering`) en een donkere band achter de tekst (`band`).
+- M1: stuk "One click on 115°" is ingezoomd op het paneel (uitsnede 480 breed, naar 440 op de klik): de knoppen 90°/115°/135° vullen ±80% van de breedte, de muis gaat zichtbaar naar 115°, gele rand van 0,8 tot 1,45 s op de echte klik, daarna "Hinge placed, Bends 0° to 115°" van de add-on in beeld. Geen been, geen werkbalk.
+- M2: het label "Bends 0° to 115°" in de weergave (boven het been, schermregel ±210) valt in elk shot helemaal buiten de uitsnede; in het paneel staat de regel helemaal in beeld.
+- M3: stuk "Print the Fit test strip first" blijft dichtbij op het been (zelfde uitsnede als de hook, langzaam 628 naar 600), begint 0,25 s later zodat er geen rood meer in staat; geen sprong naar het brede venster. Tekst bovenin zoals in de hook.
+- Controle (GEZIEN): 13,27 s, 398 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). Eerste beeld gelijk aan e (gemiddeld verschil 0,28), dus de blinde test blijft gelden. 16 beelden in `strook-hook-e2.jpg`, het klikmoment groot bekeken.
