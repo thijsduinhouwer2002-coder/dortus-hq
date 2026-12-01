@@ -50,6 +50,12 @@ PY
 set -- $kaal
 if [ "${1:-0}" -ge 1 ] && [ "${2:-1}" -eq 0 ]; then echo "GOED   Gumroad gratis Pro-link: Personal voorgekozen"
 else echo "FOUT   Gumroad gratis Pro-link: ${1:-0} met option=, ${2:-?} zonder (moet 0)"; fout=1; fi
+# Landt die option-code nog echt op Personal? (Daan #762: hernoemde variant = stil terug naar "Choose an option")
+if command -v node >/dev/null && node -e "require('playwright')" 2>/dev/null; then
+  node "$HIER/controle-kassa.js" || fout=1
+else
+  echo "WACHT  Kassa Pro-link: geen node met playwright hier, sla over"
+fi
 plek "Gumroad Click Cuts"        "https://duinhouwer8.gumroad.com/l/click-cuts"
 plek "Blender Extensions"        "https://extensions.blender.org/add-ons/click-joints/"
 
