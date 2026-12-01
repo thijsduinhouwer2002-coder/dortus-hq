@@ -6,7 +6,7 @@
 
 Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons/click-joints/). Blender 4.2 LTS, 5.2 LTS and 5.3.
 
-Or drag [this link](https://extensions.blender.org/download/sha256:aabffabf55e22a43768ab805cbc1f88ca81334a05fd9b148d7616b2a9999e8bb/add-on-click-joints-v0.1.3.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
+Or drag [this link](https://extensions.blender.org/download/sha256:5b62ea57aabf5769047b55fe3cad866dc2fa8676522602d8505b7a0a2d72440d/add-on-click-joints-v0.1.4.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
 
 Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro)** reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. $19 once, [details below](#pro-in-addition-to-everything-above).
 
