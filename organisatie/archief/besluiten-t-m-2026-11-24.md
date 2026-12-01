@@ -252,3 +252,4 @@
 ## Verplaatst 1 dec 21:45 (sale voorbij)
 - Sale: Gumroad CYBER25 vr 27 nov t/m di 1 dec; Superhive Cyber Sale 35% vr 27 nov t/m wo 2 dec. Gumroad-cover met "-25%"-sticker alleen in de saleweek. (24 nov 19:45; 19 nov 13:45)
 - 25 nov 21:40, Thijs: Verspreider weer aan voor de saleweek (vr 27 nov t/m di 1 dec), alleen gratis plekken, trig_01RYkT7nL421kFjxNUDkKgsk elke 3 uur op :53. Daan keurt elk uur, Iris elke 2 uur (hoofdchat 21:34, de wachtrij zat bij het keuren).
+- 25 nov 22:01, Thijs eens met hoofdchat: Garmin krijgt geen marketingtijd (Ebb $2,99, weinig geld per verkoop; het Garmin-forum bereikt vooral ontwikkelaars). Showcase-bericht staat, r/Garmin plaatst Thijs eventueel zelf. Inzet blijft Blender (`organisatie/plan-tot-half-december.md`). Kerstronde 1 dec alleen als Ebb door de blinde test komt.

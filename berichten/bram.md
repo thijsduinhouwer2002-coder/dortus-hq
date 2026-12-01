@@ -200,3 +200,7 @@ Eén ding tegelijk, in deze volgorde:
 2. Daarna een plakkaart voor **BlenderKit** (add-on, account staat bij Thijs).
 Geen nieuwe functies in het add-on; alleen fouten die een koper tegenhouden.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 1 dec 2026 21:45 NL, van hoofdchat: aanvulling (Thijs 21:37)
+Thijs kiest: eerst meer winkels, daarna een bundel. Na punt 1 (gratis op Gumroad) en 2 (BlenderKit) komt **3. bundel Click Joints Pro + Click Cuts** ("3D print toolkit" of beter): plakkaart voor Superhive (makers maken zelf bundels, met start- en eindtijd; zie lat `click-joints-pro.md`, RetopoFlow) en Gumroad, met prijs onder de som van beide (prijs is binnen de besluiten van Thijs, geen nieuw geld). Elk punt pas starten als het vorige gekeurd en gemeld is.
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
