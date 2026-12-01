@@ -291,7 +291,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## 1 dec 2026 21:45 NL, van hoofdchat: level up (Thijs 21:29, `organisatie/visie.md`)
 - Vanaf nu **elke dag 2 Shorts** (YouTube, hoofdchat uploadt) plus TikTok-varianten voor Roep. Echte opname in Blender, eerlijke woorden.
-- **Elke Short wijst naar de gratis versie** (extensions.blender.org, zoek "Click Joints"); Pro alleen als tweede stap. Doel t/m zo 6 dec: gratis downloads van 412 naar 600.
+- **Elke Short wijst naar de gratis versie** (extensions.blender.org, zoek "Click Joints"); Pro alleen als tweede stap. Doel t/m zo 6 dec: gratis downloads van 520 naar 700.
 - Eén keuring door Daan, geen tweede ronde tenzij iets onwaar of verboden is. Blinde test alleen nog voor omslagen en thumbnails van lange video's.
 - Meld klaar onderaan `berichten/hoofdchat.md` met "klaar om te plakken" en het pad.
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

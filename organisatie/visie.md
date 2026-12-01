@@ -8,9 +8,9 @@ Dortus maakt gereedschap voor mensen die figuren en onderdelen 3D-printen: **van
 Waarom: de code hebben we al (Click Joints, Click Cuts). De groep is groot: Cults3D bijna 17 mln leden, Thingiverse 8 mln gebruikers (DERDEN, `onderzoek/route-b-printers-zonder-blender.md`). Daar wordt betaald voor modellen en abonnementen (Flexi Factory 7.340 betalend op Patreon, GEZIEN 21 nov).
 
 ## 2. Hoe we geld verdienen: gratis groot, betaald klein
-Alle toppers doen het zo: een gratis versie die duizenden gebruiken, ±1% koopt (GOK, ND en SnapSplit; lat `click-joints-pro.md`). Wij: 412 gratis downloads, 0 reviews (GEZIEN 1 dec), dus ±4 kopers. Het gat is bereik, niet Pro.
+Alle toppers doen het zo: een gratis versie die duizenden gebruiken, ±1% koopt (GOK, ND en SnapSplit; lat `click-joints-pro.md`). Wij: 520 gratis downloads (GEZIEN, Meter 1 dec 09:00), 0 reviews, dus ±5 kopers. Het gat is bereik, niet Pro.
 - **Elke post, Short, mail en forumregel wijst naar de gratis versie.** Pro is de tweede stap, in de add-on en op de pagina.
-- **Weekdoel t/m zo 6 dec:** gratis downloads van 412 naar 600 (GEZIEN op Extensions), en de eerste eigen verkoop.
+- **Weekdoel t/m zo 6 dec:** gratis downloads van 520 naar 700 (GEZIEN op Extensions; YouTube-weergaven en downloads gaan samen, correlatie 0,92, `organisatie/meten/wat-werkt.md`), en de eerste eigen verkoop.
 
 ## 3. Platformen erbij (op volgorde)
 1. **Gratis Click Joints ook op Gumroad** ($0+, voorgesteld bedrag, zoals Blosm): mailadressen en reviews. Mag een slotje naar Pro hebben (regel 6.2 geldt alleen op Extensions).
