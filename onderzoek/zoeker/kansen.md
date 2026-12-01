@@ -42,6 +42,62 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Eigen Printables Club met beweegbare figuren | Z2 | `kansen-2.md`, kans 14 |
 | 2 | Flexi-maker als webtool | Z2 | `kansen-2.md`, kans 16 |
 | 2 | Beweegbare publiek-domeinfiguren (Poeh, Popeye, Frankenstein 1931) | Z2 | `kansen-2.md`, kans 17 |
+| 2 | Filamentschilderen in Blender (HueForge in Blender; gratis Chroma Canvas van Bambu, Blender-nieuwkomers 0 tot 9) | Z1 | hieronder, kans 19 |
+| 2 | Betaalde cursus beweegbare printfiguren ontwerpen in Blender | Z2 | `kansen-2.md`, kans 19 |
+
+---
+
+## Kans 19: filamentschilderen in Blender ("HueForge in Blender": een foto of een model omzetten naar lagen die met een paar filamentkleuren en kleurwissels per laag een schilderij of kleurenfiguur geven), voortbouwend op Python-add-ons en 3D-printen (di 1 dec, run ±11:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze na de vaste volgorde. Filamentschilderen (HueForge) is een van de grootste nieuwe printgewoontes van de laatste twee jaar, en het is rekenwerk op lagen en kleuren, iets wat we in Python kunnen. Nagekeken dat het nergens als kans stond: grep op hueforge geeft alleen een uitsluitingsregel van MakerWorld (`onderzoek/verkenner/voorstellen/makerworld.md`). Het verwante "printbaar reliëf uit een afbeelding" staat in `onderzoek/verkenner/superhive-2026-11.md` (punt 4); nieuw bewijs hier is de kant van de kleurlagen en een golf gratis reliëf-extensies in 2026.
+
+### Hoe gemeten (GEZIEN, 1 dec ±11:25 tot 11:55 NL)
+- Superhive-zoekopdracht voor "hueforge", "filament painting", "lithophane", "image to relief", "heightmap 3d print", "color layers print", "filament swap" en "relief print", pagina 1 tot 5: 302 verschillende producten, van alle 302 de productpagina gelezen. Data: `onderzoek/zoeker/data/superhive-filamentschilderen-zoek-2026-12-01.jsonl`.
+- Extensions: de open lijst (1.726 extensies) doorzocht op hueforge, filament, lithophan, relief, heightmap, depth map, color layer en swap; van de treffers de pagina gelezen.
+- De winkel van HueForge zelf (Shopify, open `products.json`): prijzen en plugins. Data: `onderzoek/zoeker/data/hueforge-winkel-software-2026-12-01.json`.
+- MakerWorld-zoek-API op "hueforge", "filament painting" en "lithophane".
+- Webzoeken naar gratis alternatieven, met de artikelen gelezen via curl.
+
+### De vraag
+- **Groot, buiten Blender** (GEZIEN, MakerWorld-zoek-API): 2.987 treffers voor "hueforge", 2.611 voor "filament painting", 2.413 voor "lithophane". De treffers zijn ruim (ook standaards en sleutelhangers), maar bovenaan staan geframede filamentschilderijen met 9.000 tot 16.000 downloads (bijvoorbeeld "The Great Wave [Framed] Bookmark" 16.352). MakerWorld sluit HueForge-modellen zelfs uit van Exclusive-beloningen omdat er zo veel zijn (DERDEN, wiki, zie `makerworld.md`).
+- **HueForge verkoopt** (GEZIEN, https://thehueforge.com/products.json): Personal $24 levenslang, Limited Commercial $60 per jaar, Professional $120 per jaar, Professional levenslang $350; daarbij betaalde plugins (3MF Translator $29,99 sinds 28 okt 2026, 3MF Export $20, ColorDrop $20, FlatForge $20) en een eigen filamentlijn (Chrominal PLA $39,99). Aantal kopers niet openbaar (GOK: tienduizenden, gezien de eigen filamentlijn en merch).
+- **In Blender bijna niets** (GEZIEN, Superhive): van de 302 producten gaan er twee echt over kleurlagen per printlaag, allebei nieuw en zonder zichtbare verkopen. De betaalde reliëfmakers zijn oud.
+
+### Het aanbod (de 3 sterkste, plus de gratis muur)
+| Product | Prijs | Verkopen of downloads | Sinds | Wat |
+|---|---|---|---|---|
+| [HueForge](https://thehueforge.com/) | $24 tot $350 | niet openbaar, ecosysteem met plugins en filament | 2023 | het origineel, foto naar kleurlagen met wisseltabel |
+| [Chroma Canvas van Bambu Lab](https://3dprintingindustry.com/news/bambu-lab-new-beta-for-chroma-canvas-multi-color-filament-painting-tool-244022/) | gratis | (DERDEN) beta sinds 4 sep 2025 | 2025 | de printermaker zelf, rechtstreeks naar hun printers |
+| [True Depth](https://superhivemarket.com/products/truedepth) (Superhive, Blender) | $25 | 7.000+, 57 ratings | bijna 2 jaar | dieptekaart en reliëf uit een beeld (geen kleurlagen) |
+
+Verder gratis (GEZIEN of DERDEN): PrintPal Filament Painter in de browser (https://www.printpal.io/tools/hueforge-painter), open-source Kromacut (https://alternativeto.net/software/kromacut), FullSpectrum, een OrcaSlicer-fork die HueForge-menging naar 3D-modellen brengt voor printers met meerdere koppen (DERDEN, Hackaday 17 mrt 2026, https://hackaday.com/2026/03/17/fullspectrum-is-like-hueforge-for-3d-models-but-bring-your-toolchanger). Op Extensions, allemaal gratis en nieuw in 2026 (GEZIEN): [Bas Relief](https://extensions.blender.org/add-ons/bas-relief/) 5.718 downloads sinds 16 jun, [Photo Relief](https://extensions.blender.org/add-ons/photo-relief/) (beeld naar reliëf, lithofaan of stempel) 3.919 sinds 24 sep, Relief Rebake 3.394 sinds 29 aug.
+
+Nieuwkomers in Blender op Superhive (GEZIEN, verkopen niet getoond, dus 0 tot 9): Color Layer Splitter $12 (23 dagen, kleurbanden op laaghoogte met wissellijst, dus precies het idee), Rego Spectrum $39 (17 dagen, filamentmenging in banden), Lithophane Maker $12 (1 maand), Maker Gifts Pack $39 (2 dagen). AI Depth Modeller 600+ en Bildeform 500+ zijn ±2 jaar oud.
+
+Grote spelers: ja. HueForge is de standaard met een eigen gemeenschap, en Bambu Lab geeft het gratis weg aan de grootste groep printergebruikers.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Filamentschilderen gebeurt met een foto, niet in Blender; de koper zit in HueForge of de slicer. Voor 3D-modellen in kleur doen gratis 3MF Import/Export (133.068 downloads, zie kans 15) en FullSpectrum het al. Twee Blender-makers probeerden het in november en staan op 0 tot 9. Onze sterkte (rigs lezen, beweegbaar maken) speelt hier niet mee.
+
+### Hoe we de kopers bereiken
+Geen kanaal dat werkt. Ons YouTube-kanaal heeft ±9.400 weergaven in totaal (GEZIEN, zie opdracht) en gaat over beweegbare figuren, niet over filamentschilderen; de HueForge-gemeenschap zit op de eigen site, Discord en MakerWorld, waar wij niets hebben. Superhive levert bij nieuwkomers zonder naam 0 tot 9 (GEZIEN, de vier hierboven).
+
+### Bouwtijd
+GOK: 1 week voor kleurbanden op laaghoogte met wissellijst (wat Color Layer Splitter doet), 3 tot 4 weken voor iets op het niveau van HueForge (kleurberekening met doorlaatwaarde per filament, voorbeeldweergave). Binnen 2 weken alleen de kale versie.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals de vier nieuwkomers).
+- Midden: $84 (10 verkopen keer $12 keer 0,7 na winkelkosten).
+- Hoog: $420 (50 verkopen keer $12 keer 0,7; zou de beste nieuwkomer in deze hoek ruim verslaan).
+
+### Stopregel
+Het idee is al onderuit: gratis Chroma Canvas van de printermaker, gratis web- en open-sourcetools, en twee betaalde Blender-versies op 0 tot 9. Opnieuw bekijken alleen als Color Layer Splitter of Rego Spectrum binnen 3 maanden boven 100+ komt (dan is er wel een Blender-koper), of als HueForge stopt met de levenslange licentie.
+
+### Bijvangst
+- Voor de lat van Click Cuts: Maker Gifts Pack en Ninja Cut (splitsen met pennen en magneten, $17,99, 21 dagen) zijn nieuwe Blender-printtools van november; Ninja Cut staat nog niet in `organisatie/lat/` en hoort in de lat van Click Cuts.
+- Patroon voor de tiende keer: in de printhoek van Superhive komen elke week nieuwe kleine tools bij (Overhang Finder, Wall Thickness Checker, 3D Print Suite Bundle $119), allemaal zonder zichtbare verkopen.
+
+Bronnen: Superhive-zoekpagina's en productpagina's (302 stuks), extensions.blender.org open lijst en pagina's van `bas-relief`, `photo-relief`, `relief-rebake`, `threemf-io`, https://thehueforge.com/products.json, MakerWorld-zoek-API `makerworld.com/api/v1/search-service/select/design2`, de artikelen hierboven.
 
 ---
 
