@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.14
+- New: an Assemble clip button under Check and export. One click after a split and every part flies in to its place, one after the other in glue order, while a camera with a light moves in on the finished model. The scene is set to 9:16 (1080 x 1920) at 24 fps, under 3 seconds: press Space to watch it, Ctrl+F12 to render the video for a Short or a Reel. Your export always uses the real position of the parts, on any frame. Switch Exploded view on and off to take the clip away again.
+
 ## 1.1.13
 - Better: where a cut face only has room for one pin, like an arm, a neck or a leg, that pin is now a D-pin: round with one flat side, in a hole of the same shape on both parts. It lines up one way only, so the part cannot spin around the pin while the glue sets. Faces with two or more pins keep round pins. The fit test block now has D-holes and D-pins too, so the clearance you pick there is the one your parts get.
 

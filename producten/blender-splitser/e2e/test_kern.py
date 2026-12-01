@@ -14,6 +14,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
 import toetsen_beoordeel  # noqa: E402
+import toetsen_clip  # noqa: E402
 import toetsen_dpen  # noqa: E402
 import toetsen_extra  # noqa: E402
 import toetsen_hulp  # noqa: E402
@@ -283,7 +284,7 @@ def main():
     log(f"Blender {bpy.app.version_string}")
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
     for op in ("plan", "split", "exporteer", "maak_gesloten", "snede_erbij", "snede_weg", "vrije_snede_erbij",
-               "vrije_snede", "vrije_snede_tekenen", "vrije_snede_om", "split_to_fit", "video_draw_cut"):
+               "vrije_snede", "vrije_snede_tekenen", "vrije_snede_om", "split_to_fit", "video_draw_cut", "assemble_clip"):
         stap(f"operator split_joints.{op} bestaat", op in dir(bpy.ops.split_joints))
     for naam, maak in (("suzanne", modellen.suzanne), ("haak", modellen.haak), ("vaas", lambda: modellen.vaas(vaas_pad)),
                        ("schedel", lambda: modellen.schedel(schedel_pad))):
@@ -301,7 +302,8 @@ def main():
                     ("passing", lambda: toetsen_passing.alles(uitmap)), ("vrij", lambda: toetsen_vrij.alles(uitmap)),
                     ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)), ("band", lambda: toetsen_vrij.band(uitmap)),
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)), ("dpen", lambda: toetsen_dpen.alles(uitmap)),
-                    ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap))):
+                    ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
+                    ("clip", lambda: toetsen_clip.alles(uitmap))):
         try:
             f()
         except Exception:
