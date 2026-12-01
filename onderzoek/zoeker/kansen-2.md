@@ -4,6 +4,60 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 14: een Printables Club (maandabonnement op Printables zelf, waar ons account al staat) met beweegbare figuren uit Click Joints Pro, eerst voor leden en een maand later gratis, zoals Lucky 13 met Carbon 13 (di 1 dec, run ±05:55 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: Patreon hebben we niet (kans 4), maar Printables heeft sinds aug 2023 een eigen abonnement per maker, de Club ($3 tot $100 per maand, 10% afdracht, geen maandbedrag). Ons account staat er al, dus geen nieuw platform. De meting zegt nee: de hele Club-markt op Printables is klein. Bij de 886 makers achter alle betaalde modellen die ik kon ophalen hebben 147 een Club met leden, **samen 4.270 leden**, mediaan 9 per Club; de grootste heeft 382 (op Patreon heeft één flexi-maker al 7.389). Clubs groeien alleen bij makers met duizenden volgers: leden zijn mediaan 1,1% van de volgers. Ons account heeft level 1, 0 volgers en 1 download, en een Club openen kan pas vanaf level 18 (of met een portfolio dat Prusa moet goedkeuren). Daarbovenop moet Thijs uitbetaling via Stripe koppelen en voorwaarden accepteren, en we kunnen niet printen.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±05:55 tot 06:35 NL)
+- Printables-API `morePrints(paid:paid)` op drie volgordes (meeste likes 70 pagina's, meeste makes 40, nieuwste 70; 30 per pagina): 886 verschillende makers van betaalde modellen. Per maker `clubMembersCount`, `premiumPrintsCount`, `followersCount`, `level` en `membership { tiers { name price } }` (de prijzen van de Club-lagen; aantallen per laag zijn verborgen).
+- Script en uitkomst: `onderzoek/zoeker/data/printables-clubs-script.py`, `printables-clubs-tiers-script.py`, `printables-clubs-2026-12-01.tsv` (147 Clubs met leden).
+- Grens: een Club van een maker zonder enig betaald model in deze lijsten mis ik. Ik denk dat dat er weinig zijn, want Club-modellen staan in dezelfde betaald-lijst (GOK).
+- Regels van de Club: blog van Prusa (aug 2023) en de voorwaarden voor makers (DERDEN, links onderaan).
+
+### De vraag
+- **Klein.** 147 Clubs met leden, samen 4.270 leden; mediaan 9, 11 Clubs met 100 of meer, 23 met 50 of meer. Nog 45 makers hebben Club-modellen maar 0 leden (GEZIEN).
+- Ondergrens omzet van alle 147 samen: leden maal de laagste laag = ±$22.800 per maand voor heel Printables, dus ±$155 per Club per maand (GEZIEN, ondergrens; wie een duurdere laag neemt telt niet mee).
+- Mediaan laagste laag $5, mediaan 2 lagen. 80 van de 147 hebben een licentielaag om prints te verkopen (GEZIEN).
+- **Ter vergelijking Patreon** (kans 4): 25 printmakers met een licentielaag hebben daar samen 52.784 betaalde leden (GEZIEN 30 nov). Printables Clubs zijn ruim tien keer kleiner.
+- **Beweegbare figuren in Clubs** (minstens één flexi-, articulated- of print-in-place-model in de steekproef): fixumdude 152 leden (PIP-trucks), soozafone 181 (de maker van Dummy 13 en Carbon 13, 25.048 volgers), AndreasJoskaSutanto 111 (FlexiDinos), McGybeer 91 (Articulated Racoon), FilliFuu 45, Jopek Design 28, Bearded Printer 22, Torua3D 22, Flexi-Maker 21 (GEZIEN).
+- **Nieuwkomers halen weinig:** van de 15 accounts van 2025 of later met een Club heeft de beste 42 leden (Andy Huot Creations, LED-rails), daarna 31 (Model Magic, AI-beelden), de rest 8 of minder (GEZIEN). Van de Clubs waarvan het eerste Club-model dat ik zag van 2025 of later is, hebben er 11 meer dan 20 leden, allemaal makers met al een publiek (GEZIEN).
+
+### Het aanbod (de 3 sterkste Clubs met beweegbare figuren)
+1. **soozafone (Lucky 13 Toys)**: 181 leden, lagen $3 (Tip Jar) tot $100, met Seller License $25 en $50; 25.048 volgers, level 24. Carbon 13 kwam eerst voor leden en een maand later gratis (DERDEN, r/Dummy13, 13 feb 2026). Ondergrens ±$540 per maand (GEZIEN).
+2. **fixumdude**: 152 leden, lagen $3 tot $35, 41 Club-modellen, 5.939 volgers, print-in-place trucks (GEZIEN).
+3. **AndreasJoskaSutanto (FlexiDinos)**: 111 leden, lagen $3 tot $20, 15 Club-modellen, 1.942 volgers, flexi dino's in één keer te printen (GEZIEN).
+
+Geen grote speler zoals op Patreon, maar wel een vaste groep makers met sinds 2023 duizenden volgers en printfoto's. Alle drie printen zelf.
+
+### Waarom wij zouden winnen
+Geen voordeel. Click Joints Pro maakt beweegbare figuren sneller, maar Club-leden betalen voor een maker die ze al volgen en voor modellen die bewezen printen (makes). Wij hebben geen volgers, geen makes en geen printer om dat te laten zien.
+
+### Hoe we de kopers bereiken
+- Ons Printables-account: level 1, 0 volgers, 3 modellen, samen 1 download (GEZIEN, API 1 dec 06:00). Met 1,1% van de volgers als leden zijn voor 50 leden ±4.500 volgers nodig (GOK op de mediaan).
+- Level 18 is de drempel om een Club te openen; de laagste level bij een bestaande Club is 4, dus de portfolio-route bestaat (GEZIEN). Of Prusa een portfolio van Superhive en YouTube goedkeurt, weet ik niet (GOK).
+- YouTube ±9.400 weergaven in totaal, op Blender gericht, niet op printers (GEZIEN in de lat).
+- Marketing ligt stil (`marketing/STOP`), dus gratis modellen plaatsen om volgers te winnen is nu ook geen route.
+
+### Bouwtijd
+Een Club opzetten is een wizard van 4 stappen; 3 tot 5 figuren met Click Joints Pro, renders en tekst ±1 week (GOK). Kan binnen 2 weken als de drempel en de uitbetaling geregeld zijn, maar die liggen bij Prusa en bij Thijs.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (geen goedkeuring onder level 18, of Club open met 0 leden zoals 45 andere makers).
+- Midden: ±$65 (10 leden à $4 netto $3,60, 2 maanden, eerste maand nodig om volgers te krijgen; de mediaan Club heeft 9 leden na jaren).
+- Hoog: ±$360 (40 leden à $5 netto $4,50, 2 maanden; zo goed als de beste nieuwkomer van 2025, die 42 haalde met een echt product en printfoto's).
+
+### Stopregel
+Alleen opnieuw bekijken als (a) ons Printables-account eerst met gratis beweegbare figuren 1.000 of meer volgers haalt (dan is een Club een kleine stap) of (b) er een testprint van Click Joints met foto's is en Thijs uitbetaling op Printables goedvindt. Komt geen van beide in december, dan blijft dit dicht.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Printables-API geeft Club-cijfers openbaar:** `user { clubMembersCount premiumPrintsCount level membership { tiers { name price } } }`. Handig om later de groei van Clubs te volgen of een concurrent in de lat te meten.
+- **Volgers naar betalers is ±1%** op Printables (mediaan van 76 Clubs met 500+ volgers). Wie schat wat bereik op Printables oplevert, kan daarmee rekenen.
+- Lucky 13 (soozafone) heeft 181 Club-leden naast 25.048 volgers en een gratis wereld van 1.205 Dummy 13-modellen (kans 1): zelfs de grootste naam in beweegbare printfiguren haalt op Printables geen 200 betalers.
+
+Bronnen: Printables-API `api.printables.com/graphql/` (`morePrints`, `user`), met curl, di 1 dec ±06:00 tot 06:35 NL; [blog Prusa, Printables Clubs zijn live](https://blog.prusa3d.com/printables-clubs-are-live-you-can-now-support-the-creators-you-love-on-printables_81063/) (level 18, 1 tot 5 lagen, geen maandbedrag); [voorwaarden Club en Store](https://www.prusa3d.com/page/printables-club-store-terms-and-conditions-for-creators_236503/); eerdere meting `onderzoek/verkenner/voorstellen/printables.md` (Clubs $3 tot $100, 10% afdracht).
+
+---
+
 ## Kans 13: gesplitste versies van grote populaire modellen voor kleine printers (A1 mini, Prusa Mini, Ender 3), gemaakt met Click Cuts en gratis of betaald op ons Printables-account (di 1 dec, run ±04:55 NL)
 
 **Cijfer: 2 van 10.** Nee. Het idee: wie een kleine printer heeft, kan grote modellen (helmen, lampen, beelden, standaards) niet in één keer printen. Wij hebben Click Cuts, dus wij kunnen van grote, vrij gelicenseerde modellen een "split for small printers"-remix maken en die op ons Printables-account zetten, betaald of als lokker voor Click Cuts ($19). De meting zegt nee: de vraag is klein (25 van 39.995 reacties onder 200 grote modellen gaan over een te klein bed, en de helft daarvan loste het zelf op in de slicer), gesplitste remixen halen weinig (mediaan 31 downloads, de beste 391 in 4 jaar), betaald bestaat dit niet, en de meeste grote modellen hebben een licentie zonder handel (NC), dus verkopen mag niet eens.
