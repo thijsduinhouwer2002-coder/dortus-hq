@@ -3,7 +3,7 @@ import math
 
 import bpy
 
-from . import exporteer, passing, schaal
+from . import exporteer, gesloten, passing, schaal
 
 
 # Plekken voor uitbreidingen (issue 70): elke functie krijgt (layout, context) en tekent op die plek in het paneel.
@@ -78,6 +78,15 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap = layout.box()
         stap.label(text="1  Place", icon="PIVOT_CURSOR")
         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
+        if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
+            # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
+            mee, buiten = gesloten.figuur_delen(context, ob)
+            if len(mee) > 1:
+                waar = "on this rig" if gesloten.rig_van(ob) is not None else "selected"
+                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}, joined into one",
+                           icon="LINKED")
+            for naam, reden in buiten[:3]:
+                stap.label(text=f"Left out: {naam} ({reden})", icon="BLANK1")
         if schaal.buiten_bereik(ob, context.scene):
             let = stap.box()
             let.alert = True
