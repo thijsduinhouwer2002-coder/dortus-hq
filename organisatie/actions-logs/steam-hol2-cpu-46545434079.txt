@@ -1,0 +1,36 @@
+# gemaakt: 2026-12-01T00:34:26Z
+# workflow: Hol 2.0 CPU-meting (tak hol2-proef, Windows) (.github/workflows/steam-hol2-cpu.yml)
+# run: 46545434079 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46545434079
+# commit: 9f946001 tak hol2-proef gestart door push
+# mislukte stappen: meet: Godot 4.3 en de Windows-sjablonen downloaden
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== meet / Godot 4.3 en de Windows-sjablonen downloaden (laatste 27 van 27 regels) =====
+##[group]Run $ProgressPreference = 'SilentlyContinue'
+$ProgressPreference = 'SilentlyContinue'
+Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_win64.exe.zip" -OutFile godot.zip
+Expand-Archive godot.zip -DestinationPath godot
+Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" -OutFile sjablonen.zip
+$doel = Join-Path $env:APPDATA "Godot/export_templates/4.3.stable"
+New-Item -ItemType Directory -Force $doel | Out-Null
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path sjablonen.zip).Path)
+foreach ($e in $zip.Entries) {
+  if ($e.FullName -match '^templates/(windows_.*|version\.txt)$') {
+    [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e, (Join-Path $doel $e.Name), $true)
+  }
+}
+$zip.Dispose()
+$rc = Join-Path $env:RUNNER_TEMP "rcedit"; New-Item -ItemType Directory -Force $rc | Out-Null
+Invoke-WebRequest -Uri "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe" -OutFile (Join-Path $rc "rcedit.exe")
+Add-Content $env:GITHUB_PATH $rc
+shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+##[endgroup]
+Invoke-WebRequest: D:\a\_temp\71bee05d-cfd4-4fe0-b7af-0e3320b38ce5.ps1:17
+Line |
+  17 |  Invoke-WebRequest -Uri "https://github.com/electron/rcedit/releases/d …
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |            618 jwt:expired           Error 618 jwt:expired     jwt:expired     Error 54113     Details:
+     | cache-iad-kcgs7200123-IAD 1796085229 2126554575          Varnish cache server
+##[error]Process completed with exit code 1.
