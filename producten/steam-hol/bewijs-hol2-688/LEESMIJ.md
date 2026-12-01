@@ -16,3 +16,11 @@ Beelden (GEZIEN, Godot 4.3 onder Xvfb, `--write-movie --fixed-fps 1`, `film=2 za
 Toetsen (GEZIEN, Linux): de 11 van main en toets_hol2 0 FOUT. Twee regels van de toets hielden me binnen de lijnen: wandkleur onder alpha 0,3 (niet dekkend op bouwplek of ladder) en fakkellicht onder 0,14. Film=2 op 120 en film=3 op 216: 0 SCRIPT ERROR.
 
 Nog niet gedaan: geen echte tuinkamer als nieuw thema (de acht thema's bleven); CPU niet opnieuw gemeten (de levende laag tekent nu ±6 kleine rechthoeken per kamer en 3 per fakkel extra, GOK: verwaarloosbaar naast de vleermuizen).
+
+## Ronde 2, 1 dec ±10:00 NL (Mila): kamerkleuren uit elkaar (Daan #700 moet 1 en 2)
+Daan: slaapkamer (roze) en hoedenkamer (lila) lazen allebei roze; keuken oranje leek op de buren. Oorzaak: op de warme crème wand verdwijnt blauw en paars bij alpha 0,28. Kleinste verschil tussen twee thema's was 4 in Lab (spinkerker en geraamtekerker), slaapkamer en keuken 13 (GEZIEN, `tinten_verschil.py`).
+- Tak `hol2-proef` 76f43f13 (`hol2/sier.gd` WAND_TINT): keuken terracotta rood, hoedenkamer echt paars, bibliotheek groen, spinkerker mossig blauwgroen, geraamtekerker donker paars, wapenkamer staalblauw, schatkamer goud, slaapkamer roze. Alpha 0,40 tot 0,44: de stenen blijven zichtbaar. Kleinste verschil nu 22 (spinkerker en wapenkamer), keuken tegen slaapkamer 27 (GEZIEN, berekend).
+- Toets `hol2_sier`: de wandtint telt niet als dekkend vlak (bouwplekken worden er na getekend, in `kaart.gd`), maar moet onder 0,5 blijven. 12 toetsen 0 FOUT, film=2 (100 s) en film=3 (70 s) 0 SCRIPT ERROR (GEZIEN, Linux, Godot 4.3, Xvfb).
+- `tinten-voor-boven-na-onder-2x.png`: film=2 zaad=7 op 94 s, boven a80190c0, onder 76f43f13.
+- `tinten-216-acht-kamers-1x.png` en `-2x.png`: film=3 zaad=11 hoogte=216, alle acht thema's open.
+- `bureau-1080-tinten-notes.png`: ware maat op een bureaublad voor de blinde test (set `hats-speelscherm-hol2-76f43f13`). De strook is met zijn echte doorzichtigheid op het bureaublad gelegd, dus de lege bouwplekken in het gras zijn grijs zoals op Windows, niet zwart zoals in Xvfb.
