@@ -13,15 +13,23 @@ from mathutils import Vector
 
 from .eigenschappen import eenheid_per_mm
 
-AFSTAND = 0.6       # a piece starts this part of its distance to the middle further out
+AFSTAND = 1.0       # a piece starts this part of its distance to the middle further out
 OMHOOG = 0.2        # and this part of the model size higher
-VLIEG = 20          # frames one piece needs to fly in
-SAMEN = 48          # all pieces are in place on frame 1 + SAMEN
-RUST = 18           # frames the finished model stays in view at the end
+VLIEG = 24          # frames one piece needs to fly in (1 s)
+NA = 16             # frames between the starts of two pieces, if the clip has room for it
+SAMEN_MIN = 96      # all pieces are in place on frame 1 + samen, samen between these two (4 to 7.5 s)
+SAMEN_MAX = 180
+RUST = 48           # frames the finished model stays in view while the camera moves in (2 s)
 FPS = 24
 CAMERA = "Click Cuts camera"
 LICHT = "Click Cuts light"
 ACTIE = "Click Cuts clip"
+
+
+def samen_voor(n):
+    """Frames until every piece is in place: each piece gets its own moment, the whole clip stays 6 to 10 s
+    (a Short that has time to show the build, not a blink)."""
+    return min(max(VLIEG + (n - 1) * NA, SAMEN_MIN), SAMEN_MAX)
 
 
 def _stukken(scene):
@@ -90,7 +98,7 @@ def afstand(punten, c, kijk, rot, tan_h, tan_v, marge):
     return d
 
 
-def _camera(scene, uit, echt, laatst):
+def _camera(scene, uit, echt, laatst, samen):
     """uit: the corners of the pieces at their start, echt: at their place, laatst: frame the last piece starts.
     The camera holds the wide shot until the last piece starts, then moves in so the model fills the frame."""
     cam = bpy.data.objects.get(CAMERA)
@@ -115,8 +123,8 @@ def _camera(scene, uit, echt, laatst):
     data.clip_start = max(min(d1, d2) - 2.0 * r, min(d1, d2) * 0.01)
     data.clip_end = max(d1, d2) + 3.0 * r
     cam.rotation_euler = q.to_euler()
-    eind = 1 + SAMEN + RUST
-    for frame, c, d in ((1, c1, d1), (laatst, c1, d1), (1 + SAMEN, c2, d2), (eind, c2, d2 * 0.96)):
+    eind = 1 + samen + RUST
+    for frame, c, d in ((1, c1, d1), (laatst, c1, d1), (1 + samen, c2, d2), (eind, c2, d2 * 0.96)):
         cam.location = c + kijk * d
         cam.keyframe_insert("location", frame=frame)
     for fc in fcurves(cam):
@@ -176,7 +184,8 @@ def maak(scene):
         maat = max(max(o.dimensions) for o in lijst) / u
     bpy.context.view_layer.update()
     n = len(lijst)
-    stap = (SAMEN - VLIEG) / max(n - 1, 1)
+    samen = samen_voor(n)
+    stap = (samen - VLIEG) / max(n - 1, 1)
     uit, echt = [], []
     for i, o in enumerate(lijst):
         v = verschuiving(o, midden, maat, u)
@@ -201,7 +210,7 @@ def maak(scene):
             o.hide_render = True
             verborgen.append(o.name)
     scene["sj_clip_verborgen"] = verborgen
-    cam, c, r = _camera(scene, uit, echt, 1 + round((n - 1) * stap))
+    cam, c, r = _camera(scene, uit, echt, 1 + round((n - 1) * stap), samen)
     _licht(scene, c, r)
     scene.camera = cam
     scene.render.resolution_x = 1080
@@ -210,7 +219,7 @@ def maak(scene):
     scene.render.fps = FPS
     scene.render.fps_base = 1.0
     scene.frame_start = 1
-    scene.frame_end = 1 + SAMEN + RUST
+    scene.frame_end = 1 + samen + RUST
     _video_uit(scene)
     scene.frame_set(1)
     return n

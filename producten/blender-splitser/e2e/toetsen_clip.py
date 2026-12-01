@@ -85,8 +85,8 @@ def alles(uitmap):
     stap("clip: Assemble clip FINISHED", r == {"FINISHED"}, str(r))
     eind = scene.frame_end
     duur = (eind - scene.frame_start + 1) / scene.render.fps
-    stap("clip: 1080 x 1920, 24 fps, 2 tot 3 s",
-         (scene.render.resolution_x, scene.render.resolution_y, scene.render.fps) == (1080, 1920, 24) and 2.0 <= duur <= 3.0,
+    stap("clip: 1080 x 1920, 24 fps, 6 tot 10 s",
+         (scene.render.resolution_x, scene.render.resolution_y, scene.render.fps) == (1080, 1920, 24) and 6.0 <= duur <= 10.0,
          f"{scene.render.resolution_x} x {scene.render.resolution_y}, {scene.render.fps} fps, {duur:.2f} s")
     cam = scene.camera
     stap("clip: camera en licht", cam is not None and cam.type == "CAMERA" and "Click Cuts light" in scene.objects)

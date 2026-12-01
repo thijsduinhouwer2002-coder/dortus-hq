@@ -111,7 +111,10 @@ def plat_matrix(ob, u, bed_mm):
 
 @contextmanager
 def _terug_verborgen(lijst):
+    """Shows what Assemble clip hid from the render while the export writes, and always hides it again."""
     try:
+        for o in lijst:
+            o.hide_render = False
         yield
     finally:
         for o in lijst:
@@ -146,9 +149,7 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
         u = eenheid_per_mm(context.scene)
         # #722: Assemble clip keeps the pin plates out of the render; Blender 5.x then writes an empty STL
         verborgen = [o for o in lijst if o.hide_render]
-        for o in verborgen:
-            o.hide_render = False
-        with echte_plek([o for o in lijst if o.get("sj_stuk")]), _terug_verborgen(verborgen):
+        with _terug_verborgen(verborgen), echte_plek([o for o in lijst if o.get("sj_stuk")]):
             for ob in lijst:
                 oud = ob.matrix_basis.copy()
                 try:
