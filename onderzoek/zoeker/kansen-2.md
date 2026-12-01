@@ -4,6 +4,68 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 17: beweegbare figuren van personages uit het publiek domein (Winnie de Poeh, Popeye, Betty Boop, Steamboat Willie, en vanaf 1 jan 2027 Frankenstein en Dracula uit de films van 1931) als STL, gemaakt met Click Joints Pro (di 1 dec, run ±08:53 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: in kans 10 bleek dat 38% van de MakerWorld-downloads van kit cards naar titels met een merk of film gaat, en dat mogen wij niet verkopen. Personages waarvan het auteursrecht in de VS is verlopen, zijn de enige bekende figuren die wel mogen, en op 1 januari 2027 komen daar Frankenstein en Dracula uit de Universal-films van 1931 bij (DERDEN, [Wikipedia 2027 in public domain](https://en.wikipedia.org/wiki/2027_in_public_domain)). Een vaste datum met aandacht in de pers leek een kans. Nagekeken: grep op public domain, publiek domein, Pooh, Popeye, Steamboat, Frankenstein en Dracula in `onderzoek/`, `kansen.md` en `kansen-2.md`: niets. De meting zegt nee: deze personages zijn op de modelsites klein, bijna alles is gratis, betaald verkoopt vrijwel niets (Printables: 0 makes voor Poeh, Popeye, Betty Boop, Tintin en Steamboat Willie samen), en in Europa, waar Dortus zit, is het meeste nog niet vrij.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±08:35 tot 08:55 NL)
+- Printables-API (`searchPrints2`, gratis en betaald apart), 16 termen; alleen modellen met de naam in de titel geteld. `onderzoek/zoeker/data/publiekdomein-printables-2026-12-01.tsv`, script `publiekdomein-printables-script.py`.
+- MakerWorld zoek-API, 9 termen, eerste 300 treffers per term, alleen met de naam in de titel. `publiekdomein-makerworld-2026-12-01.tsv`, script `publiekdomein-makerworld-script.py`.
+- Rechten: Wikipedia (2027 in public domain) met curl gelezen; de Duke-pagina laadde zonder leesbare tekst. Etsy, Cults3D en Thangs niet gemeten.
+
+### De vraag
+| Personage | Printables gratis (aantal, downloads samen, mediaan) | Printables betaald (aantal, makes) | MakerWorld (aantal, downloads samen) | Beweegbaar het beste |
+|---|---|---|---|---|
+| Winnie de Poeh | 76, 25.588, 150 | 4, 0 | 231, 70.889 | Pooh Mini Flexi #25, 2.836 (MakerWorld) |
+| Frankenstein | 165, 27.706, 44 | 13, 9 | 236, 39.997 | Frankenstein Buddy van Fleximania, 3.227 (MakerWorld) |
+| Cthulhu (Lovecraft, ter vergelijking) | 151, 35.336, 65 | 8, 4 | 175, 26.053 | Flexi Cthulhu, 1.438 (Printables) |
+| Dracula | 106, 17.656, 87 | 12, 5 | 148, 14.952 | Dracula Mini Flexi, 363 (MakerWorld) |
+| Tintin | 50, 12.864, 111 | 1, 0 | 94, 21.922 | geen |
+| Betty Boop | 41, 4.679, 67 | 0, 0 | 102, 11.094 | Flexi Betty Boop sleutelhanger, 157 |
+| Popeye | 37, 7.963, 48 | 3, 0 | 89, 10.300 | geen met downloads |
+| Steamboat Willie | 13, 2.060, 65 | 1, 0 | 61, 6.104 | geen |
+
+(Alles GEZIEN.) Ter vergelijking: één Dummy 13 heeft 334.545 downloads (kans 11) en Flexi Holding Cat 63.076 (kans 16). Alle Poeh-modellen op MakerWorld samen halen ongeveer één goede flexi-kat. Nieuwe modellen uit 2026 op Printables: mediaan 25 (Poeh) tot 57 (Tintin) downloads (GEZIEN).
+
+Betaald: de beste betaalde publiek-domeinfiguren op Printables zijn Mini Frankenstein en Mini Dracula van Wekster met 5 en 4 makes, sinds 2023 (GEZIEN). Een betaalde "Articulated Flexi Frankenstein" (2024) en "Articulated Krampus" (nov 2025) staan op 0 makes (GEZIEN).
+
+### Het aanbod (de 3 sterkste)
+1. **helder.bernardo, Mini Flexi-reeks** (MakerWorld, gratis): minstens #197 mini-flexi's, waaronder Poeh #25 (2.836 downloads, jan 2026) en Poeh als kerstman #197 (595, 3 nov 2026) (GEZIEN). Elke week een nieuw figuur, gratis, voor punten.
+2. **Fleximania** (MakerWorld, gratis): Frankenstein Buddy 3.227 downloads (sep 2025), Articulated Vampire 100 (GEZIEN). Een reeks klassieke monsters als flexi bestaat dus al.
+3. **"NO AMS"-makers** (model lover, NoAMS Studio): Poeh 4.508 en Popeye 4.319 downloads, statisch en gratis, in de stijl die op MakerWorld wint (GEZIEN).
+
+Geen grote betaalde speler; wel een gratis muur, net als bij elk figuuronderwerp in de vorige kansen.
+
+### Rechten (belangrijk voor ons)
+- In de VS vrij: Poeh (boek 1926), Steamboat Willie (1928), Popeye en Tintin (1929), Betty Boop (1930); per 1 jan 2027 de films Frankenstein en Dracula van 1931 (DERDEN voor 2027, Wikipedia; de rest GOK, eigen kennis, niet nagelezen).
+- In de EU telt leven van de maker plus 70 jaar. Hergé overleed in 1983, Ub Iwerks in 1971, de grimeur van Frankenstein (Jack Pierce) in 1968, E.H. Shepard (de tekeningen van Poeh) in 1976: in Europa zijn die nog niet vrij. Alleen Popeye (Segar, overleden 1938) en de Poeh uit de tekst van Milne (overleden 1956, vrij per 2027) lijken veilig (GOK, geen jurist). Daarbij houden Disney en Universal hun merken; "Mickey" of "Universal Monsters" in een titel is een risico (GOK). Dortus zit in Nederland, dus elke verkoop moet het strengste recht volgen.
+
+### Waarom wij zouden winnen
+Geen voordeel. Click Joints Pro maakt een figuur beweegbaar, maar het figuur zelf moet iemand boetseren zonder AI, met printfoto's, en dat hebben we niet (kans 1, 9, 10, 15). De mensen die publiek-domeinfiguren printen, krijgen ze nu gratis van makers die elke week een nieuw figuur uitbrengen. Het enige wat wij extra zouden hebben, is een datum (1 januari), en die heeft iedereen.
+
+### Hoe we de kopers bereiken
+- Geen kanaal. Printables: level 1, 0 volgers, 3 modellen (GEZIEN 1 dec, kans 14). YouTube ±9.400 weergaven in totaal, Blender-publiek. Gumroad zonder STL-kopers (kans 1). Marketing ligt stil (`marketing/STOP`).
+- GOK: een gratis Frankenstein op 1 januari op Printables haalt zoals een gemiddeld nieuw model uit 2026 30 tot 100 downloads; zonder printfoto's minder.
+
+### Bouwtijd (GOK)
+Per figuur 1 tot 2 weken boetseren door een mens, plus een dag in Click Joints Pro. Een reeks van 4 kan niet binnen 2 weken, en 1 januari halen met één figuur kan alleen als iemand nu begint.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals de betaalde Articulated Flexi Frankenstein en Krampus: 0 makes).
+- Midden: ±$25 (5 verkopen à $5, zoals Mini Frankenstein van Wekster in 3 jaar).
+- Hoog: ±$250 (50 à $5; vraagt een figuur dat het haalt bij Poeh Mini Flexi en 2% betaalt, zonder publiek niet te verwachten).
+
+### Stopregel
+Dood zolang de beste beweegbare publiek-domeinfiguur onder 5.000 downloads blijft en betaalde versies onder 10 makes. Opnieuw bekijken als in januari 2027 de eerste Frankenstein of Dracula in de Karloff- of Lugosi-look op Printables of MakerWorld boven 10.000 downloads komt, en een jurist bevestigt dat verkoop vanuit Nederland mag.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Rechtenvalkuil voor iedereen die figuren maakt:** "vrij in de VS" is niet vrij in Nederland. Tintin en Steamboat Willie lijken op de modelsites vrij te staan, maar zijn het in Europa niet (GOK, geen jurist). Wie bij Dortus ooit een bekend figuur wil gebruiken, kijkt eerst naar de sterfdatum van de tekenaar.
+- **Wat op MakerWorld bij bekende figuren wint:** "NO AMS" (in één kleur te printen) in de titel en een genummerde reeks (Mini Flexi #1 tot #197). Bruikbaar voor wie ooit gratis modellen plaatst.
+
+Bronnen: Printables-API `api.printables.com/graphql/`, MakerWorld `makerworld.com/api/v1/search-service/select/design2`, [Wikipedia 2027 in public domain](https://en.wikipedia.org/wiki/2027_in_public_domain); alles met curl, di 1 dec ±08:35 tot 08:55 NL.
+
+---
+
 ## Kans 16: een flexi-maker als webtool (elk STL in de browser omzetten naar een flexi die in één keer van de printer komt), voortbouwend op de flexi-proef van 23 nov en Click Joints Pro, voor printers zonder Blender (di 1 dec, run ±07:53 NL)
 
 **Cijfer: 2 van 10.** Nee. Aanleiding: flexi (print-in-place beweegbare dieren) is het grootste beweegbare printonderwerp, en de Flexi-maker in Blender stopte op 23 nov omdat Thijs de splitser koos (`producten/blender-product-2/keuze.md`). Die keuze keek naar Blender-kopers. Nieuw hier: dezelfde vraag buiten Blender, zoals kans 3 dat deed voor Click Cuts. Nagekeken: grep op flexi, printpal, flexyslice en makerlab in `onderzoek/`, `kansen.md` en `kansen-2.md`: alleen als bijvangst (kans 11, kans 14) en in `keuze.md`, nergens als webtool. De meting zegt nee: de vraag naar flexi-modellen is enorm, maar het gereedschap om ze te maken is er al gratis in de browser (PrintPal, met AI erbij, sinds feb 2026) en gratis bij Bambu (MakerLab Flexi Toy Maker, sinds apr 2025). De enige betaalde, FlexySliceSTL, haalde zijn doel op MakerWorld, maar modellen die met zulke gereedschappen gemaakt zijn, halen bijna niets: hooguit 875 downloads, de eigen modellen van FlexySlice 62 en 16. Wie flexi's verkoopt, verkoopt een handgemaakt ontwerp met printfoto's, niet een omgezet STL.
