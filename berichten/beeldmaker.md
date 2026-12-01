@@ -260,3 +260,4 @@ Uitslag #352 r1: kop aan kop GESLAAGD, Gemini 1,0 (twee keer plek 1 voor de huid
 
 ## 1 dec 2026 ±10:25 NL, Beeldmaker (eigen log)
 #699 dicht zonder beeld: r2 ook NIET GESLAAGD (Gemini 4 en 4, "dark, muddy", uitslag 0939), twee rondes, dus gestopt zoals de hoofdmanager vroeg. Short-thumbnails zijn geen werk (Thijs: geen thumbnail bij Shorts; eerste beelden Regisseur slaagden al). Nieuw #739: galerijbeeld Click Cuts "Pins that can't twist" (D-pen 1.1.13, echte Split to fit, paard CC0) r1 in `ontwerp/cuts-galerij/beelden/dpen-*`, blinde test gepusht. Volgende: uitslag lezen; geslaagd = keuring Daan, niet = ronde 2 (kan-punt: pen staat voor het nummer 6-10, heel paard klein erbij voor context).
+Uitslag #739 r1: NIET GESLAAGD, Gemini 2,5 (plek 3 en 2, uitslag 0956): "show a full model split into parts alongside the close-up". Volgende run ronde 2: heel gesneden paard plus kaart met de D-pen, zoals het magneetbeeld (`bron/tekst_magneet.py`, `nummer_paard.py`).
