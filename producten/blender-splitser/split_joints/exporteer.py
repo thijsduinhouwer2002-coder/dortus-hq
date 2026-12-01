@@ -9,7 +9,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-from . import beoordeel, drie_mf, plat, rood
+from . import bedden, beoordeel, drie_mf, plat, rood
 from .eigenschappen import bed, eenheid_per_mm
 from .uit_elkaar import echte_plek
 
@@ -124,6 +124,48 @@ def _terug_verborgen(lijst):
                 pass
 
 
+def samen_naam(scene):
+    """File name of the one 3MF with every part (#729): the model name, else click_cuts."""
+    bron = scene.split_joints.bron
+    return (bpy.path.clean_name(bron) if bron else "click_cuts") + "_parts.3mf"
+
+
+def leg_op_bedden(delen, bed_mm, marge):
+    """delen: [(ob, name, points mm, triangles)]. Moves the points of every part onto a bed (bedden.pak): lowest
+    point on z = 0, bed 0 from (marge, marge) like the plate of the slicer, every next bed beside it in X.
+    Returns (number of beds, the objects that fit no empty bed)."""
+    maten, kaders = [], []
+    for _ob, _naam, punten, _lijst in delen:
+        p = np.asarray(punten, dtype=float).reshape(-1, 3)
+        mn, mx = p.min(axis=0), p.max(axis=0)
+        kaders.append((mn, mx))
+        maten.append((float(mx[0] - mn[0]), float(mx[1] - mn[1])))
+    plekken, n, te_groot = bedden.pak(maten, (bed_mm[0], bed_mm[1]))
+    stap = bedden.stap_x(bed_mm, marge)
+    for i, ((ob, naam, punten, lijst), (mn, mx), (b, x, y, gedraaid)) in enumerate(zip(delen, kaders, plekken)):
+        p = np.asarray(punten, dtype=float).reshape(-1, 3) - mn  # corner at the origin, bottom on z = 0
+        if gedraaid:  # 90 degrees around Z, then back to the corner
+            p = np.column_stack((maten[i][1] - p[:, 1], p[:, 0], p[:, 2]))
+        p[:, 0] += marge + b * stap + x
+        p[:, 1] += marge + y
+        delen[i] = (ob, naam, [tuple(v) for v in p], lijst)
+    return n, [delen[i][0] for i in te_groot]
+
+
+def deel_naam(ob):
+    return f"Part {int(ob['sj_stuk'])}" if ob.get("sj_stuk") else ob.name
+
+
+def bedden_tekst(delen, n):
+    """'8 parts and 2 pin plates on 2 beds' (#729)."""
+    stuk = sum(1 for d in delen if d[0].get("sj_stuk"))
+    pen = len(delen) - stuk
+    tekst = f"{stuk} part{'s' if stuk != 1 else ''}"
+    if pen:
+        tekst += f" and {pen} pin plate{'s' if pen != 1 else ''}"
+    return tekst + f" on {n} bed{'s' if n != 1 else ''}"
+
+
 class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
     bl_idname = "split_joints.exporteer"
     bl_label = "Export"
@@ -147,6 +189,8 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
         leg_plat = context.scene.split_joints.plat
         bed_mm = bed(context.scene)
         u = eenheid_per_mm(context.scene)
+        samen = formaat == "3MF" and context.scene.split_joints.een_bestand
+        delen = []
         # #722: Assemble clip keeps the pin plates out of the render; Blender 5.x then writes an empty STL
         verborgen = [o for o in lijst if o.hide_render]
         with _terug_verborgen(verborgen), echte_plek([o for o in lijst if o.get("sj_stuk")]):
@@ -157,7 +201,11 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
                         ob.matrix_world, ob["sj_plat_rang"] = plat_matrix(ob, u, bed_mm)
                         context.view_layer.update()
                     pad = os.path.join(map_, bestandsnaam(ob) + (".3mf" if formaat == "3MF" else ".stl"))
-                    if formaat == "3MF":
+                    if samen:  # #729: gather now, lay out on beds and write once after the loop
+                        punten, tri = drie_mf.driehoeken(ob, schaal)
+                        ob["sj_3mf_driehoeken"] = len(tri)
+                        delen.append((ob, bestandsnaam(ob), punten, tri))
+                    elif formaat == "3MF":
                         ob["sj_3mf_driehoeken"] = drie_mf.schrijf(ob, pad, schaal)
                     else:
                         for o in context.view_layer.objects:
@@ -171,8 +219,24 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
                     if ob.matrix_basis != oud:  # the piece stays where it was in the scene
                         ob.matrix_basis = oud
                         context.view_layer.update()
+                if not samen:
+                    ob["sj_bestand"] = pad
+                    geschreven.append(pad)
+        bed_tekst, groot_tekst = "", ""
+        if samen:
+            n_bedden, te_groot = leg_op_bedden(delen, bed_mm, context.scene.split_joints.marge_mm)
+            pad = os.path.join(map_, samen_naam(context.scene))
+            drie_mf.schrijf_samen([d[1:] for d in delen], pad)
+            for ob, *_rest in delen:
                 ob["sj_bestand"] = pad
-                geschreven.append(pad)
+            geschreven.append(pad)
+            bed_tekst = bedden_tekst(delen, n_bedden)
+            if te_groot:  # never left out silently (Print Prep skips it): say which one
+                namen = ", ".join(deel_naam(o) for o in te_groot)
+                groot_tekst = (f"{namen} fit{'s' if len(te_groot) == 1 else ''} no empty bed, "
+                               f"on {'its' if len(te_groot) == 1 else 'their'} own bed")
+            context.scene["sj_export_bedden"] = n_bedden
+        context.scene["sj_export_uitslag"] = bed_tekst
         for o in context.view_layer.objects:
             if o is not None:
                 o.select_set(o in gekozen)
@@ -181,14 +245,21 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
         # #440: a red piece is written too, but the line says which one and why (MoldForge never writes it silently)
         waarschuwing = rood.tekst(lijst)
         context.scene["sj_export_rood"] = waarschuwing
-        if niet_opgeslagen(context.scene):  # #387: say it where people look, not only in More settings
+        if samen:
+            waar = "a temporary folder: " + map_ if niet_opgeslagen(context.scene) else map_
+            melding = f"{bed_tekst}: {os.path.basename(geschreven[0])} in {waar}"
+            if niet_opgeslagen(context.scene):
+                melding += ". Save your .blend (Ctrl+S) and export again to get it next to it"
+            if groot_tekst:
+                melding += ". " + groot_tekst
+        elif niet_opgeslagen(context.scene):  # #387: say it where people look, not only in More settings
             melding = (f"{len(geschreven)} {formaat} files in a temporary folder: {map_}. "
                        "Save your .blend (Ctrl+S) and export again to get them next to it")
         else:
             melding = f"{len(geschreven)} {formaat} files in {map_}"
         if waarschuwing:
             melding += ". " + waarschuwing
-        self.report({"WARNING"} if waarschuwing or niet_opgeslagen(context.scene) else {"INFO"}, melding)
+        self.report({"WARNING"} if waarschuwing or groot_tekst or niet_opgeslagen(context.scene) else {"INFO"}, melding)
         if not waarschuwing:  # #598: the 3rd export without a red piece asks for a rating, after this is done
             beoordeel.geslaagd()
         return {"FINISHED"}

@@ -212,6 +212,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                 vak.label(text=regel, icon="INFO")
         rij = stap.row(align=True)
         rij.prop(inst, "formaat", expand=True)
+        if inst.formaat == "3MF":  # #729
+            stap.prop(inst, "een_bestand")
         stap.prop(inst, "plat")
         stap.prop(inst, "exportmap")
         h = exporteer.hint(scene)

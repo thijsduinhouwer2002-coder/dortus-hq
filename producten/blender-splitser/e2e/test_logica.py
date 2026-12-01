@@ -22,6 +22,7 @@ plat = importlib.import_module("split_joints.plat")
 lijn = importlib.import_module("split_joints.lijn")
 rood = importlib.import_module("split_joints.rood")
 volgorde = importlib.import_module("split_joints.volgorde")
+bedden = importlib.import_module("split_joints.bedden")
 
 fouten = []
 
@@ -607,6 +608,37 @@ los = dict(haak_cellen)
 los[(1, 0, 0)] = None
 los_rij = volgorde.bouwvolgorde(los, haak_paren)
 stap("bouwvolgorde #511: een los deel komt pas na de rest", los_rij[-1] == (1, 0, 0) and los_rij[:-1] == nieuw, f"{los_rij}")
+
+# #729: parts on beds (MaxRects, lat Print Prep). Random parts: every part inside its bed, 4 mm apart, a part that
+# fits no empty bed gets a bed of its own and is named, never left out.
+import random  # noqa: E402
+random.seed(729)
+bed_fout = []
+for _t in range(200):
+    bxy = (random.uniform(150, 350), random.uniform(150, 350))
+    m = [(random.uniform(5, bxy[0] * 0.9), random.uniform(5, bxy[1] * 0.9)) for _ in range(random.randint(1, 15))]
+    m.append((max(bxy) + 10, 20))
+    pl, nb, tg = bedden.pak(m, bxy)
+    rh = []
+    for i, (k, x, y, g) in enumerate(pl):
+        w, d = (m[i][1], m[i][0]) if g else m[i]
+        if i not in tg and not (x >= -1e-9 and y >= -1e-9 and x + w <= bxy[0] + 1e-6 and y + d <= bxy[1] + 1e-6):
+            bed_fout.append(("buiten", _t, i))
+        rh.append((k, x, y, w, d))
+    for i in range(len(rh)):
+        for j in range(i):
+            a, c = rh[i], rh[j]
+            if a[0] == c[0] and not (a[1] + a[3] + 4 - 1e-6 <= c[1] or c[1] + c[3] + 4 - 1e-6 <= a[1]
+                                     or a[2] + a[4] + 4 - 1e-6 <= c[2] or c[2] + c[4] + 4 - 1e-6 <= a[2]):
+                bed_fout.append(("overlap", _t, i, j))
+    if tg != [len(m) - 1] or len(rh) != len(m) or nb != len({r[0] for r in rh}):
+        bed_fout.append(("telling", _t, tg, nb))
+stap("bedden #729: 200 willekeurige sets, elk stuk binnen zijn bed, 4 mm uit elkaar, te groot apart en genoemd",
+     not bed_fout, str(bed_fout[:3]))
+pl, nb, tg = bedden.pak([(150, 80)] * 2, (170, 170))
+stap("bedden #729: twee stukken 150 x 80 op een A1 mini (170): één bed", nb == 1 and not tg, f"{nb} {pl}")
+pl, nb, tg = bedden.pak([(150, 80)] * 3, (170, 170))
+stap("bedden #729: drie stukken 150 x 80 op 170: twee bedden", nb == 2 and not tg, f"{nb} {pl}")
 
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)

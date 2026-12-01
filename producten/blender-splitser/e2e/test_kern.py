@@ -13,6 +13,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
+import toetsen_bedden  # noqa: E402
 import toetsen_beoordeel  # noqa: E402
 import toetsen_clip  # noqa: E402
 import toetsen_dpen  # noqa: E402
@@ -244,6 +245,7 @@ def toets_plat(naam, lijst):
 def toets_export(naam, lijst):
     inst = bpy.context.scene.split_joints
     toets_plat(naam, lijst)
+    inst.een_bestand = False  # one file per piece here; one file on beds: toetsen_bedden.py (#729)
     for formaat in ("STL", "3MF"):
         inst.formaat = formaat
         inst.exportmap = os.path.join(uitmap, naam, formaat.lower()) + os.sep
@@ -303,7 +305,7 @@ def main():
                     ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)), ("band", lambda: toetsen_vrij.band(uitmap)),
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)), ("dpen", lambda: toetsen_dpen.alles(uitmap)),
                     ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
-                    ("clip", lambda: toetsen_clip.alles(uitmap))):
+                    ("clip", lambda: toetsen_clip.alles(uitmap)), ("bedden", lambda: toetsen_bedden.alles(uitmap))):
         try:
             f()
         except Exception:

@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.15
+- New: with 3MF chosen, Export now writes one file with every part and pin plate laid out on the bed of your printer, a few millimeters apart and turned where that saves room. When they do not all fit, a next bed starts beside the first. One file to drag into your slicer instead of one per part. The message after Export says how many beds you need, like "8 parts and 2 pin plates on 2 beds". A part that fits no empty bed is never left out: the message names it and it gets a bed of its own. Want one file per part, as before? Switch off One file, laid out on beds under More settings.
+
 ## 1.1.14
 - New: an Assemble clip button under Check and export. One click after a split and every part flies in to its place, one after the other in glue order, while a camera with a light moves in on the finished model. The scene is set to 9:16 (1080 x 1920) at 24 fps, 6 to 10 seconds depending on the number of parts: press Space to watch it, Ctrl+F12 to render the video for a Short or a Reel. Your export always uses the real position of the parts, on any frame. Switch Exploded view on and off to take the motion away again; the camera, the light and the 9:16 setting stay, Ctrl+Z right after the click undoes everything.
 
