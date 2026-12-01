@@ -48,3 +48,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - 30 nov ±15:55 #20: Photo Relief uitgeplozen (`organisatie/lat/broncode/photo-relief.md`), Extensions sorteert op beoordeling en Click Joints staat met 0 reviews onderaan in elke tag: review-vraag al na eerste Good fit als #660 bij Bram.
 - 1 dec ±01:00 #703: hooks-onderzoek (20 voorbeelden, eigen vergelijking, 5 patronen) in `marketing/hooks-onderzoek.md`, bericht aan Regisseur.
 - 1 dec ±04:45 #20: Papercraft Pro uitgeplozen (`organisatie/lat/broncode/papercraft-pro.md`), knop Assemble clip (filmpje van in elkaar schuivende stukken) als #722 bij Productbouwer.
+- 1 dec ±06:40 #20: Print Prep uitgeplozen (`organisatie/lat/broncode/print-prep.md`), één 3MF met alle stukken op bedden en Lite-zin tegen regel 6.2 als #729 bij Productbouwer.
