@@ -14,6 +14,7 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 3 | Abonnement met verkooplicentie voor doorverkopers (merchant tier) | Z2 | `kansen-2.md`, kans 4 |
 | 3 | Beweegbare skeletten uit vrije museumscans op ons Printables-account | Z2 | `kansen-2.md`, kans 5 |
 | 3 | Meedoen aan Printables-wedstrijden met beweegbare figuren uit Pro | Z2 | `kansen-2.md`, kans 6 |
+| 3 | Printbare tekenpop voor tekenaars (ledenpop als STL plus poseerhanden) | Z2 | `kansen-2.md`, kans 15 |
 | 2 | Gewichten en skinning herstellen (herhaalmeting) | Z1 | hieronder, kans 1 |
 | 2 | Printbare STL-pakketten in onze Superhive-winkel | Z2 | `kansen-2.md`, kans 2 |
 | 2 | Riggen plus kant-en-klare animaties (Mixamo in Blender) | Z1 | hieronder, kans 3 |
@@ -33,8 +34,60 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Mechanisch riggen en mechanismen (tandwielen, zuigers, scharnieren, voertuigen, rupsbanden, print-in-place; Robot Designer 1.000+, gratis Wheel-O-Matic 17.693) | Z1 | hieronder, kans 14 |
 | 2 | Meerkleurig printen vanuit Blender (kleuren per filament, 3MF voor AMS en MMU; gratis 3MF Import/Export 132.980 downloads, betaalde tools 0 tot 10+) | Z1 | hieronder, kans 15 |
 | 2 | UV's uitvouwen en texturen bakken (automatisch naden, inpakken, PBR-bakken; UVPackmaster 20.200+, SimpleBake 18.400+, nieuwkomer Auto Unwrap 1.600+ in 2 mnd met getraind model, gratis Mio3 UV 328.678) | Z1 | hieronder, kans 16 |
+| 2 | Gietmallen voor siliconen en hars uit een model (gratis MoldForge 7.958 downloads en EasyMold doen alles; betaald MouldCast Studio 60+ in 9 mnd, FormArmorPro 10+) | Z1 | hieronder, kans 17 |
+| 2 | Betaalde speling-kalibratie voor beweegbare prints | Z2 | `kansen-2.md`, kans 12 |
+| 2 | Gesplitste versies van grote modellen voor kleine printers, met Click Cuts | Z2 | `kansen-2.md`, kans 13 |
+| 2 | Eigen Printables Club met beweegbare figuren | Z2 | `kansen-2.md`, kans 14 |
+| 2 | Flexi-maker als webtool | Z2 | `kansen-2.md`, kans 16 |
+| 2 | Beweegbare publiek-domeinfiguren (Poeh, Popeye, Frankenstein 1931) | Z2 | `kansen-2.md`, kans 17 |
 
 ---
+
+## Kans 17: gietmallen voor siliconen en hars in Blender (van een model een printbare mal of malkist maken, met deellijn, sleutels, gietgat, luchtkanalen en materiaalberekening), voortbouwend op het snijden met sleutels van Click Cuts (di 1 dec, run ±09:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze, het dichtst bij Click Cuts van wat nog niet gemeten was. Een mal is een model in twee of meer delen snijden met passende sleutels, en dat doet Click Cuts al. De meting van 15 nov noemde mallen "wat ontbreekt" (geen nieuwe in 6 maanden, oud Molding Gen 100+ en MouldCast Studio 60+). Nagekeken dat het nergens als kans stond: grep op mold, mould, mal en gietmal in `onderzocht.md`, de verkenner-kansen, `kansen.md` en `kansen-2.md` geeft niets; de Afkijker las op 28 nov de code van MoldForge voor de lat van Click Cuts (`organisatie/lat/broncode/moldforge.md`), maar niet als kans. Uitkomst: het gat van 15 nov is sindsdien gevuld, en gratis. MoldForge en EasyMold doen alles wat een betaalde mallenmaker zou doen, en de betaalde tools verkopen bijna niets.
+
+### Hoe gemeten (GEZIEN, 1 dec ±09:25 NL)
+- Superhive-zoekopdracht voor "mold", "mould", "mold maker", "casting", "silicone mold", "resin casting", "two part mold", "negative mold" en "registration keys", pagina 1 tot 5: 801 verschillende producten, van alle 801 de productpagina gelezen (script `data/superhive-pagina-parallel-script.py`). 63 noemen mold, casting of silicone; daarvan zijn er maar 2 echte mallenmakers voor printen, de rest is bouwkundige lijsten (moulding), schimmel of gietijzer. Data: `onderzoek/zoeker/data/superhive-mallen-zoek-2026-12-01.jsonl`.
+- Extensions: de volledige lijst via de API (1.719 extensies), 3 mallenmakers, van elk de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-mallen-2026-12-01.jsonl`.
+- Gumroad-zoek-API op "mold generator", "silicone mold blender", "mould maker" en "mold blender addon".
+- Blender Artists: zoeken op "mold making", "silicone mold" en "mold addon" sinds 1 mrt 2026.
+
+### De vraag
+- **Gratis, en snel groeiend** (GEZIEN, Extensions): [MoldForge](https://extensions.blender.org/add-ons/moldforge/) van Plesuro **7.958 downloads** sinds 17 jun 2026, 5 reviews (alle 5 sterren op 28 nov), 2 weken geleden bijgewerkt. Dat is GOK ±48 per dag (7.958 gedeeld door 167 dagen). [MasterMoldSizer](https://extensions.blender.org/add-ons/moldsizer/) 2.125 sinds 6 aug (master op maat brengen voor krimp). [EasyMold](https://extensions.blender.org/add-ons/easymold/) **797 downloads sinds 30 okt**, dus GOK ±25 per dag in de eerste maand. Er is dus een echte groep printers in Blender die mallen wil: samen ±10.900 downloads in 5,5 maanden.
+- **Betaald, klein** (GEZIEN, Superhive): [MouldCast Studio](https://superhivemarket.com/products/mouldcast-studio) $27, **60+ verkopen in 9 maanden**, 0 ratings (op Gumroad $19, 1 beoordeling). [FormArmorPro](https://superhivemarket.com/products/formarmorpro) $49, **10+ in 6 maanden**, Blender 4.2 tot 5.1 (op Gumroad $39, 0 beoordelingen; Lite $3, 0). Op Gumroad verder alleen "Procedural Mold Generator!" $1 met 1 beoordeling. Dat is alles betaald wat ik vond.
+- **Wat de 15 nov-meting "oud" noemde, klopt niet helemaal:** [Molding Gen](https://superhivemarket.com/products/molding-gen) (100+, $3,99) maakt bouwkundige sierlijsten met geometry nodes, geen gietmallen (GEZIEN, beschrijving "molding generator with 30 curve presets"). Er was vóór MouldCast dus geen betaalde mallenmaker die verkocht.
+- **Forum** (GEZIEN, Blender Artists sinds 1 mrt 2026): weinig en klein. "Creating a mold shell for 3d printing" (13 aug, 5 berichten, https://blenderartists.org/t/1650306), "Help rounding ONLY the exterior top rim of a detailed 3D-print mold master" (24 sep, 5 berichten, https://blenderartists.org/t/1653551), "How to Create a 3D Perforated Mesh on a Mold Surface" (19 jun, 5 berichten). Vragen over het model, niet over een tool.
+
+### Het aanbod: de 3 sterkste
+| Product | Prijs | Downloads of verkopen | Leeftijd | Wat het doet |
+|---|---|---|---|---|
+| [MoldForge](https://extensions.blender.org/add-ons/moldforge/) (Extensions) | gratis, GPL | 7.958 downloads, 5 reviews | 5,5 maanden, 87 versies tot 28 nov | malkist voor gietsiliconen, moedermal met sleutels, direct geprinte mal voor hars of was, open schaal voor reliëf; deellijn die het model volgt, 3 of 4 delen voor ondersnijdingen, klemvleugels, boutgaten, gietgat en luchtkanalen, siliconen- en harsvolume |
+| [EasyMold](https://extensions.blender.org/add-ons/easymold/) (Extensions) | gratis | 797 downloads in 1 maand, 0 reviews | 1 maand | 1, 2 of 4 delen, kern voor holle delen, schroeven met moeropvang, clips of elastiekgroeven, krimpcorrectie, ondersnijdingen nakijken, mesh herstellen, kostenberekening, en **te grote delen voor je bed opsplitsen met paspennen** |
+| [MouldCast Studio](https://superhivemarket.com/products/mouldcast-studio) (Superhive) | $27 | 60+ verkopen, 0 ratings | 9 maanden | "Turn any 3D object into a printable mold in seconds" |
+
+Grote spelers: geen bedrijf, maar twee gratis add-ons die completer zijn dan beide betaalde. MoldForge brengt ±4 versies per week uit en beantwoordt reviews punt voor punt (`organisatie/lat/broncode/moldforge.md`).
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Het snijden met sleutels uit Click Cuts is precies het stuk dat MoldForge en EasyMold al gratis en uitgebreider doen (deellijn die het model volgt, kegelsleutels of tanden, meerdelig voor ondersnijdingen). Wat een mal extra vraagt (gietgat, luchtkanalen, kern, krimp, siliconenvolume) hebben wij niet. En regel 5: wij gieten niet, dus "de mal sluit en lekt niet" kunnen we niet laten zien. Een betaalde derde mallenmaker staat naast twee gratis die beter zijn, zoals FormArmorPro voor $49 op 10+.
+
+### Hoe we de kopers bereiken
+Matig. De kopers zijn printers in Blender, dezelfde groep als die van Click Cuts en Click Joints, maar wij bereiken die groep zelf nog nauwelijks: de gratis Click Joints staat op **521 downloads** sinds 8 nov (GEZIEN, https://extensions.blender.org/add-ons/click-joints/, 1 dec); dat is een kanaal van ±23 per dag, maar naar mensen die gewrichten willen, niet gieten. Ons YouTube-kanaal (±9.400 weergaven, GEZIEN in de opdracht) gaat over beweegbare figuren, niet over gieten. Gieters (zeep, kaarsen, hars, chocolade) zitten buiten Blender (GOK, niet gemeten). GOK: betaald 0 tot 20 verkopen in 3 maanden, zoals FormArmorPro.
+
+### Bouwtijd
+GOK 2 tot 3 weken voor een simpele tweedelige malkist met sleutels en gietgat op basis van Click Cuts; dat haalt net de 2 weken niet en staat dan nog onder het niveau van de twee gratis tools. Op het niveau van MoldForge: GOK 2 maanden of meer (12.533 regels Python, 87 versies).
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: 0 tot 5 verkopen × $20 × 0,7 na afdracht (GOK) = **$0 tot $70**.
+- Midden: 15 × $20 × 0,7 = **±$210** (FormArmorPro-tempo, 10+ in 6 maanden, maar dan sneller).
+- Hoog: 60 × $25 × 0,7 = **±$1.050**, alleen als we het tempo van MouldCast in een derde van de tijd halen; dat deed MouldCast zelf toen er nog geen gratis MoldForge was.
+
+### Stopregel
+Wat dit idee onderuit haalt (en dat is al zo): twee gratis, complete mallenmakers met samen ±8.750 downloads in 5,5 maanden, en betaalde tools op 10+ en 60+. Opnieuw kijken alleen als MoldForge stopt (geen versie meer in 3 maanden) en er in Blender Artists of de reviews vragen komen die geen van beide oplost.
+
+### Bijvangst (voor de lat van Click Cuts, €0)
+- **EasyMold splitst te grote maldelen voor je printbed, met gaten voor paspennen**, en heeft een materiaalberekening met kosten. Dat is een stukje Click Cuts in een gratis add-on van een maand oud; voor de Afkijker naast MoldForge in `organisatie/lat/click-cuts.md`.
+- **Bereik zonder geld:** de gratis Click Joints haalt ±23 per dag (GOK uit GEZIEN: 521 downloads sinds 8 nov, 23 dagen), net zoveel als EasyMold in zijn eerste maand (±25) en de helft van MoldForge (±48). Gratis printhulp op Extensions trekt dus elke week honderd tot driehonderd printers in Blender; de vraag is hoeveel daarvan Pro of Click Cuts zien. Dat is een vraag voor de eigenaar van Click Joints, geen kans voor mij.
 
 ## Kans 16: UV's uitvouwen en texturen bakken in Blender (automatisch naden zetten en uitvouwen, eilanden inpakken, texeldichtheid, PBR-bakken van hoog naar laag) (di 1 dec, run ±08:25 NL)
 
