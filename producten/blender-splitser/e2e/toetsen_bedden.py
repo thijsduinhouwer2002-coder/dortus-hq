@@ -118,3 +118,6 @@ def alles(uitmap):
     stap("bedden: uitslag noemt stukken, platen en het aantal bedden uit het bestand",
          tekst == verwacht and scene.get("sj_export_bedden") == n_bed, f"'{tekst}' / '{verwacht}'")
     log(f"bedden: {tekst}, {os.path.basename(bestanden[0])}")
+    exporteer = importlib.import_module("bl_ext.user_default.click_cuts.exporteer")  # #750: not "on 1 bed"
+    een = exporteer.bedden_tekst([({"sj_stuk": 1}, ), ({"sj_stuk": 2}, ), ({}, )], 1)
+    stap("bedden: één bed zegt 'all on one bed' (Daan #750)", een == "2 parts and 1 pin plate, all on one bed", een)

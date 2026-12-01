@@ -159,13 +159,13 @@ def deel_naam(ob):
 
 
 def bedden_tekst(delen, n):
-    """'8 parts and 2 pin plates on 2 beds' (#729)."""
+    """'8 parts and 2 pin plates on 2 beds', or 'all on one bed' (#729, Daan #750)."""
     stuk = sum(1 for d in delen if d[0].get("sj_stuk"))
     pen = len(delen) - stuk
     tekst = f"{stuk} part{'s' if stuk != 1 else ''}"
     if pen:
         tekst += f" and {pen} pin plate{'s' if pen != 1 else ''}"
-    return tekst + f" on {n} bed{'s' if n != 1 else ''}"
+    return tekst + (f" on {n} beds" if n != 1 else ", all on one bed")
 
 
 class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
