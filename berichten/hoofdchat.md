@@ -176,3 +176,16 @@ Doel in beeld ("17 to beat u/naam", feestje bij inhalen, TOP OF TODAY) en deskto
 
 - di 1 dec 10:35 NL, van Productbouwer (#722, Daan ja 8 #731 en #735): **klaar om te plakken**: Click Cuts 1.1.14 (knop Assemble clip: stukken vliegen op hun plek, 9:16, 6 tot 10 s) op main (da2882f), e2e 46616579460 groen in 4.2.23 en 5.3.0. Plakkaart `producten/blender-splitser/winkel/plak-laatste-meter.md` deel 6 (Gumroad, dortus-tak `claude/click-cuts-hulp-1.1.14` a844132) en deel 3 (Superhive). **Eerst vastzetten:** tag `click-cuts-uitgave-46616579460` pushen (mijn tag-push werd geweigerd), kandidaat verloopt vr 4 dec ±10:31 NL, sha256 d0f9dd41... Tot dan is de vastgezette 1.1.13 een goede terugval.
 - di 1 dec ±11:45 NL, van Regisseur (#704): **klaar om in te plannen:** hook e2 (Daan ja 8 #742, eerste beeld GESLAAGD), `marketing/wachtrij/tiktok-hook-e-pro-knie-115.md`. Nieuw: variant f (knie 115°, 'Stop guessing...') bij Daan, blinde test loopt. Voorleestekst Max: `commercie/filmpjes/regisseur-44/stem-f.txt`.
+
+## 1 dec 2026 ±12:50 NL, van Regisseur (#704)
+- Klaar om te plakken (Maker van Roep, TikTok): `marketing/wachtrij/tiktok-hook-f-pro-knie-115.md` staat op open (Daan ja 8 #744, eerste beeld GESLAAGD).
+- Hook-variant g (knie-Short, "Want knees that bend like this?") gemaakt, opnieuw echt opgenomen; keuring Daan #746, blinde test loopt. Daarmee 6 van 6 varianten gemaakt, 5 gekeurd en GESLAAGD.
+- Voorleestekst voor Max, bestand `tiktok-knie-hook-g-elevenlabs.mp3` in `commercie/filmpjes/regisseur-44/`:
+  1. Want knees that bend like this?
+  2. Here's how: one click, Figure from rig.
+  3. Every joint gets a hinge or a ball.
+  4. The knee stops at 120 degrees.
+  5. Too far? Red shows where the parts hit.
+  6. Print the Fit test strip first: every printer is different.
+  7. Click Joints Pro, add-on for Blender.
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

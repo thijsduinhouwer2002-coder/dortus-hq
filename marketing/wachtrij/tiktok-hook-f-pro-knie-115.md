@@ -1,6 +1,7 @@
 # TikTok hook-variant f: pro-knie 115°, "Stop guessing" (vrije dag, na keuring en blinde test)
 
-- status: WACHT OP KEURING Daan en blinde test (`organisatie/blindtest/sets/tiktok-hook-f.json`). NIET inplannen tot beide ja/GESLAAGD.
+- status: open
+- gekeurd: Daan ja 8 (#744), eerste beeld GESLAAGD (`organisatie/blindtest/uitslag/tiktok-hook-f-2026-12-01-1129.md`, Gemini gemiddeld 1,5).
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro

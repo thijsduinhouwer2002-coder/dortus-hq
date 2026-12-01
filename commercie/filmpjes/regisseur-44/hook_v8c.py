@@ -152,7 +152,15 @@ def main():
                          "sec": round(n / FPS, 3)})
         t_uit += n / FPS
     n_r = int(round(V8C_RENDER_SEC * FPS))
-    for b in lees(v8c, V8C_RENDER_VAN, n_r):
+    rl = [(r["van"], r["tot"], tekst_laag(r["regels"], r.get("g", 96), r.get("y", 560), tuple(r.get("geel", []))))
+          for r in plan.get("render_tekst", [])]      # tekst over het rustige begin van de studio-render (voor de eigen tekst)
+    for j, b in enumerate(lees(v8c, V8C_RENDER_VAN, n_r)):
+        if rl:
+            im = Image.frombytes("RGB", (W, H), b)
+            for t0, t1, laag in rl:
+                if t0 <= j / FPS < t1:
+                    im.paste(laag, (0, 0), laag)
+            b = im.tobytes()
         enc.stdin.write(b)
     tijdlijn.append({"stuk": "studio-render uit v8c", "film_van": round(t_uit, 3), "sec": V8C_RENDER_SEC})
     totaal = t_uit + n_r / FPS

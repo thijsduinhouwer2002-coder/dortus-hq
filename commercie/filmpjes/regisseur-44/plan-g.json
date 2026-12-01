@@ -1,0 +1,148 @@
+{
+ "uitleg": "Variant g (#704): derde hook-variant voor de knie-Short (lcUBuWMaJ_A), patroon 2 uit marketing/hooks-onderzoek.md (eindresultaat eerst, dan hoe). Beeld 0: het gekleurde figuur loopt al, knie gebogen, met een vraag aan de kijker. Dan hoe: Figure from rig (alleen de weergave, zoals c2: geen paneel, geen 'No joint yet'), de rechterknie van opzij tot de stop en rood voorbij de stop, dan de studio-render uit v8c met de Fit test-zin over de eerste 3 s (rustig beeld, voor de eigen tekst van de render). Hook begint 1,15 s na het begin van de pose, zodat het figuur al loopt met een gebogen knie in beeld 0; 'Here's how' staat op de klik.",
+ "pijl_schaal": 2.0,
+ "stukken": [
+  {
+   "naam": "hook: gekleurd figuur loopt al",
+   "van": "pose",
+   "van_plus": 1.15,
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     500,
+     1020,
+     840
+    ],
+    [
+     1.28,
+     500,
+     1020,
+     820
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.28,
+     "regels": [
+      "Want knees that bend",
+      "like this?"
+     ],
+     "g": 86,
+     "y": 300,
+     "geel": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "hoe: Figure from rig, delen met scharnier of kogel",
+   "van": "start",
+   "tot": "knie",
+   "tot_plus": 0.4,
+   "zoom": [
+    [
+     0,
+     343,
+     1120,
+     687
+    ],
+    [
+     3.9,
+     343,
+     1120,
+     687
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Here's how: one click,",
+      "Figure from rig"
+     ],
+     "y": 1640,
+     "geel": [
+      1
+     ],
+     "g": 74
+    },
+    {
+     "van": 1.5,
+     "tot": 3.9,
+     "regels": [
+      "Every joint gets",
+      "a hinge or a ball"
+     ],
+     "y": 1640,
+     "g": 74
+    }
+   ]
+  },
+  {
+   "naam": "knie van opzij tot de stop, dan rood voorbij de stop",
+   "van": "knie",
+   "van_plus": 0.95,
+   "tot": "knie_rood",
+   "tot_plus": 1.1,
+   "zoom": [
+    [
+     0,
+     300,
+     1390,
+     620
+    ],
+    [
+     2.2,
+     300,
+     1400,
+     575
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.1,
+     "regels": [
+      "The knee stops",
+      "at 120°"
+     ],
+     "g": 84,
+     "y": 300,
+     "geel": [
+      1
+     ]
+    },
+    {
+     "van": 1.1,
+     "tot": 2.2,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 300,
+     "geel": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "render_tekst": [
+  {
+   "van": 0,
+   "tot": 3.0,
+   "regels": [
+    "Print the Fit test strip first:",
+    "every printer is different"
+   ],
+   "g": 62,
+   "y": 300
+  }
+ ]
+}

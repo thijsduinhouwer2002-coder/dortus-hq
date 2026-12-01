@@ -74,3 +74,12 @@ Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieu
 - Kan-punten Daan #742 verwerkt in `hook_v8c.py`: `pijl_schaal` (muispijl 2x groter), band `"breed"` over de hele breedte en dicht (geen "Diameter / Clearance" meer erdoorheen), `muis_tot` (geen muispijl in het Fit test-stuk).
 - Controle (GEZIEN): 13,23 s, 397 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). 16 beelden in `strook-hook-f.jpg`, eerste beeld en klikmoment groot bekeken.
 - Stem f (voor Max): `stem-f.txt`. Blinde test: `organisatie/blindtest/sets/tiktok-hook-f.json`.
+
+## Variant g, 1 dec ±12:45 NL (nieuwe sessie, opnieuw echt opgenomen)
+- **g** = derde hook-variant voor de knie-Short (lcUBuWMaJ_A, 1.260 weergaven na ±48 uur, GEZIEN in `organisatie/meten/wat-werkt.md`), patroon 2 uit `marketing/hooks-onderzoek.md` (eindresultaat eerst, dan hoe), met een vraag aan de kijker.
+- Opname: `neem_op_c2.sh` ongewijzigd (Blender 5.3.0 van download.blender.org, Pro-zip van main met `e2e/maak_zip.sh betaald`, echte muis; 406 beelden 30/1, vangnet leeg; rechterknie stop 119,96°, rood 135,9° met 13 vlakken, pose g_zwaai_achter_loop met 0 botsingen).
+- Montage `PLAN=plan-g.json`. Beeld 0: het gekleurde figuur in loop-pose met gebogen knie, "Want knees that bend / like this?" (1,28 s). Dan "Here's how: one click, / Figure from rig" en "Every joint gets / a hinge or a ball" (alleen de weergave zoals c2: geen paneel, geen 'No joint yet'). Dan de rechterknie van opzij tot de stop ("The knee stops / at 120°", label van de add-on "Right knee 0–120°") en voorbij de stop rood ("+16° past limit"). Dan de studio-render uit v8c met "Print the Fit test strip first: / every printer is different" over de eerste 3 s (rustig beeld, vóór de eigen tekst van de render).
+- `hook_v8c.py`: nieuw `render_tekst` in het plan (tekst over het begin van de studio-render); oude plannen bouwen gelijk.
+- Eerste proef had de hook op het rechtop staande figuur (knie recht bij "like this?"): hook begint nu 1,15 s na het begin van de pose. Tweede proef had aan het eind van het knie-stuk een leeg beeld (weergave draait weg): knie-stuk 0,4 s korter.
+- Controle (GEZIEN): 12,87 s, 386 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). 16 beelden in `strook-hook-g.jpg`, eerste beeld groot bekeken.
+- Stem g (voor Max): `stem-g.txt`. Blinde test: `organisatie/blindtest/sets/tiktok-hook-g.json`.
