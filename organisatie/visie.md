@@ -45,3 +45,11 @@ Niet: Fab, ArtStation, CGTrader (weinig add-on-kopers, veel gedoe).
 Alle anderen blijven uit tot er meer verbruik is.
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 8. Overal (Thijs 1 dec 22:41: "op elke marketplace staan in elk land voor elke platform of tool voor elke printer en op onze website")
+Eén motor, een dunne schil per programma. Het rekenwerk (waar een gewricht komt, welke vorm, welke speling, hoe ver hij buigt) gaat in één kern. Per programma (Blender, web, Fusion, later ZBrush of Cura) alleen een schil die de kern aanroept. Een nieuwe versie van de kern gaat dan overal tegelijk mee.
+Volgorde, één ding tegelijk:
+1. **Nu, zonder nieuwe code:** de Blender-versie op elke add-onwinkel: Blendkit (concept staat), BlenderNation Bazaar, itch.io, FlippedNormals, BOOTH (Japan), CGTrader. Niet Fab (geen Blender-add-ons). Accounts en uitbetaalgegevens: Thijs; pagina's: hoofdchat met plakkaart van Bram.
+2. **Kern losmaken** uit het Blender-add-on (Bram), met tests: zelfde uitkomst als nu.
+3. **Webtool** op de Click Joints-site (STL erin, gewrichten met eindstop en speling per printer, STL eruit): werkt voor elke printer, elk programma, elk land. Teksten in meerdere talen.
+4. **Fusion-add-in** (Autodesk App Store), daarna de volgende programma's.

@@ -45,7 +45,6 @@
 **Gloop's Hat Tower voor Reddit** (Game of the Day, insturen uiterlijk di 8 dec): wacht op `devvit login` met Thijs (lijst-thijs punt 3, datum 23 nov voorbij). (19 nov 11:00, 13:36)
 
 **Ebb en Ebb Calm (Garmin), Gloop's Hat Tower**
-- Live. Teksten in 10 talen zijn gekeurd en wachten op plakken (eerst Ebb es en it). Ebb 1.0.2 vervalt. Kerstronde begin december, daarna geen verkoop = stoppen. Nooit medische claims of freedive. (22 nov; 24 nov 10:45; 19 nov 15:48; 12 nov)
 
 **Bison & Flex (JetBrains):** live, $19 per jaar, $49 zakelijk; onderhoud. (17 nov)
 **Rollwright (Obsidian):** geparkeerd, alleen bugs. (17 nov)
@@ -125,3 +124,4 @@
 - 1 dec 17:18 (Thijs): **spreiden met dezelfde motor, route B start wo 2 dec 21:00** (als er credits zijn): een product voor printers zonder Blender op basis van onze code voor gewrichten, speling en splitsen. De Afkijker onderzoekt vooraf (#757); de hoofdchat kiest om 21:00 het beste idee en legt het voor. Click Joints blijft ernaast lopen.
 - 1 dec 21:29, Thijs: **level up** ("nieuwe ideeen nieuwe platformen betere marketing, meer strijden een betere visie", "ja alles" op aanpak, idee en team). Uitwerking hoofdchat: `organisatie/visie.md` (gratis versie groot, elke uiting naar de gratis versie, gratis Click Joints op Gumroad en BlenderKit, 2 Shorts per dag, één keuring per Short of post, weekdoel 700 gratis downloads (stand 520) en eerste eigen verkoop t/m 6 dec). Gaat voor oudere plannen waar het botst.
 - 1 dec 21:37, Thijs: **eerst uitbreiden naar meer winkels, daarna een bundel met meer dingen.** Volgorde (hoofdchat): gratis Click Joints op Gumroad, BlenderKit, dan bundel Click Joints Pro + Click Cuts op Superhive (zelf bundels maken kan sinds 24 nov) en Gumroad. Marketing blijft elke dag naar de gratis versie (downloads gaan samen met YouTube, 0,92).
+- 1 dec 22:41, Thijs: **overal uitbrengen** (elke winkel, elk land, elk programma, elke printer, eigen site). Uitwerking: `organisatie/visie.md` kop 8 (één kern met een schil per programma; volgorde winkels, kern losmaken, webtool, Fusion).
