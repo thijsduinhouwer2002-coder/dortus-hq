@@ -4,6 +4,55 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 11: een gewrichtenpakket voor ontwerpers (losse klik- en kogelgewrichten in maten, als STL en STEP, om in je eigen beweegbare figuur te zetten), gemaakt met Click Joints Pro (di 1 dec, run ±02:54 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: niet zelf figuren maken, maar de gewrichten zelf verkopen aan mensen die figuren ontwerpen in Fusion, Tinkercad of Onshape en geen Blender gebruiken. Click Joints Pro maakt die gewrichten al; een pakket in vaste maten is snel te maken. Maar er is geen betaalde vraag: op Printables staan 4 betaalde modellen met kogelgewricht of articulatie in de naam, samen 0 makes, en op Gumroad heeft geen enkel los gewrichtenpakket een beoordeling. Losse gewrichten zijn gratis en vooral mechanisch (camerahouders, telefoonhouders, PTFE-geleiders). Wie beweegbare figuren ontwerpt, pakt de gewrichten van Dummy 13: die zijn gratis en zijn de standaard geworden ("Dummy 13 joints" staat in de naam van andere figuren). Daar staat niets tegenover dat wij beter doen.
+
+Waarom deze kans: geen eerdere kans keek naar gewrichten als los product voor andere ontwerpers (grep op joint kit, parts library en gewrichtset in `onderzoek/`: niets). Kans 1, 4 en 9 gingen over hele figuren, kans 8 over beweegbaar maken in opdracht.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±02:54 tot 03:00 NL)
+- Printables-API (`searchPrints2`, gratis en betaald, 17 zoektermen, 3.154 modellen): `onderzoek/zoeker/data/gewrichten-printables-2026-12-01.tsv`, script `gewrichten-printables-script.py`.
+- MakerWorld-zoek-API (ball joint, joint kit, articulated joint; 1.323 resultaten, 223 losse gewrichtonderdelen zonder dier of figuur in de naam): `gewrichten-makerworld-2026-12-01.tsv`. De API geeft maar een deel van de treffers, op relevantie (GOK: medianen te gunstig).
+- Thangs-zoek-API (5 termen, 859 resultaten), Gumroad-zoek-API (10 termen, 9 bovenste per term).
+
+### De vraag
+- **Gratis wel, betaald niet.** Printables: 433 gratis modellen met kogelgewricht, articulatie of swivel in de naam (zonder slangen, draken en flexi), samen 107.740 downloads; maar de top is mechanisch: Snap-fit ball joint with locking nut 11.097, Generic lockable ball joint 6.758, Lockable Ball Joint 4.308 (GEZIEN).
+- **Echte "pakketjes" om te hergebruiken zijn klein:** 81 gratis generieke gewrichtonderdelen (universal, parametric, library, kit, connector) met samen 31.975 downloads; in 2026 20 nieuwe met een mediaan van 21 downloads (GEZIEN). Voorbeelden: Open Source Universal Ball Joint (to reuse!) 2.994 sinds 2022, Ball Joint (with parametric Fusion 360 source) 1.362, The Perfect 3D-Printed Ball Joint 961 (GEZIEN).
+- **Betaald:** 4 betaalde modellen met kogelgewricht of articulatie in de naam op Printables, 0 makes. Van alle 635 betaalde treffers op deze termen (vooral scharnieren voor dozen en printerdeuren) hebben er 18 een make, samen 27 (GEZIEN).
+- **Thangs:** 28 treffers met gewricht in de naam, 16 betaald, samen 126 downloads, waarvan 120 voor één octopus (GEZIEN). Een betaald "Flexi Articulator Tool" van Granite Studio ($4,50, feb 2026) heeft 5 downloads (GEZIEN).
+- **Gumroad:** wat bij "ball joint" verkoopt is VRChat (SleightlyBall System 216 beoordelingen, $12; Spring Joint Ball Pack 50, $8), geen printonderdelen. Bij "articulated joints" alleen hele figuren (Arkevz Studios 2 tot 18 beoordelingen, fan-art van merken) en CatPin (88). Geen enkel los gewrichtenpakket voor printen met een beoordeling (GEZIEN).
+- **De standaard is gratis:** op Printables staan 1.205 gratis Dummy 13-modellen met 1.975.398 downloads (meting kans 1, 30 nov); 28 daarvan zijn losse gewrichten, upgrades of TPU-delen (253.818 downloads, waarvan Dummy 13 Joints+ 4.773 en multi joints for Dummy 13 2.306) (GEZIEN). Op MakerWorld staat "Dragon Poseable Action Figure Kit Card (Dummy 13 joints)": andere ontwerpers bouwen op die gewrichten (GEZIEN).
+- Geen forumvragen gezocht (reddit.com gaf eerder 403).
+
+### Het aanbod
+1. **Dummy 13 van soozafone** (gratis, 334.545 downloads, 3.096 makes, v1.0 mei 2025): de gewrichten die iedereen hergebruikt. Grote speler, en gratis (GEZIEN).
+2. **BasementLAB, Snap-fit ball joint with locking nut** (gratis, Printables 11.097 en MakerWorld 5.579, okt 2026): het populairste losse gewricht, mechanisch (GEZIEN).
+3. **Open Source Universal Ball Joint en de OpenSCAD- en Fusion-varianten** (gratis, 700 tot 3.000 downloads): parametrisch, dus elke maat zelf te maken (GEZIEN).
+Betaald bestaat in deze hoek niets wat verkoopt.
+
+### Waarom wij zouden winnen
+Geen voordeel. Onze gewrichten stoppen waar de botten stoppen omdat Pro de rig leest; als los onderdeel in een CAD-programma valt dat weg en blijft een gewoon kogelgewricht over, waarvan er gratis en parametrisch genoeg zijn. Testen op speling kunnen we niet zonder printer, terwijl de klacht bij beweegbare figuren juist de pasvorm is (kans 8).
+
+### Hoe we de kopers bereiken
+Alleen ons Printables-account (testblok Ball Joint Tolerance Test: 1 download in de API, GEZIEN 30 nov) en YouTube (±9.400 weergaven totaal, GEZIEN in de lat). Ontwerpers in Fusion en Onshape kijken niet naar een Blender-kanaal (GOK). Bereik: tientallen mensen, niet honderden.
+
+### Bouwtijd
+2 tot 3 dagen voor een pakket van 5 maten kogel- en scharniergewrichten in STL en STEP (GOK). STEP uit Blender vraagt een omweg (kans 6 van Zoeker 1). Kan binnen 2 weken.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: €0 (zoals de 4 betaalde op Printables: 0 makes).
+- Midden: €20 (5 verkopen van €4 via Gumroad en Printables).
+- Hoog: €150 (30 verkopen van €5, als een gratis versie op Printables 1.000+ downloads haalt en 3% koopt).
+
+### Stopregel
+Dit wordt pas iets als een betaald gewrichtenpakket voor figuren (niet voor dozen of houders) ergens 50+ verkopen of beoordelingen heeft, of als Printables-bezoekers in reacties om maten of STEP-bestanden van gewrichten vragen. Zolang Dummy 13 gratis de standaard is, niet doen.
+
+**Bijvangst voor Pro (geen nieuwe kans):** "Dummy 13 joints" is een merk geworden dat andere ontwerpers in hun titel zetten. Een etalagetekst of filmpje van Pro kan laten zien dat je in Pro elk figuur beweegbaar maakt zonder de Dummy 13-gewrichten na te bouwen (idee, niet getoetst).
+
+Bronnen: Printables-API `api.printables.com/graphql/`, MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Thangs `thangs.com/api/models/v3/search-by-text`, Gumroad `gumroad.com/products/search` (alles met curl, di 1 dec ±02:54 tot 03:00 NL); [Dummy 13 v1.0](https://www.printables.com/model/981111); Flexi Articulator Tool: Thangs-model 1517992. Etsy, Cults3D en Reddit niet gemeten (gaven eerder 403).
+
+---
+
 ## Kans 10: beweegbare figuren als kit card (alle delen op één plat raam, losbreken en in elkaar klikken, zoals een modelbouwdoos) als STL, met gewrichten uit Click Joints Pro (di 1 dec, run ±01:55 NL)
 
 **Cijfer: 3 van 10.** Nee voor nu. Het idee: een kit card is een plat raampje met alle onderdelen eraan, in één keer te printen zonder steun; je breekt de delen los en klikt ze in elkaar. Die vorm is razend populair en een beweegbaar figuur past er precies in: Click Joints Pro maakt de klikgewrichten, en de delen op een raam leggen ligt dicht bij wat Click Cuts al doet. De vraag is echt groot: op Printables staan 1.323 gratis kit cards met samen 1,7 miljoen downloads, en nieuwe kit cards uit 2026 halen een mediaan van 60 downloads tegen 11 voor een gewoon model. Maar weer betaalt bijna niemand op onze plekken: 30 betaalde kit cards op Printables hebben samen 6 makes, op Gumroad heeft de beste 2 beoordelingen. Het geld zit bij één nieuwe maker op Patreon (Kadis EDR, sinds april 2026, 210 betaalde leden voor een licentie om prints te verkopen), en Patreon hebben we niet. Een kit card staat of valt met de speling tussen de delen, en die kunnen wij zonder printer niet testen; dat verlaagt het cijfer.
