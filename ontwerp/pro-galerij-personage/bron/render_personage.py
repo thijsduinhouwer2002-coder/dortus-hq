@@ -146,7 +146,7 @@ def kleur_en_uv_terug(bron_me, bron_mw, doel):
     den[np.abs(den) < 1e-20] = 1e-20
     v = (d11 * d20 - d01 * d21) / den
     w = (d00 * d21 - d01 * d20) / den
-    v = np.clip(v, -0.25, 1.25); w = np.clip(w, -0.25, 1.25)
+    v = np.clip(v, 0.0, 1.0); w = np.clip(w, 0.0, 1.0 - v)  # r2: niet buiten het driehoekje (witte mouwen)
     u = 1 - v - w
     uv = tri_uv[per_loop, 0] * u[:, None] + tri_uv[per_loop, 1] * v[:, None] + tri_uv[per_loop, 2] * w[:, None]
     while me.uv_layers:

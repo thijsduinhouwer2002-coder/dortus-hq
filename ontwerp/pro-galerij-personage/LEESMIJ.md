@@ -48,3 +48,8 @@ Eerlijk: render, geen foto van een print; geen AI-beeld; model CC0 met bron hier
 - `beelden/personage-r1-2400x1200.jpg` en `-1920x1080.jpg`, kale render `personage-r1-render.jpg`, wat de add-on meldde `personage-r1-meting.json` (4 gewrichten: ellebogen scharnier 0 tot 135°, heupen kogel ±25°, GEZIEN).
 - Instellingen: `PG_BENEN=10 HB_LICHT=2.2 HB_UIT=10 HB_NAAM=r2`, 48 samples, schaal 100. Delen 10 mm uit elkaar, zodat de heupkogels (goud en donker) te zien zijn. Uitvergroting: uitsnede rond de heupen uit dezelfde render (1500,610 tot 1860,830), helderder gemaakt (x1,7), label uit de json. Opmaak: `OPM_LABEL="Left hip" OPM_REGEL1=... OPM_REGEL2=... python3 bron/opmaak.py <render> <json> <uitsnede> /usr/share/fonts/opentype/inter <uitmap> personage-r1`.
 - Kleurlaag (COLOR_0) gaat nu mee in `render_personage.py`. Witte bovenarmen nog niet opgelost: de kleurlaag is daar wit (1,1,1) en de textuur groen (GEZIEN insp4 op ranger.blend), dus het wit komt uit de UV-overdracht (vermoedelijk dichtstbijzijnd driehoekje verkeerd na de armen omlaag; de UV wordt dan tot 1,25 buiten het driehoekje doorgetrokken). Ellebogen niet te zien (handen voor het lijf).
+- **Blinde test r1: NIET GESLAAGD**, Gemini plek 4 en 4 (`organisatie/blindtest/uitslag/click-joints-pro-galerij-personage-2026-12-01-0654.md`): "hip joint leaves huge, unappealing gaps", "show seamless joint integration".
+
+## Beeld r2 (1 dec ±07:25 NL)
+- Zelfde figuur met `HB_UIT=0` (delen dicht, geen naden in beeld), uitvergroting blijft de uitsnede uit r1 (10 mm uit elkaar) zodat je de kogel ziet. `beelden/personage-r2-*.jpg`, meting `personage-r2-meting.json`.
+- UV-klem binnen het driehoekje (0 tot 1) hielp niet tegen de witte mouwen; oorzaak dus nog open.

@@ -1,0 +1,119 @@
+{
+ "figuur": "Quaternius Modular Character Outfits Fantasy, Male Ranger (CC0 1.0) met hoofd uit Quaternius Universal Base Characters (CC0 1.0); zie ontwerp/pro-galerij-personage/LEESMIJ.md",
+ "uit_mm": 0.0,
+ "benen_buiten": 10.0,
+ "armen_omlaag": 50.0,
+ "voxel_mm": 0.5,
+ "lijf_vlakken_overgeslagen": 9714,
+ "kleurlaag_terug": "Color",
+ "schillen_weg": {
+  "aantal": 58,
+  "vlakken": 1418
+ },
+ "knop_s": 78.1,
+ "gewrichten": [
+  "Left elbow · Hinge · 0–135° · preset",
+  "Right elbow · Hinge · 0–135° · preset",
+  "Left hip · Ball · ±25° · preset",
+  "Right hip · Ball · ±25° · preset"
+ ],
+ "records": [
+  {
+   "naam": "Left elbow",
+   "soort": "HINGE",
+   "graden": 135.0,
+   "punt": [
+    41.7533,
+    6.3585,
+    148.8646
+   ]
+  },
+  {
+   "naam": "Right elbow",
+   "soort": "HINGE",
+   "graden": 135.1,
+   "punt": [
+    -41.7533,
+    6.3585,
+    148.8646
+   ]
+  },
+  {
+   "naam": "Left hip",
+   "soort": "BALL",
+   "graden": 25.0,
+   "punt": [
+    12.5222,
+    1.4258,
+    100.9446
+   ]
+  },
+  {
+   "naam": "Right hip",
+   "soort": "BALL",
+   "graden": 25.0,
+   "punt": [
+    -12.5223,
+    1.4285,
+    100.9446
+   ]
+  }
+ ],
+ "buitenkant_terug": 4702,
+ "materialen": [
+  "MI_Eyes",
+  "MI_Hair_1",
+  "MI_Ranger",
+  "MI_Ranger.001",
+  "MI_Regular_Male",
+  "MI_Superhero_Male",
+  "PG_LIJF",
+  "studio_gewricht"
+ ],
+ "goud_vlakken": 8615,
+ "pose": {
+  "Left hip": 9.0,
+  "Right hip": 9.0,
+  "Left elbow": 125.0,
+  "Right elbow": 95.0
+ },
+ "kader": [
+  [
+   -66.04422760009766,
+   -46.453880310058594,
+   -3.6608710289001465
+  ],
+  [
+   59.0196533203125,
+   20.29910659790039,
+   216.734619140625
+  ]
+ ],
+ "labels": {
+  "Left elbow": {
+   "x": 0.7724,
+   "y": 0.3588,
+   "soort": "SCHARNIER",
+   "graden": 134.96
+  },
+  "Right elbow": {
+   "x": 0.6245,
+   "y": 0.3619,
+   "soort": "SCHARNIER",
+   "graden": 135.08
+  },
+  "Left hip": {
+   "x": 0.7295,
+   "y": 0.5571,
+   "soort": "KOGEL",
+   "graden": null
+  },
+  "Right hip": {
+   "x": 0.68,
+   "y": 0.5573,
+   "soort": "KOGEL",
+   "graden": null
+  }
+ },
+ "render_s": 243.4
+}
