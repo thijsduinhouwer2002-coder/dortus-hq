@@ -32,6 +32,53 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Kleding en doek (passend op een rig, naaipatronen, doeksimulatie; Simply Cloth 19.200+, gratis Vertex Group Assistant 12.294) | Z1 | hieronder, kans 13 |
 | 2 | Mechanisch riggen en mechanismen (tandwielen, zuigers, scharnieren, voertuigen, rupsbanden, print-in-place; Robot Designer 1.000+, gratis Wheel-O-Matic 17.693) | Z1 | hieronder, kans 14 |
 | 2 | Meerkleurig printen vanuit Blender (kleuren per filament, 3MF voor AMS en MMU; gratis 3MF Import/Export 132.980 downloads, betaalde tools 0 tot 10+) | Z1 | hieronder, kans 15 |
+| 2 | UV's uitvouwen en texturen bakken (automatisch naden, inpakken, PBR-bakken; UVPackmaster 20.200+, SimpleBake 18.400+, nieuwkomer Auto Unwrap 1.600+ in 2 mnd met getraind model, gratis Mio3 UV 328.678) | Z1 | hieronder, kans 16 |
+
+---
+
+## Kans 16: UV's uitvouwen en texturen bakken in Blender (automatisch naden zetten en uitvouwen, eilanden inpakken, texeldichtheid, PBR-bakken van hoog naar laag) (di 1 dec, run ±08:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze, na gewichten, zachte fysica en de dertien kansen daarna. Nagekeken dat het nergens stond: grep op uv, unwrap, bake en baking in `onderzocht.md`, de verkenner-kansen, `kansen.md` en `kansen-2.md` geeft alleen losse regels (BakeTool als "zwakke nummer een", Replibake in de retopo-vloed), geen kans. Uitkomst: de vraag is groot en er wordt echt betaald, maar elke plek is bezet door een sterke speler of een gratis add-on met honderdduizend downloads, en de enige nieuwkomer die het haalt, verkoopt op een getraind model en een complete keten van zes add-ons. Wij hebben geen voordeel.
+
+### Hoe gemeten (GEZIEN, 1 dec ±08:25 NL)
+- Superhive-zoekopdracht voor "uv unwrap", "uv packing", "uv pack", "texture baking", "bake", "uv seams", "texel density", "baker" en "uv tools", pagina 1 tot 5: 685 verschillende producten, van alle 685 de productpagina gelezen (script `data/superhive-pagina-parallel-script.py`). Data: `onderzoek/zoeker/data/superhive-uv-bake-zoek-2026-12-01.jsonl`. 324 noemen UV, uitvouwen, bakken, texel, naad, lightmap of atlas.
+- Extensions: de volledige lijst via de API (1.719 extensies), 60 add-ons met dezelfde woorden, van elk de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-uv-bake-2026-12-01.jsonl`.
+- Blender Artists: zoeken op "auto uv unwrap", "texture baking addon" en "uv unwrap character" sinds 1 jun 2026.
+
+### De vraag
+- **Betaald, groot en oud** (GEZIEN, Superhive): [UVPackmaster](https://superhivemarket.com/products/uvpackmaster) 20.200+ verkopen ($55, 89 ratings, ±6 jaar), [SimpleBake](https://superhivemarket.com/products/simplebake---simple-pbr-and-other-baking-in-blender-2) 18.400+ ($20, 251 ratings, ±8 jaar), [Zen UV](https://superhivemarket.com/products/zen-uv) 13.400+ ($24, 70 ratings, ±6 jaar), [UV Flow](https://superhivemarket.com/products/uv-flow) 4.000+ ($24,99), [BakeTool](https://superhivemarket.com/products/baketool) 3.800+ ($14,95, 12 jaar), [RizomUV Bridge](https://superhivemarket.com/products/rizomuv-bridge) 2.900+. Dit is een van de grootste geldmarkten op Superhive.
+- **Eén nieuwkomer die het haalt** (GEZIEN): [Auto Unwrap](https://superhivemarket.com/products/auto-unwrap) van Milad_Kambari, $18, **1.600+ verkopen, gepubliceerd "2 months ago"**, 9 ratings, Blender 4.1 tot 5.2. Dat is GOK ±25 per dag. Dezelfde maker heeft Smart Remesh (3.200+ in 3 maanden, kans 10) en verkoopt beide in een "Blender Essentials Bundle" van zes add-ons ($49 in de Cyber Sale, 100+ verkopen), dus de meeste verkopen zijn los. Zijn pagina verkoopt op een "retrained AI engine, trained on 1,200+ additional pieces", gebouwd op OptCuts, voor organische modellen, hard surface en kleding, met UDIM, inpakken en tutorials in zes talen.
+- **De rest van de nieuwkomers verkoopt niets** (GEZIEN): van de 152 producten van het laatste jaar met deze woorden staan er 97 op 0 tot 9 en 43 onder 100. Alleen 12 halen 100+, en daarvan zijn MatPlus ($75, 2.200+), PaletteGrid ($40, 1.100+) en een geonodepakket geen echte UV- of bakgereedschappen. Op 0 tot 9 onder meer UVgami ($1), UV Autoflow, SeamMend, UV Unwrap Master, NexUV ($37, 20+), One Click UV, Fyr Baker, Bake One Click, Oh My Bake, ShadingFlow, BakeProof en Bake Manager. Ik tel minstens 15 nieuwe "one-click unwrap" of "one-click bake" van de laatste 6 maanden op 0 tot 20.
+- **Gratis, heel groot** (GEZIEN, Extensions): [Mio3 UV](https://extensions.blender.org/add-ons/mio3-uv/) **328.678 downloads**, 135 reviews, 4 maanden geleden bijgewerkt; Magic UV 193.404; [UniV](https://extensions.blender.org/add-ons/univ/) 116.343 (78 reviews); Texel Density Checker 115.794 (52 reviews); Zen UV Checker 72.065. Gratis bakken: PAWS Bakery 10.567, The Better Baker 3.108, Mat-Baker 2.950 (gepubliceerd 4 nov). Zeeks Auto UV Unwrap (gratis, 17 sep 2026) 3.275.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): rustig. "Texture baking feature(s) that are needed?" (30 okt, 8 berichten, https://blenderartists.org/t/1656285), "Trim Sheet Baker" (11 nov, 9 berichten, https://blenderartists.org/t/1657352), "Poor UV Seams / Fixing?" (26 jul, 2 berichten), "Could you give me a feedback regarding UV unwrap of my character?" (20 sep, 9 berichten). Vragen worden gratis beantwoord.
+
+### Het aanbod: de 3 sterkste
+| Product | Prijs | Verkopen en beoordelingen | Leeftijd | Wat het doet |
+|---|---|---|---|---|
+| UVPackmaster (Superhive) | $55 | 20.200+, 89 ratings | ±6 jaar | eilanden inpakken op de GPU, de standaard |
+| SimpleBake (Superhive) | $20 | 18.400+, 251 ratings | ±8 jaar | PBR en ander bakken in een paar klikken |
+| Auto Unwrap 2 (Superhive) | $18 | 1.600+ in 2 maanden, 9 ratings | 2 maanden | automatisch naden en uitvouwen met een getraind model, UDIM, inpakken |
+
+Grote spelers: ja, op elk deel. Inpakken (UVPackmaster), bakken (SimpleBake, Bake Wrangler), gereedschap (Zen UV, gratis Mio3 UV en UniV), en automatisch uitvouwen (Auto Unwrap, met een maker die een hele keten verkoopt).
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Click Joints Pro leest rigs en snijdt meshes in delen, maar UV's spelen bij wat wij maken geen rol: een printbaar figuur heeft geen textuur nodig, en meerkleurig printen gaat via filamentkleuren (kans 15). Het enige deel waar nog geld te halen is, automatisch uitvouwen, wint de nieuwkomer met een getraind model; dat mogen en kunnen wij niet nadoen (regel 5: nergens AI vermelden), en zonder dat zijn we gelijk aan de 15 one-click-tools op 0 tot 20. Elk ander deel staat gratis met meer dan 100.000 downloads.
+
+### Hoe we de kopers bereiken
+Slecht. Ons YouTube-kanaal (±9.400 weergaven, GEZIEN in de opdracht) gaat over beweegbare prints, niet over texturen of games. Superhive en Extensions zijn de plek waar UV-kopers zoeken, maar daar staan wij onderaan een lijst van 324 producten. De nieuwkomer die wint, heeft tutorials in zes talen en een eigen keten. GOK: zonder kanaal 0 tot 20 verkopen in 3 maanden, zoals de mediaan van de nieuwkomers hierboven (97 van 152 op 0 tot 9).
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een nette one-click-bakker of naadhulp; dat kan binnen 2 weken, maar dan staan we naast tientallen gelijke tools. Een automatische uitvouwer op het niveau van Auto Unwrap: GOK 6 weken of meer, en dan nog zonder het getrainde model.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: 0 tot 9 verkopen × $15 × 0,7 na afdracht (GOK) = **$0 tot $95**.
+- Midden: 20 × $15 × 0,7 = **±$210** (zoals NexUV en EZBake: 20+ tot 100+ in maanden).
+- Hoog: 100 × $18 × 0,7 = **±$1.260**, alleen als we een echt beter resultaat hebben en een kanaal dat we niet hebben.
+
+### Stopregel
+Wat dit idee onderuit haalt (en dat is al zo): de gratis Mio3 UV en UniV met samen 445.000 downloads, UVPackmaster en SimpleBake met samen 38.600+ verkopen, en de enige winnende nieuwkomer die op een getraind model verkoopt. Opnieuw kijken alleen als Auto Unwrap stopt met bijwerken en een niet-AI-methode aantoonbaar betere naden geeft, of als wij een printkant vinden waar UV's echt nodig zijn (bijvoorbeeld reliëf uit een textuur, maar dat is Surface Lab, kans 5).
+
+**Bijvangst:** geen voor Pro. Wel een les voor de lat van Click Joints Pro: de maker van Auto Unwrap en Smart Remesh haalt in 2 tot 3 maanden 1.600+ en 3.200+ verkopen met een tutorial per functie en vertalingen in zes talen. Dat is het niveau van etalage waar een nieuwe add-on op Superhive tegen opbokst.
 
 ---
 
