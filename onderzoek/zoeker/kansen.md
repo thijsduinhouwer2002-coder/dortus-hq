@@ -26,6 +26,59 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Gezichtsanimatie: lip sync uit geluid, gezichtsrig, ARKit- en VRChat-gezichtsvormen | Z1 | hieronder, kans 9 |
 | 2 | Beweegbaar maken in opdracht voor makers van statische figuren | Z2 | `kansen-2.md`, kans 8 |
 | 2 | Printbare kogelgewrichtpoppen (BJD) als STL | Z2 | `kansen-2.md`, kans 9 |
+| 2 | Gewrichtenpakket voor ontwerpers (losse klik- en kogelgewrichten als STL en STEP) | Z2 | `kansen-2.md`, kans 11 |
+| 2 | Gereedschap voor animators (animatielagen, rig picker, graph editor, onion skin) | Z1 | hieronder, kans 11 |
+
+---
+
+## Kans 11: gereedschap voor animators in Blender (animatielagen, rig picker, graph editor, tweenen en breakdowns, onion skin, easing) (di 1 dec, run ±03:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze binnen animatie, de laatste grote hoek rond rigs die nog nergens stond (grep op picker, animation layers, graph editor, tween en onion in `onderzocht.md`, de verkenner-kansen, `kansen.md` en `kansen-2.md`: niets; kans 3 ging over kant-en-klare animaties, kans 9 over gezichten). Ons raakvlak: Click Joints Pro leest rigs, dus een picker of animatiehulp op een bestaande rig ligt dicht bij wat we kunnen. Uitkomst: één oude bestseller (Animation Layers 10.000+ in 6 jaar), daarna een smalle markt die vooral gratis bediend wordt, en van 99 nieuwkomers van het laatste jaar haalt er geen enkele pure animatorhulp de 200+.
+
+### Hoe gemeten (GEZIEN, 1 dec ±03:23 tot 03:35 NL)
+- Superhive-zoekopdracht voor "animation layers", "graph editor", "picker", "tween", "onion skin", "keyframe", "animation tools", "animator" en "inbetween", pagina 1 tot 5: 790 verschillende producten, van alle 790 de productpagina gelezen (scripts van kans 1, 6 tegelijk). 737 add-ons, waarvan 230 met een animatorwoord in titel of beschrijving, en daarvan 99 jonger dan ongeveer een jaar. Data: `onderzoek/zoeker/data/superhive-animatorgereedschap-zoek-2026-12-01.jsonl`. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: vergeleken met de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, release `archief-beelden-2026-11-22`; alleen producten jonger dan 6 maanden).
+- extensions.blender.org: de open lijst (1.719 extensies) doorzocht op animat, keyframe, graph editor, tween, onion, picker, pose, f-curve, timeline, dope sheet, NLA, motion path, IK/FK, retarget en mocap: 74 add-ons, van elk de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-animatorgereedschap-2026-12-01.jsonl`. Gumroad-zoek-API: "blender animation tools", "animaide", "blender animation layers". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **Oud** (GEZIEN, Superhive): [Animation Layers](https://superhivemarket.com/products/animation-layers) 10.000+ ($30, 94 ratings, ruim 6 jaar), Onion Skin Tools 2.000+ ($10, 9 jaar), [X-Pose Picker 5.0](https://superhivemarket.com/products/x-pose-picker) 1.300+ ($34,97, 25 ratings, 7 jaar), Ultimate Animators Bundle 1.000+ ($79,98), [AnimToolBox](https://superhivemarket.com/products/animtoolbox) 900+ ($40, 15 ratings, 3 jaar), Ghostool 900+, RealMotion Pro 800+, Breakdowner 800+, Simple F-Curves 400+, GraphPilot 300+. Dat is alles boven de 300 in deze hoek, verdeeld over 6 tot 9 jaar.
+- **Nieuwkomers van het laatste jaar** (GEZIEN, 1 dec; tussen haakjes 15 nov): van de 99 heeft 59 geen verkoopblok (0 tot 9). Boven de 100+ staan alleen 3D Onion Skinning 800+ ($9,90, 4 ratings), Blaze Puppeteer 200+ (100+; $59, beweging genereren op je rig, dus geen pure animatorhulp), Super Graph Editor Tools 100+ ($30), Trimotion 100+ en een stop-motionkit 100+. Daarna: AnimL Animation Layers 80+ ($15, dezelfde maker als Super Graph Editor Tools), QUiKV 60+ (60+, stil), Close Bone Picker 60+ ($19), Animates Arc Buster 60+ (60+, stil), PlayRig 40+ (30+). EaseKit Pro (AE-easing, $14,99) stond op 15 nov 43 minuten online en staat nu nog op 0 tot 9.
+- **Pickers apart** (GEZIEN), omdat die het dichtst bij Pro liggen: X-Pose Picker 1.300+ in 7 jaar, Close Bone Picker 60+, Gampil Picker 0 tot 9, FlexSpace & Armature Picker 0 tot 9 ($29,90, 10 dagen), Blender Face Picker 30+ (gratis). Op het forum: AIO Rigit Picker voor Rigify, CloudRig en Auto-Rig Pro (22 okt, 1 bericht, https://blenderartists.org/t/1655666).
+- **Gratis op Extensions** (GEZIEN, 1 dec): Simple Deform Helper 114.719 downloads, Retarget 38.694, SMEAR 31.261, Real Time Paths (motion paths en onion skin) 29.845, Sakura Poselib 23.773, Anim Auto Offset 22.087, IK/FK Snapping Tool 17.023, B Onion Skin 15.897 (sinds feb 2026), EaseIt 11.479 (sinds jan 2026), Blender Speed Curve 4.917 (AE-easing, sinds apr 2026). Wat de nieuwe betaalde add-ons verkopen (onion skin, easing, motion paths, IK/FK) bestaat dus allemaal gratis, met 5.000 tot 30.000 downloads. Daarnaast is AnimAide de bekende gratis graph-editorhulp (GOK: niet gemeten, staat niet op Extensions of in de Gumroad-zoekopdracht).
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): weinig vraag, vooral aankondigingen zonder reacties: AnimL (24 mrt, 2 berichten, https://blenderartists.org/t/1635157), Super Graph Editor Tools (9 mei, 2 berichten, https://blenderartists.org/t/1640354), Advanced Timeline (9 sep, 1 bericht, https://blenderartists.org/t/1652431). Wel klachten over de nieuwe Action Editor in Blender 5 ("Blender 5 complicate Action Editor", 21 sep, 5 berichten, https://blenderartists.org/t/1653346). Het oude draadje van Animation Layers heeft 68 berichten (https://blenderartists.org/t/1228418).
+- **Gumroad** (GEZIEN, zoek-API): geen animatorhulp met een merkbaar aantal beoordelingen; AniMate Pro 22 ratings ($50), verder Auto-Rig Pro (7) en Faceit (14).
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| [Animation Layers](https://superhivemarket.com/products/animation-layers) | $30 | 10.000+, 94 ratings | ruim 6 jaar | lagen bovenop een actie, vooral voor mocap bijwerken |
+| [X-Pose Picker 5.0](https://superhivemarket.com/products/x-pose-picker) | $34,97 | 1.300+, 25 ratings | 7 jaar | klikbaar schema van je rig om botten te kiezen |
+| [AnimToolBox](https://superhivemarket.com/products/animtoolbox) | $40 | 900+, 15 ratings | 3 jaar | verzameling voor karakteranimatie (tijdelijke controls, motion paths, bakken) |
+
+Grote spelers: Animation Layers is de naam voor lagen en wordt al jaren bijgewerkt; voor de rest wint gratis (AnimAide, Real Time Paths, EaseIt, B Onion Skin, IK/FK Snapping).
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Rigs inlezen (Pro) is het makkelijke deel van een picker; de waarde zit in hoe een animator er dagelijks mee werkt, en daar hebben wij geen ervaring en geen animator om mee te testen. Elke losse functie die nieuwkomers verkopen bestaat gratis met duizenden downloads. Het enige gat dat ik zie: de nieuwe actiestructuur van Blender 5 (forum, 21 sep) kan oude add-ons breken; maar Animation Layers en AnimToolBox zijn bijgewerkt (GOK, Superhive noemt geen versie per product in onze meting), dus dat gat is klein en tijdelijk.
+
+### Hoe we de kopers bereiken
+- De kopers zijn karakteranimators. Onze kanalen raken printers: gratis Click Joints op Extensions 505 downloads (GEZIEN, kans 8), Pro 2 betaalde verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). GOK: hooguit 1 tot 3% van dat publiek animeert karakters.
+- GOK: met wat we hebben bereiken we in 3 maanden 50 tot 200 animators.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een eenvoudige picker die een Rigify- of Auto-Rig Pro-rig inleest en knoppen tekent, of voor een easing- of tween-paneel. Dat kan binnen 2 weken, maar dan zijn we gelijk aan wat al gratis staat. Animatielagen op het niveau van Animation Layers: GOK 4 weken of meer, en keuren kan alleen door een animator.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $60 (0 tot 5 verkopen keer $15 keer 0,7; zo staan 59 van de 99 nieuwkomers).
+- Midden: $250 (20 tot 25 verkopen keer $15 keer 0,7; zoals de picker en de easinghulpen hierboven, 20+ tot 60+ in 7 tot 10 maanden, dus voor 3 maanden al ruim).
+- Hoog: $1.050 (100 verkopen keer $15 keer 0,7; zoals Super Graph Editor Tools in 8 maanden).
+
+### Stopregel
+Dood zolang de gratis hulpen op Extensions (Real Time Paths, EaseIt, B Onion Skin, IK/FK Snapping) bestaan en geen nieuwkomer boven de 200+ komt. Opnieuw kijken als (a) een nieuwe animatorhulp in 3 maanden boven de 500+ komt (dan is er een gat dat ik nu niet zie), of (b) Animation Layers niet meer werkt in een nieuwe Blender en de maker stil blijft (forum of Superhive-reacties), want 10.000+ kopers zoeken dan iets anders.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Patroon voor de elfde keer:** veel kleine add-ons zonder kanaal leveren niets op. Hier: Animates heeft 3 producten (Suite 80+, Arc Buster 60+, en een gratis Selects and Retimer), skava weer 3 met 0 tot 9 (AnimLayer, SceneForge, VersionProof), jb-fx 3 met 0 tot 20.
+- **Wat het wel doet:** de enige jonge hits zijn goedkoop of gratis en lossen iets zichtbaars op (3D Onion Skinning $9,90 800+; MotionGen video naar animatie $1 1.500+ en 1.300+ naar 1.500+ in 16 dagen; BlendCap $60 700+ naar 800+). Beweging uit video groeit; dat is kans 3 en 9, al op 2.
+- **Rest van de sprint:** na 11 kansen staat alles wat rond rigs, animatie en meshes in Blender zit op 2 of 3. De vraag is overal echt, maar wij hebben buiten printen geen kanaal. Mijn volgende runs zoek ik daarom binnen Blender in de hoek waar printers zitten (bijvoorbeeld wat kopers van Click Cuts en Pro in Blender nog meer doen), niet bij animators of game-artiesten.
 
 ---
 
