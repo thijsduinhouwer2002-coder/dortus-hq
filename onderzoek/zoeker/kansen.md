@@ -28,6 +28,57 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Printbare kogelgewrichtpoppen (BJD) als STL | Z2 | `kansen-2.md`, kans 9 |
 | 2 | Gewrichtenpakket voor ontwerpers (losse klik- en kogelgewrichten als STL en STEP) | Z2 | `kansen-2.md`, kans 11 |
 | 2 | Gereedschap voor animators (animatielagen, rig picker, graph editor, onion skin) | Z1 | hieronder, kans 11 |
+| 2 | Breken en vernielen (fracture, scherven, rigid bodies; RBDLab 6.200+, gratis Cell Fracture 389.714 downloads) | Z1 | hieronder, kans 12 |
+
+---
+
+## Kans 12: breken en vernielen in Blender (fracture, scherven, scheuren, rigid bodies voor destructie) (di 1 dec, run ±04:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze, de enige grote mesh-hoek die nog nergens stond (grep op fracture, destruction, shatter, voronoi en rigid body in `onderzocht.md`, de verkenner-kansen, `kansen.md` en `kansen-2.md`: niets). Ons raakvlak is technisch: Click Cuts snijdt een gesloten mesh in gesloten delen, en dat is precies wat breken nodig heeft (elke scherf moet dicht zijn voor de fysica). Uitkomst: drie oude namen met duizenden verkopen, een gratis standaard met bijna 390.000 downloads, en van 55 nieuwkomers van het laatste jaar staan er 42 op 0 tot 9. De kopers zijn VFX-makers, niet printers.
+
+### Hoe gemeten (GEZIEN, 1 dec ±04:25 tot 04:40 NL)
+- Superhive-zoekopdracht voor "fracture", "destruction", "shatter", "cell fracture", "rigid body", "debris", "voronoi" en "crack", pagina 1 tot 5: 637 verschillende producten, van alle 637 de productpagina gelezen (scripts van kans 1, 6 tegelijk). 112 met een breekwoord in de titel, waarvan 55 jonger dan ongeveer een jaar. Data: `onderzoek/zoeker/data/superhive-destructie-zoek-2026-12-01.jsonl`. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: vergeleken met de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, release `archief-beelden-2026-11-22`; alleen producten jonger dan 6 maanden).
+- extensions.blender.org: de open lijst (1.719 extensies) doorzocht op fractur, shatter, debris, crack, destruct, voronoi, rigid, explo, break, smash en physics: van elke treffer de pagina gelezen. Data: `onderzoek/zoeker/data/extensions-destructie-2026-12-01.jsonl`. Gumroad-zoek-API: "blender fracture", "blender destruction". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **Gratis standaard** (GEZIEN, [Extensions](https://extensions.blender.org/add-ons/cell-fracture/)): Cell Fracture 389.714 downloads, 17 reviews, sinds mei 2024 op Extensions (vroeger ingebouwd). Verder alleen kleintjes: H-Style RBD Nodes 1.540 (okt 2026, breken en bakken voor game-VFX), Visual limits 3.359. Breken zelf is dus gratis en bekend.
+- **Oud en groot** (GEZIEN, Superhive): [BoxCutter](https://superhivemarket.com/products/boxcutter) 11.500+ (maar dat is hard-surface modelleren, valt alleen op "destructive"), [RBDLab](https://superhivemarket.com/products/rbdlab) 6.200+ ($74, 71 ratings, ruim 5 jaar), [Khaos](https://superhivemarket.com/products/khaos-ultimate-explosion-simulator) 4.000+ ($35, 50 ratings, ruim 7 jaar), [Cracker](https://superhivemarket.com/products/cracker) 3.300+ ($20, 18 ratings, ruim 4 jaar) plus de bundel met OCD 3.200+, Quick Physics 1.400+ ($6,99), Wear N' Tear 1.300+, Fracture-Iterator 1.100+, Kaboom 800+. Van de 112 met een breekwoord in de titel halen er 16 de 100+; samen ±16.000 verkopen als ondergrens, bijna allemaal 3 tot 7 jaar oud.
+- **Nieuwkomers van het laatste jaar** (GEZIEN, 1 dec): 55, waarvan 42 op 0 tot 9 en 3 boven de 100+: [Lazy Cracker](https://superhivemarket.com/products/lazy-cracker) 600+ ($39, 7 maanden; op 15 nov ook 600+, dus de laatste 16 dagen geen 100 erbij), [Project Damage](https://superhivemarket.com/products/project-damage--procedural-destruction-toolkit) 200+ in 7 dagen ($110 in de lijst, de titel noemt 50% korting; maker Lazy3D heeft al TimeMaster 600+ en een bundel, dus een bekende naam met eigen kopers) en [Simply Shatter](https://superhivemarket.com/products/simply-shatter) 200+ ($27, 18 ratings, een jaar). Daaronder Smashify 20+ ($75, 6 dagen), VoroFX 10+ ($9,99, 2 maanden), Break It Any Way 10+. Op 0 tot 9: Krater ($39, al op 15 nov), MCrack ($5), Crackertoa ($39,99, 4 maanden), Fracture Cutter ($3,50), CrackForge ($7,50), Phenomena 2.0 ($29), SimLift ($20), One Click Destruction VFX ($29) en Easy Rigid Body ($35,50).
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): weinig vraag, vooral aankondigingen. "How to Cell Fracture a Mesh without modifying it?" (12 okt, 5 berichten, https://blenderartists.org/t/1654797), "Voronoi fracture in Blender" (25 nov, 3 berichten, https://blenderartists.org/t/1658635), "Procedural Building and Destruction Generator with Geometry Nodes" (13 okt, 27 berichten, https://blenderartists.org/t/1654979). Aankondigingen zonder reacties: VoroFX (27 sep, 1 bericht, https://blenderartists.org/t/1653742), "My Blender add-on fractures 120k pieces in 27s" (16 nov, 1 bericht, https://blenderartists.org/t/1657801), ReFracture zoekt testers (16 okt, 2 berichten, https://blenderartists.org/t/1655177), Project Damage (22 nov, 2 berichten, https://blenderartists.org/t/1658384).
+- **Gumroad** (GEZIEN, zoek-API): RBDLab 1.6 MetalSoft ($69, 10 ratings), FxForge Destruction Tools ($9,60, 11 ratings), Damage Control Bundle ($70, 6 ratings), Spall ($29, 0). Geen verborgen grote verkoper.
+
+### Het aanbod (de 3 sterkste)
+| Product | Prijs | Verkopen | Leeftijd | Wat het is |
+|---|---|---|---|---|
+| [RBDLab](https://superhivemarket.com/products/rbdlab) (BeFX) | $74 | 6.200+, 71 ratings | ruim 5 jaar | complete destructie: breken, verbindingen, puin, stof, bakken |
+| [Khaos](https://superhivemarket.com/products/khaos-ultimate-explosion-simulator) (Light Architect) | $35 | 4.000+, 50 ratings | ruim 7 jaar | explosies en destructie met presets |
+| [Cracker](https://superhivemarket.com/products/cracker) (VFX Guide) | $20 | 3.300+, 18 ratings | ruim 4 jaar | scheuren en breuken snel op een model |
+
+Grote spelers zijn er: BeFX heeft met RBDLab en FractureLab de serieuze kant, en wie alleen wil breken neemt gratis Cell Fracture.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** Gesloten delen snijden kunnen we (Click Cuts), maar dat doet Cell Fracture ook, gratis. De waarde van RBDLab zit in alles na het breken: verbindingen die loslaten, puin, stof, bakken voor een render, en dat vraagt VFX-ervaring die wij niet hebben en niet kunnen keuren. Het enige raakvlak met printen (een model gebroken printen, zoals een "kintsugi"-beeld) heb ik niet als vraag gezien in deze meting.
+
+### Hoe we de kopers bereiken
+- De kopers zijn VFX- en motionmakers. Onze kanalen raken printers: gratis Click Joints op Extensions 505 downloads (GEZIEN, kans 8), Pro 2 betaalde verkopen (GEZIEN, `producten/blender-gewrichten/KAART.md`), YouTube ±9.400 weergaven in totaal (opdracht Zoeker). GOK: hooguit 1 tot 3% van dat publiek maakt destructie-VFX.
+- Wat bij de nieuwkomers wel werkt is een bestaande naam met eigen kopers (Lazy3D, BeFX). GOK: met wat we hebben bereiken we in 3 maanden 50 tot 200 mensen die dit zoeken.
+
+### Bouwtijd
+GOK 1 tot 2 weken voor een eenvoudige breker met presets en rigid bodies klaargezet (dat kan binnen 2 weken, maar dan zijn we Cell Fracture met knoppen). Iets op het niveau van RBDLab of Project Damage (verbindingen, puin, 71 assets en 1.500 presets): GOK 6 weken of meer.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 tot $70 (0 tot 5 verkopen keer $20 keer 0,7; zo staan 42 van de 55 nieuwkomers).
+- Midden: $280 (20 verkopen keer $20 keer 0,7; zoals VoroFX en Smashify, 10+ tot 20+ in hun eerste weken tot maanden).
+- Hoog: $2.700 (100 verkopen keer $39 keer 0,7; zoals Lazy Cracker of Project Damage, maar die hebben een naam of veel meer inhoud).
+
+### Stopregel
+Dood zolang Cell Fracture gratis werkt en geen nieuwkomer zonder bekende naam boven de 300+ komt. Opnieuw kijken als (a) Cell Fracture niet meer werkt in een nieuwe Blender en niemand hem bijwerkt (390.000 gebruikers zoeken dan iets), of (b) er op een modelsite echte vraag blijkt naar gebroken of in scherven geprinte modellen; dat is dan een printkans voor Click Cuts, niet voor VFX.
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de lat van Click Cuts (klein):** EasySlice Print staat nu op 7.805 downloads (GEZIEN, 1 dec; in `organisatie/lat/click-cuts.md` 7.581 op 28 nov), dus ±75 per dag, nog steeds 21 reviews. Geen nieuw bericht nodig, de lat heeft hem al.
+- **Patroon voor de twaalfde keer:** jonge add-ons die verkopen hebben een maker met een naam (Lazy3D: Project Damage 200+ in 7 dagen naast TimeMaster 600+). Zonder kanaal blijft het 0 tot 9.
+- **Volgende runs:** zoals na kans 11 al gezegd: binnen Blender zoeken waar printers zitten. Deze run week daar bewust van af om de laatste grote mesh-hoek af te strepen.
 
 ---
 
