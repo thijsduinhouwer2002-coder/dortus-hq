@@ -24,3 +24,6 @@ Blinde test ronde 1 (`organisatie/blindtest/uitslag/hats-hol2-716-rand-2026-12-0
 
 ## Ronde 3, 1 dec ±07:40 NL (Olaf): rustiger venster
 Ronde 2 (`uitslag/hats-hol2-716-rand-2026-12-01-0731.md`, GEZIEN): NIET GESLAAGD, Gemini 2,5 (plek 2 en 3). Over de figuren geen woord meer; beide opmerkingen gaan over het begrotingsvenster ("spreadsheet overlay makes it look stressful instead of cozy"). Het spel is gelijk; alleen het venster erboven verandert: `bureau-1080-groter-notes.png` (Notes.txt met "check on Gloop") en `bureau-1080-groter-web.png` (recept), beide als kandidaat in de set.
+
+## Moet uit Daan #733, 1 dec ±11:00 NL (Olaf): klok gelijk aan de notities
+In `bureau-1080-groter-notes.png` zei de klok "Sat 28 Nov" en de notities "Monday". De klok zegt nu "Mon 30 Nov"; alleen die regel in de taakbalk is veranderd (verschil tussen voor en na alleen in het vak 1825 tot 1895 x 1060 tot 1069, GEZIEN). `itch/maak_schermen.py` tekent voortaan ook "Mon 30 Nov", zodat een nieuw beeld gelijk blijft. Geen nieuwe blinde test nodig (Daan #733).

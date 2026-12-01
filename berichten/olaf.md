@@ -201,3 +201,4 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 - di 1 dec ±02:45 NL: #716 Windows-run groen (12 toetsen 0 FOUT); keuring Daan #717; open: blinde test opnieuw na ±09:00 NL (Gemini 429), CPU run 46545434079 (herstart).
 - di 1 dec ±07:45 NL: #716 blinde test ronde 1 GESLAAGD (Gemini 2,0) maar 'character size' nog als zwak punt; helden 20 en Gloop 24 spelpx op hol2-proef a80190c0, bureaubeeld zonder zwarte balk; blinde test ronde 2 loopt.
 - di 1 dec ±07:50 NL: #716 blinde test onder notities GESLAAGD (Gemini 1,5), figuren niet meer als zwak punt; Windows-run 46590358213 groen; keuring Daan #733.
+- di 1 dec ±11:00 NL: #716 moet uit Daan #733 gedaan (klok 'Mon 30 Nov' gelijk aan de notities in bureau-1080-groter-notes.png); #716 dicht. Overige issues staan op later.
