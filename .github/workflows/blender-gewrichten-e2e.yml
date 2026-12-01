@@ -199,6 +199,10 @@ jobs:
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_mpfb.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rig_mpfb.log
           grep -q "KLAAR 0 FOUT" /tmp/rig_mpfb.log || { echo "FOUT: figure from rig MPFB"; exit 1; }
+          # Issue 675: figuur van drie meshes op één rig (lichaam, haar, broek): Make watertight en Figure from rig nemen alles mee.
+          BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
+            /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/delen.log
+          grep -q "KLAAR 0 FOUT" /tmp/delen.log || { echo "FOUT: figuur van meer meshes (675)"; exit 1; }
           # Hele figuur met armen: acht gewrichten, kogels uit de romp, kogel aan de komkant alleen de kom (16 nov run 5).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/armen.log
@@ -312,6 +316,21 @@ jobs:
           grep -q "RIG BEELD OK" /tmp/rig_s.log || { echo "FOUT: plaatje 16 Figure from rig"; exit 1; }
           grep -q "RIG BOVEN OK" /tmp/rig_s.log || { echo "FOUT: plaatje 16a Rig found bovenaan (issue 70)"; exit 1; }
           for f in 16a-rig-boven-paneel.png 16-figuur-rig-x.png 16-figuur-rig-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+      - name: Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie)
+        if: always()
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          BLENDER_USER_RESOURCES: /tmp/cj_delen_s
+          BLENDER_USER_CONFIG: /tmp/cj_delen_s/config
+          BLENDER_USER_EXTENSIONS: /tmp/cj_delen_s/extensions
+        run: |
+          [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+          mkdir -p "e2e/screenshots/${{ matrix.blender }}"
+          /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_d.blend')"
+          timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+            /tmp/blender/blender --gpu-backend opengl /tmp/start_d.blend --python e2e/scherm_delen.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/delen_s.log || true
+          grep -q "DELEN BEELD OK" /tmp/delen_s.log || { echo "FOUT: plaatje 30 figuur van drie meshes"; exit 1; }
+          for f in 30a-delen-voor-paneel.png 30-delen-na-x.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
       - name: Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik)
         if: always()
         env:

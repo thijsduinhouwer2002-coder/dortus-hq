@@ -25,6 +25,109 @@ def volume(me):
     return v
 
 
+def rig_van(ob):
+    """De armature waar de mesh op zit: uit een Armature-modifier, anders de ouder; None zonder rig."""
+    for mod in getattr(ob, "modifiers", []):
+        if mod.type == "ARMATURE" and mod.object is not None:
+            return mod.object
+    p = getattr(ob, "parent", None)
+    return p if p is not None and p.type == "ARMATURE" else None
+
+
+def waarom_niet(ob):
+    """Reden waarom een mesh niet mee kan in het figuur, of None als hij mee kan (zoals Sculpt Join, issue 675)."""
+    if ob.data is None or len(ob.data.polygons) == 0:
+        return "no faces"
+    if ob.library is not None or ob.data.library is not None:
+        return "linked from another file"
+    return None
+
+
+def figuur_delen(context, bron):
+    """(mee, buiten) voor Make watertight en een figuur uit een rig (issue 675).
+
+    Een personage is zelden één mesh: MPFB zet haar, ogen en elk kledingstuk als eigen mesh op de rig. Mee gaan de
+    zichtbare meshes op dezelfde rig als de bron; zonder rig de geselecteerde meshes. De bron staat altijd eerst.
+    buiten: [(naam, reden)] voor meshes die erbij horen maar niet mee kunnen. Delen die al gesneden zijn (cj_deel)
+    of al een gesloten kopie zijn, tellen niet mee."""
+    rig = rig_van(bron)
+    mee, buiten = [bron], []
+    laag = getattr(context, "view_layer", None) or bpy.context.view_layer  # paneeltoets geeft een nep-context
+    for o in laag.objects:
+        if o is None or o is bron or o.type != "MESH" or o.get("cj_deel") or o.get("cj_bron"):
+            continue
+        if rig is not None:
+            hoort = rig_van(o) is rig and o.visible_get()
+        else:
+            hoort = o.select_get() and o.visible_get()
+        if not hoort:
+            continue
+        reden = waarom_niet(o)
+        if reden:
+            buiten.append((o.name, reden))
+        else:
+            mee.append(o)
+    return mee, buiten
+
+
+def samen_mesh(context, delen, naar):
+    """Eén nieuwe mesh met alle delen zoals je ze ziet (modifiers en pose toegepast), in de ruimte van matrix naar."""
+    dg = context.evaluated_depsgraph_get()
+    terug = naar.inverted()
+    bm = bmesh.new()
+    for o in delen:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        me.transform(terug @ echte_matrix(o))
+        bm.from_mesh(me)  # voegt toe aan wat er al in bm staat
+        bpy.data.meshes.remove(me)
+    uit = bpy.data.meshes.new("cj_samen")
+    bm.to_mesh(uit)
+    bm.free()
+    return uit
+
+
+def dichte_kopie(context, delen, voxel, naam):
+    """Gesloten kopie van alle delen samen: één voxel remesh, op de plek van het eerste deel. (object, foute randen);
+    object is None als het niet gesloten werd. De kopie staat in de collecties van het eerste deel."""
+    bron = delen[0]
+    naar = echte_matrix(bron)
+    if len(delen) == 1:
+        dg = context.evaluated_depsgraph_get()
+        basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))  # met de modifiers van het figuur
+    else:
+        basis = samen_mesh(context, delen, naar)
+    tijdelijk = bpy.data.objects.new(bron.name + "_cj_tmp", basis)
+    context.scene.collection.objects.link(tijdelijk)
+    tijdelijk.matrix_world = naar  # zonder Exploded view
+    mod = tijdelijk.modifiers.new("cj_remesh", "REMESH")
+    mod.mode = "VOXEL"
+    mod.voxel_size = voxel
+    dg = context.evaluated_depsgraph_get()  # opnieuw, want er is een object bij gekomen
+    me = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
+    bpy.data.objects.remove(tijdelijk)
+    bpy.data.meshes.remove(basis)
+    me.name = naam
+    ok, fout = is_gesloten(me)
+    if not ok:
+        bpy.data.meshes.remove(me)
+        return None, fout
+    kopie = bpy.data.objects.new(naam, me)
+    for c in bron.users_collection:
+        c.objects.link(kopie)
+    kopie.matrix_world = naar
+    return kopie, 0
+
+
+def delen_tekst(mee, buiten):
+    """Korte regel voor het paneel en de melding, zoals "Body + 3 parts on this rig"."""
+    if len(mee) < 2 and not buiten:
+        return ""
+    t = f"{mee[0].name} + {len(mee) - 1} part{'s' if len(mee) != 2 else ''}"
+    if buiten:
+        t += f", {len(buiten)} left out ({'; '.join(f'{n}: {r}' for n, r in buiten[:3])})"
+    return t
+
+
 def gespiegeld(ob):
     """True als het object een negatieve schaal heeft (een oneven aantal assen gespiegeld)."""
     return ob.matrix_world.to_3x3().determinant() < 0
@@ -83,39 +186,34 @@ class CLICK_JOINTS_OT_maak_gesloten(bpy.types.Operator):
     def execute(self, context):
         bron = context.active_object
         inst = context.scene.click_joints
-        dg = context.evaluated_depsgraph_get()
-        basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))  # met de modifiers van het figuur
-        tijdelijk = bpy.data.objects.new(bron.name + "_cj_tmp", basis)
-        context.scene.collection.objects.link(tijdelijk)
-        tijdelijk.matrix_world = echte_matrix(bron)  # zonder Exploded view
-        mod = tijdelijk.modifiers.new("cj_remesh", "REMESH")
-        mod.mode = "VOXEL"
-        mod.voxel_size = inst.voxel_mm * eenheid_per_mm(context.scene)
-        dg = context.evaluated_depsgraph_get()  # opnieuw, want er is een object bij gekomen
-        me = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
-        bpy.data.objects.remove(tijdelijk)
-        bpy.data.meshes.remove(basis)
-        me.name = bron.name + "_gesloten"
-        kopie = bpy.data.objects.new(bron.name + "_gesloten", me)
-        for c in bron.users_collection:
-            c.objects.link(kopie)
-        kopie.matrix_world = echte_matrix(bron)
-        ok, fout = is_gesloten(me)
-        if not ok:
-            bpy.data.objects.remove(kopie)
-            bpy.data.meshes.remove(me)
+        # Issue 675: haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
+        # mesh. Eén mesh: precies zoals voor 675.
+        mee, buiten = figuur_delen(context, bron)
+        kopie, fout = dichte_kopie(context, mee, inst.voxel_mm * eenheid_per_mm(context.scene), bron.name + "_gesloten")
+        if kopie is None:
             self.report({"ERROR"}, f"Make watertight failed ({fout} bad edges). Try a larger voxel size.")
             return {"CANCELLED"}
+        me = kopie.data
+        rig = rig_van(bron)
+        if rig is not None:
+            # Zelfde rig erop zonder vertex groups: de kopie blijft in deze pose staan en een figuur uit de rig
+            # vindt de botten nog.
+            kopie.modifiers.new("Armature", "ARMATURE").object = rig
+        if len(mee) > 1:
+            kopie["cj_delen"] = [o.name for o in mee]
         kopie["cj_gesloten"] = True
         kopie["cj_bron"] = bron.name
-        bron.hide_set(True)
+        for o in mee:
+            o.hide_set(True)
         context.view_layer.update()
         for o in context.view_layer.objects:
             if o is not None:
                 o.select_set(False)
         kopie.select_set(True)
         context.view_layer.objects.active = kopie
-        self.report({"INFO"}, f"Watertight copy {kopie.name} made ({len(me.polygons)} faces)")
+        samen = delen_tekst(mee, buiten)
+        self.report({"INFO"}, f"Watertight copy {kopie.name} made ({len(me.polygons)} faces)"
+                              + (f" from {samen}" if samen else ""))
         return {"FINISHED"}
 
 

@@ -736,6 +736,27 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             self.report({"WARNING"}, f"No shoulders, elbows, hips, knees or neck found in the bone names of {arm.name}.")
             return {"CANCELLED"}
         context.view_layer.update()  # pose-matrices pas na een evaluatie betrouwbaar
+        # Issue 675: een personage is zelden één mesh (MPFB: haar, ogen en elk kledingstuk apart op de rig). Staan er
+        # meer zichtbare meshes op deze rig, dan eerst één dichte mesh van alles samen, zodat de broek bij de knie mee
+        # gesneden wordt. Eén mesh: precies zoals voor 675.
+        from ..gesloten import dichte_kopie, delen_tekst, figuur_delen
+        mee, buiten = figuur_delen(context, mesh)
+        samen = delen_tekst(mee, buiten)
+        if len(mee) > 1:
+            kopie, fout = dichte_kopie(context, mee, context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene),
+                                       mesh.name + "_gesloten")
+            if kopie is None:
+                self.report({"ERROR"}, f"Could not join {samen} into one watertight mesh ({fout} bad edges). "
+                                       "Try a larger voxel size.")
+                return {"CANCELLED"}
+            kopie.modifiers.new("Armature", "ARMATURE").object = arm  # zonder vertex groups: blijft in deze pose
+            kopie["cj_gesloten"] = True
+            kopie["cj_bron"] = mesh.name
+            kopie["cj_delen"] = [o.name for o in mee]
+            for o in mee:
+                o.hide_set(True)
+            mesh = kopie
+            context.view_layer.update()
         # Scharnieren eerst (ellebogen, knieën, enkels), dan de kogels: het bereik uit de rig zit in de scharnieren.
         # Liggen een schouder en een elleboog te dicht bij elkaar, dan valt zo de kogel af en niet het bereik
         # (proef met armen 16 nov: andersom vielen beide ellebogen af). Binnen elke groep de volgorde van de rig.
@@ -920,6 +941,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 context.window_manager.cj_scharnier_boog = True
         for m in [m for m in bpy.data.meshes if m not in al_er and m.users == 0]:
             bpy.data.meshes.remove(m)
+        if samen:
+            tekst += f" (one mesh from {samen})"
         if overgeslagen:
             self.report({"WARNING"}, f"{tekst}. Skipped: {'; '.join(overgeslagen)}")
         else:
