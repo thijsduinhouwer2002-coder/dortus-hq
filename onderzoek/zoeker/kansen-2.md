@@ -4,6 +4,60 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 
 ---
 
+## Kans 20: beweegbare draagbare onderdelen voor cosplay (vingerklauwen en vingerverlengers, gelede staarten, vleugelframes, gelede handschoenen en harnasdelen) als STL, met de gewrichten tussen de segmenten uit Click Joints Pro (di 1 dec, run ±11:53 NL)
+
+**Cijfer: 2 van 10.** Nee. Het idee: kans 7 keek naar grote draagbare prints die je moet snijden (helmen, koppen); dit kijkt naar het andere draagbare stuk, de delen die moeten **bewegen** aan je lijf (klauwen op je vingers, een staart die zwaait, vleugels die uitklappen). Daar zitten veel gewrichten tussen segmenten, en dat is precies wat Click Joints Pro maakt. De meting zegt: gratis is er een redelijke vraag naar vingerklauwen, maar staarten, vleugels en harnasdelen zijn klein, en betaald verkoopt bijna niets (Printables 19 betaalde modellen, samen 1 make). Wat het meest gedownload wordt is eenvoudig: een klauw met één scharnier per vingerkootje, gratis en in één keer geprint. Daar heeft niemand Pro voor nodig.
+
+Waarom deze kans: in de bijvangst van kans 7 stond dat de Iron Man-helm met 6.101 downloads "Articulated, Wearable" heet, waar snijden en scharnieren samenkomen. Niet eerder onderzocht: grep op gauntlet, staart, tail, klauw, claw en vleugel in `onderzoek/zoeker/` en `onderzoek/verkenner/onderzocht.md` gaf alleen losse treffers in andere kansen.
+
+### Hoe gemeten (GEZIEN, di 1 dec ±11:55 tot 12:05 NL)
+- MakerWorld-zoek-API met 13 zoektermen (articulated finger, finger armor, finger claws, claw gauntlet, articulated tail, cosplay tail, wearable tail, articulated wings, cosplay wings, articulated armor en meer), eerste 300 per term: 3.062 unieke modellen, waarvan 309 met een draagbaar of beweegbaar woord én klauw, staart, vleugel of harnas in de naam. Daarvan 86 met een draagwoord (wear, cosplay, costume, glove, gauntlet, claw). Lijst: `onderzoek/zoeker/data/draagbaar-beweegbaar-makerworld-2026-12-01.tsv`.
+- Printables-API (`searchPrints2`, gratis en betaald) met 14 zoektermen: 106 gratis en 19 betaalde modellen (Printables zoekt strenger dan MakerWorld). Lijst: `draagbaar-beweegbaar-printables-2026-12-01.tsv`, script `draagbaar-printables-script.py`.
+- Gumroad-zoek-API met 8 zoektermen, Thangs-zoek-API met 8 zoektermen (1.053 modellen, 71 relevant).
+- Etsy, Cults3D en Reddit niet gemeten (gaven eerder 403, zie kans 1 en 7). Cosplayers kopen veel op Etsy (GOK), dus dat deel van de vraag mis ik.
+
+### De vraag
+- **Vingerklauwen gratis gewild, de rest klein (GEZIEN, MakerWorld):** 57 draagbare klauw- en vingermodellen, de top 10 samen 46.447 downloads. Bovenaan Demon Stiletto Nails (squishy.dango, okt 2025) 8.640 downloads en 7.034 prints, Cosplay claws / nails (TomCruiseJesus, feb 2025) 7.829, Wearable Articulated Finger Extension (ShugyoPrint, jul 2026) 5.246 en 4.822 prints, Simple Handy Claws for Cosplay 2.950, Wearable Wolverine Claws 2.634, Articulated Finger Claw (Larry Thrinter 2, okt 2026) 1.744. Uit 2026: 43 modellen, mediaan 12 downloads.
+- **Staarten:** 6 draagbare, samen 675 downloads, beste "disassembly drone cosplay tail" 423 (GEZIEN). Gelede staarten bestaan wel veel, maar als speelgoed (flexi-aap, vos), niet om te dragen.
+- **Vleugels:** 14 draagbare, samen 3.846, beste Cosplay Wings Framework 2 (bzioo) 1.790 (GEZIEN).
+- **Harnasdelen:** 9 draagbare, samen 4.024, beste Veteran Guardsman Chest Armor 1.913 en Flexible Exoskeleton Hand 955 (GEZIEN). Uit 2026 mediaan 94,5, maar van 6 modellen.
+- **Printables gratis (GEZIEN):** Iron Man Helmet Articulated Wearable 6.102 downloads, Articulated Finger Extensions (Dragonator, jan 2024) 4.840 en 2.508 likes, Penumbra Finger Claw 2.546, MiraForma Articulated Wearable Easter Bunny Ears 1.875, Tioh Fursuit finger claw 1.824.
+- **Betaald bijna niets (GEZIEN):** Printables 19 betaalde modellen in deze termen, samen 1 make (Propsmaker Articulated Scalemail Shoulder Armor, $10). Finger Claw van DarkPrinc $10, 30 likes, 0 makes; Propsmaker Articulated Bone Tail en Segmented Tail $10, 0 makes. Thangs: 60 betaalde of ledenmodellen, samen 2.131 downloads, beste die je draagt Articulated Monster Claws (littletup) 325 in ruim 2 jaar. Gumroad: geen enkel printbaar klauw-, staart- of vleugelbestand met een beoordeling; de treffers zijn VRChat-avatars en naaipatronen.
+
+### Het aanbod (de 3 sterkste)
+| Maker | Wat | Prijs | Cijfers | Laatste |
+|---|---|---|---|---|
+| [squishy.dango](https://makerworld.com/en/models/1912813) | Demon Stiletto Nails, klauwnagels | gratis (MakerWorld, Standard Digital File License) | 8.640 downloads, 7.034 prints (GEZIEN) | okt 2025 |
+| [ShugyoPrint](https://makerworld.com/en/models/3078151) | Wearable Articulated Finger Extension | gratis (Exclusive, punten) | 5.246 downloads, 4.822 prints in 4 mnd (GEZIEN) | jul 2026 |
+| [Dragonator](https://www.printables.com/model/45240) | Articulated Finger Extensions | gratis | 4.840 downloads, 14 makes, 2.508 likes (GEZIEN) | jan 2024 |
+Grote betaalde spelers zijn er niet; de prijs staat op nul. Bijna allemaal met foto's of filmpjes van een echte print aan een hand.
+
+### Waarom wij zouden winnen
+**Geen voordeel.** De gewilde modellen hebben 2 of 3 simpele scharnieren per vinger, in één keer geprint; dat maakt elke ontwerper zonder Pro. Waar Pro wel helpt (veel segmenten in een staart of vleugel), is de vraag klein (staart 675 en vleugel 3.846 downloads samen). En of een klauw goed om je vinger past en soepel buigt, zie je alleen aan een echte print op een hand. Die hebben wij niet: lager cijfer om die reden.
+
+### Hoe we de kopers bereiken
+- Cosplayers zitten op Instagram, TikTok, Reddit (r/cosplayprops) en conventies (GOK). Wij hebben YouTube ±9.400 weergaven in totaal (GEZIEN, bord), Printables 3 modellen met 0 tot 1 download per model (GEZIEN, kans 6), Gumroad zonder Discover tot $100 omzet. TikTok staat weer aan via de Maker van Roep, maar een klauwfilmpje zonder echte print kan niet.
+- GOK: een gratis klauw van ons op Printables haalt de 2026-mediaan van MakerWorld (12 downloads) tot een paar honderd; 1% klikt door naar Pro = 0 tot 2 kopers.
+
+### Bouwtijd
+GOK 3 tot 5 dagen voor een klauw of staart (segmenten modelleren, gewrichten met Pro, renders, keuring), 1 tot 2 weken voor een vleugelframe. Kan binnen 2 weken, maar ongetest op pasvorm en speling.
+
+### Opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (zoals 18 van 19 betaalde modellen op Printables).
+- Midden: $20 (gratis klauw op Printables als etalage, 300 downloads × 0,5% naar Pro à $19 = 1 tot 2 verkopen; een betaalde staart à $8 met 0 tot 1 verkoop).
+- Hoog: $150 (een gratis klauw slaat aan als de Finger Extension van ShugyoPrint, 5.000 downloads × 0,15% = 8 kopers van Pro à $19). Rekensom kans daarop: 3 van 57 klauwmodellen haalden 5.000+, en alle drie met printfoto; zonder foto GOK onder 2%.
+
+### Stopregel
+Onderuit door drie feiten: betaald verkoopt niet (1 make op 19 betaalde modellen), het gewilde deel (klauwen) vraagt geen Pro, en het verkoopt op een echte print aan een hand. Opnieuw alleen als er een testprint komt (besluit Thijs, `commercie/blender-click-joints/echte-print-2026-11-20.md`) én Etsy of Cults3D meetbaar wordt met merkvrije gelede staarten of vleugels boven 100 verkopen per winkel (DERDEN met link).
+
+### Bijvangst (geen kans, wel bruikbaar)
+- **Voor de etalage van Pro:** "Wearable Articulated Finger Extension" haalde 5.246 downloads en 4.822 prints in 4 maanden. Een gelede vinger is het kleinste beweegbare ding dat mensen echt printen. Als gratis voorbeeld van wat Pro maakt (naast het testblok) is dat klein, snel te maken en gewild; zonder printfoto blijft het wel een gok.
+- Printables zoekt veel strenger dan MakerWorld (bijvoorbeeld "articulated tail" 33 treffers tegen 1.711): wie op Printables meet, moet meer zoektermen gebruiken.
+
+Bronnen: MakerWorld `makerworld.com/api/v1/search-service/select/design2`, Printables-API `api.printables.com/graphql/` (`searchPrints2`, gratis en `paid:paid`), Gumroad `gumroad.com/products/search`, Thangs `thangs.com/api/models/v3/search-by-text`; alles met curl, di 1 dec ±11:55 tot 12:05 NL. Voorbeelden: [Finger Claw DarkPrinc](https://www.printables.com/model/951015), [Articulated Bone Tail](https://www.printables.com/model/1331135), [Cosplay Wings Framework 2](https://makerworld.com/en/models/1758694). Etsy, Cults3D en Reddit niet gemeten (gaven eerder 403).
+
+---
+
 ## Kans 19: een betaalde cursus "beweegbare printfiguren ontwerpen in Blender" (videoreeks plus oefenbestanden, los of gebundeld met Click Joints Pro), verkocht in onze Superhive- en Gumroad-winkel en gevoed vanuit ons YouTube-kanaal (di 1 dec, run ±10:53 NL)
 
 **Cijfer: 2 van 10.** Nee. Aanleiding: elke figuurkans tot nu toe (1, 9, 10, 15, 17) strandde op "wij hebben geen printer en geen printfoto's". Een cursus verkoopt kennis, geen print, en bouwt op wat we al hebben: Click Joints Pro, Click Cuts, onze winkels op Superhive en Gumroad, en het YouTube-kanaal (±9.400 weergaven, GEZIEN in de opdracht). Nagekeken: grep op cursus, course en tutorial in `onderzoek/verkenner/onderzocht.md`, `onderzoek/verkenner/kansen/` en beide kansbestanden: alleen een Kahoot-cursus (ander onderwerp) en losse vermeldingen, nooit onderzocht. De meting zegt: leren printen met Blender is enorm populair, maar gratis op YouTube; betaalde printcursussen verkopen bijna niets, ook niet van de grootste Blender-school.

@@ -44,6 +44,7 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Beweegbare publiek-domeinfiguren (Poeh, Popeye, Frankenstein 1931) | Z2 | `kansen-2.md`, kans 17 |
 | 2 | Filamentschilderen in Blender (HueForge in Blender; gratis Chroma Canvas van Bambu, Blender-nieuwkomers 0 tot 9) | Z1 | hieronder, kans 19 |
 | 2 | Betaalde cursus beweegbare printfiguren ontwerpen in Blender | Z2 | `kansen-2.md`, kans 19 |
+| 2 | Beweegbare draagbare cosplaydelen (vingerklauwen, gelede staarten, vleugelframes) | Z2 | `kansen-2.md`, kans 20 |
 
 ---
 
