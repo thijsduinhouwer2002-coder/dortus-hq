@@ -1,3 +1,4 @@
 {"t": "2026-12-01T05:57:49Z", "beurs": "bitget", "munt": "RARTY", "quote": "USDT", "elders": [], "elders_andere_quote": [], "contract": {}, "opname": true, "storting": true, "vlak_na_start": false, "vorige_lijst": null}
 {"t": "2026-12-01T06:00:49Z", "beurs": "bitget", "munt": "RANTD", "quote": "USDT", "elders": [], "elders_andere_quote": [], "contract": {}, "opname": true, "storting": true, "vlak_na_start": false, "vorige_lijst": null}
 {"t": "2026-12-01T06:00:49Z", "beurs": "bitget", "munt": "RANTO", "quote": "USDT", "elders": [], "elders_andere_quote": [], "contract": {}, "opname": true, "storting": true, "vlak_na_start": false, "vorige_lijst": null}
+{"t": "2026-12-01T07:00:49Z", "beurs": "bingx", "munt": "SELF", "quote": "USDT", "elders": [], "elders_andere_quote": [], "contract": {}, "opname": null, "storting": null, "vlak_na_start": false, "vorige_lijst": null}
