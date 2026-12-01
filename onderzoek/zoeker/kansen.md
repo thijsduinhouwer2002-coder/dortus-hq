@@ -30,6 +30,70 @@ Sprint 30 nov tot en met 2 dec 2026. Per run één kans diep. Opdracht: `onderzo
 | 2 | Gereedschap voor animators (animatielagen, rig picker, graph editor, onion skin) | Z1 | hieronder, kans 11 |
 | 2 | Breken en vernielen (fracture, scherven, rigid bodies; RBDLab 6.200+, gratis Cell Fracture 389.714 downloads) | Z1 | hieronder, kans 12 |
 | 2 | Kleding en doek (passend op een rig, naaipatronen, doeksimulatie; Simply Cloth 19.200+, gratis Vertex Group Assistant 12.294) | Z1 | hieronder, kans 13 |
+| 2 | Mechanisch riggen en mechanismen (tandwielen, zuigers, scharnieren, voertuigen, rupsbanden, print-in-place; Robot Designer 1.000+, gratis Wheel-O-Matic 17.693) | Z1 | hieronder, kans 14 |
+
+---
+
+## Kans 14: mechanisch riggen en mechanismen in Blender (tandwielen, zuigers, scharnieren, veren, voertuigen en rupsbanden laten bewegen, en mechanismen die je in één keer print) (di 1 dec, run ±06:25 NL)
+
+**Cijfer: 2 van 10.** Nee. Aanleiding: eigen keuze. Click Joints Pro zet al gewrichten met speling die je print en laat klikken; de vraag was of "dingen die bewegen" buiten figuren (machines, robots, voertuigen, print-in-place scharnieren en tandwielen) een betalende hoek is waar dat voordeel telt. Nagekeken dat het nergens stond: niets over mechanisch riggen, tandwielen of voertuigen in `onderzocht.md`, `kansen.md` of `kansen-2.md` (kansen-2 kans 11 gaat over losse figuurgewrichten als STL, niet over Blender-gereedschap). Uitkomst: een kleine, oude hoek. Het grootste betaalde ding is een generator voor robotpersonages (1.000+ in 8 maanden), daarna kitbash-pakketten en cursussen. Alle 8 jonge mechanische add-ons uit de meting van 15 nov staan twee weken later nog op dezelfde trede.
+
+### Hoe gemeten (GEZIEN, 1 dec ±06:25 tot 06:55 NL)
+- Superhive-zoekopdracht voor "mechanical rig", "mechanical rigging", "gear", "gears", "piston", "hinge", "mechanism", "tank tracks", "hard surface rig" en "print in place", pagina 1 tot 5: 755 verschillende producten, van alle 755 de productpagina gelezen (8 tegelijk, script `data/superhive-pagina-parallel-script.py`). Data: `onderzoek/zoeker/data/superhive-mechanisch-zoek-2026-12-01.jsonl`. Verkoopblok zoals Vera: geen blok is 0 tot 9, "100+" is een ondergrens.
+- Groei: vergeleken met de meting van Vera van 15 nov (`superhive-addons-6mnd-2026-11-15.csv`, in `onderzoek-data.zip` van release `archief-beelden-2026-11-22`; alleen producten jonger dan 6 maanden).
+- extensions.blender.org: de open lijst (1.719 extensies) doorzocht op mechan, gear, piston, vehicle, car, tank, track, wheel, hinge, robot, crank, cog, chain, spring, print in place, exploded en assembly: 57 treffers, van elk de pagina gelezen (veel zijn camera-tracking, die tellen niet). Data: `onderzoek/zoeker/data/extensions-mechanisch-2026-12-01.jsonl`. Gumroad-zoek-API: "blender mechanical rig", "blender gear generator", "blender vehicle rig", "blender robot rig". Blender Artists zoek-JSON sinds 1 jun 2026.
+
+### De vraag
+- **Betaald, maar klein en oud** (GEZIEN, Superhive): [Robot Designer](https://superhivemarket.com/products/robot-designer) 1.000+ ($29, 9 ratings, 8 maanden; robotpersonage met schuifjes, inclusief rig en gewichten), [Mechanical Creature Kit](https://superhivemarket.com/products/mechanical-creature-kit) 600+ ($49, kitbash, ruim 4 jaar), [Vehicle Rig Factory Plus](https://superhivemarket.com/products/vehicle-rig-factory-plus) 600+ ($29, ruim 4 jaar), [Precision Gears](https://superhivemarket.com/products/precision-gears) 500+ ($24, ruim 4 jaar, tandwielen voor printen) en Precision Bolts 200+ van dezelfde maker, Oh My Gear 2 100+ ($24, 4 jaar), PistonPusher 100+ ($15, 11 maanden), Set Driven Key 100+ ($45). Ter vergelijking: bij gewichten (kans 1) staat de oude koploper op 13.200+, bij doek (kans 13) op 19.200+.
+- **Er wordt vooral voor leren betaald** (GEZIEN): de cursus "Mechanical Rigging in Blender - A Beginner Course" van demnikoart 400+ op Superhive ($22,90, ±1 jaar) en 25 beoordelingen op Gumroad; Robots by Polyfjord (cursus) 300+ in 5 maanden ($79); Battle Mech van CGDive 60+. Wie dit wil, wil het leren, niet een knop.
+- **Gratis** (GEZIEN, Extensions 1 dec): [Wheel-O-Matic](https://extensions.blender.org/add-ons/wheel-o-matic/) 17.693 downloads (wielen draaien vanzelf mee, sinds jul 2025), LinkForge 8.269 (robotica, ROS), True RoboAnimator 7.630, Flow 5.536 (golvende botketen), Kinema 701 (robotrigs uit URDF). Op Gumroad: RBC, een gratis voertuigrig op fysica, 158 beoordelingen; Launch Control (auto-rig) $59, 40 beoordelingen. Gratis tandwielen zitten al in Blender (Extra Objects) en OhMyGear is gratis.
+- **Forum** (GEZIEN, Blender Artists sinds 1 jun 2026): losse hulpvragen, geen roep om een gereedschap. "Control stick rig mechanizm" (19 sep, 11 berichten, https://blenderartists.org/t/1653177), "Rigging dual universal joints as one armature?" (16 sep, 9 berichten, https://blenderartists.org/t/1652924), "Recreating mechanical wing mechanism with constraints" (17 nov, 3 berichten, https://blenderartists.org/t/1657896). Op "tank tracks" 2 treffers, geen van beide een vraag om gereedschap.
+
+### Nieuwkomers (GEZIEN; tussen haakjes de meting van 15 nov)
+| Add-on | Maker | Prijs | Leeftijd | Verkopen |
+|---|---|---|---|---|
+| [Bunkai](https://superhivemarket.com/products/bunkai) (mecha die zichzelf op film uit elkaar haalt) | toprak-tatveren | $20 | 5 dagen | 60+ (nieuw) |
+| Articulator (kogelgewrichten voor figuren, al op de lat van Pro) | Kohdy Mcintyre | $1 | 3 mnd | 30+ (30+) |
+| Tankify (rupsbanden met Geometry Nodes) | YARA Studio | $30 | 3 mnd | 20+ (20+) |
+| ExplodeFlow (opengewerkte weergave, montagefilm) | Amir Sharoleslam | $19 | 3 mnd | 20+ (10+) |
+| AutoMech Pro (losse delen in één keer tot mechanische rig) | Lat | $29 | 3 mnd | 10+ (10+) |
+| Oryx CAD (tandwielen, schroeven, splitsen voor printen) | Sebastien Prefol | $14,99 | 5 mnd | 10+ (10+) |
+| MechFlow (veren, kabels, tandwielen, zuigers, riemen) | Amir Sharoleslam | $29 | 2 mnd | 10 (0 tot 9) |
+| Cogwright (echte evolvente tandwielen) en Engine Generator | Zahit erdem Guzel | $7 en $9,99 | 1 en 2 mnd | 10+ en 10+ (0 tot 9) |
+| Robo Forge | edenweby3d | $28 | 4 dagen | 10 |
+Patroon: alleen Bunkai loopt, en dat is een filmpjesmaker voor mecha-fans, geen riggereedschap. Precies het idee "maak van losse delen een mechanische rig" (AutoMech Pro) staat na 3 maanden op 10+.
+
+### Het aanbod: de 3 sterkste
+| Product | Prijs | Verkopen en oordeel | Laatste teken van leven | Wat het doet |
+|---|---|---|---|---|
+| Robot Designer (alexisegi) | $29 | 1.000+, 9 ratings | 8 maanden oud | robotpersonage met schuifjes, rig en gewichten erbij |
+| Vehicle Rig Factory Plus (blenderig_master) | $29 Superhive, $2 Gumroad | 600+, 12 ratings; Gumroad 16 | werkt tot Blender 5.0 | voertuigrig in tekenfilmstijl |
+| Precision Gears (keepmaking) | $24 | 500+, 3 ratings | ruim 4 jaar oud | tandwielen op maat, ook voor printen |
+Grote spelers: geen echte; wel een sterke gratis laag (Wheel-O-Matic, RBC, Extra Objects).
+
+### Waarom wij zouden winnen
+**Geen voordeel dat telt.** Ons ene echte voordeel is speling die klopt voor een print die klikt. Dat telt alleen bij print-in-place mechanismen, en daar verkoopt het beste product (Precision Gears) 500+ in ruim 4 jaar, GOK ±10 per maand; Oryx CAD met tandwielen en schroeven voor printen staat na 5 maanden op 10+. De rest van de hoek (machines in films, mecha, voertuigen) zijn hard-surface- en VFX-makers, die wij niet kennen en die geen speling nodig hebben.
+
+### Hoe we de kopers bereiken
+Slecht. Onze Superhive-winkel en Extensions bereiken figuur- en printmakers; ons YouTube-kanaal (±9.400 weergaven, GEZIEN in de opdracht) gaat over figuren printen. Mechanische riggers zitten bij cursusmakers (demnikoart, CGDive, Polyfjord) met eigen publiek. Bereik voor ons: GOK 0 tot 2 procent van onze kijkers is mechanisch rigger, dus tientallen mensen, niet honderden.
+
+### Bouwtijd
+GOK 2 tot 3 weken voor een "losse delen naar mechanische rig" met tandwielen, zuigers en scharnieren (AutoMech Pro plus MechFlow in één). Kan net niet binnen 2 weken op het niveau van de beste.
+
+### Verwachte opbrengst eerste 3 maanden (GOK)
+- Laag: $0 (0 tot 9 verkopen, zoals de meeste nieuwkomers hier; AutoMech Pro haalde in 3 maanden 10+, dat is 10 keer $29 keer 0,7 is ±$200, en wij hebben in deze hoek minder bereik dan hij).
+- Midden: $210 (15 verkopen keer $20 keer 0,7 na winkelkosten; zoals Tankify of ExplodeFlow).
+- Hoog: $1.050 (60 verkopen keer $25 keer 0,7; tempo van Bunkai zijn eerste week, maar die heeft een filmpjeshaak die wij niet hebben).
+
+### Stopregel
+Wat dit omhoog zou halen: AutoMech Pro, MechFlow of Tankify op 100+ binnen een maand, of een print-in-place mechanisme-gereedschap dat op Superhive of Gumroad 200+ haalt in een half jaar. Tot dan nee.
+
+### Bijvangst
+- **Voor de lat van Pro:** Articulator ($1, kogelgewrichten) staat sinds 15 nov stil op 30+; SlicerJoint Pro (Gumroad, $20) noemt op het forum nu ook "articulated parts" en een "Air Channel Pin" (https://blenderartists.org/t/1651012, 21 aug, 248 keer bekeken). Beide staan al op `organisatie/lat/click-joints-pro.md`.
+- **Voor Click Cuts:** SnapSplit (gratis, op GitHub, ook Superhive en Gumroad), snijden met verbinders zonder lijm, forumdraad 27 mrt met 1.854 keer bekeken (https://blenderartists.org/t/1635593). Staat al op `organisatie/lat/click-cuts.md`; niets nieuws.
+- **Bunkai** laat zien dat een filmpje als uitkomst (iets wat uit elkaar valt op camera) beter verkoopt dan het gereedschap. Voor het YouTube-kanaal: een kort filmpje waarin een figuur uit Pro zich opengewerkt laat zien, is een idee voor de Maker van Roep, niet voor mij.
+
+Bronnen: Superhive-zoekpagina's en productpagina's `superhivemarket.com/search` en `superhivemarket.com/products/<slug>` (755 stuks), extensions.blender.org open lijst `/api/v1/extensions/` en de pagina's van de 57 treffers, Gumroad-zoek-API `gumroad.com/products/search`, Blender Artists `blenderartists.org/search.json`, `blenderartists.org/t/1651012.json` en `/t/1635593.json` (alle met curl, 1 dec ±06:25 tot 06:55 NL).
 
 ---
 
