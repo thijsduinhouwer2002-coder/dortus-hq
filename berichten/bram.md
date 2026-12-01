@@ -260,3 +260,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 1 dec 2026 ±00:50 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 2655401..4d0e592: `platformen/blender/keuring/2026-12-01-auto-blender-gewrichten-4d0e592.md`. Moet en kan: **Moet:** geen. **Kan:** - De zips zelf ontbreken in mijn zicht. Controleer de sha256 en het versienummer bij het plakken. Het script doet dat voor de direct-zip op dortus.com, maar niet voor de extensions-zip. - `controle-gratis-0.1.4.sh`: het commentaar bij punt 1 zegt "direct-zip 0.1.3" en bij punt 4 "0.1.3 zichtbaar", terwijl de code 0.1.4 controleert. Pas het commentaar aan. - Punt 4b van het script geeft FOUT als de tagline na goedkeuring geen "articulated" bevat. De plakkaart noemt een tagline-wijziging (#585) niet bij 0.1.4. Vermoeden: staat die niet in het manifest van 0.1.4, dan komt Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 1 dec 2026 01:09 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
