@@ -90,3 +90,14 @@ xvfb-run -s "-screen 0 2880x1620x24" env PN_AFSTAND=0.85 PN_DZ=170 PN_DX=60 PN_D
 python3 bron/tekst_tekenen.py <uitmap>/tekenen-scherm.png <uitmap>/tekenen.json beelden <fonts> ../../producten/blender-splitser/merk/icoon.svg
 ```
 Blinde test: set `organisatie/blindtest/sets/click-cuts-galerij-tekenen.json`, zelfde concurrenten als "Three steps in one tab".
+
+## Beeld "Pins that can't twist" (`beelden/dpen-*`, 1 dec 2026 ±10:20, issue #739, voor 1.1.13)
+Waarom: 1.1.13 geeft een snijvlak met ruimte voor één pen een D-pen (#695); lat Click Cuts rij "Pen draait": Cleave en Split 3D Print hebben het, een koper van CatPin vroeg erom. Galerij toonde het nog niet.
+
+Het paard (Poly Haven, CC0) 520 mm, gesneden door de echte knop Split to fit van 1.1.13 (zip gebouwd uit `producten/blender-splitser/split_joints` op main, Bambu Lab A1): 12 stukken, alle groen. Snijvlak 6-10 (een been, 709 mm2) kreeg van de add-on één D-gat: pen 5 mm, speling 0,20 mm, vlak op 1,95 mm van de as (GEZIEN, `beelden/dpen.json`). Alleen voor het beeld: de D-pen (cilinder 5 mm, afgevlakt op 0,35 x 5 mm, zoals `verbinders.d_vlak_pen`) zweeft 15 mm boven zijn gat. Render in Blender 5.3.0 lokaal, geen foto van een print.
+```
+SV_PEN_OP=15 SV_STUK=6 SV_BUUR=10 SV_LEEG=0 SV_N_GAT=1 SV_RAND=16 SV_F=14 SV_BUUR_IN_BEELD=0 SV_GAT=80 SV_HOOG=0.4 SV_DRAAI=0.25 SV_LENS=100 SV_X0=0.46 HB_PRINTER=A1 HB_HOOGTE=520 \
+  blender -b --factory-startup --python bron/dpen.py -- ../cuts-hoofdbeeld/bron/hoofdbeeld.py <click_cuts-1.1.13.zip> <modelmap> dpen-render.png dpen.json 48 100
+python3 bron/tekst_dpen.py dpen-render.png beelden/dpen.json beelden <fonts> ../../producten/blender-splitser/merk/icoon.svg
+```
+Blinde test: set `organisatie/blindtest/sets/click-cuts-galerij-dpen.json`, zelfde concurrenten als "Magnet holes or pins".
