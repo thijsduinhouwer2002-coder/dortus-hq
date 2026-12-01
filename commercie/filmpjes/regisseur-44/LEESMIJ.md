@@ -32,3 +32,10 @@ Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieu
 - Hook begint op het moment dat de muis de Bend-schuif pakt (knie plus 0,95 s): het been buigt al in beeld 1. Tekst in stuk 2 onder het figuur (niet over het hoofd).
 - Controle (GEZIEN): 13,57 s, 407 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). 20 beelden bekeken, eerste beeld groot. Strook `strook-hook-c2.jpg` (0; 0,7; 1,5; 3; 6; 10 s). Vervangt `tiktok-knie-hook-c.mp4`.
 - Blinde test: `blindtest-set-hook-c2.json`, na 09:00 NL naar `organisatie/blindtest/sets/`.
+
+## Variant d, 1 dec ±05:30 NL (nieuwe sessie, opnieuw echt opgenomen)
+- Opname: `neem_op.sh` ongewijzigd (Blender 5.3.0 van download.blender.org, Pro-zip van main, echte muis; 406 beelden 30/1, vangnet leeg, knie stop 119,96°, rood 135,9°, pose 0 botsingen; log `opname-hook-d.log.gz`, delen `film-hook-d.json`).
+- **d** = hook-variant voor de TikTok van 1 dec (rig naar figuur), patroon 1 uit `marketing/hooks-onderzoek.md` ("Stop doing X by hand"), plan `plan-d.json`. Beeld 0 is de robot 0,3 s na de klik op Figure from rig: al in gekleurde delen, de weergave draait vanaf beeld 2 en de delen gaan uit elkaar (Exploded view). Tekst "Stop cutting joints by hand" (0 tot 1,25 s), dan "Every joint gets a hinge or a ball". Dan de knie met eindstop en rood voorbij de stop, het hele figuur in beeld (uitsnede 720 breed, alleen een smalle rand paneel), tekst onder het figuur, "Too far?" valt samen met het eerste rood. Dan het gekleurde figuur in pose en de studio-render uit v8c. Alles in de volgorde van de opname. Kleuren blijven tot de tekst weg is (kan Daan #727).
+- Controle (GEZIEN): 12,90 s, 387 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). 20 beelden bekeken, eerste beeld groot. Strook `strook-hook-d.jpg` (0; 0,7; 1,5; 3; 6; 10 s).
+- Stem d (voor Max): `stem-d.txt`, bestandsnaam `tiktok-rig-hook-d-elevenlabs.mp3`.
+- Blinde test: `blindtest-set-hook-d.json`, na 09:00 NL naar `organisatie/blindtest/sets/` (Gemini-quotum).

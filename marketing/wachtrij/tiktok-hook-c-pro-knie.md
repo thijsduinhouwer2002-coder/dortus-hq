@@ -1,6 +1,6 @@
 # TikTok hook-variant c2: pro-knie (vrije dag, na keuring en blinde test)
 
-- status: c2 (ronde 2 na Daan nee 7, #724) wacht op nakeuring Daan en de blinde test van het eerste beeld (`commercie/filmpjes/regisseur-44/blindtest-set-hook-c2.json`, start na 09:00 NL). Niet plaatsen zonder beide.
+- status: c2 Daan ja 8 (#727). Wacht alleen op de blinde test van het eerste beeld (`commercie/filmpjes/regisseur-44/blindtest-set-hook-c2.json`, start na 09:00 NL). Niet plaatsen zonder GESLAAGD.
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro

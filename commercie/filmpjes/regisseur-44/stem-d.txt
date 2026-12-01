@@ -1,0 +1,6 @@
+Stop cutting joints by hand.
+One click on Figure from rig, and every joint gets a hinge or a ball.
+Knees stop at the limit from your rig.
+Go too far, and red shows where parts would hit.
+Then pose your figure.
+Click Joints Pro, add-on for Blender.

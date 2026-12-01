@@ -1,0 +1,130 @@
+{
+ "uitleg": "Variant d (#704) voor de TikTok van 1 dec (rig naar figuur), patroon 1 uit marketing/hooks-onderzoek.md ('Stop doing X by hand'): beeld 0 is het robotfiguur net na de klik op Figure from rig, al in kleur in delen en draaiend, met 'Stop cutting joints by hand.' Dan de knie met eindstop en rood, dan het gekleurde figuur in pose, dan de studio-render uit v8c. Alles chronologisch uit een opname. Paneel nergens in beeld tot de echte toets N; kleuren blijven tot de tekst weg is (kan Daan #727).",
+ "stukken": [
+  {
+   "naam": "hook: net na de klik, delen in kleur die draaien en uit elkaar gaan",
+   "van": "knop",
+   "van_plus": 0.3,
+   "tot": "knop",
+   "tot_plus": 2.47,
+   "zoom": [
+    [
+     0,
+     343,
+     1120,
+     687
+    ],
+    [
+     2.17,
+     343,
+     1120,
+     687
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.25,
+     "regels": [
+      "Stop cutting joints",
+      "by hand"
+     ],
+     "g": 88,
+     "y": 1560,
+     "geel": [
+      1
+     ]
+    },
+    {
+     "van": 1.25,
+     "tot": 2.17,
+     "regels": [
+      "Every joint gets",
+      "a hinge or a ball"
+     ],
+     "g": 80,
+     "y": 1560
+    }
+   ]
+  },
+  {
+   "naam": "knie met eindstop, dan rood voorbij de stop",
+   "van": "knie",
+   "tot": "kleur",
+   "tot_plus": -0.5,
+   "zoom": [
+    [
+     0,
+     360,
+     1150,
+     720
+    ],
+    [
+     2.93,
+     360,
+     1150,
+     720
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.9,
+     "regels": [
+      "Knees stop at",
+      "your rig's limit"
+     ],
+     "y": 1650,
+     "x": 540,
+     "g": 74
+    },
+    {
+     "van": 1.9,
+     "tot": 2.93,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "y": 1650,
+     "x": 540,
+     "g": 74,
+     "geel": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose, zijbalk dicht met de echte toets N",
+   "van": "kleur",
+   "van_plus": 1.85,
+   "sec": 2.3,
+   "zoom": [
+    [
+     0,
+     510,
+     990,
+     860
+    ],
+    [
+     2.3,
+     510,
+     990,
+     825
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 2.3,
+     "regels": [
+      "Then pose",
+      "your figure"
+     ],
+     "g": 80,
+     "y": 270
+    }
+   ]
+  }
+ ]
+}
