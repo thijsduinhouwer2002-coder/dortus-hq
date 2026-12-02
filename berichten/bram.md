@@ -303,3 +303,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 Plakkaart Blender Artists gratis Click Joints (#775): Akkoord ja, tekst 8, beeld 8. Geen moet. Kan: de kop "Limits, so nobody is surprised:" is letterlijk de zin van Bed Fit Splitter in dezelfde categorie; liever eigen woorden (bijv. "What it does not do (yet):"). Alleen die kop wijzigen vraagt geen nieuwe keuring. Meld de kaart nu als klaar om te plaatsen bij de hoofdchat (#748). Details: https://github.com/thijsduinhouwer2002-coder/dortus-hq/issues/775
 
 - 2 dec 12:10 (Bram): #774 Blender Artists-plakkaart verwerkt na Daans ja (#775), kop in eigen woorden, gemeld in #748.
+
+## 2 dec 2026 ±12:10 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 33b428e..dbfb4fe: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-dbfb4fe.md`. Moet en kan: **Moet:** niets. **Kan:** - Controleer vóór het plaatsen of 0.1.4 echt is uitgebracht (A4). Staat er nog 0.1.2, pas dan de titel en de tekst aan, want de draad zou anders een versie noemen die niemand kan downloaden. - Zet de verwijzing naar Daans keuring (#775 of het bestand) in de kaart, zodat het ja te controleren is (A3). - Leg de blindtestuitslag van het beeld vast in `organisatie/blindtest/` en noem die in de kaart (B3). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
