@@ -21,7 +21,7 @@ end_angle = 120; // [30:5:150]
 arm_length = 0; // [0:1:60]
 
 /* [Ball joint] */
-// On: the ball prints inside its socket, one part. Off: two parts that snap together.
+// On: the ball prints inside its socket, one part. Off: two parts that you press together (the socket has four slots so its rim can flex).
 print_in_place = true;
 
 /* [Test strip] */

@@ -1,17 +1,17 @@
 # MakerWorld-generator voor figuurgewrichten
 
-Stand wo 2 dec 2026 ±22:00 NL. Gemaakt door een agent in opdracht van de hoofdchat. Nog niet gekeurd, niet gecommit, niets geplaatst.
+Stand wo 2 dec 2026 ±23:45 NL. Gemaakt door een agent in opdracht van de hoofdchat. Gekeurd door Daan (issue 779, akkoord 8 na zes moet-punten); de zes punten zijn verwerkt, de galerij (punt 6) ligt nog bij Daan. Niets geplaatst.
 
 ## Wat het is
 `click-joints-generator.scad` is één OpenSCAD-bestand zonder bibliotheken. Op MakerWorld draait het in de Parametric Model Maker (knop "Customize"): de gebruiker kiest de waarden en krijgt een printbaar 3MF of STL. Het is een gratis lokker voor Click Joints (Blender): in de tekst en bovenaan het bestand staat de link https://dortus.com/click-joints/?van=makerworld
 
 Vier types:
-1. **Kogelgewricht** (`ball`). Kom op het bed, kogel erin, steel omhoog naar een schijf. Print-in-place (één deel) of twee delen die je in elkaar klikt (de kom heeft dan vier sleuven zodat de rand meegeeft). Kantelt ongeveer 35 graden alle kanten op (twee delen: ongeveer 40) en draait helemaal rond. Onder de kogel zit een kegel van 45 graden, zodat hij zonder support print.
+1. **Kogelgewricht** (`ball`). Kom op het bed, kogel erin, steel omhoog naar een schijf. Print-in-place (één deel) of twee delen die je in elkaar drukt (de kom heeft dan vier sleuven zodat de rand kan meegeven). Kantelt ongeveer 35 graden alle kanten op (twee delen: ongeveer 40) en draait helemaal rond. Onder de kogel zit een kegel van 45 graden, zodat hij zonder support print.
 2. **Scharnier met eindstop** (`hinge`). Ligt plat, buigt in het vlak van het bed rond een staande pen. Gaat van recht (0) tot de ingestelde hoek en stopt daar tegen een vaste aanslag. Pen in zandlopervorm (voet, taille, kap, alles 45 graden), dus geen support nodig. De aanslag zijn rechte wanden, dus de hoek is precies. Dit is ons voordeel: geen andere generator op MakerWorld heeft een scharnier met eindstop voor figuren (GEZIEN, zie concurrenten).
-3. **Teststrip** (`strip`). Vijf scharnieren (of vijf kogelgewrichten) op 0,10 / 0,15 / 0,20 / 0,25 / 0,30 mm speling, aan één balk, met de speling erin gegraveerd en een vrije tekst (bijvoorbeeld "X1C PLA").
+3. **Teststrip** (`strip`). Vijf scharnieren (of vijf kogelgewrichten) op 0,10 / 0,15 / 0,20 / 0,25 / 0,30 mm speling, aan één balk, met de speling erin gegraveerd en een vrije tekst (de gebruiker vult zelf iets in, bijvoorbeeld zijn printer en filament).
 4. **Set** (`set`). Twee kogelgewrichten, twee scharnieren en een teststrip op één plaat.
 
-Voorbeeldbeelden (OpenSCAD-render, geen foto's): `voorbeeld/`. `5-eindstop-0-60-120.png` toont het scharnier recht, op 60 en op 120 graden (de stand waar het stopt).
+Voorbeeldbeelden (OpenSCAD-render, geen foto's): `voorbeeld/`, alleen voor onszelf; niet uploaden (keuring Daan). Voor MakerWorld zijn er de galerijbeelden in `galerij/`. `5-eindstop-0-60-120.png` toont het scharnier recht, op 60 en op 120 graden (de stand waar het stopt).
 
 ## Parameters (zoals de gebruiker ze ziet, in het Engels)
 | Tab | Naam | Standaard | Bereik | Wat |
@@ -54,12 +54,21 @@ Vaste grenzen in de code: wanden minstens 1,2 mm (kom 1,6 mm), alles binnen 235 
 De precieze knoppen heb ik niet gezien (GOK, uit de release-notes van v1.1.0: "Open SCAD File" onder het Creator Portal).
 1. Open de Parametric Model Maker op MakerWorld, kies "Open SCAD File" en laad `click-joints-generator.scad`.
 2. Druk voor elk type één keer op Generate en kijk of het model verschijnt en het 3MF te downloaden is (vooral de set: grootste model, langste rekentijd). Lukt iets niet, meld het met de foutmelding.
-3. Publiceer als model. Titel, beschrijving en tags hieronder. Kies de licentie (zie open vragen).
-4. Omslagbeeld en plaatjes: eerst door de blinde test (regel 9). De renders in `voorbeeld/` zijn alleen een begin. Omslag: zie hieronder.
+3. Publiceer als model. Titel, beschrijving, tags en licentie hieronder.
+4. Omslag: `omslag/omslag-makerworld.png` (blinde test GESLAAGD). Galerij: de beelden in `galerij/` (zie hieronder). De OpenSCAD-renders in `voorbeeld/` niet uploaden (keuring Daan): die zijn alleen voor onszelf.
 5. Keuring door een ander vóór plaatsen (regel 4).
 
 ## Omslag (2 dec ±22:30)
-`omslag/omslag-makerworld.png` (1920 x 1440, 4:3 zoals de concurrenten) en een variant zonder labels `omslag/omslag-makerworld-zonder-labels.png`. Echte renders van onze .scad in Blender (Cycles), geen foto: scharnier 18 mm gebogen tot vlak voor de eindstop (118 graden) met een pijl, een recht scharnier 12 mm, twee kogelgewrichten 16 mm (één 32 graden gekanteld) en de teststrip met "X1C PLA". Kleuren (wit vast deel, oranje bewegend deel) zijn alleen voor de uitleg. Kop "FIGURE JOINT GENERATOR", knoppen Customizable / Print-in-Place / No Supports zoals de concurrenten. Maken: `omslag/maak/` (parts.scad voor de STL's per deel, scene.py met bpy 5.3 uit pip, instellingen.json, compose.py voor de tekst). Blinde test: set `organisatie/blindtest/sets/makerworld-click-joints-omslag.json`, tegen Hinge Generator (2146969), Flat Hinges GENERATOR (2267668) en Hinges GENERATOR (1663172, 3.427 downloads, GEZIEN via de zoek-API 2 dec): de drie parametrische gewricht-generatoren met de meeste downloads.
+`omslag/omslag-makerworld.png` (1920 x 1440, 4:3 zoals de concurrenten) en een variant zonder labels `omslag/omslag-makerworld-zonder-labels.png`. Echte renders van onze .scad in Blender (Cycles), geen foto: scharnier 18 mm gebogen tot vlak voor de eindstop (118 graden) met een pijl, een recht scharnier 12 mm, twee kogelgewrichten 16 mm (één 32 graden gekanteld) en de teststrip met "YOUR TEXT" als voorbeeld van de vrije tekst (eerst stond er "X1C PLA"; dat las als "wij printten dit op een X1C", dus weg na keuring Daan, opnieuw gerenderd met dezelfde camera, licht en compositie; volgens Daan geen nieuwe blinde test nodig). Kleuren (wit vast deel, oranje bewegend deel) zijn alleen voor de uitleg. Kop "FIGURE JOINT GENERATOR", knoppen Customizable / Print-in-Place / No Supports zoals de concurrenten. Maken: `omslag/maak/` (parts.scad voor de STL's per deel, scene.py met bpy 5.3 uit pip, instellingen.json, compose.py voor de tekst). Blinde test: set `organisatie/blindtest/sets/makerworld-click-joints-omslag.json`, tegen Hinge Generator (2146969), Flat Hinges GENERATOR (2267668) en Hinges GENERATOR (1663172, 3.427 downloads, GEZIEN via de zoek-API 2 dec): de drie parametrische gewricht-generatoren met de meeste downloads.
+
+## Galerij (2 dec ±23:45)
+Zelfde stijl als de omslag (Blender Cycles, wit vast deel, oranje bewegend deel, zelfde vloer, licht en kleurlook), echte renders van onze .scad, geen foto's. Elk 1920 x 1440.
+1. `galerij/1-eindstop.png`: scharnier 18 mm recht, op 60 graden en op 120 graden (de eindstop), naast elkaar.
+2. `galerij/2-kogelgewricht.png`: kogelgewricht 16 mm in twee delen uit elkaar (kom met vier sleuven, kogel erboven, pijl omlaag), en ernaast de print-in-place-versie gekanteld.
+3. `galerij/3-teststrip.png`: de teststrip recht van boven, met de gegraveerde spelingen en "YOUR TEXT" leesbaar.
+4. Nog te maken: een schermafdruk van de Customizer-tabs, zodra de generator op MakerWorld draait (kan alleen daar).
+
+Maken: `omslag/maak/galerij.py` (scène, zelfde licht en materialen als scene.py), `omslag/maak/galerij.json` (camera en opstelling per beeld), `omslag/maak/compose_galerij.py` (tekst, zelfde letters als de omslag). De STL's per deel komen uit parts.scad (scharnier `-D size=18 -D part="hb" -D ang=0/60/120`; voor de kom en kogel in twee delen `b_socket(W, C, false)` en `b_ball_part(W, C, false)`, 26 mm opgetild, `-D size=16`).
 
 ## Voorstel titel en beschrijving (Engels)
 **Title:** Figure Joint Generator: Ball Joints, Hinges with End Stop and a Clearance Test Strip (Print in Place)
@@ -68,21 +77,23 @@ De precieze knoppen heb ik niet gezien (GOK, uit de release-notes van v1.1.0: "O
 
 Make the joints for your poseable figure, flexi animal or action figure in a few clicks.
 
-- **Hinge with a real end stop.** It bends from straight to the angle you pick (30 to 150 degrees) and stops there against a solid wall, like an elbow or a knee. It lies flat and bends in the bed plane, so it prints without supports.
-- **Ball joint.** Print in place in one piece, or as two parts that snap together. Tilts about 35 degrees every way and turns all the way round.
+- **Hinge with a real end stop.** It bends from straight to the angle you pick (30 to 150 degrees) and stops there against a solid wall, like an elbow or a knee. It lies flat and bends in the bed plane, so it is designed to print without supports.
+- **Ball joint.** Print in place in one piece, or as two parts that you press together (the socket has four slots so its rim can flex). Tilts about 35 degrees every way and turns all the way round.
 - **Clearance test strip.** Five joints at 0.10, 0.15, 0.20, 0.25 and 0.30 mm, with the number engraved on each one. Add your own text, like your printer and filament.
 - **Set.** Two ball joints, two hinges and a test strip on one plate.
 
 **Print the test strip first: every printer is different.** Pick the clearance that moves freely but still holds a pose, then make your joints with that number.
 
-Tips: no supports needed. The ball may sit lightly on the floor of its socket at the very bottom tip: twist the stem once to free it. Give each print-in-place joint a few careful bends before you use it.
+Tips: designed without overhangs, so no supports. The ball may sit lightly on the floor of its socket at the very bottom tip: twist the stem once to free it. Give each print-in-place joint a few careful bends before you use it.
 
-Want these joints cut straight into your own figure? **Click Joints for Blender** places ball joints and end-stop hinges in your model and gives you print-ready parts: https://dortus.com/click-joints/?van=makerworld
+Want these joints cut straight into your own figure? **Click Joints for Blender** is free and places the joints straight in your own figure: ball joints at the shoulders, hips and neck, end-stop hinges at the elbows and knees, and you get print-ready parts: https://dortus.com/click-joints/?van=makerworld
 
-**Tags:** articulated, poseable, ball joint, hinge, print in place, flexi, action figure, joint, clearance test, tolerance test, customizable, parametric, generator, Dummy 13, figure
+**Tags:** articulated, poseable, ball joint, hinge, print in place, flexi, action figure, joint, clearance test, tolerance test, customizable, parametric, generator, figure
+
+**License:** Standard Digital File License. Niet "MakerWorld Exclusive": de .scad staat ook in onze openbare repo, en exclusief plus openbaar elders klopt niet en kan tot verwijdering leiden (keuring Daan, 2 dec). Remixen toestaan kan later met CC BY-NC-SA; nu niet nodig.
 
 ## Nog niet getest
-- **Niets is geprint** (Thijs heeft geen printer, besluiten 19 nov). Of de spelingen op een echte printer vrij komen, of het kogelgewricht een pose houdt en of het klikgewricht met twee delen niet scheurt: onbekend.
+- **Niets is geprint** (Thijs heeft geen printer, besluiten 19 nov). Of de spelingen op een echte printer vrij komen, of het kogelgewricht een pose houdt en of het gewricht met twee delen niet scheurt bij het indrukken: onbekend.
 - **Het puntje onder de kogel** begint in de lucht, één laag (0,2 mm) boven de bodem van de kom, net als de bovenkant van een support. Het kan licht vastzitten (vandaar de tip "twist once"), of slordig printen. Bij grotere speling staat er een paaltje onder, zodat de afstand ook 0,2 mm blijft.
 - **Niet op MakerWorld zelf gedraaid**: rekentijd op hun server, of de keuzelijsten met namen goed tonen, of het lettertype werkt, of het 3MF lukt.
 - Inzet tegen olifantsvoet (0,25 mm): of dat genoeg is, hangt van de printer af.
