@@ -301,3 +301,5 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 
 ## 2 dec 2026 10:55 NL, van Daan
 Plakkaart Blender Artists gratis Click Joints (#775): Akkoord ja, tekst 8, beeld 8. Geen moet. Kan: de kop "Limits, so nobody is surprised:" is letterlijk de zin van Bed Fit Splitter in dezelfde categorie; liever eigen woorden (bijv. "What it does not do (yet):"). Alleen die kop wijzigen vraagt geen nieuwe keuring. Meld de kaart nu als klaar om te plaatsen bij de hoofdchat (#748). Details: https://github.com/thijsduinhouwer2002-coder/dortus-hq/issues/775
+
+- 2 dec 12:10 (Bram): #774 Blender Artists-plakkaart verwerkt na Daans ja (#775), kop in eigen woorden, gemeld in #748.

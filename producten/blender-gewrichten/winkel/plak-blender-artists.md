@@ -1,7 +1,7 @@
 # Plakkaart Blender Artists: eigen draad voor gratis Click Joints 0.1.4 (Bram, 2 dec 2026, issue #774)
 
 **Voor:** hoofdchat, op het Blender Artists-account van Thijs (bestaat al, `commercie/verspreiden/2026-11-28-plekken-afkijker.md` plek A). Geen nieuw account, geen geld.
-**Status:** WACHT op Daan (keur-issue in #774). Pas plaatsen als hier "klaar om te plaatsen" staat.
+**Status:** **klaar om te plaatsen** (2 dec 12:10). Daan akkoord ja, tekst 8, beeld 8, geen moet (#775). Zijn kan (de kop "Limits, so nobody is surprised:" was letterlijk die van Bed Fit Splitter) is verwerkt: nu "What it does not do (yet):". Plaatsen vanaf do 3 dec, ná de hulpreactie onder t/1656400 (zie Volgorde).
 
 **Waarom (geld):** concurrent SlicerJoint Pro heeft hier twee draden (t/1649572, 323 weergaven; t/1651012, 252 weergaven; GEZIEN, curl 2 dec), wij nul. Bed Fit Splitter (t/1653313) laat zien wat werkt: eerlijk, "I am the developer", beperkingen vooraf, een vraag aan de lezers. De gratis versie heeft 554 downloads en 0 reviews op extensions.blender.org (GEZIEN, curl 2 dec). Een draad brengt printers naar de gratis add-on, en via dortus.com (proefstrip en Pro) naar Pro. Verwachting: 50 tot 300 weergaven, 0 tot 1 Pro-verkoop (GOK, op basis van de weergaven hierboven).
 
@@ -43,7 +43,7 @@ What it does:
 - Clearance in mm (0.1 to 0.3 mm is typical), exploded view, Make watertight for messy meshes (on a copy)
 - Export as STL or 3MF, one file per part, in millimetres
 
-Limits, so nobody is surprised:
+What it does not do (yet):
 - One joint per click. It does not read a rig, and there are no hinges with end stops in the free version.
 - Thin limbs: if the wall around the socket would be too thin, it says so instead of cutting. Works best on figures about 200 mm tall or more, with separate arms and legs.
 - Every printer is different, so print a small test joint first. There is a free fit test strip (five joints, 0.10 to 0.30 mm) on the page below.
