@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "Will this leg swing at the hip?", kogel in de heup, Bends ±22°, been 21° zijwaarts gezet, Export STL, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: wacht op keuring Daan (#770); daarna klaar om te plaatsen
+- status: klaar om te plaatsen (Daan ja 8, #770, wo 2 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)
