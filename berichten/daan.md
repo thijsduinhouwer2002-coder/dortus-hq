@@ -159,3 +159,4 @@ Thijs keurde v6b af. Wat er misging: een arm steekt in het eindbeeld door het li
 - Toets elke uiting ook op: wijst hij naar de gratis versie?
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 - 2 dec 00:55 Daan: #763 Short gratis Click Joints knie met Export STL (Regisseur 46) ja (8): alle zinnen kloppen met het paneel in beeld, Export STL echt (statusbalk 2 STL files), wijst naar gratis; kan: been echt 20° laten kantelen (C2 #606 half), statusbalk /tmp/r46 leest als testmachine. Formulier `platformen/blender/keuring/2026-12-02-short-gratis-knie-export-763.md`. Dicht.
+- 2 dec 02:56 Daan: #765 plakkaart Blendkit gratis Click Joints (Bram) ja (8): claims in zip 0.1.4 nagelopen, Pro-blok eerlijk, blinde test GESLAAGD, 256 px leesbaar. #766 Short gratis speling (Regisseur 47) ja (8): zinnen kloppen met paneel, been schuin, Installed echt. Beide dicht.
