@@ -1,5 +1,5 @@
 {
- "t": "2026-12-02T09:12:11Z",
+ "t": "2026-12-02T11:13:31Z",
  "beurzen": {
   "kraken": {
    "paren": 1211,
@@ -26,7 +26,7 @@
    "taker_standaard": 0.004
   },
   "okx": {
-   "paren": 1079,
+   "paren": 1080,
    "wallet_munten": 0,
    "taker_uit_api": 0,
    "taker_standaard": 0.001
@@ -56,19 +56,19 @@
    "taker_standaard": 0.001
   },
   "bitget": {
-   "paren": 3627,
+   "paren": 3626,
    "wallet_munten": 5676,
-   "taker_uit_api": 3627,
+   "taker_uit_api": 3626,
    "taker_standaard": 0.001
   },
   "htx": {
-   "paren": 617,
+   "paren": 618,
    "wallet_munten": 1776,
    "taker_uit_api": 0,
    "taker_standaard": 0.002
   },
   "cryptocom": {
-   "paren": 523,
+   "paren": 522,
    "wallet_munten": 0,
    "taker_uit_api": 0,
    "taker_standaard": 0.005
@@ -81,7 +81,7 @@
   },
   "xt": {
    "paren": 938,
-   "wallet_munten": 1044,
+   "wallet_munten": 1045,
    "taker_uit_api": 0,
    "taker_standaard": 0.002
   },
@@ -105,15 +105,16 @@
   }
  },
  "fouten": {
-  "bybit:paren": 5,
-  "binance:paren": 5,
-  "poloniex:boek": 173,
-  "mexc:boek": 258,
+  "bybit:paren": 9,
+  "binance:paren": 9,
+  "poloniex:boek": 382,
+  "mexc:boek": 469,
   "xt:boek": 21,
   "gate:boek": 85,
   "kraken:boek": 1,
-  "htx:boek": 2,
+  "htx:boek": 4,
   "bitstamp:koersen": 44,
-  "bitstamp:paren": 1
+  "bitstamp:paren": 1,
+  "okx:boek": 7
  }
 }
