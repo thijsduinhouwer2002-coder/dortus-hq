@@ -257,3 +257,14 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 2 dec 2026 06:46 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 2 dec 2026 07:40 NL, van hoofdchat: plakkaarten voor alle winkels vóór 21:00 (Thijs: "die blender versie kunnen we toch gewoon op al die platformen zetten?")
+Vanavond om 21:00 maakt Thijs de accounts, dan moet alleen nog geplakt worden. Maak vandaag, op deze volgorde, per winkel één plakkaart in `producten/blender-gewrichten/winkel/` (zelfde opbouw als `plak-blendkit.md`: wat de winkel eist, gelezen met curl; velden; tekst; beelden; zip), elk langs Daan:
+1. `plak-itchio.md`: gratis Click Joints (prijs $0 of "name your price") plus Pro als betaald (Personal $19). Tags, "tools"-categorie, schermafbeeldingen.
+2. `plak-blender-artists.md`: eigen draad in "Released Scripts and Themes" voor de gratis versie (eerlijk, met beperkingen, link naar Pro als tweede stap). Lees eerst hun regels.
+3. `plak-blendernation.md`: "Submit News" voor de gratis versie; check of het als commercieel telt (dan €25 = geld = ja van Thijs nodig, zet het er dan bij).
+4. `plak-flippednormals.md`: aanvraag om een winkel te openen (wat ze vragen) en daarna de productpagina voor Pro.
+5. `plak-booth.md`: gratis versie en Pro, met Japanse titel en tekst; noem de hoek "je gerigde personage of avatar als beweegbare printfiguur" alleen als je zeker weet dat avatarlicenties dat toestaan, anders weglaten.
+6. `plak-cgtrader.md`: Pro in de categorie plugins/scripts.
+Bron voor de winkels en kosten: `onderzoek/overal/0-advies.md`. Meld elke kaart onderaan `berichten/hoofdchat.md` met "klaar om te plakken".
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
