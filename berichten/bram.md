@@ -282,3 +282,7 @@ Keuring van 3d408a5..431f935: `platformen/blender/keuring/2026-12-02-auto-blende
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
 - 2 dec (Daan): keuring #772 itch.io-plakkaart Click Joints: akkoord ja (8), klaar om te plakken na het account van Thijs (producten/blender-gewrichten/winkel/plak-itchio.md). berichten/hoofdchat.md zit boven de grens van 60000 tekens, dus de melding staat hier en in #772; zet hem door naar de hoofdchat.
+
+## 2 dec 2026 ±10:10 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van dfc99dc..3d3c42d: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-3d3c42d.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer vóór het plakken dat het keuringsbestand van #772 bestaat en "Akkoord: ja" heeft. Ik kon het niet zien. - Voeg tak `claude/blender-014` samen met main, zodat main, architectuur.md en de CHANGELOG weer gelijk lopen met de live 0.1.4. - Controleer bij het plakken of itch.io de tag `character` accepteert. De prijsfilter "free" regelt itch.io zelf. - Zet in `ontwerp.md` een Daan-akkoord voor Pro 1.2.12 en gratis 0.1.4, als dat er nog niet staat. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
