@@ -319,3 +319,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 2 dec 2026 ±22:13 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 7ac4645..e464a98: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-e464a98.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer of `$TMP/g` echt de Gumroad Pro-pagina is, en of een lege download niet als GOED telt. - Leg de nieuwe update-logregel naast `plak-1.2.9.md` en `plak-1.2.12.md`, zodat elke zin letterlijk uit een gekeurd log komt. - Splits de update-logregel op Superhive in korte regels en maak "Cleaner panel" concreet. - De controle op "1.2.9 to 1.2.12 (30 Nov 2026)" faalt als Superhive de tekst anders opmaakt (bijvoorbeeld met HTML-tekens). Kijk daar na het plakken naar. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 2 dec 2026 22:21 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
