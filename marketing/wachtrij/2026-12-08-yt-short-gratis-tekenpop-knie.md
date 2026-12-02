@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "How far will this knee bend?", houten tekenpop, kogel in de knie, Bends ±30°, onderbeen 29° naar achteren, Export STL, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: wacht op keuring Daan (#773); daarna klaar om te plaatsen
+- status: klaar om te plaatsen (Daan ja 8, #773, wo 2 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)
