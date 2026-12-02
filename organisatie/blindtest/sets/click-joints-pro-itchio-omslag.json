@@ -1,0 +1,24 @@
+{
+  "titel": "Click Joints Pro op itch.io: omslag r1 (issue #771)",
+  "rol": "You use Blender and own a home 3D printer. You want to print an action figure whose elbows, knees and hips really move. You browse paid Blender tools for 3D printing on itch.io and you only see the small cover image of each tool in the list. They cost between $12 and $22. Based on this cover alone, which paid tool would you click and buy first?",
+  "ons": [
+    {
+      "naam": "Pro r1 omslag: Rig in. Joints out., figuur uit elkaar, knie-inzet 135 graden met lijn naar dezelfde knie",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/winkel/itchio/itchio-pro-omslag-r1-315x250.png"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "BedSplit ($22, op sale $15,40, itch.io tag 3d-printing, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyNzA1MzE2LmpwZw==/315x250%23c/bIiRLG.jpg"
+    },
+    {
+      "naam": "LayerMechanic Pin & Socket Maker ($12, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMwMzk2Nzk3LnBuZw==/315x250%23c/VIX6H%2F.png"
+    },
+    {
+      "naam": "BrickCast Blender Plugin for Brick-Style 3D Printing (15,99 euro, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzIxNTU3NzM1LnBuZw==/315x250%23c/cIpARR.png"
+    }
+  ]
+}

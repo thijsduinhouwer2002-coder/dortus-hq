@@ -1,0 +1,24 @@
+{
+  "titel": "Click Joints (gratis) op itch.io: omslag r1 (issue #771)",
+  "rol": "You use Blender and own a home 3D printer. You want to print a figure with joints that really move. You browse free Blender tools for 3D printing on itch.io (name your own price, $0 is fine) and you only see the small cover image of each tool in the list. Based on this cover alone, which free tool would you click and download first?",
+  "ons": [
+    {
+      "naam": "Gratis r1 omslag: Ball joints in one click, robot met echte kogel in de knie en uitvergroting",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/winkel/itchio/itchio-gratis-omslag-r1-315x250.png"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "BedSplit Lite (gratis, itch.io tag 3d-printing, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyODU5ODMzLmpwZw==/315x250%23c/eJ7KSW.jpg"
+    },
+    {
+      "naam": "Threaded Bushing Generator for Blender (gratis, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzI1NDEwNjUxLnBuZw==/315x250%23c/Mrjgs1.png"
+    },
+    {
+      "naam": "Braille Maker For Blender (gratis, itch.io tag 3d-printing, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzI1NjQ5NzgyLmpwZw==/315x250%23c/mxkZtN.jpg"
+    }
+  ]
+}
