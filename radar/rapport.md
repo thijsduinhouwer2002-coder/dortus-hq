@@ -1,13 +1,13 @@
 # Kansenradar: rapport
 
-Gemaakt 2026-12-02 07:41 UTC. Gemeten: **291,5 uur** in 59 run(s). Cijfers zijn GEZIEN (eigen metingen uit openbare API's), behalve waar GOK staat. Uitleg: `onderzoek/ai-handel/radar/README.md`.
+Gemaakt 2026-12-02 08:11 UTC. Gemeten: **292,0 uur** in 59 run(s). Cijfers zijn GEZIEN (eigen metingen uit openbare API's), behalve waar GOK staat. Uitleg: `onderzoek/ai-handel/radar/README.md`.
 
 ## Het antwoord tot nu toe
 
 - **A, nieuwe noteringen:** 120 nieuwe munten gezien, 43 echte prijsverschillen daarna; met één pot van €150 had je 19 keer kunnen instappen, samen €22,05.
-- **B, funding-pieken:** 10642 pieken afgerond met spot en perp, waarvan 455 met winst na alle kosten bij €150; met één pot van €150 had je 58 keer kunnen instappen, samen -€17,55 (van €150 gaat €100 in de positie, GOK).
+- **B, funding-pieken:** 10715 pieken afgerond met spot en perp, waarvan 456 met winst na alle kosten bij €150; met één pot van €150 had je 59 keer kunnen instappen, samen -€18,25 (van €150 gaat €100 in de positie, GOK).
 - **C1, stablecoin tussen beurzen:** 1984 echte momenten; met één pot van €150 had je 243 keer kunnen instappen, samen €12,30.
-- **C2, stablecoin naast zijn gewone prijs:** 1496 momenten met winst na kosten; met één pot van €150 had je 263 keer kunnen instappen, samen €127,83. Dit is geen arbitrage: je wint alleen als de koers terugkomt.
+- **C2, stablecoin naast zijn gewone prijs:** 1497 momenten met winst na kosten; met één pot van €150 had je 264 keer kunnen instappen, samen €129,19. Dit is geen arbitrage: je wint alleen als de koers terugkomt.
 
 Alle sommen zijn een **bovengrens (GOK)**: we kijken elke 15 seconden tot 3 minuten, snelle partijen elke milliseconde. Wat we zien, is vaak al deels weg voor een gewone gebruiker zijn order plaatst. Apart gezet en niet geteld: 823 regels uit de eerste uren (oude code of het oude Kraken-tarief, zie onderaan).
 
@@ -41,18 +41,18 @@ Nieuwe munten op een beurs: **120** (waarvan 2 bij de eerste vergelijking na de 
 
 | Inleg | Kan meedoen (alle / MiCA) | Minimum onbekend | Tegelijk open (hoogst) | Met één pot gepakt | Mediane winst per keer | Winst met één pot | Per week (GOK) |
 |---|---|---|---|---|---|---|---|
-| €100 | 27 / 0 | 16 | 2 | 19 | €0,80 | €16,66 | €9,60 |
-| €150 | 27 / 0 | 16 | 2 | 19 | €1,04 | €22,05 | €12,70 |
-| €200 | 27 / 0 | 16 | 2 | 19 | €1,04 | €22,46 | €12,94 |
-| €500 | 43 / 0 | 16 | 3 | 19 | €1,04 | €23,84 | €13,74 |
-| €2.000 | 43 / 0 | 16 | 3 | 19 | €1,04 | €23,84 | €13,74 |
-| €5.000 | 43 / 0 | 16 | 3 | 19 | €1,04 | €23,84 | €13,74 |
+| €100 | 27 / 0 | 16 | 2 | 19 | €0,80 | €16,66 | €9,58 |
+| €150 | 27 / 0 | 16 | 2 | 19 | €1,04 | €22,05 | €12,68 |
+| €200 | 27 / 0 | 16 | 2 | 19 | €1,04 | €22,46 | €12,92 |
+| €500 | 43 / 0 | 16 | 3 | 19 | €1,04 | €23,84 | €13,71 |
+| €2.000 | 43 / 0 | 16 | 3 | 19 | €1,04 | €23,84 | €13,71 |
+| €5.000 | 43 / 0 | 16 | 3 | 19 | €1,04 | €23,84 | €13,71 |
 
 Met één pot: je pakt een moment als je geld vrij is, bij gelijke start het beste. "Tegelijk open" zegt hoeveel potten je nodig had om alles te pakken. Bij €100 tot €200 doet een moment alleen mee als de minimale bedragen bekend zijn en eronder liggen; vanaf €500 telt onbekend mee (meestal €1 tot €10).
 
 ## B. Funding-pieken
 
-Positieve pieken (boven 0,1% per 8 uur, uit onder 0,05% na minstens één verrekening): **10642 afgerond en te rekenen**. Verder: spotkoers onbekend 0, andere munt met dezelfde naam 380, geen spotmarkt 4348, onderbroken door een te lang gat tussen runs 0; negatieve pieken 19754 (dan moet je spot shorten, dat kan een particulier meestal niet). Open pieken gaan mee naar de volgende run, dus een piek betaalt maar één keer de kosten.
+Positieve pieken (boven 0,1% per 8 uur, uit onder 0,05% na minstens één verrekening): **10715 afgerond en te rekenen**. Verder: spotkoers onbekend 0, andere munt met dezelfde naam 381, geen spotmarkt 4358, onderbroken door een te lang gat tussen runs 0; negatieve pieken 19833 (dan moet je spot shorten, dat kan een particulier meestal niet). Open pieken gaan mee naar de volgende run, dus een piek betaalt maar één keer de kosten.
 
 Som per piek: verrekende funding, min 4 keer takerkosten (spot in en uit, perp in en uit), plus of min het prijsverschil tussen spot en perp, min één keer overmaken (opname van USDT of USDC) als spot en perp op twee beurzen zitten. Inleg = 2/3 spot en 1/3 onderpand voor de short bij 2x hefboom (GOK). Bij 2x kan een sprong van ±50% de short liquideren; dat zit niet in de som.
 
@@ -86,16 +86,16 @@ Som per piek: verrekende funding, min 4 keer takerkosten (spot in en uit, perp i
 | 2026-11-29 | 677 / 398 / 279 | -€3,25 | 2,6 uur |
 | 2026-11-30 | 1005 / 620 / 385 | -€3,42 | 86 min |
 | 2026-12-01 | 960 / 642 / 318 | -€4,22 | 60 min |
-| 2026-12-02 | 126 / 77 / 49 | -€4,29 | 58 min |
+| 2026-12-02 | 199 / 133 / 66 | -€3,68 | 72 min |
 
 | Inleg | Kan meedoen (alle / MiCA) | Minimum onbekend | Tegelijk open (hoogst) | Met één pot gepakt | Mediane winst per keer | Winst met één pot | Per week (GOK) |
 |---|---|---|---|---|---|---|---|
-| €100 | 3624 / 3104 | 6992 | 130 | 59 | -€0,30 | -€12,03 | -€6,93 |
-| €150 | 3644 / 3120 | 6992 | 130 | 58 | -€0,46 | -€17,55 | -€10,11 |
-| €200 | 3647 / 3123 | 6992 | 130 | 57 | -€0,60 | -€21,69 | -€12,50 |
-| €500 | 10642 / 6813 | 6992 | 200 | 111 | -€1,52 | -€196,16 | -€113,04 |
-| €2.000 | 10642 / 6813 | 6992 | 200 | 111 | -€6,06 | -€783,15 | -€451,29 |
-| €5.000 | 10642 / 6813 | 6992 | 200 | 111 | -€15,14 | -€1.957,09 | -€1.127,77 |
+| €100 | 3674 / 3150 | 7015 | 130 | 60 | -€0,30 | -€12,50 | -€7,19 |
+| €150 | 3694 / 3166 | 7015 | 130 | 59 | -€0,46 | -€18,25 | -€10,50 |
+| €200 | 3697 / 3169 | 7015 | 130 | 58 | -€0,60 | -€22,62 | -€13,01 |
+| €500 | 10715 / 6869 | 7015 | 200 | 109 | -€1,52 | -€174,25 | -€100,24 |
+| €2.000 | 10715 / 6869 | 7015 | 200 | 109 | -€6,06 | -€695,57 | -€400,13 |
+| €5.000 | 10715 / 6869 | 7015 | 200 | 109 | -€15,14 | -€1.738,19 | -€999,91 |
 
 Met één pot: je pakt een moment als je geld vrij is, bij gelijke start het beste. "Tegelijk open" zegt hoeveel potten je nodig had om alles te pakken. Bij €100 tot €200 doet een moment alleen mee als de minimale bedragen bekend zijn en eronder liggen; vanaf €500 telt onbekend mee (meestal €1 tot €10).
 
@@ -103,7 +103,7 @@ Vergund bij B: perp- en spotbeurs hebben een MiCA-vergunning voor spot. Of de EU
 
 ## C. Stablecoins
 
-**C1, tussen beurzen** (dezelfde stablecoin goedkoper kopen dan elders verkopen, na alle kosten): 7055 momenten, waarvan **1984 echt**.
+**C1, tussen beurzen** (dezelfde stablecoin goedkoper kopen dan elders verkopen, na alle kosten): 7056 momenten, waarvan **1984 echt**.
 
 **Echte momenten C1, per dag**
 
@@ -125,18 +125,18 @@ Vergund bij B: perp- en spotbeurs hebben een MiCA-vergunning voor spot. Of de EU
 
 | Inleg | Kan meedoen (alle / MiCA) | Minimum onbekend | Tegelijk open (hoogst) | Met één pot gepakt | Mediane winst per keer | Winst met één pot | Per week (GOK) |
 |---|---|---|---|---|---|---|---|
-| €100 | 1155 / 594 | 829 | 12 | 243 | €0,00 | -€12,40 | -€7,15 |
-| €150 | 1155 / 594 | 829 | 12 | 243 | €0,01 | €12,30 | €7,09 |
-| €200 | 1155 / 594 | 829 | 12 | 243 | €0,02 | €36,93 | €21,28 |
-| €500 | 1984 / 768 | 829 | 12 | 270 | €0,08 | €192,89 | €111,15 |
-| €2.000 | 1984 / 768 | 829 | 12 | 270 | €0,33 | €801,71 | €461,98 |
-| €5.000 | 1984 / 768 | 829 | 12 | 270 | €0,43 | €1.846,02 | €1.063,76 |
+| €100 | 1155 / 594 | 829 | 12 | 243 | €0,00 | -€12,40 | -€7,13 |
+| €150 | 1155 / 594 | 829 | 12 | 243 | €0,01 | €12,30 | €7,07 |
+| €200 | 1155 / 594 | 829 | 12 | 243 | €0,02 | €36,93 | €21,25 |
+| €500 | 1984 / 768 | 829 | 12 | 270 | €0,08 | €192,89 | €110,96 |
+| €2.000 | 1984 / 768 | 829 | 12 | 270 | €0,33 | €801,71 | €461,19 |
+| €5.000 | 1984 / 768 | 829 | 12 | 270 | €0,43 | €1.846,02 | €1.061,94 |
 
 Met één pot: je pakt een moment als je geld vrij is, bij gelijke start het beste. "Tegelijk open" zegt hoeveel potten je nodig had om alles te pakken. Bij €100 tot €200 doet een moment alleen mee als de minimale bedragen bekend zijn en eronder liggen; vanaf €500 telt onbekend mee (meestal €1 tot €10).
 
-**C2, naast de gewone prijs** (minstens 0,3% naast de basislijn: de mediaan per dag over de laatste 45 dagen): 3101 momenten met basislijn, waarvan 2352 met minstens €100 op het boek en **1496 met winst na 2 keer takerkosten** (bij de eerste meting). Zonder basislijn (munt te nieuw of geen bron, niet geteld): 57. Geen arbitrage: je wint alleen als de koers naar zijn gewone prijs terugkomt (GOK).
+**C2, naast de gewone prijs** (minstens 0,3% naast de basislijn: de mediaan per dag over de laatste 45 dagen): 3104 momenten met basislijn, waarvan 2353 met minstens €100 op het boek en **1497 met winst na 2 keer takerkosten** (bij de eerste meting). Zonder basislijn (munt te nieuw of geen bron, niet geteld): 57. Geen arbitrage: je wint alleen als de koers naar zijn gewone prijs terugkomt (GOK).
 
-Meest gezien: USDQ-USD op kraken (duur) 575 keer, USDT-EUR op bitget (duur) 364 keer, EURQ-EUR op kraken (duur) 273 keer, EURQ-USD op kraken (duur) 237 keer, USDC-USD op bitfinex (duur) 170 keer, USDT-EUR op kucoin (duur) 130 keer, EURQ-USDT op xt (goedkoop) 94 keer, USDT-EUR op kucoin (goedkoop) 81 keer.
+Meest gezien: USDQ-USD op kraken (duur) 576 keer, USDT-EUR op bitget (duur) 364 keer, EURQ-EUR op kraken (duur) 273 keer, EURQ-USD op kraken (duur) 237 keer, USDC-USD op bitfinex (duur) 170 keer, USDT-EUR op kucoin (duur) 130 keer, EURQ-USDT op xt (goedkoop) 94 keer, USDT-EUR op kucoin (goedkoop) 81 keer.
 
 **C2 met winst na kosten, per dag**
 
@@ -155,16 +155,16 @@ Meest gezien: USDQ-USD op kraken (duur) 575 keer, USDT-EUR op bitget (duur) 364 
 | 2026-11-29 | 52 / 20 / 32 | €0,52 | 12 min |
 | 2026-11-30 | 121 / 19 / 102 | €0,51 | 1 min |
 | 2026-12-01 | 78 / 26 / 52 | €0,51 | 2 min |
-| 2026-12-02 | 13 / 12 / 1 | €3,12 | 5 min |
+| 2026-12-02 | 14 / 13 / 1 | €2,91 | 5 min |
 
 | Inleg | Kan meedoen (alle / MiCA) | Minimum onbekend | Tegelijk open (hoogst) | Met één pot gepakt | Mediane winst per keer | Winst met één pot | Per week (GOK) |
 |---|---|---|---|---|---|---|---|
-| €100 | 1490 / 813 | 6 | 16 | 241 | €0,10 | €78,83 | €45,43 |
-| €150 | 1490 / 813 | 6 | 16 | 263 | €0,16 | €127,83 | €73,66 |
-| €200 | 1490 / 813 | 6 | 16 | 281 | €0,21 | €163,58 | €94,26 |
-| €500 | 1496 / 813 | 6 | 16 | 288 | €0,51 | €313,56 | €180,69 |
-| €2.000 | 1496 / 813 | 6 | 16 | 301 | €2,01 | €1.156,17 | €666,24 |
-| €5.000 | 1496 / 813 | 6 | 16 | 302 | €4,48 | €2.575,36 | €1.484,04 |
+| €100 | 1491 / 814 | 6 | 16 | 242 | €0,11 | €79,74 | €45,87 |
+| €150 | 1491 / 814 | 6 | 16 | 264 | €0,16 | €129,19 | €74,32 |
+| €200 | 1491 / 814 | 6 | 16 | 282 | €0,21 | €165,36 | €95,12 |
+| €500 | 1497 / 814 | 6 | 16 | 289 | €0,51 | €315,39 | €181,43 |
+| €2.000 | 1497 / 814 | 6 | 16 | 302 | €2,01 | €1.158,00 | €666,15 |
+| €5.000 | 1497 / 814 | 6 | 16 | 303 | €4,48 | €2.577,19 | €1.482,55 |
 
 Met één pot: je pakt een moment als je geld vrij is, bij gelijke start het beste. "Tegelijk open" zegt hoeveel potten je nodig had om alles te pakken. Bij €100 tot €200 doet een moment alleen mee als de minimale bedragen bekend zijn en eronder liggen; vanaf €500 telt onbekend mee (meestal €1 tot €10).
 
