@@ -1,7 +1,7 @@
 # Plakkaart Blendkit: gratis Click Joints 0.1.4 (Bram, 2 dec 2026, issue #764)
 
 **Voor:** hoofdchat (Chrome op de HP, Blendkit-account van Thijs is al ingelogd). Het concept "Click Joints" staat er al als Draft met de gratis zip 0.1.4 (hoofdchat 1 dec 22:40).
-**Status:** hoofdbeeld GESLAAGD (Gemini gemiddeld 1,0, twee keer plek 1, `organisatie/blindtest/uitslag/click-joints-blendkit-vierkant-2026-12-02-0219.md`, GEZIEN). Wacht op Daan (#765). Pas plakken als bovenaan hier "klaar om te plakken" staat.
+**Status: klaar om te plakken** (2 dec). Hoofdbeeld GESLAAGD (gemiddelde plek 1,0 bij Gemini, twee keer plek 1, `organisatie/blindtest/uitslag/click-joints-blendkit-vierkant-2026-12-02-0219.md`, GEZIEN). Daan akkoord ja, 8 (#765, `platformen/blender/keuring/2026-12-02-plakkaart-blendkit-gratis-765.md`).
 
 **Waarom (geld):** Blendkit is een winkel binnen Blender: 75% voor de maker bij betaalde add-ons, en gratis add-ons krijgen geld uit hun "fair share"-pot (DERDEN, https://www.blendkit.com/add-ons-upload-beta/, curl 2 dec). Voor gewrichten staat er nog niemand (zoek-API op "joint" en "print", curl 2 dec, GEZIEN: alleen knip-add-ons zoals BedSplit, Printwright, NorthSlice, PrintForge Split & Pin). Elke gratis download daar is een kans op Pro.
 
