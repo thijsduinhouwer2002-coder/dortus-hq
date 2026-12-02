@@ -253,3 +253,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 2 dec 2026 ±06:20 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 23df6e0..9f48274: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-9f48274.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Controleer vóór het plakken dat het uitslagbestand van de blinde test en `blendkit-pro-vierkant-r1-1200x1200.jpg` echt in de repo staan. Ontbreekt de uitslag GESLAAGD, dan is het akkoord voor het beeld nee. Daans ja op het beeld blijft nodig. 2. Beperk de zin over botnamen tot wat getoetst is, of toets de rest op echte rigs (Deel A 3). 3. Los de prijsredenering op: kan de 15% van Blendkit uit, of schrap het argument dat extra korting Blendkit goedkoper zou maken (Deel A 4). 4. Controleer of de paden in blok 3, 5, 7 en 8 (`ontwerp/pro-galerij/...`) vanaf de repo-root Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 2 dec 2026 06:46 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
