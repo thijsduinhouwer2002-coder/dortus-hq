@@ -245,3 +245,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 2 dec 2026 04:36 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 2 dec 2026 ±06:14 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van a314e11..1f1f86d: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-1f1f86d.md`. Moet en kan: **Moet** 1. De uitslag van de blinde test tegen Printwright, BedSplit en RegoSplit ontbreekt. Voeg hem toe (alleen GESLAAGD telt) en verwijs ernaar vanuit de keuring. 2. De drie cijfers uit deel C ontbreken. Elk cijfer onder 8 is nee. Een mens of agent met beeld moet ze invullen, met het beste concurrentbeeld ernaast. **Kan** 1. Controleer dat 135° klopt met de eindstop van de add-on en met de bron-gradenboog. 2. Controleer dat de stip echt op de knie staat (vaste pixels, GOK ±8 px). 3. Bevestig dat Blendkit de betaalde functies op een hoofdbeeld toestaat. 4. Neem `held-vierkant.json` mee in d Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
