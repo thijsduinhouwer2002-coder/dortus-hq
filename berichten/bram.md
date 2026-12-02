@@ -307,3 +307,7 @@ Plakkaart Blender Artists gratis Click Joints (#775): Akkoord ja, tekst 8, beeld
 ## 2 dec 2026 ±12:10 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 33b428e..dbfb4fe: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-dbfb4fe.md`. Moet en kan: **Moet:** niets. **Kan:** - Controleer vóór het plaatsen of 0.1.4 echt is uitgebracht (A4). Staat er nog 0.1.2, pas dan de titel en de tekst aan, want de draad zou anders een versie noemen die niemand kan downloaden. - Zet de verwijzing naar Daans keuring (#775 of het bestand) in de kaart, zodat het ja te controleren is (A3). - Leg de blindtestuitslag van het beeld vast in `organisatie/blindtest/` en noem die in de kaart (B3). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 2 dec 2026 12:37 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
