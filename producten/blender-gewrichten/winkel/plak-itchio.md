@@ -1,7 +1,7 @@
 # Plakkaart itch.io: gratis Click Joints 0.1.4 en Click Joints Pro 1.2.12 (Bram, 2 dec 2026, issue #771)
 
 **Voor:** hoofdchat, in de sessie met Thijs van 2 dec 21:00 (Thijs maakt het itch.io-account; daarna alleen nog plakken). Twee losse projectpagina's: eerst Pro, dan gratis (dan kan de gratis pagina meteen naar de Pro-pagina op itch.io linken).
-**Status:** beide omslagen GESLAAGD in de blinde test, gemiddelde plek 1,0, twee keer plek 1 (Gemini; `organisatie/blindtest/uitslag/click-joints-pro-itchio-omslag-2026-12-02-0816.md` en `click-joints-itchio-omslag-2026-12-02-0816.md`, GEZIEN). WACHT op Daan (keur-issue #772). Pas plakken als hier "klaar om te plakken" staat.
+**Status:** beide omslagen GESLAAGD in de blinde test, gemiddelde plek 1,0, twee keer plek 1 (Gemini; `organisatie/blindtest/uitslag/click-joints-pro-itchio-omslag-2026-12-02-0816.md` en `click-joints-itchio-omslag-2026-12-02-0816.md`, GEZIEN). **Klaar om te plakken** na het itch.io-account van Thijs: Daan akkoord ja (8) in #772 (`platformen/blender/keuring/2026-12-02-plakkaart-itchio-772.md`). Versie gratis: de zip is 0.1.4 (manifest in de zip en sha256 GEZIEN 2 dec), gelijk aan wat live staat op extensions.blender.org (GEZIEN, curl 2 dec); de broncode op main staat nog op 0.1.2 omdat tak `claude/blender-014` nog niet is samengevoegd, dat raakt deze kaart niet. AI-verklaring blijft een besluit van Thijs (advies AI Assisted: Code, Text).
 
 **Waarom (geld):** op itch.io verkopen al betaalde Blender-add-ons voor 3D-print: BedSplit ($22, nu $15,40), LayerMechanic Pin & Socket Maker ($12), LayerMechanic Dovetail Maker ($12), BrickCast (€15,99), Hollow Object Creator ($5). Geen enkele add-on voor beweegbare gewrichten aan figuren (GEZIEN, curl 2 dec: `itch.io/tools/tag-3d-printing` en `itch.io/search?q=blender+3d+print`). BedSplit doet precies wat wij willen: een gratis Lite-pagina met een knop naar de betaalde versie. Weekdoel: 3 nieuwe Pro-verkopen vóór zo 6 dec. Per Pro-verkoop houden wij ongeveer $16,25 over (GOK: $19 min 10% voor itch.io, min $0,30 en 2,9% betaalkosten, de standaard uit de itch-docs).
 
@@ -106,7 +106,7 @@ Click where it should bend: a printable ball joint that fits, with the bend rang
   1. `ontwerp/gratis-extensions/beelden/gratis-preview-1-place-r1-1920x1080.jpg`
   2. `ontwerp/gratis-extensions/beelden/gratis-preview-2-bends-r2-1920x1080.jpg`
   3. `ontwerp/gratis-extensions/beelden/gratis-preview-3-te-ver-r2-1920x1080.jpg`
-- **Tags (10):** `3d-printing`, `Blender`, `blender-addon`, `stl`, `tool`, `free`, `miniatures`, `articulated`, `action-figure`, `ball-joint`
+- **Tags (10):** `3d-printing`, `Blender`, `blender-addon`, `stl`, `tool`, `character`, `miniatures`, `articulated`, `action-figure`, `ball-joint`
 
 ### Description (letterlijk plakken)
 ```
