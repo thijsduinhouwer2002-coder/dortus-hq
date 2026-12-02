@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "Want this knee to bend?", knie met kogel, poseren, Export STL, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: wacht op keuring Daan (#763); daarna klaar om te plaatsen
+- status: klaar om te plaatsen (Daan ja 8, #763, wo 2 dec 00:55 NL; formulier `platformen/blender/keuring/2026-12-02-short-gratis-knie-export-763.md`). Voorstel do 4 dec; de hoofdchat kiest.
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)
