@@ -81,7 +81,6 @@
 
 ## Nieuwe besluiten (vanaf 24 nov 2026 22:00)
 
-- 25 nov 12:45, hoofdmanager: **prijsstap Superhive naar $19 en $59 op do 3 dec, niet wo 2 dec.** Reden: de Superhive-sale loopt t/m wo 2 dec (regel 28) en regel 27 zegt zelf "tot de sale voorbij is"; anders klopt de saletekst niet (moet van Daan, #65). De herinnering van de hoofdchat schuift mee.
 - 25 nov 22:03, Thijs: **Click Cuts introprijs $19 tot en met 14 dec** (ja). Vaste prijs daarna op basis van verkoop.
 - 25 nov 22:03, Thijs: de hoofdchat mag altijd naar main van repo dortus (dortus.com) pushen. De automatische toestemmingscontrole weigert dat toch; daarom gaat het via een pull request die Thijs met één klik samenvoegt (eerste: dortus PR #128, gekeurde Fit test strip, direct-zip en gidsen 2 en 3).
 - 25 nov 23:01 (Thijs): geen testprint nu. Eerst installs en verkopen; een print pas als er echte verkopen zijn en het scharnier ertoe gaat doen. Nergens beweren dat het getest is blijft gelden.
@@ -125,3 +124,4 @@
 - 1 dec 21:37, Thijs: **eerst uitbreiden naar meer winkels, daarna een bundel met meer dingen.** Volgorde (hoofdchat): gratis Click Joints op Gumroad, BlenderKit, dan bundel Click Joints Pro + Click Cuts op Superhive (zelf bundels maken kan sinds 24 nov) en Gumroad. Marketing blijft elke dag naar de gratis versie (downloads gaan samen met YouTube, 0,92).
 - 1 dec 22:41, Thijs: **overal uitbrengen** (elke winkel, elk land, elk programma, elke printer, eigen site). Uitwerking: `organisatie/visie.md` kop 8 (één kern met een schil per programma; volgorde winkels, kern losmaken, webtool, Fusion).
 - 2 dec 07:32, Thijs: **dortus-hq blijft openbaar, ook met de Pro-code erin** (privé kost Actions-minuten, ±5.500 per maand tegen 2.000 gratis; afkijken kan ook leren). Niet opnieuw voorstellen tenzij de repo aandacht krijgt (sterren, forks).
+- 2 dec 21:48, Thijs: **de hoofdchat trekt de kar, ook als Thijs even op is.** Nieuwe regel 1 bovenaan CLAUDE.md. Reden: na weken zonder verkoop zakt de zin; hij heeft ons nu echt nodig.
