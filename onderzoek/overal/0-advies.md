@@ -14,7 +14,7 @@ Samengevoegd uit vier verslagen (1-azie, 2-europa-amerika-rest, 3-andere-program
 | 2 | **itch.io** | er verkopen al Blender-add-ons voor 3D-print (Dovetail Maker $12, PrintForge $15), geen gewrichten | account, uitbetaling, belastingformulier |
 | 3 | **Blender Artists**, eigen draad in "Released Scripts and Themes" | gratis; concurrent SlicerJoint heeft er twee draden, wij nul | niets (hoofdchat plaatst) |
 | 4 | **BlenderNation Submit News** voor de gratis versie | gratis voor gratis add-ons; als het als commercieel telt kost het €25 (geld: ja van Thijs) | eventueel ja op €25 |
-| 5 | **FlippedNormals** | 95% bij eigen verkoop, 75% als zij verkopen; verkoopt al Blender-add-ons | aanvraag, uitbetaling |
+| 5 | **FlippedNormals** | ~~95%/75%~~ **Correctie 2 dec: hun markt sloot op 31 mrt 2026** (GEZIEN, hun FAQ). Nu alleen "Discover" met links naar Gumroad en Superhive; zie plak-flippednormals.md | mail aan hen |
 | 6 | **BOOTH** met Japanse tekst, hoek "je avatar als beweegbare printfiguur" | eigen Japanse markt, geen concurrent | pixiv-account, uitbetaling; eerst nakijken of avatarlicenties (VN3) printen toestaan |
 | 7 | CGTrader | klein deel add-ons (GOK) | account |
 | Niet | Fab (geen Blender-add-ons), Lemon Squeezy (neemt sinds 16 nov geen nieuwe verkopers), ArtStation Marketplace (stopt 18 dec), Getly (crypto), Sellfy/Payhip (brengen geen bezoekers), Hotmart (cursussen), Rusland/GOS (sancties, uitbetaling) | | |
