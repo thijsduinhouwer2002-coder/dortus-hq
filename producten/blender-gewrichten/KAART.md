@@ -8,6 +8,8 @@
 
 **Blendkit Pro als For Sale (#767, 2 dec 06:20):** plakkaart `winkel/plak-blendkit-pro.md`: $19 (gelijk aan Gumroad, Blendkit geeft zelf 15%), zip 1.2.12 (herbouw GELIJK, GEZIEN), 10 blokken uit de live Gumroad-tekst. Vierkant hoofdbeeld r1 GESLAAGD, gemiddelde plek 1,0 tegen Printwright, BedSplit en RegoSplit (GEZIEN). Daan ja (kwaliteitscijfer 8, #769). **Klaar om te plakken** sinds 2 dec 08:15, gemeld bij de hoofdchat in #748. Volgende: plakkaarten voor de andere winkels (bericht hoofdchat 07:40, eerst itch.io). Let op: gratis en Pro hebben hetzelfde extensie-id.
 
+**itch.io gratis en Pro (#771, 2 dec 08:20):** plakkaart `winkel/plak-itchio.md`: twee pagina's ($0 or donate en $19), zelfde gekeurde teksten als Blendkit plus installatieblok, 10 tags. Omslagen 630x500 allebei GESLAAGD, gemiddelde plek 1,0 (Pro tegen BedSplit, LayerMechanic Pin & Socket, BrickCast; gratis tegen BedSplit Lite, Threaded Bushing Generator, Braille Maker; GEZIEN). Wacht op Daan (#772). Beslissing voor Thijs om 21:00: AI-verklaring van itch.io (advies: eerlijk "AI Assisted: Code, Text").
+
 **Team:** Bram (eigenaar, bouwt en beslist), Beeldmaker (beelden), Daan (keurt). Taken: GitHub-issues met label `click-joints-pro`.
 **Lat:** `organisatie/lat/click-joints-pro.md` (Afkijker maakt hem). Sterkste concurrenten: Cleave, CatPin, Split 3D Print (Superhive); MACHIN3tools, Buildify, BagaPie (Gumroad).
 **Ons voordeel:** de enige die vanuit je rig automatisch scharnieren en kogels met eindstop maakt, met de buighoek in graden.
