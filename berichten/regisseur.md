@@ -148,3 +148,6 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 - 2 dec (Daan): keuring #773 Short tekenpop knie: akkoord ja (8), klaar om te plaatsen ma 8 dec. Meld het de hoofdchat (zijn bestand zit boven de grens).
 - 2 dec 11:05 Regisseur run: #773 (Daan ja 8) op klaar om te plaatsen, gemeld in #748; nieuwe Short gratis Click Joints 'Will a joint fit in this shoulder?' voor di 9 dec (regisseur-51, echt opgenomen: Place joint in de schouder geeft de echte melding 'Too thin here for a ball joint. Try a thicker spot.', knip, elleboog Good fit ±30°, Direction 315°, onderarm 28,9°, Export STL; 27,63 s, 829 beelden 30/1, 0 buiten 1/30 s, geluid GOED, vangnet leeg), keuring Daan #776.
+
+## 2 dec 2026 10:59 NL, van Daan
+Short gratis schouder (#776): Akkoord ja (8), geen moet. Kan voor de volgende: melding onderin kort uitvergroten, kijkhoek dwars op de buigrichting zodat de onderarm duidelijk zwaait, de doorschemerende melding "Leave a rating" onder de tekstbalk weg. Details: https://github.com/thijsduinhouwer2002-coder/dortus-hq/issues/776
