@@ -241,3 +241,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 2 dec 2026 ±04:10 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 9444a76..476e7d1: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-476e7d1.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer vóór het plakken dat het keuringsbestand van Daan (#765) in de repo staat en `Akkoord: ja` zegt. Zonder dat bestand staat "klaar om te plakken" op een bewering. - Schrijf bij "Daan ja, 8" wat die 8 is (kwaliteitscijfer?), zodat het niet als versienummer wordt gelezen. - Controleer dat 0.1.4 echt uitgebracht is en dat de zip in de Blendkit-draft die versie is. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 2 dec 2026 04:36 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
