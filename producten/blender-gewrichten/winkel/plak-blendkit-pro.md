@@ -1,7 +1,7 @@
 # Plakkaart Blendkit: Click Joints Pro 1.2.12 als For Sale (Bram, 2 dec 2026, issue #767)
 
 **Voor:** hoofdchat (Chrome op de HP, Blendkit-account van Thijs is al ingelogd). Nieuwe add-on-pagina, los van de gratis "Click Joints" (die staat sinds 2 dec 04:55 als "uploaded (awaiting validation)", GEZIEN `commercie/geplaatst.md`).
-**Status:** hoofdbeeld GESLAAGD (gemiddelde plek 1,0 bij Gemini, twee keer plek 1 tegen Printwright, BedSplit en RegoSplit, `organisatie/blindtest/uitslag/click-joints-pro-blendkit-vierkant-2026-12-02-0614.md`, GEZIEN). WACHT op Daan (keur-issue in #767). Pas plakken als hier "klaar om te plakken" staat.
+**Status:** **klaar om te plakken** (2 dec 08:15 NL). Hoofdbeeld GESLAAGD in de blinde test (gemiddelde plek 1,0, twee keer plek 1 tegen Printwright, BedSplit en RegoSplit, `organisatie/blindtest/uitslag/click-joints-pro-blendkit-vierkant-2026-12-02-0614.md`, GEZIEN). Daan akkoord ja, kwaliteitscijfer 8 (`platformen/blender/keuring/2026-12-02-plakkaart-blendkit-pro-769.md`, #769, GEZIEN).
 
 **Waarom (geld):** op Blendkit houdt de maker 75%, met 4% betaalkosten en $0,50 per verkoop; Blendkit geeft er zelf 15% korting op zonder dat het onze commissie raakt (DERDEN, https://www.blendkit.com/add-ons-upload-beta/, curl 2 dec). Er staat geen enkele gewrichten-add-on voor figuren; wel betaalde print-add-ons van $8 tot $24 voor knippen, verbinders, 3MF en afwerking (GEZIEN, zoek-API `asset_type:addon` met "print", "3d print", "joint", "split", curl 2 dec). Weekdoel: 3 nieuwe Pro-verkopen vóór zo 6 dec. Per verkoop houden wij ongeveer $13 over (GOK: 75% van $19 is $14,25, min 4% en $0,50, als die van ons deel afgaan).
 
@@ -28,8 +28,8 @@ One button reads your rig: hinges with end stops at elbows and knees, ball joint
 ```
 - **Tags:** `3DPrint`, `BallJoint`, `Hinge`, `Articulated`, `ActionFigure`
 - **Categorie:** dezelfde als de gratis pagina (Mesh als die bestaat, anders Modeling).
-- **Status:** For Sale. **Prijs:** $19 (gelijk aan Gumroad Personal, GEZIEN `price_cents 1900` curl 2 dec; Superhive gaat ook naar $19, besluit 24 nov). Kopers op Blendkit zien $16,15 door de 15% van Blendkit zelf; dat betaalt Blendkit, niet wij, en het ondergraaft Gumroad niet echt omdat het een vaste actie van die winkel is.
-- **Meedoen aan Blendkit-sales (los van de 15%):** nee, voor nu. Reden: elke extra korting maakt Blendkit goedkoper dan Gumroad en Superhive, waar mensen al voor $19 kochten. Na de eerste verkopen opnieuw bekijken (Bram).
+- **Status:** For Sale. **Prijs:** $19 (gelijk aan Gumroad Personal, GEZIEN `price_cents 1900` curl 2 dec; Superhive gaat ook naar $19, besluit 24 nov). Kopers op Blendkit zien $16,15 door de 15% van Blendkit zelf; die korting betaalt Blendkit, niet wij, en we kunnen hem niet uitzetten (DERDEN, add-ons-upload-beta). Dat Blendkit daardoor iets goedkoper is dan Gumroad, nemen we voor lief.
+- **Meedoen aan Blendkit-sales (los van de 15%):** nee, voor nu. Reden: elke extra korting bovenop de 15% maakt het verschil met Gumroad en Superhive, waar mensen al voor $19 kochten, nog groter. Na de eerste verkopen opnieuw bekijken (Bram).
 - **Zip:** `click_joints_pro-1.2.12.zip`, dezelfde inhoud als op Gumroad (Version 1.2.12, GEZIEN curl 2 dec). De zip staat niet in de repo (besluit Thijs 15 nov 19:52). Opnieuw bouwen in een kloon van dortus-hq:
   ```
   bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 06d47adf 1.2.12 click_joints_pro-1.2.12.zip aafdab907e868d31e50c6949cba66711eb9588bef504969a5f38b3dbe765b795
@@ -50,7 +50,7 @@ Op de gratis pagina werden koppen `##` in het tekstblok; dat mag hier ook.
 Click Joints Pro turns your character into a printable, poseable figure. Knees and elbows become hinges with an end stop, so they do not bend backwards; shoulders, hips and neck become ball joints. Before you print, you see how far each joint bends, in degrees, and the Fit test strip tells you which clearance fits your printer.
 ```
 
-**Blok 3, beeld:** `ontwerp/pro-hoofdbeeld-held/beelden/held-knie-r4-gumroad-1920x1080.jpg`
+**Blok 3, beeld:** `ontwerp/pro-hoofdbeeld-held/beelden/held-knie-r4-gumroad-1920x1080.jpg` (vanaf de repo-root; download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-hoofdbeeld-held/beelden/held-knie-r4-gumroad-1920x1080.jpg)
 
 **Blok 4, tekst:**
 ```
@@ -65,7 +65,7 @@ Click Joints Pro turns your character into a printable, poseable figure. Knees a
 - Pose slider, red where parts hit past the stop, green fit band, spacing checks, split into parts, export to STL or 3MF in millimetres.
 ```
 
-**Blok 5, beeld:** `ontwerp/pro-galerij/beelden/klik-1920x1080.jpg`
+**Blok 5, beeld:** `ontwerp/pro-galerij/beelden/klik-1920x1080.jpg` (vanaf de repo-root; download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-galerij/beelden/klik-1920x1080.jpg)
 
 **Blok 6, tekst:**
 ```
@@ -74,9 +74,9 @@ Click Joints Pro turns your character into a printable, poseable figure. Knees a
 Print this first: five joints from 0.10 to 0.30 mm clearance, each with its number, so you know which gap fits your printer. Clearance is 0.2 mm by default.
 ```
 
-**Blok 7, beeld:** `ontwerp/pro-galerij/beelden/strip-v2-1920x1080.jpg`
+**Blok 7, beeld:** `ontwerp/pro-galerij/beelden/strip-v2-1920x1080.jpg` (vanaf de repo-root; download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-galerij/beelden/strip-v2-1920x1080.jpg)
 
-**Blok 8, beeld:** `ontwerp/pro-galerij/beelden/bereik-1920x1080.jpg`
+**Blok 8, beeld:** `ontwerp/pro-galerij/beelden/bereik-1920x1080.jpg` (vanaf de repo-root; download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-galerij/beelden/bereik-1920x1080.jpg)
 
 **Blok 9, tekst:**
 ```

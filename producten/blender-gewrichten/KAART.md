@@ -6,7 +6,7 @@
 
 **Klaar om te plakken: Blendkit gratis (#764, 2 dec):** plakkaart `winkel/plak-blendkit.md`: vierkant hoofdbeeld uit preview 1 (GESLAAGD, gemiddelde plek 1,0 bij Gemini, GEZIEN), naam, korte beschrijving, tags, 13 blokken (alleen wat gratis 0.1.4 doet, één Pro-blok met link zoals BedSplit Lite). Daan ja (8, #765). Gemeld bij de hoofdchat. Volgende: plakkaart Pro als Paid op Blendkit.
 
-**Blendkit Pro als For Sale (#767, 2 dec 06:20):** plakkaart `winkel/plak-blendkit-pro.md`: $19 (gelijk aan Gumroad, Blendkit geeft zelf 15%), zip 1.2.12 (herbouw GELIJK, GEZIEN), 10 blokken uit de live Gumroad-tekst. Vierkant hoofdbeeld r1 GESLAAGD, gemiddelde plek 1,0 tegen Printwright, BedSplit en RegoSplit (GEZIEN). Wacht op Daan, dan klaar om te plakken. Let op: gratis en Pro hebben hetzelfde extensie-id.
+**Blendkit Pro als For Sale (#767, 2 dec 06:20):** plakkaart `winkel/plak-blendkit-pro.md`: $19 (gelijk aan Gumroad, Blendkit geeft zelf 15%), zip 1.2.12 (herbouw GELIJK, GEZIEN), 10 blokken uit de live Gumroad-tekst. Vierkant hoofdbeeld r1 GESLAAGD, gemiddelde plek 1,0 tegen Printwright, BedSplit en RegoSplit (GEZIEN). Daan ja (kwaliteitscijfer 8, #769). **Klaar om te plakken** sinds 2 dec 08:15, gemeld bij de hoofdchat in #748. Volgende: plakkaarten voor de andere winkels (bericht hoofdchat 07:40, eerst itch.io). Let op: gratis en Pro hebben hetzelfde extensie-id.
 
 **Team:** Bram (eigenaar, bouwt en beslist), Beeldmaker (beelden), Daan (keurt). Taken: GitHub-issues met label `click-joints-pro`.
 **Lat:** `organisatie/lat/click-joints-pro.md` (Afkijker maakt hem). Sterkste concurrenten: Cleave, CatPin, Split 3D Print (Superhive); MACHIN3tools, Buildify, BagaPie (Gumroad).
