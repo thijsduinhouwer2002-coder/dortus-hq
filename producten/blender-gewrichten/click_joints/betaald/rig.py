@@ -739,15 +739,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         # Issue 675: een personage is zelden één mesh (MPFB: haar, ogen en elk kledingstuk apart op de rig). Staan er
         # meer zichtbare meshes op deze rig, dan eerst één dichte mesh van alles samen, zodat de broek bij de knie mee
         # gesneden wordt. Eén mesh: precies zoals voor 675.
-        from ..gesloten import dichte_kopie, delen_tekst, figuur_delen
+        from ..gesloten import dichte_kopie, delen_tekst, figuur_delen, fout_tekst
         mee, buiten = figuur_delen(context, mesh)
         samen = delen_tekst(mee, buiten)
         if len(mee) > 1:
             kopie, fout = dichte_kopie(context, mee, context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene),
                                        mesh.name + "_gesloten")
             if kopie is None:
-                self.report({"ERROR"}, f"Could not join {samen} into one watertight mesh ({fout} bad edges). "
-                                       "Try a larger voxel size.")
+                self.report({"ERROR"}, f"Could not join {samen} into one watertight mesh: " + fout_tekst(fout))
                 return {"CANCELLED"}
             gekozen = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
             if kopie["cj_voxel"] > gekozen * 1.001:  # groot model: grotere voxel tegen geheugen vol (veilige_voxel)

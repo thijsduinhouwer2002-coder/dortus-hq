@@ -83,14 +83,47 @@ def samen_mesh(context, delen, naar):
     # Daan #745 moet 1 (echte MPFB-mens met pak, 1 dec): lichaam (mond, ogen) en kleren (hals, polsen, enkels) zijn
     # open. De voxel remesh maakte daar losse flarden van zonder knie erin (alle 9 gewrichten "joint outside the
     # mesh"). Eerst elk gat dichten: een pijp wordt een dichte buis om het been, de mond een vlak. Daarna één stuk.
-    gaten = [e for e in bm.edges if e.is_boundary]
-    if gaten:
-        vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
-        bmesh.ops.triangulate(bm, faces=vlakken)
+    dicht_gaten(bm)
     uit = bpy.data.meshes.new("cj_samen")
     bm.to_mesh(uit)
     bm.free()
     return uit
+
+
+def dicht_gaten(bm):
+    """Elk gat (rand met maar één vlak) dichten met nieuwe driehoeken. Aantal gedichte randen."""
+    gaten = [e for e in bm.edges if e.is_boundary]
+    if gaten:
+        vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
+        bmesh.ops.triangulate(bm, faces=vlakken)
+    return len(gaten)
+
+
+def dicht_mesh(me):
+    """dicht_gaten op een losse mesh, ter plekke. Een mesh zonder gaten blijft precies zoals hij was."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    if dicht_gaten(bm):
+        bm.to_mesh(me)
+    bm.free()
+
+
+def maten(me):
+    """Breedte, diepte en hoogte van de mesh in eigen coördinaten (numpy), of None zonder punten."""
+    if not me.vertices:
+        return None
+    co = np.empty(len(me.vertices) * 3, dtype=np.float64)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    return co.max(axis=0) - co.min(axis=0)
+
+
+# Regisseur 2 dec (0.1.4, GEZIEN ook op main 3 dec): een tekenpop van 220 mm met een gat van ±3 mm in de dij werd
+# een klont van 1.208 vlakken, 108 x 27,5 x 215,5 mm (was 125,5 x 34,6 x 220), en toch "Watertight copy made".
+# Een voxel remesh van een open mesh weet niet wat binnen is. Nu dichten we eerst de gaten; blijft de kopie toch
+# zoveel kleiner dan het origineel, dan is er iets misgegaan en zeggen we dat, in plaats van stil een kapot figuur.
+# Een voxel van 0,5 mm haalt van elke kant hooguit een voxel weg; 8% op een zijde is dus nooit gewoon afronden.
+MIN_MAAT = 0.92
 
 
 # Daan #745 moet 1, proef 1 dec (GEZIEN, 5.3.0): een MPFB-mens op ware grootte (1,7 m) met pak kreeg voxels van
@@ -145,6 +178,7 @@ def dichte_kopie(context, delen, voxel, naam):
     if len(delen) == 1:
         dg = context.evaluated_depsgraph_get()
         basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))  # met de modifiers van het figuur
+        dicht_mesh(basis)  # een STL van een modelsite heeft vaak een gaatje (zie MIN_MAAT)
     else:
         basis = samen_mesh(context, delen, naar)
     voxel = veilige_voxel(basis, voxel)
@@ -158,12 +192,18 @@ def dichte_kopie(context, delen, voxel, naam):
         voxel *= (len(me.polygons) / MAX_VLAKKEN_EXACT) ** 0.5 * 1.05
         bpy.data.meshes.remove(me)
         me = _remesh(context, basis, naar, bron.name, voxel)
+    voor, na = maten(basis), maten(me)
     bpy.data.meshes.remove(basis)
     me.name = naam
     ok, fout = is_gesloten(me)
     if not ok:
         bpy.data.meshes.remove(me)
-        return None, fout
+        # 0 foute randen en toch niet gesloten: leeg of binnenstebuiten, dus ook een deel kwijt (proef 3 dec,
+        # arm met gat zonder dichten: eerst "0 bad edges. Try a larger voxel size", wat niet helpt).
+        return None, (fout if fout else "kleiner")
+    if voor is not None and (na is None or np.any(na < voor * MIN_MAAT - 2 * voxel)):
+        bpy.data.meshes.remove(me)
+        return None, "kleiner"
     kopie = bpy.data.objects.new(naam, me)
     for c in bron.users_collection:
         c.objects.link(kopie)
@@ -171,6 +211,14 @@ def dichte_kopie(context, delen, voxel, naam):
     kopie["cj_voxel"] = voxel  # wat echt gebruikt is (kan groter zijn dan de keuze, zie veilige_voxel)
     kopie["cj_vlakken"] = len(me.polygons)  # na de remesh, vóór het snijden (MAX_VLAKKEN_EXACT)
     return kopie, 0
+
+
+def fout_tekst(fout):
+    """Uitleg bij een mislukte dichte_kopie: fout is een aantal foute randen of "kleiner"."""
+    if fout == "kleiner":
+        return ("the copy came out much smaller than your model, so part of it was lost. Your model was not "
+                "changed. Close large holes first (Edit Mode, select all, Mesh > Clean Up > Fill Holes), then try again.")
+    return f"{fout} bad edges. Try a larger voxel size."
 
 
 def delen_tekst(mee, buiten):
@@ -246,7 +294,7 @@ class CLICK_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         mee, buiten = figuur_delen(context, bron)
         kopie, fout = dichte_kopie(context, mee, inst.voxel_mm * eenheid_per_mm(context.scene), bron.name + "_gesloten")
         if kopie is None:
-            self.report({"ERROR"}, f"Make watertight failed ({fout} bad edges). Try a larger voxel size.")
+            self.report({"ERROR"}, "Make watertight failed: " + fout_tekst(fout))
             return {"CANCELLED"}
         me = kopie.data
         rig = rig_van(bron)

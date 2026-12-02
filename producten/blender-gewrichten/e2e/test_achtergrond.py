@@ -19,6 +19,7 @@ import toetsen_auto  # noqa: E402
 import toetsen_beweeg  # noqa: E402
 import toetsen_boog  # noqa: E402
 import toetsen_correcties  # noqa: E402
+import toetsen_gat  # noqa: E402
 import toetsen_melden  # noqa: E402
 import toetsen_schaal  # noqa: E402
 import toetsen_teksten  # noqa: E402
@@ -130,6 +131,11 @@ def main():
     lijst = plaats("gesloten kopie", kopie, (0, 0, 0), (1, 0, 0))
     gesloten_delen("na maak_gesloten", lijst)
     weg(lijst)
+    for o in list(bpy.context.scene.objects):
+        o.hide_set(True)
+
+    # 4b. Gat van een paar mm (Regisseur 2 dec): eerst stil een klont met "made", nu de goede maat of een nette fout.
+    toetsen_gat.alles()
     for o in list(bpy.context.scene.objects):
         o.hide_set(True)
 
