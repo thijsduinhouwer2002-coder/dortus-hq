@@ -55,8 +55,11 @@ De precieze knoppen heb ik niet gezien (GOK, uit de release-notes van v1.1.0: "O
 1. Open de Parametric Model Maker op MakerWorld, kies "Open SCAD File" en laad `click-joints-generator.scad`.
 2. Druk voor elk type één keer op Generate en kijk of het model verschijnt en het 3MF te downloaden is (vooral de set: grootste model, langste rekentijd). Lukt iets niet, meld het met de foutmelding.
 3. Publiceer als model. Titel, beschrijving en tags hieronder. Kies de licentie (zie open vragen).
-4. Omslagbeeld en plaatjes: eerst door de blinde test (regel 9). De renders in `voorbeeld/` zijn alleen een begin.
+4. Omslagbeeld en plaatjes: eerst door de blinde test (regel 9). De renders in `voorbeeld/` zijn alleen een begin. Omslag: zie hieronder.
 5. Keuring door een ander vóór plaatsen (regel 4).
+
+## Omslag (2 dec ±22:30)
+`omslag/omslag-makerworld.png` (1920 x 1440, 4:3 zoals de concurrenten) en een variant zonder labels `omslag/omslag-makerworld-zonder-labels.png`. Echte renders van onze .scad in Blender (Cycles), geen foto: scharnier 18 mm gebogen tot vlak voor de eindstop (118 graden) met een pijl, een recht scharnier 12 mm, twee kogelgewrichten 16 mm (één 32 graden gekanteld) en de teststrip met "X1C PLA". Kleuren (wit vast deel, oranje bewegend deel) zijn alleen voor de uitleg. Kop "FIGURE JOINT GENERATOR", knoppen Customizable / Print-in-Place / No Supports zoals de concurrenten. Maken: `omslag/maak/` (parts.scad voor de STL's per deel, scene.py met bpy 5.3 uit pip, instellingen.json, compose.py voor de tekst). Blinde test: set `organisatie/blindtest/sets/makerworld-click-joints-omslag.json`, tegen Hinge Generator (2146969), Flat Hinges GENERATOR (2267668) en Hinges GENERATOR (1663172, 3.427 downloads, GEZIEN via de zoek-API 2 dec): de drie parametrische gewricht-generatoren met de meeste downloads.
 
 ## Voorstel titel en beschrijving (Engels)
 **Title:** Figure Joint Generator: Ball Joints, Hinges with End Stop and a Clearance Test Strip (Print in Place)
