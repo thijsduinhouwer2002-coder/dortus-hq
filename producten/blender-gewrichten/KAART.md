@@ -10,6 +10,8 @@
 
 **itch.io gratis en Pro (#771, 2 dec 08:20):** plakkaart `winkel/plak-itchio.md`: twee pagina's ($0 or donate en $19), zelfde gekeurde teksten als Blendkit plus installatieblok, 10 tags. Omslagen 630x500 allebei GESLAAGD, gemiddelde plek 1,0 (Pro tegen BedSplit, LayerMechanic Pin & Socket, BrickCast; gratis tegen BedSplit Lite, Threaded Bushing Generator, Braille Maker; GEZIEN). Wacht op Daan (#772). Beslissing voor Thijs om 21:00: AI-verklaring van itch.io (advies: eerlijk "AI Assisted: Code, Text").
 
+**Tegenspraak op de winkelpagina's weg (#680, 2 dec 22:45):** Gumroad Pro zegt onder After you buy nog "turn the free one off first" terwijl Pro dat sinds 1.2.9 zelf doet; het Superhive update log stopt bij 1.2.8 (GEZIEN, curl 22:15). Plakkaart `winkel/plak-rest-680.md` voor do 3 dec, `controle-na-sale.sh` toetst beide (nu FOUT, na plakken GOED). Keuring Daan #781. Stand Extensions: 572 downloads (GEZIEN, curl wo 2 dec 22:10; doel 600).
+
 **Blender Artists gratis draad (#774, 2 dec 12:10):** plakkaart `winkel/plak-blender-artists.md`: categorie Released Add-ons and Extensions, tag `free`, 1 GESLAAGD beeld (gratis preview 2, plek 1,0 bij Gemini, GEZIEN), 2 links (Extensions; dortus.com met proefstrip en Pro). Daan ja (tekst 8, beeld 8, #775); kop in eigen woorden. **Klaar om te plaatsen**, gemeld in #748. Plaatsen do 3 of vr 4 dec ná de hulpreactie (#749); Pro-draad niet vóór wo 9 dec.
 
 **Team:** Bram (eigenaar, bouwt en beslist), Beeldmaker (beelden), Daan (keurt). Taken: GitHub-issues met label `click-joints-pro`.

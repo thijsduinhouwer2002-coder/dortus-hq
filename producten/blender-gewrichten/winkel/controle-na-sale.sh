@@ -87,6 +87,11 @@ else
   echo "FOUT   Gumroad Pro cover: niet opgehaald"; fout=1
 fi
 
+# #680: Pro zet de gratis zelf uit sinds 1.2.9; de oude installeerstap mag niet meer op Gumroad staan.
+oud=$(grep -o "turn the free one off first" "$TMP/g" | wc -l)
+if [ "$oud" -eq 0 ]; then echo "GOED   Gumroad Pro installeerstap: geen \"turn the free one off first\""
+else echo "FOUT   Gumroad Pro installeerstap: nog $oud x \"turn the free one off first\" (plak-rest-680.md stap 1)"; fout=1; fi
+
 # Superhive: eigen sale van 35% tot en met wo 2 dec, loopt vanzelf af.
 # Onze beschrijving heeft een eigen regel "Cyber Sale: 35% off ..." die we na afloop weghalen.
 curl -sL -A "$UA" -o "$TMP/s" "https://superhivemarket.com/products/click-joints-pro"
@@ -101,6 +106,9 @@ elif [ "$vandaag" -le 20261202 ]; then
 else
   echo "FOUT   Superhive Pro: na wo 2 dec nog on_sale $opsale, eigen saleregel \"Cyber Sale: 35% off\" $eigen,$uit salewoorden $som"; fout=1
 fi
+# #680: het update log onderaan de Overview moet de live versie noemen.
+if grep -q "1.2.9 to 1.2.12 (30 Nov 2026)" "$TMP/s"; then echo "GOED   Superhive update log: noemt 1.2.12"
+else echo "FOUT   Superhive update log: stopt bij 1.2.8 (plak-rest-680.md stap 2)"; fout=1; fi
 
 # YouTube: de beschrijving van elk filmpje in de RSS van het kanaal.
 curl -sL -A "$UA" -o "$TMP/y" "https://www.youtube.com/feeds/videos.xml?channel_id=UCTspMNCOwnBkGT2LZ7tB2dg"
