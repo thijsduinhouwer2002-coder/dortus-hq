@@ -8,8 +8,8 @@ Eisen:
 - arm met een gat van straal 1,5 en 3 mm: kopie gesloten, elke zijde minstens 97% van het origineel, en een
   gewricht in de kopie geeft twee gesloten delen;
 - vangnet: met het dichten uitgezet (zoals vóór de fix) komt er geen stille klont: of de kopie heeft de goede maat,
-  of Make watertight weigert met "much smaller" en maakt geen kopie (op deze arm gaf de oude code een lege kopie
-  met de melding "0 bad edges");
+  of Make watertight weigert en maakt geen kopie (op deze arm gaf de oude code in 5.3.0 een lege kopie, nu
+  "much smaller", en in 5.2.3 een open kopie, "bad edges");
 - klont: een remesh die 15% kleiner uitvalt (zoals de tekenpop) geeft "much smaller" en geen kopie.
 Wordt aangeroepen vanuit test_achtergrond.py, in de mm-scene."""
 import bmesh
@@ -76,7 +76,8 @@ def vangnet(straal):
     nu = bpy.context.view_layer.objects.active
     if nu is ob:
         log(f"VANGNET {straal} mm: geweigerd: {melding}")
-        stap(f"vangnet {straal} mm: weigert met 'much smaller'", bool(melding) and "much smaller" in melding)
+        # Weigeren is goed, met welke reden ook: 5.3.0 geeft "much smaller", 5.2.3 "bad edges" (CI 3 dec, GEZIEN).
+        stap(f"vangnet {straal} mm: weigert netjes, geen stille kopie", bool(melding) and "Make watertight failed" in melding)
         weg([ob])
     else:
         na = maten(nu)
