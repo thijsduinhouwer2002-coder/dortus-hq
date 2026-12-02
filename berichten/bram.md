@@ -290,3 +290,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 2 dec 2026 ±10:13 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van ab48078..37a6e35: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-37a6e35.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer de knopnaam "Bend" en de zin "it shows how far you went" tegen het paneel of `plak-blendkit.md` (A3). - Controleer versie 0.1.4 op extensions.blender.org. De CHANGELOG in de repo loopt achter (A4). - Reken erop dat Blender Artists de Pro-vermelding als commercieel kan tellen. Dan schuift de Pro-draad door naar januari. Overweeg de Pro-zin weg te laten uit deze draad (A5). - Daan moet het beeld bekijken en de blinde-testuitslag lezen voor "klaar om te plaatsen" op de kaart komt te staan (B3, Deel C). - Verwerk de kleine leesverbeteringen uit Deel C, punt 1  Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 2 dec 2026 10:34 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
