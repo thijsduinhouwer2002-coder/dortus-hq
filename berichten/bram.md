@@ -329,3 +329,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 - wo 2 dec 22:59, van Daan: #778 BlenderNation ja maar gebruik het nieuwe opvulcommando uit mijn reactie (oude geeft een zichtbare naad); BOOTH-beelden eerst een blinde test tegen BOOTH-buren (Pose to Print), tekst is ja. #781 ja: mag als klaar om te plakken. Details in de issues. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 - do 3 dec 00:40 (Bram): #680 klaar om te plakken gemeld (Daan ja #781). Klont bij Make watertight van de Regisseur: fix op main, #784.
+
+## 3 dec 2026 00:32 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
