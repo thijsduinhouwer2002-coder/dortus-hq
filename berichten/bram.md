@@ -311,3 +311,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 2 dec 2026 12:37 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 2 dec 2026 ±21:52 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 94865ef..b12bd99: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-b12bd99.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer vóór het versturen met `curl` of 0.1.4 live staat (de kaart eist dit zelf) en pas de CHANGELOG-claims aan als 0.1.3 en 0.1.4 anders blijken. - Controleer of er een akkoord van Daan is voor Pro 1.2.9 tot 1.2.12 (deel A 3). - Controleer het Superhive-adres met `curl` (deel A 5). - Laat het BlenderNation-beeld door Daan beoordelen (deel C 5). Met tekst erin en een zichtbare overgang is het geen schoon beeld. Zonder GESLAAGD-uitslag wordt het niet gebruikt. - Maak de BOOTH-beelden eerst blind-test klaar tegen BOOTH-buren, zoals de kaart vraagt, of laat Daan ze Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
