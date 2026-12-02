@@ -268,3 +268,7 @@ Vanavond om 21:00 maakt Thijs de accounts, dan moet alleen nog geplakt worden. M
 6. `plak-cgtrader.md`: Pro in de categorie plugins/scripts.
 Bron voor de winkels en kosten: `onderzoek/overal/0-advies.md`. Meld elke kaart onderaan `berichten/hoofdchat.md` met "klaar om te plakken".
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 2 dec 2026 ±08:10 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 2302b9f..3b3df57: `platformen/blender/keuring/2026-12-02-auto-blender-gewrichten-3b3df57.md`. Moet en kan: **Moet:** niets. **Kan:** - Controleer één van de raw-links met curl voor de hoofdchat gaat plakken (Deel A, 5). - Leg uit welk issue de keuring bevat: #767 of #769 (Deel A, 3). - Voeg bij het plakken het keuringsbestand en de blindtest-uitslag toe, zodat een volgende keurder "Daan ja 8" kan nalezen (Deel A, 2). - Het ja in `ontwerp.md` gaat tot en met Pro 1.2.8. Zet daar ook een regel voor 1.2.12, zodat het akkoord op één plek te vinden is. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
