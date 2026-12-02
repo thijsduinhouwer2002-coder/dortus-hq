@@ -2,7 +2,7 @@
 
 **Stand: di 24 nov 2026, 22:00 NL** (hoofdchat). **Hoofdzaak: snel veel geld verdienen.** Nieuw team sinds vanavond (`organisatie/team-plan-2026-11-24.md`): per product een klein team, werk als GitHub-issues met "Klaar als", hartslag van de hoofdmanager elke 3 uur, blinde test vóór live. Marketing stil tot de etalage van een product geslaagd is. Oud bord: `organisatie/archief/bord-t-m-2026-11-24.md`.
 
-**Verkopen Pro (Meter, di 1 dec 09:00 NL):** 2 betaald in totaal, 0 vandaag: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via Superhive-affiliate) (GEZIEN). Plus 1 gratis makerscopie. CYBER25 0, 30 outreach-codes 0 keer gebruikt (GEZIEN). Gratis Click Joints 520 downloads, +144 in 7 dagen, 0.1.4 live vanochtend (GEZIEN). dortus.com maandag 40 bezoeken, 1 klik naar Pro, 0 op een koopknop (GEZIEN). Shorts met een korte vraag werken het best; 96% van de weergaven in 48 uur (issue #697, `organisatie/meten/wat-werkt.md`).
+**Verkopen Pro (Meter, wo 2 dec 08:50 NL):** 2 betaald in totaal, 0 vandaag: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, via Superhive-affiliate) (GEZIEN). Plus 2 gratis makerscopieën (26 nov en 1 dec). CYBER25 0, outreach-codes 0 (GEZIEN). Dinsdag 11 kliks op de koopknop naar Gumroad en 0 verkopen: het lek schuift naar de Gumroad-pagina (GEZIEN, Amami; deel kan eigen test zijn, GOK). Gratis Click Joints 549 downloads (+156 in 7 dagen); YouTube +1.315 in een dag, Short wnbd8g0cFg8 1.192 in 19 uur (GEZIEN). Trechter voor en na de plak: #737, do 3 dec.
 
 **Regel voor de hoofdchat:** vraagt Thijs "hoe staat het?", lees eerst dit bord en de kaarten. Verandert er iets aan een product, agent of belofte: bord bijwerken in dezelfde commit.
 

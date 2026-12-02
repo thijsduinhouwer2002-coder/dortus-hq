@@ -73,3 +73,6 @@ Ochtendstand en eerste weekanalyse (run 46375592723): week 1 verkoop ($7,22, Sup
 
 ## 30 nov 2026 19:55 NL, logboek van de Meter
 Avondstand (run 46486822415): 0 verkopen, CYBER25 0, codes 0 van 30; gratis downloads +37 (499) na 0.1.3; eerste klik menu-pro 1 (GEZIEN). Issue #627 dicht: downloads gaan samen met YouTube (0,92), niet met mails.
+
+## 2 dec 2026 08:50 NL, logboek van de Meter
+Ochtendstand (scorebord 06:37 UTC): 0 betaalde verkopen, 2e makerscopie (CJPDIGIPROD, 1 dec), dinsdag 11 kliks op koop-gumroad-pro en 0 verkopen, YouTube +1.315 (GEZIEN). #737 meet do 3 dec 09:00.

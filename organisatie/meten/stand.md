@@ -1,5 +1,13 @@
 # Stand van de Meter
 
+**wo 2 dec 2026, 08:50 NL, ochtend** (scorebord 06:37 UTC, dagrun)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Nieuw: 2e gratis makerscopie op 1 dec (code CJPDIGIPROD, $0, direct) (GEZIEN, verkopen.csv). Click Cuts 0, CYBER25 0, outreach-codes 0 (GEZIEN, offer_codes).
+- Opvallend: dinsdag 11 kliks op koop-gumroad-pro (bij 11 bezoeken op /yt, 36 op de hele site) en 0 betaalde verkopen (GEZIEN, Amami). Eerste keer dat mensen de koopknop wel vinden; het lek lijkt naar de Gumroad-pagina te schuiven. Hoeveel van die kliks eigen tests waren is onbekend (GOK).
+- Groeit: YouTube 11.262 in de RSS, +1.315 in een dag, vooral wnbd8g0cFg8 (1.192 in ±19 uur, de snelste Short tot nu) (GEZIEN, RSS). Blender gratis 549 downloads, +29 in een dag, +156 in 7 dagen (GEZIEN). Rollwright 61 (+1) (GEZIEN).
+- dortus.com dinsdag hele dag 36 bezoeken (11 op /yt, 10 op Click Joints, 7 voorpagina); vandaag tot 07:36 6. Verwijzers dinsdag bing 3, youtube.com 1 (GEZIEN, Amami).
+- Groeit niet: TikTok 1.309 (11 dagen gelijk), Kit 0, Discord 2, Garmin gelijk, Bison & Flex 52 (0), Gumroad gratis 0 (GEZIEN).
+- De plak na de sale (prijs en koopknop in het eerste scherm) staat sinds vannacht; koopknoppen met meting op /, /yt en /click-joints (GEZIEN, curl 08:45). Trechter voor en na: issue #737, do 3 dec 09:00.
+
 **di 1 dec 2026, 09:00 NL, ochtend** (scorebord-run 46600164766, 07:42 UTC)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Click Cuts 0, CYBER25 0, outreach-codes 0 van 30 (GEZIEN, offer_codes); geen nieuwe Superhive-melding in de repo.
 - Groeit: Blender gratis 520 downloads, +21 in de nacht, +144 in 7 dagen; 0.1.4 ging vanochtend ±08:05 tot 08:25 live (GEZIEN). YouTube 9.947 in de RSS (+148 in de nacht); lpwzHKMwZ-s 674 na 45 uur (GEZIEN). Bison & Flex 52 (+6), Rollwright 60 (+1) (GEZIEN).
