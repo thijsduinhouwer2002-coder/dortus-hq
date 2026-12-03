@@ -9,3 +9,4 @@ Lokaal opgenomen in een cloudsessie (do 3 dec ±08:45 NL): Blender 5.3.0 van dow
 - `montage56.py` met `plan56.json`: kopie van regisseur-44/hook_v8c.py; hook 1,5 s (gekleurd figuur loopt, ellebogen gebogen) "Will this elbow bend too far?", dan de echte klik op Figure from rig, de elleboog tot de stop en rood voorbij de stop, kleur en pose, Fit test-zin, 3 s eindbeeld met prijs. Muziek Deep Urban (Mixkit 623 vanaf 175,9 s, -4 dB), geen stem. `python3 montage56.py <opnamemap> 623.mp3 uit.mp4 eindbeeld56.jpg`.
 - `eindbeeld56.py`: het gekeurde eindbeeld Pro van de Beeldmaker (Daan ja 8 #514) met een gele sticker "$19" naast PRO.
 - Controle en kaart: `marketing/wachtrij/yt-short-pro-elleboog.md`.
+- `eindbeeld56_r2.py` (r2, Daan #796 moet 1): zelfde eindbeeld zonder getallen (labels Neck ball, Elbow hinge, Hip ball, Knee hinge; inzet 'stop'), geeft `eindbeeld56-r2.jpg`. In de film gezet vanaf beeld 431 met ffmpeg overlay, geluid gekopieerd.
