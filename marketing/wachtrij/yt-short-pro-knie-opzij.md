@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Where will this knee stop?" (knie van opzij tot de stop en rood voorbij, echte klik op Figure from rig, eindbeeld $19)
 
-- status: keuring Daan
+- status: ingepland zo 6 dec 21:00, https://youtube.com/shorts/x2EPCddHnPc (hoofdchat 3 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
