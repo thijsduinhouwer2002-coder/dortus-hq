@@ -229,7 +229,30 @@ def knie_2d(knie="Left knee", heup="Left hip"):
     meting["knie_3d_hoek_nul_pose"] = round(math.degrees((e_nul - k_pose).angle(e_pose - k_pose)), 1)
     hoek3d = math.degrees((k_pose - h_pose).angle(e_pose - k_pose))
     meting["knie_3d_hoek_dij_scheen"] = round(hoek3d, 1)
+    # Ronde 5: de boog als echte cirkel in het buigvlak van de knie (middelpunt het scharnier, 0° naar de gestrekte
+    # enkel, de pose op 95° van de add-on), daarna met de camera in het beeld gezet. Zo valt de pose-lijn in elke
+    # camerahoek precies langs het onderbeen; de opmaak tekent de lijnen vlak, achter het figuur.
+    u = (e_nul - k_pose).normalized()
+    w = (e_pose - k_pose)
+    v = (w - w.dot(u) * u).normalized()
+    R = float(os.environ.get("BW_BOOG_R", "30"))
+    stop = float(a.get("cj_bereik_graden", 120) or 120)
+
+    def q(g, r):
+        t = math.radians(g)
+        return k_pose + (math.cos(t) * u + math.sin(t) * v) * r
+    BOOG3D.clear()
+    BOOG3D.update({"boog": [q(g * 0.5, R) for g in range(int(stop * 2) + 1)],
+                   "vlak": [k_pose] + [q(g * 0.5, R) for g in range(int(SCHARNIER[knie] * 2) + 1)],
+                   "streepjes": [(g, q(g, R), q(g, R * (1.16 if g % 30 == 0 else 1.09))) for g in range(0, int(stop) + 1, 10)],
+                   "nul": [k_pose, q(0, R * 1.22)], "stop": [k_pose, q(stop, R * 1.22)],
+                   "pose": [k_pose, q(SCHARNIER[knie], R * 1.25)],
+                   "lbl_pose": q(SCHARNIER[knie] * 0.5, R * 0.62), "lbl_0": q(-10, R * 1.3), "lbl_stop": q(stop + 12, R * 1.4)})
+    meting["boog_r_mm"] = R
     return {"heup": h_pose, "knie": k_pose, "enkel": e_pose, "enkel_nul": e_nul}
+
+
+BOOG3D = {}
 
 
 def schaduwvanger():
@@ -292,6 +315,22 @@ def main():
         meting["boog_beeld"] = {k: [round(world_to_camera_view(sc, sc.camera, p).x, 4),
                                     round(1 - world_to_camera_view(sc, sc.camera, p).y, 4)]
                                 for k, p in plek.items() if p is not None}
+    if BOOG3D:
+        from bpy_extras.object_utils import world_to_camera_view
+        sc = bpy.context.scene
+
+        def f(p):
+            c = world_to_camera_view(sc, sc.camera, p)
+            return [round(c.x, 5), round(1 - c.y, 5)]
+        out = {}
+        for k_, val in BOOG3D.items():
+            if k_ == "streepjes":
+                out[k_] = [[g, f(a_), f(b_)] for g, a_, b_ in val]
+            elif isinstance(val, list):
+                out[k_] = [f(p) for p in val]
+            else:
+                out[k_] = f(val)
+        meting["boog_lijnen"] = out
     meting["objecten"] = sorted({(o.get("cj_naam") or o.name) for o in objs})[:40]
     M["render"](SHOT)
     json.dump(meting, open(os.path.join(UIT, f"{STIJL}-{SHOT}.json"), "w"), indent=1, ensure_ascii=False,

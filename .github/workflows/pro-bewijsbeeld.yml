@@ -41,7 +41,8 @@ jobs:
       - name: Render ${{ matrix.shot }}
         env:
           SHOT: ${{ matrix.shot }}
-          BW_HOEK: "80"
+          BW_HOEK: "65"
+          BW_BOOG_R: "34"
           BW_UIT_HOEK: "0"
           BW_R3: "1"
           BW_FIGUUR: mens

@@ -1,14 +1,14 @@
 {
-  "titel": "Click Joints Pro, bewijsbeeld (issue #788), ronde 4: zelfde als ronde 3 (personage in elkaar met vlakke gradenboog op de knie, uit elkaar in 10 delen) plus een rond venster met het kniescharnier zoals de add-on het snijdt (r3 NIET GESLAAGD Gemini 3,0: toon de echte gewrichten en sockets, niet alleen een pose)",
+  "titel": "Click Joints Pro, bewijsbeeld (issue #788), ronde 5: personage in elkaar schuin van voren (camera 65°) met de gradenboog in het buigvlak van de knie, uit elkaar in 10 delen, close-up kniescharnier (r4 NIET GESLAAGD Gemini 3,0 en 2,5)",
   "rol": "You design figures and action figures in Blender to 3D print at home. You are browsing the Superhive (Blender Market) store for an add-on that helps you turn your models into printable parts. You are now looking at the gallery images on the product pages to see what each add-on really does.",
   "ons": [
     {
-      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar met gradenboog op de knie, uit elkaar in 10 delen, plus close-up van het kniescharnier (16:9)",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r4-1920x1080.jpg"
+      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar schuin van voren met gradenboog op de knie, uit elkaar in 10 delen, plus close-up van het kniescharnier (16:9)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r5-1920x1080.jpg"
     },
     {
-      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar met gradenboog op de knie, uit elkaar in 10 delen, plus close-up van het kniescharnier (vierkant)",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r4-1200x1200.jpg"
+      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar schuin van voren met gradenboog op de knie, uit elkaar in 10 delen, plus close-up van het kniescharnier (vierkant)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r5-1200x1200.jpg"
     }
   ],
   "concurrenten": [

@@ -51,3 +51,10 @@ Ronde 3 plus een rond venster met de linkerknie zoals de add-on hem snijdt: shot
 
     BW_R3=1 BW_FIGUUR=mens BW_KNIE_HOEK=20 BW_KNIE_R=13 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b knie 48 100
     python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py ... ontwerp/pro-bewijsbeeld/beelden bewijs-r4 <uit>/b-knie.png
+
+**Uitslag ronde 4 (3 dec 10:10):** NIET GESLAAGD, Gemini 3,0 (16:9) en 2,5 (vierkant, één keer plek 1). Zinnen: weer "te niche", één keer "character proportions look unappealing", één keer "show a real printed photo" (doen we niet: regel 5).
+
+## Ronde 5 (`beelden/bewijs-r5-1920x1080.jpg`, `beelden/bewijs-r5-1200x1200.jpg`, 3 dec ±10:25)
+Ronde 4, maar het figuur in elkaar weer schuiner van voren (camera 65°, r2 die slaagde stond op 55°) en de gradenboog als echte cirkel in het buigvlak van de knie (straal 34 mm, middelpunt het kniescharnier, 0° naar de gestrekte enkel, pose 95,0° in 3D), met de camera in het beeld gezet en vlak achter het figuur getekend (`boog_lijnen` in `beelden/b-heel-r5.json`). Zo valt de pose-lijn in elke camerahoek precies langs het onderbeen; de boog wordt een licht platte ellips. Uit elkaar en knie gelijk aan r4.
+
+    BW_BOOG_R=34 BW_R3=1 BW_FIGUUR=mens BW_HOEK=65 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b heel 48 100

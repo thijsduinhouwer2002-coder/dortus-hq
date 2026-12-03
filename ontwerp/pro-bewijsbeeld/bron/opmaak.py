@@ -176,6 +176,36 @@ def vlakke_boog(bg, x, y, W, H, straal, schaal):
     return rich, r
 
 
+def boog_lijnen(bg, x, y, W, H, schaal):
+    """Ronde 5: de boog die de render in het buigvlak van de knie maakte en met de camera in beeld zette, vlak getekend
+    achter het figuur. Geeft een functie terug die de plekken voor de getallen levert."""
+    bl = hj["boog_lijnen"]
+    S = 3
+
+    def p(f):
+        return ((x + f[0] * W) * S, (y + f[1] * H) * S)
+    laag = Image.new("RGBA", (bg.width * S, bg.height * S), (0, 0, 0, 0))
+    dl = ImageDraw.Draw(laag)
+    dl.polygon([p(f) for f in bl["vlak"]], fill=(255, 205, 96, 105))
+    dl.line([p(f) for f in bl["boog"]], fill=CREME + (255,), width=round(4 * S * schaal), joint="curve")
+    for _g, a, b in bl["streepjes"]:
+        dl.line([p(a), p(b)], fill=CREME + (255,), width=round(3 * S * schaal))
+    for k in ("nul", "stop"):
+        dl.line([p(f) for f in bl[k]], fill=CREME + (200,), width=round(3 * S * schaal))
+    dl.line([p(f) for f in bl["pose"]], fill=GOUD + (255,), width=round(7 * S * schaal))
+    kx, ky = p(bl["nul"][0])
+    rr = 7 * S * schaal
+    dl.ellipse([kx - rr, ky - rr, kx + rr, ky + rr], fill=GOUD + (255,))
+    bg.alpha_composite(laag.resize(bg.size, Image.LANCZOS))
+    return lambda k: (x + bl[k][0] * W, y + bl[k][1] * H)
+
+
+def boog_getallen_r5(d, pl, schaal):
+    tekst_rond(d, pl("lbl_pose"), f"{KNIE_POSE:.0f}°", tekst(round(44 * schaal), "Bold"), GOUD)
+    tekst_rond(d, pl("lbl_0"), "0°", tekst(round(24 * schaal), "SemiBold"), CREME)
+    tekst_rond(d, pl("lbl_stop"), f"stop {KNIE_STOP}°", tekst(round(24 * schaal), "SemiBold"), CREME)
+
+
 def boog_getallen(d, rich, r, schaal):
     """Eén getal groot bij de pose-lijn, klein de 0 en de stop aan de uiteinden van de boog."""
     tekst_rond(d, rich(KNIE_POSE * 0.5, r * 0.62), f"{KNIE_POSE:.0f}°", tekst(round(44 * schaal), "Bold"), GOUD)
@@ -241,11 +271,16 @@ def maak_169():
     rich = None
     if R3:
         px, py = plek(fh, 1120, onder, bh, kh)
-        rich, r = vlakke_boog(bg, px, py, fh.width, fh.height, 140, 1.0)
+        if "boog_lijnen" in hj:
+            pl = boog_lijnen(bg, px, py, fh.width, fh.height, 1.0)
+        else:
+            rich, r = vlakke_boog(bg, px, py, fh.width, fh.height, 140, 1.0)
     hx, hy = plak(bg, fh, 1120, onder, bh, kh)
     plak(bg, fu, 1650, onder, bu, ku)
     d = ImageDraw.Draw(bg)
-    if R3:
+    if R3 and "boog_lijnen" in hj:
+        boog_getallen_r5(d, pl, 1.0)
+    elif R3:
         boog_getallen(d, rich, r, 1.0)
     else:
         boog_labels(d, hx, hy, fh.width, fh.height, 1.0)
@@ -273,11 +308,16 @@ def maak_vierkant():
     rich = None
     if R3:
         px, py = plek(fh, 330, onder - 22, bh, kh)
-        rich, r = vlakke_boog(bg, px, py, fh.width, fh.height, 110, 0.85)
+        if "boog_lijnen" in hj:
+            pl = boog_lijnen(bg, px, py, fh.width, fh.height, 0.85)
+        else:
+            rich, r = vlakke_boog(bg, px, py, fh.width, fh.height, 110, 0.85)
     hx, hy = plak(bg, fh, 330, onder - 22 if R3 else onder, bh, kh)
     plak(bg, fu, 880, onder, bu, ku)
     d = ImageDraw.Draw(bg)
-    if R3:
+    if R3 and "boog_lijnen" in hj:
+        boog_getallen_r5(d, pl, 0.85)
+    elif R3:
         boog_getallen(d, rich, r, 0.85)
     else:
         boog_labels(d, hx, hy, fh.width, fh.height, 0.85)
