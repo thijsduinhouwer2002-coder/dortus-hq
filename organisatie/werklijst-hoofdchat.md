@@ -8,7 +8,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] Blender Artists hulpreactie t/1656400 (07:10)
 - [x] BlenderNation gratis 0.1.4 ingestuurd (07:45)
 - [x] Related video bij Short 3MF (07:50)
-- [ ] Dummy 13 gewrichtenset op Printables en Thingiverse, na Daan #792 (plak-printables.md, plak-thingiverse.md)
+- [x] Dummy 13 gewrichtenset klaargezet: Printables concept 1939601, Thingiverse privé 7445088. Openbaar zodra Thijs de AI-vraag beantwoordt (één klik per site).
 - [ ] Blender Artists eigen draad (plak-blender-artists.md), vanaf ±14:00 (niet vlak na de hulpreactie)
 - [ ] Plekken van de Verspreider zodra Daan ze keurde (#789)
 - [x] Blendkit Pro ingestuurd 08:30 ($19, wacht op validatie)
@@ -17,6 +17,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] Shorts t/m zo 6 dec: elke dag 2 ingepland. Voorraad gekeurd: heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
 
 ## Wacht op iets wat alleen Thijs kan (één bericht per dag, gebundeld)
+- Printables en Thingiverse vragen "is AI gebruikt?". Eerlijk is ja (de STL's en beelden zijn met code door ons gemaakt). Mag ik dat aanvinken, of laten we die twee pagina's privé? Liegen (nee) doen we niet.
 - MakerWorld publiceren: eist 3 echte printfoto's (concept 10924260 klaar)
 - itch.io account (alleen GitHub of wachtwoord)
 - BOOTH en CGTrader accounts (eigen gegevens, PayPal, ID)
