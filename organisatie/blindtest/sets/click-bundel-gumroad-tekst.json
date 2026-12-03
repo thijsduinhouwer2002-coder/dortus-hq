@@ -10,15 +10,18 @@
   "concurrenten": [
     {
       "naam": "Hard Ops / Boxcutter Ultimate Bundle ($37, 935 beoordelingen, letterlijk van Gumroad, curl 4 dec)",
-      "tekst": "Hard Ops / Boxcutter Ultimate Bundle (#b3d)\n\nWhat is this? (vid)\nThis is an addon/extension for Blender 3d.\nThis product contains both HardOps and Boxcutter in one easy to purchase bundle. The users tell the tale best.\nhopsCutter is always being updated.\nWhat is in here? Please check their respective pages for details on the product."
+      "tekst": "Hard Ops / Boxcutter Ultimate Bundle (#b3d)\n\nWhat is this? (vid)\nThis is an addon/extension for Blender 3d.\nThis product contains both HardOps and Boxcutter in one easy to purchase bundle. The users tell the tale best.\nhopsCutter is always being updated.\nWhat is in here? Please check their respective pages for details on the product.",
+      "url": "https://masterxeon1001.gumroad.com/l/hopscutter"
     },
     {
       "naam": "Zen Bundle for Blender ($49, letterlijk van Gumroad, curl 4 dec)",
-      "tekst": "Zen Bundle for Blender\n\nAll four Zen add-ons in one place!\nZen UV: Zen UV is a professional toolset for creating UVs in Blender. It represents an intuitive system created by professionals and refined in real projects. Enjoy this experience with us!\nZen Sets: Zen Sets is an add-on for creating, managing, and visualizing native Vertex Groups, Face Maps and custom Zen Sets Groups based on Objects, Collections and Mesh Elements selection. Save the selection of Verts / Edges / Faces and Objects to bring it back whenever you want!"
+      "tekst": "Zen Bundle for Blender\n\nAll four Zen add-ons in one place!\nZen UV: Zen UV is a professional toolset for creating UVs in Blender. It represents an intuitive system created by professionals and refined in real projects. Enjoy this experience with us!\nZen Sets: Zen Sets is an add-on for creating, managing, and visualizing native Vertex Groups, Face Maps and custom Zen Sets Groups based on Objects, Collections and Mesh Elements selection. Save the selection of Verts / Edges / Faces and Objects to bring it back whenever you want!",
+      "url": "https://sergeytyapkin.gumroad.com/l/ZenBundle"
     },
     {
       "naam": "Blender Addon Bundle: Print It! ($5, letterlijk van Gumroad, curl 4 dec)",
-      "tekst": "Blender Addon Bundle: Print It!\n\nTurn Any Painted 3D Model (from AI Generated to Hand painted) into Multi-Material Object. Perfect for making Multicolored OBJ Files For 3D Printing. If using AI I would highly recommend remeshing into OBJ file with Quads."
+      "tekst": "Blender Addon Bundle: Print It!\n\nTurn Any Painted 3D Model (from AI Generated to Hand painted) into Multi-Material Object. Perfect for making Multicolored OBJ Files For 3D Printing. If using AI I would highly recommend remeshing into OBJ file with Quads.",
+      "url": "https://bstango.gumroad.com/l/Print_It"
     }
   ]
 }
