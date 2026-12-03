@@ -1,6 +1,6 @@
 # TikTok hook-variant (v2) g: pro-knie, "Want knees that bend like this?" (vrije dag, na keuring en blinde test)
 
-- status: open (v2 na rood van de Roep-Keurder 1 dec, issue #820; beeld en tekst gelijk, alleen bestandsnaam, 5e hashtag en uitleg isAigc). Gekeurd: Daan ja 8 (#746), eerste beeld GESLAAGD (`organisatie/blindtest/uitslag/tiktok-hook-g-2026-12-01-1232.md`).
+- status: groen (v2 na rood van de Roep-Keurder 1 dec, issue #820; beeld en tekst gelijk, alleen bestandsnaam, 5e hashtag en uitleg isAigc). Gekeurd: Daan ja 8 (#746), eerste beeld GESLAAGD (`organisatie/blindtest/uitslag/tiktok-hook-g-2026-12-01-1232.md`).
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -23,4 +23,17 @@ Want knees that bend like this? One click on Figure from rig gives every joint a
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
 
 ## Keuring
-(leeg; vorige keuring rood op techniek 1 dec ±19:50 NL, staat in `marketing/wachtrij/tiktok-hook-g-pro-knie.md`)
+- keurder: Roep-Keurder, 3 dec 2026 ±21:00 NL
+- 1 bron klopt: ja (bron-Short en cijfers uit hooks-onderzoek, niet nagerekend, GOK; productclaims zichtbaar in het beeld)
+- 2 geen AI-zin, geen AI-melding: ja
+- 3 geen medische claim: ja
+- 4 geen Hats-spelerstekst: ja
+- 5 echt beeld zelf bekeken, -geluid.mp4 en geluid_check GOED: ja (4 beelden (0 s, 1 s, 6,4 s, 12,7 s): echte Blender-opname van het figuur, rode 'past limit'-weergave (Right knee 0-120, +16 past limit), eind echte render; bestandsnaam eindigt op -geluid.mp4, curl -sIL geeft 200, geluid_check GOED -13,5 dB GEZIEN)
+- 6 geen persoonsgegevens: ja
+- 7 past bij het kanaal: ja (staand 1080x1920)
+- 8 niet gelijk aan een post van de laatste 14 dagen: ja (geen gelijke TikTok in commercie/geplaatst.md)
+- 9 geen AI-beeld, AI-stem of AI-persoon: ja (alleen muziek, geen stem)
+- 10 schrijft als Dortus, niet als Thijs: ja
+- techniek-check TikTok: goed. 5 hashtags, geen klikbare link, alleen dortus.com/tt over te typen, eerste reactie leeg, isAigc false met reden (geen stem), geen Gumroad-adres, geen < of >
+- uitkomst: groen
+- reden: v2 herstelt de drie rode punten van 1 dec (haak in eerste seconde, echt productbeeld, 120 graden in tekst klopt met beeld).
