@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "Want the waist to turn?", houten tekenpop, pen in de taille (Type Pin, Good fit), Exploded view, bovenlijf echt 90° gedraaid, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: keuring Daan #791
+- status: klaar om te plaatsen (Daan ja 8, #791, do 3 dec); voorstel zo 13 dec
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)

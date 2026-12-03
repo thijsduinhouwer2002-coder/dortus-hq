@@ -285,7 +285,7 @@ def verloop_pro():
         log(f"KORT bend {schuif}")
         gesleept = False
         if schuif is not None:
-            sx = schuif[0] + 30
+            sx = schuif[0] + int(os.environ.get("CJ8_SX", "30"))   # regisseur-56: -28 = net binnen de linkerrand van de schuif, meer sleepruimte
             yield from naar(sx, schuif[1], 0.32)
             xdo("mousedown", "1")
             film["kliks"].append(round(T["t"], 3))
@@ -296,7 +296,7 @@ def verloop_pro():
             for doel in (stop - 0.5, stop + 15.0):
                 k = 0
                 while float(wm.cj_scharnier_pose) < doel and k < 40:
-                    x = min(rechts + 400, x + 9)
+                    x = min(rechts + 400, x + int(os.environ.get("CJ8_STAP", "9")))   # regisseur-56: elleboog 140° vraagt grotere stappen
                     xdo("mousemove", str(int(x)), str(schuif[1]))
                     k += 1
                     yield 1.0 / FPS7
@@ -311,7 +311,7 @@ def verloop_pro():
                 yield 1.0 / FPS7
             k = 0
             while float(wm.cj_scharnier_pose) > 0.5 and k < 40:
-                x -= 14
+                x -= int(os.environ.get("CJ8_TERUG", "14"))
                 xdo("mousemove", str(int(x)), str(schuif[1]))
                 k += 1
                 yield 1.0 / FPS7
