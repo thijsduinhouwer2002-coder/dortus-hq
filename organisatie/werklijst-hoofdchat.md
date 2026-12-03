@@ -20,6 +20,13 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [ ] YouTube-reacties (alles beantwoord om 07:50)
 - [x] Shorts t/m zo 6 dec: elke dag 2 ingepland. Voorraad gekeurd: heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
 
+## Elke ronde ook nakijken (blinde vlekken, 3 dec)
+- `grep -h "^- status" marketing/wachtrij/*.md | sort | uniq -c`: staat er iets op "klaar om te plaatsen" dat de Maker niet oppakt (hij plant alleen groen)? Dan Oranje-besluit groen.
+- Metricool getScheduledPosts: staat er voor morgen een TikTok? Zo niet, uitzoeken waarom.
+- Open issues met label hoofdmanager: afhandelen of dichtzetten als het al gedaan is.
+- Lopende winkelkeuringen: Superhive Click Cuts, Blendkit Pro, Click Cuts Lite op Extensions (sinds 1 dec "Awaiting Review").
+- `python3 organisatie/controle/ruismeter.py` (doel 60% product).
+
 ## Wacht op iets wat alleen Thijs kan (één bericht per dag, gebundeld)
 - **Vanavond thuis aan de laptop, 5 minuten, in Chrome:** (1) itch.io inloggen + mail bevestigen, (2) Thangs: 'Log in with Google' kiest in een los venster dat ik niet zie, kies daar thijs@dortus.com, (3) Creality-forum (forum.creality.com, Google-login in een los venster, kies het Dortus-adres; daarna plaatst de hoofdchat plek 1 van 2026-12-04-plekken-verspreider.md met Daans zinswijziging), (4) Cults3D: aanmelden staat klaar met Google (Dortus-adres), alleen het vinkje 'Ik ben geen robot' en Confirm (een CAPTCHA doe ik niet). Daarna plaatst de hoofdchat de gekeurde strip-test (Daan #537, #575) op Thangs en Cults3D en beide itch.io-pagina's.
 - MakerWorld publiceren: eist 3 echte printfoto's (concept 10924260 klaar)
