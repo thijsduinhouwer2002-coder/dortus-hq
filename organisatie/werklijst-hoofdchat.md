@@ -10,6 +10,8 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] Related video bij Short 3MF (07:50)
 - [x] Dummy 13 gewrichtenset klaargezet: Printables concept 1939601, Thingiverse privé 7445088. Openbaar zodra Thijs de AI-vraag beantwoordt (één klik per site).
 - [ ] Blender Artists eigen draad (plak-blender-artists.md), vanaf ±14:00 (niet vlak na de hulpreactie)
+- [x] Bambu-forum t/263637 geplaatst (Click Cuts, zonder links, nieuw account)
+- [x] Gumroad Click Cuts D-pen-beeld toegevoegd. Superhive volgt zodra Click Cuts daar niet meer Pending is (sinds 27 nov)
 - [ ] Plekken van de Verspreider zodra Daan ze keurde (#789)
 - [x] Blendkit Pro ingestuurd 08:30 ($19, wacht op validatie)
 - [ ] Bewijsbeeld Beeldmaker (#788) op Gumroad, Superhive, Blendkit zodra geslaagd en gekeurd
