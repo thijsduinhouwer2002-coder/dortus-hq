@@ -46,8 +46,6 @@ https://extensions.blender.org/add-ons/click-joints/
 
 If you also rig your character in Blender, there is a paid Pro version that turns the rigged figure into printable parts with one button, with hinges that stop where the rig stops.
 
-Free clearance test with ball joints from 0.10 to 0.30 mm: https://www.printables.com/model/1929497
-
 Happy to answer questions, and curious how others here handle joints after Nomad.
 ```
 

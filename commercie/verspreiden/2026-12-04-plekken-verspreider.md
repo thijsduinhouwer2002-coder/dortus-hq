@@ -44,8 +44,6 @@ https://extensions.blender.org/add-ons/click-joints/
 
 If you already have a rigged character, there is a paid Pro version that does the whole figure from the rig with one button, with hinges that stop where the rig stops.
 
-Free clearance test with ball joints from 0.10 to 0.30 mm: https://www.printables.com/model/1929497
-
 Happy to answer questions about any of this.
 ```
 
