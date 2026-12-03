@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "What if it bends too far?", houten tekenpop, kogel in de knie (Good fit ±30°), echte sleep tot 45°, rode waaier "+15° past limit", terug tot 24°, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: keuring Daan
+- status: klaar om te plaatsen (Daan ja 8, #787, do 3 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)

@@ -397,6 +397,19 @@ def _deel_b(naam):
     return None
 
 
+def _deel(naam, letter):
+    """Zichtbaar deel A of B van een gewricht, anders None."""
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH" and o.get("cj_naam") == naam and o.get("cj_deel") == letter and o.visible_get():
+            return o
+    return None
+
+
+# regisseur-62 (More bones, ankles too): het onderbeen (deel B van de knie) is daarna nog eens gesneden bij de enkel.
+# Dan is het oude onderbeen verborgen; het zichtbare onderbeen is deel A van de enkel en de voet deel B. Die volgen de knie.
+ENKEL = {"Left knee": "Left ankle", "Right knee": "Right ankle"}
+
+
 def poseer(delen, pose=None, uit=0.0, scharnier=None):
     """Zet de delen in een pose en/of uit elkaar, als vaste lichamen in een keten (romp, dan schouder en elleboog,
     heup en knie, nek). Kogels draaien om hun kogelmidden (cj_centrum). Scharnieren: `scharnier(naam, graden)` buigt
@@ -456,7 +469,14 @@ def poseer(delen, pose=None, uit=0.0, scharnier=None):
             wereld[naam] = (w(ouder) if ouder in lokaal else Matrix.Identity(4)) @ m
         return wereld[naam]
     for naam, (b, _o, _m) in lokaal.items():
-        b.matrix_world = w(naam) @ rust[b.name]
+        if b.name in rust:
+            b.matrix_world = w(naam) @ rust[b.name]
+        enkel = ENKEL.get(naam)
+        if enkel and b.name not in rust:   # regisseur-62: onderbeen en voet hangen aan de knie
+            for letter in ("A", "B"):
+                d = _deel(enkel, letter)
+                if d is not None and d.name in rust:
+                    d.matrix_world = w(naam) @ rust[d.name]
     bpy.context.view_layer.update()
     laag = min((o.matrix_world @ v.co).z for o in delen for v in o.data.vertices)
     for o in delen:

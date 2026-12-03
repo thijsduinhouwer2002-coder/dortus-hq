@@ -84,7 +84,8 @@ def verloop_pro():
             yield 0.1
         return None
 
-    knop = yield from vind("Figure from rig")
+    # regisseur-62: CJ8_KNOP kiest een andere knop in hetzelfde blok, bijvoorbeeld "More bones (ankles too)"
+    knop = yield from vind(os.environ.get("CJ8_KNOP", "Figure from rig"))
     if knop is None:                     # 1.2.8: het blok staat onder het hoofdpaneel; hoofdpaneel inklappen
         kop = ocr("Click Joints")
         if kop:

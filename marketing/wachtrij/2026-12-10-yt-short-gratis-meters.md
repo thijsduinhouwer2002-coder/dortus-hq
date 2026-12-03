@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "Why is this figure 220 meters tall?", houten tekenpop als STL in de standaardscène (meters), echte waarschuwing, echte klik Convert to mm, dan de elleboog: Good fit ±30°, onderarm 29° naar voren (van opzij), Export STL, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: wacht op keuring Daan (#777); daarna klaar om te plaatsen
+- status: klaar om te plaatsen (Daan ja 8, #777, wo 2 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)

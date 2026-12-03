@@ -1,0 +1,239 @@
+{
+ "uitleg": "Regisseur 62 (4 dec 2026): Pro-Short voor na de introweek ($19). Echte klik op 'More bones (ankles too)': Figure from rig met ook de enkels (11 gewrichten, 12 delen), de delen uit elkaar (Exploded view), dan de linkerenkel tot de stop (90 graden) en rood voorbij, kleur en pose, Fit test-zin, eindbeeld $19 met dortus.com/yt in de gele pil.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: gekleurd figuur loopt al",
+   "van": "pose",
+   "van_plus": 1.15,
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     455,
+     1090,
+     880
+    ],
+    [
+     1.5,
+     455,
+     1090,
+     840
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Want the ankles",
+      "to bend too?"
+     ],
+     "g": 80,
+     "y": 210,
+     "geel": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "hoe: echte klik op More bones (ankles too), inzoomen op de lijst",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": 0.0,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.3,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.9,
+     870,
+     1480,
+     420
+    ],
+    [
+     9.0,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "One click:",
+      "More bones"
+     ],
+     "g": 80,
+     "y": 1700,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "markering": [
+    {
+     "van": 0.4,
+     "tot": 0.62,
+     "box": [
+      711,
+      212,
+      1027,
+      244
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van": "expl",
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     440,
+     960,
+     880
+    ],
+    [
+     9.0,
+     440,
+     960,
+     840
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "12 parts, 11 joints,",
+      "ankles included"
+     ],
+     "g": 76,
+     "y": 1700,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "linkerenkel tot de stop, dan rood voorbij de stop",
+   "van": "knie",
+   "van_plus": 0.5,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     560,
+     1360,
+     800
+    ],
+    [
+     1.2,
+     470,
+     1500,
+     640
+    ],
+    [
+     9.0,
+     470,
+     1500,
+     640
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 2.25,
+     "regels": [
+      "The ankle stops",
+      "at 90°"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 2.25,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     455,
+     1090,
+     900
+    ],
+    [
+     4.2,
+     455,
+     1090,
+     860
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230
+    }
+   ]
+  }
+ ]
+}

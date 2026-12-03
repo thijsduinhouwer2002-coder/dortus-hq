@@ -1,0 +1,40 @@
+{
+ "duur": 17.37,
+ "tijdlijn": [
+  {
+   "stuk": "hook: gekleurd figuur loopt al",
+   "van_opname": 15.817,
+   "film_van": 0.0,
+   "sec": 1.5
+  },
+  {
+   "stuk": "hoe: echte klik op More bones (ankles too), inzoomen op de lijst",
+   "van_opname": 2.401,
+   "film_van": 1.5,
+   "sec": 2.167
+  },
+  {
+   "stuk": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van_opname": 4.567,
+   "film_van": 3.667,
+   "sec": 2.933
+  },
+  {
+   "stuk": "linkerenkel tot de stop, dan rood voorbij de stop",
+   "van_opname": 8.367,
+   "film_van": 6.6,
+   "sec": 3.567
+  },
+  {
+   "stuk": "kleur en pose",
+   "van_opname": 12.901,
+   "film_van": 10.167,
+   "sec": 4.2
+  },
+  {
+   "stuk": "eindbeeld met prijs",
+   "film_van": 14.367,
+   "sec": 3.0
+  }
+ ]
+}
