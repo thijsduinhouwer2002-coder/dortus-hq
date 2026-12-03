@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Opname regisseur-61 (Pro-Short introprijs $12 t/m zo 6 dec): Figure from rig met de delen uit elkaar (zoals 60), maar de
+# rechterelleboog tot de stop en rood voorbij (zoals 56: CJ8_KNIE Right elbow, CJ8_STAP 9, CJ8_TERUG 22, CJ8_SX -28),
+# zodat de film anders is dan 60. CJ_DX2 -680 = -420 (56) - 260 (extra draai tijdens Exploded view).
+# Echte Blender 5.3.0 met interface onder Xvfb 1080x1920, Click Joints Pro van main.   bash neem_op.sh [map]
+cd /home/claude/dortus-hq
+M=${1:-/home/maker/Documents/Prints/robot}
+export CJ_NAAM=${CJ_NAAM:-Robot} CJ8_KNIE="${CJ8_KNIE:-Right elbow}" CJ8_STAP=${CJ8_STAP:-9} CJ8_TERUG=${CJ8_TERUG:-22} CJ8_SX=${CJ8_SX:--28} CJ_N_KLEUR=1 CJ_DX2=${CJ_DX2:--680} CJ_DX3=${CJ_DX3:-40} CJ_PAN=${CJ_PAN:-140} CJ8_EXPL_RONDE=${CJ8_EXPL_RONDE:-260} CJ8_EXPL_DUUR=${CJ8_EXPL_DUUR:-1.7} CJ8_ROOD_TIKS=${CJ8_ROOD_TIKS:-27} LIBGL_ALWAYS_SOFTWARE=1 CJ_PYLIB=/tmp/pylib CJ_BEELD=1 BLENDER_USER_RESOURCES=/tmp/cj BLENDER_USER_CONFIG=/tmp/cj/config BLENDER_USER_EXTENSIONS=/tmp/cj/ext
+rm -rf "$M" /tmp/cj; mkdir -p "$M"
+[ -f /tmp/start.blend ] || /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')" >/dev/null 2>&1
+timeout 1500 xvfb-run -a --server-args="-screen 0 1080x1920x24 -noreset" bash -c "xsetroot -xcf /usr/share/icons/DMZ-White/cursors/left_ptr 32 2>/dev/null; /tmp/blender/blender --gpu-backend opengl -p 0 0 1080 1920 /tmp/start.blend --python commercie/filmpjes/regisseur-30b/proces8.py -- $M /tmp/click_joints_betaald.zip" > /tmp/opname61.log 2>&1
+echo KLAAR >> /tmp/opname61.log
