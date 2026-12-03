@@ -1,7 +1,7 @@
 # Plakkaart Blendkit: Click Joints Pro 1.2.12 als For Sale (Bram, 2 dec 2026, issue #767)
 
 **Voor:** hoofdchat (Chrome op de HP, Blendkit-account van Thijs is al ingelogd). Nieuwe add-on-pagina, los van de gratis "Click Joints" (die staat sinds 2 dec 04:55 als "uploaded (awaiting validation)", GEZIEN `commercie/geplaatst.md`).
-**Status:** **klaar om te plakken** (2 dec 08:15 NL; zip met eigen id 3 dec, zie Zip). Hoofdbeeld GESLAAGD in de blinde test (gemiddelde plek 1,0, twee keer plek 1 tegen Printwright, BedSplit en RegoSplit, `organisatie/blindtest/uitslag/click-joints-pro-blendkit-vierkant-2026-12-02-0614.md`, GEZIEN). Daan akkoord ja, kwaliteitscijfer 8 (`platformen/blender/keuring/2026-12-02-plakkaart-blendkit-pro-769.md`, #769, GEZIEN).
+**Status:** **klaar om te plakken** (2 dec 08:15 NL; zip met eigen id 3 dec, zie Zip; Daan ja op de zip, cijfer 8, #790, GEZIEN). Hoofdbeeld GESLAAGD in de blinde test (gemiddelde plek 1,0, twee keer plek 1 tegen Printwright, BedSplit en RegoSplit, `organisatie/blindtest/uitslag/click-joints-pro-blendkit-vierkant-2026-12-02-0614.md`, GEZIEN). Daan akkoord ja, kwaliteitscijfer 8 (`platformen/blender/keuring/2026-12-02-plakkaart-blendkit-pro-769.md`, #769, GEZIEN).
 
 **Waarom (geld):** op Blendkit houdt de maker 75%, met 4% betaalkosten en $0,50 per verkoop; Blendkit geeft er zelf 15% korting op zonder dat het onze commissie raakt (DERDEN, https://www.blendkit.com/add-ons-upload-beta/, curl 2 dec). Er staat geen enkele gewrichten-add-on voor figuren; wel betaalde print-add-ons van $8 tot $24 voor knippen, verbinders, 3MF en afwerking (GEZIEN, zoek-API `asset_type:addon` met "print", "3d print", "joint", "split", curl 2 dec). Weekdoel: 3 nieuwe Pro-verkopen vóór zo 6 dec. Per verkoop houden wij ongeveer $13 over (GOK: 75% van $19 is $14,25, min 4% en $0,50, als die van ons deel afgaan).
 
@@ -111,7 +111,7 @@ Version 1.2.12. GPL-3.0-or-later. Made by Dortus.
 
 ## Controle vóór je op Save drukt (hoofdchat)
 1. Status For Sale, prijs $19, meedoen aan extra sales uit.
-2. Zip: het bouwscript zei GELIJK, of de zip komt uit de Gumroad-bibliotheek (1.2.12).
+2. Zip: het bouwscript zei GELIJK (id click_joints_pro). Niet de zip uit de Gumroad-bibliotheek: die heeft id click_joints en Blendkit weigert hem.
 3. Nergens "print tested", "printed" of "AI" (regel 5).
 4. Opslaan, dan gaat hij naar de validatie van Blendkit (tot een paar dagen).
 5. Regel in `commercie/geplaatst.md` met de link, en een reactie in #767.
