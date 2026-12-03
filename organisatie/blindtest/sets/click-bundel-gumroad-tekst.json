@@ -1,0 +1,24 @@
+{
+  "titel": "Bundel Click Joints Pro + Click Cuts op Gumroad: titel en eerste alinea's (issue #828)",
+  "rol": "You use Blender and own a home 3D printer. You print figures, busts and props. On Gumroad you compare Blender add-on bundles by their title and the first lines of the product page. Based on this text alone, which bundle would you buy first?",
+  "ons": [
+    {
+      "naam": "Bundeltekst r1 (zinnen woordelijk van de live Gumroad-pagina's van Pro en Click Cuts, 4 dec)",
+      "tekst": "Click Joints Pro + Click Cuts: Poseable 3D Print Figures and Parts That Fit Your Bed (Blender Bundle)\n\nBoth add-ons for one price. Splitting makes it fit on the bed. Click Joints Pro makes it move.\n\nClick Joints Pro: Rig in. Joints out. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print, and the Fit test strip tells you which gap fits your printer.\n\nClick Cuts: Pick your printer. Click once. Every part fits. Press Split to fit and Click Cuts plans every cut for you, so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces. Print the small fit test block first and you know which clearance fits your printer, so pins are not loose or stuck."
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Hard Ops / Boxcutter Ultimate Bundle ($37, 935 beoordelingen, letterlijk van Gumroad, curl 4 dec)",
+      "tekst": "Hard Ops / Boxcutter Ultimate Bundle (#b3d)\n\nWhat is this? (vid)\nThis is an addon/extension for Blender 3d.\nThis product contains both HardOps and Boxcutter in one easy to purchase bundle. The users tell the tale best.\nhopsCutter is always being updated.\nWhat is in here? Please check their respective pages for details on the product."
+    },
+    {
+      "naam": "Zen Bundle for Blender ($49, letterlijk van Gumroad, curl 4 dec)",
+      "tekst": "Zen Bundle for Blender\n\nAll four Zen add-ons in one place!\nZen UV: Zen UV is a professional toolset for creating UVs in Blender. It represents an intuitive system created by professionals and refined in real projects. Enjoy this experience with us!\nZen Sets: Zen Sets is an add-on for creating, managing, and visualizing native Vertex Groups, Face Maps and custom Zen Sets Groups based on Objects, Collections and Mesh Elements selection. Save the selection of Verts / Edges / Faces and Objects to bring it back whenever you want!"
+    },
+    {
+      "naam": "Blender Addon Bundle: Print It! ($5, letterlijk van Gumroad, curl 4 dec)",
+      "tekst": "Blender Addon Bundle: Print It!\n\nTurn Any Painted 3D Model (from AI Generated to Hand painted) into Multi-Material Object. Perfect for making Multicolored OBJ Files For 3D Printing. If using AI I would highly recommend remeshing into OBJ file with Quads."
+    }
+  ]
+}
