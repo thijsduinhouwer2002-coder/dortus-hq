@@ -53,7 +53,7 @@ I'd really like to hear from anyone here who prints figures: what's the most ann
 In case anyone here is making poseable figures or toys, a few things that decide whether a printed joint works, plus a free tool if you model in Blender.
 
 - Clearance depends on your machine, not the model. Gaps between 0.1 and 0.3 mm are typical for ball and pin joints, but nozzle, filament and print speed all shift it. Print a small gap test at the same settings you'll use for the figure.
-- Leave wall around every socket. Around 1.5 mm or more, or it can split when you press the ball in.
+- Leave wall around every socket. Around 1.5 mm or more, or the socket can split.
 - Check the bend range before you print. If an elbow hits the upper arm halfway, you want to know that in your 3D program, not after a ten hour print.
 - One file per part makes it easy to orient every part on its own in the slicer.
 
