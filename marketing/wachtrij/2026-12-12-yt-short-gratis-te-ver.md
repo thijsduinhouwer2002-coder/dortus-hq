@@ -1,0 +1,22 @@
+# Short gratis Click Joints: "What if it bends too far?", houten tekenpop, kogel in de knie (Good fit ±30°), echte sleep tot 45°, rode waaier "+15° past limit", terug tot 24°, dan Get Extensions > Click Joints (zonder stem, zonder link)
+
+- status: keuring Daan
+- kanaal: yt-short
+- soort: video
+- product: click-joints (gratis, Blender Extensions)
+- bestand: `marketing/wachtrij/2026-12-12-yt-short-gratis-te-ver.mp4` (1080x1920, 30/1, 960 beelden, 32,00 s; tijdstempels: 0 stappen buiten 1/30 s; GEZIEN met ffprobe)
+- geluid_check: GOED, gemiddeld -13,6 dB, piek -2,1 dB (GEZIEN)
+- plaatsen: voorstel za 12 dec (die dag staat geen geldige YouTube Short: tip-speling is vervallen); de hoofdchat kiest. Related video: 4-3l3MZZWPc (zoals #763 tot #785).
+- eerste beeld: `commercie/filmpjes/regisseur-54/eerste-beeld.jpg` (hele tekenpop in houtkleur van opzij, gekozen, paneel Click Joints, met de hookvraag; blinde test niet nodig voor Shorts, visie 1 dec kop "één keuring")
+- beeld: echte schermopname van Blender 5.3.0 met interface onder Xvfb 1080x1920, schoon profiel, in deze cloudsessie (do 3 dec ±04:30 NL). De opname installeert Click Joints **0.1.4** echt van extensions.blender.org via Edit > Preferences > Get Extensions (GEZIEN, film.json `versie [[0, 1, 4]]`). Figuur: STL van de houten tekenpop van Dortus (eigen werk, `studio/figuur_tekenpop.py`), één mesh zonder rig.
+- uitkomst (GEZIEN, film.json en paneel in beeld): echte klik op Place joint geeft 2 delen, "Good fit", "Bends ±30°", "Wall: 2.31 mm", "Clearance: 0.20 mm (measured)"; echte klik op Direction 135°, echte sleep aan Bend tot 28,9° (geen rood); tweede echte sleep tot 45 (de grens van de schuif): de add-on tekent de waaier rood met "+15° past limit"; echt inzoomen (Ctrl + middelste knop); echte sleep terug tot 23,7°: rood weg. Vangnet leeg.
+- Eerlijk over de opname: de 3D-cursor stond al in de knie met zijn Z naar de enkel; de figuur kreeg vooraf één materiaal "Wood" in houtkleur en de weergave staat op Solid, kleur volgens Material (de standaard van Blender); online toegang stond vooraf aan; het venster Preferences staat door het script op een vaste plek; de muiswijzer is op de echte plek getekend. In de film staat eerst de knie, dan de installatie (zelfde sessie, twee stukken). De gele loep (16 tot 19 s ongeveer) is een uitvergroting van hetzelfde opnamebeeld, alleen zolang de rode waaier groot in beeld is. De add-on kleurt ook 35 botsende vlakken rood, maar die zitten binnen de kogel en zijn niet te zien; daarom zegt de tekst "it shows red" en niet "the parts turn red". Nergens staat dat wij printten, dat iets klikt of dat het na het printen beweegt.
+- tekst in beeld (geen stem, Poppins ExtraBold): "What if it bends too far?" (0,0 s) / "First: a ball joint in the knee" (2,0) / "One click: Place joint" (4,37) / "Good fit: it bends ±30°" (5,2) / "Inside ±30°: nothing hits" (7,47) / "Now bend it past ±30°" (11,03) / "Past the limit, it shows red" (13,13) / "Back in range: no more red" (20,27) / "Free in Blender: Get Extensions" (22,87) / "Search "Click Joints"" (25,1) / "Click Install" (27,43)
+- "nothing hits": de add-on meet het bereik juist als de hoek tot waar deel A en B elkaar niet raken (beweeg.py: "Binnen de gemeten grens kan niets botsen"); in de proef 0 rode vlakken op 29°.
+- eindbeeld (laatste 2,5 s): "Click Joints", "FREE in Blender", gele knop "Get Extensions > Click Joints", "Edit > Preferences > Get Extensions"
+- muziek: "Deep Urban", Eugenio Mininni (Mixkit, https://assets.mixkit.co/music/623/623.mp3), vanaf 175,9 s. Licentie: Mixkit Stock Music Free License (DERDEN, https://mixkit.co/license/#musicFree)
+- stem: geen (zoals #747, #763 tot #785)
+- zelf bekeken (GEZIEN): eerste beeld groot, en 0; 1,5; 3; 4,6; 6; 8,5; 11,5; 12,8; 14; 16; 18; 18,5; 19,2; 19,6; 20; 20,3; 22; 24; 26; 28,5; 31 s. Rode waaier met "+15° past limit" leesbaar, groot in de loep; op 20,3 s Bend 24 zonder rood onder "Back in range".
+- titel (voorstel): "What if it bends too far? #blender #3dprinting"
+- beschrijving (voorstel): "Place a ball joint in Blender and see how far it bends before you print. Past the measured range, the bend range turns red. Free in Blender: Edit > Preferences > Get Extensions, search Click Joints. Every printer is different, so set the clearance for yours."
+- gemaakt_door: Regisseur (do 3 dec 2026 ±04:40 NL)
