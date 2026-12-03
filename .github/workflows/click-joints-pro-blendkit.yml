@@ -43,7 +43,8 @@ jobs:
       - name: Gratis zip en toetsen van 1.2.12 (zelfde commit)
         run: |
           mkdir -p /tmp/oud
-          git archive 06d47adfb7279363bd52d4dd6206cb0e2554596d producten/blender-gewrichten | tar -x -C /tmp/oud
+          # Knight.blend (CC0) hoort erbij: toetsen_elleboog_lijf.py leest hem via gids_stl_bron.py (5.x).
+          git archive 06d47adfb7279363bd52d4dd6206cb0e2554596d producten/blender-gewrichten commercie/filmpjes/monsters/blends/Knight.blend | tar -x -C /tmp/oud
           cd /tmp/oud/producten/blender-gewrichten
           bash e2e/maak_zip.sh
           # De toets zocht alleen modules op click_joints; de Blendkit-zip heet click_joints_pro.
