@@ -13,6 +13,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] Bambu-forum t/263637 geplaatst (Click Cuts, zonder links, nieuw account)
 - [x] Gumroad Click Cuts D-pen-beeld toegevoegd. Superhive volgt zodra Click Cuts daar niet meer Pending is (sinds 27 nov)
 - [x] Discord 2 geplaatst (Blend Hub, Cinderwing3D), 6 overgeslagen op regels
+- [x] Superhive-vraag over Click Cuts verstuurd (ja Thijs 09:51); antwoord lezen in Gmail
 - [ ] Plekken van de Verspreider zodra Daan ze keurde (#789, #793: BA t/1637109 pas morgen, Bambu morgen, want max 1 per community per dag)
 - [x] Blendkit Pro ingestuurd 08:30 ($19, wacht op validatie)
 - [ ] Bewijsbeeld Beeldmaker (#788) op Gumroad, Superhive, Blendkit zodra geslaagd en gekeurd
@@ -21,7 +22,6 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 
 ## Wacht op iets wat alleen Thijs kan (één bericht per dag, gebundeld)
 - Printables en Thingiverse vragen "is AI gebruikt?". Eerlijk is ja (de STL's en beelden zijn met code door ons gemaakt). Mag ik dat aanvinken, of laten we die twee pagina's privé? Liegen (nee) doen we niet.
-- Superhive: Click Cuts staat sinds 27 nov op Pending (zij zeggen 3 tot 5 dagen). Mag de hoofdchat via de Help-knop in het dashboard één korte vraag sturen ("Click Cuts has been pending since Nov 27, is anything missing?")?
 - MakerWorld publiceren: eist 3 echte printfoto's (concept 10924260 klaar)
 - itch.io account (alleen GitHub of wachtwoord)
 - BOOTH en CGTrader accounts (eigen gegevens, PayPal, ID)
