@@ -4,7 +4,7 @@ render (wat de add-on meldde), niet verzonnen.
 
     python3 opmaak.py <b-heel.png> <b-heel.json> <b-uit.png> <b-uit.json> <fontmap> <icoon.svg> <uitmap> <naam>
 
-Maakt <naam>-1920x1080.jpg en <naam>-1200x1200.jpg.
+Maakt <naam>-1920x1080.jpg en <naam>-1200x1200.jpg; met BW_21=1 alleen <naam>-2400x1200.jpg (Superhive, #806).
 """
 import json
 import os
@@ -332,7 +332,52 @@ def maak_vierkant():
     return bg
 
 
-for beeld, maat in ((maak_169(), "1920x1080"), (maak_vierkant(), "1200x1200")):
+def maak_21():
+    """#806: Superhive wil galerijbeelden in 2:1. Zelfde inhoud en tekst als maak_169, alles 1200/1080 groter; de extra
+    breedte gaat in de ruimte tussen de tekstkolom en de figuren, zodat niets wordt bijgesneden of nieuw beweerd."""
+    w, h = 2400, 1200
+    s = h / 1080
+    dx = 2400 - round(1920 * s)   # ruimte die overblijft; de figuren schuiven zoveel naar rechts
+
+    def q(v):
+        return round(v * s)
+    bg = achtergrond(w, h)
+    d = ImageDraw.Draw(bg)
+    ic = icoon(q(64))
+    bg.alpha_composite(ic, (q(90), q(84)))
+    d.text((q(172), q(116)), "Click Joints Pro  ·  Add-on for Blender", font=tekst(q(28), "SemiBold"), fill=ZACHT, anchor="lm")
+    d.text((q(86), q(210)), "One figure.", font=titel(q(86)), fill=CREME)
+    d.text((q(86), q(308)), f"{DELEN} printable parts.", font=titel(q(86)), fill=GOUD)
+    d.multiline_text((q(90), q(460)), f"Figure from rig cuts your rigged\ncharacter into {DELEN} parts with {GEW}\n"
+                     "joints, each with a measured\nbend range.", font=tekst(q(32)), fill=ZACHT, spacing=q(14))
+    y = q(680)
+    pil(d, q(90), y, f"Elbow: stops at {ELLE_STOP:.0f}°", tekst(q(26), "SemiBold"))
+    pil(d, q(90), y + q(66), f"Knee: bends 0° to {KNIE_STOP}°", tekst(q(26), "SemiBold"))
+    d.text((q(90), q(1000)), "Rendered in Blender with the add-on's own joints.", font=tekst(q(22)), fill=(150, 136, 168))
+    fh, kh, bh = figuur(HEEL, q(1010), q(640))
+    fu, ku, bu = figuur(UITR, q(1010), q(430))
+    onder = q(925)
+    xh, xu = q(1120) + dx, q(1650) + dx
+    px, py = plek(fh, xh, onder, bh, kh)
+    pl = boog_lijnen(bg, px, py, fh.width, fh.height, s)
+    plak(bg, fh, xh, onder, bh, kh)
+    plak(bg, fu, xu, onder, bu, ku)
+    d = ImageDraw.Draw(bg)
+    boog_getallen_r5(d, pl, s)
+    if KNIE:
+        knie_inzet(bg, q(178), q(898), q(88), s, False)
+        d = ImageDraw.Draw(bg)
+    onderschrift(d, xh, q(975), "POSED", f"knee at {KNIE_POSE:.0f}°", s)
+    onderschrift(d, xu, q(975), "TAKEN APART", f"{DELEN} parts, {GEW} joints", s)
+    return bg
+
+
+if os.environ.get("BW_21") == "1":   # alleen het 2:1-beeld (#806), de andere maten blijven zoals Daan ze keurde
+    assert R6 and R3 and "boog_lijnen" in hj
+    BEELDEN = ((maak_21(), "2400x1200"),)
+else:
+    BEELDEN = ((maak_169(), "1920x1080"), (maak_vierkant(), "1200x1200"))
+for beeld, maat in BEELDEN:
     pad = os.path.join(UIT, f"{NAAM}-{maat}.jpg")
     beeld.convert("RGB").save(pad, quality=92)
     print(pad, "boog: hoek nul tot pose in het beeld", hj.get("_boog_beeldhoek"))

@@ -276,3 +276,6 @@ Uitslag #739 r1: NIET GESLAAGD, Gemini 2,5 (plek 3 en 2, uitslag 0956): "show a 
 
 ## 3 dec 2026 ±13:55 NL, Beeldmaker (eigen log)
 #788 r6: Daans moet 3 (#801) gedaan, onderschrift POSED nu "knee at 95°", beeld verder gelijk aan r5 (opnieuw gerenderd, Blender 5.3.0 lokaal). `ontwerp/pro-bewijsbeeld/beelden/bewijs-r6-*`. Nakeuring van die ene regel: #803. Volgende: Daans ja = klaar om te plakken als galerijbeeld achteraan en #788 dicht.
+
+## 3 dec 2026 ±16:10 NL, Beeldmaker (eigen log)
+#788 dicht (Daan ja 8 in #803; 1920x1080 staat al op Gumroad). #806: `ontwerp/pro-bewijsbeeld/beelden/bewijs-r6-2400x1200.jpg` voor Superhive, zelfde inhoud, opmaak breder (`BW_21=1` in `bron/opmaak.py`). Nakeuring opmaak bij Daan. Volgende: Daans ja = klaar om te plakken en #806 dicht.

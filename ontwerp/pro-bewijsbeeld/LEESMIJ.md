@@ -63,3 +63,8 @@ Ronde 4, maar het figuur in elkaar weer schuiner van voren (camera 65°, r2 die 
 Alleen Daans moet 3 uit #801: onderschrift POSED is nu "knee at 95°" (de elleboog leest niet als hoek; de 140° staat al in de pil). Beeld verder gelijk aan r5: opnieuw gerenderd met dezelfde instellingen, Pro-zip van main (1.2.12), delen, gewrichten en pose gelijk aan `b-heel-r5.json` (GEZIEN). Galerijbeeld achteraan, nooit hoofdbeeld (besluit hoofdchat 3 dec 10:39); geen nieuwe blinde test.
 
     BW_R6=1 python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py ... ontwerp/pro-bewijsbeeld/beelden bewijs-r6 <uit>/b-knie.png
+
+## Ronde 6 in 2:1 (`beelden/bewijs-r6-2400x1200.jpg`, 3 dec ±16:05, #806)
+Superhive wil 2:1. Zelfde inhoud en tekst als `bewijs-r6-1920x1080.jpg`, alles 1200/1080 groter; de 267 px extra breedte zit tussen de tekstkolom en de figuren (de hand raakt de titel nu niet meer). Opnieuw gerenderd met de r6-instellingen (Blender 5.3.0 lokaal, Pro-zip 1.2.12 van main); delen 10, gewrichten 9, pose en boog gelijk aan `b-heel-r5.json` (GEZIEN). Geen blinde test (galerijbeeld achteraan, besluit 3 dec 10:39).
+
+    BW_R6=1 BW_21=1 python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py <uit>/b-heel.png <uit>/b-heel.json <uit>/b-uit.png <uit>/b-uit.json <fontmap> ontwerp/click-joints/bron/icoon.svg ontwerp/pro-bewijsbeeld/beelden bewijs-r6 <uit>/b-knie.png
