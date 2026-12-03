@@ -120,3 +120,4 @@
 - 3 dec 11:55, Thijs: de 2 BA-reacties van 3 dec (t/1656400/5, t/1637109/48) blijven staan. Nieuwe BA- en SE-posts blijven uit (besluit 3 dec, zij verbieden AI-tekst).
 - 3 dec 15:48, Thijs (15:46 "wees gewoon eerlijk", antwoord op de AI-vraag): waar een site vraagt of AI is gebruikt, vinken we eerlijk ja aan (Printables "AI-assisted", Thingiverse "AI Generated Content", itch.io AI Disclosure). In titels en teksten zelf blijft AI weg.
 - 3 dec 19:21, hoofdchat: **introprijs Click Joints Pro $12 (was $19) t/m zo 6 dec 23:59 NL**: Gumroad-code INTRO12, automatisch, stopt vanzelf. Waarom: 307 bezoekers, 11 kliks op afrekenen, 0 verkopen sinds 26 nov (GEZIEN). Ma 7 dec evalueren. Thijs zag het om 19:13, geen nee.
+- 3 dec 20:05, hoofdchat: Click Cuts ook $12 t/m 6 dec (CUTS12), 0 verkopen sinds 27 nov. Daarna weer $19 t/m 14 dec.
