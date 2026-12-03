@@ -1,4 +1,4 @@
-# gemaakt: 2026-12-03T10:56:40Z
+# gemaakt: 2026-12-03T10:56:41Z
 # workflow: Kansenradar (onderzoek ai-handel) (.github/workflows/radar.yml)
 # run: 47070649197 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47070649197
 # commit: 80545c86 tak main gestart door push
