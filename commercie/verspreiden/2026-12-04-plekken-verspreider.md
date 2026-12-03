@@ -27,7 +27,7 @@ Vandaag doorzocht met curl (Discourse `search.json`, `after:2026-11-18`, ±60 zo
 - **Tekst (Engels):**
 
 ```
-I've been working on joints for poseable printed figures for a while, and the same handful of things decide almost every time whether a joint holds a pose or ends up loose or snapped. Sharing them here in case it saves someone a few reprints.
+I've been building a joint tool for poseable printed figures, and the same handful of things keep coming up in every thread about joints that end up loose or snapped. Sharing them here in case it saves someone a few reprints.
 
 1. Clearance is per printer, not per model. The gap that turns smoothly without wobble is often somewhere between 0.1 and 0.3 mm, and it changes with nozzle, filament and even print speed. Print a small test with a few gaps first and take the one that moves but doesn't flop.
 
@@ -49,7 +49,7 @@ Free clearance test with ball joints from 0.10 to 0.30 mm: https://www.printable
 Happy to answer questions about any of this.
 ```
 
-- **Herkomst:** "0.1 and 0.3 mm" komt van onze eigen teststrip (0.10 tot 0.30 mm, Printables 1929497). "1.5 mm or more" en "bend of every ball joint in degrees" van de Extensions-pagina. Bigger joints, plat printen en buigbereik vooraf checken zijn algemene kennis, geen eigen printervaring; "I've been working on joints" gaat over het ontwerpen van de add-on, niet over printen. "90 degrees" is een voorbeeld, geen meting (GOK). "hinges that stop where the rig stops" staat op Gumroad Pro ("a hinge at every elbow and knee that stops where your rig stops", GEZIEN).
+- **Herkomst:** "0.1 and 0.3 mm" komt van onze eigen teststrip (0.10 tot 0.30 mm, Printables 1929497). "1.5 mm or more" en "bend of every ball joint in degrees" van de Extensions-pagina. Bigger joints, plat printen en buigbereik vooraf checken zijn algemene kennis, geen eigen printervaring; "I've been building a joint tool" gaat over het ontwerpen van de add-on, niet over printen (eerste alinea vervangen volgens Daan #805, moet). "90 degrees" is een voorbeeld, geen meting (GOK). "hinges that stop where the rig stops" staat op Gumroad Pro ("a hinge at every elbow and knee that stops where your rig stops", GEZIEN).
 - **Meten:** weergaven en reacties in de draad (hoofdchat), Extensions-downloads Click Joints voor en na.
 
 ---
