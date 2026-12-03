@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "Want 3MF files instead of STL?", houten tekenpop, kogel in de knie (Good fit ±30°), onderbeen 29° naar achteren, echte klik op 3MF, Export 3MF, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: klaar om te plaatsen. Daan ja 8 op r2 (#785), met de voorwaarde de lege loep weg te halen zonder nieuwe keuring; gedaan do 3 dec ±03:30 NL (zie loep hieronder)
+- status: ingepland (YouTube Studio, vr 4 dec 18:00, tweede Short van de dag; ">" vervangen door komma's; nog zonder related video; hoofdchat 3 dec 06:10)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)
