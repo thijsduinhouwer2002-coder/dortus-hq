@@ -1,6 +1,6 @@
 # Blender hinge for 3D printing, with an end stop (zoekvraag-video 2)
 
-- status: ingepland
+- status: geplaatst
 - kanaal: yt-lang
 - soort: video
 - product: click-joints-pro
@@ -77,3 +77,7 @@ Click Joints Pro, a hinge with an end stop for 3D printing in Blender: https://d
 - ingepland: 22 nov 2026 20:15 NL, Metricool-nummer 437867758, moment 2026-12-03 17:00 NL, status PENDING (GEZIEN createScheduledPost). Keuring groen Roep-Keurder commit c71ce042. Techniek: media GET 206 (HEAD 401 op de opslagserver), geen < of >, geen Gumroad, https://dortus.com/yt/ op regel 1 en in de eerste reactie.
 - gelezen: 24 nov 2026 20:15 NL: hoofdchat paste de tekst aan op 24 nov 17:51 (Fit test-zin), Metricool-nummer nu 440578360, moment ongewijzigd, PENDING, geen draft (GEZIEN getScheduledPosts).
 - gewisseld: 30 nov 2026 20:15 NL door Roep-Maker: bestand nu youtube-zoek-2 (zonder de verboden zin in beeld, Daan ja #672) en thumbnail zoek-scharnier-a-1280x720.jpg erbij (blinde test GESLAAGD, Daan ja). Metricool-nummer was 440578360, nu 448296730; tekst, titel, eerste reactie en moment ongewijzigd; PENDING (GEZIEN updateScheduledPost). Media GET 206, thumbnail 200 (curl).
+- gelezen: 3 dec 2026 20:15 NL, Metricool 448296730 status PUBLISHED (GEZIEN getScheduledPosts)
+- adres: https://www.youtube.com/watch?v=22MkDDqF-9M
+- handle klopt: ja (@Dortusapps, Metricool publicUrl; RSS gaf deze ronde geen antwoord)
+- cijfers: nog niet gelezen (RSS onbereikbaar 20:15)

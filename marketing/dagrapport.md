@@ -121,3 +121,13 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - quotum december: 1 lange video geplaatst, 1 ingepland (do 3 dec 17:00, 448296730, PENDING); over volgens het plan: TikTok 14, lang 2, reserve 2.
 - wachtrij: groen voor Metricool 0, oranje 0. Klaar na keuring: 6 TikTok-hooks en de TikToks van 2 tot 14 dec.
 - stopregel: TikTok telt vanaf ma 14 dec (Thijs 30 nov); beste TikTok 306 weergaven. Geldklok: laatste betaalde verkoop van Pro 22 nov, dag 9 van 14 zonder betaalde verkoop.
+
+### do 3 dec 2026 NL
+- uitgegaan vandaag via Metricool: lange video "Blender hinge for 3D printing: a hinge with an end stop", https://www.youtube.com/watch?v=22MkDDqF-9M (448296730, PUBLISHED 17:00, GEZIEN getScheduledPosts 20:15). Shorts via YouTube Studio: zie `commercie/geplaatst.md` (hoofdchat).
+- cijfers: weergaven van de lange video's niet gelezen (RSS gaf om 20:15 weer geen antwoord). Scorebord 3 dec 06:35 UTC (GEZIEN): sale-Short zvXOQ5GpgF4 1.328. Kijktijd niet gelezen.
+- geld: Gumroad Pro 3 verkopen in totaal, $19 omzet (scorebord 06:35 UTC, GEZIEN); daarna vanavond 19:36 een Pro-verkoop van $12 met INTRO12 (GEZIEN door de hoofdchat, `commercie/geplaatst.md`). Bezoeken dortus.com/tt en dortus.com/yt: niet gemeten.
+- ingepland deze ronde: 11 TikToks, elke dag 18:00 van vr 4 t/m ma 14 dec (Metricool 453075743 t/m 453076500, PENDING, GEZIEN). Groen via het Oranje-besluit van de hoofdchat (3 dec 17:43). Pro-TikToks met dortus.com/tt: 4, 6, 9, 11, 13 dec. Click Cuts-TikToks verwijzen naar dortus.com/click-cuts en de gratis-TikToks naar Get Extensions, zonder /tt: zo gekeurd door Daan en groen gezet door de hoofdchat, dus ingepland. Draw cut (eigen moment 2 dec) staat op 12 dec, gratis get-extensions (3 dec) op 14 dec.
+- niet ingepland: `2026-12-12-tiktok-ebb-dieren.md`: de film (release regisseur-25) geeft 401 met curl -sIL, en Ebb is geen Click Joints. Blijft groen staan; de hoofdchat kan de film openbaar zetten of hem schrappen.
+- quotum december (GEZIEN getScheduledPosts plus deze ronde): lang 2 geplaatst, TikTok 11 ingepland. Over: TikTok 3, lang 2, reserve 2.
+- wachtrij: groen 1 (Ebb, media 401). Lange video's: geen groene; 1.2-update en Cuts split-stil wachten op keuring.
+- stopregel: TikTok telt vanaf ma 14 dec; beste TikTok 306 weergaven (GEZIEN 30 nov). Geldklok: Pro-verkoop vandaag 19:36, klok terug op 0.

@@ -1,6 +1,6 @@
 # TikTok zo 13 dec: pro-rig-export
 
-- status: groen
+- status: ingepland
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -29,6 +29,7 @@ Rigged character? One click adds the joints, Export STL gives one file per part.
 
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
+- ingepland: 3 dec 2026 20:16 NL door Roep-Maker, Metricool-nummer 453076432, moment 2026-12-13 18:00 NL, status PENDING (GEZIEN createScheduledPost). Groen via ## Oranje-besluit hoofdchat 3 dec 17:43. Techniek: media 200 (curl -sIL), geen < of >, geen Gumroad, geen https, geen eerste reactie, isAigc false. TikTok-titel (verplicht in Metricool) = eerste zin van de tekst.
 
 ## Oranje-besluit
 - hoofdchat, do 3 dec 17:43: groen, Daan keurde dit concept al (en Pro 1.2.12 staat in de winkel); TikTok staat aan sinds Thijs 30 nov 20:56, maar de Maker plant alleen status groen in, dus deze stonden stil.

@@ -214,3 +214,15 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - do 3 dec 19:36 NL: **Pro-verkoop $12** op Gumroad (Personal, code INTRO12, verwijzer: Gumroad-profiel), 16 minuten na de introprijs (GEZIEN mail van Gumroad; koper staat bij Thijs). Eerste verkoop sinds 26 nov.
 - do 3 dec 19:57 hoofdchat: Click Cuts introprijs $12 (was $19) t/m zo 6 dec, code CUTS12 automatisch op Gumroad (GEZIEN op de pagina: $19 doorgestreept, $12, aftelklok). Zelfde hefboom als Pro: Click Cuts had 0 verkopen sinds 27 nov (GEZIEN Meter).
 - do 3 dec 20:03 hoofdchat: **itch.io Click Joints Pro live**: https://thijs-dortus.itch.io/click-joints-pro ($19, Buy Now, zip 1.2.12, omslag, 4 schermen; GEZIEN 'PUBLISHED'), na de uitbetaling van Thijs. itch-sale 'Intro week' 37% ($11.97) van 3 dec 20:15 t/m 6 dec 23:59 NL (https://itch.io/s/229399/intro-week), gelijk aan INTRO12 op Gumroad. Gratis itch-pagina linkt nu naar Pro op itch.io.
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453075743, moment 2026-12-04 18:00 NL, `marketing/wachtrij/2026-12-04-tiktok-pro-stl-knie.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453075846, moment 2026-12-05 18:00 NL, `marketing/wachtrij/2026-12-05-tiktok-cuts-fittest.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453075903, moment 2026-12-06 18:00 NL, `marketing/wachtrij/2026-12-06-tiktok-pro-een-knop.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453075999, moment 2026-12-07 18:00 NL, `marketing/wachtrij/2026-12-07-tiktok-gratis-stl-knie.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453076059, moment 2026-12-08 18:00 NL, `marketing/wachtrij/2026-12-08-tiktok-cuts-bed.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453076110, moment 2026-12-09 18:00 NL, `marketing/wachtrij/2026-12-09-tiktok-pro-mixamo.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453076165, moment 2026-12-10 18:00 NL, `marketing/wachtrij/2026-12-10-tiktok-cuts-paard.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453076237, moment 2026-12-11 18:00 NL, `marketing/wachtrij/2026-12-11-tiktok-pro-eindstop.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453076333, moment 2026-12-12 18:00 NL, `marketing/wachtrij/2026-12-02-tiktok-cuts-draw-cut.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453076432, moment 2026-12-13 18:00 NL, `marketing/wachtrij/2026-12-13-tiktok-pro-rig-export.md`
+- 3 dec 2026 20:16 NL, Roep-Maker: TikTok @dortusstudio ingepland, Metricool 453076500, moment 2026-12-14 18:00 NL, `marketing/wachtrij/2026-12-03-tiktok-gratis-get-extensions.md`
+- 3 dec 2026 17:00 NL, Roep-Maker teruggelezen: lange YouTube PUBLISHED, Metricool 448296730, https://www.youtube.com/watch?v=22MkDDqF-9M
