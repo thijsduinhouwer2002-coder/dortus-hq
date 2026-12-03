@@ -11,7 +11,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [ ] Dummy 13 gewrichtenset op Printables en Thingiverse, na Daan #792 (plak-printables.md, plak-thingiverse.md)
 - [ ] Blender Artists eigen draad (plak-blender-artists.md), vanaf ±14:00 (niet vlak na de hulpreactie)
 - [ ] Plekken van de Verspreider zodra Daan ze keurde (#789)
-- [ ] Blendkit Pro zodra Bram de zip met eigen id heeft (#767); concept staat al
+- [x] Blendkit Pro ingestuurd 08:30 ($19, wacht op validatie)
 - [ ] Bewijsbeeld Beeldmaker (#788) op Gumroad, Superhive, Blendkit zodra geslaagd en gekeurd
 - [ ] YouTube-reacties (alles beantwoord om 07:50)
 - [x] Shorts t/m zo 6 dec: elke dag 2 ingepland. Voorraad gekeurd: heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
