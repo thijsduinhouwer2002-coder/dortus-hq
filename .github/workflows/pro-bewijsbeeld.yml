@@ -3,7 +3,7 @@ name: Pro bewijsbeeld (heel figuur in elkaar en uit elkaar, #788)
 # 3 dec 2026, Beeldmaker (#788): de houten tekenpop (eigen werk, commercie/filmpjes/studio/figuur_tekenpop.py), de echte
 # knop Figure from rig van Click Joints Pro (zip van deze commit), gepost met de schuif en de kogels van de add-on, met
 # de gradenboog van de add-on (scharnier_boog.vorm) bij de linkerknie. Twee renders met doorzichtige achtergrond:
-# heel (in elkaar, rennend) en uit (uit elkaar). De opmaak (titel, tekst) doet ontwerp/pro-bewijsbeeld/bron/opmaak.py.
+# heel (in elkaar, rennend) en uit (uit elkaar). Sinds ronde 2 het aangeklede MakeHuman-figuur (CC0, BW_FIGUUR=mens). De opmaak (titel, tekst) doet ontwerp/pro-bewijsbeeld/bron/opmaak.py.
 # Alles in release pro-bewijsbeeld-1. Niets wordt geplaatst, niets kost geld.
 on:
   push:
@@ -41,7 +41,8 @@ jobs:
       - name: Render ${{ matrix.shot }}
         env:
           SHOT: ${{ matrix.shot }}
-          BW_HOEK: "70"
+          BW_HOEK: "55"
+          BW_FIGUUR: mens
           BLENDER_USER_RESOURCES: /tmp/cj
           BLENDER_USER_CONFIG: /tmp/cj/config
           BLENDER_USER_EXTENSIONS: /tmp/cj/extensions

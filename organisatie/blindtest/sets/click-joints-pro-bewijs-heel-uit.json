@@ -1,14 +1,14 @@
 {
-  "titel": "Click Joints Pro, bewijsbeeld: één heel figuur in elkaar in een pose (elleboog op de eindstop, knie met gradenboog) en uit elkaar in 10 delen (issue #788), ronde 1",
+  "titel": "Click Joints Pro, bewijsbeeld: één heel figuur in elkaar in een pose (elleboog op de eindstop, knie met gradenboog) en uit elkaar in 10 delen (issue #788), ronde 2 (r1 NIET GESLAAGD Gemini 4,0: houten pop te algemeen, toon een echt personage; nu het aangeklede MakeHuman-figuur, CC0)",
   "rol": "You design figures and action figures in Blender to 3D print at home. You are browsing the Superhive (Blender Market) store for an add-on that helps you turn your models into printable parts. You are now looking at the gallery images on the product pages to see what each add-on really does.",
   "ons": [
     {
-      "naam": "houten pop in elkaar in een renpose met gradenboog bij de knie, naast dezelfde pop uit elkaar in 10 delen (16:9)",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r1-1920x1080.jpg"
+      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar in een renpose met gradenboog bij de knie, naast hetzelfde personage uit elkaar in 10 delen (16:9)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r2-1920x1080.jpg"
     },
     {
-      "naam": "houten pop in elkaar in een renpose met gradenboog bij de knie, naast dezelfde pop uit elkaar in 10 delen (vierkant)",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r1-1200x1200.jpg"
+      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar in een renpose met gradenboog bij de knie, naast hetzelfde personage uit elkaar in 10 delen (vierkant)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r2-1200x1200.jpg"
     }
   ],
   "concurrenten": [

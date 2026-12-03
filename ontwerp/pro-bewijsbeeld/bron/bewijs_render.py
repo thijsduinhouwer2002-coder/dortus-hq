@@ -26,7 +26,12 @@ STUDIO = os.path.abspath(os.path.join(HIER, "..", "..", "..", "commercie", "film
 os.environ.setdefault("STUDIO_DIR", STUDIO)
 sys.path.insert(0, STUDIO)
 import figuur_laden as FL  # noqa: E402
+import figuur_robot as R  # noqa: E402
 import figuur_tekenpop as T  # noqa: E402
+
+FIGUUR = os.environ.get("BW_FIGUUR", "tekenpop")   # "mens": MakeHuman base (CC0 1.0), aangekleed (ronde 2)
+if FIGUUR == "mens":
+    os.environ.setdefault("CJ_HALS", "rond")
 
 PRO = os.path.abspath(os.path.join(HIER, "..", "..", "click-joints-pro-v2", "bron", "pro_beelden.py"))
 M = {"__name__": "pro_beelden", "__file__": PRO}
@@ -35,7 +40,8 @@ assert "\nmain()\n" in _bron
 exec(compile(_bron.replace("\nmain()\n", "\n"), PRO, "exec"), M)   # noqa: S102 (eigen code uit de repo)
 SHOT, UIT, STIJL = M["SHOT"], M["UIT"], M["STIJL"]
 meting = M["meting"]
-meting["figuur"] = "tekenpop (zelf gemaakt)"
+meting["figuur"] = ("MakeHuman base mesh (CC0 1.0, commercie/filmpjes/studio/modellen/makehuman-base-LICENTIE.md), "
+                   "aangekleed door figuur_laden.py") if FIGUUR == "mens" else "tekenpop (zelf gemaakt)"
 VOOR, ACHTER = Vector((0, -1, 0)), Vector((0, 1, 0))
 # Rennen: rechterarm tot de eindstop van de elleboog, linkerbeen naar achteren met de knie ver gebogen.
 SCHARNIER = {"Right elbow": 140.0, "Left elbow": 55.0,
@@ -52,8 +58,46 @@ def log(*a):
 def figuur():
     if "figuur_uit_rig" not in dir(bpy.ops.click_joints):
         bpy.ops.extensions.package_install_files(filepath=M["ZIP"], repo="user_default", enable_on_install=True)
-    arm, ob, _p = FL.laad_figuur("tekenpop", M["H"])
+    arm, ob, _p = FL.laad_figuur(FIGUUR, M["H"])
     return arm, ob
+
+
+def goud_gewrichten(delen):
+    """Mens: de vlakken die de add-on aan een gewricht maakte (donker of zonder kleur) dicht bij dat gewricht goud,
+    zoals ontwerp/pro-hoofdbeeld-robot/bron/hoofdbeeld.py. Alleen kleur, geen vorm. In rusthouding."""
+    goud = bpy.data.materials.new("bw_goud")
+    goud.use_nodes = True
+    b = next(n for n in goud.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (1.0, 0.48, 0.04, 1)
+    b.inputs["Roughness"].default_value = 0.28
+    b.inputs["Metallic"].default_value = 0.55
+    zones = {}
+    for o in bpy.context.scene.objects:
+        n = o.get("cj_naam")
+        if not n or n in zones or not o.get("cj_figuur"):
+            continue
+        if o.get("cj_soort") == "KOGEL" and "cj_centrum" in o:
+            zones[n] = (Vector(o["cj_centrum"]), float(o["cj_kogel_r"]) * 1.25)
+        elif o.get("cj_soort") == "SCHARNIER" and "cj_scharnier_punt" in o:
+            zones[n] = (Vector(o["cj_scharnier_punt"]),
+                        max(float(o.get("cj_breedte", 8)) * 0.85, float(o.get("cj_knokkel_r", 2)) * 4.5))
+    teller = 0
+    for o in delen:
+        # de kleuren die de add-on op het gewricht zet (Click Joints Good fit en co.) worden goud
+        for i, m in enumerate(o.data.materials):
+            if m is not None and m.name.startswith("Click Joints"):
+                o.data.materials[i] = goud
+        mats = list(o.data.materials)
+        donker = {i for i, m in enumerate(mats) if m is None or m.name in ("toy_donker", "studio_gewricht")
+                  or m.name.startswith("Click Joints")}
+        o.data.materials.append(goud)
+        gi = len(o.data.materials) - 1
+        mw = o.matrix_world
+        for p in o.data.polygons:
+            if p.material_index in donker and any((mw @ p.center - c).length < r for c, r in zones.values()):
+                p.material_index = gi
+                teller += 1
+    meting["goud_vlakken"] = teller
 
 
 def mat_licht(naam, kleur, kracht):
@@ -156,7 +200,11 @@ def main():
     arm, ob = figuur()
     naam, delen = M["maak_gewrichten"](arm, ob)
     meting["aantal_gewrichten"] = len(meting.get("gewrichten", []))
-    T.materialen(delen, rand_mm=0.35)
+    if FIGUUR == "mens":
+        R.kleur_herstel(delen)
+        goud_gewrichten(delen)
+    else:
+        T.materialen(delen, rand_mm=0.35)
     inst = bpy.context.scene.click_joints
     try:
         bpy.context.window_manager.cj_scharnier_boog = False

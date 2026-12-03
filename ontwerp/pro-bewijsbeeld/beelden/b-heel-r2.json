@@ -1,0 +1,115 @@
+{
+ "stijl": "b",
+ "shot": "heel",
+ "figuur": "MakeHuman base mesh (CC0 1.0, commercie/filmpjes/studio/modellen/makehuman-base-LICENTIE.md), aangekleed door figuur_laden.py",
+ "uitslag": "{'FINISHED'}",
+ "gewrichten": [
+  "Left elbow · Hinge · 0–140° · from rig",
+  "Right elbow · Hinge · 0–140° · mirror",
+  "Left knee · Hinge · 0–120° · from rig",
+  "Right knee · Hinge · 0–120° · mirror",
+  "Neck · Ball · ±20° · preset",
+  "Left shoulder · Ball · ±20° · preset",
+  "Right shoulder · Ball · ±20° · preset",
+  "Left hip · Ball · ±20° · preset",
+  "Right hip · Ball · ±20° · preset"
+ ],
+ "delen": 10,
+ "aantal_gewrichten": 9,
+ "goud_vlakken": 145,
+ "pose": {
+  "Right elbow": [
+   140.0,
+   140.0
+  ],
+  "Left elbow": [
+   55.0,
+   140.0
+  ],
+  "Left knee": [
+   95.0,
+   119.96
+  ],
+  "Right knee": [
+   18.0,
+   120.0
+  ]
+ },
+ "kogels": {
+  "Right shoulder": [
+   30.0,
+   7,
+   0.0
+  ],
+  "Left shoulder": [
+   30.0,
+   3,
+   0.0
+  ],
+  "Left hip": [
+   25.0,
+   3,
+   0.0
+  ],
+  "Right hip": [
+   25.0,
+   7,
+   0.0
+  ],
+  "Neck": [
+   6.0,
+   5,
+   0.0
+  ]
+ },
+ "uit_elkaar_keer": 0.0,
+ "ouders": {
+  "Left elbow": "Figuur_gesloten_A_A_A_A_A_B",
+  "Right elbow": "Figuur_gesloten_A_A_A_A_A_A_B",
+  "Left knee": "Figuur_gesloten_A_A_A_A_A_A_A_B",
+  "Right knee": "Figuur_gesloten_A_A_A_A_A_A_A_A_B",
+  "Neck": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Left shoulder": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Right shoulder": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Left hip": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Right hip": "Figuur_gesloten_A_A_A_A_A_A_A_A_A"
+ },
+ "boog_drager": "Figuur_gesloten_A_A_B",
+ "boog_schuif_mm": 9.28,
+ "boog_spiegel": true,
+ "boog_hoek_pose_lijn_tot_dijbeen": 12.7,
+ "boog": {
+  "getal": 120,
+  "pose": 95.0,
+  "straal_mm": 15.58
+ },
+ "boog_beeld": {
+  "centrum": [
+   0.5983,
+   0.7354
+  ],
+  "label_0": [
+   0.5352,
+   0.7944
+  ],
+  "label": [
+   0.582,
+   0.6553
+  ],
+  "pose_eind": [
+   0.5529,
+   0.6756
+  ]
+ },
+ "objecten": [
+  "Left elbow",
+  "Left hip",
+  "Left knee",
+  "Left shoulder",
+  "Neck",
+  "Right elbow",
+  "Right hip",
+  "Right knee",
+  "Right shoulder"
+ ]
+}

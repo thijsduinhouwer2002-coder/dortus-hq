@@ -55,10 +55,13 @@ def achtergrond(w, h):
     return Image.composite(Image.new("RGB", (w, h), (22, 15, 29)), bg, vl).convert("RGBA")
 
 
-def figuur(pad, hoogte):
+def figuur(pad, hoogte, maxb=None):
+    """Render op maat: hoogte van het hele renderbeeld, maar het zichtbare figuur nooit breder dan maxb."""
     im = Image.open(pad).convert("RGBA")
     box = im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
     k = hoogte / im.height
+    if maxb and (box[2] - box[0]) * k > maxb:
+        k = maxb / (box[2] - box[0])
     return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), k, box
 
 
@@ -139,15 +142,15 @@ def maak_169():
     pil(d, 90, y + 66, f"Knee: bends 0° to {KNIE_STOP}°", tekst(26, "SemiBold"))
     d.text((90, 1000), "Rendered in Blender with the add-on's own joints.", font=tekst(22), fill=(150, 136, 168))
     # figuren
-    fh, kh, bh = figuur(HEEL, 1010)
-    fu, ku, bu = figuur(UITR, 1010)
+    fh, kh, bh = figuur(HEEL, 1010, 640)
+    fu, ku, bu = figuur(UITR, 1010, 430)
     onder = 925
     hx, hy = plak(bg, fh, 1120, onder, bh, kh)
-    plak(bg, fu, 1665, onder, bu, ku)
+    plak(bg, fu, 1650, onder, bu, ku)
     d = ImageDraw.Draw(bg)
     boog_labels(d, hx, hy, fh.width, fh.height, 1.0)
     onderschrift(d, 1120, 975, "POSED", "elbow at its stop, knee at " + f"{KNIE_POSE:.0f}°", 1.0)
-    onderschrift(d, 1665, 975, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 1.0)
+    onderschrift(d, 1650, 975, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 1.0)
     return bg
 
 
@@ -161,8 +164,8 @@ def maak_vierkant():
     d.text((60, 140), "One figure.", font=titel(84), fill=CREME)
     d.text((60, 234), f"{DELEN} printable parts.", font=titel(84), fill=GOUD)
     d.text((64, 352), f"Figure from rig: {GEW} joints, each with a measured bend range.", font=tekst(28), fill=ZACHT)
-    fh, kh, bh = figuur(HEEL, 760)
-    fu, ku, bu = figuur(UITR, 760)
+    fh, kh, bh = figuur(HEEL, 760, 520)
+    fu, ku, bu = figuur(UITR, 760, 440)
     onder = 1090
     hx, hy = plak(bg, fh, 330, onder, bh, kh)
     plak(bg, fu, 880, onder, bu, ku)

@@ -19,3 +19,12 @@ Opnieuw maken (Blender 5.3.0):
 De workflow `.github/workflows/pro-bewijsbeeld.yml` rendert dezelfde twee shots op 64 samples in release pro-bewijsbeeld-1.
 
 Blinde test: set `organisatie/blindtest/sets/click-joints-pro-bewijs-heel-uit.json` (Cleave, CatPin, Split 3D Print, zelfde als de eerdere Pro-galerijbeelden).
+
+**Uitslag ronde 1 (3 dec 07:04):** beide NIET GESLAAGD, Gemini plek 4 en 4 (`organisatie/blindtest/uitslag/click-joints-pro-bewijs-heel-uit-2026-12-03-0704.md`). Alle vier de zinnen: een houten tekenpop is te algemeen, toon een echt personage ("an actual organic action figure").
+
+## Ronde 2 (`beelden/bewijs-r2-1920x1080.jpg`, `beelden/bewijs-r2-1200x1200.jpg`, 3 dec ±07:20)
+Zelfde opzet en script, nu met het aangeklede MakeHuman-figuur (CC0 1.0, `commercie/filmpjes/studio/modellen/makehuman-base-LICENTIE.md`; zelfde figuur als `delen-mens`, dat GESLAAGD was). `BW_FIGUUR=mens` in `bron/bewijs_render.py`: de kleuren die de add-on op de gewrichten zet worden goud. De add-on meldde weer 9 gewrichten en 10 delen, ellebogen 0 tot 140°, knieën 0 tot 120°, kogels ±20° (GEZIEN, `beelden/b-heel-r2.json`). Pose: rechterelleboog 140° (stop), linkerknie 95°; pose-lijn van de boog 12,7° naast het midden van het dijbeen (GEZIEN). Camera 55° (`BW_HOEK=55`). Uit elkaar: figuur hooguit 430 px breed zodat de handen in beeld blijven.
+
+    BW_FIGUUR=mens BW_HOEK=55 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b heel 48 100
+    BW_FIGUUR=mens blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b uit 48 100
+    python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py <uit>/b-heel.png <uit>/b-heel.json <uit>/b-uit.png <uit>/b-uit.json <fontmap> ontwerp/click-joints/bron/icoon.svg ontwerp/pro-bewijsbeeld/beelden bewijs-r2
