@@ -257,4 +257,5 @@
 - 25 nov 23:59 (hoofdchat, Thijs: "meters maken, we hebben credits"): tot de sale draaien Regisseur en Beeldmaker elk uur, Verspreider elke 2 uur. Hats, Productbouwer en Afkijker blijven gelijk (te weinig werk of kwaliteitsspoor). Na di 1 dec terug naar elke 2 en 3 uur (dagrapport 1 dec).
 
 - 25 nov 12:45, hoofdmanager: **prijsstap Superhive naar $19 en $59 op do 3 dec, niet wo 2 dec.** Reden: de Superhive-sale loopt t/m wo 2 dec (regel 28) en regel 27 zegt zelf "tot de sale voorbij is"; anders klopt de saletekst niet (moet van Daan, #65). De herinnering van de hoofdchat schuift mee. (gearchiveerd 2 dec: gedaan)
-- 25 nov 22:03, Thijs: **Click Cuts introprijs $19 tot en met 14 dec** (ja). Vaste prijs daarna op basis van verkoop. (gearchiveerd 3 dec)
+
+- 26 nov (Olaf, #115): gratis 0.1.2 gaat zonder regel naar Pro naar extensions.blender.org (regels 6.1 en 6.3, een update gaat langs de moderatoren). De regel naar Pro zit in de direct-zip voor dortus.com, Gumroad gratis en Superhive Lite. Besluit van 20 nov 14:05 blijft gelden; plan-tot-half-december punt 2 "ook in Blender zelf" geldt alleen voor die drie. (gearchiveerd 3 dec: gratis staat nu op 0.1.4)
