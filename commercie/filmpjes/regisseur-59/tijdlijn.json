@@ -1,0 +1,34 @@
+{
+ "duur": 15.87,
+ "tijdlijn": [
+  {
+   "stuk": "hook: gekleurd figuur loopt al",
+   "van_opname": 13.916,
+   "film_van": 0.0,
+   "sec": 1.5
+  },
+  {
+   "stuk": "hoe: echte klik op Figure from rig, dan inzoomen op de lijst",
+   "van_opname": 2.4,
+   "film_van": 1.5,
+   "sec": 3.9
+  },
+  {
+   "stuk": "knie tot de stop, dan rood voorbij de stop",
+   "van_opname": 6.9,
+   "film_van": 5.4,
+   "sec": 3.267
+  },
+  {
+   "stuk": "kleur en pose",
+   "van_opname": 11.0,
+   "film_van": 8.667,
+   "sec": 4.2
+  },
+  {
+   "stuk": "eindbeeld met prijs",
+   "film_van": 12.867,
+   "sec": 3.0
+  }
+ ]
+}

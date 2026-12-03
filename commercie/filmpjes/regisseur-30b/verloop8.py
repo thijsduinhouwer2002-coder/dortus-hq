@@ -295,8 +295,12 @@ def verloop_pro():
             # eerst tot de stop, dan voorbij (rood): de muis gaat rechts tot de waarde er is
             for doel in (stop - 0.5, stop + 15.0):
                 k = 0
-                while float(wm.cj_scharnier_pose) < doel and k < 40:
-                    x = min(rechts + 400, x + int(os.environ.get("CJ8_STAP", "9")))   # regisseur-56: elleboog 140° vraagt grotere stappen
+                fijn = int(os.environ.get("CJ8_FIJN", "0"))   # regisseur-59: vlak voor de stop kleine stappen, zodat hij op de stop blijft
+                while float(wm.cj_scharnier_pose) < doel and k < (80 if fijn else 40):
+                    st = int(os.environ.get("CJ8_STAP", "9"))   # regisseur-56: elleboog 140° vraagt grotere stappen
+                    if fijn and doel < stop and float(wm.cj_scharnier_pose) > doel - 8.0:
+                        st = fijn
+                    x = min(rechts + 400, x + st)
                     xdo("mousemove", str(int(x)), str(schuif[1]))
                     k += 1
                     yield 1.0 / FPS7
