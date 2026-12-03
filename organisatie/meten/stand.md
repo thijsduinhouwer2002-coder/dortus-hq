@@ -1,5 +1,14 @@
 # Stand van de Meter
 
+**do 3 dec 2026, 08:55 NL, ochtend** (scorebord 06:35 UTC, run 47050581305)
+- Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate); geen nieuwe verkoop of makerscopie sinds 1 dec (GEZIEN, /sales). Click Cuts 0, CYBER25 0, outreach-codes 0 (GEZIEN, offer_codes).
+- Opvallend (#737): woensdag, eerste dag met prijs en koopknop bovenaan, 23 bezoeken, 0 op /yt, 0 kliks (ook niet op gratis), 0 verkopen; dinsdag 11 op /yt en 11 kliks op kopen (GEZIEN, Amami). De plak is dus nog niet te beoordelen: niemand kwam op de Pro-pagina.
+- Waarom geen bezoek op /yt: de Short van dinsdag haalde 1.265, de twee van woensdag 221 en 88; YouTube erbij in een dag zakte van +1.315 naar +424 (GEZIEN, RSS, uitgerekend). Alle drie linken naar dortus.com/yt.
+- Groeit: Blender gratis 592 downloads, +43 in een dag, +186 in 7 dagen (GEZIEN). Rollwright 71 (+10), Bison & Flex 63 (+11) (GEZIEN).
+- dortus.com woensdag 23 bezoeken (8 op Click Joints, 5 voorpagina, 0 op /yt), verwijzer duckduckgo 1; vandaag tot 07:34 2 (GEZIEN, Amami). Land wo: DE 6, US 5, SG 4 (dinsdag US 27) (GEZIEN).
+- Groeit niet: TikTok 1.309 (12 dagen gelijk), Kit 0, Discord 2, Garmin gelijk, Gumroad gratis 0, Superhive 0 beoordelingen (GEZIEN).
+- Voorstel aan Bram (issue): bovenste koopknop op /yt naar de Gumroad-productpagina in plaats van meteen de kassa, en kijken welke van de twee verkoopt. Tabel in `wat-werkt.md`.
+
 **wo 2 dec 2026, 08:50 NL, ochtend** (scorebord 06:37 UTC, dagrun)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate) (GEZIEN). Nieuw: 2e gratis makerscopie op 1 dec (code CJPDIGIPROD, $0, direct) (GEZIEN, verkopen.csv). Click Cuts 0, CYBER25 0, outreach-codes 0 (GEZIEN, offer_codes).
 - Opvallend: dinsdag 11 kliks op koop-gumroad-pro (bij 11 bezoeken op /yt, 36 op de hele site) en 0 betaalde verkopen (GEZIEN, Amami). Eerste keer dat mensen de koopknop wel vinden; het lek lijkt naar de Gumroad-pagina te schuiven. Hoeveel van die kliks eigen tests waren is onbekend (GOK).

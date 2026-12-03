@@ -76,3 +76,6 @@ Avondstand (run 46486822415): 0 verkopen, CYBER25 0, codes 0 van 30; gratis down
 
 ## 2 dec 2026 08:50 NL, logboek van de Meter
 Ochtendstand (scorebord 06:37 UTC): 0 betaalde verkopen, 2e makerscopie (CJPDIGIPROD, 1 dec), dinsdag 11 kliks op koop-gumroad-pro en 0 verkopen, YouTube +1.315 (GEZIEN). #737 meet do 3 dec 09:00.
+
+## 3 dec 2026 08:55 NL, logboek van de Meter
+Ochtendstand (scorebord 06:35 UTC): 0 betaalde verkopen sinds 26 nov; wo 23 bezoeken, 0 op /yt, 0 kliks; Shorts van wo 221 en 88 tegen 1.265 op di (GEZIEN). #737 klaar, voorstel als issue bij Bram.

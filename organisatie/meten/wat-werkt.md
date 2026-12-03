@@ -1,5 +1,24 @@
 # Wat werkt en wat niet (de Meter, elke maandag)
 
+## Trechter per ingang na het einde van de sale (issue #737, do 3 dec 08:55 NL)
+
+Voor: di 1 dec, hele dag (laatste saledag). Na: wo 2 dec hele dag plus do 3 dec tot 07:34 (eerste dag met prijs en koopknop bovenaan, CYBER25 weg). Amami geeft per dag en per pad; kliks per verwijzer of per uur zitten niet in wat het scorebord leest, dus "zelfde uren" kan niet en per ingang is alleen bezoek te scheiden (GEZIEN, scorebord-runs van 2 en 3 dec, `scorebord-data.csv`). Uitgerekend in Python.
+
+| Ingang | Bezoeken voor | na | Klik naar Pro voor | na | Klik op kopen voor | na | Verkopen voor | na |
+|---|---|---|---|---|---|---|---|---|
+| YouTube via /yt (koopknop direct naar kassa, utm_source=youtube) | 11 | 0 + 0 | n.v.t. (/yt is al Pro) | n.v.t. | 11 (site, GOK: vrijwel alles op /yt) | 0 + 0 | 0 | 0 |
+| Extensions-pagina | 0 met verwijzer | 0 | onbekend | onbekend | | | 0 | 0 |
+| Printables en Thingiverse | 0 met verwijzer | 0 | onbekend | onbekend | | | 0 | 0 |
+| Zoekmachine | 3 (bing) | 1 (duckduckgo) + 0 | onbekend | onbekend | | | 0 | 0 |
+| Direct of zonder verwijzer (ook YouTube-app en Extensions) | 32 | 22 + 2 | menu-pro en naar-pro 0 | 0 | | | 0 | 0 |
+| **Hele site** | **36** | **23 + 2** | **0** | **0** | **11** | **0** | **0 betaald** (1 gratis makerscopie, CJPDIGIPROD) | **0** (Gumroad en Superhive) |
+
+Kliks op gratis: di 3 (gratis-extensions), wo 0, do 0 (GEZIEN). Op /click-joints: di 10, wo 8, do 1 (GEZIEN). YouTube erbij in een dag: di op wo +1.315, wo op do +424 (GEZIEN, uitgerekend uit de RSS-tellers per video). De Short van di 1 dec 12:00 (wnbd8g0cFg8) staat op 1.265; de twee van wo 2 dec op 221 (kZ2sTZCJ4fk) en 88 (EXUnYa1Bvvk); alle drie linken naar dortus.com/yt (GEZIEN, RSS-beschrijving). De Gumroad-kassa achter de knop werkt: optie Personal bestaat, $19 (GEZIEN, curl 08:50).
+
+**Grootste lek:** dinsdag kwamen 11 kliks op kopen en 0 verkopen, dus toen lekte de kassa van Gumroad; woensdag kwam er niemand meer op /yt, omdat de nieuwe Shorts geen bereik hadden, dus nu lekt de stap van kijker naar bezoek (GEZIEN). Of de plak (prijs en knop bovenaan) helpt, is daardoor niet te zeggen: er kwam na de plak niemand op de Pro-pagina's die hem kon zien (GEZIEN). Hoeveel van de 11 kliks eigen tests waren is onbekend (GOK).
+
+**Voorstel voor Bram (eigenaar Pro), issue #795:** op dortus.com/yt gaan beide knoppen koop-gumroad-pro met `wanted=true` meteen naar het betaalformulier van $19. Wie na een Short van 20 seconden klikt, ziet dan geen film, geen beelden en geen uitleg meer voor hij betaalt. Laat de bovenste knop naar de Gumroad-productpagina gaan (zonder `wanted=true`, met utm_source=youtube&utm_medium=short) en houd de onderste als directe kassa, dan is in Amami en Gumroad /sales te zien welke van de twee wel verkoopt (GOK dat dit helpt; 11 kliks en 0 verkopen is wel GEZIEN). Voor de Regisseur: alleen een Short boven ±1.000 weergaven brengt bezoek op /yt (di 11 bezoeken bij 1.265; wo 0 bij 221 en 88) (GEZIEN).
+
 ## Welke Short-onderwerpen werken, en waar lekt het tussen gratis en Pro? (issue #697, di 1 dec 09:00 NL)
 
 **Weergaven na ±48 uur per Short sinds 21 nov.** Meting: de scorebordstand op de tweede dag na plaatsen (36 tot 50 uur na plaatsen; zvXOQ5GpgF4 48,7 uur, lpwzHKMwZ-s 45 uur) (GEZIEN, `organisatie/scorebord-data.csv` en de RSS van 1 dec 07:45 UTC). Uitgerekend in Python. Onderwerp naar wat er in beeld komt en de titel.
