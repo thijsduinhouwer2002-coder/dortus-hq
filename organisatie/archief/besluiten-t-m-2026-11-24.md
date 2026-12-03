@@ -259,3 +259,11 @@
 - 25 nov 12:45, hoofdmanager: **prijsstap Superhive naar $19 en $59 op do 3 dec, niet wo 2 dec.** Reden: de Superhive-sale loopt t/m wo 2 dec (regel 28) en regel 27 zegt zelf "tot de sale voorbij is"; anders klopt de saletekst niet (moet van Daan, #65). De herinnering van de hoofdchat schuift mee. (gearchiveerd 2 dec: gedaan)
 
 - 26 nov (Olaf, #115): gratis 0.1.2 gaat zonder regel naar Pro naar extensions.blender.org (regels 6.1 en 6.3, een update gaat langs de moderatoren). De regel naar Pro zit in de direct-zip voor dortus.com, Gumroad gratis en Superhive Lite. Besluit van 20 nov 14:05 blijft gelden; plan-tot-half-december punt 2 "ook in Blender zelf" geldt alleen voor die drie. (gearchiveerd 3 dec: gratis staat nu op 0.1.4)
+
+
+## Naar archief 3 dec 2026 (hoofdchat, besluiten.md te lang)
+- Steam wacht op de ID-controle van Valve (tot ±eind januari); tot dan geen winkelpagina. (18 nov 16:55)
+- Door tot Iris "leuk" en "aandacht vasthouden" allebei minstens 8 geeft; daarna speelt Thijs. (24 nov 17:34)
+- Eerst het kernmoment spectaculair (val met klap, reeksbonus, graven en kopen voelen goed, een keuze met spanning), dan de 100 dingen uit `producten/steam-hol/inhoud-100.md`. Geen tijdsdruk, geen schermschudden: het spel draait naast werk. (24 nov 20:25, 17:44)
+- Beelden uit code in Blender (3D), geen AI-beeld, geen gekocht pakket; feller, scherper, meer kleurverschil. (15 nov 13:24; 24 nov 20:59)
+- Spelerstekst is concept tot Thijs hem schrijft; nergens "no AI" of "human-made". (16 nov 21:05)

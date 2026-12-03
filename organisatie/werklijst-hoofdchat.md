@@ -9,7 +9,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] BlenderNation gratis 0.1.4 ingestuurd (07:45)
 - [x] Related video bij Short 3MF (07:50)
 - [x] Dummy 13 gewrichtenset klaargezet: Printables concept 1939601, Thingiverse privé 7445088. Openbaar zodra Thijs de AI-vraag beantwoordt (één klik per site).
-- [ ] Blender Artists eigen draad (plak-blender-artists.md), vanaf ±14:00 (niet vlak na de hulpreactie)
+- [x] Blender Artists eigen draad: GAAT NIET DOOR (BA verbiedt AI-geschreven tekst, besluit 3 dec)
 - [x] Bambu-forum t/263637 geplaatst (Click Cuts, zonder links, nieuw account)
 - [x] Gumroad Click Cuts D-pen-beeld toegevoegd. Superhive volgt zodra Click Cuts daar niet meer Pending is (sinds 27 nov)
 - [x] Discord 2 geplaatst (Blend Hub, Cinderwing3D), 6 overgeslagen op regels
@@ -21,6 +21,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] Shorts t/m zo 6 dec: elke dag 2 ingepland. Voorraad gekeurd: heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
 
 ## Wacht op iets wat alleen Thijs kan (één bericht per dag, gebundeld)
+- Onze 2 BA-reacties van vandaag (t/1656400/5 en t/1637109/48) zijn met AI geschreven en BA verbiedt dat. Advies: weghalen. Vraag gesteld 3 dec ±11:25.
 - Printables en Thingiverse vragen "is AI gebruikt?". Eerlijk is ja (de STL's en beelden zijn met code door ons gemaakt). Mag ik dat aanvinken, of laten we die twee pagina's privé? Liegen (nee) doen we niet.
 - MakerWorld publiceren: eist 3 echte printfoto's (concept 10924260 klaar)
 - itch.io: account bestaat (Thijs 3 dec 10:02), maar Chrome op de laptop is niet ingelogd. Vanavond thuis 1 keer inloggen op itch.io in Chrome; daarna zet de hoofdchat beide pagina's (zips GELIJK en beelden staan klaar in de werkmap)
