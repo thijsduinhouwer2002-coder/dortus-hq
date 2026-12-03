@@ -1,0 +1,21 @@
+# Short gratis Click Joints: "Want the waist to turn?", houten tekenpop, pen in de taille (Type Pin, Good fit), Exploded view, bovenlijf echt 90° gedraaid, dan Get Extensions > Click Joints (zonder stem, zonder link)
+
+- status: keuring Daan #791
+- kanaal: yt-short
+- soort: video
+- product: click-joints (gratis, Blender Extensions)
+- bestand: `marketing/wachtrij/2026-12-13-yt-short-gratis-taille.mp4` (1080x1920, 30/1, 1025 beelden, 34,17 s; tijdstempels: 0 stappen buiten 1/30 s; GEZIEN met ffprobe)
+- geluid_check: GOED, gemiddeld -13,6 dB, piek -2,1 dB (GEZIEN)
+- plaatsen: voorstel zo 13 dec (die dag staat geen geldige YouTube Short: tip-es-kogel is vervallen); de hoofdchat kiest. Related video: 4-3l3MZZWPc (zoals #763 tot #787).
+- eerste beeld: `commercie/filmpjes/regisseur-55/eerste-beeld.jpg` (tekenpop met het bovenlijf al 90° gedraaid op de benen, paneel Click Joints met Pin en Good fit, de hookvraag eronder: het antwoord staat al in beeld, Daan kan 1 #787). Blinde test niet nodig voor Shorts (visie 1 dec).
+- beeld: echte schermopname van Blender 5.3.0 met interface onder Xvfb 1080x1920, schoon profiel, in deze cloudsessie (do 3 dec ±06:40 NL). Click Joints **0.1.4** echt geïnstalleerd van extensions.blender.org via Edit > Preferences > Get Extensions (GEZIEN, film.json). Figuur: STL van de houten tekenpop van Dortus (eigen werk), één mesh zonder rig.
+- uitkomst (GEZIEN, film.json en paneel in beeld): echte klik op Pin; echte klik op Place joint geeft 2 delen, "Good fit", "Wall: 1.71 mm", Diameter 7.0 (Auto); Exploded view (standaard aan) toont de pen, echt ingezoomd; echte klik op het vinkje Exploded view: delen op hun plek; echte klik op de borst kiest het bovenlijf (mannequin_B); R, Z en de muis in een boog: bovenlijf 89,8° om de as van de pen, onderlijf 0°; Blender toont bovenin "Rotation: … along global Z". Vangnet leeg.
+- Eerlijk over de opname: de 3D-cursor stond al in de taille (in zijn standaardstand, Z omhoog); de figuur kreeg vooraf één materiaal "Wood"; online toegang stond vooraf aan; het venster Preferences staat door het script op een vaste plek; de muiswijzer is op de echte plek getekend. In de film staat eerst 1,2 s van het einde (bovenlijf al gedraaid) onder de hookvraag, dan de taille, dan de installatie (zelfde sessie). Het draaien is de gewone draai van Blender (R, Z); Pin geeft in het paneel geen buigregel. "It turns on one axis" is de eigen uitleg van de add-on bij Pin ("Pin and hole, turns around one axis"). Nergens staat dat wij printten, dat iets klikt of dat het na het printen draait.
+- tekst in beeld (geen stem, Poppins ExtraBold): "Want the waist to turn?" (0,0 s) / "Pick Pin: it turns on one axis" (4,23) / "One click: Place joint" (6,13) / "Good fit: wall 1.71 mm" (6,97) / "Exploded view: there is the pin" (9,1) / "Exploded view off: back in place" (12,83) / "Now turn the upper body" (17,63) / "It turns around the pin" (22,37) / "Free in Blender: Get Extensions" (24,97) / "Search "Click Joints"" (27,2) / "Click Install" (29,53)
+- eindbeeld (laatste 2,5 s): "Click Joints", "FREE in Blender", gele knop "Get Extensions > Click Joints", "Edit > Preferences > Get Extensions"
+- muziek: "Deep Urban", Eugenio Mininni (Mixkit, https://assets.mixkit.co/music/623/623.mp3), vanaf 175,9 s. Licentie: Mixkit Stock Music Free License (DERDEN, https://mixkit.co/license/#musicFree)
+- stem: geen (zoals #747, #763 tot #787)
+- zelf bekeken (GEZIEN): eerste beeld groot, en 0,5; 2; 3,5; 5; 6,5; 7,6; 9; 11; 12,5; 15; 17; 19,5; 21; 21,5; 22,5; 24; 24,5; 25,5; 27; 29,5; 31,5; 33,5 s. Pen goed te zien op 11 s, draai-kop "Rotation: 78.82 along global Z" op 21,5 s, bovenlijf dwars op 24,5 s.
+- titel (voorstel): "Want the waist to turn? #blender #3dprinting"
+- beschrijving (voorstel): "Pick Pin in Click Joints and place a pin and hole in one click, here in the waist of a figure. Exploded view shows the pin. Free in Blender: Edit > Preferences > Get Extensions, search Click Joints. Every printer is different, so set the clearance for yours."
+- gemaakt_door: Regisseur (do 3 dec 2026 ±06:55 NL)

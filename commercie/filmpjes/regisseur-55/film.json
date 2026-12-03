@@ -1,0 +1,163 @@
+{
+ "fps": 30,
+ "delen": {
+  "A_start": 0.0,
+  "A_edit": 1.1,
+  "A_prefs": 2.033,
+  "knop Get Extensions": 3.133,
+  "A_zoek": 4.967,
+  "A_getypt": 6.4,
+  "A_naar_install": 7.3,
+  "A_install": 7.967,
+  "A_klaar": 8.233,
+  "A_eind": 10.533,
+  "B_start": 20.133,
+  "B_zoom": 21.633,
+  "B_pin": 25.067,
+  "knop Pin": 25.633,
+  "B_place": 26.467,
+  "knop Place joint": 26.8,
+  "B_uitslag": 27.0,
+  "B_pen_zoom": 29.233,
+  "B_pen_groot": 31.767,
+  "B_uitvink": 33.367,
+  "knop Exploded view": 33.833,
+  "B_uit": 35.333,
+  "B_kies": 38.267,
+  "B_draai": 39.967,
+  "B_draai_klaar": 42.6,
+  "B_kijk": 43.9,
+  "eind": 46.467
+ },
+ "kliks": [
+  1.1,
+  2.033,
+  3.133,
+  4.967,
+  7.967,
+  21.5,
+  25.633,
+  26.8,
+  33.833,
+  38.6,
+  42.6
+ ],
+ "metingen": {
+  "figuur_mm": [
+   125.6,
+   34.6,
+   220.0
+  ],
+  "figuur_naam": "mannequin",
+  "rij_click_joints": [
+   419,
+   954
+  ],
+  "geinstalleerd_na_s": 0.27,
+  "versie": [
+   [
+    0,
+    1,
+    4
+   ]
+  ],
+  "actief_taille": "mannequin",
+  "zoom": [
+   [
+    23.83,
+    152,
+    150
+   ],
+   [
+    31.0,
+    261,
+    260
+   ],
+   [
+    37.1,
+    120,
+    120
+   ]
+  ],
+  "cursor_taille": [
+   0.0,
+   0.0,
+   130.0
+  ],
+  "knop_pin": [
+   899,
+   543
+  ],
+  "soort": "PEN",
+  "delen": 2,
+  "cj_passing": "groen",
+  "cj_soort": "PEN",
+  "cj_kogel_r": 3.4999998337589284,
+  "cj_wand_mm": 1.708,
+  "cj_auto_keuze": "goed",
+  "uit_elkaar_na_klik": false,
+  "actief_bovenlijf": "mannequin_B",
+  "deel_B": "mannequin_B",
+  "draaipunt_px": [
+   247,
+   1423
+  ],
+  "draai_B_graden": 89.8,
+  "draai_A_graden": 0.0
+ },
+ "vangnet": [],
+ "laat": [],
+ "echt": true,
+ "zoomspoor": [
+  [
+   [
+    989,
+    148
+   ],
+   [
+    959,
+    159
+   ],
+   [
+    978,
+    152
+   ]
+  ],
+  [
+   [
+    1274,
+    152
+   ],
+   [
+    1244,
+    160
+   ],
+   [
+    1069,
+    231
+   ],
+   [
+    1025,
+    261
+   ]
+  ],
+  [
+   [
+    1078,
+    258
+   ],
+   [
+    1108,
+    243
+   ],
+   [
+    1531,
+    136
+   ],
+   [
+    1659,
+    120
+   ]
+  ]
+ ]
+}
