@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Which joint gap fits YOUR printer?" (echte klik op Fit test: ball, inzoomen op de getallen 0.10 tot 0.30, 0.15 typen in Clearance, Figure from rig, kleur en pose, eindbeeld $19)
 
-- status: keuring Daan #804
+- status: ingepland vr 4 dec 21:00, https://youtube.com/shorts/JrrqS6RqsGc (hoofdchat 3 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
