@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Can your rig become a poseable print?" (echte klik op Figure from rig, delen uit elkaar, knie tot de stop en rood voorbij, kleur en pose, eindbeeld $19)
 
-- status: keuring Daan
+- status: klaar om te plaatsen (Daan ja 8, #816, do 3 dec); hoofdchat plant hem in YouTube Studio op ma 7 dec 21:00 zodra Chrome weer bereikbaar is (19:05 niet)
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
