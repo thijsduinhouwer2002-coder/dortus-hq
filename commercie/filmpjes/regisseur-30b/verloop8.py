@@ -201,9 +201,16 @@ def verloop_pro():
     if not inst.uit_elkaar:
         vangnet.append("exploded")
         inst.uit_elkaar = True
+    deel("expl")
     yield from naar(rust[0] + 60, rust[1] - 60, 0.3)
     # v8c (Daan #269 M1): CJ_DX2 kiest de hoek waaronder de knie straks buigt (v8b: -150, been zwaait naar links)
+    # regisseur-60: CJ8_EXPL_DUUR (standaard 0.6 s) houdt de delen uit elkaar langer in beeld; CJ8_EXPL_RONDE draait eerst extra rond
+    _er = int(os.environ.get("CJ8_EXPL_RONDE", "0"))
+    if _er:
+        yield from sleep_draai(_er, -6, float(os.environ.get("CJ8_EXPL_DUUR", "0.6")))
+        yield from naar(rust[0] + 60, rust[1] - 60, 0.2)
     yield from sleep_draai(int(os.environ.get("CJ_DX2", "-300")), 10, 0.6)
+    deel("expl_eind")
     yield from naar(ex[0] - 40, ex[1], 0.3)
     klik8()
     yield 1.0 / FPS7
@@ -311,7 +318,7 @@ def verloop_pro():
             film["metingen"]["knie_rood"] = round(float(wm.cj_scharnier_pose), 1)
             film["metingen"]["knie_rood_vlakken"] = len(a.get("cj_rood_vlakken", [])) // 2
             deel("knie_rood")
-            for _ in range(12):
+            for _ in range(int(os.environ.get("CJ8_ROOD_TIKS", "12"))):   # regisseur-60 (Daan #812 kan): rood langer vasthouden
                 yield 1.0 / FPS7
             k = 0
             while float(wm.cj_scharnier_pose) > 0.5 and k < 40:

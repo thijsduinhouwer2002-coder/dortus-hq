@@ -167,3 +167,4 @@
 - 28 nov ±03:00 NL, Regisseur (#332): echte liggende opname Click Cuts 1.1 in de volle Blender-interface (regisseur-32, 69 s, Draw cut, fit test, export), voorleestekst Max in #317, thumbnail naar blinde test.
 - 28 nov ±03:20 NL, Regisseur (#332): stem eerst, beeld volgt: opname wacht per klik op de zin, montage met ondertitels en echte kliktikjes; proef met tijdelijke stem 1:56, 24/24 zinnen binnen 0,3 s, geluid GOED; wacht op de mp3 van Max.
 - 29 nov 07:45 regisseur-34: eerste beeld GESLAAGD (A en B), A klaar om te plaatsen, B (knie vooraf) bij Daan #502.
+- do 3 dec Regisseur 60: Pro-Short rig naar poseerbare print, keuring #816.

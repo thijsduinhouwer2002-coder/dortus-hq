@@ -1,0 +1,221 @@
+{
+ "uitleg": "Regisseur 60 (3 dec 2026): Pro-Short 'Can your rig become a poseable print?' Onderwerp van de best lopende Shorts (rig naar poseerbaar figuur, zvXOQ5GpgF4 1.282 en wnbd8g0cFg8 1.265 weergaven, GEZIEN in wat-werkt.md). Echte klik op Figure from rig, de delen uit elkaar (Exploded view, 1,7 s langer in beeld dan in 59), knie tot de stop en rood voorbij (rood 0,5 s langer, Daan kan #812), kleur en pose, Fit test-zin, eindbeeld met prijs.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: gekleurd figuur loopt al",
+   "van": "pose",
+   "van_plus": 1.15,
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     455,
+     1090,
+     880
+    ],
+    [
+     1.5,
+     455,
+     1090,
+     840
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Can your rig become",
+      "a poseable print?"
+     ],
+     "g": 80,
+     "y": 210,
+     "geel": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": 0.0,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.3,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.9,
+     870,
+     1480,
+     420
+    ],
+    [
+     9.0,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "One click:",
+      "Figure from rig"
+     ],
+     "g": 80,
+     "y": 330,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van": "expl",
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     440,
+     960,
+     880
+    ],
+    [
+     9.0,
+     440,
+     960,
+     840
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "10 parts, 9 joints,",
+      "made from the rig"
+     ],
+     "g": 76,
+     "y": 1700,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "knie tot de stop, dan rood voorbij de stop",
+   "van": "knie",
+   "van_plus": 1.0,
+   "tot": "knie_rood",
+   "tot_plus": 1.7,
+   "zoom": [
+    [
+     0,
+     360,
+     1200,
+     760
+    ],
+    [
+     9.0,
+     360,
+     1200,
+     760
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Knees stop where",
+      "your rig stops"
+     ],
+     "g": 78,
+     "y": 300,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.5,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 300,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     455,
+     1090,
+     900
+    ],
+    [
+     4.2,
+     455,
+     1090,
+     860
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230
+    }
+   ]
+  }
+ ]
+}
