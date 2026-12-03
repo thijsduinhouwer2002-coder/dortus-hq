@@ -61,7 +61,7 @@ Exactly like the original parts. Follow soozafone's assembly guide on the origin
 
 **Want joints like these in your own figure?**
 
-Click Joints for Blender is free. It puts ball joints and hinges with an end stop straight into your own model and gives you print-ready parts: https://extensions.blender.org/add-ons/click-joints/
+Click Joints for Blender is free. It puts ball joints and pin joints straight into your own model and gives you print-ready parts: https://extensions.blender.org/add-ons/click-joints/
 
 **Credit and license**
 
