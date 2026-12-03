@@ -1,6 +1,6 @@
 # TikTok zo 6 dec: pro-een-knop
 
-- status: KLAAR OM IN TE PLANNEN. Slotbeeld Daan ja 8 (#711); eerste beeld GESLAAGD (Gemini 1,0, `organisatie/blindtest/uitslag/pro-tiktok-zonder-sale-2026-12-01-0907.md`).
+- status: groen
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -27,3 +27,6 @@ Still cutting your figure apart by hand? Figure from rig does it in one click. d
 
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
+
+## Oranje-besluit
+- hoofdchat, do 3 dec 17:43: groen, Daan keurde dit concept al (en Pro 1.2.12 staat in de winkel); TikTok staat aan sinds Thijs 30 nov 20:56, maar de Maker plant alleen status groen in, dus deze stonden stil.

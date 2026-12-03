@@ -1,6 +1,6 @@
 # TikTok za 12 dec: ebb-dieren
 
-- status: klaar om te plaatsen (TikTok, Maker van Roep)
+- status: groen
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: ebb
@@ -26,3 +26,6 @@ Which sea animal breathes with you tonight? Ebb, breathing app for Garmin: searc
 
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
+
+## Oranje-besluit
+- hoofdchat, do 3 dec 17:43: groen, Daan keurde dit concept al (en Pro 1.2.12 staat in de winkel); TikTok staat aan sinds Thijs 30 nov 20:56, maar de Maker plant alleen status groen in, dus deze stonden stil.

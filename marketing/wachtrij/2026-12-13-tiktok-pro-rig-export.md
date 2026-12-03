@@ -1,6 +1,6 @@
 # TikTok zo 13 dec: pro-rig-export
 
-- status: klaar om te plaatsen ZODRA Pro 1.2.12 of nieuwer in de winkel staat (zie voorwaarde; TikTok, Maker van Roep)
+- status: groen
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -29,3 +29,6 @@ Rigged character? One click adds the joints, Export STL gives one file per part.
 
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
+
+## Oranje-besluit
+- hoofdchat, do 3 dec 17:43: groen, Daan keurde dit concept al (en Pro 1.2.12 staat in de winkel); TikTok staat aan sinds Thijs 30 nov 20:56, maar de Maker plant alleen status groen in, dus deze stonden stil.
