@@ -125,3 +125,4 @@
 - 2 dec 07:32, Thijs: **dortus-hq blijft openbaar, ook met de Pro-code erin** (privé kost Actions-minuten, ±5.500 per maand tegen 2.000 gratis; afkijken kan ook leren). Niet opnieuw voorstellen tenzij de repo aandacht krijgt (sterren, forks).
 - 2 dec 21:48, Thijs: **de hoofdchat trekt de kar, ook als Thijs even op is.** Nieuwe regel 1 bovenaan CLAUDE.md. Reden: na weken zonder verkoop zakt de zin; hij heeft ons nu echt nodig.
 - 3 dec 06:05, hoofdchat (Thijs 06:02 "je mag alles doen"; weeklimiet op 3% na 9 uur, GEZIEN): Beeldmaker (elke 3 uur) en Verspreider (elke 3 uur) weer aan. Outreach-mails hooguit 5 per dag: van 15 codes nog geen gebruikt. Bij het dagrapport kijken: blijft het onder ±10% per dag, dan meer aan.
+- 3 dec 07:58, Thijs: **30 plekken per dag** in plaats van 3 (Verspreider ±4 per run, #789). Grootste deel echte antwoorden op bestaande vragen, hooguit 1 post per community per dag, regels per plek volgen (geen spam/ban).
