@@ -12,3 +12,4 @@ Lokaal opgenomen in een cloudsessie (wo 2 dec ±22:30 NL): Blender 5.3.0 met int
 - `montage53.py`: twee stukken (B, dan Get Extensions), loep op de echte knop STL/3MF en op de echte melding in de statusbalk (uitvergroting van hetzelfde beeld). `python3 montage53.py <map> 623.mp3 175.9 uit.mp4 poppins` en `--eerste`.
 - Controle en uitkomst: `marketing/wachtrij/2026-12-11-yt-short-gratis-3mf.md`.
 - r2 (do 3 dec, Daan #782 moet 1): `knip53.sh` knipt in de gekeurde film: sleep op dubbele vaart, "Turn it" eruit, "Pick 3MF next to STL" op 9,4 s; 22,90 s, 687 beelden.
+- r3 loepfix (do 3 dec, Daan #785 voorwaarde): `loep53.py` haalt de lege loep van 12,03 tot 13,67 s weg met de strook uit beeld 411 (zelfde stilstaande opname); 687 beelden, 22,90 s, 0 buiten 1/30 s, geluid GOED.
