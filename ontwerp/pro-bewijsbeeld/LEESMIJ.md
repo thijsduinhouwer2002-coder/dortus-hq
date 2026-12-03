@@ -28,3 +28,18 @@ Zelfde opzet en script, nu met het aangeklede MakeHuman-figuur (CC0 1.0, `commer
     BW_FIGUUR=mens BW_HOEK=55 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b heel 48 100
     BW_FIGUUR=mens blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b uit 48 100
     python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py <uit>/b-heel.png <uit>/b-heel.json <uit>/b-uit.png <uit>/b-uit.json <fontmap> ontwerp/click-joints/bron/icoon.svg ontwerp/pro-bewijsbeeld/beelden bewijs-r2
+
+**Uitslag ronde 2 (3 dec 07:15):** GESLAAGD, Gemini 2,0 en 1,5. **Daan #794: nee** (gradenboog op Gumroad-maat onleesbaar en scheef naast het dijbeen, "120° stop" naast "knee at 95°", elleboog op de stop achter de romp, bovenarmen uit elkaar als stompjes).
+
+## Ronde 3 (`beelden/bewijs-r3-1920x1080.jpg`, `beelden/bewijs-r3-1200x1200.jpg`, 3 dec ±10:20)
+Daans vier moet-punten:
+1. **Gradenboog vlak en op de knie:** geen buis in 3D meer. De render (`BW_R3=1`) geeft heupkogel, kniescharnier (`cj_scharnier_punt` van de add-on, meebewogen met het dijbeen) en enkel als beeldfracties; de opmaak tekent de boog als 2D-laag áchter het figuur: middelpunt op het kniescharnier, 0° waar het onderbeen gestrekt zou staan (3,8° naast het verlengde van het dijbeen, omdat het been in rust al iets gebogen is), streepjes per 10°, grens op de stop van de add-on (120°), straal 140 px (16:9) en 110 px (vierkant). In 3D ligt de pose-lijn precies 95,0° van de 0°-lijn; in het beeld 96,8° (camera 80°, net niet recht van opzij), GEZIEN in de json en de uitvoer van `opmaak.py`.
+2. **Eén getal groot:** "95°" groot in het gouden vlak, klein "0°" en "stop 120°" aan de uiteinden.
+3. **Elleboog te zien:** camera aan de linkerkant (80°), dus nu de linkerelleboog op de 140° stop (aan de kant van de camera) en de rechterelleboog 55°; schouders 20° omlaag zodat de gebogen arm plat in beeld ligt. Dit is een andere compositie, dus opnieuw blind getest.
+4. **Bovenarmen uit elkaar:** recht van voren (`BW_UIT_HOEK=0`) en de schouderkogels 20° omlaag (de grens van de add-on). De bovenarm blijft kort: dat zit in de uitvoer van Figure from rig, niet in het beeld. De schouderkogel ligt 12,5 mm onder het schoudergewricht van de rig (bot LeftArm 30 mm lang, kogel op 40% ervan), het bovenarmdeel is daardoor 20 mm tegen 35 mm voor onderarm plus hand (GEZIEN met een meetscript, figuur 220 mm). Gemeld aan de Productbouwer.
+
+Ook rechtgezet: de kogels stonden in r1 en r2 op 25 tot 30°, boven de ±20° die de add-on meldt (de grens werd niet afgedwongen omdat het bereik op deel B leeg is). Nu alle kogels hooguit 20° (GEZIEN in `b-heel-r3.json`). Pro-zip van main, sha256 8ced62f8...
+
+    BW_R3=1 BW_FIGUUR=mens BW_HOEK=80 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b heel 48 100
+    BW_R3=1 BW_FIGUUR=mens BW_UIT_HOEK=0 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b uit 48 100
+    python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py <uit>/b-heel.png <uit>/b-heel.json <uit>/b-uit.png <uit>/b-uit.json <fontmap> ontwerp/click-joints/bron/icoon.svg ontwerp/pro-bewijsbeeld/beelden bewijs-r3

@@ -19,7 +19,7 @@ import os
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 STUDIO = os.path.abspath(os.path.join(HIER, "..", "..", "..", "commercie", "filmpjes", "studio"))
@@ -49,6 +49,20 @@ SCHARNIER = {"Right elbow": 140.0, "Left elbow": 55.0,
 KOGEL = {"Right shoulder": (30.0, VOOR), "Left shoulder": (30.0, ACHTER), "Left hip": (25.0, ACHTER),
          "Right hip": (25.0, VOOR), "Neck": (6.0, VOOR)}
 BOOG_KNIE = "Left knee"
+# Ronde 3 (Daan #794 moet 3): de camera staat aan de linkerkant van het figuur, dus de linkerarm gaat naar voren tot de
+# eindstop en de rechterarm naar achteren (rennen: linkerbeen achter, linkerarm voor). De gradenboog tekent de opmaak
+# als vlakke 2D-laag (moet 1); de render geeft alleen heup, knie en enkel in beeldfracties.
+R3 = os.environ.get("BW_R3") == "1"
+if R3:
+    SCHARNIER = {"Left elbow": 140.0, "Right elbow": 55.0,
+                 "Left knee": float(os.environ.get("BW_KNIE", "95")), "Right knee": 18.0}
+    # schouders omlaag: de bovenarm komt dichter langs het lijf, zodat de gebogen elleboog van opzij plat in beeld ligt
+    KOGEL = {"Left shoulder": (20.0, Vector((0, -0.4, -1))), "Right shoulder": (20.0, Vector((0, 0.4, -1))),
+             "Left hip": (20.0, ACHTER),
+             "Right hip": (20.0, VOOR), "Neck": (6.0, VOOR)}   # kogels nooit verder dan de ±20° van de add-on
+OMLAAG = Vector((0, 0, -1))
+# Ronde 3 (Daan #794 moet 4): uit elkaar met de armen zo ver omlaag als de schouderkogel toelaat, recht van voren
+KOGEL_UIT = {"Left shoulder": (20.0, OMLAAG), "Right shoulder": (20.0, OMLAAG)}
 
 
 def log(*a):
@@ -189,6 +203,35 @@ def gradenboog(knie, pose, drager=os.environ.get("BW_DRAGER", "Left knee")):
             "pose_eind": t(v["pose_eind"]) if v["pose_eind"] is not None else None}
 
 
+def knie_2d(knie="Left knee", heup="Left hip"):
+    """Heup, kniescharnier en enkel van het geposeerde linkerbeen (wereldpunten), voor de vlakke gradenboog van de
+    opmaak. Knie: het scharnierpunt van de add-on (cj_scharnier_punt) meebewogen met het dijbeen. Heup: het midden van
+    de heupkogel. Enkel: midden van de doorsnede van het onderbeen op 12% van zijn lengte boven de zool (rust)."""
+    objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.get("cj_figuur") and o.visible_get()]
+    bs = M["stukken_b"](objs)
+    dij, scheen = bs[heup], bs[knie]
+    a, b = M["paar"](knie)
+    pk = next(Vector(o["cj_scharnier_punt"]) for o in (a, b) if o is not None and "cj_scharnier_punt" in o)
+    mdij = M["HEEL"].get(dij.name, Matrix.Identity(4))
+    msch = M["HEEL"].get(scheen.name, Matrix.Identity(4))
+    k_pose = mdij @ pk
+    h_pose = mdij @ Vector(dij["cj_centrum"])
+    inv = msch.inverted()
+    mw = scheen.matrix_world
+    punten = [(inv @ (mw @ v.co), mw @ v.co) for v in scheen.data.vertices]
+    zmin = min(r.z for r, _ in punten)
+    ze = zmin + (pk.z - zmin) * 0.12
+    band = [w for r, w in punten if abs(r.z - ze) < 1.5]
+    e_pose = sum(band, Vector()) / len(band)
+    # waar de enkel bij 0° (gestrekt, de rust van de add-on) zou staan, met het dijbeen mee: de 0°-lijn van de boog
+    e_rust = sum((r for r, _ in punten if abs(r.z - ze) < 1.5), Vector()) / len(band)
+    e_nul = mdij @ e_rust
+    meting["knie_3d_hoek_nul_pose"] = round(math.degrees((e_nul - k_pose).angle(e_pose - k_pose)), 1)
+    hoek3d = math.degrees((k_pose - h_pose).angle(e_pose - k_pose))
+    meting["knie_3d_hoek_dij_scheen"] = round(hoek3d, 1)
+    return {"heup": h_pose, "knie": k_pose, "enkel": e_pose, "enkel_nul": e_nul}
+
+
 def schaduwvanger():
     for o in bpy.context.scene.objects:
         if o.name.startswith("studio_wand"):
@@ -217,6 +260,8 @@ def main():
     if SHOT == "heel":
         meting["pose"] = {n: M["buig"](n, g) for n, g in SCHARNIER.items()}
         meting["kogels"] = M["pose_kogels"](objs, KOGEL)
+    elif R3:
+        meting["kogels"] = M["pose_kogels"](objs, KOGEL_UIT)
     keer = {"heel": 0.0, "uit": 2.0}[SHOT]
     meting["uit_elkaar_keer"] = keer
     meting["ouders"] = M["pose_en_uiteen"](objs, keer)
@@ -229,10 +274,10 @@ def main():
     bpy.context.scene.render.film_transparent = True
     if SHOT == "heel":
         pose = meting["pose"][BOOG_KNIE][0]
-        plek = gradenboog(BOOG_KNIE, pose)
+        plek = knie_2d() if R3 else gradenboog(BOOG_KNIE, pose)
         M["kader"](objs, float(os.environ.get("BW_HOEK", "62")), 6, (0.08, 0.92), 0.45, lens=60, ymid=0.5)
     else:
-        M["kader"](objs, 24, 8, (0.06, 0.94), 0.45, lens=60, ymid=0.5)
+        M["kader"](objs, float(os.environ.get("BW_UIT_HOEK", "24")), 8, (0.06, 0.94), 0.45, lens=60, ymid=0.5)
     if plek:
         from bpy_extras.object_utils import world_to_camera_view
         sc = bpy.context.scene

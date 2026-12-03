@@ -1,14 +1,14 @@
 {
-  "titel": "Click Joints Pro, bewijsbeeld: één heel figuur in elkaar in een pose (elleboog op de eindstop, knie met gradenboog) en uit elkaar in 10 delen (issue #788), ronde 2 (r1 NIET GESLAAGD Gemini 4,0: houten pop te algemeen, toon een echt personage; nu het aangeklede MakeHuman-figuur, CC0)",
+  "titel": "Click Joints Pro, bewijsbeeld: één heel figuur in elkaar in een pose (elleboog op de eindstop, knie met gradenboog) en uit elkaar in 10 delen (issue #788), ronde 3 (r2 GESLAAGD maar Daan nee in #794: gradenboog onleesbaar en scheef, elleboog niet te zien; nu camera van opzij met de gebogen arm naar de camera, vlakke gradenboog op de knie, uit elkaar recht van voren met de armen omlaag)",
   "rol": "You design figures and action figures in Blender to 3D print at home. You are browsing the Superhive (Blender Market) store for an add-on that helps you turn your models into printable parts. You are now looking at the gallery images on the product pages to see what each add-on really does.",
   "ons": [
     {
-      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar in een renpose met gradenboog bij de knie, naast hetzelfde personage uit elkaar in 10 delen (16:9)",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r2-1920x1080.jpg"
+      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar in een renpose van opzij, elleboog op de eindstop, vlakke gradenboog op de knie (95°), naast hetzelfde personage uit elkaar in 10 delen (16:9)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r3-1920x1080.jpg"
     },
     {
-      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar in een renpose met gradenboog bij de knie, naast hetzelfde personage uit elkaar in 10 delen (vierkant)",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r2-1200x1200.jpg"
+      "naam": "aangekleed personage (MakeHuman, CC0) in elkaar in een renpose van opzij, elleboog op de eindstop, vlakke gradenboog op de knie (95°), naast hetzelfde personage uit elkaar in 10 delen (vierkant)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-bewijsbeeld/beelden/bewijs-r3-1200x1200.jpg"
     }
   ],
   "concurrenten": [

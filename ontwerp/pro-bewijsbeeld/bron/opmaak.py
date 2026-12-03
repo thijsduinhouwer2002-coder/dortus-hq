@@ -18,8 +18,10 @@ os.makedirs(UIT, exist_ok=True)
 CREME, GOUD, ZACHT, PRUIM = (255, 246, 230), (255, 205, 96), (206, 194, 222), (46, 31, 58)
 hj, uj = json.load(open(HJ, encoding="utf-8")), json.load(open(UJ, encoding="utf-8"))
 DELEN, GEW = hj["delen"], hj["aantal_gewrichten"]
-KNIE_POSE, KNIE_STOP = hj["pose"]["Left knee"][0], hj["boog"]["getal"]
-ELLE_POSE, ELLE_STOP = hj["pose"]["Right elbow"]
+R3 = "enkel_nul" in hj.get("boog_beeld", {})   # ronde 3: vlakke gradenboog (Daan #794 moet 1 en 2)
+KNIE_POSE = hj["pose"]["Left knee"][0]
+KNIE_STOP = round(hj["pose"]["Left knee"][1]) if R3 else hj["boog"]["getal"]
+ELLE_POSE, ELLE_STOP = hj["pose"]["Left elbow" if R3 else "Right elbow"]
 assert abs(ELLE_POSE - ELLE_STOP) < 0.5, "elleboog staat niet op de eindstop"
 assert uj["delen"] == DELEN
 
@@ -121,6 +123,65 @@ def boog_labels(d, x, y, W, H, schaal):
     # de pose (95°) staat in het onderschrift; vlak naast "120° stop" werd het een kluwen
 
 
+def plek(fig, cx, onder, box, k):
+    """Zelfde linkerbovenhoek als plak()."""
+    return round(cx - (box[0] + box[2]) / 2 * k), round(onder - box[3] * k)
+
+
+def vlakke_boog(bg, x, y, W, H, straal, schaal):
+    """Ronde 3: de gradenboog als vlakke laag achter het figuur. Middelpunt op het kniescharnier van de add-on, 0° op
+    de lijn waar het onderbeen gestrekt (0°, de rust van de add-on) zou staan, dus in het verlengde van het dijbeen;
+    streepjes per 10°, grens bij de stop van de add-on, de pose-lijn op de echte poshoek. Getekend op 3x en verkleind."""
+    import math
+    bb = hj["boog_beeld"]
+
+    def p(n):
+        return x + bb[n][0] * W, y + bb[n][1] * H
+    kx, ky = p("knie")
+    nx, ny = p("enkel_nul")
+    ex, ey = p("enkel")
+    a0 = math.atan2(ny - ky, nx - kx)
+    ap = math.atan2(ey - ky, ex - kx)
+    d = (ap - a0 + math.pi) % (2 * math.pi) - math.pi
+    zin = 1 if d > 0 else -1
+    hj["_boog_beeldhoek"] = round(abs(math.degrees(d)), 1)
+
+    def rich(g, r):
+        a = a0 + zin * math.radians(g)
+        return kx + math.cos(a) * r, ky + math.sin(a) * r
+    S = 3
+    laag = Image.new("RGBA", (bg.width * S, bg.height * S), (0, 0, 0, 0))
+    dl = ImageDraw.Draw(laag)
+
+    def s3(q):
+        return q[0] * S, q[1] * S
+    r = straal
+    # gevuld vlak van 0° tot de pose
+    vlak = [s3((kx, ky))] + [s3(rich(g, r)) for g in [i * 0.5 for i in range(int(KNIE_POSE * 2) + 1)]]
+    dl.polygon(vlak, fill=(255, 205, 96, 105))
+    # boog van 0° tot de stop
+    lijn = [s3(rich(g, r)) for g in [i * 0.5 for i in range(int(KNIE_STOP * 2) + 1)]]
+    dl.line(lijn, fill=CREME + (255,), width=round(4 * S * schaal), joint="curve")
+    for g in range(0, KNIE_STOP + 1, 10):
+        lang = 22 if g % 30 == 0 else 13
+        dl.line([s3(rich(g, r)), s3(rich(g, r + lang * schaal))], fill=CREME + (255,), width=round(3 * S * schaal))
+    # 0°-lijn en stoplijn (dun), pose-lijn (dik goud)
+    dl.line([s3((kx, ky)), s3(rich(0, r + 30 * schaal))], fill=CREME + (200,), width=round(3 * S * schaal))
+    dl.line([s3((kx, ky)), s3(rich(KNIE_STOP, r + 30 * schaal))], fill=CREME + (200,), width=round(3 * S * schaal))
+    dl.line([s3((kx, ky)), s3(rich(KNIE_POSE, r + 34 * schaal))], fill=GOUD + (255,), width=round(7 * S * schaal))
+    rr = 7 * S * schaal
+    dl.ellipse([kx * S - rr, ky * S - rr, kx * S + rr, ky * S + rr], fill=GOUD + (255,))
+    bg.alpha_composite(laag.resize(bg.size, Image.LANCZOS))
+    return rich, r
+
+
+def boog_getallen(d, rich, r, schaal):
+    """Eén getal groot bij de pose-lijn, klein de 0 en de stop aan de uiteinden van de boog."""
+    tekst_rond(d, rich(KNIE_POSE * 0.5, r * 0.62), f"{KNIE_POSE:.0f}°", tekst(round(44 * schaal), "Bold"), GOUD)
+    tekst_rond(d, rich(-9, r + 26 * schaal), "0°", tekst(round(24 * schaal), "SemiBold"), CREME)
+    tekst_rond(d, rich(KNIE_STOP + 14, r + 40 * schaal), f"stop {KNIE_STOP}°", tekst(round(24 * schaal), "SemiBold"), CREME)
+
+
 def onderschrift(d, cx, y, kop, regel, schaal):
     tekst_rond(d, (cx, y), kop, tekst(round(25 * schaal), "Bold"), GOUD, schaduw=False)
     tekst_rond(d, (cx, y + 36 * schaal), regel, tekst(round(23 * schaal)), ZACHT, schaduw=False)
@@ -145,10 +206,17 @@ def maak_169():
     fh, kh, bh = figuur(HEEL, 1010, 640)
     fu, ku, bu = figuur(UITR, 1010, 430)
     onder = 925
+    rich = None
+    if R3:
+        px, py = plek(fh, 1120, onder, bh, kh)
+        rich, r = vlakke_boog(bg, px, py, fh.width, fh.height, 140, 1.0)
     hx, hy = plak(bg, fh, 1120, onder, bh, kh)
     plak(bg, fu, 1650, onder, bu, ku)
     d = ImageDraw.Draw(bg)
-    boog_labels(d, hx, hy, fh.width, fh.height, 1.0)
+    if R3:
+        boog_getallen(d, rich, r, 1.0)
+    else:
+        boog_labels(d, hx, hy, fh.width, fh.height, 1.0)
     onderschrift(d, 1120, 975, "POSED", "elbow at its stop, knee at " + f"{KNIE_POSE:.0f}°", 1.0)
     onderschrift(d, 1650, 975, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 1.0)
     return bg
@@ -167,11 +235,19 @@ def maak_vierkant():
     fh, kh, bh = figuur(HEEL, 760, 520)
     fu, ku, bu = figuur(UITR, 760, 440)
     onder = 1090
-    hx, hy = plak(bg, fh, 330, onder, bh, kh)
+    rich = None
+    if R3:
+        px, py = plek(fh, 330, onder - 22, bh, kh)
+        rich, r = vlakke_boog(bg, px, py, fh.width, fh.height, 110, 0.85)
+    hx, hy = plak(bg, fh, 330, onder - 22 if R3 else onder, bh, kh)
     plak(bg, fu, 880, onder, bu, ku)
     d = ImageDraw.Draw(bg)
-    boog_labels(d, hx, hy, fh.width, fh.height, 0.85)
-    onderschrift(d, 330, 1118, "POSED", f"elbow at its {ELLE_STOP:.0f}° stop", 0.95)
+    if R3:
+        boog_getallen(d, rich, r, 0.85)
+    else:
+        boog_labels(d, hx, hy, fh.width, fh.height, 0.85)
+    onderschrift(d, 330, 1118, "POSED", f"elbow at its {ELLE_STOP:.0f}° stop, knee at {KNIE_POSE:.0f}°" if R3
+                 else f"elbow at its {ELLE_STOP:.0f}° stop", 0.95)
     onderschrift(d, 880, 1118, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 0.95)
     return bg
 
@@ -179,7 +255,7 @@ def maak_vierkant():
 for beeld, maat in ((maak_169(), "1920x1080"), (maak_vierkant(), "1200x1200")):
     pad = os.path.join(UIT, f"{NAAM}-{maat}.jpg")
     beeld.convert("RGB").save(pad, quality=92)
-    print(pad)
+    print(pad, "boog: hoek nul tot pose in het beeld", hj.get("_boog_beeldhoek"))
 for f in os.listdir(UIT):
     if f.startswith("_icoon"):
         os.remove(os.path.join(UIT, f))
