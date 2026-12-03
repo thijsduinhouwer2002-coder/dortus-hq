@@ -264,3 +264,6 @@ Uitslag #739 r1: NIET GESLAAGD, Gemini 2,5 (plek 3 en 2, uitslag 0956): "show a 
 
 ## 1 dec 2026 ±14:15 NL, Beeldmaker (eigen log)
 #739 ronde 2: `ontwerp/cuts-galerij/beelden/dpen-r2-*`, heel paard in 12 stukken (echte Split to fit, A1, 520 mm, alle groen) met kaart van snijvlak 6-10 (D-pen, D-gat, 6-10 niet meer achter de pen), Blender 5.3.0 lokaal. Blinde test GESLAAGD Gemini 1,0 (`click-cuts-galerij-dpen-r2-2026-12-01-1312.md`, na één 429). Keuring #751 bij Daan. Volgende: na zijn ja klaar om te plakken (Gumroad en Superhive) en #739 dicht; nee = ronde 3 met zijn punten. Let op: de lokale kloon stond op een losse HEAD, dus `push origin main` duwde niets; push met `HEAD:main`.
+
+## 3 dec 2026 ±07:05 NL, Beeldmaker (eigen log)
+#739 dicht: Daan ja 8 (#751), klaar om te plakken onderaan hoofdchat.md. #788 r1: bewijsbeeld Pro `ontwerp/pro-bewijsbeeld/beelden/bewijs-r1-1920x1080.jpg` en `-1200x1200.jpg`: tekenpop in elkaar (rennend, rechterelleboog op de 140° stop, linkerknie 95° met de gradenboog van de add-on zelf) naast dezelfde pop uit elkaar in 10 delen, echte Figure from rig van Pro 1.2.12 (9 gewrichten, GEZIEN in `b-heel.json`), Blender 5.3.0 lokaal. Blinde test gepusht (`click-joints-pro-bewijs-heel-uit`); uitslag en keuring in #788. Volgende: geslaagd = Daan; niet = ronde 2 met de zinnen van Gemini.

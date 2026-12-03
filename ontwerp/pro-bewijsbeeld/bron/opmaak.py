@@ -1,0 +1,182 @@
+"""Opmaak bewijsbeeld Click Joints Pro (#788): de twee renders van bewijs_render.py (doorzichtig) op een pruimkleurige
+studio, met titel, één regel wat het doet en de getallen van de gradenboog. Alle getallen komen uit de json van de
+render (wat de add-on meldde), niet verzonnen.
+
+    python3 opmaak.py <b-heel.png> <b-heel.json> <b-uit.png> <b-uit.json> <fontmap> <icoon.svg> <uitmap> <naam>
+
+Maakt <naam>-1920x1080.jpg en <naam>-1200x1200.jpg.
+"""
+import json
+import os
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HEEL, HJ, UITR, UJ, FONTS, ICOON, UIT, NAAM = sys.argv[1:9]
+os.makedirs(UIT, exist_ok=True)
+CREME, GOUD, ZACHT, PRUIM = (255, 246, 230), (255, 205, 96), (206, 194, 222), (46, 31, 58)
+hj, uj = json.load(open(HJ, encoding="utf-8")), json.load(open(UJ, encoding="utf-8"))
+DELEN, GEW = hj["delen"], hj["aantal_gewrichten"]
+KNIE_POSE, KNIE_STOP = hj["pose"]["Left knee"][0], hj["boog"]["getal"]
+ELLE_POSE, ELLE_STOP = hj["pose"]["Right elbow"]
+assert abs(ELLE_POSE - ELLE_STOP) < 0.5, "elleboog staat niet op de eindstop"
+assert uj["delen"] == DELEN
+
+
+def font(naam, maat, gewicht="Regular"):
+    f = ImageFont.truetype(os.path.join(FONTS, naam), maat)
+    try:
+        f.set_variation_by_name(gewicht)
+    except Exception:  # noqa: BLE001
+        pass
+    return f
+
+
+def titel(maat):
+    return font("Bricolage.ttf", maat, "Bold")
+
+
+def tekst(maat, g="Regular"):
+    return font("Inter.ttf", maat, g)
+
+
+def achtergrond(w, h):
+    """Pruim met een warme gloed achter de figuren en een donkere vloer onderaan, zoals stijl B."""
+    bg = Image.new("RGB", (w, h), (29, 20, 38))
+    gl = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(gl)
+    d.ellipse([int(w * 0.25), int(h * 0.05), int(w * 1.15), int(h * 1.25)], fill=255)
+    gl = gl.filter(ImageFilter.GaussianBlur(w * 0.12))
+    bg = Image.composite(Image.new("RGB", (w, h), (78, 50, 96)), bg, gl)
+    vl = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(vl).rectangle([0, int(h * 0.86), w, h], fill=150)
+    vl = vl.filter(ImageFilter.GaussianBlur(h * 0.05))
+    return Image.composite(Image.new("RGB", (w, h), (22, 15, 29)), bg, vl).convert("RGBA")
+
+
+def figuur(pad, hoogte):
+    im = Image.open(pad).convert("RGBA")
+    box = im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
+    k = hoogte / im.height
+    return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), k, box
+
+
+def plak(bg, fig, cx, onder, box, k, schaduw_b=0.7):
+    """Figuur zo plakken dat het midden van zijn zichtbare deel op cx valt en zijn voeten op onder, met een zachte
+    schaduw op de vloer eronder (alleen sfeer; de render heeft geen wand of vloer)."""
+    x = round(cx - (box[0] + box[2]) / 2 * k)
+    y = round(onder - box[3] * k)
+    bw = (box[2] - box[0]) * k * schaduw_b
+    # schaduw onder de voeten: midden van wat in de onderste 6% van het figuur zit
+    a = fig.getchannel("A")
+    ond = a.crop((0, round(box[3] * k - (box[3] - box[1]) * k * 0.06), fig.width, round(box[3] * k))).getbbox()
+    if ond:
+        cx = x + (ond[0] + ond[2]) / 2
+        bw = max(bw * 0.6, (ond[2] - ond[0]) * 1.6)
+    sch = Image.new("L", bg.size, 0)
+    ImageDraw.Draw(sch).ellipse([cx - bw / 2, onder - bw * 0.07, cx + bw / 2, onder + bw * 0.07], fill=170)
+    sch = sch.filter(ImageFilter.GaussianBlur(bw * 0.06))
+    bg.alpha_composite(Image.composite(Image.new("RGBA", bg.size, (8, 4, 12, 255)), Image.new("RGBA", bg.size, (0, 0, 0, 0)), sch))
+    bg.alpha_composite(fig, (x, y))
+    return x, y
+
+
+def tekst_rond(d, xy, s, f, fill, anker="mm", schaduw=True):
+    if schaduw:
+        d.text((xy[0] + 2, xy[1] + 3), s, font=f, fill=(10, 6, 14, 200), anchor=anker)
+    d.text(xy, s, font=f, fill=fill, anchor=anker)
+
+
+def pil(d, x, y, s, f, kleur=GOUD, tekstkleur=PRUIM):
+    bx = d.textbbox((0, 0), s, font=f)
+    w, h = bx[2] - bx[0], bx[3] - bx[1]
+    px, py = int(f.size * 0.55), int(f.size * 0.38)
+    d.rounded_rectangle([x, y, x + w + 2 * px, y + h + 2 * py], radius=(h + 2 * py) // 2, fill=kleur)
+    d.text((x + px - bx[0], y + py - bx[1]), s, font=f, fill=tekstkleur)
+    return x + w + 2 * px
+
+
+def icoon(maat):
+    uit = os.path.join(UIT, f"_icoon{maat}.png")
+    subprocess.run(["rsvg-convert", "-w", str(maat), "-h", str(maat), ICOON, "-o", uit], check=True)
+    return Image.open(uit).convert("RGBA")
+
+
+def boog_labels(d, x, y, W, H, schaal):
+    """Getallen van de gradenboog op de plek die de render in de json zette (fractie van de render)."""
+    bb = hj["boog_beeld"]
+
+    def p(n):
+        return x + bb[n][0] * W, y + bb[n][1] * H
+    f = tekst(round(26 * schaal), "SemiBold")
+    tekst_rond(d, p("label_0"), "0°", f, CREME)
+    cx, cy = p("label")
+    tekst_rond(d, (cx, cy + 4 * schaal), f"{KNIE_STOP}° stop", f, CREME)
+    ex, ey = p("pose_eind")
+    c0x, c0y = p("centrum")
+    # de pose (95°) staat in het onderschrift; vlak naast "120° stop" werd het een kluwen
+
+
+def onderschrift(d, cx, y, kop, regel, schaal):
+    tekst_rond(d, (cx, y), kop, tekst(round(25 * schaal), "Bold"), GOUD, schaduw=False)
+    tekst_rond(d, (cx, y + 36 * schaal), regel, tekst(round(23 * schaal)), ZACHT, schaduw=False)
+
+
+def maak_169():
+    w, h = 1920, 1080
+    bg = achtergrond(w, h)
+    d = ImageDraw.Draw(bg)
+    ic = icoon(64)
+    bg.alpha_composite(ic, (90, 84))
+    d.text((172, 116), "Click Joints Pro  ·  Add-on for Blender", font=tekst(28, "SemiBold"), fill=ZACHT, anchor="lm")
+    d.text((86, 210), "One figure.", font=titel(86), fill=CREME)
+    d.text((86, 308), f"{DELEN} printable parts.", font=titel(86), fill=GOUD)
+    d.multiline_text((90, 460), f"Figure from rig cuts your rigged\ncharacter into {DELEN} parts with {GEW}\n"
+                     "joints, each with a measured\nbend range.", font=tekst(32), fill=ZACHT, spacing=14)
+    y = 680
+    x = pil(d, 90, y, f"Elbow: stops at {ELLE_STOP:.0f}°", tekst(26, "SemiBold"))
+    pil(d, 90, y + 66, f"Knee: bends 0° to {KNIE_STOP}°", tekst(26, "SemiBold"))
+    d.text((90, 1000), "Rendered in Blender with the add-on's own joints.", font=tekst(22), fill=(150, 136, 168))
+    # figuren
+    fh, kh, bh = figuur(HEEL, 1010)
+    fu, ku, bu = figuur(UITR, 1010)
+    onder = 925
+    hx, hy = plak(bg, fh, 1120, onder, bh, kh)
+    plak(bg, fu, 1665, onder, bu, ku)
+    d = ImageDraw.Draw(bg)
+    boog_labels(d, hx, hy, fh.width, fh.height, 1.0)
+    onderschrift(d, 1120, 975, "POSED", "elbow at its stop, knee at " + f"{KNIE_POSE:.0f}°", 1.0)
+    onderschrift(d, 1665, 975, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 1.0)
+    return bg
+
+
+def maak_vierkant():
+    w = h = 1200
+    bg = achtergrond(w, h)
+    d = ImageDraw.Draw(bg)
+    ic = icoon(52)
+    bg.alpha_composite(ic, (64, 56))
+    d.text((132, 82), "Click Joints Pro  ·  Add-on for Blender", font=tekst(24, "SemiBold"), fill=ZACHT, anchor="lm")
+    d.text((60, 140), "One figure.", font=titel(84), fill=CREME)
+    d.text((60, 234), f"{DELEN} printable parts.", font=titel(84), fill=GOUD)
+    d.text((64, 352), f"Figure from rig: {GEW} joints, each with a measured bend range.", font=tekst(28), fill=ZACHT)
+    fh, kh, bh = figuur(HEEL, 760)
+    fu, ku, bu = figuur(UITR, 760)
+    onder = 1090
+    hx, hy = plak(bg, fh, 330, onder, bh, kh)
+    plak(bg, fu, 880, onder, bu, ku)
+    d = ImageDraw.Draw(bg)
+    boog_labels(d, hx, hy, fh.width, fh.height, 0.85)
+    onderschrift(d, 330, 1118, "POSED", f"elbow at its {ELLE_STOP:.0f}° stop", 0.95)
+    onderschrift(d, 880, 1118, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 0.95)
+    return bg
+
+
+for beeld, maat in ((maak_169(), "1920x1080"), (maak_vierkant(), "1200x1200")):
+    pad = os.path.join(UIT, f"{NAAM}-{maat}.jpg")
+    beeld.convert("RGB").save(pad, quality=92)
+    print(pad)
+for f in os.listdir(UIT):
+    if f.startswith("_icoon"):
+        os.remove(os.path.join(UIT, f))

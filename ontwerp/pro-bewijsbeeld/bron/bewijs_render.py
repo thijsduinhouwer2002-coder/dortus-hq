@@ -4,7 +4,7 @@ figuur uit elkaar.
 De houten tekenpop (commercie/filmpjes/studio/figuur_tekenpop.py, zelf gemaakt), de echte knop Figure from rig van
 Click Joints Pro (zip van main), poseren met de Bend-schuif en de kogels van de add-on (nooit verder dan het bereik
 dat de add-on mat). Bij de linkerknie de gradenboog van de add-on zelf (scharnier_boog.vorm: zelfde boog, streepjes
-en grens als in het paneel) als dunne buis in 3D. Achtergrond doorzichtig met een schaduwvanger, de opmaak zet er de
+en grens als in het paneel) als dunne buis in 3D. Achtergrond doorzichtig zonder wand, de opmaak zet er de
 achtergrond, titel en tekst bij (opmaak.py). Renders, geen foto van een print.
 
     blender -b --factory-startup --python bewijs_render.py -- <pro-zip> <uitmap> b <heel|uit> [samples] [schaal%]
@@ -128,8 +128,8 @@ def gradenboog(knie, pose, drager=os.environ.get("BW_DRAGER", "Left knee")):
     log("boog: hoeken pose-lijn tot dijbeen", [(round(h, 1), s) for h, s in keus])
     R = (v["boog"][0] - v["centrum"]).length
     d = max(0.4, R * 0.034)
-    wit = mat_licht("boog_wit", (1.0, 0.96, 0.88), 6.0)
-    goud = mat_licht("boog_goud", (1.0, 0.72, 0.22), 9.0)
+    wit = mat_licht("boog_wit", (1.0, 0.97, 0.92), 3.0)
+    goud = mat_licht("boog_goud", (1.0, 0.62, 0.12), 2.2)
     buis("boog", [t(p) for p in v["boog"]], d, wit)
     for g, p0, p1 in v["streepjes"]:
         lang = 1.0 if g % 30 else 1.6
@@ -148,7 +148,7 @@ def gradenboog(knie, pose, drager=os.environ.get("BW_DRAGER", "Left knee")):
 def schaduwvanger():
     for o in bpy.context.scene.objects:
         if o.name.startswith("studio_wand"):
-            o.is_shadow_catcher = True
+            o.visible_camera = False   # geen wand in beeld; de opmaak zet de achtergrond en een zachte schaduw
     bpy.context.scene.render.film_transparent = True
 
 

@@ -1,0 +1,42 @@
+{
+ "stijl": "b",
+ "shot": "uit",
+ "figuur": "tekenpop (zelf gemaakt)",
+ "uitslag": "{'FINISHED'}",
+ "gewrichten": [
+  "Left elbow · Hinge · 0–140° · from rig",
+  "Right elbow · Hinge · 0–140° · mirror",
+  "Left knee · Hinge · 0–120° · from rig",
+  "Right knee · Hinge · 0–120° · mirror",
+  "Neck · Ball · ±20° · preset",
+  "Left shoulder · Ball · ±30° · preset",
+  "Right shoulder · Ball · ±30° · preset",
+  "Left hip · Ball · ±25° · preset",
+  "Right hip · Ball · ±30° · preset"
+ ],
+ "delen": 10,
+ "aantal_gewrichten": 9,
+ "uit_elkaar_keer": 2.0,
+ "ouders": {
+  "Left elbow": "Figuur_A_A_A_A_A_B",
+  "Right elbow": "Figuur_A_A_A_A_A_A_B",
+  "Left knee": "Figuur_A_A_A_A_A_A_A_B",
+  "Right knee": "Figuur_A_A_A_A_A_A_A_A_B",
+  "Neck": "Figuur_A_A_A_A_A_A_A_A_A",
+  "Left shoulder": "Figuur_A_A_A_A_A_A_A_A_A",
+  "Right shoulder": "Figuur_A_A_A_A_A_A_A_A_A",
+  "Left hip": "Figuur_A_A_A_A_A_A_A_A_A",
+  "Right hip": "Figuur_A_A_A_A_A_A_A_A_A"
+ },
+ "objecten": [
+  "Left elbow",
+  "Left hip",
+  "Left knee",
+  "Left shoulder",
+  "Neck",
+  "Right elbow",
+  "Right hip",
+  "Right knee",
+  "Right shoulder"
+ ]
+}
