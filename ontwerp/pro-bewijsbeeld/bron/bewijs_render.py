@@ -1,0 +1,200 @@
+"""Bewijsbeeld Click Joints Pro (#788, Beeldmaker 3 dec 2026): één heel figuur in elkaar in een pose, en hetzelfde
+figuur uit elkaar.
+
+De houten tekenpop (commercie/filmpjes/studio/figuur_tekenpop.py, zelf gemaakt), de echte knop Figure from rig van
+Click Joints Pro (zip van main), poseren met de Bend-schuif en de kogels van de add-on (nooit verder dan het bereik
+dat de add-on mat). Bij de linkerknie de gradenboog van de add-on zelf (scharnier_boog.vorm: zelfde boog, streepjes
+en grens als in het paneel) als dunne buis in 3D. Achtergrond doorzichtig met een schaduwvanger, de opmaak zet er de
+achtergrond, titel en tekst bij (opmaak.py). Renders, geen foto van een print.
+
+    blender -b --factory-startup --python bewijs_render.py -- <pro-zip> <uitmap> b <heel|uit> [samples] [schaal%]
+
+Schrijft b-<shot>.png en b-<shot>.json (gewrichten, delen, pose en graden zoals de add-on ze meldde, en waar de
+boog en zijn getallen in het beeld vallen, als fractie van breedte en hoogte).
+"""
+import importlib
+import json
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+STUDIO = os.path.abspath(os.path.join(HIER, "..", "..", "..", "commercie", "filmpjes", "studio"))
+os.environ.setdefault("STUDIO_DIR", STUDIO)
+sys.path.insert(0, STUDIO)
+import figuur_laden as FL  # noqa: E402
+import figuur_tekenpop as T  # noqa: E402
+
+PRO = os.path.abspath(os.path.join(HIER, "..", "..", "click-joints-pro-v2", "bron", "pro_beelden.py"))
+M = {"__name__": "pro_beelden", "__file__": PRO}
+_bron = open(PRO, encoding="utf-8").read()
+assert "\nmain()\n" in _bron
+exec(compile(_bron.replace("\nmain()\n", "\n"), PRO, "exec"), M)   # noqa: S102 (eigen code uit de repo)
+SHOT, UIT, STIJL = M["SHOT"], M["UIT"], M["STIJL"]
+meting = M["meting"]
+meting["figuur"] = "tekenpop (zelf gemaakt)"
+VOOR, ACHTER = Vector((0, -1, 0)), Vector((0, 1, 0))
+# Rennen: rechterarm tot de eindstop van de elleboog, linkerbeen naar achteren met de knie ver gebogen.
+SCHARNIER = {"Right elbow": 140.0, "Left elbow": 55.0,
+             "Left knee": float(os.environ.get("BW_KNIE", "95")), "Right knee": 18.0}
+KOGEL = {"Right shoulder": (30.0, VOOR), "Left shoulder": (30.0, ACHTER), "Left hip": (25.0, ACHTER),
+         "Right hip": (25.0, VOOR), "Neck": (6.0, VOOR)}
+BOOG_KNIE = "Left knee"
+
+
+def log(*a):
+    print("[bewijs]", *a, flush=True)
+
+
+def figuur():
+    if "figuur_uit_rig" not in dir(bpy.ops.click_joints):
+        bpy.ops.extensions.package_install_files(filepath=M["ZIP"], repo="user_default", enable_on_install=True)
+    arm, ob, _p = FL.laad_figuur("tekenpop", M["H"])
+    return arm, ob
+
+
+def mat_licht(naam, kleur, kracht):
+    m = bpy.data.materials.new(naam)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    e = nt.nodes.new("ShaderNodeEmission")
+    e.inputs[0].default_value = (*kleur, 1)
+    e.inputs[1].default_value = kracht
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(e.outputs[0], o.inputs[0])
+    return m
+
+
+def buis(naam, punten, dikte, mat):
+    cd = bpy.data.curves.new(naam, "CURVE")
+    cd.dimensions = "3D"
+    cd.bevel_depth = dikte
+    cd.bevel_resolution = 4
+    sp = cd.splines.new("POLY")
+    sp.points.add(len(punten) - 1)
+    for p, q in zip(sp.points, punten):
+        p.co = (q.x, q.y, q.z, 1)
+    ob = bpy.data.objects.new(naam, cd)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.data.materials.append(mat)
+    ob.visible_shadow = False
+    return ob
+
+
+def gradenboog(knie, pose, drager=os.environ.get("BW_DRAGER", "Left knee")):
+    """De boog van de add-on (scharnier_boog.vorm) om de knie, meebewogen met de heup (HEEL van pose_en_uiteen)."""
+    sb = importlib.import_module("bl_ext.user_default.click_joints.betaald.scharnier_boog")
+    a, b = M["paar"](knie)
+    v = sb.vorm(a, b, pose)
+    # het zichtbare dijbeen (deel B van de heup) draagt de knie: zijn verplaatsing van rust naar pose geldt ook voor de boog
+    dij = M["stukken_b"](M["zichtbaar"](a.get("cj_figuur")))[drager]
+    mw = M["HEEL"].get(dij.name)
+    meting["boog_drager"] = dij.name
+    t0 = (lambda p: mw @ p) if mw is not None else (lambda p: p)
+    # De boog draait in de pose-weergave de ene of de andere kant op (links of gespiegeld). Kies de kant waarbij de
+    # pose-lijn langs het echte dijbeen in het beeld valt; de hoek tussen die twee staat in de json.
+    c0 = v["centrum"]
+    d0 = (v["label_0"] - c0).normalized()
+    zij = Vector(v["normaal"]).normalized().cross(d0)
+    dijb = M["stukken_b"](M["zichtbaar"](a.get("cj_figuur")))["Left hip"]
+    dij_mid = sum((dijb.matrix_world @ Vector(h) for h in dijb.bound_box), Vector()) / 8
+
+    def maak_t(sp):
+        if not sp:
+            return t0
+        return lambda p: t0(p - 2 * (p - c0).dot(zij) * zij)
+    keus = []
+    for sp in (False, True):
+        tt = maak_t(sp)
+        hoek = math.degrees((tt(v["pose_eind"]) - tt(c0)).angle(dij_mid - tt(c0)))
+        keus.append((hoek, sp))
+    hoek, sp = min(keus)
+    t1 = maak_t(sp)
+    # De boog ligt in het vlak door het draaipunt, dus binnen het been. Schuif hem langs de scharnieras naar de camera,
+    # net buiten het been (zoals de add-on hem in de weergave over het model tekent).
+    nw = (t1(c0 + Vector(v["normaal"])) - t1(c0)).normalized()
+    a_ = math.radians(float(os.environ.get("BW_HOEK", "62")))
+    if nw.dot(Vector((math.sin(a_), -math.cos(a_), 0))) < 0:
+        nw = -nw
+    schuif = nw * float(os.environ.get("BW_SCHUIF", "1.25")) * sb.dikte(a, b)
+    meting["boog_schuif_mm"] = round(schuif.length, 2)
+    t = (lambda p: t1(p) + schuif)
+    meting["boog_spiegel"] = sp
+    meting["boog_hoek_pose_lijn_tot_dijbeen"] = round(hoek, 1)
+    log("boog: hoeken pose-lijn tot dijbeen", [(round(h, 1), s) for h, s in keus])
+    R = (v["boog"][0] - v["centrum"]).length
+    d = max(0.4, R * 0.034)
+    wit = mat_licht("boog_wit", (1.0, 0.96, 0.88), 6.0)
+    goud = mat_licht("boog_goud", (1.0, 0.72, 0.22), 9.0)
+    buis("boog", [t(p) for p in v["boog"]], d, wit)
+    for g, p0, p1 in v["streepjes"]:
+        lang = 1.0 if g % 30 else 1.6
+        q1 = p0 + (p1 - p0) * lang
+        buis(f"streep_{g}", [t(p0), t(q1)], d * (0.7 if g % 30 else 0.9), wit)
+    c = t(v["centrum"])
+    buis("as_lijn", [c, t(v["as_eind"])], d * 0.8, wit)
+    buis("grens_lijn", [c, t(v["grens_eind"])], d * 0.8, wit)
+    if v["pose_eind"] is not None:
+        buis("pose_lijn", [c, t(v["pose_eind"])], d * 1.9, goud)
+    meting["boog"] = {"getal": v["getal"], "pose": pose, "straal_mm": round(R, 2)}
+    return {"centrum": c, "label_0": t(v["label_0"]), "label": t(v["label"]),
+            "pose_eind": t(v["pose_eind"]) if v["pose_eind"] is not None else None}
+
+
+def schaduwvanger():
+    for o in bpy.context.scene.objects:
+        if o.name.startswith("studio_wand"):
+            o.is_shadow_catcher = True
+    bpy.context.scene.render.film_transparent = True
+
+
+def main():
+    arm, ob = figuur()
+    naam, delen = M["maak_gewrichten"](arm, ob)
+    meting["aantal_gewrichten"] = len(meting.get("gewrichten", []))
+    T.materialen(delen, rand_mm=0.35)
+    inst = bpy.context.scene.click_joints
+    try:
+        bpy.context.window_manager.cj_scharnier_boog = False
+        inst.toon_bereik = False
+    except Exception:  # noqa: BLE001
+        pass
+    inst.uit_elkaar = False
+    M["U"]().zet_alle(bpy.context.scene)
+    objs = M["zichtbaar"](naam)
+    if SHOT == "heel":
+        meting["pose"] = {n: M["buig"](n, g) for n, g in SCHARNIER.items()}
+        meting["kogels"] = M["pose_kogels"](objs, KOGEL)
+    keer = {"heel": 0.0, "uit": 2.0}[SHOT]
+    meting["uit_elkaar_keer"] = keer
+    meting["ouders"] = M["pose_en_uiteen"](objs, keer)
+    objs = M["zichtbaar"](naam)
+    M["studio"](M["laagste"](objs))
+    schaduwvanger()
+    plek = None
+    bx, by = 1200, 1500
+    M["render_instellingen"](bx, by)
+    bpy.context.scene.render.film_transparent = True
+    if SHOT == "heel":
+        pose = meting["pose"][BOOG_KNIE][0]
+        plek = gradenboog(BOOG_KNIE, pose)
+        M["kader"](objs, float(os.environ.get("BW_HOEK", "62")), 6, (0.08, 0.92), 0.45, lens=60, ymid=0.5)
+    else:
+        M["kader"](objs, 24, 8, (0.06, 0.94), 0.45, lens=60, ymid=0.5)
+    if plek:
+        from bpy_extras.object_utils import world_to_camera_view
+        sc = bpy.context.scene
+        meting["boog_beeld"] = {k: [round(world_to_camera_view(sc, sc.camera, p).x, 4),
+                                    round(1 - world_to_camera_view(sc, sc.camera, p).y, 4)]
+                                for k, p in plek.items() if p is not None}
+    meting["objecten"] = sorted({(o.get("cj_naam") or o.name) for o in objs})[:40]
+    M["render"](SHOT)
+    json.dump(meting, open(os.path.join(UIT, f"{STIJL}-{SHOT}.json"), "w"), indent=1, ensure_ascii=False,
+              default=str)
+
+
+main()

@@ -1,0 +1,78 @@
+name: Pro bewijsbeeld (heel figuur in elkaar en uit elkaar, #788)
+
+# 3 dec 2026, Beeldmaker (#788): de houten tekenpop (eigen werk, commercie/filmpjes/studio/figuur_tekenpop.py), de echte
+# knop Figure from rig van Click Joints Pro (zip van deze commit), gepost met de schuif en de kogels van de add-on, met
+# de gradenboog van de add-on (scharnier_boog.vorm) bij de linkerknie. Twee renders met doorzichtige achtergrond:
+# heel (in elkaar, rennend) en uit (uit elkaar). De opmaak (titel, tekst) doet ontwerp/pro-bewijsbeeld/bron/opmaak.py.
+# Alles in release pro-bewijsbeeld-1. Niets wordt geplaatst, niets kost geld.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/pro-bewijsbeeld.yml", "ontwerp/pro-bewijsbeeld/bron/bewijs_render.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: pro-bewijsbeeld-1
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [heel, uit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.0 en de Pro-zip
+        run: |
+          B="release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null || true
+          (cd producten/blender-gewrichten && PRO_VERSIE=1.2.12 bash e2e/maak_zip.sh betaald)
+          sha256sum /tmp/click_joints_betaald.zip
+      - name: Render ${{ matrix.shot }}
+        env:
+          SHOT: ${{ matrix.shot }}
+          BW_HOEK: "70"
+          BLENDER_USER_RESOURCES: /tmp/cj
+          BLENDER_USER_CONFIG: /tmp/cj/config
+          BLENDER_USER_EXTENSIONS: /tmp/cj/extensions
+        run: |
+          mkdir -p /tmp/uit
+          timeout 4200 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip /tmp/uit b "$SHOT" 64 100 2>&1 | tee /tmp/uit/b-$SHOT.log | grep -E "\[pro\]|\[bewijs\]|Traceback|Error" | cut -c1-400
+          [ -s "/tmp/uit/b-$SHOT.png" ] || { echo "FOUT: geen render"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.shot }}
+          path: /tmp/uit/
+          retention-days: 7
+
+  release:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/a
+      - name: In release pro-bewijsbeeld-1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/b && find /tmp/a -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} /tmp/b/ \;
+          printf '%s\n' "Bewijsbeeld Click Joints Pro (#788), 3 dec 2026, Beeldmaker Dortus. Renders in Blender 5.3.0 (Cycles) in deze workflow, geen AI-beeld, geen foto van een print." "Figuur: houten tekenpop, eigen werk van Dortus. Gewrichten uit de echte knop Figure from rig van Click Joints Pro 1.2.12; pose met de schuif en de kogels van de add-on binnen het gemeten bereik; gradenboog bij de linkerknie uit scharnier_boog.vorm van de add-on. b-*.json: wat de add-on meldde." > /tmp/notes.md
+          for i in 1 2 3; do
+            if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+            else
+              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Pro bewijsbeeld 1" --notes-file /tmp/notes.md && break
+            fi
+            sleep 20
+          done
