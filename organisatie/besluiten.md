@@ -81,7 +81,6 @@
 
 ## Nieuwe besluiten (vanaf 24 nov 2026 22:00)
 
-- 25 nov 22:03, Thijs: **Click Cuts introprijs $19 tot en met 14 dec** (ja). Vaste prijs daarna op basis van verkoop.
 - 25 nov 22:03, Thijs: de hoofdchat mag altijd naar main van repo dortus (dortus.com) pushen. De automatische toestemmingscontrole weigert dat toch; daarom gaat het via een pull request die Thijs met één klik samenvoegt (eerste: dortus PR #128, gekeurde Fit test strip, direct-zip en gidsen 2 en 3).
 - 25 nov 23:01 (Thijs): geen testprint nu. Eerst installs en verkopen; een print pas als er echte verkopen zijn en het scharnier ertoe gaat doen. Nergens beweren dat het getest is blijft gelden.
 - 25 nov 23:40 (hoofdchat, past bij Thijs 23:01 "eerst installs en geld"): **bouwstop nieuwe functies in Click Joints Pro tot 20 verkopen**; alleen bugfixes en overstap-gemak (#114, link naar Pro in de gratis versie). Plus: 10 gratis Pro-licenties voor makers die echt printen en een foto delen. Zie `organisatie/plan-tot-half-december.md`, "Verbeteringen 25 nov".
@@ -125,3 +124,4 @@
 - 1 dec 22:41, Thijs: **overal uitbrengen** (elke winkel, elk land, elk programma, elke printer, eigen site). Uitwerking: `organisatie/visie.md` kop 8 (één kern met een schil per programma; volgorde winkels, kern losmaken, webtool, Fusion).
 - 2 dec 07:32, Thijs: **dortus-hq blijft openbaar, ook met de Pro-code erin** (privé kost Actions-minuten, ±5.500 per maand tegen 2.000 gratis; afkijken kan ook leren). Niet opnieuw voorstellen tenzij de repo aandacht krijgt (sterren, forks).
 - 2 dec 21:48, Thijs: **de hoofdchat trekt de kar, ook als Thijs even op is.** Nieuwe regel 1 bovenaan CLAUDE.md. Reden: na weken zonder verkoop zakt de zin; hij heeft ons nu echt nodig.
+- 3 dec 06:05, hoofdchat (Thijs 06:02 "je mag alles doen"; weeklimiet op 3% na 9 uur, GEZIEN): Beeldmaker (elke 3 uur) en Verspreider (elke 3 uur) weer aan. Outreach-mails hooguit 5 per dag: van 15 codes nog geen gebruikt. Bij het dagrapport kijken: blijft het onder ±10% per dag, dan meer aan.
