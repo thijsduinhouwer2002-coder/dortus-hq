@@ -1,7 +1,7 @@
 # Plakkaart Blendkit: Click Joints Pro 1.2.12 als For Sale (Bram, 2 dec 2026, issue #767)
 
 **Voor:** hoofdchat (Chrome op de HP, Blendkit-account van Thijs is al ingelogd). Nieuwe add-on-pagina, los van de gratis "Click Joints" (die staat sinds 2 dec 04:55 als "uploaded (awaiting validation)", GEZIEN `commercie/geplaatst.md`).
-**Status:** **klaar om te plakken** (2 dec 08:15 NL). Hoofdbeeld GESLAAGD in de blinde test (gemiddelde plek 1,0, twee keer plek 1 tegen Printwright, BedSplit en RegoSplit, `organisatie/blindtest/uitslag/click-joints-pro-blendkit-vierkant-2026-12-02-0614.md`, GEZIEN). Daan akkoord ja, kwaliteitscijfer 8 (`platformen/blender/keuring/2026-12-02-plakkaart-blendkit-pro-769.md`, #769, GEZIEN).
+**Status:** **klaar om te plakken** (2 dec 08:15 NL; zip met eigen id 3 dec, zie Zip). Hoofdbeeld GESLAAGD in de blinde test (gemiddelde plek 1,0, twee keer plek 1 tegen Printwright, BedSplit en RegoSplit, `organisatie/blindtest/uitslag/click-joints-pro-blendkit-vierkant-2026-12-02-0614.md`, GEZIEN). Daan akkoord ja, kwaliteitscijfer 8 (`platformen/blender/keuring/2026-12-02-plakkaart-blendkit-pro-769.md`, #769, GEZIEN).
 
 **Waarom (geld):** op Blendkit houdt de maker 75%, met 4% betaalkosten en $0,50 per verkoop; Blendkit geeft er zelf 15% korting op zonder dat het onze commissie raakt (DERDEN, https://www.blendkit.com/add-ons-upload-beta/, curl 2 dec). Er staat geen enkele gewrichten-add-on voor figuren; wel betaalde print-add-ons van $8 tot $24 voor knippen, verbinders, 3MF en afwerking (GEZIEN, zoek-API `asset_type:addon` met "print", "3d print", "joint", "split", curl 2 dec). Weekdoel: 3 nieuwe Pro-verkopen vóór zo 6 dec. Per verkoop houden wij ongeveer $13 over (GOK: 75% van $19 is $14,25, min 4% en $0,50, als die van ons deel afgaan).
 
@@ -30,13 +30,13 @@ One button reads your rig: hinges with end stops at elbows and knees, ball joint
 - **Categorie:** dezelfde als de gratis pagina (Mesh als die bestaat, anders Modeling).
 - **Status:** For Sale. **Prijs:** $19 (gelijk aan Gumroad Personal, GEZIEN `price_cents 1900` curl 2 dec; Superhive gaat ook naar $19, besluit 24 nov). Kopers op Blendkit zien $16,15 door de 15% van Blendkit zelf; die korting betaalt Blendkit, niet wij, en we kunnen hem niet uitzetten (DERDEN, add-ons-upload-beta). Dat Blendkit daardoor iets goedkoper is dan Gumroad, nemen we voor lief.
 - **Meedoen aan Blendkit-sales (los van de 15%):** nee, voor nu. Reden: elke extra korting bovenop de 15% maakt het verschil met Gumroad en Superhive, waar mensen al voor $19 kochten, nog groter. Na de eerste verkopen opnieuw bekijken (Bram).
-- **Zip:** `click_joints_pro-1.2.12.zip`, dezelfde inhoud als op Gumroad (Version 1.2.12, GEZIEN curl 2 dec). De zip staat niet in de repo (besluit Thijs 15 nov 19:52). Opnieuw bouwen in een kloon van dortus-hq:
+- **Zip (nieuw 3 dec, #767):** `click_joints_pro_blendkit-1.2.12.zip`. Blendkit weigerde de gewone Pro-zip: "An add-on with the ID click_joints already exists on Blendkit" (GEZIEN hoofdchat 3 dec 05:52). Deze zip is dezelfde Pro 1.2.12 (zelfde 50 bestanden als op Gumroad en Superhive), alleen met `id = "click_joints_pro"` in het manifest; de code gebruikt overal `__package__`, dus verder verandert er niets (GEZIEN, `diff -r` geeft alleen die ene regel). De zip staat niet in de repo (besluit Thijs 15 nov 19:52). Bouwen in een kloon van dortus-hq:
   ```
-  bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 06d47adf 1.2.12 click_joints_pro-1.2.12.zip aafdab907e868d31e50c6949cba66711eb9588bef504969a5f38b3dbe765b795
+  bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro_blendkit-1.2.12.zip
   ```
-  Laatste regel moet `GELIJK aan de geteste zip` zijn (Bram deed dit op 2 dec, GELIJK, GEZIEN). Of de zip uit de Gumroad-bibliotheek van Thijs, zelfde inhoud. Niet uitpakken, niet hernoemen.
+  Laatste regel moet `GELIJK aan de geteste Blendkit-zip` zijn, inhoud-hash `249e7af882ed23242abcdc3e7cd9ff9c2e718de7d9668098dd6de18e08715c3a` (50 bestanden). De zip-sha256 verschilt per bouw door tijdstempels; dat is niet erg, de inhoud-hash telt. Getest in echte Blender: workflow `click-joints-pro-blendkit.yml` (valideren zoals Blender Extensions en de betaalde toetsen van 1.2.12, ook met de gratis ernaast). Niet uitpakken, niet hernoemen. Upload in het bestaande concept: https://www.blendkit.com/creators/addons/update/aaa840a4-2f22-4ee1-932f-9ec8439f4ee2/
 
-**Let op, id van de extensie:** gratis en Pro hebben allebei `id = "click_joints"` in het manifest (GEZIEN). Op Blender Extensions en Gumroad is dat zo bedoeld (Pro vervangt gratis). Weigert Blendkit de upload omdat het id al bestaat bij de gratis pagina: niet doorduwen, melden in #767; dan maakt Bram een Blendkit-zip met een eigen id.
+**Id van de extensie:** op Blendkit heet Pro `click_joints_pro`, de gratis `click_joints`. Zet iemand Pro aan terwijl de gratis aan staat, dan zet Pro de gratis netjes uit (#114, werkt omdat Pro zoekt op modules die op `.click_joints` eindigen). Wie Pro van Gumroad en van Blendkit allebei aanzet, krijgt twee keer dezelfde knoppen; dat is een randgeval van iemand die twee keer kocht (GOK: komt bijna niet voor).
 
 ## 3. Inhoudsblokken (in deze volgorde)
 Op de gratis pagina werden koppen `##` in het tekstblok; dat mag hier ook.

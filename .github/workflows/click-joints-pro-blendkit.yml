@@ -1,0 +1,63 @@
+name: Click Joints Pro Blendkit-zip (eigen id, echte Blender)
+
+# Bram, 3 dec 2026, #767: Blendkit weigerde de Pro-zip omdat id click_joints al bestaat (gratis pagina).
+# Deze run bouwt de Blendkit-zip (id click_joints_pro, verder dezelfde 50 bestanden als Pro 1.2.12),
+# valideert hem zoals Blender Extensions en draait de betaalde toetsen van 1.2.12 erop, ook gratis naast Pro.
+# De zip zelf komt niet in de repo of release (besluit Thijs 15 nov 19:52); wie plakt bouwt hem opnieuw.
+on:
+  push:
+    branches: [main]
+    paths: ["producten/blender-gewrichten/winkel/blendkit-zip.sh", ".github/workflows/click-joints-pro-blendkit.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blendkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        blender: ["4.2.23", "5.3.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Systeempakketten
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip
+      - name: Blender ${{ matrix.blender }} ophalen
+        run: |
+          V="${{ matrix.blender }}"; KORT="${V%.*}"
+          B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          /tmp/blender/blender --version | head -1
+      - name: Blendkit-zip bouwen (moet GELIJK zeggen)
+        run: bash producten/blender-gewrichten/winkel/blendkit-zip.sh /tmp/blendkit.zip
+      - name: Gratis zip en toetsen van 1.2.12 (zelfde commit)
+        run: |
+          mkdir -p /tmp/oud
+          git archive 06d47adfb7279363bd52d4dd6206cb0e2554596d producten/blender-gewrichten | tar -x -C /tmp/oud
+          cd /tmp/oud/producten/blender-gewrichten
+          bash e2e/maak_zip.sh
+          # De toets zocht alleen modules op click_joints; de Blendkit-zip heet click_joints_pro.
+          sed -i 's/if a.module.endswith("click_joints")\]/if a.module.endswith(("click_joints", "click_joints_pro"))]/' e2e/test_betaald.py
+          grep -q 'endswith(("click_joints", "click_joints_pro"))' e2e/test_betaald.py || { echo "FOUT: toets niet aangepast"; exit 1; }
+      - name: Valideren zoals Blender Extensions
+        run: /tmp/blender/blender --command extension validate /tmp/blendkit.zip
+      - name: Betaalde toetsen op de Blendkit-zip, met gratis ernaast
+        env:
+          BLENDER_USER_RESOURCES: /tmp/cj_bk
+          BLENDER_USER_CONFIG: /tmp/cj_bk/config
+          BLENDER_USER_EXTENSIONS: /tmp/cj_bk/extensions
+        working-directory: /tmp/oud/producten/blender-gewrichten
+        run: |
+          /tmp/blender/blender -b --factory-startup --python e2e/test_betaald.py -- /tmp/blendkit.zip /tmp/click_joints.zip 2>&1 | tee /tmp/bk.log
+          grep -q "OK betaalde build staat aan \['bl_ext.user_default.click_joints_pro'\]" /tmp/bk.log || { echo "FOUT: niet als click_joints_pro aan"; exit 1; }
+          grep -q "klaar: 0 FOUT" /tmp/bk.log
