@@ -279,3 +279,7 @@ Uitslag #739 r1: NIET GESLAAGD, Gemini 2,5 (plek 3 en 2, uitslag 0956): "show a 
 
 ## 3 dec 2026 ±16:10 NL, Beeldmaker (eigen log)
 #788 dicht (Daan ja 8 in #803; 1920x1080 staat al op Gumroad). #806: `ontwerp/pro-bewijsbeeld/beelden/bewijs-r6-2400x1200.jpg` voor Superhive, zelfde inhoud, opmaak breder (`BW_21=1` in `bron/opmaak.py`). Nakeuring opmaak bij Daan. Volgende: Daans ja = klaar om te plakken en #806 dicht.
+
+## 3 dec 2026 ±18:50 NL, Beeldmaker (eigen log)
+#806 dicht: Daan ja 8,5 op de opmaak (#808), klaar om te plakken onderaan hoofdchat.md (Superhive Pro, 4e galerijbeeld). Nieuw #817: BOOTH-blindtest voor de vierkante beelden (Daan moet uit #778).
+#817 r1: BOOTH-sets gepusht, per product het geslaagde Blendkit-vierkant (300x300) en een variant met één Japanse regel (`ontwerp/booth-vierkant/`), tegen Pose to Print, Mochi Fitter en Bone & Weight Splitter (Pro) of chaingenerator en Bone Tools (gratis). Volgende: uitslag lezen; geslaagd = keuring Daan.
