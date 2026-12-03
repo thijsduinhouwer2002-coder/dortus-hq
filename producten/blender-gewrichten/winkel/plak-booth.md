@@ -113,7 +113,8 @@ Version 1.2.12。GPL-3.0-or-later。Made by Dortus.
 
 ### Velden
 - **商品種類:** ダウンロード商品. **カテゴリ:** 3Dモデル > 3Dツール・システム. **年齢制限:** 全年齢. **価格:** ¥0 (gratis: geen kosten bij BOOTH, GEZIEN).
-- **ファイル:** `producten/blender-gewrichten/uitgave/click_joints-0.1.4.zip` (sha256 `5b62ea57aabf5769047b55fe3cad866dc2fa8676522602d8505b7a0a2d72440d`, GEZIEN 2 dec; gelijk aan extensions.blender.org). Download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/uitgave/click_joints-0.1.4.zip
+- **ファイル:** de **direct-zip** `producten/blender-gewrichten/uitgave/click_joints_direct-0.1.4.zip` (55.026 bytes, sha256 `5ba27e939814624f3353171f6ce36f0c0f03198abfb59ef9020cca626573903f`, GEZIEN 3 dec; dezelfde als op dortus.com, Gumroad gratis en Printables). Download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/uitgave/click_joints_direct-0.1.4.zip
+  Waarom niet de extensions-zip (#810, 3 dec): die noemt Pro nergens, omdat extensions.blender.org dat verbiedt (regels 6.1 en 6.3); op BOOTH geldt die regel niet. De direct-zip is dezelfde gekeurde 0.1.4 (Daan #713) plus drie knoppen op slot (Figure from rig, Hinge with end stop, Body-part presets) en onderaan "Upgrade to Pro" naar dortus.com/click-joints/#pro.
 - **商品画像:**
   1. `producten/blender-gewrichten/winkel/blendkit/blendkit-vierkant-r1-1200x1200.jpg` (vierkant; blinde test GESLAAGD, gemiddelde plek 1,0, `organisatie/blindtest/uitslag/click-joints-blendkit-vierkant-2026-12-02-0219.md`, GEZIEN). Zelfde vraag voor Daan als bij Pro (set tegen gratis Blender-add-ons op BOOTH).
   2. `ontwerp/gratis-extensions/beelden/gratis-preview-1-place-r1-1920x1080.jpg`
@@ -153,7 +154,7 @@ Click Joints｜可動フィギュアの3Dプリント用ボールジョイント
 腕と脚が分かれた、高さ約200 mm以上のフィギュアで最もよく機能します。アドオンの画面表示は英語です。
 
 ■ 体全体を動かせるフィギュアにしたいなら
-Click Joints Pro（有料）はリグを読み取り、ひじとひざにはストッパー付きのヒンジ、肩・股関節・首にはボールジョイントを配置します。上の機能はすべて無料版に入っています。Pro ではリグボタン、ストッパー付きヒンジ、部位別プリセットが加わります。
+Click Joints Pro（有料）はリグを読み取り、ひじとひざにはストッパー付きのヒンジ、肩・股関節・首にはボールジョイントを配置します。上の機能はすべて無料版に入っています。Pro ではリグボタン、ストッパー付きヒンジ、部位別プリセットが加わります。この3つのボタンは、パネルに鍵マーク付きで表示されます。
 Click Joints Pro：[Pro のBOOTHページのリンク]
 
 ■ サポート・ライセンス
@@ -170,7 +171,7 @@ GPL-3.0-or-later。Made by Dortus.
 - **Wat het doet:** de zeven punten van Blendkit blok 5, zelfde volgorde (kogel en kom of pen en gat in twee waterdichte delen; buigbereik in graden, rood voorbij de grens met hoeveel; pasring groen, geel, rood; Auto size of een duidelijke melding; speling in mm, 0,1 tot 0,3 gebruikelijk; uit elkaar getrokken weergave en Make watertight op een kopie; export STL of 3MF per deel in mm).
 - **Gebruik:** de zes stappen van de itch.io-tekst (installeren of via extensions.blender.org; figuur kiezen, N, tab; Shift + rechtsklik; Place joint met Auto; Bend slepen, rood is te ver; Export).
 - Eerst de Fit test strip printen (link); werkt het best bij losse armen en benen, ongeveer 200 mm of groter. Nieuw: "De add-on is in het Engels."
-- **Hele figuur laten bewegen?** de Pro-alinea van Blendkit blok 11, met link.
+- **Hele figuur laten bewegen?** de Pro-alinea van Blendkit blok 11, met link, plus één nieuwe zin (#810): "Deze drie knoppen staan in het paneel met een slotje."
 - **Hulp en licentie:** zoals bij Pro, zonder versienummer.
 
 ## Bron per zin

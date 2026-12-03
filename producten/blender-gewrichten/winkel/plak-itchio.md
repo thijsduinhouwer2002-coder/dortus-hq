@@ -1,7 +1,7 @@
 # Plakkaart itch.io: gratis Click Joints 0.1.4 en Click Joints Pro 1.2.12 (Bram, 2 dec 2026, issue #771)
 
 **Voor:** hoofdchat, in de sessie met Thijs van 2 dec 21:00 (Thijs maakt het itch.io-account; daarna alleen nog plakken). Twee losse projectpagina's: eerst Pro, dan gratis (dan kan de gratis pagina meteen naar de Pro-pagina op itch.io linken).
-**Status:** beide omslagen GESLAAGD in de blinde test, gemiddelde plek 1,0, twee keer plek 1 (Gemini; `organisatie/blindtest/uitslag/click-joints-pro-itchio-omslag-2026-12-02-0816.md` en `click-joints-itchio-omslag-2026-12-02-0816.md`, GEZIEN). **Klaar om te plakken** na het itch.io-account van Thijs: Daan akkoord ja (8) in #772 (`platformen/blender/keuring/2026-12-02-plakkaart-itchio-772.md`). Versie gratis: de zip is 0.1.4 (manifest in de zip en sha256 GEZIEN 2 dec), gelijk aan wat live staat op extensions.blender.org (GEZIEN, curl 2 dec); de broncode op main staat nog op 0.1.2 omdat tak `claude/blender-014` nog niet is samengevoegd, dat raakt deze kaart niet. AI-verklaring blijft een besluit van Thijs (advies AI Assisted: Code, Text).
+**Status:** beide omslagen GESLAAGD in de blinde test, gemiddelde plek 1,0, twee keer plek 1 (Gemini; `organisatie/blindtest/uitslag/click-joints-pro-itchio-omslag-2026-12-02-0816.md` en `click-joints-itchio-omslag-2026-12-02-0816.md`, GEZIEN). **Wijziging 3 dec (#810):** de gratis pagina krijgt de direct-zip met Pro-knoppen op slot in plaats van de extensions-zip, plus één zin in het Pro-blok; nakeuring Daan gevraagd, tot zijn ja de rest zoals gekeurd. **Klaar om te plakken** na het itch.io-account van Thijs: Daan akkoord ja (8) in #772 (`platformen/blender/keuring/2026-12-02-plakkaart-itchio-772.md`). Versie gratis: de zip is 0.1.4 (manifest in de zip en sha256 GEZIEN 2 dec), gelijk aan wat live staat op extensions.blender.org (GEZIEN, curl 2 dec); de broncode op main staat nog op 0.1.2 omdat tak `claude/blender-014` nog niet is samengevoegd, dat raakt deze kaart niet. AI-verklaring blijft een besluit van Thijs (advies AI Assisted: Code, Text).
 
 **Waarom (geld):** op itch.io verkopen al betaalde Blender-add-ons voor 3D-print: BedSplit ($22, nu $15,40), LayerMechanic Pin & Socket Maker ($12), LayerMechanic Dovetail Maker ($12), BrickCast (€15,99), Hollow Object Creator ($5). Geen enkele add-on voor beweegbare gewrichten aan figuren (GEZIEN, curl 2 dec: `itch.io/tools/tag-3d-printing` en `itch.io/search?q=blender+3d+print`). BedSplit doet precies wat wij willen: een gratis Lite-pagina met een knop naar de betaalde versie. Weekdoel: 3 nieuwe Pro-verkopen vóór zo 6 dec. Per Pro-verkoop houden wij ongeveer $16,25 over (GOK: $19 min 10% voor itch.io, min $0,30 en 2,9% betaalkosten, de standaard uit de itch-docs).
 
@@ -96,8 +96,8 @@ Click where it should bend: a printable ball joint that fits, with the bend rang
 ```
 - **Classification:** Tools. **Kind of project:** Downloadable. **Release status:** Released.
 - **Pricing:** `$0 or donate` (zoals BedSplit Lite: "Name your own price", GEZIEN), standaardbedrag leeg laten. Download blijft gratis.
-- **Uploads:** `producten/blender-gewrichten/uitgave/click_joints-0.1.4.zip` (sha256 `5b62ea57aabf5769047b55fe3cad866dc2fa8676522602d8505b7a0a2d72440d`, gelijk aan extensions.blender.org), vinkjes Windows, macOS, Linux.
-  Download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/uitgave/click_joints-0.1.4.zip
+- **Uploads:** de **direct-zip** `producten/blender-gewrichten/uitgave/click_joints_direct-0.1.4.zip` (55.026 bytes, sha256 `5ba27e939814624f3353171f6ce36f0c0f03198abfb59ef9020cca626573903f`, GEZIEN 3 dec; dezelfde zip als op dortus.com, Gumroad gratis en Printables), vinkjes Windows, macOS, Linux. Niet de extensions-zip (#810, 3 dec): die laat in Blender nergens zien dat Pro bestaat, en dat moet op extensions.blender.org zo (regels 6.1 en 6.3), maar op itch.io geldt die regel niet. De direct-zip is dezelfde gekeurde 0.1.4 (Daan #713) plus drie knoppen op slot (Figure from rig, Hinge with end stop, Body-part presets) en onderaan "Upgrade to Pro" naar dortus.com/click-joints/#pro, zoals BedSplit Lite naar zijn betaalde versie wijst.
+  Download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/uitgave/click_joints_direct-0.1.4.zip
 - **Gameplay video or trailer:** `https://www.youtube.com/watch?v=65JiRlDupNc` ("See how far a joint bends before you 3D print it (free Blender add-on)", GEZIEN RSS 27 nov).
 - **Cover image:** `producten/blender-gewrichten/winkel/itchio/itchio-gratis-omslag-r1-630x500.png`
   Download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/winkel/itchio/itchio-gratis-omslag-r1-630x500.png
@@ -138,7 +138,7 @@ Works best on figures with separate arms and legs, at about 200 mm tall or more.
 
 WANT A WHOLE FIGURE THAT MOVES?
 
-Click Joints Pro (paid) reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. Everything above is in the free version; Pro adds the rig button, hinges with end stops and body-part presets.
+Click Joints Pro (paid) reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. Everything above is in the free version; Pro adds the rig button, hinges with end stops and body-part presets. You see those three buttons in the panel with a lock.
 Click Joints Pro on itch.io: [link naar de Pro-pagina op itch.io]
 
 HELP AND LICENSE
