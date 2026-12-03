@@ -19,6 +19,7 @@ os.makedirs(UIT, exist_ok=True)
 CREME, GOUD, ZACHT, PRUIM = (255, 246, 230), (255, 205, 96), (206, 194, 222), (46, 31, 58)
 hj, uj = json.load(open(HJ, encoding="utf-8")), json.load(open(UJ, encoding="utf-8"))
 DELEN, GEW = hj["delen"], hj["aantal_gewrichten"]
+R6 = os.environ.get("BW_R6") == "1"   # ronde 6: onderschrift alleen de knie (Daan #801 moet 3)
 R3 = "enkel_nul" in hj.get("boog_beeld", {})   # ronde 3: vlakke gradenboog (Daan #794 moet 1 en 2)
 KNIE_POSE = hj["pose"]["Left knee"][0]
 KNIE_STOP = round(hj["pose"]["Left knee"][1]) if R3 else hj["boog"]["getal"]
@@ -287,7 +288,8 @@ def maak_169():
     if KNIE:
         knie_inzet(bg, 178, 898, 88, 1.0, False)
         d = ImageDraw.Draw(bg)
-    onderschrift(d, 1120, 975, "POSED", "elbow at its stop, knee at " + f"{KNIE_POSE:.0f}°", 1.0)
+    # r6 (Daan #801 moet 3): de elleboog leest niet als hoek, dus alleen de knie; de 140° staat al in de pil
+    onderschrift(d, 1120, 975, "POSED", f"knee at {KNIE_POSE:.0f}°" if R6 else "elbow at its stop, knee at " + f"{KNIE_POSE:.0f}°", 1.0)
     onderschrift(d, 1650, 975, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 1.0)
     return bg
 
@@ -321,7 +323,7 @@ def maak_vierkant():
         boog_getallen(d, rich, r, 0.85)
     else:
         boog_labels(d, hx, hy, fh.width, fh.height, 0.85)
-    onderschrift(d, 330, 1118, "POSED", f"elbow at its {ELLE_STOP:.0f}° stop, knee at {KNIE_POSE:.0f}°" if R3
+    onderschrift(d, 330, 1118, "POSED", f"knee at {KNIE_POSE:.0f}°" if R6 else f"elbow at its {ELLE_STOP:.0f}° stop, knee at {KNIE_POSE:.0f}°" if R3
                  else f"elbow at its {ELLE_STOP:.0f}° stop", 0.95)
     if KNIE:
         knie_inzet(bg, 1020, 215, 100, 0.9, True)

@@ -58,3 +58,8 @@ Ronde 3 plus een rond venster met de linkerknie zoals de add-on hem snijdt: shot
 Ronde 4, maar het figuur in elkaar weer schuiner van voren (camera 65°, r2 die slaagde stond op 55°) en de gradenboog als echte cirkel in het buigvlak van de knie (straal 34 mm, middelpunt het kniescharnier, 0° naar de gestrekte enkel, pose 95,0° in 3D), met de camera in het beeld gezet en vlak achter het figuur getekend (`boog_lijnen` in `beelden/b-heel-r5.json`). Zo valt de pose-lijn in elke camerahoek precies langs het onderbeen; de boog wordt een licht platte ellips. Uit elkaar en knie gelijk aan r4.
 
     BW_BOOG_R=34 BW_R3=1 BW_FIGUUR=mens BW_HOEK=65 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b heel 48 100
+
+## Ronde 6 (`beelden/bewijs-r6-1920x1080.jpg`, `beelden/bewijs-r6-1200x1200.jpg`, 3 dec ±13:50)
+Alleen Daans moet 3 uit #801: onderschrift POSED is nu "knee at 95°" (de elleboog leest niet als hoek; de 140° staat al in de pil). Beeld verder gelijk aan r5: opnieuw gerenderd met dezelfde instellingen, Pro-zip van main (1.2.12), delen, gewrichten en pose gelijk aan `b-heel-r5.json` (GEZIEN). Galerijbeeld achteraan, nooit hoofdbeeld (besluit hoofdchat 3 dec 10:39); geen nieuwe blinde test.
+
+    BW_R6=1 python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py ... ontwerp/pro-bewijsbeeld/beelden bewijs-r6 <uit>/b-knie.png
