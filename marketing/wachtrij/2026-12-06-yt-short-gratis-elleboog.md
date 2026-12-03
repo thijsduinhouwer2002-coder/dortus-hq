@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "Will this elbow bend far enough?", kogel in de elleboog, Bends ±29°, onderarm 28° gezet, Export STL, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: klaar om te plaatsen (Daan ja 8, #768)
+- status: ingepland (YouTube Studio, zo 6 dec 18:00, https://youtube.com/shorts/6ChkG9X9vjE; verkleind met ffmpeg crf 26; ">" vervangen door komma's; hoofdchat 3 dec 08:05)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)

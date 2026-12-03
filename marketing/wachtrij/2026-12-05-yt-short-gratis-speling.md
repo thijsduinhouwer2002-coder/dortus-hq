@@ -1,6 +1,6 @@
 # Short gratis Click Joints: "Will this knee be too tight?", speling 0,30 mm, Place joint, been ±19° gezet, Export STL, dan Get Extensions > Click Joints (zonder stem, zonder link)
 
-- status: klaar om te plaatsen (Daan ja 8, #766, formulier `platformen/blender/keuring/2026-12-02-short-gratis-speling-766.md`)
+- status: ingepland (YouTube Studio, za 5 dec 18:00, https://youtube.com/shorts/q8rRPU_bnPQ; verkleind met ffmpeg crf 26 voor upload; ">" vervangen door komma's; hoofdchat 3 dec 08:00)
 - kanaal: yt-short
 - soort: video
 - product: click-joints (gratis, Blender Extensions)

@@ -14,7 +14,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [ ] Blendkit Pro zodra Bram de zip met eigen id heeft (#767); concept staat al
 - [ ] Bewijsbeeld Beeldmaker (#788) op Gumroad, Superhive, Blendkit zodra geslaagd en gekeurd
 - [ ] YouTube-reacties (alles beantwoord om 07:50)
-- [ ] Shorts: elke dag 2; voorraad gekeurd: speling, elleboog, heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
+- [x] Shorts t/m zo 6 dec: elke dag 2 ingepland. Voorraad gekeurd: heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
 
 ## Wacht op iets wat alleen Thijs kan (één bericht per dag, gebundeld)
 - MakerWorld publiceren: eist 3 echte printfoto's (concept 10924260 klaar)
