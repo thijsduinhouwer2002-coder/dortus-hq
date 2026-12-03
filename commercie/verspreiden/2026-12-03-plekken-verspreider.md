@@ -73,6 +73,22 @@ If you work in Blender: I make a paid add-on for cutting models into printable p
 - **Herkomst:** dat losse supports soms blijven staan als de wanden ze vasthouden staat in zijn eigen post 4 ("They're not falling over because of the surrounding helmet walls"); dat ze daarna nog genoeg steunen is een gok (GOK, daarom "can often" en "look before you decide"). Cut in Bambu Studio is een bestaande functie van de slicer (DERDEN, draad 239842 op hetzelfde forum noemt "the part is cut in Studio"). "34 hours" = zijn 24 uur plus "another 10hrs or so". Lijm voor PLA is algemene kennis. Laatste alinea = Gumroad-zinnen hierboven ("type your own size" maakt "the bed size you give it" waar).
 - **Meten:** Gumroad-verwijzers `utm_source=bambuforum` met `utm_medium=helmet-supports`.
 
+### Plek 2, versie 2 (hoofdchat do 3 dec ±09:10 NL, met de drie moet-punten van Daan #793)
+- Moet 1: sluit aan op post 5 van TheGenerals (06:22 UTC, GEZIEN topic-JSON 09:05 NL), herhaalt het "wacht maar af" niet.
+- Moet 2: geen Click Cuts, geen link. Pure hulp.
+- Moet 3: "select the helmet and use the Cut tool in Bambu Studio" in plaats van het rechtsklik-menu.
+
+```
+Agree with TheGenerals, it may still turn out fine. And if the top does fail, you don't have to start the whole 34 hours again:
+
+1. Let it finish or stop it, and measure the height where the print is still good.
+2. In Bambu Studio, select the helmet and use the Cut tool to cut it a few millimetres below that height. Keep only the top part.
+3. Print the top on its own with the cut face flat on the bed. Printed that way the dome barely needs supports.
+4. Sand the cut faces flat and glue the top on. With PLA, CA glue or a 2-part epoxy works well, and you can fill the seam afterwards.
+
+For a next helmet, cutting it in two before printing (front and back, or a top cap) and printing each half on its flat cut face usually saves a lot of support and a lot of hours.
+```
+
 ---
 
 ## Plek 3 (reserve, alleen als Daan plek 2 afkeurt): Blender Stack Exchange, "Garage Kit/3D Printing" (Click Cuts)
