@@ -43,3 +43,11 @@ Ook rechtgezet: de kogels stonden in r1 en r2 op 25 tot 30°, boven de ±20° di
     BW_R3=1 BW_FIGUUR=mens BW_HOEK=80 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b heel 48 100
     BW_R3=1 BW_FIGUUR=mens BW_UIT_HOEK=0 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b uit 48 100
     python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py <uit>/b-heel.png <uit>/b-heel.json <uit>/b-uit.png <uit>/b-uit.json <fontmap> ontwerp/click-joints/bron/icoon.svg ontwerp/pro-bewijsbeeld/beelden bewijs-r3
+
+**Uitslag ronde 3 (3 dec 09:57):** NIET GESLAAGD, Gemini 3,0 bij beide formaten (`uitslag/click-joints-pro-bewijs-heel-uit-2026-12-03-0957.md`). Zinnen: "show the actual socket generation and keying tools instead of just a rigged pose", "a close-up detail shot of how the snap-fit mechanisms hold together", en twee keer "te niche" (dat is het product zelf, niet het beeld).
+
+## Ronde 4 (`beelden/bewijs-r4-1920x1080.jpg`, `beelden/bewijs-r4-1200x1200.jpg`, 3 dec ±10:20)
+Ronde 3 plus een rond venster met de linkerknie zoals de add-on hem snijdt: shot `knie` van `bron/bewijs_render.py`, figuur in rust, 0,6 keer de Exploded view van de add-on, camera 20°, midden van het venster op het kniegewricht (GEZIEN in `beelden/b-knie-r4.json`). Label "KNEE HINGE, as the add-on cuts it". Dit dicht ook Daans kan-punt (doorsnede of detail van één gewricht, zoals Cleave).
+
+    BW_R3=1 BW_FIGUUR=mens BW_KNIE_HOEK=20 BW_KNIE_R=13 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b knie 48 100
+    python3 ontwerp/pro-bewijsbeeld/bron/opmaak.py ... ontwerp/pro-bewijsbeeld/beelden bewijs-r4 <uit>/b-knie.png

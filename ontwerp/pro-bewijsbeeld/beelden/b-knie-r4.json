@@ -1,0 +1,63 @@
+{
+ "stijl": "b",
+ "shot": "knie",
+ "figuur": "MakeHuman base mesh (CC0 1.0, commercie/filmpjes/studio/modellen/makehuman-base-LICENTIE.md), aangekleed door figuur_laden.py",
+ "uitslag": "{'FINISHED'}",
+ "gewrichten": [
+  "Left elbow · Hinge · 0–140° · from rig",
+  "Right elbow · Hinge · 0–140° · mirror",
+  "Left knee · Hinge · 0–120° · from rig",
+  "Right knee · Hinge · 0–120° · mirror",
+  "Neck · Ball · ±20° · preset",
+  "Left shoulder · Ball · ±20° · preset",
+  "Right shoulder · Ball · ±20° · preset",
+  "Left hip · Ball · ±20° · preset",
+  "Right hip · Ball · ±20° · preset"
+ ],
+ "delen": 10,
+ "aantal_gewrichten": 9,
+ "goud_vlakken": 145,
+ "kogels": {
+  "Left shoulder": [
+   20.0,
+   1,
+   0.0
+  ],
+  "Right shoulder": [
+   20.0,
+   4,
+   0.0
+  ]
+ },
+ "uit_elkaar_keer": 0.6,
+ "ouders": {
+  "Left elbow": "Figuur_gesloten_A_A_A_A_A_B",
+  "Right elbow": "Figuur_gesloten_A_A_A_A_A_A_B",
+  "Left knee": "Figuur_gesloten_A_A_A_A_A_A_A_B",
+  "Right knee": "Figuur_gesloten_A_A_A_A_A_A_A_A_B",
+  "Neck": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Left shoulder": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Right shoulder": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Left hip": "Figuur_gesloten_A_A_A_A_A_A_A_A_A",
+  "Right hip": "Figuur_gesloten_A_A_A_A_A_A_A_A_A"
+ },
+ "knie_doos": {
+  "midden": [
+   22.2,
+   10.4,
+   49.5
+  ],
+  "r_mm": 13.0
+ },
+ "objecten": [
+  "Left elbow",
+  "Left hip",
+  "Left knee",
+  "Left shoulder",
+  "Neck",
+  "Right elbow",
+  "Right hip",
+  "Right knee",
+  "Right shoulder"
+ ]
+}

@@ -262,20 +262,28 @@ def main():
         meting["kogels"] = M["pose_kogels"](objs, KOGEL)
     elif R3:
         meting["kogels"] = M["pose_kogels"](objs, KOGEL_UIT)
-    keer = {"heel": 0.0, "uit": 2.0}[SHOT]
+    # Ronde 4 (Gemini r3: "show the actual socket generation", Daan #794 kan-punt): close-up van de linkerknie zoals
+    # de add-on hem snijdt, in de Exploded view van de add-on zelf (keer 1), recht van de zijkant-voor.
+    keer = {"heel": 0.0, "uit": 2.0, "knie": float(os.environ.get("BW_KNIE_KEER", "0.6"))}[SHOT]
     meting["uit_elkaar_keer"] = keer
     meting["ouders"] = M["pose_en_uiteen"](objs, keer)
     objs = M["zichtbaar"](naam)
     M["studio"](M["laagste"](objs))
     schaduwvanger()
     plek = None
-    bx, by = 1200, 1500
+    bx, by = (900, 900) if SHOT == "knie" else (1200, 1500)
     M["render_instellingen"](bx, by)
     bpy.context.scene.render.film_transparent = True
     if SHOT == "heel":
         pose = meting["pose"][BOOG_KNIE][0]
         plek = knie_2d() if R3 else gradenboog(BOOG_KNIE, pose)
         M["kader"](objs, float(os.environ.get("BW_HOEK", "62")), 6, (0.08, 0.92), 0.45, lens=60, ymid=0.5)
+    elif SHOT == "knie":
+        c = M["midden_gewricht"](BOOG_KNIE, "Left hip")
+        r = float(os.environ.get("BW_KNIE_R", "11"))
+        doos = M["doos_om"](c, r)
+        meting["knie_doos"] = {"midden": [round(x, 1) for x in c], "r_mm": r}
+        M["kader"]([doos], float(os.environ.get("BW_KNIE_HOEK", "35")), 12, (0.1, 0.9), 0.4, lens=60, ymid=0.5)
     else:
         M["kader"](objs, float(os.environ.get("BW_UIT_HOEK", "24")), 8, (0.06, 0.94), 0.45, lens=60, ymid=0.5)
     if plek:

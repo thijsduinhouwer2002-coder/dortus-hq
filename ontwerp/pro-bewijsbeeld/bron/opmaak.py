@@ -14,6 +14,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HEEL, HJ, UITR, UJ, FONTS, ICOON, UIT, NAAM = sys.argv[1:9]
+KNIE = sys.argv[9] if len(sys.argv) > 9 else None   # ronde 4: close-up van de knie (bewijs_render.py shot knie)
 os.makedirs(UIT, exist_ok=True)
 CREME, GOUD, ZACHT, PRUIM = (255, 246, 230), (255, 205, 96), (206, 194, 222), (46, 31, 58)
 hj, uj = json.load(open(HJ, encoding="utf-8")), json.load(open(UJ, encoding="utf-8"))
@@ -182,6 +183,37 @@ def boog_getallen(d, rich, r, schaal):
     tekst_rond(d, rich(KNIE_STOP + 14, r + 40 * schaal), f"stop {KNIE_STOP}°", tekst(round(24 * schaal), "SemiBold"), CREME)
 
 
+def knie_inzet(bg, cx, cy, r, schaal, label_onder):
+    """Ronde 4: rond venster met de knie zoals de add-on hem snijdt (iets uit elkaar), gouden rand, kort label."""
+    im = Image.open(KNIE).convert("RGBA")
+    # alleen het midden: de twee helften van het scharnier groot in het venster
+    w0 = im.width
+    b = round(w0 * 0.27)
+    im = im.crop((b, b + round(w0 * 0.02), w0 - b, w0 - b + round(w0 * 0.02)))
+    S = 3
+    D = 2 * r * S
+    schijf = Image.new("RGBA", im.size, (40, 27, 52, 255))
+    schijf.alpha_composite(im)
+    schijf = schijf.resize((D, D), Image.LANCZOS)
+    masker = Image.new("L", (D, D), 0)
+    ImageDraw.Draw(masker).ellipse([0, 0, D - 1, D - 1], fill=255)
+    rond = Image.new("RGBA", (D, D), (0, 0, 0, 0))
+    rond.paste(schijf, (0, 0), masker)
+    rand = ImageDraw.Draw(rond)
+    rand.ellipse([0, 0, D - 1, D - 1], outline=GOUD + (255,), width=round(4 * S * schaal))
+    rond = rond.resize((2 * r, 2 * r), Image.LANCZOS)
+    bg.alpha_composite(rond, (round(cx - r), round(cy - r)))
+    d = ImageDraw.Draw(bg)
+    if label_onder:
+        tekst_rond(d, (cx, cy + r + 26 * schaal), "KNEE HINGE", tekst(round(24 * schaal), "Bold"), GOUD, schaduw=False)
+        tekst_rond(d, (cx, cy + r + 58 * schaal), "as the add-on cuts it", tekst(round(21 * schaal)), ZACHT, schaduw=False)
+    else:
+        x = cx + r + 26 * schaal
+        tekst_rond(d, (x, cy - 18 * schaal), "KNEE HINGE", tekst(round(24 * schaal), "Bold"), GOUD, "lm", False)
+        tekst_rond(d, (x, cy + 16 * schaal), "as the add-on cuts it,", tekst(round(21 * schaal)), ZACHT, "lm", False)
+        tekst_rond(d, (x, cy + 44 * schaal), "pulled apart", tekst(round(21 * schaal)), ZACHT, "lm", False)
+
+
 def onderschrift(d, cx, y, kop, regel, schaal):
     tekst_rond(d, (cx, y), kop, tekst(round(25 * schaal), "Bold"), GOUD, schaduw=False)
     tekst_rond(d, (cx, y + 36 * schaal), regel, tekst(round(23 * schaal)), ZACHT, schaduw=False)
@@ -217,6 +249,9 @@ def maak_169():
         boog_getallen(d, rich, r, 1.0)
     else:
         boog_labels(d, hx, hy, fh.width, fh.height, 1.0)
+    if KNIE:
+        knie_inzet(bg, 178, 898, 88, 1.0, False)
+        d = ImageDraw.Draw(bg)
     onderschrift(d, 1120, 975, "POSED", "elbow at its stop, knee at " + f"{KNIE_POSE:.0f}°", 1.0)
     onderschrift(d, 1650, 975, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 1.0)
     return bg
@@ -248,6 +283,9 @@ def maak_vierkant():
         boog_labels(d, hx, hy, fh.width, fh.height, 0.85)
     onderschrift(d, 330, 1118, "POSED", f"elbow at its {ELLE_STOP:.0f}° stop, knee at {KNIE_POSE:.0f}°" if R3
                  else f"elbow at its {ELLE_STOP:.0f}° stop", 0.95)
+    if KNIE:
+        knie_inzet(bg, 1020, 215, 100, 0.9, True)
+        d = ImageDraw.Draw(bg)
     onderschrift(d, 880, 1118, "TAKEN APART", f"{DELEN} parts, {GEW} joints", 0.95)
     return bg
 
