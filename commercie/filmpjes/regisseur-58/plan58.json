@@ -1,0 +1,198 @@
+{
+ "uitleg": "Regisseur 58 (3 dec 2026): Pro-Short grens uit de rig. De rig heeft een Limit Rotation op de linkerknie van 0 tot 90 graden. Hook: het gekleurde figuur loopt al, vraag aan de kijker. Dan de echte klik op Figure from rig, inzoomen op de echte lijst (Left knee 0-90 from rig, Right knee mirror), de knie tot de stop en rood voorbij, kleur en pose, Fit test-zin, eindbeeld met prijs.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: gekleurd figuur loopt al",
+   "van": "pose",
+   "van_plus": 1.15,
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     455,
+     1090,
+     880
+    ],
+    [
+     1.5,
+     455,
+     1090,
+     840
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Will your print bend",
+      "like your rig?"
+     ],
+     "g": 86,
+     "y": 210,
+     "geel": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "hoe: echte klik op Figure from rig, dan inzoomen op de lijst",
+   "van": "start",
+   "tot": "knie",
+   "tot_plus": 0.4,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.3,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.9,
+     870,
+     1480,
+     420
+    ],
+    [
+     9.0,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.6,
+     "regels": [
+      "Knee limit in my rig: 90°.",
+      "One click: Figure from rig"
+     ],
+     "g": 66,
+     "y": 330,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.6,
+     "tot": 9.0,
+     "regels": [
+      "Pro reads the limit",
+      "and mirrors it"
+     ],
+     "g": 70,
+     "y": 330,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "knie tot de stop, dan rood voorbij de stop",
+   "van": "knie",
+   "van_plus": 0.5,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     470,
+     1000,
+     1000
+    ],
+    [
+     9.0,
+     470,
+     1000,
+     1000
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.65,
+     "regels": [
+      "The knee stops",
+      "at 90°, like the rig"
+     ],
+     "g": 80,
+     "y": 300,
+     "geel": [
+      1
+     ]
+    },
+    {
+     "van": 1.65,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 300,
+     "geel": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     455,
+     1090,
+     900
+    ],
+    [
+     4.2,
+     455,
+     1090,
+     860
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230
+    }
+   ]
+  }
+ ]
+}

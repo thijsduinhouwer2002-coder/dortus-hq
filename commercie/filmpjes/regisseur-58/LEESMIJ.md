@@ -1,0 +1,10 @@
+# Regisseur 58: Pro-Short "Will your print bend like your rig?" (grens uit de rig), do 3 dec 2026
+
+Geen open regisseur-issue; Fit test-Short (57) is gekeurd (Daan ja 8, #804) en door de hoofdchat ingepland op vr 4 dec. Koerswijziging 3 dec 07:55: minstens elke tweede Short Pro. Nieuw tegenover 56 (elleboog) en 57 (Fit test): **Figure from rig leest de grens die je zelf in je rig zette** (Limit Rotation om X in de eigen ruimte van het bot, of de IK-grens; `betaald/rig.py`, `grens_x`, `eindstop`) en zet hem op de andere kant als die geen grens heeft (`spiegel_stops`, "mirror"). Gratis heeft dit niet (geen Figure from rig, geen scharnieren met eindstop).
+
+Lokaal opgenomen in een cloudsessie (do 3 dec ±14:30 NL): Blender 5.3.0 van download.blender.org met interface onder Xvfb 1080x1920, Click Joints Pro van main (`PRO_VERSIE=1.2.12 bash e2e/maak_zip.sh betaald`), echte muis met xdotool, beeld voor beeld 30 bps (`regisseur-30b/proces8.py`, zelfde verloop als v8c).
+
+- `neem_op.sh` (±10 min): v8c met `CJ_KNIE=90`. Daarmee zet `e2e/proef_mens.py` de Limit Rotation op het kniebot LeftLeg op 0 tot 90 graden (standaard 120, de elleboog 140). `CJ_NAAM=Robot` (Engelse naam, kan Daan #804). Proef 1: een tweede Limit Rotation erachter gezet; de add-on leest de eerste, dus bleef 120. Proef 2 = deze opname.
+- Uitkomst (`film.json`, `opname.log.gz`, GEZIEN): Figure from rig 9 gewrichten, 10 delen; lijst in het paneel "Left knee · Hinge · 0–90° · from rig", "Right knee · Hinge · 0–90° · mirror", teller "9 joints · 2 rig · 2 mirror · 5 preset"; stap 3 "Hinge placed, Bends 0° to 90°"; echte sleep op Bend: stop 89,96°, 92,0° bij de stop, 105,2° met 21 rode vlakken ("+N° past limit"), terug naar 0; pose 0 botsingen; vangnet leeg.
+- `montage58.py` met `plan58.json` (kopie van montage56.py): `python3 montage58.py <opnamemap> 623.mp3 uit.mp4 ../regisseur-56/eindbeeld56-r2.jpg`. Muziek Mixkit 623 vanaf 175,9 s, geen stem. Tijdlijn in `tijdlijn.json`.
+- Kaart en controle: `marketing/wachtrij/yt-short-pro-rig-grens.md`.
