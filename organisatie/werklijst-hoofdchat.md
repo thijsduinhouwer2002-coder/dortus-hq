@@ -22,7 +22,6 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 
 ## Wacht op iets wat alleen Thijs kan (één bericht per dag, gebundeld)
 - **Vanavond thuis aan de laptop, 5 minuten, in Chrome:** (1) itch.io inloggen + mail bevestigen, (2) Thangs: 'Log in with Google' kiest in een los venster dat ik niet zie, kies daar thijs@dortus.com, (3) Creality-forum (forum.creality.com, Google-login in een los venster, kies het Dortus-adres; daarna plaatst de hoofdchat plek 1 van 2026-12-04-plekken-verspreider.md met Daans zinswijziging), (4) Cults3D: aanmelden staat klaar met Google (Dortus-adres), alleen het vinkje 'Ik ben geen robot' en Confirm (een CAPTCHA doe ik niet). Daarna plaatst de hoofdchat de gekeurde strip-test (Daan #537, #575) op Thangs en Cults3D en beide itch.io-pagina's.
-- Printables en Thingiverse vragen "is AI gebruikt?". Eerlijk is ja (de STL's en beelden zijn met code door ons gemaakt). Mag ik dat aanvinken, of laten we die twee pagina's privé? Liegen (nee) doen we niet.
 - MakerWorld publiceren: eist 3 echte printfoto's (concept 10924260 klaar)
 - itch.io: account bestaat (Thijs 3 dec 10:02), maar Chrome op de laptop is niet ingelogd. Vanavond thuis 1 keer inloggen op itch.io in Chrome; daarna zet de hoofdchat beide pagina's (zips GELIJK en beelden staan klaar in de werkmap)
 - BOOTH en CGTrader accounts (eigen gegevens, PayPal, ID)

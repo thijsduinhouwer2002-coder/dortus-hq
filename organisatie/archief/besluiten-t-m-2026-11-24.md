@@ -267,3 +267,7 @@
 - Eerst het kernmoment spectaculair (val met klap, reeksbonus, graven en kopen voelen goed, een keuze met spanning), dan de 100 dingen uit `producten/steam-hol/inhoud-100.md`. Geen tijdsdruk, geen schermschudden: het spel draait naast werk. (24 nov 20:25, 17:44)
 - Beelden uit code in Blender (3D), geen AI-beeld, geen gekocht pakket; feller, scherper, meer kleurverschil. (15 nov 13:24; 24 nov 20:59)
 - Spelerstekst is concept tot Thijs hem schrijft; nergens "no AI" of "human-made". (16 nov 21:05)
+- Productcode naar een privé-repo vóór de winkelpagina live gaat. (18 nov 17:04)
+- `MONEYBIRD_SANDBOX_TOKEN`: alleen de proefadministratie van Klopt. (9 nov, `producten/tiktok-boekhouding/proef/README.md`)
+- Steamworks: account staat als eenmanszaak, fee betaald, ID-controle loopt; app maken kan pas na goedkeuring. (9 nov 23:37; 18 nov 16:55)
+- Garmin-ontwikkelaarsaccount betaald; uploaden gaat met de hand. (16 nov 13:58)
