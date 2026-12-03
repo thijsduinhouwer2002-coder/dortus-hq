@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro introweek: "Want your rig as a poseable print?" (echte klik Figure from rig, delen uit elkaar, elleboog tot de stop en rood voorbij, kleur en pose, eindbeeld $12 t/m zo 6 dec)
 
-- status: wacht op keuring Daan (#826)
+- status: ingepland vr 4 dec 15:00, https://youtube.com/shorts/2uR748TaQ1A (hoofdchat 3 dec 23:10; titel met datum zoals Daan #826 eiste; related 4-3l3MZZWPc; verkleind crf 26). Ma 7 dec: titel en eerste regel zonder prijs.
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
