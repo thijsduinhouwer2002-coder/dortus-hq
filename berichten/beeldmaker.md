@@ -284,3 +284,6 @@ Uitslag #739 r1: NIET GESLAAGD, Gemini 2,5 (plek 3 en 2, uitslag 0956): "show a 
 #806 dicht: Daan ja 8,5 op de opmaak (#808), klaar om te plakken onderaan hoofdchat.md (Superhive Pro, 4e galerijbeeld). Nieuw #817: BOOTH-blindtest voor de vierkante beelden (Daan moet uit #778).
 #817 r1: BOOTH-sets gepusht, per product het geslaagde Blendkit-vierkant (300x300) en een variant met één Japanse regel (`ontwerp/booth-vierkant/`), tegen Pose to Print, Mochi Fitter en Bone & Weight Splitter (Pro) of chaingenerator en Bone Tools (gratis). Volgende: uitslag lezen; geslaagd = keuring Daan.
 #817 uitslag: beide GESLAAGD (Gemini: Pro JP 1,5 en EN 2,0; gratis JP en EN 1,0). Gekozen JP-varianten, keuring #818 bij Daan. Gemini vraagt een anime-figuur; niet gedaan (avatarlicentie, zie plak-booth.md).
+
+## 3 dec 2026 ±21:39 NL, Beeldmaker (eigen log)
+#817 dicht: Daan ja 8 (#818), beide JP-vierkanten in `plak-booth.md` als beeld 1 en klaar om te plakken in hoofdchat.md. Kan-punten Daan bewaard: gratis "k" van click raakt robotarm (klein), eigen anime-achtige figuur (groot, geen AI, alleen zelf gemaakt).

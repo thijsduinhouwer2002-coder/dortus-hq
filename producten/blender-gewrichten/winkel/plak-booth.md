@@ -46,12 +46,12 @@ English is fine: Blender add-ons by Dortus.
 - **価格:** ¥3.000
 - **ファイル:** `click_joints_pro-1.2.12.zip`. **De hoofdchat haalt de Pro-zip uit de Gumroad-bibliotheek van Thijs** (niet zelf zoeken, niet zelf bouwen voor deze kaart). Niet uitpakken, niet hernoemen. De zip staat niet in de repo (besluit Thijs 15 nov 19:52).
 - **商品画像 (beelden, in deze volgorde;** download door `https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/` voor het pad te zetten):
-  1. `producten/blender-gewrichten/winkel/blendkit/blendkit-pro-vierkant-r1-1200x1200.jpg` (vierkant; blinde test GESLAAGD, gemiddelde plek 1,0, `organisatie/blindtest/uitslag/click-joints-pro-blendkit-vierkant-2026-12-02-0614.md`, GEZIEN)
+  1. `ontwerp/booth-vierkant/beelden/booth-pro-vierkant-jp-r2-1200x1200.jpg` (vierkant met Japanse regel リグから可動フィギュアへ; BOOTH-blindtest GESLAAGD, Gemini gemiddelde plek 1,5 tegen Pose to Print, Mochi Fitter en Bone & Weight Splitter, `organisatie/blindtest/uitslag/click-joints-pro-booth-vierkant-2026-12-03-1852.md`, GEZIEN; Daan ja 8, #818)
   2. `ontwerp/pro-hoofdbeeld-held/beelden/held-knie-r4-gumroad-1920x1080.jpg`
   3. `ontwerp/pro-galerij/beelden/klik-1920x1080.jpg`
   4. `ontwerp/pro-galerij/beelden/bereik-1920x1080.jpg`
   5. `ontwerp/pro-galerij/beelden/strip-v2-1920x1080.jpg`
-  **Vraag voor Daan (regel 9):** beeld 1 is GESLAAGD tegen de Blendkit-concurrenten (Printwright, BedSplit, RegoSplit), niet tegen BOOTH-buren. Advies: een set `click-joints-pro-booth-vierkant` tegen Pose to Print en twee populaire Blender-add-ons op BOOTH, vóór plaatsen. Zegt Daan dat de Blendkit-uitslag volstaat (zelfde soort winkelraster, vierkant): dan meteen.
+  **Blinde-testvraag beantwoord (3 dec):** de BOOTH-set is gedraaid en GESLAAGD, Daan ja 8 (#818, Beeldmaker #817).
 - **タグ (tags, 16):** `Blender`, `Blenderアドオン`, `アドオン`, `3Dプリント`, `3Dプリンター`, `可動フィギュア`, `フィギュア`, `フィギュア制作`, `関節`, `ボールジョイント`, `球体関節`, `ヒンジ`, `リギング`, `STL`, `3MF`, `ツール`
   (Wat ze betekenen: Blender, Blender-add-on, add-on, 3D-print, 3D-printer, beweegbare figuur, figuur, figuren maken, gewricht, ball joint, kogelgewricht (ook de gewone term bij poppen), scharnier, riggen, STL, 3MF, gereedschap.)
 - **商品名 (naam):**
@@ -116,7 +116,7 @@ Version 1.2.12。GPL-3.0-or-later。Made by Dortus.
 - **ファイル:** de **direct-zip** `producten/blender-gewrichten/uitgave/click_joints_direct-0.1.4.zip` (55.026 bytes, sha256 `5ba27e939814624f3353171f6ce36f0c0f03198abfb59ef9020cca626573903f`, GEZIEN 3 dec; dezelfde als op dortus.com, Gumroad gratis en Printables). Download: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-gewrichten/uitgave/click_joints_direct-0.1.4.zip
   Waarom niet de extensions-zip (#810, 3 dec): die noemt Pro nergens, omdat extensions.blender.org dat verbiedt (regels 6.1 en 6.3); op BOOTH geldt die regel niet. De direct-zip is dezelfde gekeurde 0.1.4 (Daan #713) plus drie knoppen op slot (Figure from rig, Hinge with end stop, Body-part presets) en onderaan "Upgrade to Pro" naar dortus.com/click-joints/#pro.
 - **商品画像:**
-  1. `producten/blender-gewrichten/winkel/blendkit/blendkit-vierkant-r1-1200x1200.jpg` (vierkant; blinde test GESLAAGD, gemiddelde plek 1,0, `organisatie/blindtest/uitslag/click-joints-blendkit-vierkant-2026-12-02-0219.md`, GEZIEN). Zelfde vraag voor Daan als bij Pro (set tegen gratis Blender-add-ons op BOOTH).
+  1. `ontwerp/booth-vierkant/beelden/booth-vierkant-jp-r2-1200x1200.jpg` (vierkant met Japanse regel 関節をワンクリックで; BOOTH-blindtest GESLAAGD, Gemini gemiddelde plek 1,0 tegen Pose to Print, chaingenerator en Bone Tools, `organisatie/blindtest/uitslag/click-joints-booth-vierkant-2026-12-03-1842.md`, GEZIEN; Daan ja 8, #818).
   2. `ontwerp/gratis-extensions/beelden/gratis-preview-1-place-r1-1920x1080.jpg`
   3. `ontwerp/gratis-extensions/beelden/gratis-preview-2-bends-r2-1920x1080.jpg`
   4. `ontwerp/gratis-extensions/beelden/gratis-preview-3-te-ver-r2-1920x1080.jpg`
