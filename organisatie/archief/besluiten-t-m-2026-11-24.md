@@ -271,3 +271,7 @@
 - `MONEYBIRD_SANDBOX_TOKEN`: alleen de proefadministratie van Klopt. (9 nov, `producten/tiktok-boekhouding/proef/README.md`)
 - Steamworks: account staat als eenmanszaak, fee betaald, ID-controle loopt; app maken kan pas na goedkeuring. (9 nov 23:37; 18 nov 16:55)
 - Garmin-ontwikkelaarsaccount betaald; uploaden gaat met de hand. (16 nov 13:58)
+
+## Verplaatst uit besluiten.md op 3 dec 2026 (ruimte; staan nog steeds)
+- 28 nov 10:40: Hats start standaard op de kleine stand die Thijs koos (gaat voor de blinde test op 200). Geen grote stijlwissel naar retro; hooguit later een lichte pixel-proef. (Thijs)
+- 28 nov 10:50: Hats is pas goed als Thijs het zelf speelt en tevreden is ("bij lange na niet" op 28 nov). Iris' cijfer is een tussentoets, geen eindoordeel; elke speelbare stap gaat als .exe naar Thijs. (Thijs)
