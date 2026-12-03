@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Will this elbow bend too far?" (robot met rig, Figure from rig, elleboog met eindstop 140°, rood voorbij de stop, pose, eindbeeld $19)
 
-- status: Daan ja mits eindbeeld (#796 moet 1); eindbeeld r2 gedaan, nakeuring alleen het eindbeeld in het nieuwe keurissue
+- status: klaar om te plaatsen (Daan ja 8 #796, eindbeeld r2 ja #802, do 3 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro

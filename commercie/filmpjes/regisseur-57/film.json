@@ -1,0 +1,99 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 1796298170.321,
+  "fit_klik": 1796298171.754,
+  "boven": 1796298172.654,
+  "cijfers": 1796298173.187,
+  "speling": 1796298175.087,
+  "rig": 1796298178.254,
+  "knop": 1796298178.721,
+  "knie": 1796298181.554,
+  "kleur": 1796298181.854,
+  "pose": 1796298183.621,
+  "eind_weergave": 1796298186.054,
+  "eind": 1796298186.054
+ },
+ "n": 0,
+ "kliks": [
+  1.4,
+  2.067,
+  5.367,
+  7.0,
+  7.067,
+  8.367,
+  9.833,
+  11.167
+ ],
+ "echt": true,
+ "metingen": {
+  "afstand": 267.4,
+  "knop_ocr": [
+   881,
+   183
+  ],
+  "weergave": [
+   0,
+   70,
+   687,
+   1850
+  ],
+  "paneel": [
+   687,
+   70,
+   393,
+   1850
+  ],
+  "clearance_ocr": [
+   774,
+   606
+  ],
+  "fittest_ocr": [
+   792,
+   671
+  ],
+  "strip_delen": 10,
+  "strip_namen": [
+   "Fit 0.10 A",
+   "Fit 0.10 B",
+   "Fit 0.15 A",
+   "Fit 0.15 B",
+   "Fit 0.20 A",
+   "Fit 0.20 B",
+   "Fit 0.25 A",
+   "Fit 0.25 B",
+   "Fit 0.30 A",
+   "Fit 0.30 B"
+  ],
+  "strip_vak": [
+   18,
+   779,
+   1122,
+   952
+  ],
+  "staaf_px": 198,
+  "speling_voor": 0.2,
+  "speling_na": 0.15,
+  "gewrichten": 9,
+  "delen": 10,
+  "draai_1": [
+   34.2,
+   -31.4
+  ],
+  "exploded_ocr": [
+   881,
+   716
+  ],
+  "knie_stop": 119.96,
+  "pose_botsingen": 0,
+  "pose_naam": "g_zwaai_achter_loop",
+  "n_toets": 11.533,
+  "pose_rood_vlakken": 0,
+  "vangnet": [],
+  "draai_eind": -148.3,
+  "weergave_sec": 15.73
+ },
+ "muis": [],
+ "vlakken": {},
+ "paneel_y": {}
+}

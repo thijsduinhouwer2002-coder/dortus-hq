@@ -1,0 +1,276 @@
+{
+ "uitleg": "Regisseur 57 (3 dec 2026): Pro-Short Fit test strip. Hook: het gekleurde figuur in pose met de strip ernaast, vraag aan de kijker. Dan de echte klik op Fit test: ball, numpad 7 en inzoomen op de getallen, 0.15 typen in Clearance, Figure from rig, kleur en pose, eindbeeld met prijs (het gekeurde eindbeeld56-r2).",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: gekleurd figuur in pose, strip ernaast",
+   "van": "pose",
+   "van_plus": 1.15,
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     560,
+     1000,
+     600
+    ],
+    [
+     1.5,
+     560,
+     1000,
+     570
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Which joint gap",
+      "fits YOUR printer?"
+     ],
+     "g": 88,
+     "y": 230,
+     "geel": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "echte klik op Fit test: ball",
+   "van": "start",
+   "tot": "boven",
+   "zoom": [
+    [
+     0,
+     640,
+     820,
+     880
+    ],
+    [
+     2.4,
+     640,
+     820,
+     880
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9,
+     "regels": [
+      "Not sure?",
+      "Make a Fit test strip"
+     ],
+     "g": 72,
+     "y": 300,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "numpad 7, inzoomen op de getallen",
+   "van": "boven",
+   "tot": "speling",
+   "zoom": [
+    [
+     0,
+     345,
+     880,
+     860
+    ],
+    [
+     0.6,
+     330,
+     790,
+     660
+    ],
+    [
+     2.5,
+     330,
+     780,
+     640
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.2,
+     "regels": [
+      "Five ball joints,",
+      "0.10 to 0.30 mm"
+     ],
+     "g": 76,
+     "y": 300,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.2,
+     "tot": 9,
+     "regels": [
+      "Print all five. Use the one",
+      "that turns without wobble"
+     ],
+     "g": 60,
+     "y": 300,
+     "geel": [],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "0.15 typen in Clearance, terug naar de robot",
+   "van": "speling",
+   "tot": "rig",
+   "zoom": [
+    [
+     0,
+     780,
+     700,
+     620
+    ],
+    [
+     2.1,
+     780,
+     700,
+     620
+    ],
+    [
+     3.2,
+     540,
+     960,
+     1080
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 2.2,
+     "regels": [
+      "Say 0.15 fits yours?",
+      "Type it in"
+     ],
+     "g": 64,
+     "y": 300,
+     "geel": [
+      0
+     ],
+     "band": true
+    },
+    {
+     "van": 2.2,
+     "tot": 9,
+     "regels": [
+      "Then one click:",
+      "Figure from rig"
+     ],
+     "g": 72,
+     "y": 300,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "echte klik op Figure from rig, Exploded view",
+   "van": "rig",
+   "tot": "kleur",
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     3.6,
+     540,
+     960,
+     1080
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.4,
+     "regels": [
+      "Then one click:",
+      "Figure from rig"
+     ],
+     "g": 72,
+     "y": 300,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.4,
+     "tot": 9,
+     "regels": [
+      "Every joint gets",
+      "a hinge or a ball"
+     ],
+     "g": 72,
+     "y": 300,
+     "geel": [],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     560,
+     1010,
+     660
+    ],
+    [
+     4.2,
+     560,
+     1000,
+     600
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": []
+    },
+    {
+     "van": 1.8,
+     "tot": 9,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230,
+     "geel": []
+    }
+   ]
+  }
+ ]
+}

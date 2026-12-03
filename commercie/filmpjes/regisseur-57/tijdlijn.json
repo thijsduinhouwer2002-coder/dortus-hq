@@ -1,0 +1,46 @@
+{
+ "duur": 20.23,
+ "tijdlijn": [
+  {
+   "stuk": "hook: gekleurd figuur in pose, strip ernaast",
+   "van_opname": 16.85,
+   "film_van": 0.0,
+   "sec": 1.5
+  },
+  {
+   "stuk": "echte klik op Fit test: ball",
+   "van_opname": 2.4,
+   "film_van": 1.5,
+   "sec": 2.333
+  },
+  {
+   "stuk": "numpad 7, inzoomen op de getallen",
+   "van_opname": 4.733,
+   "film_van": 3.833,
+   "sec": 2.433
+  },
+  {
+   "stuk": "0.15 typen in Clearance, terug naar de robot",
+   "van_opname": 7.166,
+   "film_van": 6.267,
+   "sec": 3.167
+  },
+  {
+   "stuk": "echte klik op Figure from rig, Exploded view",
+   "van_opname": 10.333,
+   "film_van": 9.433,
+   "sec": 3.6
+  },
+  {
+   "stuk": "kleur en pose",
+   "van_opname": 13.933,
+   "film_van": 13.033,
+   "sec": 4.2
+  },
+  {
+   "stuk": "eindbeeld met prijs",
+   "film_van": 17.233,
+   "sec": 3.0
+  }
+ ]
+}
