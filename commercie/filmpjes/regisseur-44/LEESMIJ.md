@@ -83,3 +83,7 @@ Wat: dezelfde film als v8c (Click Joints Pro, van rig naar figuur), met een nieu
 - Eerste proef had de hook op het rechtop staande figuur (knie recht bij "like this?"): hook begint nu 1,15 s na het begin van de pose. Tweede proef had aan het eind van het knie-stuk een leeg beeld (weergave draait weg): knie-stuk 0,4 s korter.
 - Controle (GEZIEN): 12,87 s, 386 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB). 16 beelden in `strook-hook-g.jpg`, eerste beeld groot bekeken.
 - Stem g (voor Max): `stem-g.txt`. Blinde test: `organisatie/blindtest/sets/tiktok-hook-g.json`.
+
+## Hernoemd 3 dec ±20:25 NL (issue #820)
+- e2, f en g heten nu `tiktok-knie115-hook-e2-geluid.mp4`, `tiktok-knie115-hook-f-geluid.mp4` en `tiktok-knie-hook-g-geluid.mp4` (REGELS: video alleen uit `-geluid.mp4`). Zelfde beeld en geluid. Opnieuw gecontroleerd (GEZIEN): 398 / 397 / 386 beelden, 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -2,5 dB), 15 beelden bekeken.
+- Geen stem in deze drie: alleen de muziek van v8c. Het geluid is in de eerste 10 s bit voor bit gelijk bij alle drie, terwijl hun hooks verschillen. Daarom isAigc false op de -v2-kaarten in `marketing/wachtrij/`.

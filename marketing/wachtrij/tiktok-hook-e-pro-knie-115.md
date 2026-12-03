@@ -1,10 +1,10 @@
 # TikTok hook-variant e: pro-knie 115° (vrije dag, na keuring en blinde test)
 
-- status: rood. e2 gekeurd: Daan ja 8 (#742, nakeuring van #736). Eerste beeld GESLAAGD, gelijk aan e (gemiddeld verschil 0,28 op 255) (Gemini 1,0, `organisatie/blindtest/uitslag/tiktok-hook-e-2026-12-01-0934.md`). Klaar om in te plannen.
+- status: vervangen door `tiktok-hook-e-pro-knie-115-v2.md` (3 dec, #820); niet inplannen
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
-- bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-44/tiktok-knie115-hook-e2.mp4
+- bestand: https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-44/tiktok-knie115-hook-e2-geluid.mp4 (hernoemd 3 dec)
 - bron-Short: WqgDSDL5twg "hinge with an end stop at 115°" (1.516 weergaven, GEZIEN RSS 1 dec, `marketing/hooks-onderzoek.md`)
 - lengte: 13,27 s, staand 1080x1920, 30/1, 398 beelden, 0 tijdstempels buiten 1/30 s (ffprobe, GEZIEN 1 dec ±10:50 NL)
 - geluid_check: GOED (gemiddeld -13,5 dB, piek -2,5 dB), 1 dec ±10:50 NL op e2 (muziek van v8c, Mixkit, al gekeurd)
