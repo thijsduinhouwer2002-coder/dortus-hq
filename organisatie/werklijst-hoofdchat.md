@@ -21,6 +21,7 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] Shorts t/m zo 6 dec: elke dag 2 ingepland. Voorraad gekeurd: heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
 
 ## Elke ronde ook nakijken (blinde vlekken, 3 dec)
+- Gmail (alleen lezen): `newer_than:1d (from:gumroad.com OR from:superhivemarket.com OR from:itch.io OR from:blenderkit.com)` plus antwoorden op outreach. Een verkoop of antwoord is altijd nieuws (blinde vlek 3 dec 19:38: verkoop van 19:36 gemist).
 - `grep -h "^- status" marketing/wachtrij/*.md | sort | uniq -c`: staat er iets op "klaar om te plaatsen" dat de Maker niet oppakt (hij plant alleen groen)? Dan Oranje-besluit groen.
 - Metricool getScheduledPosts: staat er voor morgen een TikTok? Zo niet, uitzoeken waarom.
 - Open issues met label hoofdmanager: afhandelen of dichtzetten als het al gedaan is.
