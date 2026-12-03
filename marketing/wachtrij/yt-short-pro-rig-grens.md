@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Will your print bend like your rig?" (kniegrens 0 tot 90° in de rig, echte klik op Figure from rig, lijst "from rig" en "mirror", knie tot de stop en rood voorbij, kleur en pose, eindbeeld $19)
 
-- status: in keuring bij Daan #807 (Regisseur 3 dec ±14:55)
+- status: ingepland za 5 dec 21:00, https://youtube.com/shorts/igoHA3L2bf8 (hoofdchat 3 dec)
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
