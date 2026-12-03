@@ -21,7 +21,6 @@ Regel (Thijs 3 dec 07:28): proactief. De hoofdchat wacht niet op Thijs, eindigt 
 - [x] Shorts t/m zo 6 dec: elke dag 2 ingepland. Voorraad gekeurd: heup, schouder, assemble-clip (bestanden boven 3,8 MB eerst verkleinen met ffmpeg, kwaliteit gelijk)
 
 ## Wacht op iets wat alleen Thijs kan (één bericht per dag, gebundeld)
-- Onze 2 BA-reacties van vandaag (t/1656400/5 en t/1637109/48) zijn met AI geschreven en BA verbiedt dat. Advies: weghalen. Vraag gesteld 3 dec ±11:25.
 - Printables en Thingiverse vragen "is AI gebruikt?". Eerlijk is ja (de STL's en beelden zijn met code door ons gemaakt). Mag ik dat aanvinken, of laten we die twee pagina's privé? Liegen (nee) doen we niet.
 - MakerWorld publiceren: eist 3 echte printfoto's (concept 10924260 klaar)
 - itch.io: account bestaat (Thijs 3 dec 10:02), maar Chrome op de laptop is niet ingelogd. Vanavond thuis 1 keer inloggen op itch.io in Chrome; daarna zet de hoofdchat beide pagina's (zips GELIJK en beelden staan klaar in de werkmap)
