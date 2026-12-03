@@ -10,7 +10,10 @@ Eisen:
 - vangnet: met het dichten uitgezet (zoals vóór de fix) komt er geen stille klont: of de kopie heeft de goede maat,
   of Make watertight weigert en maakt geen kopie (op deze arm gaf de oude code in 5.3.0 een lege kopie, nu
   "much smaller", en in 5.2.3 een open kopie, "bad edges");
-- klont: een remesh die 15% kleiner uitvalt (zoals de tekenpop) geeft "much smaller" en geen kopie.
+- klont: een remesh die 15% kleiner uitvalt (zoals de tekenpop) geeft "much smaller" en geen kopie, met de raad
+  uit Daan #786 (kleinere voxel, Fill Holes met Sides 0);
+- losse punt: een gesloten arm met één losse punt 100 mm verderop (OBJ-rommel) geeft een kopie, geen valse
+  "much smaller" (Daan #786 kan 2).
 Wordt aangeroepen vanuit test_achtergrond.py, in de mm-scene."""
 import bmesh
 import bpy
@@ -109,9 +112,36 @@ def klont():
     nu = bpy.context.view_layer.objects.active
     log(f"KLONT: actief {nu.name}, melding: {melding}")
     stap("klont: weigert met 'much smaller'", bool(melding) and "much smaller" in melding)
+    stap("klont: raad noemt kleinere voxel en Sides 0", bool(melding) and "smaller voxel size" in melding
+         and "Sides to 0" in melding)
     stap("klont: geen kopie, origineel blijft actief", nu is ob
          and not any(o.get("cj_bron") == ob.name for o in bpy.context.scene.objects))
     weg([ob])
+
+
+def losse_punt():
+    """Een losse punt zonder vlak telt niet mee bij de maat van het origineel."""
+    ob, _ = arm_met_gat("arm_losse_punt", 0.0)
+    voor = maten(ob)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.verts.new((100.0, 0.0, 0.0))
+    bm.to_mesh(ob.data)
+    bm.free()
+    figuren.maak_actief(ob)
+    bpy.context.scene.click_joints.voxel_mm = 0.4
+    melding = None
+    try:
+        bpy.ops.click_joints.maak_gesloten()
+    except RuntimeError as e:
+        melding = str(e).strip()
+    nu = bpy.context.view_layer.objects.active
+    na = maten(nu)
+    log(f"LOSSE PUNT: actief {nu.name}, maat {[round(d, 1) for d in na]} (arm {[round(d, 1) for d in voor]}), "
+        f"melding: {melding}")
+    stap("losse punt: kopie gemaakt, geen valse 'much smaller'", nu is not ob and not melding)
+    stap("losse punt: kopie op maat van de arm", nu is not ob and all(b >= a * 0.97 for a, b in zip(voor, na)))
+    weg([nu, ob] if nu is not ob else [ob])
 
 
 def alles():
@@ -120,3 +150,4 @@ def alles():
     for straal in (1.5, 3.0):
         vangnet(straal)
     klont()
+    losse_punt()

@@ -109,12 +109,16 @@ def dicht_mesh(me):
 
 
 def maten(me):
-    """Breedte, diepte en hoogte van de mesh in eigen coördinaten (numpy), of None zonder punten."""
-    if not me.vertices:
+    """Breedte, diepte en hoogte van de mesh in eigen coördinaten (numpy), of None zonder vlakken.
+    Alleen punten van een vlak tellen (Daan #786 kan 2): een losse punt ver van het figuur valt bij de remesh weg
+    en gaf anders een valse "much smaller"."""
+    if not me.vertices or not me.loops:
         return None
     co = np.empty(len(me.vertices) * 3, dtype=np.float64)
     me.vertices.foreach_get("co", co)
-    co = co.reshape(-1, 3)
+    idx = np.empty(len(me.loops), dtype=np.int64)
+    me.loops.foreach_get("vertex_index", idx)
+    co = co.reshape(-1, 3)[np.unique(idx)]
     return co.max(axis=0) - co.min(axis=0)
 
 
@@ -216,8 +220,10 @@ def dichte_kopie(context, delen, voxel, naam):
 def fout_tekst(fout):
     """Uitleg bij een mislukte dichte_kopie: fout is een aantal foute randen of "kleiner"."""
     if fout == "kleiner":
+        # Daan #786 moet 1: Fill Holes staat standaard op Sides 4, en dunne delen vallen weg onder de voxel.
         return ("the copy came out much smaller than your model, so part of it was lost. Your model was not "
-                "changed. Close large holes first (Edit Mode, select all, Mesh > Clean Up > Fill Holes), then try again.")
+                "changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: "
+                "Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.")
     return f"{fout} bad edges. Try a larger voxel size."
 
 
