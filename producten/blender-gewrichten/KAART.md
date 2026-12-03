@@ -24,6 +24,8 @@
 
 **Introprijs $12 t/m zo 6 dec op dortus.com (#821, do 3 dec ±20:30):** Gumroad INTRO12 ($7 eraf, eindigt 2026-12-06T22:59Z, GEZIEN) en CUTS12. Op home, /click-joints (met en zonder utm), /yt, /tt en de drie gidsen staat nu "~~$19~~ $12 once until Sun 6 Dec" (studio ~~$59~~ $52); Superhive-regel zegt "on Gumroad". `intro-prijs.js` zet na de einddatum vanzelf $19 terug (GEZIEN, nagebootste klok). Live (site 234c61f, GEZIEN curl), Daan ja 8/10 (#823), #821 dicht. Zijn kan-punt erbij: meta description van /yt en /tt zonder prijs ("One-time license"), zodat een linkvoorbeeld niet $19 zegt naast $12 (site 09d5875, live GEZIEN curl 22:10). Ma 7 dec opruimen in #824.
 
+**Bundel Pro + Click Cuts op Gumroad (#828, vr 4 dec ±00:30):** plakkaart `winkel/plak-bundel-gumroad.md`: $29 voor Pro Personal plus Click Cuts Standard (los $38, GEZIEN), plakken ma 7 dec na 00:00 (tot zo 6 dec zijn beide $12 met INTRO12 en CUTS12, samen goedkoper dan de bundel). Covers: de twee live hoofdbeelden ongewijzigd. Vierkante thumbnail (de twee hoofdbeelden onder elkaar, geen nieuwe tekst) GESLAAGD plek 1,0 tegen Hard Ops/Boxcutter, Zen Bundle en Cleave; tekst (zinnen woordelijk van beide live pagina's) GESLAAGD plek 1,0 (GEZIEN, Gemini). Keuring Daan gevraagd. Superhive pas als Click Cuts daar live is (nu 403).
+
 **Team:** Bram (eigenaar, bouwt en beslist), Beeldmaker (beelden), Daan (keurt). Taken: GitHub-issues met label `click-joints-pro`.
 **Lat:** `organisatie/lat/click-joints-pro.md` (Afkijker maakt hem). Sterkste concurrenten: Cleave, CatPin, Split 3D Print (Superhive); MACHIN3tools, Buildify, BagaPie (Gumroad).
 **Ons voordeel:** de enige die vanuit je rig automatisch scharnieren en kogels met eindstop maakt, met de buighoek in graden.

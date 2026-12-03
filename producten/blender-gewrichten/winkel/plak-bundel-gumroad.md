@@ -2,7 +2,7 @@
 
 **Voor:** hoofdchat (Chrome op de HP, Gumroad van Dortus is al ingelogd).
 **Plakken:** **ma 7 dec, na 00:00 NL**, niet eerder. Tot zo 6 dec 23:59 kosten Pro en Click Cuts met INTRO12 en CUTS12 elk $12 (GEZIEN, curl 4 dec 00:20: `expires_at 2026-12-06T22:59:00Z`); samen $24 is dan goedkoper dan de bundel van $29. Vanaf ma 7 dec zijn ze weer $19 en $19.
-**Status:** wacht op de blinde test (thumbnail en tekst) en de keuring van Daan. Niet plakken tot hieronder "klaar om te plakken" staat.
+**Status:** thumbnail en tekst GESLAAGD (beide plek 1,0); wacht op de keuring van Daan. Niet plakken tot hieronder "klaar om te plakken" staat.
 
 **Waarom (geld):** wie één van de twee koopt, krijgt een reden om er meteen $10 bij te leggen voor de ander (GOK: de bundel verkoopt pas als er bezoekers zijn; hij haalt geen nieuwe bezoekers, hij maakt elke koop groter). Thijs 1 dec 21:37: "eerst uitbreiden naar meer winkels, daarna een bundel" (besluiten.md). Gumroad toont op de bundelpagina zelf de losse waarde doorgestreept naast de bundelprijs, en op de afrekenpagina de lijst van wat je krijgt (DERDEN, https://gumroad.com/help/article/339-product-bundles, curl 4 dec).
 
@@ -63,7 +63,7 @@ Dit zijn de twee hoofdbeelden die nu al live staan, ongewijzigd. Regel 9 geldt a
 - Niet GESLAAGD: dan geen eigen thumbnail uploaden (Gumroad gebruikt dan de eerste cover) en verbeter ik hem met de opmerkingen.
 
 ## Tekst blind getest
-Set `organisatie/blindtest/sets/click-bundel-gumroad-tekst.json`: naam plus eerste alinea's tegen de letterlijke tekst van Hard Ops / Boxcutter, Zen Bundle en Print It! (Gumroad, curl 4 dec). Uitslag: volgt.
+Set `organisatie/blindtest/sets/click-bundel-gumroad-tekst.json`: naam plus eerste alinea's tegen de letterlijke tekst van Hard Ops / Boxcutter, Zen Bundle en Print It! (Gumroad, curl 4 dec). **GESLAAGD, gemiddelde plek 1,0** (twee rondes plek 1, Gemini), `organisatie/blindtest/uitslag/click-bundel-gumroad-tekst-2026-12-04-0026.md` (GEZIEN).
 
 ## Superhive
 Nog niet. Click Cuts staat op Superhive nog niet open (curl 4 dec 00:20: 403, GEZIEN). Zodra hij daar live is, maak ik hier een Superhive-blok bij (Superhive heeft eigen bundels sinds 24 nov, besluiten.md 1 dec).
