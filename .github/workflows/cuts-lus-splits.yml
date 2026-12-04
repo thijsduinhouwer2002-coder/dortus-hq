@@ -1,0 +1,97 @@
+name: Cuts lus paard valt uit (#853)
+
+# 4 dec 2026, Beeldmaker (#853): het paard van het hoofdbeeld (Poly Haven, CC0) met de echte knop Split to fit van
+# Click Cuts (zip van main, Bambu A1). Heel en grijs naast het gouden bouwvolume, dan de stukken met de kleuren van de
+# add-on die uit elkaar schuiven, met gouden pennen op de gatenparen. Eén vaste camera (berekend op de verste stand,
+# in elke job gelijk). Opmaak en gif/mp4: ontwerp/cuts-lus-splits/bron/lus_opmaak.py. Alles in release cuts-lus-splits-1.
+# Niets wordt geplaatst, niets kost geld.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/cuts-lus-splits.yml", "ontwerp/cuts-lus-splits/bron/lus_render.py"]
+  workflow_dispatch:
+    inputs:
+      standen:
+        description: 'Alleen deze groepen standen (JSON-lijst, bijv. ["h,0"]); leeg = alle'
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  TAG: cuts-lus-splits-1
+  BLENDER_USER_RESOURCES: /tmp/cc
+  BLENDER_USER_CONFIG: /tmp/cc/config
+  BLENDER_USER_EXTENSIONS: /tmp/cc/extensions
+
+jobs:
+  standen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        groep: ${{ fromJSON(inputs.standen != '' && inputs.standen || '["h,0", "0.08,0.18", "0.3,0.44", "0.58,0.72", "0.85,0.95,1"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.0, Click Cuts-zip en het paard
+        run: |
+          B="release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null || true
+          bash producten/blender-splitser/e2e/maak_zip.sh
+          sha256sum /tmp/click_cuts.zip
+          M=/tmp/mod/horse_statue_01 && mkdir -p $M
+          curl -fsSL --retry 3 -o /tmp/ph.json https://api.polyhaven.com/files/horse_statue_01
+          python3 - <<'PY'
+          import json, subprocess
+          d = json.load(open("/tmp/ph.json"))["gltf"]["1k"]["gltf"]
+          m = "/tmp/mod/horse_statue_01"
+          subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", f"{m}/horse_statue_01_1k.gltf", d["url"]], check=True)
+          for pad, inc in d.get("include", {}).items():
+              if pad.endswith(".bin"):
+                  subprocess.run(["curl", "-fsSL", "--retry", "3", "--create-dirs", "-o", f"{m}/{pad}", inc["url"]], check=True)
+          PY
+      - name: Render standen ${{ matrix.groep }}
+        env:
+          LUS_T: ${{ matrix.groep }}
+        run: |
+          mkdir -p /tmp/uit
+          timeout 2800 /tmp/blender/blender -b --factory-startup --python ontwerp/cuts-lus-splits/bron/lus_render.py -- /tmp/click_cuts.zip /tmp/mod/horse_statue_01 /tmp/uit 48 100 2>&1 | grep -E "\[lus\]|\[hb\]|Traceback|Error" | cut -c1-300
+          ls /tmp/uit
+          [ "$(ls /tmp/uit/*.png | wc -l)" -ge 1 ] || { echo "FOUT: geen render"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s-${{ strategy.job-index }}
+          path: /tmp/uit/
+          retention-days: 7
+
+  release:
+    needs: standen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/a
+      - name: In release cuts-lus-splits-1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/b && find /tmp/a -type f \( -name 's*.png' -o -name 's*.json' \) -exec cp {} /tmp/b/ \;
+          ls /tmp/b | wc -l
+          [ "$(ls /tmp/b | wc -l)" -ge 1 ] || exit 1
+          printf '%s\n' "Lus Click Cuts, paard valt uit (#853), 4 dec 2026, Beeldmaker Dortus. Renders in Blender 5.3.0 (Cycles) in deze workflow, geen AI-beeld, geen foto van een print." "Model: Horse Statue 01 van Poly Haven (CC0). Stukken, pengaten en kleuren uit de echte knop Split to fit van Click Cuts (zip van main, Bambu A1). sNNN.json: wat de add-on meldde per stand." > /tmp/notes.md
+          for i in 1 2 3; do
+            if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+            else
+              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Cuts lus splits 1" --notes-file /tmp/notes.md && break
+            fi
+            sleep 20
+          done
