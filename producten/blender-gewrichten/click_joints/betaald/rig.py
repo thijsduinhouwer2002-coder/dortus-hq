@@ -579,6 +579,37 @@ def kogel_vast(nieuw):
 
 
 VERLOREN_MAX = 0.06  # grens van verloren_stuk, voor scharnier en (sinds 1.2.3) kogel
+
+# #858 (Daan, Short 66): elke snede plakte _A of _B aan de naam van het gesneden deel, dus na Figure from rig heette
+# de romp "Dog_A_A_A_A_A_A_A_A_A" (paneel en STL-naam). Nu krijgt elk deel een lid: het stuk voorbij het gewricht
+# het lid onder dat gewricht, het andere stuk houdt het lid van het gesneden deel (eerst "body"). Na de knop heten
+# de zichtbare delen "<figuur> <lid>", bijvoorbeeld "Dog body", "Dog left shin".
+LID_ONDER = {"SHOULDER": "upper arm", "ELBOW": "forearm", "HIP": "thigh", "KNEE": "shin", "ANKLE": "foot",
+             "NECK": "head"}
+
+
+def lid_naam(sleutel, naam):
+    """"left shin" voor ("KNEE", "Left knee"), "head" voor ("NECK", "Neck"), of None bij een onbekend gewricht."""
+    woord = LID_ONDER.get(sleutel)
+    if woord is None:
+        return None
+    eerste = (naam or "").split(" ", 1)[0].lower()
+    return f"{eerste} {woord}" if eerste in ("left", "right") else woord
+
+
+def basis_naam(fig):
+    """Naam van de figuur zonder wat de knoppen er zelf aan plakten: "Dog_gesloten_A_A" -> "Dog"."""
+    uit = fig
+    while True:
+        kort = re.sub(r"(_gesloten|_[AB])$", "", uit)
+        if kort == uit or not kort:
+            return uit
+        uit = kort
+
+
+def ver_langs(punten, punt, richting):
+    """Index van het punt dat het verst langs richting voorbij punt ligt (het midden van het lid voorbij het gewricht)."""
+    return max(range(len(punten)), key=lambda i: (punten[i] - punt).dot(richting))
 KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van het lid bij de snede
 
 
@@ -739,6 +770,51 @@ def kogel_heel(context, fig, b, marge=0.5):
         if any(n < g - marge for n, g in zip(nieuw, oud)):
             return False
     return True
+
+
+def kader_midden(ob):
+    hoeken = [ob.matrix_world @ Vector(h) for h in ob.bound_box]
+    return sum(hoeken, Vector()) / len(hoeken)
+
+
+def lid_punt(punt, kop, staart, lengte):
+    """Punt midden in het lid voorbij het gewricht: halverwege de snede en de staart van het bot. Een kogel kan uit de
+    romp geschoven zijn tot dicht bij de staart; dan een kwart botlengte voorbij de snede."""
+    richting = (staart - kop).normalized()
+    rest = (staart - punt).dot(richting)
+    return punt + richting * max(0.5 * rest, 0.25 * lengte)
+
+
+def noem_lid(context, doel, nieuw, punt, kop, staart, sleutel, naam):
+    """#858: zet cj_lid op de twee delen van een geslaagde snede (zie LID_ONDER). Het deel voorbij het gewricht is het
+    deel waar lid_punt in ligt; ligt het in geen van beide (heel dun lid), dan het deel waarvan het midden het verst
+    langs het bot ligt."""
+    delen = [d for d in nieuw or [] if d.type == "MESH" and d.get("cj_deel") in ("A", "B")]
+    lengte = (staart - kop).length
+    if len(delen) != 2 or lengte < 1e-9:
+        return
+    oud = doel.get("cj_lid", "body") if doel is not None else "body"
+    p = lid_punt(punt, kop, staart, lengte)
+    raak = deel_met(context, delen, p)
+    ver = delen.index(raak) if raak is not None else ver_langs([kader_midden(d) for d in delen], punt,
+                                                               (staart - kop).normalized())
+    delen[1 - ver]["cj_lid"] = oud
+    delen[ver]["cj_lid"] = lid_naam(sleutel, naam) or oud
+
+
+def noem_delen(objecten, fig):
+    """#858: zichtbare delen van de figuur met een lid heten "<figuur> <lid>". Eerst allemaal een tijdelijke naam, zodat
+    een tweede keer de knop geen ".001" geeft omdat de naam nog bij een ander deel stond."""
+    delen = [o for o in objecten if o.get("cj_figuur") == fig and o.get("cj_deel") and o.get("cj_lid")
+             and o.visible_get()]
+    basis = basis_naam(fig)
+    for i, o in enumerate(delen):
+        o.name = f"cj_naam_{i}"
+    for o in delen:
+        nieuw = f"{basis} {o['cj_lid']}"
+        o.name = nieuw
+        if o.data is not None and o.data.users == 1:
+            o.data.name = nieuw
 
 
 def _in_kader(ob, punt):
@@ -993,12 +1069,15 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 melding = "no room for a ball joint that can move here (it would be blocked)"
             if ok:
                 gelukt.append(naam)
+                noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
+                         arm.matrix_world @ pb.tail, sleutel, naam)
             else:
                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")
         cursor.matrix = oud_cursor
         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
         tekst = figuur.samenvatting(alle) if alle else "No joints placed"
+        noem_delen(list(context.scene.objects), fig)  # #858: "Dog body" in plaats van "Dog_A_A_A_A"
         # Een zichtbaar deel actief maken: de eerste met cj_deel kan een al weer gesneden, verborgen tussendeel zijn
         # (dan staan de knoppen grijs en is de lijst leeg; gezien op plaatje 16).
         mesh_of_deel = next((o for o in context.scene.objects if o.get("cj_figuur") == fig and o.get("cj_deel")

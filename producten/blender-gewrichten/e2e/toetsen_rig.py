@@ -206,6 +206,29 @@ def main():
     if rechts:
         xs = [(rechts[0].matrix_world @ v.co).x for v in rechts[0].data.vertices]
         check(min(xs) > 0.0, f"rechteronderbeen alleen rechts (min x {min(xs):.2f})")
+    # #858: nette namen na Figure from rig ("pop left shin", geen "pop_A_A_A"), ook na een tweede keer de knop.
+    import re
+
+    def namen_ok(wanneer):
+        zicht = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == "pop" and o.get("cj_deel")
+                 and o.visible_get()]
+        namen = sorted(o.name for o in zicht)
+        log(f"delen {wanneer}: {namen}")
+        check(namen and all(n.startswith("pop ") and not re.search(r"_[AB](_|$)|\.\d{3}$", n) for n in namen)
+              and len(set(namen)) == len(namen), f"nette namen {wanneer}: {namen}")
+        return zicht
+
+    namen_ok("na de eerste keer")
+    if links:
+        check(links[0].name == "pop left shin", f"linkeronderbeen heet 'pop left shin' ({links[0].name})")
+    check("pop body" in bpy.data.objects and bpy.data.objects["pop body"].visible_get(), "romp heet 'pop body'")
+    actief = bpy.context.view_layer.objects.active
+    try:
+        r2 = bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        r2 = f"fout {e}"
+    log(f"tweede keer Figure from rig op {getattr(actief, 'name', None)}: {r2}")
+    namen_ok("na de tweede keer")
     tekst = fig.samenvatting(alle)
     n_rig = sum(1 for x in alle if x["herkomst"] in ("from rig", "mirrored"))
     log(f"samenvatting: {tekst}; overgeslagen: {delen[0].get('cj_rig_overgeslagen') if delen else None}")
