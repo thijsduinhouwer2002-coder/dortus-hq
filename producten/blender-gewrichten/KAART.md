@@ -32,6 +32,8 @@
 
 **VRoid-avatar naar printfiguur (#859, vr 4 dec ±17:15):** bug gevonden: glTF-import zet VRoid-botten rechtop, Pro nam daar de lidas uit (elleboog haaks op de onderarm). Gerepareerd in `betaald/rig.py` (lidas naar het volgende gewricht; elleboog buigt naar de voorkant uit de voeten, met omhulsel H). AvatarSample_D 300 mm: 6 van 9 (was 3), GEZIEN. Verslag `proeven/vroid-avatarsample-d.md`. Mee in de volgende Pro.
 
+**Nette deelnamen na Figure from rig (#858, vr 4 dec ±21:00):** elk deel heet nu "<figuur> <lid>" ("Dog body", "Dog left shin", "Dog head") in het paneel en in de STL-namen, in plaats van "Dog_A_A_A_A". Toets in `e2e/toetsen_rig.py`, ook na een tweede keer de knop; e2e 47406163387 op 344481d groen in 4.2.23, 5.2.3 en 5.3.0 (GEZIEN). Mee in de volgende Pro (`winkel/pro-volgende.md`). Keuring Daan.
+
 **Team:** Bram (eigenaar, bouwt en beslist), Beeldmaker (beelden), Daan (keurt). Taken: GitHub-issues met label `click-joints-pro`.
 **Lat:** `organisatie/lat/click-joints-pro.md` (Afkijker maakt hem). Sterkste concurrenten: Cleave, CatPin, Split 3D Print (Superhive); MACHIN3tools, Buildify, BagaPie (Gumroad).
 **Ons voordeel:** de enige die vanuit je rig automatisch scharnieren en kogels met eindstop maakt, met de buighoek in graden.
