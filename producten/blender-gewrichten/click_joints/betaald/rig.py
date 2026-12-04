@@ -252,6 +252,19 @@ def figuur_voor(armature, lijst):
     return som.normalized() if som.length > 0.5 else Vector((0.0, -1.0, 0.0))
 
 
+def heeft_voeten(armature, lijst):
+    """True als figuur_voor de voorkant echt uit de voeten haalde (niet de terugval -Y)."""
+    som = Vector((0.0, 0.0, 0.0))
+    for botnaam, sleutel, _naam in lijst:
+        pb = armature.pose.bones.get(botnaam)
+        if sleutel == "KNEE" and pb is not None:
+            for voet in pb.children:
+                d = naar_kind(armature, voet)
+                if d is not None:
+                    som += Vector((d.x, d.y, 0.0))
+    return som.length > 0.5
+
+
 def buig_naar(m, voor):
     """Zelfde plek en lidas, in kwartslagen om de lidas gedraaid tot de buigkant het meest naar voor wijst."""
     h, buig = m.col[0].to_3d(), m.col[1].to_3d()
@@ -919,6 +932,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                  for b, k, naam in lijst}
         per_naam = spiegel_stops(stops)
         voorkant = figuur_voor(arm, lijst)
+        uit_voeten = heeft_voeten(arm, lijst)
         for botnaam, sleutel, naam in lijst:
             pb = arm.pose.bones.get(botnaam)
             soort = figuur.PER_SLEUTEL[sleutel][2]
@@ -927,6 +941,13 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             naar_voren = sleutel == "ELBOW" and stop is None and is_scheef(arm, pb)
             if naar_voren:
                 m = buig_naar(m, voorkant)
+            elif stop is None and uit_voeten and sleutel in ("KNEE", "ELBOW"):
+                # 1.2.14 (#870/#872): op een VRoid-avatar boog de knie naar voren, ook met Bone Dir "Temperance" en
+                # ook met de avatar naar -Y gedraaid (GEZIEN, AvatarSample_D 300 mm): de rol van het scheenbot
+                # wijst daar naar de voorkant. Met "Temperance" (bot niet scheef) boog de elleboog naar de rug.
+                # Zonder grens uit de rig buigt een knie nu naar de achterkant van de figuur en een elleboog naar
+                # de voorkant (voorkant uit de voeten). Bij een rig die al goed stond verandert er niets.
+                m = buig_naar(m, -voorkant if sleutel == "KNEE" else voorkant)
             vang_bot = pb  # bot waarvan de bol van verloren_stuk zijn maat krijgt
             if sleutel == "ANKLE" and pb.parent is not None:
                 # 1.2.5 (Regisseur 24 nov: robot en MakeHuman kregen nooit een enkel): de voet staat haaks op de

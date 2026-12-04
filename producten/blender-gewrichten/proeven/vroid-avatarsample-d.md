@@ -71,3 +71,15 @@ Conclusie: op 2 van 3 VRoid-avatars 7 van 9 gewrichten. **De heupen lukken op al
 - **Fout gevonden door de nieuwe toets (CI 4.2.23, run 47384769803):** een elleboog die al naar voren stond, viel na een mislukte snede terug op het vangnet "gedraaid" en boog dan omhoog (buigkant +Z, GEZIEN in het log). Reparatie: zo'n elleboog krijgt dat vangnet niet meer en wordt eerlijk overgeslagen als de snede niet lukt. In 5.2.3 en 5.3.0 trad het niet op (run 47384769803: 5.2.3 groen; 5.3.0 lokaal 0 FOUT). Ook in b40a0d9 zat dit al; de uitleg in #868 dat "gedraaid" dezelfde voorkant kreeg, klopte niet.
 - **architectuur.md (moet 3):** nieuw punt "scheve botten" bij `betaald/rig.py`.
 - Winkelregel in `winkel/pro-volgende.md` smaller (kan 1): getest op één VRoid-avatar op 300 mm, nek en heupen zelf.
+
+## Knie en elleboog met 1.2.14 (hoofdchat, vr 4 dec 20:10, Blender 5.3 bpy, 300 mm, zonder haar)
+Avatar kijkt naar +Y (voeten: enkel naar teen). Buigkant = kant waar het lid heen klapt.
+
+| Inladen | Pro | Gewrichten | Ellebogen | Knieën |
+|---|---|---|---|---|
+| Temperance | 1.2.12 | 7 | -Y (naar de rug, fout) | +Y (naar voren, fout) |
+| Temperance, avatar 180° gedraaid | 1.2.12 | 7 | goed | nog steeds naar voren (draaien helpt niet) |
+| Temperance | 1.2.14 | 7 | +Y (voorkant, goed) | -Y (achterkant, goed) |
+| Blender (standaard) | 1.2.14 | 6 | +Y (goed) | -Y (goed) |
+
+Heupen vallen nog steeds af op deze avatar (eerlijk overgeslagen met reden). Alles GEZIEN in de logs, geen print.

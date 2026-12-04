@@ -173,6 +173,12 @@ def main():
     else:
         check(all(f"{w} knee" in per for w in ("Left", "Right")), f"beide knieën ({sorted(per)})")
         check(all(f"{n} (" in over for n in mis), f"elk overgeslagen gewricht met reden ({mis}; {over})")
+    # 1.2.14 (#870/#872): een knie buigt naar de achterkant van de figuur (tenen +Y, dus buigkant -Y), nooit naar voren.
+    for k in ("Left", "Right"):
+        d = next((o for o in delen if o.get("cj_naam") == f"{k} knee" and "cj_buigkant" in o), None)
+        if d is not None:
+            buig = Vector(d["cj_buigkant"]).normalized()
+            check(buig.y < -0.9, f"{k} knee: buigt naar de achterkant -Y ({tuple(round(c, 3) for c in buig)})")
     ges = mod("gesloten")
     check(bool(delen) and all(ges.is_gesloten(o)[0] for o in delen), f"alle {len(delen)} delen gesloten")
     log(f"aantal gewrichten {len(per)} van {len(lijst)}")
