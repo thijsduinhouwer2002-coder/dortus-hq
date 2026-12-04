@@ -269,3 +269,71 @@ def detail_tabel():
             cellen.append(", ".join(f"{x} {n}" for x, n in lijst[:8]) or "geen")
         regels.append(f"| {label} | " + " | ".join(cellen) + " |")
     return regels
+
+
+# Trechter per bron (Meter, issue #814, 4 dec): per dag de bezoeken per utm_source (Umami-metrics type query)
+# en de kliks op koop-gumroad-pro per plek (event-data, eigenschap plek). Amami bewaart 7 dagen.
+TRECHTER = {}  # (dag, "utm"|"plek") -> [(waarde, aantal)]
+TRECHTER_START = "2026-12-01"
+
+
+def utm_uit_query(q):
+    """Telt per utm_source uit een querystring zoals 'utm_source=blender&utm_medium=addon-prefs'."""
+    d = urllib.parse.parse_qs(str(q).lstrip("?"))
+    return (d.get("utm_source") or [""])[0].strip().lower()
+
+
+def dortus_trechter(haal, noten):
+    sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
+    if not sleutel:
+        return
+    html = haal("https://dortus.com/", json_=False) or ""
+    m = re.search(r'data-website-id="([0-9a-f-]{36})"', html)
+    if not m:
+        return
+    site = m.group(1)
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Amsterdam")
+    nu = dt.datetime.now(tz)
+    dag = max(dt.date.fromisoformat(TRECHTER_START), nu.date() - dt.timedelta(days=AMAMI_DAGEN))
+    while dag <= nu.date():
+        begin = dt.datetime.combine(dag, dt.time(0), tz)
+        eind = min(begin + dt.timedelta(days=1), nu)
+        bereik = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
+        naam = dag.isoformat() + ("" if eind < nu else " tot " + nu.strftime("%H:%M"))
+        r = amami_get(f"/websites/{site}/metrics", dict(bereik, type="query", limit=100), sleutel)
+        rijen = r.get("data", []) if isinstance(r, dict) else r
+        if isinstance(rijen, list):
+            tel = {}
+            for x in rijen:
+                if isinstance(x, dict):
+                    bron = utm_uit_query(x.get("x") or "") or "zonder utm"
+                    tel[bron] = tel.get(bron, 0) + int(getal_uit(x.get("y")) or 0)
+            TRECHTER[(naam, "utm")] = sorted(tel.items(), key=lambda t: -t[1])
+        else:
+            noten.append(f"dortus.com: utm per dag ({naam}) niet leesbaar.")
+        r = amami_get(f"/websites/{site}/event-data/values",
+                      dict(bereik, eventName="koop-gumroad-pro", event="koop-gumroad-pro", propertyName="plek"), sleutel)
+        rijen = r.get("data", []) if isinstance(r, dict) else r
+        if isinstance(rijen, list):
+            TRECHTER[(naam, "plek")] = [(str(x.get("value") or x.get("x") or "onbekend"),
+                                        int(getal_uit(x.get("total", x.get("y"))) or 0))
+                                       for x in rijen if isinstance(x, dict)]
+        else:
+            noten.append(f"dortus.com: kliks per plek ({naam}) niet leesbaar.")
+        dag += dt.timedelta(days=1)
+
+
+def trechter_tabel():
+    if not TRECHTER:
+        return []
+    dagen = list(dict.fromkeys(k[0] for k in TRECHTER))
+    regels = ["", "## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro per plek)", "",
+              "Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met een querystring; "
+              "\"zonder utm\" is een querystring zonder utm_source). Kliks per plek uit event-data, eigenschap plek.", "",
+              "| Dag | Bezoeken per utm_source | Kliks koop-gumroad-pro per plek |", "|---|---|---|"]
+    for d in dagen:
+        cel = [", ".join(f"{x} {n}" for x, n in TRECHTER.get((d, s), [])) or ("niet leesbaar" if (d, s) not in TRECHTER else "geen")
+               for s in ("utm", "plek")]
+        regels.append(f"| {d} | {cel[0]} | {cel[1]} |")
+    return regels
