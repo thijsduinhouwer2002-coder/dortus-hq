@@ -110,7 +110,7 @@ def laad_vroid(hoogte_mm=300.0):
 
 
 KLEUR = [   # (stukje van de materiaalnaam, kleur): huid, haar, kleding, schoenen; de rest een zachte kleur
-    (("eyeiris", "eyeline", "eyelash", "facebrow", "facemouth"), (0.16, 0.10, 0.09, 1.0)),
+    (("eyeiris", "eyewhite", "eyeline", "eyelash", "facebrow", "facemouth"), (0.16, 0.10, 0.09, 1.0)),   # r2: iris valt weg bij Make watertight, oogwit donker = geschilderde ogen
     (("skin", "face", "body_00", "eye"), (0.96, 0.80, 0.70, 1.0)),
     (("hair",), (0.36, 0.20, 0.12, 1.0)),
     (("shoe", "boots"), (0.10, 0.10, 0.12, 1.0)),
@@ -157,3 +157,12 @@ def kleuren(delen):
             m.diffuse_color = kl
             gezien[m.name] = kl
     log(f"kleuren: {', '.join(f'{k}={tuple(round(x, 2) for x in v[:3])}' for k, v in gezien.items())}")
+    # regisseur-67 r2: lichte strepen over benen en shirt waren de randen van de lage-polymesh: glad tot 35 graden
+    if os.environ.get("CJ_VROID_GLAD", "1") == "1":
+        import math
+        for o in delen:
+            try:
+                o.data.shade_smooth()
+                o.data.set_sharp_from_angle(angle=math.radians(35))
+            except Exception as f:  # noqa: BLE001
+                log(f"glad {o.name}: {f}")

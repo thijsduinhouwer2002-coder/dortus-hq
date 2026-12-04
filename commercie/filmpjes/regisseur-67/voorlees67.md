@@ -1,0 +1,17 @@
+# Voorleestekst Short 67 (#864): VRoid-avatar naar beweegbare figuur
+
+Stem: ElevenLabs "Max - Witty Commercial Actor". Eén bestand `avatar67-elevenlabs.mp3` in `commercie/filmpjes/stem/`, zinnen met een korte pauze ertussen. Doel ±35 s (GOK, ±85 woorden). Elke zin hoort bij één stuk van de opname (tussen haakjes, niet voorlezen).
+
+1. Your VRoid avatar... as a poseable figure on your desk? (hook, gekleurde avatar)
+2. This is a free VRoid sample avatar, in Blender. (begin opname)
+3. One click on Figure from rig, and Click Joints Pro reads her skeleton. (echte klik)
+4. Seven separate parts, made from the rig. (delen in kleur)
+5. Six joints in one go: shoulders, elbows and knees. (lijst in het paneel)
+6. Not every bone gets a joint: on this avatar, the neck and hips are skipped. (lijst)
+7. The knee stops at a hundred and thirty-five degrees. (knie tot de stop)
+8. Push further, and red shows where the parts would hit. (rood voorbij)
+9. Then give it colour, and pose it before you print. (kleur en pose)
+10. Print the Fit test strip first: every printer is different. (Fit test-zin)
+11. Click Joints Pro, for Blender. Link at dortus dot com slash Y T. (eindbeeld)
+
+Waar (GEZIEN in de opnames van 4 dec met Pro 1.2.14 van main): 6 gewrichten, 7 delen, nek en heupen overgeslagen, knie stopt op 135 graden, rood voorbij de stop. Niets over printen of klikken beweerd; geen AI.

@@ -417,7 +417,7 @@ def verloop_pro():
             gekleurd["n"] += 1
         if t > 1.5:
             sh.show_shadows = True
-            sh.show_cavity = True
+            sh.show_cavity = os.environ.get("CJ_FIGUUR") != "vroid"   # regisseur-67 r2: cavity gaf strepen op de avatar
     # v8c: 150 px extra, zodat de weergave na de kleur weer op dezelfde hoek uitkomt als v8b (CJ_DX2 draaide 150 px minder)
     yield from sleep_draai(int(os.environ.get("CJ_DX3", "450")), -10, 1.7, tijdens=kleur)
     kleur(9.0)
@@ -430,7 +430,7 @@ def verloop_pro():
         bpy.context.view_layer.objects.active = None
         rood_max["n"] = max(rood_max["n"], sum(len(o.get("cj_rood_vlakken", [])) // 2 for o in delen))
     yield from naar(rust[0] - 200, rust[1] + 20, 0.25)
-    yield from sleep_draai(260, -14, 1.3, tijdens=zet)
+    yield from sleep_draai(int(os.environ.get("CJ_DX4", "260")), -14, 1.3, tijdens=zet)
     zet(9.0)
     film["metingen"]["pose_rood_vlakken"] = rood_max["n"]
     yield from naar(rust[0] + 80, rust[1] - 140, 0.4)

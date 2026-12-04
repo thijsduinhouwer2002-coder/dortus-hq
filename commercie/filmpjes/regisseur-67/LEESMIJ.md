@@ -1,8 +1,18 @@
-# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT, NIET VOOR KEURING
+# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT r2, WACHT OP DE STEM
 
 Issue #864 (hoofdlijn Thijs 4 dec): van VRoid-avatar naar beweegbare printfiguur. Avatar AvatarSample_D (CC0, https://opengameart.org/sites/default/files/avatarsample_d_0.zip, `.vrm` hernoemd naar `.glb`, niet in de repo).
 
-## Waarom nog niet naar Daan
+## Stand r2 (vr 4 dec ±21:00 NL)
+Opnieuw opgenomen met **Pro 1.2.14 van main zonder kniegrens** (`CJ_VROID_KNIEGRENS=0`, nu standaard in `neem_op.sh`): de knie buigt naar achter en stopt op 135,08 graden, rood tot 150 (GEZIEN, opname 2, 3 en 4). Lijst: "Left knee · Hinge · 0–135° · preset" (niet meer "from rig"). 6 gewrichten, 7 delen, vangnet leeg, pose 0 botsingen.
+Opgelost uit de lijst hieronder: 1 en 2 (knie), 4 (eigen eindbeeld `eindbeeld67.jpg` met `eindbeeld67.py`: echte avatar uit de opname, Shoulder ball, Elbow hinge, Knee hinge), 7 (laatste draai `CJ_DX3=170`, `CJ_DX4=40` (nieuw in verloop8): eindigt schuin van voren, gezicht in beeld), 8 (cavity uit voor vroid en glad tot 35 graden in `figuur_vroid.kleuren`: geen strepen meer), 9 (label en rode pil staan nu los), 10 deels (linkerelleboog 75 graden, zichtbaar gebogen; schouders blijven ±20 graden, dat is de grens van Pro).
+Eigen controle concept r2 (`/tmp`, niet in de repo): 21,20 s, 636 beelden 30/1, 0 afwijkende stappen, geluid_check GOED (-13,4 dB, piek -1,5 dB), 26 beelden zelf bekeken, eerste groot (`eerste-beeld-r2.jpg`).
+Nog open:
+- Stem: voorleestekst `voorlees67.md` staat voor de hoofdchat in een reactie op #864 (berichten/hoofdchat.md zit boven de omvanggrens); met `avatar67-elevenlabs.mp3` het plan rekken naar 30 tot 40 s (elk stuk zo lang als zijn zin) en de ondertitels op de stem zetten.
+- Ogen: zien er leeg uit (huidkleur met donkere rand). De iris valt weg bij Make watertight en de kleur per dichtstbijzijnd vlak pakt het gezicht; "eyewhite" donker maken hielp niet (opname 4). Probeer: vlakken binnen de oogkassen kleuren op afstand tot de oude EyeIris-mesh in plaats van dichtstbijzijnd vlak.
+- Exploded view: nog maar een paar mm; de tekst "7 separate parts" leunt op de kleuren per deel. Stuk korter maken bij de stemversie.
+- Blinde test: set `organisatie/blindtest/sets/click-joints-pro-short-avatar.json` (draait na de push).
+
+## Waarom r1 nog niet naar Daan
 **De knieën van een VRoid-avatar buigen in Pro naar voren** (GEZIEN in twee echte opnames, 4 dec ±18:30 en ±18:45). Ook nadat de avatar 180 graden gedraaid is (kijkt dan naar -Y, zoals Blenders vooraanzicht). Oorzaak (GOK): knie zonder grens uit de rig neemt de buigkant uit de rol van het bot, en die is bij Bone Dir Temperance willekeurig. Gemeld aan Bram in issue #872 (4 dec ±18:50). Een Short die laat zien dat het werkt terwijl een koper met dezelfde avatar knieën naar voren krijgt, is niet eerlijk. Dus: dit concept wacht op die reparatie in een uitgebrachte Pro.
 
 Om de rest van de film nu al goed te krijgen zet de lader tijdelijk een kniegrens 0 tot 135 graden in de rig (`CJ_VROID_KNIEGRENS=1`, Limit Rotation, lokaal X). Pro leest die (grens_x) en buigt dan naar achter; in de lijst staat dan "Left knee · Hinge · 0–135° · from rig". Na de reparatie: opnieuw opnemen met `CJ_VROID_KNIEGRENS=0`, verder alles gelijk.
