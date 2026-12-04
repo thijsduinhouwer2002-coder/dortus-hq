@@ -1,6 +1,13 @@
-# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT r2, WACHT OP DE STEM
+# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT r3, WACHT OP DE STEM
 
 Issue #864 (hoofdlijn Thijs 4 dec): van VRoid-avatar naar beweegbare printfiguur. Avatar AvatarSample_D (CC0, https://opengameart.org/sites/default/files/avatarsample_d_0.zip, `.vrm` hernoemd naar `.glb`, niet in de repo).
+
+## Stand r3 (vr 4 dec ±21:40 NL)
+- **Ogen opgelost:** `figuur_vroid._ogen` leest nu per laag (oogwit, iris, glans, huid, lijn, wimpers, wenkbrauw) het plaatje zelf op het punt dat het dichtst bij elk vlak van de gesloten mesh ligt; de bovenste laag die daar niet doorzichtig is, wint. Vlakken die eerst een doorzichtig stuk van een laag pakten, worden huid (weg: de donkere vlek op het voorhoofd). Iris kleurt naar het plaatje (mediaan). Mond niet: dat plaatje bevat ook de open monden. Uit te zetten met `CJ_VROID_OGEN=0`.
+- Opnieuw opgenomen (echte Blender 5.3.0 met interface, Xvfb, echte muis, Pro van main): 6 gewrichten, pose 0 botsingen, vangnet leeg (GEZIEN, `opname.log.gz`).
+- Eigen controle concept r3 (muziek, nog geen stem, `/tmp`): 21,20 s, 636 beelden 30/1, 0 afwijkende stappen, geluid_check GOED (-13,4 dB, piek -1,5 dB), 16 beelden zelf bekeken plus het gezicht uitvergroot. Nieuw eerste beeld `eerste-beeld-r3.jpg`.
+- Blinde test r2 (eerste beeld zonder ogen): GESLAAGD, Gemini gemiddeld plek 1,0 (`organisatie/blindtest/uitslag/click-joints-pro-short-avatar-2026-12-04-2119.md`). r3 staat erbij in de set, draait na deze push.
+- Wacht nog op: de mp3 van Max (`commercie/filmpjes/stem/avatar67-elevenlabs.mp3`, tekst in `voorlees67.md` en in #864). Daarna: plan rekken naar 30 tot 40 s op de stem, ondertitels op de stem, Exploded view korter, keuring.
 
 ## Stand r2 (vr 4 dec ±21:00 NL)
 Opnieuw opgenomen met **Pro 1.2.14 van main zonder kniegrens** (`CJ_VROID_KNIEGRENS=0`, nu standaard in `neem_op.sh`): de knie buigt naar achter en stopt op 135,08 graden, rood tot 150 (GEZIEN, opname 2, 3 en 4). Lijst: "Left knee · Hinge · 0–135° · preset" (niet meer "from rig"). 6 gewrichten, 7 delen, vangnet leeg, pose 0 botsingen.
