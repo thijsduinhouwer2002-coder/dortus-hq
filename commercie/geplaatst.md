@@ -238,3 +238,11 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - vr 4 dec 07:07 hoofdchat: Pro-Short tekenpop (Regisseur 63 r2, Daan ja #840) ingepland wo 9 dec 21:00, https://youtube.com/shorts/DsQa64zp9eA.
 - vr 4 dec 08:49, hoofdchat (Chrome HP, Discord Dortus): **Blend Hub #self-promote** intro12-post geplaatst met beeld held-knie (Daan ja #825), link met utm_source=blendhub (GEZIEN, bericht 1578317419879858230). Regels gelezen: zelfpromotie hoort in dit kanaal, geen verbod op prijzen. **Cinderwing3D NIET geplaatst:** moderator Jazzy schreef do 3 dec 08:59 (18 min na onze post) "self promotion is not allowed in this server" en onze post van 08:41 is weg (GEZIEN). Cinderwing3D is dicht voor elke promotie.
 - vr 4 dec 09:12, hoofdchat (Chrome HP, Gmail thijs@dortus.com): outreach-mail **Chara-Printers** verstuurd uit `commercie/outreach/bundel-2026-12-04.md` (Daan ja #799, vaste ja outreach). Controles vooraf: Extensions-zin staat er nog, adres staat op de productpagina, niet eerder gemaild (GEZIEN). In Verzonden (GEZIEN). Vandaag 1 van 20. Concepten van 28 nov in de map Concepten zijn achtergebleven kopieën: alle 5 staan in Verzonden (GEZIEN), niet opnieuw sturen.
+- vr 4 dec 09:30 tot 10:05, hoofdchat (Chrome HP; Thijs logde in en vroeg 09:29 "maak overal een acc met dezelfde naam, uniform"): **accounts gelijk getrokken**, overal gebruikersnaam thijs_dortus, naam Dortus, D-deur-logo (ontwerp/merk/avatar-512.png), dezelfde Engelse bio en dortus.com (GEZIEN per site):
+  - Creality-forum: account aangemaakt (Creality ID van Thijs), logo, website. Bio mag pas bij een hoger vertrouwensniveau.
+  - Sovol-forum: account aangemaakt, naam, logo, bio, website.
+  - Thangs: naam Dortus, logo, bio, website. Gebruikersnaam nog thijs96514971290 (wijzigen logt uit; underscore lijkt niet te mogen).
+  - CGTrader: naam Dortus, logo, bio. Website mag nog niet bij een nieuw account.
+  - Cults3D: naam thijs_dortus ingevuld, wacht op het vinkje "Ik ben geen robot" van Thijs.
+  - pixiv (voor BOOTH): naam Dortus ingevuld, wacht op geboortedatum van Thijs.
+  - Lemmy.world: wacht op gebruikersnaam en wachtwoord van Thijs.
