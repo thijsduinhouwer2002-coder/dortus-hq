@@ -21,7 +21,7 @@ Richtlijnen https://forum.nomadsculpt.com/guidelines: standaard Discourse, "Don'
 >
 > Inside Nomad: split the part, then add a cylinder as the key on one side and use the same cylinder, made a little bigger, to cut the hole on the other side. The difference in size is the clearance. Somewhere between 0.1 and 0.3 mm is a common start, but every printer is different, so print a small test piece with a few hole sizes first.
 >
-> Outside Nomad: export as OBJ, do the cuts in Blender or in your slicer, and keep Nomad for the sculpting. Bambu Studio and Orca can add connectors, but only on straight planar cuts, one cut at a time, as mageKnight said.
+> Outside Nomad: export as OBJ, do the cuts in Blender or in your slicer, and keep Nomad for the sculpting. Bambu Studio and Orca can add connectors, but only on straight planar cuts, as mageKnight said.
 >
 > Full disclosure, I make a Blender add-on for this, Click Cuts (https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=nomadforum&utm_medium=reply). It plans all the cuts so every part fits your printer bed and puts round pins and pin holes on the cut faces, with a small fit test block to find your clearance. The cuts are still straight, so it won't follow the shape of a sculpt the way mageKnight described. A real cut-and-key brush in Nomad would still be the nicer answer for most people here.
 
