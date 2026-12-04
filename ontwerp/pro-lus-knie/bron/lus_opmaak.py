@@ -145,6 +145,32 @@ def vast(bg):
                      "Bend past the stop and the add-on\nturns the part red, before you print.", font=tekst(32), fill=ZACHT, spacing=14)
     pil(d, 90, 700, f"Knee: bends 0° to {STOP}°", tekst(26, "SemiBold"))
     d.text((90, 1000), "Rendered in Blender with the add-on's own joints.", font=tekst(22), fill=(150, 136, 168))
+    if KNIE:
+        knie_venster(bg, d)
+
+
+# Ronde 2 (blinde test 4 dec, Gemini in de eerlijke set: "show the actual joint mechanism and cutouts"): rond venster
+# met het kniescharnier zoals de add-on het snijdt, uit elkaar getrokken (shot knie van pro-bewijsbeeld/bron/bewijs_render.py,
+# camera 20°, 0,6 keer de Exploded view van de add-on). Zelfde figuur, zelfde add-on.
+KNIE = os.environ.get("LUS_KNIE")
+KM, KR = (1700, 455), 175
+
+
+def knie_venster(bg, d):
+    im = Image.open(KNIE).convert("RGBA")
+    zij = round(min(im.size) * 0.80)
+    cx, cy = round(im.width * 0.53), round(im.height * 0.50)
+    im = im.crop((cx - zij // 2, cy - zij // 2, cx + zij // 2, cy + zij // 2)).resize((2 * KR, 2 * KR), Image.LANCZOS)
+    vak = Image.new("RGBA", im.size, (36, 24, 46, 255))
+    vak.alpha_composite(im)
+    m = Image.new("L", (8 * KR, 8 * KR), 0)
+    ImageDraw.Draw(m).ellipse([0, 0, 8 * KR - 1, 8 * KR - 1], fill=255)
+    vak.putalpha(m.resize(im.size, Image.LANCZOS))
+    bg.alpha_composite(vak, (KM[0] - KR, KM[1] - KR))
+    d.ellipse([KM[0] - KR - 3, KM[1] - KR - 3, KM[0] + KR + 3, KM[1] + KR + 3], outline=GOUD, width=5)
+    d.text((KM[0], KM[1] + KR + 40), "KNEE HINGE", font=tekst(30, "Bold"), fill=GOUD, anchor="mm")
+    d.text((KM[0], KM[1] + KR + 80), "as the add-on cuts it,", font=tekst(26), fill=ZACHT, anchor="mm")
+    d.text((KM[0], KM[1] + KR + 114), "pulled apart", font=tekst(26), fill=ZACHT, anchor="mm")
 
 
 def beeld(b):

@@ -21,3 +21,9 @@ Titel "Every hinge knows its stop." met één regel: Figure from rig meet hoe ve
 - Opmaak, gif en mp4: `python3 bron/lus_opmaak.py <map met kNNNN-heel.png/json uit de release> <fontmap met Bricolage.ttf en Inter.ttf> ontwerp/click-joints/bron/icoon.svg beelden`.
 
 Blinde test: set `organisatie/blindtest/sets/click-joints-pro-lus-knie.json` (Cleave, CatPin, Split 3D Print, zelfde als de eerdere Pro-galerijbeelden).
+
+## Ronde 2 (4 dec ±10:00 NL, Beeldmaker)
+Daans kan 1, 2 en 4 uit #843: gif met bayer-dither (rustiger), stop en 135° elk 17 beeldjes stil (±1,4 s, lus nu 6,75 s), donkere rand om het getal op de boog. Blinde test tegen de snijtools (Cleave, CatPin, Split 3D Print): NIET GESLAAGD, Gemini 4,0 en 4,0, "rather than splitting and keying" (`uitslag/click-joints-pro-lus-knie-2026-12-04-0945.md`). Daarom, zoals de hoofdchat op 3 dec zei, een eerlijke set tegen gewrichten-add-ons (`sets/click-joints-pro-lus-knie-gewricht.json`: JointLab, NB Figure Joints, Cut Flex): Gemini 3,0 en 2,5, steeds "show the actual joint mechanism and cutouts". Nu op elk beeldje een rond venster met het kniescharnier zoals de add-on het snijdt, uit elkaar getrokken (`beelden/knie-scharnier.png` en `.json`, shot knie van `pro-bewijsbeeld/bron/bewijs_render.py`, Blender 5.3.0 lokaal, Pro-zip van main):
+
+    BW_R3=1 BW_FIGUUR=mens BW_KNIE_HOEK=20 BW_KNIE_R=13 blender -b --factory-startup --python ontwerp/pro-bewijsbeeld/bron/bewijs_render.py -- /tmp/click_joints_betaald.zip <uit> b knie 48 100
+    LUS_KNIE=<uit>/b-knie.png python3 bron/lus_opmaak.py <map uit release pro-lus-knie-1> <fontmap> ontwerp/click-joints/bron/icoon.svg beelden
