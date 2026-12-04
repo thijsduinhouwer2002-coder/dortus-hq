@@ -7,12 +7,12 @@
 
 | # | Wat | Wie | Issue | Stand |
 |---|---|---|---|---|
-| 1 | Pro-versie met de VRoid-reparatie uitbrengen (ook knieën die naar voren buigen) | Bram, Daan keurt | #859, #868, #870, #872 | knie en elleboog gerepareerd in e9a2223 (1.2.14, 4 dec 20:10, GEZIEN op AvatarSample_D); #872 dicht als dubbel; keuring bij Daan (#870) |
-| 2 | Pagina dortus.com/avatar/ | hoofdchat, Daan keurt | #866 (dicht na nakeuring) | tekst klaar, nakeuring |
+| 1 | Pro-versie met de VRoid-reparatie uitbrengen (ook knieën die naar voren buigen) | Bram, Daan keurt | #870, #874 (uitbrengen) | knie en elleboog gerepareerd (e9a2223, GEZIEN op AvatarSample_D); keuring Daan #870; Bram zet 1.2.14 klaar (#874, deadline za 5 dec) |
+| 2 | Pagina dortus.com/avatar/ | hoofdchat, Daan keurt | #866 (dicht na nakeuring) | gebouwd op tak avatar-pagina van dortus (b9c42c8), niet live; Daan bekijkt (#873) |
 | 3 | Hoofdbeeld avatar naar figuur | Beeldmaker, Daan keurt | #867, #871 | keuring bij Daan |
 | 4 | Short avatar naar figuur | Regisseur, Daan keurt | #864 | in de maak |
 | 5 | Mails aan makers van avatars (hooguit 5 per dag) | Verspreider, Daan keurt, hoofdchat verstuurt | #865, #869 | 3 mails ter keuring |
-| 6 | BOOTH-tekst JP met de avatarhoek | hoofdchat | nog te maken | open |
+| 6 | BOOTH-tekst JP met de avatarhoek | hoofdchat | #873 | tekst klaar (winkel/plak-booth-avatar.md), keuring Daan |
 
 ## Lopende verkoop
 **Verkopen Pro:** 4 betaald totaal (GEZIEN Gumroad 4 dec, laatste do 3 dec 19:36). Click Cuts: 0.
