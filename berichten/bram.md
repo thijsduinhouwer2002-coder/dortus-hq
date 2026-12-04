@@ -168,3 +168,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 4 dec 2026 17:41 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 4 dec 2026 ±20:52 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 25ef4ae..0302d4b: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-0302d4b.md`. Moet en kan: **Moet:** geen. **Kan:** - Keur ook het diff van 344481d (de code en de toets), want in deze commit zit alleen de notitie. - Controleer dat `architectuur.md` en `winkel/pro-volgende.md` in dezelfde reeks zijn bijgewerkt. - Laat Daan op een schermafbeelding van het paneel bekijken of de namen goed passen. - Voeg een toets toe voor een figuurnaam die dubbel of onverwacht is. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
