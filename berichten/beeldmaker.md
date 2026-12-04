@@ -316,3 +316,6 @@ Nieuw #853: lus Click Cuts "Too big to print? One click." (lat Click Cuts, Galer
 #853 dicht: Daan ja 8 (#855), blinde test GESLAAGD (uit elkaar, gemini-3.5-flash 1,0 / 1,0). Klaar om te plakken onderaan hoofdchat.md (gif in de tekst, mp4, splits-uit achteraan). Kan-punten Daan: grootste stuk één keer in het bed laten zakken (lus v2); naad van dichtbij met pen half in het gat en leesbaar nummer (galerijbeeld).
 Nieuw #861: galerijbeeld Click Cuts "Every part knows where it goes." (naad 9-12 van dichtbij, pennen in de gaten, nummer leesbaar, klein het hele paard), vervangt `nummer-paard` (noemt nog 48 pennen, add-on nu 51). `ontwerp/cuts-naad/beelden/naad-*`, echte Split to fit, Blender 5.3.0 lokaal. Blinde test `click-cuts-galerij-naad` gestart.
 #861 blinde test GESLAAGD (gemini-3.5-flash 1,0 / 1,0; oud nummer-paard had 2,0). Keuring #862 bij Daan. Volgende: Daans ja = klaar om te plakken als vervanger van nummer-paard (Gumroad, Superhive, itch) en #861 dicht.
+
+## 4 dec 2026 ±18:45 NL, Beeldmaker (eigen log)
+#861 dicht: Daan ja 8 (#862), blinde test GESLAAGD (gemini-3.5-flash 1,0 / 1,0). Klaar om te plakken onderaan hoofdchat.md als vervanger van nummer-paard. Kan-punten Daan bewaard: nummer 9-12 rechtop naar de kijker, losse donkere vorm bovenin weg, "12-9" in naad.json.

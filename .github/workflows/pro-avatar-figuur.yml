@@ -1,0 +1,51 @@
+name: Pro avatar figuur (#867)
+
+# 4 dec 2026, Beeldmaker (#867): de CC0 VRoid-avatar AvatarSample_D (opengameart.org) door de echte knop Figure from rig
+# van Click Joints Pro (zip 1.2.12 uit main), glTF-import Bone Dir Temperance, 300 mm, zoals de proef in
+# producten/blender-gewrichten/proeven/vroid-avatarsample-d.md. Lokaal te weinig geheugen, daarom hier.
+# Uit: het .blend-bestand en het log in release pro-avatar-figuur-1. Niets wordt geplaatst, niets kost geld.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/pro-avatar-figuur.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: pro-avatar-figuur-1
+
+jobs:
+  figuur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.0 als module (pip bpy), avatar en Pro-zip
+        run: |
+          pip install -q bpy==5.3.0
+          mkdir -p /home/runner/vroidproef/uit /home/runner/cgt
+          curl -fsSL --retry 3 -o /tmp/d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+          unzip -o -q /tmp/d.zip -d /tmp/d && cp /tmp/d/AvatarSample_D.vrm /home/runner/vroidproef/avatar_d.glb
+          (cd producten/blender-gewrichten && PRO_VERSIE=1.2.12 bash e2e/maak_zip.sh betaald)
+          cp /tmp/click_joints_betaald.zip /home/runner/cgt/click_joints_pro-1.2.12.zip
+          sha256sum /tmp/click_joints_betaald.zip /home/runner/vroidproef/avatar_d.glb
+      - name: Figure from rig (Temperance, 300 mm)
+        run: |
+          sed -e 's#/home/claude/#/home/runner/#g' producten/blender-gewrichten/proeven/vroid/proef_vroid.py > /tmp/proef.py
+          CJ_BOTTEN=TEMPERANCE CJ_HOOGTE=300 CJ_NAAM=avatar_d_300 timeout 2400 python3 /tmp/proef.py > /tmp/log.txt 2>&1 || true
+          grep -E "\[cj-vroid\]|Traceback|Error" /tmp/log.txt | cut -c1-300
+          cp /tmp/log.txt /home/runner/vroidproef/uit/avatar_d_300-log.txt
+          [ -s /home/runner/vroidproef/uit/avatar_d_300.blend ] || { echo "FOUT: geen blend"; exit 1; }
+      - name: In release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /home/runner/vroidproef/uit
+          printf '%s\n' "Avatar naar figuur (#867), 4 dec 2026, Beeldmaker Dortus. AvatarSample_D (CC0, opengameart.org/content/vroid-studio-avatarsample-d) door de echte knop Figure from rig van Click Joints Pro (zip 1.2.12 uit main), Temperance, 300 mm. Geen AI." > /tmp/notes.md
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" avatar_d_300.blend avatar_d_300-log.txt --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" avatar_d_300.blend avatar_d_300-log.txt -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Pro avatar figuur 1" --notes-file /tmp/notes.md
+          fi
