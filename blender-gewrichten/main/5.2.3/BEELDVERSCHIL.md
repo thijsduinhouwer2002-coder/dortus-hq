@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (main)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47372089699, commit a6c4b697dd3878b6a7374ddf4807c65cfee48d9d, commitdatum 1796400339, 2026-12-04T16:39:59Z
+Referentie: referentie uit run 47384769803, commit 9ed9b049dae30181e556f5a7684aa9ca6be3828a, commitdatum 1796404416, 2026-12-04T17:42:09Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -34,7 +34,7 @@ Referentie: referentie uit run 47372089699, commit a6c4b697dd3878b6a7374ddf4807c
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 8 px (0.000%), ruis | |
-| 6-rood-x.png | gelijk | |
+| 6-rood-x.png | 23 px (0.001%), ruis | |
 | 7-plat-x.png | gelijk | |
 | 8-winkel-x.png | gelijk | |
 | 9-winkel-rood-x.png | gelijk | |
