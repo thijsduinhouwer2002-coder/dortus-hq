@@ -11,3 +11,6 @@ Opgenomen in een cloudsessie: Blender 5.3.0 van download.blender.org met interfa
 - `montage62.py` met `plan62.json`: `python3 montage62.py <opnamemap> 623.mp3 uit.mp4 eindbeeld62.jpg` (muziek https://assets.mixkit.co/music/623/623.mp3 met curl).
 - Controle (GEZIEN): 521 beelden 30/1, 0 stappen buiten 1/30 s, geluid_check GOED; zelf bekeken: eerste beeld groot, 20+ beelden over de hele film (klik met gele rand, lijst met beide enkels, delen uit elkaar, enkel groen, rood, pose, eindbeeld).
 - Kaart: `marketing/wachtrij/yt-short-pro-enkels.md`.
+
+## r2 (vr 4 dec ±03:20 NL, Daan #831 nee 7)
+Nieuwe echte opname met de rechterenkel 40° gebogen in de pose (`CJ8_ENKEL_POSE "Right ankle:40"`) en de weergave aan het eind van opzij (`CJ_DX3 -120`, draai -90,8°). Montage met `plan62b.json`: hook dicht op het figuur van opzij, Exploded view vanaf 0,4 s vóór de klik met benen en voeten in beeld, inzoom op de lijst eerder. Controle (GEZIEN): 521 beelden 30/1, 0 stappen buiten 1/30 s, geluid_check GOED (-13,5 dB, piek -1,5 dB), vangnet leeg, enkel stop 89,96°, rood 107,1°, pose 0 botsingen en 0 rode vlakken; zelf bekeken: eerste beeld groot en 25+ beelden over de hele film. Details in `marketing/wachtrij/yt-short-pro-enkels.md`.

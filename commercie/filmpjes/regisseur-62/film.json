@@ -1,16 +1,16 @@
 {
  "fps": 30,
  "delen": {
-  "start": 1796340580.691,
-  "knop": 1796340581.357,
-  "expl": 1796340582.857,
-  "expl_eind": 1796340585.791,
-  "knie": 1796340586.157,
-  "knie_rood": 1796340589.024,
-  "kleur": 1796340591.191,
-  "pose": 1796340592.957,
-  "eind_weergave": 1796340595.39,
-  "eind": 1796340595.39
+  "start": 1796347903.422,
+  "knop": 1796347904.088,
+  "expl": 1796347905.588,
+  "expl_eind": 1796347908.522,
+  "knie": 1796347908.888,
+  "knie_rood": 1796347911.755,
+  "kleur": 1796347913.922,
+  "pose": 1796347915.688,
+  "eind_weergave": 1796347918.122,
+  "eind": 1796347918.122
  },
  "n": 0,
  "kliks": [
@@ -59,11 +59,11 @@
   "knie_rood": 107.1,
   "knie_rood_vlakken": 6,
   "pose_botsingen": 0,
-  "pose_naam": "g_zwaai_achter_loop",
+  "pose_naam": "reserve",
   "n_toets": 10.5,
   "pose_rood_vlakken": 0,
   "vangnet": [],
-  "draai_eind": -136.4,
+  "draai_eind": -90.8,
   "weergave_sec": 14.7
  },
  "muis": [],

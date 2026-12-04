@@ -461,6 +461,24 @@ def poseer(delen, pose=None, uit=0.0, scharnier=None):
         if uit and "cj_as" in b:
             m = Matrix.Translation(Vector(b["cj_as"]).normalized() * uit) @ m
         lokaal[naam] = (b, ouder, m)
+    # regisseur-62 r2 (Daan #831 M1): de enkel zelf buigen. Deel B van de enkel is de voet, die hangt aan de knie.
+    # Alleen als de pose een enkel noemt; zonder enkel in de pose verandert er niets aan oude opnames.
+    for knie, enkel in ENKEL.items():
+        waarde = pose.get(enkel)
+        voet = _deel(enkel, "B")
+        if not waarde or voet is None or knie not in lokaal or scharnier is None:
+            continue
+        voor = voet.matrix_world.copy()
+        scharnier(enkel, waarde)
+        bpy.context.view_layer.update()
+        m = voet.matrix_world @ voor.inverted()
+        gebruikt[enkel] = round(float(voet.get("cj_pose_graden", waarde)), 1)
+        scharnier(enkel, 0.0)
+        voet.delta_location = (0, 0, 0)
+        voet.delta_rotation_euler = (0, 0, 0)
+        voet.delta_rotation_quaternion = (1, 0, 0, 0)
+        bpy.context.view_layer.update()
+        lokaal[enkel] = (voet, knie, m)
     wereld = {}
 
     def w(naam):
@@ -474,6 +492,8 @@ def poseer(delen, pose=None, uit=0.0, scharnier=None):
         enkel = ENKEL.get(naam)
         if enkel and b.name not in rust:   # regisseur-62: onderbeen en voet hangen aan de knie
             for letter in ("A", "B"):
+                if letter == "B" and enkel in lokaal:   # de voet staat al goed via de eigen enkel (zie boven)
+                    continue
                 d = _deel(enkel, letter)
                 if d is not None and d.name in rust:
                     d.matrix_world = w(naam) @ rust[d.name]

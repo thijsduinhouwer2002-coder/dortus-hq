@@ -360,10 +360,18 @@ def verloop_pro():
     rust_p = raakparen()
     eerst = os.environ.get("CJ_POSE", "g_zwaai_achter_loop")
     lijst_p = [POSES[eerst]] + [v for k, v in POSES.items() if k != eerst] + kandidaten()
+    # regisseur-62 r2 (Daan #831 M1): CJ8_ENKEL_POSE "Right ankle:40,Left ankle:10" buigt ook de enkels in de pose
+    _ep = {k.strip(): float(v) for k, v in (x.split(":") for x in os.environ.get("CJ8_ENKEL_POSE", "").split(",") if ":" in x)}
+    if _ep:
+        _basis = lijst_p[:len(POSES)]
+        lijst_p = ([{**v, **_ep} for v in _basis] + [{**v, **{k: g * 0.6 for k, g in _ep.items()}} for v in _basis]
+                   + [{**v, **_ep} for v in lijst_p[len(POSES):]])
     beste, beste_n = None, 99
     for i, kand in enumerate(lijst_p):
         R.poseer(delen, kand, scharnier=scharnier)
         n = len(raakparen() - rust_p)
+        if _ep and i < 2 * len(POSES):
+            log(f"KORT pose kandidaat {i}: {n} botsingen {str(list(raakparen() - rust_p)[:3])[:200]}")
         if n < beste_n:
             beste, beste_n = kand, n
         if n == 0:
