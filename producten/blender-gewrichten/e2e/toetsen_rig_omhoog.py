@@ -150,8 +150,14 @@ def main():
              and o.type == "MESH"]
     over = next((o.get("cj_rig_overgeslagen") for o in delen if o.get("cj_deel")), "") or ""
     log(f"uitslag {r}; {[fig.regel(x) for x in alle]}; overgeslagen: {over}")
+    oud = bpy.app.version < (4, 5, 0)
     for k, s in (("Left", 1), ("Right", -1)):
         n = f"{k} elbow"
+        if oud and n not in per:
+            # 4.2 (alleen Exact): de snede kan een stuk verliezen; dan eerlijk overslaan, nooit omhoog of naar de rug
+            # buigen (run 47384769803: het vangnet "gedraaid" zette een naar-voren-elleboog op buigkant +Z).
+            check(f"{n} (" in over, f"4.2: {n} overgeslagen met reden ({over})")
+            continue
         check(n in per and per[n]["soort"] == "HINGE", f"{n} geplaatst als scharnier ({per.get(n)})")
         d = next((o for o in delen if o.get("cj_naam") == n and "cj_buigkant" in o), None)
         if d is None:
@@ -162,7 +168,7 @@ def main():
         check(buig.y > 0.9, f"{n}: buigt naar de voorkant +Y ({tuple(round(c, 3) for c in buig)})")
     namen = [f"{k} {w}" for k in ("Left", "Right") for w in ("knee", "hip", "shoulder")]
     mis = [n for n in namen if n not in per]
-    if bpy.app.version < (4, 5, 0):
+    if oud:
         check(all(f"{n} (" in over for n in mis), f"4.2: elk overgeslagen gewricht met reden ({mis}; {over})")
     else:
         check(all(f"{w} knee" in per for w in ("Left", "Right")), f"beide knieën ({sorted(per)})")

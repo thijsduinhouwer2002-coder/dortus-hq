@@ -887,9 +887,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # buigt is een kapot figuur (keuring Daan 22 nov). Komt alleen aan de beurt na een weigering, dus een
                 # rig waar het al lukte merkt er niets van. Alleen de elleboog: een knie of enkel die zijwaarts buigt
                 # is fout, die slaan we liever eerlijk over (keuring 86800a6, A5).
+                # #859 (CI 4.2.23, run 47384769803): een elleboog die al naar voren is gezet (naar_voren) krijgt dit
+                # vangnet niet: 90 graden verder buigt hij omhoog of omlaag, precies wat het vangnet moet voorkomen.
                 if sleutel == "ELBOW":
                     eigen_n = len(kandidaten)
-                    kandidaten = kandidaten + [(gedraaid(k)[0], mm) for k, mm in kandidaten]
+                    if not naar_voren:
+                        kandidaten = kandidaten + [(gedraaid(k)[0], mm) for k, mm in kandidaten]
             geblokkeerd, vangnet = False, None
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
