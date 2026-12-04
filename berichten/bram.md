@@ -196,3 +196,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 4 dec 2026 ±22:27 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 1e45c7f..8b9d9a8: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-8b9d9a8.md`. Moet en kan: **Moet:** geen. **Kan:** - Bij bevinding A3 de buigkant van knie en elleboog meten met Bone Dir Temperance. Doe dat voor je in de winkeltekst laat staan dat het "ook" de nek plaatst, of maak de zin smaller. - Bij A4 en A5 de ja van Daan (#886) en de e2e-run zelf nalopen voor het plakken. Ik kon ze niet zien. - Bij C2 en C3 de zin korter maken en uitleggen waar Bone Dir staat. - Controleren of "by hand" nergens anders in de plakkaart over VRoid blijft staan, bijvoorbeeld in de avatar-pagina. Dat deel zat niet in de diff. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 4 dec 2026 22:50 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+5 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
