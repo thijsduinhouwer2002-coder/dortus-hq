@@ -19,3 +19,6 @@ Titel "Every part knows where it goes." met: Split to fit adds pins and pin hole
 - Opmaak: `python3 bron/naad_opmaak.py naad.png <fontmap> producten/blender-splitser/merk/icoon.svg beelden s100.png` (s100.png/json: het paard in 12 stukken uit release cuts-lus-splits-1). Letters Bricolage Grotesque en Inter (OFL, google/fonts).
 
 Blinde test: `organisatie/blindtest/sets/click-cuts-galerij-naad.json`, tegen de galerijbeelden van Cleave, Split 3D Print en SnapSplit (zelfde concurrenten als nummer-paard).
+
+## Uitslag ronde 1 (4 dec ±16:05 NL)
+`organisatie/blindtest/uitslag/click-cuts-galerij-naad-2026-12-04-1604.md`, rechter gemini-3.5-flash: **GESLAAGD**, plek 1,0 in beide rondes ("auto-engraved matching part numbers combined with specified pin clearances"). Het oude `nummer-paard` haalde 2,0 bij Gemini tegen dezelfde concurrenten. Wensen van Gemini voor later: schermbeeld van het paneel (bestaat al als galerijbeeld `paneel`), andere verbinders (magneten en D-pennen bestaan al als galerijbeeld).
