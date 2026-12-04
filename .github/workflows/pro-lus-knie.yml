@@ -10,6 +10,11 @@ on:
     branches: [main]
     paths: [".github/workflows/pro-lus-knie.yml", "ontwerp/pro-lus-knie/bron/lus_render.py"]
   workflow_dispatch:
+    inputs:
+      hoeken:
+        description: 'Alleen deze hoeken (JSON-lijst, bijv. ["119.9"]); leeg = alle'
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -54,7 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        hoek: ["0", "7.5", "15", "22.5", "30", "37.5", "45", "52.5", "60", "67.5", "75", "82.5", "90", "97.5", "105", "112.5", "127.5", "135"]
+        hoek: ${{ fromJSON(inputs.hoeken != '' && inputs.hoeken || '["0", "7.5", "15", "22.5", "30", "37.5", "45", "52.5", "60", "67.5", "75", "82.5", "90", "97.5", "105", "112.5", "119.9", "127.5", "135"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
