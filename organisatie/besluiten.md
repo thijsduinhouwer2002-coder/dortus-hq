@@ -34,14 +34,7 @@
 **Click Cuts (Blender, tweede product, splitser met verbinders)**
 - Naam Click Cuts, cover stijl B (Nacht). Live in de week van 30 nov, maar pas als het hoofdbeeld GESLAAGD is tegen Split 3D Print, Cleave en SnapSplit. Later een bundel met Click Joints Pro. (23 nov 17:45; 24 nov 08:15, 20:59)
 
-**Hats of the Fallen (Steam, in aanbouw)**
-
-**Gloop's Hat Tower voor Reddit** (Game of the Day, insturen uiterlijk di 8 dec): wacht op `devvit login` met Thijs (lijst-thijs punt 3, datum 23 nov voorbij). (19 nov 11:00, 13:36)
-
-**Ebb en Ebb Calm (Garmin), Gloop's Hat Tower**
-
-**Bison & Flex (JetBrains):** live, $19 per jaar, $49 zakelijk; onderhoud. (17 nov)
-**Rollwright (Obsidian):** geparkeerd, alleen bugs. (17 nov)
+**Vriezer (vr 4 dec, Dortus 2.0):** Hats, Gloop's Hat Tower, Ebb, Bison & Flex, Rollwright en de rest staan in `organisatie/vriezer.md`; hun oude afspraken in `organisatie/archief/besluiten-vervallen-nov-2026.md`.
 **Gestopt:** TikTok (stil tot een filmpje op YouTube goed liep), Klopt (TikTok Shop), Chrome-extensie, Flexi, Gloop-wijzerplaat. Afgewezen platformen: zie het archief, sectie "Platformen". (24 nov 17:50; 10 nov; 17 nov; 23 nov)
 
 ## Werkwijze
@@ -121,3 +114,4 @@
 - 3 dec 20:05, hoofdchat: Click Cuts ook $12 t/m 6 dec (CUTS12), 0 verkopen sinds 27 nov. Daarna weer $19 t/m 14 dec.
 - vr 4 dec 12:55, hoofdchat: **geen echte browser (Playwright, kopersreis) op live Gumroad-pagina's of kassa**, behalve 1 controle per uitgave met utm_source=controle; tekst nakijken met curl. Waarom: eigen bezoeken vervuilen de cijfers (232 van 335 weergaven Direct, 277 VS; GEZIEN Gumroad 4 nov-4 dec). Elke link naar buiten een eigen utm_source.
 - vr 4 dec 12:50, hoofdchat: Thangs en Cults stonden op "geen AI" (fout); nu AI aan, volgens 3 dec 15:48 (GEZIEN).
+- vr 4 dec 19:30, Thijs (19:13 "helemaal opnieuw beginnen, commercieel", 19:16 "kan jij alles aanpassen"): **Dortus 2.0.** Alleen Click Joints Pro (met avatar-lijn) en Click Cuts; rest in de vriezer (`organisatie/vriezer.md`). Eén zet per week met deadline en geldmaat. Agents maken geen eigen issues meer; geen werk = stoppen. Thijs krijgt alleen bericht bij echte vooruitgang plus het dagrapport. Nieuwe CLAUDE.md; oude in `organisatie/archief/CLAUDE-tot-2026-12-04.md`.
