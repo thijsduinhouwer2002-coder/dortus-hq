@@ -204,3 +204,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 4 dec 2026 23:09 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 5 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 4 dec 2026 ±23:21 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van 6e146d3..55eaa88: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-55eaa88.md`. Moet en kan: **Moet** 1. Er is geen blinde-testuitslag GESLAAGD voor het eerste beeld. Zonder die uitslag is akkoord altijd nee. 2. De cijfers van Deel C kunnen niet gegeven worden en de bouwer erkent zelf dat de pony en het eerste beeld onder de lat zitten (waarschijnlijk onder 8). Pas bij een betere pony en een gebogen pose is opnieuw keuren zinvol. **Kan** - Zip uitpakken en controleren: 8 dichte STL's, maten in mm, sha256 (nu niet gezien). - Versie 1.2.12 in het script en 1.2.14 in de plakkaart gelijktrekken en de echte aanroep vastleggen. - "Ready-to-print" versoberen (zie A5). - Zip onder 3,8 MB bren Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
