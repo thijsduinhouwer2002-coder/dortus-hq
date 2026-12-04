@@ -1,6 +1,6 @@
 # Plek 1 en 2 voor zo 6 en ma 7 dec: Bambu-forum, twee echte antwoorden
 
-Door de Verspreider, vr 4 dec 2026 ±10:45 NL (#789). Niets geplaatst. Keuring: Daan #847. Na zijn ja meld ik het onderaan `berichten/hoofdchat.md` als "klaar om te plaatsen".
+Door de Verspreider, vr 4 dec 2026 ±10:45 NL (#789). Niets geplaatst. Keuring: Daan #847, ja 8 op beide; zijn kan 1 verwerkt in plek 1 (Mprints erkend), kan 2: bij plek 2 niet terugkomen tenzij edsager reageert. Na zijn ja meld ik het onderaan `berichten/hoofdchat.md` als "klaar om te plaatsen".
 
 ## Hoe gekozen
 - Discourse `search.json?q=<woord> order:latest` op forum.bambulab.com, forum.nomadsculpt.com, forum.creality.com, forum.sovol3d.com, met en zonder datum (vr 4 dec ±10:05 tot 10:35 NL, GEZIEN). Bijna alles ging over printers en AMS; deze twee draden gaan over delen, gaten en lijmen.
@@ -24,7 +24,7 @@ Door de Verspreider, vr 4 dec 2026 ±10:45 NL (#789). Niets geplaatst. Keuring: 
 ```
 @adam_redshaw what you ran into is how the cut connectors in Studio behave: the preview only shows a thin cut until you slice, and as the first post here shows, an STL export can leave the holes out. Slicing first is the quick check, like you found.
 
-If you want the holes to be real geometry, so they are still there in an STL export or when someone remixes the file, make the cut in your modeling program instead of in the slicer. In Fusion that is splitting the body and subtracting a pin from both halves.
+Like Mprints said above, if you want the holes to be real geometry, so they are still there in an STL export or when someone remixes the file, make the cut in your modeling program instead of in the slicer. In Fusion that is splitting the body and subtracting a pin from both halves.
 
 In Blender I use Click Cuts (on Gumroad, I make it): press Split to fit and it plans the cuts so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces, so the exported STL already has them.
 
