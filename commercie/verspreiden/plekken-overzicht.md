@@ -23,7 +23,7 @@ Vaste regels die hier al uit volgen: geen nieuwe posts op Blender Artists en Sta
 | Bambu-forum, "Cutting up a Large Model" (t/260698) | Click Cuts, testblok | elke dag; zonder links (nieuw account) | `2026-12-04-plekken.md` plek 1 (Daan ja #682) |
 | Prusa-forum, General software discussion | Click Cuts | elke dag; inlog met Prusa Account (zelfde als Printables) nog niet geprobeerd | `2026-11-28-plekken-afkijker.md` plek B (Daan mits #479) |
 | blender-addons.org (Airtable-formulier) | Click Cuts | elke dag | `2026-12-02-plekken-afkijker.md` plek 2 (Daan ja #738) |
-| Hackaday, tip per mail | gratis Click Joints, Pro | ja Thijs, nooit verstuurd (niet in geplaatst.md) | `2026-11-24-hackaday.md` |
+| Hackaday, tip per mail | gratis Click Joints, Pro | live: verstuurd 28 nov 10:22 (GEZIEN Gmail 4 dec), regel ontbrak in geplaatst.md | `2026-11-24-hackaday.md` |
 | CGPress, formulier Contribute News | gratis Click Joints, Pro | ja Thijs; 29 nov niet geprobeerd (klik op Versturen geweigerd bij Loft) | `2026-11-24-cgpress.md` |
 | Click Cuts op itch.io | Click Cuts | vóór zo 6 dec 22:00 NL (sale 37%) | `producten/blender-splitser/winkel/plak-itchio.md` (Daan ja #839) |
 | BlenderKit gratis pagina: link naar BlenderKit Pro | gratis, Pro | overdag met schermbeeld | `producten/blender-gewrichten/winkel/plak-blendkit-pro.md` (Daan ja #834) |
