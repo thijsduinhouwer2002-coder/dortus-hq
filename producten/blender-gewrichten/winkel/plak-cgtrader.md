@@ -1,6 +1,6 @@
 # Plakkaart CGTrader: Click Joints Pro 1.2.12 in Scripts & Plugins (2 dec 2026)
 
-**Status: wacht op Daan**
+**Status: concept staat op CGTrader (vr 4 dec 13:55), wacht op de Payment Agreement van Thijs. Daan ja #778.**
 
 **Voor:** hoofdchat, nadat Thijs een CGTrader-account heeft en de "Payment agreement" plus de identiteitscontrole (KYC) deed. Alleen Pro; de gratis versie hoort hier niet (zie "Waarom geen gratis").
 
