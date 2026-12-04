@@ -161,7 +161,9 @@ def maten(bvh, frame, s, stand, u):
         theta_s = s / t
         alfa = (math.radians(stand - MARGE) - theta_s) / 2
     r_lip = zij[3] - e                # van H tot de achterkant van het lid (raakpunt achterstop)
-    return {"t_reik": vlak_reik(bvh, frame, e, s, alfa, wx, rn + s), "s": s, "e": e, "r_lip": r_lip, "r": r, "rn": rn, "tw": tw, "wx": wx, "wy": wy, "stand": stand,
+    return {"t_reik": vlak_reik(bvh, frame, e, s, alfa, wx, rn + s),
+            "t_reik_a": vlak_reik(bvh, frame, e, s, alfa, wx, rn + s, "A"),
+            "t_reik_b": vlak_reik(bvh, frame, e, s, alfa, wx, rn + s, "B"), "s": s, "e": e, "r_lip": r_lip, "r": r, "rn": rn, "tw": tw, "wx": wx, "wy": wy, "stand": stand,
             "alfa": alfa, "theta_s": theta_s, "r_buiten": r_buiten, "t_vlak": t}, ""
 
 
@@ -186,14 +188,35 @@ def snede_reik(m):
     return min(max(r, t * math.sin(m["alfa"]) + m["s"]), 1.2 * r + m["s"])
 
 
-def vlak_reik(bvh, frame, e, s, alfa, wx, t_min):
+def snede_reik_kant(m, kant):
+    """1.2.15 (#881, heupen op VRoid): hoe ver de snede het lid aan één kant in gaat, voor het deel aan die kant.
+    Elk deel krijgt in cj_scharnieren alleen wat in dat deel zelf gebeurt: in deel B (het figuur min onder_b) het
+    stopvlak van B op +a, in deel A het stopvlak van A op -a. Knokkel, wangen, achterstop en zaagsnede tellen via
+    reik(m) aan beide kanten mee (de vloer). Is de zwaairuimte uit A gesneden (scharnier_zwaai), dan houdt A de volle
+    snede_reik (die snede is niet gemeten). Nooit meer dan snede_reik, dus nooit losser dan voor 1.2.15 aan de lange
+    kant, en aan de korte kant nooit minder dan reik(m).
+    Gevonden op AvatarSample_D (300 mm): de knie meet 40 mm door het lange stopvlak in het onderbeen, terwijl de dij
+    erboven maar het kortere vlak van A krijgt; de heup moest daardoor 59 mm van de knie blijven, onder het kruis is
+    58 mm dij."""
+    volle = snede_reik(m)
+    t = m.get("t_reik_a" if kant == "A" else "t_reik_b")
+    if t is None:
+        return volle
+    r = reik(m)
+    return min(volle, min(max(r, t * math.sin(m["alfa"]) + m["s"]), 1.2 * r + m["s"]))
+
+
+def vlak_reik(bvh, frame, e, s, alfa, wx, t_min, kant=None):
     """Pro 1.1 (run 11): de langste treffer van beide stopvlakken over vijf doorsneden langs H, of None. Alleen
-    vanaf een voet binnen de huid: anders is de eerste treffer een intreden (ander lid, romp). Voor snede_reik."""
+    vanaf een voet binnen de huid: anders is de eerste treffer een intreden (ander lid, romp). Voor snede_reik.
+    1.2.15 (#881): met kant "A" of "B" alleen het stopvlak van dat deel, voor snede_reik_kant."""
     ca, sa = math.cos(alfa), math.sin(alfa)
     beste = None
     for x in (0.0, -0.4 * wx, 0.4 * wx, -0.8 * wx, 0.8 * wx):
-        for start, richting in (((x, -e - s / 2 * sa, -s / 2 * ca), (0, ca, -sa)),
-                                ((x, -e - s / 2 * sa, s / 2 * ca), (0, ca, sa))):
+        for letter, start, richting in (("A", (x, -e - s / 2 * sa, -s / 2 * ca), (0, ca, -sa)),
+                                        ("B", (x, -e - s / 2 * sa, s / 2 * ca), (0, ca, sa))):
+            if kant is not None and letter != kant:
+                continue
             o = frame @ Vector(start)
             if _buiten(bvh, o):
                 continue

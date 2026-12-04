@@ -238,6 +238,12 @@ jobs:
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/omhoog.log
           grep -q "KLAAR 0 FOUT" /tmp/omhoog.log || { echo "FOUT: figure from rig met botten omhoog (VRoid)"; exit 1; }
+          # Echte VRoid-avatar AvatarSample_D (CC0), 300 mm, Temperance, zonder haar: beide heupen als scharnier, 9 van 9 (#881).
+          curl -fsSL --retry 3 -o /tmp/avatar_d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+          unzip -o -q /tmp/avatar_d.zip -d /tmp/avatar_d
+          BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
+            /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm 2>&1 | tee /tmp/vroid_heup.log
+          grep -q "KLAAR 0 FOUT" /tmp/vroid_heup.log || { echo "FOUT: heupen op VRoid AvatarSample_D (#881)"; exit 1; }
           # Fit test strip: vijf gewrichten 0.10 tot 0.30 mm met getal, kogel en scharnier, ook in meters.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_testkaart.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/kaart.log

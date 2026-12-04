@@ -951,6 +951,14 @@ def noem_lid(context, doel, nieuw, punt, kop, staart, sleutel, naam, botten=None
                     score[delen.index(raak)] += teken
         if score[0] != score[1]:
             ver = 0 if score[0] > score[1] else 1
+    if ver is None and botten is not None and botten[0]:
+        # 1.2.15 (#881): wijst het bot van zijn kinderen af (glTF-import: elk bot omhoog, ook de dij), dan ligt het
+        # lid in de richting van de botten eronder, niet langs het bot. Gezien in toetsen_rig_omhoog.py: na het
+        # heupscharnier lag geen bot eronder in een van beide delen (de knie was al gesneden), lid_punt viel in de romp
+        # en de romp heette "left thigh".
+        d = sum(botten[0], Vector()) / len(botten[0]) - punt
+        if d.length > 1e-9 and d.dot(staart - kop) < 0:
+            staart = kop + d.normalized() * lengte
     if ver is None:
         p = lid_punt(punt, kop, staart, lengte)
         raak = deel_met(context, delen, p)

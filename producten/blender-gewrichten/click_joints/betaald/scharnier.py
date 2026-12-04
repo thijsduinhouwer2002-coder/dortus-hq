@@ -369,7 +369,10 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                     deel["cj_wand_mm"] = oud_wand
             # Kan-punt controleur (b): elk deel erft de oude scharnieren aan zijn kant, plus dit nieuwe.
             lijst = [e for e in oude if vorm.kant(frame, maat, e[0]) == deel["cj_deel"]]
-            deel["cj_scharnieren"] = afstand.plat(lijst + [(Vector(punt), gegevens["cj_reik"], maat["r"])])
+            # 1.2.15 (#881): elk deel draagt alleen de reik aan zijn eigen kant (scharnier_vorm.snede_reik_kant); A met
+            # uitgesneden zwaairuimte houdt de volle reik.
+            reik_hier = gegevens["cj_reik"] if (uitgesneden and deel["cj_deel"] == "A") else vorm.snede_reik_kant(maat, deel["cj_deel"])
+            deel["cj_scharnieren"] = afstand.plat(lijst + [(Vector(punt), reik_hier, maat["r"])])
             uit_elkaar.zet(deel, inst.uit_elkaar)  # eis 6 (via de module: het omhulsel van betaald/__init__ telt mee): Exploded view schuift deel B langs L
         # Groene passingband langs de naad (Daan, Pro-winkelplaatjes punt 4): alleen weergave, export gelijk.
         scharnier_kleur.band(deel_a, deel_b, s, u, 1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"])
