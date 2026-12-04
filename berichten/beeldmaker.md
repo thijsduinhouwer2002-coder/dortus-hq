@@ -319,3 +319,4 @@ Nieuw #861: galerijbeeld Click Cuts "Every part knows where it goes." (naad 9-12
 
 ## 4 dec 2026 ±18:45 NL, Beeldmaker (eigen log)
 #861 dicht: Daan ja 8 (#862), blinde test GESLAAGD (gemini-3.5-flash 1,0 / 1,0). Klaar om te plakken onderaan hoofdchat.md als vervanger van nummer-paard. Kan-punten Daan bewaard: nummer 9-12 rechtop naar de kijker, losse donkere vorm bovenin weg, "12-9" in naad.json.
+#867 r1: hoofdbeeld "Your avatar, as a poseable figure." (`ontwerp/pro-avatar-hoofdbeeld/beelden/avatar-*`): echte Figure from rig op VRoid AvatarSample_D (Temperance, 300 mm, 7 gewrichten, 8 delen) in Actions (`pro-avatar-figuur.yml`, lokaal te weinig geheugen), render lokaal met overgezette avatarkleuren en gouden gewrichten. Blinde test GESLAAGD (gemini-3.5-flash 1,0 / 1,0). Knie buigt op VRoid naar voren: bug #870 bij Bram, beeld daarom uit elkaar. Keuring #871 bij Daan. Volgende: Daans ja = klaar om te plakken en #867 dicht.

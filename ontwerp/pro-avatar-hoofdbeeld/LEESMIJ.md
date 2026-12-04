@@ -21,3 +21,6 @@ Titel "Your avatar, as a poseable figure." met: Figure from rig reads your VRoid
 Met de Bend-schuif van de add-on buigt de linkerknie op deze avatar naar voren in plaats van naar achteren (render met knie 75 graden, camera aan de voorkant). Vermoedelijk (GOK) ook de ellebogen naar achteren: VRoid kijkt naar +Y, Pro gaat uit van -Y als voorkant (buigkant 0, -1, 0 in de .blend). Daarom toont dit beeld de figuur uit elkaar, niet gebogen. Gemeld aan Bram (#859).
 
 Blinde test: `organisatie/blindtest/sets/click-joints-pro-avatar-hoofdbeeld.json` tegen JointLab, NB Figure Joints en Cut Flex.
+
+## Uitslag ronde 1 (4 dec ±19:05 NL)
+`organisatie/blindtest/uitslag/click-joints-pro-avatar-hoofdbeeld-2026-12-04-1904.md`, rechter gemini-3.5-flash: **GESLAAGD**, plek 1,0 in beide rondes ("explicitly targets VRoid avatars"). Wens van Gemini: close-ups van de gewrichten; foto's van echte prints doen we niet (regel 5).
