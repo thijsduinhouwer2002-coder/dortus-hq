@@ -34,14 +34,14 @@ Referentie: referentie uit run 47372089699, commit a6c4b697dd3878b6a7374ddf4807c
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 6 px (0.000%), ruis | |
-| 6-rood-x.png | gelijk | |
+| 6-rood-x.png | 23 px (0.001%), ruis | |
 | 7-plat-x.png | 24 px (0.001%), ruis | |
-| 8-winkel-x.png | 72 px (0.003%), ruis | |
+| 8-winkel-x.png | 98 px (0.005%), ruis | |
 | 9-winkel-rood-x.png | 41 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
 | d2-venster.png | gelijk | |
-| p13-d-x.png | 57 px (0.003%), ruis | |
+| p13-d-x.png | 40 px (0.002%), ruis | |
 | p13-e-x.png | 8 px (0.000%), ruis | |
-| p14b-e-x.png | 9 px (0.000%), ruis | |
+| p14b-e-x.png | 7 px (0.000%), ruis | |
