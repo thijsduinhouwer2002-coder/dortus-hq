@@ -1,6 +1,6 @@
 # TikTok hook-variant (v2) e: pro-knie 115° (vrije dag, na keuring en blinde test)
 
-- status: groen (v2 na rood van de Roep-Keurder 1 dec, issue #820; beeld en tekst gelijk, alleen bestandsnaam, 5e hashtag en uitleg isAigc). Gekeurd: Daan ja 8 (#742), eerste beeld GESLAAGD (`organisatie/blindtest/uitslag/tiktok-hook-e-2026-12-01-0934.md`).
+- status: ingepland (was: groen (v2 na rood van de Roep-Keurder 1 dec, issue #820; beeld en tekst gelijk, alleen bestandsnaam, 5e hashtag en uitleg isAigc). Gekeurd: Daan ja 8 (#742), eerste beeld GESLAAGD (`organisatie/blindtest/uitslag/tiktok-hook-e-2026-12-01-0934.md`).)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -21,6 +21,7 @@ Want a knee that stops at 115°? One click on 115° places a hinge with an end s
 
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
+- ingepland: 4 dec 2026 20:15 NL door Roep-Maker, Metricool-nummer 454604779, moment 2026-12-15 18:00 NL, status PENDING (GEZIEN createScheduledPost). Groen door de Roep-Keurder 3 dec ±21:00. Techniek vlak voor inplannen: media 200 (curl -sIL), geen < of >, geen Gumroad, geen https, geen eerste reactie, isAigc false. Eerste vrije TikTok-dag (4 t/m 14 dec waren al bezet).
 
 ## Keuring
 - keurder: Roep-Keurder, 3 dec 2026 ±21:00 NL

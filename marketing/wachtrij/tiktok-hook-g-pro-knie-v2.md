@@ -1,6 +1,6 @@
 # TikTok hook-variant (v2) g: pro-knie, "Want knees that bend like this?" (vrije dag, na keuring en blinde test)
 
-- status: groen (v2 na rood van de Roep-Keurder 1 dec, issue #820; beeld en tekst gelijk, alleen bestandsnaam, 5e hashtag en uitleg isAigc). Gekeurd: Daan ja 8 (#746), eerste beeld GESLAAGD (`organisatie/blindtest/uitslag/tiktok-hook-g-2026-12-01-1232.md`).
+- status: ingepland (was: groen (v2 na rood van de Roep-Keurder 1 dec, issue #820; beeld en tekst gelijk, alleen bestandsnaam, 5e hashtag en uitleg isAigc). Gekeurd: Daan ja 8 (#746), eerste beeld GESLAAGD (`organisatie/blindtest/uitslag/tiktok-hook-g-2026-12-01-1232.md`).)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -21,6 +21,7 @@ Want knees that bend like this? One click on Figure from rig gives every joint a
 
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
+- ingepland: 4 dec 2026 20:15 NL door Roep-Maker, Metricool-nummer 454604847, moment 2026-12-16 18:00 NL, status PENDING (GEZIEN createScheduledPost). Groen door de Roep-Keurder 3 dec ±21:00. Techniek vlak voor inplannen: media 200 (curl -sIL), geen < of >, geen Gumroad, geen https, geen eerste reactie, isAigc false. Eerste vrije TikTok-dag (4 t/m 14 dec waren al bezet).
 
 ## Keuring
 - keurder: Roep-Keurder, 3 dec 2026 ±21:00 NL

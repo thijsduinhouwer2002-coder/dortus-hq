@@ -131,3 +131,12 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - quotum december (GEZIEN getScheduledPosts plus deze ronde): lang 2 geplaatst, TikTok 11 ingepland. Over: TikTok 3, lang 2, reserve 2.
 - wachtrij: groen 1 (Ebb, media 401). Lange video's: geen groene; 1.2-update en Cuts split-stil wachten op keuring.
 - stopregel: TikTok telt vanaf ma 14 dec; beste TikTok 306 weergaven (GEZIEN 30 nov). Geldklok: Pro-verkoop vandaag 19:36, klok terug op 0.
+
+### vr 4 dec 2026 NL
+- uitgegaan vandaag via Metricool: TikTok "STL with no rig? Click the knee..." (`2026-12-04-tiktok-pro-stl-knie.md`), https://www.tiktok.com/@dortusstudio/video/7715497647259307303 (453075743, PUBLISHED 18:00, GEZIEN getScheduledPosts 20:15). Shorts via YouTube Studio: zie `commercie/geplaatst.md` (hoofdchat).
+- cijfers: TikTok 31 weergaven na 40 min (GEZIEN, hoofdchat curl 18:42); deze ronde kwam curl niet bij tiktok.com en youtube.com, dus geen nieuwe telling. Scorebord 4 dec 07:46 UTC (GEZIEN): Short wnbd8g0cFg8 1.371, KCJsdsBxYXU 1.076, lange video mpR4AGRZDs8 20, 22MkDDqF-9M 0. Kijktijd niet gelezen.
+- geld: Gumroad Pro 4 verkopen in totaal, $31 omzet (GEZIEN, scorebord 07:46 UTC); vandaag geen nieuwe volgens de hoofdchat (Gmail, 19:20). Bezoeken dortus.com/tt en dortus.com/yt: niet gemeten.
+- ingepland deze ronde: 3 TikTok-hooks (groen, Roep-Keurder 3 dec): e di 15 dec 18:00 (454604779), g wo 16 dec 18:00 (454604847), f do 17 dec 18:00 (454604909), PENDING (GEZIEN). 4 t/m 14 dec waren al bezet.
+- quotum december (GEZIEN getScheduledPosts plus deze ronde): 16 van 20 gebruikt (lang 2 geplaatst, TikTok 1 geplaatst en 13 ingepland). Over: TikTok 0, lang 2, reserve 2. Een TikTok voor de avatar-lijn kan alleen nog uit de reserve, op besluit van de hoofdchat.
+- wachtrij: groen 1 niet ingepland (`2026-12-12-tiktok-ebb-dieren.md`: Ebb staat in de vriezer en de film gaf 3 dec 401). Lange video's: geen groene; 1.2-update en Cuts split-stil wachten op keuring.
+- stopregel: TikTok telt vanaf ma 14 dec; beste TikTok 306 weergaven (GEZIEN 30 nov), onder 1.000. Haalt geen TikTok de 1.000 vóór 14 dec, dan moeten de drie hooks van 15 tot 17 dec eruit (hoofdchat). Geldklok: laatste Pro-verkoop 3 dec 19:36, dag 1 van 14.

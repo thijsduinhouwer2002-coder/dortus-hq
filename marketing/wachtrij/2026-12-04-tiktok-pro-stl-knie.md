@@ -1,6 +1,6 @@
 # TikTok vr 4 dec: pro-stl-knie
 
-- status: ingepland
+- status: geplaatst
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro
@@ -28,6 +28,7 @@ STL with no rig? Click the knee, then Knee: a hinge with an end stop. Click Join
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
 - ingepland: 3 dec 2026 20:16 NL door Roep-Maker, Metricool-nummer 453075743, moment 2026-12-04 18:00 NL, status PENDING (GEZIEN createScheduledPost). Groen via ## Oranje-besluit hoofdchat 3 dec 17:43. Techniek: media 200 (curl -sIL), geen < of >, geen Gumroad, geen https, geen eerste reactie, isAigc false. TikTok-titel (verplicht in Metricool) = eerste zin van de tekst.
+- geplaatst: vr 4 dec 18:00, PUBLISHED (GEZIEN getScheduledPosts 20:15), https://www.tiktok.com/@dortusstudio/video/7715497647259307303; uniqueId dortusstudio en 31 weergaven na 40 min (GEZIEN door de hoofdchat met curl, 18:42). Deze ronde kon curl tiktok.com niet bereiken, dus geen nieuwe telling.
 
 ## Oranje-besluit
 - hoofdchat, do 3 dec 17:43: groen, Daan keurde dit concept al (en Pro 1.2.12 staat in de winkel); TikTok staat aan sinds Thijs 30 nov 20:56, maar de Maker plant alleen status groen in, dus deze stonden stil.
