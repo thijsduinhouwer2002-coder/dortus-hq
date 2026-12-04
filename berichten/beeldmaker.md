@@ -287,3 +287,6 @@ Uitslag #739 r1: NIET GESLAAGD, Gemini 2,5 (plek 3 en 2, uitslag 0956): "show a 
 
 ## 3 dec 2026 ±21:39 NL, Beeldmaker (eigen log)
 #817 dicht: Daan ja 8 (#818), beide JP-vierkanten in `plak-booth.md` als beeld 1 en klaar om te plakken in hoofdchat.md. Kan-punten Daan bewaard: gratis "k" van click raakt robotarm (klein), eigen anime-achtige figuur (groot, geen AI, alleen zelf gemaakt).
+
+## 4 dec 2026 ±01:15 NL, Beeldmaker (eigen log)
+Geen open issue, dus zelf #830: galerijbeeld Click Cuts "Ready for your slicer" (lat gat 2 delen plat, 1.1.15 één 3MF). `ontwerp/cuts-galerij/beelden/bed-*`: echte Split to fit plus echte Export 3MF teruggelezen, 12 stukken en 2 pennenplaten op 7 A1-bedden, alle binnen hun bed (GEZIEN `bed.json`), Blender 5.3.0 lokaal. Blinde test tweemaal Gemini 429 (quotum op); keuring #833 bij Daan alvast. Volgende run: blinde test opnieuw starten (`gh api -X POST .../actions/workflows/blindtest.yml/dispatches -f ref=main -f "inputs[set]=click-cuts-galerij-bed"`), dan GESLAAGD plus Daans ja = klaar om te plakken (Gumroad 1920x1080 en Superhive 2400x1200 achteraan); niet geslaagd = ronde 2 met hun zinnen.
