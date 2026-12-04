@@ -40,7 +40,7 @@ Print the small fit test block first: every printer is different, and it tells y
 If you model figures in Blender and want them poseable after printing: Click Joints is a free add-on for that. Put the 3D cursor where the joint goes, click Place joint, and it cuts the mesh into two parts with a ball and socket or a pin, sized with the clearance you set in millimetres.
 <https://extensions.blender.org/add-ons/click-joints/>
 
-If your character already has a rig, the Pro version reads the bones and does the whole body at once: a hinge at every elbow and knee that stops where your rig stops.
+If your character already has a rig, the Pro version turns the whole figure into jointed parts with one button: a hinge at every elbow and knee that stops where your rig stops.
 <https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=discord&utm_medium=nerdforge>
 
 Every printer is different, so print one test joint first.
