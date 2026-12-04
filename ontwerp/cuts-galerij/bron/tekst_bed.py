@@ -2,6 +2,7 @@
 
 python3 tekst_bed.py <bed-render.png> <bed.json> <uitmap> <fontmap met Bricolage.ttf en Inter.ttf> <icoon.svg>
 
+Ronde 2 (Daan #833): zin begint met "With 3MF", en het hele paard (<render>-paard.png) staat in de lege vakken.
 Maakt bed-2400x1200.jpg (Superhive) en bed-1920x1080.jpg (Gumroad). Links merk, titel en één zin over Export met 3MF
 (1.1.15, #729, `producten/blender-splitser/CHANGELOG.md`), rechts de render: de stukken van het paard (Poly Haven, CC0)
 zoals de echte Export ze in het 3MF-bestand op de bedden legde. Alle cijfers uit <bed.json>. Een render, geen foto van
@@ -72,6 +73,21 @@ def main():
     for i, (x0, x1, _y0, y1) in enumerate(m["vak_bed"], 1):
         schaduwtekst(img, ((x0 + x1) / 2 * W, y1 * H + 14), f"Bed {i}", fb, GOUD, schaduw=5, anchor="ma")
 
+    # ronde 2: het hele paard (aparte render, doorzichtig) in de lege vakken naast het laatste bed
+    inzet = RENDER.replace(".png", "-paard.png")
+    if m.get("vak_leeg") and os.path.exists(inzet):
+        x0, x1, y0_, y1 = m["vak_leeg"]
+        px = Image.open(inzet).convert("RGBA")
+        hoog = int((y1 - y0_) * H * float(os.environ.get("BD_INZET_SCHAAL", "1.35")))
+        px = px.resize((hoog, hoog), Image.LANCZOS)
+        cx = int((x0 + x1) / 2 * W)
+        img.alpha_composite(px, (cx - hoog // 2 - int(hoog * 0.28), int((y0_ + y1) / 2 * H) - hoog // 2))
+        fi = font("Inter.ttf", 30, "SemiBold")
+        tx = cx + int(hoog * 0.22)
+        schaduwtekst(img, (tx, int((y0_ + y1) / 2 * H) - 22), "The whole horse,", fi, CREME, schaduw=5, anchor="lm")
+        schaduwtekst(img, (tx, int((y0_ + y1) / 2 * H) + 22), f"{m['hoogte_mm']:g} mm tall", fi, CREME,
+                     schaduw=5, anchor="lm")
+
     x = 120
     y0 = int(os.environ.get("BD_Y0", "190"))
     img.alpha_composite(icoon(84), (x, y0))
@@ -81,8 +97,8 @@ def main():
         schaduwtekst(img, (x, y), regel, font("Bricolage.ttf", 112, "ExtraBold"), kl)
         y += 132
     y += 34
-    zin = ("Export turns the parts so a cut face lies on the bed, packs them onto the beds of your printer "
-           "and writes it all to one 3MF file.")
+    zin = ("With 3MF, Export turns the parts so a cut face lies on the bed, packs them onto the beds of your "
+           "printer and writes it all to one file.")
     fz = font("Inter.ttf", 44, "Medium")
     for r in regels(zin, fz, 720):
         schaduwtekst(img, (x, y), r, fz, ZACHT, schaduw=6)

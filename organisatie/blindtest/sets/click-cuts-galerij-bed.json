@@ -1,9 +1,9 @@
 {
-  "titel": "Click Cuts, galerijbeeld 'Ready for your slicer' (Export met 3MF in één bestand, 1.1.15, issue #830, gat Delen plat leggen uit de lat), ronde 1",
+  "titel": "Click Cuts, galerijbeeld 'Ready for your slicer' (Export met 3MF in één bestand, 1.1.15, issue #830, gat Delen plat leggen uit de lat), ronde 2 (recht van boven, één vierkant bed, heel paard in de lege vakken)",
   "rol": "You make or download 3D models and print them at home, but many models are bigger than your printer bed. You are browsing the Superhive (Blender Market) store for a Blender add-on that cuts a model into parts that fit your printer and go back together. You are now looking at the gallery images on the product pages to see what you get after the cut, ready to print.",
   "ons": [
     {
-      "naam": "Paard in 12 stukken plat op 7 bedden zoals in het 3MF, klein heel paard links, met titel",
+      "naam": "Paard in 12 stukken plat op 7 bedden zoals in het 3MF, recht van boven, heel paard in de lege vakken, met titel",
       "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/cuts-galerij/beelden/bed-2400x1200.jpg"
     }
   ],

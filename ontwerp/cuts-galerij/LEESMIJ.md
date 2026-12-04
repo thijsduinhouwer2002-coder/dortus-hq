@@ -126,3 +126,10 @@ BD_PAARD_DRAAI=-0.5 BD_RIJ=1.45 BD_KOLOM=3 BD_PAARD_SCHAAL=0.75 BD_PAARD_X=200 B
 python3 bron/tekst_bed.py render.png beelden/bed.json beelden <fontmap met Bricolage.ttf en Inter.ttf> ../../producten/blender-splitser/merk/icoon.svg
 ```
 Blinde test: set `organisatie/blindtest/sets/click-cuts-galerij-bed.json`, tegen Cleave (hun beeld met de delen plat neergelegd), Split 3D Print en SnapSplit.
+
+**Ronde 2 (`beelden/bed-*`, 4 dec ±04:00, #830, na Daans nee 7 in #833):** recht van boven met een orthografische camera (`BD_BOVEN=1`), dus elk deel valt binnen zijn gele kader zoals in het 3MF; de printplaat is nu één vierkant van 256 mm (de achthoek kwam van een bevel op een geschaalde kubus); de zin begint met "With 3MF" (standaard staat Format op STL). Het hele paard staat als aparte render (`BD_INZET=1`, schuin van voren, zelfde model) in de twee lege vakken naast bed 7. Uitkomst gelijk aan ronde 1 (GEZIEN, `beelden/bed.json`): 12 stukken, 2 pennenplaten, 7 bedden, `alle_binnen_bed: true`. De spikkels op bed 4 zijn echte kruimels in `piece_04` van het 3MF (eilanden van 38, 22 en 10 driehoeken, GEZIEN); gemeld aan de Productbouwer, het beeld laat ze eerlijk staan.
+```
+BD_PLAAT=463C5C BD_BOVEN=1 BD_INZET=1 BD_PAARD=0 BD_RIJ=1.3 BD_KOLOM=3 BD_LICHT=1.8 BD_X0=0.46 BD_Y0=0.15 BD_Y1=0.90 HB_PRINTER=A1 HB_HOOGTE=520 \
+  blender -b --factory-startup --python bron/bed.py -- ../cuts-hoofdbeeld/bron/hoofdbeeld.py <click_cuts.zip> <modelmap horse_statue_01> render.png beelden/bed.json 64 100
+python3 bron/tekst_bed.py render.png beelden/bed.json beelden <fontmap met Bricolage.ttf en Inter.ttf> ../../producten/blender-splitser/merk/icoon.svg
+```

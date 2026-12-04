@@ -9,6 +9,9 @@ het in het bestand staat: plat en ingepakt op de bedden van de printer, met de v
 slicer. Kleuren per stuk zijn die van de add-on, de pennenplaat is goud. Links klein het hele paard, voor context.
 Het aantal bedden, stukken en pennenplaten komt uit de add-on en gaat naar <json>. Het beeld is een render, geen foto
 van een print. Geen AI-beeld.
+Ronde 2 (#830, Daan #833): BD_BOVEN=1 kijkt recht van boven met een orthografische camera, zodat elk deel binnen
+zijn kader valt zoals in het 3MF; de plaat is één vierkant van 256 mm. BD_INZET=1 rendert het hele paard apart
+(<uit>-paard.png, doorzichtig) voor in de lege vakken naast het laatste bed.
 Omgeving: BD_X0 (linkerrand van de bedden in het beeld), BD_DRAAI, BD_KANTEL (camerarichting), BD_PAARD (1: paard links).
 """
 import json
@@ -53,8 +56,10 @@ def bedplaat(x0, maat, marge, mat_plaat, mat_lijn):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(x0 + maat / 2, maat / 2, -2.0))
     p = bpy.context.active_object
     p.scale = (maat, maat, 4.0)
+    # schaal eerst vastzetten: een bevel van 2 mm op een geschaalde kubus van 1 werd een achthoek (Daan #833)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     bv = p.modifiers.new("rand", "BEVEL")
-    bv.width, bv.segments = 2.0, 3
+    bv.width, bv.segments = 1.5, 3
     p.data.materials.append(mat_plaat)
     p["bd_bed"] = 1
     b = maat - 2 * marge
@@ -146,8 +151,10 @@ def main():
         voor.scale = (vs, vs, vs)
         voor.rotation_euler = (0, 0, float(os.environ.get("BD_PAARD_DRAAI", "-0.5")))
         voor.location = (-float(os.environ.get("BD_PAARD_X", "330")), (rijen * stap_y) / 2, 0)
-    else:
+    elif os.environ.get("BD_INZET", "0") != "1":
         bpy.data.objects.remove(voor)
+    else:
+        voor.hide_render = True
     totaal_x = (min(nb, kol) - 1) * stap + maat
     groot = max(totaal_x, rijen * stap_y) * float(os.environ.get("BD_STUDIO", "0.7"))
     studio(groot)
@@ -175,18 +182,35 @@ def main():
     for o in s.objects:  # het origineel en de dichte kopie van de add-on niet in beeld
         if o.type == "MESH":
             o.hide_render = o not in in_beeld and o.name != "wand"
+    if not paard and voor.name in s.objects:
+        voor.hide_render = True
     licht = float(os.environ.get("BD_LICHT", "1.0"))
     for o in s.objects:
         if o.type == "LIGHT":
             o.data.energy *= licht
     xb = (float(os.environ.get("BD_X0", "0.40")), 0.975)
-    camera(in_beeld, Vector((float(os.environ.get("BD_DRAAI", "0.15")), -1.0, float(os.environ.get("BD_KANTEL", "0.9")))),
-           xb, (float(os.environ.get("BD_Y0", "0.10")), 0.80), lens=70)
+    boven = os.environ.get("BD_BOVEN", "0") == "1"
+    if boven:
+        cam_boven(bedden, xb, (float(os.environ.get("BD_Y0", "0.10")), float(os.environ.get("BD_Y1", "0.95"))))
+    else:
+      camera(in_beeld, Vector((float(os.environ.get("BD_DRAAI", "0.15")), -1.0, float(os.environ.get("BD_KANTEL", "0.9")))),
+             xb, (float(os.environ.get("BD_Y0", "0.10")), 0.80), lens=70)
     cam = s.camera
 
     def vak(lijst):
         uv = [world_to_camera_view(s, cam, p) for p in punten(lijst)]
         return [min(q.x for q in uv), max(q.x for q in uv), 1 - max(q.y for q in uv), 1 - min(q.y for q in uv)]
+    def vak_pt(pts):
+        uv = [world_to_camera_view(s, cam, Vector(p)) for p in pts]
+        return [min(q.x for q in uv), max(q.x for q in uv), 1 - max(q.y for q in uv), 1 - min(q.y for q in uv)]
+    leeg = list(range(nb, rijen * kol))
+    vak_leeg = None
+    if leeg:
+        hoeken = []
+        for b in leeg:
+            o = plek(b) + Vector((b * stap, 0, 0))
+            hoeken += [(o.x, o.y, 0), (o.x + maat, o.y + maat, 0)]
+        vak_leeg = vak_pt(hoeken)
     namen = [d[0] for d in delen]
     meta = {"model": "Horse Statue 01, Poly Haven, CC0", "hoogte_mm": round(h, 1), "printer": PRINTER,
             "bed_mm": maat, "marge_mm": marge, "export": list(r), "bestand": os.path.basename(pad),
@@ -195,13 +219,65 @@ def main():
             "pennenplaten": [n for n in namen if not n.startswith("piece_")],
             "alle_binnen_bed": all(binnen),
             "vak_bedden": vak(bedden), "vak_paard": vak([voor]) if paard else None,
-            "vak_bed": [vak(bedden[2 * b:2 * b + 1]) for b in range(max(n_bedden, 1))]}
+            "vak_bed": [vak(bedden[2 * b:2 * b + 1]) for b in range(max(n_bedden, 1))],
+            "vak_leeg": vak_leeg, "camera": "recht van boven, orthografisch" if boven else "schuin"}
     with open(META_JSON, "w") as f:
         json.dump(meta, f, indent=1)
     log("meta", json.dumps(meta))
     s.render.filepath = UIT_PNG
     bpy.ops.render.render(write_still=True)
     log("klaar", UIT_PNG)
+    if os.environ.get("BD_INZET", "0") == "1":
+        inzet(voor, objs + bedden)
+
+
+def cam_boven(objs, xb, yb):
+    """Orthografische camera recht boven de bedden; het vak van de bedden valt in xb, yb (van onder gemeten)."""
+    s = bpy.context.scene
+    cd = bpy.data.cameras.new("cam")
+    cd.type = "ORTHO"
+    cd.clip_end = 1e6
+    cam = bpy.data.objects.new("cam", cd)
+    s.collection.objects.link(cam)
+    s.camera = cam
+    pts = punten(objs)
+    lo = Vector([min(p[i] for p in pts) for i in range(3)])
+    hi = Vector([max(p[i] for p in pts) for i in range(3)])
+    mid = (lo + hi) / 2
+    cam.location = (mid.x, mid.y, 5000)
+    cam.rotation_euler = (0, 0, 0)
+    asp = BY / BX
+    cd.ortho_scale = max((hi.x - lo.x) / (xb[1] - xb[0]), (hi.y - lo.y) / ((yb[1] - yb[0]) * asp))
+    cd.shift_x = 0.5 - (xb[0] + xb[1]) / 2
+    cd.shift_y = (0.5 - (yb[0] + yb[1]) / 2) * asp
+    bpy.context.view_layer.update()
+    log("camera boven", round(cd.ortho_scale), round(cd.shift_x, 3), round(cd.shift_y, 3))
+    return cam
+
+
+def inzet(voor, weg):
+    """Het hele paard apart, schuin van voren, op een doorzichtige achtergrond (voor de lege vakken)."""
+    s = bpy.context.scene
+    for o in weg:
+        o.hide_render = True
+    for o in s.objects:
+        if o.name == "wand":
+            o.hide_render = True
+    voor.hide_render = False
+    voor.scale = (1, 1, 1)
+    voor.rotation_euler = (0, 0, float(os.environ.get("BD_PAARD_DRAAI", "-0.5")))
+    pts = punten(weg)
+    voor.location = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), 0)
+    bpy.context.view_layer.update()
+    s.render.film_transparent = True
+    s.render.resolution_x = s.render.resolution_y = 900
+    s.render.resolution_percentage = SCHAAL
+    global BX, BY
+    BX, BY = 900, 900
+    camera([voor], Vector((0.35, -1.0, 0.35)), (0.06, 0.94), (0.04, 0.96), lens=70)
+    s.render.filepath = UIT_PNG.replace(".png", "-paard.png")
+    bpy.ops.render.render(write_still=True)
+    log("klaar", s.render.filepath)
 
 
 main()
