@@ -83,3 +83,10 @@ Avatar kijkt naar +Y (voeten: enkel naar teen). Buigkant = kant waar het lid hee
 | Blender (standaard) | 1.2.14 | 6 | +Y (goed) | -Y (goed) |
 
 Heupen vallen nog steeds af op deze avatar (eerlijk overgeslagen met reden). Alles GEZIEN in de logs, geen print.
+
+## Heupen met 1.2.15 (tak heup-scharnier, hoofdchat, vr 4 dec 21:45, zonder haar, Temperance)
+| Hoogte | Gewrichten | Heupen | Delen |
+|---|---|---|---|
+| 300 mm | 8 | links scharnier 0 tot 60 graden, rechts overgeslagen (dij te kort naast de knie) | 9 |
+| 360 mm | **9 van 9** | beide scharnier 0 tot 60 graden, dij naar voren | 10, alle gesloten |
+Beeld uit elkaar: `proeven/vroid/vroid-d-360mm-heupen-uit-elkaar.png`. Nog niet in een uitgebrachte versie. Geen print.
