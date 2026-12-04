@@ -10,7 +10,8 @@ Dortus is het bedrijf van Thijs. Een kleine ploeg Claudes bouwt en verkoopt Blen
 ## Starten
 1. `bash organisatie/start.sh`.
 2. Pak je open issue met het laagste nummer (`gh api "repos/thijsduinhouwer2002-coder/dortus-hq/issues?state=open&labels=<jouw label>"`). **Geen open issue: stop meteen met één regel "geen werk".** Maak zelf geen nieuwe issues; alleen de hoofdchat maakt issues. Enige uitzondering: één "Keur: <wat>" met label daan als je werk klaar is voor keuring.
-3. Lees `organisatie/bord.md` (de zet) en de kaart van je product (`producten/<naam>/KAART.md`). Lees de lat (`organisatie/lat/<product>.md`) als je iets zichtbaars maakt.
+3. **Elk uur, dus niet dubbel werken (sinds 4 dec 20:45):** agents draaien elk uur. Werktijd hooguit **50 minuten** (dit gaat voor de werktijd in je opdracht). Staat er in de laatste 60 minuten een reactie "BEZIG <naam>" van jezelf onder je issue zonder "KLAAR" erna, dan werkt een andere run van jou er al aan: neem je volgende open issue, of stop met "geen werk". Begin je aan een issue, zet dan eerst een reactie "BEZIG <naam> <tijd>"; eindig met je gewone reactie en het woord KLAAR. Wacht je op een lange GitHub-run, push dan en kijk de volgende run naar de uitslag.
+4. Lees `organisatie/bord.md` (de zet) en de kaart van je product (`producten/<naam>/KAART.md`). Lees de lat (`organisatie/lat/<product>.md`) als je iets zichtbaars maakt.
 
 ## Werkwijze
 - **Snelheid boven ronde na ronde.** Doe je taak in één run af als het kan. Kun je verder zonder te wachten (bijvoorbeeld zelf testen in Blender), doe dat.
