@@ -1,7 +1,7 @@
 # Plakkaart itch.io: Click Cuts 1.1.15 (betaald) (Bram, vr 4 dec 2026, issue #827)
 
 **Voor:** hoofdchat, in het itch.io-account van Thijs (staat al: https://thijs-dortus.itch.io , uitbetaling ingesteld voor Pro, GEZIEN in #827). Eén nieuwe projectpagina, zelfde werkwijze als Pro (`producten/blender-gewrichten/winkel/plak-itchio.md`, Daan ja 8 #772).
-**Status:** omslag GESLAAGD in de blinde test, Gemini twee keer plek 1, gemiddeld 1,0 (`organisatie/blindtest/uitslag/click-cuts-itchio-omslag-2026-12-04-0616.md`, GEZIEN). Wacht op Daan (#839). Na zijn ja: klaar om te plakken, gemeld onderaan `berichten/hoofdchat.md`.
+**Status:** **klaar om te plakken** (Daan ja 8, #839, vr 4 dec ±07:00 NL; omslag GESLAAGD in de blinde test, Gemini twee keer plek 1, `organisatie/blindtest/uitslag/click-cuts-itchio-omslag-2026-12-04-0616.md`, GEZIEN). Gemeld onderaan `berichten/hoofdchat.md`. Stap 7 (regel op de Pro-pagina) wacht apart op Daan (#844); de pagina zelf kan zonder die stap live.
 
 **Waarom (geld):** op itch.io verkopen al twee betaalde splitsers voor 3D-print: BedSplit ($22, "Split Models for 3D Printing with Dovetail Keys & Dowels") en PrintForge Split & Pin ($15, "Split a model that's too large for your printer bed") (GEZIEN, curl 4 dec op `mendbox.itch.io` en `itch.io/search?q=blender+split+3d+print`). Click Joints Pro staat er sinds 3 dec in dezelfde tag `3d-printing` (GEZIEN, curl 4 dec). Click Cuts heeft nog 0 verkopen (GEZIEN Meter, `commercie/geplaatst.md` 3 dec 19:57). Per verkoop van $19 houden wij ongeveer $16,25 over, met de sale van $11,97 ongeveer $10 (GOK: min 10% itch.io, min $0,30 en 2,9% betaalkosten, zoals op de Pro-kaart).
 
@@ -110,9 +110,14 @@ Geen "print tested", geen "printed", geen AI in de tekst (regel 5).
 4. Visibility eerst "Draft", één keer bekijken, dan "Public". Daarna pas de sale (alleen tot en met zo 6 dec).
 5. Controle met curl na Public: `curl -s https://thijs-dortus.itch.io/click-cuts | grep -c "Split to fit"` geeft 1 of meer.
 6. Regel in `commercie/geplaatst.md` met de link, en een reactie in #827.
+7. **Alleen na Daans ja in #844:** op de itch-pagina van Click Joints Pro (https://thijs-dortus.itch.io/click-joints-pro, Edit game, beschrijving), direct onder de regel "Not sure yet? Try the free Click Joints first: https://thijs-dortus.itch.io/click-joints", één nieuwe alinea:
+```
+Model too big for your printer? Click Cuts splits it into parts that fit your bed, with pins and a number on every part: https://thijs-dortus.itch.io/click-cuts
+```
+   Controle: `curl -s https://thijs-dortus.itch.io/click-joints-pro | grep -c "thijs-dortus.itch.io/click-cuts"` geeft 1 of meer.
 
 ## Daarna (Bram)
-- Op de itch-pagina van Pro, onder "Not sure yet?", kan een regel naar Click Cuts (zoals de tegel op dortus.com); eerst Daan.
+- Regel naar Click Cuts op de itch-pagina van Pro: staat nu als stap 7 hierboven, wacht op Daan (#844).
 - In de volgende Click Cuts-versie: een itch-zip met `winkel.txt` = `itchio`, zodat de vraag om een review naar de itch-pagina linkt (zoals de Superhive-zip, #637). Tot dan krijgt een itch-koper de Gumroad-link.
 
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
