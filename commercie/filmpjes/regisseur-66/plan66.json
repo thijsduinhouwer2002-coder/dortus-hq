@@ -1,0 +1,246 @@
+{
+ "uitleg": "Regisseur 66 (vr 4 dec 2026 middag): Pro-Short met de houten HOND, nu de rechterachterknie. Vraag 'How far will this dog's knee bend?' (zelfde vorm als de best lopende knie-Shorts). Echte klik op Figure from rig (9 gewrichten, 10 delen), Exploded view, rechterknie (achterpoot) van opzij tot de stop uit de rig (110 graden) en rood voorbij, kleur, pose hond_knie (draf-stap, achterknie 80 graden), Fit test-zin, eindbeeld $19 met dortus.com/yt. Kan-punt Daan #854: bij de klik meteen ingezoomd op de knop in plaats van het hele paneel.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: hond in draf-stap, rechterachterknie duidelijk gebogen",
+   "van": "eind",
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     575,
+     1150,
+     920
+    ],
+    [
+     1.5,
+     575,
+     1150,
+     900
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "How far will this",
+      "dog's knee bend?"
+     ],
+     "g": 80,
+     "y": 210,
+     "geel": [
+      1
+     ]
+    }
+   ],
+   "van_plus": -1.5
+  },
+  {
+   "naam": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": -0.4,
+   "zoom": [
+    [
+     0,
+     860,
+     300,
+     560
+    ],
+    [
+     0.9,
+     860,
+     300,
+     560
+    ],
+    [
+     1.4,
+     870,
+     1480,
+     420
+    ],
+    [
+     9.0,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "One click:",
+      "Figure from rig"
+     ],
+     "g": 80,
+     "y": 1700,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "markering": [
+    {
+     "van": 0.4,
+     "tot": 0.62,
+     "box": [
+      711,
+      212,
+      1027,
+      244
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van": "expl",
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     345,
+     1220,
+     700
+    ],
+    [
+     3.4,
+     345,
+     1220,
+     680
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "10 parts, 9 joints,",
+      "made from the rig"
+     ],
+     "g": 76,
+     "y": 230,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "van_plus": -0.4
+  },
+  {
+   "naam": "rechterknie (achterpoot) van opzij tot de stop uit de rig, dan rood voorbij",
+   "van": "knie",
+   "van_plus": 1.1,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     420,
+     1250,
+     1000
+    ],
+    [
+     0.8,
+     400,
+     1330,
+     620
+    ],
+    [
+     9.0,
+     400,
+     1330,
+     620
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.85,
+     "regels": [
+      "The knee stops",
+      "where your rig stops"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.85,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose (draf-stap)",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     600,
+     1250,
+     960
+    ],
+    [
+     2.0,
+     585,
+     1190,
+     935
+    ],
+    [
+     4.2,
+     575,
+     1150,
+     920
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230
+    }
+   ]
+  }
+ ]
+}

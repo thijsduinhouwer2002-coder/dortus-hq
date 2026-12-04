@@ -45,4 +45,10 @@ POSES = {
                   "Left hip": [((1, 0, 0), 14.0)], "Left knee": 22.0,
                   "Right hip": [((1, 0, 0), -6.0)], "Right knee": 10.0,
                   "Neck": [((0, 0, 1), 16.0), ((1, 0, 0), 6.0)]},
+    # regisseur-66: draf-stap met de rechterachterknie duidelijk gebogen (knie-Short hond)
+    "hond_knie": {"Right hip": [((1, 0, 0), -22.0)], "Right knee": 80.0,
+                  "Left hip": [((1, 0, 0), 10.0)], "Left knee": 14.0,
+                  "Right shoulder": [((1, 0, 0), 12.0)], "Right elbow": 18.0,
+                  "Left shoulder": [((1, 0, 0), -30.0)], "Left elbow": 45.0,
+                  "Neck": [((0, 0, 1), 16.0), ((1, 0, 0), 6.0)]},
 }

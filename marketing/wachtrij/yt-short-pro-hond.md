@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Can this dog become a poseable print?" (houten speelgoedhond, echte klik Figure from rig, voorpoot van opzij tot de stop uit de rig en rood voorbij, hout en pose, eindbeeld $19 met dortus.com/yt)
 
-- status: in keuring (Daan #854, Regisseur vr 4 dec ±12:50). Voorstel vr 11 dec 21:00 (Pro-plek), $19. Verkleinen met crf 26 zoals 61 tot 64.
+- status: klaar om te plaatsen (Daan ja 8 #854, geen moet; Regisseur vr 4 dec ±14:25). Voorstel vr 11 dec 21:00 (Pro-plek), $19. Verkleinen met crf 26 zoals 61 tot 64.
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro

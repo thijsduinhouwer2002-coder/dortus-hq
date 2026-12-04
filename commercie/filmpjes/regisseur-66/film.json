@@ -1,0 +1,73 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 1796391011.703,
+  "knop": 1796391012.37,
+  "expl": 1796391013.87,
+  "expl_eind": 1796391016.803,
+  "knie": 1796391017.17,
+  "knie_rood": 1796391020.07,
+  "kleur": 1796391022.303,
+  "pose": 1796391024.07,
+  "eind_weergave": 1796391026.503,
+  "eind": 1796391026.503
+ },
+ "n": 0,
+ "kliks": [
+  0.633,
+  2.1,
+  5.4,
+  6.433,
+  6.9
+ ],
+ "echt": true,
+ "metingen": {
+  "afstand": 296.8,
+  "knop_ocr": [
+   881,
+   183
+  ],
+  "weergave": [
+   0,
+   70,
+   687,
+   1850
+  ],
+  "paneel": [
+   687,
+   70,
+   393,
+   1850
+  ],
+  "gewrichten": 9,
+  "delen": 10,
+  "draai_1": [
+   -40.0,
+   -105.6
+  ],
+  "exploded_ocr": [
+   881,
+   716
+  ],
+  "knie_stop": 110.04,
+  "draai_knie": -91.3,
+  "pan_px": 300,
+  "bend_ocr": [
+   755,
+   919
+  ],
+  "knie_bij_stop": 109.6,
+  "knie_rood": 127.1,
+  "knie_rood_vlakken": 262,
+  "pose_botsingen": 0,
+  "pose_naam": "hond_knie",
+  "n_toets": 10.6,
+  "pose_rood_vlakken": 0,
+  "vangnet": [],
+  "draai_eind": -91.3,
+  "weergave_sec": 14.8
+ },
+ "muis": [],
+ "vlakken": {},
+ "paneel_y": {}
+}

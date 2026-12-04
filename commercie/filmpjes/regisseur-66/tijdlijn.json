@@ -1,0 +1,40 @@
+{
+ "duur": 16.8,
+ "tijdlijn": [
+  {
+   "stuk": "hook: hond in draf-stap, rechterachterknie duidelijk gebogen",
+   "van_opname": 15.7,
+   "film_van": 0.0,
+   "sec": 1.5
+  },
+  {
+   "stuk": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van_opname": 2.4,
+   "film_van": 1.5,
+   "sec": 1.767
+  },
+  {
+   "stuk": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van_opname": 4.167,
+   "film_van": 3.267,
+   "sec": 3.333
+  },
+  {
+   "stuk": "rechterknie (achterpoot) van opzij tot de stop uit de rig, dan rood voorbij",
+   "van_opname": 8.967,
+   "film_van": 6.6,
+   "sec": 3.0
+  },
+  {
+   "stuk": "kleur en pose (draf-stap)",
+   "van_opname": 13.0,
+   "film_van": 9.6,
+   "sec": 4.2
+  },
+  {
+   "stuk": "eindbeeld met prijs",
+   "film_van": 13.8,
+   "sec": 3.0
+  }
+ ]
+}
