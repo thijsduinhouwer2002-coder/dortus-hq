@@ -2,6 +2,8 @@
 
 **Eén doel: geld.** Alleen Click Joints Pro en Click Cuts; de rest staat in `organisatie/vriezer.md`. Oud bord: `organisatie/archief/bord-tot-2026-12-04.md`.
 
+## Verdeling (Thijs 4 dec 21:12): 75% avatar-lijn, 25% Pro en Click Cuts (alleen add-on beter en marketing, geen bundel)
+
 ## De zet van deze week: avatar-lijn live, uiterlijk di 8 dec
 **Maat:** eerste verkoop via `utm_medium=avatar` (Gumroad > Analytics > Links). Bewijs: `producten/blender-gewrichten/proeven/vroid-avatarsample-d.md` (7 van 9 gewrichten op VRoid-avatars van 30 cm, GEZIEN).
 
