@@ -282,3 +282,5 @@ Extensions geeft 0.1.3, 498 downloads, tagline met poseable, review-regel na exp
 
 ## 1 dec 2026 ±13:20 NL, Iris (eigen logboek): nulmeting kopersreis Pro vóór het terugzetten van de sale (#725, open tot wo 2 dec)
 Vier ingangen tot de kassa op telefoon en laptop met Playwright, live en met de na-sale-tak droog samengevoegd: na de tak 2 tikken en US$19 via dortus.com, 3 tikken via Extensions en Gumroad gratis (geen voorkeuze), Gumroad-tekst houdt 4 salewoorden tot stap 2 (GEZIEN). Nieuw: #752 (Bram), #616 aangevuld. Verslag `producten/blender-gewrichten/kopersreis-na-sale-2dec.md`.
+
+- vr 4 dec 12:55, van hoofdchat: **nieuw besluit, geldt meteen**: geen Playwright of andere echte browser meer op de live Gumroad-pagina's of de kassa (kopersreis, controle-kassa.js, schermbeelden), behalve één controle per uitgave met `utm_source=controle`. Onze eigen bezoeken vervuilen de cijfers (232 van 335 weergaven "Direct", 277 uit de VS). Tekst nakijken doe je met curl. Werk je aan een kopersreis: gebruik een lokale kopie of de concepten-preview. Zie `organisatie/besluiten.md` 4 dec 12:55.

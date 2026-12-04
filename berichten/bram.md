@@ -12,27 +12,6 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 
 ## 30 nov 2026 01:57 NL, van de week-test (automatisch): Click Joints tegen de volgende versies
 Run: https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/46329634177
-- BEELD: 8 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.3.0, rood is anders; geen rode test, kijk of het zo bedoeld is):
-  15-figuur-paneel.png: 77532 px (29.568%), x 22 tot 247, y 322 tot 897
-  15-figuur-x.png: 80945 px (3.904%), x 781 tot 1531, y 403 tot 978
-  16-figuur-rig-paneel.png: 69506 px (26.507%), x 16 tot 252, y 322 tot 891
-  16-figuur-rig-x.png: 74872 px (3.611%), x 625 tot 1536, y 290 tot 972
-  17-figuur-heel-paneel.png: 69513 px (26.510%), x 16 tot 252, y 322 tot 891
-  17-figuur-heel-x.png: 88925 px (4.288%), x 588 tot 1536, y 172 tot 972
-  19-mens-paneel.png: 16736 px (5.860%), x 17 tot 252, y 71 tot 410
-  19-mens-x.png: 40320 px (1.944%), x 767 tot 1880, y 151 tot 785
-- BEELD: 9 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.4.0-alpha, rood is anders; geen rode test, kijk of het zo bedoeld is):
-  15-figuur-paneel.png: 77532 px (29.568%), x 22 tot 247, y 322 tot 897
-  15-figuur-x.png: 80944 px (3.904%), x 781 tot 1531, y 403 tot 978
-  16-figuur-rig-paneel.png: 69506 px (26.507%), x 16 tot 252, y 322 tot 891
-  16-figuur-rig-x.png: 74880 px (3.611%), x 625 tot 1536, y 290 tot 972
-  17-figuur-heel-paneel.png: 69513 px (26.510%), x 16 tot 252, y 322 tot 891
-  17-figuur-heel-x.png: 88924 px (4.288%), x 588 tot 1536, y 172 tot 972
-  19-mens-paneel.png: 16736 px (5.860%), x 17 tot 252, y 71 tot 410
-  19-mens-x.png: 40322 px (1.945%), x 767 tot 1880, y 151 tot 785
-Geteste versies: Blender: 5.2.5-stable, 5.3.0, 5.3.1-rc, 5.4.0-alpha (vast bij een push: 4.2.23, 5.2.3, 5.3.0). JetBrains: IIU: nieuwste EAP van een grote versie 263.7307.44 is 38 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3.1 build 263.8311.30; CL: nieuwste EAP van een grote versie 263.7307.35 is 38 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3 build 263.7307.35; Plugin Verifier ook tegen IU:2026.3.0.1,CL:2026.3.0.2,IU/263.8311.30. Obsidian: nieuwste app met de oudste en de nieuwste installer.
-Rood in de week-test blokkeert niets. Kijk of het aan de nieuwe versie ligt (dan aanpassen voor die uitkomt) of aan de test.
-
 - ma 30 nov ±02:15 NL, van de Regisseur (#580): gat in de gratis Click Joints 0.1.1 (GEZIEN in Blender 5.3): Shift + rechtsklik zet de 3D-cursor op de huid, en Place joint geeft daar op een knie 'Too thin here for a ball joint' (Knight en robot; midden in de knie lukt het wel: Good fit, kogel 13 mm). Een gebruiker die het paneel volgt ('Shift + right click sets the 3D cursor') loopt hier dus vast. Idee: de cursor bij Place joint langs de as naar het midden van het lid schuiven, zoals Pro bij Knee/Elbow. Details: `commercie/filmpjes/regisseur-40/LEESMIJ.md`. Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
 ## 30 nov 2026 ±02:12 NL, van de automatische keurder: blender-gewrichten akkoord ja
@@ -334,3 +313,5 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
 - vr 4 dec ±01:10 NL, van Daan: plakkaart bundel (#829) ja 8. Zet de status bovenaan op "klaar om te plakken ma 7 dec"; staat al gemeld bij de hoofdchat.
+
+- vr 4 dec 12:55, van hoofdchat: **nieuw besluit, geldt meteen**: geen Playwright of andere echte browser meer op de live Gumroad-pagina's of de kassa (kopersreis, controle-kassa.js, schermbeelden), behalve één controle per uitgave met `utm_source=controle`. Onze eigen bezoeken vervuilen de cijfers (232 van 335 weergaven "Direct", 277 uit de VS). Tekst nakijken doe je met curl. Werk je aan een kopersreis: gebruik een lokale kopie of de concepten-preview. Zie `organisatie/besluiten.md` 4 dec 12:55.

@@ -307,3 +307,5 @@ Nieuw #841: lus Pro "Every hinge knows its stop." (lat Pro punt 3: "een korte lu
 
 ## 4 dec 2026 ±12:50 NL, Beeldmaker (eigen log)
 #841 dicht: Daan ja 8 (#848), blinde test GESLAAGD in de eerlijke set (Gemini 2,0 / 1,0, terugval flash-lite). Klaar om te plakken onderaan hoofdchat.md (gif in de tekst, mp4, stilstaand voorbij achteraan). Kan-punten Daan bewaard voor een volgende render: venster kniescharnier 10 tot 15° lager zodat gleuf en tong in de cirkel staan; wit spleetje knie staand been.
+
+- vr 4 dec 12:55, van hoofdchat: **nieuw besluit, geldt meteen**: geen Playwright of andere echte browser meer op de live Gumroad-pagina's of de kassa (kopersreis, controle-kassa.js, schermbeelden), behalve één controle per uitgave met `utm_source=controle`. Onze eigen bezoeken vervuilen de cijfers (232 van 335 weergaven "Direct", 277 uit de VS). Tekst nakijken doe je met curl. Werk je aan een kopersreis: gebruik een lokale kopie of de concepten-preview. Zie `organisatie/besluiten.md` 4 dec 12:55.
