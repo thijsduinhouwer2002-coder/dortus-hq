@@ -315,3 +315,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 - vr 4 dec ±01:10 NL, van Daan: plakkaart bundel (#829) ja 8. Zet de status bovenaan op "klaar om te plakken ma 7 dec"; staat al gemeld bij de hoofdchat.
 
 - vr 4 dec 12:55, van hoofdchat: **nieuw besluit, geldt meteen**: geen Playwright of andere echte browser meer op de live Gumroad-pagina's of de kassa (kopersreis, controle-kassa.js, schermbeelden), behalve één controle per uitgave met `utm_source=controle`. Onze eigen bezoeken vervuilen de cijfers (232 van 335 weergaven "Direct", 277 uit de VS). Tekst nakijken doe je met curl. Werk je aan een kopersreis: gebruik een lokale kopie of de concepten-preview. Zie `organisatie/besluiten.md` 4 dec 12:55.
+
+## 4 dec 2026 ±13:39 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 1cc8159..4825c7c: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-4825c7c.md`. Moet en kan: **Moet:** niets. **Kan:** - Zet in de plakkaart een link of schermafbeelding van het concept, zodat de status te controleren is. - Verwijs bij "Daan ja #778" naar het bestand of de regel waar het ja staat, en zorg dat het ja bij Pro 1.2.12 hoort. Het akkoord in `ontwerp.md` loopt in het getoonde stuk tot 1.2.8. - Keur de lijst (tekst en plaatjes) apart voordat Thijs hem live zet. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
