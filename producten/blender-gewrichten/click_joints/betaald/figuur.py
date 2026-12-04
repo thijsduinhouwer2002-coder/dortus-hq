@@ -129,12 +129,14 @@ def _snij(context, soort, stand, graden_vrij=0):
             inst.soort = oud_soort
 
 
-def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset"):
+def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset", soort_over=None):
     """Snijdt het actieve object op de 3D-cursor met het gewricht van dit preset en schrijft het record.
 
     graden_vrij > 0: eindstop van het scharnier op dat getal (stap 2, uit de rig). Geeft (ok, melding, delen);
     bij een weigering is de melding die van de onderliggende operator (die stond al in de statusbalk) of None."""
     _s, preset_naam, soort, stand = PER_SLEUTEL[sleutel]
+    if soort_over:  # 1.2.15 (#881): een heup als scharnier als er geen bewegende kogel past (rig.py, heup_scharnier)
+        soort, stand = soort_over
     naam = naam or preset_naam
     bron = context.active_object
     oude = lees(bron)
