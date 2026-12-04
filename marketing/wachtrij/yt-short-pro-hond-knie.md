@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "How far will this dog's knee bend?" (houten speelgoedhond, echte klik Figure from rig, achterknie van opzij tot de stop uit de rig en rood voorbij, hout en draf-pose, eindbeeld $19 met dortus.com/yt)
 
-- status: in nakeuring (Daan #863, alleen 1,8 tot 2,3 s; r2 Regisseur vr 4 dec ±16:45 na moet 1 van #857: gele klikrand van 'More bones' naar 'Figure from rig', beelden 58 tot 64, de echte muis staat er vanaf beeld 61 op, klik tussen 64 en 66). Voorstel za 12 dec 21:00 (Pro-plek), $19. Verkleinen met crf 26 zoals 61 tot 65.
+- status: klaar om te plaatsen (Daan ja 8/8/8 in nakeuring #863, vr 4 dec; r2 na #857: gele klikrand op 'Figure from rig'). Voorstel za 12 dec 21:00 (Pro-plek), $19. Verkleinen met crf 26 zoals 61 tot 65.
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro

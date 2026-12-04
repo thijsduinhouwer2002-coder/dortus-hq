@@ -1,0 +1,46 @@
+{
+ "duur": 21.2,
+ "tijdlijn": [
+  {
+   "stuk": "hook: gekleurde avatar in pose",
+   "van_opname": 19.333,
+   "film_van": 0.0,
+   "sec": 1.5
+  },
+  {
+   "stuk": "hoe: echte klik op Figure from rig, dan de lijst met gewrichten",
+   "van_opname": 2.4,
+   "film_van": 1.5,
+   "sec": 1.767
+  },
+  {
+   "stuk": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van_opname": 4.166,
+   "film_van": 3.267,
+   "sec": 3.333
+  },
+  {
+   "stuk": "lijst met gewrichten in het paneel (tussen Exploded view en de knie, echte tijd)",
+   "van_opname": 7.5,
+   "film_van": 6.6,
+   "sec": 1.467
+  },
+  {
+   "stuk": "rechterknie van opzij tot de stop, dan rood voorbij",
+   "van_opname": 8.966,
+   "film_van": 8.067,
+   "sec": 5.933
+  },
+  {
+   "stuk": "kleur en pose",
+   "van_opname": 16.633,
+   "film_van": 14.0,
+   "sec": 4.2
+  },
+  {
+   "stuk": "eindbeeld met prijs",
+   "film_van": 18.2,
+   "sec": 3.0
+  }
+ ]
+}

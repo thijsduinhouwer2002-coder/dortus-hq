@@ -62,16 +62,16 @@ def verloop_pro():
     arm.hide_set(False)
     geen_selectie()
     A["actief"](ob)                      # de robot is gekozen (oranje rand), zoals vóór de opname
-    midden = Vector((0.0, 0.0, 134.0))   # robot iets onder het midden: de hook staat bovenin
+    midden = Vector((0.0, 0.0, float(os.environ.get("CJ_MIDDEN_Z", "134"))))   # robot iets onder het midden: de hook staat bovenin (regisseur-67: avatar 300 mm)
     D = 600.0
     for _ in range(3):
-        zicht(g3, -40, 80.0, D, midden)
+        zicht(g3, float(os.environ.get("CJ_ZICHT", "-40")), 80.0, D, midden)
         herteken()
         yield 0.1
         h, hr = hoogte_px(g3, [ob])
         if h > 10:
             D = D * h / (float(os.environ.get("CJ_VULLING", "0.71")) * hr)   # regisseur-65: hond is breed, CJ_VULLING lager
-    zicht(g3, -40, 80.0, D, midden)
+    zicht(g3, float(os.environ.get("CJ_ZICHT", "-40")), 80.0, D, midden)
     film["metingen"]["afstand"] = round(D, 1)
     yield 0.3
 
@@ -223,7 +223,10 @@ def verloop_pro():
     # materialen: per deel een eigen kopie (voor deel voor deel kleur), eerst alles grijs
     for o in delen:
         o.rotation_mode = "QUATERNION"
-    if os.environ.get("CJ_FIGUUR") in ("tekenpop", "hond"):   # regisseur-63: houten tekenpop, hout en messing (figuur_tekenpop.py); regisseur-65: hond ook hout
+    if os.environ.get("CJ_FIGUUR") == "vroid":   # regisseur-67: VRoid-avatar, effen kleuren per materiaal (figuur_vroid.py)
+        import figuur_vroid as _VR
+        _VR.kleuren(delen)
+    elif os.environ.get("CJ_FIGUUR") in ("tekenpop", "hond"):   # regisseur-63: houten tekenpop, hout en messing (figuur_tekenpop.py); regisseur-65: hond ook hout
         import figuur_tekenpop as _TP
         _TP.materialen(delen)
     else:
@@ -273,6 +276,10 @@ def verloop_pro():
     if b is not None:
         bb = [b.matrix_world @ Vector(c) for c in b.bound_box]
         mid = sum(bb, Vector()) / 8.0
+        if os.environ.get("CJ8_KLIK_MEDIAAN") == "1":   # regisseur-67: dun onderbeen met voet, doosmidden viel naast het been
+            _ps = [b.matrix_world @ v.co for v in b.data.vertices]
+            _ps = [p_ for p_ in _ps if p_.z > min(q.z for q in _ps) + 0.35 * b.dimensions.z]   # boven de voet
+            mid = Vector(tuple(sorted(p_[i] for p_ in _ps)[len(_ps) // 2] for i in range(3)))
         pt = scherm_punt(mid)
         if pt is not None:
             yield from naar(pt[0], pt[1], 0.34)

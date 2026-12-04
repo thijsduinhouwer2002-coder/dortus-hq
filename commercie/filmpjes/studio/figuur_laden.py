@@ -547,6 +547,9 @@ def laad_figuur(keuze="robot", hoogte_mm=220.0, stijl=None, weg=(), armen=0.0):
     if keuze == "robot":
         import figuur_robot as R
         return R.laad_robot(hoogte_mm, stijl=stijl)
+    if keuze == "vroid":   # Regisseur 67 (#864): CC0 VRoid-avatar, glTF-import Bone Dir Temperance, 300 mm, Make watertight
+        import figuur_vroid as V
+        return V.laad_vroid(float(os.environ.get("CJ_VROID_MM", "300")))
     if keuze == "hond":   # Regisseur 65: gestileerde hond (figuur_hond.py), rig met upper_arm/forearm en thigh/shin
         import figuur_hond as H
         return H.laad_hond()

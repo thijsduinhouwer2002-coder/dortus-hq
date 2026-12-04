@@ -1,0 +1,286 @@
+{
+ "uitleg": "Regisseur 67 (vr 4 dec 2026 avond, #864): CONCEPT Pro-Short VRoid-avatar (AvatarSample_D, CC0). Echte klik Figure from rig (6 gewrichten), Exploded view, rechterknie tot de stop en rood voorbij, kleur per materiaal, pose, eindbeeld $19. Tijdelijk met kniegrens in de rig (zie LEESMIJ); niet voor keuring tot Pro de knie zonder grens naar achter buigt.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: gekleurde avatar in pose",
+   "van": "eind",
+   "van_plus": -1.5,
+   "sec": 1.5,
+   "muis_tot": 0,
+   "zoom": [
+    [
+     0,
+     540,
+     1000,
+     780
+    ],
+    [
+     1.5,
+     540,
+     990,
+     740
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Your VRoid avatar",
+      "as a poseable figure?"
+     ],
+     "g": 78,
+     "y": 210,
+     "geel": [
+      1
+     ],
+     "band": false
+    }
+   ]
+  },
+  {
+   "naam": "hoe: echte klik op Figure from rig, dan de lijst met gewrichten",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": -0.4,
+   "zoom": [
+    [
+     0,
+     860,
+     300,
+     560
+    ],
+    [
+     0.9,
+     860,
+     300,
+     560
+    ],
+    [
+     1.4,
+     860,
+     420,
+     620
+    ],
+    [
+     9.0,
+     860,
+     420,
+     620
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "One click:",
+      "Figure from rig"
+     ],
+     "g": 80,
+     "y": 1700,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "markering": [
+    {
+     "van": 0.4,
+     "tot": 0.62,
+     "box": [
+      711,
+      160,
+      1027,
+      206
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van": "expl",
+   "van_plus": -0.4,
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     450,
+     1000,
+     760
+    ],
+    [
+     3.0,
+     450,
+     1000,
+     720
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "7 separate parts,",
+      "made from the rig"
+     ],
+     "g": 76,
+     "y": 230,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "lijst met gewrichten in het paneel (tussen Exploded view en de knie, echte tijd)",
+   "van": "expl_eind",
+   "tot": "knie",
+   "tot_plus": 1.1,
+   "zoom": [
+    [
+     0,
+     800,
+     1480,
+     460
+    ],
+    [
+     9.0,
+     800,
+     1480,
+     460
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "6 joints in one go:",
+      "shoulders, elbows, knees"
+     ],
+     "g": 70,
+     "y": 250,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "rechterknie van opzij tot de stop, dan rood voorbij",
+   "van": "knie",
+   "van_plus": 1.1,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     420,
+     1100,
+     900
+    ],
+    [
+     0.8,
+     380,
+     1080,
+     640
+    ],
+    [
+     9.0,
+     380,
+     1080,
+     640
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.85,
+     "regels": [
+      "The knee stops",
+      "at 135\u00b0"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.85,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     540,
+     1000,
+     820
+    ],
+    [
+     2.0,
+     540,
+     1000,
+     790
+    ],
+    [
+     4.2,
+     540,
+     1000,
+     780
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ],
+     "band": false
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230,
+     "geel": [],
+     "band": false
+    }
+   ]
+  }
+ ]
+}

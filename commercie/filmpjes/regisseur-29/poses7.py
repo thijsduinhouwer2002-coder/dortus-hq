@@ -51,4 +51,9 @@ POSES = {
                   "Right shoulder": [((1, 0, 0), 12.0)], "Right elbow": 18.0,
                   "Left shoulder": [((1, 0, 0), -30.0)], "Left elbow": 45.0,
                   "Neck": [((0, 0, 1), 16.0), ((1, 0, 0), 6.0)]},
+    # regisseur-67 (#864): VRoid-avatar, na de draai kijkt ze naar -Y zoals de robot (rechts is -X). Armen iets omlaag
+    # uit de T-houding (schouders ±20 graden), rechterelleboog duidelijk gebogen, rechterknie naar achter (stap)
+    "avatar": {"Right shoulder": [((0, 1, 0), -18.0)], "Right elbow": 100.0,
+               "Left shoulder": [((0, 1, 0), 18.0)], "Left elbow": 30.0,
+               "Left knee": 65.0, "Right knee": 8.0},
 }
