@@ -17,9 +17,9 @@
 ## Lopende verkoop
 **Verkopen Pro:** 4 betaald totaal (GEZIEN Gumroad 4 dec, laatste do 3 dec 19:36). Click Cuts: 0.
 - Pro staat live op Gumroad, Superhive, itch.io, Blendkit, BOOTH; CGTrader wacht op de controle van Hyperwallet.
-- Click Cuts staat live op Gumroad en itch.io; Superhive in review.
+- Click Cuts staat live op Gumroad en itch.io; Superhive in review; Lite ingediend op extensions.blender.org (1 dec, nog 404). Eigenaar sinds 4 dec 20:40: Productbouwer (elke 3 uur), eerste klus #875: grootste gat aan de kant van de koper vinden en dichten.
 - Introprijs $12 tot zo 6 dec; ma 7 dec terug naar $19 (#824) en bundel live (geplande taak).
 
 ## Ritme
-- Agents: Bram, Daan, Beeldmaker, Regisseur, Verspreider elke 2 tot 3 uur; Meter 1x per dag; Roep (TikTok) 1x per dag. Geen open issue = geen run.
+- Agents: Daan elk uur (07:53 tot 23:53); Bram, Beeldmaker, Regisseur, Verspreider, Productbouwer (Click Cuts) elke 2 tot 3 uur; Meter 1x per dag; Roep (TikTok) 1x per dag. Geen open issue = geen run.
 - Hoofdchat: stille rondes; bericht aan Thijs alleen bij echte vooruitgang, plus dagrapport 21:30.
