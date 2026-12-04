@@ -24,7 +24,7 @@ Door de Verspreider, vr 4 dec 2026 ±13:30 NL (#789). Niets geplaatst. Keuring: 
 - **Tekst (Engels, plakken als antwoord onderaan de draad, met @Steve_marshall):**
 
 ```
-@Steve_marshall one way to stop guessing is to work out the scale instead of eyeballing it. The hole needs to be the pin diameter plus twice the clearance. So for a 6 mm pin with 0.2 mm clearance per side, the hole should be 6.4 mm: scale the cloned connector by 6.4 / 6 = 1.067 before you use it to cut the hole. If your version shows the size of the selection in the gizmo menu (see the "XYZ size panel" thread here), you can type the target size directly. Scaling the clone evenly also makes it a little longer, which is fine: the hole gets slightly deeper and leaves room for glue.
+@Steve_marshall until there's an option for it, one way to stop guessing is to work out the scale instead of eyeballing it. The hole needs to be the pin diameter plus twice the clearance. So for a 6 mm pin with 0.2 mm clearance per side, the hole should be 6.4 mm: scale the cloned connector by 6.4 / 6 = 1.067 before you use it to cut the hole. If your version shows the size of the selection in the gizmo menu (see the "XYZ size panel" thread here), you can type the target size directly. Scaling the clone evenly also makes it a little longer, which is fine: the hole gets slightly deeper and leaves room for glue.
 
 Which clearance is right depends on your printer and material, so print one small test first: a pin and a block with holes at 0.1, 0.2 and 0.3 mm, and use the one that slides in snug. Every printer is different.
 
