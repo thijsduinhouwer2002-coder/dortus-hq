@@ -166,17 +166,20 @@ def beeld(b):
     else:
         kop, regel, kl = f"Knee at {g:.0f}°", "Bend slider of the add-on.", CREME
     if g >= 15:
-        tekst_rond(d, p(bl["lbl_pose"]), f"{g:.0f}°", tekst(44, "Bold"), ROOD if g > STOP + 0.5 else GOUD)
+        # donkere rand om het getal (Daan #843 kan 4): rood op de tan boog leest anders slecht
+        d.text(p(bl["lbl_pose"]), f"{g:.0f}°", font=tekst(44, "Bold"), fill=ROOD if g > STOP + 0.5 else GOUD,
+               anchor="mm", stroke_width=4, stroke_fill=(24, 14, 30))
     d.text((90, 800), kop, font=tekst(40, "Bold"), fill=kl)
     d.text((90, 856), regel, font=tekst(28), fill=ZACHT)
     return bg.convert("RGB")
 
 
 # ---- volgorde: omhoog, wachten op de stop, voorbij (rood), terug, omlaag, wachten
+# stop en 135° elk ±1,4 s stil (Daan #843 kan 2: dat is de boodschap)
 onder = [b for b in beeldjes if b["pose"] < STOP - 0.5]
 voorbij = [b for b in beeldjes if b["pose"] > STOP + 0.5]
 assert stopb is not ref or not os.environ.get("LUS_STRENG"), "geen beeldje net onder de stop"
-volg = onder + [stopb] * 10 + voorbij[:-1] + [voorbij[-1]] * 10 + voorbij[-2::-1] + [stopb] * 5 + onder[::-1] + [onder[0]] * 8 \
+volg = onder + [stopb] * 17 + voorbij[:-1] + [voorbij[-1]] * 17 + voorbij[-2::-1] + [stopb] * 5 + onder[::-1] + [onder[0]] * 8 \
     if voorbij else onder + [stopb] * 14 + onder[::-1] + [onder[0]] * 8
 tmp = os.path.join(UIT, "_frames")
 shutil.rmtree(tmp, ignore_errors=True)
@@ -194,8 +197,8 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                 os.path.join(UIT, "knie-lus.mp4")], check=True)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "%04d.png"),
-                "-vf", "scale=960:540:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];"
-                       "[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle", "-loop", "0",
+                "-vf", "scale=960:540:flags=lanczos,split[a][b];[a]palettegen=max_colors=192:stats_mode=diff[p];"
+                       "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", "-loop", "0",
                 os.path.join(UIT, "knie-lus.gif")], check=True)
 json.dump({"fps": FPS, "beeldjes": len(volg), "seconden": round(len(volg) / FPS, 2), "stop_graden": STOP,
            "delen": DELEN, "gewrichten": GEW,
