@@ -212,3 +212,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 4 dec 2026 ±23:47 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 1893929..ace50af: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-ace50af.md`. Moet en kan: **Moet:** geen. **Kan, en ten minste het eerste en tweede punt vóór uitbrengen van 1.2.15:** - Zoek uit waarom AvatarSample_E na ±30 minuten nog bezig was. Is dat deze nieuwe code, dan is het een blokkade voor uitbrengen. - Voeg een e2e-run-id toe, en een toets voor `benen_los` en `heup_scharnier` die in de echte Blender draait. - Haal de tegenspraak weg tussen `architectuur.md` (300 mm: linkerheup) en de proef en KAART (beide heupen weg). Maak de percentages gelijk (35%). - Zet `cj_kruis_z` en `cj_benen_los` terug bij elk begin van Figure from rig, zodat een tweede figuur geen oude waarde erf Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 4 dec 2026 23:59 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+3 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
