@@ -1,7 +1,7 @@
 # Plakkaart itch.io: Click Cuts 1.1.15 (betaald) (Bram, vr 4 dec 2026, issue #827)
 
 **Voor:** hoofdchat, in het itch.io-account van Thijs (staat al: https://thijs-dortus.itch.io , uitbetaling ingesteld voor Pro, GEZIEN in #827). Eén nieuwe projectpagina, zelfde werkwijze als Pro (`producten/blender-gewrichten/winkel/plak-itchio.md`, Daan ja 8 #772).
-**Status:** wacht op Daan (keur-issue in #827) en de blinde test van de omslag (set `click-cuts-itchio-omslag`). Na beide: klaar om te plakken, gemeld onderaan `berichten/hoofdchat.md`.
+**Status:** omslag GESLAAGD in de blinde test, Gemini twee keer plek 1, gemiddeld 1,0 (`organisatie/blindtest/uitslag/click-cuts-itchio-omslag-2026-12-04-0616.md`, GEZIEN). Wacht op Daan (#839). Na zijn ja: klaar om te plakken, gemeld onderaan `berichten/hoofdchat.md`.
 
 **Waarom (geld):** op itch.io verkopen al twee betaalde splitsers voor 3D-print: BedSplit ($22, "Split Models for 3D Printing with Dovetail Keys & Dowels") en PrintForge Split & Pin ($15, "Split a model that's too large for your printer bed") (GEZIEN, curl 4 dec op `mendbox.itch.io` en `itch.io/search?q=blender+split+3d+print`). Click Joints Pro staat er sinds 3 dec in dezelfde tag `3d-printing` (GEZIEN, curl 4 dec). Click Cuts heeft nog 0 verkopen (GEZIEN Meter, `commercie/geplaatst.md` 3 dec 19:57). Per verkoop van $19 houden wij ongeveer $16,25 over, met de sale van $11,97 ongeveer $10 (GOK: min 10% itch.io, min $0,30 en 2,9% betaalkosten, zoals op de Pro-kaart).
 
