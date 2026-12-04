@@ -111,3 +111,18 @@ SV_PEN_OP=15 SV_STUK=6 SV_BUUR=10 SV_LEEG=0 SV_N_GAT=1 SV_RAND=16 SV_F=14 SV_BUU
 KT_X=1600 KT_B=700 MG_CX=0.725 DP_Y0=300 DP_GAT=1835,870 python3 bron/tekst_dpen_paard.py paard.png dpen-r2-paard.json macro.png dpen-r2-macro.json beelden <fonts> ../../producten/blender-splitser/merk/icoon.svg
 ```
 Blinde test: set `organisatie/blindtest/sets/click-cuts-galerij-dpen-r2.json`.
+
+## Beeld "Ready for your slicer" (`beelden/bed-*`, 4 dec 2026, issue #830)
+Waarom: gat 2 uit de lat ("Delen plat leggen", Cleave doet het) en 1.1.15 (één 3MF met alle stukken op de bedden, #729) stonden in de add-on maar in geen enkel beeld. Wens van Gemini bij de D-pen: het hele model erbij voor context.
+
+**Model:** Horse Statue 01 van Poly Haven, [polyhaven.com/a/horse_statue_01](https://polyhaven.com/a/horse_statue_01), licentie CC0. Geen AI-beeld. Render, geen foto van een print.
+
+**Echt uit de add-on (zip van main, 1.1.15):** Split to fit met Bambu Lab A1, dan Export met 3MF, "One file, laid out on beds" en "Lay parts flat" aan. `bron/bed.py` leest het geschreven `Horse_parts.3mf` terug en zet elk deel neer zoals het in het bestand staat. Uitkomst (GEZIEN, `beelden/bed.json`): 12 stukken plus 2 pennenplaten (`pins_5mm_x45`, `dpins_5mm_x6`) op 7 bedden, elk deel binnen het bruikbare deel van zijn bed (`alle_binnen_bed: true`). Alleen voor het beeld: de add-on zet de bedden in het bestand naast elkaar in X; hier staan ze in rijen van 3, elk bed met precies zijn eigen delen op hun plek. Kleuren per stuk van de add-on, pennenplaat goud. Links het hele paard op 0,75 schaal.
+
+Maken (Blender 5.3.0, Cycles 64 samples, lokaal in de sessie):
+```
+BD_PAARD_DRAAI=-0.5 BD_RIJ=1.45 BD_KOLOM=3 BD_PAARD_SCHAAL=0.75 BD_PAARD_X=200 BD_LICHT=1.8 BD_KANTEL=2.2 BD_X0=0.41 BD_Y0=0.10 \
+  blender -b --factory-startup --python bron/bed.py -- ../cuts-hoofdbeeld/bron/hoofdbeeld.py <click_cuts.zip> <modelmap horse_statue_01> render.png beelden/bed.json 64 100
+python3 bron/tekst_bed.py render.png beelden/bed.json beelden <fontmap met Bricolage.ttf en Inter.ttf> ../../producten/blender-splitser/merk/icoon.svg
+```
+Blinde test: set `organisatie/blindtest/sets/click-cuts-galerij-bed.json`, tegen Cleave (hun beeld met de delen plat neergelegd), Split 3D Print en SnapSplit.
