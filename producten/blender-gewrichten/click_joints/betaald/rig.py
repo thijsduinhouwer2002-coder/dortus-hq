@@ -798,19 +798,54 @@ def lid_punt(punt, kop, staart, lengte):
     return punt + richting * max(0.5 * rest, 0.25 * lengte)
 
 
-def noem_lid(context, doel, nieuw, punt, kop, staart, sleutel, naam):
-    """#858: zet cj_lid op de twee delen van een geslaagde snede (zie LID_ONDER). Het deel voorbij het gewricht is het
-    deel waar lid_punt in ligt; ligt het in geen van beide (heel dun lid), dan het deel waarvan het midden het verst
-    langs het bot ligt."""
+def bot_punten(arm, pb, punt):
+    """#879: punten die zeker aan de kant van het lid liggen (het midden van elk bot eronder: hoofd, hand, vingers,
+    voet; zonder botten eronder het verre deel van het bot zelf) en punten die zeker aan de kant van de romp liggen (het midden van de twee
+    botten erboven). Bij een kogel ligt het midden van de kogel diep in de kom, dus punten dicht bij de snede zeggen
+    niets; daarom tellen de botten eronder en erboven mee."""
+    mw = arm.matrix_world
+    kop, staart = mw @ pb.head, mw @ pb.tail
+    rest = (staart - kop).normalized().dot(staart - punt)
+    voorbij = [mw @ ((b.head + b.tail) / 2) for b in pb.children_recursive]
+    if not voorbij and rest > 0:
+        # Alleen zonder botten eronder het verre deel van het bot zelf: na glTF-import wijst een bot recht omhoog,
+        # bij een scheenbeen dus terug naar de dij (gezien in toetsen_rig_omhoog.py: de romp heette "right shin").
+        voorbij = [punt + (staart - punt) * f for f in (0.6, 0.8, 0.95)]
+    erboven, b = [], pb.parent
+    for _ in range(2):
+        if b is None:
+            break
+        erboven.append(mw @ ((b.head + b.tail) / 2))
+        b = b.parent
+    return voorbij, erboven
+
+
+def noem_lid(context, doel, nieuw, punt, kop, staart, sleutel, naam, botten=None):
+    """#858: zet cj_lid op de twee delen van een geslaagde snede (zie LID_ONDER). #879: het deel voorbij het gewricht is
+    het deel waarin de meeste punten van de botten onder het gewricht liggen min die van de botten erboven (botten =
+    bot_punten). Geeft dat geen winnaar, dan zoals in #858: het deel waar lid_punt in ligt, en anders het deel waarvan
+    het midden het verst langs het bot ligt. Op de VRoid-avatar lag lid_punt bij een kogel (nek, schouders) in de romp,
+    zodat het hoofd "body" heette en de romp "head"."""
     delen = [d for d in nieuw or [] if d.type == "MESH" and d.get("cj_deel") in ("A", "B")]
     lengte = (staart - kop).length
     if len(delen) != 2 or lengte < 1e-9:
         return
     oud = doel.get("cj_lid", "body") if doel is not None else "body"
-    p = lid_punt(punt, kop, staart, lengte)
-    raak = deel_met(context, delen, p)
-    ver = delen.index(raak) if raak is not None else ver_langs([kader_midden(d) for d in delen], punt,
-                                                               (staart - kop).normalized())
+    ver = None
+    if botten is not None:
+        score = [0, 0]
+        for punten, teken in ((botten[0], 1), (botten[1], -1)):
+            for q in punten:
+                raak = deel_met(context, delen, q)
+                if raak is not None:
+                    score[delen.index(raak)] += teken
+        if score[0] != score[1]:
+            ver = 0 if score[0] > score[1] else 1
+    if ver is None:
+        p = lid_punt(punt, kop, staart, lengte)
+        raak = deel_met(context, delen, p)
+        ver = delen.index(raak) if raak is not None else ver_langs([kader_midden(d) for d in delen], punt,
+                                                                   (staart - kop).normalized())
     delen[1 - ver]["cj_lid"] = oud
     delen[ver]["cj_lid"] = lid_naam(sleutel, naam) or oud
 
@@ -824,7 +859,10 @@ def noem_delen(objecten, fig):
     for i, o in enumerate(delen):
         o.name = f"cj_naam_{i}"
     for o in delen:
-        nieuw = f"{basis} {o['cj_lid']}"
+        lid = o["cj_lid"]
+        if lid.lower() == basis.lower():
+            lid = "torso"  # #879: VRoid noemt het mesh "Body"; dan "Body torso" in plaats van "Body body"
+        nieuw = f"{basis} {lid}"
         o.name = nieuw
         if o.data is not None and o.data.users == 1:
             o.data.name = nieuw
@@ -877,7 +915,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         try:
             return self._uit_rig(context)
         finally:
-            inst.as_bron = oud_as
+            if inst.as_bron != oud_as:
+                inst.as_bron = oud_as
 
     def _uit_rig(self, context):
         from . import figuur
@@ -1091,7 +1130,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if ok:
                 gelukt.append(naam)
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
-                         arm.matrix_world @ pb.tail, sleutel, naam)
+                         arm.matrix_world @ pb.tail, sleutel, naam, bot_punten(arm, pb, m.to_translation()))
             else:
                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")

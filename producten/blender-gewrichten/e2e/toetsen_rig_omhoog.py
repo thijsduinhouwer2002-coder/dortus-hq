@@ -37,7 +37,7 @@ def mod(naam):
     return importlib.import_module(f"bl_ext.user_default.click_joints.{naam}")
 
 
-def figuur(B=90.0, tenen=True):
+def figuur(B=90.0, tenen=True, nek=False):
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
     for a in list(bpy.data.armatures):
@@ -54,6 +54,10 @@ def figuur(B=90.0, tenen=True):
     for s in (-1, 1):
         bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=6, radius2=6, depth=75,
                               matrix=Matrix.Translation((s * 55, 0, B + 55)) @ Matrix.Rotation(math.radians(90), 4, "Y"))
+    if nek:  # #879: nek en hoofd, zodat er kogels bij nek en schouders zijn, zoals bij de VRoid-avatar
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=7, radius2=7, depth=16,
+                              matrix=Matrix.Translation((0, 0, B + 70)))
+        bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((0, 0, B + 90)) @ Matrix.Diagonal((26, 24, 26, 1)))
     me = bpy.data.meshes.new("o")
     bm.to_mesh(me)
     bm.free()
@@ -81,13 +85,17 @@ def figuur(B=90.0, tenen=True):
             b.parent = ouder
         return b
 
+    romp = bot("chest", (0, 0, B + 40)) if nek else None
+    if nek:
+        hals = bot("neck", (0, 0, B + 64), romp)
+        bot("head", (0, 0, B + 82), hals)
     for k, s in (("L", 1), ("R", -1)):
         th = bot(f"thigh.{k}", (s * 10, 0, B - 2))
         sh = bot(f"shin.{k}", (s * 10, 0, kn), th)
         vo = bot(f"foot.{k}", (s * 10, 0, 4), sh)
         if tenen:
             bot(f"toe.{k}", (s * 10, 12, 1), vo)
-        ua = bot(f"upper_arm.{k}", (s * 24, 0, sch))
+        ua = bot(f"upper_arm.{k}", (s * 24, 0, sch), romp)
         fa = bot(f"forearm.{k}", (s * 55, 0, sch), ua)
         bot(f"hand.{k}", (s * 88, 0, sch), fa)
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -182,7 +190,43 @@ def main():
     ges = mod("gesloten")
     check(bool(delen) and all(ges.is_gesloten(o)[0] for o in delen), f"alle {len(delen)} delen gesloten")
     log(f"aantal gewrichten {len(per)} van {len(lijst)}")
+    namen_kogels()
     log(f"KLAAR {len(FOUT)} FOUT")
+
+
+def namen_kogels():
+    """#879 (keuring Daan, moet 2): dezelfde figuur met nek en hoofd. Elk deel heet naar het bot dat erin zit, ook bij
+    de kogels van nek en schouders. Op AvatarSample_D heette het hoofd "body", de romp "right upper arm" en de
+    bovenarmen andersom. Het deel moet het midden van zijn bot bevatten; de romp heet "body" (figuur "avatar")."""
+    rig = mod("betaald.rig")
+    _mesh, arm = figuur(nek=True)
+    log(f"nek-figuur, gewrichten in de rig: {[x[2] for x in rig.gewrichten(arm)]}")
+    try:
+        r = bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        r = {f"fout {e}"}
+    fig = mod("betaald.figuur")
+    per = {x["naam"]: x for x in fig.figuur_gewrichten(bpy.context.scene.objects, "avatar")}
+    delen = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == "avatar" and o.visible_get()
+             and o.type == "MESH" and o.get("cj_deel")]
+    log(f"nek-figuur: {r}, gewrichten {sorted(per)}, delen {sorted(o.name for o in delen)}")
+    B = 90.0
+    # (naam van het gewricht, naam van het deel, punt midden in het bot dat in dat deel hoort)
+    eisen = [("Neck", "avatar head", (0, 0, B + 90)), ("Left shoulder", "avatar left upper arm", (40, 0, B + 55)),
+             ("Right shoulder", "avatar right upper arm", (-40, 0, B + 55)),
+             ("Left elbow", "avatar left forearm", (72, 0, B + 55)),
+             ("Right elbow", "avatar right forearm", (-72, 0, B + 55))]
+    kogels = 0
+    for gewricht, deel, punt in eisen:
+        if gewricht not in per:
+            log(f"nek-figuur: {gewricht} niet geplaatst, naam niet te toetsen")
+            continue
+        kogels += gewricht in ("Neck", "Left shoulder", "Right shoulder")
+        raak = rig.deel_met(bpy.context, delen, Vector(punt))
+        check(raak is not None and raak.name == deel, f"nek-figuur: {deel} bevat zijn bot ({getattr(raak, 'name', None)})")
+    raak = rig.deel_met(bpy.context, delen, Vector((0, 0, B + 30)))
+    check(raak is not None and raak.name == "avatar body", f"nek-figuur: romp heet 'avatar body' ({getattr(raak, 'name', None)})")
+    check(kogels >= (2 if bpy.app.version < (4, 5, 0) else 3), f"nek-figuur: {kogels} kogels bij nek en schouders geplaatst")
 
 
 main()

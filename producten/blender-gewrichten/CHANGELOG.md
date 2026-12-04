@@ -13,6 +13,7 @@ Write each line from the user's side, at most 5 lines per version.
 ### Fixed
 - Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump: holes are closed first, and if the copy still comes out much smaller than your model, it says so and keeps your model as it was.
 - Make watertight on a large model (like a life-size character) no longer runs Blender out of memory, also in Blender 4.2 LTS: the voxel size grows to fit, and the message says which size it used.
+- A knee joint on a figure with separate toes (for example Blender's Human Base Meshes) no longer leaves small loose pieces of the toes in the body part. The whole foot stays with the lower leg.
 
 ## 0.1.2 (2026-11-26)
 

@@ -2,6 +2,8 @@
 
 **Weekdoel (Dortus 2.0, vr 4 tot di 8 dec, hoofdchat):** de avatar-lijn live (Pro-versie met de VRoid-reparatie, dortus.com/avatar/, hoofdbeeld, Short, mails aan avatarmakers, BOOTH JP). Maat: eerste verkoop via `utm_medium=avatar`. Zie `organisatie/bord.md`.
 
+**Pro 1.2.14 klaargezet (#874, vr 4 dec ±22:00 NL):** deelnamen bij kogels gerepareerd (#879: op AvatarSample_D nu alle 8 delen goed, "Body head", "Body torso", GEZIEN), en tak `claude/blender-419` (1.2.10 tot 1.2.12, live) op main gezet: die ontbrak, een 1.2.14 van main had live fixes weggehaald. Plakkaart `winkel/plak-1.2.14.md`, inhoud-hash `2ade9c8e...`. Wacht op e2e van de push en nakeuring Daan.
+
 **Weekdoel (30 nov tot 6 dec, hoofdmanager ma 30 nov 09:40):** bereik naar geld. (1) Gratis Click Joints op Extensions van 473 naar 600 downloads (GEZIEN 473 ma 08:50). (2) 3 nieuwe betaalde Pro-verkopen (totaal nu 2, GEZIEN). (3) Elke klik op een koopknop gemeten (#624). Alles wat geen download of verkoop dichterbij brengt, wacht.
 
 **Blendkit LIVE, gratis en Pro (#767, vr 4 dec 02:10 NL):** beide pagina's validated en openbaar (GEZIEN, publieke asset-API en zoek-API). Pro: Paid $19, https://www.blendkit.com/asset-gallery-detail/aaa840a4-2f22-4ee1-932f-9ec8439f4ee2/ (vast basis-id; fb0fe19a is alleen versie 1.2.12 en stuurt door). Vr 4 dec 04:10: link op de gratis pagina nog niet geplakt (GEZIEN); plakkaart wijst nu naar het vaste adres. Gratis: https://www.blendkit.com/asset-gallery-detail/68a1de8c-9c32-4df5-90c2-cb444d64cab8/. Eerdere runs keken naar het concept-id (assetBaseId) en zagen 404. Klaar om te plakken: Pro-link op de gratis pagina naar Blendkit Pro (`winkel/plak-blendkit-pro.md`, Daarna). Volgende Pro-versie: beoordelingsregel ook naar Blendkit.

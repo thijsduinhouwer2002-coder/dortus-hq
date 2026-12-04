@@ -34,6 +34,7 @@ from . import scharnier_kleur
 from . import scharnier_neus as neus
 from . import scharnier_vorm as vorm
 from . import scharnier_zwaai as zwaai
+from . import verlies
 
 # Run 28 koos voor Exact (4.2) de gratis bereid, omdat het diepe omhulsel daar het andere onderbeen kwijtraakte. Dat
 # omhulsel sneed zichzelf (zie omhulsel.py). Proef 23 nov met de schone voxelvorm en het diepe omhulsel in 4.2 (run
@@ -58,11 +59,84 @@ def kijk_en_omhoog(context, kijk=None, omhoog=None):
     return (rv3d.view_rotation @ Vector((0, 0, -1))).normalized(), rv3d.view_rotation @ Vector((0, 1, 0))
 
 
-def assen(context, inst, kijk=None, omhoog=None, omdraaien=False, bvh=None, u=1.0):
+def lid_naar_buiten(punt, h, buig, lid, bm):
+    """Pro 1.2.12 (melding Regisseur 29 nov): bij de knop van een figuurpreset (Knee, Elbow, Ankle) met as-bron View
+    direction moet deel B het eind van het lid zijn (onderbeen, onderarm, voet), net als bij de kogel sinds 1.2.10.
+    De lidas kwam uit de cursor-Z of uit lid_uit_vorm, met een toevallig teken; wees hij naar het lijf, dan werd deel
+    B het hele lijf en draaide de schuif Bend het lijf om de knie. Hier: is de kant van +L groter (kant_maat), dan L
+    en H samen omdraaien. De buigkant blijft dezelfde (het frame H, buigkant, L blijft rechtshandig), dus de knie buigt
+    naar dezelfde kant; alleen welk deel A en welk deel B is wisselt. Geeft (H, buigkant, L, omgedraaid)."""
+    if bm is None:
+        return h, buig, lid, False
+    plus, min_ = kant_maat(bm, punt, lid)
+    if plus is None or plus <= min_:
+        return h, buig, lid, False
+    return -Vector(h), Vector(buig), -Vector(lid), True
+
+
+def kant_maat(bm, punt, lid):
+    """(oppervlak aan de kant van +L, oppervlak aan de kant van -L) van het stuk huid dat vanaf de doorsnede bij punt
+    aan elkaar vastzit, of (None, None). Het vlak door punt loodrecht op L knipt de huid; de vlakken die het vlak
+    kruisen en vastzitten aan het kruisende vlak het dichtst bij punt zijn de ring rond het lid. Vanaf die ring tellen
+    we per kant het oppervlak van de vlakken die via randen aan elkaar vastzitten zonder het vlak te kruisen. Bij een
+    knie is dat aan de ene kant onderbeen en voet, aan de andere kant al het andere (het andere been hangt via de
+    heup aan het lijf). Het vlak knipt alleen: een ander lid dat het vlak ook kruist, zit niet aan deze ring vast."""
+    import numpy as np
+    n = len(bm.verts)
+    if n == 0 or not bm.faces:
+        return None, None
+    bm.verts.ensure_lookup_table()
+    bm.faces.ensure_lookup_table()
+    co = np.empty((n, 3), dtype=np.float64)
+    for i, v in enumerate(bm.verts):
+        co[i] = v.co
+    zijde = np.sign((co - np.array(punt)) @ np.array(Vector(lid).normalized()))
+    zijde[zijde == 0] = 1.0
+    P = Vector(punt)
+    kruis = []
+    for f in bm.faces:
+        z = {zijde[v.index] for v in f.verts}
+        if len(z) == 2:
+            kruis.append(f)
+    if not kruis:
+        return None, None
+    begin = min(kruis, key=lambda f: (f.calc_center_median() - P).length)
+    ring, rij, gezien = [], [begin], {begin.index}
+    while rij:  # de ring: kruisende vlakken die aan elkaar vastzitten
+        f = rij.pop()
+        ring.append(f)
+        for e in f.edges:
+            for g in e.link_faces:
+                if g.index not in gezien and len({zijde[v.index] for v in g.verts}) == 2:
+                    gezien.add(g.index)
+                    rij.append(g)
+    maat = {}
+    for teken in (1.0, -1.0):
+        rij, bekend, opp = [], set(), 0.0
+        for f in ring:
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in bekend and all(zijde[v.index] == teken for v in g.verts):
+                        bekend.add(g.index)
+                        rij.append(g)
+        while rij:
+            f = rij.pop()
+            opp += f.calc_area()
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in bekend and all(zijde[v.index] == teken for v in g.verts):
+                        bekend.add(g.index)
+                        rij.append(g)
+        maat[teken] = opp
+    return maat[1.0], maat[-1.0]
+
+
+def assen(context, inst, kijk=None, omhoog=None, omdraaien=False, bvh=None, u=1.0, bm=None):
     """(punt, H, buigkant, L, as-bron, terugval, bijgesteld) of None als de kijkrichting te dicht bij de lidas ligt.
 
     Pro 1.2.7: met bvh en as-bron View direction eerst cursor_lid.bijstellen (Shift + rechtsklik: cursor op de
-    huid, Z naar de kijker). bijgesteld is dan een korte uitleg voor de melding, anders een lege tekst."""
+    huid, Z naar de kijker). bijgesteld is dan een korte uitleg voor de melding, anders een lege tekst.
+    Pro 1.2.12: bm (de huid) alleen bij de knop van een figuurpreset, zie lid_naar_buiten."""
     cursor = context.scene.cursor
     m = cursor.matrix
     lid = m.col[2].xyz.normalized()
@@ -74,7 +148,10 @@ def assen(context, inst, kijk=None, omhoog=None, omdraaien=False, bvh=None, u=1.
             if bvh is not None:
                 punt, lid, wat = cursor_lid.bijstellen(bvh, punt, lid, ko[0], u)
             uit = vorm.scharnier_assen(lid, kijk=ko[0], omhoog=ko[1], omdraaien=omdraaien)
-            return None if uit is None else (punt,) + uit[:3] + ("KIJK", False, wat)
+            if uit is None:
+                return None
+            h, buig, lid = lid_naar_buiten(punt, *uit[:3], bm)[:3]
+            return (punt, h, buig, lid) + ("KIJK", False, wat)
     uit = vorm.scharnier_assen(lid, cursor_x=m.col[0].xyz, cursor_y=m.col[1].xyz, omdraaien=omdraaien)
     return (punt,) + uit[:3] + ("CURSOR", inst.as_bron == "KIJK", "")
 
@@ -119,9 +196,11 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
             bm.to_mesh(me)
         bvh = BVHTree.FromBMesh(bm)
-        bm.free()
+        from . import kogel_huid
+        preset = kogel_huid.PRESET[0]  # 1.2.12: alleen de knop van een figuurpreset (lid_naar_buiten)
         uit = assen(context, inst, kijk=self.kijk_richting, omhoog=self.kijk_omhoog, omdraaien=self.flip_bend,
-                    bvh=bvh, u=u)
+                    bvh=bvh, u=u, bm=bm if preset else None)
+        bm.free()
         if uit is None:
             bpy.data.meshes.remove(me)
             self.report({"WARNING"}, vorm.KIJK_LANGS)
@@ -226,6 +305,18 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 self.report({"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                        f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
                 return {"CANCELLED"}
+        # 1.2.12 (melding Beeldmaker): verdween ver van het gewricht een stuk van het figuur (een scharnieras langs
+        # het lijf zonder omhulsel H), dan opnieuw met H (een_lid_diep.ALTIJD_H, zoals het vangnet van rig.py).
+        # Lukt dat niet, dan de snede zoals voor 1.2.12 (nooit slechter dan nu live). Zie verlies.py.
+        if not verlies.ZONDER[0] and solver != "EXACT":
+            weg = verlies.kwijt(deel_a, deel_b, me_bron, punt, verlies.straal(maat, vorm.snede_reik(maat)), u)
+            if verlies.te_veel(*weg):
+                ruim_op(hulp)
+                bpy.data.meshes.remove(me_bron)
+                if verlies.MET_H[0]:  # ook met H een stuk kwijt: de aanroeper valt terug op de oude snede
+                    return {"CANCELLED"}
+                verlies.LAATST[0] = weg
+                return verlies.opnieuw(self, context)
         bpy.data.meshes.remove(me_bron)
         if eps:
             frame = frame_i
@@ -291,10 +382,16 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         melding = f"{kop}. {beweeg.tekst(voor, maat['stand'])}."
         if beweeg.geen_stop(voor):
             melding = f"{kop}, but no end stop was found. Check the shape near the joint."
+        terug = verlies.ZONDER[0]  # 1.2.12 (keuring Daan #506): de oude snede na een verlies, nooit stil
+        if terug:
+            melding = f"{melding} {verlies.MELD_TERUG}"
         for deel in (deel_a, deel_b):
             deel["cj_melding"] = melding
+            if terug:
+                deel["cj_verlies"] = list(verlies.LAATST[0])
         extra = f" Cursor on the surface: {bijgesteld}." if bijgesteld else ""  # 1.2.7, cursor_lid.py
-        self.report({"WARNING"} if beweeg.geen_stop(voor) else {"INFO"}, f"{melding}{extra} {gegevens['cj_duur_s']} s.")
+        self.report({"WARNING"} if beweeg.geen_stop(voor) or terug else {"INFO"},
+                    f"{melding}{extra} {gegevens['cj_duur_s']} s.")
         return {"FINISHED"}
 
 
