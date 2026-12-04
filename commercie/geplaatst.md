@@ -235,3 +235,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - do 3 dec 23:10 hoofdchat: Pro-Short introweek (Regisseur 61, Daan ja #826) ingepland vr 4 dec 15:00, https://youtube.com/shorts/2uR748TaQ1A, titel met datum.
 - vr 4 dec 02:15 (Bram #767, GEZIEN door hem via de asset-API): **BlenderKit live: Click Joints Pro (Paid $19) en gratis Click Joints**, beide validated. Pro https://www.blendkit.com/asset-gallery-detail/fb0fe19a-4159-4f46-9620-7528c3351963/ , gratis https://www.blendkit.com/asset-gallery-detail/68a1de8c-9c32-4df5-90c2-cb444d64cab8/
 - vr 4 dec 03:10 hoofdchat: Pro-Short enkels (Regisseur 62 r2, Daan ja #835) ingepland di 8 dec 21:00, https://youtube.com/shorts/ZdIBfrARKwc.
+- vr 4 dec 07:07 hoofdchat: Pro-Short tekenpop (Regisseur 63 r2, Daan ja #840) ingepland wo 9 dec 21:00, https://youtube.com/shorts/DsQa64zp9eA.

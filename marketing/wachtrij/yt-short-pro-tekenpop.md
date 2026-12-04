@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Want to 3D print a poseable mannequin?" (houten tekenpop, echte klik Figure from rig, knie tot de stop uit de rig en rood voorbij, hout en pose, eindbeeld $19 met dortus.com/yt)
 
-- status: wacht op nakeuring Daan (#840), r2 na #838 nee 7 (moet: kniestuk van opzij)
+- status: ingepland wo 9 dec 21:00, https://youtube.com/shorts/DsQa64zp9eA (hoofdchat 4 dec 07:07; Daan ja #840; verkleind crf 26; related 4-3l3MZZWPc).
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
