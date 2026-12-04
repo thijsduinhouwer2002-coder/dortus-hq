@@ -1,5 +1,21 @@
 # Stand van de Meter
 
+**vr 4 dec 2026, 08:55 NL, ochtend** (scorebord 07:43 UTC, run 47291426964)
+- Verkopen Pro: vandaag 0; gisteren 1 betaalde, de eerste sinds 26 nov: $12 met INTRO12 op do 3 dec 19:36, verwijzer de Gumroad-profielpagina, geen utm (GEZIEN, /sales). Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec) en Superhive 1 ($7,22, affiliate 26 nov); bruto Gumroad $31 (GEZIEN). Plus 2 makerscopieën. Click Cuts 0, CUTS12 0, CYBER25 0 (GEZIEN).
+- Opvallend: dortus.com donderdag 62 bezoeken, de beste dag sinds de meting (31 op Click Joints, 9 op /yt, 5 op /tt); verwijzers bing 7, youtube.com 2; land US 44 (GEZIEN, Amami). Kliks op kopen 1 (plek=boven), Click Cuts 1, gratis 1 (GEZIEN).
+- Trechter Blender naar Pro (#814): 22 weergaven met utm_source=blender op 1 tot 3 dec bij ±112 downloads in die dagen (19,6%, of 5,6% zonder 3 dec, toen Bram de nieuwe landing zelf testte: GOK hoeveel van de 18 van hem waren), 0 kliks op plek=blender-landing, 0 Gumroad-verkopen met utm blender of blender-extensions (GEZIEN). Gumroad-bezoeken en Superhive-kliks zijn niet te zien. Tabel hieronder.
+- Groeit: YouTube +438 op de oude filmpjes en de drie Shorts van donderdag samen 1.739 (KCJsdsBxYXU 1.076, K-OL 572, jxj 91) (GEZIEN, RSS, uitgerekend). Blender gratis 636 (+44 sinds gisteren, +214 in 7 dagen), Rollwright 87 (+16), Bison & Flex 65 (+2) (GEZIEN).
+- Groeit niet: TikTok 1.309 (13 dagen gelijk), Kit 0, Discord 2, Garmin gelijk, Gumroad gratis 0, Superhive 0 beoordelingen (GEZIEN).
+
+| Dag (NL) | Downloads Extensions (ochtend tot ochtend) | dortus.com met utm_source=blender | Kliks plek=blender-landing | Gumroad-verkopen utm blender(-extensions) | Superhive-kliks |
+|---|---|---|---|---|---|
+| ma 30 nov op di 1 dec | +21 | n.v.t. | n.v.t. | 0 | niet te zien |
+| di 1 dec | +29 | 2 (plus 1 met utm_source=addon) | knop nog niet live | 0 | niet te zien |
+| wo 2 dec | +43 | 2 | knop nog niet live | 0 | niet te zien |
+| do 3 dec | +40 | 18 (landing live ±18:55, eigen tests GOK) | 0 | 0 | niet te zien |
+
+Conclusie #814: gratis gebruikers komen wel aan (een paar per dag via de Website-knop), maar ze klikken niet door naar Pro: het lek zit op dortus.com tussen bezoek en koopknop, niet op Gumroad. Bron: Amami en Gumroad /sales (GEZIEN); de weergaven zijn paginaweergaven met querystring, geen unieke bezoekers.
+
 **do 3 dec 2026, 08:55 NL, ochtend** (scorebord 06:35 UTC, run 47050581305)
 - Verkopen Pro vandaag 0, totaal betaald 2: Gumroad 1 ($19, 22 nov, direct) en Superhive 1 (26 nov, $7,22, Superhive-affiliate); geen nieuwe verkoop of makerscopie sinds 1 dec (GEZIEN, /sales). Click Cuts 0, CYBER25 0, outreach-codes 0 (GEZIEN, offer_codes).
 - Opvallend (#737): woensdag, eerste dag met prijs en koopknop bovenaan, 23 bezoeken, 0 op /yt, 0 kliks (ook niet op gratis), 0 verkopen; dinsdag 11 op /yt en 11 kliks op kopen (GEZIEN, Amami). De plak is dus nog niet te beoordelen: niemand kwam op de Pro-pagina.
