@@ -1,0 +1,246 @@
+{
+ "uitleg": "Regisseur 65 (vr 4 dec 2026): Pro-Short met een HOND (figuur_hond.py, eigen vormen en eigen rig met upper_arm/forearm en thigh/shin). Vraag 'Can this dog become a poseable print?'. Echte klik op Figure from rig (9 gewrichten, 10 delen: 4 scharnieren met stop uit de rig, kogels in schouders, heupen en nek), Exploded view, rechterelleboog (voorpoot) van opzij tot de stop uit de rig (120 graden) en rood voorbij, kleur, pose hond_poot (poot geven), Fit test-zin, eindbeeld $19 met dortus.com/yt.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: hond in pose, rechtervoorpoot naar voren met gebogen elleboog",
+   "van": "eind",
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     290,
+     1060,
+     840
+    ],
+    [
+     1.5,
+     290,
+     1050,
+     820
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Can this dog become",
+      "a poseable print?"
+     ],
+     "g": 80,
+     "y": 210,
+     "geel": [
+      0
+     ]
+    }
+   ],
+   "van_plus": -1.5
+  },
+  {
+   "naam": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": -0.4,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     0.9,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.4,
+     870,
+     1480,
+     420
+    ],
+    [
+     9.0,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "One click:",
+      "Figure from rig"
+     ],
+     "g": 80,
+     "y": 1700,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "markering": [
+    {
+     "van": 0.4,
+     "tot": 0.62,
+     "box": [
+      711,
+      212,
+      1027,
+      244
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van": "expl",
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     330,
+     1330,
+     640
+    ],
+    [
+     3.4,
+     330,
+     1350,
+     620
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "10 parts, 9 joints,",
+      "made from the rig"
+     ],
+     "g": 76,
+     "y": 230,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "van_plus": -0.4
+  },
+  {
+   "naam": "rechterelleboog (voorpoot) van opzij tot de stop uit de rig, dan rood voorbij",
+   "van": "knie",
+   "van_plus": 1.1,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     320,
+     1100,
+     820
+    ],
+    [
+     0.8,
+     330,
+     860,
+     640
+    ],
+    [
+     9.0,
+     330,
+     860,
+     640
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.65,
+     "regels": [
+      "The leg stops",
+      "where your rig stops"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.65,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose (poot geven)",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     315,
+     1090,
+     900
+    ],
+    [
+     2.0,
+     300,
+     1070,
+     860
+    ],
+    [
+     4.2,
+     290,
+     1050,
+     820
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230
+    }
+   ]
+  }
+ ]
+}

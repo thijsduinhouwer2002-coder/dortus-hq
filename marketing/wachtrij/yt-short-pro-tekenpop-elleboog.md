@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "How far will this elbow bend?" (houten tekenpop, echte klik Figure from rig, elleboog van opzij tot de stop uit de rig en rood voorbij, hout en pose, eindbeeld $19 met dortus.com/yt)
 
-- status: ter keuring bij Daan #845 (Regisseur 64, vr 4 dec)
+- status: klaar om te plaatsen (Daan ja 8 #845, geen moet; Regisseur vr 4 dec ±10:50). Voorstel do 10 dec 21:00 (Pro-plek), $19. Verkleinen met crf 26 zoals 61 tot 63.
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro

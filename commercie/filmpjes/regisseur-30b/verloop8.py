@@ -223,7 +223,7 @@ def verloop_pro():
     # materialen: per deel een eigen kopie (voor deel voor deel kleur), eerst alles grijs
     for o in delen:
         o.rotation_mode = "QUATERNION"
-    if os.environ.get("CJ_FIGUUR") == "tekenpop":   # regisseur-63: houten tekenpop, hout en messing (figuur_tekenpop.py)
+    if os.environ.get("CJ_FIGUUR") in ("tekenpop", "hond"):   # regisseur-63: houten tekenpop, hout en messing (figuur_tekenpop.py); regisseur-65: hond ook hout
         import figuur_tekenpop as _TP
         _TP.materialen(delen)
     else:

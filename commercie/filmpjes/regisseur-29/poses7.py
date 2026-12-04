@@ -38,4 +38,11 @@ POSES = {
     # gekozen voor v7b: linkerarm zwaait mee naar achter (niets voor het lijf), hoofd iets naar de camera (+X-kant)
     "g_zwaai_achter_loop": {**LOOP, **ZWAAI_R, "Left shoulder": [((0, 1, 0), -14.0), ((1, 0, 0), 26.0)],
                             "Left elbow": 55.0, "Neck": [((0, 0, 1), 12.0), ((0, 1, 0), 8.0)]},
+    # Regisseur 65 (hond, kijkt naar -Y): rechtervoorpoot naar voren met gebogen elleboog (poot geven), linker
+    # achterpoot een halve stap naar achter met de knie iets gebogen, kop naar de camera
+    "hond_poot": {"Right shoulder": [((1, 0, 0), -38.0)], "Right elbow": 85.0,
+                  "Left shoulder": [((1, 0, 0), 6.0)], "Left elbow": 8.0,
+                  "Left hip": [((1, 0, 0), 14.0)], "Left knee": 22.0,
+                  "Right hip": [((1, 0, 0), -6.0)], "Right knee": 10.0,
+                  "Neck": [((0, 0, 1), 16.0), ((1, 0, 0), 6.0)]},
 }
