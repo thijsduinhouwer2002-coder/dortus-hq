@@ -204,6 +204,67 @@ def spiegel_stops(stops):
     return uit
 
 
+# 1.2.13 (#859, VRoid AvatarSample_D, Blender 5.3): het gewone glTF-importeren (Bone Dir "Blender") laat elk bot
+# van een .vrm recht omhoog wijzen, ook de armen in T-houding. De lidas uit de Y-as van het bot stond dan haaks op
+# de onderarm: de elleboog mat 79 mm "breed" en 2 tot 3 mm "lang" en gaf Tight, op 400 mm hoog met een onderarm van
+# 54 mm (GEZIEN). Staat het bot duidelijk scheef op de lijn naar zijn kind, dan wordt die lijn de lidas (kleinste
+# draaiing van het hele assenkruis). Zo'n bot zegt niets over voor en achter, en deze avatar kijkt naar +Y: de elleboog
+# boog dan naar de rug. Daarom kiest een elleboog op een scheef bot zonder grenzen de buigkant naar de voorkant van de
+# figuur (figuur_voor, uit de voeten) en snijdt hij met omhulsel H, zoals het vangnet "gedraaid" (zonder H verloor de
+# snede 14 tot 18% van het model, GEZIEN). Op 300 mm: 6 van 9 gewrichten in plaats van 3.
+# Precies tegengesteld (een been met het bot omhoog) ligt op dezelfde lijn: dat werkte al en blijft zo.
+SCHEEF_MIN, SCHEEF_MAX = 20.0, 170.0
+
+
+def naar_kind(armature, pose_bot):
+    """Richting van de botkop naar de verste kop van een kindbot (de volgende schakel van het lid), of None."""
+    mw = armature.matrix_world
+    kop = mw @ pose_bot.head
+    verst = None
+    for kind in pose_bot.children:
+        p = mw @ kind.head
+        if (p - kop).length > 1e-6 and (verst is None or (p - kop).length > (verst - kop).length):
+            verst = p
+    return None if verst is None else (verst - kop).normalized()
+
+
+def is_scheef(armature, pose_bot):
+    """Staat het bot SCHEEF_MIN tot SCHEEF_MAX graden scheef op de lijn naar zijn kind? Dan zegt zijn rol niets."""
+    d = naar_kind(armature, pose_bot)
+    if d is None:
+        return False
+    by = ((armature.matrix_world @ pose_bot.matrix).to_3x3() @ Vector((0, 1, 0))).normalized()
+    return SCHEEF_MIN <= math.degrees(by.angle(d)) <= SCHEEF_MAX
+
+
+def figuur_voor(armature, lijst):
+    """Voorkant van de figuur uit de voeten: vanaf elk kniebot het voetbot, en daarvan de richting enkel naar teen,
+    vlak gemaakt. Zonder voeten -Y (de voorkant van Blender, zoals voorheen)."""
+    som = Vector((0.0, 0.0, 0.0))
+    for botnaam, sleutel, _naam in lijst:
+        pb = armature.pose.bones.get(botnaam)
+        if sleutel != "KNEE" or pb is None:
+            continue
+        for voet in pb.children:
+            d = naar_kind(armature, voet)
+            if d is not None:
+                som += Vector((d.x, d.y, 0.0))
+    return som.normalized() if som.length > 0.5 else Vector((0.0, -1.0, 0.0))
+
+
+def buig_naar(m, voor):
+    """Zelfde plek en lidas, in kwartslagen om de lidas gedraaid tot de buigkant het meest naar voor wijst."""
+    h, buig = m.col[0].to_3d(), m.col[1].to_3d()
+    beste = m
+    for nh, nb in ((h, buig), (buig, -h), (-h, -buig), (-buig, h)):
+        k = m.copy()
+        k.col[0][:3] = nh
+        k.col[1][:3] = nb
+        if nb.dot(voor) > beste.col[1].to_3d().dot(voor) + 1e-9:
+            beste = k
+    return beste
+
+
 def cursor_matrix(armature, pose_bot, kant=1):
     """Matrix voor de 3D-cursor: oorsprong op de botkop, X = scharnieras, Y = buigkant, Z = lidas (rechtshandig).
     Draaien om +X van het bot brengt de staart naar +Z, dus bij kant +1 is de buigkant +Z en de as -X."""
@@ -211,6 +272,12 @@ def cursor_matrix(armature, pose_bot, kant=1):
     bx = (m.to_3x3() @ Vector((1, 0, 0))).normalized()
     by = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
     bz = (m.to_3x3() @ Vector((0, 0, 1))).normalized()
+    d = naar_kind(armature, pose_bot)
+    if d is not None:
+        hoek = math.degrees(by.angle(d))
+        if SCHEEF_MIN <= hoek <= SCHEEF_MAX:
+            q = by.rotation_difference(d)
+            bx, by, bz = (q @ bx).normalized(), d, (q @ bz).normalized()
     h, buig = (-bx, bz) if kant == 1 else (bx, -bz)
     uit = Matrix.Identity(4)
     for i, v in enumerate((h, buig, by)):
@@ -775,11 +842,15 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         stops = {naam: (eindstop(grens_x(arm.pose.bones.get(b))) if figuur.PER_SLEUTEL[k][2] == "HINGE" else None)
                  for b, k, naam in lijst}
         per_naam = spiegel_stops(stops)
+        voorkant = figuur_voor(arm, lijst)
         for botnaam, sleutel, naam in lijst:
             pb = arm.pose.bones.get(botnaam)
             soort = figuur.PER_SLEUTEL[sleutel][2]
             stop, herkomst = per_naam[naam]
             m = cursor_matrix(arm, pb, stop[1] if stop else 1)
+            naar_voren = sleutel == "ELBOW" and stop is None and is_scheef(arm, pb)
+            if naar_voren:
+                m = buig_naar(m, voorkant)
             vang_bot = pb  # bot waarvan de bol van verloren_stuk zijn maat krijgt
             if sleutel == "ANKLE" and pb.parent is not None:
                 # 1.2.5 (Regisseur 24 nov: robot en MakeHuman kregen nooit een enkel): de voet staat haaks op de
@@ -848,7 +919,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     cursor.rotation_mode = "QUATERNION"
                     cursor.matrix = m
                     voor = {o.name for o in bpy.data.objects}
-                    een_lid_diep.ALTIJD_H[0] = i >= eigen_n
+                    een_lid_diep.ALTIJD_H[0] = i >= eigen_n or naar_voren
                     try:
                         ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
                     finally:
@@ -953,3 +1024,4 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
 
 
 KLASSEN = (CLICK_JOINTS_OT_figuur_uit_rig,)
+

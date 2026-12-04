@@ -33,3 +33,25 @@ Beeld: `proeven/vroid/vroid-d-300mm-uit-elkaar.png` (delen uit elkaar geschoven,
 1. Heupen bij VRoid (rok en dij dicht bij het bot).
 2. Make watertight laat de rok weg (dunne stof zonder dikte).
 3. Tekst en gids: "laad een VRM met de VRM Add-on for Blender of met glTF-import Bone Dir: Temperance". Pro zelf kan eventueel waarschuwen als de botten van een rig niet naar hun kind wijzen (bugfix-achtig; Bram beslist, bouwstop geldt).
+## Bram, vr 4 dec ±17:10 NL (#859): gerepareerd in Pro zelf (zonder omweg bij het importeren)
+
+Lokaal herhaald met Blender 5.3.0 (pip `bpy`), zelfde avatar en script, Pro uit de bron van main (`e2e/maak_zip.sh betaald`). Alle uitslagen GEZIEN in de logs van `proeven/vroid/proef_vroid.py` (regels `[cj-vroid]`) en een tijdelijk logboek in de lus van Figure from rig.
+
+**Oorzaak ellebogen (bug):** het gewone glTF-importeren van Blender (Bone Dir "Blender") laat elk bot van een .vrm recht omhoog wijzen, ook de armen in T-houding. Pro nam de lidas uit de Y-as van het bot. Bij de elleboog stond de lidas dus haaks op de onderarm (as_z = 0, 0, 1): op 400 mm mat het scharnier 79 mm "breed" langs de arm en 2 tot 3 mm "lang", en gaf Tight, terwijl de onderarm 54 mm lang en ±13 mm dik is (GEZIEN, gemeten met stralen). Bij de benen viel het toevallig goed, want die staan zelf rechtop. Toets: met botten die naar hun kind wijzen (`bone_heuristic=TEMPERANCE`) kreeg dezelfde avatar op 400 mm meteen 6 gewrichten (GEZIEN).
+
+**Reparatie 1 (lidas):** staat een bot 20 tot 170 graden scheef op de lijn naar zijn kind, dan wordt die lijn de lidas (`naar_kind` en `cursor_matrix` in `betaald/rig.py`). Precies tegengesteld (been met bot omhoog) blijft zoals het was. Rigs met echte botstanden (alle toetsfiguren) merken er niets van.
+
+**Reparatie 2 (buigkant elleboog):** een rechtop gezet bot zegt niets over voor en achter, en deze avatar kijkt naar +Y (niet -Y zoals Blender). Na reparatie 1 boog de elleboog naar de rug (GEZIEN, render). Nu, alleen bij zo'n scheef bot zonder grenzen uit de rig: buigkant naar de voorkant van de figuur, afgelezen aan de voeten (enkel naar teen; zonder voeten -Y zoals voorheen), en dan met omhulsel H, net als het bestaande vangnet; zonder H verloor de snede 14 tot 18% van het model (GEZIEN).
+
+| Gewoon glTF-importeren, T-houding | Voor (1.2.12) | Na reparatie |
+|---|---|---|
+| 200 mm | knieën (2 van 9; in de eerste proef ook nek) | knieën, schouders (4); ellebogen eerlijk "Too thin here for a hinge" (arm ±3 mm) |
+| 300 mm | knieën, nek (3, proef hoofdchat) | **ellebogen (naar voren), knieën, schouders: 6 van 9** |
+| 400 mm | knieën (2), ellebogen "too little limb" | 5 van 9: rechterelleboog "joined to another part on both sides of the cut" (waarschijnlijk een losse haar- of stofkruimel bij de arm, GOK; niet verder uitgezocht) |
+
+Variant armen 70 graden omlaag niet opnieuw gedraaid. Nog overgeslagen op 300 mm: nek (kort, zit in het haar) en heupen ("legs touch or the thigh is short"). Alle 7 delen waterdicht (open: geen, GEZIEN). Make watertight laat de rok weg (dunne stof zonder dikte, GEZIEN in render 2 en 3): dat is een grens, geen fout die ik nu repareer.
+
+**Beelden:** `proeven/vroid/vroid-d-300mm-3beelden.jpg` (avatar ervoor; figuur uit elkaar; houding met ellebogen 90 graden en linkerknie 70 graden, oranje bogen = bereik 0 tot 135 graden), gemaakt met `proeven/vroid/render3.py`, met eigen ogen bekeken: onderarmen naar voren, knie naar achter, rok weg.
+
+## Oordeel (Bram)
+**Ja, met de reparatie goed genoeg voor een demofilm op 300 mm**, mits de film eerlijk is: ellebogen, knieën en schouders met één klik op een echte VRoid-avatar; nek en heupen zet je zelf; rokken en dunne stof vallen weg bij Make watertight. Op 200 mm zijn de armen van deze avatar te dun voor een scharnier. Zonder de reparatie (de versie die nu in de winkels staat) nee. De film kan pas als deze reparatie in een uitgebrachte Pro zit (volgende versie, regel staat in `winkel/pro-volgende.md`).

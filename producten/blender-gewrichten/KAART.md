@@ -28,6 +28,8 @@
 
 **Bundel Pro + Click Cuts op Gumroad (#828, vr 4 dec ±00:30):** plakkaart `winkel/plak-bundel-gumroad.md`: $29 voor Pro Personal plus Click Cuts Standard (los $38, GEZIEN), plakken ma 7 dec na 00:00 (tot zo 6 dec zijn beide $12 met INTRO12 en CUTS12, samen goedkoper dan de bundel). Covers: de twee live hoofdbeelden ongewijzigd. Vierkante thumbnail (de twee hoofdbeelden onder elkaar, geen nieuwe tekst) GESLAAGD plek 1,0 tegen Hard Ops/Boxcutter, Zen Bundle en Cleave; tekst (zinnen woordelijk van beide live pagina's) GESLAAGD plek 1,0 (GEZIEN, Gemini). Keuring Daan gevraagd. Superhive pas als Click Cuts daar live is (nu 403).
 
+**VRoid-avatar naar printfiguur (#859, vr 4 dec ±17:15):** bug gevonden: glTF-import zet VRoid-botten rechtop, Pro nam daar de lidas uit (elleboog haaks op de onderarm). Gerepareerd in `betaald/rig.py` (lidas naar het volgende gewricht; elleboog buigt naar de voorkant uit de voeten, met omhulsel H). AvatarSample_D 300 mm: 6 van 9 (was 3), GEZIEN. Verslag `proeven/vroid-avatarsample-d.md`. Mee in de volgende Pro.
+
 **Team:** Bram (eigenaar, bouwt en beslist), Beeldmaker (beelden), Daan (keurt). Taken: GitHub-issues met label `click-joints-pro`.
 **Lat:** `organisatie/lat/click-joints-pro.md` (Afkijker maakt hem). Sterkste concurrenten: Cleave, CatPin, Split 3D Print (Superhive); MACHIN3tools, Buildify, BagaPie (Gumroad).
 **Ons voordeel:** de enige die vanuit je rig automatisch scharnieren en kogels met eindstop maakt, met de buighoek in graden.

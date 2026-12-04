@@ -8,6 +8,7 @@ Wat al op main staat en mee gaat in de eerstvolgende Pro-versie. 1.2.12 blijft d
 - Figure from rig now reads rigs from MPFB (MakeHuman), including the default rig: shoulders, elbows, hips, knees and neck, and knees and elbows stop at the bend limits from MPFB's rig helpers. OpenPose rigs from MPFB now get their joints in the right place. (#625)
 - Clothes, hair and other parts on the same rig are now cut along with the body, also on MPFB characters with clothes on (the result is one mesh, one colour); the panel shows "+ 2 parts on this rig, joined into one" before you click. Life-size characters no longer run Blender out of memory, also in Blender 4.2 LTS. (#675, Daan #755; tweede zin weg volgens Daan kan 2 in #745)
 - Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump: holes are closed first, and if the copy still comes out much smaller than your model, it says so and keeps your model as it was. (Regisseur 2 dec, #784)
+- Figure from rig now works on VRoid and other avatars imported with Blender's glTF importer, where every bone points straight up: elbows follow the forearm and bend to the front of the figure (read from the feet). (#859)
 - (#549 komt hier niet: dezelfde fix zit al in 1.2.12 als #455, met de regel "Figure from rig now works the same with Axis set to View direction". Bij het samenvoegen van tak `claude/blender-419` met main de twee versies van `as_bron` en `e2e/toetsen_rig_kijk.py` tot één maken.)
 
 ## Voor de volgende tekstronde (FAQ)
