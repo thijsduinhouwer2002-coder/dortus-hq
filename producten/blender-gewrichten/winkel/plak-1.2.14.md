@@ -4,7 +4,7 @@
 
 **Waarom (geld):** stap 1 van de zet. Zonder 1.2.14 in de winkels kan de avatar-pagina niet live: in 1.2.12 vindt Figure from rig op een VRoid-avatar uit de gewone glTF-import alleen de knieën (en die buigen naar voren), en heten de delen "Body_A_A_A". Effect op verkoop: GOK; de meetmaat van de zet is de eerste verkoop via `utm_medium=avatar`.
 
-**Gekeurd:** knie en elleboog Daan ja (#870, op de code van e9a2223). Deelnamen: #879 nee, gerepareerd, nakeuring en deze plakkaart: zie het Keur-issue dat in #874 staat. Pas plakken na Daans ja en groene e2e.
+**Gekeurd:** knie en elleboog Daan ja (#870, op de code van e9a2223). Deelnamen: #879 nee, gerepareerd, nakeuring Daan ja (#886). Plakkaart Daan ja na moet 1 (VRoid-zin: heupen niet met de hand beloven), verwerkt 4 dec ±22:25 NL. e2e 47422513637 op 9c6e695 groen in 4.2.23, 5.2.3 en 5.3.0 (GEZIEN). Klaar om te plakken.
 
 ## Belangrijk: 1.2.10 tot 1.2.12 zaten niet op main
 1.2.12 is gebouwd van tak `claude/blender-419` (commit 06d47adf). Die 15 commits (Shoulder, Hip en Neck vanaf de huid, Figure from rig met View direction, de Bend-schuif, de warning bij een snede die ver weg iets verandert, de leesbare maat, de tenen) stonden niet op main. Een 1.2.14 van main had die dus weer weggehaald bij kopers. Op 4 dec samengevoegd (zie `architectuur.md`); de toetsen van 1.2.10 tot 1.2.12 zitten weer in de e2e (ook de tenen-stap).
@@ -26,7 +26,7 @@
 | Inhoud-hash | **`2ade9c8e855b435b0ff65c25f3678a4a50525e5f72884a1f8aecbb4d715f2148`** (50 bestanden, GEZIEN, eigen bouw 4 dec ±22:00 NL met `PRO_VERSIE=1.2.14 bash e2e/maak_zip.sh betaald`) |
 | Zip-sha256 van die bouw | `2fe5a2e08c490ff5e01c5cd0ad3ca6014c976420ddd0aa7596b7b2880901ccfb` (verschilt per bouw door tijdstempels; daarom toetsen we de inhoud) |
 | Manifest | `name = "Click Joints Pro"`, `id = "click_joints"`, `version = "1.2.14"` (GEZIEN) |
-| Getest | lokaal Blender 5.3.0 (pip `bpy`), zie "Waar elke zin vandaan komt". e2e-run: komt in #874 (draait na de push) |
+| Getest | lokaal Blender 5.3.0 (pip `bpy`), zie "Waar elke zin vandaan komt". e2e-run 47422513637 op 9c6e695 (commit van de zip): groen in 4.2.23, 5.2.3 en 5.3.0 (GEZIEN) |
 
 **Zo kom je eraan:** in een kloon van dortus-hq op main:
 ```
@@ -47,7 +47,7 @@ Plak je op een andere dag: zet die datum, en dezelfde in 3a.
 ### 2b. Kopje "What's new in 1.2.12" met zijn regels: vervang door
 ```
 What's new in 1.2.14
-- VRoid avatars: Figure from rig now finds the elbows, knees and shoulders of a VRoid avatar brought in with Blender's glTF importer. Knees bend back, elbows bend forward. Tested on one VRoid sample avatar at 300 mm; you place the neck and hips by hand.
+- VRoid avatars: Figure from rig now finds the elbows, knees and shoulders of a VRoid avatar brought in with Blender's glTF importer. Knees bend back, elbows bend forward. Tested on one VRoid sample avatar at 300 mm. With Bone Dir set to Temperance it also places the neck; the hips are skipped on this avatar.
 - After Figure from rig, every part is named after what it is, like "Dog head", "Dog left upper arm" and "Dog body", in the panel and in the exported file names, instead of "Dog_A_A_A_A".
 - Figure from rig reads more rigs: every Mixamo prefix (like mixamorig7:), MMD bone names in Japanese and English, plain names like Knee.L, CloudRig, and MPFB (MakeHuman).
 - Clothes, hair and other meshes on the same rig are now cut along with the body (one mesh, one colour). The panel shows how many parts it joins before you click.
@@ -65,13 +65,13 @@ https://superhivemarket.com/products/click-joints-pro
 
 ### 3a. Version History: nieuwe versie 1.2.14 (Blender 4.2 tot 5.3 zoals nu) met deze update log
 ```
-1.2.14 (5 Dec 2026): Figure from rig finds the elbows, knees and shoulders of a VRoid avatar from Blender's glTF importer, with knees bending back and elbows forward (tested on one VRoid sample avatar at 300 mm; neck and hips by hand). Every part is named after what it is, like "Dog head" or "Dog left upper arm", also in exported file names. More rigs: every Mixamo prefix, MMD names in Japanese and English, Knee.L style names, CloudRig and MPFB. Clothes and hair on the same rig are cut along with the body. Make watertight closes small holes first instead of shrinking the model, and life-size characters no longer run out of memory.
+1.2.14 (5 Dec 2026): Figure from rig finds the elbows, knees and shoulders of a VRoid avatar from Blender's glTF importer, with knees bending back and elbows forward (tested on one VRoid sample avatar at 300 mm; neck with Bone Dir Temperance; hips skipped on this avatar). Every part is named after what it is, like "Dog head" or "Dog left upper arm", also in exported file names. More rigs: every Mixamo prefix, MMD names in Japanese and English, Knee.L style names, CloudRig and MPFB. Clothes and hair on the same rig are cut along with the body. Make watertight closes small holes first instead of shrinking the model, and life-size characters no longer run out of memory.
 ```
 
 ### 3b. Overview: blok "New in Pro 1.2.12": vervang door
 ```
 New in Pro 1.2.14
-Figure from rig finds the elbows, knees and shoulders of a VRoid avatar from Blender's glTF importer: knees bend back, elbows bend forward. Tested on one VRoid sample avatar at 300 mm; you place the neck and hips by hand.
+Figure from rig finds the elbows, knees and shoulders of a VRoid avatar from Blender's glTF importer: knees bend back, elbows bend forward. Tested on one VRoid sample avatar at 300 mm. With Bone Dir set to Temperance it also places the neck; the hips are skipped on this avatar.
 Every part is named after what it is, like "Dog head" and "Dog left upper arm", in the panel and in the exported file names.
 More rigs: every Mixamo prefix, MMD bone names in Japanese and English, Knee.L style names, CloudRig and MPFB (MakeHuman).
 Clothes, hair and other meshes on the same rig are cut along with the body (one mesh, one colour).
@@ -111,7 +111,7 @@ Superhive geeft soms een lege pagina of 429: na 5 minuten opnieuw.
 ## Waar elke zin vandaan komt
 | Zin | Bron (GEZIEN) |
 |---|---|
-| VRoid: ellebogen, knieën, schouders; knie naar achter, elleboog naar voren; nek en heupen zelf | Eigen proef 4 dec ±21:50 NL op deze code, Blender 5.3.0, AvatarSample_D (CC0), gewone glTF-import (Bone Dir "Blender"), 300 mm, Make watertight: 6 gewrichten (ellebogen, knieën, schouders), nek en heupen overgeslagen met reden, 7 delen, alle waterdicht. Met Bone Dir "Temperance" 7 gewrichten (ook de nek). Script `proeven/vroid/proef_vroid.py`. Buigkant: `e2e/toetsen_rig_omhoog.py` (knie -Y, elleboog +Y bij tenen naar +Y), Daan ja #870 |
+| VRoid: ellebogen, knieën, schouders; knie naar achter, elleboog naar voren; nek met Bone Dir Temperance, heupen overgeslagen (Daan moet 1, #886) | Eigen proef 4 dec ±21:50 NL op deze code, Blender 5.3.0, AvatarSample_D (CC0), gewone glTF-import (Bone Dir "Blender"), 300 mm, Make watertight: 6 gewrichten (ellebogen, knieën, schouders), nek en heupen overgeslagen met reden, 7 delen, alle waterdicht. Met Bone Dir "Temperance" 7 gewrichten (ook de nek). Script `proeven/vroid/proef_vroid.py`. Buigkant: `e2e/toetsen_rig_omhoog.py` (knie -Y, elleboog +Y bij tenen naar +Y), Daan ja #870 |
 | Deelnamen "Dog head", "Dog left upper arm", "Dog body" | Zelfde proef: Body head, Body torso, Body left/right upper arm, forearm, shin, elk deel gemeten aan zijn plek (links = x negatief, zoals in de tabel van Daan #879). Toetsen: `toetsen_rig.py` ("pop left shin", "pop body"), `toetsen_rig_omhoog.py` `namen_kogels` (hoofd, bovenarmen, onderarmen, romp; op de oude code 4 FOUT, nu 0) |
 | Meer rigs | `pro-volgende.md` (#526, #542, #625; Daan-keuringen staan daar) |
 | Kleren en haar mee | `pro-volgende.md` (#675, Daan #755) |
