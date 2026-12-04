@@ -1,0 +1,31 @@
+{
+ "fps": 12,
+ "beeldjes": 67,
+ "seconden": 5.58,
+ "stop_graden": 120,
+ "delen": 10,
+ "gewrichten": 9,
+ "hoeken_add_on": [
+  0.0,
+  7.5,
+  15.0,
+  22.5,
+  30.0,
+  37.5,
+  45.0,
+  52.5,
+  60.0,
+  67.5,
+  75.0,
+  82.5,
+  90.0,
+  97.5,
+  105.0,
+  112.5,
+  119.9,
+  120.0,
+  127.5,
+  135.0
+ ],
+ "bron": "release pro-lus-knie-1 (kNNNN-heel.json: pose Left knee zoals de add-on hem meldde)"
+}
