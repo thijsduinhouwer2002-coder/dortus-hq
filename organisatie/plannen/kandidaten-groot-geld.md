@@ -20,3 +20,12 @@ Makers die op MakerWorld, Cults of Patreon figuren verkopen (er zijn honderden, 
 
 ## K6 (revolutionair). Elk personage in één klik naar een print-in-place beweegbare figuur
 Thijs (21:03): "het liefst iets revolutionairs". Print-in-place beweegbare figuren (draakjes, dieren) zijn een van de grootste trends op MakerWorld en Cults (één flexi-draak: 4,9 uit 579 beoordelingen, DERDEN https://makerworld.com/en/models/2207601-flexi-dragon), maar elk model wordt met de hand ontworpen. Idee: onze gewrichtenmotor maakt van elk gerigd personage automatisch een figuur die in één keer van de printplaat komt en meteen beweegt, zonder in elkaar zetten. Klanten: makers op MakerWorld en Cults (gereedschap of opdrachten) en hobbyisten. Nieuw: dit bestaat nog niet automatisch (GOK, na te zoeken). Risico: print-in-place speling moet echt geprint en getest worden, en we hebben geen printer.
+
+---
+
+## Keuring (vr 4 dec 21:20, twee losse agents)
+**Afschieter (overleeft de kritiek):** K4 6, K5 4, K1 3, K2 3, K3 2, K6 2. K6 bestaat al: Bambu Lab Flexi Toy Maker (gratis, sinds apr 2025), PrintPal flexi-maker, FlexySliceSTL (sept 2026). K3 bestaat al en beter: Pose to Print neemt kleding en haar mee; 299 Tools gratis. K2-bewijs verkeerd gelezen: item 299330 is een fysieke geprinte kit uit 2016, geen bestanden. Cleave: 500+ verkopen in 2 maanden voor $23. Eigen keus: K4 scherp (Pro naar voren met het ene wat nergens anders is: scharnieren met eindstop uit de rig van een mensfiguur; Click Cuts als gratis extra in een bundel) plus een smalle K5 (3 tot 5 makers met een printer: gratis omzetting of code in ruil voor echte printfoto's, oordeel en vermelding).
+**Investeerder (geld 12 maanden gewogen, GOK):** K4+K3 ±$3.000, K6 ±$3.000 met 80% kans op bijna niets, K1 ±$2.000, K5 ±$1.500, K2 ±$700. Plafond van de niche ±$40.000 per jaar (Cleave). K6 niet nieuw (Harvard 2012). Eigen keus: K4 nu, K5 als proeflab voor printbewijs zonder uitgave, K6 of K1 pas daarna.
+
+## Besluit hoofdchat
+Beide kiezen hetzelfde: **K4 scherp plus K5 smal**. Doel: de Cleave van beweegbare figuren worden. Voorstel aan Thijs vr 4 dec 21:25.
