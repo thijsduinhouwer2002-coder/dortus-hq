@@ -247,6 +247,7 @@ def verloop_pro():
         a, b = paar("Left knee" if eerst_knie == "Right knee" else "Right knee")
     stop = float(a["cj_bereik_graden"]) if a is not None else 120.0
     film["metingen"]["knie_stop"] = stop
+    film["metingen"]["draai_knie"] = draai_nu()   # regisseur-63 r2 (Daan #838 M1): -90 is van opzij, 0 van voren
     deel("knie")
     # v8c (Daan #269 M1): het label "Right knee" stond op x 19 van 1080. Zoals iemand dat zelf doet: de weergave met
     # Shift en de middelste muisknop echt 140 px naar rechts schuiven (bij 80 stond de rode pil "+N° past limit" nog op x 8) (Blender schuift zelf, view3d.move).

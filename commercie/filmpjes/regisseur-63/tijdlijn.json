@@ -1,5 +1,5 @@
 {
- "duur": 17.57,
+ "duur": 16.97,
  "tijdlijn": [
   {
    "stuk": "hook: houten tekenpop in pose",
@@ -15,25 +15,25 @@
   },
   {
    "stuk": "delen uit elkaar (Exploded view), weergave echt rond",
-   "van_opname": 4.166,
+   "van_opname": 4.167,
    "film_van": 3.267,
    "sec": 3.333
   },
   {
-   "stuk": "linkerknie tot de stop uit de rig, dan rood voorbij",
-   "van_opname": 8.366,
+   "stuk": "rechterknie van opzij tot de stop uit de rig, dan rood voorbij",
+   "van_opname": 8.967,
    "film_van": 6.6,
-   "sec": 3.767
+   "sec": 3.167
   },
   {
    "stuk": "kleur en pose",
    "van_opname": 13.2,
-   "film_van": 10.367,
+   "film_van": 9.767,
    "sec": 4.2
   },
   {
    "stuk": "eindbeeld met prijs",
-   "film_van": 14.567,
+   "film_van": 13.967,
    "sec": 3.0
   }
  ]
