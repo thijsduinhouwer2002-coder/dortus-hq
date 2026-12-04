@@ -9,19 +9,19 @@
 
 | # | Wat | Wie | Issue | Stand |
 |---|---|---|---|---|
-| 1 | Pro-versie met de VRoid-reparatie uitbrengen (ook knieën die naar voren buigen) | Bram, Daan keurt | #870, #874 (uitbrengen) | knie en elleboog gerepareerd (e9a2223, GEZIEN op AvatarSample_D); keuring Daan #870; Bram zet 1.2.14 klaar (#874, deadline za 5 dec) |
-| 2 | Pagina dortus.com/avatar/ | hoofdchat, Daan keurt | #866 (dicht na nakeuring) | gebouwd op tak avatar-pagina van dortus (b9c42c8), niet live; Daan bekijkt (#873) |
+| 1 | Pro-versie met de VRoid-reparatie uitbrengen (ook knieën die naar voren buigen) | Bram, Daan keurt | #870, #874 (uitbrengen) | **1.2.14 live** (vr 4 dec 22:30-22:45, hoofdchat): Gumroad, Superhive (Personal en Studio, Overview, Docs), BOOTH (GEZIEN met curl); itch.io nog open |
+| 2 | Pagina dortus.com/avatar/ | hoofdchat, Daan keurt | #866 (dicht na nakeuring) | **live** https://dortus.com/avatar/ (fba8848, vr 4 dec 22:47, curl 200, koopknop naar Gumroad met utm_medium=avatar, GEZIEN) |
 | 3 | Hoofdbeeld avatar naar figuur | Beeldmaker, Daan keurt | #867, #871 | keuring bij Daan |
 | 4 | Short avatar naar figuur | Regisseur, Daan keurt | #864 | in de maak |
 | 5 | Mails aan makers van avatars (hooguit 5 per dag) | Verspreider, Daan keurt, hoofdchat verstuurt | #865, #869 | 3 mails ter keuring |
-| 6 | BOOTH-tekst JP met de avatarhoek | hoofdchat | #873 | Daan ja (8/8/8), plakken na 1.2.14 |
+| 6 | BOOTH-tekst JP met de avatarhoek | hoofdchat | #873 | **live** op BOOTH 9296907 met tags VRoid, VRChat, VRM, アバター (vr 4 dec 22:40, curl GEZIEN) |
 | 7 | Heupen op VRoid (1.2.15) | hoofdchat, Daan keurt, Bram zet op main | #881, #885 | tak heup-scharnier 928170c: 9 van 9 op 360 mm, 10 gesloten delen (GEZIEN); keuring Daan |
 
 ## Lopende verkoop
 **Verkopen Pro:** 4 betaald totaal (GEZIEN Gumroad 4 dec, laatste do 3 dec 19:36). Click Cuts: 0.
 - Pro staat live op Gumroad, Superhive, itch.io, Blendkit, BOOTH; CGTrader wacht op de controle van Hyperwallet.
 - Click Cuts staat live op Gumroad en itch.io; Superhive in review; Lite ingediend op extensions.blender.org (1 dec, nog 404). Eigenaar sinds 4 dec 20:40: Productbouwer (elke 3 uur), eerste klus #875: grootste gat aan de kant van de koper vinden en dichten.
-- Introprijs $12 tot zo 6 dec; ma 7 dec terug naar $19 (#824) en bundel live (geplande taak).
+- Introprijs $12 tot zo 6 dec; ma 7 dec terug naar $19 (#824). Geen bundel (Thijs 21:12; geplande bundel-taak uitgezet 22:52).
 
 ## Ritme
 - Agents elk uur, 24/7 (sinds 4 dec 20:45, werktijd hooguit 50 min, BEZIG-regel in CLAUDE.md): Bram :07, Regisseur :17, Verspreider :23, Productbouwer (Click Cuts) :27, Beeldmaker :37, Vindbaar (zoekpagina's, #878) :43, Daan :53. Meter 1x per dag, Roep 2x per dag. Geen open issue = geen run.
