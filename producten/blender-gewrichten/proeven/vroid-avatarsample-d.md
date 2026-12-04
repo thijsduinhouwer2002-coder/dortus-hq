@@ -88,5 +88,7 @@ Heupen vallen nog steeds af op deze avatar (eerlijk overgeslagen met reden). All
 | Hoogte | Gewrichten | Heupen | Delen |
 |---|---|---|---|
 | 300 mm | 8 | links scharnier 0 tot 60 graden, rechts overgeslagen (dij te kort naast de knie) | 9 |
+| 330 mm | 7 | links ja, rechts overgeslagen; nek ook overgeslagen | 8, alle gesloten |
 | 360 mm | **9 van 9** | beide scharnier 0 tot 60 graden, dij naar voren | 10, alle gesloten |
-Beeld uit elkaar: `proeven/vroid/vroid-d-360mm-heupen-uit-elkaar.png`. Nog niet in een uitgebrachte versie. Geen print.
+| 400 mm | 8 | beide heupen ja; nek overgeslagen ("neck is short or sits inside the head") | 9, alle gesloten |
+Beeld uit elkaar: `proeven/vroid/vroid-d-360mm-heupen-uit-elkaar.png`. Conclusie: heupen vragen ±36 cm of meer; de nek wisselt per maat (vermoeden: kogel in het haar of het hoofd, zonder haar getest). Nog niet in een uitgebrachte versie. Geen print.
