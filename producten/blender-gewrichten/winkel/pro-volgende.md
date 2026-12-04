@@ -12,5 +12,8 @@
 - After Figure from rig, every part is named after what it is, like "Dog head", "Dog left upper arm" and "Dog body", in the panel and in the exported file names, instead of "Dog_A_A_A_A". (#858; #879: kogels bij nek en schouders gaven verkeerde namen, gerepareerd 4 dec, VRoid-mesh "Body" geeft "Body torso")
 - (#549 komt hier niet: dezelfde fix zit al in 1.2.12 als #455, met de regel "Figure from rig now works the same with Axis set to View direction". Bij het samenvoegen van tak `claude/blender-419` met main de twee versies van `as_bron` en `e2e/toetsen_rig_kijk.py` tot één maken.)
 
+## 1.2.15 (op main sinds 4 dec 23:50, #881, nog niet uitgebracht; changelog-regel, Engels)
+- Figure from rig now gives VRoid avatars working hips: a thin gap is cut between the thighs, then each hip gets a hinge that swings the leg forward (0 to 60 degrees, for standing and stepping). A leg cannot move back or to the side. Tested on one VRoid sample avatar at 360 mm (all 9 joints); at 300 mm the hips are still skipped with a reason.
+
 ## Voor de volgende tekstronde (FAQ)
 - Blender-fout `acquire(): cookie doesn't exist! (when it should)` bij Install from Disk: één FAQ-vraag met de stappen (kan-punt uit #526; Mixamo Rig heeft hem in zijn README, DERDEN: README.md in hun zip 1.2.3 van https://extensions.blender.org/add-ons/mixamo-rig/, gelezen in `organisatie/lat/broncode/mixamo-rig.md`).

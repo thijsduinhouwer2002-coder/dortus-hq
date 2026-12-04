@@ -83,3 +83,18 @@ Avatar kijkt naar +Y (voeten: enkel naar teen). Buigkant = kant waar het lid hee
 | Blender (standaard) | 1.2.14 | 6 | +Y (goed) | -Y (goed) |
 
 Heupen vallen nog steeds af op deze avatar (eerlijk overgeslagen met reden). Alles GEZIEN in de logs, geen print.
+
+## Heupen met 1.2.15 (tak heup-scharnier, hoofdchat, vr 4 dec 21:45, zonder haar, Temperance)
+| Hoogte | Gewrichten | Heupen | Delen |
+|---|---|---|---|
+| 300 mm | 7 | beide overgeslagen met "only a tiny ball fits here" (de eindversie 928170c; een tussenversie zonder de kruisregel gaf 8, Daan #885 moet 1) | 8 |
+| 330 mm | 7 | links ja, rechts overgeslagen; nek ook overgeslagen | 8, alle gesloten |
+| 360 mm | **9 van 9** | beide scharnier 0 tot 60 graden, dij naar voren | 10, alle gesloten |
+| 400 mm | 8 | beide heupen ja; nek overgeslagen ("neck is short or sits inside the head") | 9, alle gesloten |
+Beeld uit elkaar: `proeven/vroid/vroid-d-360mm-heupen-uit-elkaar.png`. Conclusie: heupen vragen ±36 cm of meer; de nek wisselt per maat (vermoeden: kogel in het haar of het hoofd, zonder haar getest). Nog niet in een uitgebrachte versie. Geen print.
+
+## Bram, vr 4 dec ±23:40 NL (#881): tak heup-scharnier op main, en waarom 300 mm de heupen mist
+- Tak `heup-scharnier` (t/m 4c2143e, akkoord Daan #885) als één wijziging op main gezet, op 1.2.14.
+- 300 mm, Temperance, zonder haar, met tijdelijke logregels (GEZIEN): spleet lukt (kruis 155 mm, knie 97 mm). Elke heupplek (140 tot 153 mm) strandt op "too close to another joint, keep 60 mm apart": knie `snede_reik` 40 mm, heup 18 mm, nodig 59 mm, onder het kruis is 58 mm dij.
+- Proef heupen vóór de knieën (alleen VRoid): 7 gewrichten, beide heupen (links 0 tot 60, rechts 0 tot 28 graden), maar beide knieën weg ("the cut lost part of the model here"). Teruggedraaid, niet op main.
+- AvatarSample_E (CC0, opengameart avatarsample_e.zip) op 360 mm: gestart, na ±30 minuten nog bezig met Figure from rig, geen uitslag in deze run.

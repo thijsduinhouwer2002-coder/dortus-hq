@@ -2,6 +2,8 @@
 
 **Weekdoel (Dortus 2.0, vr 4 tot di 8 dec, hoofdchat):** de avatar-lijn live (Pro-versie met de VRoid-reparatie, dortus.com/avatar/, hoofdbeeld, Short, mails aan avatarmakers, BOOTH JP). Maat: eerste verkoop via `utm_medium=avatar`. Zie `organisatie/bord.md`.
 
+**Pro 1.2.15 op main (#881, vr 4 dec ±23:50 NL, nog niet uitgebracht):** heupen op VRoid als scharnier naar voren (0 tot 60 graden, staan en stappen, geen kogel) na een dunne spleet tussen de dijen. AvatarSample_D: 9 van 9 op 360 mm, 7 op 300 mm (heupen passen daar nog niet, zie architectuur.md), GEZIEN Daan #885 en Bram. Winkelregel alleen "from about 36 cm".
+
 **Pro 1.2.14 klaargezet (#874, vr 4 dec ±22:00 NL):** deelnamen bij kogels gerepareerd (#879: op AvatarSample_D nu alle 8 delen goed, "Body head", "Body torso", GEZIEN), en tak `claude/blender-419` (1.2.10 tot 1.2.12, live) op main gezet: die ontbrak, een 1.2.14 van main had live fixes weggehaald. Plakkaart `winkel/plak-1.2.14.md`, inhoud-hash `2ade9c8e...`. Wacht op e2e van de push en nakeuring Daan.
 
 **Weekdoel (30 nov tot 6 dec, hoofdmanager ma 30 nov 09:40):** bereik naar geld. (1) Gratis Click Joints op Extensions van 473 naar 600 downloads (GEZIEN 473 ma 08:50). (2) 3 nieuwe betaalde Pro-verkopen (totaal nu 2, GEZIEN). (3) Elke klik op een koopknop gemeten (#624). Alles wat geen download of verkoop dichterbij brengt, wacht.

@@ -508,7 +508,7 @@ def midden_doorsnede(bvh, o, m, u):
     return o if _binnen_bvh(bvh, o) else None
 
 
-def scharnier_plekken(context, doel, m, lengte):
+def scharnier_plekken(context, doel, m, lengte, factoren=(0.0, 0.1, 0.2)):
     """Pro 1.1 (17 nov run 18): kandidaten voor een scharnier. Rigs zetten het bot van knie en elleboog vaak niet in
     het midden van het lid (MakeHuman-mens op 180 mm: elleboog 2,75 mm tot de voorkant en 6,55 tot de achterkant),
     en het scharnier meet de dikte als de kortste kant (scharnier_vorm.maten). Daarom eerst de botkop in het midden
@@ -519,7 +519,7 @@ def scharnier_plekken(context, doel, m, lengte):
     u = eenheid_per_mm(context.scene)
     as_l = m.col[2].to_3d().normalized()
     uit = [(m, 0.0)]
-    for f in (0.0, 0.1, 0.2):
+    for f in factoren:
         o = m.to_translation() + as_l * f * lengte
         for _ in range(2):  # twee keer: na de eerste schuif ligt het midden langs de andere as iets anders
             for kol in (0, 1):
@@ -535,6 +535,116 @@ def scharnier_plekken(context, doel, m, lengte):
         if all((k.to_translation() - x.to_translation()).length > 0.2 * u for x, _mm in uit):
             uit.append((k, f * lengte / u))
     return uit
+
+
+HEUP_STAND = 90  # vorm van het scharnier (keuze 90, 115 of 135)
+HEUP_GRADEN = 60  # eindstop: lopen en stappen; 90 (zitten) haalde te veel van het bekken weg (verlies 6,3%, GEZIEN)
+
+
+def benen_los(context, doel, arm, pb, u):
+    """1.2.15 (#881): raken de dijen elkaar (VRoid na Make watertight), dan raakt elke heupsnede ook de andere dij.
+    Eén keer per deel: een dunne spleet in het midden tussen de benen, van net boven de knie tot het kruis (het
+    laagste punt op de middenlijn dat binnen de mesh ligt). Zonder kruis onder de heup: niets doen."""
+    fig = doel.get("cj_figuur", doel.name)
+    if context.scene.get("cj_benen_los") == fig:  # één keer per figuur: na de eerste heup is het deel een nieuw object
+        return
+    context.scene["cj_benen_los"] = fig
+    mw = arm.matrix_world
+    heup = mw @ pb.head
+    knie = min([mw @ c.head for c in pb.children], key=lambda v: v.z, default=None)
+    if knie is None:
+        return
+    x_mid = mw.translation.x
+    bvh = bvh_van(doel, context.evaluated_depsgraph_get())
+    stap = 0.5 * u
+    z, kruis = knie.z + 2 * u, None
+    while z < heup.z:
+        if _binnen_bvh(bvh, Vector((x_mid, heup.y, z))):
+            kruis = z
+            break
+        z += stap
+    if kruis is None or kruis <= knie.z + 3 * u:
+        return
+    context.scene["cj_kruis_z"] = kruis  # heup_scharnier zoekt alleen onder het kruis
+    breed = max(0.6, 2 * context.scene.click_joints.speling_mm) * u
+    onder, boven = knie.z + 2 * u, kruis + 0.5 * u
+    me = bpy.data.meshes.new("cj_spleet")
+    import bmesh as _bm
+    b = _bm.new()
+    _bm.ops.create_cube(b, size=1.0)
+    b.to_mesh(me)
+    b.free()
+    gat = bpy.data.objects.new("cj_spleet", me)
+    context.scene.collection.objects.link(gat)
+    gat.location = (x_mid, heup.y, (onder + boven) / 2)
+    gat.scale = (breed, 80 * u, boven - onder)
+    context.view_layer.update()
+    oud_data = doel.data.copy()  # terug als de spleet de mesh openbreekt
+    mod = doel.modifiers.new("cj_spleet", "BOOLEAN")
+    mod.operation, mod.object, mod.solver = "DIFFERENCE", gat, "EXACT"
+    for o in [o for o in context.view_layer.objects if o is not None]:
+        o.select_set(False)
+    doel.select_set(True)
+    context.view_layer.objects.active = doel
+    for m in list(doel.modifiers):  # alleen de spleet toepassen; een Armature-modifier blijft staan
+        if m.name != "cj_spleet":
+            continue
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    bpy.data.objects.remove(gat)
+    bpy.data.meshes.remove(me)
+    from ..gesloten import is_gesloten
+    if not is_gesloten(doel)[0]:  # toets rig_omhoog: de spleet gaf open randen; dan geen spleet
+        kapot = doel.data
+        doel.data = oud_data
+        bpy.data.meshes.remove(kapot)
+        context.scene.pop("cj_kruis_z", None)
+        return
+    bpy.data.meshes.remove(oud_data)
+
+
+def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst):
+    """1.2.15 (#881): heup als scharnier, buigkant naar de voorkant van de figuur (de dij gaat naar voren), op 10 tot
+    40% van het dijbot. Elke plek met een los stuk of verlies boven VERLOREN_MAX wordt teruggedraaid. Geeft
+    (ok, matrix, nieuwe delen)."""
+    from . import figuur
+    from ..eigenschappen import eenheid_per_mm
+    u = eenheid_per_mm(context.scene)
+    m0 = buig_naar(cursor_matrix(arm, pb, 1), voorkant)
+    delen = [o for o in context.scene.objects if o.type == "MESH" and o.visible_get()
+             and (o is mesh or o.get("cj_figuur") == fig)]
+    doel = deel_met(context, delen, m0.to_translation() + m0.col[2].to_3d().normalized() * 0.25 * lengte)
+    if doel is None:
+        return False, None, None
+    benen_los(context, doel, arm, pb, u)
+    context.view_layer.update()
+    cursor = context.scene.cursor
+    # Het dijbot kan kort zijn (VRoid met Temperance: 13 mm op een figuur van 300 mm, GEZIEN): reken met de afstand
+    # tot de knie (kop van het kindbot) en zoek op 10 tot 35% daarvan, waar de dij los van het bekken staat.
+    mw = arm.matrix_world
+    dij = max([((mw @ c.head) - (mw @ pb.head)).length for c in pb.children] + [lengte])
+    plekken = scharnier_plekken(context, doel, m0, dij, (0.10, 0.15, 0.20, 0.25, 0.30, 0.35))[1:]
+    kruis = context.scene.get("cj_kruis_z")
+    if kruis is not None:  # boven het kruis zitten de dijen nog aan elkaar: daar raakt de snede ook de andere dij
+        plekken = [p for p in plekken if p[0].to_translation().z < kruis - 1.0 * u]
+    for mk, _mm in plekken:
+        for o in [o for o in context.view_layer.objects if o is not None]:
+            o.select_set(False)
+        doel.select_set(True)
+        context.view_layer.objects.active = doel
+        cursor.rotation_mode = "QUATERNION"
+        cursor.matrix = mk
+        voor = {o.name for o in bpy.data.objects}
+        ok, _melding, nieuw = figuur.plaats_gewricht(context, "HIP", naam, HEUP_GRADEN, herkomst,
+                                                     soort_over=("HINGE", HEUP_STAND))
+        if not ok:
+            continue
+        kapot = any(stukken(d) > 1 for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH")
+        verlies = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
+        if kapot or verlies > VERLOREN_MAX:
+            draai_terug(context, doel, voor)
+            continue
+        return True, mk, nieuw
+    return False, None, None
 
 
 def gedraaid(m, voor=Vector((0, -1, 0))):
@@ -1127,6 +1237,13 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 melding = kogel_reden(sleutel, melding)
             if not ok and geblokkeerd and not melding:
                 melding = "no room for a ball joint that can move here (it would be blocked)"
+            if not ok and sleutel == "HIP" and uit_voeten:
+                # 1.2.15 (#881, VRoid): op alle drie geteste VRoid-avatars past aan de heup geen kogel die beweegt
+                # ("only a tiny ball", "blocked"): de dijen staan dicht tegen elkaar en tegen het bekken. Dan een
+                # scharnier dat de dij naar voren laat zwaaien (zitten en lopen), iets het been in waar de dij vrij is.
+                h_ok, h_m, h_nieuw = heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst)
+                if h_ok:
+                    ok, m, nieuw = True, h_m, h_nieuw
             if ok:
                 gelukt.append(naam)
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
