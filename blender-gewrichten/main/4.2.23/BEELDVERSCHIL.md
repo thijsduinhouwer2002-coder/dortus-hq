@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47412763749, commit 0302d4bdf19da31084de8a835baa032a61ee9053, commitdatum 1796413937, 2026-12-04T20:30:15Z
+Referentie: referentie uit run 47414579643, commit 8e251221db01128ace050480207ba8837b2ae70f, commitdatum 1796414548, 2026-12-04T20:34:44Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -33,7 +33,7 @@ Referentie: referentie uit run 47412763749, commit 0302d4bdf19da31084de8a835baa0
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 9 px (0.000%), ruis | |
+| 5-waaier-x.png | 53 px (0.003%), ruis | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 110 px (0.005%), ruis | |
 | 8-winkel-x.png | 58 px (0.003%), ruis | |
@@ -44,4 +44,4 @@ Referentie: referentie uit run 47412763749, commit 0302d4bdf19da31084de8a835baa0
 | d2-venster.png | gelijk | |
 | p13-d-x.png | 33 px (0.002%), ruis | |
 | p13-e-x.png | 1 px (0.000%), ruis | |
-| p14b-e-x.png | gelijk | |
+| p14b-e-x.png | 7 px (0.000%), ruis | |
