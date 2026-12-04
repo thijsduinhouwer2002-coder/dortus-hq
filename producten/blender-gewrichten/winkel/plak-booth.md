@@ -1,6 +1,6 @@
 # Plakkaart BOOTH (booth.pm, Japan): gratis Click Joints 0.1.4 en Click Joints Pro 1.2.12 (2 dec 2026)
 
-**Status: wacht op Daan**
+**Status: tekst Daan ja (8) #778, vierkanten GESLAAGD en Daan ja (8) #818. Wacht alleen op de winkel van Thijs (vr 4 dec: subdomein dortus.booth.pm is vrij, ingevuld in Chrome HP).**
 
 **Voor:** hoofdchat, nadat Thijs een BOOTH-winkel heeft (pixiv-account of e-mail, plus eigenaarsgegevens en PayPal: alleen Thijs). Twee losse producten: eerst Pro, dan gratis (dan kan gratis meteen naar de Pro-pagina linken), zoals bij itch.io.
 
