@@ -1,0 +1,176 @@
+"""Toets 1.2.13 (#859, keuring b40a0d9 moet 2): "Figure from rig" op een rig waarvan elk bot recht omhoog wijst.
+
+Zo laat het gewone glTF-importeren (Bone Dir "Blender") een VRoid-avatar (.vrm) achter: de armen liggen in T-houding
+langs X, maar elk bot wijst naar +Z. Pro neemt dan de lijn naar het kindbot als lidas, en een elleboog zonder grens
+uit de rig buigt naar de voorkant van de figuur (uit de voeten: enkel naar teen) en snijdt met omhulsel H.
+Figuur: dezelfde als toetsen_rig_armen.py (benen r 8, romp 40 x 20 x 70, armen r 6), maar met botten van 8 mm omhoog,
+een hand onder elke onderarm en een voet met teen onder elke knie. De tenen wijzen naar +Y: deze figuur kijkt naar +Y,
+net als AvatarSample_D, dus de ellebogen moeten naar +Y buigen (zonder de reparatie bogen ze naar de rug, -Y).
+Eist: lidas van onder- en bovenarm langs de arm, benen (bot precies tegengesteld aan het been) ongewijzigd, voorkant +Y,
+beide ellebogen geplaatst als scharnier met lidas langs X en buigkant naar +Y, alle delen gesloten. Zonder tenen valt
+de voorkant terug op -Y (de voorkant van Blender, zoals voorheen). In 4.2 (alleen Exact) mag een knie of heup
+wegvallen, elk met reden, zoals in toetsen_rig_armen.py.
+Gebruik: blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- <betaalde zip>
+"""
+import importlib
+import math
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+FOUT = []
+
+
+def log(t):
+    print(f"[cj-omhoog] {t}", flush=True)
+
+
+def check(ok, t):
+    log(("OK   " if ok else "FOUT ") + t)
+    if not ok:
+        FOUT.append(t)
+
+
+def mod(naam):
+    return importlib.import_module(f"bl_ext.user_default.click_joints.{naam}")
+
+
+def figuur(B=90.0, tenen=True):
+    for ob in list(bpy.data.objects):
+        bpy.data.objects.remove(ob)
+    for a in list(bpy.data.armatures):
+        bpy.data.armatures.remove(a)
+    us = bpy.context.scene.unit_settings
+    us.system, us.scale_length, us.length_unit = "METRIC", 0.001, "MILLIMETERS"
+    inst = bpy.context.scene.click_joints
+    inst.speling_mm, inst.as_bron, inst.uit_elkaar, inst.kogel_auto = 0.2, "CURSOR", False, True
+    bm = bmesh.new()
+    for x in (-10.0, 10.0):
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=8, radius2=8, depth=B,
+                              matrix=Matrix.Translation((x, 0, B / 2)))
+    bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((0, 0, B + 30)) @ Matrix.Diagonal((40, 20, 70, 1)))
+    for s in (-1, 1):
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=6, radius2=6, depth=75,
+                              matrix=Matrix.Translation((s * 55, 0, B + 55)) @ Matrix.Rotation(math.radians(90), 4, "Y"))
+    me = bpy.data.meshes.new("o")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("o", me)
+    bpy.context.scene.collection.objects.link(ob)
+    r = ob.modifiers.new("v", "REMESH")
+    r.mode, r.voxel_size = "VOXEL", 0.6
+    dg = bpy.context.evaluated_depsgraph_get()
+    me2 = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    bpy.data.objects.remove(ob)
+    mesh = bpy.data.objects.new("avatar", me2)
+    bpy.context.scene.collection.objects.link(mesh)
+    data = bpy.data.armatures.new("rig")
+    arm = bpy.data.objects.new("rig", data)
+    bpy.context.scene.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    kn, sch = B / 2, B + 55
+
+    def bot(naam, kop, ouder=None):
+        b = data.edit_bones.new(naam)
+        b.head, b.tail = kop, (kop[0], kop[1], kop[2] + 8.0)  # elk bot 8 mm recht omhoog, zoals na glTF-import
+        b.roll = 0.0
+        if ouder is not None:
+            b.parent = ouder
+        return b
+
+    for k, s in (("L", 1), ("R", -1)):
+        th = bot(f"thigh.{k}", (s * 10, 0, B - 2))
+        sh = bot(f"shin.{k}", (s * 10, 0, kn), th)
+        vo = bot(f"foot.{k}", (s * 10, 0, 4), sh)
+        if tenen:
+            bot(f"toe.{k}", (s * 10, 12, 1), vo)
+        ua = bot(f"upper_arm.{k}", (s * 24, 0, sch))
+        fa = bot(f"forearm.{k}", (s * 55, 0, sch), ua)
+        bot(f"hand.{k}", (s * 88, 0, sch), fa)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    mesh.modifiers.new("Armature", "ARMATURE").object = arm
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    mesh.select_set(True)
+    bpy.context.view_layer.objects.active = mesh
+    return mesh, arm
+
+
+def assen(arm):
+    """Rekenregels zonder snijden: lidas, scheef of niet, voorkant."""
+    rig = mod("betaald.rig")
+    for k, s in (("L", 1), ("R", -1)):
+        for b in (f"forearm.{k}", f"upper_arm.{k}"):
+            pb = arm.pose.bones[b]
+            lid = rig.cursor_matrix(arm, pb, 1).col[2].to_3d()
+            check(rig.is_scheef(arm, pb), f"{b} staat scheef op de lijn naar zijn kind")
+            check(lid.dot(Vector((s, 0, 0))) > 0.999, f"{b}: lidas langs de arm ({tuple(round(c, 3) for c in lid)})")
+        for b in (f"shin.{k}", f"thigh.{k}"):
+            pb = arm.pose.bones[b]
+            oud = (arm.matrix_world @ pb.matrix).to_3x3() @ Vector((0, 1, 0))
+            lid = rig.cursor_matrix(arm, pb, 1).col[2].to_3d()
+            check(not rig.is_scheef(arm, pb), f"{b}: bot precies tegengesteld aan het been telt niet als scheef")
+            check(lid.dot(oud.normalized()) > 0.999, f"{b}: lidas ongewijzigd ({tuple(round(c, 3) for c in lid)})")
+    lijst = rig.gewrichten(arm)
+    voor = rig.figuur_voor(arm, lijst)
+    check(voor.dot(Vector((0, 1, 0))) > 0.99, f"voorkant uit de voeten +Y ({tuple(round(c, 3) for c in voor)})")
+    m = rig.buig_naar(rig.cursor_matrix(arm, arm.pose.bones["forearm.L"], 1), voor)
+    check(m.col[1].to_3d().dot(voor) > 0.99 and m.col[2].to_3d().dot(Vector((1, 0, 0))) > 0.999,
+          "buig_naar: buigkant naar voren, lidas blijft")
+    return lijst
+
+
+def main():
+    zip_pad = sys.argv[sys.argv.index("--") + 1]
+    if "figuur_uit_rig" not in dir(bpy.ops.click_joints):
+        bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
+
+    rig = mod("betaald.rig")
+    nieuw = all(hasattr(rig, f) for f in ("naar_kind", "is_scheef", "figuur_voor", "buig_naar"))
+    check(nieuw, "rekenregels voor scheve botten aanwezig")
+    if nieuw:
+        _mesh, arm = figuur(tenen=False)
+        voor = rig.figuur_voor(arm, rig.gewrichten(arm))
+        check(voor.dot(Vector((0, -1, 0))) > 0.99, f"zonder tenen: voorkant -Y zoals voorheen ({tuple(voor)})")
+
+    _mesh, arm = figuur()
+    lijst = assen(arm) if nieuw else rig.gewrichten(arm)
+    log(f"gewrichten in de rig: {[x[2] for x in lijst]}")
+    try:
+        r = bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        r = {f"fout {e}"}
+    fig = mod("betaald.figuur")
+    alle = fig.figuur_gewrichten(bpy.context.scene.objects, "avatar")
+    per = {x["naam"]: x for x in alle}
+    delen = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == "avatar" and o.visible_get()
+             and o.type == "MESH"]
+    over = next((o.get("cj_rig_overgeslagen") for o in delen if o.get("cj_deel")), "") or ""
+    log(f"uitslag {r}; {[fig.regel(x) for x in alle]}; overgeslagen: {over}")
+    for k, s in (("Left", 1), ("Right", -1)):
+        n = f"{k} elbow"
+        check(n in per and per[n]["soort"] == "HINGE", f"{n} geplaatst als scharnier ({per.get(n)})")
+        d = next((o for o in delen if o.get("cj_naam") == n and "cj_buigkant" in o), None)
+        if d is None:
+            check(False, f"{n}: deel met lidas en buigkant gevonden")
+            continue
+        lid, buig = Vector(d["cj_as"]).normalized(), Vector(d["cj_buigkant"]).normalized()
+        check(abs(lid.x) > 0.95, f"{n}: lidas langs de arm ({tuple(round(c, 3) for c in lid)})")
+        check(buig.y > 0.9, f"{n}: buigt naar de voorkant +Y ({tuple(round(c, 3) for c in buig)})")
+    namen = [f"{k} {w}" for k in ("Left", "Right") for w in ("knee", "hip", "shoulder")]
+    mis = [n for n in namen if n not in per]
+    if bpy.app.version < (4, 5, 0):
+        check(all(f"{n} (" in over for n in mis), f"4.2: elk overgeslagen gewricht met reden ({mis}; {over})")
+    else:
+        check(all(f"{w} knee" in per for w in ("Left", "Right")), f"beide knieën ({sorted(per)})")
+        check(all(f"{n} (" in over for n in mis), f"elk overgeslagen gewricht met reden ({mis}; {over})")
+    ges = mod("gesloten")
+    check(bool(delen) and all(ges.is_gesloten(o)[0] for o in delen), f"alle {len(delen)} delen gesloten")
+    log(f"aantal gewrichten {len(per)} van {len(lijst)}")
+    log(f"KLAAR {len(FOUT)} FOUT")
+
+
+main()

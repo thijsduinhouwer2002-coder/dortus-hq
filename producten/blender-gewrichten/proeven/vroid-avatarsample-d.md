@@ -64,3 +64,9 @@ Variant armen 70 graden omlaag niet opnieuw gedraaid. Nog overgeslagen op 300 mm
 | Base_Female (geen kleding) | 5: elleboog L+R, knie L+R, nek | schouders ("arm touches the body or is short"), heupen ("only a tiny ball fits here (the bone sits near the skin)") |
 
 Conclusie: op 2 van 3 VRoid-avatars 7 van 9 gewrichten. **De heupen lukken op alle drie niet, ook zonder rok**: het ligt dus niet (alleen) aan de rok, maar aan waar het heupbot van VRoid zit (dicht bij de huid) en benen die dicht bij elkaar staan. Voor Bram (#859).
+
+## Update vr 4 dec ±19:00 NL, Bram: vaste toets voor de reparatie (keuring b40a0d9, moet 1 tot 3)
+- **Oude rigs ongewijzigd (moet 1):** alle `OK`/`FOUT`-regels van de rig-toetsen (Rigify, MPFB, robot, MakeHuman, Meshy, armen) in run 47371289994 (b40a0d9) naast run 47369746756 (184f355, ervoor), per versie 4.2.23, 5.2.3 en 5.3.0: zelfde regels en aantallen gewrichten, 0 FOUT. Verschil alleen in de enkelpercentages van de robot (13 tot 19%) en de kniepunten van Meshy in 4.2.23; die wisselen ook tussen twee runs zonder codewijziging (run 47365218862 naast 47369746756) (GEZIEN, logs via de Actions-API).
+- **Nieuwe toets (moet 2):** `e2e/toetsen_rig_omhoog.py`, in de e2e na de armen-toets. Figuur met elk bot 8 mm omhoog, tenen naar +Y. Lokaal in Blender 5.3.0 op de huidige code: 0 FOUT, 6 van 8 gewrichten (ellebogen naar +Y met lidas langs X, knieën, schouders; heupen met reden), 7 delen gesloten. Op de code van vóór b40a0d9: 5 FOUT, ellebogen "Tight", dezelfde fout als op AvatarSample_D (GEZIEN, lokaal). 4.2.23 en 5.2.3: zie de e2e op deze commit.
+- **architectuur.md (moet 3):** nieuw punt "scheve botten" bij `betaald/rig.py`.
+- Winkelregel in `winkel/pro-volgende.md` smaller (kan 1): getest op één VRoid-avatar op 300 mm, nek en heupen zelf.

@@ -1024,4 +1024,3 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
 
 
 KLASSEN = (CLICK_JOINTS_OT_figuur_uit_rig,)
-
