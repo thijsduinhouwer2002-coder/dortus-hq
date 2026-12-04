@@ -15,6 +15,7 @@
 | 4 | Short avatar naar figuur | Regisseur, Daan keurt | #864 | in de maak |
 | 5 | Mails aan makers van avatars (hooguit 5 per dag) | Verspreider, Daan keurt, hoofdchat verstuurt | #865, #869 | 3 mails ter keuring |
 | 6 | BOOTH-tekst JP met de avatarhoek | hoofdchat | #873 | **live** op BOOTH 9296907 met tags VRoid, VRChat, VRM, アバター (vr 4 dec 22:40, curl GEZIEN) |
+| 8 | Gratis printset AvatarSample_D (CC0) op BOOTH, Printables, Gumroad als lokker | hoofdchat, Daan keurt | #891 | zip klaar (8 delen uit 1.2.14, GEZIEN), plakkaart EN/JP; keuring Daan |
 | 7 | Heupen op VRoid (1.2.15) | hoofdchat, Daan keurt, Bram zet op main | #881, #885 | tak heup-scharnier 928170c: 9 van 9 op 360 mm, 10 gesloten delen (GEZIEN); keuring Daan |
 
 ## Lopende verkoop
