@@ -70,7 +70,7 @@ def verloop_pro():
         yield 0.1
         h, hr = hoogte_px(g3, [ob])
         if h > 10:
-            D = D * h / (0.71 * hr)
+            D = D * h / (float(os.environ.get("CJ_VULLING", "0.71")) * hr)   # regisseur-65: hond is breed, CJ_VULLING lager
     zicht(g3, -40, 80.0, D, midden)
     film["metingen"]["afstand"] = round(D, 1)
     yield 0.3

@@ -1,0 +1,40 @@
+{
+ "duur": 16.97,
+ "tijdlijn": [
+  {
+   "stuk": "hook: hond in pose, rechtervoorpoot naar voren met gebogen elleboog",
+   "van_opname": 15.899,
+   "film_van": 0.0,
+   "sec": 1.5
+  },
+  {
+   "stuk": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van_opname": 2.399,
+   "film_van": 1.5,
+   "sec": 1.767
+  },
+  {
+   "stuk": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van_opname": 4.166,
+   "film_van": 3.267,
+   "sec": 3.333
+  },
+  {
+   "stuk": "rechterelleboog (voorpoot) van opzij tot de stop uit de rig, dan rood voorbij",
+   "van_opname": 8.966,
+   "film_van": 6.6,
+   "sec": 3.167
+  },
+  {
+   "stuk": "kleur en pose (poot geven)",
+   "van_opname": 13.199,
+   "film_van": 9.767,
+   "sec": 4.2
+  },
+  {
+   "stuk": "eindbeeld met prijs",
+   "film_van": 13.967,
+   "sec": 3.0
+  }
+ ]
+}

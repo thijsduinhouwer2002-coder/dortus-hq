@@ -1,5 +1,5 @@
 {
- "uitleg": "Regisseur 65 (vr 4 dec 2026): Pro-Short met een HOND (figuur_hond.py, eigen vormen en eigen rig met upper_arm/forearm en thigh/shin). Vraag 'Can this dog become a poseable print?'. Echte klik op Figure from rig (9 gewrichten, 10 delen: 4 scharnieren met stop uit de rig, kogels in schouders, heupen en nek), Exploded view, rechterelleboog (voorpoot) van opzij tot de stop uit de rig (120 graden) en rood voorbij, kleur, pose hond_poot (poot geven), Fit test-zin, eindbeeld $19 met dortus.com/yt.",
+ "uitleg": "Regisseur 65 r2 (vr 4 dec 2026 middag, uitsnedes voor de brede hond, CJ_VULLING 0.55, CJ_PAN -160): Pro-Short met een HOND (figuur_hond.py, eigen vormen en eigen rig met upper_arm/forearm en thigh/shin). Vraag 'Can this dog become a poseable print?'. Echte klik op Figure from rig (9 gewrichten, 10 delen: 4 scharnieren met stop uit de rig, kogels in schouders, heupen en nek), Exploded view, rechterelleboog (voorpoot) van opzij tot de stop uit de rig (120 graden) en rood voorbij, kleur, pose hond_poot (poot geven), Fit test-zin, eindbeeld $19 met dortus.com/yt.",
  "pijl_schaal": 2.0,
  "eind_sec": 3.0,
  "stukken": [
@@ -10,15 +10,15 @@
    "zoom": [
     [
      0,
-     290,
-     1060,
-     840
+     575,
+     1150,
+     920
     ],
     [
      1.5,
-     290,
-     1050,
-     820
+     575,
+     1150,
+     900
     ]
    ],
    "muis_tot": 0,
@@ -106,15 +106,15 @@
    "zoom": [
     [
      0,
-     330,
-     1330,
-     640
+     345,
+     1220,
+     700
     ],
     [
      3.4,
-     330,
-     1350,
-     620
+     345,
+     1220,
+     680
     ]
    ],
    "tekst": [
@@ -144,27 +144,27 @@
    "zoom": [
     [
      0,
-     320,
-     1100,
-     820
+     400,
+     1250,
+     1000
     ],
     [
      0.8,
-     330,
-     860,
-     640
+     390,
+     1380,
+     600
     ],
     [
      9.0,
-     330,
-     860,
-     640
+     390,
+     1380,
+     600
     ]
    ],
    "tekst": [
     {
      "van": 0,
-     "tot": 1.65,
+     "tot": 1.85,
      "regels": [
       "The leg stops",
       "where your rig stops"
@@ -177,7 +177,7 @@
      "band": true
     },
     {
-     "van": 1.65,
+     "van": 1.85,
      "tot": 9.0,
      "regels": [
       "Too far? Red shows",
@@ -199,21 +199,21 @@
    "zoom": [
     [
      0,
-     315,
-     1090,
-     900
+     600,
+     1250,
+     960
     ],
     [
      2.0,
-     300,
-     1070,
-     860
+     585,
+     1190,
+     935
     ],
     [
      4.2,
-     290,
-     1050,
-     820
+     575,
+     1150,
+     920
     ]
    ],
    "tekst": [

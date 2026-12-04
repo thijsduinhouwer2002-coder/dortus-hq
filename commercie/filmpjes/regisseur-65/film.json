@@ -1,28 +1,28 @@
 {
  "fps": 30,
  "delen": {
-  "start": 1796376536.614,
-  "knop": 1796376537.281,
-  "expl": 1796376538.781,
-  "expl_eind": 1796376541.714,
-  "knie": 1796376542.081,
-  "knie_rood": 1796376544.514,
-  "kleur": 1796376546.148,
-  "pose": 1796376547.914,
-  "eind_weergave": 1796376550.348,
-  "eind": 1796376550.348
+  "start": 1796384235.708,
+  "knop": 1796384236.375,
+  "expl": 1796384237.875,
+  "expl_eind": 1796384240.808,
+  "knie": 1796384241.175,
+  "knie_rood": 1796384244.242,
+  "kleur": 1796384246.508,
+  "pose": 1796384248.275,
+  "eind_weergave": 1796384250.708,
+  "eind": 1796384250.708
  },
  "n": 0,
  "kliks": [
   0.633,
   2.1,
   5.4,
-  5.8,
-  6.267
+  6.433,
+  6.9
  ],
  "echt": true,
  "metingen": {
-  "afstand": 239.3,
+  "afstand": 296.8,
   "knop_ocr": [
    881,
    183
@@ -51,6 +51,7 @@
   ],
   "knie_stop": 120.0,
   "draai_knie": -91.3,
+  "pan_px": -160,
   "bend_ocr": [
    755,
    919
@@ -59,12 +60,12 @@
   "knie_rood": 137.3,
   "knie_rood_vlakken": 11,
   "pose_botsingen": 0,
-  "pose_naam": "hond_poot",
-  "n_toets": 9.533,
+  "pose_naam": "reserve",
+  "n_toets": 10.8,
   "pose_rood_vlakken": 0,
   "vangnet": [],
   "draai_eind": -91.3,
-  "weergave_sec": 13.73
+  "weergave_sec": 15.0
  },
  "muis": [],
  "vlakken": {},
