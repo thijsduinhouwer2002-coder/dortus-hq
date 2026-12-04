@@ -223,8 +223,12 @@ def verloop_pro():
     # materialen: per deel een eigen kopie (voor deel voor deel kleur), eerst alles grijs
     for o in delen:
         o.rotation_mode = "QUATERNION"
-    R.kleur_herstel(delen)
-    S.plastic(delen, gewricht="contrast", gewricht_kleur=R.GEWRICHT)
+    if os.environ.get("CJ_FIGUUR") == "tekenpop":   # regisseur-63: houten tekenpop, hout en messing (figuur_tekenpop.py)
+        import figuur_tekenpop as _TP
+        _TP.materialen(delen)
+    else:
+        R.kleur_herstel(delen)
+        S.plastic(delen, gewricht="contrast", gewricht_kleur=R.GEWRICHT)
     echt = {}
     for o in delen:
         for i, m in enumerate(o.data.materials):

@@ -25,7 +25,7 @@ import studio as S  # noqa: E402
 
 
 def figuur():
-    arm, ob, punten = FL.laad_figuur("robot", 220.0)
+    arm, ob, punten = FL.laad_figuur(os.environ.get("CJ_FIGUUR", "robot"), 220.0)  # regisseur-63: tekenpop
     arm.data.display_type = "STICK"
     arm.show_in_front = True
     inst = bpy.context.scene.click_joints

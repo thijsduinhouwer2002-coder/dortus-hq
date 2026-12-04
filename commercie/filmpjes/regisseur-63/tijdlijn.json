@@ -1,0 +1,40 @@
+{
+ "duur": 17.57,
+ "tijdlijn": [
+  {
+   "stuk": "hook: houten tekenpop in pose",
+   "van_opname": 15.9,
+   "film_van": 0.0,
+   "sec": 1.5
+  },
+  {
+   "stuk": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van_opname": 2.4,
+   "film_van": 1.5,
+   "sec": 1.767
+  },
+  {
+   "stuk": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van_opname": 4.166,
+   "film_van": 3.267,
+   "sec": 3.333
+  },
+  {
+   "stuk": "linkerknie tot de stop uit de rig, dan rood voorbij",
+   "van_opname": 8.366,
+   "film_van": 6.6,
+   "sec": 3.767
+  },
+  {
+   "stuk": "kleur en pose",
+   "van_opname": 13.2,
+   "film_van": 10.367,
+   "sec": 4.2
+  },
+  {
+   "stuk": "eindbeeld met prijs",
+   "film_van": 14.567,
+   "sec": 3.0
+  }
+ ]
+}

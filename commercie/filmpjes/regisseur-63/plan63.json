@@ -1,0 +1,246 @@
+{
+ "uitleg": "Regisseur 63 (vr 4 dec 2026): Pro-Short met een ander figuur dan de robot-reeks 56 tot 62: de houten tekenpop (studio/figuur_tekenpop.py, eigen werk) met rig. Echte klik op Figure from rig (9 gewrichten, 10 delen), Exploded view, linkerknie tot de stop uit de rig (120 graden) en rood voorbij, kleur hout en messing, pose, Fit test-zin, eindbeeld $19 met dortus.com/yt.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: houten tekenpop in pose",
+   "van": "eind",
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     430,
+     1060,
+     840
+    ],
+    [
+     1.5,
+     430,
+     1050,
+     820
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "Want to 3D print a",
+      "poseable mannequin?"
+     ],
+     "g": 80,
+     "y": 210,
+     "geel": [
+      1
+     ]
+    }
+   ],
+   "van_plus": -1.5
+  },
+  {
+   "naam": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": -0.4,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     0.9,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.4,
+     870,
+     1480,
+     420
+    ],
+    [
+     9.0,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "One click:",
+      "Figure from rig"
+     ],
+     "g": 80,
+     "y": 1700,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "markering": [
+    {
+     "van": 0.4,
+     "tot": 0.62,
+     "box": [
+      711,
+      212,
+      1027,
+      244
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van": "expl",
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     330,
+     1330,
+     640
+    ],
+    [
+     3.4,
+     330,
+     1350,
+     620
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "10 parts, 9 joints,",
+      "made from the rig"
+     ],
+     "g": 76,
+     "y": 230,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "van_plus": -0.4
+  },
+  {
+   "naam": "linkerknie tot de stop uit de rig, dan rood voorbij",
+   "van": "knie",
+   "van_plus": 0.5,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     520,
+     1360,
+     800
+    ],
+    [
+     1.2,
+     385,
+     1470,
+     770
+    ],
+    [
+     9.0,
+     385,
+     1470,
+     770
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 2.25,
+     "regels": [
+      "The knee stops",
+      "where your rig stops"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 2.25,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     455,
+     1090,
+     900
+    ],
+    [
+     2.0,
+     440,
+     1070,
+     860
+    ],
+    [
+     4.2,
+     430,
+     1050,
+     820
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230
+    }
+   ]
+  }
+ ]
+}
