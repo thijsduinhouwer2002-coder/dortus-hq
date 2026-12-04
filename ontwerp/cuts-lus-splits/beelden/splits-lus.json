@@ -1,0 +1,44 @@
+{
+ "fps": 12,
+ "beeldjes": 66,
+ "seconden": 5.5,
+ "model": "Horse Statue 01, Poly Haven, CC0",
+ "hoogte_mm": 520.0,
+ "printer": "A1",
+ "bed_mm": 256.0,
+ "stukken": 12,
+ "pennen": 51,
+ "grootste_stuk_mm": [
+  51.5,
+  141.4,
+  193.1
+ ],
+ "status": [
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen"
+ ],
+ "standen": [
+  "h",
+  "0",
+  "0.08",
+  "0.18",
+  "0.3",
+  "0.44",
+  "0.58",
+  "0.72",
+  "0.85",
+  "0.95",
+  "1"
+ ],
+ "bron": "release cuts-lus-splits-1 (sNNN.json: wat de add-on meldde per stand)"
+}
