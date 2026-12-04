@@ -1,6 +1,6 @@
 # Plakkaart BOOTH (booth.pm, Japan): gratis Click Joints 0.1.4 en Click Joints Pro 1.2.12 (2 dec 2026)
 
-**Status: tekst Daan ja (8) #778, vierkanten GESLAAGD en Daan ja (8) #818. Wacht alleen op de winkel van Thijs (vr 4 dec: subdomein dortus.booth.pm is vrij, ingevuld in Chrome HP).**
+**Status: LIVE vr 4 dec 11:41. Gratis https://dortus.booth.pm/items/9296940 , Pro ¥3.000 https://dortus.booth.pm/items/9296907 (tekst Daan ja (8) #778, vierkanten GESLAAGD en Daan ja (8) #818).**
 
 **Voor:** hoofdchat, nadat Thijs een BOOTH-winkel heeft (pixiv-account of e-mail, plus eigenaarsgegevens en PayPal: alleen Thijs). Twee losse producten: eerst Pro, dan gratis (dan kan gratis meteen naar de Pro-pagina linken), zoals bij itch.io.
 
@@ -89,7 +89,7 @@ Click Joints Pro は、あなたのキャラクターを3Dプリントできる�
 ■ インストール
 zipをダウンロードしたら、解凍せずに使います。Blenderで Edit > Preferences > Get Extensions > 右上の矢印 > Install from Disk を選び、zipを指定してください。3DビューポートでNキーを押し、「Click Joints」タブを開きます。
 
-まず試してみたい方は、無料版 Click Joints をどうぞ：[無料版のBOOTHページのリンク]
+まず試してみたい方は、無料版 Click Joints をどうぞ：https://dortus.booth.pm/items/9296940
 
 ■ サポート・ライセンス
 不具合の報告：https://github.com/thijsduinhouwer2002-coder/click-joints/issues （Blenderのバージョン、クリックした操作、パネルに表示されたメッセージを書いてください）
@@ -97,7 +97,7 @@ zipをダウンロードしたら、解凍せずに使います。Blenderで Edi
 
 Version 1.2.12。GPL-3.0-or-later。Made by Dortus.
 ```
-"[無料版のBOOTHページのリンク]": vervangen door de echte link zodra product 2 bestaat; bestaat het nog niet, die regel weglaten.
+"https://dortus.booth.pm/items/9296940": vervangen door de echte link zodra product 2 bestaat; bestaat het nog niet, die regel weglaten.
 
 ### Wat er in het Japans staat (Nederlands, regel voor regel)
 - "Met een rig: één knop. Alleen een STL: klik op de knie." (Engels: "Rigged? One button. Just an STL? Click the knee.")
