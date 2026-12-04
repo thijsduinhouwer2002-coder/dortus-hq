@@ -21,5 +21,5 @@
 - Introprijs $12 tot zo 6 dec; ma 7 dec terug naar $19 (#824) en bundel live (geplande taak).
 
 ## Ritme
-- Agents: Daan elk uur (07:53 tot 23:53); Bram, Beeldmaker, Regisseur, Verspreider, Productbouwer (Click Cuts) elke 2 tot 3 uur; Meter 1x per dag; Roep (TikTok) 1x per dag. Geen open issue = geen run.
+- Agents elk uur, 24/7 (sinds 4 dec 20:45, werktijd hooguit 50 min, BEZIG-regel in CLAUDE.md): Bram :07, Regisseur :17, Verspreider :23, Productbouwer (Click Cuts) :27, Beeldmaker :37, Vindbaar (zoekpagina's, #878) :43, Daan :53. Meter 1x per dag, Roep 2x per dag. Geen open issue = geen run.
 - Hoofdchat: stille rondes; bericht aan Thijs alleen bij echte vooruitgang, plus dagrapport 21:30.
