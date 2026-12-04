@@ -188,3 +188,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 4 dec 2026 ±22:15 NL, van de automatische keurder: blender-gewrichten akkoord nee
 Keuring van 80781cf..e6aeb50: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-e6aeb50.md`. Moet en kan: **Moet** 1. Zet het akkoord van het keuringsbestand gelijk aan de moet: nu staat er "ja" terwijl er een moet open is. Dat wordt "nee" tot de moet weg is. 2. Pas de proeftabel `proeven/vroid-avatarsample-d.md` aan (300 mm: 7, beide heupen overgeslagen), en zet dat in een commit die ik kan nakijken. Zolang dat niet gebeurt, mag er geen winkelregel uit worden geschreven. **Kan** 1. Zet bij de claim over Cleave, Split 3D Print en JointLab een label (DERDEN of GOK) en een bron. 2. Voeg bij de cijfers in deel C een link naar het beste voorbeeld van een concurrent toe. 3. Laat de scharnierroute ook p Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 4 dec 2026 22:24 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+4 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
