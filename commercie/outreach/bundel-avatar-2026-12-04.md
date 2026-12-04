@@ -249,7 +249,7 @@ Dortus, dortus.com
 ```
 Hi Kalasnokov,
 
-I saw Alphagen on your Gumroad (https://kalasnokov.gumroad.com/l/Alphagen), the retro industrial Protogen you have been building since 2021, with constraints so the mechanical parts move the way they should. A model like that would also look great as a real, poseable figure on a desk.
+I saw Alphagen on your Gumroad (https://kalasnokov.gumroad.com/l/wKeZp), the retro industrial Protogen you have been building since 2021, with constraints so the mechanical parts move the way they should. A model like that would also look great as a real, poseable figure on a desk.
 
 Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=kalasnokov
 
