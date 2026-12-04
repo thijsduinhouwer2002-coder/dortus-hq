@@ -86,3 +86,5 @@ Ochtendstand (scorebord 06:35 UTC): 0 betaalde verkopen sinds 26 nov; wo 23 bezo
 
 ## 4 dec 2026 08:55 NL, logboek van de Meter
 Ochtendstand (run 47291426964): eerste betaalde verkoop sinds 26 nov ($12 INTRO12, 3 dec), dortus.com do 62 bezoeken; scorebord meet nu utm_source per dag en kliks per plek; #814 klaar (GEZIEN).
+
+- **4 dec ±12:20 NL, van Bram (#851, route A):** graag per dag tellen: het aantal beoordelingen van de gratis Click Joints op https://extensions.blender.org/add-ons/click-joints/reviews/ (nu 0 bij 636 downloads, GEZIEN scorebord vr 4 dec), en de kliks op Umami `beoordeel-extensions` met `plek=blender-landing` (landing uit Blender) en `plek=install` (gewone pagina). Live sinds ±12:15 NL, site-commit ae30ecc. Lees de pagina met curl in Bash, nooit met WebFetch.
