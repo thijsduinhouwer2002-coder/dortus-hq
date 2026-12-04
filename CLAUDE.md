@@ -9,7 +9,7 @@ Dortus is het bedrijf van Thijs. Een kleine ploeg Claudes bouwt en verkoopt Blen
 
 ## Starten
 1. `bash organisatie/start.sh`.
-2. Pak je open issue met het laagste nummer (`gh api "repos/thijsduinhouwer2002-coder/dortus-hq/issues?state=open&labels=<jouw label>"`). **Geen open issue: stop meteen met één regel "geen werk".** Maak zelf geen nieuwe issues; alleen de hoofdchat maakt issues.
+2. Pak je open issue met het laagste nummer (`gh api "repos/thijsduinhouwer2002-coder/dortus-hq/issues?state=open&labels=<jouw label>"`). **Geen open issue: stop meteen met één regel "geen werk".** Maak zelf geen nieuwe issues; alleen de hoofdchat maakt issues. Enige uitzondering: één "Keur: <wat>" met label daan als je werk klaar is voor keuring.
 3. Lees `organisatie/bord.md` (de zet) en de kaart van je product (`producten/<naam>/KAART.md`). Lees de lat (`organisatie/lat/<product>.md`) als je iets zichtbaars maakt.
 
 ## Werkwijze

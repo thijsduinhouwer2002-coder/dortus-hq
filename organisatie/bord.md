@@ -7,7 +7,7 @@
 
 | # | Wat | Wie | Issue | Stand |
 |---|---|---|---|---|
-| 1 | Pro-versie met de VRoid-reparatie uitbrengen (ook knieën die naar voren buigen) | Bram, Daan keurt | #859, #868, #870, #872 | reparatie op main, keuring bij Daan |
+| 1 | Pro-versie met de VRoid-reparatie uitbrengen (ook knieën die naar voren buigen) | Bram, Daan keurt | #859, #868, #870, #872 | knie en elleboog gerepareerd in e9a2223 (1.2.14, 4 dec 20:10, GEZIEN op AvatarSample_D); #872 dicht als dubbel; keuring bij Daan (#870) |
 | 2 | Pagina dortus.com/avatar/ | hoofdchat, Daan keurt | #866 (dicht na nakeuring) | tekst klaar, nakeuring |
 | 3 | Hoofdbeeld avatar naar figuur | Beeldmaker, Daan keurt | #867, #871 | keuring bij Daan |
 | 4 | Short avatar naar figuur | Regisseur, Daan keurt | #864 | in de maak |
