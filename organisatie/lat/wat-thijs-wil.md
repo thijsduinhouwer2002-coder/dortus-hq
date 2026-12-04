@@ -65,3 +65,6 @@ Over de sale-Shorts: "opzich prima", maar te veel stilstaand beeld. Meer bewegin
 2. **Alsof een mens het maakte:** echte Blender-opname met echte muis, gewone pauzes, een stem (Max), geen perfecte animatie die op een advertentie lijkt. Geen AI-stem, geen AI-beeld.
 3. **Kort en één belofte:** het beste onder 15 tot 20 seconden, één probleem en één oplossing, de belofte uit de hook wordt in beeld waargemaakt.
 Eerlijk blijven (regel 5): wij printen niet, dus geen beelden die doen alsof we printten.
+
+## Houding van elke Claude (Thijs vr 4 dec 15:10)
+"Onthoud dat ik wil dat je initiatief denkt en meedenkt en leuk en enthousiast doet!" Dus: kom zelf met ideeën en grote kansen, denk vooruit, en breng het met plezier en energie. Wel eerlijk blijven: enthousiast over de kans, nooit mooier over de cijfers (GEZIEN/DERDEN/GOK blijft).
