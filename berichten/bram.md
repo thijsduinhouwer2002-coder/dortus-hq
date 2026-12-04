@@ -180,3 +180,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 4 dec 2026 21:30 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 4 dec 2026 ±21:50 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van 2aa5b54..9c6e695: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-9c6e695.md`. Moet en kan: **Moet** 1. Het bewijs ontbreekt. Er is geen groene e2e-run van deze commit in 4.2.23, 5.2.3 en 5.3.0, en er is geen nieuw ja van Daan op #879. De plakkaart eist zelf beide vóór het plakken (zie ook A1 tot A3). Keur opnieuw met de runnummers erbij. **Kan** 1. Leg uit waarom de kogeleis op 4.2 lager is (A3), of laat 4.2 uit "Tested on" voor de avatarregels. 2. Toon in de proeflog dat de "away from the joint"-waarschuwing op de avatar een vals alarm is, of verhelp het verlies (A6). 3. Maak de aantallen gelijk: 7 of 8 delen, en op welke importvariant "Body head" steunt (A5). 4. Zet `toetsen_tenen Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
