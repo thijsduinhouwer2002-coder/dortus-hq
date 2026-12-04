@@ -100,10 +100,11 @@ def beeld(b):
     return img.convert("RGB")
 
 
-# ---- volgorde: heel, klik (kleuren), uit elkaar, wachten, terug, heel
+# ---- volgorde: begint uit elkaar (eerste beeld = het beeld dat de blinde test haalde, regel 9: het hele paard als
+# eerste beeld haalde plek 2,5), dan in elkaar, heel en grijs, klik (kleuren), weer uit elkaar
 FPS = 12
 heen = delen
-volg = [heel] * 18 + [delen[0]] * 3 + heen[1:] + [uit] * 26 + heen[-2:0:-1] + [delen[0]] * 2
+volg = [uit] * 26 + heen[-2::-1] + [delen[0]] * 2 + [heel] * 18 + [delen[0]] * 3 + heen[1:-1]
 tmp = os.path.join(UIT, "_frames")
 shutil.rmtree(tmp, ignore_errors=True)
 os.makedirs(tmp)

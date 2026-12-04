@@ -21,3 +21,10 @@ Titel "Too big to print? One click." (haak van het geslaagde Gumroad-vierkant) m
 - Opmaak, gif en mp4: `python3 bron/lus_opmaak.py <map met sNNN.png/json uit de release> <fontmap met Bricolage.ttf en Inter.ttf> producten/blender-splitser/merk/icoon.svg beelden`. Letters: Bricolage Grotesque en Inter (OFL, google/fonts).
 
 Blinde test: set `organisatie/blindtest/sets/click-cuts-lus-splits.json` tegen de hoofdbeelden van Cleave, Split 3D Print en SnapSplit.
+
+## Uitslag ronde 1 (4 dec ±13:00 NL)
+`organisatie/blindtest/uitslag/click-cuts-lus-splits-2026-12-04-1256.md`, rechter gemini-3.5-flash:
+- Uit elkaar (`splits-uit-1920x1080.jpg`): **GESLAAGD**, plek 1,0 in beide rondes ("directly solves the bed-size problem by displaying the printer bounding box and automatically calculating parts and pins").
+- Heel (`splits-heel-1920x1080.jpg`): NIET GESLAAGD, plek 2,5 ("fails to show the actual model cut into pieces").
+
+Daarom begint de lus nu op het beeld uit elkaar (regel 9: het eerste beeld van een film moet geslaagd zijn), dan in elkaar, heel en grijs, klik, weer uit elkaar. Het eerste beeldje van de gif is `splits-uit` (GEZIEN, vergeleken). Het hele paard staat nooit los als beeld in de winkel. Alleen `bron/lus_opmaak.py` opnieuw gedraaid, renders gelijk.
