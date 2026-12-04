@@ -1,0 +1,246 @@
+{
+ "uitleg": "Regisseur 64 (vr 4 dec 2026): Pro-Short tekenpop, nu de ELLEBOOG: vraag 'How far will this elbow bend?' (recept van de best lopende Shorts: korte vraag over een buiging). Echte klik op Figure from rig (9 gewrichten, 10 delen), Exploded view, rechterelleboog van opzij tot de stop uit de rig (140 graden) en rood voorbij (+10), hout en messing, pose met de rechterelleboog 135 graden gebogen, Fit test-zin, eindbeeld $19 met dortus.com/yt. Opname met CJ_PAN=0 (bij 140 viel het label 'Right elbow 0–140°' onder het paneel); daarom hook en kleur 140 px naar links.",
+ "pijl_schaal": 2.0,
+ "eind_sec": 3.0,
+ "stukken": [
+  {
+   "naam": "hook: houten tekenpop in pose, rechterelleboog 135 graden",
+   "van": "eind",
+   "sec": 1.5,
+   "zoom": [
+    [
+     0,
+     290,
+     1060,
+     840
+    ],
+    [
+     1.5,
+     290,
+     1050,
+     820
+    ]
+   ],
+   "muis_tot": 0,
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.5,
+     "regels": [
+      "How far will this",
+      "elbow bend?"
+     ],
+     "g": 80,
+     "y": 210,
+     "geel": [
+      1
+     ]
+    }
+   ],
+   "van_plus": -1.5
+  },
+  {
+   "naam": "hoe: echte klik op Figure from rig, inzoomen op de lijst",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": -0.4,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     0.9,
+     540,
+     960,
+     1080
+    ],
+    [
+     1.4,
+     870,
+     1480,
+     420
+    ],
+    [
+     9.0,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "One click:",
+      "Figure from rig"
+     ],
+     "g": 80,
+     "y": 1700,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "markering": [
+    {
+     "van": 0.4,
+     "tot": 0.62,
+     "box": [
+      711,
+      212,
+      1027,
+      244
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "delen uit elkaar (Exploded view), weergave echt rond",
+   "van": "expl",
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     330,
+     1330,
+     640
+    ],
+    [
+     3.4,
+     330,
+     1350,
+     620
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 9.0,
+     "regels": [
+      "10 parts, 9 joints,",
+      "made from the rig"
+     ],
+     "g": 76,
+     "y": 230,
+     "geel": [
+      1
+     ],
+     "band": true
+    }
+   ],
+   "van_plus": -0.4
+  },
+  {
+   "naam": "rechterelleboog van opzij tot de stop uit de rig, dan rood voorbij",
+   "van": "knie",
+   "van_plus": 1.1,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "zoom": [
+    [
+     0,
+     320,
+     1100,
+     820
+    ],
+    [
+     0.8,
+     330,
+     860,
+     640
+    ],
+    [
+     9.0,
+     330,
+     860,
+     640
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.65,
+     "regels": [
+      "The elbow stops",
+      "where your rig stops"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      1
+     ],
+     "band": true
+    },
+    {
+     "van": 1.65,
+     "tot": 9.0,
+     "regels": [
+      "Too far? Red shows",
+      "where parts hit"
+     ],
+     "g": 84,
+     "y": 150,
+     "geel": [
+      0
+     ],
+     "band": true
+    }
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "zoom": [
+    [
+     0,
+     315,
+     1090,
+     900
+    ],
+    [
+     2.0,
+     300,
+     1070,
+     860
+    ],
+    [
+     4.2,
+     290,
+     1050,
+     820
+    ]
+   ],
+   "tekst": [
+    {
+     "van": 0,
+     "tot": 1.8,
+     "regels": [
+      "Then pose it",
+      "before you print"
+     ],
+     "g": 84,
+     "y": 230,
+     "geel": [
+      0
+     ]
+    },
+    {
+     "van": 1.8,
+     "tot": 9.0,
+     "regels": [
+      "Print the Fit test strip first:",
+      "every printer is different"
+     ],
+     "g": 62,
+     "y": 230
+    }
+   ]
+  }
+ ]
+}

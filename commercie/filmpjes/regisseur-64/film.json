@@ -1,0 +1,72 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 1796369358.98,
+  "knop": 1796369359.646,
+  "expl": 1796369361.146,
+  "expl_eind": 1796369364.08,
+  "knie": 1796369364.446,
+  "knie_rood": 1796369369.446,
+  "kleur": 1796369371.746,
+  "pose": 1796369373.513,
+  "eind_weergave": 1796369375.946,
+  "eind": 1796369375.946
+ },
+ "n": 0,
+ "kliks": [
+  0.633,
+  2.1,
+  5.4,
+  5.8,
+  6.267
+ ],
+ "echt": true,
+ "metingen": {
+  "afstand": 257.7,
+  "knop_ocr": [
+   881,
+   183
+  ],
+  "weergave": [
+   0,
+   70,
+   687,
+   1850
+  ],
+  "paneel": [
+   687,
+   70,
+   393,
+   1850
+  ],
+  "gewrichten": 9,
+  "delen": 10,
+  "draai_1": [
+   -40.0,
+   -105.6
+  ],
+  "exploded_ocr": [
+   881,
+   716
+  ],
+  "knie_stop": 140.0,
+  "draai_knie": -91.3,
+  "bend_ocr": [
+   755,
+   919
+  ],
+  "knie_bij_stop": 139.8,
+  "knie_rood": 150.0,
+  "knie_rood_vlakken": 7,
+  "pose_botsingen": 0,
+  "pose_naam": "g_zwaai_achter_loop",
+  "n_toets": 12.767,
+  "pose_rood_vlakken": 0,
+  "vangnet": [],
+  "draai_eind": -91.3,
+  "weergave_sec": 16.97
+ },
+ "muis": [],
+ "vlakken": {},
+ "paneel_y": {}
+}
