@@ -55,3 +55,12 @@ Variant armen 70 graden omlaag niet opnieuw gedraaid. Nog overgeslagen op 300 mm
 
 ## Oordeel (Bram)
 **Ja, met de reparatie goed genoeg voor een demofilm op 300 mm**, mits de film eerlijk is: ellebogen, knieën en schouders met één klik op een echte VRoid-avatar; nek en heupen zet je zelf; rokken en dunne stof vallen weg bij Make watertight. Op 200 mm zijn de armen van deze avatar te dun voor een scharnier. Zonder de reparatie (de versie die nu in de winkels staat) nee. De film kan pas als deze reparatie in een uitgebrachte Pro zit (volgende versie, regel staat in `winkel/pro-volgende.md`).
+
+## Update ±17:10: meer avatars (TEMPERANCE, 300 mm, GEZIEN)
+| Avatar (CC0) | Gewrichten | Overgeslagen |
+|---|---|---|
+| AvatarSample_D (rok, korte mouwen) | 7: elleboog L+R, knie L+R, nek, schouder L+R | heupen ("only a tiny ball fits here (the bone sits near the skin)") |
+| **AvatarSample_E** | **7**: elleboog L+R, knie L+R, nek, schouder L+R | heupen ("no clean spot for a hip ball on this thigh (legs touch or the thigh is short)") |
+| Base_Female (geen kleding) | 5: elleboog L+R, knie L+R, nek | schouders ("arm touches the body or is short"), heupen ("only a tiny ball fits here (the bone sits near the skin)") |
+
+Conclusie: op 2 van 3 VRoid-avatars 7 van 9 gewrichten. **De heupen lukken op alle drie niet, ook zonder rok**: het ligt dus niet (alleen) aan de rok, maar aan waar het heupbot van VRoid zit (dicht bij de huid) en benen die dicht bij elkaar staan. Voor Bram (#859).
