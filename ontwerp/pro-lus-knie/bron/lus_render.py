@@ -261,6 +261,23 @@ def knie_2d(knie="Left knee", heup="Left hip"):
 
 
 BOOG3D = {}
+
+
+def _buig_voorbij(naam, graden):
+    """Zoals buig van pro_beelden, maar zonder de grens: de Bend-schuif van de add-on gaat tot 150°, en voorbij de stop
+    zet de add-on zelf de vlakken die elkaar raken rood. Alleen voor de beeldjes voorbij de stop (LUS_VOORBIJ=1)."""
+    a, b = M["paar"](naam)
+    if b is None:
+        return None
+    stop = float(a.get("cj_bereik_graden", 0) or 0) if a is not None else 0
+    bpy.context.view_layer.objects.active = b
+    bpy.context.window_manager.cj_scharnier_pose = round(graden, 1)
+    bpy.context.view_layer.update()
+    return [round(float(b.get("cj_pose_graden", graden)), 1), stop]
+
+
+if os.environ.get("LUS_VOORBIJ") == "1":
+    M["buig"] = _buig_voorbij
 CAM_IN = json.load(open(os.environ["LUS_CAM_LAAD"])) if os.environ.get("LUS_CAM_LAAD") else {}
 
 

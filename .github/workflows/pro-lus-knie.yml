@@ -38,8 +38,9 @@ jobs:
           LUS_CAM_BEWAAR: /tmp/uit/camera.json
         run: |
           mkdir -p /tmp/uit
-          timeout 2000 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-lus-knie/bron/lus_render.py -- /tmp/click_joints_betaald.zip /tmp/uit k1200 heel 48 100 2>&1 | grep -E "\[pro\]|\[bewijs\]|Traceback|Error" | cut -c1-300
-          [ -s /tmp/uit/k1200-heel.png ] && [ -s /tmp/uit/camera.json ] || { echo "FOUT: geen render of camera"; exit 1; }
+          timeout 2000 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-lus-knie/bron/lus_render.py -- /tmp/click_joints_betaald.zip /tmp/uit b heel 48 100 2>&1 | grep -E "\[pro\]|\[bewijs\]|Traceback|Error" | cut -c1-300
+          [ -s /tmp/uit/b-heel.png ] && [ -s /tmp/uit/camera.json ] || { echo "FOUT: geen render of camera"; exit 1; }
+          mv /tmp/uit/b-heel.png /tmp/uit/k1200-heel.png && mv /tmp/uit/b-heel.json /tmp/uit/k1200-heel.json
       - uses: actions/upload-artifact@v4
         with:
           name: k1200
@@ -53,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        hoek: ["0", "7.5", "15", "22.5", "30", "37.5", "45", "52.5", "60", "67.5", "75", "82.5", "90", "97.5", "105", "112.5"]
+        hoek: ["0", "7.5", "15", "22.5", "30", "37.5", "45", "52.5", "60", "67.5", "75", "82.5", "90", "97.5", "105", "112.5", "127.5", "135"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -66,11 +67,13 @@ jobs:
         env:
           BW_KNIE: ${{ matrix.hoek }}
           LUS_CAM_LAAD: /tmp/ref/camera.json
+          LUS_VOORBIJ: ${{ (matrix.hoek == '127.5' || matrix.hoek == '135') && '1' || '0' }}
         run: |
           mkdir -p /tmp/uit
           N=$(python3 -c "print('k%04d' % round(float('${{ matrix.hoek }}')*10))")
-          timeout 2000 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-lus-knie/bron/lus_render.py -- /tmp/click_joints_betaald.zip /tmp/uit "$N" heel 48 100 2>&1 | grep -E "\[pro\]|\[bewijs\]|Traceback|Error" | cut -c1-300
-          [ -s "/tmp/uit/$N-heel.png" ] || { echo "FOUT: geen render"; exit 1; }
+          timeout 2000 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-lus-knie/bron/lus_render.py -- /tmp/click_joints_betaald.zip /tmp/uit b heel 48 100 2>&1 | grep -E "\[pro\]|\[bewijs\]|Traceback|Error" | cut -c1-300
+          [ -s /tmp/uit/b-heel.png ] || { echo "FOUT: geen render"; exit 1; }
+          mv /tmp/uit/b-heel.png "/tmp/uit/$N-heel.png" && mv /tmp/uit/b-heel.json "/tmp/uit/$N-heel.json"
       - uses: actions/upload-artifact@v4
         with:
           name: k-${{ matrix.hoek }}
