@@ -1,0 +1,71 @@
+name: Pro avatar geposeerd (#876)
+
+# 4 dec 2026, Beeldmaker (#876): de CC0 VRoid-avatar AvatarSample_D door de echte knop Figure from rig van
+# Click Joints Pro 1.2.14 (uit main; knie buigt naar achteren, elleboog naar voren op VRoid), Temperance, 300 mm,
+# en dan geposeerd met de Bend-schuif en de kogels van de add-on, nooit verder dan cj_bereik_graden.
+# Drie varianten (camerahoek en pose) om uit te kiezen. Uit: renders, json en .blend in release pro-avatar-geposeerd-1.
+# Niets wordt geplaatst, niets kost geld.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/pro-avatar-geposeerd.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: pro-avatar-geposeerd-1
+
+jobs:
+  figuur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender 5.3.0 als module (pip bpy), avatar en Pro-zip 1.2.14
+        run: |
+          pip install -q bpy==5.3.0 numpy
+          mkdir -p /home/runner/vroidproef/uit /home/runner/cgt
+          curl -fsSL --retry 3 -o /tmp/d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+          unzip -o -q /tmp/d.zip -d /tmp/d && cp /tmp/d/AvatarSample_D.vrm /home/runner/vroidproef/avatar_d.glb
+          (cd producten/blender-gewrichten && PRO_VERSIE=1.2.14 bash e2e/maak_zip.sh betaald)
+          cp /tmp/click_joints_betaald.zip /home/runner/cgt/click_joints_pro-1.2.12.zip
+          cp /tmp/click_joints_betaald.zip /home/runner/cgt/pro-1.2.14.zip
+          sha256sum /tmp/click_joints_betaald.zip /home/runner/vroidproef/avatar_d.glb
+      - name: Figure from rig (Temperance, 300 mm)
+        run: |
+          sed -e 's#/home/claude/#/home/runner/#g' producten/blender-gewrichten/proeven/vroid/proef_vroid.py > /tmp/proef.py
+          CJ_BOTTEN=TEMPERANCE CJ_HOOGTE=300 CJ_NAAM=avatar_d_300 timeout 2400 python3 /tmp/proef.py > /tmp/log.txt 2>&1 || true
+          grep -E "\[cj-vroid\]|Traceback|Error" /tmp/log.txt | cut -c1-300
+          cp /tmp/log.txt /home/runner/vroidproef/uit/avatar_d_300-log.txt
+          [ -s /home/runner/vroidproef/uit/avatar_d_300.blend ] || { echo "FOUT: geen blend"; exit 1; }
+      - name: Renders in pose (drie varianten)
+        run: |
+          U=/home/runner/vroidproef/uit
+          R=ontwerp/pro-avatar-geposeerd/bron/geposeerd_render.py
+          ren() {
+            n=$1; shift
+            env "$@" AV_BX=1800 AV_BY=1320 AV_KEER=0 timeout 1200 python3 $R -- /home/runner/cgt/pro-1.2.14.zip $U/avatar_d_300.blend /tmp/r-$n 96 100 > /tmp/r-$n.log 2>&1 || true
+            grep -E "\[avatar\]|Traceback|Error" /tmp/r-$n.log | cut -c1-400
+            cp /tmp/r-$n/avatar.png $U/pose-$n.png && cp /tmp/r-$n/avatar.json $U/pose-$n.json || echo "FOUT: geen render $n"
+          }
+          ren a AV_HOEK=228 AV_SCHARNIER='{"Left knee": 95, "Left elbow": 110, "Right elbow": 35, "Right knee": 0}' AV_KOGEL='{"Left shoulder": [30, [0, 0, -1]], "Right shoulder": [30, [0, 0, -1]], "Neck": [12, [-0.7, 0.7, 0]]}'
+          ren b AV_HOEK=245 AV_SCHARNIER='{"Left knee": 95, "Left elbow": 110, "Right elbow": 35, "Right knee": 0}' AV_KOGEL='{"Left shoulder": [30, [0, 0, -1]], "Right shoulder": [30, [0, 0, -1]], "Neck": [12, [-0.7, 0.7, 0]]}'
+          ren c AV_HOEK=235 AV_SCHARNIER='{"Left knee": 120, "Left elbow": 130, "Right elbow": 90, "Right knee": 15}' AV_KOGEL='{"Left shoulder": [40, [0, 0, -1]], "Right shoulder": [40, [0, 0, -1]], "Neck": [15, [-1, 0, 0]]}'
+          ls -la $U
+          ls $U/pose-*.png >/dev/null 2>&1 || { echo "FOUT: geen enkele render"; exit 1; }
+      - name: In release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /home/runner/vroidproef/uit
+          printf '%s\n' "Avatar geposeerd (#876), 4 dec 2026, Beeldmaker Dortus. AvatarSample_D (CC0, opengameart.org/content/vroid-studio-avatarsample-d) door de echte knop Figure from rig van Click Joints Pro (zip 1.2.14 uit main), Temperance, 300 mm, geposeerd met de schuif en kogels van de add-on binnen het gemeten bereik. Render, geen foto. Geen AI." > /tmp/notes.md
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" ./* --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" ./* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Pro avatar geposeerd 1" --notes-file /tmp/notes.md
+          fi
