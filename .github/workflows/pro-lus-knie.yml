@@ -1,0 +1,102 @@
+name: Pro lus knie tot de stop (#841)
+
+# 4 dec 2026, Beeldmaker (#841): het aangeklede MakeHuman-figuur (CC0), de echte knop Figure from rig van Click Joints
+# Pro 1.2.12, zelfde pose als het goedgekeurde bewijsbeeld r6, alleen de linkerknie loopt met de Bend-schuif van de
+# add-on van 0° tot de stop. Eerst het beeldje op de stop (dat zet de camera, de vloer en het buigvlak van de boog),
+# dan de andere hoeken met precies die camera. Opmaak en gif/mp4: ontwerp/pro-lus-knie/bron/lus_opmaak.py.
+# Alles in release pro-lus-knie-1. Niets wordt geplaatst, niets kost geld.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/pro-lus-knie.yml", "ontwerp/pro-lus-knie/bron/lus_render.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: pro-lus-knie-1
+  BW_HOEK: "80"
+  BW_BOOG_R: "34"
+  BW_R3: "1"
+  BW_FIGUUR: mens
+  BLENDER_USER_RESOURCES: /tmp/cj
+  BLENDER_USER_CONFIG: /tmp/cj/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj/extensions
+
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.0 en de Pro-zip
+        run: bash ontwerp/pro-lus-knie/bron/klaarzetten.sh
+      - name: Render op de stop (camera bewaren)
+        env:
+          BW_KNIE: "120"
+          LUS_CAM_BEWAAR: /tmp/uit/camera.json
+        run: |
+          mkdir -p /tmp/uit
+          timeout 2000 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-lus-knie/bron/lus_render.py -- /tmp/click_joints_betaald.zip /tmp/uit k1200 heel 48 100 2>&1 | grep -E "\[pro\]|\[bewijs\]|Traceback|Error" | cut -c1-300
+          [ -s /tmp/uit/k1200-heel.png ] && [ -s /tmp/uit/camera.json ] || { echo "FOUT: geen render of camera"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k1200
+          path: /tmp/uit/
+          retention-days: 7
+
+  hoeken:
+    needs: stop
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        hoek: ["0", "7.5", "15", "22.5", "30", "37.5", "45", "52.5", "60", "67.5", "75", "82.5", "90", "97.5", "105", "112.5"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: k1200
+          path: /tmp/ref
+      - name: Blender 5.3.0 en de Pro-zip
+        run: bash ontwerp/pro-lus-knie/bron/klaarzetten.sh
+      - name: Render knie ${{ matrix.hoek }}
+        env:
+          BW_KNIE: ${{ matrix.hoek }}
+          LUS_CAM_LAAD: /tmp/ref/camera.json
+        run: |
+          mkdir -p /tmp/uit
+          N=$(python3 -c "print('k%04d' % round(float('${{ matrix.hoek }}')*10))")
+          timeout 2000 /tmp/blender/blender -b --factory-startup --python ontwerp/pro-lus-knie/bron/lus_render.py -- /tmp/click_joints_betaald.zip /tmp/uit "$N" heel 48 100 2>&1 | grep -E "\[pro\]|\[bewijs\]|Traceback|Error" | cut -c1-300
+          [ -s "/tmp/uit/$N-heel.png" ] || { echo "FOUT: geen render"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k-${{ matrix.hoek }}
+          path: /tmp/uit/
+          retention-days: 7
+
+  release:
+    needs: [stop, hoeken]
+    if: always() && needs.stop.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/a
+      - name: In release pro-lus-knie-1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/b && find /tmp/a -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} /tmp/b/ \;
+          ls /tmp/b | wc -l
+          printf '%s\n' "Lus knie tot de stop, Click Joints Pro (#841), 4 dec 2026, Beeldmaker Dortus. Renders in Blender 5.3.0 (Cycles) in deze workflow, geen AI-beeld, geen foto van een print." "Figuur: MakeHuman base mesh (CC0 1.0), aangekleed. Gewrichten uit de echte knop Figure from rig van Click Joints Pro 1.2.12; linkerknie met de Bend-schuif van de add-on, nooit verder dan het gemeten bereik. kNNNN-heel.json: wat de add-on meldde per beeldje." > /tmp/notes.md
+          for i in 1 2 3; do
+            if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+            else
+              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Pro lus knie 1" --notes-file /tmp/notes.md && break
+            fi
+            sleep 20
+          done
