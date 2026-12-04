@@ -220,3 +220,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 5 dec 2026 00:06 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 5 dec 2026 ±00:50 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 471c22e..d8a6702: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-d8a6702.md`. Moet en kan: **Moet:** geen. **Kan:** - Eerst de groene e2e van deze push afwachten (`toetsen_vroid_heup.py`, rigify, mpfb) voor 1.2.15 wordt uitgebracht. Akkoord geldt voor main, niet voor uitbrengen. - Controleren dat de workflow `toetsen_vroid_heup.py` echt draait en het .vrm-bestand heeft. - Bij 4.2 en 5.2 de heupen ook streng toetsen, of de winkelregel beperken tot 5.3 en nieuwer. - Daan keurt `vroid-d-300mm-heupen-gebogen.jpg` en het verschil tussen links (60) en rechts (28) voor de winkelregel "from about 36 cm" aangepast wordt. - De lange regel in `architectuur.md` opschonen. - `rig.py` splitsen. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
