@@ -4,7 +4,7 @@ import bpy
 import bmesh
 from mathutils import Vector
 ZIP = "/home/claude/cgt/click_joints_pro-1.2.12.zip"
-GLB = "/home/claude/vroidproef/avatar_d.glb"
+GLB = os.environ.get("CJ_GLB", "/home/claude/vroidproef/avatar_d.glb")
 UIT = "/home/claude/vroidproef/uit"
 HOOGTE = float(os.environ.get("CJ_HOOGTE", "200"))
 os.makedirs(UIT, exist_ok=True)
@@ -21,7 +21,7 @@ us = bpy.context.scene.unit_settings; us.system, us.scale_length, us.length_unit
 if "figuur_uit_rig" not in dir(bpy.ops.click_joints):
     bpy.ops.extensions.package_install_files(filepath=ZIP, repo="user_default", enable_on_install=True)
 log(f"Pro geladen: {'figuur_uit_rig' in dir(bpy.ops.click_joints)}")
-bpy.ops.import_scene.gltf(filepath=GLB)
+bpy.ops.import_scene.gltf(filepath=GLB, bone_heuristic=os.environ.get("CJ_BOTTEN", "BLENDER"))
 ZONDER = [w for w in os.environ.get("CJ_ZONDER", "Icosphere").split(",") if w]
 for o in list(bpy.context.scene.objects):
     if any(o.name.startswith(w) for w in ZONDER): bpy.data.objects.remove(o)
