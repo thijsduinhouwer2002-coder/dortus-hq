@@ -116,15 +116,52 @@ rok_z = (min(verts[i].z for k in rok_p for i in polys[k]), max(verts[i].z for k 
 ROK_D = float(os.environ.get("AV_ROK_D", "14"))
 
 
+# ogen (#876, zelfde aanpak als de Regisseur in commercie/filmpjes/studio/figuur_vroid.py, #864): iris, oogwit, glans
+# en lijn zijn losse lagen met doorzichtige stukken. Per laag het plaatje lezen; de bovenste laag die daar niet
+# doorzichtig is, geeft de kleur. Anders pakte het dichtstbijzijnde vlak een doorzichtig stuk: witte, lege ogen.
+OOG = ("EyeWhite", "EyeIris", "EyeHighlight", "Face_00_SKIN", "FaceEyeline", "FaceEyelash", "FaceBrow")
+OOG_D, OOG_D_HUID = float(os.environ.get("AV_OOG_D", "0.8")), float(os.environ.get("AV_OOG_D_HUID", "0.35"))
+_mnamen = [m.name if m else "" for m in bron.data.materials]
+lagen = []
+for stuk in OOG:
+    mi = next((k for k, n in enumerate(_mnamen) if stuk in n), None)
+    if mi is None:
+        continue
+    ks = [k for k, pp in enumerate(bm_mesh.polygons) if pp.material_index == mi]
+    if ks:
+        lagen.append((stuk, BVHTree.FromPolygons(verts, [polys[k] for k in ks]), ks))
+laag_mi = {k for k, n in enumerate(_mnamen) if any(st in n for st in OOG + ("FaceMouth", "EyeExtra")) and "SKIN" not in n}
+_zs = [v.z for v in verts]
+HOOFD = min(_zs) + 0.8 * (max(_zs) - min(_zs))
+huid_i = [k for k, pp in enumerate(bm_mesh.polygons) if "SKIN" in _mnamen[pp.material_index]]
+huid_bvh = BVHTree.FromPolygons(verts, [polys[k] for k in huid_i]) if huid_i else None
+log("ooglagen", [l[0] for l in lagen], "hoofd vanaf z", round(HOOFD, 1))
+
+
 def kleur_op(p):
     if rok_bvh is not None and rok_z[0] - 1 < p.z < rok_z[1]:
         loc, _n, k, d = rok_bvh.find_nearest(p)
         if loc is not None and d < ROK_D:
-            return kleur_vlak(rok_p[k], loc)
+            return kleur_vlak(rok_p[k], loc)[:3]
+    if p.z > HOOFD and lagen:
+        keus = None
+        for stuk, boom, ks in lagen:
+            loc, _n, k, _d = boom.find_nearest(p, OOG_D_HUID if stuk == "Face_00_SKIN" else OOG_D)
+            if loc is None:
+                continue
+            c = kleur_vlak(ks[k], loc)
+            if c[3] > 0.5:
+                keus = c
+        if keus is not None:
+            return keus[:3]
     loc, _n, fi, _d = bvh.find_nearest(p)
     if fi is None:
         return (0.7, 0.7, 0.7)
-    return kleur_vlak(fi, loc)
+    if bm_mesh.polygons[fi].material_index in laag_mi and huid_bvh is not None:
+        loc, _n, k, _d = huid_bvh.find_nearest(p)
+        if loc is not None:
+            return kleur_vlak(huid_i[k], loc)[:3]
+    return kleur_vlak(fi, loc)[:3]
 
 
 def kleur_vlak(fi, loc):
@@ -149,12 +186,12 @@ def kleur_vlak(fi, loc):
     t = uv[l0].uv * u + uv[l1].uv * v + uv[l2].uv * w
     beeld, fac = mats[poly.material_index] if poly.material_index < len(mats) else (None, [0.7] * 4)
     if beeld is None:
-        return tuple(fac[:3])
+        return (*fac[:3], 1.0)
     px, W, H = beeld
     x = int((t.x % 1.0) * (W - 1))
     y = int((t.y % 1.0) * (H - 1))
     c = px[y, x]
-    return (c[0] * fac[0], c[1] * fac[1], c[2] * fac[2])
+    return (c[0] * fac[0], c[1] * fac[1], c[2] * fac[2], c[3])
 
 
 goud = bpy.data.materials.new("av_goud")
