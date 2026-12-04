@@ -299,3 +299,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
 
 - vr 4 dec 15:45, van hoofdchat: **voorrang voor #859** (vóór #767 en #824): proef Pro op de CC0 VRoid-avatar AvatarSample_D. Nieuwe hoofdlijn "avatar naar beweegbare printfiguur" (Thijs vroeg om iets baanbrekends). Bugfix mag, nieuwe functie niet (bouwstop). Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 4 dec 2026 ±15:59 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 6f5f3bc..eaea801: `platformen/blender/keuring/2026-12-04-auto-blender-gewrichten-eaea801.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet het log van de run bij het verslag, of een korte uitslagregel per variant. Dan is "GEZIEN" ook voor anderen na te gaan. - Controleer de sha256 van 1.2.12 en zet er een label bij. - Zet bij de CC0-bewering een bron (DERDEN) voordat het beeld ergens publiek komt. - Maak de paden in `proef_vroid.py` instelbaar via omgevingsvariabelen, zoals bij `CJ_HOOGTE`. - Houd bij het oplossen van #859 de twee ellebogenmeldingen uit elkaar. - Op een winkelpagina mag de claim "alle ledematen in één keer" niet breder klinken dan wat deze proef laat zien. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
