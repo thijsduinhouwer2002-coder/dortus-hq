@@ -1,0 +1,24 @@
+{
+  "titel": "Click Cuts op itch.io: omslag r1 (issue #827)",
+  "rol": "You make or download 3D models and print them at home, but many models are bigger than your printer bed. You browse paid Blender tools for 3D printing on itch.io and you only see the small cover image of each tool in the list. They cost between $12 and $22. Based on this cover alone, which paid tool would you click and buy first to cut a big model into parts that fit your printer?",
+  "ons": [
+    {
+      "naam": "Click Cuts r1 omslag: paard heel in het gouden bed, 1 click, 12 stukken met pennen",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/winkel/itchio/itchio-cuts-omslag-r1-315x250.png"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "BedSplit, Split Models for 3D Printing with Dovetail Keys and Dowels ($22, itch.io, GEZIEN curl 4 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyNzA1MzE2LmpwZw==/315x250%23c/bIiRLG.jpg"
+    },
+    {
+      "naam": "PrintForge Split & Pin ($15, itch.io, GEZIEN curl 4 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyOTcyNTIzLnBuZw==/315x250%23c/j0%2FbTA.png"
+    },
+    {
+      "naam": "LayerMechanic Dovetail Maker ($12, itch.io, GEZIEN curl 4 dec)",
+      "url": "https://img.itch.zone/aW1nLzMwMzk2NzUyLnBuZw==/315x250%23c/4eZPhn.png"
+    }
+  ]
+}
