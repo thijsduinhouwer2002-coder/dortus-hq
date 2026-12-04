@@ -1,6 +1,6 @@
 # Avatarbundel (#865): makers van VRChat- en VRM-avatars, Pro
 
-Door de Verspreider, vr 4 dec 2026 ±19:40 NL. Niets verstuurd. Keuring: Daan (issue "Keur: avatarbundel"). Versturen: de hoofdchat, vanaf thijs@dortus.com (vaste ja Thijs 28 nov 10:02), **hooguit 5 per dag** (besluit 3 dec 06:05). Za 5 tot ma 7 dec zijn vol (`bundel-2026-12-05.md`, 15 mails), dus A1 tot A3 en B1, B2 gaan **di 8 dec** en B3 tot B7 **wo 9 dec**. A1 tot A3: Daan ja 8 (#869), moet 1 en kan 1 en 2 hieronder al verwerkt (vr 4 dec ±21:55 NL). B1 tot B7: tweede run vr 4 dec ±21:25 tot 22:05 NL, keuring apart. Samen 10 van de 10 uit #865.
+Door de Verspreider, vr 4 dec 2026 ±19:40 NL. Niets verstuurd. Keuring: Daan (issue "Keur: avatarbundel"). Versturen: de hoofdchat, vanaf thijs@dortus.com (vaste ja Thijs 28 nov 10:02), **hooguit 5 per dag** (besluit 3 dec 06:05). Za 5 tot ma 7 dec zijn vol (`bundel-2026-12-05.md`, 15 mails), dus A1 tot A3 en B1, B2 gaan **di 8 dec** en B3 tot B7 **wo 9 dec**. A1 tot A3: Daan ja 8 (#869), moet 1 en kan 1 en 2 hieronder al verwerkt (vr 4 dec ±21:55 NL). B1 tot B7: tweede run vr 4 dec ±21:25 tot 22:05 NL, keuring apart. Samen 10 van de 10 uit #865. Derde run vr 4 dec ±22:25 NL: moet 1 van Daan (#883, link met `utm_source=mail&utm_medium=avatar&utm_campaign=<maker>`) in alle mails gezet, B4 en B7 "Some of them", B3 en B5 afgevallen (Daan nee); B1, B2, B4, B6, B7 gekeurd (Daan ja 8). Vervangers C1 (Sam Dutter, Daro) en C2 (ViiPY, Emby), beide mensachtig, keuring apart.
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
@@ -33,7 +33,7 @@ Hi Mizzauro,
 
 I saw Miaufi on your Gumroad (https://mizzauro.gumroad.com/l/miaufi), with the VRM version next to the VRChat one. I make a Blender add-on that could give Miaufi one more form: a real, poseable figure on a desk.
 
-Click Joints Pro: press one button and your rigged character becomes a printable, poseable figure, with a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro: press one button and your rigged character becomes a printable, poseable figure, with a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=mizzauro
 
 To be honest about avatars: on a VRoid avatar at 30 cm, elbows, knees, shoulders and neck worked in one click; hips did not, and thin cloth like a skirt is lost when the mesh is made watertight. Load the VRM in Blender with glTF import set to Bone Dir "Temperance". If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
@@ -56,7 +56,7 @@ Hi Dani,
 
 I watched your full ARKit face tracking tutorial for 3D VTubing (https://www.youtube.com/watch?v=19H82IkEx9k). You clearly know your avatars down to the bone, so here is one more thing they could do: stand on a desk as a poseable figure.
 
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=periapsis
 
 To be honest about avatars: on a VRoid avatar at 30 cm, elbows, knees, shoulders and neck worked in one click; hips did not, and thin cloth like a skirt is lost when the mesh is made watertight. Load the VRM in Blender with glTF import set to Bone Dir "Temperance". If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
@@ -79,7 +79,7 @@ Hi,
 
 I saw Jinxed Deer on your Gumroad (https://dontjinxit.gumroad.com/l/JinxedDeer), and on your commission page that you sculpt and rig your avatars in Blender yourself. That rig could do one more thing: turn the avatar into a poseable figure for your desk, or for your fans.
 
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=dontjinxit
 
 To be honest: so far we have tried it on VRoid avatars, not yet on an animal avatar like yours, so I can't promise every joint will fit.
 
@@ -105,7 +105,7 @@ Hi togari,
 
 I saw ELEXY6 on Gumroad (https://bakenogawa.gumroad.com/l/Elexy6), the full-scratch rocker with the guitar and amp toggle, made in Blender and with a VRM included. That model could take one more form: a real, poseable figure on a desk.
 
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=elexy6
 
 To be honest: on a VRoid avatar at 30 cm, elbows, knees, shoulders and neck worked in one click; hips did not, and thin cloth like a skirt is lost when the mesh is made watertight. If you start from the VRM, load it in Blender with glTF import set to Bone Dir "Temperance". If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
@@ -129,7 +129,7 @@ Hi FreeFox,
 
 I saw The Wallaby on your Gumroad (https://freefoxphoebe.gumroad.com/l/wallaby), made from your own personal character, with a Blender file that is already rigged with IK bones. That rig could do one more thing: turn the wallaby into a poseable figure for your desk, or for your fans.
 
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=wallaby
 
 To be honest: so far we have tried it on VRoid avatars, not yet on an animal avatar like yours, so I can't promise every joint will fit. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
@@ -141,31 +141,7 @@ Thijs
 Dortus, dortus.com
 ```
 
-## Wo 9 dec (5)
-
-### Mail B3: Irix (Taidum) (Pro)
-- **Waar:** https://irix.gumroad.com/l/DpDFe : "This is the official release of the Taidum avatar", "The Taidums are a fantasy creature that are a mix of different animals", "They love banana bread and jokes involving cows" (GEZIEN, curl vr 4 dec ±21:45 NL). Eigen Discord met gemeenschap van kopers.
-- **Waarom:** maker van een bekende eigen avatarbasis met veel kopers; een figuur van een Taidum kan ook iets voor de gemeenschap zijn.
-- **Adres:** https://irix.gumroad.com/l/DpDFe , onder de voorwaarden: "Please DM via Discord ("sv40") so we can discuss specific terms and agreements. ... or email at" (zakelijke afspraken).
-- **Zwak punt:** voorkeur Discord; mail mag volgens de pagina ook. Dierfiguur, niet getest.
-- **Onderwerp:** `A Taidum as a poseable 3D print`
-
-```
-Hi Irix,
-
-I saw the Taidum on your Gumroad (https://irix.gumroad.com/l/DpDFe), the fantasy creature that loves banana bread and jokes involving cows. A Taidum could also stand on a desk as a poseable figure, for you or for your community.
-
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
-
-To be honest: so far we have tried it on VRoid avatars, not yet on an animal avatar like yours, so I can't promise every joint will fit. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
-
-If you'd like to try it, just reply and I'll send you a free license. No obligation at all. Honest feedback is the most useful thing you could give me.
-
-Print the Fit test strip first: every printer is different.
-
-Thijs
-Dortus, dortus.com
-```
+## Wo 9 dec (5: B4, B6, B7, C1, C2)
 
 ### Mail B4: Bento (VRChat animals) (Pro)
 - **Waar:** https://bentobox.gumroad.com : "Hey! I'm Bento and I'm making 3d models for use with vrchat and other programs!", eigen avatars Kangaroo, Wolf, Mothdragon, Crocodile, Tanuki, Hyena, Goats, Bat, Capybara (GEZIEN, curl vr 4 dec ±21:50 NL).
@@ -177,33 +153,9 @@ Dortus, dortus.com
 ```
 Hi Bento,
 
-I saw your VRChat animals on Gumroad (https://bentobox.gumroad.com), from the capybara to the moth dragon. Each of them could also become a poseable figure for a desk.
+I saw your VRChat animals on Gumroad (https://bentobox.gumroad.com), from the capybara to the moth dragon. Some of them could also become a poseable figure for a desk.
 
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
-
-To be honest: so far we have tried it on VRoid avatars, not yet on an animal avatar like yours, so I can't promise every joint will fit. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
-
-If you'd like to try it, just reply and I'll send you a free license. No obligation at all. Honest feedback is the most useful thing you could give me.
-
-Print the Fit test strip first: every printer is different.
-
-Thijs
-Dortus, dortus.com
-```
-
-### Mail B5: Shiapra (The Shia Bunnia) (Pro)
-- **Waar:** https://shiapra.gumroad.com/l/bun : "After a very long time working on this model, trying to make a bunny that I felt fit me", "5 positions for the 🐰 ears", "8 Corrective Shapekeys", inbegrepen "Blender File & FBX's" (GEZIEN, curl vr 4 dec ±21:50 NL).
-- **Waarom:** eigen avatar, eigen Blender-bestand.
-- **Adres:** https://shiapra.gumroad.com/l/bun , onder de voorwaarden: "For commercial usage please contact" (zakelijk).
-- **Zwak punt:** dat adres is voor zakelijke vragen over hun avatar; onze mail is een zakelijk aanbod, past (GOK). Pagina noemt halsband en piercings als opties, geen 18+.
-- **Onderwerp:** `The Bunnia as a poseable 3D print`
-
-```
-Hi Shiapra,
-
-I saw The Shia Bunnia on your Gumroad (https://shiapra.gumroad.com/l/bun), the bunny you worked on for a long time until it felt like you, with five ear positions. That bunny could take one more form: a real, poseable figure on a desk.
-
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=bento
 
 To be honest: so far we have tried it on VRoid avatars, not yet on an animal avatar like yours, so I can't promise every joint will fit. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
@@ -227,7 +179,7 @@ Hi Appie,
 
 I saw Goldhooves on your Gumroad (https://appiezorro.gumroad.com/l/Goldhooves), with face tracking and body customization, built to be edited in Blender. That rig could do one more thing: turn Goldhooves into a poseable figure for your desk.
 
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=goldhooves
 
 To be honest: so far we have tried it on VRoid avatars, not yet on an animal avatar like yours, so I can't promise every joint will fit. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
@@ -249,9 +201,9 @@ Dortus, dortus.com
 ```
 Hi Beetle,
 
-I saw your avatar bases on Gumroad (https://bubblegumbark.gumroad.com), from the Plushy to the Kobold. Any of them could also become a poseable figure for a desk.
+I saw your avatar bases on Gumroad (https://bubblegumbark.gumroad.com), from the Plushy to the Kobold. Some of them could also become a poseable figure for a desk.
 
-Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=bubblegumbark
 
 To be honest: so far we have tried it on VRoid avatars, not yet on an animal avatar like yours, so I can't promise every joint will fit. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
@@ -263,7 +215,57 @@ Thijs
 Dortus, dortus.com
 ```
 
+### Mail C1: Sam Dutter / The VR Forge (Daro, Cursed Village) (Pro)
+- **Waar:** https://samdutter.gumroad.com/l/Daro : "Bring your roleplays to life with Daro, a strong and courageous villager determined to protect his way of life. Daro is part of the Cursed Village Bundle"; per personage "Blender Animation Ready File", "full body/face rig", "Ready to be used as VRChat avatars, vTubers, and NPCs"; "Created by Sam Dutter" (GEZIEN, curl vr 4 dec ±22:30 NL). Bundel van 5: https://samdutter.gumroad.com/l/CursedVillagePack .
+- **Waarom:** maakt zelf een reeks mensachtige avatars met een Blender-bestand dat al gerigd is; een figuur van een dorpeling past ook bij hun TTRPG-kopers (tafelrollenspel, waar figuren op tafel horen).
+- **Adres:** https://samdutter.gumroad.com/l/Daro , onderaan de tekst: "Dungeon Masters!! Interested in becoming an Affiliate? ... Email ... if you want to discuss more!" (zakelijk adres op eigen domein, voor samenwerking, niet voor support).
+- **Zwak punt:** geen VRM, dus botnamen onbekend; de cursor-route staat in de mail. Mensachtig, dus wel het dichtst bij de proef.
+- **Onderwerp:** `Daro as a poseable figure for the table`
+
+```
+Hi Sam,
+
+I saw Daro and the Cursed Village pack on your Gumroad (https://samdutter.gumroad.com/l/Daro), villagers built to be played as NPCs, each with a rigged Blender file. For a TTRPG crowd, one more form could fit well: a real, poseable figure on the table.
+
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=samdutter
+
+To be honest: so far we have tried it on VRoid avatars. On one at 30 cm, elbows, knees, shoulders and neck worked in one click; hips did not, and thin cloth like a skirt is lost when the mesh is made watertight. Your rig is not a VRoid one, so I can't promise every joint will fit. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
+
+If you'd like to try it on Daro, just reply and I'll send you a free license. No obligation at all. Honest feedback is the most useful thing you could give me.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
+### Mail C2: ViiPY (Emby, the Dragon Knight) (Pro)
+- **Waar:** https://viipy.gumroad.com/l/emby : "Meet Emby, the Dragon Knight. Unleash the power of a cursed warrior who walks the line between humanity and dragonkind", armor toggles, "Sword toggle", "Dragon Mode" met scales, tail en horns; "Do NOT resell/claim this model as your own" (eigen model, GEZIEN, curl vr 4 dec ±22:35 NL). Profiel: "ViiPY's Avatars, 2D&3D Artist".
+- **Waarom:** eigen mensachtige avatar (ridder, met staart en hoorns als extra), door de maker zelf gemaakt en verkocht.
+- **Adres:** https://viipy.gumroad.com , bovenaan het profiel: "2D&3D Artist Contact me through X: @ViiPYs" en dan het adres (algemeen contact). Staat ook onderaan de productpagina onder "Contact".
+- **Zwak punt:** alleen een Unity-pakket genoemd, geen Blender-bestand of VRM; de maker heeft het bronbestand wel (GOK). Staart en losse pantserdelen: niet getest.
+- **Onderwerp:** `Emby as a poseable 3D print`
+
+```
+Hi ViiPY,
+
+I saw Emby on your Gumroad (https://viipy.gumroad.com/l/emby), the cursed knight halfway between human and dragon, with armor toggles and a Dragon Mode. A knight like that would also look good as a real, poseable figure on a desk.
+
+Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=viipy
+
+To be honest: so far we have tried it on VRoid avatars. On one at 30 cm, elbows, knees, shoulders and neck worked in one click; hips did not, and thin cloth is lost when the mesh is made watertight. I haven't tried it on a tail or loose armor pieces, so I can't promise every part will work. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
+
+If you'd like to try it on Emby, just reply and I'll send you a free license. No obligation at all. Honest feedback is the most useful thing you could give me.
+
+Print the Fit test strip first: every printer is different.
+
+Thijs
+Dortus, dortus.com
+```
+
 ## Afgevallen (niet opnieuw proberen)
+- Keuring Daan #883 (vr 4 dec): B3 Irix (Taidum; adres onder "Please DM via Discord ... so we can discuss specific terms and agreements": plek voor licentievragen van kopers) en B5 Shiapra (The Shia Bunnia; adres onder "For commercial usage please contact": licensing-adres). Niet mailen.
+- Derde run (vr 4 dec ±22:25 tot 22:40 NL): The Zorro Nebula (hoofdavatars "ZZZ Inspired", andermans ontwerp), Legacy/Astrawolf (site met 18+), V&R Studio Scarlet, Wuffwick, Shade the Bat, Reivene3d (adres alleen voor chargeback, refund of bugs), Okaeri Game Studio, MizuFox, Battle Bunny Mods, Hyeon, Kyderra, Motherlyra (geen openbaar adres, alleen Discord), HollowSheep, SaKuu, MoonBunnies, BeardieChan, HoloExe (bewerkingen van andermans bases, credits naar andere makers), Karisauria en ThreeDee (maken gerigde personages, geen avatars; eventueel later voor een gewone Pro-bundel).
 - Tweede run (vr 4 dec avond), niet opnieuw proberen: AzoRyan en MarinoDev (adres alleen voor problemen of support), Lunar Eyes (18+ bij aankoop), The Lair (Spider-Man, andermans personage), Davysh (hoofd en haar van anderen), Skulli (namen van bekende personages, deels op andermans base), Minimoku (basismodellen en eten, geen avatars), DaSteel en HibikiVFX (texturen en effecten), Swiriko, Chubdog, Sm4mmy, Carls3D (adres alleen voor support), CatPin van alexsokol (geen avatarmaker; maakt een splitsadd-on).
 - Adres alleen voor support of licentievragen van kopers (zelfde regel als in `bundel-2026-12-05.md`): akittu, CaptureXlokZ, LuvLee, Kapka, ironicsoap, Rezillo Ryker, cookipiece, anmeire.
 - Haggets (Hexpie is "unofficial fan work": figuur van andermans personage), Kleymir (fanpersonages, 18+), Ghostly (18+ insteek), Sabresnout (adres op de pagina is van een gebruiker, niet van de maker).
@@ -272,5 +274,7 @@ Dortus, dortus.com
 - Unagi Agi en Yosua Thamrin: maken VRoid-modellen in opdracht, het personage is van de klant; geen eigen avatar te koop.
 
 Zoekroute (curl en WebSearch, vr 4 dec ±18:55 tot 19:35 NL): Gumroad-zoek-API (10 zoekwoorden, 5 pagina's, 124 verkopers, profiel en 2 productpagina's per verkoper op een adres), itch.io-tags vroid, vrm, vrchat-avatar, vtuber-model (±90 makers), carrd-pagina's van avatarmakers (adressen met Cloudflare-beveiliging uitgelezen), YouTube-zoeken (4 zoekopdrachten, 42 kanalen, beschrijving en links).
+
+Zoekroute derde run (curl, vr 4 dec ±22:25 tot 22:40 NL): Gumroad-zoek-API, ±55 zoekwoorden tot 31 pagina's diep, ±400 verkopers die nog niet in commercie/ stonden, productpagina en profiel automatisch nagezocht op een openbaar adres met de zin ervoor; itch.io game-assets met 8 tags (187 pagina's). Weinig avatarmakers op Gumroad zetten een adres neer (rond 15 van ±400, GOK uit de scan), de meeste alleen Discord.
 
 Zoekroute tweede run (curl, vr 4 dec ±21:25 tot 22:00 NL): Gumroad-zoek-API, 30 zoekwoorden tot 22 pagina's diep, ±350 verkopers die nog niet bekeken waren; profiel, 2 productpagina's en carrd- of linktree-pagina per verkoper op een openbaar adres en op de zin ervoor.
