@@ -87,7 +87,7 @@ Heupen vallen nog steeds af op deze avatar (eerlijk overgeslagen met reden). All
 ## Heupen met 1.2.15 (tak heup-scharnier, hoofdchat, vr 4 dec 21:45, zonder haar, Temperance)
 | Hoogte | Gewrichten | Heupen | Delen |
 |---|---|---|---|
-| 300 mm | 8 | links scharnier 0 tot 60 graden, rechts overgeslagen (dij te kort naast de knie) | 9 |
+| 300 mm | 7 | beide overgeslagen met "only a tiny ball fits here" (de eindversie 928170c; een tussenversie zonder de kruisregel gaf 8, Daan #885 moet 1) | 8 |
 | 330 mm | 7 | links ja, rechts overgeslagen; nek ook overgeslagen | 8, alle gesloten |
 | 360 mm | **9 van 9** | beide scharnier 0 tot 60 graden, dij naar voren | 10, alle gesloten |
 | 400 mm | 8 | beide heupen ja; nek overgeslagen ("neck is short or sits inside the head") | 9, alle gesloten |
