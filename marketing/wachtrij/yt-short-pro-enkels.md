@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro: "Want the ankles to bend too?" (echte klik More bones (ankles too), 11 gewrichten, linkerenkel tot de stop en rood voorbij, kleur en pose, eindbeeld $19 met dortus.com/yt)
 
-- status: nakeuring Daan #835 (r2 na #831 nee 7); daarna klaar om te plaatsen
+- status: ingepland di 8 dec 21:00, https://youtube.com/shorts/ZdIBfrARKwc (hoofdchat 4 dec 03:10; Daan ja #835; verkleind crf 26; related 4-3l3MZZWPc). More bones zit in de live zip 1.2.12 (GEZIEN, betaald/figuur.py).
 - kanaal: yt-short
 - soort: video
 - product: click-joints-pro
