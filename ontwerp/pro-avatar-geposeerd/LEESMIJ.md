@@ -20,3 +20,9 @@ Onderschrift op beide: "Free VRoid sample avatar (CC0). Rendered in Blender with
 - Render lokaal, Blender 5.3.0 (pip bpy), Cycles 64 samples, 1800x1320: `python3 bron/geposeerd_render.py -- <pro-zip> avatar_d_300.blend <uit> 64 100` met `AV_HOEK=238 AV_AFSTAND=230 AV_KEER=0` en de pose hierboven als `AV_SCHARNIER` en `AV_KOGEL`. Opmaak: `python3 bron/geposeerd_opmaak.py <uit>/avatar.png <uit>/avatar.json <fontmap> /usr/share/fonts/opentype/noto ontwerp/click-joints/bron/icoon.svg beelden` (Bricolage Grotesque, Inter, Noto Sans CJK JP; alle OFL). Render, geen foto van een print.
 
 Blinde test: `organisatie/blindtest/sets/click-joints-pro-avatar-geposeerd.json` en `click-joints-pro-avatar-booth.json`, tegen JointLab, NB Figure Joints en Cut Flex.
+
+## Ronde 2 na keuring #888 (vr 4 dec 23:50, Beeldmaker)
+- **Kleur:** de figuur was bleek omdat de textuur als sRGB werd uitgelezen en als lineaire kleur werd gezet. Nu omgezet (`AV_LIN=1`, standaard): vest donkerblauw, huid en ogen zoals de avatar. Vorm en facetten precies zoals Pro ze maakt.
+- **Pose:** beide ellebogen 130 graden (eindstop 135,23 en 135,35), linkerknie 120 naar achteren, rechterknie 0 (staand been recht: geen kier meer, de gouden ring leest als gewricht), schouders 20 omlaag, nek 15 de andere kant op (het goud bij de nek leest nu als kraag in plaats van een klodder). GEZIEN in `beelden/geposeerd.json`.
+- Render lokaal, Blender 5.3.0 (pip bpy), Cycles 96 samples, 1800x1320, .blend uit release pro-avatar-geposeerd-1: `AV_AFSTAND=230 AV_HOEK=228 AV_HV=16 AV_SCHARNIER='{"Left knee": 120, "Left elbow": 130, "Right elbow": 130, "Right knee": 0}' AV_KOGEL='{"Left shoulder": [20, [0, 0, -1]], "Right shoulder": [20, [0, 0, -1]], "Neck": [15, [1, 0, 0]]}' python3 bron/geposeerd_render.py -- <pro-zip 1.2.14> avatar_d_300.blend <uit> 96 100`.
+- BOOTH: onderschrift nu ook in het Japans (voorstel Daan): 「無料のVRoidサンプルアバター（CC0）。アドオンの関節を使いBlenderでレンダリング」.

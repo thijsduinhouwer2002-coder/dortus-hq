@@ -106,7 +106,11 @@ def pillen():
     el = next((hoek(n) for n in ("Left elbow", "Right elbow") if hoek(n) and hoek(n)[0] >= 20), None)
     if kn:
         uit.append(f"Knee bent back {kn[0]}°  (hinge stops at {kn[1]}°)")
-    if el:
+    beide = [hoek(n) for n in ("Left elbow", "Right elbow") if hoek(n) and hoek(n)[0] >= 20]
+    if len(beide) == 2 and beide[0][0] == beide[1][0]:
+        # keuring #888: beide ellebogen gebogen, dan ook zo zeggen
+        uit.append(f"Both elbows bent {beide[0][0]}°  (hinge stops at {min(b[1] for b in beide)}°)")
+    elif el:
         uit.append(f"Elbow bent {el[0]}°  (hinge stops at {el[1]}°)")
     if KOG:
         uit.append("Shoulders and neck turn on ball joints")
@@ -172,8 +176,11 @@ def booth(W=1200, H=1200, naam="booth-1200x1200.jpg"):
         cx = min(max((v[0] + v[2]) / 2, 220 * k), W - 240 * k)
         d.text((cx, oy), a, font=of, fill=GOUD, anchor="mm")
     pijl(d, va, vf, k)
-    d.text((W / 2, int(H - 52 * k)), "Free VRoid sample avatar (CC0). Rendered in Blender with the add-on's own joints.",
-           font=font("Inter.ttf", int(20 * k)), fill=(170, 156, 188), anchor="mm")
+    # keuring #888 (kan 2): onderschrift ook in het Japans
+    d.text((W / 2, int(H - 66 * k)), "無料のVRoidサンプルアバター（CC0）。アドオンの関節を使いBlenderでレンダリング",
+           font=jp(int(20 * k), "Regular"), fill=(190, 176, 206), anchor="mm")
+    d.text((W / 2, int(H - 34 * k)), "Free VRoid sample avatar (CC0). Rendered in Blender with the add-on's own joints.",
+           font=font("Inter.ttf", int(18 * k)), fill=(170, 156, 188), anchor="mm")
     pad = os.path.join(UIT, naam)
     im.convert("RGB").save(pad, quality=92)
     print("BEELD", pad)

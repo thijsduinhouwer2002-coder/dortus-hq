@@ -191,7 +191,18 @@ def kleur_vlak(fi, loc):
     x = int((t.x % 1.0) * (W - 1))
     y = int((t.y % 1.0) * (H - 1))
     c = px[y, x]
+    if LIN:
+        # keuring #888: de figuur was bleek. img.pixels geeft de sRGB-waarde van de textuur, de kleurlaag rekent
+        # lineair: zonder omzetten wordt elke kleur lichter (donkerblauw vest werd grijs). Zelfde kleur als de avatar.
+        c = [lin(c[0]), lin(c[1]), lin(c[2]), c[3]]
     return (c[0] * fac[0], c[1] * fac[1], c[2] * fac[2], c[3])
+
+
+LIN = os.environ.get("AV_LIN", "1") == "1"
+
+
+def lin(s):
+    return s / 12.92 if s <= 0.04045 else ((s + 0.055) / 1.055) ** 2.4
 
 
 goud = bpy.data.materials.new("av_goud")
