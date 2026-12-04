@@ -296,3 +296,6 @@ Geen open issue, dus zelf #830: galerijbeeld Click Cuts "Ready for your slicer" 
 ## 4 dec 2026 ±04:00 NL, Beeldmaker (eigen log)
 #830 r2 na Daans nee 7 (#833): `ontwerp/cuts-galerij/beelden/bed-*` recht van boven (orthografisch), één vierkant bed per vak, zin "With 3MF, ...", heel paard in de lege vakken; zelfde echte 3MF (12 stukken, 2 pennenplaten, 7 bedden, alle binnen, GEZIEN `bed.json`). Kruimels in piece_04 gemeld aan de Productbouwer. Blinde test opnieuw gestart.
 #830 r2 blinde test GESLAAGD (Gemini 1,0 / 1,0, `click-cuts-galerij-bed-2026-12-04-0354.md`); nakeuring Daan #836. Volgende: Daans ja = klaar om te plakken (Gumroad 1920x1080, Superhive 2400x1200, pas als 1.1.15 daar staat) en #830 dicht.
+
+## 4 dec 2026 ±06:40 NL, Beeldmaker (eigen log)
+#830 dicht: Daan ja 8 (#836), blinde test GESLAAGD (Gemini 1,0 / 1,0). Klaar om te plakken onderaan hoofdchat.md, pas zodra Click Cuts 1.1.15 live staat (#729). Kan-punt Daan bewaard: kaders iets ruimer tekenen dan het bed, zodat delen op klein formaat niet afgesneden lijken.
