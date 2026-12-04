@@ -32,7 +32,7 @@ If you model figures in Blender and want them poseable after printing: Click Joi
 If your character already has a rig, the Pro version does the whole figure with one button: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck.
 <https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=discord&utm_medium=polygonrunway>
 
-Print the Fit test strip first: every printer is different. Happy to answer questions.
+Pro also makes a Fit test strip, so you can find the clearance your printer needs first. Happy to answer questions.
 ```
 
 ## Plek 2 (di 8 dec): MakersVerse | 3D Printing (Click Cuts)
@@ -45,7 +45,7 @@ Print the Fit test strip first: every printer is different. Happy to answer ques
 ```
 Tip for models that don't fit your bed: split them where a seam is easy to hide (under a collar, along a panel line, at a belt), and put alignment pins in the cut faces so the parts only go together one way. Print one small test with the pin at a few clearances first, because every printer is different.
 
-If you model in Blender, I make an add-on that does this part for you, Click Cuts. Press Split to fit and it plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.
+If you model in Blender, we make an add-on that does this part for you, Click Cuts. Press Split to fit and it plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.
 <https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=discord&utm_medium=makersverse>
 ```
 
@@ -64,7 +64,7 @@ For anyone here who rigs characters and wants to print them as poseable figures:
 No rig yet? The free Click Joints places one joint at a time:
 <https://extensions.blender.org/add-ons/click-joints/>
 
-Print the Fit test strip first: every printer is different.
+Pro also makes a Fit test strip, so you can find the clearance your printer needs first.
 ```
 
 ## Meten
