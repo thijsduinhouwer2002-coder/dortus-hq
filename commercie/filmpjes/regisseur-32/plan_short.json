@@ -77,35 +77,41 @@
   },
   {
    "naam": "snijvlak dichtbij: pengaten en nummer (moet 1 Lotte #940)",
-   "van": "vlak dichtbij",
-   "van_plus": -0.3,
-   "film_tot": 9.2,
+   "van": "toets lokaal",
+   "van_plus": 0.05,
+   "film_tot": 8.6,
    "zoom": [
     [
      0,
-     615,
-     540,
+     660,
+     600,
      600
     ],
     [
-     2.2,
-     615,
-     540,
-     560
+     1.6,
+     650,
+     640,
+     540
     ]
    ]
   },
   {
    "naam": "pennen dichtbij",
    "van": "pennen",
-   "van_plus": 1.0,
+   "van_plus": 0.9,
    "film_tot": 10.3,
    "zoom": [
     [
      0,
-     615,
-     540,
+     690,
+     600,
      600
+    ],
+    [
+     1.7,
+     690,
+     600,
+     560
     ]
    ]
   },
@@ -291,7 +297,7 @@
     "and part numbers"
    ],
    "g": 84,
-   "y": 1560,
+   "y": 330,
    "geel": [
     0
    ]
