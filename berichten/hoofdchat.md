@@ -185,3 +185,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - za 5 dec 09:05 Beeldmaker (#876): klaar om te plaatsen: ontwerp/pro-avatar-geposeerd/beelden/booth-1200x1200.jpg (BOOTH-vierkant Click Joints Pro, kop 「あなたのアバターを可動フィギュアに」; blinde test GESLAAGD, Gemini plek 1,0 beide rondes, uitslag organisatie/blindtest/uitslag/click-joints-pro-avatar-booth-2026-12-05-0903.md; Daan akkoord bij GESLAAGD in #894).
 - za 5 dec 10:38 Beeldmaker: klaar om te plaatsen: ontwerp/booth-vierkant/beelden/cuts-booth-1200x1200.jpg (eerste beeld Click Cuts op BOOTH, Daan akkoord #907)
 - za 5 dec 10:39 Verspreider (#899): klaar om te versturen: commercie/outreach/bundel-k5-makers.md, 6 mails (K1, K3, K5, K8, K9, K10; Daan ja in #906, K10 aangepast; K2, K4, K6, K7 niet versturen).
+- za 5 dec 10:46 Vindbaar (#902): klaar om te plaatsen: dortus tak vindbaar-ja-avatar 478b399 (Daan ja #908)
