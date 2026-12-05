@@ -13,7 +13,7 @@
 - (#549 komt hier niet: dezelfde fix zit al in 1.2.12 als #455, met de regel "Figure from rig now works the same with Axis set to View direction". Bij het samenvoegen van tak `claude/blender-419` met main de twee versies van `as_bron` en `e2e/toetsen_rig_kijk.py` tot één maken.)
 
 ## 1.2.15 (op main sinds 4 dec 23:50, #881, nog niet uitgebracht; changelog-regel, Engels)
-- Figure from rig now gives VRoid avatars working hips: a thin gap is cut between the thighs, then each hip gets a hinge that swings the leg forward (0 to 60 degrees, for standing and stepping). A leg cannot move back or to the side. Tested on one VRoid sample avatar at 300 mm: all 9 joints, both hips bend 0 to 60 degrees. (Daan Moet 1 #895, 360 mm eruit; tweede heup 60 sinds run 3)
+- Figure from rig now gives VRoid avatars working hips: a thin gap is cut between the thighs, then each hip gets a hinge that swings the leg forward (0 to 60 degrees, for standing and stepping). A leg cannot move back or to the side. Tested on one VRoid sample avatar at 300 mm: all 9 joints in Blender 5.2 and 5.3, both hips bend 0 to 60 degrees. In Blender 4.2 LTS one or more joints (the neck, a shoulder or the hips) can be skipped, with the reason in the list. (Daan #930 M1: 4.2 gaf 6 tot 8 van 9; Daan Moet 1 #895, 360 mm eruit; tweede heup 60 sinds run 3)
 - Joints can now sit closer together when one side of a hinge cuts less deep, so short thighs get both a hip and a knee.
 - Figure from rig names the thigh correctly when the rig's bones all point up (plain glTF import).
 
