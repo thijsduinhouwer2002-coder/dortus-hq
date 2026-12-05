@@ -163,6 +163,67 @@ def fit_test(map_):
     return geschreven
 
 
+# Daan #942 moet 1: hoe de kit in elkaar gaat. Alleen wat waar is voor onze vormen (architectuur.md): de kom heeft
+# een rand met een opening van 0,85 keer de kogel; het scharnier is een tong met knokkel en aan beide kanten een
+# neusje, tussen twee wangen met elk een kuiltje, en de wangen veren opzij door de zaagsnede. Nooit zeggen dat het
+# klikt of dat wij het printten (CLAUDE.md regel 5).
+def in_elkaar(gewrichten):
+    """Alleen de soorten gewrichten die echt in deze kit zitten, met hun namen."""
+    def namen(soort):
+        return [g.split(" · ")[0] for g in gewrichten if f" · {soort}" in g]
+    kogel, scharnier = namen("Ball"), namen("Hinge")
+    r = ["Putting it together", "-------------------", "Look at exploded.jpg first: it shows where every part goes."]
+    if kogel:
+        r += [f"Ball joints: {', '.join(kogel).lower()}.",
+              "  One part has a ball on a short neck, the other has a round socket.",
+              "  The opening of the socket is a little narrower than the ball (0.85 times the ball), so it takes",
+              "  firm, even pressure to push the ball past the rim. That narrow rim is what keeps the ball in.",
+              "  Line the ball up straight with the opening and press; don't twist it in at an angle."]
+    if scharnier:
+        r += [f"Hinges: {', '.join(scharnier).lower()}.",
+              "  One part has a flat tongue with a rounded end and a small bump on each side; the other part",
+              "  has a slot between two side walls, with a small dip in each wall.",
+              "  Turn the parts so the limb bends the right way, then push the tongue straight into the slot.",
+              "  The side walls have a cut behind them so they can spread a little; the bumps then sit in the dips",
+              "  and the tongue turns on them."]
+    r += ["Order: start at the body and work out to the hands and feet; the head goes on last.",
+          "Too tight? Don't force it: a part can break. Print the fit test (see above) and compare. If a",
+          "  looser clearance fits better on your printer, reply to our email and we'll make the kit again",
+          "  with more clearance.",
+          ""]
+    return r
+
+# Daan #942 moet 2: redenen bij "Skipped" in klantentaal, zonder advies dat alleen in Blender kan.
+LID = {"neck": "neck", "shoulder": "upper arm", "hip": "thigh", "elbow": "lower arm", "knee": "lower leg"}
+VAST = {"neck": "the head is part of the body", "shoulder": "the upper arm is part of the body",
+        "hip": "the thigh is part of the body", "elbow": "the lower arm is part of the upper arm",
+        "knee": "the lower leg is part of the thigh"}
+
+
+def klantreden(regel, hoogte_cm):
+    """'Right shoulder (no room on this 19 mm bone ...)' wordt 'Right shoulder: the upper arm is too thin at
+    30 cm for a ball joint, so the upper arm is part of the body.'"""
+    m = re.match(r"\s*([^(]+?)\s*\((.*)\)\s*$", regel)
+    naam, reden = (m.group(1), m.group(2)) if m else (regel.strip(), "")
+    kern = naam.split()[-1].lower() if naam else ""
+    lid, vast = LID.get(kern, "part"), VAST.get(kern, "these two parts are one piece")
+    h = f"{hoogte_cm:g} cm"
+    soort = "ball joint" if kern in ("neck", "shoulder") else "joint"
+    if "no room on this" in reden or "too close to another joint" in reden:
+        waarom = f"the {lid} is too thin at {h} for a {soort}"
+    elif "tiny ball" in reden:
+        waarom = f"there is too little room inside the {lid} at {h} for a {soort}"
+    elif "no clean spot" in reden and kern == "neck":
+        waarom = "the neck is too short or sits too far inside the head for a ball joint"
+    elif "no clean spot" in reden and kern == "hip":
+        waarom = "the thighs sit too close together for a joint"
+    elif "no clean spot" in reden:
+        waarom = f"the {lid} sits too close to the body for a ball joint"
+    else:
+        waarom = f"there was no clean place for a joint here at {h}"
+    return f"{naam}: {waarom}, so {vast}."
+
+
 def leesmij(pad, vrm, hoogte_cm, stl, fit):
     regels = [
         "Your poseable print kit",
@@ -176,23 +237,25 @@ def leesmij(pad, vrm, hoogte_cm, stl, fit):
         "------",
     ]
     regels += [f"- {g}" for g in UITSLAG["gewrichten"]] or ["- none"]
-    over = [f"- {x.strip()}" for x in (UITSLAG["overgeslagen"] or "").split("; ") if x.strip()]
+    over = [f"- {klantreden(x, hoogte_cm)}" for x in (UITSLAG["overgeslagen"] or "").split("; ") if x.strip()]
     regels += ["", "Skipped, and why", "----------------"] + (over or ["Nothing was skipped."])
-    if UITSLAG.get("snippers_weg"):
-        regels.append(f"{UITSLAG['snippers_weg']} loose bits of very thin clothing or hair were left out, "
-                      "because they are too thin to print.")
+    if UITSLAG.get("snippers_weg"):  # Daan #942 C3: geen eng getal
+        regels.append("Some very thin loose bits of hair and clothing were left out because they are too thin "
+                      "to print. exploded.jpg shows exactly what is in the kit.")
     regels += [
         "",
         "Print the fit test first",
         "------------------------",
         "fit_test/ has five ball joints and five hinges, each with its clearance in mm on top (0.10 to 0.30).",
         "Print them with the same printer and settings as the figure. The figure uses 0.20 mm.",
-        "If 0.20 is too tight or too loose on your printer, reply to our email and we make the kit again",
+        "If 0.20 is too tight or too loose on your printer, reply to our email and we'll make the kit again",
         "with the clearance that works for you.",
         "",
+        *in_elkaar(UITSLAG["gewrichten"]),
         "Files",
         "-----",
-        f"parts/ ({len(stl)} files): one STL per part of the figure.",
+        f"parts/ ({len(stl)} files): one STL per part of the figure:",
+        *[f"  {n}" for n in sorted(stl)],
         f"fit_test/ ({len(fit)} files)",
         "exploded.jpg: the figure pulled apart, so you see every part before you print.",
         "",
