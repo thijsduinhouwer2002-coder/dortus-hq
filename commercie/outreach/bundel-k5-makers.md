@@ -32,7 +32,7 @@ K1 Ullaiin, K2 BlakeMakes, K3 svv art, K4 MetalBricks, K5 Blep35, K6 DustBunnyDo
 
 ---
 
-### K1: Ullaiin (eigen OC-figuren, resin)
+### K1: Ullaiin (eigen OC-figuren, resin) , VERSTUURD za 5 dec ±11:20 (hoofdchat)
 - **Waar:** https://www.youtube.com/@ullaiin , 100K abonnees (DERDEN, YouTube). Conceptartist met eigen OC's.
 - **Waarom:** "Making an OC FIGURE with the HALOTX1 Printer (+Tutorial)" https://youtu.be/nrLctKC2MPI (21.811 weergaven, ±1 jaar; DERDEN): eigen figuur, eigen resinprinter. Recent "Make a Custom OC Nendoroid with Me!" https://youtu.be/ZVhevEnDMGs (55.705 weergaven, ±2 maanden; DERDEN, titel via oEmbed). Ze wil dus al dat haar figuren bewegen.
 - **Adres op** https://www.youtube.com/@ullaiin/about (kanaalbeschrijving, zin "Send any inquiries to my email").
@@ -88,7 +88,7 @@ Thijs
 Dortus, dortus.com
 ```
 
-### K3: svv art (eigen personages, geprinte beelden)
+### K3: svv art (eigen personages, geprinte beelden) , VERSTUURD za 5 dec ±11:20 (hoofdchat)
 - **Waar:** https://www.youtube.com/@svv_art , 167K abonnees (DERDEN, YouTube). "illustrator & sculptor".
 - **Waarom:** maakt elke paar weken een eigen personage als geprint beeld, laatst "creating a *ROBO-CAT GIRL* sculpture" https://youtu.be/-ZJ7u6UMMaY (23 nov 2026, RSS-feed, DERDEN) en "creating a 'CD Player Helmet' 3D printed sculpture" https://youtu.be/okI6iPUp5XU (161.194 weergaven, Bambu Lab-printer, zoekfragment DERDEN). Vaste beelden: precies waar (a) iets nieuws geeft.
 - **Adres op** https://www.youtube.com/@svv_art/about (kanaalbeschrijving, regel "business inquiries", adres op haar eigen domein).
@@ -144,7 +144,7 @@ Thijs
 Dortus, dortus.com
 ```
 
-### K5: Blep35 (eigen chibi-personages, al gerigd in Blender)
+### K5: Blep35 (eigen chibi-personages, al gerigd in Blender) , VERSTUURD za 5 dec ±11:20 (hoofdchat)
 - **Waar:** https://www.youtube.com/@Blep35 , 58K abonnees (DERDEN, YouTube). "Collectible Character Designer", met eigen winkel voor haar personages (kanaalbeschrijving, DERDEN).
 - **Waarom:** maakt gerigde 3D-modellen in Blender: "How I Made The CUTEST VTuber Model in 3D Software" https://youtu.be/zSCHsJ7Bxok (262.248 weergaven, ±4 jaar; DERDEN) en wekelijkse Shorts met #blender #vrc (RSS-feed, laatste 26 nov 2026, DERDEN). Een rig is precies wat Pro nodig heeft. Of ze zelf een printer heeft, weten we niet (GOK); chibi-armen zijn kort, dus de 200 mm-zin is hier extra belangrijk.
 - **Adres op** https://www.youtube.com/@Blep35/about (kanaalbeschrijving, regel "Business Inquiries and Partnerships").
@@ -228,7 +228,7 @@ Thijs
 Dortus, dortus.com
 ```
 
-### K8: JAEY 3D (gestileerde personages in Blender, Bambu A1 mini)
+### K8: JAEY 3D (gestileerde personages in Blender, Bambu A1 mini) , VERSTUURD za 5 dec ±11:20 (hoofdchat)
 - **Waar:** https://www.youtube.com/@jaeysart , 15,1K abonnees (DERDEN, YouTube). "Stylized 3D Art", Engels en Koreaans ondertiteld.
 - **Waarom:** "Sitting Chibi Modeling Tutorial [Blender]" https://youtu.be/M_PNm3FcU_Q (52.038 weergaven, ±1 jaar; DERDEN) en sinds kort print ze ook: "3D프린터로 치이카와 별 만들기 | Bambu Lab A1 mini" https://youtu.be/0_vUwdWI1Bw (27 nov 2026, RSS-feed, DERDEN). Dat laatste is fanart, daarom gaat (a) over een eigen personage.
 - **Adres op** https://www.youtube.com/@jaeysart/about (kanaalbeschrijving, regel met ✉️, adres op haar eigen domein).
@@ -256,7 +256,7 @@ Thijs
 Dortus, dortus.com
 ```
 
-### K9: Art by Little Cloud (kawaii figuren, printbestanden op Patreon)
+### K9: Art by Little Cloud (kawaii figuren, printbestanden op Patreon) , VERSTUURD za 5 dec ±11:20 (hoofdchat)
 - **Waar:** https://www.youtube.com/@artbylittlecloud , 1,22K abonnees (DERDEN, YouTube). Kimmy, Nomad Sculpt en een Bambu Lab A1 mini.
 - **Waarom:** "3D Printing Week 2 - Make Kawaii Things with Bambulab A1 Mini | Nomad Sculpt Tutorial" https://youtu.be/0rTqmnl2MaI (13.874 weergaven, ±1 jaar; DERDEN); deelt printbestanden op "LittleCloud3D Patreon" (zoekfragment, DERDEN). Zwakste van de tien: veel van haar figuren zijn klein en zonder losse armen (GOK), daarom zegt de mail dat eerlijk.
 - **Adres op** https://kimmyw.com (haar eigen site, mail-icoon tussen de sociale links, GEZIEN curl).
@@ -284,7 +284,7 @@ Thijs
 Dortus, dortus.com
 ```
 
-### K10: 안심팩토리 (ahnsimfactory, art toys, Nomad Sculpt en 3D-printer)
+### K10: 안심팩토리 (ahnsimfactory, art toys, Nomad Sculpt en 3D-printer) , NOG NIET: dag 5 dec vol (20 van 20), zo 6 dec als eerste
 - **Waar:** https://www.youtube.com/@ahnsimfactory , 12,5K abonnees (DERDEN, YouTube). Koreaans kanaal, maar met Engelse titels en ondertitels ("[ENG]").
 - **Waarom:** "[ENG] 아이패드 Nomad Sculpt(노마드 스컬프)로 아트토이 만들기 | 모델링 & 3D프린팅" https://youtu.be/aBmHTJnQgQc (33.877 weergaven, ±1 jaar; DERDEN): ontwerpt eigen art toys en print ze. Afwijking van #899 (Engelstalig): mail in eenvoudig Engels; Daan beslist of hij meegaat.
 - **Adres op** https://www.youtube.com/@ahnsimfactory/about (kanaalbeschrijving, regel "Business Contact").
