@@ -252,3 +252,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 12:19 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 5 dec 2026 ±12:30 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 7581e87..54a93c0: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-54a93c0.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Draai een CI-run (e2e in 4.2, 5.2 en 5.3) en `toets_zips.py` vóór het uitbrengen, want nu staat alleen een lokale meting. 2. Daan keurt de beelden (Deel C) voordat ze ergens gebruikt worden. 3. Meld in het paneel dat de rok en andere dunne delen wegvallen (zie Deel C rij 2). 4. Voortgangs- of wachtmelding bij ±6 minuten rekenen. 5. De free CHANGELOG ("Next") zegt dat Figure from rig op VRoid niet meer vol loopt. Dat zit nu alleen in Pro. Controleer dat die regel niet in de release notes van extensions.blender.org komt. 6. Controleer dat andere toetsen niet meer verw Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
