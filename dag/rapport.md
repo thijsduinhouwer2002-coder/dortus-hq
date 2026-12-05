@@ -2,9 +2,9 @@
 
 Denkbeeldige makerbot in jonge temperatuurmarkten. Geen account, geen geld, niets geplaatst. Beloning = GOK (formule van Polymarket; voor de concurrentie een ondergrens en een hoge schatting). Vullingen en verlies = GEZIEN (echte trades en gemeten midden), behalve waar GOK staat.
 
-**Met €150: netto $-0.58 tot $2.78 per dag (GOK)**, in 2 gemiddelde markten tegelijk (variant 1c, ondergrens tot hoge schatting van de beloning, min het verlies op vullingen).
+**Met €150: netto $-0.15 tot $3.25 per dag (GOK)**, in 2 gemiddelde markten tegelijk (variant 1c, ondergrens tot hoge schatting van de beloning, min het verlies op vullingen).
 
-Gemeten: 65 runs, 21818 minuten (363.6 uur) (GEZIEN). Markten in de data: 7002. Uitslag bekend voor 7289 markten.
+Gemeten: 66 runs, 22154 minuten (369.2 uur) (GEZIEN). Markten in de data: 7020. Uitslag bekend voor 7301 markten.
 
 ## Variant 1c (orders op 1 cent van het midden)
 
@@ -23,33 +23,33 @@ Gemeten: 65 runs, 21818 minuten (363.6 uur) (GEZIEN). Markten in de data: 7002. 
 | 2026-11-29 | 1427 | 204 | $3,817 | $10,037 | $333 tot $718 | 5147 / 3319 | $17,595 | $-572 (48 nog zonder prijs) | $-618 (5147 van 5147 beslist) | $-239 tot $146 |
 | 2026-11-30 | 1431 | 235 | $4,417 | $10,228 | $275 tot $614 | 6114 / 3779 | $21,325 | $-566 (61 nog zonder prijs) | $-122 (6114 van 6114 beslist) | $-291 tot $47.56 |
 | 2026-12-01 | 1429 | 220 | $4,103 | $9,329 | $465 tot $954 | 5649 / 3548 | $19,651 | $254 (41 nog zonder prijs) | $-971 (5649 van 5649 beslist) | $719 tot $1,208 |
-| 2026-12-02 | 948 | 198 | $3,744 | $7,293 | $313 tot $642 | 2998 / 2037 | $10,743 | $371 (236 nog zonder prijs) | $260 (2905 van 2998 beslist) | $684 tot $1,012 |
-| 2026-12-03 | 1420 | 216 | $4,037 | $5,120 | $421 tot $880 | 5562 / 3728 | $19,522 | $595 (48 nog zonder prijs) | $243 (2369 van 5562 beslist) | $1,016 tot $1,475 |
-| 2026-12-04 | 1071 | 222 | $4,148 | $5,374 | $301 tot $628 | 4452 / 3127 | $15,560 | $858 (171 nog zonder prijs) | $-13.28 (17 van 4452 beslist) | $1,159 tot $1,486 |
-| 2026-12-05 | 337 | 175 | $3,258 | $5,252 | $64.52 tot $138 | 1168 / 797 | $4,530 | $-21.31 (197 nog zonder prijs) | $0.00 (0 van 1168 beslist) | $43.20 tot $116 |
-| **Totaal** | 21818 | | $3,884 | $10,333 | $5,733 tot $11,988 | 77147 / 52066 | $266,738 | $-3,760 | $-6,953 | $1,973 tot $8,228 |
+| 2026-12-02 | 948 | 198 | $3,744 | $7,293 | $313 tot $642 | 2998 / 2037 | $10,743 | $371 (236 nog zonder prijs) | $230 (2967 van 2998 beslist) | $684 tot $1,012 |
+| 2026-12-03 | 1420 | 216 | $4,037 | $5,120 | $421 tot $880 | 5562 / 3728 | $19,522 | $595 (48 nog zonder prijs) | $341 (3219 van 5562 beslist) | $1,016 tot $1,475 |
+| 2026-12-04 | 1071 | 222 | $4,148 | $5,374 | $301 tot $628 | 4452 / 3127 | $15,560 | $858 (171 nog zonder prijs) | $23.38 (54 van 4452 beslist) | $1,159 tot $1,486 |
+| 2026-12-05 | 673 | 184 | $3,417 | $5,279 | $170 tot $351 | 2544 / 1760 | $9,284 | $199 (227 nog zonder prijs) | $0.00 (0 van 2544 beslist) | $369 tot $550 |
+| **Totaal** | 22154 | | $3,879 | $10,333 | $5,838 tot $12,201 | 78523 / 53029 | $271,492 | $-3,539 | $-6,847 | $2,299 tot $8,662 |
 
-Resultaat vullingen 5 minuten later (vroege aanwijzing, GEZIEN): $-2,988 over 76893 vullingen en $265,900, dus -1.12% per gevulde dollar.
+Resultaat vullingen 5 minuten later (vroege aanwijzing, GEZIEN): $-2,670 over 78268 vullingen en $270,652, dus -0.99% per gevulde dollar.
 
-Verlies per gevulde dollar, 1 uur later: -1.43% over $263,053 (GEZIEN; B mat −1,05% voor alle makers binnen 1 cent, D −0,1 tot −0,3% voor alle makers in temperatuurmarkten). Alleen strenge vullingen: -2.18%.
+Verlies per gevulde dollar, 1 uur later: -1.32% over $267,669 (GEZIEN; B mat −1,05% voor alle makers binnen 1 cent, D −0,1 tot −0,3% voor alle makers in temperatuurmarkten). Alleen strenge vullingen: -2.01%.
 
-**Opgeschaald (GOK):** per dag $127 (ondergrens) tot $540 (hoge schatting) netto (gemeten minuten × 1440 / 21818).
+**Opgeschaald (GOK):** per dag $146 (ondergrens) tot $560 (hoge schatting) netto (gemeten minuten × 1440 / 22154).
 
-1280 van de 77147 vullingen ($3,684) hebben nog geen prijs 1 uur later. Die tellen niet als 0: hun verlies is geschat met het verlies per dollar van de andere vullingen (1 uur later, -1.43%): $-52.66 (GOK).
+1310 van de 78523 vullingen ($3,823) hebben nog geen prijs 1 uur later. Die tellen niet als 0: hun verlies is geschat met het verlies per dollar van de andere vullingen (1 uur later, -1.32%): $-50.55 (GOK).
 
-Geld dat de bot nodig had: gemiddeld $3,884 in open orders plus de hoogste stand van $10,333 vastzittend in gevulde voorraad tot de uitslag (JA en NEE per markt tegen elkaar weggestreept; vrij ±30 uur na het begin van de dag, GOK) = **$14,217**. De voorraad groeit tot de eerste markten beslist zijn (2 tot 3 dagen na de start), dus tot dan is dit getal te laag.
+Geld dat de bot nodig had: gemiddeld $3,879 in open orders plus de hoogste stand van $10,333 vastzittend in gevulde voorraad tot de uitslag (JA en NEE per markt tegen elkaar weggestreept; vrij ±30 uur na het begin van de dag, GOK) = **$14,212**. De voorraad groeit tot de eerste markten beslist zijn (2 tot 3 dagen na de start), dus tot dan is dit getal te laag.
 
 | Inleg | Te gebruiken (× 1.0 $/€, hooguit orders plus voorraad) | Netto over 90 dagen (GOK) |
 |---|---|---|
-| €2,000 | $2,000 | $1,605 tot $6,831 |
-| €5,000 | $5,000 | $4,012 tot $17,079 |
+| €2,000 | $2,000 | $1,851 tot $7,089 |
+| €5,000 | $5,000 | $4,627 tot $17,723 |
 
 Opschalen gaat lineair met het geld dat de bot nodig had (orders plus voorraad), en nooit daarboven: meer geld in dezelfde markten geeft geen evenredig grotere beloning (je deelt de pot). Kansspelbelasting (37,8%, mogelijk) en het verbod in Nederland staan hier niet in; zie README.
 
-Tegen de uitslag (de bot houdt zijn voorraad tot de uitslag): $-6,953 over 68258 vullingen en $234,855, dus -2.96% per gevulde dollar (GEZIEN).
+Tegen de uitslag (de bot houdt zijn voorraad tot de uitslag): $-6,847 over 69207 vullingen en $238,698, dus -2.87% per gevulde dollar (GEZIEN).
 
-- Hoogste temperatuur: 5 minuten later -1.00% per dollar over 72231 vullingen, 1 uur later -1.32% over 71105 (GEZIEN).
-- Laagste temperatuur: 5 minuten later -3.02% per dollar over 4662 vullingen, 1 uur later -3.13% over 4558 (GEZIEN).
+- Hoogste temperatuur: 5 minuten later -0.87% per dollar over 73561 vullingen, 1 uur later -1.23% over 72384 (GEZIEN).
+- Laagste temperatuur: 5 minuten later -2.78% per dollar over 4707 vullingen, 1 uur later -2.87% over 4619 (GEZIEN).
 
 ## Variant 3c (orders op 3 cent van het midden)
 
@@ -68,45 +68,45 @@ Tegen de uitslag (de bot houdt zijn voorraad tot de uitslag): $-6,953 over 68258
 | 2026-11-29 | 1427 | 204 | $3,792 | $4,285 | $80.22 tot $215 | 1053 / 656 | $3,889 | $-125 (8 nog zonder prijs) | $25.39 (1053 van 1053 beslist) | $-44.47 tot $89.93 |
 | 2026-11-30 | 1431 | 235 | $4,391 | $4,475 | $60.35 tot $162 | 1093 / 701 | $4,222 | $-74.43 (6 nog zonder prijs) | $-19.12 (1093 van 1093 beslist) | $-14.08 tot $87.68 |
 | 2026-12-01 | 1429 | 220 | $4,107 | $4,197 | $128 tot $300 | 1033 / 643 | $4,158 | $60.13 (9 nog zonder prijs) | $-146 (1033 van 1033 beslist) | $188 tot $360 |
-| 2026-12-02 | 948 | 198 | $3,684 | $3,612 | $82.62 tot $205 | 766 / 489 | $2,838 | $279 (65 nog zonder prijs) | $251 (735 van 766 beslist) | $362 tot $484 |
-| 2026-12-03 | 1420 | 216 | $4,017 | $2,818 | $107 tot $282 | 1396 / 887 | $5,283 | $271 (13 nog zonder prijs) | $34.23 (556 van 1396 beslist) | $378 tot $553 |
-| 2026-12-04 | 1071 | 222 | $4,128 | $2,966 | $75.53 tot $209 | 1035 / 641 | $4,144 | $558 (33 nog zonder prijs) | $22.98 (5 van 1035 beslist) | $633 tot $767 |
-| 2026-12-05 | 337 | 175 | $3,218 | $2,976 | $16.05 tot $44.40 | 258 / 162 | $1,113 | $74.88 (39 nog zonder prijs) | $0.00 (0 van 258 beslist) | $90.93 tot $119 |
-| **Totaal** | 21818 | | $3,844 | $5,156 | $1,427 tot $3,739 | 16606 / 10654 | $64,670 | $136 | $-2.59 | $1,563 tot $3,876 |
+| 2026-12-02 | 948 | 198 | $3,684 | $3,612 | $82.62 tot $205 | 766 / 489 | $2,838 | $279 (65 nog zonder prijs) | $246 (756 van 766 beslist) | $362 tot $484 |
+| 2026-12-03 | 1420 | 216 | $4,017 | $2,818 | $107 tot $282 | 1396 / 887 | $5,283 | $271 (13 nog zonder prijs) | $171 (764 van 1396 beslist) | $378 tot $553 |
+| 2026-12-04 | 1071 | 222 | $4,128 | $2,966 | $75.53 tot $209 | 1035 / 641 | $4,144 | $558 (33 nog zonder prijs) | $57.67 (16 van 1035 beslist) | $633 tot $767 |
+| 2026-12-05 | 673 | 184 | $3,404 | $2,976 | $46.71 tot $120 | 576 / 356 | $2,399 | $175 (49 nog zonder prijs) | $0.00 (0 van 576 beslist) | $221 tot $294 |
+| **Totaal** | 22154 | | $3,840 | $5,156 | $1,457 tot $3,815 | 16924 / 10848 | $65,956 | $236 | $164 | $1,693 tot $4,051 |
 
-Resultaat vullingen 5 minuten later (vroege aanwijzing, GEZIEN): $78.63 over 16544 vullingen en $64,416, dus +0.12% per gevulde dollar.
+Resultaat vullingen 5 minuten later (vroege aanwijzing, GEZIEN): $248 over 16863 vullingen en $65,702, dus +0.38% per gevulde dollar.
 
-Verlies per gevulde dollar, 1 uur later: +0.21% over $63,751 (GEZIEN; B mat −1,05% voor alle makers binnen 1 cent, D −0,1 tot −0,3% voor alle makers in temperatuurmarkten). Alleen strenge vullingen: -1.60%.
+Verlies per gevulde dollar, 1 uur later: +0.36% over $64,969 (GEZIEN; B mat −1,05% voor alle makers binnen 1 cent, D −0,1 tot −0,3% voor alle makers in temperatuurmarkten). Alleen strenge vullingen: -1.43%.
 
-**Opgeschaald (GOK):** per dag $103 (ondergrens) tot $256 (hoge schatting) netto (gemeten minuten × 1440 / 21818).
+**Opgeschaald (GOK):** per dag $110 (ondergrens) tot $264 (hoge schatting) netto (gemeten minuten × 1440 / 22154).
 
-270 van de 16606 vullingen ($919) hebben nog geen prijs 1 uur later. Die tellen niet als 0: hun verlies is geschat met het verlies per dollar van de andere vullingen (1 uur later, +0.21%): $1.97 (GOK).
+280 van de 16924 vullingen ($987) hebben nog geen prijs 1 uur later. Die tellen niet als 0: hun verlies is geschat met het verlies per dollar van de andere vullingen (1 uur later, +0.36%): $3.59 (GOK).
 
-Geld dat de bot nodig had: gemiddeld $3,844 in open orders plus de hoogste stand van $5,156 vastzittend in gevulde voorraad tot de uitslag (JA en NEE per markt tegen elkaar weggestreept; vrij ±30 uur na het begin van de dag, GOK) = **$9,000**. De voorraad groeit tot de eerste markten beslist zijn (2 tot 3 dagen na de start), dus tot dan is dit getal te laag.
+Geld dat de bot nodig had: gemiddeld $3,840 in open orders plus de hoogste stand van $5,156 vastzittend in gevulde voorraad tot de uitslag (JA en NEE per markt tegen elkaar weggestreept; vrij ±30 uur na het begin van de dag, GOK) = **$8,996**. De voorraad groeit tot de eerste markten beslist zijn (2 tot 3 dagen na de start), dus tot dan is dit getal te laag.
 
 | Inleg | Te gebruiken (× 1.0 $/€, hooguit orders plus voorraad) | Netto over 90 dagen (GOK) |
 |---|---|---|
-| €2,000 | $2,000 | $2,066 tot $5,118 |
-| €5,000 | $5,000 | $5,164 tot $12,796 |
+| €2,000 | $2,000 | $2,207 tot $5,273 |
+| €5,000 | $5,000 | $5,517 tot $13,182 |
 
 Opschalen gaat lineair met het geld dat de bot nodig had (orders plus voorraad), en nooit daarboven: meer geld in dezelfde markten geeft geen evenredig grotere beloning (je deelt de pot). Kansspelbelasting (37,8%, mogelijk) en het verbod in Nederland staan hier niet in; zie README.
 
-Tegen de uitslag (de bot houdt zijn voorraad tot de uitslag): $-2.59 over 14447 vullingen en $56,080, dus -0.00% per gevulde dollar (GEZIEN).
+Tegen de uitslag (de bot houdt zijn voorraad tot de uitslag): $164 over 14687 vullingen en $57,087, dus +0.29% per gevulde dollar (GEZIEN).
 
-- Hoogste temperatuur: 5 minuten later +0.17% per dollar over 15300 vullingen, 1 uur later +0.41% over 15069 (GEZIEN).
-- Laagste temperatuur: 5 minuten later -0.46% per dollar over 1244 vullingen, 1 uur later -1.46% over 1219 (GEZIEN).
+- Hoogste temperatuur: 5 minuten later +0.40% per dollar over 15603 vullingen, 1 uur later +0.49% over 15354 (GEZIEN).
+- Laagste temperatuur: 5 minuten later +0.14% per dollar over 1260 vullingen, 1 uur later -0.40% over 1241 (GEZIEN).
 
 ## Met weinig geld: €100, €150 en €200 (variant 1c, GOK)
 
-Een kleine inleg staat maar in een paar markten tegelijk. Per markt is nodig: de orders zelf (minimale grootte van die markt, vaak 20 aandelen, soms 100, afgerond op de tick van de markt, zoals gemeten) plus ruimte voor voorraad tot de rem (2 keer de ordergrootte aan de duurste kant). Markten die meer vragen dan de hele inleg vallen af. Gerekend over 3222 markten met minstens 60 gemeten minuten.
+Een kleine inleg staat maar in een paar markten tegelijk. Per markt is nodig: de orders zelf (minimale grootte van die markt, vaak 20 aandelen, soms 100, afgerond op de tick van de markt, zoals gemeten) plus ruimte voor voorraad tot de rem (2 keer de ordergrootte aan de duurste kant). Markten die meer vragen dan de hele inleg vallen af. Gerekend over 3258 markten met minstens 60 gemeten minuten.
 
 | Inleg | Gemiddelde markten: aantal | Beloning per dag | Netto per dag | Achteraf beste markten: aantal | Beloning per dag | Netto per dag |
 |---|---|---|---|---|---|---|
-| €100 | 1 | $1.53 tot $3.21 | $-0.29 tot $1.39 | 2 | $38.50 tot $73.23 | $-11.60 tot $23.13 |
-| €150 | 2 | $3.06 tot $6.41 | $-0.58 tot $2.78 | 3 | $51.48 tot $100 | $-49.79 tot $-1.16 |
-| €200 | 3 | $4.59 tot $9.62 | $-0.86 tot $4.17 | 4 | $61.17 tot $117 | $-37.86 tot $17.76 |
+| €100 | 1 | $1.55 tot $3.25 | $-0.07 tot $1.62 | 2 | $38.50 tot $73.23 | $-11.60 tot $23.13 |
+| €150 | 2 | $3.11 tot $6.50 | $-0.15 tot $3.25 | 3 | $51.48 tot $100 | $-49.79 tot $-1.16 |
+| €200 | 3 | $4.66 tot $9.76 | $-0.22 tot $4.87 | 4 | $61.17 tot $117 | $-37.86 tot $17.76 |
 
-Lees zo: per dag = gemeten opbrengst per markt-minuut × 1440 × aantal markten (GOK). "Achteraf beste" kiest de markten die in deze data het meest opleverden per dollar; dat is te mooi, want vooraf weet je niet welke dat zijn. Netto = beloning min het verlies op vullingen 1 uur later; vullingen zonder prijs 1 uur later zijn geschat met het verlies per dollar van de rest (-1.43%). Polymarket betaalt pas uit vanaf $1 beloning per dag (docs Liquidity Rewards); daaronder krijg je niets, maar het verlies op vullingen blijft. Geen belasting of verbod in Nederland meegerekend.
+Lees zo: per dag = gemeten opbrengst per markt-minuut × 1440 × aantal markten (GOK). "Achteraf beste" kiest de markten die in deze data het meest opleverden per dollar; dat is te mooi, want vooraf weet je niet welke dat zijn. Netto = beloning min het verlies op vullingen 1 uur later; vullingen zonder prijs 1 uur later zijn geschat met het verlies per dollar van de rest (-1.32%). Polymarket betaalt pas uit vanaf $1 beloning per dag (docs Liquidity Rewards); daaronder krijg je niets, maar het verlies op vullingen blijft. Geen belasting of verbod in Nederland meegerekend.
 
 ## Per markt (variant 1c)
 
@@ -119,11 +119,11 @@ Slechtste 10 en beste 10 op netto (beloning ondergrens plus resultaat 1 uur late
 | highest tokyo-on-november-29 15°C | 1948 | $6.61 tot $15.59 | 121 | $-51.29 | $-8.32 |
 | lowest tokyo-on-december-4 14°C | 3429 | $4.21 tot $7.47 | 26 | $-46.70 | $-8.13 |
 | highest warsaw-on-november-28 -1°C | 3598 | $11.88 tot $22.23 | 73 | $-53.91 | $-50.30 |
+| highest taipei-on-december-6 34°C | 4647 | $5.74 tot $11.47 | 89 | $-47.28 | $0.00 |
 | highest jeddah-on-december-5 31°C | 3445 | $4.04 tot $8.37 | 52 | $-45.36 | $0.00 |
 | highest warsaw-on-december-5 3°C | 4587 | $8.40 tot $17.96 | 111 | $-49.24 | $0.00 |
-| highest nyc-on-december-6 56-57°F | 3548 | $7.24 tot $14.17 | 98 | $-47.48 | $0.00 |
-| highest nyc-on-december-3 56-57°F | 5567 | $11.91 tot $25.07 | 100 | $-42.67 | $22.94 |
-| highest wellington-on-november-23 19°C | 1574 | $4.66 tot $9.54 | 70 | $-35.02 | $-59.48 |
+| highest beijing-on-december-6 5°C | 4888 | $6.55 tot $13.99 | 119 | $-41.02 | $0.00 |
+| highest nyc-on-december-6 56-57°F | 4501 | $8.22 tot $16.58 | 120 | $-39.51 | $0.00 |
 | ... | | | | | |
 | highest miami-on-december-3 86-87°F | 6184 | $7.80 tot $16.51 | 78 | $67.21 | $-7.29 |
 | highest sao-paulo-on-december-3 23°C | 4564 | $5.28 tot $9.76 | 52 | $71.54 | $24.43 |
@@ -132,7 +132,7 @@ Slechtste 10 en beste 10 op netto (beloning ondergrens plus resultaat 1 uur late
 | highest karachi-on-december-3 30°C | 3095 | $4.27 tot $8.64 | 55 | $84.98 | $-20.98 |
 | highest london-on-december-3 12°C | 5027 | $8.91 tot $17.77 | 100 | $92.52 | $64.82 |
 | highest munich-on-december-5 0°C | 7351 | $11.69 tot $27.17 | 198 | $94.59 | $0.00 |
-| highest toronto-on-december-6 13°C or higher | 867 | $1.67 tot $3.37 | 32 | $111 | $0.00 |
+| highest toronto-on-december-6 13°C or higher | 1692 | $2.64 tot $5.37 | 58 | $111 | $0.00 |
 | highest warsaw-on-november-25 5°C | 4353 | $5.15 tot $10.21 | 43 | $115 | $-22.38 |
 | highest miami-on-december-5 86-87°F | 6531 | $6.95 tot $15.29 | 140 | $152 | $0.00 |
 
@@ -140,57 +140,57 @@ Slechtste 10 en beste 10 op netto (beloning ondergrens plus resultaat 1 uur late
 
 | Stad | Beloning ondergrens tot hoge schatting (GOK) | Vullingen | 1 uur later | Netto ondergrens |
 |---|---|---|---|---|
-| miami (highest) | $123 tot $265 | 2188 | $157 | $280 |
-| warsaw (highest) | $132 tot $266 | 1216 | $148 | $279 |
-| munich (highest) | $172 tot $394 | 2499 | $55.69 | $227 |
-| karachi (highest) | $69.10 tot $137 | 751 | $115 | $184 |
-| london (highest) | $118 tot $260 | 2493 | $36.00 | $154 |
-| lucknow (highest) | $118 tot $245 | 1476 | $7.02 | $125 |
-| singapore (highest) | $98.44 tot $211 | 1356 | $21.43 | $120 |
-| busan (highest) | $164 tot $368 | 1735 | $-47.88 | $116 |
-| chengdu (highest) | $104 tot $229 | 1313 | $10.59 | $115 |
-| los-angeles (highest) | $127 tot $273 | 1978 | $-34.41 | $92.39 |
-| beijing (highest) | $92.73 tot $199 | 1416 | $-1.94 | $90.79 |
-| sao-paulo (highest) | $70.45 tot $141 | 925 | $15.34 | $85.78 |
-| miami (lowest) | $91.66 tot $158 | 357 | $-7.48 | $84.18 |
-| kuala-lumpur (highest) | $66.69 tot $130 | 794 | $15.65 | $82.34 |
-| shenzhen (highest) | $83.09 tot $176 | 1191 | $-1.07 | $82.02 |
-| tel-aviv (highest) | $139 tot $292 | 1577 | $-62.93 | $76.15 |
-| hong-kong (lowest) | $163 tot $345 | 1342 | $-89.54 | $73.76 |
-| manila (highest) | $55.96 tot $114 | 791 | $16.16 | $72.12 |
-| paris (lowest) | $104 tot $192 | 495 | $-33.07 | $71.05 |
-| amsterdam (highest) | $118 tot $254 | 2053 | $-55.83 | $62.55 |
-| milan (highest) | $129 tot $264 | 1789 | $-68.53 | $59.98 |
-| nyc (lowest) | $91.96 tot $162 | 563 | $-41.73 | $50.23 |
-| moscow (highest) | $75.71 tot $151 | 1073 | $-26.69 | $49.02 |
-| wuhan (highest) | $110 tot $231 | 1249 | $-61.81 | $48.32 |
-| buenos-aires (highest) | $191 tot $416 | 2041 | $-146 | $45.26 |
-| mexico-city (highest) | $86.63 tot $169 | 1012 | $-57.36 | $29.26 |
-| london (lowest) | $98.75 tot $182 | 770 | $-71.68 | $27.07 |
-| shanghai (highest) | $109 tot $231 | 2208 | $-84.14 | $24.36 |
-| toronto (highest) | $67.65 tot $137 | 1230 | $-43.37 | $24.28 |
-| ankara (highest) | $75.53 tot $148 | 1136 | $-51.57 | $23.96 |
-| shanghai (lowest) | $60.38 tot $113 | 360 | $-36.51 | $23.87 |
-| houston (highest) | $150 tot $310 | 2284 | $-135 | $14.28 |
-| seoul (highest) | $162 tot $372 | 2554 | $-149 | $13.32 |
-| guangzhou (highest) | $101 tot $213 | 1506 | $-96.31 | $4.99 |
-| austin (highest) | $150 tot $309 | 1915 | $-152 | $-1.84 |
-| dallas (highest) | $137 tot $297 | 2100 | $-145 | $-7.71 |
-| madrid (highest) | $121 tot $259 | 1954 | $-133 | $-11.45 |
-| qingdao (highest) | $56.95 tot $114 | 741 | $-70.18 | $-13.23 |
-| seoul (lowest) | $67.38 tot $129 | 421 | $-80.66 | $-13.28 |
-| nyc (highest) | $165 tot $336 | 1940 | $-188 | $-23.53 |
-| wellington (highest) | $97.20 tot $211 | 1697 | $-124 | $-26.77 |
-| hong-kong (highest) | $85.81 tot $184 | 1952 | $-114 | $-28.58 |
-| chongqing (highest) | $101 tot $217 | 1033 | $-141 | $-40.30 |
-| tokyo (highest) | $168 tot $387 | 2582 | $-213 | $-44.08 |
-| helsinki (highest) | $141 tot $292 | 2060 | $-200 | $-59.61 |
-| taipei (highest) | $75.91 tot $146 | 993 | $-141 | $-65.34 |
-| san-francisco (highest) | $88.51 tot $174 | 1290 | $-170 | $-81.11 |
-| jeddah (highest) | $58.20 tot $118 | 647 | $-139 | $-81.29 |
-| tokyo (lowest) | $52.68 tot $98.75 | 367 | $-136 | $-83.02 |
-| chicago (highest) | $104 tot $203 | 2032 | $-201 | $-96.94 |
-| atlanta (highest) | $134 tot $281 | 2498 | $-254 | $-120 |
-| paris (highest) | $210 tot $482 | 3204 | $-352 | $-142 |
+| warsaw (highest) | $135 tot $273 | 1245 | $131 | $266 |
+| miami (highest) | $124 tot $266 | 2222 | $142 | $265 |
+| munich (highest) | $176 tot $403 | 2542 | $54.29 | $230 |
+| karachi (highest) | $70.53 tot $140 | 773 | $140 | $210 |
+| london (highest) | $121 tot $266 | 2532 | $24.37 | $145 |
+| lucknow (highest) | $122 tot $253 | 1524 | $16.83 | $139 |
+| chengdu (highest) | $108 tot $237 | 1341 | $21.95 | $130 |
+| singapore (highest) | $100 tot $215 | 1370 | $22.96 | $123 |
+| busan (highest) | $168 tot $375 | 1776 | $-48.10 | $120 |
+| tel-aviv (highest) | $142 tot $299 | 1606 | $-38.88 | $103 |
+| shenzhen (highest) | $85.24 tot $180 | 1209 | $6.56 | $91.81 |
+| miami (lowest) | $93.15 tot $160 | 371 | $-3.44 | $89.71 |
+| amsterdam (highest) | $121 tot $259 | 2091 | $-32.32 | $88.94 |
+| sao-paulo (highest) | $70.99 tot $143 | 947 | $17.52 | $88.51 |
+| kuala-lumpur (highest) | $67.55 tot $132 | 801 | $20.15 | $87.70 |
+| beijing (highest) | $94.71 tot $203 | 1465 | $-14.57 | $80.14 |
+| hong-kong (lowest) | $164 tot $346 | 1352 | $-85.92 | $77.88 |
+| milan (highest) | $131 tot $268 | 1818 | $-55.76 | $75.49 |
+| paris (lowest) | $106 tot $195 | 501 | $-32.47 | $73.13 |
+| manila (highest) | $56.44 tot $115 | 800 | $16.23 | $72.67 |
+| moscow (highest) | $76.55 tot $152 | 1082 | $-10.36 | $66.18 |
+| wuhan (highest) | $113 tot $238 | 1315 | $-49.90 | $63.45 |
+| los-angeles (highest) | $129 tot $277 | 2001 | $-69.12 | $59.58 |
+| nyc (lowest) | $93.06 tot $164 | 565 | $-35.93 | $57.13 |
+| buenos-aires (highest) | $192 tot $418 | 2053 | $-147 | $44.69 |
+| london (lowest) | $100 tot $185 | 777 | $-58.48 | $41.63 |
+| houston (highest) | $151 tot $314 | 2330 | $-111 | $40.05 |
+| seoul (highest) | $167 tot $380 | 2597 | $-131 | $35.27 |
+| ankara (highest) | $76.64 tot $150 | 1146 | $-44.77 | $31.88 |
+| shanghai (highest) | $113 tot $240 | 2258 | $-86.83 | $26.28 |
+| shanghai (lowest) | $60.53 tot $113 | 360 | $-35.76 | $24.77 |
+| mexico-city (highest) | $87.64 tot $171 | 1033 | $-64.07 | $23.57 |
+| toronto (highest) | $68.64 tot $139 | 1257 | $-46.83 | $21.81 |
+| austin (highest) | $151 tot $313 | 1947 | $-133 | $18.82 |
+| guangzhou (highest) | $102 tot $216 | 1521 | $-89.77 | $12.72 |
+| madrid (highest) | $123 tot $263 | 1991 | $-115 | $8.13 |
+| dallas (highest) | $139 tot $301 | 2145 | $-135 | $3.69 |
+| nyc (highest) | $167 tot $342 | 1972 | $-166 | $0.99 |
+| tokyo (highest) | $173 tot $397 | 2646 | $-180 | $-6.86 |
+| qingdao (highest) | $57.95 tot $116 | 751 | $-69.04 | $-11.09 |
+| seoul (lowest) | $67.62 tot $129 | 423 | $-81.38 | $-13.76 |
+| helsinki (highest) | $143 tot $297 | 2095 | $-167 | $-23.82 |
+| hong-kong (highest) | $87.81 tot $187 | 1986 | $-119 | $-31.26 |
+| chongqing (highest) | $105 tot $225 | 1058 | $-140 | $-34.68 |
+| wellington (highest) | $100 tot $217 | 1734 | $-150 | $-50.04 |
+| san-francisco (highest) | $90.14 tot $177 | 1315 | $-153 | $-63.34 |
+| tokyo (lowest) | $53.80 tot $100 | 371 | $-128 | $-74.16 |
+| jeddah (highest) | $59.59 tot $121 | 656 | $-136 | $-76.02 |
+| taipei (highest) | $77.35 tot $149 | 1022 | $-155 | $-77.37 |
+| atlanta (highest) | $136 tot $286 | 2531 | $-253 | $-117 |
+| paris (highest) | $213 tot $489 | 3237 | $-341 | $-128 |
+| chicago (highest) | $106 tot $207 | 2062 | $-239 | $-132 |
 
 Grenzen: de beloning is een schatting (het echte aangepaste midden en de scores per maker zijn niet openbaar); een vulling telt 'los' als een trade op of door onze prijs gaat en 'streng' als hij erdoorheen gaat (de wachtrij is onbekend); trades staan 1 tot 2 minuten later in de Data API, dus de voorraadrem reageert iets te laat. Dit is meten, geen advies.
