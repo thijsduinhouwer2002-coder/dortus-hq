@@ -1,0 +1,16 @@
+{
+ "uitleg": "Japanse ondertitels voor de avatar-Short r6 (#954). Zelfde tijden als plan67t.json. 'en' is de bron (Engelse ondertitel en zin van Max), 'ja' de Japanse regels. Termen zoals op https://dortus.com/ja/avatar/ (ひじ, ひざ, 股関節, Fit test strip).",
+ "ondertitels": [
+  {"en": ["Your VRoid avatar", "as a poseable figure?"], "ja": ["あなたのVRoidアバターを", "動かせるフィギュアに？"], "g": 76, "geel": [1]},
+  {"en": ["A free sample avatar", "from an early VRoid Studio"], "ja": ["初期のVRoid Studioの", "無料サンプルアバター"], "g": 66, "geel": []},
+  {"en": ["One click:", "Figure from rig"], "ja": ["ワンクリック：", "Figure from rig"], "g": 78, "geel": [1]},
+  {"en": ["Click Joints Pro", "reads her skeleton"], "ja": ["Click Joints Proが", "骨格を読み取ります"], "g": 74, "geel": [0]},
+  {"en": ["9 separate parts,", "made from the rig"], "ja": ["9つの別々のパーツを", "リグから作成"], "g": 74, "geel": [0]},
+  {"en": ["8 joints in one go:", "shoulders, elbows, hips, knees"], "ja": ["関節8か所を一度に：", "肩・ひじ・股関節・ひざ"], "g": 70, "geel": [0]},
+  {"en": ["Not every bone gets a joint:", "here the neck is skipped"], "ja": ["関節が付かない骨もあります：", "このアバターでは首はスキップ"], "g": 62, "geel": [1]},
+  {"en": ["The knee stops", "at 135°"], "ja": ["ひざは", "135°で止まります"], "g": 84, "geel": [1]},
+  {"en": ["Push further: red shows", "where parts would hit"], "ja": ["さらに曲げると赤色で", "パーツがぶつかる所を表示"], "g": 68, "geel": [0]},
+  {"en": ["Then give it color", "and pose it before you print"], "ja": ["色を付けて", "プリント前にポーズを付けます"], "g": 64, "geel": []},
+  {"en": ["Print the Fit test strip first:", "every printer is different"], "ja": ["最初に Fit test strip をプリント：", "プリンターごとに違います"], "g": 58, "geel": [0]}
+ ]
+}
