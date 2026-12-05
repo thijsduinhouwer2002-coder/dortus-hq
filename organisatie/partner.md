@@ -37,11 +37,11 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 ## Ploeg nu (elke ronde nakijken: zit iemand zonder werk, dan meteen een issue richting kopers)
 | Agent | Bezig met | Daarna |
 |---|---|---|
-| Bram | #953 meer gewrichten op echte VRoid-avatars | #824 ma introprijs |
+| Bram | #960 Pro 1.2.16 uitbrengen (#953 af, Daan ja #959) | #824 ma introprijs |
 | Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
 | Regisseur | #954 JA-Short LIVE (eJWIkexKB4w, BOOTH Pro) | |
 | Beeldmaker | #944 productbeeld proef A | |
-| Vindbaar | #945 (vrm-to-stl, ja vroid-figure, vtuber LIVE 19:1x) | |
+| Vindbaar | geen (bewust, geen papier) | |
 | Verspreider | #904 mails zo 6 dec, #882 printbewijs | |
 | Daan, Lotte | keuringen | |
 | Meter, Roep | dagelijks | |
