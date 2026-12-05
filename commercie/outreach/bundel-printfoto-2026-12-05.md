@@ -186,7 +186,7 @@ I saw "3D Printed my VRChat Avatar into a figurine!" (https://youtu.be/GVMnAwN0E
 We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
 
 The kit (STL): [KITLINK]
-A free Pro license, if you want to try it on Canis: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0). To be honest, we have only tested Pro on VRoid avatars so far, so I can't promise how it handles a tail or animal legs.
+A free Pro license, if you want to try it on Canis: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0). To be honest, we have only tested Pro on one VRoid sample avatar so far, so I can't promise how it handles a tail or animal legs.
 
 If you print it and like it: a few photos or a short clip, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
 
