@@ -1,6 +1,6 @@
 # Proef A: "No Blender? Your VRoid avatar as a poseable print kit" (hoofdchat, za 5 dec 2026, Thijs 14:30 "doe maar wat jou goeddunkt")
 
-**Status:** tekst gekeurd (Daan #931, moet 1 en 2 woordelijk verwerkt). Live pas als #932 werkt op AvatarSample_D en een CC0 VRoid-avatar met haar en kleding, en het eerste productbeeld GESLAAGD is (voorwaarde 3). Leverscript bij Bram. Daarna zet de hoofdchat het product op Gumroad (niet in Discover, geen geld uitgeven).
+**Status: LIVE za 5 dec ±20:05** https://duinhouwer8.gumroad.com/l/yttrsb (proef tot za 12 dec). Eerder: tekst gekeurd (Daan #931, moet 1 en 2 woordelijk verwerkt). Live pas als #932 werkt op AvatarSample_D en een CC0 VRoid-avatar met haar en kleding, en het eerste productbeeld GESLAAGD is (voorwaarde 3). Leverscript bij Bram. Daarna zet de hoofdchat het product op Gumroad (niet in Discover, geen geld uitgeven).
 **Proef:** 7 dagen vanaf live. Maat: minstens 1 bestelling of 1 serieuze vraag. Anders stoppen en de tijd naar B (avatar-makers).
 **Waarom:** veel avatar-bezitters kunnen geen Blender (Valentin, 5 dec: "I don't know how to use blender myself"). Wat er nu is: volle-kleur beeldjes in een vaste pose voor honderden dollars (Coconala 50.000 tot 80.000 yen, GEZIEN via agent). Een kit met gewrichten vonden we nergens. Onderzoek: `commercie/kansen/2026-12-05-avatar-dienst.md`.
 
