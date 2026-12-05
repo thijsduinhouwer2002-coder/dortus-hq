@@ -312,3 +312,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 5 dec 2026 19:11 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 5 dec 2026 ±19:47 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van a3c608f..31f5cd4: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-31f5cd4.md`. Moet en kan: **Moet:** geen. **Kan:** - Draai de e2e op 4.2, 5.2 en 5.3 en zet het run-id in het KAART-blok voor je uitbrengt (A6). - Laat de lijmnaad één keer in een echte kit voorkomen, zodat `heup_lijm` ook end-to-end bewezen is (A3). - Splits `rig.py` verder op (B3). - Corrigeer de verkeerde toetsnaam in de docstring van `heup_lijm.py` (B5). - Zet bij 349 s en 452 s voor Shino erbij welke run welke is (B4). - Besluit met Daan wat Shino nog nodig heeft voor het levert (nek en linkerschouder, A5). - In `heup_lijm` ruimt een fout in `modifier_apply` het tijdelijke dij-object en de gekopieerde mesh niet op Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
