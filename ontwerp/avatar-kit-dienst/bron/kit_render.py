@@ -133,7 +133,41 @@ rok_z = (min(verts[i].z for k in rok_p for i in polys[k]), max(verts[i].z for k 
 ROK_D = float(os.environ.get("AV_ROK_D", "14"))
 
 
+# Gezicht in lagen, zoals VRoid het tekent (Daan #949): huid, oogwit, iris, glans, lijnen, wimpers, wenkbrauw, mond.
+# Eerst kreeg elk punt de kleur van de dichtstbijzijnde laag, en dat was vaak een bijna doorzichtige glanslaag (witte
+# ogen). Nu: elke laag binnen LAAG_D mm telt mee met de doorzichtigheid van zijn eigen textuur, onderste eerst.
+LAAG_VOLG = ["Face_00_SKIN", "EyeWhite", "EyeIris", "EyeHighlight", "FaceEyeline", "FaceEyelash", "FaceBrow",
+             "EyeExtra"]   # FaceMouth is de binnenkant van de mond (rood): weggelaten, de lippen zitten in de huid
+LAAG_D = float(os.environ.get("AV_LAAG_D", "2.5"))
+lagen = []
+for naam_l in LAAG_VOLG:
+    mi = [i for i, m in enumerate(bron.data.materials) if m and naam_l in m.name]
+    pk = [k for k, p_ in enumerate(polys) if bm_mesh.polygons[k].material_index in mi]
+    if pk:
+        lagen.append((naam_l, pk, BVHTree.FromPolygons(verts, [polys[k] for k in pk])))
+gez_i = {i for i, m in enumerate(bron.data.materials) if m and any(n in m.name for n in LAAG_VOLG + ["FaceMouth"])}
+
+
+def kleur_gezicht(p):
+    kleur = None
+    for naam_l, pk, b in lagen:
+        loc, _n, k, d = b.find_nearest(p, LAAG_D)
+        if loc is None:
+            continue
+        c, a = kleur_vlak(pk[k], loc, met_alfa=True)
+        if kleur is None:
+            kleur = c
+        else:
+            kleur = tuple(kleur[i] * (1 - a) + c[i] * a for i in range(3))
+    return kleur
+
+
 def kleur_op(p):
+    _loc, _n, fi0, _d0 = bvh.find_nearest(p)
+    if fi0 is not None and bm_mesh.polygons[fi0].material_index in gez_i:
+        k = kleur_gezicht(p)
+        if k is not None:
+            return k
     if rok_bvh is not None and rok_z[0] - 1 < p.z < rok_z[1]:
         loc, _n, k, d = rok_bvh.find_nearest(p)
         if loc is not None and d < ROK_D:
@@ -144,7 +178,7 @@ def kleur_op(p):
     return kleur_vlak(fi, loc)
 
 
-def kleur_vlak(fi, loc):
+def kleur_vlak(fi, loc, met_alfa=False):
     poly = bm_mesh.polygons[fi]
     # zwaartepunt-gewichten in de driehoek van het vlak dat het dichtst ligt
     vs = [verts[i] for i in poly.vertices]
@@ -166,14 +200,16 @@ def kleur_vlak(fi, loc):
     t = uv[l0].uv * u + uv[l1].uv * v + uv[l2].uv * w
     beeld, fac = mats[poly.material_index] if poly.material_index < len(mats) else (None, [0.7] * 4)
     if beeld is None:
-        return tuple(fac[:3])
+        return (tuple(fac[:3]), 1.0) if met_alfa else tuple(fac[:3])
     px, W, H = beeld
     x = int((t.x % 1.0) * (W - 1))
     y = int((t.y % 1.0) * (H - 1))
     c = px[y, x]
     if getattr(beeld_kleurruimte[poly.material_index], "lineair", False):
-        return (c[0] * fac[0], c[1] * fac[1], c[2] * fac[2])
-    return tuple(lin(c[i]) * fac[i] for i in range(3))
+        rgb = (c[0] * fac[0], c[1] * fac[1], c[2] * fac[2])
+    else:
+        rgb = tuple(lin(c[i]) * fac[i] for i in range(3))
+    return (rgb, float(c[3]) * float(fac[3])) if met_alfa else rgb
 
 
 goud = bpy.data.materials.new("av_goud")
@@ -210,7 +246,8 @@ for o in objs:
     me.materials.clear()
     me.materials.append(huid)
     me.materials.append(goud)
-    om = o.matrix_world
+    # echte plek, zonder de Exploded view: anders kreeg de kop de kleur van wat erboven ligt (haar), Daan #949
+    om = M["U"]().echte_matrix(o)
     if "av_kleur" in me.color_attributes:
         me.color_attributes.remove(me.color_attributes["av_kleur"])
     ca = me.color_attributes.new("av_kleur", "FLOAT_COLOR", "POINT")
