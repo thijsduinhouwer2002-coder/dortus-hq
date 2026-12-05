@@ -27,7 +27,7 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 7. Eén commit met wat er veranderde, deze notitie bijwerken.
 
 ## Open draadjes
-- Chrome terug 12:45. Gedaan: BOOTH Pro 1.2.15, Click Cuts 1.1.16 op Gumroad. **Nog: Click Cuts 1.1.16 op itch** (zip /home/claude/cgt/rel/click_cuts-1.1.16.zip) en BOOTH Cuts na keuring #920.
+- Chrome terug 12:45. Gedaan: BOOTH Pro 1.2.15, Click Cuts 1.1.16 op Gumroad. Click Cuts 1.1.16 ook op itch (13:15). Nog: BOOTH Cuts na keuring #920.
 - togari (ELEXY6) heeft gratis Pro (reageerde met een emoji; Gumroad 4-5 dec: 1 verkoop van $0 via mail, waarschijnlijk zijn licentie, GOK), WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
 - Avatar-Short 67: stem staat, Regisseur bouwt af (#864), daarna keuren en plaatsen.
 - #900 Bram haar en kleren, #901 Click Cuts Japans paneel, #902 Japanse avatarpagina, #903 BOOTH-vierkant Click Cuts, #904 20 mails voor zo 6 dec, #905 vijf zoekpagina's.
