@@ -232,3 +232,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 01:59 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 5 dec 2026 ±10:35 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van 13220e5..447de09: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-447de09.md`. Moet en kan: **Moet** 1. Bewijs dat de fix werkt met de ingestelde waarde. Het eigen commentaar zegt dat `NAAD_LOS = 0.0` vol liep. Haal een groene run met haar op en zet het run-id en de piek in het geheugen erbij (A1, A2). 2. Zet de toets in de e2e-workflow. Nu is hij nergens afgedwongen (A2). **Kan** - Een eis in de toets voor de naden of het geheugen (A3). - Een streng resultaat ook onder Blender 5.3, of een uitleg waarom dat niet kan (B2). - Controleren wat `dicht_gaten` nu teruggeeft in de meldingen (A4). - Bestandsgrootte nakijken (B3). - De naam in de docstring rechtzetten (B5). - Een regel in de C Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
