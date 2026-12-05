@@ -66,7 +66,7 @@ Bron "Google" = Google-zoeksuggesties, met curl gelezen op 5 dec (DERDEN, `sugge
 | # | Zoekterm | Product | Waarom | Tak |
 |---|---|---|---|---|
 | 1 | model too big for 3d printer (ook "meshy split model", "meshy 3d print model") | Click Cuts | Google: alle drie als suggestie (DERDEN). Scans en modellen uit Meshy of Tripo zijn één samengesmolten schil; Meshy splitst alleen eigen modellen met betaald plan en verwijst zelf naar Blender ([Meshy docs](https://docs.meshy.ai/en/webapp/guides/3d-model/auto-split), DERDEN, gelezen 5 dec) | vindbaar-big-model |
-| 2 | blender 3d print connectors | Click Cuts | Google: suggestie (DERDEN); Superhive 27 uitslagen, wij niet, Cut Flex op 1 (tabel term 7, GEZIEN 28 nov) | volgt |
+| 2 | blender 3d print connectors | Click Cuts | Google: suggestie (DERDEN); Superhive 27 uitslagen, wij niet, Cut Flex op 1 (tabel term 7, GEZIEN 28 nov) | vindbaar-connectors |
 | 3 | vrchat avatar 3d print | Pro (avatar-lijn) | Google: suggestie (DERDEN); BOOTH "VRChat 3Dプリント" 989 uitslagen (tabel hierboven) | volgt |
 | 4 | print in place joints | Pro | Superhive wij plek 9 van 34, YouTube nr 1 327.720 views (tabel term 10, GEZIEN 28 nov); eerst nakijken of de winkeltekst print-in-place draagt | volgt |
 | 5 | cut 3d model into pieces blender / split model into parts blender | Click Cuts | Google: beide suggesties (DERDEN); overlapt met de bestaande split-gids, dus alleen als aparte hoek (GOK), anders een andere term | volgt |
