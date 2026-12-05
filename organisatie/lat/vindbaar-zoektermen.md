@@ -46,3 +46,17 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 
 ## Printables opnieuw gemeten, za 28 nov 03:30 NL (Afkijker, curl op api.printables.com, GEZIEN)
 Ons model 1931596 staat sinds 27 nov 17:21 UTC openbaar (categorie "Other Ideas", 9 tags), 0 downloads, 0 likes. Het komt nog steeds in geen enkele zoekopdracht voor: niet op de 10 korte termen, niet op "click joints" (6 uitslagen), niet op "blender addon" of "blender add-on" (elk 1 uitslag: TrailPrint3D, categorie "Other Art & Designs"). Na ±10 uur nog niet in de zoekindex; waarom is GOK (controle door Printables, of te nieuw). Opnieuw meten zo 29 nov met `vindbaar/meet_kort.py`; staat het er dan nog niet in, dan is het een gat voor Bram (categorie of bestanden van het model nakijken).
+
+## Japanse zoekwoorden voor dortus.com/ja/avatar/ (Vindbaar, #902, za 5 dec 09:45 NL)
+Aantal = uitslagen op BOOTH-zoeken, met curl gemeten (DERDEN, link per woord). Het zegt dat verkopers op BOOTH deze woorden gebruiken, niet hoeveel mensen zoeken (zoekvolume is GOK).
+| Woord | BOOTH-uitslagen | Op de pagina | Bron |
+|---|---|---|---|
+| VRoid 3Dプリント | 136 | title, description, kop | [BOOTH](https://booth.pm/ja/search/VRoid%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
+| VRM 3Dプリント | 100 | title, stappen | [BOOTH](https://booth.pm/ja/search/VRM%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
+| 可動フィギュア | 1.160 | title, h1, lede | [BOOTH](https://booth.pm/ja/search/%E5%8F%AF%E5%8B%95%E3%83%95%E3%82%A3%E3%82%AE%E3%83%A5%E3%82%A2) |
+| 可動フィギュア 3Dプリント | 191 | lede | [BOOTH](https://booth.pm/ja/search/%E5%8F%AF%E5%8B%95%E3%83%95%E3%82%A3%E3%82%AE%E3%83%A5%E3%82%A2%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
+| VRoid フィギュア | 278 | title | [BOOTH](https://booth.pm/ja/search/VRoid%20%E3%83%95%E3%82%A3%E3%82%AE%E3%83%A5%E3%82%A2) |
+| VRChat 3Dプリント | 989 | description, lede | [BOOTH](https://booth.pm/ja/search/VRChat%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
+| Blender 3Dプリント | 970 | title, eyebrow | [BOOTH](https://booth.pm/ja/search/Blender%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
+| アバター フィギュア化 | 198 | niet letterlijk (GOK: kan in een volgende versie) | [BOOTH](https://booth.pm/ja/search/%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%20%E3%83%95%E3%82%A3%E3%82%AE%E3%83%A5%E3%82%A2%E5%8C%96) |
+| 球体関節 3Dプリント | 17 | niet (weinig gebruikt; wij zeggen ボールジョイント zoals de BOOTH-tekst) | [BOOTH](https://booth.pm/ja/search/%E7%90%83%E4%BD%93%E9%96%A2%E7%AF%80%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
