@@ -5,6 +5,11 @@ from mathutils import Vector
 uit, vrm = sys.argv[sys.argv.index("--") + 1:][:2]
 sc = bpy.context.scene
 delen = [o for o in sc.objects if o.type == "MESH" and o.visible_get()]
+# Daan #914 moet 1: verborgen tussenstappen (Body, Body_gesloten en kopieën) ook uit de render, anders ligt de grijze
+# ongeknipte kopie over de gekleurde delen en toont het beeld niet wat de knop maakt.
+for o in sc.objects:
+    if o.type == "MESH" and o not in delen:
+        o.hide_render = True
 kleur = [(0.85,0.55,0.35,1),(0.35,0.6,0.85,1),(0.55,0.8,0.4,1),(0.9,0.8,0.3,1),(0.8,0.4,0.65,1)]
 for i, o in enumerate(delen):
     o.color = kleur[i % len(kleur)]

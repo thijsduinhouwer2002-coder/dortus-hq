@@ -8,7 +8,7 @@ import addon_utils
 import bpy
 
 from .. import gewricht, meld, schaal, uit_elkaar
-from . import afstand, figuur, kogel_huid, leesbare_maat, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, omhulsel, terugval, testkaart
+from . import afstand, figuur, kogel_huid, leesbare_maat, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, naden, omhulsel, terugval, testkaart
 
 ACTIEF = True
 KLASSEN = scharnier.KLASSEN + testkaart.KLASSEN
@@ -188,6 +188,7 @@ def register(eigen=None):
         _oude_zet[0] = uit_elkaar.zet
         uit_elkaar.zet = _zet
     een_lid_diep.register()  # 1.1 run 27: omhulsel H haalt de hele diepte (gratis deel onveranderd)
+    naden.register()  # #900: naden van VRoid-haar dicht voor Make watertight (gratis deel onveranderd)
     omhulsel.register()  # 1.2.3: H als één schone voxelvorm (anders zijn de booleans met H niet bepaald)
     snippers.register(gewricht)  # 1.1: losse snippers na een snede met één lid weg (gratis deel onveranderd)
     afstand.register(gewricht)  # kogel naast scharnier: gewricht.te_dicht en gewricht.markeer (zie afstand.py)
@@ -233,6 +234,7 @@ def unregister():
     leesbare_maat.unregister(schaal)
     snippers.unregister(gewricht)
     omhulsel.unregister()
+    naden.unregister()
     een_lid_diep.unregister()
     afstand.unregister(gewricht)
     if _oude_enable[0] is not None:

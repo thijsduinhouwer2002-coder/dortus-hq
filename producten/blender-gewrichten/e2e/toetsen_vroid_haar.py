@@ -1,5 +1,8 @@
 """Toets #900: MET haar (Hair001). 1.2.16 (5 dec, GEZIEN 5.3.0 lokaal): 9 van 9, 10 delen, piek 2,99 GB, 199 s; ervoor
-gedood bij 5,8 GB in de Exact-UNION van de eerste kogel (een_lid.MAX_UNION_EXACT). Basis is toets 1.2.15 (#881): heupen op een echte VRoid-avatar, AvatarSample_D (CC0, opengameart), 300 mm.
+gedood bij 5,8 GB in de Exact-UNION van de eerste kogel (betaald/omhulsel.MAX_UNION_EXACT).
+Daan #914 moet 2: de eerste snede (linkerelleboog) meldde "changed the mesh away from the joint" en de halve romp werd
+glad. Oorzaak: 717 snippers van de rok na Make watertight; Pro haalt ze nu na de remesh weg (betaald/naden.py). Eis:
+geen enkel deel met cj_verlies (5 dec, GEZIEN 5.3.0 lokaal: 9 van 9, 10 delen, piek 3,3 GB, 355 s op 2 kernen). Basis is toets 1.2.15 (#881): heupen op een echte VRoid-avatar, AvatarSample_D (CC0, opengameart), 300 mm.
 
 (a) Rekentoets snede_reik_kant: elk deel van een scharnier draagt alleen de reik van zijn eigen stopvlak, nooit meer
     dan de volle snede_reik en nooit minder dan reik(m). Zonder meting per kant blijft het de volle snede_reik.
@@ -113,6 +116,8 @@ def figuur(naam):
     for naam_g in ("Left elbow", "Right elbow", "Left knee", "Right knee", "Neck", "Left shoulder", "Right shoulder"):
         zacht(naam_g in per, f"{naam_g} blijft")
     zacht(not over, f"niets overgeslagen ({over})")
+    verlies = [o.name for o in delen if o.get("cj_verlies")]
+    zacht(not verlies, f"geen snede veranderde de figuur ver van het gewricht (cj_verlies: {verlies})")
     open_ = [o.name for o in delen if not ges.is_gesloten(o)[0]]
     zacht(len(delen) >= 10 and not open_, f"{len(delen)} delen, open {open_}")
 

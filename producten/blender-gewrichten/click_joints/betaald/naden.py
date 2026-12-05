@@ -1,0 +1,143 @@
+"""Pro (#900, 5 dec): naden van VRoid-haar dichtnaaien voordat Make watertight de gaten dicht.
+
+Stond eerst in het gratis deel (gesloten.dicht_gaten); Daan #914 moet 3: het gratis deel blijft gelijk aan de gekeurde
+stand (toets_zips.py). Pro zet `gesloten.dicht_gaten` bij het registreren op `dicht_gaten` hieronder; samen_mesh en
+dicht_mesh zoeken die naam pas bij het aanroepen op, dus Make watertight en Figure from rig in Pro naaien eerst.
+"""
+import bmesh
+import numpy as np
+
+from .. import gesloten as _g
+
+_oud = [None]
+_oud_remesh = [None]
+# #900 (Daan #914 moet 2, GEZIEN 5 dec 5.3.0): na Make watertight met haar en kleren had Body_gesloten 718 eilanden:
+# één figuur (322.342 punten) en 717 snippers van de rok (hooguit 232 punten, 0,07%), los van het lijf omdat de rok
+# dunner is dan de voxel. De eerste snede (linkerelleboog) haalde ze allemaal weg en telde dat als "changed the mesh
+# away from the joint" (1349 van 19.756 punten weg). Pro haalt zulke snippers nu meteen na de remesh weg: elk eiland
+# met minder dan dit deel van de punten. Het grootste eiland blijft altijd.
+SNIPPER_DEEL = 0.002
+
+
+def dicht_gaten(bm):
+    """Naden dichtnaaien en elk overgebleven gat (rand met maar één vlak) dichten met nieuwe driehoeken. Aantal gedichte
+    randen plus samengevoegde punten (0: niets veranderd)."""
+    naden = naden_dicht(bm)
+    gaten = [e for e in bm.edges if e.is_boundary]
+    if gaten:
+        vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
+        bmesh.ops.triangulate(bm, faces=vlakken)
+    return len(gaten) + naden  # ook alleen genaaid telt: dan is de mesh veranderd
+
+
+# #900 (5 dec, GEZIEN 5.3.0, AvatarSample_D op 300 mm): elke haarlok van een VRoid-avatar is een voorschil en een
+# achterschil die alleen aan de rand samenkomen, met losse punten op precies dezelfde plek (184 eilanden, 10.444 open
+# randen, 10.444 punten met een tweeling). holes_fill zag elke schil als een open kap met een eigen deksel: twee halve
+# volumes door elkaar. Met haar liep Figure from rig daarna vol (gedood bij 5,8 GB na 3 gewrichten). Nu eerst de
+# naden dichtnaaien: dan is elke lok één dicht dun lichaam (Hair001: 0 open randen), piek 4,2 GB en klaar.
+# Alleen eilanden waarvan ELK open randpunt een tweeling heeft (een echte naad, nergens een gat). Alles naaien
+# (ook Body, 3.593 naar 181 open randen) brak de heupen: de overgebleven zomen werden grote deksels tussen de benen.
+NAAD_REL = 1e-5
+# Deel open randpunten zonder tweeling dat een eiland mag hebben en toch genaaid wordt. 0: alleen pure naden.
+# Proef 5 dec (GEZIEN 5.3.0, met haar): 0 liep vol bij 5,8 GB zoals voorheen; 0,2 en alles naaien kwamen klaar
+# (4,3 GB, 223 s) maar dan vallen heupen en nek af. Daar zit het volgende werk (#900).
+NAAD_LOS = 0.0
+
+
+def naden_dicht(bm):
+    """Eilanden die alleen open zijn langs een naad (elk open randpunt heeft een tweeling op dezelfde plek in een
+    ander of hetzelfde eiland, ook alleen naad) dichtnaaien. Aantal samengevoegde punten."""
+    rand = list({v for e in bm.edges if e.is_boundary for v in e.verts})
+    if len(rand) < 2:
+        return 0
+    co = np.array([v.co for v in bm.verts], dtype=np.float64)
+    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
+    paren = bmesh.ops.find_doubles(bm, verts=rand, dist=lang * NAAD_REL)["targetmap"]
+    if not paren:
+        return 0
+    tweeling = set(paren.keys()) | set(paren.values())
+    bm.verts.index_update()
+    eiland = [-1] * len(bm.verts)
+    n = 0
+    for v in bm.verts:  # eilanden zoals ze nu zijn (verbonden via randen)
+        if eiland[v.index] >= 0:
+            continue
+        eiland[v.index] = n
+        stapel = [v]
+        while stapel:
+            x = stapel.pop()
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if eiland[y.index] < 0:
+                    eiland[y.index] = n
+                    stapel.append(y)
+        n += 1
+    los, alle = [0] * n, [0] * n  # per eiland: open randpunten zonder tweeling, en alle open randpunten
+    for v in rand:
+        alle[eiland[v.index]] += 1
+        if v not in tweeling:
+            los[eiland[v.index]] += 1
+    gat = {i for i in range(n) if los[i] > alle[i] * NAAD_LOS}  # vooral gat of zoom: niet naaien
+    goed = {k: t for k, t in paren.items() if eiland[k.index] not in gat and eiland[t.index] not in gat}
+    if not goed:
+        return 0
+    bmesh.ops.weld_verts(bm, targetmap=goed)
+    return len(goed)
+
+
+def zonder_snippers(me):
+    """Eilanden van me met minder dan SNIPPER_DEEL van de punten weg (het grootste blijft). Aantal weggehaalde."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.index_update()
+    eiland = [-1] * len(bm.verts)
+    maat = []
+    for v in bm.verts:
+        if eiland[v.index] >= 0:
+            continue
+        n = len(maat)
+        eiland[v.index] = n
+        stapel, tel = [v], 0
+        while stapel:
+            x = stapel.pop()
+            tel += 1
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if eiland[y.index] < 0:
+                    eiland[y.index] = n
+                    stapel.append(y)
+        maat.append(tel)
+    grootste = max(range(len(maat)), key=maat.__getitem__) if maat else -1
+    weg = {i for i, t in enumerate(maat) if i != grootste and t < SNIPPER_DEEL * len(bm.verts)}
+    if weg:
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if eiland[v.index] in weg], context="VERTS")
+        bm.to_mesh(me)
+    bm.free()
+    return len(weg)
+
+
+def remesh(context, basis, naar, naam, voxel):
+    """Vervangt `gesloten._remesh`: dezelfde remesh, daarna zonder snippers (zie SNIPPER_DEEL)."""
+    me = _oud_remesh[0](context, basis, naar, naam, voxel)
+    me["cj_snippers_weg"] = zonder_snippers(me)
+    return me
+
+
+def register():
+    if _oud[0] is None:
+        _oud[0] = _g.dicht_gaten
+        _g.dicht_gaten = dicht_gaten
+    if _oud_remesh[0] is None:
+        _oud_remesh[0] = _g._remesh
+        _g._remesh = remesh
+
+
+def unregister():
+    if _oud[0] is not None:
+        if _g.dicht_gaten is dicht_gaten:
+            _g.dicht_gaten = _oud[0]
+        _oud[0] = None
+    if _oud_remesh[0] is not None:
+        if _g._remesh is remesh:
+            _g._remesh = _oud_remesh[0]
+        _oud_remesh[0] = None

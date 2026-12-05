@@ -38,6 +38,12 @@ MAX_VLAKKEN_EXACT = 30000
 # (run 45255097554: 0,2 tot 1,9 procent, ook waar de snede daarna goed was).
 BUITEN_MAX = 0.02
 _oud = [None]
+# #900 (5 dec, GEZIEN 5.3.0, AvatarSample_D 300 mm met haar): de eerste kogel (schouder) liep van 2,6 naar meer dan
+# 6 GB in 15 s, gemeten met een stapelafdruk: in de Exact-UNION van de gratis `een_lid._samen`. Het lid is daar groot
+# (arm plus haar dat op de schouder hangt) en de verschoven huid snijdt zichzelf; Exact groeit met het aantal
+# driehoeken. Boven deze grens (omhulsel plus lid) vraagt Pro de gratis weg zonder vereniging (lid_dicht=False geeft
+# "los", goedkoop) en maakt daarna meteen de voxelvorm. Stond eerst in het gratis deel; Daan #914 moet 3.
+MAX_UNION_EXACT = 60000
 
 
 def _oppervlak(bm):
@@ -127,6 +133,9 @@ def samen_schoon(hb, lb, frame, hulp, lid_dicht):
     if not AAN[0]:
         return _oud[0](hb, lb, frame, hulp, lid_dicht)
     m = float(_l.LAATSTE.get("marge") or 0.0)
+    _l.LAATSTE["h_vlakken_in"] = len(hb.faces) + len(lb.faces)
+    if lid_dicht and m > 0 and len(hb.faces) + len(lb.faces) > MAX_UNION_EXACT:
+        lid_dicht = False  # geen Exact-UNION (geheugen); hieronder de voxelvorm want h_soort wordt "los"
     from ..gewricht import solver_naam
     if solver_naam() == "EXACT":
         h, gegevens = voxel_h(hb, lb, frame, hulp, m) if m > 0 else (None, {})
