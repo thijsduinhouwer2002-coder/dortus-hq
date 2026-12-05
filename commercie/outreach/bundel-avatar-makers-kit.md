@@ -4,7 +4,7 @@ Verspreider, za 5 dec 2026 ±15:25 tot 16:00 NL. Niets verstuurd. Keuring: Daan 
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
-**Eerlijk over de omvang: 5 van de gevraagde 8.** Gezocht met curl in de Gumroad-zoek-API (19 zoektermen, gesorteerd op meeste reviews; ±175 avatarverkopers met 40 of meer reviews), hun profielen, carrd-pagina's en eigen sites. Wie al eerder gemaild of in een eerdere bundel afgevallen is, telt niet mee (grep in `commercie/`, `organisatie/archief/`, `berichten/`). De grote soortmakers (Novabeast, Nardoragon, Winterpaw, Hyenid, Taidum en meer) hebben alleen Discord of Twitter, of een adres dat alleen voor support is. VTubers: geen gevonden met een eigen model én een openbaar adres dat met curl te zien is (YouTube-kanaalpagina's niet doorzocht deze run). Liever 5 echte dan 8 dunne.
+**Eerlijk over de omvang: 6 van de gevraagde 8** (5 gekeurd in #937, S6 in deel C nog te keuren). Gezocht met curl in de Gumroad-zoek-API (19 zoektermen, gesorteerd op meeste reviews; ±175 avatarverkopers met 40 of meer reviews), hun profielen, carrd-pagina's en eigen sites. Wie al eerder gemaild of in een eerdere bundel afgevallen is, telt niet mee (grep in `commercie/`, `organisatie/archief/`, `berichten/`). De grote soortmakers (Novabeast, Nardoragon, Winterpaw, Hyenid, Taidum en meer) hebben alleen Discord of Twitter, of een adres dat alleen voor support is. VTubers: geen gevonden met een eigen model én een openbaar adres dat met curl te zien is (YouTube-kanaalpagina's niet doorzocht deze run). Liever 5 echte dan 8 dunne.
 
 **Adressen staan hier niet** (openbare repo). Per maker staat de pagina en de zin vlak voor het adres.
 
@@ -153,6 +153,46 @@ Interested? Just reply and tell me which way you'd like.
 Thijs
 Dortus, dortus.com
 ```
+
+---
+
+## Deel C: aanvulling za 5 dec ±16:25 tot 16:45 (nog te keuren, alleen S6)
+Deel A en B zijn gekeurd (Daan ja, #937). Deze run zocht de laatste 3 van 8: 30 extra zoektermen in de Gumroad-zoek-API (soorten, VTuber, VRM, chibi), 103 verkopers met 60+ reviews, ontdubbeld; elke productpagina automatisch nagelopen op een adres of eigen domein, daarna de eigen sites. Ook de grootste Japanse makers op BOOTH (STUDIO JINGO, ポンデロニウム研究所, もち山金魚, IKUSIA, Chocolate rice, ぷらすわん, sep-neko-ya; 30.000 tot 54.000 wishlists, GEZIEN in de BOOTH-JSON): geen mailadres, alleen BOOTH-berichten, X-DM of een Google-formulier (もち山金魚 support: "BOOTH または X のDMよりお問い合わせください", ポンデロニウム研究所: formulier, "個人・法人 を問わず制作のご依頼は承っておりません", GEZIEN). Resultaat: **1 nieuwe, totaal 6 van 8.** Liever 6 echte dan 8 dunne.
+
+S6 gebruikt een adres onder een zin over commercieel gebruik, dezelfde route die Daan in #937 voor deel B goedkeurde. Daans kan 1 uit #937 is meegenomen: het aanbod is hier gekleurd naar zijn drie eigen soorten.
+
+### Mail S6: ItsGuusy (Winterbold, Mawlamute, Callisto Bear)
+- **Waar:** https://itsguusy.gumroad.com/l/the-winterbold-fluffy-furred-kobold-avatar-base-for-vrchat-by-itsguusy ("The Winterbold - Fluffy / Furred Kobold Avatar Base", 195 reviews, gemiddeld 4,9, GEZIEN via de Gumroad-zoek-API). Eigen site https://itsguusy.com met drie eigen avatars: The Winterbold, The Mawlamute ("A Fluffy/Furry TailMaw Canine Avatar Base"), The Callisto Bear ("Callisto Bears are big fluff balls who greet the world with open arms!") (GEZIEN). Zijn voorwaarden, artikel 5.3: gebruik van "The Asset or Avatar's species in any revenue-generating media or product" buiten video, streaming en social media "necessitates prior agreement with the Creator" (GEZIEN, https://itsguusy.com/user-license-agreement-terms-of-use-for-itsguusy-avatars-and-assets/).
+- **Waarom:** drie eigen soorten met een eigen site, en zijn voorwaarden houden producten van zijn soort bij hem: een printkit kan alleen met zijn ja.
+- **Zwak punt:** licentie-adres (route deel B, Daan ja in #937). Kobold met staart, tailmaw en dikke vacht niet getest; pluis valt waarschijnlijk weg (GOK).
+- **Adres op** https://itsguusy.com/user-license-agreement-terms-of-use-for-itsguusy-avatars-and-assets/ , artikel 5.3, zin "For inquiries regarding commercial usage, please contact the Creator at".
+- **Ontdubbeld:** ItsGuusy komt nergens voor in `commercie/`, `berichten/` of `organisatie/archief/` (grep, GEZIEN).
+- **Onderwerp:** `Asking permission: a Callisto Bear or Winterbold print kit, made for free`
+
+```
+Hi Guusy,
+
+Your license (section 5.3 on itsguusy.com) says any product made with your avatars or species needs your agreement first, so I'm asking before anything else, with an offer: would you like an official print kit of one of your species, a figure your buyers print at home and pose on a desk?
+
+I make Click Joints Pro, a Blender add-on that turns a rigged character into a printable, poseable figure, with a hinge at every elbow and knee that stops where your rig stops. You can see what that looks like here: https://dortus.com/avatar/?utm_source=mail&utm_medium=avatar&utm_campaign=itsguusy
+
+My offer: you pick the one to try first, the Winterbold (https://itsguusy.gumroad.com/l/the-winterbold-fluffy-furred-kobold-avatar-base-for-vrchat-by-itsguusy), the Mawlamute or the Callisto Bear. We make the kit for free from your file, add a small Fit test strip, and use your file only for the kit. Nothing gets sold without your yes. If it turns out well, the other two could follow the same way. If you want to sell them, you can keep every sale, or we split every sale through Gumroad's collaborator feature and you pick the share. If you'd rather make them yourself in Blender, I'll send you a free license for the add-on instead.
+
+To be honest: so far we have only tried it on one VRoid sample avatar. We have never tried a kobold tail, a tailmaw or a big fluffy bear, so I can't promise how many joints each would get, and thin fur tufts may be lost. That is the first thing we would find out, at no cost to you. We don't print anything ourselves; your buyers would. Print the Fit test strip first: every printer is different.
+
+Interested? Just reply and tell me which species you'd like to start with.
+
+Thijs
+Dortus, dortus.com
+```
+
+Pro-pagina voor deze mail nagekeken met curl (za 5 dec ±16:40 NL, versie 1.2.15): "Press one button and your rigged character becomes a printable, poseable figure", "stops where your rig stops", "Tested on one VRoid sample avatar at 300 mm", Fit test strip (alle GEZIEN); dortus.com/avatar/ geeft 200 (GEZIEN).
+
+### Afgevallen in deel C (niet opnieuw proberen)
+- Andermans personage of soort: akittu (Stylized Experiment, "based off the game Casualties Unknown", GEZIEN), Gallium3D (Sergal, soort van een ander), Void Angel Designs (Avali), Lux Aeterna en HighCD (Synth), Tosca (Rexouium Evolved, op Rezillo's soort), Kurai Kaiju (op Novabeast), Eternal Memories (Zephyr op een base van een ander).
+- Alleen Discord, Twitter of tickets: Julie (Ari), Dovero (Wolfman), Kumo PolyWorks (Cotton), Hobbert (Mewlin), Crispy Seaweed, UnlikelyFloof, Callista (Kirin), Darbi (Fox Moth), Shiuk (Chuki), Larens (Kain, Yana), Kittyz (EDEN-05), Kyanite (Rin), skip4D, jzody, toastador, agitype01, blake (Inu), Siren/Kiri ("use the tickets system", GEZIEN).
+- Site niet te lezen met curl (Cloudflare of geparkeerd): Javenchi (Javali), Wolfs Den 3D, ReFleX (Silent), Ritual (ritualvr.store is een geparkeerd domein).
+- Japanse makers op BOOTH: zie boven, geen mailadres.
 
 ---
 
