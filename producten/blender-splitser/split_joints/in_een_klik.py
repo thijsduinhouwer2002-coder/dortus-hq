@@ -7,6 +7,7 @@ import bpy
 
 from . import gesloten, snedes
 from .eigenschappen import magneten, maat_mm
+from .vertaal import t
 
 
 def _maak_actief(context, ob):
@@ -43,8 +44,8 @@ def model_tekst(naam, n):
     """Panel line that names the model Split to fit will cut, like Cleave shows "TV_robot · 1,982,604 faces"
     (issue #69: the buyer sees what will be cut before the click)."""
     if naam.endswith(WATERDICHT_ACHTERVOEGSEL):  # keuring #74 K1: the suffix is internal, a buyer reads words
-        naam = naam[:-len(WATERDICHT_ACHTERVOEGSEL)] + " (closed)"  # short: "(watertight copy)" was cut off at the default width
-    return f"{naam}: {n:,} faces"
+        naam = t("{} (closed)", naam[:-len(WATERDICHT_ACHTERVOEGSEL)])  # short: "(watertight copy)" was cut off at the default width
+    return t("{}: {:,} faces", naam, n)
 
 
 GEEN_MODEL = "Click your model in the viewport"
@@ -59,7 +60,7 @@ def geen_mesh_tekst(context):
     ob = context.active_object
     if ob is None or ob.type not in OMZETBAAR:
         return None
-    return f"This is {OMZETBAAR[ob.type]}, not a mesh"
+    return t(f"This is {OMZETBAAR[ob.type]}, not a mesh")
 
 
 ZWAAR_VLAKKEN = 1_000_000
@@ -75,7 +76,7 @@ def schatting_tekst(n, solver):
         return None
     sec = SEC_PER_MILJOEN.get(solver, SEC_PER_MILJOEN["EXACT"]) * n / 1e6
     minuten = max(1, math.ceil(sec / 60))
-    return f"{n / 1e6:.1f}M faces: Split takes about {minuten} min"
+    return t("{:.1f}M faces: Split takes about {} min", n / 1e6, minuten)
 
 
 # Peak memory per million faces during Split to fit, from the same speed test: Manifold 4.7 GB at 3M (2 cores,
@@ -89,7 +90,7 @@ def geheugen_tekst(n, solver):
     gb = GB_PER_MILJOEN.get(solver, GB_PER_MILJOEN["EXACT"]) * n / 1e6
     if gb < GEHEUGEN_GRENS_GB:
         return None
-    return f"Needs about {math.ceil(gb)} GB of memory"
+    return t("Needs about {} GB of memory", math.ceil(gb))
 
 
 def zwaar_tekst(context):
@@ -139,15 +140,15 @@ def uitslag_tekst(scene):
     niet = [o for o in stukken if o.get("sj_status") != "groen"]
     pennen = sum(int(o["sj_pennen"]) for o in scene.objects if o.get("sj_pennen"))
     if not niet:
-        hoofd = f"{n} parts, all fit the bed" if n != 1 else "1 part, it fits the bed"
+        hoofd = t("{} parts, all fit the bed", n) if n != 1 else t("1 part, it fits the bed")
     else:
-        hoofd = f"{n} parts, {len(niet)} need attention"  # "see step 4" is its own line in the panel (cut off)
+        hoofd = t("{} parts, {} need attention", n, len(niet))  # "see step 4" is its own line in the panel (cut off)
     mag = magneten(scene)
     if mag:
-        detail = ", ".join(f"{n} magnets {k} mm" for k, n in sorted(mag.items()))
-        detail += f", {speling_bij_split(scene):.2f} mm clearance"
+        detail = t(", ").join(t("{} magnets {} mm", n, k) for k, n in sorted(mag.items()))
+        detail += t(", {:.2f} mm clearance", speling_bij_split(scene))
     else:
-        detail = f"{pennen} pins, {speling_bij_split(scene):.2f} mm clearance"
+        detail = t("{} pins, {:.2f} mm clearance", pennen, speling_bij_split(scene))
     return hoofd, detail, not niet
 
 
@@ -157,7 +158,20 @@ def noten_regel(meldingen, meer_open):
     n = len([r for r in (meldingen or "").split("\n") if r.strip()])
     if n == 0 or meer_open:
         return None
-    return f"{n} note{'s' if n != 1 else ''}: see More settings"
+    return t("{} notes: see More settings" if n != 1 else "{} note: see More settings", n)
+
+
+def stap_tekst(regel):
+    """#901: a stored step ("1 hole closed, the model keeps its detail") in the language of Blender;
+    English stays exactly as it was."""
+    from .paneel import weg_regel
+    heel = t(regel)
+    if heel != regel:
+        return heel
+    delen = [weg_regel(d[0].upper() + d[1:]) for d in regel.split(", ")]
+    if all(d == r[0].upper() + r[1:] for d, r in zip(delen, regel.split(", "))):
+        return regel  # nothing translated: English
+    return t(", ").join(delen)
 
 
 class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
@@ -228,7 +242,7 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
                                    "Click Make watertight (More settings), then Split to fit again")
             return {"CANCELLED"}
         if gelukt is not True:
-            inst.uitslag = "Split did not work: " + (gelukt.replace("Error: ", "") if gelukt else "see the info log")
+            inst.uitslag = t("Split did not work: {}", gelukt.replace("Error: ", "") if gelukt else t("see the info log"))
             self.report({"ERROR"}, inst.uitslag)
             return {"CANCELLED"}
         uit = uitslag_tekst(scene)
@@ -242,8 +256,8 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         overlap = [s for s in stappen if s.startswith("parts of the model overlapped")]
         dicht = [s for s in stappen if s.endswith(("keeps its detail", "(voxel)"))]  # #569: which way it went
         gezegd = (overlap or dicht)
-        voor = (gezegd[0][0].upper() + gezegd[0][1:] + ". ") if gezegd else ""  # MoldForge: say what you changed
-        self.report({"INFO"} if goed else {"WARNING"}, f"{voor}{hoofd}. {detail}")
+        voor = t("{}. ", stap_tekst(gezegd[0][0].upper() + gezegd[0][1:])) if gezegd else ""  # MoldForge: say what you changed
+        self.report({"INFO"} if goed else {"WARNING"}, t("{}{}. {}", voor, hoofd, detail))
         return {"FINISHED"}
 
 

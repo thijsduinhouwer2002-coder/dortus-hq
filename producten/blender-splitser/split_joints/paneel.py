@@ -4,6 +4,7 @@ import bpy
 
 from . import controle, exporteer, hulp, in_een_klik, passingproef, plan, printers, schaal, snedes, vrije_snede
 from .eigenschappen import bed, magneten
+from .vertaal import t
 
 
 def grote_knop(layout, idname, tekst, icoon):
@@ -53,7 +54,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                 weg = model["sj_dicht_weg"]
                 kol = layout.column(align=True)
                 for deel in weg.split(", "):  # two short lines: one was cut off (#582 photo)
-                    kol.label(text=deel[0].upper() + deel[1:], icon="BLANK1")  # keuring #595 K1: each line a capital
+                    kol.label(text=weg_regel(deel[0].upper() + deel[1:]), icon="BLANK1")  # keuring #595 K1: each line a capital
             # #692: type the size you want to print (BedSplit step 2), no unit or scale maths
             layout.prop(model, "sj_maat_mm", text="Print size (mm)")
         rij = layout.row()
@@ -104,7 +105,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         if uit:
             rij = layout.row()
             rij.scale_y = 1.3  # smaller than Split to fit (keuring C2)
-            rij.operator("split_joints.exporteer", text=f"Export parts ({inst.formaat})", icon="EXPORT")
+            rij.operator("split_joints.exporteer", text=t("Export parts ({})", inst.formaat), icon="EXPORT")
             if exporteer.niet_opgeslagen(scene):  # #387: two short lines, the sidebar cuts long ones off
                 waar = layout.column(align=True)
                 waar.label(text="Not saved: files go to temp", icon="INFO")
@@ -117,7 +118,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         stap.label(text="1  Printer", icon="MOD_BUILD")  # printer and custom size are chosen at the top (keuring K5)
         b = bed(scene)
         stap.prop(inst, "marge_mm")
-        stap.label(text=f"Usable: {b[0]:.0f} x {b[1]:.0f} x {b[2]:.0f} mm")
+        stap.label(text=t("Usable: {:.0f} x {:.0f} x {:.0f} mm", b[0], b[1], b[2]))
 
         stap = layout.box()
         stap.label(text="2  Cuts", icon="MOD_BOOLEAN")
@@ -127,7 +128,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             if schaal.buiten_bereik(ob, scene):
                 let = stap.column(align=True)
                 let.alert = True
-                let.label(text=f"Model is {plan.maat_tekst(schaal.maat_mm(ob, scene)).split(' (')[0]}", icon="ERROR")
+                let.label(text=t("Model is {}", plan.maat_tekst(schaal.maat_mm(ob, scene)).split(' (')[0]), icon="ERROR")
                 let.label(text="Wrong unit? (mm model in a meter scene)")
                 let.operator("split_joints.zet_om_mm", icon="SETTINGS")
             stap.operator("split_joints.maak_gesloten", icon="MOD_REMESH")
@@ -138,17 +139,17 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             kol = stap.column(align=True)
             for s in lijst[:MAX_RIJEN]:
                 rij = kol.row(align=True)
-                rij.prop(s, "sj_plek_mm", text=f"Cut {snedes.ASNAAM[int(s['sj_as'])]} (mm)")
+                rij.prop(s, "sj_plek_mm", text=t("Cut {} (mm)", snedes.ASNAAM[int(s['sj_as'])]))
                 rij.operator("split_joints.snede_weg", text="", icon="X").naam = s.name
             if len(lijst) > MAX_RIJEN:
-                kol.label(text=f"and {len(lijst) - MAX_RIJEN} more cuts")
+                kol.label(text=t("and {} more cuts", len(lijst) - MAX_RIJEN))
             st = snedes.stand(context)
             if st:
                 n, goed, groot = st
                 if goed is None:
-                    stap.label(text=f"{n} cells: too many, remove cuts", icon="ERROR")
+                    stap.label(text=t("{} cells: too many, remove cuts", n), icon="ERROR")
                 else:
-                    stap.label(text=f"{n} cells, {goed} fit the bed", icon="CHECKMARK" if goed == n else "ERROR")
+                    stap.label(text=t("{} cells, {} fit the bed", n, goed), icon="CHECKMARK" if goed == n else "ERROR")
         rij = stap.row(align=True)
         rij.label(text="Add cut:")
         for i, letter in enumerate("XYZ"):
@@ -185,16 +186,16 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             rij.prop(inst, "kleur", expand=True)
             kol = stap.column(align=True)
             for o in stukken:
-                kol.label(text=f"{int(o['sj_stuk'])}: {controle.tekst(o)}", icon=ICOON.get(o.get("sj_status"), "DOT"))
+                kol.label(text=t("{}: {}", int(o['sj_stuk']), controle.tekst(o)), icon=ICOON.get(o.get("sj_status"), "DOT"))
             pennen = [o for o in scene.objects if o.get("sj_pennen")]
             for p in pennen:
                 if p.get("sj_pen_vorm") == "D":  # #695: one pin on a small face, flat side so the part cannot spin around it
-                    tekst = f"{int(p['sj_pennen'])} D-pins of {p['sj_pen_d']:g} mm, {p['sj_pen_lengte']:g} mm long (flat side, one way)"
+                    tekst = t("{} D-pins of {:g} mm, {:g} mm long (flat side, one way)", int(p['sj_pennen']), p['sj_pen_d'], p['sj_pen_lengte'])
                 else:
-                    tekst = f"{int(p['sj_pennen'])} pins of {p['sj_pen_d']:g} mm, {p['sj_pen_lengte']:g} mm long"
+                    tekst = t("{} pins of {:g} mm, {:g} mm long", int(p['sj_pennen']), p['sj_pen_d'], p['sj_pen_lengte'])
                 kol.label(text=tekst, icon="DOT")
             for k, n in sorted(magneten(scene).items()):
-                kol.label(text=f"{n} magnet holes of {k} mm (magnets not included)", icon="DOT")
+                kol.label(text=t("{} magnet holes of {} mm (magnets not included)", n, k), icon="DOT")
             if len(stukken) > 1:
                 # #511: the numbers are a build order (volgorde.py)
                 kol.label(text="Glue the parts in number order:", icon="INFO")
@@ -219,7 +220,15 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         h = exporteer.hint(scene)
         if h:
             stap.label(text=h)
-        grote_knop(stap, "split_joints.exporteer", f"Export {inst.formaat}", "EXPORT")
+        grote_knop(stap, "split_joints.exporteer", t("Export {}", inst.formaat), "EXPORT")
+
+
+def weg_regel(regel):
+    """#901: the stored line after Make watertight ("3 holes closed") in the language of Blender."""
+    eerste = regel.split(" ")[0]
+    if eerste.isdigit() and regel == f"{eerste} holes closed":
+        return t("{} holes closed", int(eerste))
+    return t(regel)
 
 
 def icoon(*namen):

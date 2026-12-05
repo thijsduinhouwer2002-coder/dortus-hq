@@ -133,6 +133,11 @@ jobs:
             /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend tekst 2>&1 | tee /tmp/tekst.log || true
           grep "\[sj-scherm\]\|Traceback\|Error" /tmp/tekst.log | head -20 || true
           grep -q "PANEEL TEKST OK" /tmp/tekst.log || { echo "FOUT: geen beeld van de regel bij een tekstobject (#529)"; exit 1; }
+          # #901: Blender in Japanese, the whole panel in ja-paneel-*.png (BOOTH buyers)
+          timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+            /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/scherm_paneel.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_cuts.zip /tmp/sj_uit/suzanne.blend ja 2>&1 | tee /tmp/ja.log || true
+          grep "\[sj-scherm\]\|Traceback\|Error" /tmp/ja.log | head -20 || true
+          grep -q "JAPANS OK" /tmp/ja.log || { echo "FOUT: paneel niet in het Japans (#901)"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

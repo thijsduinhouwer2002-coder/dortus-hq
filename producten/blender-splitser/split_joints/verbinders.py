@@ -9,6 +9,8 @@ import math
 
 import numpy as np
 
+from .vertaal import t as vt
+
 LABEL_HOOGTES = (8.0, 6.0, 5.0, 4.0, 3.0, 2.5)  # text height in mm, largest that fits
 MAX_PENNEN = 4
 # A face with room for only one pin gets a D-pin: round with one flat side, in a hole of the same D shape, so the
@@ -36,7 +38,7 @@ def magneet_opties(sleutel, speling, wand):
     side), hole as deep as the magnet plus a little, at least 1.2 mm wall."""
     d, t = magneet_maat(sleutel)
     return {"pen_d": d, "speling": speling / 2.0, "wand": max(wand, MAGNEET_WAND_MM), "auto": False, "min_d": d,
-            "diepte": t + MAGNEET_LUCHT_MM, "soort": "magneet", "magneet": sleutel, "naam": f"{sleutel} mm magnet"}
+            "diepte": t + MAGNEET_LUCHT_MM, "soort": "magneet", "magneet": sleutel, "naam": vt("{} mm magnet", sleutel)}
 
 
 def d_vlak_pen(d):
@@ -219,14 +221,11 @@ def melding_geen_pen(k, d_min, opties):
     nodig = d_min + 2 * (opties["speling"] + opties["wand"])
     if opties.get("soort") == "magneet":
         if breed < nodig:
-            return (f"too small for a magnet: the face is {breed:.1f} mm across, a {opties['naam']} needs "
-                    f"{nodig:.1f} mm with {opties['wand']:.1f} mm wall. Glue this joint or pick a smaller magnet")
-        return ("no safe spot for a magnet: the wall around the hole would be under "
-                f"{opties['wand']:.1f} mm or it would hit another hole. Glue this joint or pick a smaller magnet")
+            return vt("too small for a magnet: the face is {:.1f} mm across, a {} needs {:.1f} mm with {:.1f} mm wall. Glue this joint or pick a smaller magnet", breed, opties['naam'], nodig, opties['wand'])
+        return vt("no safe spot for a magnet: the wall around the hole would be under {:.1f} mm or it would hit another hole. Glue this joint or pick a smaller magnet", opties['wand'])
     if breed < nodig:
-        return (f"too small for a pin: the face is {breed:.1f} mm across, a {d_min:g} mm pin needs "
-                f"{nodig:.1f} mm. Glue this joint")
-    return "no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint"
+        return vt("too small for a pin: the face is {:.1f} mm across, a {:g} mm pin needs {:.1f} mm. Glue this joint", breed, d_min, nodig)
+    return vt("no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint")
 
 
 def kies_label(us, vs, kl2d, pennen, opties, tekst):

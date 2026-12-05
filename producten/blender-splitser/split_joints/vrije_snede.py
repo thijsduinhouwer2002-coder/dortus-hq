@@ -20,6 +20,7 @@ from mathutils import Matrix, Vector
 from . import controle, eigenschappen, kleuren, splitsen, uit_elkaar, verbind_3d, vormen
 from .lijn import deel_eraf, eraf_hoeken, herband, omdraaien, vlak_uit_lijn
 from .eigenschappen import bed, eenheid_per_mm
+from .vertaal import t
 
 NAAM = "Free cut"
 WAND_TOL_MM = 0.002  # a face this close to a side wall of the box lies on that wall
@@ -172,13 +173,12 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     c = splitsen.SCHUIF_MM
     binnen = (np.abs(lok[:, 0]) < a) & (np.abs(lok[:, 1]) < b)
     if not (binnen & (lok[:, 2] > c)).any() or not (lok[:, 2] < c).any():
-        report({"ERROR"}, f"The free cut does not go through {stuk.name}. Move it (G) so it crosses the piece")
+        report({"ERROR"}, t("The free cut does not go through {}. Move it (G) so it crosses the piece", stuk.name))
         return None
     oude_gaten = json.loads(stuk.get("sj_gaten", "[]"))
     g = door_gat(oude_gaten, R, o, a, b, inst.wand_mm)
     if g is not None:
-        report({"ERROR"}, f"The free cut goes through a {'magnet' if g.get('soort') == 'magneet' else 'pin'} hole of {stuk.name} (to piece {g.get('buur')}). "
-                          f"Move it at least {inst.wand_mm:.1f} mm away from the hole")
+        report({"ERROR"}, t("The free cut goes through a {} hole of {} (to piece {}). Move it at least {:.1f} mm away from the hole", t('magnet' if g.get('soort') == 'magneet' else 'pin'), stuk.name, g.get('buur'), inst.wand_mm))
         return None
     lo, hi = lok.min(axis=0), lok.max(axis=0)
     x0, x1, y0, y1 = max(lo[0], -a), min(hi[0], a), max(lo[1], -b), min(hi[1], b)
@@ -209,8 +209,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     if opp > WAND_OPP_MM2 or len(ruw_b.data.polygons) == 0:
         opruimen()
         report({"ERROR"}, LIJN_TE_KORT if getekend else
-               f"The free cut box touches {stuk.name} at its side ({opp:.1f} mm2). Scale the plane "
-               "up (S) so it goes around the whole part, or turn it")
+               t("The free cut box touches {} at its side ({:.1f} mm2). Scale the plane up (S) so it goes around the whole part, or turn it", stuk.name, opp))
         return None
     ruw_a, f_a = splitsen.verschil(stuk, doos, solver, "sj_ruw_a", hulp, u)
     fout_a, fout_b = list(f_a), list(f_b)
@@ -555,11 +554,11 @@ class SPLIT_JOINTS_OT_vrije_snede(bpy.types.Operator):
         if inst.verbinder == "MAGNET":
             n_mag = sum(1 for s_ in (a_ob, b_ob) for g in json.loads(s_.get("sj_gaten", "[]"))
                         if g.get("vrij") and g.get("soort") == "magneet")
-            wat = f"holes for {n_mag} magnets"
+            wat = t("holes for {} magnets", n_mag)
         else:
-            wat = f"{n_pen} pins"
-        tekst = f"Piece {int(a_ob['sj_stuk'])} and new piece {int(b_ob['sj_stuk'])}, {wat}"
-        self.report({"WARNING"} if rood else {"INFO"}, tekst + (", check the red piece" if rood else ""))
+            wat = t("{} pins", n_pen)
+        tekst = t("Piece {} and new piece {}, {}", int(a_ob['sj_stuk']), int(b_ob['sj_stuk']), wat)
+        self.report({"WARNING"} if rood else {"INFO"}, tekst + (t(", check the red piece") if rood else ""))
         return {"FINISHED"}
 
 

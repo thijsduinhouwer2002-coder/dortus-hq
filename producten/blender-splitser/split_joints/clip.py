@@ -12,6 +12,7 @@ import bpy
 from mathutils import Vector
 
 from .eigenschappen import eenheid_per_mm
+from .vertaal import t
 
 AFSTAND = 1.0       # a piece starts this part of its distance to the middle further out
 OMHOOG = 0.2        # and this part of the model size higher
@@ -243,8 +244,7 @@ class SPLIT_JOINTS_OT_assemble_clip(bpy.types.Operator):
             self.report({"WARNING"}, "Split the model first")
             return {"CANCELLED"}
         s = (scene.frame_end - scene.frame_start + 1) / FPS
-        self.report({"INFO"}, f"Assemble clip: {n} parts, {s:.1f} s, 1080 x 1920. "
-                              "Space plays it, Ctrl+F12 renders the video")
+        self.report({"INFO"}, t("Assemble clip: {} parts, {:.1f} s, 1080 x 1920. Space plays it, Ctrl+F12 renders the video", n, s))
         return {"FINISHED"}
 
 

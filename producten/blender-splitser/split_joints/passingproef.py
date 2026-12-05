@@ -13,6 +13,7 @@ from .eigenschappen import eenheid_per_mm
 from .exporteer import exportmap
 from .gesloten import is_gesloten
 from .verbind_3d import EXTRA_DIEPTE_MM
+from .vertaal import t
 
 COLLECTIE = "Click Cuts fit test"
 AFSTAND_MM = 15.0  # room between the model and the fit test
@@ -30,7 +31,7 @@ class SplitJointsVoorkeuren(bpy.types.AddonPreferences):
             kol.label(text="No saved clearances yet. Print a fit test (sidebar, step 3).")
         for k, v in sorted(d.items()):
             printer, _, materiaal = k.partition("|")
-            kol.label(text=f"{printer_naam(printer)} + {materiaal_naam(materiaal)}: {v:.2f} mm")
+            kol.label(text=t("{} + {}: {:.2f} mm", printer_naam(printer), t(materiaal_naam(materiaal)), v))
 
 
 def _voorkeuren(context):
@@ -215,7 +216,7 @@ class SPLIT_JOINTS_OT_passing_maak(bpy.types.Operator):
             self.report({"WARNING"}, "The fit test block is not watertight" if not dicht else meldingen[0])
         else:
             lijst = ", ".join(passing.tekst(s) for s in m["spelingen"])
-            self.report({"INFO"}, f"Fit test made: {inst.pen_mm:g} mm pin, clearances {lijst} mm")
+            self.report({"INFO"}, t("Fit test made: {:g} mm pin, clearances {} mm", inst.pen_mm, lijst))
         return {"FINISHED"}
 
 
@@ -231,8 +232,7 @@ class SPLIT_JOINTS_OT_passing_kies(bpy.types.Operator):
         inst = context.scene.split_joints
         zet_speling(context.scene, self.waarde)
         schrijf_json(context, passing.bewaar(lees_json(context), inst.printer, inst.materiaal, self.waarde))
-        self.report({"INFO"}, f"Clearance {self.waarde:.2f} mm saved for {printer_naam(inst.printer)} + "
-                              f"{materiaal_naam(inst.materiaal)}")
+        self.report({"INFO"}, t("Clearance {:.2f} mm saved for {} + {}", self.waarde, printer_naam(inst.printer), t(materiaal_naam(inst.materiaal))))
         return {"FINISHED"}
 
 
@@ -271,7 +271,7 @@ class SPLIT_JOINTS_OT_passing_export(bpy.types.Operator):
             ob["sj_bestand"] = pad
             geschreven.append(pad)
         context.view_layer.objects.active = actief
-        self.report({"INFO"}, f"{len(geschreven)} {formaat} files in {map_}")
+        self.report({"INFO"}, t("{} {} files in {}", len(geschreven), formaat, map_))
         return {"FINISHED"}
 
 
@@ -284,20 +284,20 @@ def teken(layout, context):
     opgeslagen = passing.opgeslagen(lees_json(context), inst.printer, inst.materiaal)
     if opgeslagen is not None:
         if abs(opgeslagen - inst.speling_mm) < 1e-6:
-            vak.label(text=f"Saved for this printer: {opgeslagen:.2f} mm", icon="CHECKMARK")
+            vak.label(text=t("Saved for this printer: {:.2f} mm", opgeslagen), icon="CHECKMARK")
         else:
-            vak.operator(SPLIT_JOINTS_OT_passing_kies.bl_idname, text=f"Use saved {opgeslagen:.2f} mm",
+            vak.operator(SPLIT_JOINTS_OT_passing_kies.bl_idname, text=t("Use saved {:.2f} mm", opgeslagen),
                          icon="LOOP_BACK").waarde = opgeslagen
     elif not context.scene.get("sj_speling_eigen") and \
             abs(inst.speling_mm - passing.startspeling(inst.materiaal)) < 1e-6:
-        vak.label(text=f"Start value for {materiaal_naam(inst.materiaal)}:", icon="INFO")
+        vak.label(text=t("Start value for {}:", t(materiaal_naam(inst.materiaal))), icon="INFO")
         vak.label(text="print the fit test to be sure")  # two lines: one was cut off at panel width (Daan #229 M1)
     lijst = passing.spelingen(inst.speling_mm)
     vak.operator(SPLIT_JOINTS_OT_passing_maak.bl_idname,
-                 text=f"Make fit test ({passing.tekst(lijst[0])} to {passing.tekst(lijst[-1])} mm)", icon="MESH_CUBE")
+                 text=t("Make fit test ({} to {} mm)", passing.tekst(lijst[0]), passing.tekst(lijst[-1])), icon="MESH_CUBE")
     blok = next((o for o in proef_objecten(context) if o["sj_passing"] == "blok"), None)
     if blok is not None:
-        vak.operator(SPLIT_JOINTS_OT_passing_export.bl_idname, text=f"Export fit test ({inst.formaat})",
+        vak.operator(SPLIT_JOINTS_OT_passing_export.bl_idname, text=t("Export fit test ({})", inst.formaat),
                      icon="EXPORT")
         vak.label(text="Printed? Click the one that fits:")
         rij = vak.row(align=True)

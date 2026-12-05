@@ -2,6 +2,8 @@
 broken part without saying which one and why). Export keeps working; orange pieces give no warning.
 Pure logic without bpy, so test_logica.py can test it: a piece is anything with .get (an object or a dict)."""
 
+from .vertaal import t  # #901: bpy only inside t, so this stays pure logic
+
 ROOD_WAND_MM = 0.8  # same as controle.ROOD_WAND_MM
 
 
@@ -9,18 +11,18 @@ def redenen(stuk):
     """Why a red piece is red, in the words of the panel line (controle.tekst)."""
     uit = []
     if not stuk.get("sj_past", True):
-        uit.append("too big")
+        uit.append(t("too big"))
     if not stuk.get("sj_gesloten", True):
-        uit.append("not watertight")
+        uit.append(t("not watertight"))
     w = stuk.get("sj_wand_mm", -1.0)
     if w is not None and 0 <= w < ROOD_WAND_MM:
-        uit.append(f"wall {w:.1f} mm at a hole")
-    return " and ".join(uit) or "red in the check"
+        uit.append(t("wall {:.1f} mm at a hole", w))
+    return t(" and ").join(uit) or t("red in the check")
 
 
 def opsomming(woorden):
     woorden = [str(w) for w in woorden]
-    return woorden[0] if len(woorden) == 1 else ", ".join(woorden[:-1]) + " and " + woorden[-1]
+    return woorden[0] if len(woorden) == 1 else t(", ").join(woorden[:-1]) + t(" and ") + woorden[-1]
 
 
 def tekst(stukken):
@@ -33,9 +35,9 @@ def tekst(stukken):
     nrs = [int(s["sj_stuk"]) for s in rood]
     waarom = [redenen(s) for s in rood]
     if len(rood) == 1:
-        return f"Piece {nrs[0]} needs attention: {waarom[0]}. Fix it or print at your own risk"
+        return t("Piece {} needs attention: {}. Fix it or print at your own risk", nrs[0], waarom[0])
     if len(set(waarom)) == 1:
         reden = waarom[0]
     else:
-        reden = ", ".join(f"{n} {w}" for n, w in zip(nrs, waarom))
-    return f"Pieces {opsomming(nrs)} need attention: {reden}. Fix them or print at your own risk"
+        reden = t(", ").join(f"{n} {w}" for n, w in zip(nrs, waarom))
+    return t("Pieces {} need attention: {}. Fix them or print at your own risk", opsomming(nrs), reden)

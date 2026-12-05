@@ -5,6 +5,7 @@ import bpy
 import numpy as np
 
 from .eigenschappen import eenheid_per_mm
+from .vertaal import t
 
 MAX_VOXELS = 3000
 
@@ -95,6 +96,11 @@ def vul_gaten(me):
         bm.free()
 
 
+def stap_tekst_weg(weg):
+    from .in_een_klik import stap_tekst
+    return stap_tekst(weg[0].upper() + weg[1:])
+
+
 class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
     bl_idname = "split_joints.maak_gesloten"
     bl_label = "Make watertight"
@@ -111,8 +117,7 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         inst = context.scene.split_joints
         stappen = max(bron.dimensions) / (inst.voxel_mm * eenheid_per_mm(context.scene))
         if stappen > MAX_VOXELS:  # a model in mm in a scene in meters would hang Blender here
-            self.report({"ERROR"}, f"{bron.name} would need {stappen:.0f} voxels across (limit {MAX_VOXELS}). "
-                                   "Check the unit of the scene (Convert to mm) or use a bigger voxel size")
+            self.report({"ERROR"}, t("{} would need {:.0f} voxels across (limit {}). Check the unit of the scene (Convert to mm) or use a bigger voxel size", bron.name, stappen, MAX_VOXELS))
             return {"CANCELLED"}
         dg = context.evaluated_depsgraph_get()
         basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))
@@ -138,7 +143,7 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         ok, fout = is_gesloten(me)
         if not ok:
             bpy.data.meshes.remove(me)
-            self.report({"ERROR"}, f"Make watertight failed ({fout} bad edges). Try a larger voxel size.")
+            self.report({"ERROR"}, t("Make watertight failed ({} bad edges). Try a larger voxel size.", fout))
             return {"CANCELLED"}
         return self._klaar(context, bron, me, 0)
 
@@ -159,7 +164,7 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
                 o.select_set(False)
         kopie.select_set(True)
         context.view_layer.objects.active = kopie
-        self.report({"INFO"}, f"{weg[0].upper()}{weg[1:]}: {kopie.name}, {len(me.polygons):,} faces")
+        self.report({"INFO"}, t("{}: {}, {:,} faces", stap_tekst_weg(weg), kopie.name, len(me.polygons)))
         return {"FINISHED"}
 
 

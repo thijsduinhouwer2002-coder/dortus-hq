@@ -7,6 +7,7 @@ import bpy
 
 from .eigenschappen import eenheid_per_mm
 from .plan import maat_tekst
+from .vertaal import t
 
 MIN_MM = 10.0
 MAX_MM = 3000.0  # a big cosplay prop or statue; a model in mm read as meters is 1000 times more
@@ -49,8 +50,7 @@ class SPLIT_JOINTS_OT_zet_om_mm(bpy.types.Operator):
         oud = maat_mm(ob, context.scene)
         keuze = beste_keuze(ob)
         if keuze is None:
-            self.report({"WARNING"}, f"No unit (mm, cm or m) gives a size between 10 and 3000 mm "
-                                     f"(now {maat_tekst(oud)}). Scale the model yourself.")
+            self.report({"WARNING"}, t("No unit (mm, cm or m) gives a size between 10 and 3000 mm (now {}). Scale the model yourself.", maat_tekst(oud)))
             return {"CANCELLED"}
         us = context.scene.unit_settings
         us.system = "METRIC"
@@ -59,7 +59,7 @@ class SPLIT_JOINTS_OT_zet_om_mm(bpy.types.Operator):
         context.scene["sj_schaal_omgezet"] = [oud, nieuw]
         if context.scene.split_joints.uitslag.startswith("Wrong unit"):
             context.scene.split_joints.uitslag = ""  # the red line of Split to fit is solved (keuring C5)
-        self.report({"INFO"}, f"Unit scale {keuze[0]:g}: the model now measures {maat_tekst(nieuw)} (was {maat_tekst(oud)})")
+        self.report({"INFO"}, t("Unit scale {:g}: the model now measures {} (was {})", keuze[0], maat_tekst(nieuw), maat_tekst(oud)))
         return {"FINISHED"}
 
 
