@@ -76,7 +76,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 - Ma 7 dec: introprijs loopt af (zo 6 dec). Gumroad Pro en Click Cuts naar $19 en teksten met "Intro price" weg (Bram #824 doet dortus.com).
 - **VRelity** (YouTube VRChat, 109.000 abonnees, DERDEN uit hun mail) antwoordde 5 dec 11:22 op de mail van 4 dec: alleen betaalde sponsoring. Thijs koos A (12:53, weinig betalen): mail 13:05 met vraag naar prijs en voorstel affiliate 30%. Wacht op antwoord; vast bedrag alleen met nieuwe ja.
 - **Click Cuts op Superhive staat sinds 27 nov op Pending** (GEZIEN dashboard 5 dec; Superhive 3 dec: "in the queue", geen datum). Ma 7 dec nog pending: opnieuw vragen in dezelfde mail-draad. Daar zit de grootste koperstroom (Cleave 300+ in 2 maanden).
-- Click Cuts video: #909 bij de Regisseur (na #864).
+- Click Cuts lange video LIVE za 5 dec 17:5x: https://youtu.be/_jYrQXgm4qU (miniatuur staat). Staat ook op Gumroad Click Cuts en BOOTH Cuts (17:2x). Nog: vaste reactie met link, srt erbij (release regisseur-32 cuts-lang.srt). Let op: Chrome-tab 1315989850 (Gumroad Pro edit) en 1315989804 reageren niet meer, nieuwe tabs gebruiken. Short wacht op nakeuring. Proef A: productbeeld GESLAAGD (Gemini 1,0), wacht op Daan #949 en Bram #943.
 - AI-modellen splitsen (Meshy, Tripo): grote groep, Cleave noemt het, Meshy splitst alleen eigen modellen. Thijs ja (5 dec 10:45): noemen als soort model van de klant, nooit zo dat het lijkt dat wij AI gebruiken.
 - AI-modellen: #905 (zoekpagina), #904 (mails), #913 (Productbouwer: winkelzin en FAQ). Avatarpagina dortus.com bijgewerkt naar 1.2.15 (heupen).
 - Aitor Vadillo (2 dec, verkoopsysteem met opstartkosten): geen lead, niets mee doen.
