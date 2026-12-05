@@ -3,7 +3,7 @@ name: Printkit D 30 cm (gratis kit voor de printfoto-mails, #961)
 # 5 dec 2026, Verspreider (#961): de kit van run D opnieuw (AvatarSample_D, VRoid, CC0 volgens opengameart), 30 cm,
 # met levering/maak_kit.sh en Pro van deze commit, in Blender 5.2.3 LTS. Controle: 10 delen, 9 gewrichten, README zoals
 # proeven/932-kit/voorbeeld_README.txt. Zip en exploded.jpg in release printkit-d-30cm (CC0-avatar, mag openbaar).
-# Lokaal al gedraaid op a550660: KLAAR 10 delen, 9 gewrichten, README gelijk, beeld gelijk aan 932-kit (GEZIEN).
+# Ronde 2: pakketten zoals de e2e (ronde 1 stopte voor KLAAR). Lokaal al gedraaid op a550660: KLAAR 10 delen, 9 gewrichten, README gelijk, beeld gelijk aan 932-kit (GEZIEN).
 on:
   push:
     branches: [main]
@@ -27,7 +27,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Blender 5.2.3 LTS en de avatar
         run: |
-          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 zip >/dev/null || true
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip
           B="release/Blender5.2/blender-5.2.3-linux-x64.tar.xz"
           for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
             curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
@@ -39,9 +40,10 @@ jobs:
           unzip -o -q /tmp/avatar_d.zip -d /tmp/avatar_d
       - name: Kit maken en controleren
         run: |
-          bash levering/maak_kit.sh /tmp/avatar_d/AvatarSample_D.vrm 30 /tmp/uit 2>&1 | grep -E "\[cj-kit\]|KIT|MISLUKT|Traceback"
+          bash levering/maak_kit.sh /tmp/avatar_d/AvatarSample_D.vrm 30 /tmp/uit > /tmp/kit.txt 2>&1 || true
+          grep -E "\[cj-kit\]|KIT|MISLUKT" /tmp/kit.txt || true
           Z=/tmp/uit/AvatarSample_D_print_kit_30cm.zip
-          [ -s "$Z" ] || { echo "FOUT: geen zip"; exit 1; }
+          [ -s "$Z" ] || { echo "FOUT: geen zip"; tail -60 /tmp/kit.txt; exit 1; }
           grep -q "9 gewrichten, 10 delen" /tmp/uit/AvatarSample_D.log || { echo "FOUT: niet 9 gewrichten en 10 delen"; exit 1; }
           n=$(unzip -l "$Z" | grep -c " parts/.*\.stl$"); [ "$n" = 10 ] || { echo "FOUT: $n delen in de zip"; exit 1; }
           mkdir -p /tmp/x && unzip -o -q "$Z" -d /tmp/x
