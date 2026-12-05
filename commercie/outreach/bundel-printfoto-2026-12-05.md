@@ -14,6 +14,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - `[FOTOLINK]`: liefst het blindtestbeeld van precies deze kit (`ontwerp/avatar-kit-dienst/beelden/kit-1280x720.jpg`, GESLAAGD) zodra het live staat (Gumroad of dortus.com, met eigen `utm_source`); nu nog niet live (curl dortus.com/avatar/ za 5 dec 18:35, alleen figuren.jpg, GEZIEN). Het geposeerde beeld van #876 alleen als het dezelfde kit toont, anders weglaten.
 - Adressen staan niet in de repo; elk adres staat in de kanaalbeschrijving op YouTube (curl za 5 dec ±03:30 NL, GEZIEN), steeds de zin erbij als bewijs dat het voor zakelijk contact is.
 - Nooit dubbel: geen van de vijf staat in `commercie/geplaatst.md` of `commercie/outreach/` (grep op naam en handle, za 5 dec, GEZIEN).
+- **Stand za 5 dec 22:57 (Verspreider, #961):** `[KITLINK]` en `[FOTOLINK]` ingevuld in alle mails: release `printkit-d-30cm` (workflow printkit-d.yml run 47572269941, Blender 5.2.3 LTS, Pro van main e95b932; 10 delen, 9 gewrichten, 20 fit_test-delen, README gelijk aan de gekeurde, GEZIEN). curl 22:56: zip 200 (14,7 MB), beeld 200 (GEZIEN). Let op: GitHub geeft het beeld als download (application/octet-stream), niet in de browser. Verder niets aan de mailtekst veranderd.
 
 ## Waar elke productzin vandaan komt
 - Kit: run D van het leverscript (README en uitslag.json hierboven): 10 delen, 9 gewrichten, niets overgeslagen. Het productbeeld van precies deze kit (`ontwerp/avatar-kit-dienst/beelden/kit-1280x720.jpg`) is GESLAAGD in de blinde test (`organisatie/blindtest/uitslag/avatar-kit-dienst-2026-12-05-1751.md`). De oude kit (Pro 1.2.14, 8 delen, heupen overgeslagen) is afgekeurd in #891.
@@ -35,9 +36,9 @@ Hi Nian,
 
 Your "I 3D PRINTED AN ANIME FIGURE" (https://youtu.be/f9fjwgr4Je0) is why I'm writing: you already print anime figures, and this one has joints.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_30cm_exploded.jpg
 
-The kit (STL): [KITLINK]
+The kit (STL): https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_print_kit_30cm.zip
 A free Pro license, if you want to try it on your own characters: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
 
 If you print it and like it: a few photos or a short clip, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
@@ -59,9 +60,9 @@ Hi Yowawerts,
 
 I watched "How I Made an Articulated Action Figure WITHOUT 3D Modeling..." (https://youtu.be/sW0kyNcLJPQ). Here is another way to get there without modelling joints by hand.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints from the avatar's rig. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints from the avatar's rig. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_30cm_exploded.jpg
 
-The kit (STL): [KITLINK]
+The kit (STL): https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_print_kit_30cm.zip
 A free Pro license: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
 
 If you print it and like it: photos or a short clip, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
@@ -83,9 +84,9 @@ Hi Oehrchen,
 
 I found your "Easy Tutorial: 3D Printing a VRoid VTuber Model" (https://youtu.be/xSd8GvC6xX8). Here is a VRoid figure with joints, so it can move.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_30cm_exploded.jpg
 
-The kit (STL): [KITLINK]
+The kit (STL): https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_print_kit_30cm.zip
 A free Pro license, if you want to try it on your own VRoid avatar: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
 
 If you print it and like it: photos or a short clip, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
@@ -107,9 +108,9 @@ Hi Moonlight Jewel team,
 
 Moonlight Jewel's "I 3D printed the CUTEST Boy Doll!!" (https://youtu.be/pFIbYXEMYfk) shows she already prints dolls, so this might be fun for her.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_30cm_exploded.jpg
 
-The kit (STL): [KITLINK]
+The kit (STL): https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_print_kit_30cm.zip
 A free Pro license, if she wants to try it on her own characters: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
 
 If she prints it and likes it: photos or a short clip, an honest opinion (also what doesn't fit), and permission to use the photos with her name. No obligation, and no paid deal; just a free kit.
@@ -132,9 +133,9 @@ Tengu craft 様
 はじめまして。オランダで Blender アドオンを作っている Dortus の Thijs です。
 「画像1枚から関節が動くフィギュアを作る」（https://youtu.be/M0S_cyfaxM8）を拝見しました。関節が動くフィギュアを実際に印刷されているので、ご連絡しました。
 
-初期のVRoid Studio（α版 0.14）のサンプルアバター AvatarSample_D（CC0）を、3Dプリントできる可動フィギュアのデータにしました。関節は私たちの Blender アドオン「Click Joints Pro」で作りました。高さ30cm（体の部分）、10パーツで、ひじとひざはヒンジ（0〜135°）、股関節もヒンジ（0〜60°）、首と肩はボールジョイント（±20°）、クリアランスは0.2mmです。細すぎて印刷できない髪や服の細い部分は外してあり、0.10〜0.30mmのフィットテストも入っています。写真：[FOTOLINK]
+初期のVRoid Studio（α版 0.14）のサンプルアバター AvatarSample_D（CC0）を、3Dプリントできる可動フィギュアのデータにしました。関節は私たちの Blender アドオン「Click Joints Pro」で作りました。高さ30cm（体の部分）、10パーツで、ひじとひざはヒンジ（0〜135°）、股関節もヒンジ（0〜60°）、首と肩はボールジョイント（±20°）、クリアランスは0.2mmです。細すぎて印刷できない髪や服の細い部分は外してあり、0.10〜0.30mmのフィットテストも入っています。写真：https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_30cm_exploded.jpg
 
-データ（STL）：[KITLINK]
+データ（STL）：https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_print_kit_30cm.zip
 ご自分のキャラクターで試したい場合の Pro 無料ライセンス：https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] （Personal を選ぶと価格が $0 になります）
 
 もし印刷して気に入っていただけたら、写真か短い動画、率直なご感想（合わなかった点も）、そしてお名前と一緒に写真を使わせていただく許可をいただけるとうれしいです。義務は一切ありません。
@@ -158,9 +159,9 @@ Hi Beth,
 
 I found your "Designing a new BJD head and setting up my 3d printing lab" (https://youtu.be/QtALrsMGiqY) and your resin tests for printed BJDs. Since you print jointed dolls yourself, I hope this is fun to try.
 
-It is not a BJD with elastic: it is an anime avatar with printed joints. We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+It is not a BJD with elastic: it is an anime avatar with printed joints. We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_30cm_exploded.jpg
 
-The kit (STL): [KITLINK]
+The kit (STL): https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_print_kit_30cm.zip
 A free Pro license, if you want to try it on your own characters: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
 
 If you print it and like it: a few photos, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
@@ -183,9 +184,9 @@ Hi Noah,
 
 I saw "3D Printed my VRChat Avatar into a figurine!" (https://youtu.be/GVMnAwN0EYI) and your Canis avatar in real life. Here is an avatar figure that can move.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_30cm_exploded.jpg
 
-The kit (STL): [KITLINK]
+The kit (STL): https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_print_kit_30cm.zip
 A free Pro license, if you want to try it on Canis: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0). To be honest, we have only tested Pro on one VRoid sample avatar so far, so I can't promise how it handles a tail or animal legs.
 
 If you print it and like it: a few photos or a short clip, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
