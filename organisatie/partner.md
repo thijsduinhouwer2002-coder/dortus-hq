@@ -37,7 +37,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 ## Ploeg nu (elke ronde nakijken: zit iemand zonder werk, dan meteen een issue richting kopers)
 | Agent | Bezig met | Daarna |
 |---|---|---|
-| Bram | #900 avatar met haar en kleren (nakeuring loopt) | #824 ma introprijs dortus.com |
+| Bram | #900 avatar met haar en kleren (nakeuring loopt) | #932 leverscript avatar-kit, #824 ma introprijs |
 | Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
 | Regisseur | #864 avatar-Short LIVE 13:5x (6-5rpiggTlg) | #909 Click Cuts-video |
 | Beeldmaker | #924 miniatuur Click Cuts-video | |
@@ -47,6 +47,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
+- za 5 dec 14:40 kansen gestart (Thijs 14:30 "doe maar wat jou goeddunkt"): A proef avatar-kit dienst $29 alleen eigen VRoid-avatars (`commercie/kansen/avatar-kit-dienst.md`, tekst Daan #931, leverscript Bram #932), 7 dagen, maat 1 bestelling of serieuze vraag. B avatar-makers (Verspreider issue). Video op /avatar/ bij Daan #929.
 - za 5 dec 14:25 nieuwe kansen (Thijs: verzin nieuwe dingen): A) dienst "No Blender? We do it for you" (klant stuurt VRM, wij leveren printklare delen); B) avatar-makers op BOOTH/Gumroad/Jinxxy een printbare kit van hun avatar laten verkopen. Onderzoek-agent loopt (vraag, concurrentie, licenties VN3). Elke dag minstens één nieuwe kans testen.
 - za 5 dec 14:30 mail nagelopen (beide postvakken): antwoord Valentin Felder (stop-motion, outreach 29 nov) lag sinds 2 dec in SPAM bij thijs@dortus.com; uit spam gehaald, antwoord klaar (wacht op ja Thijs). Hyperwallet (CGTrader) "Issue verifying taxpayer information" 4 dec: alleen Thijs, verklaart dat CGTrader niet kan publiceren. Moneybird: administratie wordt verwijderd zonder abonnement (Thijs). GitHub Pro $4/mnd afgeschreven 4 dec (Thijs?). Elke ronde ook de SPAM-map nakijken.
 - za 5 dec 14:10 FOUT van mij (afspraak 1 gebroken): zei tegen Thijs "Reddit nooit geprobeerd" en "winkels brengen weinig". Fout: Reddit liep in nov (r/customactionfigures, stond op account met echte naam, 28 nov weg; u/DortusGames bestaat; Reddit is geblokkeerd voor Claude in Chrome, dus Thijs plaatst zelf). itch, BOOTH en Blendkit zijn pas 1 tot 3 dagen live: oordeel pas na een week (vr 11 dec). Les: eerst grep in commercie/ en organisatie/archief/ voordat ik zeg dat iets niet gedaan is.
