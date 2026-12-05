@@ -19,7 +19,7 @@
 | 7 | Heupen op VRoid (1.2.15) | hoofdchat, Daan keurt, Bram zet op main | #881, #885 | tak heup-scharnier 928170c: 9 van 9 op 360 mm, 10 gesloten delen (GEZIEN); keuring Daan |
 
 ## Lopende verkoop
-**Verkopen Pro:** 4 betaald totaal (GEZIEN Gumroad 4 dec, laatste do 3 dec 19:36). Click Cuts: 0.
+**Verkopen Pro:** 3 betaald totaal: Gumroad 2 ($19 op 22 nov, $12 INTRO12 op 3 dec) en Superhive 1 ($7,22 op 26 nov), plus 2 makerscopieën van $0 (Gumroad telt 4) (GEZIEN, Meter za 5 dec 08:45). Laatste verkoop do 3 dec 19:36. Via `utm_medium=avatar`: 0. Click Cuts: 0.
 - Pro staat live op Gumroad, Superhive, itch.io, Blendkit, BOOTH; CGTrader wacht op de controle van Hyperwallet.
 - Click Cuts staat live op Gumroad en itch.io; Superhive in review; Lite ingediend op extensions.blender.org (1 dec, nog 404). Eigenaar sinds 4 dec 20:40: Productbouwer (elke 3 uur), eerste klus #875: grootste gat aan de kant van de koper vinden en dichten.
 - Introprijs $12 tot zo 6 dec; ma 7 dec terug naar $19 (#824). Geen bundel (Thijs 21:12; geplande bundel-taak uitgezet 22:52).

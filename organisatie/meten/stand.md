@@ -1,5 +1,14 @@
 # Stand van de Meter
 
+**za 5 dec 2026, 08:45 NL, ochtend** (scorebord 07:40 UTC, run 47495166496)
+- Verkopen Pro: vandaag 0, gisteren 0. Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec via de Gumroad-profielpagina) en Superhive 1 ($7,22 affiliate 26 nov), plus 2 makerscopieën (GEZIEN, /sales). Via `utm_medium=avatar` 0, Click Cuts 0, CUTS12 0, CYBER25 0 (GEZIEN).
+- De zet: dortus.com/avatar/ kreeg vannacht tot 08:40 10 van de 12 bezoeken (GEZIEN, Amami; sinds deze run apart gemeten, eerder onder overig). Alle 12 uit de US op een laptop, 0 kliks op koopknoppen: GOK dat een deel eigen keuring of tests met een browser is, want er is nog niets naar /avatar/ gepost.
+- Vrijdag dortus.com 30 bezoeken (11 op Click Joints), half zo veel als donderdag (62); verwijzers google 5, bing 2, duckduckgo 1; kliks koop-pro 1 (plek blender-landing), Click Cuts 1, menu-pro 1 (GEZIEN, Amami).
+- Groeit: YouTube +843 op de filmpjes die gisteren ook al in de RSS stonden, vooral K-OLhtpaXVE (+642, nu 1.214); van vrijdag haalde de Test fit-Short _4VUcyL3mGk 1.180, de rest 291, 128, 97 en 53 (GEZIEN, RSS, uitgerekend). Blender gratis 666 (+30 in een dag, +227 in 7 dagen) (GEZIEN).
+- TikTok groeit weer: nieuwe video 7715497647259307303 haalde 263, eerste groei na 14 dagen gelijk; totaal 1.572 (GEZIEN, videopagina).
+- Groeit niet: Kit 0, Gumroad gratis 0, Superhive 0 beoordelingen en geen verkoopblok, Blender 0 beoordelingen (GEZIEN). De RSS-som zakt (8.446) omdat oudere filmpjes uit de lijst van 15 vallen, geen echte daling.
+- Opvallend: weer 0 Gumroad-verkopen met een utm, ook niet blender; de enige echte verkopen kwamen direct, via de profielpagina of Superhive. Bij 666 gratis downloads blijft de stap naar Pro het lek.
+
 **vr 4 dec 2026, 08:55 NL, ochtend** (scorebord 07:43 UTC, run 47291426964)
 - Verkopen Pro: vandaag 0; gisteren 1 betaalde, de eerste sinds 26 nov: $12 met INTRO12 op do 3 dec 19:36, verwijzer de Gumroad-profielpagina, geen utm (GEZIEN, /sales). Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec) en Superhive 1 ($7,22, affiliate 26 nov); bruto Gumroad $31 (GEZIEN). Plus 2 makerscopieën. Click Cuts 0, CUTS12 0, CYBER25 0 (GEZIEN).
 - Opvallend: dortus.com donderdag 62 bezoeken, de beste dag sinds de meting (31 op Click Joints, 9 op /yt, 5 op /tt); verwijzers bing 7, youtube.com 2; land US 44 (GEZIEN, Amami). Kliks op kopen 1 (plek=boven), Click Cuts 1, gratis 1 (GEZIEN).
