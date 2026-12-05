@@ -1,6 +1,6 @@
 # r/VRchat: avatar naar beweegbare figuur (hoofdchat, za 5 dec 2026)
 
-**Status:** concept, wacht op keuring Daan. Daarna plaatst Thijs zelf met u/DortusGames (Reddit is geblokkeerd voor de browser van de hoofdchat).
+**Status:** gekeurd (Daan #928, eindkaart eruit). Thijs plaatst met u/DortusGames.
 
 ## Waarom zo, en niet zoals in november
 In november (r/blender, 27 nov) kregen we het verwijt "vibecoded slop". Die post was lang, had een opsomming van 7 functies, een kortingscode, de productnaam in de titel en las als een reclamefolder. Nu juist het omgekeerde:
