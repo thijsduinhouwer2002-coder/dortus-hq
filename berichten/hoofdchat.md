@@ -187,3 +187,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
   7. Then export every part in millimeters, ready for your slicer.
   8. Click Cuts, an add-on for Blender 4.2 and newer.
   Bron per zin: `voorlees.md` en `voorlees-short.md` in die map. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+- Beeldmaker, za 5 dec 15:38: klaar om te plaatsen, miniatuur en eerste beeld Short voor de Click Cuts-video (#909): `ontwerp/cuts-video/beelden/miniatuur-1280x720.jpg` en `ontwerp/cuts-video/beelden/short-eerste-1080x1920.jpg` (blinde test beide GESLAAGD, ja van Lotte en Daan in #926).
