@@ -6,16 +6,16 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ## Controle vlak voor versturen (hoofdchat)
 - Telt mee in de grens van hooguit 5 mails per dag in totaal. Za 5 tot wo 9 dec staan al vol (`bundel-2026-12-05.md`, `bundel-avatar-2026-12-04.md`), dus deze vijf op een eigen dag, op zijn vroegst do 10 dec, of in plaats van de zwakke ma 7 dec-mails.
-- `[KITLINK]`: een downloadlink naar `producten/blender-gewrichten/gratis-kit/avatarsample_d_poseable_figure_300mm.zip` (5,8 MB, GEZIEN in de plakkaart). Liefst de gratis Gumroad-pagina uit `plak-gratis-avatarkit.md` zodra die live is; geen bijlage (een koude mail met een zip van 5,8 MB oogt als spam, GOK).
+- `[KITLINK]`: een downloadlink naar de zip van run D (10 delen, 9 gewrichten, fit_test, exploded.jpg, README). NIET de oude zip in `gratis-kit/` (afgekeurd #891, 8 delen zonder heupen). De zip van run D staat niet in de repo (GEZIEN, alleen README, uitslag.json en exploded.jpg in `proeven/932-kit/`): opnieuw draaien met `levering/maak_kit.py` en op een gratis Gumroad-pagina zetten. Geen bijlage (zip in een koude mail oogt als spam, GOK).
 - `[CODE]`: Gumroad-code "Outreach Pro (15)" (geldt voor Pro Personal). Op: niet versturen en melden.
-- **Stand za 5 dec 04:35 (na keuring #898, akkoord nee): NIET versturen.** Tekst aangepast op moet 2 (bron: vroege alpha 0.14, CC0) en moet 3 (geen "press one button" bij de kit, geen "the same with any character"; wel "Pro made the joints; we simplified the hair first"), plus kan 1 (JP-slotzin), kan 2 ("fixed pose" weg) en kan 3 (`[FOTOLINK]`). Moet 1 en 4 wachten op een nieuwe kit: de kit in `gratis-kit/` is afgekeurd in #891 en sinds 8c6fe87 niet veranderd (GEZIEN git log). Daarna één nakeuring door Daan.
-- `[KITZIN]` / `[KITZIN_JP]`: één zin over de nieuwe kit, alleen uit de LEESMIJ of plakkaart van die kit (hoogte, aantal delen, welke gewrichten en hun hoeken, speling, wat overgeslagen is). Niet uit de changelog van 1.2.15 halen: die zegt "all 9 joints", de Short zegt "8 joints, neck skipped" (GEZIEN `winkel/pro-volgende.md` en `berichten/hoofdchat.md`), dus pas de kit zelf geeft het juiste getal. Model EN: "It is 300 mm tall, in N parts: hinges at the elbows, knees and hips (...), ball joints at the shoulders, 0.2 mm clearance."
-- `[FOTOLINK]`: het galerijbeeld van de geposeerde figuur (#876, `ontwerp/pro-avatar-geposeerd/beelden/geposeerd-1920x1080.jpg`) zodra het live staat op de Gumroad-pagina, met eigen `utm_source`. Toont het beeld een andere stand dan de kit, dan de link weglaten.
+- **Stand za 5 dec 18:40: NIET versturen tot de nakeuring van Daan op #898.** Moet 2 en 3 gedaan om 04:35. Moet 4 nu gedaan: delen, heupen en maten komen uit de kit van run D (zie kitzin). Moet 1 (kit goedgekeurd, met blinde test): de README van die kit is gekeurd (#950 ja) en het beeld van die kit is GESLAAGD in de blinde test; Daan beslist of dat genoeg is en of de alpha-bron van #891 nog bezwaar is. Open voor de hoofdchat: `[KITLINK]` en `[FOTOLINK]`.
+- Kitzin (was `[KITZIN]`), ingevuld za 5 dec 18:40 uit `producten/blender-gewrichten/proeven/932-kit/voorbeeld_README.txt` en `avatarsample_d_30cm_uitslag.json` (echte run AvatarSample_D 30 cm, 3769b67; README gekeurd door Lotte, #950 ja 8; GEZIEN). "We simplified the hair first" is eruit: deze kit kwam zonder handwerk uit het leverscript, dat alleen heel dunne stukjes haar en kleding wegliet (README).
+- `[FOTOLINK]`: liefst het blindtestbeeld van precies deze kit (`ontwerp/avatar-kit-dienst/beelden/kit-1280x720.jpg`, GESLAAGD) zodra het live staat (Gumroad of dortus.com, met eigen `utm_source`); nu nog niet live (curl dortus.com/avatar/ za 5 dec 18:35, alleen figuren.jpg, GEZIEN). Het geposeerde beeld van #876 alleen als het dezelfde kit toont, anders weglaten.
 - Adressen staan niet in de repo; elk adres staat in de kanaalbeschrijving op YouTube (curl za 5 dec ±03:30 NL, GEZIEN), steeds de zin erbij als bewijs dat het voor zakelijk contact is.
 - Nooit dubbel: geen van de vijf staat in `commercie/geplaatst.md` of `commercie/outreach/` (grep op naam en handle, za 5 dec, GEZIEN).
 
 ## Waar elke productzin vandaan komt
-- Kit: komt uit de nieuwe kit (zie `[KITZIN]`). De oude kit (Pro 1.2.14, 8 delen, heupen overgeslagen) is afgekeurd in #891.
+- Kit: run D van het leverscript (README en uitslag.json hierboven): 10 delen, 9 gewrichten, niets overgeslagen. Het productbeeld van precies deze kit (`ontwerp/avatar-kit-dienst/beelden/kit-1280x720.jpg`) is GESLAAGD in de blinde test (`organisatie/blindtest/uitslag/avatar-kit-dienst-2026-12-05-1751.md`). De oude kit (Pro 1.2.14, 8 delen, heupen overgeslagen) is afgekeurd in #891.
 - Bron AvatarSample_D: opengameart, "alpha of VRoid Studio (0.14.0)", "explicitly released by VRoid under CC0" (DERDEN, aangehaald in keuring #891).
 - Pro: live https://duinhouwer8.gumroad.com/l/click-joints-pro (curl za 5 dec ±03:40 NL): "Press one button and your rigged character becomes a printable, poseable figure", "a hinge at every elbow and knee that stops where your rig stops".
 - Live https://dortus.com/avatar/ (curl za 5 dec ±03:40 NL): "Print the Fit test strip first: every printer is different.", "Download the fit test strip (STL, 3 MB)".
@@ -34,7 +34,7 @@ Hi Nian,
 
 Your "I 3D PRINTED AN ANIME FIGURE" (https://youtu.be/f9fjwgr4Je0) is why I'm writing: you already print anime figures, and this one has joints.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints; we simplified the hair first. [KITZIN] Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
 
 The kit (STL): [KITLINK]
 A free Pro license, if you want to try it on your own characters: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
@@ -58,7 +58,7 @@ Hi Yowawerts,
 
 I watched "How I Made an Articulated Action Figure WITHOUT 3D Modeling..." (https://youtu.be/sW0kyNcLJPQ). Here is another way to get there without modelling joints by hand.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints from the avatar's rig; we simplified the hair first. [KITZIN] Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints from the avatar's rig. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
 
 The kit (STL): [KITLINK]
 A free Pro license: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
@@ -82,7 +82,7 @@ Hi Oehrchen,
 
 I found your "Easy Tutorial: 3D Printing a VRoid VTuber Model" (https://youtu.be/xSd8GvC6xX8). Here is a VRoid figure with joints, so it can move.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints; we simplified the hair first. [KITZIN] Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
 
 The kit (STL): [KITLINK]
 A free Pro license, if you want to try it on your own VRoid avatar: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
@@ -106,7 +106,7 @@ Hi Moonlight Jewel team,
 
 Moonlight Jewel's "I 3D printed the CUTEST Boy Doll!!" (https://youtu.be/pFIbYXEMYfk) shows she already prints dolls, so this might be fun for her.
 
-We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints; we simplified the hair first. [KITZIN] Photo: [FOTOLINK]
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
 
 The kit (STL): [KITLINK]
 A free Pro license, if she wants to try it on her own characters: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
@@ -131,7 +131,7 @@ Tengu craft 様
 はじめまして。オランダで Blender アドオンを作っている Dortus の Thijs です。
 「画像1枚から関節が動くフィギュアを作る」（https://youtu.be/M0S_cyfaxM8）を拝見しました。関節が動くフィギュアを実際に印刷されているので、ご連絡しました。
 
-初期のVRoid Studio（α版 0.14）のサンプルアバター AvatarSample_D（CC0）を、3Dプリントできる可動フィギュアのデータにしました。関節は私たちの Blender アドオン「Click Joints Pro」で作り、髪は事前に簡略化しています。[KITZIN_JP] 写真：[FOTOLINK]
+初期のVRoid Studio（α版 0.14）のサンプルアバター AvatarSample_D（CC0）を、3Dプリントできる可動フィギュアのデータにしました。関節は私たちの Blender アドオン「Click Joints Pro」で作りました。高さ30cm（体の部分）、10パーツで、ひじとひざはヒンジ（0〜135°）、股関節もヒンジ（0〜60°）、首と肩はボールジョイント（±20°）、クリアランスは0.2mmです。細すぎて印刷できない髪や服の細い部分は外してあり、0.10〜0.30mmのフィットテストも入っています。写真：[FOTOLINK]
 
 データ（STL）：[KITLINK]
 ご自分のキャラクターで試したい場合の Pro 無料ライセンス：https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] （Personal を選ぶと価格が $0 になります）
@@ -143,7 +143,7 @@ Tengu craft 様
 Thijs
 Dortus, dortus.com
 ```
-Nederlands, voor Daan: "Ik zag je video (link); je print al figuren met bewegende gewrichten. Van AvatarSample_D uit een vroege alpha van VRoid Studio (0.14, CC0) maakten we een printbare beweegbare figuur; de gewrichten maakte Click Joints Pro, het haar vereenvoudigden we eerst. [KITZIN_JP] Foto. Kit, gratis Pro-licentie als je het op je eigen figuren wilt proberen (kies Personal, dan $0). Als je hem print en hij bevalt: foto's of filmpje, eerlijk oordeel (ook wat niet past), toestemming foto's met naam te gebruiken. Geen verplichting. Print eerst de Fit test strip: elke printer is anders."
+Nederlands, voor Daan: "Ik zag je video (link); je print al figuren met bewegende gewrichten. Van AvatarSample_D uit een vroege alpha van VRoid Studio (0.14, CC0) maakten we een printbare beweegbare figuur; de gewrichten maakte Click Joints Pro. 30 cm, 10 delen, 9 gewrichten (ellebogen, knieën en heupen scharnier, nek en schouders kogel), speling 0,2 mm, heel dunne stukjes haar en kleding weggelaten, fittest erbij. Foto. Kit, gratis Pro-licentie als je het op je eigen figuren wilt proberen (kies Personal, dan $0). Als je hem print en hij bevalt: foto's of filmpje, eerlijk oordeel (ook wat niet past), toestemming foto's met naam te gebruiken. Geen verplichting. Print eerst de Fit test strip: elke printer is anders."
 
 ## Afgevallen (niet opnieuw proberen)
 - Al eerder in `commercie/outreach/`: Azrach Toys, Nim Productions, TinyLittles3D, Craftknights3D, Avionyx, KostaWorks, Skillful Toys, Austin's Lab, Keelan Jon, Painted4Combat, 3D Zip Guy, Loft Studios, I COULD DO THAT. DIY, Krak Fox, RC Girl, Brandon Tucker 3D, 3D Jesus, MakerBuildIt.
