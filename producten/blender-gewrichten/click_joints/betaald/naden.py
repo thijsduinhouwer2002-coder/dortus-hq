@@ -10,7 +10,7 @@ import numpy as np
 from .. import gesloten as _g
 
 _oud = [None]
-_oud_remesh = [None]
+_oud_kopie = [None]
 # #900 (Daan #914 moet 2, GEZIEN 5 dec 5.3.0): na Make watertight met haar en kleren had Body_gesloten 718 eilanden:
 # één figuur (322.342 punten) en 717 snippers van de rok (hooguit 232 punten, 0,07%), los van het lijf omdat de rok
 # dunner is dan de voxel. De eerste snede (linkerelleboog) haalde ze allemaal weg en telde dat als "changed the mesh
@@ -116,20 +116,27 @@ def zonder_snippers(me):
     return len(weg)
 
 
-def remesh(context, basis, naar, naam, voxel):
-    """Vervangt `gesloten._remesh`: dezelfde remesh, daarna zonder snippers (zie SNIPPER_DEEL)."""
-    me = _oud_remesh[0](context, basis, naar, naam, voxel)
-    me["cj_snippers_weg"] = zonder_snippers(me)
-    return me
+def dichte_kopie(context, delen, voxel, naam):
+    """Vervangt `gesloten.dichte_kopie`: dezelfde kopie, daarna zonder snippers (zie SNIPPER_DEEL).
+
+    Eerst stond dit in `_remesh`, dus vóór de maatcontrole (MIN_MAAT) van dichte_kopie. Dan weigerde Make watertight
+    op AvatarSample_D zonder haar met "much smaller" (GEZIEN 5 dec, e2e 47514715150 in 4.2, 5.2 en 5.3, en lokaal
+    5.3.0); GOK waarom: zonder haar bepalen de rokflarden de breedte. Nu pas na die controle: lokaal 5.3.0 zonder
+    haar 9 van 9 (piek 2,9 GB, 231 s) en met haar 9 van 9 (piek 2,9 GB, 293 s), GEZIEN."""
+    kopie, fout = _oud_kopie[0](context, delen, voxel, naam)
+    if kopie is not None:
+        kopie["cj_snippers_weg"] = zonder_snippers(kopie.data)
+        kopie["cj_vlakken"] = len(kopie.data.polygons)
+    return kopie, fout
 
 
 def register():
     if _oud[0] is None:
         _oud[0] = _g.dicht_gaten
         _g.dicht_gaten = dicht_gaten
-    if _oud_remesh[0] is None:
-        _oud_remesh[0] = _g._remesh
-        _g._remesh = remesh
+    if _oud_kopie[0] is None:
+        _oud_kopie[0] = _g.dichte_kopie
+        _g.dichte_kopie = dichte_kopie
 
 
 def unregister():
@@ -137,7 +144,7 @@ def unregister():
         if _g.dicht_gaten is dicht_gaten:
             _g.dicht_gaten = _oud[0]
         _oud[0] = None
-    if _oud_remesh[0] is not None:
-        if _g._remesh is remesh:
-            _g._remesh = _oud_remesh[0]
-        _oud_remesh[0] = None
+    if _oud_kopie[0] is not None:
+        if _g.dichte_kopie is dichte_kopie:
+            _g.dichte_kopie = _oud_kopie[0]
+        _oud_kopie[0] = None
