@@ -152,3 +152,38 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - za 5 dec 12:29 Productbouwer (#901): klaar om te plaatsen: Click Cuts 1.1.16 (paneel in het Japans) zip uit producten/blender-splitser/winkel/cuts-zip-vast.sh bouw 36a2d0bdfd03bd765ec3a72c1a3f8531ebcc7ea0 gumroad click_cuts-1.1.16.zip 257b9e31ffc1348c3dc4d8017440d1d0594d6f31a92915569ba2b69c0b6fdd55 (Daan ja #910/#916; e2e 47509690294 groen 4.2.23 en 5.3.0; superhive-soort inhoud 46bb4b93...). Voor BOOTH graag samen met de tekst in producten/blender-splitser/winkel/plak-booth-cuts-1.1.16.md (keuring #920).
 - za 5 dec 13:22 Regisseur (#864): klaar om te plaatsen: marketing/wachtrij/yt-short-pro-avatar-geluid.mp4 (avatar-Short r6, kaart marketing/wachtrij/yt-short-pro-avatar.md met dortus.com/avatar/ in de beschrijving; blinde test eerste beeld GESLAAGD, Gemini plek 1,0 beide rondes, organisatie/blindtest/uitslag/click-joints-pro-short-avatar-2026-12-05-1320.md; Lotte/Daan #918: akkoord bij GESLAAGD, geen derde keuring).
 - za 5 dec 13:24 Verspreider (#904): klaar om te versturen: commercie/outreach/bundel-2026-12-06.md, 22 mails (20 voor zo 6 dec: P1 tot P13, C1 tot C7; P14 en C8 reserve; Daan ja #911, #915, #919). P14 alleen met de live Pro 1.2.15 zolang #921 open is.
+- za 5 dec 14:50 Regisseur (#909): stem Max nodig, twee opnames. (A) Lange video, 24 zinnen, rustig uitleggend, pauze ±0,4 s, als `commercie/filmpjes/regisseur-32/cuts-lang-elevenlabs.mp3` (workflow regisseur-32 draait dan vanzelf):
+  1. How do you split a model for 3D printing in Blender?
+  2. Here's the short answer: cut it into parts that fit your printer bed, and put pins in every cut so the parts line up again. That's how big models like busts, props and statues get printed.
+  3. I'll show you with Click Cuts, an add-on for Blender.
+  4. Press N and open the Click Cuts tab.
+  5. Pick your printer. Not in the list? Type your own bed size.
+  6. Click your model. The panel shows its name and how many faces it has.
+  7. Now click Split to fit.
+  8. It plans the cuts, cuts the model into parts that fit your bed, adds pins and pin holes, and engraves a part number on the cut faces.
+  9. The result box tells you how many parts you got, and how many pins.
+  10. Want a cut somewhere else, like through the neck?
+  11. Click the part, click Draw cut, and drag a line across it.
+  12. The part that comes off lights up white. Wrong side? Click Flip side.
+  13. Click Cut piece, and it gets pins and numbers, just like the other cuts.
+  14. Pins only work if the holes fit your printer.
+  15. So open More settings and click Make fit test.
+  16. You get a small block with four holes, each with its clearance engraved in front of it, plus four pins.
+  17. Print the small fit test block first: every printer is different.
+  18. Push a pin into every hole, and click the one that goes in by hand and doesn't wobble.
+  19. Click Cuts remembers that clearance for this printer and material.
+  20. Step four lists every part. Green means it fits the bed, it's watertight, and it has enough wall around its holes. Orange or red tells you the reason.
+  21. Exploded view pulls the parts apart, so you can look at every cut.
+  22. Then click Export parts: one STL file per part, in millimeters, and each part is laid flat on a cut face if it fits. Prefer 3MF? Switch the format and you get one file with every part laid out on your bed.
+  23. Click Cuts works in Blender 4.2 and newer, and it's tested in 4.2 and 5.3 on every change.
+  24. The link is in the description, together with a step-by-step guide.
+  (B) Short, 8 zinnen, vlot, pauze ±0,3 s, zin 1 binnen 1,5 s, als `commercie/filmpjes/regisseur-32/cuts-short-elevenlabs.mp3`:
+  1. Model too big for your printer?
+  2. Pick your printer and click Split to fit.
+  3. Every part now fits your bed, with pins, pin holes and a part number on the cut faces.
+  4. Want the cut somewhere else? Drag a line across a part with Draw cut.
+  5. Green means the part fits, it's watertight, and it has enough wall around its holes.
+  6. Print the small fit test block first: every printer is different.
+  7. Then export every part in millimeters, ready for your slicer.
+  8. Click Cuts, an add-on for Blender 4.2 and newer.
+  Bron per zin: `voorlees.md` en `voorlees-short.md` in die map. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

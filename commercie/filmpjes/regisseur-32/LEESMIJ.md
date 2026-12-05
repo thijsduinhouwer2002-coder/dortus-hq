@@ -1,5 +1,10 @@
 # Regisseur 32: zoekvideo Click Cuts "split a model for 3D printing in Blender" (#332)
 
+## Stand za 5 dec ±14:55 NL (#909: lang plus Short uit dezelfde opname)
+- Voorleestekst versie 2 (`voorlees.md`, 24 zinnen, zelfde nummers, GOK 2:00 tot 2:40) en Short-tekst (`voorlees-short.md`, 8 zinnen, hook "Model too big for your printer?") staan onderaan `berichten/hoofdchat.md`. Mp3's: `cuts-lang-elevenlabs.mp3` en `cuts-short-elevenlabs.mp3` in deze map.
+- Workflow zet nu ook `opname-ruw.mp4` en `muis.txt` in de release, zodat de Short (staand 1080x1920) uit dezelfde opname komt. Proef met Kokoro op Click Cuts 1.1.17 gestart na deze push (release `regisseur-32-proef`).
+- Volgende run: proef nakijken (kliksync, vangnet, 30 bps), Short-montage bouwen op de ruwe opname.
+
 Liggend 1920x1080, doel 1:30 tot 2:00, stem Max (ElevenLabs, via de hoofdchat). Stand za 28 nov 2026 ±03:00 NL.
 
 ## Wat er is

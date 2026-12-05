@@ -1,6 +1,6 @@
 name: "Regisseur 32 (zoekvideo Click Cuts #332: echte Blender-opname op de stem van Max)"
 
-# 28 nov 2026, Regisseur, issue #332. Loopt vanzelf zodra de hoofdchat de stem van Max in de map zet
+# 28 nov 2026, Regisseur, issue #332; sinds 5 dec #909 (voorleestekst versie 2, ruwe opname in de release voor de Short). Loopt vanzelf zodra de hoofdchat de stem van Max in de map zet
 # (commercie/filmpjes/regisseur-32/cuts-lang-elevenlabs.mp3). Volgorde: stem knippen en op een tijdlijn leggen
 # (tijden_lang.py), dan de echte opname op die tijdlijn (cuts_lang.py met CC_TIJDEN: Blender 5.3 met interface onder Xvfb
 # 1920x1080, Click Cuts 1.1.0 van main, echte muis en kliks, beeld voor beeld 30 bps), dan de montage (monteer_lang.py:
@@ -118,6 +118,9 @@ jobs:
         run: |
           python3 $MAP/monteer_lang.py $OPN /tmp/tijden /tmp/klaar/cuts-lang.mp4
           cp $OPN/film.json /tmp/klaar/film.json; cp /tmp/tijden/tijden.json /tmp/klaar/
+          # 5 dec (#909): ruwe opname en muisspoor erbij, zodat de Short uit dezelfde opname gemonteerd kan worden
+          ffmpeg -v error -y -i $OPN/scherm-ruw.ts -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p /tmp/klaar/opname-ruw.mp4 || true
+          cp $OPN/muis.txt /tmp/klaar/muis.txt || true
           ffmpeg -v error -y -i /tmp/klaar/cuts-lang.mp4 -vf "fps=12/$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/klaar/cuts-lang.mp4),scale=480:-1,tile=4x3" -frames:v 1 /tmp/klaar/overzicht.jpg
           ffmpeg -v error -y -i /tmp/klaar/cuts-lang.mp4 -frames:v 1 -q:v 2 /tmp/klaar/eerste-beeld.jpg
       - name: Controles (ffprobe, geluid, whisper)
