@@ -34,3 +34,7 @@ Akkoord: mail 6 ja, mail 7 nee (één zin)
 ## Moet / Kan
 Moet (mail 7): "we have only tested Pro on VRoid avatars so far" wordt "we have only tested Pro on one VRoid sample avatar so far". Daarna nakeuring alleen van die zin.
 Kan: niets.
+
+## Nakeuring mail 7 (#958), 05-12-2026 21:10 NL, Daan
+Wat ik keurde: regel 189 van `bundel-printfoto-2026-12-05.md` (c9439ab).
+Akkoord: ja. "we have only tested Pro on one VRoid sample avatar so far" klopt met de live Gumroad-pagina van Pro ("Tested on one VRoid sample avatar at 300 mm", curl 21:10, GEZIEN) en belooft niets over staart of dierenpoten. De rest van mail 7 was al goed in #956. Klaar om te versturen door de hoofdchat.
