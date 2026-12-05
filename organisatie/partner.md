@@ -27,11 +27,13 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 7. Eén commit met wat er veranderde, deze notitie bijwerken.
 
 ## Open draadjes (stand za 5 dec 10:05)
-- togari (ELEXY6) heeft gratis Pro, WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
+- togari (ELEXY6) heeft gratis Pro (reageerde met een emoji; Gumroad 4-5 dec: 1 verkoop van $0 via mail, waarschijnlijk zijn licentie, GOK), WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
 - Avatar-Short 67: stem staat, Regisseur bouwt af (#864), daarna keuren en plaatsen.
 - #900 Bram haar en kleren, #901 Click Cuts Japans paneel, #902 Japanse avatarpagina, #903 BOOTH-vierkant Click Cuts, #904 20 mails voor zo 6 dec, #905 vijf zoekpagina's.
 - Bundel 5 dec mail 11 tot 15 (zwakker) liggen klaar; LYROID overgeslagen (adres niet na te gaan).
 - Dag 5 dec: 15 van 20 mails verstuurd.
+- Avatar-posts Discord (`commercie/verspreiden/avatar-posts.md`, Daan ja alle 5): Dortus is op geen van die servers lid; lid worden vraagt een ja van Thijs (gevraagd 5 dec 10:30). Hooguit 2 per dag, eerst Kaito's Avatar Club en Cakeu's Shrine.
+- Let op: Discord op de HP toonde een actieve spraakoproep in Blender Community; Thijs gebruikt Discord zelf, daar niets aanraken.
 
 ## Kansen om over na te denken
 - BOOTH: Japanse kopers via BOOTH-zoekwoorden, tags en een Japanse avatarpagina (#902).
