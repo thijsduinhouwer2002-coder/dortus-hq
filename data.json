@@ -1,0 +1,3014 @@
+{
+ "gebouwd": "2026-12-05T17:52+01:00",
+ "projecten_bijgewerkt": {
+  "datum": "2026-11-24 19:45",
+  "door": "hoofdchat",
+  "iso": "2026-11-24T19:45+01:00"
+ },
+ "fouten": [],
+ "repo": "thijsduinhouwer2002-coder/dortus-hq",
+ "totaal": {
+  "laag": 400,
+  "hoog": 1100,
+  "label": "GOK",
+  "zonder_schatting": [
+   "Click Cuts (splitser)",
+   "Roep, de marketing-tak"
+  ]
+ },
+ "doen": [
+  {
+   "titel": "Speeltest: de build spelen en zeggen of het leuk is (link komt vr 20 nov).",
+   "bron": "project",
+   "klein": false,
+   "project": "hats",
+   "voor": "2026-11-21"
+  },
+  {
+   "titel": "Samen met de hoofdchat devvit login doen met het account u/DortusGames (±5 min).",
+   "bron": "project",
+   "klein": false,
+   "project": "reddit-hat-tower",
+   "voor": "2026-11-23"
+  },
+  {
+   "titel": "Insider Gaming 'New Year, New Games 2027' inzenden (±10 min).",
+   "bron": "project",
+   "klein": false,
+   "project": "hats",
+   "voor": "2026-11-25"
+  },
+  {
+   "titel": "Reddit r/customactionfigures opnieuw plaatsen met je eigen account (3 min).",
+   "bron": "lijst",
+   "klein": false,
+   "project": "click-joints-pro",
+   "voor": "2026-11-27"
+  },
+  {
+   "titel": "BlenderNation EUR 25 betalen",
+   "bron": "lijst",
+   "klein": false,
+   "project": null,
+   "voor": null
+  },
+  {
+   "titel": "STL naar Toon sturen",
+   "bron": "lijst",
+   "klein": false,
+   "project": null,
+   "voor": null
+  },
+  {
+   "titel": "MakerWorld-account maken (5 min):",
+   "bron": "lijst",
+   "klein": false,
+   "project": null,
+   "voor": null
+  },
+  {
+   "titel": "Chrome op de HP vooraan laten staan en tabbladen niet laten slapen:",
+   "bron": "lijst",
+   "klein": false,
+   "project": null,
+   "voor": null
+  }
+ ],
+ "deadlines": [
+  {
+   "datum": "2026-12-09",
+   "tijd": "03:00",
+   "wat": "Inzending op Devpost (di 8 dec 18:00 PST)",
+   "project": "reddit-hat-tower",
+   "naam": "Reddit-dagspel"
+  }
+ ],
+ "projecten": [
+  {
+   "id": "reddit-hat-tower",
+   "naam": "Reddit Game of the Day",
+   "kort": "Reddit-dagspel",
+   "wat": "Gloop's Hat Tower als dagspel op Reddit, ingezonden in de wedstrijd van Reddit en Devpost (categorie ported).",
+   "soort": "geldroute",
+   "voor": "Dortus",
+   "platform": "Reddit (Devvit) en Devpost",
+   "status": {
+    "woord": "bouwen",
+    "kleur": "let-op",
+    "zin": "Afwisselingsronde gekeurd (akkoord). Speelkeuring Iris: plezier 6, beeld 8 (GOK, haar oordeel); stil tot de devvit-login met Thijs."
+   },
+   "eigenaar": "hoofdchat",
+   "agents": [
+    "Reddit-bouwer",
+    "Daan"
+   ],
+   "kans": {
+    "laag": 10,
+    "hoog": 20,
+    "label": "GOK",
+    "reden": "Keurder snel-geld, rangorde route 1: kans op meer dan €0. In bevinding A3 vond dezelfde keurder 5 tot 12% eerlijker, omdat de prijs naar de beste port gaat.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "prognose": {
+    "laag": 0,
+    "verwacht": [
+     350,
+     800
+    ],
+    "hoog": 12900,
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 1: verwacht ±€350 tot €800 toegezegd; uitkomst €0, €860, €5.200 of €12.900. Geld komt pas eind dec tot half feb. Let op: €350 tot €800 is een gemiddelde over de uitkomsten; de meest waarschijnlijke uitkomst is €0 (80 tot 90% kans, GOK uit dezelfde keuring).",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "waarschijnlijk": 0,
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "Login met Thijs vóór ma 23 nov; in de test- en filmronde daarna eerst de drie punten van Iris (doel in beeld, omslag en eindsprint, hoeden husselen); ±1 dec bevriezen en insturen.",
+   "deadline": {
+    "datum": "2026-12-09",
+    "tijd": "03:00",
+    "wat": "Inzending op Devpost (di 8 dec 18:00 PST)"
+   },
+   "thijs": [
+    {
+     "doen": "Samen met de hoofdchat devvit login doen met het account u/DortusGames (±5 min).",
+     "voor": "2026-11-23"
+    }
+   ],
+   "risico": "Zonder werkende demopost op Reddit scoort het spel op alle vier jurypunten laag; het filmpje onder 1 minuut is in de praktijk verplicht.",
+   "laatste_update": {
+    "datum": "2026-11-19 14:55",
+    "door": "hoofdchat-ronde"
+   },
+   "links": [
+    {
+     "naam": "Wedstrijd",
+     "url": "https://redditgameofday2026.devpost.com/"
+    },
+    {
+     "naam": "Keuringen",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/producten/reddit-hat-tower/KEURING.md"
+    },
+    {
+     "naam": "Stand",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/producten/reddit-hat-tower/stand.md"
+    },
+    {
+     "naam": "Map",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/producten/reddit-hat-tower"
+    }
+   ],
+   "cijfers": [],
+   "mappen": [
+    "producten/reddit-hat-tower"
+   ],
+   "keuringen": [
+    {
+     "pad": "producten/reddit-hat-tower/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/producten/reddit-hat-tower/KEURING.md",
+     "kop": "Herkeuring Gloop's Hat Tower op Reddit fase 2a",
+     "akkoord": "(beide moet-punten opgelost en zelf nagerekend; nog wel de keuring van Iris op plezier en beeld, en niemand heeft het als mens gespeeld)",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    },
+    {
+     "pad": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+     "kop": "Keuring snel-geld-onderzoek",
+     "akkoord": "met correcties. De bronnen kloppen bijna overal (14 van 14 nagelopen bronnen bestaan en zeggen in hoofdzaak wat er staat). Wat niet klopt, zit in de schattingen: B rekent de hackathons te hoog, C rekent de kans op een \"lumabar\" te hoog,…",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "e49a7b5",
+     "tijd": "2026-11-30T23:17+01:00",
+     "wie": "Ploeg",
+     "wat": "Hat Tower Reddit #708: doel in beeld tijdens de ronde, feestje bij inhalen, desktop met ranglijst en uitleg naast het spel, nieuwe film"
+    },
+    {
+     "hash": "c15ff03",
+     "tijd": "2026-11-23T16:56+01:00",
+     "wie": "Ploeg",
+     "wat": "Splitser merk: beeld in elkaar (samen), cover minder ver uiteen, kleuren voet"
+    }
+   ]
+  },
+  {
+   "id": "click-joints-pro",
+   "naam": "Click Joints Pro",
+   "kort": "Click Joints Pro",
+   "wat": "Betaalde Blender-add-on voor beweegbare 3D-printfiguren; doel is de Superhive Cyber Sale rond Black Friday.",
+   "soort": "product",
+   "voor": "Dortus",
+   "platform": "Superhive en Gumroad",
+   "status": {
+    "woord": "live",
+    "kleur": "op-koers",
+    "zin": "Pro 1.2.3 live op Gumroad en Superhive; 1 verkoop $19 op 22 nov (GEZIEN scorebord). Zip 1.2.6 (enkels ook op de robot) staat (uitgave-run 45406170269 groen) en de tekst heeft ja van Daan (24 nov 15:40). Besluit 24 nov 16:50: we plakken meteen 1.2.7 (fix voor Shift + rechtsklik, de weg uit de Gumroad-tekst), in Chrome op de werklaptop, vóór do 27 nov."
+   },
+   "eigenaar": "Bram",
+   "agents": [
+    "Bram",
+    "Daan",
+    "hoofdchat"
+   ],
+   "kans": {
+    "tekst": "middel",
+    "label": "GOK",
+    "reden": "Keurder snel-geld 19 nov, route 2: middel. Bijgewerkt 20 nov (hoofdchat): Superhive keurde Pro goed (19 nov), dus dat bezwaar vervalt; nu hangt het af van bereik in de saleweek (makers, filmpjes, Reddit).",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "prognose": {
+    "verwacht": [
+     50,
+     300
+    ],
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 2: €50 tot €300 in 12 weken. De gratis add-on mag in Blender niet naar Pro wijzen, dus kopers komen er niet vanzelf. Meest waarschijnlijk ±€30 (2 à 3 verkopen in de saleweek, GOK van de hoofdchat 20 nov): nog 0 verkopen (GEZIEN), maar sinds 20 nov trechter dicht, 11 makers gemaild op ma 23 nov, uitleg-video 23 nov, korting 27 nov tot 1 dec.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "waarschijnlijk": 30,
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "Eén plak met 1.2.7 (Shift + rechtsklik-fix, Daan ja code, e2e loopt): Olaf uitgave-run na groene e2e (doel 24 nov 21:00), Bram tekst pro-1.2.7.md naar Daan; dan zip, tekst en Docs-tab plakken op Gumroad en Superhive, door de hoofdchat in Chrome op de werklaptop, vóór do 27 nov.",
+   "deadline": {
+    "datum": "2026-11-27",
+    "wat": "Superhive Cyber Sale (Black Friday)"
+   },
+   "thijs": [
+    {
+     "doen": "BlenderArtists: account aanmaken en ja op de gekeurde tekst (lijst-thijs punt 5), plaatsen op of na 27 nov.",
+     "voor": "2026-11-27"
+    }
+   ],
+   "risico": "Weinig bereik: Gumroad 8 keer bekeken in 30 dagen (GEZIEN). Of CYBER25 vanzelf werkt of getypt moet worden, is nog niet gezien.",
+   "laatste_update": "2026-11-24",
+   "links": [
+    {
+     "naam": "Winkelpagina",
+     "url": "https://dortus.com/click-joints/"
+    },
+    {
+     "naam": "Gratis versie",
+     "url": "https://extensions.blender.org/add-ons/click-joints/"
+    },
+    {
+     "naam": "Superhive-pakket",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/blender/superhive/README.md"
+    },
+    {
+     "naam": "Keuring pakket",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/blender/keuring/2026-11-19-superhive-pakket-daan.md"
+    },
+    {
+     "naam": "Map",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/platformen/blender"
+    }
+   ],
+   "cijfers": [
+    {
+     "sleutel": "Click Joints Pro for Blender|Gumroad|verkopen",
+     "product": "Click Joints Pro for Blender",
+     "platform": "Gumroad",
+     "maat": "verkopen",
+     "waarde": "1",
+     "gisteren": "",
+     "stand": "",
+     "bron": "organisatie/scorebord-data.csv",
+     "label": "GEZIEN",
+     "gemeten": "2026-11-25",
+     "reeks": [
+      [
+       "2026-11-18",
+       0.0
+      ],
+      [
+       "2026-11-19",
+       0.0
+      ],
+      [
+       "2026-11-20",
+       0.0
+      ],
+      [
+       "2026-11-21",
+       0.0
+      ],
+      [
+       "2026-11-22",
+       0.0
+      ],
+      [
+       "2026-11-23",
+       1.0
+      ],
+      [
+       "2026-11-24",
+       1.0
+      ],
+      [
+       "2026-11-25",
+       1.0
+      ]
+     ]
+    },
+    {
+     "sleutel": "Click Joints Pro for Blender|Gumroad|omzet USD",
+     "product": "Click Joints Pro for Blender",
+     "platform": "Gumroad",
+     "maat": "omzet USD",
+     "waarde": "19",
+     "gisteren": "",
+     "stand": "",
+     "bron": "organisatie/scorebord-data.csv",
+     "label": "GEZIEN",
+     "gemeten": "2026-11-25",
+     "reeks": [
+      [
+       "2026-11-18",
+       0.0
+      ],
+      [
+       "2026-11-19",
+       0.0
+      ],
+      [
+       "2026-11-20",
+       0.0
+      ],
+      [
+       "2026-11-21",
+       0.0
+      ],
+      [
+       "2026-11-22",
+       0.0
+      ],
+      [
+       "2026-11-23",
+       19.0
+      ],
+      [
+       "2026-11-24",
+       19.0
+      ],
+      [
+       "2026-11-25",
+       19.0
+      ]
+     ]
+    },
+    {
+     "sleutel": "Click Joints Pro|Superhive|verkoopklasse",
+     "product": "Click Joints Pro",
+     "platform": "Superhive",
+     "maat": "verkoopklasse",
+     "waarde": null,
+     "gisteren": "geen verkoopblok (onder 10 of nog niet zichtbaar)",
+     "stand": "Superhive toont alleen klassen",
+     "bron": "superhivemarket.com productpagina",
+     "label": null,
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": []
+    },
+    {
+     "sleutel": "Click Joints|Blender|downloads",
+     "product": "Click Joints",
+     "platform": "Blender",
+     "maat": "downloads",
+     "waarde": "667",
+     "gisteren": "636",
+     "stand": "versie 0.1.4",
+     "bron": "extensions.blender.org (API en productpagina)",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-16",
+       171.0
+      ],
+      [
+       "2026-11-17",
+       197.0
+      ],
+      [
+       "2026-11-18",
+       240.0
+      ],
+      [
+       "2026-11-19",
+       251.0
+      ],
+      [
+       "2026-11-20",
+       267.0
+      ],
+      [
+       "2026-11-21",
+       288.0
+      ],
+      [
+       "2026-11-22",
+       316.0
+      ],
+      [
+       "2026-11-23",
+       347.0
+      ],
+      [
+       "2026-11-24",
+       376.0
+      ],
+      [
+       "2026-11-25",
+       393.0
+      ],
+      [
+       "2026-11-26",
+       406.0
+      ],
+      [
+       "2026-11-27",
+       418.0
+      ],
+      [
+       "2026-11-28",
+       439.0
+      ],
+      [
+       "2026-11-29",
+       462.0
+      ],
+      [
+       "2026-11-30",
+       499.0
+      ],
+      [
+       "2026-12-01",
+       520.0
+      ],
+      [
+       "2026-12-02",
+       549.0
+      ],
+      [
+       "2026-12-03",
+       592.0
+      ],
+      [
+       "2026-12-04",
+       636.0
+      ],
+      [
+       "2026-12-05",
+       667.0
+      ]
+     ]
+    },
+    {
+     "sleutel": "Click Joints|dortus.com|pagina",
+     "product": "Click Joints",
+     "platform": "dortus.com",
+     "maat": "bezoekers per dag",
+     "waarde": "11",
+     "gisteren": "",
+     "stand": "",
+     "bron": "bezoekers per dag op deze pagina van dortus.com (Amami), uit scorebord-data.csv",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-04",
+     "reeks": [
+      [
+       "2026-11-16",
+       2.0
+      ],
+      [
+       "2026-11-17",
+       3.0
+      ],
+      [
+       "2026-11-18",
+       31.0
+      ],
+      [
+       "2026-11-19",
+       10.0
+      ],
+      [
+       "2026-11-20",
+       4.0
+      ],
+      [
+       "2026-11-21",
+       5.0
+      ],
+      [
+       "2026-11-22",
+       4.0
+      ],
+      [
+       "2026-11-23",
+       3.0
+      ],
+      [
+       "2026-11-24",
+       3.0
+      ],
+      [
+       "2026-11-25",
+       0.0
+      ],
+      [
+       "2026-11-26",
+       6.0
+      ],
+      [
+       "2026-11-27",
+       2.0
+      ],
+      [
+       "2026-11-28",
+       13.0
+      ],
+      [
+       "2026-11-29",
+       5.0
+      ],
+      [
+       "2026-11-30",
+       29.0
+      ],
+      [
+       "2026-12-01",
+       10.0
+      ],
+      [
+       "2026-12-02",
+       8.0
+      ],
+      [
+       "2026-12-03",
+       31.0
+      ],
+      [
+       "2026-12-04",
+       11.0
+      ]
+     ]
+    }
+   ],
+   "mappen": [
+    "platformen/blender",
+    "producten/blender-gewrichten"
+   ],
+   "keuringen": [
+    {
+     "pad": "platformen/blender/keuring/2026-11-19-superhive-pakket-daan.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/blender/keuring/2026-11-19-superhive-pakket-daan.md",
+     "kop": "Keuring Superhive-pakket Click Joints Pro",
+     "akkoord": "Superhive-pakket Click Joints Pro op 4cffa33, mits de tag print in place eruit gaat (zie moet 1; daarna geen nieuwe keuring nodig)",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "b31389c",
+     "tijd": "2026-12-05T16:58+01:00",
+     "wie": "Keurder",
+     "wat": "Automatische keuring blender-gewrichten"
+    },
+    {
+     "hash": "48a86f0",
+     "tijd": "2026-12-05T16:57+01:00",
+     "wie": "Daan",
+     "wat": "keuring #942 leverkit proef A (nee, 4 moet), S6 ItsGuusy ja (#941)"
+    },
+    {
+     "hash": "9ee064e",
+     "tijd": "2026-12-05T16:54+01:00",
+     "wie": "Keurder",
+     "wat": "Automatische keuring blender-gewrichten"
+    },
+    {
+     "hash": "a2ab137",
+     "tijd": "2026-12-05T16:53+01:00",
+     "wie": "Bram",
+     "wat": "leverscript proef A, VRoid-avatar naar printkit-zip (#932)"
+    },
+    {
+     "hash": "ce1af49",
+     "tijd": "2026-12-05T16:25+01:00",
+     "wie": "Keurder",
+     "wat": "Keuring Lotte #940 (Cuts-video lang ja, Short nee) en #939 (Click Cuts 1.1.17 nakeuring ja)"
+    },
+    {
+     "hash": "f8b2c3f",
+     "tijd": "2026-12-05T15:23+01:00",
+     "wie": "Keurder",
+     "wat": "Click Joints Pro 4.2-zin, ja"
+    }
+   ]
+  },
+  {
+   "id": "bison-flex",
+   "naam": "Bison & Flex",
+   "kort": "Bison & Flex",
+   "wat": "Betaalde JetBrains-plugin voor Bison- en Flex-bestanden, $19 per jaar na 30 dagen proef.",
+   "soort": "product",
+   "voor": "Dortus",
+   "platform": "JetBrains Marketplace",
+   "status": {
+    "woord": "live",
+    "kleur": "op-koers",
+    "zin": "Openbaar sinds 17 nov met prijs. Rode week-test verklaard door Olaf (23 nov): de EAP 263.8311.30 is een bugfix-EAP die een licentie vraagt; Plugin Verifier ertegen groen, vaste versie e2e groen (GEZIEN runs 45105452508, 45105565016). Chris keurt. Plug-in zelf niet geraakt, verkoop niet in gevaar."
+   },
+   "eigenaar": "Chris",
+   "agents": [
+    "Chris"
+   ],
+   "kans": {
+    "tekst": "laag",
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 15 (Bison & Flex, Rollwright en Garmin samen): laag. Laten lopen, geen extra werk.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "prognose": {
+    "laag": 0,
+    "hoog": 80,
+    "samen": true,
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 15: €0 tot €80 voor Bison & Flex, Rollwright en Ebb (Garmin) samen.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "2026.1.2 live (JetBrains approve en listed, GEZIEN 23 nov 16:59 NL). Niets meer; alleen bij een melding.",
+   "deadline": null,
+   "thijs": [],
+   "risico": "Kleine markt; zonder bereik blijft het bij een handvol downloads.",
+   "laatste_update": {
+    "datum": "2026-11-23 19:45",
+    "door": "hoofdchat"
+   },
+   "links": [
+    {
+     "naam": "Winkel",
+     "url": "https://plugins.jetbrains.com/plugin/35901-bison--flex"
+    },
+    {
+     "naam": "Map",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/producten/jetbrains-bison-flex"
+    }
+   ],
+   "cijfers": [
+    {
+     "sleutel": "Bison & Flex|JetBrains|downloads",
+     "product": "Bison & Flex",
+     "platform": "JetBrains",
+     "maat": "downloads",
+     "waarde": "66",
+     "gisteren": "65",
+     "stand": "in keuring, freemium",
+     "bron": "plugins.jetbrains.com API",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-16",
+       1.0
+      ],
+      [
+       "2026-11-17",
+       1.0
+      ],
+      [
+       "2026-11-18",
+       6.0
+      ],
+      [
+       "2026-11-19",
+       12.0
+      ],
+      [
+       "2026-11-20",
+       16.0
+      ],
+      [
+       "2026-11-21",
+       16.0
+      ],
+      [
+       "2026-11-22",
+       19.0
+      ],
+      [
+       "2026-11-23",
+       22.0
+      ],
+      [
+       "2026-11-24",
+       32.0
+      ],
+      [
+       "2026-11-25",
+       39.0
+      ],
+      [
+       "2026-11-26",
+       40.0
+      ],
+      [
+       "2026-11-27",
+       40.0
+      ],
+      [
+       "2026-11-28",
+       40.0
+      ],
+      [
+       "2026-11-29",
+       42.0
+      ],
+      [
+       "2026-11-30",
+       46.0
+      ],
+      [
+       "2026-12-01",
+       52.0
+      ],
+      [
+       "2026-12-02",
+       52.0
+      ],
+      [
+       "2026-12-03",
+       63.0
+      ],
+      [
+       "2026-12-04",
+       65.0
+      ],
+      [
+       "2026-12-05",
+       66.0
+      ]
+     ]
+    },
+    {
+     "sleutel": "Bison & Flex|JetBrains|beoordelingen",
+     "product": "Bison & Flex",
+     "platform": "JetBrains",
+     "maat": "beoordelingen",
+     "waarde": "0",
+     "gisteren": "0",
+     "stand": "",
+     "bron": "plugins.jetbrains.com API",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-16",
+       0.0
+      ],
+      [
+       "2026-11-17",
+       0.0
+      ],
+      [
+       "2026-11-18",
+       0.0
+      ],
+      [
+       "2026-11-19",
+       0.0
+      ],
+      [
+       "2026-11-20",
+       0.0
+      ],
+      [
+       "2026-11-21",
+       0.0
+      ],
+      [
+       "2026-11-22",
+       0.0
+      ],
+      [
+       "2026-11-23",
+       0.0
+      ],
+      [
+       "2026-11-24",
+       0.0
+      ],
+      [
+       "2026-11-25",
+       0.0
+      ],
+      [
+       "2026-11-26",
+       0.0
+      ],
+      [
+       "2026-11-27",
+       0.0
+      ],
+      [
+       "2026-11-28",
+       0.0
+      ],
+      [
+       "2026-11-29",
+       0.0
+      ],
+      [
+       "2026-11-30",
+       0.0
+      ],
+      [
+       "2026-12-01",
+       0.0
+      ],
+      [
+       "2026-12-02",
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.0
+      ],
+      [
+       "2026-12-05",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "mappen": [
+    "producten/jetbrains-bison-flex",
+    "platformen/jetbrains"
+   ],
+   "keuringen": [],
+   "recent": [
+    {
+     "hash": "26b52ec",
+     "tijd": "2026-11-24T05:19+01:00",
+     "wie": "Keurder",
+     "wat": "Automatische keuring jetbrains-bison-flex"
+    },
+    {
+     "hash": "d717843",
+     "tijd": "2026-11-24T05:18+01:00",
+     "wie": "Ploeg",
+     "wat": "Bison & Flex: bekende platformfouten in architectuur.md (kan Chris); logboek Olaf"
+    },
+    {
+     "hash": "a985e94",
+     "tijd": "2026-11-24T03:45+01:00",
+     "wie": "Keurder",
+     "wat": "Automatische keuring jetbrains-bison-flex"
+    },
+    {
+     "hash": "04bc44c",
+     "tijd": "2026-11-24T03:44+01:00",
+     "wie": "Chris",
+     "wat": "platformfout-filter breder (is not a child + OccurenceNavigatorSupport) naar main, e2e groen run 45311451884"
+    },
+    {
+     "hash": "5c2df5f",
+     "tijd": "2026-11-24T03:19+01:00",
+     "wie": "Keurder",
+     "wat": "Automatische keuring jetbrains-bison-flex"
+    },
+    {
+     "hash": "b8a1f9d",
+     "tijd": "2026-11-24T03:18+01:00",
+     "wie": "Ploeg",
+     "wat": "e2e Bison & Flex: platformfout ook bij Previous Conflict (argument is not a child), vierde unittest"
+    }
+   ]
+  },
+  {
+   "id": "rollwright",
+   "naam": "Rollwright",
+   "kort": "Rollwright",
+   "wat": "Dobbelsteen-plugin voor Obsidian.",
+   "soort": "product",
+   "voor": "Dortus",
+   "platform": "Obsidian",
+   "status": {
+    "woord": "geparkeerd",
+    "kleur": "stil",
+    "zin": "Live, alleen bugs oplossen; 0 verkopen."
+   },
+   "eigenaar": "Olaf",
+   "agents": [],
+   "kans": {
+    "tekst": "laag",
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 15: laag.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "prognose": {
+    "laag": 0,
+    "hoog": 80,
+    "samen": true,
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 15: €0 tot €80 voor Bison & Flex, Rollwright en Ebb (Garmin) samen.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "Niets; alleen als er een melding komt.",
+   "deadline": null,
+   "thijs": [],
+   "risico": "Geen.",
+   "laatste_update": {
+    "datum": "2026-11-19 12:22",
+    "door": "bouwer dashboard"
+   },
+   "links": [
+    {
+     "naam": "Winkel",
+     "url": "https://obsidian.md/plugins?id=rollwright"
+    },
+    {
+     "naam": "Pagina",
+     "url": "https://dortus.com/rollwright/"
+    },
+    {
+     "naam": "Map",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/producten/obsidian-rollwright"
+    }
+   ],
+   "cijfers": [
+    {
+     "sleutel": "Rollwright|Obsidian|downloads",
+     "product": "Rollwright",
+     "platform": "Obsidian",
+     "maat": "downloads",
+     "waarde": "91",
+     "gisteren": "87",
+     "stand": "community-plugin-stats.json",
+     "bron": "obsidian-releases community-plugin-stats.json",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-16",
+       41.0
+      ],
+      [
+       "2026-11-17",
+       44.0
+      ],
+      [
+       "2026-11-18",
+       45.0
+      ],
+      [
+       "2026-11-19",
+       47.0
+      ],
+      [
+       "2026-11-20",
+       50.0
+      ],
+      [
+       "2026-11-21",
+       50.0
+      ],
+      [
+       "2026-11-22",
+       50.0
+      ],
+      [
+       "2026-11-23",
+       52.0
+      ],
+      [
+       "2026-11-24",
+       52.0
+      ],
+      [
+       "2026-11-25",
+       52.0
+      ],
+      [
+       "2026-11-26",
+       52.0
+      ],
+      [
+       "2026-11-27",
+       56.0
+      ],
+      [
+       "2026-11-28",
+       57.0
+      ],
+      [
+       "2026-11-29",
+       58.0
+      ],
+      [
+       "2026-11-30",
+       59.0
+      ],
+      [
+       "2026-12-01",
+       60.0
+      ],
+      [
+       "2026-12-02",
+       61.0
+      ],
+      [
+       "2026-12-03",
+       71.0
+      ],
+      [
+       "2026-12-04",
+       87.0
+      ],
+      [
+       "2026-12-05",
+       91.0
+      ]
+     ]
+    }
+   ],
+   "mappen": [
+    "producten/obsidian-rollwright",
+    "platformen/obsidian"
+   ],
+   "keuringen": [],
+   "recent": [
+    {
+     "hash": "c15ff03",
+     "tijd": "2026-11-23T16:56+01:00",
+     "wie": "Ploeg",
+     "wat": "Splitser merk: beeld in elkaar (samen), cover minder ver uiteen, kleuren voet"
+    }
+   ]
+  },
+  {
+   "id": "ebb",
+   "naam": "Ebb",
+   "kort": "Ebb",
+   "wat": "Betaalde ademhalingsapp voor Garmin-horloges ($2,99).",
+   "soort": "product",
+   "voor": "Dortus",
+   "platform": "Garmin Connect IQ",
+   "status": {
+    "woord": "marketing",
+    "kleur": "op-koers",
+    "zin": "Live voor $2,99, 1+ downloads (GEZIEN 23 nov). Nieuwe titels gaven hogere zoekplekken (breathwork 33 naar 7); de 20 gekeurde teksten in 10 talen wachten op plakken."
+   },
+   "eigenaar": "hoofdchat",
+   "agents": [],
+   "kans": {
+    "tekst": "laag",
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 15: laag. Laten lopen, geen extra werk.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "prognose": {
+    "laag": 0,
+    "hoog": 80,
+    "samen": true,
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 15: €0 tot €80 voor Bison & Flex, Rollwright en Ebb (Garmin) samen.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "Ebb 1.0.2 (meer horloges) vervalt (besluit 24 nov 10:45: klein geld, Gijs draait niet). Wel: de 20 gekeurde talen plakken in Chrome door de hoofdchat; TikTok Ebb vandaag 18:00.",
+   "deadline": {
+    "datum": "2026-11-24",
+    "wat": "Eerste Ebb-TikTok (18:00)"
+   },
+   "thijs": [],
+   "risico": "Geen.",
+   "laatste_update": "2026-11-24 10:45",
+   "links": [
+    {
+     "naam": "Status Garmin",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/garmin/status.md"
+    }
+   ],
+   "cijfers": [
+    {
+     "sleutel": "Ebb|Garmin|downloads",
+     "product": "Ebb",
+     "platform": "Garmin",
+     "maat": "downloads",
+     "waarde": "1",
+     "gisteren": "1",
+     "stand": "app, $2.99 USD, versie 1.0.1",
+     "bron": "apps.garmin.com winkel-API",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-16",
+       0.0
+      ],
+      [
+       "2026-11-17",
+       0.0
+      ],
+      [
+       "2026-11-18",
+       1.0
+      ],
+      [
+       "2026-11-19",
+       1.0
+      ],
+      [
+       "2026-11-20",
+       1.0
+      ],
+      [
+       "2026-11-21",
+       1.0
+      ],
+      [
+       "2026-11-22",
+       1.0
+      ],
+      [
+       "2026-11-23",
+       1.0
+      ],
+      [
+       "2026-11-24",
+       1.0
+      ],
+      [
+       "2026-11-25",
+       1.0
+      ],
+      [
+       "2026-11-26",
+       1.0
+      ],
+      [
+       "2026-11-27",
+       1.0
+      ],
+      [
+       "2026-11-28",
+       1.0
+      ],
+      [
+       "2026-11-29",
+       1.0
+      ],
+      [
+       "2026-11-30",
+       1.0
+      ],
+      [
+       "2026-12-01",
+       1.0
+      ],
+      [
+       "2026-12-02",
+       1.0
+      ],
+      [
+       "2026-12-03",
+       1.0
+      ],
+      [
+       "2026-12-04",
+       1.0
+      ],
+      [
+       "2026-12-05",
+       1.0
+      ]
+     ]
+    },
+    {
+     "sleutel": "Ebb|Garmin|beoordelingen",
+     "product": "Ebb",
+     "platform": "Garmin",
+     "maat": "beoordelingen",
+     "waarde": "0",
+     "gisteren": "0",
+     "stand": "",
+     "bron": "apps.garmin.com winkel-API",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-16",
+       0.0
+      ],
+      [
+       "2026-11-17",
+       0.0
+      ],
+      [
+       "2026-11-18",
+       0.0
+      ],
+      [
+       "2026-11-19",
+       0.0
+      ],
+      [
+       "2026-11-20",
+       0.0
+      ],
+      [
+       "2026-11-21",
+       0.0
+      ],
+      [
+       "2026-11-22",
+       0.0
+      ],
+      [
+       "2026-11-23",
+       0.0
+      ],
+      [
+       "2026-11-24",
+       0.0
+      ],
+      [
+       "2026-11-25",
+       0.0
+      ],
+      [
+       "2026-11-26",
+       0.0
+      ],
+      [
+       "2026-11-27",
+       0.0
+      ],
+      [
+       "2026-11-28",
+       0.0
+      ],
+      [
+       "2026-11-29",
+       0.0
+      ],
+      [
+       "2026-11-30",
+       0.0
+      ],
+      [
+       "2026-12-01",
+       0.0
+      ],
+      [
+       "2026-12-02",
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.0
+      ],
+      [
+       "2026-12-05",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "mappen": [
+    "producten/garmin-adem"
+   ],
+   "keuringen": [],
+   "bijgewerkt": {
+    "datum": "2026-11-23",
+    "door": "Garmin-ronde"
+   },
+   "recent": [
+    {
+     "hash": "f18ffa5",
+     "tijd": "2026-11-25T14:59+01:00",
+     "wie": "Daan",
+     "wat": "keuringen #78 ja, #81 ja, #82 nee (paneelregel), #83 nee (Rig found nog niet gezien), #80 nee (vlam), #71 blinde test ronde 2"
+    },
+    {
+     "hash": "16769eb",
+     "tijd": "2026-11-25T12:59+01:00",
+     "wie": "Daan",
+     "wat": "keuringen #68 nee, #72 ja, #74 ja, #77 ja, #71 nee (zin niet waar) plus blinde test ebb-short-dieren"
+    },
+    {
+     "hash": "c15ff03",
+     "tijd": "2026-11-23T16:56+01:00",
+     "wie": "Ploeg",
+     "wat": "Splitser merk: beeld in elkaar (samen), cover minder ver uiteen, kleuren voet"
+    }
+   ]
+  },
+  {
+   "id": "blender-splitser",
+   "naam": "Click Cuts (splitser)",
+   "kort": "Click Cuts",
+   "wat": "Tweede betaalde Blender-add-on: een model dat te groot is voor de printer in stukken snijden, met pennen of klikverbinders die passen. Doel: beter dan CatPin en Cleave.",
+   "soort": "product",
+   "voor": "Dortus",
+   "platform": "Superhive en Gumroad (gepland)",
+   "status": {
+    "woord": "bouwen",
+    "kleur": "op-koers",
+    "zin": "Kandidaat gekeurd, winkeltekst groen (Keurder, 065f7d7). Productbouwer run 10: tijdschatting per Blender-versie, kan-punten af; 4.2 is trager (1M ±106 s in CI, GEZIEN) en geeft 1 fout op 1M vlakken (5.3 schoon)."
+   },
+   "eigenaar": "Productbouwer",
+   "agents": [
+    "Productbouwer",
+    "merk-agent",
+    "keurder kern",
+    "hoofdchat"
+   ],
+   "kans": {
+    "tekst": "onbekend",
+    "label": "GOK",
+    "reden": "Nog geen keuring van kans of prognose; concurrentie.md is gekeurd, de omzet daarin is een scenario.",
+    "bron": "producten/blender-splitser/concurrentie.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/producten/blender-splitser/concurrentie.md"
+   },
+   "volgende_stap": "Daan keurt run 10; Chris zet de 4.2-zin op 'about 3 minutes'; Productbouwer herstelt de 4.2-fout; vaste zip do 27 nov.",
+   "thijs": [],
+   "laatste_update": "2026-11-24 10:45",
+   "links": [],
+   "cijfers": [],
+   "keuringen": [],
+   "recent": []
+  },
+  {
+   "id": "roep",
+   "naam": "Roep, de marketing-tak",
+   "kort": "Roep",
+   "wat": "Twee agents die zelf filmpjes maken, keuren en plaatsen op TikTok en YouTube om Click Joints Pro te verkopen.",
+   "soort": "geldroute",
+   "voor": "Dortus",
+   "platform": "TikTok en YouTube (via Metricool)",
+   "status": {
+    "woord": "draait",
+    "kleur": "op-koers",
+    "zin": "Maker draaide 22 nov 20:15: lange video 2 en TikTok 90/135 live (GEZIEN), twee lange zoekvideo's ingepland op 1 en 3 dec. Quotum november 14/20 (GEZIEN)."
+   },
+   "eigenaar": "hoofdchat",
+   "agents": [
+    "Roep",
+    "Chris",
+    "Daan"
+   ],
+   "kans": {
+    "tekst": "nog geen schatting",
+    "label": "GOK",
+    "reden": "De keuring van de marketing-tak geeft geen kans in procenten.",
+    "bron": "platformen/ideeen/marketing-tak-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/marketing-tak-2026-11-19/KEURING.md"
+   },
+   "prognose": {
+    "tekst": "nog geen schatting voor 12 weken",
+    "label": "GOK",
+    "reden": "Keuring marketing-tak, moet 6: tientallen dollars in de eerste weken, tenzij één post groot gaat. Het geld telt mee bij Click Joints Pro.",
+    "bron": "platformen/ideeen/marketing-tak-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/marketing-tak-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "Shorts knie hook A (25 nov) en B (27 nov) groen door Daan; Fit test hook A/B wachten op release Regisseur. De hoofdchat beslist oranje en kijkt mee via het dagrapport.",
+   "deadline": {
+    "datum": "2026-12-01",
+    "wat": "Stopregel: een video boven 1.000 weergaven, anders andere vorm"
+   },
+   "thijs": [],
+   "risico": "Er is nog geen klikbare weg van post naar verkoop: TikTok heeft geen bio-link (KvK-verificatie), alleen lange YouTube-video's met link.",
+   "laatste_update": "2026-11-23",
+   "links": [
+    {
+     "naam": "Keuring tak",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/marketing-tak-2026-11-19/KEURING.md"
+    },
+    {
+     "naam": "Regels",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/marketing/REGELS.md"
+    },
+    {
+     "naam": "Dagrapport",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/marketing/dagrapport.md"
+    },
+    {
+     "naam": "Map",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/marketing"
+    }
+   ],
+   "cijfers": [
+    {
+     "sleutel": "YouTube @Dortusapps|YouTube|weergaven (RSS)",
+     "product": "YouTube @Dortusapps",
+     "platform": "YouTube",
+     "maat": "weergaven (RSS)",
+     "waarde": "8446",
+     "gisteren": "9199",
+     "stand": "15 filmpjes in de RSS (alleen de nieuwste openbare, max 15)",
+     "bron": "youtube.com/feeds/videos.xml (RSS)",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-18",
+       56.0
+      ],
+      [
+       "2026-11-19",
+       77.0
+      ],
+      [
+       "2026-11-20",
+       1299.0
+      ],
+      [
+       "2026-11-21",
+       2604.0
+      ],
+      [
+       "2026-11-22",
+       2651.0
+      ],
+      [
+       "2026-11-23",
+       5133.0
+      ],
+      [
+       "2026-11-24",
+       7215.0
+      ],
+      [
+       "2026-11-25",
+       7629.0
+      ],
+      [
+       "2026-11-26",
+       7747.0
+      ],
+      [
+       "2026-11-27",
+       7814.0
+      ],
+      [
+       "2026-11-28",
+       7872.0
+      ],
+      [
+       "2026-11-29",
+       9219.0
+      ],
+      [
+       "2026-11-30",
+       9799.0
+      ],
+      [
+       "2026-12-01",
+       9947.0
+      ],
+      [
+       "2026-12-02",
+       11262.0
+      ],
+      [
+       "2026-12-03",
+       10361.0
+      ],
+      [
+       "2026-12-04",
+       9199.0
+      ],
+      [
+       "2026-12-05",
+       8446.0
+      ]
+     ]
+    },
+    {
+     "sleutel": "Kit (alle)|Kit|abonnees",
+     "product": "Kit (alle)",
+     "platform": "Kit",
+     "maat": "abonnees",
+     "waarde": "0",
+     "gisteren": "0",
+     "stand": "actief, alle tags samen",
+     "bron": "Kit API (leessleutel), alleen aantallen",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-18",
+       0.0
+      ],
+      [
+       "2026-11-19",
+       0.0
+      ],
+      [
+       "2026-11-20",
+       0.0
+      ],
+      [
+       "2026-11-21",
+       0.0
+      ],
+      [
+       "2026-11-22",
+       0.0
+      ],
+      [
+       "2026-11-23",
+       0.0
+      ],
+      [
+       "2026-11-24",
+       0.0
+      ],
+      [
+       "2026-11-25",
+       0.0
+      ],
+      [
+       "2026-11-26",
+       0.0
+      ],
+      [
+       "2026-11-27",
+       0.0
+      ],
+      [
+       "2026-11-28",
+       0.0
+      ],
+      [
+       "2026-11-29",
+       0.0
+      ],
+      [
+       "2026-11-30",
+       0.0
+      ],
+      [
+       "2026-12-01",
+       0.0
+      ],
+      [
+       "2026-12-02",
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.0
+      ],
+      [
+       "2026-12-05",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "mappen": [
+    "marketing"
+   ],
+   "keuringen": [
+    {
+     "pad": "marketing/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/marketing/KEURING.md",
+     "kop": "Herkeuring",
+     "akkoord": "(alle 7 moet-punten zijn weg; niets nieuws onveiligs gevonden; twee kleine kan-punten hieronder)",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    },
+    {
+     "pad": "platformen/ideeen/marketing-tak-2026-11-19/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/marketing-tak-2026-11-19/KEURING.md",
+     "kop": "Keuring marketing-tak (nachtonderzoek A en B)",
+     "akkoord": "(de kern is goed en kan morgen starten, maar met de 6 moet-punten hieronder rechtgezet; het voorstel onderaan doet dat al)",
+     "oordeel": "nee",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "863b5d6",
+     "tijd": "2026-12-05T14:00+01:00",
+     "wie": "Hoofdchat",
+     "wat": "avatar-Short ook naar TikTok zo 6 dec 18:00 (kaart voor Roep)"
+    },
+    {
+     "hash": "53fdab3",
+     "tijd": "2026-12-05T13:46+01:00",
+     "wie": "Hoofdchat",
+     "wat": "avatar-Short live op YouTube (6-5rpiggTlg) met vastgezette introprijs"
+    },
+    {
+     "hash": "576db6d",
+     "tijd": "2026-12-05T11:58+01:00",
+     "wie": "Ploeg",
+     "wat": "Avatar-Short r6: pose van opzij, ringen per gewricht, nieuw eerste beeld (#864, keuring #912)"
+    },
+    {
+     "hash": "9f3d1bd",
+     "tijd": "2026-12-05T10:41+01:00",
+     "wie": "Ploeg",
+     "wat": "Avatar-Short stemversie r5: echte opname Pro 1.2.15 op de stem van Max, 43,3 s, 30 fps, geluid GOED (#864)"
+    },
+    {
+     "hash": "7b1072a",
+     "tijd": "2026-12-04T20:16+01:00",
+     "wie": "Roep",
+     "wat": "3 TikTok-hooks ingepland (15 t/m 17 dec), TikTok 4 dec teruggelezen, dagrapport"
+    },
+    {
+     "hash": "7f7b5f4",
+     "tijd": "2026-12-04T19:18+01:00",
+     "wie": "Ploeg",
+     "wat": "Regisseur 67 (#864): VRoid-avatar echt opgenomen, knie buigt naar voren (Bram #872), concept niet aangeboden; hond-knie klaar om te plaatsen (#863)"
+    }
+   ]
+  },
+  {
+   "id": "hats",
+   "naam": "Hats of the Fallen",
+   "kort": "Hats of the Fallen",
+   "wat": "Ons bureaubladspel voor Steam: Gloop eet helden en stapelt hun hoeden.",
+   "soort": "product",
+   "voor": "Dortus",
+   "platform": "Steam",
+   "status": {
+    "woord": "risico",
+    "kleur": "risico",
+    "zin": "Spel bevriest vanavond 20:00 voor de speeltest van za 21 nov; de Steam-app kan niet worden aangemaakt tot Valve de ID-controle goedkeurt (tot ±eind januari)."
+   },
+   "eigenaar": "Olaf",
+   "agents": [
+    "Olaf",
+    "Bram",
+    "Sanne",
+    "Daan",
+    "Iris"
+   ],
+   "kans": {
+    "laag": 0,
+    "hoog": 0,
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 16: nul kans op geld vóór 11 feb. Blijft het grote geld op een jaar.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "prognose": {
+    "laag": 0,
+    "verwacht": 0,
+    "hoog": 0,
+    "label": "GOK",
+    "reden": "Keurder snel-geld, route 16: €0 in 12 weken; demo 4 jan, Next Fest 14 tot 18 jan.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "Speeltest za 21 nov door Thijs; Steam-paginaconcept is gekeurd (Iris akkoord ja 21 nov) en wacht op ja van Thijs op de tekst; alle zes schermen staan klaar in schermen-steam (Iris akkoord, Sanne 22 nov); daarna trailer, indienen vr 27 nov.",
+   "deadline": {
+    "datum": "2026-11-21",
+    "wat": "Speeltest"
+   },
+   "thijs": [
+    {
+     "doen": "Speeltest: de build spelen en zeggen of het leuk is (link komt vr 20 nov).",
+     "voor": "2026-11-21"
+    },
+    {
+     "doen": "Insider Gaming 'New Year, New Games 2027' inzenden (±10 min).",
+     "voor": "2026-11-25"
+    }
+   ],
+   "risico": "Valve keurt de ID-controle pas ±eind januari; zonder app geen winkelpagina. Iris gaf aandacht een 6.",
+   "laatste_update": {
+    "datum": "2026-11-21 18:45",
+    "door": "hoofdchat"
+   },
+   "links": [
+    {
+     "naam": "Speeltest",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/steam/speeltest-21-nov.md"
+    },
+    {
+     "naam": "Plan B ID-controle",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/steam/plan-b-id-controle.md"
+    },
+    {
+     "naam": "Keuringen",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/platformen/steam/keuring"
+    },
+    {
+     "naam": "Map",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/platformen/steam"
+    }
+   ],
+   "cijfers": [
+    {
+     "sleutel": "Hats of the Fallen|Discord|leden",
+     "product": "Hats of the Fallen",
+     "platform": "Discord",
+     "maat": "leden",
+     "waarde": "2",
+     "gisteren": "2",
+     "stand": "server Hats of the Fallen",
+     "bron": "discord.com invite-API (with_counts)",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-18",
+       1.0
+      ],
+      [
+       "2026-11-19",
+       1.0
+      ],
+      [
+       "2026-11-20",
+       1.0
+      ],
+      [
+       "2026-11-21",
+       1.0
+      ],
+      [
+       "2026-11-22",
+       1.0
+      ],
+      [
+       "2026-11-23",
+       1.0
+      ],
+      [
+       "2026-11-24",
+       1.0
+      ],
+      [
+       "2026-11-25",
+       2.0
+      ],
+      [
+       "2026-11-26",
+       2.0
+      ],
+      [
+       "2026-11-27",
+       2.0
+      ],
+      [
+       "2026-11-28",
+       2.0
+      ],
+      [
+       "2026-11-29",
+       2.0
+      ],
+      [
+       "2026-11-30",
+       2.0
+      ],
+      [
+       "2026-12-01",
+       2.0
+      ],
+      [
+       "2026-12-02",
+       2.0
+      ],
+      [
+       "2026-12-03",
+       2.0
+      ],
+      [
+       "2026-12-04",
+       2.0
+      ],
+      [
+       "2026-12-05",
+       2.0
+      ]
+     ]
+    }
+   ],
+   "mappen": [
+    "producten/steam-hol",
+    "platformen/steam"
+   ],
+   "keuringen": [
+    {
+     "pad": "platformen/steam/keuring/2026-11-19-tags.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/steam/keuring/2026-11-19-tags.md",
+     "kop": "Keuring tags-voorstel Hats of the Fallen",
+     "akkoord": "(met kan-punten, geen moet)",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "5346b95",
+     "tijd": "2026-12-01T21:34+01:00",
+     "wie": "Keurder",
+     "wat": "Automatische keuring steam-hol"
+    },
+    {
+     "hash": "d2fcbdd",
+     "tijd": "2026-12-01T13:14+01:00",
+     "wie": "Olaf",
+     "wat": "klok in bureaubeeld onder notities gelijk aan 'Monday' (Daan #733 moet)"
+    },
+    {
+     "hash": "2de26f9",
+     "tijd": "2026-12-01T10:53+01:00",
+     "wie": "Ploeg",
+     "wat": "Hats #686: aarde tussen de kamers vol en akkertje in plaats van stippelvak (Daan #712 kan 2 en 4, proeftak 006ed894); bewijs, blinde test hats-hol2-aarde, keuring #743;…"
+    },
+    {
+     "hash": "d3b37a2",
+     "tijd": "2026-12-01T09:55+01:00",
+     "wie": "Ploeg",
+     "wat": "Hats #688 ronde 2: kamerkleuren uit elkaar (Daan #700 moet 1 en 2, proeftak 76f43f13), keuken terracotta, hoedenkamer paars, kleinste verschil 4 naar 22 in Lab; bewijs…"
+    },
+    {
+     "hash": "fb9a33e",
+     "tijd": "2026-12-01T07:33+01:00",
+     "wie": "Ploeg",
+     "wat": "Hats #716 ronde 3: zelfde spelbeeld onder een rustiger venster (notities, recept), blinde test opnieuw; ronde 2 NIET GESLAAGD 2,5 op het begrotingsvenster, figuren geen…"
+    },
+    {
+     "hash": "6523aab",
+     "tijd": "2026-12-01T07:26+01:00",
+     "wie": "Ploeg",
+     "wat": "Hats #716 ronde 2: figuren groter (hol2-proef a80190c0), bureaubeeld zonder zwarte balk, blinde test opnieuw; uitslag ronde 1 GESLAAGD met 'character size' als opmerking"
+    }
+   ]
+  },
+  {
+   "id": "gloop-garmin",
+   "naam": "Gloop's Hat Tower (Garmin)",
+   "kort": "Hat Tower Garmin",
+   "wat": "Gratis spelletje voor Garmin-horloges; de basis van het Reddit-dagspel.",
+   "soort": "product",
+   "voor": "Dortus",
+   "platform": "Garmin Connect IQ",
+   "status": {
+    "woord": "geparkeerd",
+    "kleur": "stil",
+    "zin": "Goedgekeurd en live sinds 17 nov; geen extra werk."
+   },
+   "eigenaar": "niemand",
+   "agents": [],
+   "kans": {
+    "laag": 0,
+    "hoog": 0,
+    "label": "GOK",
+    "reden": "Gratis spel zonder reclame of aankopen, dus geen inkomsten.",
+    "bron": "platformen/garmin/status.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/garmin/status.md"
+   },
+   "prognose": {
+    "laag": 0,
+    "verwacht": 0,
+    "hoog": 0,
+    "label": "GOK",
+    "reden": "Gratis spel: €0. De €0 tot €80 van route 15 in de keuring snel-geld hoort bij Ebb, Bison & Flex en Rollwright.",
+    "bron": "platformen/ideeen/snel-geld-2026-11-19/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/ideeen/snel-geld-2026-11-19/KEURING.md"
+   },
+   "volgende_stap": "Niets.",
+   "deadline": null,
+   "thijs": [],
+   "risico": "Geen.",
+   "laatste_update": {
+    "datum": "2026-11-19 12:22",
+    "door": "bouwer dashboard"
+   },
+   "links": [
+    {
+     "naam": "Status Garmin",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/platformen/garmin/status.md"
+    },
+    {
+     "naam": "Map",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/tree/main/ontwerp/garmin/gloop-spel"
+    }
+   ],
+   "cijfers": [
+    {
+     "sleutel": "Gloop's Hat Tower|Garmin|downloads",
+     "product": "Gloop's Hat Tower",
+     "platform": "Garmin",
+     "maat": "downloads",
+     "waarde": "10",
+     "gisteren": "10",
+     "stand": "app, gratis, versie 1.0.0",
+     "bron": "apps.garmin.com winkel-API",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-18",
+       10.0
+      ],
+      [
+       "2026-11-19",
+       10.0
+      ],
+      [
+       "2026-11-20",
+       10.0
+      ],
+      [
+       "2026-11-21",
+       10.0
+      ],
+      [
+       "2026-11-22",
+       10.0
+      ],
+      [
+       "2026-11-23",
+       10.0
+      ],
+      [
+       "2026-11-24",
+       10.0
+      ],
+      [
+       "2026-11-25",
+       10.0
+      ],
+      [
+       "2026-11-26",
+       10.0
+      ],
+      [
+       "2026-11-27",
+       10.0
+      ],
+      [
+       "2026-11-28",
+       10.0
+      ],
+      [
+       "2026-11-29",
+       10.0
+      ],
+      [
+       "2026-11-30",
+       10.0
+      ],
+      [
+       "2026-12-01",
+       10.0
+      ],
+      [
+       "2026-12-02",
+       10.0
+      ],
+      [
+       "2026-12-03",
+       10.0
+      ],
+      [
+       "2026-12-04",
+       10.0
+      ],
+      [
+       "2026-12-05",
+       10.0
+      ]
+     ]
+    },
+    {
+     "sleutel": "Gloop's Hat Tower|Garmin|beoordelingen",
+     "product": "Gloop's Hat Tower",
+     "platform": "Garmin",
+     "maat": "beoordelingen",
+     "waarde": "0",
+     "gisteren": "0",
+     "stand": "",
+     "bron": "apps.garmin.com winkel-API",
+     "label": "GEZIEN",
+     "gemeten": "2026-12-05T07:43+00:00",
+     "reeks": [
+      [
+       "2026-11-18",
+       0.0
+      ],
+      [
+       "2026-11-19",
+       0.0
+      ],
+      [
+       "2026-11-20",
+       0.0
+      ],
+      [
+       "2026-11-21",
+       0.0
+      ],
+      [
+       "2026-11-22",
+       0.0
+      ],
+      [
+       "2026-11-23",
+       0.0
+      ],
+      [
+       "2026-11-24",
+       0.0
+      ],
+      [
+       "2026-11-25",
+       0.0
+      ],
+      [
+       "2026-11-26",
+       0.0
+      ],
+      [
+       "2026-11-27",
+       0.0
+      ],
+      [
+       "2026-11-28",
+       0.0
+      ],
+      [
+       "2026-11-29",
+       0.0
+      ],
+      [
+       "2026-11-30",
+       0.0
+      ],
+      [
+       "2026-12-01",
+       0.0
+      ],
+      [
+       "2026-12-02",
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.0
+      ],
+      [
+       "2026-12-05",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "mappen": [
+    "platformen/garmin"
+   ],
+   "keuringen": [],
+   "recent": [
+    {
+     "hash": "ef154fe",
+     "tijd": "2026-11-25T00:11+01:00",
+     "wie": "Gijs",
+     "wat": "broncode van concurrenten en reviews, 5 verbeteringen voor Ebb, issues #27 en #28"
+    },
+    {
+     "hash": "769d52f",
+     "tijd": "2026-11-24T16:29+01:00",
+     "wie": "Daan",
+     "wat": "keuringen clip 2 (ja), persblad (ja), Pro 1.2.7 Shift (ja code), Calm (ja), Ebb Wim Hof (nee); berichten, logboek"
+    },
+    {
+     "hash": "b5f1bab",
+     "tijd": "2026-11-24T15:51+01:00",
+     "wie": "Chris",
+     "wat": "Ebb Wim Hof-zin en tag, Calm THE FULL EBB omhoog, keuring Daan gevraagd"
+    },
+    {
+     "hash": "e195d76",
+     "tijd": "2026-11-24T13:31+01:00",
+     "wie": "Daan",
+     "wat": "zes keuringen (1.2.6 robot-enkels, Click Cuts M1, Docs-tab, review-zin, Ebb, video guide), logboek"
+    },
+    {
+     "hash": "7b615c9",
+     "tijd": "2026-11-24T12:49+01:00",
+     "wie": "Chris",
+     "wat": "tijden rechtgezet (klok), logboek"
+    },
+    {
+     "hash": "9c05848",
+     "tijd": "2026-11-24T12:49+01:00",
+     "wie": "Chris",
+     "wat": "Ebb apnea-woorden en tags (en, de), keuring aan Daan, logboek"
+    }
+   ]
+  },
+  {
+   "id": "scanner",
+   "naam": "Koersverschil-scanner",
+   "kort": "Scanner",
+   "wat": "Meet een week lang of er prijsverschillen tussen cryptobeurzen zijn die na alle kosten overblijven. Alleen lezen, geen geld.",
+   "soort": "meetproject",
+   "voor": "Thijs-zelf",
+   "platform": "GitHub Actions",
+   "status": {
+    "woord": "meten",
+    "kleur": "op-koers",
+    "zin": "Derde herkeuring ja (Kraken 0,80%). Met €150 ±€0 per dag, met €2.000 tussen ±€0 en ±€5 (GOK, ±7 uur gemeten)."
+   },
+   "eigenaar": "hoofdchat",
+   "agents": [],
+   "kans": {
+    "tekst": "niet van toepassing",
+    "label": "GOK",
+    "reden": "Meetproject van Thijs zelf, los van Dortus; geen geld in het spel.",
+    "bron": "onderzoek/ai-handel/scanner/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/scanner/KEURING.md"
+   },
+   "prognose": {
+    "tekst": "€150: ±€0 per dag",
+    "label": "GOK",
+    "reden": "Simulatie op ±7 uur meetdata, Bitvavo-Kraken; minimumbedragen en terugschuifkosten eten de winst op.",
+    "bron": "onderzoek/ai-handel/scanner/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/scanner/KEURING.md"
+   },
+   "volgende_stap": "Weekrapport met de €150-lijn per bot op wo 26 nov; stoppen als er niets uit komt.",
+   "deadline": {
+    "datum": "2026-11-26",
+    "wat": "Weekrapport"
+   },
+   "thijs": [],
+   "risico": "Geen geld in het spel; alleen leesverzoeken.",
+   "laatste_update": {
+    "datum": "2026-11-19 17:50",
+    "door": "hoofdchat"
+   },
+   "links": [
+    {
+     "naam": "Uitleg",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/scanner/README.md"
+    },
+    {
+     "naam": "Keuring",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/scanner/KEURING.md"
+    }
+   ],
+   "cijfers": [],
+   "mappen": [
+    "onderzoek/ai-handel/scanner"
+   ],
+   "keuringen": [
+    {
+     "pad": "onderzoek/ai-handel/scanner/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/scanner/KEURING.md",
+     "kop": "Derde herkeuring",
+     "akkoord": "Het moet-punt over Kraken is goed opgelost, herreken is eerlijk en als GOK gelabeld, en de splitsing verandert niets. Er blijven twee kan-punten over.",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "c15ff03",
+     "tijd": "2026-11-23T16:56+01:00",
+     "wie": "Ploeg",
+     "wat": "Splitser merk: beeld in elkaar (samen), cover minder ver uiteen, kleuren voet"
+    }
+   ]
+  },
+  {
+   "id": "schaduwbot",
+   "naam": "Schaduwbot Polymarket",
+   "kort": "Schaduwbot",
+   "wat": "Doet alsof hij orders laat staan in temperatuurmarkten en meet wat dat zou opleveren. Geen account, geen geld.",
+   "soort": "meetproject",
+   "voor": "Thijs-zelf",
+   "platform": "GitHub Actions",
+   "status": {
+    "woord": "meten",
+    "kleur": "op-koers",
+    "zin": "Herkeuring ja; meet nu, data op de tak ai-handel-data."
+   },
+   "eigenaar": "hoofdchat",
+   "agents": [],
+   "kans": {
+    "tekst": "niet van toepassing",
+    "label": "GOK",
+    "reden": "Meetproject van Thijs zelf, los van Dortus; geen geld in het spel.",
+    "bron": "onderzoek/ai-handel/schaduwbot/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/schaduwbot/KEURING.md"
+   },
+   "prognose": {
+    "tekst": "€150: -$0,83 tot +$4,23 per dag",
+    "label": "GOK",
+    "reden": "Dag 1, opschaling met minimale ordergrootte; verlies -2,55% per gevulde dollar.",
+    "bron": "onderzoek/ai-handel/schaduwbot/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/schaduwbot/KEURING.md"
+   },
+   "volgende_stap": "Eerste uitslagen za 21 nov; na 2 weken (do 3 dec) de beslisregel uit de README.",
+   "deadline": {
+    "datum": "2026-11-21",
+    "wat": "Eerste uitslagen"
+   },
+   "thijs": [],
+   "risico": "Geen geld in het spel; alleen leesverzoeken.",
+   "laatste_update": {
+    "datum": "2026-11-19 17:50",
+    "door": "hoofdchat"
+   },
+   "links": [
+    {
+     "naam": "Uitleg",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/schaduwbot/README.md"
+    },
+    {
+     "naam": "Keuring",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/schaduwbot/KEURING.md"
+    }
+   ],
+   "cijfers": [],
+   "mappen": [
+    "onderzoek/ai-handel/schaduwbot"
+   ],
+   "keuringen": [
+    {
+     "pad": "onderzoek/ai-handel/schaduwbot/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/schaduwbot/KEURING.md",
+     "kop": "Herkeuring",
+     "akkoord": "Het moet-punt is opgelost; de opschaling is nu eerlijk binnen wat 32 minuten data kan zeggen.",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "c15ff03",
+     "tijd": "2026-11-23T16:56+01:00",
+     "wie": "Ploeg",
+     "wat": "Splitser merk: beeld in elkaar (samen), cover minder ver uiteen, kleuren voet"
+    }
+   ]
+  },
+  {
+   "id": "driehoek",
+   "naam": "Driehoek-meter",
+   "kort": "Driehoek",
+   "wat": "Meet of een rondje van drie wissels op één beurs (bijv. EUR>BTC>ETH>EUR) na kosten winst geeft, op 8 beurzen. Alleen lezen, geen geld.",
+   "soort": "meetproject",
+   "voor": "Thijs-zelf",
+   "platform": "GitHub Actions",
+   "status": {
+    "woord": "meten",
+    "kleur": "op-koers",
+    "zin": "Tweede herkeuring ja; meet sinds 19 nov, data op ai-handel-data/driehoek."
+   },
+   "eigenaar": "hoofdchat",
+   "agents": [],
+   "kans": {
+    "tekst": "niet van toepassing",
+    "label": "GOK",
+    "reden": "Meetproject van Thijs zelf, los van Dortus; geen geld in het spel.",
+    "bron": "onderzoek/ai-handel/driehoek/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/driehoek/KEURING.md"
+   },
+   "prognose": {
+    "tekst": "€150: €0 per dag",
+    "label": "GOK",
+    "reden": "Na ±1 uur meten nog geen enkel rondje met €100 diepte dat 3 seconden bleef staan.",
+    "bron": "onderzoek/ai-handel/driehoek/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/driehoek/KEURING.md"
+   },
+   "volgende_stap": "Weekrapport met de €150-lijn per bot op wo 26 nov; stoppen als er niets uit komt.",
+   "deadline": {
+    "datum": "2026-11-26",
+    "wat": "Weekrapport"
+   },
+   "thijs": [],
+   "risico": "Geen geld in het spel; alleen leesverzoeken.",
+   "laatste_update": {
+    "datum": "2026-11-19 17:50",
+    "door": "hoofdchat"
+   },
+   "links": [
+    {
+     "naam": "Uitleg",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/driehoek/README.md"
+    },
+    {
+     "naam": "Keuring",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/driehoek/KEURING.md"
+    }
+   ],
+   "cijfers": [],
+   "mappen": [
+    "onderzoek/ai-handel/driehoek"
+   ],
+   "keuringen": [
+    {
+     "pad": "onderzoek/ai-handel/driehoek/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/driehoek/KEURING.md",
+     "kop": "Tweede herkeuring",
+     "akkoord": "Het moet-punt over samenvoegen is opgelost en de kan-punten zijn verwerkt.",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "c15ff03",
+     "tijd": "2026-11-23T16:56+01:00",
+     "wie": "Ploeg",
+     "wat": "Splitser merk: beeld in elkaar (samen), cover minder ver uiteen, kleuren voet"
+    }
+   ]
+  },
+  {
+   "id": "radar",
+   "naam": "Kansenradar",
+   "kort": "Radar",
+   "wat": "Kijkt naar nieuwe munten, funding-pieken op perps en stablecoins die van hun gewone prijs afwijken. Alleen lezen, geen geld.",
+   "soort": "meetproject",
+   "voor": "Thijs-zelf",
+   "platform": "GitHub Actions",
+   "status": {
+    "woord": "meten",
+    "kleur": "op-koers",
+    "zin": "Tweede herkeuring ja; meet sinds 19 nov, data op ai-handel-data/radar. Elke hoek rekent met een eigen pot."
+   },
+   "eigenaar": "hoofdchat",
+   "agents": [],
+   "kans": {
+    "tekst": "niet van toepassing",
+    "label": "GOK",
+    "reden": "Meetproject van Thijs zelf, los van Dortus; geen geld in het spel.",
+    "bron": "onderzoek/ai-handel/radar/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/radar/KEURING.md"
+   },
+   "prognose": {
+    "tekst": "€150: €0 per dag tot nu toe",
+    "label": "GOK",
+    "reden": "Eerste uren: geen moment dat je met één pot van €150 had kunnen pakken; funding-uitkomsten komen pas na verrekeningen.",
+    "bron": "onderzoek/ai-handel/radar/KEURING.md",
+    "bron_link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/radar/KEURING.md"
+   },
+   "volgende_stap": "Weekrapport met de €150-lijn per bot op wo 26 nov; stoppen als er niets uit komt.",
+   "deadline": {
+    "datum": "2026-11-26",
+    "wat": "Weekrapport"
+   },
+   "thijs": [],
+   "risico": "Geen geld in het spel; alleen leesverzoeken.",
+   "laatste_update": {
+    "datum": "2026-11-19 17:50",
+    "door": "hoofdchat"
+   },
+   "links": [
+    {
+     "naam": "Uitleg",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/radar/README.md"
+    },
+    {
+     "naam": "Keuring",
+     "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/radar/KEURING.md"
+    }
+   ],
+   "cijfers": [],
+   "mappen": [
+    "onderzoek/ai-handel/radar"
+   ],
+   "keuringen": [
+    {
+     "pad": "onderzoek/ai-handel/radar/KEURING.md",
+     "link": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/main/onderzoek/ai-handel/radar/KEURING.md",
+     "kop": "Tweede herkeuring",
+     "akkoord": "",
+     "oordeel": "ja",
+     "tijd": "2026-11-23T16:56+01:00"
+    }
+   ],
+   "recent": [
+    {
+     "hash": "c15ff03",
+     "tijd": "2026-11-23T16:56+01:00",
+     "wie": "Ploeg",
+     "wat": "Splitser merk: beeld in elkaar (samen), cover minder ver uiteen, kleuren voet"
+    }
+   ]
+  }
+ ],
+ "ploeg": [
+  {
+   "naam": "Daan",
+   "rol": "Ontwerper",
+   "team": "Apps + keuring",
+   "groep": "bezig",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [
+    "reddit-hat-tower",
+    "click-joints-pro",
+    "roep",
+    "hats"
+   ],
+   "vandaag": 1,
+   "laatst": "2026-12-05T16:57+01:00",
+   "laatst_wat": "keuring #942 leverkit proef A (nee, 4 moet), S6 ItsGuusy ja (#941)"
+  },
+  {
+   "naam": "Bram",
+   "rol": "Bouwer",
+   "team": "Steam + Click Joints",
+   "groep": "bezig",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [
+    "click-joints-pro",
+    "hats"
+   ],
+   "vandaag": 9,
+   "laatst": "2026-12-05T16:53+01:00",
+   "laatst_wat": "leverscript proef A, VRoid-avatar naar printkit-zip (#932)"
+  },
+  {
+   "naam": "Hoofdchat",
+   "rol": "Leiding en rondes",
+   "team": "Leiding",
+   "groep": "vast",
+   "op_bord": false,
+   "schema": "4 rondes per dag",
+   "focus": "",
+   "projecten": [
+    "reddit-hat-tower",
+    "click-joints-pro",
+    "ebb",
+    "blender-splitser",
+    "roep",
+    "scanner",
+    "schaduwbot",
+    "driehoek",
+    "radar"
+   ],
+   "vandaag": 30,
+   "laatst": "2026-12-05T17:18+01:00",
+   "laatst_wat": "Bram, Beeldmaker en Vindbaar nieuw werk (#943-#945)"
+  },
+  {
+   "naam": "Keurder",
+   "rol": "Losse keurders (agents en workflow)",
+   "team": "Keuring",
+   "groep": "vast",
+   "op_bord": false,
+   "schema": "na elk werkstuk",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 20,
+   "laatst": "2026-12-05T16:58+01:00",
+   "laatst_wat": "Automatische keuring blender-gewrichten"
+  },
+  {
+   "naam": "Roep",
+   "rol": "Marketing-tak (Maker en Keurder)",
+   "team": "Marketing",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "3 keer per dag",
+   "focus": "",
+   "projecten": [
+    "roep"
+   ],
+   "vandaag": 0,
+   "laatst": "2026-12-04T20:16+01:00",
+   "laatst_wat": "3 TikTok-hooks ingepland (15 t/m 17 dec), TikTok 4 dec teruggelezen, dagrapport"
+  },
+  {
+   "naam": "Olaf",
+   "rol": "Hoofdbouwer",
+   "team": "Steam",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [
+    "rollwright",
+    "hats"
+   ],
+   "vandaag": 0,
+   "laatst": "2026-12-01T13:14+01:00",
+   "laatst_wat": "klok in bureaubeeld onder notities gelijk aan 'Monday' (Daan #733 moet)"
+  },
+  {
+   "naam": "Iris",
+   "rol": "Spelkeurder",
+   "team": "Steam",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [
+    "hats"
+   ],
+   "vandaag": 0,
+   "laatst": "2026-12-01T13:13+01:00",
+   "laatst_wat": "nulmeting kopersreis Pro vóór het terugzetten van de sale, 4 ingangen op telefoon en laptop"
+  },
+  {
+   "naam": "Mila",
+   "rol": "Ontwerper (wow)",
+   "team": "Steam + Garmin",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": "2026-12-01T10:02+01:00",
+   "laatst_wat": "verbetering melding blinde test"
+  },
+  {
+   "naam": "Sanne",
+   "rol": "Game-ontwerper",
+   "team": "Steam",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [
+    "hats"
+   ],
+   "vandaag": 0,
+   "laatst": "2026-11-30T18:51+01:00",
+   "laatst_wat": "logboek, Hol 2.0 geen donker rooster meer (2d2daaf1 op hol2-proef), keuring Daan #681"
+  },
+  {
+   "naam": "Gijs",
+   "rol": "Manager",
+   "team": "Garmin",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": "2026-11-25T00:11+01:00",
+   "laatst_wat": "broncode van concurrenten en reviews, 5 verbeteringen voor Ebb, issues #27 en #28"
+  },
+  {
+   "naam": "Chris",
+   "rol": "Commercie",
+   "team": "Lanceringen",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [
+    "bison-flex",
+    "roep"
+   ],
+   "vandaag": 0,
+   "laatst": "2026-11-24T18:50+01:00",
+   "laatst_wat": "update-video Pro 1.2 concept, keuring aan Daan, logboek"
+  },
+  {
+   "naam": "Tess",
+   "rol": "Manager",
+   "team": "TikTok Shop",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Jet",
+   "rol": "Bouwer",
+   "team": "TikTok Shop + JetBrains",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Hans",
+   "rol": "Hoofdmanager",
+   "team": "Leiding",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "08:44 en 20:44",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Vera",
+   "rol": "Verkenner",
+   "team": "Zoeken",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Noor",
+   "rol": "Pionier, radar nieuwe platformen",
+   "team": "Zoeken",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur 07-22",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Kees",
+   "rol": "Herweger",
+   "team": "Zoeken",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "uit",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Lotte",
+   "rol": "Zijpadzoeker",
+   "team": "Zoeken",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "uit",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Stijn",
+   "rol": "Strateeg",
+   "team": "Advies",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "5 keer per dag",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Patrick",
+   "rol": "Perfectionist",
+   "team": "Basis",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "nacht 9-10 nov",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Abel",
+   "rol": "Accountverzorger",
+   "team": "Basis",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Lars",
+   "rol": "Succesonderzoeker (teamleider)",
+   "team": "Onderzoek",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Fenna",
+   "rol": "Succesonderzoeker",
+   "team": "Onderzoek",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Joris",
+   "rol": "Succesonderzoeker",
+   "team": "Onderzoek",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Ruben",
+   "rol": "Blender-bouwer add-on 2",
+   "team": "Blender",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Sem",
+   "rol": "Marketeer spel",
+   "team": "Steam",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Kai",
+   "rol": "Bouwer Chrome-extensie",
+   "team": "Chrome",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "elk uur",
+   "focus": "",
+   "projecten": [],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  },
+  {
+   "naam": "Reddit-bouwer",
+   "rol": "Bouwer Reddit-dagspel",
+   "team": "Reddit",
+   "groep": "uit",
+   "op_bord": false,
+   "schema": "agent van de hoofdchat",
+   "focus": "",
+   "projecten": [
+    "reddit-hat-tower"
+   ],
+   "vandaag": 0,
+   "laatst": null,
+   "laatst_wat": ""
+  }
+ ],
+ "feed": [
+  {
+   "tijd": "2026-12-05T17:50+01:00",
+   "wie": "Ploeg",
+   "wat": "Proef A: productbeeld 'No Blender? We make your print kit.' 1280x720 en 600x600 uit de echte kit (10 delen, 9 gewrichten), blinde test (#944)",
+   "hash": "f8b2356"
+  },
+  {
+   "tijd": "2026-12-05T17:47+01:00",
+   "wie": "dortus-week-test",
+   "wat": "Week-test en beeldvergelijking: bericht aan bram (run 47539205132)",
+   "hash": "31149f7"
+  },
+  {
+   "tijd": "2026-12-05T17:46+01:00",
+   "wie": "Ploeg",
+   "wat": "Regisseur: Short Click Cuts, snijvlak en pennen dichtbij in beeld, ondertitel boven, uitslag na Split niet in beeld (#909, #940)",
+   "hash": "db202a5"
+  },
+  {
+   "tijd": "2026-12-05T17:40+01:00",
+   "wie": "Ploeg",
+   "wat": "Click Cuts: zin en FAQ voor modellen uit Meshy en Tripo, getest op 3 modellen in 4.2.23 en 5.3.0 (#913)",
+   "hash": "789ef6f"
+  },
+  {
+   "tijd": "2026-12-05T17:40+01:00",
+   "wie": "Ploeg",
+   "wat": "Click Cuts lange video (release regisseur-32) in repo voor upload",
+   "hash": "f79e9e2"
+  },
+  {
+   "tijd": "2026-12-05T17:29+01:00",
+   "wie": "dortus-week-test",
+   "wat": "Week-test en beeldvergelijking: bericht aan bram (run 47538787730)",
+   "hash": "a7a61e3"
+  },
+  {
+   "tijd": "2026-12-05T17:22+01:00",
+   "wie": "Ploeg",
+   "wat": "Regisseur: Short Click Cuts met snijvlak en pennen van dichtbij (opname regisseur-32b), lange video klaar om te plaatsen (#909)",
+   "hash": "0b5b30f"
+  },
+  {
+   "tijd": "2026-12-05T17:18+01:00",
+   "wie": "Hoofdchat",
+   "wat": "Bram, Beeldmaker en Vindbaar nieuw werk (#943-#945)",
+   "hash": "acaa136"
+  },
+  {
+   "tijd": "2026-12-05T16:58+01:00",
+   "wie": "Keurder",
+   "wat": "Automatische keuring blender-gewrichten",
+   "hash": "b31389c"
+  },
+  {
+   "tijd": "2026-12-05T16:58+01:00",
+   "wie": "Hoofdchat",
+   "wat": "drie zoekpagina's live, waarvan twee voor de avatar-lijn",
+   "hash": "60cf621"
+  },
+  {
+   "tijd": "2026-12-05T16:57+01:00",
+   "wie": "Daan",
+   "wat": "keuring #942 leverkit proef A (nee, 4 moet), S6 ItsGuusy ja (#941)",
+   "hash": "48a86f0"
+  },
+  {
+   "tijd": "2026-12-05T16:54+01:00",
+   "wie": "Keurder",
+   "wat": "Automatische keuring blender-gewrichten",
+   "hash": "9ee064e"
+  },
+  {
+   "tijd": "2026-12-05T16:53+01:00",
+   "wie": "Bram",
+   "wat": "leverscript proef A, VRoid-avatar naar printkit-zip (#932)",
+   "hash": "a2ab137"
+  },
+  {
+   "tijd": "2026-12-05T16:44+01:00",
+   "wie": "Ploeg",
+   "wat": "Vindbaar: drie gekeurde zoekpagina's klaar om te plaatsen (#905)",
+   "hash": "5f7f752"
+  },
+  {
+   "tijd": "2026-12-05T16:40+01:00",
+   "wie": "Hoofdchat",
+   "wat": "Click Cuts 1.1.17 live op Gumroad, itch, BOOTH en dortus.com",
+   "hash": "569ea42"
+  },
+  {
+   "tijd": "2026-12-05T16:31+01:00",
+   "wie": "Ploeg",
+   "wat": "Verspreider: spoor B mail 6 (ItsGuusy, drie eigen soorten), 5 gekeurde mails klaar om te versturen (#933)",
+   "hash": "1344c83"
+  },
+  {
+   "tijd": "2026-12-05T16:29+01:00",
+   "wie": "Ploeg",
+   "wat": "Click Cuts 1.1.17 klaar om te plaatsen: zip GELIJK 5d049d26, plakkaart Gumroad/itch/BOOTH/hulppagina, docs en FAQ zipnaam 1.1.17 (#923)",
+   "hash": "22db657"
+  },
+  {
+   "tijd": "2026-12-05T16:25+01:00",
+   "wie": "Keurder",
+   "wat": "Keuring Lotte #940 (Cuts-video lang ja, Short nee) en #939 (Click Cuts 1.1.17 nakeuring ja)",
+   "hash": "ce1af49"
+  },
+  {
+   "tijd": "2026-12-05T16:16+01:00",
+   "wie": "Hoofdchat",
+   "wat": "avatar-video op BOOTH Pro",
+   "hash": "f970c5d"
+  },
+  {
+   "tijd": "2026-12-05T16:02+01:00",
+   "wie": "dortus-week-test",
+   "wat": "Week-test en beeldvergelijking: bericht aan bram (run 47529272631)",
+   "hash": "0ad016a"
+  },
+  {
+   "tijd": "2026-12-05T15:56+01:00",
+   "wie": "Ploeg",
+   "wat": "Click Cuts 1.1.17: 2 mm wand alleen als die echt materiaal toevoegt, schedelscan weer de oude maat, open randen na naden geteld (Daan #935 M1, M2; #923)",
+   "hash": "02b1378"
+  },
+  {
+   "tijd": "2026-12-05T15:53+01:00",
+   "wie": "Hoofdchat",
+   "wat": "twee zoekpagina's live (Vindbaar #905)",
+   "hash": "38da182"
+  },
+  {
+   "tijd": "2026-12-05T15:51+01:00",
+   "wie": "Hoofdchat",
+   "wat": "avatar-video op Gumroad Pro",
+   "hash": "7bca637"
+  },
+  {
+   "tijd": "2026-12-05T15:47+01:00",
+   "wie": "Ploeg",
+   "wat": "Vindbaar: zoekterm 5 (mmd to stl) met bron, big-model en print-in-place klaar om te plaatsen (#905)",
+   "hash": "abc6a15"
+  },
+  {
+   "tijd": "2026-12-05T15:38+01:00",
+   "wie": "Ploeg",
+   "wat": "Beeldmaker: beelden Click Cuts-video klaar om te plaatsen (#924)",
+   "hash": "c175406"
+  }
+ ],
+ "tests": [
+  {
+   "naam": "Week-test (volgende Blender, IDE en Obsidian)",
+   "uitkomst": "success",
+   "tijd": "2026-12-05T17:51+01:00",
+   "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47544398472"
+  },
+  {
+   "naam": "Controle openbare repo",
+   "uitkomst": "success",
+   "tijd": "2026-12-05T17:51+01:00",
+   "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47544398452"
+  },
+  {
+   "naam": "Regisseur 32 Short (Click Cuts staand, uit de opname van regisseur-32)",
+   "uitkomst": "success",
+   "tijd": "2026-12-05T17:46+01:00",
+   "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47543973615"
+  },
+  {
+   "naam": "Steam fest-meting (spelers tegelijk in demo's)",
+   "uitkomst": "success",
+   "tijd": "2026-12-05T17:41+01:00",
+   "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47543442299"
+  },
+  {
+   "naam": "Blender splitser e2e (Click Cuts, echte Blender)",
+   "uitkomst": "success",
+   "tijd": "2026-12-05T17:41+01:00",
+   "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47543442084"
+  }
+ ],
+ "scorebord_gemeten": "2026-12-05T07:43+00:00"
+}
