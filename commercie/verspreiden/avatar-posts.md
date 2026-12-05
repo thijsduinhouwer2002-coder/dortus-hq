@@ -25,6 +25,8 @@ Lid worden via de serverpagina, **eerst de regels in de server lezen**, alleen p
 
 ---
 
+Hoofdchat za 5 dec ±10:55: plek 1 en 2 bijgewerkt naar Pro 1.2.15 (heupen werken; tellingen weg omdat Daan #895 9 gewrichten zag en de opname van de Regisseur 8). Ja van Thijs op lid worden en plaatsen: besluiten 5 dec 10:45.
+
 ## Plek 1: Kaito's Avatar Club (Discord)
 - **Link:** https://discord.com/servers/kaitos-avatar-club-941704123026399283 (discord.gg/kaito)
 - **Regel zelfpromotie (DERDEN, serverpagina):** "Kaito's Avatar Club is a platform for VRC creators to advertise and share there 3D Modelling work! This includes a work in progress channel, an advertisement channel to advertise personal store's". Alleen in het advertentiekanaal.
@@ -34,9 +36,9 @@ Lid worden via de serverpagina, **eerst de regels in de server lezen**, alleen p
 ```
 Ever wanted your VRChat avatar as a poseable figure on your desk?
 
-We make Click Joints Pro, a Blender add-on. Your avatar already has a rig: Pro reads it and turns your character into a printable, poseable figure, with hinges at the elbows and knees that stop where your rig stops, and ball joints at the shoulders and neck. You see how far each joint bends, in degrees, before you print.
+We make Click Joints Pro, a Blender add-on. Your avatar already has a rig: Pro reads it and turns your character into a printable, poseable figure, with hinges at the elbows and knees that stop where your rig stops, and joints at the shoulders, hips and neck. You see how far each joint bends, in degrees, before you print.
 
-Honest test: on the free VRoid sample avatar at 30 cm, one press gave 7 joints in 8 watertight parts. The hips were skipped, and thin clothing like a skirt is lost. Every avatar is different, so check the list Pro gives you.
+Honest test: on the free VRoid sample avatar at 30 cm, one press gave joints at the elbows, knees, shoulders and hips, all in watertight parts. Thin clothing like a skirt is lost. Every avatar is different: a joint that does not fit is skipped, and Pro tells you why.
 
 Creators: you can offer your buyers a printable figure of your own avatar as an extra. Only for avatars you made yourself or whose licence allows it.
 
@@ -54,9 +56,9 @@ Print the Fit test strip first: every printer is different.
 ```
 Self promo: turn your avatar into a poseable 3D print figure 🖨️
 
-Click Joints Pro is our Blender add-on. Import your VRM (rename .vrm to .glb first), scale it to about 30 cm, press Figure from rig: Pro reads the VRoid bone names and places hinges at the elbows and knees (they stop where your rig stops) and ball joints at the shoulders and neck. A joint that does not fit is skipped, and the list tells you why. Export every part as STL or 3MF.
+Click Joints Pro is our Blender add-on. Import your VRM (rename .vrm to .glb first), scale it to about 30 cm, press Figure from rig: Pro reads the VRoid bone names and places hinges at the elbows and knees (they stop where your rig stops) and joints at the shoulders, hips and neck. A joint that does not fit is skipped, and the list tells you why. Export every part as STL or 3MF.
 
-What we tested: the free VRoid sample avatar at 30 cm gave 7 joints in 8 watertight parts. Hips skipped, a skirt gets lost. Your avatar will be different.
+What we tested: the free VRoid sample avatar at 30 cm got joints at the elbows, knees, shoulders and hips. A skirt gets lost. Your avatar will be different.
 
 Bought your avatar? Check that its terms allow a print for yourself.
 
