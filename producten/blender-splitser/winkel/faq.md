@@ -54,6 +54,9 @@ Some joints have no room for a pin or magnet; Click Cuts tells you which ones to
 Does it fix broken meshes?
 Make watertight makes a closed copy (voxel remesh). Very large or detailed models may need to be cleaned first.
 
+Does it work on a model from Meshy or Tripo?
+Yes, on the GLB or OBJ file you download from them. Such models often come in split at their texture seams: Split to fit joins those seams first, so the model keeps its detail, then cuts it into parts with pins and part numbers that fit your bed. Where a cut face has no room for a pin, it tells you to glue that joint. Tested on two Meshy models and one Tripo model in Blender 4.2 and 5.3.
+
 Split to fit says "Wrong unit?"
 Your model is 1000 times too big or too small for the scene, usually a model made in mm in a scene in meters. Open More settings, step 2, and click Convert to mm. It sets the scene unit; your model does not change.
 
@@ -94,3 +97,4 @@ Send a message through the store or mail thijs@dortus.com, with your Blender ver
 - **Verkopen:** licentie GPL-3.0-or-later (`blender_manifest.toml`); de GPL gaat over de add-on, niet over wat je ermee maakt. Geen juridisch advies, alleen dat onze licentie hun modellen niet raakt; zelfde strekking als Cleave (DERDEN, hun FAQ).
 - **Lay parts flat:** de gekeurde zin zegt "usually a cut face". De code is sinds Daans M1 (24 nov) strenger: alleen een snijvlak (`plat.kies_stand(alleen_snijvlak=True)`). De zin belooft dus niet te veel; ik laat hem woord voor woord staan zodat pagina en tab gelijk blijven.
 - **Geen refund-vraag:** terugbetalen is een geldkeuze voor Thijs, niet voor mij.
+- **Meshy of Tripo (#913):** test en bron per zin in `winkel/plak-meshy-tripo.md` (zip 1.1.17, 4.2.23 en 5.3.0, GEZIEN za 5 dec); naden samen: CHANGELOG 1.1.17.
