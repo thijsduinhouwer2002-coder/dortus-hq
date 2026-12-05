@@ -1,5 +1,9 @@
 # Click Cuts changelog
 
+## 1.1.17
+- Fixed: models from glTF, GLB, OBJ or FBX files often come in split at every texture seam, so Click Cuts took a closed model for an open one and split a rougher voxel copy. Split to fit now joins those seams first and says "Seams joined, the model keeps its detail": every face of your model stays.
+- Better: each note under More settings shows once, instead of the same line for every spot on a cut.
+
 ## 1.1.16
 - New: the Click Cuts panel speaks Japanese when Blender is set to Japanese (Edit > Preferences > Interface > Language): every button, heading, tooltip and message. In any other language it stays in English.
 

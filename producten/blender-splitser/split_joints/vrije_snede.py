@@ -306,7 +306,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     a_ob, b_ob = uit
     a_ob.name = f"Piece {nr_a:02d}"
     if meldingen:
-        inst.meldingen = "\n".join(([inst.meldingen] if inst.meldingen else []) + meldingen)
+        inst.meldingen = "\n".join(dict.fromkeys((inst.meldingen.split("\n") if inst.meldingen else []) + meldingen))
     return a_ob, b_ob, pob, sum(n for _d, _v, n in pennen)
 
 

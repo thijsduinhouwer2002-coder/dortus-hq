@@ -69,6 +69,7 @@ JA = {
     "1 hole closed": "穴を1つ閉じました",
     "{} holes closed": "穴を {} 個閉じました",
     "The model keeps its detail": "モデルの細部はそのままです",
+    "Seams joined": "継ぎ目をつなぎました",
     "Closed copy made (voxel)": "閉じたコピーを作りました（ボクセル）",
     # result box when Split to fit stopped (stored lines)
     "Parts of the model overlapped, so Click Cuts split a watertight copy": "モデルの一部が重なっていたので、Click Cuts はウォータータイトなコピーを分割しました",

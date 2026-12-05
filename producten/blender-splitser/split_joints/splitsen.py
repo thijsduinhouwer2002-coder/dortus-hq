@@ -427,7 +427,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         scene["sj_midden_mm"] = [(lo[a] + hi[a]) / 2.0 for a in range(3)]
         uit_elkaar.zet(scene)
         kleuren.zet(scene)
-        inst.meldingen = "\n".join(meldingen)
+        inst.meldingen = "\n".join(dict.fromkeys(meldingen))  # #923: each line once (helmet: 37 lines, 21 the same)
         context.view_layer.update()
         for o in context.view_layer.objects:
             if o is not None:

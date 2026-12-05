@@ -96,6 +96,32 @@ def vul_gaten(me):
         bm.free()
 
 
+def naden_dicht(me):
+    """#923: glTF, OBJ and FBX files split the mesh at every UV or normal seam: two points on the same spot, so
+    the edge looks open although the model is closed (Lee Perry-Smith head: 858 open edges, 0 after this).
+    Joins only points on open edges that sit on the same spot (1 millionth of the model size), nothing moves.
+    Returns the number of points joined; 0 leaves the mesh untouched."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    try:
+        rand = list({v for e in bm.edges if e.is_boundary for v in e.verts})
+        if not rand:
+            return 0
+        lo = [min(v.co[i] for v in bm.verts) for i in range(3)]
+        hi = [max(v.co[i] for v in bm.verts) for i in range(3)]
+        afstand = max(hi[i] - lo[i] for i in range(3)) * 1e-6
+        voor = len(bm.verts)
+        bmesh.ops.remove_doubles(bm, verts=rand, dist=afstand)
+        n = voor - len(bm.verts)
+        if n:
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bm.to_mesh(me)
+            me.update()
+        return n
+    finally:
+        bm.free()
+
+
 def stap_tekst_weg(weg):
     from .in_een_klik import stap_tekst
     return stap_tekst(weg[0].upper() + weg[1:])
@@ -125,11 +151,13 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         # taken in the object's own units and the copy came out as a coarse lump (2 pieces, no pins).
         basis.transform(bron.matrix_world)
         # #569: first only close the holes (Fill Mesh). Watertight: use that copy, the detail stays.
+        # #923: before that, join the seams a glTF/OBJ/FBX import splits (same spot, no real hole).
         gevuld = basis.copy()
-        n_gaten = vul_gaten(gevuld)
-        if n_gaten and is_gesloten(gevuld)[0]:
+        n_naad = naden_dicht(gevuld)
+        n_gaten = 0 if (n_naad and is_gesloten(gevuld)[0]) else vul_gaten(gevuld)
+        if (n_gaten or n_naad) and is_gesloten(gevuld)[0]:
             bpy.data.meshes.remove(basis)
-            return self._klaar(context, bron, gevuld, n_gaten)
+            return self._klaar(context, bron, gevuld, n_gaten, n_naad)
         bpy.data.meshes.remove(gevuld)
         tijdelijk = bpy.data.objects.new(bron.name + "_sj_tmp", basis)
         context.scene.collection.objects.link(tijdelijk)
@@ -147,14 +175,14 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
             return {"CANCELLED"}
         return self._klaar(context, bron, me, 0)
 
-    def _klaar(self, context, bron, me, n_gaten):
+    def _klaar(self, context, bron, me, n_gaten, n_naad=0):
         """Links the watertight mesh as bron_watertight, hides the original and says which way it went (#569)."""
         me.name = bron.name + "_watertight"
         kopie = bpy.data.objects.new(bron.name + "_watertight", me)
         for c in bron.users_collection:
             c.objects.link(kopie)
         kopie["sj_bron"] = bron.name  # keuring K2 (oranje-k5-k6): the own model comes back, not this copy
-        weg = gesloten_weg(n_gaten)
+        weg = gesloten_weg(n_gaten, n_naad)
         kopie["sj_dicht_weg"] = weg
         context.scene["sj_dicht_weg"] = weg
         bron.hide_set(True)
@@ -168,8 +196,11 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         return {"FINISHED"}
 
 
-def gesloten_weg(n_gaten):
-    """Plain words for the way the copy was made (#569)."""
+def gesloten_weg(n_gaten, n_naad=0):
+    """Plain words for the way the copy was made (#569); #923: seams joined first when the import split them."""
+    if n_naad:
+        return "seams joined, " + (gesloten_weg(n_gaten)[0].lower() + gesloten_weg(n_gaten)[1:] if n_gaten
+                                   else "the model keeps its detail")
     if n_gaten == 1:
         return "1 hole closed, the model keeps its detail"
     if n_gaten:

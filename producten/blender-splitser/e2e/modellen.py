@@ -64,6 +64,16 @@ def doos_kapot(dx, dy, dz, naam="Broken box"):
     return _object(naam, bm)
 
 
+def doos_naden(dx, dy, dz, naam="Seam box"):
+    """Box split at every edge like a glTF/OBJ import splits at UV seams (#923): each face has its own points, two
+    points on the same spot, so every edge is open although the box is closed. Joining the seams makes it whole."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bm.transform(Matrix.Translation((0, 0, dz / 2)) @ Matrix.Diagonal((dx, dy, dz, 1.0)))
+    bmesh.ops.split_edges(bm, edges=list(bm.edges))
+    return _object(naam, bm)
+
+
 def suzanne_open(breedte):
     """Suzanne as Blender makes her: not watertight, 4 open loops at the eyes (42 open edges, no edge with more than
     2 faces, GEZIEN in 4.2 for #569). No voxel."""

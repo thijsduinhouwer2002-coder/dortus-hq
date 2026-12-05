@@ -258,6 +258,18 @@ def alles(uitmap=None):
          and "closed copy made (voxel)" in s.get("sj_klik_stappen", "") and s.split_joints.bron.endswith("_watertight")
          and len(st) > 1 and all(dicht(o)[0] and past(maat(o), A1MINI) for o in st),
          f"{r} '{s.get('sj_klik_stappen')}' {len(st)} stukken")
+    # #923: a glTF/OBJ import splits the mesh at seams (same spot, every edge open): join them, no voxel, detail stays
+    s = modellen.mm_scene()
+    s.split_joints.printer = "A1MINI"
+    ob = modellen.doos_naden(240.0, 120.0, 100.0)
+    modellen.actief(ob)
+    r = bpy.ops.split_joints.split_to_fit()
+    st = stukken()
+    kopie = bpy.data.objects.get(s.split_joints.bron)
+    stap("klik: model met losse naden (glTF) wordt dicht zonder voxel (#923)", r == {"FINISHED"}
+         and "seams joined, the model keeps its detail" in s.get("sj_klik_stappen", "") and kopie is not None
+         and len(kopie.data.vertices) == 8 and len(st) > 1 and all(dicht(o)[0] and past(maat(o), A1MINI) for o in st),
+         f"{r} '{s.get('sj_klik_stappen')}' {len(kopie.data.vertices) if kopie else -1} punten, {len(st)} stukken")
     # a closed model needs no holes filled: Make watertight goes straight to the voxel (the #426 ladder relies on it)
     s = modellen.mm_scene()
     s.split_joints.voxel_mm = 2.0
