@@ -6,7 +6,7 @@
 
 ## Velden
 - **商品種類:** ダウンロード商品. **カテゴリ:** 3Dモデル > 3Dツール・システム (zoals Pro, GEZIEN `9296907.json`). **年齢制限:** 全年齢.
-- **価格 (voorstel, Thijs beslist): ¥3.000.** Zelfde als Pro en als $19 op Gumroad ($19 = ¥3.066, ECB 2 dec, GEZIEN in `plak-booth.md`). Per verkoop houden wij ¥3.000 − ¥168 (5,6%) − ¥45 = ¥2.787 over, ongeveer €15,90 (GEZIEN tarief BOOTH; GOK wat PayPal bij het wisselen afhaalt). De introprijs van Gumroad ($12 tot zo 6 dec) laten we hier weg: hij is over twee dagen voorbij en dan klopt de BOOTH-pagina niet meer. Na 30 dagen zonder verkoop: ¥2.500 overwegen (GOK).
+- **価格: ¥3.000 (Thijs akkoord za 5 dec 08:14, besluiten.md).** Zelfde als Pro en als $19 op Gumroad ($19 = ¥3.066, ECB 2 dec, GEZIEN in `plak-booth.md`). Per verkoop houden wij ¥3.000 − ¥168 (5,6%) − ¥45 = ¥2.787 over, ongeveer €15,90 (GEZIEN tarief BOOTH; GOK wat PayPal bij het wisselen afhaalt). De introprijs van Gumroad ($12 tot zo 6 dec) laten we hier weg: hij is over twee dagen voorbij en dan klopt de BOOTH-pagina niet meer. Na 30 dagen zonder verkoop: ¥2.500 overwegen (GOK).
 - **利用規約 (verplicht bij deze categorie):** `ライセンス：GPL-3.0-or-later。Made by Dortus.` (zelfde regel als bij Pro, `commercie/geplaatst.md` 4 dec 11:40)
 - **更新情報 (verplicht bij deze categorie):** `Version 1.1.15`
 - **Show This Item on Oversea Shipping Services:** accepted (zoals bij Pro; telt niet voor downloads, `commercie/geplaatst.md` 4 dec 11:42).
