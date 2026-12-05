@@ -39,6 +39,7 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 - Let op: Discord op de HP toonde een actieve spraakoproep in Blender Community; Thijs gebruikt Discord zelf, daar niets aanraken.
 
 ## Kansen om over na te denken
+- **Click Cuts gebruikerstest #923** (Thijs 13:12: "vergeten kindje?"): 3 echte modellen plus slicer-check, gaat voor. #913 label productbouwer tijdelijk weg; terugzetten na #923.
 - **Click Cuts staat niet op Gumroad Discover**: Gumroad eist minstens één echte verkoop plus een risicocheck (GEZIEN, Share-tab 5 dec 13:10). De eerste echte verkoop van Click Cuts telt dus dubbel. Nooit zelf kopen of laten kopen (nep). Superhive (Pending sinds 27 nov) is de andere grote deur.
 - Discord avatar-posts geparkeerd (Thijs 13:03: verificatie lukt nu niet, later).
 - Geen X/pixiv-account voor Dortus; Japanse kopers vinden BOOTH vaak via X (GOK). Account aanmaken kan alleen Thijs: voorstellen als de avatar-lijn op BOOTH loopt.
