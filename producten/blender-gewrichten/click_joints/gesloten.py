@@ -91,12 +91,69 @@ def samen_mesh(context, delen, naar):
 
 
 def dicht_gaten(bm):
-    """Elk gat (rand met maar één vlak) dichten met nieuwe driehoeken. Aantal gedichte randen."""
+    """Naden dichtnaaien en elk overgebleven gat (rand met maar één vlak) dichten met nieuwe driehoeken. Aantal gedichte
+    randen plus samengevoegde punten (0: niets veranderd)."""
+    naden = naden_dicht(bm)
     gaten = [e for e in bm.edges if e.is_boundary]
     if gaten:
         vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
         bmesh.ops.triangulate(bm, faces=vlakken)
-    return len(gaten)
+    return len(gaten) + naden  # ook alleen genaaid telt: dan is de mesh veranderd
+
+
+# #900 (5 dec, GEZIEN 5.3.0, AvatarSample_D op 300 mm): elke haarlok van een VRoid-avatar is een voorschil en een
+# achterschil die alleen aan de rand samenkomen, met losse punten op precies dezelfde plek (184 eilanden, 10.444 open
+# randen, 10.444 punten met een tweeling). holes_fill zag elke schil als een open kap met een eigen deksel: twee halve
+# volumes door elkaar. Met haar liep Figure from rig daarna vol (gedood bij 5,8 GB na 3 gewrichten). Nu eerst de
+# naden dichtnaaien: dan is elke lok één dicht dun lichaam (Hair001: 0 open randen), piek 4,2 GB en klaar.
+# Alleen eilanden waarvan ELK open randpunt een tweeling heeft (een echte naad, nergens een gat). Alles naaien
+# (ook Body, 3.593 naar 181 open randen) brak de heupen: de overgebleven zomen werden grote deksels tussen de benen.
+NAAD_REL = 1e-5
+# Deel open randpunten zonder tweeling dat een eiland mag hebben en toch genaaid wordt. 0: alleen pure naden.
+# Proef 5 dec (GEZIEN 5.3.0, met haar): 0 liep vol bij 5,8 GB zoals voorheen; 0,2 en alles naaien kwamen klaar
+# (4,3 GB, 223 s) maar dan vallen heupen en nek af. Daar zit het volgende werk (#900).
+NAAD_LOS = 0.0
+
+
+def naden_dicht(bm):
+    """Eilanden die alleen open zijn langs een naad (elk open randpunt heeft een tweeling op dezelfde plek in een
+    ander of hetzelfde eiland, ook alleen naad) dichtnaaien. Aantal samengevoegde punten."""
+    rand = list({v for e in bm.edges if e.is_boundary for v in e.verts})
+    if len(rand) < 2:
+        return 0
+    co = np.array([v.co for v in bm.verts], dtype=np.float64)
+    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
+    paren = bmesh.ops.find_doubles(bm, verts=rand, dist=lang * NAAD_REL)["targetmap"]
+    if not paren:
+        return 0
+    tweeling = set(paren.keys()) | set(paren.values())
+    bm.verts.index_update()
+    eiland = [-1] * len(bm.verts)
+    n = 0
+    for v in bm.verts:  # eilanden zoals ze nu zijn (verbonden via randen)
+        if eiland[v.index] >= 0:
+            continue
+        eiland[v.index] = n
+        stapel = [v]
+        while stapel:
+            x = stapel.pop()
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if eiland[y.index] < 0:
+                    eiland[y.index] = n
+                    stapel.append(y)
+        n += 1
+    los, alle = [0] * n, [0] * n  # per eiland: open randpunten zonder tweeling, en alle open randpunten
+    for v in rand:
+        alle[eiland[v.index]] += 1
+        if v not in tweeling:
+            los[eiland[v.index]] += 1
+    gat = {i for i in range(n) if los[i] > alle[i] * NAAD_LOS}  # vooral gat of zoom: niet naaien
+    goed = {k: t for k, t in paren.items() if eiland[k.index] not in gat and eiland[t.index] not in gat}
+    if not goed:
+        return 0
+    bmesh.ops.weld_verts(bm, targetmap=goed)
+    return len(goed)
 
 
 def dicht_mesh(me):
