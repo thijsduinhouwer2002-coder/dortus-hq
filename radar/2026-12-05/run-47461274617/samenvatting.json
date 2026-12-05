@@ -1,0 +1,33 @@
+{
+ "eind": "2026-12-05T06:51:25Z",
+ "start": "2026-12-05T01:26:20Z",
+ "vorige_lijst": "2026-12-05T01:09:54Z",
+ "rondes": {
+  "paren": 109,
+  "noteringen": 0,
+  "funding": 163,
+  "stable": 1300
+ },
+ "noteringen": 0,
+ "pieken_gesloten": 1142,
+ "stable_boeken": 49356,
+ "fouten": {
+  "cryptocom:koersen": 1
+ },
+ "ok": {
+  "perp:dydx": 163,
+  "perp:kucoin": 163,
+  "perp:hyperliquid": 163,
+  "perp:okx": 163,
+  "perp:kraken": 163,
+  "perp:bitget": 163,
+  "perp:bingx": 163,
+  "perp:mexc": 163,
+  "perp:gate": 163
+ },
+ "pieken_overgenomen": 800,
+ "pieken_open_bewaard": 580,
+ "a_gesloten": 0,
+ "c1_gesloten": 87,
+ "c2_gesloten": 103
+}
