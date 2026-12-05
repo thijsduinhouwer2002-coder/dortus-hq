@@ -1,4 +1,4 @@
-# gemaakt: 2026-12-05T08:48:37Z
+# gemaakt: 2026-12-05T08:48:47Z
 # workflow: Stem-proef (voice-over synchroon met het beeld) (.github/workflows/stem-proef.yml)
 # run: 47500163158 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47500163158
 # commit: ee808849 tak main gestart door push
