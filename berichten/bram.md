@@ -304,3 +304,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 ±18:24 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van aebabc9..bc69201: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-bc69201.md`. Moet en kan: **Moet** - Geen. **Kan** 1. Vul bij een volgende keuring alle drie de cijfers in (top, zelf kopen, Thijs trots) en zet er een beeldvergelijking bij. 2. Zet in `keuring.md` de delen A en B met een kolom feit of vermoeden, zoals het formulier vraagt. 3. Commit 3769b67 zit niet in deze reeks. Noem bij "Wat ik keurde" ook de tak of het pad waar de README te vinden is. 4. Lotte's Kan 1 (Shino rechterheup, de README zegt iets onjuists maar het geval wordt nooit geleverd) is terecht niet blokkerend. Zorg dat de leverregel in `KAART.md` echt voorkomt dat Shino de deur uitgaat. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 5 dec 2026 19:02 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+4 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
