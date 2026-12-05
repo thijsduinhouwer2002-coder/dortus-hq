@@ -4,7 +4,8 @@ Beeld volgt de stem: elk stuk uit de echte opname krijgt de lengte van zijn zin.
 blijft het beeld staan op een rustig moment (hold_voor / hold_na: geen muisbeweging, niets verandert in Blender), met een
 langzame zoom. Ondertitels liggen op de echte woordtijden van de mp3 (faster-whisper, zie plan67s.json).
 Geluid: alleen de stem, geen muziek, geen gemaakte geluiden; loudnorm naar -14 LUFS.
-    python3 montage67s.py <opnamemap> <stem.mp3> <uit.mp4> <eindbeeld.jpg>"""
+    python3 montage67s.py <opnamemap> <stem.mp3> <uit.mp4> <eindbeeld.jpg> [plan.json]
+r6: optioneel eigen plan en "ringen" per stuk (gele ring om een gewricht op filmtijd)."""
 import json
 import subprocess
 import sys
@@ -18,7 +19,8 @@ from montage67 import FPS, H, W, lees, meng, pijl, rect, tekst_laag  # noqa: E40
 
 def main():
     opn, stem, uit, eindbeeld = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
-    plan = json.loads((Path(__file__).parent / "plan67s.json").read_text())
+    plan_pad = Path(sys.argv[5]) if len(sys.argv) > 5 else Path(__file__).parent / "plan67s.json"
+    plan = json.loads(plan_pad.read_text())
     film = json.loads((opn / "film.json").read_text())
     start = float((opn / "start.txt").read_text().strip())
     d = {k: v - start for k, v in film["delen"].items()}
@@ -73,6 +75,15 @@ def main():
                     x0, y0, x1, y1 = mk["box"]
                     ImageDraw.Draw(beeld).rounded_rectangle(((x0 - r[0]) * s, (y0 - r[1]) * s, (x1 - r[0]) * s,
                                                              (y1 - r[1]) * s), radius=int(5 * s), outline=(255, 214, 64), width=8)
+            for rg in stuk.get("ringen", []):         # r6 (Daan #912 M3): gele ring om het gewricht dat Max noemt (filmtijd)
+                if rg["van"] <= t < rg["tot"] and "box" in rg:
+                    x0, y0, x1, y1 = rg["box"]
+                    ImageDraw.Draw(beeld).rounded_rectangle(((x0 - r[0]) * s, (y0 - r[1]) * s, (x1 - r[0]) * s,
+                                                             (y1 - r[1]) * s), radius=int(6 * s), outline=(255, 214, 64), width=7)
+                elif rg["van"] <= t < rg["tot"]:
+                    cx, cy, rr = rg["c"]
+                    x, y, q = (cx - r[0]) * s, (cy - r[1]) * s, rr * s
+                    ImageDraw.Draw(beeld).ellipse((x - q, y - q, x + q, y + q), outline=(255, 214, 64), width=9)
             tf = f_uit / FPS
             for t0, t1, laag in subs:
                 if t0 <= tf < t1:

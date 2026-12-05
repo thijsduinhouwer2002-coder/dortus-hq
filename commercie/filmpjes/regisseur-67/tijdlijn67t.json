@@ -1,0 +1,73 @@
+{
+ "duur": 43.3,
+ "tijdlijn": [
+  {
+   "stuk": "hook: gekleurde avatar in pose",
+   "van_opname": 20.433,
+   "bron_sec": 0.4,
+   "film_van": 0.0,
+   "sec": 3.9
+  },
+  {
+   "stuk": "Blender met de avatar, dan echte klik op Figure from rig",
+   "van_opname": 2.4,
+   "bron_sec": 1.767,
+   "film_van": 3.9,
+   "sec": 9.3
+  },
+  {
+   "stuk": "Exploded view",
+   "van_opname": 4.466,
+   "bron_sec": 3.033,
+   "film_van": 13.2,
+   "sec": 3.033
+  },
+  {
+   "stuk": "lijst: 8 joints",
+   "van_opname": 7.5,
+   "bron_sec": 0.067,
+   "film_van": 16.233,
+   "sec": 1.667
+  },
+  {
+   "stuk": "figuur met ring om elk gewricht dat Max noemt, plus het vak in de lijst",
+   "van_opname": 4.366,
+   "bron_sec": 0.067,
+   "film_van": 17.9,
+   "sec": 2.9
+  },
+  {
+   "stuk": "lijst: 8 rijen, geen nek",
+   "van_opname": 7.5,
+   "bron_sec": 0.067,
+   "film_van": 20.8,
+   "sec": 1.9
+  },
+  {
+   "stuk": "hoofd en romp in één kleur: de nek is overgeslagen",
+   "van_opname": 4.366,
+   "bron_sec": 0.067,
+   "film_van": 22.7,
+   "sec": 2.3
+  },
+  {
+   "stuk": "linkerknie tot de stop, dan rood voorbij",
+   "van_opname": 9.466,
+   "bron_sec": 5.433,
+   "film_van": 25.0,
+   "sec": 6.333
+  },
+  {
+   "stuk": "kleur en pose",
+   "van_opname": 16.633,
+   "bron_sec": 4.2,
+   "film_van": 31.333,
+   "sec": 6.567
+  },
+  {
+   "stuk": "eindbeeld",
+   "film_van": 37.9,
+   "sec": 5.4
+  }
+ ]
+}

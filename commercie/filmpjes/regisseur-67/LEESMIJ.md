@@ -1,4 +1,11 @@
-# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864), STEMVERSIE r5 (za 5 dec), naar keuring
+# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864), r6 na keuring Daan #912 (za 5 dec), naar keuring
+
+## Stand r6 (za 5 dec ±12:00 NL), na keuring Daan #912
+- Moet 2: nieuwe opname (`neem_op.sh`, nu met `CJ_DX4=-160`): de laatste draai eindigt van opzij (draai_eind -94,2), zodat de naar voren gestoken armen en de naar achter gebogen linkerknie lezen en de heupnaad niet frontaal staat. Hook uit het allerlaatste beeld (`eerste-beeld-r6.jpg`). Metingen gelijk: 8 gewrichten, 9 delen, knie stop 135,08, rood 150, pose 0 botsingen, vangnet leeg (GEZIEN, `film.json`, `opname.log.gz`).
+- Moet 3: de lijst-stilstand (16,2 tot 25 s) is vier korte stukken (`plan67t.json`): lijst 1,7 s; figuur met gele ring om schouder, ellebogen, heup en knie op het woord van Max plus het vak in de lijst (2,9 s; woordtijden faster-whisper: shoulders 18,10, elbows 18,78, hips 19,50, knees 20,00); lijst met vak om de 8 rijen 1,9 s; zoom op hoofd en romp als één deel met ring bij de nek 2,3 s. `montage67s.py` kreeg een eigen plan als 5e argument en `ringen` (cirkel of vak op filmtijd).
+- Eigen controle (GEZIEN): 43,30 s, 1299 beelden 30/1, 0 afwijkende stappen; geluid_check GOED (-16,3 dB, piek -1,3 dB); 18 beelden zelf bekeken.
+- Moet 1: r6 bovenaan de blinde-testset; uitslag volgt na de push.
+- Nog niet gedaan (Kan): eindbeeld met groter figuur.
 
 ## Stand r5 stemversie (za 5 dec ±10:45 NL)
 - Stem: `../stem/avatar67-elevenlabs.mp3` (Max, ElevenLabs Eleven v4, voorleestekst versie 3, 42,8 s; geleverd door de hoofdchat).

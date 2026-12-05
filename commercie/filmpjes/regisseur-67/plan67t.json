@@ -1,0 +1,526 @@
+{
+ "uitleg": "Regisseur 67 r6 (#864, za 5 dec, na keuring Daan #912): zelfde stem, nieuwe opname met de laatste draai van opzij (CJ_DX4=-160) zodat de gebogen ellebogen en knie lezen en de heupnaad niet frontaal staat. De lijst-stilstand (was 16,2 tot 25 s) is opgeknipt: lijst, dan het figuur met een gele ring om elk gewricht dat Max noemt (en het vak in de lijst), dan de lijst zonder nek, dan het hoofd en de romp als één deel.",
+ "pijl_schaal": 2.0,
+ "eind_tot": 43.3,
+ "stukken": [
+  {
+   "naam": "hook: gekleurde avatar in pose",
+   "van": "eind",
+   "van_plus": -0.4,
+   "tot": "eind",
+   "hold_na": 3.5,
+   "muis_tot": 0,
+   "zoom": [
+    [
+     0,
+     520,
+     1000,
+     760
+    ],
+    [
+     3.9,
+     520,
+     1000,
+     700
+    ]
+   ]
+  },
+  {
+   "naam": "Blender met de avatar, dan echte klik op Figure from rig",
+   "van": "start",
+   "tot": "expl",
+   "tot_plus": -0.4,
+   "hold_voor": 4.7,
+   "hold_na": 2.83,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     3.6,
+     540,
+     900,
+     900
+    ],
+    [
+     4.3,
+     860,
+     300,
+     560
+    ],
+    [
+     5.6,
+     860,
+     300,
+     560
+    ],
+    [
+     6.1,
+     860,
+     420,
+     620
+    ],
+    [
+     6.6,
+     860,
+     420,
+     620
+    ],
+    [
+     8.0,
+     400,
+     1000,
+     780
+    ],
+    [
+     9.3,
+     400,
+     1000,
+     760
+    ]
+   ],
+   "markering": [
+    {
+     "van": 0.4,
+     "tot": 0.62,
+     "box": [
+      711,
+      160,
+      1027,
+      206
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "Exploded view",
+   "van": "expl",
+   "van_plus": -0.1,
+   "tot": "expl_eind",
+   "zoom": [
+    [
+     0,
+     450,
+     1000,
+     760
+    ],
+    [
+     3.0,
+     450,
+     1000,
+     720
+    ]
+   ]
+  },
+  {
+   "naam": "lijst: 8 joints",
+   "van": "expl_eind",
+   "tot": "expl_eind",
+   "tot_plus": 0.0667,
+   "hold_na": 1.6,
+   "zoom": [
+    [
+     0,
+     520,
+     1000,
+     1000
+    ],
+    [
+     1.2,
+     860,
+     1450,
+     420
+    ]
+   ],
+   "muis_tot": 0
+  },
+  {
+   "naam": "figuur met ring om elk gewricht dat Max noemt, plus het vak in de lijst",
+   "van": "expl",
+   "van_plus": -0.2,
+   "tot": "expl",
+   "tot_plus": -0.1333,
+   "hold_na": 2.84,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ]
+   ],
+   "ringen": [
+    {
+     "van": 0.2,
+     "tot": 0.88,
+     "c": [
+      355,
+      830,
+      62
+     ]
+    },
+    {
+     "van": 0.2,
+     "tot": 0.88,
+     "box": [
+      712,
+      1494,
+      1025,
+      1547
+     ]
+    },
+    {
+     "van": 0.88,
+     "tot": 1.6,
+     "c": [
+      285,
+      836,
+      40
+     ]
+    },
+    {
+     "van": 0.88,
+     "tot": 1.6,
+     "c": [
+      405,
+      808,
+      40
+     ]
+    },
+    {
+     "van": 0.88,
+     "tot": 1.6,
+     "box": [
+      712,
+      1386,
+      1025,
+      1440
+     ]
+    },
+    {
+     "van": 1.6,
+     "tot": 2.1,
+     "c": [
+      335,
+      1085,
+      58
+     ]
+    },
+    {
+     "van": 1.6,
+     "tot": 2.1,
+     "box": [
+      712,
+      1548,
+      1025,
+      1601
+     ]
+    },
+    {
+     "van": 2.1,
+     "tot": 2.9,
+     "c": [
+      350,
+      1225,
+      52
+     ]
+    },
+    {
+     "van": 2.1,
+     "tot": 2.9,
+     "box": [
+      712,
+      1440,
+      1025,
+      1494
+     ]
+    }
+   ],
+   "muis_tot": 0
+  },
+  {
+   "naam": "lijst: 8 rijen, geen nek",
+   "van": "expl_eind",
+   "tot": "expl_eind",
+   "tot_plus": 0.0667,
+   "hold_na": 1.83,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     0.9,
+     870,
+     1480,
+     420
+    ]
+   ],
+   "ringen": [
+    {
+     "van": 0.9,
+     "tot": 1.9,
+     "box": [
+      712,
+      1386,
+      1025,
+      1601
+     ]
+    }
+   ],
+   "muis_tot": 0
+  },
+  {
+   "naam": "hoofd en romp in één kleur: de nek is overgeslagen",
+   "van": "expl",
+   "van_plus": -0.2,
+   "tot": "expl",
+   "tot_plus": -0.1333,
+   "hold_na": 2.23,
+   "zoom": [
+    [
+     0,
+     540,
+     960,
+     1080
+    ],
+    [
+     0.9,
+     345,
+     830,
+     560
+    ]
+   ],
+   "ringen": [
+    {
+     "van": 1.15,
+     "tot": 2.3,
+     "c": [
+      318,
+      765,
+      42
+     ]
+    }
+   ],
+   "muis_tot": 0
+  },
+  {
+   "naam": "linkerknie tot de stop, dan rood voorbij",
+   "van": "knie",
+   "van_plus": 1.6,
+   "tot": "knie_rood",
+   "tot_plus": 1.2,
+   "hold_na": 0.9,
+   "zoom": [
+    [
+     0,
+     420,
+     1100,
+     900
+    ],
+    [
+     0.8,
+     380,
+     1080,
+     640
+    ],
+    [
+     9.0,
+     380,
+     1080,
+     640
+    ]
+   ]
+  },
+  {
+   "naam": "kleur en pose",
+   "van": "kleur",
+   "tot": "eind",
+   "hold_na": 2.37,
+   "muis_tot": 4.2,
+   "zoom": [
+    [
+     0,
+     540,
+     1000,
+     820
+    ],
+    [
+     2.0,
+     540,
+     1000,
+     790
+    ],
+    [
+     4.2,
+     540,
+     1000,
+     780
+    ],
+    [
+     6.57,
+     540,
+     990,
+     700
+    ]
+   ]
+  }
+ ],
+ "ondertitels": [
+  {
+   "van": 0.0,
+   "tot": 3.9,
+   "regels": [
+    "Your VRoid avatar",
+    "as a poseable figure?"
+   ],
+   "g": 78,
+   "y": 210,
+   "geel": [
+    1
+   ],
+   "band": false
+  },
+  {
+   "van": 4.1,
+   "tot": 8.5,
+   "regels": [
+    "A free sample avatar",
+    "from an early VRoid Studio"
+   ],
+   "g": 66,
+   "y": 230,
+   "geel": [],
+   "band": true
+  },
+  {
+   "van": 8.85,
+   "tot": 10.85,
+   "regels": [
+    "One click:",
+    "Figure from rig"
+   ],
+   "g": 80,
+   "y": 1700,
+   "geel": [
+    1
+   ],
+   "band": true
+  },
+  {
+   "van": 10.85,
+   "tot": 13.2,
+   "regels": [
+    "Click Joints Pro",
+    "reads her skeleton"
+   ],
+   "g": 74,
+   "y": 1700,
+   "geel": [
+    0
+   ],
+   "band": true
+  },
+  {
+   "van": 13.45,
+   "tot": 16.05,
+   "regels": [
+    "9 separate parts,",
+    "made from the rig"
+   ],
+   "g": 76,
+   "y": 230,
+   "geel": [
+    0
+   ],
+   "band": true
+  },
+  {
+   "van": 16.1,
+   "tot": 20.7,
+   "regels": [
+    "8 joints in one go:",
+    "shoulders, elbows, hips, knees"
+   ],
+   "g": 64,
+   "y": 250,
+   "geel": [
+    0
+   ],
+   "band": true
+  },
+  {
+   "van": 20.8,
+   "tot": 24.95,
+   "regels": [
+    "Not every bone gets a joint:",
+    "here the neck is skipped"
+   ],
+   "g": 62,
+   "y": 250,
+   "geel": [
+    1
+   ],
+   "band": true
+  },
+  {
+   "van": 25.0,
+   "tot": 28.0,
+   "regels": [
+    "The knee stops",
+    "at 135°"
+   ],
+   "g": 84,
+   "y": 150,
+   "geel": [
+    1
+   ],
+   "band": true
+  },
+  {
+   "van": 28.0,
+   "tot": 31.25,
+   "regels": [
+    "Push further: red shows",
+    "where parts would hit"
+   ],
+   "g": 70,
+   "y": 150,
+   "geel": [
+    0
+   ],
+   "band": true
+  },
+  {
+   "van": 31.35,
+   "tot": 34.3,
+   "regels": [
+    "Then give it color",
+    "and pose it before you print"
+   ],
+   "g": 68,
+   "y": 230,
+   "geel": [],
+   "band": false
+  },
+  {
+   "van": 34.4,
+   "tot": 37.9,
+   "regels": [
+    "Print the Fit test strip first:",
+    "every printer is different"
+   ],
+   "g": 62,
+   "y": 230,
+   "geel": [
+    0
+   ],
+   "band": false
+  }
+ ]
+}
