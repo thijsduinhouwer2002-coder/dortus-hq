@@ -329,3 +329,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - za 5 dec 20:34, hoofdchat: regel 'No Blender? We make the kit for you ($29)' live op dortus.com/avatar/ (repo dortus 73b42d6, Lotte ja #957, curl GEZIEN), link utm_medium=avatar utm_campaign=kit-hero.
 - za 5 dec 20:34, hoofdchat: Japanse avatar-Short op YouTube https://youtube.com/shorts/eJWIkexKB4w (Daan ja #955, Lotte ja Japanse tekst, link dortus.com/ja/avatar/?utm_source=youtube-ja-avatar&utm_medium=avatar) en als video op BOOTH Pro 9296907 in plaats van 6-5rpiggTlg (curl GEZIEN).
 - za 5 dec 20:54, hoofdchat: Gumroad Pro: regel 'No Blender? We make the kit for you ($29)...' onder de avatar-video, link yttrsb?utm_source=gumroad-pro&utm_medium=avatar (zelfde zin als Lotte ja #957, curl GEZIEN).
+- za 5 dec 21:39, hoofdchat: Engelse ondertitels (cuts-lang.srt, release regisseur-32) gepubliceerd bij _jYrQXgm4qU, videotaal op Engels gezet (kanaalstandaard niet gewijzigd).
