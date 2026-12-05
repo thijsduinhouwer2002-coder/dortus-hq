@@ -1,0 +1,23 @@
+{
+ "gewrichten": [
+  "Left elbow · Hinge · 0–135°",
+  "Right elbow · Hinge · 0–135°",
+  "Left knee · Hinge · 0–135°",
+  "Right knee · Hinge · 0–135°",
+  "Right shoulder · Ball · ±20°",
+  "Left hip · Hinge · 0–60°",
+  "Right hip · Hinge · 0–60°"
+ ],
+ "overgeslagen": "Neck (no clean spot for a neck ball (the neck is short or sits inside the head)); Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short))",
+ "delen": 8,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "snippers_weg": 762,
+ "verlies": [],
+ "stl": 8,
+ "fit_test": 20,
+ "seconden": 349,
+ "blender": "5.2.3 LTS"
+}

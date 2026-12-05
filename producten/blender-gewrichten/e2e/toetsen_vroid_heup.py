@@ -9,6 +9,8 @@
     in de dij (40 mm), terwijl het vlak in de dij 33 mm reikt; onder het kruis is 58 mm dij.
     1.2.15 (run 3): beide heupen minstens 50 graden (eerst 60 links, 28 rechts; nu de plek met het grootste bereik).
     Streng vanaf Blender 5.3 (daar gemeten: 9 van 9, 10 delen). Ouder: alleen in het log.
+(c) #953 (Shino): nooit beide dijen in één deel, in elke Blender-versie streng. Eerst de tegenproef: de hele avatar
+    voor Figure from rig bevat beide dijen, dan moet heup_lijm.beide_dijen hem vinden.
 Gebruik: blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- <betaalde zip> <AvatarSample_D.vrm>
 """
 import importlib
@@ -98,6 +100,9 @@ def figuur(naam):
     delen = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == naam and o.visible_get() and o.type == "MESH"]
     over = next((o.get("cj_rig_overgeslagen") for o in delen if o.get("cj_rig_overgeslagen")), None)
     log(f"figuur: {r}, {len(alle)} gewrichten, {len(delen)} delen, overgeslagen {over}")
+    rig = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
+    samen = mod("betaald.heup_lijm").beide_dijen(bpy.context, rig, delen)
+    check(samen is None, f"geen deel met beide dijen ({samen.name if samen else 'goed'})")
     for x in alle:
         log(f"  {fig.regel(x)}")
     streng = bpy.app.version >= (5, 3, 0)
@@ -122,6 +127,10 @@ def main():
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
     reken()
     naam = avatar(vrm)
+    rig = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
+    heel = bpy.data.objects[naam]
+    check(mod("betaald.heup_lijm").beide_dijen(bpy.context, rig, [heel]) is heel,
+          "tegenproef: de hele avatar bevat beide dijen (de toets ziet samengegroeide benen)")
     figuur(naam)
     log(f"KLAAR {len(FOUT)} FOUT")
 

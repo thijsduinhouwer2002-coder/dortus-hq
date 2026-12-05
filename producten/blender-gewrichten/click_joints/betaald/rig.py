@@ -566,11 +566,19 @@ def benen_los(context, doel, arm, pb, u):
     bvh = bvh_van(doel, context.evaluated_depsgraph_get())
     stap = 0.5 * u
     z, kruis = knie.z + 2 * u, None
-    while z < heup.z:
+    # #953 (Sendagaya Shino, 30 cm): daar ligt het kruis boven de heupkop (VRoid, Temperance), dus de zoektocht tot de
+    # heupkop vond niets, kwam er geen spleet en nam de heupsnede via de brug in het kruis beide dijen mee
+    # (GEZIEN exploded.jpg #932). Nu tot 30% van de dij boven de heupkop.
+    while z < heup.z + 0.3 * (heup.z - knie.z):
         if _binnen_bvh(bvh, Vector((x_mid, heup.y, z))):
             kruis = z
             break
         z += stap
+    if kruis is not None and kruis <= knie.z + 3 * u:
+        # #953 (Sendagaya Shino, 30 cm): de dijen raken elkaar tot aan de knie, dan ligt de middenlijn meteen boven
+        # de knie al binnen en is er geen kruis te vinden. Toen kwam er geen spleet, en de heupsnede nam beide dijen
+        # mee. Nu de spleet tot een kwart onder de heupkop (VRoid: ruim onder het bekken).
+        kruis = heup.z - 0.25 * (heup.z - knie.z)
     if kruis is None or kruis <= knie.z + 3 * u:
         return
     context.scene["cj_kruis_z"] = kruis  # heup_scharnier zoekt alleen onder het kruis
@@ -647,6 +655,9 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
         if not ok:
             return None, voor, None
         kapot = any(stukken(d) > 1 for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH")
+        if not kapot:  # #953 (Shino): de snede nam beide dijen mee (benen raken elkaar), dus geen eigen been
+            from .heup_lijm import beide_dijen
+            kapot = beide_dijen(context, arm, [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B")]) is not None
         verlies = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
         if kapot or verlies > VERLOREN_MAX:
             draai_terug(context, doel, voor)
@@ -878,6 +889,12 @@ def kogel_fout(context, armature, naam, nieuw):
             limb = "legs" if h[0] in ("HIP", "KNEE", "ANKLE") else "arms"
             return f"the cut would take both {limb} (they touch here), place it by hand"
     return None
+
+
+def _beide_dijen(context, arm, nieuw):
+    """#953: True als een van de twee nieuwe delen beide dijen bevat."""
+    from .heup_lijm import beide_dijen
+    return beide_dijen(context, arm, [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B")]) is not None
 
 
 def draai_terug(context, bron, voor):
@@ -1244,6 +1261,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                         # 1.2.3 (keuring Betrouwbaarheid A, M1): ook bij een kogel, want die krijgt nu soms het voxel-
                         # omhulsel (omhulsel.py); verliest de snede meer dan 6% van het model, dan de volgende plek.
                         fout = "the cut lost part of the model here, place it by hand"
+                    elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
+                        fout = "the cut would take both legs (they touch here), place it by hand"
                     elif ok and soort != "HINGE" and kogel_te_klein(nieuw, eenheid_per_mm(context.scene)):
                         fout = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
                     else:
@@ -1289,6 +1308,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 h_ok, h_m, h_nieuw = heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst)
                 if h_ok:
                     ok, m, nieuw = True, h_m, h_nieuw
+                else:
+                    # #953 (Shino): ook geen scharnier, dan toch een eigen dij met een vlakke naad om te lijmen.
+                    from .heup_lijm import heup_lijm, LIJM_TEKST
+                    if heup_lijm(context, arm, pb, mesh, fig, naam):
+                        overgeslagen.append(f"{naam} ({LIJM_TEKST})")
+                        continue
             if ok:
                 gelukt.append(naam)
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,

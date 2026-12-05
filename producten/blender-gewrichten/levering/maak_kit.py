@@ -83,6 +83,14 @@ def figuur(naam):
     UITSLAG["gewrichten"] = [fig.regel(x).replace(" · preset", "") for x in alle]
     # "place it by hand" is raad voor wie Blender heeft; de klant van de kit heeft dat niet
     UITSLAG["overgeslagen"] = re.sub(r",? place it by hand[^)]*", "", str(over)) if over else None
+    # #953: een gelijmde heup is geen overgeslagen gewricht maar een eigen deel met een vlakke naad
+    lijm = [x for x in (UITSLAG["overgeslagen"] or "").split("; ") if "glued seam" in x]
+    UITSLAG["gelijmd"] = [x.split(" (")[0].strip() for x in lijm]
+    rest = [x for x in (UITSLAG["overgeslagen"] or "").split("; ") if x.strip() and "glued seam" not in x]
+    UITSLAG["overgeslagen"] = "; ".join(rest) or None
+    rig = next((o for o in bpy.context.scene.objects if o.type == "ARMATURE"), None)
+    samen = mod("betaald.heup_lijm").beide_dijen(bpy.context, rig, delen) if rig else None
+    UITSLAG["dijen_samen"] = samen.name if samen else None  # Daan #942: twee leden in één deel nooit leveren
     UITSLAG["delen"] = len(delen)
     UITSLAG["open"] = [o.name for o in delen if not ges.is_gesloten(o)[0]]
     weg = max([int(o.get("cj_snippers_weg", 0)) for o in bpy.data.objects] or [0])
@@ -186,6 +194,11 @@ def in_elkaar(gewrichten):
               "  Turn the parts so the limb bends the right way, then push the tongue straight into the slot.",
               "  The side walls have a cut behind them so they can spread a little; the bumps then sit in the dips",
               "  and the tongue turns on them."]
+    lijm = UITSLAG.get("gelijmd") or []
+    if lijm:  # #953: vlakke naad, geen gewricht
+        r += [f"Glued seams: {', '.join(lijm).lower()}.",
+              "  These two parts meet on a flat cut and do not move. Glue them together (super glue or",
+              "  plastic glue) with the flat faces lined up, before you put the other joints together."]
     r += ["Order: start at the body and work out to the hands and feet; the head goes on last.",
           "Too tight? Don't force it: a part can break. Print the fit test (see above) and compare. If a",
           "  looser clearance fits better on your printer, reply to our email and we'll make the kit again",
@@ -237,6 +250,9 @@ def leesmij(pad, vrm, hoogte_cm, stl, fit):
         "------",
     ]
     regels += [f"- {g}" for g in UITSLAG["gewrichten"]] or ["- none"]
+    for g in UITSLAG.get("gelijmd") or []:
+        regels.append(f"- {g} · glued seam (no room for a moving joint at {hoogte_cm:g} cm, so the thigh is its "
+                      f"own part with a flat seam: glue this joint)")
     over = [f"- {klantreden(x, hoogte_cm)}" for x in (UITSLAG["overgeslagen"] or "").split("; ") if x.strip()]
     regels += ["", "Skipped, and why", "----------------"] + (over or ["Nothing was skipped."])
     if UITSLAG.get("snippers_weg"):  # Daan #942 C3: geen eng getal
@@ -282,7 +298,10 @@ def main():
                     "blender": bpy.app.version_string})
     with open(os.path.join(werk, "uitslag.json"), "w", encoding="utf-8") as f:
         json.dump(UITSLAG, f, indent=1, ensure_ascii=False)
-    ok = UITSLAG["delen"] > 1 and not UITSLAG["open"] and not UITSLAG["fouten"] and len(fit) >= 2
+    ok = (UITSLAG["delen"] > 1 and not UITSLAG["open"] and not UITSLAG["fouten"] and len(fit) >= 2
+          and not UITSLAG["dijen_samen"])
+    if UITSLAG["dijen_samen"]:
+        log(f"beide dijen in één deel: {UITSLAG['dijen_samen']} (nooit leveren, Daan #942)")
     log(f"{'KLAAR' if ok else 'MISLUKT'} {len(stl)} delen, {len(fit)} fit test, {UITSLAG['seconden']} s")
 
 

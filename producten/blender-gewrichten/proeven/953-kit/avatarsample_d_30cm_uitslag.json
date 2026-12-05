@@ -1,0 +1,25 @@
+{
+ "gewrichten": [
+  "Left elbow · Hinge · 0–135°",
+  "Right elbow · Hinge · 0–135°",
+  "Left knee · Hinge · 0–135°",
+  "Right knee · Hinge · 0–135°",
+  "Neck · Ball · ±20°",
+  "Left shoulder · Ball · ±20°",
+  "Right shoulder · Ball · ±20°",
+  "Left hip · Hinge · 0–60°",
+  "Right hip · Hinge · 0–60°"
+ ],
+ "overgeslagen": null,
+ "delen": 10,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "snippers_weg": 717,
+ "verlies": [],
+ "stl": 10,
+ "fit_test": 20,
+ "seconden": 418,
+ "blender": "5.2.3 LTS"
+}
