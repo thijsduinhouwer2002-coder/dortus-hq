@@ -2,7 +2,7 @@
 
 Verspreider, za 5 dec ±01:40 NL. Voor de zet: avatar-lijn live (dortus.com/avatar/ is live sinds vr 4 dec 22:47, bord).
 
-**Stand: CONCEPT, keuring bij Daan.** Plaatsen doet de hoofdchat, met het Discord-account van Dortus, één post per server.
+**Stand: plek 1, 3 en 5 gekeurd door Daan (#896, za 5 dec 01:55). Plek 2 en 4 aangepast volgens #896, nakeuring bij Daan.** Plaatsen doet de hoofdchat, met het Discord-account van Dortus, één post per server.
 
 ## Waar de tekst vandaan komt
 Alleen uit de live pagina https://dortus.com/avatar/ (curl za 5 dec ±01:25 NL, 200, GEZIEN), die gelijk is aan de gekeurde plakkaart `producten/blender-gewrichten/winkel/plak-avatar-pagina.md`. Gebruikte zinnen: "Your avatar, as a poseable figure on your desk"; "Your avatar already has a rig. Click Joints Pro reads it and turns your character into a printable, poseable figure: hinges at the elbows and knees that stop where your rig stops, and ball joints at the shoulders and neck"; "You see how far each joint bends, in degrees, before you print. A joint that does not fit is skipped, and the list tells you why"; de proef ("7 joints ... in 8 watertight parts. The hips were skipped ... a skirt is lost"); de licentieregel; "Print the Fit test strip first: every printer is different."
@@ -54,7 +54,7 @@ Print the Fit test strip first: every printer is different.
 ```
 Self promo: turn your avatar into a poseable 3D print figure 🖨️
 
-Click Joints Pro is our Blender add-on. Import your VRM, scale it to about 30 cm, press Figure from rig: Pro reads the VRoid bone names and places hinges at the elbows and knees (they stop where your rig stops) and ball joints at the shoulders and neck. A joint that does not fit is skipped, and the list tells you why. Export every part as STL or 3MF.
+Click Joints Pro is our Blender add-on. Import your VRM (rename .vrm to .glb first), scale it to about 30 cm, press Figure from rig: Pro reads the VRoid bone names and places hinges at the elbows and knees (they stop where your rig stops) and ball joints at the shoulders and neck. A joint that does not fit is skipped, and the list tells you why. Export every part as STL or 3MF.
 
 What we tested: the free VRoid sample avatar at 30 cm gave 7 joints in 8 watertight parts. Hips skipped, a skirt gets lost. Your avatar will be different.
 
@@ -97,6 +97,8 @@ Made your avatar in VRoid Studio? It already has a rig, and that is the hard par
 We make Click Joints Pro, a Blender add-on. Open your VRM in Blender with the glTF importer (rename .vrm to .glb first) and Bone Dir set to Temperance, scale it to about 30 cm, and press Figure from rig. Pro reads the VRoid bone names and places hinges at the elbows and knees and ball joints at the shoulders and neck.
 
 Honest: on the free VRoid sample avatar AvatarSample_D we got 7 joints in 8 watertight parts. The hips were skipped (only a tiny ball fits there) and a skirt is lost when the mesh is made watertight.
+
+Only for avatars you made yourself or whose licence allows it.
 
 https://dortus.com/avatar/?utm_source=vroidboutique&utm_medium=avatar
 
