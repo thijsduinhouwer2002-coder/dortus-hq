@@ -48,3 +48,35 @@ Op elk stuk: `sj_stuk`, `sj_cel`, `sj_midden_mm`, `sj_gaten` (JSON: p, as, teken
 - `scherm_kern.py` (onder xvfb): Workbench-render per model van alle stukken in Exploded view met de pennen, en een close-up van een snijvlak met gaten en nummer. Beelden en `uitslag.txt` gaan naar de release `splitser-kern-1` (bestandsnaam begint met de Blender-versie) en naar de tak `schermen` (`blender-splitser/main/<versie>/`).
 - `toetsen_menu.py` (vanuit `test_kern.py`, als laatste): regel in beide menu's, grijs zonder keuze, op de kale doos dezelfde stukken en pennen als de knop, handboek naar #first-split, weg na uitzetten en terug na aanzetten.
 - `scherm_paneel.py` (onder xvfb, met interface): installeert de zip, haalt de gesplitste Suzanne binnen, zet het tabblad Click Cuts met Ctrl en muiswiel (xdotool) en maakt een schermafbeelding van het hele venster (`paneel-x.png`), en daarna met More settings open (`paneel-meer.png`). Daarna (#496) rechtsklik met xdotool: zonder keuze `menu-grijs.png` (regel grijs), dan een doos van 300 mm met de zijbalk dicht, rechtsklik (`menu-rechtsklik.png`), Up en Enter kiest de laatste regel, en `menu-na-split.png`: stukken, zijbalk open, tabblad Click Cuts (MENU OK).
+
+## Japans paneel (#901, 1.1.16)
+`split_joints/vertaal.py`: `bpy.app.translations` met `ja_JP`, sleutels onder de contexten `*` en `Operator`. Vaste teksten (labels, eigenschappen, tooltips, knoppen) vertaalt Blender zelf; regels met getallen gaan door `t("sjabloon {}", waarden)`, het Engelse sjabloon is de sleutel, dus Engels blijft gelijk. Opgeslagen Engelse regels (na Make watertight) vertaalt `paneel.weg_regel` bij het tekenen. In `verbinders.py` en `verbind_3d.py` heet de functie `vt` (daar is `t` een getal). e2e: `scherm_paneel.py ... ja` geeft `ja-paneel-*.png` en logt JAPANS OK.
+
+### Woordlijst EN naar JP (zelfde woorden als de BOOTH-pagina, `winkel/plak-booth-cuts.md`)
+| EN | JP |
+|---|---|
+| part, piece | パーツ |
+| cut / cut face | 切断 / 切断面 |
+| pin / D-pin / pin hole | ピン / Dピン / ピン穴 |
+| clearance | クリアランス |
+| bed / printer | ベッド / プリンター |
+| fit test | フィットテスト |
+| magnet / disc magnet | マグネット / 円形マグネット |
+| watertight | ウォータータイト |
+| export | 書き出す |
+| number / engrave | 番号 / 刻印 |
+| glue | 接着 |
+| needs attention | 要確認 |
+| Split to fit | ベッドに合わせて分割 |
+| Draw cut | 線で切断 |
+| Cut piece | パーツを切る |
+| Flip side | 反対側にする |
+| Make watertight | ウォータータイトにする |
+| Convert to mm | mmに変換 |
+| Lay parts flat | パーツを平らに置く |
+| Make fit test | フィットテストを作る (knop met maten: フィットテスト（0.10～0.30 mm）, past in het paneel) |
+| More settings | 詳細設定 |
+| Assemble clip | 組み立て動画 |
+| Free cut | 自由切断 (kop: 自由切断（任意の角度）) |
+| Add cut | 追加 (naast X Y Z in stap 2) |
+| Material / Folder | 素材 / フォルダー (eigen woord via `vertaal.eigen`, Blender zelf zegt マテリアル) |

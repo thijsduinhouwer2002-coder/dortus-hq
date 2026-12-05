@@ -12,6 +12,7 @@ from mathutils import Matrix
 from . import bedden, beoordeel, drie_mf, plat, rood
 from .eigenschappen import bed, eenheid_per_mm
 from .uit_elkaar import echte_plek
+from .vertaal import t
 
 STANDAARD = "//click_cuts/"
 
@@ -155,17 +156,17 @@ def leg_op_bedden(delen, bed_mm, marge):
 
 
 def deel_naam(ob):
-    return f"Part {int(ob['sj_stuk'])}" if ob.get("sj_stuk") else ob.name
+    return t("Part {}", int(ob['sj_stuk'])) if ob.get("sj_stuk") else ob.name
 
 
 def bedden_tekst(delen, n):
     """'8 parts and 2 pin plates on 2 beds', or 'all on one bed' (#729, Daan #750)."""
     stuk = sum(1 for d in delen if d[0].get("sj_stuk"))
     pen = len(delen) - stuk
-    tekst = f"{stuk} part{'s' if stuk != 1 else ''}"
+    tekst = t("{} parts" if stuk != 1 else "{} part", stuk)
     if pen:
-        tekst += f" and {pen} pin plate{'s' if pen != 1 else ''}"
-    return tekst + (f" on {n} beds" if n != 1 else ", all on one bed")
+        tekst += t(" and {} pin plates" if pen != 1 else " and {} pin plate", pen)
+    return tekst + (t(" on {} beds", n) if n != 1 else t(", all on one bed"))
 
 
 class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
@@ -235,8 +236,7 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
             bed_tekst = bedden_tekst(delen, n_bedden)
             if te_groot:  # never left out silently (Print Prep skips it): say which one
                 namen = ", ".join(deel_naam(o) for o in te_groot)
-                groot_tekst = (f"{namen} fit{'s' if len(te_groot) == 1 else ''} no empty bed, "
-                               f"on {'its' if len(te_groot) == 1 else 'their'} own bed")
+                groot_tekst = t("{} fits no empty bed, on its own bed" if len(te_groot) == 1 else "{} fit no empty bed, on their own bed", namen)
             context.scene["sj_export_bedden"] = n_bedden
         context.scene["sj_export_uitslag"] = bed_tekst
         for o in context.view_layer.objects:
@@ -248,17 +248,16 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
         waarschuwing = rood.tekst(lijst)
         context.scene["sj_export_rood"] = waarschuwing
         if samen:
-            waar = "a temporary folder: " + map_ if niet_opgeslagen(context.scene) else map_
-            melding = f"{bed_tekst}: {os.path.basename(geschreven[0])} in {waar}"
+            waar = t("a temporary folder: ") + map_ if niet_opgeslagen(context.scene) else map_
+            melding = t("{}: {} in {}", bed_tekst, os.path.basename(geschreven[0]), waar)
             if niet_opgeslagen(context.scene):
-                melding += ". Save your .blend (Ctrl+S) and export again to get it next to it"
+                melding += t(". Save your .blend (Ctrl+S) and export again to get it next to it")
             if groot_tekst:
                 melding += ". " + groot_tekst
         elif niet_opgeslagen(context.scene):  # #387: say it where people look, not only in More settings
-            melding = (f"{len(geschreven)} {formaat} files in a temporary folder: {map_}. "
-                       "Save your .blend (Ctrl+S) and export again to get them next to it")
+            melding = t("{} {} files in a temporary folder: {}. Save your .blend (Ctrl+S) and export again to get them next to it", len(geschreven), formaat, map_)
         else:
-            melding = f"{len(geschreven)} {formaat} files in {map_}"
+            melding = t("{} {} files in {}", len(geschreven), formaat, map_)
         if waarschuwing:
             melding += ". " + waarschuwing
         self.report({"WARNING"} if waarschuwing or groot_tekst or niet_opgeslagen(context.scene) else {"INFO"}, melding)

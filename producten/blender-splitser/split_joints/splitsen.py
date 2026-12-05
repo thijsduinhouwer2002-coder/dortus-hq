@@ -15,6 +15,7 @@ from . import controle, kleuren, plan, snedes, uit_elkaar, verbind_3d, verbinder
 from . import volgorde as volgorde_mod
 from .eigenschappen import bed, eenheid_per_mm, maat_mm, verbind_opties
 from .gesloten import foute_randen, is_gesloten
+from .vertaal import t
 
 STUKKEN = "Click Cuts pieces"
 BUITEN_MM = 10.0  # outer boxes reach this far past the model
@@ -240,8 +241,7 @@ def label_object(naam, labels, diepte, u, col, meldingen):
         me, _breedte = vormen.label_mesh(lb["tekst"], lb["h"], diepte, lb["p"], lb["as"], lb["teken"], u,
                                          max_breedte=lb.get("breed"), richting=lb.get("richting"))
         if me is None or foute_randen(me):
-            meldingen.append(f"Piece {lb['tekst'].split('-')[0]}: the number {lb['tekst']} could not be made "
-                             "as a closed shape and was left out")
+            meldingen.append(t("Piece {}: the number {} could not be made as a closed shape and was left out", lb['tekst'].split('-')[0], lb['tekst']))
             lb["weg"] = True
             if me is not None:
                 bpy.data.meshes.remove(me)
@@ -303,7 +303,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         ok, fout = is_gesloten(ob)
         if not ok:
             scene["sj_geweigerd"] = f"open:{fout}"
-            self.report({"ERROR"}, f"{ob.name} is not watertight ({fout} bad edges). Use Make watertight first.")
+            self.report({"ERROR"}, t("{} is not watertight ({} bad edges). Use Make watertight first.", ob.name, fout))
             return {"CANCELLED"}
         u = eenheid_per_mm(scene)
         punten, tri = snedes.mesh_mm(ob, scene)
@@ -312,7 +312,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         n_cellen = plan.aantal_cellen(lo, hi, sn)
         if n_cellen > plan.MAX_CELLEN:
             scene["sj_geweigerd"] = f"cellen:{n_cellen}"
-            self.report({"ERROR"}, f"These cuts make {n_cellen} cells (limit {plan.MAX_CELLEN}). Remove cuts or plan again")
+            self.report({"ERROR"}, t("These cuts make {} cells (limit {}). Remove cuts or plan again", n_cellen, plan.MAX_CELLEN))
             return {"CANCELLED"}
         scene["sj_geweigerd"] = ""
         inst.uitslag = ""
@@ -352,8 +352,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             bpy.data.collections.remove(hulp)
             bpy.data.collections.remove(col)
             scene["sj_geweigerd"] = "leeg"
-            self.report({"ERROR"}, f"No pieces came out of {ob.name}: parts of it overlap. "
-                                   "Use Make watertight, then Split again")
+            self.report({"ERROR"}, t("No pieces came out of {}: parts of it overlap. Use Make watertight, then Split again", ob.name))
             return {"CANCELLED"}
         # #511: numbers as build order, every next piece shares a cut face with one you already have
         paren = volgorde_mod.buren(punten, tri, cellen, grenzen)
@@ -439,12 +438,12 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         scene["sj_duur_s"] = round(time.time() - t0, 2)
         if opties.get("soort") == "magneet":
             n_mag = sum(len(gaten.get(ijk, [])) for ijk in volgorde)
-            tekst = f"{len(stukken)} pieces, holes for {n_mag} magnets of {inst.magneet} mm"
+            tekst = t("{} pieces, holes for {} magnets of {} mm", len(stukken), n_mag, inst.magneet)
         else:
-            tekst = f"{len(stukken)} pieces, {sum(a for _d, _v, a in pennen)} pins"
-        tekst += f", {rood} need attention" if rood else ", all fit"
+            tekst = t("{} pieces, {} pins", len(stukken), sum(a for _d, _v, a in pennen))
+        tekst += t(", {} need attention", rood) if rood else t(", all fit")
         if meldingen:
-            tekst += f". {len(meldingen)} notes in the panel"
+            tekst += t(". {} notes in the panel", len(meldingen))
         self.report({"WARNING"} if rood or meldingen else {"INFO"}, tekst)
         return {"FINISHED"}
 

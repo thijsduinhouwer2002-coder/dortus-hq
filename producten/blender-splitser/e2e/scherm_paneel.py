@@ -16,6 +16,8 @@ uitmap, zip_pad, blend = args[0], args[1], args[2]
 NOOIT = len(args) > 3 and args[3] == "nooit"
 # #529 deel 3: "tekst" = a 3D text is the active object, one picture of the line and the Convert to mesh button
 TEKST = len(args) > 3 and args[3] == "tekst"
+# #901: "ja" = Blender in Japanese, pictures ja-paneel-*.png of the whole panel, then quit
+JA = len(args) > 3 and args[3] == "ja"
 os.makedirs(uitmap, exist_ok=True)
 DOEL = "Click Cuts"
 staat = {"stap": 0, "pogingen": 0}
@@ -48,7 +50,16 @@ def rechtsklik():
     xdo("click", "3")
 
 
+def foto(naam):
+    return os.path.join(uitmap, ("ja-" if JA else "") + naam)
+
+
 def klaarzetten():
+    if JA:
+        v = bpy.context.preferences.view
+        v.language = "ja_JP"
+        v.use_translate_interface = v.use_translate_tooltips = v.use_translate_reports = True
+        log(f"taal {v.language}")
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
@@ -153,7 +164,7 @@ def stap():
             bpy.ops.wm.quit_blender()
             return None
         if staat["stap"] == 2:
-            pad = os.path.join(uitmap, "paneel-x.png")
+            pad = foto("paneel-x.png")
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL OK' if ok else 'PANEEL FOUT'} {pad}")
@@ -168,7 +179,7 @@ def stap():
             staat["stap"] = 3
             return 1.5
         if staat["stap"] == 3:
-            pad = os.path.join(uitmap, "paneel-meer.png")
+            pad = foto("paneel-meer.png")
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL MEER OK' if ok else 'PANEEL MEER FOUT'} {pad}")
@@ -181,7 +192,7 @@ def stap():
             staat["stap"] = 30
             return 1.5
         if staat["stap"] == 30:
-            pad = os.path.join(uitmap, "paneel-proef.png")
+            pad = foto("paneel-proef.png")
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL PROEF OK' if ok else 'PANEEL PROEF FOUT'} {pad}")
@@ -198,7 +209,7 @@ def stap():
             staat["stap"] = 32
             return 1.5
         if staat["stap"] == 32:
-            pad = os.path.join(uitmap, "paneel-stap4.png")
+            pad = foto("paneel-stap4.png")
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL STAP4 OK' if ok else 'PANEEL STAP4 FOUT'} {pad}")
@@ -217,7 +228,13 @@ def stap():
             # third picture: More settings closed with notes, so the notes line can be seen whole (keuring
             # run 10, M1). Uses the notes of this Split; when there are none, two example notes (logged).
             inst = bpy.context.scene.split_joints
-            if not inst.meldingen.strip():
+            if JA:  # notes in the words of the add-on, so the Japanese lines can be seen
+                import importlib
+                vt = importlib.import_module("bl_ext.user_default.click_cuts.vertaal").t
+                inst.meldingen = "\n".join([vt("{}: no room for the number on a part of this face", vt("Cut {}-{}", 2, 3)),
+                                            vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", vt("Cut {}-{}", 1, 3), 2.1, vt("a pin"), 4.0)])
+                log(f"noten JA: {inst.meldingen!r}")
+            elif not inst.meldingen.strip():
                 inst.meldingen = ("Piece 02: no room for the number on a part of this face\n"
                                   "Piece 03: piece only 2.1 mm thick here, a pin needs 4.0 mm: glue this joint")
                 log("noten: voorbeeldnoten gezet (deze Split had geen noten)")
@@ -228,10 +245,31 @@ def stap():
             staat["stap"] = 4
             return 1.5
         if staat["stap"] == 4:
-            pad = os.path.join(uitmap, "paneel-noten.png")
+            pad = foto("paneel-noten.png")
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL NOTEN OK' if ok else 'PANEEL NOTEN FOUT'} {pad}")
+            if JA:
+                import importlib
+                kik = importlib.import_module("bl_ext.user_default.click_cuts.in_een_klik")
+                regel = kik.uitslag_tekst(bpy.context.scene)
+                log(f"uitslag JA: {regel!r}")
+                jap = bool(regel) and any(ord(c) > 0x3000 for c in regel[0])
+                # keuring #910: these two messages crashed or swapped values in Japanese; through the real code
+                import numpy as np
+                vb = importlib.import_module("bl_ext.user_default.click_cuts.verbinders")
+                pl = importlib.import_module("bl_ext.user_default.click_cuts.plan")
+                try:
+                    mag = vb.melding_geen_pen(np.array([5.0, 6.0]), 10.0, vb.magneet_opties("10x3", 0.2, 1.2))
+                    een = pl.eenheid_tekst("Suzanne", 50000.0, 1.0, 0.001)
+                except Exception as e:
+                    mag = een = f"FOUT {e!r}"
+                log(f"magneet JA: {mag!r}")
+                log(f"eenheid JA: {een!r}")
+                jap = jap and "壁 1.2 mm 込みで 12.6 mm" in mag and "（m のシーンに mm のモデル）" in een
+                log(f"{'JAPANS OK' if ok and jap else 'JAPANS FOUT'} {pad}")
+                bpy.ops.wm.quit_blender()
+                return None
             venster, gebied, ui, hoofd = gebied_3d()
             # 1.1 (#238): the wheel clicks for the fit test picture can reach the viewport and zoom it, so the
             # piece fell off the screen. Put the view back as at the start before measuring the line.

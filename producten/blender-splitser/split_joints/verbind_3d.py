@@ -10,6 +10,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 from . import doorsnede, verbinders
+from .vertaal import t as vt
 
 EXTRA_DIEPTE_MM = 0.3  # each hole is half a pin plus this much, so the pin always goes all the way in
 
@@ -124,7 +125,7 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                 kl = doorsnede.klaring(us, vs, binnen)
                 lab, n_eil = doorsnede.eilanden(binnen)
                 np_, nq = nummers[ijk_p], nummers[ijk_q]
-                naam = f"Cut {np_}-{nq}"
+                naam = vt("Cut {}-{}", np_, nq)
                 dik = min(c - mn_p[as_], mx_q[as_] - c)
 
                 def punt3(u_, v_):
@@ -158,11 +159,10 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                             pennen[(d, vorm)] = pennen.get((d, vorm), 0) + 1
                     if eil["melding"]:
                         if dik < diepte + opties["wand"]:
-                            wat = "a magnet" if soort == "magneet" else "a pin"
-                            meldingen.append(f"{naam}: piece only {dik:.1f} mm thick here, {wat} needs "
-                                             f"{diepte + opties['wand']:.1f} mm. Glue this joint")
+                            wat = vt("a magnet" if soort == "magneet" else "a pin")
+                            meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
                         else:
-                            meldingen.append(f"{naam}: {eil['melding']}")
+                            meldingen.append(vt("{}: {}", naam, eil['melding']))
                     if label_aan and eil["label"]:
                         u_, v_, hh, d2 = eil["label"]
                         p3 = list(punt3(u_, v_))
@@ -176,5 +176,5 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                             labels.setdefault(ijk, []).append({"tekst": tt, "p": p3, "as": as_, "teken": tk, "h": hh,
                                                                "richting": richting, "breed": breed})
                     elif label_aan and eil["oppervlak"] > 4.0:
-                        meldingen.append(f"{naam}: no room for the number on a part of this face")
+                        meldingen.append(vt("{}: no room for the number on a part of this face", naam))
     return gaten, labels, [(d, vorm, n) for (d, vorm), n in sorted(pennen.items())], meldingen

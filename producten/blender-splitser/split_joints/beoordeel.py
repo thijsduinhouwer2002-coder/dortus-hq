@@ -147,8 +147,9 @@ class Keuze(bpy.types.Operator):
 
     @classmethod
     def description(cls, _context, properties):
-        return {"rate": f"Open the {WINKEL[0]} page in your browser to leave a rating",
-                "later": f"Ask again after {DREMPEL} more good results", "never": "Don't ask again"}[properties.keuze]
+        from .vertaal import t
+        return {"rate": t("Open the {} page in your browser to leave a rating", WINKEL[0]),
+                "later": t("Ask again after {} more good results", DREMPEL), "never": t("Don't ask again")}[properties.keuze]
 
     def execute(self, context):
         if self.keuze == "rate":
@@ -169,13 +170,14 @@ class Vraag(bpy.types.Operator):
         return {"FINISHED"}
 
     def draw(self, _context):
+        from .vertaal import t
         kol = self.layout.column()
-        kol.label(text=f"Enjoying {KORT}?", icon="SOLO_OFF")
+        kol.label(text=t("Enjoying {}?", KORT), icon="SOLO_OFF")
         kol.label(text="A short rating helps other makers find it.")
         kol.separator()
         knop = kol.column()
         knop.scale_y = 1.3
-        knop.operator(Keuze.bl_idname, text=f"Rate on {WINKEL[0]} (opens browser)", icon="URL").keuze = "rate"
+        knop.operator(Keuze.bl_idname, text=t("Rate on {} (opens browser)", WINKEL[0]), icon="URL").keuze = "rate"
         rij = kol.row(align=True)
         rij.operator(Keuze.bl_idname, text="Later").keuze = "later"
         rij.operator(Keuze.bl_idname, text="Don't ask again").keuze = "never"

@@ -7,6 +7,7 @@ the buttons at once."""
 import bpy
 
 from . import in_een_klik
+from .vertaal import t
 
 TAB = "Click Cuts"
 GEEN_KEUZE = "Select your model first: click it in the viewport, then right-click it"
@@ -78,7 +79,7 @@ class SPLIT_JOINTS_OT_split_to_fit_menu(bpy.types.Operator):
             return False
         if in_een_klik.kies_model(context) is None:
             geen_mesh = in_een_klik.geen_mesh_tekst(context)  # #529: say what is wrong with what they clicked
-            cls.poll_message_set(f"{geen_mesh}: use Object > Convert > Mesh first" if geen_mesh else GEEN_KEUZE)
+            cls.poll_message_set(t("{}: use Object > Convert > Mesh first", geen_mesh) if geen_mesh else GEEN_KEUZE)
             return False
         return True
 

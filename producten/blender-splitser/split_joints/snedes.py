@@ -9,6 +9,7 @@ from mathutils import Vector
 
 from . import plan
 from .eigenschappen import bed, eenheid_per_mm
+from .vertaal import t
 
 COLLECTIE = "Click Cuts cut planes"
 ASNAAM = "XYZ"
@@ -206,9 +207,9 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
                 o.select_set(False)
         ob.select_set(True)
         context.view_layer.objects.active = ob
-        tekst = f"{uit['stukken']} pieces, {len(uit['snedes'])} cuts. Move a cut with G if you like."
+        tekst = t("{} pieces, {} cuts. Move a cut with G if you like.", uit['stukken'], len(uit['snedes']))
         if andere:  # keuring A10b: the other selected objects are not silently ignored
-            tekst += f" Only {ob.name} is planned: {len(andere)} other selected objects are not part of it"
+            tekst += t(" Only {} is planned: {} other selected objects are not part of it", ob.name, len(andere))
             scene["sj_andere_gekozen"] = len(andere)
             self.report({"WARNING"}, tekst)
         else:

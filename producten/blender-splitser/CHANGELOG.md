@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.16
+- New: the Click Cuts panel speaks Japanese when Blender is set to Japanese (Edit > Preferences > Interface > Language): every button, heading, tooltip and message. In any other language it stays in English.
+
 ## 1.1.15
 - New: with 3MF chosen, Export now writes one file with every part and pin plate laid out on the bed of your printer, a few millimeters apart and turned where that saves room. When they do not all fit, a next bed starts beside the first. In your slicer, the parts of the next beds lie beside the first plate: move them to a plate of their own. One file to drag into your slicer instead of one per part. The message after Export says how many beds you need, like "8 parts and 2 pin plates on 2 beds". A part that fits no empty bed is never left out: the message names it and it gets a bed of its own. Want one file per part, as before? Switch off One file, laid out on beds under More settings.
 

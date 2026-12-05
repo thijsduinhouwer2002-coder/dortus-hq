@@ -640,5 +640,38 @@ stap("bedden #729: twee stukken 150 x 80 op een A1 mini (170): één bed", nb ==
 pl, nb, tg = bedden.pak([(150, 80)] * 3, (170, 170))
 stap("bedden #729: drie stukken 150 x 80 op 170: twee bedden", nb == 2 and not tg, f"{nb} {pl}")
 
+# 8. Japanese panel (#901, keuring #910): every Japanese line takes the same values as its English key,
+# at the same place and with the same format, so no message crashes or swaps two numbers in Japanese.
+import string
+vertaal = importlib.import_module("split_joints.vertaal")
+
+
+def velden(tekst):
+    auto, uit = 0, []
+    for _l, naam, spec, _c in string.Formatter().parse(tekst):
+        if naam is None:
+            continue
+        if naam == "":
+            naam, auto = auto, auto + 1
+        uit.append((int(naam), spec))
+    return sorted(uit)
+
+
+slecht = []
+for en, ja in vertaal.JA.items():
+    try:
+        ve = velden(en)
+        ja.format(*[1.5] * len(ve))
+        if ve != velden(ja):
+            slecht.append(en)
+    except (ValueError, IndexError, KeyError) as e:
+        slecht.append(f"{en}: {e}")
+stap(f"Japans #910: alle {len(vertaal.JA)} teksten met dezelfde velden als het Engels", not slecht, str(slecht[:3]))
+ja_mag = vertaal.JA["too small for a magnet: the face is {:.1f} mm across, a {} needs {:.1f} mm with {:.1f} mm wall. Glue this joint or pick a smaller magnet"].format(12.0, "10x3", 12.6, 1.2)
+stap("Japans #910: magneet te klein, breedte 12.0, nodig 12.6, wand 1.2 op de goede plek",
+     "面の幅は 12.0 mm" in ja_mag and "壁 1.2 mm 込みで 12.6 mm" in ja_mag, ja_mag)
+ja_een = vertaal.JA[": a {} model in a {} scene"].format("mm", "m")
+stap("Japans #910: eenheid, mm-model in een m-scène", ja_een == "（m のシーンに mm のモデル）", ja_een)
+
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)
