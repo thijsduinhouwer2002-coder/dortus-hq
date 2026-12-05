@@ -330,3 +330,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - za 5 dec 20:34, hoofdchat: Japanse avatar-Short op YouTube https://youtube.com/shorts/eJWIkexKB4w (Daan ja #955, Lotte ja Japanse tekst, link dortus.com/ja/avatar/?utm_source=youtube-ja-avatar&utm_medium=avatar) en als video op BOOTH Pro 9296907 in plaats van 6-5rpiggTlg (curl GEZIEN).
 - za 5 dec 20:54, hoofdchat: Gumroad Pro: regel 'No Blender? We make the kit for you ($29)...' onder de avatar-video, link yttrsb?utm_source=gumroad-pro&utm_medium=avatar (zelfde zin als Lotte ja #957, curl GEZIEN).
 - za 5 dec 21:39, hoofdchat: Engelse ondertitels (cuts-lang.srt, release regisseur-32) gepubliceerd bij _jYrQXgm4qU, videotaal op Engels gezet (kanaalstandaard niet gewijzigd).
+- za 5 dec 22:21, hoofdchat: vaste reactie onder Cuts-Short W-giu5Y8yL8 met link dortus.com/click-cuts/?utm_source=youtube-cuts-short-comment + fit-test-zin (GEZIEN 'Vastgezet door @Dortusapps').
