@@ -268,3 +268,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 ±14:28 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 74a89ce..52eb52a: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-52eb52a.md`. Moet en kan: **Moet:** geen. **Kan:** - Laat de toets de echte eindmelding van Figure from rig controleren, niet alleen `snipper_tekst` (A3). - Bevestig vóór uitbrengen waar `cj_snippers_weg` gezet wordt, en dat e2e 47519926793 bij deze commit hoort (A2, A4). - Haal Pro-regels uit de gratis CHANGELOG, en houd de gratis sectie onder 1024 tekens (B4). - Splits `rig.py` op (B3). - Controleer op een scherm of de lange melding leesbaar blijft (C2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 5 dec 2026 15:12 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
