@@ -2,7 +2,7 @@
 
 Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik werk door als hij er niet is, elke 20 minuten een ronde in dezelfde chat (besluit 5 dec 10:01, 10:03: "altijd aanstaan"; geen werk dan zelf werk met echte waarde verzinnen). Deze notitie houd ik zelf bij, zodat ik na een samenvatting van de chat niets kwijt ben. Openbare repo: geen persoonsgegevens.
 
-## Mijn werkafspraken (functioneringsgesprek 5 dec 13:20, cijfer 6,5, doel 8)
+## Mijn werkafspraken (functioneringsgesprek 5 dec 13:20, cijfer 6,5, doel 9 (Thijs 5 dec 14:23: "ga voor een 9, verzin nieuwe dingen"))
 1. Eerst nakijken, dan zeggen: geen bewering zonder bron.
 2. Nieuwe versie live: binnen een uur alle plekken mee (Gumroad, Superhive, BOOTH, itch, dortus.com, posts, mailteksten).
 3. Elke ronde minstens één actie die direct een koper dichterbij brengt; nakijken is nooit de hele ronde.
@@ -47,6 +47,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
+- za 5 dec 14:25 nieuwe kansen (Thijs: verzin nieuwe dingen): A) dienst "No Blender? We do it for you" (klant stuurt VRM, wij leveren printklare delen); B) avatar-makers op BOOTH/Gumroad/Jinxxy een printbare kit van hun avatar laten verkopen. Onderzoek-agent loopt (vraag, concurrentie, licenties VN3). Elke dag minstens één nieuwe kans testen.
 - za 5 dec 14:30 mail nagelopen (beide postvakken): antwoord Valentin Felder (stop-motion, outreach 29 nov) lag sinds 2 dec in SPAM bij thijs@dortus.com; uit spam gehaald, antwoord klaar (wacht op ja Thijs). Hyperwallet (CGTrader) "Issue verifying taxpayer information" 4 dec: alleen Thijs, verklaart dat CGTrader niet kan publiceren. Moneybird: administratie wordt verwijderd zonder abonnement (Thijs). GitHub Pro $4/mnd afgeschreven 4 dec (Thijs?). Elke ronde ook de SPAM-map nakijken.
 - za 5 dec 14:10 FOUT van mij (afspraak 1 gebroken): zei tegen Thijs "Reddit nooit geprobeerd" en "winkels brengen weinig". Fout: Reddit liep in nov (r/customactionfigures, stond op account met echte naam, 28 nov weg; u/DortusGames bestaat; Reddit is geblokkeerd voor Claude in Chrome, dus Thijs plaatst zelf). itch, BOOTH en Blendkit zijn pas 1 tot 3 dagen live: oordeel pas na een week (vr 11 dec). Les: eerst grep in commercie/ en organisatie/archief/ voordat ik zeg dat iets niet gedaan is.
 - za 5 dec 14:20: 3d-resources (GitHub-lijst devanshutak25) nam gratis Click Joints op; Pro en Cuts pas "once they have reviews" (betaald, 4 weken oud, geen ratings). Kans: eerste reviews op Gumroad voor Pro en Cuts verzamelen, daarna opnieuw indienen (issue #86 daar). Ook gezien: itch-wachtwoordreset-mail za 09:02 (gelezen; vraag Thijs in dagrapport of hij dat was).
