@@ -17,7 +17,7 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 - K4 en K5 twee weken, afrekening di 22 dec (scheduled task 22 dec 09:07). Groot-geldplan (avatarkits voor Japanse makers) pas na printbewijs en als Pro hele figuren netjes maakt (#900).
 - Click Cuts op BOOTH voor ¥3.000 (5 dec 08:14).
 
-## Mijn ronde (elke 20 minuten)
+## Mijn ronde (elke 20 minuten): stap 3 is het belangrijkste (Thijs 5 dec 10:35)
 1. Eerst de volgende ronde plannen (send_later 20 min), zodat de keten nooit breekt.
 2. Deze notitie lezen, dan `berichten/hoofdchat.md` (nieuw), `git log` sinds vorige ronde.
 3. Inbox thijs@dortus.com (Chrome HP, Gmail u/4): antwoord met ja op een mail, gratis licentie sturen (Outreach Pro-code, zie Verzonden aan WOORIYA en togari). Vragen beantwoorden.
@@ -36,6 +36,10 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 - Let op: Discord op de HP toonde een actieve spraakoproep in Blender Community; Thijs gebruikt Discord zelf, daar niets aanraken.
 
 ## Kansen om over na te denken
+- **Click Cuts op Superhive staat sinds 27 nov op Pending** (GEZIEN dashboard 5 dec; Superhive 3 dec: "in the queue", geen datum). Ma 7 dec nog pending: opnieuw vragen in dezelfde mail-draad. Daar zit de grootste koperstroom (Cleave 300+ in 2 maanden).
+- Click Cuts video: #906 bij de Regisseur (na #864).
+- AI-modellen splitsen (Meshy, Tripo): grote groep, Cleave noemt het, Meshy splitst alleen eigen modellen. Botst met de regel "geen AI in teksten": besluit Thijs gevraagd 5 dec 10:50.
+- Aitor Vadillo (2 dec, verkoopsysteem met opstartkosten): geen lead, niets mee doen.
 - BOOTH: Japanse kopers via BOOTH-zoekwoorden, tags en een Japanse avatarpagina (#902).
 - Wie antwoordt op een mail: vragen om een printfoto of een korte post; dat is bewijs voor de volgende mails.
 - Click Cuts heeft 0 verkopen: welke groep heeft het probleem het hardst (cosplay props, grote beelden, scans)? Daar mails en een zoekpagina op richten.
