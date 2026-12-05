@@ -1,6 +1,12 @@
-# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT r3, WACHT OP DE STEM
+# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT r4, WACHT OP DE STEM
 
 Issue #864 (hoofdlijn Thijs 4 dec): van VRoid-avatar naar beweegbare printfiguur. Avatar AvatarSample_D (CC0, https://opengameart.org/sites/default/files/avatarsample_d_0.zip, `.vrm` hernoemd naar `.glb`, niet in de repo).
+
+## Stand r4 (za 5 dec ±03:45 NL)
+- Opnieuw opgenomen met **Pro 1.2.15 van main** (`PRO_VERSIE=1.2.15 bash producten/blender-gewrichten/e2e/maak_zip.sh betaald`, verder `neem_op.sh` ongewijzigd): **8 gewrichten** (schouders, ellebogen, heupen 0 tot 60, knieën 0 tot 135), **9 delen**, nek overgeslagen, knie stopt op 135,08, rood tot 150, pose 0 botsingen, vangnet leeg (GEZIEN, `opname.log.gz`).
+- Ondertitels in `plan67.json` aangepast ("9 separate parts", "8 joints in one go: shoulders, elbows, hips, knees"). Voorleestekst versie 2 (zin 4 tot 6) in `voorlees67.md`.
+- Eigen controle concept r4 (muziek, `/tmp`): 21,20 s, 636 beelden 30/1, 0 afwijkende stappen, geluid_check GOED (-13,4 dB, piek -1,5 dB), 18 beelden zelf bekeken. Eerste beeld `eerste-beeld-r4.jpg` (zelfde hook als r2, nu met groene heupbanden).
+- Deze versie past alleen bij een live Pro 1.2.15. Plaatsen pas als 1.2.15 op Gumroad staat.
 
 ## Stand r3 (vr 4 dec ±21:40 NL)
 - **Ogen opgelost:** `figuur_vroid._ogen` leest nu per laag (oogwit, iris, glans, huid, lijn, wimpers, wenkbrauw) het plaatje zelf op het punt dat het dichtst bij elk vlak van de gesloten mesh ligt; de bovenste laag die daar niet doorzichtig is, wint. Vlakken die eerst een doorzichtig stuk van een laag pakten, worden huid (weg: de donkere vlek op het voorhoofd). Iris kleurt naar het plaatje (mediaan). Mond niet: dat plaatje bevat ook de open monden. Uit te zetten met `CJ_VROID_OGEN=0`.

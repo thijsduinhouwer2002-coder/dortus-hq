@@ -1,5 +1,5 @@
 {
- "uitleg": "Regisseur 67 (vr 4 dec 2026 avond, #864): CONCEPT Pro-Short VRoid-avatar (AvatarSample_D, CC0). Echte klik Figure from rig (6 gewrichten), Exploded view, rechterknie tot de stop en rood voorbij, kleur per materiaal, pose, eindbeeld $19. Tijdelijk met kniegrens in de rig (zie LEESMIJ); niet voor keuring tot Pro de knie zonder grens naar achter buigt.",
+ "uitleg": "Regisseur 67 (#864): CONCEPT r4 Pro-Short VRoid-avatar (AvatarSample_D, CC0), opgenomen met Pro 1.2.15 van main (za 5 dec). Echte klik Figure from rig (8 gewrichten, 9 delen, heupen nu mee, nek overgeslagen), Exploded view, linkerknie tot de stop en rood voorbij, kleur, pose, eindbeeld $19. Wacht op de stem van Max.",
  "pijl_schaal": 2.0,
  "eind_sec": 3.0,
  "stukken": [
@@ -124,7 +124,7 @@
      "van": 0,
      "tot": 9.0,
      "regels": [
-      "7 separate parts,",
+      "9 separate parts,",
       "made from the rig"
      ],
      "g": 76,
@@ -160,10 +160,10 @@
      "van": 0,
      "tot": 9.0,
      "regels": [
-      "6 joints in one go:",
-      "shoulders, elbows, knees"
+      "8 joints in one go:",
+      "shoulders, elbows, hips, knees"
      ],
-     "g": 70,
+     "g": 64,
      "y": 250,
      "geel": [
       0
@@ -204,7 +204,7 @@
      "tot": 1.85,
      "regels": [
       "The knee stops",
-      "at 135\u00b0"
+      "at 135°"
      ],
      "g": 84,
      "y": 150,

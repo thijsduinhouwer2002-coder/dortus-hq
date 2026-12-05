@@ -5,13 +5,13 @@ Stem: ElevenLabs "Max - Witty Commercial Actor". Eén bestand `avatar67-elevenla
 1. Your VRoid avatar... as a poseable figure on your desk? (hook, gekleurde avatar)
 2. This is a free VRoid sample avatar, in Blender. (begin opname)
 3. One click on Figure from rig, and Click Joints Pro reads her skeleton. (echte klik)
-4. Seven separate parts, made from the rig. (delen in kleur)
-5. Six joints in one go: shoulders, elbows and knees. (lijst in het paneel)
-6. Not every bone gets a joint: on this avatar, the neck and hips are skipped. (lijst)
+4. Nine separate parts, made from the rig. (delen in kleur)
+5. Eight joints in one go: shoulders, elbows, hips and knees. (lijst in het paneel)
+6. Not every bone gets a joint: on this avatar, the neck is skipped. (lijst)
 7. The knee stops at a hundred and thirty-five degrees. (knie tot de stop)
 8. Push further, and red shows where the parts would hit. (rood voorbij)
 9. Then give it colour, and pose it before you print. (kleur en pose)
 10. Print the Fit test strip first: every printer is different. (Fit test-zin)
 11. Click Joints Pro, for Blender. Link at dortus dot com slash Y T. (eindbeeld)
 
-Waar (GEZIEN in de opnames van 4 dec met Pro 1.2.14 van main): 6 gewrichten, 7 delen, nek en heupen overgeslagen, knie stopt op 135 graden, rood voorbij de stop. Niets over printen of klikken beweerd; geen AI.
+**Versie 2 (za 5 dec): zin 4 tot 6 nieuw.** Waar (GEZIEN in de opname van za 5 dec ±03:30 met Pro 1.2.15 van main): 8 gewrichten (schouders, ellebogen, heupen, knieën), 9 delen, nek overgeslagen, knie stopt op 135 graden, rood voorbij de stop. Niets over printen of klikken beweerd; geen AI.
