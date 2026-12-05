@@ -47,6 +47,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
+- za 5 dec 14:10 FOUT van mij (afspraak 1 gebroken): zei tegen Thijs "Reddit nooit geprobeerd" en "winkels brengen weinig". Fout: Reddit liep in nov (r/customactionfigures, stond op account met echte naam, 28 nov weg; u/DortusGames bestaat; Reddit is geblokkeerd voor Claude in Chrome, dus Thijs plaatst zelf). itch, BOOTH en Blendkit zijn pas 1 tot 3 dagen live: oordeel pas na een week (vr 11 dec). Les: eerst grep in commercie/ en organisatie/archief/ voordat ik zeg dat iets niet gedaan is.
 - za 5 dec 14:20: 3d-resources (GitHub-lijst devanshutak25) nam gratis Click Joints op; Pro en Cuts pas "once they have reviews" (betaald, 4 weken oud, geen ratings). Kans: eerste reviews op Gumroad voor Pro en Cuts verzamelen, daarna opnieuw indienen (issue #86 daar). Ook gezien: itch-wachtwoordreset-mail za 09:02 (gelezen; vraag Thijs in dagrapport of hij dat was).
 - za 5 dec 14:15: BOOTH Click Cuts 1.1.16 live (Japans paneel). Click Cuts 1.1.17 (naden glTF/OBJ/FBX samen) bij Daan #927: na ja overal plaatsen (Gumroad, itch, BOOTH, Superhive nog Pending).
 - Chrome terug 12:45. Gedaan: BOOTH Pro 1.2.15, Click Cuts 1.1.16 op Gumroad. Click Cuts 1.1.16 ook op itch (13:15). Nog: BOOTH Cuts na keuring #920.
