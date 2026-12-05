@@ -280,3 +280,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 16:02 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 5 dec 2026 ±16:53 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 5f7f752..a2ab137: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-a2ab137.md`. Moet en kan: **Moet:** geen. **Kan:** - Kan: README-zin "Nothing was skipped." laten vervallen als er snippers zijn weggelaten, of de twee zinnen samenvoegen (A5). - Kan: de README van E en F nalezen op Blender-advies dat de klant niet kan opvolgen, en de regex voor de overgeslagen-tekst aanpassen (A6). - Kan: het script laten melden of dat het niet KLAAR is als de dijen één deel zijn of als meer dan een paar gewrichten zijn overgeslagen, in plaats van altijd KLAAR (A4). - Kan: een kleine toets in de e2e voor `maak_kit.py` op AvatarSample_D, zodat het script niet stil stuk gaat als Pro verandert. - Kan: de Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
