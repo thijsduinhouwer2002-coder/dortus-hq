@@ -55,7 +55,7 @@ Does it fix broken meshes?
 Make watertight makes a closed copy (voxel remesh). Very large or detailed models may need to be cleaned first.
 
 Does it work on a model from Meshy or Tripo?
-Yes, on the GLB or OBJ file you download from them. Such models often come in split at their texture seams: Split to fit joins those seams first, so the model keeps its detail, then cuts it into parts with pins and part numbers that fit your bed. Where a cut face has no room for a pin, it tells you to glue that joint. Tested on two Meshy models and one Tripo model in Blender 4.2 and 5.3.
+Yes, on the GLB or OBJ file you download from them. Such models often come in split at their texture seams: Split to fit joins those seams first, so the model keeps its detail, then cuts it into parts that fit your bed, with pins and, where there is room, part numbers. Where a cut face has no room for a pin, it tells you to glue that joint. Tested on two Meshy models and one Tripo model in Blender 4.2 and 5.3.
 
 Split to fit says "Wrong unit?"
 Your model is 1000 times too big or too small for the scene, usually a model made in mm in a scene in meters. Open More settings, step 2, and click Convert to mm. It sets the scene unit; your model does not change.

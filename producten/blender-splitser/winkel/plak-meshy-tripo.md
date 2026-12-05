@@ -15,12 +15,12 @@ Zelfde vervanging op itch.io (`winkel/plak-itchio.md` regel 44 heeft dezelfde zi
 ## 2. Gumroad, Questions. Nieuwe vraag direct na "Does it fix broken meshes?"
 
 > **Does it work on a model from Meshy or Tripo?**
-> Yes, on the GLB or OBJ file you download from them. Such models often come in split at their texture seams: Split to fit joins those seams first, so the model keeps its detail, then cuts it into parts with pins and part numbers that fit your bed. Where a cut face has no room for a pin, it tells you to glue that joint. Tested on two Meshy models and one Tripo model in Blender 4.2 and 5.3.
+> Yes, on the GLB or OBJ file you download from them. Such models often come in split at their texture seams: Split to fit joins those seams first, so the model keeps its detail, then cuts it into parts that fit your bed, with pins and, where there is room, part numbers. Where a cut face has no room for a pin, it tells you to glue that joint. Tested on two Meshy models and one Tripo model in Blender 4.2 and 5.3.
 
 Bron per zin:
 - GLB en OBJ: de Meshy-modellen zijn GLB, het Tripo-model is OBJ (tabel). FBX staat er niet in: niet getest.
 - Naden samen, detail blijft: CHANGELOG 1.1.17 ("Split to fit now joins those seams first ... every face of your model stays"); in de test bleven alle 39.110 en 36.952 vlakken, melding "Seams joined, the model keeps its detail" (GEZIEN, log 5.3.0 en 4.2.23).
-- Pennen en nummers, passend op je bed: alle stukken groen in beide versies (tabel).
+- Pennen en nummers, passend op je bed: alle stukken groen in beide versies (tabel). "where there is room": op de reus was op 2 sneden geen plek voor het nummer op een deel van het vlak (Kan 1 Daan, #946).
 - Lijmen: meldingen "Glue this joint" op de reus (tabel); zelfde woorden als de bestaande FAQ "Thin or hollow models?".
 - "Tested on two Meshy models and one Tripo model in Blender 4.2 and 5.3": tabel, GEZIEN. Zegt niets over printen.
 - Wat er bewust niet staat: dat het elk model van Meshy of Tripo aankan, en "AI" in de vraag zelf (titelregel).
