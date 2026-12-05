@@ -1,6 +1,6 @@
 # Pro-Short Click Joints Pro met stem: "Your VRoid avatar... as a poseable figure on your desk?" (VRoid-avatar AvatarSample_D, CC0, echte klik Figure from rig, 8 gewrichten, knie tot de stop en rood voorbij, kleur en pose, eindbeeld $19)
 
-- status: wacht op keuring Daan (issue "Keur: avatar-Short"). Niet plaatsen voor zijn ja.
+- status: GEPLAATST za 5 dec 13:5x op YouTube: https://youtube.com/shorts/6-5rpiggTlg TikTok: klaar voor de Maker van Roep (eerste beeld GESLAAGD, Lotte #918; let op: stem en eindbeeld zeggen dortus.com/yt, op TikTok hoort dortus.com/tt, dus Keurder van Roep beslist).
 - kanaal: yt-short en TikTok
 - soort: video
 - product: click-joints-pro (zet van de week: avatar-lijn, #864)

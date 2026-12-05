@@ -39,7 +39,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 |---|---|---|
 | Bram | #900 avatar met haar en kleren (nakeuring loopt) | #824 ma introprijs dortus.com |
 | Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
-| Regisseur | #864 avatar-Short (keuring) | #909 Click Cuts-video |
+| Regisseur | #864 avatar-Short LIVE 13:5x (6-5rpiggTlg) | #909 Click Cuts-video |
 | Beeldmaker | #924 miniatuur Click Cuts-video | |
 | Vindbaar | #905 vijf zoekpagina's | |
 | Verspreider | #904 mails zo 6 dec, #882 printbewijs | |
