@@ -9,6 +9,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - `[KITLINK]`: een downloadlink naar de zip van run D (10 delen, 9 gewrichten, fit_test, exploded.jpg, README). NIET de oude zip in `gratis-kit/` (afgekeurd #891, 8 delen zonder heupen). De zip van run D staat niet in de repo (GEZIEN, alleen README, uitslag.json en exploded.jpg in `proeven/932-kit/`): opnieuw draaien met `levering/maak_kit.py` en op een gratis Gumroad-pagina zetten. Geen bijlage (zip in een koude mail oogt als spam, GOK).
 - `[CODE]`: Gumroad-code "Outreach Pro (15)" (geldt voor Pro Personal). Op: niet versturen en melden.
 - **Stand za 5 dec 18:40: NIET versturen tot de nakeuring van Daan op #898.** Moet 2 en 3 gedaan om 04:35. Moet 4 nu gedaan: delen, heupen en maten komen uit de kit van run D (zie kitzin). Moet 1 (kit goedgekeurd, met blinde test): de README van die kit is gekeurd (#950 ja) en het beeld van die kit is GESLAAGD in de blinde test; Daan beslist of dat genoeg is en of de alpha-bron van #891 nog bezwaar is. Open voor de hoofdchat: `[KITLINK]` en `[FOTOLINK]`.
+- **Stand za 5 dec 19:40:** Daan ja voor mail 1, 3 en 5 (#898, `nakeuring-printfoto-2026-12-05-daan.md`); mail 2 en 4 nee tot een kit zonder rafels (niet versturen). Mail 6 (Lomi's Playground) en 7 (NemoDingo) zijn vervangers, nog ter keuring. Zo staan er vijf kleinere makers klaar die we om een eerlijk oordeel vragen. `[FOTOLINK]` = exploded.jpg van run D (Daan), niet kit-1280x720.jpg.
 - Kitzin (was `[KITZIN]`), ingevuld za 5 dec 18:40 uit `producten/blender-gewrichten/proeven/932-kit/voorbeeld_README.txt` en `avatarsample_d_30cm_uitslag.json` (echte run AvatarSample_D 30 cm, 3769b67; README gekeurd door Lotte, #950 ja 8; GEZIEN). "We simplified the hair first" is eruit: deze kit kwam zonder handwerk uit het leverscript, dat alleen heel dunne stukjes haar en kleding wegliet (README).
 - `[FOTOLINK]`: liefst het blindtestbeeld van precies deze kit (`ontwerp/avatar-kit-dienst/beelden/kit-1280x720.jpg`, GESLAAGD) zodra het live staat (Gumroad of dortus.com, met eigen `utm_source`); nu nog niet live (curl dortus.com/avatar/ za 5 dec 18:35, alleen figuren.jpg, GEZIEN). Het geposeerde beeld van #876 alleen als het dezelfde kit toont, anders weglaten.
 - Adressen staan niet in de repo; elk adres staat in de kanaalbeschrijving op YouTube (curl za 5 dec ±03:30 NL, GEZIEN), steeds de zin erbij als bewijs dat het voor zakelijk contact is.
@@ -145,9 +146,60 @@ Dortus, dortus.com
 ```
 Nederlands, voor Daan: "Ik zag je video (link); je print al figuren met bewegende gewrichten. Van AvatarSample_D uit een vroege alpha van VRoid Studio (0.14, CC0) maakten we een printbare beweegbare figuur; de gewrichten maakte Click Joints Pro. 30 cm, 10 delen, 9 gewrichten (ellebogen, knieën en heupen scharnier, nek en schouders kogel), speling 0,2 mm, heel dunne stukjes haar en kleding weggelaten, fittest erbij. Foto. Kit, gratis Pro-licentie als je het op je eigen figuren wilt proberen (kies Personal, dan $0). Als je hem print en hij bevalt: foto's of filmpje, eerlijk oordeel (ook wat niet past), toestemming foto's met naam te gebruiken. Geen verplichting. Print eerst de Fit test strip: elke printer is anders."
 
+### Mail 6: Lomi's Playground (BJD, resin; vervangt mail 2)
+Toegevoegd za 5 dec ±19:35 NL na de nakeuring van Daan (mail 2 en 4 nee: de twee grote kanalen pas met een kit zonder rafels). Dit is een kleiner kanaal dat om een eerlijk oordeel gevraagd mag worden, zoals mail 1, 3 en 5.
+- Kanaal: https://www.youtube.com/@LomisPlayground , 40,8K abonnees (DERDEN, YouTube, za 5 dec). Beth, BJD's aanpassen, schrijfster (kanaalbeschrijving, DERDEN). Nog actief: video van 4 uur oud (DERDEN).
+- Waarom zij past: "Designing a new BJD head and setting up my 3d printing lab" https://youtu.be/QtALrsMGiqY (1.973 weergaven, ±1 jaar, 9:03; DERDEN) en twee resintests voor geprinte BJD's: "I tried ResiOne's 3D printing resin for BJDs" https://youtu.be/LRIfeubiCVI (4.872 weergaven) en "Testing FunCreCol's new BJD resin for 3D printing dolls" https://youtu.be/2LKJznGxa44 (1.506 weergaven) (DERDEN, zoekfragmenten YouTube). Print dus zelf poppen met gewrichten, met resin.
+- Eerder gewogen in `bundel-2026-11-30-codes.md` als "geen adres" (voor een gewone Pro-code, nooit gemaild). Nu wel een adres: https://www.ithilear.com/about.html (kop "Contact Beth": "you may contact her by sending email to ..."; curl za 5 dec ±19:30, GEZIEN).
+
+Onderwerp: `Your BJD resin tests: a free poseable figure kit to print`
+```
+Hi Beth,
+
+I found your "Designing a new BJD head and setting up my 3d printing lab" (https://youtu.be/QtALrsMGiqY) and your resin tests for printed BJDs. Since you print jointed dolls yourself, I hope this is fun to try.
+
+It is not a BJD with elastic: it is an anime avatar with printed joints. We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+
+The kit (STL): [KITLINK]
+A free Pro license, if you want to try it on your own characters: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0).
+
+If you print it and like it: a few photos, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
+
+Print the Fit test strip first: every printer is different. https://dortus.com/avatar/?utm_source=pf-lomi&utm_medium=avatar
+
+Thijs
+Dortus, dortus.com
+```
+
+### Mail 7: NemoDingo (VRChat-avatar als figuur; vervangt mail 4)
+- Kanaal: https://www.youtube.com/@nemodingo , 6,37K abonnees (DERDEN, YouTube, za 5 dec). Noah, VRChat-maker (furry-avatar "Canis"), shorts en streams.
+- Waarom hij past: "3D Printed my VRChat Avatar into a figurine!" https://youtu.be/GVMnAwN0EYI (342 weergaven, ±11 maanden, 1:02; DERDEN) en "Making my Canis Avatar in real life!" https://youtu.be/YGUWNHU9MRI (258 weergaven, ±9 maanden; DERDEN). Precies de avatar-lijn: VRChat-avatar naar figuur, alleen nog zonder gewrichten. Of hij zelf een printer heeft: titel zegt "3D Printed my", verder niet bekend (GOK).
+- Adres op https://noahe.my.canva.site (zijn portfolio, via linktr.ee/nemodingo op zijn kanaal; blok "Contact": "You can contact me for edits through many different ways. I'm so excited to work with you! Email: ..."; curl za 5 dec ±19:32, GEZIEN). Zakelijk adres voor opdrachten, dus mail kort en vriendelijk.
+- Eerlijk: Pro is getest op VRoid-avatars (live pagina: "Tested on one VRoid sample avatar at 300 mm"), niet op een furry-avatar met staart. Dat staat in de mail.
+
+Onderwerp: `Your VRChat avatar figurine: a poseable avatar kit to print (free)`
+```
+Hi Noah,
+
+I saw "3D Printed my VRChat Avatar into a figurine!" (https://youtu.be/GVMnAwN0EYI) and your Canis avatar in real life. Here is an avatar figure that can move.
+
+We made a ready-to-print poseable figure of AvatarSample_D, a sample avatar from an early VRoid Studio alpha (0.14), released under CC0. Our Blender add-on Click Joints Pro made the joints. It is 30 cm tall, in 10 parts: hinges at the elbows and knees (0 to 135°) and at the hips (0 to 60°), ball joints at the neck and shoulders (±20°), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and the kit has a fit test with clearances from 0.10 to 0.30 mm. Photo: [FOTOLINK]
+
+The kit (STL): [KITLINK]
+A free Pro license, if you want to try it on Canis: https://duinhouwer8.gumroad.com/l/click-joints-pro/[CODE] (pick Personal: the price drops to $0). To be honest, we have only tested Pro on VRoid avatars so far, so I can't promise how it handles a tail or animal legs.
+
+If you print it and like it: a few photos or a short clip, your honest opinion (also what doesn't fit), and permission to use the photos with your name. No obligation at all.
+
+Print the Fit test strip first: every printer is different. https://dortus.com/avatar/?utm_source=pf-nemodingo&utm_medium=avatar
+
+Thijs
+Dortus, dortus.com
+```
+
 ## Afgevallen (niet opnieuw proberen)
 - Al eerder in `commercie/outreach/`: Azrach Toys, Nim Productions, TinyLittles3D, Craftknights3D, Avionyx, KostaWorks, Skillful Toys, Austin's Lab, Keelan Jon, Painted4Combat, 3D Zip Guy, Loft Studios, I COULD DO THAT. DIY, Krak Fox, RC Girl, Brandon Tucker 3D, 3D Jesus, MakerBuildIt.
 - Geen openbaar adres in de kanaalbeschrijving (alleen de YouTube-knop): KawaKit Figures, Camologyx, 3D Print King, CW Studio, Adel Elbadrawy, 3DHeroes, Demarcation Media, Figure Feedback, Prisma Sinclair (197 abonnees), Ace Gamer, Wylfi, Teeny Tinkers, MDL Hosei Univ., へたっぴモデラー, フィギュア道.
+- Run za 5 dec 19:25 (14 zoekopdrachten, ±110 kanalen), geen openbaar adres: 20nik (alleen Discord), Magic Babe/Merle Jeromin, Milkyboo42, PalMel (JP VTuber, eerste printer), Yamada Lab, nookatelier, Nectar Mechanics, ShortQuickTech, Isidon.
 - Leona's Workshop: kanaalbeschrijving vraagt geen sponsor- of samenwerkingsmails.
 - Past minder: Kiyo's 3D Printing Crafts (vooral muziekfidgets), The Old Painter Man (beelden, niet beweegbaar), tetu channel, amity_sensei, Tech It Before You Wreck It (beginners en zelfportretten).
 
