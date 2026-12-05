@@ -16,7 +16,7 @@
 | 5 | Mails aan makers van avatars (hooguit 5 per dag) | Verspreider, Daan keurt, hoofdchat verstuurt | #865, #869 | 3 mails ter keuring |
 | 6 | BOOTH-tekst JP met de avatarhoek | hoofdchat | #873 | **live** op BOOTH 9296907 met tags VRoid, VRChat, VRM, アバター (vr 4 dec 22:40, curl GEZIEN) |
 | 8 | Gratis printset AvatarSample_D (CC0) op BOOTH, Printables, Gumroad als lokker | hoofdchat, Daan keurt | #891 | **geparkeerd**: Daan nee (#891, licentie alpha-avatar, haar gesmolten, geen blinde test); later opnieuw met 1.2.15 en een andere CC0-avatar |
-| 7 | Heupen op VRoid (1.2.15) | hoofdchat, Daan keurt, Bram zet op main | #881, #885 | tak heup-scharnier 928170c: 9 van 9 op 360 mm, 10 gesloten delen (GEZIEN); keuring Daan |
+| 7 | Heupen op VRoid (1.2.15) **live za 5 dec 08:45** op Gumroad, Superhive, BOOTH | hoofdchat, Daan keurt, Bram zet op main | #881, #885 | tak heup-scharnier 928170c: 9 van 9 op 360 mm, 10 gesloten delen (GEZIEN); keuring Daan |
 
 ## Lopende verkoop
 **Verkopen Pro:** 3 betaald totaal: Gumroad 2 ($19 op 22 nov, $12 INTRO12 op 3 dec) en Superhive 1 ($7,22 op 26 nov), plus 2 makerscopieën van $0 (Gumroad telt 4) (GEZIEN, Meter za 5 dec 08:45). Laatste verkoop do 3 dec 19:36. Via `utm_medium=avatar`: 0. Click Cuts: 0.
