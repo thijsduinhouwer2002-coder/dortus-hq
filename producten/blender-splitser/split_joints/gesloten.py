@@ -9,6 +9,7 @@ from .vertaal import t
 
 MAX_VOXELS = 3000
 DIKTE_MM = 2.0  # #923: an open surface (one layer, like a game helmet) gets this wall before the voxel copy
+MEER_VOLUME = 1.25  # #935: the 2 mm wall is used only when it adds at least 25 % to the plain voxel copy
 
 
 def open_randen(me):
@@ -132,6 +133,57 @@ def naden_dicht(me):
         bm.free()
 
 
+def maat(me):
+    """Size of a mesh along x, y and z (scene units)."""
+    if not me.vertices:
+        return (0.0, 0.0, 0.0)
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    return tuple(float(x) for x in co.max(axis=0) - co.min(axis=0))
+
+
+def voxel_kopie(context, naam, me_in, voxel, dikte=0.0, even=True, grens=0.0):
+    """Voxel remesh of a copy of me_in (world space); dikte > 0 first gives the surface a wall inward (#923).
+    Returns a new mesh, or None when nothing came out or when the wall made it bigger than grens (#935: Solidify can
+    throw long spikes on a scan with broken triangles, a 140 m skull); that is checked before the slow voxel step.
+    me_in is left as it was."""
+    me = me_in.copy()
+    if dikte:
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
+    tijdelijk = bpy.data.objects.new(naam + "_sj_tmp", me)
+    context.scene.collection.objects.link(tijdelijk)
+    if dikte:
+        sol = tijdelijk.modifiers.new("sj_dikte", "SOLIDIFY")
+        sol.thickness = dikte
+        sol.offset = -1.0
+        sol.use_even_offset = even
+        if grens:
+            dg = context.evaluated_depsgraph_get()
+            proef = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
+            te_groot = max(maat(proef)) > grens
+            bpy.data.meshes.remove(proef)
+            if te_groot:
+                bpy.data.objects.remove(tijdelijk)
+                bpy.data.meshes.remove(me)
+                return None
+    mod = tijdelijk.modifiers.new("sj_remesh", "REMESH")
+    mod.mode = "VOXEL"
+    mod.voxel_size = voxel
+    dg = context.evaluated_depsgraph_get()
+    uit = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
+    bpy.data.objects.remove(tijdelijk)
+    bpy.data.meshes.remove(me)
+    if not uit.polygons:
+        bpy.data.meshes.remove(uit)
+        return None
+    return uit
+
+
 def stap_tekst_weg(weg):
     from .in_een_klik import stap_tekst
     return stap_tekst(weg[0].upper() + weg[1:])
@@ -169,34 +221,37 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
             bpy.data.meshes.remove(basis)
             return self._klaar(context, bron, gevuld, n_gaten, n_naad)
         bpy.data.meshes.remove(gevuld)
-        # #923: still open after joining seams and closing holes, like a helmet that is one layer of faces.
-        # The voxel copy of such a surface is a skin of about 1 voxel (0.9 mm on DamagedHelmet) that Check
-        # called green. First give it a wall of DIKTE_MM inward (normals made consistent first), so the copy
-        # is a shell you can print. A closed model never comes here with open edges, so it stays solid.
-        dik = open_randen(basis) > 0
-        if dik:
-            bm = bmesh.new()
-            bm.from_mesh(basis)
-            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-            bm.to_mesh(basis)
-            bm.free()
-        tijdelijk = bpy.data.objects.new(bron.name + "_sj_tmp", basis)
-        context.scene.collection.objects.link(tijdelijk)
-        if dik:
-            sol = tijdelijk.modifiers.new("sj_dikte", "SOLIDIFY")
-            sol.thickness = DIKTE_MM * eenheid_per_mm(context.scene)
-            sol.offset = -1.0
-            sol.use_even_offset = True
-        mod = tijdelijk.modifiers.new("sj_remesh", "REMESH")
-        mod.mode = "VOXEL"
-        mod.voxel_size = inst.voxel_mm * eenheid_per_mm(context.scene)
-        dg = context.evaluated_depsgraph_get()
-        me = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
-        bpy.data.objects.remove(tijdelijk)
+        u = eenheid_per_mm(context.scene)
+        me = voxel_kopie(context, bron.name, basis, inst.voxel_mm * u)
+        # #923: a helmet that is one layer of faces became a skin of about 1 voxel (0.9 mm on DamagedHelmet) that
+        # Check called green. When the model still has open edges after joining its seams (counted after joining,
+        # Daan #935 M2), also make a copy with a wall of DIKTE_MM inward, and use it only when that wall really
+        # added material (volume at least MEER_VOLUME times the plain copy: DamagedHelmet 8.5 times). A nearly
+        # closed scan gains almost nothing (ScatteringSkull: 0.4 % more) and keeps the plain copy as before (#935 M1).
+        dik = False
+        naad = basis.copy()
+        naden_dicht(naad)
+        if me is not None and open_randen(naad) > 0:
+            # Even thickness keeps the wall at sharp corners (DamagedHelmet: 4 magnets fit), but throws long spikes
+            # on a scan with broken triangles (140 m skull, #935). A thick copy that grew beyond the model itself
+            # plus its wall is never used: then without even thickness, and if that grows too, the plain copy.
+            grens = max(maat(basis)) + 2 * DIKTE_MM * u + 2 * inst.voxel_mm * u
+            for even in (True, False):
+                dik_me = voxel_kopie(context, bron.name, naad, inst.voxel_mm * u, DIKTE_MM * u, even, grens)
+                if dik_me is None:
+                    continue
+                if abs(volume(dik_me)) >= MEER_VOLUME * abs(volume(me)):
+                    bpy.data.meshes.remove(me)
+                    me, dik = dik_me, True
+                else:
+                    bpy.data.meshes.remove(dik_me)
+                break
+        bpy.data.meshes.remove(naad)
         bpy.data.meshes.remove(basis)
-        ok, fout = is_gesloten(me)
+        ok, fout = is_gesloten(me) if me is not None else (False, 0)
         if not ok:
-            bpy.data.meshes.remove(me)
+            if me is not None:
+                bpy.data.meshes.remove(me)
             self.report({"ERROR"}, t("Make watertight failed ({} bad edges). Try a larger voxel size.", fout))
             return {"CANCELLED"}
         return self._klaar(context, bron, me, 0, dik=dik)

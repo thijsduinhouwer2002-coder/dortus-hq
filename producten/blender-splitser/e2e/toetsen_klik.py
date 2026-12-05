@@ -280,6 +280,15 @@ def alles(uitmap=None):
          and "seams joined, the model keeps its detail" in s.get("sj_klik_stappen", "") and kopie is not None
          and len(kopie.data.vertices) == 8 and len(st) > 1 and all(dicht(o)[0] and past(maat(o), A1MINI) for o in st),
          f"{r} '{s.get('sj_klik_stappen')}' {len(kopie.data.vertices) if kopie else -1} punten, {len(st)} stukken")
+    # #935 M2: seams split on a model that is closed after joining them but still not watertight (an edge with 4
+    # faces): open edges are counted after joining, so no 2 mm wall, the plain voxel copy as in 1.1.16
+    s = modellen.mm_scene()
+    ob = modellen.dozen_naden(80.0)
+    nieuw = modellen.waterdicht(ob, 2.0)
+    m = [round(x) for x in nieuw.dimensions] if nieuw is not ob else []
+    stap("klik: gesloten model met naden en een rand met 4 vlakken krijgt geen wand (#935)", nieuw is not ob
+         and dicht(nieuw)[0] and nieuw.get("sj_dicht_weg") == "closed copy made (voxel)" and max(m) <= 164,
+         f"{nieuw.name} '{nieuw.get('sj_dicht_weg')}' maat {m}")
     # a closed model needs no holes filled: Make watertight goes straight to the voxel (the #426 ladder relies on it)
     s = modellen.mm_scene()
     s.split_joints.voxel_mm = 2.0

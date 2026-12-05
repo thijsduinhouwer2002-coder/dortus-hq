@@ -74,6 +74,18 @@ def doos_naden(dx, dy, dz, naam="Seam box"):
     return _object(naam, bm)
 
 
+def dozen_naden(d, naam="Seam boxes"):
+    """Two closed cubes of size d that touch along one edge (4 faces there, not watertight, no hole), split at
+    every edge like a glTF import (#935 M2). Before joining the seams every edge looks open; after joining none is
+    open, so Make watertight must make the plain voxel copy as in 1.1.16, without the 2 mm wall. No voxel."""
+    bm = bmesh.new()
+    for dx, dz in ((0.0, 0.0), (d, d)):
+        g = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+        bmesh.ops.transform(bm, verts=g, matrix=Matrix.Translation((d / 2 + dx, 0, d / 2 + dz)) @ Matrix.Diagonal((d, d, d, 1.0)))
+    bmesh.ops.split_edges(bm, edges=list(bm.edges))
+    return _object(naam, bm)
+
+
 def koepel(r, naam="Dome"):
     """Open dome of one layer of faces, like a game helmet (#923, DamagedHelmet): a UV sphere of radius r without
     its bottom half, plus a small flap on one edge (3 faces there, like many game meshes), so filling the rim does not
