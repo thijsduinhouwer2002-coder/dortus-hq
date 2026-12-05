@@ -27,7 +27,7 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 7. Eén commit met wat er veranderde, deze notitie bijwerken.
 
 ## Open draadjes
-- **Zodra Chrome terug is (weg sinds 12:10):** (1) BOOTH Pro avatar-alinea naar 1.2.15 (`producten/blender-gewrichten/winkel/plak-booth-pro-1215.md`); (2) **Click Cuts 1.1.16 (Japans paneel)** uploaden: zip staat klaar in /home/claude/cgt/rel/click_cuts-1.1.16.zip (GELIJK, Daan ja #916), naar Gumroad en itch; BOOTH samen met de tekst `producten/blender-splitser/winkel/plak-booth-cuts-1.1.16.md` zodra keuring #920 ja is. Superhive staat nog op Pending (kan niet). (stand za 5 dec 10:05)
+- Chrome terug 12:45. Gedaan: BOOTH Pro 1.2.15, Click Cuts 1.1.16 op Gumroad. **Nog: Click Cuts 1.1.16 op itch** (zip /home/claude/cgt/rel/click_cuts-1.1.16.zip) en BOOTH Cuts na keuring #920.
 - togari (ELEXY6) heeft gratis Pro (reageerde met een emoji; Gumroad 4-5 dec: 1 verkoop van $0 via mail, waarschijnlijk zijn licentie, GOK), WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
 - Avatar-Short 67: stem staat, Regisseur bouwt af (#864), daarna keuren en plaatsen.
 - #900 Bram haar en kleren, #901 Click Cuts Japans paneel, #902 Japanse avatarpagina, #903 BOOTH-vierkant Click Cuts, #904 20 mails voor zo 6 dec, #905 vijf zoekpagina's.
