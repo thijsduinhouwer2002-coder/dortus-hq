@@ -1,0 +1,69 @@
+name: Printkit D 30 cm (gratis kit voor de printfoto-mails, #961)
+
+# 5 dec 2026, Verspreider (#961): de kit van run D opnieuw (AvatarSample_D, VRoid, CC0 volgens opengameart), 30 cm,
+# met levering/maak_kit.sh en Pro van deze commit, in Blender 5.2.3 LTS. Controle: 10 delen, 9 gewrichten, README zoals
+# proeven/932-kit/voorbeeld_README.txt. Zip en exploded.jpg in release printkit-d-30cm (CC0-avatar, mag openbaar).
+# Lokaal al gedraaid op a550660: KLAAR 10 delen, 9 gewrichten, README gelijk, beeld gelijk aan 932-kit (GEZIEN).
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/printkit-d.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: printkit-d-30cm
+
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: producten/blender-gewrichten
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.2.3 LTS en de avatar
+        run: |
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 zip >/dev/null || true
+          B="release/Blender5.2/blender-5.2.3-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          /tmp/blender/blender --version | head -1
+          curl -fsSL --retry 3 -o /tmp/avatar_d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+          unzip -o -q /tmp/avatar_d.zip -d /tmp/avatar_d
+      - name: Kit maken en controleren
+        run: |
+          bash levering/maak_kit.sh /tmp/avatar_d/AvatarSample_D.vrm 30 /tmp/uit 2>&1 | grep -E "\[cj-kit\]|KIT|MISLUKT|Traceback"
+          Z=/tmp/uit/AvatarSample_D_print_kit_30cm.zip
+          [ -s "$Z" ] || { echo "FOUT: geen zip"; exit 1; }
+          grep -q "9 gewrichten, 10 delen" /tmp/uit/AvatarSample_D.log || { echo "FOUT: niet 9 gewrichten en 10 delen"; exit 1; }
+          n=$(unzip -l "$Z" | grep -c " parts/.*\.stl$"); [ "$n" = 10 ] || { echo "FOUT: $n delen in de zip"; exit 1; }
+          mkdir -p /tmp/x && unzip -o -q "$Z" -d /tmp/x
+          diff <(sed 's/[0-9.]\+ s\b//' /tmp/x/README.txt) <(sed 's/[0-9.]\+ s\b//' proeven/932-kit/voorbeeld_README.txt) || { echo "FOUT: README anders dan de gekeurde"; exit 1; }
+          mkdir -p /tmp/b && cp "$Z" /tmp/b/ && cp /tmp/x/exploded.jpg /tmp/b/AvatarSample_D_30cm_exploded.jpg
+          sha256sum /tmp/b/*
+      - name: In release printkit-d-30cm
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' \
+            "Free print kit: the VRoid sample avatar AvatarSample_D (released by VRoid under CC0, https://opengameart.org/content/vroid-studio-cc0-models) as a poseable figure, 30 cm tall, in 10 parts." \
+            "" \
+            "The 9 joints were made with the Blender add-on Click Joints Pro (https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=github&utm_medium=avatar&utm_campaign=printkit-d): hinges at the elbows and knees (0 to 135 degrees) and at the hips (0 to 60 degrees), ball joints at the neck and shoulders (20 degrees each way), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print. The kit has a fit test with clearances from 0.10 to 0.30 mm; print that first. README.txt is in the zip." \
+            "" \
+            "Files: AvatarSample_D_print_kit_30cm.zip (STL) and AvatarSample_D_30cm_exploded.jpg (render of the parts in Blender)." > /tmp/notes.md
+          for i in 1 2 3; do
+            if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+            else
+              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Print kit: AvatarSample_D, 30 cm, 10 parts" --notes-file /tmp/notes.md --latest=false && break
+            fi
+            sleep 15
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
