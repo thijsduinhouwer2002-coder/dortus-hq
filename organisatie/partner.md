@@ -47,6 +47,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
+- za 5 dec 15:31 Chrome HP onbereikbaar. Volgende keer Chrome: avatar-Short 6-5rpiggTlg als cover-video op Gumroad Pro (er staat al GBSOitt9sl4). Click Cuts 1.1.17: Productbouwer past changelogzin aan (Lotte #927), daarna overal plaatsen. Stemmen #909 staan erin (lang 122 s, Short 32 s).
 - za 5 dec 14:32 Thijs: "ik weet niet wat je allemaal zegt, maar zou ook niet te bang zijn". Dus: berichten kort en simpel (max 5 regels), minder voorbehouden, sneller doen. Harde regels blijven.
 - za 5 dec 14:40 kansen gestart (Thijs 14:30 "doe maar wat jou goeddunkt"): A proef avatar-kit dienst $29 alleen eigen VRoid-avatars (`commercie/kansen/avatar-kit-dienst.md`, tekst Daan #931, leverscript Bram #932), 7 dagen, maat 1 bestelling of serieuze vraag. B avatar-makers (Verspreider issue). Video op /avatar/ bij Daan #929.
 - za 5 dec 14:25 nieuwe kansen (Thijs: verzin nieuwe dingen): A) dienst "No Blender? We do it for you" (klant stuurt VRM, wij leveren printklare delen); B) avatar-makers op BOOTH/Gumroad/Jinxxy een printbare kit van hun avatar laten verkopen. Onderzoek-agent loopt (vraag, concurrentie, licenties VN3). Elke dag minstens één nieuwe kans testen.
