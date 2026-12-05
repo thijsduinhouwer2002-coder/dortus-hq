@@ -1,0 +1,515 @@
+# gemaakt: 2026-12-05T13:57:06Z
+# workflow: Blender splitser e2e (Click Cuts, echte Blender) (.github/workflows/blender-splitser-e2e.yml)
+# run: 47527371956 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47527371956
+# commit: cb97a0aa tak main gestart door push
+# mislukte stappen: e2e (4.2.23): Test zonder scherm (passen, waterdicht, pen in gat, nummers, export); e2e (4.2.23): Schermafbeeldingen (Workbench-render van de stukken en een snijvlak); e2e (4.2.23): Schermafbeelding van Lay parts flat (STL-bestanden uit de export, uit en aan); e2e (5.3.0): Test zonder scherm (passen, waterdicht, pen in gat, nummers, export); e2e (5.3.0): Schermafbeeldingen (Workbench-render van de stukken en een snijvlak); e2e (5.3.0): Schermafbeelding van Lay parts flat (STL-bestanden uit de export, uit en aan)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Test zonder scherm (passen, waterdicht, pen in gat, nummers, export) (laatste 200 van 2694 regels) =====
+Info: 4 STL files in /tmp/cc_rating_0usx8ai1/
+[sj-e2e] OK   beoordeel: export 2 geen vraag {'FINISHED'} []
+[sj-e2e] OK   beoordeel: teller in de gebruikersmap '/tmp/sj/extensions/.user/user_default/click_cuts/rating.json'
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Warning: 2 pieces, 4 pins, 1 need attention
+Warning: 3 STL files in /tmp/cc_rating_2mqu94s7/. Piece 1 needs attention: too big. Fix it or print at your own risk
+[sj-e2e] OK   beoordeel: export met rood stuk telt niet [] {'aantal': 2, 'volgende': 3, 'klaar': False}
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Info: 3 pieces, 8 pins, all fit
+Info: 3 parts, all fit the bed. 8 pins, 0.20 mm clearance
+Info: 4 STL files in /tmp/cc_rating_d_tygd5c/
+[sj-e2e] OK   beoordeel: export 3 geeft de vraag [3]
+Info: 4 STL files in /tmp/cc_rating_ge4jlq90/
+Info: 4 STL files in /tmp/cc_rating_nwo0mi78/
+[sj-e2e] OK   beoordeel: na Later geen vraag bij 4 en 5 [3]
+Info: 4 STL files in /tmp/cc_rating_6jdvir4x/
+[sj-e2e] OK   beoordeel: na Later weer bij 6 [3, 6]
+Info: 4 STL files in /tmp/cc_rating_q3__cs4v/
+Info: 4 STL files in /tmp/cc_rating_cmdw1h1e/
+Info: 4 STL files in /tmp/cc_rating_zh7dolq4/
+Info: 4 STL files in /tmp/cc_rating_xl1ai6go/
+Info: 4 STL files in /tmp/cc_rating_kux4tehg/
+Info: 4 STL files in /tmp/cc_rating_6_hlbvwz/
+[sj-e2e] OK   beoordeel: na Don't ask again nooit meer [3, 6]
+[sj-e2e] OK   beoordeel: keuze staat in het bestand {'aantal': 12, 'volgende': 9, 'klaar': True}
+[sj-e2e] beoordeel: stand {'aantal': 12, 'volgende': 9, 'klaar': True}
+Info: 4 pieces, 2 cuts. Move a cut with G if you like.
+Info: 4 pieces, 16 pins, all fit
+[sj-e2e] OK   clip: testblok in meerdere stukken 4
+[sj-e2e] OK   clip: knop split_joints.assemble_clip bestaat 
+Info: 5 STL files in /tmp/sj_uit/clip/zonder_True/
+[sj-e2e] OK   clip: export zonder clip (plat True) 5
+Info: 5 STL files in /tmp/sj_uit/clip/zonder_False/
+[sj-e2e] OK   clip: export zonder clip (plat False) 5
+Info: Assemble clip: 4 parts, 6.0 s, 1080 x 1920. Space plays it, Ctrl+F12 renders the video
+[sj-e2e] OK   clip: Assemble clip FINISHED {'FINISHED'}
+[sj-e2e] OK   clip: 1080 x 1920, 24 fps, 6 tot 10 s 1080 x 1920, 24 fps, 6.04 s
+[sj-e2e] OK   clip: camera en licht 
+[sj-e2e] OK   clip: beeld 1, elk stuk staat ver van zijn plek min 122.1 mm
+[sj-e2e] OK   clip: laatste beeld, elk stuk precies op zijn plek max 0.000000 mm
+[sj-e2e] OK   clip: stukken komen na elkaar, in nummervolgorde [2, 26, 50, 74]
+[sj-e2e] OK   clip: op elk beeld alle hoeken in de camera kleinste rand 0.050 op beeld 1
+[sj-e2e] OK   clip: laatste beeld, model vult het beeld (rand onder 0,2) rand 0.081
+[sj-e2e] OK   clip: origineel en pennenplaat niet in de render []
+Info: 5 STL files in /tmp/sj_uit/clip/met_1_True/
+[sj-e2e] OK   clip: export op beeld 1 (plat True) gelijk aan zonder clip 5 bestanden
+Info: 5 STL files in /tmp/sj_uit/clip/met_1_False/
+[sj-e2e] OK   clip: export op beeld 1 (plat False) gelijk aan zonder clip 5 bestanden
+[sj-e2e] OK   clip: na export op beeld 1 speelt de clip nog max 122.1 mm
+Info: 5 STL files in /tmp/sj_uit/clip/met_73_True/
+[sj-e2e] OK   clip: export op beeld 73 (plat True) gelijk aan zonder clip 5 bestanden
+Info: 5 STL files in /tmp/sj_uit/clip/met_73_False/
+[sj-e2e] OK   clip: export op beeld 73 (plat False) gelijk aan zonder clip 5 bestanden
+[sj-e2e] OK   clip: na export op beeld 73 speelt de clip nog max 122.1 mm
+Info: Saved "clip.blend"
+[sj-e2e] OK   clip: vinkje Exploded view haalt de clip weg max 0.0000
+[sj-e2e] OK   clip: origineel weer zichtbaar in de render 
+[sj-e2e] clip: 4 stukken, starts [2, 26, 50, 74]
+Info: 4 pieces, 2 cuts. Move a cut with G if you like.
+Info: 4 pieces, 16 pins, all fit
+[sj-e2e] OK   bedden: testblok in meerdere stukken met pennenplaten 4 stukken, 1 platen
+[sj-e2e] OK   bedden: vinkje One file staat standaard aan True
+Info: 5 3MF files in /tmp/sj_uit/bedden/los/
+[sj-e2e] OK   bedden: vinkje uit geeft één 3MF per stuk 5
+Info: 4 parts and 1 pin plate on 4 beds: Test_block_parts.3mf in /tmp/sj_uit/bedden/samen/
+[sj-e2e] OK   bedden: één 3MF {'FINISHED'} ['/tmp/sj_uit/bedden/samen/Test_block_parts.3mf']
+[sj-e2e] OK   bedden: een object en een item per stuk en plaat, in mm 5 objecten, 5 items, []
+[sj-e2e] OK   bedden: elk stuk binnen zijn bed, onderkant op z = 0 []
+[sj-e2e] OK   bedden: geen twee stukken op een bed overlappen (minstens 1 mm ertussen) []
+[sj-e2e] OK   bedden: minstens 2 bedden, zonder lege bedden ertussen [0, 1, 2, 3]
+[sj-e2e] OK   bedden: elk stuk dezelfde driehoeken en maat als de 3MF per stuk []
+[sj-e2e] OK   bedden: uitslag noemt stukken, platen en het aantal bedden uit het bestand '4 parts and 1 pin plate on 4 beds' / '4 parts and 1 pin plate on 4 beds'
+[sj-e2e] bedden: 4 parts and 1 pin plate on 4 beds, Test_block_parts.3mf
+[sj-e2e] OK   bedden: één bed zegt 'all on one bed' (Daan #750) 2 parts and 1 pin plate, all on one bed
+[sj-e2e] KLAAR 1 FOUT ['schedel: geen fout']
+Timer 'STL Export' took 0.21 ms
+Timer 'STL Export' took 0.27 ms
+Timer 'STL Export' took 0.14 ms
+Timer 'STL Export' took 0.18 ms
+Timer 'STL Export' took 0.11 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 78673 ns
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.20 ms
+Timer 'STL Export' took 0.14 ms
+Timer 'STL Export' took 0.11 ms
+Timer 'STL Export' took 0.20 ms
+Timer 'STL Export' took 0.25 ms
+Timer 'STL Export' took 0.15 ms
+Timer 'STL Export' took 0.18 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 0.15 ms
+Timer 'STL Export' took 87992 ns
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.10 ms
+Timer 'STL Export' took 0.14 ms
+Timer 'STL Export' took 84646 ns
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.10 ms
+Timer 'STL Export' took 0.14 ms
+Timer 'STL Export' took 78376 ns
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.11 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 81810 ns
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.10 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 83134 ns
+Timer 'STL Export' took 0.18 ms
+Timer 'STL Export' took 0.10 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 77908 ns
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 98371 ns
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 85026 ns
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.10 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 86521 ns
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.11 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 77783 ns
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.34 ms
+Timer 'STL Export' took 0.31 ms
+Timer 'STL Export' took 0.27 ms
+Timer 'STL Export' took 0.27 ms
+Timer 'STL Export' took 0.34 ms
+Timer 'STL Export' took 0.15 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 0.12 ms
+Timer 'STL Export' took 0.29 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.18 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.31 ms
+Timer 'STL Export' took 0.15 ms
+Timer 'STL Export' took 0.14 ms
+Timer 'STL Export' took 0.12 ms
+Timer 'STL Export' took 0.12 ms
+Timer 'STL Export' took 0.31 ms
+Timer 'STL Export' took 0.15 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.32 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 0.13 ms
+Timer 'STL Export' took 0.12 ms
+Timer 'STL Export' took 0.31 ms
+FOUT: kerntest
+Traceback (most recent call last):
+RuntimeError: Error: Skull_watertight is 139,424 mm (about 140 m): no unit (mm, cm or m) makes that printable. Scale it yourself (S)
+Error: Skull_watertight is 139,424 mm (about 140 m): no unit (mm, cm or m) makes that printable. Scale it yourself (S)
+[sj-e2e] FOUT schedel: geen fout 
+Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.
+[sj-e2e] open: melding 'Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size
+[sj-e2e] melding: 'Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: These cuts make 301 cells (limit 200). Remove cuts or plan again
+[sj-e2e] melding: 'Error: These cuts make 301 cells (limit 200). Remove cuts or plan again\n'
+Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+[sj-e2e] vrij: melding Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+[sj-e2e] vrij: melding Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: snede door een pengat geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: 1,0 mm voorbij het gat nog geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] vrij: melding Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] OK   tekenen te kort: weigert met 'Drag the line all the way across' {'CANCELLED'} 'Error: Drag the line all the way across the piece: Draw cut again, with the line past both'
+Error: No pieces came out of Bust: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+[sj-e2e] OK   overlap: Split zonder stukken noemt reden en uitweg (#426) {'CANCELLED'} 'Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg_watertight: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+[sj-e2e] OK   overlap: lukt ook de dichte kopie niet, dan zegt het paneel wat te doen (#426) {'CANCELLED'} ['No pieces came out: parts of the model overlap', 'Click Make watertight (More settings)', 'then Split to fit again'] 'Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] klik: melding Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] OK   klik: meters melding in gewone getallen (#386) 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+[sj-e2e] OK   klik: standaardkubus noemt maat en uitweg (#385) {'CANCELLED'} 'Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+[sj-e2e] KLAAR 1 FOUT ['schedel: geen fout']
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Schermafbeeldingen (Workbench-render van de stukken en een snijvlak) (laatste 86 van 86 regels) =====
+##[group]Run mkdir -p "e2e/screenshots/4.2.23"
+mkdir -p "e2e/screenshots/4.2.23"
+timeout 600 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender -b --factory-startup --python e2e/scherm_kern.py -- /tmp/sj_uit "$PWD/e2e/screenshots/4.2.23" 2>&1 | tee /tmp/scherm.log || true
+grep "\[sj-scherm\]" /tmp/scherm.log || true
+! grep -q "SCHERM FOUT" /tmp/scherm.log || { echo "FOUT: schermafbeelding"; exit 1; }
+grep -q "SCHERM OK suzanne-1" /tmp/scherm.log || { echo "FOUT: geen beeld van Suzanne"; exit 1; }
+grep -q "SCHERM OK magneet-2" /tmp/scherm.log || { echo "FOUT: geen snijvlak met magneetgaten (issue #144)"; exit 1; }
+grep "\[sj-e2e\]" /tmp/kern.log > "e2e/screenshots/4.2.23/uitslag.txt" || true
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: splitser-kern-1
+##[endgroup]
+[sj-scherm] suzanne: 8 stukken, ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen'], pennen ['D-pins 5 mm x1', 'Pins 5 mm x37']
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Read blend: "/tmp/sj_uit/suzanne.blend"
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/suzanne-1-stukken.png'
+Time: 00:00.90 (Saving: 00:00.21)
+
+[sj-scherm] SCHERM OK suzanne-1-stukken.png 1499921 bytes
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/suzanne-2-snijvlak-1-2.png'
+Time: 00:00.74 (Saving: 00:00.16)
+
+[sj-scherm] SCHERM OK suzanne-2-snijvlak-1-2.png 1708755 bytes
+[sj-scherm] vaas: 16 stukken, ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen'], pennen ['Pins 5 mm x32']
+Read blend: "/tmp/sj_uit/vaas.blend"
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/vaas-1-stukken.png'
+Time: 00:00.68 (Saving: 00:00.16)
+
+[sj-scherm] SCHERM OK vaas-1-stukken.png 1525317 bytes
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/vaas-2-snijvlak-1-2.png'
+Time: 00:00.66 (Saving: 00:00.16)
+
+[sj-scherm] SCHERM OK vaas-2-snijvlak-1-2.png 1598173 bytes
+[sj-scherm] vaas labels: ['1-2', '1-3', '1-4', '10-13', '10-14', '10-6', '10-8', '11-13', '11-15', '11-7', '11-8', '12-14', '12-15', '12-8', '13-10', '13-11', '13-16', '13-9', '14-10', '14-12', '14-16', '15-11', '15-12', '15-16', '16-13', '16-14', '16-15', '2-1', '2-5.', '2-6.', '3-1', '3-5', '3-7', '4-1', '4-6', '4-7', '4-8', '5-2.', '5-3', '5-9.', '6-10', '6-2.', '6-4', '6-9', '7-11', '7-3', '7-4', '7-9', '8-10', '8-11', '8-12', '8-4', '9-13', '9-5.', '9-6', '9-7']
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/vaas-3-label-6-2-6-punt.png'
+Time: 00:00.99 (Saving: 00:00.16)
+
+[sj-scherm] SCHERM OK vaas-3-label-6-2-6-punt.png 1594589 bytes
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/vaas-3-label-9-5-9-punt.png'
+Time: 00:01.03 (Saving: 00:00.18)
+
+[sj-scherm] SCHERM OK vaas-3-label-9-5-9-punt.png 1596010 bytes
+[sj-scherm] SCHERM FOUT schedel: geen /tmp/sj_uit/schedel.blend
+[sj-scherm] vrij: 3 stukken, ['groen', 'groen', 'groen'], pennen ['D-pins 5 mm x1 (free cut 1-2)', 'D-pins 3 mm x1 (free cut 2-3)']
+Read blend: "/tmp/sj_uit/vrij.blend"
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/vrij-1-stukken.png'
+Time: 00:00.91 (Saving: 00:00.17)
+
+[sj-scherm] SCHERM OK vrij-1-stukken.png 1584157 bytes
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/vrij-2-snijvlak-1-2.png'
+Time: 00:01.27 (Saving: 00:00.16)
+
+[sj-scherm] SCHERM OK vrij-2-snijvlak-1-2.png 1705413 bytes
+[sj-scherm] magneet: 8 stukken, ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen'], pennen []
+Read blend: "/tmp/sj_uit/magneet.blend"
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/magneet-1-stukken.png'
+Time: 00:00.65 (Saving: 00:00.15)
+
+[sj-scherm] SCHERM OK magneet-1-stukken.png 1495633 bytes
+Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/screenshots/4.2.23/magneet-2-snijvlak-4-7.png'
+Time: 00:00.66 (Saving: 00:00.16)
+
+[sj-scherm] SCHERM OK magneet-2-snijvlak-4-7.png 1538094 bytes
+[sj-scherm] SCHERM KLAAR
+
+Blender quit
+[sj-scherm] suzanne: 8 stukken, ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen'], pennen ['D-pins 5 mm x1', 'Pins 5 mm x37']
+[sj-scherm] SCHERM OK suzanne-1-stukken.png 1499921 bytes
+[sj-scherm] SCHERM OK suzanne-2-snijvlak-1-2.png 1708755 bytes
+[sj-scherm] vaas: 16 stukken, ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen'], pennen ['Pins 5 mm x32']
+[sj-scherm] SCHERM OK vaas-1-stukken.png 1525317 bytes
+[sj-scherm] SCHERM OK vaas-2-snijvlak-1-2.png 1598173 bytes
+[sj-scherm] vaas labels: ['1-2', '1-3', '1-4', '10-13', '10-14', '10-6', '10-8', '11-13', '11-15', '11-7', '11-8', '12-14', '12-15', '12-8', '13-10', '13-11', '13-16', '13-9', '14-10', '14-12', '14-16', '15-11', '15-12', '15-16', '16-13', '16-14', '16-15', '2-1', '2-5.', '2-6.', '3-1', '3-5', '3-7', '4-1', '4-6', '4-7', '4-8', '5-2.', '5-3', '5-9.', '6-10', '6-2.', '6-4', '6-9', '7-11', '7-3', '7-4', '7-9', '8-10', '8-11', '8-12', '8-4', '9-13', '9-5.', '9-6', '9-7']
+[sj-scherm] SCHERM OK vaas-3-label-6-2-6-punt.png 1594589 bytes
+[sj-scherm] SCHERM OK vaas-3-label-9-5-9-punt.png 1596010 bytes
+[sj-scherm] SCHERM FOUT schedel: geen /tmp/sj_uit/schedel.blend
+[sj-scherm] vrij: 3 stukken, ['groen', 'groen', 'groen'], pennen ['D-pins 5 mm x1 (free cut 1-2)', 'D-pins 3 mm x1 (free cut 2-3)']
+[sj-scherm] SCHERM OK vrij-1-stukken.png 1584157 bytes
+[sj-scherm] SCHERM OK vrij-2-snijvlak-1-2.png 1705413 bytes
+[sj-scherm] magneet: 8 stukken, ['groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen', 'groen'], pennen []
+[sj-scherm] SCHERM OK magneet-1-stukken.png 1495633 bytes
+[sj-scherm] SCHERM OK magneet-2-snijvlak-4-7.png 1538094 bytes
+[sj-scherm] SCHERM KLAAR
+FOUT: schermafbeelding
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Schermafbeelding van Lay parts flat (STL-bestanden uit de export, uit en aan) (laatste 14 van 14 regels) =====
+##[group]Run timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender -b --factory-startup --python e2e/scherm_plat.py -- /tmp/sj_uit "$PWD/e2e/screenshots/4.2.23" schedel 2>&1 | tee /tmp/plat.log || true
+grep -q "SCHERM OK plat-schedel" /tmp/plat.log || { echo "FOUT: geen beeld van Lay parts flat"; grep "Traceback\|Error" /tmp/plat.log | head; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: splitser-kern-1
+##[endgroup]
+[sj-scherm] SCHERM FOUT plat-schedel: geen STL-bestanden
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+FOUT: geen beeld van Lay parts flat
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Test zonder scherm (passen, waterdicht, pen in gat, nummers, export) (laatste 200 van 2937 regels) =====
+Timer 'STL Export' took 1.09 ms
+Timer 'STL Export' took 1.11 ms
+Timer 'STL Export' took 1.05 ms
+Timer 'STL Export' took 1.54 ms
+Timer 'STL Export' took 0.88 ms
+Timer 'STL Export' took 0.88 ms
+Timer 'STL Export' took 0.83 ms
+Timer 'STL Export' took 0.93 ms
+Timer 'STL Export' took 0.84 ms
+Timer 'STL Export' took 0.95 ms
+Timer 'STL Export' took 0.91 ms
+Timer 'STL Export' took 0.91 ms
+Timer 'STL Export' took 1.51 ms
+Timer 'STL Export' took 0.91 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 0.77 ms
+Timer 'STL Export' took 0.87 ms
+Timer 'STL Export' took 0.78 ms
+Timer 'STL Export' took 0.87 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 1.48 ms
+Timer 'STL Export' took 0.64 ms
+Timer 'STL Export' took 0.33 ms
+Timer 'STL Export' took 1.23 ms
+Timer 'STL Export' took 1.11 ms
+Timer 'STL Export' took 1.02 ms
+Timer 'STL Export' took 1.09 ms
+Timer 'STL Export' took 0.99 ms
+Timer 'STL Export' took 1.12 ms
+Timer 'STL Export' took 1.11 ms
+Timer 'STL Export' took 1.08 ms
+Timer 'STL Export' took 1.58 ms
+Timer 'STL Export' took 0.61 ms
+Timer 'STL Export' took 0.63 ms
+Timer 'STL Export' took 0.49 ms
+Timer 'STL Export' took 0.56 ms
+Timer 'STL Export' took 0.51 ms
+Timer 'STL Export' took 0.48 ms
+Timer 'STL Export' took 0.40 ms
+Timer 'STL Export' took 0.44 ms
+Timer 'STL Export' took 0.40 ms
+Timer 'STL Export' took 9.91 ms
+Timer 'STL Export' took 4.72 ms
+Timer 'STL Export' took 10.42 ms
+Timer 'STL Export' took 4.80 ms
+Timer 'STL Export' took 0.44 ms
+Timer 'STL Export' took 0.60 ms
+Timer 'STL Export' took 0.67 ms
+Timer 'STL Export' took 0.49 ms
+Timer 'STL Export' took 0.55 ms
+Timer 'STL Export' took 0.45 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.41 ms
+Timer 'STL Export' took 0.50 ms
+Timer 'STL Export' took 0.54 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.42 ms
+Timer 'STL Export' took 0.59 ms
+Timer 'STL Export' took 0.65 ms
+Timer 'STL Export' took 0.51 ms
+Timer 'STL Export' took 0.58 ms
+Timer 'STL Export' took 0.73 ms
+Timer 'STL Export' took 0.58 ms
+Timer 'STL Export' took 0.47 ms
+Timer 'STL Export' took 0.55 ms
+Timer 'STL Export' took 0.50 ms
+Timer 'STL Export' took 0.55 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.53 ms
+Timer 'STL Export' took 0.48 ms
+Timer 'STL Export' took 0.51 ms
+Timer 'STL Export' took 0.41 ms
+Timer 'STL Export' took 0.54 ms
+Timer 'STL Export' took 0.44 ms
+Timer 'STL Export' took 0.49 ms
+Timer 'STL Export' took 0.40 ms
+Timer 'STL Export' took 0.52 ms
+Timer 'STL Export' took 0.44 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.40 ms
+Timer 'STL Export' took 0.51 ms
+Timer 'STL Export' took 0.43 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.39 ms
+Timer 'STL Export' took 0.51 ms
+Timer 'STL Export' took 0.43 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.40 ms
+Timer 'STL Export' took 0.50 ms
+Timer 'STL Export' took 0.42 ms
+Timer 'STL Export' took 0.45 ms
+Timer 'STL Export' took 0.40 ms
+Timer 'STL Export' took 0.49 ms
+Timer 'STL Export' took 0.42 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.39 ms
+Timer 'STL Export' took 0.50 ms
+Timer 'STL Export' took 0.79 ms
+Timer 'STL Export' took 0.69 ms
+Timer 'STL Export' took 0.70 ms
+Timer 'STL Export' took 0.68 ms
+Timer 'STL Export' took 0.79 ms
+Timer 'STL Export' took 0.58 ms
+Timer 'STL Export' took 0.53 ms
+Timer 'STL Export' took 0.54 ms
+Timer 'STL Export' took 0.55 ms
+Timer 'STL Export' took 0.73 ms
+Timer 'STL Export' took 0.61 ms
+Timer 'STL Export' took 0.61 ms
+Timer 'STL Export' took 0.61 ms
+Timer 'STL Export' took 0.62 ms
+Timer 'STL Export' took 0.81 ms
+Timer 'STL Export' took 0.57 ms
+Timer 'STL Export' took 0.58 ms
+Timer 'STL Export' took 0.54 ms
+Timer 'STL Export' took 0.53 ms
+Timer 'STL Export' took 0.78 ms
+Timer 'STL Export' took 0.60 ms
+Timer 'STL Export' took 0.59 ms
+Timer 'STL Export' took 0.61 ms
+Timer 'STL Export' took 0.62 ms
+Timer 'STL Export' took 0.81 ms
+Timer 'STL Export' took 0.56 ms
+Timer 'STL Export' took 0.56 ms
+Timer 'STL Export' took 0.55 ms
+TimInfo: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: 5 STL files in /tmp/sj_uit/clip/met_73_False/
+[sj-e2e] OK   clip: export op beeld 73 (plat False) gelijk aan zonder clip 5 bestanden
+[sj-e2e] OK   clip: na export op beeld 73 speelt de clip nog max 122.1 mm
+Info: Saved as "clip.blend"
+[sj-e2e] OK   clip: vinkje Exploded view haalt de clip weg max 0.0000
+[sj-e2e] OK   clip: origineel weer zichtbaar in de render 
+[sj-e2e] clip: 4 stukken, starts [2, 26, 50, 74]
+Info: 4 pieces, 2 cuts. Move a cut with G if you like.
+Info: 4 pieces, 16 pins, all fit
+[sj-e2e] OK   bedden: testblok in meerdere stukken met pennenplaten 4 stukken, 1 platen
+[sj-e2e] OK   bedden: vinkje One file staat standaard aan True
+Info: 5 3MF files in /tmp/sj_uit/bedden/los/
+[sj-e2e] OK   bedden: vinkje uit geeft één 3MF per stuk 5
+Info: 4 parts and 1 pin plate on 4 beds: Test_block_parts.3mf in /tmp/sj_uit/bedden/samen/
+[sj-e2e] OK   bedden: één 3MF {'FINISHED'} ['/tmp/sj_uit/bedden/samen/Test_block_parts.3mf']
+[sj-e2e] OK   bedden: een object en een item per stuk en plaat, in mm 5 objecten, 5 items, []
+[sj-e2e] OK   bedden: elk stuk binnen zijn bed, onderkant op z = 0 []
+[sj-e2e] OK   bedden: geen twee stukken op een bed overlappen (minstens 1 mm ertussen) []
+[sj-e2e] OK   bedden: minstens 2 bedden, zonder lege bedden ertussen [0, 1, 2, 3]
+[sj-e2e] OK   bedden: elk stuk dezelfde driehoeken en maat als de 3MF per stuk []
+[sj-e2e] OK   bedden: uitslag noemt stukken, platen en het aantal bedden uit het bestand '4 parts and 1 pin plate on 4 beds' / '4 parts and 1 pin plate on 4 beds'
+[sj-e2e] bedden: 4 parts and 1 pin plate on 4 beds, Test_block_parts.3mf
+[sj-e2e] OK   bedden: één bed zegt 'all on one bed' (Daan #750) 2 parts and 1 pin plate, all on one bed
+[sj-e2e] KLAAR 1 FOUT ['schedel: geen fout']
+er 'STL Export' took 0.53 ms
+Timer 'STL Export' took 0.87 ms
+FOUT: kerntest
+Traceback (most recent call last):
+RuntimeError: Error: Skull_watertight is 139,424 mm (about 140 m): no unit (mm, cm or m) makes that printable. Scale it yourself (S)
+Error: Skull_watertight is 139,424 mm (about 140 m): no unit (mm, cm or m) makes that printable. Scale it yourself (S)
+[sj-e2e] FOUT schedel: geen fout 
+Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.
+[sj-e2e] open: melding 'Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size
+[sj-e2e] melding: 'Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: These cuts make 301 cells (limit 200). Remove cuts or plan again
+[sj-e2e] melding: 'Error: These cuts make 301 cells (limit 200). Remove cuts or plan again\n'
+Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+[sj-e2e] vrij: melding Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+[sj-e2e] vrij: melding Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: snede door een pengat geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: 1,0 mm voorbij het gat nog geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] vrij: melding Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] OK   tekenen te kort: weigert met 'Drag the line all the way across' {'CANCELLED'} 'Error: Drag the line all the way across the piece: Draw cut again, with the line past both'
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+[sj-e2e] OK   overlap: Split zonder stukken noemt reden en uitweg (#426) {'CANCELLED'} 'Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg_watertight: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+[sj-e2e] OK   overlap: lukt ook de dichte kopie niet, dan zegt het paneel wat te doen (#426) {'CANCELLED'} ['No pieces came out: parts of the model overlap', 'Click Make watertight (More settings)', 'then Split to fit again'] 'Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] klik: melding Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] OK   klik: meters melding in gewone getallen (#386) 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+[sj-e2e] OK   klik: standaardkubus noemt maat en uitweg (#385) {'CANCELLED'} 'Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+[sj-e2e] KLAAR 1 FOUT ['schedel: geen fout']
+##[error]Process completed with exit code 1.
