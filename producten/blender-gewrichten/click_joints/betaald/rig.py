@@ -778,6 +778,7 @@ def basis_naam(fig):
 def ver_langs(punten, punt, richting):
     """Index van het punt dat het verst langs richting voorbij punt ligt (het midden van het lid voorbij het gewricht)."""
     return max(range(len(punten)), key=lambda i: (punten[i] - punt).dot(richting))
+KLEINE_KOGEL_MIN_MM = 3.0  # #953: de schouder probeert geen kogel kleiner dan dit (breekt bij poseren)
 KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van het lid bij de snede
 
 
@@ -1205,92 +1206,123 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
             from . import afstand, een_lid_diep
-            andere, eerste = [], None
             eerste_kand = None  # 1.2.4: kernmelding van de eerste plek (op het bot), zie reden_eerste
-            for poging_kk in ((0, 1) if soort != "HINGE" else (0,)):
-                if poging_kk == 1:
-                    # Run 21: tweede poging zonder de kernregel kogel naast kogel. Die regel rekent met bollen en ziet
-                    # niet dat twee heupen op twee benen zitten (MakeHuman-mens: heupen 33 mm uit elkaar, regel 34 mm).
-                    # Alleen als de eerste poging op "too close" strandde, en daarna bewijzen: elke andere kogel van
-                    # de figuur beweegt nog even ver (beweegproef opnieuw), anders terugdraaien.
-                    if ok or "too close" not in (melding or "").lower():
-                        break
-                    andere = kogels_van_figuur(context.scene, fig)
-                    if not andere:
-                        break
-                    eerste = (melding, vangnet, geblokkeerd)
-                    afstand.kk_uit[0] = True
-                for i, (m, _mm) in enumerate(kandidaten):
-                    # Run 19 (CI 2569d26, 4.2.23): na een mislukte snede kan de lijst van de view layer in 4.2 nog een
-                    # leeg plekje (None) hebben voor een weggehaald object; dat liet de knop vastlopen.
-                    for o in [o for o in context.view_layer.objects if o is not None]:
-                        o.select_set(False)
-                    doel.select_set(True)
-                    context.view_layer.objects.active = doel
-                    cursor.rotation_mode = "QUATERNION"
-                    cursor.matrix = m
-                    voor = {o.name for o in bpy.data.objects}
-                    een_lid_diep.ALTIJD_H[0] = i >= eigen_n or naar_voren
-                    try:
-                        ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
-                    finally:
-                        een_lid_diep.ALTIJD_H[0] = False
-                    if i == 0 and not ok and eerste_kand is None:
-                        eerste_kand = melding
-                    if ok:
-                        # Run 27: ook zonder H (een_lid) kan een snede een kruimel van 0,1 mm achterlaten, ver van het
-                        # gewricht (MakeHuman-mens: 4 punten bij de rechterelleboog na de rechterschoudersnede). Zelfde
-                        # opruimregel als na een snede met H (alleen dunne, kleine losse stukken), dan pas tellen.
-                        from .snippers import ruim_snippers
-                        for d in nieuw or []:
-                            if d.type == "MESH" and d.get("cj_deel") in ("A", "B") and stukken(d) > 1:
-                                d["cj_snippers"] = d.get("cj_snippers", 0) + ruim_snippers(d, eenheid_per_mm(context.scene))
-                    if ok and soort != "HINGE" and kogel_vast(nieuw):
-                        # Vangnet (16 nov run 11): een kogel die volgens de beweegproef niet beweegt is een kapot
-                        # gewricht (gezien: Rigify-heup naast de knie). Snede terugdraaien, volgende plek proberen.
-                        draai_terug(context, doel, voor)
-                        ok, melding, geblokkeerd = False, None, True
-                        continue
-                    if ok and soort == "HINGE" and any(stukken(d) > 1 for d in nieuw or []
-                                                       if d.get("cj_deel") in ("A", "B") and d.type == "MESH"):
-                        # Run 17 (CI 4.2.23, knight_yellow): ook een scharnier kan losse stukken achterlaten; dan
-                        # terugdraaien met eerlijke reden in plaats van een deel uit vier stukken.
-                        fout = "the cut left a loose piece here, place it by hand"
-                    elif ok and verloren_stuk(context, doel, nieuw, m.to_translation(),
-                                              max(0.6 * vang_lengte, 15 * eenheid_per_mm(context.scene))) > VERLOREN_MAX:
-                        # 1.2.3 (keuring Betrouwbaarheid A, M1): ook bij een kogel, want die krijgt nu soms het voxel-
-                        # omhulsel (omhulsel.py); verliest de snede meer dan 6% van het model, dan de volgende plek.
-                        fout = "the cut lost part of the model here, place it by hand"
-                    elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
-                        fout = "the cut would take both legs (they touch here), place it by hand"
-                    elif ok and soort != "HINGE" and kogel_te_klein(nieuw, eenheid_per_mm(context.scene)):
-                        fout = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
-                    else:
-                        fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
-                    if fout:
-                        draai_terug(context, doel, voor)
-                        ok, melding, vangnet = False, fout, fout
-                        continue
-                    laag = (melding or "").lower()
-                    # 23 nov (Olaf, studio-figuur: CI 8 gewrichten, lokaal 9): "no watertight parts" is vaak één
-                    # slechte rand uit de booleaanse snede op een bijna platte driehoek, en die valt per machine net
-                    # anders uit. Stoppen bij zo'n snede maakte de uitslag toeval; dus net als bij "too close" de
-                    # volgende plek proberen. De mesh is dan nog onveranderd (gewricht.py zegt dat zelf).
-                    # 1.2.3 (Betrouwbaarheid): in 4.2 (alleen Exact) gaf een scharniersnede soms delen die al in rust
-                    # overlappen; de mesh is dan onveranderd, dus ook dan de volgende plek.
-                    # 1.2.8 (issue 14): het scharnier weigert nu zelf een snede met een los stuk; net als vroeger de volgende plek.
-                    verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
-                              or "loose piece" in laag
-                              or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
-                    if ok or i == len(kandidaten) - 1 or not verder:
-                        break
-            afstand.kk_uit[0] = False
-            if ok and eerste is not None:
-                if not all(kogel_heel(context, fig, b) for b in andere if b.name in bpy.data.objects):
-                    draai_terug(context, doel, voor)
-                    ok = False
-            if not ok and eerste is not None:
-                melding, vangnet, geblokkeerd = eerste  # de reden van de eerste poging telt
+            # #953 (VRoid AvatarSample_F, 300 mm): de schouderkogel strandde op "keep 34 mm apart" met 30,7 mm tot
+            # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
+            # Daarom bij een schouder die alleen op "too close" strandt: dezelfde plekken nog eens met een kogel 0,5
+            # tot 3 mm kleiner. De gewone wachters blijven (passing niet rood, kogel_te_klein, beweegproef, verlies).
+            maten, kleiner = [None], 0
+            inst = context.scene.click_joints
+            oud_auto, oud_mm = inst.kogel_auto, inst.kogel_mm
+            while True:
+              if maten[kleiner] is not None:
+                  inst.kogel_mm = maten[kleiner]  # zet Auto uit (eigenschappen.py)
+              try:
+                    andere, eerste = [], None
+                    for poging_kk in ((0, 1) if soort != "HINGE" else (0,)):
+                        if poging_kk == 1:
+                            # Run 21: tweede poging zonder de kernregel kogel naast kogel. Die regel rekent met bollen en ziet
+                            # niet dat twee heupen op twee benen zitten (MakeHuman-mens: heupen 33 mm uit elkaar, regel 34 mm).
+                            # Alleen als de eerste poging op "too close" strandde, en daarna bewijzen: elke andere kogel van
+                            # de figuur beweegt nog even ver (beweegproef opnieuw), anders terugdraaien.
+                            if ok or "too close" not in (melding or "").lower():
+                                break
+                            andere = kogels_van_figuur(context.scene, fig)
+                            if not andere:
+                                break
+                            eerste = (melding, vangnet, geblokkeerd)
+                            afstand.kk_uit[0] = True
+                        for i, (m, _mm) in enumerate(kandidaten):
+                            # Run 19 (CI 2569d26, 4.2.23): na een mislukte snede kan de lijst van de view layer in 4.2 nog een
+                            # leeg plekje (None) hebben voor een weggehaald object; dat liet de knop vastlopen.
+                            for o in [o for o in context.view_layer.objects if o is not None]:
+                                o.select_set(False)
+                            doel.select_set(True)
+                            context.view_layer.objects.active = doel
+                            cursor.rotation_mode = "QUATERNION"
+                            cursor.matrix = m
+                            voor = {o.name for o in bpy.data.objects}
+                            een_lid_diep.ALTIJD_H[0] = i >= eigen_n or naar_voren
+                            try:
+                                ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
+                            finally:
+                                een_lid_diep.ALTIJD_H[0] = False
+                            if i == 0 and not ok and eerste_kand is None:
+                                eerste_kand = melding
+                            if ok:
+                                # Run 27: ook zonder H (een_lid) kan een snede een kruimel van 0,1 mm achterlaten, ver van het
+                                # gewricht (MakeHuman-mens: 4 punten bij de rechterelleboog na de rechterschoudersnede). Zelfde
+                                # opruimregel als na een snede met H (alleen dunne, kleine losse stukken), dan pas tellen.
+                                from .snippers import ruim_snippers
+                                for d in nieuw or []:
+                                    if d.type == "MESH" and d.get("cj_deel") in ("A", "B") and stukken(d) > 1:
+                                        d["cj_snippers"] = d.get("cj_snippers", 0) + ruim_snippers(d, eenheid_per_mm(context.scene))
+                            if ok and soort != "HINGE" and kogel_vast(nieuw):
+                                # Vangnet (16 nov run 11): een kogel die volgens de beweegproef niet beweegt is een kapot
+                                # gewricht (gezien: Rigify-heup naast de knie). Snede terugdraaien, volgende plek proberen.
+                                draai_terug(context, doel, voor)
+                                ok, melding, geblokkeerd = False, None, True
+                                continue
+                            if ok and soort == "HINGE" and any(stukken(d) > 1 for d in nieuw or []
+                                                               if d.get("cj_deel") in ("A", "B") and d.type == "MESH"):
+                                # Run 17 (CI 4.2.23, knight_yellow): ook een scharnier kan losse stukken achterlaten; dan
+                                # terugdraaien met eerlijke reden in plaats van een deel uit vier stukken.
+                                fout = "the cut left a loose piece here, place it by hand"
+                            elif ok and verloren_stuk(context, doel, nieuw, m.to_translation(),
+                                                      max(0.6 * vang_lengte, 15 * eenheid_per_mm(context.scene))) > VERLOREN_MAX:
+                                # 1.2.3 (keuring Betrouwbaarheid A, M1): ook bij een kogel, want die krijgt nu soms het voxel-
+                                # omhulsel (omhulsel.py); verliest de snede meer dan 6% van het model, dan de volgende plek.
+                                fout = "the cut lost part of the model here, place it by hand"
+                            elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
+                                fout = "the cut would take both legs (they touch here), place it by hand"
+                            elif ok and soort != "HINGE" and kogel_te_klein(nieuw, eenheid_per_mm(context.scene)):
+                                fout = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
+                            else:
+                                fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
+                            if fout:
+                                draai_terug(context, doel, voor)
+                                ok, melding, vangnet = False, fout, fout
+                                continue
+                            laag = (melding or "").lower()
+                            # 23 nov (Olaf, studio-figuur: CI 8 gewrichten, lokaal 9): "no watertight parts" is vaak één
+                            # slechte rand uit de booleaanse snede op een bijna platte driehoek, en die valt per machine net
+                            # anders uit. Stoppen bij zo'n snede maakte de uitslag toeval; dus net als bij "too close" de
+                            # volgende plek proberen. De mesh is dan nog onveranderd (gewricht.py zegt dat zelf).
+                            # 1.2.3 (Betrouwbaarheid): in 4.2 (alleen Exact) gaf een scharniersnede soms delen die al in rust
+                            # overlappen; de mesh is dan onveranderd, dus ook dan de volgende plek.
+                            # 1.2.8 (issue 14): het scharnier weigert nu zelf een snede met een los stuk; net als vroeger de volgende plek.
+                            verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
+                                      or "loose piece" in laag
+                                      or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
+                            if ok or i == len(kandidaten) - 1 or not verder:
+                                break
+                    afstand.kk_uit[0] = False
+                    if ok and eerste is not None:
+                        if not all(kogel_heel(context, fig, b) for b in andere if b.name in bpy.data.objects):
+                            draai_terug(context, doel, voor)
+                            ok = False
+                    if not ok and eerste is not None:
+                        melding, vangnet, geblokkeerd = eerste  # de reden van de eerste poging telt
+              finally:
+                  if maten[kleiner] is not None:
+                      inst.kogel_mm = oud_mm
+                      inst.kogel_auto = oud_auto
+              dicht = "too close" in (melding or "").lower()
+              if ok or sleutel != "SHOULDER" or soort == "HINGE" or (kleiner == 0 and not dicht):
+                  break
+              if kleiner > 0 and not dicht:  # kleiner liep op iets anders stuk (te kleine kogel): verder heeft geen zin
+                  melding, vangnet, geblokkeerd = eerste_ronde
+                  break
+              if kleiner == 0:
+                  eerste_ronde = (melding, vangnet, geblokkeerd)
+                  d0 = inst.kogel_mm  # de maat die Auto bij de laatste plek koos
+                  maten += [round(d0 - 0.5 * k, 3) for k in range(1, 7) if d0 - 0.5 * k >= KLEINE_KOGEL_MIN_MM]
+              kleiner += 1
+              if kleiner >= len(maten):
+                  melding, vangnet, geblokkeerd = eerste_ronde  # niets kleiners paste: de eerlijke eerste reden
+                  break
+              log_kleiner = f"{naam}: smaller ball {maten[kleiner]:.1f} mm"
+              print(f"[cj-rig] {log_kleiner}", flush=True)
             if not ok:
                 melding = reden_eerste(eerste_kand, melding)  # 1.2.4: de plek op het bot, niet de noodplek
             if not ok and vangnet:
