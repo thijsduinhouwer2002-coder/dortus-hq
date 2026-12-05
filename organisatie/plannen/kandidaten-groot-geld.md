@@ -29,3 +29,7 @@ Thijs (21:03): "het liefst iets revolutionairs". Print-in-place beweegbare figur
 
 ## Besluit hoofdchat
 Beide kiezen hetzelfde: **K4 scherp plus K5 smal**. Doel: de Cleave van beweegbare figuren worden. Voorstel aan Thijs vr 4 dec 21:25.
+
+
+## Besluit Thijs (za 5 dec 09:03)
+Akkoord: K4 en K5, twee weken, afrekenen di 22 dec (makers die ja zeiden, printfoto's, verkopen per meetlabel). K5 gestart als #899. Avatarkits voor Japanse makers pas na printbewijs.
