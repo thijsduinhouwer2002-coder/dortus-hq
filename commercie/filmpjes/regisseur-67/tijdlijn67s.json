@@ -1,0 +1,52 @@
+{
+ "duur": 43.3,
+ "tijdlijn": [
+  {
+   "stuk": "hook: gekleurde avatar in pose",
+   "van_opname": 19.334,
+   "bron_sec": 1.5,
+   "film_van": 0.0,
+   "sec": 3.9
+  },
+  {
+   "stuk": "Blender met de avatar, dan echte klik op Figure from rig",
+   "van_opname": 2.4,
+   "bron_sec": 1.767,
+   "film_van": 3.9,
+   "sec": 9.3
+  },
+  {
+   "stuk": "Exploded view",
+   "van_opname": 4.467,
+   "bron_sec": 3.033,
+   "film_van": 13.2,
+   "sec": 3.033
+  },
+  {
+   "stuk": "lijst met 8 gewrichten, geen nek",
+   "van_opname": 7.5,
+   "bron_sec": 1.467,
+   "film_van": 16.233,
+   "sec": 8.767
+  },
+  {
+   "stuk": "linkerknie tot de stop, dan rood voorbij",
+   "van_opname": 9.467,
+   "bron_sec": 5.433,
+   "film_van": 25.0,
+   "sec": 6.333
+  },
+  {
+   "stuk": "kleur en pose",
+   "van_opname": 16.634,
+   "bron_sec": 4.2,
+   "film_van": 31.333,
+   "sec": 6.567
+  },
+  {
+   "stuk": "eindbeeld",
+   "film_van": 37.9,
+   "sec": 5.4
+  }
+ ]
+}

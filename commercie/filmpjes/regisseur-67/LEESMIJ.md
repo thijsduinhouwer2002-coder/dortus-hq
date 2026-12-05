@@ -1,4 +1,14 @@
-# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT r4, WACHT OP DE STEM
+# Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864), STEMVERSIE r5 (za 5 dec), naar keuring
+
+## Stand r5 stemversie (za 5 dec ±10:45 NL)
+- Stem: `../stem/avatar67-elevenlabs.mp3` (Max, ElevenLabs Eleven v4, voorleestekst versie 3, 42,8 s; geleverd door de hoofdchat).
+- Opnieuw opgenomen (de ruwe r4-opname stond niet in de repo), zelfde `neem_op.sh`, echte Blender 5.3.0 met interface onder Xvfb, echte muis (xdotool), Pro 1.2.15 van main: 8 gewrichten, nek overgeslagen ("8 joints. Skipped: Neck"), knie stop 135,08, rood 150, pose 0 botsingen, vangnet leeg (GEZIEN, `opname.log.gz`, `film.json`).
+- Montage `montage67s.py` met `plan67s.json`: beeld volgt de stem; waar een zin langer is dan het stuk, blijft het beeld staan op een rustig moment (geen muis, niets beweegt in Blender) met een langzame zoom. Ondertitels op de woordtijden van faster-whisper small.en. Geluid: alleen de stem, loudnorm -14 LUFS.
+- Eindbeeld `eindbeeld67s.jpg` (`eindbeeld67s.py`): nette kaart uit het echte laatste beeld in plaats van de uitsnede (die gaf losse stukjes), labels Shoulder ball, Elbow hinge, Hip hinge, Knee hinge; $19 GEZIEN op de live pagina met curl.
+- Eigen controle (GEZIEN): 43,30 s, 1299 beelden 30/1, 0 afwijkende stappen (ffprobe), geluid_check GOED (-16,3 dB, piek -1,3 dB), 27 beelden zelf bekeken. Eerste beeld `eerste-beeld-r5.jpg`, staat bovenaan de blinde-testset.
+- Film: `marketing/wachtrij/yt-short-pro-avatar-geluid.mp4` met kaart `yt-short-pro-avatar.md` (een GitHub-release maken mag deze sessie niet: HTTP 403, zelfde route als regisseur-66).
+
+## Eerdere kop: Regisseur 67: Pro-Short "Your VRoid avatar as a poseable figure?" (#864, vr 4 dec 2026), CONCEPT r4, WACHT OP DE STEM
 
 Issue #864 (hoofdlijn Thijs 4 dec): van VRoid-avatar naar beweegbare printfiguur. Avatar AvatarSample_D (CC0, https://opengameart.org/sites/default/files/avatarsample_d_0.zip, `.vrm` hernoemd naar `.glb`, niet in de repo).
 

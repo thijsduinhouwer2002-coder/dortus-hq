@@ -1,0 +1,34 @@
+{
+ "uitleg": "Regisseur 67 stemversie (#864, za 5 dec): avatar-Short op de stem van Max (avatar67-elevenlabs.mp3, voorleestekst versie 3), opname met Pro 1.2.15 (8 gewrichten, 9 delen, nek overgeslagen). Ondertitels op de woordtijden van faster-whisper small.en.",
+ "pijl_schaal": 2.0,
+ "eind_tot": 43.3,
+ "stukken": [
+  {"naam": "hook: gekleurde avatar in pose", "van": "eind", "van_plus": -1.5, "tot": "eind", "hold_na": 2.4, "muis_tot": 0,
+   "zoom": [[0, 540, 1000, 780], [3.9, 540, 990, 690]]},
+  {"naam": "Blender met de avatar, dan echte klik op Figure from rig", "van": "start", "tot": "expl", "tot_plus": -0.4,
+   "hold_voor": 4.7, "hold_na": 2.83,
+   "zoom": [[0, 540, 960, 1080], [3.6, 540, 900, 900], [4.3, 860, 300, 560], [5.6, 860, 300, 560], [6.1, 860, 420, 620], [6.6, 860, 420, 620], [8.0, 400, 1000, 780], [9.3, 400, 1000, 760]],
+   "markering": [{"van": 0.4, "tot": 0.62, "box": [711, 160, 1027, 206]}]},
+  {"naam": "Exploded view", "van": "expl", "van_plus": -0.1, "tot": "expl_eind",
+   "zoom": [[0, 450, 1000, 760], [3.0, 450, 1000, 720]]},
+  {"naam": "lijst met 8 gewrichten, geen nek", "van": "expl_eind", "tot": "knie", "tot_plus": 1.1, "hold_voor": 4.4, "hold_na": 2.9,
+   "zoom": [[0, 520, 1000, 1000], [1.6, 800, 1480, 460], [7.0, 800, 1480, 460], [8.77, 420, 1100, 900]]},
+  {"naam": "linkerknie tot de stop, dan rood voorbij", "van": "knie", "van_plus": 1.6, "tot": "knie_rood", "tot_plus": 1.2, "hold_na": 0.9,
+   "zoom": [[0, 420, 1100, 900], [0.8, 380, 1080, 640], [9.0, 380, 1080, 640]]},
+  {"naam": "kleur en pose", "van": "kleur", "tot": "eind", "hold_na": 2.37, "muis_tot": 4.2,
+   "zoom": [[0, 540, 1000, 820], [2.0, 540, 1000, 790], [4.2, 540, 1000, 780], [6.57, 540, 990, 700]]}
+ ],
+ "ondertitels": [
+  {"van": 0.0, "tot": 3.9, "regels": ["Your VRoid avatar", "as a poseable figure?"], "g": 78, "y": 210, "geel": [1], "band": false},
+  {"van": 4.1, "tot": 8.5, "regels": ["A free sample avatar", "from an early VRoid Studio"], "g": 66, "y": 230, "geel": [], "band": true},
+  {"van": 8.85, "tot": 10.85, "regels": ["One click:", "Figure from rig"], "g": 80, "y": 1700, "geel": [1], "band": true},
+  {"van": 10.85, "tot": 13.2, "regels": ["Click Joints Pro", "reads her skeleton"], "g": 74, "y": 1700, "geel": [0], "band": true},
+  {"van": 13.45, "tot": 16.05, "regels": ["9 separate parts,", "made from the rig"], "g": 76, "y": 230, "geel": [0], "band": true},
+  {"van": 16.1, "tot": 20.7, "regels": ["8 joints in one go:", "shoulders, elbows, hips, knees"], "g": 64, "y": 250, "geel": [0], "band": true},
+  {"van": 20.8, "tot": 24.95, "regels": ["Not every bone gets a joint:", "here the neck is skipped"], "g": 62, "y": 250, "geel": [1], "band": true},
+  {"van": 25.0, "tot": 28.0, "regels": ["The knee stops", "at 135°"], "g": 84, "y": 150, "geel": [1], "band": true},
+  {"van": 28.0, "tot": 31.25, "regels": ["Push further: red shows", "where parts would hit"], "g": 70, "y": 150, "geel": [0], "band": true},
+  {"van": 31.35, "tot": 34.3, "regels": ["Then give it color", "and pose it before you print"], "g": 68, "y": 230, "geel": [], "band": false},
+  {"van": 34.4, "tot": 37.9, "regels": ["Print the Fit test strip first:", "every printer is different"], "g": 62, "y": 230, "geel": [0], "band": false}
+ ]
+}
