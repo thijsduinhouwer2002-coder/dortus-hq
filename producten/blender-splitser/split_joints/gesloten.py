@@ -8,6 +8,16 @@ from .eigenschappen import eenheid_per_mm
 from .vertaal import t
 
 MAX_VOXELS = 3000
+DIKTE_MM = 2.0  # #923: an open surface (one layer, like a game helmet) gets this wall before the voxel copy
+
+
+def open_randen(me):
+    """Number of edges with only 1 face: a real opening, not a non-manifold spot inside a closed model."""
+    if not me.edges:
+        return 0
+    idx = np.empty(len(me.loops), dtype=np.int32)
+    me.loops.foreach_get("edge_index", idx)
+    return int(np.count_nonzero(np.bincount(idx, minlength=len(me.edges)) == 1))
 
 
 def foute_randen(me):
@@ -159,8 +169,24 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
             bpy.data.meshes.remove(basis)
             return self._klaar(context, bron, gevuld, n_gaten, n_naad)
         bpy.data.meshes.remove(gevuld)
+        # #923: still open after joining seams and closing holes, like a helmet that is one layer of faces.
+        # The voxel copy of such a surface is a skin of about 1 voxel (0.9 mm on DamagedHelmet) that Check
+        # called green. First give it a wall of DIKTE_MM inward (normals made consistent first), so the copy
+        # is a shell you can print. A closed model never comes here with open edges, so it stays solid.
+        dik = open_randen(basis) > 0
+        if dik:
+            bm = bmesh.new()
+            bm.from_mesh(basis)
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bm.to_mesh(basis)
+            bm.free()
         tijdelijk = bpy.data.objects.new(bron.name + "_sj_tmp", basis)
         context.scene.collection.objects.link(tijdelijk)
+        if dik:
+            sol = tijdelijk.modifiers.new("sj_dikte", "SOLIDIFY")
+            sol.thickness = DIKTE_MM * eenheid_per_mm(context.scene)
+            sol.offset = -1.0
+            sol.use_even_offset = True
         mod = tijdelijk.modifiers.new("sj_remesh", "REMESH")
         mod.mode = "VOXEL"
         mod.voxel_size = inst.voxel_mm * eenheid_per_mm(context.scene)
@@ -173,16 +199,16 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
             bpy.data.meshes.remove(me)
             self.report({"ERROR"}, t("Make watertight failed ({} bad edges). Try a larger voxel size.", fout))
             return {"CANCELLED"}
-        return self._klaar(context, bron, me, 0)
+        return self._klaar(context, bron, me, 0, dik=dik)
 
-    def _klaar(self, context, bron, me, n_gaten, n_naad=0):
+    def _klaar(self, context, bron, me, n_gaten, n_naad=0, dik=False):
         """Links the watertight mesh as bron_watertight, hides the original and says which way it went (#569)."""
         me.name = bron.name + "_watertight"
         kopie = bpy.data.objects.new(bron.name + "_watertight", me)
         for c in bron.users_collection:
             c.objects.link(kopie)
         kopie["sj_bron"] = bron.name  # keuring K2 (oranje-k5-k6): the own model comes back, not this copy
-        weg = gesloten_weg(n_gaten, n_naad)
+        weg = gesloten_weg(n_gaten, n_naad, dik)
         kopie["sj_dicht_weg"] = weg
         context.scene["sj_dicht_weg"] = weg
         bron.hide_set(True)
@@ -196,8 +222,11 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         return {"FINISHED"}
 
 
-def gesloten_weg(n_gaten, n_naad=0):
-    """Plain words for the way the copy was made (#569); #923: seams joined first when the import split them."""
+def gesloten_weg(n_gaten, n_naad=0, dik=False):
+    """Plain words for the way the copy was made (#569); #923: seams joined first when the import split them,
+    and an open surface made 2 mm thick before the voxel copy."""
+    if dik:
+        return "open surface made 2 mm thick, closed copy made (voxel)"
     if n_naad:
         return "seams joined, " + (gesloten_weg(n_gaten)[0].lower() + gesloten_weg(n_gaten)[1:] if n_gaten
                                    else "the model keeps its detail")

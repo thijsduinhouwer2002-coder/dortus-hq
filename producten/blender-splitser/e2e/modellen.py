@@ -74,6 +74,24 @@ def doos_naden(dx, dy, dz, naam="Seam box"):
     return _object(naam, bm)
 
 
+def koepel(r, naam="Dome"):
+    """Open dome of one layer of faces, like a game helmet (#923, DamagedHelmet): a UV sphere of radius r without
+    its bottom half, plus a small flap on one edge (3 faces there, like many game meshes), so filling the rim does not
+    make it watertight and Make watertight goes to the voxel copy. No thickness at all: that copy used to be a
+    skin of one voxel. No voxel."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=r)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().z < -1e-6], context="FACES")
+    rand = max((e for e in bm.edges if not e.is_boundary and len(e.link_faces) == 2),
+               key=lambda e: min(v.co.z for v in e.verts) - abs(e.verts[0].co.z - e.verts[1].co.z) * 10)
+    a, b = rand.verts
+    c = bm.verts.new((b.co.x, b.co.y, b.co.z + r * 0.15))
+    d = bm.verts.new((a.co.x, a.co.y, a.co.z + r * 0.15))
+    bm.faces.new((a, b, c, d))
+    return _object(naam, bm)
+
+
 def suzanne_open(breedte):
     """Suzanne as Blender makes her: not watertight, 4 open loops at the eyes (42 open edges, no edge with more than
     2 faces, GEZIEN in 4.2 for #569). No voxel."""

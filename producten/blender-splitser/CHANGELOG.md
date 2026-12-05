@@ -1,7 +1,9 @@
 # Click Cuts changelog
 
 ## 1.1.17
-- Fixed: models from glTF, GLB, OBJ or FBX files often come in split at every texture seam, so Click Cuts took a closed model for an open one and split a rougher voxel copy. Split to fit now joins those seams first and says "Seams joined, the model keeps its detail": every face of your model stays.
+- Fixed: glTF and GLB files come in split at every texture seam, and some OBJ or FBX exports do too, so Click Cuts took a closed model for an open one and split a rougher voxel copy. Split to fit now joins those seams first and says "Seams joined, the model keeps its detail": every face of your model stays.
+- Fixed: a model that is one layer of faces with openings, like many game helmets, became a skin of about one voxel thin (0.9 mm on our test helmet) and Check still showed green. Split to fit now first gives such a surface a 2 mm wall on the inside, then makes the closed copy, and says "Open surface made 2 mm thick".
+- Fixed: Cut piece gave a Python error when the cut box caught nothing of the part. It now refuses with a message.
 - Better: each note under More settings shows once, instead of the same line for every spot on a cut.
 
 ## 1.1.16

@@ -71,6 +71,7 @@ JA = {
     "The model keeps its detail": "モデルの細部はそのままです",
     "Seams joined": "継ぎ目をつなぎました",
     "Closed copy made (voxel)": "閉じたコピーを作りました（ボクセル）",
+    "Open surface made 2 mm thick": "開いた面を2 mmの厚さにしました",
     # result box when Split to fit stopped (stored lines)
     "Parts of the model overlapped, so Click Cuts split a watertight copy": "モデルの一部が重なっていたので、Click Cuts はウォータータイトなコピーを分割しました",
     "Select the model first": "先にモデルを選択してください",

@@ -258,6 +258,16 @@ def alles(uitmap=None):
          and "closed copy made (voxel)" in s.get("sj_klik_stappen", "") and s.split_joints.bron.endswith("_watertight")
          and len(st) > 1 and all(dicht(o)[0] and past(maat(o), A1MINI) for o in st),
          f"{r} '{s.get('sj_klik_stappen')}' {len(st)} stukken")
+    # #923: a helmet of one layer of faces became a skin of ~0.9 mm that Check called green. Now it gets a 2 mm wall
+    # before the voxel copy: the shell of a dome (area 2 pi r2) must hold at least 1.6 mm on average.
+    s = modellen.mm_scene()
+    ob = modellen.koepel(60.0)
+    nieuw = modellen.waterdicht(ob, 1.0)
+    _co = importlib.import_module("bl_ext.user_default.click_cuts.controle")
+    gemiddeld = _co.volume_mm3(nieuw, 1.0) / (2 * math.pi * 60.0 ** 2) if nieuw is not ob else -1.0
+    stap("klik: open oppervlak (helm) krijgt een wand van 2 mm voor de voxel (#923)", nieuw is not ob and dicht(nieuw)[0]
+         and nieuw.get("sj_dicht_weg", "").startswith("open surface made 2 mm thick") and 1.6 < gemiddeld < 2.8,
+         f"{nieuw.name} '{nieuw.get('sj_dicht_weg')}' gemiddeld {gemiddeld:.2f} mm")
     # #923: a glTF/OBJ import splits the mesh at seams (same spot, every edge open): join them, no voxel, detail stays
     s = modellen.mm_scene()
     s.split_joints.printer = "A1MINI"

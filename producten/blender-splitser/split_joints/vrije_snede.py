@@ -95,6 +95,8 @@ def door_gat(gaten, R, o, a, b, wand):
 
 def wand_vlak(stuk_ruw, R, o, a, b, u):
     """Area (mm2) of the faces of the new piece that lie on a side wall of the box (|x| = a or |y| = b)."""
+    if not stuk_ruw.data.vertices:  # #923: the cut missed the part (helmet in 4.2): no side wall, the caller says so
+        return 0.0
     co = np.array([tuple(v.co) for v in stuk_ruw.data.vertices]) / u
     lok = (co - o) @ R
     opp = 0.0
