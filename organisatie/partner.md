@@ -32,13 +32,13 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 - #900 Bram haar en kleren, #901 Click Cuts Japans paneel, #902 Japanse avatarpagina, #903 BOOTH-vierkant Click Cuts, #904 20 mails voor zo 6 dec, #905 vijf zoekpagina's.
 - Bundel 5 dec mail 11 tot 15 (zwakker) liggen klaar; LYROID overgeslagen (adres niet na te gaan).
 - Dag 5 dec: 15 van 20 mails verstuurd.
-- Avatar-posts Discord (`commercie/verspreiden/avatar-posts.md`, Daan ja alle 5): Dortus is op geen van die servers lid; lid worden vraagt een ja van Thijs (gevraagd 5 dec 10:30). Hooguit 2 per dag, eerst Kaito's Avatar Club en Cakeu's Shrine.
+- Avatar-posts Discord (`commercie/verspreiden/avatar-posts.md`, Daan ja alle 5): Dortus is op geen van die servers lid; Thijs ja (5 dec 10:45) voor Kaito's Avatar Club en Cakeu's Shrine. Hooguit 2 per dag, eerst Kaito's Avatar Club en Cakeu's Shrine.
 - Let op: Discord op de HP toonde een actieve spraakoproep in Blender Community; Thijs gebruikt Discord zelf, daar niets aanraken.
 
 ## Kansen om over na te denken
 - **Click Cuts op Superhive staat sinds 27 nov op Pending** (GEZIEN dashboard 5 dec; Superhive 3 dec: "in the queue", geen datum). Ma 7 dec nog pending: opnieuw vragen in dezelfde mail-draad. Daar zit de grootste koperstroom (Cleave 300+ in 2 maanden).
-- Click Cuts video: #906 bij de Regisseur (na #864).
-- AI-modellen splitsen (Meshy, Tripo): grote groep, Cleave noemt het, Meshy splitst alleen eigen modellen. Botst met de regel "geen AI in teksten": besluit Thijs gevraagd 5 dec 10:50.
+- Click Cuts video: #909 bij de Regisseur (na #864).
+- AI-modellen splitsen (Meshy, Tripo): grote groep, Cleave noemt het, Meshy splitst alleen eigen modellen. Thijs ja (5 dec 10:45): noemen als soort model van de klant, nooit zo dat het lijkt dat wij AI gebruiken.
 - Aitor Vadillo (2 dec, verkoopsysteem met opstartkosten): geen lead, niets mee doen.
 - BOOTH: Japanse kopers via BOOTH-zoekwoorden, tags en een Japanse avatarpagina (#902).
 - Wie antwoordt op een mail: vragen om een printfoto of een korte post; dat is bewijs voor de volgende mails.
