@@ -1,0 +1,39 @@
+# Partner-notitie van de hoofdchat (mijn geheugen, elke ronde lezen)
+
+Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik werk door als hij er niet is, elk uur een ronde in dezelfde chat (besluit 5 dec 10:01). Deze notitie houd ik zelf bij, zodat ik na een samenvatting van de chat niets kwijt ben. Openbare repo: geen persoonsgegevens.
+
+## Hoe Thijs wil werken
+- Nederlands, informeel, jip-en-janneke, geen gedachtestreepjes. Kort en concreet.
+- Eerlijk en kritisch, niet naar de mond praten. Elk cijfer GEZIEN, DERDEN of GOK.
+- Initiatief: "toppertje zijn", "alles wat jij denkt dat gaat rammen moet je doen". Niet steeds toestemming vragen voor wat al besloten is; dat ergert hem ("voor de 100e x gebruik het gewoon").
+- Vraag alleen wat echt alleen hij kan (geld, betalen, inloggen), één ding met een link.
+- Bericht alleen bij echte vooruitgang (live, verkoop, antwoord van een maker) en het dagrapport om 21:30.
+
+## Vaste besluiten die ik niet opnieuw vraag
+- Focus: Click Joints Pro (75% avatar-lijn) en Click Cuts. Geen bundel (4 dec 21:12).
+- Mails: zoveel als nodig, nu hooguit 20 per dag, elk persoonlijk en gekeurd (5 dec 09:29). Omhoog als antwoorden goed blijven.
+- ElevenLabs Max gratis abonnement gewoon gebruiken, ook commercieel (5 dec 09:35).
+- Optie C: elke agent een vaste voorraad werk richting kopers, tweede keurder Lotte (5 dec 09:28 en 09:30).
+- K4 en K5 twee weken, afrekening di 22 dec (scheduled task 22 dec 09:07). Groot-geldplan (avatarkits voor Japanse makers) pas na printbewijs en als Pro hele figuren netjes maakt (#900).
+- Click Cuts op BOOTH voor ¥3.000 (5 dec 08:14).
+
+## Mijn ronde (elk uur)
+1. Eerst de volgende ronde plannen (send_later 60 min), zodat de keten nooit breekt.
+2. Deze notitie lezen, dan `berichten/hoofdchat.md` (nieuw), `git log` sinds vorige ronde.
+3. Inbox thijs@dortus.com (Chrome HP, Gmail u/4): antwoord met ja op een mail, gratis licentie sturen (Outreach Pro-code, zie Verzonden aan WOORIYA en togari). Vragen beantwoorden.
+4. Wachtrij: "klaar om te versturen" (mails, dagteller in `commercie/geplaatst.md`) en "klaar om te plaatsen" afwerken. Controle vooraf zoals in de bundel staat.
+5. Agents: last_run, keurissues die blijven liggen, wie stil zit krijgt werk richting kopers.
+6. Eén kans uitwerken (lijst hieronder): uitzoeken met curl of zoeken, en doen of als issue uitzetten.
+7. Eén commit met wat er veranderde, deze notitie bijwerken.
+
+## Open draadjes (stand za 5 dec 10:05)
+- togari (ELEXY6) heeft gratis Pro, WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
+- Avatar-Short 67: stem staat, Regisseur bouwt af (#864), daarna keuren en plaatsen.
+- #900 Bram haar en kleren, #901 Click Cuts Japans paneel, #902 Japanse avatarpagina, #903 BOOTH-vierkant Click Cuts, #904 20 mails voor zo 6 dec, #905 vijf zoekpagina's.
+- Bundel 5 dec mail 11 tot 15 (zwakker) liggen klaar; LYROID overgeslagen (adres niet na te gaan).
+- Dag 5 dec: 15 van 20 mails verstuurd.
+
+## Kansen om over na te denken
+- BOOTH: Japanse kopers via BOOTH-zoekwoorden, tags en een Japanse avatarpagina (#902).
+- Wie antwoordt op een mail: vragen om een printfoto of een korte post; dat is bewijs voor de volgende mails.
+- Click Cuts heeft 0 verkopen: welke groep heeft het probleem het hardst (cosplay props, grote beelden, scans)? Daar mails en een zoekpagina op richten.
