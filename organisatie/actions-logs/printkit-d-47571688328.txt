@@ -1,0 +1,36 @@
+# gemaakt: 2026-12-05T21:36:48Z
+# workflow: Printkit D 30 cm (gratis kit voor de printfoto-mails, (.github/workflows/printkit-d.yml)
+# run: 47571688328 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47571688328
+# commit: d6b097ce tak main gestart door push
+# mislukte stappen: kit: Kit maken en controleren
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== kit / Kit maken en controleren (laatste 27 van 27 regels) =====
+##[group]Run bash levering/maak_kit.sh /tmp/avatar_d/AvatarSample_D.vrm 30 /tmp/uit 2>&1 | grep -E "\[cj-kit\]|KIT|MISLUKT|Traceback"
+bash levering/maak_kit.sh /tmp/avatar_d/AvatarSample_D.vrm 30 /tmp/uit 2>&1 | grep -E "\[cj-kit\]|KIT|MISLUKT|Traceback"
+Z=/tmp/uit/AvatarSample_D_print_kit_30cm.zip
+[ -s "$Z" ] || { echo "FOUT: geen zip"; exit 1; }
+grep -q "9 gewrichten, 10 delen" /tmp/uit/AvatarSample_D.log || { echo "FOUT: niet 9 gewrichten en 10 delen"; exit 1; }
+n=$(unzip -l "$Z" | grep -c " parts/.*\.stl$"); [ "$n" = 10 ] || { echo "FOUT: $n delen in de zip"; exit 1; }
+mkdir -p /tmp/x && unzip -o -q "$Z" -d /tmp/x
+diff <(sed 's/[0-9.]\+ s\b//' /tmp/x/README.txt) <(sed 's/[0-9.]\+ s\b//' [weggehaald: lange base64-reeks].txt) || { echo "FOUT: README anders dan de gekeurde"; exit 1; }
+mkdir -p /tmp/b && cp "$Z" /tmp/b/ && cp /tmp/x/exploded.jpg [weggehaald: lange base64-reeks].jpg
+sha256sum /tmp/b/*
+shell: /usr/bin/bash -e {0}
+env:
+  TAG: printkit-d-30cm
+##[endgroup]
+[cj-kit] avatar Body_gesloten: hoogte 303.3 mm, 321566 vlakken na Make watertight
+[cj-kit] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None, open []
+[cj-kit]   Left elbow · Hinge · 0–135°
+[cj-kit]   Right elbow · Hinge · 0–135°
+[cj-kit]   Left knee · Hinge · 0–135°
+[cj-kit]   Right knee · Hinge · 0–135°
+[cj-kit]   Neck · Ball · ±20°
+[cj-kit]   Left shoulder · Ball · ±20°
+[cj-kit]   Right shoulder · Ball · ±20°
+[cj-kit]   Left hip · Hinge · 0–60°
+[cj-kit]   Right hip · Hinge · 0–60°
+FOUT: geen zip
+##[error]Process completed with exit code 1.
