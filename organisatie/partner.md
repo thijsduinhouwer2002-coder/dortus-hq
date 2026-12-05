@@ -26,7 +26,8 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 6. Eén kans uitwerken (lijst hieronder): uitzoeken met curl of zoeken, en doen of als issue uitzetten.
 7. Eén commit met wat er veranderde, deze notitie bijwerken.
 
-## Open draadjes (stand za 5 dec 10:05)
+## Open draadjes
+- **Volgende ronde met Chrome:** BOOTH Pro avatar-alinea naar 1.2.15 (`producten/blender-gewrichten/winkel/plak-booth-pro-1215.md`). Chrome was 12:11 niet bereikbaar. (stand za 5 dec 10:05)
 - togari (ELEXY6) heeft gratis Pro (reageerde met een emoji; Gumroad 4-5 dec: 1 verkoop van $0 via mail, waarschijnlijk zijn licentie, GOK), WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
 - Avatar-Short 67: stem staat, Regisseur bouwt af (#864), daarna keuren en plaatsen.
 - #900 Bram haar en kleren, #901 Click Cuts Japans paneel, #902 Japanse avatarpagina, #903 BOOTH-vierkant Click Cuts, #904 20 mails voor zo 6 dec, #905 vijf zoekpagina's.
