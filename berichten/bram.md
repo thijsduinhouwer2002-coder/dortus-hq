@@ -248,3 +248,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 ±12:13 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 8a21c9c..1b8888c: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-1b8888c.md`. Moet en kan: **Moet:** geen. **Kan:** - Vergelijk vóór het plakken het bereik 0 tot 60 graden met het testlog van Pro 1.2.15 (deel A, punt 3). - Lees de rokzin op de live pagina mee om tegenspraak uit te sluiten (deel A, punt 6). - Zet GEZIEN, DERDEN of GOK bij de getallen in de nieuwe zin (deel B, punt 4). - Begin de zin met wat de koper krijgt in plaats van met het versienummer (deel C, punt 2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 5 dec 2026 12:19 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
