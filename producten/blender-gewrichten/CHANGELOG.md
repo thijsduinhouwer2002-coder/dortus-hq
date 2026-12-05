@@ -11,7 +11,7 @@ Write each line from the user's side, at most 5 lines per version.
 - Make watertight now takes the whole character: clothes, hair and other meshes on the same rig (or all selected meshes, without a rig) become one watertight mesh (one mesh, one colour), so a joint cuts the trousers along with the leg. Open parts like trouser legs and sleeves are closed first. Step 1 shows how many parts join before you click, and which ones are left out and why.
 
 ### Fixed
-- Figure from rig on a VRoid avatar with hair and clothes no longer runs Blender out of memory: on the CC0 AvatarSample_D at 300 mm all 9 joints are placed and the bangs and strands keep their shape.
+- Figure from rig on a VRoid avatar with hair and clothes no longer runs Blender out of memory: on the CC0 AvatarSample_D at 300 mm all 9 joints are placed and the bangs and strands keep their shape. A skirt thinner than the voxel is left out, and the message after Figure from rig now tells you so.
 - Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump: holes are closed first, and if the copy still comes out much smaller than your model, it says so and keeps your model as it was.
 - Make watertight on a large model (like a life-size character) no longer runs Blender out of memory, also in Blender 4.2 LTS: the voxel size grows to fit, and the message says which size it used.
 - A knee joint on a figure with separate toes (for example Blender's Human Base Meshes) no longer leaves small loose pieces of the toes in the body part. The whole foot stays with the lower leg.

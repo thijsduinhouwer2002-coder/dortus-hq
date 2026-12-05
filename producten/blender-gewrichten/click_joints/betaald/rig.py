@@ -44,6 +44,14 @@ _MIXAMO_ = re.compile(r"^mixamorig\d*_")
 # (J_Bip_L_UpperArm), 3ds Max Biped (Bip01 L Thigh) en Daz (lShldrBend, lForearmBend, lThighBend, lShin).
 
 
+def snipper_tekst(n):
+    """Melding voor de koper als Make watertight losse snippers wegliet (Daan #921 kan); leeg bij 0."""
+    if n <= 0:
+        return ""
+    return (f"{n} loose bit{'s' if n > 1 else ''} thinner than the voxel left out (a thin skirt or frill: "
+            "give it thickness or lower the voxel to keep it)")
+
+
 def kant_en_kern(botnaam):
     """("L"/"R"/"", kern) uit een botnaam, bijvoorbeeld "mixamorig:LeftForeArm" -> ("L", "forearm")."""
     n = botnaam.strip().lower()
@@ -1098,6 +1106,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 o.hide_set(True)
             mesh = kopie
             context.view_layer.update()
+        # Daan #921 kan: de rok van AvatarSample_D viel zonder melding weg (717 snippers, naden.zonder_snippers). De
+        # kopie komt uit Make watertight of uit de samenvoeging hierboven; beide houden het aantal bij.
+        snippers = snipper_tekst(int(mesh.get("cj_snippers_weg", 0)))
         # Scharnieren eerst (ellebogen, knieën, enkels), dan de kogels: het bereik uit de rig zit in de scharnieren.
         # Liggen een schouder en een elleboog te dicht bij elkaar, dan valt zo de kogel af en niet het bereik
         # (proef met armen 16 nov: andersom vielen beide ellebogen af). Binnen elke groep de volgorde van de rig.
@@ -1309,6 +1320,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             bpy.data.meshes.remove(m)
         if samen:
             tekst += f" (one mesh from {samen})"
+        if snippers:
+            tekst += f". {snippers}"
         if overgeslagen:
             self.report({"WARNING"}, f"{tekst}. Skipped: {'; '.join(overgeslagen)}")
         else:
