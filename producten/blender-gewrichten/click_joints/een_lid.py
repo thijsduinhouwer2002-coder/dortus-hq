@@ -253,6 +253,14 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     return True, None
 
 
+# #900 (5 dec, GEZIEN 5.3.0, AvatarSample_D 300 mm met haar): de eerste kogel (schouder) liep van 2,6 naar meer dan
+# 6 GB in 15 s, gemeten met een stapelafdruk: in de Exact-UNION hieronder. Het lid daar is groot (arm plus haar dat op
+# de schouder hangt, honderdduizenden driehoeken) en de verschoven huid snijdt zichzelf; Exact rekent met exacte
+# getallen en zijn geheugen groeit met het aantal driehoeken (zie ook issue 14). Boven deze grens slaan we de UNION
+# over en gaan meteen naar de voxelvorm (_voxel, begrensd op 250.000 vlakken), die de vereniging toch al opving.
+MAX_UNION_EXACT = 60000
+
+
 def _samen(hb, lb, frame, hulp, lid_dicht):
     """H als één gesloten vorm: omhulsel rond het vlak plus het lid (Exact, UNION). Lukt dat niet of is het lid niet
     dicht, dan beide vormen los in één mesh (de booleans rekenen dan met Self Intersection)."""
@@ -274,7 +282,9 @@ def _samen(hb, lb, frame, hulp, lid_dicht):
         # nog eens met Self Intersection, en lukt ook dat niet, de terugval "los".
         doel_vol = max(_volume(hb), _volume(lb))
         doel_kader = _kader(lb)
-        for zelf in (False, True):
+        LAATSTE["h_vlakken_in"] = len(hb.faces) + len(lb.faces)
+        groot = len(hb.faces) + len(lb.faces) > MAX_UNION_EXACT
+        for zelf in (() if groot else (False, True)):
             m = h.modifiers.new("samen", "BOOLEAN")
             m.operation, m.object, m.solver = "UNION", lo, "EXACT"
             m.use_self = zelf

@@ -1,4 +1,5 @@
-"""Toets #900 (in de maak, nog niet in de e2e): MET haar. Basis is toets 1.2.15 (#881): heupen op een echte VRoid-avatar, AvatarSample_D (CC0, opengameart), 300 mm.
+"""Toets #900: MET haar (Hair001). 1.2.16 (5 dec, GEZIEN 5.3.0 lokaal): 9 van 9, 10 delen, piek 2,99 GB, 199 s; ervoor
+gedood bij 5,8 GB in de Exact-UNION van de eerste kogel (een_lid.MAX_UNION_EXACT). Basis is toets 1.2.15 (#881): heupen op een echte VRoid-avatar, AvatarSample_D (CC0, opengameart), 300 mm.
 
 (a) Rekentoets snede_reik_kant: elk deel van een scharnier draagt alleen de reik van zijn eigen stopvlak, nooit meer
     dan de volle snede_reik en nooit minder dan reik(m). Zonder meting per kant blijft het de volle snede_reik.
@@ -9,7 +10,7 @@
     in de dij (40 mm), terwijl het vlak in de dij 33 mm reikt; onder het kruis is 58 mm dij.
     1.2.15 (run 3): beide heupen minstens 50 graden (eerst 60 links, 28 rechts; nu de plek met het grootste bereik).
     Streng vanaf Blender 5.3 (daar gemeten: 9 van 9, 10 delen). Ouder: alleen in het log.
-Gebruik: blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- <betaalde zip> <AvatarSample_D.vrm>
+Gebruik: blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- <betaalde zip> <AvatarSample_D.vrm> [uit.blend]
 """
 import importlib
 import math
@@ -123,6 +124,8 @@ def main():
     reken()
     naam = avatar(vrm)
     figuur(naam)
+    if len(argv) > 2:  # optioneel: .blend bewaren voor het voor-en-na-beeld (e2e/kijk_vroid_haar.py)
+        bpy.ops.wm.save_as_mainfile(filepath=argv[2])
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
