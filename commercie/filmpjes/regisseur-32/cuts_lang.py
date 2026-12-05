@@ -878,12 +878,103 @@ def verloop():
         yield 0.2
         yield from sleep_middel(200, 0, 2.4)
     deel("eind")
+    if os.environ.get("CC_DICHTBIJ"):
+        # 5 dec (#909, moet 1 van Lotte in #940): na het eind van de lange film nog een stuk dichtbij voor de Short,
+        # zin 3 "pins, pin holes and a part number on the cut faces": het snijvlak van één stuk en daarna de pennen.
+        yield from dichtbij(midden_x, w)
     einde_opname()
     with open(os.path.join(MAP, "film.json"), "w") as f:
         json.dump(film, f, indent=1)
     log(f"KORT klaar {json.dumps(film['metingen'])} vangnet {film['vangnet']}")
     bpy.ops.wm.quit_blender()
     yield None
+
+
+def snijvlak():
+    """Het stuk en snijvlak met een nummer en de meeste pengaten (bij gelijk: het hoogste stuk, dat vrij in beeld staat).
+    Geeft (stuk, normaal, punten in wereldcoördinaten) of None."""
+    u = 1.0 / (bpy.context.scene.unit_settings.scale_length * 1000.0)
+    beste = None
+    for ob in stukken():
+        v = {}
+        for g in json.loads(ob.get("sj_gaten", "[]")):
+            v.setdefault((g["as"], g["teken"]), [[], []])[0].append(g["p"])
+        for lb in json.loads(ob.get("sj_labels", "[]")):
+            v.setdefault((lb["as"], lb["teken"]), [[], []])[1].append(lb["p"])
+        for (a, tk), (gat, lab) in v.items():
+            if not lab or len(gat) < 2:
+                continue
+            score = (min(len(gat), 6), ob.matrix_world.translation.z + ob.get("sj_midden_mm", [0, 0, 0])[2] * u)
+            if beste is None or score > beste[0]:
+                n = Vector((0.0, 0.0, 0.0))
+                n[a] = float(tk)
+                pts = [ob.matrix_world @ (Vector(p) * u) for p in gat + lab]
+                beste = (score, ob, n, pts, u)
+    return beste[1:] if beste else None
+
+
+def dichtbij(midden_x, w):
+    keus = snijvlak()
+    pennen = [o for o in bpy.context.scene.objects if o.get("sj_pennen") and o.visible_get()]
+    log(f"KORT dichtbij: {keus[0].name if keus else None}, pennen {[o.name for o in pennen]}")
+    deel("dichtbij")
+    _, gebied = gebied_3d()
+    sp = gebied.spaces.active
+    rv = sp.region_3d
+    if keus:
+        ob, n, pts, u = keus
+        film["metingen"]["dichtbij"] = {"stuk": ob.name, "as": list(n), "gaten_nummer": len(pts)}
+        # zoals een gebruiker: inzoomen op het stuk, erop klikken, numpad / (Local View: alleen dit stuk)
+        yield from naar(midden_x, w[1] + int(w[3] * 0.5), 0.4)
+        yield kader([ob], 0.8, factor=1.6)
+        yield 0.2
+        yield from kies(ob)
+        yield 0.3
+        yield from naar(MUIS["x"] + 60, MUIS["y"] + 40, 0.3)
+        xtoets("KP_Divide")
+        deel("toets lokaal")
+        for _ in range(10):
+            yield 1.0 / FPS
+            if sp.local_view is not None:
+                break
+        if sp.local_view is None:
+            film["vangnet"].append("lokaal")
+            with bpy.context.temp_override(area=gebied, region=next(r for r in gebied.regions if r.type == "WINDOW")):
+                bpy.ops.view3d.localview()
+        yield 0.4
+        # draaien naar het snijvlak: schuin erop (20 graden), zodat gaten diepte hebben en het nummer leesbaar is
+        mid = sum(pts, Vector()) / len(pts)
+        span = max((p - q).length for p in pts for q in pts)
+        opzij = Vector((0, 0, 1)) if abs(n.z) < 0.5 else Vector((0, 1, 0))
+        kijk_n = (n + opzij * 0.35 + n.cross(opzij).normalized() * 0.2).normalized()
+        rot = kijk_n.to_track_quat("Z", "Y")
+        doel_d = max(span * 1.7, 120.0 * u)
+        van_loc, van_d, van_rot = rv.view_location.copy(), rv.view_distance, rv.view_rotation.copy()
+
+        def f(e):
+            rv.view_location = van_loc.lerp(mid, e)
+            rv.view_distance = van_d + (doel_d - van_d) * e
+            rv.view_rotation = van_rot.slerp(rot, e)
+        yield from naar(midden_x - 120, w[1] + int(w[3] * 0.6), 0.4)
+        yield anim(1.2, f)
+        deel("vlak dichtbij")
+        yield 0.3
+        yield from sleep_middel(90, 0, 2.2)
+        yield 0.8
+        # terug (numpad / weer) en naar de pennen
+        xtoets("KP_Divide")
+        deel("toets terug")
+        yield 0.5
+    if pennen:
+        rotp = Quaternion((0, 0, 1), math.radians(25)) @ Quaternion((1, 0, 0), math.radians(55))
+        yield from naar(midden_x + 80, w[1] + int(w[3] * 0.5), 0.4)
+        deel("pennen")
+        yield kader(pennen, 1.2, factor=0.9, rot=rotp)
+        yield 0.3
+        yield from sleep_middel(-110, 0, 2.4)
+        yield 0.8
+    deel("dichtbij eind")
+    yield 0.3
 
 
 gang = verloop()

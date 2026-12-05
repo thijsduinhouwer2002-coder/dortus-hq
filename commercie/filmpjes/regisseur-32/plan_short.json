@@ -1,5 +1,5 @@
 {
- "uitleg": "Regisseur 32 Short (#909, za 5 dec): Click Cuts-Short op de stem van Max (cuts-short-elevenlabs.mp3, 8 zinnen, 31,9 s). Stukken hangen aan film.json delen; zoom is [t, cx, cy, breedte] in schermpixels van de liggende opname. Ondertitels op de woordtijden van faster-whisper small.en.",
+ "uitleg": "Regisseur 32 Short (#909, za 5 dec): Click Cuts-Short op de stem van Max (cuts-short-elevenlabs.mp3, 8 zinnen, 31,9 s). Stukken hangen aan film.json delen; zoom is [t, cx, cy, breedte] in schermpixels van de liggende opname. Ondertitels op de woordtijden van faster-whisper small.en. Sinds 5 dec 18u (#940 moet 1): opname uit release regisseur-32b met een stuk dichtbij na het eind (snijvlak met pengaten en nummer, dan de pennen).",
  "pijl_schaal": 2.0,
  "stukken": [
   {
@@ -44,7 +44,7 @@
   {
    "naam": "Split to fit",
    "van": "knop Split to fit",
-   "van_plus": -0.6,
+   "van_plus": -1.25,
    "film_tot": 4.55,
    "zoom": [
     [
@@ -56,10 +56,10 @@
    ]
   },
   {
-   "naam": "delen met pennen en nummers",
+   "naam": "elk deel past op het bed",
    "van": "gesplitst",
    "van_plus": 0.4,
-   "film_tot": 10.3,
+   "film_tot": 7.0,
    "zoom": [
     [
      0,
@@ -68,10 +68,44 @@
      600
     ],
     [
-     5.75,
+     2.4,
      640,
-     520,
-     520
+     530,
+     560
+    ]
+   ]
+  },
+  {
+   "naam": "snijvlak dichtbij: pengaten en nummer (moet 1 Lotte #940)",
+   "van": "vlak dichtbij",
+   "van_plus": -0.3,
+   "film_tot": 9.2,
+   "zoom": [
+    [
+     0,
+     615,
+     540,
+     600
+    ],
+    [
+     2.2,
+     615,
+     540,
+     560
+    ]
+   ]
+  },
+  {
+   "naam": "pennen dichtbij",
+   "van": "pennen",
+   "van_plus": 1.0,
+   "film_tot": 10.3,
+   "zoom": [
+    [
+     0,
+     615,
+     540,
+     600
     ]
    ]
   },

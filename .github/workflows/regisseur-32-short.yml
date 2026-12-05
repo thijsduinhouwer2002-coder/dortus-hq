@@ -5,16 +5,17 @@ name: "Regisseur 32 Short (Click Cuts staand, uit de opname van regisseur-32)"
 # (opname-ruw.mp4, film.json, muis.txt). Alleen uitsnijden en ondertitels, geen muziek of gemaakte geluiden.
 # Controles: ffprobe (30 bps, tijdstempels), geluid_check. Uitkomst in release regisseur-32. Niets geplaatst.
 on:
-  push:
-    branches: [main]
-    paths: ["commercie/filmpjes/regisseur-32/plan_short.json", "commercie/filmpjes/regisseur-32/monteer_short.py", ".github/workflows/regisseur-32-short.yml"]
+  # 5 dec 18u (#940 moet 1): bron is nu release regisseur-32b (opname met een stuk dichtbij); loopt vanzelf na die opname
+  workflow_run:
+    workflows: ["Regisseur 32b (zelfde opname plus een stuk dichtbij voor de Short, #909)"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 env:
-  TAG: regisseur-32
+  TAG: regisseur-32b
   MAP: commercie/filmpjes/regisseur-32
 
 jobs:
