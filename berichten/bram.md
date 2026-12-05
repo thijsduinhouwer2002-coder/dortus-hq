@@ -228,3 +228,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 ±01:49 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van cbedf6a..7e8d22c: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-7e8d22c.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Voeg de toetsuitslag van run 3 toe aan `architectuur.md` en `KAART.md` (rig, rig_armen, rig_omhoog 0 FOUT, en de e2e-run op 7e8d22c). 2. Meet AvatarSample_E opnieuw en zet de tijd en het bereik erbij, want die zit onder de nieuwe grens van 55 graden. 3. Haal het Nederlandse stuk tussen haakjes uit de changelog-regel in `pro-volgende.md` voor het uitbrengen. 4. Controleer dat de nieuwe heup-toets op 5.3 echt streng draait en niet alleen in het log. 5. Splits `rig.py` op, want het is ruim boven de ±400 regels. 6. Trek de winkelregel ("from about 36 cm") gelijk met de  Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 5 dec 2026 01:59 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
