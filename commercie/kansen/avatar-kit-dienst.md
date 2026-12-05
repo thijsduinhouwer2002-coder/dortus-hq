@@ -1,6 +1,6 @@
 # Proef A: "No Blender? Your VRoid avatar as a poseable print kit" (hoofdchat, za 5 dec 2026, Thijs 14:30 "doe maar wat jou goeddunkt")
 
-**Status:** tekst bij Daan (keuring), leverscript bij Bram. Daarna zet de hoofdchat het product op Gumroad (niet in Discover, geen geld uitgeven).
+**Status:** tekst gekeurd (Daan #931, moet 1 en 2 woordelijk verwerkt). Live pas als #932 werkt op AvatarSample_D en een CC0 VRoid-avatar met haar en kleding, en het eerste productbeeld GESLAAGD is (voorwaarde 3). Leverscript bij Bram. Daarna zet de hoofdchat het product op Gumroad (niet in Discover, geen geld uitgeven).
 **Proef:** 7 dagen vanaf live. Maat: minstens 1 bestelling of 1 serieuze vraag. Anders stoppen en de tijd naar B (avatar-makers).
 **Waarom:** veel avatar-bezitters kunnen geen Blender (Valentin, 5 dec: "I don't know how to use blender myself"). Wat er nu is: volle-kleur beeldjes in een vaste pose voor honderden dollars (Coconala 50.000 tot 80.000 yen, GEZIEN via agent). Een kit met gewrichten vonden we nergens. Onderzoek: `commercie/kansen/2026-12-05-avatar-dienst.md`.
 
@@ -27,10 +27,10 @@ What you get, within 5 days:
 
 How it works:
 1. Buy, and fill in the height you want.
-2. Send your .vrm file (or a download link) to the email address in your receipt.
+2. Send your .vrm file (or a download link) to the email address on your receipt and on the page you see after buying.
 3. We send your kit within 5 days.
 
-Only for avatars you made yourself in VRoid Studio. Bought your avatar on BOOTH or Gumroad? Its license usually does not allow someone else to edit or print it, so we can't take those.
+Only for avatars you made yourself in VRoid Studio. Bought your avatar on BOOTH or Gumroad? Its license usually does not allow someone else to edit or print it, so we can't take those. Used bought hair, clothing or textures inside VRoid Studio? Tell us where they came from before you buy, and we check their license first.
 
 Not every bone gets a joint: thin parts are skipped, and hair and loose clothing are the hard part. If we can't make a kit we are happy with, you get your money back.
 
