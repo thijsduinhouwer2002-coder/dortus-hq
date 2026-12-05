@@ -1,0 +1,613 @@
+# gemaakt: 2026-12-05T11:56:05Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 47514715150 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47514715150
+# commit: 54a93c08 tak main gestart door push
+# mislukte stappen: e2e (5.2.3): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.3.0): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.2.3) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 655 regels) =====
+[cj-mpfb-kleren] overgeslagen: Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Left shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+[cj-mpfb-kleren] OK   beide knieën geplaatst (['Left elbow', 'Left knee', 'Neck', 'Right elbow', 'Right knee'])
+[cj-mpfb-kleren] OK   alle 6 delen gesloten
+[cj-mpfb-kleren] OK   originelen verborgen
+[cj-mpfb-kleren] OK   kopie van lichaam plus pak
+[cj-mpfb-kleren] voxel 2.77 mm (keuze 0.50)
+[cj-mpfb-kleren] OK   voxel alleen groter als het model meer dan 600 voxels lang zou worden
+[cj-mpfb-kleren] solver MANIFOLD, vlakken na de remesh 337684
+[cj-mpfb-kleren] OK   alle delen komen uit de kopie van lichaam plus pak; het pak is niet los gesneden
+[cj-mpfb-kleren] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+OBJ import of 'base.obj' took 16.95 ms
+OBJ import of 'base.obj' took 10.78 ms
+OBJ import of 'male_casualsuit02.obj' took 1.63 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-armen] OK   komkant r + s + 0,5 = 3.70
+[cj-armen] OK   snijvlakkant naad_r + 0,4 r = 9.20
+[cj-armen] OK   pen overal 1,5 r + s = 4.70
+[cj-armen] OK   schuif uit romp 6.0
+[cj-armen] OK   schuif uit romp met naad vrij 9.0
+[cj-armen] OK   geen romp: niet schuiven
+Info: Hinge placed. Bends 0° to 135°. 1.743 s.
+Info: Hinge placed. Bends 0° to 140°. 0.967 s.
+Info: Hinge placed. Bends 0° to 135°. 1.545 s.
+Info: Hinge placed. Bends 0° to 140°. 0.816 s.
+Warning: Too close to another joint (keep 31 mm apart).
+Info: Joint placed. Good fit. 3.479 s. Auto found no width at the cut, kept 9.5 mm.
+Info: Joint placed. Good fit. 0.817 s.
+Warning: Too close to another joint (keep 31 mm apart).
+Info: Joint placed. Good fit. 3.409 s. Auto found no width at the cut, kept 9.5 mm.
+Info: Joint placed. Good fit. 0.747 s.
+Info: 8 joints · 1 rig · 1 mirror · 6 preset.
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left hip · Ball · ±8° · preset', 'Left shoulder · Ball · ±30° · preset', 'Right hip · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: 
+[cj-armen] OK   alle acht gewrichten (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+[cj-armen] OK   knieën en ellebogen zijn scharnieren
+[cj-armen] OK   heupen en schouders zijn kogels
+[cj-armen] OK   Left elbow from rig 140: {'nr': 2, 'naam': 'Left elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 140.0, 'herkomst': 'from rig', 'punt': [55.0, 0.0, 145.0]}
+[cj-armen] OK   9 delen (9)
+[cj-armen] OK   alle delen gesloten
+[cj-armen] OK   Right elbow mirrored 140: {'nr': 4, 'naam': 'Right elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 140.1, 'herkomst': 'mirrored', 'punt': [-55.0, 0.0, 145.0]}
+[cj-armen] OK   knieën zonder grens aan beide kanten: preset
+[cj-armen] OK   samenvatting '8 joints · 1 rig · 1 mirror · 6 preset'
+[cj-armen] OK   Left hip beweegt (±8.0°, niet geblokkeerd)
+[cj-armen] OK   Right hip beweegt (±30.0°, niet geblokkeerd)
+[cj-armen] Left hip kogelmidden z 75.8, bolnaad 8.7
+[cj-armen] OK   heupkogel onder de romp (z 75.8 < 85)
+[cj-armen] OK   bolnaad heup 8.7 <= 12 mm
+[cj-armen] OK   scharnieren bij het juiste deel ([])
+Info: Hinge placed. Bends 0° to 135°. 1.599 s.
+Info: Hinge placed. Bends 0° to 140°. 0.917 s.
+Info: Hinge placed. Bends 0° to 135°. 1.501 s.
+Info: Hinge placed. Bends 0° to 140°. 0.799 s.
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Info: Joint placed. Good fit. 0.842 s.
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Info: Joint placed. Good fit. 0.791 s.
+Warning: 6 joints · 1 rig · 1 mirror · 4 preset. Skipped: Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left shoulder · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-armen] OK   korte figuur: schouders lukken
+[cj-armen] OK   korte figuur: heup eerlijk overgeslagen (Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-armen] OK   korte figuur: alle 7 delen gesloten
+[cj-armen] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-omhoog] OK   rekenregels voor scheve botten aanwezig
+[cj-omhoog] OK   zonder tenen: voorkant -Y zoals voorheen ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   forearm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   forearm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   voorkant uit de voeten +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   buig_naar: buigkant naar voren, lidas blijft
+[cj-omhoog] gewrichten in de rig: ['Left hip', 'Left knee', 'Left shoulder', 'Left elbow', 'Right hip', 'Right knee', 'Right shoulder', 'Right elbow']
+Info: Hinge placed. Bends 0° to 135°. 2.224 s.
+Info: Hinge placed. Bends 0° to 135°. 1.34 s.
+Info: Hinge placed. Bends 0° to 135°. 1.879 s.
+Info: Hinge placed. Bends 0° to 135°. 1.18 s.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Info: Hinge placed. Bends 0° to 60°. 1.105 s.
+Info: Joint placed. Good fit. 0.615 s.
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Another part of the mesh is too close to this limb (for example the other leg), so the joint would cut it too. Pick another spot, or move the parts a little apart first.
+Warning: Too thin here for a hinge. Try a thicker spot.
+Info: Joint placed. Good fit. 0.582 s.
+Warning: 7 joints. Skipped: Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-omhoog] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–135° · preset', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–135° · preset', 'Left hip · Hinge · 0–60° · preset', 'Left shoulder · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-omhoog] OK   Left elbow geplaatst als scharnier ({'nr': 2, 'naam': 'Left elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.0, 'herkomst': 'preset', 'punt': [55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Left elbow: lidas langs de arm ((1.0, 0.0, -0.0))
+[cj-omhoog] OK   Left elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   Right elbow geplaatst als scharnier ({'nr': 4, 'naam': 'Right elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.1, 'herkomst': 'preset', 'punt': [-55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Right elbow: lidas langs de arm ((-1.0, 0.0, -0.0))
+[cj-omhoog] OK   Right elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   beide knieën (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'])
+[cj-omhoog] OK   elk overgeslagen gewricht met reden (['Right hip']; Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-omhoog] OK   Left knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   Right knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   alle 8 delen gesloten
+[cj-omhoog] aantal gewrichten 7 van 8
+[cj-omhoog] nek-figuur, gewrichten in de rig: ['Neck', 'Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow', 'Left hip', 'Left knee', 'Right hip', 'Right knee']
+Info: Hinge placed. Bends 0° to 135°. 1.616 s.
+Info: Hinge placed. Bends 0° to 135°. 1.584 s.
+Info: Hinge placed. Bends 0° to 135°. 2.275 s.
+Info: Hinge placed. Bends 0° to 135°. 2.021 s.
+Info: Joint placed. Good fit. 1.005 s.
+Info: Joint placed. Good fit. 0.877 s.
+Info: Joint placed. Good fit. 0.879 s.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Info: Hinge placed. Bends 0° to 60°. 1.073 s.
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Another part of the mesh is too close to this limb (for example the other leg), so the joint would cut it too. Pick another spot, or move the parts a little apart first.
+Warning: Too thin here for a hinge. Try a thicker spot.
+Warning: 8 joints. Skipped: Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-omhoog] nek-figuur: {'FINISHED'}, gewrichten ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Neck', 'Right elbow', 'Right knee', 'Right shoulder'], delen ['avatar body', 'avatar head', 'avatar left forearm', 'avatar left shin', 'avatar left thigh', 'avatar left upper arm', 'avatar right forearm', 'avatar right shin', 'avatar right upper arm']
+[cj-omhoog] OK   nek-figuur: avatar head bevat zijn bot (avatar head)
+[cj-omhoog] OK   nek-figuur: avatar left upper arm bevat zijn bot (avatar left upper arm)
+[cj-omhoog] OK   nek-figuur: avatar right upper arm bevat zijn bot (avatar right upper arm)
+[cj-omhoog] OK   nek-figuur: avatar left forearm bevat zijn bot (avatar left forearm)
+[cj-omhoog] OK   nek-figuur: avatar right forearm bevat zijn bot (avatar right forearm)
+[cj-omhoog] OK   nek-figuur: romp heet 'avatar body' (avatar body)
+[cj-omhoog] OK   nek-figuur: 3 kogels bij nek en schouders geplaatst
+[cj-omhoog] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+11:44:55 | INFO: Data are loaded, start creating Blender stuff
+11:44:55 | INFO: Blender create Mesh node Face.baked
+11:44:55 | INFO: Blender create Mesh node Body.baked
+11:44:55 | INFO: Blender create Mesh node Hair001.baked
+11:44:55 | INFO: glTF import finished in 0.17s
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 129, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 124, in main
+    naam = avatar(vrm)
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 76, in avatar
+    bpy.ops.click_joints.maak_gesloten()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+
+Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+FOUT: heupen op VRoid AvatarSample_D (#881)
+[geheugen] 11:40:00 vrij 14559 MB, grootste blender (KB): 518504 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_mpfb.py -- /tmp/click_joints_betaald.zip
+[geheugen] 11:41:01 vrij 12653 MB, grootste blender (KB): 2485616 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:42:01 vrij 13578 MB, grootste blender (KB): 1396504 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:43:00 vrij 13709 MB, grootste blender (KB): 1515480 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:44:01 vrij 14292 MB, grootste blender (KB): 768248 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 656 regels) =====
+[cj-mpfb-kleren] OK   beide knieën geplaatst (['Left elbow', 'Left knee', 'Neck', 'Right elbow', 'Right knee'])
+[cj-mpfb-kleren] OK   alle 6 delen gesloten
+[cj-mpfb-kleren] OK   originelen verborgen
+[cj-mpfb-kleren] OK   kopie van lichaam plus pak
+[cj-mpfb-kleren] voxel 2.77 mm (keuze 0.50)
+[cj-mpfb-kleren] OK   voxel alleen groter als het model meer dan 600 voxels lang zou worden
+[cj-mpfb-kleren] solver MANIFOLD, vlakken na de remesh 337684
+[cj-mpfb-kleren] OK   alle delen komen uit de kopie van lichaam plus pak; het pak is niet los gesneden
+[cj-mpfb-kleren] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+OBJ import of 'base.obj' took 13.78 ms
+OBJ import of 'base.obj' took 14.25 ms
+OBJ import of 'male_casualsuit02.obj' took 2.18 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-armen] OK   komkant r + s + 0,5 = 3.70
+[cj-armen] OK   snijvlakkant naad_r + 0,4 r = 9.20
+[cj-armen] OK   pen overal 1,5 r + s = 4.70
+[cj-armen] OK   schuif uit romp 6.0
+[cj-armen] OK   schuif uit romp met naad vrij 9.0
+[cj-armen] OK   geen romp: niet schuiven
+Info: Hinge placed. Bends 0° to 135°. 2.202 s.
+Info: Hinge placed. Bends 0° to 140°. 1.184 s.
+Info: Hinge placed. Bends 0° to 135°. 1.939 s.
+Info: Hinge placed. Bends 0° to 140°. 1.05 s.
+Warning: Too close to another joint (keep 31 mm apart).
+Info: Joint placed. Good fit. 4.398 s. Auto found no width at the cut, kept 9.5 mm.
+Info: Joint placed. Good fit. 1.03 s.
+Warning: Too close to another joint (keep 31 mm apart).
+Info: Joint placed. Good fit. 4.312 s. Auto found no width at the cut, kept 9.5 mm.
+Info: Joint placed. Good fit. 0.908 s.
+Info: 8 joints · 1 rig · 1 mirror · 6 preset.
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left hip · Ball · ±8° · preset', 'Left shoulder · Ball · ±30° · preset', 'Right hip · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: 
+[cj-armen] OK   alle acht gewrichten (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+[cj-armen] OK   knieën en ellebogen zijn scharnieren
+[cj-armen] OK   heupen en schouders zijn kogels
+[cj-armen] OK   Left elbow from rig 140: {'nr': 2, 'naam': 'Left elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 140.0, 'herkomst': 'from rig', 'punt': [55.0, 0.0, 145.0]}
+[cj-armen] OK   9 delen (9)
+[cj-armen] OK   alle delen gesloten
+[cj-armen] OK   Right elbow mirrored 140: {'nr': 4, 'naam': 'Right elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 140.1, 'herkomst': 'mirrored', 'punt': [-55.0, 0.0, 145.0]}
+[cj-armen] OK   knieën zonder grens aan beide kanten: preset
+[cj-armen] OK   samenvatting '8 joints · 1 rig · 1 mirror · 6 preset'
+[cj-armen] OK   Left hip beweegt (±8.0°, niet geblokkeerd)
+[cj-armen] OK   Right hip beweegt (±30.0°, niet geblokkeerd)
+[cj-armen] Left hip kogelmidden z 75.8, bolnaad 8.7
+[cj-armen] OK   heupkogel onder de romp (z 75.8 < 85)
+[cj-armen] OK   bolnaad heup 8.7 <= 12 mm
+[cj-armen] OK   scharnieren bij het juiste deel ([])
+Info: Hinge placed. Bends 0° to 135°. 2.013 s.
+Info: Hinge placed. Bends 0° to 140°. 1.122 s.
+Info: Hinge placed. Bends 0° to 135°. 1.866 s.
+Info: Hinge placed. Bends 0° to 140°. 0.983 s.
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Info: Joint placed. Good fit. 1.025 s.
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Info: Joint placed. Good fit. 1.0 s.
+Warning: 6 joints · 1 rig · 1 mirror · 4 preset. Skipped: Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left shoulder · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-armen] OK   korte figuur: schouders lukken
+[cj-armen] OK   korte figuur: heup eerlijk overgeslagen (Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-armen] OK   korte figuur: alle 7 delen gesloten
+[cj-armen] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-omhoog] OK   rekenregels voor scheve botten aanwezig
+[cj-omhoog] OK   zonder tenen: voorkant -Y zoals voorheen ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   forearm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   forearm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   voorkant uit de voeten +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   buig_naar: buigkant naar voren, lidas blijft
+[cj-omhoog] gewrichten in de rig: ['Left hip', 'Left knee', 'Left shoulder', 'Left elbow', 'Right hip', 'Right knee', 'Right shoulder', 'Right elbow']
+Info: Hinge placed. Bends 0° to 135°. 2.756 s.
+Info: Hinge placed. Bends 0° to 135°. 1.674 s.
+Info: Hinge placed. Bends 0° to 135°. 2.348 s.
+Info: Hinge placed. Bends 0° to 135°. 1.45 s.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Info: Hinge placed. Bends 0° to 60°. 1.379 s.
+Info: Joint placed. Good fit. 0.753 s.
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Another part of the mesh is too close to this limb (for example the other leg), so the joint would cut it too. Pick another spot, or move the parts a little apart first.
+Warning: Too thin here for a hinge. Try a thicker spot.
+Info: Joint placed. Good fit. 0.717 s.
+Warning: 7 joints. Skipped: Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-omhoog] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–135° · preset', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–135° · preset', 'Left hip · Hinge · 0–60° · preset', 'Left shoulder · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-omhoog] OK   Left elbow geplaatst als scharnier ({'nr': 2, 'naam': 'Left elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.0, 'herkomst': 'preset', 'punt': [55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Left elbow: lidas langs de arm ((1.0, 0.0, -0.0))
+[cj-omhoog] OK   Left elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   Right elbow geplaatst als scharnier ({'nr': 4, 'naam': 'Right elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.1, 'herkomst': 'preset', 'punt': [-55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Right elbow: lidas langs de arm ((-1.0, 0.0, -0.0))
+[cj-omhoog] OK   Right elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   beide knieën (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'])
+[cj-omhoog] OK   elk overgeslagen gewricht met reden (['Right hip']; Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-omhoog] OK   Left knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   Right knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   alle 8 delen gesloten
+[cj-omhoog] aantal gewrichten 7 van 8
+[cj-omhoog] nek-figuur, gewrichten in de rig: ['Neck', 'Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow', 'Left hip', 'Left knee', 'Right hip', 'Right knee']
+Info: Hinge placed. Bends 0° to 135°. 2.014 s.
+Info: Hinge placed. Bends 0° to 135°. 1.947 s.
+Info: Hinge placed. Bends 0° to 135°. 2.812 s.
+Info: Hinge placed. Bends 0° to 135°. 2.545 s.
+Info: Joint placed. Good fit. 1.252 s.
+Info: Joint placed. Good fit. 1.103 s.
+Info: Joint placed. Good fit. 1.089 s.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Info: Hinge placed. Bends 0° to 60°. 1.331 s.
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Too close to another joint (keep 25 mm apart).
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Another part of the mesh is too close to this limb (for example the other leg), so the joint would cut it too. Pick another spot, or move the parts a little apart first.
+Warning: Too thin here for a hinge. Try a thicker spot.
+Warning: 8 joints. Skipped: Right hip (no room on this 8 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-omhoog] nek-figuur: {'FINISHED'}, gewrichten ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Neck', 'Right elbow', 'Right knee', 'Right shoulder'], delen ['avatar body', 'avatar head', 'avatar left forearm', 'avatar left shin', 'avatar left thigh', 'avatar left upper arm', 'avatar right forearm', 'avatar right shin', 'avatar right upper arm']
+[cj-omhoog] OK   nek-figuur: avatar head bevat zijn bot (avatar head)
+[cj-omhoog] OK   nek-figuur: avatar left upper arm bevat zijn bot (avatar left upper arm)
+[cj-omhoog] OK   nek-figuur: avatar right upper arm bevat zijn bot (avatar right upper arm)
+[cj-omhoog] OK   nek-figuur: avatar left forearm bevat zijn bot (avatar left forearm)
+[cj-omhoog] OK   nek-figuur: avatar right forearm bevat zijn bot (avatar right forearm)
+[cj-omhoog] OK   nek-figuur: romp heet 'avatar body' (avatar body)
+[cj-omhoog] OK   nek-figuur: 3 kogels bij nek en schouders geplaatst
+[cj-omhoog] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+11:50:54 | INFO: Data are loaded, start creating Blender stuff
+11:50:54 | INFO: Blender create Mesh node Face.baked
+11:50:54 | INFO: Blender create Mesh node Body.baked
+11:50:54 | INFO: Blender create Mesh node Hair001.baked
+11:50:54 | INFO: glTF import finished in 0.23s
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 129, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 124, in main
+    naam = avatar(vrm)
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 76, in avatar
+    bpy.ops.click_joints.maak_gesloten()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+
+Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+FOUT: heupen op VRoid AvatarSample_D (#881)
+[geheugen] 11:45:01 vrij 14708 MB, grootste blender (KB): 454156 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 11:46:00 vrij 12426 MB, grootste blender (KB): 2581520 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:47:01 vrij 13572 MB, grootste blender (KB): 1573340 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:48:00 vrij 13631 MB, grootste blender (KB): 1603244 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:49:01 vrij 13473 MB, grootste blender (KB): 1710844 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:50:01 vrij 14603 MB, grootste blender (KB): 578344 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 642 regels) =====
+Info: Hinge placed. Bends 0° to 117°. 6.598 s.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Warning: Too close to another joint (keep 425 mm apart).
+Warning: Too close to another joint (keep 425 mm apart).
+Warning: Too close to another joint (keep 433 mm apart).
+Warning: Too close to another joint (keep 433 mm apart).
+Info: Joint placed. Good fit. 3.758 s.
+Warning: 5 joints (one mesh from Human + 1 part, voxel 4.89 mm for this large model). Skipped: Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Left shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+[cj-mpfb-kleren] OK   Figure from rig ({'FINISHED'})
+[cj-mpfb-kleren] regel: Left knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Right knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Left elbow · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Right elbow · Hinge · 0–118° · preset
+[cj-mpfb-kleren] regel: Neck · Ball · ±3° · preset
+[cj-mpfb-kleren] overgeslagen: Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Left shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+[cj-mpfb-kleren] OK   beide knieën geplaatst (['Left elbow', 'Left knee', 'Neck', 'Right elbow', 'Right knee'])
+[cj-mpfb-kleren] OK   alle 6 delen gesloten
+[cj-mpfb-kleren] OK   originelen verborgen
+[cj-mpfb-kleren] OK   kopie van lichaam plus pak
+[cj-mpfb-kleren] voxel 4.89 mm (keuze 0.50)
+[cj-mpfb-kleren] OK   voxel alleen groter als het model meer dan 600 voxels lang zou worden
+[cj-mpfb-kleren] solver EXACT, vlakken na de remesh 108080
+[cj-mpfb-kleren] OK   Exact-solver: hooguit 120000 vlakken na de remesh (108080, Daan #755)
+[cj-mpfb-kleren] OK   alle delen komen uit de kopie van lichaam plus pak; het pak is niet los gesneden
+[cj-mpfb-kleren] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'base.obj' took 10.01 ms
+OBJ import of 'base.obj' took 9.94 ms
+OBJ import of 'male_casualsuit02.obj' took 1.21 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-armen] OK   komkant r + s + 0,5 = 3.70
+[cj-armen] OK   snijvlakkant naad_r + 0,4 r = 9.20
+[cj-armen] OK   pen overal 1,5 r + s = 4.70
+[cj-armen] OK   schuif uit romp 6.0
+[cj-armen] OK   schuif uit romp met naad vrij 9.0
+[cj-armen] OK   geen romp: niet schuiven
+Info: Hinge placed. Bends 0° to 135°. 2.701 s.
+Info: Hinge placed. Bends 0° to 140°. 1.697 s.
+Info: Hinge placed. Bends 0° to 135°. 2.496 s.
+Info: Hinge placed. Bends 0° to 140°. 1.437 s.
+Warning: Too close to another joint (keep 31 mm apart).
+Info: Joint placed. Good fit. 2.199 s. Auto found no width at the cut, kept 9.5 mm.
+Info: Joint placed. Good fit. 1.313 s.
+Warning: Too close to another joint (keep 31 mm apart).
+Info: Joint placed. Good fit. 2.065 s. Auto found no width at the cut, kept 9.5 mm.
+Info: Joint placed. Good fit. 1.233 s.
+Info: 8 joints · 1 rig · 1 mirror · 6 preset.
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left hip · Ball · ±8° · preset', 'Left shoulder · Ball · ±30° · preset', 'Right hip · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: 
+[cj-armen] BEKEND 4.2: niet geplaatst []
+[cj-armen] OK   4.2: minstens 4 van 8, elk met reden ()
+[cj-armen] OK   4.2: punt (10, 0, 3) nog in een deel
+[cj-armen] OK   4.2: punt (-10, 0, 3) nog in een deel
+[cj-armen] OK   4.2: punt (88, 0, 145) nog in een deel
+[cj-armen] OK   4.2: punt (-88, 0, 145) nog in een deel
+[cj-armen] OK   4.2: alle delen gesloten
+[cj-armen] OK   4.2: Left elbow from rig
+[cj-armen] OK   scharnieren bij het juiste deel ([])
+Info: Hinge placed. Bends 0° to 135°. 2.529 s.
+Info: Hinge placed. Bends 0° to 140°. 1.598 s.
+Info: Hinge placed. Bends 0° to 135°. 2.367 s.
+Info: Hinge placed. Bends 0° to 140°. 1.387 s.
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Info: Joint placed. Good fit. 1.32 s.
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Warning: Too close to another joint (keep 30 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 31 mm apart).
+Warning: Too close to another joint (keep 32 mm apart).
+Info: Joint placed. Good fit. 1.288 s.
+Warning: 6 joints · 1 rig · 1 mirror · 4 preset. Skipped: Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left shoulder · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-armen] OK   korte figuur: schouders lukken
+[cj-armen] OK   korte figuur: heup eerlijk overgeslagen (Left hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 33 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-armen] OK   korte figuur: alle 7 delen gesloten
+[cj-armen] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-omhoog] OK   rekenregels voor scheve botten aanwezig
+[cj-omhoog] OK   zonder tenen: voorkant -Y zoals voorheen ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   forearm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   forearm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   voorkant uit de voeten +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   buig_naar: buigkant naar voren, lidas blijft
+[cj-omhoog] gewrichten in de rig: ['Left hip', 'Left knee', 'Left shoulder', 'Left elbow', 'Right hip', 'Right knee', 'Right shoulder', 'Right elbow']
+Info: Hinge placed. Bends 0° to 135°. 3.516 s.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 7); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 7); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 7); the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 135°. 3.239 s.
+Error: The cut gave no watertight parts (bad edges: part A 314, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 318, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 318, part B 3); the mesh is unchanged.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Info: Joint placed. Good fit. 1.554 s.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Info: Joint placed. Good fit. 1.366 s.
+Warning: 4 joints. Skipped: Left elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-omhoog] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Right knee · Hinge · 0–135° · preset', 'Left shoulder · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset']; overgeslagen: Left elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-omhoog] OK   4.2: Left elbow overgeslagen met reden (Left elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand))
+[cj-omhoog] OK   4.2: Right elbow overgeslagen met reden (Left elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand))
+[cj-omhoog] OK   4.2: elk overgeslagen gewricht met reden (['Left hip', 'Right hip']; Left elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand))
+[cj-omhoog] OK   Left knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   Right knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   alle 5 delen gesloten
+[cj-omhoog] aantal gewrichten 4 van 8
+[cj-omhoog] nek-figuur, gewrichten in de rig: ['Neck', 'Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow', 'Left hip', 'Left knee', 'Right hip', 'Right knee']
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 314, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 318, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 135°. 3.916 s.
+Info: Hinge placed. Bends 0° to 135°. 3.568 s.
+Info: Joint placed. Good fit. 1.744 s.
+Info: Joint placed. Good fit. 1.54 s.
+Info: Joint placed. Good fit. 1.431 s.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Warning: Too thin here for a ball joint. Try a thicker spot.
+Warning: 5 joints. Skipped: Left elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right elbow (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-omhoog] nek-figuur: {'FINISHED'}, gewrichten ['Left knee', 'Left shoulder', 'Neck', 'Right knee', 'Right shoulder'], delen ['avatar body', 'avatar head', 'avatar left shin', 'avatar left upper arm', 'avatar right shin', 'avatar right upper arm']
+[cj-omhoog] OK   nek-figuur: avatar head bevat zijn bot (avatar head)
+[cj-omhoog] OK   nek-figuur: avatar left upper arm bevat zijn bot (avatar left upper arm)
+[cj-omhoog] OK   nek-figuur: avatar right upper arm bevat zijn bot (avatar right upper arm)
+[cj-omhoog] nek-figuur: Left elbow niet geplaatst, naam niet te toetsen
+[cj-omhoog] nek-figuur: Right elbow niet geplaatst, naam niet te toetsen
+[cj-omhoog] OK   nek-figuur: romp heet 'avatar body' (avatar body)
+[cj-omhoog] OK   nek-figuur: 3 kogels bij nek en schouders geplaatst
+[cj-omhoog] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+11:44:40 | INFO: Data are loaded, start creating Blender stuff
+11:44:40 | INFO: Blender create Mesh node Face.baked
+11:44:40 | INFO: Blender create Mesh node Body.baked
+11:44:40 | INFO: Blender create Mesh node Hair001.baked
+11:44:40 | INFO: glTF import finished in 0.12s
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 129, in <module>
+    main()
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 124, in main
+    naam = avatar(vrm)
+           ^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_vroid_heup.py", line 76, in avatar
+    bpy.ops.click_joints.maak_gesloten()
+  File "/tmp/blender/4.2/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+
+Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+
+Blender quit
+FOUT: heupen op VRoid AvatarSample_D (#881)
+[geheugen] 11:40:01 vrij 14544 MB, grootste blender (KB): 485108 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 11:41:00 vrij 14102 MB, grootste blender (KB): 993716 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:42:01 vrij 14278 MB, grootste blender (KB): 709808 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 11:44:00 vrij 14353 MB, grootste blender (KB): 666560 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+##[error]Process completed with exit code 1.
