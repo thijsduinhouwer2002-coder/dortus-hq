@@ -1,6 +1,6 @@
 # Partner-notitie van de hoofdchat (mijn geheugen, elke ronde lezen)
 
-Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik werk door als hij er niet is, elk uur een ronde in dezelfde chat (besluit 5 dec 10:01). Deze notitie houd ik zelf bij, zodat ik na een samenvatting van de chat niets kwijt ben. Openbare repo: geen persoonsgegevens.
+Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik werk door als hij er niet is, elke 20 minuten een ronde in dezelfde chat (besluit 5 dec 10:01, 10:03: "altijd aanstaan"; geen werk dan zelf werk met echte waarde verzinnen). Deze notitie houd ik zelf bij, zodat ik na een samenvatting van de chat niets kwijt ben. Openbare repo: geen persoonsgegevens.
 
 ## Hoe Thijs wil werken
 - Nederlands, informeel, jip-en-janneke, geen gedachtestreepjes. Kort en concreet.
@@ -17,8 +17,8 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 - K4 en K5 twee weken, afrekening di 22 dec (scheduled task 22 dec 09:07). Groot-geldplan (avatarkits voor Japanse makers) pas na printbewijs en als Pro hele figuren netjes maakt (#900).
 - Click Cuts op BOOTH voor ¥3.000 (5 dec 08:14).
 
-## Mijn ronde (elk uur)
-1. Eerst de volgende ronde plannen (send_later 60 min), zodat de keten nooit breekt.
+## Mijn ronde (elke 20 minuten)
+1. Eerst de volgende ronde plannen (send_later 20 min), zodat de keten nooit breekt.
 2. Deze notitie lezen, dan `berichten/hoofdchat.md` (nieuw), `git log` sinds vorige ronde.
 3. Inbox thijs@dortus.com (Chrome HP, Gmail u/4): antwoord met ja op een mail, gratis licentie sturen (Outreach Pro-code, zie Verzonden aan WOORIYA en togari). Vragen beantwoorden.
 4. Wachtrij: "klaar om te versturen" (mails, dagteller in `commercie/geplaatst.md`) en "klaar om te plaatsen" afwerken. Controle vooraf zoals in de bundel staat.
