@@ -1,0 +1,28 @@
+{
+  "titel": "Proef A 'No Blender? Your VRoid avatar as a poseable print kit' (issue #944): productbeeld (avatar naast de kit uit het leverscript) tegen drie echte aanbieders van avatar-naar-figuur",
+  "rol": "You made your own avatar in VRoid Studio and you wear it in VRChat. You would love a small figure of it that you can move (arms, legs, head) and 3D print at home or have printed, but you don't know how to use Blender. You are browsing online for someone who can turn your avatar into a figure for you, for a fair price. You are now looking at the first image of each offer.",
+  "ons": [
+    {
+      "naam": "Hoofdbeeld 1280x720: 'No Blender? We make your print kit.', VRoid-avatar naast de kit, 10 STL-delen en 9 gewrichten",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/avatar-kit-dienst/beelden/kit-1280x720.jpg"
+    },
+    {
+      "naam": "Vierkant 600x600, zelfde inhoud",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/avatar-kit-dienst/beelden/kit-600x600.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Ghost Cabbit, Freakhound Figurine (Gumroad, ghostcabbit.gumroad.com/l/freakhound-figurine)",
+      "url": "https://public-files.gumroad.com/1kch1zxnf2se7x6dff2v95igv03x"
+    },
+    {
+      "naam": "Coconala 4301420: VTuber/VRM-avatar naar 3D-print figuur in volle kleur",
+      "url": "https://service-cdn.coconala.com/resize/1220/1240/service_images/original/726fc1a9-9355903.png"
+    },
+    {
+      "naam": "Coconala 4301380: plan voor een figuur van je VTuber/VRM",
+      "url": "https://service-cdn.coconala.com/resize/1220/1240/service_images/original/9240d6ff-10065523.png"
+    }
+  ]
+}

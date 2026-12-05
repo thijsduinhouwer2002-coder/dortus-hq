@@ -1,0 +1,49 @@
+{
+ "figuur": "AvatarSample_D (CC0, opengameart.org; VRoid-licentie: commercieel en bewerken toegestaan)",
+ "pro": "Click Joints Pro zip 1.2.12 uit main, Figure from rig, glTF-import Bone Dir Temperance, 300 mm",
+ "delen": 10,
+ "gewrichten": [
+  "Left elbow",
+  "Left hip",
+  "Left knee",
+  "Left shoulder",
+  "Neck",
+  "Right elbow",
+  "Right hip",
+  "Right knee",
+  "Right shoulder"
+ ],
+ "overgeslagen": null,
+ "goud_vlakken": 41681,
+ "pose": {},
+ "kogels": {
+  "Neck": [
+   8,
+   7,
+   0.0
+  ]
+ },
+ "ouders": {
+  "Left elbow": "Body left upper arm",
+  "Right elbow": "Body right upper arm",
+  "Left knee": "Body left thigh",
+  "Right knee": "Body right thigh",
+  "Neck": "Body torso",
+  "Left shoulder": "Body torso",
+  "Right shoulder": "Body torso",
+  "Left hip": "Body torso",
+  "Right hip": "Body torso"
+ },
+ "vak_avatar": [
+  0.0431,
+  0.2005,
+  0.4392,
+  0.8827
+ ],
+ "vak_figuur": [
+  0.4248,
+  0.0699,
+  0.9579,
+  0.93
+ ]
+}
