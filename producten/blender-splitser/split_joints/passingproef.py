@@ -13,7 +13,7 @@ from .eigenschappen import eenheid_per_mm
 from .exporteer import exportmap
 from .gesloten import is_gesloten
 from .verbind_3d import EXTRA_DIEPTE_MM
-from .vertaal import t
+from .vertaal import eigen, t
 
 COLLECTIE = "Click Cuts fit test"
 AFSTAND_MM = 15.0  # room between the model and the fit test
@@ -280,7 +280,9 @@ def teken(layout, context):
     inst = context.scene.split_joints
     vak = layout.box()
     vak.label(text="Fit test: print this first", icon="CHECKBOX_HLT")
-    vak.prop(inst, "materiaal")
+    rij = vak.split(factor=0.4)  # label in its own column: "マテリアル" was cut off (#901)
+    rij.label(text=eigen("Material"), translate=False)
+    rij.prop(inst, "materiaal", text="")
     opgeslagen = passing.opgeslagen(lees_json(context), inst.printer, inst.materiaal)
     if opgeslagen is not None:
         if abs(opgeslagen - inst.speling_mm) < 1e-6:

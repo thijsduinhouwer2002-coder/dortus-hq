@@ -4,7 +4,7 @@ import bpy
 
 from . import controle, exporteer, hulp, in_een_klik, passingproef, plan, printers, schaal, snedes, vrije_snede
 from .eigenschappen import bed, magneten
-from .vertaal import t
+from .vertaal import eigen, t
 
 
 def grote_knop(layout, idname, tekst, icoon):
@@ -216,7 +216,9 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         if inst.formaat == "3MF":  # #729
             stap.prop(inst, "een_bestand")
         stap.prop(inst, "plat")
-        stap.prop(inst, "exportmap")
+        rij = stap.split(factor=0.4)  # label in its own column: "フォルダー" was cut off (#901)
+        rij.label(text=eigen("Folder"), translate=False)
+        rij.prop(inst, "exportmap", text="")
         h = exporteer.hint(scene)
         if h:
             stap.label(text=h)

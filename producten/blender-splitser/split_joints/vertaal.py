@@ -33,7 +33,7 @@ JA = {
     "and {} more cuts": "ほか {} か所の切断",
     "{} cells: too many, remove cuts": "{} 区画：多すぎます。切断を減らしてください",
     "{} cells, {} fit the bed": "{} 区画、{} 個がベッドに収まります",
-    "Add cut:": "切断を追加：",
+    "Add cut:": "追加：",  # short: the full words were cut off in the panel
     "3  Joints and numbers": "3  接合と番号",
     "Magnets use half: clearance on the diameter": "マグネットは半分：クリアランスは直径に",
     "Number depth (mm)": "番号の深さ（mm）",
@@ -46,7 +46,7 @@ JA = {
     "{} magnet holes of {} mm (magnets not included)": "マグネット穴 {} 個 {} mm（マグネットは付属しません）",
     "Glue the parts in number order:": "番号の順に接着してください：",
     "each next part fits onto one you have.": "次のパーツは手元のパーツに合います。",
-    "Free cut (one piece, any angle)": "自由切断（1つのパーツ、好きな角度）",
+    "Free cut (one piece, any angle)": "自由切断（任意の角度）",  # short: fits the panel
     "Add free cut": "自由切断を追加",
     "Export {}": "{} を書き出す",
     "{} (closed)": "{}（閉じたコピー）",
@@ -229,7 +229,7 @@ JA = {
     "Use saved {:.2f} mm": "保存した {:.2f} mm を使う",
     "Start value for {}:": "{} の初期値：",
     "print the fit test to be sure": "確実にするにはフィットテストをプリント",
-    "Make fit test ({} to {} mm)": "フィットテストを作る（{} から {} mm）",
+    "Make fit test ({} to {} mm)": "フィットテスト（{}～{} mm）",  # short: fits the button
     "Export fit test ({})": "フィットテストを書き出す（{}）",
     "Printed? Click the one that fits:": "プリントしたら、合うものをクリック：",
     "Saved clearances": "保存したクリアランス",
@@ -352,6 +352,18 @@ def t(tekst, *waarden):
     except Exception:
         uit = tekst
     return uit.format(*waarden) if waarden else uit
+
+
+def eigen(tekst):
+    """Our own Japanese word even where Blender has its own (Material is マテリアル in Blender, 素材 on BOOTH).
+    Only when our translations are active, so English and other languages stay as they are."""
+    try:
+        import bpy
+        if bpy.app.translations.pgettext_iface("Split to fit") != "Split to fit":
+            return JA.get(tekst, tekst)
+    except Exception:
+        pass
+    return tekst
 
 
 def registreer():

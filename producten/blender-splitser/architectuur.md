@@ -74,7 +74,9 @@ Op elk stuk: `sj_stuk`, `sj_cel`, `sj_midden_mm`, `sj_gaten` (JSON: p, as, teken
 | Make watertight | ウォータータイトにする |
 | Convert to mm | mmに変換 |
 | Lay parts flat | パーツを平らに置く |
-| Make fit test | フィットテストを作る |
+| Make fit test | フィットテストを作る (knop met maten: フィットテスト（0.10～0.30 mm）, past in het paneel) |
 | More settings | 詳細設定 |
 | Assemble clip | 組み立て動画 |
-| Free cut | 自由切断 |
+| Free cut | 自由切断 (kop: 自由切断（任意の角度）) |
+| Add cut | 追加 (naast X Y Z in stap 2) |
+| Material / Folder | 素材 / フォルダー (eigen woord via `vertaal.eigen`, Blender zelf zegt マテリアル) |
