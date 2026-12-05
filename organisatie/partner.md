@@ -37,11 +37,11 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 ## Ploeg nu (elke ronde nakijken: zit iemand zonder werk, dan meteen een issue richting kopers)
 | Agent | Bezig met | Daarna |
 |---|---|---|
-| Bram | #900 avatar met haar en kleren (nakeuring loopt) | #932 leverscript avatar-kit, #824 ma introprijs |
+| Bram | #943 leverkit afmaken (Daan #942) | #824 ma introprijs |
 | Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
 | Regisseur | #864 avatar-Short LIVE 13:5x (6-5rpiggTlg) | #909 Click Cuts-video |
-| Beeldmaker | #924 miniatuur Click Cuts-video | |
-| Vindbaar | #905 vijf zoekpagina's | |
+| Beeldmaker | #944 productbeeld proef A | |
+| Vindbaar | #945 drie avatar-zoekpagina's | |
 | Verspreider | #904 mails zo 6 dec, #882 printbewijs | |
 | Daan, Lotte | keuringen | |
 | Meter, Roep | dagelijks | |
