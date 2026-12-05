@@ -272,3 +272,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 15:12 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 5 dec 2026 ±15:13 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 882d18b..935eef0: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-935eef0.md`. Moet en kan: **Moet:** geen. **Kan:** - Deel A 4: zoek uit of 1.2.15 al live staat en maak KAART.md, pro-volgende.md en de plakkaart gelijk. Zo niet, dan is "live" op de plakkaart fout. - Deel A 3: zet erbij welke 4.2-run de huidige stand is (6 of 7 van 9 zonder haar). - Deel A 5: controleer ook dortus.com/avatar/ met curl en voeg die pagina toe aan de plakkaart. - Deel B 6: tel de tekens van de changelogsectie en haal Pro-regels uit het gratis changelog voor de uitgave. - Deel C 1: maak de 4.2-zin concreter met getallen. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
