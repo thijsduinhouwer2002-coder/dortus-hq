@@ -52,7 +52,7 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 
 ## Kansen om over na te denken
 - **Click Cuts gebruikerstest #923** (Thijs 13:12: "vergeten kindje?"): 3 echte modellen plus slicer-check, gaat voor. #913 label productbouwer tijdelijk weg; terugzetten na #923.
-- **Click Cuts staat niet op Gumroad Discover**: Gumroad eist minstens één echte verkoop plus een risicocheck (GEZIEN, Share-tab 5 dec 13:10). De eerste echte verkoop van Click Cuts telt dus dubbel. Nooit zelf kopen of laten kopen (nep). Superhive (Pending sinds 27 nov) is de andere grote deur.
+- **Gumroad Discover is nog ver weg (correctie 13:25):** het account moet eerst $100 aan echte verkopen halen, daarna risicocheck van gemiddeld 3 weken; pas dan komt een product met minstens één verkoop, een categorie en beoordelingen aan erop (DERDEN, https://gumroad.com/help/article/79-gumroad-discover). Wij: ±$31 via Gumroad (GEZIEN scorebord). Geldt voor Pro en Click Cuts. Geen snelle hefboom; Superhive (Click Cuts Pending sinds 27 nov) en eigen verkeer wel. Nooit zelf kopen of laten kopen.
 - Discord avatar-posts geparkeerd (Thijs 13:03: verificatie lukt nu niet, later).
 - Geen X/pixiv-account voor Dortus; Japanse kopers vinden BOOTH vaak via X (GOK). Account aanmaken kan alleen Thijs: voorstellen als de avatar-lijn op BOOTH loopt.
 - Al uitgezocht, niet opnieuw doen: gratis Click Joints 671 downloads (GEZIEN 5 dec), 0 reviews. Extensions-versie mag geen Pro-knop (ToS 6.1 tot 6.3); route naar Pro loopt via de Website-knop (dortus.com/click-joints/?utm_source=blender) en de direct-zip met knoppen op slot (itch, dortus.com, Printables). Zie KAART #810 en #813.
