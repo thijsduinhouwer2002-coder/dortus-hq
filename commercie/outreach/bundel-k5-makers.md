@@ -24,6 +24,9 @@ Daarom staat in elke mail de zin over 200 mm en losse armen en benen, en bij (a)
 3. Nooit dubbel: geen van de tien staat in `commercie/geplaatst.md`, `commercie/outreach/` of `organisatie/archief/` (grep op naam en handle, za 5 dec, GEZIEN). Eerder afgewezen kanalen (Karmieh, muwiart, MWSculpts, FlyCat, toast, Outside The Box, studio cherii, Nunn Breakable, patrick casella, CGPro ASMR) staan er bewust niet in.
 4. Licentie: elke maker krijgt het aanbod voor een figuur van **eigen ontwerp**. Bij (a) alleen hun eigen figuren aannemen, geen fanart van andermans merk.
 
+## Keuring (Daan, #906, za 5 dec 09:57)
+**Versturen: alleen K1, K3, K5, K8, K9 en K10 (6 mails).** K10 is aangepast naar de letterlijke zin van Daan. **Niet versturen: K2 BlakeMakes, K4 MetalBricks, K7 etellan (al gemaild, geplaatst.md r. 72 en r. 118) en K6 DustBunnyDoll (twee keer afgewezen).** MetalBricks kan alleen als antwoord in het bestaande gesprek.
+
 ## Volgorde (sterkste eerst)
 K1 Ullaiin, K2 BlakeMakes, K3 svv art, K4 MetalBricks, K5 Blep35, K6 DustBunnyDoll, K7 etellan, K8 JAEY 3D, K9 Art by Little Cloud, K10 안심팩토리 (ahnsimfactory).
 
@@ -290,7 +293,7 @@ Dortus, dortus.com
 ```
 Hello,
 
-I watched "[ENG] Nomad Sculpt art toy | modeling & 3D printing" (https://youtu.be/aBmHTJnQgQc). You design your own art toys and print them yourself, so I want to make you an offer.
+I watched your [ENG] Nomad Sculpt art toy video, from modeling to 3D printing (https://youtu.be/aBmHTJnQgQc). You design your own art toys and print them yourself, so I want to make you an offer.
 
 I make a Blender add-on, Click Joints Pro. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck. No rig? Put the 3D cursor on a knee and it adds the joint right there. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=k5&utm_campaign=ahnsimfactory
 It works best on figures with separate arms and legs, at about 200 mm tall or more.
