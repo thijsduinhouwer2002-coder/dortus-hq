@@ -626,7 +626,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
     kruis = context.scene.get("cj_kruis_z")
     if kruis is not None:  # boven het kruis zitten de dijen nog aan elkaar: daar raakt de snede ook de andere dij
         plekken = [p for p in plekken if p[0].to_translation().z < kruis - 1.0 * u]
-    for mk, _mm in plekken:
+    def probeer(mk):
         for o in [o for o in context.view_layer.objects if o is not None]:
             o.select_set(False)
         doel.select_set(True)
@@ -637,14 +637,40 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
         ok, _melding, nieuw = figuur.plaats_gewricht(context, "HIP", naam, HEUP_GRADEN, herkomst,
                                                      soort_over=("HINGE", HEUP_STAND))
         if not ok:
-            continue
+            return None, voor, None
         kapot = any(stukken(d) > 1 for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH")
         verlies = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
         if kapot or verlies > VERLOREN_MAX:
             draai_terug(context, doel, voor)
+            return None, voor, None
+        return nieuw, voor, heup_bereik(nieuw)
+
+    # 1.2.15 (#881, run 3): de eerste plek die lukt is niet altijd de beste. Op AvatarSample_D (300 mm) gaf de eerste plek
+    # van de rechterheup 0 tot 28 graden tegen 60 links (GEZIEN). Haalt een plek de eindstop niet (op 5 graden na),
+    # dan onthouden, terugdraaien en de volgende plekken ook proberen; aan het eind de plek met het grootste bereik.
+    beste = None  # (graden, mk)
+    for mk, _mm in plekken:
+        nieuw, voor, g = probeer(mk)
+        if nieuw is None:
             continue
-        return True, mk, nieuw
+        if g is None or g >= HEUP_GRADEN - 5:
+            return True, mk, nieuw
+        if beste is None or g > beste[0]:
+            beste = (g, mk)
+        draai_terug(context, doel, voor)
+    if beste is not None:
+        nieuw, _voor, _g = probeer(beste[1])
+        if nieuw is not None:
+            return True, beste[1], nieuw
     return False, None, None
+
+
+def heup_bereik(nieuw):
+    """Gemeten bereik (graden) van een net geplaatst heupscharnier, of None als het niet gemeten is."""
+    for d in nieuw or []:
+        if d.get("cj_soort") == "SCHARNIER" and d.get("cj_bereik_graden") is not None:
+            return float(d["cj_bereik_graden"])
+    return None
 
 
 def gedraaid(m, voor=Vector((0, -1, 0))):

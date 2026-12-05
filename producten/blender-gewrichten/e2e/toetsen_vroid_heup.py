@@ -7,6 +7,7 @@
     de 7 andere gewrichten (ellebogen, knieën, nek, schouders) blijven, niets overgeslagen, alle delen gesloten.
     Voor 1.2.15 strandde elke heupplek op "keep 59 mm apart": de knie telde zijn lange stopvlak in het onderbeen ook
     in de dij (40 mm), terwijl het vlak in de dij 33 mm reikt; onder het kruis is 58 mm dij.
+    1.2.15 (run 3): beide heupen minstens 50 graden (eerst 60 links, 28 rechts; nu de plek met het grootste bereik).
     Streng vanaf Blender 5.3 (daar gemeten: 9 van 9, 10 delen). Ouder: alleen in het log.
 Gebruik: blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- <betaalde zip> <AvatarSample_D.vrm>
 """
@@ -106,6 +107,8 @@ def figuur(naam):
         regel = fig.regel(x) if x else "ontbreekt"
         m = re.search(r"Hinge · 0–(\d+)°", regel)
         zacht(m is not None and int(m.group(1)) > 0, f"{heup} als scharnier met gemeten bereik ({regel})")
+        # 1.2.15 (run 3): niet de eerste plek die lukt maar de plek met het grootste bereik; rechts gaf eerst 0 tot 28
+        zacht(m is not None and int(m.group(1)) >= 50, f"{heup} buigt minstens 50 graden ({regel})")
     for naam_g in ("Left elbow", "Right elbow", "Left knee", "Right knee", "Neck", "Left shoulder", "Right shoulder"):
         zacht(naam_g in per, f"{naam_g} blijft")
     zacht(not over, f"niets overgeslagen ({over})")
