@@ -288,3 +288,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 5 dec 2026 ±16:58 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 9ee064e..48a86f0: `platformen/blender/keuring/2026-12-05-auto-blender-gewrichten-48a86f0.md`. Moet en kan: Geen. ## Kan (mag later) - Haal het losse curl/WebFetch-zinnetje onderaan weg en zet het Akkoord-commentaar op een aparte regel. - Moet 3 in het bestand ("we make" naar "we'll make") is smaak. Zet het bij kan, anders blokkeert een komma de kit. - Verwijs bij de beelden en `uitslag.json` met een pad of link, zodat een volgende keurder de bevindingen kan nalopen. - Voeg `wc -l` of een link toe bij de regelcount van `maak_kit.py`. - Controleer of de keuring van #941 (S6 ItsGuusy) ergens anders staat, want hij zit niet in deze wijziging. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 5 dec 2026 17:29 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+4 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
