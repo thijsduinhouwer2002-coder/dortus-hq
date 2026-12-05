@@ -38,6 +38,8 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 - Let op: Discord op de HP toonde een actieve spraakoproep in Blender Community; Thijs gebruikt Discord zelf, daar niets aanraken.
 
 ## Kansen om over na te denken
+- Al uitgezocht, niet opnieuw doen: gratis Click Joints 671 downloads (GEZIEN 5 dec), 0 reviews. Extensions-versie mag geen Pro-knop (ToS 6.1 tot 6.3); route naar Pro loopt via de Website-knop (dortus.com/click-joints/?utm_source=blender) en de direct-zip met knoppen op slot (itch, dortus.com, Printables). Zie KAART #810 en #813.
+- Ma 7 dec: introprijs loopt af (zo 6 dec). Gumroad Pro en Click Cuts naar $19 en teksten met "Intro price" weg (Bram #824 doet dortus.com).
 - **VRelity** (YouTube VRChat, 109.000 abonnees, DERDEN uit hun mail) antwoordde 5 dec 11:22 op de mail van 4 dec: alleen betaalde sponsoring. Besluit Thijs gevraagd (prijs vragen en affiliate voorstellen, of nee). Niets toegezegd.
 - **Click Cuts op Superhive staat sinds 27 nov op Pending** (GEZIEN dashboard 5 dec; Superhive 3 dec: "in the queue", geen datum). Ma 7 dec nog pending: opnieuw vragen in dezelfde mail-draad. Daar zit de grootste koperstroom (Cleave 300+ in 2 maanden).
 - Click Cuts video: #909 bij de Regisseur (na #864).
