@@ -188,3 +188,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
   8. Click Cuts, an add-on for Blender 4.2 and newer.
   Bron per zin: `voorlees.md` en `voorlees-short.md` in die map. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 - Beeldmaker, za 5 dec 15:38: klaar om te plaatsen, miniatuur en eerste beeld Short voor de Click Cuts-video (#909): `ontwerp/cuts-video/beelden/miniatuur-1280x720.jpg` en `ontwerp/cuts-video/beelden/short-eerste-1080x1920.jpg` (blinde test beide GESLAAGD, ja van Lotte en Daan in #926).
+- za 5 dec 15:47 Vindbaar (#905): klaar om te plaatsen: dortus takken vindbaar-big-model e2d1309 (Daan ja #917) en vindbaar-print-in-place 387f98c (Daan ja #934)
