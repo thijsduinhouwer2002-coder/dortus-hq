@@ -26,6 +26,18 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 6. Eén kans uitwerken (lijst hieronder): uitzoeken met curl of zoeken, en doen of als issue uitzetten.
 7. Eén commit met wat er veranderde, deze notitie bijwerken.
 
+## Ploeg nu (elke ronde nakijken: zit iemand zonder werk, dan meteen een issue richting kopers)
+| Agent | Bezig met | Daarna |
+|---|---|---|
+| Bram | #900 avatar met haar en kleren (nakeuring loopt) | #824 ma introprijs dortus.com |
+| Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
+| Regisseur | #864 avatar-Short (keuring) | #909 Click Cuts-video |
+| Beeldmaker | #924 miniatuur Click Cuts-video | |
+| Vindbaar | #905 vijf zoekpagina's | |
+| Verspreider | #904 mails zo 6 dec, #882 printbewijs | |
+| Daan, Lotte | keuringen | |
+| Meter, Roep | dagelijks | |
+
 ## Open draadjes
 - Chrome terug 12:45. Gedaan: BOOTH Pro 1.2.15, Click Cuts 1.1.16 op Gumroad. Click Cuts 1.1.16 ook op itch (13:15). Nog: BOOTH Cuts na keuring #920.
 - togari (ELEXY6) heeft gratis Pro (reageerde met een emoji; Gumroad 4-5 dec: 1 verkoop van $0 via mail, waarschijnlijk zijn licentie, GOK), WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
