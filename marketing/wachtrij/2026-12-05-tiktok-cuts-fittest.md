@@ -1,6 +1,6 @@
 # TikTok za 5 dec: cuts-fittest
 
-- status: ingepland
+- status: geplaatst
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-cuts
@@ -30,3 +30,8 @@ Print one small block first and pick the clearance that fits your printer. Click
 
 ## Oranje-besluit
 - hoofdchat, do 3 dec 17:43: groen, Daan keurde dit concept al (en Pro 1.2.12 staat in de winkel); TikTok staat aan sinds Thijs 30 nov 20:56, maar de Maker plant alleen status groen in, dus deze stonden stil.
+
+## Na plaatsen (teruggelezen)
+- gelezen: za 5 dec 2026 20:20 NL, status PUBLISHED (GEZIEN getScheduledPosts)
+- adres: https://www.tiktok.com/@dortusstudio/video/7715866565710859559 (Metricool toont de oude naam screencuts.co)
+- cijfers: niet gelezen; curl naar tiktok.com geweigerd door de proxy (403) en Metricool TKPO03 nog leeg voor deze post, 20:20

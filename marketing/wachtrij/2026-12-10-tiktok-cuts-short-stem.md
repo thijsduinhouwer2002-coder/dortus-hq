@@ -1,6 +1,6 @@
 # TikTok do 10 dec: Click Cuts-Short met stem (vervangt cuts-paard)
 
-- status: groen, besluit hoofdchat za 5 dec ±18:40. Gekeurd: Lotte #940, nakeuring Daan ja #948. Op YouTube live: https://youtube.com/shorts/W-giu5Y8yL8
+- status: ingepland (Metricool 455704776, do 10 dec 18:00 NL; Roep-Maker 5 dec 20:20). Was: groen, besluit hoofdchat za 5 dec ±18:40
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-cuts
@@ -11,3 +11,6 @@
 - doel: https://dortus.com/click-cuts/?utm_source=tiktok&utm_medium=video&utm_campaign=cuts-short-dec10 (in de tekst het over te typen adres; TikTok heeft geen klikbare link)
 - isAigc: true (stem Max van ElevenLabs)
 - eerste reactie: leeg
+
+## Na plaatsen
+- ingepland: za 5 dec 2026 20:20 NL door Roep-Maker, Metricool-nummer 455704776 (post 453076165 van `2026-12-10-tiktok-cuts-paard.md` overschreven, zoals deze kaart vraagt: quotum blijft 17 van 20), moment do 10 dec 18:00 NL, status PENDING (GEZIEN updateScheduledPost). Techniek: media 200 (curl -sIL), geluid_check GOED (-16,5 dB, piek -1,4 dB), moment in de toekomst, geen < of >, geen Gumroad, geen https, geen link in bio, geen eerste reactie, isAigc true (stem Max).

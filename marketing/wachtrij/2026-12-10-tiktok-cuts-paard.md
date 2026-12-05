@@ -1,6 +1,6 @@
 # TikTok do 10 dec: cuts-paard
 
-- status: ingepland
+- status: vervallen (5 dec 20:20: plek do 10 dec 18:00, Metricool 453076165, overschreven met `2026-12-10-tiktok-cuts-short-stem.md` op besluit hoofdchat 5 dec ±18:40)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-cuts

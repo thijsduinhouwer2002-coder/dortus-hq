@@ -1,6 +1,6 @@
 # TikTok zo 6 dec: pro-een-knop
 
-- status: ingepland
+- status: vervallen (5 dec 20:20: plek zo 6 dec 18:00, Metricool 453075903, overschreven met `2026-12-06-tiktok-pro-avatar.md` op besluit hoofdchat 5 dec 14:05)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints-pro

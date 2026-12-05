@@ -140,3 +140,12 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - quotum december (GEZIEN getScheduledPosts plus deze ronde): 16 van 20 gebruikt (lang 2 geplaatst, TikTok 1 geplaatst en 13 ingepland). Over: TikTok 0, lang 2, reserve 2. Een TikTok voor de avatar-lijn kan alleen nog uit de reserve, op besluit van de hoofdchat.
 - wachtrij: groen 1 niet ingepland (`2026-12-12-tiktok-ebb-dieren.md`: Ebb staat in de vriezer en de film gaf 3 dec 401). Lange video's: geen groene; 1.2-update en Cuts split-stil wachten op keuring.
 - stopregel: TikTok telt vanaf ma 14 dec; beste TikTok 306 weergaven (GEZIEN 30 nov), onder 1.000. Haalt geen TikTok de 1.000 vóór 14 dec, dan moeten de drie hooks van 15 tot 17 dec eruit (hoofdchat). Geldklok: laatste Pro-verkoop 3 dec 19:36, dag 1 van 14.
+
+### za 5 dec 2026 NL
+- uitgegaan vandaag via Metricool: TikTok Click Cuts fittest "Print one small block first..." (`2026-12-05-tiktok-cuts-fittest.md`), https://www.tiktok.com/@dortusstudio/video/7715866565710859559 (453075846, PUBLISHED 18:00, GEZIEN getScheduledPosts 20:15). Shorts via YouTube Studio (avatar 6-5rpiggTlg, Cuts W-giu5Y8yL8): hoofdchat, zie `commercie/geplaatst.md`.
+- cijfers: weergaven niet gelezen; curl naar tiktok.com geweigerd door de proxy (403) en Metricool TKPO03 heeft de post van vandaag nog niet. Kijktijd niet gelezen.
+- geld: Gumroad Pro 4 verkopen in totaal, $31 omzet (GEZIEN, `organisatie/scorebord.md`, stand 5 dec ochtend); nieuwere verkopen niet gezien. Bezoeken dortus.com/tt en dortus.com/yt: niet gemeten.
+- ingepland deze ronde: avatar-TikTok zo 6 dec 18:00 (455704739, op de plek van 453075903) en Click Cuts-Short met stem do 10 dec 18:00 (455704776, op de plek van cuts-paard 453076165), beide PENDING (GEZIEN). Groen via de besluiten van de hoofdchat van vandaag. isAigc true (stem Max).
+- quotum december (GEZIEN getScheduledPosts 20:15): 17 van 20 gebruikt (lang 2 geplaatst; TikTok 2 geplaatst, 13 ingepland). Over: 3 (lang 2, reserve 1 of TikTok, op besluit hoofdchat).
+- wachtrij: groen niet ingepland 1 (`2026-12-12-tiktok-ebb-dieren.md`: Ebb staat in de vriezer). Lange video's: geen groene.
+- stopregel: TikTok telt vanaf ma 14 dec; beste TikTok 306 weergaven (GEZIEN 30 nov), onder 1.000. Geldklok: laatste Pro-verkoop 3 dec 19:36, dag 2 van 14.
