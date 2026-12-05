@@ -60,3 +60,13 @@ Aantal = uitslagen op BOOTH-zoeken, met curl gemeten (DERDEN, link per woord). H
 | Blender 3Dプリント | 970 | title, eyebrow | [BOOTH](https://booth.pm/ja/search/Blender%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
 | アバター フィギュア化 | 198 | niet letterlijk (GOK: kan in een volgende versie) | [BOOTH](https://booth.pm/ja/search/%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%20%E3%83%95%E3%82%A3%E3%82%AE%E3%83%A5%E3%82%A2%E5%8C%96) |
 | 球体関節 3Dプリント | 17 | niet (weinig gebruikt; wij zeggen ボールジョイント zoals de BOOTH-tekst) | [BOOTH](https://booth.pm/ja/search/%E7%90%83%E4%BD%93%E9%96%A2%E7%AF%80%203D%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88) |
+
+## Vijf nieuwe zoekpagina's (Vindbaar, #905, za 5 dec 11:50 NL)
+Bron "Google" = Google-zoeksuggesties, met curl gelezen op 5 dec (DERDEN, `suggestqueries.google.com/complete/search?client=firefox&q=<term>`): de term komt als suggestie terug, dus mensen typen hem. Zoekvolume en koopkans blijven GOK.
+| # | Zoekterm | Product | Waarom | Tak |
+|---|---|---|---|---|
+| 1 | model too big for 3d printer (ook "meshy split model", "meshy 3d print model") | Click Cuts | Google: alle drie als suggestie (DERDEN). Scans en modellen uit Meshy of Tripo zijn één samengesmolten schil; Meshy splitst alleen eigen modellen met betaald plan en verwijst zelf naar Blender ([Meshy docs](https://docs.meshy.ai/en/webapp/guides/3d-model/auto-split), DERDEN, gelezen 5 dec) | vindbaar-big-model |
+| 2 | blender 3d print connectors | Click Cuts | Google: suggestie (DERDEN); Superhive 27 uitslagen, wij niet, Cut Flex op 1 (tabel term 7, GEZIEN 28 nov) | volgt |
+| 3 | vrchat avatar 3d print | Pro (avatar-lijn) | Google: suggestie (DERDEN); BOOTH "VRChat 3Dプリント" 989 uitslagen (tabel hierboven) | volgt |
+| 4 | print in place joints | Pro | Superhive wij plek 9 van 34, YouTube nr 1 327.720 views (tabel term 10, GEZIEN 28 nov); eerst nakijken of de winkeltekst print-in-place draagt | volgt |
+| 5 | cut 3d model into pieces blender / split model into parts blender | Click Cuts | Google: beide suggesties (DERDEN); overlapt met de bestaande split-gids, dus alleen als aparte hoek (GOK), anders een andere term | volgt |
