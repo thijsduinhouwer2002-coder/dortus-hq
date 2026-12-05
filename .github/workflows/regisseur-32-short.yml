@@ -1,0 +1,61 @@
+name: "Regisseur 32 Short (Click Cuts staand, uit de opname van regisseur-32)"
+
+# 5 dec 2026, Regisseur, issue #909. Monteert de staande Short (1080x1920, 30 bps) op de stem van Max
+# (cuts-short-elevenlabs.mp3) uit de ruwe opname die workflow regisseur-32 in release regisseur-32 zet
+# (opname-ruw.mp4, film.json, muis.txt). Alleen uitsnijden en ondertitels, geen muziek of gemaakte geluiden.
+# Controles: ffprobe (30 bps, tijdstempels), geluid_check. Uitkomst in release regisseur-32. Niets geplaatst.
+on:
+  push:
+    branches: [main]
+    paths: ["commercie/filmpjes/regisseur-32/plan_short.json", "commercie/filmpjes/regisseur-32/monteer_short.py", ".github/workflows/regisseur-32-short.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: regisseur-32
+  MAP: commercie/filmpjes/regisseur-32
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pakketten
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 -m pip install -q --break-system-packages pillow numpy || python3 -m pip install -q pillow numpy
+      - name: Opname uit de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/opn /tmp/klaar
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D /tmp/opn -p opname-ruw.mp4 -p film.json -p muis.txt
+          ls -la /tmp/opn
+      - name: Montage
+        run: |
+          python3 $MAP/monteer_short.py /tmp/opn $MAP/cuts-short-elevenlabs.mp3 /tmp/klaar/cuts-short.mp4 | tee /tmp/klaar/short-tijdlijn.json
+          python3 $MAP/monteer_short.py --beeld /tmp/opn /tmp/klaar/short-eerste-beeld.jpg
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/klaar/cuts-short.mp4)
+          ffmpeg -v error -y -i /tmp/klaar/cuts-short.mp4 -vf "fps=12/$D,scale=270:-1,tile=6x2" -frames:v 1 /tmp/klaar/short-overzicht.jpg
+      - name: Controles
+        run: |
+          cd /tmp/klaar; ok=0
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 cuts-short.mp4 | tee short-ffprobe.txt
+          ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 cuts-short.mp4 | sort -n | awk 'NR>1{d=$1-p; if (d<0.030||d>0.037) b++} {p=$1} END{print "tijdstempels buiten 1/30 s:", b+0}' | tee -a short-ffprobe.txt
+          grep -q "tijdstempels buiten 1/30 s: 0" short-ffprobe.txt || ok=1
+          python3 $GITHUB_WORKSPACE/organisatie/controle/geluid_check.py cuts-short.mp4 | tee short-geluid_check.txt
+          grep -q "FOUT" short-geluid_check.txt && ok=1
+          exit $ok
+      - name: In de release zetten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/klaar 2>/dev/null || exit 1
+          for f in cuts-short.mp4 $(ls | grep -v '^cuts-short.mp4$'); do
+            [ -s "$f" ] || { echo "leeg, overgeslagen: $f"; continue; }
+            gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+          done

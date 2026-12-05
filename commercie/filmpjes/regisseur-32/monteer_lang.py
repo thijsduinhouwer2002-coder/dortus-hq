@@ -45,12 +45,35 @@ def regels(tekst, f, breed):
 
 
 def ondertitel_stukken(z):
-    """Lange zin in stukken van hooguit 2 regels; tijd per stuk naar het aantal tekens."""
+    """Lange zin in stukken van hooguit 2 regels; tijd per stuk naar het aantal tekens.
+    5 dec (#909): eerst knippen op zinsgrenzen (. ? : !), en een deel van meer dan 2 regels op de komma het dichtst bij
+    het midden, zodat er geen los "on the" onderaan een ondertitel blijft hangen."""
+    import re
     f = font(GROOT)
-    rs = regels(z["tekst"], f, BREED_MAX)
-    groepen = [rs[i:i + 2] for i in range(0, len(rs), 2)]
-    if len(groepen) > 1 and len(groepen[-1]) == 1 and len(groepen[-2]) == 2 and len(rs) == 3:
-        groepen = [rs[:2], rs[2:]]
+
+    def delen(tekst):
+        rs = regels(tekst, f, BREED_MAX)
+        if len(rs) <= 2:
+            return [rs]
+        komma = [m.end() for m in re.finditer(r",\s", tekst)]
+        if not komma:
+            return [rs[i:i + 2] for i in range(0, len(rs), 2)]
+        k = min(komma, key=lambda i: abs(i - len(tekst) / 2))
+        return delen(tekst[:k].strip()) + delen(tekst[k:].strip())
+
+    groepen = []
+    for stuk in re.split(r"(?<=[.?!:])\s+", z["tekst"].strip()):
+        if stuk:
+            groepen += delen(stuk)
+    samen = []                       # korte stukken samen, zolang het 2 regels blijft ("Wrong side? Click Flip side.")
+    for gr in groepen:
+        if samen:
+            rs = regels(" ".join(samen[-1] + gr), f, BREED_MAX)
+            if len(rs) <= 2:
+                samen[-1] = rs
+                continue
+        samen.append(gr)
+    groepen = samen
     tekens = [sum(len(r) for r in gr) for gr in groepen]
     t, duur, uit = z["begin"], z["eind"] - z["begin"], []
     for gr, n in zip(groepen, tekens):

@@ -1,5 +1,10 @@
 # Regisseur 32: zoekvideo Click Cuts "split a model for 3D printing in Blender" (#332)
 
+## Stand za 5 dec ±15:45 NL (#909): lang met Max klaar, Short gebouwd
+- Lang (run 47529244214, release `regisseur-32`, stem Max): 125,9 s, 3776 beelden op 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-18,0 dB, piek -1,2 dB), whisper 24 van 24 zinnen binnen 0,3 s (grootste 0,11 s), 11 echte kliks elk binnen hun zin, vangnet leeg (GEZIEN).
+- Ondertitels lang: knippen nu eerst op zinsgrenzen en een deel van 3 regels op de komma bij het midden (er bleef "on the" onderaan hangen). Opnieuw gemonteerd via workflow_dispatch.
+- Short: `monteer_short.py` + `plan_short.json`, staand 1080x1920 uit dezelfde opname (9:16 uitsneden, echte muispijl), op `cuts-short-elevenlabs.mp3`. Eerste 0,8 s het gekeurde eerste beeld van #924 (blinde test GESLAAGD, Gemini plek 1,0). Workflow `regisseur-32-short.yml` zet `cuts-short.mp4` in release `regisseur-32`. Lokaal op de echte opname: 32,5 s, 975 beelden 30/1, 0 buiten 1/30 s, geluid_check GOED (-16,5 dB, piek -1,4 dB) (GEZIEN).
+
 ## Stand za 5 dec ±14:55 NL (#909: lang plus Short uit dezelfde opname)
 - Voorleestekst versie 2 (`voorlees.md`, 24 zinnen, zelfde nummers, GOK 2:00 tot 2:40) en Short-tekst (`voorlees-short.md`, 8 zinnen, hook "Model too big for your printer?") staan onderaan `berichten/hoofdchat.md`. Mp3's: `cuts-lang-elevenlabs.mp3` en `cuts-short-elevenlabs.mp3` in deze map.
 - Workflow zet nu ook `opname-ruw.mp4` en `muis.txt` in de release, zodat de Short (staand 1080x1920) uit dezelfde opname komt. Proef met Kokoro op Click Cuts 1.1.17 gestart na deze push (release `regisseur-32-proef`).
