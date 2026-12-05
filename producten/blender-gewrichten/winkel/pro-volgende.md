@@ -17,5 +17,10 @@
 - Joints can now sit closer together when one side of a hinge cuts less deep, so short thighs get both a hip and a knee.
 - Figure from rig names the thigh correctly when the rig's bones all point up (plain glTF import).
 
+## 1.2.16 (code 8facd57, #953 en #960, Daan ja #959; winkeltekst in `plak-1.2.16.md`; changelog-regel, Engels)
+- VRoid avatars: each leg is now always its own part. Where the thighs touch high up, the gap between them is cut further up, and a hip cut that would still leave both thighs in one part is undone. If no hip joint fits, that leg gets a flat seam instead, marked "glue this joint" in the list and in README.txt. (#953 stap 1; Shino gaf in 1.2.15 beide dijen in één deel, nu elk een eigen deel, GEZIEN)
+- Shoulders: when a shoulder ball would sit too close to the elbow, Figure from rig now tries a smaller ball (up to 3 mm smaller), so more avatars get both shoulders. (#953 stap 2; avatar F van 6 naar 8 van 9, GEZIEN)
+- Tested on four VRoid avatars at 300 mm in Blender 5.2: every leg is its own part, and one avatar went from 6 to 8 joints. (maak_kit.sh, proeven/953-kit/, GEZIEN; 4.2 LTS en 5.3 alleen AvatarSample_D in de e2e)
+
 ## Voor de volgende tekstronde (FAQ)
 - Blender-fout `acquire(): cookie doesn't exist! (when it should)` bij Install from Disk: één FAQ-vraag met de stappen (kan-punt uit #526; Mixamo Rig heeft hem in zijn README, DERDEN: README.md in hun zip 1.2.3 van https://extensions.blender.org/add-ons/mixamo-rig/, gelezen in `organisatie/lat/broncode/mixamo-rig.md`).
