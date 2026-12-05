@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (main)
-GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47546772229, commit 3769b67847d98835aae088e27bd1f35415ac14c0, commitdatum 1796490919, 2026-12-05T17:44:08Z
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 47547617473, commit bc692017453a0b171355dcbc071127ee04e054b5, commitdatum 1796491403, 2026-12-05T17:56:10Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -10,13 +10,13 @@ Referentie: referentie uit run 47546772229, commit 3769b67847d98835aae088e27bd1f
 | 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 98 px (0.005%), ruis | |
+| 13d-pro-knie-dicht-x.png | gelijk | |
 | 14-pro-knie-rood-x.png | gelijk | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
-| 16-figuur-rig-paneel.png | 966 px (0.368%), x 16 tot 250, y 847 tot 892 | GROOT |
-| 16-figuur-rig-x.png | 966 px (0.047%), x 1300 tot 1534, y 928 tot 973 | GROOT |
+| 16-figuur-rig-paneel.png | gelijk | |
+| 16-figuur-rig-x.png | gelijk | |
 | 16a-rig-boven-paneel.png | gelijk | |
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
@@ -33,9 +33,9 @@ Referentie: referentie uit run 47546772229, commit 3769b67847d98835aae088e27bd1f
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 28 px (0.001%), ruis | |
+| 5-waaier-x.png | gelijk | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 116 px (0.006%), ruis | |
+| 7-plat-x.png | gelijk | |
 | 8-winkel-x.png | gelijk | |
 | 9-winkel-rood-x.png | 47 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
