@@ -47,6 +47,8 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
+- za 5 dec 14:20: 3d-resources (GitHub-lijst devanshutak25) nam gratis Click Joints op; Pro en Cuts pas "once they have reviews" (betaald, 4 weken oud, geen ratings). Kans: eerste reviews op Gumroad voor Pro en Cuts verzamelen, daarna opnieuw indienen (issue #86 daar). Ook gezien: itch-wachtwoordreset-mail za 09:02 (gelezen; vraag Thijs in dagrapport of hij dat was).
+- za 5 dec 14:15: BOOTH Click Cuts 1.1.16 live (Japans paneel). Click Cuts 1.1.17 (naden glTF/OBJ/FBX samen) bij Daan #927: na ja overal plaatsen (Gumroad, itch, BOOTH, Superhive nog Pending).
 - Chrome terug 12:45. Gedaan: BOOTH Pro 1.2.15, Click Cuts 1.1.16 op Gumroad. Click Cuts 1.1.16 ook op itch (13:15). Nog: BOOTH Cuts na keuring #920.
 - togari (ELEXY6) heeft gratis Pro (reageerde met een emoji; Gumroad 4-5 dec: 1 verkoop van $0 via mail, waarschijnlijk zijn licentie, GOK), WOORIYA ook. Afwachten; bij een foto of feedback: vragen of we het mogen tonen.
 - Avatar-Short 67: stem staat, Regisseur bouwt af (#864), daarna keuren en plaatsen.
