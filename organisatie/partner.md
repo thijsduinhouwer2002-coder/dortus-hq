@@ -31,7 +31,8 @@ Ik ben de hoofdchat: commerciële partner van Thijs, niet alleen uitvoerder. Ik 
 - Avatar-Short 67: stem staat, Regisseur bouwt af (#864), daarna keuren en plaatsen.
 - #900 Bram haar en kleren, #901 Click Cuts Japans paneel, #902 Japanse avatarpagina, #903 BOOTH-vierkant Click Cuts, #904 20 mails voor zo 6 dec, #905 vijf zoekpagina's.
 - Bundel 5 dec mail 11 tot 15 (zwakker) liggen klaar; LYROID overgeslagen (adres niet na te gaan).
-- Dag 5 dec: 15 van 20 mails verstuurd.
+- Dag 5 dec: **20 van 20 mails** verstuurd (avatar 10, bundel 5 dec 5, K5 5). Zo 6 dec eerst: K10 ahnsimfactory, dan #904.
+- Live vandaag: itch Pro 1.2.15, avatarbeeld op Gumroad/Superhive/BOOTH Pro, avatarpagina 1.2.15, **/ja/avatar/**, **BOOTH Click Cuts Japans hoofdbeeld**.
 - Discord: lid van Kaito's Avatar Club en Cakeu's Shrine, maar beide vragen Double Counter-verificatie (doe ik niet); Thijs gevraagd zelf op Verify te klikken (tabbladen open op de HP). Daarna plek 1 en 2 plaatsen (teksten bijgewerkt naar 1.2.15).
 - Avatar-posts Discord (`commercie/verspreiden/avatar-posts.md`, Daan ja alle 5): Dortus is op geen van die servers lid; Thijs ja (5 dec 10:45) voor Kaito's Avatar Club en Cakeu's Shrine. Hooguit 2 per dag, eerst Kaito's Avatar Club en Cakeu's Shrine.
 - Let op: Discord op de HP toonde een actieve spraakoproep in Blender Community; Thijs gebruikt Discord zelf, daar niets aanraken.
