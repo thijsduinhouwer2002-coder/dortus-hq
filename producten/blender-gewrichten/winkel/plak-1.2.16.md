@@ -45,11 +45,11 @@ Plak je op een andere dag: zet die datum, en dezelfde in 3a.
 Het blok van 1.2.15 blijft staan (de heupen zijn het verkoopargument van de avatar-lijn); zet dit erboven:
 ```
 What's new in 1.2.16
-- VRoid avatars: each leg is now always its own part. Where the thighs touch high up, the gap between them is cut further up, and a hip cut that would still leave both thighs in one part is undone. If no hip joint fits, that leg gets a flat seam instead, marked "glue this joint" in the list and in README.txt.
+- VRoid avatars: each leg is now always its own part. Where the thighs touch high up, the gap between them is cut further up, and a hip cut that would still leave both thighs in one part is undone. If no hip joint fits, that leg gets a flat seam instead, marked "glue this joint" in the Skipped message.
 - Shoulders: when a shoulder ball would sit too close to the elbow, Figure from rig now tries a smaller ball (up to 3 mm smaller), so more avatars get both shoulders.
 - Tested on four VRoid avatars at 300 mm in Blender 5.2: every leg is its own part, and one avatar went from 6 to 8 joints.
 ```
-Het blok "What's new in 1.2.14" mag weg als de pagina te lang wordt; niet verplicht.
+Haal het blok "What's new in 1.2.14" weg: de pagina is lang (keuring #962, kan).
 
 ### 2c. "Already bought Pro?"
 `1.2.15 is a free update` wordt `1.2.16 is a free update`. Verder niets.
@@ -108,6 +108,6 @@ Superhive geeft soms een lege pagina of 429: na 5 minuten opnieuw.
 | Zin | Bron (GEZIEN) |
 |---|---|
 | Elk been een eigen deel; spleet hoger; heupsnede met beide dijen teruggedraaid | #953 stap 1 (31f5cd4): `benen_los` zoekt het kruis tot 30% van de dij boven de heupkop, `heup_lijm.beide_dijen` draait terug. Shino in 1.2.15: beide dijen één deel (#932); nu elk een eigen deel (Daan zag exploded.jpg, #959). Toets in e2e: `toetsen_vroid_heup.py` |
-| Platte naad, "glue this joint", README.txt | `click_joints/betaald/heup_lijm.py` (`LIJM_TEKST = "glued seam: no room for a moving joint here, glue this joint"`); los getest op Shino (#953 stap 1). In de vier kits was de naad niet nodig, daarom "if no hip joint fits" |
+| Platte naad, "glue this joint" in de melding "Skipped: ..." | `click_joints/betaald/heup_lijm.py` (`LIJM_TEKST = "glued seam: no room for a moving joint here, glue this joint"`), in `rig.py` 1347 en 1383 in de melding "Skipped: ..." gezet; de add-on schrijft geen README (keuring #962 moet 1); los getest op Shino (#953 stap 1). In de vier kits was de naad niet nodig, daarom "if no hip joint fits" |
 | Kleinere schouderkogel, tot 3 mm kleiner | #953 stap 2 (8facd57), `rig.py`: 0,5 tot 3 mm kleiner, nooit onder 3 mm, alleen na "too close"; code Daan ja #959 |
 | Vier VRoid-avatars, 300 mm, Blender 5.2; één van 6 naar 8 | maak_kit.sh op D, E, F en Shino, Blender 5.2.3 lokaal (#953): D 9, E 8, F 8 (was 6), Shino 7 (was 6 met de dijen aan elkaar); alle benen een eigen deel. Daarom "Blender 5.2", niet 4.2 of 5.3 |
