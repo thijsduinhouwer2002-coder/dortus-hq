@@ -37,7 +37,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 ## Ploeg nu (elke ronde nakijken: zit iemand zonder werk, dan meteen een issue richting kopers)
 | Agent | Bezig met | Daarna |
 |---|---|---|
-| Bram | #960 af: Pro 1.2.16 LIVE za 5 dec 23:35 op Gumroad, Superhive, itch, BOOTH (nakeuring Lotte ja #963) | #824 ma introprijs |
+| Bram | #964 FAQ 'cookie doesn't exist' (#960 af: Pro 1.2.16 LIVE za 23:35 overal; avatarpagina dortus ec04448 noemt 1.2.16) | #824 ma introprijs |
 | Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
 | Regisseur | #954 JA-Short LIVE (eJWIkexKB4w, BOOTH Pro) | |
 | Beeldmaker | #944 productbeeld proef A | |
