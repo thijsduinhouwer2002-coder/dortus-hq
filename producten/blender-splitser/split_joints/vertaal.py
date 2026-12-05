@@ -239,14 +239,14 @@ JA = {
     "The fit test block is not watertight": "フィットテストのブロックがウォータータイトではありません",
     "Make the fit test first": "先にフィットテストを作ってください",
     "Clearance {:.2f} mm saved for {} + {}": "クリアランス {:.2f} mm を {} + {} 用に保存しました",
-    "{} {} files in {}": "{} ファイル {} 個：{}",
+    "{} {} files in {}": "{1} ファイル {0} 個：{2}",
     "This Blender has no STL export (needs 4.2 or newer)": "この Blender には STL 書き出しがありません（4.2 以降が必要）",
     # Split, plan and export messages
     "Split the model first": "先にモデルを分割してください",
     "{} pieces, {} cuts. Move a cut with G if you like.": "{} パーツ、切断 {} か所。G で切断を動かせます。",
     " Only {} is planned: {} other selected objects are not part of it": " 計画したのは {} だけです。ほかに選択した {} 個のオブジェクトは含まれません",
     "No plan found: the model has no points": "計画できません：モデルに頂点がありません",
-    "{} pieces, holes for {} magnets of {} mm": "{} パーツ、{} mm のマグネット穴 {} 個",
+    "{} pieces, holes for {} magnets of {} mm": "{0} パーツ、{2} mm のマグネット穴 {1} 個",
     "{} pieces, {} pins": "{} パーツ、ピン {} 本",
     ", {} need attention": "、{} 個は要確認",
     ", all fit": "、すべて収まります",
@@ -256,13 +256,13 @@ JA = {
     "No pieces came out of {}: parts of it overlap. Use Make watertight, then Split again": "{} からパーツができません：一部が重なっています。「ウォータータイトにする」を使ってから、もう一度分割してください",
     "Piece {}: the number {} could not be made as a closed shape and was left out": "パーツ {}：番号 {} を閉じた形にできなかったので省きました",
     "{} is {} mm, about {:.0f} times as long as your bed ({} mm): that needs at least {:,} pieces (limit {}). Scale it down (S) or pick a bigger printer":
-        "{} は {} mm で、ベッド（{} mm）の約 {:.0f} 倍の長さです。最低 {:,} パーツ必要です（上限 {}）。縮小する（S）か、大きいプリンターを選んでください",
+        "{0} は {1} mm で、ベッド（{3} mm）の約 {2:.0f} 倍の長さです。最低 {4:,} パーツ必要です（上限 {5}）。縮小する（S）か、大きいプリンターを選んでください",
     "{} is {}: no unit (mm, cm or m) makes that printable. Scale it yourself (S)": "{} は {} です。どの単位（mm、cm、m）でもプリントできません。自分で縮小してください（S）",
     "{} is {}, it looks {}{}. Open More settings and press Convert to mm, then Split to fit again":
         "{} は {} で、{}{}ようです。詳細設定を開いて「mmに変換」を押し、もう一度「ベッドに合わせて分割」",
     "{:,.0f} times too big": "{:,.0f} 倍大きすぎる",
     "{:,.0f} times too small": "{:,.0f} 倍小さすぎる",
-    ": a {} model in a {} scene": "（{} のシーンに {} のモデル）",
+    ": a {} model in a {} scene": "（{1} のシーンに {0} のモデル）",
     "Unit scale {:g}: the model now measures {} (was {})": "単位スケール {:g}：モデルは {} になりました（前は {}）",
     "No unit (mm, cm or m) gives a size between 10 and 3000 mm (now {}). Scale the model yourself.":
         "どの単位（mm、cm、m）でも 10 から 3000 mm になりません（今は {}）。自分でモデルを拡大縮小してください。",
@@ -273,7 +273,7 @@ JA = {
     "{}: no room for the number on a part of this face": "{}：この面の一部に番号を入れる余地がありません",
     "Cut {}-{}": "切断 {}-{}",
     "too small for a magnet: the face is {:.1f} mm across, a {} needs {:.1f} mm with {:.1f} mm wall. Glue this joint or pick a smaller magnet":
-        "マグネットには小さすぎます：面の幅は {:.1f} mm、{} には壁 {2:.1f} mm 込みで {1:.1f} mm 必要です。この接合部は接着するか、小さいマグネットを選んでください",
+        "マグネットには小さすぎます：面の幅は {0:.1f} mm、{1} には壁 {3:.1f} mm 込みで {2:.1f} mm 必要です。この接合部は接着するか、小さいマグネットを選んでください",
     "no safe spot for a magnet: the wall around the hole would be under {:.1f} mm or it would hit another hole. Glue this joint or pick a smaller magnet":
         "マグネットを置ける安全な場所がありません：穴のまわりの壁が {:.1f} mm 未満になるか、ほかの穴に当たります。この接合部は接着するか、小さいマグネットを選んでください",
     "too small for a pin: the face is {:.1f} mm across, a {:g} mm pin needs {:.1f} mm. Glue this joint":
@@ -301,7 +301,7 @@ JA = {
     "{}: {} in {}": "{}：{}（{}）",
     ". Save your .blend (Ctrl+S) and export again to get it next to it": "。.blend を保存（Ctrl+S）してもう一度書き出すと、その隣に保存されます",
     "{} {} files in a temporary folder: {}. Save your .blend (Ctrl+S) and export again to get them next to it":
-        "{} ファイル {} 個を一時フォルダーに：{}。.blend を保存（Ctrl+S）してもう一度書き出すと、その隣に保存されます",
+        "{1} ファイル {0} 個を一時フォルダーに：{2}。.blend を保存（Ctrl+S）してもう一度書き出すと、その隣に保存されます",
     "Saves next to the .blend": ".blend の隣に保存",
     "Saves to a temporary folder": "一時フォルダーに保存",
     # clip
@@ -354,13 +354,17 @@ def t(tekst, *waarden):
     return uit.format(*waarden) if waarden else uit
 
 
+# Only through eigen(), not registered: "meter" in Blender's own Japanese menus must stay as Blender has it.
+_ALLEEN_EIGEN = {"meter": "m"}
+
+
 def eigen(tekst):
     """Our own Japanese word even where Blender has its own (Material is マテリアル in Blender, 素材 on BOOTH).
     Only when our translations are active, so English and other languages stay as they are."""
     try:
         import bpy
         if bpy.app.translations.pgettext_iface("Split to fit") != "Split to fit":
-            return JA.get(tekst, tekst)
+            return _ALLEEN_EIGEN.get(tekst, JA.get(tekst, tekst))
     except Exception:
         pass
     return tekst

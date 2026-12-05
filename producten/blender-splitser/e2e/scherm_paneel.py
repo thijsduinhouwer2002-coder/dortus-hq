@@ -255,6 +255,18 @@ def stap():
                 regel = kik.uitslag_tekst(bpy.context.scene)
                 log(f"uitslag JA: {regel!r}")
                 jap = bool(regel) and any(ord(c) > 0x3000 for c in regel[0])
+                # keuring #910: these two messages crashed or swapped values in Japanese; through the real code
+                import numpy as np
+                vb = importlib.import_module("bl_ext.user_default.click_cuts.verbinders")
+                pl = importlib.import_module("bl_ext.user_default.click_cuts.plan")
+                try:
+                    mag = vb.melding_geen_pen(np.array([5.0, 6.0]), 10.0, vb.magneet_opties("10x3", 0.2, 1.2))
+                    een = pl.eenheid_tekst("Suzanne", 50000.0, 1.0, 0.001)
+                except Exception as e:
+                    mag = een = f"FOUT {e!r}"
+                log(f"magneet JA: {mag!r}")
+                log(f"eenheid JA: {een!r}")
+                jap = jap and "壁 1.2 mm 込みで 12.6 mm" in mag and "（m のシーンに mm のモデル）" in een
                 log(f"{'JAPANS OK' if ok and jap else 'JAPANS FOUT'} {pad}")
                 bpy.ops.wm.quit_blender()
                 return None

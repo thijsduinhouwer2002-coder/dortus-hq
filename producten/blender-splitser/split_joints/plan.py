@@ -17,7 +17,7 @@ import numpy as np
 
 from . import doorsnede
 from .printers import past
-from .vertaal import t
+from .vertaal import eigen, t
 
 MAX_PUNTEN = 400_000
 MAX_CELLEN = 200
@@ -140,7 +140,7 @@ def eenheid_tekst(naam, mm, nu, keuze):
     keer = nu / keuze
     hoe = t("{:,.0f} times too big", keer) if keer > 1 else t("{:,.0f} times too small", 1 / keer)
     van, in_ = _EENHEID.get(keuze), _EENHEID.get(nu)
-    waarom = t(": a {} model in a {} scene", van, in_) if van and in_ else ""
+    waarom = t(": a {} model in a {} scene", eigen(van), eigen(in_)) if van and in_ else ""
     return t("{} is {}, it looks {}{}. Open More settings and press Convert to mm, then Split to fit again", naam, maat_tekst(mm), hoe, waarom)
 
 
