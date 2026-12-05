@@ -141,7 +141,9 @@ Thijs
 Dortus, dortus.com
 ```
 
-## Wo 9 dec (5: B4, B6, B7, C2, C3)
+## Wo 9 dec (5: B4, B6, B7, C2, C3), vervroegd naar za 5 dec (grens nu 20, besluit 5 dec 09:29)
+
+Hoofdchat za 5 dec ±09:45: in C2 en C3 de avatarzin bijgewerkt naar Pro 1.2.15 (heupen werken nu, nek overgeslagen; GEZIEN in de opname van 5 dec ±03:30, Daan ja #895). Verder niets veranderd.
 
 ### Mail B4: Bento (VRChat animals) (Pro)
 - **Waar:** https://bentobox.gumroad.com : "Hey! I'm Bento and I'm making 3d models for use with vrchat and other programs!", eigen avatars Kangaroo, Wolf, Mothdragon, Crocodile, Tanuki, Hyena, Goats, Bat, Capybara (GEZIEN, curl vr 4 dec ±21:50 NL).
@@ -229,7 +231,7 @@ I saw Emby on your Gumroad (https://viipy.gumroad.com/l/emby), the cursed knight
 
 Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=viipy
 
-To be honest: on avatars, so far we have only tried VRoid ones. On one at 30 cm, elbows, knees, shoulders and neck worked in one click; hips did not, and thin cloth is lost when the mesh is made watertight. I haven't tried it on a tail or loose armor pieces, so I can't promise every part will work. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
+To be honest: on avatars, so far we have only tried VRoid ones. On one at 30 cm, shoulders, elbows, hips and knees worked in one click; the neck was skipped, and thin cloth is lost when the mesh is made watertight. I haven't tried it on a tail or loose armor pieces, so I can't promise every part will work. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
 If you'd like to try it on Emby, just reply and I'll send you a free license. No obligation at all. Honest feedback is the most useful thing you could give me.
 
@@ -253,7 +255,7 @@ I saw Alphagen on your Gumroad (https://kalasnokov.gumroad.com/l/wKeZp), the ret
 
 Click Joints Pro is a Blender add-on I make. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. You see how far each joint bends, in degrees, before you print. https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail&utm_medium=avatar&utm_campaign=kalasnokov
 
-To be honest: on avatars, so far we have only tried VRoid ones. On one at 30 cm, elbows, knees, shoulders and neck worked in one click; hips did not, and thin cloth is lost when the mesh is made watertight. I haven't tried it on a tail, a backpack or legs like Alphagen's, so I can't promise every part will work. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
+To be honest: on avatars, so far we have only tried VRoid ones. On one at 30 cm, shoulders, elbows, hips and knees worked in one click; the neck was skipped, and thin cloth is lost when the mesh is made watertight. I haven't tried it on a tail, a backpack or legs like Alphagen's, so I can't promise every part will work. If it doesn't recognise your bone names, put the 3D cursor on a knee and it adds the joint right there.
 
 If you'd like to try it on Alphagen, just reply and I'll send you a free license. No obligation at all. Honest feedback is the most useful thing you could give me.
 
