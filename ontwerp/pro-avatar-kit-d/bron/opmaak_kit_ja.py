@@ -1,6 +1,9 @@
 """Japans vierkant voor de gratis kit op BOOTH (#995). Zelfde render en opbouw als kit-d-1200x1200.jpg (#983 ronde 2).
 
-    python3 opmaak_kit_ja.py <kit-d-1200x1200.jpg> <icoon.svg> <uit.jpg>
+    python3 opmaak_kit_ja.py <kit-d-1200x1200.jpg> <icoon.svg> <uit.jpg> [kort|vol]
+
+Ronde 2 (#995, na blinde test 3,0): kop 「VRoidサンプルアバター / 可動フィギュア STL」 (uit de BOOTH-titel), 無料・CC0 als pil naast
+10パーツ・9関節・30cm. "kort" laat de twee gewrichtpillen weg (rustiger, zoals het Engelse vierkant), "vol" houdt ze.
 
 De renders van #983 staan niet in de repo. Daarom: het gekeurde Engelse vierkant als basis, de Engelse tekstvlakken
 overgeschilderd met dezelfde achtergrond als opmaak_kit.py (zelfde formule, bijgesteld op de echte pixels rond elk vlak),
@@ -15,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 BASIS, ICOON, UIT = sys.argv[1:4]
+SOORT = sys.argv[4] if len(sys.argv) > 4 else "kort"
 W = H = 1200
 k = H / 1080
 CREME, GOUD, ZACHT, DONKER, GRIJS = (255, 246, 230), (255, 205, 96), (206, 194, 222), (46, 31, 58), (176, 162, 194)
@@ -81,10 +85,11 @@ im.alpha_composite(Image.open("/tmp/_ic.png").convert("RGBA"), (links, int(52 * 
 d.text((links + int(68 * k), int(78 * k)), "Click Joints Pro  ·  Blenderアドオン", font=jp(int(25 * k), "Medium"),
        fill=ZACHT, anchor="lm")
 
-# titel (uit de BOOTH-titel)
+# titel (uit de BOOTH-titel 【無料・CC0】VRoidサンプルアバター 可動フィギュア STL)
 tf = jp(int(78 * k), "Black")
-d.text((links, int(118 * k)), "無料・CC0", font=tf, fill=CREME)
+d.text((links, int(118 * k)), "VRoidサンプルアバター", font=tf, fill=CREME)
 d.text((links, int(206 * k)), "可動フィギュア STL", font=tf, fill=GOUD)
+print("BREEDTE kop", d.textlength("VRoidサンプルアバター", font=tf), d.textlength("可動フィギュア STL", font=tf))
 
 
 def pil(x, y, t, f, vol=True):
@@ -95,13 +100,17 @@ def pil(x, y, t, f, vol=True):
     else:
         d.rounded_rectangle([x, y, x + tw + 30 * k, y + 46 * k], radius=23 * k, outline=GOUD, width=2)
         d.text((x + 15 * k, y + 23 * k), t, font=f, fill=CREME, anchor="lm")
+    return x + tw + 30 * k
 
 
 py = int(318 * k)
-pil(links, py, "10パーツ・9関節・30cm", jp(int(26 * k), "Bold"))
-pf = jp(int(23 * k), "Medium")
-pil(links, py + int(62 * k), "ひじ・ひざ・股関節：ヒンジ", pf, vol=False)
-pil(links, py + int(120 * k), "首・肩：ボールジョイント", pf, vol=False)
+bf = jp(int(26 * k), "Bold")
+x = pil(links, py, "無料・CC0", bf)
+pil(x + 14 * k, py, "10パーツ・9関節・30cm", bf, vol=False)
+if SOORT == "vol":
+    pf = jp(int(23 * k), "Medium")
+    pil(links, py + int(62 * k), "ひじ・ひざ・股関節：ヒンジ", pf, vol=False)
+    pil(links, py + int(120 * k), "首・肩：ボールジョイント", pf, vol=False)
 
 # onderschriften en bronregel
 of = jp(int(25 * k), "Bold")

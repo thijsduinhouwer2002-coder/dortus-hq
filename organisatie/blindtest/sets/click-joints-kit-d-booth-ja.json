@@ -1,14 +1,18 @@
 {
-  "titel": "Gratis kit AvatarSample_D op BOOTH, Japans vierkant (#995), tegen drie goedkope STL-figuren uit de BOOTH-zoekresultaten (populair, 6 dec)",
+  "titel": "Gratis kit AvatarSample_D op BOOTH, Japans vierkant ronde 2 (#995), tegen drie goedkope STL-figuren uit de BOOTH-zoekresultaten (populair, 6 dec)",
   "rol": "You are Japanese, you like anime figures and VRoid or VRChat avatars, and you own a 3D printer. You are browsing BOOTH (pixiv) for poseable figure STL data to print at home. You read Japanese first. You look only at the main picture of each item. Pick the item you would open and download first.",
   "ons": [
     {
-      "naam": "Kit D vierkant Japans: kop 無料・CC0 / 可動フィギュア STL, geposeerde figuur groot, de 10 delen uit elkaar kleiner",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-ja-1200x1200.jpg?r=995a"
+      "naam": "Kit D Japans ronde 2 kort: kop VRoidサンプルアバター / 可動フィギュア STL, pillen 無料・CC0 en 10パーツ・9関節・30cm",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-ja-1200x1200.jpg?r=995b"
+    },
+    {
+      "naam": "Kit D Japans ronde 2 vol: zelfde kop, plus de pillen ひじ・ひざ・股関節：ヒンジ en 首・肩：ボールジョイント",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/proef/kit-d-ja-vol-1200x1200.jpg?r=995b"
     },
     {
       "naam": "Kit D vierkant Engels (nu live op BOOTH 9318023), ter vergelijking",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-1200x1200.jpg?r=995a"
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-1200x1200.jpg?r=995b"
     }
   ],
   "concurrenten": [
