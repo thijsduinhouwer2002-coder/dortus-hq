@@ -149,3 +149,12 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - quotum december (GEZIEN getScheduledPosts 20:15): 17 van 20 gebruikt (lang 2 geplaatst; TikTok 2 geplaatst, 13 ingepland). Over: 3 (lang 2, reserve 1 of TikTok, op besluit hoofdchat).
 - wachtrij: groen niet ingepland 1 (`2026-12-12-tiktok-ebb-dieren.md`: Ebb staat in de vriezer). Lange video's: geen groene.
 - stopregel: TikTok telt vanaf ma 14 dec; beste TikTok 306 weergaven (GEZIEN 30 nov), onder 1.000. Geldklok: laatste Pro-verkoop 3 dec 19:36, dag 2 van 14.
+
+### zo 6 dec 2026 NL
+- uitgegaan vandaag via Metricool: avatar-TikTok "Your VRoid avatar as a poseable figure?" (`2026-12-06-tiktok-pro-avatar.md`), https://www.tiktok.com/@dortusstudio/video/7716239131675757857 (455704739, PUBLISHED 18:00, GEZIEN getScheduledPosts 20:15). Shorts via YouTube Studio: hoofdchat, zie `commercie/geplaatst.md`.
+- cijfers TikTok (GEZIEN Metricool TKPO07 en TKPO15, 20:15): avatar 6 dec 79 weergaven, gemiddeld 5 s kijktijd; Cuts fittest 5 dec 221 weergaven, 3 s; Pro STL-knie 4 dec 563 weergaven, 3 s. curl naar tiktok.com geweigerd door de proxy (403), dus geen playCount van de videopagina.
+- geld: Gumroad Pro 5 verkopen in totaal, $31 omzet (GEZIEN, `organisatie/scorebord.md`, 6 dec 07:04 UTC); de 5e verkoop bracht geen omzet (GOK: gratis code). Avatar-kit $29: 0 verkopen. Bezoeken dortus.com/tt en dortus.com/yt: niet gemeten.
+- ingepland deze ronde: niets (geen nieuwe groene concepten voor Metricool).
+- quotum december (GEZIEN getScheduledPosts 20:15): 17 van 20 gebruikt (lang 2 geplaatst; TikTok 3 geplaatst, 12 ingepland tot do 17 dec). Over: 3 (lang 2, reserve 1, op besluit hoofdchat).
+- wachtrij: TikTok-voorraad tot en met 17 dec (11 dagen). Groen niet ingepland 1 (`2026-12-12-tiktok-ebb-dieren.md`, Ebb staat in de vriezer). Lange video's: geen groene.
+- stopregel: TikTok telt vanaf ma 14 dec; beste TikTok nu 563 weergaven met 3 s kijktijd (4 dec, GEZIEN Metricool), onder 1.000 en onder 5 s. Geldklok: laatste Pro-verkoop met omzet 3 dec 19:36; Pro-teller ging 5 dec naar 5 (zonder omzet), dag 3 van 14.
