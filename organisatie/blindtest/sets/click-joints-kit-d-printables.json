@@ -1,14 +1,14 @@
 {
-  "titel": "Gratis printkit AvatarSample_D (lokker avatar-lijn en mails): eigen render, uit elkaar en geposeerd (#983, poging 2: Gemini gaf 503)",
+  "titel": "Gratis printkit AvatarSample_D (lokker avatar-lijn en mails): eigen render, ronde 2 geposeerd groot vooraan (#983, poging 3: Gemini gaf drie keer 503)",
   "rol": "You 3D print at home and you like anime characters and VRoid or VRChat avatars. You are browsing Printables for a free poseable figure to print. You look only at the main picture of each model. Pick the model you would open and download first.",
   "ons": [
     {
-      "naam": "Kit D 16:9: 10 delen uit elkaar en dezelfde delen geposeerd, kop 'Free print kit: a poseable figure.'",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-1920x1080.jpg?r=983"
+      "naam": "Kit D 16:9: geposeerde figuur groot rechts, de 10 delen uit elkaar kleiner ernaast, kop 'Free print kit: a poseable figure.'",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-1920x1080.jpg?r=983b"
     },
     {
       "naam": "Kit D vierkant 1200x1200, zelfde render",
-      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-1200x1200.jpg?r=983"
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/pro-avatar-kit-d/beelden/kit-d-1200x1200.jpg?r=983b"
     }
   ],
   "concurrenten": [

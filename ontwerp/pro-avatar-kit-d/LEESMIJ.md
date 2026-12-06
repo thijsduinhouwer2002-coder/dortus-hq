@@ -5,7 +5,7 @@ Voor de lokker van de avatar-lijn (gratis kit) en de mails. Vervangt de grijze v
 ## Beelden
 | Bestand | Wat |
 |---|---|
-| `beelden/kit-d-1920x1080.jpg` | galerij en mails: links de 10 delen uit elkaar, rechts dezelfde delen geposeerd |
+| `beelden/kit-d-1920x1080.jpg` | galerij en mails: rechts groot de geposeerde figuur, ernaast kleiner de 10 delen uit elkaar |
 | `beelden/kit-d-1200x1200.jpg` | vierkant (Printables, Gumroad, BOOTH-achtig), zelfde render |
 | `beelden/kit-d.json` | wat de add-on meldde en wat er gezet is (GEZIEN) |
 
@@ -20,3 +20,6 @@ Op het beeld verder alleen: "10 parts, 9 joints, 30 cm", "Hinges: elbows, knees 
 - Opmaak: `python3 bron/opmaak_kit.py <uit>/kit.png <uit>/kit.json BricolageGrotesque-Bold.ttf /usr/share/fonts/opentype/inter ../click-joints/bron/icoon.svg beelden` (Bricolage Grotesque en Inter, OFL). Render, geen foto van een print.
 
 Blinde test: `organisatie/blindtest/sets/click-joints-kit-d-printables.json`, tegen drie gratis poseerbare figuren op Printables (Dummy 13 Joints+, multi joints for Dummy 13 and Lucky 13, Wider Hinged Hip Joints for Dummy 13). Printables zelf gaf hier 403 (zoeken niet gelukt), daarom de drie figuurbeelden die al in onze sets stonden.
+
+## Ronde 2 (zo 6 dec, na keuring Lotte #985 "Kan")
+Geposeerde figuur nu groot vooraan (ongeveer 80% van de beeldhoogte), de delen uit elkaar kleiner ernaast en iets verder uit elkaar (1,5 in plaats van 1,25, zodat de nekkogel los van het hoofd staat). Twee aparte renders met `AV_ALLEEN=figuur` (1100x1400) en `AV_ALLEEN=uit` (1400x1200), zelfde kit (opnieuw gemaakt, 9 gewrichten, 10 delen, open geen, GEZIEN), zelfde pose en bereik. Opmaak: `python3 bron/opmaak_kit.py <rendermap> <rendermap>/kit_figuur.json ...` (verder als boven). Pose binnen het bereik gelaten: de schouders zijn kogels van ±20 graden, dus armen langs het lijf kan niet zonder te beloven wat de kit niet doet.

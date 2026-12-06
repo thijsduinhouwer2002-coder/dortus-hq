@@ -132,7 +132,16 @@ for o in bpy.context.scene.objects:
         o.visible_camera = False
 M["render_instellingen"](int(os.environ.get("AV_BX", "1600")), int(os.environ.get("AV_BY", "1100")))
 bpy.context.scene.render.film_transparent = True
-alle = objs + uit
+# AV_ALLEEN=uit of figuur: alleen die helft in beeld, eigen kader (#983 ronde 2: geposeerd groot vooraan, keuring #985)
+ALLEEN = os.environ.get("AV_ALLEEN", "")
+if ALLEEN == "uit":
+    for o in objs:
+        o.hide_render = True
+elif ALLEEN == "figuur":
+    for o in uit:
+        o.hide_render = True
+alle = uit if ALLEEN == "uit" else objs if ALLEEN == "figuur" else objs + uit
+meting["alleen"] = ALLEEN or "beide"
 M["kader"](alle, HOEK, float(os.environ.get("AV_HV", "10")), (0.03, 0.97), 0.45, lens=70, ymid=0.5)
 
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
@@ -147,7 +156,7 @@ def vak(lijst):
 
 meting["vak_uit"] = vak(uit)
 meting["vak_figuur"] = vak(objs)
-sc.render.filepath = os.path.join(UIT, "kit.png")
+sc.render.filepath = os.path.join(UIT, f"kit_{ALLEEN}.png" if ALLEEN else "kit.png")
 bpy.ops.render.render(write_still=True)
-json.dump(meting, open(os.path.join(UIT, "kit.json"), "w"), indent=1, ensure_ascii=False, default=str)
+json.dump(meting, open(os.path.join(UIT, f"kit_{ALLEEN}.json" if ALLEEN else "kit.json"), "w"), indent=1, ensure_ascii=False, default=str)
 log("KLAAR", sc.render.filepath)

@@ -1,6 +1,9 @@
 """Opmaak beeld gratis kit AvatarSample_D (#983). Zelfde studio en letters als ontwerp/pro-avatar-geposeerd (#876).
 
-    python3 opmaak_kit.py <kit.png> <kit.json> <Bricolage-Bold.ttf> <Inter-map (otf)> <icoon.svg> <uitmap>
+    python3 opmaak_kit.py <rendermap> <kit_figuur.json> <Bricolage-Bold.ttf> <Inter-map (otf)> <icoon.svg> <uitmap>
+
+Ronde 2 (keuring #985 "Kan"): twee aparte renders uit render_kit.py (AV_ALLEEN=figuur en AV_ALLEEN=uit), de geposeerde
+figuur groot vooraan, de delen uit elkaar kleiner erachter.
 
 Maakt kit-d-1920x1080.jpg en kit-d-1200x1200.jpg. Alleen tekst die waar is (uit het log van de kit, GEZIEN):
 10 delen, 9 gewrichten, 30 cm; scharnieren ellebogen en knieën 0 tot 135, heupen 0 tot 60; kogels nek en schouders.
@@ -58,25 +61,24 @@ def schaduw(w, h, vak, k):
     return s.filter(ImageFilter.GaussianBlur(16 * k))
 
 
-def zet_render(im, W, H, k, vak):
-    r = Image.open(RENDER).convert("RGBA")
-    RW, RH = r.size
-    bb = r.getbbox()
-    r = r.crop(bb)
+def zet(im, W, H, k, pad, vak, rechts=False):
+    """Zet een render (doorzichtig) zo groot mogelijk in vak, onderaan op de vloer, met zachte schaduw."""
+    r = Image.open(pad).convert("RGBA")
+    r = r.crop(r.getbbox())
     x0, y0, x1, y1 = vak
     s = min((x1 - x0) / r.width, (y1 - y0) / r.height)
     r = r.resize((int(r.width * s), int(r.height * s)), Image.LANCZOS)
-    rx = x0 + ((x1 - x0) - r.width) // 2
+    rx = x1 - r.width if rechts else x0 + ((x1 - x0) - r.width) // 2
     ry = y1 - r.height
-
-    def plek(v):
-        return (rx + (v[0] * RW - bb[0]) * s, ry + (v[1] * RH - bb[1]) * s,
-                rx + (v[2] * RW - bb[0]) * s, ry + (v[3] * RH - bb[1]) * s)
-    vu, vf = plek(j["vak_uit"]), plek(j["vak_figuur"])
-    zw = Image.new("RGBA", (W, H), (10, 6, 14, 255))
-    for v in (vu, vf):
-        im = Image.composite(zw, im, schaduw(W, H, v, k))
+    v = (rx, ry, rx + r.width, ry + r.height)
+    im = Image.composite(Image.new("RGBA", (W, H), (10, 6, 14, 255)), im, schaduw(W, H, v, k))
     im.alpha_composite(r, (rx, ry))
+    return im, v
+
+
+def zet_render(im, W, H, k, vak_uit, vak_fig):
+    im, vu = zet(im, W, H, k, os.path.join(RENDER, "kit_uit.png"), vak_uit)
+    im, vf = zet(im, W, H, k, os.path.join(RENDER, "kit_figuur.png"), vak_fig, rechts=True)
     return im, vu, vf
 
 
@@ -92,7 +94,7 @@ def pil(d, x, y, t, f, k, vol=True):
 
 def onderschrift(d, vu, vf, oy, k, W, a_f, b_f, mx):
     for v, a, b in ((vu, "THE 10 PARTS", "pulled apart"), (vf, "THE SAME PARTS", "posed with their own joints")):
-        cx = min(max((v[0] + v[2]) / 2, mx), W - 200 * k)
+        cx = min(max((v[0] + v[2]) / 2, mx), W - 210 * k)
         d.text((cx, oy), a, font=a_f, fill=GOUD, anchor="mm")
         if b_f is not None:
             d.text((cx, oy + int(38 * k)), b, font=b_f, fill=CREME, anchor="mm")
@@ -102,7 +104,8 @@ def galerij(W=1920, H=1080, naam="kit-d-1920x1080.jpg"):
     k = H / 1080
     im = achtergrond(W, H)
     links = int(90 * k)
-    im, vu, vf = zet_render(im, W, H, k, (int(W * 0.47), int(60 * k), int(W - 50 * k), int(H - 185 * k)))
+    im, vu, vf = zet_render(im, W, H, k, (int(W * 0.44), int(300 * k), int(W * 0.66), int(H - 185 * k)),
+                            (int(W * 0.60), int(40 * k), int(W - 40 * k), int(H - 185 * k)))
     d = ImageDraw.Draw(im)
     im.alpha_composite(icoon(int(64 * k)), (links, int(84 * k)))
     d.text((links + int(82 * k), int(116 * k)), "Click Joints Pro  ·  Add-on for Blender",
@@ -132,7 +135,8 @@ def vierkant(W=1200, H=1200, naam="kit-d-1200x1200.jpg"):
     k = H / 1080
     im = achtergrond(W, H, gx=0.05)
     links = int(70 * k)
-    im, vu, vf = zet_render(im, W, H, k, (int(30 * k), int(410 * k), int(W - 30 * k), int(H - 140 * k)))
+    im, vu, vf = zet_render(im, W, H, k, (int(40 * k), int(560 * k), int(W * 0.42), int(H - 140 * k)),
+                            (int(W * 0.36), int(250 * k), int(W - 40 * k), int(H - 140 * k)))
     d = ImageDraw.Draw(im)
     im.alpha_composite(icoon(int(52 * k)), (links, int(52 * k)))
     d.text((links + int(68 * k), int(78 * k)), "Click Joints Pro  ·  Add-on for Blender",
