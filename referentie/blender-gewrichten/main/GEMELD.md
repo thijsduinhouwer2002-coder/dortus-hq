@@ -1,5 +1,5 @@
-blender-gewrichten main 648f2d0912da
+blender-gewrichten main 3fedf1946a1a
 
-Run: https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47608548117 (verschilbeelden als artefact beeldverschil-*). Referentieruns: 47605226284. LEEG = (bijna) helemaal één kleur.
+Run: https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47623340989 (verschilbeelden als artefact beeldverschil-*). Referentieruns: 47613000270. LEEG = (bijna) helemaal één kleur.
 
-- 4.2.23: 4 plaatje(s): 16-figuur-rig-paneel.png, 16-figuur-rig-x.png, 2-gewricht-x.png, 4-material-preview-x.png
+- 4.2.23: 2 plaatje(s): 16-figuur-rig-paneel.png, 16-figuur-rig-x.png
