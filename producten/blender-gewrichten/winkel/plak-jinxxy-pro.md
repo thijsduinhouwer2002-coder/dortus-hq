@@ -17,7 +17,7 @@ Gelezen met curl (zo 6 dec 08:25 tot 08:40) uit de openbare productgegevens van 
 | `category` | hoofdsoort; tools heten `scripts` (op de site "Scripts & Tools") | **Scripts & Tools** |
 | `type` | subsoort; gezien: `blender_addon`, `unity_addon` (op de site ook Script, Creator Tool) | **Blender Addon** |
 | `tags` | kleine letters, met `-` of `_` (gezien: `blender`, `vrchat`, `blendshape`, `face_tracking`) | zie 2c |
-| `platforms` | gezien: `vrchat`, `vrc_quest`, `chilloutvr`, `resonite`, `vseeface`, `warudo`, `vrm`; beide add-ons laten het leeg | **VRM** als het venster dat bij een add-on toelaat (GOK); anders leeg. Niet VRChat aanvinken: het is geen VRChat-bestand en we testten alleen VRoid-avatars |
+| `platforms` | gezien: `vrchat`, `vrc_quest`, `chilloutvr`, `resonite`, `vseeface`, `warudo`, `vrm`; beide add-ons laten het leeg | **leeg** (keuring #977, moet 2: zoals beide add-ons op Jinxxy). VRM en VRoid staan al in titel en tags. Niet VRChat of VRM aanvinken: het is geen bestand dat in die apps werkt |
 | `gender` | alleen bij avatars | leeg |
 | `restrictions` | volwassen inhoud | niets |
 | `base_price` (centen) en `pwyw_pricing` | prijs, of "betaal wat je wilt" | **$19.00**, geen pwyw |
@@ -106,7 +106,7 @@ Alle drie hetzelfde bestand. Laat het venster geen varianten toe bij een add-on:
 ## 3. Beelden (allemaal bestaand, gekeurd, renders in Blender van wat de add-on echt maakte, CC0-avatar)
 | # | Bestand | Waar het staat | Waarom deze plek |
 |---|---|---|---|
-| Hoofdbeeld (cover) | `ontwerp/pro-avatar-geposeerd/beelden/booth-1200x1200.jpg` | live als eerste beeld op BOOTH | Het enige vierkante avatarbeeld; Daan ja #894, blinde test GESLAAGD (set `click-joints-pro-avatar-booth`). Hoofdbeelden op Jinxxy zijn vierkant (GEZIEN, 2 van 2). Nadeel: de kop is Japans (de regel onderaan is Engels). Zie "Kan" |
+| Hoofdbeeld (cover) | `ontwerp/pro-avatar-geposeerd/beelden/vierkant-en-1200x1200.jpg` | nog nergens (nieuw, #978) | Engelse variant van het BOOTH-vierkant (keuring #977, moet 1): zelfde render en opmaak, kop "Your avatar, in a real pose.", onderschriften "VRoid avatar" en "The figure Pro makes (posed)". Hoofdbeelden op Jinxxy zijn vierkant (GEZIEN, 2 van 2). Pas als cover na blinde test GESLAAGD (set `click-joints-pro-avatar-jinxxy`) en nakeuring; tot dan niet het Japanse BOOTH-vierkant gebruiken maar wachten |
 | 1 | `ontwerp/pro-avatar-geposeerd/beelden/geposeerd-1920x1080.jpg` | 6e cover op Gumroad, Superhive | Engelse kop "Your avatar, in a real pose.", knie 120 graden, ellebogen 130 graden; Daan ja #894, GESLAAGD |
 | 2 | video `avatar-figuur-40s.mp4` (https://dortus.com/avatar/avatar-figuur-40s.mp4, 540x960, 37,8 s, **zonder geluid**, sha256 begint met `fbcaee02bd717c2d`, GEZIEN zo 6 dec 08:26) | dortus.com/avatar/ | Schermopname in Blender 5.3 met Pro 1.2.15 op de sample-avatar. Jinxxy toont mp4 in de galerij (GEZIEN bij Hyroe). **Niet** de YouTube-Short 6-5rpiggTlg gebruiken: die heeft een gemaakte stem (ElevenLabs) en dat past niet bij het AI-meldveld hieronder |
 | 3 | `figuren.jpg` (https://dortus.com/avatar/figuren.jpg, 1080x830) | dortus.com/avatar/ | Avatar naast de figuur uit elkaar, "8 parts, 7 joints, pulled apart"; gekeurd met de pagina (Daan #873) |
@@ -129,6 +129,6 @@ Waarom zo: besluit Thijs 3 dec 15:48 ("wees gewoon eerlijk", waar een site vraag
 3. Openbaar zetten. Controle met curl op de productpagina: titel, prijs 1900, `"generative_ai_disclosure_enabled":true`, category `scripts`, type `blender_addon`, tags. Daarna een regel in `commercie/geplaatst.md`.
 
 ## Kan (niet nodig om te plaatsen)
-- **Engels vierkant hoofdbeeld:** zelfde render en opmaak als `booth-1200x1200.jpg`, maar met de Engelse kop van `geposeerd-1920x1080.jpg` ("Your avatar, in a real pose."). Het opmaakscript `ontwerp/pro-avatar-geposeerd/bron/geposeerd_opmaak.py` maakt beide uit dezelfde render. Werk voor de Beeldmaker plus blinde test; aan de hoofdchat om dat als issue te geven.
+- (Engels vierkant hoofdbeeld: gemaakt in #978, staat nu in deel 3.)
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

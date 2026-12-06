@@ -186,5 +186,33 @@ def booth(W=1200, H=1200, naam="booth-1200x1200.jpg"):
     print("BEELD", pad)
 
 
+def vierkant_en(W=1200, H=1200, naam="vierkant-en-1200x1200.jpg"):
+    """#978: Engelse variant van booth() voor Jinxxy (en elke winkel met een vierkant hoofdbeeld). Zelfde render en
+    opmaak, kop en onderschriften zoals de galerij, alleen de Engelse regel onderaan."""
+    k = H / 1080
+    im = achtergrond(W, H, gx=0.05)
+    links = int(70 * k)
+    im, va, vf = zet_render(im, W, H, k, (int(40 * k), int(330 * k), int(W - 40 * k), int(H - 150 * k)))
+    d = ImageDraw.Draw(im)
+    im.alpha_composite(icoon(int(52 * k)), (links, int(56 * k)))
+    d.text((links + int(68 * k), int(82 * k)), "Click Joints Pro  ·  Add-on for Blender",
+           font=font("Inter.ttf", int(25 * k), "Medium"), fill=ZACHT, anchor="lm")
+    tf = font("Bricolage.ttf", int(84 * k), "Bold")
+    d.text((links, int(132 * k)), "Your avatar,", font=tf, fill=CREME)
+    d.text((links, int(222 * k)), "in a real pose.", font=tf, fill=GOUD)
+    of = font("Inter.ttf", int(26 * k), "Bold")
+    oy = int(H - 112 * k)
+    for v, a in ((va, "VRoid avatar"), (vf, "The figure Pro makes (posed)")):
+        cx = min(max((v[0] + v[2]) / 2, 220 * k), W - 240 * k)
+        d.text((cx, oy), a, font=of, fill=GOUD, anchor="mm")
+    pijl(d, va, vf, k)
+    d.text((W / 2, int(H - 50 * k)), "Free VRoid sample avatar (CC0). Rendered in Blender with the add-on's own joints.",
+           font=font("Inter.ttf", int(21 * k)), fill=(190, 176, 206), anchor="mm")
+    pad = os.path.join(UIT, naam)
+    im.convert("RGB").save(pad, quality=92)
+    print("BEELD", pad)
+
+
 galerij()
 booth()
+vierkant_en()
