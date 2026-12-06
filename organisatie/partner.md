@@ -40,9 +40,9 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Bram | #964 FAQ 'cookie doesn't exist' (#960 af: Pro 1.2.16 LIVE za 23:35 overal; avatarpagina dortus ec04448 noemt 1.2.16) | #824 ma introprijs |
 | Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
 | Regisseur | #954 JA-Short LIVE (eJWIkexKB4w, BOOTH Pro) | |
-| Beeldmaker | #944 productbeeld proef A | |
+| Beeldmaker | #995 Japans vierkant gratis kit voor BOOTH | |
 | Vindbaar | geen (bewust, geen papier) | |
-| Verspreider | #961 af | #904 |
+| Verspreider | #996 9 mails ma 7 dec met gratis kit | |
 | Daan, Lotte | keuringen | |
 | Meter, Roep | dagelijks | |
 
