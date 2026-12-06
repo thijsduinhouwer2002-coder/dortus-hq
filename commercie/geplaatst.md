@@ -343,3 +343,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - zo 6 dec 03:45: FAQ 'cookie doesn't exist' ook op dortus.com/click-cuts/ (dortus 39041e8, live gecheckt met curl).
 - zo 6 dec 04:10: Japanse 1.2.16-zin live op dortus.com/ja/avatar/, JA-gids vroid-figure-3d-print (dortus 183079d) en BOOTH Pro 9296907 (Save to publish), alle drie met curl gecheckt (Daan ja #969).
 - zo 6 dec 05:10: kit-dienst-regel live op dortus.com/ja/avatar/ (dortus a9c409c, Daan ja #972) en BOOTH Pro heup-zin op 2 plekken vervangen (Daan ja #971); curl: oude kogel-zin 0, nieuwe zin 7, testzin 2.
+- zo 6 dec 06:35: Japanse Short als eigen video op dortus.com/ja/avatar/ (dortus 7e1dd56, mp4 200) en Japans blok bovenaan Gumroad kit-dienst yttrsb (curl GEZIEN); Daan/Lotte ja #973 #974 #975.
