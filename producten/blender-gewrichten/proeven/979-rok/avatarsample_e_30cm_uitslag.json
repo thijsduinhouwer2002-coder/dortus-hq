@@ -1,0 +1,23 @@
+{
+ "gewrichten": [
+  "Right elbow · Hinge · 0–135°",
+  "Left knee · Hinge · 0–135°",
+  "Right knee · Hinge · 0–135°",
+  "Neck · Ball · ±20°",
+  "Left shoulder · Ball · ±20°",
+  "Left hip · Hinge · 0–54°",
+  "Right hip · Hinge · 0–60°"
+ ],
+ "overgeslagen": "Left elbow (Another part of the mesh is too close to this limb (for example the other leg), so the joint would cut it too. Pick another spot, or move the parts a little apart first); Right shoulder (no room on this 19 mm bone for a ball joint next to the elbow)",
+ "delen": 8,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "snippers_weg": 1179,
+ "verlies": [],
+ "stl": 8,
+ "fit_test": 20,
+ "seconden": 512,
+ "blender": "5.2.3 LTS"
+}

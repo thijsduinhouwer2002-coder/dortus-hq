@@ -19,10 +19,81 @@ _oud_kopie = [None]
 SNIPPER_DEEL = 0.002
 
 
+# #979 (6 dec, GEZIEN 5.2.3, AvatarSample_D op 300 mm): de rok van een VRoid-avatar is een rij losse panelen stof zonder
+# dikte (Bottoms: 700 vlakken, 662 open randen). De voxel remesh maakte er flarden en sliertjes van onder het lijf, en
+# rafels bij de snede van de heup. Eerst geprobeerd de panelen dikte te geven: dan wordt de rok een dichte schil om de
+# dijen en vinden de heupen geen plek meer (7 van 9, beide dijen in één deel, GEZIEN). Daarom nu: een eiland dat een vel
+# is (dit deel van zijn punten ligt op een open rand) en vrij hangt (het meeste ervan ligt verder dan VEL_AFSTAND van de
+# rest), gaat er vóór de remesh uit. Bijna dichte lichamen zijn geen vel: op D hebben benen, armen en romp 0,17 tot 0,21,
+# schoenen 0,33; rokpanelen, kraag, strik en oogdelen 0,42 tot 1,0. Vellen die op het lijf liggen (kraag, ogen, top)
+# blijven zoals ze waren.
+VEL_RAND = 0.4
+# Afstand tot de rest, als deel van de langste zijde (300 mm hoog in T-houding: ±300 mm breed, dus ±3 mm).
+VEL_AFSTAND = 0.01
+# Een vel hangt vrij als minder dan dit deel van zijn punten dichtbij de rest ligt. Met 0,5 bleven de rokpanelen van D
+# staan (hun bovenkant ligt tegen de heup) en daarmee de flarden (GEZIEN 6 dec); een vel dat echt op het lijf ligt
+# (ogen, top) ligt er bijna helemaal tegenaan.
+VEL_VAST = 0.9
+
+
+def eilanden(bm):
+    """Eilandnummer per punt (index) en het aantal eilanden, verbonden via randen."""
+    bm.verts.index_update()
+    eiland = [-1] * len(bm.verts)
+    n = 0
+    for v in bm.verts:
+        if eiland[v.index] >= 0:
+            continue
+        eiland[v.index] = n
+        stapel = [v]
+        while stapel:
+            x = stapel.pop()
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if eiland[y.index] < 0:
+                    eiland[y.index] = n
+                    stapel.append(y)
+        n += 1
+    return eiland, n
+
+
+def vrije_vellen_weg(bm):
+    """Vellen die vrij hangen (zie VEL_RAND) weghalen. Aantal weggehaalde eilanden."""
+    if not any(e.is_boundary for e in bm.edges):
+        return 0
+    from mathutils.bvhtree import BVHTree
+    eiland, n = eilanden(bm)
+    rand, alle = [0] * n, [0] * n
+    for v in bm.verts:
+        alle[eiland[v.index]] += 1
+        if v.is_boundary:
+            rand[eiland[v.index]] += 1
+    vel = {i for i in range(n) if rand[i] > VEL_RAND * alle[i]}
+    rest = [f for f in bm.faces if eiland[f.verts[0].index] not in vel]
+    if not vel or not rest:
+        return 0
+    co = np.array([v.co for v in bm.verts], dtype=np.float64)
+    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
+    bm.verts.index_update()
+    punten = [tuple(v.co) for v in bm.verts]
+    boom = BVHTree.FromPolygons(punten, [[v.index for v in f.verts] for f in rest])
+    d = lang * VEL_AFSTAND
+    dicht = [0] * n
+    for v in bm.verts:
+        i = eiland[v.index]
+        if i in vel and boom.find_nearest(v.co, d)[0] is not None:
+            dicht[i] += 1
+    weg = {i for i in vel if dicht[i] < VEL_VAST * alle[i]}
+    if weg:
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if eiland[v.index] in weg], context="VERTS")
+    return len(weg)
+
+
 def dicht_gaten(bm):
-    """Naden dichtnaaien en elk overgebleven gat (rand met maar één vlak) dichten met nieuwe driehoeken. Aantal gedichte
-    randen plus samengevoegde punten (0: niets veranderd)."""
+    """Naden dichtnaaien, vrij hangende vellen weghalen en elk overgebleven gat (rand met maar één vlak) dichten met
+    nieuwe driehoeken. Aantal gedichte randen plus samengevoegde punten plus weggehaalde vellen (0: niets veranderd)."""
     naden = naden_dicht(bm)
+    naden += vrije_vellen_weg(bm)
     gaten = [e for e in bm.edges if e.is_boundary]
     if gaten:
         vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
