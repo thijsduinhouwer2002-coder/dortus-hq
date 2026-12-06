@@ -45,3 +45,31 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 2. A9: na "If you'd like to try it" toevoegen "(on your own character, or a client's with their permission)", zoals in A3.
 3. A4: onderwerp zonder modelnaam, bijvoorbeeld `Your rigged base models as printable figures`.
 4. Vlak voor versturen de controle uit de bundel (curl op kit en Pro) gewoon doen; vandaag klopte alles.
+
+---
+
+# Nakeuring Daan, zo 6 dec ±22:55 NL (#998): vervangers A10 tot A12 en de Kan-punten
+
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## Nagekeken (curl, GEZIEN)
+- Sketchfab-API per model: Sleepy Sheep Girl 506 likes, 15.399 weergaven, tag "noai", tekst "making 3D out of my drawing"; Laika 888 likes, "Vrchat avatar commission :3", tag furry; Haiku Fox 87 likes, "VRChat avatar for HaikuFox of his fursona" (DERDEN). Geen van de geciteerde modellen (ook Young lady, New OC, Pringle Fox) staat op leeftijdsgrens.
+- Profielteksten: adres staat bij alle drie waar de bundel zegt (Chavafei "My contact email :", Micrk_V "Email:", Nyxum knop Email op de carrd). Geen adres overgenomen in de repo.
+- Carrd Nyxum: geen "18+", "NSFW", "adult" of "mature" in de tekst; wel "COMMISSION STATUS CLOSED", laatste bericht 2 maart 2023, Twitter-account toen opgeschort. Fur Affinity geeft 403 met curl, dus niet in te zien.
+- Kitpagina 200: "10 parts, 9 joints", "0.20 mm clearance", "did not print this figure ourselves"; download is een directe ZIP, dus "no sign-up" klopt. Pro-pagina: "Press one button and your rigged character becomes a printable, poseable figure", "clearance you set in millimetres".
+- Ontdubbeld: grep -rilF op chavafei, micrk, nyxum, nightshade, sleepy sheep, laika, haiku fox in commercie/, organisatie/archief/, berichten/ buiten deze bundel: 0 treffers.
+- Kan-punten #997: A4 onderwerp zonder "Teen", A6 "your free models", A9 toestemmingszin: alle drie verwerkt. Fashion Figure Base terecht niet gebruikt ("Based on the iconic Kaws character design").
+
+## Per mail
+| Mail | Oordeel | Cijfer | Waarom |
+|---|---|---|---|
+| A10 Chavafei | **ja** | 9 | Beste van de drie: eigen personage van eigen tekening, VRM voor VRChat, en de zorg over dunne haren en rok klopt met wat de kitpagina zelf zegt (rokpanelen en dunne lokken weggelaten). Eerlijk en echt persoonlijk. |
+| A11 Micrk_V | **ja** | 8 | Sterk werk (888 likes, DERDEN), opdrachtmaker plus eigen OC, "with their permission" staat erin. Eenvoudig Engels past. |
+| A12 NyxumNightshade | **ja** | 8 | Opening klopt (carrd noemt Sculpture en VrChat Avatar), geen 18+ gevonden. Zwak: carrd sinds maart 2023 stil en opdrachten dicht, dus kans op antwoord lager (GOK). Geen reden om te blokkeren. |
+
+## Kan (niet nodig)
+1. Alinea 2 en 3 van A9, A11 en A12 zijn bijna woordelijk gelijk ("Here is what that looks like...", "The joints were made with..."). Elke mail heeft wel een eigen opening en eigen zorg, dus geen sjabloon met alleen een andere naam. Volgende bundel: die middenstukken per mail anders schrijven.
+2. Vlak voor versturen de controle uit de bundel (curl op kit en Pro) gewoon doen.
+
+## Uitslag
+Ja voor A10, A11, A12. Ma 7 dec: 11 + 6 + 3 = 20, precies de daggrens (GEZIEN in de bundels).
