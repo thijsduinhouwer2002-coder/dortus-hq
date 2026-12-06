@@ -47,6 +47,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
+- zo 6 dec 11:0x GEVONDEN: **Blendkit Pro staat nog op 1.2.12** (asset-API archiveVersion, GEZIEN), overal elders 1.2.16. Zip met id click_joints_pro klaar: /home/claude/zips/click_joints_pro-1.2.16-blendkit.zip (inhoud 4d7ea01d..., 52 bestanden, uit 1.2.16 GELIJK). Volgende ronde: nieuwe versie uploaden via Blendkit (add-ons-upload-beta / asset-pagina aaa840a4), daarna API controleren. Ook #767: Pro-link op de gratis Blendkit-pagina nog niet geplakt.
 - zo 6 dec 10:3x GEVONDEN: **Click Cuts Lite op Extensions al 1 dec afgewezen** (te weinig functies, reclame, opdringerige vraag om beoordeling; GEZIEN approval-queue). 5 dagen niet gezien. Gratis Click Joints heeft dezelfde beoordeelregel: weg in de volgende gratis versie (Bram #981). Les: Extensions-status elke dag nakijken, mail komt niet bij thijs@dortus.com aan.
 - zo 6 dec 07:0x VERKOOP-STAND (Gumroad Sales, GEZIEN): laatste betaalde verkoop Pro $12 op 3 dec; daarna alleen $0 (5 dec, outreach-code). Outreach Pro 1/15, Outreach Cuts 0/40, intro-codes Pro 1 en Cuts 0. Kit-dienst yttrsb 0. Dus de 20 mails van zo 6 dec hebben nog niets opgeleverd (minder dan 1 dag oud). Elke ronde Sales checken, niet aannemen.
 - za 5 dec 16:50: Click Cuts 1.1.17 overal live (geen Superhive, nog Pending). Spoor B: 5 mails S1 tot S5 klaar (Daan #937), dagquotum 5 dec vol (20/20): zo 6 dec versturen, met K10 eerst; samen met #904 boven 20, dus zo kiezen: K10 + S1-S5 + 14 uit #904 (rest ma).
