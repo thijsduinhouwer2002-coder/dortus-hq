@@ -1,0 +1,62 @@
+# gemaakt: 2026-12-06T09:33:46Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 47629426079 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47629426079
+# commit: 20e394b8 tak main gestart door push
+# mislukte stappen: e2e (4.2.23): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); beeldbericht: Beeldbericht aan Bram (alleen bij een groot of leeg plaatje dat nog niet gemeld is)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan) (laatste 39 van 39 regels) =====
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+mkdir -p "e2e/screenshots/4.2.23"
+timeout 400 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender -b --factory-startup --python e2e/scherm_testkaart.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/kaart_s.log || true
+grep -q "KAART BEELD OK" /tmp/kaart_s.log || { echo "FOUT: plaatje 20 fit test strip"; exit 1; }
+for f in 20-testkaart.png 20d-testkaart-getal.png 20h-testkaart-scharnier.png; do [ -s "e2e/screenshots/4.2.23/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.16
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_kaart_s
+  BLENDER_USER_CONFIG: /tmp/cj_kaart_s/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_kaart_s/extensions
+##[endgroup]
+STATUS Installed "click_joints"
+[cj-kaart-scherm] Blender 4.2.23 LTS
+Info: Joint placed. Good fit. 0.507 s.
+Info: Joint placed. Good fit. 0.495 s.
+Info: Joint placed. Good fit. 0.486 s.
+Info: Joint placed. Good fit. 0.484 s.
+Info: Joint placed. Good fit. 0.485 s.
+Info: Print all five. Use the clearance of the one that turns without wobble.
+Info: Hinge placed. Bends 0° to 115°. 0.561 s.
+Info: Hinge placed. Bends 0° to 115°. 0.541 s.
+Info: Hinge placed. Bends 0° to 115°. 0.52 s.
+Info: Hinge placed. Bends 0° to 115°. 0.523 s.
+Info: Hinge placed. Bends 0° to 115°. 0.561 s.
+Info: Print all five. Use the clearance of the one that turns without wobble.
+[cj-kaart-scherm] knoppen: [{'FINISHED'}, {'FINISHED'}]
+[cj-kaart-scherm] Fit test: 10 delen, getallen ['0.10', '0.15', '0.20', '0.25', '0.30']
+[cj-kaart-scherm] Fit test.001: 10 delen, getallen ['0.10', '0.15', '0.20', '0.25', '0.30']
+[cj-kaart-scherm] midden (127.5, 0.0, 41.3) maat (275.0, 20.0, 82.6)
+[cj-kaart-scherm] camera afstand 461.6 x 0.055..0.942 y 0.297..0.718
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Writing: /tmp/blender.crash.txt
+Segmentation fault (core dumped)
+FOUT: plaatje 20 fit test strip
+##[error]Process completed with exit code 1.
+
+===== beeldbericht / Beeldbericht aan Bram (alleen bij een groot of leeg plaatje dat nog niet gemeld is) (laatste 12 van 12 regels) =====
+##[group]Run mkdir -p /tmp/bv
+mkdir -p /tmp/bv
+bash organisatie/controle/beelden.sh meld blender-gewrichten bram /tmp/bv main
+shell: /usr/bin/bash -e {0}
+env:
+  TOKEN: ***
+##[endgroup]
+blender-gewrichten main f0906cc73624
+Controle omvang: NIET OK.
+  berichten/bram.md: 60136 tekens, grens 60000. Maak het korter (oud naar het archief) en commit opnieuw.
+controle NIET OK, bericht niet geplaatst
+##[error]Process completed with exit code 1.
