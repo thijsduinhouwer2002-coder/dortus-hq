@@ -14,6 +14,23 @@ Write each line from the user's side, at most 5 lines per version.
 - Figure from rig on a VRoid avatar with hair and clothes no longer runs Blender out of memory: on the CC0 AvatarSample_D at 300 mm all 9 joints are placed in Blender 5.2 and 5.3 (in 4.2 LTS one or more joints, like the neck, a shoulder or the hips, can be skipped, with the reason in the list), and the bangs and strands keep their shape. A skirt thinner than the voxel is left out, and the message after Figure from rig now tells you so.
 - Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump: holes are closed first, and if the copy still comes out much smaller than your model, it says so and keeps your model as it was.
 - Make watertight on a large model (like a life-size character) no longer runs Blender out of memory, also in Blender 4.2 LTS: the voxel size grows to fit, and the message says which size it used.
+
+## 0.1.5 (not released yet)
+
+### Changed
+- The line asking for a rating after a Good fit is gone. The panel now ends with "Report a problem" only.
+
+## 0.1.4 (2026-12-03)
+
+### Added
+- Shift + right click on the skin of a limb and click Place joint: the joint now moves to the middle of that limb and lines up with it, also from an angle.
+
+### Changed
+- The Website button in Preferences opens dortus.com/click-joints with a tag that shows the visit came from Blender. Nothing is sent by the add-on itself.
+
+## 0.1.3 (2026-11-30)
+
+### Fixed
 - A knee joint on a figure with separate toes (for example Blender's Human Base Meshes) no longer leaves small loose pieces of the toes in the body part. The whole foot stays with the lower leg.
 
 ## 0.1.2 (2026-11-26)

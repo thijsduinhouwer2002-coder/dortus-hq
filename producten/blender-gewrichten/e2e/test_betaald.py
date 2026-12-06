@@ -163,8 +163,8 @@ def main():
          "plaats" in dir(bpy.ops.click_joints) and hasattr(bpy.types, "CLICK_JOINTS_PT_paneel")
          and hasattr(bpy.types.Scene, "click_joints") and "plaats_scharnier" not in dir(bpy.ops.click_joints))
     gm, bm = sys.modules.get(gratis_mod + ".meld"), sys.modules.get(eigen + ".meld")
-    stap("(b) gratis vraagt om een beoordeling op Blender Extensions (issue 70)",
-         gm is not None and [w for w, _l in gm.BEOORDEEL] == ["Blender Extensions"])
+    stap("(b) gratis vraagt niet om een beoordeling (issue 981)",
+         gm is not None and list(gm.BEOORDEEL) == [])
     stap("(b) betaald uit: zijn winkellinks zijn teruggezet", bm is None or list(bm.BEOORDEEL) == list(bm.BEOORDEEL_GRATIS))
     stap("(b) omhulsel opgeruimd", addon_utils.enable is enable_orig)
     stap("(b) betaald uit: regel van de overname weg (GRATIS_UIT leeg)", betaald.GRATIS_UIT == [], str(betaald.GRATIS_UIT))

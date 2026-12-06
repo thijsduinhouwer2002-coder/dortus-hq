@@ -73,6 +73,8 @@ for n in namen:
 # Opnieuw 1 dec nacht (Bram, Daan #758 kan 1): die grotere voxel wordt nu hooguit 3 keer geprobeerd in plaats van 1 keer. Nergens de betaalde versie.
 # Opnieuw 3 dec (Bram, issue 784, Daan #786 ja): gesloten.py dicht ook bij één mesh eerst de gaten en weigert een kopie die
 # veel kleiner uitvalt ("much smaller", raad uit Daan #786 moet 1); losse punten tellen niet mee in de maat (#786 kan 2). Nergens de betaalde versie.
+# Opnieuw 6 dec (Bram, issue 981): meld.py vraagt in de gratis versie niet meer om een beoordeling (BEOORDEEL_GRATIS leeg);
+# Click Cuts Lite is op extensions.blender.org afgewezen op een "intrusive pop-up asking for rating". Pro vraagt nog wel.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
@@ -86,7 +88,7 @@ GEKEURD = {
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
-    "meld.py": "ed631454af62f2fad9625ebbe6dae8b99efa7f6e0f2e139734384898c83ed714",
+    "meld.py": "a490918652e72adc782c9197c8fd810b41f4d498e9b4c2bbca6ed670c80063cc",
     "paneel.py": "518b9620ac28dafdaa0715e79039301b83ee22f6f56bc7a4908958c8605e7c45",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "bfcd37332fd8edd4e751cf4b44d03925ff66436b66e70c75e32670d735ac6c85",
