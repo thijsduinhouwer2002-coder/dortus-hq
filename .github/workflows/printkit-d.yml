@@ -3,6 +3,8 @@ name: Printkit D 30 cm (gratis kit voor de printfoto-mails, #961)
 # 5 dec 2026, Verspreider (#961): de kit van run D opnieuw (AvatarSample_D, VRoid, CC0 volgens opengameart), 30 cm,
 # met levering/maak_kit.sh en Pro van deze commit, in Blender 5.2.3 LTS. Controle: 10 delen, 9 gewrichten, README zoals
 # proeven/932-kit/voorbeeld_README.txt. Zip en exploded.jpg in release printkit-d-30cm (CC0-avatar, mag openbaar).
+# 6 dec (#986, Verspreider): opnieuw na de schone rok (dc51d0e, Daan #982 kit ja). Nu ook de GRATIS zip met een eigen README
+# (gratis-kit/gratis_readme.py: bron, CC0, geen "reply to our email") en elke STL los, voor Printables, Gumroad gratis en BOOTH.
 # Ronde 2: pakketten zoals de e2e (ronde 1 stopte voor KLAAR). Lokaal al gedraaid op a550660: KLAAR 10 delen, 9 gewrichten, README gelijk, beeld gelijk aan 932-kit (GEZIEN).
 on:
   push:
@@ -49,20 +51,26 @@ jobs:
           mkdir -p /tmp/x && unzip -o -q "$Z" -d /tmp/x
           diff <(sed 's/[0-9.]\+ s\b//' /tmp/x/README.txt) <(sed 's/[0-9.]\+ s\b//' proeven/932-kit/voorbeeld_README.txt) || { echo "FOUT: README anders dan de gekeurde"; exit 1; }
           mkdir -p /tmp/b && cp "$Z" /tmp/b/ && cp /tmp/x/exploded.jpg /tmp/b/AvatarSample_D_30cm_exploded.jpg
-          sha256sum /tmp/b/*
+          python3 gratis-kit/gratis_readme.py /tmp/x/README.txt /tmp/x/README_gratis.txt
+          mkdir -p /tmp/g && cp -r /tmp/x/parts /tmp/x/fit_test /tmp/x/exploded.jpg /tmp/g/ && cp /tmp/x/README_gratis.txt /tmp/g/README.txt
+          (cd /tmp/g && zip -qr /tmp/b/AvatarSample_D_free_poseable_figure_30cm.zip parts fit_test exploded.jpg README.txt)
+          (cd /tmp/g && zip -qr /tmp/b/AvatarSample_D_fit_test.zip fit_test README.txt)
+          for f in /tmp/x/parts/*.stl; do cp "$f" "/tmp/b/AvatarSample_D_$(basename "$f")"; done
+          cp /tmp/x/README_gratis.txt /tmp/b/AvatarSample_D_free_README.txt
+          ls -l /tmp/b/ && sha256sum /tmp/b/*
       - name: In release printkit-d-30cm
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           printf '%s\n' \
-            "Free print kit: the VRoid sample avatar AvatarSample_D (released by VRoid under CC0, https://opengameart.org/content/vroid-studio-cc0-models) as a poseable figure, 30 cm tall, in 10 parts." \
+            "Free print kit: AvatarSample_D, a free VRoid sample avatar from opengameart (CC0, early VRoid Studio alpha, https://opengameart.org/content/vroid-studio-cc0-models), as a poseable figure, 30 cm tall, in 10 parts. Not the same as the sample with that name in VRoid Studio today." \
             "" \
-            "The 9 joints were made with the Blender add-on Click Joints Pro (https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=github&utm_medium=avatar&utm_campaign=printkit-d): hinges at the elbows and knees (0 to 135 degrees) and at the hips (0 to 60 degrees), ball joints at the neck and shoulders (20 degrees each way), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print. The kit has a fit test with clearances from 0.10 to 0.30 mm; print that first. README.txt is in the zip." \
+            "The 9 joints were made with the Blender add-on Click Joints Pro (https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=github&utm_medium=avatar&utm_campaign=printkit-d): hinges at the elbows and knees (0 to 135 degrees) and at the hips (0 to 60 degrees), ball joints at the neck and shoulders (20 degrees each way), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and so were the loose skirt panels with no thickness. We did not print this kit ourselves. The kit has a fit test with clearances from 0.10 to 0.30 mm; print that first. README.txt is in the zip." \
             "" \
-            "Files: AvatarSample_D_print_kit_30cm.zip (STL) and AvatarSample_D_30cm_exploded.jpg (render of the parts in Blender)." > /tmp/notes.md
+            "Files: AvatarSample_D_free_poseable_figure_30cm.zip (all STL files and README, CC0), the same parts one by one (AvatarSample_D_Body_*.stl), AvatarSample_D_fit_test.zip, and AvatarSample_D_30cm_exploded.jpg (render of the parts in Blender). AvatarSample_D_print_kit_30cm.zip is the same kit with the README we send with paid kits." > /tmp/notes.md
           for i in 1 2 3; do
             if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file /tmp/notes.md && break
             else
               gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Print kit: AvatarSample_D, 30 cm, 10 parts" --notes-file /tmp/notes.md --latest=false && break
             fi
