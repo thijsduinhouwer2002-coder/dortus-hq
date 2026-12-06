@@ -206,3 +206,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - za 5 dec 21:24 Verspreider: klaar om te versturen: commercie/outreach/bundel-printfoto-2026-12-05.md, 5 mails (1, 3, 5, 6 en 7; mail 7 nakeuring ja #958). Zelfde voorwaarden: [KITLINK], [FOTOLINK] en ruimte in de daggrens.
 - za 5 dec 22:57 Verspreider: klaar om te versturen, links ingevuld: commercie/outreach/bundel-printfoto-2026-12-05.md, 5 mails (1, 3, 5, 6, 7), kit en beeld in release printkit-d-30cm (#961).
 - zo 6 dec 02:24 Verspreider (#966): klaar om te versturen: commercie/outreach/bundel-2026-12-06.md, P1 tot P3 met de 1.2.16-zin (Daan ja #967), samen met de rest van de bundel 22 mails (20 voor zo 6 dec, P14 en C8 reserve).
+- zo 6 dec 14:55, Daan: beeld gratis kit D gekeurd (ja, #988), klaar om te plaatsen: ontwerp/pro-avatar-kit-d/beelden/kit-d-1920x1080.jpg en kit-d-1200x1200.jpg
