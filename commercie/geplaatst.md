@@ -345,3 +345,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - zo 6 dec 05:10: kit-dienst-regel live op dortus.com/ja/avatar/ (dortus a9c409c, Daan ja #972) en BOOTH Pro heup-zin op 2 plekken vervangen (Daan ja #971); curl: oude kogel-zin 0, nieuwe zin 7, testzin 2.
 - zo 6 dec 06:35: Japanse Short als eigen video op dortus.com/ja/avatar/ (dortus 7e1dd56, mp4 200) en Japans blok bovenaan Gumroad kit-dienst yttrsb (curl GEZIEN); Daan/Lotte ja #973 #974 #975.
 - zo 6 dec 07:59: itch Click Joints Pro tags: miniatures en tool eruit, vrchat en vroid erin (avatar-lijn vindbaar in itch-tagpagina's), curl GEZIEN.
+- zo 6 dec 08:20: Gumroad kit-dienst (yttrsb) had geen tags: nu vroid, vrchat, 3d printing, action figure, vtuber (opgeslagen, herladen GEZIEN). Gumroad Pro had vrchat en vroid al.
