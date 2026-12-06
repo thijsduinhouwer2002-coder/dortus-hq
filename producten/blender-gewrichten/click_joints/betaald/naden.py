@@ -27,7 +27,13 @@ SNIPPER_DEEL = 0.002
 # rest), gaat er vóór de remesh uit. Bijna dichte lichamen zijn geen vel: op D hebben benen, armen en romp 0,17 tot 0,21,
 # schoenen 0,33; rokpanelen, kraag, strik en oogdelen 0,42 tot 1,0. Vellen die op het lijf liggen (kraag, ogen, top)
 # blijven zoals ze waren.
-VEL_RAND = 0.4
+VEL_RAND = 0.75
+# Een klein vel (langste maat onder dit deel van de langste zijde, ±9 mm op 300 mm) mag al vanaf VEL_RAND_KLEIN weg.
+# Waarom twee drempels (GEZIEN 6 dec, 5.2.3, op 300 mm): met alleen 0,4 gingen op E en F ook de schoenzolen (0,50) en de
+# lokken achter op het hoofd (0,69) weg, en op E sloeg daardoor de linkerelleboog over; rokpanelen zitten op 0,81 tot 1,0.
+# Kleine vellen met minder rand zijn het oogvlies voor de ogen (EyeExtra, 0,64, ±6 mm) en losse mondstukjes in het hoofd.
+VEL_RAND_KLEIN = 0.4
+VEL_KLEIN = 0.03
 # Afstand tot de rest, als deel van de langste zijde (300 mm hoog in T-houding: ±300 mm breed, dus ±3 mm).
 VEL_AFSTAND = 0.01
 # Een vel hangt vrij als minder dan dit deel van zijn punten dichtbij de rest ligt. Met 0,5 bleven de rokpanelen van D
@@ -68,12 +74,20 @@ def vrije_vellen_weg(bm):
         alle[eiland[v.index]] += 1
         if v.is_boundary:
             rand[eiland[v.index]] += 1
-    vel = {i for i in range(n) if rand[i] > VEL_RAND * alle[i]}
+    co = np.array([v.co for v in bm.verts], dtype=np.float64)
+    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
+    ei = np.array(eiland)
+    vel = set()
+    for i in range(n):
+        if rand[i] > VEL_RAND * alle[i]:
+            vel.add(i)
+        elif rand[i] > VEL_RAND_KLEIN * alle[i]:
+            c = co[ei == i]
+            if float((c.max(axis=0) - c.min(axis=0)).max()) < VEL_KLEIN * lang:
+                vel.add(i)
     rest = [f for f in bm.faces if eiland[f.verts[0].index] not in vel]
     if not vel or not rest:
         return 0
-    co = np.array([v.co for v in bm.verts], dtype=np.float64)
-    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
     bm.verts.index_update()
     punten = [tuple(v.co) for v in bm.verts]
     boom = BVHTree.FromPolygons(punten, [[v.index for v in f.verts] for f in rest])
