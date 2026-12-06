@@ -1,5 +1,14 @@
 # Stand van de Meter
 
+**zo 6 dec 2026, 08:45 NL, ochtend** (scorebord 07:04 UTC, run 47620573261)
+- Verkopen Pro: vandaag 0 betaald, gisteren 0 betaald. Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec via de profielpagina) en Superhive 1 ($7,22 affiliate 26 nov); bruto Gumroad $31 (GEZIEN, /sales). Click Cuts 0, avatar-kit ($29) 0, CUTS12 0, CYBER25 0 (GEZIEN).
+- Nieuw: Gumroad telt nu 5 bij Pro. De vijfde is za 5 dec een gratis kopie met een outreach-code van 100% (utm mail/avatar), de eerste met `utm_medium=avatar`, maar $0: telt niet als geldmaat van de zet (GEZIEN, /sales).
+- Let op: die 100%-code staat voluit in `organisatie/meten/verkopen.csv` en `organisatie/scorebord.md` (openbare repo), nog 14 van 15 over. Iedereen kan hem gebruiken; het scorebord verbergt 100%-codes wel in de codetabel, niet in de verkopenlijst (GEZIEN).
+- dortus.com zaterdag 64 bezoeken, de beste dag na do 3 dec (62): /avatar/ 24, Click Cuts 9, Click Joints 2; utm youtube-ja-avatar 24 (de Japanse Short); verwijzers bing 8, mail.google.com 5; kliks koop-pro 2 (plek hero), Click Cuts 4 (GEZIEN, Amami). Toch 0 betaalde verkopen.
+- Groeit: TikTok 2.088 (+516, vooral 7715497647259307303 +300 naar 563, nieuwe video 216) (GEZIEN). YouTube: de 7 filmpjes van za samen 3.996 (Your VRoid avatar 1.080, STL poseable 1.088, split model 896, Japanse VRoid 592); oudere +145 (GEZIEN, RSS, uitgerekend). Blender gratis 697 (+30, +235 in 7 dagen) (GEZIEN).
+- Groeit niet: Kit 0, Gumroad gratis 0, Superhive en Blender 0 beoordelingen (GEZIEN).
+- Opvallend: de Japanse VRoid-Short bracht 24 bezoeken naar /avatar/, het meeste verkeer van één link tot nu toe, en 2 kliks op koop-pro met plek hero (die plek staat ook op /avatar/, GOK dat het daar was), maar geen betaalde verkoop met utm_medium=avatar. Het scorebord telt kliks per plek, niet per pagina: eigenschap pagina=avatar meetellen zou dit zeker maken.
+
 **za 5 dec 2026, 08:45 NL, ochtend** (scorebord 07:40 UTC, run 47495166496)
 - Verkopen Pro: vandaag 0, gisteren 0. Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec via de Gumroad-profielpagina) en Superhive 1 ($7,22 affiliate 26 nov), plus 2 makerscopieën (GEZIEN, /sales). Via `utm_medium=avatar` 0, Click Cuts 0, CUTS12 0, CYBER25 0 (GEZIEN).
 - De zet: dortus.com/avatar/ kreeg vannacht tot 08:40 10 van de 12 bezoeken (GEZIEN, Amami; sinds deze run apart gemeten, eerder onder overig). Alle 12 uit de US op een laptop, 0 kliks op koopknoppen: GOK dat een deel eigen keuring of tests met een browser is, want er is nog niets naar /avatar/ gepost.
