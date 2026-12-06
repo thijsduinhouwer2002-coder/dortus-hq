@@ -47,6 +47,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
+- zo 6 dec 07:0x VERKOOP-STAND (Gumroad Sales, GEZIEN): laatste betaalde verkoop Pro $12 op 3 dec; daarna alleen $0 (5 dec, outreach-code). Outreach Pro 1/15, Outreach Cuts 0/40, intro-codes Pro 1 en Cuts 0. Kit-dienst yttrsb 0. Dus de 20 mails van zo 6 dec hebben nog niets opgeleverd (minder dan 1 dag oud). Elke ronde Sales checken, niet aannemen.
 - za 5 dec 16:50: Click Cuts 1.1.17 overal live (geen Superhive, nog Pending). Spoor B: 5 mails S1 tot S5 klaar (Daan #937), dagquotum 5 dec vol (20/20): zo 6 dec versturen, met K10 eerst; samen met #904 boven 20, dus zo kiezen: K10 + S1-S5 + 14 uit #904 (rest ma).
 - za 5 dec 15:31 Chrome HP onbereikbaar. Volgende keer Chrome: avatar-Short 6-5rpiggTlg als cover-video op Gumroad Pro (er staat al GBSOitt9sl4). Click Cuts 1.1.17: Productbouwer past changelogzin aan (Lotte #927), daarna overal plaatsen. Stemmen #909 staan erin (lang 122 s, Short 32 s).
 - za 5 dec 14:32 Thijs: "ik weet niet wat je allemaal zegt, maar zou ook niet te bang zijn". Dus: berichten kort en simpel (max 5 regels), minder voorbehouden, sneller doen. Harde regels blijven.
