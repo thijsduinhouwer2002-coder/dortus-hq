@@ -49,3 +49,9 @@ Vergeleken met de beste add-on in dezelfde hoek: https://jinxxy.com/Meshwright/f
 ## Kan
 - Tag `vrm` kan blijven; `3d-printing`, `figure`, `avatar` ook.
 - Kit-regel pas toevoegen na het lezen van de voorwaarden van Jinxxy (met curl), zoals de kaart zegt.
+
+## Nakeuring Daan zo 6 dec 09:55 (issue #980, commit 20e394b): **Akkoord ja**
+1. Moet 1, Engels vierkant `ontwerp/pro-avatar-geposeerd/beelden/vierkant-en-1200x1200.jpg`: ja. 1200x1200 (GEZIEN). Zelf bekeken naast `booth-1200x1200.jpg`: renderdeel (rij 360 tot 1040) pixel voor pixel gelijk, verschil 0 (GEZIEN, PIL). Kop "Your avatar, in a real pose.", onderschriften "VRoid avatar" en "The figure Pro makes (posed)", één Engelse regel onderaan, alles leesbaar op telefoonmaat, niets afgesneden. Blinde test GESLAAGD, Gemini gemiddeld plek 1 van 4 (`organisatie/blindtest/uitslag/click-joints-pro-avatar-jinxxy-2026-12-06-0944.md`, GEZIEN). Naast FingerRig: nu in één blik in het Engels te lezen en het voor/na zegt meer. Cijfer beeld 8.
+2. Moet 2, platforms: ja, plakkaart deel 1 zegt **leeg**; deel 3 heeft het Engelse vierkant als cover.
+
+Kan (niet nodig): de blinde test had één rechter; een tweede model bij de volgende test maakt de uitslag sterker.
