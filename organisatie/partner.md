@@ -89,4 +89,4 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 - BOOTH: Japanse kopers via BOOTH-zoekwoorden, tags en een Japanse avatarpagina (#902).
 - Wie antwoordt op een mail: vragen om een printfoto of een korte post; dat is bewijs voor de volgende mails.
 - Click Cuts heeft 0 verkopen: welke groep heeft het probleem het hardst (cosplay props, grote beelden, scans)? Daar mails en een zoekpagina op richten.
-- zo 6 dec 19:13 NL: Blender ID is uitgelogd in Chrome van de HP. Daardoor wachten Click Joints 0.1.5 op extensions.blender.org (en mogelijk Blendkit 1.2.16) op inloggen door Thijs. Printables en BOOTH gratis kit: hoofd (9,4 MB) en romp (8,9 MB) passen niet in de Chrome-upload van 3,8 MB; Printables neemt geen link, dus daar is Thijs nodig of een kleinere kit.
+- zo 6 dec 19:13 NL: Blender ID is uitgelogd in Chrome van de HP. Daardoor wachten Click Joints 0.1.5 op extensions.blender.org (en mogelijk Blendkit 1.2.16) op inloggen door Thijs. Gratis kit D: Gumroad en Printables live (19:13, 19:5x), BOOTH nog niet (hoofd en romp als 3MF passen nu wel; BOOTH-upload volgt).
