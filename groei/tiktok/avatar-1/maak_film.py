@@ -11,11 +11,12 @@ B = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'; S = '/usr/share/fonts
 NAVY, GEEL = (19, 33, 58), (255, 214, 10)
 # stukken uit de ruwe opname: (van, tot, snelheid). Tijden in de ruwe mp4 (GEZIEN, beelden zelf bekeken): klik Figure from rig 2,85;
 # delen in kleur en Exploded view tot 7,3; knie tot de stop 7,7 tot 13,5; rood voorbij de stop 13,5 tot 16,4; kleur en pose 16,4 tot 20,63.
-HOOK = (19.1, 20.6, 1.0)          # koude opening: het eindresultaat (gekleurd, in pose), zelfde opname
+HOOK = (19.8, 20.63, 1.0)         # koude opening: het eindresultaat in pose (been op, armen naar voren), zelfde opname; laatste beeld
+HOOKDUUR = 1.5                    # vastgehouden tot 1,5 s (keuring #1097 M2: beeld 0 moet al een pose tonen, geen T-pose)
 STUK = [(1.9, 7.4, 1.0), (7.6, 16.3, 1.5), (16.4, 20.63, 1.0)]
 EIND_DUUR = 2.6
 def filmtijd(v):  # ruwe tijd -> filmtijd (na de hook)
-    t = HOOK[1] - HOOK[0]
+    t = HOOKDUUR
     for a, b, s in STUK:
         if v <= b: return round(t + max(0, v - a) / s, 2)
         t += (b - a) / s
@@ -26,7 +27,7 @@ subs = [("A free VRoid avatar\nin Blender.", 1.5, KLIK),
         ("9 parts and 8 joints,\nmade from her rig.", filmtijd(4.6), filmtijd(7.6)),
         ("The knee stops\nat 135°.", filmtijd(7.6), ROOD),
         ("Push past it: red shows\nwhere parts would hit.", ROOD, KLEUR),
-        ("Give it colour.\nPose it before you print.", KLEUR, EIND)]
+        ("Pose it\nbefore you print.", KLEUR, EIND)]  # #1097 M3: geen "colour", dat zie je niet duidelijk
 def bord(txt, naam, y=430, maat=76):
     im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, maat)
     bb = d.multiline_textbbox((0, 0), txt, font=f, align='center', spacing=14); w, h = bb[2]-bb[0], bb[3]-bb[1]
@@ -58,10 +59,10 @@ inp += ['-loop', '1', '-framerate', '30', '-t', str(EIND_DUUR), '-i', 'tekst/ein
 n = 3 + len(subs)
 fl, delen = '', []
 for j, (a, b, s) in enumerate([HOOK] + STUK):
-    zoom = ',crop=860:1529:130:200,scale=1080:1920:flags=lanczos' if j == 0 else ''  # hook: figuur groter in beeld (zelfde opname)
-    fl += f"[0:v]trim=start={a}:end={b},setpts=(PTS-STARTPTS)/{s},fps=30{zoom},format=yuv420p,setsar=1[s{j}];"; delen.append(f'[s{j}]')
+    zoom = f',crop=860:1529:130:200,scale=1080:1920:flags=lanczos,tpad=stop_mode=clone:stop_duration={HOOKDUUR}' if j == 0 else ''  # hook: figuur groter, laatste beeld vast
+    fl += f"[0:v]trim=start={a}:end={b},setpts=(PTS-STARTPTS)/{s},fps=30{zoom}{',trim=duration='+str(HOOKDUUR) if j == 0 else ''},format=yuv420p,setsar=1[s{j}];"; delen.append(f'[s{j}]')
 fl += f"{''.join(delen)}concat=n={len(delen)}:v=1:a=0[v0];"
-fl += f"[v0][2:v]overlay=0:0:shortest=1[v1];[v1][1:v]overlay=0:0:shortest=1:enable='lt(t,{HOOK[1]-HOOK[0]})'[w0];"
+fl += f"[v0][2:v]overlay=0:0:shortest=1[v1];[v1][1:v]overlay=0:0:shortest=1:enable='lt(t,{HOOKDUUR})'[w0];"
 cur = 'w0'
 for i, (s, a, b) in enumerate(subs):
     fl += f"[{cur}][{3+i}:v]overlay=0:0:shortest=1:enable='between(t,{a},{b})'[w{i+1}];"; cur = f'w{i+1}'
