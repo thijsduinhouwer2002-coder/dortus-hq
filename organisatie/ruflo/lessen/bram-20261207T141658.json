@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261207T141658",
+   "namespace": "dortus",
+   "value": "manifold-3d JS: Manifold.transform wil 16 getallen (4x4 kolom voor kolom); met 12 komt er stil onzin uit. Midden van een doorsnede: CrossSection.offset naar binnen tot leeg (binair zoeken) geeft de grootste ingeschreven cirkel.",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796653018140,
+   "updatedAt": 1796653018140
+  }
+ ]
+}
