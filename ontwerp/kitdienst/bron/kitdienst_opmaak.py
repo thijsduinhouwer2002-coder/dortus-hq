@@ -88,7 +88,7 @@ def namen(d, plek, k, f):
         d.text(((x0 + x1) / 2, y1 + 5 * k), NAAM.get(kort, kort) + ".stl", font=f, fill=ZACHT, anchor="mt")
     if JK.get("vak_fit"):
         x0, y0, x1, y1 = plek(JK["vak_fit"])
-        d.text(((x0 + x1) / 2, y1 + 8 * k), f"fit_test: {FIT} small test pieces, print these first", font=f, fill=GOUD,
+        d.text(((x0 + x1) / 2, y1 + 8 * k), f"fit test strip: {FIT} small pieces, print these first", font=f, fill=GOUD,
                anchor="mt")
         onder = y1 + 8 * k + f.size
     return onder
@@ -174,10 +174,10 @@ def vierkant(W=1200):
     d.text((W / 2, int(190 * k)), "We make the kit.", font=tf, fill=GOUD, anchor="mm")
     d.text((W / 2, int(278 * k)), "Send your .vrm, get printable STL parts and a fit test.", font=inter(int(32 * k)),
            fill=CREME, anchor="mm")
-    pv = kitpaneel(im, k, int(395 * k), int(W - 26 * k), int(735 * k), int(800 * k),
+    pv = kitpaneel(im, k, int(360 * k), int(W - 18 * k), int(742 * k), int(860 * k),
                    f"{DELEN} STL parts, {GEW} joints, fit test", inter(int(24 * k), "Bold"), inter(int(22 * k)),
                    inter(int(13 * k), "Medium"))
-    av = (int(18 * k), int(420 * k), int(375 * k), int(1060 * k))
+    av = (int(10 * k), int(420 * k), int(345 * k), int(1060 * k))
     _p, ba = zet(im, os.path.join(RM, "avatar.png"), JA, av, droog=True)
     im = schaduw(im, ba, k)
     _p, ba = zet(im, os.path.join(RM, "avatar.png"), JA, av)
@@ -185,7 +185,7 @@ def vierkant(W=1200):
     kopje(d, (ba[0] + ba[2]) / 2, int(1098 * k), "YOU SEND", "your .vrm", k, inter(int(24 * k), "Bold"),
           inter(int(23 * k)))
     pijl(d, (ba[0] + ba[2]) / 2 + (ba[2] - ba[0]) * 0.2, pv[0] - 8 * k, ba[1] + (ba[3] - ba[1]) * 0.52, k)
-    d.text((W / 2, int(W - 16 * k)), "Free VRoid sample avatar (CC0). Rendered in Blender, not a photo of a print.",
+    d.text((W / 2, int(W - 16 * k)), "Example: free VRoid sample avatar (CC0). Rendered in Blender, not a photo of a print.",
            font=inter(int(17 * k)), fill=VOETK, anchor="mb")
     return im
 
