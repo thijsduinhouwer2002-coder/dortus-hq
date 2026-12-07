@@ -1,0 +1,114 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "rond": 6.333,
+  "toets N": 7.333,
+  "knop Bambu Lab A1 mini": 8.9,
+  "printer A1": 9.9,
+  "prop gekozen": 11.367,
+  "knop Split to fit": 13.3,
+  "gesplitst": 13.333,
+  "uitslag": 14.033,
+  "delen": 16.033,
+  "dichtbij": 20.467,
+  "toets lokaal": 22.967,
+  "vlak dichtbij": 25.0,
+  "toets terug": 28.367,
+  "pennen": 29.267,
+  "dichtbij eind": 34.033,
+  "knop More settings": 34.833,
+  "knop Make fit test": 37.933,
+  "proef dichtbij": 39.7,
+  "knop Exploded view": 46.467,
+  "uit elkaar": 46.5,
+  "uit elkaar rond": 52.533,
+  "knop Export parts": 56.467,
+  "geexporteerd": 56.5,
+  "eind": 58.5,
+  "einde": 66.5
+ },
+ "kliks": [
+  8.9,
+  9.9,
+  11.233,
+  13.3,
+  22.233,
+  34.833,
+  37.933,
+  46.467,
+  56.467
+ ],
+ "metingen": {
+  "prop_mm": [
+   202.7,
+   49.0,
+   1000.0
+  ],
+  "paneel": [
+   1135,
+   96,
+   441,
+   880
+  ],
+  "weergave": [
+   74,
+   96,
+   1502,
+   880
+  ],
+  "split_echte_s": 0.6,
+  "stukken": 4,
+  "pennen": 3,
+  "status": [
+   "groen",
+   "groen",
+   "groen",
+   "groen"
+  ],
+  "stuk_mm": [
+   [
+    41,
+    25,
+    250
+   ],
+   [
+    49,
+    29,
+    250
+   ],
+   [
+    58,
+    32,
+    250
+   ],
+   [
+    203,
+    49,
+    250
+   ]
+  ],
+  "uitslag": "",
+  "dichtbij": {
+   "stuk": "Piece 04",
+   "as": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "gaten_nummer": 2
+  },
+  "proef": 2,
+  "export": [
+   "dpins_3mm_x1.stl",
+   "dpins_5mm_x2.stl",
+   "piece_01.stl",
+   "piece_02.stl",
+   "piece_03.stl",
+   "piece_04.stl"
+  ]
+ },
+ "vangnet": [],
+ "echt": true,
+ "laat": []
+}

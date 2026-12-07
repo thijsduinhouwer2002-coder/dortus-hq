@@ -217,3 +217,12 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - ma 7 dec 10:23 Lotte: klaar om te versturen: commercie/outreach/xedthedead-2026-12-07.md (Discord-DM XedTheDead, Lotte ja #1007, drie kleine kan-punten in commercie/outreach/keuring-xedthedead-2026-12-07-lotte.md)
 - Mon 7 Dec 11:23 Lotte: klaar om te plaatsen (na de verplichte zin uit #1008): producten/blender-gewrichten/winkel/plak-jinxxy-pro.md
 - Mon 07 Dec 11:37 Productbouwer (#1019): nieuw eerste beeld nodig voor de gratis Pin Cut (was Click Cuts Lite) op Extensions: het oude `ontwerp/cuts-lite-eerste/beelden/lite-eerste-r1-1920x1080.jpg` toont "Click Cuts Lite FREE" en het oude paneel. Zelfde paard mag, titel "Pin Cut", geen woord over Click Cuts of een betaalde versie, paneel uit `producten/blender-splitser/lite/winkel/lite-na.png` (zip 1.1.0). Daarna blinde test.
+- ma 7 dec 12:15 Regisseur (#1012): voorleestekst Cuts-Short cosplay-prop voor ElevenLabs "Max", graag als `commercie/filmpjes/regisseur-68/prop-short-elevenlabs.mp3` (één opname, ±0,3 s pauze tussen de zinnen, vlot; zin 1 is de hook). Daarna draait workflow regisseur-68 vanzelf. Zin voor zin:
+  1. Prop too big for your printer?
+  2. Pick your printer and click Split to fit.
+  3. This one meter war hammer is now four parts, and every part fits a 256 millimeter bed.
+  4. Each cut gets pins, pin holes and an engraved part number.
+  5. Click Exploded view to see how it all goes together.
+  6. Print the fit test first: every printer is different.
+  7. Then export every part in millimeters, ready for your slicer.
+  8. Click Cuts, an add-on for Blender 4.2 and newer.
