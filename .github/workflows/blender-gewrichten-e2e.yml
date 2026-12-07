@@ -39,7 +39,7 @@ jobs:
       - name: Systeempakketten (Xvfb en software-OpenGL)
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip imagemagick xdotool
+          sudo apt-get install -y -q xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip imagemagick xdotool python3-numpy python3-pytest
       - name: Blender ${{ matrix.blender }} ophalen
         run: |
           V="${{ matrix.blender }}"; KORT="${V%.*}"
@@ -116,6 +116,7 @@ jobs:
           bash e2e/maak_zip.sh betaald
           python3 -I e2e/toets_zips.py /tmp/click_joints.zip /tmp/click_joints_betaald.zip
           python3 -I e2e/toets_namen.py  # #526: naamregels van Figure from rig zonder Blender
+          python3 -m pytest -q kern/tests  # #1018: kern zonder Blender (test_pro_gelijk vraagt bpy, hier overgeslagen)
           /tmp/blender/blender --command extension validate /tmp/click_joints_betaald.zip
           /tmp/blender/blender -b --factory-startup --python e2e/test_betaald.py -- /tmp/click_joints_betaald.zip /tmp/click_joints.zip
           # De betaalde zip hoort NIET bij de schermen (die gaan openbaar naar de tak schermen): eigen map en eigen

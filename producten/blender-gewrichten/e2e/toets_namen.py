@@ -1,12 +1,11 @@
 """Naamregels van "Figure from rig" zonder Blender (#526 en #542, 29 nov; hele MPFB-skeletten #625, 30 nov).
 
-Leest het deel van click_joints/betaald/rig.py boven de operator (dat deel gebruikt geen bpy) met een lege
-mathutils, en toetst herken() op alle botnamen uit VERWACHT. toetsen_rig.py toetst dezelfde lijst in Blender.
+Toetst herken() uit kern/botten.py (sinds #1018 de bron van de naamregels in rig.py, zonder Blender) op alle botnamen
+uit VERWACHT. toetsen_rig.py toetst dezelfde lijst in Blender.
 Gebruik: python3 -I e2e/toets_namen.py   (exit 1 bij een fout)
 """
 import os
 import sys
-import types
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 RIG = os.path.join(HIER, "..", "click_joints", "betaald", "rig.py")
@@ -100,14 +99,15 @@ NAAM = {"mixamorig3:LeftLeg": "Left knee", "mixamorig12:RightUpLeg": "Right hip"
 
 
 def laad():
+    """Sinds #1018 staan de naamregels in kern/botten.py (rig.py haalt ze daar vandaan). Eerst nagaan dat rig.py ze
+    echt uit de kern haalt, dan de kern zelf laden (alleen numpy, geen Blender)."""
     src = open(RIG, encoding="utf-8").read()
-    src = src.split("# ---------- Operator", 1)[0]
-    mu = types.ModuleType("mathutils")
-    mu.Matrix = mu.Vector = object
-    sys.modules.setdefault("mathutils", mu)
-    m = {"__name__": "rig_namen"}
-    exec(compile(src, RIG, "exec"), m)
-    return m
+    if "from ..kern.botten import" not in src:
+        print("[cj-namen] FOUT rig.py haalt de naamregels niet uit kern/botten.py")
+        sys.exit(1)
+    sys.path.insert(0, os.path.join(HIER, ".."))
+    from kern import botten
+    return vars(botten)
 
 
 def toets(herken, knie_kanten, uit=print):
