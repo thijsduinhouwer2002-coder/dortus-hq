@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "47822331177"}, "van": "beeldmaker", "waarom": "log van blinde test kitdienst zonder uitslag lezen"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "47822331177"
+  },
+  "van": "beeldmaker",
+  "waarom": "log van blinde test kitdienst zonder uitslag lezen",
+  "uitslag": {
+    "run_id": 47824592258,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47824592258",
+    "gestart": "2026-12-07T12:52:43Z"
+  }
+}
