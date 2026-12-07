@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261207T171242",
+   "namespace": "dortus",
+   "value": "three.js op Manifold-mesh: computeVertexNormals maakt rechte vormen gesmolten (gedeelde hoekpunten); gebruik toCreasedNormals(g, Math.PI/6) uit three/addons/utils/BufferGeometryUtils.js voor scherpe randen",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796663562356,
+   "updatedAt": 1796663562356
+  }
+ ]
+}
