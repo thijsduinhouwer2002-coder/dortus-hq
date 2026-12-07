@@ -1,0 +1,75 @@
+{
+ "model": "Sword, made by Dortus in ontwerp/cuts-prop/bron/zwaard.py",
+ "maat_mm": [
+  237.1,
+  64.0,
+  1030.0
+ ],
+ "printer": "A1",
+ "materiaal": "PLA",
+ "pen_mm": 5.0,
+ "speling_mm": 0.2,
+ "split": [
+  "FINISHED"
+ ],
+ "export": [
+  "FINISHED"
+ ],
+ "stukken": [
+  {
+   "nr": 1,
+   "status": "groen",
+   "maat_mm": [
+    64.0,
+    64.0,
+    206.0
+   ]
+  },
+  {
+   "nr": 2,
+   "status": "groen",
+   "maat_mm": [
+    41.6,
+    206.0,
+    237.1
+   ]
+  },
+  {
+   "nr": 3,
+   "status": "groen",
+   "maat_mm": [
+    12.0,
+    52.0,
+    206.0
+   ]
+  },
+  {
+   "nr": 4,
+   "status": "groen",
+   "maat_mm": [
+    12.0,
+    49.4,
+    206.0
+   ]
+  },
+  {
+   "nr": 5,
+   "status": "groen",
+   "maat_mm": [
+    12.0,
+    46.7,
+    206.0
+   ]
+  }
+ ],
+ "bestanden": [
+  "dpins_5mm_x3.stl",
+  "piece_01.stl",
+  "piece_02.stl",
+  "piece_03.stl",
+  "piece_04.stl",
+  "piece_05.stl",
+  "pins_5mm_x2.stl"
+ ],
+ "blender": "5.3.0"
+}
