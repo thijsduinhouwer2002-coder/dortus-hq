@@ -2,6 +2,7 @@
 # (release regisseur-69-proef, opname-ruw.mp4: Blender 5.3 met interface onder Xvfb, Click Joints Pro 1.2.16 van main, AvatarSample_D CC0,
 # echte muis, 30 bps; metingen in film.json: 8 gewrichten, 9 delen, knie stop 135,2, rood tot 150, pose 0 botsingen).
 # Stille film 1080x1920 op 30 bps: hook als vraag in 1,5 s, grote ondertitels, eindbeeld dortus.com/avatar. Stem (ElevenLabs) komt er later onder.
+# Versie 2 (#1135): tijden op de stem van Max, film ±25,6 s.
 # Gebruik: python3 maak_film.py <map met opname-ruw.mp4>      (uitvoer in de map van dit script)
 import subprocess, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -11,23 +12,27 @@ B = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'; S = '/usr/share/fonts
 NAVY, GEEL = (19, 33, 58), (255, 214, 10)
 # stukken uit de ruwe opname: (van, tot, snelheid). Tijden in de ruwe mp4 (GEZIEN, beelden zelf bekeken): klik Figure from rig 2,85;
 # delen in kleur en Exploded view tot 7,3; knie tot de stop 7,7 tot 13,5; rood voorbij de stop 13,5 tot 16,4; kleur en pose 16,4 tot 20,63.
-HOOK = (19.8, 20.63, 1.0)         # koude opening: het eindresultaat in pose (been op, armen naar voren), zelfde opname; laatste beeld
-HOOKDUUR = 1.5                    # vastgehouden tot 1,5 s (keuring #1097 M2: beeld 0 moet al een pose tonen, geen T-pose)
-STUK = [(1.9, 7.4, 1.0), (7.6, 16.3, 1.5), (16.4, 20.63, 1.0)]
-EIND_DUUR = 2.6
-def filmtijd(v):  # ruwe tijd -> filmtijd (na de hook)
-    t = HOOKDUUR
-    for a, b, s in STUK:
-        if v <= b: return round(t + max(0, v - a) / s, 2)
-        t += (b - a) / s
-    return round(t, 2)
-KLIK, ROOD, KLEUR, EIND = filmtijd(2.75), filmtijd(13.5), filmtijd(16.4), filmtijd(20.63)
-subs = [("A free VRoid avatar\nin Blender.", 1.5, KLIK),
-        ("One click:\nFigure from rig.", KLIK, filmtijd(4.6)),
-        ("9 parts and 8 joints,\nmade from her rig.", filmtijd(4.6), filmtijd(7.6)),
-        ("The knee stops\nat 135°.", filmtijd(7.6), ROOD),
-        ("Push past it: red shows\nwhere parts would hit.", ROOD, KLEUR),
-        ("Pose it\nbefore you print.", KLEUR, EIND)]  # #1097 M3: geen "colour", dat zie je niet duidelijk
+# Versie 2 (#1135): film op de stem van Max (stem-elevenlabs.mp3, 24,8 s). Zinnen in de stem (GEZIEN, silencedetect -35 dB):
+# 1 0,0-2,3 | 2 2,9-6,0 | 3 6,6-8,4 | 4 8,9-11,7 | 5 12,4-14,8 | 6 15,3-18,1 | 7 18,8-20,2 | 8 20,7-24,5. Elk stuk duurt tot de volgende zin.
+# Stukken: (van, tot, filmduur, vasthouden vooraf, inzoomen). Snelheid = (tot - van) / (filmduur - vasthouden).
+HOOK = (19.8, 20.63, 2.9, 0, False)  # pose als eerste beeld (keuring #1097 M2), half zo snel, laatste beeld vast tot 2,9 s
+STUK = [(1.9, 2.75, 3.7, 2.85, True),   # zin 2: avatar in Blender, langzaam inzoomen, muis naar Figure from rig
+        (2.75, 4.6, 2.34, 0, False),    # zin 3: de klik (ruw 2,75) valt op 6,6 s
+        (4.6, 7.4, 3.42, 0, False),     # zin 4: delen in kleur, Exploded view
+        (7.6, 13.5, 2.91, 0, False),    # zin 5: knie tot de stop
+        (13.5, 16.3, 3.48, 0, False),   # zin 6: rood voorbij de stop
+        (16.4, 20.63, 3.25, 0, False)]  # zin 7 en begin zin 8: kleur en pose
+HOOKDUUR = HOOK[2]
+EIND_DUUR = 3.6                         # zin 8 "dortus dot com slash avatar" valt op het eindbeeld
+grens = [HOOKDUUR]
+for st in STUK: grens.append(round(grens[-1] + st[2], 2))
+KLIK, EIND = grens[1], grens[-1]
+subs = [("A free VRoid avatar\nin Blender.", grens[0], grens[1]),
+        ("One click:\nFigure from rig.", grens[1], grens[2]),
+        ("9 parts and 8 joints,\nmade from her rig.", grens[2], grens[3]),
+        ("The knee stops\nat 135°.", grens[3], grens[4]),
+        ("Push past it: red shows\nwhere parts would hit.", grens[4], grens[5]),
+        ("Pose it\nbefore you print.", grens[5], grens[6])]  # #1097 M3: geen "colour"
 def bord(txt, naam, y=430, maat=76):
     im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, maat)
     bb = d.multiline_textbbox((0, 0), txt, font=f, align='center', spacing=14); w, h = bb[2]-bb[0], bb[3]-bb[1]
@@ -58,9 +63,13 @@ for i in range(len(subs)): inp += ['-loop', '1', '-t', '30', '-i', f'tekst/sub{i
 inp += ['-loop', '1', '-framerate', '30', '-t', str(EIND_DUUR), '-i', 'tekst/eind.png']
 n = 3 + len(subs)
 fl, delen = '', []
-for j, (a, b, s) in enumerate([HOOK] + STUK):
-    zoom = f',crop=860:1529:130:200,scale=1080:1920:flags=lanczos,tpad=stop_mode=clone:stop_duration={HOOKDUUR}' if j == 0 else ''  # hook: figuur groter, laatste beeld vast
-    fl += f"[0:v]trim=start={a}:end={b},setpts=(PTS-STARTPTS)/{s},fps=30{zoom}{',trim=duration='+str(HOOKDUUR) if j == 0 else ''},format=yuv420p,setsar=1[s{j}];"; delen.append(f'[s{j}]')
+for j, (a, b, duur, vast, zoom) in enumerate([HOOK] + STUK):
+    if j == 0:  # hook: figuur groter, half zo snel, laatste beeld vast
+        sp = 0.5; extra = f',crop=860:1529:130:200,scale=1080:1920:flags=lanczos,tpad=stop_mode=clone:stop_duration={duur}'
+    else:
+        sp = (b - a) / (duur - vast); extra = f',tpad=start_mode=clone:start_duration={vast}' if vast else ''
+        if zoom: extra += ",zoompan=z='1+0.12*on/" + str(int(duur*30)) + "':x='340-340/zoom':y='900-900/zoom':d=1:s=1080x1920:fps=30"
+    fl += f"[0:v]trim=start={a}:end={b},setpts=(PTS-STARTPTS)/{sp},fps=30{extra},trim=duration={duur},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[s{j}];"; delen.append(f'[s{j}]')
 fl += f"{''.join(delen)}concat=n={len(delen)}:v=1:a=0[v0];"
 fl += f"[v0][2:v]overlay=0:0:shortest=1[v1];[v1][1:v]overlay=0:0:shortest=1:enable='lt(t,{HOOKDUUR})'[w0];"
 cur = 'w0'
@@ -70,4 +79,4 @@ fl += f"[{n}:v]fps=30,format=yuv420p,setsar=1[e];[{cur}]setsar=1[m];[m][e]concat
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', fl, '-map', '[uit]', '-an', '-r', '30', '-c:v', 'libx264',
                 '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'film-stil.mp4'], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'film-stil.mp4', '-frames:v', '1', 'eerste-beeld.png'], check=True)
-print('klik', KLIK, 'rood', ROOD, 'kleur', KLEUR, 'eind', EIND, 'totaal', EIND + EIND_DUUR)
+print('grenzen', grens, 'totaal', round(EIND + EIND_DUUR, 2))

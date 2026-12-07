@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261207T235129",
+   "namespace": "dortus",
+   "value": "ffmpeg: stille film op een ElevenLabs-stem leggen: eerst ffmpeg -af silencedetect=n=-35dB:d=0.25 op de mp3 voor de zinsgrenzen, dan per stuk opname een vaste filmduur geven (snelheid = ruwe lengte / duur, tpad start_mode=clone om vooraf vast te houden, zoompan z='1+0.12*on/N' d=1 tegen een stilstaand beeld) zodat elke ondertitel op zijn zin begint",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796687489340,
+   "updatedAt": 1796687489340
+  }
+ ]
+}
