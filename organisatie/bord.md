@@ -2,6 +2,9 @@
 
 **Eén doel: geld.** Producten: Click Cuts plus Split Pro, Click Joints Pro (avatar Japans voorop), Print Doctor; Dummy 13 en de generator als gratis trechter. De rest staat in `organisatie/vriezer.md`. Oud bord: `organisatie/archief/bord-tot-2026-12-04.md`.
 
+## Voorrang (gaat voor je laagste open issue; hoofdchat zet en haalt weg)
+- **Webtool:** Split Pro, prijs **$19 eenmalig** (Thijs 7 dec ±19:55). Betaalde laag op dortus.com/tools/split, ontgrendelen met een Gumroad-licentiecode; eerst het Gumroad-product klaarzetten als concept (plakkaart voor de hoofdchat), dan de code. Klaar als: werkt op dortus.com met een testcode, gekeurd.
+
 ## Koers vanaf ma 7 dec 19:20: opschalen met de goede dingen (Thijs; hoofdchat is nu de sessie op de HP)
 Plan en bewijs: `organisatie/ruflo/opschaalplan-2026-12-07.md`. Opschalen gebeurt binnen de teams: meer makers en Shorts waar het verkoopt. **Elke week één tabel: verkopen en geld per product per meetlink, kliks per Short.** Een team dat na 3 weken (ma 28 dec) 0 verkopen heeft, levert zijn agents in bij het team dat wel verkoopt.
 
