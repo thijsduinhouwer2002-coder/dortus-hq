@@ -1,3 +1,4 @@
+- **Click Cuts-Shorts, elke dag minstens één (opschaalplan 7 dec):** korte vraag als titel ('Too big for your printer?'), echte opname, eindbeeld dortus.com/tools/split met utm. CatPin verkocht 153 keer in 14 dagen met 1 tot 4 Shorts per dag (GEZIEN 7 dec). Wissel helm, prop, beeld, terrein.
 - Japanse Short voor de kitdienst (BOOTH en YouTube JP): 'Blenderなしでアバターをフィギュアに', zelfde opname als #1021 met Japanse ondertitels (de Japanse VRoid-Short gaf 4,1% van de kijkers een bezoek aan /avatar/, de Engelse 0,45%: negen keer minder, GEZIEN organisatie/meten/wat-werkt.md week 30 nov tot 6 dec).
 - Short avatar-lijn: 'Which joints does your avatar get?' Eerlijk: 9 van 9 op D, waarom E en F 8 van 9 (te dunne schouder), met de lijst uit het paneel. Eindbeeld dortus.com/avatar/ met utm_medium=avatar.
 - Japanse Short voor Click Cuts (BOOTH), zelfde opname als de prop-Short met Japanse ondertitels.

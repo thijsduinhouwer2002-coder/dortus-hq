@@ -1,10 +1,21 @@
 # Bord Dortus 2.0 (sinds vr 4 dec 2026)
 
-**Eén doel: geld.** Alleen Click Joints Pro en Click Cuts; de rest staat in `organisatie/vriezer.md`. Oud bord: `organisatie/archief/bord-tot-2026-12-04.md`.
+**Eén doel: geld.** Producten: Click Cuts plus Split Pro, Click Joints Pro (avatar Japans voorop), Print Doctor; Dummy 13 en de generator als gratis trechter. De rest staat in `organisatie/vriezer.md`. Oud bord: `organisatie/archief/bord-tot-2026-12-04.md`.
 
-## Verdeling (Thijs 4 dec 21:12): 75% avatar-lijn, 25% Pro en Click Cuts (alleen add-on beter en marketing, geen bundel)
+## Koers vanaf ma 7 dec 19:20: opschalen met de goede dingen (Thijs; hoofdchat is nu de sessie op de HP)
+Plan en bewijs: `organisatie/ruflo/opschaalplan-2026-12-07.md`. Opschalen gebeurt binnen de teams: meer makers en Shorts waar het verkoopt. **Elke week één tabel: verkopen en geld per product per meetlink, kliks per Short.** Een team dat na 3 weken (ma 28 dec) 0 verkopen heeft, levert zijn agents in bij het team dat wel verkoopt.
 
-## De zet van deze week: avatar-lijn live, uiterlijk di 8 dec
+| Team | Wie | Eerste werk (bovenaan de voorraad) | Maat |
+|---|---|---|---|
+| Knippen: Click Cuts plus Split Pro | Productbouwer, Webtool, Regisseur (Shorts knippen, elke dag), Groei (TikTok knippen) | Split Pro als betaalde laag op /tools/split (prijs eerst aan Thijs); Click Cuts elke week een update | wk 1 (t/m zo 13 dec): eerste betaalde Click Cuts of Split Pro; wk 2 (t/m zo 20 dec): 5 samen (GOK als doel) |
+| Avatar Japans | Bram (beeldjes-modus, kit eigen VRoid), Regisseur (Japanse kitdienst-Short), Beeldmaker (JP-beelden BOOTH) | beeldjes-modus; /avatar/ met de dienst voorop | wk 1: eerste betaalde kit of bestelling via `utm_medium=avatar` |
+| Print Doctor (nieuw) | Productbouwer tot er een eigen bouwer is | gratis basis voor Extensions, Pro op Gumroad | gratis versie ingediend uiterlijk ma 21 dec |
+| Trechters uit de vriezer | Vindbaar | Dummy 13 en generator klaar voor MakerWorld en Printables | live binnen 2 dagen na de eerste printfoto |
+| Bewijs | Thijs (printer), Verspreider (foto-vraag) | proefstrip, één figuur, één gesneden helm | eerste foto of film van een gewricht dat klikt |
+| Doorstroming | Daan en Lotte keuren; makers zetten pagina's op dortus.com zelf live | geen werk ouder dan 24 uur tussen gekeurd en live | stapel "klaar om te plaatsen" elke dag leeg |
+
+## Vorige zet (tot ma 7 dec): avatar-lijn live, uiterlijk di 8 dec
+
 **Maat:** eerste verkoop via `utm_medium=avatar` (Gumroad > Analytics > Links). Bewijs: `producten/blender-gewrichten/proeven/vroid-avatarsample-d.md` (7 van 9 gewrichten op VRoid-avatars van 30 cm, GEZIEN).
 
 | # | Wat | Wie | Issue | Stand |

@@ -13,7 +13,7 @@ Alleen **Click Joints Pro** (`producten/blender-gewrichten`, met de gratis Click
 | reddit-hat-tower | Reddit-spel | proef |
 | tiktok-boekhouding, tiktok-shop-basis | TikTok-ideeën | idee |
 | blender-product-2, blender-proef | derde Blender-add-on, proeven | onderzoek |
-| makerworld-gewrichten | generator voor MakerWorld (hoort bij Click Joints) | wacht op echte printfoto's; mag terug als zet |
-| dummy13-gewrichten | gewrichtenset Dummy 13 (hoort bij Click Joints) | mag terug als zet |
+| makerworld-gewrichten | generator voor MakerWorld (hoort bij Click Joints) | **ontdooid 7 dec 19:20** (Thijs): gratis trechter naar Pro, plaatsen zodra er een echte printfoto is |
+| dummy13-gewrichten | gewrichtenset Dummy 13 (hoort bij Click Joints) | **ontdooid 7 dec 19:20** (Thijs): gratis trechter naar Pro op MakerWorld en Printables |
 
 De sites en pagina's van bevroren producten op dortus.com blijven staan.

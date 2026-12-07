@@ -1,3 +1,4 @@
+- **Beeldjes-modus in Pro (opschaalplan 7 dec):** een avatar of figuur in pose wordt één dicht beeldje met voet en magneetgat, printklaar. Waarom: hangt niet af van het bewijs dat gewrichten klikken, Pose to Print ($24) laat vraag zien, en het past bij de Japanse avatarkopers. Eerst op AvatarSample_D (CC0), dan in de e2e-toets.
 - Avatar F op 40 cm opnieuw door maak_kit.sh (leverregel Daan #942: eerst groter proberen als nek en schouder wegvallen); uitslag in proeven/, zodat de kitdienst weet wat hij een koper van zo'n avatar kan beloven.
 - Figure from rig op VRChat-FBX met CATS-botnamen (Hips, Left leg, Left knee, Left elbow) en Unity-humanoid-namen: eigen testrig, toets in e2e, zodat de kitdienst ook niet-VRoid-avatars aankan.
 - Fusion-add-in verkennen: booleans in de Fusion-API, hoe de Autodesk App Store werkt (curl), plan van hooguit 1 pagina.

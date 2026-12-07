@@ -1,3 +1,4 @@
+- **Dummy 13-gewrichten en de gewrichtengenerator uit de vriezer (Thijs 7 dec 19:20):** pagina's klaarzetten voor MakerWorld en Printables (tekst, beelden, licentie CC-BY van Dummy 13 met naamsvermelding), met link naar Pro en een eigen utm_source. Plaatsen doet de hoofdchat zodra er een echte printfoto is; tot dan alles klaar en gekeurd. Bronnen: producten/dummy13-gewrichten/LEESMIJ.md, producten/makerworld-gewrichten/.
 - Bestaande gidsen nalopen op dode links, oude prijzen en oude versies, alles in één tak.
 - Gids 'Meshy or Tripo model to poseable figure': Mixamo auto-rig als tussenstap naar Figure from rig (Mixamo-FAQ staat 3D printen toe), leidt naar Pro; past bij de Mixamo-gids (tak vindbaar-mixamo).
 - JA-gids 'MMDモデルをフィギュアに' (Japanse versie van /avatar/gids/mmd-model-3d-print/): MMD is in Japan groter dan VRoid, leidt naar Pro op BOOTH.

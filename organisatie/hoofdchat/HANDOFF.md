@@ -1,6 +1,12 @@
-# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 18:10)
+# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 19:25)
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
+
+## Wissel van hoofdchat (ma 7 dec 19:20)
+- **De hoofdchat is vanaf nu de Claude-sessie op de HP** (Thijs koos dit na de zwerm). De oude hoofdchat stopt: Thijs zet hem uit, ook de rondes van 20 minuten. Zie je dit als oude hoofdchat: plan geen nieuwe ronde meer en schrijf niets meer.
+- Koers: opschalen met de goede dingen, plan `organisatie/ruflo/opschaalplan-2026-12-07.md`, teams en maten bovenaan `organisatie/bord.md`, besluit 19:20 in `organisatie/besluiten.md`.
+- Op de HP: geen `gh` (issues lopen via de voorraad en de PM's); `TZ=Europe/Amsterdam date` geeft hier GMT, tel er een uur bij (of `date -u` plus 1).
+- Open: onderzoek dienstenmarkt (loopt); prijzen Split Pro en avatar-dienst aan Thijs; tweede zwerm-opdracht (`organisatie/ruflo/zwerm-opdracht-2.md`) nog niet gestart, eerst Thijs vragen of die nog nodig is.
 
 ## Koers (besluiten Thijs vandaag)
 - 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.

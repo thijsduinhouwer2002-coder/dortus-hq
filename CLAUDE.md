@@ -3,8 +3,8 @@
 Dortus is het bedrijf van Thijs. Een kleine ploeg Claudes bouwt en verkoopt Blender-add-ons. **Eén doel: geld.** Elke handeling moet binnen weken verkoop dichterbij brengen. Wat dat niet doet, laat je.
 
 ## De drie regels die alles sturen
-1. **Focus.** We zetten alleen in op **Click Joints Pro** (met de avatar-lijn: VRoid/VRChat-avatar naar beweegbare printfiguur) en **Click Cuts**. Alle andere producten staan in de vriezer (`organisatie/vriezer.md`): niet aan werken, geen issues voor maken.
-2. **Eén zet per week.** De hoofdchat kiest elke week één grote zet met een deadline en een geldmaat (nu: de avatar-lijn live uiterlijk di 8 dec, maat: eerste verkoop via `utm_medium=avatar`). Staat bovenaan `organisatie/bord.md`. Werk dat niet aan de zet of aan lopende verkoop bijdraagt, doe je niet.
+1. **Focus.** We zetten in op **Click Cuts plus Split Pro** (knippen, de grootste bewezen vraag), **Click Joints Pro** (met de avatar-lijn, Japans voorop) en **Print Doctor** (nieuw, besluit Thijs 7 dec 19:20). Dummy 13-gewrichten en de MakerWorld-generator mogen terug als gratis trechter naar Pro. Alle andere producten staan in de vriezer (`organisatie/vriezer.md`): niet aan werken, geen issues voor maken.
+2. **Eén zet per week.** De hoofdchat kiest elke week één grote zet met een deadline en een geldmaat (nu: het opschaalplan, zie bord; maat per team: verkopen per product per meetlink). Staat bovenaan `organisatie/bord.md`. Werk dat niet aan de zet of aan lopende verkoop bijdraagt, doe je niet.
 3. **Product, geen papier.** Een run telt alleen als een klant iets nieuws ziet of kan kopen (code, beeld, film, winkeltekst, iets live). Geen verslagen, logboeken of berichten om bezig te lijken.
 
 ## Starten
@@ -18,7 +18,7 @@ Dortus is het bedrijf van Thijs. Een kleine ploeg Claudes bouwt en verkoopt Blen
 - **Snelheid boven ronde na ronde.** Doe je taak in één run af als het kan. Kun je verder zonder te wachten (bijvoorbeeld zelf testen in Blender), doe dat.
 - **Keuren blijft, maar snel:** wat een klant ziet, keurt een ander (Daan, skill `keuren`), één keuring en hooguit één nakeuring. Beeld dat een klant als eerste ziet, gaat door de blinde test (`organisatie/blindtest/LEESMIJ.md`).
 - **Melden:** iets gekeurd en klaar om online te gaan: één regel onderaan `berichten/hoofdchat.md` met "klaar om te plaatsen" en het pad. Verder geen berichten.
-- **Plaatsen** doet alleen de hoofdchat (en Roep via Metricool voor TikTok). Andere agents plaatsen nooit zelf.
+- **Plaatsen** doet de hoofdchat (en Roep via Metricool voor TikTok). Uitzondering (Thijs 7 dec 19:20): een gekeurde pagina op onze eigen site dortus.com zet de maker zelf live, en controleert met curl dat hij werkt. Winkels, socials, fora en mails plaatst alleen de hoofdchat.
 - **Eén commit per run**, aan het eind, alleen als er product veranderde. Doel: minstens 60% productcommits (`python3 organisatie/controle/ruismeter.py`).
 - **Meten:** verkoop en kliks per plek lees je in Gumroad > Analytics > Links (meetlabels). Elke link naar buiten krijgt een eigen `utm_source`. Geen echte browser op de live Gumroad-pagina's (vervuilt de cijfers); tekst nakijken met curl.
 

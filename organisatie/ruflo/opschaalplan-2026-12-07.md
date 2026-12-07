@@ -1,6 +1,6 @@
 # Uitslag Ruflo-zwerm, ma 7 dec 2026: opschalen met de goede dingen
 
-Opdracht: `organisatie/ruflo/zwerm-opdracht.md`, daarna bijgestuurd door Thijs (18:00): "niet afschalen maar opschalen met de goede dingen", plus productonderzoek naar grotere markten. Alleen gelezen, niets gecommit of naar buiten. Alle bevindingen staan in het Ruflo-geheugen (namespace `zwerm-2026-12-07`).
+Opdracht: `organisatie/ruflo/zwerm-opdracht.md`, daarna bijgestuurd door Thijs (±19:00): "niet afschalen maar opschalen met de goede dingen", plus productonderzoek naar grotere markten. Alleen gelezen, niets gecommit of naar buiten. Alle bevindingen staan in het Ruflo-geheugen (namespace `zwerm-2026-12-07`).
 
 **Eerlijk over hoe dit gemaakt is:** de Ruflo-werkers zijn registraties. Het lees- en zoekwerk deden acht Claude-subagents (vijf hoeken, drie markten). De stemmen in de Ruflo-consensus bracht de koningin uit op basis van hun rapporten.
 
@@ -17,7 +17,7 @@ Opdracht: `organisatie/ruflo/zwerm-opdracht.md`, daarna bijgestuurd door Thijs (
 - **De Japanse avatarmarkt is groot.** De categorie 3D-modellen op BOOTH had in 2025 ongeveer 10,4 miljard yen omzet en 281.000 kopers (DERDEN, https://www.gamebusiness.jp/article/2026/02/07/26157.html). Avatarmakers verkopen zelf al geprinte figuren van hun avatar voor ¥2.000 tot ¥5.500 (GEZIEN, BOOTH). De Japanse VRoid-Short stuurde 4,1% van de kijkers door, de Engelse 0,45% (GEZIEN, `organisatie/meten/wat-werkt.md`).
 - **Het lek zit bij vertrouwen.** 734 gratis downloads leverden 3 betaalde verkopen op (0,4%). Pro heeft 0 beoordelingen en nergens staat een foto van een echte print (GEZIEN).
 - **Gereedschap om modellen te repareren is een grote markt.** 3D Print Toolbox 714.846 downloads, InstantClean 5.000+ verkopen voor $12,99 (GEZIEN, https://extensions.blender.org/add-ons/print3d-toolbox/ en https://superhivemarket.com/products/instantclean).
-- **Klaar maar niet live.** 62% van de issues #796 tot #1095 is een Keur-issue (GEZIEN, GitHub-API). De avatar-gids staat sinds 12:59 klaar en gaf om 18:00 nog 404 (GEZIEN, curl).
+- **Klaar maar niet live.** 62% van de issues #796 tot #1095 is een Keur-issue (GEZIEN, GitHub-API). De avatar-gids staat sinds 12:59 klaar en gaf om ±19:00 nog 404 (GEZIEN, curl).
 - **Eigen bezoek vertroebelt de meting.** Gumroad: 232 van de 335 weergaven waren "Direct" (GEZIEN, besluit 4 dec 12:55).
 
 ## Productkansen, gerangschikt op kans op geld binnen 4 weken
