@@ -1,0 +1,118 @@
+{
+ "figuur": "AvatarSample_D (VRoid sample avatar, CC0 volgens opengameart)",
+ "pro": "Click Joints Pro van main, levering/maak_kit.py, 30 cm",
+ "delen": 10,
+ "gewrichten": [
+  "Left elbow",
+  "Left hip",
+  "Left knee",
+  "Left shoulder",
+  "Neck",
+  "Right elbow",
+  "Right hip",
+  "Right knee",
+  "Right shoulder"
+ ],
+ "goud_vlakken": 41154,
+ "uit_keer": 1.6,
+ "pose": {
+  "Right elbow": [
+   135.0,
+   135.23
+  ],
+  "Left elbow": [
+   120.0,
+   135.35
+  ],
+  "Right hip": [
+   50.0,
+   59.96
+  ],
+  "Right knee": [
+   100.0,
+   135.16
+  ]
+ },
+ "kogels": {
+  "Right shoulder": [
+   20,
+   3,
+   0.0
+  ],
+  "Left shoulder": [
+   20,
+   1,
+   0.0
+  ],
+  "Neck": [
+   15,
+   6,
+   0.0
+  ]
+ },
+ "ouders": {
+  "Left elbow": "Body left upper arm",
+  "Right elbow": "Body right upper arm",
+  "Left knee": "Body left thigh",
+  "Right knee": "Body right thigh",
+  "Neck": "Body torso",
+  "Left shoulder": "Body torso",
+  "Right shoulder": "Body torso",
+  "Left hip": "Body torso",
+  "Right hip": "Body torso"
+ },
+ "draai": 0.0,
+ "alleen": "figuur",
+ "vak_uit": [
+  -0.8107,
+  -0.1817,
+  -0.5221,
+  0.9489
+ ],
+ "vak_figuur": [
+  0.3109,
+  0.0527,
+  0.6893,
+  0.9472
+ ],
+ "render": {
+  "hoek": 245,
+  "hv": 4,
+  "draai": 0,
+  "samples": 64,
+  "blender": "bpy 5.2.3 LTS lokaal",
+  "scharnier": {
+   "Right elbow": 135,
+   "Left elbow": 120,
+   "Right hip": 50,
+   "Right knee": 100
+  },
+  "kogel": {
+   "Right shoulder": [
+    20,
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "Left shoulder": [
+    20,
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "Neck": [
+    15,
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "waarom": "#995 ronde 4: blinde test r1-r3 steeds 'render looks stiff'"
+ }
+}
