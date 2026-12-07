@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261207T165209",
+   "namespace": "dortus",
+   "value": "Koude opening voor een schermopname: knip het eindresultaat uit dezelfde playwright-opname (ffmpeg trim+crop van het 3D-venster, overlay op effen vlak) en zet het als eerste 1,5 s voor de handelingen; ondertitels op een volle, dekkende band over de breedte zodat paginatekst niet doorschijnt; reekslabel in het lege midden van de kopbalk.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796662329384,
+   "updatedAt": 1796662329384
+  }
+ ]
+}
