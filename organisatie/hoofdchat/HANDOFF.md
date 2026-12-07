@@ -10,7 +10,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - 15:49 en 15:52: geen vertrouwen in beloftes; dagelijkse verse chat door Thijs: NEE. Wel zoeken naar een betere werkwijze (TikTok-ronde 15:53).
 
 ## Live sinds vandaag
-- Webtool knippen: https://dortus.com/tools/split/ (15:38, getest in Chrome).
+- Webtool knippen: https://dortus.com/tools/split/ (15:38, getest in Chrome); links ernaartoe vanaf Click Cuts en gidsen live 16:41.
+- Gids Mixamo naar actiefiguur live 16:41.
 - Gratis voorbeeld-zwaard: Printables 1945573 en Gumroad cbofiz.
 - Discord Dortus: logo en bio.
 
