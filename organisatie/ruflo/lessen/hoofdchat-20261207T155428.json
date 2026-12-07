@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T155428",
+   "namespace": "dortus",
+   "value": "Click Cuts 0 verkopen (7 dec): gekozen omdat splitsen in Blender verkoopt (Cleave, CatPin, Split 3D Print 500+ verkopen), dus concurrentie was er vanaf dag 1; daarbij gratis knippers (slicers, 3dsplitter, PartFit, STLBuddy) en de Blender-drempel. Click Cuts wordt de betaalde stap na de gratis webtool.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796658868073,
+   "updatedAt": 1796658868073
+  }
+ ]
+}
