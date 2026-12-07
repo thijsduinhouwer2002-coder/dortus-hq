@@ -157,6 +157,8 @@ JA = {
     "Folder": "フォルダー",
     "Folder for the exported files. Empty: click_cuts folder next to the .blend": "書き出すファイルのフォルダー。空欄：.blend の隣の click_cuts フォルダー",
     "Lay parts flat": "パーツを平らに置く",
+    "Write README.txt": "README.txt を書き出す",
+    "README.txt not written: {}": "README.txt を書き出せませんでした: {}",
     "Turn every piece so a cut face lies on the bed, only if it still fits the printer. Otherwise the piece keeps its own way up. Pins and fit test stay as they are":
         "プリンターに収まる場合だけ、切断面がベッドに接するように各パーツの向きを変えます。収まらないときは元の向きのまま。ピンとフィットテストはそのままです",
     "Exploded view": "分解表示",

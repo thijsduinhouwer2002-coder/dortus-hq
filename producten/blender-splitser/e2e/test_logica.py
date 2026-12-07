@@ -691,5 +691,26 @@ for tekst in ('{"hello": 1}', "geen json", '{"format": "click_cuts_settings"}', 
 stap("web #1094: bestandsnaam van de bezoeker staat niet in het json-bestand",
      "example-sword" not in web.uit_bestand(os.path.join(WEBMAP, "knipper_zwaard_A1.zip")))
 
+# #1114: README.txt next to the exported parts
+lm = importlib.import_module("split_joints.leesmij")
+g = {"model": "Sword", "printer": "Bambu Lab A1", "bed": (256.0, 256.0, 256.0), "materiaal": "PLA", "speling": 0.2,
+     "delen": [(1, "piece_01.stl", (210.0, 60.0, 30.0), [2]), (2, "piece_02.stl", (240.0, 50.0, 8.5), [1])],
+     "pennen": [(2, 5.0, 12.0, False, "pins_5mm_x2.stl")], "magneten": {}, "labels": True, "samen": ""}
+tx = lm.tekst(g)
+stap("readme #1114: delen in volgorde met bestand, maat en buur", "Part 1   piece_01.stl  210 x 60 x 30 mm  joins 2" in tx
+     and "Part 2   piece_02.stl  240 x 50 x 8.5 mm  joins 1" in tx, tx)
+stap("readme #1114: printer, speling, pennen, lijmvolgorde en link met utm_source=readme",
+     "Bambu Lab A1 (256 x 256 x 256 mm)" in tx and "0.20 mm on every side of each pin, set for PLA" in tx
+     and "2 pins of 5 mm, 12 mm long: pins_5mm_x2.stl" in tx and "Glue the parts in number order" in tx
+     and "utm_source=readme" in tx, tx)
+stap("readme #1114: geen AI, geen belofte dat het klikt of geprint is",
+     not any(w in tx.lower() for w in (" ai ", "print tested", "we printed", "clicks")), tx)
+g.update(pennen=[], magneten={"6x2": 8}, samen="Sword_parts.3mf",
+         delen=[(1, "", (10.0, 10.0, 10.0), []), (2, "", (10.0, 10.0, 10.0), [])], link=lm.LINK_SUPERHIVE)
+tx = lm.tekst(g)
+stap("readme #1114: magneten, één 3MF, Superhive-link", "8 holes for disc magnets of 6x2 mm (magnets not included)" in tx
+     and "one file: Sword_parts.3mf" in tx and "magnet hole" in tx and "superhivemarket.com" in tx
+     and "  Part 1   10 x 10 x 10 mm" in tx, tx)
+
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)

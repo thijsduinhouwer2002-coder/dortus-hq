@@ -9,7 +9,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-from . import bedden, beoordeel, drie_mf, plat, rood
+from . import bedden, beoordeel, drie_mf, leesmij, plat, rood
 from .eigenschappen import bed, eenheid_per_mm
 from .uit_elkaar import echte_plek
 from .vertaal import t
@@ -244,6 +244,13 @@ class SPLIT_JOINTS_OT_exporteer(bpy.types.Operator):
                 o.select_set(o in gekozen)
         context.view_layer.objects.active = actief
         context.scene["sj_laatste_export"] = geschreven
+        # #1114: README.txt beside the parts, not in sj_laatste_export (that list is the parts only)
+        context.scene["sj_leesmij"] = ""
+        if context.scene.split_joints.leesmij:
+            try:
+                context.scene["sj_leesmij"] = leesmij.schrijf(context, map_, lijst, os.path.basename(geschreven[0]) if samen else "")
+            except OSError as e:
+                self.report({"WARNING"}, t("README.txt not written: {}", e))
         # #440: a red piece is written too, but the line says which one and why (MoldForge never writes it silently)
         waarschuwing = rood.tekst(lijst)
         context.scene["sj_export_rood"] = waarschuwing
