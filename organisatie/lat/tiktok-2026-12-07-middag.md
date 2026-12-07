@@ -42,3 +42,17 @@ Kern: niet vertrouwen op "ik onthoud het", maar **automatisch** vastleggen en **
 - **TikTok-volume (voorstel):** 3 per dag, telefoon-op-scherm of schermopname van een tool. Metricool gratis = 20 posts per maand voor het hele merk; de hoofdchat kan via TikTok in Chrome uploaden.
 - **Printdienst als sponsor:** JLC3DP en PCBway sponsoren makers met prints. Vraag om een gesponsorde print van onze kit: echte foto's zonder geld (bij issue #1059).
 - **Avatarmakers die al printten** (zoals @nemodingo) als testers voor de avatar-kit: issue Verspreider.
+
+## Deel 3: 16:14 tot 16:27 (klok gecheckt)
+22. @layerlab (Snappy, Blender-add-on die knipt tot het past, 2.768 volgers): zijn knipvideo met een helm in Blender haalde 137,2K weergaven, zijn andere video's 0,5K tot 30K (GEZIEN op zijn profiel). Precies onze Click Cuts-boodschap ("Model too big for your 3D printer?").
+23. @dortusstudio (ons account): 1 volger, 65 likes (GEZIEN 16:18). Ter vergelijking Snappy 2.768, Nikko 61,9K.
+24. Zoeken op "helmet too big for printer": 4 van de 8 bovenste video's zijn van Nikko (STLBuddy). Hij bezit dat onderwerp op TikTok.
+25. Makers met tips over printen die bij ons passen: @3dprintingtricks (SpaghEddy, 41,5K volgers, o.a. "this makes assembly of multipart models foolproof" over uitlijnen van delen, ons pengat-probleem), @3d_pranting2 (155,9K), @3dfiti (413,4K), merken @crealityofficial (2,2M) en @elegoo3dofficial (254K) (GEZIEN in TikTok-zoeken).
+26. @jk_and_tay: "How to make any 3D Print Instantly (Part 801)": genummerde reeks met honderden delen, vaak met een tool van een sponsor in beeld.
+27. @hannesrkuhn (marketingteam van 36 Claude-agents), beelden gezien: onderzoek, dan inhoud (ontwerp, voice-over, video, merkcheck, **goedkeurbalie**), dan plaatsen (TikTok, Reels, Shorts, X, nieuwsbrief), dan **de lus**: een analist kijkt welke post geld opleverde en voedt dat terug naar het onderzoek. Elke ochtend een pagina voor de eigenaar: wat werkte (post en omzet), wat klaarstaat ter goedkeuring.
+28. @ray_fu (35K): devteam van 4 agents; @andixiongai: chief of staff boven PM-agents die werk in kleine stukken knippen (zelfde als 7 uit de ochtendronde).
+
+## Wat wij ermee doen (deel 3)
+- **De lus ontbreekt bij ons:** de Meter meet, maar niemand zet "deze post leverde X op" om in de volgende inhoud. Voorstel: de agent Groei krijgt de lus (meten, wat werkte, meer daarvan) en een ochtendpagina voor Thijs met wat werkte en wat op zijn ja wacht.
+- **Makers als verspreiders:** SpaghEddy en vergelijkbare tip-makers benaderen met de gratis tool en een Gumroad-affiliate (procent per verkoop, kost vooraf niets). Affiliate instellen is een besluit van Thijs (geld en Gumroad-instelling).
+- **Onze TikTok staat praktisch stil** (1 volger). Zonder volume (3 per dag) en zonder echte prints winnen we hier niet; met een tool-in-actie-reeks ("Part 1, 2, 3") wel een kans (GOK).
