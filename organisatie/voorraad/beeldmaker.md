@@ -1,3 +1,4 @@
+- (hoofdchat 7 dec 20:50, eerst doen, klein) Superhive eist 2:1 (bijv. 1920x960 of 2000x1000) voor galerijbeelden; pro-galerij-graden-1920x1080 zou bij bijsnijden de regel 'Real Blender 5.3 screenshot ... Not a photo of a print' verliezen. Maak pro-galerij-graden-1920x960.png uit dezelfde bron (bron/maak.py, vakken iets hoger), Daan kijkt kort, dan 'klaar om te plaatsen' voor Superhive.
 - Pro: galerijbeeld 'Reads your rig: VRoid, Mixamo, MPFB, MMD' met vier echte schermafbeeldingen van Figure from rig (alleen rigs die echt getest zijn, zie KAART).
 - Click Cuts: Japans vierkant hoofdbeeld cosplay-prop voor BOOTH (na het Engelse prop-beeld).
 - Gratis kit: vierkant beeld 'free, CC0, 10 parts, 9 joints' voor Printables en MakerWorld.
