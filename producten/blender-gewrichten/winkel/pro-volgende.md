@@ -22,7 +22,10 @@
 - Shoulders: when a shoulder ball would sit too close to the elbow, Figure from rig now tries a smaller ball (up to 3 mm smaller), so more avatars get both shoulders. (#953 stap 2; avatar F van 6 naar 8 van 9, GEZIEN)
 - Tested on four VRoid avatars at 300 mm in Blender 5.2: every leg is its own part, and one avatar went from 6 to 8 joints. (maak_kit.sh, proeven/953-kit/, GEZIEN; 4.2 LTS en 5.3 alleen AvatarSample_D in de e2e)
 
-- Digitigrade legs (furry avatars): a knee that is bent in the rig (lower leg pointing back) now gets a hinge, 0 to 60 degrees, instead of being skipped. (#1073; testfiguur van 7 naar 9 van 9, GEZIEN; nog geen echte Rexouium)
+## 1.2.17 (code 413aedc, #1089; winkeltekst in `plak-1.2.17.md`; changelog-regels, Engels)
+- VRoid skirts made of loose, paper-thin panels no longer turn into flaps and strings under the body: panels that hang free are left out of the printed figure. Shoes and hair stay. (#979, Daan ja #982; AvatarSample_D, GEZIEN `proeven/979-rok/`)
+- A dress with an open hem now gets some thickness before it is made solid, so the hem comes out smooth and closed instead of jagged. Tested on two VRoid sample avatars in dresses at 300 mm in Blender 5.2. A closed dress can take a little room from the hip: on one avatar the left hip now bends 0 to 47 degrees instead of 0 to 54. (#1071, Lotte ja #1085 met de heupopmerking; E en F, GEZIEN `proeven/1071-zoom/`)
+- Digitigrade legs (furry avatars): a knee that is bent in the rig (lower leg pointing back) now gets a hinge, 0 to 60 degrees, instead of being skipped. Tested on a digitigrade test figure we built ourselves, not yet on a real furry avatar. (#1073, Daan ja #1096; testfiguur van 7 naar 9 van 9, GEZIEN)
 
 ## Voor de volgende tekstronde (FAQ)
 - Blender-fout `acquire(): cookie doesn't exist! (when it should)` bij Install from Disk: één FAQ-vraag met de stappen (kan-punt uit #526; Mixamo Rig heeft hem in zijn README, DERDEN: README.md in hun zip 1.2.3 van https://extensions.blender.org/add-ons/mixamo-rig/, gelezen in `organisatie/lat/broncode/mixamo-rig.md`).

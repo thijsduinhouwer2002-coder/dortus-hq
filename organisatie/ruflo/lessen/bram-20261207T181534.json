@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261207T181534",
+   "namespace": "dortus",
+   "value": "Pro-versie klaarzetten: pro-zip-vast.sh bouw <commit> <versie> uit.zip 0 geeft FOUT maar drukt de inhoud-hash niet af; draai daarna pro-zip-vast.sh inhoud op de zip. Installtoets zonder GUI: pip bpy, bpy.ops.extensions.package_install_files(filepath=..., repo='user_default', enable_on_install=True) en dan hasattr(bpy.ops.click_joints,'figuur_uit_rig'). ruflo start.sh hangt nog steeds, timeout 60 zetten.",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796667334584,
+   "updatedAt": 1796667334584
+  }
+ ]
+}
