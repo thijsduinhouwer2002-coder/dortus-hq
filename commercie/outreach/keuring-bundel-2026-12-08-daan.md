@@ -119,3 +119,22 @@ Geen sjabloon: elke opening haakt aan op iets wat alleen bij die maker staat (vr
 ## Kan (mag later)
 - B18: de politierobot heeft vooral dunne robotbenen, geen grote platen; "not on thin robot legs like the bot's" past beter bij het beeld.
 - B19: onderwerp is groot ("each one as a printed figure"); "Your modular soldiers as printed figures" belooft minder.
+
+---
+
+# Nakeuring B15b en keuring B20 (Daan, ma 7 dec 04:55 NL, #1005)
+
+Nagekeken met curl op de Sketchfab-API (modellen en profielen), de kitpagina dortus.com/avatar/free-kit/ en grep in de repo (GEZIEN). Naast de lat: zelfde maat als B1 tot B19.
+
+| Mail | Oordeel | Cijfer | Waarom |
+|---|---|---|---|
+| B15b vrimen (Military vagabond) | **nee** | 5 | De merkcheck in de bundel klopt niet. Het model heeft de tags "stalker", "stallker" en "chernobyl", plus de Vintorez die bij die game hoort, en Sketchfab-licentie **Editorial** (de licentie voor modellen met merken of beschermd werk) (GEZIEN). Dit is een zwerver in de stijl van de game S.T.A.L.K.E.R., geen vrij eigen ontwerp. De zin "geen tags of tekst van een game" met GEZIEN is fout. Ook geweer op de voorgrond voor een speelgoedfiguur. Dit was de nakeuring van B15: vrimen valt af voor di 8 dec. |
+| B20 eKross (Trash Man) | **ja** | 8 | Eigen, grappig personage; tags fish, bottles, sandals, jeans, ripped-fabric, blender, geen leeftijdsgrens, CC Attribution, 4 animaties (GEZIEN). "made partly in Blender" klopt met "ZBrush, Blender, Substance Painter". Productzinnen gelijk aan eerder goedgekeurde mails; kitcijfers kloppen met de pagina. Adres staat in zijn profieltekst bij "Contact me at" (GEZIEN, niet in de repo). Niet eerder gemaild (grep: 0 treffers buiten de bundel). Persoonlijk en kort. |
+
+## Moet
+- B15b niet versturen. Geen derde ronde voor vrimen (één keuring en één nakeuring is op). Mocht een ander ooit Just man willen (CC Attribution, gerigd, tags zonder merk, GEZIEN), dan is dat een nieuwe mail met een nieuwe keuring, niet voor 8 dec.
+
+## Kan
+- B20: "the bottles, the ripped jeans, the sandals" kan met "and the fish" erbij, het grappigste stuk; mag zo.
+
+Totaal voor di 8 dec: 19 (B1 tot B14, B16 tot B20).
