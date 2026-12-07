@@ -3,3 +3,4 @@
 - Figure from rig op VRChat-FBX met CATS-botnamen (Hips, Left leg, Left knee, Left elbow) en Unity-humanoid-namen: eigen testrig, toets in e2e, zodat de kitdienst ook niet-VRoid-avatars aankan.
 - Fusion-add-in verkennen: booleans in de Fusion-API, hoe de Autodesk App Store werkt (curl), plan van hooguit 1 pagina.
 - Webtool: bolnaad en trechter van kern/snede.py (gelijk aan Pro, #1062) overzetten naar gewricht.js op tak webtool-gewricht, zodat de webtool net zo ver buigt als Pro (nu remt de platte naad).
+- Pro: jurk heel laten bij de heupen: op F snijdt het heupscharnier twee venstertjes in de jurk en benen_los laat op E en F een spleet midden voor (proeven/1071-zoom/). Het is het eerste wat een koper in het kitbeeld ziet; jurkstof buiten de benen niet meesnijden.

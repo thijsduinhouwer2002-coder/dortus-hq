@@ -103,11 +103,84 @@ def vrije_vellen_weg(bm):
     return len(weg)
 
 
+# #1071 (7 dec, GEZIEN 5.2.3, AvatarSample_E op 300 mm): de jurk van E en F is één open kegel stof zonder dikte (E: 299
+# punten, rand 0,23), boven tegen het lijf, onder een vrije zoom ver van de benen. holes_fill gaf de zoom een deksel,
+# maar de voxel remesh (0,5 mm) van een vel dunner dan een voxel gaf een zaagrand aan de zoom en kamtanden in de
+# voorkant. Nu: een eiland met een open rand die vrij hangt (meer dan ZOOM_VRIJ van de randpunten verder dan
+# VEL_AFSTAND van de rest, en de rand groter dan VEL_KLEIN) krijgt eerst dikte (ZOOM_DIK van de langste zijde, ±1,2 mm
+# op 300 mm, ruim twee voxels). Halsranden, polsen en de bovenkant van schoenen liggen tegen een ander deel en blijven
+# zoals ze waren (holes_fill). De rokpanelen van D zijn al weg als vel (vrije_vellen_weg).
+ZOOM_DIK = 0.004
+ZOOM_VRIJ = 0.5
+# Een zoom hangt vrij als zijn punten verder dan dit deel van de langste zijde van de rest liggen (±9 mm op 300 mm).
+# Met VEL_AFSTAND (±3 mm) kregen op E ook de mouwen dikte; dan vielen beide ellebogen en de linkerschouder af (5 van 9,
+# GEZIEN 7 dec). De jurkzoom van E ligt verder dan 9 mm van de benen.
+ZOOM_AFSTAND = 0.03
+
+
+def zomen_dik(bm):
+    """Eilanden met een vrij hangende open rand (een zoom) dikte geven. Aantal eilanden met dikte."""
+    if not any(e.is_boundary for e in bm.edges):
+        return 0
+    from mathutils.bvhtree import BVHTree
+    eiland, n = eilanden(bm)
+    co = np.array([v.co for v in bm.verts], dtype=np.float64)
+    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
+    d = lang * ZOOM_AFSTAND
+    # randlussen: open randpunten die via open randen verbonden zijn
+    lus, k = {}, -1
+    for v in bm.verts:
+        if not v.is_boundary or v.index in lus:
+            continue
+        k += 1
+        lus[v.index] = k
+        stapel = [v]
+        while stapel:
+            x = stapel.pop()
+            for e in x.link_edges:
+                if e.is_boundary:
+                    y = e.other_vert(x)
+                    if y.index not in lus:
+                        lus[y.index] = k
+                        stapel.append(y)
+    per_lus = {}
+    for i, k in lus.items():
+        per_lus.setdefault(k, []).append(i)
+    kandidaat = {}
+    for k, punten in per_lus.items():
+        c = co[punten]
+        if len(punten) >= 8 and float((c.max(axis=0) - c.min(axis=0)).max()) > VEL_KLEIN * lang:
+            kandidaat.setdefault(eiland[punten[0]], []).append(punten)
+    if not kandidaat:
+        return 0
+    bm.verts.index_update()
+    pts = [tuple(v.co) for v in bm.verts]
+    dik = []
+    for i, lussen in kandidaat.items():
+        rest = [[v.index for v in f.verts] for f in bm.faces if eiland[f.verts[0].index] != i]
+        if not rest:
+            continue
+        boom = BVHTree.FromPolygons(pts, rest)
+        for punten in lussen:
+            vrij = sum(1 for p in punten if boom.find_nearest(pts[p], d)[0] is None)
+            if vrij > ZOOM_VRIJ * len(punten):
+                dik.append(i)
+                break
+    if not dik:
+        return 0
+    dik = set(dik)
+    vlakken = [f for f in bm.faces if eiland[f.verts[0].index] in dik]
+    bmesh.ops.solidify(bm, geom=vlakken, thickness=ZOOM_DIK * lang)
+    return len(dik)
+
+
 def dicht_gaten(bm):
-    """Naden dichtnaaien, vrij hangende vellen weghalen en elk overgebleven gat (rand met maar één vlak) dichten met
-    nieuwe driehoeken. Aantal gedichte randen plus samengevoegde punten plus weggehaalde vellen (0: niets veranderd)."""
+    """Naden dichtnaaien, vrij hangende vellen weghalen, vrije zomen dikte geven en elk overgebleven gat (rand met maar
+    één vlak) dichten met nieuwe driehoeken. Aantal gedichte randen plus samengevoegde punten plus weggehaalde vellen
+    plus zomen (0: niets veranderd)."""
     naden = naden_dicht(bm)
     naden += vrije_vellen_weg(bm)
+    naden += zomen_dik(bm)
     gaten = [e for e in bm.edges if e.is_boundary]
     if gaten:
         vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]

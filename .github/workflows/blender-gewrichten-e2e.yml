@@ -250,6 +250,10 @@ jobs:
             $( [ -x /usr/bin/time ] && echo /usr/bin/time -v ) /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm 2>&1 | tee /tmp/vroid_haar.log
           grep -E "Maximum resident|Elapsed" /tmp/vroid_haar.log || true
           grep -q "KLAAR 0 FOUT" /tmp/vroid_haar.log || { echo "FOUT: VRoid AvatarSample_D met haar (#900)"; exit 1; }
+          # Jurk zonder dikte met vrije zoom krijgt dikte voor de remesh, halsranden en polsen niet (#1071).
+          BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
+            /tmp/blender/blender -b --factory-startup --python e2e/toetsen_zoom.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/zoom.log
+          grep -q "KLAAR 0 FOUT" /tmp/zoom.log || { echo "FOUT: jurkzoom (#1071)"; exit 1; }
           # Fit test strip: vijf gewrichten 0.10 tot 0.30 mm met getal, kogel en scharnier, ook in meters.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_testkaart.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/kaart.log

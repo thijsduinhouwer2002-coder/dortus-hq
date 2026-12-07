@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261207T165540",
+   "namespace": "dortus",
+   "value": "Zaagrand na voxel remesh = open vel zonder dikte: bmesh.ops.solidify op dat eiland voor de remesh, alleen bij een vrije rand ver van de rest (9 mm), anders vallen ellebogen af; snel kijken: import, join, maak_gesloten, workbench-render in 17 s",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796662540831,
+   "updatedAt": 1796662540831
+  }
+ ]
+}
