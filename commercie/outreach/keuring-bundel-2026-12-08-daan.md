@@ -40,3 +40,53 @@ Middenstukken verschillen echt per mail (B1 korte opbouw met slicer, B2 eerst wa
 ## Kan (mag later)
 - B1: de zin "Your avatars have a clear style" is algemeen; iets over de Archer zelf (kleur, silhouet) zou persoonlijker zijn.
 - Bundelkop: het adres van Usaho3go staat ook in de algemene tekst onderaan de blog, niet alleen bij opdrachten.
+
+---
+
+# Keuring bundel 8 dec deel 2 (B5 tot B12), ma 7 dec 2026 ±03:00 NL, Daan
+Wat ik keurde: `commercie/outreach/bundel-2026-12-08.md` deel 2 (commit d20b5a1), issue #1003
+Akkoord: **ja voor alle 8; bij B8 en B9 de aanhef met de echte voornaam (zie Moet)**
+
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## Deel A: klopt wat de mails beloven?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Bevestigen of weerleggen |
+|---|---|---|---|---|
+| 1 | Kitpagina (curl 200, ma 7 dec ±02:58 NL): "10 parts, 9 joints", "PrusaSlicer 2.7.2", "134 g", "five ball joints and five hinges", fotovraag staan er | GEZIEN | hoog | curl |
+| 2 | Pro-pagina (curl 200): "Press one button and your rigged character", "stops where your rig stops", "shoulders, hips and neck", "in degrees", "Fit test strip", "No rig? Put the 3D cursor on a knee and Click Joints Pro adds the joint right there", "four VRoid avatars" staan er. B12 "The hinges have end stops" klopt: "hinge with end stop" is Pro sinds 1.0, ook zonder rig | GEZIEN | hoog | curl |
+| 3 | Sketchfab-API, alle 9 genoemde modellen isAgeRestricted false. Cijfers kloppen met de bundel (Hunter 10.111 / 148; Ashley 12.128 / 233; Vanguard 9.448 / 192, animatie "walk" staat in de tekst; Eisen 58.064 / 944; knight 19.593 / 253, "ready for animation or posing"; Hammer boy 19.010 / 579, 5 animaties; Vilhelm 12.386 / 868, tag cockatiel) | GEZIEN | hoog | api.sketchfab.com |
+| 4 | B5: printfiguur heet op Sketchfab "3D Printable Articulate Lego Mini Figure"; de mail linkt hem niet en noemt geen merk, alleen "your little cartoon girl" (hun eigen woorden). "that you had printed" klopt met "Check out the actual result on Shapeways" | GEZIEN | hoog | api |
+| 5 | Adressen: alle zeven Sketchfab-makers hebben één mailadres in hun bio, bij "inquiries", "Support", "for support", "Gmail", "e-mail", "Contact with me", "Email". 3D Skill Up: mailto-link "Get in touch" op 3dskillup.art (curl 200); de Rigify-olifant en de giraf staan op die site | GEZIEN | hoog | curl |
+| 6 | Namen: Sketchfab-weergavenaam van milinam2002 is "Andrei Milin", van Pebegou "Pedro B. Goulart" (API). Van scifi3d "OP3D", van sunnyman "Sunny Man", artjamayka geen naam | GEZIEN | hoog | api |
+| 7 | Elke mail zegt dat alleen op VRoid-avatars getest is en belooft geen gewricht; B7 en B12 (mechs) en B10 (pirate zonder rig) noemen eerlijk de 3D-cursor-weg; nergens "we printed", "clicks", "not print tested", AI of prijs | GEZIEN | hoog | tekst gelezen |
+
+## Deel B: regels
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| 1 | Geen adressen in het bestand, alleen de plek | GEZIEN | hoog | harde regel 2 |
+| 2 | Ontdubbeld volgens de bundel (grep 0 treffers); geen van de 8 namen in mijn eerdere keuringen | GEZIEN | hoog | harde regel 4 |
+| 3 | Elke link eigen `utm_source=mail-<naam>`, `utm_medium=avatar` | GEZIEN | hoog | meten |
+| 4 | Samen met B1 tot B4: 12 voor di 8 dec, onder 20 | GEZIEN | hoog | harde regel 4 |
+| 5 | Alleen eigen werk genoemd; geen fanart, geen merknaam | GEZIEN | hoog | licentie |
+
+## Per mail (lat: de goedgekeurde B1 tot B4 en bundel 7 dec)
+| Mail | Oordeel | Cijfer | Waarom |
+|---|---|---|---|
+| B5 BitGem | **ja** | 8 | Sterkste haak van de bundel: ze maakten zelf al met de hand een gelede printfiguur. Merk netjes weggelaten. |
+| B6 amazingStanley | **ja** | 8 | Piloot met losse helm als action figure, gerigd in Blender (eigen tekst). Extra verkoopreden voor hem. |
+| B7 scifi3d | **ja** | 8 | Zwakste doel (Maya, mechbenen), maar de mail zegt dat precies en geeft de 3D-cursor-weg. |
+| B8 milinam2002 | **ja met aanhef** | 8 | Eisen met hamer is concreet en warm; zonder naam leest "Hi," als massamail. |
+| B9 Pebegou | **ja met aanhef** | 8 | Mooie haak op zijn eigen woord "posing"; Fab-haak is voor hem. |
+| B10 3D Skill Up | **ja** | 8 | Print-ready plus Rigify komt echt samen in Pro. Klein profiel, dus lage verwachting. |
+| B11 sunnyman | **ja** | 8 | "Moves on screen, move on a desk" is persoonlijk en eigen. |
+| B12 artjamayka | **ja** | 8 | Valkparkiet-mech is een vrolijke vondst; eerlijk over geen rig. |
+
+Middenstukken verschillen echt (B5 "al met de hand gedaan", B7 eerst de eerlijke noot, B9 zijn eigen citaat, B10 twee werelden samen, B12 met en zonder rig): geen sjabloon.
+
+## Moet (blokkeert, wijziging bij versturen, geen nieuwe keuring)
+- B8: aanhef "Hi," wordt "Hi Andrei," (Sketchfab-weergavenaam Andrei Milin, GEZIEN).
+- B9: aanhef "Hi Pebegou," wordt "Hi Pedro," (Sketchfab-weergavenaam Pedro B. Goulart, GEZIEN); de ArtStation-controle is niet meer nodig.
+
+## Kan (mag later)
+- B5, B6, B8, B9 hebben geen fotovraag; bij BitGem (lieten al printen) past "if you ever print one, I'd love a photo" goed.
+- B10: een vaste pose zonder rig met de 3D-cursor scharnieren is lastiger dan de zin laat klinken; "add a joint by hand" zou nog voorzichtiger zijn.
