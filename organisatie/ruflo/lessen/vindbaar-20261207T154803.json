@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vindbaar-20261207T154803",
+   "namespace": "dortus",
+   "value": "Webtool-pagina in submap (tools/split/<printer>/): fetch met new URL(bestand, import.meta.url) in app.js, anders 404 op relatieve paden; printer voorkiezen via body data-printer; playwright met swiftshader draait manifold-3d van jsdelivr gewoon, dus een echte knip-test kost 1 minuut",
+   "tags": [
+    "vindbaar"
+   ],
+   "createdAt": 1796658483897,
+   "updatedAt": 1796658483897
+  }
+ ]
+}
