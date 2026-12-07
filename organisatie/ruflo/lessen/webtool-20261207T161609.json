@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261207T161609",
+   "namespace": "dortus",
+   "value": "manifold-3d: Manifold.extrude(profiel, h, 0, 0, [k,k]) geeft een afschuining (scaleTop), spiegel met .mirror([0,0,1]) voor de onderkant; trimesh section().to_2D() heeft shapely nodig (pip install shapely) om gatbreedtes in een blok te meten",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796660169407,
+   "updatedAt": 1796660169407
+  }
+ ]
+}
