@@ -27,13 +27,14 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Label webtool bestond niet, aangemaakt 17:04. Eerste PM-runs nakijken: maken ze zinnige issues, geen dubbel werk?
 
 ## Open, wacht op Thijs
+- Ruflo-zwerm op de HP (18:18): Thijs installeert Node, Git, Claude Code, logt in, kloont dortus-hq naar C:\Users\thijs\Projects en start de zwerm. Uitslag lezen via device_request_folder_access op die map. Vijf cloud-doorlichters gestopt (Thijs: "ik wil onze agents niet").
 - Printer kopen (advies Bambu Lab A1, 256 mm, €267,31 bij 123-3d.nl, DERDEN 7 dec): kopen en neerzetten doet Thijs.
 - Gumroad-affiliates: AAN, 30% (16:59), aanmeldlink duinhouwer8.gumroad.com/affiliates. Makers als SpaghEddy benaderen met deze link.
 - Tekst review-mail aan de 3 betalende kopers (#1068) na keuring aan Thijs voorleggen.
 - Lucky 13 (Dummy 13) benaderen of niet.
 
 ## Open, wacht op anderen
-- Shade the Bat (Awtter, 1258 reviews) antwoordde 17:21: "heb je een foto van een af figuurtje?". Eerlijk antwoord klaar in commercie/outreach/antwoord-shade-awtter-2026-12-07.md, wacht op Daan (#1087); daarna versturen in de thread (werklaptop Gmail u/3).
+- Shade the Bat (Awtter, 1258 reviews) antwoordde 17:21: "heb je een foto van een af figuurtje?". Eerlijk antwoord klaar in commercie/outreach/antwoord-shade-awtter-2026-12-07.md, Thijs 18:12 "oké prima"; staat als concept in de thread (werklaptop Gmail u/3), versturen werd door de veiligheidscheck tegengehouden: Thijs moet expliciet "verstuur" zeggen of zelf op Sturen klikken.
 - Rezillo: huidige Discord-naam van XedTheDead (vraag verstuurd 15:29). Dan vriendverzoek (captcha: Thijs) en DM `commercie/outreach/xedthedead-2026-12-07.md`.
 - Issues: #1042 Bram gewricht-webtool; #1053 #1056 Vindbaar (links, vindbaarheid); #1055 #1057 Productbouwer (Pro-knoppen, 3MF en nummers); #1059 Verspreider (5 partnermails).
 
