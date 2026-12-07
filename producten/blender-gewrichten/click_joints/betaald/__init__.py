@@ -8,10 +8,10 @@ import addon_utils
 import bpy
 
 from .. import gewricht, meld, schaal, uit_elkaar
-from . import afstand, figuur, kogel_huid, leesbare_maat, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, naden, omhulsel, terugval, testkaart
+from . import afstand, beeldje, figuur, kogel_huid, leesbare_maat, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, naden, omhulsel, terugval, testkaart
 
 ACTIEF = True
-KLASSEN = scharnier.KLASSEN + testkaart.KLASSEN
+KLASSEN = scharnier.KLASSEN + testkaart.KLASSEN + beeldje.KLASSEN
 MELDING = "Disable the free Click Joints first. Your settings stay in the .blend file."
 MELDING_UIT = "Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again."
 
@@ -167,7 +167,7 @@ def register(eigen=None):
         name="Flip bend", default=False, description="Bend the other way: the end stop moves to the other side")
     kern = _kern_paneel()  # 1.2.9 (issue 70): elk Pro-stuk in zijn eigen stap, niet los onder Export
     if kern is not None:
-        for lijst, f in ((kern.BOVEN, figuur.teken_boven), (kern.STAP2, testkaart.teken_knop),
+        for lijst, f in ((kern.BOVEN, figuur.teken_boven), (kern.BOVEN, beeldje.teken_knop), (kern.STAP2, testkaart.teken_knop),
                          (kern.STAP2_KEUS, scharnier.teken_knop)):
             if f not in lijst:
                 lijst.append(f)
@@ -207,7 +207,7 @@ def unregister():
     scharnier_boog.unregister()
     kern = _kern_paneel()
     if kern is not None:
-        for lijst, f in ((kern.BOVEN, figuur.teken_boven), (kern.STAP2, testkaart.teken_knop),
+        for lijst, f in ((kern.BOVEN, figuur.teken_boven), (kern.BOVEN, beeldje.teken_knop), (kern.STAP2, testkaart.teken_knop),
                          (kern.STAP2_KEUS, scharnier.teken_knop)):
             if f in lijst:
                 lijst.remove(f)
