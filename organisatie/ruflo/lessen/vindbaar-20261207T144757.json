@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vindbaar-20261207T144757",
+   "namespace": "dortus",
+   "value": "Links op meerdere statische pagina's tegelijk: één python-script met re.sub per pagina (nav na Primary, vak na lede, regel in footer-rule) en dan curl op localhost per link; nav met 4 links + logo past nog op 390",
+   "tags": [
+    "vindbaar"
+   ],
+   "createdAt": 1796654877605,
+   "updatedAt": 1796654877605
+  }
+ ]
+}
