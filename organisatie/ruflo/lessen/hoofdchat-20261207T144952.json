@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T144952",
+   "namespace": "dortus",
+   "value": "Thijs 7 dec 15:45: meer agents en meer invalshoeken helpen wel; hoofdchat zette een zwerm van 5 onderzoekers in (Reddit, pers, concurrenten, partners, geld) en maakte er issues van (#1053 tot #1059). Thijs 15:49: geen vertrouwen in beloftes van de hoofdchat; alleen controleerbare maatregelen tellen.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796654992938,
+   "updatedAt": 1796654992938
+  }
+ ]
+}
