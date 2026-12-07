@@ -16,8 +16,10 @@ ZINNEN = {
     1: [("start", 0.2, 1.0, "3d", 1.0)],
     2: [("knop Bambu Lab A1 mini", -0.35, 0.42, "muis", 0.9), ("knop Split to fit", -1.1, 0.58, "muis", 0.9)],
     3: [("uitslag", -0.2, 0.36, "muis", 0.85), ("delen", 0.0, 0.64, "3d", 1.0)],
-    4: [("vlak dichtbij", -0.5, 0.62, "3d", 1.0), ("pennen", 0.4, 0.38, "3d", 1.0)],
-    5: [("knop Exploded view", -0.7, 0.4, "muis", 0.9), ("uit elkaar", 0.2, 0.6, "3d", 1.0)],
+    # zin 4: ingezoomd op het snijvlak (pengat en nummer zitten linksonder in de weergave, proef Actions 7 dec 12:40)
+    4: [("vlak dichtbij", -0.5, 0.62, "punt", 0.7, (560, 570)), ("pennen", 0.4, 0.38, "3d", 1.0)],
+    # zin 5: kleinere uitsnede, anders zakt het vinkje Exploded view (onderaan het scherm) achter de ondertitel
+    5: [("knop Exploded view", -0.7, 0.4, "muis", 0.6), ("uit elkaar", 0.2, 0.6, "3d", 1.0)],
     6: [("knop Make fit test", -0.6, 0.35, "muis", 0.9), ("proef dichtbij", -0.3, 0.65, "3d", 1.0)],
     7: [("knop Export parts", -0.7, 0.45, "muis", 0.9), ("geexporteerd", 0.1, 0.55, "muis", 0.9)],
     8: [("eind", 0.1, 1.0, "3d", 1.0)],
@@ -60,7 +62,7 @@ def main():
         van = 0.0 if i == 0 else (zinnen[i - 1]["eind"] + z["begin"]) / 2
         tot = tijden["lengte"] if i == len(zinnen) - 1 else (z["eind"] + zinnen[i + 1]["begin"]) / 2
         t = van
-        for j, (deel, plus, aandeel, soort, schaal) in enumerate(ZINNEN[z["nr"]]):
+        for j, (deel, plus, aandeel, soort, schaal, *punt) in enumerate(ZINNEN[z["nr"]]):
             eind = tot if j == len(ZINNEN[z["nr"]]) - 1 else t + (tot - van) * aandeel
             if deel not in d:
                 raise SystemExit(f"deel ontbreekt in film.json: {deel}")
@@ -71,6 +73,9 @@ def main():
                 # vóór N is de weergave het hele vak (hamer op het midden ervan), daarna loopt hij tot het paneel
                 cx = wx + ww // 2 if d[deel] < d.get("toets N", 0) else (wx + px) // 2
                 cy = wy + wh // 2
+                zoom = [[0, cx, cy, w], [round(duur, 3), cx, cy, int(w * 0.94)]]
+            elif soort == "punt":   # vaste plek in de weergave
+                cx, cy = punt[0]
                 zoom = [[0, cx, cy, w], [round(duur, 3), cx, cy, int(w * 0.94)]]
             else:
                 mx, my = muis_op(muis, d[deel] + plus + min(duur * 0.7, 1.0))

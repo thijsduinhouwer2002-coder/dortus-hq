@@ -30,5 +30,5 @@ Model: Ornate War Hammer by Ulan Cabanilla and James Ray Cock, Poly Haven, CC0 (
 
 ## Nog te doen
 1. Opname 2 nakijken (snijvlak dichtbij moet er nu in zitten, Exploded view zonder vangnet).
-2. Proef in Actions nakijken (release `regisseur-68-proef`): 30 bps, geluid_check, beelden.
+2. Proef in Actions nagekeken (ma 7 dec 12:25): 31,4 s, 30/1, 943 beelden, 0 tijdstempels buiten 1/30 s, geluid_check GOED (GEZIEN). Twee plekken verbeterd in `maak_plan.py` en lokaal op die opname getoetst: zin 4 zoomt nu in op het snijvlak (pengat en nummer zichtbaar), zin 5 kleinere uitsnede zodat het vinkje Exploded view niet meer achter de ondertitel valt.
 3. Mp3 van Max: workflow draait vanzelf. Dan 10 beelden bekijken, eerste beeld naar de blinde test (`organisatie/blindtest/sets/cuts-short-prop-eerste.json`), "Keur: Cuts-Short prop" voor Daan.
