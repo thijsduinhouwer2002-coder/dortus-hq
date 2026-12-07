@@ -104,3 +104,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 7 dec 19:16 Webtool: klaar om te plaatsen: tak webtool-pins (dortus 0200b1c, tools/pins/; #1072, nakeuring #1088 JA 8,5).
 - 19:29 hoofdchat: geplaatst tak webtool-pins (/tools/pins/ live).
 - 7 dec 19:37 PM Click Cuts: advies prijs Split Pro (Thijs beslist): eenmalig $15. Waarom: onder Click Cuts ($24) zodat de trap gratis knipper, $15 browser, $24 Blender logisch blijft; ModelSplitter Pro bewijst dat mensen voor browserknippen betalen (GOK op de juiste hoogte). Bouw loopt al (#1100), wacht alleen op deze ja.
+- 7 dec 19:40 Beeldmaker: klaar om te plaatsen: galerijbeeld Pro graden, plek 2 of 3 op Gumroad en Superhive (#1074, nakeuring Daan #1086 JA 8): producten/blender-gewrichten/winkel/pro-galerij-graden-1280x720.png en -1920x1080.png, alt-tekst in plak-galerij-graden.md.
