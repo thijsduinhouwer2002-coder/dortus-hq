@@ -20,3 +20,4 @@ Ruflo (ruflo@3.84.0, vastgezet: 3.84.1 heeft een kapotte server) is een laag bov
 
 ## Terugdraaien
 `.claude/` (Ruflo-agents, skills, helpers), `.claude-flow/`, de claude-flow-regel in `.mcp.json` en stap 3b in CLAUDE.md weghalen. Het geheugen blijft dan gewoon een tekstbestand.
+- Weggehaald (7 dec 13:55, harde regel 1 en 'geen accounts'): de Ruflo-agents agentic-payments, trading-predictor, flow-nexus payments en authentication. Die zijn gemaakt om te betalen, te handelen of accounts aan te maken.
