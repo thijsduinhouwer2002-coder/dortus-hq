@@ -34,7 +34,7 @@ Gewrichten na: ellebogen scharnier 0 tot 135, knieën scharnier 0 tot 60, heupen
 Elk lid een eigen deel, niets van nek en schouders overgeslagen, alle delen gesloten: **leveren**, met de twee regels hierboven in README.txt. Wel: voor elke levering kijkt iemand naar exploded.jpg, en op een echte Rexouium eerst zelf proberen.
 
 ## VRoid blijft gelijk
-De nieuwe weg komt alleen aan de beurt bij een knie die in rust meer dan 35 graden schuin staat, en pas na de gewone plekken. Op AvatarSample_D, E en F staat de knie 3,6 graden schuin (GEZIEN, gemeten na glTF-import met Temperance), dus daar loopt Pro precies dezelfde weg als voor deze wijziging (D 9 van 9, E 8 van 9, F 8 van 9, uitslag #1071). De e2e-toetsen op AvatarSample_D draaien na de push.
+De nieuwe weg komt alleen aan de beurt bij een knie die in rust meer dan 35 graden schuin staat, en pas na de gewone plekken. Op AvatarSample_D, E en F staat de knie 3,6 graden schuin (GEZIEN, gemeten na glTF-import met Temperance), dus daar loopt Pro precies dezelfde weg als voor deze wijziging (D 9 van 9, E 8 van 9, F 8 van 9, uitslag #1071). De e2e-toetsen op AvatarSample_D zijn na de push groen ("Blender gewrichten e2e", run 47882770177 op 413aedc, GEZIEN).
 
 Eerlijk: dit is een digitale proef. Niet geprint, niets beweerd over passen of klikken.
 
