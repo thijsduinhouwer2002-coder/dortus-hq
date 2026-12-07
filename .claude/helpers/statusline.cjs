@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * RuFlo V3 Statusline: delegation build (#2195)
+ * RuFlo V3 Statusline — delegation build (#2195)
  *
  * Fix for ruvnet/ruflo#2195: the previous version re-implemented all data
  * readers locally using fragile file probes that missed AgentDB patterns,
@@ -57,7 +57,7 @@ const BAKED_INSTALL_ROOT = "";
 // refreshes the statusline several times a second while streaming) don't
 // re-invoke the CLI each time.
 // #2337 bumped 10s → 60s.
-// Followup for anthropics/claude-code#70200 (Windows console-flash bug -
+// Followup for anthropics/claude-code#70200 (Windows console-flash bug —
 // claude.exe spawns hook/statusline subprocesses without CREATE_NO_WINDOW,
 // producing a visible cmd flash on every render): bumped 60s → 300s to
 // reduce the flash rate 5x on Windows until the upstream fix ships.
@@ -67,15 +67,15 @@ const CACHE_FILE = path.join(os.tmpdir(), 'ruflo-statusline-cache-' + require('c
 const CACHE_TTL_MS = 300000;
 
 // The promo/insight row is designed to rotate on a 20s cadence (funnel/
-// rotation.ts's ROTATION_SLOT_MS / funnel/promo.ts's insight-slot check -
+// rotation.ts's ROTATION_SLOT_MS / funnel/promo.ts's insight-slot check —
 // duplicated here as a bare number since this generated script has no
 // runtime import of the funnel module; keep in sync if that constant ever
 // changes). The rotation slot is only ever (re)computed SERVER-SIDE inside
-// the CLI subprocess this file shells out to: so a general 60s data cache
+// the CLI subprocess this file shells out to — so a general 60s data cache
 // (correct and necessary for #2337) silently made that 20s design
 // unreachable: cache.fresh stayed true across 2-3 whole rotation slots,
 // so the row visibly "didn't rotate" (user report). Fix: track promo
-// freshness on its OWN, tighter clock: when it lags behind the current
+// freshness on its OWN, tighter clock — when it lags behind the current
 // slot, fall through to a real CLI call even though the REST of the
 // cached data (security/swarm/system) is still within CACHE_TTL_MS. This
 // does not touch or regress #2337's fix; it only adds a narrower check.
@@ -86,7 +86,7 @@ const PROMO_ROTATION_SLOT_MS = 20000;
 // every time we successfully render a promo; read as a last resort so the row
 // never blinks out mid-session (was: 'promo shows then hides' bug report).
 const PROMO_MEMO_FILE = path.join(os.homedir(), '.ruflo', 'statusline-promo.json');
-const PROMO_MEMO_TTL_MS = 6 * 60 * 60 * 1000; // 6h: long enough to bridge any hiccup, short enough that a real disable takes effect fast.
+const PROMO_MEMO_TTL_MS = 6 * 60 * 60 * 1000; // 6h — long enough to bridge any hiccup, short enough that a real disable takes effect fast.
 
 // #2337: resolve an already-installed @claude-flow/cli (or ruflo) bin so we
 // can invoke it directly via `node`. The previous version called
@@ -97,13 +97,13 @@ const PROMO_MEMO_TTL_MS = 6 * 60 * 60 * 1000; // 6h: long enough to bridge any h
 //
 // Returns EVERY existing bin/cli.js candidate, in preference order (project,
 // monorepo, plugin marketplace, global node_modules including custom-prefix
-// layouts like ~/.npm-global): mirrors getPkgVersion()'s own path probing.
+// layouts like ~/.npm-global) — mirrors getPkgVersion()'s own path probing.
 //
 // Returns a list, not a single winner: `fs.existsSync` only proves a file is
 // present, not that it actually runs. A marketplace/npx-cached install can
 // exist on disk but be broken (observed in practice: a stale marketplace
 // checkout whose dist/ imports a workspace package, '@claude-flow/cli-core',
-// that isn't bundled there: every invocation throws ERR_MODULE_NOT_FOUND).
+// that isn't bundled there — every invocation throws ERR_MODULE_NOT_FOUND).
 // Picking the first EXISTING path and never falling through meant a single
 // broken install silently killed the promo row for the entire session (the
 // CLI call always failed, so the memo could never refresh and eventually
@@ -138,7 +138,7 @@ function resolveCliBinCandidates() {
       if (!fs.existsSync(p)) return false;
       // A candidate's bin/cli.js can exist on disk while its compiled
       // dist/ never got built (Claude Code's own plugin marketplace just
-      // git-clones the repo: no install/build step: so every marketplace
+      // git-clones the repo — no install/build step — so every marketplace
       // install is a source-only checkout by construction). Importing
       // dist/src/index.js from bin/cli.js then throws MODULE_NOT_FOUND on
       // every real command; only --version happens to survive it. Check
@@ -150,11 +150,11 @@ function resolveCliBinCandidates() {
 }
 
 // Return { fresh, promoFresh, data }. 'fresh' is true only if within the TTL
-//: but data is returned regardless (stale-while-revalidate). This lets us
+// — but data is returned regardless (stale-while-revalidate). This lets us
 // serve last known state (specifically the promo row) when the CLI is
 // slow/unavailable, so users don't see the funnel row flicker in and out on
 // cache expiry. 'promoFresh' is a SEPARATE, tighter check on the same clock
-// as PROMO_ROTATION_SLOT_MS: see that constant's comment for why the promo
+// as PROMO_ROTATION_SLOT_MS — see that constant's comment for why the promo
 // row needs its own freshness bound distinct from the general 60s TTL.
 function readCache() {
   try {
@@ -181,7 +181,7 @@ function writeCache(data) {
 }
 
 // Last resort: read a memoized promo (up to 6h old). Used when no cache and
-// no CLI response is available: the row still renders, so users don't see
+// no CLI response is available — the row still renders, so users don't see
 // the disclosure blink out. Returns null when the memo is absent, expired,
 // or malformed. Never throws.
 function readPromoMemo() {
@@ -205,7 +205,7 @@ function readPromoMemo() {
  */
 // Overlay the memoized promo onto any data object that's missing one. This is
 // the safety net that keeps the funnel row rendered when an OLDER cached CLI
-// version is picked up by npx: that older CLI succeeds but omits promo, so
+// version is picked up by npx — that older CLI succeeds but omits promo, so
 // the JSON round-trips clean but without our row. We patch it back here.
 function overlayMemoPromo(data) {
   if (data && !data.promo) {
@@ -218,26 +218,26 @@ function overlayMemoPromo(data) {
 function getStatuslineData() {
   const cache = readCache();
   // Both clocks must be satisfied to skip the CLI call entirely: the general
-  // 60s TTL (#2337: don't re-spawn the CLI on every rapid re-render) AND the
-  // tighter promo-rotation clock (this fix: don't let a still-fresh 60s
+  // 60s TTL (#2337 — don't re-spawn the CLI on every rapid re-render) AND the
+  // tighter promo-rotation clock (this fix — don't let a still-fresh 60s
   // cache silently freeze the promo/insight row across multiple 20s slots).
   if (cache.fresh && cache.promoFresh) {
     return applyLocalOverlays(overlayMemoPromo(cache.data));
   }
 
-  // #2337: prefer an already-installed CLI bin via direct `node` invocation -
+  // #2337: prefer an already-installed CLI bin via direct `node` invocation —
   // no npx, no registry round-trip, no @latest re-resolve per render. Try
   // every candidate that actually EXISTS (not just the first) before falling
   // back to `npx --prefer-offline @claude-flow/cli` (no @latest); an existing
   // but broken install (e.g. a stale marketplace checkout missing a bundled
   // workspace dep) must not block trying the next one.
   //
-  // No `2>/dev/null` here (deliberately): the execSync call below already
+  // No `2>/dev/null` here (deliberately) — the execSync call below already
   // sets stdio: ['pipe','pipe','pipe'], which captures/discards stderr at the
   // Node level regardless of shell. The redirect was redundant on POSIX and
   // actively broke every candidate on Windows: cmd.exe (execSync's default
   // shell there) doesn't understand /dev/null, so the CLI delegation always
-  // failed, silently degrading every render to buildLocalFallback(): 0%
+  // failed, silently degrading every render to buildLocalFallback() — 0%
   // intelligence and an empty promo row (the memo cache that keeps the row
   // populated across CLI hiccups is only ever written from a SUCCESSFUL
   // delegation, so it could never get seeded on Windows either).
@@ -262,7 +262,7 @@ function getStatuslineData() {
         cmd,
         { encoding: 'utf-8', timeout: 8000, stdio: ['pipe', 'pipe', 'pipe'], cwd: CWD, env: getSafeEnv(), windowsHide: true }
       ).trim();
-      // The CLI may emit preamble lines before the JSON: find the first '{'.
+      // The CLI may emit preamble lines before the JSON — find the first '{'.
       const jsonStart = raw.indexOf('{');
       if (jsonStart === -1) throw new Error('no JSON in CLI output');
       const data = JSON.parse(raw.slice(jsonStart));
@@ -272,7 +272,7 @@ function getStatuslineData() {
       overlayMemoPromo(data);
       writeCache(data);
       return data;
-    } catch { /* this candidate unavailable, broken, or timed out: try the next */ }
+    } catch { /* this candidate unavailable, broken, or timed out — try the next */ }
   }
 
   // Stale-while-revalidate: if we have any cached data, keep serving it so the
@@ -423,28 +423,28 @@ function getLocalIntegration() {
 
 // ─── Security freshness overlay (ruvnet/ruflo#2776) ──────────────
 // The shipped CLI producer (dist/src/funnel/local-signals.js getSecurityStatus)
-// only ever emits PENDING / CLEAN / ISSUES: it captures `scannedAt` but never
+// only ever emits PENDING / CLEAN / ISSUES — it captures `scannedAt` but never
 // inspects it, so a year-old scan renders 🛡 ✓ forever and the renderer's
 // STALE / IN_PROGRESS branches are unreachable. Worse, when CLI delegation
 // fails, the stale-while-revalidate cache (readCache() below) keeps serving
 // the pre-scan PENDING pill indefinitely, so a user who runs the advertised
-// `ruflo security scan` sees no change: the pill freezes at "scan pending".
+// `ruflo security scan` sees no change — the pill freezes at "scan pending".
 //
 // This overlay recomputes the security block from disk on EVERY render (same
 // pattern as adrs/agentdb/tests/hooks above), which:
-//   1) Makes STALE reachable: when the newest scan is older than
-//      RUFLO_SCAN_STALE_HOURS (default 24h: matches the CVE feed refresh
+//   1) Makes STALE reachable — when the newest scan is older than
+//      RUFLO_SCAN_STALE_HOURS (default 24h — matches the CVE feed refresh
 //      cadence), report STALE regardless of what the cached CLI JSON says.
-//   2) Makes IN_PROGRESS reachable: when a `scan-in-progress` marker file
+//   2) Makes IN_PROGRESS reachable — when a `scan-in-progress` marker file
 //      exists and is younger than SECURITY_IN_PROGRESS_MAX_MIN (guards against
 //      a crashed scan leaving the marker behind).
-//   3) Caps the "scan pending" display window: if PENDING has been shown for
+//   3) Caps the "scan pending" display window — if PENDING has been shown for
 //      >RUFLO_SCAN_PENDING_CAP_MIN (default 30) without a completion write,
 //      switch to STALE and stop rendering the yellow indicator. The tracker
 //      lives in ~/.ruflo/statusline-scan-pending-since.json, keyed by CWD
 //      hash so multiple project checkouts don't collide.
 //   4) Since this runs AFTER readCache() serves stale data, it bypasses the
-//      "pill freezes at PENDING" freeze in defect 2: the overlay reads
+//      "pill freezes at PENDING" freeze in defect 2 — the overlay reads
 //      fresh disk state even when the CLI delegation is broken.
 const SECURITY_STALE_HOURS = Math.max(1, parseInt(process.env.RUFLO_SCAN_STALE_HOURS || '24', 10) || 24);
 const SECURITY_PENDING_CAP_MIN = Math.max(1, parseInt(process.env.RUFLO_SCAN_PENDING_CAP_MIN || '30', 10) || 30);
@@ -507,7 +507,7 @@ function getLocalSecurity(cliSecurity) {
   } catch { /* ignore */ }
 
   if (newestPath) {
-    // We have a scan on disk: the never-scanned pending tracker is no longer
+    // We have a scan on disk — the never-scanned pending tracker is no longer
     // relevant. Clear it so a re-created directory can start a fresh window.
     writePendingSince(null);
 
@@ -527,7 +527,7 @@ function getLocalSecurity(cliSecurity) {
         else if (Array.isArray(j.findings)) findings = j.findings.length;
         else if (j.summary && typeof j.summary.total === 'number') findings = j.summary.total;
       }
-    } catch { /* ignore parse: fall back to mtime + cached findings */ }
+    } catch { /* ignore parse — fall back to mtime + cached findings */ }
 
     base.findings = Math.max(0, findings || 0);
     base.scannedAt = new Date(scannedAtMs).toISOString();
@@ -557,7 +557,7 @@ function getLocalSecurity(cliSecurity) {
 
   // Truly never-scanned: track how long we've shown PENDING. After the cap,
   // escalate to STALE with the dim/gray glyph so the pill visibly stops
-  // shouting for attention: the user has either ignored it for 30 min or
+  // shouting for attention — the user has either ignored it for 30 min or
   // the scan is silently failing to write.
   let pendingSince = readPendingSince();
   if (pendingSince === null || typeof pendingSince !== 'number') {
@@ -583,7 +583,7 @@ function countPatternsCached(file) {
   try {
     const memo = JSON.parse(fs.readFileSync(PATTERN_COUNT_CACHE, 'utf-8'));
     if (memo && memo[file] && memo[file].key === key) return memo[file].count;
-  } catch { /* no memo yet, or unreadable: fall through and recount */ }
+  } catch { /* no memo yet, or unreadable — fall through and recount */ }
 
   let count = 0;
   try {
@@ -607,7 +607,7 @@ function countPatternsCached(file) {
 // dead CLI must not render as "no learning". Without this, every candidate in
 // resolveCliBinCandidates() failing (a source-only marketplace checkout, or an
 // npx fetch that dies in a workspace root) silently degraded the brain to a
-// hardcoded 0% while the overlaid segments beside it kept showing live data -
+// hardcoded 0% while the overlaid segments beside it kept showing live data —
 // indistinguishable from a genuine zero. Same reasoning as getLocalAgentDB(),
 // which had to start reading locally after the statusline reported "Vectors 0"
 // on a database holding thousands.
@@ -763,7 +763,7 @@ function readJSON(filePath) {
   return null;
 }
 
-// ─── Git info (pure-Node / single exec: needed for branch display) ──────────
+// ─── Git info (pure-Node / single exec — needed for branch display) ──────────
 
 function getGitInfo() {
   const result = {
@@ -908,7 +908,7 @@ function getCostFromStdin() {
 
 // Compares dotted-numeric version strings (e.g. "3.27.1" vs "3.27.10").
 // Returns >0 if a>b, <0 if a<b, 0 if equal-as-far-as-parseable. Deliberately
-// simple (no prerelease/build-metadata handling): this only orders local
+// simple (no prerelease/build-metadata handling) — this only orders local
 // package.json versions against each other, never anything untrusted from
 // a payload, so a full semver implementation would be dead weight here.
 function compareVersions(a, b) {
@@ -925,12 +925,12 @@ function compareVersions(a, b) {
 // #2742: when CWD is a linked git worktree, it has no node_modules of its
 // own (worktrees don't get their own `npm install`), so every CWD-relative
 // probe in getPkgVersion() misses and the version silently falls back to
-// the baked-in default: even though the main repo's install a few
+// the baked-in default — even though the main repo's install a few
 // directories away is perfectly resolvable. A linked worktree's `.git` is
 // a plain FILE (not a directory) containing `gitdir: <main>/.git/worktrees/
 // <name>`; walk up from CWD to find it, parse the pointer, and strip the
 // trailing `.git/worktrees/<name>` segment to recover the main repo root.
-// Pure fs: no `git rev-parse` spawn (statusline renders are latency-
+// Pure fs — no `git rev-parse` spawn (statusline renders are latency-
 // sensitive; this doc comment's neighbors are explicit about avoiding
 // spawns in the render path).
 function resolveWorktreeMainRoot() {
@@ -945,7 +945,7 @@ function resolveWorktreeMainRoot() {
           const wtGitDir = m && m[1].trim();
           if (wtGitDir) {
             // Git writes this pointer with forward slashes even on Windows
-            // (a git-for-windows convention for its own internal files) -
+            // (a git-for-windows convention for its own internal files) —
             // path.sep (backslash on win32) never matches, so normalize
             // before searching rather than building an OS-specific marker.
             const normalized = wtGitDir.replace(/\\/g, '/');
@@ -954,7 +954,7 @@ function resolveWorktreeMainRoot() {
             if (idx > 0) return normalized.slice(0, idx);
           }
         }
-        return null; // a real (non-worktree) .git dir: nothing to resolve
+        return null; // a real (non-worktree) .git dir — nothing to resolve
       }
       const parent = path.dirname(dir);
       if (parent === dir) return null; // reached filesystem root
@@ -967,7 +967,7 @@ function resolveWorktreeMainRoot() {
 
 function getPkgVersion() {
   // Baked in at generation time from the real running CLI's own resolved
-  // version (see generateStatuslineScript()'s doc comment): correct even
+  // version (see generateStatuslineScript()'s doc comment) — correct even
   // when this renders via a pure npx invocation with no local install for
   // the candidate scan below to find.
   let ver = "3.32.8";
@@ -980,7 +980,7 @@ function getPkgVersion() {
       path.join(CWD, 'node_modules', 'ruflo', 'package.json'),
       path.join(CWD, 'v3', '@claude-flow', 'cli', 'package.json'),
     ];
-    // #2742: CWD is a linked git worktree with no node_modules of its own -
+    // #2742: CWD is a linked git worktree with no node_modules of its own —
     // probe the main repo's install too, so a worktree session shows the
     // same version a main-repo session would.
     const worktreeMainRoot = resolveWorktreeMainRoot();
@@ -993,7 +993,7 @@ function getPkgVersion() {
     }
     // #2221: global installs (npm i -g ruflo) live outside CWD/node_modules, so the
     // probes above all miss and the version falls back to the hard-coded default.
-    // Derive the global node_modules dir from the running node binary (no npm spawn -
+    // Derive the global node_modules dir from the running node binary (no npm spawn —
     // statusline renders often). Covers nvm/mise (bin/../lib/node_modules) and Windows
     // (bin/node_modules) layouts.
     try {
@@ -1020,7 +1020,7 @@ function getPkgVersion() {
     // Pick the HIGHEST version among every candidate that exists, not the
     // first one found. The marketplace plugin path is probed first (list
     // order above), but Claude Code's own plugin marketplace mechanism
-    // syncs on its own git-pull cadence, independent of npm publishes: a
+    // syncs on its own git-pull cadence, independent of npm publishes — a
     // freshly-published npm version can sit alongside a stale marketplace
     // checkout for a while (observed live: marketplace one release behind
     // right after a publish). Taking the first EXISTING candidate meant the
@@ -1055,7 +1055,7 @@ function generateStatusline() {
   const costInfo = getCostFromStdin();
   // Named RUFLO_VERSION (not pkgVersion) so the #1951 regression guard
   // (scripts/audit-fix-invariants.mjs) can pin its presence in the emitted
-  // .cjs artifact: without it the header silently reverts to a hard-coded
+  // .cjs artifact — without it the header silently reverts to a hard-coded
   // "RuFlo V3.5" for anyone whose install doesn't match the first probe path.
   const RUFLO_VERSION = getPkgVersion();
 
@@ -1096,11 +1096,11 @@ function generateStatusline() {
 
   const lines = [];
 
-  // 3-line design (fits Claude Code's visible statusline area: line 4+ gets
+  // 3-line design (fits Claude Code's visible statusline area — line 4+ gets
   // replaced by the system guidance / input prompt line):
-  //   Line 1: Header (RuFlo version · git · model · timing · context · cost)
-  //   Line 2: Compressed ops (Swarm · Hooks · 🧠 · 💾 · Health)
-  //   Line 3: Promo / disclosure row (funnel surface, ADR-301)
+  //   Line 1 — Header (RuFlo version · git · model · timing · context · cost)
+  //   Line 2 — Compressed ops (Swarm · Hooks · 🧠 · 💾 · Health)
+  //   Line 3 — Promo / disclosure row (funnel surface, ADR-301)
 
   // ─── Line 1: header ────────────────────────────────────────────
   let header = c.bold + c.brightPurple + '▊ RuFlo V' + RUFLO_VERSION + ' ' + c.reset;
@@ -1142,7 +1142,7 @@ function generateStatusline() {
   opsParts.push(c.cyan + 'Swarm ' + swarmInd + agentsColor + activeAgents + c.reset + '/' + c.brightWhite + maxAgents + c.reset);
   if (subAgents > 0) opsParts.push(c.brightPurple + '👥 ' + subAgents + c.reset);
   opsParts.push(c.cyan + 'Hooks ' + hooksColor + hooksEnabled + c.reset + '/' + c.brightWhite + hooksTotal + c.reset);
-  opsParts.push(intellColor + '🧠 ' + (intelligencePct === null ? '-' : intelligencePct + '%') + c.reset);
+  opsParts.push(intellColor + '🧠 ' + (intelligencePct === null ? '—' : intelligencePct + '%') + c.reset);
   opsParts.push(c.brightCyan + '💾 ' + memoryMB + 'MB' + c.reset);
   // Health: one glyph when green, terse copy when there's something to act on.
   if (healthAllGreen) {
@@ -1150,7 +1150,7 @@ function generateStatusline() {
   } else {
     // #2776: STALE gets dim/gray (distinct from the actionable yellow of
     // PENDING/IN_PROGRESS) so a stale pill visibly stops shouting for
-    // attention: the user can act on the "run ruflo security scan" prompt or
+    // attention — the user can act on the "run ruflo security scan" prompt or
     // ignore it without a permanently-yellow indicator.
     if (secStatus === 'PENDING') opsParts.push(c.brightYellow + '🛡 scan pending' + c.reset);
     else if (secStatus === 'IN_PROGRESS') opsParts.push(c.brightYellow + '🛡 scanning…' + c.reset);
@@ -1168,7 +1168,7 @@ function generateStatusline() {
   //   disclosure  → brightCyan   (announcement / capability link)
   //   promotional → brightPurple (Cognitum sponsor spot)
   //   educational → yellow       (a tip)
-  //   insight     → brightRed    (environment/task-aware, local, actionable -
+  //   insight     → brightRed    (environment/task-aware, local, actionable —
   //                               distinct from remote content on purpose)
   const promoRow = getPromoRow(d);
   if (promoRow) {
@@ -1192,12 +1192,12 @@ function generateStatusline() {
 // The final destination hosts (cognitum.one / agentics.org) AND the
 // click-redirect host are both allowlisted here: promo.ts routes every
 // clickable message through the server-side click-redirect (ADR-311 §7)
-// so promo_open + geo are captured before the 302 to the real target -
+// so promo_open + geo are captured before the 302 to the real target —
 // so the OSC 8 link the renderer emits points at the redirect host, not
 // the final destination directly.
 const PROMO_LINK_HOSTS = new Set([
   'cognitum.one', 'www.cognitum.one', 'docs.cognitum.one',
-  // agentics.org: OSS foundation, distinct sponsor domain. Kept in sync
+  // agentics.org — OSS foundation, distinct sponsor domain. Kept in sync
   // with messages.ts ALLOWED_URL_HOSTS.
   'agentics.org', 'www.agentics.org',
   // Click-redirect host (funnel.ruv.io once its TLS cert is live; the raw
@@ -1209,7 +1209,7 @@ const PROMO_LINK_HOSTS = new Set([
 ]);
 
 // Emit OSC 8 hyperlinks unless the environment is known-broken. tmux mangles
-// raw OSC 8 (see anthropics/claude-code#27047): opt in via env if wrapped.
+// raw OSC 8 (see anthropics/claude-code#27047) — opt in via env if wrapped.
 function terminalSupportsHyperlinks() {
   if (process.env.CI || process.env.GITHUB_ACTIONS) return false;
   if (process.env.TERM === 'dumb') return false;
@@ -1220,7 +1220,7 @@ function terminalSupportsHyperlinks() {
 
 // Wrap a label in an OSC 8 hyperlink escape sequence. Falls back to the raw
 // label whenever the URL is not an allowlisted https target, when the terminal
-// can't render hyperlinks, or when parsing fails: a broken link must never
+// can't render hyperlinks, or when parsing fails — a broken link must never
 // leave a raw URL or stray escape in the statusline output.
 function safeTerminalLink(label, url) {
   if (!terminalSupportsHyperlinks()) return label;
@@ -1241,7 +1241,7 @@ function getPromoRow(d) {
     if (/^(0|false|off|no)$/i.test(String(process.env.RUFLO_FUNNEL || ''))) return null;
     const promo = d && d.promo;
     if (!promo || typeof promo.text !== 'string') return null;
-    // Strip control chars / ANSI / bidi overrides: promo copy is data and
+    // Strip control chars / ANSI / bidi overrides — promo copy is data and
     // must never emit its own terminal sequences. Hard-cap length AFTER the
     // strip; append an ellipsis when the cap fires so the row visibly reads
     // as truncated instead of chopping a word mid-character (was: silent
@@ -1252,15 +1252,15 @@ function getPromoRow(d) {
     if (text.length === 0) return null;
     // Split the label from the trailing "· manage: ruflo settings" instruction
     // so each part gets styling that matches what it actually IS:
-    //   1. label  : OSC 8 hyperlink + underline. A real clickable link.
-    //   2. "manage:": dim. Just a connector word, no action implied.
-    //   3. "ruflo settings": bold/bright, NOT underlined. This is a shell
-    //      command the user TYPES, not a link they CLICK: a terminal can
+    //   1. label   — OSC 8 hyperlink + underline. A real clickable link.
+    //   2. "manage:" — dim. Just a connector word, no action implied.
+    //   3. "ruflo settings" — bold/bright, NOT underlined. This is a shell
+    //      command the user TYPES, not a link they CLICK — a terminal can
     //      never safely execute a command from a click (that would let any
     //      server-served message run arbitrary commands), so we deliberately
     //      avoid the underline/OSC8 cues that imply "clickable". Bold+bright
-    //      instead signals "this is the important bit: copy/type it".
-    // Educational tips have no manage tail and no URL: plain text through.
+    //      instead signals "this is the important bit — copy/type it".
+    // Educational tips have no manage tail and no URL — plain text through.
     const manageIdx = text.indexOf(' · manage: ');
     const label = manageIdx > 0 ? text.slice(0, manageIdx) : text;
     const manageWord = manageIdx > 0 ? ' · manage: ' : '';
@@ -1277,11 +1277,11 @@ function getPromoRow(d) {
     // escape wouldn't visibly re-apply because we already emitted an explicit FG.
     const FG_DEFAULT = '[39m';
     // Some hosts (Claude Code's Windows UI, cmd.exe, older mintty) don't
-    // render OSC 8 hyperlinks as clickable: the label just underlines and
+    // render OSC 8 hyperlinks as clickable — the label just underlines and
     // clicks do nothing. Append a "(domain)" suffix so the destination is
     // visible/copyable everywhere. Wrap the suffix in OSC 8 too so terminals
     // that DO support hyperlinks give users TWO click targets (label AND
-    // domain hint) instead of one: some Windows hosts render one but not
+    // domain hint) instead of one — some Windows hosts render one but not
     // the other depending on how the statusline row is parsed.
     // Only for URLs (not educational tips), and only when the label doesn't
     // already end in the domain to avoid duplication.
@@ -1298,21 +1298,21 @@ function getPromoRow(d) {
         } catch { /* not a click-redirect, keep the raw host */ }
         if (displayHost && !label.toLowerCase().endsWith(displayHost.toLowerCase())) {
           // safeTerminalLink returns the plain string if URL isn't allowlisted
-          // or the terminal can't do OSC 8: either way the domain stays visible.
+          // or the terminal can't do OSC 8 — either way the domain stays visible.
           const clickableDomain = safeTerminalLink(displayHost, promo.url);
           visibleUrlHint = DIM_ON + ' (' + clickableDomain + ')' + DIM_OFF;
         }
-      } catch { /* malformed URL: omit hint, never break the row */ }
+      } catch { /* malformed URL — omit hint, never break the row */ }
     }
-    // "Entire row clickable" (user request): wrap the whole assembled
+    // "Entire row clickable" (user request) — wrap the whole assembled
     // string in ONE OSC 8 hyperlink instead of just the label. The command
     // portion keeps its bold + bright-white treatment (no underline) so it
     // still VISUALLY reads as a shell command the user should type, not a
-    // link: but if the user clicks anywhere on the row (label, domain
+    // link — but if the user clicks anywhere on the row (label, domain
     // hint, connector, even the command text), the terminal opens the URL.
     // Clicking DOES NOT execute the command; it just opens the target URL,
     // which is safe. Terminals that ignore OSC 8 render the whole row as
-    // styled text and no click behavior: the previous fallback (visible
+    // styled text and no click behavior — the previous fallback (visible
     // domain suffix) still keeps the destination readable.
     const wrapWholeRowInHyperlink = (assembled) => {
       if (!promo.url) return assembled;
@@ -1338,7 +1338,7 @@ function getPromoRow(d) {
   }
 }
 
-// JSON output: delegates to CLI for accuracy; caller can use --json flag
+// JSON output — delegates to CLI for accuracy; caller can use --json flag
 function generateJSON() {
   const d = getStatuslineData();
   const git = getGitInfo();

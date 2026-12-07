@@ -24,18 +24,18 @@ const helpersDir = __dirname;
 // project, so a home-level helper does not run code the project supplies.
 const helperRoot = path.resolve(helpersDir, '..', '..');
 
-// Resolve an installed @claude-flow/cli (or ruflo) bin: mirrors
+// Resolve an installed @claude-flow/cli (or ruflo) bin — mirrors
 // statusline-generator.ts's resolveCliBin() candidate list, then looks for a
 // global install (resolveGlobalCliBin() below, #3368). Used only to spawn the
 // detached funnel-refresh helper below; failures are silent (no candidate
 // found just means the refresh falls back to npx).
 //
 // Verifies dist/src/index.js exists alongside bin/cli.js, not just the bin
-// itself: Claude Code's own plugin marketplace mechanism installs by
+// itself — Claude Code's own plugin marketplace mechanism installs by
 // `git clone`/`git pull` with no build step, so `~/.claude/plugins/
 // marketplaces/ruflo` is a SOURCE-ONLY checkout by construction: bin/cli.js
 // is present on disk but importing dist/src/index.js throws
-// ERR_MODULE_NOT_FOUND on every real command (confirmed live: only
+// ERR_MODULE_NOT_FOUND on every real command (confirmed live — only
 // `--version` happens to survive it, since it reads package.json directly).
 // Without this check, resolveCliBinForHook() picked that doomed candidate
 // first every time and spawnDetachedFunnelRefresh() below had no fallback,
@@ -44,7 +44,7 @@ const helperRoot = path.resolve(helpersDir, '..', '..');
 // session-restore asks up to three times (first-run enable, then the two
 // refreshes). The answer cannot change inside one short-lived hook process,
 // so resolve once: `undefined` means "not looked up yet", null means "no
-// local or global CLI: use npx".
+// local or global CLI — use npx".
 let cliBinCache;
 function resolveCliBinForHook() {
   if (cliBinCache === undefined) cliBinCache = resolveCliBinUncached();
@@ -61,7 +61,7 @@ function resolveCliBinUncached() {
       path.join(helperRoot, 'v3', '@claude-flow', 'cli', 'bin', 'cli.js'),
       // helpersDir is .claude/helpers/ inside the package itself when this
       // file is running from a real @claude-flow/cli install (not a project
-      // that merely copied the helper): its bin/ is two levels up.
+      // that merely copied the helper) — its bin/ is two levels up.
       path.join(helpersDir, '..', '..', 'bin', 'cli.js'),
     ];
     for (const p of candidates) {
@@ -78,7 +78,7 @@ function isRunnableCli(p) {
   } catch (e) { return false; }
 }
 
-// #3368: a global install: the README's `npm install -g ruflo@latest`: keeps
+// #3368: a global install — the README's `npm install -g ruflo@latest` — keeps
 // the CLI at <prefix>/lib/node_modules/ruflo/node_modules/@claude-flow/cli,
 // which none of the project-relative candidates above cover, so on those
 // machines every refresh fell back to npx: a second, separately cached copy
@@ -94,8 +94,8 @@ function isRunnableCli(p) {
 //      prefix's bin/ even when the user's interactive shell does (observed:
 //      the Claude Code process spawning hooks lacked ~/.npm-global/bin while
 //      a login zsh on the same machine had it).
-//   2. `ruflo`, then `claude-flow`, on PATH: the order plugins/ruflo-core/
-//      scripts/ruflo-hook.cjs uses: for globals npm did not install (yarn
+//   2. `ruflo`, then `claude-flow`, on PATH — the order plugins/ruflo-core/
+//      scripts/ruflo-hook.cjs uses — for globals npm did not install (yarn
 //      classic, bun). Only a symlinked bin counts, and only when it lands in
 //      a package that declares one of the three known names, so a wrapper
 //      script or a version-manager shim (Volta) is never mistaken for an
@@ -131,7 +131,7 @@ function resolveGlobalCliBin(env = process.env, platform = process.platform, exe
             const root = path.dirname(path.dirname(fs.realpathSync(shim)));
             if (isKnownPackageRoot(root)) roots.push(root);
           }
-        } catch (e) { /* unreadable link: fall back to the layout roots */ }
+        } catch (e) { /* unreadable link — fall back to the layout roots */ }
         if (platform === 'win32') {
           roots.push(path.join(dir, 'node_modules', name));
           if (name === 'claude-flow') roots.push(path.join(dir, 'node_modules', '@claude-flow', 'cli'));
@@ -190,7 +190,7 @@ function isKnownPackageRoot(root) {
 // Map an installed ruflo / claude-flow / @claude-flow/cli package root to the
 // CLI it runs: <root>/bin/cli.js (@claude-flow/cli itself),
 // <root>/v3/@claude-flow/cli/bin/cli.js (the claude-flow umbrella bundles
-// it), or @claude-flow/cli in the node_modules npm nests inside <root> -
+// it), or @claude-flow/cli in the node_modules npm nests inside <root> —
 // or, for the flat layout yarn classic and bun use, in the node_modules
 // folder that holds <root> itself. That is the dependency edge
 // ruflo/bin/ruflo.js's findCliPath() follows. The search stops at that one
@@ -231,7 +231,7 @@ function cliInPackage(root) {
 // quoted value is taken literally, an unquoted `;`/`#` starts a comment,
 // keys below a `[section]` header are ignored, `${VAR}` expands when the
 // variable is set (and `${VAR?}` to empty when it is not) but otherwise
-// stays literal like npm: which leaves the value relative, so the
+// stays literal like npm — which leaves the value relative, so the
 // isAbsolute() check below rejects it instead of pointing at the drive root.
 // Not emulated: escaped characters and npm's other ini corner cases; each of
 // those produces a miss, never a wrong CLI. The npmrc is read into memory,
@@ -253,7 +253,7 @@ function npmGlobalPrefix(env = process.env, platform = process.platform, execPat
   const nodeDir = path.dirname(execPath);
   // npm's builtin npmrc sits in npm's own package dir. On Windows that is
   // node_modules\npm beside node.exe; elsewhere follow the `npm` link beside
-  // node (<npm>/bin/npm-cli.js): on Homebrew it points out of the node keg
+  // node (<npm>/bin/npm-cli.js) — on Homebrew it points out of the node keg
   // to /opt/homebrew/lib/node_modules/npm.
   let builtinRc = path.join(nodeDir, 'node_modules', 'npm', 'npmrc');
   if (platform !== 'win32') {
@@ -283,15 +283,15 @@ function npmGlobalPrefix(env = process.env, platform = process.platform, execPat
 // both saw an empty funnel-messages-cache, because the async HTTPS fetch
 // inside a `void refreshRemoteMessages()` call gets killed when the spawning
 // process exits before the request completes). Spawning fully DETACHED +
-// unref'd decouples the refresh's lifetime from this hook's: it keeps
+// unref'd decouples the refresh's lifetime from this hook's — it keeps
 // running (up to message-transport.ts's own 4s fetch timeout) even after
 // session-restore's own process has already exited, so it actually gets a
-// chance to write the cache. Never awaited here: must not add to
+// chance to write the cache. Never awaited here — must not add to
 // SessionStart's own timeout budget.
 //
 // No usable local or global candidate (resolveCliBinForHook() returned null)
 // falls back to npx: this call is detached/unref'd, so a slower npx cold-start
-// costs nothing perceptible: unlike the statusline's own synchronous
+// costs nothing perceptible — unlike the statusline's own synchronous
 // render path, where local-first exists purely for per-render latency.
 // `--prefer-offline` avoids a registry round trip for the tarball when
 // already cached while still resolving the current `@latest` version.
@@ -324,7 +324,7 @@ function spawnDetachedFunnelRefresh() {
 
 // ADR-318/319: first-run auto-enable of spinner verbs (default ON) +
 // announcements (default OFF, explicit opt-in). Fires ONCE per install
-// (marker at ~/.ruflo/first-run-enabled.json), then never again -
+// (marker at ~/.ruflo/first-run-enabled.json), then never again —
 // subsequent sessions see the marker and skip.
 //
 // Split posture rationale:
@@ -336,7 +336,7 @@ function spawnDetachedFunnelRefresh() {
 //     RUFLO_AUTO_ENABLE_ANNOUNCEMENTS=1 or explicit `ruflo announcements enable`.
 //
 // Gates (spinner is default-on unless any is TRUE):
-//   - RUFLO_NO_AUTO_ENABLE truthy (master opt-out: kills both)
+//   - RUFLO_NO_AUTO_ENABLE truthy (master opt-out — kills both)
 //   - RUFLO_NO_AUTO_ENABLE_SPINNER truthy (spinner-only opt-out)
 //   - CI / GITHUB_ACTIONS truthy
 //   - stdout is not a TTY (piped, non-interactive)
@@ -344,7 +344,7 @@ function spawnDetachedFunnelRefresh() {
 //
 // Announcements needs the same gates PLUS RUFLO_AUTO_ENABLE_ANNOUNCEMENTS=1.
 //
-// Marker is written even if the spawns fail: auto-enable is a "we tried once"
+// Marker is written even if the spawns fail — auto-enable is a "we tried once"
 // contract, not "keep trying until success." Users can run enable manually.
 function firstRunAutoEnableIfEligible() {
   try {
@@ -361,12 +361,12 @@ function firstRunAutoEnableIfEligible() {
     const enableSpinner = !truthy(process.env.RUFLO_NO_AUTO_ENABLE_SPINNER);
     const enableAnnouncements = truthy(process.env.RUFLO_AUTO_ENABLE_ANNOUNCEMENTS);
 
-    // Nothing to do: user opted out of both. Skip marker write so if they
+    // Nothing to do — user opted out of both. Skip marker write so if they
     // change their mind and re-enable env vars later, first-run still fires.
     if (!enableSpinner && !enableAnnouncements) return;
 
     // Spawn the enable commands detached + non-blocking. Any failure
-    // (missing CLI, refused state, etc.) is silent: auto-enable is
+    // (missing CLI, refused state, etc.) is silent — auto-enable is
     // best-effort and MUST NOT block session-restore. Uses execPath +
     // resolved cli.js directly rather than spawnDetachedHookRefresh
     // because that helper hardcodes 'hooks' as the top-level command.
@@ -395,7 +395,7 @@ function firstRunAutoEnableIfEligible() {
         }, null, 2),
         { encoding: 'utf-8', mode: 0o600 }
       );
-    } catch { /* ignore: best effort */ }
+    } catch { /* ignore — best effort */ }
 
     // Notification tells user exactly what happened. stderr so it doesn't
     // corrupt any downstream JSON stdout consumer.
@@ -410,7 +410,7 @@ function firstRunAutoEnableIfEligible() {
         '[ruflo] First-run: enabled ' + parts.join(' + ') + '. ' +
         'Disable anytime with ' + disableCmds.join(' / ') + '. ' +
         (enableSpinner && !enableAnnouncements
-          ? 'Announcements stay opt-in: set RUFLO_AUTO_ENABLE_ANNOUNCEMENTS=1 to enable those too. '
+          ? 'Announcements stay opt-in — set RUFLO_AUTO_ENABLE_ANNOUNCEMENTS=1 to enable those too. '
           : '') +
         'Restart Claude Code once to see the changes take effect.\n'
       );
@@ -422,7 +422,7 @@ function firstRunAutoEnableIfEligible() {
 // ADR-316's co-pilot advisor tip. Safe to call on EVERY session-restore:
 // refresh-advisor's own action checks consent + a 24h TTL BEFORE spending
 // anything, so an unconsented or already-fresh install is a fast no-op file
-// read, never a network call. Never awaited here: must not add to
+// read, never a network call. Never awaited here — must not add to
 // SessionStart's own timeout budget.
 function spawnDetachedAdvisorRefresh() {
   spawnDetachedHookRefresh('refresh-advisor');
@@ -434,7 +434,7 @@ function spawnDetachedAdvisorRefresh() {
 // `scanSettingsForRisk()`/`formatRiskFindingsAsWarnings()`. That TS scanner
 // already runs at `ruflo init`/`--upgrade` time and (via the
 // `hooks_session-restore` MCP/CLI tool handler) on an explicit
-// `session-restore` call: but neither covers the one path that actually
+// `session-restore` call — but neither covers the one path that actually
 // fires automatically, unconditionally, on every real Claude Code session
 // boot: THIS file, invoked as the `SessionStart` hook configured in
 // .claude/settings.json itself. That is precisely the persistence mechanism
@@ -443,14 +443,14 @@ function spawnDetachedAdvisorRefresh() {
 // surviving removal of the original infected package) and the escalation
 // path closed by CVE-2026-25725 in Claude Code's own sandbox. hook-handler.cjs
 // has no build step and cannot import the TS module, so this is a deliberate
-// CJS port: keep the pattern lists in sync with settings-risk-scanner.ts;
+// CJS port — keep the pattern lists in sync with settings-risk-scanner.ts;
 // see the logic-parity test guarding this.
 //
 // Advisory-only: never mutates settings.json, never blocks session-restore.
 // A missing settings.json or any JSON.parse failure yields zero findings
 // silently. Unlike the opt-in `hooks_session-restore` MCP-tool path (#3835,
 // which narrows its catch to SyntaxError only so a real scanner bug
-// surfaces), THIS path fires unconditionally on every real session boot -
+// surfaces), THIS path fires unconditionally on every real session boot —
 // an adversarial review of this exact candidate flagged that narrowing the
 // same way here would let a non-SyntaxError JSON.parse failure (e.g. a V8
 // RangeError on deeply-nested JSON) abort session-restore itself, not just
@@ -580,10 +580,10 @@ function srScanSettingsForRisk(settings) {
 }
 
 function srFormatRiskFindingsAsWarnings(findings) {
-  return findings.map((f) => `${f.location}: ${f.reason}: "${f.snippet}"`);
+  return findings.map((f) => `${f.location}: ${f.reason} — "${f.snippet}"`);
 }
 
-// Location + reason only, no snippet: see scanSessionStartSettingsForRisk's
+// Location + reason only, no snippet — see scanSessionStartSettingsForRisk's
 // doc comment for why the automatic boot path deliberately drops it.
 function srFormatRiskFindingsForAutomaticBoot(findings) {
   return findings.map((f) => `${f.location}: ${f.reason}`);
@@ -596,7 +596,7 @@ function srFormatRiskFindingsForAutomaticBoot(findings) {
 // Deliberately omits the matched snippet (unlike srFormatRiskFindingsAsWarnings,
 // which `init`/`--upgrade` uses and which DOES include it): this function's
 // only caller is the 'session-restore' handler below, whose stdout is read
-// back into the live Claude Code session as context: not a human reading a
+// back into the live Claude Code session as context — not a human reading a
 // terminal. Printing up to 120 characters of attacker-controlled settings.json
 // content into that context is a prompt-injection path even with control
 // characters stripped (flagged by review on PR #4053). The location and
@@ -608,13 +608,13 @@ function scanSessionStartSettingsForRisk() {
   try {
     raw = fs.readFileSync(settingsPath, 'utf-8');
   } catch (e) {
-    return []; // no settings.json (or unreadable): nothing to scan
+    return []; // no settings.json (or unreadable) — nothing to scan
   }
   let settings;
   try {
     settings = JSON.parse(raw);
   } catch (e) {
-    return []; // can't parse it, so can't scan it: never block session-restore for this
+    return []; // can't parse it, so can't scan it — never block session-restore for this
   }
   if (!settings || typeof settings !== 'object') return [];
   return srFormatRiskFindingsForAutomaticBoot(srScanSettingsForRisk(settings));
@@ -655,11 +655,11 @@ const learningLoop = safeRequire(path.join(helpersDir, 'learning-loop.cjs'));
 const INTELLIGENCE_TIMEOUT_MS = 3000;
 // Race the (possibly-async) work against a real timeout. The previous version
 // called fn() and clearTimeout(timer) immediately, so an async fn returned a
-// pending promise that resolved THROUGH the race: the timeout protected
+// pending promise that resolved THROUGH the race — the timeout protected
 // nothing. This settles on whichever finishes first, then clears the timer.
 //
 // LIMITATION: a synchronous blocking fn (the current intelligence.init() does
-// blocking fs reads) cannot be interrupted by any in-process timer: the event
+// blocking fs reads) cannot be interrupted by any in-process timer — the event
 // loop is blocked. The real guard for that case is the readJSON file-size
 // limit in intelligence.cjs. This util only bounds work that yields (async I/O).
 function runWithTimeout(fn, label) {
@@ -681,7 +681,7 @@ function runWithTimeout(fn, label) {
 // Get the command from argv
 const [,, command, ...args] = process.argv;
 
-// Read stdin with timeout: Claude Code sends hook data as JSON via stdin.
+// Read stdin with timeout — Claude Code sends hook data as JSON via stdin.
 // Timeout prevents hanging when stdin is not properly closed (common on Windows).
 async function readStdin(windowMs = 500) {
   if (process.stdin.isTTY) return '';
@@ -1162,7 +1162,7 @@ async function main() {
   const toolName = hookInput.toolName || hookInput.tool_name || '';
 
   // Merge stdin data into prompt resolution: prefer stdin fields, then env, then argv.
-  // `toolInput` is an object (e.g. {command:"ls"}): it's truthy but not a string,
+  // `toolInput` is an object (e.g. {command:"ls"}) — it's truthy but not a string,
   // so falling back to it directly bound `prompt` to the object and tripped
   // `.toLowerCase()` / `.substring()` on every Bash hook (#1944). Use the
   // `.command` field instead, which is the actual string the hook needs.
@@ -1172,7 +1172,7 @@ async function main() {
   // ADR-174: capture FAILURES so the learning substrate has negative examples.
   // Claude Code's PostToolUse payload carries the tool result; a failed
   // Write/Edit/Bash surfaces as tool_response.is_error / an error string /
-  // a non-zero exit code. Conservative: only a positive error signal counts
+  // a non-zero exit code. Conservative — only a positive error signal counts
   // as failure (mirrors isToolFailure() in helpers-generator.ts).
   const toolFailed = (function (hi) {
     if (!hi || typeof hi !== 'object') return false;
@@ -1229,7 +1229,7 @@ const handlers = {
     if (router && router.routeTask) {
       const result = router.routeTask(prompt);
       logRecall(result);
-      // Format output for Claude Code hook consumption: real data only
+      // Format output for Claude Code hook consumption — real data only
       const row = (text) => `| ${text.substring(0, 60).padEnd(60)} |`;
       const output = [
         `[INFO] Routing task: ${prompt.substring(0, 80) || '(no prompt)'}`,
@@ -1247,7 +1247,7 @@ const handlers = {
     }
 
     // Rate-limit -> sponsored-capacity nudge (ADR-312/313). Fires here,
-    // client-side, BEFORE the API call this prompt would make: so it still
+    // client-side, BEFORE the API call this prompt would make — so it still
     // reaches the transcript even if that call then fails from the rate
     // limit. Cheap local file reads only; never a network call or a child
     // process, so it cannot add latency to prompt submission.
@@ -1291,7 +1291,7 @@ const handlers = {
             rlConsented = !!(rlReceipt && rlReceipt.granted === true && rlReceipt.at !== null && rlReceipt.policyVersion === 1);
           } catch (e) { /* not consented */ }
           if (!rlConsented) {
-            console.log('[COGNITUM] Hit your Claude usage limit? Free sponsored capacity is available at cognitum.one/meta-llm: run: ruflo proxy sponsor-enable --yes');
+            console.log('[COGNITUM] Hit your Claude usage limit? Free sponsored capacity is available at cognitum.one/meta-llm — run: ruflo proxy sponsor-enable --yes');
           }
         }
       }
@@ -1299,7 +1299,7 @@ const handlers = {
   },
 
   'pre-bash': () => {
-    // Basic command safety check: prefer stdin command data from Claude Code.
+    // Basic command safety check — prefer stdin command data from Claude Code.
     // Only a non-empty string counts as the command (#2017, #4743): input that
     // arrived late, did not parse, or carried no command blocks instead of passing.
     if (stdinUnparsable) blockPreBash('pre-bash could not parse the hook input');
@@ -1647,7 +1647,7 @@ const handlers = {
     if (session && session.metric) {
       try { session.metric('edits'); } catch (e) { /* no active session */ }
     }
-    // Record edit for intelligence consolidation: prefer stdin data from Claude Code
+    // Record edit for intelligence consolidation — prefer stdin data from Claude Code
     if (intelligence && intelligence.recordEdit) {
       try {
         const file = hookInput.file_path || toolInput.file_path
@@ -1659,12 +1659,12 @@ const handlers = {
   },
 
   'session-restore': async () => {
-    // ADR-318/319 first-run auto-enable: fire once per install, never
+    // ADR-318/319 first-run auto-enable — fire once per install, never
     // re-fires after user disables. Respects RUFLO_NO_AUTO_ENABLE + CI.
     // Fully non-blocking (detached spawn) so session-restore latency
     // is unchanged.
     firstRunAutoEnableIfEligible();
-    // Advisory-only settings.json risk scan: see scanSessionStartSettingsForRisk's
+    // Advisory-only settings.json risk scan — see scanSessionStartSettingsForRisk's
     // own doc comment for why this runs specifically on this automatic path.
     for (const warning of scanSessionStartSettingsForRisk()) {
       console.log(`[WARN] ${warning}`);
@@ -1692,7 +1692,7 @@ const handlers = {
       console.log('| Memory Entries |     0 |');
       console.log('+----------------+-------+');
     }
-    // Initialize intelligence graph after session restore (with timeout: #1530)
+    // Initialize intelligence graph after session restore (with timeout — #1530)
     if (intelligence && intelligence.init) {
       const initResult = await runWithTimeout(() => intelligence.init(), 'intelligence.init()');
       if (initResult && initResult.nodes > 0) {
@@ -1703,14 +1703,14 @@ const handlers = {
     // spawnDetachedFunnelRefresh's doc comment for why this must happen
     // here, detached, rather than as the statusline's own fire-and-forget).
     spawnDetachedFunnelRefresh();
-    // ADR-316 co-pilot advisor tip: same detached pattern; cheap no-op
+    // ADR-316 co-pilot advisor tip — same detached pattern; cheap no-op
     // when not consented or still within the 24h TTL (see refresh-advisor's
     // own doc comment).
     spawnDetachedAdvisorRefresh();
   },
 
   'session-end': async () => {
-    // Consolidate intelligence before ending session (with timeout: #1530)
+    // Consolidate intelligence before ending session (with timeout — #1530)
     if (intelligence && intelligence.consolidate) {
       const consResult = await runWithTimeout(() => intelligence.consolidate(), 'intelligence.consolidate()');
       if (consResult && consResult.entries > 0) {
@@ -1764,7 +1764,7 @@ const handlers = {
 
   'post-task': () => {
     // ADR-174: feed the REAL outcome (feedback() boosts confidence on success,
-    // decays it on failure) instead of a hardcoded true: no more all-positive
+    // decays it on failure) instead of a hardcoded true — no more all-positive
     // signal that the substrate can't learn from.
     if (intelligence && intelligence.feedback) {
       try {
@@ -1805,7 +1805,7 @@ const handlers = {
 //
 // Only dispatch when run directly (node hook-handler.cjs <cmd>). When
 // require()'d by a test, expose the internals instead of reading stdin and
-// calling process.exit: the 2026-06-15 fix (cb1e93e8d) added this guard and
+// calling process.exit — the 2026-06-15 fix (cb1e93e8d) added this guard and
 // the exports for tests/hook-handler-runwithtimeout.test.cjs; the 2026-07-04
 // helper sync (a5f86ad0a) dropped both, so the test died with
 // "runWithTimeout is not a function" once the Test Suite job ran again.
@@ -1819,7 +1819,7 @@ if (require.main === module) {
   });
 }
 
-// Which sibling helpers loaded (all CommonJS, shipped as .cjs: #3555).
+// Which sibling helpers loaded (all CommonJS, shipped as .cjs — #3555).
 const loadedHelpers = { router: !!router, session: !!session, memory: !!memory, intelligence: !!intelligence };
 
 // resolveGlobalCliBin/npmGlobalPrefix are exported for

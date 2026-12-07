@@ -45,14 +45,14 @@ function assertSessionDirContained() {
   }
 }
 
-// #2307: Atomic write: serialize to a per-process temp file, then rename()
+// #2307: Atomic write — serialize to a per-process temp file, then rename()
 // into place. rename() is atomic on the same filesystem, so concurrent writers
 // (session-restore, metric, daemon workers, teammates) can't interleave partial
 // content. Without this, two non-atomic writeFileSync calls can race so that a
 // shorter payload overwrites a longer one in place, leaving the longer payload's
 // tail dangling past the end (valid JSON + trailing garbage = parse error).
 // Temp name includes process.pid so concurrent writers don't collide on it.
-// Same class as #1707 (metrics) / #1637 (daemon-state): session.js was missed.
+// Same class as #1707 (metrics) / #1637 (daemon-state) — session.js was missed.
 // The temp file is created exclusively (never through a planted symlink) and
 // rename() replaces a symlinked target instead of writing through it.
 function atomicWrite(file, data) {
@@ -117,7 +117,7 @@ const commands = {
     const session = readSession();
     if (!session) {
       // #2307: corrupted session file (e.g. from a pre-atomic-write race).
-      // Don't throw: start a fresh session so the hook recovers cleanly.
+      // Don't throw — start a fresh session so the hook recovers cleanly.
       console.log('Session file corrupted; starting fresh');
       setAsideCorrupt();
       return commands.start();
@@ -219,7 +219,7 @@ const commands = {
   },
 };
 
-// CLI: only when run directly (#5176): require() must not dispatch on the parent's argv.
+// CLI — only when run directly (#5176): require() must not dispatch on the parent's argv.
 if (require.main === module) {
   const [,, command, ...args] = process.argv;
 

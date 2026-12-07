@@ -3,13 +3,13 @@
  * Intelligence Layer (ADR-050)
  *
  * Closes the intelligence loop by wiring PageRank-ranked memory into
- * the hook system. Pure CJS: no ESM imports of @claude-flow/memory.
+ * the hook system. Pure CJS — no ESM imports of @claude-flow/memory.
  *
  * Data files (all under .claude-flow/data/):
- *   auto-memory-store.json : written by auto-memory-hook.mjs
- *   graph-state.json       : serialized graph (nodes + edges + pageRanks)
- *   ranked-context.json    : pre-computed ranked entries for fast lookup
- *   pending-insights.jsonl : append-only edit/task log
+ *   auto-memory-store.json  — written by auto-memory-hook.mjs
+ *   graph-state.json        — serialized graph (nodes + edges + pageRanks)
+ *   ranked-context.json     — pre-computed ranked entries for fast lookup
+ *   pending-insights.jsonl  — append-only edit/task log
  */
 
 'use strict';
@@ -49,7 +49,7 @@ const SESSION_DIR = path.join(PROJECT_ROOT, '.claude-flow', 'sessions');
 const SESSION_FILE = path.join(SESSION_DIR, 'current.json');
 
 // ── Safety limits (fixes #1530, #1531) ─────────────────────────────────────
-const MAX_DATA_FILE_SIZE = 10 * 1024 * 1024; // 10 MB: skip files larger than this
+const MAX_DATA_FILE_SIZE = 10 * 1024 * 1024; // 10 MB — skip files larger than this
 const MAX_GRAPH_NODES = 5000;                 // skip PageRank if graph exceeds this
 // #2628: similarity edges used to compare every pair in every category.
 // Keep exact graph behavior for normal stores, but never let a session-end
@@ -251,13 +251,13 @@ function deduplicateById(entries) {
   return Array.from(seen.values());
 }
 
-// ADR-095 G6: content-hash dedup. The April audit measured 5,706 entries
+// ADR-095 G6 — content-hash dedup. The April audit measured 5,706 entries
 // in the auto-memory store with only ~20 unique by content; 5,686 dupes
 // were the same MEMORY.md sections imported from sibling project dirs
 // with different IDs. deduplicateById can't catch these (the IDs really
 // are different); we need a content fingerprint.
 //
-// Fast non-cryptographic fingerprint: collisions on 64-bit FNV-1a are
+// Fast non-cryptographic fingerprint — collisions on 64-bit FNV-1a are
 // vanishingly rare for human prose at the scale of an auto-memory store.
 // Whitespace-normalized so trivially-different formatting doesn't bypass dedup.
 function fingerprintContent(text) {
@@ -273,7 +273,7 @@ function fingerprintContent(text) {
   return `${h1.toString(16)}_${h2.toString(16)}_${norm.length}`;
 }
 
-// #2920: aggregate content fingerprint for a whole store, used to detect
+// #2920 — aggregate content fingerprint for a whole store, used to detect
 // same-ID content edits (e.g. hand-editing a MEMORY.md section's body while
 // its heading/key, and therefore its generated ID, stays the same). Neither
 // entry count nor ID set changes on a same-ID edit, so any staleness check
@@ -430,7 +430,7 @@ function buildEdges(entries) {
   // Similarity edges within categories (Jaccard > 0.3).
   // ADR-095 G6 perf: hoist the trigram computation outside the inner
   // loop. Previously we re-tokenized + re-trigrammed group[j] for every
-  // i: O(n²) extra work for nothing. Now compute once per entry.
+  // i — O(n²) extra work for nothing. Now compute once per entry.
   // #2628: the old unconditional nested loop blocked session exit for tens
   // of seconds on accumulated stores. Skip only the quadratic similarity
   // layer when its deterministic pair count exceeds the budget; the linear
@@ -502,7 +502,7 @@ function bootstrapFromMemoryFiles() {
         // Match Claude Code's project-dir slug: every non-alphanumeric char -> '-'
         // (e.g. "G:\\My Drive\\TJ_Vault" -> "G--My-Drive-TJ-Vault"). The old version
         // only handled POSIX '/', so on Windows the slug kept ':' and '\\' and never
-        // matched the real <projects>/<slug>/memory dir: bootstrap found nothing (FIX 5).
+        // matched the real <projects>/<slug>/memory dir — bootstrap found nothing (FIX 5).
         const projectSlug = cwd.replace(/[^a-zA-Z0-9]/g, '-');
         const memDir = path.join(base, projectSlug, 'memory');
         if (fs.existsSync(memDir)) {
@@ -563,7 +563,7 @@ function parseMemoryDir(dir, entries) {
 // ── Exported functions ───────────────────────────────────────────────────────
 
 /**
- * init(): Called from session-restore. Budget: <200ms.
+ * init() — Called from session-restore. Budget: <200ms.
  * Reads auto-memory-store.json, builds graph, computes PageRank, writes caches.
  * If store is empty, bootstraps from MEMORY.md files directly.
  */
@@ -586,7 +586,7 @@ function init() {
     }
   }
 
-  // Deduplicate store entries by ID (fixes #1518: 194MB → ~79KB)
+  // Deduplicate store entries by ID (fixes #1518 — 194MB → ~79KB)
   let deduped = deduplicateById(store);
   // ADR-095 G6: also dedupe by content fingerprint. The April audit
   // measured 5,706 entries with only ~20 unique by content because the
@@ -607,7 +607,7 @@ function init() {
 
   // Skip rebuild if graph is fresh and store hasn't changed. #2920: nodeCount
   // alone doesn't detect a same-ID content edit (e.g. hand-editing a
-  // MEMORY.md section's body while its heading/key stays the same): the
+  // MEMORY.md section's body while its heading/key stays the same) — the
   // count and ID set are unchanged, so a count-only check returns a stale
   // cache hit and never refreshes ranked-context.json. Require the content
   // fingerprint to match too.
@@ -641,7 +641,7 @@ function init() {
   // Build edges
   const edges = buildEdges(deduped);
 
-  // Compute PageRank (skip if graph too large: #1531)
+  // Compute PageRank (skip if graph too large — #1531)
   const nodeCount = Object.keys(nodes).length;
   let pageRanks = {};
   if (nodeCount > MAX_GRAPH_NODES) {
@@ -754,7 +754,7 @@ function rotateRecallLog() {
 }
 
 /**
- * appendRecall(detailed, meta): one JSONL record for a recall getContextDetailed returned. meta: { sessionId, agent, confidence }.
+ * appendRecall(detailed, meta) — one JSONL record for a recall getContextDetailed returned. meta: { sessionId, agent, confidence }.
  * Returns true when a record was written. Never throws and never blocks the hook.
  */
 function appendRecall(detailed, meta) {
@@ -783,7 +783,7 @@ function appendRecall(detailed, meta) {
 }
 
 /**
- * getContext(prompt): Called from route. Budget: <15ms.
+ * getContext(prompt) — Called from route. Budget: <15ms.
  * Matches prompt to ranked entries, returns top-5 formatted context.
  */
 /**
@@ -899,7 +899,7 @@ function getContext(prompt) {
 }
 
 /**
- * recordEdit(file): Called from post-edit. Budget: <2ms.
+ * recordEdit(file) — Called from post-edit. Budget: <2ms.
  * Appends to pending-insights.jsonl.
  */
 function recordEdit(file, success) {
@@ -907,7 +907,7 @@ function recordEdit(file, success) {
   const entry = JSON.stringify({
     type: 'edit',
     file: file || 'unknown',
-    // ADR-174: record failures too, not just successes: the learning substrate
+    // ADR-174: record failures too, not just successes — the learning substrate
     // needs negative examples. Defaults true; an explicit false is a failed edit.
     success: success !== false,
     timestamp: Date.now(),
@@ -916,7 +916,7 @@ function recordEdit(file, success) {
   fs.appendFileSync(PENDING_PATH, entry + '\n', 'utf-8');
   // Runaway-storage guard: pending-insights is append-only and only drained by
   // consolidation. If it grows past ~512KB (thousands of un-consolidated edits
-  //: e.g. the daemon never ran), keep only the most recent 2000 lines so it
+  // — e.g. the daemon never ran), keep only the most recent 2000 lines so it
   // can never grow unbounded. Cheap (a statSync per edit; rewrite only when over).
   try {
     if (fs.statSync(PENDING_PATH).size > 512 * 1024) {
@@ -927,7 +927,7 @@ function recordEdit(file, success) {
 }
 
 /**
- * feedback(success): Called from post-task. Budget: <10ms.
+ * feedback(success) — Called from post-task. Budget: <10ms.
  * Boosts or decays confidence for last-matched patterns.
  */
 function feedback(success) {
@@ -967,7 +967,7 @@ function boostConfidence(ids, amount) {
 }
 
 /**
- * consolidate(): Called from session-end. Budget: <500ms.
+ * consolidate() — Called from session-end. Budget: <500ms.
  * Processes pending insights, rebuilds edges, recomputes PageRank.
  */
 function consolidate() {
@@ -1021,7 +1021,7 @@ function consolidate() {
           store.push({
             id: `insight-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
             key: `frequent-edit-${path.basename(file)}`,
-            content: `File ${file} was edited ${count} times this session: likely a hot path worth monitoring.`,
+            content: `File ${file} was edited ${count} times this session — likely a hot path worth monitoring.`,
             summary: `Frequently edited: ${path.basename(file)} (${count}x)`,
             namespace: 'insights',
             type: 'procedural',
@@ -1072,7 +1072,7 @@ function consolidate() {
     };
   }
 
-  // 5. Recompute PageRank (skip if graph too large: #1531)
+  // 5. Recompute PageRank (skip if graph too large — #1531)
   const nodeCount = Object.keys(nodes).length;
   let pageRanks = {};
   if (nodeCount > MAX_GRAPH_NODES) {
@@ -1084,7 +1084,7 @@ function consolidate() {
 
   // 6. Write updated graph. #2920 follow-up: include contentFingerprint so
   // init()'s cache-hit gate (line ~511) doesn't unconditionally miss on the
-  // very next init after a consolidate: without this, nodeCount alone
+  // very next init after a consolidate — without this, nodeCount alone
   // matched but contentFingerprint was undefined here vs a real hash in
   // init()'s own write, forcing a full rebuild every time.
   writeJSON(GRAPH_PATH, {
@@ -1126,7 +1126,7 @@ function consolidate() {
   });
 
   // 8. Persist updated store. #2920: this used to skip the write whenever
-  // dedup didn't shrink the array and no insight entries were added: but
+  // dedup didn't shrink the array and no insight entries were added — but
   // that's blind to a same-ID content edit (entry count and ID set both
   // stay the same, only a field value changes), so an in-memory content
   // update could be silently dropped instead of persisted. GRAPH_PATH and
@@ -1191,7 +1191,7 @@ function saveSnapshot(graph, ranked) {
 }
 
 /**
- * stats(): Diagnostic report showing intelligence health and improvement.
+ * stats() — Diagnostic report showing intelligence health and improvement.
  * Can be called as: node intelligence.cjs stats [--json]
  */
 function stats(outputJson) {
@@ -1378,7 +1378,7 @@ function stats(outputJson) {
   }
 
   if (!delta && !trend) {
-    console.log('  No history yet: run more sessions to see deltas and trends.');
+    console.log('  No history yet — run more sessions to see deltas and trends.');
     console.log('');
   }
 

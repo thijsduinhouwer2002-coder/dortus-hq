@@ -1,4 +1,4 @@
-# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 16:20)
+# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 16:00)
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
@@ -32,3 +32,4 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Een getal als feit opgeschreven dat een gok was ("15e code").
 - Een mailtekst uit het hoofd overgetypt in plaats van uit de gekeurde bundel.
 - Markt "klein" en "groot" door elkaar zonder te zeggen welke markt.
+- Tijden geschat in plaats van gekeken: TikTok-ronde "een halfuur" en "16:20" genoemd, het was ±5 minuten en 16:00. Altijd eerst `TZ=Europe/Amsterdam date +%H:%M`.

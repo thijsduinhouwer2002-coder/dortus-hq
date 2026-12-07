@@ -53,11 +53,11 @@ const success = (msg) => console.log(`${GREEN}[AutoMemory] ✓ ${msg}${RESET}`);
 const dim = (msg) => console.log(`  ${DIM}${msg}${RESET}`);
 
 // #2545: fail LOUD instead of a silent dim skip. When @claude-flow/memory cannot
-// be resolved, self-learning imports are a no-op: the user must see this and be
+// be resolved, self-learning imports are a no-op — the user must see this and be
 // told exactly how to fix it (on both stdout, so it shows in the Claude Code hook
 // transcript, and stderr, per the issue's requested channel).
 function warnMemoryUnavailable(searched = []) {
-  const line1 = `[AutoMemory] @claude-flow/memory not resolvable from ${MODULE_ROOT}: self-learning imports are DISABLED.`;
+  const line1 = `[AutoMemory] @claude-flow/memory not resolvable from ${MODULE_ROOT} — self-learning imports are DISABLED.`;
   const line2 = '             Fix: npm i -D @claude-flow/memory   (or re-run: npx ruflo@latest init, then npx ruflo@latest doctor --fix)';
   // #4851: name every place the resolver looked, so the cause is visible.
   const lines = [line1, line2, ...(searched.length ? ['             Searched:', ...searched.map((s) => `               - ${s}`)] : [])];
@@ -83,7 +83,7 @@ async function gracefulExit(signal) {
   if (DEBUG) process.stderr.write(`[AutoMemory] received ${signal}, flushing backend before exit\n`);
   try {
     if (activeBackend && typeof activeBackend.shutdown === 'function') await activeBackend.shutdown();
-  } catch { /* best effort: never block exit on cleanup */ }
+  } catch { /* best effort — never block exit on cleanup */ }
   process.exit(0);
 }
 process.on('SIGTERM', () => { gracefulExit('SIGTERM'); });
@@ -683,7 +683,7 @@ async function doStatus() {
   const hasSidecar = existsSync(SIDECAR_PATH);
 
   console.log('\n=== Auto Memory Bridge Status ===\n');
-  console.log(`  Package:        ${memPkg ? '✅ Available' : '❌ Not found: self-learning DISABLED (fix: npm i -D @claude-flow/memory)'}`);
+  console.log(`  Package:        ${memPkg ? '✅ Available' : '❌ Not found — self-learning DISABLED (fix: npm i -D @claude-flow/memory)'}`);
   if (memPkg) console.log(`  Resolved via:   ${source} (${distPath})`);
   console.log(`  Resolver:       ${hasSidecar ? '✅ .claude-flow/memory-package.json' : memPkg ? '⏸ no sidecar yet (the next import records one)' : '⏸ no sidecar (run: npx ruflo@latest doctor --fix)'}`);
   console.log(`  Store:          ${existsSync(STORE_PATH) ? '✅ ' + STORE_PATH : '⏸ Not initialized'}`);
@@ -889,7 +889,7 @@ if (command === 'import' || command === 'sync') {
 // microtask even when the awaiting call site already caught them, which would
 // otherwise force a non-zero exit. Swallow to keep hooks exit-0, but surface the
 // reason under RUFLO_DEBUG/DEBUG so genuine async bugs aren't silently hidden
-// (FIX 2: the previous `() => {}` discarded every rejection process-wide).
+// (FIX 2 — the previous `() => {}` discarded every rejection process-wide).
 process.on('unhandledRejection', (reason) => {
   if (DEBUG) {
     const detail = reason && reason.message ? reason.message : String(reason);
@@ -919,5 +919,5 @@ try {
   const line = err instanceof HookFailure ? `[AutoMemory] ${detail}` : `[AutoMemory] ${command} failed: ${detail}`;
   try { process.stderr.write(`${line}\n`); } catch (_) {}
 }
-// Force exit: process.exitCode alone isn't enough if async errors override it
+// Force exit — process.exitCode alone isn't enough if async errors override it
 process.exit(exitCode);

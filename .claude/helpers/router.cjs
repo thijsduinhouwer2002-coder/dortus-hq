@@ -38,7 +38,7 @@ const TASK_PATTERNS = [
   // Domain patterns
   { tokens: ['api', 'endpoint', 'server', 'backend', 'database'], agent: 'backend-dev' },
   { tokens: ['ui', 'frontend', 'component', 'react', 'css', 'style'], agent: 'frontend-dev' },
-  // 'cd' / 'ci' are kept but require word boundaries via \b: they will not
+  // 'cd' / 'ci' are kept but require word boundaries via \b — they will not
   // match inside "decision" or "specific". 'cd' as a literal command in a
   // task description ("set up cd pipeline") still matches.
   { tokens: ['deploy', 'docker', 'ci', 'cd', 'ci/cd', 'pipeline', 'infrastructure', 'devops'], agent: 'devops' },
@@ -76,7 +76,7 @@ function routeTask(task) {
     if (entry.regex.test(taskLower)) {
       return {
         agent: entry.agent,
-        // Heuristic prior, not a learned probability: see file header.
+        // Heuristic prior, not a learned probability — see file header.
         confidence: 0.6,
         reason: `Matched keyword(s) from: ${entry.tokens.join('|')}`,
       };

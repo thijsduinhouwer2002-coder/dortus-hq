@@ -1,4 +1,4 @@
-# TikTok-ronde ma 7 dec 15:53 tot 16:20 (werkwijze en bedrijf), hoofdchat
+# TikTok-ronde ma 7 dec 15:53 tot ±15:58 (±5 minuten, werkwijze en bedrijf), hoofdchat
 
 Gelezen: beschrijving en likes per video (GEZIEN). Reacties lukten niet: TikTok vroeg een schuif-puzzel (captcha, doen wij niet).
 
@@ -22,7 +22,7 @@ Kern: niet vertrouwen op "ik onthoud het", maar **automatisch** vastleggen en **
 14. @restructureai.eu 7715410013669362983 (3,9K): "€1 miljoen bedrijf zonder mensen", veel kijkers op AI-agentbedrijven.
 
 ## Wat wij ermee doen
-- **Overdracht automatisch (gedaan 16:20):** `organisatie/hoofdchat/HANDOFF.md` plus een hook die na elk inkorten van een gesprek de overdracht, de laatste besluiten en lessen vanzelf laat lezen (`organisatie/hoofdchat/na-inkorten.sh`, `.claude/settings.json`). Nog niet bewezen in deze sessie: de hook laadt mogelijk pas bij een nieuwe sessie.
+- **Overdracht automatisch (gedaan 16:00):** `organisatie/hoofdchat/HANDOFF.md` plus een hook die na elk inkorten van een gesprek de overdracht, de laatste besluiten en lessen vanzelf laat lezen (`organisatie/hoofdchat/na-inkorten.sh`, `.claude/settings.json`). Nog niet bewezen in deze sessie: de hook laadt mogelijk pas bij een nieuwe sessie.
 - **Verse sessies in plaats van één eindeloze chat** (voorstel aan Thijs): de werkrondes als geplande taken die elk vers starten met HANDOFF.md; dit gesprek blijft voor praten met Thijs.
 - **Controleur** (voorstel): een losse agent zet berichten en het dagrapport van de hoofdchat naast de repo.
 - **TikTok/Short voor de webtool** (issue Regisseur): "Model too big for your printer? Split it free in your browser", echte schermopname van dortus.com/tools/split/, zoals 9 en 10 maar gratis en zonder Blender.
