@@ -132,3 +132,13 @@ Waarom zo: besluit Thijs 3 dec 15:48 ("wees gewoon eerlijk", waar een site vraag
 - (Engels vierkant hoofdbeeld: gemaakt in #978, staat nu in deel 3.)
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 7. Stand ma 7 dec ±11:05 NL (hoofdchat) en één zin ter keuring
+**Staat als concept op Jinxxy (UNPUBLISHED), product-id 4046801305769871202:** titel 2a, categorie Script or Creator Tool > Blender Addon, prijs en varianten 2d ($19/$24/$59, letterlijk), hoofdbeeld vierkant-en-1200x1200.jpg, galerij (4: geposeerd, video 40 s, figuren, avatar-hoofdbeeld; volgorde nog niet als deel 3), tekst 2b letterlijk, AI-meldveld aan met tekst deel 4, automatische promoties uit (kortingen = besluit Thijs).
+**Tags:** Jinxxy neemt er maar 4 (GEZIEN; FingerRig heeft er ook 4): `vroid`, `vrm`, `vrchat`, `blender`.
+**Bestand:** Jinxxy weigert .zip ("Compressed files are not accepted", GEZIEN). Daarom de 52 losse bestanden uit click_joints_pro-1.2.16.zip geüpload in map `click_joints_pro-1.2.16/` (met submappen betaald/ en betaald/iconen/), zoals FingerRig het doet. Toegang: alle 52 voor alle versies. Controle: de zip die Jinxxy zelf maakt (knop Download All Files, in de pagina opgevangen, niet opgeslagen) heeft 52 bestanden met dezelfde namen, CRC en grootte als de geteste zip (GEZIEN, vingerafdruk 5c3a62fbc7c2 aan beide kanten). Dezelfde vorm (alles in één map) installeert en zet aan in Blender 4.2.23 en 5.2.3 (`extension install-file`, GEZIEN: "Installed click_joints", add-on aan, 3 panelen).
+**Daardoor klopt één zin in 2b niet meer.** Nu: `Pick click_joints_pro-1.2.16.zip (do not unzip it).` Voorstel:
+```
+Pick the zip file you downloaded from Jinxxy (do not unzip it).
+```
+Openbaar zetten pas na ja op deze zin.
