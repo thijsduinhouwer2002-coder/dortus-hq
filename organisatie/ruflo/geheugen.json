@@ -2,7 +2,7 @@
   "schema": "ruflo-memory-export/v1.1",
   "exportedAt": "2026-12-07T13:14:20.987Z",
   "namespace": "dortus",
-  "count": 10,
+  "count": 11,
   "entries": [
     {
       "key": "hoofdchat-discord-captcha",
@@ -113,6 +113,17 @@
       "accessCount": 0,
       "hasEmbedding": true,
       "size": 186
+    },
+    {
+      "key": "les-bram-1796649724",
+      "namespace": "dortus",
+      "value": "Bij e2e van blender-gewrichten: de job beeldbericht faalt los van het product als berichten/bram.md boven 60000 tekens komt; e2e-jobs zelf apart nakijken",
+      "tags": [],
+      "createdAt": 1796649724655,
+      "updatedAt": 1796649724655,
+      "accessCount": 0,
+      "hasEmbedding": false,
+      "size": 153
     }
   ]
 }
