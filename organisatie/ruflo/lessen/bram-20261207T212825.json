@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261207T212825",
+   "namespace": "dortus",
+   "value": "Make figurine: in Pro vervangt betaald/naden.py gesloten.dichte_kopie (monkeypatch) en de gratis zip moet gelijk blijven aan de gekeurde stand, dus beeldje-code nooit in gesloten.py maar in betaald/beeldje.py; en pip-bpy laadt de oude add-on bij import, dus rm -rf ~/.config/blender/5.3/extensions/user_default/click_joints voor elke lokale toets",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796678905165,
+   "updatedAt": 1796678905165
+  }
+ ]
+}
