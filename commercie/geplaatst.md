@@ -379,3 +379,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 7 dec 19:53: Gumroad Click Cuts en Click Joints Pro: terugbetaling 14 dagen aangezet (ja Thijs). Gecontroleerd met curl (.json refund_policy). Avatar-kit $29 nog zonder (maatwerk, eerst Thijs).
 - 7 dec 20:32 hoofdchat: galerijbeeld Pro graden (#1074, nakeuring #1086 JA 8) op Gumroad Click Joints Pro, plek 3 van 7. Gecontroleerd met curl (.json covers 7). Superhive (1920x1080) volgt.
 - 7 dec 20:49 hoofdchat (ja Thijs 'doe beide'): bezwaar Jinxxy ingediend voor Click Joints Pro (support.jinxxy.com, 'Product Flagged/Under Review', tekst gekeurd door aparte keurder met 1 moet-punt verwerkt: geen VRM-claim). Click Cuts geen bezwaar. Superhive: niet opnieuw gevraagd; vraag van 3 dec al beantwoord ('in de rij voor review'), nogmaals vragen zou zeuren.
+- 7 dec 20:52 hoofdchat: voor/na-beeld 'Clean parts, no loose bits' als beeld 2 op Gumroad yttrsb (#1090, Daan #1104 JA 8). curl: 2 covers.
