@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261207T153223",
+   "namespace": "dortus",
+   "value": "Blender Artists (blenderartists.org) is met curl als JSON leesbaar: search.json?q=<woord> after:2024-09-01, /u/<naam>.json geeft website en bio, /t/<id>.json de post. Goede bron voor Blender-makers die printen; ArtStation, Printables, Cults, MakerWorld en Reddit geven 403.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796657543880,
+   "updatedAt": 1796657543880
+  }
+ ]
+}
