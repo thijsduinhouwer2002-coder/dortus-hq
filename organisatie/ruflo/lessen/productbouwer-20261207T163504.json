@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T163504",
+   "namespace": "dortus",
+   "value": "3MF lezen in de browser zonder bibliotheek: unzip met DecompressionStream('deflate-raw') werkt ook in Node 22; Bambu zet de mesh in 3D/Objects/object_1.model via component p:path, matrices zijn rij-vector (punt keer M). Testen met pip lib3mf (officiele lezer).",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796661304557,
+   "updatedAt": 1796661304557
+  }
+ ]
+}

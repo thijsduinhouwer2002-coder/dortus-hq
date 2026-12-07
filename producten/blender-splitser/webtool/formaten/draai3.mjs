@@ -1,0 +1,24 @@
+// node draai3.mjs model uitmap : leest STL/3MF/OBJ met formats.js, knipt met knip.js, schrijft delen, pennen, 3MF en joins
+import Module from 'manifold-3d'; import fs from 'fs';
+const D = '/home/claude/dortus/tools/split/';
+const K = await import(D + 'knip.js'); const F = await import(D + 'formats.js');
+const wasm = await Module(); wasm.setup();
+const [inp, out] = process.argv.slice(2);
+const buf = fs.readFileSync(inp);
+const { tris, kind } = await F.readModel(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length), inp);
+const m = K.toManifold(wasm, tris);
+const t0 = Date.now();
+const r = await K.splitModel(wasm, m, [256, 256, 256], {});
+fs.mkdirSync(out, { recursive: true });
+const pn = (i) => `piece_${String(i + 1).padStart(2, '0')}`;
+r.parts.forEach((p, i) => fs.writeFileSync(`${out}/${pn(i)}.stl`, Buffer.from(K.meshToSTL(p.onBed))));
+r.pinFiles.forEach((p) => fs.writeFileSync(`${out}/${p.name}`, Buffer.from(K.meshToSTL(p.solid))));
+const all = r.parts.map((p, i) => ({ name: pn(i), mesh: p.onBed.getMesh() }));
+for (const p of r.pinFiles) all.push({ name: p.name.replace(/\.stl$/, ''), mesh: p.solid.getMesh() });
+const mf = F.make3MF(all, [256, 256, 256], 'test split', K.makeZip);
+fs.writeFileSync(`${out}/all_parts.3mf`, Buffer.from(await mf.blob.arrayBuffer()));
+const bb = m.boundingBox();
+console.log(JSON.stringify({ kind, tris: tris.length / 9, size: [0,1,2].map(k => +(bb.max[k]-bb.min[k]).toFixed(1)), parts: r.parts.length, pins: r.pinCount, joins: r.joins.map(j => `${j.a+1}-${j.b+1}:${j.pins}`), beds: mf.beds, notes: r.notes, ms: Date.now() - t0 }));
+fs.mkdirSync(`${out}/orig`, { recursive: true });
+r.parts.forEach((p, i) => fs.writeFileSync(`${out}/orig/p${i + 1}.stl`, Buffer.from(K.meshToSTL(p.original))));
+fs.writeFileSync(`${out}/orig/holes.json`, JSON.stringify(r.holes));
