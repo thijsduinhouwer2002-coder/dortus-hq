@@ -1,0 +1,64 @@
+# gemaakt: 2026-12-07T12:28:41Z
+# workflow: Regisseur 69 (Short kitdienst, #1021) (.github/workflows/regisseur-69.yml)
+# run: 47818959441 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47818959441
+# commit: 66ab5a20 tak main gestart door push
+# mislukte stappen: film: Opnemen (echt scherm 1080x1920, 30 bps, regisseur-67/neem_op.sh)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== film / Opnemen (echt scherm 1080x1920, 30 bps, regisseur-67/neem_op.sh) (laatste 55 van 55 regels) =====
+##[group]Run sudo mkdir -p /home/maker /home/claude && sudo chown -R "$(id -u):$(id -g)" /home/maker /home/claude
+sudo mkdir -p /home/maker /home/claude && sudo chown -R "$(id -u):$(id -g)" /home/maker /home/claude
+ln -sfn "$GITHUB_WORKSPACE" /home/claude/dortus-hq   # neem_op.sh doet cd /home/claude/dortus-hq
+bash $MAP/../regisseur-67/neem_op.sh $OPN
+grep -E "KORT|Traceback" /tmp/opname67.log | tail -40 || true
+[ -s $OPN/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+# proef 7 dec 12:05 gaf 0 beelden (ImageMagick 'import' ontbrak) en toch een lege montage: nu meteen stoppen
+python3 -c "import json,sys; n=json.load(open('$OPN/film.json')).get('n',0); print('beelden', n); sys.exit(0 if n>0 else 1)" || { mkdir -p /tmp/klaar; gzip -9c /tmp/opname67.log > /tmp/klaar/opname.log.gz; echo "FOUT: 0 beelden"; exit 1; }
+mkdir -p /tmp/klaar && gzip -9c /tmp/opname67.log > /tmp/klaar/opname.log.gz
+shell: /usr/bin/bash -e {0}
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  MAP: commercie/filmpjes/regisseur-69
+  OPN: /home/maker/Documents/Prints/avatar
+  TAG: regisseur-69-proef
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+[cj-scherm] KORT stap: mss 1080x1920
+[cj-scherm] KORT stap: begin op 1796646094.310, venster 1080x1920
+KORT vroid op maat: factor 0.9888, onderkant was -0.03
+KORT vroid avatar Body: 300.0 mm hoog, open randen 15091, botten 139
+KORT vroid watertight: Body_gesloten, open randen 0
+[cj-scherm] KORT robot Body_gesloten punten 310842
+[cj-scherm] KORT paneel [687, 70, 393, 1850] weergave [0, 70, 687, 1850] knop (881, 183)
+[cj-scherm] KORT OK knop 8 gewrichten
+[cj-scherm] KORT draai 1: -40.0 naar -105.6
+KORT vroid ogen Avatar left forearm: {}, iris None
+KORT vroid ogen Avatar right forearm: {}, iris None
+KORT vroid ogen Avatar left shin: {}, iris None
+KORT vroid ogen Avatar right shin: {}, iris None
+KORT vroid ogen Avatar left upper arm: {}, iris None
+KORT vroid ogen Avatar right upper arm: {}, iris None
+KORT vroid ogen Avatar left thigh: {}, iris None
+KORT vroid ogen Avatar body: {'Face_00_SKIN': 3245, 'huid': 1003, 'FaceEyeline': 112, 'FaceEyelash': 181, 'FaceBrow': 50, 'EyeIris': 69, 'EyeHighlight': 6}, iris (0.2, 0.19, 0.27)
+KORT vroid ogen Avatar right thigh: {}, iris (0.2, 0.19, 0.27)
+KORT vroid kleuren: F00_001_01_Body_00_SKIN=(0.96, 0.8, 0.7), F00_001_01_Tops_01_CLOTH=(0.95, 0.95, 0.97), F00_001_01_Accessory_01_CLOTH=(0.95, 0.95, 0.97), F00_001_01_Bottoms_01_CLOTH=(0.11, 0.18, 0.4), F00_001_01_Shoes_01_CLOTH=(0.1, 0.1, 0.12), F00_000_HairBack_00_HAIR=(0.36, 0.2, 0.12), F00_000_00_FaceMouth_00_FACE=(0.08, 0.05, 0.05), F00_000_00_EyeWhite_00_EYE=(0.97, 0.97, 0.97), F00_000_00_FaceEyeline_00_FACE=(0.08, 0.05, 0.05), F00_000_00_FaceEyelash_00_FACE=(0.08, 0.05, 0.05), F00_000_00_FaceBrow_00_FACE=(0.08, 0.05, 0.05), F00_000_00_EyeIris_00_EYE=(0.03, 0.03, 0.06), F00_000_00_EyeHighlight_00_EYE=(0.97, 0.97, 0.97), F00_000_00_Face_00_SKIN=(0.96, 0.8, 0.7), F00_000_00_EyeExtra_01_EYE=(0.96, 0.8, 0.7), F00_000_Hair_00_HAIR_01=(0.36, 0.2, 0.12), F00_000_Hair_00_HAIR_02=(0.36, 0.2, 0.12)
+[cj-scherm] KORT bend (755, 919)
+[cj-scherm] KORT stap: 300 beelden, 220 s echt
+[cj-scherm] KORT knie sleep: stop 135.2, bij stop 134.9, rood 150.0 (7 vlakken), terug 0.0
+[cj-scherm] KORT pose avatar met 0 botsingen
+[cj-scherm] KORT stap: 600 beelden, 347 s echt
+[cj-scherm] KORT OK weergave 18.43 s, vangnet []
+[cj-scherm] KORT klaar 0 beelden
+[cj-scherm] KORT stap: 625 beelden in 364 s echte tijd
+Traceback (most recent call last):
+beelden 0
+FOUT: 0 beelden
+##[error]Process completed with exit code 1.
