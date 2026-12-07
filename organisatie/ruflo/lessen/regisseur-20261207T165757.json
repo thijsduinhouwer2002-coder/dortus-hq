@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261207T165757",
+   "namespace": "dortus",
+   "value": "Blender-opname met xdotool/XTest: een snelle klik op een ingeklapte paneelkop in het importvenster (Bones & Skin) klapt hem pas bij de tweede klik open; zet filebrowser_display_type=SCREEN onder Xvfb anders valt het bestandsvenster buiten beeld; OCR op een menu alleen zoeken rond de muis",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796662677849,
+   "updatedAt": 1796662677849
+  }
+ ]
+}
