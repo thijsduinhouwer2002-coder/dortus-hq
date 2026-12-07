@@ -7,7 +7,7 @@ Waarom: Gumroad laat een film als cover toe; wij hebben er geen, CatPin 6 van 8 
 |---|---|
 | `beelden/pro-cover-lus-1920x1080.mp4` | Click Joints Pro, 10,65 s, 30 bps, H.264, geen geluid, ±1,1 MB. Figuur van voren in gekleurde printdelen, dan 1 Figure from rig, 2 Check the bend (knie tot de stop, onderbeen rood voorbij), 3 Pose it (licht pas op als de figuur gaat poseren). |
 | `beelden/pro-cover-eerste-1920x1080.jpg` | eerste beeld van die film (blinde test). |
-| `beelden/cuts-cover-lus-1920x1080.mp4` | Click Cuts, 13,9 s, 30 bps, H.264, geen geluid, ±1,4 MB. Opent 2 s met een voor/na-bord (zie ronde 3), dan 1 Too big? (paard steekt boven het bed uit), 2 Split to fit, 3 Check and export (alles groen, uit elkaar). |
+| `beelden/cuts-cover-lus-1920x1080.mp4` | Click Cuts, 13,9 s, 30 bps, H.264, geen geluid, ±1,4 MB. 14,1 s. Opent 2,2 s met onze geslaagde Gumroad-cover (zie ronde 4), vloeit dan in de opname: 1 Too big? (paard steekt boven het bed uit), 2 Split to fit, 3 Check and export (alles groen, uit elkaar). |
 | `beelden/cuts-cover-eerste-1920x1080.jpg` | eerste beeld van die film (blinde test). |
 
 Links de kop en drie stappen, de stap die je ziet licht geel op. Rechts alleen het 3D-venster van Blender. Kop Pro: "Your avatar as a poseable figure." Kop Click Cuts: "Too big to print? One click." (haak van het geslaagde Gumroad-vierkant). Onderaan: "Real Blender recording, sped up." plus het model met licentie.
@@ -21,6 +21,11 @@ Links de kop en drie stappen, de stap die je ziet licht geel op. Rechts alleen h
 ## Ronde 3 Click Cuts (7 dec 23:45, blinde test 22:46 niet geslaagd: rauwe viewport, te veel tekst, bedkader niet te zien)
 - Nieuw eerste beeld en eerste 2 s van de lus: één kop "Too big to print? One click." en twee vakken uit dezelfde echte opname. Links (12,0 s): grijs paard, 520 mm hoog, ver boven het oranje bedkader, "Before: sticks out of the bed". Rechts (96,0 s): Check alles groen, Exploded view, 13 delen en de pennen, "After: 13 parts that fit, pins added". Alleen uitgesneden en geschaald, zonder vervorming.
 - Geen stappenlijst meer op het eerste beeld; de drie stappen komen pas daarna in de film.
+
+## Ronde 4 Click Cuts (8 dec 00:00): opent met de geslaagde cover
+- Het voor/na-bord van ronde 3 haalde in de blinde test ook 2,5 (Gemini, `organisatie/blindtest/uitslag/film-cover-cuts-2026-12-07-2351.md`): beide rondes won onze eigen Gumroad-cover. Die cover is hetzelfde idee (paard boven het bed, dan de delen) als render, met drie regels.
+- Daarom opent de film nu 2,2 s met precies dat beeld (`ontwerp/cuts-hoofdbeeld/beelden/paard-1920x1080.jpg`, render via de echte Split to fit, blinde test GESLAAGD 25 nov: `organisatie/blindtest/uitslag/click-cuts-hoofdbeeld-2026-11-25-0059.md`), en vloeit in 0,3 s in de echte opname. Het eerste beeld van de film is dus gelijk aan het geslaagde beeld (pixelverschil 0,7 van 255, alleen jpg-ruis, GEZIEN). Geen nieuwe blinde test nodig: het zou ons beeld tegen zichzelf testen.
+- Let op: de cover zegt "12 parts, 48 pins" (render van 25 nov), de opname daarna eindigt op 13 delen en 51 pennen (andere run, ook een Draw cut). Beide kloppen voor hun eigen run; de cover zegt niet dat het dezelfde is.
 
 ## Hoe gemaakt (alles echt, geen nieuwe opname)
 - Pro: opname van de Regisseur, release `regisseur-69-proef`, `opname-ruw.mp4` (Blender 5.3, Click Joints Pro 1.2.16, echte muis). Model AvatarSample_D, gratis VRoid-voorbeeldavatar, CC0, https://opengameart.org/content/vroid-studio-cc0-models. Metingen uit `film.json` van die release (GEZIEN): 8 gewrichten, 9 delen, knie stopt op 135,2°, rood tot 150°, pose 0 botsingen.

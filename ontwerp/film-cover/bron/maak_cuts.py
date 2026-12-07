@@ -13,7 +13,7 @@ CREME, GOUD, ZACHT, DONKER, VOETK = (255, 246, 230), (255, 205, 96), (206, 194, 
 DIEP = (30, 20, 40)
 # stukken uit de ruwe opname (van, tot, snelheid, crop-x). Tijden uit film.json en GEZIEN: paard steekt boven het bed uit 7 tot 17;
 # paard gekozen 25,8, Split to fit 29,8, stukken in kleur tot 43; Check 87,4, alles groen 89,7, Exploded view 95,3, Export parts 100,4.
-HOUD = 2.0                      # opening: voor/na-bord (blinde test 22:46: bedkader en resultaat laten zien, minder tekst), vastgehouden
+HOUD = 2.2                      # opening: voor/na-bord (blinde test 22:46: bedkader en resultaat laten zien, minder tekst), vastgehouden
 OPEN = 34.0
 # nakeuring Daan (#1117): paard groter (schaal 1,33 in plaats van 1,04), per stuk een eigen uitsnede rond het paard (crop-x, crop-y, en voor stuk 1 een bredere uitsnede, want daar draait het beeld en steekt de manen boven uit).
 STUK = [(9.0, 16.5, 3.0, 380, 70, 860), (25.0, 33.0, 1.6, 180, 160), (89.5, 100.5, 2.5, 250, 170)]
@@ -76,7 +76,11 @@ def opening(naam):
     d.polygon([(944, 570), (944, 630), (978, 600)], fill=GOUD)
     d.text((960, 1040), "Real Blender recording. Horse Statue 01, Poly Haven (CC0).", font=F('Medium', 19), fill=VOETK, anchor='ms')
     im.save(naam)
-opening(f'{TMP}/opening.png')
+# ronde 4 (7 dec 23:55): het voor/na-bord verloor twee keer van onze eigen Gumroad-cover (blinde test 23:51, Gemini 2,5). Die cover is
+# hetzelfde idee als render en wint steeds, dus de film opent nu met precies dat beeld (ontwerp/cuts-hoofdbeeld/beelden/paard-1920x1080.jpg,
+# render via de echte Split to fit, GESLAAGD in eerdere blinde tests) en vloeit daarna in de echte opname. Het voor/na-bord blijft hierboven als reserve.
+HELD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../cuts-hoofdbeeld/beelden/paard-1920x1080.jpg')
+Image.open(HELD).convert('RGB').resize((1920, 1080)).save(f'{TMP}/opening.png')
 # masker met ronde hoeken voor de opname
 m = Image.new('L', (VW, VH), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, VW - 1, VH - 1), 20, fill=255); m.save(f'{TMP}/masker.png')
 # elk stuk een eigen invoer met -ss (zoeken in de invoer), anders houdt ffmpeg de hele opname in het geheugen
@@ -92,11 +96,11 @@ def knip(j, a, b, s, cx, cy, cw=CW, extra=''):
     inp += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', RAUW]
     return (f"[{5 + j + 1}:v]setpts=(PTS-STARTPTS)/{s},fps=30,crop={cw}:{round(cw * CH / CW)}:{cx}:{cy},"
             f"scale={VW}:{VH}:flags=lanczos{extra},format=yuv420p,setsar=1[s{j}];")
-fl += knip(0, OPEN, OPEN + 0.08, 1.0, 180, 160, CW, f',tpad=stop_mode=clone:stop_duration={HOUD},trim=duration={HOUD}'); delen.append('[s0]')
+fl += knip(0, STUK[0][0], STUK[0][0] + 0.08, 1.0, STUK[0][3], STUK[0][4], STUK[0][5], f',tpad=stop_mode=clone:stop_duration={HOUD},trim=duration={HOUD}'); delen.append('[s0]')
 for j, (a, b, s, cx, cy, *w) in enumerate(STUK, 1): fl += knip(j, a, b, s, cx, cy, *w); delen.append(f'[s{j}]')
 fl += f"{''.join(delen)}concat=n={len(delen)}:v=1:a=0,format=rgba[v];[4:v]format=gray[mk];[v][mk]alphamerge[vr];"
 fl += f"[1:v][2:v]overlay=0:0:enable='between(t,{t1},{t2})'[b1];[b1][3:v]overlay=0:0:enable='gte(t,{t2})'[b2];"
-fl += f"[b2][0:v]overlay=0:0:enable='lt(t,{HOUD})'[b3];[b3][vr]overlay={VX}:{VY}:shortest=1[b4];[b4][{OPENIN}:v]overlay=0:0:enable='lt(t,{HOUD})'[uit]"
+fl += f"[b2][1:v]overlay=0:0:enable='lt(t,{HOUD})'[b3];[b3][vr]overlay={VX}:{VY}:shortest=1[b4];[{OPENIN}:v]format=rgba,fade=t=out:st={HOUD - 0.3:.2f}:d=0.3:alpha=1[op];[b4][op]overlay=0:0[uit]"
 mp4 = os.path.join(UIT, 'cuts-cover-lus-1920x1080.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', fl, '-map', '[uit]', '-an', '-r', '30', '-t', f'{TOT:.3f}',
                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4], check=True)
