@@ -1,7 +1,6 @@
 # Voorraad Webtool (gratis browsertools op manifold-3d, dortus.com/tools/; besluit Thijs 7 dec 14:26 en 16:30)
 Bovenste idee = volgende issue. Haal de regel weg als je er een issue van maakt.
 
-- **Split Pro (besluit Thijs 7 dec 19:20, hoogste voorrang):** betaalde laag op dortus.com/tools/split. Gratis blijft de rechte snede; Pro ontgrendelt zelf naden kiezen, nummers op de snijvlakken, delen plat leggen, 3MF-export en grote bestanden, met een licentiecode van Gumroad (de License key-API van Gumroad, controleren met curl in de browser). Waarom: ModelSplitter Pro haalde £14.283 op bij doel £2.500 (pledgebox.com/projects/modelsplitter), CatPin 2.195 verkopen. Prijsvoorstel (eenmalig $15, $19 of $25) met één regel waarom naar `berichten/hoofdchat.md`; live pas na ja van Thijs op de prijs.
 - Na elke download in de knipper: vraag om een mailadres voor 'print tips and updates' (Kit, staat al), met een meetlabel, zodat bezoekers een tweede kans krijgen.
 - Gewricht-maker: kogel en scharnier met eindstop als losse onderdelen om in eigen modellen te zetten; waarom: zoekwoord "print in place hinge generator" en directe brug naar Click Joints Pro (eerst kijken naar tak webtool-gewricht van Bram, niet dubbel bouwen).
 - Scharnierdoos: doosje met deksel aan een printbaar scharnier, maten en speling zelf kiezen; waarom: veel gezochte printklus, laat het scharnier van onze motor zien.

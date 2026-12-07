@@ -3,4 +3,5 @@
 - Gids 'Meshy or Tripo model to poseable figure': Mixamo auto-rig als tussenstap naar Figure from rig (Mixamo-FAQ staat 3D printen toe), leidt naar Pro; past bij de Mixamo-gids (tak vindbaar-mixamo).
 - JA-gids 'MMDモデルをフィギュアに' (Japanse versie van /avatar/gids/mmd-model-3d-print/): MMD is in Japan groter dan VRoid, leidt naar Pro op BOOTH.
 - Click Cuts: per printer een pagina met de knipper voorgevuld voor de 5 meest verkochte bedden na #1056 (Bambu P1S/X1C 256 mm, Bambu A1 256 mm, Prusa Core One, Creality K1, Elegoo Neptune 4), alleen als de eerste drie bezoek krijgen (Amami, #1079).
-- Click Cuts: de knipper aanmelden bij gratis lijsten van printtools (alternativeto.net, awesome-3d-printing op GitHub via een pull request door de hoofdchat), eerst nakijken met curl welke lijsten browsertools opnemen.
+- Click Cuts: Japanse versie van de knipper-pagina (dortus.com/tools/split/ja/, 'STL 分割 無料'), titel en FAQ in het Japans, link naar Click Cuts op BOOTH; waarom: Japans werkt al voor de avatar-lijn en BOOTH-kopers zoeken in het Japans (PM Click Cuts 7 dec).
+- Click Cuts: gids 'Model too big for your printer? 3 ways to fix it' (schalen met tools/scale/, knippen met tools/split/, pennen met tools/pins/), één pagina die alle drie de gratis tools verbindt en eindigt bij Click Cuts (PM Click Cuts 7 dec).

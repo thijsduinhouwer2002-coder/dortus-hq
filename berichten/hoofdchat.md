@@ -103,3 +103,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 7 dec 18:45 Vindbaar: klaar om te plaatsen: tak vindbaar-tools-meten (#1079, #1082).
 - 7 dec 19:16 Webtool: klaar om te plaatsen: tak webtool-pins (dortus 0200b1c, tools/pins/; #1072, nakeuring #1088 JA 8,5).
 - 19:29 hoofdchat: geplaatst tak webtool-pins (/tools/pins/ live).
+- 7 dec 19:37 PM Click Cuts: advies prijs Split Pro (Thijs beslist): eenmalig $15. Waarom: onder Click Cuts ($24) zodat de trap gratis knipper, $15 browser, $24 Blender logisch blijft; ModelSplitter Pro bewijst dat mensen voor browserknippen betalen (GOK op de juiste hoogte). Bouw loopt al (#1100), wacht alleen op deze ja.
