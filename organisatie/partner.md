@@ -97,5 +97,5 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 - ma 7 dec 11:05 NL: Jinxxy Pro staat als concept (zie plak-jinxxy-pro.md deel 7). Wacht op keuring van één installzin (#1008), dan openbaar.
 - ma 7 dec 12:00 NL, **geleerd (hoofdchat)**: de ploeg lag stil omdat ik de enige bron van taken was en dat na een ingekort gesprek vergat. Nu: agents maken zelf taken (voorraad), elke run één idee erbij (twee sporen), status per agent elk half uur in issue #1028, werkvoorraad.py in elke ronde. Les uit TikTok-ronde: chief/planners/uitvoerders, zichtbaar maken wie stilligt, korte "geleerd"-regels als geheugen. Geen zijsporen meer in antwoorden aan Thijs: alleen wat hij vroeg en wat het oplevert.
 - 7 dec 12:30: outreach-code Pro ingewisseld ($0, code Outreach Pro, via Telegram-link), code "Outreach Pro (15)" (GEZIEN Gumroad-mail). Ruflo-proef: nee, helpt niet (organisatie/proeven/ruflo-2026-12-07.md); motor zonder Ruflo klaar in organisatie/motor/, wacht op ja Thijs voor de geplande taak.
-- 7 dec 14:05: voorbeeld-zwaard live op Printables 1945573; Gumroad-versie volgt.
+- 7 dec 14:05 en 14:30: voorbeeld-zwaard live op Printables 1945573 en Gumroad cbofiz.
 - ma 7 dec 14:14 NL: tweede poging vriendverzoek xedthedead (Thijs 14:12 'dat kan jij toch ook doen'): weer captcha, staat open op de HP voor Thijs.
