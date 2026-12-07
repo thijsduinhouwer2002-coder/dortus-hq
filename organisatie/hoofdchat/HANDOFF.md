@@ -9,6 +9,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Ronde 19:27: pennenmaker /tools/pins/ samengevoegd in dortus main (dde8034, sitemap-conflict opgelost met beide regels). Dienstenmarkt onderzocht: geen los bedrijf (Fiverr $5 tot $10, gratis automatisering); alleen avatar naar printfiguur in Japan als upsell (Coconala: 12 VRoid-figuurdiensten). Split Pro en Print Doctor staan bovenaan de voorraad, maar Webtool en Productbouwer pakken eerst hun open issues (#1081, #1093, #1094).
 - Open: prijzen Split Pro en avatar-dienst aan Thijs; tweede zwerm-opdracht (`organisatie/ruflo/zwerm-opdracht-2.md`) nog niet gestart, eerst Thijs vragen of die nog nodig is.
 
+- Ronde 19:50: oude hoofdchat had om 19:36 alle taken uitgezet. Thijs koos makers weer aan: Bram, Webtool, Productbouwer, Beeldmaker, Groei, Verspreider, Daan, Lotte, Meter staan weer aan (RemoteTrigger update enabled true). Regisseur en Vindbaar niet gevonden (list geeft maar 20 en de cursor herhaalt pagina 1); Thijs zet die op claude.ai/code/routines. PM's, Controleur, Verspreider 2, oude rondes en dagrapport blijven uit. Winkel-audit klaar: zie besluiten-lijst "goed zetten" (geen terugbetaling, 0 reviews, voorpagina zonder avatar, geen prijs op /click-cuts/, oude zip v0.1.4 op /click-joints/, utm door elkaar, /ja/ 404, /tools/ mist pins).
+
 ## Koers (besluiten Thijs vandaag)
 - 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.
 - 13:35 Ruflo aan voor alles (`organisatie/ruflo/`); lessen in `organisatie/ruflo/lessen/`, zoeken op techniek.
