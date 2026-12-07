@@ -1,4 +1,4 @@
-name: Click Cuts Lite e2e (gratis versie, echte Blender)
+name: Click Cuts Lite e2e (gratis Pin Cut, echte Blender)
 
 # Gratis Click Cuts Lite voor Blender Extensions (#556): één rechte snede met pennen. Toetst in echte Blender
 # 4.2 en 5.3: doos langs X, Y en Z, open Suzanne met Make watertight copy, schedel (CC0 1.0, KhronosGroup
@@ -15,7 +15,6 @@ on:
       - "producten/blender-splitser/split_joints/vormen.py"
       - "producten/blender-splitser/split_joints/splitsen.py"
       - "producten/blender-splitser/split_joints/gesloten.py"
-      - "producten/blender-splitser/split_joints/beoordeel.py"
       - ".github/workflows/click-cuts-lite-e2e.yml"
   workflow_dispatch:
 
@@ -80,7 +79,7 @@ jobs:
           timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python lite/e2e/scherm_lite.py -- "$PWD/$D" /tmp/click_cuts_lite.zip 2>&1 | tee /tmp/scherm.log || true
           grep "\[ccl-scherm\]" /tmp/scherm.log | grep -v "tabblad nu" || true
-          for n in START SNEDE NA VRAAG; do grep -q "LITE $n OK" /tmp/scherm.log || { echo "FOUT: geen beeld $n"; exit 1; }; done
+          for n in START SNEDE NA; do grep -q "LITE $n OK" /tmp/scherm.log || { echo "FOUT: geen beeld $n"; exit 1; }; done
           grep "\[sj-e2e\]" /tmp/lite.log > "$D/uitslag.txt" || true
       - uses: actions/upload-artifact@v4
         if: always()

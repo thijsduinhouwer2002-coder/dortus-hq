@@ -1,5 +1,7 @@
 # Kaart: Click Cuts (Blender)
 
+**Lite opnieuw als "Pin Cut" 1.1.0 (#1019, ma 7 dec, Productbouwer):** beoordeelvraag eruit, "Lite" uit naam en paneel, geen tekst van Click Cuts in de zip, nieuw: Make fit test en Export STL files (elk deel plat op zijn snijvlak). Zip `lite/uitgave/click_cuts_lite-1.1.0.zip` sha256 `0b956439...`, lokaal 4.2.23 validate groen en 261 toetsen 0 FOUT (GEZIEN). Plakkaart `lite/plakkaart.md`, keuring bij Daan, nieuw eerste beeld gevraagd (oude toont "Click Cuts Lite FREE").
+
 **Click Cuts Lite AFGEWEZEN op extensions.blender.org (1 dec, gezien 6 dec, #981):** reviewer nickberckley: "This Lite edition does not have enough features to be worth hosting on the platform, includes advertisment and intrusive pop-up asking for rating." (GEZIEN, https://extensions.blender.org/approval-queue/click-cuts-lite/). Niemand zag het 5 dagen (geen mail gevonden). **Niet opnieuw indienen in deze vorm.** Alleen opnieuw als een gratis versie op zichzelf genoeg doet, zonder reclame of verwijzing naar de betaalde versie in Blender en zonder vraag om een beoordeling (regels 6.1 en 6.3, https://extensions.blender.org/terms-of-service/).
 
 **Weekdoel (30 nov tot 6 dec, hoofdmanager ma 30 nov 09:40):** (1) Click Cuts Lite live op extensions.blender.org en 100 downloads (nu 0, nog niet live, GEZIEN curl 404). (2) De eerste betaalde Click Cuts-verkoop (nu 0, GEZIEN); die opent ook Gumroad Discover. (3) De weg Lite naar Click Cuts zonder drempel (#607, #608).

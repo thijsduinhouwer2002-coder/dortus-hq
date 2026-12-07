@@ -147,7 +147,7 @@ def gelijke_code():
     """The copied modules must stay the same as in Click Cuts (one place to fix a bug)."""
     cc = os.path.join(HIER, "..", "..", "split_joints")
     lite = os.path.join(HIER, "..", "click_cuts_lite")
-    for f in ("doorsnede.py", "verbinders.py", "verbind_3d.py", "vormen.py", "beoordeel.py"):
+    for f in ("doorsnede.py", "verbinders.py", "verbind_3d.py", "vormen.py"):
         a, b = open(os.path.join(cc, f)).read(), open(os.path.join(lite, f)).read()
         stap(f"code {f} gelijk aan Click Cuts", a == b)
     import ast
@@ -158,43 +158,93 @@ def gelijke_code():
             stap(f"code snijden.{n.name} gelijk aan Click Cuts", cc_f.get(n.name) == ast.unparse(n))
 
 
-def toets_beoordeel():
-    """#598: the rating question comes after the 3rd good cut, not before; a refused cut does not count; Later
-    asks again after 3 more; after Don't ask again never, and that choice is in the file in the user folder."""
-    import importlib
-    b = importlib.import_module("bl_ext.user_default.click_cuts_lite.beoordeel")
-    stap("beoordeel: link naar de reviews op Extensions",
-         b.WINKEL == ("Blender Extensions", "https://extensions.blender.org/add-ons/click-cuts-lite/reviews/"), repr(b.WINKEL))
-    stap("beoordeel: titel", bpy.types.CLICK_CUTS_LITE_OT_rate_prompt.bl_label == "Enjoying Click Cuts Lite?")
-    pad = b._pad()
-    if pad and os.path.exists(pad):
-        os.remove(pad)
-    b._GEHEUGEN.clear()
-    b.GEPLAND.clear()
+def lees_stl(pad):
+    """(triangles N x 3 x 3, normals N x 3) of a binary STL."""
+    import numpy as np
+    data = open(pad, "rb").read()
+    n = int.from_bytes(data[80:84], "little")
+    rij = np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
+    t = np.frombuffer(data, dtype=rij, count=n, offset=84)
+    return t["v"].astype(float), t["n"].astype(float)
 
-    def keer(n=1):
-        for _ in range(n):
-            leeg_mm()
-            snij("beoordeel", doos(120, 80, 60), 0, 0.0)
 
-    keer(2)
-    stap("beoordeel: 2 snedes geen vraag", not b.GEPLAND and b.stand()["aantal"] == 2, f"{b.GEPLAND} {b.stand()}")
+def toets_geen_vraag():
+    """Rejected 1 dec (approval queue): no rating window and no link to another product inside Blender."""
+    lite = os.path.join(HIER, "..", "click_cuts_lite")
+    stap("geen beoordeel.py meer", not os.path.exists(os.path.join(lite, "beoordeel.py")))
+    bron = open(os.path.join(lite, "__init__.py")).read()
+    stap("geen url_open, http, rate of Click Cuts in de knoppen",
+         "url_open" not in bron and "http" not in bron and "rate_" not in bron and "Rate" not in bron
+         and "rating" not in bron.lower() and "Click Cuts Lite" not in bron)
+    stap("geen rate-knop geregistreerd", not hasattr(bpy.types, "CLICK_CUTS_LITE_OT_rate_prompt"))
+
+
+def toets_export():
+    """Export STL files: one file per part and per pin object, in mm, each part lying flat on its cut face
+    (cut face area at z = 0, normals down), the parts stay where they were in the scene."""
+    import numpy as np
+    import tempfile
+    inst = bpy.context.scene.click_cuts_lite
+    for as_, plek in ((0, 30.0), (2, 70.0)):
+        leeg_mm()
+        r, delen, pins = snij(f"export as {as_}", doos(200, 120, 160), as_, plek)
+        map_ = tempfile.mkdtemp(prefix="ccl_export_")
+        inst.exportmap = map_
+        voor = {d.name: d.matrix_world.copy() for d in delen}
+        r = op(lambda: bpy.ops.click_cuts_lite.export())
+        bestanden = sorted(f for f in os.listdir(map_) if f.endswith(".stl"))
+        stap(f"export as {as_}: een STL per deel en pennen", r == {"FINISHED"} and len(bestanden) == len(delen) + len(pins)
+             and len(delen) == 2, f"({r}, {bestanden})")
+        stap(f"export as {as_}: delen blijven op hun plek", all(d.matrix_world == voor[d.name] for d in delen))
+        stap(f"export as {as_}: uitslag in paneel", inst.export_uitslag.startswith(f"{len(bestanden)} STL files"),
+             f"('{inst.export_uitslag}')")
+        for d in delen:
+            pad = os.path.join(map_, bpy.path.clean_name(d.name) + ".stl")
+            if not os.path.exists(pad):
+                stap(f"export as {as_}: {d.name} geschreven", False)
+                continue
+            v, n = lees_stl(pad)
+            zmin = v[:, :, 2].min()
+            onder = (np.abs(v[:, :, 2] - zmin).max(axis=1) < 0.01) & (n[:, 2] < -0.99)
+            e1, e2 = v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]
+            opp = 0.5 * np.linalg.norm(np.cross(e1, e2), axis=1)
+            snijvlak = {0: 120 * 160, 2: 200 * 120}[as_]
+            hoogte = v[:, :, 2].max() - zmin
+            verwacht = {0: 130.0 if d["ccl_deel"] == 1 else 70.0, 2: 70.0 if d["ccl_deel"] == 1 else 90.0}[as_]
+            # holes take a little of the cut face: at least 97 % of it lies flat on z = 0
+            stap(f"export as {as_}: {d.name} plat op het snijvlak, in mm",
+                 abs(zmin) < 0.01 and opp[onder].sum() > 0.97 * snijvlak and abs(hoogte - verwacht) < 0.2,
+                 f"(zmin {zmin:.3f}, plat {opp[onder].sum():.0f} van {snijvlak}, hoogte {hoogte:.1f}, verwacht {verwacht})")
+        inst.exportmap = ""
+
+
+def toets_proef():
+    """Make fit test: a small block cut in two with the chosen pin and clearance, both parts closed, one or more
+    pins of the chosen size, holes with the chosen clearance."""
+    inst = bpy.context.scene.click_cuts_lite
+    for mat, pen in (("PLA", 5.0), ("RESIN", 8.0)):
+        leeg_mm()
+        inst.materiaal = mat
+        inst.pen_mm = pen
+        r = op(lambda: bpy.ops.click_cuts_lite.fit_test())
+        delen = [o for o in bpy.data.objects if o.get("ccl_deel")]
+        pins = [o for o in bpy.data.objects if o.get("ccl_pennen")]
+        stap(f"fit test {mat}: 2 delen, pen {pen:g} mm, blok weg", r == {"FINISHED"} and len(delen) == 2 and pins
+             and all(abs(p["ccl_pen_d"] - pen) < 1e-6 for p in pins) and "Fit test" not in bpy.data.objects
+             and inst.uitslag.startswith("Fit test: 2 parts"), f"({r} '{inst.uitslag}')")
+        keur(f"fit test {mat}", delen, pins, speling=inst.speling_mm)
+    inst.materiaal = "PLA"
+    inst.pen_mm = 5.0
     leeg_mm()
-    snij("beoordeel buiten", doos(120, 80, 60), 0, 500.0)  # plane outside the model: refused
-    stap("beoordeel: geweigerde snede telt niet", not b.GEPLAND and b.stand()["aantal"] == 2, repr(b.stand()))
-    keer()
-    stap("beoordeel: 3e snede geeft de vraag", b.GEPLAND == [3], repr(b.GEPLAND))
-    bpy.ops.click_cuts_lite.rate_choice(keuze="later")
-    keer(2)
-    stap("beoordeel: na Later geen vraag bij 4 en 5", b.GEPLAND == [3], repr(b.GEPLAND))
-    keer()
-    stap("beoordeel: na Later weer bij 6", b.GEPLAND == [3, 6], repr(b.GEPLAND))
-    bpy.ops.click_cuts_lite.rate_choice(keuze="never")
-    keer(4)
-    stap("beoordeel: na Don't ask again nooit meer", b.GEPLAND == [3, 6], repr(b.GEPLAND))
-    b._GEHEUGEN.clear()
-    stap("beoordeel: keuze staat in het bestand", bool(pad) and os.path.exists(pad) and b.stand()["klaar"] is True,
-         repr(b.stand()))
+    ob = doos(200, 120, 160)
+    actief(ob)
+    bpy.ops.click_cuts_lite.add_cut()
+    inst.as_ = "2"
+    inst.plek_mm = 55.0
+    r = op(lambda: bpy.ops.click_cuts_lite.fit_test())
+    p = bpy.data.objects.get("Pin Cut plane")
+    stap("fit test houdt je eigen vlak", r == {"FINISHED"} and p is not None and inst.bron == "Box"
+         and inst.as_ == "2" and abs(inst.plek_mm - 55.0) < 0.01, f"({r}, {inst.bron}, {inst.as_}, {inst.plek_mm})")
 
 
 def main():
@@ -228,7 +278,7 @@ def main():
 
     # #566 A4: the plane is orange in the standard Solid view (colour from its material), A3: the side that
     # becomes part 2 lights up and moves with the plane
-    p = bpy.data.objects.get("Click Cuts Lite cut")
+    p = bpy.data.objects.get("Pin Cut plane")
     kant = [o for o in bpy.data.objects if "ccl_kant" in o]
     mat = p.data.materials[0] if p is not None and p.data.materials else None
     stap("vlak oranje en zichtbaar", p is not None and p.display_type == "SOLID" and mat is not None
@@ -264,7 +314,7 @@ def main():
     ok, extra = kant_klopt()
     stap("kant schuift mee met het vlak", ok, extra)
     inst.as_ = "1"
-    p = bpy.data.objects.get("Click Cuts Lite cut")
+    p = bpy.data.objects.get("Pin Cut plane")
     bpy.context.view_layer.update()
     ok, extra = kant_klopt()
     stap("andere as: nieuwe kant, oude weg", ok, extra)
@@ -376,7 +426,9 @@ def main():
         r, delen, pins = snij("schedel", ob)
         keur("schedel", delen, pins)
 
-    toets_beoordeel()
+    toets_geen_vraag()
+    toets_export()
+    toets_proef()
 
     # Click Cuts next to it
     if cc_zip != "-":

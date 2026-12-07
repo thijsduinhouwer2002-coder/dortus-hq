@@ -1,25 +1,28 @@
-"""Click Cuts Lite: one straight cut through a model, with round pins and matching holes.
+"""Pin Cut: cut a model for 3D printing, with round pins and matching holes, a fit test and STL export.
 
-Free version of Click Cuts on Blender Extensions (GPL-3.0-or-later). The pin planner, the shapes and the
-Boolean steps come from Click Cuts (doorsnede, verbinders, verbind_3d, vormen, snijden). This file holds the
+Free add-on on Blender Extensions (GPL-3.0-or-later), id click_cuts_lite. The pin planner, the shapes and the
+Boolean steps are shared with Click Cuts (doorsnede, verbinders, verbind_3d, vormen, snijden). This file holds the
 settings, the cut plane, the operators and the panel (sidebar N, tab "Cut")."""
 import json
+import os
+import tempfile
 import time
 
 import bpy
 import numpy as np
 from bpy.props import EnumProperty, FloatProperty, PointerProperty, StringProperty
+from mathutils import Matrix, Vector
 
-from . import beoordeel, snijden, verbind_3d, vormen
+from . import snijden, verbind_3d, vormen
 
-PLAAT = "Click Cuts Lite cut"
-KANT = "Click Cuts Lite side"
-VOORBEELD = "Click Cuts Lite part 2"
+PLAAT = "Pin Cut plane"
+KANT = "Pin Cut side"
+VOORBEELD = "Pin Cut part 2"
 KLEUR_PLAAT = (1.0, 0.36, 0.02, 0.6)  # orange, see-through: part 2 shows behind it
 KLEUR_DEEL = (1.0, 0.45, 0.06, 1.0)  # part 2 lights up in orange
 KLEUR_KANT = (1.0, 0.5, 0.1, 0.25)  # very large models: only a see-through box on the side of part 2
 MAX_VOORBEELD = 400000  # faces; above this the live preview of part 2 would make moving the plane slow
-STUKKEN = "Click Cuts Lite pieces"
+STUKKEN = "Pin Cut parts"
 ASNAAM = "XYZ"
 BUITEN_MM = 10.0  # the two boxes reach this far past the model
 SCHUIF_MM = 0.0137  # the cut lies this far past the plane you set (Click Cuts: a cut through points left open edges in 4.2)
@@ -99,9 +102,9 @@ def kleur(naam, rgba):
 
 def kleur_modifier(ob, mat):
     """Geometry Nodes modifier that gives the evaluated mesh one material, without touching the (shared) mesh."""
-    ng = bpy.data.node_groups.get("Click Cuts Lite colour")
+    ng = bpy.data.node_groups.get("Pin Cut colour")
     if ng is None:
-        ng = bpy.data.node_groups.new("Click Cuts Lite colour", "GeometryNodeTree")
+        ng = bpy.data.node_groups.new("Pin Cut colour", "GeometryNodeTree")
         ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
         ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
         gi = ng.nodes.new("NodeGroupInput")
@@ -180,6 +183,9 @@ class CCL_Instellingen(bpy.types.PropertyGroup):
     wand_mm: FloatProperty(name="Min. wall (mm)", description="Never less material than this around a hole",
                            default=1.2, min=0.4, max=10.0, precision=1)
     uitslag: StringProperty()
+    exportmap: StringProperty(name="Folder", subtype="DIR_PATH", default="",
+                              description="Where Export STL files writes. Empty: a folder pin_cut next to the .blend")
+    export_uitslag: StringProperty()
 
 
 def blok(naam, hoeken, as_, d0, d1):
@@ -229,11 +235,11 @@ def maak_plaat(scene, ob, as_):
     p.show_wire = True
     p.hide_render = True
     p.color = KLEUR_PLAAT
-    me.materials.append(kleur("Click Cuts Lite orange", KLEUR_PLAAT))
+    me.materials.append(kleur("Pin Cut orange", KLEUR_PLAAT))
     # the lit side: from the plane to past the far end of the model, also when you move the plane down
     lengte = float(hi[as_] - lo[as_]) + rand
     km = blok(KANT, hoeken, as_, 0.0, lengte * u)
-    km.materials.append(kleur("Click Cuts Lite side", KLEUR_KANT))
+    km.materials.append(kleur("Pin Cut side", KLEUR_KANT))
     k = bpy.data.objects.new(KANT, km)
     scene.collection.objects.link(k)
     k["ccl_kant"] = as_
@@ -253,7 +259,7 @@ def maak_plaat(scene, ob, as_):
         m.operation = "INTERSECT"
         m.object = k
         m.solver = snelle_solver()
-        kleur_modifier(v, kleur("Click Cuts Lite part 2", KLEUR_DEEL))
+        kleur_modifier(v, kleur("Pin Cut part 2", KLEUR_DEEL))
         v.show_in_front = True  # drawn over the model: the same surface would hide it otherwise
         v.hide_select = True
         v.hide_render = True
@@ -506,6 +512,9 @@ class CCL_OT_snij(bpy.types.Operator):
                                             "ccl_werk", hulp, u)
             af = snijden.bak(werk, f"{ob.name} part {nummers[ijk]}", col)
             af["ccl_deel"] = nummers[ijk]
+            vlak = [0.0, 0.0, 0.0]
+            vlak[as_] = 1.0 if ijk[as_] == 0 else -1.0
+            af["ccl_vlak"] = vlak  # outward normal of the new cut face (bak: identity matrix, so local = world)
             af["ccl_gaten"] = json.dumps(gaten.get(ijk, []))
             dicht, slecht = snijden.is_gesloten(af)  # never report a broken part as done (#566 A2)
             if not dicht:
@@ -549,16 +558,171 @@ class CCL_OT_snij(bpy.types.Operator):
                 f"Parts {' and '.join(str(n) for n, _s in open_delen)} have open edges"
             tekst = f"!{wat}\nNot ready to print\nUndo (Ctrl+Z), move the plane\n1 mm and cut again"
         inst.uitslag = tekst
+        inst.export_uitslag = ""
         scene["ccl_duur_s"] = round(time.time() - t0, 2)
         schoon = tekst.lstrip("!").replace("\n", ". ")
         self.report({"WARNING"} if open_delen or meldingen or not n_pen else {"INFO"}, schoon)
-        if not open_delen:  # #598: the 3rd cut with two closed parts asks for a rating, after this is done
-            beoordeel.geslaagd()
+        return {"FINISHED"}
+
+
+PROEF = "Fit test"
+
+
+def proef_maat(inst):
+    """(length, side) in mm of the fit test block: room for one pin of the chosen size with the chosen wall."""
+    zijde = max(20.0, 2.0 * inst.pen_mm + 2.0 * inst.wand_mm + 6.0)
+    return max(30.0, inst.pen_lengte_mm + 16.0), zijde
+
+
+class CCL_OT_proef(bpy.types.Operator):
+    bl_idname = "click_cuts_lite.fit_test"
+    bl_label = "Make fit test"
+    bl_description = ("Make a small block cut in two with your pin size and clearance. Print it first to check "
+                      "the fit before you print the big parts")
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        import bmesh
+        scene = context.scene
+        inst = scene.click_cuts_lite
+        u = u_per_mm(scene)
+        lengte, zijde = proef_maat(inst)
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co = Vector((v.co.x * lengte, v.co.y * zijde, (v.co.z + 0.5) * zijde)) * u
+        me = bpy.data.meshes.new(PROEF)
+        bm.to_mesh(me)
+        bm.free()
+        blok_ob = bpy.data.objects.new(PROEF, me)
+        scene.collection.objects.link(blok_ob)
+        blok_ob.location = scene.cursor.location
+        for o in context.view_layer.objects:
+            if o is not None:
+                o.select_set(False)
+        blok_ob.select_set(True)
+        context.view_layer.objects.active = blok_ob
+        context.view_layer.update()
+        oud = plaat(scene)  # a plane you already set on your model comes back after the fit test
+        terug = (inst.bron, int(oud["ccl_as"]), oud.location[int(oud["ccl_as"])]) if oud is not None else None
+        weg_plaat(scene)
+        bpy.ops.click_cuts_lite.add_cut()
+        try:
+            r = bpy.ops.click_cuts_lite.cut()
+        except RuntimeError:
+            r = {"CANCELLED"}
+        if r != {"FINISHED"}:
+            weg_plaat(scene)
+            bpy.data.objects.remove(blok_ob)
+            self.report({"ERROR"}, inst.uitslag.lstrip("!").replace("\n", ". ") or "Fit test failed")
+            return {"CANCELLED"}
+        bpy.data.objects.remove(blok_ob)  # the cut keeps the source hidden; for the test block nobody needs it
+        if terug is not None and bpy.data.objects.get(terug[0]) is not None:
+            inst.bron = terug[0]
+            inst["as_"] = terug[1]
+            maak_plaat(scene, bpy.data.objects[terug[0]], terug[1]).location[terug[1]] = terug[2]
+        inst.uitslag = ("Fit test: " + inst.uitslag) if not inst.uitslag.startswith("!") else inst.uitslag
+        self.report({"INFO"}, f"Fit test made: {lengte:g} x {zijde:g} x {zijde:g} mm, "
+                              f"clearance {inst.speling_mm:.2f} mm per side")
+        return {"FINISHED"}
+
+
+def onderdelen(context):
+    """The visible parts and pin objects that Export STL files writes: parts by name, then the pins."""
+    lijst = [o for o in context.view_layer.objects
+             if o is not None and (o.get("ccl_deel") or o.get("ccl_pennen")) and o.visible_get()]
+    return sorted(lijst, key=lambda o: (0 if o.get("ccl_deel") else 1, o.name))
+
+
+def exportmap(scene):
+    """The folder of Export STL files: the field, else pin_cut next to the .blend, else a temporary folder."""
+    pad = scene.click_cuts_lite.exportmap or "//pin_cut/"
+    if pad.startswith("//") and not bpy.data.filepath:
+        return os.path.join(tempfile.gettempdir(), "pin_cut")
+    return bpy.path.abspath(pad)
+
+
+def plat_matrix(ob, u):
+    """World matrix that lays part ob on its cut face (ccl_vlak points down), lowest point on z = 0, x and y of
+    its middle kept. A pin hole facing the bed prints fine and the flat cut face holds best."""
+    n = (ob.matrix_world.to_3x3() @ Vector(ob["ccl_vlak"])).normalized()
+    neer = Vector((0.0, 0.0, -1.0))
+    if n.dot(neer) < -0.9999:
+        r = Matrix.Rotation(3.141592653589793, 4, "X")
+    else:
+        r = n.rotation_difference(neer).to_matrix().to_4x4()
+    m = r @ ob.matrix_world
+    co = np.empty(len(ob.data.vertices) * 3)
+    ob.data.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    oud = co @ np.array(ob.matrix_world)[:3, :3].T + np.array(ob.matrix_world)[:3, 3]
+    nieuw = co @ np.array(m)[:3, :3].T + np.array(m)[:3, 3]
+    t = Vector(((oud[:, 0].min() + oud[:, 0].max() - nieuw[:, 0].min() - nieuw[:, 0].max()) / 2.0,
+                (oud[:, 1].min() + oud[:, 1].max() - nieuw[:, 1].min() - nieuw[:, 1].max()) / 2.0,
+                -nieuw[:, 2].min()))
+    return Matrix.Translation(t) @ m
+
+
+class CCL_OT_export(bpy.types.Operator):
+    bl_idname = "click_cuts_lite.export"
+    bl_label = "Export STL files"
+    bl_description = ("Write every part and the pins as separate STL files in mm, each part lying flat on its cut "
+                      "face, ready for the slicer")
+
+    @classmethod
+    def poll(cls, context):
+        return bool(onderdelen(context))
+
+    def execute(self, context):
+        scene = context.scene
+        inst = scene.click_cuts_lite
+        if "stl_export" not in dir(bpy.ops.wm):
+            self.report({"ERROR"}, "This Blender has no STL export (needs 4.2 or newer)")
+            return {"CANCELLED"}
+        lijst = onderdelen(context)
+        map_ = exportmap(scene)
+        os.makedirs(map_, exist_ok=True)
+        u = u_per_mm(scene)
+        actief = context.view_layer.objects.active
+        gekozen = [o for o in context.view_layer.objects if o is not None and o.select_get()]
+        geschreven, namen = [], set()
+        for ob in lijst:
+            naam = bpy.path.clean_name(ob.name)
+            while naam.lower() in namen:
+                naam += "_"
+            namen.add(naam.lower())
+            pad = os.path.join(map_, naam + ".stl")
+            oud = ob.matrix_world.copy()
+            try:
+                if ob.get("ccl_vlak") is not None:
+                    ob.matrix_world = plat_matrix(ob, u)
+                    context.view_layer.update()
+                for o in context.view_layer.objects:
+                    if o is not None:
+                        o.select_set(False)
+                ob.select_set(True)
+                context.view_layer.objects.active = ob
+                bpy.ops.wm.stl_export(filepath=pad, export_selected_objects=True, global_scale=1.0 / u,
+                                      use_scene_unit=False, ascii_format=False, apply_modifiers=True)
+            finally:
+                ob.matrix_world = oud
+                context.view_layer.update()
+            geschreven.append(pad)
+        for o in context.view_layer.objects:
+            if o is not None:
+                o.select_set(o in gekozen)
+        context.view_layer.objects.active = actief
+        scene["ccl_laatste_export"] = geschreven
+        tijdelijk = not inst.exportmap and not bpy.data.filepath
+        inst.export_uitslag = f"{len(geschreven)} STL files in\n{map_}"
+        if tijdelijk:
+            inst.export_uitslag += "\n(temporary folder: save your .blend first)"
+        self.report({"INFO"}, f"{len(geschreven)} STL files in {map_}")
         return {"FINISHED"}
 
 
 class CCL_PT_paneel(bpy.types.Panel):
-    bl_label = "Click Cuts Lite"
+    bl_label = "Pin Cut"
     bl_idname = "CCL_PT_paneel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
@@ -602,6 +766,7 @@ class CCL_PT_paneel(bpy.types.Panel):
         kol.prop(inst, "materiaal")
         kol.prop(inst, "speling_mm")
         kol.prop(inst, "wand_mm")
+        vak.operator("click_cuts_lite.fit_test", icon="MESH_CUBE")
         knop = lay.column()
         knop.scale_y = 1.6
         knop.operator("click_cuts_lite.cut", icon="MOD_BOOLEAN", depress=p is not None)
@@ -615,10 +780,22 @@ class CCL_PT_paneel(bpy.types.Panel):
                 for i, regel in enumerate(inst.uitslag.split("\n")):
                     vak.label(text=regel, icon="CHECKMARK" if i == 0 else "BLANK1")
                 vak.label(text="To cut again: click a part, Add cut")
-                vak.label(text="Export: File, Export, STL (selection only)")
+        if onderdelen(context):
+            vak = lay.box()
+            vak.label(text="Export")
+            vak.prop(inst, "exportmap")
+            if not inst.exportmap:
+                vak.label(text="Saves next to the .blend" if bpy.data.filepath else
+                          "Saves to a temporary folder (save first)", icon="INFO")
+            knop = vak.column()
+            knop.scale_y = 1.4
+            knop.operator("click_cuts_lite.export", icon="EXPORT")
+            for i, regel in enumerate(inst.export_uitslag.split("\n") if inst.export_uitslag else []):
+                vak.label(text=regel, icon="CHECKMARK" if i == 0 else "BLANK1")
 
 
-KLASSEN = (CCL_Instellingen, CCL_OT_snede, CCL_OT_dicht, CCL_OT_schaal, CCL_OT_snij, CCL_PT_paneel) + beoordeel.KLASSEN
+KLASSEN = (CCL_Instellingen, CCL_OT_snede, CCL_OT_dicht, CCL_OT_schaal, CCL_OT_snij, CCL_OT_proef, CCL_OT_export,
+           CCL_PT_paneel)
 
 
 def register():
