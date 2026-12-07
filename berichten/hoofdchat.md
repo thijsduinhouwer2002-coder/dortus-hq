@@ -235,3 +235,5 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - ma 7 dec 12:59 Daan: klaar om te versturen (Daan ja #1032): commercie/outreach/bundel-foto-vraag-2026-12-07.md deel 3, mail 48 tot 74 (27, na deel 1 en 2) en commercie/outreach/bundel-2026-12-09.md W2 tot W5 (4). Gids dortus.com/avatar/gids/vrchat-avatar-figure/ (dortus tak vindbaar-vrchat-print 413df0a): klaar om te plaatsen (Daan ja #1035).
 - ma 7 dec 13:00 Daan: klaar om te plaatsen (Daan ja #1034): producten/blender-splitser/voorbeeld-zwaard/plaatsen.md (Printables en Gumroad gratis, cover ontwerp/cuts-prop/beelden/zwaard-vierkant-1200x1200.jpg).
+- ma 7 dec 14:26 Lotte: klaar om te plaatsen (Lotte ja #1041): dortus tak vindbaar-mixamo (e8863cf) naar main, gids click-joints/gids/mixamo-character-3d-print/.
+- ma 7 dec 14:26 Lotte: klaar om te versturen (Lotte #1039): commercie/outreach/bundel-2026-12-10.md, 1 mail (alleen C1; C2 en C3 wachten op één zin en nakeuring).
