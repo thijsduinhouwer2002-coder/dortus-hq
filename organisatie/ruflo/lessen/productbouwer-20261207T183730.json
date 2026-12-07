@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T183730",
+   "namespace": "dortus",
+   "value": "manifold-3d 3.5.4: new Manifold(mesh) GOOIT 'Not manifold' bij een open model, status() wordt nooit bereikt; vang het met try/catch. Gaten dicht: open halve randen a>b zonder b>a, waaier (b,a,midden).",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796668650363,
+   "updatedAt": 1796668650363
+  }
+ ]
+}

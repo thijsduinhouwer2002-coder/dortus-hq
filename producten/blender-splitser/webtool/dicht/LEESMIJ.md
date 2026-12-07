@@ -1,0 +1,5 @@
+# Open modellen in de knip-webtool (#1093, repo dortus, tak webtool-dicht)
+Vroeger gooide manifold-3d bij elk niet-dicht model "Not manifold" naar de koper (GEZIEN in Node met de oude knip.js). Nu: punten binnen 0,01 mm samen, platte/dubbele/losse driehoeken weg, elk open randje dicht met een waaier, en losse lichamen die door elkaar steken worden één geheel. Weigeren als de nieuwe stukken meer dan 5% van het oppervlak zijn of het gat geknepen is.
+Proef: `python3 maak.py kapot` (5 modellen), `node draai2.mjs kapot/<m>.stl uit` + `../test/controle.py uit` + `../test/gatproef.py uit`; echte pagina: `pagina_dicht.mjs`.
+Uitslag 7 dec (GEZIEN): 1 dubbele punten 2 delen 6/6 gaten; 2 open gat (2 gaten) 2 delen 6/6; 3 losse driehoeken (7) 2 delen 4/4; 4 twee lichamen 3 delen 12/12 (was: arm los zonder pen); 5 open schaal: duidelijke weigering. Zwaard ongewijzigd: 5 delen, 10/10 gaten. Alle delen waterdicht en binnen het A1-bed, ook uit de zip van de echte pagina.
+Events: split-hersteld {gaten, los, printer}, split-geweigerd {printer}. Schermen in kijken/.
