@@ -27,7 +27,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Label webtool bestond niet, aangemaakt 17:04. Eerste PM-runs nakijken: maken ze zinnige issues, geen dubbel werk?
 
 ## Open, wacht op Thijs
-- Ruflo-zwerm op de HP (18:18): Thijs installeert Node, Git, Claude Code, logt in, kloont dortus-hq naar C:\Users\thijs\Projects en start de zwerm. Uitslag lezen via device_request_folder_access op die map. Vijf cloud-doorlichters gestopt (Thijs: "ik wil onze agents niet").
+- Ruflo-zwerm KLAAR 18:48: uitslag organisatie/ruflo/zwerm-uitslag-2026-12-07.md (steekproef nagelopen: 186/300 Keur-issues, vrchat-gids 404, ModelSplitter gratis met pinnen, Pose to Print $24 VRoid: klopt). Thijs kiest nu per voorstel. Eerder: Ruflo-zwerm op de HP (18:18): Thijs installeert Node, Git, Claude Code, logt in, kloont dortus-hq naar C:\Users\thijs\Projects en start de zwerm. Uitslag lezen via device_request_folder_access op die map. Vijf cloud-doorlichters gestopt (Thijs: "ik wil onze agents niet").
 - Printer kopen (advies Bambu Lab A1, 256 mm, €267,31 bij 123-3d.nl, DERDEN 7 dec): kopen en neerzetten doet Thijs.
 - Gumroad-affiliates: AAN, 30% (16:59), aanmeldlink duinhouwer8.gumroad.com/affiliates. Makers als SpaghEddy benaderen met deze link.
 - Tekst review-mail aan de 3 betalende kopers (#1068) na keuring aan Thijs voorleggen.
