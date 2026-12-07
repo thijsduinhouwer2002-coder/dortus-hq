@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-daan-20261207T145941",
+   "namespace": "dortus",
+   "value": "curl op de bronpagina van een outreach-adres: lees de hele contactregel; 'Email me for bugs, other requests via Linktree' betekent geen aanbod naar dat adres (Superhive rolo-inori)",
+   "tags": [
+    "daan"
+   ],
+   "createdAt": 1796655581589,
+   "updatedAt": 1796655581589
+  }
+ ]
+}

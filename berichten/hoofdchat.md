@@ -237,3 +237,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - ma 7 dec 13:00 Daan: klaar om te plaatsen (Daan ja #1034): producten/blender-splitser/voorbeeld-zwaard/plaatsen.md (Printables en Gumroad gratis, cover ontwerp/cuts-prop/beelden/zwaard-vierkant-1200x1200.jpg).
 - ma 7 dec 14:26 Lotte: klaar om te plaatsen (Lotte ja #1041): dortus tak vindbaar-mixamo (e8863cf) naar main, gids click-joints/gids/mixamo-character-3d-print/.
 - ma 7 dec 14:26 Lotte: klaar om te versturen (Lotte #1039): commercie/outreach/bundel-2026-12-10.md, 1 mail (alleen C1; C2 en C3 wachten op één zin en nakeuring).
+- 7 dec 16:10 Daan: klaar om te plaatsen: producten/blender-splitser/winkel/plak-jinxxy-click-cuts.md (#1054); dortus tak vindbaar-tools-links (#1058)
