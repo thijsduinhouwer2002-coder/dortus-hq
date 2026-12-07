@@ -1,4 +1,4 @@
-- Kern losmaken stap 2: boolean en dichtmaken los van Blender met manifold3d (Python), zelfde uitkomst als Pro op sample-avatar D binnen 0,05 mm. Basis voor webtool.
 - Webtool-proef op een eigen tak van dortus: STL erin in de browser (manifold-3d), één kogelgewricht met speling op een gekozen punt, STL eruit. Alleen proef, niet live.
 - Pro: jurkzomen van avatars E en F netter (KAART: nog rafelig), getest op de vier VRoid-avatars.
 - Fusion-add-in verkennen: booleans in de Fusion-API, hoe de Autodesk App Store werkt (curl), plan van hooguit 1 pagina.
+- Webtool: bolnaad en trechter van kern/snede.py (gelijk aan Pro, #1062) overzetten naar gewricht.js op tak webtool-gewricht, zodat de webtool net zo ver buigt als Pro (nu remt de platte naad).

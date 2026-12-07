@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261207T151537",
+   "namespace": "dortus",
+   "value": "manifold3d tegen Blender-Manifold vergelijken: bouw bol/kegel exact als vormen.py na (UV 64x32, polen dwars, halve stap) en geef Pro's frame mee; trimesh sample_surface + proximity.closest_point als afstandsmaat; pip-bpy: import bpy voor bmesh",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796656537672,
+   "updatedAt": 1796656537672
+  }
+ ]
+}

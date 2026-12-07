@@ -141,4 +141,5 @@
 **Echte MPFB-mens met pak (#675, Daan #745 moet 1, 1 dec ±15:00):** MPFB 2.0.18, standaardrig Default (no toes), pak male_casualsuit02 (CC0) op 150 mm: eerst kregen alle 9 gewrichten "joint outside the mesh", want lichaam (mond, ogen) en pak (hals, polsen, enkels) zijn open en de voxelstap maakte er flarden van. Nu dicht `gesloten.py` eerst de gaten: beide knieën en beide ellebogen (naakt dezelfde mens: alleen de knieën). Op ware grootte (1,7 m) liep Blender vol (meer dan 4,5 GB, gedood na 22 s); nu hooguit 600 voxels langs de langste zijde, voxel 2,77 mm, 5 gewrichten in 131 s, melding noemt de voxel. Alles GEZIEN lokaal in 5.3.0. Nieuwe toets `e2e/toetsen_mpfb_kleren.py` (150 en 1700 mm) in de e2e. Nog een gat (GEZIEN): op een MPFB-mens vallen heupen en schouders af ("legs touch", "no room"), ook zonder kleren.
 
 ## Geleerd
+- Snede zonder Blender gelijk aan Pro: bouw bol en kegel als vormen.py na (64x32, polen dwars, halve stap) en geef het Pro-frame mee, dan 0,0000 mm op een staaf; pip-bpy: `import bpy` vóór `bmesh`.
 - De live kitpagina (gumroad /l/yttrsb) heeft een gekeurd Japans blok bovenaan: neem JA-zinnen over de kit daaruit (curl, zoek op 日本語).
