@@ -1,0 +1,15 @@
+{
+  "titel": "Groei TikTok 'Too big for your printer? Part 1' (gratis knipper dortus.com/tools/split, eigen toren 36 cm, issue #1069): eerste beeld van de film, tegen de hoofdbeelden van de sterkste snijtools",
+  "rol": "You print 3D models at home and many models are bigger than your printer bed. You are scrolling TikTok on your phone. These images are the first frame of short videos about tools that cut a model into parts that fit your printer. Which video would you stop scrolling for and watch?",
+  "ons": [
+    {
+      "naam": "Eerste beeld: echte browser-tool met vraag 'Too big for your printer?' in geel en reekslabel Part 1",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/groei/tiktok/too-big-1/eerste-beeld.png"
+    }
+  ],
+  "concurrenten": [
+    {"naam": "Cleave", "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"},
+    {"naam": "Split 3D Print", "url": "https://assets.superhivemarket.com/store/product/260162/image/xlarge-cbce8fe22af80b8910cefc7fa2b42080.png"},
+    {"naam": "SnapSplit", "url": "https://assets.superhivemarket.com/store/product/251710/image/xlarge-27b8d5ed0ba0ad247000a3e7d45f459d.jpg"}
+  ]
+}

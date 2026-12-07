@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261207T160610",
+   "namespace": "dortus",
+   "value": "TikTok-opname van een webtool: playwright recordVideo schaalt alleen omlaag, dus viewport 540x960 met dSF 1 en video 540x960 opnemen, daarna ffmpeg scale=1080:1920 lanczos; 25 bps opname 1,2 keer versnellen geeft precies 30 bps zonder dubbele beelden; muis zichtbaar met een init-script dat een svg-pijl op mousemove zet; -loop 1 png-invoer altijd met -t, anders loopt ffmpeg eindeloos",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796659570513,
+   "updatedAt": 1796659570513
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+name: Groei TikTok stem eronder
+# Zet de stem van Max (ElevenLabs, door Thijs of de hoofdchat gemaakt, nooit uit code) onder een stille film van Groei.
+# Leg groei/tiktok/<map>/stem-elevenlabs.mp3 naast film-stil.mp4 en push: dit maakt film.mp4 (stem, rest stilte tot het eind),
+# draait geluid_check en zet film.mp4 terug in de repo. Niets geplaatst.
+on:
+  push:
+    branches: [main]
+    paths: ["groei/tiktok/*/stem-elevenlabs.mp3"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Stem eronder
+        run: |
+          set -e
+          for d in groei/tiktok/*/; do
+            [ -s "$d/stem-elevenlabs.mp3" ] && [ -s "$d/film-stil.mp4" ] || continue
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/film-stil.mp4")
+            ffmpeg -v error -y -i "$d/film-stil.mp4" -i "$d/stem-elevenlabs.mp3" -filter_complex "[1:a]loudnorm=I=-16:TP=-1.5,apad[a]" \
+              -map 0:v -map "[a]" -t "$dur" -c:v copy -c:a aac -b:a 160k -movflags +faststart "$d/film.mp4"
+            python3 organisatie/controle/geluid_check.py "$d/film.mp4"
+          done
+      - name: Opslaan
+        run: |
+          git config user.name "dortus-groei"; git config user.email "groei@users.noreply.github.com"
+          git add groei/tiktok/*/film.mp4
+          git diff --cached --quiet || { git commit -m "Groei: stem onder TikTok-film (geluid_check GOED)"; git pull --rebase origin main; git push origin main; }
