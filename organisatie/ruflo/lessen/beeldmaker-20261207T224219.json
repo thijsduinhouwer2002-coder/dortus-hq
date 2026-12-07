@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-beeldmaker-20261207T224219",
+   "namespace": "dortus",
+   "value": "Blinde test (Gemini) straft een rauwe Blender-viewport met stappenlijst af; een voor/na-bord met twee echte opnamebeelden (model boven bedkader, daarna groene delen uit elkaar) als eerste beeld van een film-cover. Uitsnede altijd in dezelfde verhouding als het vak (PIL crop dan resize), anders rekt het beeld uit; gizmo en Playback-balk vallen buiten bij crop y 195-975 in een 1920x1080 opname.",
+   "tags": [
+    "beeldmaker"
+   ],
+   "createdAt": 1796683339825,
+   "updatedAt": 1796683339825
+  }
+ ]
+}

@@ -7,7 +7,7 @@ Waarom: Gumroad laat een film als cover toe; wij hebben er geen, CatPin 6 van 8 
 |---|---|
 | `beelden/pro-cover-lus-1920x1080.mp4` | Click Joints Pro, 10,65 s, 30 bps, H.264, geen geluid, ±1,1 MB. Figuur van voren in gekleurde printdelen, dan 1 Figure from rig, 2 Check the bend (knie tot de stop, onderbeen rood voorbij), 3 Pose it (licht pas op als de figuur gaat poseren). |
 | `beelden/pro-cover-eerste-1920x1080.jpg` | eerste beeld van die film (blinde test). |
-| `beelden/cuts-cover-lus-1920x1080.mp4` | Click Cuts, 13,1 s, 30 bps, H.264, geen geluid, ±1,3 MB. Paard in stukken, dan 1 Too big? (paard steekt boven het bed uit), 2 Split to fit, 3 Check and export (alles groen, uit elkaar). |
+| `beelden/cuts-cover-lus-1920x1080.mp4` | Click Cuts, 13,9 s, 30 bps, H.264, geen geluid, ±1,4 MB. Opent 2 s met een voor/na-bord (zie ronde 3), dan 1 Too big? (paard steekt boven het bed uit), 2 Split to fit, 3 Check and export (alles groen, uit elkaar). |
 | `beelden/cuts-cover-eerste-1920x1080.jpg` | eerste beeld van die film (blinde test). |
 
 Links de kop en drie stappen, de stap die je ziet licht geel op. Rechts alleen het 3D-venster van Blender. Kop Pro: "Your avatar as a poseable figure." Kop Click Cuts: "Too big to print? One click." (haak van het geslaagde Gumroad-vierkant). Onderaan: "Real Blender recording, sped up." plus het model met licentie.
@@ -17,6 +17,10 @@ Links de kop en drie stappen, de stap die je ziet licht geel op. Rechts alleen h
 - Pro: het rode label "15° past limit" ligt in de opname zelf (Blender) half onder het witte label, zodat er "5°" staat. Dat kunnen we niet eerlijk herstellen, dus stuk 2 is zo uitgesneden dat de labels eronder vallen; het rode onderbeen laat de stop zien. "Right hip 0-60°" staat nu heel in beeld.
 - Pro: stap 3 licht pas op vanaf 19,2 s in de opname, als de figuur begint te poseren.
 - Kan (losse delen van dichtbij): niet gedaan, er is geen opname met de delen los.
+
+## Ronde 3 Click Cuts (7 dec 23:45, blinde test 22:46 niet geslaagd: rauwe viewport, te veel tekst, bedkader niet te zien)
+- Nieuw eerste beeld en eerste 2 s van de lus: één kop "Too big to print? One click." en twee vakken uit dezelfde echte opname. Links (12,0 s): grijs paard, 520 mm hoog, ver boven het oranje bedkader, "Before: sticks out of the bed". Rechts (96,0 s): Check alles groen, Exploded view, 13 delen en de pennen, "After: 13 parts that fit, pins added". Alleen uitgesneden en geschaald, zonder vervorming.
+- Geen stappenlijst meer op het eerste beeld; de drie stappen komen pas daarna in de film.
 
 ## Hoe gemaakt (alles echt, geen nieuwe opname)
 - Pro: opname van de Regisseur, release `regisseur-69-proef`, `opname-ruw.mp4` (Blender 5.3, Click Joints Pro 1.2.16, echte muis). Model AvatarSample_D, gratis VRoid-voorbeeldavatar, CC0, https://opengameart.org/content/vroid-studio-cc0-models. Metingen uit `film.json` van die release (GEZIEN): 8 gewrichten, 9 delen, knie stopt op 135,2°, rood tot 150°, pose 0 botsingen.
