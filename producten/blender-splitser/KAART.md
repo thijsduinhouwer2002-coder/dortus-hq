@@ -18,3 +18,4 @@
 
 ## Geleerd
 - Renders met pip-bpy van een model in mm (scale_length 0.001): zet de clip_end van de camera hoog (100000), anders is het beeld zwart of half weg (voorbeeld-zwaard/render_zwaard.py).
+- Jinxxy lees je met curl: zoek via `/market/browse?search_query=<woord>` of `?tags=<tag>`; in de HTML staat `"cursor_count":N,"page_count":M` (treffers op pagina 1, pagina's van 36) en de lijst onder `"products":[` (#1051).

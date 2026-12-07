@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T143620",
+   "namespace": "dortus",
+   "value": "Jinxxy met curl: /market/browse?search_query=<woord> of ?tags=<tag>; in de HTML staan cursor_count en page_count (pagina's van 36) en de lijst onder \"products\":[. Blender-extensie testen als map-zip: bpy 4.2 met python3.11, bpy.ops.extensions.package_install_files(filepath=<ABSOLUUT pad>, repo='user_default', enable_on_install=True); relatief pad geeft 'Unable to install from relative path'.",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796654180055,
+   "updatedAt": 1796654180055
+  }
+ ]
+}
