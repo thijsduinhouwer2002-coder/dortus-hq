@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T142242",
+   "namespace": "dortus",
+   "value": "manifold-3d webtool: een STL met splinter-driehoeken geeft randen met 4 vlakken na het knippen; eerst gladstrijken met simplify(0,01 mm), dan klopt het (Productbouwer #1043, webtool-knippen).",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796653362219,
+   "updatedAt": 1796653362219
+  }
+ ]
+}
