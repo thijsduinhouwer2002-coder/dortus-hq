@@ -1,3 +1,3 @@
-- Click Cuts Japanse tekst op itch.io en Gumroad (zoals BOOTH), plakkaart.
 - Onderzoek met curl of er op Jinxxy vraag is naar te splitsen props of accessoires; advies ja of nee voor Click Cuts daar.
 - Click Cuts: knop in het paneel die na Split to fit een README.txt (onderdelen, lijmvolgorde, pennen, speling) naast de geëxporteerde STL's schrijft; wie een gesneden model deelt of verkoopt, neemt zo de naam Click Cuts mee (gezien bij het voorbeeld-zwaard #1033).
+- Click Cuts: Japanse hulppagina dortus.com/click-cuts/ja/ uit de gekeurde BOOTH-tekst (repo dortus), zodat de gidslink in het Japanse blok op BOOTH, Gumroad en itch.io niet meer naar een Engelse gids gaat (gezien bij #1037).
