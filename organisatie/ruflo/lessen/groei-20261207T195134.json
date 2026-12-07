@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261207T195134",
+   "namespace": "dortus",
+   "value": "Wazige of afgesneden opening uit een 540x960 opname: neem de openingsbeelden apart op met playwright deviceScaleFactor 2 en locator('#view').screenshot per beeld (muis slepen tussen de beelden, geen nep-muispijl), 45 beelden = 1,5 s; scherp en zonder pijl in 35 s",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796673094318,
+   "updatedAt": 1796673094318
+  }
+ ]
+}

@@ -47,11 +47,11 @@ d.rounded_rectangle((532, 1098, 900, 1166), 16, outline=(255,214,10,255), width=
 # montage
 inp = ['-i', 'rauw/opname.webm', '-loop', '1', '-t', '20', '-i', 'tekst/hook.png', '-loop', '1', '-t', '20', '-i', 'tekst/part.png']
 for i in range(len(subs)): inp += ['-loop', '1', '-t', '20', '-i', f'tekst/sub{i}.png']
-inp += ['-loop', '1', '-framerate', '30', '-t', '2.6', '-i', 'tekst/eind.png', '-i', 'rauw/opname.webm', '-loop', '1', '-t', '20', '-i', 'tekst/kader.png']
+inp += ['-loop', '1', '-framerate', '30', '-t', '2.6', '-i', 'tekst/eind.png', '-framerate', '30', '-i', 'rauw/hook/%03d.png', '-loop', '1', '-t', '20', '-i', 'tekst/kader.png']
 n = 3 + len(subs)
-K0 = t['zoom'] + 0.1
-fl = f"[{n+1}:v]trim=start={K0}:end={K0 + HOOK*SNEL},setpts=(PTS-STARTPTS)/{SNEL},fps=30,crop=496:372:22:333,scale=1080:810:flags=lanczos,format=yuv420p[k];"
-fl += f"color=c=0x13213a:s=1080x1920:r=30:d={HOOK},format=yuv420p[kb];[kb][k]overlay=0:700:shortest=1[k1];"
+# koude opening: 45 scherpe beelden uit hook.mjs (zelfde knipper, 2x pixels, geen muispijl, hele toren in beeld; K1 en K2 nakeuring #1083)
+fl = f"[{n+1}:v]fps=30,crop=600:720:198:20,scale=1080:1296:flags=lanczos,format=yuv420p,trim=end_frame=45[k];"
+fl += f"color=c=0x13213a:s=1080x1920:r=30:d={HOOK},format=yuv420p[kb];[kb][k]overlay=0:600:shortest=1[k1];"
 fl += f"[0:v]trim=start={START}:end={t['eind']},setpts=(PTS-STARTPTS)/{SNEL},fps=30,scale=1080:1920:flags=lanczos,format=yuv420p,setsar=1[v0m];"
 fl += "[k1]setsar=1[k2];[k2][v0m]concat=n=2:v=1:a=0,format=yuv420p[v0];"
 fl += f"[v0][{n+2}:v]overlay=0:0:shortest=1:enable='gte(t,{LIJST})'[v0b];"
