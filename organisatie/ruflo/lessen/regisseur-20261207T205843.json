@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261207T205843",
+   "namespace": "dortus",
+   "value": "Blender-opname met XTest: zet Preferences > Input > Continuous Grab uit (use_mouse_continuous=False), anders zet Blender de muis bij een schuif terug en springt de waarde; clip_start hoort bij de eenheid (0,5 m knipt een avatar van 0,3 m weg)",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796677123337,
+   "updatedAt": 1796677123337
+  }
+ ]
+}

@@ -50,6 +50,7 @@ def xzet(x, y):
     xtest.fake_input(D, X.MotionNotify, x=int(round(x)), y=int(round(y)))
     D.sync()
     MUIS["x"], MUIS["y"] = int(round(x)), int(round(y))
+    K["anker"] = None   # op19: de rust-drift in stap() zette de muis elk beeld terug naar het oude anker, dus de Bend-sleep bewoog nooit
 
 
 def xknop(k, neer):
@@ -464,7 +465,7 @@ def kijk():
     sp.shading.cavity_type = "WORLD"
     sp.shading.show_shadows = False
     sp.shading.wireframe_color_type = "OBJECT"
-    sp.clip_start, sp.clip_end = 0.5, 100000
+    sp.clip_start, sp.clip_end = 0.01, 1000   # Blender-standaard voor meter; 0,5 (uit de mm-scènes) knipte alles weg zodra we dichterbij dan 0,5 m kwamen (knie-kader op19 leeg)
     ov = sp.overlay
     ov.show_floor, ov.show_axis_x, ov.show_axis_y, ov.show_cursor = True, True, True, False
     ov.show_stats = False
@@ -670,6 +671,10 @@ def opzet():
     # Bestandsvenster in het grote vak (Preferences > Interface > Temporary Editors > File Browser: Maximized Area):
     # onder Xvfb zonder vensterbeheer viel een los venster half buiten beeld (proef op3).
     bpy.context.preferences.view.filebrowser_display_type = "SCREEN"
+    # Preferences > Input > Continuous Grab uit: met grijpen zet Blender de muis bij een schuif steeds terug naar het
+    # beginpunt, en onze vaste muisplekken telden dan als enorme stappen (Bend sprong in één beeld van 0 naar 150,
+    # op17/op18). Getoetst 7 dec 21:40 met een losse schuif 0-150: uit = 1,26 graad per 2 px, gelijkmatig.
+    bpy.context.preferences.inputs.use_mouse_continuous = False
     sp = gebied_3d()[1].spaces.active
     sp.shading.color_type = "TEXTURE"   # de echte kleuren van de avatar
     sp.shading.show_cavity = False
@@ -988,13 +993,14 @@ def verloop():
             xknop(1, True)
             film["kliks"].append(tijd())
             x = sx
-            for doel in (stop - 0.5, stop + 15.0):
+            for doel in (stop - 0.5, min(stop + 12.0, 149.0)):   # op20: max van de schuif is 150, stop+15 haalde hij nooit (7 s vast)
                 k = 0
-                while float(wm.cj_scharnier_pose) < doel and k < 90:
-                    st = 1 if (doel < stop and float(wm.cj_scharnier_pose) > doel - 12.0) else 3   # op17: 9 px sprong in één keer naar 150
+                while float(wm.cj_scharnier_pose) < doel and k < 240:
+                    st = 1 if (doel < stop and float(wm.cj_scharnier_pose) > doel - 12.0) else 3   # vlak voor de stop langzaam
                     x = min(ui[0] + ui[2] + 400, x + st)
                     xzet(x, schuif[1])
                     k += 1
+                    film["metingen"].setdefault("bend_spoor", []).append(round(float(wm.cj_scharnier_pose), 1))
                     yield 1.0 / FPS
                 if doel < stop:
                     film["metingen"]["knie_bij_stop"] = round(float(wm.cj_scharnier_pose), 1)

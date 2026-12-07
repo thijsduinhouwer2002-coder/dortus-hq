@@ -39,7 +39,18 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Export: "export" in het vangnet was vals (de bestanden van een vorige proef stonden er al, log zegt "9 STL files"); nu op wijzigingstijd, nog niet getoetst.
 - Vangnet op18: alleen `bones poging 0` (eerste klik klapt niet open, tweede wel) en de valse `export`. 47,6 s zonder stem, ffprobe 30/1.
 
+## Proeven ma 7 dec 21:20 tot 22:05 (GEZIEN, Regisseur, lokaal Blender 5.3.0 met interface, Pro 1.2.16 uit maak_zip.sh betaald, opname 19 en 20)
+- Bend-sprong 0 naar 150 gevonden: (1) Preferences > Input > Continuous Grab zet de muis bij een schuif terug naar het beginpunt, dus elke vaste muisplek telde als grote stap; nu `use_mouse_continuous = False` in `opzet()` (losse toets met schuif 0-150: 1,26 graad per 2 px, gelijkmatig). (2) De rust-drift in `stap()` zette de muis elk beeld terug naar het oude anker; `xzet` wist nu het anker.
+- Leeg beeld bij de knie: `kijk()` had `clip_start` 0,5 (uit de mm-scènes); alles dichterbij dan 0,5 m viel weg. Nu 0,01 en 1000 (Blender-standaard voor meter).
+- Opname 20 (`film-opname20.json`): 61,5 s zonder stem, 1846 beelden, ffprobe 30/1, 0 tijdstempels buiten 1/30 s. Vangnet alleen `bones poging 0` (tweede klik opent hem echt). Knie van opzij: Bend loopt zichtbaar op (1,6 graad per beeld), remt af, stopt op 134,7, daarna rood met "+3° past limit" tot "+15° past limit" (GEZIEN, 8 beelden zelf bekeken). Exploded view echt uit en aan, Export STL echt: 9 nieuwe STL-bestanden.
+- Na op20 nog aangepast, niet getoetst: tweede sleepdoel min(stop+12, 149), want de schuif gaat tot 150 en stop+15 haalde hij nooit (7 s vast op 150).
+
 ## Nog te doen (eerst)
+- Knie-kader op dij plus onderbeen (`paar("Left hip")` deel B), nu staat de knie tegen de bovenrand.
+- De grijze waaier (Show bend range) is groot en grijs bij deze schaal: in de tekst uitleggen ("the grey fan shows the measured bend range") of eerst het oogje uit. Exploded view: delen gaan op deze schaal nauwelijks uit elkaar, nakijken.
+- Daarna: volledige proef nakijken (10+ beelden), voorleestekst naar de hoofdchat (stap 2 hieronder).
+
+## Nog te doen (eerst, ouder)
 - Bend springt in één beeld van 0 naar 150 (knie_bij_stop 150, op17 en op18): de schuif lijkt de waarde absoluut uit de muisplek te nemen of heel gevoelig te zijn. Uitzoeken (Ctrl voor fijn, of beginnen bij de linkerrand van de schuif), zodat hij zichtbaar tot 135 loopt, stopt en daarna rood wordt.
 - Inzoomen op de knie: deel A van de knie is de hele romp (`Body_gesloten_A_A_A`), dus kader alleen op het onderbeen (staat erin, nog niet getoetst). Avatar ook verder in het begin groter.
 - Na Make watertight is de gesloten kopie grijs (geen textuur) tot Figure from rig; bij de knie staat een grijze waaier (bend range) met een bolletje: lelijk of uitleggen in de tekst.
