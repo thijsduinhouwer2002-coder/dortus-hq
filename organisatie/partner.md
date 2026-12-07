@@ -99,3 +99,4 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 - 7 dec 12:30: outreach-code Pro ingewisseld ($0, code Outreach Pro, via Telegram-link), code "Outreach Pro (15)" (GEZIEN Gumroad-mail). Ruflo-proef: nee, helpt niet (organisatie/proeven/ruflo-2026-12-07.md); motor zonder Ruflo klaar in organisatie/motor/, wacht op ja Thijs voor de geplande taak.
 - 7 dec 14:05 en 14:30: voorbeeld-zwaard live op Printables 1945573 en Gumroad cbofiz.
 - ma 7 dec 14:14 NL: tweede poging vriendverzoek xedthedead (Thijs 14:12 'dat kan jij toch ook doen'): weer captcha, staat open op de HP voor Thijs.
+- 7 dec 15:38: webtool knippen live op dortus.com/tools/split/ (route C stap 2, een dag voor de zet van wo 9 dec). Volgende: links ernaartoe (Click Cuts-pagina, gidsen, posts), meten in Amami.

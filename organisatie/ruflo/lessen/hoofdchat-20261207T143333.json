@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T143333",
+   "namespace": "dortus",
+   "value": "dortus.com live zetten: tak samenvoegen in main van repo dortus, noindex weghalen, sitemap.xml aanvullen, na ±75 s staat het live (curl 200); daarna IndexNow pingen.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796654013429,
+   "updatedAt": 1796654013429
+  }
+ ]
+}
