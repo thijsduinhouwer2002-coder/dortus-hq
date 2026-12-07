@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T173229",
+   "namespace": "dortus",
+   "value": "Twee webtool-takken samenvoegen (webtool-3mf + vindbaar-tools-meten): app.js zoekt $(\"mf\") bij laden, dus elke printerpagina zonder id=mf breekt de hele tool; grep alle tools/split/*/index.html na een merge. Amami testen: page.addInitScript met window.umami-spion plus page.route analytics.amami.dev leeg.",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796664749154,
+   "updatedAt": 1796664749154
+  }
+ ]
+}
