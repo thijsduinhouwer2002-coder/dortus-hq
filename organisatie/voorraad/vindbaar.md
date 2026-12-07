@@ -1,3 +1,6 @@
 - Bestaande gidsen nalopen op dode links, oude prijzen en oude versies, alles in één tak.
 - Gids 'Meshy or Tripo model to poseable figure': Mixamo auto-rig als tussenstap naar Figure from rig (Mixamo-FAQ staat 3D printen toe), leidt naar Pro; past bij de Mixamo-gids (tak vindbaar-mixamo).
 - JA-gids 'MMDモデルをフィギュアに' (Japanse versie van /avatar/gids/mmd-model-3d-print/): MMD is in Japan groter dan VRoid, leidt naar Pro op BOOTH.
+- Click Cuts: gids "How to split a cosplay helmet STL to fit your printer" op dortus.com met het voorbeeld uit de knipper (kop 545 mm, 10 delen, GEZIEN webtool/LEESMIJ.md), leidt naar /tools/split/ en Click Cuts; past bij de cosplay-Short #1012.
+- Click Cuts: per printer een pagina met de knipper voorgevuld voor de 5 meest verkochte bedden na #1056 (Bambu P1S/X1C 256 mm, Bambu A1 256 mm, Prusa Core One, Creality K1, Elegoo Neptune 4), alleen als de eerste drie bezoek krijgen (Amami, #1079).
+- Click Cuts: de knipper aanmelden bij gratis lijsten van printtools (alternativeto.net, awesome-3d-printing op GitHub via een pull request door de hoofdchat), eerst nakijken met curl welke lijsten browsertools opnemen.
