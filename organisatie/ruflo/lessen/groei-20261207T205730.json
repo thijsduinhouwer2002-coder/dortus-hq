@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261207T205730",
+   "namespace": "dortus",
+   "value": "Vrij detailmodel voor knipfilm: hoofd+romp uit release printkit-d-30cm met manifold3d batch_boolean samenvoegen, fast_simplification naar 150k driehoeken (anders duurt draaien in swiftshader 30 s), rotate 180 zodat het gezicht naar de camera kijkt; hele T-pose figuur gaf 16 delen en 0 pins, buste 3 delen en 4 pins",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796677050937,
+   "updatedAt": 1796677050937
+  }
+ ]
+}
