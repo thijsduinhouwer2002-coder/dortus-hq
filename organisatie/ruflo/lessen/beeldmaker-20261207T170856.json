@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-beeldmaker-20261207T170856",
+   "namespace": "dortus",
+   "value": "Blender UI-schermbeeld met overlay-labels: Xvfb op 3840x2160 met ui_scale 1.6 houdt labels klein t.o.v. de figuur (op 1920 overlapten knie- en heuplabels); import -window root, sidebar-paneel inklappen met xdotool-klik op de kop",
+   "tags": [
+    "beeldmaker"
+   ],
+   "createdAt": 1796663336607,
+   "updatedAt": 1796663336607
+  }
+ ]
+}
