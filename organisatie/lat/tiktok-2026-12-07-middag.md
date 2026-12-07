@@ -56,6 +56,6 @@ Kern: niet vertrouwen op "ik onthoud het", maar **automatisch** vastleggen en **
 - **De lus ontbreekt bij ons:** de Meter meet, maar niemand zet "deze post leverde X op" om in de volgende inhoud. Voorstel: de agent Groei krijgt de lus (meten, wat werkte, meer daarvan) en een ochtendpagina voor Thijs met wat werkte en wat op zijn ja wacht.
 - **Makers als verspreiders:** SpaghEddy en vergelijkbare tip-makers benaderen met de gratis tool en een Gumroad-affiliate (procent per verkoop, kost vooraf niets). Affiliate instellen is een besluit van Thijs (geld en Gumroad-instelling).
 - **Onze TikTok staat praktisch stil** (1 volger). Zonder volume (3 per dag) en zonder echte prints winnen we hier niet; met een tool-in-actie-reeks ("Part 1, 2, 3") wel een kans (GOK).
-29. Andere knip-add-ons op TikTok (16:22 tot 16:25, GEZIEN): CatPin (@alexsokol3d, 780 likes), Cleave (@v4ss3ur, "splits a 44 cm angel into 10 pieces with pegs and ball joints", 34 likes). De markt voor knip-add-ons is vol; alleen Snappy had één uitschieter. Dat steunt route C (zonder Blender) en de avatar-lijn als niche.
+29. Andere knip-add-ons op TikTok (16:22 tot 16:24, GEZIEN): CatPin (@alexsokol3d, 780 likes), Cleave (@v4ss3ur, "splits a 44 cm angel into 10 pieces with pegs and ball joints", 34 likes). De markt voor knip-add-ons is vol; alleen Snappy had één uitschieter. Dat steunt route C (zonder Blender) en de avatar-lijn als niche.
 
-Totale kijktijd: 15:53 tot 15:58 en 16:03 tot 16:25, samen ±27 minuten (klok gecheckt). Reacties niet gelezen (puzzel).
+Totale kijktijd: 15:53 tot 15:58 en 16:03 tot 16:24, samen ±26 minuten (klok om 16:24). Reacties niet gelezen (puzzel).
