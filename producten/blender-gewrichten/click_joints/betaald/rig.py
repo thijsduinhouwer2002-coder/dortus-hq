@@ -137,6 +137,36 @@ def cursor_matrix(armature, pose_bot, kant=1):
     return uit
 
 
+KNIE_SCHUIN_MIN = 35  # graden tussen dij en scheen in rust; een mensenknie in een rig staat (bijna) recht
+KNIE_SCHUIN_STAND, KNIE_SCHUIN_GRADEN = 90, 60  # zoals de VRoid-heup: kleinere zwaai-uitsnede in een schuine knie
+
+
+def knie_schuin(armature, pose_bot, m):
+    """#1073 (digitigrade benen, furry-avatars): staat de scheen in rust ver schuin op de dij (knie naar voren, scheen
+    naar achteren, testfiguur 30 cm: 110 graden), dan snijdt een vlak haaks op de scheen ook de onderkant van de dij
+    en blijft er een los stuk over ("the cut left a loose piece"). Dan dezelfde knie met het snijvlak op de
+    middellijn van de hoek tussen dij en scheen: elk lid ligt even schuin aan zijn kant. Gedraaid om de scharnieras,
+    dus as en buigkant blijven dezelfde kant op. None als de knie bijna recht staat of er geen dij is."""
+    ouder = pose_bot.parent
+    if ouder is None:
+        return None
+    mw = armature.matrix_world
+    dij = (mw @ ouder.tail) - (mw @ ouder.head)
+    lid = m.col[2].to_3d().normalized()
+    if dij.length < 1e-9 or math.degrees(dij.angle(lid)) < KNIE_SCHUIN_MIN:
+        return None
+    h = m.col[0].to_3d().normalized()
+    n = dij.normalized() + lid
+    n = n - h * n.dot(h)
+    if n.length < 1e-6:
+        return None
+    q = lid.rotation_difference(n.normalized())
+    k = m.copy()
+    for i in range(3):
+        k.col[i][:3] = (q @ m.col[i].to_3d()).normalized()
+    return k
+
+
 # ---------- Operator "Figure from rig" (bpy alleen hieronder, zodat de naamregels zonder Blender te toetsen zijn) ----------
 import bpy  # noqa: E402
 from bpy.props import BoolProperty  # noqa: E402
@@ -935,7 +965,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if doel is None:
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
-            kandidaten = [(m, 0.0)]
+            kandidaten, schuin = [(m, 0.0)], None
             lengte = ((arm.matrix_world @ pb.tail) - (arm.matrix_world @ pb.head)).length
             vang_lengte = ((arm.matrix_world @ vang_bot.tail) - (arm.matrix_world @ vang_bot.head)).length
             if soort != "HINGE":
@@ -945,6 +975,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 kandidaten = kogel_schuif(context, doel, m, lengte)
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
+                if sleutel == "KNEE":
+                    # #1073: digitigrade knie, pas na de gewone plekken (een rig waar het al lukte merkt er niets van)
+                    schuin = knie_schuin(arm, pb, m)
+                    if schuin is not None:
+                        schuin_vanaf = len(kandidaten)
+                        kandidaten = kandidaten + (scharnier_plekken(context, doel, schuin, lengte) or [(schuin, 0.0)])
                 # Vangnet: lukt geen plek met de as uit de rig (de snede verliest een stuk), dan dezelfde plekken met
                 # het scharnier gedraaid, alleen naar voren buigend, en met omhulsel H (een_lid_diep.ALTIJD_H), want
                 # zonder H sneed de wig de voorkant van de romp weg. Nooit naar achteren: een elleboog die naar de rug
@@ -958,6 +994,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     if not naar_voren:
                         kandidaten = kandidaten + [(gedraaid(k)[0], mm) for k, mm in kandidaten]
             geblokkeerd, vangnet = False, None
+            if schuin is None:
+                schuin_vanaf = len(kandidaten)
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
             from . import afstand, een_lid_diep
@@ -999,7 +1037,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             voor = {o.name for o in bpy.data.objects}
                             een_lid_diep.ALTIJD_H[0] = i >= eigen_n or naar_voren
                             try:
-                                ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
+                                if i >= schuin_vanaf:  # #1073: schuine knie, scharnier 0 tot 60 zoals de VRoid-heup
+                                    ok, melding, nieuw = figuur.plaats_gewricht(
+                                        context, sleutel, naam, KNIE_SCHUIN_GRADEN, herkomst,
+                                        soort_over=("HINGE", KNIE_SCHUIN_STAND))
+                                else:
+                                    ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
                             finally:
                                 een_lid_diep.ALTIJD_H[0] = False
                             if i == 0 and not ok and eerste_kand is None:

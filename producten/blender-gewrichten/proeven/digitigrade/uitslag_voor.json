@@ -1,0 +1,23 @@
+{
+ "gewrichten": [
+  "Left elbow · Hinge · 0–135°",
+  "Right elbow · Hinge · 0–135°",
+  "Left hip · Ball · ±30°",
+  "Right hip · Ball · ±30°",
+  "Left shoulder · Ball · ±30°",
+  "Neck · Ball · ±25°",
+  "Right shoulder · Ball · ±30°"
+ ],
+ "overgeslagen": "Left knee (the cut left a loose piece here;); Right knee (the cut left a loose piece here;)",
+ "delen": 8,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "snippers_weg": 0,
+ "verlies": [],
+ "stl": 8,
+ "fit_test": 20,
+ "seconden": 282,
+ "blender": "5.2.3 LTS"
+}

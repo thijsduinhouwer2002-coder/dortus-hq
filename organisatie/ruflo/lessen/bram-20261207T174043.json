@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261207T174043",
+   "namespace": "dortus",
+   "value": "Blender Skin-modifier op een puntenskelet (from_pydata punten+randen, skin_vertices radius, dan Subsurf en Voxel Remesh) maakt in 1 minuut een gesloten testfiguur met rig voor Figure from rig; voorbeeld producten/blender-gewrichten/proeven/digitigrade/maak_figuur.py. Een lokale debugwrapper om figuur.plaats_gewricht printte niets (rig.py roept hem via een andere binding); kijk liever naar de uitslag en een zijaanzicht van de STL's.",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796665243820,
+   "updatedAt": 1796665243820
+  }
+ ]
+}

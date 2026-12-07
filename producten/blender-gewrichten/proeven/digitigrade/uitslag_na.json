@@ -1,0 +1,29 @@
+{
+ "gewrichten": [
+  "Left knee · Hinge · 0–60°",
+  "Right knee · Hinge · 0–60°",
+  "Left elbow · Hinge · 0–135°",
+  "Right elbow · Hinge · 0–135°",
+  "Left hip · Ball · ±30°",
+  "Right hip · Ball · ±30°",
+  "Left shoulder · Ball · ±30°",
+  "Neck · Ball · ±25°",
+  "Right shoulder · Ball · ±30°"
+ ],
+ "overgeslagen": null,
+ "delen": 10,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "vast": [
+  "The tail is part of the body: it doesn't move.",
+  "The knees bend 0 to 60 degrees (backwards, like the legs are drawn). The lower leg and the foot below it are one part: the ankle doesn't move."
+ ],
+ "snippers_weg": 0,
+ "verlies": [],
+ "stl": 10,
+ "fit_test": 20,
+ "seconden": 389,
+ "blender": "5.2.3 LTS"
+}

@@ -92,6 +92,14 @@ def figuur(naam):
     samen = mod("betaald.heup_lijm").beide_dijen(bpy.context, rig, delen) if rig else None
     UITSLAG["dijen_samen"] = samen.name if samen else None  # Daan #942: twee leden in één deel nooit leveren
     UITSLAG["delen"] = len(delen)
+    # #1073 (furry-avatar): wat niet beweegt zonder dat het "overgeslagen" is, in klantentaal in README.txt
+    vast = []
+    if rig and any("tail" in b.name.lower() for b in rig.data.bones):
+        vast.append("The tail is part of the body: it doesn't move.")
+    if rig and any(x.startswith(("Left knee", "Right knee")) and "0–60°" in x for x in UITSLAG["gewrichten"]):
+        vast.append("The knees bend 0 to 60 degrees. The lower leg and the foot below it are one part: "
+                    "the ankle doesn't move.")
+    UITSLAG["vast"] = vast
     UITSLAG["open"] = [o.name for o in delen if not ges.is_gesloten(o)[0]]
     weg = max([int(o.get("cj_snippers_weg", 0)) for o in bpy.data.objects] or [0])
     UITSLAG["snippers_weg"] = weg
@@ -255,6 +263,8 @@ def leesmij(pad, vrm, hoogte_cm, stl, fit):
                       f"own part with a flat seam: glue this joint)")
     over = [f"- {klantreden(x, hoogte_cm)}" for x in (UITSLAG["overgeslagen"] or "").split("; ") if x.strip()]
     regels += ["", "Skipped, and why", "----------------"] + (over or ["Nothing was skipped."])
+    if UITSLAG.get("vast"):
+        regels += ["", "Parts that don't move", "---------------------"] + [f"- {x}" for x in UITSLAG["vast"]]
     if UITSLAG.get("snippers_weg"):  # Daan #942 C3: geen eng getal
         regels.append("Some very thin loose bits of hair and clothing were left out because they are too thin "
                       "to print. exploded.jpg shows exactly what is in the kit.")
