@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261207T225455",
+   "namespace": "dortus",
+   "value": "Herkenbaar vrij model voor knipfilms: KhronosGroup/glTF-Sample-Assets via raw.githubusercontent (metadata.json heeft de licentie per model); Fox is CC0 en na trimesh merge_vertices dicht. Delen uit de knipperzip zijn alleen verschoven: plek terugvinden door punten te matchen met het origineel (plaats.py).",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796684096008,
+   "updatedAt": 1796684096008
+  }
+ ]
+}
