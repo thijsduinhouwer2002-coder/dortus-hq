@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47800206008, commit 36fe402e32f5f5ae30f786da1a236f79d024b133, commitdatum 1796639198, 2026-12-07T11:22:51Z
+Referentie: referentie uit run 47810560668, commit 54998130e477dd7e9bd095d1a7e2230ddd6be6c8, commitdatum 1796642921, 2026-12-07T12:23:57Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -8,11 +8,11 @@ Referentie: referentie uit run 47800206008, commit 36fe402e32f5f5ae30f786da1a236
 | 10-winkel-paneel-x.png | gelijk | |
 | 11-scharnier-x.png | gelijk | |
 | 12-scharnier-rood-x.png | gelijk | |
-| 13-pro-knie-schoon-x.png | 19 px (0.001%), ruis | |
-| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
-| 13d-pro-knie-dicht-x.png | 56 px (0.003%), ruis | |
+| 13-pro-knie-schoon-x.png | gelijk | |
+| 13-pro-knie-x.png | gelijk | |
+| 13d-pro-knie-dicht-x.png | gelijk | |
 | 14-pro-knie-rood-x.png | gelijk | |
-| 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
+| 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
 | 16-figuur-rig-paneel.png | gelijk | |
@@ -23,7 +23,7 @@ Referentie: referentie uit run 47800206008, commit 36fe402e32f5f5ae30f786da1a236
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | gelijk | |
+| 2-gewricht-x.png | 20 px (0.001%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
@@ -37,7 +37,7 @@ Referentie: referentie uit run 47800206008, commit 36fe402e32f5f5ae30f786da1a236
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | gelijk | |
 | 8-winkel-x.png | gelijk | |
-| 9-winkel-rood-x.png | gelijk | |
+| 9-winkel-rood-x.png | 25 px (0.001%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
