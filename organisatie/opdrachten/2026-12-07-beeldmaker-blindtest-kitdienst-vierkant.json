@@ -1,1 +1,10 @@
-{"workflow": "blindtest.yml", "invoer": {"set": "kitdienst-hoofdbeeld-vierkant"}, "van": "beeldmaker", "waarom": "blinde test van het vierkante kitdienst-beeld, vorige run gaf geen uitslag (429)"}
+{
+  "workflow": "blindtest.yml",
+  "invoer": {
+    "set": "kitdienst-hoofdbeeld-vierkant"
+  },
+  "van": "beeldmaker",
+  "waarom": "blinde test van het vierkante kitdienst-beeld, vorige run gaf geen uitslag (429)",
+  "fout": "workflow 'blindtest.yml' staat niet op de lijst in organisatie/controle/opdracht.py",
+  "fout_tijd": "2026-12-07T13:39:09Z"
+}
