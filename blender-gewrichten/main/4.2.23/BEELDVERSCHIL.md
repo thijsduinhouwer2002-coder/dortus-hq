@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
-GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47893569535, commit 0119fefb98e2666a2dac28187318c13d40119305, commitdatum 1796668870, 2026-12-07T19:35:08Z
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 47898899070, commit 9d9f14172c16c7d2c3474514667db293a706d6fb, commitdatum 1796670515, 2026-12-07T20:05:03Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -27,7 +27,7 @@ Referentie: referentie uit run 47893569535, commit 0119fefb98e2666a2dac28187318c
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
-| 3-kijkrichting-x.png | 429 px (0.021%), x 9 tot 811, y 263 tot 976 | GROOT |
+| 3-kijkrichting-x.png | gelijk | |
 | 30-delen-na-paneel.png | gelijk | |
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
@@ -44,4 +44,4 @@ Referentie: referentie uit run 47893569535, commit 0119fefb98e2666a2dac28187318c
 | d2-venster.png | gelijk | |
 | p13-d-x.png | gelijk | |
 | p13-e-x.png | gelijk | |
-| p14b-e-x.png | 7 px (0.000%), ruis | |
+| p14b-e-x.png | gelijk | |
