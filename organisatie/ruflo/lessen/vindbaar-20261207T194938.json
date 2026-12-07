@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vindbaar-20261207T194938",
+   "namespace": "dortus",
+   "value": "Gumroad-feiten voor een pagina: curl de productpagina en grep refund_policy en product:price:amount uit de HTML; de kit (yttrsb) heeft geen refund policy, dus nooit garantie beloven zonder die check. Extensions-zip downloaden kan alleen met curl -L.",
+   "tags": [
+    "vindbaar"
+   ],
+   "createdAt": 1796672978566,
+   "updatedAt": 1796672978566
+  }
+ ]
+}
