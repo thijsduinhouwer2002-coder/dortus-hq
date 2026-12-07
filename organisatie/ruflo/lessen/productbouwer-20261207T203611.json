@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T203611",
+   "namespace": "dortus",
+   "value": "pip-bpy 5.3 test van Click Cuts: eerst bpy.ops.split_joints.plan() met het model actief, dan split(); zonder plan krijg je 1 stuk zonder fout",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796675771564,
+   "updatedAt": 1796675771564
+  }
+ ]
+}

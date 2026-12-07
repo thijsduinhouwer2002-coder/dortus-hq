@@ -1,5 +1,7 @@
 # Kaart: Click Cuts (Blender)
 
+**1.1.19 op tak claude/click-cuts-1.1.19 (#1114, ma 7 dec, Productbouwer):** Export schrijft een README.txt naast de onderdelen (bestand per deel in lijmvolgorde, maat, buren, pennen of magneten, speling, printer, link met utm_source=readme; Superhive-zip linkt naar Superhive). Uit te zetten onder More settings. e2e 47913084892 groen in 4.2.23 en 5.3.0, lokaal 5.3.0 GEZIEN op een bol van 400 mm (27 delen, STL en één 3MF). Keuring #1116 bij Daan; na ja tak naar main.
+
 **Gratis voorbeeld-zwaard (#1033, ma 7 dec, Productbouwer):** zwaard 1030 mm door de echte Split to fit en Export (A1, 5 stukken groen, 5 pennen), STL plus .blend plus zip, controle ALLES GOED, 2 renders; plakkaart Printables (Props) en Gumroad gratis in `voorbeeld-zwaard/plaatsen.md`, keuring bij Daan. #1025 (bundel) gesloten: botst met besluit Thijs 4 dec 21:12 "geen bundel".
 
 **Lite opnieuw als "Pin Cut" 1.1.0 (#1019, ma 7 dec, Productbouwer):** beoordeelvraag eruit, "Lite" uit naam en paneel, geen tekst van Click Cuts in de zip, nieuw: Make fit test en Export STL files (elk deel plat op zijn snijvlak). Zip `lite/uitgave/click_cuts_lite-1.1.0.zip` sha256 `0b956439...`, lokaal 4.2.23 validate groen en 261 toetsen 0 FOUT (GEZIEN). Plakkaart `lite/plakkaart.md`, keuring bij Daan, nieuw eerste beeld gevraagd (oude toont "Click Cuts Lite FREE").
@@ -17,6 +19,7 @@
 **Later:** bundel met Click Joints Pro.
 
 ## Geleerd
+- Lokaal testen met pip-bpy 5.3 (Python 3.13): `pip install --break-system-packages bpy`, map in sys.path, `split_joints.register()`, model actief maken en eerst `bpy.ops.split_joints.plan()`, dan `split()`; zonder plan geeft split 1 stuk. Suzanne is niet waterdicht, neem een UV-bol (#1114).
 - Renders met pip-bpy van een model in mm (scale_length 0.001): zet de clip_end van de camera hoog (100000), anders is het beeld zwart of half weg (voorbeeld-zwaard/render_zwaard.py).
 - Jinxxy lees je met curl: zoek via `/market/browse?search_query=<woord>` of `?tags=<tag>`; in de HTML staat `"cursor_count":N,"page_count":M` (treffers op pagina 1, pagina's van 36) en de lijst onder `"products":[` (#1051).
 - Webtool (7 dec): een nieuwe tool kan `meshToSTL` en `makeZip` uit `tools/split/knip.js` importeren; de CSP-hash van de importmap blijft gelijk als je het importmap-blok letterlijk kopieert.
