@@ -1,6 +1,6 @@
 # Kaart: Click Cuts (Blender)
 
-**1.1.19 op tak claude/click-cuts-1.1.19 (#1114, ma 7 dec, Productbouwer):** Export schrijft een README.txt naast de onderdelen (bestand per deel in lijmvolgorde, maat, buren, pennen of magneten, speling, printer, link met utm_source=readme; Superhive-zip linkt naar Superhive). Uit te zetten onder More settings. e2e 47913084892 groen in 4.2.23 en 5.3.0, lokaal 5.3.0 GEZIEN op een bol van 400 mm (27 delen, STL en één 3MF). Keuring #1116 bij Daan; na ja tak naar main.
+**1.1.19 op main (#1114, ma 7 dec 22:40, Productbouwer):** Export schrijft README.txt naast de onderdelen (bestand per deel, maat, buren, pennen of magneten, speling, printer, link utm_source=readme). Daan #1116 ja, kan-punten verwerkt (eigen README van de klant blijft, README_Click_Cuts.txt ernaast). e2e 47923433332 op f11304b groen 4.2.23 en 5.3.0 (GEZIEN). Plakkaart `winkel/plak-cuts-1.1.19.md` (brengt 1.1.18 mee). **Wacht** op knipper-tak webtool-cuts-instellingen in dortus main (voorwaarde keuring 1.1.18), gevraagd onder #1100.
 
 **Gratis voorbeeld-zwaard (#1033, ma 7 dec, Productbouwer):** zwaard 1030 mm door de echte Split to fit en Export (A1, 5 stukken groen, 5 pennen), STL plus .blend plus zip, controle ALLES GOED, 2 renders; plakkaart Printables (Props) en Gumroad gratis in `voorbeeld-zwaard/plaatsen.md`, keuring bij Daan. #1025 (bundel) gesloten: botst met besluit Thijs 4 dec 21:12 "geen bundel".
 

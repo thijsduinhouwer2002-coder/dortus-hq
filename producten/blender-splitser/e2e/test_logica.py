@@ -711,6 +711,16 @@ tx = lm.tekst(g)
 stap("readme #1114: magneten, één 3MF, Superhive-link", "8 holes for disc magnets of 6x2 mm (magnets not included)" in tx
      and "one file: Sword_parts.3mf" in tx and "magnet hole" in tx and "superhivemarket.com" in tx
      and "  Part 1   10 x 10 x 10 mm" in tx, tx)
+stap("readme keuring #1116 K1: na een eigen snede (geen buren) geen zin over lijmvolgorde", "Glue the parts" not in tx, tx)
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    eigen = os.path.join(tmp, lm.NAAM)
+    open(eigen, "w").write("My own notes\n")
+    oud = lm._van_ons(eigen)
+    open(eigen, "w").write("Parts of Sword, split to fit your printer\n")
+    stap("readme keuring #1116 K2: eigen README.txt van de klant blijft staan, die van ons mag over",
+         oud is False and lm._van_ons(eigen) is True and lm._van_ons(os.path.join(tmp, "nee.txt")) is True,
+         f"{oud} {lm.NAAM_ANDERS}")
 
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)
