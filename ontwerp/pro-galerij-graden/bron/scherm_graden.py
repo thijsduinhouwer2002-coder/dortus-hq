@@ -23,7 +23,7 @@ PAK = "bl_ext.user_default.click_joints"
 toestand = {"n": 0, "pog": 0, "shot": 0}
 data = {"beelden": []}
 # naam, draaiing om Z (graden; 180 = recht van voren, de avatar kijkt naar +Y)
-KIJK = [("a-120-70", 120.0, 70.0), ("a-135-72", 135.0, 72.0), ("a-110-62", 110.0, 62.0), ("b-240-70", 240.0, 70.0), ("b-225-72", 225.0, 72.0), ("b-250-62", 250.0, 62.0), ("zij-90-80", 90.0, 80.0)]
+KIJK = [("c-120-72", 120.0, 72.0), ("c-135-75", 135.0, 75.0), ("c-150-78", 150.0, 78.0), ("c-225-75", 225.0, 75.0), ("c-240-72", 240.0, 72.0), ("c-140-95", 140.0, 95.0)]
 
 
 def log(t):
@@ -103,7 +103,7 @@ def kijk(rz, rx):
     with bpy.context.temp_override(window=v, area=g, region=regio):
         bpy.ops.view3d.view_all()
     rv.view_location = (lo + hi) / 2
-    rv.view_distance *= 0.88
+    rv.view_distance *= float(os.environ.get("CJ_ZOOM", "0.88"))
     data["bbox"] = [list(lo), list(hi)]
     data["view_distance"] = rv.view_distance
     g.tag_redraw()
@@ -157,7 +157,7 @@ def stap():
     n = toestand["n"]
     if n == 1:
         log(f"Blender {bpy.app.version_string}, zip {ZIP}")
-        bpy.context.preferences.view.ui_scale = 1.25
+        bpy.context.preferences.view.ui_scale = float(os.environ.get("CJ_UI", "1.25"))
         bpy.context.preferences.view.smooth_view = 0
         bpy.ops.extensions.package_install_files(filepath=ZIP, repo="user_default", enable_on_install=True)
         return 1.5
