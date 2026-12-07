@@ -9,6 +9,7 @@ Alles met de schuiven en kogels van de add-on binnen hun bereik (zie kit-d-r4.js
 PrusaSlicer-schermafbeelding van #999 blijft als bewijs, maar klein in een hoek.
 Tekst alleen uit de goedgekeurde BOOTH-titel en -tekst (plak-gratis-avatarkit.md deel 3, Daan ja #987) en de cijfers
 van #999 (GEZIEN): PrusaSlicer 2.7.2, MK4, PLA 0.2 mm, 7時間32分, 134 g.
+Ronde 5: bronregel zonder 「印刷はしていません」 (CLAUDE.md: nooit "not print tested"); render en slicer blijven eerlijk gelabeld.
 """
 import sys
 
@@ -105,7 +106,7 @@ d.text((kx + 2, gy + 50), "1枚のベッド ・ PrusaSlicer 2.7.2 ・ MK4 ・ PL
 print("KAART", kx, ky, kw, kh, "onder", gy + 50 + 20, "FIGUUR", fx, fy, fw, fh)
 
 d.text((W / 2, 1160),
-       "元データ：opengameart の無料VRoidサンプルアバター（CC0）。Blenderでレンダリング。左下：PrusaSlicerの画面（印刷はしていません）。",
+       "元データ：opengameart の無料VRoidサンプルアバター（CC0）。Blenderでレンダリングした画像。左下：PrusaSlicerのスライス画面。",
        font=jp(16, "Regular"), fill=GRIJS, anchor="mm")
 im.convert("RGB").save(UIT, quality=92)
 print("BEELD", UIT)
