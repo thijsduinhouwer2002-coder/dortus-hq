@@ -1,0 +1,44 @@
+{
+ "model": "Zwaard, zelf gemaakt in bron/zwaard.py (Dortus); veld model in snijvlak.py staat vast op het paard, hier verbeterd",
+ "printer": "A1",
+ "stukken": 5,
+ "stuk": 1,
+ "buur": 2,
+ "label": "1-2",
+ "label_hoogte_mm": 6.0,
+ "label_diepte_mm": 0.6000000238418579,
+ "gaten_op_vlak": 2,
+ "pen_d_mm": 5.0,
+ "magneet": null,
+ "speling_mm": 0.2,
+ "status": [
+  "groen",
+  "groen"
+ ],
+ "label_beeld": [
+  0.45305898785591125,
+  0.4396154284477234
+ ],
+ "pennen_beeld": [
+  [
+   0.4763687551021576,
+   0.6036249399185181
+  ],
+  [
+   0.5882848501205444,
+   0.3687068819999695
+  ]
+ ],
+ "vak_stuk": [
+  0.05699102580547333,
+  0.931110143661499,
+  0.07590669393539429,
+  3.1021130084991455
+ ],
+ "vak_buur": [
+  -26.356700897216797,
+  502.09686279296875,
+  -40.69132995605469,
+  2184.92333984375
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "titel": "Click Cuts, hoofdbeeld cosplayprop (zwaard 1030 mm in 5 delen, issue #1013), ronde 1, tegen het huidige eerste Gumroad-beeld",
+  "rol": "You make cosplay props (swords, helmets, armor pieces) and print them at home, but a full-size prop is much bigger than your printer bed. You are browsing Gumroad for a Blender add-on that cuts a big model into parts that fit your printer and go back together.",
+  "ons": [
+    {
+      "naam": "zwaard heel naast bouwvolume en in 5 genummerde delen met pennen",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/cuts-prop/beelden/zwaard-1920x1080.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Click Cuts huidig eerste beeld op Gumroad (paard)",
+      "url": "https://public-files.gumroad.com/3khynpz3ytpvm5u6r03rquzlwbl5"
+    },
+    {
+      "naam": "Cleave",
+      "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"
+    },
+    {
+      "naam": "Split 3D Print",
+      "url": "https://assets.superhivemarket.com/store/product/260162/image/xlarge-cbce8fe22af80b8910cefc7fa2b42080.png"
+    }
+  ]
+}
