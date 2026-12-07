@@ -1,6 +1,6 @@
 # Scorebord Dortus
 
-Gemeten op 2026-12-07 om 07:45 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
+Gemeten op 2026-12-07 om 07:53 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
 
 | Product | Platform | Maat | Vandaag | Gisteren | 7 dagen terug | Erbij in 7 dagen | Stand | Bron |
 |---|---|---|---|---|---|---|---|---|
@@ -31,10 +31,10 @@ Gemeten op 2026-12-07 om 07:45 UTC met `organisatie/controle/scorebord.py`, open
 | Hats of the Fallen | Discord | leden | 2 | 2 | 2 | 0 | server Hats of the Fallen | GEZIEN, discord.com invite-API (with_counts) |
 | Hats of the Fallen | Discord | online | 0 | 1 | 1 | -1 | op het moment van meten | GEZIEN, discord.com invite-API (with_counts) |
 | YouTube @Dortusapps | YouTube | weergaven x2EPCddHnPc | 67 | geen meting | geen meting |  | 2026-12-06 Where will a 3D printed knee stop? Blender rig to printable | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven 6ChkG9X9vjE | 739 | geen meting | geen meting |  | 2026-12-06 Will this elbow bend far enough? Check it before you print # | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven 6ChkG9X9vjE | 795 | geen meting | geen meting |  | 2026-12-06 Will this elbow bend far enough? Check it before you print # | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven V4acsu2wQq8 | 1155 | geen meting | geen meting |  | 2026-12-06 Too big for your bed? Split it to fit / Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven igoHA3L2bf8 | 82 | 61 | geen meting |  | 2026-12-05 Will your 3D print bend like your rig? Blender rig limits to | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven eJWIkexKB4w | 787 | 592 | geen meting |  | 2026-12-05 VRoidアバターを動かせるフィギュアに？ #VRoid #Blender #3Dプリント | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven eJWIkexKB4w | 807 | 592 | geen meting |  | 2026-12-05 VRoidアバターを動かせるフィギュアに？ #VRoid #Blender #3Dプリント | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven W-giu5Y8yL8 | 921 | 896 | geen meting |  | 2026-12-05 Model too big for your printer? Split it in Blender #shorts | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven q8rRPU_bnPQ | 284 | 277 | geen meting |  | 2026-12-05 Will this knee be too tight? Set the gap before you print #s | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven _jYrQXgm4qU | 4 | 2 | geen meting |  | 2026-12-05 How to split a model for 3D printing in Blender (with pins t | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
@@ -45,16 +45,16 @@ Gemeten op 2026-12-07 om 07:45 UTC met `organisatie/controle/scorebord.py`, open
 | YouTube @Dortusapps | YouTube | weergaven 2uR748TaQ1A | 75 | 59 | geen meting |  | 2026-12-04 Want your Blender rig as a poseable 3D print? $12 until Dec | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven 6myygxOWvzo | 605 | 302 | geen meting |  | 2026-12-04 Want your figure's knee to bend? Free Blender add-on #shorts | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven _4VUcyL3mGk | 1231 | 1187 | geen meting |  | 2026-12-04 Test fit first: print one small block before the big one / B | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven (RSS) | 8568 | 8202 | 9799 | -1231 | 15 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven (RSS) | 8644 | 8202 | 9799 | -1155 | 15 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | TikTok @screencuts.co | TikTok | weergaven 7710270617886444833 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7711044046633913632 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
-| TikTok @dortusstudio | TikTok | weergaven 7715497647259307303 | 563 | 563 | geen meting |  | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
+| TikTok @dortusstudio | TikTok | weergaven 7715497647259307303 | ? | 563 | geen meting |  | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7715866565710859559 | 221 | 216 | geen meting |  | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @screencuts.co | TikTok | weergaven 7716239131675757857 | 215 | geen meting | geen meting |  | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7709898461893643553 | 298 | 298 | 298 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7709157242309774625 | 306 | 306 | 306 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7709109994217671968 | 127 | 127 | 127 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
-| TikTok (alle) | TikTok | weergaven | 2308 | 2088 | 1309 | +999 | 8 van 8 filmpjes leesbaar | GEZIEN, tiktok.com videopagina (playCount) |
+| TikTok (alle) | TikTok | weergaven | 1745 | 2088 | 1309 | +436 | 7 van 8 filmpjes leesbaar | GEZIEN, tiktok.com videopagina (playCount) |
 
 ## Herkomst Gumroad-verkopen
 
@@ -63,8 +63,8 @@ Per verkoop, zonder persoonsgegevens, uit Gumroad API v2 /sales (GEZIEN, leessle
 | Datum | Product | Bedrag | Bron (referrer) | utm | Kortingscode | Herkomst |
 |---|---|---|---|---|---|---|
 | 2026-11-22 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 19.00 usd | direct |  |  | direct |
-| 2026-11-26 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct |  | CJPMETALBRICKS | maker (CJPMETALBRICKS) |
-| 2026-12-01 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct |  | CJPDIGIPROD | maker (CJPDIGIPROD) |
+| 2026-11-26 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct |  | CJP… (gratis, niet voluit) | maker (CJP… (gratis, niet voluit)) |
+| 2026-12-01 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct |  | CJP… (gratis, niet voluit) | maker (CJP… (gratis, niet voluit)) |
 | 2026-12-03 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 12.00 usd | duinhouwer8.gumroad.com |  | INTRO12 | code INTRO12 |
 | 2026-12-05 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct | mail/avatar/elexy6 | i88… (gratis, niet voluit) | code i88… (gratis, niet voluit) |
 
@@ -100,7 +100,7 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 
 | Dag | Bezoekers | Bezoeken | Weergaven | voorpagina | Click Joints | Avatar | Click Cuts | Ebb | Rollwright | Bison & Flex | TikTok-adres | YouTube-adres | overig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-07 tot 08:42 (nog niet om, niet in de csv) | 5 | 5 | 6 | 0 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 2026-12-07 tot 08:50 (nog niet om, niet in de csv) | 5 | 5 | 6 | 0 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | 2026-12-06 | 30 | 30 | 36 | 4 | 7 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 17 |
 | 2026-12-05 | 61 | 64 | 66 | 2 | 2 | 24 | 9 | 0 | 0 | 0 | 0 | 0 | 27 |
 | 2026-12-04 | 28 | 30 | 31 | 4 | 11 | ? | ? | 1 | 1 | 1 | 0 | 0 | 10 |
@@ -122,7 +122,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 | Dag | Bezoeken per verwijzer |
 |---|---|
-| 2026-12-07 tot 08:42 (nog niet om) | duckduckgo.com 1 |
+| 2026-12-07 tot 08:50 (nog niet om) | duckduckgo.com 1 |
 | 2026-12-06 | bing.com 2, google.com 2, ya.ru 1, youtube.com 1 |
 | 2026-12-05 | bing.com 8, mail.google.com 5 |
 | 2026-12-04 | google.com 5, bing.com 2, duckduckgo.com 1 |
@@ -142,7 +142,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 Kliks tellen pas sinds de knoppen een data-umami-event hebben (dortus PR #132). Geen kliks naar Gumroad bij wel bezoek: het lek zit op de site. Wel kliks, geen verkoop: op Gumroad.
 
-| Wat | gisteren | vandaag tot 08:42 |
+| Wat | gisteren | vandaag tot 08:50 |
 |---|---|---|
 | Land | US 14, CN 4, SG 3, DE 2, HK 2, IT 1, GB 1, AU 1 | FR 1, PL 1, SG 1, TW 1, US 1 |
 | Apparaat | laptop 25, desktop 3, mobile 2 | laptop 4, mobile 1 |
@@ -161,7 +161,7 @@ Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met 
 | 2026-12-04 | zonder utm 8, blender 6 | blender-landing 1 |
 | 2026-12-05 | youtube-ja-avatar 24, zonder utm 3, youtube-cuts-short 2, youtube-cuts-short-comment 2, youtube-short-avatar 2, youtube-short-avatar-comment 2, youtube-cuts-lang 2, youtube-cuts-lang-comment 2, blender 1 | hero 2 |
 | 2026-12-06 | blender 3, mail 1, youtube-short-avatar 1 | geen |
-| 2026-12-07 tot 08:43 | blender 2 | geen |
+| 2026-12-07 tot 08:51 | blender 2 | geen |
 
 ## Wat niet te zien is
 
@@ -175,3 +175,4 @@ Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met 
 ## Meldingen van deze run
 
 - Kit: nog geen tags aangemaakt, alleen het totaal gemeten.
+- TikTok 7715497647259307303: weergaven niet leesbaar (geen playCount).
