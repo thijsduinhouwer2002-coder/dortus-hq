@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261207T224025",
+   "namespace": "dortus",
+   "value": "Reddit-draadjes zoeken: Arctic Shift 'query=' (volle tekst) geeft bijna altijd Timeout/Too many requests; gebruik 'subreddit=<sub>&after=<datum>&limit=100&fields=id,title,created_utc,num_comments' zonder zoekwoord, filter de titels zelf met een regex, en wacht 3 tot 4 s tussen verzoeken. Voor fora: Discourse search.json met 'in:title after:<datum>' (Bambu-forum is de rijkste plek voor knipvragen); community.prusa3d.com is ook Discourse.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796683225959,
+   "updatedAt": 1796683225959
+  }
+ ]
+}
