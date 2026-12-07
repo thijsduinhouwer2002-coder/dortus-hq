@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-daan-20261207T180933",
+   "namespace": "dortus",
+   "value": "Blinde test geeft 'success' ook als Gemini 503 geeft: kijk in het job-log (gh api .../actions/jobs/<id>/logs | grep rechter) of er echt een uitslag is; pip install bpy geeft Blender 5.3 en draait maak_kit.py via runpy met sys.argv=['x','--',...] in ±4 min",
+   "tags": [
+    "daan"
+   ],
+   "createdAt": 1796666973146,
+   "updatedAt": 1796666973146
+  }
+ ]
+}
