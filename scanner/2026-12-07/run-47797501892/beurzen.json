@@ -1,0 +1,119 @@
+{
+ "t": "2026-12-07T13:18:08Z",
+ "beurzen": {
+  "kraken": {
+   "paren": 1208,
+   "wallet_munten": 865,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.008
+  },
+  "bitvavo": {
+   "paren": 430,
+   "wallet_munten": 488,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.0025
+  },
+  "coinbase": {
+   "paren": 454,
+   "wallet_munten": 98,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.012
+  },
+  "bitstamp": {
+   "paren": 237,
+   "wallet_munten": 169,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.004
+  },
+  "okx": {
+   "paren": 1086,
+   "wallet_munten": 0,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.001
+  },
+  "kucoin": {
+   "paren": 872,
+   "wallet_munten": 2296,
+   "taker_uit_api": 872,
+   "taker_standaard": 0.001
+  },
+  "gate": {
+   "paren": 2062,
+   "wallet_munten": 5734,
+   "taker_uit_api": 2062,
+   "taker_standaard": 0.002
+  },
+  "mexc": {
+   "paren": 1459,
+   "wallet_munten": 0,
+   "taker_uit_api": 1459,
+   "taker_standaard": 0.0005
+  },
+  "bybit": {
+   "paren": 0,
+   "wallet_munten": 0,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.001
+  },
+  "bitget": {
+   "paren": 3626,
+   "wallet_munten": 5688,
+   "taker_uit_api": 3626,
+   "taker_standaard": 0.001
+  },
+  "htx": {
+   "paren": 618,
+   "wallet_munten": 1777,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.002
+  },
+  "cryptocom": {
+   "paren": 522,
+   "wallet_munten": 0,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.005
+  },
+  "poloniex": {
+   "paren": 847,
+   "wallet_munten": 1108,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.002
+  },
+  "xt": {
+   "paren": 937,
+   "wallet_munten": 1045,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.002
+  },
+  "bingx": {
+   "paren": 629,
+   "wallet_munten": 0,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.001
+  },
+  "bitfinex": {
+   "paren": 153,
+   "wallet_munten": 0,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.0
+  },
+  "binance": {
+   "paren": 0,
+   "wallet_munten": 0,
+   "taker_uit_api": 0,
+   "taker_standaard": 0.001
+  }
+ },
+ "fouten": {
+  "bybit:paren": 7,
+  "binance:paren": 7,
+  "mexc:boek": 558,
+  "poloniex:boek": 458,
+  "htx:boek": 463,
+  "xt:boek": 42,
+  "gate:boek": 84,
+  "bitstamp:koersen": 1,
+  "bitget:boek": 1,
+  "mexc:koersen": 1
+ }
+}
