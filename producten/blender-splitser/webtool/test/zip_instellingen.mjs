@@ -1,0 +1,26 @@
+import { createRequire } from 'module'; const { chromium } = createRequire('/usr/lib/node_modules/x.js')('playwright');
+import fs from 'fs'; import path from 'path';
+const ROOT = '/home/claude/dortus';
+const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.stl':'model/stl', '.svg':'image/svg+xml', '.png':'image/png' };
+const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 }, acceptDownloads: true });
+const page = await ctx.newPage();
+page.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
+page.on('pageerror', e => console.log('PAGEERR', e.message));
+await page.route('http://dortus.test/**', r => {
+  let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, p);
+  if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
+  r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: types[path.extname(f)] || 'application/octet-stream' });
+});
+await page.goto('http://dortus.test/tools/split/');
+const pr = process.argv[2] || 'A1';
+await page.click('#example');
+await page.selectOption('#printer', pr);
+await page.waitForFunction(() => !document.querySelector('#go').disabled);
+await page.click('#go');
+await page.waitForFunction(() => /Done|error|not|Too/i.test(document.querySelector('#status').textContent) && document.querySelector('#status').textContent !== 'Splitting...', null, { timeout: 180000 });
+console.log(pr, await page.textContent('#status'), '|', await page.textContent('#sum'), '|', await page.textContent('#sub'));
+const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#zip')]);
+await dl.saveAs(`zwaard_${pr}.zip`);
+await browser.close();

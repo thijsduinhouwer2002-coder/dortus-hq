@@ -1,0 +1,19 @@
+{
+  "format": "click_cuts_settings",
+  "version": 1,
+  "made_with": "https://dortus.com/tools/split/",
+  "printer": "A1MINI",
+  "bed_mm": [
+    180,
+    180,
+    180
+  ],
+  "margin_mm": 2,
+  "scale_percent": 100,
+  "size_mm": 1030,
+  "clearance_mm": 0.2,
+  "pin_mm": 5,
+  "pin_length_mm": 12,
+  "parts": 7,
+  "pins": 9
+}

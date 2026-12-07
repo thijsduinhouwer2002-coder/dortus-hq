@@ -673,5 +673,23 @@ stap("Japans #910: magneet te klein, breedte 12.0, nodig 12.6, wand 1.2 op de go
 ja_een = vertaal.JA[": a {} model in a {} scene"].format("mm", "m")
 stap("Japans #910: eenheid, mm-model in een m-scène", ja_een == "（m のシーンに mm のモデル）", ja_een)
 
+# #1094: settings file of the free web tool (dortus.com/tools/split/)
+web = importlib.import_module("split_joints.web_instellingen")
+WEBMAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
+w = web.lees(web.uit_bestand(os.path.join(WEBMAP, "knipper_zwaard_A1.zip")))
+stap("web #1094: zip van de knipper gelezen", w.get("printer") == "A1" and w.get("speling") == 0.2 and w.get("maat") == 1030
+     and w.get("delen") == 5 and w.get("marge") == 2 and w.get("pen") == 5, str(w))
+w = web.lees('{"format": "click_cuts_settings", "printer": "NIEUW", "bed_mm": [300, 250, 200], "clearance_mm": 5}')
+stap("web #1094: onbekende printer wordt Custom, speling buiten 0 tot 1 valt weg",
+     w.get("printer") == "CUSTOM" and w.get("bed") == (300.0, 250.0, 200.0) and "speling" not in w, str(w))
+for tekst in ('{"hello": 1}', "geen json", '{"format": "click_cuts_settings"}', "[1, 2]"):
+    try:
+        web.lees(tekst)
+        stap(f"web #1094: weigert {tekst}", False)
+    except ValueError:
+        stap(f"web #1094: weigert {tekst}", True)
+stap("web #1094: bestandsnaam van de bezoeker staat niet in het json-bestand",
+     "example-sword" not in web.uit_bestand(os.path.join(WEBMAP, "knipper_zwaard_A1.zip")))
+
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)

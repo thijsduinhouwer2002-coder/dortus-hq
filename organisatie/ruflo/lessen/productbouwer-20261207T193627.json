@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T193627",
+   "namespace": "dortus",
+   "value": "Blender add-on test zonder Blender-binary: pip install --break-system-packages bpy geeft bpy 5.3 op Python 3.13; python3 e2e/toetsen_x.py -- /tmp/click_cuts.zip draait package_install_files en echte Split to fit in ~2 min, zo hoef je niet op de GitHub-run te wachten",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796672187021,
+   "updatedAt": 1796672187021
+  }
+ ]
+}

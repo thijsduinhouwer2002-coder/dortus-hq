@@ -23,6 +23,7 @@ import toetsen_klik  # noqa: E402
 import toetsen_kleur  # noqa: E402
 import toetsen_magneet  # noqa: E402
 import toetsen_menu  # noqa: E402
+import toetsen_web  # noqa: E402
 import toetsen_passing  # noqa: E402
 import toetsen_vrij  # noqa: E402
 from hulp import (SCHAAL, bestaat, dicht, fouten, gat_maten, gat_vlak, gaten, label_punten, labels, lees_3mf,  # noqa: E402
@@ -305,7 +306,8 @@ def main():
                     ("tekenen", lambda: toetsen_vrij.tekenen(uitmap)), ("band", lambda: toetsen_vrij.band(uitmap)),
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)), ("dpen", lambda: toetsen_dpen.alles(uitmap)),
                     ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
-                    ("clip", lambda: toetsen_clip.alles(uitmap)), ("bedden", lambda: toetsen_bedden.alles(uitmap))):
+                    ("clip", lambda: toetsen_clip.alles(uitmap)), ("bedden", lambda: toetsen_bedden.alles(uitmap)),
+                    ("web", lambda: toetsen_web.alles(uitmap))):
         try:
             f()
         except Exception:

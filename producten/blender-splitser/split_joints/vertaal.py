@@ -340,6 +340,16 @@ JA = {
     "Enjoying {}?": "{} は気に入りましたか？",
     "A short rating helps other makers find it.": "短い評価で、ほかの作り手が見つけやすくなります。",
     "Rate on {} (opens browser)": "{} で評価する（ブラウザーが開きます）",
+    # #1094: Load web tool settings (zip or json from dortus.com/tools/split/)
+    "Load web tool settings": "Webツールの設定を読み込む",
+    "Pick the zip (or click_cuts_settings.json) from the free split tool on dortus.com. Fills in your printer, print size and clearance, so Split to fit starts where the web tool stopped": "dortus.com の無料分割ツールの zip（または click_cuts_settings.json）を選びます。プリンター、印刷サイズ、クリアランスが入力され、ベッドに合わせて分割を Webツールの続きから始められます",
+    "Web tool settings loaded": "Webツールの設定を読み込みました",
+    "Loaded: {}, {:.2f} mm clearance": "読み込み：{}、クリアランス {:.2f} mm",
+    ", {} at {:.0f} mm": "、{} を {:.0f} mm に",
+    "This is not a web tool settings file": "Webツールの設定ファイルではありません",
+    "This settings file has no printer or clearance in it": "この設定ファイルにはプリンターもクリアランスもありません",
+    "No click_cuts_settings.json in this zip. Split again on dortus.com/tools/split/": "この zip には click_cuts_settings.json がありません。dortus.com/tools/split/ でもう一度分割してください",
+    "File not found": "ファイルが見つかりません",
 }
 
 _KONTEKSTEN = ("*", "Operator")  # labels use "*", operator names "Operator"; both, so every key is found

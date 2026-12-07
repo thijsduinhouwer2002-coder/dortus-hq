@@ -41,6 +41,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             rij.prop(inst, "eigen_x", text="X")
             rij.prop(inst, "eigen_y", text="Y")
             rij.prop(inst, "eigen_z", text="Z")
+        if scene.get("sj_web_geladen"):  # #1094: settings came from the free web tool
+            layout.label(text="Web tool settings loaded", icon="CHECKMARK")
         model = in_een_klik.kies_model(context)
         geen_mesh = in_een_klik.geen_mesh_tekst(context) if model is None else None
         if geen_mesh:  # #529: a text or curve was clicked; name it and give the one button that fixes it
@@ -119,6 +121,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         b = bed(scene)
         stap.prop(inst, "marge_mm")
         stap.label(text=t("Usable: {:.0f} x {:.0f} x {:.0f} mm", b[0], b[1], b[2]))
+        stap.operator("split_joints.laad_web", icon="IMPORT")  # #1094: zip or json from dortus.com/tools/split/
 
         stap = layout.box()
         stap.label(text="2  Cuts", icon="MOD_BOOLEAN")

@@ -1,5 +1,9 @@
 # Click Cuts changelog
 
+## 1.1.18
+- New: Load web tool settings (More settings, step 1). Split a model with the free split tool on dortus.com first? Pick the zip it gave you (or the click_cuts_settings.json inside it) and Click Cuts fills in the same printer, bed, margin, clearance and pin size, and scales your model to the size you used there. Then press Split to fit and go on with engraved numbers, magnets and your own cuts. The file only holds those numbers, never the name of your model.
+- Good to know: the part count can differ from the web tool. Click Cuts plans one grid of straight cuts through the whole model, the web tool cuts part by part. Our example sword (1030 mm) gives 5 parts in both on a Bambu Lab A1. On an A1 mini the cross guard (237 mm) needs a cut along its width; in the grid that cut also runs down the blade, so Click Cuts makes 12 parts where the web tool makes 7.
+
 ## 1.1.17
 - Fixed: glTF and GLB files come in split at every texture seam, and some OBJ or FBX exports do too, so Click Cuts took a closed model for an open one and split a rougher voxel copy. Split to fit now joins those seams first and says "Seams joined, the model keeps its detail": every face of your model stays.
 - Fixed: a model that is one layer of faces with openings, like many game helmets, became a skin of about one voxel thin (0.9 mm on our test helmet) and Check still showed green. Split to fit now first gives such a surface a 2 mm wall on the inside, then makes the closed copy, and says "Open surface made 2 mm thick".
