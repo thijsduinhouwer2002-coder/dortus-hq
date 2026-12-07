@@ -1,4 +1,4 @@
-- Avatar F op 40 cm opnieuw door maak_kit.sh (leverregel Daan #942: eerst groter proberen als nek en schouder wegvallen); uitslag in proeven/, zodat de kitdienst weet wat hij een koper van zo'n avatar kan beloven.
+- Pro: kleinere schouderkogel relatief aan Auto (tot ±0,75 keer) in plaats van hooguit 3 mm eronder (`rig.py` regel 1117). Op AvatarSample_F 40 cm 8 van 9, op 50 cm vallen beide schouders weg (#1123, proeven/1123-kit-40cm/). Groter kiezen moet nooit slechter uitpakken voor een kitkoper.
 - Figure from rig op VRChat-FBX met CATS-botnamen (Hips, Left leg, Left knee, Left elbow) en Unity-humanoid-namen: eigen testrig, toets in e2e, zodat de kitdienst ook niet-VRoid-avatars aankan.
 - Fusion-add-in verkennen: booleans in de Fusion-API, hoe de Autodesk App Store werkt (curl), plan van hooguit 1 pagina.
 - Webtool: bolnaad en trechter van kern/snede.py (gelijk aan Pro, #1062) overzetten naar gewricht.js op tak webtool-gewricht, zodat de webtool net zo ver buigt als Pro (nu remt de platte naad).

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261207T232704",
+   "namespace": "dortus",
+   "value": "maak_kit.sh lokaal: Blender 5.2.5 van download.blender.org werkt met curl (1 min); AvatarSample_F groter dan 40 cm is slechter, kleinere schouderkogel zakt maar 3 mm absoluut",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796686024117,
+   "updatedAt": 1796686024117
+  }
+ ]
+}
