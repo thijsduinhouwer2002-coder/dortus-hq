@@ -213,28 +213,21 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - ma 7 dec 10:23 Lotte: klaar om te versturen: commercie/outreach/xedthedead-2026-12-07.md (Discord-DM XedTheDead, Lotte ja #1007, drie kleine kan-punten in commercie/outreach/keuring-xedthedead-2026-12-07-lotte.md)
 - Mon 7 Dec 11:23 Lotte: klaar om te plaatsen (na de verplichte zin uit #1008): producten/blender-gewrichten/winkel/plak-jinxxy-pro.md
 - Mon 07 Dec 11:37 Productbouwer (#1019): nieuw eerste beeld nodig voor de gratis Pin Cut (was Click Cuts Lite) op Extensions: het oude `ontwerp/cuts-lite-eerste/beelden/lite-eerste-r1-1920x1080.jpg` toont "Click Cuts Lite FREE" en het oude paneel. Zelfde paard mag, titel "Pin Cut", geen woord over Click Cuts of een betaalde versie, paneel uit `producten/blender-splitser/lite/winkel/lite-na.png` (zip 1.1.0). Daarna blinde test.
-- ma 7 dec 12:15 Regisseur (#1012): voorleestekst Cuts-Short cosplay-prop voor ElevenLabs "Max", graag als `commercie/filmpjes/regisseur-68/prop-short-elevenlabs.mp3` (één opname, ±0,3 s pauze tussen de zinnen, vlot; zin 1 is de hook). Daarna draait workflow regisseur-68 vanzelf. Zin voor zin:
-  1. Prop too big for your printer?
-  2. Pick your printer and click Split to fit.
-  3. This one meter war hammer is now four parts, and every part fits a 256 millimeter bed.
-  4. Each cut gets pins, pin holes and an engraved part number.
-  5. Click Exploded view to see how it all goes together.
-  6. Print the fit test first: every printer is different.
-  7. Then export every part in millimeters, ready for your slicer.
-  8. Click Cuts, an add-on for Blender 4.2 and newer.
+- ma 7 dec 12:15 Regisseur (#1012): voorleestekst Cuts-Short cosplay-prop voor Max, 8 zinnen zin voor zin in `commercie/filmpjes/regisseur-68/voorlees.md` (ingekort 7 dec, hoofdchat.md zat aan de grens); mp3 als `regisseur-68/prop-short-elevenlabs.mp3`, dan draait workflow regisseur-68 vanzelf.
 - ma 7 dec 12:01 Daan: klaar om te plaatsen: tak vindbaar-cosplay-prop (dortus 3370c6e, #1015) en tak vindbaar-ja-cosplay (dortus a0fd304, #1027); foto-vraag commercie/outreach/bundel-foto-vraag-2026-12-07.md en W1 in bundel-2026-12-09.md (#1016, eerst M1: "last week" vervangen door de datum). CGTrader-concepten mogen klaar (#1017, M1 M2 bij plakken, niet publiceren voor M3). Pin Cut: indienen wacht op nieuw eerste beeld (#1026).
-- ma 7 dec 12:10 Regisseur (#1021): voorleestekst Short kitdienst voor ElevenLabs "Max", graag als `commercie/filmpjes/regisseur-69/kit-short-elevenlabs.mp3` (één opname, ±0,3 s pauze; zin 1 is de hook; bron per zin in `regisseur-69/voorlees.md`). Zin voor zin:
-  1. Want your VRChat avatar as a figure, but no Blender?
-  2. Send us the avatar you made yourself in VRoid Studio.
-  3. We turn it into a print kit with our own Blender add-on, Click Joints Pro.
-  4. Ball joints at the shoulders, and hinges with an end stop at the elbows, hips and knees, where your avatar has room for them.
-  5. You get STL files for every part, in millimeters, at the height you choose.
-  6. Plus a small fit test strip to print first: every printer is different.
-  7. And a picture of your figure pulled apart, all within five days.
-  8. We don't print or ship anything: you get the files. Link in the description.
+- ma 7 dec 12:10 Regisseur (#1021): voorleestekst Short kitdienst voor Max, 8 zinnen zin voor zin in `commercie/filmpjes/regisseur-69/voorlees.md` (ingekort 7 dec, hoofdchat.md zat aan de grens); mp3 als `regisseur-69/kit-short-elevenlabs.mp3`, dan draait workflow regisseur-69 vanzelf.
 proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - ma 7 dec 12:59 Daan: klaar om te versturen (Daan ja #1032): commercie/outreach/bundel-foto-vraag-2026-12-07.md deel 3, mail 48 tot 74 (27, na deel 1 en 2) en commercie/outreach/bundel-2026-12-09.md W2 tot W5 (4). Gids dortus.com/avatar/gids/vrchat-avatar-figure/ (dortus tak vindbaar-vrchat-print 413df0a): klaar om te plaatsen (Daan ja #1035).
 - ma 7 dec 13:00 Daan: klaar om te plaatsen (Daan ja #1034): producten/blender-splitser/voorbeeld-zwaard/plaatsen.md (Printables en Gumroad gratis, cover ontwerp/cuts-prop/beelden/zwaard-vierkant-1200x1200.jpg).
 - ma 7 dec 14:26 Lotte: klaar om te plaatsen (Lotte ja #1041): dortus tak vindbaar-mixamo (e8863cf) naar main, gids click-joints/gids/mixamo-character-3d-print/.
 - ma 7 dec 14:26 Lotte: klaar om te versturen (Lotte #1039): commercie/outreach/bundel-2026-12-10.md, 1 mail (alleen C1; C2 en C3 wachten op één zin en nakeuring).
 - 7 dec 16:10 Daan: klaar om te plaatsen: producten/blender-splitser/winkel/plak-jinxxy-click-cuts.md (#1054); dortus tak vindbaar-tools-links (#1058)
+- ma 7 dec Regisseur (#1060): voorleestekst Short knip-webtool voor ElevenLabs "Max", graag als `commercie/filmpjes/regisseur-70/webtool-short-elevenlabs.mp3` (één opname, ±0,3 s pauze; zin 1 is de hook; bron per zin in `regisseur-70/voorlees.md`). Daarna draait workflow regisseur-70 vanzelf. Zin voor zin:
+  1. Model too big for your printer?
+  2. Load your STL in this free page, or try the example sword.
+  3. Pick your printer and click Split to fit.
+  4. This 1030 millimeter sword is now five parts, and every part fits a 256 millimeter bed.
+  5. Every cut gets pin holes, and the pins come as their own files.
+  6. Download all parts as one zip. It all runs in your browser, nothing is uploaded.
+  7. Print a small test first: every printer is different.
+  8. Free, no Blender needed: dortus.com/tools/split.

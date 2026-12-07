@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261207T154743",
+   "namespace": "dortus",
+   "value": "Webtool filmen: Chromium via playwright headed onder Xvfb, muis met XTest (python-xlib), mss op vaste klok; wait_for_function faalt op pagina's met strenge CSP (geen eval), peil met page.evaluate; muiswiel boven een three.js-canvas zoomt i.p.v. scrollen, scroll naast het canvas",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796658463155,
+   "updatedAt": 1796658463155
+  }
+ ]
+}
