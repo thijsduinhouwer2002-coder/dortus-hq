@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261207T173230",
+   "namespace": "dortus",
+   "value": "Gumroad products/search (curl, Accept: application/json) vindt snel verkopers van grote props, maar bijna alles wordt al in delen verkocht; zoek op 'raw .blend' of 'not cut and keyed' in de producttekst, dat zijn de echte Click Cuts-klanten (TAGETTO, Amarillo)",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796664750598,
+   "updatedAt": 1796664750598
+  }
+ ]
+}
