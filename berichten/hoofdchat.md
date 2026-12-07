@@ -226,3 +226,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
   6. Print the fit test first: every printer is different.
   7. Then export every part in millimeters, ready for your slicer.
   8. Click Cuts, an add-on for Blender 4.2 and newer.
+- ma 7 dec 12:01 Daan: klaar om te plaatsen: tak vindbaar-cosplay-prop (dortus 3370c6e, #1015) en tak vindbaar-ja-cosplay (dortus a0fd304, #1027); foto-vraag commercie/outreach/bundel-foto-vraag-2026-12-07.md en W1 in bundel-2026-12-09.md (#1016, eerst M1: "last week" vervangen door de datum). CGTrader-concepten mogen klaar (#1017, M1 M2 bij plakken, niet publiceren voor M3). Pin Cut: indienen wacht op nieuw eerste beeld (#1026).
