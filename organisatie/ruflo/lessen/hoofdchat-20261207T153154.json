@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T153154",
+   "namespace": "dortus",
+   "value": "Thijs 7 dec 16:30: alle 4 ja: agents Webtool en Groei, Controleur van de hoofdchat (13:11 en 21:11), eigen printer (Thijs koopt), Gumroad-affiliates (percentage nog kiezen). Dagrapport eerst als concept zodat de Controleur het nakijkt.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796657514027,
+   "updatedAt": 1796657514027
+  }
+ ]
+}

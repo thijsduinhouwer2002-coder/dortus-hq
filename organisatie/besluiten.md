@@ -116,3 +116,4 @@
 - 7 dec 13:45 (Thijs 13:35): Ruflo aan voor alle agents (organisatie/ruflo/, CLAUDE.md stap 3b). Gedeeld geheugen in organisatie/ruflo/geheugen.json, elke agent meldt 'Ruflo: ...' onder zijn issue.
 - 7 dec 14:26 (Thijs): strategie: C webtool zonder Blender is de groeimotor, B printfoto's via code-houders, A add-on verspreiden loopt door, tempo. Plan: organisatie/plannen/strategie-2026-12.md. Issues #1042 (Bram) en #1043 (Productbouwer). Zet vanaf wo 9 dec: één webtool live.
 - 7 dec 14:37 (Thijs 'ja doe maar'): mailmaximum 30 per dag; de extra 10 zijn voor de foto-vraag aan code-houders.
+- 7 dec 16:30 (Thijs 'ja doe alle 4'): agents Webtool (elk uur :07) en Groei (elk uur :47, TikTok-reeks, de lus, organisatie/ochtend.md) aangemaakt; Controleur 13:11 en 21:11 kijkt de hoofdchat na (organisatie/hoofdchat/controle.md); eigen printer: ja in principe, kopen doet Thijs; Gumroad-affiliates: ja in principe, percentage nog kiezen. Meer agents als er meer taken zijn.

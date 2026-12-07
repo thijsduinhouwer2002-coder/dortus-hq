@@ -14,9 +14,13 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Gratis voorbeeld-zwaard: Printables 1945573 en Gumroad cbofiz.
 - Discord Dortus: logo en bio.
 
+## Besloten 16:30 (Thijs: alle 4 ja)
+- Agents Webtool (:07) en Groei (:47) en Controleur (13:11, 21:11) draaien. Dagrapport eerst als concept in organisatie/hoofdchat/dagrapport-concept.md vóór 21:00, zodat de Controleur het om 21:11 nakijkt; versturen om 21:30.
+- Verse werkrondes: nog niet gebouwd (rondes hebben Chrome op de HP nodig); voorlopig HANDOFF.md plus hook plus Controleur.
+
 ## Open, wacht op Thijs
-- Ja voor twee vaste agents Webtool en Groei (gevraagd 15:45).
-- Ja voor: rondes als verse geplande sessies plus controleur van hoofdchat-berichten (gevraagd na TikTok-ronde).
+- Printer kopen (advies Bambu Lab A1, 256 mm, €267,31 bij 123-3d.nl, DERDEN 7 dec): kopen en neerzetten doet Thijs.
+- Gumroad-affiliates: percentage kiezen (advies 30%).
 - Lucky 13 (Dummy 13) benaderen of niet.
 
 ## Open, wacht op anderen
