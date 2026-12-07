@@ -1,5 +1,5 @@
+- Japanse Short voor de kitdienst (BOOTH en YouTube JP): 'Blenderなしでアバターをフィギュアに', zelfde opname als #1021 met Japanse ondertitels (de Japanse VRoid-Short gaf 4,1% van de kijkers een bezoek aan /avatar/, de Engelse 0,45%: negen keer minder, GEZIEN organisatie/meten/wat-werkt.md week 30 nov tot 6 dec).
 - Short avatar-lijn: 'Which joints does your avatar get?' Eerlijk: 9 van 9 op D, waarom E en F 8 van 9 (te dunne schouder), met de lijst uit het paneel. Eindbeeld dortus.com/avatar/ met utm_medium=avatar.
-- Japanse Short voor de kitdienst (BOOTH en YouTube JP): 'Blenderなしでアバターをフィギュアに', zelfde opname als #1021 met Japanse ondertitels (de Japanse VRoid-Short bracht 24 bezoeken op één dag, stand 6 dec).
 - Japanse Short voor Click Cuts (BOOTH), zelfde opname als de prop-Short met Japanse ondertitels.
 - Short: Fit test strip, vind je speling in 10 minuten (leidt naar de gratis teststrip).
 - Short Click Cuts op een groot beeld of terreinstuk met magneten in plaats van pennen.
