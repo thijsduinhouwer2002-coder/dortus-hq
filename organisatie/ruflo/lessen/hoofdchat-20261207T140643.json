@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T140643",
+   "namespace": "dortus",
+   "value": "Test: lessen staan elk in een eigen bestand in organisatie/ruflo/lessen/.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796652403070,
+   "updatedAt": 1796652403070
+  }
+ ]
+}

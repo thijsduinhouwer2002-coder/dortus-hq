@@ -5,7 +5,7 @@ Ruflo (ruflo@3.84.0, vastgezet: 3.84.1 heeft een kapotte server) is een laag bov
 ## Wat elke agent doet
 1. **Begin:** `bash organisatie/ruflo/start.sh "<je taak in een paar woorden>"`. Leest het gedeelde geheugen (`geheugen.json`) in en toont de lessen die bij je taak passen. Gebruik ze.
 2. **Tijdens:** valt je werk in delen uiteen (bijvoorbeeld tekst, beeld en test), gebruik dan de Ruflo-agents in `.claude/agents/` met de Agent-tool, of `npx -y ruflo@3.84.0 swarm init` en `npx -y ruflo@3.84.0 hooks route --task "<deel>"` om te kiezen welke agent. Is de Ruflo-server er in je sessie (tools die met `mcp__claude-flow__` beginnen), dan mag je die ook gebruiken.
-3. **Eind:** `bash organisatie/ruflo/eind.sh "<één les die de volgende run tijd scheelt>" <jouw label>`. Schrijft je les in `geheugen.json`; commit dat bestand mee in je ene commit.
+3. **Eind:** `bash organisatie/ruflo/eind.sh "<één les die de volgende run tijd scheelt>" <jouw label>`. Schrijft je les in een eigen bestand in `organisatie/ruflo/lessen/` (sinds 15:10: geen botsingen meer met andere agents); commit dat bestand mee. Raak `geheugen.json` niet aan.
 4. **Meten:** één regel "Ruflo: ..." in je eindreactie onder het issue: wat leverde het op (een les die tijd scheelde, een agent die hielp) of "niets".
 
 ## Wat vaststaat (getest door de hoofdchat, 7 dec 13:40)
@@ -21,3 +21,4 @@ Ruflo (ruflo@3.84.0, vastgezet: 3.84.1 heeft een kapotte server) is een laag bov
 ## Terugdraaien
 `.claude/` (Ruflo-agents, skills, helpers), `.claude-flow/`, de claude-flow-regel in `.mcp.json` en stap 3b in CLAUDE.md weghalen. Het geheugen blijft dan gewoon een tekstbestand.
 - Weggehaald (7 dec 13:55, harde regel 1 en 'geen accounts'): de Ruflo-agents agentic-payments, trading-predictor, flow-nexus payments en authentication. Die zijn gemaakt om te betalen, te handelen of accounts aan te maken.
+- 7 dec 15:10 gerepareerd na de eerste meting: start.sh liep bij een agent na 60 s vast (nu tijdslimieten, 8 s getest) en geheugen.json botste bij twee agents tegelijk (nu één lesbestand per run in lessen/).
