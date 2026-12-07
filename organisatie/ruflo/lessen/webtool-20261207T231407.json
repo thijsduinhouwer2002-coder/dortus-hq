@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261207T231407",
+   "namespace": "dortus",
+   "value": "Knipper-zip nakijken zonder Blender: Playwright knipt op localhost met TEST-SPLIT-PRO (producten/blender-splitser/webtool/test/zip_json_gratis_pro.mjs), daarna lees() uit split_joints/web_instellingen.py laden met een nep-bpy en een nep-pakket split_joints (relatieve import)",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796685247829,
+   "updatedAt": 1796685247829
+  }
+ ]
+}

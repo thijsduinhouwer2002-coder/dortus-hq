@@ -1,8 +1,6 @@
 # Voorraad Webtool (gratis browsertools op manifold-3d, dortus.com/tools/; besluit Thijs 7 dec 14:26 en 16:30)
 Bovenste idee = volgende issue. Haal de regel weg als je er een issue van maakt.
 
-- **VOORAAN (hoofdchat 7 dec 23:17): knipper-json live.** Tak `webtool-cuts-samengevoegd` in dortus = main plus webtool-cuts-instellingen, botsing in app.js door de hoofdchat opgelost (imports samen, readme met po, settings() en de regel Going on in Blender erbij; node --check OK). Doe de Moet van Daan #1107: open de knipper lokaal, knip één model met en zonder Pro, kijk met unzip -l dat click_cuts_settings.json erin zit en de README klopt. Goed: samenvoegen in main (dat mag jij hier, de hoofdchat geeft het je), curl dat knip of app.js live is, en meld het. Dan brengt de hoofdchat Click Cuts 1.1.19 uit (plak-cuts-1.1.19.md).
-
 - Na Split Pro live (7 dec 22:44): FAQ "Can I choose where it cuts, or add magnets?" aanvullen met "Split Pro adds magnet holes in this tool." en het Pro-vak op de printerpagina's (bambu-lab-a1-mini, creality-ender-3, prusa-mk4). Zie split-pro.md, Na live.
 
 - Na elke download in de knipper: vraag om een mailadres voor 'print tips and updates' (Kit, staat al), met een meetlabel, zodat bezoekers een tweede kans krijgen.
