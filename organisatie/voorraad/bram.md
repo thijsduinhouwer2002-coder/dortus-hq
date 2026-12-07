@@ -1,4 +1,3 @@
-- Pro 1.2.17 klaarzetten zodra #1071 (jurkzoom) en #979 (rok) gekeurd zijn: e2e groen in 4.2, 5.2 en 5.3, zip, changelog in winkel/pro-volgende.md, plakkaart; ook de Blendkit-zip met id click_joints_pro (Blendkit staat nog op 1.2.12, partner.md 6 dec).
 - Avatar F op 40 cm opnieuw door maak_kit.sh (leverregel Daan #942: eerst groter proberen als nek en schouder wegvallen); uitslag in proeven/, zodat de kitdienst weet wat hij een koper van zo'n avatar kan beloven.
 - Figure from rig op VRChat-FBX met CATS-botnamen (Hips, Left leg, Left knee, Left elbow) en Unity-humanoid-namen: eigen testrig, toets in e2e, zodat de kitdienst ook niet-VRoid-avatars aankan.
 - Fusion-add-in verkennen: booleans in de Fusion-API, hoe de Autodesk App Store werkt (curl), plan van hooguit 1 pagina.

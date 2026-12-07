@@ -1,4 +1,5 @@
-- Avatar-kit: voor/na-beeld rok en jurkzoom (proeven/979-rok, #1071) als tweede beeld op de kitpagina: 'clean parts, no loose bits', echte renders.
 - Pro: galerijbeeld 'Reads your rig: VRoid, Mixamo, MPFB, MMD' met vier echte schermafbeeldingen van Figure from rig (alleen rigs die echt getest zijn, zie KAART).
 - Click Cuts: Japans vierkant hoofdbeeld cosplay-prop voor BOOTH (na het Engelse prop-beeld).
 - Gratis kit: vierkant beeld 'free, CC0, 10 parts, 9 joints' voor Printables en MakerWorld.
+- Kitdienst: Japans vierkant hoofdbeeld voor BOOTH ('Blenderなしでアバターをフィギュアに') uit de echte exploded.jpg van AvatarSample_D (proeven/932-kit), zodat Japanse bezoekers (de Japanse VRoid-Short bracht 24 bezoeken op één dag, stand 6 dec) ook een eigen beeld zien.
+- Pro: galerijbeeld 'Too thin? It tells you why' met de echte lijst overgeslagen gewrichten uit het paneel (E: rechterschouder, reden in klantentaal), eerlijk over 8 van 9; neemt de grootste twijfel van een avatarkoper weg.
