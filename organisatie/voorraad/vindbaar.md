@@ -1,4 +1,3 @@
-- Gids 'print-in-place vs snap-fit joints for figures', eerlijk vergeleken, leidt naar de teststrip en Pro.
-- Japanse gids 'VRChatアバターを3Dプリント' met de kitdienst (na de Engelse VRChat-gids).
 - Bestaande gidsen nalopen op dode links, oude prijzen en oude versies, alles in één tak.
 - Gids 'Meshy or Tripo model to poseable figure': Mixamo auto-rig als tussenstap naar Figure from rig (Mixamo-FAQ staat 3D printen toe), leidt naar Pro; past bij de Mixamo-gids (tak vindbaar-mixamo).
+- JA-gids 'MMDモデルをフィギュアに' (Japanse versie van /avatar/gids/mmd-model-3d-print/): MMD is in Japan groter dan VRoid, leidt naar Pro op BOOTH.
