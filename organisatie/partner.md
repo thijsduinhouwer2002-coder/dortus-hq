@@ -34,16 +34,16 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 6. Eén kans uitwerken (lijst hieronder): uitzoeken met curl of zoeken, en doen of als issue uitzetten.
 7. Eén commit met wat er veranderde, deze notitie bijwerken.
 
-## Ploeg nu (elke ronde nakijken: zit iemand zonder werk, dan meteen een issue richting kopers)
+## Ploeg nu (elke ronde nakijken: heeft iedereen minstens 1 open issue richting kopers? zo niet, meteen een issue. Thijs ma 7 dec 11:18: "meer agents laten werken", budget 49% tot wo 21:00, dus ruimte voor ongeveer 2x zoveel)
 | Agent | Bezig met | Daarna |
 |---|---|---|
-| Bram | #964 FAQ 'cookie doesn't exist' (#960 af: Pro 1.2.16 LIVE za 23:35 overal; avatarpagina dortus ec04448 noemt 1.2.16) | #824 ma introprijs |
-| Productbouwer | #923 gebruikerstest Click Cuts plus slicer | #913 AI-modellen (label terugzetten) |
-| Regisseur | #954 JA-Short LIVE (eJWIkexKB4w, BOOTH Pro) | |
-| Beeldmaker | #995 Japans vierkant gratis kit voor BOOTH | |
-| Vindbaar | geen (bewust, geen papier) | |
-| Verspreider | #996 9 mails ma 7 dec met gratis kit | |
-| Daan, Lotte | keuringen | |
+| Bram | #1009 MakerWorld-generator figuurgewrichten (OpenSCAD) | kern losmaken (laag 2) |
+| Productbouwer | #1010 CGTrader + Blender Artists (plakkaarten) | |
+| Regisseur | #1012 Cuts-Short cosplay-prop | |
+| Beeldmaker | #1013 Cuts-hoofdbeeld cosplay-prop | |
+| Vindbaar | #1014 gids cosplay-prop splitsen | |
+| Verspreider | #1011 foto-vraag aan codehouders, dan bundel wo 9 dec (alleen Blender-makers) | |
+| Daan, Lotte | keuringen (#1008 Jinxxy-zin) | |
 | Meter, Roep | dagelijks | |
 
 ## Open draadjes
