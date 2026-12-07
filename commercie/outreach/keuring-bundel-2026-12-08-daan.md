@@ -138,3 +138,21 @@ Nagekeken met curl op de Sketchfab-API (modellen en profielen), de kitpagina dor
 - B20: "the bottles, the ripped jeans, the sandals" kan met "and the fish" erbij, het grappigste stuk; mag zo.
 
 Totaal voor di 8 dec: 19 (B1 tot B14, B16 tot B20).
+
+---
+
+# Keuring B21 (Daan, ma 7 dec 05:54 NL, #1006)
+
+Nagekeken met curl op de Sketchfab-API (model, modellenlijst en profiel), het hoofdbeeld van het model met eigen ogen, de kitpagina dortus.com/avatar/free-kit/ (200) en grep in de repo (GEZIEN). Naast de lat: zelfde maat als B1 tot B20.
+
+| Mail | Oordeel | Cijfer | Waarom |
+|---|---|---|---|
+| B21 DinaMousa (Arabi Man Saudi Rigged) | **ja** | 8 | Eigen gestileerd personage, respectvol getekend: man in witte thobe tot de enkels met rood-witte ghutra (beeld GEZIEN). Tags alleen over het onderwerp en de software, geen merk, geen leeftijdsgrens (GEZIEN). "rigged using Blender" en "separate clothes ( Jilbab, Guthra, Egal)" staan letterlijk in haar tekst, dus de woorden in de mail zijn de hare (GEZIEN). "(Danone) Dango character" staat inderdaad op haar pagina en wordt niet genoemd: goed. 37 likes en 9.557 weergaven (DERDEN). Kitcijfers (10 parts, 9 joints, 7.5 hours, 134 g, CC0, PrusaSlicer 2.7.2) staan op de kitpagina (GEZIEN). De eerlijkheidszin over de lange robe klopt met het beeld: de thobe valt tot de enkels over knieën en heupen. Adres staat in haar profieltekst bij "please contact me at" (GEZIEN, niet in de repo). Niet eerder gemaild (grep: 0 treffers buiten de bundel). |
+
+## Moet
+- Geen.
+
+## Kan
+- Het profiel noemt als plaats nu "Egypt", niet Cairo; staat niet in de mail, dus maakt niet uit.
+
+Totaal voor di 8 dec: 20 (B1 tot B14, B16 tot B21).
