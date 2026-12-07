@@ -21,7 +21,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 ## Open, wacht op Thijs
 - Printer kopen (advies Bambu Lab A1, 256 mm, €267,31 bij 123-3d.nl, DERDEN 7 dec): kopen en neerzetten doet Thijs.
-- Gumroad-affiliates: percentage kiezen (advies 30%).
+- Gumroad-affiliates: AAN, 30% (16:59), aanmeldlink duinhouwer8.gumroad.com/affiliates. Makers als SpaghEddy benaderen met deze link.
 - Tekst review-mail aan de 3 betalende kopers (#1068) na keuring aan Thijs voorleggen.
 - Lucky 13 (Dummy 13) benaderen of niet.
 

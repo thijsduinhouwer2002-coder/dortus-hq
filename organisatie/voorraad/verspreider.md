@@ -2,3 +2,4 @@
 - Bundel za 12 dec: 20 mails Pro aan makers van beweegbare figuren op Printables en MakerWorld die Blender gebruiken.
 - 30 plekken (fora, subreddits, Discord) waar mensen vragen hoe je een avatar of groot model print, met regels per plek en één echt antwoord-concept per plek.
 - YouTubers en TikTokkers in VRChat en 3D-print (5.000 tot 100.000 volgers) met zakelijk adres: persoonlijke mail met gratis code en voorstel affiliate.
+- Makers met printtips op TikTok (SpaghEddy @3dprintingtricks 41,5K, @3d_pranting2 155,9K, @printpal.io) benaderen met de gratis knipper en de affiliate-link (30%, https://duinhouwer8.gumroad.com/affiliates): zij verdienen per verkoop, wij krijgen bereik zonder vooraf te betalen. Bron: organisatie/lat/tiktok-2026-12-07-middag.md punt 25.
