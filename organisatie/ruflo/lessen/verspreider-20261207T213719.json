@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261207T213719",
+   "namespace": "dortus",
+   "value": "Thangs api/models/v3/search-by-text?searchTerm=...&pageSize=40 geeft beschrijving en tags in één call (snel filteren op 'blender'); profiel thangs.com/designer/<naam> heeft een veld \"links\" met socials. MakerWorld design-service/design/<id> is 390 KB per stuk: 500 modellen kost 8 minuten, draai het op de achtergrond. Cosplay-makers met Blender plus openbaar mailadres zijn op; de vondsten hebben alleen platformberichten.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796679439110,
+   "updatedAt": 1796679439110
+  }
+ ]
+}
