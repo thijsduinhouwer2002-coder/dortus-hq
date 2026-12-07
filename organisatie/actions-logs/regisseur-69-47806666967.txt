@@ -1,0 +1,47 @@
+# gemaakt: 2026-12-07T11:09:28Z
+# workflow: Regisseur 69 (Short kitdienst, #1021) (.github/workflows/regisseur-69.yml)
+# run: 47806666967 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47806666967
+# commit: 4909fe4c tak main gestart door push
+# mislukte stappen: film: Montage
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== film / Montage (laatste 38 van 38 regels) =====
+##[group]Run # eerst de ruwe opname naar mp4: zoeken in de .ts gaf kapotte beelden aan het begin (lokale proef 7 dec)
+# eerst de ruwe opname naar mp4: zoeken in de .ts gaf kapotte beelden aan het begin (lokale proef 7 dec)
+ffmpeg -v error -y -i $OPN/scherm-ruw.ts -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p $OPN/opname-ruw.mp4
+cp $OPN/opname-ruw.mp4 /tmp/klaar/opname-ruw.mp4
+python3 $MAP/kaarten.py /tmp/exploded.jpg /tmp/kaarten
+python3 $MAP/maak_plan.py /tmp/tijden/tijden.json /tmp/kaarten /tmp/klaar/plan.json
+python3 $MAP/monteer_short.py $OPN /tmp/tijden/stem-short.wav /tmp/klaar/kit-short.mp4 /tmp/klaar/plan.json | tee /tmp/klaar/tijdlijn.json
+cp $OPN/film.json /tmp/tijden/tijden.json /tmp/klaar/
+cp $OPN/muis.txt /tmp/klaar/muis.txt || true
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/klaar/kit-short.mp4)
+ffmpeg -v error -y -i /tmp/klaar/kit-short.mp4 -vf "fps=12/$D,scale=270:-1,tile=6x2" -frames:v 1 /tmp/klaar/overzicht.jpg
+ffmpeg -v error -y -i /tmp/klaar/kit-short.mp4 -frames:v 1 -q:v 2 /tmp/klaar/eerste-beeld.jpg
+shell: /usr/bin/bash -e {0}
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  MAP: commercie/filmpjes/regisseur-69
+  OPN: /home/maker/Documents/Prints/avatar
+  TAG: regisseur-69-proef
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+kaarten: ['delen.jpg', 'eind.jpg', 'fittest.jpg', 'uitelkaar.jpg']
+plan: 10 stukken, 43 ondertitels, 42.0 s
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/commercie/filmpjes/regisseur-69/monteer_short.py", line 219, in <module>
+    main()
+  File "/home/runner/work/dortus-hq/dortus-hq/commercie/filmpjes/regisseur-69/monteer_short.py", line 170, in main
+    van = d[stuk["van"]] + stuk.get("van_plus", 0.0)
+          ~^^^^^^^^^^^^^
+KeyError: 'eind_weergave'
+/tmp/klaar/kit-short.mp4: No such file or directory
+##[error]Process completed with exit code 1.
