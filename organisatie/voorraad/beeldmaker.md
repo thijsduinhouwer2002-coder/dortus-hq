@@ -1,4 +1,4 @@
+- Avatar-kit: voor/na-beeld rok en jurkzoom (proeven/979-rok, #1071) als tweede beeld op de kitpagina: 'clean parts, no loose bits', echte renders.
+- Pro: galerijbeeld 'Reads your rig: VRoid, Mixamo, MPFB, MMD' met vier echte schermafbeeldingen van Figure from rig (alleen rigs die echt getest zijn, zie KAART).
 - Click Cuts: Japans vierkant hoofdbeeld cosplay-prop voor BOOTH (na het Engelse prop-beeld).
-- Pro: galerijbeeld 'every joint and its range in one view' (gradenbogen en lijst in het paneel), echte schermafbeelding.
 - Gratis kit: vierkant beeld 'free, CC0, 10 parts, 9 joints' voor Printables en MakerWorld.
-- Bundel Pro + Click Cuts: hoofdbeeld zodra plak-bundel.md gekeurd is.
