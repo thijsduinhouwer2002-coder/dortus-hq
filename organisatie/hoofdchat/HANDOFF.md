@@ -6,7 +6,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - **De hoofdchat is vanaf nu de Claude-sessie op de HP** (Thijs koos dit na de zwerm). De oude hoofdchat stopt: Thijs zet hem uit, ook de rondes van 20 minuten. Zie je dit als oude hoofdchat: plan geen nieuwe ronde meer en schrijf niets meer.
 - Koers: opschalen met de goede dingen, plan `organisatie/ruflo/opschaalplan-2026-12-07.md`, teams en maten bovenaan `organisatie/bord.md`, besluit 19:20 in `organisatie/besluiten.md`.
 - Op de HP: geen `gh` (issues lopen via de voorraad en de PM's); `TZ=Europe/Amsterdam date` geeft hier GMT, tel er een uur bij (of `date -u` plus 1).
-- Open: onderzoek dienstenmarkt (loopt); prijzen Split Pro en avatar-dienst aan Thijs; tweede zwerm-opdracht (`organisatie/ruflo/zwerm-opdracht-2.md`) nog niet gestart, eerst Thijs vragen of die nog nodig is.
+- Ronde 19:27: pennenmaker /tools/pins/ samengevoegd in dortus main (dde8034, sitemap-conflict opgelost met beide regels). Dienstenmarkt onderzocht: geen los bedrijf (Fiverr $5 tot $10, gratis automatisering); alleen avatar naar printfiguur in Japan als upsell (Coconala: 12 VRoid-figuurdiensten). Split Pro en Print Doctor staan bovenaan de voorraad, maar Webtool en Productbouwer pakken eerst hun open issues (#1081, #1093, #1094).
+- Open: prijzen Split Pro en avatar-dienst aan Thijs; tweede zwerm-opdracht (`organisatie/ruflo/zwerm-opdracht-2.md`) nog niet gestart, eerst Thijs vragen of die nog nodig is.
 
 ## Koers (besluiten Thijs vandaag)
 - 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.
