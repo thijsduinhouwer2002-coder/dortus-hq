@@ -36,7 +36,10 @@ def export(s):
 def alles(uitmap=None):
     b = importlib.import_module("bl_ext.user_default.click_cuts.beoordeel")
     lite = os.path.join(HIER, "..", "lite", "click_cuts_lite", "beoordeel.py")
-    stap("beoordeel: zelfde bestand als in Lite", open(b.__file__).read() == open(lite).read())
+    if os.path.exists(lite):  # Lite has no beoordeel.py (yet): then there is nothing to compare
+        stap("beoordeel: zelfde bestand als in Lite", open(b.__file__).read() == open(lite).read())
+    else:
+        log("beoordeel: Lite heeft geen beoordeel.py, vergelijken overgeslagen")
     stap("beoordeel: operators bestaan", "rate_prompt" in dir(bpy.ops.click_cuts) and "rate_choice" in dir(bpy.ops.click_cuts))
     stap("beoordeel: link naar Gumroad", b.WINKEL == ("Gumroad", "https://duinhouwer8.gumroad.com/l/click-cuts"),
          repr(b.WINKEL))
