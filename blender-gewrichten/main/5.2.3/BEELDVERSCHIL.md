@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (main)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47923418202, commit 825dd4beec64cefd3e73463e0be02ecd74564627, commitdatum 1796678912, 2026-12-07T22:01:28Z
+GROOT: 3 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 47929088317, commit 11e6de5551359d673d39e169edec0ad607f3473c, commitdatum 1796680766, 2026-12-07T22:35:48Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -10,13 +10,13 @@ Referentie: referentie uit run 47923418202, commit 825dd4beec64cefd3e73463e0be02
 | 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | gelijk | |
+| 13d-pro-knie-dicht-x.png | 98 px (0.005%), ruis | |
 | 14-pro-knie-rood-x.png | gelijk | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
-| 16-figuur-rig-paneel.png | gelijk | |
-| 16-figuur-rig-x.png | gelijk | |
+| 16-figuur-rig-paneel.png | 1889 px (0.720%), x 16 tot 250, y 847 tot 897 | GROOT |
+| 16-figuur-rig-x.png | 1889 px (0.091%), x 1300 tot 1534, y 928 tot 978 | GROOT |
 | 16a-rig-boven-paneel.png | gelijk | |
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
@@ -27,12 +27,12 @@ Referentie: referentie uit run 47923418202, commit 825dd4beec64cefd3e73463e0be02
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
-| 3-kijkrichting-x.png | gelijk | |
+| 3-kijkrichting-x.png | 3 px (0.000%), ruis | |
 | 30-delen-na-paneel.png | gelijk | |
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
-| 4-material-preview-x.png | gelijk | |
+| 4-material-preview-x.png | 2076 px (0.100%), x 342 tot 1236, y 144 tot 808 | GROOT |
 | 5-waaier-x.png | 28 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | gelijk | |
