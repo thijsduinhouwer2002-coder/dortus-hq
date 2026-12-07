@@ -1,4 +1,4 @@
-# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 17:49)
+# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 17:45)
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
