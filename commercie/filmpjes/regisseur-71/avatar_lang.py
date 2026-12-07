@@ -946,7 +946,8 @@ def verloop():
         mid = Vector(tuple(sorted(p_[i] for p_ in ps)[len(ps) // 2] for i in range(3)))
         # knie buigt naar voren: van opzij kijken, anders zie je de buiging niet (op17: Bend 150 maar geen beweging te zien)
         zij = Quaternion((0, 0, 1), math.radians(290)) @ Quaternion((1, 0, 0), math.radians(80))
-        yield kader([b], duur=1.2, factor=2.2, rot=zij)   # op18: deel A is de hele romp (Body_gesloten_A_A_A), dus alleen het onderbeen   # zoals orbit en wiel naar het been toe
+        _, dij = paar("Left hip")   # op20: knie tegen de bovenrand; nu dij plus onderbeen in beeld
+        yield kader([o_ for o_ in (dij, b) if o_ is not None], duur=1.2, factor=1.7 if dij is not None else 2.2, rot=zij)   # op21: bij 1.15 zwaaide het onderbeen boven uit beeld   # op18: deel A is de hele romp (Body_gesloten_A_A_A), dus alleen het onderbeen   # zoals orbit en wiel naar het been toe
         yield 0.3
         pt = raak_punt(b, boven=0.35) or scherm_punt(tuple(mid))
         film["metingen"]["onderbeen_punt"] = pt
@@ -1036,7 +1037,7 @@ def verloop():
     if not inst.uit_elkaar:
         film["vangnet"].append("exploded")
         inst.uit_elkaar = True
-    yield kader(stukken(), duur=1.0, factor=1.0)
+    yield kader(stukken(), duur=1.0, factor=0.75)   # op21: figuur klein, uit elkaar nauwelijks te zien
     yield from naar(midden_x + 200, w[1] + int(w[3] * 0.6), 0.5)
     yield from sleep_middel(220, 0, 2.4)
     yield 0.8

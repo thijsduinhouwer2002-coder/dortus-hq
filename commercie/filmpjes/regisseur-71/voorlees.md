@@ -2,7 +2,7 @@
 
 Regisseur, versie 1, ma 7 dec 2026 (Click Joints Pro 1.2.16, zip uit commit 8facd57, GELIJK aan de geteste zip). Hoofdchat: lees deze zinnen in deze volgorde voor, één opname, gewone pauze tussen de zinnen (±0,4 s), en zet hem als `commercie/filmpjes/regisseur-71/lang-elevenlabs.mp3`. Rustig en uitleggend, geen reclamestem: dit is een zoekvideo. Lengte met stem: GOK 4:45 tot 5:30, de opname wacht bij elke klik op zijn zin, dus het beeld rekt mee tot 5 minuten of meer.
 
-WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (eerst een volledige proefopname met deze stappen).
+KLAAR VOOR DE STEM (ma 7 dec 22:51): volledige proefopname 21 en 22 met precies deze stappen, echte kliks, vangnet alleen een tweede klik op Bones & Skin (GEZIEN, film-opname22.json). Graag inspreken.
 
 ## Zinnen (Engels, letterlijk zo voorlezen)
 
@@ -49,7 +49,7 @@ WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (ee
 30. A joint that doesn't fit is skipped, and Pro tells you why. Here it's the neck: Pro finds no clean spot for a ball, because the neck is short or sits inside the head. You can place that one by hand.
 
 **How far every joint bends**
-31. Click a part to see its joint. This is the left knee, a hinge.
+31. Click a part to see its joint. This is the left knee, a hinge. The grey arc shows how far it bends.
 32. Drag Bend, and the lower leg moves. It stops at 135 degrees, like a real knee.
 33. Go past the stop and it turns red: there the parts would hit each other.
 34. The hips are hinges from 0 to 60 degrees, so the legs can swing forward.
@@ -81,7 +81,7 @@ WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (ee
 | 24 | live pagina: "Thin clothing such as a skirt is lost when the mesh is made watertight"; melding na Figure from rig "loose bits thinner than the voxel left out (a thin skirt or frill ...)" (GEZIEN in deze run) |
 | 26 | live pagina: "hinges at the elbows, knees and hips ... ball joints at the shoulders"; "Pro reads the VRoid bone names" |
 | 12, 28, 30, 35 | proef deze run (GEZIEN, Blender 5.3.0 zonder venster, Pro-zip 1.2.16): import Temperance, S 0.2 en toepassen, Make watertight, Figure from rig: "8 joints. 719 loose bits thinner than the voxel left out ... Skipped: Neck (the cut lost part of the model here, place it by hand)", 9 delen; lijst: ellebogen en knieën Hinge 0–135°, schouders Ball ±20°, heupen Hinge 0–60°. Zonder toepassen van de schaal: 6 gewrichten (rechterknie weg), dus Ctrl A hoort erbij. Draaien hoeft niet. |
-| 32, 33 | regisseur-69: knie stopt op 135,2, rood tot 150 (GEZIEN) |
+| 31, 32, 33 | opname 22 (GEZIEN): linkerknie Hinge 0–135°, Bend loopt zichtbaar op, stopt op 134,7, daarna rood met "+2° past limit" tot "+12° past limit"; grijze boog = Show bend range ("protractor", `eigenschappen.py`) |
 | 34 | live pagina: "the hips get a hinge too, from 0 to 60 degrees" |
 | 36 | `eigenschappen.py` (1.2.16): Exploded view `default=True`, "Show part B a little apart along the joint axis"; GEZIEN op14: knop stond al blauw |
 | 37, 38 | paneel stap 3: Export STL of 3MF; `exporteer.py`: "every visible joint part as an STL or 3MF file in millimeters" |

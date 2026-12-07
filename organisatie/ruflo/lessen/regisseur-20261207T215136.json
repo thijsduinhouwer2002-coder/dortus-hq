@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261207T215136",
+   "namespace": "dortus",
+   "value": "Blender-opname nakijken: ffmpeg -ss op een mpegts zit naast de filmtijd (pts begint op 1,4 s); pak beelden met select=eq(n,N) op beeldnummer, anders lijkt een beweging niet te gebeuren",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796680296418,
+   "updatedAt": 1796680296418
+  }
+ ]
+}
