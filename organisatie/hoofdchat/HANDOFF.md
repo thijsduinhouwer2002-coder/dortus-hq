@@ -1,4 +1,4 @@
-# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 17:45)
+# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 18:10)
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
@@ -15,7 +15,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Gratis voorbeeld-zwaard: Printables 1945573 en Gumroad cbofiz.
 - Discord Dortus: logo en bio.
 - Click Cuts op Jinxxy: https://jinxxy.com/Dortus/click-cuts (17:37, curl gecontroleerd).
-- Werklaptop-Chrome ging 17:23 offline; HP heeft ook Jinxxy. Gmail u/3 staat alleen op de werklaptop.
+- Werklaptop-Chrome was 17:23 tot ±18:00 offline, nu terug (Browser 2). HP heeft ook Jinxxy.
 
 ## Besloten 16:30 (Thijs: alle 4 ja)
 - Agents Webtool (:07) en Groei (:47) en Controleur (13:11, 21:11) draaien. Dagrapport eerst als concept in organisatie/hoofdchat/dagrapport-concept.md vóór 21:00, zodat de Controleur het om 21:11 nakijkt; versturen om 21:30.
@@ -33,6 +33,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Lucky 13 (Dummy 13) benaderen of niet.
 
 ## Open, wacht op anderen
+- Shade the Bat (Awtter, 1258 reviews) antwoordde 17:21: "heb je een foto van een af figuurtje?". Eerlijk antwoord klaar in commercie/outreach/antwoord-shade-awtter-2026-12-07.md, wacht op Daan (#1087); daarna versturen in de thread (werklaptop Gmail u/3).
 - Rezillo: huidige Discord-naam van XedTheDead (vraag verstuurd 15:29). Dan vriendverzoek (captcha: Thijs) en DM `commercie/outreach/xedthedead-2026-12-07.md`.
 - Issues: #1042 Bram gewricht-webtool; #1053 #1056 Vindbaar (links, vindbaarheid); #1055 #1057 Productbouwer (Pro-knoppen, 3MF en nummers); #1059 Verspreider (5 partnermails).
 
