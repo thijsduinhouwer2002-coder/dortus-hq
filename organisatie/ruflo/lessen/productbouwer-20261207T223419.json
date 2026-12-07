@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T223419",
+   "namespace": "dortus",
+   "value": "pip-bpy: import bpy voor bmesh; kapotte toetsmodellen maak je met bmesh.ops (split_edges = dubbele punten, reverse_faces = binnenstebuiten, delete FACES_ONLY = gat); Print Doctor herstel staat in producten/print-doctor/print_doctor/dokter.py",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796682859951,
+   "updatedAt": 1796682859951
+  }
+ ]
+}
