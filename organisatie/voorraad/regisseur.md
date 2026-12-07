@@ -1,0 +1,4 @@
+- Japanse Short voor Click Cuts (BOOTH), zelfde opname als de prop-Short met Japanse ondertitels.
+- Lange YouTube-video: je VRoid-avatar als beweegbare print, stap voor stap (5 tot 8 min, echte schermopname).
+- Short: Fit test strip, vind je speling in 10 minuten (leidt naar de gratis teststrip).
+- Short Click Cuts op een groot beeld of terreinstuk met magneten in plaats van pennen.

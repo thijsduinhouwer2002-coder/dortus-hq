@@ -12,4 +12,9 @@ for a in AGENTS:
     print(f"{a:14} {len(n)} open {n}")
     if len(n) < MIN:
         tekort.append(a)
+import os
+for a in AGENTS:
+    f=f"organisatie/voorraad/{a}.md"
+    k=sum(1 for l in open(f) if l.startswith("- ")) if os.path.exists(f) else 0
+    print(f"voorraad {a:14} {k} ideeen" + ("  <- AANVULLEN" if k<3 else ""))
 print("TEKORT: " + (", ".join(tekort) if tekort else "niemand"))

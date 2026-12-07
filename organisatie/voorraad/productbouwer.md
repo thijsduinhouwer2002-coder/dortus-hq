@@ -1,0 +1,4 @@
+- Click Cuts op MakerWorld: gratis set pen-en-gat-verbinders met spelingen die naar Click Cuts leidt, plakkaart.
+- Click Cuts: gratis voorbeeldproject cosplay-helm (vrij model, .blend plus STL-delen) op Printables en Gumroad, met link naar Click Cuts.
+- Click Cuts Japanse tekst op itch.io en Gumroad (zoals BOOTH), plakkaart.
+- Onderzoek met curl of er op Jinxxy vraag is naar te splitsen props of accessoires; advies ja of nee voor Click Cuts daar.

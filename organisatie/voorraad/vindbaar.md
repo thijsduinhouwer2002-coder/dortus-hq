@@ -1,0 +1,4 @@
+- Gids 'Mixamo character to 3D printed action figure' (Pro; YouTube-video kZ2sTZCJ4fk past erbij).
+- Gids 'print-in-place vs snap-fit joints for figures', eerlijk vergeleken, leidt naar de teststrip en Pro.
+- Japanse gids 'VRChatアバターを3Dプリント' met de kitdienst (na de Engelse VRChat-gids).
+- Bestaande gidsen nalopen op dode links, oude prijzen en oude versies, alles in één tak.

@@ -1,0 +1,4 @@
+- Click Cuts: Japans vierkant hoofdbeeld cosplay-prop voor BOOTH (na het Engelse prop-beeld).
+- Pro: galerijbeeld 'every joint and its range in one view' (gradenbogen en lijst in het paneel), echte schermafbeelding.
+- Gratis kit: vierkant beeld 'free, CC0, 10 parts, 9 joints' voor Printables en MakerWorld.
+- Bundel Pro + Click Cuts: hoofdbeeld zodra plak-bundel.md gekeurd is.

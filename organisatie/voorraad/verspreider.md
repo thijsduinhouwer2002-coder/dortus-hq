@@ -1,0 +1,4 @@
+- Bundel vr 11 dec: 20 mails Pro aan VRChat-avatarmakers op BOOTH en Jinxxy die hun avatar zelf maakten, met de gratis kit als lokker.
+- Bundel za 12 dec: 20 mails Pro aan makers van beweegbare figuren op Printables en MakerWorld die Blender gebruiken.
+- 30 plekken (fora, subreddits, Discord) waar mensen vragen hoe je een avatar of groot model print, met regels per plek en één echt antwoord-concept per plek.
+- YouTubers en TikTokkers in VRChat en 3D-print (5.000 tot 100.000 volgers) met zakelijk adres: persoonlijke mail met gratis code en voorstel affiliate.
