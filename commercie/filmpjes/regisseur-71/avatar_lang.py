@@ -245,6 +245,36 @@ def scherm_punt(p):
     return int(venster.x + regio.x + q.x), int(venster.y + venster.height - (regio.y + q.y))
 
 
+def raak_punt(ob, boven=0.0, n=300):
+    """Schermpunt op ob waar een klik echt ob raakt: straal vanaf het oog door het punt, eerste object moet ob zijn.
+    op15: het midden van het scheenbeen lag achter iets anders, de klik koos een ander object."""
+    from bpy_extras.view3d_utils import location_3d_to_region_2d, region_2d_to_origin_3d, region_2d_to_vector_3d
+    venster, gebied = gebied_3d()
+    regio = next(r for r in gebied.regions if r.type == "WINDOW")
+    rv = gebied.spaces.active.region_3d
+    dg = bpy.context.evaluated_depsgraph_get()
+    mw = ob.matrix_world
+    vs = list(ob.data.vertices)
+    ps = [mw @ v.co for v in vs[::max(1, len(vs) // n)]]
+    if not ps:
+        return None
+    zmin = min(p.z for p in ps)
+    zmax = max(p.z for p in ps)
+    ps = [p for p in ps if p.z >= zmin + boven * (zmax - zmin)]
+    mid = sum(ps, Vector()) / len(ps)
+    ps.sort(key=lambda p: (p - mid).length)
+    for p in ps:
+        q = location_3d_to_region_2d(regio, rv, p)
+        if q is None or not (5 < q.x < regio.width - 5 and 5 < q.y < regio.height - 5):
+            continue
+        o3 = region_2d_to_origin_3d(regio, rv, q)
+        r3 = region_2d_to_vector_3d(regio, rv, q)
+        hit, _, _, _, hob, _ = bpy.context.scene.ray_cast(dg, o3, r3)
+        if hit and hob is not None and hob.name == ob.name:
+            return int(venster.x + regio.x + q.x), int(venster.y + venster.height - (regio.y + q.y))
+    return None
+
+
 def lijkt(woord, doel):
     """OCR leest Blender-tekst soms net anders ("qitf" voor "gltf"): lange woorden mogen een beetje verschillen."""
     if woord == doel:
@@ -292,6 +322,40 @@ def ocr(tekst, vak=None, niet=None, laatste=False, groot=1):
                 return x0 + (xa + xb) // 2 // groot, y0 + (ya + yb) // 2 // groot
     log(f"KORT ocr niet gevonden: {tekst!r} ({' '.join(w[0] for ws in regels.values() for w in ws)[:300]})")
     return None
+
+
+def bend_rij(vak):
+    """Plek van de schuif "Bend": precies het woord "bend", niet na "flip" (Flip bend), niet "bends", niet "bend up".
+    op14 koos Flip bend, op15 "Bends 0° to 135°", op16 vond "Bend 0.00" niet als één regel."""
+    import numpy as np
+    s = K["sct"] or mss.mss()
+    g = s.grab(s.monitors[0])
+    x0, y0, b, h = vak
+    arr = np.frombuffer(g.raw, np.uint8).reshape(g.height, g.width, 4)[y0:y0 + h, x0:x0 + b, :3].mean(axis=2)
+    pgm = np.where(arr > 165, 0, 255).astype(np.uint8)
+    with open(os.path.join(MAP, "ocr_v.pgm"), "wb") as f_:
+        f_.write(f"P5 {pgm.shape[1]} {pgm.shape[0]} 255\n".encode() + pgm.tobytes())
+    r = subprocess.run(["tesseract", os.path.join(MAP, "ocr_v.pgm"), "stdout", "--psm", "11", "tsv"], capture_output=True,
+                       text=True)
+    regels = {}
+    for regel in r.stdout.splitlines()[1:]:
+        d = regel.split("\t")
+        if len(d) == 12 and d[11].strip():
+            woord = d[11].strip().lower().strip(".,:;(){}[]'\"")
+            regels.setdefault((d[2], d[3], d[4]), []).append((woord, int(d[6]), int(d[7]), int(d[8]), int(d[9])))
+    kand = []
+    for ws in regels.values():
+        ws.sort(key=lambda w: w[1])
+        for i, w in enumerate(ws):
+            if w[0] != "bend":
+                continue
+            if i > 0 and ws[i - 1][0] == "flip":
+                continue
+            if i + 1 < len(ws) and ws[i + 1][0] in ("up", "to"):
+                continue
+            kand.append((x0 + w[1] + w[3] // 2, y0 + w[2] + w[4] // 2))
+    film["metingen"]["bend_kandidaten"] = kand
+    return max(kand, key=lambda p: p[1]) if kand else None
 
 
 def srgb(h):
@@ -432,6 +496,7 @@ def kader(objs, duur=0.6, factor=1.0, rot=None):
     mid = (mn + mx) / 2
     doel_d = max((mx - mn).length * 1.25 * factor, 0.04)   # deze scène is in meter (avatar 0,32 m); 40 gaf een leeg beeld (op14)
     van_loc, van_d, van_rot = rv.view_location.copy(), rv.view_distance, rv.view_rotation.copy()
+    log(f"kader {[o.name for o in objs][:3]} van_d {van_d:.3f} doel_d {doel_d:.3f} mid {tuple(round(c, 3) for c in mid)} persp {rv.view_perspective}")
 
     def f(e):
         rv.view_location = van_loc.lerp(mid, e)
@@ -448,7 +513,8 @@ def kies(ob, dx=0, dy=0):
     co = np.array([tuple(mw @ v.co) for v in list(ob.data.vertices)[::max(1, len(ob.data.vertices) // 400)]])
     mid = co.mean(axis=0)
     beste = min(co, key=lambda p: (Vector(p) - Vector(mid)).length)
-    q = scherm_punt(tuple(beste))
+    q = raak_punt(ob) or scherm_punt(tuple(beste))
+    film["metingen"].setdefault("kies_punt", {})[ob.name] = q
     if q:
         yield from naar(q[0] + dx, q[1] + dy)
         yield 0.1
@@ -795,6 +861,11 @@ def verloop():
     yield from op(19, 1.5)
     o_r = outliner_rect()
     q = yield from wacht_ocr("Fit test", o_r, keer=4, groot=2)
+    for anders in ("ficces", "fittest", "fiz test", "fit tesr"):   # op16 (tesseract 5 hier): "Fit test" als "ficces"
+        if q is None:
+            q = ocr(anders, o_r, groot=2)
+            if q:
+                film["metingen"]["strook_via"] = anders
     if q is None:   # op13: tesseract las "Fit" als "fiz"; "Armature" leest hij wel, en de strook is de rij eronder (25 px)
         qa = ocr("Armature", o_r, groot=2)
         if qa:
@@ -868,9 +939,12 @@ def verloop():
         zmin = min(q_.z for q_ in ps)   # eerst los uitrekenen: binnen de lijst was het n² (op11 hing hier)
         ps = [p_ for p_ in ps if p_.z > zmin + 0.35 * b.dimensions.z]   # boven de voet
         mid = Vector(tuple(sorted(p_[i] for p_ in ps)[len(ps) // 2] for i in range(3)))
-        yield kader([a, b], duur=0.9, factor=1.1)   # zoals met het wiel naar het been toe
+        # knie buigt naar voren: van opzij kijken, anders zie je de buiging niet (op17: Bend 150 maar geen beweging te zien)
+        zij = Quaternion((0, 0, 1), math.radians(290)) @ Quaternion((1, 0, 0), math.radians(80))
+        yield kader([b], duur=1.2, factor=2.2, rot=zij)   # op18: deel A is de hele romp (Body_gesloten_A_A_A), dus alleen het onderbeen   # zoals orbit en wiel naar het been toe
         yield 0.3
-        pt = scherm_punt(tuple(mid))
+        pt = raak_punt(b, boven=0.35) or scherm_punt(tuple(mid))
+        film["metingen"]["onderbeen_punt"] = pt
         if pt:
             yield from naar(pt[0], pt[1], 0.45)
             yield 0.12
@@ -885,7 +959,24 @@ def verloop():
             bpy.context.view_layer.objects.active = b
         yield 0.6
         yield from op(32, 0.3)
-        schuif = yield from knop("Bend 0.00", vak=rect("UI"), scrol=-10, laatste=True)   # op14 "Flip bend", op15 "Bends 0° to": nu met de waarde erbij   # op14: "Flip bend" erboven werd geklikt
+        teken()
+        schuif = bend_rij(rect("UI"))
+        n_ = 0
+        while schuif is None and n_ < 6:
+            ui_ = rect("UI")
+            yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + ui_[3] // 2, 0.3)
+            yield from wiel(False, 2)
+            yield 0.3
+            teken()
+            schuif = bend_rij(rect("UI"))
+            n_ += 1
+        ui_ = rect("UI")
+        if schuif and schuif[1] > ui_[1] + ui_[3] - 90:   # tegen de onderrand: nog wat omlaag scrollen
+            yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + ui_[3] // 2, 0.3)
+            yield from wiel(False, 2)
+            yield 0.3
+            teken()
+            schuif = bend_rij(rect("UI")) or schuif   # op14 "Flip bend", op15 "Bends 0° to": nu met de waarde erbij   # op14: "Flip bend" erboven werd geklikt
         film["metingen"]["bend_ocr"] = schuif
         gesleept = False
         if schuif:
@@ -900,7 +991,7 @@ def verloop():
             for doel in (stop - 0.5, stop + 15.0):
                 k = 0
                 while float(wm.cj_scharnier_pose) < doel and k < 90:
-                    st = 1 if (doel < stop and float(wm.cj_scharnier_pose) > doel - 8.0) else 9
+                    st = 1 if (doel < stop and float(wm.cj_scharnier_pose) > doel - 12.0) else 3   # op17: 9 px sprong in één keer naar 150
                     x = min(ui[0] + ui[2] + 400, x + st)
                     xzet(x, schuif[1])
                     k += 1
@@ -949,10 +1040,10 @@ def verloop():
     yield from op(37, 0.2)
     vroid = os.path.join(os.path.dirname(bpy.data.filepath), "click_joints")
     os.makedirs(vroid, exist_ok=True)
-    voor = set(os.listdir(vroid))
+    t_klik = time.time()   # op17: bestanden van een vorige proef stonden er al, dus 'nieuw' was leeg; nu op tijd
     yield from druk(f"Export {inst.formaat}", vak=rect("UI"), scrol=-10)   # knop staat onderaan: omlaag scrollen (op14)
     yield 1.0
-    nieuw = sorted(set(os.listdir(vroid)) - voor)
+    nieuw = sorted(n_ for n_ in os.listdir(vroid) if os.path.getmtime(os.path.join(vroid, n_)) >= t_klik - 1)
     if not nieuw:
         film["vangnet"].append("export")
     film["metingen"]["export_nieuw"] = nieuw

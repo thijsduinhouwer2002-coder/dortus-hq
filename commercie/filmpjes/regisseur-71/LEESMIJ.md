@@ -31,7 +31,20 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - `kader()` had een minimum van 40 (mm-scènes); deze scène is in meter, dat gaf een leeg beeld (op14). Nu 0,04.
 - Na Figure from rig ziet het beeld de figuur van achteren (as-kruis gedraaid): nog uitzoeken waarom (kader zonder rot hoort de kijkrichting te houden).
 
-## Nog te doen (volgende runs)
+## Proeven ma 7 dec 20:20 tot 21:00 (GEZIEN, Regisseur, lokaal Blender 5.3.0 met interface, Pro 1.2.16 GELIJK, opname 16 tot 18)
+- `raak_punt(ob)`: straal vanaf het oog door een punt op het object, het eerste geraakte object moet dat object zijn. Daarmee zijn `kies Body` en `onderbeen` nu echte kliks zonder vangnet (op16, op17, op18).
+- Strook: tesseract hier leest "Fit test" in de outliner als "ficces"; nu een lijstje varianten. op17 en op18: oogje echt geklikt, geen vangnet.
+- `bend_rij()`: zoekt precies het woord "bend", niet na "flip", niet "bends", niet "bend up/to"; scrollt omlaag als hij er niet staat. op17 en op18: echte sleep, knie rood met "past limit" (GEZIEN), geen vangnet "knie".
+- Knie nu van opzij (orbit naar 290 graden): van voren zag je de buiging niet (op17). op18: onderbeen buigt zichtbaar.
+- Export: "export" in het vangnet was vals (de bestanden van een vorige proef stonden er al, log zegt "9 STL files"); nu op wijzigingstijd, nog niet getoetst.
+- Vangnet op18: alleen `bones poging 0` (eerste klik klapt niet open, tweede wel) en de valse `export`. 47,6 s zonder stem, ffprobe 30/1.
+
+## Nog te doen (eerst)
+- Bend springt in één beeld van 0 naar 150 (knie_bij_stop 150, op17 en op18): de schuif lijkt de waarde absoluut uit de muisplek te nemen of heel gevoelig te zijn. Uitzoeken (Ctrl voor fijn, of beginnen bij de linkerrand van de schuif), zodat hij zichtbaar tot 135 loopt, stopt en daarna rood wordt.
+- Inzoomen op de knie: deel A van de knie is de hele romp (`Body_gesloten_A_A_A`), dus kader alleen op het onderbeen (staat erin, nog niet getoetst). Avatar ook verder in het begin groter.
+- Na Make watertight is de gesloten kopie grijs (geen textuur) tot Figure from rig; bij de knie staat een grijze waaier (bend range) met een bolletje: lelijk of uitleggen in de tekst.
+
+## Nog te doen (volgende runs, ouder)
 0. Knie: "Bend 0.00" toetsen; klik op het scheenbeen raak maken (punt uit het midden van de zichtbare kant, of eerst inzoomen); `kies Body` raak; kijkrichting na Figure from rig.
 1. Pro-deel na Figure from rig repareren: Bend-schuif (sleep vanaf het linkerdeel van de rij "Bend 0.00", y uit OCR), oogje strook (x van het oogje uit de outliner-rij), Exploded view en Export STL (knop staat onder in het paneel: scrollen); avatar groter in beeld (dichterbij zoomen na numpad .). Was: het Pro-deel in `verloop()`: N en tab Click Joints, Fit test: hinge, body klikken, Check mesh, Make watertight, Figure from rig, lijst lezen, linkerknie klikken en Bend slepen tot de stop en rood voorbij, heup, Exploded view, Export STL (exportmap in een eigen map).
 2. Volledige proef zonder vangnet, minstens 10 beelden zelf bekijken, dan voorleestekst onderaan `berichten/hoofdchat.md` als `regisseur-71/lang-elevenlabs.mp3`.

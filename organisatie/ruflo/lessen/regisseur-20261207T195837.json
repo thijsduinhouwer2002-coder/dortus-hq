@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261207T195837",
+   "namespace": "dortus",
+   "value": "Blender-opname met echte kliks: kies objecten met een straal (scene.ray_cast vanaf region_2d_to_origin_3d) in plaats van het midden van het object, dan mist de klik niet achter een ander deel; deel A van een Pro-gewricht kan de hele romp zijn, kader dus op deel B",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796673517256,
+   "updatedAt": 1796673517256
+  }
+ ]
+}
