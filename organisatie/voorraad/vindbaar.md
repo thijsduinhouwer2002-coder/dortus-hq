@@ -6,3 +6,5 @@
 - Click Cuts: per printer een pagina met de knipper voorgevuld voor de 5 meest verkochte bedden na #1056 (Bambu P1S/X1C 256 mm, Bambu A1 256 mm, Prusa Core One, Creality K1, Elegoo Neptune 4), alleen als de eerste drie bezoek krijgen (Amami, #1079).
 - Click Cuts: Japanse versie van de knipper-pagina (dortus.com/tools/split/ja/, 'STL 分割 無料'), titel en FAQ in het Japans, link naar Click Cuts op BOOTH; waarom: Japans werkt al voor de avatar-lijn en BOOTH-kopers zoeken in het Japans (PM Click Cuts 7 dec).
 - Click Cuts: gids 'Model too big for your printer? 3 ways to fix it' (schalen met tools/scale/, knippen met tools/split/, pennen met tools/pins/), één pagina die alle drie de gratis tools verbindt en eindigt bij Click Cuts (PM Click Cuts 7 dec).
+
+- (hoofdchat 7 dec, onderzoek) Vóór wo 9 dec (BlenderNation-post over Click Joints): de pagina waar die post naar linkt laat prijs, "14-day money back guarantee" en de gratis download zien, en de link heeft utm_source=blendernation. Klaar als: curl toont alle drie. Bron: organisatie/hoofdchat/onderzoek/2026-12-07-knippen-concurrentie.md

@@ -3,3 +3,4 @@
 - 30 plekken (fora, subreddits, Discord) waar mensen vragen hoe je een avatar of groot model print, met regels per plek en één echt antwoord-concept per plek.
 - YouTubers en TikTokkers in VRChat en 3D-print (5.000 tot 100.000 volgers) met zakelijk adres: persoonlijke mail met gratis code en voorstel affiliate.
 - Makers met printtips op TikTok (SpaghEddy @3dprintingtricks 41,5K, @3d_pranting2 155,9K, @printpal.io) benaderen met de gratis knipper en de affiliate-link (30%, https://duinhouwer8.gumroad.com/affiliates): zij verdienen per verkoop, wij krijgen bereik zonder vooraf te betalen. Bron: organisatie/lat/tiktok-2026-12-07-middag.md punt 25.
+- (hoofdchat 7 dec, onderzoek) BlenderNation Submit News voor Click Cuts zodra 1.1.18 in de winkel staat: tekst plus één beeld klaarzetten in commercie/, Daan keurt, de hoofdchat stuurt in. BlenderNation plaatste op 29 sep al nieuws over een knip-add-on. Bron: organisatie/hoofdchat/onderzoek/2026-12-07-knippen-concurrentie.md
