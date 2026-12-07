@@ -1,0 +1,411 @@
+# gemaakt: 2026-12-07T16:06:35Z
+# workflow: Blender splitser e2e (Click Cuts, echte Blender) (.github/workflows/blender-splitser-e2e.yml)
+# run: 47860948726 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47860948726
+# commit: fdb45028 tak main gestart door push
+# mislukte stappen: e2e (5.3.0): Test zonder scherm (passen, waterdicht, pen in gat, nummers, export); e2e (4.2.23): Test zonder scherm (passen, waterdicht, pen in gat, nummers, export)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Test zonder scherm (passen, waterdicht, pen in gat, nummers, export) (laatste 200 van 3208 regels) =====
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: 5 STL files in /tmp/sj_uit/clip/met_1_True/
+[sj-e2e] OK   clip: export op beeld 1 (plat True) gelijk aan zonder clip 5 bestanden
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: 5 STL files in /tmp/sj_uit/clip/met_1_False/
+[sj-e2e] OK   clip: export op beeld 1 (plat False) gelijk aan zonder clip 5 bestanden
+[sj-e2e] OK   clip: na export op beeld 1 speelt de clip nog max 122.1 mm
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: 5 STL files in /tmp/sj_uit/clip/met_73_True/
+[sj-e2e] OK   clip: export op beeld 73 (plat True) gelijk aan zonder clip 5 bestanden
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: File exported successfully
+Info: 5 STL files in /tmp/sj_uit/clip/met_73_False/
+[sj-e2e] OK   clip: export op beeld 73 (plat False) gelijk aan zonder clip 5 bestanden
+[sj-e2e] OK   clip: na export op beeld 73 speelt de clip nog max 122.1 mm
+Info: Saved as "clip.blend"
+[sj-e2e] OK   clip: vinkje Exploded view haalt de clip weg max 0.0000
+[sj-e2e] OK   clip: origineel weer zichtbaar in de render 
+[sj-e2e] clip: 4 stukken, starts [2, 26, 50, 74]
+Info: 4 pieces, 2 cuts. Move a cut with G if you like.
+Info: 4 pieces, 16 pins, all fit
+[sj-e2e] OK   bedden: testblok in meerdere stukken met pennenplaten 4 stukken, 1 platen
+[sj-e2e] OK   bedden: vinkje One file staat standaard aan True
+Info: 5 3MF files in /tmp/sj_uit/bedden/los/
+[sj-e2e] OK   bedden: vinkje uit geeft één 3MF per stuk 5
+Info: 4 parts and 1 pin plate on 4 beds: Test_block_parts.3mf in /tmp/sj_uit/bedden/samen/
+[sj-e2e] OK   bedden: één 3MF {'FINISHED'} ['/tmp/sj_uit/bedden/samen/Test_block_parts.3mf']
+[sj-e2e] OK   bedden: een object en een item per stuk en plaat, in mm 5 objecten, 5 items, []
+[sj-e2e] OK   bedden: elk stuk binnen zijn bed, onderkant op z = 0 []
+[sj-e2e] OK   bedden: geen twee stukken op een bed overlappen (minstens 1 mm ertussen) []
+[sj-e2e] OK   bedden: minstens 2 bedden, zonder lege bedden ertussen [0, 1, 2, 3]
+[sj-e2e] OK   bedden: elk stuk dezelfde driehoeken en maat als de 3MF per stuk []
+[sj-e2e] OK   bedden: uitslag noemt stukken, platen en het aantal bedden uit het bestand '4 parts and 1 pin plate on 4 beds' / '4 parts and 1 pin plate on 4 beds'
+[sj-e2e] bedden: 4 parts and 1 pin plate on 4 beds, Test_block_parts.3mf
+[sj-e2e] OK   bedden: één bed zegt 'all on one bed' (Daan #750) 2 parts and 1 pin plate, all on one bed
+[sj-e2e] KLAAR 1 FOUT ['beoordeel: geen fout']
+r 'STL Export' took 2.80 ms
+Timer 'STL Export' took 1.13 ms
+Timer 'STL Export' took 2.08 ms
+Timer 'STL Export' took 0.79 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 0.70 ms
+Timer 'STL Export' took 0.75 ms
+Timer 'STL Export' took 0.66 ms
+Timer 'STL Export' took 0.72 ms
+Timer 'STL Export' took 0.67 ms
+Timer 'STL Export' took 0.74 ms
+Timer 'STL Export' took 0.64 ms
+Timer 'STL Export' took 0.69 ms
+Timer 'STL Export' took 0.59 ms
+Timer 'STL Export' took 0.70 ms
+Timer 'STL Export' took 0.82 ms
+Timer 'STL Export' took 0.84 ms
+Timer 'STL Export' took 0.70 ms
+Timer 'STL Export' took 0.77 ms
+Timer 'STL Export' took 0.60 ms
+Timer 'STL Export' took 0.71 ms
+Timer 'STL Export' took 0.64 ms
+Timer 'STL Export' took 0.75 ms
+Timer 'STL Export' took 0.66 ms
+Timer 'STL Export' took 0.68 ms
+Timer 'STL Export' took 0.63 ms
+Timer 'STL Export' took 0.71 ms
+Timer 'STL Export' took 1.84 ms
+Timer 'STL Export' took 1.49 ms
+Timer 'STL Export' took 1.37 ms
+Timer 'STL Export' took 1.46 ms
+Timer 'STL Export' took 1.36 ms
+Timer 'STL Export' took 1.53 ms
+Timer 'STL Export' took 1.47 ms
+Timer 'STL Export' took 1.47 ms
+Timer 'STL Export' took 1.99 ms
+Timer 'STL Export' took 1.25 ms
+Timer 'STL Export' took 1.28 ms
+Timer 'STL Export' took 1.24 ms
+Timer 'STL Export' took 1.30 ms
+Timer 'STL Export' took 1.18 ms
+Timer 'STL Export' took 1.38 ms
+Timer 'STL Export' took 1.29 ms
+Timer 'STL Export' took 1.27 ms
+Timer 'STL Export' took 1.91 ms
+Timer 'STL Export' took 1.26 ms
+Timer 'STL Export' took 1.26 ms
+Timer 'STL Export' took 1.13 ms
+Timer 'STL Export' took 1.26 ms
+Timer 'STL Export' took 1.17 ms
+Timer 'STL Export' took 1.22 ms
+Timer 'STL Export' took 1.22 ms
+Timer 'STL Export' took 1.22 ms
+Timer 'STL Export' took 1.87 ms
+Timer 'STL Export' took 0.72 ms
+Timer 'STL Export' took 0.41 ms
+Timer 'STL Export' took 1.70 ms
+Timer 'STL Export' took 1.53 ms
+Timer 'STL Export' took 1.42 ms
+Timer 'STL Export' took 1.54 ms
+Timer 'STL Export' took 1.44 ms
+Timer 'STL Export' took 1.56 ms
+Timer 'STL Export' took 1.54 ms
+Timer 'STL Export' took 1.53 ms
+Timer 'STL Export' took 2.03 ms
+Timer 'STL Export' took 0.79 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 0.70 ms
+Timer 'STL Export' took 0.81 ms
+Timer 'STL Export' took 0.71 ms
+Timer 'STL Export' took 0.63 ms
+Timer 'STL Export' took 0.55 ms
+Timer 'STL Export' took 0.61 ms
+Timer 'STL Export' took 0.52 ms
+Timer 'STL Export' took 9.66 ms
+Timer 'STL Export' took 4.82 ms
+Timer 'STL Export' took 9.75 ms
+Timer 'STL Export' took 4.82 ms
+Timer 'STL Export' took 0.62 ms
+Timer 'STL Export' took 1.09 ms
+Timer 'STL Export' took 0.99 ms
+Timer 'STL Export' took 0.97 ms
+Timer 'STL Export' took 0.96 ms
+Timer 'STL Export' took 1.03 ms
+Timer 'STL Export' took 0.80 ms
+Timer 'STL Export' took 0.76 ms
+Timer 'STL Export' took 0.77 ms
+Timer 'STL Export' took 0.75 ms
+Timer 'STL Export' took 0.97 ms
+Timer 'STL Export' took 0.95 ms
+Timer 'STL Export' took 0.91 ms
+Timer 'STL Export' took 0.91 ms
+Timer 'STL Export' took 0.94 ms
+Timer 'STL Export' took 1.10 ms
+Timer 'STL Export' took 0.82 ms
+Timer 'STL Export' took 0.79 ms
+Timer 'STL Export' took 0.80 ms
+Timer 'STL Export' took 0.78 ms
+Timer 'STL Export' took 1.04 ms
+Timer 'STL Export' took 0.87 ms
+Timer 'STL Export' took 0.89 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 1.06 ms
+Timer 'STL Export' took 0.85 ms
+Timer 'STL Export' took 0.83 ms
+Timer 'STL Export' took 0.80 ms
+Timer 'STL Export' took 0.78 ms
+Timer 'STL Export' took 1.04 ms
+FOUT: kerntest
+Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.
+[sj-e2e] open: melding 'Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size
+[sj-e2e] melding: 'Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: These cuts make 301 cells (limit 200). Remove cuts or plan again
+[sj-e2e] melding: 'Error: These cuts make 301 cells (limit 200). Remove cuts or plan again\n'
+Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+[sj-e2e] vrij: melding Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+[sj-e2e] vrij: melding Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: snede door een pengat geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: 1,0 mm voorbij het gat nog geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] vrij: melding Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] OK   tekenen te kort: weigert met 'Drag the line all the way across' {'CANCELLED'} 'Error: Drag the line all the way across the piece: Draw cut again, with the line past both'
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+[sj-e2e] OK   overlap: Split zonder stukken noemt reden en uitweg (#426) {'CANCELLED'} 'Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg_watertight: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+[sj-e2e] OK   overlap: lukt ook de dichte kopie niet, dan zegt het paneel wat te doen (#426) {'CANCELLED'} ['No pieces came out: parts of the model overlap', 'Click Make watertight (More settings)', 'then Split to fit again'] 'Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] klik: melding Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] OK   klik: meters melding in gewone getallen (#386) 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+[sj-e2e] OK   klik: standaardkubus noemt maat en uitweg (#385) {'CANCELLED'} 'Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/../lite/click_cuts_lite/beoordeel.py'
+[sj-e2e] FOUT beoordeel: geen fout 
+[sj-e2e] KLAAR 1 FOUT ['beoordeel: geen fout']
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Test zonder scherm (passen, waterdicht, pen in gat, nummers, export) (laatste 200 van 2981 regels) =====
+Timer 'STL Export' took 0.28 ms
+Timer 'STL Export' took 0.20 ms
+Timer 'STL Export' took 0.30 ms
+Timer 'STL Export' took 0.28 ms
+Timer 'STL Export' took 0.28 ms
+Timer 'STL Export' took 0.86 ms
+Timer 'STL Export' took 0.35 ms
+Timer 'STL Export' took 0.12 ms
+Timer 'STL Export' took 0.49 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.37 ms
+Timer 'STL Export' took 0.44 ms
+Timer 'STL Export' took 0.37 ms
+Timer 'STL Export' took 0.49 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.47 ms
+Timer 'STL Export' took 0.89 ms
+Timer 'STL Export' took 0.22 ms
+Timer 'STL Export' took 0.29 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.22 ms
+Timer 'STL Export' took 0.22 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.14 ms
+Timer 'STL Export' took 0.15 ms
+Timer 'STL Export' took 0.11 ms
+Timer 'STL Export' took 8.94 ms
+Timer 'STL Export' took 4.29 ms
+Timer 'STL Export' took 9.25 ms
+Timer 'STL Export' took 4.29 ms
+Timer 'STL Export' took 0.12 ms
+Saved: '/tmp/sj_uit/dpen_vlak_1.png'
+Time: 00:02.56 (Saving: 00:00.13)
+
+[sj-e2e] dpen: beeld /tmp/sj_uit/dpen_vlak_1.png
+Saved: '/tmp/sj_uit/dpen_vlak_2.png'
+Time: 00:00.42 (Saving: 00:00.08)
+
+[sj-e2e] dpen: beeld /tmp/sj_uit/dpen_vlak_2.png
+Saved: '/tmp/sj_uit/dpen_pen.png'
+Time: 00:00.24 (Saving: 00:00.07)
+
+[sj-e2e] dpen: beeld /tmp/sj_uit/dpen_pen.png
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 2 pins, all fit
+[sj-e2e] dpen: split {'FINISHED'}, meldingen ''
+[sj-e2e] OK   dpen groot vlak: meer dan 1 pen, allemaal rond 4 gaten, vormen ['None']
+[sj-e2e] OK   dpen groot vlak: geen D-pins 
+[sj-e2e] OK   menu: regel in VIEW3D_MT_object_context_menu ['bl_ui.space_view3d', 'bl_ext.user_default.click_cuts.menu']
+[sj-e2e] OK   menu: regel in VIEW3D_MT_object ['bl_ui.space_view3d', 'bl_ext.user_default.click_cuts.menu']
+[sj-e2e] OK   menu: operator met de goede naam 'Split to fit (Click Cuts)'
+[sj-e2e] OK   menu: grijs zonder keuze 
+[sj-e2e] OK   menu: tooltip zegt wat je moet doen Select your model first: click it in the viewport, then right-click it
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Info: 3 pieces, 8 pins, all fit
+Info: 3 parts, all fit the bed. 8 pins, 0.20 mm clearance
+[sj-e2e] OK   menu: niet grijs met het model gekozen 
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Info: 3 pieces, 8 pins, all fit
+Info: 3 parts, all fit the bed. 8 pins, 0.20 mm clearance
+[sj-e2e] menu: knop {'FINISHED'} [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8; regel {'FINISHED'} [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8
+[sj-e2e] OK   menu: regel lukt {'FINISHED'}
+[sj-e2e] OK   menu: zelfde stukken als de knop [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] tegen [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)]
+[sj-e2e] OK   menu: zelfde pennen 8 tegen 8
+[sj-e2e] OK   menu: handboek wijst naar de eerste split https://dortus.com/click-cuts/#first-split
+[sj-e2e] OK   menu: na uitzetten weg uit beide menu's [0, 0]
+[sj-e2e] OK   menu: na aanzetten weer precies één regel [1, 1]
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/test_kern.py", line 310, in main
+    f()
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/test_kern.py", line 307, in <lambda>
+    ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/toetsen_beoordeel.py", line 39, in alles
+    stap("beoordeel: zelfde bestand als in Lite", open(b.__file__).read() == open(lite).read())
+                                                                             ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/../lite/click_cuts_lite/beoordeel.py'
+[sj-e2e] FOUT beoordeel: geen fout 
+Info: 4 pieces, 2 cuts. Move a cut with G if you like.
+Info: 4 pieces, 16 pins, all fit
+[sj-e2e] OK   clip: testblok in meerdere stukken 4
+[sj-e2e] OK   clip: knop split_joints.assemble_clip bestaat 
+Info: 5 STL files in /tmp/sj_uit/clip/zonder_True/
+[sj-e2e] OK   clip: export zonder clip (plat True) 5
+Info: 5 STL files in /tmp/sj_uit/clip/zonder_False/
+[sj-e2e] OK   clip: export zonder clip (plat False) 5
+Info: Assemble clip: 4 parts, 6.0 s, 1080 x 1920. Space plays it, Ctrl+F12 renders the video
+[sj-e2e] OK   clip: Assemble clip FINISHED {'FINISHED'}
+[sj-e2e] OK   clip: 1080 x 1920, 24 fps, 6 tot 10 s 1080 x 1920, 24 fps, 6.04 s
+[sj-e2e] OK   clip: camera en licht 
+[sj-e2e] OK   clip: beeld 1, elk stuk staat ver van zijn plek min 122.1 mm
+[sj-e2e] OK   clip: laatste beeld, elk stuk precies op zijn plek max 0.000000 mm
+[sj-e2e] OK   clip: stukken komen na elkaar, in nummervolgorde [2, 26, 50, 74]
+[sj-e2e] OK   clip: op elk beeld alle hoeken in de camera kleinste rand 0.050 op beeld 1
+[sj-e2e] OK   clip: laatste beeld, model vult het beeld (rand onder 0,2) rand 0.081
+[sj-e2e] OK   clip: origineel en pennenplaat niet in de render []
+Info: 5 STL files in /tmp/sj_uit/clip/met_1_True/
+[sj-e2e] OK   clip: export op beeld 1 (plat True) gelijk aan zonder clip 5 bestanden
+Info: 5 STL files in /tmp/sj_uit/clip/met_1_False/
+[sj-e2e] OK   clip: export op beeld 1 (plat False) gelijk aan zonder clip 5 bestanden
+[sj-e2e] OK   clip: na export op beeld 1 speelt de clip nog max 122.1 mm
+Info: 5 STL files in /tmp/sj_uit/clip/met_73_True/
+[sj-e2e] OK   clip: export op beeld 73 (plat True) gelijk aan zonder clip 5 bestanden
+Info: 5 STL files in /tmp/sj_uit/clip/met_73_False/
+[sj-e2e] OK   clip: export op beeld 73 (plat False) gelijk aan zonder clip 5 bestanden
+[sj-e2e] OK   clip: na export op beeld 73 speelt de clip nog max 122.1 mm
+Info: Saved "clip.blend"
+[sj-e2e] OK   clip: vinkje Exploded view haalt de clip weg max 0.0000
+[sj-e2e] OK   clip: origineel weer zichtbaar in de render 
+[sj-e2e] clip: 4 stukken, starts [2, 26, 50, 74]
+Info: 4 pieces, 2 cuts. Move a cut with G if you like.
+Info: 4 pieces, 16 pins, all fit
+[sj-e2e] OK   bedden: testblok in meerdere stukken met pennenplaten 4 stukken, 1 platen
+[sj-e2e] OK   bedden: vinkje One file staat standaard aan True
+Info: 5 3MF files in /tmp/sj_uit/bedden/los/
+[sj-e2e] OK   bedden: vinkje uit geeft één 3MF per stuk 5
+Info: 4 parts and 1 pin plate on 4 beds: Test_block_parts.3mf in /tmp/sj_uit/bedden/samen/
+[sj-e2e] OK   bedden: één 3MF {'FINISHED'} ['/tmp/sj_uit/bedden/samen/Test_block_parts.3mf']
+[sj-e2e] OK   bedden: een object en een item per stuk en plaat, in mm 5 objecten, 5 items, []
+[sj-e2e] OK   bedden: elk stuk binnen zijn bed, onderkant op z = 0 []
+[sj-e2e] OK   bedden: geen twee stukken op een bed overlappen (minstens 1 mm ertussen) []
+[sj-e2e] OK   bedden: minstens 2 bedden, zonder lege bedden ertussen [0, 1, 2, 3]
+[sj-e2e] OK   bedden: elk stuk dezelfde driehoeken en maat als de 3MF per stuk []
+[sj-e2e] OK   bedden: uitslag noemt stukken, platen en het aantal bedden uit het bestand '4 parts and 1 pin plate on 4 beds' / '4 parts and 1 pin plate on 4 beds'
+[sj-e2e] bedden: 4 parts and 1 pin plate on 4 beds, Test_block_parts.3mf
+[sj-e2e] OK   bedden: één bed zegt 'all on one bed' (Daan #750) 2 parts and 1 pin plate, all on one bed
+[sj-e2e] KLAAR 1 FOUT ['beoordeel: geen fout']
+Timer 'STL Export' took 0.36 ms
+Timer 'STL Export' took 0.34 ms
+Timer 'STL Export' took 0.33 ms
+Timer 'STL Export' took 0.32 ms
+Timer 'STL Export' took 0.41 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.18 ms
+Timer 'STL Export' took 0.15 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.36 ms
+Timer 'STL Export' took 0.25 ms
+Timer 'STL Export' took 0.20 ms
+Timer 'STL Export' took 0.19 ms
+Timer 'STL Export' took 0.19 ms
+Timer 'STL Export' took 0.39 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.36 ms
+Timer 'STL Export' took 0.20 ms
+Timer 'STL Export' took 0.20 ms
+Timer 'STL Export' took 0.18 ms
+Timer 'STL Export' took 0.20 ms
+Timer 'STL Export' took 0.37 ms
+Timer 'STL Export' took 0.19 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.17 ms
+Timer 'STL Export' took 0.16 ms
+Timer 'STL Export' took 0.36 ms
+FOUT: kerntest
+Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.
+[sj-e2e] open: melding 'Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size
+[sj-e2e] melding: 'Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: These cuts make 301 cells (limit 200). Remove cuts or plan again
+[sj-e2e] melding: 'Error: These cuts make 301 cells (limit 200). Remove cuts or plan again\n'
+Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+[sj-e2e] vrij: melding Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+[sj-e2e] vrij: melding Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: snede door een pengat geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: 1,0 mm voorbij het gat nog geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] vrij: melding Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] OK   tekenen te kort: weigert met 'Drag the line all the way across' {'CANCELLED'} 'Error: Drag the line all the way across the piece: Draw cut again, with the line past both'
+Error: No pieces came out of Bust: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+[sj-e2e] OK   overlap: Split zonder stukken noemt reden en uitweg (#426) {'CANCELLED'} 'Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg_watertight: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+[sj-e2e] OK   overlap: lukt ook de dichte kopie niet, dan zegt het paneel wat te doen (#426) {'CANCELLED'} ['No pieces came out: parts of the model overlap', 'Click Make watertight (More settings)', 'then Split to fit again'] 'Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] klik: melding Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] OK   klik: meters melding in gewone getallen (#386) 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+[sj-e2e] OK   klik: standaardkubus noemt maat en uitweg (#385) {'CANCELLED'} 'Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-splitser/e2e/../lite/click_cuts_lite/beoordeel.py'
+[sj-e2e] FOUT beoordeel: geen fout 
+[sj-e2e] KLAAR 1 FOUT ['beoordeel: geen fout']
+##[error]Process completed with exit code 1.
