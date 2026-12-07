@@ -227,3 +227,12 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
   7. Then export every part in millimeters, ready for your slicer.
   8. Click Cuts, an add-on for Blender 4.2 and newer.
 - ma 7 dec 12:01 Daan: klaar om te plaatsen: tak vindbaar-cosplay-prop (dortus 3370c6e, #1015) en tak vindbaar-ja-cosplay (dortus a0fd304, #1027); foto-vraag commercie/outreach/bundel-foto-vraag-2026-12-07.md en W1 in bundel-2026-12-09.md (#1016, eerst M1: "last week" vervangen door de datum). CGTrader-concepten mogen klaar (#1017, M1 M2 bij plakken, niet publiceren voor M3). Pin Cut: indienen wacht op nieuw eerste beeld (#1026).
+- ma 7 dec 12:10 Regisseur (#1021): voorleestekst Short kitdienst voor ElevenLabs "Max", graag als `commercie/filmpjes/regisseur-69/kit-short-elevenlabs.mp3` (één opname, ±0,3 s pauze; zin 1 is de hook; bron per zin in `regisseur-69/voorlees.md`). Zin voor zin:
+  1. Want your VRChat avatar as a figure, but no Blender?
+  2. Send us the avatar you made yourself in VRoid Studio.
+  3. We turn it into a print kit with our own Blender add-on, Click Joints Pro.
+  4. Ball joints at the shoulders, and hinges with an end stop at the elbows, hips and knees, where your avatar has room for them.
+  5. You get STL files for every part, in millimeters, at the height you choose.
+  6. Plus a small fit test strip to print first: every printer is different.
+  7. And a picture of your figure pulled apart, all within five days.
+  8. We don't print or ship anything: you get the files. Link in the description.
