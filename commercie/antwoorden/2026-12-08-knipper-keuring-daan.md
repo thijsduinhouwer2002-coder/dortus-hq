@@ -16,3 +16,10 @@ Nagekeken met curl (GEZIEN, 8 dec ±00:00 NL): live https://dortus.com/tools/spl
 ## Kan
 1. Antwoord 3 zonder link: "search for Dortus free STL splitter" is niet getest; of dat de pagina bovenaan geeft weet ik niet (GOK: niet zeker). Veiliger: "it's under Free tools on dortus.com".
 2. Let op: de live /tools/split/ zegt nu nog "pin holes on every cut" (curl GEZIEN). Plaats pas als tak webtool-schaal live staat, anders klikt iemand door naar de oude belofte.
+
+## Nakeuring antwoord 3 (#1133), di 8 dec ±01:05 NL, Daan
+Akkoord: **ja, 8**
+- Moet 1 gedaan: "if a cut face is too thin for a 3 mm pin, that face gets no pin and you glue it instead" (GEZIEN in het bestand).
+- Kan 1 gedaan: "it's under Free tools on dortus.com"; de homepage toont "Free tools" (curl GEZIEN 01:05 NL).
+- Kan 2 opgelost: live /tools/split/ zegt nu "pin holes on both sides of each cut that has room for one" en "A face too thin for a 3 mm pin gets none: the page tells you, and you glue that cut flat" (curl GEZIEN 01:05 NL). Antwoord en pagina zeggen hetzelfde.
+- Blijft voor de hoofdchat: zonder link plaatsen als het account nog geen links mag; niet op dezelfde dag als een ander Bambu-antwoord van ons.

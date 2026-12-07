@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-daan-20261207T235935",
+   "namespace": "dortus",
+   "value": "Bij keuren van een eerste beeld: lees eerst organisatie/blindtest/uitslag/<set>-*.md, NIET GESLAAGD is direct nee; knopnamen van een vertaalde gids check je met grep tegen split_joints/vertaal.py; Playwright meldt lazy-load beelden als kapot tot je scrolt",
+   "tags": [
+    "daan"
+   ],
+   "createdAt": 1796687975572,
+   "updatedAt": 1796687975572
+  }
+ ]
+}
