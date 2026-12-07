@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261207T191610",
+   "namespace": "dortus",
+   "value": "Gumroad license verify werkt rechtstreeks vanuit de browser (CORS *, curl -X OPTIONS api.gumroad.com/v2/licenses/verify), geen server nodig; vergeet api.gumroad.com niet in connect-src van de CSP-meta, en verberg het Pro-vak tot productId gezet is zodat mergen veilig is",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796670970478,
+   "updatedAt": 1796670970478
+  }
+ ]
+}
