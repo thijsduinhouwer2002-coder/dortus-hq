@@ -15,7 +15,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 **Volgorde (sterkste eerst):** 1 tot 6 (zij antwoordden of zeiden dat ze gingen testen), dan 7 tot 16 (makers 23 nov, code twee weken), dan 17 tot 27 (Click Cuts en Pro, 28 nov).
 
-**Deel 2 (onderaan, mail 28 tot 47):** de 20 overige ontvangers van 29 nov. **Nog niet in deze bundel:** de codes van 30 nov en 1 dec (`bundel-2026-11-30-codes.md`, `bundel-2026-12-01-codes.md`, `bundel-2026-12-01-b.md`, Loft Studios, ZeroDotCMD), en wie na 4 dec een code kreeg (te vroeg om te vragen, die vanaf 11 dec). Testers met de code "Testers Pro (10)": in geplaatst.md staat geen enkele aanmelding, dus geen mail.
+**Deel 2 (onderaan, mail 28 tot 47):** de 20 overige ontvangers van 29 nov. **Deel 3 (onderaan, mail 48 tot 74):** de codes van 29 nov ochtend, 30 nov en 1 dec. **Nog niet in deze bundel:** wie na 4 dec een code kreeg (te vroeg om te vragen, die vanaf 11 dec). Testers met de code "Testers Pro (10)": in geplaatst.md staat geen enkele aanmelding, dus geen mail.
 
 ---
 
@@ -823,3 +823,443 @@ Dortus, dortus.com
 
 ## Niet in de lijst
 - Plim Stop Motion (`bundel-2026-11-29-codes.md` mail 7) staat niet bij de verstuurde mails in geplaatst.md: geen code ontvangen, dus geen fotovraag.
+
+---
+
+## Deel 3: de codes van 29 nov (ochtend), 30 nov en 1 dec (mail 48 tot 74)
+
+Door de Verspreider, ma 7 dec ±12:45 NL. Niets verstuurd. Bronnen: `bundel-2026-11-30-codes.md` mail 1 tot 9 (verstuurd zo 29 nov 09:35 tot 10:05, geplaatst.md regel 139), mail 10 ZeroDotCMD (di 1 dec 22:30, regel 177) en mail 11 Dam (ma 30 nov 19:2x, regel 159); `bundel-2026-12-01-codes.md` mail 1 tot 9 (ma 30 nov 19:11 tot 19:23, regel 159) en 10 tot 13 (di 1 dec 00:03, regel 160); `bundel-2026-12-01-b.md` mail 3 en 4 (di 1 dec 02:30, regel 164); Loft Studios (formulier, di 1 dec 22:00, regel 175). Wie wat maakt: uit die bundels (DERDEN, YouTube, 28 en 29 nov). Datum in de mail in plaats van "last week" (Daan M1, #1016).
+
+**Voor de hoofdchat:** stuur deel 3 pas na deel 1 en 2. Versturen vanaf: nu (code 6 tot 8 dagen oud). In de repo staat van geen van hen een antwoord (grep op naam in `berichten/` en `organisatie/`, ma 7 dec 12:35); kijk toch eerst in Gmail. Age of 3DP kreeg twee mails, één kwam terug als "adres niet gevonden": antwoord alleen in de draad die wel aankwam. Loft Studios: via hetzelfde formulier (getloftied.com/pages/contact), onderwerpregel als eerste regel; captcha of botcontrole: overslaan. De mensen die op 1 dec alleen de gratis Click Joints kregen (Flexi Factory, Austin's Lab, CNC BRATAN) kregen geen code en staan er niet in.
+
+## 48. GodFinger 3D · [kanaal](https://www.youtube.com/@GodFinger)
+- **Wie:** groot werk thuis geprint, gigantisch Gundam-hoofd.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 139, bundel 30 nov mail 1).
+
+Onderwerp: `Re: Your giant Gundam head: free Click Cuts license`
+```
+Hi GodFinger team,
+
+On November 29 I sent you a free Click Cuts license after your giant Gundam head. Have you had a chance to run a big model through it, and was there anything that didn't work the way you expected? Honest feedback helps me most.
+
+If you printed parts that Click Cuts split, may we show a photo on our product page? With your channel name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 49. Jedha Workshop · [kanaal](https://www.youtube.com/@jedhaworkshop)
+- **Wie:** helmen, Emperor's Royal Guard.
+- **Code:** Click Cuts, zo 29 nov (regel 139, mail 2).
+
+Onderwerp: `Re: Your Royal Guard helmet build: free Click Cuts license`
+```
+Hi Jedha Workshop team,
+
+I wrote to you on November 29 after your Royal Guard helmet build. Did Click Cuts fit into how you split a tall helmet, or did you stick with your usual way? Either answer is useful to me, and if something got in the way I'd like to fix it.
+
+If you printed a helmet Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 50. Santu · [kanaal](https://www.youtube.com/@3DSantu)
+- **Wie:** video over tools om 3D-modellen te splitsen (Braziliaans).
+- **Code:** Click Cuts, zo 29 nov (regel 139, mail 3).
+
+Onderwerp: `Re: Your video on splitting 3D models: free Click Cuts license`
+```
+Hi Santu,
+
+You compare tools for splitting 3D models, so your view on Click Cuts matters to me more than most. Since the license on November 29, did you try it, and how did it hold up against the tools in your video? What was missing?
+
+If you printed something it split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 51. Oli Uncut · [kanaal](https://www.youtube.com/@oliuncut)
+- **Wie:** Feral Predator-masker uit Prey (Duitstalig).
+- **Code:** Click Cuts, zo 29 nov (regel 139, mail 4).
+
+Onderwerp: `Re: Your Predator mask: free Click Cuts license`
+```
+Hi Oli,
+
+On November 29 I sent you a Click Cuts license after your Feral Predator mask. Did you get to try it on a mask or another prop? I'd really like to know what worked and what didn't, even if it's short.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 52. Leon Noel Props and Cosplay · [kanaal](https://www.youtube.com/@LeonNoelCos)
+- **Wie:** speer van Himeko Nova (Maleisië).
+- **Code:** Click Cuts, zo 29 nov (regel 139, mail 5).
+
+Onderwerp: `Re: Your Himeko Nova spear: free Click Cuts license`
+```
+Hi Leon,
+
+I wrote on November 29 after your Himeko Nova spear. Long props like that are where Split to fit should help most: did you try it on one, and did the parts come out the way you wanted?
+
+If you printed a prop Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 53. Projects in Dad's Garage · [kanaal](https://www.youtube.com/@ProjectsInDadsGarage)
+- **Wie:** AER-9-lasergeweer (Fallout).
+- **Code:** Click Cuts, zo 29 nov (regel 139, mail 6).
+
+Onderwerp: `Re: Your AER-9 laser rifle: free Click Cuts license`
+```
+Hi there,
+
+On November 29 I sent you a free Click Cuts license after your AER-9 laser rifle. Have you had a project since where you used it? If anything was confusing or broken, I'd rather hear it than not.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 54. R2-3D · [kanaal](https://www.youtube.com/@r2-3d)
+- **Wie:** geprint en geschilderd beeld Corrupted Nun.
+- **Code:** Click Cuts, zo 29 nov (regel 139, mail 7).
+
+Onderwerp: `Re: Your Corrupted Nun print: free Click Cuts license`
+```
+Hi R2-3D,
+
+I wrote on November 29 after your Corrupted Nun. Did you get to cut a statue file with Click Cuts, and did the seams end up where you wanted them? If not, Draw cut lets you draw the line yourself, and I'd like to hear if that helped or not.
+
+If you printed a statue Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 55. Sakura Prongs · [kanaal](https://www.youtube.com/@SakuraProngs)
+- **Wie:** Nergigante-helm (Monster Hunter), Braziliaans.
+- **Code:** Click Cuts, zo 29 nov (regel 139, mail 8).
+
+Onderwerp: `Re: Your Nergigante helmet: free Click Cuts license`
+```
+Hi Sakura Prongs team,
+
+On November 29 I sent you a Click Cuts license after your Nergigante helmet. Did you try it on armor parts? I'd love to know what worked and what got in the way.
+
+If you printed armor Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 56. KOOM! studios · [kanaal](https://www.youtube.com/@KOOM.studios)
+- **Wie:** eigen OC als speelgoedfiguur, van sculpt tot prototype.
+- **Code:** Click Joints Pro, zo 29 nov (regel 139, mail 9).
+
+Onderwerp: `Re: Your OC toy figure: free Click Joints Pro license`
+```
+Hi KOOM! studios team,
+
+On November 29 I sent you a Pro license after your OC toy figure video. Did you try it on her or another character, and where did the joints fall short? Pro 1.2.16 came out on December 5 as a free update, so if something broke before, it may be worth one more go.
+
+If you printed a figure with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 57. ZeroDotCMD · [kanaal](https://www.youtube.com/@zerodotcmd)
+- **Wie:** Blender-les over beweegbare prints ontwerpen.
+- **Code:** Click Joints Pro, di 1 dec (regel 177, bundel 30 nov mail 10).
+
+Onderwerp: `Re: Your articulating prints tutorial: free Click Joints Pro license`
+```
+Hi there,
+
+You know articulated prints better than most, so I'm curious: since the Pro license on December 1, did you try it, and how does it compare to designing the joints by hand like in your tutorial? Even a one-line answer helps.
+
+If you printed something with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 58. Dam · [kanaal](https://www.youtube.com/@ThisIsDam)
+- **Wie:** Chucky-diorama met werkend lampje, les over boetseren in Blender voor printen (Spaanstalig).
+- **Code:** Click Joints Pro, ma 30 nov (regel 159, "Your Chucky diorama").
+
+Onderwerp: `Re: Your Chucky diorama: free Click Joints Pro license`
+```
+Hi Dam,
+
+On November 30 I sent you a Pro license after your Chucky diorama. Did you get to try it on one of your sculpted characters? I'd like to hear what worked and what didn't, especially with the rig.
+
+If you printed a figure with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 59. HorRaw Studios · [kanaal](https://www.youtube.com/@horrawstudios)
+- **Wie:** boetseert paarden in Blender (Arabisch paard), print in resin.
+- **Code:** Click Cuts, ma 30 nov (regel 159, bundel 1 dec mail 1).
+
+Onderwerp: `Re: Your Arabian horse sculpt: a free Click Cuts license`
+```
+Hi HorRaw Studios,
+
+I wrote on November 30 after your Arabian horse sculpt. Did you try Click Cuts on a horse that was too big for your resin plate? I'm especially curious whether the cuts landed in places you could hide after sanding.
+
+If you printed a horse Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 60. VASCO Toys (Vincent) · [kanaal](https://www.youtube.com/@vascotoys)
+- **Wie:** dioramas, rotswand voor de Batcave.
+- **Code:** Click Cuts, ma 30 nov (regel 159, mail 2).
+
+Onderwerp: `Re: Your Batcave cave rock: a free Click Cuts license`
+```
+Hi Vincent,
+
+On November 30 I sent you a Click Cuts license after your Batcave cave rock. Did you get to use it on diorama terrain? If anything got in the way, I'd like to know.
+
+If you printed terrain Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 61. 88cars3D · [kanaal](https://www.youtube.com/@88cars)
+- **Wie:** geprinte Porsche GT3 in delen.
+- **Code:** Click Cuts, ma 30 nov (regel 159, mail 3).
+
+Onderwerp: `Re: Your 3D printed Porsche GT3: a free Click Cuts license`
+```
+Hi 88cars3D team,
+
+I wrote on November 30 after your Porsche GT3 build. Did you try Click Cuts on a body panel or another big part? I'd like to hear how it handled the curved shapes.
+
+If you printed parts Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 62. Blenderlands · [kanaal](https://www.youtube.com/@Blenderlands)
+- **Wie:** Blender-kanaal, short over spelingen bij printen (Russischtalig).
+- **Code:** Click Joints Pro, ma 30 nov (regel 159, mail 4).
+
+Onderwerp: `Re: Your short on print tolerances: a free Click Joints Pro license`
+```
+Hi Blenderlands,
+
+On November 30 I sent you a Pro license after your short on print tolerances. Did you try it, and did the clearance setting behave the way your short explains it should? If not, I'd like to know where it went wrong.
+
+If you printed something with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 63. Ddangking · [kanaal](https://www.youtube.com/@ddangking)
+- **Wie:** schattige Blender-ontwerpen als print, lippenbalsem-sleutelhanger met vijf hoedjes (Koreaans en Engels).
+- **Code:** Click Joints Pro, ma 30 nov (regel 159, mail 5).
+
+Onderwerp: `Re: Your 3D printed lip balm keychain: a free Click Joints Pro license`
+```
+Hi Ddangking,
+
+I wrote on November 30 after your lip balm keychain. Did you get to give one of your cute characters moving joints with Pro? I'd like to hear what worked and what didn't, especially on small sizes.
+
+If you printed a character with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 64. Diaz Creative Studio · [kanaal](https://www.youtube.com/@DiazCreativeStudio)
+- **Wie:** arm van Johnny Silverhand, modellen gezocht, geschaald en geprint.
+- **Code:** Click Cuts, ma 30 nov (regel 159, mail 6).
+
+Onderwerp: `Re: Your Johnny Silverhand arm: a free Click Cuts license`
+```
+Hi Diaz Creative Studio,
+
+On November 30 I sent you a Click Cuts license after your Johnny Silverhand arm. Did you try it on a scaled-up prop? I'd like to know what worked and what got in the way.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 65. The Varied Life · [kanaal](https://www.youtube.com/@theVariedLife)
+- **Wie:** gratis Doom Sentinel-zwaard van 49 inch.
+- **Code:** Click Cuts, ma 30 nov (regel 159, mail 7).
+
+Onderwerp: `Re: Your 49" Doom Sentinel sword: a free Click Cuts license`
+```
+Hi The Varied Life,
+
+I wrote on November 30 after your Doom Sentinel sword. You share your files for free, so I'm curious: did Click Cuts help you split a file for other people to print, and was anything missing for that?
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 66. Dollbride 인형새댁 · [kanaal](https://www.youtube.com/@DollBride)
+- **Wie:** printte haar eigen ball-jointed doll (Koreaans).
+- **Code:** Click Joints Pro, ma 30 nov (regel 159, mail 8).
+
+Onderwerp: `Re: Your 3D printed ball-jointed doll: a free Click Joints Pro license`
+```
+Hi Dollbride,
+
+On November 30 I sent you a Pro license after your video on printing your own ball-jointed doll. Did you try it on a doll? I'd really like to hear where the joints fell short of a real BJD.
+
+If you printed something with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 67. Age of 3DP (ウノケン) · [kanaal](https://www.youtube.com/@Ageof3DP)
+- **Wie:** Blender-basisgids voor printdata (Japans).
+- **Code:** Click Cuts, ma 30 nov (regel 159, mail 9; een van de twee mails kwam terug, antwoord in de draad die aankwam).
+
+Onderwerp: `Re: Your Blender guide for 3D printing: a free Click Cuts license`
+```
+Hi Unoken,
+
+I wrote on November 30 after your Blender guide for 3D printing. Did you get to try Click Cuts, and would it make sense for the beginners who watch your guide? Your honest view helps me a lot.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 68. Sumerin Lab (Ilya) · [kanaal](https://www.youtube.com/@SumerinLab)
+- **Wie:** short over de Cut-functie in OrcaSlicer en Bambu Studio (Russisch).
+- **Code:** Click Cuts, di 1 dec (regel 160, bundel 1 dec mail 10).
+
+Onderwerp: `Re: Your slicer cut joint short: a free Click Cuts license`
+```
+Hi Ilya,
+
+On December 1 I sent you a Click Cuts license after your short on the Cut tool in OrcaSlicer and Bambu Studio. Did you try it next to the slicer cut? I'd like to know where it was better and where it was worse.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 69. TsutomuNiki · [kanaal](https://www.youtube.com/@TsutomuNiki)
+- **Wie:** full scratch Gundam Schwarzette op de Whale4 Ultra (Japans).
+- **Code:** Click Cuts, di 1 dec (regel 160, mail 11).
+
+Onderwerp: `Re: Your full scratch Schwarzette: a free Click Cuts license`
+```
+Hi TsutomuNiki,
+
+I wrote on December 1 after your full scratch Schwarzette. Did you try Click Cuts on a part too big for your resin plate? I'd like to hear what worked and what didn't.
+
+If you printed parts Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 70. 6D Creation (6D 육디) · [kanaal](https://www.youtube.com/@6DCreation)
+- **Wie:** RoboPrinter X2D, printer die een robot wordt (Koreaans).
+- **Code:** Click Joints Pro, di 1 dec (regel 160, mail 12).
+
+Onderwerp: `Re: Your RoboPrinter X2D: a free Click Joints Pro license`
+```
+Hi 6D,
+
+On December 1 I sent you a Pro license after your RoboPrinter X2D. Did you try it on one of your robots or a character? I'd like to know what worked and where the joints fell short.
+
+If you printed something with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 71. Garrac · [kanaal](https://www.youtube.com/@The_garrac)
+- **Wie:** Obsidian MEGA Weapon, vier wapens in één.
+- **Code:** Click Cuts, di 1 dec (regel 160, mail 13).
+
+Onderwerp: `Re: Your Obsidian MEGA weapon: a free Click Cuts license`
+```
+Hi Garrac,
+
+I wrote on December 1 after your Obsidian MEGA Weapon build. Did you try Click Cuts on a weapon since then? If anything got in the way, I'd like to fix it.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 72. Anhyra Cosplay · [video](https://www.youtube.com/watch?v=_72wz6k8I4M)
+- **Wie:** cosplay, geprint Halloween-project.
+- **Code:** Click Cuts, di 1 dec (regel 164, bundel 1 dec b mail 3).
+
+Onderwerp: `Re: Your Halloween print: free Click Cuts license`
+```
+Hi Anhyra,
+
+On December 1 I sent you a Click Cuts license after your Halloween print. Did you get to use it on a cosplay piece? I'd like to know what worked and what didn't.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 73. Off Earth (Darryl) · [video](https://www.youtube.com/watch?v=5UFxyRelEIM)
+- **Wie:** Recon Runner Shell-helm uit Marathon.
+- **Code:** Click Cuts, di 1 dec (regel 164, mail 4).
+
+Onderwerp: `Re: Your Recon Runner helmet: free Click Cuts license`
+```
+Hi Darryl,
+
+I wrote on December 1 after your Recon Runner helmet. Did you try Click Cuts on a helmet, and did it split it the way you would have? If not, I'd like to know why.
+
+If you printed a helmet Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 74. Loft Studios · [kanaal](https://www.youtube.com/@Loft_Studios) (formulier)
+- **Wie:** stop-motion met zijn eigen figuur Lofty, ontworpen in Blender; bracht de poseerbare Loftyo uit (`2026-11-26-loftstudios.md`).
+- **Code:** Click Joints Pro, di 1 dec via het formulier op getloftied.com/pages/contact (regel 175). Geen draad: via hetzelfde formulier, onderwerp als eerste regel.
+
+Onderwerp: `Following up: free Click Joints Pro license for the Loftyo`
+```
+Hi,
+
+On December 1 I sent you a free Click Joints Pro license through this form, after seeing the Loftyo. Did it reach you, and did you get to try it on a figure? If the code didn't arrive, just reply and I'll send it again.
+
+If you printed something with Pro joints, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
