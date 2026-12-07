@@ -55,6 +55,7 @@ def gegevens(context, lijst, samen=""):
     """Collects g for tekst() from the scene after Export (lijst: onderdelen() of exporteer.py)."""
     from . import beoordeel, passing, printers
     from .eigenschappen import eenheid_per_mm, magneten
+    from .exporteer import bestandsnaam  # the name of the pin plate inside the one 3MF
     scene = context.scene
     inst = scene.split_joints
     u = eenheid_per_mm(scene)
@@ -76,7 +77,7 @@ def gegevens(context, lijst, samen=""):
             delen.append((nr, bestand or f"Part {nr}", tuple(float(v) for v in maat), sorted(buren.get(nr, ()))))
         else:
             pennen.append((int(ob["sj_pennen"]), float(ob["sj_pen_d"]), float(ob.get("sj_pen_lengte", inst.pen_lengte_mm)),
-                           ob.get("sj_pen_vorm") == "D", bestand or ob.name))
+                           ob.get("sj_pen_vorm") == "D", bestand or bestandsnaam(ob)))
     if any(nr not in buren for nr, *_r in delen):  # a free cut made a new part: the pairs of the split are old
         delen = [(nr, bes, maat, []) for nr, bes, maat, _b in delen]
     if samen:  # one 3MF: the part names are the names inside the file
