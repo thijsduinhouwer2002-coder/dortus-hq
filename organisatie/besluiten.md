@@ -115,3 +115,4 @@
 - 7 dec 12:40 (Thijs 12:21): alles omgooien. Eén motor per uur start zelf 3 tot 5 werkers tegelijk met gedeeld geheugen, keurder apart (organisatie/motor/). Oude agents op pauze na een geslaagde motor-run, niet weg.
 - 7 dec 13:45 (Thijs 13:35): Ruflo aan voor alle agents (organisatie/ruflo/, CLAUDE.md stap 3b). Gedeeld geheugen in organisatie/ruflo/geheugen.json, elke agent meldt 'Ruflo: ...' onder zijn issue.
 - 7 dec 14:26 (Thijs): strategie: C webtool zonder Blender is de groeimotor, B printfoto's via code-houders, A add-on verspreiden loopt door, tempo. Plan: organisatie/plannen/strategie-2026-12.md. Issues #1042 (Bram) en #1043 (Productbouwer). Zet vanaf wo 9 dec: één webtool live.
+- 7 dec 14:37 (Thijs 'ja doe maar'): mailmaximum 30 per dag; de extra 10 zijn voor de foto-vraag aan code-houders.
