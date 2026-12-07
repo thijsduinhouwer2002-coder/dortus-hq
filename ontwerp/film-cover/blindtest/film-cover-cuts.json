@@ -1,0 +1,24 @@
+{
+  "titel": "Film-cover Click Cuts (#1115): eerste beeld van de stille lus (paard in stukken, drie stappen) tegen de huidige eerste cover op Gumroad en twee concurrenten. Eén kandidaat per set (gratis laag Gemini).",
+  "rol": "You make or download 3D models and print them at home, but many models are bigger than your printer bed. You are browsing Gumroad for a Blender add-on that cuts a model into parts that fit your printer and go back together. You are now looking at the first image of each product page.",
+  "ons": [
+    {
+      "naam": "Film-cover Click Cuts, eerste beeld",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/film-cover/beelden/cuts-cover-eerste-1920x1080.jpg?r=1115a"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Huidige eerste cover Click Cuts op Gumroad (ter vergelijking)",
+      "url": "https://public-files.gumroad.com/tlcfbojlwk76ujjh17za9tlpntao"
+    },
+    {
+      "naam": "Cleave",
+      "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"
+    },
+    {
+      "naam": "Split 3D Print",
+      "url": "https://assets.superhivemarket.com/store/product/260162/image/xlarge-cbce8fe22af80b8910cefc7fa2b42080.png"
+    }
+  ]
+}
