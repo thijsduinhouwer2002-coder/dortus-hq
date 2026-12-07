@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vindbaar-20261207T164735",
+   "namespace": "dortus",
+   "value": "Umami-events in een statische tool-pagina: meng geen tracking in de bestaande CSP-hash; zet analytics.amami.dev in script-src en connect-src, en roep umami.track via een try-helper aan zodat de tool blijft werken als het script geblokkeerd is. Test met playwright page.route op analytics.amami.dev met een nep window.umami.",
+   "tags": [
+    "vindbaar"
+   ],
+   "createdAt": 1796662055208,
+   "updatedAt": 1796662055208
+  }
+ ]
+}

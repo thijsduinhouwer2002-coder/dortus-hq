@@ -231,3 +231,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
   6. Download all parts as one zip. It all runs in your browser, nothing is uploaded.
   7. Print a small test first: every printer is different.
   8. Free, no Blender needed: dortus.com/tools/split.
+- 7 dec 17:47 Vindbaar: klaar om te plaatsen: tak vindbaar-tools-split (#1056, keuring #1067). Tak vindbaar-tools-meten (#1079) bevat die al.
