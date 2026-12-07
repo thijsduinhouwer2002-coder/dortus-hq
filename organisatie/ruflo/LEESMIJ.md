@@ -1,0 +1,22 @@
+# Ruflo bij Dortus (aan sinds ma 7 dec 13:45, Thijs: "zet ruflo gewoon aan voor alles, met volle toegang")
+
+Ruflo (ruflo@3.84.0, vastgezet: 3.84.1 heeft een kapotte server) is een laag bovenop Claude Code: agents, een swarm, hooks die leren, en een gedeeld geheugen.
+
+## Wat elke agent doet
+1. **Begin:** `bash organisatie/ruflo/start.sh "<je taak in een paar woorden>"`. Leest het gedeelde geheugen (`geheugen.json`) in en toont de lessen die bij je taak passen. Gebruik ze.
+2. **Tijdens:** valt je werk in delen uiteen (bijvoorbeeld tekst, beeld en test), gebruik dan de Ruflo-agents in `.claude/agents/` met de Agent-tool, of `npx -y ruflo@3.84.0 swarm init` en `npx -y ruflo@3.84.0 hooks route --task "<deel>"` om te kiezen welke agent. Is de Ruflo-server er in je sessie (tools die met `mcp__claude-flow__` beginnen), dan mag je die ook gebruiken.
+3. **Eind:** `bash organisatie/ruflo/eind.sh "<één les die de volgende run tijd scheelt>" <jouw label>`. Schrijft je les in `geheugen.json`; commit dat bestand mee in je ene commit.
+4. **Meten:** één regel "Ruflo: ..." in je eindreactie onder het issue: wat leverde het op (een les die tijd scheelde, een agent die hielp) of "niets".
+
+## Wat vaststaat (getest door de hoofdchat, 7 dec 13:40)
+- Het geheugen werkt over runs heen: een verse kloon die `geheugen.json` inleest, vindt de juiste les terug (zoekterm "outreach mail met gratis code" gaf de outreach-les, score 0,78).
+- De Ruflo-server start met `.mcp.json` en geeft 400 tools (GEZIEN in een testsessie).
+- Niet getest: of de geplande agents de server zelf laden (ze klonen de repo pas tijdens de run). Daarom werken start.sh en eind.sh via de opdrachtregel, dat werkt altijd.
+
+## Grenzen (de repo is openbaar)
+- Geen aanmelding, account, telemetrie of cloud-servers van Ruflo (init draaide met `--no-global --no-signup --no-telemetry-prompt --no-skills-sh --no-plugin-install`, zonder `--cloud-mcp`).
+- Niets in het geheugen wat niet openbaar mag: geen persoonsgegevens, adressen, sleutels. `check.py` leest `geheugen.json` mee.
+- Onze CLAUDE.md en eigen hooks bleven staan (`--keep-risky-settings`).
+
+## Terugdraaien
+`.claude/` (Ruflo-agents, skills, helpers), `.claude-flow/`, de claude-flow-regel in `.mcp.json` en stap 3b in CLAUDE.md weghalen. Het geheugen blijft dan gewoon een tekstbestand.

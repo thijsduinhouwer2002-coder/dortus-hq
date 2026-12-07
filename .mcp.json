@@ -3,7 +3,21 @@
     "context7": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"],
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "env": {}
+    },
+    "claude-flow": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "ruflo@3.84.0",
+        "mcp",
+        "start"
+      ],
       "env": {}
     }
   }

@@ -1,0 +1,85 @@
+{
+  "schema": "ruflo-memory-export/v1.1",
+  "exportedAt": "2026-12-07T12:42:07.690Z",
+  "namespace": "dortus",
+  "count": 7,
+  "entries": [
+    {
+      "key": "les-start-7",
+      "namespace": "dortus",
+      "value": "Blender Extensions: een versie die al geupload is geeft \"already uploaded\", dat betekent dat de upload gelukt is.",
+      "tags": [],
+      "createdAt": 1796647323725,
+      "updatedAt": 1796647323725,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 113
+    },
+    {
+      "key": "les-start-6",
+      "namespace": "dortus",
+      "value": "Gratis outreach-codes worden ingewisseld (7 dec, via Telegram): persoonlijke mails met eigen werk en link werken.",
+      "tags": [],
+      "createdAt": 1796647321463,
+      "updatedAt": 1796647321463,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 113
+    },
+    {
+      "key": "les-start-5",
+      "namespace": "dortus",
+      "value": "MakerWorld eist echte printfoto's en Thingiverse heeft een AI-regel: daar niets plaatsen.",
+      "tags": [],
+      "createdAt": 1796647319370,
+      "updatedAt": 1796647319370,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 89
+    },
+    {
+      "key": "les-start-4",
+      "namespace": "dortus",
+      "value": "Uploads via Chrome gaan tot ongeveer 3,8 MB per keer: grote STL als 3MF of in delen.",
+      "tags": [],
+      "createdAt": 1796647317454,
+      "updatedAt": 1796647317454,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 84
+    },
+    {
+      "key": "les-start-3",
+      "namespace": "dortus",
+      "value": "Jinxxy: hooguit 4 tags, geen streepjes in tags, en het neemt geen zips aan als download.",
+      "tags": [],
+      "createdAt": 1796647315611,
+      "updatedAt": 1796647315611,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 88
+    },
+    {
+      "key": "les-start-2",
+      "namespace": "dortus",
+      "value": "Printables splitst tags op spaties: geef losse woorden, geen woorden met streepjes.",
+      "tags": [],
+      "createdAt": 1796647313544,
+      "updatedAt": 1796647313544,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 83
+    },
+    {
+      "key": "les-start-1",
+      "namespace": "dortus",
+      "value": "Webpagina's lees je met curl in Bash, nooit met WebFetch: WebFetch vraagt Thijs om toestemming en dan staat alles stil.",
+      "tags": [],
+      "createdAt": 1796647311378,
+      "updatedAt": 1796647311378,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 119
+    }
+  ]
+}
