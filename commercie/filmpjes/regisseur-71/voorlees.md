@@ -31,7 +31,7 @@ WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (ee
 16. Joints only work if they fit your printer, so there's a fit test strip.
 17. Click Fit test: hinge. You get a small strip with five hinges, from 0.10 to 0.30 millimeters clearance, each with its number on top.
 18. Print the Fit test strip first: every printer is different.
-19. The number that moves smoothly and still holds its pose is your clearance. Set it here, under Clearance.
+19. The number that moves smoothly and still holds its pose is your clearance. Set it here, under Clearance. Then hide the strip with the eye icon, so it's out of the way.
 
 **Make it watertight**
 20. Now click the body of the avatar.
@@ -46,7 +46,7 @@ WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (ee
 27. It takes a little while.
 28. Done: 8 joints, in 9 parts.
 29. The list shows every joint, what kind it is, and how far it bends.
-30. A joint that doesn't fit is skipped, and Pro tells you why. Here it's the neck: the cut would lose part of the model, so you can place that one by hand.
+30. A joint that doesn't fit is skipped, and Pro tells you why. Here it's the neck: Pro finds no clean spot for a ball, because the neck is short or sits inside the head. You can place that one by hand.
 
 **How far every joint bends**
 31. Click a part to see its joint. This is the left knee, a hinge.
@@ -86,3 +86,5 @@ WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (ee
 | 37, 38 | paneel stap 3: Export STL of 3MF; `exporteer.py`: "every visible joint part as an STL or 3MF file in millimeters" |
 | 39 | live pagina: "$19 once, all Pro 1.x updates included"; plakkaart 1.2.16: "Blender 4.2 or newer" |
 | 40 | live pagina: "No Blender? We make the kit for you ($29), from an avatar you made yourself in VRoid Studio"; regisseur-69 (live kitpagina): "We don't print or ship anything: you get the files" |
+
+| 19 (eind), 30 | GEZIEN opname 10 en 12 (ma 7 dec, Blender met venster): oogje van de collectie Fit test in de outliner; Pro zegt "Skipped: Neck (no clean spot for a neck ball (the neck is short or sits inside the head), place it by hand)", 734 losse stukjes. Zonder venster gaf hij eerder een andere reden; de film volgt wat in beeld staat. |

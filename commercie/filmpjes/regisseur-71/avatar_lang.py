@@ -608,10 +608,21 @@ def opzet():
     yield 0.8
     _, gebied = gebied_3d()
     gebied.spaces.active.show_region_ui = False   # de gebruiker drukt straks zelf op N
-    zet_weergave(Quaternion((0, 0, 1), math.radians(20)) @ Quaternion((1, 0, 0), math.radians(78)),
+    zet_weergave(Quaternion((0, 0, 1), math.radians(200)) @ Quaternion((1, 0, 0), math.radians(78)),
                  Vector((0, 0, 0.8)), 4.2)
     yield 0.4
     film["metingen"]["weergave"] = rect("WINDOW")
+
+
+def paar(naam):
+    a = b = None
+    for o in bpy.context.scene.objects:
+        if o.get("cj_figuur") and o.get("cj_naam") == naam:
+            if o.get("cj_deel") == "A":
+                a = o
+            elif o.get("cj_deel") == "B":
+                b = o
+    return a, b
 
 
 def figuur_lijst():
@@ -744,6 +755,178 @@ def verloop():
     yield 0.8
     if klaar_bij("schaal"):
         return
+    # ---------------------------------------------------------- HOOFDSTUK fit test: N, tab Click Joints, Fit test: hinge
+    yield from op(15, 0.2)
+    yield from naar(midden_x + 120, w[1] + int(w[3] * 0.5), 0.35)
+    yield 0.15
+    xtoets("n")
+    yield 0.6
+    teken()
+    yield from sleep_zijbalk(PANEEL)
+    teken()
+    t = tab_click_cuts()
+    if t:
+        yield from naar(t[0], t[1], 0.45)
+        yield 0.12
+        klik()
+        deel("tab Click Joints")
+        yield 0.5
+    for _ in range(4):
+        teken()
+        if tabblad():
+            break
+        film["vangnet"].append("tabblad")
+        yield 0.4
+    if klaar_bij("tab"):
+        return
+    yield from op(17, 0.0)
+    voor = len(bpy.context.scene.objects)
+    yield from druk("Fit test: hinge", vak=rect("UI"), scrol=10)
+    yield 0.6
+    if len(bpy.context.scene.objects) <= voor:
+        film["vangnet"].append("fit test")
+        bpy.ops.click_joints.testkaart(soort="SCHARNIER")
+    film["metingen"]["fittest_nieuw"] = len(bpy.context.scene.objects) - voor
+    yield 0.8
+    # strook staat achter alles in +Y; wij kijken van voren, dus hij staat voor de benen: oogje uit in de outliner
+    yield from op(19, 1.5)
+    o_r = outliner_rect()
+    q = yield from wacht_ocr("Fit test", o_r, keer=6)
+    if q:
+        yield from naar(o_r[0] + o_r[2] - 52, q[1], 0.5)
+        yield 0.12
+        klik()
+        deel("strook verborgen")
+    yield 0.4
+    lc = bpy.context.view_layer.layer_collection.children.get("Fit test")
+    if lc is not None and not lc.hide_viewport:
+        film["vangnet"].append("strook verbergen")
+        lc.hide_viewport = True
+    if klaar_bij("fittest"):
+        return
+    # ---------------------------------------------------------- HOOFDSTUK watertight: body klikken, Check mesh, Make watertight
+    yield from op(20, 0.2)
+    body = bpy.data.objects["Body"]
+    yield from kies(body)
+    deel("body gekozen")
+    yield 0.8
+    yield from op(22, 0.0)
+    yield from druk("Check mesh", vak=rect("UI"), scrol=-10)
+    yield 0.8
+    voor = {o.name for o in bpy.context.scene.objects}
+    yield from druk("Make watertight", vak=rect("UI"), scrol=-10)
+    yield 0.6
+    nieuw = [o.name for o in bpy.context.scene.objects if o.name not in voor]
+    if not nieuw:
+        film["vangnet"].append("watertight")
+        bpy.ops.click_joints.maak_gesloten()
+        nieuw = [o.name for o in bpy.context.scene.objects if o.name not in voor]
+    film["metingen"]["gesloten"] = nieuw
+    yield 0.8
+    if klaar_bij("watertight"):
+        return
+    # ---------------------------------------------------------- HOOFDSTUK figuur: Figure from rig
+    yield from op(25, 0.3)
+    yield from druk("Figure from rig", vak=rect("UI"), scrol=10)
+    yield 0.6
+    lijst = figuur_lijst()
+    if not lijst:
+        film["vangnet"].append("figuur")
+        bpy.ops.click_joints.figuur_uit_rig()
+        lijst = figuur_lijst()
+    film["metingen"]["gewrichten"] = lijst
+    yield 1.0
+    if klaar_bij("figuur"):
+        return
+    # ---------------------------------------------------------- HOOFDSTUK buigen: linkerknie, Bend tot de stop en rood
+    yield from op(31, 0.0)
+    wm = bpy.context.window_manager
+    a, b = paar("Left knee")
+    stop = float(a["cj_bereik_graden"]) if a is not None else 135.0
+    film["metingen"]["knie_stop"] = stop
+    if b is not None:
+        ps = [b.matrix_world @ v.co for v in b.data.vertices]
+        zmin = min(q_.z for q_ in ps)   # eerst los uitrekenen: binnen de lijst was het n² (op11 hing hier)
+        ps = [p_ for p_ in ps if p_.z > zmin + 0.35 * b.dimensions.z]   # boven de voet
+        mid = Vector(tuple(sorted(p_[i] for p_ in ps)[len(ps) // 2] for i in range(3)))
+        pt = scherm_punt(tuple(mid))
+        if pt:
+            yield from naar(pt[0], pt[1], 0.45)
+            yield 0.12
+            klik()
+            deel("onderbeen")
+        yield 0.3
+        if bpy.context.view_layer.objects.active is not b:
+            film["vangnet"].append("onderbeen")
+            for o in bpy.context.selected_objects:
+                o.select_set(False)
+            b.select_set(True)
+            bpy.context.view_layer.objects.active = b
+        yield 0.6
+        yield from op(32, 0.3)
+        schuif = yield from knop("Bend", vak=rect("UI"), scrol=10, niet="up")
+        film["metingen"]["bend_ocr"] = schuif
+        gesleept = False
+        if schuif:
+            ui = rect("UI")
+            sx = schuif[0] - 28
+            yield from naar(sx, schuif[1], 0.4)
+            yield 0.1
+            xknop(1, True)
+            film["kliks"].append(tijd())
+            x = sx
+            for doel in (stop - 0.5, stop + 15.0):
+                k = 0
+                while float(wm.cj_scharnier_pose) < doel and k < 90:
+                    st = 1 if (doel < stop and float(wm.cj_scharnier_pose) > doel - 8.0) else 9
+                    x = min(ui[0] + ui[2] + 400, x + st)
+                    xzet(x, schuif[1])
+                    k += 1
+                    yield 1.0 / FPS
+                if doel < stop:
+                    film["metingen"]["knie_bij_stop"] = round(float(wm.cj_scharnier_pose), 1)
+                    yield from op(33, 0.0)
+                    yield 0.6
+            film["metingen"]["knie_rood"] = round(float(wm.cj_scharnier_pose), 1)
+            deel("knie rood")
+            yield 1.4
+            k = 0
+            while float(wm.cj_scharnier_pose) > 0.5 and k < 60:
+                x -= 14
+                xzet(x, schuif[1])
+                k += 1
+                yield 1.0 / FPS
+            xknop(1, False)
+            gesleept = film["metingen"]["knie_rood"] > stop
+        if not gesleept:
+            film["vangnet"].append("knie")
+    yield 0.6
+    if klaar_bij("knie"):
+        return
+    # ---------------------------------------------------------- Exploded view
+    yield from op(36, 0.0)
+    inst = bpy.context.scene.click_joints
+    yield from druk("Exploded view", vak=rect("UI"), scrol=10)
+    yield 0.6
+    if not inst.uit_elkaar:
+        film["vangnet"].append("exploded")
+        inst.uit_elkaar = True
+    yield from naar(midden_x + 200, w[1] + int(w[3] * 0.6), 0.5)
+    yield from sleep_middel(220, 0, 2.4)
+    yield 0.8
+    if klaar_bij("exploded"):
+        return
+    # ---------------------------------------------------------- HOOFDSTUK export
+    yield from op(37, 0.2)
+    vroid = os.path.dirname(bpy.data.filepath)
+    voor = set(os.listdir(vroid))
+    yield from druk(f"Export {inst.formaat}", vak=rect("UI"), scrol=10)
+    yield 1.0
+    nieuw = sorted(set(os.listdir(vroid)) - voor)
+    if not nieuw:
+        film["vangnet"].append("export")
+    film["metingen"]["export_nieuw"] = nieuw
+    yield 1.5
     deel("eind")
 
 

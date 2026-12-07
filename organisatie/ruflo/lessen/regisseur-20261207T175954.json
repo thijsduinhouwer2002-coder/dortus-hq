@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261207T175954",
+   "namespace": "dortus",
+   "value": "Blender-opname avatar_lang.py: reken min/max buiten een list comprehension uit (n² op 50k hoekpunten hing de opname); Pro-paneel met venster: Figure from rig duurt minuten onder Xvfb maar kost 0 s film; OCR op 'Bend' met niet='up' tegen 'bends up to'",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796666394993,
+   "updatedAt": 1796666394993
+  }
+ ]
+}

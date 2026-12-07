@@ -17,8 +17,16 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
   - Pro noemt de figuur na S 0.2 319,6 mm; paneel: Body, Face en Hair001 op dezelfde rig.
 - Met venster (opname 6 en 7): File > Import > glTF 2.0 met de echte muis, bestand gekozen, "Bones & Skin" open (eerste klik klapt hem niet open, tweede wel; staat als poging in film.json), Bone Dir op Temperance, Import, avatar in beeld in eigen kleuren, S 0.2 Enter. Ctrl A-menu opende, maar de OCR koos een woord buiten het menu (vangnet "toepassen"): nu zoekt hij alleen rond de muis. Opname 8 (18:00): Ctrl A > All Transforms echt geklikt, schaal toegepast, vangnet alleen de eerste Bones-klik; 545 beelden, 30/1. Home kaderde camera en lamp mee (avatar een stipje): nu numpad . (View Selected), nog niet getoetst.
 
+## Proeven ma 7 dec avond (GEZIEN, Regisseur 18:20 tot 19:00)
+- Kijkrichting 200 graden: eerst stond ze met de rug naar ons (VRM kijkt naar +Y). Numpad . kadert haar nu (opname 9).
+- Opname 10 (`film-opname10.json`, tot Figure from rig): 1067 beelden, 30/1. Alles met echte kliks, vangnet alleen de eerste Bones-klik: N, tab Click Joints (OCR op de gedraaide tabstrook), Fit test: hinge (10 nieuwe delen), Body geklikt, Check mesh, Make watertight (Body_gesloten), Figure from rig: 8 gewrichten (ellebogen en knieën Hinge 0–135°, schouders Ball ±20°, heupen Hinge 0–60°).
+- Met venster zegt Pro bij de nek: "no clean spot for a neck ball (the neck is short or sits inside the head)" en 734 losse stukjes (zonder venster eerder een andere reden). Zin 30 is daarop aangepast; zin 19 zegt nu ook dat je de strook met het oogje verbergt.
+- Opname 12 (`film-opname12.json`, alles): 1685 beelden, 30/1. Na Figure from rig ging het mis: vangnet strook verbergen (OCR vond "Fit test" in de outliner niet), onderbeen, knie (Bend bleef 0,0: de sleep begon naast de schuif), exploded, export (geen bestand). Opname 11 hing: n² in de lijst boven de voet, opgelost.
+- Zijbalk slepen naar 440 lukt niet (blijft 362) en kost ±9 s film: weghalen of anders slepen.
+- De strook staat voor haar benen (Pro zet hem achter alles in +Y, wij kijken van +Y).
+
 ## Nog te doen (volgende runs)
-1. Proef tot "schaal" zonder vangnet, dan het Pro-deel in `verloop()`: N en tab Click Joints, Fit test: hinge, body klikken, Check mesh, Make watertight, Figure from rig, lijst lezen, linkerknie klikken en Bend slepen tot de stop en rood voorbij, heup, Exploded view, Export STL (exportmap in een eigen map).
+1. Pro-deel na Figure from rig repareren: Bend-schuif (sleep vanaf het linkerdeel van de rij "Bend 0.00", y uit OCR), oogje strook (x van het oogje uit de outliner-rij), Exploded view en Export STL (knop staat onder in het paneel: scrollen); avatar groter in beeld (dichterbij zoomen na numpad .). Was: het Pro-deel in `verloop()`: N en tab Click Joints, Fit test: hinge, body klikken, Check mesh, Make watertight, Figure from rig, lijst lezen, linkerknie klikken en Bend slepen tot de stop en rood voorbij, heup, Exploded view, Export STL (exportmap in een eigen map).
 2. Volledige proef zonder vangnet, minstens 10 beelden zelf bekijken, dan voorleestekst onderaan `berichten/hoofdchat.md` als `regisseur-71/lang-elevenlabs.mp3`.
 3. Workflow `regisseur-71.yml` (zoals regisseur-32: Kokoro-proef, dan vanzelf op de mp3), thumbnail met `thumb.py` uit een echt beeld, blinde test, titel en beschrijving met hoofdstukken en `https://dortus.com/avatar/?utm_source=youtube&utm_medium=avatar&utm_campaign=lang-vroid`, keuring Daan.
 

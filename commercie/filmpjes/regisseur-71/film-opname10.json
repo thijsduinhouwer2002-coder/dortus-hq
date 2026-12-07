@@ -1,0 +1,74 @@
+{
+ "fps": 30,
+ "delen": {
+  "start": 0.0,
+  "menu File": 2.333,
+  "klik glTF": 3.833,
+  "bestand gekozen": 5.367,
+  "bones open": 7.533,
+  "temperance": 9.333,
+  "klik import": 10.633,
+  "geimporteerd": 11.167,
+  "geschaald": 15.333,
+  "toegepast": 16.6,
+  "home": 17.367,
+  "tab Click Joints": 26.633,
+  "knop Fit test: hinge": 27.533,
+  "body gekozen": 29.667,
+  "knop Check mesh": 31.033,
+  "knop Make watertight": 32.167,
+  "knop Figure from rig": 33.967,
+  "stop": 35.567
+ },
+ "kliks": [
+  2.333,
+  3.833,
+  5.367,
+  6.4,
+  7.033,
+  8.367,
+  9.333,
+  10.633,
+  16.6,
+  26.633,
+  27.533,
+  29.533,
+  31.033,
+  32.167,
+  33.967
+ ],
+ "metingen": {
+  "weergave": [
+   74,
+   96,
+   1502,
+   880
+  ],
+  "bones_poging": 1,
+  "bone_dir": [
+   1702,
+   537
+  ],
+  "bone_dir_rig": "OCTAHEDRAL",
+  "body_m": 1.598,
+  "fittest_nieuw": 10,
+  "gesloten": [
+   "Body_gesloten"
+  ],
+  "gewrichten": [
+   "Left elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Right elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Left knee \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Right knee \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+   "Left shoulder \u00b7 Ball \u00b7 \u00b120\u00b0 \u00b7 preset",
+   "Right shoulder \u00b7 Ball \u00b7 \u00b120\u00b0 \u00b7 preset",
+   "Left hip \u00b7 Hinge \u00b7 0\u201360\u00b0 \u00b7 preset",
+   "Right hip \u00b7 Hinge \u00b7 0\u201360\u00b0 \u00b7 preset"
+  ]
+ },
+ "vangnet": [
+  "bones poging 0"
+ ],
+ "echt": true,
+ "laat": []
+}
