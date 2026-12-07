@@ -14,11 +14,14 @@ DIEP = (30, 20, 40)
 # stukken uit de ruwe opname (van, tot, snelheid, crop-x). Tijden GEZIEN (beelden zelf bekeken): klik Figure from rig 2,75;
 # delen in kleur tot 7,4; knie tot de stop en rood voorbij 7,6 tot 16,3; vanaf 17,0 paneel weg, 3D-venster op volle breedte,
 # avatar in kleur en pose tot 20,63. Tot 16,3 staat de figuur links (venster x 0 tot 687), daarna in het midden.
-HOUD = 1.2                      # opening: de avatar al in pose (laatste beeld), vastgehouden
-STUK = [(1.9, 7.4, 1.5, 0), (7.6, 16.3, 2.0, 0), (17.0, 20.63, 1.0, 197)]
-CW, CH, CY = 687, 1000, 520     # uitsnede uit de ruwe 1080x1920
-VW, VH, VX, VY = 700, 1020, 1160, 30
-duur = [(b - a) / s for a, b, s, _ in STUK]
+HOUD = 1.2                      # opening: de figuur van voren in gekleurde printdelen (beeld 6,1), vastgehouden
+# nakeuring Daan (#1117): venster groter (960 breed), per stuk een eigen uitsnede (crop-y). Stuk 2 stopt boven y 1150, want het
+# rode label van de add-on ligt in de opname zelf over het witte label heen ("5° past limit"); dat deel laten we weg.
+# Stuk 3 begint pas op 19,2 (net voor de figuur gaat poseren), zodat "Pose it" niet oplicht bij een T-pose.
+STUK = [(1.9, 7.4, 1.5, 0, 610), (7.6, 16.3, 2.0, 0, 405), (19.2, 20.63, 1.0, 197, 620)]
+CW, CH = 687, 744               # uitsnede uit de ruwe 1080x1920 (schaal 1,4)
+VW, VH, VX, VY = 960, 1040, 930, 20
+duur = [(b - a) / s for a, b, s, _, _ in STUK]
 t1 = HOUD + duur[0]; t2 = t1 + duur[1]; TOT = t2 + duur[2]
 STAP = [("Figure from rig", "one click: joints from your rig"),
         ("Check the bend", "the knee stops at 135°, red past it"),
@@ -31,12 +34,12 @@ def bord(actief, naam):
     d.text((L, 92), "CLICK JOINTS PRO  ·  BLENDER ADD-ON", font=F('SemiBold', 26), fill=ZACHT, anchor='lm')
     d.text((L, 200), "Your avatar as a", font=F('ExtraBold', 84), fill=CREME, anchor='ls')
     d.text((L, 300), "poseable figure.", font=F('ExtraBold', 84), fill=GOUD, anchor='ls')
-    d.text((L, 370), "Turns a rigged character into printable parts", font=F('Medium', 34), fill=ZACHT, anchor='ls')
-    d.text((L, 416), "with ball joints and hinges at every bend.", font=F('Medium', 34), fill=ZACHT, anchor='ls')
+    d.text((L, 370), "Turns a rigged character into printable parts", font=F('Medium', 30), fill=ZACHT, anchor='ls')
+    d.text((L, 416), "with ball joints and hinges at every bend.", font=F('Medium', 30), fill=ZACHT, anchor='ls')
     y = 520
     for i, (kop, regel) in enumerate(STAP):
         aan = i == actief
-        if aan: d.rounded_rectangle((L - 24, y - 20, 1080, y + 118), 26, fill=GOUD)
+        if aan: d.rounded_rectangle((L - 24, y - 20, VX - 44, y + 118), 26, fill=GOUD)
         d.ellipse((L, y + 8, L + 72, y + 80), fill=DONKER if aan else (70, 52, 86))
         d.text((L + 36, y + 44), str(i + 1), font=F('ExtraBold', 40), fill=GOUD if aan else VOETK, anchor='mm')
         d.text((L + 104, y + 36), kop, font=F('ExtraBold', 46), fill=DONKER if aan else CREME, anchor='lm')
@@ -55,13 +58,13 @@ inp = []
 for i in range(4): inp += ['-loop', '1', '-framerate', '30', '-t', f'{TOT:.3f}', '-i', f'{TMP}/bord{i}.png']
 inp += ['-loop', '1', '-framerate', '30', '-t', f'{TOT:.3f}', '-i', f'{TMP}/masker.png']
 fl = ''; delen = []
-def knip(j, a, b, s, cx, extra=''):
+def knip(j, a, b, s, cx, cy, extra=''):
     global inp
     inp += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', RAUW]
-    return (f"[{4 + j + 1}:v]setpts=(PTS-STARTPTS)/{s},fps=30,crop={CW}:{CH}:{cx}:{CY},"
+    return (f"[{4 + j + 1}:v]setpts=(PTS-STARTPTS)/{s},fps=30,crop={CW}:{CH}:{cx}:{cy},"
             f"scale={VW}:{VH}:flags=lanczos{extra},format=yuv420p,setsar=1[s{j}];")
-fl += knip(0, 20.55, 20.63, 1.0, 197, f',tpad=stop_mode=clone:stop_duration={HOUD},trim=duration={HOUD}'); delen.append('[s0]')
-for j, (a, b, s, cx) in enumerate(STUK, 1): fl += knip(j, a, b, s, cx); delen.append(f'[s{j}]')
+fl += knip(0, 6.10, 6.18, 1.0, 0, 610, f',tpad=stop_mode=clone:stop_duration={HOUD},trim=duration={HOUD}'); delen.append('[s0]')
+for j, (a, b, s, cx, cy) in enumerate(STUK, 1): fl += knip(j, a, b, s, cx, cy); delen.append(f'[s{j}]')
 fl += f"{''.join(delen)}concat=n={len(delen)}:v=1:a=0,format=rgba[v];[4:v]format=gray[mk];[v][mk]alphamerge[vr];"
 fl += f"[1:v][2:v]overlay=0:0:enable='between(t,{t1},{t2})'[b1];[b1][3:v]overlay=0:0:enable='gte(t,{t2})'[b2];"
 fl += f"[b2][0:v]overlay=0:0:enable='lt(t,{HOUD})'[b3];[b3][vr]overlay={VX}:{VY}:shortest=1[uit]"

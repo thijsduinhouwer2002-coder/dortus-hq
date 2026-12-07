@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-beeldmaker-20261207T214442",
+   "namespace": "dortus",
+   "value": "ffmpeg film-cover uit een Blender-schermopname: geef elk stuk een eigen crop (x, y, breedte) en schaal naar één vast venster; zo kun je kapotte labels in de opname zelf wegsnijden en het model per shot groot zetten zonder nieuwe opname",
+   "tags": [
+    "beeldmaker"
+   ],
+   "createdAt": 1796679882158,
+   "updatedAt": 1796679882158
+  }
+ ]
+}

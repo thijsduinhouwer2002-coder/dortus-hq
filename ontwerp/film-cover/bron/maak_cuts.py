@@ -15,10 +15,11 @@ DIEP = (30, 20, 40)
 # paard gekozen 25,8, Split to fit 29,8, stukken in kleur tot 43; Check 87,4, alles groen 89,7, Exploded view 95,3, Export parts 100,4.
 HOUD = 1.2                      # opening: de stukken in kleur (beeld 34,0), vastgehouden
 OPEN = 34.0
-STUK = [(9.0, 16.5, 3.0, 110), (25.0, 33.0, 1.6, 110), (89.5, 100.5, 2.5, 110)]
-CW, CH, CY = 1020, 850, 110     # uitsnede uit de ruwe 1920x1080: alleen het 3D-venster
-VW, VH, VX, VY = 1056, 880, 808, 100
-duur = [(b - a) / s for a, b, s, _ in STUK]
+# nakeuring Daan (#1117): paard groter (schaal 1,33 in plaats van 1,04), per stuk een eigen uitsnede rond het paard (crop-x, crop-y, en voor stuk 1 een bredere uitsnede, want daar draait het beeld en steekt de manen boven uit).
+STUK = [(9.0, 16.5, 3.0, 380, 70, 860), (25.0, 33.0, 1.6, 180, 160), (89.5, 100.5, 2.5, 250, 170)]
+CW, CH = 812, 782               # uitsnede uit de ruwe 1920x1080: alleen het 3D-venster
+VW, VH, VX, VY = 1080, 1040, 820, 20
+duur = [(b - a) / s for a, b, s, *_ in STUK]
 t1 = HOUD + duur[0]; t2 = t1 + duur[1]; TOT = t2 + duur[2]
 STAP = [("Too big?", "it sticks out of your printer bed"),
         ("Split to fit", "one click: parts with pins and holes"),
@@ -42,7 +43,7 @@ def bord(actief, naam):
         d.text((L + 104, y + 36), kop, font=F('ExtraBold', 42), fill=DONKER if aan else CREME, anchor='lm')
         d.text((L + 104, y + 86), regel, font=F('Medium', 27), fill=DONKER if aan else VOETK, anchor='lm')
         y += 160
-    d.text((L, 1036), "Real Blender recording, sped up. Horse Statue 01, Poly Haven (CC0).", font=F('Medium', 22), fill=VOETK, anchor='ls')
+    d.text((L, 1036), "Real Blender recording, sped up. Horse Statue 01, Poly Haven (CC0).", font=F('Medium', 19), fill=VOETK, anchor='ls')
     # lijst om het venster
     d.rounded_rectangle((VX - 10, VY - 10, VX + VW + 10, VY + VH + 10), 28, fill=GOUD)
     im.save(naam)
@@ -55,13 +56,13 @@ inp = []
 for i in range(4): inp += ['-loop', '1', '-framerate', '30', '-t', f'{TOT:.3f}', '-i', f'{TMP}/bord{i}.png']
 inp += ['-loop', '1', '-framerate', '30', '-t', f'{TOT:.3f}', '-i', f'{TMP}/masker.png']
 fl = ''; delen = []
-def knip(j, a, b, s, cx, extra=''):
+def knip(j, a, b, s, cx, cy, cw=CW, extra=''):
     global inp
     inp += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', RAUW]
-    return (f"[{4 + j + 1}:v]setpts=(PTS-STARTPTS)/{s},fps=30,crop={CW}:{CH}:{cx}:{CY},"
+    return (f"[{4 + j + 1}:v]setpts=(PTS-STARTPTS)/{s},fps=30,crop={cw}:{round(cw * CH / CW)}:{cx}:{cy},"
             f"scale={VW}:{VH}:flags=lanczos{extra},format=yuv420p,setsar=1[s{j}];")
-fl += knip(0, OPEN, OPEN + 0.08, 1.0, 110, f',tpad=stop_mode=clone:stop_duration={HOUD},trim=duration={HOUD}'); delen.append('[s0]')
-for j, (a, b, s, cx) in enumerate(STUK, 1): fl += knip(j, a, b, s, cx); delen.append(f'[s{j}]')
+fl += knip(0, OPEN, OPEN + 0.08, 1.0, 180, 160, CW, f',tpad=stop_mode=clone:stop_duration={HOUD},trim=duration={HOUD}'); delen.append('[s0]')
+for j, (a, b, s, cx, cy, *w) in enumerate(STUK, 1): fl += knip(j, a, b, s, cx, cy, *w); delen.append(f'[s{j}]')
 fl += f"{''.join(delen)}concat=n={len(delen)}:v=1:a=0,format=rgba[v];[4:v]format=gray[mk];[v][mk]alphamerge[vr];"
 fl += f"[1:v][2:v]overlay=0:0:enable='between(t,{t1},{t2})'[b1];[b1][3:v]overlay=0:0:enable='gte(t,{t2})'[b2];"
 fl += f"[b2][0:v]overlay=0:0:enable='lt(t,{HOUD})'[b3];[b3][vr]overlay={VX}:{VY}:shortest=1[uit]"

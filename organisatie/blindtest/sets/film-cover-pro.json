@@ -1,0 +1,24 @@
+{
+  "titel": "Film-cover Click Joints Pro (#1115), nakeuring: eerste beeld van de stille lus (figuur van voren in gekleurde printdelen met gewrichten, groot venster, drie stappen) tegen de huidige eerste cover op Gumroad en twee concurrenten.",
+  "rol": "You made your own avatar in VRoid Studio or you design characters in Blender, and you want a small figure of it that you can pose and 3D print. You are browsing Gumroad for a Blender add-on that turns your rigged character into printable parts with joints. You are now looking at the first image of each product page.",
+  "ons": [
+    {
+      "naam": "Film-cover Pro, eerste beeld",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/film-cover/beelden/pro-cover-eerste-1920x1080.jpg?r=1115b"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Huidige eerste cover Click Joints Pro op Gumroad (ter vergelijking)",
+      "url": "https://public-files.gumroad.com/prqf8sodszztd6b88mdixfnjqkdr"
+    },
+    {
+      "naam": "Cleave (Superhive hoofdbeeld)",
+      "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"
+    },
+    {
+      "naam": "CatPin (galerij: More tools 1.0.7)",
+      "url": "https://assets.superhivemarket.com/store/productimage/1338008/image/xlarge-057298506b83164a27600ce01597a458.png"
+    }
+  ]
+}
