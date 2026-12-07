@@ -41,7 +41,7 @@ jobs:
       - name: Systeempakketten (apt-snel)
         uses: ./.github/actions/apt-snel
         with:
-          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip ffmpeg tesseract-ocr x11-xserver-utils xdotool dmz-cursor-theme
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip ffmpeg tesseract-ocr x11-xserver-utils x11-utils imagemagick xdotool dmz-cursor-theme
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -85,6 +85,8 @@ jobs:
           bash $MAP/../regisseur-67/neem_op.sh $OPN
           grep -E "KORT|Traceback" /tmp/opname67.log | tail -40 || true
           [ -s $OPN/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+          # proef 7 dec 12:05 gaf 0 beelden (ImageMagick 'import' ontbrak) en toch een lege montage: nu meteen stoppen
+          python3 -c "import json,sys; n=json.load(open('$OPN/film.json')).get('n',0); print('beelden', n); sys.exit(0 if n>0 else 1)" || { mkdir -p /tmp/klaar; gzip -9c /tmp/opname67.log > /tmp/klaar/opname.log.gz; echo "FOUT: 0 beelden"; exit 1; }
           mkdir -p /tmp/klaar && gzip -9c /tmp/opname67.log > /tmp/klaar/opname.log.gz
       - name: Montage
         run: |
