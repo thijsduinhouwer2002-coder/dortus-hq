@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (main)
 GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47819415116, commit 3a3b51c0ba6fd113587d2c0c0a71026a867b0095, commitdatum 1796646119, 2026-12-07T12:51:54Z
+Referentie: referentie uit run 47829342031, commit 25746f0966388a0a993578713ffbdfbc8ea86e7b, commitdatum 1796649576, 2026-12-07T14:02:33Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
