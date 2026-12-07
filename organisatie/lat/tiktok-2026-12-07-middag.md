@@ -43,7 +43,7 @@ Kern: niet vertrouwen op "ik onthoud het", maar **automatisch** vastleggen en **
 - **Printdienst als sponsor:** JLC3DP en PCBway sponsoren makers met prints. Vraag om een gesponsorde print van onze kit: echte foto's zonder geld (bij issue #1059).
 - **Avatarmakers die al printten** (zoals @nemodingo) als testers voor de avatar-kit: issue Verspreider.
 
-## Deel 3: 16:14 tot 16:27 (klok gecheckt)
+## Deel 3: 16:14 tot 16:22 (klok gecheckt om 16:22)
 22. @layerlab (Snappy, Blender-add-on die knipt tot het past, 2.768 volgers): zijn knipvideo met een helm in Blender haalde 137,2K weergaven, zijn andere video's 0,5K tot 30K (GEZIEN op zijn profiel). Precies onze Click Cuts-boodschap ("Model too big for your 3D printer?").
 23. @dortusstudio (ons account): 1 volger, 65 likes (GEZIEN 16:18). Ter vergelijking Snappy 2.768, Nikko 61,9K.
 24. Zoeken op "helmet too big for printer": 4 van de 8 bovenste video's zijn van Nikko (STLBuddy). Hij bezit dat onderwerp op TikTok.
