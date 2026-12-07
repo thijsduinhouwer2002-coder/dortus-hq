@@ -219,6 +219,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         if inst.formaat == "3MF":  # #729
             stap.prop(inst, "een_bestand")
         stap.prop(inst, "plat")
+        stap.prop(inst, "leesmij")
         rij = stap.split(factor=0.4)  # label in its own column: "フォルダー" was cut off (#901)
         rij.label(text=eigen("Folder"), translate=False)
         rij.prop(inst, "exportmap", text="")

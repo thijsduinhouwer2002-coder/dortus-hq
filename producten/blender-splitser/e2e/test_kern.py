@@ -269,6 +269,12 @@ def toets_export(naam, lijst):
                 stap(f"{naam}: 3MF {os.path.basename(pad)} in mm, maat gelijk",
                      d["delen"] and d["mm"] and d["driehoeken"] > 0 and all(abs(a - b) < 0.01 for a, b in zip(m, d["maat"])),
                      f"{d['driehoeken']} driehoeken, {[round(v, 2) for v in d['maat']]}")
+        # #1114: README.txt beside the parts, names every part file and the pin plates
+        lees = bpy.context.scene.get("sj_leesmij", "")
+        tekst = open(lees, encoding="utf-8").read() if lees and os.path.exists(lees) else ""
+        stap(f"{naam}: README.txt naast de {formaat}-bestanden met elk bestand en de link",
+             os.path.dirname(lees) == os.path.dirname(bestanden[0]) and "utm_source=readme" in tekst
+             and all(os.path.basename(b) in tekst for b in bestanden), tekst[:300])
 
 
 def model(naam, ob):

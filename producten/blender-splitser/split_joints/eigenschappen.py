@@ -91,6 +91,10 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
         name="One file, laid out on beds", description="Write one 3MF with every piece and pin plate laid out on "
         "the bed of your printer, with a next bed beside it when they do not all fit. Off: one 3MF per piece",
         default=True)
+    leesmij: BoolProperty(
+        name="Write README.txt", description="Write a README.txt next to the parts: which file is which part, "
+        "glue order, pins or magnets, clearance and printer. Handy when you share or sell the parts",
+        default=True)
     exportmap: StringProperty(
         name="Folder", description="Folder for the exported files. Empty: click_cuts folder next to the .blend",
         default="", subtype="DIR_PATH")

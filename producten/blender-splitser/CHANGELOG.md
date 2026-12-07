@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.19
+- New: Export now writes a README.txt next to your parts. It lists every part file in glue order with its size and the parts it joins, the pins (or magnet holes) and their size, the clearance and the printer you split for. Share or sell the parts and the person who prints them knows which file is which. Switch it off under More settings > Write README.txt.
+
 ## 1.1.18
 - New: Load web tool settings (More settings, step 1). Split a model with the free split tool on dortus.com first? Pick the zip it gave you (or the click_cuts_settings.json inside it) and Click Cuts fills in the same printer, bed, margin, clearance and pin size, and scales your model to the size you used there. Then press Split to fit and go on with engraved numbers, magnets and your own cuts. The file only holds those numbers, never the name of your model.
 - Good to know: the part count can differ from the web tool. Click Cuts plans one grid of straight cuts through the whole model, the web tool cuts part by part. Our example sword (1030 mm) gives 5 parts in both on a Bambu Lab A1. On an A1 mini the cross guard (237 mm) needs a cut along its width; in the grid that cut also runs down the blade, so Click Cuts makes 12 parts where the web tool makes 7.
