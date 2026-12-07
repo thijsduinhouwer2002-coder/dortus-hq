@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261207T202600",
+   "namespace": "dortus",
+   "value": "Wie een gratis code gebruikte staat in commercie/geplaatst.md (zoek 'gebruikt' en '1/1'); grep daar eerst voor je een vervolgmail schrijft, de foto-vraag-bundel dekt de meeste al",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796675160788,
+   "updatedAt": 1796675160788
+  }
+ ]
+}
