@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261207T153139",
+   "namespace": "dortus",
+   "value": "Webtool dortus.com/tools/split zonder lokale server schermen: Playwright page.route('http://site.test/**') levert bestanden uit de dortus-map, chromium met --use-gl=swiftshader voor three.js, CDN jsdelivr werkt; voorbeeldzwaard knippen duurt <1 min. Een achtergrond-http.server wordt geweigerd.",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796657499746,
+   "updatedAt": 1796657499746
+  }
+ ]
+}
