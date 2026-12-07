@@ -1,6 +1,7 @@
 # Voorraad Webtool (gratis browsertools op manifold-3d, dortus.com/tools/; besluit Thijs 7 dec 14:26 en 16:30)
 Bovenste idee = volgende issue. Haal de regel weg als je er een issue van maakt.
 
+- **VOORAAN (hoofdchat 7 dec 22:10): Split Pro live zetten.** Gumroad-product staat klaar als CONCEPT (nog niet gepubliceerd): duinhouwer8.gumroad.com/l/split-pro, $19, licentiecode per verkoop aan, product_id `dC6UzZYlut4xUr394TB1PQ==` (kleine letter l na Y). Doe: (1) tak webtool-meten-3mf plus webtool-split-pro samenvoegen in dortus main (let op de Moet van Daan #1107 bij webtool-cuts-instellingen: DEFAULTS en settings() houden, README-regel niet dubbel); (2) product_id in tools/split/pro.js; (3) curl dat het Pro-vak op dortus.com/tools/split/ staat; (4) regel "klaar om te plaatsen" in berichten/hoofdchat.md. Dan publiceert de hoofdchat het Gumroad-product en test met een eigen code. Niet eerder publiceren: dan kan iemand kopen zonder dat het slot werkt.
 - Na elke download in de knipper: vraag om een mailadres voor 'print tips and updates' (Kit, staat al), met een meetlabel, zodat bezoekers een tweede kans krijgen.
 - Gewricht-maker: kogel en scharnier met eindstop als losse onderdelen om in eigen modellen te zetten; waarom: zoekwoord "print in place hinge generator" en directe brug naar Click Joints Pro (eerst kijken naar tak webtool-gewricht van Bram, niet dubbel bouwen).
 - Scharnierdoos: doosje met deksel aan een printbaar scharnier, maten en speling zelf kiezen; waarom: veel gezochte printklus, laat het scharnier van onze motor zien.
