@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261207T181516",
+   "namespace": "dortus",
+   "value": "Schaaltool zonder WASM: schalen is rekenen op de driehoeken; een model doorgeven tussen tools zonder upload kan met IndexedDB (tools/split/handoff.js). Valkuil: toLocaleString met duizendtal-komma in een input type=number maakt het veld leeg, gebruik String(Math.round(v*100)/100).",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796667316291,
+   "updatedAt": 1796667316291
+  }
+ ]
+}
