@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T151432",
+   "namespace": "dortus",
+   "value": "TikTok 7 dec: STLBuddy (Nikko Industries, 61,9K volgers) is route C op grote schaal: 100+ browsertools, abonnementen 10 tot 32 dollar, en 3 tot 5 TikToks per dag van één tool in actie (telefoon op scherm). Echte prints in de hand gaan viraal; wij hebben geen printer.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796656472412,
+   "updatedAt": 1796656472412
+  }
+ ]
+}

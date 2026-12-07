@@ -27,6 +27,13 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Foto-vraag verder: mail 3, 18 en verder, 13 tot 16 via formulier, deel 2 en 3 (bundel-foto-vraag-2026-12-07.md). 4 op 10 dec, 6 op 11 dec.
 - Weekzet avatar-lijn: deadline di 8 dec, betaald via utm_medium=avatar nog 0.
 
+## Mislukte pogingen (niet opnieuw proberen)
+- Discord-vriendverzoek aan "xedthedead": naam bestaat niet meer (oude tag XedtheDead#1449); wacht op Rezillo.
+- TikTok-reacties lezen: schuifpuzzel (captcha); alleen beschrijving en beelden lukken.
+- Werklaptop-Chrome op Discord: pagina liep vast bij klikken (15:05); HP werkt wel.
+- Geneste `claude -p` in de hoofdchat: niet ingelogd, werkt hier niet (agents kunnen het wel).
+- Geplande taak aanmaken zonder expliciete ja van Thijs: geweigerd door de beveiliging.
+
 ## Valkuilen (zelf gemaakt vandaag, niet herhalen)
 - Ruflo-oordeel gegeven op een verslag zonder zelf te testen.
 - Een getal als feit opgeschreven dat een gok was ("15e code").
