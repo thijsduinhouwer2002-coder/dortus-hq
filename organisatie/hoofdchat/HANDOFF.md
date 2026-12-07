@@ -1,4 +1,4 @@
-# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 16:00)
+# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 17:05)
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
@@ -18,6 +18,11 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 ## Besloten 16:30 (Thijs: alle 4 ja)
 - Agents Webtool (:07) en Groei (:47) en Controleur (13:11, 21:11) draaien. Dagrapport eerst als concept in organisatie/hoofdchat/dagrapport-concept.md vóór 21:00, zodat de Controleur het om 21:11 nakijkt; versturen om 21:30.
 - Verse werkrondes: nog niet gebouwd (rondes hebben Chrome op de HP nodig); voorlopig HANDOFF.md plus hook plus Controleur.
+
+## Besloten 17:02 (Thijs: "ja maak die managers maar")
+- PM Click Joints (elk uur :13, trig_017n95tNejvBjR8ShzcZjijt): voedt bram, beeldmaker, regisseur met issues label click-joints-pro.
+- PM Click Cuts en webtools (elk uur :33, trig_01EL2Adx3qNbL7ogXwC5fmfW): voedt productbouwer, webtool, vindbaar met issues label click-cuts.
+- Label webtool bestond niet, aangemaakt 17:04. Eerste PM-runs nakijken: maken ze zinnige issues, geen dubbel werk?
 
 ## Open, wacht op Thijs
 - Printer kopen (advies Bambu Lab A1, 256 mm, €267,31 bij 123-3d.nl, DERDEN 7 dec): kopen en neerzetten doet Thijs.
