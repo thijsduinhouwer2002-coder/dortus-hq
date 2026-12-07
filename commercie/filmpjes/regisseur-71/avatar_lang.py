@@ -255,7 +255,7 @@ def lijkt(woord, doel):
     return difflib.SequenceMatcher(None, woord, doel).ratio() >= 0.72
 
 
-def ocr(tekst, vak=None, niet=None, laatste=False):
+def ocr(tekst, vak=None, niet=None, laatste=False, groot=1):
     """Plek (x, y) op het X-scherm van `tekst` volgens tesseract (zoals regisseur-27), of None."""
     import numpy as np
     s = K["sct"] or mss.mss()
@@ -263,6 +263,8 @@ def ocr(tekst, vak=None, niet=None, laatste=False):
     vak = vak or rect("UI")
     x0, y0, b, h = vak
     arr = np.frombuffer(g.raw, np.uint8).reshape(g.height, g.width, 4)[y0:y0 + h, x0:x0 + b, :3].mean(axis=2)
+    if groot > 1:   # kleine tekst (outliner): eerst groter, dan leest tesseract "Fit" niet als "fiz" (op13)
+        arr = np.repeat(np.repeat(arr, groot, axis=0), groot, axis=1)
     pgm = np.where(arr > 165, 0, 255).astype(np.uint8)
     with open(os.path.join(MAP, "ocr_v.pgm"), "wb") as f_:
         f_.write(f"P5 {pgm.shape[1]} {pgm.shape[0]} 255\n".encode() + pgm.tobytes())
@@ -287,7 +289,7 @@ def ocr(tekst, vak=None, niet=None, laatste=False):
                 s_ = ws[i:i + len(doel)]
                 xa, xb = min(w[1] for w in s_), max(w[1] + w[3] for w in s_)
                 ya, yb = min(w[2] for w in s_), max(w[2] + w[4] for w in s_)
-                return x0 + (xa + xb) // 2, y0 + (ya + yb) // 2
+                return x0 + (xa + xb) // 2 // groot, y0 + (ya + yb) // 2 // groot
     log(f"KORT ocr niet gevonden: {tekst!r} ({' '.join(w[0] for ws in regels.values() for w in ws)[:300]})")
     return None
 
@@ -428,7 +430,7 @@ def kader(objs, duur=0.6, factor=1.0, rot=None):
     mn = Vector([min(p[i] for p in pts) for i in range(3)])
     mx = Vector([max(p[i] for p in pts) for i in range(3)])
     mid = (mn + mx) / 2
-    doel_d = max((mx - mn).length * 1.25 * factor, 40.0)
+    doel_d = max((mx - mn).length * 1.25 * factor, 0.04)   # deze scène is in meter (avatar 0,32 m); 40 gaf een leeg beeld (op14)
     van_loc, van_d, van_rot = rv.view_location.copy(), rv.view_distance, rv.view_rotation.copy()
 
     def f(e):
@@ -543,11 +545,11 @@ def klaar_bij(naam):
     return False
 
 
-def wacht_ocr(tekst, vak=None, keer=12, niet=None, laatste=False):
+def wacht_ocr(tekst, vak=None, keer=12, niet=None, laatste=False, groot=1):
     """Wacht tot `tekst` getekend is (menu, venster), elke 0,1 s opnieuw kijken. Geeft (x, y) of None."""
     for _ in range(keer):
         teken()
-        q = ocr(tekst, vak=vak or SCHERM, niet=niet, laatste=laatste)
+        q = ocr(tekst, vak=vak or SCHERM, niet=niet, laatste=laatste, groot=groot)
         if q:
             return q
         yield 0.1
@@ -753,6 +755,8 @@ def verloop():
     xtoets("KP_Decimal")   # View Selected (numpad .): Home nam camera en lamp mee, avatar werd een stipje (op8)
     deel("home")
     yield 0.8
+    yield from wiel(True, 3)   # dichterbij: na numpad . stond ze nog klein in beeld (op12)
+    yield 0.5
     if klaar_bij("schaal"):
         return
     # ---------------------------------------------------------- HOOFDSTUK fit test: N, tab Click Joints, Fit test: hinge
@@ -762,8 +766,7 @@ def verloop():
     xtoets("n")
     yield 0.6
     teken()
-    yield from sleep_zijbalk(PANEEL)
-    teken()
+    # zijbalk breder slepen lukte nooit (bleef 362) en kostte ±9 s film: weg (op13)
     t = tab_click_cuts()
     if t:
         yield from naar(t[0], t[1], 0.45)
@@ -791,7 +794,12 @@ def verloop():
     # strook staat achter alles in +Y; wij kijken van voren, dus hij staat voor de benen: oogje uit in de outliner
     yield from op(19, 1.5)
     o_r = outliner_rect()
-    q = yield from wacht_ocr("Fit test", o_r, keer=6)
+    q = yield from wacht_ocr("Fit test", o_r, keer=4, groot=2)
+    if q is None:   # op13: tesseract las "Fit" als "fiz"; "Armature" leest hij wel, en de strook is de rij eronder (25 px)
+        qa = ocr("Armature", o_r, groot=2)
+        if qa:
+            q = (qa[0], qa[1] + 25)
+            film["metingen"]["strook_via"] = "Armature + 25"
     if q:
         yield from naar(o_r[0] + o_r[2] - 52, q[1], 0.5)
         yield 0.12
@@ -799,6 +807,17 @@ def verloop():
         deel("strook verborgen")
     yield 0.4
     lc = bpy.context.view_layer.layer_collection.children.get("Fit test")
+    strook = [o for o in (lc.collection.all_objects if lc else [])]
+    film["metingen"]["strook_ocr"] = q
+    film["metingen"]["strook_gekozen"] = sum(o.select_get() for o in strook)
+    if lc is not None and not lc.hide_viewport and strook and all(o.select_get() for o in strook):
+        yield from naar(midden_x + 140, w[1] + int(w[3] * 0.45), 0.4)
+        yield 0.12
+        xtoets("h")   # Hide Selected
+        deel("strook H")
+        yield 0.4
+        if all(not o.visible_get() for o in strook):
+            lc = None
     if lc is not None and not lc.hide_viewport:
         film["vangnet"].append("strook verbergen")
         lc.hide_viewport = True
@@ -849,6 +868,8 @@ def verloop():
         zmin = min(q_.z for q_ in ps)   # eerst los uitrekenen: binnen de lijst was het n² (op11 hing hier)
         ps = [p_ for p_ in ps if p_.z > zmin + 0.35 * b.dimensions.z]   # boven de voet
         mid = Vector(tuple(sorted(p_[i] for p_ in ps)[len(ps) // 2] for i in range(3)))
+        yield kader([a, b], duur=0.9, factor=1.1)   # zoals met het wiel naar het been toe
+        yield 0.3
         pt = scherm_punt(tuple(mid))
         if pt:
             yield from naar(pt[0], pt[1], 0.45)
@@ -864,12 +885,13 @@ def verloop():
             bpy.context.view_layer.objects.active = b
         yield 0.6
         yield from op(32, 0.3)
-        schuif = yield from knop("Bend", vak=rect("UI"), scrol=10, niet="up")
+        schuif = yield from knop("Bend 0.00", vak=rect("UI"), scrol=-10, laatste=True)   # op14 "Flip bend", op15 "Bends 0° to": nu met de waarde erbij   # op14: "Flip bend" erboven werd geklikt
         film["metingen"]["bend_ocr"] = schuif
         gesleept = False
         if schuif:
             ui = rect("UI")
-            sx = schuif[0] - 28
+            sx = schuif[0] + 12   # op12: -28 viel naast de schuif, Bend bleef 0,0
+            film["metingen"]["bend_ui"] = ui
             yield from naar(sx, schuif[1], 0.4)
             yield 0.1
             xknop(1, True)
@@ -906,11 +928,18 @@ def verloop():
     # ---------------------------------------------------------- Exploded view
     yield from op(36, 0.0)
     inst = bpy.context.scene.click_joints
+    # Exploded view staat standaard aan (eigenschappen.py default=True): eerst uit (dicht), dan weer aan (uit elkaar)
+    if inst.uit_elkaar:
+        yield from druk("Exploded view", vak=rect("UI"), scrol=10)
+        deel("exploded uit")
+        yield 1.6
+        film["metingen"]["exploded_uit_gelukt"] = not inst.uit_elkaar
     yield from druk("Exploded view", vak=rect("UI"), scrol=10)
     yield 0.6
     if not inst.uit_elkaar:
         film["vangnet"].append("exploded")
         inst.uit_elkaar = True
+    yield kader(stukken(), duur=1.0, factor=1.0)
     yield from naar(midden_x + 200, w[1] + int(w[3] * 0.6), 0.5)
     yield from sleep_middel(220, 0, 2.4)
     yield 0.8
@@ -918,9 +947,10 @@ def verloop():
         return
     # ---------------------------------------------------------- HOOFDSTUK export
     yield from op(37, 0.2)
-    vroid = os.path.dirname(bpy.data.filepath)
+    vroid = os.path.join(os.path.dirname(bpy.data.filepath), "click_joints")
+    os.makedirs(vroid, exist_ok=True)
     voor = set(os.listdir(vroid))
-    yield from druk(f"Export {inst.formaat}", vak=rect("UI"), scrol=10)
+    yield from druk(f"Export {inst.formaat}", vak=rect("UI"), scrol=-10)   # knop staat onderaan: omlaag scrollen (op14)
     yield 1.0
     nieuw = sorted(set(os.listdir(vroid)) - voor)
     if not nieuw:

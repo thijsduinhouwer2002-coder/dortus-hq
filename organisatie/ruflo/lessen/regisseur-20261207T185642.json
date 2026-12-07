@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261207T185642",
+   "namespace": "dortus",
+   "value": "Blender-opname avatar_lang.py: kleine outliner-tekst leest tesseract pas na 2x vergroten (Fit werd fiz); Exploded view staat standaard aan in Pro; knoppen onderaan het paneel vragen omlaag scrollen (wiel 5); kader-minimum hoort bij de eenheid van de scène (meter vs mm)",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796669802984,
+   "updatedAt": 1796669802984
+  }
+ ]
+}

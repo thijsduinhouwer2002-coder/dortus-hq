@@ -25,7 +25,14 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Zijbalk slepen naar 440 lukt niet (blijft 362) en kost ±9 s film: weghalen of anders slepen.
 - De strook staat voor haar benen (Pro zet hem achter alles in +Y, wij kijken van +Y).
 
+## Proeven ma 7 dec 19:20 tot 20:00 (GEZIEN, Regisseur, lokaal Blender 5.3.0 met interface, Pro 1.2.16 GELIJK)
+- Opname 15 (1628 beelden, ffprobe 30/1): strook nu echt met het oogje verborgen (OCR op de outliner 2x vergroot, `ocr(..., groot=2)`; terugval rij onder "Armature"), Exploded view echt uit en weer aan (staat standaard AAN: `eigenschappen.py` default=True, dus zin 36 aangepast), Export STL echt geklikt (knop onderaan: omlaag scrollen): 9 STL-bestanden in `click_joints/` naast de .blend. Zijbalk-sleep weg (bleef 362, kostte 9 s).
+- Vangnet nog: `kies Body`, `onderbeen` (klik op het scheenbeen mist), `knie` (OCR vond "Flip bend" (op14, zette Flip bend aan!) en daarna "Bends 0° to 135°" (op15); nu zoekt hij "Bend 0.00", nog NIET getoetst).
+- `kader()` had een minimum van 40 (mm-scènes); deze scène is in meter, dat gaf een leeg beeld (op14). Nu 0,04.
+- Na Figure from rig ziet het beeld de figuur van achteren (as-kruis gedraaid): nog uitzoeken waarom (kader zonder rot hoort de kijkrichting te houden).
+
 ## Nog te doen (volgende runs)
+0. Knie: "Bend 0.00" toetsen; klik op het scheenbeen raak maken (punt uit het midden van de zichtbare kant, of eerst inzoomen); `kies Body` raak; kijkrichting na Figure from rig.
 1. Pro-deel na Figure from rig repareren: Bend-schuif (sleep vanaf het linkerdeel van de rij "Bend 0.00", y uit OCR), oogje strook (x van het oogje uit de outliner-rij), Exploded view en Export STL (knop staat onder in het paneel: scrollen); avatar groter in beeld (dichterbij zoomen na numpad .). Was: het Pro-deel in `verloop()`: N en tab Click Joints, Fit test: hinge, body klikken, Check mesh, Make watertight, Figure from rig, lijst lezen, linkerknie klikken en Bend slepen tot de stop en rood voorbij, heup, Exploded view, Export STL (exportmap in een eigen map).
 2. Volledige proef zonder vangnet, minstens 10 beelden zelf bekijken, dan voorleestekst onderaan `berichten/hoofdchat.md` als `regisseur-71/lang-elevenlabs.mp3`.
 3. Workflow `regisseur-71.yml` (zoals regisseur-32: Kokoro-proef, dan vanzelf op de mp3), thumbnail met `thumb.py` uit een echt beeld, blinde test, titel en beschrijving met hoofdstukken en `https://dortus.com/avatar/?utm_source=youtube&utm_medium=avatar&utm_campaign=lang-vroid`, keuring Daan.

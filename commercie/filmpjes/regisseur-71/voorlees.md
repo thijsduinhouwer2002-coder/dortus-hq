@@ -54,7 +54,7 @@ WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (ee
 33. Go past the stop and it turns red: there the parts would hit each other.
 34. The hips are hinges from 0 to 60 degrees, so the legs can swing forward.
 35. The elbows are hinges from 0 to 135 degrees, and the shoulders are balls that turn 20 degrees in every direction.
-36. Turn on Exploded view to pull the parts apart, so you can see every cut.
+36. Exploded view is on from the start: it pulls each part a little apart, so you can see every joint. Click it off to see the figure closed, and on again.
 
 **Export**
 37. Last step: click Export STL.
@@ -83,6 +83,7 @@ WACHT NOG: niet inspreken voor de regel "KLAAR VOOR DE STEM" hieronder staat (ee
 | 12, 28, 30, 35 | proef deze run (GEZIEN, Blender 5.3.0 zonder venster, Pro-zip 1.2.16): import Temperance, S 0.2 en toepassen, Make watertight, Figure from rig: "8 joints. 719 loose bits thinner than the voxel left out ... Skipped: Neck (the cut lost part of the model here, place it by hand)", 9 delen; lijst: ellebogen en knieën Hinge 0–135°, schouders Ball ±20°, heupen Hinge 0–60°. Zonder toepassen van de schaal: 6 gewrichten (rechterknie weg), dus Ctrl A hoort erbij. Draaien hoeft niet. |
 | 32, 33 | regisseur-69: knie stopt op 135,2, rood tot 150 (GEZIEN) |
 | 34 | live pagina: "the hips get a hinge too, from 0 to 60 degrees" |
+| 36 | `eigenschappen.py` (1.2.16): Exploded view `default=True`, "Show part B a little apart along the joint axis"; GEZIEN op14: knop stond al blauw |
 | 37, 38 | paneel stap 3: Export STL of 3MF; `exporteer.py`: "every visible joint part as an STL or 3MF file in millimeters" |
 | 39 | live pagina: "$19 once, all Pro 1.x updates included"; plakkaart 1.2.16: "Blender 4.2 or newer" |
 | 40 | live pagina: "No Blender? We make the kit for you ($29), from an avatar you made yourself in VRoid Studio"; regisseur-69 (live kitpagina): "We don't print or ship anything: you get the files" |
