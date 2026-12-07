@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-beeldmaker-20261207T174024",
+   "namespace": "dortus",
+   "value": "PIL bijsnijden: vakken (FIG_BOX/LIJST_BOX) als vaste standaard in maak.py zetten, anders kan de volgende run een uitsnede niet nadoen; galerijbeeld bijwerken = release-asset ophalen met gh api releases/assets/<id> en Accept octet-stream, geen Blender nodig",
+   "tags": [
+    "beeldmaker"
+   ],
+   "createdAt": 1796665224895,
+   "updatedAt": 1796665224895
+  }
+ ]
+}

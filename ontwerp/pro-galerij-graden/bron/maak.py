@@ -40,10 +40,11 @@ zx, zy, zw, zh = rec["zijbalk"]
 vx, vy, vw, vh = rec["beeld3d"]
 fig_box = [int(v) for v in os.environ.get("FIG_BOX", "").split(",")] if os.environ.get("FIG_BOX") else None
 if not fig_box:
-    fig_box = [vx + int(vw * 0.18), vy + int(vh * 0.07), zx - 20, vy + int(vh * 0.97)]
+    # keuring #1086 M1 (route a): alleen heupen en knieën, daar staan de bogen duidelijk bij hun gewricht
+    fig_box = [1280, 880, 1950, 1490]
 fig = src.crop(fig_box)
 # uitsnede 2: lijst Figure joints (teller, Labels, 9 regels)
-lijst_box = [int(v) for v in os.environ["LIJST_BOX"].split(",")]
+lijst_box = [int(v) for v in os.environ.get("LIJST_BOX", "2705,375,3098,765").split(",")]  # #1086: vast vastgelegd
 lijst = src.crop(lijst_box)
 
 
@@ -56,7 +57,7 @@ def kaart(img, maxw, maxh, straal=22):
 
 
 # figuur rechts
-FX0, FY0, FX1, FY1 = 1180, 60, 1860, 1000
+FX0, FY0, FX1, FY1 = 860, 60, 1860, 1000  # #1086 M2: breder, labels groter dan de lijsttekst
 f_img, f_m, f_s = kaart(fig, FX1 - FX0, FY1 - FY0)
 fx = FX1 - f_img.width
 fy = FY0 + (FY1 - FY0 - f_img.height) // 2
@@ -68,8 +69,8 @@ bg.paste(f_img, (fx, fy), f_m)
 dr.rounded_rectangle([fx, fy, fx + f_img.width - 1, fy + f_img.height - 1], 22, outline=(120, 95, 140), width=2)
 
 # lijst links onder, groter dan op het scherm zodat hij leest
-l_img, l_m, l_s = kaart(lijst, 700, 470, 16)
-lx, ly = 84, 1000 - l_img.height
+l_img, l_m, l_s = kaart(lijst, 700, 430, 16)
+lx, ly = 84, 960 - l_img.height
 sch2 = Image.new("L", (W, H), 0)
 ImageDraw.Draw(sch2).rounded_rectangle([lx + 6, ly + 10, lx + l_img.width + 6, ly + l_img.height + 10], 16, fill=160)
 bg.paste((10, 6, 16), (0, 0), sch2.filter(ImageFilter.GaussianBlur(14)))
@@ -84,6 +85,8 @@ dr.text((80, 210), "how far it bends,", font=k, fill=WIT)
 dr.text((80, 302), "in one view.", font=k, fill=GEEL)
 dr.text((84, 420), "One click on a rigged figure: hinges and ball joints\nwith end stops, each with its bend range in degrees.",
         font=font("Inter.ttf", 31, 400), fill=WIT, spacing=10)
+dr.text((84, 978), "VRoid rigs carry no bend limits, so Pro uses its presets here.",
+        font=font("Inter.ttf", 23, 500), fill=GRIJS)
 dr.text((84, 1032), "Real Blender 5.3 screenshot, Click Joints Pro 1.2.16, Figure from rig. "
         "Free VRoid sample avatar from opengameart (CC0), 300 mm tall. Not a photo of a print.",
         font=font("Inter.ttf", 21, 400), fill=GRIJS)
