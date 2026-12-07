@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261207T215957",
+   "namespace": "dortus",
+   "value": "Bewijsbeeld voor een knipfilm: laad de echte STL's uit de zip van de knipper in een playwright-pagina met three.js van jsdelivr (STLLoader, swiftshader), canvas-screenshot per beeld; pengaten vind je in de STL als vertices op precies 6,3 mm onder het snijvlak (cylinderwanden hebben alleen punten aan de uiteinden)",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796680797302,
+   "updatedAt": 1796680797302
+  }
+ ]
+}
