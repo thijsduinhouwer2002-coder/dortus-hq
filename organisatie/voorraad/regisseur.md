@@ -2,3 +2,4 @@
 - Lange YouTube-video: je VRoid-avatar als beweegbare print, stap voor stap (5 tot 8 min, echte schermopname).
 - Short: Fit test strip, vind je speling in 10 minuten (leidt naar de gratis teststrip).
 - Short Click Cuts op een groot beeld of terreinstuk met magneten in plaats van pennen.
+- Reactiewoord in Shorts en TikToks: eindtekst 'Comment KIT and we reply with the free figure kit' (bron: NL-marketingvideo met 545 reacties, bijna allemaal het woord). De hoofdchat beantwoordt de reacties met dortus.com/kit-adres. Eerst op één Short proberen, daarna meten.
