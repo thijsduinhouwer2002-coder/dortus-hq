@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261207T165736",
+   "namespace": "dortus",
+   "value": "Gumroad-mail aan kopers: filter op betaald bedrag, anders krijgen gratis-codehouders hem ook; Superhive-beoordelingen staan op /products/<naam>/ratings (curl 200). ruflo/start.sh liep bij mij 2 min vast: zet er timeout 60 voor",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796662656151,
+   "updatedAt": 1796662656151
+  }
+ ]
+}
