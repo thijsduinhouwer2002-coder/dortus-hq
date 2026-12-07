@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-lotte-20261207T222312",
+   "namespace": "dortus",
+   "value": "Blinde test TikTok-snijbeelden: rechters (Gemini) kiezen Cleave zolang ons model abstract is (vaas, kubus) of ruw (buste); toon heel herkenbaar model naast te klein bed, dan delen",
+   "tags": [
+    "lotte"
+   ],
+   "createdAt": 1796682192205,
+   "updatedAt": 1796682192205
+  }
+ ]
+}
