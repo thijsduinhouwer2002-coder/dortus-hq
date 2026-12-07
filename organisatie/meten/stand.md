@@ -1,5 +1,13 @@
 # Stand van de Meter
 
+**ma 7 dec 2026, 08:50 NL, ochtend** (scorebord 07:45 UTC, run 47773715513)
+- Verkopen Pro: vandaag 0, gisteren 0 betaald. Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec via de profielpagina) en Superhive 1 ($7,22 affiliate 26 nov); bruto Gumroad $31 (GEZIEN, /sales). Click Cuts 0, avatar-kit ($29) 0, gratis VRoid-printkit op Gumroad 0, CUTS12 0, CYBER25 0 (GEZIEN). Via `utm_medium=avatar` betaald: 0 (de zet, deadline morgen).
+- Opgelost: de outreach-code van 100% stond voluit in `verkopen.csv` en `scorebord.md`; het scorebord toont codes die een verkoop gratis maakten nu alleen met de eerste drie tekens (met toets). In de git-geschiedenis staat hij nog: hoofdchat kan hem op Gumroad vervangen (14 van 15 over, GEZIEN offer_codes).
+- dortus.com zondag 30 bezoeken (zaterdag 64): Click Joints 7, /avatar/ 4, Click Cuts 0; verwijzers bing 2, google 2, youtube.com 1; utm blender 3, mail 1; 0 kliks op koopknoppen (GEZIEN, Amami).
+- Groeit: TikTok 2.308 (+220; nieuwe @screencuts.co-video 215) (GEZIEN). YouTube: de 3 Shorts van zondag na een dag 1.155 (Click Cuts, Too big for your bed), 739 (elleboog), 67 (knie); Japanse VRoid-Short 787 (+195), STL poseable 1.243 (+155) (GEZIEN, RSS). Blender gratis 734 (+37, +235 in 7 dagen) (GEZIEN).
+- Groeit niet: Kit 0, Gumroad gratis 0, Superhive en Blender 0 beoordelingen, TikTok oude video's gelijk (GEZIEN).
+- Opvallend: week 30 nov tot 6 dec 285 bezoeken op dortus.com tegen 79 de week ervoor (3,6 keer), toch 1 betaalde verkoop ($12, niet via de site). Meer bezoek lost het niet op; zie `wat-werkt.md` van vandaag.
+
 **zo 6 dec 2026, 08:45 NL, ochtend** (scorebord 07:04 UTC, run 47620573261)
 - Verkopen Pro: vandaag 0 betaald, gisteren 0 betaald. Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec via de profielpagina) en Superhive 1 ($7,22 affiliate 26 nov); bruto Gumroad $31 (GEZIEN, /sales). Click Cuts 0, avatar-kit ($29) 0, CUTS12 0, CYBER25 0 (GEZIEN).
 - Nieuw: Gumroad telt nu 5 bij Pro. De vijfde is za 5 dec een gratis kopie met een outreach-code van 100% (utm mail/avatar), de eerste met `utm_medium=avatar`, maar $0: telt niet als geldmaat van de zet (GEZIEN, /sales).

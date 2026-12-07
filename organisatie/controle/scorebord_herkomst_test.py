@@ -33,6 +33,12 @@ class Herkomst(unittest.TestCase):
         self.assertEqual((r["datum"], r["bedrag"], r["bron"], r["kortingscode"], r["affiliate"]),
                          ("2026-11-23", "19.00", "youtube.com", "CYBER25", "ja"))
 
+    def test_gratis_code_niet_voluit(self):
+        gratis = {**VOORBEELD, "price": 0, "offer_code": {"name": "geheim99x"}}
+        self.assertEqual(b.verkoop_rij(gratis)["kortingscode"], "geh… (gratis, niet voluit)")
+        maker = {**VOORBEELD, "price": 0, "offer_code": {"name": "CJPgrant"}}
+        self.assertTrue(sb.soort_bron(b.verkoop_rij(maker)).startswith("maker (CJP"))
+
     def test_bron_zonder_adres(self):
         self.assertEqual(b.bron_van("Recommended by Gumroad"), "Recommended by Gumroad")
         self.assertEqual(b.bron_van("direct"), "direct")

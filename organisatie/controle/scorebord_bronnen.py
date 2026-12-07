@@ -286,6 +286,11 @@ def verkoop_rij(s):
     """Eén verkoop uit /v2/sales naar een rij zonder persoonsgegevens."""
     code = s.get("offer_code") if isinstance(s.get("offer_code"), dict) else {}
     prijs = s.get("price")
+    naam = _schoon(code.get("name"))
+    # Meter 7 dec: een code die een verkoop gratis maakte (100%, outreach of reviewer) kan nog
+    # vaker bruikbaar zijn; in de openbare repo alleen de eerste drie tekens (CJP blijft zo "maker").
+    if naam and prijs is not None and int(prijs) == 0:
+        naam = naam[:3] + "… (gratis, niet voluit)"
     return {
         "datum": str(s.get("created_at") or "")[:10],
         "product": _schoon(s.get("product_name"), 60),
@@ -295,7 +300,7 @@ def verkoop_rij(s):
         "utm_source": _schoon(s.get("utm_source")),
         "utm_medium": _schoon(s.get("utm_medium")),
         "utm_campaign": _schoon(s.get("utm_campaign")),
-        "kortingscode": _schoon(code.get("name")),
+        "kortingscode": naam,
         "affiliate": "ja" if s.get("affiliate") else "nee",
         "terug": "ja" if (s.get("refunded") or s.get("chargedback") or s.get("partially_refunded")) else "nee",
     }

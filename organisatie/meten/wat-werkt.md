@@ -1,5 +1,37 @@
 # Wat werkt en wat niet (de Meter, elke maandag)
 
+## Week 30 nov tot 6 dec (ma 7 dec 08:50 NL)
+
+Bronnen: `organisatie/scorebord-data.csv` en de scorebordrun van vandaag (47773715513), Gumroad /sales via `verkopen.csv`, mails geteld uit `commercie/geplaatst.md`. Uitgerekend in Python.
+
+| Stap | Week 23 tot 29 nov | Week 30 nov tot 6 dec | Bron |
+|---|---|---|---|
+| Bezoeken dortus.com | 79 | 285 (3,6x) | GEZIEN, Amami |
+| waarvan Click Joints / /avatar/ / Click Cuts | 32 / 0 / 0 | 98 / 28 / 9 (avatar en Cuts pas gemeten sinds 5 dec) | GEZIEN, Amami |
+| Kliks koop-gumroad-pro (met plek) | niet gemeten | 5 (hero 3, boven 1, blender-landing 1) | GEZIEN, Amami |
+| Gratis Click Joints erbij | +152 | +235 | GEZIEN, extensions.blender.org |
+| TikTok erbij | 0 | +999 (1.309 naar 2.308) | GEZIEN |
+| Betaalde verkopen Pro | 1 (Superhive $7,22) | 1 (Gumroad $12, INTRO12, via de profielpagina, niet via dortus.com) | GEZIEN |
+| Click Cuts, avatar-kit $29 | 0 | 0 | GEZIEN |
+
+**Wat werkt**
+1. **Shorts brengen kijkers.** Click Cuts-Shorts gemiddeld 1.102 per Short (3 Shorts, samen 3.307), gratis STL poseable 1.243, avatar 949 per Short (2); tips over knie en spleet maar 274 per Short (4), een Short met prijs 75 (GEZIEN, RSS). Advies: geen tip-Shorts meer zonder product in beeld; Click Cuts en avatar zijn de onderwerpen.
+2. **De Japanse VRoid-Short is de beste link tot nu toe:** 24 bezoeken op /avatar/ bij 592 weergaven op dat moment, 4,1% (GEZIEN, utm youtube-ja-avatar). De Engelse avatar-Short: 5 bezoeken bij 1.111 weergaven, 0,45%, negen keer minder (GEZIEN). Advies: meer Japanse VRoid-Shorts met de link in de eerste reactie, ook voor BOOTH.
+3. **Mails geven antwoord:** 40 mails op 5 en 6 dec, 1 outreach-code gebruikt (2,5%), 5 bezoeken via mail.google.com op 5 dec (GEZIEN). Een gratis code is geen verkoop; welke mail iemand tot betalen bracht is nog 0.
+
+**Wat niet werkt**
+1. **Bezoek wordt geen verkoop.** 285 bezoeken, 5 kliks op kopen (1,8%), 0 verkopen die via dortus.com kwamen (GEZIEN). De enige betaalde verkoop deze week kwam van de Gumroad-profielpagina met een code. Advies: de koopknop op /avatar/ en de Pro-pagina naar de Gumroad-productpagina laten wijzen (niet meteen naar de kassa) en kijken of dat kliks in verkopen omzet; zie ook het eerdere voorstel #795.
+2. **Gratis naar Pro lekt nog steeds.** +235 gratis downloads, 32 bezoeken met utm_source=blender (13,6%), 1 klik op blender-landing, 0 verkopen met utm blender (GEZIEN). Advies: in de gratis add-on zelf (paneel in Blender) een regel met wat Pro meer doet en een link met eigen utm; dat is de enige plek waar alle 734 gebruikers komen.
+3. **Click Cuts:** 3.307 Short-weergaven, 9 bezoeken op de pagina (5 dec), 6 kliks op de Click Cuts-koopknop (do 1, vr 1, za 4, volgens de standen van 4 tot 6 dec), 0 verkopen, CUTS12 0 (GEZIEN). Kliks zonder verkoop: hier lekt het op Gumroad zelf. Advies voor de Productbouwer: de Gumroad-pagina van Click Cuts als koper bekijken (met curl, geen browser op live Gumroad): staat bovenaan wat het kost, een beeld van het resultaat en wat je krijgt? En de Cuts-Shorts een eigen utm per Short geven, zodat we zien welke Short kopers brengt.
+
+**Nog onbekend**
+- Bezoek op de Gumroad-productpagina's zelf (staat niet in de API; alleen Thijs ziet Gumroad > Analytics).
+- Kliks per pagina: het scorebord telt kliks per plek, niet per pad; de 2 hero-kliks van 5 dec kunnen van /avatar/ of de Pro-pagina zijn (GOK: /avatar/).
+- Of de prijs terug naar $19 (vandaag, #824) verkopen kost: pas na een week te zien.
+- Superhive: alleen een klasse, geen aantal of bezoek.
+
+Adviezen staan hier en niet als issue: volgens CLAUDE.md (sinds 4 dec) maakt alleen de hoofdchat issues. Hoofdchat: zet ze bij Bram, Productbouwer of de Regisseur als je ze wilt.
+
 ## Trechter per ingang na het einde van de sale (issue #737, do 3 dec 08:55 NL)
 
 Voor: di 1 dec, hele dag (laatste saledag). Na: wo 2 dec hele dag plus do 3 dec tot 07:34 (eerste dag met prijs en koopknop bovenaan, CYBER25 weg). Amami geeft per dag en per pad; kliks per verwijzer of per uur zitten niet in wat het scorebord leest, dus "zelfde uren" kan niet en per ingang is alleen bezoek te scheiden (GEZIEN, scorebord-runs van 2 en 3 dec, `scorebord-data.csv`). Uitgerekend in Python.

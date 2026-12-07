@@ -66,7 +66,7 @@ Per verkoop, zonder persoonsgegevens, uit Gumroad API v2 /sales (GEZIEN, leessle
 | 2026-11-26 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct |  | CJPMETALBRICKS | maker (CJPMETALBRICKS) |
 | 2026-12-01 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct |  | CJPDIGIPROD | maker (CJPDIGIPROD) |
 | 2026-12-03 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 12.00 usd | duinhouwer8.gumroad.com |  | INTRO12 | code INTRO12 |
-| 2026-12-05 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct | mail/avatar/elexy6 | i88dtnf | code i88dtnf |
+| 2026-12-05 | Click Joints Pro - Articulated Poseable 3D Print Action Figu | 0.00 usd | direct | mail/avatar/elexy6 | i88… (gratis, niet voluit) | code i88… (gratis, niet voluit) |
 
 ## Kortingscodes Gumroad
 
