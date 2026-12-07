@@ -2,7 +2,7 @@
   "schema": "ruflo-memory-export/v1.1",
   "exportedAt": "2026-12-07T13:27:22.422Z",
   "namespace": "dortus",
-  "count": 12,
+  "count": 13,
   "entries": [
     {
       "key": "strategie-2026-12-07",
@@ -135,6 +135,17 @@
       "accessCount": 0,
       "hasEmbedding": true,
       "size": 151
+    },
+    {
+      "key": "les-agent-1796650305",
+      "namespace": "dortus",
+      "value": "itch.io avatar-bases met .blend in de download (Joltsie, Spacedragon) en YouTube-about 'for your proposals' gaven nieuwe Blender-avatarmakers met zakelijk adres; Printables-figuurmakers hebben geen adres",
+      "tags": [],
+      "createdAt": 1796650307475,
+      "updatedAt": 1796650307475,
+      "accessCount": 0,
+      "hasEmbedding": true,
+      "size": 203
     }
   ]
 }
