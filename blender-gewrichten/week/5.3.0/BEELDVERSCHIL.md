@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (week)
-GROOT: 8 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 35 plaatjes vergeleken)
-Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d37047468f608b07c0, commitdatum 1795392492, 2026-11-23T00:23:17Z
+GROOT: 5 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 37 plaatjes vergeleken)
+Referentie: referentie uit run 46329634177, commit 53b32d8a6ddb1bc37480295442d449be29fd2073, commitdatum 1795998820, 2026-11-30T00:57:28Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -13,15 +13,17 @@ Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d370474
 | 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
 | 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
-| 15-figuur-paneel.png | 77532 px (29.568%), x 22 tot 247, y 322 tot 897 | GROOT |
-| 15-figuur-x.png | 80945 px (3.904%), x 781 tot 1531, y 403 tot 978 | GROOT |
-| 16-figuur-rig-paneel.png | 69506 px (26.507%), x 16 tot 252, y 322 tot 891 | GROOT |
-| 16-figuur-rig-x.png | 74872 px (3.611%), x 625 tot 1536, y 290 tot 972 | GROOT |
-| 17-figuur-heel-paneel.png | 69513 px (26.510%), x 16 tot 252, y 322 tot 891 | GROOT |
-| 17-figuur-heel-x.png | 88925 px (4.288%), x 588 tot 1536, y 172 tot 972 | GROOT |
-| 19-mens-paneel.png | 16736 px (5.860%), x 17 tot 252, y 71 tot 410 | GROOT |
-| 19-mens-x.png | 40320 px (1.944%), x 767 tot 1880, y 151 tot 785 | GROOT |
-| 2-gewricht-x.png | 4 px (0.000%), ruis | |
+| 15-figuur-paneel.png | gelijk | |
+| 15-figuur-x.png | gelijk | |
+| 16-figuur-rig-paneel.png | 187 px (0.071%), x 79 tot 124, y 77 tot 85 | GROOT |
+| 16-figuur-rig-x.png | 13710 px (0.661%), x 173 tot 1915, y 113 tot 306 | GROOT |
+| 16a-rig-boven-paneel.png | gelijk | |
+| 16a-rig-boven-x.png | gelijk | |
+| 17-figuur-heel-paneel.png | 187 px (0.071%), x 82 tot 127, y 77 tot 85 | GROOT |
+| 17-figuur-heel-x.png | 3604 px (0.174%), x 176 tot 1882, y 113 tot 306 | GROOT |
+| 19-mens-paneel.png | gelijk | |
+| 19-mens-x.png | 7948 px (0.383%), x 754 tot 938, y 154 tot 289 | GROOT |
+| 2-gewricht-x.png | 60 px (0.003%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
@@ -31,7 +33,7 @@ Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d370474
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 114 px (0.005%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
-| 9-winkel-rood-x.png | 41 px (0.002%), ruis | |
+| 9-winkel-rood-x.png | 64 px (0.003%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
@@ -39,5 +41,7 @@ Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d370474
 | p13-d-x.png | 57 px (0.003%), ruis | |
 | p13-e-x.png | 8 px (0.000%), ruis | |
 | p14b-e-x.png | 9 px (0.000%), ruis | |
-| 16a-rig-boven-paneel.png | nieuw (niet in de referentie) | |
-| 16a-rig-boven-x.png | nieuw (niet in de referentie) | |
+| 30-delen-na-paneel.png | nieuw (niet in de referentie) | |
+| 30-delen-na-x.png | nieuw (niet in de referentie) | |
+| 30a-delen-voor-paneel.png | nieuw (niet in de referentie) | |
+| 30a-delen-voor-x.png | nieuw (niet in de referentie) | |
