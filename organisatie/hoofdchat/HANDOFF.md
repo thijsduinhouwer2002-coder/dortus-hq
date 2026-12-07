@@ -1,4 +1,4 @@
-# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 17:05)
+# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 17:38)
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
@@ -14,6 +14,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Gids Mixamo naar actiefiguur live 16:40.
 - Gratis voorbeeld-zwaard: Printables 1945573 en Gumroad cbofiz.
 - Discord Dortus: logo en bio.
+- Click Cuts op Jinxxy: https://jinxxy.com/Dortus/click-cuts (17:37, curl gecontroleerd).
+- Werklaptop-Chrome ging 17:23 offline; HP heeft ook Jinxxy. Gmail u/3 staat alleen op de werklaptop.
 
 ## Besloten 16:30 (Thijs: alle 4 ja)
 - Agents Webtool (:07) en Groei (:47) en Controleur (13:11, 21:11) draaien. Dagrapport eerst als concept in organisatie/hoofdchat/dagrapport-concept.md vóór 21:00, zodat de Controleur het om 21:11 nakijkt; versturen om 21:30.

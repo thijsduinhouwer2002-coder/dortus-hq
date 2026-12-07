@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T163855",
+   "namespace": "dortus",
+   "value": "Jinxxy plaatsen: beschrijving-editor negeert execCommand; plak met een ClipboardEvent paste met DataTransfer text/plain (regels met \\n). Bestanden: file_upload max 32 per keer; per bestand 'Add folder' dan bovenste keuze in het venster; toegang via vinkje bij de map onder File Access (slaat zelf op). Publiceren via Visibility > Published, niet de knop bovenaan.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796661535147,
+   "updatedAt": 1796661535147
+  }
+ ]
+}
