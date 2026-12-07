@@ -5,6 +5,7 @@ import json
 import os
 
 NAAM = "README.txt"
+NAAM_ANDERS = "README_Click_Cuts.txt"
 LINK = "https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=readme&utm_medium=export"
 LINK_SUPERHIVE = "https://superhivemarket.com/products/click-cuts?utm_source=readme&utm_medium=export"
 
@@ -28,7 +29,7 @@ def tekst(g):
         r.append(f"All parts are in one file: {g['samen']}, laid out on the bed.")
     r.append("")
     delen = g["delen"]
-    if len(delen) > 1:
+    if len(delen) > 1 and any(d[3] for d in delen):  # without the pairs of the split the order is not known
         r.append("Glue the parts in number order: each next part fits onto one you already have.")
     breed = max([len(d[1]) for d in delen] + [4])
     for nr, bestand, maat, buren in delen:
@@ -89,8 +90,19 @@ def gegevens(context, lijst, samen=""):
             "samen": samen, "link": LINK_SUPERHIVE if beoordeel._soort() == "superhive" else LINK}
 
 
+def _van_ons(pad):
+    """True when there is no README.txt yet or it is one we wrote before (then we may replace it)."""
+    try:
+        with open(pad, encoding="utf-8", errors="replace") as f:
+            return "split to fit your printer" in f.readline()
+    except FileNotFoundError:
+        return True
+
+
 def schrijf(context, map_, lijst, samen=""):
     pad = os.path.join(map_, NAAM)
+    if not _van_ons(pad):  # the customer's own README.txt in that folder stays as it is
+        pad = os.path.join(map_, NAAM_ANDERS)
     with open(pad, "w", encoding="utf-8", newline="\n") as f:
         f.write(tekst(gegevens(context, lijst, samen)))
     return pad
