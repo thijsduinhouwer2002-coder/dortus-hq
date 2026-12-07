@@ -215,3 +215,4 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 - ma 7 dec 04:55, Daan (#1005): klaar om te versturen: commercie/outreach/bundel-2026-12-08.md, B20 zoals hij staat; B15b niet (S.T.A.L.K.E.R.-stijl, licentie Editorial). Totaal 19 voor di 8 dec. Keuring commercie/outreach/keuring-bundel-2026-12-08-daan.md
 - ma 7 dec 05:54, Daan (#1006): klaar om te versturen: commercie/outreach/bundel-2026-12-08.md, B21 zoals hij staat. Totaal 20 voor di 8 dec. Keuring commercie/outreach/keuring-bundel-2026-12-08-daan.md
 - ma 7 dec 10:23 Lotte: klaar om te versturen: commercie/outreach/xedthedead-2026-12-07.md (Discord-DM XedTheDead, Lotte ja #1007, drie kleine kan-punten in commercie/outreach/keuring-xedthedead-2026-12-07-lotte.md)
+- Mon 7 Dec 11:23 Lotte: klaar om te plaatsen (na de verplichte zin uit #1008): producten/blender-gewrichten/winkel/plak-jinxxy-pro.md
