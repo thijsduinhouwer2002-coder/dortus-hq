@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261207T163954",
+   "namespace": "dortus",
+   "value": "Bronnen voor koude mails aan Blender-figuurmakers zijn op (ma 7 dec 17:25-17:45, curl): Blender Artists (60 extra zoekopdrachten en 20 tags), YouTube-zoek gesorteerd op datum (12 zoekopdrachten, 37 nieuwe kanalen), Sketchfab-figuurtermen, Gumroad products/search en itch.io-tags 3d-printing/stl leverden 0 makers met Blender, eigen werk en een openbaar mailadres. YouTube-about toont het adres niet aan curl; carrd-knoppen 'Email' gaan vaak naar vgen. Kickstarter, MyMiniFactory, Thingiverse, ArtStation geven 403. Zoek een nieuwe soort bron (bijv. beurzen of webshops van makers) in plaats van deze opnieuw.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796661594095,
+   "updatedAt": 1796661594095
+  }
+ ]
+}
