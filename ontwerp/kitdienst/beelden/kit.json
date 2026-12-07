@@ -1,0 +1,106 @@
+{
+ "figuur": "AvatarSample_D (CC0, opengameart.org; VRoid-licentie: commercieel en bewerken toegestaan)",
+ "pro": "Click Joints Pro zip 1.2.12 uit main, Figure from rig, glTF-import Bone Dir Temperance, 300 mm",
+ "delen": 10,
+ "gewrichten": [
+  "Left elbow",
+  "Left hip",
+  "Left knee",
+  "Left shoulder",
+  "Neck",
+  "Right elbow",
+  "Right hip",
+  "Right knee",
+  "Right shoulder"
+ ],
+ "overgeslagen": null,
+ "goud_vlakken": 41154,
+ "soort": "kit",
+ "namen": [
+  "head",
+  "left_forearm",
+  "left_shin",
+  "left_thigh",
+  "left_upper_arm",
+  "right_forearm",
+  "right_shin",
+  "right_thigh",
+  "right_upper_arm",
+  "torso"
+ ],
+ "fit_test": 20,
+ "vak": [
+  0.0316,
+  0.1062,
+  0.9682,
+  0.8943
+ ],
+ "vak_deel": {
+  "left_forearm": [
+   0.2896,
+   0.5747,
+   0.4674,
+   0.6353
+  ],
+  "right_forearm": [
+   0.3024,
+   0.3119,
+   0.4693,
+   0.3742
+  ],
+  "left_shin": [
+   0.7601,
+   0.2422,
+   0.8299,
+   0.5313
+  ],
+  "right_shin": [
+   0.6515,
+   0.242,
+   0.7098,
+   0.5313
+  ],
+  "head": [
+   0.0711,
+   0.1062,
+   0.2005,
+   0.3218
+  ],
+  "left_upper_arm": [
+   0.2949,
+   0.417,
+   0.4155,
+   0.5213
+  ],
+  "right_upper_arm": [
+   0.3071,
+   0.1726,
+   0.42,
+   0.2732
+  ],
+  "left_thigh": [
+   0.8753,
+   0.3335,
+   0.9682,
+   0.5313
+  ],
+  "torso": [
+   0.0316,
+   0.3326,
+   0.2543,
+   0.6777
+  ],
+  "right_thigh": [
+   0.5211,
+   0.3335,
+   0.5887,
+   0.5313
+  ]
+ },
+ "vak_fit": [
+  0.1399,
+  0.7226,
+  0.8805,
+  0.8943
+ ]
+}
