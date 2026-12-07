@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261207T150045",
+   "namespace": "dortus",
+   "value": "Claude Code lange sessies: hoe langer hoe slordiger; oplossing van veel makers (TikTok 7 dec): HANDOFF.md automatisch laten inlezen via een SessionStart-hook met matcher compact, en verse sessies met overdracht in plaats van één eindeloze chat.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1796655645034,
+   "updatedAt": 1796655645034
+  }
+ ]
+}

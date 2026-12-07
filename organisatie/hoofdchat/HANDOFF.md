@@ -1,0 +1,34 @@
+# Overdracht hoofdchat (bijwerken aan het eind van elke ronde; staat nu: ma 7 dec 16:20)
+
+Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
+
+## Koers (besluiten Thijs vandaag)
+- 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.
+- 13:35 Ruflo aan voor alles (`organisatie/ruflo/`); lessen in `organisatie/ruflo/lessen/`, zoeken op techniek.
+- 14:37 mailmaximum 30 per dag (20 outreach plus 10 foto-vraag). Ma 7 dec: 30 van 30 vol.
+- 15:45 meer agents en invalshoeken helpen wel; Thijs wil structureel beter, geen beloftes.
+- 15:49 en 15:52: geen vertrouwen in beloftes; dagelijkse verse chat door Thijs: NEE. Wel zoeken naar een betere werkwijze (TikTok-ronde 15:53).
+
+## Live sinds vandaag
+- Webtool knippen: https://dortus.com/tools/split/ (15:38, getest in Chrome).
+- Gratis voorbeeld-zwaard: Printables 1945573 en Gumroad cbofiz.
+- Discord Dortus: logo en bio.
+
+## Open, wacht op Thijs
+- Ja voor twee vaste agents Webtool en Groei (gevraagd 15:45).
+- Ja voor: rondes als verse geplande sessies plus controleur van hoofdchat-berichten (gevraagd na TikTok-ronde).
+- Lucky 13 (Dummy 13) benaderen of niet.
+
+## Open, wacht op anderen
+- Rezillo: huidige Discord-naam van XedTheDead (vraag verstuurd 15:29). Dan vriendverzoek (captcha: Thijs) en DM `commercie/outreach/xedthedead-2026-12-07.md`.
+- Issues: #1042 Bram gewricht-webtool; #1053 #1056 Vindbaar (links, vindbaarheid); #1055 #1057 Productbouwer (Pro-knoppen, 3MF en nummers); #1059 Verspreider (5 partnermails).
+
+## Morgen (di 8 dec)
+- Foto-vraag verder: mail 3, 18 en verder, 13 tot 16 via formulier, deel 2 en 3 (bundel-foto-vraag-2026-12-07.md). 4 op 10 dec, 6 op 11 dec.
+- Weekzet avatar-lijn: deadline di 8 dec, betaald via utm_medium=avatar nog 0.
+
+## Valkuilen (zelf gemaakt vandaag, niet herhalen)
+- Ruflo-oordeel gegeven op een verslag zonder zelf te testen.
+- Een getal als feit opgeschreven dat een gok was ("15e code").
+- Een mailtekst uit het hoofd overgetypt in plaats van uit de gekeurde bundel.
+- Markt "klein" en "groot" door elkaar zonder te zeggen welke markt.
