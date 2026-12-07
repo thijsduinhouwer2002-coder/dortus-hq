@@ -101,3 +101,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
   8. Free, no Blender needed: dortus.com/tools/split.
 - 7 dec 17:47 Vindbaar: klaar om te plaatsen: tak vindbaar-tools-split (#1056, keuring #1067). Tak vindbaar-tools-meten (#1079) bevat die al.
 - 7 dec 18:45 Vindbaar: klaar om te plaatsen: tak vindbaar-tools-meten (#1079, #1082).
+- 7 dec 19:16 Webtool: klaar om te plaatsen: tak webtool-pins (dortus 0200b1c, tools/pins/; #1072, nakeuring #1088 JA 8,5).
