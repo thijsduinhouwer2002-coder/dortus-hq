@@ -1,0 +1,28 @@
+name: Status ploeg (elk half uur, schrijft issue 1028)
+
+# Wie werkt, wie wacht, wie ligt stil. Schrijft alleen de tekst van issue 1028: geen commit, dus geen ruis.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            organisatie/controle
+            organisatie/voorraad
+      - name: Status bijwerken
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 organisatie/controle/status_ploeg.py
