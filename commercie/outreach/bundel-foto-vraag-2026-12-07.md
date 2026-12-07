@@ -15,7 +15,7 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 **Volgorde (sterkste eerst):** 1 tot 6 (zij antwoordden of zeiden dat ze gingen testen), dan 7 tot 16 (makers 23 nov, code twee weken), dan 17 tot 27 (Click Cuts en Pro, 28 nov).
 
-**Nog niet in deze bundel (deel 2, volgende run van de Verspreider):** de 20 overige ontvangers van 29 nov (`bundel-2026-11-29-codes.md` mail 9 tot 28; voor hen ligt al een ongekeurde, niet verstuurde opvolgmail in `opvolg-2026-12-02.md`, die wordt dan vervangen door een fotovraag), de codes van 30 nov en 1 dec (`bundel-2026-11-30-codes.md`, `bundel-2026-12-01-codes.md`, `bundel-2026-12-01-b.md`, Loft Studios, ZeroDotCMD), en wie na 4 dec een code kreeg (te vroeg om te vragen, die vanaf 11 dec). Testers met de code "Testers Pro (10)": in geplaatst.md staat geen enkele aanmelding, dus geen mail.
+**Deel 2 (onderaan, mail 28 tot 47):** de 20 overige ontvangers van 29 nov. **Nog niet in deze bundel:** de codes van 30 nov en 1 dec (`bundel-2026-11-30-codes.md`, `bundel-2026-12-01-codes.md`, `bundel-2026-12-01-b.md`, Loft Studios, ZeroDotCMD), en wie na 4 dec een code kreeg (te vroeg om te vragen, die vanaf 11 dec). Testers met de code "Testers Pro (10)": in geplaatst.md staat geen enkele aanmelding, dus geen mail.
 
 ---
 
@@ -489,6 +489,333 @@ Hi,
 A short follow-up on Click Cuts. Did you try it on one of your giant figures? Please tell me what worked and what did not. If the code did not work at checkout, just reply.
 
 If you printed parts that Click Cuts split, may we show a photo on our product page? With your channel name or anonymous, you choose.
+
+Thijs
+Dortus, dortus.com
+```
+
+
+---
+
+## Deel 2: de overige ontvangers van zo 29 nov (mail 28 tot 47)
+
+Door de Verspreider, ma 7 dec ±11:40 NL. Bron: `bundel-2026-11-29-codes.md` mail 9 tot 28, allemaal Click Cuts (Outreach Click Cuts), verstuurd zo 29 nov ±01:35 tot 02:45 (geplaatst.md regel 136). Deze mails **vervangen** de opvolgmails in `opvolg-2026-12-02.md` (nooit gekeurd, nooit verstuurd): stuur die dus niet meer. Versturen vanaf: nu. Stuur deel 2 pas na deel 1 (warmere mensen eerst). Wie wat maakt: uit de bundel van 29 nov (DERDEN, YouTube, 28 nov).
+
+## 28. Almost Shiny · [kanaal](https://www.youtube.com/@almostshiny)
+- **Wie:** props en cosplay, Megatron-helm (Transformers 2007), eigen gratis STL's.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 9).
+
+Onderwerp: `Re: Your Megatron helmet: free Click Cuts license`
+```
+Hi Almost Shiny,
+
+Last week I sent you a free Click Cuts license after your Megatron helmet video. Did you get to try it on a helmet, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 29. DaBuild (Dan) · [kanaal](https://www.youtube.com/@DaBuild)
+- **Wie:** propmaker, full-size RoboCop-hoofd.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 10).
+
+Onderwerp: `Re: Your full-size RoboCop head: free Click Cuts license`
+```
+Hi Dan,
+
+I wrote to you last week after your full-size RoboCop head. Did Click Cuts help on a head or a sword, or did something get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 30. Mimic Hobby (Parker en Megs) · [kanaal](https://www.youtube.com/@MimicHobby)
+- **Wie:** grote displaybeelden en geprinte cosplay, magnetisch Ambessa-beeld.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 11).
+
+Onderwerp: `Re: Your magnetised Ambessa statue: free Click Cuts license`
+```
+Hi Parker and Megs,
+
+I sent you a Click Cuts license last week after your magnetised Ambessa statue. Did you get to split a statue with it, and did anything feel clumsy? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 31. Matthew Trahan · [kanaal](https://www.youtube.com/@matthew.trahan)
+- **Wie:** print grote dingen: stoel, kroonluchter, gym.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 12).
+
+Onderwerp: `Re: Your 3D printed chair: free Click Cuts license`
+```
+Hi Matthew,
+
+I wrote to you last week after your comfiest chair video. Did you get to try Click Cuts on one of your big builds, and what got in the way, if anything? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 32. Tiffany Gordon Cosplay · [kanaal](https://www.youtube.com/@TiffanyGordonCosplay)
+- **Wie:** kostuums en props, LadyDevimon-reeks, print op Bambu en Flashforge.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 13).
+
+Onderwerp: `Re: Your LadyDevimon arm: free Click Cuts license`
+```
+Hi Tiffany,
+
+I sent you a Click Cuts license last week after part 3 of your LadyDevimon series. Did you get to try it on a long piece like that arm, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 33. Greedy 3D (Tony) · [kanaal](https://www.youtube.com/@greedy3d480)
+- **Wie:** print en schildert, Anycubic-vergelijking, Hulk-buste.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 14).
+
+Onderwerp: `Re: Bigger isn't always better: free Click Cuts license`
+```
+Hi Tony,
+
+Last week I sent you a Click Cuts license after your Anycubic line-up. Did you get to try it on a bust on the smaller printer, and how did it go? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 34. Brandon Tucker 3D · [kanaal](https://www.youtube.com/@BrandonTucker3D)
+- **Wie:** propkanaal, Dummy 13 op 800%.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 15).
+
+Onderwerp: `Re: Your 800% Dummy 13: free Click Cuts license`
+```
+Hi Brandon,
+
+I wrote to you last week after your 800% Dummy 13. Did you get a chance to try Click Cuts, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 35. All Things Art · [kanaal](https://www.youtube.com/@ItsAllThingsArt)
+- **Wie:** beelden printen en schilderen, 1/3-beeld op de GK3 Ultra.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 16).
+
+Onderwerp: `Re: Your 1/3 scale statue: free Click Cuts license`
+```
+Hi All Things Art,
+
+I sent you a Click Cuts license last week after your 1/3 scale statue. Did you get to split a statue with it, and what worked or didn't? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 36. MandicReally · [kanaal](https://www.youtube.com/@MandicReally)
+- **Wie:** grote lange prints, 48-uursprint die twee keer mislukte.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 17).
+
+Onderwerp: `Re: After a 48-hour print failed twice: free Click Cuts license`
+```
+Hi MandicReally,
+
+I wrote to you last week after your 48-hour print that failed twice. Did you get to try printing something big in smaller parts with Click Cuts, and how did it go? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 37. Outworld Atelier · [kanaal](https://www.youtube.com/@OutworldAtelier)
+- **Wie:** diorama's en levensgrote bustes, Batman 1:1.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 18).
+
+Onderwerp: `Re: Your 1:1 Batman: free Click Cuts license`
+```
+Hi Outworld Atelier,
+
+I sent you a Click Cuts license last week after your life-size Batman. Did you get to try it on a life-size piece, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 38. Emily Boe (universeofemily) · [kanaal](https://www.youtube.com/@universeofemily)
+- **Wie:** kostuum- en proptutorials, geprinte feeënvleugels.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 19).
+
+Onderwerp: `Re: Your 3D printed fairy wings: free Click Cuts license`
+```
+Hi Emily,
+
+I wrote to you last week after your fairy wings tutorial. Did you get to try Click Cuts on a pair of wings, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 39. Brian's Big List of Projects · [kanaal](https://www.youtube.com/@BriansBigListOfProjects)
+- **Wie:** maker, levensgroot Batman-beeld.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 20).
+
+Onderwerp: `Re: Your life size Batman: free Click Cuts license`
+```
+Hi Brian,
+
+I sent you a Click Cuts license last week, when you were working on the life size Batman. How is the statue going, and did Click Cuts help or get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 40. Nerd Affiliated (HeyArcher) · [kanaal](https://www.youtube.com/@NerdAffiliated)
+- **Wie:** props en con-pakken, Power Axe (Power Rangers).
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 21).
+
+Onderwerp: `Re: Your next build, the Power Axe: free Click Cuts license`
+```
+Hi Archer,
+
+I wrote to you last week when you announced the Power Axe build. Did you get to try Click Cuts on it, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 41. Smarts & Crafts (Pops) · [kanaal](https://www.youtube.com/@smarts-n-crafts)
+- **Wie:** resinbeelden printen en schilderen, Goku-beeld.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 22).
+
+Onderwerp: `Re: Your Goku statue build: free Click Cuts license`
+```
+Hi Pops,
+
+I sent you a Click Cuts license last week after your Goku statue build. Did you get to try it on a statue bigger than one resin plate, and how did it go? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 42. 3Demon · [kanaal](https://www.youtube.com/@3demon_3dprint)
+- **Wie:** ontwerpers uit Praag, verkopen cosplay-STL's, WESTAR-35-montage.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 23).
+
+Onderwerp: `Re: Your WESTAR-35 assembly: free Click Cuts license`
+```
+Hi 3Demon team,
+
+I wrote to you last week after your WESTAR-35 assembly video. As designers who care where parts split, did you try Click Cuts, and what would you change? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 43. Lukis3D Studio (Lukis) · [kanaal](https://www.youtube.com/@Lukis3D)
+- **Wie:** eigen modellen op MakerWorld, Mega Charizard X in delen.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 24).
+
+Onderwerp: `Re: Your Mega Charizard X: free Click Cuts license`
+```
+Hi Lukis,
+
+I sent you a Click Cuts license last week after your Mega Charizard X assembly. Did you get to try it on one of your models, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 44. JC in Progress · [kanaal](https://www.youtube.com/@JC_in_Progress)
+- **Wie:** gestileerde figuren en beelden, levensgrote Zombie Wolverine.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 25).
+
+Onderwerp: `Re: Your life-size Zombie Wolverine: free Click Cuts license`
+```
+Hi JC in Progress team,
+
+I wrote to you last week after your life-size Zombie Wolverine. Did you get to try Click Cuts on a big figure, and what worked or didn't? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 45. Trey Eversman (TreyTV) · [kanaal](https://www.youtube.com/@TreyEversman)
+- **Wie:** cosplay, armor en props, reuzen-LEGO Spider-Man.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 26).
+
+Onderwerp: `Re: Your giant LEGO Spider-Man: free Click Cuts license`
+```
+Hi Trey,
+
+I sent you a Click Cuts license last week after your giant LEGO Spider-Man. Did you get to try it on a mask or armor piece, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 46. Miniature Adventures · [kanaal](https://www.youtube.com/@MiniatureAdventures)
+- **Wie:** grote FDM-terreinbouw, Star Trek warp core room.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 27).
+
+Onderwerp: `Re: Your warp core room: free Click Cuts license`
+```
+Hi Miniature Adventures team,
+
+I wrote to you last week after your warp core room. Did you get to try Click Cuts on a terrain piece, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
+
+Thijs
+Dortus, dortus.com
+```
+
+## 47. Zibartas · [kanaal](https://www.youtube.com/@Zibartas)
+- **Wie:** robotica en animatronische cosplay, Sulfuras-hamer.
+- **Code:** Click Cuts, zo 29 nov (geplaatst.md regel 136, mail 28).
+
+Onderwerp: `Re: Your Sulfuras build: free Click Cuts license`
+```
+Hi Zibartas,
+
+I sent you a Click Cuts license last week after your Sulfuras hammer build. Did you get to try it on a big prop, and did anything get in the way? If the code gave you trouble at checkout, just reply and I'll sort it out.
+
+If you printed something Click Cuts split, may we show a photo on our product page? With your name or anonymous, your choice.
 
 Thijs
 Dortus, dortus.com
