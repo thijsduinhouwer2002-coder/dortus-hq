@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pm-click-cuts-20261207T173814",
+   "namespace": "dortus",
+   "value": "knipper (tools/split/knip.js) weigert elk niet-waterdicht model met een throw op regel 92; bij nieuwe knipper-issues eerst op tak webtool-meten-3mf kijken, main loopt achter",
+   "tags": [
+    "pm-click-cuts"
+   ],
+   "createdAt": 1796665094578,
+   "updatedAt": 1796665094578
+  }
+ ]
+}
