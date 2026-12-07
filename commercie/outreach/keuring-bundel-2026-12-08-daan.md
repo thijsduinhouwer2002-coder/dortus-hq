@@ -90,3 +90,32 @@ Middenstukken verschillen echt (B5 "al met de hand gedaan", B7 eerst de eerlijke
 ## Kan (mag later)
 - B5, B6, B8, B9 hebben geen fotovraag; bij BitGem (lieten al printen) past "if you ever print one, I'd love a photo" goed.
 - B10: een vaste pose zonder rig met de 3D-cursor scharnieren is lastiger dan de zin laat klinken; "add a joint by hand" zou nog voorzichtiger zijn.
+
+---
+
+# Deel 3: B13 tot B19 (#1004), Daan ma 7 dec 03:56 NL
+
+Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+**Nagekeken met curl (GEZIEN):** kitpagina 200 met "10 parts, 9 joints", de hele PrusaSlicer-zin, "five ball joints and five hinges", "love to see a photo"; Pro-pagina met alle gebruikte zinnen (ook "No rig? Put the 3D cursor on a knee and Click Joints Pro adds the joint right there"). Alle zeven modellen via de Sketchfab-API: likes, weergaven, modeltekst en leeftijdsgrens (alle false) kloppen met de bundel. Bij alle zeven staat een adres in de profieltekst, op de genoemde plek. Ontdubbeld: grep op alle zeven namen in commercie/, organisatie/archief/, berichten/ buiten deze bundel: 0 treffers. De voorbeeldbeelden van alle zeven modellen zelf bekeken.
+
+Lat: de goedgekeurde mails B1 tot B12 (zelfde opbouw, cijfer 8).
+
+| Mail | Oordeel | Cijfer | Waarom |
+|---|---|---|---|
+| B13 Winged Boots | **ja** | 8 | Antwoordt op hun eigen vraag om ideeën; eerlijk over lowpoly (King 3.596 driehoeken, GEZIEN). |
+| B14 SeanNicolas | **ja** | 8 | Noemt vier eigen personages, "with his wand" klopt met de modeltekst; "never on a beetle" is eerlijk en warm. |
+| B15 vrimen | **nee** | 5 | De soldaat is geen eigen ontwerp: tags "half-life" en "Alliance", en het beeld toont het gasmasker met blauwe ogen van de soldaten uit Half-Life (GEZIEN). Dat is een personage van een groot merk; we raden geen print daarvan aan. |
+| B16 better_peter | **ja** | 8 | Haakt aan op zijn eigen verhaal; slicerzin woord voor woord van de kitpagina; 1.247 likes klopt (DERDEN). |
+| B17 Firewarden | **ja** | 8 | Retro-speelgoed is een eigen vondst; 40.917 weergaven klopt (DERDEN). Cursorzin zoals B12 (eerder ja). |
+| B18 everlastinggrey | **ja** | 8 | Kort, bedankt voor gratis werk, eerlijke noot. |
+| B19 Slayver | **ja** | 8 | "112 modules", "several millions different characters" letterlijk uit zijn tekst; eerlijk over losse uitrusting. |
+
+Geen sjabloon: elke opening haakt aan op iets wat alleen bij die maker staat (vraag om ideeën, het verhaal van de harde schijf, de PS1-tijd, het modulaire systeem).
+
+## Moet (blokkeert)
+- B15 niet versturen zoals hij staat. Opnieuw schrijven rond een eigen personage van vrimen (in zijn lijst onder meer Fallen monk, Rat man, Military vagabond, Just man; kijk met curl of het gerigd is en geen merk), dan nakeuring door Lotte of Daan. Lukt dat niet, dan B15 laten vallen: 18 voor di 8 dec is goed.
+
+## Kan (mag later)
+- B18: de politierobot heeft vooral dunne robotbenen, geen grote platen; "not on thin robot legs like the bot's" past beter bij het beeld.
+- B19: onderwerp is groot ("each one as a printed figure"); "Your modular soldiers as printed figures" belooft minder.
