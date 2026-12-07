@@ -1,13 +1,13 @@
 ## Beeldvergelijking Rollwright, Obsidian latest met installer earliest (week-latest-earliest)
-GROOT: 0 (grens 0.4% van de pixels, drempel 24/255 per kanaal; 87 plaatjes vergeleken; niet meegeteld: * [50, 755, 345, 800]; * [290, 0, 610, 28]; m10-* [880, 28, 1024, 105]; l1-* [845, 126, 930, 150]; l1-* [0, 40, 345, 750]; l1-* [940, 30, 1024, 90]; l1-logboek.png [765, 186, 845, 210]; l1-logboek.png [765, 270, 845, 294]; l1-logboek-tekst.png [765, 218, 845, 236]; l1-logboek-tekst.png [765, 288, 845, 306]; l1-logboek-tekst.png [765, 372, 845, 390])
-Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d37047468f608b07c0, commitdatum 1795392492, 2026-11-23T00:16:21Z
+GROOT: 2 (grens 0.4% van de pixels, drempel 24/255 per kanaal; 87 plaatjes vergeleken; niet meegeteld: * [50, 755, 345, 800]; * [290, 0, 610, 28]; m10-* [880, 28, 1024, 105]; l1-* [845, 126, 930, 150]; l1-* [0, 40, 345, 750]; l1-* [940, 30, 1024, 90]; l1-logboek.png [765, 186, 845, 210]; l1-logboek.png [765, 270, 845, 294]; l1-logboek-tekst.png [765, 218, 845, 236]; l1-logboek-tekst.png [765, 288, 845, 306]; l1-logboek-tekst.png [765, 372, 845, 390])
+Referentie: referentie uit run 46329634177, commit 53b32d8a6ddb1bc37480295442d449be29fd2073, commitdatum 1795998820, 2026-11-30T00:39:56Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-leesweergave.png | gelijk | |
 | b1-bewaren-voor-herstart.png | gelijk | |
-| b2-bewaren-na-herstart.png | 40 px (0.005%), ruis | |
-| b3-klik-en-herstart.png | 2036 px (0.249%), ruis | |
+| b2-bewaren-na-herstart.png | 2193 px (0.268%), ruis | |
+| b3-klik-en-herstart.png | 1982 px (0.242%), ruis | |
 | blok-lezen-donker.png | gelijk | |
 | blok-lezen.png | gelijk | |
 | blok-live-preview-donker.png | gelijk | |
@@ -18,44 +18,44 @@ Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d370474
 | classic-rustig-fumble-licht.png | gelijk | |
 | classic-rustig-naast-arcane.png | gelijk | |
 | classic-rustig-naast-parchment.png | gelijk | |
-| crit-crit-donker.png | 257 px (0.031%), ruis | |
-| crit-crit-licht.png | 263 px (0.032%), ruis | |
-| crit-fumble-donker.png | 427 px (0.052%), ruis | |
-| crit-fumble-licht.png | 441 px (0.054%), ruis | |
-| g1-geschiedenis-lezen.png | 1728 px (0.211%), ruis | |
-| g2-geschiedenis-vier-keer-lezen.png | 957 px (0.117%), ruis | |
-| g3-geschiedenis-live-preview.png | 427 px (0.052%), ruis | |
-| g4-geschiedenis-vier-keer-live-preview.png | 698 px (0.085%), ruis | |
-| l1-logboek-tekst.png | gelijk | |
-| l1-logboek.png | 60 px (0.007%), ruis | |
+| crit-crit-donker.png | gelijk | |
+| crit-crit-licht.png | gelijk | |
+| crit-fumble-donker.png | gelijk | |
+| crit-fumble-licht.png | gelijk | |
+| g1-geschiedenis-lezen.png | 1379 px (0.168%), ruis | |
+| g2-geschiedenis-vier-keer-lezen.png | 852 px (0.104%), ruis | |
+| g3-geschiedenis-live-preview.png | 1475 px (0.180%), ruis | |
+| g4-geschiedenis-vier-keer-live-preview.png | 639 px (0.078%), ruis | |
+| l1-logboek-tekst.png | 5947 px (0.726%), x 377 tot 998, y 52 tot 369 | GROOT |
+| l1-logboek.png | 4510 px (0.551%), x 377 tot 998, y 52 tot 269 | GROOT |
 | lijst-1-lezen-donker.png | gelijk | |
 | lijst-1-lezen.png | gelijk | |
 | lijst-2-live-preview-donker.png | gelijk | |
 | lijst-2-live-preview.png | gelijk | |
-| lijst-3-geschiedenis-donker.png | 594 px (0.062%), ruis | |
-| lijst-3-geschiedenis.png | 636 px (0.066%), ruis | |
+| lijst-3-geschiedenis-donker.png | gelijk | |
+| lijst-3-geschiedenis.png | gelijk | |
 | m1-venster-live-preview.png | gelijk | |
 | m10-ingevoegd-melding.png | gelijk | |
 | m10-venster-zonder-formule.png | gelijk | |
-| m2-na-replace-live-preview.png | gelijk | |
+| m2-na-replace-live-preview.png | 1570 px (0.192%), ruis | |
 | m3-venster-ongedaan.png | gelijk | |
 | m4-na-ctrl-z.png | gelijk | |
 | m5-venster-voor-escape.png | gelijk | |
 | m6-venster-lezen.png | gelijk | |
 | m7-na-replace-lezen.png | gelijk | |
-| m8-venster-tabel.png | gelijk | |
+| m8-venster-tabel.png | 75 px (0.009%), ruis | |
 | m9-venster-enter.png | gelijk | |
-| notitiesfeer-eis2.png | gelijk | |
+| notitiesfeer-eis2.png | 31 px (0.004%), ruis | |
 | parchment-nat20-donker.png | gelijk | |
 | parchment-nat20-licht.png | gelijk | |
 | s1-secties-lezen.png | gelijk | |
 | s2-secties-live-preview.png | gelijk | |
-| s3-ctrl-klik-lezen.png | 176 px (0.021%), ruis | |
-| s4-ctrl-klik-live-preview.png | 276 px (0.034%), ruis | |
+| s3-ctrl-klik-lezen.png | 124 px (0.015%), ruis | |
+| s4-ctrl-klik-live-preview.png | 369 px (0.045%), ruis | |
 | skin-tegels-donker.png | gelijk | |
 | skin-tegels-licht.png | gelijk | |
-| skins-parchment-donker.png | gelijk | |
-| skins-parchment-licht.png | gelijk | |
+| skins-parchment-donker.png | 42 px (0.005%), ruis | |
+| skins-parchment-licht.png | 137 px (0.017%), ruis | |
 | t1-tabellen-lezen.png | gelijk | |
 | t2-tabellen-live-preview.png | gelijk | |
 | tabel-arcane-donker.png | gelijk | |
@@ -78,8 +78,8 @@ Referentie: referentie uit run 45087195189, commit 900182c55acc1b3bdebc68d370474
 | winkel-1-lezen.png | gelijk | |
 | winkel-2-live-preview-donker.png | gelijk | |
 | winkel-2-live-preview.png | gelijk | |
-| winkel-3-geschiedenis-donker.png | 594 px (0.073%), ruis | |
-| winkel-3-geschiedenis.png | 636 px (0.078%), ruis | |
+| winkel-3-geschiedenis-donker.png | gelijk | |
+| winkel-3-geschiedenis.png | gelijk | |
 | z1-zichzelf-lezen.png | gelijk | |
 | z2-zichzelf-live-preview.png | gelijk | |
 | z3-zichzelf-ingevoegd.png | gelijk | |
