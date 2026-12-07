@@ -85,8 +85,8 @@ jobs:
           bash $MAP/../regisseur-67/neem_op.sh $OPN
           grep -E "KORT|Traceback" /tmp/opname67.log | tail -40 || true
           [ -s $OPN/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
-          # proef 7 dec 12:05 gaf 0 beelden (ImageMagick 'import' ontbrak) en toch een lege montage: nu meteen stoppen
-          python3 -c "import json,sys; n=json.load(open('$OPN/film.json')).get('n',0); print('beelden', n); sys.exit(0 if n>0 else 1)" || { mkdir -p /tmp/klaar; gzip -9c /tmp/opname67.log > /tmp/klaar/opname.log.gz; echo "FOUT: 0 beelden"; exit 1; }
+          # proef 7 dec 12:05 gaf geen kliks (ImageMagick 'import' ontbrak) en toch een lege montage: nu meteen stoppen ('n' is altijd 0)
+          python3 -c "import json,sys; k=len(json.load(open('$OPN/film.json')).get('kliks',[])); print('kliks', k); sys.exit(0 if k>0 else 1)" || { echo "FOUT: geen kliks in film.json, opname mislukt"; exit 1; }
           mkdir -p /tmp/klaar && gzip -9c /tmp/opname67.log > /tmp/klaar/opname.log.gz
       - name: Montage
         run: |
