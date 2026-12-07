@@ -4,7 +4,7 @@ Code: repo dortus, tak `webtool-split-pro` (gebaseerd op `webtool-meten-3mf`, du
 Prijs: **$19 eenmalig** (Thijs 7 dec ±19:55, bord).
 
 ## Wat Pro nu doet (GEZIEN, eigen test 7 dec)
-- Gaten voor schijfmagneten in plaats van pennen (diameter en hoogte zelf kiezen, standaard 6 x 2 mm; gat = magneet + 2x speling, diepte magneet + 0,2 mm, aan beide kanten van elke snede).
+- Gaten voor schijfmagneten in plaats van pennen (diameter en hoogte zelf kiezen, standaard 6 x 2 mm; gat = magneet + 2x speling, diepte magneet + 0,2 mm, aan beide kanten van elke snede). Twee magneten per snijvlak waar ze passen (wand ertussen minstens 2,2 mm), zodat een deel niet kan draaien; past er maar één, dan meldt de pagina en de README dat die verbinding kan draaien (nakeuring #1106).
 - Elk deel op zijn grootste vlakke kant gelegd (na een snede bijna altijd het snijvlak).
 - Zwaard 1030 mm op A1: 5 delen, 4 magneetparen, alle STL's waterdicht (trimesh), bodemvlak deel 1 van 7 naar 976 mm2.
 - Gratis rechte snede met pennen werkt als voorheen (5 delen, 5 pennen).
@@ -19,7 +19,7 @@ Prijs: **$19 eenmalig** (Thijs 7 dec ±19:55, bord).
 - Beschrijving (Engels):
 
   > Split Pro unlocks two extras in the free STL splitter on dortus.com/tools/split/:
-  > - Holes for disc magnets instead of pins. Pick your magnet size; the tool puts matching holes on both sides of every cut and tells you how many magnets you need.
+  > - Holes for disc magnets instead of pins. Pick your magnet size; the tool puts matching holes on both sides of every cut, two per cut where they fit so parts cannot turn, and tells you how many magnets you need.
   > - Every part laid on its biggest flat face, ready for your slicer.
   >
   > Everything still runs in your browser. Your model is never uploaded. One payment, no subscription.

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261207T201018",
+   "namespace": "dortus",
+   "value": "manifold-3d knipper magneten: één rond magneetgat per snijvlak laat het deel draaien; in pinSpots bij magnets want minstens 2 zetten, minGap houdt 2,2 mm wand tussen de gaten; snel testen in Node met een staaf 14x14 (1 magneet) en plank 60x12 (2)",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796674218906,
+   "updatedAt": 1796674218906
+  }
+ ]
+}
