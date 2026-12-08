@@ -1,0 +1,24 @@
+{
+  "titel": "Pin Cut (was Click Cuts Lite), eerste galerijbeeld op Blender Extensions voor de herindiening van 1.1.0 (issue #1026), ronde 1",
+  "rol": "You use Blender and own a home 3D printer. Your model is too big for your printer, so you want to cut it into parts that join with pins. You search the free add-ons on extensions.blender.org for 'split' and '3d print' and see these first images in the results. Which add-on do you open and install first?",
+  "ons": [
+    {
+      "naam": "r1: paard in twee delen open als een boek, gaten links, pennen rechts, uitvergroting van een pen en het echte paneel van Pin Cut 1.1.0",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/cuts-lite-eerste/beelden/pincut-eerste-r1-1920x1080.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Easy-Print (extensions.blender.org/add-ons/easy-print, eerste beeld, GEZIEN 8 dec met curl)",
+      "url": "https://extensions.blender.org/media/thumbnails/2f/2fec722748a1beb692b62dfad1f1e602e0f2c5210ac46b1f4f4e5910734e58b2_1920x1080.webp"
+    },
+    {
+      "naam": "SnapSplit (extensions.blender.org/add-ons/snapsplit, eerste beeld, GEZIEN 8 dec met curl)",
+      "url": "https://extensions.blender.org/media/thumbnails/d2/d223efdf18b319916edbf18729b60d3e56876f157e387a51b8b2875638e40b18_1920x1080.webp"
+    },
+    {
+      "naam": "EasySlice Print (extensions.blender.org/add-ons/easy-slice-print, eerste beeld, GEZIEN 8 dec met curl)",
+      "url": "https://extensions.blender.org/media/thumbnails/7f/7f182b5d2d09fd2b48344f28b60f4b1e1dbc947703f4502c7f704ceb1585c2c4_1920x1080.webp"
+    }
+  ]
+}

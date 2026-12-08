@@ -17,3 +17,9 @@ xvfb-run -s "-screen 0 1920x1080x24" blender --gpu-backend opengl snij.blend --p
 LT_INZET_R=175 LT_INZET_X=655 LT_INZET_Y=470 python3 bron/tekst.py render.png render.json snij.json scherm.png uit.jpg producten/blender-splitser/merk/icoon.svg a
 ```
 Blinde test: set `organisatie/blindtest/sets/click-cuts-lite-eerste.json`.
+
+## Pin Cut r1 (herindiening 1.1.0, issue #1026, beeldmaker, di 8 dec 2026)
+
+Waarom: Extensions wees Click Cuts Lite af om onder meer reclame (regels 6.1 tot 6.3). Het oude beeld noemde "Click Cuts Lite" met een FREE-label en het oude paneel; dat mag niet meer. **Beeld** `beelden/pincut-eerste-r1-1920x1080.jpg`: titel "Pin Cut" met de tagline uit het manifest van zip 1.1.0 ("Cut a model for 3D print with pins, a fit test and STL export"), geen woord over Click Cuts, Lite, FREE of een betaalde versie, geen icoon van Click Cuts.
+
+Hoe gemaakt: **alleen tekst en paneel nieuw, geen nieuwe render** (Blender stond niet klaar op deze machine binnen de tijd). Achtergrond is de bestaande render `beelden/render-r1.jpg` (zelfde paard, gesneden met de knoppen van zip 1.0.0; niet opnieuw gesneden met 1.1.0. De paneelregel "2 parts, 4 pins of 5 mm" van 1.1.0 is wel gelijk aan die van de 1.0.0-snede). De ronde uitvergroting is uitgesneden uit het oude r1-beeld (zelfde tweede camera). Het paneel rechts is een uitsnede uit `producten/blender-splitser/lite/winkel/lite-na.png` (echte schermafbeelding van zip 1.1.0 in Blender 4.2.23, met Make fit test en Export STL files), 1,72 keer vergroot; alleen de regel met de objectnaam (Suzanne, het testmodel) is weggelaten, verder niets nagetekend. Lettertype Poppins (OFL 1.1). Opmaak met een Pillow-script naar het voorbeeld van `bron/tekst.py` (zelfde kleuren en maten, zonder icoon en FREE). Blinde test: set `organisatie/blindtest/sets/pin-cut-eerste.json`.
