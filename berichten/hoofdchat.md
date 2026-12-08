@@ -176,3 +176,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 18:39 hoofdchat: review-mail aan 2 kopers verstuurd. Vindbaarheid: 3 lange agents gestart (Gumroad/Superhive/itch, modelsites, dortus.com/BOOTH), uitkomst in commercie/vindbaar/2026-12-08-*.md; daarna keuring Daan en doorvoeren.
 - 18:58 Daan: klaar om te versturen: commercie/outreach/affiliate-knipper-2026-12-08-h.md, 3 mails (H1 tot H3, Engels), gekeurd door Daan (#1232)
 - klaar om te versturen: commercie/outreach/print-vraag-2026-12-08.md (gekeurd door aparte keurder-agent, nakeuring akkoord ja)
+- 19:12 hoofdchat: affiliate H1-H3 en print-vraag A/B/C gaan morgen (9 dec) uit: daglimiet 20 is vandaag op (19 outreach plus 2 reviewmails). Meters live: meters/stand.md (run 48126744806 groen).
