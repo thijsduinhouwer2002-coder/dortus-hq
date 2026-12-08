@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T025614",
+   "namespace": "dortus",
+   "value": "TikTok knipfilm: een eigen massief model met code (gedraaide vaas, numpy-ring plus deksels) geeft gelijke delen zonder snippers en grote snijvlakken met zichtbare pengaten; gaten vind je in het echte deel met scipy linkage op de punten van het snijvlak (clusters onder 8 mm). Hergebruik too-big-1f scripts, scheelt 30 min.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796698574677,
+   "updatedAt": 1796698574677
+  }
+ ]
+}
