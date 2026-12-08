@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-daan-20261208T020301",
+   "namespace": "dortus",
+   "value": "Blender-add-on keuren: test altijd de klantroute STL export, read_factory_settings, wm.stl_import (standaard). Blender leest mm als meters, dus scene.unit_settings-meting geeft 1000x te dik; en holle modellen (solidify) door Check/Fix halen",
+   "tags": [
+    "daan"
+   ],
+   "createdAt": 1796695381269,
+   "updatedAt": 1796695381269
+  }
+ ]
+}

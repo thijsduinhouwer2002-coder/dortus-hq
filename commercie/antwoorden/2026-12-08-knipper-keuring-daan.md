@@ -56,3 +56,40 @@ Geen.
 1. Hoofdchat: doe eerst het advies (15 berichten lezen) en plaats dan antwoord 3 met link. 3B alleen als dat niet lukt.
 2. Na 3B geen losse reactie met alleen een link (leest als reclame). Zet de link later met "Edit" in het eigen bericht, op de plek van "I'll add it once the forum lets me".
 3. "I made one": het account is van Dortus/Thijs; "we made one" is net eerlijker (gold ook al bij #1133).
+
+---
+
+# Keuring antwoord 4 r/ElegooNeptune4 (#1146), di 8 dec ±03:05 NL, Daan
+Wat ik keurde: `commercie/antwoorden/2026-12-08-knipper.md` kopje 4.
+Akkoord: **nee, 7** (één zin fout, daarna ja)
+
+## Deel A
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| 1 | Draad klopt: "despite the slicer saying my model is within the 420mm build plate, the print fails because it's moving out of range", 25 nov, 1 reactie (Arctic Shift posts/ids, GEZIEN 03:00 NL). | Feit | hoog |
+| 2 | Knipperfeiten kloppen met de live pagina: "until every part fits your bed (2 mm margin on every side)", pengaten op beide kanten, te dun vlak geen pen, niets geüpload (curl /tools/split/ en knip.js `margin: 2.0`, GEZIEN 03:00 NL). | Feit | hoog |
+| 3 | De drie oorzaken staan als gok in de tekst ("My guesses, in order"). Goed. | Feit | hoog |
+| 4 | **Fout:** "Any slicer's cut tool does that." Cura (ook Elegoo Cura, veel gebruikt bij de Neptune 4) heeft geen ingebouwde snijfunctie, alleen via plug-ins. OrcaSlicer, PrusaSlicer en Bambu Studio wel. | Feit (mijn kennis, niet met curl nagekeken) | hoog |
+| 5 | Rok/brim als eerste gok is zwak: Cura en Orca rekenen rok en brim al mee als ze zeggen dat het past. Mag blijven als gok, maar staat nu bovenaan. | Vermoeden | midden |
+| 6 | Mist de beste eerste stap: Klipper (Neptune 4 Max) meldt "Move out of range: X Y Z". Die getallen zeggen welke as en waar, dan hoeft hij niet te gokken. | Feit | hoog |
+
+## Deel B
+| # | Bevinding | Regel |
+|---|---|---|
+| 1 | Zegt open "I also made", noemt grenzen, geen AI, niets beweerd over ons printen. In orde. | eerlijk |
+| 2 | Regels van r/ElegooNeptune4 zijn niet gelezen (niet in het bestand, ik kon ze ook niet ophalen). Hoofdchat leest de zijbalk vóór plaatsen. | regels per plek |
+
+## Deel C
+| Vraag | Cijfer | Waarom, vergeleken met |
+|---|---|---|
+| Helpt het de vraagsteller echt? | 7 | Eerst zijn probleem, dan pas de knipper: goed. Maar een feitelijke fout en de foutmelding wordt niet gevraagd. Concurrent in dezelfde soort draden: modelfilekit op het Prusa-forum ("disclosure: it's my site"), kort en zonder fout. |
+| Past de link? | 8 | Ja. Hij wil de printer al verkopen; splitsen met marge is een echte uitweg en staat als laatste optie met eerlijke grenzen. Laatste alinea mag blijven. |
+| Zou Thijs er trots op zijn? | 7 | Met de fout erin niet: een Neptune-gebruiker met Elegoo Cura zoekt die snijknop en vindt hem niet. |
+
+## Moet
+1. Vervang "Any slicer's cut tool does that." door bijvoorbeeld "OrcaSlicer, PrusaSlicer and Bambu Studio have a cut tool for that (Cura doesn't, out of the box)."
+
+## Kan
+1. Begin de lijst met: "What does the error say exactly? Klipper prints something like 'Move out of range: 425.0 210.0 0.3', and those numbers tell you which axis and where." Zet rok/brim lager.
+2. "I also made" leest vanaf het account van Thijs prima; "we" mag ook.
+3. Klein draadje (18k leden, 13 dagen oud): verkoopwaarde laag (GOK). Niet voor een betere plek laten gaan op de Reddit-dag.
