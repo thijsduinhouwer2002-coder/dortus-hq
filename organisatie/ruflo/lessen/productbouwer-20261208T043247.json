@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261208T043247",
+   "namespace": "dortus",
+   "value": "Blender voxel remesh van een open vlak: gaten dichten geeft een plat ding zonder volume; beslis wand op open randen vóór het dichten en houd de Solidify-wandkopie alleen als die 2x volume geeft (Print Doctor make_solid)",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796704367391,
+   "updatedAt": 1796704367391
+  }
+ ]
+}

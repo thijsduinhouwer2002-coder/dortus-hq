@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "print_doctor"
-version = "0.3.0"
+version = "0.4.0"
 name = "Print Doctor"
 tagline = "Check a model for 3D printing and fix it in one click"
 maintainer = "Dortus <thijs@dortus.com>"
