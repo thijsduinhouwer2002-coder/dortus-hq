@@ -4,3 +4,4 @@
 - Echte VRChat-avatar door de kit: een CC0-avatar als FBX (Unity-humanoid) zoeken met licentie (curl), importeren zonder Automatic Bone Orientation en Figure from rig draaien; de MakeHuman-toets met CATS/Unity-namen is nagebouwd, een echte avatar is het bewijs voor de kitdienst-tekst "ook VRChat".
 - Kitbeeld voor /avatar/ en BOOTH vernieuwen met de jurk zonder venstertjes zodra 1.2.18 uit is: de oude exploded met gaten in de jurk is het eerste wat een kitkoper ziet.
 - Beeldje-close-up voor /avatar/ en BOOTH: render van `levering/maak_beeldje.sh` (wave) met kleur en betere belichting, door de blinde test; nu toont de pagina alleen tekst over het beeldje in de kit (#1188), een beeld verkoopt het.
+- (hoofdchat 8 dec 20:06, koperfeedback commercie/antwoorden/2026-12-08-koper-feedback-pro.md) bereik van een gewricht vrij invullen; preview van de snede; dubbelscharnier knie en elleboog; betere heup en schouder.
