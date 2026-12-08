@@ -441,3 +441,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 23:07 hoofdchat: dortus.com Split Pro genummerde snijvlakken live (merge daf63ae, tak splitpro-plus, gekeurd met nakeuring); pro-labels.png 200 GEZIEN. Gumroad-tekst Split Pro volgt (splitpro-plus-tekst.md).
 - 8 dec 23:07 hoofdchat: Click Joints 0.1.6 uitgebracht via tag click-joints-v0.1.6 (workflow click-joints-uitgave.yml, zip sha 88e6733a); wacht op moderator extensions.blender.org.
 - 8 dec 23:10 hoofdchat: eerste uitgave-run 0.1.6 faalde (CRLF in zip, gebouwd op Windows); zip opnieuw uit git-blobs met LF (sha fedef3a3), tag click-joints-v0.1.6 opnieuw gezet. Les: zips op Windows bouwen met git archive -c core.autocrlf=false.
+- 8 dec 23:13 hoofdchat: Click Joints 0.1.6 geüpload naar extensions.blender.org (run 48173499521 groen, alle stappen); versiepagina toont 0.1.6 (curl GEZIEN). Wacht op moderator.
