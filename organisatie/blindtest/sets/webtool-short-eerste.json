@@ -1,12 +1,24 @@
 {
-  "titel": "Short knip-webtool, eerste beeld 'MODEL TOO BIG FOR YOUR PRINTER?' (#1060), tegen 2 Shorts van Cleave en 1 van CatPin (zelfde concurrenten als cuts-short-prop-eerste; opnieuw 7 dec 23:25 en 8 dec 01:25 na 429)",
+  "titel": "Short knip-webtool, eerste beeld 'MODEL TOO BIG FOR YOUR PRINTER?' (#1060), tegen 2 Shorts van Cleave en 1 van CatPin; opnieuw 8 dec 12:30: nieuw eerste beeld (delen hebben nu nummers in de tool)",
   "rol": "You scroll YouTube Shorts. You 3D print, and some models you download are bigger than your printer bed. You see these four video thumbnails. Pick the one you would tap and watch first.",
   "ons": [
-    {"naam": "Echte schermopname van de webtool: zwaard in 5 gekleurde delen, 'MODEL TOO BIG FOR YOUR PRINTER?'", "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-70/eerste-beeld.jpg"}
+    {
+      "naam": "Echte schermopname van de webtool: zwaard in 5 genummerde gekleurde delen, 'MODEL TOO BIG FOR YOUR PRINTER?'",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/regisseur-70/eerste-beeld.jpg"
+    }
   ],
   "concurrenten": [
-    {"naam": "Cleave Short, Wingspan Wider Than Your Bed? Split a Dragon for 3D Printing", "url": "https://i.ytimg.com/vi/wG1uQRg-RDY/oar2.jpg"},
-    {"naam": "Cleave Short, How Many Pieces Should a 3D Print Be? Let Blender Count", "url": "https://i.ytimg.com/vi/zzlK7cOwTuY/oar2.jpg"},
-    {"naam": "CatPin: Blender add-on for 3D printing (figure in parts)", "url": "https://i.ytimg.com/vi/EI-hga9EXH4/oardefault.jpg"}
+    {
+      "naam": "Cleave Short, Wingspan Wider Than Your Bed? Split a Dragon for 3D Printing",
+      "url": "https://i.ytimg.com/vi/wG1uQRg-RDY/oar2.jpg"
+    },
+    {
+      "naam": "Cleave Short, How Many Pieces Should a 3D Print Be? Let Blender Count",
+      "url": "https://i.ytimg.com/vi/zzlK7cOwTuY/oar2.jpg"
+    },
+    {
+      "naam": "CatPin: Blender add-on for 3D printing (figure in parts)",
+      "url": "https://i.ytimg.com/vi/EI-hga9EXH4/oardefault.jpg"
+    }
   ]
 }
