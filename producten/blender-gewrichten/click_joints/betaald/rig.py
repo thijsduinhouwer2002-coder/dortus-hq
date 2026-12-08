@@ -564,6 +564,17 @@ def ver_langs(punten, punt, richting):
     """Index van het punt dat het verst langs richting voorbij punt ligt (het midden van het lid voorbij het gewricht)."""
     return max(range(len(punten)), key=lambda i: (punten[i] - punt).dot(richting))
 KLEINE_KOGEL_MIN_MM = 3.0  # #953: de schouder probeert geen kogel kleiner dan dit (breekt bij poseren)
+KLEINE_KOGEL_DEEL = 0.75  # #1137: de kleinste kogel die de schouder probeert, als deel van de Auto-maat
+KLEINE_KOGEL_STAPPEN = 6  # even veel pogingen als sinds #953 (elke poging is een hele ronde plekken)
+
+
+def kleinere_maten(d0):
+    """#1137: de kleinere schoudermaten na "too close", van iets onder Auto tot 0,75 keer Auto.
+    Eerst zakte dit vast hooguit 3 mm (6 x 0,5); op AvatarSample_F 50 cm (Auto rond 16 mm) was dat te weinig en
+    vielen beide schouders weg terwijl 40 cm wel paste. Nu schaalt de stap mee: nooit kleiner dan 0,5 mm,
+    zo dat de laatste poging op 0,75 keer Auto ligt; onder KLEINE_KOGEL_MIN_MM nooit."""
+    stap = max(0.5, d0 * (1 - KLEINE_KOGEL_DEEL) / KLEINE_KOGEL_STAPPEN)
+    return [round(d0 - stap * k, 3) for k in range(1, KLEINE_KOGEL_STAPPEN + 1) if d0 - stap * k >= KLEINE_KOGEL_MIN_MM]
 KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van het lid bij de snede
 
 
@@ -1114,7 +1125,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
               if kleiner == 0:
                   eerste_ronde = (melding, vangnet, geblokkeerd)
                   d0 = inst.kogel_mm  # de maat die Auto bij de laatste plek koos
-                  maten += [round(d0 - 0.5 * k, 3) for k in range(1, 7) if d0 - 0.5 * k >= KLEINE_KOGEL_MIN_MM]
+                  maten += kleinere_maten(d0)
               kleiner += 1
               if kleiner >= len(maten):
                   melding, vangnet, geblokkeerd = eerste_ronde  # niets kleiners paste: de eerlijke eerste reden

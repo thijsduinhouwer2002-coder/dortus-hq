@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261208T003950",
+   "namespace": "dortus",
+   "value": "Kit-proef lokaal: maak_kit.sh nooit twee tegelijk op 2 kernen/7 GB (beide Killed); na elkaar ±7 min per kit, Blender 5.2.5 via curl download.blender.org in 1 min",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796690390523,
+   "updatedAt": 1796690390523
+  }
+ ]
+}
