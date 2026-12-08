@@ -18,6 +18,7 @@ import toetsen_kijk
 import toetsen_los
 import toetsen_neus
 import toetsen_neus_kort
+import toetsen_place_om
 import toetsen_print
 import toetsen_scharnier_pose
 import toetsen_scharnier_uit
@@ -132,6 +133,7 @@ def toets(stap, eigen):
     toetsen_scharnier_uit.toets(stap, eigen, _cursor)  # eis 6: Exploded view, export op de echte plek, te dichtbij
     toetsen_scharnier_pose.toets(stap, eigen, _cursor)  # eis 8: pose alleen weergave, export gelijk
     toetsen_los.toets(stap, eigen)  # 1.2.8 issue 14: nooit een deel met een los stuk
+    toetsen_place_om.toets(stap, eigen)  # 8 dec: TIGHT_KORT, dan gespiegeld (scharnier_om.py)
     toets_tight_blijft(stap, eigen)  # A4: als laatste, want hij ruimt de scène op
 
 

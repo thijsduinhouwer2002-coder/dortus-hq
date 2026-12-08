@@ -32,6 +32,7 @@ from . import een_lid_diep
 from . import scharnier_beweeg as beweeg
 from . import scharnier_kleur
 from . import scharnier_neus as neus
+from . import scharnier_om
 from . import scharnier_vorm as vorm
 from . import scharnier_zwaai as zwaai
 from . import verlies
@@ -233,6 +234,10 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             # Eis 3: klikneus en rek, of Tight (dan geen scharnier); de sleuf nooit door de onderkant van A.
             reden = neus.maten_neus(maat, u, neus.zaag_diepte(bvh, frame, maat, u))
             maat = None if reden else maat
+        if reden == neus.TIGHT_KORT and as_bron == "KIJK" and not preset:  # 8 dec: zie scharnier_om.py
+            om = scharnier_om.gespiegeld(bvh, punt, h, buig, lid, s, stand, u)
+            if om is not None:
+                h, buig, lid, frame, maat = om
         if maat is None:
             bpy.data.meshes.remove(me)
             bron["cj_weigering"] = reden  # 1.1: Figure from rig zet de reden in "Skipped: ..."
