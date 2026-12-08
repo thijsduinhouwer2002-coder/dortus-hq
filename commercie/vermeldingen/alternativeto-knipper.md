@@ -46,7 +46,7 @@ The free tool cuts straight lines only. A paid Split Pro option ($19 once) adds 
 ## Eerlijkheid nagekeken
 - Geen zin over dat wij printten of dat het past/klikt: alleen wat de tool maakt.
 - Concurrenten alleen genoemd als "alternative to", niets over hun zwakke punten.
-- Cijfers: 2 mm marge, 0.20 mm speling, 1030 mm zwaard, 5 delen, $19: GEZIEN op de pagina en in de schermafbeelding.
+- Cijfers: 2 mm marge, 0.20 mm speling, $19: GEZIEN op de pagina. Schermbeeld: vaas 308 x 308 x 420 mm, 12 delen, 44 pinnen, A1 mini 180 mm: GEZIEN in de schermafbeelding.
 - Geen AI in de tekst; de tool gebruikt geen AI.
 - Meetlabel: `utm_source=alternativeto`.
 

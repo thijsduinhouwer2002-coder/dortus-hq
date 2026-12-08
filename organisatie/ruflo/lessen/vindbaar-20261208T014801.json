@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vindbaar-20261208T014801",
+   "namespace": "dortus",
+   "value": "Slicer-handleidingen: Bambu-wiki en Prusa Knowledge Base geven 200 met curl, tekst eruit met re.sub op tags; Orca-wiki heeft per tool vaak maar 1 regel, gebruik de pagina keyboard_shortcuts en de README op raw.githubusercontent. Let op: slicers hebben wel connectoren (Plug, Dowel, Snap, Dovetail).",
+   "tags": [
+    "vindbaar"
+   ],
+   "createdAt": 1796694481245,
+   "updatedAt": 1796694481245
+  }
+ ]
+}
