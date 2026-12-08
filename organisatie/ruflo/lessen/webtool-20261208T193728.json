@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T193728",
+   "namespace": "dortus",
+   "value": "VRM 1.0 van VRoid heeft hulpbotten (J_Roll, J_Aim) naast de bovenarm onder de schouder; wie de arm draait moet die meenemen, en test de breedte op schouderhoogte, niet alleen waterdicht",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796758648305,
+   "updatedAt": 1796758648305
+  }
+ ]
+}
