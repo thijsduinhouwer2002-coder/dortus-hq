@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261208T035027",
+   "namespace": "dortus",
+   "value": "Click Cuts e2e-toets lokaal draaien met pip-bpy: maak_zip.sh, package_install_files van /tmp/click_cuts.zip, dan toetsen_X.alles(uitmap); 2 min in plaats van 8 min CI. Paneelfoto uit een timer: eerst area.tag_redraw().",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796701827440,
+   "updatedAt": 1796701827440
+  }
+ ]
+}
