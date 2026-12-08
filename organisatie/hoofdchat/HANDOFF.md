@@ -27,6 +27,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - Ochtend 8 dec 07:13 (Thijs terug, antwoorden): Anthropic-betaling opgelost door Thijs. Vaste toestemming (geen vraag meer): accounts voor Dortus, ElevenLabs-stemmen, klantbestanden downloaden. Reddit: browser blokkeert reddit.com (veiligheidsregel van de extensie), geen omweg; Thijs plaatst. Gedaan: blinde test met terugval op andere Gemini-modellen, Mistral als tweede rechter (wacht op geheim MISTRAL_API_KEY van Thijs) en wachtrij die elk uur vanzelf opnieuw draait (3522da05); CLAUDE.md versie 3 live (0016ceda); 22 workflows van vriezer-producten gearchiveerd (918fd915). AlternativeTo: account Dortus aangemaakt via Google (thijs@dortus.com), wacht op mailbevestiging door Thijs, dan vermelding uit commercie/vermeldingen/alternativeto-knipper.md plaatsen. Mixamo-antwoord wacht op Daan (#1182); FBX pas na ja van de klant. Volgende: ElevenLabs Max voor Shorts #1060, #1012, #1021.
 
+- 8 dec 07:58: AlternativeTo ingediend (gratis wachtrij, Thijs: niet betalen). Affiliate B1 B2 B4 verstuurd (codes SPHLMODTECH, SPMOOCHER, SPFOAMWITCH; 7 mails vandaag). Speling live (dortus fd420d8). Mixamo-koper (mail 04:57, itch Click Joints Pro, FBX als bijlage): antwoord v2 klaar, nakeuring Daan #1184 loopt sinds 06:54 vast; Thijs om ja op de tekst gevraagd. Geen Blender op de HP: zijn FBX hier niet te testen.
+
 ## Koers (besluiten Thijs vandaag)
 - 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.
 - 13:35 Ruflo aan voor alles (`organisatie/ruflo/`); lessen in `organisatie/ruflo/lessen/`, zoeken op techniek.
