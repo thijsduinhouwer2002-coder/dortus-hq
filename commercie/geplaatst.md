@@ -446,3 +446,5 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 9 dec 23:58 hoofdchat: dortus.com/click-joints/docs/ live (merge 6d7bd7f, 200 GEZIEN).
 - 9 dec 23:58 hoofdchat: Gumroad Split Pro nieuwe beschrijving ("adds three things", curl GEZIEN) en summary; omslag split-pro-omslag-1280x720.png (blinde test GESLAAGD 8 dec 23:04; thumbnail NIET geslaagd, niet geplaatst).
 - 9 dec 23:58 hoofdchat: Superhive Click Joints Pro prijs $12 naar $19 (besluit Thijs 8 dec 23:17), GEZIEN na herladen.
+- 9 dec 00:02 hoofdchat: itch.io Click Cuts vindbaar-kans 1 (titel met STL Splitter, korte tekst, tag 3mf naar mesh, kop en eerste zin; alt-teksten nog niet), curl GEZIEN. Bron plaatsrij 2026-12-09-vindbaar.md.
+- 9 dec 00:02 hoofdchat: Superhive Click Joints Pro vindbaar-kans 2.1 tot 2.3 (tag 3d-print erbij, blender-addon eraf; max 12 tags; eerste zin en '3D printer'), curl GEZIEN, prijs $19 GEZIEN. 2.4 tot 2.6 pas na 2 dagen meten (11 dec).
