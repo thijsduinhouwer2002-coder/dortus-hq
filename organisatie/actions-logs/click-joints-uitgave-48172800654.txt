@@ -1,0 +1,11 @@
+# gemaakt: 2026-12-08T22:08:30Z
+# workflow: Click Joints uitgave (release met zip en winkelplaatjes) (.github/workflows/click-joints-uitgave.yml)
+# run: 48172800654 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48172800654
+# commit: 8f8134a5 tak main gestart door push
+# mislukte stappen: uitgave: Versie in de zip nakijken
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+# workflow met secrets of klantgegevens: alleen de foutregels, niet het hele log.
+
+===== uitgave / Versie in de zip nakijken (alleen foutregels: 1) =====
+##[error]Process completed with exit code 1.
