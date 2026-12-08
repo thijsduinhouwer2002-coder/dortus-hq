@@ -390,3 +390,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 03:25 hoofdchat: **Superhive Click Joints Pro** galerijbeeld graden 2:1 (pro-galerij-graden-1920x960.png, Daan ja #1149) op galerijplek 3; 'Image Gallery saved' GEZIEN; openbare pagina toont 7 beelden (curl GEZIEN).
 - 8 dec 03:57 hoofdchat: gids **dortus.com/tools/split/split-stl-in-slicer/** live (fast-forward dortus main eed1056, Daan ja #1150), curl 200 GEZIEN.
 - 8 dec 04:29 hoofdchat: **gewricht-maker dortus.com/tools/joint/** live plus kaart op /tools/ (fast-forward dortus main 7a6c485, Lotte ja #1155). curl 200 GEZIEN op beide.
+- 8 dec 05:38 hoofdchat: 3 affiliate-mails verstuurd vanaf thijs@dortus.com (Daan ja #1168): The Next Layer, 3DRundown, Aladdin's Lab, elk een eigen 100%-code voor Split Pro (1 gebruik, Gumroad: SPNEXTLAYER, SP3DRUNDOWN, SPALADDINLAB; curl GEZIEN valid 100%). Gmail Verzonden GEZIEN. Dag-mails: 3.
