@@ -59,3 +59,11 @@ Zelf gedraaid in Blender 4.2.23 (Exact solver), zip gebouwd uit deze commit:
 - K6. 3D-toets van het hele blokje tegen de rest van het model in plaats van één straal (A6).
 - K7. splitsen.py (475) bij de volgende wijziging opsplitsen; `_zonder_naven` en het blokjesdeel kunnen naar binnenblok.py.
 - K8. Een toets voor het pad "Union niet waterdicht" (A12).
+
+## Nakeuring 8 dec
+Keurder: aparte keurder, commit 92db68a6, log kern2.log (KLAAR 0 FOUT []). **Akkoord ja.**
+- M1 opgelost: `te_klein` bewust herschreven met reden in commentaar en architectuur.md; vinkje uit toetst de oude belofte ongewijzigd ("too small for a pin", geen pennen, past en waterdicht), vinkje aan toetst 2 pennen en `sj_naven` 2, melding zonder "too small", per stuk past, waterdicht en r max 30,01. Niet versoepeld. Toetsnamen in het log passen precies bij de stappen (r max 30.000 gemeten).
+- K1 opgelost: melding is nu "Cut 1-2: thin wall: 2 pins in inner bosses"; `is_info` haalt hem uit de telling in de operator (geen WARNING, geen "notes in the panel") en uit `noten_regel`. De echte notes (zoals "no room for the number") tellen nog.
+- K4 opgelost: tooltip zegt "Pins only, not magnets", CHANGELOG zegt dat magneten bij een dunne wand nog de lijm-melding krijgen (klopt met A8).
+- K5 opgelost: CHANGELOG en tooltip zeggen nu "2 and 3 mm" getoetst in plaats van "2 to 6 mm".
+- Blijft open (niet blokkerend): K2 (JA-vertalingen, ook voor de nieuwe melding), K3, K6, K7, K8.
