@@ -39,3 +39,16 @@ Akkoord: nee
 - "Files only: we don't print or ship." op de eindkaart groter.
 
 Blinde test eerste beeld: GESLAAGD (7 dec), eerste beeld ongewijzigd. Nakeuring alleen op de moet-punten.
+
+## Nakeuring Daan, 8 dec 10:55 (#1207, release regisseur-69, commit 723aaf2)
+Akkoord: **ja** (8/8/8)
+
+Zelf nagemeten: faster-whisper base.en op de klare kit-short.mp4 (woordtijden, GEZIEN) en 14 beelden van 18,3 tot 36,2 s zelf bekeken.
+| # | Moet-punt | Uitslag | Bewijs (GEZIEN) |
+|---|---|---|---|
+| 1 | Sync vanaf zin 5 | Opgelost | Woorden: "You" 17,92, "plus" 22,48, "And" 26,70, "We" 30,82; tijden.json 17,90 / 22,57 / 26,63 / 30,79. Ondertitels gelijk met stem: 24,0 s TEST STRIP TO, 25,6 s EVERY PRINTER IS, 28,4 s PULLED APART, 31,0 s WE DON'T PRINT, 32,2 s ANYTHING:, 33,2 s YOU GET THE, 34,6 s DESCRIPTION. Kaarten volgen de zinnen (fit test vanaf 22,8, figuur uit elkaar vanaf 27,1). |
+| 2 | Eerlijkheidszin lang genoeg in beeld | Opgelost | "We don't print or ship anything: you get the files" van 31,0 tot ruim 33,2 s als ondertitel, plus vaste voetregel op de eindkaart. |
+| 3 | Eindkaart minstens 4 s | Opgelost | Eindkaart begint tussen 30,5 en 30,7 s, film eindigt op 36,5 s: ongeveer 5,9 s. |
+
+Cijfers: de opname en kaarten waren al sterk; wat het onder 8 trok was alleen de sync. Nu loopt alles gelijk.
+Kan (blijft): "Files only: we don't print or ship." op de eindkaart is nog klein grijs-wit; groter maakt de eerlijkheid sterker.
