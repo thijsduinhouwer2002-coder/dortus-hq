@@ -198,6 +198,12 @@ def stap():
             log(f"{'PANEEL PROEF OK' if ok else 'PANEEL PROEF FOUT'} {pad}")
             # #1166: the same spot with Joint = Rods (rod diameter, rod length, the clearance line)
             bpy.context.scene.split_joints.verbinder = "ROD"
+            for w in bpy.context.window_manager.windows:  # a timer does not redraw by itself
+                for ar in w.screen.areas:
+                    ar.tag_redraw()
+            venster, gebied, ui, hoofd = gebied_3d()
+            xdo("mousemove", str(venster.x + ui.x + ui.width // 2 + 5),
+                str(venster.y + venster.height - (ui.y + ui.height // 2)))
             staat["stap"] = 301
             return 1.0
         if staat["stap"] == 301:

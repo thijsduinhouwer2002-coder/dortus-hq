@@ -56,6 +56,12 @@ Clearance with magnets: the fit test uses a pin. With Magnets, your clearance go
 
 Gluing the magnets: glue the magnets with matching poles. Glue the first magnet in one part. Then stick the next magnet onto the one already glued, and press it into the other part while they hold together. Now the poles always match.
 
+Rods instead of pins
+
+Open More settings, step 3, and switch Joint to Rods. Set Rod diameter (mm) (default 6) and Rod length (mm) (default 40) to the rod you have: a metal rod, a wooden dowel or a carbon tube. Then click Split to fit. Rods are not included.
+
+Each cut face gets a hole for the rod on both sides, where it fits. Each hole is half the rod plus 0.3 mm deep for glue, with at least 1.2 mm of wall around it, and your clearance goes on the diameter, like with magnets: a 6 mm rod with 0.20 mm clearance gets a hole of 6.2 mm across. Where a rod does not fit, there is no hole and the notes tell you to glue that joint or pick a thinner or shorter rod. Step 4 counts the rods you need, for example "2 rods of 6x40 mm (rods not included)".
+
 
 Choose where it cuts: Draw cut
 
@@ -82,7 +88,7 @@ Split to fit does everything below in one click. Open More settings to change it
 
 2 Cuts: Make watertight (a closed copy, with Voxel (mm) for the detail). Plan cuts places the cut planes so every part fits with as few parts as possible. Each cut has its own row, for example Cut X (mm): drag or type to move it, or remove it with the X. Add cut: X, Y or Z adds one. Moved a cut? Click Split to fit again: your moved cuts are kept.
 
-3 Joints and numbers: Joint (Pins or Magnets). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.
+3 Joints and numbers: Joint (Pins, Magnets or Rods). For rods: Rod diameter (mm) (default 6) and Rod length (mm) (default 40; each hole is half this deep plus 0.3 mm). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.
 
 4 Check and export: every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. STL or 3MF, Lay parts flat, Folder, and Export. With 3MF, One file, laid out on beds (on by default) writes one file with every part laid out on the beds of your printer; switch it off for one file per part.
 
@@ -123,6 +129,7 @@ Questions or bugs: send a message through the store or mail thijs@dortus.com. Pl
 | Onthouden per printer en materiaal, "Saved for this printer: 0.20 mm" | `passing.sleutel(printer, materiaal)`, `pas_toe` bij wisselen van printer of materiaal, `teken` r. 281 |
 | Speling lager of hoger, gaten schuiven mee | `teken` r. 285: Make fit test gebruikt `passing.spelingen(inst.speling_mm)` |
 | Joint Pins/Magnets, Magnet (mm), 5x2 tot 10x3 | `eigenschappen.verbinder`, `magneet`; `verbinders.MAGNETEN` |
+| Rods: diameter 6, lengte 40, gat half plus 0,3, speling op de diameter, 1,2 mm wand, "2 rods of 6x40 mm" | `eigenschappen.staaf_mm`, `staaf_lengte_mm`; `verbinders.staaf_opties`; `paneel.py` (staven); e2e `toetsen_staaf.py` (GEZIEN lokaal 5.3.0, 8 dec) |
 | Diepte magneet + 0,3 mm, minstens 1,2 mm wand | `verbinders.MAGNEET_LUCHT_MM = 0.3`, `MAGNEET_WAND_MM = 1.2`, `magneet_opties` |
 | Geen gat waar het niet past, lijmen of kleinere magneet | `ontwerp.md` deel 16 (melding "too small for a magnet ... Glue this joint or pick a smaller magnet") |
 | "16 magnet holes of 6x2 mm (magnets not included)" | `paneel.py` r. 151 (getal als voorbeeld) |
