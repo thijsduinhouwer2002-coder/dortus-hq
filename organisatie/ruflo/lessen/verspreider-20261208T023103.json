@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T023103",
+   "namespace": "dortus",
+   "value": "Arctic Shift posts/search: limit=auto of 100 plus after/before in kleine vakken, lokaal regex-filteren; 'Too many requests' na ±15 snelle calls, dus sleep 1 tussen calls. Reddit-vijver 'te groot voor mijn printer' is na 6 runs leeg, niet opnieuw dezelfde subs doorlopen",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796697063774,
+   "updatedAt": 1796697063774
+  }
+ ]
+}
