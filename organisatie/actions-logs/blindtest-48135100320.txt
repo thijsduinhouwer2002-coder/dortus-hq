@@ -1,0 +1,38 @@
+# gemaakt: 2026-12-08T18:53:06Z
+# workflow: Blinde test (Gemini en ChatGPT) (.github/workflows/blindtest.yml)
+# run: 48135100320 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48135100320
+# commit: 99441cda tak main gestart door schedule
+# mislukte stappen: test: Eigen tests
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== test / Eigen tests (laatste 29 van 29 regels) =====
+##[group]Run cd organisatie/blindtest && python -m unittest test_blindtest
+cd organisatie/blindtest && python -m unittest test_blindtest
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+....E
+======================================================================
+ERROR: test_zonder_sleutels_niets (test_blindtest.Test.test_zonder_sleutels_niets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/blindtest/test_blindtest.py", line 27, in test_zonder_sleutels_niets
+    self.assertEqual(b.main(os.path.join(os.path.dirname(__file__), "sets", "click-joints-pro-superhive.json"), "/tmp/x.md"), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/blindtest/blindtest.py", line 193, in main
+    s = json.load(open(setpad))
+                  ^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/dortus-hq/dortus-hq/organisatie/blindtest/sets/click-joints-pro-superhive.json'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (errors=1)
+##[error]Process completed with exit code 1.
