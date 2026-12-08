@@ -40,7 +40,7 @@ Plan en bewijs: `organisatie/ruflo/opschaalplan-2026-12-07.md`. Opschalen gebeur
 | 7 | Heupen op VRoid (1.2.15) **live za 5 dec 08:45** op Gumroad, Superhive, BOOTH | hoofdchat, Daan keurt, Bram zet op main | #881, #885 | tak heup-scharnier 928170c: 9 van 9 op 360 mm, 10 gesloten delen (GEZIEN); keuring Daan |
 
 ## Lopende verkoop
-**Verkopen Pro:** 3 betaald totaal: Gumroad 2 ($19 op 22 nov, $12 INTRO12 op 3 dec) en Superhive 1 ($7,22 op 26 nov), plus 3 gratis kopieën met code (2 maker, 1 outreach op 5 dec; Gumroad telt 5) (GEZIEN, Meter ma 7 dec 08:50). Laatste betaalde verkoop do 3 dec 19:36. Via `utm_medium=avatar`: 1, maar $0 (outreach-code); betaald 0. Click Cuts 0, avatar-kit $29 0.
+**Verkopen Pro:** 3 betaald totaal: Gumroad 2 ($19 op 22 nov, $12 INTRO12 op 3 dec) en Superhive 1 ($7,22 op 26 nov); bruto Gumroad $31 (GEZIEN, Meter di 8 dec 08:50). Laatste betaalde verkoop do 3 dec 19:36. Gratis met code: Pro 4 (2 maker, 2 outreach-code i88…, waarvan 1 op 7 dec via Telegram zonder utm: code uitzetten), Split Pro 1 (8 dec). Via `utm_medium=avatar` betaald 0. Split Pro, Click Cuts en avatar-kit $29: 0 betaald.
 - Pro staat live op Gumroad, Superhive, itch.io, Blendkit, BOOTH; CGTrader wacht op de controle van Hyperwallet.
 - Click Cuts staat live op Gumroad en itch.io; Superhive in review; Lite ingediend op extensions.blender.org (1 dec, nog 404). Eigenaar sinds 4 dec 20:40: Productbouwer (elke 3 uur), eerste klus #875: grootste gat aan de kant van de koper vinden en dichten.
 - Introprijs $12 tot zo 6 dec; ma 7 dec terug naar $19 (#824). Geen bundel (Thijs 21:12; geplande bundel-taak uitgezet 22:52).

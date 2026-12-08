@@ -1,5 +1,14 @@
 # Stand van de Meter
 
+**di 8 dec 2026, 08:50 NL, ochtend** (scorebord 07:44 UTC, run 48012563620; de run van 06:35 UTC brak af, met de hand opnieuw gestart)
+- Verkopen vandaag 0 betaald, gisteren 0 betaald. Totaal betaald nog 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec via de profielpagina), Superhive 1 ($7,22 affiliate 26 nov); bruto Gumroad $31 (GEZIEN, /sales). Split Pro $0 betaald, Click Cuts 0, avatar-kit 0, CUTS12 0, CYBER25 0 (GEZIEN).
+- Nieuw op Gumroad, allebei $0: ma 7 dec een gratis Pro met de outreach-code i88… via web.telegram.org, zonder utm (nu 2 van 15 gebruikt); di 8 dec de eerste Split Pro, gratis met een eigen SP-code (1 van 6 gebruikt) (GEZIEN, /sales en offer_codes).
+- De zet `utm_medium=avatar` (deadline vandaag): betaald 0. /avatar/ ma 11 bezoeken, vandaag tot 08:41 0 (GEZIEN, Amami).
+- dortus.com ma 50 bezoeken (zo 30): /avatar/ 11, Click Joints 6, Click Cuts 5, overig 20; verwijzers bing 6, rest 1 per stuk (o.a. blendernation, telegram, youtube); kliks: gratis kit 1, koop Click Cuts 1, koop Pro 0 (GEZIEN, Amami). Vandaag tot 08:41: 31 bezoeken, waarvan 24 onder overig; vanaf deze run telt /tools/split/ (gratis knipper) apart als "Knipper".
+- Groeit: YouTube +914 in een dag op 14 filmpjes, vooral de knie-gap-Short q8rRPU_bnPQ (+408 naar 692), elleboog 6ChkG9X9vjE (+226 naar 1.021), Model too big W-giu5Y8yL8 (+139 naar 1.060); nieuw B3ao5Jotv_Y 124 (GEZIEN, RSS, uitgerekend). Blender gratis 771 (+37, +251 in 7 dagen) (GEZIEN).
+- Groeit niet: TikTok 2.309: per video vrijwel gelijk (+1 sinds gisteren; het totaal 1.745 van gisteren in dag.csv klopt niet met de losse video's, samen 2.308), Kit 0, Gumroad gratis 0, beoordelingen overal 0 (GEZIEN).
+- Opvallend: de 100%-outreach-code werd gebruikt via Telegram zonder utm. Die code stond voluit in de openbare git-geschiedenis; GOK dat hij daar gevonden en gedeeld is. Nog 13 gratis kopieën mogelijk: hoofdchat moet hem op Gumroad uitzetten.
+
 **ma 7 dec 2026, 08:50 NL, ochtend** (scorebord 07:45 UTC, run 47773715513)
 - Verkopen Pro: vandaag 0, gisteren 0 betaald. Totaal betaald 3: Gumroad 2 ($19 direct 22 nov, $12 INTRO12 3 dec via de profielpagina) en Superhive 1 ($7,22 affiliate 26 nov); bruto Gumroad $31 (GEZIEN, /sales). Click Cuts 0, avatar-kit ($29) 0, gratis VRoid-printkit op Gumroad 0, CUTS12 0, CYBER25 0 (GEZIEN). Via `utm_medium=avatar` betaald: 0 (de zet, deadline morgen).
 - Opgelost: de outreach-code van 100% stond voluit in `verkopen.csv` en `scorebord.md`; het scorebord toont codes die een verkoop gratis maakten nu alleen met de eerste drie tekens (met toets). In de git-geschiedenis staat hij nog: hoofdchat kan hem op Gumroad vervangen (14 van 15 over, GEZIEN offer_codes).
