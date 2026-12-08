@@ -672,6 +672,16 @@ stap("Japans #910: magneet te klein, breedte 12.0, nodig 12.6, wand 1.2 op de go
      "面の幅は 12.0 mm" in ja_mag and "壁 1.2 mm 込みで 12.6 mm" in ja_mag, ja_mag)
 ja_een = vertaal.JA[": a {} model in a {} scene"].format("mm", "m")
 stap("Japans #910: eenheid, mm-model in een m-scène", ja_een == "（m のシーンに mm のモデル）", ja_een)
+# 1.1.20: the inner-boss texts are Japanese too, and the tail that is_info() looks for is only in the boss line
+NAAF_EN = ["Thin walls: add inner bosses", " ({} in inner bosses)", "{} pins ({} in inner bosses), {:.2f} mm clearance",
+           "{}: thin wall: {} pins in inner bosses",
+           "Inner bosses left out: the model with bosses was not watertight ({} bad edges)"]
+stap("Japans 1.1.20: binnenblok-teksten vertaald", all(k in vertaal.JA for k in NAAF_EN),
+     str([k for k in NAAF_EN if k not in vertaal.JA]))
+staart = vertaal.JA["{}: thin wall: {} pins in inner bosses"].split("{}")[-1]
+ander = [en for en, ja in vertaal.JA.items() if staart in ja and en != "{}: thin wall: {} pins in inner bosses"]
+stap("Japans 1.1.20: staart van de blokjesregel komt in geen andere regel voor", len(staart) > 4 and not ander,
+     repr(staart) + str(ander[:2]))
 
 # #1094: settings file of the free web tool (dortus.com/tools/split/)
 web = importlib.import_module("split_joints.web_instellingen")
