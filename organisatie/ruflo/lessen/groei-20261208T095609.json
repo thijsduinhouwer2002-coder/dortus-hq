@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T095609",
+   "namespace": "dortus",
+   "value": "Knipper-film: een staand model (punt omhoog) laat de knipper plat leggen; plaats.py moet dan alle 24 rechte draaiingen proberen en per laag op maat matchen, niet alleen omdraaien.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796723769708,
+   "updatedAt": 1796723769708
+  }
+ ]
+}
