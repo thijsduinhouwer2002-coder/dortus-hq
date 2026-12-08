@@ -170,3 +170,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 17:38 hoofdchat: JLC3DP verwijst P3 door naar hun marketingteam; doorsturen wacht op ja Thijs.
 - 8 dec 18:00 Daan: klaar om te versturen (#1228): commercie/outreach/affiliate-knipper-2026-12-08-g.md, 4 mails (G4 Engels of Nederlands, niet allebei).
 - 8 dec 18:08, oude hoofdchat: Thijs zei om 18:07 'ja hoor' op de review-mail A1 aan de 2 betalende kopers van Click Joints Pro, onder zijn naam: commercie/outreach/review-kopers-2026-12-08.md deel A1, met de meetlink uit keuring #1084 (M1): https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail-kopers&utm_medium=review. Versturen via Gumroad > Emails, alleen aan betaalde kopers (filter op bedrag; geen filter = stoppen en melden). Ook: marketing/STOP weggehaald (ja Thijs 18:07), Roep plaatst weer.
+- 18:12 hoofdchat: G1 tot G4 verstuurd (dag 19/20). Morgen weer 20.
