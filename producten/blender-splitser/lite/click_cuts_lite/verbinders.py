@@ -41,6 +41,24 @@ def magneet_opties(sleutel, speling, wand):
             "diepte": t + MAGNEET_LUCHT_MM, "soort": "magneet", "magneet": sleutel, "naam": vt("{} mm magnet", sleutel)}
 
 
+# Rods (#1166): a bought metal rod, wooden dowel or carbon tube in a hole on both sides of a cut. Stronger than a
+# printed pin for long props (sword, staff). Same rules as magnets: clearance on the diameter, at least 1.2 mm wall.
+STAAF_LUCHT_MM = 0.3  # each rod hole is this much deeper than half the rod: room for glue
+
+
+def staaf_sleutel(d, lengte):
+    """Key of a rod size, such as "6x40" (diameter x length in mm)."""
+    return f"{d:g}x{lengte:g}"
+
+
+def staaf_opties(d, lengte, speling, wand):
+    """Planner options for rods: one fixed diameter, clearance on the diameter (half per side), each hole half the
+    rod plus a little deep, at least 1.2 mm wall."""
+    return {"pen_d": d, "speling": speling / 2.0, "wand": max(wand, MAGNEET_WAND_MM), "auto": False, "min_d": d,
+            "diepte": lengte / 2.0 + STAAF_LUCHT_MM, "soort": "staaf", "staaf": staaf_sleutel(d, lengte),
+            "naam": vt("{} mm rod", f"{d:g}")}
+
+
 def d_vlak_pen(d):
     """Distance (mm) from the axis to the flat side of a D-pin of diameter d."""
     return D_VLAK * d
@@ -203,7 +221,7 @@ def plan_vlak(us, vs, binnen, kl, labels, n_eil, opties, toets, tekst):
             gekozen = kies_pennen(pu, pv, k, nodig, n, lambda i: toets(float(pu[i]), float(pv[i]), r_gat))
             if gekozen:
                 res["pennen"] = [(float(pu[i]), float(pv[i]), d) for i in gekozen]
-                res["d_pen"] = len(gekozen) == 1 and opties.get("soort", "pen") != "magneet"
+                res["d_pen"] = len(gekozen) == 1 and opties.get("soort", "pen") == "pen"
                 break
         if not res["pennen"]:
             res["melding"] = melding_geen_pen(k, min(maten), opties)
@@ -223,6 +241,10 @@ def melding_geen_pen(k, d_min, opties):
         if breed < nodig:
             return vt("too small for a magnet: the face is {:.1f} mm across, a {} needs {:.1f} mm with {:.1f} mm wall. Glue this joint or pick a smaller magnet", breed, opties['naam'], nodig, opties['wand'])
         return vt("no safe spot for a magnet: the wall around the hole would be under {:.1f} mm or it would hit another hole. Glue this joint or pick a smaller magnet", opties['wand'])
+    if opties.get("soort") == "staaf":
+        if breed < nodig:
+            return vt("too small for a rod: the face is {:.1f} mm across, a {} needs {:.1f} mm with {:.1f} mm wall. Glue this joint or pick a thinner rod", breed, opties['naam'], nodig, opties['wand'])
+        return vt("no safe spot for a rod: the hole would break out of the model, hit another hole or leave under {:.1f} mm wall. Glue this joint or pick a thinner or shorter rod", opties['wand'])
     if breed < nodig:
         return vt("too small for a pin: the face is {:.1f} mm across, a {:g} mm pin needs {:.1f} mm. Glue this joint", breed, d_min, nodig)
     return vt("no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint")

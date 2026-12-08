@@ -47,6 +47,9 @@ def tekst(g):
             r.append(f"  {n} {soort} of {d:g} mm, {lengte:g} mm long: {bestand}")
     for maat, n in sorted(g["magneten"].items()):
         r += ["", f"  {n} holes for disc magnets of {maat} mm (magnets not included)"]
+    for maat, n in sorted(g.get("staven", {}).items()):
+        d, lengte = maat.split("x")
+        r += ["", f"  {n} rods of {d} mm across, {lengte} mm long (metal rod or wooden dowel, not included)"]
     r += ["", "Test-fit the parts before you glue them.", "",
           f"Split with Click Cuts for Blender: {g.get('link') or LINK}", ""]
     return "\n".join(r)
@@ -55,7 +58,7 @@ def tekst(g):
 def gegevens(context, lijst, samen=""):
     """Collects g for tekst() from the scene after Export (lijst: onderdelen() of exporteer.py)."""
     from . import beoordeel, passing, printers
-    from .eigenschappen import eenheid_per_mm, magneten
+    from .eigenschappen import eenheid_per_mm, magneten, staven
     from .exporteer import bestandsnaam  # the name of the pin plate inside the one 3MF
     scene = context.scene
     inst = scene.split_joints
@@ -86,7 +89,7 @@ def gegevens(context, lijst, samen=""):
     model = inst.bron[:-len("_watertight")] if inst.bron.endswith("_watertight") else inst.bron
     return {"model": model, "printer": namen.get(inst.printer, "Custom size"), "bed": tuple(printers.maat(inst.printer, (inst.eigen_x, inst.eigen_y, inst.eigen_z))),
             "materiaal": "" if inst.materiaal == "OTHER" else dict((k, n) for k, n, _o in passing.MATERIALEN).get(inst.materiaal, ""), "speling": float(scene.get("sj_speling_bij_split", inst.speling_mm)),
-            "delen": sorted(delen), "pennen": pennen, "magneten": magneten(scene), "labels": inst.labels,
+            "delen": sorted(delen), "pennen": pennen, "magneten": magneten(scene), "staven": staven(scene), "labels": inst.labels,
             "samen": samen, "link": LINK_SUPERHIVE if beoordeel._soort() == "superhive" else LINK}
 
 

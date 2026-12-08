@@ -3,7 +3,7 @@ one-line result, Export, and the four numbered steps folded under More settings.
 import bpy
 
 from . import controle, exporteer, hulp, in_een_klik, passingproef, plan, printers, schaal, snedes, vrije_snede
-from .eigenschappen import bed, magneten
+from .eigenschappen import bed, magneten, staven
 from .vertaal import eigen, t
 
 
@@ -163,13 +163,19 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         stap.row().prop(inst, "verbinder", expand=True)
         if inst.verbinder == "MAGNET":
             stap.prop(inst, "magneet")
+        elif inst.verbinder == "ROD":
+            stap.prop(inst, "staaf_mm")
+            stap.prop(inst, "staaf_lengte_mm")
         else:
             stap.prop(inst, "pen_mm")
             stap.prop(inst, "pen_auto")
             stap.prop(inst, "pen_lengte_mm")
+            stap.prop(inst, "naven")
         stap.prop(inst, "speling_mm")
         if inst.verbinder == "MAGNET":
             stap.label(text="Magnets use half: clearance on the diameter", icon="INFO")
+        elif inst.verbinder == "ROD":
+            stap.label(text="Rods: clearance on the diameter", icon="INFO")
         passingproef.teken(stap, context)
         stap.prop(inst, "wand_mm")
         stap.prop(inst, "labels")
@@ -199,6 +205,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                 kol.label(text=tekst, icon="DOT")
             for k, n in sorted(magneten(scene).items()):
                 kol.label(text=t("{} magnet holes of {} mm (magnets not included)", n, k), icon="DOT")
+            for k, n in sorted(staven(scene).items()):
+                kol.label(text=t("{} rods of {} mm (rods not included)", n, k), icon="DOT")
             if len(stukken) > 1:
                 # #511: the numbers are a build order (volgorde.py)
                 kol.label(text="Glue the parts in number order:", icon="INFO")

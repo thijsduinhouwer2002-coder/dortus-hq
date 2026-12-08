@@ -6,7 +6,7 @@ import math
 import bpy
 
 from . import gesloten, snedes
-from .eigenschappen import magneten, maat_mm
+from .eigenschappen import magneten, maat_mm, staven
 from .vertaal import t
 
 
@@ -144,18 +144,26 @@ def uitslag_tekst(scene):
     else:
         hoofd = t("{} parts, {} need attention", n, len(niet))  # "see step 4" is its own line in the panel (cut off)
     mag = magneten(scene)
-    if mag:
+    stv = staven(scene)
+    if stv:
+        detail = t(", ").join(t("{} rods {} mm", n, k) for k, n in sorted(stv.items()))
+        detail += t(", {:.2f} mm clearance", speling_bij_split(scene))
+    elif mag:
         detail = t(", ").join(t("{} magnets {} mm", n, k) for k, n in sorted(mag.items()))
         detail += t(", {:.2f} mm clearance", speling_bij_split(scene))
     else:
         detail = t("{} pins, {:.2f} mm clearance", pennen, speling_bij_split(scene))
+        naven = int(scene.get("sj_naven", 0))
+        if naven:
+            detail = t("{} pins ({} in inner bosses), {:.2f} mm clearance", pennen, naven, speling_bij_split(scene))
     return hoofd, detail, not niet
 
 
 def noten_regel(meldingen, meer_open):
     """Line for the result box when Split left notes (glue this joint, ...) and More settings is closed, so the
     buyer knows they are there (keuring winkeltekst K1: the notes hid under the closed More settings)."""
-    n = len([r for r in (meldingen or "").split("\n") if r.strip()])
+    from .binnenblok import is_info
+    n = len([r for r in (meldingen or "").split("\n") if r.strip() and not is_info(r)])
     if n == 0 or meer_open:
         return None
     return t("{} notes: see More settings" if n != 1 else "{} note: see More settings", n)

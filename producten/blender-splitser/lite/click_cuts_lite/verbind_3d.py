@@ -140,26 +140,37 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
 
                 tekst_p, tekst_q = verbinders.label_tekst(np_, nq), verbinders.label_tekst(nq, np_)
                 uitslag = verbinders.plan_vlak(us, vs, binnen, kl, lab, n_eil, opties, toets, tekst_p)
+                if opties.get("naven") and soort == "pen":  # thin wall: pins in inner bosses (binnenblok.py), not magnets or rods
+                    from . import binnenblok  # here, not on top: Pin Cut shares this file and has no binnenblok.py
+                    binnenblok.vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
+                                       (ijk_p, ijk_q), naam)
                 for eil in uitslag:
+                    naaf_van = {(round(q[ua], 6), round(q[va], 6)): (rb, lb) for q, rb, lb in eil.get("naven", ())}
                     for (u_, v_, d) in eil["pennen"]:
                         r_gat = d / 2.0 + opties["speling"]
                         p3 = punt3(u_, v_)
-                        pl.voeg_toe(p3, as_, r_gat, diepte, (ijk_p, ijk_q))
+                        naaf = naaf_van.get((round(u_, 6), round(v_, 6)))
+                        if naaf is None:  # a boss is in pl already, with its own radius
+                            pl.voeg_toe(p3, as_, r_gat, diepte, (ijk_p, ijk_q))
                         gat = {"p": list(p3), "as": as_, "r_gat": r_gat, "diepte": diepte, "pen_d": d,
                                "snede": c}
-                        if soort == "magneet":
-                            gat["soort"], gat["magneet"] = "magneet", opties["magneet"]
+                        if naaf is not None:
+                            gat["naaf"] = [naaf[0], naaf[1]]
+                        if soort in ("magneet", "staaf"):
+                            gat["soort"], gat[soort] = soort, opties[soort]
                         vorm = "D" if eil.get("d_pen") else "rond"
                         if vorm == "D":  # one hole shape through both pieces: the flat lines up by itself
                             gat["vorm"], gat["vlak_as"] = "D", ua
                             gat["vlak"] = verbinders.d_vlak_gat(d, opties["speling"])
                         gaten.setdefault(ijk_p, []).append(dict(gat, teken=1, buur=nq))
                         gaten.setdefault(ijk_q, []).append(dict(gat, teken=-1, buur=np_))
-                        if soort != "magneet":  # magnets are bought, not printed: no pin plate
+                        if soort == "pen":  # magnets and rods are bought, not printed: no pin plate
                             pennen[(d, vorm)] = pennen.get((d, vorm), 0) + 1
                     if eil["melding"]:
-                        if dik < diepte + opties["wand"]:
-                            wat = vt("a magnet" if soort == "magneet" else "a pin")
+                        if eil.get("naven"):
+                            meldingen.append(eil["melding"])
+                        elif dik < diepte + opties["wand"]:
+                            wat = vt({"magneet": "a magnet", "staaf": "a rod"}.get(soort, "a pin"))
                             meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
                         else:
                             meldingen.append(vt("{}: {}", naam, eil['melding']))

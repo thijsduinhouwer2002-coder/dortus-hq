@@ -180,7 +180,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     oude_gaten = json.loads(stuk.get("sj_gaten", "[]"))
     g = door_gat(oude_gaten, R, o, a, b, inst.wand_mm)
     if g is not None:
-        report({"ERROR"}, t("The free cut goes through a {} hole of {} (to piece {}). Move it at least {:.1f} mm away from the hole", t('magnet' if g.get('soort') == 'magneet' else 'pin'), stuk.name, g.get('buur'), inst.wand_mm))
+        report({"ERROR"}, t("The free cut goes through a {} hole of {} (to piece {}). Move it at least {:.1f} mm away from the hole", t({'magneet': 'magnet', 'staaf': 'rod'}.get(g.get('soort'), 'pin')), stuk.name, g.get('buur'), inst.wand_mm))
         return None
     lo, hi = lok.min(axis=0), lok.max(axis=0)
     x0, x1, y0, y1 = max(lo[0], -a), min(hi[0], a), max(lo[1], -b), min(hi[1], b)
@@ -557,6 +557,10 @@ class SPLIT_JOINTS_OT_vrije_snede(bpy.types.Operator):
             n_mag = sum(1 for s_ in (a_ob, b_ob) for g in json.loads(s_.get("sj_gaten", "[]"))
                         if g.get("vrij") and g.get("soort") == "magneet")
             wat = t("holes for {} magnets", n_mag)
+        elif inst.verbinder == "ROD":
+            n_st = sum(1 for s_ in (a_ob, b_ob) for g in json.loads(s_.get("sj_gaten", "[]"))
+                       if g.get("vrij") and g.get("soort") == "staaf") // 2
+            wat = t("holes for {} rods", n_st)
         else:
             wat = t("{} pins", n_pen)
         tekst = t("Piece {} and new piece {}, {}", int(a_ob['sj_stuk']), int(b_ob['sj_stuk']), wat)

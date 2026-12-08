@@ -324,6 +324,26 @@ JA = {
     "Cut placed: the lit part comes off. Press Cut piece, or Flip side for the other part": "切断を置きました：光る部分が切り離されます。「パーツを切る」、または反対側なら「反対側にする」",
     "Move (G), turn (R) and scale (S) the free cut, then Cut piece": "自由切断を移動（G）、回転（R）、拡大縮小（S）して、「パーツを切る」",
     "holes for {} magnets": "マグネット穴 {} 個",
+    # rods (#1166)
+    "Rods": "ロッド",
+    "A hole on both sides of every cut for a rod you buy: metal rod, wooden dowel or carbon tube. Stronger than a printed pin for long props. Rods are not included":
+        "切断面の両側に、市販のロッド（金属棒、木製ダボ、カーボンパイプ）用の穴。長い小道具ではプリントしたピンより丈夫です。ロッドは付属しません",
+    "Rod diameter (mm)": "ロッドの直径（mm）",
+    "Diameter of your rod or dowel. The hole gets the clearance on the diameter": "ロッドまたはダボの直径。穴にはクリアランスが直径に加わります",
+    "Rod length (mm)": "ロッドの長さ（mm）",
+    "Length of each rod. Each hole is half this deep plus 0.3 mm for glue": "ロッド 1 本の長さ。各穴の深さはその半分に接着剤用の 0.3 mm を足したものです",
+    "Rods: clearance on the diameter": "ロッド：クリアランスは直径に",
+    "{} pieces, holes for {} rods of {} mm": "{0} パーツ、{2} mm のロッド穴 {1} 本分",
+    "{} rods of {} mm (rods not included)": "ロッド {} 本 {} mm（ロッドは付属しません）",
+    "{} rods {} mm": "ロッド {} 本 {} mm",
+    "holes for {} rods": "ロッド穴 {} 本分",
+    "{} mm rod": "{} mm ロッド",
+    "a rod": "ロッド",
+    "rod": "ロッド",
+    "too small for a rod: the face is {:.1f} mm across, a {} needs {:.1f} mm with {:.1f} mm wall. Glue this joint or pick a thinner rod":
+        "ロッドには小さすぎます：面の幅は {0:.1f} mm、{1} には壁 {3:.1f} mm 込みで {2:.1f} mm 必要です。この接合部は接着するか、細いロッドを選んでください",
+    "no safe spot for a rod: the hole would break out of the model, hit another hole or leave under {:.1f} mm wall. Glue this joint or pick a thinner or shorter rod":
+        "ロッドの安全な位置がありません：穴がモデルから突き出るか、他の穴に当たるか、壁が {:.1f} mm 未満になります。この接合部は接着するか、細いまたは短いロッドを選んでください",
     "{} pins": "ピン {} 本",
     "Piece {} and new piece {}, {}": "パーツ {} と新しいパーツ {}、{}",
     ", check the red piece": "、赤いパーツを確認してください",
@@ -352,6 +372,16 @@ JA = {
     "This settings file has no printer or clearance in it": "この設定ファイルにはプリンターもクリアランスもありません",
     "No click_cuts_settings.json in this zip. Split again on dortus.com/tools/split/": "この zip には click_cuts_settings.json がありません。dortus.com/tools/split/ でもう一度分割してください",
     "File not found": "ファイルが見つかりません",
+    # 1.1.20: inner bosses for thin walls. The boss line must not end on a bare "本": is_info() matches the tail
+    # after the last {}, and "ピン {} 本" ends many other lines.
+    "Thin walls: add inner bosses": "薄い壁：内側にボスを追加",
+    "Where a wall is too thin for a pin (a helmet or armor shell of 2 or 3 mm), add a small boss on the inside of the wall at the cut, with the pin hole in it. Pins only, not magnets or rods. The outside stays as it is":
+        "壁が薄くてピンが入らない所（2〜3 mm のヘルメットや鎧のシェル）では、切断面の壁の内側に小さなボスを付け、その中にピン穴を開けます。ピンのみで、マグネットやロッドには使えません。外側はそのままです",
+    " ({} in inner bosses)": "（うち {} 本は内側のボス）",
+    "{} pins ({} in inner bosses), {:.2f} mm clearance": "ピン {} 本（うち {} 本は内側のボス）、クリアランス {:.2f} mm",
+    "{}: thin wall: {} pins in inner bosses": "{}：薄い壁のため、ピン {} 本を内側のボスに入れました",
+    "Inner bosses left out: the model with bosses was not watertight ({} bad edges)":
+        "内側のボスを省きました：ボス付きのモデルがウォータータイトではありませんでした（不正な辺 {} 本）",
 }
 
 _KONTEKSTEN = ("*", "Operator")  # labels use "*", operator names "Operator"; both, so every key is found
