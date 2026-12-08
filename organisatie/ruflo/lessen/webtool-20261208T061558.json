@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T061558",
+   "namespace": "dortus",
+   "value": "manifold-3d (JS): new Manifold(mesh) gooit 'Not manifold' bij een open model in plaats van status() terug te geven; vang de constructor in try. Voor plat leggen: m.hull().getMesh(), driehoeken groeperen op normaal, grootste oppervlak naar -Z (Rodrigues). Gaten dichten: open randen tot lussen ketenen, oorknippen in het vlak van het gat, anders waaier.",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796710558568,
+   "updatedAt": 1796710558568
+  }
+ ]
+}
