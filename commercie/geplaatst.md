@@ -438,3 +438,5 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 22:55 hoofdchat: itch.io Click Joints Pro beschrijving: gekeurde eerste zin plus beoordeelregel onderaan; met curl GEZIEN.
 - 8 dec 23:00 hoofdchat: BOOTH Click Joints Pro naam met VRoid/VRM (Japanse versie van 64 tekens, advies keurder) plus ♡-regel onderaan; naam met curl op .json GEZIEN.
 - 8 dec 23:00 hoofdchat: Printables, 6 titels uit plaatsen-2026-12-09.md live (1939601 Dummy 13, 1944474 VRoid-kit, 1929497 strip, 1934261 testblok, 1945573 zwaard, 1931596 gratis add-on); via de Printables-API GEZIEN. Nog open: Thingiverse 3 titels, Make-regels onderaan Printables, beoordeelregels onderaan de 3 Gumroad-beschrijvingen.
+- 8 dec 23:07 hoofdchat: dortus.com Split Pro genummerde snijvlakken live (merge daf63ae, tak splitpro-plus, gekeurd met nakeuring); pro-labels.png 200 GEZIEN. Gumroad-tekst Split Pro volgt (splitpro-plus-tekst.md).
+- 8 dec 23:07 hoofdchat: Click Joints 0.1.6 uitgebracht via tag click-joints-v0.1.6 (workflow click-joints-uitgave.yml, zip sha 88e6733a); wacht op moderator extensions.blender.org.
