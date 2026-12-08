@@ -1,4 +1,4 @@
-import { createRequire } from 'module'; const { chromium } = createRequire('/home/claude/.npm-global/lib/node_modules/x.js')('playwright');
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
 // Echte schermopname van de knipper (dortus.com/tools/split/, zelfde bestanden als live, md5 gecheckt) met de eigen toren.
 import fs from 'fs'; import path from 'path';
 const ROOT = '/home/claude/dortus', MODEL = path.resolve(process.env.MODEL || 'vaas-400mm.stl'), PRINTER = process.env.PRINTER || 'A1MINI';
@@ -10,7 +10,7 @@ await ctx.addInitScript(() => {
   addEventListener('DOMContentLoaded', () => {
     const c = document.createElement('div');
     c.innerHTML = '<svg width="26" height="34" viewBox="0 0 13 17"><path d="M1 1 L1 14 L4.5 10.8 L7 16 L9.2 15 L6.8 9.9 L11.5 9.9 Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>';
-    c.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;pointer-events:none;transform:translate(270px,700px)';
+    c.id = 'pijl'; c.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;pointer-events:none;transform:translate(270px,700px)';
     document.body.appendChild(c);
     addEventListener('mousemove', e => { c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, true);
     addEventListener('mousedown', () => { c.style.filter = 'drop-shadow(0 0 6px #5847d4)'; }, true);
@@ -60,14 +60,14 @@ console.log('status', await page.textContent('#status'), '|', await page.textCon
 await page.evaluate(() => document.querySelector('#view').scrollIntoView({ behavior: 'smooth', block: 'center' }));
 await page.waitForTimeout(900);
 mark('view');
+await page.evaluate(() => { document.querySelector('#pijl').style.display = 'none'; });   // geen pijl in de kijker (Daan #1162)
 const vb = await page.locator('#view').boundingBox();
 const cx = vb.x + vb.width / 2, cy = vb.y + vb.height / 2;
 await page.mouse.move(cx, cy, { steps: 10 });
 for (let i = 0; i < 1; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(90); }
 mark('zoom');
 await page.mouse.down();
-await page.mouse.move(cx + 40, cy + 45, { steps: 22 });
-await page.mouse.move(cx - 70, cy + 40, { steps: 22 });
+await page.mouse.move(cx + 110, cy, { steps: 30 });   // alleen om de staande as draaien: de vaas blijft van opzij herkenbaar (Daan #1162)
 await page.mouse.up();
 mark('gedraaid');
 await page.waitForTimeout(500);
