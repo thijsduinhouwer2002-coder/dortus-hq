@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickcuts-20261208T224534",
+   "namespace": "dortus",
+   "value": "Kapitein Click Cuts: subagents leveren geen tekstverslag terug, laat ze altijd in een bestand schrijven en lees dat",
+   "tags": [
+    "clickcuts"
+   ],
+   "createdAt": 1796769935076,
+   "updatedAt": 1796769935076
+  }
+ ]
+}
