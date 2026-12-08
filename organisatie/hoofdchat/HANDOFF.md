@@ -23,6 +23,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Ronde 01:10: film-cover Pro live op plek 1 (Gumroad, 8 covers, eerste mp4). Antwoord 3 Bambu-forum geweigerd: account thijs_dortus mag geen links, ook 'dortus.com' als tekst wordt link; niet omzeilen. Antwoord 1 en 2 (Reddit) liggen bij Thijs. TikTok avatar-1 film met stem klaar (#1135): plaatsen via Roep/Metricool.
 - Ronde 01:46: Japans blok Click Cuts eindelijk op Gumroad en itch.io (was gekeurd #1038 maar nooit geplaatst), gidslink overal naar /ja/click-cuts/. Let op: python op de HP leest stdin als cp1252; zet PYTHONIOENCODING=utf-8 en open bestanden met encoding utf-8, anders tel je Japans als 0.
 - Ronde 02:20: Bambu 3B geplaatst (t/260698/9); kitdienst yttrsb nieuw eerste beeld en thumbnail. AlternativeTo knipper (Daan #1141 ja) wacht op een account: Thijs vragen (account aanmaken = zijn ja). Gumroad covers slepen: soms 2 keer nodig, controleer de volgorde door de eerste cover-url te downloaden.
+- Ronde 03:25: Superhive Pro galerijbeeld graden 2:1 op plek 3. Opvallend: blinde tests vallen steeds weg door Gemini 429 (quotum); Too big Part 1 al 6 keer terug. AlternativeTo wacht op ja van Thijs voor een account.
 
 ## Koers (besluiten Thijs vandaag)
 - 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.

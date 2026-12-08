@@ -129,3 +129,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 01:46 hoofdchat: geplaatst Japanse gidslink (BOOTH) en het Japanse blok met die link op Gumroad en itch.io (stond sinds #1038 klaar).
 - klaar om te plaatsen: AlternativeTo-vermelding gratis knipper, commercie/vermeldingen/alternativeto-knipper.md plus .png (nakeuring Daan #1141 ja)
 - 02:20 hoofdchat: geplaatst Bambu-antwoord 3B en kitdienst-hoofdbeeld plus thumbnail. AlternativeTo wacht: geen account, aanmaken vraagt een ja van Thijs.
+- 03:25 hoofdchat: geplaatst Pro galerijbeeld graden op Superhive (plek 3).
