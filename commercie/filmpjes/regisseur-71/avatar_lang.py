@@ -678,6 +678,9 @@ def opzet():
     sp = gebied_3d()[1].spaces.active
     sp.shading.color_type = "TEXTURE"   # de echte kleuren van de avatar
     sp.shading.show_cavity = False
+    # 8 dec (op23): de botten van de VRoid-rig staan als grote grijze wiggen en spijlen over de benen en de rok (het
+    # wortelbot van de vloer tot de heup). Weergave > Overlays > Bones uit: alleen weergave, de rig blijft zoals hij is.
+    sp.overlay.show_bones = False
     yield 0.8
     _, gebied = gebied_3d()
     gebied.spaces.active.show_region_ui = False   # de gebruiker drukt straks zelf op N
@@ -1055,6 +1058,11 @@ def verloop():
         film["vangnet"].append("export")
     film["metingen"]["export_nieuw"] = nieuw
     yield 1.5
+    # 8 dec: met stem loopt de tekst na Export nog door (zin 38 tot 41, prijs en kitdienst). Niet op een stilstaand
+    # laatste beeld eindigen: de figuur in delen rustig ronddraaien tot het eind van de stem.
+    if TIJDEN:
+        yield kader(stukken(), duur=1.0, factor=0.75)
+        yield from wacht(TIJDEN["lengte"] - 0.2, True, "eind", 60)
     deel("eind")
 
 

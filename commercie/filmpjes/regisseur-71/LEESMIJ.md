@@ -51,7 +51,18 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Let op bij nakijken: `ffmpeg -ss` op de .ts zit 1,4 s naast de filmtijd (pts begint op 1,4). Pak beelden met `select=n` op beeldnummer, anders lijkt de knie niet te bewegen.
 - op21 te krap: bij dij plus onderbeen met factor 1.15 zwaait het onderbeen boven uit beeld; nu factor 1.7. Eindbeeld Exploded view: figuur klein, nu factor 0.75. Opname 22 met die kaders: 1573 beelden, 30/1, 0 buiten 1/30 s, vangnet alleen `bones poging 0`; knie blijft nu helemaal in beeld bij buigen en rood (GEZIEN, 13 beelden zelf bekeken). Voorleestekst daarna naar de hoofdchat. Zin 31 zegt nu wat de grijze boog is ("The grey arc shows how far it bends", add-on noemt het een protractor).
 
-## Nog te doen (eerst)
+## Di 8 dec 14:20 tot 15:10 (GEZIEN, Regisseur, nieuwe container, Blender 5.3.0, Pro 1.2.16 uit pro-zip-vast.sh: GELIJK)
+- Opname 23 (zonder stem): 1573 beelden, ffprobe 30/1, vangnet alleen `bones poging 0`, knie stop 135,12, rood tot 147,4, 9 nieuwe STL. Maar: de botten van de VRoid-rig stonden als grote grijze wig (wortelbot van de vloer tot de heup) en spijlen over de rok, in bijna elk beeld. Dat was de "grijze waaier" van hiervoor: het is de rig, niet Show bend range.
+- Opgelost: `sp.overlay.show_bones = False` in de opzet (alleen weergave, de rig blijft). Opname 24 (`film-opname24.json`): zelfde uitkomst (1573 beelden, 30/1, vangnet alleen `bones poging 0`, 8 gewrichten, 9 STL) en het beeld is schoon (contactblad 32 beelden plus 4 losse beelden zelf bekeken).
+- Met stem loopt de tekst na Export nog door (zin 38 tot 41): `avatar_lang.py` draait nu rustig rond de figuur tot het eind van de stem, in plaats van te eindigen op een stilstaand beeld (alleen met CC_TIJDEN, nog niet getoetst).
+- Nieuw: `tijden_lang.py` en `monteer_lang.py` (kopie van regisseur-32), workflow `.github/workflows/regisseur-71.yml` (proef met Kokoro via workflow_dispatch, echt vanzelf zodra `lang-elevenlabs.mp3` er staat; Pro-zip uit 8facd57 met GELIJK-toets, nooit in de release; één beeld per zin in `beelden-per-zin.zip`), `thumb.py` en `thumb-a.jpg` (twee echte beelden uit op24), blinde test `organisatie/blindtest/sets/click-joints-pro-yt-lang-vroid.json`, `beschrijving.md` (titel, beschrijving, hoofdstukken: tijden uit `avatar-lang-hoofdstukken.txt` van de echte montage).
+
+## Nog te doen (eerst, 8 dec)
+- Uitslag Kokoro-proef in release `regisseur-71-proef` nakijken (beelden per zin, laat, synchroon). Daarna wachten op de mp3 van Max (`lang-elevenlabs.mp3`, hoofdchat): workflow draait dan vanzelf.
+- Uitslag blinde test thumbnail lezen (`organisatie/blindtest/uitslag/`).
+- Na de echte montage: hoofdstuktijden in `beschrijving.md`, 10+ beelden zelf bekijken, Keur-issue voor Daan.
+
+## Nog te doen (eerst, 7 dec, gedaan of vervangen)
 - Knie-kader op dij plus onderbeen (`paar("Left hip")` deel B), nu staat de knie tegen de bovenrand.
 - De grijze waaier (Show bend range) is groot en grijs bij deze schaal: in de tekst uitleggen ("the grey fan shows the measured bend range") of eerst het oogje uit. Exploded view: delen gaan op deze schaal nauwelijks uit elkaar, nakijken.
 - Daarna: volledige proef nakijken (10+ beelden), voorleestekst naar de hoofdchat (stap 2 hieronder).

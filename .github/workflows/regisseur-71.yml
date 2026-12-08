@@ -1,0 +1,153 @@
+name: "Regisseur 71 (lange video VRoid-avatar naar printfiguur, #1075)"
+
+# 8 dec 2026, Regisseur, issue #1075. Stem eerst, beeld volgt (zoals regisseur-32): tijden_lang.py legt de 41 zinnen
+# op een tijdlijn, avatar_lang.py neemt Blender 5.3.0 met interface op onder Xvfb 1920x1080 (echte X-muis en kliks,
+# Click Joints Pro 1.2.16 uit commit 8facd57, AvatarSample_D CC0 van opengameart) en wacht bij elke stap op zijn zin,
+# monteer_lang.py legt stem, ondertitels, hoofdstuklabels en zachte klikjes eronder. Loopt vanzelf zodra de hoofdchat
+# de stem van Max in de map zet (commercie/filmpjes/regisseur-71/lang-elevenlabs.mp3). Zonder mp3 of met proef=1:
+# Kokoro als tijdelijke stem, alleen om de keten te toetsen, nooit voor keuring. De Pro-zip komt nooit in de release
+# (besluit Thijs 15 nov 19:52). Uitkomst in release regisseur-71 (of regisseur-71-proef). Niets geplaatst.
+on:
+  push:
+    branches: [main]
+    paths: ["commercie/filmpjes/regisseur-71/lang-elevenlabs.mp3"]
+  workflow_dispatch:
+    inputs:
+      proef:
+        description: "1 = proef met Kokoro (tijdelijke stem, nooit voor keuring)"
+        default: "1"
+
+permissions:
+  contents: write
+
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a
+  KOKORO_VOICES_SHA: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
+  MAP: commercie/filmpjes/regisseur-71
+  OPN: /tmp/opname
+  VROID: /home/maker/Documents/VRoid
+  AVATAR_ZIP: https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Stem of proef?
+        id: stem
+        run: |
+          if [ -s "$MAP/lang-elevenlabs.mp3" ] && [ "${{ github.event.inputs.proef }}" != "1" ]; then
+            echo "proef=0" >> "$GITHUB_OUTPUT"; echo "TAG=regisseur-71" >> "$GITHUB_ENV"
+          else
+            echo "proef=1" >> "$GITHUB_OUTPUT"; echo "TAG=regisseur-71-proef" >> "$GITHUB_ENV"
+          fi
+      - name: Systeempakketten (apt-snel)
+        uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip ffmpeg tesseract-ocr x11-xserver-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python-pakketten
+        run: |
+          # alleen pure Python in /tmp/pylib: Blender heeft zijn eigen numpy
+          python3 -m pip install --target /tmp/pylib mss==9.0.2 python-xlib
+          python3 -m pip install -q faster-whisper==1.2.1 numpy pillow soundfile
+          if [ "${{ steps.stem.outputs.proef }}" = "1" ]; then
+            python3 -m pip install -q kokoro-onnx==0.6.1
+            mkdir -p /tmp/kokoro
+            curl -fsSL --retry 3 -o /tmp/kokoro/kokoro-v1.0.onnx "$KOKORO_URL/kokoro-v1.0.onnx"
+            curl -fsSL --retry 3 -o /tmp/kokoro/voices-v1.0.bin "$KOKORO_URL/voices-v1.0.bin"
+            echo "$KOKORO_ONNX_SHA  /tmp/kokoro/kokoro-v1.0.onnx" | sha256sum -c
+            echo "$KOKORO_VOICES_SHA  /tmp/kokoro/voices-v1.0.bin" | sha256sum -c
+          fi
+      - name: Blender 5.3.0, Pro-zip 1.2.16 en de avatar
+        run: |
+          V="5.3.0"; KORT="5.3"; B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          # Pro 1.2.16 precies zoals verkocht (plak-1.2.16.md): moet eindigen met GELIJK
+          bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 8facd57bed775545fcc33d0f462e9b89a1777775 1.2.16 /tmp/pro.zip e7340872d57c9d5aef5972dd214d54f8258ab17334359dd7858280c099bf0565 | tee /tmp/pro-zip.txt
+          grep -q "GELIJK" /tmp/pro-zip.txt || { echo "FOUT: Pro-zip niet gelijk"; exit 1; }
+          sudo mkdir -p "$VROID" && sudo chown -R "$(id -u):$(id -g)" /home/maker
+          mkdir -p /tmp/avz && curl -fsSL --retry 3 -o /tmp/avz/a.zip "$AVATAR_ZIP" && unzip -o -q /tmp/avz/a.zip -d /tmp/avz
+          VRM=$(find /tmp/avz -iname '*.vrm' | head -1); [ -n "$VRM" ] || { echo "FOUT: geen .vrm in de zip"; exit 1; }
+          # zoals de klant: .vrm hernoemen naar .glb (het importvenster toont alleen .glb en .gltf)
+          cp "$VRM" "$VROID/AvatarSample_D.glb"; ls -la "$VROID"
+          /tmp/blender/blender -b --factory-startup --python-expr "import bpy; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; bpy.ops.wm.save_as_mainfile(filepath='$VROID/avatar.blend')"
+      - name: Stem en tijdlijn
+        env:
+          KOKORO_MODEL: /tmp/kokoro/kokoro-v1.0.onnx
+          KOKORO_VOICES: /tmp/kokoro/voices-v1.0.bin
+          KOKORO_STEM: am_michael
+        run: |
+          if [ "${{ steps.stem.outputs.proef }}" != "1" ]; then export STEM_MP3="$GITHUB_WORKSPACE/$MAP/lang-elevenlabs.mp3" STEM_BRON=elevenlabs; fi
+          python3 $MAP/tijden_lang.py /tmp/tijden && head -c 1500 /tmp/tijden/tijden.json
+      - name: Opnemen op de stem (echt scherm 1920x1080, 30 bps)
+        env:
+          CJ_PYLIB: /tmp/pylib
+          CJ_TIMEOUT: "7800"
+        run: |
+          mkdir -p /tmp/klaar
+          bash $MAP/neem_op.sh $OPN /tmp/pro.zip /tmp/tijden/tijden.json || true
+          grep -E "KORT|Traceback|Error|KLAAR" $OPN.log | tail -20 || true
+          cp $OPN.log /tmp/klaar/opname.log && gzip -9 /tmp/klaar/opname.log
+          [ -s $OPN/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+      - name: Montage
+        run: |
+          python3 $MAP/monteer_lang.py $OPN /tmp/tijden /tmp/klaar/avatar-lang.mp4 | tee /tmp/klaar/montage.json
+          cp $OPN/film.json $OPN/muis.txt /tmp/tijden/tijden.json /tmp/klaar/
+          ffmpeg -v error -y -i $OPN/scherm-ruw.ts -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p /tmp/klaar/opname-ruw.mp4 || true
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/klaar/avatar-lang.mp4)
+          ffmpeg -v error -y -i /tmp/klaar/avatar-lang.mp4 -vf "fps=20/$D,scale=480:-1,tile=4x5" -frames:v 1 /tmp/klaar/overzicht.jpg
+          ffmpeg -v error -y -i /tmp/klaar/avatar-lang.mp4 -frames:v 1 -q:v 2 /tmp/klaar/eerste-beeld.jpg
+          # één beeld per zin (midden van de zin), om zelf na te kijken
+          mkdir -p /tmp/beelden
+          python3 - <<'PY'
+          import json, subprocess
+          t = json.load(open("/tmp/tijden/tijden.json"))
+          for z in t["zinnen"]:
+              s = (z["begin"] + z["eind"]) / 2
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s:.2f}", "-i", "/tmp/klaar/avatar-lang.mp4",
+                              "-frames:v", "1", "-vf", "scale=960:-1", "-q:v", "4", f"/tmp/beelden/zin-{z['nr']:02d}.jpg"], check=True)
+          PY
+          cd /tmp/beelden && zip -q /tmp/klaar/beelden-per-zin.zip *.jpg
+      - name: Controles (ffprobe, geluid, whisper, vangnet)
+        run: |
+          cd /tmp/klaar; ok=0
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 avatar-lang.mp4 | tee ffprobe.txt
+          ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 avatar-lang.mp4 | sort -n | awk 'NR>1{d=$1-p; if (d<0.030||d>0.037) b++} {p=$1} END{print "tijdstempels buiten 1/30 s:", b+0}' | tee -a ffprobe.txt
+          grep -q "tijdstempels buiten 1/30 s: 0" ffprobe.txt || ok=1
+          python3 $GITHUB_WORKSPACE/organisatie/controle/geluid_check.py avatar-lang.mp4 | tee geluid_check.txt
+          grep -q "FOUT" geluid_check.txt && ok=1
+          python3 $GITHUB_WORKSPACE/$MAP/monteer_lang.py --controle avatar-lang.mp4 /tmp/tijden > synchroon.txt 2> synchroon-uitleg.txt || ok=1; cat synchroon.txt synchroon-uitleg.txt
+          # vangnet: alleen 'bones poging 0' mag (eerste klik klapt Bones & Skin niet open, de tweede echte klik wel)
+          python3 - <<'PY' | tee vangnet.txt || ok=1
+          import json, sys
+          f = json.load(open("film.json"))
+          rest = [v for v in f.get("vangnet", []) if v != "bones poging 0"]
+          print("vangnet:", f.get("vangnet"), " laat:", f.get("laat"), " metingen:", json.dumps(f.get("metingen"), ensure_ascii=False)[:1500])
+          sys.exit(1 if rest or f.get("laat") else 0)
+          PY
+          exit $ok
+      - name: In de release zetten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/klaar 2>/dev/null || exit 1
+          : > /tmp/notes.md; if [ "${{ steps.stem.outputs.proef }}" = "1" ]; then echo "PROEF met Kokoro als tijdelijke stem: alleen om de keten te toetsen, NIET voor keuring of plaatsen." > /tmp/notes.md; fi
+          echo "Lange video VRoid-avatar naar printfiguur (#1075): echte Blender-opname op de stem, liggend 1920x1080. Controles: ffprobe.txt, geluid_check.txt, synchroon.txt, vangnet.txt. Niets geplaatst." >> /tmp/notes.md
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regisseur 71 (lange video VRoid-avatar)" --notes-file /tmp/notes.md
+          for f in avatar-lang.mp4 $(ls | grep -v '^avatar-lang.mp4$'); do
+            [ -s "$f" ] || { echo "leeg, overgeslagen: $f"; continue; }
+            gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+          done
