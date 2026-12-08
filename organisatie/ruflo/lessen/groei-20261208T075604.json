@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T075604",
+   "namespace": "dortus",
+   "value": "Knipper-film met schaal: delen terugzetten bij een rond model gaat sneller via de as (hoek met punten over de hele hoogte) dan met steekproef-matching (plaats.py Part 3 liep vast); ffmpeg, trimesh, playwright lokaal genoeg, geen Actions nodig",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796716564283,
+   "updatedAt": 1796716564283
+  }
+ ]
+}
