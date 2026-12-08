@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261208T052950",
+   "namespace": "dortus",
+   "value": "Pro-versie klaarzetten: pro-zip-vast.sh bouw <commit> <versie> <uit> x geeft de inhoud-hash (FOUT is dan normaal); blendkit-zip.sh: COMMIT, VERSIE, PRO_HASH aanpassen en BLENDKIT_HASH uit pro-zip-vast.sh inhoud halen; kit op AvatarSample_E met PRO_ZIP=<zip> BLENDER=<5.2.5> duurt 640 s op 2 kernen",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796707790046,
+   "updatedAt": 1796707790046
+  }
+ ]
+}

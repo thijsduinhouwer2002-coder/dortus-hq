@@ -1,6 +1,6 @@
 - Fusion-add-in verkennen: booleans in de Fusion-API, hoe de Autodesk App Store werkt (curl), plan van hooguit 1 pagina.
 - Webtool: bolnaad en trechter van kern/snede.py (gelijk aan Pro, #1062) overzetten naar gewricht.js op tak webtool-gewricht, zodat de webtool net zo ver buigt als Pro (nu remt de platte naad).
 - Beeldje als kitdienst-optie: de kitdienst ($29) levert naast de gewrichtenkit ook een beeldje in de pose van de koper (Make figurine, #1111), één STL; zet het als tweede keuze op /avatar/ en BOOTH, zodat kopers die geen gewrichten willen ook iets kunnen kopen.
-- Kitdienst-tekst op /avatar/ en BOOTH: hoogte vrij kiezen (30 cm of groter) klopt nu ook voor avatars met pofmouwen zodra Pro met #1137 uit is; Pro 1.2.18 klaarzetten met #1111 (beeldje) en #1137 (schouder op 50 cm), zodat kopers één nieuwe versie zien in plaats van losse fixes op main.
+- Kitdienst-tekst op /avatar/ en BOOTH: hoogte vrij kiezen tot 50 cm (boven 50 cm niet getest, Daan #1139) zodra Pro 1.2.18 live is (plak-1.2.18.md, #1180); ook Make figurine als tweede keuze noemen.
 - Echte VRChat-avatar door de kit: een CC0-avatar als FBX (Unity-humanoid) zoeken met licentie (curl), importeren zonder Automatic Bone Orientation en Figure from rig draaien; de MakeHuman-toets met CATS/Unity-namen is nagebouwd, een echte avatar is het bewijs voor de kitdienst-tekst "ook VRChat".
 - Kitbeeld voor /avatar/ en BOOTH vernieuwen met de jurk zonder venstertjes zodra 1.2.18 uit is: de oude exploded met gaten in de jurk is het eerste wat een kitkoper ziet.

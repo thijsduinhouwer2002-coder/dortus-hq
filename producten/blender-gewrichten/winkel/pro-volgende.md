@@ -29,3 +29,9 @@
 
 ## Voor de volgende tekstronde (FAQ)
 - Blender-fout `acquire(): cookie doesn't exist! (when it should)` bij Install from Disk: één FAQ-vraag met de stappen (kan-punt uit #526; Mixamo Rig heeft hem in zijn README, DERDEN: README.md in hun zip 1.2.3 van https://extensions.blender.org/add-ons/mixamo-rig/, gelezen in `organisatie/lat/broncode/mixamo-rig.md`).
+
+## 1.2.18 (code 960392a, #1180; vervangt 1.2.17 dat nooit geplaatst is; winkeltekst in `plak-1.2.18.md`; changelog-regels, Engels, bovenop de drie van 1.2.17)
+- New button: Make figurine. Turns your posed character, hair and clothes included, into one solid statue with a round base and a hole for a 6 x 3 mm disc magnet, saved as an STL in millimetres. Tested on a VRoid sample avatar at 200 mm in Blender 5.3, and on a sculpt without a rig. (#1111, Daan ja #1119)
+- VRChat avatars exported from Unity or CATS as FBX, where every bone points straight up: Figure from rig now finds the hips and the neck too, so all 9 joints instead of 6. Tested on a test figure with VRChat bone names, not yet on a real VRChat avatar. (#1152, #1153; keuring in de Keur-issue van #1180)
+- Dresses: the hip hinge no longer cuts two small holes in the dress, and the thin slit at the front of the skirt is gone. VRoid sample avatar in a dress at 300 mm, Blender 5.2: 8 of 9, hips 0 to 57 degrees. (#1163, Daan ja #1169 en #1175)
+- Bigger figures: the smaller shoulder ball scales with the size of the figure; a VRoid avatar with puffy sleeves at 500 mm went from 6 to 8 joints. Above 500 mm not tested. (#1137, Daan ja #1139)

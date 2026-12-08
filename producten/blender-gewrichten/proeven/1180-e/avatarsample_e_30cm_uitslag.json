@@ -1,0 +1,25 @@
+{
+ "gewrichten": [
+  "Left elbow · Hinge · 0–135°",
+  "Right elbow · Hinge · 0–135°",
+  "Left knee · Hinge · 0–135°",
+  "Right knee · Hinge · 0–135°",
+  "Neck · Ball · ±20°",
+  "Left shoulder · Ball · ±20°",
+  "Left hip · Hinge · 0–47°",
+  "Right hip · Hinge · 0–58°"
+ ],
+ "overgeslagen": "Right shoulder (no room on this 19 mm bone for a ball joint next to the elbow)",
+ "delen": 9,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "vast": [],
+ "snippers_weg": 415,
+ "verlies": [],
+ "stl": 9,
+ "fit_test": 20,
+ "seconden": 640,
+ "blender": "5.2.5 LTS"
+}

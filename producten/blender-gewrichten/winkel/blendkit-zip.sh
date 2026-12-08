@@ -7,14 +7,14 @@
 # De gratis-uit-stap van #114 blijft werken: Pro zoekt modules die op .click_joints eindigen en dat is de gratis.
 #
 #   bash blendkit-zip.sh <uit.zip>
-#     bouwt Pro 1.2.17 uit 413aedc7 (sinds #1089, 7 dec; daarvoor 1.2.12 uit 06d47adf) (eerst GELIJK aan de geteste zip), zet id = "click_joints_pro",
+#     bouwt Pro 1.2.18 uit 960392af (sinds #1180, 8 dec; daarvoor 1.2.17 uit 413aedc7 en 1.2.12 uit 06d47adf) (eerst GELIJK aan de geteste zip), zet id = "click_joints_pro",
 #     pakt opnieuw in en eindigt met GELIJK (exit 0) of FOUT (exit 1) tegen de vaste inhoud-hash hieronder.
 set -euo pipefail
 
-COMMIT=413aedc75286c06d5492ff65f95df457e2e52fbe
-VERSIE=1.2.17
-PRO_HASH=1d6c2a857b52d846a6f93b8ffef98cb47086ff4e90f327f714b5af58ded1afd2       # gewone Pro-zip (Gumroad, Superhive)
-BLENDKIT_HASH=65bc8bdcd89e84e7cc6386dca82078c681e5cb870088968572ec5553b053fd74  # zelfde 57 bestanden, alleen het id anders
+COMMIT=960392af1217b87ccb5ea54cf06fcacdafb60e09
+VERSIE=1.2.18
+PRO_HASH=ee1b0e7a75e686be71ab8a598f19e23b892b7d7a58c529328c2e7461f5b67cb2       # gewone Pro-zip (Gumroad, Superhive)
+BLENDKIT_HASH=d964578ca3e97ab8b75ca93a39229f7ab4c76348aed1240f23b36806201065f1  # zelfde 58 bestanden, alleen het id anders
 
 uit="$(realpath -m "${1:?gebruik: blendkit-zip.sh <uit.zip>}")"
 hier="$(cd "$(dirname "$0")" && pwd)"
