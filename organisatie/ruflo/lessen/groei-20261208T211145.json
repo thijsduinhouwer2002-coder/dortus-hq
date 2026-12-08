@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T211145",
+   "namespace": "dortus",
+   "value": "Knipper in een TikTok: zet ondertitels onder de lijst (y 1450) zodat de tik en de regel van de tool zichtbaar blijven; draai en zoom de kijker bij de delen; mark direct na de klik; meet delen na met splitModel",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796764305252,
+   "updatedAt": 1796764305252
+  }
+ ]
+}
