@@ -149,3 +149,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 8 dec 2026 07:45 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 4 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 8 dec 2026 ±23:07 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van e6c2618..8f8134a: `platformen/blender/keuring/2026-12-08-auto-blender-gewrichten-8f8134a.md`. Moet en kan: **Moet** 1. Leg vast waarom de beoordelingsknop in de gratis build weer terugkomt, terwijl issue 981 hem op 6 dec verwijderde na een afwijzing. Werk `architectuur.md` bij (`BEOORDEEL_GRATIS`, 0.1.5 en 0.1.6). Zonder dit is de kans groot dat extensions.blender.org 0.1.6 opnieuw afwijst. 2. Lever bewijs voor de zip: hash, `toets_zips` en een groene e2e-run in 4.2, 5.2 en 5.3. Laat ook zien wat de knop precies doet, voor en na export. 3. Zorg voor een Akkoord van Daan of Thijs voor 0.1.6 in `ontwerp.md`. **Kan** 1. Toon de knop pas na een export (Deel C 1). 2. Gebruik één datumvorm in het changel Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
