@@ -174,7 +174,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         if inst.verbinder == "MAGNET":
             stap.label(text="Magnets use half: clearance on the diameter", icon="INFO")
         elif inst.verbinder == "ROD":
-            stap.label(text="Rods use half: clearance on the diameter", icon="INFO")
+            stap.label(text="Rods: clearance on the diameter", icon="INFO")
         passingproef.teken(stap, context)
         stap.prop(inst, "wand_mm")
         stap.prop(inst, "labels")

@@ -332,7 +332,7 @@ JA = {
     "Diameter of your rod or dowel. The hole gets the clearance on the diameter": "ロッドまたはダボの直径。穴にはクリアランスが直径に加わります",
     "Rod length (mm)": "ロッドの長さ（mm）",
     "Length of each rod. Each hole is half this deep plus 0.3 mm for glue": "ロッド 1 本の長さ。各穴の深さはその半分に接着剤用の 0.3 mm を足したものです",
-    "Rods use half: clearance on the diameter": "ロッドは半分：クリアランスは直径に",
+    "Rods: clearance on the diameter": "ロッドは半分：クリアランスは直径に",
     "{} pieces, holes for {} rods of {} mm": "{0} パーツ、{2} mm のロッド穴 {1} 本分",
     "{} rods of {} mm (rods not included)": "ロッド {} 本 {} mm（ロッドは付属しません）",
     "{} rods {} mm": "ロッド {} 本 {} mm",
