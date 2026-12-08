@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T004250",
+   "namespace": "dortus",
+   "value": "Discourse-fora: curl /site/settings.json toont enable_markdown_linkify en tl1_requires_read_posts; zo zie je vooraf of een kale naam als dortus.com een link wordt en hoe snel een nieuw account links mag. Arctic Shift titelzoeken: Timeout, ook met kleine datumvakken; niet meer proberen.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796690570978,
+   "updatedAt": 1796690570978
+  }
+ ]
+}
