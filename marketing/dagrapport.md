@@ -158,3 +158,13 @@ Schrijft: de Maker (geplande taak "Dortus Roep: maken en plaatsen"), één blok 
 - quotum december (GEZIEN getScheduledPosts 20:15): 17 van 20 gebruikt (lang 2 geplaatst; TikTok 3 geplaatst, 12 ingepland tot do 17 dec). Over: 3 (lang 2, reserve 1, op besluit hoofdchat).
 - wachtrij: TikTok-voorraad tot en met 17 dec (11 dagen). Groen niet ingepland 1 (`2026-12-12-tiktok-ebb-dieren.md`, Ebb staat in de vriezer). Lange video's: geen groene.
 - stopregel: TikTok telt vanaf ma 14 dec; beste TikTok nu 563 weergaven met 3 s kijktijd (4 dec, GEZIEN Metricool), onder 1.000 en onder 5 s. Geldklok: laatste Pro-verkoop met omzet 3 dec 19:36; Pro-teller ging 5 dec naar 5 (zonder omzet), dag 3 van 14.
+
+### di 8 dec 2026 NL (Roep-Maker, 20:15)
+- uitgegaan via Metricool: ma 7 dec TikTok gratis Click Joints "Figure STL that can't bend?", https://www.tiktok.com/@dortusstudio/video/7716610698544942375 (453075999, PUBLISHED); vandaag TikTok Click Cuts "Too big for your bed?", https://www.tiktok.com/@dortusstudio/video/7716982039072886049 (453076059, PUBLISHED 18:00). GEZIEN getScheduledPosts 20:15. Het blok van 7 dec ontbrak; dat staat hier mee in.
+- cijfers TikTok (GEZIEN Metricool TKPO07 en TKPO15, 20:15): 7 dec 196 weergaven, 4 s; 8 dec nog 0 (Metricool loopt achter); avatar 6 dec 217, 6 s; Cuts fittest 5 dec 221, 3 s; Pro STL-knie 4 dec 563, 3 s. Videopagina met curl gaf geen antwoord (000), dus geen playCount.
+- geld: Gumroad Pro 6 verkopen in totaal, $31 omzet (GEZIEN, `organisatie/scorebord.md`, 8 dec 07:53 UTC); de 6e verkoop bracht geen omzet. Bezoeken (GEZIEN, scorebord Amami): dortus.com/tt 7 dec 0, 8 dec tot 08:49 0; dortus.com/yt 7 dec 1, 8 dec tot 08:49 0.
+- ingepland deze ronde: niets (geen nieuwe groene concepten voor Metricool; `2026-12-12-tiktok-ebb-dieren.md` blijft liggen, Ebb staat in de vriezer).
+- quotum december (GEZIEN getScheduledPosts 20:15): 16 posts zichtbaar (lang 2 geplaatst; TikTok 6 geplaatst, 8 ingepland tot do 17 dec); eerdere rondes telden 17 met de overschreven post erbij (GOK of Metricool die telt). Over: 3 of 4 (lang 2, reserve 1 of 2); TikTok 0.
+- wachtrij: TikTok-voorraad tot en met 17 dec (9 dagen). Lange video's: geen groene. Maken staat uit (REGELS 27 nov).
+- stopregel: TikTok telt vanaf ma 14 dec; beste TikTok 563 weergaven met 3 s (4 dec, GEZIEN Metricool), onder 1.000 en onder 5 s. Geldklok: laatste Pro-verkoop met omzet 3 dec 19:36; daarna 2 verkopen zonder omzet; dag 5 van 14.
+- let op voor de hoofdchat: de TikTok van Groei ("Too big for your printer? Part 4", 20:02 in `berichten/hoofdchat.md`) plan ik niet in: hij staat niet in `marketing/wachtrij/` met groen of een Oranje-besluit, en het TikTok-quotum van december is op (alleen nog reserve, op besluit hoofdchat).
