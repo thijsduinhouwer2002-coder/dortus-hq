@@ -19,7 +19,7 @@ concurrency:
 jobs:
   meet:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +39,7 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             python3 meters/meet.py
+            python3 meters/zoekplek.py || echo "zoekplek faalde, meet.py gaat wel door"   # plek per winkel per term, meters/zoekplek.md en .csv
             git add meters
             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
             git commit -q -m "Meters $(date +%F) (workflow Meters, run ${GITHUB_RUN_ID})"
