@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T041007",
+   "namespace": "dortus",
+   "value": "Webtool: een nakeurvraag als reactie onder een al gesloten Keur-issue wordt niet opgepakt; maak voor een nakeuring een nieuw Keur-issue (gh api POST issues, label daan). Bij twee tool-takken die elk een kaart op tools/index.html toevoegen: conflict oplossen door beide <article class=tl-card> te houden, div-balans checken met html.parser.",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796703007778,
+   "updatedAt": 1796703007778
+  }
+ ]
+}
