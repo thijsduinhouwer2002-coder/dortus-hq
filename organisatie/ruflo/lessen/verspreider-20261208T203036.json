@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T203036",
+   "namespace": "dortus",
+   "value": "Click Cuts op dunne schalen testen: blender 4.2.3 van download.blender.org werkt in de cloud; helmschaal 2 tot 6 mm krijgt 0 pennen (pen 3 mm vraagt 5,8 mm vlak). Check productbeloftes in mails met een echte proef.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796761836032,
+   "updatedAt": 1796761836032
+  }
+ ]
+}
