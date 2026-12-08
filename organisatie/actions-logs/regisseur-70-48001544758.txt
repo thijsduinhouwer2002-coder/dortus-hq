@@ -1,0 +1,50 @@
+# gemaakt: 2026-12-08T06:26:54Z
+# workflow: Regisseur 70 (Short knip-webtool, #1060) (.github/workflows/regisseur-70.yml)
+# run: 48001544758 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48001544758
+# commit: 0a0b8b60 tak main gestart door push
+# mislukte stappen: film: Opnemen (echt scherm 1920x1080, 30 bps)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== film / Opnemen (echt scherm 1920x1080, 30 bps) (laatste 41 van 41 regels) =====
+##[group]Run mkdir -p /tmp/klaar
+mkdir -p /tmp/klaar
+timeout 900 xvfb-run -a --server-args="-screen 0 1920x1080x24 -noreset" python3 $MAP/webtool_opname.py $OPN 2>&1 | tee /tmp/klaar/opname.log
+[ -s $OPN/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+grep -q '"zip"' $OPN/film.json || { echo "FOUT: opname niet tot het eind"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  MAP: commercie/filmpjes/regisseur-70
+  OPN: /tmp/opname
+  TAG: regisseur-70
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+[web] deel start 1.21
+[web] deel knop voorbeeld 2.26
+[web] deel model geladen 2.63
+[web] deel knop printer 4.08
+[web] deel printerlijst 4.65
+[web] lijst niet gemeten, maat van proef 1
+[web] deel knop A1 6.79
+[web] deel knop Split 8.33
+[web] opname klaar: 5658 beelden, 4 herhaald
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/commercie/filmpjes/regisseur-70/webtool_opname.py", line 354, in <module>
+    main()
+  File "/home/runner/work/dortus-hq/dortus-hq/commercie/filmpjes/regisseur-70/webtool_opname.py", line 243, in main
+    verloop(pg, pag)
+  File "/home/runner/work/dortus-hq/dortus-hq/commercie/filmpjes/regisseur-70/webtool_opname.py", line 289, in verloop
+    wacht_op(pg, "!document.getElementById('result').hidden", 180000)
+  File "/home/runner/work/dortus-hq/dortus-hq/commercie/filmpjes/regisseur-70/webtool_opname.py", line 174, in wacht_op
+    raise TimeoutError(js)
+TimeoutError: !document.getElementById('result').hidden
+FOUT: opname niet tot het eind
+##[error]Process completed with exit code 1.
