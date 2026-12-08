@@ -24,3 +24,6 @@ Regisseur, ma 7 dec 2026. Echte schermopname van de live webtool https://dortus.
 | 6 | live pagina: knop "Download all parts (.zip)", "Your file never leaves your computer: all the cutting happens in this page." |
 | 7 | live pagina: "Every printer is different, so print a small test first and check that a pin slides into a hole." |
 | 8 | live pagina: "Free · in your browser · no Blender needed"; adres dortus.com/tools/split/ (dortus.com/tools zelf geeft 404, curl 7 dec) |
+
+
+Let op (8 dec, keuring #1210): zin 5 wordt niet gebruikt in de film (pengat niet scherp te tonen). Geen nieuwe mp3 nodig.

@@ -25,6 +25,10 @@ VOORLOOP = float(os.environ.get("VOORLOOP", "0.1"))
 PAUZE = float(os.environ.get("PAUZE", "0.3"))
 HOOFDSTUK_PAUZE = float(os.environ.get("HOOFDSTUK_PAUZE", "0.9"))
 STAART = float(os.environ.get("STAART", "1.2"))
+# di 8 dec, keuring Daan #1210 moet 2: het pengat is in de webtool-weergave niet scherp en rond te laten zien (zijden
+# glad belicht, blad dun, nummerbordjes liggen bij een steile hoek over de snede; proeven Regisseur 12:30). Dus zin 5
+# ("Every cut gets pin holes...") gaat eruit; de mp3 van Max blijft heel, de zin wordt alleen niet gebruikt.
+SCHRAP = {int(x) for x in os.environ.get("SCHRAP", "5").split(",") if x.strip()}
 
 
 def lees_zinnen(pad=HIER / "voorlees.md"):
@@ -47,7 +51,10 @@ def main():
     uit = Path(sys.argv[1])
     uit.mkdir(parents=True, exist_ok=True)
     zinnen = lees_zinnen()
-    wavs, info = stem.maak_zinnen(zinnen, uit / "zinnen")
+    wavs, info = stem.maak_zinnen(zinnen, uit / "zinnen")   # alle zinnen: de mp3 wordt op de hele tekst geknipt
+    paren = [(z, w) for z, w in zip(zinnen, wavs) if z["nr"] not in SCHRAP]
+    zinnen, wavs = [z for z, _ in paren], [w for _, w in paren]
+    info["geschrapt"] = sorted(SCHRAP)
     t = VOORLOOP
     stukken = [np.zeros(int(VOORLOOP * stem.SR), np.float32)]
     for i, (z, w) in enumerate(zip(zinnen, wavs)):
