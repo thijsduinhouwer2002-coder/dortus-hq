@@ -1,6 +1,6 @@
 # Affiliate-mails 4: gratis knipper en Split Pro (Voorrang "affiliates", bord)
 
-Door de Verspreider, di 8 dec 2026 ±09:45 NL. Niets verstuurd. Keuring: Daan, #1202. Versturen: alleen de hoofdchat, vanaf thijs@dortus.com, telt mee in de 20 per dag. Adressen staan niet hier.
+Door de Verspreider, di 8 dec 2026 ±09:45 NL. Niets verstuurd. Keuring: Lotte #1202 (nee, onderwerp), nakeuring Daan. Versturen: alleen de hoofdchat, vanaf thijs@dortus.com, telt mee in de 20 per dag. Adressen staan niet hier.
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
 
@@ -22,7 +22,9 @@ Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs 
 
 ### Mail D1: Joseph Willis
 
-Onderwerp: `Your magnets video, and a free splitter that places the magnet holes on every cut`
+Onderwerp: `Your magnets video, and a splitter that puts magnet holes on every cut`
+
+(Onderwerp aangepast na moet-punt Lotte #1202, di 8 dec 12:30 NL: magneetgaten zijn Split Pro, niet gratis. Rest van de mail ongewijzigd. Nakeuring: Daan, alleen het onderwerp.)
 ```
 Hi Joseph,
 
