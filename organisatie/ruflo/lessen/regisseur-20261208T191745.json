@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261208T191745",
+   "namespace": "dortus",
+   "value": "nieuwe release-tag maken met GITHUB_TOKEN op een commit die een workflow wijzigt gaf 403; dispatch vanaf een commit zonder workflow-wijziging",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796757465889,
+   "updatedAt": 1796757465889
+  }
+ ]
+}
