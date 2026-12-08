@@ -56,8 +56,8 @@ def url_hier():
 # nog niets om te printen), en weg na een klik op een winkel, ook in een ander bestand. Link nagekeken met curl op
 # 25 nov (200). Een andere build zet hier zijn eigen winkels in (en zet bij uitzetten deze terug).
 # Issue 981 (6 dec) haalde de vraag weg na de afwijzing van Click Cuts Lite ("intrusive pop-up asking for rating"). Die
-# Lite opende een echt venster (invoke_popup); deze regel is geen venster en stond zo in 0.1.4, goedgekeurd op
-# extensions.blender.org (GEZIEN 8 dec, versions/). Regels 6.1 en 6.3 van de voorwaarden gaan over kopen en reclame,
+# Lite opende een echt venster (invoke_popup); deze regel is geen venster en stond zo in 0.1.4, die op versions/ als
+# Approved staat (GEZIEN 8 dec; GOK: nieuwe versies gaan mogelijk zonder handmatige keuring online). Regels 6.1 en 6.3 van de voorwaarden gaan over kopen en reclame,
 # niet over beoordelen. Daarom terug in 0.1.6 (conversie, 8 dec): één knop "Rate Click Joints" (knoptekst_beoordeel),
 # geen venster, weg na een klik of het kruisje. Leeg = geen regel.
 BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
@@ -132,7 +132,7 @@ class CLICK_JOINTS_OT_beoordeel(bpy.types.Operator):
 
     @classmethod
     def description(cls, _context, properties):
-        return "Open the store page to leave a rating" if properties.url else "Don't ask again"
+        return "Open the reviews page to leave a rating" if properties.url else "Don't ask again"
 
     def execute(self, context):
         if self.url:
