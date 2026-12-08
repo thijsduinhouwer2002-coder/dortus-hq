@@ -75,6 +75,8 @@ for n in namen:
 # veel kleiner uitvalt ("much smaller", raad uit Daan #786 moet 1); losse punten tellen niet mee in de maat (#786 kan 2). Nergens de betaalde versie.
 # Opnieuw 6 dec (Bram, issue 981): meld.py vraagt in de gratis versie niet meer om een beoordeling (BEOORDEEL_GRATIS leeg);
 # Click Cuts Lite is op extensions.blender.org afgewezen op een "intrusive pop-up asking for rating". Pro vraagt nog wel.
+# Opnieuw 9 dec (kapitein Click Joints): #1182 b49f7bbc plus fix, gekeurd 9 dec (Mixamo op ware grootte, voxel volgt
+# objectschaal; mm gaat voor als die binnen bereik valt): gesloten.py, gewricht.py, schaal.py. Nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
@@ -82,16 +84,16 @@ GEKEURD = {
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
-    "gesloten.py": "5ab12c90c573d0bd2ec26b3bff984cd688a8648698a917e0e75d986aa9b8a8b0",
+    "gesloten.py": "dac2e31acf1fe361634882f2bed4377171f34de2b7221b468477bc10935056c0",
     "een_lid.py": "549b2fcd0f19543edf92095f8e44e7a6fd9cfa8ac71171f679cb12f726d96674",
-    "gewricht.py": "4762e9be3bda78faf36794fca1207798a47723829e7c9ec13d1c07444d202ce5",
+    "gewricht.py": "7f25f9bef99cb820315e4761d08b0fce1e585268d6adff76a4586b6938df1f9e",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
     "meld.py": "a490918652e72adc782c9197c8fd810b41f4d498e9b4c2bbca6ed670c80063cc",
     "paneel.py": "518b9620ac28dafdaa0715e79039301b83ee22f6f56bc7a4908958c8605e7c45",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
-    "schaal.py": "bfcd37332fd8edd4e751cf4b44d03925ff66436b66e70c75e32670d735ac6c85",
+    "schaal.py": "cb7fc96052343d360dffcd5b864d25620068d85316547eef5c88047efc0a576b",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "vormen.py": "5517142f7f3572a9805f34abfb23fc45e983f684338831e8d896a3112ff29bd7",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
