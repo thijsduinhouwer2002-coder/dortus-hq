@@ -1,0 +1,33 @@
+# gemaakt: 2026-12-08T11:31:23Z
+# workflow: Wegwijzer (dode verwijzingen in instructies) (.github/workflows/wegwijzer.yml)
+# run: 48050343349 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48050343349
+# commit: dc7d7dce tak main gestart door push
+# mislukte stappen: wegwijzer: Run python3 organisatie/controle/wegwijzer.py
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== wegwijzer / Run python3 organisatie/controle/wegwijzer.py (laatste 24 van 24 regels) =====
+##[group]Run python3 organisatie/controle/wegwijzer.py
+python3 organisatie/controle/wegwijzer.py
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Wegwijzer: dode verwijzingen (pas de verwijzing aan of zet het bestand terug):
+  .claude/skills/skill-builder/SKILL.md:637: `scripts/setup.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:638: `scripts/generate.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:639: `scripts/validate.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:745: `install.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:745: `./scripts/install.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:746: `generate.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:747: `validate.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:747: `./scripts/validate.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:748: `deploy.sh` bestaat niet
+  .claude/skills/skill-builder/SKILL.md:772: `install.sh` bestaat niet
+  .claude/skills/github-multi-repo/SKILL.md:853: `.claude/examples/github-multi-repo/` bestaat niet
+  .claude/skills/verification-quality/SKILL.md:24: `verification/README.md` bestaat niet
+  .claude/skills/verification-quality/SKILL.md:26: `.github/workflows/v3-ci.yml` bestaat niet
+  .claude/skills/verification-quality/SKILL.md:59: `v3-ci.yml` bestaat niet
+  .claude/skills/verification-quality/SKILL.md:691: `/docs/truth-scoring.md` bestaat niet
+  .claude/skills/verification-quality/SKILL.md:692: `/docs/verification-criteria.md` bestaat niet
+  .claude/skills/verification-quality/SKILL.md:694: `/docs/api/verification.md` bestaat niet
+  organisatie/regels/bouwen.md:20: `.github/workflows/rollwright-e2e.yml` bestaat niet
+##[error]Process completed with exit code 1.
