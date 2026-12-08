@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T073213",
+   "namespace": "dortus",
+   "value": "YouTube-kanaal /about met curl: externe links staan als \"link\":{\"content\":...}; filter op eigen domein, dan contactpagina. Contactformulieren tellen niet, dus reken op ±1 adres per 10 kanalen",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796715134009,
+   "updatedAt": 1796715134009
+  }
+ ]
+}
