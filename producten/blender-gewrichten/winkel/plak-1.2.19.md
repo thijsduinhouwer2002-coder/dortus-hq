@@ -23,12 +23,12 @@
 ```
 - Place hinge with View direction: a knee on an ordinary human figure is no longer refused with "too little limb past this joint". When the other side is too short, the same hinge is placed mirrored (parts A and B swapped) and the message says so. Tested on a MakeHuman figure at 300 mm in Blender 4.2. An elbow can still be refused.
 ```
-- **Superhive 3a:** begin de update log met: `1.2.19 (<datum>): Place hinge with View direction no longer refuses a knee on an ordinary human figure ("too little limb"); it places the same hinge mirrored and says so (MakeHuman figure, 300 mm, Blender 4.2; an elbow can still be refused). Also included from 1.2.18:`. Daarna de 1.2.18-tekst.
-- **Superhive 3b:** de kop `New in Pro 1.2.18` wordt `New in Pro 1.2.19`, met als eerste regel: `Place hinge no longer refuses a knee on an ordinary human figure with View direction: it places the hinge mirrored and tells you.`
+- **Superhive 3a:** begin de update log met: `1.2.19 (<datum>): Place hinge with View direction no longer refuses a knee on an ordinary human figure ("too little limb"); it places the same hinge mirrored and says so (MakeHuman figure, 300 mm, Blender 4.2; an elbow can still be refused). Also included from 1.2.18:`. Daarna de 1.2.18-tekst zonder het begin `1.2.18 (8 Dec 2026): ` (die versie is nooit uitgebracht).
+- **Superhive 3b:** de kop `New in Pro 1.2.18` wordt `New in Pro 1.2.19`, met als eerste regel: `Place hinge no longer refuses a knee on an ordinary human figure with View direction: it places the hinge mirrored and tells you (tested on a MakeHuman figure at 300 mm; an elbow can still be refused).`
 - **itch.io 4:** `Version 1.2.19. GPL-3.0-or-later. Made by Dortus.`, zip 1.2.19 erbij, 1.2.16 verbergen.
 - **BOOTH 5:** beide versieregels worden `Version 1.2.19`. De Japanse zinnen van 1.2.18 blijven, met `Version 1.2.18` erin zoals ze daar staan. Nieuw, onder de Make figurine-zin:
 ```
-Version 1.2.19：View direction で Place hinge を使うと、普通の人型フィギュアの膝で「too little limb past this joint」と断られることがなくなりました。反対側が短すぎるときは、同じヒンジを左右反転（パーツAとBを入れ替え）して配置し、そのことをメッセージで知らせます。MakeHuman のフィギュア、高さ300 mm・Blender 4.2でテスト。肘ではまだ断られることがあります。
+Version 1.2.19：View direction で Place hinge を使うと、普通の人型フィギュアの膝で「too little limb past this joint」と断られることがなくなりました。反対側が短すぎるときは、同じヒンジを逆向きに（パーツAとBを入れ替えて）配置し、そのことをメッセージで知らせます。MakeHuman のフィギュア、高さ300 mm・Blender 4.2でテスト。肘ではまだ断られることがあります。
 ```
   (Japans van SCHARNIER: de keurder kijkt het extra na. Twijfel: alleen de versieregels veranderen.)
 - **Blendkit 6:** `bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro-1.2.19-blendkit.zip`, verwacht inhoud-hash `97638ce855b784325f73ce5b7f6cde538ee6231c31fe68eaa67e6722ecc10bd1` (59 bestanden, GEZIEN eigen bouw).
@@ -37,7 +37,7 @@ Version 1.2.19：View direction で Place hinge を使うと、普通の人型�
 ## Waar de nieuwe zin vandaan komt
 | Zin | Bron (GEZIEN) |
 |---|---|
-| Knie niet meer geweigerd, gespiegeld geplaatst, melding | `betaald/scharnier_om.py`. Commits 8bb99c5c en 39217af4. Toets `e2e/toetsen_place_om.py`: faalde vóór de reparatie (1 FOUT), slaagt erna. MakeHuman 300 mm in Blender 4.2.23: knie op het gewrichtspunt geplaatst, 0–135. Keuring: zie de kaart van de hoofdchat |
+| Knie niet meer geweigerd, gespiegeld geplaatst, melding | `betaald/scharnier_om.py`. Commits 8bb99c5c en 39217af4. Toets `e2e/toetsen_place_om.py`: faalde vóór de reparatie (1 FOUT), slaagt erna. MakeHuman 300 mm in Blender 4.2.23: knie op het gewrichtspunt geplaatst, 0–135. Keuring: reparatie 8bb99c5c akkoord ja (aparte keurder, 9 dec), deze kaart en zip akkoord ja (aparte keurder, 9 dec) |
 | Elleboog kan nog weigeren | dezelfde proef: elleboog "overlap before they move" of TIGHT_KORT |
 
 Nergens "print tested", "we printed" of AI. Klanten niet mailen.
