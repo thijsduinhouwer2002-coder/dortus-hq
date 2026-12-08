@@ -23,3 +23,9 @@ Overal: winkelteksten 8 dec avond grotendeels geplaatst (Gumroad-namen, Superhiv
 3. Lekken: Click Joints = niet gekocht (0 reviews, geen printbewijs: testprint ligt bij Thijs); Split Pro = niet gevonden (utm-door naar Gumroad nog in keuring); Click Cuts = geen video tussen beelden (kapitein maakt clip na 1.1.20).
 4. Criticus: nog geen punten in criticus.md.
 Discord laadt niet in Chrome op de HP (zwart scherm): Tripo-post blijft liggen; volgende ronde nog één poging, anders bij Thijs melden.
+
+## Spiegel wo 9 dec 00:47
+1. Meters: nog geen nieuwe meting (06:30). Wel live: Click Cuts 1.1.21 in 3 winkels, 4 site-verbeteringen Split Pro, BOOTH-zoekwoorden Click Joints. Verandering: geen; meting morgen beslist.
+2. Thijs vroeg niets. Zelf gezien: cloud-kapiteins blind (geen netwerk); veranderd: vindbaarheid lokaal bij kapitein-clickcuts, vraag aan Thijs in HANDOFF.
+3. Lekken: Click Joints Pro = live nog 1.2.16 met knie-bug, e2e rood sinds 8 dec zonder dat iemand het zag. Regel erbij: ronde.md stap 4 leest de laatste e2e van elk betaald product.
+4. Criticus: geen punten.

@@ -8,6 +8,10 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Plaatsrij open: Tripo Discord (Discord laadt niet in Chrome), BOOTH-teksten (vindbaar kans 3), bundel (wacht blinde test + testaankoop), Click Joints bewijsplan (mails pas na 09:00), Pin Cut herindienen (alleen Thijs, Blender ID), Reddit (Thijs).
 - Bij Thijs: testprint ja/nee (JLC-prijs nog ophalen), Reddit-posts, Pin Cut, Superhive kerstcampagne-formulier niet opgeslagen.
 
+- 00:47: ook live: Click Cuts 1.1.21 (Gumroad, itch, BOOTH, site), utm-door.js, Split-knop 390/360, Split Pro proberen, BOOTH Click Joints zoekwoorden. Pro 1.2.19 (knie-fix) wacht op groene e2e: oorzaak rood = #1182 gratis bestanden zonder keuring; fix 56782aa09 nagekeurd ja, kapitein-clickjoints werkt toets_zips-lijst bij en meldt run-ids.
+- Cloud-kapiteins Vindbaarheid en Verkeer hebben GEEN netwerk (proxy 403 op elke winkel, alleen github). Vraag aan Thijs: netwerktoegang van de cloud-omgeving 'Default' ruimer zetten (claude.ai/code, environment). Tot dan doet kapitein-clickcuts vindbaarheid lokaal.
+- Na 09:00: knie-antwoord koper (commercie/antwoorden/2026-12-09-koper-knie.md, 'small' weghalen), VoxelMatters en Clever Creations (plaatsrij verkeer-b, eerst Gmail), Click Joints bewijsplan-mails.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
