@@ -439,6 +439,9 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         if opties.get("soort") == "magneet":
             n_mag = sum(len(gaten.get(ijk, [])) for ijk in volgorde)
             tekst = t("{} pieces, holes for {} magnets of {} mm", len(stukken), n_mag, inst.magneet)
+        elif opties.get("soort") == "staaf":
+            n_st = sum(len(gaten.get(ijk, [])) for ijk in volgorde) // 2
+            tekst = t("{} pieces, holes for {} rods of {} mm", len(stukken), n_st, opties["staaf"])
         else:
             tekst = t("{} pieces, {} pins", len(stukken), sum(a for _d, _v, a in pennen))
         tekst += t(", {} need attention", rood) if rood else t(", all fit")

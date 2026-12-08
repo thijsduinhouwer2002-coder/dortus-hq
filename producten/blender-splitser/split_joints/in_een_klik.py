@@ -6,7 +6,7 @@ import math
 import bpy
 
 from . import gesloten, snedes
-from .eigenschappen import magneten, maat_mm
+from .eigenschappen import magneten, maat_mm, staven
 from .vertaal import t
 
 
@@ -144,7 +144,11 @@ def uitslag_tekst(scene):
     else:
         hoofd = t("{} parts, {} need attention", n, len(niet))  # "see step 4" is its own line in the panel (cut off)
     mag = magneten(scene)
-    if mag:
+    stv = staven(scene)
+    if stv:
+        detail = t(", ").join(t("{} rods {} mm", n, k) for k, n in sorted(stv.items()))
+        detail += t(", {:.2f} mm clearance", speling_bij_split(scene))
+    elif mag:
         detail = t(", ").join(t("{} magnets {} mm", n, k) for k, n in sorted(mag.items()))
         detail += t(", {:.2f} mm clearance", speling_bij_split(scene))
     else:

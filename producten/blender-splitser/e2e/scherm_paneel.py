@@ -196,6 +196,16 @@ def stap():
             subprocess.run(["import", "-window", "root", pad], capture_output=True)
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL PROEF OK' if ok else 'PANEEL PROEF FOUT'} {pad}")
+            # #1166: the same spot with Joint = Rods (rod diameter, rod length, the clearance line)
+            bpy.context.scene.split_joints.verbinder = "ROD"
+            staat["stap"] = 301
+            return 1.0
+        if staat["stap"] == 301:
+            pad = foto("paneel-staaf.png")
+            subprocess.run(["import", "-window", "root", pad], capture_output=True)
+            ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
+            log(f"{'PANEEL STAAF OK' if ok else 'PANEEL STAAF FOUT'} {pad}")
+            bpy.context.scene.split_joints.verbinder = "PIN"
             # #511: scroll on to step 4, so the line "Glue the parts in number order" under the pieces can be seen
             for _ in range(30):
                 xdo("click", "5")

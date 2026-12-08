@@ -50,13 +50,20 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
     verbinder: EnumProperty(
         name="Joint", description="What holds the pieces together",
         items=(("PIN", "Pins", "Printed pins in holes on both sides of every cut. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin around the pin"),
-               ("MAGNET", "Magnets", "A hole for a disc magnet on both sides of every cut. Magnets are not included")),
+               ("MAGNET", "Magnets", "A hole for a disc magnet on both sides of every cut. Magnets are not included"),
+               ("ROD", "Rods", "A hole on both sides of every cut for a rod you buy: metal rod, wooden dowel or carbon tube. Stronger than a printed pin for long props. Rods are not included")),
         default="PIN")
     magneet: EnumProperty(
         name="Magnet (mm)", description="Diameter x thickness of your disc magnets. The hole gets the clearance "
         "on the diameter and 0.3 mm extra depth for glue",
         items=[(k, f"{k} mm", f"Disc magnet {d:g} mm across, {t:g} mm thick") for k, d, t in verbinders.MAGNETEN],
         default="6x2")
+    staaf_mm: FloatProperty(
+        name="Rod diameter (mm)", description="Diameter of your rod or dowel. The hole gets the clearance on the "
+        "diameter", default=6.0, min=2.0, max=20.0, step=50, precision=1)
+    staaf_lengte_mm: FloatProperty(
+        name="Rod length (mm)", description="Length of each rod. Each hole is half this deep plus 0.3 mm for glue",
+        default=40.0, min=6.0, max=300.0, step=100, precision=0)
     pen_mm: FloatProperty(
         name="Pin diameter (mm)", description="Diameter of the pins. Holes get the clearance on top",
         default=5.0, min=2.0, max=20.0, step=50, precision=1)
@@ -185,6 +192,8 @@ def verbind_opties(inst):
     """Options for verbind_3d.plan_alles from the settings: pins or magnets."""
     if inst.verbinder == "MAGNET":
         return verbinders.magneet_opties(inst.magneet, inst.speling_mm, inst.wand_mm)
+    if inst.verbinder == "ROD":
+        return verbinders.staaf_opties(inst.staaf_mm, inst.staaf_lengte_mm, inst.speling_mm, inst.wand_mm)
     return {"pen_d": inst.pen_mm, "speling": inst.speling_mm, "wand": inst.wand_mm, "auto": inst.pen_auto,
             "min_d": 3.0, "pen_lengte": inst.pen_lengte_mm}
 
@@ -199,6 +208,18 @@ def magneten(scene):
                 if g.get("soort") == "magneet":
                     tel[g["magneet"]] = tel.get(g["magneet"], 0) + 1
     return tel
+
+
+def staven(scene):
+    """{size key "6x40": count} of the rods in the pieces of the scene (one rod per pair of holes)."""
+    import json
+    tel = {}
+    for o in scene.objects:
+        if o.get("sj_stuk"):
+            for g in json.loads(o.get("sj_gaten", "[]")):
+                if g.get("soort") == "staaf":
+                    tel[g["staaf"]] = tel.get(g["staaf"], 0) + 1
+    return {k: n // 2 for k, n in tel.items()}
 
 
 def eenheid_per_mm(scene):

@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.20
+- New: Rods as a third joint, next to Pins and Magnets (step 3, Joint). Each cut gets a hole on both sides for a rod you buy: a metal rod, a wooden dowel or a carbon tube. Set the rod diameter and length; each hole is half the rod plus 0.3 mm deep for glue, and the clearance goes on the diameter. Handy for long props like swords and staffs, where a printed pin is the weak spot. No pin plate to print; the panel, the result line and README.txt say how many rods of which size you need (rods not included). A face too small for the rod gets a note that says why, like with magnets.
+
 ## 1.1.19
 - New: Export now writes a README.txt next to your parts. It lists every part file with its size and the parts it joins (after Split to fit in glue order), the pins (or magnet holes) and their size, the clearance and the printer you split for. Share or sell the parts and the person who prints them knows which file is which. Switch it off under More settings > Write README.txt. Already have your own README.txt in that folder? It stays as it is, and Click Cuts writes README_Click_Cuts.txt instead.
 
