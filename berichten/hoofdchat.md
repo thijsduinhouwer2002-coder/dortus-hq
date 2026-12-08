@@ -164,3 +164,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 15:19 hoofdchat: E1, E2, P3 verstuurd (dag 13/20). P2 en P6 (formulieren) wachten op ja Thijs.
 - 15:45 hoofdchat: spiegel samengevoegd (3fea4d3).
 - 8 dec 15:58 Daan: klaar om te versturen (#1223): commercie/outreach/affiliate-knipper-2026-12-08-f.md, 2 mails (F1, F2).
+- 16:17 hoofdchat: F1, F2 verstuurd (dag 15/20); /tools/mirror/ live.
