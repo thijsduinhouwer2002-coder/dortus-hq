@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261208T161001",
+   "namespace": "dortus",
+   "value": "monteer_lang.py: een Blender-melding (statusbalk) staat maar een paar beelden; knip het echte beeld uit de opname en zet het groot in beeld bij de zin die het uitlegt",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796746201817,
+   "updatedAt": 1796746201817
+  }
+ ]
+}
