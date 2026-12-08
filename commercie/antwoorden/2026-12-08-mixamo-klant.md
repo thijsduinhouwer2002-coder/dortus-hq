@@ -1,33 +1,44 @@
 # Antwoord warme koper Click Joints: Mixamo-rig geeft "too thin" (Voorrang bord 8 dec 05:38, issue #1182)
 
-Door de Productbouwer, di 8 dec 2026 ±06:40 NL. Niets verstuurd. Daan keurt, de hoofdchat verstuurt vanaf thijs@dortus.com (mail van 8 dec 04:57, naam en adres staan bij Thijs).
+Door de Productbouwer, di 8 dec 2026, versie 2 (±07:55 NL) na keuring Daan #1184. Niets verstuurd. Daan keurt na, daarna eerst Thijs' ja op de tekst (harde regel 4: ondertekend met Thijs, antwoord aan een koper), dan verstuurt de hoofdchat vanaf thijs@dortus.com (mail van 8 dec 04:57, naam en adres staan bij Thijs).
 
-## Wat er mis ging (GEZIEN, pip bpy 5.3.0, gratis 0.1.5 uit `producten/blender-gewrichten/uitgave/click_joints-0.1.5.zip`)
-- Een Mixamo-FBX staat in Blender op ware grootte: rig met schaal 0,01, mesh in cm eronder, 1,65 m hoog. Click Joints meldt dan "Mesh is 1653 mm, expected 5 to 500 mm" met de knop **Convert to mm**.
-- Die knop koos de eenheid cm: het figuur werd **16,5 mm**. Op 16,5 mm is elk lid te dun, ook de nek: "Too thin here for a ball joint" bij nek, knie en elleboog (proef: eigen testfiguur 165 cm, rig schaal 0,01 zoals Mixamo; niet zijn bestand, dat staat in de mail).
-- Met Unit Scale 0,1 (figuur 165 mm) op dezelfde figuur en dezelfde gratis versie: nek, knie en elleboog alle drie **Good fit** (kogel 5, 5,5 en 2 mm).
-- Tweede fout: Make watertight rekende de voxel in de eenheden van de mesh, niet van de scene. Onder een rig met schaal 0,01 werd de voxel 100 keer te fijn; in de gratis 0.1.5 liep het geheugen vol (proces gestopt bij 6 GB). Na loskoppelen (stappen hieronder) gewoon 87.622 vlakken en drie keer Good fit.
-- Fix op main (komt in de volgende gratis versie en Pro, niet live): Convert to mm kiest nu de grootste maat binnen 5 tot 500 mm (1,65 m wordt 165 mm), "Too thin" noemt de maat als het hele figuur onder 50 mm is, en de voxel rekent met de schaal van het object. Toets `e2e/toetsen_schaal.py`.
-- Onze tekst zegt dat Mixamo werkt: dat klopt voor de botnamen in Pro (Figure from rig, 9 van 9 op onze Mixamo-toets van 150 mm, KAART #526). Ware grootte 1,65 m met rig-schaal 0,01 in Pro heb ik niet getest; daarom belooft het antwoord dat niet.
+## Wat er mis ging (GEZIEN, pip bpy 5.3.0)
+- Fout 1 (gerepareerd op main, b49f7bb): een Mixamo-FBX staat op ware grootte (rig schaal 0,01, 1,7 m). **Convert to mm** koos cm: het figuur werd ±17 mm, dus alles "Too thin". Op de echte Mixamo Y Bot-FBX (three.js r160 `Samba Dancing.fbx`): rig 0,01, oude volgorde gaf 17,5 mm, main geeft 175 mm.
+- Fout 2 (gerepareerd op main): Make watertight rekende de voxel 100 keer te fijn onder rig-schaal 0,01; gratis 0.1.5 liep vol in het geheugen.
+- **Nieuw, versie 2: ook op de goede maat zijn dunne leden te dun.** Proef op een echt Mixamo-figuur met doorlopende huid: Michelle (Mixamo, three.js r160 `Michelle.glb`, rig schaal 0,01 zoals een Mixamo-FBX). De vier stappen hieronder, **gratis 0.1.5** (zip uit `uitgave/`), Auto aan, plek op de botten van de rig (knie en elleboog op het gewricht, dij en bovenarm halverwege):
 
-## Antwoord (Engels, voor keuring)
+| Figuur | Knie | Dij | Elleboog | Bovenarm | Schouder | Nek |
+|---|---|---|---|---|---|---|
+| 166 mm (Unit Scale 0,1) | Good fit (9,5 mm kogel) | Good fit | Too thin (lid 4,9 mm dik) | Too thin (5,5 mm) | Tight | Too thin (5 tot 6 mm) |
+| 250 mm (0,15) | Good fit | Good fit | Good fit (2 mm kogel) | Tight | Good fit | halverwege Too thin; laag bij de schouders Good fit met 2 mm kogel (main, zelfde rekensom) |
+| 333 mm (0,2, main) | Good fit | Good fit | Good fit | Good fit | Good fit | laag Good fit |
+
+- Dus: op 166 mm zijn nek en armen van een slank Mixamo-figuur 5 tot 6 mm dik. Een kogel heeft wanden van minstens 0,8 mm nodig; dat past daar niet. Dat is geen fout van de add-on maar van de maat.
+- Halverwege de nek van Michelle groeit de bolnaad tot 23 mm, want haar haar hangt tegen de nek en wordt na Make watertight één geheel. Bij zijn figuur kan dat anders zijn (GOK).
+- Y Bot zelf is geen eerlijke proef voor nek, knie en elleboog: het lijf bestaat uit 48 losse platen met bollen in de gewrichten (GEZIEN, 48 losse delen in Alpha_Surface). Daar wel: dij Good fit, bovenarm Good fit (175 mm).
+- Niet in het antwoord en niet beloofd: een gewricht midden in de borst of de heup. Daar gaf elke maat "Too thin" (platte doorsnede: de trechter komt in de dunne richting buiten de huid). Pro op zijn bestand is ook niet getest.
+- Daan zag in #1184 "Too thin" bij elk bot: dat kwam (ook) doordat de FBX-import de staart van elk bot een vaste kant op zet, dus "midden van het bot" lag vaak buiten de mesh (GEZIEN: onderarm-midden raakte in geen enkele richting de huid). Nu: plek op de kop van het bot en richting naar de kop van het volgende bot.
+
+## Antwoord (Engels, voor nakeuring)
 
 Subject: Re: Click Joints and your Mixamo rig
 
 Hi,
 
-Thanks for writing, and sorry for the trouble. You found a real bug, and it's on our side, not your model.
+Thanks for writing, and sorry for the trouble. This looks like a bug on our side, not your model.
 
-A Mixamo FBX comes into Blender at real size, about 1.7 m. Click Joints then shows "Convert to mm", and that button picked the wrong unit: it made your figure about 17 mm tall. At that size every joint is too thin, the neck too. I rebuilt this with a test figure set up like a Mixamo file and got the same message on every joint.
+A Mixamo FBX comes into Blender at real size, about 1.7 m. Click Joints then shows "Convert to mm", and that button picked the wrong unit: it made the figure about 17 mm tall. At that size every joint is too thin, the neck too. I tried a Mixamo FBX here and the button did exactly that.
 
-What works today in the free version (tested on that same test figure):
+What works today in the free version (I tested these steps on a Mixamo character, not on your file):
 
-1. Select the body mesh. In the Modifier tab, apply the Armature modifier (this keeps the current pose).
+1. Select the body mesh. In the Modifier tab, apply the Armature modifier (this keeps the current pose). If Blender says it can't apply because of shape keys, skip this step.
 2. Object > Parent > Clear and Keep Transformation, then Object > Apply > Scale.
-3. Don't click Convert to mm. Instead go to Scene Properties > Units and set Unit Scale to 0.1. The panel should now say about 170 mm.
+3. Don't click Convert to mm. Instead go to Scene Properties > Units and set Unit Scale to 0.15. The panel should now say about 250 mm.
 4. Click Make watertight if the panel asks for it, then place your joints as usual.
 
-With those steps the neck, knee and elbow on my test figure all gave a Good fit. Steps 1 and 2 matter because the free version can run out of memory on Make watertight while the mesh still sits under the Mixamo rig at scale 0.01. That's the second bug I found.
+Why 250 mm and not 170 mm: at 170 mm the arms and neck of a slim figure are only about 5 mm thick. A ball joint needs walls of at least 0.8 mm, so it doesn't fit there. On my test character at 170 mm the knees and thighs gave a Good fit, but the elbows and neck didn't. At about 250 mm the elbows and shoulders fit too. For the neck, place the joint low, close to the shoulders. If hair touches the neck, it can get in the way.
+
+If the figure has more than one mesh (body, eyes, clothes), do steps 1 and 2 for each of them.
 
 Both bugs are fixed in our code now (Convert to mm turns a 1.7 m figure into about 170 mm), and the fix goes into the next free version and Pro.
 
@@ -39,9 +50,14 @@ Thijs
 Dortus
 
 ## Bronnen per zin
-- "real size, about 1.7 m", "picked the wrong unit", "about 17 mm", "every joint too thin": proef boven (165 cm testfiguur, gratis 0.1.5, Convert to mm gaf 16,5 mm, drie keer TE_DUN, GEZIEN). Afgerond naar 1,7 m en 17 mm omdat Mixamo-figuren verschillen (GOK op zijn hoogte).
-- Stappen 1 tot 4 en "Good fit": proef met ONTKOPPEL=1 en Unit Scale 0,1 op gratis 0.1.5 (GEZIEN 06:34 NL). Stap 1 met een Armature-modifier zonder vervorming in de proef; een echte pose heb ik niet getest (GOK dat Apply de pose houdt: zo werkt Apply in Blender).
-- "run out of memory": gratis 0.1.5 met Unit Scale 0,01 en 1,0, proces gestopt door geheugen (GEZIEN, dmesg).
-- "fixed in our code": main, deze commit, `e2e/toetsen_schaal.py` 0 FOUT en de proef op main (Convert to mm geeft 165,3 mm, drie keer Good fit, GEZIEN).
-- "all 9 joints on our own Mixamo test rig": `producten/blender-gewrichten/KAART.md` (#526, #549) en architectuur.md (#1152: Mixamo 9 van 9).
-- Niet in het antwoord: wanneer de nieuwe versie live is (dat beslist de hoofdchat).
+- "looks like a bug on our side, not your model": Y Bot-FBX, Convert to mm in gratis 0.1.5 kiest cm (17,5 mm) (GEZIEN, Daan #1184 en deze run). Zijn bestand niet gezien, daarom "looks like".
+- "about 1.7 m", "about 17 mm": Y Bot 1,75 m, Michelle 1,66 m (GEZIEN). Zijn hoogte: GOK.
+- Stappen 1 tot 4: gedraaid op Michelle (rustpose) met gratis 0.1.5, `object.modifier_apply`, `parent_clear(CLEAR_KEEP_TRANSFORM)`, `transform_apply(scale)`, `scale_length` 0,15 (GEZIEN, tabel boven). Menupaden: Daan #1184 A6 (GEZIEN).
+- "about 250 mm": 0,15 geeft bij Michelle 250 mm (GEZIEN); bij een figuur van 1,7 m ±255 mm.
+- Shape keys: Blender weigert Apply op een mesh met shape keys (gedrag van Blender, niet zelf geprobeerd op een Mixamo-bestand: GOK dat zijn figuur shape keys heeft).
+- "about 5 mm thick", "0.8 mm": elleboog 4,9, bovenarm 5,5, nek 5,2 mm op 166 mm (GEZIEN, `cj_breedte_mm`); grens rood 0,8 mm (`passing.GRENS_ROOD_MM`).
+- "knees and thighs Good fit, elbows and neck didn't", "at about 250 mm elbows and shoulders fit": tabel boven, gratis 0.1.5 (GEZIEN).
+- "place the joint low", "hair": nek op 10% van nek naar hoofd Good fit met 2 mm kogel op 250 mm, halverwege niet; naad 23 mm door het haar (GEZIEN, main, zelfde `passing.py` als 0.1.5).
+- "more than one mesh": Daan #1184 (kan-punt); Make watertight neemt meshes op dezelfde rig mee (`gesloten.figuur_delen`). Niet zelf geprobeerd met meerdere meshes.
+- "fixed in our code": main b49f7bb, `e2e/toetsen_schaal.py` (GEZIEN vorige run en Daan).
+- "all 9 joints on our own Mixamo test rig": `producten/blender-gewrichten/KAART.md` (#526, #549), architectuur.md (#1152).
