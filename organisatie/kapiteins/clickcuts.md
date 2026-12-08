@@ -25,8 +25,14 @@ Alle cijfers GEZIEN met curl op de link, behalve Superhive-tellers van Split 3D 
 - Pin Cut (gratis, was Click Cuts Lite) nieuw eerste beeld voor herindiening op Extensions: blinde test GESLAAGD (Gemini 1,5), Daan ja. Plakklaar in `commercie/plaatsrij/2026-12-09-clickcuts.md`.
 - Click Cuts 1.1.20 op tak `clickcuts-dunne-wanden` (niet uitgebracht): helm 220 mm met 3 en 2 mm wand van 0 naar 8 pennen (2 per snijvlak), waterdicht, buitenkant gaaf. Keuring: zie plaatsrij.
 
+## Klaar (9 dec, run 2, zonder Blender)
+- Versiebotsing: er lag al een niet uitgebrachte 1.1.20 (Rods, #1166, Daan ja #1170). Dunne wanden zijn nu 1.1.21, samengevoegd op Rods: tak `claude/click-cuts-1.1.21` (f63f2ead), e2e in Actions groen (4.2.23 en 5.3.0, met extension validate en Lite e2e).
+- 1.1.21 uitbrengklaar in de plaatsrij: zip uit git met LF (36 bestanden, inhoud-hash 525e8afb...), teksten Gumroad, itch en BOOTH (helmen en cosplay: nieuwe tweede alinea, nieuwe vraag over dunne modellen; eerste zin blijft). Japanse paneelteksten voor de blokjes (f370914c, test_logica groen). Keuring: zie plaatsrij.
+- Pin Cut: korte stappen voor Thijs in de plaatsrij (alleen hij heeft Blender ID).
+
 ## Loopt
 - Superhive-review (wacht op Superhive).
+- Uitbrengen 1.1.21 en Pin Cut herindienen: bij de hoofdchat en Thijs (plaatsrij GEKEURD).
 
 ## Grenzen (hoofdchat 8 dec ±00:00)
 HP heeft bijna geen vrij geheugen: GEEN Blender in dit team tot de hoofdchat het vrijgeeft, geen headless Chromium, hooguit 2 werkers tegelijk. Eerst onderzoek, teksten en code zonder Blender.
