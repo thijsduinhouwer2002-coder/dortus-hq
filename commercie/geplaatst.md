@@ -416,3 +416,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 16:17 hoofdchat: /tools/mirror/ live (curl 200 GEZIEN).
 - 8 dec 16:17 hoofdchat: affiliate-mail F1 aan 3D Printing Nerd verstuurd vanaf thijs@dortus.com (Daan ja #1223), code SPPRINTNERD (curl percents 100 GEZIEN), Verzonden GEZIEN.
 - 8 dec 16:17 hoofdchat: affiliate-mail F2 aan Product Design Online verstuurd (Daan ja #1223, kan-punt 'Hi Kevin,' gedaan), code SPPDONLINE (curl percents 100 GEZIEN), Verzonden GEZIEN. Dag-mails: 15.
+- 8 dec 17:38 hoofdchat: antwoord JLC3DP-support op P3 (GEZIEN in Gmail u/4): voor samenwerking of sponsoring naar hun marketingteam of hun samenwerkingspagina jlcpcb.com/cooperation. Doorsturen naar marketing wacht op ja Thijs.
