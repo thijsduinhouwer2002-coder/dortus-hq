@@ -1,0 +1,28 @@
+{
+  "titel": "Bundel 3D Print Toolkit (Click Joints Pro + Click Cuts + Split Pro) op Gumroad: omslag en thumbnail (9 dec 2026)",
+  "rol": "You use Blender and own a home 3D printer. You print figures, busts and props. You browse Blender and 3D printing tool bundles on Gumroad and only see the main image of each product. Prices range from about $20 to $50. Based on this image alone, which product would you buy first?",
+  "ons": [
+    {
+      "naam": "Bundel omslag 1280x720: '3D Print Toolkit', drie kaarten met de echte winkelbeelden van Click Joints Pro, Click Cuts en Split Pro",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/bundel/winkel/bundel-omslag-1280x720.png"
+    },
+    {
+      "naam": "Bundel thumbnail 600x600: '3D Print Toolkit', drie staande kolommen met dezelfde beelden",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/bundel/winkel/bundel-thumb-600x600.png"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Hard Ops / Boxcutter Ultimate Bundle ($37, Gumroad Discover, GEZIEN 4 dec, url 200 op 8 dec)",
+      "url": "https://public-files.gumroad.com/wyab2puckwcc9bgjbbak65jbf2pt"
+    },
+    {
+      "naam": "Zen Bundle for Blender ($49, Gumroad Discover, GEZIEN 4 dec, url 200 op 8 dec)",
+      "url": "https://public-files.gumroad.com/rsxmf6tzvl4jztjyv5p0rxjmkfv1"
+    },
+    {
+      "naam": "Cleave, split en cut voor 3D-print ($20, Gumroad Discover, GEZIEN 4 dec, url 200 op 8 dec)",
+      "url": "https://public-files.gumroad.com/0n5agf225mklkftij1et90ma2h7e"
+    }
+  ]
+}

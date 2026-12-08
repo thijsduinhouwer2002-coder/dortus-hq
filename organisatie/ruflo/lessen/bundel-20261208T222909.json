@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bundel-20261208T222909",
+   "namespace": "dortus",
+   "value": "Bundelbeelden: neem loep en labels uit al GESLAAGDE winkelbeelden over (gemaskeerd), niet uit losse bronrenders; afgesneden labels zijn het eerste wat een keurder afkeurt",
+   "tags": [
+    "bundel"
+   ],
+   "createdAt": 1796768949221,
+   "updatedAt": 1796768949221
+  }
+ ]
+}
