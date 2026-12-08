@@ -1,7 +1,7 @@
 // Click Joints Generator: print-in-place joints for poseable figures
 // Ball joints, hinges with a real end stop, and a clearance test strip.
 // Made by Dortus. Want these joints cut into your own figure in Blender?
-// See Click Joints: https://dortus.com/click-joints/?van=makerworld
+// See Click Joints: https://dortus.com/click-joints/?utm_source=makerworld&utm_medium=generator
 // Plain OpenSCAD, no libraries. License: see the model page.
 
 /* [Joint] */

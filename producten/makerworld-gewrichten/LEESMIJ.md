@@ -3,7 +3,7 @@
 Stand wo 2 dec 2026 ±23:45 NL. Gemaakt door een agent in opdracht van de hoofdchat. Gekeurd door Daan (issue 779, akkoord 8 na zes moet-punten); de zes punten zijn verwerkt, de galerij (punt 6) ligt nog bij Daan. Niets geplaatst.
 
 ## Wat het is
-`click-joints-generator.scad` is één OpenSCAD-bestand zonder bibliotheken. Op MakerWorld draait het in de Parametric Model Maker (knop "Customize"): de gebruiker kiest de waarden en krijgt een printbaar 3MF of STL. Het is een gratis lokker voor Click Joints (Blender): in de tekst en bovenaan het bestand staat de link https://dortus.com/click-joints/?van=makerworld
+`click-joints-generator.scad` is één OpenSCAD-bestand zonder bibliotheken. Op MakerWorld draait het in de Parametric Model Maker (knop "Customize"): de gebruiker kiest de waarden en krijgt een printbaar 3MF of STL. Het is een gratis lokker voor Click Joints (Blender): in de tekst en bovenaan het bestand staat de link https://dortus.com/click-joints/?utm_source=makerworld&utm_medium=generator
 
 Vier types:
 1. **Kogelgewricht** (`ball`). Kom op het bed, kogel erin, steel omhoog naar een schijf. Print-in-place (één deel) of twee delen die je in elkaar drukt (de kom heeft dan vier sleuven zodat de rand kan meegeven). Kantelt ongeveer 35 graden alle kanten op (twee delen: ongeveer 40) en draait helemaal rond. Onder de kogel zit een kegel van 45 graden, zodat hij zonder support print.
@@ -86,9 +86,13 @@ Make the joints for your poseable figure, flexi animal or action figure in a few
 
 Tips: designed without overhangs, so no supports. The ball may sit lightly on the floor of its socket at the very bottom tip: twist the stem once to free it. Give each print-in-place joint a few careful bends before you use it.
 
-Want these joints cut straight into your own figure? **Click Joints for Blender** is free and places the joints straight in your own figure: ball joints at the shoulders, hips and neck, end-stop hinges at the elbows and knees, and you get print-ready parts: https://dortus.com/click-joints/?van=makerworld
+Want joints like these in your own figure? **Click Joints for Blender** is free: it puts ball joints and pin joints into your own model, one at a time, and gives you print-ready parts: https://dortus.com/click-joints/?utm_source=makerworld&utm_medium=generator
+
+**Click Joints Pro** ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=makerworld&utm_medium=generator&utm_campaign=pro
 
 **Tags:** articulated, poseable, ball joint, hinge, print in place, flexi, action figure, joint, clearance test, tolerance test, customizable, parametric, generator, figure
+
+(Link en Pro-zinnen di 8 dec bijgewerkt, #1176: de oude zin zei dat de gratis versie scharnieren met eindstop maakt; volgens de live winkelpagina zit dat alleen in Pro. GOK: of MakerWorld een link naar een betaald product toestaat, niet nagekeken; mag het niet, laat alleen de gratis link staan.)
 
 **License:** Standard Digital File License. Niet "MakerWorld Exclusive": de .scad staat ook in onze openbare repo, en exclusief plus openbaar elders klopt niet en kan tot verwijdering leiden (keuring Daan, 2 dec). Remixen toestaan kan later met CC BY-NC-SA; nu niet nodig.
 
