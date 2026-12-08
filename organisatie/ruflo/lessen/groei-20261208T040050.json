@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T040050",
+   "namespace": "dortus",
+   "value": "playwright: een 1080x1920 recordVideo bij viewport 540x960 met deviceScaleFactor 2 zet de pagina alleen linksboven (540x960), dus crop=540:960:0:0; voor scherpe delen page.screenshot met clip per beeld en muis een stukje verplaatsen tussen de beelden; opname.mjs wist rauw/, dus bewijs.mjs daarna opnieuw draaien",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796702450694,
+   "updatedAt": 1796702450694
+  }
+ ]
+}
