@@ -29,6 +29,11 @@ Als de tool in het eerste scherm staat en Split Pro pas na het knippen verschijn
 - Gumroad-tekst met de drie extra's en "How it works" in 3 stappen (de live tekst noemt nog "two extras" en stuurt voor nummers naar Click Cuts).
 - Keuring: `producten/blender-splitser/webtool/keuring/2026-12-09-splitpro-kapitein.md`.
 
+## Run 2 (9 dec, gekeurd, plaatsrij `commercie/plaatsrij/2026-12-09-splitpro-2.md`)
+- Tak `utm-door-gumroad` (8e4554d): inkomende utm_source/medium/campaign gaat sitebreed mee naar elke Gumroad-link, eigen waarden naar utm_content. Voorrang, alle producten.
+- Tak `split-knop-390` (bc10547): knop "Split to fit" op 390 x 844 in het eerste scherm.
+- Verzoek scorebord (Split Pro-kliks per plek, trechter knipper) in `berichten/meter.md`.
+
 ## Volgende 3 stappen
 1. Na merge en live: meting na 24 en 72 uur (Amami `split-bestand-geladen` per weergave, `pro-kaart-getoond`, `koop-gumroad-split-pro` per plek; Gumroad checkout-opens). Vraag het scorebord om een regel Split Pro-kliks per plek (bestand van de meter-agent, niet van mij).
 2. Kan-punten uit de keuring: knop ook op 390 x 844 en 1366 x 768 in het eerste scherm; nummer in de tekening altijd horizontaal; kaart direct onder de downloadknoppen; app.js splitsen (kaart naar `procard.js`).
