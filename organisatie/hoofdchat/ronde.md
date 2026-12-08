@@ -3,7 +3,7 @@
 Doel: commerciële partner die meters laat bewegen voor 3 producten (Click Joints, Split Pro, Click Cuts), niet een loket dat plaatst.
 
 ## 1. Kapiteins (de motor)
-Er draaien 4 kapiteins als lokale agents: **Click Joints**, **Split Pro**, **Click Cuts**, **Vindbaarheid** (plek in elke winkel). Elk:
+Er draaien 5 kapiteins als lokale agents: **Click Joints**, **Split Pro**, **Click Cuts**, **Vindbaarheid** (plek in elke winkel), **Verkeer** (bezoekers per bron; eigen idee hoofdchat: het lek is verkeer, niet de pagina). Elk:
 - heeft één meter en een eigen dossier `organisatie/kapiteins/<naam>.md` (meter, stand, hypothese, wat loopt, wat klaar is);
 - draait ±45 min, zet zelf 1 tot 3 werkers plus een keurder in, en levert plakklaar werk in `commercie/plaatsrij/`;
 - plaatst zelf niets en mailt niet.
