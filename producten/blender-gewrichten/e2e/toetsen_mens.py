@@ -198,6 +198,10 @@ def main():
         check(len(alle) >= 3, f"4.2: minstens 3 gewrichten ({len(alle)})")
     else:
         check(len(alle) >= 6, f"minstens 6 gewrichten ({len(alle)})")
+        if os.environ.get("CJ_RIG_FBX") == "1":
+            # #1153: met elk bot omhoog strandde de nek op "too thin" en kwam de terugval (lidas precies naar het
+            # kind) niet aan de beurt. Gemeten 5.3.0: CATS en Unity 9 van 9, nekkogel 6 mm zoals op de gewone rig.
+            check("Neck" in per, f"nek geplaatst met botten omhoog ({fig.regel(per['Neck']) if 'Neck' in per else 'ontbreekt'})")
         # Run 27: schouders blokkeerden in rechte stand (omhulsel H van een_lid haalde de bolnaad maar half uit deel A,
         # en een kruimel van 0,1 mm bij de elleboog telde als los stuk). Gemeten 5.3.0: beide schouders ±20, heupen ±25.
         for n in ("Left shoulder", "Right shoulder", "Left hip", "Right hip"):

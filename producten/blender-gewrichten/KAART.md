@@ -154,3 +154,4 @@
 - Zaagrand of kamtanden na Make watertight: kijk of het een open vel zonder dikte is; `bmesh.ops.solidify` op dat eiland vóór de remesh, maar alleen bij een vrije rand ver (9 mm) van de rest, anders vallen ellebogen af. Snel kijken zonder Figure from rig: import, join, `maak_gesloten`, workbench-render (17 s).
 - Snede zonder Blender gelijk aan Pro: bouw bol en kegel als vormen.py na (64x32, polen dwars, halve stap) en geef het Pro-frame mee, dan 0,0000 mm op een staaf; pip-bpy: `import bpy` vóór `bmesh`.
 - De live kitpagina (gumroad /l/yttrsb) heeft een gekeurd Japans blok bovenaan: neem JA-zinnen over de kit daaruit (curl, zoek op 日本語).
+- Een terugval-kandidaat achteraan in de kandidatenlus komt pas aan de beurt als de melding van de plek ervoor in `verder` staat; voeg je een terugval toe, zet dan ook een sprong (`precies_vanaf`), anders stopt "too thin" de lus ervoor (#1153). Debuggen: tijdelijk `print` na `laag = ...` met naam, i en melding.

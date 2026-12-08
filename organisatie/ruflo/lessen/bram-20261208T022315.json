@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261208T022315",
+   "namespace": "dortus",
+   "value": "rig.py kandidatenlus: een terugval achteraan komt alleen aan de beurt als de melding ervoor in 'verder' staat; kogel 'too thin' stopt de lus. Debug met print na laag=..., en pip bpy 5.3 plus runpy-wrapper draait toetsen_mens in 1 minuut.",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796696595121,
+   "updatedAt": 1796696595121
+  }
+ ]
+}

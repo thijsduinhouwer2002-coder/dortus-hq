@@ -1008,7 +1008,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if doel is None:
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
-            kandidaten, schuin = [(m, 0.0)], None
+            kandidaten, schuin, precies_vanaf = [(m, 0.0)], None, None
             lengte = ((arm.matrix_world @ pb.tail) - (arm.matrix_world @ pb.head)).length
             vang_lengte = ((arm.matrix_world @ vang_bot.tail) - (arm.matrix_world @ vang_bot.head)).length
             if soort != "HINGE":
@@ -1021,6 +1021,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # weigering, dus een rig waar het al lukte merkt niets.
                 mp = cursor_matrix(arm, pb, stop[1] if stop else 1, omgekeerd=True, precies=True)
                 if mp.col[2].to_3d().angle(m.col[2].to_3d()) > math.radians(0.5):
+                    precies_vanaf = len(kandidaten)
                     kandidaten = kandidaten + kogel_schuif(context, doel, mp, lengte)
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
@@ -1074,7 +1075,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 break
                             eerste = (melding, vangnet, geblokkeerd)
                             afstand.kk_uit[0] = True
+                        sla_tot, voor_sprong = 0, None
                         for i, (m, _mm) in enumerate(kandidaten):
+                            if i < sla_tot:
+                                continue
                             # Run 19 (CI 2569d26, 4.2.23): na een mislukte snede kan de lijst van de view layer in 4.2 nog een
                             # leeg plekje (None) hebben voor een weggehaald object; dat liet de knop vastlopen.
                             for o in [o for o in context.view_layer.objects if o is not None]:
@@ -1141,8 +1145,18 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
                                       or "loose piece" in laag
                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
+                            if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
+                                # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
+                                # here for a ball joint", en dat stopte de lus voor de terugval met de lidas precies naar
+                                # het kind aan de beurt kwam (GEZIEN, 8 van 9). Dan de overige gewone plekken overslaan
+                                # (die waren toch niet geprobeerd) en de terugval proberen. Lukt die ook niet, dan telt
+                                # de reden van de gewone plek, zoals voorheen.
+                                sla_tot, voor_sprong = precies_vanaf, (melding, vangnet, geblokkeerd)
+                                continue
                             if ok or i == len(kandidaten) - 1 or not verder:
                                 break
+                        if not ok and voor_sprong is not None:
+                            melding, vangnet, geblokkeerd = voor_sprong
                     afstand.kk_uit[0] = False
                     if ok and eerste is not None:
                         if not all(kogel_heel(context, fig, b) for b in andere if b.name in bpy.data.objects):
