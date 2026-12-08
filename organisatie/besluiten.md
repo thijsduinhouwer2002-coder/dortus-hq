@@ -104,3 +104,4 @@
 - 7 dec 19:49 (Thijs 'doe jij dat maar'): de oude Productbouwer (elke 2 uur, opdracht 23 nov) weer uit, de huidige Productbouwer (elk uur, :27) aan. marketing/STOP staat nog: weghalen als Roep weer moet plaatsen.
 - 7 dec 19:53 (Thijs '1. ja'): **14 dagen geld terug** op Click Cuts en Click Joints Pro (Gumroad, per product). De 100%-code blijft voorlopig (Thijs wil hem voor reviews en printfoto's); voorstel: nieuwe code buiten de repo, oude uit.
 - 7 dec 20:00 (Thijs): Regisseur (elk uur :17) en Vindbaar (elk uur :43) weer aan. Nu 11 agents aan.
+- 8 dec 2026 06:52, Thijs: "6, ja doen": CLAUDE.md versie 3 (voorstel hoofdchat 7 dec) vervangt de wegwijzer van 4 dec; oude staat in git. Ook: accounts voor Dortus, ElevenLabs-stemmen en klantbestanden downloaden hoeft de hoofdchat niet meer te vragen. Blinde test: niet stilvallen op Gemini (zie organisatie/blindtest/LEESMIJ.md).
