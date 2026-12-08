@@ -1,0 +1,12 @@
+{
+  "titel": "Pin Cut op itch.io: omslag 630x500 (gratis Blender-add-on, split for 3D print)",
+  "rol": "You use Blender and own a home 3D printer. Your models (statues, cosplay props, miniatures) are often too big for your print bed. You search itch.io for a free or cheap Blender add-on to split a model for 3D printing, and in the search results you only see the small cover image of each project. Based on this image alone, which one would you click first and most likely download?",
+  "ons": [
+    {"naam": "Pin Cut: titel, FREE Blender add-on, paard in twee delen met pen en uitvergroting", "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/cuts-lite-eerste/beelden/pincut-itch-cover-630x500.png"}
+  ],
+  "concurrenten": [
+    {"naam": "BedSplit Lite, Mendbox, gratis (name your own price), plek 1 op itch voor 'split model for 3d printing' (GEZIEN curl og:image 9 dec, HTTP 200)", "url": "https://img.itch.zone/aW1nLzMyODU5ODMzLmpwZw==/original/V0N%2FYM.jpg"},
+    {"naam": "BedSplit, Mendbox, $22, plek 2 (GEZIEN curl og:image 9 dec, HTTP 200)", "url": "https://img.itch.zone/aW1nLzMyNzA1MzE2LmpwZw==/original/SsO5xz.jpg"},
+    {"naam": "PrintForge Split & Pin, HAMON Works (GEZIEN curl og:image 9 dec, HTTP 200)", "url": "https://img.itch.zone/aW1nLzMyOTcyNTIzLnBuZw==/original/vSnYQB.png"}
+  ]
+}
