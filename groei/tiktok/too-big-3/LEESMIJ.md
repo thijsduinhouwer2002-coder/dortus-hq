@@ -13,6 +13,8 @@
 - geluid_check: FOUT "geen geluidsspoor", zoals verwacht bij de stille film. Komt er een stem onder die langer is dan 15 s: eindbeeld langer maken (`-t 3.0` in maak_film.py), anders valt de slotzin weg (zo ging het bij Part 2).
 - Opnieuw maken: `python3 maak_raket.py; MODEL=raket-450mm.stl PRINTER=ENDER3 node opname.mjs; (mkdir -p rauw/delen && cd rauw/delen && unzip ../delen.zip && cp ../../raket-450mm.stl heel.stl); python3 plaats.py; echo [] > rauw/gaten.json; (pin1.stl: eerste pen uit pins_5mm_x16.stl); for m in hook bewijs; do MODE=$m node bewijs.mjs; done; python3 maak_film.py`
 
+**Met stem (8 dec 09:5x, Groei):** stem Max van de hoofdchat (19,8 s) stond onder de film van 15 s, dus de slotzin met dortus.com/tools/split viel weg. Nu `film.mp4` 20,8 s (geluid_check GOED): de gekeurde film zelf, alleen op de zinnen getimed. Resultaat 0 tot 1,7 s (zin 1); opname 1,7 tot 9,4 s, 2,6 keer trager (zin 2 onder "A 45 cm rocket. A 22 cm printer.", zin 3 onder "Hit Split to fit."); 5 delen 9,4 tot 12,9 s (zin 4); uit elkaar 12,9 tot 14,8 s, 1,6 keer sneller (zin 5); eindbeeld 14,8 tot 20,8 s (zin 6). Geen beeld of tekst toegevoegd of weggehaald. Zinsgrenzen gemeten met ffmpeg silencedetect, 12 beelden op de grenzen zelf bekeken.
+
 ## Voorleestekst (ElevenLabs, Max), zin voor zin, ongeveer 15 s
 1. Too big for your printer?
 2. This rocket is forty-five centimeters. The bed is twenty-two.
