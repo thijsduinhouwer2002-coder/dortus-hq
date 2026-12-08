@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T151653",
+   "namespace": "dortus",
+   "value": "playwright plus three.js: onderkanten (overhang) zie je alleen met een camera iets van onderen en een doorzichtige bedplaat; bovenaanzicht verstopt precies wat de tool moet laten zien",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796743013876,
+   "updatedAt": 1796743013876
+  }
+ ]
+}
