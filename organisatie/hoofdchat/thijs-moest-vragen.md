@@ -9,5 +9,6 @@ Eén regel per keer dat Thijs iets moest aankaarten dat de hoofdchat zelf had mo
 | 8 dec ±23:00 | Plek in de winkels is belangrijk | Kapitein Vindbaarheid, meting zoekplek |
 | 8 dec ±23:10 | Zelf meedenken, niet alleen uitvoeren | Kapitein Verkeer op eigen inzicht; hoofdchat mag zelf kapiteins verzinnen |
 | 8 dec ±23:45 | Zelf reflecteren in plaats van dat Thijs het steeds vraagt | Spiegelstap elke ronde, Criticus in de cloud, deze teller |
+| 8 dec 23:52 | (gevonden door kapitein Verkeer, niet door mij) 3 gekeurde Discord-teksten van 2 en 3 dec nooit geplaatst | Plaatsrij-check in ronde.md stap 2 en criticus kijkt naar werk dat langer dan 1 ronde ligt; oude teksten in de eerstvolgende ronde plaatsen of schrappen |
 
 Stand per dag: 8 dec = 5.
