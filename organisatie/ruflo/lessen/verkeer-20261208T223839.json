@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkeer-20261208T223839",
+   "namespace": "dortus",
+   "value": "Reddit blokkeert curl (403); arctic-shift API geeft leden, posts en regels per sub; Discord invite-API geeft leden en verificatieniveau",
+   "tags": [
+    "verkeer"
+   ],
+   "createdAt": 1796769520020,
+   "updatedAt": 1796769520020
+  }
+ ]
+}

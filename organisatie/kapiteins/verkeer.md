@@ -1,0 +1,49 @@
+# Kapitein Verkeer: dossier
+
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
+
+## Meter
+Bezoekers naar onze productpagina's per bron (utm_source per plek): Umami op dortus.com, Gumroad Analytics (views en checkout-opens per bron).
+
+## Stand (8 dec 2026)
+- Gumroad 30 dagen (GEZIEN door de hoofdchat): 560 views op alle producten samen; Click Joints Pro 9 checkout-opens, 2 kopen; Split Pro en Click Cuts 0 checkout-opens.
+- Grootste bron tot nu toe: BlenderNation (25 bezoekers op 18 nov, daarna 0 tot 8 per dag; GEZIEN, berichten/meter.md).
+- Nulmetingen voor deze ronde (GEZIEN 8 dec ±23:27 NL): Printables 1944474 4 downloads, 1939601 12 downloads; utm-bronnen discord-tripo, reddit-vroid, reddit-meshy, reddit-dummy13, reddit-3dprinting: 0.
+
+## Hypothese
+Het lek is verkeer, niet de pagina: wie Pro ziet, koopt redelijk. Elke plek waar makers van figuren of grote prints al samenkomen, met een bericht dat eerst iets gratis geeft, brengt meer bezoekers dan nog een winkeltekst. Toets: na 7 dagen per utm_source minstens 20 bezoekers op 3 van de 5 plekken (GOK als drempel).
+
+## 15 plekken waar we nog niet staan (onderzoek 8 dec, curl)
+Bereik: DERDEN met bron, of GOK. "Al gedaan" uitgesloten: r/blender (27 nov), r/VRchat (5 dec), CG Channel, 80.lv, lijstjes-schrijvers (10 mails 30 nov), BlenderNation (post 9 dec gepland).
+
+| # | Plek | Bereik | Regels | Wat werkt daar | Product | Keuze |
+|---|---|---|---|---|---|---|
+| 1 | Tripo AI Discord, discord.gg/tripoai | 79.554 leden, 7.386 online, niveau 3 (DERDEN, Discord invite-API) | pas zichtbaar na lid worden | showcase-bericht dat iets gratis geeft | gratis Click Joints, Pro | **top 5** |
+| 2 | r/meshyai | 22.300 (DERDEN, arctic-shift) | geen regels in de API; makers delen eigen tools (MeshTailor) | tutorials, printshowcase; dagelijks printposts | Click Joints, Click Cuts | **top 5** |
+| 3 | r/VRoid | 21.585 (DERDEN) | "showcase VRoid-related products you want to sell", flair Product/Advertisement, 1 advertentie per week, regel 7 "Absolutely NO AI" | eigen creaties, video | VRoid-kit, Pro | **top 5, alleen via modmail** |
+| 4 | r/Dummy13 | 2.174, 1.140 posts (DERDEN) | "No direct advertisements; link in the body OK" | remixen met Printables-link (25 tot 45 punten) | grip joints, Click Joints | **top 5** (klein, maar precies het publiek) |
+| 5 | r/3Dprinting | 3.465.158 (DERDEN) | minder dan 10% zelfpromotie, restricted websites | eerlijke makerpost met beeld en beperkingen | gratis knipper, Split Pro | **top 5** |
+| 6 | BlenderArtists, Released Add-ons and Extensions (cat. 50) | 5.601 draden; nieuwe draden 70 tot 450 views (DERDEN, Discourse-json); concurrent "299 Tools ... Figure 3D Printing" 441 views, SlicerJoint Pro 323 en 252 | tag free of commercial; site verbiedt door AI geschreven posts (staf, t/1598841) | eerlijke release-draad met beperkingen | gratis Click Joints, Click Cuts | niet door ons te schrijven: Thijs schrijft zelf (plakkaarten met feiten: producten/blender-gewrichten/winkel/plak-blender-artists.md, producten/blender-splitser/winkel/plak-blenderartists.md) |
+| 7 | YouTube "vroid to 3d print" | top 10 met 837, 975, 2.900 views (DERDEN, YouTube-zoekpagina) | n.v.t. | tutorial | Pro, avatar | opdracht Regisseur |
+| 8 | YouTube "blender ball joints 3d print" | top: 29.390 (4 jaar oud), Cleave 1.540 (1 maand) | n.v.t. | tutorial Blender 4.2+ | gratis Click Joints | opdracht Regisseur |
+| 9 | YouTube "split stl for 3d printing" | druk (452K, 3,4 mln), maar gratis-tool-video's halen 10K in weken | n.v.t. | tutorial | knipper, Split Pro | opdracht Regisseur |
+| 10 | 3D Printing Discord, discord.gg/3dprinters | 64.503 leden, niveau 3 (DERDEN) | onbekend tot lid | showcase | testblok, Click Cuts | tekst al gekeurd 2 dec (commercie/verspreiden/2026-12-02-plekken-discord.md), nooit geplaatst: hoofdchat eerst die |
+| 11 | prusa3d Discord | 13.470, niveau 2 (DERDEN) | onbekend | showcase | testblok, Click Cuts | idem, al klaar sinds 2 dec |
+| 12 | Nomad Sculpt Discord | 12.935, niveau 2 (DERDEN) | onbekend | showcase | gratis Click Joints | al klaar sinds 3 dec (2026-12-03-plekken-discord.md) |
+| 13 | r/BJD | 39.348 (DERDEN) | "one announcement of a new release with [news] flair"; Discord van BJD is anti-AI | release-aankondiging | Pro | later, zelfde AI-vraag als r/VRoid |
+| 14 | r/PrintedMinis | 161.908 (DERDEN) | regels niet leesbaar met curl | prints van minis | knipper, Click Cuts | later: splitsen speelt weinig bij minis (GOK) |
+| 15 | r/ActionFigures | 232.321 (DERDEN) | "don't use the sub for Self-Promotion" | n.v.t. | Pro | afgevallen om de regel |
+
+Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMeltdown (allemaal niveau 4: telefoon nodig). Meshy- en VRoid-Discord: geen openbare uitnodiging gevonden met curl.
+
+## Wat loopt
+- Plaatsrij `commercie/plaatsrij/2026-12-09-verkeer.md`: 5 plekken GEKEURD (r/VRoid alleen modmail), wacht op de hoofdchat.
+- Regisseur: `commercie/filmpjes/youtube-zoektermen-2026-12-09.md` (3 tutorials op zoekterm).
+
+## Klaar
+- 8 dec: onderzoek 15 plekken, 5 plakklare berichten met eigen utm, keuring plus nakeuring, YouTube-plan.
+
+## Volgende 3 stappen
+1. 2 en 7 dagen na plaatsen: bezoekers per utm_source (Umami, Gumroad), score en reacties via arctic-shift; reacties met vragen doorzetten (triage).
+2. De drie Discord-teksten van 2 en 3 dec (plek 10 tot 12) door de hoofdchat laten plaatsen of eerlijk schrappen; uitzoeken waarom ze bleven liggen (lid worden? kanaalregels?).
+3. Antwoorden in plaats van posts: wekelijks via arctic-shift vragen zoeken ("ball joint", "too big for printer", "vroid print") in r/3Dprinting, r/blender, r/meshyai en één eerlijk antwoord per vraag klaarzetten.
