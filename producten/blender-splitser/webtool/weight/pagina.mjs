@@ -15,7 +15,10 @@ for (const [w, h, tag] of [[1366, 900, '1366'], [390, 844, '390']]) {
   await page.screenshot({ path: `shot_${tag}_leeg.png`, fullPage: false });
   await page.click('#example');
   await page.waitForFunction(() => !document.querySelector('#results').hidden, null, { timeout: 60000 });
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(1500);
+  // na laden: staat de uitslag in beeld? (op 390 moet de pagina erheen scrollen, Lotte #1214)
+  console.log(tag, 'na laden: scrollY', await page.evaluate(() => Math.round(scrollY)), '| uitslag top in beeld', await page.evaluate(() => { const r = document.querySelector('#results').getBoundingClientRect(); return r.top >= -1 && r.top < innerHeight; }));
+  await page.screenshot({ path: `shot_${tag}_na-laden.png`, fullPage: false });
   console.log(tag, 'PLA 15%:', await txt(page, '#results'));
   console.log(tag, 'status:', JSON.stringify(await page.textContent('#status')));
   await page.locator('#tool').screenshot({ path: `shot_${tag}_tool.png` });

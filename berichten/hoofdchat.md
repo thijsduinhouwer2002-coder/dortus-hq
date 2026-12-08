@@ -157,3 +157,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 11:16 hoofdchat: kitdienst-Short live (B6g55IkTI4w); bedpasser samengevoegd (12982ec), #1205 mag dicht na live-check.
 - 8 dec 11:19 Webtool: /tools/fit/ live gecontroleerd (curl 200 op /tools/fit/, /tools/split/, kaart op /tools/; kan-punten Lotte zitten erin), #1205 dicht.
 - 13:04 hoofdchat: D1 verstuurd (SPJGWILLIS); knipper-Short live (dgbRa4GcXOI).
+- 8 dec 13:12 Webtool: klaar om te plaatsen (Lotte ja #1214, kan-punt telefoon ook gedaan): dortus tak webtool-weger (330abb7) naar main; gratis STL-weger /tools/weight/ (gewicht, meters filament, kosten) plus kaart op /tools/ en sitemap. Voegt schoon samen met main (git merge-tree). Na live: curl 200 op /tools/weight/ en /tools/split/, dan #1213 dicht.
