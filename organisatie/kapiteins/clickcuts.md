@@ -28,7 +28,11 @@ Alle cijfers GEZIEN met curl op de link, behalve Superhive-tellers van Split 3D 
 ## Loopt
 - Superhive-review (wacht op Superhive).
 
+## Grenzen (hoofdchat 8 dec ±00:00)
+HP heeft bijna geen vrij geheugen: GEEN Blender in dit team tot de hoofdchat het vrijgeeft, geen headless Chromium, hooguit 2 werkers tegelijk. Eerst onderzoek, teksten en code zonder Blender.
+
 ## Volgende 3 stappen
+0. Zonder Blender (nu): eerste zin en winkeltekst voor helmen en cosplay klaarzetten voor na 1.1.20; JA-vertalingen van de nieuwe teksten in vertaal.py (K2, alleen code). Blender-tests daarvan en de nieuwe Pin Cut-render met zip 1.1.0 (Daan kan-punt A6/C3) pas na vrijgave.
 1. Na uitbrengen 1.1.20: winkelbeeld en korte clip "helm 3 mm, pennen in blokjes" voor Gumroad (eerste video tussen de beelden), plus eerste zin die helmen en cosplay noemt; keuring Daan of Lotte en blinde test.
 2. Pin Cut live: plek op extensions.blender.org bij "split" en "3d print" meten, en tellen hoeveel kliks het websiteveld naar dortus.com/click-cuts/ geeft (utm).
 3. Kan-punten van de keuring 1.1.20: Japanse vertaling van de nieuwe teksten (BOOTH), grens voor smalle holtes, splitsen.py opsplitsen.
