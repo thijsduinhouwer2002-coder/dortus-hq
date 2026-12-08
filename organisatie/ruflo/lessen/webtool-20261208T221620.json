@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T221620",
+   "namespace": "dortus",
+   "value": "rebase op main botst met eigen tak: nieuwe taknaam in plaats van geforceerd pushen",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796768180286,
+   "updatedAt": 1796768180286
+  }
+ ]
+}
