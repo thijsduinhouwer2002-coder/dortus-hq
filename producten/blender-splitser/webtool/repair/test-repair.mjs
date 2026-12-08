@@ -3,6 +3,8 @@
 // Maakt het voorbeeldzwaard kapot (15 driehoeken weg, elke 41e omgedraaid, elke 500e dubbel), repareert het,
 // checkt met manifold-3d en schrijft STL's naar OUT voor trimesh.
 // BEELDJE=pad.stl: een rechtop staand beeldje op een voet moet rechtop blijven (kept true, Z gelijk), moet 1 Lotte #1189.
+// THOUDING=pad.stl (proef/t-houding.stl, maak met maak-t-houding.mjs): rechtop, op zijn rug en 0,5 graad scheef moeten
+// alle drie op de voet eindigen (zelfde contact als rechtop), kan 3 Daan #1196.
 import fs from "fs";
 const D = process.env.DORTUS, OUT = process.env.OUT || ".";
 const { parseSTL } = await import(D + "/tools/split/knip.js");
@@ -36,3 +38,12 @@ for (let t = 0; t < s.length / 9; t++) {
 check(new Float32Array(br), "kapot");
 const quad = (a, b, c, d) => [...a, ...b, ...c, ...a, ...c, ...d];
 check(new Float32Array([...quad([0,0,0],[0,20,0],[10,20,0],[10,0,0]), ...quad([0,0,0],[10,0,0],[10,0,30],[0,0,30]), ...quad([10,0,0],[10,20,0],[10,20,30],[10,0,30]), ...quad([10,20,0],[0,20,0],[0,20,30],[10,20,30]), ...quad([0,20,0],[0,0,0],[0,0,30],[0,20,30])]), "open-doos");
+
+if (process.env.THOUDING) {
+  const rot = (t, ax, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), si = Math.sin(a), o = new Float32Array(t.length);
+    for (let i = 0; i < t.length; i += 3) { const x = t[i], y = t[i + 1], z = t[i + 2];
+      if (ax === "x") { o[i] = x; o[i + 1] = c * y - si * z; o[i + 2] = si * y + c * z; } else { o[i] = c * x + si * z; o[i + 1] = y; o[i + 2] = -si * x + c * z; } }
+    return o; };
+  const t0 = lees(process.env.THOUDING);
+  check(t0, "t-rechtop"); check(rot(t0, "x", -90), "t-rug"); check(rot(t0, "y", 0.5), "t-scheef");
+}
