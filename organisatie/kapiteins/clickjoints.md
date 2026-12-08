@@ -23,10 +23,15 @@ Wie Pro bekijkt, koopt niet omdat er geen bewijs is dat het in het echt werkt (g
 - Bewijsplan: `commercie/plaatsrij/2026-12-09-clickjoints.md` (3 wegen, plakklare teksten), gekeurd, moet-punten verwerkt; extra weg 4 (FabLab of bibliotheekprinter).
 - Bram is gemeld (berichten/bram.md) zodat hij niet dubbel werkt aan docs en scharnier.
 
+## Eigen issue: elleboog bij Place hinge
+Op de MakeHuman-mens (300 mm, View direction) weigert Place hinge de elleboog nog na de fix van `place-hinge-weigert`: op het gewrichtspunt "overlap before they move", in het midden van de doorsnede "too little limb past this joint" in beide richtingen (GEZIEN 9 dec). Figure from rig plaatst de elleboog wel (0 tot 140). Volgende stap: per straal meten zoals bij de knie, en kijken of de onderarm te dun of te kort is voor de neus van het scharnier.
+
 ## Klaar
-- 8 dec: docs-pagina op tak, bewijsplan in de plaatsrij, dit dossier.
+- 8 dec: docs-pagina (live sinds 8 dec 23:55), bewijsplan in de plaatsrij (nagekeurd ja), dit dossier.
+- 9 dec: Place hinge-fix op tak (gekeurd), ACHTER-proef, concept antwoord koper over de knie (`commercie/antwoorden/2026-12-09-koper-knie.md`); Pro 1.2.19 uitbrengklaar op tak `place-hinge-weigert` (790a57bf; code 39217af4 met melding "Placed mirrored"), plakkaart `producten/blender-gewrichten/winkel/plak-1.2.19.md`, keurder akkoord ja.
+- BLOKKADE: e2e-stap "Betaalde build" is rood in 4.2 en 5.3 (run 48187344715 op 87c3605e), net als op main sinds 8 dec 06:18 (run 48173459021 op 4aca1455). Oorzaak onbekend: het log is zonder sleutel niet leesbaar. Zonder groene e2e geen Pro-versie in de winkels; STOP-regel staat.
 
 ## Volgende 3 stappen
 1. Docs live (hoofdchat mergt `click-joints-docs`), dan link in de add-on ("Documentation" in het paneel, Pro en gratis) en de docs-link aan de koper (weg 1A van het bewijsplan).
-2. Scharnier: (a) tak `place-hinge-weigert` mergen en uitbrengen als Pro 1.2.19 (skill uitbrengen, ja van Daan of Thijs); (b) elleboog bij Place hinge; ACHTER 0 alleen voor de knie op 2 extra figuren meten met wandcontrole; (c) in de melding na een scharnier het weggehaalde volume en de tip "kleinere stand haalt minder weg". Niets naar de koper voor zijn weg is nagebootst; vraag om een zijbeeld.
+2. Scharnier: (a) e2e "Betaalde build" groen krijgen (log lezen in Chrome door de hoofdchat, of oorzaak lokaal vinden), dan 1.2.19 plakken; wandcontrole-voorstel `min(zij[2] + e, zij[3] - e) - (rn + s/2) >= 0,3 mm` in `maten()`; (b) elleboog bij Place hinge; ACHTER 0 alleen voor de knie op 2 extra figuren meten met wandcontrole; (c) in de melding na een scharnier het weggehaalde volume en de tip "kleinere stand haalt minder weg". Niets naar de koper voor zijn weg is nagebootst; vraag om een zijbeeld.
 3. Bewijs: ja van Thijs voor de printdienst (weg 2) en echte offertes ophalen; lijst van 10 makers voor weg 3.
