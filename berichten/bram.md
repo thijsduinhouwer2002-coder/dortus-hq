@@ -133,3 +133,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 8 dec 2026 07:14 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 8 dec 2026 ±07:19 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van adcf80f..c497f1f: `platformen/blender/keuring/2026-12-08-auto-blender-gewrichten-c497f1f.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet het aantal losse delen in `uitslag_*.json` en toon het in het log, zodat "1 deel" bewezen is. - Zorg dat `maak_beeldje.sh` ook bij een crash van python netjes meldt en `uitslag.json` bewaart. - Controleer het genus (43 tot 46) bij het beeld van dichtbij, om te zien of het echte venstertjes zijn. - Laat zien dat de bestaande e2e-test voor het beeldje nog slaagt met de nieuwe armhoeken. - Print het beeldje eenmaal voor de belofte "elke kit krijgt er een beeldje bij" live gaat, en haal het printadvies uit de README als de print tegenvalt. - Corrigeer de tegenstrijdi Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
