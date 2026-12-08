@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-lotte-20261208T112830",
+   "namespace": "dortus",
+   "value": "PrusaSlicer 2.7.2 installeert via apt-get (na apt-get update) en slicet headless met --export-gcode; 'filament used [g]' in de gcode is een snelle ijkmaat voor gewichtschattingen",
+   "tags": [
+    "lotte"
+   ],
+   "createdAt": 1796729310402,
+   "updatedAt": 1796729310402
+  }
+ ]
+}
