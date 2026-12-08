@@ -1,0 +1,13 @@
+# Thijs moest erom vragen (doel: elke dag minder)
+
+Eén regel per keer dat Thijs iets moest aankaarten dat de hoofdchat zelf had moeten zien, met wat er veranderde zodat het niet terugkomt.
+
+| Datum | Wat Thijs moest vragen | Wat ik veranderde |
+|---|---|---|
+| 8 dec ±21:00 | Zet agents in, autonoom, niet alleen plaatsen | Memory aan-het-roer punt 6; agents parallel gestart |
+| 8 dec ±22:30 | Niet alleen Click Joints, ook Split Pro en Click Cuts | Kapiteins per product (ronde.md) |
+| 8 dec ±23:00 | Plek in de winkels is belangrijk | Kapitein Vindbaarheid, meting zoekplek |
+| 8 dec ±23:10 | Zelf meedenken, niet alleen uitvoeren | Kapitein Verkeer op eigen inzicht; hoofdchat mag zelf kapiteins verzinnen |
+| 8 dec ±23:45 | Zelf reflecteren in plaats van dat Thijs het steeds vraagt | Spiegelstap elke ronde, Criticus in de cloud, deze teller |
+
+Stand per dag: 8 dec = 5.

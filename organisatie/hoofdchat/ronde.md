@@ -30,3 +30,10 @@ Geld alleen na ja Thijs. Geheugen HP is de grens (8 dec 23:30: 0,1 GB vrij met 5
 
 ## 6. Aan Thijs
 Alleen echte vooruitgang (verkoop, review, plek omhoog, product live) of een vraag die alleen hij kan beantwoorden. Dagrapport 21:30.
+
+## 7. Spiegel (laatste stap van ELKE ronde, Thijs 8 dec 23:45)
+Beantwoord in sturing.md, en maak van elk antwoord een VERANDERING (regel hier of opdracht aan een kapitein), nooit alleen een notitie:
+1. Welke meter bewoog sinds vorige ronde, en hoeveel? Niets bewogen: waarom, en wat doe ik anders?
+2. Moest Thijs iets vragen of aankaarten dat ik zelf had moeten zien? Zo ja: regel in organisatie/hoofdchat/thijs-moest-vragen.md plus wat ik veranderde.
+3. Wat is nu het grootste lek per product (niet gevonden / niet geklikt / niet gekocht)?
+4. Open punten van de Criticus (organisatie/hoofdchat/criticus.md): elk punt uitvoeren of met reden afwijzen, binnen deze ronde.
