@@ -1,0 +1,38 @@
+# gemaakt: 2026-12-08T19:16:33Z
+# workflow: Regisseur 71 (lange video VRoid-avatar naar printfiguur, #1075) (.github/workflows/regisseur-71.yml)
+# run: 48128901162 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48128901162
+# commit: 6843e969 tak main gestart door workflow_dispatch
+# mislukte stappen: film: In de release zetten
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== film / In de release zetten (laatste 29 van 29 regels) =====
+##[group]Run cd /tmp/klaar 2>/dev/null || exit 1
+cd /tmp/klaar 2>/dev/null || exit 1
+: > /tmp/notes.md; if [ "1" = "1" ]; then echo "Definitief met de Kokoro-stem (am_michael, Apache 2.0), besluit Thijs 8 dec 18:23. Voor keuring door Daan." > /tmp/notes.md; elif [ "1" = "1" ]; then echo "PROEF met Kokoro als tijdelijke stem: alleen om de keten te toetsen, NIET voor keuring of plaatsen." > /tmp/notes.md; fi
+echo "Lange video VRoid-avatar naar printfiguur (#1075): echte Blender-opname op de stem, liggend 1920x1080. Controles: ffprobe.txt, geluid_check.txt, synchroon.txt, vangnet.txt. Niets geplaatst." >> /tmp/notes.md
+gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regisseur 71 (lange video VRoid-avatar)" --notes-file /tmp/notes.md
+for f in avatar-lang.mp4 $(ls | grep -v '^avatar-lang.mp4$'); do
+  [ -s "$f" ] || { echo "leeg, overgeslagen: $f"; continue; }
+  gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+done
+shell: /usr/bin/bash -e {0}
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  MAP: commercie/filmpjes/regisseur-71
+  OPN: /tmp/opname
+  VROID: /home/maker/Documents/VRoid
+  AVATAR_ZIP: https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+  TAG: regisseur-71
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  GH_TOKEN: ***
+##[endgroup]
+HTTP 403: Resource not accessible by integration (https://api.github.com/repos/thijsduinhouwer2002-coder/dortus-hq/releases)
+##[error]Process completed with exit code 1.
