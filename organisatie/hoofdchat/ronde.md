@@ -25,6 +25,8 @@ Elk antwoord wordt een opdracht voor een kapitein, niet een notitie.
 - Gumroad Analytics (Chrome): checkout-opens en views per product, wekelijks plus na elke grote wijziging.
 - meters/stand.md (dagelijks), zoekplek per winkel per term (kapitein Vindbaarheid bouwt en draait die meting).
 
+- Beweer nooit dat iets er niet is (teller, pagina, account) zonder eerst grep in de repo en organisatie/toegang.md (les 8 dec).
+
 ## 5. Grenzen
 Geld alleen na ja Thijs. Geheugen HP is de grens (8 dec 23:30: 0,1 GB vrij met 5 kapiteins plus werkers): hooguit 1 Blender en 1 headless Chromium tegelijk op de HP, hooguit 2 werkers per kapitein; check vrij geheugen elke ronde (PowerShell Win32_OperatingSystem). Volgende stap: kapiteins naar de cloud (Claude Code Remote/geplande cloud-agents), dan telt het geheugen van de HP niet meer. Keuren in dezelfde run. Harde regels CLAUDE.md gaan voor alles.
 

@@ -2,6 +2,12 @@
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
+## Stand wo 9 dec 00:15 (bovenop de stand van 8 dec hieronder)
+- Live 8/9 dec nacht: Split Pro op dortus.com (tool boven de vouw, Pro na knippen) en Gumroad (nieuwe tekst, omslag); docs-pagina Click Joints; itch Click Cuts titel met STL Splitter; Superhive Pro $19, tag 3d-print, nieuwe eerste zin. Alles in commercie/geplaatst.md.
+- Kapiteins lokaal (SendMessage): kapitein-clickjoints (Place hinge-fix, werker loopt), kapitein-splitpro (utm-door, keurder loopt), kapitein-clickcuts (1.1.20 uitbrengklaar, keurder loopt). Cloud: Vindbaarheid, Verkeer, Criticus.
+- Plaatsrij open: Tripo Discord (Discord laadt niet in Chrome), BOOTH-teksten (vindbaar kans 3), bundel (wacht blinde test + testaankoop), Click Joints bewijsplan (mails pas na 09:00), Pin Cut herindienen (alleen Thijs, Blender ID), Reddit (Thijs).
+- Bij Thijs: testprint ja/nee (JLC-prijs nog ophalen), Reddit-posts, Pin Cut, Superhive kerstcampagne-formulier niet opgeslagen.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.

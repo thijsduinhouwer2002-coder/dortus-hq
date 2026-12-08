@@ -1,6 +1,6 @@
 # Click Joints: binnen 7 dagen een echte printfoto (plan voor 9 tot 15 dec 2026)
 
-Status: GEKEURD (aparte keurder, akkoord nee met 3 kleine moet-punten; alle 3 verwerkt 9 dec ±00:25 NL, geen nakeuring gedaan). Kapitein Click Joints. Niets geplaatst, niets gemaild, niets besteld.
+Status: GEKEURD (nagekeurd, akkoord ja, 8 dec ±23:58 NL; eerst akkoord nee met 3 moet-punten, alle verwerkt). Kapitein Click Joints. Niets geplaatst, niets gemaild, niets besteld.
 Plaatsen en mailen: alleen de hoofdchat, mails persoonlijk vanaf thijs@dortus.com (telt mee in de 20 per dag). Geld (weg 2): alleen na een ja van Thijs.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
@@ -28,7 +28,7 @@ Actie A (mail, in het antwoord aan de koper, pas als de docs-link er is, zodat w
 Actie B (Printables, tekst onderaan de beschrijving van model 1944474 en 1939601, hoofdchat plakt):
 > **Printed it?** Please post a Make with a photo, also if a joint came out too loose or too tight. Tell us your printer, layer height and clearance, and we use it to tune the defaults. Joints made with Click Joints, a free Blender add-on: https://dortus.com/click-joints/?utm_source=printables-make
 
-Meten: aantal Makes op 1944474 en 1939601 (nu 0 en 0, GEZIEN 8 dec 18:41 via de Printables-API, makesCount), antwoord van de koper ja/nee.
+Meten: aantal Makes op 1944474 en 1939601 (nu 0 en 0, GEZIEN 8 dec 18:41 in een opgeslagen antwoord van de Printables-API, veld makesCount; dat bestand staat niet in de repo en curl wordt nu door Cloudflare geblokt, dus de hoofdchat kijkt het na in Chrome), antwoord van de koper ja/nee.
 Kosten: geen. Kans binnen 7 dagen: GOK middel (koper), laag (Printables, weinig downloads).
 
 ## Weg 2: een printdienst laat het sample-figuur printen (kost geld, alleen na ja Thijs)

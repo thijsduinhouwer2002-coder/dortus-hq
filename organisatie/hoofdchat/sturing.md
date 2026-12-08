@@ -16,3 +16,10 @@ Overal: winkelteksten 8 dec avond grotendeels geplaatst (Gumroad-namen, Superhiv
 3. Per product zonder lopend werk op het knelpunt: één agent starten. Hooguit ±5 lokale agents tegelijk (geheugen HP).
 4. Mail (thijs@dortus.com) op antwoorden van kopers en makers.
 5. Eén commit.
+
+## Spiegel wo 9 dec 00:10
+1. Meters: geen verkoop sinds vorige ronde (GEZIEN niet nagemeten, meters.yml draait 06:30). Wel 5 winkelwijzigingen live (Split Pro Gumroad tekst+omslag, itch Click Cuts, Superhive Pro tags/zin/$19). Verandering: zoekplek-meting morgen vergelijkt; Superhive 2.4 tot 2.6 op 11 dec.
+2. Thijs vroeg "kun je de hele nacht door?": terecht controlevraag, geen gemis. Wel 2 oude gemisten bijgeschreven (teller, Thingiverse); regel in ronde.md: eerst grep voor ik zeg dat iets er niet is.
+3. Lekken: Click Joints = niet gekocht (0 reviews, geen printbewijs: testprint ligt bij Thijs); Split Pro = niet gevonden (utm-door naar Gumroad nog in keuring); Click Cuts = geen video tussen beelden (kapitein maakt clip na 1.1.20).
+4. Criticus: nog geen punten in criticus.md.
+Discord laadt niet in Chrome op de HP (zwart scherm): Tripo-post blijft liggen; volgende ronde nog één poging, anders bij Thijs melden.
