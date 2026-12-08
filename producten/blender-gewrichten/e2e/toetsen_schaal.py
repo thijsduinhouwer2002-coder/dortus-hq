@@ -43,8 +43,11 @@ def alles():
     ronde("meters in mm-scene", figuren.mm_scene, 0.08, 1.0, 80.0)
     # #1182: Mixamo-FBX op ware grootte (1,65 m) in de standaardscene. Oud: cm, 16,5 mm, elk gewricht "Too thin".
     ronde("mens 1,65 m in meterscene", figuren.meter_scene, 1.65, 0.1, 165.0)
-    # 16,5 eenheden in de meterscene (model van 16,5 cm): oud koos mm, 16,5 mm; nu cm, 165 mm.
-    ronde("cm-model in meterscene", figuren.meter_scene, 16.5, 0.01, 165.0)
+    # 16,5 eenheden in de meterscene: mm gaat voor als die binnen 5 tot 500 mm valt, dus 16,5 mm (keuring 9 dec, moet 1:
+    # #1182 maakte er cm van, 165 mm, en dan werd elke STL in mm van 5 tot 50 mm 10 keer te groot).
+    ronde("cm-model in meterscene", figuren.meter_scene, 16.5, 0.001, 16.5)
+    # Keuring 9 dec, moet 1: een STL in mm van 32 mm in de meterscene blijft 32 mm (met #1182 werd het 320 mm).
+    ronde("STL 32 mm in meterscene", figuren.meter_scene, 32.0, 0.001, 32.0)
     # Te klein figuur: bij Too thin ook de maat noemen; een gewoon figuur krijgt die zin niet.
     figuren.mm_scene()
     klein = blok("blok_klein", 16.5)
