@@ -47,6 +47,14 @@ await page.mouse.move(x, y, { steps: 14 });
 await page.mouse.down(); await page.mouse.up();
 await page.selectOption('#printer', PRINTER);
 mark('printer');
+if (process.env.SCALE) {                     // versie 4 (Daan #1212): Size in beeld, zodat er geen los snippertje uit komt
+  await page.waitForTimeout(900);
+  [x, y] = await center('#scale');
+  await page.mouse.move(x, y, { steps: 12 });
+  await page.mouse.click(x, y, { clickCount: 3 });
+  await page.keyboard.type(process.env.SCALE, { delay: 140 });
+  mark('schaal');
+}
 await page.waitForTimeout(900);
 [x, y] = await center('#go');
 await page.mouse.move(x, y, { steps: 14 });

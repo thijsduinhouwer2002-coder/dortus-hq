@@ -4,6 +4,11 @@
 
 **Versie 3 (8 dec 16:00), na blinde test v1 en v2 NIET GESLAAGD.** Beide keren zei Gemini hetzelfde: het eigen kasteel is "too simplistic / basic geometric", laat een "complex high-detail" model zien. Daarom nu een gedetailleerd vrij model: een tuinkabouter (Poly Haven, CC0) met puntmuts, baard, lantaarn en laarzen. Hij is in één oogopslag herkenbaar. Blinde test opnieuw: set `groei-tiktok-too-big-7c`.
 
+**Na keuring Daan #1212 (nee, Moet C1: los snippertje deel 3), 8 dec avond, Groei:** geprobeerd een instelling te vinden zonder snippertje. `opname.mjs` kan nu `SCALE=` (Size in beeld). Uitslag van de echte knipper (main 3fea4d3), maten van de delen uit de zip (GEZIEN):
+- K1 100%: 4 delen, één van 55 x 57 x 14 mm. K1 95%: 3 delen, één van 40 x 55 x 22. K1 105%: 4, één van 57 x 59 x 14. K1 110%: 4, één van 60 x 61 x 15. K1 120%: 5, één van 66 x 67 x 16.
+- X1/P1 100%: 3, één van 42 x 58 x 23. A1 100% en H2D 100%: zelfde. Prusa Core One 100%: zelfde. Prusa MK4 100%: 4, één van 55 x 56 x 14.
+- Conclusie: bij elke geteste instelling (10) maakt de knipper van dit model een los flintertje. Het zit in de tool (een los eilandje na een snede wordt een eigen deel), niet in de instelling. Part 7 met deze kabouter kan dus pas door de keuring als de knipper kleine losse stukjes bij een buurdeel voegt, of met een ander model. Niet zelf aan de knipper gewerkt (product van Webtool).
+
 **Model:** "Garden Gnome" door Bhargav Kubal, Poly Haven, CC0 (bron en stappen in BRON.md). `python3 maak_kabouter.py` maakt `kabouter-500mm.stl`: 215 x 175 x 500 mm, 301.242 driehoeken, dicht, 1 stuk (GEZIEN). Het STL-bestand staat niet in de repo, het script maakt het opnieuw.
 
 **Opname:** echte knipper (lokale kopie van dortus.com/tools/split/ uit de repo dortus, main 3fea4d3), Creality K1 (220 x 220 x 250 mm), Size 100%: `MODEL=kabouter-500mm.stl PRINTER=K1 node opname.mjs`. Uitslag van de tool (GEZIEN, 8 dec 15:55): "Done. | 4 numbered parts, all fit the bed | 10 pins, 0.20 mm clearance, bed 220 x 220 x 250 mm." Delen in de zip (GEZIEN): piece_01 181 x 141 x 167 mm (voeten en broek), piece_02 167 x 171 x 217 mm (baard en lantaarn), piece_03 55 x 57 x 14 mm (klein stukje van de lantaarnvoet), piece_04 136 x 109 x 167 mm (muts); alle vier dicht. README in de zip: deel 2 raakt 1 (4 pennen), 3 (2 pennen) en 4 (4 pennen).

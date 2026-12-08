@@ -1,6 +1,8 @@
-# TikTok: "Too big for your printer? Part 4" (issue #1199), ter keuring
+# TikTok: "Too big for your printer? Part 4" (issue #1199), versie 2 ter nakeuring
 
 **Lat:** zelfde als Part 3 (Lotte ja #1194): resultaat in beeld 1, eigen model, "Free, in your browser" op beeld 1, geen muispijl in de kijker. Nieuw: de schaal. De knipper zet het model op **Size 150%** en de tool toont zelf "Model: 186 x 186 x 450 mm" (GEZIEN in de opname).
+
+**Versie 2 (8 dec avond, Moet C1 uit keuring Daan #1200):** de ondertitel van 4,5 tot 9 s ("6 parts. Every part fits an 18 cm bed.") liep van rand tot rand. Nu drie regels ("6 parts." / "Every part fits" / "an 18 cm bed."), tekst 519 px breed, dus 280 px vrij links en rechts. `python3 fix_c1.py` legt de nieuwe balk beeld voor beeld over versie 1 (beeld 135 tot en met 268, gemeten), omdat de ruwe opname niet in de repo staat. Verder is elk beeld gelijk, ook beeld 1 en eerste-beeld.png, dus geen nieuwe blinde test (zoals Daan schreef). Gecontroleerd (GEZIEN): 451 beelden, 15,03 s, 1080x1920, 30 bps, stil; beeld 134, 135, 200, 268 en 269 zelf bekeken, oude balk komt nergens meer voor. De ondertitel van 9 tot 12 s is 806 px breed (137 px vrij aan elke kant), die bleef. Kan-punten C2 (muispijl) en C3 (balk over de voeten bij 10 s) niet gedaan: daarvoor moet de opname opnieuw.
 
 **Model:** eigen vuurtoren (`python3 maak_vuurtoren.py`): voet, taps toelopende toren, galerij, lantaarn, dak met bol. 124 x 124 x 300 mm, dicht (trimesh is_watertight True, GEZIEN). CC0, Dortus.
 
