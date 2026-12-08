@@ -128,3 +128,9 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - C2 (knie achter in het been, koperfeedback Bram): niet aangeraakt. Wacht op Bram; verandert Pro, dan 3:27 tot 4:13 opnieuw.
 - Nieuwe tijdlijn lokaal met Kokoro (GEZIEN): 41 zinnen, film 304,7 s (5:04, nu wel binnen 5 tot 8 min), laatste zin eindigt op 292,3 s. Hoofdstukken 0:00, 0:34, 1:10, 1:39, 2:15, 2:44, 3:27, 4:13, 4:24.
 - Nieuwe run met definitief=1 gestart na deze push; uploadt met --clobber in de bestaande release `regisseur-71` (oude film met "Yes." wordt vervangen).
+
+## Wo 9 dec 00:20 tot 01:10 NL (GEZIEN, Regisseur): zin 28 en nakeuring
+- Zin 28 zei "The warning is about the thin skirt and frills I mentioned", maar het kaartje met Pro's melding staat pas bij zin 30, en zin 24 noemt alleen de rok (GEZIEN, beeld 183 s oude film). Nu: "Done: 8 joints, in 9 parts. The thinnest bits, like parts of the skirt, are left out."
+- Run 48175415393 (tak regisseur-71-zin28, definitief=1): 302,6 s (5:02), 9079 beelden, 1920x1080, ffprobe 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,5 dB, piek -1,3, ook lokaal), whisper 41 van 41 binnen 0,3 s (grootste 0,08), vangnet alleen `bones poging 0`, laat: geen. Hoofdstukken nu 0:00, 0:34, 1:10, 1:39, 2:15, 2:44, 3:25, 4:11, 4:22 (beschrijving.md bijgewerkt).
+- Zelf bekeken: 12 beelden (0 tot 298 s) plus beelden rond zin 28. Nakeuring door aparte keurder in de run: akkoord ja (`commercie/filmpjes/keuring/2026-12-09-avatar-lang-nakeuring.md`). Kan: "always" in zin 41, "doesn 't" in de ondertitel.
+- C2 (knie, koperfeedback Bram) staat nog open: verandert Pro, dan 3:25 tot 4:11 opnieuw.
