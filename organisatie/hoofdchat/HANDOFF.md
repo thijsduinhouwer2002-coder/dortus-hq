@@ -12,6 +12,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Cloud-kapiteins Vindbaarheid en Verkeer hebben GEEN netwerk (proxy 403 op elke winkel, alleen github). Vraag aan Thijs: netwerktoegang van de cloud-omgeving 'Default' ruimer zetten (claude.ai/code, environment). Tot dan doet kapitein-clickcuts vindbaarheid lokaal.
 - Na 09:00: knie-antwoord koper (commercie/antwoorden/2026-12-09-koper-knie.md, 'small' weghalen), VoxelMatters en Clever Creations (plaatsrij verkeer-b, eerst Gmail), Click Joints bewijsplan-mails.
 
+- VRAAG THIJS (01:15): de toestemmingscontrole weigerde kapitein-clickjoints een push naar main (fix #1182 schaalfout 56782aa0 + bijgewerkte GEKEURD-lijst in e2e/toets_zips.py 096978ff, beide nagekeurd ja; klaar in worktree scratchpad/wt-schaal). Hoofdchat voert een geweigerde push niet via zichzelf uit. Thijs: zelf pushen of toestaan. Zonder dit blijft de Pro-build op main rood.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
