@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T051145",
+   "namespace": "dortus",
+   "value": "Link tussen twee browsertools: geef de ontvangende tool een query-parameter (?clearance=) met strenge check (getal, binnen grenzen, anders standaard), test met abc, 5, -1 en leeg in Playwright; radioknoppen zet je met page.check, niet selectOption",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796706705028,
+   "updatedAt": 1796706705028
+  }
+ ]
+}
