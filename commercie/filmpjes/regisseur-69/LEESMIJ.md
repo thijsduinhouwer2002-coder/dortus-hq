@@ -25,5 +25,5 @@ Sample avatar: AvatarSample_D, CC0 (opengameart.org).
 #vrchat #vroid #3dprinting #blender
 ```
 
-## Nog te doen
-Mp3 van Max, dan de film nakijken (geluid_check, 10 beelden), blinde test (`organisatie/blindtest/sets/kitdienst-short-eerste.json`), "Keur: Short kitdienst" voor Daan.
+## Stand di 8 dec 09:30
+Film met stem Max: release `regisseur-69` (run 48001544625): 36,5 s, 1095 beelden op 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (GEZIEN). 13 beelden zelf bekeken. Eerste beeld blinde test GESLAAGD (7 dec). Ter keuring bij Daan: #1201.
