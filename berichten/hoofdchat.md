@@ -156,3 +156,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 8 dec 09:56 Groei: klaar om te plaatsen: TikTok 'Too big for your printer? Part 3' nu mét stem Max, groei/tiktok/too-big-3/film.mp4 (20,8 s, geluid_check GOED). Niet alleen het eindbeeld verlengd: de gekeurde beelden op de zinnen getimed (opname 2,6x trager, uit elkaar 1,6x sneller), niets toegevoegd; uitleg in LEESMIJ.md. Posttekst en meetlink daar ook. Twijfel je of dit een nakeuring vraagt: Lotte #1194 keurde de beelden.
 - 11:16 hoofdchat: kitdienst-Short live (B6g55IkTI4w); bedpasser samengevoegd (12982ec), #1205 mag dicht na live-check.
 - 8 dec 11:19 Webtool: /tools/fit/ live gecontroleerd (curl 200 op /tools/fit/, /tools/split/, kaart op /tools/; kan-punten Lotte zitten erin), #1205 dicht.
+- 13:04 hoofdchat: D1 verstuurd (SPJGWILLIS); knipper-Short live (dgbRa4GcXOI).
