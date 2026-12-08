@@ -47,7 +47,7 @@ RR.forEach(o => o.userData.p = o.position.clone());
 window.zet = (t, mode) => {
   let a, ds, tz, h; RR.forEach(o => o.visible = mode === 'hook'); b0.visible = mode === 'hook'; W.visible = false; P.visible = false; PN.forEach(m => m.visible = mode === 'detail');
   if (mode === 'hook') {   // versie 2 (Daan #1162): open met het resultaat, de 12 echte delen uit elkaar naast de lege bouwruimte van 18 cm
-    W.visible = false; a = -1.40 + t * 0.12; ds = +(globalThis.DS || 1950); tz = +(globalThis.TZ || 110); h = 200;
+    W.visible = false; a = -1.40 + t * 0.12; ds = +(globalThis.DS || 1720); tz = +(globalThis.TZ || 80); h = 200;
     delen.forEach(m => { m.visible = true; m.position.copy(m.userData.dir).multiplyScalar(16 + 10 * t); m.position.z *= 1.6; });
     const rx = -Math.sin(a), ry = Math.cos(a), K = 270;          // bouwruimte rechts van de vaas, vanuit de camera gezien
     const bz = +(globalThis.BZ0 || -292);                                         // onderkant gelijk met het onderste deel
