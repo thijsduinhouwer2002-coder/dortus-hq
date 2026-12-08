@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T001206",
+   "namespace": "dortus",
+   "value": "Pro-vak naar een andere pagina van de knipper: kopieer fieldset proopts plus de .st-prof CSS en zet api.gumroad.com in connect-src van de CSP, anders zegt de knop 'Could not reach Gumroad'; utm_source per pagina via data-utm-source op #probuy (app.js zet hem in de koop-URL)",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796688726445,
+   "updatedAt": 1796688726445
+  }
+ ]
+}

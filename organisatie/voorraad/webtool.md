@@ -1,8 +1,6 @@
 # Voorraad Webtool (gratis browsertools op manifold-3d, dortus.com/tools/; besluit Thijs 7 dec 14:26 en 16:30)
 Bovenste idee = volgende issue. Haal de regel weg als je er een issue van maakt.
 
-- Na Split Pro live (7 dec 22:44): FAQ "Can I choose where it cuts, or add magnets?" aanvullen met "Split Pro adds magnet holes in this tool." en het Pro-vak op de printerpagina's (bambu-lab-a1-mini, creality-ender-3, prusa-mk4). Zie split-pro.md, Na live.
-
 - Na elke download in de knipper: vraag om een mailadres voor 'print tips and updates' (Kit, staat al), met een meetlabel, zodat bezoekers een tweede kans krijgen.
 - Gewricht-maker: kogel en scharnier met eindstop als losse onderdelen om in eigen modellen te zetten; waarom: zoekwoord "print in place hinge generator" en directe brug naar Click Joints Pro (eerst kijken naar tak webtool-gewricht van Bram, niet dubbel bouwen).
 - Scharnierdoos: doosje met deksel aan een printbaar scharnier, maten en speling zelf kiezen; waarom: veel gezochte printklus, laat het scharnier van onze motor zien.
