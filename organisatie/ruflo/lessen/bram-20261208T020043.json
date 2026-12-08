@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261208T020043",
+   "namespace": "dortus",
+   "value": "Botnamen eerst zonder Blender toetsen met kern.botten.gewrichten(lijst): CATS en Unity werkten al. Echte gaten zitten in de botrichting; CJ_RIG_FBX=1 in e2e/proef_mens.py zet elk bot omhoog. Lokaal testen: pip install bpy (5.3) en een runpy-wrapper die eerst import bpy doet, anders geen bmesh.",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796695243470,
+   "updatedAt": 1796695243470
+  }
+ ]
+}

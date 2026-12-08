@@ -3,6 +3,8 @@
 Zelfde figuur en rig als proef_mens.py (run 18), nu met eisen, zodat de figuur van het eindbeeld voor Daan in de CI
 blijft werken. Standaard 220 mm hoog (zet CJ_HOOGTE niet zelf; deze toets zet hem).
 
+Rig-namen: CJ_RIG_NAMEN=arp, cats of unity, en CJ_RIG_FBX=1 (elk bot omhoog), zie proef_mens.py (#1152).
+
 Eisen in Blender 5.x (gemeten run 18 en 20):
 - minstens 6 gewrichten, waaronder beide ellebogen en beide knieën;
 - Left knee `from rig` met 0–120, Right knee `mirrored` met 0–120; Left elbow `from rig` 0–140, Right elbow

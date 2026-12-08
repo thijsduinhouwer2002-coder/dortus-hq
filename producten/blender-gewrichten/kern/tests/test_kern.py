@@ -52,6 +52,25 @@ def test_cursor_matrix_recht_en_scheef():
     assert botten.is_scheef(m, [(11, 2, 3)]) and not botten.is_scheef(m, [(1, 12, 3)])
 
 
+def test_cursor_matrix_kogel_omgekeerd():
+    # 8 dec: VRChat-FBX, dijbot recht omhoog (+Z) terwijl de knie eronder ligt. Kogel: lidas naar de knie,
+    # scharnieras gelijk; scharnier (omgekeerd=False) blijft zoals hij was.
+    m = np.eye(4)
+    m[:3, :3] = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]  # bot-Y wijst naar wereld +Z
+    m[:3, 3] = (0, 0, 100)
+    knie = [(3, 0, 60)]  # iets naar buiten, zoals een dij in A-houding
+    c = botten.cursor_matrix(m, knie, 1, True, True)
+    assert np.allclose(botten.cursor_matrix(m, knie, 1, True)[:3, 2], (0, 0, -1))  # zonder precies: alleen omgedraaid
+    d = np.array(knie[0], dtype=float) - m[:3, 3]
+    assert np.allclose(c[:3, 2], d / np.linalg.norm(d))
+    assert abs(np.linalg.det(c[:3, :3]) - 1) < 1e-9
+    assert abs(np.dot(c[:3, 0], (-1, 0, 0))) > 0.99  # scharnieras blijft (bijna) de X van het bot
+    s = botten.cursor_matrix(m, knie, 1)
+    assert np.allclose(s[:3, 2], (0, 0, 1))  # scharnier: ongewijzigd
+    r = np.eye(4)
+    assert np.allclose(botten.cursor_matrix(r, [(0, 10, 0)], 1, True), botten.cursor_matrix(r, [(0, 10, 0)], 1))
+
+
 def test_kogel_maten():
     k = kogel.maten(8.0, 0.2, 1.0, "KOGEL", 30)
     assert k["r"] == 4.0 and k["open_r"] == pytest.approx(3.4)

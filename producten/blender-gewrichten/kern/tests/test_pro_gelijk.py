@@ -233,6 +233,10 @@ def vergelijk_rig(pro, arm, mesh, naam):
         for kant in (1, -1):
             km, pm = botten.cursor_matrix(m, kk, kant), rig.cursor_matrix(arm, pb, kant)
             gelijk(km, np.array(pm), f"{naam} {gnaam} cursor_matrix {kant}")
+            km, pm = botten.cursor_matrix(m, kk, kant, True), rig.cursor_matrix(arm, pb, kant, omgekeerd=True)
+            gelijk(km, np.array(pm), f"{naam} {gnaam} cursor_matrix {kant} kogel")
+            km, pm = botten.cursor_matrix(m, kk, kant, True, True), rig.cursor_matrix(arm, pb, kant, True, True)
+            gelijk(km, np.array(pm), f"{naam} {gnaam} cursor_matrix {kant} kogel precies")
             gelijk(botten.buig_naar(km, np.array(voor)), np.array(rig.buig_naar(pm, voor)), f"{naam} {gnaam} buig_naar")
         frame0 = rig.cursor_matrix(arm, pb, 1)
         lid = frame0.col[2].to_3d()

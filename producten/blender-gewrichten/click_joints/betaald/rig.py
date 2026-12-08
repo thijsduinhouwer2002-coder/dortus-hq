@@ -75,6 +75,15 @@ def is_scheef(armature, pose_bot):
     return SCHEEF_MIN <= math.degrees(by.angle(d)) <= SCHEEF_MAX
 
 
+def _omgekeerd(armature, pose_bot):
+    """Wijst het bot (bijna) precies van zijn kind af, meer dan SCHEEF_MAX graden? (glTF of FBX zonder botrichting.)"""
+    d = naar_kind(armature, pose_bot)
+    if d is None:
+        return False
+    by = ((armature.matrix_world @ pose_bot.matrix).to_3x3() @ Vector((0, 1, 0))).normalized()
+    return math.degrees(by.angle(d)) > SCHEEF_MAX
+
+
 def figuur_voor(armature, lijst):
     """Voorkant van de figuur uit de voeten: vanaf elk kniebot het voetbot, en daarvan de richting enkel naar teen,
     vlak gemaakt. Zonder voeten -Y (de voorkant van Blender, zoals voorheen)."""
@@ -116,9 +125,12 @@ def buig_naar(m, voor):
     return beste
 
 
-def cursor_matrix(armature, pose_bot, kant=1):
+def cursor_matrix(armature, pose_bot, kant=1, omgekeerd=False, precies=False):
     """Matrix voor de 3D-cursor: oorsprong op de botkop, X = scharnieras, Y = buigkant, Z = lidas (rechtshandig).
-    Draaien om +X van het bot brengt de staart naar +Z, dus bij kant +1 is de buigkant +Z en de as -X."""
+    Draaien om +X van het bot brengt de staart naar +Z, dus bij kant +1 is de buigkant +Z en de as -X.
+    omgekeerd=True (kogels): wijst het bot precies van zijn kind af (meer dan SCHEEF_MAX), dan de lidas omdraaien.
+    precies=True (alleen als terugval voor een kogel die mislukte): ook een klein verschil (0,5 tot SCHEEF_MIN graden)
+    weg, lidas precies naar het kind."""
     m = armature.matrix_world @ pose_bot.matrix
     bx = (m.to_3x3() @ Vector((1, 0, 0))).normalized()
     by = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
@@ -126,7 +138,21 @@ def cursor_matrix(armature, pose_bot, kant=1):
     d = naar_kind(armature, pose_bot)
     if d is not None:
         hoek = math.degrees(by.angle(d))
-        if SCHEEF_MIN <= hoek <= SCHEEF_MAX:
+        if omgekeerd and hoek > SCHEEF_MAX:
+            # 8 dec (VRChat-FBX met CATS-namen, elk bot recht omhoog zoals het gewone FBX-importeren zonder
+            # "Automatic Bone Orientation" ze neerzet): het dijbot wees omhoog de romp in, dus schoof de heupkogel
+            # de romp in en vond hij geen plek (beide heupen weg, GEZIEN in e2e/toetsen_mens.py met CJ_RIG_FBX=1).
+            # Een halve slag om de X-as van het bot: lidas naar het kind, scharnieras blijft gelijk. Alleen voor
+            # kogels; een scharnier op zo'n bot (VRoid-knie) werkte al en blijft zoals hij was.
+            by, bz = -by, -bz
+            hoek = math.degrees(by.angle(d))
+        if precies and 0.5 < hoek < SCHEEF_MIN:
+            # Terugval voor kogels: ook een klein verschil weg (nek die naar voren helt, dij die schuin naar de knie
+            # loopt). Rond een kogel doet de rol er niet toe. Op de FBX-toets lukte de nek pas zo (GEZIEN); als eerste
+            # keus verloor AvatarSample_D (nek 7,35 graden scheef) juist zijn nek, dus alleen na een weigering.
+            q = by.rotation_difference(d)
+            bx, by, bz = (q @ bx).normalized(), d, (q @ bz).normalized()
+        elif SCHEEF_MIN <= hoek <= SCHEEF_MAX:
             q = by.rotation_difference(d)
             bx, by, bz = (q @ bx).normalized(), d, (q @ bz).normalized()
     h, buig = (-bx, bz) if kant == 1 else (bx, -bz)
@@ -669,7 +695,13 @@ def kogel_fout(context, armature, naam, nieuw):
     b = None
     if eigen is not None:
         mw = armature.matrix_world
-        p = mw @ (eigen.head + 0.75 * (eigen.tail - eigen.head))
+        # 8 dec: wijst het bot niet naar zijn kind (FBX of glTF zonder botrichting: dijbot recht omhoog), dan lag dit
+        # punt in de romp, en de romp bevat de andere heup: vals "both legs" (GEZIEN, toetsen_mens.py CJ_RIG_FBX=1).
+        # Dan driekwart van de botkop naar de kop van het kind.
+        eind = mw @ eigen.tail
+        if is_scheef(armature, eigen) or _omgekeerd(armature, eigen):
+            eind = max((mw @ c.head for c in eigen.children), key=lambda v: (v - mw @ eigen.head).length)
+        p = mw @ eigen.head + 0.75 * (eind - mw @ eigen.head)
         b = next((d for d in delen if binnen_streng(d, p, dg)), None)
     if b is None:
         return None
@@ -945,7 +977,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             pb = arm.pose.bones.get(botnaam)
             soort = figuur.PER_SLEUTEL[sleutel][2]
             stop, herkomst = per_naam[naam]
-            m = cursor_matrix(arm, pb, stop[1] if stop else 1)
+            m = cursor_matrix(arm, pb, stop[1] if stop else 1, omgekeerd=soort != "HINGE")
             naar_voren = sleutel == "ELBOW" and stop is None and is_scheef(arm, pb)
             if naar_voren:
                 m = buig_naar(m, voorkant)
@@ -984,6 +1016,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # Eerst met de hele bolnaad buiten de romp (vol bereik); is het daar te dicht bij de knie, dan de
                 # oude plek (bereik kleiner, eerlijk in de lijst door de beweegproef).
                 kandidaten = kogel_schuif(context, doel, m, lengte)
+                # 8 dec (VRChat-FBX, elk bot omhoog): wijkt de lidas een beetje af van de lijn naar het kind, dan
+                # daarna dezelfde plekken met de lidas precies naar het kind. Komt alleen aan de beurt na een
+                # weigering, dus een rig waar het al lukte merkt niets.
+                mp = cursor_matrix(arm, pb, stop[1] if stop else 1, omgekeerd=True, precies=True)
+                if mp.col[2].to_3d().angle(m.col[2].to_3d()) > math.radians(0.5):
+                    kandidaten = kandidaten + kogel_schuif(context, doel, mp, lengte)
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
                 if sleutel == "KNEE":

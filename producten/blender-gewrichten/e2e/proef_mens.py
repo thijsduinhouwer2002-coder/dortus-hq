@@ -9,7 +9,8 @@ de rig komen precies daar, met Mixamo-namen (mixamorig:LeftLeg ...). Linker knie
 
 Gebruik: blender -b --factory-startup --python e2e/proef_mens.py -- <betaalde zip> <uitmap> <base.obj>
 Uitslag in het log, regels met [cj-mens]. Bewaart <uitmap>/mens_rig.blend.
-Knoppen: CJ_HOOGTE (mm, standaard 150), CJ_ALLEEN (stukjes van de gewone namen, zoals proef_rigify).
+Knoppen: CJ_HOOGTE (mm, standaard 150), CJ_ALLEEN (stukjes van de gewone namen, zoals proef_rigify),
+CJ_RIG_NAMEN (arp, cats of unity), CJ_RIG_FBX=1 (elk bot recht omhoog, zoals een FBX zonder botrichting).
 """
 import importlib
 import math
@@ -69,8 +70,26 @@ for _kn, _k in (("Left", "l"), ("Right", "r")):
                 _kn + "ForeArm": f"forearm_stretch.{_k}", _kn + "Hand": f"hand.{_k}"})
 
 
+# 8 dec (voorraad Bram, kitdienst ook voor niet-VRoid-avatars): VRChat-avatars komen meestal met CATS-namen
+# (CATS "Fix Model": Hips, Left leg, Left knee, Left arm, Left elbow; bron: tools/armature_bones.py van CATS) of met
+# Unity-humanoid-namen (HumanBodyBones: LeftUpperLeg, LeftLowerLeg, LeftUpperArm, LeftLowerArm).
+# CJ_RIG_NAMEN=cats of unity geeft dezelfde rig met die namen. Let op CATS: "Left shoulder" is het sleutelbeen en
+# "Left arm" het bovenarmbot, dus het schoudergewricht.
+CATS = {"Hips": "Hips", "Spine": "Spine", "Spine1": "Chest", "Spine2": "Upper Chest", "Neck": "Neck", "Head": "Head"}
+UNITY = {"Hips": "Hips", "Spine": "Spine", "Spine1": "Chest", "Spine2": "UpperChest", "Neck": "Neck", "Head": "Head"}
+for _kn in ("Left", "Right"):
+    CATS.update({_kn + "UpLeg": f"{_kn} leg", _kn + "Leg": f"{_kn} knee", _kn + "Foot": f"{_kn} ankle",
+                 _kn + "Shoulder": f"{_kn} shoulder", _kn + "Arm": f"{_kn} arm", _kn + "ForeArm": f"{_kn} elbow",
+                 _kn + "Hand": f"{_kn} wrist"})
+    UNITY.update({_kn + "UpLeg": _kn + "UpperLeg", _kn + "Leg": _kn + "LowerLeg", _kn + "Foot": _kn + "Foot",
+                  _kn + "Shoulder": _kn + "Shoulder", _kn + "Arm": _kn + "UpperArm", _kn + "ForeArm": _kn + "LowerArm",
+                  _kn + "Hand": _kn + "Hand"})
+NAMEN_SETS = {"arp": ARP, "cats": CATS, "unity": UNITY}
+
+
 def botnaam(naam):
-    return ARP[naam] if os.environ.get("CJ_RIG_NAMEN") == "arp" else "mixamorig:" + naam
+    tabel = NAMEN_SETS.get(os.environ.get("CJ_RIG_NAMEN", ""))
+    return tabel[naam] if tabel else "mixamorig:" + naam
 
 
 def maak_rig(p):
@@ -81,8 +100,16 @@ def maak_rig(p):
     for b in list(eb):
         eb.remove(b)
 
+    # CJ_RIG_FBX=1: elk bot wijst recht omhoog (+Z) vanaf zijn kop, zoals een VRChat-FBX binnenkomt met het gewone
+    # FBX-importeren zonder "Automatic Bone Orientation". De kop (het gewricht) blijft op zijn plek; lidas, roll en
+    # buigkant moeten dan uit de lijn naar het kind komen (vangnet scheef bot, #859).
+    fbx = os.environ.get("CJ_RIG_FBX") == "1"
+
     def bot(naam, kop, staart, ouder=None, z_naar=None):
         b = eb.new(botnaam(naam))
+        if fbx:
+            staart = Vector(kop) + Vector((0, 0, max(2.0, (Vector(staart) - Vector(kop)).length)))
+            z_naar = Vector((0, -1, 0)) if os.environ.get("CJ_RIG_FBX_ROL") == "1" else None
         b.head, b.tail = kop, staart
         if ouder is not None:
             b.parent = eb[botnaam(ouder)]

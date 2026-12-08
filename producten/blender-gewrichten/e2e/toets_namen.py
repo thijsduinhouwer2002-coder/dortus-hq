@@ -83,7 +83,38 @@ MPFB_DEFAULT_NO_TOES = ('breast.L', 'breast.R', 'clavicle.L', 'clavicle.R', 'eye
 MPFB_OPENPOSE = ('LAnkle', 'LBigToe', 'LEar', 'LElbow', 'LEye', 'LHeel', 'LHip', 'LKnee', 'LShoulder', 'LSmallToe',
     'LWrist', 'MidHip', 'Neck', 'RAnkle', 'RBigToe', 'REar', 'RElbow', 'REye', 'RHeel', 'RHip', 'RKnee', 'RShoulder',
     'RSmallToe', 'RWrist')
+# 8 dec (voorraad Bram): VRChat-avatars. CATS na "Fix Model" (namen uit tools/armature_bones.py van CATS; "Left shoulder"
+# is daar het sleutelbeen, "Left arm" de bovenarm, "Left leg 2" een tweede dijbot) en Unity-humanoid (HumanBodyBones,
+# ook in kleine beginletter zoals VRM ze schrijft).
+CATS = (('Hips', 'Spine', 'Chest', 'Upper Chest', 'Neck', 'Head', 'Eye_L', 'Eye_R')
+        + tuple(f"{k} {w}" for k in ("Left", "Right")
+                for w in ("shoulder", "arm", "elbow", "wrist", "leg", "leg 2", "knee", "ankle", "toe"))
+        + tuple(f"{v}{i}_{k}" for k in "LR" for i in (1, 2, 3)
+                for v in ("IndexFinger", "MiddleFinger", "RingFinger", "LittleFinger")) + ('Thumb0_L', 'Thumb0_R'))
+UNITY = (('Hips', 'Spine', 'Chest', 'UpperChest', 'Neck', 'Head', 'Jaw')
+         + tuple(k + w for k in ("Left", "Right")
+                 for w in ("UpperLeg", "LowerLeg", "Foot", "Toes", "Shoulder", "UpperArm", "LowerArm", "Hand", "Eye",
+                           "ThumbProximal", "IndexIntermediate", "LittleDistal")))
+VRM = tuple(n[0].lower() + n[1:] for n in UNITY)
+
+
+def _negen(hip, knee, shoulder, elbow, neck):
+    uit = {}
+    for k in ("Left", "Right"):
+        for maak, w in ((hip, "hip"), (knee, "knee"), (shoulder, "shoulder"), (elbow, "elbow")):
+            uit[maak(k)] = f"{k} {w}"
+    uit[neck] = "Neck"
+    return uit
+
+
 HELE_SKELETTEN = [
+    ("CATS (VRChat)", CATS, _negen(lambda k: f"{k} leg", lambda k: f"{k} knee", lambda k: f"{k} arm",
+                                   lambda k: f"{k} elbow", "Neck")),
+    ("Unity humanoid", UNITY, _negen(lambda k: k + "UpperLeg", lambda k: k + "LowerLeg", lambda k: k + "UpperArm",
+                                     lambda k: k + "LowerArm", "Neck")),
+    ("VRM humanoid", VRM, _negen(lambda k: k.lower() + "UpperLeg", lambda k: k.lower() + "LowerLeg",
+                                 lambda k: k.lower() + "UpperArm", lambda k: k.lower() + "LowerArm", "neck")),
+
     ("MPFB Default (no toes)", MPFB_DEFAULT_NO_TOES,
      {"upperarm01.L": "Left shoulder", "upperarm01.R": "Right shoulder", "lowerarm01.L": "Left elbow",
       "lowerarm01.R": "Right elbow", "upperleg01.L": "Left hip", "upperleg01.R": "Right hip",

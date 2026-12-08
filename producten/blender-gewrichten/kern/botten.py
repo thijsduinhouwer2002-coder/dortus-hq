@@ -284,16 +284,25 @@ def buig_naar(m, voor):
     return beste
 
 
-def cursor_matrix(bot_m, kind_koppen, kant=1):
+def cursor_matrix(bot_m, kind_koppen, kant=1, omgekeerd=False, precies=False):
     """Assenkruis van het gewricht: oorsprong op de botkop, X = scharnieras, Y = buigkant, Z = lidas (rechtshandig).
     Draaien om +X van het bot brengt de staart naar +Z, dus bij kant +1 is de buigkant +Z en de as -X.
-    Staat het bot scheef op de lijn naar zijn kind (VRoid-import), dan wordt die lijn de lidas."""
+    Staat het bot scheef op de lijn naar zijn kind (VRoid-import), dan wordt die lijn de lidas.
+    omgekeerd=True (kogels, 8 dec, VRChat-FBX met elk bot omhoog): wijst het bot van zijn kind af (boven SCHEEF_MAX),
+    dan een halve slag om de X-as van het bot. precies=True (terugval voor een kogel die mislukte): ook een klein
+    verschil weg, lidas precies naar het kind. Gelijk aan click_joints/betaald/rig.py."""
     bot_m = np.asarray(bot_m, dtype=float)
     bx, by, bz = (_eenheid(bot_m[:3, i]) for i in range(3))
     d = naar_kind(bot_m[:3, 3], kind_koppen)
     if d is not None:
         hoek = math.degrees(_hoek(by, d))
-        if SCHEEF_MIN <= hoek <= SCHEEF_MAX:
+        if omgekeerd and hoek > SCHEEF_MAX:
+            by, bz = -by, -bz
+            hoek = math.degrees(_hoek(by, d))
+        if precies and 0.5 < hoek < SCHEEF_MIN:
+            bx, bz = _eenheid(_draai(by, d, bx)), _eenheid(_draai(by, d, bz))
+            by = d
+        elif SCHEEF_MIN <= hoek <= SCHEEF_MAX:
             bx, bz = _eenheid(_draai(by, d, bx)), _eenheid(_draai(by, d, bz))
             by = d
     h, buig = (-bx, bz) if kant == 1 else (bx, -bz)

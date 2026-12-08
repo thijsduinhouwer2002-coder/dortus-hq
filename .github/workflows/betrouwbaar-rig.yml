@@ -163,6 +163,10 @@ jobs:
           SCRIPT=toetsen_mens.py ARGS="$OBJ" draai mens_herkans CJ_HERKANS=1
           SCRIPT=toetsen_mens.py ARGS="$OBJ" draai mens_verlies CJ_HERKANS=3
           SCRIPT=toetsen_mens.py ARGS="$OBJ" draai mens_arp CJ_RIG_NAMEN=arp
+          # 8 dec (#1152): VRChat-avatars, CATS- en Unity-namen, ook met elk bot recht omhoog (FBX zonder botrichting)
+          SCRIPT=toetsen_mens.py ARGS="$OBJ" draai mens_cats CJ_RIG_NAMEN=cats
+          SCRIPT=toetsen_mens.py ARGS="$OBJ" draai mens_cats_fbx CJ_RIG_NAMEN=cats CJ_RIG_FBX=1
+          SCRIPT=toetsen_mens.py ARGS="$OBJ" draai mens_unity_fbx CJ_RIG_NAMEN=unity CJ_RIG_FBX=1
           SCRIPT=toetsen_zwaai.py ARGS="$OBJ" draai zwaai
           echo $fout > /tmp/uit/FOUT.txt
           # Onderzoek (geen eis): meetregels per snede op de Meshy-figuren van toetsen_meshy_rig.
