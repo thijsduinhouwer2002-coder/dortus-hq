@@ -412,3 +412,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 15:19 hoofdchat: affiliate-mail E2 aan Pushing Plastic verstuurd (Daan nakeuring ja #1219, adres van zijn Linktree), code SPPUSHPLASTIC (curl percents 100 GEZIEN), Verzonden GEZIEN.
 - 8 dec 15:19 hoofdchat: partnermail P3 aan JLC3DP verstuurd naar het supportadres van hun contactpagina (Daan ja #1222), geen code, Verzonden GEZIEN. Dag-mails: 13.
 - 8 dec 15:19 hoofdchat: P2 (STL Smith) en P6 (Punished Props) zijn formulieren met naam en adres van Thijs: eerst zijn ja op formulieren invullen. P1 nee, P4 en P5 wachten op fix en nakeuring.
+- 8 dec 15:45 hoofdchat: dortus webtool-spiegel samengevoegd (3fea4d3, Lotte nakeuring ja #1221), /tools/mirror/ live-check volgende ronde.
