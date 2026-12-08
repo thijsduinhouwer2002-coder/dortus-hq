@@ -40,3 +40,14 @@ Samen ±1 uur voor Thijs, in één keer te doen. De hoofdchat opent in Chrome de
 
 ## Mail vanaf thijs@dortus.com (hoofdchat, 24 nov 2026)
 thijs@dortus.com is een Google Workspace-account (MX van dortus.com wijst naar Google, GEZIEN 24 nov). Het staat als apart Google-account in de Chrome van de werklaptop (privé-profiel), naast de privé-accounts; in de accountkiezer heet het "Thijs (Dortus)". Versturen alleen door de hoofdchat, alleen na een ja van Thijs op de tekst. Werkwijze die werkt: opstel-link `mail.google.com/mail/u/<nummer van het Dortus-account>/?view=cm&fs=1&to=...&su=...&body=...`, bijlagen met file_upload op de verborgen bestandsinvoer, controleren in Verzonden. Het ImprovMX-bericht "Removing dortus.com" is onschuldig: mail loopt via Google, niet via ImprovMX.
+
+## Inlogstand Chrome HP (hoofdchat, 9 dec 00:05; login zit in Chrome, niet in een tabblad)
+| Site | Stand | Account |
+|---|---|---|
+| Gumroad, Superhive, itch.io, BOOTH, Printables, BlenderArtists, YouTube Studio, Discord | ingelogd | zoals eerder |
+| Thingiverse | ingelogd via Google | het privé-Google-account van Thijs (daar staan de modellen). Per ongeluk ook een leeg account op het zakelijke Dortus-adres aangemaakt: niet gebruiken, mag weg |
+| JLC3DP | ingelogd via Google (nieuw, 9 dec) | zakelijk Dortus-adres |
+| Cults3D | NIET: Cloudflare-botcontrole, mag de hoofdchat niet invullen | Thijs |
+| extensions.blender.org | NIET: Blender ID met wachtwoord | Thijs |
+| Reddit | NIET: Chrome blokkeert reddit.com voor de hoofdchat | Thijs plaatst zelf |
+Regel: nieuwe sites aanmelden met "Inloggen met Google" (zakelijk Dortus-adres). Nooit een wachtwoord, code of captcha invullen.
