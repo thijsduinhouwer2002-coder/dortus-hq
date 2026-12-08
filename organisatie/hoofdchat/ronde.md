@@ -23,7 +23,7 @@ Elk antwoord wordt een opdracht voor een kapitein, niet een notitie.
 - meters/stand.md (dagelijks), zoekplek per winkel per term (kapitein Vindbaarheid bouwt en draait die meting).
 
 ## 5. Grenzen
-Geld alleen na ja Thijs. Hooguit ±8 lokale agents tegelijk (geheugen HP); Blender en Chromium niet bij meer dan 2 tegelijk. Keuren in dezelfde run. Harde regels CLAUDE.md gaan voor alles.
+Geld alleen na ja Thijs. Geheugen HP is de grens (8 dec 23:30: 0,1 GB vrij met 5 kapiteins plus werkers): hooguit 1 Blender en 1 headless Chromium tegelijk op de HP, hooguit 2 werkers per kapitein; check vrij geheugen elke ronde (PowerShell Win32_OperatingSystem). Volgende stap: kapiteins naar de cloud (Claude Code Remote/geplande cloud-agents), dan telt het geheugen van de HP niet meer. Keuren in dezelfde run. Harde regels CLAUDE.md gaan voor alles.
 
 ## 6. Aan Thijs
 Alleen echte vooruitgang (verkoop, review, plek omhoog, product live) of een vraag die alleen hij kan beantwoorden. Dagrapport 21:30.
