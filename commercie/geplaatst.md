@@ -394,3 +394,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 06:41 hoofdchat: **scharnierdoos dortus.com/tools/hinge-box/** plus kaart op /tools/, en **mailvak** na download in de knipper (Kit-formulier, privacy.html bijgewerkt) live (dortus main b91bbb8, Lotte ja #1173). curl 200 GEZIEN op hinge-box, tools, split, privacy; mailvaktekst in app.js GEZIEN.
 - 8 dec 07:13 hoofdchat: account Dortus op AlternativeTo aangemaakt (Google, thijs@dortus.com, ja Thijs 06:52); vermelding knipper volgt na mailbevestiging.
 - 8 dec 07:21 hoofdchat: BOOTH Click Cuts hoofdbeeld = zwaard-vierkant met Japanse kop (Daan #1160, blinde test geslaagd); curl booth json GEZIEN eerste beeld nieuw, 8 beelden.
+- 8 dec 07:40 hoofdchat: antwoord aan Donslife (YouTube 89K) verstuurd met gratis Click Cuts-link (outreach-code, utm_source=donslife), ja Thijs in de chat; Gmail 'Bericht gestuurd' GEZIEN. Dag-mails: 4.
