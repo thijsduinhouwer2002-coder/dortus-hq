@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261208T224845",
+   "namespace": "dortus",
+   "value": "scharnierklacht: eerst meten in headless Blender voor je repareert; het bleek ontwerp (draaipunt ACHTER), geen fout",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1796770125199,
+   "updatedAt": 1796770125199
+  }
+ ]
+}
