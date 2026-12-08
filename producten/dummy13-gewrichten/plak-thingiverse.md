@@ -20,7 +20,7 @@ Print at 100% scale, same settings as the original frame parts (0.15 mm layers, 
 
 Want joints like these in your own figure? Click Joints for Blender is free: it puts ball joints and pin joints into your own model, one at a time: https://dortus.com/click-joints/?utm_source=thingiverse&utm_medium=dummy13
 
-Click Joints Pro ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=thingiverse&utm_medium=dummy13&utm_campaign=pro
+Click Joints Pro ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders. A joint that does not fit is skipped, and the list tells you why. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=thingiverse&utm_medium=dummy13&utm_campaign=pro
 
 **Credit:** remix of Dummy 13 by soozafone. Dummy 13 Version 1.0 © 2024 by Gabriel Rosiak (soozafone, Lucky 13 Toys) is licensed under CC BY 4.0. Original: https://www.printables.com/model/981111-dummy-13-version-10. Changes: inner joint surfaces moved inward by 0.05 to 0.15 mm, grip dots added. This remix is also CC BY 4.0.
 

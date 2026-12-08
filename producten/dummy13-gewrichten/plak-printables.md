@@ -63,7 +63,7 @@ Exactly like the original parts. Follow soozafone's assembly guide on the origin
 
 Click Joints for Blender is free. It puts ball joints and pin joints into your own model, one at a time, and gives you print-ready parts: https://dortus.com/click-joints/?utm_source=printables&utm_medium=dummy13
 
-Click Joints Pro ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck. Its Fit test strip tells you which gap fits your printer. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=printables&utm_medium=dummy13&utm_campaign=pro
+Click Joints Pro ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders. A joint that does not fit is skipped, and the list tells you why. Its Fit test strip tells you which gap fits your printer. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=printables&utm_medium=dummy13&utm_campaign=pro
 
 **Credit and license**
 

@@ -88,7 +88,7 @@ Tips: designed without overhangs, so no supports. The ball may sit lightly on th
 
 Want joints like these in your own figure? **Click Joints for Blender** is free: it puts ball joints and pin joints into your own model, one at a time, and gives you print-ready parts: https://dortus.com/click-joints/?utm_source=makerworld&utm_medium=generator
 
-**Click Joints Pro** ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=makerworld&utm_medium=generator&utm_campaign=pro
+**Click Joints Pro** ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders. A joint that does not fit is skipped, and the list tells you why. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=makerworld&utm_medium=generator&utm_campaign=pro
 
 **Tags:** articulated, poseable, ball joint, hinge, print in place, flexi, action figure, joint, clearance test, tolerance test, customizable, parametric, generator, figure
 
