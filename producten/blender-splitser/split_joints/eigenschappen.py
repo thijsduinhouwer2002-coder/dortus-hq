@@ -65,8 +65,8 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
         "does not fit", default=True)
     naven: BoolProperty(
         name="Thin walls: add inner bosses", description="Where a wall is too thin for a pin (a helmet or armor "
-        "shell of 2 to 6 mm), add a small boss on the inside of the wall at the cut, with the pin hole in it. "
-        "The outside stays as it is", default=True)
+        "shell of 2 or 3 mm), add a small boss on the inside of the wall at the cut, with the pin hole in it. "
+        "Pins only, not magnets. The outside stays as it is", default=True)
     pen_lengte_mm: FloatProperty(
         name="Pin length (mm)", description="Total length of a pin. Each hole is half this deep plus 0.3 mm",
         default=12.0, min=4.0, max=60.0, step=50, precision=1)

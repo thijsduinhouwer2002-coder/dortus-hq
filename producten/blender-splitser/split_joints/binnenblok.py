@@ -197,10 +197,19 @@ def vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
     eerste["naven"] = naven
     eerste["pennen"] = [(float(q[ua]), float(q[va]), d) for q, _rb, _lb in naven]
     eerste["d_pen"] = len(naven) == 1
-    eerste["melding"] = vt("{}: wall too thin, too small for a pin in the wall: {} pins in inner bosses", naam,
+    eerste["melding"] = vt("{}: thin wall: {} pins in inner bosses", naam,
                            len(naven))
     for e in leeg[1:]:
         e["melding"] = None
+
+
+INFO_SLEUTEL = "pins in inner bosses"
+
+
+def is_info(regel):
+    """True for the line that says bosses were placed: good news, not a note that asks for something."""
+    from .vertaal import t as vt
+    return INFO_SLEUTEL in regel or vt("{}: thin wall: {} pins in inner bosses").split("{}")[-1] in regel
 
 
 def naven_uit(gaten):

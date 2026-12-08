@@ -454,9 +454,10 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                 tekst += t(" ({} in inner bosses)", len(naven))
         scene["sj_naven"] = len(naven)
         tekst += t(", {} need attention", rood) if rood else t(", all fit")
-        if meldingen:
-            tekst += t(". {} notes in the panel", len(meldingen))
-        self.report({"WARNING"} if rood or meldingen else {"INFO"}, tekst)
+        noten = [r for r in dict.fromkeys(meldingen) if not binnenblok.is_info(r)]  # bosses placed: info, no note
+        if noten:
+            tekst += t(". {} notes in the panel", len(noten))
+        self.report({"WARNING"} if rood or noten else {"INFO"}, tekst)
         return {"FINISHED"}
 
     def _zonder_naven(self, context, fout):

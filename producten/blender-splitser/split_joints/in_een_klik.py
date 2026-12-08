@@ -158,7 +158,8 @@ def uitslag_tekst(scene):
 def noten_regel(meldingen, meer_open):
     """Line for the result box when Split left notes (glue this joint, ...) and More settings is closed, so the
     buyer knows they are there (keuring winkeltekst K1: the notes hid under the closed More settings)."""
-    n = len([r for r in (meldingen or "").split("\n") if r.strip()])
+    from .binnenblok import is_info
+    n = len([r for r in (meldingen or "").split("\n") if r.strip() and not is_info(r)])
     if n == 0 or meer_open:
         return None
     return t("{} notes: see More settings" if n != 1 else "{} note: see More settings", n)
