@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T015620",
+   "namespace": "dortus",
+   "value": "Playwright recordVideo met deviceScaleFactor 2 en size 1080x1920 zet de pagina van 540x960 linksboven in een grijs vlak (geen scherpere opname); uitsnijden met crop=420:747:40:140 geeft wel een leesbare inzoom. maak_helm met voxels 0,7 mm loopt vast op 8 GB, 0,9 mm lukt in 37 s.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796694980649,
+   "updatedAt": 1796694980649
+  }
+ ]
+}
