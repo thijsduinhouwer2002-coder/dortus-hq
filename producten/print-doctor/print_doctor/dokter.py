@@ -206,3 +206,85 @@ def draai_naar_beneden(n):
     v = np.cross(n, [0.0, 0.0, -1.0])
     k = np.array([[0.0, -v[2], v[1]], [v[2], 0.0, -v[0]], [-v[1], v[0], 0.0]])
     return np.eye(3) + k + k @ k / (1.0 + c)
+
+
+DIKTE_ROOD = (0.90, 0.12, 0.10, 1.0)    # thinner than the limit: will likely break or not print
+DIKTE_ORANJE = (1.00, 0.55, 0.10, 1.0)  # thinner than twice the limit: weak, check it
+DIKTE_GRIJS = (0.80, 0.80, 0.80, 1.0)   # thick enough
+
+
+def _meetpunten(f):
+    """Center of face f plus a point 60 % of the way to each corner (at most 4), like the Toolbox samples."""
+    c = f.calc_center_median()
+    pts = [c]
+    hoeken = list(f.verts)
+    if len(hoeken) > 4:  # n-gon (cylinder cap): four corners spread around
+        hoeken = [hoeken[i * len(hoeken) // 4] for i in range(4)]
+    pts += [c.lerp(v.co, 0.6) for v in hoeken]
+    return pts
+
+
+def _straal(boom, start, richting, ver, eigen, eps):
+    """Distance along a ray from inside the model to the inside of the far wall, or None. Hits on face eigen
+    (a bent quad can hit itself) are passed. Hits on a face that looks toward the ray are a part crossing
+    through, not a wall: None. Returns (distance, hit point, hit normal) or None."""
+    gelopen = 0.0
+    for _ in range(4):
+        hit, hn, idx, d = boom.ray_cast(start, richting, ver - gelopen)
+        if hit is None:
+            return None
+        if idx == eigen:
+            start, gelopen = hit + richting * eps, gelopen + d + eps
+            continue
+        if hn.dot(richting) > 0.0:
+            return gelopen + d, hit, hn
+        return None
+    return None
+
+
+def wanddikte(me, mm_per_eenheid=1.0, grens_mm=0.8):
+    """Wall thickness per face in mm, from samples on each face (center and toward the corners).
+    Per sample: a ray goes inward (against the normal) to the inside of the far wall, and a second ray comes
+    back straight from that wall; the shorter one is the thickness (one ray alone reads a tilted far wall too
+    thick). The second smallest sample counts: a thin spot is seen even
+    when it covers only part of the face, and one odd sample does not decide. Looks no further than 2 x grens_mm: thicker faces get inf. Returns a list, one float per face."""
+    from mathutils.bvhtree import BVHTree
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    try:
+        bm.normal_update()
+        bm.faces.ensure_lookup_table()
+        if not bm.faces:
+            return []
+        boom = BVHTree.FromBMesh(bm)
+        ver = 2.0 * grens_mm / mm_per_eenheid
+        eps = max(_diagonaal(bm.verts) * 1e-6, 1e-9)
+        uit = []
+        for f in bm.faces:
+            n = f.normal
+            if n.length < 0.5:  # face without area
+                uit.append(float("inf"))
+                continue
+            richting = -n
+            maten = []
+            for p in _meetpunten(f):
+                heen = _straal(boom, p + richting * eps, richting, ver, f.index, eps)
+                if heen is None:
+                    maten.append(float("inf"))
+                    continue
+                d, hit, hn = heen
+                # and back, straight from the far wall: a tilted far wall reads too thick one way only
+                terug = _straal(boom, hit - hn * eps, -hn, ver, -1, eps)
+                if terug is not None:
+                    d = min(d, terug[0] + eps)
+                maten.append((d + eps) * mm_per_eenheid)
+            maten.sort()
+            uit.append(maten[min(1, len(maten) - 1)])  # second smallest: one odd sample does not decide
+        return uit
+    finally:
+        bm.free()
+
+
+def dikte_kleuren(dikte, grens_mm=0.8):
+    """Colour per face: red under the limit, orange under twice the limit, grey otherwise."""
+    return [DIKTE_ROOD if d < grens_mm else DIKTE_ORANJE if d < 2.0 * grens_mm else DIKTE_GRIJS for d in dikte]

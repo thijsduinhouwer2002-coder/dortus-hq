@@ -167,6 +167,153 @@ bpy.context.view_layer.update()
 zs = [(ob.matrix_world @ v.co).z for v in ob.data.vertices]
 toets("lay flat bol: op het bed", abs(min(zs)) < 1e-4)
 
+# 9 tot 13. Thin walls: plaat 0,5 mm rood, plaat 1,2 mm oranje, blok 10 mm niets, holle bol, schaal telt mee
+
+
+def blok(sx, sy, sz):
+    def maak(bm):
+        bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=(sx, sy, sz), verts=bm.verts)
+    return maak
+
+
+def rood_vlakken(ob):
+    laag = ob.data.color_attributes["Print Doctor walls"]
+    return sum(1 for p in ob.data.polygons if laag.data[p.loop_start].color[0] > 0.85 and laag.data[p.loop_start].color[1] < 0.3)
+
+
+bpy.context.scene.pd_min_wall = 0.8
+leeg()
+ob = nieuw("plaat05", blok(20.0, 20.0, 0.5))
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+toets("thin walls plaat 0,5 mm: boven en onder rood", d["dun"] == 2 and abs(d["dunst"] - 0.5) < 0.01 and rood_vlakken(ob) == 2, str(d))
+toets("thin walls: kleurlaag actief", ob.data.color_attributes.active_color.name == "Print Doctor walls")
+bpy.ops.print_doctor.clear_walls()
+toets("clear colours: laag en uitslag weg", "Print Doctor walls" not in ob.data.color_attributes and "pd_dikte" not in ob)
+
+leeg()
+ob = nieuw("plaat12", blok(20.0, 20.0, 1.2))
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+toets("thin walls plaat 1,2 mm: niets rood, 2 oranje", d["dun"] == 0 and d["zwak"] == 2 and rood_vlakken(ob) == 0, str(d))
+
+leeg()
+ob = nieuw("blok10", blok(10.0, 10.0, 10.0))
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+toets("thin walls blok 10 mm: niets dun", d["dun"] == 0 and d["zwak"] == 0 and d["dunst"] < 0, str(d))
+
+
+def holle_bol(wand):
+    def maak(bm):
+        bmesh.ops.create_icosphere(bm, subdivisions=3, radius=10.0)
+        binnen = bmesh.new()
+        bmesh.ops.create_icosphere(binnen, subdivisions=3, radius=10.0 - wand)
+        bmesh.ops.reverse_faces(binnen, faces=binnen.faces)
+        me = bpy.data.meshes.new("tmp")
+        binnen.to_mesh(me)
+        binnen.free()
+        bm.from_mesh(me)
+        bpy.data.meshes.remove(me)
+    return maak
+
+
+leeg()
+ob = nieuw("hol06", holle_bol(0.6))
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+n = len(ob.data.polygons)
+toets("thin walls holle bol wand 0,6 mm: bijna alles rood", d["dun"] > 0.9 * n and 0.4 < d["dunst"] < 0.8, "{} van {}, dunst {:.2f}".format(d["dun"], n, d["dunst"]))
+leeg()
+ob = nieuw("hol3", holle_bol(3.0))
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+toets("thin walls holle bol wand 3 mm: niets dun", d["dun"] == 0 and d["zwak"] == 0, str(d))
+
+leeg()
+ob = nieuw("geschaald", blok(20.0, 20.0, 2.0))
+ob.scale = (1.0, 1.0, 0.25)  # 2 x 0,25 = 0,5 mm echt
+bpy.context.view_layer.update()
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+toets("thin walls: schaal van het object telt mee (0,5 mm)", d["dun"] == 2 and abs(d["dunst"] - 0.5) < 0.01, str(d))
+
+leeg()
+ob = nieuw("schijf", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=10.0, radius2=10.0, depth=0.5))
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+toets("thin walls schijf met n-hoek-doppen: doppen rood", d["dun"] >= 2 and abs(d["dunst"] - 0.5) < 0.01, str(d))
+
+# Suzanne als schaal van 0,6 mm: scheve quads en schuine binnenwand (een straal alleen leest die te dik)
+leeg()
+bpy.ops.mesh.primitive_monkey_add(size=40)
+ob = bpy.context.active_object
+n0 = len(ob.data.polygons)
+m = ob.modifiers.new("s", "SOLIDIFY")
+m.thickness, m.offset, m.use_even_offset = 0.6, -1.0, True
+bpy.ops.object.modifier_apply(modifier="s")
+bpy.ops.print_doctor.thin_walls()
+laag = ob.data.color_attributes["Print Doctor walls"]
+buiten_rood = sum(1 for p in ob.data.polygons[:n0] if laag.data[p.loop_start].color[1] < 0.3)
+toets("thin walls Suzanne-schaal 0,6 mm: 90% van de buitenkant rood", buiten_rood >= 0.9 * n0, "{} van {}".format(buiten_rood, n0))
+
+# Paneel tekenen met een nep-layout: elke knop, elk veld en elk icoon moet bestaan (in 4.2 en 5.3)
+ICONEN = {i.identifier for i in bpy.types.UILayout.bl_rna.functions["operator"].parameters["icon"].enum_items}
+regels = []
+
+
+class Nep:
+    def __init__(self):
+        self.fout = []
+
+    def _icoon(self, kw):
+        if kw.get("icon", "NONE") not in ICONEN:
+            regels.append("icoon " + kw["icon"])
+
+    def operator(self, idname, **kw):
+        self._icoon(kw)
+        mod, naam = idname.split(".")
+        if not hasattr(getattr(bpy.ops, mod), naam):
+            regels.append("knop " + idname)
+        regels.append(idname)
+        return self
+
+    def prop(self, data, naam, **kw):
+        self._icoon(kw)
+        if not hasattr(data, naam):
+            regels.append("veld " + naam)
+        regels.append("veld:" + naam)
+
+    def label(self, text="", **kw):
+        self._icoon(kw)
+        regels.append(text)
+
+    def row(self, **kw):
+        return self
+
+    def box(self):
+        return self
+
+
+class NepPaneel:
+    layout = Nep()
+
+
+print_doctor.PRINTDOCTOR_PT_paneel.draw(NepPaneel(), bpy.context)
+toets("paneel: Thin walls, Min.-veld en uitslag met Clear colours", "print_doctor.thin_walls" in regels and "veld:pd_min_wall" in regels
+      and "print_doctor.clear_walls" in regels and any("faces under 0.80 mm" in r for r in regels), str(regels[:12]))
+toets("paneel: alle knoppen, velden en iconen bestaan", not [r for r in regels if r.split(" ")[0] in ("icoon", "knop", "veld")],
+      str([r for r in regels if r.split(" ")[0] in ("icoon", "knop", "veld")]))
+
+bpy.context.scene.unit_settings.scale_length = 1.0  # model in meter: 0,0005 m = 0,5 mm
+leeg()
+ob = nieuw("meter", blok(0.02, 0.02, 0.0005))
+bpy.ops.print_doctor.thin_walls()
+d = dict(ob["pd_dikte"])
+toets("thin walls in een meterscene: 0,5 mm rood", d["dun"] == 2 and abs(d["dunst"] - 0.5) < 0.01, str(d))
+bpy.context.scene.unit_settings.scale_length = 0.001
+
 print_doctor.unregister()
 print("KLAAR: {} FOUT".format(fouten))
 sys.exit(1 if fouten else 0)

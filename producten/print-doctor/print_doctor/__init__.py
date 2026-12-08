@@ -140,6 +140,111 @@ class PRINTDOCTOR_OT_lay_flat(bpy.types.Operator):
         return {"FINISHED"}
 
 
+KLEURLAAG = "Print Doctor walls"
+
+
+def _zet_weergave(context, aan):
+    """Solid view shows the colour layer (aan) or goes back to what it was."""
+    sc = context.scene
+    scherm = context.screen or (context.window.screen if context.window else None)
+    for area in (scherm.areas if scherm else []):
+        if area.type != "VIEW_3D":
+            continue
+        for sp in area.spaces:
+            if sp.type != "VIEW_3D":
+                continue
+            sh = sp.shading
+            if aan:
+                if sh.color_type != "VERTEX":
+                    sc["pd_oude_kleur"] = sh.color_type
+                if sh.type != "SOLID":
+                    sc["pd_oude_type"] = sh.type
+                    sh.type = "SOLID"
+                sh.color_type = "VERTEX"
+            elif sh.color_type == "VERTEX":
+                sh.color_type = sc.get("pd_oude_kleur", "MATERIAL")
+                if "pd_oude_type" in sc:
+                    sh.type = sc["pd_oude_type"]
+    if not aan:
+        for sleutel in ("pd_oude_kleur", "pd_oude_type"):
+            if sleutel in sc:
+                del sc[sleutel]
+
+
+def _maat(mm):
+    return "under 0.05 mm" if mm < 0.05 else "{:.2f} mm".format(mm)
+
+
+class PRINTDOCTOR_OT_thin_walls(bpy.types.Operator):
+    bl_idname = "print_doctor.thin_walls"
+    bl_label = "Thin walls"
+    bl_description = ("Colour the model by wall thickness: red is thinner than Min. wall, orange is thinner than "
+                      "twice Min. wall. Measured from each face straight inward")
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        return (context.active_object is not None and context.active_object.type == "MESH"
+                and context.mode == "OBJECT")
+
+    def execute(self, context):
+        ob = context.active_object
+        grens = context.scene.pd_min_wall
+        if ob.data.users > 1:
+            ob.data = ob.data.copy()  # never colour other objects that share this mesh
+        me = ob.data.copy()
+        me.transform(ob.matrix_world)
+        try:
+            dikte = dokter.wanddikte(me, mm_per_eenheid(context.scene), grens)
+        finally:
+            bpy.data.meshes.remove(me)
+        kleuren = dokter.dikte_kleuren(dikte, grens)
+        laag = ob.data.color_attributes.get(KLEURLAAG)
+        if laag is None:
+            laag = ob.data.color_attributes.new(KLEURLAAG, "BYTE_COLOR", "CORNER")
+        hoek_kleur = np.empty((len(ob.data.loops), 4), dtype=np.float32)
+        for poly, kl in zip(ob.data.polygons, kleuren):
+            hoek_kleur[poly.loop_start:poly.loop_start + poly.loop_total] = kl
+        laag.data.foreach_set("color", hoek_kleur.ravel())
+        ob.data.color_attributes.active_color = laag
+        ob.data.update()
+        _zet_weergave(context, True)
+        dun = [d for d in dikte if d < grens]
+        zwak = [d for d in dikte if grens <= d < 2.0 * grens]
+        ob["pd_dikte"] = {"grens": grens, "dun": len(dun), "zwak": len(zwak),
+                          "dunst": min(dikte) if dikte and min(dikte) < 2.0 * grens else -1.0}
+        extra = " (measured without modifiers)" if any(m.show_viewport for m in ob.modifiers) else ""
+        if dun:
+            self.report({"WARNING"}, "{} faces thinner than {:.2f} mm, thinnest {} (red){}".format(
+                len(dun), grens, _maat(min(dun)), extra))
+        elif zwak:
+            self.report({"INFO"}, "Nothing under {:.2f} mm, {} faces under {:.2f} mm (orange){}".format(
+                grens, len(zwak), 2.0 * grens, extra))
+        else:
+            self.report({"INFO"}, "No walls thinner than {:.2f} mm{}".format(2.0 * grens, extra))
+        return {"FINISHED"}
+
+
+class PRINTDOCTOR_OT_clear_walls(bpy.types.Operator):
+    bl_idname = "print_doctor.clear_walls"
+    bl_label = "Clear colours"
+    bl_description = "Remove the wall thickness colours and go back to the normal view"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        ob = context.active_object
+        return ob is not None and ob.type == "MESH" and KLEURLAAG in ob.data.color_attributes
+
+    def execute(self, context):
+        ob = context.active_object
+        ob.data.color_attributes.remove(ob.data.color_attributes[KLEURLAAG])
+        if "pd_dikte" in ob:
+            del ob["pd_dikte"]
+        _zet_weergave(context, False)
+        return {"FINISHED"}
+
+
 class PRINTDOCTOR_PT_paneel(bpy.types.Panel):
     bl_label = "Print Doctor"
     bl_space_type = "VIEW_3D"
@@ -155,6 +260,20 @@ class PRINTDOCTOR_PT_paneel(bpy.types.Panel):
         lay.operator("print_doctor.check", icon="VIEWZOOM")
         lay.operator("print_doctor.fix", icon="MODIFIER")
         lay.operator("print_doctor.lay_flat", icon="TRIA_DOWN_BAR")
+        rij = lay.row(align=True)
+        rij.operator("print_doctor.thin_walls", icon="MOD_SOLIDIFY")
+        rij.prop(context.scene, "pd_min_wall", text="Min.")
+        d = ob.get("pd_dikte")
+        if d:
+            box = lay.box()
+            if d["dun"]:
+                box.label(text="{} faces under {:.2f} mm (red)".format(d["dun"], d["grens"]), icon="ERROR")
+                box.label(text="Thinnest: " + _maat(d["dunst"]))
+            elif d["zwak"]:
+                box.label(text="{} faces under {:.2f} mm (orange)".format(d["zwak"], 2 * d["grens"]), icon="INFO")
+            else:
+                box.label(text="No thin walls", icon="CHECKMARK")
+            box.operator("print_doctor.clear_walls", icon="X")
         u = ob.get("pd_uitslag")
         if not u:
             return
@@ -173,14 +292,19 @@ class PRINTDOCTOR_PT_paneel(bpy.types.Panel):
             box.label(text="Volume: {:.1f} cm3".format(u["volume_cm3"]))
 
 
-KLASSEN = (PRINTDOCTOR_OT_check, PRINTDOCTOR_OT_fix, PRINTDOCTOR_OT_lay_flat, PRINTDOCTOR_PT_paneel)
+KLASSEN = (PRINTDOCTOR_OT_check, PRINTDOCTOR_OT_fix, PRINTDOCTOR_OT_lay_flat, PRINTDOCTOR_OT_thin_walls,
+           PRINTDOCTOR_OT_clear_walls, PRINTDOCTOR_PT_paneel)
 
 
 def register():
     for k in KLASSEN:
         bpy.utils.register_class(k)
+    bpy.types.Scene.pd_min_wall = bpy.props.FloatProperty(
+        name="Min. wall (mm)", description="Walls thinner than this turn red. 0.8 mm is two lines of a 0.4 mm nozzle",
+        default=0.8, min=0.1, max=10.0, step=10, precision=2)
 
 
 def unregister():
+    del bpy.types.Scene.pd_min_wall
     for k in reversed(KLASSEN):
         bpy.utils.unregister_class(k)

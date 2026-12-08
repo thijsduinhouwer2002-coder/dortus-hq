@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261208T013749",
+   "namespace": "dortus",
+   "value": "Wanddikte meten in Blender: BVHTree.ray_cast langs -normaal plus een straal terug loodrecht vanaf de geraakte wand; een krimpend bolletje maakt bolle randen dun, een straal alleen leest schuine wanden te dik",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796693869934,
+   "updatedAt": 1796693869934
+  }
+ ]
+}
