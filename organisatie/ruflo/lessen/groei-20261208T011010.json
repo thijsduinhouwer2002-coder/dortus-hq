@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T011010",
+   "namespace": "dortus",
+   "value": "Smithsonian 3D (3d-api.si.edu) is met curl bereikbaar en heeft dichte scans in PLY, maar de licentie per model is niet na te kijken (collections.si.edu 403): neem voor zekere CC0 de Khronos glTF-Sample-Assets metadata.json. Spelmodellen die niet dicht zijn: voxels 1 mm + binary_dilation 3 + marching cubes + taubin 12 + pymeshfix na decimeren geeft een dicht STL dat de knipper slikt; de knipper draait soms een deel (flatTurn), dus terugzetten met 12 draaiingen proberen.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796692210058,
+   "updatedAt": 1796692210058
+  }
+ ]
+}
