@@ -1,5 +1,5 @@
-- Pro: galerijbeeld 'Reads your rig: VRoid, Mixamo, MPFB, MMD' met vier echte schermafbeeldingen van Figure from rig (alleen rigs die echt getest zijn, zie KAART).
-- Click Cuts: Japans vierkant hoofdbeeld cosplay-prop voor BOOTH (na het Engelse prop-beeld).
 - Gratis kit: vierkant beeld 'free, CC0, 10 parts, 9 joints' voor Printables en MakerWorld.
 - Kitdienst: Japans vierkant hoofdbeeld voor BOOTH ('Blenderなしでアバターをフィギュアに') uit de echte exploded.jpg van AvatarSample_D (proeven/932-kit), zodat Japanse bezoekers (de Japanse VRoid-Short bracht 24 bezoeken op één dag, stand 6 dec) ook een eigen beeld zien.
 - Pro: galerijbeeld 'Too thin? It tells you why' met de echte lijst overgeslagen gewrichten uit het paneel (E: rechterschouder, reden in klantentaal), eerlijk over 8 van 9; neemt de grootste twijfel van een avatarkoper weg.
+- Pro: galerijbeeld 'Reads your rig: VRoid, Mixamo, MPFB, MMD' met vier echte schermafbeeldingen van Figure from rig (alleen rigs die echt getest zijn, zie KAART). (Beeldmaker 8 dec, #1159: nu alleen VRoid echt getest op een echt model; Mixamo-figuur vraagt inloggen, MMD alleen een naamtoets. Eerst een vrij MMD- en Mixamo-achtig model met licentie vinden, anders het beeld alleen 'VRoid' maken.)
+- Click Cuts: Japanse versie van het BOOTH-tweede beeld (snijvlak 1-2 met pennen en gegraveerd nummer, uit ontwerp/cuts-galerij), zodat de Japanse BOOTH-pagina na het vierkant ook laat zien hoe de delen in elkaar gaan (Beeldmaker 8 dec: de BOOTH-galerij van Click Cuts is nu alleen Engels).

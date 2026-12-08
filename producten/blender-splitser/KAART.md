@@ -23,3 +23,4 @@
 - Renders met pip-bpy van een model in mm (scale_length 0.001): zet de clip_end van de camera hoog (100000), anders is het beeld zwart of half weg (voorbeeld-zwaard/render_zwaard.py).
 - Jinxxy lees je met curl: zoek via `/market/browse?search_query=<woord>` of `?tags=<tag>`; in de HTML staat `"cursor_count":N,"page_count":M` (treffers op pagina 1, pagina's van 36) en de lijst onder `"products":[` (#1051).
 - Webtool (7 dec): een nieuwe tool kan `meshToSTL` en `makeZip` uit `tools/split/knip.js` importeren; de CSP-hash van de importmap blijft gelijk als je het importmap-blok letterlijk kopieert.
+- Japanse tekst op een render (8 dec, #1159): Noto Sans CJK JP met `index=0` uit `/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc`; Japanse letters staan lager dan Bricolage, dus onder een kop van 2 regels ±1,4 x de lettermaat lucht in plaats van 1,2. Zwaardrender van cuts-prop opnieuw maken met pip-bpy duurt ±2,5 min op 2 kernen.

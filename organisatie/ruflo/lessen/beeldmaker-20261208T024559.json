@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-beeldmaker-20261208T024559",
+   "namespace": "dortus",
+   "value": "Japanse winkeltekst op een Blender-render: PIL met NotoSansCJK-Black.ttc index=0, regelafstand onder de kop 1,4 x lettermaat; de cuts-prop zwaardrender opnieuw met pip-bpy 5.3 kost 2,5 min",
+   "tags": [
+    "beeldmaker"
+   ],
+   "createdAt": 1796697959210,
+   "updatedAt": 1796697959210
+  }
+ ]
+}
