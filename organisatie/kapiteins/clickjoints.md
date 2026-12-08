@@ -1,6 +1,6 @@
 # Kapitein Click Joints: dossier
 
-Bijgewerkt: di 8 dec 2026 ±23:50 NL door kapitein Click Joints.
+Bijgewerkt: wo 9 dec 2026 ±00:30 NL door kapitein Click Joints.
 
 ## Meter
 Verkopen Click Joints Pro (alle winkels) en aantal reviews (alle winkels).
@@ -18,7 +18,8 @@ Wie Pro bekijkt, koopt niet omdat er geen bewijs is dat het in het echt werkt (g
 ## Wat loopt
 - Docs: dortus.com/click-joints/docs/ LIVE (merge 6d7bd7f door de hoofdchat, curl 200 GEZIEN 8 dec 23:55). Nog: link in de add-on.
 - Scharnier, uitslag 8 dec (Blender 4.2.23 headless, MakeHuman CC0 300 mm, Figure from rig, gekeurd: verklaring klopt): geen codefout. De eindstop haalt aan de buigkant een wig weg zo groot als de stand: ±6400 mm3 per knie, ±42% van een onderbeen (GEZIEN). Het draaipunt ligt bewust 0,15 x dikte van de buigkant af (`betaald/scharnier_vorm.py`, ACHTER); het volume groeit met het kwadraat van die afstand, dus dat is de grootste hefboom (draaipunt naar de buigkant: GOK 0,3 tot 0,55 x zo veel weg, niet getest). "Te ver naar achter" niet nagebootst (4,2 mm op een knie van 22 mm). Geen tak gepusht.
-- Open en mogelijk de echte fout: Place hinge (de weg van de koper) weigert op de gewone MakeHuman-mens bij knie en elleboog op 220, 300 en 600 mm met "Tight: too little limb past this joint to click". Eigen issue nodig.
+- Place hinge weigerde op een gewone mens ("too little limb past this joint"): FOUT, gerepareerd op tak `place-hinge-weigert` (8bb99c5, gekeurd ja, niet gemerged). Oorzaak: met View direction wees de lidas omhoog, dus mat hij de diepte langs het schuine onderbeen (9,3 mm, 17,8 nodig); nu probeert hij bij die weigering hetzelfde scharnier gespiegeld (`betaald/scharnier_om.py`). Na: knie geplaatst, 0 tot 135 graden (GEZIEN). Toets `e2e/toetsen_place_om.py` 1 FOUT voor, 0 na. Elleboog weigert nog ("overlap before they move"): eigen punt.
+- Proef ACHTER (Figure from rig, MakeHuman 300 mm, GEZIEN): knie 0,15 nu ±6400 mm3 weg, 0 geeft ±3000 en -0,15 geeft ±1900, bereik blijft 120; elleboog 0,15 ±2300 bij 140 graden, 0 en -0,15 kosten bereik (96). Voorstel: knie naar ACHTER 0, elleboog laten; eerst meer figuren en een wandcontrole voor negatieve ACHTER. Niet in de code (keurder eens).
 - Bewijsplan: `commercie/plaatsrij/2026-12-09-clickjoints.md` (3 wegen, plakklare teksten), gekeurd, moet-punten verwerkt; extra weg 4 (FabLab of bibliotheekprinter).
 - Bram is gemeld (berichten/bram.md) zodat hij niet dubbel werkt aan docs en scharnier.
 
@@ -27,5 +28,5 @@ Wie Pro bekijkt, koopt niet omdat er geen bewijs is dat het in het echt werkt (g
 
 ## Volgende 3 stappen
 1. Docs live (hoofdchat mergt `click-joints-docs`), dan link in de add-on ("Documentation" in het paneel, Pro en gratis) en de docs-link aan de koper (weg 1A van het bewijsplan).
-2. Scharnier: (a) weigering "too little limb" bij Place hinge op een gewone mens uitzoeken en repareren (weg van de koper); (b) proef draaipunt dichter bij de buigkant (ACHTER 0 en -0,15): volume, bereik, stop; (c) in de melding na een scharnier het weggehaalde volume en de tip "kleinere stand haalt minder weg". Niets naar de koper voor zijn weg is nagebootst; vraag om een zijbeeld.
+2. Scharnier: (a) tak `place-hinge-weigert` mergen en uitbrengen als Pro 1.2.19 (skill uitbrengen, ja van Daan of Thijs); (b) elleboog bij Place hinge; ACHTER 0 alleen voor de knie op 2 extra figuren meten met wandcontrole; (c) in de melding na een scharnier het weggehaalde volume en de tip "kleinere stand haalt minder weg". Niets naar de koper voor zijn weg is nagebootst; vraag om een zijbeeld.
 3. Bewijs: ja van Thijs voor de printdienst (weg 2) en echte offertes ophalen; lijst van 10 makers voor weg 3.
