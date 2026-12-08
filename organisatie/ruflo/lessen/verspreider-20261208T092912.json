@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T092912",
+   "namespace": "dortus",
+   "value": "knip.js: kleinste pen 3 mm vraagt snijvlak van ±5,8 mm (pen/2+0,2+1,2 per kant), dus dunne schalen (kopbases, helmen) krijgen geen pen; check dit voor je pennen belooft aan cosplay-makers. MakerWorld-API design-service geeft A1 Mini-uitleg in veld summary, niet details.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796722152854,
+   "updatedAt": 1796722152854
+  }
+ ]
+}
