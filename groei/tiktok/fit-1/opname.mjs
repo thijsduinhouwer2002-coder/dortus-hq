@@ -1,7 +1,7 @@
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
-// Will it fit Part 1: echte schermopname van de bedpasser (lokale kopie van de repo dortus, main) met de eigen ledenpop van 25 cm.
+// Will it fit Part 1: echte schermopname van de bedpasser (lokale kopie van de repo dortus, main) met de eigen ledenpop van 24 cm.
 import fs from 'fs'; import path from 'path';
-const ROOT = '/home/claude/dortus', MODEL = path.resolve(process.env.MODEL || 'pop-250mm.stl');
+const ROOT = '/home/claude/dortus', MODEL = path.resolve(process.env.MODEL || 'pop-240mm.stl');
 const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.stl':'model/stl', '.svg':'image/svg+xml', '.png':'image/png', '.woff2':'font/woff2' };
 fs.mkdirSync('rauw', { recursive: true });
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -52,7 +52,7 @@ const rijen = await page.$$eval('#list li', ls => ls.map(l => l.innerText.replac
 console.log(JSON.stringify(rijen, null, 1));
 fs.writeFileSync('rauw/rijen.json', JSON.stringify(rijen, null, 1));
 await page.waitForTimeout(600);
-for (const naam of ['Bambu Lab A1', 'Bambu Lab X1 / P1 series', 'Bambu Lab A1 mini']) {
+for (const naam of ['Bambu Lab A1', 'Prusa MK4', 'Bambu Lab A1 mini']) {
   const knop = page.locator('#list li button.st-link', { hasText: naam }).filter({ hasText: new RegExp('^' + naam.replace(/[/]/g, '\\/') + '$') });
   const b = await knop.first().boundingBox();
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 12 });

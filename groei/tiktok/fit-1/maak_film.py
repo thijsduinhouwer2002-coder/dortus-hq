@@ -1,4 +1,4 @@
-# Will it fit your printer? Part 1: eigen ledenpop 25 cm (CC0 Dortus, maak_pop.py), echte opname van de bedpasser dortus.com/tools/fit/ (opname.mjs).
+# Will it fit your printer? Part 1: eigen ledenpop 24 cm (versie 2) (CC0 Dortus, maak_pop.py), echte opname van de bedpasser dortus.com/tools/fit/ (opname.mjs).
 # Opening: het echte eindbeeld van de opname (A1 mini te groot, de lijst) met de vraag. Stil, 1080x1920, 30 bps, 15 s.
 import subprocess, json, os
 os.makedirs('tekst', exist_ok=True)
@@ -6,20 +6,21 @@ from PIL import Image, ImageDraw, ImageFont
 B = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'; S = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 t = dict(json.load(open('rauw/tijden.json')))
 HOOK = 1.5
-B1, B2 = t['start'] - 0.3, t['lijst-in-beeld'] + 0.2; DB = 3.0; SN1 = (B2 - B1) / DB      # model erin tot de lijst, in 3 s
-C1, C2 = B2, t['eind']; DC = 7.5; SN2 = (C2 - C1) / DC                                     # drie printers aanklikken
+B1, B2 = t['start'] - 0.3, t['lijst-in-beeld'] + 0.2; DB = 1.5; SN1 = (B2 - B1) / DB      # model erin tot de lijst, in 3 s
+C1, C2 = B2, t['eind']; DC = 9.0; SN2 = (C2 - C1) / DC                                     # drie printers aanklikken
 o = lambda x: HOOK + DB + (x - C1) / SN2
-def bord(txt, naam, y=1460, maat=70):
+# versie 2: ondertitel op de vloer van de kijker, zodat geen printerrij bedekt is (Daan #1218 C3)
+def bord(txt, naam, y=820, maat=64):
     im = Image.new('RGBA', (1080, 1920), (0,0,0,0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, maat)
     bb = d.multiline_textbbox((0,0), txt, font=f, align='center', spacing=12); w, h = bb[2]-bb[0], bb[3]-bb[1]
     x, yy = (1080-w)//2, y - h//2
     d.rectangle((0, yy-36, 1080, yy+h+46), fill=(19,33,58,250))
     d.multiline_text((x, yy-bb[1]), txt, font=f, fill='white', align='center', spacing=12); im.save(naam)
-subs = [("A 25 cm figure. One file.", HOOK, HOOK + DB),
+subs = [("A 24 cm figure. One file.", HOOK, HOOK + DB),
         ("Every printer, one list.", HOOK + DB, o(t['toon Bambu Lab A1'])),
-        ("Bambu A1: fits.", o(t['toon Bambu Lab A1']), o(t['toon Bambu Lab X1 / P1 series'])),
-        ("X1 / P1: fits when turned.", o(t['toon Bambu Lab X1 / P1 series']), o(t['toon Bambu Lab A1 mini'])),
-        ("A1 mini: too big.\nThe splitter makes 4 parts.", o(t['toon Bambu Lab A1 mini']), HOOK + DB + DC)]
+        ("Bambu A1: fits.", o(t['toon Bambu Lab A1']), o(t['toon Prusa MK4'])),
+        ("Prusa MK4: fits when turned.", o(t['toon Prusa MK4']), o(t['toon Bambu Lab A1 mini'])),
+        ("A1 mini: too big. 4 parts.", o(t['toon Bambu Lab A1 mini']), HOOK + DB + DC)]
 for i, s in enumerate(subs): bord(s[0], f'tekst/sub{i}.png')
 # opening: echt beeld uit de opname (A1 mini te groot) met de vraag en 'Free, in your browser'
 subprocess.run(['ffmpeg','-v','error','-y','-ss', f"{t['eind'] - 0.2:.2f}", '-i','rauw/opname.webm','-frames:v','1','-vf','crop=540:960:0:0,scale=1080:1920:flags=lanczos','tekst/hookbg.png'], check=True)
@@ -29,7 +30,7 @@ w, h = bb[2]-bb[0], bb[3]-bb[1]; x, y = (1080-w)//2, 58
 d.rounded_rectangle((x-30, y-26, x+w+30, y+h+34), 26, fill=(255,214,10,245))
 d.multiline_text((x, y-bb[1]), txt, font=f, fill=(19,33,58), align='center', spacing=10)
 g = ImageFont.truetype(B, 64); tx = "Free, in your browser"
-bb = d.textbbox((0,0), tx, font=g); w2, h2 = bb[2]-bb[0], bb[3]-bb[1]; cy = 1460
+bb = d.textbbox((0,0), tx, font=g); w2, h2 = bb[2]-bb[0], bb[3]-bb[1]; cy = 820
 d.rectangle((0, cy-h2//2-36, 1080, cy+h2//2+46), fill=(19,33,58,250)); d.text(((1080-w2)//2, cy-h2//2-bb[1]), tx, font=g, fill='white')
 im.save('tekst/hook.png')
 im = Image.new('RGBA', (1080, 1920), (0,0,0,0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, 50)
