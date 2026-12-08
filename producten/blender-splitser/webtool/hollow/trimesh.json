@@ -1,0 +1,46 @@
+{
+ "uit_bol_geengat.stl": {
+  "waterdicht": true,
+  "volume_mm3": 10166.4,
+  "delen": 2,
+  "binnenpunten": 36382,
+  "dunste_wand_mm": 2.105,
+  "mediaan_wand_mm": 2.276
+ },
+ "uit_example-arm.stl": {
+  "waterdicht": true,
+  "volume_mm3": 6548.5,
+  "delen": 1,
+  "binnenpunten": 11990
+ },
+ "uit_example-sword.stl": {
+  "waterdicht": true,
+  "volume_mm3": 298532.7,
+  "delen": 1,
+  "binnenpunten": 29506
+ },
+ "uit_kubus_2gaten.stl": {
+  "waterdicht": true,
+  "volume_mm3": 26327.0,
+  "delen": 1,
+  "binnenpunten": 81
+ },
+ "uit_pagina_arm.stl": {
+  "waterdicht": true,
+  "volume_mm3": 6548.5,
+  "delen": 1,
+  "binnenpunten": 11990
+ },
+ "wand_example-arm_holte.stl": {
+  "raster_mm": 0.333,
+  "dunste_wand_mm": 2.101,
+  "mediaan_wand_mm": 2.276,
+  "binnen_rastermaat": true
+ },
+ "wand_example-sword_holte.stl": {
+  "raster_mm": 1.122,
+  "dunste_wand_mm": 1.986,
+  "mediaan_wand_mm": 2.806,
+  "binnen_rastermaat": true
+ }
+}

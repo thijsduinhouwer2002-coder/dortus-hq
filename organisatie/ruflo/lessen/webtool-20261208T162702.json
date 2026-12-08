@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T162702",
+   "namespace": "dortus",
+   "value": "manifold-3d levelSet crasht (memory access out of bounds) op sommige roosters in 3.5.4 en 3.5.5; minkowskiDifference te traag; eigen marching tetrahedra op voxelraster met EDT werkt, en zet gaten/snijvlakken iets naast het raster tegen splinters",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796747222542,
+   "updatedAt": 1796747222542
+  }
+ ]
+}
