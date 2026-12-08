@@ -163,3 +163,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 8 dec 14:55 Daan: klaar om te versturen (#1222): commercie/outreach/bundel-partners-webtool-2026-12-08.md, 3 mails (P2, P3, P6 alleen zonder captcha; P1 nee, P4 en P5 wachten op fix en nakeuring); en commercie/outreach/affiliate-knipper-2026-12-08-e.md, 2 mails (E1, E2, nakeuring ja).
 - 15:19 hoofdchat: E1, E2, P3 verstuurd (dag 13/20). P2 en P6 (formulieren) wachten op ja Thijs.
 - 15:45 hoofdchat: spiegel samengevoegd (3fea4d3).
+- 8 dec 15:58 Daan: klaar om te versturen (#1223): commercie/outreach/affiliate-knipper-2026-12-08-f.md, 2 mails (F1, F2).
