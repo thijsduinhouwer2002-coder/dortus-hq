@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T031028",
+   "namespace": "dortus",
+   "value": "Uitslag boven het formulier op mobiel: na het werk scrollIntoView alleen als hij buiten beeld staat, block center als formulier eronder staat (gestapeld), anders nearest; test met getBoundingClientRect in playwright op 390 en 1366",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796699428090,
+   "updatedAt": 1796699428090
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T031636",
+   "namespace": "dortus",
+   "value": "manifold-3d scharnier: knip een knokkel nooit met een box op de deelhoogte, alleen het web; anders verdwijnt de bovenste helft van de cilinder en het pengat (genus 0 verraadt het, check genus = aantal knokkels)",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796699796200,
+   "updatedAt": 1796699796200
+  }
+ ]
+}
