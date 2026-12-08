@@ -38,3 +38,5 @@ Als de tool in het eerste scherm staat en Split Pro pas na het knippen verschijn
 1. Na merge en live: meting na 24 en 72 uur (Amami `split-bestand-geladen` per weergave, `pro-kaart-getoond`, `koop-gumroad-split-pro` per plek; Gumroad checkout-opens). Vraag het scorebord om een regel Split Pro-kliks per plek (bestand van de meter-agent, niet van mij).
 2. Kan-punten uit de keuring: knop ook op 390 x 844 en 1366 x 768 in het eerste scherm; nummer in de tekening altijd horizontaal; kaart direct onder de downloadknoppen; app.js splitsen (kaart naar `procard.js`).
 3. Vindbaarheid: landingspagina "split stl for 3d printing" of "stl too big for printer" met de tool erin (samen met kapitein Vindbaarheid), pas als stap 1 laat zien dat bezoekers nu wel een model laden.
+
+- Nooit `git commit -a`: alleen `git add` van je eigen bestanden (les 9 dec, herstelcommit ac73a83b nam werk van anderen mee).
