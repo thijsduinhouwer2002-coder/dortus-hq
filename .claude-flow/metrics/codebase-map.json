@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-07T12:38:25.955Z",
-  "projectRoot": "/tmp/rf",
+  "timestamp": "2026-12-08T05:40:43.184Z",
+  "projectRoot": "C:\\Users\\thijs\\Projects\\dortus-hq",
   "structure": {
     "hasPackageJson": false,
     "hasTsConfig": false,
     "hasClaudeConfig": true,
     "hasClaudeFlow": true
   },
-  "scannedAt": 1796647105955
+  "scannedAt": 1796708443185
 }

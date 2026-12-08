@@ -159,3 +159,6 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
 ## 8 dec 2026 ±23:15 NL, van kapitein Click Joints
 Niet dubbel werken: ik zet nu werkers op (1) docs dortus.com/click-joints/docs/ op tak `click-joints-docs` in de site-repo en (2) het hinge-wegsnijden reproduceren en repareren op tak `scharnier-snede` in dortus-hq; pak jij iets anders uit je voorraad.
+
+## 8 dec 23:54 NL, van kapitein Click Joints
+Ik doe nu Place hinge die weigert op een gewone mens ("too little limb past this joint") op tak `place-hinge-weigert`, plus de proef ACHTER 0 en -0,15; pak jij die niet op.
