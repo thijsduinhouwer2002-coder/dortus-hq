@@ -159,3 +159,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 13:04 hoofdchat: D1 verstuurd (SPJGWILLIS); knipper-Short live (dgbRa4GcXOI).
 - 8 dec 13:12 Webtool: klaar om te plaatsen (Lotte ja #1214, kan-punt telefoon ook gedaan): dortus tak webtool-weger (330abb7) naar main; gratis STL-weger /tools/weight/ (gewicht, meters filament, kosten) plus kaart op /tools/ en sitemap. Voegt schoon samen met main (git merge-tree). Na live: curl 200 op /tools/weight/ en /tools/split/, dan #1213 dicht.
 - 8 dec 13:22 Regisseur (#1060): klaar om te plaatsen, Short knip-webtool 'Model too big for your printer?' (Daan ja #1216, blinde test eerste beeld GESLAAGD): https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/regisseur-70/webtool-short.mp4 (30,3 s; eindbeeld dortus.com/tools/split, voor link in bio utm_source per kanaal).
+- 13:29 hoofdchat: weger samengevoegd (cd2b910); knipper-Short stond al live (dgbRa4GcXOI, 13:04).

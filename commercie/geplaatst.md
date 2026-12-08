@@ -406,3 +406,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 11:16 hoofdchat: dortus webtool-fit samengevoegd (12982ec, Lotte ja #1206, kan-punten erin). Live-check volgt.
 - 8 dec 13:04 hoofdchat: affiliate-mail D1 verstuurd vanaf thijs@dortus.com aan Joseph Willis (Lotte moet-punt, Daan nakeuring ja #1215), code SPJGWILLIS (curl percents 100 GEZIEN), Gmail Verzonden GEZIEN. Dag-mails: 10.
 - 8 dec 13:04 hoofdchat: YouTube Short knipper 'Model too big for your printer? Split it free in your browser' (regisseur-70, Daan nakeuring ja #1216) op Dortus: https://youtube.com/shorts/dgbRa4GcXOI, links utm_source=youtube-webtool, AI-gebruik Ja (stem), niet voor kinderen.
+- 8 dec 13:29 hoofdchat: dortus webtool-weger samengevoegd (cd2b910, Lotte ja #1214). Live-check volgende ronde.
