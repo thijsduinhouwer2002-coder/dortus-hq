@@ -1,13 +1,11 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (main)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47990710222, commit d8fb77281dcb1b2dbc6b2912543fb1713d48254a, commitdatum 1796705826, 2026-12-08T05:35:56Z
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+Referentie: referentie uit run 47994796782, commit 9a6ff2ff2a6b19cb8b14775762bfd0dc3a92164d, commitdatum 1796707799, 2026-12-08T06:13:19Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
-| 11-scharnier-x.png | gelijk | |
-| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
 | 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
@@ -23,7 +21,7 @@ Referentie: referentie uit run 47990710222, commit d8fb77281dcb1b2dbc6b2912543fb
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | 4 px (0.000%), ruis | |
+| 2-gewricht-x.png | 60 px (0.003%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
@@ -35,7 +33,7 @@ Referentie: referentie uit run 47990710222, commit d8fb77281dcb1b2dbc6b2912543fb
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 17 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 24 px (0.001%), ruis | |
+| 7-plat-x.png | 114 px (0.005%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
 | 9-winkel-rood-x.png | 47 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
@@ -45,3 +43,5 @@ Referentie: referentie uit run 47990710222, commit d8fb77281dcb1b2dbc6b2912543fb
 | p13-d-x.png | 57 px (0.003%), ruis | |
 | p13-e-x.png | 1 px (0.000%), ruis | |
 | p14b-e-x.png | 9 px (0.000%), ruis | |
+| 11-scharnier-x.png | verdwenen (wel in de referentie) | |
+| 12-scharnier-rood-x.png | verdwenen (wel in de referentie) | |
