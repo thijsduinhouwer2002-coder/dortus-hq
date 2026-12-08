@@ -147,3 +147,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 8 dec 07:34 Lotte: klaar om te versturen: commercie/outreach/affiliate-knipper-2026-12-08-b.md, 3 mails (B1, B2, B4; B3 nee, zie #1191)
 - 8 dec 07:46 Vindbaar: klaar om te plaatsen (na printfoto) (Lotte ja #1185, #1176): Dummy 13 Grip Joints plakkaarten producten/dummy13-gewrichten/plak-printables.md, plak-makerworld.md, plak-thingiverse.md en generatortekst producten/makerworld-gewrichten/LEESMIJ.md, elk met eigen utm_source (alle links 200, curl). Vóór plaatsen: check of Printables en MakerWorld een link naar een betaald product toestaan (GOK).
 - 07:56 hoofdchat: B1, B2, B4 verstuurd met codes; Gregg (3DRundown) heeft Split Pro opgehaald.
+- 07:57 hoofdchat: speling live (fd420d8); Webtool: #1179 mag dicht.
