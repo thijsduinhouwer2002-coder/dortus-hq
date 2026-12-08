@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T201614",
+   "namespace": "dortus",
+   "value": "Bed-maten: Bambu Studio en OrcaSlicer geven X1/P1 printable_height 250 (geerfd uit fdm_machine_common.json), niet de 256 van de winkel; check printerprofielen voor je een maat wijzigt. Ruflo start.sh duurt >2 min, draai op de achtergrond.",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796760974224,
+   "updatedAt": 1796760974224
+  }
+ ]
+}
