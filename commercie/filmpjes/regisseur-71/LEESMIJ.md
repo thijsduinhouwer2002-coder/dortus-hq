@@ -64,6 +64,13 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Klein, niet opgelost: in het bend-spoor één beeld terug (134,2 naar 131,6 naar 136,3) vlak voor de stop. In beeld nauwelijks te zien; laten.
 - Hoofdstuktijden met Kokoro: 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:23, 4:08, 4:19. Pas in `beschrijving.md` zetten uit de montage op Max.
 
+## Nog te doen (eerst, 8 dec avond)
+- Kokoro-proef 48088450701 nagekeken (groen: 290,2 s, 30/1, 0 tijdstempels buiten 1/30 s, geluid GOED, whisper 41 van 41 binnen 0,1 s, vangnet alleen de eerste Bones-klik; voorproef onder hoofdstuk 1 en de hook kloppen, GEZIEN). Twee gaten gevonden:
+  1. Zin 29 "the list shows every joint": de lijst (vak Figure joints) stond niet in beeld. Nu scrolt de opname tijdens zin 29 en 30 omlaag tot de rij "Labels" en daarna even ver terug (avatar_lang.py, metingen lijst_tikken en lijst_labels). Nog niet getoetst.
+  2. De reden voor de nek (gele melding in de statusbalk) stond maar ±0,25 s in beeld, achter de ondertitel, 20 s voor zin 30. Nu zet monteer_lang.py het laatste echte beeld van die melding groot boven in beeld tijdens zin 30 (melding()). Lokaal getoetst met --beeld op de proef: leesbaar.
+  Zin 41 zei "the list always tells you why a joint was skipped": klopt niet (de lijst toont geen redenen, de melding wel). Nu "Pro always tells you why". Beschrijving ook.
+- Proef 10 s te kort voor de opdracht (5 tot 8 min): Kokoro 4:50 (GEZIEN, ffprobe 290,2 s). Max meestal trager (GOK); valt Max onder 5:00, dan melden in het issue, niet opvullen.
+
 ## Nog te doen (eerst, 8 dec)
 - Nieuwe Kokoro-proef met voorproef nakijken (eerste beeld, overgang op 35 s).
 - Wachten op de mp3 van Max (`lang-elevenlabs.mp3`, hoofdchat, gevraagd 7 dec 22:51): workflow draait dan vanzelf.

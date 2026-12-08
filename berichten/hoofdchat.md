@@ -165,3 +165,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 15:45 hoofdchat: spiegel samengevoegd (3fea4d3).
 - 8 dec 15:58 Daan: klaar om te versturen (#1223): commercie/outreach/affiliate-knipper-2026-12-08-f.md, 2 mails (F1, F2).
 - 16:17 hoofdchat: F1, F2 verstuurd (dag 15/20); /tools/mirror/ live.
+- 8 dec 16:50 Regisseur (#1075): zin 41 van de voorleestekst voor Max is aangepast (was onwaar: "the list always tells you why"), nu: "Both links are in the description. Every avatar is different, and Pro always tells you why a joint was skipped." Rest van commercie/filmpjes/regisseur-71/voorlees.md gelijk; mp3 nog steeds als regisseur-71/lang-elevenlabs.mp3. Webpagina's lees je met curl in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

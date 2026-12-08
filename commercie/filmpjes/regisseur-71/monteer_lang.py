@@ -200,10 +200,58 @@ def voorproef_label():
     return im
 
 
+def melding(opn, tijden):
+    """8 dec (#1075, Kokoro-proef 48088450701): na Figure from rig zegt Pro in de statusbalk waarom de nek is
+    overgeslagen, maar die melding staat er maar een paar beelden en zit achter de ondertitel; zin 30 legt het pas
+    20 s later uit. Nu: het laatste echte beeld met die gele melding (zin 25 tot 29) uit dezelfde opname knippen en
+    tijdens zin 30 groot boven in beeld zetten, met wat het is. Geeft een RGBA-laag of None."""
+    z = {x["nr"]: x for x in tijden["zinnen"]}
+    if not all(k in z for k in (25, 29, 30)):
+        return None
+    van = int(z[25]["begin"] * FPS)
+    n = int(z[29]["begin"] * FPS) - van
+    y0, hb = 1036, 40
+    beste = None
+    for k, b in enumerate(beelden(opn / "scherm-ruw.ts", n, van=van)):
+        a = np.frombuffer(b, np.uint8).reshape(H, W, 3)[y0:y0 + hb]
+        geel = (a[..., 0] > 150) & (a[..., 1] > 120) & (a[..., 2] < 90)
+        if geel.sum() > 15:
+            beste = a.copy()
+    if beste is None:
+        return None
+    # de doos van de melding: kolommen die lichter zijn dan de lege statusbalk
+    kol = np.where(beste.max(axis=2).max(axis=0) > 70)[0]
+    kol = kol[(kol > 200) & (kol < 1800)]
+    if len(kol) < 50:
+        return None
+    xa, xb = max(0, kol.min() - 8), min(W, kol.max() + 8)
+    geel = np.where(((beste[..., 0] > 150) & (beste[..., 1] > 120) & (beste[..., 2] < 90)).any(axis=1))[0]
+    ya, yb = max(0, geel.min() - 5), min(hb, geel.max() + 6)   # alleen de doos, niet de tijdlijn erboven
+    stuk = Image.fromarray(beste[ya:yb, xa:xb]).convert("RGBA")
+    f = 1.7 if (xb - xa) * 1.7 < W - 120 else (W - 120) / (xb - xa)
+    stuk = stuk.resize((int(stuk.width * f), int(stuk.height * f)), Image.LANCZOS)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    fk = ImageFont.truetype(str(FONT), 28)
+    kop = "Pro's message right after Figure from rig"
+    x = (W - stuk.width) // 2
+    y = 150
+    d.rounded_rectangle([x - 18, y - 58, x + stuk.width + 18, y + stuk.height + 18], radius=18, fill=(20, 20, 20, 235))
+    d.text((x, y - 50), kop, font=fk, fill=(255, 255, 255))
+    im.alpha_composite(stuk, (x, y))
+    return im
+
+
+def melding_tijd(tijden):
+    z = {x["nr"]: x for x in tijden["zinnen"]}
+    return (z[30]["begin"], z[30]["eind"] + 0.3) if 30 in z else (0, 0)
+
+
 def maak_beeld(b, i, muis, laatst, lagen, pl, bron=None, extra=None):
     im = Image.frombytes("RGB", (W, H), b).convert("RGBA")
-    if extra is not None:
-        im.alpha_composite(extra)
+    for e in (extra if isinstance(extra, list) else [extra]):
+        if e is not None:
+            im.alpha_composite(e)
     for laag in lagen.op(i / FPS):
         im.alpha_composite(laag)
     m = muis.get(i if bron is None else bron, laatst)
@@ -236,8 +284,9 @@ def main():
             im, laatst = maak_beeld(b, i, muis, laatst, lagen, pl, bron=van + k, extra=label)
             enc.stdin.write(im.tobytes())
             i += 1
+    ml, (ma, mb) = melding(opn, tijden), melding_tijd(tijden)
     for b in beelden(opn / "scherm-ruw.ts", n - lang, van=lang):
-        im, laatst = maak_beeld(b, i, muis, laatst, lagen, pl)
+        im, laatst = maak_beeld(b, i, muis, laatst, lagen, pl, extra=ml if ma <= i / FPS < mb else None)
         enc.stdin.write(im.tobytes())
         i += 1
     enc.stdin.close()
@@ -358,6 +407,9 @@ def een_beeld():
         if t <= i < t + aantal:
             bron, extra = van + i - t, voorproef_label()
         t += aantal
+    ma, mb = melding_tijd(tijden)
+    if extra is None and ma <= sec < mb:
+        extra = melding(opn, tijden)
     b = next(beelden(opn / "scherm-ruw.ts", 1, van=bron))
     im, _ = maak_beeld(b, i, muis, muis.get(bron), Lagen(tijden), pijl(), bron=bron, extra=extra)
     im.save(uit, quality=90)

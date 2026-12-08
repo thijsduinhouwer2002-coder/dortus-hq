@@ -63,7 +63,7 @@ KLAAR VOOR DE STEM (ma 7 dec 22:51): volledige proefopname 21 en 22 met precies 
 **Where to get it**
 39. Click Joints Pro is 19 dollars, once, with all Pro 1 updates included. It works in Blender 4.2 and newer.
 40. No Blender? Send us a VRM of an avatar you made yourself, and we make the kit for you, for 29 dollars. You get the files: we don't print or ship.
-41. Both links are in the description. Every avatar is different, and the list always tells you why a joint was skipped.
+41. Both links are in the description. Every avatar is different, and Pro always tells you why a joint was skipped.
 
 ## Bron per zin
 | Zin | Bron |

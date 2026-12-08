@@ -27,7 +27,7 @@ Chapters
 {t8} Export
 {t9} Where to get it
 
-What you see in this video: the left knee is a hinge that bends from 0 to 135 degrees, the hips 0 to 60, the elbows 0 to 135, the shoulders are ball joints that turn 20 degrees in every direction. On this avatar Pro placed 8 joints in 9 parts and skipped the neck, and the list says why. Every avatar is different.
+What you see in this video: the left knee is a hinge that bends from 0 to 135 degrees, the hips 0 to 60, the elbows 0 to 135, the shoulders are ball joints that turn 20 degrees in every direction. On this avatar Pro placed 8 joints in 9 parts and skipped the neck, and Pro's message says why. Every avatar is different.
 
 Avatar in this video: free VRoid sample avatar (AvatarSample_D) from opengameart, CC0: https://opengameart.org/content/vroid-studio-cc0-models
 

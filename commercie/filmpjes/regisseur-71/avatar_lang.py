@@ -936,6 +936,31 @@ def verloop():
     yield 1.0
     if klaar_bij("figuur"):
         return
+    # 8 dec (#1075, Kokoro-proef 48088450701): zin 29 zegt "the list shows every joint", maar de lijst (vak Figure
+    # joints, onder het hoofdpaneel) stond niet in beeld. Nu tijdens zin 29 en 30 omlaag tot de rij "Labels" in die
+    # lijst staat, muis erbij, en daarna precies even ver terug, zodat de Bend-zoeker van zin 31 werkt zoals eerst.
+    yield from op(29, 0.0)
+    ui_ = rect("UI")
+    yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + int(ui_[3] * 0.5), 0.35)
+    tikken = 0
+    teken()
+    q_l = ocr("Labels", vak=rect("UI"))
+    while (q_l is None or q_l[1] > ui_[1] + ui_[3] - 300) and tikken < 40:
+        yield from wiel(False, 2)
+        tikken += 2
+        yield 0.1
+        teken()
+        q_l = ocr("Labels", vak=rect("UI"))
+    film["metingen"]["lijst_tikken"] = tikken
+    film["metingen"]["lijst_labels"] = q_l
+    if q_l:
+        yield from naar(q_l[0] - 40, q_l[1] + 60, 0.5)
+    else:
+        film["vangnet"].append("lijst niet in beeld")
+    yield from op(31, -0.9)
+    ui_ = rect("UI")
+    yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + int(ui_[3] * 0.5), 0.3)
+    yield from wiel(True, tikken)
     # ---------------------------------------------------------- HOOFDSTUK buigen: linkerknie, Bend tot de stop en rood
     yield from op(31, 0.0)
     wm = bpy.context.window_manager
