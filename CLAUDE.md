@@ -5,7 +5,7 @@ Dortus is het bedrijf van Thijs. Een ploeg Claudes bouwt en verkoopt Blender-add
 ## Waar we op inzetten
 | Product | Wat | Maat |
 |---|---|---|
-| Knippen | gratis knipper dortus.com/tools/split/ en andere tools, Split Pro $19, Click Cuts $24 | verkopen per meetlink |
+| Knippen | gratis knipper dortus.com/tools/split/ en andere tools, Split Pro $19, Click Cuts $19 | verkopen per meetlink |
 | Click Joints Pro | Blender, gewrichten uit een rig; avatar-lijn (VRoid naar printfiguur, Japans voorop) | verkopen per meetlink |
 | Print Doctor | in aanbouw | gratis versie ingediend |
 | Hats of the Fallen | Steam-spel, Thijs pakt het samen met de hoofdchat op | wishlists |
