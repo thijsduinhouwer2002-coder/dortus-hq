@@ -29,7 +29,8 @@ Op de MakeHuman-mens (300 mm, View direction) weigert Place hinge de elleboog no
 ## Klaar
 - 8 dec: docs-pagina (live sinds 8 dec 23:55), bewijsplan in de plaatsrij (nagekeurd ja), dit dossier.
 - 9 dec: Place hinge-fix op tak (gekeurd), ACHTER-proef, concept antwoord koper over de knie (`commercie/antwoorden/2026-12-09-koper-knie.md`); Pro 1.2.19 uitbrengklaar op tak `place-hinge-weigert` (790a57bf; code 39217af4 met melding "Placed mirrored"), plakkaart `producten/blender-gewrichten/winkel/plak-1.2.19.md`, keurder akkoord ja.
-- BLOKKADE: e2e-stap "Betaalde build" is rood in 4.2 en 5.3 (run 48187344715 op 87c3605e), net als op main sinds 8 dec 06:18 (run 48173459021 op 4aca1455). Oorzaak onbekend: het log is zonder sleutel niet leesbaar. Zonder groene e2e geen Pro-versie in de winkels; STOP-regel staat.
+- Oorzaak rode e2e gevonden (9 dec): #1182 (b49f7bbc, 8 dec) veranderde gratis gesloten.py, gewricht.py en schaal.py zonder keuring; keurder vond een fout (mm-STL in meterscene 10x te groot), gerepareerd (mm gaat voor), nakeuring ja. Op de takken: 6a624905 (fix) en 466f4585 (gekeurde lijst); e2e-run 48190089096: stap Betaalde build groen in 4.2, 5.2 en 5.3, rest liep nog. Nieuwe 1.2.19-zip van 466f4585, inhoud-hash 8ecc8346 (59 bestanden); plakkaart bijgewerkt (4ea8b00c op place-hinge-weigert). Main: push geweigerd door de toestemmingscontrole, 56782aa0 en 096978ff staan klaar in scratchpad/wt-schaal, de hoofdchat legt het aan Thijs voor.
+- Was: e2e-stap "Betaalde build" rood in 4.2 en 5.3 (run 48187344715 op 87c3605e), net als op main sinds 8 dec 06:18 (run 48173459021 op 4aca1455). Oorzaak onbekend: het log is zonder sleutel niet leesbaar. Zonder groene e2e geen Pro-versie in de winkels; STOP-regel staat.
 
 ## Volgende 3 stappen
 1. Docs live (hoofdchat mergt `click-joints-docs`), dan link in de add-on ("Documentation" in het paneel, Pro en gratis) en de docs-link aan de koper (weg 1A van het bewijsplan).
