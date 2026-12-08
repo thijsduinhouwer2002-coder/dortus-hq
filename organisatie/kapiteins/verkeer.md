@@ -43,6 +43,11 @@ Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMel
 ## Klaar
 - 8 dec: onderzoek 15 plekken, 5 plakklare berichten met eigen utm, keuring plus nakeuring, YouTube-plan.
 
+## Overdracht aan de cloud-kapitein (8 dec 23:40 NL)
+- Werkt met alleen curl: reddit.com geeft 403, gebruik `https://arctic-shift.photon-reddit.com/api/subreddits/search?subreddit=<naam>`, `.../api/subreddits/rules?subreddits=<naam>`, `.../api/posts/search?subreddit=<naam>&after=<datum>&limit=50&sort=desc` en `.../api/posts/ids?ids=<id>`. Discord: `https://discord.com/api/v9/invites/<code>?with_counts=true`. BlenderArtists: `https://blenderartists.org/t/<id>.json` en `/search.json?q=`. Printables: `www.printables.com` geeft 403, gebruik api.printables.com. YouTube-concurrentie: zoekpagina met curl en `ytInitialData` uitlezen.
+- Search1API heeft geen tegoed (opwaarderen kost geld, dus niet doen).
+- Status van de plaatsrij lees je in `commercie/plaatsrij/2026-12-09-verkeer.md` (GEPLAATST of niet) en `commercie/geplaatst.md`.
+
 ## Volgende 3 stappen
 1. 2 en 7 dagen na plaatsen: bezoekers per utm_source (Umami, Gumroad), score en reacties via arctic-shift; reacties met vragen doorzetten (triage).
 2. De drie Discord-teksten van 2 en 3 dec (plek 10 tot 12) door de hoofdchat laten plaatsen of eerlijk schrappen; uitzoeken waarom ze bleven liggen (lid worden? kanaalregels?).
