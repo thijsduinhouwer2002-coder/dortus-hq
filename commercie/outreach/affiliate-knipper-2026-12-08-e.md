@@ -29,7 +29,7 @@ Hi,
 
 Your "How To Edit STL Files - Bambu Studio Cut Object" video (https://www.youtube.com/watch?v=H5OqzdbmYks) is a clear walk-through of cutting by hand, one plane at a time. I made a small browser tool for the moment a model is simply too big for the bed, so I thought it might fit your channel.
 
-It is a free splitter: drop in an STL, 3MF or OBJ, pick your printer and clearance, press Split to fit, and it cuts the whole model into parts that fit, with pin holes on both sides of every cut and the pins as a separate STL. Nothing is uploaded, it all runs in the browser. https://dortus.com/tools/split/?utm_source=mail-3dparts4u
+It is a free splitter: drop in an STL, 3MF or OBJ, pick your printer and clearance, press Split to fit, and it cuts the whole model into parts that fit, with pin holes on both sides of each cut that has room for one and the pins as a separate STL. Nothing is uploaded, it all runs in the browser. https://dortus.com/tools/split/?utm_source=mail-3dparts4u
 
 The paid upgrade, Split Pro ($19), puts holes for disc magnets on the cuts instead of pins, two per cut where they fit so the parts cannot turn, tells you how many magnets you need, and lays each part on its biggest flat face. Here is a free license if you want to try it: https://duinhouwer8.gumroad.com/l/split-pro/[CODE]
 I saw your Affiliate Shops page, so: our affiliate program pays 30% per sale through your link: https://duinhouwer8.gumroad.com/affiliates
@@ -48,7 +48,7 @@ Hi,
 
 I watched "Mastering 3D Model Cutting & Connector Addition with Creality Print 6" (https://www.youtube.com/watch?v=LCbH2xMk8Vc). Placing each cut and each connector by hand is exactly the step I tried to make faster, so I thought you might like to see this.
 
-It is a free browser splitter: drop in an STL, 3MF or OBJ, pick your printer (Ender 3 is already in the list) and your clearance, press Split to fit, and it cuts the whole model into parts that fit the bed, with pin holes on both sides of every cut and the pins as a separate STL. Nothing is uploaded. https://dortus.com/tools/split/?utm_source=mail-pushingplastic
+It is a free browser splitter: drop in an STL, 3MF or OBJ, pick your printer (Ender 3 is already in the list) and your clearance, press Split to fit, and it cuts the whole model into parts that fit the bed, with pin holes on both sides of each cut that has room for one and the pins as a separate STL. Nothing is uploaded. https://dortus.com/tools/split/?utm_source=mail-pushingplastic
 
 The paid upgrade, Split Pro ($19), puts holes for disc magnets on the cuts instead of pins, two per cut where they fit so the parts cannot turn, tells you how many magnets you need, and lays each part on its biggest flat face. Here is a free license if you want to try it: https://duinhouwer8.gumroad.com/l/split-pro/[CODE]
 If you ever mention it, our affiliate program pays 30% per sale through your link: https://duinhouwer8.gumroad.com/affiliates
