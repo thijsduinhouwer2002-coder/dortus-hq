@@ -147,19 +147,19 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                         pl.voeg_toe(p3, as_, r_gat, diepte, (ijk_p, ijk_q))
                         gat = {"p": list(p3), "as": as_, "r_gat": r_gat, "diepte": diepte, "pen_d": d,
                                "snede": c}
-                        if soort == "magneet":
-                            gat["soort"], gat["magneet"] = "magneet", opties["magneet"]
+                        if soort in ("magneet", "staaf"):
+                            gat["soort"], gat[soort] = soort, opties[soort]
                         vorm = "D" if eil.get("d_pen") else "rond"
                         if vorm == "D":  # one hole shape through both pieces: the flat lines up by itself
                             gat["vorm"], gat["vlak_as"] = "D", ua
                             gat["vlak"] = verbinders.d_vlak_gat(d, opties["speling"])
                         gaten.setdefault(ijk_p, []).append(dict(gat, teken=1, buur=nq))
                         gaten.setdefault(ijk_q, []).append(dict(gat, teken=-1, buur=np_))
-                        if soort != "magneet":  # magnets are bought, not printed: no pin plate
+                        if soort == "pen":  # magnets and rods are bought, not printed: no pin plate
                             pennen[(d, vorm)] = pennen.get((d, vorm), 0) + 1
                     if eil["melding"]:
                         if dik < diepte + opties["wand"]:
-                            wat = vt("a magnet" if soort == "magneet" else "a pin")
+                            wat = vt({"magneet": "a magnet", "staaf": "a rod"}.get(soort, "a pin"))
                             meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
                         else:
                             meldingen.append(vt("{}: {}", naam, eil['melding']))
