@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T185856",
+   "namespace": "dortus",
+   "value": "Knipper snijdt op vaste lengte (lengte/aantal delen): verschuif details van het eigen model weg van die snedes in plaats van achteraf te repareren",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796756336050,
+   "updatedAt": 1796756336050
+  }
+ ]
+}
