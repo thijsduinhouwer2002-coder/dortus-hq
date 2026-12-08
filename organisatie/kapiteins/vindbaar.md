@@ -23,3 +23,8 @@ Kopers vinden ons niet op de woorden die ze echt tikken, omdat die woorden niet 
 1. Na plaatsen: zoekplek van 10 dec naast de nulmeting leggen per geplaatst veld; terugval als een top-3-plek zakt (staat per item in de plaatsrij).
 2. Gratis Click Cuts Lite / BedSplit Lite-patroon: BedSplit Lite staat op 1 bij drie Click Cuts-termen op itch. Een gratis Lite-pagina op itch is een nieuw product: voorstel aan de hoofdchat met de cijfers.
 3. Split Pro buiten dortus.com vindbaar maken: geen itch-pagina (404), Gumroad Discover dicht. Meten of DuckDuckGo op de runner werkt; anders een andere openbare bron zoeken voor de plek van dortus.com/tools/split/.
+
+## Overdracht aan de cloud-kapitein (8 dec 23:55 NL)
+- Werkt alleen met curl. Lokaal draaien: `python3 meters/zoekplek.py --winkel "itch.io"` (droog, schrijft niets); de volle meting doet de workflow Meters elke ochtend. Hem niet vaker dan nodig volledig draaien: Printables en DuckDuckGo blokken bij veel verzoeken.
+- Stap 1 hangt af van de hoofdchat: kijk onderaan `commercie/geplaatst.md` welke items uit `commercie/plaatsrij/2026-12-09-vindbaar.md` live staan, en vergelijk alleen die termen in `meters/zoekplek.csv` (nulmeting 2026-12-08 23:1x tegen de nieuwste datum).
+- Werkers: hooguit 2 tegelijk, keurder apart (skill `keuren`).
