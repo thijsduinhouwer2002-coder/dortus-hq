@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T062948",
+   "namespace": "dortus",
+   "value": "curl: YouTube zoeken met &sp=EgIIBQ%253D%253D geeft alleen video's van dit jaar; /about geeft links via \"link\":{\"content\"; watch-pagina's geven niets (toestemmingsmuur), beschrijving uit zoekresultaat halen. Affiliate-vijver knip-tutorials is bijna leeg, helm- en propmakers met eigen site werken beter.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796711388404,
+   "updatedAt": 1796711388404
+  }
+ ]
+}
