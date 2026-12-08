@@ -16,6 +16,9 @@ on:
       proef:
         description: "1 = proef met Kokoro (tijdelijke stem, nooit voor keuring)"
         default: "1"
+      definitief:
+        description: "1 = definitieve montage met de Kokoro-stem (besluit Thijs 8 dec 18:23), release regisseur-71"
+        default: "0"
 
 permissions:
   contents: write
@@ -40,7 +43,10 @@ jobs:
       - name: Stem of proef?
         id: stem
         run: |
-          if [ -s "$MAP/lang-elevenlabs.mp3" ] && [ "${{ github.event.inputs.proef }}" != "1" ]; then
+          if [ "${{ github.event.inputs.definitief }}" = "1" ]; then
+            # Kokoro als echte stem (besluiten.md 8 dec 18:23): zelfde keten als de proef, andere release
+            echo "proef=1" >> "$GITHUB_OUTPUT"; echo "def=1" >> "$GITHUB_OUTPUT"; echo "TAG=regisseur-71" >> "$GITHUB_ENV"
+          elif [ -s "$MAP/lang-elevenlabs.mp3" ] && [ "${{ github.event.inputs.proef }}" != "1" ]; then
             echo "proef=0" >> "$GITHUB_OUTPUT"; echo "TAG=regisseur-71" >> "$GITHUB_ENV"
           else
             echo "proef=1" >> "$GITHUB_OUTPUT"; echo "TAG=regisseur-71-proef" >> "$GITHUB_ENV"
@@ -144,7 +150,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd /tmp/klaar 2>/dev/null || exit 1
-          : > /tmp/notes.md; if [ "${{ steps.stem.outputs.proef }}" = "1" ]; then echo "PROEF met Kokoro als tijdelijke stem: alleen om de keten te toetsen, NIET voor keuring of plaatsen." > /tmp/notes.md; fi
+          : > /tmp/notes.md; if [ "${{ steps.stem.outputs.def }}" = "1" ]; then echo "Definitief met de Kokoro-stem (am_michael, Apache 2.0), besluit Thijs 8 dec 18:23. Voor keuring door Daan." > /tmp/notes.md; elif [ "${{ steps.stem.outputs.proef }}" = "1" ]; then echo "PROEF met Kokoro als tijdelijke stem: alleen om de keten te toetsen, NIET voor keuring of plaatsen." > /tmp/notes.md; fi
           echo "Lange video VRoid-avatar naar printfiguur (#1075): echte Blender-opname op de stem, liggend 1920x1080. Controles: ffprobe.txt, geluid_check.txt, synchroon.txt, vangnet.txt. Niets geplaatst." >> /tmp/notes.md
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regisseur 71 (lange video VRoid-avatar)" --notes-file /tmp/notes.md
           for f in avatar-lang.mp4 $(ls | grep -v '^avatar-lang.mp4$'); do
