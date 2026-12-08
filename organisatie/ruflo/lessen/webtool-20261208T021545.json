@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T021545",
+   "namespace": "dortus",
+   "value": "manifold-3d kogelgewricht laten buigen: snij het komdeel bij als kegel (helling = stand, plat dak op afstand top minus speling van het kogelmidden), en leg de snede op lip*cos(t)+opening*sin(t)+0.25r boven het midden zodat de kom de kogel houdt; exporteer zonder driehoeken met oppervlak 0, anders zegt trimesh niet waterdicht",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796696145815,
+   "updatedAt": 1796696145815
+  }
+ ]
+}
