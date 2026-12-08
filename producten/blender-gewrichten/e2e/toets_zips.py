@@ -75,12 +75,12 @@ for n in namen:
 # Opnieuw 1 dec (Bram, issue 660 en 689): gratis 0.1.4 op tak claude/blender-014 = 0.1.3 + #639 (website) + #593
 # (cursor op de huid, gewricht.py en cursor_lid.py) + #660 (meld.py). Manifest naar 0.1.4. Nergens de betaalde versie.
 # Opnieuw 8 dec (conversie): gratis 0.1.6 = 0.1.5 zoals live (meld.py zonder winkels, #981) plus de knop "Rate Click Joints"
-# na de eerste Good fit (meld.py, knoptekst_beoordeel, tooltip "reviews page") en manifest 0.1.6. Geen venster, nergens de betaalde versie.
+# na de eerste Good fit (meld.py, knoptekst_beoordeel, tooltip "Open the reviews on Blender Extensions") en manifest 0.1.6 met kale website (A6). Geen venster, nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "6ca7b14e5d2882a34e8fc84252fe3f44e5942d1e59dcace4aba48b35e5a84301",
+    "blender_manifest.toml": "e651aefec15e268fa44c16cac8ee31e79cded4a150ce0b076b5bb71d04074edb",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
@@ -90,7 +90,7 @@ GEKEURD = {
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
-    "meld.py": "ac3469484a1cb19cbaaad165006ae059d4591a7ca05c237143e97271b5101086",
+    "meld.py": "51f33fd0108d9feed10619c4819d8285e008b04a9f901e55172a4e95c36e6b84",
     "paneel.py": "a8873a1b0f8c1b0e0aef6fd46530f46fbeee6a1ec74d9d8073f39b3c55c4b75b",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "bfcd37332fd8edd4e751cf4b44d03925ff66436b66e70c75e32670d735ac6c85",
