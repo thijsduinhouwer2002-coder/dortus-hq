@@ -1,5 +1,5 @@
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
-// Part 7: kasteeltoren 50 cm, Creality K1 (220 x 220 x 250). Oorspronkelijk: opening en bewijs (Part 1 vijfde versie, na nee Daan #1130): boven de hele helm (32 cm) die uit de bouwruimte van 256 mm steekt, onder de echte delen uit de zip
+// Part 7 versie 3: tuinkabouter 50 cm (Poly Haven, CC0); eerder kasteeltoren 50 cm, Creality K1 (220 x 220 x 250). Oorspronkelijk: opening en bewijs (Part 1 vijfde versie, na nee Daan #1130): boven de hele helm (32 cm) die uit de bouwruimte van 256 mm steekt, onder de echte delen uit de zip
 // van de knipper (rauw/delen, niets aangepast, alleen terug op hun plek gezet met rauw/plek.json en iets uit elkaar), met de 9 echte pennen.
 // Daarna zoomt de camera in op één snijvlak (deel 1, kant van deel 4) met de pengaten.
 import fs from 'fs'; import path from 'path';
@@ -19,7 +19,7 @@ const dl2 = new THREE.DirectionalLight(0xffffff, 0.8); dl2.position.set(300, 600
 const cam = new THREE.PerspectiveCamera(30, 1080/1920, 10, 8000); cam.up.set(0,0,1);
 const L = new STLLoader(); const ld = f => new Promise(ok => L.load('/d/' + f, ok));
 const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, flatShading: false });
-const C = [84, 85, 250];                      // midden van de toren van 500 mm
+const C = [108.5, 88.3, 250];                 // versie 3: midden van de kabouter van 500 mm (217 x 177 x 500)
 // hook: de hele vaas (40 cm) in de bouwruimte van de Bambu Lab A1 mini (180 mm): hij steekt er boven en opzij uit
 const ZW = 0, BX = 220, BY = 220, BZ = 250;   // Part 7: Creality K1, 220 x 220 x 250 mm
 const heel = await ld('heel.stl'); heel.computeVertexNormals(); const W = new THREE.Mesh(heel, mat(0xc9ced8)); W.position.set(-C[0], -C[1], ZW); sc.add(W);
@@ -32,7 +32,7 @@ for (const z of [0, BZ]) for (const s of [-1, 1]) {
 // delen: de 12 echte delen uit de zip, terug op hun plek (rauw/plek.json), uit elkaar; kleuren als in de kijker van de tool
 const KL = [0x5847d4, 0xe0a526, 0x2e9e6b, 0xd9534f, 0x2d7fd3, 0x9b59b6, 0x16a3a3, 0xe67e22, 0x7f8c8d, 0xc0392b, 0x27ae60, 0x8e44ad];
 const delen = [];
-for (let k = 1; k <= 3; k++) { const n = 'piece_' + String(k).padStart(2, '0'); const g = await ld(n + '.stl'); const M = PLEK[n];
+for (let k = 1; k <= 4; k++) { const n = 'piece_' + String(k).padStart(2, '0'); const g = await ld(n + '.stl'); const M = PLEK[n];
   g.applyMatrix4(new THREE.Matrix4().set(...M.flat())); g.translate(-C[0], -C[1], -C[2]); g.computeBoundingBox(); g.computeVertexNormals();
   const m = new THREE.Mesh(g, mat(KL[k-1])); const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
   m.userData.dir = new THREE.Vector3(0, 0, c.z / 150); m.userData.g = g; sc.add(m); delen.push(m); }
@@ -71,6 +71,7 @@ await page.route('http://bewijs.test/**', r => { const u = new URL(r.request().u
   r.fulfill({ body: html, contentType: 'text/html' }); });
 await page.goto('http://bewijs.test/');
 await page.waitForFunction(() => window.klaar, null, { timeout: 120000 });
+await page.evaluate(g => Object.assign(globalThis, g), Object.fromEntries(['DS','TZ','BZ0'].filter(k => process.env[k]).map(k => [k, process.env[k]])));   // versie 3: camera via env
 const N = +(process.env.N || (MODE === 'hook' ? 45 : 90)), ONLY = process.env.ONLY;
 for (let k = 0; k < N; k++) { if (ONLY && !ONLY.split(',').includes(String(k))) continue;
   await page.evaluate(([t, m]) => window.zet(t, m), [k / (N - 1), MODE]); await page.locator('canvas').screenshot({ path: `${OUT}/${String(k).padStart(3,'0')}.png` }); }

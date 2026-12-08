@@ -1,5 +1,5 @@
-# Part 7: eigen kasteeltoren van 50 cm (CC0 Dortus, maak_toren.py), echte opname van de knipper (Creality K1, 220 x 220 x 250 mm),
-# opening: de 3 echte delen naast de lege bouwruimte, met 'Free, in your browser' (Lotte #1178 kan-punt 1); daarna de delen uit elkaar (bewijs.mjs).
+# Part 7 versie 3: tuinkabouter van 50 cm (Poly Haven 'Garden Gnome' door Bhargav Kubal, CC0, maak_kabouter.py), echte opname van de knipper (Creality K1, 220 x 220 x 250 mm),
+# opening: de 4 echte delen naast de lege bouwruimte, met 'Free, in your browser' (Lotte #1178 kan-punt 1); daarna de delen uit elkaar (bewijs.mjs).
 # Stil, 1080x1920, 30 bps. Stem van Max (ElevenLabs) komt er later onder.
 import subprocess, json, os
 os.makedirs('tekst', exist_ok=True)
@@ -17,19 +17,19 @@ def bord(txt, naam, y=1480, maat=78):
     d.rectangle((0, yy-44, 1080, yy+h+56), fill=(19,33,58,255))
     d.multiline_text((x, yy-bb[1]), txt, font=f, fill='white', align='center', spacing=14); im.save(naam)
 o = lambda x: HOOK + (x - B1)/SN1
-subs = [("A 50 cm castle.\nA 25 cm tall printer.", HOOK, o(t['split']) - 0.1, 1500),
+subs = [("A 50 cm gnome.\nA 25 cm tall printer.", HOOK, o(t['split']) - 0.1, 1500),
         ("Hit Split to fit.", o(t['split']) - 0.1, HOOK + DC, 1500),
-        ("3 parts.\nEvery part fits the bed.", HOOK + DC, HOOK + DC + DD, 1500),
-        ("3 parts, pulled apart.\n8 pins in the zip.", HOOK + DC + DD, HOOK + DC + DD + DE, 1640)]
+        ("4 parts.\nEvery part fits the bed.", HOOK + DC, HOOK + DC + DD, 1500),
+        ("4 parts, pulled apart.\n10 pins in the zip.", HOOK + DC + DD, HOOK + DC + DD + DE, 1640)]
 for i, s in enumerate(subs): bord(s[0], f'tekst/sub{i}.png', y=s[3])
 im = Image.new('RGBA', (1080, 1920), (0,0,0,0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, 112)
 txt = "Too big for\nyour printer?"; bb = d.multiline_textbbox((0,0), txt, font=f, align='center', spacing=10)
 w, h = bb[2]-bb[0], bb[3]-bb[1]; x, y = (1080-w)//2, 210
 d.rounded_rectangle((x-50, y-40, x+w+50, y+h+56), 34, fill=(255,214,10,245))
 d.multiline_text((x, y-bb[1]), txt, font=f, fill=(19,33,58), align='center', spacing=10)
-# labels bij het resultaat (toren 50 cm in 3 delen, lege bouwruimte K1), posities gemeten in rauw/hook/000.png
+# labels bij het resultaat (kabouter 50 cm in 4 delen, lege bouwruimte K1), posities gemeten in rauw/hook/000.png
 g = ImageFont.truetype(B, 60)
-for tx, cx, cy in [("Free, in\nyour browser", 775, 650), ("50 cm castle,\n3 parts", 775, 900), ("25 cm tall\nprinter", 775, 1450)]:
+for tx, cx, cy in [("Free, in\nyour browser", 775, 650), ("50 cm gnome,\n4 parts", 775, 900), ("25 cm tall\nprinter", 775, 1450)]:
     bb = d.multiline_textbbox((0,0), tx, font=g, align='center', spacing=6); w2, h2 = bb[2]-bb[0], bb[3]-bb[1]
     d.rounded_rectangle((cx-w2//2-28, cy-h2//2-22, cx+w2//2+28, cy+h2//2+30), 22, fill=(19,33,58,235))
     d.multiline_text((cx-w2//2, cy-h2//2-bb[1]), tx, font=g, fill='white', align='center', spacing=6)

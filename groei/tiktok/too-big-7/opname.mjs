@@ -1,5 +1,5 @@
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
-// Part 7: echte schermopname van de knipper (lokale kopie van de repo dortus, main) met de eigen kasteeltoren van 50 cm op een Creality K1.
+// Part 7: echte schermopname van de knipper (lokale kopie van de repo dortus, main). Versie 3: tuinkabouter van 50 cm (Poly Haven, CC0) op een Creality K1.
 import fs from 'fs'; import path from 'path';
 const ROOT = '/home/claude/dortus', MODEL = path.resolve(process.env.MODEL || 'vaas-400mm.stl'), PRINTER = process.env.PRINTER || 'A1MINI';
 const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.stl':'model/stl', '.svg':'image/svg+xml', '.png':'image/png', '.woff2':'font/woff2' };
