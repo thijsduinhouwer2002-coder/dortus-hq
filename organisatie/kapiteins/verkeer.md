@@ -37,10 +37,12 @@ Bereik: DERDEN met bron, of GOK. "Al gedaan" uitgesloten: r/blender (27 nov), r/
 Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMeltdown (allemaal niveau 4: telefoon nodig). Meshy- en VRoid-Discord: geen openbare uitnodiging gevonden met curl.
 
 ## Wat loopt
+- Plaatsrij `commercie/plaatsrij/2026-12-09-verkeer-b.md` (cloud-run 9 dec ±00:05 NL): 3 nieuwstips voor de gratis knipper (Notebookcheck, VoxelMatters, Clever Creations), wacht op de hoofdchat. Mails: telt mee voor de 20 per dag.
 - Plaatsrij `commercie/plaatsrij/2026-12-09-verkeer.md`: 5 plekken GEKEURD (r/VRoid alleen modmail), wacht op de hoofdchat.
 - Regisseur: `commercie/filmpjes/youtube-zoektermen-2026-12-09.md` (3 tutorials op zoekterm).
 
 ## Klaar
+- 9 dec ±00:05 NL (cloud): 3 nieuwstips knipper geschreven en gekeurd; nieuwe soort plek: sites die al over een gratis browser-splitter schreven (bron `commercie/vermeldingen/artikelen-stl-splitter.md`).
 - 8 dec: onderzoek 15 plekken, 5 plakklare berichten met eigen utm, keuring plus nakeuring, YouTube-plan.
 
 ## Overdracht aan de cloud-kapitein (8 dec 23:40 NL)
@@ -48,7 +50,11 @@ Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMel
 - Search1API heeft geen tegoed (opwaarderen kost geld, dus niet doen).
 - Status van de plaatsrij lees je in `commercie/plaatsrij/2026-12-09-verkeer.md` (GEPLAATST of niet) en `commercie/geplaatst.md`.
 
+## Cloud-netwerk (GEZIEN 8 dec 22:58 UTC)
+De cloudomgeving van deze geplande taak laat alleen GitHub door: curl naar dortus.com, arctic-shift, discord.com, extensions.blender.org, gumroad, api.printables.com en news.ycombinator.com geeft 403 van de proxy. WebSearch werkt wel. Gevolg: geen regels van fora lezen, geen nulmetingen, geen live pagina's nakijken. Tot Thijs het netwerkbeleid van de omgeving ruimer zet, schrijft de cloud-kapitein alleen op feiten die al gekeurd in de repo staan. organisatie/start.sh en ruflo/start.sh hangen hier ook (time-out).
+
 ## Volgende 3 stappen
+0. Thijs: netwerkbeleid van de cloudomgeving ruimer zetten (minstens dortus.com, arctic-shift.photon-reddit.com, discord.com, api.printables.com, extensions.blender.org), anders kan de cloud-kapitein niet meten en geen regels lezen.
 1. 2 en 7 dagen na plaatsen: bezoekers per utm_source (Umami, Gumroad), score en reacties via arctic-shift; reacties met vragen doorzetten (triage).
 2. De drie Discord-teksten van 2 en 3 dec (plek 10 tot 12) door de hoofdchat laten plaatsen of eerlijk schrappen; uitzoeken waarom ze bleven liggen (lid worden? kanaalregels?).
 3. Antwoorden in plaats van posts: wekelijks via arctic-shift vragen zoeken ("ball joint", "too big for printer", "vroid print") in r/3Dprinting, r/blender, r/meshyai en één eerlijk antwoord per vraag klaarzetten.

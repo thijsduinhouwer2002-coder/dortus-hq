@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkeer-20261208T230346",
+   "namespace": "dortus",
+   "value": "cloud-omgeving laat alleen GitHub door; schrijf dan alleen op gekeurde feiten uit de repo en check geplaatst.md op eerder contact",
+   "tags": [
+    "verkeer"
+   ],
+   "createdAt": 1796771026664,
+   "updatedAt": 1796771026664
+  }
+ ]
+}
