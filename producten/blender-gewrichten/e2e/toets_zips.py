@@ -75,7 +75,7 @@ for n in namen:
 # Opnieuw 1 dec (Bram, issue 660 en 689): gratis 0.1.4 op tak claude/blender-014 = 0.1.3 + #639 (website) + #593
 # (cursor op de huid, gewricht.py en cursor_lid.py) + #660 (meld.py). Manifest naar 0.1.4. Nergens de betaalde versie.
 # Opnieuw 8 dec (conversie): gratis 0.1.6 = 0.1.5 zoals live (meld.py zonder winkels, #981) plus de knop "Rate Click Joints"
-# na de eerste Good fit (meld.py, knoptekst_beoordeel) en manifest 0.1.6. Geen venster, nergens de betaalde versie.
+# na de eerste Good fit (meld.py, knoptekst_beoordeel, tooltip "reviews page") en manifest 0.1.6. Geen venster, nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
@@ -90,7 +90,7 @@ GEKEURD = {
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
-    "meld.py": "de17afcdb736576c24648713edb303c4190f59172639e8b991135b129b6f6dbc",
+    "meld.py": "ac3469484a1cb19cbaaad165006ae059d4591a7ca05c237143e97271b5101086",
     "paneel.py": "a8873a1b0f8c1b0e0aef6fd46530f46fbeee6a1ec74d9d8073f39b3c55c4b75b",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "bfcd37332fd8edd4e751cf4b44d03925ff66436b66e70c75e32670d735ac6c85",
