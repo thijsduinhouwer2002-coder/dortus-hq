@@ -1,0 +1,2 @@
+{"t": "2026-12-08T15:04:00Z", "beurs": "kraken", "munt": "ANTS", "quote": "USD", "elders": [], "elders_andere_quote": ["bitvavo"], "contract": {}, "opname": true, "storting": true, "vlak_na_start": false, "vorige_lijst": null}
+{"t": "2026-12-08T15:04:00Z", "beurs": "bitvavo", "munt": "ANTS", "quote": "EUR", "elders": [], "elders_andere_quote": ["kraken"], "contract": {}, "opname": true, "storting": true, "vlak_na_start": false, "vorige_lijst": null}
