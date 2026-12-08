@@ -19,7 +19,7 @@ ZINNEN = {
     2: [("knop voorbeeld", -0.8, 0.55, "muis", 0.8), ("model geladen", 0.1, 0.45, "muis", 0.8)],
     3: [("printerlijst", -0.2, 0.6, "lijst", 0.95), ("knop Split", -0.7, 0.4, "muis", 0.8)],
     4: [("draaien", -0.2, 1.0, "3d", 0.62)],
-    5: [("dichtbij", -0.9, 0.5, "punt", 0.6, (25, -10)), ("bestanden", -0.5, 0.5, "bestanden", 0.95)],
+    5: [("dichtbij", -0.9, 0.5, "punt", 0.48, (20, 40)), ("bestanden", -0.5, 0.5, "bestanden", 0.95)],
     6: [("knop zip", -0.9, 1.0, "muis", 0.85)],
     7: [("draaien", 2.6, 1.0, "3d", 0.62)],
     8: [("uitslag", 0.3, 1.0, "muis", 0.85)],

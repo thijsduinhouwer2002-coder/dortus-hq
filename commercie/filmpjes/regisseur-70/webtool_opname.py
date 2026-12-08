@@ -368,7 +368,9 @@ def verloop(pg, pag):
         # 6. omlaag naar de uitslag en de bestanden
         glij(150, vy + vh * 0.7, 0.6)   # naast de weergave, anders zoomt het wiel de 3D in plaats van de pagina
         deel("scrollen")
-        doel = pg.evaluate("scrollY + document.getElementById('files').getBoundingClientRect().bottom - innerHeight + 40")
+        # 8 dec: de uitslag staat nu onder de weergave; zo ver scrollen dat de kop van de uitslag bovenin staat, dan
+        # vullen uitslag, zipknop en bestanden de staande uitsnede (niet de lege weergave)
+        doel = pg.evaluate("scrollY + document.getElementById('sum').getBoundingClientRect().top - 230")
         scrol_naar(pg, doel, 1.0)
         time.sleep(0.4)
         deel("uitslag")
