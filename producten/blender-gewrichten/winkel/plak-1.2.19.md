@@ -1,6 +1,6 @@
 # Plakkaart Click Joints Pro 1.2.19 (SCHARNIER, wo 9 dec 2026)
 
-**STOP: niet plakken tot de e2e in Actions groen is in 4.2, 5.2 en 5.3 (run-id: NOG NIET BEKEND, zie onderaan).** Ook pas na een ja op deze kaart.
+**STOP: niet plakken tot de e2e in Actions groen is in 4.2, 5.2 en 5.3 (run 48187344715, nog bezig; zie onderaan).** Ook pas na een ja op deze kaart.
 
 **Vervangt `plak-1.2.18.md`, die niet meer apart plakken.** Live is nog 1.2.16 (curl wo 9 dec ±00:25 NL: Gumroad 2x "Version 1.2.16", BOOTH 8x "Version 1.2.16", GEZIEN). 1.2.19 = alles van 1.2.18 plus één reparatie aan Place hinge. Werkwijze: loop `plak-1.2.18.md` stap voor stap, met de vervangingen hieronder. Alle voorwaarden van 1.2.18 gelden nog (ook: VRChat-FBX nog niet gekeurd). Prijzen en andere teksten niet aanraken.
 
@@ -44,3 +44,5 @@ Nergens "print tested", "we printed" of AI. Klanten niet mailen.
 
 ## e2e
 Run op tak `claude/blender-place-hinge-1.2.19` (zelfde inhoud als `place-hinge-weigert`; die naam start de e2e, `place-hinge-weigert` niet). De eerste push gaf geen run (nieuwe tak op een commit die al gepusht was); deze commit start hem. Run-id en uitslag hieronder zodra bekend.
+- Run **48187344715** (commit 87c3605e), gestart wo 9 dec ±00:30 NL. Uitslag: **nog bezig**, dus de STOP-regel blijft staan. Lezen: `python3 organisatie/controle/actions.py 48187344715`.
+- Let op (GEZIEN, Actions-API): de e2e op main is sinds 8 dec 06:18 rood in alle drie de versies, op de stap "Betaalde build (twee zips uit één bron, weigering naast de gratis)" (laatste run 48173459021, op 4aca1455). Wordt deze run ook rood op die stap, zoek dan eerst uit of dat al op main fout ging, voordat je het aan 1.2.19 toeschrijft. Groen in 4.2, 5.2 en 5.3 blijft de eis.
