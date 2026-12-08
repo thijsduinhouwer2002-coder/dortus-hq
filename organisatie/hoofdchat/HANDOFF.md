@@ -31,6 +31,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 8 dec 08:24: Daan nakeuring #1184 ja met Moet (nekzin vervangen door: "The neck was the hardest spot on my test character: it's thin, and the hair touched it. I'd do the neck last, and save your file before you try it."). Wacht nog op ja Thijs op de tekst, dan versturen. Blinde test: nieuwe code werkt (Gemini antwoordde, wachtrij leeg), Mistral gaf HTTP 402 billing_no_api_budget_configured: Thijs moet het gratis Experiment-plan kiezen op console.mistral.ai.
 
+- 8 dec 11:42: ochtend gedaan: reparatie /tools/repair/ en bedpasser /tools/fit/ live (200), affiliate C1 C2 verstuurd (9 mails vandaag), 3 YouTube Shorts (Part 2 Y9V3-Zc7zdo, Part 3 Do7xPkEoAmw, kitdienst B6g55IkTI4w), stem Part 3. Open bij Thijs: ja op Mixamo-antwoord (Moet Daan erin), Mistral Experiment-plan.
+
 ## Koers (besluiten Thijs vandaag)
 - 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.
 - 13:35 Ruflo aan voor alles (`organisatie/ruflo/`); lessen in `organisatie/ruflo/lessen/`, zoeken op techniek.
