@@ -31,11 +31,11 @@ for (const z of [0, BZ]) for (const s of [-1, 1]) {
   const c = new THREE.Mesh(new THREE.BoxGeometry(E, BY + E, E), rood); c.position.set(s*BX/2, 0, ZW + z); sc.add(c); RR.push(c); }
 // delen: de 12 echte delen uit de zip, terug op hun plek (rauw/plek.json), uit elkaar; kleuren als in de kijker van de tool
 const KL = [0x5847d4, 0xe0a526, 0x2e9e6b, 0xd9534f, 0x2d7fd3, 0x9b59b6, 0x16a3a3, 0xe67e22, 0x7f8c8d, 0xc0392b, 0x27ae60, 0x8e44ad];
-const delen = [];
+const delen = []; const G = new THREE.Group(); sc.add(G);   // versie 2 (Daan #1209 C2): zwaard schuin en groter in beeld 1
 for (let k = 1; k <= 4; k++) { const n = 'piece_' + String(k).padStart(2, '0'); const g = await ld(n + '.stl'); const M = PLEK[n];
   g.applyMatrix4(new THREE.Matrix4().set(...M.flat())); g.translate(-C[0], -C[1], -C[2]); g.computeBoundingBox(); g.computeVertexNormals();
   const m = new THREE.Mesh(g, mat(KL[k-1])); const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
-  m.userData.dir = new THREE.Vector3(0, 0, c.z / 150); m.userData.g = g; sc.add(m); delen.push(m); }
+  m.userData.dir = new THREE.Vector3(0, 0, c.z / 150); m.userData.g = g; G.add(m); delen.push(m); }
 // detail: deel 5 los (README: joins 4 delen met pennen), met de echte pennen uit de zip ernaast
 const PIN = []; for (const f of PINF) { const g = await ld(f); g.computeBoundingBox(); g.computeVertexNormals(); PIN.push(g); }
 const P = new THREE.Group(); let py = 0;
@@ -47,14 +47,15 @@ RR.forEach(o => o.userData.p = o.position.clone());
 window.zet = (t, mode) => {
   let a, ds, tz, h; RR.forEach(o => o.visible = mode === 'hook'); b0.visible = mode === 'hook'; W.visible = false; P.visible = false; PN.forEach(m => m.visible = mode === 'detail');
   if (mode === 'hook') {   // versie 2 (Daan #1162): open met het resultaat, de 12 echte delen uit elkaar naast de lege bouwruimte van 18 cm
-    W.visible = false; a = -1.40 + t * 0.12; ds = +(globalThis.DS || 3150); tz = +(globalThis.TZ || 230); h = 260;
+    W.visible = false; a = -1.40 + t * 0.12; ds = +(globalThis.DS || 2750); tz = +(globalThis.TZ || 110); h = 200; G.rotation.y = 0.42; G.position.set(150, 0, 0);
     delen.forEach(m => { m.visible = true; m.position.copy(m.userData.dir).multiplyScalar(16 + 10 * t); m.position.z *= 1.6; });
-    const rx = -Math.sin(a), ry = Math.cos(a), K = 300;          // bouwruimte rechts van de vaas, vanuit de camera gezien
-    const bz = -450 - 75;                                         // onderkant gelijk met het onderste deel
+    const rx = -Math.sin(a), ry = Math.cos(a), K = 330;          // bouwruimte rechts van de vaas, vanuit de camera gezien
+    const bz = -470;                                         // onderkant gelijk met het onderste deel
     RR.forEach(o => { o.position.x = o.userData.p.x + rx * K; o.position.y = o.userData.p.y + ry * K; o.position.z = o.userData.p.z + bz; });
     b0.position.set(rx * K, ry * K, bz - 1.6);
     cam.position.set(Math.cos(a) * ds + rx * K * 0.5, Math.sin(a) * ds + ry * K * 0.5, tz + h); cam.lookAt(rx * K * 0.5, ry * K * 0.5, tz); r.render(sc, cam); return; }
-  else if (mode === 'bewijs') { delen.forEach(m => { m.visible = true; m.position.copy(m.userData.dir).multiplyScalar(18 + 32 * Math.min(1, t * 2.5)); m.position.z *= 1.6; });
+  G.rotation.y = 0; G.position.set(0, 0, 0);
+  if (mode === 'bewijs') { delen.forEach(m => { m.visible = true; m.position.copy(m.userData.dir).multiplyScalar(18 + 32 * Math.min(1, t * 2.5)); m.position.z *= 1.6; });
     a = -1.75 + t * 0.7; ds = 3400; tz = -230; h = 560; }
   else { delen.forEach((m, i) => { m.visible = i === 4; });
     const g = delen[4].userData.g; const c = new THREE.Vector3(); g.boundingBox.getCenter(c); delen[4].position.set(-g.boundingBox.max.x, -c.y - 20, -c.z);

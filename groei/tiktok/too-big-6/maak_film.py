@@ -20,16 +20,16 @@ o = lambda x: HOOK + (x - B1)/SN1
 subs = [("A 90 cm sword.\nA 25 cm printer.", HOOK, o(t['split']) - 0.1, 1500),
         ("Hit Split to fit.", o(t['split']) - 0.1, HOOK + DC, 1500),
         ("4 parts.\nEvery part fits the bed.", HOOK + DC, HOOK + DC + DD, 1500),
-        ("4 parts, pulled apart.\n5 pins in the zip.", HOOK + DC + DD, HOOK + DC + DD + DE, 1640)]
+        ("4 parts, pulled apart.\n3 pins in the zip.", HOOK + DC + DD, HOOK + DC + DD + DE, 1640)]
 for i, s in enumerate(subs): bord(s[0], f'tekst/sub{i}.png', y=s[3])
-im = Image.new('RGBA', (1080, 1920), (0,0,0,0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, 112)
+im = Image.new('RGBA', (1080, 1920), (0,0,0,0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, 100)
 txt = "Too big for\nyour printer?"; bb = d.multiline_textbbox((0,0), txt, font=f, align='center', spacing=10)
-w, h = bb[2]-bb[0], bb[3]-bb[1]; x, y = (1080-w)//2, 210
+w, h = bb[2]-bb[0], bb[3]-bb[1]; x, y = (1080-w)//2, 200
 d.rounded_rectangle((x-50, y-40, x+w+50, y+h+56), 34, fill=(255,214,10,245))
 d.multiline_text((x, y-bb[1]), txt, font=f, fill=(19,33,58), align='center', spacing=10)
-# versie 2: labels bij het resultaat (vaas 40 cm in 12 delen, lege bouwruimte 18 cm), posities gemeten in rauw/hook/000.png
+# versie 3 (Daan #1209 C2): zwaard schuin en groot, labels links van het zwaard en in de bouwruimte. versie 2: labels bij het resultaat (vaas 40 cm in 12 delen, lege bouwruimte 18 cm), posities gemeten in rauw/hook/000.png
 g = ImageFont.truetype(B, 60)
-for tx, cx, cy in [("Free, in\nyour browser", 770, 640), ("90 cm sword,\n4 parts", 770, 880), ("25 cm\nprinter", 705, 1400)]:
+for tx, cx, cy in [("Free, in\nyour browser", 250, 760), ("90 cm sword,\n4 parts", 250, 1010), ("25 cm\nprinter", 745, 1560)]:
     bb = d.multiline_textbbox((0,0), tx, font=g, align='center', spacing=6); w2, h2 = bb[2]-bb[0], bb[3]-bb[1]
     d.rounded_rectangle((cx-w2//2-28, cy-h2//2-22, cx+w2//2+28, cy+h2//2+30), 22, fill=(19,33,58,235))
     d.multiline_text((cx-w2//2, cy-h2//2-bb[1]), tx, font=g, fill='white', align='center', spacing=6)
