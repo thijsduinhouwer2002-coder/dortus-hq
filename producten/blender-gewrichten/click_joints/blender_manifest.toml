@@ -5,7 +5,7 @@ name = "Click Joints"
 tagline = "Articulated, poseable 3D print figures: ball joints, bend range"
 maintainer = "Dortus <thijs@dortus.com>"
 type = "add-on"
-website = "https://dortus.com/click-joints/?utm_source=blender&utm_medium=addon-prefs"
+website = "https://dortus.com/click-joints/"
 tags = ["Mesh", "Modeling", "Sculpt"]
 blender_version_min = "4.2.0"
 license = ["SPDX:GPL-3.0-or-later"]

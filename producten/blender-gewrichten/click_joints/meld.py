@@ -132,7 +132,11 @@ class CLICK_JOINTS_OT_beoordeel(bpy.types.Operator):
 
     @classmethod
     def description(cls, _context, properties):
-        return "Open the reviews page to leave a rating" if properties.url else "Don't ask again"
+        if not properties.url:
+            return "Don't ask again"
+        if "extensions.blender.org" in properties.url:
+            return "Open the reviews on Blender Extensions"
+        return "Open the reviews page to leave a rating"
 
     def execute(self, context):
         if self.url:

@@ -110,8 +110,10 @@ stap("gratis tagline hooguit 64 tekens, zonder punt, met articulated of poseable
      and "ball joint" in tag_g[0].lower() and "3d print" in tag_g[0].lower(), tag_g[0] if tag_g else "geen tagline")
 
 web_g = [r.split('"')[1] for r in man_g.splitlines() if r.startswith("website")]
-stap("gratis website met utm_source=blender en utm_medium=addon-prefs, geldige URL tot 200 tekens (#639)",
-     web_g == ["https://dortus.com/click-joints/?utm_source=blender&utm_medium=addon-prefs"], web_g[0] if web_g else "geen website")
+# 8 dec (conversie, keuring A6, besluit hoofdchat): de website zonder utm. Met utm_source=blender toonde dortus.com het
+# verkoopblok #from-blender voor Pro, en de knop Website in de voorkeuren is Blender-UI (voorwaarden 6.1 en 6.3).
+stap("gratis website kaal https://dortus.com/click-joints/, zonder utm (keuring A6, voorwaarden 6.1 en 6.3)",
+     web_g == ["https://dortus.com/click-joints/"], web_g[0] if web_g else "geen website")
 
 zb = zipfile.ZipFile(betaald)
 nb = zb.namelist()

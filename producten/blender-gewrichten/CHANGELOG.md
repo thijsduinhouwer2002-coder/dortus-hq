@@ -10,6 +10,9 @@ Write each line from the user's side, at most 5 lines per version.
 ### Added
 - After your first joint with a Good fit, a small "Rate Click Joints" button at the bottom of the panel opens the reviews on Blender Extensions. Click it or the X and it does not ask again. No popups.
 
+### Changed
+- The Website button in Preferences opens dortus.com/click-joints without a tracking tag.
+
 ## 0.1.5 (7 Dec 2026)
 
 ### Changed
