@@ -34,6 +34,11 @@ Als de tool in het eerste scherm staat en Split Pro pas na het knippen verschijn
 - Tak `split-knop-390` (bc10547): knop "Split to fit" op 390 x 844 in het eerste scherm.
 - Verzoek scorebord (Split Pro-kliks per plek, trechter knipper) in `berichten/meter.md`.
 
+## Run 3 (9 dec, gekeurd, plaatsrij `commercie/plaatsrij/2026-12-09-splitpro-3.md`)
+- Tak `splitpro-proberen` (64df682): Split Pro gratis proberen op het eigen model (preview in 3D, downloads pas na kopen), kaart onder de downloadknoppen, tekening horizontaal.
+- Tak `split-knop-360` (70a0a10): knop ook op 360 x 740 in het eerste scherm.
+- Kan-punten keuring: geheugen van de preview vrijgeven, magneetgaten beter zichtbaar in de preview, preview sluiten bij een nieuw bestand.
+
 ## Volgende 3 stappen
 1. Na merge en live: meting na 24 en 72 uur (Amami `split-bestand-geladen` per weergave, `pro-kaart-getoond`, `koop-gumroad-split-pro` per plek; Gumroad checkout-opens). Vraag het scorebord om een regel Split Pro-kliks per plek (bestand van de meter-agent, niet van mij).
 2. Kan-punten uit de keuring: knop ook op 390 x 844 en 1366 x 768 in het eerste scherm; nummer in de tekening altijd horizontaal; kaart direct onder de downloadknoppen; app.js splitsen (kaart naar `procard.js`).
