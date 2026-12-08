@@ -1,0 +1,1 @@
+{"les":"git pull overschrijft FETCH_HEAD: na een losse git fetch van een tak eerst mergen, of de tak bij naam fetchen naar een eigen ref; mijn eerste merge van 1.1.21 was daardoor een lege merge (main in main). Ook: rtk geeft ok terug, controleer met git log.","label":"hoofdchat","datum":"2026-12-09"}
