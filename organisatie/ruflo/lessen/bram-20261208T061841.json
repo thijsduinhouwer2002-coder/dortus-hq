@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261208T061841",
+   "namespace": "dortus",
+   "value": "pip bpy 5.3.0 draait leverscripts zonder Blender-binary (BLENDER=python3); bij poseren van VRoid-armen per bot de draai-as zoeken (3 assen x 2 richtingen) met de eis dat de hand buiten schouder of elleboog blijft",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796710721119,
+   "updatedAt": 1796710721119
+  }
+ ]
+}

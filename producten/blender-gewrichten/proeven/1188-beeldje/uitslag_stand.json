@@ -1,0 +1,19 @@
+{
+ "houding": "stand",
+ "maat_mm": [
+  76.8,
+  48.6,
+  206.4
+ ],
+ "voet_mm": 48.6,
+ "gesloten": true,
+ "fouten": [],
+ "genus": 46,
+ "vlakken": 488868,
+ "delen_mee": [
+  "Body"
+ ],
+ "buiten": [],
+ "seconden": 24,
+ "blender": "5.3.0"
+}
