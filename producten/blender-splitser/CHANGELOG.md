@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.21
+- New: thin walls get pins too. A helmet, mask or armor shell with a thin wall (we tested 2 and 3 mm) used to get no pins at all: the cut through the wall is too narrow for a hole. Now Click Cuts adds a small round boss on the inside of the wall at each such cut, half on each part, with the pin hole in the middle. Two per cut where they fit, so the parts line up and cannot turn. The outside of your model stays exactly as it was. The result line says it, like "8 pins (8 in inner bosses)". Thick parts get their pins as before. Bosses are for pins only: with magnets or rods a thin wall still gets the note to glue it. Don't want them? Switch off Thin walls: add inner bosses in step 3 under More settings.
+
 ## 1.1.20
 - New: Rods as a third joint, next to Pins and Magnets (step 3, Joint). Each cut gets a hole on both sides for a rod you buy: a metal rod, a wooden dowel or a carbon tube. Set the rod diameter and length; each hole is half the rod plus 0.3 mm deep for glue, and the clearance goes on the diameter. Handy for long props like swords and staffs, where a printed pin is the weak spot. No pin plate to print; the panel, the result line and README.txt say how many rods of which size you need (rods not included). A face too small for the rod gets a note that says why, like with magnets.
 

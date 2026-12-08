@@ -6,6 +6,9 @@ name: "Regisseur 70 (Short knip-webtool, #1060)"
 # controles (ffprobe, geluid_check). Loopt vanzelf zodra de hoofdchat de stem van Max in de map zet
 # (commercie/filmpjes/regisseur-70/webtool-short-elevenlabs.mp3). Zonder mp3: Kokoro als tijdelijke stem, nooit voor
 # keuring. Uitkomst in release regisseur-70 (of regisseur-70-proef). Niets geplaatst.
+# 8 dec: knop Split staat nu onder het vak Split Pro, de opname scrollt er met het wiel heen (webtool_opname.py).
+# 8 dec 12:50 (keuring Daan #1210): HERGEBRUIK=1 neemt niet opnieuw op maar monteert de opname die al in release
+# regisseur-70 staat (die Daan keurde) opnieuw: zin 5 eruit (tijden.py SCHRAP), ondertitel boven het zwaard.
 on:
   push:
     branches: [main]
@@ -25,6 +28,7 @@ env:
   KOKORO_VOICES_SHA: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
   MAP: commercie/filmpjes/regisseur-70
   OPN: /tmp/opname
+  HERGEBRUIK: "1"
 
 jobs:
   film:
@@ -50,6 +54,8 @@ jobs:
       - name: Python-pakketten en Chromium
         run: |
           python3 -m pip install -q playwright mss==9.0.2 python-xlib numpy pillow soundfile
+          # les van #1021 (keuring Daan #1201): zingrenzen uit woordtijden (faster-whisper), niet uit stiltes
+          python3 -m pip install -q faster-whisper==1.2.1
           python3 -m playwright install --with-deps chromium
           if [ "${{ steps.stem.outputs.proef }}" = "1" ]; then
             python3 -m pip install -q kokoro-onnx==0.6.1
@@ -66,8 +72,21 @@ jobs:
           KOKORO_STEM: am_michael
         run: |
           if [ "${{ steps.stem.outputs.proef }}" != "1" ]; then export STEM_MP3="$GITHUB_WORKSPACE/$MAP/webtool-short-elevenlabs.mp3" STEM_BRON=elevenlabs; fi
+          export WHISPER_MODEL=base.en
           python3 $MAP/tijden.py /tmp/tijden && head -c 1500 /tmp/tijden/tijden.json
+          if [ "${{ steps.stem.outputs.proef }}" != "1" ]; then
+            python3 -c "import json,sys; s=json.load(open('/tmp/tijden/tijden.json'))['stem']; print('knippen', s.get('knippen'), s.get('onzeker')); sys.exit(0 if s.get('knippen')=='whisper' and not s.get('onzeker') else 1)" || { echo "FOUT: zingrenzen niet uit woordtijden"; exit 1; }
+          fi
+      - name: Opname uit de release (hergebruik)
+        if: env.HERGEBRUIK == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p $OPN /tmp/klaar
+          gh release download regisseur-70 -R "$GITHUB_REPOSITORY" -p opname-ruw.mp4 -p film.json -p muis.txt -D $OPN --clobber
+          ls -la $OPN
       - name: Opnemen (echt scherm 1920x1080, 30 bps)
+        if: env.HERGEBRUIK != '1'
         run: |
           mkdir -p /tmp/klaar
           timeout 900 xvfb-run -a --server-args="-screen 0 1920x1080x24 -noreset" python3 $MAP/webtool_opname.py $OPN 2>&1 | tee /tmp/klaar/opname.log
@@ -75,7 +94,7 @@ jobs:
           grep -q '"zip"' $OPN/film.json || { echo "FOUT: opname niet tot het eind"; exit 1; }
       - name: Montage
         run: |
-          ffmpeg -v error -y -i $OPN/scherm-ruw.ts -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p $OPN/opname-ruw.mp4
+          if [ -s $OPN/scherm-ruw.ts ]; then ffmpeg -v error -y -i $OPN/scherm-ruw.ts -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p $OPN/opname-ruw.mp4; fi
           cp $OPN/opname-ruw.mp4 /tmp/klaar/opname-ruw.mp4
           python3 $MAP/maak_plan.py $OPN /tmp/tijden/tijden.json /tmp/klaar/plan.json
           python3 $MAP/monteer_short.py $OPN /tmp/tijden/stem-short.wav /tmp/klaar/webtool-short.mp4 /tmp/klaar/plan.json | tee /tmp/klaar/tijdlijn.json

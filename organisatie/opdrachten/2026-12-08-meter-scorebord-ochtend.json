@@ -1,0 +1,11 @@
+{
+  "workflow": "scorebord.yml",
+  "invoer": {},
+  "van": "meter",
+  "waarom": "run 48003460625 van 06:35 UTC brak af (cancelled), klok telde hem als beurt",
+  "uitslag": {
+    "run_id": 48012563620,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48012563620",
+    "gestart": "2026-12-08T07:39:47Z"
+  }
+}

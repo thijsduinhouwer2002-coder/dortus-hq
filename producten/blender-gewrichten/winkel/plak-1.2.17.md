@@ -1,5 +1,7 @@
 # Plakkaart Click Joints Pro 1.2.17 (Bram, ma 7 dec 2026, #1089)
 
+**VERVANGEN door `plak-1.2.18.md` (di 8 dec, #1180): 1.2.17 niet meer plakken.**
+
 **Komt na 1.2.16 (live sinds za 5 dec 23:30, `commercie/geplaatst.md`).** Kopers komen van 1.2.16. Prijzen, de kitregel, de video en de avatar-alinea's niet aanraken.
 
 **Waarom (geld):** de zet is de avatar-lijn. Een koper met een VRoid-avatar in rok of jurk kreeg tot nu flarden onder het lijf of een zaagrand aan de zoom. Dat is het eerste wat hij in het exploded-beeld ziet. Met 1.2.17 is de rok zonder flarden en de jurkzoom glad (GEZIEN, `proeven/979-rok/`, `proeven/1071-zoom/`). Ook furry-avatars met digitigrade benen krijgen nu knieën. Effect op verkoop: GOK.

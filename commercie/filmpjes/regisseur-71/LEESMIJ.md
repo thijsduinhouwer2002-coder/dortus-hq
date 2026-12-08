@@ -51,7 +51,45 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Let op bij nakijken: `ffmpeg -ss` op de .ts zit 1,4 s naast de filmtijd (pts begint op 1,4). Pak beelden met `select=n` op beeldnummer, anders lijkt de knie niet te bewegen.
 - op21 te krap: bij dij plus onderbeen met factor 1.15 zwaait het onderbeen boven uit beeld; nu factor 1.7. Eindbeeld Exploded view: figuur klein, nu factor 0.75. Opname 22 met die kaders: 1573 beelden, 30/1, 0 buiten 1/30 s, vangnet alleen `bones poging 0`; knie blijft nu helemaal in beeld bij buigen en rood (GEZIEN, 13 beelden zelf bekeken). Voorleestekst daarna naar de hoofdchat. Zin 31 zegt nu wat de grijze boog is ("The grey arc shows how far it bends", add-on noemt het een protractor).
 
-## Nog te doen (eerst)
+## Di 8 dec 14:20 tot 15:10 (GEZIEN, Regisseur, nieuwe container, Blender 5.3.0, Pro 1.2.16 uit pro-zip-vast.sh: GELIJK)
+- Opname 23 (zonder stem): 1573 beelden, ffprobe 30/1, vangnet alleen `bones poging 0`, knie stop 135,12, rood tot 147,4, 9 nieuwe STL. Maar: de botten van de VRoid-rig stonden als grote grijze wig (wortelbot van de vloer tot de heup) en spijlen over de rok, in bijna elk beeld. Dat was de "grijze waaier" van hiervoor: het is de rig, niet Show bend range.
+- Opgelost: `sp.overlay.show_bones = False` in de opzet (alleen weergave, de rig blijft). Opname 24 (`film-opname24.json`): zelfde uitkomst (1573 beelden, 30/1, vangnet alleen `bones poging 0`, 8 gewrichten, 9 STL) en het beeld is schoon (contactblad 32 beelden plus 4 losse beelden zelf bekeken).
+- Met stem loopt de tekst na Export nog door (zin 38 tot 41): `avatar_lang.py` draait nu rustig rond de figuur tot het eind van de stem, in plaats van te eindigen op een stilstaand beeld (alleen met CC_TIJDEN, nog niet getoetst).
+- Nieuw: `tijden_lang.py` en `monteer_lang.py` (kopie van regisseur-32), workflow `.github/workflows/regisseur-71.yml` (proef met Kokoro via workflow_dispatch, echt vanzelf zodra `lang-elevenlabs.mp3` er staat; Pro-zip uit 8facd57 met GELIJK-toets, nooit in de release; één beeld per zin in `beelden-per-zin.zip`), `thumb.py` en `thumb-a.jpg` (twee echte beelden uit op24), blinde test `organisatie/blindtest/sets/click-joints-pro-yt-lang-vroid.json`, `beschrijving.md` (titel, beschrijving, hoofdstukken: tijden uit `avatar-lang-hoofdstukken.txt` van de echte montage).
+
+## Di 8 dec 15:20 tot 16:10 (GEZIEN, Regisseur): uitslag Kokoro-proef (run 48076716984, release `regisseur-71-proef`)
+- Alles groen: 290,3 s (4:50 met Kokoro; Max spreekt meestal trager, GOK), ffprobe 30/1, 8709 beelden, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,3), whisper 41 van 41 zinnen binnen 0,3 s (grootste 0,1 s), vangnet alleen `bones poging 0`, niets te laat. 8 gewrichten, knie stop 135,12, rood tot 147+, 9 STL.
+- Zelf bekeken: overzicht (20 beelden), eerste beeld, 8 beelden knie en einde: knie buigt, stopt, rood met "+14° past limit"; Export met "9 STL files" in de balk; camera draait rustig rond tot het eind.
+- Fout gevonden: hoofdstuk 1 (zin 1 tot 4, 35 s) stond op een leeg Blender-raster, want importeren begint pas bij zin 5. Eerste beeld was dus een leeg raster. Opgelost in `monteer_lang.py` (`voorproef()`): onder hoofdstuk 1 nu beelden uit dezelfde echte opname (6 s hele figuur vanaf zin 38, dan de knie die buigt en rood wordt uit zin 32 en 33, dan weer de figuur), met label "The result, later in this video". Getoetst met `--beeld` op 0,5/4/12/25/34/36 s uit de proefopname (6 beelden zelf bekeken): klopt, op 36 s weer de echte import met label "1 Import your VRM". Volle montage met voorproef nog niet gedraaid: nieuwe Kokoro-proef aangezet na de push.
+- Klein, niet opgelost: in het bend-spoor één beeld terug (134,2 naar 131,6 naar 136,3) vlak voor de stop. In beeld nauwelijks te zien; laten.
+- Hoofdstuktijden met Kokoro: 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:23, 4:08, 4:19. Pas in `beschrijving.md` zetten uit de montage op Max.
+
+## Di 8 dec 18:19 tot 18:40 (GEZIEN, Regisseur): uitslag Kokoro-proef 48108494389 (release `regisseur-71-proef`, commit a33401b)
+- Groen: 290,1 s, 8703 beelden, ffprobe 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,2), whisper 41 van 41 binnen 0,3 s (grootste 0,1 s; zin 23 nu 0,05, de 0,81 van de vorige proef was dus meetruis), vangnet alleen `bones poging 0`, laat: geen. lijst_tikken 12 (was 40), 8 gewrichten, knie stop 135,12, rood tot 148,95.
+- Zelf bekeken (12 beelden plus overzicht): 182 s "Done: 8 joints", 188 s lijst Figure joints in beeld bij zin 29, 194 en 200 s melding over de nek groot boven in beeld bij zin 30, 204 en 207 s paneel terug in de oude stand met Bend 0.00 boven de ondertitel (de fout van de vorige proef is weg), 214 s Bend 107 en onderbeen omhoog, 220 s rood met "+14° past limit".
+- Klein gat: beeld 0 had nog geen ondertitel (zin 1 begint op 0,35 s). Nu staat de hook-vraag vanaf beeld 0 (`Lagen` in monteer_lang.py, ook in de .srt). Getoetst met Lagen op tijden.json van de proef: ondertitel op t=0. Geen nieuwe proef nodig: de echte montage op Max laat het zien.
+- Wacht nu alleen nog op de mp3 van Max (ElevenLabs-credits, hoofdchat 17:11). Daarna draait de workflow vanzelf.
+
+## Di 8 dec 19:20 tot 20:25 (GEZIEN, Regisseur): definitieve montage met Kokoro (besluit Thijs 18:23)
+- Workflow kreeg `definitief=1`: zelfde keten als de proef (Kokoro am_michael), maar release `regisseur-71` met eerlijke notitie. Run 48128901162 (commit 6843e96): alle controles groen: 290,1 s, ffprobe 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,2), whisper 41 van 41 binnen 0,3 s (grootste 0,1), vangnet alleen `bones poging 0`, laat: geen.
+- Maar de laatste stap faalde: release `regisseur-71` maken gaf HTTP 403 "Resource not accessible by integration". De film is dus nergens bewaard. Vermoeden (GOK): GITHUB_TOKEN mag geen nieuwe tag zetten op een commit die zelf een workflow wijzigt (6843e96 wijzigde alleen de workflow); eerdere releases (regisseur-70) maakte de bot wel. Vanuit deze sessie mag ik geen releases maken (geweigerd).
+- Daarom opnieuw gestart vanaf een commit die geen workflow raakt (deze commit). Faalt het weer met 403, dan: in de workflow een terugval toevoegen (upload-artifact, of uploaden naar de bestaande release `regisseur-71-proef` met aangepaste notitie).
+- `beschrijving.md` heeft nu "Voice: Kokoro (open-source text-to-speech)." Hoofdstuktijden nog invullen uit `avatar-lang-hoofdstukken.txt` (montage.json) van de geslaagde run; met deze tekst waren ze in de proeven 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:23, 4:08, 4:19 (nog nakijken).
+- Lengte 4:50, opdracht zei 5 tot 8 min. Niet opgevuld (Thijs koos deze Kokoro-proef); staat als punt in de keuring.
+
+## Nog te doen (eerst, 8 dec avond)
+- Kokoro-proef 48088450701 nagekeken (groen: 290,2 s, 30/1, 0 tijdstempels buiten 1/30 s, geluid GOED, whisper 41 van 41 binnen 0,1 s, vangnet alleen de eerste Bones-klik; voorproef onder hoofdstuk 1 en de hook kloppen, GEZIEN). Twee gaten gevonden:
+  1. Zin 29 "the list shows every joint": de lijst (vak Figure joints) stond niet in beeld. Nu scrolt de opname tijdens zin 29 en 30 omlaag tot de rij "Labels" en daarna even ver terug (avatar_lang.py, metingen lijst_tikken en lijst_labels). Nog niet getoetst.
+  2. De reden voor de nek (gele melding in de statusbalk) stond maar ±0,25 s in beeld, achter de ondertitel, 20 s voor zin 30. Nu zet monteer_lang.py het laatste echte beeld van die melding groot boven in beeld tijdens zin 30 (melding()). Lokaal getoetst met --beeld op de proef: leesbaar.
+  Zin 41 zei "the list always tells you why a joint was skipped": klopt niet (de lijst toont geen redenen, de melding wel). Nu "Pro always tells you why". Beschrijving ook.
+- Proef 10 s te kort voor de opdracht (5 tot 8 min): Kokoro 4:50 (GEZIEN, ffprobe 290,2 s). Max meestal trager (GOK); valt Max onder 5:00, dan melden in het issue, niet opvullen.
+
+## Nog te doen (eerst, 8 dec)
+- Nieuwe Kokoro-proef met voorproef nakijken (eerste beeld, overgang op 35 s).
+- Wachten op de mp3 van Max (`lang-elevenlabs.mp3`, hoofdchat, gevraagd 7 dec 22:51): workflow draait dan vanzelf.
+- Na de echte montage: hoofdstuktijden in `beschrijving.md`, 10+ beelden zelf bekijken, Keur-issue voor Daan.
+
+## Nog te doen (eerst, 7 dec, gedaan of vervangen)
 - Knie-kader op dij plus onderbeen (`paar("Left hip")` deel B), nu staat de knie tegen de bovenrand.
 - De grijze waaier (Show bend range) is groot en grijs bij deze schaal: in de tekst uitleggen ("the grey fan shows the measured bend range") of eerst het oogje uit. Exploded view: delen gaan op deze schaal nauwelijks uit elkaar, nakijken.
 - Daarna: volledige proef nakijken (10+ beelden), voorleestekst naar de hoofdchat (stap 2 hieronder).
@@ -67,5 +105,26 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 2. Volledige proef zonder vangnet, minstens 10 beelden zelf bekijken, dan voorleestekst onderaan `berichten/hoofdchat.md` als `regisseur-71/lang-elevenlabs.mp3`.
 3. Workflow `regisseur-71.yml` (zoals regisseur-32: Kokoro-proef, dan vanzelf op de mp3), thumbnail met `thumb.py` uit een echt beeld, blinde test, titel en beschrijving met hoofdstukken en `https://dortus.com/avatar/?utm_source=youtube&utm_medium=avatar&utm_campaign=lang-vroid`, keuring Daan.
 
+- 8 dec 17:45, proef 48098402428 rood op twee punten: (1) lijst-scroll bij zin 29 kon zijn grens nooit halen (paneel houdt onder de lijst op), dus 40 tikken met elk een tesseract-ronde en daarna 40 terug: zin 31 2,08 s te laat en het paneel schoot boven de oude stand uit (GEZIEN, beeld 205 s). Gerepareerd in avatar_lang.py: grens onderrand - 220, stoppen als 'Labels' stilstaat, alleen echte tikken terug, terug beginnen op tijd. Nog niet getoetst. (2) whisper zin 23 -0,81 s (zin 1 tot 40 zijn dezelfde Kokoro-audio als de groene proef ervoor; GOK: whisper-ruis na de korte zin 'Click it.'). Met de mp3 van Max wordt opnieuw gemeten.
+- Stem Max wacht op ElevenLabs-credits (hoofdchat 17:11: 3.514 over, 3.624 nodig). Inkorten tot onder 3.514 kost ±110 tekens en maakt de video nog korter dan de 5 min uit de opdracht: niet gedaan.
+
 ## Titel (concept)
 `VRoid avatar to poseable 3D print in Blender, step by step (VRM to STL)`
+
+## Di 8 dec 21:20 tot 21:40 (GEZIEN, Regisseur): definitieve film staat in release `regisseur-71`
+- Run 48140281441 (commit 79aefd3, raakt geen workflow): release `regisseur-71` nu wel gemaakt door de bot. Dat past bij het vermoeden dat de 403 kwam doordat 6843e96 zelf een workflow wijzigde (GOK, niet bewezen).
+- Controles (GEZIEN): 290,0 s, 8701 beelden, 1920x1080, ffprobe 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,3, ook lokaal nagedraaid), whisper 41 van 41 binnen 0,3 s (grootste 0,1), vangnet alleen `bones poging 0`, laat: geen. 8 gewrichten, knie stop 135,12.
+- Zelf bekeken, 16 beelden (0 tot 288 s): hook-vraag met ondertitel op beeld 0 boven de voorproef "The result, later in this video"; import op 40 s nog op het lege raster terwijl zin 5 de importer uitlegt (de klik volgt meteen); avatar op ware grootte; paneel met fit test; nekmelding groot bij zin 30; knie rood met "+14° past limit"; Export met "9 STL files" in de statusbalk; prijzen en kitdienst; einde draait rustig rond.
+- Klein, niet opgelost, gaat mee naar Daan: bij 262 tot 288 s staat de muispijl op het label "Left knee" (dekt een letter af); geen link of url in beeld aan het eind (de stem zegt "Both links are in the description"); lengte 4:50, opdracht zei 5 tot 8 min.
+- Hoofdstuktijden in `beschrijving.md` ingevuld uit `avatar-lang-hoofdstukken.txt`: 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:22, 4:08, 4:19.
+- Thumbnail `thumb-a.jpg`: blinde test GESLAAGD (Gemini gemiddeld plek 1, `organisatie/blindtest/uitslag/click-joints-pro-yt-lang-vroid-2026-12-08-1502.md`; Mistral deed niet mee, HTTP 402).
+- Volgende: keuring door Daan (Keur-issue). Na een ja: één regel "klaar om te plaatsen" onderaan `berichten/hoofdchat.md`.
+
+## Di 8 dec 22:18 tot 22:40 (Regisseur): keuring Lotte #1241 'nee', één moet-punt
+- Moet (gedaan): zin 2 begon met "Yes." op de hook-vraag. Dat belooft dat de print werkt; niet getest. Nu: "In this video I take a VRoid avatar ... to printable parts with joints, step by step, in Blender." ("real" ook weg).
+- C5 (gedaan): zin 28 zegt nu ook wat de waarschuwing na Figure from rig is ("The warning is about the thin skirt and frills I mentioned: those bits are left out."). Geen aantal genoemd: dat wisselt per opname (719, 734, 910).
+- C3 (gedaan): `tijden_lang.py` STAART 2,4 naar 12,4 s: 10 s extra rustig ronddraaiend eindbeeld voor een YouTube-eindscherm.
+- C4 (gedaan): voor het eind-draaien gaat de muis naar de lege hoek linksonder in de weergave, niet meer op het label "Left knee".
+- C2 (knie achter in het been, koperfeedback Bram): niet aangeraakt. Wacht op Bram; verandert Pro, dan 3:27 tot 4:13 opnieuw.
+- Nieuwe tijdlijn lokaal met Kokoro (GEZIEN): 41 zinnen, film 304,7 s (5:04, nu wel binnen 5 tot 8 min), laatste zin eindigt op 292,3 s. Hoofdstukken 0:00, 0:34, 1:10, 1:39, 2:15, 2:44, 3:27, 4:13, 4:24.
+- Nieuwe run met definitief=1 gestart na deze push; uploadt met --clobber in de bestaande release `regisseur-71` (oude film met "Yes." wordt vervangen).

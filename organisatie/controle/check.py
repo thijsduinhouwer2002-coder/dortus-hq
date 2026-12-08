@@ -36,7 +36,7 @@ GRENS_BERICHTEN = 60000  # berichten/<naam>.md; oud werk naar berichten/archief/
 
 def omvang(van, tot):
     cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-only", "--diff-filter=AM", van] + ([tot] if tot else [])
-    namen = subprocess.run(cmd, capture_output=True, text=True, errors="replace").stdout.split()
+    namen = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split()
     fouten = []
     for n in namen:
         grens = GRENZEN.get(n)
@@ -61,7 +61,7 @@ def diff(van, tot):
     # --no-renames: een hernoemd bestand telt als nieuw, dus de hele inhoud wordt gecontroleerd.
     basis = ["git", "-c", "core.quotePath=false", "diff", "--unified=0", "--no-color", "--no-renames", "--diff-filter=AM"]
     cmd = basis + [van, tot] if tot else basis + [van]
-    uit = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    uit = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     # Faalt git diff (bijv. blob:none kan een oud bestand niet ophalen), dan is er niets gecontroleerd:
     # dat is rood, nooit stil groen (keuring R1, 19 nov).
     if uit.returncode != 0:

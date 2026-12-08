@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T131820",
+   "namespace": "dortus",
+   "value": "Spiegel in de browser: wissel hoek 2 en 3 van elke driehoek, anders binnenstebuiten; check met volume met teken (negatief = binnenstebuiten) en Manifold union voor half naar heel",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796735900761,
+   "updatedAt": 1796735900761
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T101414",
+   "namespace": "dortus",
+   "value": "playwright: na een bestand laden verdwijnt de voorbeeldknop (#example zit in #fileinfo), dus voor een tweede test eerst page.goto opnieuw; draaien in three.js zonder spiegelen: assen wisselen en bij een oneven wissel één as omkeren",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796724854091,
+   "updatedAt": 1796724854091
+  }
+ ]
+}

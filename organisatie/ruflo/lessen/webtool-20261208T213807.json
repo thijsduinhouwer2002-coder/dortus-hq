@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T213807",
+   "namespace": "dortus",
+   "value": "Manifold extrude met twist geeft linksdraaiende schroefdraad; mirror([1,0,0]) maakt hem rechts. Vlak-tegen-vlak in union geeft losse delen: 0,01 mm laten overlappen. Shapes niet vrijgeven loopt het wasm-geheugen vol: verse Module() per bouw.",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796765887345,
+   "updatedAt": 1796765887345
+  }
+ ]
+}

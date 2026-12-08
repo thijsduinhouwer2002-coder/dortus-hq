@@ -20,7 +20,8 @@ AMAMI_START = "2026-11-16"  # Amami staat sinds 16 nov ±20:30 op dortus.com; ee
 AMAMI_PAUZE = 7
 # productpagina's op dortus.com; alles eronder telt bij dat product
 # Meter 5 dec: /avatar (de zet, live 4 dec 22:47) en /click-cuts apart, stonden onder overig.
-PAGINAS = {"/click-joints": "Click Joints", "/avatar": "Avatar", "/click-cuts": "Click Cuts", "/ebb": "Ebb", "/rollwright": "Rollwright", "/bison-flex": "Bison & Flex", "/tt": "TikTok-adres", "/yt": "YouTube-adres"}
+# Meter 8 dec: /tools/split (gratis knipper, trechter naar Split Pro, voorrang Verspreider) apart, stond onder overig.
+PAGINAS = {"/click-joints": "Click Joints", "/avatar": "Avatar", "/click-cuts": "Click Cuts", "/tools/split": "Knipper", "/ebb": "Ebb", "/rollwright": "Rollwright", "/bison-flex": "Bison & Flex", "/tt": "TikTok-adres", "/yt": "YouTube-adres"}
 
 
 # Bezoekcijfers dortus.com: (datum, product, maat, waarde); datum is de bezoekdag, niet de meetdag

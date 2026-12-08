@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-lotte-20261208T063227",
+   "namespace": "dortus",
+   "value": "Keuren beeldje en webtool: draai het script zelf op een tweede avatar (AvatarSample_E van opengameart, curl werkt) en doe een close-up van het hoofd uit de STL; voor webtools: Playwright plus trimesh op de download, en test plat leggen met een staand beeldje op een voet",
+   "tags": [
+    "lotte"
+   ],
+   "createdAt": 1796711547709,
+   "updatedAt": 1796711547709
+  }
+ ]
+}

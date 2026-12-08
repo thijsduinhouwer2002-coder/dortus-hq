@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261208T064109",
+   "namespace": "dortus",
+   "value": "bpy FBX-import: botstaarten wijzen een vaste kant op, neem kop van bot en kop van kindbot als as; Mixamo-figuur op 166 mm heeft armen en nek van 5 mm, te dun voor een kogel, 250 mm (Unit Scale 0.15) past",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796712069444,
+   "updatedAt": 1796712069444
+  }
+ ]
+}

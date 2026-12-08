@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261208T053505",
+   "namespace": "dortus",
+   "value": "Click Joints: 'Too thin' op elk gewricht = bijna altijd de eenheid. Mixamo-FBX staat op 1,65 m onder rig-schaal 0,01; repro met pip bpy: skin-modifier-mens in cm, ouder-armature schaal 0,01, dan schaal.beste_keuze en click_joints.plaats. Remesh voxel_size is in object-eenheden, deel door matrix_world-schaal.",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796708105592,
+   "updatedAt": 1796708105592
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T133128",
+   "namespace": "dortus",
+   "value": "curl: Shopify-pagina die 403 geeft lees je via /pages/<naam>.json; contactformulieren check je op actieve captcha (site_key leeg = geen)",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796736688035,
+   "updatedAt": 1796736688035
+  }
+ ]
+}

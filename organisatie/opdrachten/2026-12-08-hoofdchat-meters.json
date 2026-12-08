@@ -1,0 +1,11 @@
+{
+  "workflow": "meters.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "eerste meting meters/stand.md na merge",
+  "uitslag": {
+    "run_id": 48126744806,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48126744806",
+    "gestart": "2026-12-08T18:09:04Z"
+  }
+}

@@ -25,5 +25,8 @@ Sample avatar: AvatarSample_D, CC0 (opengameart.org).
 #vrchat #vroid #3dprinting #blender
 ```
 
-## Nog te doen
-Mp3 van Max, dan de film nakijken (geluid_check, 10 beelden), blinde test (`organisatie/blindtest/sets/kitdienst-short-eerste.json`), "Keur: Short kitdienst" voor Daan.
+## Stand di 8 dec 09:30
+Film met stem Max: release `regisseur-69` (run 48001544625): 36,5 s, 1095 beelden op 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (GEZIEN). 13 beelden zelf bekeken. Eerste beeld blinde test GESLAAGD (7 dec). Ter keuring bij Daan: #1201.
+
+## Stand di 8 dec 10:40 (na keuring Daan #1201, nee)
+Oorzaak: de workflow had geen faster-whisper, dus `stem/splits.py` viel terug op stiltes en knipte bij de dubbele punt in zin 6. Daardoor liepen beeld en ondertitels vanaf zin 5 achter. Nu: faster-whisper base.en in de workflow, en de run stopt als de grenzen niet uit woordtijden komen. Lokaal met whisper (GEZIEN): zin 5 17,90 tot 22,27; zin 6 22,57 tot 26,33; zin 7 26,63 tot 30,49; zin 8 30,79 tot 35,31 s, gelijk aan Daans meting. Eindkaart staat dan 5,7 s. Kan-punt: "Files only: we don't print or ship." op de eindkaart groter en wit.

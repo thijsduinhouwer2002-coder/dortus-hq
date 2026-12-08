@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-daan-20261208T175914",
+   "namespace": "dortus",
+   "value": "keuren: bronnen van outreach-mails met curl plus html-strip nalezen; let op detached HEAD na pull, push dan HEAD:main",
+   "tags": [
+    "daan"
+   ],
+   "createdAt": 1796752754697,
+   "updatedAt": 1796752754697
+  }
+ ]
+}

@@ -86,7 +86,10 @@ def main():
     f2 = ImageFont.truetype(POP, 120)
     t = "$29"
     d.text(((W - d.textlength(t, font=f2)) / 2, y + 30), t, font=f2, fill=(255, 255, 255))
-    voet(im, "Files only: we don't print or ship.", y=1830, g=30)
+    # keuring Daan #1201 (kan): eerlijkheidszin groter en wit
+    f3 = ImageFont.truetype(POP, 50)
+    t = "Files only: we don't print or ship."
+    d.text(((W - d.textlength(t, font=f3)) / 2, 1660), t, font=f3, fill=(255, 255, 255))
     im.save(uit / "eind.jpg", quality=93)
     print("kaarten:", sorted(p.name for p in uit.glob("*.jpg")))
 

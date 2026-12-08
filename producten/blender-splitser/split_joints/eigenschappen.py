@@ -70,6 +70,10 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
     pen_auto: BoolProperty(
         name="Smaller pins on small faces", description="Use a smaller pin (down to 3 mm) where the default "
         "does not fit", default=True)
+    naven: BoolProperty(
+        name="Thin walls: add inner bosses", description="Where a wall is too thin for a pin (a helmet or armor "
+        "shell of 2 or 3 mm), add a small boss on the inside of the wall at the cut, with the pin hole in it. "
+        "Pins only, not magnets or rods. The outside stays as it is", default=True)
     pen_lengte_mm: FloatProperty(
         name="Pin length (mm)", description="Total length of a pin. Each hole is half this deep plus 0.3 mm",
         default=12.0, min=4.0, max=60.0, step=50, precision=1)
@@ -195,7 +199,7 @@ def verbind_opties(inst):
     if inst.verbinder == "ROD":
         return verbinders.staaf_opties(inst.staaf_mm, inst.staaf_lengte_mm, inst.speling_mm, inst.wand_mm)
     return {"pen_d": inst.pen_mm, "speling": inst.speling_mm, "wand": inst.wand_mm, "auto": inst.pen_auto,
-            "min_d": 3.0, "pen_lengte": inst.pen_lengte_mm}
+            "min_d": 3.0, "pen_lengte": inst.pen_lengte_mm, "naven": inst.naven}
 
 
 def magneten(scene):

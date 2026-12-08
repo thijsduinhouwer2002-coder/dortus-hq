@@ -1,0 +1,28 @@
+{
+  "titel": "Split Pro op Gumroad: omslag en thumbnail v2 (8 dec 2026)",
+  "rol": "You print models at home on a 3D printer, and many models you want are bigger than your printer bed. You look at paid tools that split a big STL into parts that fit and join them again. They cost between $12 and $22. Based on this image alone, which paid tool would you click and buy first?",
+  "ons": [
+    {
+      "naam": "Split Pro omslag 1280x720: 'Magnet holes instead of pins', gesplitste vuurtoren plus uitsnede snijvlak met twee magneetgaten",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/winkel/split-pro-beeld/split-pro-omslag-1280x720.png"
+    },
+    {
+      "naam": "Split Pro thumbnail 600x600: 'Magnet holes', zelfde scene",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/winkel/split-pro-beeld/split-pro-thumb-600x600.png"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "BedSplit, Split Models for 3D Printing with Dovetail Keys and Dowels ($22, itch.io, GEZIEN curl 8 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyNzA1MzE2LmpwZw==/315x250%23c/bIiRLG.jpg"
+    },
+    {
+      "naam": "PrintForge Split & Pin ($15, itch.io, GEZIEN curl 8 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyOTcyNTIzLnBuZw==/315x250%23c/j0%2FbTA.png"
+    },
+    {
+      "naam": "LayerMechanic Dovetail Maker ($12, itch.io, GEZIEN curl 8 dec)",
+      "url": "https://img.itch.zone/aW1nLzMwMzk2NzUyLnBuZw==/315x250%23c/4eZPhn.png"
+    }
+  ]
+}

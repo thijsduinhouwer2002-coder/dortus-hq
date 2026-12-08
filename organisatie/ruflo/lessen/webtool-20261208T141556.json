@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T141556",
+   "namespace": "dortus",
+   "value": "manifold-3d: unie van twee exact rakende halven kan genus 1 (knik) geven terwijl het manifold heet; trimesh zegt dan niet waterdicht. Voor half naar heel: vlak op de snijkant weghalen en spiegelbeeld aan de rand zetten.",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796739356219,
+   "updatedAt": 1796739356219
+  }
+ ]
+}

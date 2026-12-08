@@ -210,11 +210,31 @@ def naar_en_klik(pag, sel, naam, fx=0.5, fy=0.5, voor=0.25, na=0.3):
 
 
 def scrol_naar(pg, y, duur=0.9):
-    """Rustig scrollen met het muiswiel van X (echte invoer)."""
-    nu = pg.evaluate("scrollY")
-    stappen = int(abs(y - nu) / 53)   # één wielklik is ongeveer 53 CSS-px in Chromium
-    for _ in range(stappen):
-        wiel(y < nu, 1, duur / max(1, stappen))
+    """Rustig scrollen met het muiswiel van X (echte invoer). Gesloten lus: eerst één wielklik meten (Chromium scrolt
+    soepel en de stap hangt af van de schaal), dan de rest in gelijke klikken, dan bijsturen tot de plek klopt."""
+    def stil():
+        vorig, t0 = pg.evaluate("scrollY"), time.monotonic()
+        while time.monotonic() - t0 < 1.5:
+            time.sleep(0.08)
+            nu = pg.evaluate("scrollY")
+            if abs(nu - vorig) < 0.5:
+                return nu
+            vorig = nu
+        return vorig
+    nu = stil()
+    if abs(y - nu) < 30:
+        return
+    wiel(y < nu, 1, 0.05)
+    na = stil()
+    stap = max(20.0, abs(na - nu))
+    rest = int(round(abs(y - na) / stap))
+    if rest > 0:
+        wiel(y < na, rest, max(0.04, duur / rest))
+    for _ in range(6):
+        nu = stil()
+        if abs(y - nu) <= stap / 2:
+            break
+        wiel(y < nu, 1, 0.05)
 
 
 def main():
@@ -284,9 +304,29 @@ def verloop(pg, pag):
         klik()
         time.sleep(0.6)
         film["metingen"]["printer"] = pg.evaluate("document.getElementById('printer').selectedOptions[0].text")
-        # 3. Split to fit
+        # 3. Split to fit. Sinds di 8 dec staat het vak "Split Pro" boven de knop, dus de knop valt onder het scherm:
+        #    eerst met het wiel omlaag (muis boven het formulier), na de uitslag weer omhoog naar de weergave.
+        boven0 = pg.evaluate("scrollY")
+        fx0, fy0, fw0, fh0 = pag.vak("#form")
+        glij(fx0 + fw0 * 0.62, min(SH - 160, fy0 + fh0 * 0.5), 0.5)
+        time.sleep(0.15)
+        deel("omlaag")
+        onder = pg.evaluate("(() => { const b = document.getElementById('go').getBoundingClientRect();"
+                            " return scrollY + b.bottom - innerHeight + 120; })()")
+        if onder > boven0:
+            scrol_naar(pg, onder, 0.8)
+            time.sleep(0.35)
         naar_en_klik(pag, "#go", "Split", voor=0.4, na=0.1)
         wacht_op(pg, "!document.getElementById('result').hidden", 180000)
+        deel("uitslag binnen")
+        time.sleep(0.5)
+        fx0, fy0, fw0, fh0 = pag.vak("#form")
+        glij(fx0 + fw0 * 0.62, min(SH - 160, max(200, fy0 + 200)), 0.45)
+        time.sleep(0.1)
+        if pg.evaluate("scrollY") > boven0:
+            scrol_naar(pg, boven0, 0.8)
+            time.sleep(0.4)
+        film["metingen"]["go_vak"] = pag.vak("#go")
         deel("delen")
         film["metingen"]["uitslag"] = pg.locator("#sum").text_content()
         film["metingen"]["onder"] = pg.locator("#sub").text_content()
@@ -328,7 +368,9 @@ def verloop(pg, pag):
         # 6. omlaag naar de uitslag en de bestanden
         glij(150, vy + vh * 0.7, 0.6)   # naast de weergave, anders zoomt het wiel de 3D in plaats van de pagina
         deel("scrollen")
-        doel = pg.evaluate("scrollY + document.getElementById('files').getBoundingClientRect().bottom - innerHeight + 40")
+        # 8 dec: de uitslag staat nu onder de weergave; zo ver scrollen dat de kop van de uitslag bovenin staat, dan
+        # vullen uitslag, zipknop en bestanden de staande uitsnede (niet de lege weergave)
+        doel = pg.evaluate("scrollY + document.getElementById('sum').getBoundingClientRect().top - 230")
         scrol_naar(pg, doel, 1.0)
         time.sleep(0.4)
         deel("uitslag")

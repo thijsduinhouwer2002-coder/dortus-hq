@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261208T043715",
+   "namespace": "dortus",
+   "value": "benen_los en rok: spleetdoos alleen zo diep als de dij (stralen in y vanaf een punt op het dijbot, eerste raak is de huid), log met [cj-spleet]; kit F 30 cm duurt 943 s, Shino 355 s als tegenproef",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796704635919,
+   "updatedAt": 1796704635919
+  }
+ ]
+}

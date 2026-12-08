@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T091450",
+   "namespace": "dortus",
+   "value": "Bedpasser: draai splitModel van de knipper zelf voor het aantal delen in plaats van een eigen schatting, dan klopt het altijd en is de test simpel (zelfde getal); cache per bedmaat (MINI en A1 mini, Ender 3 en K1 delen er een)",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796721290315,
+   "updatedAt": 1796721290315
+  }
+ ]
+}

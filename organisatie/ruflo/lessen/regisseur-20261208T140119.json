@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261208T140119",
+   "namespace": "dortus",
+   "value": "Blender overlay: VRoid-rig toont het wortelbot als grote grijze wig over de benen; Overlays > Bones uit (sp.overlay.show_bones=False) maakt het beeld schoon zonder de rig te raken",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796738480016,
+   "updatedAt": 1796738480016
+  }
+ ]
+}

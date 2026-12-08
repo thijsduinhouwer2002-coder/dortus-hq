@@ -15,7 +15,15 @@ Write each line from the user's side, at most 5 lines per version.
 - Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump: holes are closed first, and if the copy still comes out much smaller than your model, it says so and keeps your model as it was.
 - Make watertight on a large model (like a life-size character) no longer runs Blender out of memory, also in Blender 4.2 LTS: the voxel size grows to fit, and the message says which size it used.
 
-## 0.1.5 (not released yet)
+## 0.1.6 (8 Dec 2026)
+
+### Added
+- After your first joint with a Good fit, a small "Rate Click Joints" button at the bottom of the panel opens the reviews on Blender Extensions. Click it or the X and it does not ask again. No popups.
+
+### Changed
+- The Website button in Preferences opens dortus.com/click-joints without a tracking tag.
+
+## 0.1.5 (7 Dec 2026)
 
 ### Changed
 - The line asking for a rating after a Good fit is gone. The panel now ends with "Report a problem" only.

@@ -170,6 +170,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             stap.prop(inst, "pen_mm")
             stap.prop(inst, "pen_auto")
             stap.prop(inst, "pen_lengte_mm")
+            stap.prop(inst, "naven")
         stap.prop(inst, "speling_mm")
         if inst.verbinder == "MAGNET":
             stap.label(text="Magnets use half: clearance on the diameter", icon="INFO")

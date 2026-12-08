@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T145950",
+   "namespace": "dortus",
+   "value": "Poly Haven (api.polyhaven.com, CC0) is via curl bereikbaar en geeft gedetailleerde vrije modellen; scanmodellen dicht maken met trimesh voxelized(1.5).fill().marching_cubes plus filter_taubin, niet met decimeren (breekt dicht)",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796741990858,
+   "updatedAt": 1796741990858
+  }
+ ]
+}

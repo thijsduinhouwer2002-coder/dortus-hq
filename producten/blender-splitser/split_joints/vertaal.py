@@ -372,6 +372,16 @@ JA = {
     "This settings file has no printer or clearance in it": "この設定ファイルにはプリンターもクリアランスもありません",
     "No click_cuts_settings.json in this zip. Split again on dortus.com/tools/split/": "この zip には click_cuts_settings.json がありません。dortus.com/tools/split/ でもう一度分割してください",
     "File not found": "ファイルが見つかりません",
+    # 1.1.20: inner bosses for thin walls. The boss line must not end on a bare "本": is_info() matches the tail
+    # after the last {}, and "ピン {} 本" ends many other lines.
+    "Thin walls: add inner bosses": "薄い壁：内側にボスを追加",
+    "Where a wall is too thin for a pin (a helmet or armor shell of 2 or 3 mm), add a small boss on the inside of the wall at the cut, with the pin hole in it. Pins only, not magnets or rods. The outside stays as it is":
+        "壁が薄くてピンが入らない所（2〜3 mm のヘルメットや鎧のシェル）では、切断面の壁の内側に小さなボスを付け、その中にピン穴を開けます。ピンのみで、マグネットやロッドには使えません。外側はそのままです",
+    " ({} in inner bosses)": "（うち {} 本は内側のボス）",
+    "{} pins ({} in inner bosses), {:.2f} mm clearance": "ピン {} 本（うち {} 本は内側のボス）、クリアランス {:.2f} mm",
+    "{}: thin wall: {} pins in inner bosses": "{}：薄い壁のため、ピン {} 本を内側のボスに入れました",
+    "Inner bosses left out: the model with bosses was not watertight ({} bad edges)":
+        "内側のボスを省きました：ボス付きのモデルがウォータータイトではありませんでした（不正な辺 {} 本）",
 }
 
 _KONTEKSTEN = ("*", "Operator")  # labels use "*", operator names "Operator"; both, so every key is found

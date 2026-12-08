@@ -1,15 +1,23 @@
-# Dagrapport ma 7 dec 2026 (concept 21:00, hoofdchat HP)
+# Dagrapport di 8 dec 2026 (concept 20:45, hoofdchat op de HP)
 
-**Verkoop (eerlijk):** Click Joints Pro 4 betaald in totaal: Gumroad 2 ($19 en $12, GEZIEN dashboard), Superhive 2 ($19,80, GEZIEN dashboard). Gumroad telt gratis codes mee als verkoop (toont 6). Vandaag geen nieuwe betaalde verkoop (GEZIEN). Click Cuts: 0.
+## Cijfers (GEZIEN, meters/stand.md 19:10)
+- Betaald: 3 verkopen totaal, $38,22, allemaal Click Joints Pro. Vandaag geen nieuwe verkoop. Click Cuts en Split Pro: 0.
+- Gratis: 787 downloads Click Joints (Blender Extensions), 22 op Printables. Beoordelingen: 1 in alle winkels samen.
+- Bing (3 maanden): 310 vertoningen, 9 kliks; vooral oude Confluence-pagina's.
 
-**Wat de klant vandaag nieuw ziet:**
-- 14 dagen geld terug op Click Cuts en Click Joints Pro (Gumroad, curl GEZIEN).
-- Galerijbeeld "Every joint and how far it bends" op Pro (plek 3) en voor/na-beeld op de avatar-kit (plek 2).
-- Pennenmaker live: https://dortus.com/tools/pins/
-- Click Cuts 1.1.18 gebouwd (instellingen uit de gratis knipper laden), nog niet in de winkel.
+## Wat er vandaag veranderde
+- Werkwijze: repo opgeruimd (10.858 naar 8.041 bestanden, 113 naar 49 workflows, ai-handel eruit, Hats blijft), CLAUDE.md versie 4 (keuren in dezelfde run, maat per product, hoofdchat beslist over tekst onder naam Thijs na keuring), nieuw bord.
+- Meters: meters/stand.md elke ochtend 06:30 vanzelf.
+- Vindbaarheid: 3 onderzoeken (Blender-winkels, modelsites, site en BOOTH). Al doorgevoerd: itch.io titels en korte teksten met 'Blender Add-on', platforms aan; dortus.com 38 titels, og-tags, werkende Split Pro-knop, sitemap; Bing Webmaster Tools aan.
+- Bewijs: review-mail aan de 2 kopers verstuurd; eerste echte koperfeedback binnen (ball joints werken, hinges snijden te veel, wil documentatie) en beantwoord; print-vraag aan gratis downloaders gekeurd, gaat 9 dec uit.
+- Live: STL-weger en STL-spiegel, Short over de knipper, 19 outreach-mails, Mixamo-antwoord.
 
-**Ploeg:** 11 agents weer aan na het uitzetten van 19:36. Voorrang gezet: reviews en printfoto's vragen (Verspreider), etalage dortus.com (Vindbaar), film als eerste cover (Beeldmaker), Split Pro $19 (Webtool; eerste keuring nee, wordt hersteld). Ruismeter 24 u: 61% productcommits (doel 60).
+## Bij Thijs
+- Anthropic-betaling van €217,80 mislukt (Stripe-mail): nakijken.
+- Superhive: Click Cuts sinds 27 nov in review (403).
+- Belastinggegevens en Pay Portal (mails 4 dec, waarschijnlijk CGTrader/Hyperwallet).
 
-**Tegenvallers:** Jinxxy verwijderde Pro en Click Cuts (geen VR); bezwaar voor Pro ingediend. Click Cuts op Superhive al 10 dagen Pending (zit in de rij volgens support).
-
-**Van Thijs nodig:** (1) "ja nieuwe code" voor een gratis code buiten de repo; (2) een print van één figuur of de proefstrip: Shade (Awtter) en de reviews wachten op een foto.
+## Morgen
+- 20 mails: print-vraag en affiliate H.
+- Gekeurde winkelteksten Superhive, Gumroad, BOOTH en Printables plaatsen.
+- Bram: documentatie Pro en het hinge-probleem. Webtool: VRM naar STL. Regisseur: lange VRoid-video.

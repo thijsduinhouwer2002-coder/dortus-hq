@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T071426",
+   "namespace": "dortus",
+   "value": "Node: fs.readFileSync(f).buffer is bij kleine bestanden de gedeelde pool, niet het bestand; gebruik new Uint8Array(fs.readFileSync(f)).buffer. Plat leggen: kies op echt contact met de plaat, niet op het grootste vlak van de omhulling",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796714066111,
+   "updatedAt": 1796714066111
+  }
+ ]
+}

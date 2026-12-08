@@ -678,6 +678,9 @@ def opzet():
     sp = gebied_3d()[1].spaces.active
     sp.shading.color_type = "TEXTURE"   # de echte kleuren van de avatar
     sp.shading.show_cavity = False
+    # 8 dec (op23): de botten van de VRoid-rig staan als grote grijze wiggen en spijlen over de benen en de rok (het
+    # wortelbot van de vloer tot de heup). Weergave > Overlays > Bones uit: alleen weergave, de rig blijft zoals hij is.
+    sp.overlay.show_bones = False
     yield 0.8
     _, gebied = gebied_3d()
     gebied.spaces.active.show_region_ui = False   # de gebruiker drukt straks zelf op N
@@ -933,6 +936,44 @@ def verloop():
     yield 1.0
     if klaar_bij("figuur"):
         return
+    # 8 dec (#1075, Kokoro-proef 48088450701): zin 29 zegt "the list shows every joint", maar de lijst (vak Figure
+    # joints, onder het hoofdpaneel) stond niet in beeld. Nu tijdens zin 29 en 30 omlaag tot de rij "Labels" in die
+    # lijst staat, muis erbij, en daarna precies even ver terug, zodat de Bend-zoeker van zin 31 werkt zoals eerst.
+    yield from op(29, 0.0)
+    ui_ = rect("UI")
+    yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + int(ui_[3] * 0.5), 0.35)
+    # Proef 48098402428: de grens (onderrand - 300) was nooit te halen, want onder 'Labels' staat alleen de lijst
+    # van 8 rijen en daarna houdt het paneel op. Gevolg: 40 tikken met elk een tesseract-ronde (±0,9 s), het paneel
+    # stond al lang stil, en terug 40 tikken maakte zin 31 2,08 s te laat. Nu: grens onderrand - 220, stoppen zodra
+    # 'Labels' niet meer omhoog gaat (paneel op zijn eind), en alleen de tikken terug die echt iets deden.
+    grens = ui_[1] + ui_[3] - 220
+    tikken = 0
+    teken()
+    q_l = ocr("Labels", vak=rect("UI"))
+    vorige = None
+    while tikken < 36:
+        if q_l is not None and q_l[1] <= grens:
+            break
+        if q_l is not None and vorige is not None and vorige[1] - q_l[1] < 6:
+            tikken -= 3   # deze stap deed niets meer: het paneel staat op zijn eind
+            break
+        vorige = q_l
+        yield from wiel(False, 3)
+        tikken += 3
+        yield 0.1
+        teken()
+        q_l = ocr("Labels", vak=rect("UI"))
+    tikken = max(tikken, 0)
+    film["metingen"]["lijst_tikken"] = tikken
+    film["metingen"]["lijst_labels"] = q_l
+    if q_l:
+        yield from naar(q_l[0] - 40, q_l[1] + 60, 0.5)
+    else:
+        film["vangnet"].append("lijst niet in beeld")
+    yield from op(31, -0.4 - 0.3 - tikken * 2.0 / FPS)   # terug klaar vlak voor zin 31 (2 beelden per tik)
+    ui_ = rect("UI")
+    yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + int(ui_[3] * 0.5), 0.3)
+    yield from wiel(True, tikken)
     # ---------------------------------------------------------- HOOFDSTUK buigen: linkerknie, Bend tot de stop en rood
     yield from op(31, 0.0)
     wm = bpy.context.window_manager
@@ -1055,6 +1096,15 @@ def verloop():
         film["vangnet"].append("export")
     film["metingen"]["export_nieuw"] = nieuw
     yield 1.5
+    # 8 dec: met stem loopt de tekst na Export nog door (zin 38 tot 41, prijs en kitdienst). Niet op een stilstaand
+    # laatste beeld eindigen: de figuur in delen rustig ronddraaien tot het eind van de stem.
+    if TIJDEN:
+        yield kader(stukken(), duur=1.0, factor=0.75)
+        # keuring Lotte #1241 (C4): de muis bleef op het label "Left knee" staan; hand naar de lege hoek linksonder
+        # in de weergave, daar draait hij verder zonder iets af te dekken
+        we = rect("WINDOW")
+        yield from naar(we[0] + 170, we[1] + we[3] - 145, 0.6)
+        yield from wacht(TIJDEN["lengte"] - 0.2, True, "eind", 60)
     deel("eind")
 
 

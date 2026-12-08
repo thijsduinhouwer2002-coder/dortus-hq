@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T200655",
+   "namespace": "dortus",
+   "value": "Bij de bedpasser: kies de maat zo dat de uitslag niet afhangt van een twijfelachtige printermaat, en noem geen aantal delen als de knipper een klein los stukje maakt",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796760415717,
+   "updatedAt": 1796760415717
+  }
+ ]
+}

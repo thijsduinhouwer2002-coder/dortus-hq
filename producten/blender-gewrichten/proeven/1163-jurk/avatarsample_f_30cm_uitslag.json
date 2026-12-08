@@ -1,0 +1,25 @@
+{
+ "gewrichten": [
+  "Left elbow · Hinge · 0–135°",
+  "Right elbow · Hinge · 0–135°",
+  "Left knee · Hinge · 0–135°",
+  "Right knee · Hinge · 0–135°",
+  "Left shoulder · Ball · ±20°",
+  "Right shoulder · Ball · ±20°",
+  "Left hip · Hinge · 0–57°",
+  "Right hip · Hinge · 0–57°"
+ ],
+ "overgeslagen": "Neck (only a tiny ball fits here (the bone sits near the skin))",
+ "delen": 9,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "vast": [],
+ "snippers_weg": 86,
+ "verlies": [],
+ "stl": 9,
+ "fit_test": 20,
+ "seconden": 943,
+ "blender": "5.2.5 LTS"
+}

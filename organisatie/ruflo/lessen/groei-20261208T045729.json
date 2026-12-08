@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T045729",
+   "namespace": "dortus",
+   "value": "Kijker van de knipper in een opname: sleep alleen horizontaal (mouse.move cx+110, cy), anders kantelt three.js naar bovenaanzicht en zie je een vlek; muispijl-overlay verbergen met display none voor je de kijker filmt. Pengaten in een deel vind je met trimesh aan de bodemrand op 6,3 mm achter het snijvlak.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796705849337,
+   "updatedAt": 1796705849337
+  }
+ ]
+}

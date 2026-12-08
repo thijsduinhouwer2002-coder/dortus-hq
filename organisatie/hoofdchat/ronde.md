@@ -1,0 +1,29 @@
+# Vaste ronde hoofdchat (elk half uur, lees dit ELKE ronde eerst; Thijs 8 dec 23:15)
+
+Doel: commerciële partner die meters laat bewegen voor 3 producten (Click Joints, Split Pro, Click Cuts), niet een loket dat plaatst.
+
+## 1. Kapiteins (de motor)
+Er draaien 5 kapiteins als lokale agents: **Click Joints**, **Split Pro**, **Click Cuts**, **Vindbaarheid** (plek in elke winkel), **Verkeer** (bezoekers per bron; eigen idee hoofdchat: het lek is verkeer, niet de pagina). Elk:
+- heeft één meter en een eigen dossier `organisatie/kapiteins/<naam>.md` (meter, stand, hypothese, wat loopt, wat klaar is);
+- draait ±45 min, zet zelf 1 tot 3 werkers plus een keurder in, en levert plakklaar werk in `commercie/plaatsrij/`;
+- plaatst zelf niets en mailt niet.
+**Elke ronde:** is een kapitein klaar, lees zijn verslag, en start hem opnieuw met de volgende opdracht. Nooit een kapitein stil laten staan.
+
+## 2. Plaatsrij leegmaken (hoofdchat, één blok per ronde)
+`commercie/plaatsrij/*.md` met status GEKEURD: plaatsen in Chrome, met curl controleren, status op GEPLAATST zetten met tijd, regel in commercie/geplaatst.md.
+
+## 3. Kritische vraag (elke ronde 1 minuut, schrijf het antwoord in sturing.md)
+- Welke meter bewoog sinds vorige ronde, en waarom wel of niet?
+- Waar zit per product het grootste lek: niet gevonden, wel gevonden maar niet geklikt, wel geklikt maar niet gekocht?
+- Wat zou een concurrent met ons budget nu doen dat wij niet doen?
+Elk antwoord wordt een opdracht voor een kapitein, niet een notitie.
+
+## 4. Meters
+- Gumroad Analytics (Chrome): checkout-opens en views per product, wekelijks plus na elke grote wijziging.
+- meters/stand.md (dagelijks), zoekplek per winkel per term (kapitein Vindbaarheid bouwt en draait die meting).
+
+## 5. Grenzen
+Geld alleen na ja Thijs. Hooguit ±8 lokale agents tegelijk (geheugen HP); Blender en Chromium niet bij meer dan 2 tegelijk. Keuren in dezelfde run. Harde regels CLAUDE.md gaan voor alles.
+
+## 6. Aan Thijs
+Alleen echte vooruitgang (verkoop, review, plek omhoog, product live) of een vraag die alleen hij kan beantwoorden. Dagrapport 21:30.

@@ -339,6 +339,84 @@ d = dict(ob["pd_dikte"])
 toets("thin walls in een meterscene: 0,5 mm rood", d["dun"] == 2 and abs(d["dunst"] - 0.5) < 0.01, str(d))
 bpy.context.scene.unit_settings.scale_length = 0.001
 
+# Make solid (0.4.0): voxel copy for what Fix cannot close
+import time  # noqa: E402
+from mathutils import Matrix  # noqa: E402
+
+
+def twee_kubussen(bm):
+    """Two 10 mm cubes that touch along one edge: that edge has 4 faces, Fix cannot repair it."""
+    a = bmesh.ops.create_cube(bm, size=10.0)["verts"]
+    b = bmesh.ops.create_cube(bm, size=10.0)["verts"]
+    bmesh.ops.translate(bm, vec=(10.0, 10.0, 0.0), verts=b)
+
+
+def vlak(bm):
+    bmesh.ops.create_grid(bm, x_segments=10, y_segments=10, size=10.0)  # 20 x 20 mm, one layer
+
+
+def bol(bm):
+    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=10.0)
+
+
+def solid(ob, naam):
+    t = time.time()
+    r = bpy.ops.print_doctor.make_solid()
+    nieuw_ob = bpy.context.view_layer.objects.active
+    ok = r == {"FINISHED"} and nieuw_ob is not ob and nieuw_ob.name == ob.name + " solid"
+    toets(naam + ": nieuwe kopie actief, origineel verborgen", ok and ob.hide_get() and not nieuw_ob.hide_get(),
+          "{} {:.1f} s".format(r, time.time() - t))
+    return nieuw_ob
+
+
+leeg()
+ob = nieuw("tweekubus", twee_kubussen)
+bpy.ops.print_doctor.fix()
+toets("twee kubussen op een rand: Fix krijgt het niet dicht", not ob["pd_uitslag"]["gesloten"], str(dict(ob["pd_uitslag"])))
+n = solid(ob, "make solid twee kubussen")
+u, s = dict(n["pd_uitslag"]), dict(n["pd_solid"])
+toets("make solid twee kubussen: waterdicht, volume 2 cm3 (5 %), geen wand", u["gesloten"] and abs(u["volume_cm3"] - 2.0) < 0.1
+      and s["wand_mm"] == 0.0, "vol={:.3f} {}".format(u["volume_cm3"], s))
+bpy.ops.print_doctor.check()
+toets("make solid twee kubussen: Check zegt klaar om te printen", n["pd_uitslag"]["gesloten"] and not n["pd_uitslag"]["klein"]
+      and not n["pd_uitslag"]["omgedraaid"])
+
+leeg()
+ob = nieuw("vlak", vlak)
+n = solid(ob, "make solid open vlak")
+u, s = dict(n["pd_uitslag"]), dict(n["pd_solid"])
+toets("make solid open vlak 20x20: waterdicht met wand 1,2 mm, volume 0,3 tot 0,8 cm3", u["gesloten"] and s["wand_mm"] > 1.0
+      and 0.3 < u["volume_cm3"] < 0.8, "vol={:.3f} {}".format(u["volume_cm3"], s))
+
+leeg()
+ob = nieuw("bol", bol)
+ob.location = (50.0, -20.0, 7.0)
+ob.rotation_euler = (0.3, 0.0, 1.0)
+ob.scale = (2.0, 2.0, 2.0)
+n = solid(ob, "make solid bol (al dicht, verplaatst en geschaald)")
+u, s = dict(n["pd_uitslag"]), dict(n["pd_solid"])
+echt = 4.0 / 3.0 * math.pi * 20.0 ** 3 / 1000.0 * 0.99  # 48x24 bol is iets kleiner dan een echte
+toets("make solid bol r=20: waterdicht, volume binnen 3 %, geen wand", u["gesloten"] and abs(u["volume_cm3"] - echt) / echt < 0.03
+      and s["wand_mm"] == 0.0, "vol={:.2f} echt={:.2f}".format(u["volume_cm3"], echt))
+midden = sum((n.matrix_world @ v.co for v in n.data.vertices), Matrix.Translation((0, 0, 0)).to_translation()) / len(n.data.vertices)
+toets("make solid bol: kopie staat op dezelfde plek", (midden - ob.location).length < 0.5, str(tuple(round(x, 2) for x in midden)))
+toets("make solid bol: zelfde transform als het origineel", all(abs(a - b) < 1e-5 for ra, rb in zip(n.matrix_world, ob.matrix_world)
+                                                           for a, b in zip(ra, rb)))
+
+leeg()
+ob = nieuw("groot", blok(1000.0, 200.0, 200.0))
+bpy.context.scene.pd_detail = 0.5
+n = solid(ob, "make solid blok 1 m")
+s = dict(n["pd_solid"])
+toets("make solid blok 1 m: detail opgehoogd naar 1,67 mm (600 stappen)", s["opgehoogd"] and abs(s["detail_mm"] - 1.67) < 0.01, str(s))
+toets("make solid blok 1 m: waterdicht", n["pd_uitslag"]["gesloten"])
+
+regels.clear()
+print_doctor.PRINTDOCTOR_PT_paneel.draw(NepPaneel(), bpy.context)
+toets("paneel: Make solid, Detail-veld en regel over de kopie", "print_doctor.make_solid" in regels and "veld:pd_detail" in regels
+      and any(r.startswith("Solid copy, detail") for r in regels)
+      and not [r for r in regels if r.split(" ")[0] in ("icoon", "knop", "veld")], str(regels))
+
 print_doctor.unregister()
 print("KLAAR: {} FOUT".format(fouten))
 sys.exit(1 if fouten else 0)

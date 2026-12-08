@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261208T072336",
+   "namespace": "dortus",
+   "value": "ffprobe-duur na de echte stem altijd naast de 30 s-grens leggen: geschatte tijden gaven 34 s, Max gaf 29,7 s; tijden.py MIN_LENGTE vult de staart",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796714616250,
+   "updatedAt": 1796714616250
+  }
+ ]
+}

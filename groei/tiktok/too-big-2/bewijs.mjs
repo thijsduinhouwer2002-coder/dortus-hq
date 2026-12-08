@@ -1,4 +1,4 @@
-import { createRequire } from 'module'; const { chromium } = createRequire('/home/claude/.npm-global/lib/node_modules/x.js')('playwright');
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
 // Opening en bewijs (Part 1 vijfde versie, na nee Daan #1130): boven de hele helm (32 cm) die uit de bouwruimte van 256 mm steekt, onder de echte delen uit de zip
 // van de knipper (rauw/delen, niets aangepast, alleen terug op hun plek gezet met rauw/plek.json en iets uit elkaar), met de 9 echte pennen.
 // Daarna zoomt de camera in op één snijvlak (deel 1, kant van deel 4) met de pengaten.
@@ -43,9 +43,17 @@ for (const g of PIN) { const bb = g.boundingBox; g.translate(-(bb.min.x+bb.max.x
 sc.add(P); { const pb = new THREE.Box3().setFromObject(P); P.position.set(40 - pb.min.x, 95 - pb.min.y, -66 - pb.min.z); P.rotation.set(0,0,0); }
 const pg = await ld('pin1.stl'); pg.rotateY(Math.PI / 2); pg.computeVertexNormals(); const PN = [];
 for (const h of GATEN) { const m = new THREE.Mesh(pg, mat(0xf4f4f4)); m.userData.h = h; delen[4].add(m); PN.push(m); }
+RR.forEach(o => o.userData.p = o.position.clone());
 window.zet = (t, mode) => {
-  let a, ds, tz, h; RR.forEach(o => o.visible = mode === 'hook'); b0.visible = mode === 'hook'; W.visible = mode === 'hook'; P.visible = false; PN.forEach(m => m.visible = mode === 'detail');
-  if (mode === 'hook') { delen.forEach(m => m.visible = false); a = -0.95 + t * 0.10; ds = 2050; tz = 300; h = 240; }
+  let a, ds, tz, h; RR.forEach(o => o.visible = mode === 'hook'); b0.visible = mode === 'hook'; W.visible = false; P.visible = false; PN.forEach(m => m.visible = mode === 'detail');
+  if (mode === 'hook') {   // versie 2 (Daan #1162): open met het resultaat, de 12 echte delen uit elkaar naast de lege bouwruimte van 18 cm
+    W.visible = false; a = -0.80 + t * 0.12; ds = +(globalThis.DS || 2000); tz = +(globalThis.TZ || 60); h = 260;
+    delen.forEach(m => { m.visible = true; m.position.copy(m.userData.dir).multiplyScalar(16 + 10 * t); m.position.z *= 1.6; });
+    const rx = -Math.sin(a), ry = Math.cos(a), K = 270;          // bouwruimte rechts van de vaas, vanuit de camera gezien
+    const bz = -200 - 30;                                         // onderkant gelijk met het onderste deel
+    RR.forEach(o => { o.position.x = o.userData.p.x + rx * K; o.position.y = o.userData.p.y + ry * K; o.position.z = o.userData.p.z + bz; });
+    b0.position.set(rx * K, ry * K, bz - 1.6);
+    cam.position.set(Math.cos(a) * ds + rx * K * 0.5, Math.sin(a) * ds + ry * K * 0.5, tz + h); cam.lookAt(rx * K * 0.5, ry * K * 0.5, tz); r.render(sc, cam); return; }
   else if (mode === 'bewijs') { delen.forEach(m => { m.visible = true; m.position.copy(m.userData.dir).multiplyScalar(18 + 32 * Math.min(1, t * 2.5)); m.position.z *= 1.6; });
     a = -1.1 + t * 1.2; ds = 1950; tz = -70; h = 480; }
   else { delen.forEach((m, i) => { m.visible = i === 4; });

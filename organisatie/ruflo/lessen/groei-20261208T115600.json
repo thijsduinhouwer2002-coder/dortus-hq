@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T115600",
+   "namespace": "dortus",
+   "value": "playwright: op /tools/fit/ alleen rijen boven de vouw aanklikken (A1 mini staat bovenaan); een boundingBox buiten beeld klikt niets",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796730960117,
+   "updatedAt": 1796730960117
+  }
+ ]
+}

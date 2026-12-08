@@ -1,0 +1,49 @@
+name: Meters (elke dag 06:30 NL)
+
+# Meters, 8 dec 2026, opdracht hoofdchat ("meters maken", Thijs). Meet met meters/meet.py verkoop per product
+# per winkel, plek op zoekwoorden, beoordelingen, gratis downloads en Steam, en schrijft meters/stand.md en
+# meters/geschiedenis.csv. Commit alleen meters/ terug naar main, na de controle voor de openbare repo.
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 06:30 NL (wintertijd)
+    - cron: "10 7 * * *"   # reserve: GitHub laat geplande runs soms vallen; een tweede run op dezelfde dag vervangt de cijfers van die dag
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meters
+  cancel-in-progress: false
+
+jobs:
+  meet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none   # geschiedenis zonder alle oude bestanden (repo is groot)
+      - name: Meten, controleren en naar main
+        env:
+          # alleen lezen; meet.py print de sleutel nooit en slaat geen gegevens van kopers op
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+          TZ: Europe/Amsterdam
+        # Elke poging begint op de nieuwste main en meet opnieuw, zodat er nooit een rebase-conflict ontstaat.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 meters/meet.py
+            git add meters
+            if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
+            git commit -q -m "Meters $(date +%F) (workflow Meters, run ${GITHUB_RUN_ID})"
+            python3 organisatie/controle/check.py HEAD~1 HEAD
+            if git push -q origin HEAD:main; then echo "gepusht"; exit 0; fi
+            sleep $((poging * 10))
+          done
+          echo "push niet gelukt"; exit 1

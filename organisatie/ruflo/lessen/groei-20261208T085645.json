@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T085645",
+   "namespace": "dortus",
+   "value": "ffmpeg silencedetect (-35dB, d=0.18) geeft de zinsgrenzen van een ElevenLabs-stem; rek de stille film per stuk met trim+setpts op die grenzen in plaats van alleen het eindbeeld te verlengen",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796720205966,
+   "updatedAt": 1796720205966
+  }
+ ]
+}

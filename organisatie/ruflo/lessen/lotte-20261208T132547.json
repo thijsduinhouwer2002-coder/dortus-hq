@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-lotte-20261208T132547",
+   "namespace": "dortus",
+   "value": "Playwright met eigen testmodellen (trimesh) vindt fouten die het voorbeeldmodel van de bouwer mist: test elke stand ook op Z en op een model met een klein vlak",
+   "tags": [
+    "lotte"
+   ],
+   "createdAt": 1796736347349,
+   "updatedAt": 1796736347349
+  }
+ ]
+}

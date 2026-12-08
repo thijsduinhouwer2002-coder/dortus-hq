@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T171959",
+   "namespace": "dortus",
+   "value": "opentype.js 1.3.4 plus Manifold CrossSection NonZero maakt van tekst dichte letters; schiet eerst stralen onder de letters, anders wordt reliëf op een bolle plek een blok. Lokale repo staat los (detached HEAD): push met HEAD:main, niet main.",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796750399631,
+   "updatedAt": 1796750399631
+  }
+ ]
+}

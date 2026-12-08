@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261208T125513",
+   "namespace": "dortus",
+   "value": "Blinde test 'te simpel model' bij een codemodel: trimesh-manifold met steenlaag-groeven (ringen elke 20 mm plus verspringende voegen), schietgaten, torentjes en poort naar de camera geeft in 1 s veel meer detail; camera dichterbij via de DS/TZ-standaard in bewijs.mjs (DS 1720, TZ 80). Nodig: pip trimesh manifold3d shapely.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796734513183,
+   "updatedAt": 1796734513183
+  }
+ ]
+}

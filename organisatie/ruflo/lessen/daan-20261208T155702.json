@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-daan-20261208T155702",
+   "namespace": "dortus",
+   "value": "curl met nep-browser-UA geeft 403 op Shopify-winkels (Verifying your connection); kale curl werkt. Gatmaat in mails altijd tegen knip.js checken: speling geldt per kant",
+   "tags": [
+    "daan"
+   ],
+   "createdAt": 1796745422816,
+   "updatedAt": 1796745422816
+  }
+ ]
+}

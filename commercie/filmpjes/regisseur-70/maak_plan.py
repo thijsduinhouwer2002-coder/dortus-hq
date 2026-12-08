@@ -18,13 +18,15 @@ ZINNEN = {
     1: [("delen", 0.5, 1.0, "3d", 0.62)],
     2: [("knop voorbeeld", -0.8, 0.55, "muis", 0.8), ("model geladen", 0.1, 0.45, "muis", 0.8)],
     3: [("printerlijst", -0.2, 0.6, "lijst", 0.95), ("knop Split", -0.7, 0.4, "muis", 0.8)],
-    4: [("draaien", -0.2, 1.0, "3d", 0.62)],
-    5: [("dichtbij", -0.9, 0.5, "punt", 0.6, (25, -10)), ("bestanden", -0.5, 0.5, "bestanden", 0.95)],
+    4: [("draaien", -0.2, 1.0, "3dhoog", 0.857)],
+    5: [("dichtbij", -0.9, 0.5, "punt", 0.48, (20, 40)), ("bestanden", -0.5, 0.5, "bestanden", 0.95)],
     6: [("knop zip", -0.9, 1.0, "muis", 0.85)],
-    7: [("draaien", 2.6, 1.0, "3d", 0.62)],
-    8: [("uitslag", 0.3, 1.0, "muis", 0.85)],
+    7: [("draaien", 2.6, 1.0, "3dhoog", 0.857)],
+    8: [("delen", 0.3, 1.0, "3dhoog", 0.857, {"bron_sec": 0.9})],
 }
+# zin 5 valt weg (keuring #1210, zie tijden.py SCHRAP); de regel hierboven blijft voor als er ooit een beter beeld is
 EIND = ["FREE, NO BLENDER", "DORTUS.COM/TOOLS/SPLIT"]
+SUB_HOOG = 200    # "3dhoog": het zwaard staat onder in beeld, de ondertitel bovenin erboven (keuring #1210 moet 1)
 
 
 def muis_op(muis, t):
@@ -66,12 +68,16 @@ def main():
         tot = tijden["lengte"] if i == len(zinnen) - 1 else (z["eind"] + zinnen[i + 1]["begin"]) / 2
         t = van
         for j, (deel, plus, aandeel, soort, schaal, *punt) in enumerate(ZINNEN[z["nr"]]):
+            extra = punt.pop() if punt and isinstance(punt[-1], dict) else {}
             eind = tot if j == len(ZINNEN[z["nr"]]) - 1 else t + (tot - van) * aandeel
             if deel not in d:
                 raise SystemExit(f"deel ontbreekt in film.json: {deel}")
             duur = eind - t
             w = int(CW * schaal)
-            if soort == "3d":     # alleen de 3D-weergave, het staande zwaard vult de hoogte
+            if soort == "3dhoog":   # uitsnede tot de onderrand van het scherm: zwaard onder, vrije strook boven voor tekst
+                h0, h1 = w * 16 / 9, int(w * 0.97) * 16 / 9
+                zoom = [[0, vcx, 1080 - h0 / 2, w], [round(duur, 3), vcx, 1080 - h1 / 2, int(w * 0.97)]]
+            elif soort == "3d":     # alleen de 3D-weergave, het staande zwaard vult de hoogte
                 zoom = [[0, vcx, vcy, w], [round(duur, 3), vcx, vcy, int(w * 0.95)]]
             elif soort == "punt":
                 cx, cy = vcx + punt[0][0], vcy + punt[0][1]
@@ -86,16 +92,17 @@ def main():
                 mx, my = muis_op(muis, d[deel] + plus + min(duur * 0.7, 1.0))
                 zoom = [[0, mx + 90, my + 140, w], [round(duur, 3), mx + 90, my + 140, int(w * 0.96)]]
             stukken.append({"naam": f"zin {z['nr']}: {deel}", "van": deel, "van_plus": plus, "film_tot": round(eind, 3),
-                            "zoom": zoom})
+                            "zoom": zoom, **extra})
             t = eind
         if i == 0:   # hook: vanaf het eerste beeld, groot en geel, twee regels
             subs.append({"van": 0.0, "tot": round(z["eind"] + 0.15, 3), "regels": ["MODEL TOO BIG", "FOR YOUR PRINTER?"],
                          "g": 100, "y": 330, "geel": [0]})
             continue
-        if i == len(zinnen) - 1:   # eindbeeld: het adres om over te typen
+        if i == len(zinnen) - 1:   # eindbeeld: genummerd zwaard stil, het adres groot om over te typen
             subs.append({"van": round(z["begin"] - 0.1, 3), "tot": round(tijden["lengte"] + 1, 3), "regels": EIND,
-                         "g": 66, "y": SUB_Y - 40, "geel": [1]})
+                         "g": 72, "y": 190, "geel": [1]})
             continue
+        hoog = all(st[3] == "3dhoog" for st in ZINNEN[z["nr"]])
         groepen = woorden_groepen(z["tekst"])
         tekens = sum(len(g) for g in groepen)
         tz = z["begin"]
@@ -104,7 +111,7 @@ def main():
             last = k == len(groepen) - 1
             subs.append({"van": round(tz, 3), "tot": round(max(z["eind"], tz + dt) + 0.15 if last else tz + dt, 3),
                          "regels": [g.upper()], "g": 96,
-                         "y": 330 if z["nr"] == 5 else SUB_Y})   # zin 5: bestandenlijst staat onderaan, tekst bovenin
+                         "y": 330 if z["nr"] == 5 else (SUB_HOOG if hoog else SUB_Y)})   # zin 5: bestandenlijst staat onderaan, tekst bovenin
             tz += dt
     plan = {"uitleg": "Regisseur 70 (#1060): gemaakt door maak_plan.py uit film.json, muis.txt en tijden.json.",
             "pijl_schaal": 1.6, "stukken": stukken, "ondertitels": subs}

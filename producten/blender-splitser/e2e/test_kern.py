@@ -4,6 +4,7 @@ Checks per model: every piece fits the bed, every piece is watertight, every pin
 set clearance and is not longer than both holes, every piece has its engraved numbers, export to STL and
 3MF works (both read back and measured). Plus: a moved cut, a thin tube that gives a clear "too small" message,
 and toetsen_extra.py (bare box without voxel, open model, two selected objects, scenes in meters). Exit 1 on any error."""
+import math
 import os
 import sys
 import traceback
@@ -23,6 +24,7 @@ import toetsen_klik  # noqa: E402
 import toetsen_kleur  # noqa: E402
 import toetsen_magneet  # noqa: E402
 import toetsen_menu  # noqa: E402
+import toetsen_naven  # noqa: E402
 import toetsen_staaf  # noqa: E402
 import toetsen_web  # noqa: E402
 import toetsen_passing  # noqa: E402
@@ -314,7 +316,7 @@ def main():
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)), ("staaf", lambda: toetsen_staaf.alles(uitmap)), ("dpen", lambda: toetsen_dpen.alles(uitmap)),
                     ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
                     ("clip", lambda: toetsen_clip.alles(uitmap)), ("bedden", lambda: toetsen_bedden.alles(uitmap)),
-                    ("web", lambda: toetsen_web.alles(uitmap))):
+                    ("web", lambda: toetsen_web.alles(uitmap)), ("naven", lambda: toetsen_naven.alles(uitmap))):
         try:
             f()
         except Exception:
@@ -343,15 +345,36 @@ def verschuif(ob):
 
 
 def te_klein():
+    # Bewust herschreven bij 1.1.20 (keuring 2026-12-08-dunne-wanden, M1): de belofte is veranderd, de oude toets
+    # is niet door een fout rood geworden. Met het vinkje uit geldt de oude belofte (melding, geen pennen); met het
+    # vinkje aan (standaard) krijgt deze dunne buis pennen in blokjes aan de binnenkant, buitenkant onaangeroerd.
+    inst = bpy.context.scene.split_joints
+    modellen.mm_scene()
+    ob = modellen.buis()
+    inst.naven = False
+    splits("buis", ob)
+    bpy.ops.split_joints.split()
+    inst.naven = True
+    m = inst.meldingen
+    stap("buis zonder blokjes: melding te klein voor een pen", "too small for a pin" in m, repr(m[:200]))
+    stap("buis zonder blokjes: geen pennen", not pen_objecten())
+    for ob in stukken():
+        stap(f"buis stuk {ob['sj_stuk']}: past en waterdicht", past(maat(ob), BED) and dicht(ob)[0])
     modellen.mm_scene()
     ob = modellen.buis()
     splits("buis", ob)
     bpy.ops.split_joints.split()
-    m = bpy.context.scene.split_joints.meldingen
-    stap("buis: melding te klein voor een pen", "too small for a pin" in m, repr(m[:200]))
-    stap("buis: geen pennen", not pen_objecten())
+    m = inst.meldingen
+    n_pen = sum(len(pennen(po)) for po in pen_objecten())
+    stap("buis met blokjes: 2 pennen in blokjes", n_pen == 2 and bpy.context.scene.get("sj_naven") == 2,
+         f"{n_pen} pennen, {bpy.context.scene.get('sj_naven')} blokjes, {m[:200]!r}")
+    stap("buis met blokjes: melding zegt niet te klein", "too small for a pin" not in m and "inner bosses" in m,
+         repr(m[:200]))
+    k = SCHAAL[0]
     for ob in stukken():
-        stap(f"buis stuk {ob['sj_stuk']}: past en waterdicht", past(maat(ob), BED) and dicht(ob)[0])
+        r_max = max(math.hypot(v.co.x * k, v.co.y * k) for v in ob.data.vertices)
+        stap(f"buis met blokjes stuk {ob['sj_stuk']}: past, waterdicht, buitenkant r max 30",
+             past(maat(ob), BED) and dicht(ob)[0] and r_max <= 30.01, f"r max {r_max:.3f}")
 
 
 try:

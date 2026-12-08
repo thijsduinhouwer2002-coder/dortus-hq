@@ -28,7 +28,7 @@ def ronde(label, scene_fn, maat_eenheden, verwacht_schaal, verwacht_mm):
         f"eenheidschaal={sc.unit_settings.scale_length} lengte={sc.unit_settings.length_unit} na={na:.4g}mm "
         f"ribbe_eenheden={max(ob.dimensions):.4g}")
     stap(f"schaal {label}: waarschuwing bij {voor:.4g} mm", waarschuw)
-    stap(f"schaal {label}: eenheidschaal {verwacht_schaal}", abs(sc.unit_settings.scale_length - verwacht_schaal) < 1e-9)
+    stap(f"schaal {label}: eenheidschaal {verwacht_schaal}", abs(sc.unit_settings.scale_length - verwacht_schaal) < 1e-6 * verwacht_schaal)  # float32: 0,1 wordt 0,10000000149
     stap(f"schaal {label}: figuur nu {verwacht_mm} mm", abs(na - verwacht_mm) < 1e-6 * verwacht_mm)
     stap(f"schaal {label}: figuur zelf niet veranderd", abs(max(ob.dimensions) - maat_eenheden) < 1e-6 * maat_eenheden)  # float32
     stap(f"schaal {label}: geen waarschuwing meer", not schaal.buiten_bereik(ob, sc))
@@ -41,6 +41,18 @@ def alles():
     ronde("STL in meterscene", figuren.meter_scene, 80.0, 0.001, 80.0)
     # In meters gemaakt figuur (0,08 eenheden) in een mm-scene: 0,08 mm. Omzetten: 1 eenheid = 1 m.
     ronde("meters in mm-scene", figuren.mm_scene, 0.08, 1.0, 80.0)
+    # #1182: Mixamo-FBX op ware grootte (1,65 m) in de standaardscene. Oud: cm, 16,5 mm, elk gewricht "Too thin".
+    ronde("mens 1,65 m in meterscene", figuren.meter_scene, 1.65, 0.1, 165.0)
+    # 16,5 eenheden in de meterscene (model van 16,5 cm): oud koos mm, 16,5 mm; nu cm, 165 mm.
+    ronde("cm-model in meterscene", figuren.meter_scene, 16.5, 0.01, 165.0)
+    # Te klein figuur: bij Too thin ook de maat noemen; een gewoon figuur krijgt die zin niet.
+    figuren.mm_scene()
+    klein = blok("blok_klein", 16.5)
+    noot = schaal.klein_noot(klein, bpy.context.scene)
+    log(f"KLEIN: {noot!r}")
+    stap("schaal 16,5 mm: Too thin noemt de maat", "16.5 mm" in noot and "Unit Scale" in noot)
+    stap("schaal 80 mm: geen extra zin", schaal.klein_noot(blok("blok_80", 80.0), bpy.context.scene) == "")
+    weg([o for o in bpy.data.objects if o.name.startswith(("blok_klein", "blok_80"))])
     # Gewone maat: geen waarschuwing, knop niet beschikbaar.
     figuren.mm_scene()
     ob = blok("blok_gewoon", 80.0)

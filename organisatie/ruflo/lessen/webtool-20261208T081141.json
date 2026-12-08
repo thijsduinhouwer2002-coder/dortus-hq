@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T081141",
+   "namespace": "dortus",
+   "value": "trimesh plus manifold-3d: plat leggen met alleen de 8 grootste omhullingsvlakken mist de voet van een T-houding (plek 10); 32 kandidaten kost bijna niets en lost het op",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796717501379,
+   "updatedAt": 1796717501379
+  }
+ ]
+}

@@ -94,35 +94,10 @@ jobs:
       blender: ${{ needs.versies.outputs.blender }}
       week: true
 
-  bisonflex:
-    name: Bison & Flex
-    needs: versies
-    if: needs.versies.outputs.draai == 'ja'
-    uses: ./.github/workflows/jetbrains-bison-flex-e2e.yml
-    with:
-      idea_build: ${{ needs.versies.outputs.idea_build }}
-      clion_build: ${{ needs.versies.outputs.clion_build }}
-      week: true
-
-  bisonflex-verifier:
-    name: Bison & Flex verifier
-    needs: versies
-    if: needs.versies.outputs.draai == 'ja'
-    uses: ./.github/workflows/jetbrains-bison-flex-clion.yml
-    with:
-      verifier_extra: ${{ needs.versies.outputs.verifier_extra }}
-
-  rollwright:
-    name: Rollwright
-    needs: versies
-    if: needs.versies.outputs.draai == 'ja'
-    uses: ./.github/workflows/rollwright-e2e.yml
-    with:
-      obsidian: ${{ needs.versies.outputs.obsidian }}
-      week: true
+  # 8 dec 2026: Bison & Flex en Rollwright staan in de vriezer, hun workflows in organisatie/archief/workflows-vriezer/.
 
   melden:
-    needs: [versies, blender, bisonflex, bisonflex-verifier, rollwright]
+    needs: [versies, blender]
     if: always() && needs.versies.outputs.draai == 'ja'
     runs-on: ubuntu-latest
     timeout-minutes: 10

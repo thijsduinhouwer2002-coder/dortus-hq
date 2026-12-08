@@ -1,6 +1,6 @@
 # Voorraad Webtool (gratis browsertools op manifold-3d, dortus.com/tools/; besluit Thijs 7 dec 14:26 en 16:30)
 Bovenste idee = volgende issue. Haal de regel weg als je er een issue van maakt.
 
-- Speling uit de fit-test terug in de knipper: knop "use this clearance in the split tool" (link met ?clearance=0.25), zodat de pennenmaker en de knipper samen één route naar Click Cuts worden.
-- STL dichtmaken en draaien in de browser: gaten in een open model dichten, model plat op de grootste vlakke kant leggen; waarom: "repair stl online" wordt veel gezocht en een kapot model is waarom de knipper faalt; daarna door naar de knipper (PM Click Cuts 7 dec).
-- Bedpasser: sleep een STL erin en zie per bekende printer of het past en in hoeveel delen; waarom: snelle vraag "fits my printer", één klik door naar de knipper met die printer al gekozen (PM Click Cuts 7 dec).
+- Lithofaan: foto erin, plaatje of lampenkap-boog eruit als STL, dikte per grijswaarde; waarom: 'lithophane maker' is een bekende zoekterm, geen eigen model nodig, foto blijft in de browser (Webtool 8 dec, GOK op vraag).
+- Webtool (hoofdchat 8 dec 19:43): IndexNow voor dortus.com: sleutelbestand in de site-root en na elke push naar main de gewijzigde URL's melden (api.indexnow.org), zodat Bing en DuckDuckGo nieuwe toolpagina's binnen een dag zien. Bing-cijfers: 310 vertoningen in 3 maanden, vooral oude Confluence-pagina's.
+- Schroefdraad in een eigen STL: draadgat of draadpen op een vlak van je eigen model zetten (nu alleen een losse draadgat-vorm voor CAD); waarom: veel mensen hebben geen CAD (Webtool 8 dec, GOK op vraag).

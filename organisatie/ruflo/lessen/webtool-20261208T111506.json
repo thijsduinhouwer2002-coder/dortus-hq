@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T111506",
+   "namespace": "dortus",
+   "value": "manifold-3d gewicht: Manifold.volume() en surfaceArea() na toManifold geven het volume; trimesh kan hetzelfde STL niet waterdicht noemen terwijl het volume gelijk is (vergelijk volume, niet is_watertight). Playwright: textContent telt verborgen elementen mee, gebruik isVisible voor een hint die moet verdwijnen",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796728506081,
+   "updatedAt": 1796728506081
+  }
+ ]
+}

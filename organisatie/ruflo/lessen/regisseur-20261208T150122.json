@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-regisseur-20261208T150122",
+   "namespace": "dortus",
+   "value": "montage: lange video begint met leeg raster tot de import; zet een voorproef uit dezelfde opname onder de intro met label 'later in this video'",
+   "tags": [
+    "regisseur"
+   ],
+   "createdAt": 1796742082838,
+   "updatedAt": 1796742082838
+  }
+ ]
+}

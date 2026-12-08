@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-meter-20261208T074804",
+   "namespace": "dortus",
+   "value": "scorebord: klok telt een afgebroken run als beurt, dan met opdrachtbestand scorebord.yml opnieuw starten",
+   "tags": [
+    "meter"
+   ],
+   "createdAt": 1796716084026,
+   "updatedAt": 1796716084026
+  }
+ ]
+}

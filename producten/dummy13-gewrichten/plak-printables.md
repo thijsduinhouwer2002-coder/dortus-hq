@@ -1,6 +1,6 @@
 # Plakkaart Printables: Dummy 13 Grip Joints (gratis)
 
-Stand do 3 dec 2026. Nog niet geplaatst, eerst keuring (issue voor Daan). Plaatsen op het account van Thijs mag na keuring door een ander (CLAUDE.md regel 4). Alles hieronder letterlijk overnemen; alleen het Engels gaat online.
+Stand do 3 dec 2026, link naar Pro erbij di 8 dec (#1176). Nog niet geplaatst, eerst keuring (issue voor Daan); plaatsen pas na een echte printfoto (bord, trechters uit de vriezer). Plaatsen op het account van Thijs mag na keuring door een ander (CLAUDE.md regel 4). Alles hieronder letterlijk overnemen; alleen het Engels gaat online.
 
 ## Instellingen op Printables
 - **Soort:** gewoon model, gratis.
@@ -61,7 +61,9 @@ Exactly like the original parts. Follow soozafone's assembly guide on the origin
 
 **Want joints like these in your own figure?**
 
-Click Joints for Blender is free. It puts ball joints and pin joints straight into your own model and gives you print-ready parts: https://extensions.blender.org/add-ons/click-joints/
+Click Joints for Blender is free. It puts ball joints and pin joints into your own model, one at a time, and gives you print-ready parts: https://dortus.com/click-joints/?utm_source=printables&utm_medium=dummy13
+
+Click Joints Pro ($19 once) turns a whole rigged character into a poseable figure in one click: a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders. A joint that does not fit is skipped, and the list tells you why. Its Fit test strip tells you which gap fits your printer. 14-day money back guarantee: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=printables&utm_medium=dummy13&utm_campaign=pro
 
 **Credit and license**
 
@@ -75,6 +77,8 @@ If you enjoy Dummy 13, please support soozafone on the original page.
 dummy13, dummy 13, joints, articulated, action figure, poseable, ball joint, replacement parts, lucky13, upgrade, loose joints, remix
 
 ## Na plaatsen
+- Meten: Gumroad > Analytics > Links, meetlabel utm_source=printables, utm_medium=dummy13. Bezoek op de site: Umami, zelfde labels.
+- GOK: of Printables een link naar een betaald product in de tekst toestaat, is niet nagekeken (hulppagina gaf 404). Kijk de regels na vóór plaatsen; mag het niet, laat dan alleen de gratis link staan.
 - Link naar de pagina in `berichten/hoofdchat.md` en in `LEESMIJ.md`.
 - Downloads na 24 uur en na 7 dagen noteren (GEZIEN via de API: `print(id) { downloadCount likesCount }`).
 

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T083232",
+   "namespace": "dortus",
+   "value": "curl YouTube /about: mailadres staat zelden in de beschrijving; volg de site-links uit q= en zoek daar 'Get in Touch'. YouTube-vijver voor knipper-affiliates is na 4 bundels bijna leeg",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796718752451,
+   "updatedAt": 1796718752451
+  }
+ ]
+}

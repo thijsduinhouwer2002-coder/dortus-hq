@@ -1,7 +1,8 @@
 """Check and repair a mesh for 3D printing (bmesh, no operators, so the tests can call it directly).
 
 Hole loops and fill are taken over from Click Cuts (split_joints/gesloten.py, #569), the flat-plane search
-from Click Cuts (split_joints/plat.py). Nothing here uses voxels: the model keeps every detail."""
+from Click Cuts (split_joints/plat.py). Check and Fix use no voxels: the model keeps every detail. Only Make solid
+(in __init__.py, voxel remesh as Click Cuts split_joints/gesloten.voxel_kopie) makes a new, coarser copy."""
 import bmesh
 import numpy as np
 
@@ -288,3 +289,16 @@ def wanddikte(me, mm_per_eenheid=1.0, grens_mm=0.8):
 def dikte_kleuren(dikte, grens_mm=0.8):
     """Colour per face: red under the limit, orange under twice the limit, grey otherwise."""
     return [DIKTE_ROOD if d < grens_mm else DIKTE_ORANJE if d < 2.0 * grens_mm else DIKTE_GRIJS for d in dikte]
+
+
+MAX_STAPPEN = 600   # voxels across the longest side: more makes Blender slow or hang (Click Cuts uses the same idea)
+WAND_MIN_MM = 1.2   # an open shell (one layer of faces) first gets a wall inward of this, or 2 voxels if more
+
+
+def detail_maat(langste_mm, gevraagd_mm):
+    """Voxel size in mm that is used: the asked size, or bigger when that would need more than MAX_STAPPEN voxels
+    across the longest side. Returns (size, raised)."""
+    nodig = langste_mm / MAX_STAPPEN
+    if gevraagd_mm >= nodig:
+        return gevraagd_mm, False
+    return float(np.ceil(nodig * 100.0) / 100.0), True

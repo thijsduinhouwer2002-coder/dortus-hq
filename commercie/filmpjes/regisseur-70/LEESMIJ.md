@@ -27,6 +27,15 @@ Example sword by Dortus, CC BY 4.0.
 ```
 TikTok: zelfde tekst, `utm_source=tiktok-webtool`.
 
+## 8 dec
+De run met de stem van Max (06:21) liep vast: sinds het vak "Split Pro" op de pagina staat, valt de knop Split onder het scherm en de klik deed niets (GEZIEN, lokaal nagespeeld). Nu scrollt de opname met het echte muiswiel naar de knop en na de uitslag terug (gesloten lus: wielstap eerst gemeten). De uitslag staat nu onder de weergave: de opname scrollt tot de kop van de uitslag bovenin staat, zodat zipknop en bestanden de uitsnede vullen; inzoomen op de snede strakker (schaal 0,48). Workflow zet de zingrenzen nu uit woordtijden (faster-whisper), les van #1021.
+
+## 8 dec middag (keuring Daan #1210)
+- Moet 1: in de zwaardshots (zin 4, 7 en nu ook 8) loopt de uitsnede tot de onderrand van het scherm, het zwaard staat onderin met deel 1 vrij, de ondertitel bovenin erboven. Eerste beeld (zin 1) ongewijzigd.
+- Moet 2: pengat scherp en rond laten zien lukt niet in de webtool-weergave (proeven met echte muis: bij 45 graden is het gat een vlekje op een dun, glad belicht snijvlak; steiler liggen de nummerbordjes over de snede). Daarom zin 5 eruit (tijden.py SCHRAP), de mp3 blijft heel. Film nu ±30 s.
+- Kan 4: eindbeeld is het genummerde zwaard stil met het adres groot bovenin. Kan 3 (alle 7 bestanden in beeld) past niet: de lijst is 810 px breed, een staande uitsnede hooguit 607.
+- Workflow HERGEBRUIK=1: monteert de opname uit de release opnieuw, neemt niet opnieuw op.
+
 ## Nog te doen
 1. Proef in Actions nakijken (release regisseur-70-proef).
 2. Mp3 van Max: workflow draait vanzelf. Dan 10 beelden bekijken, "Keur: Short knip-webtool" voor Daan.

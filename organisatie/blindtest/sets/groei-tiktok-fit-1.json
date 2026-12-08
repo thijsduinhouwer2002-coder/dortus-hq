@@ -1,0 +1,24 @@
+{
+  "titel": "Groei TikTok 'Will it fit your printer? Part 1' (gratis bedpasser dortus.com/tools/fit, eigen ledenpop 24 cm, versie 2, CC0 Dortus, issue #1217): eerste beeld van de film, tegen de hoofdbeelden van de sterkste snijtools",
+  "rol": "You print 3D models at home and many models are bigger than your printer bed. You are scrolling TikTok on your phone. These images are the first frame of short videos about tools that check or cut a model so it fits your printer. Which video would you stop scrolling for and watch?",
+  "ons": [
+    {
+      "naam": "Eerste beeld Will it fit Part 1 versie 2: echte schermopname van de bedpasser, een paarse figuur van 24 cm in de rode bouwruimte van een Bambu Lab A1 mini ('too big'), daaronder de lijst met printers (A1 mini 4 parts, A1 Fits, X1/P1 Fits), vraag 'Will it fit your printer?' in geel bovenaan, band 'Free, in your browser' over de vloer van de bouwruimte, label Part 1",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/groei/tiktok/fit-1/eerste-beeld.png?v=2"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave",
+      "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"
+    },
+    {
+      "naam": "Split 3D Print",
+      "url": "https://assets.superhivemarket.com/store/product/260162/image/xlarge-cbce8fe22af80b8910cefc7fa2b42080.png"
+    },
+    {
+      "naam": "SnapSplit",
+      "url": "https://assets.superhivemarket.com/store/product/251710/image/xlarge-27b8d5ed0ba0ad247000a3e7d45f459d.jpg"
+    }
+  ]
+}

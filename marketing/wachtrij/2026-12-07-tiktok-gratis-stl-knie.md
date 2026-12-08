@@ -1,6 +1,6 @@
 # TikTok ma 7 dec: gratis-stl-knie
 
-- status: ingepland
+- status: geplaatst (ma 7 dec 18:00 NL, https://www.tiktok.com/@dortusstudio/video/7716610698544942375; Metricool 453075999)
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints (gratis)
@@ -29,6 +29,7 @@ Figure STL that can't bend? Free Click Joints adds a ball joint: Blender, Get Ex
 ## Na plaatsen
 (alleen de Maker: regel onderaan `commercie/geplaatst.md`)
 - ingepland: 3 dec 2026 20:16 NL door Roep-Maker, Metricool-nummer 453075999, moment 2026-12-07 18:00 NL, status PENDING (GEZIEN createScheduledPost). Groen via ## Oranje-besluit hoofdchat 3 dec 17:43. Techniek: media 200 (curl -sIL), geen < of >, geen Gumroad, geen https, geen eerste reactie, isAigc false. TikTok-titel (verplicht in Metricool) = eerste zin van de tekst.
+- geplaatst: ma 7 dec 2026 18:00 NL, status PUBLISHED (GEZIEN getScheduledPosts di 8 dec 20:15), adres https://www.tiktok.com/@dortusstudio/video/7716610698544942375 (Metricool TKPO03, handle dortusstudio GEZIEN). Di 8 dec 20:15: 196 weergaven, gemiddeld 4 s kijktijd (GEZIEN Metricool TKPO07 en TKPO15). Videopagina met curl gaf geen antwoord (000), dus geen playCount.
 
 ## Oranje-besluit
 - hoofdchat, do 3 dec 17:43: groen, Daan keurde dit concept al (en Pro 1.2.12 staat in de winkel); TikTok staat aan sinds Thijs 30 nov 20:56, maar de Maker plant alleen status groen in, dus deze stonden stil.

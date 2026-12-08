@@ -1,0 +1,19 @@
+{
+ "houding": "wave",
+ "maat_mm": [
+  79.7,
+  53.2,
+  225.5
+ ],
+ "voet_mm": 53.2,
+ "gesloten": true,
+ "fouten": [],
+ "genus": 43,
+ "vlakken": 496940,
+ "delen_mee": [
+  "Body"
+ ],
+ "buiten": [],
+ "seconden": 24,
+ "blender": "5.3.0"
+}

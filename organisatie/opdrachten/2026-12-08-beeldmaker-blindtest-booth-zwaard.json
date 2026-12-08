@@ -1,0 +1,10 @@
+{
+  "workflow": "blindtest.yml",
+  "invoer": {
+    "set": "click-cuts-booth-zwaard-vierkant"
+  },
+  "van": "beeldmaker",
+  "waarom": "blinde test zwaard-vierkant BOOTH opnieuw, Gemini quotum terug (issue 1159)",
+  "fout": "workflow 'blindtest.yml' staat niet op de lijst in organisatie/controle/opdracht.py",
+  "fout_tijd": "2026-12-08T05:39:32Z"
+}

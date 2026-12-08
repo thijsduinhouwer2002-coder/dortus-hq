@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T053338",
+   "namespace": "dortus",
+   "value": "Printables GraphQL: query print(id){ stls{name} otherFiles{name} } toont bestandsnamen; filter op .blend vindt Blender-makers die nooit 'Blender' in de tekst zetten (50 termen, 70 treffers in 10 min). Printables geeft geen links of adres in de API: zoek het adres daarna buiten Printables of het blijft bij een platformreactie.",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796708018348,
+   "updatedAt": 1796708018348
+  }
+ ]
+}

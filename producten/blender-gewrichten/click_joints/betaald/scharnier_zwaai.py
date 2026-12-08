@@ -12,8 +12,8 @@ afgetrokken. Twee details, beide gemeten op de MakeHuman-elleboog (e2e/proef_zwa
   van A precies op B en telt de beweegproef dat als botsing (bleef op 100 hangen). Met 0,15 mm: 115.
   Met meer dan de speling (0,3 bij speling 0,2) snijdt de dikkere tong in de wangen en breekt A.
 
-Veilig: lukt het niet (A niet meer gesloten, A in stukken, of het bereik wordt niet groter), dan krijgt A zijn
-oude vorm terug en blijft het eerlijk gemeten bereik staan."""
+Veilig: lukt het niet (A niet meer gesloten, A in stukken, een venster door een wand erbij (#1163), of het bereik
+wordt niet groter), dan krijgt A zijn oude vorm terug en blijft het eerlijk gemeten bereik staan."""
 import math
 
 import bmesh
@@ -58,6 +58,14 @@ def stukken(me):
         if a != b:
             ouder[a] = b
     return len({wortel(i) for i in range(n)})
+
+
+def geslacht(me):
+    """#1163: aantal gaten dwars door een gesloten mesh (genus, uit Euler: V - E + F = 2 x stukken - 2 x genus).
+    Een uitsnede die een venster door een dunne wand slaat (de jurk van een VRoid-avatar voor de dij) maakt er een
+    gat bij; een plooi in vlees niet."""
+    chi = len(me.vertices) - len(me.edges) + len(me.polygons)
+    return (2 * stukken(me) - chi) // 2
 
 
 def _gebakken(ob):
@@ -137,7 +145,10 @@ def uitsnijden(a, b, punt, h, buig, lid, bol, stand, voor, achter, rn, s, u, sol
         # de achterstop gelijk (controleur run 25, punt 2).
         goed = (is_gesloten(a.data)[0] and stukken(a.data) == stukken(reserve) and nieuw_voor is not None
                 and not beweeg.geen_stop(nieuw_voor) and voor + 0.5 < nieuw_voor <= stand + 1.0
-                and abs((nieuw_achter or 0) - (achter or 0)) < 0.5)
+                and abs((nieuw_achter or 0) - (achter or 0)) < 0.5
+                # #1163: geen venster door een wand (jurk of rok voor de dij): dan liever minder bereik en de
+                # jurk heel. Op AvatarSample_F sneed de heup zo twee venstertjes in de jurk (proeven/1071-zoom/).
+                and geslacht(a.data) <= geslacht(reserve))
     except RuntimeError:
         goed = False
     finally:

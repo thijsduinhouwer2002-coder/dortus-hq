@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bram-20261208T033245",
+   "namespace": "dortus",
+   "value": "Gat door een wand na een Blender-boolean: vergelijk genus uit Euler (V-E+F=2*stukken-2*genus) voor en na; venster +1, plooi 0",
+   "tags": [
+    "bram"
+   ],
+   "createdAt": 1796700765463,
+   "updatedAt": 1796700765463
+  }
+ ]
+}

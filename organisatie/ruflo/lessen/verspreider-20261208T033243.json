@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verspreider-20261208T033243",
+   "namespace": "dortus",
+   "value": "Affiliate-kandidaten vinden: YouTube-zoeken via ytInitialData op knip-tutorialtitels ('cut model into parts bambu studio', 'free stl splitter', 'new 3d printing apps'), dan /@kanaal/about voor zakelijk adres; ArtStation search-API (api/v2/search/projects.json) werkt, maar project- en profielpagina's zitten achter Cloudflare, dus geen adressen: niet gebruiken",
+   "tags": [
+    "verspreider"
+   ],
+   "createdAt": 1796700763107,
+   "updatedAt": 1796700763107
+  }
+ ]
+}
