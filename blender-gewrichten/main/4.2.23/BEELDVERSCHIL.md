@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
 GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47923418202, commit 825dd4beec64cefd3e73463e0be02ecd74564627, commitdatum 1796678912, 2026-12-07T22:12:12Z
+Referentie: referentie uit run 47929088317, commit 11e6de5551359d673d39e169edec0ad607f3473c, commitdatum 1796680766, 2026-12-07T22:37:55Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -15,8 +15,8 @@ Referentie: referentie uit run 47923418202, commit 825dd4beec64cefd3e73463e0be02
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
-| 16-figuur-rig-paneel.png | 1432 px (0.548%), x 16 tot 252, y 851 tot 896 | GROOT |
-| 16-figuur-rig-x.png | 1432 px (0.069%), x 1311 tot 1547, y 932 tot 977 | GROOT |
+| 16-figuur-rig-paneel.png | 1503 px (0.575%), x 16 tot 252, y 849 tot 896 | GROOT |
+| 16-figuur-rig-x.png | 1503 px (0.072%), x 1311 tot 1547, y 930 tot 977 | GROOT |
 | 16a-rig-boven-paneel.png | gelijk | |
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
