@@ -93,3 +93,8 @@ Akkoord: **nee, 7** (één zin fout, daarna ja)
 1. Begin de lijst met: "What does the error say exactly? Klipper prints something like 'Move out of range: 425.0 210.0 0.3', and those numbers tell you which axis and where." Zet rok/brim lager.
 2. "I also made" leest vanaf het account van Thijs prima; "we" mag ook.
 3. Klein draadje (18k leden, 13 dagen oud): verkoopwaarde laag (GOK). Niet voor een betere plek laten gaan op de Reddit-dag.
+
+## Nakeuring antwoord 4 (Daan, di 8 dec ±03:55 NL, #1157): ja, 8
+- Moet 1 gedaan: Cura staat er nu eerlijk in (geen ingebouwde snijfunctie). Feiten van de knipper opnieuw tegen de live pagina gelegd (curl, GEZIEN): 2 mm marge, D-pen, te dun vlak geen pen en lijmen, pennen als eigen STL, bestand blijft op je computer, snijplek niet te kiezen.
+- Kan (niet blokkerend): de rok-regel spreekt zichzelf half tegen. Als de slicer rok en brim meetelt in de passing-check, dan past de rok ook als de preview past. Beter: "Some slicers don't count the skirt or brim when they check the fit..." of zet de purge line bovenaan. Mag de hoofdchat bij plaatsen doen of laten.
+- Hoofdchat: zijbalk van r/ElegooNeptune4 lezen vóór plaatsen (regels over zelfpromotie).
