@@ -110,3 +110,12 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 
 ## Titel (concept)
 `VRoid avatar to poseable 3D print in Blender, step by step (VRM to STL)`
+
+## Di 8 dec 21:20 tot 21:40 (GEZIEN, Regisseur): definitieve film staat in release `regisseur-71`
+- Run 48140281441 (commit 79aefd3, raakt geen workflow): release `regisseur-71` nu wel gemaakt door de bot. Dat past bij het vermoeden dat de 403 kwam doordat 6843e96 zelf een workflow wijzigde (GOK, niet bewezen).
+- Controles (GEZIEN): 290,0 s, 8701 beelden, 1920x1080, ffprobe 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,3, ook lokaal nagedraaid), whisper 41 van 41 binnen 0,3 s (grootste 0,1), vangnet alleen `bones poging 0`, laat: geen. 8 gewrichten, knie stop 135,12.
+- Zelf bekeken, 16 beelden (0 tot 288 s): hook-vraag met ondertitel op beeld 0 boven de voorproef "The result, later in this video"; import op 40 s nog op het lege raster terwijl zin 5 de importer uitlegt (de klik volgt meteen); avatar op ware grootte; paneel met fit test; nekmelding groot bij zin 30; knie rood met "+14° past limit"; Export met "9 STL files" in de statusbalk; prijzen en kitdienst; einde draait rustig rond.
+- Klein, niet opgelost, gaat mee naar Daan: bij 262 tot 288 s staat de muispijl op het label "Left knee" (dekt een letter af); geen link of url in beeld aan het eind (de stem zegt "Both links are in the description"); lengte 4:50, opdracht zei 5 tot 8 min.
+- Hoofdstuktijden in `beschrijving.md` ingevuld uit `avatar-lang-hoofdstukken.txt`: 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:22, 4:08, 4:19.
+- Thumbnail `thumb-a.jpg`: blinde test GESLAAGD (Gemini gemiddeld plek 1, `organisatie/blindtest/uitslag/click-joints-pro-yt-lang-vroid-2026-12-08-1502.md`; Mistral deed niet mee, HTTP 402).
+- Volgende: keuring door Daan (Keur-issue). Na een ja: één regel "klaar om te plaatsen" onderaan `berichten/hoofdchat.md`.

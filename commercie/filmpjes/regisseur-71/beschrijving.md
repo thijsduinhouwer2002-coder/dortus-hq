@@ -1,6 +1,6 @@
 # Titel, beschrijving en hoofdstukken (YouTube, Engels), lange video #1075
 
-Regisseur, di 8 dec 2026. Alle links met curl nagekeken (200, di 8 dec 14:25). Prijzen van de live pagina dortus.com/avatar/ ($19 Pro, $29 kit, GEZIEN met curl). Stem: Kokoro (besluit Thijs 8 dec 18:23, niet Max). Hoofdstuktijden komen uit `avatar-lang-hoofdstukken.txt` van de definitieve Kokoro-montage (release regisseur-71). Hoofdchat: plak pas na de keuring van Daan.
+Regisseur, di 8 dec 2026. Alle links met curl nagekeken (200, di 8 dec 14:25). Prijzen van de live pagina dortus.com/avatar/ ($19 Pro, $29 kit, GEZIEN met curl). Stem: Kokoro (besluit Thijs 8 dec 18:23, niet Max). Hoofdstuktijden uit `avatar-lang-hoofdstukken.txt` van de definitieve Kokoro-montage (release regisseur-71, run 48140281441, GEZIEN). Hoofdchat: plak pas na de keuring van Daan.
 
 ## Titel
 VRoid avatar to poseable 3D print in Blender, step by step (VRM to STL)
@@ -18,14 +18,14 @@ Print the Fit test strip first: every printer is different.
 
 Chapters
 0:00 Your avatar as a figure
-{t2} Import your VRM
-{t3} Scale it to about 30 cm
-{t4} Before the joints: the fit test strip
-{t5} Make it watertight
-{t6} Figure from rig
-{t7} How far every joint bends
-{t8} Export
-{t9} Where to get it
+0:35 Import your VRM
+1:11 Scale it to about 30 cm
+1:40 Before the joints: the fit test strip
+2:16 Make it watertight
+2:45 Figure from rig
+3:22 How far every joint bends
+4:08 Export
+4:19 Where to get it
 
 What you see in this video: the left knee is a hinge that bends from 0 to 135 degrees, the hips 0 to 60, the elbows 0 to 135, the shoulders are ball joints that turn 20 degrees in every direction. On this avatar Pro placed 8 joints in 9 parts and skipped the neck, and Pro's message says why. Every avatar is different.
 
