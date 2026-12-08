@@ -29,6 +29,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 8 dec 07:58: AlternativeTo ingediend (gratis wachtrij, Thijs: niet betalen). Affiliate B1 B2 B4 verstuurd (codes SPHLMODTECH, SPMOOCHER, SPFOAMWITCH; 7 mails vandaag). Speling live (dortus fd420d8). Mixamo-koper (mail 04:57, itch Click Joints Pro, FBX als bijlage): antwoord v2 klaar, nakeuring Daan #1184 loopt sinds 06:54 vast; Thijs om ja op de tekst gevraagd. Geen Blender op de HP: zijn FBX hier niet te testen.
 
+- 8 dec 08:24: Daan nakeuring #1184 ja met Moet (nekzin vervangen door: "The neck was the hardest spot on my test character: it's thin, and the hair touched it. I'd do the neck last, and save your file before you try it."). Wacht nog op ja Thijs op de tekst, dan versturen. Blinde test: nieuwe code werkt (Gemini antwoordde, wachtrij leeg), Mistral gaf HTTP 402 billing_no_api_budget_configured: Thijs moet het gratis Experiment-plan kiezen op console.mistral.ai.
+
 ## Koers (besluiten Thijs vandaag)
 - 14:26 strategie: **C webtool zonder Blender = groeimotor**, B printfoto's via code-houders, A add-ons verspreiden loopt door. Plan: `organisatie/plannen/strategie-2026-12.md`.
 - 13:35 Ruflo aan voor alles (`organisatie/ruflo/`); lessen in `organisatie/ruflo/lessen/`, zoeken op techniek.
