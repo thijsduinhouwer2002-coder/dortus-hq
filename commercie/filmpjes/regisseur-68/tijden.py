@@ -25,6 +25,7 @@ VOORLOOP = float(os.environ.get("VOORLOOP", "0.1"))
 PAUZE = float(os.environ.get("PAUZE", "0.3"))
 HOOFDSTUK_PAUZE = float(os.environ.get("HOOFDSTUK_PAUZE", "0.9"))
 STAART = float(os.environ.get("STAART", "1.2"))
+MIN_LENGTE = float(os.environ.get("MIN_LENGTE", "31.0"))
 
 
 def lees_zinnen(pad=HIER / "voorlees.md"):
@@ -59,7 +60,9 @@ def main():
         z["begin"], z["eind"] = round(t, 3), round(t + len(x) / stem.SR, 3)
         stukken.append(x)
         t += len(x) / stem.SR
-    stukken.append(np.zeros(int(STAART * stem.SR), np.float32))
+    # Staart: minstens STAART, en lang genoeg dat de Short minstens MIN_LENGTE s duurt (opdracht: 30 tot 50 s).
+    staart = max(STAART, MIN_LENGTE - t)
+    stukken.append(np.zeros(int(staart * stem.SR), np.float32))
     x = np.concatenate(stukken) * 0.85
     stem.schrijf_wav(uit / "stem-short.wav", x)
     lengte = round(len(x) / stem.SR, 3)

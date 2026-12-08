@@ -85,6 +85,8 @@ jobs:
           KOKORO_MODEL: /tmp/kokoro/kokoro-v1.0.onnx
           KOKORO_VOICES: /tmp/kokoro/voices-v1.0.bin
           KOKORO_STEM: am_michael
+          # 8 dec: stem Max gaf 29,7 s, opdracht is 30 tot 50 s; staart op het uit elkaar liggende eindbeeld tot 31 s
+          MIN_LENGTE: "31.0"
         run: |
           if [ "${{ steps.stem.outputs.proef }}" != "1" ]; then export STEM_MP3="$GITHUB_WORKSPACE/$MAP/prop-short-elevenlabs.mp3" STEM_BRON=elevenlabs; fi
           python3 $MAP/tijden.py /tmp/tijden && head -c 1500 /tmp/tijden/tijden.json
