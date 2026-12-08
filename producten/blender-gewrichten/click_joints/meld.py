@@ -55,7 +55,9 @@ def url_hier():
 # onder het paneel, geen popup, niets in ruil. Issue 100: pas na een Good fit én een export (eerder heeft de gebruiker
 # nog niets om te printen), en weg na een klik op een winkel, ook in een ander bestand. Link nagekeken met curl op
 # 25 nov (200). Een andere build zet hier zijn eigen winkels in (en zet bij uitzetten deze terug).
-BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
+# Issue 981 (6 dec): de gratis build vraagt niet meer. Click Cuts Lite is op extensions.blender.org afgewezen op onder
+# meer een "intrusive pop-up asking for rating" (GEZIEN, approval-queue/click-cuts-lite); leeg = geen regel.
+BEOORDEEL_GRATIS = ()
 BEOORDEEL = list(BEOORDEEL_GRATIS)
 MERK = "rating_asked"
 # Issue 660: in de gratis versie is het eerste gewricht met Good fit al het eerste succes. Wie vastloopt vóór een
@@ -104,7 +106,9 @@ def onthoud(scene):
 
 def vraag_beoordeling(scene):
     """Regel tonen: Good fit en nog niet geklikt. Met EXPORT_NODIG ook pas na een export (exporteer.py zet
-    cj_laatste_export)."""
+    cj_laatste_export). Zonder winkels (gratis build, issue 981) nooit."""
+    if not BEOORDEEL:
+        return False
     if EXPORT_NODIG[0] and "cj_laatste_export" not in scene:
         return False
     return goed_resultaat(scene.objects) and not al_gevraagd(scene)
