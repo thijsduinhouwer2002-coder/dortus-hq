@@ -36,7 +36,7 @@ fs.writeFileSync("uit_links-rechts_X.stl", Buffer.from(S.trisToSTL(p)));
 const fs0 = S.flatSide(tris, 0);
 yes(fs0.side === "low" && fs0.low > 400, `vlakke kant X gevonden: low ${fs0.low.toFixed(0)} mm2, high ${fs0.high.toFixed(0)}`);
 const fsZ = S.flatSide(tris, 2); console.log("vlakke kant Z (info):", fsZ.side, fsZ.low.toFixed(0), fsZ.high.toFixed(0));
-const a = toManifold(wasm, tris), b = toManifold(wasm, S.mirrorHalf(tris, 0, "low")), u = a.add(b);
+const u = toManifold(wasm, S.joinHalf(tris, 0, "low"));
 near(u.volume(), 2 * v0, 1, "half naar heel: volume 2x");
 near(u.decompose().length, 1, 0, "half naar heel: één stuk");
 near(u.genus(), 0, 0, "half naar heel: genus 0 (geen gat)");
@@ -44,6 +44,32 @@ const ut = S.manifoldToTris(u), eu = S.extents(ut);
 near(eu.size[0], 2 * e0.size[0], 1e-3, "half naar heel: breedte 2x");
 near(S.signedVolume(ut), 2 * v0, 1, "half naar heel: volume uit de driehoeken");
 fs.writeFileSync("uit_heel_X.stl", Buffer.from(S.trisToSTL(ut)));
+// links-rechts langs Z (Lotte #1221 moet 1): kopie naast het origineel op het bed, zelfde onderkant, gap langs X
+const pz = S.mirrorPair(tris, 2, 10), ez = S.extents(pz);
+near(ez.min[2], e0.min[2], 1e-3, "links-rechts Z: zelfde onderkant (min z)");
+near(ez.size[2], e0.size[2], 1e-3, "links-rechts Z: niet erboven (hoogte gelijk)");
+near(ez.size[0], 2 * e0.size[0] + 10, 1e-3, "links-rechts Z: naast elkaar langs X met gap 10");
+near(S.signedVolume(pz), 2 * v0, 1, "links-rechts Z: volume 2x (niet binnenstebuiten)");
+const mpz = toManifold(wasm, pz); near(mpz.decompose().length, 2, 0, "links-rechts Z: 2 losse delen");
+fs.writeFileSync("uit_links-rechts_Z.stl", Buffer.from(S.trisToSTL(pz)));
+// klein vlak (Lotte #1221 moet 2): echte snijkant geen waarschuwing, klein plat stukje wel
+const mh = toManifold(wasm, tris);
+const sx = S.smallCut(mh, 0, fs0.low); yes(!sx.small, `half schild X: geen waarschuwing (${fs0.low.toFixed(0)} tegen breedste ${sx.widest.toFixed(0)} mm2)`);
+const az = Math.max(fsZ.low, fsZ.high), sz = S.smallCut(mh, 2, az); yes(!sz.small, `half schild Z (plat op bed): geen waarschuwing (${az.toFixed(0)} tegen ${sz.widest.toFixed(0)})`);
+// halve bol (r 20), gesneden langs X, met bovenop een klein plat stukje (afgesneden op z 19), zoals Lotte testte
+const bol = wasm.Manifold.sphere(20, 64).trimByPlane([1, 0, 0], 0).trimByPlane([0, 0, -1], -19), bt = S.manifoldToTris(bol);
+const bx = S.flatSide(bt, 0), ax = Math.max(bx.low, bx.high), bsx = S.smallCut(bol, 0, ax);
+yes(!bsx.small, `halve bol X: geen waarschuwing (${ax.toFixed(0)} tegen ${bsx.widest.toFixed(0)})`);
+const bz = S.flatSide(bt, 2), azb = bz.side === "high" ? bz.high : bz.low, bsz = S.smallCut(bol, 2, azb);
+fs.writeFileSync("uit_halve_bol.stl", Buffer.from(S.trisToSTL(bt)));
+yes(azb > 0 && bsz.small, `halve bol Z: waarschuwing (${azb.toFixed(1)} tegen ${bsz.widest.toFixed(0)})`);
+const by = S.flatSide(bt, 1), ayb = Math.max(by.low, by.high);
+yes(ayb === 0 || S.smallCut(bol, 1, ayb).small, `halve bol Y: geen vlak of waarschuwing (${ayb.toFixed(1)})`);
+// half naar heel op de halve bol: een Manifold-unie van twee halven gaf hier genus 1 (knik waar ze raken), joinHalf niet
+const bj = toManifold(wasm, S.joinHalf(bt, 0, bx.side));
+near(bj.genus(), 0, 0, "halve bol heel X: genus 0"); near(bj.decompose().length, 1, 0, "halve bol heel X: één stuk");
+near(bj.volume(), 2 * S.signedVolume(bt), 1, "halve bol heel X: volume 2x");
+fs.writeFileSync("uit_bol_heel_X.stl", Buffer.from(S.trisToSTL(S.manifoldToTris(bj))));
 fs.writeFileSync("volumes.json", JSON.stringify({ half: v0, size: e0.size }));
 console.log(fout ? `${fout} FOUT` : "ALLES GOED");
 process.exit(fout ? 1 : 0);
