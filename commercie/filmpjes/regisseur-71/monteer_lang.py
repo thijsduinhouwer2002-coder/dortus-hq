@@ -4,7 +4,8 @@
 In: de opnamemap van avatar_lang.py (scherm-ruw.ts, muis.txt, film.json; opgenomen met CC_TIJDEN) en de stemmap van
 tijden_lang.py (stem-lang.wav, tijden.json). De opname wachtte bij elke stap op zijn zin, dus de stem gaat er zonder
 knippen onder op t=0. Erbij: de echte muispijl op de plek uit muis.txt, grote ondertitels op de gemeten zinnen, een
-klein hoofdstuklabel, en een zacht tikje bij elke echte klik. Geen muziek, geen ondergrond.
+klein hoofdstuklabel, en een zacht tikje bij elke echte klik. Geen muziek, geen ondergrond. Onder hoofdstuk 1 een
+voorproef uit dezelfde opname met label "The result, later in this video" (zie voorproef()).
 Uit: <uit>.mp4 (1920x1080, 30 bps), <uit>.srt, <uit>-hoofdstukken.txt.
     python3 monteer_lang.py <opnamemap> <stemmap> <uit.mp4>
     python3 monteer_lang.py --controle <uit.mp4> <stemmap>     (whisper: begin van elke zin binnen 0,3 s)
@@ -167,11 +168,45 @@ class Lagen:
         return uit
 
 
-def maak_beeld(b, i, muis, laatst, lagen, pl):
+def voorproef(tijden):
+    """8 dec (#1075, Kokoro-proef): tijdens hoofdstuk 1 (zin 1 tot 4, ±35 s) stond er een leeg Blender-raster, want de
+    opname begint pas bij zin 5 met importeren. Nu draait daaronder een voorproef uit dezelfde echte opname: eerst de
+    hele figuur (vanaf Export, zin 38), dan de knie die buigt, stopt en rood wordt (zin 32 en 33), dan weer de figuur.
+    Met een label "The result, later in this video", zodat niemand denkt dat het al klaar is.
+    Geeft een lijst (bron_beeld_van, aantal) en het aantal beelden van de voorproef."""
+    z = {x["nr"]: x for x in tijden["zinnen"]}
+    if len(tijden["hoofdstukken"]) < 2 or not all(k in z for k in (32, 33, 38)):
+        return [], 0
+    lang = int(round((tijden["hoofdstukken"][1]["begin"] - 0.1) * FPS))
+    knie_van = int(round((z[32]["begin"] - 0.3) * FPS))
+    knie_n = int(round((z[33]["eind"] + 0.2) * FPS)) - knie_van
+    fig_van = int(round(z[38]["begin"] * FPS))
+    eerst = min(6 * FPS, lang)
+    knie_n = min(knie_n, lang - eerst)
+    rest = lang - eerst - knie_n
+    stukken = [(fig_van, eerst), (knie_van, knie_n), (fig_van + eerst, rest)]
+    return [s for s in stukken if s[1] > 0], lang
+
+
+def voorproef_label():
+    f = ImageFont.truetype(str(FONT), 30)
+    t = "The result, later in this video"
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    b = d.textlength(t, font=f)
+    x, y = 96, 150
+    d.rounded_rectangle([x, y, x + b + 40, y + 52], radius=26, fill=(255, 255, 255, 235))
+    d.text((x + 20, y + 7), t, font=f, fill=(20, 20, 20))
+    return im
+
+
+def maak_beeld(b, i, muis, laatst, lagen, pl, bron=None, extra=None):
     im = Image.frombytes("RGB", (W, H), b).convert("RGBA")
+    if extra is not None:
+        im.alpha_composite(extra)
     for laag in lagen.op(i / FPS):
         im.alpha_composite(laag)
-    m = muis.get(i, laatst)
+    m = muis.get(i if bron is None else bron, laatst)
     if m:
         im.alpha_composite(pl, (max(0, min(W - 44, m[0] - 2)), max(0, min(H - 44, m[1] - 2))))
     return im.convert("RGB"), m
@@ -193,9 +228,18 @@ def main():
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                             "-pix_fmt", "yuv420p", "-r", str(FPS), str(tmp)], stdin=subprocess.PIPE)
     laatst = None
-    for i, b in enumerate(beelden(opn / "scherm-ruw.ts", n)):
+    stukken, lang = voorproef(tijden)
+    label = voorproef_label()
+    i = 0
+    for van, aantal in stukken:
+        for k, b in enumerate(beelden(opn / "scherm-ruw.ts", aantal, van=van)):
+            im, laatst = maak_beeld(b, i, muis, laatst, lagen, pl, bron=van + k, extra=label)
+            enc.stdin.write(im.tobytes())
+            i += 1
+    for b in beelden(opn / "scherm-ruw.ts", n - lang, van=lang):
         im, laatst = maak_beeld(b, i, muis, laatst, lagen, pl)
         enc.stdin.write(im.tobytes())
+        i += 1
     enc.stdin.close()
     enc.wait()
     # geluid: alleen de stem en een zacht tikje bij elke echte klik
@@ -309,8 +353,13 @@ def een_beeld():
     tijden = json.loads((stemmap / "tijden.json").read_text())
     i = int(round(sec * FPS))
     muis = muis_lees(opn)
-    b = next(beelden(opn / "scherm-ruw.ts", 1, van=i))
-    im, _ = maak_beeld(b, i, muis, muis.get(i), Lagen(tijden), pijl())
+    bron, extra, t = i, None, 0
+    for van, aantal in voorproef(tijden)[0]:
+        if t <= i < t + aantal:
+            bron, extra = van + i - t, voorproef_label()
+        t += aantal
+    b = next(beelden(opn / "scherm-ruw.ts", 1, van=bron))
+    im, _ = maak_beeld(b, i, muis, muis.get(bron), Lagen(tijden), pijl(), bron=bron, extra=extra)
     im.save(uit, quality=90)
 
 

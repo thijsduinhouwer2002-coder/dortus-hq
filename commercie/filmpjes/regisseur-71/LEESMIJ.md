@@ -57,9 +57,16 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Met stem loopt de tekst na Export nog door (zin 38 tot 41): `avatar_lang.py` draait nu rustig rond de figuur tot het eind van de stem, in plaats van te eindigen op een stilstaand beeld (alleen met CC_TIJDEN, nog niet getoetst).
 - Nieuw: `tijden_lang.py` en `monteer_lang.py` (kopie van regisseur-32), workflow `.github/workflows/regisseur-71.yml` (proef met Kokoro via workflow_dispatch, echt vanzelf zodra `lang-elevenlabs.mp3` er staat; Pro-zip uit 8facd57 met GELIJK-toets, nooit in de release; één beeld per zin in `beelden-per-zin.zip`), `thumb.py` en `thumb-a.jpg` (twee echte beelden uit op24), blinde test `organisatie/blindtest/sets/click-joints-pro-yt-lang-vroid.json`, `beschrijving.md` (titel, beschrijving, hoofdstukken: tijden uit `avatar-lang-hoofdstukken.txt` van de echte montage).
 
+## Di 8 dec 15:20 tot 16:10 (GEZIEN, Regisseur): uitslag Kokoro-proef (run 48076716984, release `regisseur-71-proef`)
+- Alles groen: 290,3 s (4:50 met Kokoro; Max spreekt meestal trager, GOK), ffprobe 30/1, 8709 beelden, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,3), whisper 41 van 41 zinnen binnen 0,3 s (grootste 0,1 s), vangnet alleen `bones poging 0`, niets te laat. 8 gewrichten, knie stop 135,12, rood tot 147+, 9 STL.
+- Zelf bekeken: overzicht (20 beelden), eerste beeld, 8 beelden knie en einde: knie buigt, stopt, rood met "+14° past limit"; Export met "9 STL files" in de balk; camera draait rustig rond tot het eind.
+- Fout gevonden: hoofdstuk 1 (zin 1 tot 4, 35 s) stond op een leeg Blender-raster, want importeren begint pas bij zin 5. Eerste beeld was dus een leeg raster. Opgelost in `monteer_lang.py` (`voorproef()`): onder hoofdstuk 1 nu beelden uit dezelfde echte opname (6 s hele figuur vanaf zin 38, dan de knie die buigt en rood wordt uit zin 32 en 33, dan weer de figuur), met label "The result, later in this video". Getoetst met `--beeld` op 0,5/4/12/25/34/36 s uit de proefopname (6 beelden zelf bekeken): klopt, op 36 s weer de echte import met label "1 Import your VRM". Volle montage met voorproef nog niet gedraaid: nieuwe Kokoro-proef aangezet na de push.
+- Klein, niet opgelost: in het bend-spoor één beeld terug (134,2 naar 131,6 naar 136,3) vlak voor de stop. In beeld nauwelijks te zien; laten.
+- Hoofdstuktijden met Kokoro: 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:23, 4:08, 4:19. Pas in `beschrijving.md` zetten uit de montage op Max.
+
 ## Nog te doen (eerst, 8 dec)
-- Uitslag Kokoro-proef in release `regisseur-71-proef` nakijken (beelden per zin, laat, synchroon). Daarna wachten op de mp3 van Max (`lang-elevenlabs.mp3`, hoofdchat): workflow draait dan vanzelf.
-- Uitslag blinde test thumbnail lezen (`organisatie/blindtest/uitslag/`).
+- Nieuwe Kokoro-proef met voorproef nakijken (eerste beeld, overgang op 35 s).
+- Wachten op de mp3 van Max (`lang-elevenlabs.mp3`, hoofdchat, gevraagd 7 dec 22:51): workflow draait dan vanzelf.
 - Na de echte montage: hoofdstuktijden in `beschrijving.md`, 10+ beelden zelf bekijken, Keur-issue voor Daan.
 
 ## Nog te doen (eerst, 7 dec, gedaan of vervangen)
