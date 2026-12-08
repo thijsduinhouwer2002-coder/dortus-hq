@@ -119,3 +119,12 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Hoofdstuktijden in `beschrijving.md` ingevuld uit `avatar-lang-hoofdstukken.txt`: 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:22, 4:08, 4:19.
 - Thumbnail `thumb-a.jpg`: blinde test GESLAAGD (Gemini gemiddeld plek 1, `organisatie/blindtest/uitslag/click-joints-pro-yt-lang-vroid-2026-12-08-1502.md`; Mistral deed niet mee, HTTP 402).
 - Volgende: keuring door Daan (Keur-issue). Na een ja: één regel "klaar om te plaatsen" onderaan `berichten/hoofdchat.md`.
+
+## Di 8 dec 22:18 tot 22:40 (Regisseur): keuring Lotte #1241 'nee', één moet-punt
+- Moet (gedaan): zin 2 begon met "Yes." op de hook-vraag. Dat belooft dat de print werkt; niet getest. Nu: "In this video I take a VRoid avatar ... to printable parts with joints, step by step, in Blender." ("real" ook weg).
+- C5 (gedaan): zin 28 zegt nu ook wat de waarschuwing na Figure from rig is ("The warning is about the thin skirt and frills I mentioned: those bits are left out."). Geen aantal genoemd: dat wisselt per opname (719, 734, 910).
+- C3 (gedaan): `tijden_lang.py` STAART 2,4 naar 12,4 s: 10 s extra rustig ronddraaiend eindbeeld voor een YouTube-eindscherm.
+- C4 (gedaan): voor het eind-draaien gaat de muis naar de lege hoek linksonder in de weergave, niet meer op het label "Left knee".
+- C2 (knie achter in het been, koperfeedback Bram): niet aangeraakt. Wacht op Bram; verandert Pro, dan 3:27 tot 4:13 opnieuw.
+- Nieuwe tijdlijn lokaal met Kokoro (GEZIEN): 41 zinnen, film 304,7 s (5:04, nu wel binnen 5 tot 8 min), laatste zin eindigt op 292,3 s. Hoofdstukken 0:00, 0:34, 1:10, 1:39, 2:15, 2:44, 3:27, 4:13, 4:24.
+- Nieuwe run met definitief=1 gestart na deze push; uploadt met --clobber in de bestaande release `regisseur-71` (oude film met "Yes." wordt vervangen).

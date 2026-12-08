@@ -24,7 +24,8 @@ import stem  # noqa: E402
 VOORLOOP = float(os.environ.get("VOORLOOP", "0.35"))
 PAUZE = float(os.environ.get("PAUZE", "0.45"))
 HOOFDSTUK_PAUZE = float(os.environ.get("HOOFDSTUK_PAUZE", "0.9"))
-STAART = float(os.environ.get("STAART", "2.4"))
+# 8 dec 22:30 (keuring Lotte #1241, C3): 10 s extra rustig eindbeeld na de laatste zin, ruimte voor een YouTube-eindscherm
+STAART = float(os.environ.get("STAART", "12.4"))
 
 
 def lees_zinnen(pad=HIER / "voorlees.md"):

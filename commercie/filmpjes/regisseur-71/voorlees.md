@@ -8,7 +8,7 @@ KLAAR VOOR DE STEM (ma 7 dec 22:51): volledige proefopname 21 en 22 met precies 
 
 **0:00 Your avatar as a figure**
 1. Can your VRoid avatar become a figure you can print and pose?
-2. Yes. In this video I take a VRoid avatar from the VRM file all the way to printable parts with real joints, step by step, in Blender.
+2. In this video I take a VRoid avatar from the VRM file all the way to printable parts with joints, step by step, in Blender.
 3. I'm using Click Joints Pro, an add-on for Blender, and a free VRoid sample avatar from opengameart, licensed CC0.
 4. Here's the plan: import the avatar, scale it, print a fit test, place the joints, check how far each joint bends, and export.
 
@@ -44,7 +44,7 @@ KLAAR VOOR DE STEM (ma 7 dec 22:51): volledige proefopname 21 en 22 met precies 
 25. Now the main button: Figure from rig.
 26. Pro reads the VRoid bone names and places a joint on each main bone: hinges at the elbows, knees and hips, and ball joints at the shoulders.
 27. It takes a little while.
-28. Done: 8 joints, in 9 parts.
+28. Done: 8 joints, in 9 parts. The warning is about the thin skirt and frills I mentioned: those bits are left out.
 29. The list shows every joint, what kind it is, and how far it bends.
 30. A joint that doesn't fit is skipped, and Pro tells you why. Here it's the neck: Pro finds no clean spot for a ball, because the neck is short or sits inside the head. You can place that one by hand.
 
@@ -78,7 +78,7 @@ KLAAR VOOR DE STEM (ma 7 dec 22:51): volledige proefopname 21 en 22 met precies 
 | 19 | paneel stap 2: "Clearance (mm)" |
 | 21 | paneel stap 1: "+ 2 parts on this rig, joined into one" (Body, Face, Hair001; GEZIEN in deze run) |
 | 22, 23 | `gesloten.py`: Check mesh, "Make watertight", "The original is kept, hidden" |
-| 24 | live pagina: "Thin clothing such as a skirt is lost when the mesh is made watertight"; melding na Figure from rig "loose bits thinner than the voxel left out (a thin skirt or frill ...)" (GEZIEN in deze run) |
+| 24, 28 (eind) | live pagina: "Thin clothing such as a skirt is lost when the mesh is made watertight"; melding na Figure from rig "loose bits thinner than the voxel left out (a thin skirt or frill ...)" (GEZIEN in deze run) |
 | 26 | live pagina: "hinges at the elbows, knees and hips ... ball joints at the shoulders"; "Pro reads the VRoid bone names" |
 | 12, 28, 30, 35 | proef deze run (GEZIEN, Blender 5.3.0 zonder venster, Pro-zip 1.2.16): import Temperance, S 0.2 en toepassen, Make watertight, Figure from rig: "8 joints. 719 loose bits thinner than the voxel left out ... Skipped: Neck (the cut lost part of the model here, place it by hand)", 9 delen; lijst: ellebogen en knieën Hinge 0–135°, schouders Ball ±20°, heupen Hinge 0–60°. Zonder toepassen van de schaal: 6 gewrichten (rechterknie weg), dus Ctrl A hoort erbij. Draaien hoeft niet. |
 | 31, 32, 33 | opname 22 (GEZIEN): linkerknie Hinge 0–135°, Bend loopt zichtbaar op, stopt op 134,7, daarna rood met "+2° past limit" tot "+12° past limit"; grijze boog = Show bend range ("protractor", `eigenschappen.py`) |

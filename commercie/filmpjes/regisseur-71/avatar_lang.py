@@ -1100,6 +1100,10 @@ def verloop():
     # laatste beeld eindigen: de figuur in delen rustig ronddraaien tot het eind van de stem.
     if TIJDEN:
         yield kader(stukken(), duur=1.0, factor=0.75)
+        # keuring Lotte #1241 (C4): de muis bleef op het label "Left knee" staan; hand naar de lege hoek linksonder
+        # in de weergave, daar draait hij verder zonder iets af te dekken
+        we = rect("WINDOW")
+        yield from naar(we[0] + 170, we[1] + we[3] - 145, 0.6)
         yield from wacht(TIJDEN["lengte"] - 0.2, True, "eind", 60)
     deel("eind")
 
