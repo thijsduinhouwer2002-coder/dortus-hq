@@ -149,6 +149,9 @@ def uitslag_tekst(scene):
         detail += t(", {:.2f} mm clearance", speling_bij_split(scene))
     else:
         detail = t("{} pins, {:.2f} mm clearance", pennen, speling_bij_split(scene))
+        naven = int(scene.get("sj_naven", 0))
+        if naven:
+            detail = t("{} pins ({} in inner bosses), {:.2f} mm clearance", pennen, naven, speling_bij_split(scene))
     return hoofd, detail, not niet
 
 

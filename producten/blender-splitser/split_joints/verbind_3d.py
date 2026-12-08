@@ -9,7 +9,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import doorsnede, verbinders
+from . import binnenblok, doorsnede, verbinders
 from .vertaal import t as vt
 
 EXTRA_DIEPTE_MM = 0.3  # each hole is half a pin plus this much, so the pin always goes all the way in
@@ -140,13 +140,21 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
 
                 tekst_p, tekst_q = verbinders.label_tekst(np_, nq), verbinders.label_tekst(nq, np_)
                 uitslag = verbinders.plan_vlak(us, vs, binnen, kl, lab, n_eil, opties, toets, tekst_p)
+                if opties.get("naven") and soort != "magneet":  # thin wall: pins in inner bosses (binnenblok.py)
+                    binnenblok.vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
+                                       (ijk_p, ijk_q), naam)
                 for eil in uitslag:
+                    naaf_van = {(round(q[ua], 6), round(q[va], 6)): (rb, lb) for q, rb, lb in eil.get("naven", ())}
                     for (u_, v_, d) in eil["pennen"]:
                         r_gat = d / 2.0 + opties["speling"]
                         p3 = punt3(u_, v_)
-                        pl.voeg_toe(p3, as_, r_gat, diepte, (ijk_p, ijk_q))
+                        naaf = naaf_van.get((round(u_, 6), round(v_, 6)))
+                        if naaf is None:  # a boss is in pl already, with its own radius
+                            pl.voeg_toe(p3, as_, r_gat, diepte, (ijk_p, ijk_q))
                         gat = {"p": list(p3), "as": as_, "r_gat": r_gat, "diepte": diepte, "pen_d": d,
                                "snede": c}
+                        if naaf is not None:
+                            gat["naaf"] = [naaf[0], naaf[1]]
                         if soort == "magneet":
                             gat["soort"], gat["magneet"] = "magneet", opties["magneet"]
                         vorm = "D" if eil.get("d_pen") else "rond"
@@ -158,7 +166,9 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                         if soort != "magneet":  # magnets are bought, not printed: no pin plate
                             pennen[(d, vorm)] = pennen.get((d, vorm), 0) + 1
                     if eil["melding"]:
-                        if dik < diepte + opties["wand"]:
+                        if eil.get("naven"):
+                            meldingen.append(eil["melding"])
+                        elif dik < diepte + opties["wand"]:
                             wat = vt("a magnet" if soort == "magneet" else "a pin")
                             meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
                         else:

@@ -11,7 +11,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-from . import controle, kleuren, plan, snedes, uit_elkaar, verbind_3d, verbinders, vormen
+from . import binnenblok, controle, kleuren, plan, snedes, uit_elkaar, verbind_3d, verbinders, vormen
 from . import volgorde as volgorde_mod
 from .eigenschappen import bed, eenheid_per_mm, maat_mm, verbind_opties
 from .gesloten import foute_randen, is_gesloten
@@ -362,6 +362,15 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         opties = verbind_opties(inst)
         gaten, labels, pennen, m2 = verbind_3d.plan_alles(punten, tri, cellen, nummers, grenzen, opties, inst.labels)
         meldingen += m2
+        bron_ob, naven = ob, binnenblok.naven_uit(gaten)
+        if naven:  # thin walls: the model with its inner bosses, and the cells with a boss cut again
+            bron_ob, nfout = binnenblok.met_naven(ob, naven, u, hulp, solver)
+            if bron_ob is None:
+                for o in list(hulp.objects):  # the rough pieces live here too
+                    weg(o)
+                bpy.data.collections.remove(hulp)
+                return self._zonder_naven(context, nfout)
+            binnenblok.snij_opnieuw(bron_ob, ruw, cellen, gaten, n_ijk, u, hulp, solver)
         b = bed(scene)
         stukken = []
         for ijk in volgorde:
@@ -379,7 +388,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                 gesneden, f1 = verschil(doos, lbo, solver, "sj_doos_nummers", hulp, u, voxel_mm=max(0.05, kleinste / 40.0))
                 # Manifold (4.5+) handles the coplanar cut faces, so the rough piece is enough (speed test
                 # 24 nov: the whole model a second time per piece was a third of the time on 1M polygons).
-                bron = stuk if solver == "MANIFOLD" else ob
+                bron = stuk if solver == "MANIFOLD" else bron_ob
                 werk, f2 = verschil(bak(bron, "sj_kopie", hulp), gesneden, solver, "sj_werk", hulp, u, actie="INTERSECT")
                 fout += f1 + f2
             else:
@@ -441,11 +450,26 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             tekst = t("{} pieces, holes for {} magnets of {} mm", len(stukken), n_mag, inst.magneet)
         else:
             tekst = t("{} pieces, {} pins", len(stukken), sum(a for _d, _v, a in pennen))
+            if naven:
+                tekst += t(" ({} in inner bosses)", len(naven))
+        scene["sj_naven"] = len(naven)
         tekst += t(", {} need attention", rood) if rood else t(", all fit")
         if meldingen:
             tekst += t(". {} notes in the panel", len(meldingen))
         self.report({"WARNING"} if rood or meldingen else {"INFO"}, tekst)
         return {"FINISHED"}
+
+    def _zonder_naven(self, context, fout):
+        """The union with the bosses was not watertight: split again without them (as before 1.1.20)."""
+        inst = context.scene.split_joints
+        inst.naven = False
+        try:
+            uit = self.execute(context)
+        finally:
+            inst.naven = True
+        inst.meldingen = (inst.meldingen + "\n" if inst.meldingen else "") + t(
+            "Inner bosses left out: the model with bosses was not watertight ({} bad edges)", fout)
+        return uit
 
 
 KLASSEN = (SPLIT_JOINTS_OT_split,)
