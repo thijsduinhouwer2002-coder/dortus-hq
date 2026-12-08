@@ -149,6 +149,8 @@ def beelden(pad, n, van=0):
 class Lagen:
     def __init__(self, tijden):
         self.subs = [s for z in tijden["zinnen"] for s in ondertitel_stukken(z)]
+        if self.subs:   # de hook-vraag staat al op beeld 1, niet pas als de stem begint (proef 8 dec: beeld 0 zonder vraag)
+            self.subs[0] = dict(self.subs[0], begin=0.0)
         self.hst = [(i + 1, h["naam"], h["begin"]) for i, h in enumerate(tijden["hoofdstukken"])]
         self.cache = {}
 

@@ -64,6 +64,12 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Klein, niet opgelost: in het bend-spoor één beeld terug (134,2 naar 131,6 naar 136,3) vlak voor de stop. In beeld nauwelijks te zien; laten.
 - Hoofdstuktijden met Kokoro: 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:23, 4:08, 4:19. Pas in `beschrijving.md` zetten uit de montage op Max.
 
+## Di 8 dec 18:19 tot 18:40 (GEZIEN, Regisseur): uitslag Kokoro-proef 48108494389 (release `regisseur-71-proef`, commit a33401b)
+- Groen: 290,1 s, 8703 beelden, ffprobe 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,2), whisper 41 van 41 binnen 0,3 s (grootste 0,1 s; zin 23 nu 0,05, de 0,81 van de vorige proef was dus meetruis), vangnet alleen `bones poging 0`, laat: geen. lijst_tikken 12 (was 40), 8 gewrichten, knie stop 135,12, rood tot 148,95.
+- Zelf bekeken (12 beelden plus overzicht): 182 s "Done: 8 joints", 188 s lijst Figure joints in beeld bij zin 29, 194 en 200 s melding over de nek groot boven in beeld bij zin 30, 204 en 207 s paneel terug in de oude stand met Bend 0.00 boven de ondertitel (de fout van de vorige proef is weg), 214 s Bend 107 en onderbeen omhoog, 220 s rood met "+14° past limit".
+- Klein gat: beeld 0 had nog geen ondertitel (zin 1 begint op 0,35 s). Nu staat de hook-vraag vanaf beeld 0 (`Lagen` in monteer_lang.py, ook in de .srt). Getoetst met Lagen op tijden.json van de proef: ondertitel op t=0. Geen nieuwe proef nodig: de echte montage op Max laat het zien.
+- Wacht nu alleen nog op de mp3 van Max (ElevenLabs-credits, hoofdchat 17:11). Daarna draait de workflow vanzelf.
+
 ## Nog te doen (eerst, 8 dec avond)
 - Kokoro-proef 48088450701 nagekeken (groen: 290,2 s, 30/1, 0 tijdstempels buiten 1/30 s, geluid GOED, whisper 41 van 41 binnen 0,1 s, vangnet alleen de eerste Bones-klik; voorproef onder hoofdstuk 1 en de hook kloppen, GEZIEN). Twee gaten gevonden:
   1. Zin 29 "the list shows every joint": de lijst (vak Figure joints) stond niet in beeld. Nu scrolt de opname tijdens zin 29 en 30 omlaag tot de rij "Labels" en daarna even ver terug (avatar_lang.py, metingen lijst_tikken en lijst_labels). Nog niet getoetst.
