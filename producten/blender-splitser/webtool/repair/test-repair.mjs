@@ -2,6 +2,7 @@
 // Draai: DORTUS=/pad/naar/dortus MF=/pad/naar/node_modules/manifold-3d/manifold.js OUT=/tmp node test-repair.mjs
 // Maakt het voorbeeldzwaard kapot (15 driehoeken weg, elke 41e omgedraaid, elke 500e dubbel), repareert het,
 // checkt met manifold-3d en schrijft STL's naar OUT voor trimesh.
+// BEELDJE=pad.stl: een rechtop staand beeldje op een voet moet rechtop blijven (kept true, Z gelijk), moet 1 Lotte #1189.
 import fs from "fs";
 const D = process.env.DORTUS, OUT = process.env.OUT || ".";
 const { parseSTL } = await import(D + "/tools/split/knip.js");
@@ -16,11 +17,14 @@ function check(tris, label) {
   const h = m.hull().getMesh();
   const hv = new Float32Array((h.vertProperties.length / h.numProp) * 3);
   for (let i = 0; i < hv.length; i++) hv[i] = h.vertProperties[Math.floor(i / 3) * h.numProp + (i % 3)];
-  const placed = placeOnBed(r.tris, flatRotation({ verts: hv, tris: h.triVerts }).R);
-  console.log(label, JSON.stringify(r.report), "status", m.status(), "vol", m.volume().toFixed(1), "placed", extents(placed).size.map((v) => v.toFixed(2)).join("x"), "contact", contactArea(placed).toFixed(1));
+  const fi = flatRotation(r.tris, { verts: hv, tris: h.triVerts });
+  const placed = placeOnBed(r.tris, fi.R);
+  console.log(label, JSON.stringify(r.report), "status", m.status(), "vol", m.volume().toFixed(1), "placed", extents(placed).size.map((v) => v.toFixed(2)).join("x"), "contact", contactArea(placed).toFixed(1), "kept", fi.kept);
   fs.writeFileSync(`${OUT}/${label}.stl`, Buffer.from(trisToSTL(placed)));
 }
-const s = parseSTL(fs.readFileSync(D + "/tools/split/example-sword.stl").buffer.slice(0));
+const lees = (f) => parseSTL(new Uint8Array(fs.readFileSync(f)).buffer); // niet .buffer van een Buffer: kleine bestanden zitten in een gedeelde pool
+if (process.env.BEELDJE) check(lees(process.env.BEELDJE), "beeldje");
+const s = lees(D + "/tools/split/example-sword.stl");
 check(s, "heel");
 const br = [];
 for (let t = 0; t < s.length / 9; t++) {
