@@ -9,7 +9,7 @@ set -euo pipefail
 vrm="$(realpath "$1")"; hoogte="$2"; houding="$3"; uit="$(mkdir -p "$4" && realpath "$4")"
 hier="$(cd "$(dirname "$0")" && pwd)"
 blender="${BLENDER:-/tmp/blender/blender}"
-pro="${PRO_ZIP:-$(PRO_VERSIE="${PRO_VERSIE:-1.2.18}" bash "$hier/../e2e/maak_zip.sh" betaald | tail -n 1)}"
+pro="${PRO_ZIP:-$(PRO_VERSIE="${PRO_VERSIE:-1.2.19}" bash "$hier/../e2e/maak_zip.sh" betaald | tail -n 1)}"
 naam="$(basename "$vrm" .vrm | tr -c 'A-Za-z0-9_-' '_' | sed 's/_*$//')"
 werk="$(mktemp -d)"
 d="$(mktemp -d)"  # lege Blender-instellingen: Pro van deze zip, niets anders

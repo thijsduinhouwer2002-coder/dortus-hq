@@ -1,0 +1,46 @@
+# Plakkaart Click Joints Pro 1.2.19 (SCHARNIER, wo 9 dec 2026)
+
+**STOP: niet plakken tot de e2e in Actions groen is in 4.2, 5.2 en 5.3 (run-id: NOG NIET BEKEND, zie onderaan).** Ook pas na een ja op deze kaart.
+
+**Vervangt `plak-1.2.18.md`, die niet meer apart plakken.** Live is nog 1.2.16 (curl wo 9 dec ±00:25 NL: Gumroad 2x "Version 1.2.16", BOOTH 8x "Version 1.2.16", GEZIEN). 1.2.19 = alles van 1.2.18 plus één reparatie aan Place hinge. Werkwijze: loop `plak-1.2.18.md` stap voor stap, met de vervangingen hieronder. Alle voorwaarden van 1.2.18 gelden nog (ook: VRChat-FBX nog niet gekeurd). Prijzen en andere teksten niet aanraken.
+
+**Waarom (geld):** een betalende koper meldde op 8 dec problemen met het scharnier. Op een gewone mens (MakeHuman, CC0) weigerde Place hinge met View direction elke knie met "Too little limb past this joint". Dat is gerepareerd. Effect op verkoop: GOK.
+
+## 1. De zip
+| | |
+|---|---|
+| Bestand | `click_joints_pro-1.2.19.zip` |
+| Commit | `39217af4016039070a9a10c647ae192730af49c5` (tak `place-hinge-weigert`, NIET op main) |
+| Inhoud-hash | **`9e42e5aadf9ea16ac8a2735a2a6c813d9d0e8885d886b7bc7f68dbefcd0f07d2`** (59 bestanden, GEZIEN; zelfde rekenwijze als `pro-zip-vast.sh inhoud`, die op 960392af precies ee1b0e7a van 1.2.18 gaf) |
+| Manifest | `id = "click_joints"`, `name = "Click Joints Pro"`, `version = "1.2.19"` (GEZIEN). Bestanden met LF (git archive met core.autocrlf=false), `betaald/` zit erin. De gratis build van dezelfde commit heeft geen `betaald/` (GEZIEN) |
+| Geïnstalleerd | Blender 4.2.23 via package_install_files, toets `toetsen_place_om`: KLAAR 0 FOUT (GEZIEN, wo 9 dec) |
+
+**Zo kom je eraan:** `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 39217af4016039070a9a10c647ae192730af49c5 1.2.19 click_joints_pro-1.2.19.zip 9e42e5aadf9ea16ac8a2735a2a6c813d9d0e8885d886b7bc7f68dbefcd0f07d2`. De laatste regel moet `GELIJK aan de geteste zip` zijn. Of gebruik het artefact `click-joints-pro-zip-e2e-5.3.0` van de e2e-run hieronder. De zip komt nooit in de repo en niet in een openbare release (besluit Thijs 15 nov).
+
+## 2. Vervangingen in plak-1.2.18.md
+- Overal `1.2.18` wordt `1.2.19` in versieregels, bestandsnamen en "is a free update". De datum wordt de dag van plakken.
+- **Gumroad 2b:** de kop `What's new in 1.2.18` wordt `What's new in 1.2.19`. Zet als eerste regel in dat blok:
+```
+- Place hinge with View direction: a knee on an ordinary human figure is no longer refused with "too little limb past this joint". When the other side is too short, the same hinge is placed mirrored (parts A and B swapped) and the message says so. Tested on a MakeHuman figure at 300 mm in Blender 4.2. An elbow can still be refused.
+```
+- **Superhive 3a:** begin de update log met: `1.2.19 (<datum>): Place hinge with View direction no longer refuses a knee on an ordinary human figure ("too little limb"); it places the same hinge mirrored and says so (MakeHuman figure, 300 mm, Blender 4.2; an elbow can still be refused). Also included from 1.2.18:`. Daarna de 1.2.18-tekst.
+- **Superhive 3b:** de kop `New in Pro 1.2.18` wordt `New in Pro 1.2.19`, met als eerste regel: `Place hinge no longer refuses a knee on an ordinary human figure with View direction: it places the hinge mirrored and tells you.`
+- **itch.io 4:** `Version 1.2.19. GPL-3.0-or-later. Made by Dortus.`, zip 1.2.19 erbij, 1.2.16 verbergen.
+- **BOOTH 5:** beide versieregels worden `Version 1.2.19`. De Japanse zinnen van 1.2.18 blijven, met `Version 1.2.18` erin zoals ze daar staan. Nieuw, onder de Make figurine-zin:
+```
+Version 1.2.19：View direction で Place hinge を使うと、普通の人型フィギュアの膝で「too little limb past this joint」と断られることがなくなりました。反対側が短すぎるときは、同じヒンジを左右反転（パーツAとBを入れ替え）して配置し、そのことをメッセージで知らせます。MakeHuman のフィギュア、高さ300 mm・Blender 4.2でテスト。肘ではまだ断られることがあります。
+```
+  (Japans van SCHARNIER: de keurder kijkt het extra na. Twijfel: alleen de versieregels veranderen.)
+- **Blendkit 6:** `bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro-1.2.19-blendkit.zip`, verwacht inhoud-hash `97638ce855b784325f73ce5b7f6cde538ee6231c31fe68eaa67e6722ecc10bd1` (59 bestanden, GEZIEN eigen bouw).
+- **Controle 7:** dezelfde curl-regels met `1\.2\.19`, plus `grep -o "mirrored" | wc -l` op Gumroad (minstens 1).
+
+## Waar de nieuwe zin vandaan komt
+| Zin | Bron (GEZIEN) |
+|---|---|
+| Knie niet meer geweigerd, gespiegeld geplaatst, melding | `betaald/scharnier_om.py`. Commits 8bb99c5c en 39217af4. Toets `e2e/toetsen_place_om.py`: faalde vóór de reparatie (1 FOUT), slaagt erna. MakeHuman 300 mm in Blender 4.2.23: knie op het gewrichtspunt geplaatst, 0–135. Keuring: zie de kaart van de hoofdchat |
+| Elleboog kan nog weigeren | dezelfde proef: elleboog "overlap before they move" of TIGHT_KORT |
+
+Nergens "print tested", "we printed" of AI. Klanten niet mailen.
+
+## e2e
+Run op tak `claude/blender-place-hinge-1.2.19` (zelfde commit als `place-hinge-weigert`, alleen om de e2e te starten): run-id en uitslag hieronder zodra bekend.
