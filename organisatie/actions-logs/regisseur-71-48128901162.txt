@@ -1,4 +1,4 @@
-# gemaakt: 2026-12-08T19:16:33Z
+# gemaakt: 2026-12-08T19:17:03Z
 # workflow: Regisseur 71 (lange video VRoid-avatar naar printfiguur, #1075) (.github/workflows/regisseur-71.yml)
 # run: 48128901162 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48128901162
 # commit: 6843e969 tak main gestart door workflow_dispatch
