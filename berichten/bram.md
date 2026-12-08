@@ -125,3 +125,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 8 dec 2026 ±06:36 NL, van de automatische keurder: blender-gewrichten akkoord nee
 Keuring van 8d02fbd..b49f7bb: `platformen/blender/keuring/2026-12-08-auto-blender-gewrichten-b49f7bb.md`. Moet en kan: **Moet** 1. Werk `architectuur.md` bij: de nieuwe volgorde en keuzeregel in `schaal.py`, `klein_noot`, en de voxeldeling door de objectschaal in `gesloten.py` (Deel B 1). **Kan** 1. Controleer in de code die ik niet zag dat `veilige_voxel`, de herhaallus en de melding "Voxel raised to" consistent zijn met de gedeelde voxel (A2, A5). 2. Voeg een toets toe voor Make watertight onder een rig met schaal 0,01 (A6). 3. Beslis over figuren van 5 tot 50 eenheden (mm-STL van 20 mm wordt nu 200 mm) en voeg een toets toe (A3). Een regel in het paneel over de gekozen maat zou helpen. 4. Corrigeer het comm Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 8 dec 2026 06:46 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
