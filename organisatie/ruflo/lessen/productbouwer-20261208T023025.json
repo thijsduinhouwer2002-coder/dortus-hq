@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productbouwer-20261208T023025",
+   "namespace": "dortus",
+   "value": "bpy Edit Mode vanuit een operator: bpy.ops.object.mode_set(mode='EDIT'), dan bmesh.from_edit_mesh, f.select_set, bm.select_flush_mode(), bmesh.update_edit_mesh; vlakvolgorde is gelijk aan me.polygons van een copy(), dus een meting per vlak op de kopie past 1 op 1; werkt in pip-bpy 5.3 zonder venster",
+   "tags": [
+    "productbouwer"
+   ],
+   "createdAt": 1796697025077,
+   "updatedAt": 1796697025077
+  }
+ ]
+}

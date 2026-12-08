@@ -225,6 +225,53 @@ class PRINTDOCTOR_OT_thin_walls(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class PRINTDOCTOR_OT_select_thin(bpy.types.Operator):
+    bl_idname = "print_doctor.select_thin"
+    bl_label = "Select thin"
+    bl_description = ("Go to Edit Mode with every face thinner than Min. wall selected (the red ones), "
+                      "so you can make them thicker yourself")
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        return (context.active_object is not None and context.active_object.type == "MESH"
+                and context.mode in {"OBJECT", "EDIT_MESH"})
+
+    def execute(self, context):
+        import bmesh
+        ob = context.active_object
+        grens = context.scene.pd_min_wall
+        if context.mode == "EDIT_MESH":
+            bpy.ops.object.mode_set(mode="OBJECT")  # measure what is in the mesh now, edits included
+        me = ob.data.copy()
+        me.transform(ob.matrix_world)
+        try:
+            dikte = dokter.wanddikte(me, mm_per_eenheid(context.scene), grens)
+        finally:
+            bpy.data.meshes.remove(me)
+        dun = [i for i, d in enumerate(dikte) if d < grens]
+        if not dun:
+            for deel in (ob.data.polygons, ob.data.edges, ob.data.vertices):
+                deel.foreach_set("select", [False] * len(deel))  # an old selection would look like a thin spot
+            ob.data.update()
+            self.report({"INFO"}, "No faces thinner than {:.2f} mm, nothing selected".format(grens))
+            return {"FINISHED"}
+        bpy.ops.object.mode_set(mode="EDIT")
+        context.tool_settings.mesh_select_mode = (False, False, True)
+        bm = bmesh.from_edit_mesh(ob.data)
+        bm.faces.ensure_lookup_table()
+        for f in bm.faces:
+            f.select_set(False)
+        for i in dun:
+            bm.faces[i].select_set(True)
+        bm.select_flush_mode()
+        bmesh.update_edit_mesh(ob.data)
+        extra = " (measured without modifiers)" if any(m.show_viewport for m in ob.modifiers) else ""
+        self.report({"WARNING"}, "{} faces thinner than {:.2f} mm selected{}. Make them thicker, then Tab "
+                    "back and press Thin walls to measure again".format(len(dun), grens, extra))
+        return {"FINISHED"}
+
+
 class PRINTDOCTOR_OT_clear_walls(bpy.types.Operator):
     bl_idname = "print_doctor.clear_walls"
     bl_label = "Clear colours"
@@ -269,6 +316,7 @@ class PRINTDOCTOR_PT_paneel(bpy.types.Panel):
             if d["dun"]:
                 box.label(text="{} faces under {:.2f} mm (red)".format(d["dun"], d["grens"]), icon="ERROR")
                 box.label(text="Thinnest: " + _maat(d["dunst"]))
+                box.operator("print_doctor.select_thin", icon="RESTRICT_SELECT_OFF")
             elif d["zwak"]:
                 box.label(text="{} faces under {:.2f} mm (orange)".format(d["zwak"], 2 * d["grens"]), icon="INFO")
             else:
@@ -293,7 +341,7 @@ class PRINTDOCTOR_PT_paneel(bpy.types.Panel):
 
 
 KLASSEN = (PRINTDOCTOR_OT_check, PRINTDOCTOR_OT_fix, PRINTDOCTOR_OT_lay_flat, PRINTDOCTOR_OT_thin_walls,
-           PRINTDOCTOR_OT_clear_walls, PRINTDOCTOR_PT_paneel)
+           PRINTDOCTOR_OT_select_thin, PRINTDOCTOR_OT_clear_walls, PRINTDOCTOR_PT_paneel)
 
 
 def register():

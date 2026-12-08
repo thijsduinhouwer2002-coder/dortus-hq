@@ -302,9 +302,34 @@ class NepPaneel:
 
 print_doctor.PRINTDOCTOR_PT_paneel.draw(NepPaneel(), bpy.context)
 toets("paneel: Thin walls, Min.-veld en uitslag met Clear colours", "print_doctor.thin_walls" in regels and "veld:pd_min_wall" in regels
-      and "print_doctor.clear_walls" in regels and any("faces under 0.80 mm" in r for r in regels), str(regels[:12]))
+      and "print_doctor.clear_walls" in regels and "print_doctor.select_thin" in regels and any("faces under 0.80 mm" in r for r in regels), str(regels[:12]))
 toets("paneel: alle knoppen, velden en iconen bestaan", not [r for r in regels if r.split(" ")[0] in ("icoon", "knop", "veld")],
       str([r for r in regels if r.split(" ")[0] in ("icoon", "knop", "veld")]))
+
+# Select thin: rode vlakken geselecteerd in Edit Mode, niets dun blijft in Object Mode
+def gekozen(ob):
+    bm = bmesh.from_edit_mesh(ob.data)
+    return sorted(round(f.normal.z) for f in bm.faces if f.select)
+
+
+leeg()
+ob = nieuw("plaat05s", blok(20.0, 20.0, 0.5))
+bpy.ops.print_doctor.select_thin()
+toets("select thin plaat 0,5 mm: Edit Mode, boven en onder gekozen, randen niet",
+      bpy.context.mode == "EDIT_MESH" and gekozen(ob) == [-1, 1]
+      and tuple(bpy.context.tool_settings.mesh_select_mode) == (False, False, True), str(gekozen(ob)))
+bpy.ops.print_doctor.select_thin()  # again from Edit Mode: measures again, same result
+toets("select thin vanuit Edit Mode: zelfde 2 vlakken", bpy.context.mode == "EDIT_MESH" and gekozen(ob) == [-1, 1], str(gekozen(ob)))
+bpy.ops.object.mode_set(mode="OBJECT")
+ob.scale = (1.0, 1.0, 4.0)  # now 2 mm thick: nothing thin, selection from before must not trick the test
+bpy.ops.print_doctor.select_thin()
+toets("select thin na schaal 4x (2 mm): niets, blijft Object Mode, oude keuze weg", bpy.context.mode == "OBJECT"
+      and not any(p.select for p in ob.data.polygons))
+leeg()
+ob = nieuw("blok10s", blok(10.0, 10.0, 10.0))
+bpy.ops.print_doctor.select_thin()
+toets("select thin blok 10 mm: niets gekozen, Object Mode", bpy.context.mode == "OBJECT"
+      and not any(p.select for p in ob.data.polygons))
 
 bpy.context.scene.unit_settings.scale_length = 1.0  # model in meter: 0,0005 m = 0,5 mm
 leeg()
