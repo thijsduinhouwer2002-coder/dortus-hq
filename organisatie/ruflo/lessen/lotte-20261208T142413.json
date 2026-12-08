@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-lotte-20261208T142413",
+   "namespace": "dortus",
+   "value": "trimesh plus eigen testmodellen (gesneden met manifold-intersectie, geen shapely nodig): bij nakeuring van een geometrietool altijd een tweede vorm dan het voorbeeld, want het voorbeeld van de bouwer verbergt randgevallen",
+   "tags": [
+    "lotte"
+   ],
+   "createdAt": 1796739853239,
+   "updatedAt": 1796739853239
+  }
+ ]
+}

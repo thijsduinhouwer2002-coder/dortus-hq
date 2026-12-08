@@ -44,3 +44,12 @@ Geen klant-hoofdbeeld van een winkel, dus geen blinde test nodig. Lat: geen spie
 
 ## Kan (mag later)
 - Deel C 2 (as automatisch kiezen), C 3 (voorbeeld en camera), A7 (juiste melding als de motor niet laadt).
+
+## Nakeuring 8 dec 15:30 (Lotte), tak webtool-spiegel 5a74bf4
+Akkoord: **ja**. Alleen de twee moet-punten bekeken, met eigen modellen (wig, halve kop met oor en neus gesneden op X, halve cilinder op Y), Chromium 1366 en 390, downloads nagemeten met trimesh.
+| Moet | Uitslag | Bewijs (GEZIEN) |
+|---|---|---|
+| 1 Left and right langs Z | Opgelost. Kopie naast het origineel langs X, zelfde onderkant, gap 10. | wig: 70 x 20 x 25 mm, min z 0, hoogte gelijk aan origineel, 2 delen, waterdicht, 15.000 mm3 = 2 x 7.500. Halve kop op 390: 58 x 46 x 40 mm. X en Y werken nog als voorheen. |
+| 2 Waarschuwing bij klein vlak | Opgelost, en de regel van de bouwer (breedste doorsnede langs dezelfde as) is beter dan mijn voorstel. | halve kop langs Y (neus, 50 mm2 tegen 672 mm2): roze "Joined, but check the shape" plus regel bij de zijkeuze. Langs X (1.255 mm2): groen, 34.829 mm3 = 2 x 17.415, 1 deel, euler 2. Halve cilinder Y en Z: groen, beide 2 x volume, waterdicht. |
+Extra: de nieuwe samenvoeging zonder Manifold-unie gaf in al mijn proeven één dicht deel (trimesh waterdicht, euler 2). Niet getest: melding als Manifold niet laadt (mijn blokkade brak ook het laden van het bestand, dus geen uitslag). Kan voor later: half naar heel langs Z laat het model tot onder 0 lopen (cilinder z -40 tot 40); slicers leggen het zelf op het bed, dus geen blokkade.
+Cijfers: beeld 8, gebruiken 8, trots 8.
