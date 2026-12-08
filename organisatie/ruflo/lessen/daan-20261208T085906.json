@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-daan-20261208T085906",
+   "namespace": "dortus",
+   "value": "faster-whisper base.en woordtijden vangen ondertitels die op stilte geknipt zijn: dubbele punt in een zin geeft valse zinsgrens",
+   "tags": [
+    "daan"
+   ],
+   "createdAt": 1796720346434,
+   "updatedAt": 1796720346434
+  }
+ ]
+}
