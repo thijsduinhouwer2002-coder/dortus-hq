@@ -34,7 +34,7 @@ env:
   VERSIE: "0.1.6"
   TAG: click-joints-v0.1.6
   ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.6.zip
-  SHA: 88e6733a414f0bc84b682d4fb66ed80c17aee1cf217f7f31dc2922d476610451
+  SHA: fedef3a35a8e05151f333a198931ce0fec78a2d2fd254b7acec0f6c73fa05156
   EXTENSIE: click_joints
   CHANGELOG: producten/blender-gewrichten/CHANGELOG.md
 
