@@ -360,6 +360,40 @@ HEUP_STAND = 90  # vorm van het scharnier (keuze 90, 115 of 135)
 HEUP_GRADEN = 60  # eindstop: lopen en stappen; 90 (zitten) haalde te veel van het bekken weg (verlies 6,3%, GEZIEN)
 
 
+def _dij_diepte(bvh, heup, knie, x_mid, onder, boven, u):
+    """#1163 (AvatarSample_F, jurk): de spleet van benen_los ging 80 mm diep in y en sneed zo ook voor en achter door
+    de rok. Nu alleen zo diep als de dijen: op een paar hoogtes langs het dijbot (en gespiegeld voor de andere dij)
+    stralen naar voor en achter; de eerste raak is de huid van de dij, de rok ligt verder weg. Hoogtes waar het bot
+    buiten de mesh ligt tellen niet; een uitschieter (dij aan de rok vastgegroeid) ook niet. Geeft (y_midden, diepte)
+    of (None, None)."""
+    as_dij = knie - heup
+    if abs(as_dij.z) < 1e-9:
+        return None, None
+    voor, achter = Vector((0, 1, 0)), Vector((0, -1, 0))
+    maten = []
+    for i in range(6):
+        z = onder + (boven - onder) * (i + 0.5) / 6
+        p = heup + as_dij * ((z - heup.z) / as_dij.z)
+        for x in (p.x, 2 * x_mid - p.x):
+            q = Vector((x, p.y, z))
+            if not _binnen_bvh(bvh, q):
+                print(f"[cj-spleet] z={z / u:.1f} mm x={x / u:.1f}: bot buiten de dij")
+                continue
+            a, b = bvh.ray_cast(q, voor), bvh.ray_cast(q, achter)
+            if a[0] is None or b[0] is None:
+                continue
+            maten.append((b[0].y, a[0].y))
+            print(f"[cj-spleet] z={z / u:.1f} mm x={x / u:.1f}: dij y {b[0].y / u:.1f} tot {a[0].y / u:.1f} mm")
+    if not maten:
+        return None, None
+    dieptes = sorted(v - a for a, v in maten)
+    mediaan = dieptes[len(dieptes) // 2]
+    goed = [m for m in maten if m[1] - m[0] <= 1.6 * mediaan]
+    lo, hi = min(m[0] for m in goed) - 1.5 * u, max(m[1] for m in goed) + 1.5 * u
+    print(f"[cj-spleet] spleet y {lo / u:.1f} tot {hi / u:.1f} mm ({len(goed)} van {len(maten)} maten)")
+    return (lo + hi) / 2, hi - lo
+
+
 def benen_los(context, doel, arm, pb, u):
     """1.2.15 (#881): raken de dijen elkaar (VRoid na Make watertight), dan raakt elke heupsnede ook de andere dij.
     Eén keer per deel: een dunne spleet in het midden tussen de benen, van net boven de knie tot het kruis (het
@@ -395,6 +429,9 @@ def benen_los(context, doel, arm, pb, u):
     context.scene["cj_kruis_z"] = kruis  # heup_scharnier zoekt alleen onder het kruis
     breed = max(0.6, 2 * context.scene.click_joints.speling_mm) * u
     onder, boven = knie.z + 2 * u, kruis + 0.5 * u
+    y_mid, diep = _dij_diepte(bvh, heup, knie, x_mid, onder, boven, u)
+    if diep is None:  # dij niet te meten (bot ligt niet in de dij): oude spleet dwars door alles
+        y_mid, diep = heup.y, 80 * u
     me = bpy.data.meshes.new("cj_spleet")
     import bmesh as _bm
     b = _bm.new()
@@ -403,8 +440,8 @@ def benen_los(context, doel, arm, pb, u):
     b.free()
     gat = bpy.data.objects.new("cj_spleet", me)
     context.scene.collection.objects.link(gat)
-    gat.location = (x_mid, heup.y, (onder + boven) / 2)
-    gat.scale = (breed, 80 * u, boven - onder)
+    gat.location = (x_mid, y_mid, (onder + boven) / 2)
+    gat.scale = (breed, diep, boven - onder)
     context.view_layer.update()
     oud_data = doel.data.copy()  # terug als de spleet de mesh openbreekt
     mod = doel.modifiers.new("cj_spleet", "BOOLEAN")
