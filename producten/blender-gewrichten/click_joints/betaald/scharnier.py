@@ -229,6 +229,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 self.report({"WARNING"}, f"End stop {self.graden}°: pick {GRADEN_MIN}° to {GRADEN_MAX}°.")
                 return {"CANCELLED"}
             stand = int(self.graden)
+        gespiegeld_om = False
         maat, reden = vorm.maten(bvh, frame, s, stand, u)
         if maat is not None:
             # Eis 3: klikneus en rek, of Tight (dan geen scharnier); de sleuf nooit door de onderkant van A.
@@ -238,6 +239,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             om = scharnier_om.gespiegeld(bvh, punt, h, buig, lid, s, stand, u)
             if om is not None:
                 h, buig, lid, frame, maat = om
+                gespiegeld_om = True
         if maat is None:
             bpy.data.meshes.remove(me)
             bron["cj_weigering"] = reden  # 1.1: Figure from rig zet de reden in "Skipped: ..."
@@ -388,6 +390,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         context.view_layer.objects.active = deel_a
         kop = "Hinge placed, bend flipped" if self.flip_bend else "Hinge placed"
         melding = f"{kop}. {beweeg.tekst(voor, maat['stand'])}."
+        if gespiegeld_om:  # 1.2.19: scharnier_om.py
+            melding = f"{melding} {scharnier_om.MELDING}"
         if beweeg.geen_stop(voor):
             melding = f"{kop}, but no end stop was found. Check the shape near the joint."
         terug = verlies.ZONDER[0]  # 1.2.12 (keuring Daan #506): de oude snede na een verlies, nooit stil

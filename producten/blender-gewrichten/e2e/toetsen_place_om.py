@@ -45,6 +45,13 @@ def toets(stap, eigen):
         stap("  gespiegeld: L naar -X, H langs Y, buigkant loodrecht op beide",
              lid.dot(Vector((-1, 0, 0))) > 0.999 and abs(abs(h.y) - 1) < 1e-6 and abs(buig.dot(lid)) < 1e-6
              and abs(buig.dot(h)) < 1e-6, f"L {tuple(round(c, 3) for c in lid)} H {tuple(round(c, 3) for c in h)}")
+        vorm = sys.modules[eigen + ".betaald.scharnier_vorm"]
+        om = sys.modules[eigen + ".betaald.scharnier_om"]
+        buig0 = vorm.scharnier_assen(Vector((1, 0, 0)), kijk=Vector((0, 1, 0)), omhoog=Vector((0, 0, 1)))[1]
+        stap("  1.2.19: buigkant gelijk aan die zonder spiegelen", (buig - buig0).length < 1e-6,
+             f"{tuple(round(c, 3) for c in buig)} tegen {tuple(round(c, 3) for c in buig0)}")
+        stap("  1.2.19: melding zegt dat het gespiegeld is", om.MELDING in (a.get("cj_melding") or ""),
+             str(a.get("cj_melding")))
     r2, staaf2 = _plaats("CURSOR")
     stap("Place hinge vlak bij het eind (as-bron Cursor): blijft TIGHT_KORT",
          r2 == {"CANCELLED"} and staaf2.get("cj_weigering") == neus.TIGHT_KORT, f"{r2} {staaf2.get('cj_weigering')}")

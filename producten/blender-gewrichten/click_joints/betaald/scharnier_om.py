@@ -13,6 +13,8 @@ from mathutils import Vector
 from . import scharnier_neus as neus
 from . import scharnier_vorm as vorm
 
+MELDING = "Placed mirrored: the limb was too short on the other side, so parts A and B are swapped."
+
 
 def gespiegeld(bvh, punt, h, buig, lid, s, stand, u):
     """(H, buigkant, L, frame, maat) van het gespiegelde scharnier, of None als dat ook geweigerd wordt."""
