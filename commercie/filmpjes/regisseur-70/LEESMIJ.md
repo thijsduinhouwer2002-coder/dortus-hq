@@ -27,6 +27,9 @@ Example sword by Dortus, CC BY 4.0.
 ```
 TikTok: zelfde tekst, `utm_source=tiktok-webtool`.
 
+## 8 dec
+De run met de stem van Max (06:21) liep vast: sinds het vak "Split Pro" op de pagina staat, valt de knop Split onder het scherm en de klik deed niets (GEZIEN, lokaal nagespeeld). Nu scrollt de opname met het echte muiswiel naar de knop en na de uitslag terug (gesloten lus: wielstap eerst gemeten). Workflow zet de zingrenzen nu uit woordtijden (faster-whisper), les van #1021.
+
 ## Nog te doen
 1. Proef in Actions nakijken (release regisseur-70-proef).
 2. Mp3 van Max: workflow draait vanzelf. Dan 10 beelden bekijken, "Keur: Short knip-webtool" voor Daan.

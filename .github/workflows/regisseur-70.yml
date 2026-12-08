@@ -6,6 +6,7 @@ name: "Regisseur 70 (Short knip-webtool, #1060)"
 # controles (ffprobe, geluid_check). Loopt vanzelf zodra de hoofdchat de stem van Max in de map zet
 # (commercie/filmpjes/regisseur-70/webtool-short-elevenlabs.mp3). Zonder mp3: Kokoro als tijdelijke stem, nooit voor
 # keuring. Uitkomst in release regisseur-70 (of regisseur-70-proef). Niets geplaatst.
+# 8 dec: knop Split staat nu onder het vak Split Pro, de opname scrollt er met het wiel heen (webtool_opname.py).
 on:
   push:
     branches: [main]
@@ -50,6 +51,8 @@ jobs:
       - name: Python-pakketten en Chromium
         run: |
           python3 -m pip install -q playwright mss==9.0.2 python-xlib numpy pillow soundfile
+          # les van #1021 (keuring Daan #1201): zingrenzen uit woordtijden (faster-whisper), niet uit stiltes
+          python3 -m pip install -q faster-whisper==1.2.1
           python3 -m playwright install --with-deps chromium
           if [ "${{ steps.stem.outputs.proef }}" = "1" ]; then
             python3 -m pip install -q kokoro-onnx==0.6.1
@@ -66,7 +69,11 @@ jobs:
           KOKORO_STEM: am_michael
         run: |
           if [ "${{ steps.stem.outputs.proef }}" != "1" ]; then export STEM_MP3="$GITHUB_WORKSPACE/$MAP/webtool-short-elevenlabs.mp3" STEM_BRON=elevenlabs; fi
+          export WHISPER_MODEL=base.en
           python3 $MAP/tijden.py /tmp/tijden && head -c 1500 /tmp/tijden/tijden.json
+          if [ "${{ steps.stem.outputs.proef }}" != "1" ]; then
+            python3 -c "import json,sys; s=json.load(open('/tmp/tijden/tijden.json'))['stem']; print('knippen', s.get('knippen'), s.get('onzeker')); sys.exit(0 if s.get('knippen')=='whisper' and not s.get('onzeker') else 1)" || { echo "FOUT: zingrenzen niet uit woordtijden"; exit 1; }
+          fi
       - name: Opnemen (echt scherm 1920x1080, 30 bps)
         run: |
           mkdir -p /tmp/klaar
