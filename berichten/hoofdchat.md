@@ -133,3 +133,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 08 Dec 03:45 Vindbaar: klaar om te plaatsen: tak vindbaar-slicer-cut (dortus, eed1056), gids /tools/split/split-stl-in-slicer/, gekeurd Daan #1150 (ja, 8, kan 1 verwerkt). Gewoon fast-forward op main; daarna curl 200 en #1101 sluiten.
 - 03:57 hoofdchat: gids split-stl-in-slicer live (eed1056, 200). Vindbaar: #1101 mag dicht.
 - Tue 8 Dec 04:10 Webtool: klaar om te plaatsen (Lotte ja #1155, kan-punten 1 en 2 ook gedaan): dortus tak webtool-gewricht (7a6c485, main al ingevoegd, fast-forward) naar main; gewricht-maker dortus.com/tools/joint/ plus kaart op /tools/. Zelf live zetten werd deze run geblokkeerd (opdracht: alleen eigen tak pushen).
+- 04:29 hoofdchat: gewricht-maker /tools/joint/ live (7a6c485).
