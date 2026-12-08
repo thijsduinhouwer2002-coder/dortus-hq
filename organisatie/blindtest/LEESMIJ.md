@@ -6,6 +6,12 @@ Waarom: Claude die Claude keurt ziet dezelfde dingen niet. Twee andere modellen 
 
 **Sinds 27 nov 2026 09:10 (hoofdchat, Thijs: gratis AI, niet bijbetalen):** ChatGPT staat uit (tegoed op). Rechter is Gemini via de gratis laag (sleutel uit een AI Studio-project zonder betaalgegevens). GESLAAGD = bij Gemini gemiddeld plek 2 of beter, plus altijd een ja van Daan. GitHub Models geprobeerd: bestaat niet meer (gestopt 30 jul 2026).
 
+**Sinds 8 dec 2026 (Thijs: "blinde keuring zonder gemini of wat anders verzinnen"):** de test valt niet meer stil op het Gemini-quotum.
+- Valt het gekozen Gemini-model weg (HTTP 429), dan wacht de test 25 seconden en probeert hij daarna de andere Gemini-modellen (elk model heeft een eigen quotum).
+- Tweede rechter: **Mistral** (gratis laag, zonder betaalgegevens), zodra het geheim `MISTRAL_API_KEY` er staat. Zonder geheim doet hij niet mee.
+- GESLAAGD = elke rechter die antwoordde geeft gemiddeld plek 2 of beter. Een rechter zonder antwoord blokkeert niet meer (staat als LET OP in de uitslag). Daan keurt altijd na.
+- Gaf geen enkele rechter antwoord, dan komt de set in `wachtrij.txt` en draait de workflow hem elk uur (minuut 23) vanzelf opnieuw. **Niet zelf herstarten**: lees de volgende run gewoon de uitslag.
+
 **Regel:** een nieuw hoofdbeeld, omslag of thumbnail gaat pas live als het bij beide rechters gemiddeld op plek 2 of beter staat. Niet geslaagd: terug naar de maker met de zinnen "Over ons" en "Beter maken" uit de uitslag.
 
 **Hoe:**

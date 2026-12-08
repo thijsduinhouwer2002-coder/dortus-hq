@@ -14,6 +14,10 @@ GEMINI_MODELLEN = os.environ.get("GEMINI_MODELLEN", "gemini-flash-latest,gemini-
 OPENAI_MODELLEN = os.environ.get("OPENAI_MODELLEN", "gpt-5,gpt-4.1,gpt-4o").split(",")
 # GitHub Models: gratis, met de GITHUB_TOKEN van de workflow (permissions: models: read). Zelfde OpenAI-vorm.
 GITHUB_MODELLEN = os.environ.get("GITHUB_MODELLEN", "openai/gpt-4.1,openai/gpt-4o").split(",")
+# 8 dec 2026 (Thijs: "blinde keuring zonder gemini of wat anders verzinnen"): Mistral als tweede rechter,
+# gratis laag zonder betaalgegevens, sleutel als GitHub-geheim MISTRAL_API_KEY. Modellen met beeld.
+MISTRAL_MODELLEN = os.environ.get("MISTRAL_MODELLEN", "mistral-small-latest,ministral-14b-latest,pixtral-12b-latest").split(",")
+WACHT_429 = int(os.environ.get("WACHT_429", "25"))  # seconden wachten na een 429 voor de tweede poging
 
 VRAAG = """{rol}
 
@@ -131,6 +135,20 @@ def vraag_openai(prompt, beelden, model):
     return r["choices"][0]["message"]["content"]
 
 
+def vraag_mistral(prompt, beelden, model):
+    content = [{"type": "text", "text": prompt}]
+    for letter, b64 in beelden:
+        if isinstance(b64, tuple):
+            content += [{"type": "text", "text": f"Product {letter} (store text):\n{b64[1]}"}]
+        else:
+            content += [{"type": "text", "text": f"Image {letter}:"},
+                        {"type": "image_url", "image_url": f"data:image/jpeg;base64,{b64}"}]
+    r = post("https://api.mistral.ai/v1/chat/completions",
+             {"model": model, "messages": [{"role": "user", "content": content}], "response_format": {"type": "json_object"}},
+             {"Authorization": "Bearer " + os.environ["MISTRAL_API_KEY"].strip()})
+    return r["choices"][0]["message"]["content"]
+
+
 def gemini_lijst():
     """Nieuwste Gemini-modellen die beelden aankunnen, als de vaste namen niet meer bestaan."""
     try:
@@ -147,19 +165,27 @@ def gemini_lijst():
 
 
 def vraag(naam, modellen, functie, prompt, beelden, gekozen):
-    """Probeert modellen op volgorde; onthoudt welk model werkte."""
+    """Probeert modellen op volgorde; onthoudt welk model werkte. Valt het gekozen model weg
+    (bijvoorbeeld quotum op, HTTP 429), dan de rest van de lijst; na een 429 eenmaal wachten."""
     fouten = []
-    lijst = [gekozen[naam]] if naam in gekozen else list(modellen)
-    if naam == "Gemini" and naam not in gekozen:
+    lijst = list(modellen)
+    if naam == "Gemini":
         lijst += [m for m in gemini_lijst() if m not in lijst]
+    if naam in gekozen:
+        lijst = [gekozen[naam]] + [m for m in lijst if m != gekozen[naam]]
     for m in lijst:
-        try:
-            data = lees_antwoord(functie(prompt, beelden, m.strip()))
-            gekozen[naam] = m.strip()
-            return data
-        except Exception as e:
-            kort = " ".join(str(e).split())
-            fouten.append(f"{m}: {kort[:90] if fouten else kort[:400]}")
+        for poging in (1, 2):
+            try:
+                data = lees_antwoord(functie(prompt, beelden, m.strip()))
+                gekozen[naam] = m.strip()
+                return data
+            except Exception as e:
+                kort = " ".join(str(e).split())
+                if poging == 1 and "HTTP 429" in kort and WACHT_429 > 0:
+                    time.sleep(WACHT_429)
+                    continue
+                fouten.append(f"{m}: {kort[:90] if fouten else kort[:400]}")
+                break
     raise RuntimeError(f"{naam} gaf geen bruikbaar antwoord: " + " | ".join(fouten))
 
 
@@ -172,8 +198,10 @@ def main(setpad, uitpad):
         rechters.append(("ChatGPT", OPENAI_MODELLEN, vraag_openai))
     elif os.environ.get("GITHUB_MODELS_TOKEN", "").strip():
         rechters.append(("ChatGPT", GITHUB_MODELLEN, vraag_github))
+    if os.environ.get("MISTRAL_API_KEY", "").strip():
+        rechters.append(("Mistral", MISTRAL_MODELLEN, vraag_mistral))
     if not rechters:
-        print("Geen sleutels (GEMINI_API_KEY, OPENAI_API_KEY, GITHUB_MODELS_TOKEN): niets getest.")
+        print("Geen sleutels (GEMINI_API_KEY, OPENAI_API_KEY, GITHUB_MODELS_TOKEN, MISTRAL_API_KEY): niets getest.")
         return 0
     prompt = VRAAG.format(rol=s["rol"])
     plaatjes = {i["naam"]: (("tekst", i["tekst"]) if "tekst" in i else als_jpeg(haal(i["url"])))
@@ -181,7 +209,7 @@ def main(setpad, uitpad):
     gekozen, regels, alles_goed, kapot = {}, [], True, {}
     regels += [f"# Blinde test: {s['titel']}", "", f"Rol voor de rechters: {s['rol']}", "",
                "Concurrenten: " + ", ".join(f"[{c['naam']}]({c['url']})" for c in s["concurrenten"]), "",
-               "Geslaagd = bij elke rechter gemiddeld plek 2 of beter (van 4), over "
+               "Geslaagd = bij elke rechter die antwoordde gemiddeld plek 2 of beter (van 4), over "
                f"{RONDES} rondes met een andere volgorde.", ""]
     for kand in s["ons"]:
         plekken = {r[0]: [] for r in rechters}
@@ -205,7 +233,8 @@ def main(setpad, uitpad):
                               f"eerste keus {winnaar}. Over ons: {data.get('reasons', {}).get(ons, '?')} "
                               f"Beter maken: {data.get('improve', {}).get(ons, '?')}")
         gem = {n: sum(p) / len(p) for n, p in plekken.items() if p}
-        goed = bool(gem) and len(gem) == len(rechters) and all(g <= 2 for g in gem.values())
+        # 8 dec 2026: een rechter zonder antwoord (quotum) blokkeert niet meer; wie antwoordde moet plek 2 of beter geven.
+        goed = bool(gem) and all(g <= 2 for g in gem.values())
         alles_goed &= goed
         regels += [f"## {kand['naam']}: {'GESLAAGD' if goed else 'NIET GESLAAGD'}", "",
                    f"Kandidaat: {kand.get('url', kand.get('tekst', '')[:120])}", "",

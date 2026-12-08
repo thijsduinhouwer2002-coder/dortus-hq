@@ -13,6 +13,9 @@ on:
   push:
     branches: [main]
     paths: ["organisatie/blindtest/sets/*.json"]
+  # 8 dec 2026: sets die vastliepen op het quotum staan in wachtrij.txt en gaan elk uur vanzelf opnieuw.
+  schedule:
+    - cron: "23 * * * *"
 
 permissions:
   contents: write
@@ -40,7 +43,10 @@ jobs:
         env:
           INVOER: ${{ github.event.inputs.set }}
         run: |
-          if [ -n "$INVOER" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            l=$(sort -u organisatie/blindtest/wachtrij.txt 2>/dev/null | grep -E '^[a-z0-9-]+$' | tr '\n' ' ')
+            echo "lijst=$l" >> "$GITHUB_OUTPUT"
+          elif [ -n "$INVOER" ]; then
             case "$INVOER" in *[!a-z0-9-]*) echo "FOUT: setnaam"; exit 1;; esac
             echo "lijst=$INVOER" >> "$GITHUB_OUTPUT"
           else
@@ -53,19 +59,31 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # OpenAI uit sinds 27 nov 2026 09:15 (tegoed op, Thijs: gratis AI zoeken). GitHub Models bestaat niet meer (gestopt 30 jul 2026, antwoordt alleen "OK").
           # OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # 8 dec 2026: Mistral als tweede rechter (gratis laag, Thijs zet het geheim). Zonder geheim doet hij gewoon niet mee.
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           LIJST: ${{ steps.sets.outputs.lijst }}
         run: |
           cd organisatie/blindtest
           status=0
+          touch wachtrij.txt
           for s in $LIJST; do
+            [ -f "sets/$s.json" ] || { sed -i "/^$s\$/d" wachtrij.txt; continue; }
             uit="uitslag/$s-$(TZ=Europe/Amsterdam date +%Y-%m-%d-%H%M).md"
-            python blindtest.py "sets/$s.json" "$uit" || status=1
+            rc=0; python blindtest.py "sets/$s.json" "$uit" || rc=$?
+            if [ "$rc" = 2 ]; then
+              # geen enkele rechter gaf antwoord (quotum): in de wachtrij, het uur erna opnieuw
+              grep -qx "$s" wachtrij.txt || echo "$s" >> wachtrij.txt
+              echo "- $s: geen rechter beschikbaar, in de wachtrij gezet (gaat elk uur vanzelf opnieuw)" >> "$GITHUB_STEP_SUMMARY"
+            else
+              sed -i "/^$s\$/d" wachtrij.txt
+              [ "$rc" = 0 ] || status=1
+            fi
             [ -f "$uit" ] && cat "$uit" >> "$GITHUB_STEP_SUMMARY"
           done
           echo "status=$status" >> "$GITHUB_ENV"
       - name: Uitslag opslaan
         run: |
-          git add organisatie/blindtest/uitslag/ || true
+          git add organisatie/blindtest/uitslag/ organisatie/blindtest/wachtrij.txt || true
           if ! git diff --cached --quiet; then
             git config user.name "dortus-blindtest"
             git config user.email "actions@users.noreply.github.com"
