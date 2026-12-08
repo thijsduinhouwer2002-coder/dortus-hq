@@ -32,6 +32,7 @@ TOEGESTAAN = {
     "wegwijzer.yml",                   # leest alleen de repo, schrijft niets
     "actions-log.yml",                 # schrijft alleen logbestanden in organisatie/actions-logs/
     "dashboard.yml",                   # bouwt het dashboard uit de repo, schrijft alleen in de repo
+    "meters.yml",                      # meet verkoop, zoekplek en reviews (alleen lezen buiten), schrijft alleen meters/
     "scorebord.yml",                   # leest openbare cijfers en tellers (alleen-lezen sleutels), schrijft in de repo
     "blender-gewrichten-e2e.yml",      # test in echte Blender, beelden naar schermen
     "blender-gewrichten-proef.yml",    # bouwproef in echte Blender, schrijft niets
