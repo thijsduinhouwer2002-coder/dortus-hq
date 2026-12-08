@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "click_joints"
-version = "0.1.5"
+version = "0.1.6"
 name = "Click Joints"
 tagline = "Articulated, poseable 3D print figures: ball joints, bend range"
 maintainer = "Dortus <thijs@dortus.com>"

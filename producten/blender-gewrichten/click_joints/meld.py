@@ -55,9 +55,12 @@ def url_hier():
 # onder het paneel, geen popup, niets in ruil. Issue 100: pas na een Good fit én een export (eerder heeft de gebruiker
 # nog niets om te printen), en weg na een klik op een winkel, ook in een ander bestand. Link nagekeken met curl op
 # 25 nov (200). Een andere build zet hier zijn eigen winkels in (en zet bij uitzetten deze terug).
-# Issue 981 (6 dec): de gratis build vraagt niet meer. Click Cuts Lite is op extensions.blender.org afgewezen op onder
-# meer een "intrusive pop-up asking for rating" (GEZIEN, approval-queue/click-cuts-lite); leeg = geen regel.
-BEOORDEEL_GRATIS = ()
+# Issue 981 (6 dec) haalde de vraag weg na de afwijzing van Click Cuts Lite ("intrusive pop-up asking for rating"). Die
+# Lite opende een echt venster (invoke_popup); deze regel is geen venster en stond zo in 0.1.4, goedgekeurd op
+# extensions.blender.org (GEZIEN 8 dec, versions/). Regels 6.1 en 6.3 van de voorwaarden gaan over kopen en reclame,
+# niet over beoordelen. Daarom terug in 0.1.6 (conversie, 8 dec): één knop "Rate Click Joints" (knoptekst_beoordeel),
+# geen venster, weg na een klik of het kruisje. Leeg = geen regel.
+BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
 BEOORDEEL = list(BEOORDEEL_GRATIS)
 MERK = "rating_asked"
 # Issue 660: in de gratis versie is het eerste gewricht met Good fit al het eerste succes. Wie vastloopt vóór een
@@ -102,6 +105,11 @@ def onthoud(scene):
                 f.write("1")
         except OSError:
             pass
+
+
+def knoptekst_beoordeel(winkel):
+    """Eén winkel: "Rate <naam uit het manifest>" (gratis: "Rate Click Joints"). Meer winkels: de naam van de winkel."""
+    return f"Rate {manifest()[0]}" if len(BEOORDEEL) == 1 else winkel
 
 
 def vraag_beoordeling(scene):
@@ -158,10 +166,10 @@ class CLICK_JOINTS_PT_meld(bpy.types.Panel):
     def draw(self, context):
         if vraag_beoordeling(context.scene):
             kol = self.layout.column(align=True)
-            kol.label(text="Happy with it? Leave a rating:", icon="SOLO_OFF")  # past in een smalle zijbalk
+            kol.label(text="Happy with it?", icon="SOLO_OFF")  # past in een smalle zijbalk
             rij = kol.row(align=True)
             for winkel, link in BEOORDEEL:
-                rij.operator(CLICK_JOINTS_OT_beoordeel.bl_idname, text=winkel, icon="URL").url = link
+                rij.operator(CLICK_JOINTS_OT_beoordeel.bl_idname, text=knoptekst_beoordeel(winkel), icon="URL").url = link
             rij.operator(CLICK_JOINTS_OT_beoordeel.bl_idname, text="", icon="X", emboss=False).url = ""
         self.layout.operator(CLICK_JOINTS_OT_meld.bl_idname, icon="URL", emboss=False)
 

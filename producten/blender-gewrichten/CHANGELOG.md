@@ -5,7 +5,17 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
-## 0.1.4 (not released yet)
+## 0.1.6 (not released yet)
+
+### Added
+- After your first joint with a Good fit, a small "Rate Click Joints" button at the bottom of the panel opens the reviews on Blender Extensions. Click it or the X and it does not ask again. No popups.
+
+## 0.1.5 (7 Dec 2026)
+
+### Changed
+- The rating line from 0.1.4 is gone.
+
+## 0.1.4 (1 Dec 2026)
 
 ### Added
 - Shift + right click on the skin of a limb and click Place joint: the joint now moves to the middle of that limb and lines up with it, also from an angle.

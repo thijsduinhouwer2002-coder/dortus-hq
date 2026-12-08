@@ -46,7 +46,8 @@ stap("__init__.py = gratis plus fragment",
      zd.read("__init__.py") == zg.read("__init__.py") + lees("init_direct.py"))
 tekst = zd.read("direct.py").decode("utf-8") if "direct.py" in nd else ""
 for t in ("Figure from rig", "Hinge with end stop", "Body-part presets", "This is in Click Joints Pro",
-          "See Click Joints Pro", "Upgrade to Pro", "https://dortus.com/click-joints/", "LOCKED"):
+          "See Click Joints Pro", "Click Joints Pro adds:",
+          "https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-free-addon", "LOCKED"):
     stap(f"direct.py bevat {t!r}", t in tekst)
 stap("geen prijs in de add-on", not re.search(r"[$€]\s?\d|\d+[.,]\d\d\s?(usd|eur)", tekst, re.I))
 print(f"[cj-direct-zip] KLAAR {fout} FOUT")
