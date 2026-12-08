@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T011351",
+   "namespace": "dortus",
+   "value": "Kit-formulier met target=_blank: in Playwright de POST onderscheppen met context.route, niet page.route, want de POST gaat in de popup",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796692431076,
+   "updatedAt": 1796692431076
+  }
+ ]
+}
