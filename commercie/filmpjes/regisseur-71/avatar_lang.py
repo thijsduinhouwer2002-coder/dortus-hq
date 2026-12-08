@@ -942,22 +942,35 @@ def verloop():
     yield from op(29, 0.0)
     ui_ = rect("UI")
     yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + int(ui_[3] * 0.5), 0.35)
+    # Proef 48098402428: de grens (onderrand - 300) was nooit te halen, want onder 'Labels' staat alleen de lijst
+    # van 8 rijen en daarna houdt het paneel op. Gevolg: 40 tikken met elk een tesseract-ronde (±0,9 s), het paneel
+    # stond al lang stil, en terug 40 tikken maakte zin 31 2,08 s te laat. Nu: grens onderrand - 220, stoppen zodra
+    # 'Labels' niet meer omhoog gaat (paneel op zijn eind), en alleen de tikken terug die echt iets deden.
+    grens = ui_[1] + ui_[3] - 220
     tikken = 0
     teken()
     q_l = ocr("Labels", vak=rect("UI"))
-    while (q_l is None or q_l[1] > ui_[1] + ui_[3] - 300) and tikken < 40:
-        yield from wiel(False, 2)
-        tikken += 2
+    vorige = None
+    while tikken < 36:
+        if q_l is not None and q_l[1] <= grens:
+            break
+        if q_l is not None and vorige is not None and vorige[1] - q_l[1] < 6:
+            tikken -= 3   # deze stap deed niets meer: het paneel staat op zijn eind
+            break
+        vorige = q_l
+        yield from wiel(False, 3)
+        tikken += 3
         yield 0.1
         teken()
         q_l = ocr("Labels", vak=rect("UI"))
+    tikken = max(tikken, 0)
     film["metingen"]["lijst_tikken"] = tikken
     film["metingen"]["lijst_labels"] = q_l
     if q_l:
         yield from naar(q_l[0] - 40, q_l[1] + 60, 0.5)
     else:
         film["vangnet"].append("lijst niet in beeld")
-    yield from op(31, -0.9)
+    yield from op(31, -0.4 - 0.3 - tikken * 2.0 / FPS)   # terug klaar vlak voor zin 31 (2 beelden per tik)
     ui_ = rect("UI")
     yield from naar(ui_[0] + ui_[2] // 2, ui_[1] + int(ui_[3] * 0.5), 0.3)
     yield from wiel(True, tikken)

@@ -92,5 +92,8 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 2. Volledige proef zonder vangnet, minstens 10 beelden zelf bekijken, dan voorleestekst onderaan `berichten/hoofdchat.md` als `regisseur-71/lang-elevenlabs.mp3`.
 3. Workflow `regisseur-71.yml` (zoals regisseur-32: Kokoro-proef, dan vanzelf op de mp3), thumbnail met `thumb.py` uit een echt beeld, blinde test, titel en beschrijving met hoofdstukken en `https://dortus.com/avatar/?utm_source=youtube&utm_medium=avatar&utm_campaign=lang-vroid`, keuring Daan.
 
+- 8 dec 17:45, proef 48098402428 rood op twee punten: (1) lijst-scroll bij zin 29 kon zijn grens nooit halen (paneel houdt onder de lijst op), dus 40 tikken met elk een tesseract-ronde en daarna 40 terug: zin 31 2,08 s te laat en het paneel schoot boven de oude stand uit (GEZIEN, beeld 205 s). Gerepareerd in avatar_lang.py: grens onderrand - 220, stoppen als 'Labels' stilstaat, alleen echte tikken terug, terug beginnen op tijd. Nog niet getoetst. (2) whisper zin 23 -0,81 s (zin 1 tot 40 zijn dezelfde Kokoro-audio als de groene proef ervoor; GOK: whisper-ruis na de korte zin 'Click it.'). Met de mp3 van Max wordt opnieuw gemeten.
+- Stem Max wacht op ElevenLabs-credits (hoofdchat 17:11: 3.514 over, 3.624 nodig). Inkorten tot onder 3.514 kost ±110 tekens en maakt de video nog korter dan de 5 min uit de opdracht: niet gedaan.
+
 ## Titel (concept)
 `VRoid avatar to poseable 3D print in Blender, step by step (VRM to STL)`
