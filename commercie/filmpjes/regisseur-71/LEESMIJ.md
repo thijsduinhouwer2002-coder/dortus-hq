@@ -70,6 +70,13 @@ Liggend 1920x1080, 30 bps, doel 5 tot 8 min, stem Max (ElevenLabs, via de hoofdc
 - Klein gat: beeld 0 had nog geen ondertitel (zin 1 begint op 0,35 s). Nu staat de hook-vraag vanaf beeld 0 (`Lagen` in monteer_lang.py, ook in de .srt). Getoetst met Lagen op tijden.json van de proef: ondertitel op t=0. Geen nieuwe proef nodig: de echte montage op Max laat het zien.
 - Wacht nu alleen nog op de mp3 van Max (ElevenLabs-credits, hoofdchat 17:11). Daarna draait de workflow vanzelf.
 
+## Di 8 dec 19:20 tot 20:25 (GEZIEN, Regisseur): definitieve montage met Kokoro (besluit Thijs 18:23)
+- Workflow kreeg `definitief=1`: zelfde keten als de proef (Kokoro am_michael), maar release `regisseur-71` met eerlijke notitie. Run 48128901162 (commit 6843e96): alle controles groen: 290,1 s, ffprobe 30/1, 0 tijdstempels buiten 1/30 s, geluid_check GOED (-16,2 dB, piek -1,2), whisper 41 van 41 binnen 0,3 s (grootste 0,1), vangnet alleen `bones poging 0`, laat: geen.
+- Maar de laatste stap faalde: release `regisseur-71` maken gaf HTTP 403 "Resource not accessible by integration". De film is dus nergens bewaard. Vermoeden (GOK): GITHUB_TOKEN mag geen nieuwe tag zetten op een commit die zelf een workflow wijzigt (6843e96 wijzigde alleen de workflow); eerdere releases (regisseur-70) maakte de bot wel. Vanuit deze sessie mag ik geen releases maken (geweigerd).
+- Daarom opnieuw gestart vanaf een commit die geen workflow raakt (deze commit). Faalt het weer met 403, dan: in de workflow een terugval toevoegen (upload-artifact, of uploaden naar de bestaande release `regisseur-71-proef` met aangepaste notitie).
+- `beschrijving.md` heeft nu "Voice: Kokoro (open-source text-to-speech)." Hoofdstuktijden nog invullen uit `avatar-lang-hoofdstukken.txt` (montage.json) van de geslaagde run; met deze tekst waren ze in de proeven 0:00, 0:35, 1:11, 1:40, 2:16, 2:45, 3:23, 4:08, 4:19 (nog nakijken).
+- Lengte 4:50, opdracht zei 5 tot 8 min. Niet opgevuld (Thijs koos deze Kokoro-proef); staat als punt in de keuring.
+
 ## Nog te doen (eerst, 8 dec avond)
 - Kokoro-proef 48088450701 nagekeken (groen: 290,2 s, 30/1, 0 tijdstempels buiten 1/30 s, geluid GOED, whisper 41 van 41 binnen 0,1 s, vangnet alleen de eerste Bones-klik; voorproef onder hoofdstuk 1 en de hook kloppen, GEZIEN). Twee gaten gevonden:
   1. Zin 29 "the list shows every joint": de lijst (vak Figure joints) stond niet in beeld. Nu scrolt de opname tijdens zin 29 en 30 omlaag tot de rij "Labels" en daarna even ver terug (avatar_lang.py, metingen lijst_tikken en lijst_labels). Nog niet getoetst.

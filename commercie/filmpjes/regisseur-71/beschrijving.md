@@ -1,6 +1,6 @@
 # Titel, beschrijving en hoofdstukken (YouTube, Engels), lange video #1075
 
-Regisseur, di 8 dec 2026. Alle links met curl nagekeken (200, di 8 dec 14:25). Prijzen van de live pagina dortus.com/avatar/ ($19 Pro, $29 kit, GEZIEN met curl). Hoofdstuktijden komen uit `avatar-lang-hoofdstukken.txt` van de echte montage op de stem van Max (workflow regisseur-71); de tijden hieronder zijn pas geldig als ze daaruit zijn overgenomen. Hoofdchat: plak pas na de keuring van Daan.
+Regisseur, di 8 dec 2026. Alle links met curl nagekeken (200, di 8 dec 14:25). Prijzen van de live pagina dortus.com/avatar/ ($19 Pro, $29 kit, GEZIEN met curl). Stem: Kokoro (besluit Thijs 8 dec 18:23, niet Max). Hoofdstuktijden komen uit `avatar-lang-hoofdstukken.txt` van de definitieve Kokoro-montage (release regisseur-71). Hoofdchat: plak pas na de keuring van Daan.
 
 ## Titel
 VRoid avatar to poseable 3D print in Blender, step by step (VRM to STL)
@@ -31,6 +31,8 @@ What you see in this video: the left knee is a hinge that bends from 0 to 135 de
 
 Avatar in this video: free VRoid sample avatar (AvatarSample_D) from opengameart, CC0: https://opengameart.org/content/vroid-studio-cc0-models
 
+Voice: Kokoro (open-source text-to-speech).
+
 ## Bron per zin
 | Wat | Bron |
 |---|---|
@@ -39,6 +41,7 @@ Avatar in this video: free VRoid sample avatar (AvatarSample_D) from opengameart
 | 8 joints in 9 parts, nek overgeslagen, hoeken | opname 10 tot 22 (GEZIEN, film-opname22.json) en voorlees.md zin 28 tot 35 |
 | CC0 avatar | opengameart.org/content/vroid-studio-cc0-models (curl di 8 dec: "License(s): CC0") |
 | Fit test strip | vaste zin uit de opdracht |
+| Voice: Kokoro | besluiten.md 8 dec 18:23 (Kokoro, Apache 2.0, beschrijving vermeldt de stem eerlijk) |
 
 ## Meetlinks
 - `utm_campaign=lang-vroid`: Pro via dortus.com/avatar/
