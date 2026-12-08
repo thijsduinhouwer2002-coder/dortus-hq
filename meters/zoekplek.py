@@ -390,11 +390,29 @@ def schrijf(rijen, droog):
     print(f"zoekplek.md geschreven, {len(rijen)} regels erbij in zoekplek.csv")
 
 
+def net_dicht():
+    """Geeft de winkels die geen enkele verbinding geven (curl 000, bijv. een proxy die de host weigert), of []."""
+    proef = {"itch.io": "https://itch.io/", "Superhive": "https://superhivemarket.com/", "BOOTH": "https://booth.pm/",
+             "Printables": "https://www.printables.com/", "Blender Extensions": "https://extensions.blender.org/"}
+    dicht = []
+    for naam, url in proef.items():
+        r = subprocess.run(["curl", "-s", "-o", "/dev/null", "--max-time", "20", "-A", UA, "-w", "%{http_code}", url],
+                           capture_output=True, text=True)
+        if r.stdout.strip() in ("", "000"):
+            dicht.append(naam)
+    return dicht
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:  # noqa: BLE001
         pass
+    dicht = net_dicht()
+    if len(dicht) >= 4:  # geen netwerk naar de winkels: niets meten, niets schrijven (anders 85 nep-'onbekend' in de csv)
+        print("STOP: geen verbinding met " + ", ".join(dicht) + " (curl 000; netwerkbeleid of proxy). "
+              "Niets gemeten, niets geschreven. Draai op een plek met open netwerk (workflow Meters of de HP).")
+        sys.exit(2)
     alleen = sys.argv[sys.argv.index("--winkel") + 1] if "--winkel" in sys.argv else None
     schrijf(meten(alleen), "--droog" in sys.argv or bool(alleen))
 

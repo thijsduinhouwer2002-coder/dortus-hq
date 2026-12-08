@@ -14,12 +14,18 @@ Onze plek in de zoekresultaten van elke winkel, op de termen waarop kopers zoeke
 Kopers vinden ons niet op de woorden die ze echt tikken, omdat die woorden niet in titel, korte tekst of beschrijving staan (itch: "STL"; Superhive: "3d print" als tag; BOOTH: "Blender addon", "球体関節"). Woord erbij zetten brengt ons in de set; daarna beslissen verkoop en ♡.
 
 ## Wat loopt
-- Plaatsrij `commercie/plaatsrij/2026-12-09-vindbaar.md`: 3 kansen (itch Click Cuts, Superhive Pro, BOOTH Pro en gratis), GEKEURD door keurder-agent 8 dec. Wacht op de hoofdchat.
+- Plaatsrij `commercie/plaatsrij/2026-12-09-vindbaar.md`: kans 1 (itch Click Cuts, zonder alt-teksten) en kans 2.1 tot 2.3 (Superhive Pro) GEPLAATST wo 9 dec 00:02 NL door de hoofdchat. Open: 1.6 alt-teksten, 2.4 tot 2.6 (pas 11 dec, na 2 dagen meten), kans 3 BOOTH Pro en gratis.
+- Eerste meting na plaatsen: workflow Meters wo 9 dec 06:30 NL. Vergelijk itch "split stl", "stl splitter", "3d print too big" (was niet in top 54), "split model 3d print" en "blender split mesh" (was 3, terugval als onder 3) en Superhive "3d print" (niet in top 47), "joints" en "articulated" (9), "action figure" (1), "ball joint" (2).
+
+## Blokkade cloud (wo 9 dec 00:15 NL, GEZIEN)
+De cloudomgeving van deze geplande taak laat geen enkele winkel door: itch.io, superhivemarket.com, booth.pm, printables.com, gumroad.com, extensions.blender.org, dortus.com en duckduckgo.com geven "CONNECT tunnel failed, response 403" van de proxy. Alleen github.com gaat. Gevolg: deze kapitein kan in de cloud niet meten en geen live tekst lezen ("oud" in de plaatsrij moet met curl gezien zijn), en werkers en keurders ook niet. Melding naar Thijs gestuurd: netwerk van de omgeving op "full" of deze hosts toevoegen. `meters/zoekplek.py` stopt nu met code 2 en schrijft niets als 4 of meer winkels geen verbinding geven (eerder had hij 85 lege "onbekend"-regels in de csv gezet).
 
 ## Klaar
+- 9 dec 00:20: zoekplek.py netwerkcontrole vooraf (`net_dicht`), getest: stopt netjes in de dichte cloud. In de workflow vangt `|| echo` de code op.
 - 8 dec: `meters/zoekplek.py` gebouwd, in `.github/workflows/meters.yml` gehangen (na meet.py, faalt zonder de rest te stoppen), nulmeting gedraaid.
 
 ## Volgende 3 stappen
+0. Eerst: werkt het netwerk in de cloud? `python3 meters/zoekplek.py --winkel itch.io`. Zegt hij STOP, dan alleen uit de repo werken (meting van de workflow lezen in `meters/zoekplek.csv`) en geen nieuwe kansen met ongeziene "oud"-tekst maken.
 1. Na plaatsen: zoekplek van 10 dec naast de nulmeting leggen per geplaatst veld; terugval als een top-3-plek zakt (staat per item in de plaatsrij).
 2. Gratis Click Cuts Lite / BedSplit Lite-patroon: BedSplit Lite staat op 1 bij drie Click Cuts-termen op itch. Een gratis Lite-pagina op itch is een nieuw product: voorstel aan de hoofdchat met de cijfers.
 3. Split Pro buiten dortus.com vindbaar maken: geen itch-pagina (404), Gumroad Discover dicht. Meten of DuckDuckGo op de runner werkt; anders een andere openbare bron zoeken voor de plek van dortus.com/tools/split/.
