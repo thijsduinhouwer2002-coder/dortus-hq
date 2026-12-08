@@ -1,6 +1,6 @@
 # TikTok: "Too big for your printer? Part 2" (issue #1161), GEKEURD
 
-Film: `film-stil.mp4` (17,6 s, 1080x1920, 30 bps, stil). Eerste beeld: `eerste-beeld.png`.
+Film: `film.mp4` **met de stem van Max** (20,6 s, 1080x1920, 30 bps, geluid_check GOED; 8 dec 07:52 het gekeurde eindbeeld 3 s langer vastgehouden zodat de slotzin met dortus.com/tools/split niet meer wegvalt, verder niets anders). Stille versie: `film-stil.mp4` (20,6 s). Eerste beeld: `eerste-beeld.png`.
 Keuring: nakeuring Lotte #1178 **ja** (8/8/8), blinde test 2b GESLAAGD. Bron en model: `BRON.md`.
 
 ## Plaatsen (hoofdchat of Roep)

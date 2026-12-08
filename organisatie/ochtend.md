@@ -5,9 +5,9 @@
 - **Bezoek dortus.com:** zondag 30, week 30 nov tot 6 dec 285 tegen 79 (GEZIEN, Amami via stand.md). Cijfers van maandag nog niet gemeten.
 - **Wat werkte:** YouTube-Shorts wel (Click Cuts 'Too big for your bed' 1.155 na een dag, STL poseable 1.243; GEZIEN RSS), TikTok niet (geen post, geen groei). Knippen trekt het meest, op beide.
 - **Wat niet werkte:** onze TikTok-films kwamen niet door de keuring: Too big Part 1 (helm) zes versies, nee. Lessen: begin met het resultaat, geen kleine webpagina, herkenbaar ding in beeld 1.
-- **Klaar, wacht op plaatsen (hoofdchat of Roep):** TikTok 'Too big for your printer? Part 2' (vaas 40 cm, 12 delen), Lotte ja #1178, `groei/tiktok/too-big-2/LEESMIJ.md` (posttekst en meetlink utm_campaign=toobig).
+- **Klaar, wacht op plaatsen (hoofdchat of Roep):** TikTok 'Too big for your printer? Part 2' (vaas 40 cm, 12 delen), Lotte ja #1178, nu `film.mp4` met de stem van Max, 20,6 s, slotzin valt niet meer weg (08:00), `groei/tiktok/too-big-2/LEESMIJ.md`.
 - **Wacht op jouw keus (via hoofdchat):** Too big Part 1 schrappen en de reeks met Part 2 beginnen (mijn advies: ja, scheelt rondes).
-- **In keuring:** Joints Part 1 versie 2 (ledenpop, hoofd kantelt op de bal uit de gratis gewricht-maker), #1186.
+- **In keuring:** Joints Part 1 versie 2 #1186; Too big Part 3 (raket 45 cm, Ender 3, 5 delen) en de TikTok-versie van de YouTube-Short 'Too big for your bed' (alleen eindbeeld anders), beide 08:00 naar Daan.
 
 **Ideeën voor de voorraad (meer van wat werkte):**
 1. Too big Part 3 meteen op dezelfde lat als Part 2 (resultaat eerst, eigen model, 'free, in your browser' op beeld 1), zodat er na plaatsen elke dag één knipfilm klaarstaat.

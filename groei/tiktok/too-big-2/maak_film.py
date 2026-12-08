@@ -47,7 +47,7 @@ d.text((540, 1330), "Too big for your printer? Part 2", font=ImageFont.truetype(
 im.save('tekst/eind.png')
 inp = ['-framerate', '30', '-i', 'rauw/bewijs/%03d.png', '-framerate', '30', '-i', 'rauw/detail/%03d.png', '-i', 'rauw/opname.webm', '-framerate', '30', '-i', 'rauw/hook/%03d.png']
 for n in ['hook', 'part', 'sub0', 'sub1', 'sub2', 'sub3', 'sub4']: inp += ['-loop', '1', '-t', '25', '-i', f'tekst/{n}.png']
-inp += ['-loop', '1', '-framerate', '30', '-t', '2.6', '-i', 'tekst/eind.png']
+inp += ['-loop', '1', '-framerate', '30', '-t', '5.6', '-i', 'tekst/eind.png']
 V = 'fps=30,scale=1080:1920:flags=lanczos,format=yuv420p,setsar=1'
 fl = f"[3:v]setpts=PTS-STARTPTS,{V}[A];[0:v]setpts=PTS-STARTPTS,{V}[D];[1:v]setpts=PTS-STARTPTS,{V}[E];"
 fl += f"[2:v]split=2[r0][r1];[r0]trim=start={B1}:end={B2},setpts=(PTS-STARTPTS)/{SN1},crop=420:747:40:140,{V}[Bv];"
@@ -61,4 +61,4 @@ fl += f"[11:v]{V}[e];[{cur}]setsar=1[m];[m][e]concat=n=2:v=1:a=0[uit]"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', fl, '-map', '[uit]', '-an', '-r', '30', '-c:v', 'libx264',
                 '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'film-stil.mp4'], check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i','film-stil.mp4','-frames:v','1','eerste-beeld.png'], check=True)
-print('delen (s):', DB, round(DC,2), round(DD,2), round(DE,2), round(DF,2), 2.6, 'subs', [(s[0][:20], round(s[1],2), round(s[2],2)) for s in subs])
+print('delen (s):', DB, round(DC,2), round(DD,2), round(DE,2), round(DF,2), 5.6, 'subs', [(s[0][:20], round(s[1],2), round(s[2],2)) for s in subs])
