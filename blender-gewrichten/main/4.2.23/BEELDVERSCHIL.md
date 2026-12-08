@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
 GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47971180630, commit d579b5232a214013406d69b77013ed37284e5fc6, commitdatum 1796696917, 2026-12-08T03:26:18Z
+Referentie: referentie uit run 47979732999, commit 53ac42d68d5063f3577a26eaae313df6024d3606, commitdatum 1796700799, 2026-12-08T04:11:42Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -10,20 +10,20 @@ Referentie: referentie uit run 47971180630, commit d579b5232a214013406d69b77013e
 | 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 55 px (0.003%), ruis | |
-| 14-pro-knie-rood-x.png | 12 px (0.001%), ruis | |
+| 13d-pro-knie-dicht-x.png | gelijk | |
+| 14-pro-knie-rood-x.png | gelijk | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
-| 16-figuur-rig-paneel.png | 938 px (0.359%), x 16 tot 252, y 847 tot 892 | GROOT |
-| 16-figuur-rig-x.png | 938 px (0.045%), x 1311 tot 1547, y 928 tot 973 | GROOT |
+| 16-figuur-rig-paneel.png | 1318 px (0.504%), x 16 tot 252, y 848 tot 896 | GROOT |
+| 16-figuur-rig-x.png | 1318 px (0.064%), x 1311 tot 1547, y 929 tot 977 | GROOT |
 | 16a-rig-boven-paneel.png | gelijk | |
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | 61 px (0.003%), ruis | |
+| 2-gewricht-x.png | gelijk | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
@@ -33,15 +33,15 @@ Referentie: referentie uit run 47971180630, commit d579b5232a214013406d69b77013e
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | 8 px (0.000%), ruis | |
-| 5-waaier-x.png | 31 px (0.001%), ruis | |
+| 5-waaier-x.png | 14 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 116 px (0.006%), ruis | |
-| 8-winkel-x.png | 28 px (0.001%), ruis | |
-| 9-winkel-rood-x.png | 36 px (0.002%), ruis | |
+| 7-plat-x.png | gelijk | |
+| 8-winkel-x.png | gelijk | |
+| 9-winkel-rood-x.png | gelijk | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
 | d2-venster.png | gelijk | |
-| p13-d-x.png | 29 px (0.001%), ruis | |
-| p13-e-x.png | 1 px (0.000%), ruis | |
-| p14b-e-x.png | 7 px (0.000%), ruis | |
+| p13-d-x.png | gelijk | |
+| p13-e-x.png | gelijk | |
+| p14b-e-x.png | gelijk | |
