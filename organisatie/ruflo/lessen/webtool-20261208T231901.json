@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261208T231901",
+   "namespace": "dortus",
+   "value": "Losse tooltakken die op een keurder wachten: samenvoegen in één tak op main en in de run keuren (CLAUDE.md v4), anders blijft alles liggen",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796771941776,
+   "updatedAt": 1796771941776
+  }
+ ]
+}

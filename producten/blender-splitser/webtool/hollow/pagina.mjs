@@ -1,5 +1,5 @@
 import { createRequire } from 'module'; const { chromium } = createRequire('/opt/node-tools/node_modules/x.js')('playwright');
-// Opent tools/hollow/ van repo dortus (tak webtool-hollow) op 1366 en 390, laadt het voorbeeld (arm), downloadt,
+// Opent tools/hollow/ van repo dortus (tak webtool-hollow) op 1366 en 390, laadt het voorbeeld (pion), downloadt,
 // probeert een te dikke wand en een foute maat, en maakt schermafdrukken. Download gaat naar trimesh-check.py.
 import fs from 'fs'; import path from 'path';
 const ROOT = process.env.DORTUS || '/home/claude/dortus';
@@ -27,12 +27,12 @@ for (const [w, h, tag] of [[1366, 900, '1366'], [390, 844, '390']]) {
   await page.locator('#tool').screenshot({ path: `shot_${tag}_tool.png` });
   if (tag === '1366') {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#dl')]);
-    await dl.saveAs('uit_pagina_arm.stl'); console.log('download:', dl.suggestedFilename());
+    await dl.saveAs('uit_pagina_pion.stl'); console.log('download:', dl.suggestedFilename());
     await page.uncheck('#cut'); await page.waitForTimeout(600); await page.locator('#view').screenshot({ path: 'shot_1366_heel.png' });
-    await page.fill('#wall', '9'); await page.dispatchEvent('#wall', 'input');
+    await page.fill('#wall', '20'); await page.dispatchEvent('#wall', 'input');
     console.log('na wijzigen: dl uit', await page.isDisabled('#dl'), '|', await txt(page, '#status'));
     await page.click('#go'); await page.waitForFunction(() => /Nothing/.test(document.querySelector('#verdict').textContent), null, { timeout: 60000 });
-    console.log('wand 9:', await txt(page, '#verdict'));
+    console.log('wand 20:', await txt(page, '#verdict'));
     await page.fill('#wall', '0.1'); await page.click('#go'); await page.waitForTimeout(300);
     console.log('wand 0.1:', await page.getAttribute('#wall', 'class'), '|', await txt(page, '#status'));
   }
