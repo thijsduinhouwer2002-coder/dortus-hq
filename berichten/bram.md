@@ -141,3 +141,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 8 dec 2026 07:29 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 8 dec 2026 ±07:36 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van f135831..b537e05: `platformen/blender/keuring/2026-12-08-auto-blender-gewrichten-b537e05.md`. Moet en kan: Moet: geen. Kan: 1. Controleer of de notities #1189, #1185 en #1191 uit de commitregel ergens zijn bijgevoegd, zodat niets zoekraakt. 2. Laat de jpg bekijken door iemand die beelden kan zien, om Lottes bevinding over de ogen en het haar te bevestigen. 3. Het beeldje zelf blijft "nee" tot de twee moet-punten van Lotte (ogen, haar onder 0,5 mm) zijn opgelost en nagekeurd. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
