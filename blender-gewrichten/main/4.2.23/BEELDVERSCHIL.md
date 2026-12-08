@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
 GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 47987991510, commit 960392af1217b87ccb5ea54cf06fcacdafb60e09, commitdatum 1796704648, 2026-12-08T05:13:58Z
+Referentie: referentie uit run 47990710222, commit d8fb77281dcb1b2dbc6b2912543fb1713d48254a, commitdatum 1796705826, 2026-12-08T05:59:46Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -15,27 +15,27 @@ Referentie: referentie uit run 47987991510, commit 960392af1217b87ccb5ea54cf06fc
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
-| 16-figuur-rig-paneel.png | 1319 px (0.505%), x 16 tot 252, y 847 tot 896 | GROOT |
-| 16-figuur-rig-x.png | 1319 px (0.064%), x 1311 tot 1547, y 928 tot 977 | GROOT |
+| 16-figuur-rig-paneel.png | 1286 px (0.492%), x 16 tot 252, y 847 tot 894 | GROOT |
+| 16-figuur-rig-x.png | 1286 px (0.062%), x 1311 tot 1547, y 928 tot 975 | GROOT |
 | 16a-rig-boven-paneel.png | gelijk | |
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | 22 px (0.001%), ruis | |
+| 2-gewricht-x.png | 11 px (0.001%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
-| 3-kijkrichting-x.png | 284 px (0.014%), ruis | |
+| 3-kijkrichting-x.png | 403 px (0.019%), ruis | |
 | 30-delen-na-paneel.png | gelijk | |
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 33 px (0.002%), ruis | |
+| 5-waaier-x.png | 53 px (0.003%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 116 px (0.006%), ruis | |
+| 7-plat-x.png | 110 px (0.005%), ruis | |
 | 8-winkel-x.png | 58 px (0.003%), ruis | |
 | 9-winkel-rood-x.png | 36 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
