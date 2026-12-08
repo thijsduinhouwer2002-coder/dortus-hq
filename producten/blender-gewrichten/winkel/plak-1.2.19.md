@@ -43,4 +43,4 @@ Version 1.2.19：View direction で Place hinge を使うと、普通の人型�
 Nergens "print tested", "we printed" of AI. Klanten niet mailen.
 
 ## e2e
-Run op tak `claude/blender-place-hinge-1.2.19` (zelfde commit als `place-hinge-weigert`, alleen om de e2e te starten): run-id en uitslag hieronder zodra bekend.
+Run op tak `claude/blender-place-hinge-1.2.19` (zelfde inhoud als `place-hinge-weigert`; die naam start de e2e, `place-hinge-weigert` niet). De eerste push gaf geen run (nieuwe tak op een commit die al gepusht was); deze commit start hem. Run-id en uitslag hieronder zodra bekend.
