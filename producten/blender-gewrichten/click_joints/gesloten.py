@@ -185,7 +185,10 @@ def dichte_kopie(context, delen, voxel, naam):
         dicht_mesh(basis)  # een STL van een modelsite heeft vaak een gaatje (zie MIN_MAAT)
     else:
         basis = samen_mesh(context, delen, naar)
-    voxel = veilige_voxel(basis, voxel)
+    # #1182: de remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met schaal 0,01,
+    # dus zonder deze deling werd de voxel 100 keer te fijn (en de melding "Voxel raised to" 100 keer te groot).
+    schaal_obj = max(abs(x) for x in naar.to_scale()) or 1.0
+    voxel = veilige_voxel(basis, voxel / schaal_obj)
     me = _remesh(context, basis, naar, bron.name, voxel)
     from .gewricht import solver_naam  # hier, want gewricht importeert gesloten
     # Daan #758 kan 1: hooguit 3 keer, want één grotere voxel komt niet altijd onder de grens.
@@ -212,7 +215,7 @@ def dichte_kopie(context, delen, voxel, naam):
     for c in bron.users_collection:
         c.objects.link(kopie)
     kopie.matrix_world = naar
-    kopie["cj_voxel"] = voxel  # wat echt gebruikt is (kan groter zijn dan de keuze, zie veilige_voxel)
+    kopie["cj_voxel"] = voxel * schaal_obj  # in scene-eenheden; wat echt gebruikt is (kan groter zijn dan de keuze, zie veilige_voxel)
     kopie["cj_vlakken"] = len(me.polygons)  # na de remesh, vóór het snijden (MAX_VLAKKEN_EXACT)
     return kopie, 0
 

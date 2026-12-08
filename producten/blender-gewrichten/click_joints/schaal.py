@@ -4,15 +4,21 @@ waarschijnlijk niet (bijvoorbeeld een STL in mm geladen in een scene in meters).
 "Zet om naar mm" verandert de eenheidschaal van de scene, niet het figuur. Waarom: de vorm, de
 plek en de andere objecten blijven precies zoals ze waren, alleen de betekenis van één eenheid
 verandert (mm, cm of m). De export in mm volgt daarna vanzelf via eenheid_per_mm. Het figuur
-schalen zou ook de cursor, modifiers en andere objecten uit verhouding brengen."""
+schalen zou ook de cursor, modifiers en andere objecten uit verhouding brengen.
+
+#1182 (8 dec, Mixamo-koper): een Mixamo-FBX staat in Blender op ware grootte, 1,65 m. De oude volgorde (mm, m, cm)
+koos cm: 16,5 mm, en dan gaf elk gewricht, ook de nek, "Too thin here". Nu ook 0,1 (1 eenheid = 10 cm) en wint de
+grootste maat binnen 5 tot 500 mm: een mens van 1,65 m wordt 165 mm, waar nek, knie en elleboog Good fit geven
+(GEZIEN 5.3.0, e2e/toetsen_schaal.py). De keuzes liggen een factor 10 uit elkaar, dus de grootste is minstens 50 mm."""
 import bpy
 
 from .eigenschappen import eenheid_per_mm
 
 MIN_MM = 5.0
 MAX_MM = 500.0
-# (eenheidschaal, lengte-eenheid) in volgorde van voorkeur: 1 eenheid = 1 mm, dan 1 m, dan 1 cm.
-KEUZES = ((0.001, "MILLIMETERS"), (1.0, "METERS"), (0.01, "CENTIMETERS"))
+KLEIN_MM = 50.0  # kleiner: bij "Too thin" ook de maat noemen, want dan is meestal de eenheid de oorzaak (#1182)
+# (eenheidschaal, lengte-eenheid): 1 eenheid = 1 mm, 1 cm, 10 cm of 1 m. Bij 0,1 tonen we mm.
+KEUZES = ((0.001, "MILLIMETERS"), (0.01, "CENTIMETERS"), (0.1, "MILLIMETERS"), (1.0, "METERS"))
 
 
 def maat_mm(ob, scene):
@@ -28,12 +34,25 @@ def buiten_bereik(ob, scene):
 
 
 def beste_keuze(ob):
-    """De eerste eenheidschaal waarbij het figuur tussen 5 en 500 mm valt, of None."""
+    """De eenheidschaal die het figuur zo groot mogelijk maakt binnen 5 tot 500 mm, of None (#1182)."""
     eenheden = max(ob.dimensions)
-    for schaal, eenheid in KEUZES:
-        if MIN_MM <= eenheden * schaal * 1000.0 <= MAX_MM:
-            return schaal, eenheid
-    return None
+    goed = [(eenheden * schaal * 1000.0, schaal, eenheid) for schaal, eenheid in KEUZES
+            if MIN_MM <= eenheden * schaal * 1000.0 <= MAX_MM]
+    if not goed:
+        return None
+    _, schaal, eenheid = max(goed)
+    return schaal, eenheid
+
+
+def klein_noot(ob, scene):
+    """Extra zin bij "Too thin" als het hele figuur kleiner is dan KLEIN_MM, anders leeg (#1182)."""
+    if ob is None:
+        return ""
+    maat = maat_mm(ob, scene)
+    if maat <= 0 or maat >= KLEIN_MM:
+        return ""
+    return (f" The whole mesh is only {maat:.3g} mm: if it should be bigger, set Unit Scale in Scene "
+            "properties > Units (0.1 makes a 1.65 m figure 165 mm).")
 
 
 class CLICK_JOINTS_OT_zet_om_mm(bpy.types.Operator):
