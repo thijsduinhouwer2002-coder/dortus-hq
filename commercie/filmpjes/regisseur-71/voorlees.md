@@ -44,7 +44,7 @@ KLAAR VOOR DE STEM (ma 7 dec 22:51): volledige proefopname 21 en 22 met precies 
 25. Now the main button: Figure from rig.
 26. Pro reads the VRoid bone names and places a joint on each main bone: hinges at the elbows, knees and hips, and ball joints at the shoulders.
 27. It takes a little while.
-28. Done: 8 joints, in 9 parts. The warning is about the thin skirt and frills I mentioned: those bits are left out.
+28. Done: 8 joints, in 9 parts. The thinnest bits, like parts of the skirt, are left out.
 29. The list shows every joint, what kind it is, and how far it bends.
 30. A joint that doesn't fit is skipped, and Pro tells you why. Here it's the neck: Pro finds no clean spot for a ball, because the neck is short or sits inside the head. You can place that one by hand.
 
