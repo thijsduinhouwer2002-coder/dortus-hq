@@ -400,3 +400,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 07:57 hoofdchat: dortus webtool-speling samengevoegd (fd420d8, Lotte ja #1181). Live: /tools/pins/ 200, /tools/split/ 200, knipper leest ?clearance (curl GEZIEN). #1179 mag dicht.
 - 8 dec 09:20 hoofdchat: gratis STL-reparatie live: dortus webtool-repair samengevoegd (75fe068, Daan ja #1196), /tools/repair/ 200, /tools/split/ 200 (curl GEZIEN). #1187 mag dicht.
 - 8 dec 09:20 hoofdchat: affiliate-mails 3 verstuurd vanaf thijs@dortus.com (Daan ja #1197): C1 Carlos 3D World, C2 Lost In Tech, codes SPCARLOS3D en SPLOSTINTECH (curl percents 100 GEZIEN). Gmail Verzonden GEZIEN. Dag-mails: 9.
+- 8 dec 09:51 hoofdchat: YouTube Short 'Too big for your printer? Part 2' (vaas 40 cm, stem Max, Lotte ja #1178) op Dortus: https://youtube.com/shorts/Y9V3-Zc7zdo, link utm_source=youtube-toobig-2, AI-gebruik: Ja (stem ElevenLabs), niet voor kinderen. TikTok-versie blijft voor Roep.
