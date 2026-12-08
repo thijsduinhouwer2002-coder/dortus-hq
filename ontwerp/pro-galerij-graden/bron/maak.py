@@ -12,7 +12,8 @@ png, js, naam, fmap, uit = sys.argv[1:6]
 d = json.load(open(js))
 rec = next(b for b in d["beelden"] if b["naam"] == naam)
 src = Image.open(png).convert("RGB")
-W, H = 1920, 1080
+W, H = 1920, int(os.environ.get("HOOGTE", "1080"))  # 960 = 2:1 voor Superhive (#1148)
+L = H == 960  # 2:1-opmaak: alles iets compacter, zelfde pixels van Blender
 BG1, BG2 = (29, 22, 38), (74, 48, 96)
 GEEL, WIT, GRIJS = (255, 204, 92), (255, 248, 238), (190, 180, 205)
 
@@ -57,7 +58,7 @@ def kaart(img, maxw, maxh, straal=22):
 
 
 # figuur rechts
-FX0, FY0, FX1, FY1 = 860, 60, 1860, 1000  # #1086 M2: breder, labels groter dan de lijsttekst
+FX0, FY0, FX1, FY1 = (860, 50, 1860, 890) if L else (860, 60, 1860, 1000)  # #1086 M2: breder, labels groter dan de lijsttekst
 f_img, f_m, f_s = kaart(fig, FX1 - FX0, FY1 - FY0)
 fx = FX1 - f_img.width
 fy = FY0 + (FY1 - FY0 - f_img.height) // 2
@@ -69,28 +70,33 @@ bg.paste(f_img, (fx, fy), f_m)
 dr.rounded_rectangle([fx, fy, fx + f_img.width - 1, fy + f_img.height - 1], 22, outline=(120, 95, 140), width=2)
 
 # lijst links onder, groter dan op het scherm zodat hij leest
-l_img, l_m, l_s = kaart(lijst, 700, 430, 16)
-lx, ly = 84, 960 - l_img.height
+l_img, l_m, l_s = kaart(lijst, 700, 360 if L else 430, 16)
+lx, ly = 84, (852 if L else 960) - l_img.height
 sch2 = Image.new("L", (W, H), 0)
 ImageDraw.Draw(sch2).rounded_rectangle([lx + 6, ly + 10, lx + l_img.width + 6, ly + l_img.height + 10], 16, fill=160)
 bg.paste((10, 6, 16), (0, 0), sch2.filter(ImageFilter.GaussianBlur(14)))
 bg.paste(l_img, (lx, ly), l_m)
 dr.rounded_rectangle([lx, ly, lx + l_img.width - 1, ly + l_img.height - 1], 16, outline=GEEL, width=3)
 
-# tekst
-dr.text((84, 70), "CLICK JOINTS PRO  ·  FIGURE FROM RIG", font=font("Inter.ttf", 30, 600), fill=GRIJS)
-k = font("Bricolage.ttf", 84, 800)
-dr.text((80, 118), "Every joint and", font=k, fill=WIT)
-dr.text((80, 210), "how far it bends,", font=k, fill=WIT)
-dr.text((80, 302), "in one view.", font=k, fill=GEEL)
-dr.text((84, 420), "One click on a rigged figure: hinges and ball joints\nwith end stops, each with its bend range in degrees.",
-        font=font("Inter.ttf", 31, 400), fill=WIT, spacing=10)
-dr.text((84, 978), "VRoid rigs carry no bend limits, so Pro uses its presets here.",
-        font=font("Inter.ttf", 23, 500), fill=GRIJS)
-dr.text((84, 1032), "Real Blender 5.3 screenshot, Click Joints Pro 1.2.16, Figure from rig. "
+# tekst (y-waarden per hoogte: 1080 zoals gekeurd in #1086, 960 voor Superhive #1148)
+Y = dict(top=56, k1=94, k2=176, k3=258, kpx=76, sub=366, subpx=29, noot=866, nootpx=22, echt=914) if L else \
+    dict(top=70, k1=118, k2=210, k3=302, kpx=84, sub=420, subpx=31, noot=978, nootpx=23, echt=1032)
+dr.text((84, Y["top"]), "CLICK JOINTS PRO  ·  FIGURE FROM RIG", font=font("Inter.ttf", 30, 600), fill=GRIJS)
+k = font("Bricolage.ttf", Y["kpx"], 800)
+dr.text((80, Y["k1"]), "Every joint and", font=k, fill=WIT)
+dr.text((80, Y["k2"]), "how far it bends,", font=k, fill=WIT)
+dr.text((80, Y["k3"]), "in one view.", font=k, fill=GEEL)
+dr.text((84, Y["sub"]), "One click on a rigged figure: hinges and ball joints\nwith end stops, each with its bend range in degrees.",
+        font=font("Inter.ttf", Y["subpx"], 400), fill=WIT, spacing=10)
+dr.text((84, Y["noot"]), "VRoid rigs carry no bend limits, so Pro uses its presets here.",
+        font=font("Inter.ttf", Y["nootpx"], 500), fill=GRIJS)
+dr.text((84, Y["echt"]), "Real Blender 5.3 screenshot, Click Joints Pro 1.2.16, Figure from rig. "
         "Free VRoid sample avatar from opengameart (CC0), 300 mm tall. Not a photo of a print.",
         font=font("Inter.ttf", 21, 400), fill=GRIJS)
 os.makedirs(uit, exist_ok=True)
-bg.save(os.path.join(uit, "pro-galerij-graden-1920x1080.png"))
-bg.resize((1280, 720), Image.LANCZOS).save(os.path.join(uit, "pro-galerij-graden-1280x720.png"))
+if L:
+    bg.save(os.path.join(uit, "pro-galerij-graden-1920x960.png"))
+else:
+    bg.save(os.path.join(uit, "pro-galerij-graden-1920x1080.png"))
+    bg.resize((1280, 720), Image.LANCZOS).save(os.path.join(uit, "pro-galerij-graden-1280x720.png"))
 print("schaal figuur", round(f_s, 3), "lijst", round(l_s, 3), "fig_box", fig_box, "lijst_box", lijst_box)

@@ -1,6 +1,6 @@
 # Galerijbeeld Pro: "Every joint and how far it bends, in one view" (#1074, Beeldmaker ma 7 dec 2026)
 
-**Bestanden:** `pro-galerij-graden-1280x720.png` (Gumroad), `pro-galerij-graden-1920x1080.png` (Superhive en groter).
+**Bestanden:** `pro-galerij-graden-1280x720.png` (Gumroad), `pro-galerij-graden-1920x1080.png` (groter), `pro-galerij-graden-1920x960.png` (Superhive, eist 2:1; #1148).
 **Plek:** Click Joints Pro op Gumroad en Superhive, galerij plek 2 of 3 (niet het eerste beeld; dus geen blinde test, wel keuring Daan).
 **Alt-tekst:** "Blender screenshot: Click Joints Pro lists 9 joints of a VRoid avatar with their bend ranges, and shows the hip and knee ranges as arcs on the legs."
 
@@ -16,3 +16,5 @@
 - K1: regel onder de lijst "VRoid rigs carry no bend limits, so Pro uses its presets here."
 - K2: niet vanzelf weg. Het label van de tweede knie zit nog half achter de heupboog (donker vlakje onder de 60°). Eerlijk zo, het is de echte schermafdruk.
 - Pixels van Blender alleen bijgesneden en geschaald (`bron/maak.py`, nu met vaste vakken, zelfde fonts als de heldenbeelden).
+
+**2:1 voor Superhive (#1148, Beeldmaker di 8 dec 02:40):** `pro-galerij-graden-1920x960.png`, `HOOGTE=960 python3 bron/maak.py ...` op hetzelfde schermbeeld c-120-72 uit release pro-galerij-graden. Zelfde uitsneden, zelfde teksten, inclusief "Real Blender 5.3 screenshot ... Not a photo of a print." Alleen de opmaak is compacter: kop 76 px (was 84), lijst geschaald 0,92 (was 1,10), figuur 1,38 (was 1,49). Controle: maak.py zonder HOOGTE geeft pixel voor pixel het gekeurde 1920x1080 terug (GEZIEN, verschil leeg).

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-beeldmaker-20261208T013952",
+   "namespace": "dortus",
+   "value": "Release-bestanden ophalen: gh release download faalt hier (GraphQL geweigerd). Werkt wel: id=$(gh api repos/O/R/releases/tags/TAG --jq '.assets[]|select(.name==\"x\")|.id'); gh api -H 'Accept: application/octet-stream' repos/O/R/releases/assets/$id > x. Nieuw formaat van een gekeurd beeld: maak de opmaak per hoogte via env en check dat de oude hoogte pixel voor pixel gelijk blijft (ImageChops.difference getbbox None).",
+   "tags": [
+    "beeldmaker"
+   ],
+   "createdAt": 1796693992900,
+   "updatedAt": 1796693992900
+  }
+ ]
+}
