@@ -3,7 +3,10 @@
 Doel: commerciële partner die meters laat bewegen voor 3 producten (Click Joints, Split Pro, Click Cuts), niet een loket dat plaatst.
 
 ## 1. Kapiteins (de motor)
-Er draaien 5 kapiteins als lokale agents: **Click Joints**, **Split Pro**, **Click Cuts**, **Vindbaarheid** (plek in elke winkel), **Verkeer** (bezoekers per bron; eigen idee hoofdchat: het lek is verkeer, niet de pagina). Elk:
+Er draaien 5 kapiteins (mix, Thijs 8 dec 23:30):
+- **Lokaal op de HP** (vaak bijsturen, mogen Blender of een testbrowser): **Click Joints**, **Split Pro**, **Click Cuts**. Hoofdchat start ze opnieuw zodra ze klaar zijn.
+- **Cloud** (geplande taken, elke 2 uur, lopen ook als de laptop uit is): **Vindbaarheid** (trig_01MozNTFERMg7UMr4AxT8rof, :13 even uren) en **Verkeer** (trig_015A1DuyqGYgSsh3KvJGBbns, :53 oneven uren). Hoofdchat start die NIET lokaal; leest hun werk via git.
+Elk:
 - heeft één meter en een eigen dossier `organisatie/kapiteins/<naam>.md` (meter, stand, hypothese, wat loopt, wat klaar is);
 - draait ±45 min, zet zelf 1 tot 3 werkers plus een keurder in, en levert plakklaar werk in `commercie/plaatsrij/`;
 - plaatst zelf niets en mailt niet.
