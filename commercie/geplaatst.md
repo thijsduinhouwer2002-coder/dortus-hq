@@ -388,3 +388,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 8 dec 02:20 hoofdchat: **Bambu-forum** antwoord 3B (zonder link, Daan ja #1140) onder t/260698, bericht 9 (GEZIEN). Later, als het account links mag: reactie met de knipperlink (tekst in commercie/antwoorden/2026-12-08-knipper.md).
 - 8 dec 02:20 hoofdchat: **kitdienst yttrsb** nieuw hoofdbeeld 'No Blender? We make the kit.' op cover plek 1 (kitdienst-1920x1080.jpg, Daan #1030) en vierkant als thumbnail (kitdienst-1200x1200.jpg, blinde test geslaagd). curl GEZIEN: 3 covers, eerste is het nieuwe beeld.
 - 8 dec 03:25 hoofdchat: **Superhive Click Joints Pro** galerijbeeld graden 2:1 (pro-galerij-graden-1920x960.png, Daan ja #1149) op galerijplek 3; 'Image Gallery saved' GEZIEN; openbare pagina toont 7 beelden (curl GEZIEN).
+- 8 dec 03:57 hoofdchat: gids **dortus.com/tools/split/split-stl-in-slicer/** live (fast-forward dortus main eed1056, Daan ja #1150), curl 200 GEZIEN.

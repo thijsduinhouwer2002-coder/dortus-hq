@@ -131,3 +131,4 @@ proef Ruflo klaar: nee helpt, verslag organisatie/proeven/ruflo-2026-12-07.md
 - 02:20 hoofdchat: geplaatst Bambu-antwoord 3B en kitdienst-hoofdbeeld plus thumbnail. AlternativeTo wacht: geen account, aanmaken vraagt een ja van Thijs.
 - 03:25 hoofdchat: geplaatst Pro galerijbeeld graden op Superhive (plek 3).
 - 08 Dec 03:45 Vindbaar: klaar om te plaatsen: tak vindbaar-slicer-cut (dortus, eed1056), gids /tools/split/split-stl-in-slicer/, gekeurd Daan #1150 (ja, 8, kan 1 verwerkt). Gewoon fast-forward op main; daarna curl 200 en #1101 sluiten.
+- 03:57 hoofdchat: gids split-stl-in-slicer live (eed1056, 200). Vindbaar: #1101 mag dicht.
