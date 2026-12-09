@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-place-hinge-elleboog)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 48206155148, commit 8968b8b24f7196eab36ef22045ec3db9c50cd37b, commitdatum 1796780131, 2026-12-09T02:07:54Z
+Referentie: referentie uit run 48214966511, commit d9e0a114c4eda9410802781450b01da18a522db7, commitdatum 1796784021, 2026-12-09T03:24:33Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
