@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261209T011916",
+   "namespace": "dortus",
+   "value": "Lamp-lithofaan: hoogte los van de foto (bijsnijden), anders wordt een staande foto een buis van 30+ cm; keurder ving dit",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796779156388,
+   "updatedAt": 1796779156388
+  }
+ ]
+}
