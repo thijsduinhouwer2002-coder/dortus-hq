@@ -1,5 +1,7 @@
 # Kapitein Click Cuts
 
+**bevroren 9 dec, koers Click Joints**
+
 **Meter:** checkout-opens en verkopen van Click Cuts per winkel (Gumroad, itch.io, BOOTH, Superhive zodra live).
 **Stand 8 dec (GEZIEN via hoofdchat):** 0 checkout-opens in 30 dagen op Gumroad, 0 verkopen, 0 reviews. Superhive in review sinds 27 nov (herinnering 8 dec 22:44).
 
