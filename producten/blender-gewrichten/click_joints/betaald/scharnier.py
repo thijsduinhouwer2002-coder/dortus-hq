@@ -33,6 +33,7 @@ from . import scharnier_beweeg as beweeg
 from . import scharnier_kleur
 from . import scharnier_neus as neus
 from . import scharnier_om
+from . import scharnier_buig
 from . import scharnier_vorm as vorm
 from . import scharnier_zwaai as zwaai
 from . import verlies
@@ -240,6 +241,15 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             if om is not None:
                 h, buig, lid, frame, maat = om
                 gespiegeld_om = True
+        buig_om = False
+        ko = kijk_en_omhoog(context, self.kijk_richting, self.kijk_omhoog) if as_bron == "KIJK" else None
+        if reden == neus.TIGHT_KORT and maat is None and ko is not None and not preset:  # 9 dec: scharnier_buig.py
+            nu = scharnier_buig.opnieuw(bvh, punt, lid, ko[0], ko[1], self.flip_bend, s, stand, u)
+            if nu:
+                punt, h, buig, lid, frame, maat, gespiegeld_om = nu
+                buig_om = True
+            elif nu is False:
+                reden = scharnier_buig.MELDING_BUIG
         if maat is None:
             bpy.data.meshes.remove(me)
             bron["cj_weigering"] = reden  # 1.1: Figure from rig zet de reden in "Skipped: ..."
@@ -345,7 +355,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"])
         if voor is None:
             ruim_op(hulp)
-            self.report({"ERROR"}, "The parts overlap before they move; the mesh is unchanged.")
+            tip = f" {scharnier_buig.TIP}" if as_bron == "KIJK" else ""  # 9 dec: scharnier_buig.py
+            self.report({"ERROR"}, f"The parts overlap before they move; the mesh is unchanged.{tip}")
             return {"CANCELLED"}
         # 1.1 run 25: botst het vlees voor de stand, dan de zwaairuimte van B uit A halen (scharnier_zwaai.py).
         voor_oud = voor
@@ -392,6 +403,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         melding = f"{kop}. {beweeg.tekst(voor, maat['stand'])}."
         if gespiegeld_om:  # 1.2.19: scharnier_om.py
             melding = f"{melding} {scharnier_om.MELDING}"
+        if buig_om:  # 1.2.20: scharnier_buig.py
+            melding = f"{melding} {scharnier_buig.MELDING}"
         if beweeg.geen_stop(voor):
             melding = f"{kop}, but no end stop was found. Check the shape near the joint."
         terug = verlies.ZONDER[0]  # 1.2.12 (keuring Daan #506): de oude snede na een verlies, nooit stil
