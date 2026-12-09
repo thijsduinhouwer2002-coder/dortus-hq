@@ -14,6 +14,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - VRAAG THIJS (01:15): de toestemmingscontrole weigerde kapitein-clickjoints een push naar main (fix #1182 schaalfout 56782aa0 + bijgewerkte GEKEURD-lijst in e2e/toets_zips.py 096978ff, beide nagekeurd ja; klaar in worktree scratchpad/wt-schaal). Hoofdchat voert een geweigerde push niet via zichzelf uit. Thijs: zelf pushen of toestaan. Zonder dit blijft de Pro-build op main rood.
 
+- 02:30: Pro 1.2.19 LIVE (Gumroad, itch, BOOTH, Superhive); Blendkit wacht op Thijs (Blender ID). VRChat-FBX-regel niet in de winkeltekst tot keuring. Elleboog-opvang 1.2.20 op tak place-hinge-elleboog (66df33dc, gekeurd, e2e start niet op die taknaam). Nieuw live: Pin Cut en gratis STL Splitter op itch, docs-tip #hinge-bent.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
