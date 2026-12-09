@@ -13,7 +13,7 @@ from bpy.props import FloatVectorProperty
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, uit_elkaar, vormen
+from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, uit_elkaar, vormen
 from .eigenschappen import eenheid_per_mm, zet_auto_diameter
 from .gesloten import gespiegeld, is_gesloten
 
@@ -302,10 +302,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             if inst.soort == "KOGEL":
                 # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
-                self.report({"WARNING"}, TE_DUN + op_huid)
+                self.report({"WARNING"}, TE_DUN + op_huid + schaal.klein_noot(bron, context.scene))
             else:
                 self.report({"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
-                                         "or a smaller diameter." + auto_noot)
+                                         "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
             return {"FINISHED"}
 
         # 0.1.1: alleen het lid onder de cursor snijden, niet ook het andere been (proef Meshy-figuren 15 nov).

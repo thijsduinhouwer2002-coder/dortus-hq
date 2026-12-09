@@ -5,7 +5,15 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
-## 0.1.6 (not released yet)
+## 0.1.7 (not released yet)
+
+### Fixed
+- A character that is in real size in meters, like a Mixamo FBX of 1.65 m: Convert to mm now makes it 165 mm instead of 16.5 mm, so joints are no longer refused as "Too thin".
+- A model in mm stays in mm with Convert to mm (a 32 mm part stays 32 mm).
+- Make watertight on a model under a scaled rig (like Mixamo, scale 0.01) uses the voxel size you set, not 100 times finer.
+- When the whole mesh is smaller than 50 mm, "Too thin" also says how big the mesh is and how to change Unit Scale.
+
+## 0.1.6 (8 Dec 2026)
 
 ### Added
 - After your first joint with a Good fit, a small "Rate Click Joints" button at the bottom of the panel opens the reviews on Blender Extensions. Click it or the X and it does not ask again. No popups.

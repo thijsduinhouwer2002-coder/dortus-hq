@@ -29,10 +29,14 @@ env:
   # e2e-run 43804760150 op die commit groen in 4.2.23, 5.2.3 en 5.3.0. Plaatjes op de site blijven gelijk.
   # 0.1.2 (26 nov 2026, Olaf, issue 115): meldknop, reviewregel, voetfix, tag Sculpt; geen regel naar Pro (regel 6.1/6.3).
   # Akkoord ja Daan in #127; e2e-run 45728117479 op e6c73f4 groen in 4.2.23, 5.2.3 en 5.3.0.
-  VERSIE: "0.1.2"
-  TAG: click-joints-v0.1.2
-  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.2.zip
-  SHA: f1c77eb8dccc55d7d1908e17629cb9eecec213ad01787c8ce6abf5d6a13ffd12
+  # 0.1.6 (8 Dec 2026): zie main (tag click-joints-v0.1.6 op a939446d, zip uit tak conversie-gratis-pro-link 744d3abf).
+  # 0.1.7 (9 Dec 2026, SCHARNIER, tak claude/blender-gratis-017): 0.1.6 plus #1182 met de mm-fix (Convert to mm: Mixamo 1,65 m
+  # wordt 165 mm, mm blijft mm; Make watertight onder een geschaalde rig; maat bij Too thin). Zip uit git (LF), 4 bestanden anders
+  # dan 0.1.6. Tag pas na een ja (kapitein Click Joints / hoofdchat). Een tag op deze tak start deze workflow van deze commit.
+  VERSIE: "0.1.7"
+  TAG: click-joints-v0.1.7
+  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.7.zip
+  SHA: ed1bd85065b491f5b858779194540a82103dba5647b074093b1e4737b64dcb1d
   EXTENSIE: click_joints
   CHANGELOG: producten/blender-gewrichten/CHANGELOG.md
 

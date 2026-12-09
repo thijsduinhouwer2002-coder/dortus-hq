@@ -90,7 +90,10 @@ class CLICK_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         tijdelijk.matrix_world = echte_matrix(bron)  # zonder Exploded view
         mod = tijdelijk.modifiers.new("cj_remesh", "REMESH")
         mod.mode = "VOXEL"
-        mod.voxel_size = inst.voxel_mm * eenheid_per_mm(context.scene)
+        # #1182 (0.1.7): de remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met
+        # schaal 0,01, dus zonder deze deling werd de voxel 100 keer te fijn.
+        schaal_obj = max(abs(x) for x in tijdelijk.matrix_world.to_scale()) or 1.0
+        mod.voxel_size = inst.voxel_mm * eenheid_per_mm(context.scene) / schaal_obj
         dg = context.evaluated_depsgraph_get()  # opnieuw, want er is een object bij gekomen
         me = bpy.data.meshes.new_from_object(tijdelijk.evaluated_get(dg))
         bpy.data.objects.remove(tijdelijk)

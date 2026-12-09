@@ -76,24 +76,27 @@ for n in namen:
 # (cursor op de huid, gewricht.py en cursor_lid.py) + #660 (meld.py). Manifest naar 0.1.4. Nergens de betaalde versie.
 # Opnieuw 8 dec (conversie): gratis 0.1.6 = 0.1.5 zoals live (meld.py zonder winkels, #981) plus de knop "Rate Click Joints"
 # na de eerste Good fit (meld.py, knoptekst_beoordeel, tooltip "Open the reviews on Blender Extensions") en manifest 0.1.6 met kale website (A6). Geen venster, nergens de betaalde versie.
+# 9 dec (SCHARNIER, tak claude/blender-gratis-017): gratis 0.1.7 = 0.1.6 (744d3abf) plus #1182 met de mm-fix: schaal.py
+# (Convert to mm: Mixamo 1,65 m wordt 165 mm, mm blijft mm, klein_noot), gewricht.py (klein_noot bij Too thin), gesloten.py
+# (voxel gedeeld door de objectschaal), manifest 0.1.7. Keuring: zie de tak.
 GEKEURD = {
     "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "e651aefec15e268fa44c16cac8ee31e79cded4a150ce0b076b5bb71d04074edb",
+    "blender_manifest.toml": "53c59724aeef286923e0693119f2c0e71d54cc7276c20e8eb26e0e3aa9ed074b",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
-    "gesloten.py": "b1ef9a537c311735387be2b0c9a7eaac18f0d518de3a83b9aab393df17d65902",
+    "gesloten.py": "c377e52c26287015f8c897040b6d77d76f8563bedbf39847e9d998c18182ce2f",
     "een_lid.py": "549b2fcd0f19543edf92095f8e44e7a6fd9cfa8ac71171f679cb12f726d96674",
-    "gewricht.py": "15f69fcb3884feabc8cb028e987a6762a69f6beb88ffec679cf55724db759117",
+    "gewricht.py": "42b32dc130263736f2011c431cbbfae50172eb983c188f2b16af842a34d71e61",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
     "meld.py": "51f33fd0108d9feed10619c4819d8285e008b04a9f901e55172a4e95c36e6b84",
     "paneel.py": "a8873a1b0f8c1b0e0aef6fd46530f46fbeee6a1ec74d9d8073f39b3c55c4b75b",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
-    "schaal.py": "bfcd37332fd8edd4e751cf4b44d03925ff66436b66e70c75e32670d735ac6c85",
+    "schaal.py": "cb7fc96052343d360dffcd5b864d25620068d85316547eef5c88047efc0a576b",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "vormen.py": "5517142f7f3572a9805f34abfb23fc45e983f684338831e8d896a3112ff29bd7",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
