@@ -23,6 +23,7 @@ Zoeklinks: `https://gumroad.com/products/search?query=<term>`, `https://superhiv
 5. **"cosplay helmet split": niemand bedient die zoekterm**, in geen enkele winkel. Daar valt een plek te pakken met de helm-functie uit 1.1.21.
 
 ## Kans 1: itch.io Click Cuts, korte beschrijving noemt helmen en het splitsen van STL
+**GEPLAATST 9 dec (hoofdchat): alleen de tag (miniatures werd helmet). De nieuwe korte beschrijving weigerde itch: maximaal 120 tekens, de nieuwe was 151. Oude tekst blijft. Wie een kortere versie wil: binnen 120 tekens en opnieuw keuren.** Ook gedaan: regel "Want to try first? Pin Cut is free" op de Click Cuts-pagina (boven Help and license).
 Pagina: https://thijs-dortus.itch.io/click-cuts. Veld: **Short description or tagline** (dit is ook de og:description).
 - Oud (GEZIEN): `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit your bed, with pins and part numbers`
 - Nieuw: `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit your bed, with pins and part numbers. Thin helmet shells get pins too.`

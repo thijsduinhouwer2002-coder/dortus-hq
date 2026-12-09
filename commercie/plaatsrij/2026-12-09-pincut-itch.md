@@ -1,6 +1,6 @@
 # Plakklaar: Pin Cut als gratis instap op itch.io
 
-**Status: GEKEURD door Daan** (tekst en omslag; blinde test omslag GESLAAGD, Gemini 1,5; keuring `commercie/plaatsrij/keuring-2026-12-09-clickcuts-vindbaar-daan.md` deel 2). Plaatsen: eerst Draft, kijken, dan Public.
+**Status: GEPLAATST 9 dec ±01:45 (hoofdchat), https://thijs-dortus.itch.io/pin-cut, No payments, geen platforms, AI-vraag ja (tekst en code). Was: GEKEURD door Daan** (tekst en omslag; blinde test omslag GESLAAGD, Gemini 1,5; keuring `commercie/plaatsrij/keuring-2026-12-09-clickcuts-vindbaar-daan.md` deel 2). Plaatsen: eerst Draft, kijken, dan Public.
 
 Werker van kapitein Click Cuts, wo 9 dec 2026 ±01:00 NL. Plaatsen doet de hoofdchat, niets is geplaatst.
 
