@@ -30,6 +30,10 @@ Alle cijfers GEZIEN met curl op de link, behalve Superhive-tellers van Split 3D 
 - 1.1.21 uitbrengklaar in de plaatsrij: zip uit git met LF (36 bestanden, inhoud-hash 525e8afb...), teksten Gumroad, itch en BOOTH (helmen en cosplay: nieuwe tweede alinea, nieuwe vraag over dunne modellen; eerste zin blijft). Japanse paneelteksten voor de blokjes (f370914c, test_logica groen). Keuring: zie plaatsrij.
 - Pin Cut: korte stappen voor Thijs in de plaatsrij (alleen hij heeft Blender ID).
 
+## Klaar (9 dec, run 3, vindbaarheid, zonder Blender)
+- Meting op 4 winkels en 5 termen (`commercie/plaatsrij/2026-12-09-clickcuts-vindbaar.md`). itch: plek 1 voor "split stl" en "stl splitter", 2 voor "blender split mesh", 3 voor "split model for 3d printing" (BedSplit Lite, gratis, staat 1). Gumroad Discover: nergens, want het account voldoet nog niet aan de eis van $100 saldo plus een risk-controle (DERDEN). Superhive: nog in review (403). Pin Cut: Awaiting Review. "cosplay helmet split": niemand staat daar.
+- Gekeurd door Daan: itch-tagline plus tag helmet, en gratis Pin Cut op itch (omslag blinde test GESLAAGD). Superhive-mail ligt klaar, alleen als antwoord.
+
 ## Loopt
 - Superhive-review (wacht op Superhive).
 - Uitbrengen 1.1.21 en Pin Cut herindienen: bij de hoofdchat en Thijs (plaatsrij GEKEURD).
