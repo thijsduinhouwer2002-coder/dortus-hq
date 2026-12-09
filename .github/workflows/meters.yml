@@ -40,6 +40,7 @@ jobs:
             git reset -q --hard origin/main
             python3 meters/meet.py
             python3 meters/zoekplek.py || echo "zoekplek faalde, meet.py gaat wel door"   # plek per winkel per term, meters/zoekplek.md en .csv
+            python3 meters/zoekplek.py --paginas || echo "winkeltekst faalde"   # onze eigen winkelpagina's als tekst in meters/winkeltekst/ ("oud" voor de plaatsrij, ook voor de cloud)
             git add meters
             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
             git commit -q -m "Meters $(date +%F) (workflow Meters, run ${GITHUB_RUN_ID})"

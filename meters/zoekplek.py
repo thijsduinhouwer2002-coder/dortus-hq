@@ -5,6 +5,9 @@ Gebruik:
   python3 meters/zoekplek.py            # meet, schrijft meters/zoekplek.md en voegt regels toe aan meters/zoekplek.csv
   python3 meters/zoekplek.py --droog    # meet en print, schrijft niets
   python3 meters/zoekplek.py --winkel itch.io   # alleen die winkel (om te testen)
+  python3 meters/zoekplek.py --paginas  # leest onze eigen winkelpagina's (PAGINAS) en schrijft de tekst naar
+                                        # meters/winkeltekst/<naam>.txt, zodat "oud" in een plaatsrij GEZIEN is,
+                                        # ook voor de cloud-kapitein die zelf geen winkel kan bereiken
 
 Alleen curl en openbare zoekpagina's of zoek-API's, zonder inloggen en zonder sleutel. Beleefd: één verzoek
 tegelijk en PAUZE seconden tussen verzoeken. Kan een winkel niet zonder inloggen of laat hij curl niet toe,
@@ -390,6 +393,68 @@ def schrijf(rijen, droog):
     print(f"zoekplek.md geschreven, {len(rijen)} regels erbij in zoekplek.csv")
 
 
+# ------------------------------------------------------------------ onze eigen pagina's als tekst (voor "oud")
+PAGINAS = {
+    "itch-click-cuts": "https://thijs-dortus.itch.io/click-cuts",
+    "itch-click-joints": "https://thijs-dortus.itch.io/click-joints",
+    "itch-click-joints-pro": "https://thijs-dortus.itch.io/click-joints-pro",
+    "itch-pin-cut": "https://thijs-dortus.itch.io/pin-cut",
+    "itch-stl-splitter": "https://thijs-dortus.itch.io/stl-splitter",
+    "gumroad-click-joints-pro": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
+    "gumroad-click-cuts": "https://duinhouwer8.gumroad.com/l/click-cuts",
+    "gumroad-split-pro": "https://duinhouwer8.gumroad.com/l/split-pro",
+    "superhive-click-joints-pro": "https://superhivemarket.com/products/click-joints-pro",
+    "superhive-click-cuts": "https://superhivemarket.com/products/click-cuts",
+    "booth-click-joints-pro": "https://booth.pm/ja/items/9296907",
+    "booth-click-joints": "https://booth.pm/ja/items/9296940",
+    "booth-click-cuts": "https://booth.pm/ja/items/9304014",
+    "blender-click-joints": "https://extensions.blender.org/add-ons/click-joints/",
+    "blender-click-cuts-lite": "https://extensions.blender.org/add-ons/click-cuts-lite/",
+    "dortus-split": "https://dortus.com/tools/split/",
+}
+# Waar de tekst van de verkoper ophoudt en reacties of reviews van mensen beginnen: daar knippen we af,
+# zodat er nooit namen of teksten van kopers in deze openbare repo komen.
+STOP_WOORDEN = ("Leave a comment", "Comments", "Log in with itch.io to leave a comment", "Reviews", "Ratings",
+                "Customer reviews", "レビュー", "コメント", "Write a review")
+
+
+def pagina_tekst(h):
+    def meta(naam):
+        m = re.search(r'<meta[^>]+(?:name|property)="' + re.escape(naam) + r'"[^>]+content="([^"]*)"', h, re.I) or \
+            re.search(r'<meta[^>]+content="([^"]*)"[^>]+(?:name|property)="' + re.escape(naam) + r'"', h, re.I)
+        return html.unescape(m.group(1)).strip() if m else ""
+    titel = re.search(r"<title[^>]*>(.*?)</title>", h, re.S | re.I)
+    kop = [f"titel: {html.unescape(titel.group(1)).strip() if titel else ''}",
+           f"meta description: {meta('description')}", f"og:title: {meta('og:title')}",
+           f"og:description: {meta('og:description')}"]
+    body = re.sub(r"(?is)<(script|style|noscript|svg|head)[^>]*>.*?</\1>", " ", h)
+    body = re.sub(r"(?i)<(br|/p|/div|/li|/h\d|/tr|/td)[^>]*>", "\n", body)
+    body = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    regels = [re.sub(r"[ \t\xa0]+", " ", r).strip() for r in body.splitlines()]
+    regels = [r for r in regels if r]
+    uit = []
+    for r in regels:
+        if any(r == w or r.startswith(w + " (") for w in STOP_WOORDEN):
+            break
+        uit.append(r)
+    return "\n".join(kop) + "\n\n" + "\n".join(uit)[:15000] + "\n"
+
+
+def paginas():
+    map_ = os.path.join(HIER, "winkeltekst")
+    os.makedirs(map_, exist_ok=True)
+    tijd = nl(dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M")
+    for naam, url in PAGINAS.items():
+        h, code = curl(url)
+        if not h:
+            print(f"{naam}: niet gelezen (http {code}), oud bestand blijft staan")
+            continue
+        with open(os.path.join(map_, naam + ".txt"), "w", encoding="utf-8") as f:
+            f.write(f"# GEZIEN met curl {tijd} NL, {url}\n# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt\n\n")
+            f.write(pagina_tekst(h))
+        print(f"{naam}: geschreven ({code})")
+
+
 def net_dicht():
     """Geeft de winkels die geen enkele verbinding geven (curl 000, bijv. een proxy die de host weigert), of []."""
     proef = {"itch.io": "https://itch.io/", "Superhive": "https://superhivemarket.com/", "BOOTH": "https://booth.pm/",
@@ -413,6 +478,9 @@ def main():
         print("STOP: geen verbinding met " + ", ".join(dicht) + " (curl 000; netwerkbeleid of proxy). "
               "Niets gemeten, niets geschreven. Draai op een plek met open netwerk (workflow Meters of de HP).")
         sys.exit(2)
+    if "--paginas" in sys.argv:
+        paginas()
+        return
     alleen = sys.argv[sys.argv.index("--winkel") + 1] if "--winkel" in sys.argv else None
     schrijf(meten(alleen), "--droog" in sys.argv or bool(alleen))
 
