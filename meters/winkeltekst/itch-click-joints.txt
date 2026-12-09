@@ -1,11 +1,53 @@
-# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
 meta description: Click where it should bend: a printable ball joint that fits, with the bend range in degrees
 og:title: 
 og:description: Click where it should bend: a printable ball joint that fits, with the bend range in degrees
+tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, characters, miniatures, stl, tool
 
-View all by thijs_dortus thijs_dortus
-Follow thijs_dortus Follow Following thijs_dortus Following
-Add To Collection Collection
+Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
+Put the 3D cursor in a knee, elbow or shoulder of your figure and click Place joint. You get a ball and socket in two watertight parts, a fit ring on the cut, and the measured bend range in degrees. Blender 4.2 LTS, 5.2 LTS and 5.3.
+What it does
+Ball and socket, or pin and hole, cut into two watertight parts
+Measured bend range of every ball joint, in degrees. Bend past the limit and it turns red, with how far you went
+Fit ring on the cut: green good, yellow tight, red too thin
+Auto size: the largest ball with a good fit, or a clear message when none fits
+Clearance in mm (0.1 to 0.3 mm is typical)
+Exploded view, and Make watertight for messy meshes (on a copy)
+Export as STL or 3MF, one file per part, in millimetres
+How to use
+Install: Edit > Preferences > Get Extensions > the arrow at the top right > Install from Disk, and pick the zip (do not unpack it). Or get it inside Blender from extensions.blender.org.
+Select your figure in Object Mode. Press N and open the Click Joints tab.
+Shift + right click where it should bend, to put the 3D cursor there.
+Click Place joint. Leave Auto on for the largest ball that fits.
+Drag Bend to see how far it goes. Red means too far.
+Click Export for one STL or 3MF per part.
+Print the Fit test strip first, every printer is different: https://dortus.com/click-joints/#fit-test
+Works best on figures with separate arms and legs, at about 200 mm tall or more.
+Want a whole figure that moves?
+Click Joints Pro (paid) reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. Everything above is in the free version; Pro adds the rig button, hinges with end stops and body-part presets. You see those three buttons in the panel with a lock.
+Click Joints Pro on itch.io: thijs-dortus.itch.io/click-joints-pro
+Happy with the free version? An honest rating here on itch.io helps other makers find it.
+Help and license
+Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issues (your Blender version, what you clicked and the message the panel showed). Email: thijs@dortus.com
+GPL-3.0-or-later. Made by Dortus.
+More information
+Updated
+5 hours ago
+Published
+5 days ago
+Status
+Released
+Category
+Tool
+Author
+thijs_dortus
+Tags
+3d-printing , action-figure , articulated , ball-joint , Blender , blender-addon , Characters , miniatures , stl , tool
+AI Disclosure
+AI Assisted , Code , Text
+Download
+Download click_joints_direct-0.1.4.zip 53 kB
+(hier afgeknipt bij 'Comments': daarna reacties of reviews)

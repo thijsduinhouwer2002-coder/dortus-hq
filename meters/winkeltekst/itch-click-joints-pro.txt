@@ -1,11 +1,57 @@
-# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/click-joints-pro
+# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro: Ball Joints and Hinges for Poseable 3D Print Figures (Blender Add-on) by thijs_dortus
 meta description: Blender add-on: one button reads your rig and gives your figure ball joints and hinges with end stops to 3D print
 og:title: 
 og:description: Blender add-on: one button reads your rig and gives your figure ball joints and hinges with end stops to 3D print
+tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, rigging, stl, vrchat, vroid
 
-View all by thijs_dortus thijs_dortus
-Follow thijs_dortus Follow Following thijs_dortus Following
-Add To Collection Collection
+Rigged? One button. Just an STL? Click the knee.
+Click Joints Pro is a Blender add-on that turns your character into a printable, poseable figure: knees and elbows become hinges with an end stop, so they do not bend backwards; shoulders, hips and neck become ball joints. Before you print, you see how far each joint bends, in degrees, and the Fit test strip tells you which clearance fits your printer.
+What you get
+Figure from rig. One button reads your armature. Elbows and knees become hinges with an end stop, shoulders, hips and neck become ball joints.
+The end stop comes from your rig. If a bone has a Limit Rotation constraint, the hinge stops at that angle (30° to 150°). No limit on one side? It takes the other side (mirrored). No limit at all: a preset per body part.
+Every range in one view. A small degree arc at each joint with its number, and a list in the panel: name, type, range and where the range came from.
+Honest when it can not. A joint that does not fit is skipped, and the list tells you why and what to try.
+Recognises common bone names: Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, 3ds Max Biped and Daz.
+No rig? Six presets: Shoulder, Hip, Neck, Elbow, Knee and Ankle. Place the 3D cursor and click the body part.
+Pose slider, red where parts hit past the stop, green fit band, spacing checks, split into parts, export to STL or 3MF in millimetres.
+Fit test strip
+Print this first: five joints from 0.10 to 0.30 mm clearance, each with its number, so you know which gap fits your printer. Clearance is 0.2 mm by default.
+Good to know
+Works best on figures with separate arms and legs, at about 200 mm tall or more. On a realistic figure at 150 mm the arms are too thin for a hinge; the list says so.
+On figures where the legs touch (trousers, tunic), hips are skipped with a reason; knees still work.
+Blender 4.2 or newer, tested on 4.2 LTS, 5.2 LTS and 5.3. Best in Blender 4.5 and newer; in 4.2 some joints may need to be placed by hand (the list tells you which).
+Already split your model with another tool? Keep those parts: put the 3D cursor on the knee or elbow and Pro cuts the joint right there.
+Pro includes everything in the free Click Joints. No account, licence key or extra download needed.
+Install
+Download the zip and do not unpack it. In Blender: Edit > Preferences > Get Extensions > the arrow at the top right > Install from Disk, and pick the zip. Then press N in the 3D viewport and open the Click Joints tab.
+Blender says "acquire(): cookie doesn't exist! (when it should)" when I install the zip? Your zip is fine. Blender's temporary folder for this session was removed while Blender was still open, so it cannot install anything until it starts again. Close every Blender window, open Blender again and choose Install from Disk once more. Still there after a restart? Send us your Blender version and system and we will help.
+Not sure yet? Try the free Click Joints first: https://thijs-dortus.itch.io/click-joints
+Model too big for your printer? Click Cuts splits it into parts that fit your bed, with pins and a number on every part: https://thijs-dortus.itch.io/click-cuts
+Help and license
+Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issues (your Blender version, what you clicked and the message the panel showed). Email: thijs@dortus.com
+Version 1.2.19. GPL-3.0-or-later. Made by Dortus.
+Made a figure with it? A rating or a comment on this page helps others find it, and tells us what to fix first.
+More information
+Updated
+2 hours ago
+Published
+5 days ago
+Status
+Released
+Category
+Tool
+Author
+thijs_dortus
+Tags
+3d-printing , action-figure , articulated , ball-joint , Blender , blender-addon , rigging , stl , VRChat , vroid
+AI Disclosure
+AI Assisted , Code , Text
+Purchase
+Buy Now $19.00 USD or more
+In order to download this tool you must purchase it at or above the
+minimum price of $19 USD. You will get access to the following files:
+click_joints_pro-1.2.19.zip 227 kB
+(hier afgeknipt bij 'Leave a comment': daarna reacties of reviews)

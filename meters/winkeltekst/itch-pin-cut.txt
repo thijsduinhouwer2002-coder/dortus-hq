@@ -1,11 +1,40 @@
-# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/pin-cut
+# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/pin-cut
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Pin Cut: Split Model for 3D Printing with Pins and STL Export (Free Blender Add-on) by thijs_dortus
 meta description: Free Blender add-on: split a model for 3D printing with round pins, a fit test and one STL file per part
 og:title: 
 og:description: Free Blender add-on: split a model for 3D printing with round pins, a fit test and one STL file per part
+tags (itch, uit de links): 3d-printing, blender, blender-addon, cosplay, free, miniatures, props, split, stl, tool
 
-View all by thijs_dortus thijs_dortus
-Follow thijs_dortus Follow Following thijs_dortus Following
-Add To Collection Collection
+Cut a model for 3D printing, with round pin connectors, clearance per material, a fit test and STL export.
+Click your model, then Add cut. An orange plane goes through the middle, across the longest side. The part on one side lights up orange: that becomes part 2.
+Pick X, Y or Z and set the position in mm (or move the plane with G).
+Cut with pins. You get two parts with matching holes, and the pins as a separate object.
+Export STL files. Every part and the pins get their own STL file in mm, each part lying flat on its cut face.
+Make fit test: a small block cut in two with your pin size and clearance. Print it first to check the fit before you print the big parts.
+1 to 4 pins per cut face, placed only where the wall around the hole is thick enough. Smaller pins (down to 3 mm) where the part is thin; a single pin gets a flat side so the parts cannot turn.
+Clearance per side, with a start value per material: PLA, PETG, ABS/ASA, TPU and resin.
+Open model? One button makes a watertight copy. Unapplied scale? One button applies it.
+Need more pieces? Click a part and cut again.
+After the cut every part is checked: a part with open edges gets a red line telling you what to do, never a tick.
+Find it in the sidebar (N), tab Cut.
+Install: Blender 4.2 or newer. Edit > Preferences > Get Extensions, open the menu at the top right, Install from Disk, and pick the zip. Do not unzip it.
+Free and open source (GPL-3.0-or-later).
+Need many cuts that all fit your printer bed, with part numbers and thin-wall pins? Click Cuts: thijs-dortus.itch.io/click-cuts
+More information
+Published
+3 hours ago
+Status
+Released
+Category
+Tool
+Author
+thijs_dortus
+Tags
+3d-printing , Blender , blender-addon , cosplay , free , miniatures , Props , split , stl , tool
+AI Disclosure
+AI Assisted , Code , Text
+Download
+Download Pin Cut 1.1.0 for Blender 4.2 or newer (zip, install from disk) 28 kB
+(hier afgeknipt bij 'Leave a comment': daarna reacties of reviews)

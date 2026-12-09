@@ -1,11 +1,42 @@
-# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/stl-splitter
+# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/stl-splitter
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Free STL Splitter: Split an STL Online to Fit Your 3D Printer Bed by thijs_dortus
 meta description: Too big for your 3D printer? Split an STL, 3MF or OBJ in your browser into numbered parts with pins. Free, no install.
 og:title: 
 og:description: Too big for your 3D printer? Split an STL, 3MF or OBJ in your browser into numbered parts with pins. Free, no install.
+tags (itch, uit de links): 3d-printing, 3mf, browser, cosplay, free, miniatures, props, split, splitter, stl
 
-View all by thijs_dortus thijs_dortus
-Follow thijs_dortus Follow Following thijs_dortus Following
-Add To Collection Collection
+Open the free STL splitter on dortus.com (runs in your browser, nothing to install)
+The download below is an example: the example sword (by Dortus, CC BY 4.0) split by the free tool, so you can see what you get.
+Your model is too big for your printer bed. Drop the STL, 3MF or OBJ into the page, pick your printer, and click Split to fit. You get:
+parts that fit your bed, cut straight across, turned 90 degrees where that helps them fit
+pin holes on both sides of every cut that has room for one, with the clearance you choose (0.20 mm to start), and the pins to print
+a D-pin with one flat side where only one pin fits, so the part cannot spin
+parts numbered in build order, in the 3D view, the file names and a README
+a zip with one STL per part and the pins, or one 3MF with every part for your slicer
+Your file never leaves your computer: all the cutting happens in the page. No account, no sign up, no watermark.
+What the free tool does not do: it cuts straight across the longest side, so you cannot choose your own cut lines, and a cut face too thin for a 3 mm pin gets no pins (the page tells you, and you glue that cut).
+Split Pro ($19 once) adds three things to the same tool:
+matching numbers engraved on both cut faces of every joint that has room for them (where piece 2 meets piece 3, both faces say 2-3)
+holes for disc magnets instead of pins, two per cut where they fit
+every part laid on its biggest flat face
+After a free split you can press "Try Split Pro on this model" and see the engraved numbers on your own parts before you buy. Get Split Pro on Gumroad
+Every printer is different: print a pin and two small parts first and check the fit. Too tight? Split again with a larger clearance.
+Want your own cut lines in Blender? That is Click Cuts .
+More information
+Published
+3 hours ago
+Status
+Released
+Category
+Tool
+Author
+thijs_dortus
+Tags
+3d-printing , 3mf , browser , cosplay , free , miniatures , Props , split , splitter , stl
+AI Disclosure
+AI Assisted , Code , Text
+Download
+Download Example: sword split by the free tool (5 parts, pins, 3MF, README) 1.9 MB
+(hier afgeknipt bij 'Leave a comment': daarna reacties of reviews)

@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 02:53 NL, https://booth.pm/ja/items/9296940
+# GEZIEN met curl 2026-12-09 04:45 NL, https://booth.pm/ja/items/9296940
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
@@ -6,19 +6,6 @@ meta description: 曲げたい場所をクリックするだけ。Click Joints �
 og:title: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
 og:description: 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place joint」をクリック。ボールとソケットが閉じた（ウォータータイトな）2つのパーツに分かれ、切断面にはフィットリング、そして計測した可動域が角度で表示されます。Blender 4.2 LTS、5.2 LTS、5.3 に対応。 ■ できること
 
-ログイン
-BOOTHとは
-作品を出品しよう
-Dortus
-【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】
-ダウンロード商品
-¥ 0
-無料ダウンロード
-click_joints_direct-0.1.4
-.zip
-(53.7 KB)
-click_joints_direct-0.1.4.zip
-「ギフトとして贈る」とは
 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。
 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。
 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place joint」をクリック。ボールとソケットが閉じた（ウォータータイトな）2つのパーツに分かれ、切断面にはフィットリング、そして計測した可動域が角度で表示されます。Blender 4.2 LTS、5.2 LTS、5.3 に対応。
