@@ -50,9 +50,16 @@ Als de tool in het eerste scherm staat en Split Pro pas na het knippen verschijn
 - Les: met de headless vlag `--use-gl=swiftshader` raakt de WebGL-context kwijt (een kapot-icoon in de 3D-weergave). Alleen `--enable-unsafe-swiftshader` werkt goed.
 - Volgende: een week na plaatsen de plek op itch meten en Amami/Gumroad bekijken voor `itch-split-*`.
 
+## Run 6 (9 dec, verkeer naar de gratis knipper, plaatsrij `commercie/plaatsrij/2026-12-09-splitpro-5.md`)
+- itch-pagina STL Splitter live (hoofdchat, 9 dec): https://thijs-dortus.itch.io/stl-splitter. Afwijkingen: korte tekst "with pins" (itch max 120 tekens); geen sidebar-link, dus meten alleen via `itch-split-top` en `itch-split-gumroad` (beide GEZIEN met curl in de live pagina).
+- Vier nieuwe printerpagina's voor de gratis knipper (site-tak `split-printerpaginas`): Bambu Lab A1, P1S, Prusa Core One, Creality K1, elk met de eigen printer al ingevuld, gelinkt vanaf /tools/split/ en in de sitemap. Waarom: de drie bestaande printerpagina's dekken alleen A1 mini, Ender 3 en MK4; A1 en P1S zijn de meest verkochte Bambu-printers (GOK) en zoekers typen hun printernaam.
+- Test `producten/blender-splitser/webtool/test/printerpaginas.mjs`: juiste printer, zwaard geknipt op het juiste bed, geen fouten, knop boven de vouw op 360x740.
+- Keurder: twee moet-punten (K1-pagina noemde een niet-bestaande "K1 V3 SE"; P1S-maat 250 mm hoogte zonder uitleg terwijl Bambu 256 adverteert), beide gerepareerd.
+- Kan (later): per printerpagina één eigen alinea (nu ±90 procent dezelfde tekst, GOK), anders indexeert Google er mogelijk een paar niet.
+
 ## Volgende 3 stappen
-1. Na merge en live: meting na 24 en 72 uur (Amami `split-bestand-geladen` per weergave, `pro-kaart-getoond`, `koop-gumroad-split-pro` per plek; Gumroad checkout-opens). Vraag het scorebord om een regel Split Pro-kliks per plek (bestand van de meter-agent, niet van mij).
-2. Kan-punten uit de keuring: knop ook op 390 x 844 en 1366 x 768 in het eerste scherm; nummer in de tekening altijd horizontaal; kaart direct onder de downloadknoppen; app.js splitsen (kaart naar `procard.js`).
-3. Vindbaarheid: landingspagina "split stl for 3d printing" of "stl too big for printer" met de tool erin (samen met kapitein Vindbaarheid), pas als stap 1 laat zien dat bezoekers nu wel een model laden.
+1. Rond 16 dec: zoekplek op itch meten ("split stl", "stl splitter", "split stl online", "split stl free") en Amami/Gumroad op `itch-split-*`; Bing/Google op de nieuwe printerpagina's (site:dortus.com/tools/split/).
+2. Per printerpagina een eigen alinea (kan-punt keurder), en daarna pas meer printers (Bambu H2D, Prusa MINI, Ender 3 V3 KE), als de eerste vier bezoekers trekken.
+3. Kan-punten code: knip.js tussenstukken vrijgeven (`.delete()`), labeltexturen vrijgeven in setModel.
 
 - Nooit `git commit -a`: alleen `git add` van je eigen bestanden (les 9 dec, herstelcommit ac73a83b nam werk van anderen mee).
