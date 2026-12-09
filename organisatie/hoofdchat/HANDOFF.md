@@ -32,6 +32,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 22:50: tag click-joints-v0.1.7 (3c3b5452, Mixamo-fix) gezet door hoofdchat 22:25, uitgave-run 48412491781; extensions.blender.org toont om 22:49 nog 0.1.6. Pro 1.2.20 gekeurd en groen, wacht om samen met Studio geplaatst te worden. Studio-plakkaart plak-studio-droom.md (46a25d0e) wacht op ja Thijs (4 punten: licentie als verzoek onder GPL, $49/¥7.800 + upgrade $30, Supporter $24 verbergen, eerlijk stappenblok). ACHTER 0 knie 1.2.21: ja, kapitein bouwt. Kapitein Groei: wacht op keuze Thijs.
 
+- 23:35: gratis 0.1.7 LIVE op extensions.blender.org (tag v0.1.7b). Release-stap gaf 403 (Resource not accessible by integration) ondanks contents: write; oorzaak onbekend, omzeild met continue-on-error. Pro 1.2.20-zips in C:/Users/thijs/Projects/dortus-uitgaven/click-joints-pro-1.2.20/, plaatsen samen met Studio na ja Thijs. Kapitein bouwt 1.2.21 (ACHTER 0 knie).
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
