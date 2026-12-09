@@ -26,6 +26,14 @@ Knipper op A1: "4 numbered parts, all fit the bed", "12 pins, 0.20 mm clearance,
 - 12 pins staat letterlijk in de tool. De pennen zelf zie je niet los: de kijker van de gratis knipper toont de delen op hun plek, zonder tussenruimte. De naden zie je aan de kleuren. (De schets onderin is die van het Split Pro-vak, valt onder de TikTok-beschrijving; daar leunen we niet op.)
 - Het model heeft 638.828 driehoeken; de kijker reageert traag. De opname is versneld, de volgorde is echt.
 
+## Versie 3: nieuwe opening (Lotte #1254, 9 dec rond 04:00 NL)
+- **Beeld 0 tot 1,5 s en eerste-beeld.png** komen nu uit een eigen opname van alleen de kijker van de gratis knipper (`opening.mjs`, `N=46 STAP=1.5 UIT=0`): echt gerenderd op 1080x874 (deviceScaleFactor 2), dus geen 2,6 keer vergroting meer, alleen 1,15 keer bijgesneden. Geen muispijl (niet toegevoegd en niet in beeld). De draai begint op het zijaanzicht met slurf, oor en poten en draait 25 graden verder naar puur opzij.
+- Uitslag in die opname (GEZIEN, rauw/open-som.txt): "4 numbered parts, all fit the bed", printer Bambu Lab A1 (256 x 256 x 256 mm), zelfde model (385,7 x 203,1 x 340 mm, opnieuw gemaakt met maak_model.py).
+- knip.js, app.js en tools/split/index.html van de lokale kopie md5 gelijk aan live (curl 9 dec 03:56 NL, GEZIEN).
+- `python3 maak_opening.py` plakt de nieuwe opening voor versie 1 vanaf 1,5 s (de rest van de film is ongewijzigd). Film: 1080x1920, 30 bps, 18,17 s, stil (GEZIEN ffprobe).
+- Blinde test: set `organisatie/blindtest/sets/groei-tiktok-fit-4.json` (zelfde rol en concurrenten als fit-3).
+- Kan-punt A5 (band "A 39 cm elephant" iets later) niet gedaan: de rest van de film is bewust gelijk gelaten, zodat alleen beeld 0 nagekeurd hoeft.
+
 ## Voorleestekst (ElevenLabs of Kokoro), zin voor zin, ongeveer 15 s
 1. Will it fit your printer?
 2. A thirty-nine centimeter elephant. One file.
