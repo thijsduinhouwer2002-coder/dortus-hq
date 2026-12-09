@@ -363,7 +363,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             if buig_om and scharnier_buig.OVERSLAAN[0] < scharnier_buig.KANDIDATEN_MAX - 1:  # 9 dec, zie scharnier_buig
                 scharnier_buig.OVERSLAAN[0] += 1
                 try:
-                    return self.execute(context)
+                    # keuring 9 dec: niet self.execute; in de tweede poging van verlies.py is self een verlies._Stil
+                    return CLICK_JOINTS_OT_plaats_scharnier.execute(self, context)
                 finally:
                     scharnier_buig.OVERSLAAN[0] -= 1
             tip = f" {scharnier_buig.TIP}" if as_bron == "KIJK" else ""  # 9 dec: scharnier_buig.py

@@ -50,7 +50,8 @@ def as_uit_vorm(bvh, punt, lid, kijk):
 
 # 9 dec (CI 4.2.23, Linux): de eerste kandidaat paste in maten, maar na de Exact-snede overlapten de delen. Dan
 # probeert scharnier.py de volgende kandidaat (OVERSLAAN telt hoeveel er al geprobeerd zijn), net als de
-# Exact-pogingen met een verschoven snijvlak. Hooguit KANDIDATEN_MAX keer.
+# Exact-pogingen met een verschoven snijvlak. Hooguit KANDIDATEN_MAX keer. OVERSLAAN telt kandidaten die in maten
+# slagen, niet alle pogingen; dat klopt omdat de herstart precies dezelfde berekening doet (zelfde bron en kijkrichting).
 OVERSLAAN = [0]
 KANDIDATEN_MAX = 4
 
