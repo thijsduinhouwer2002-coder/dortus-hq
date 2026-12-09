@@ -30,6 +30,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 21:20 NIEUWE KOERS (besluit Thijs 9 dec, koers-2026-12-09.md): alles op Click Joints; Studio $49 + affiliate 40% ja; repo blijft openbaar; ritme smal. Kapiteins Split Pro en Click Cuts bevroren (commits 0b64f0d, bee1a56). Kapitein Click Joints: Studio-plakkaart, winkelteksten droom-eerst, Mixamo-schaalfout, 1.2.20 na groene CI 48214966511. Alle cloud-taken staan uit; Verspreider niet herstart (andere omgeving), outreach reply-first via kapitein + hoofdchat. Webtool-merge vervalt; alleen /tools/vrm-to-stl/ past bij de koers.
 
+- 22:50: tag click-joints-v0.1.7 (3c3b5452, Mixamo-fix) gezet door hoofdchat 22:25, uitgave-run 48412491781; extensions.blender.org toont om 22:49 nog 0.1.6. Pro 1.2.20 gekeurd en groen, wacht om samen met Studio geplaatst te worden. Studio-plakkaart plak-studio-droom.md (46a25d0e) wacht op ja Thijs (4 punten: licentie als verzoek onder GPL, $49/¥7.800 + upgrade $30, Supporter $24 verbergen, eerlijk stappenblok). ACHTER 0 knie 1.2.21: ja, kapitein bouwt. Kapitein Groei: wacht op keuze Thijs.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
