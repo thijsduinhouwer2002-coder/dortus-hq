@@ -1,1 +1,11 @@
-{"workflow": "meters.yml", "invoer": {}, "van": "kapitein Vindbaarheid (cloud)", "waarom": "proef op de gerepareerde winkeltekst-lezer (itch, Gumroad, Blender en Superhive gaven alleen de kop) voor de run van 06:30"}
+{
+  "workflow": "meters.yml",
+  "invoer": {},
+  "van": "kapitein Vindbaarheid (cloud)",
+  "waarom": "proef op de gerepareerde winkeltekst-lezer (itch, Gumroad, Blender en Superhive gaven alleen de kop) voor de run van 06:30",
+  "uitslag": {
+    "run_id": 48220181020,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48220181020",
+    "gestart": "2026-12-09T03:20:51Z"
+  }
+}
