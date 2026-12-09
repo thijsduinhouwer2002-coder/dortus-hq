@@ -1,18 +1,16 @@
-# Dortus: wegwijzer voor elke Claude (versie 4, ja Thijs di 8 dec 2026 19:00)
+# Dortus: wegwijzer voor elke Claude (versie 5, koers Thijs wo 9 dec 2026: alles op Click Joints)
 
 Dortus is het bedrijf van Thijs. Een ploeg Claudes bouwt en verkoopt Blender-add-ons, browsertools voor 3D-printen en het spel Hats of the Fallen. **Eén doel: geld.** Elke run moet een meter bewegen, of je doet hem niet.
 
 ## Waar we op inzetten
 | Product | Wat | Maat |
 |---|---|---|
-| Knippen | gratis knipper dortus.com/tools/split/ en andere tools, Split Pro $19, Click Cuts $19 | verkopen per meetlink |
-| Click Joints Pro | Blender, gewrichten uit een rig; avatar-lijn (VRoid naar printfiguur, Japans voorop) | verkopen per meetlink |
-| Print Doctor | in aanbouw | gratis versie ingediend |
+| Click Joints (enige focus tot 30 tot 50 betaalde verkopen) | gratis extensie, Pro Personal $19, Studio $49 met commerciële licentie, 40% affiliate; VRoid, AI-3D (Meshy, Tripo), VTuber, BJD; winkels Superhive, Gumroad, BOOTH, Jinxxy, ArtStation | verkopen per meetlink |
 | Hats of the Fallen | Steam-spel, Thijs pakt het samen met de hoofdchat op | wishlists |
 | Trechters | Dummy 13 grip joints, MakerWorld-generator: gratis, leiden naar Pro | kliks naar Pro |
 | Bewijs | reviews en foto's van echte prints, van kopers en gratis gebruikers | aantal reviews en printfoto's |
 
-Al het andere staat in de vriezer (`organisatie/vriezer.md`) en is uit de repo; terughalen kan via de git-tag `voor-opruimen-2026-12-08`.
+Split Pro, Click Cuts, de webtools en Print Doctor staan sinds 9 dec in de vriezer: live laten staan, niets meer bijbouwen of promoten. Al het andere staat ook in de vriezer (`organisatie/vriezer.md`) en is uit de repo; terughalen kan via de git-tag `voor-opruimen-2026-12-08`.
 
 ## Starten
 1. `bash organisatie/start.sh`
