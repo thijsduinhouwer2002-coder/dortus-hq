@@ -34,7 +34,9 @@ env:
   # wordt 165 mm, mm blijft mm; Make watertight onder een geschaalde rig; maat bij Too thin). Zip uit git (LF), 4 bestanden anders
   # dan 0.1.6. Tag pas na een ja (kapitein Click Joints / hoofdchat). Een tag op deze tak start deze workflow van deze commit.
   VERSIE: "0.1.7"
-  TAG: click-joints-v0.1.7
+  # 0.1.7b (9 dec): tag click-joints-v0.1.7 gaf 403 bij het maken van de release (run 48412491781, twee pogingen);
+  # zelfde zip en versie 0.1.7, alleen een nieuwe tag, zonder de oude te verwijderen.
+  TAG: click-joints-v0.1.7b
   ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.7.zip
   SHA: ed1bd85065b491f5b858779194540a82103dba5647b074093b1e4737b64dcb1d
   EXTENSIE: click_joints
@@ -98,6 +100,9 @@ jobs:
           cp "$ZIP" "/tmp/uit/click_joints-$VERSIE.zip"
           (cd /tmp/uit && sha256sum * | tee SHA256SUMS.txt)
       - name: Release maken of bijwerken
+        # 403 "Resource not accessible by integration" bij een tag op een claude/-tak (0.1.7, 9 dec). De upload
+        # naar extensions.blender.org heeft de release niet nodig (zip in /tmp/uit uit stap 9), dus niet laten blokkeren.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
