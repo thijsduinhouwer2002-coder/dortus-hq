@@ -1,13 +1,16 @@
 """Toets Pro 1.2.21 (9 dec): bij een knie ligt de as van het scharnier midden in het lid (scharnier_vorm.ACHTER_KNIE = 0).
 
-Figure from rig, alleen knieën (op Rigify ook de ellebogen), twee keer op dezelfde figuur: eerst met de oude as
-(ACHTER_KNIE tijdelijk 0,15, alleen als vergelijking), dan zoals de add-on uitkomt. Eisen voor de tweede keer:
-- beide knieën geplaatst, met e = 0 (as midden in de knie); een elleboog houdt e = 0,15 keer de dikte;
+Figure from rig, alleen knieën, twee keer op dezelfde figuur: eerst met de oude as (ACHTER_KNIE tijdelijk 0,15,
+alleen als vergelijking), dan zoals de add-on uitkomt. Eisen voor de tweede keer:
+- beide knieën geplaatst, met e = 0 (as midden in de knie);
 - minder volume weg dan met de oude as;
 - per knie hetzelfde bereik (hoogstens 1 graad minder dan met de oude as);
 - wand naast de wangen (min(zij+ + e, zij- - e) - (Rn + s/2)) minstens 0,3 mm;
 - alle delen gesloten en elk deel één stuk; na afloop staat ACHTER_NU weer op None;
 - op Rigify: de extra zwaai-uitsparing (scharnier_zwaai) ontstaat bij elke knie (cj_zwaai_van) en het deel blijft heel.
+Zonder snijden: plaats_gewricht zet ACHTER_KNIE alleen voor KNEE neer (ELBOW en ANKLE houden ACHTER).
+Op Rigify een derde keer met een nep-mislukte zwaai-uitsparing bij de as in het midden (zoals gezien in 4.2.23 met eerst
+de ellebogen: open rand, knie 127 in plaats van 135): dan komt dezelfde knie er met de oude as, op het volle bereik.
 Gemeten 9 dec (4.2.23, Pro 1.2.20 met ACHTER als proef): VRoid AvatarSample_D 11.020 naar 6.962 mm3, Rigify 4.333 naar
 2.235 mm3, beide knieën 135 graden.
 
@@ -109,7 +112,7 @@ def een_stuk(o):
     return len(gezien) == n
 
 
-def ronde(naam, achter_knie):
+def ronde(naam, achter_knie, nep_zwaai=False):
     """Eén keer Figure from rig. Geeft (weg mm3, {knie: (bereik, zwaai_van)}, [(sleutel, e/dikte, wand mm)], delen)."""
     vorm = importlib.import_module(P + "betaald.scharnier_vorm")
     figm = importlib.import_module(P + "betaald.figuur")
@@ -131,15 +134,25 @@ def ronde(naam, achter_knie):
             maten.append((nu[0], m["e"] / (2 * m["wy"]), wand))
         return m, r
 
+    zw = importlib.import_module(P + "betaald.scharnier_zwaai")
+    echt_zwaai = zw.uitsnijden
+
+    def zwaai_nep(a, b, punt, h, buig, lid, bol, stand, voor, achter, *rest):
+        if vorm.ACHTER_NU[0] is not None:
+            return min(voor, stand - 8.0), achter, False
+        return echt_zwaai(a, b, punt, h, buig, lid, bol, stand, voor, achter, *rest)
+
     if achter_knie is not None:
         vorm.ACHTER_KNIE = achter_knie
     vorm.maten, figm.plaats_gewricht = meet, plaats
+    if nep_zwaai:
+        zw.uitsnijden = zwaai_nep
     try:
         r = bpy.ops.click_joints.figuur_uit_rig()
     except RuntimeError as e:
         r = f"fout {str(e).strip()[:300]}"
     finally:
-        vorm.ACHTER_KNIE, vorm.maten, figm.plaats_gewricht = echt_knie, echt_maten, echt_plaats
+        vorm.ACHTER_KNIE, vorm.maten, figm.plaats_gewricht, zw.uitsnijden = echt_knie, echt_maten, echt_plaats, echt_zwaai
     delen = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == naam and o.visible_get() and o.type == "MESH"]
     weg = (v0 - sum(vol(o) for o in delen)) / u ** 3
     knie = {}
@@ -155,17 +168,47 @@ def ronde(naam, achter_knie):
     return weg, knie, maten, delen, vorm
 
 
+def vlag():
+    """Zonder snijden: welke ACHTER_NU ziet de snede per sleutel, en staat hij daarna weer op None."""
+    vorm = importlib.import_module(P + "betaald.scharnier_vorm")
+    figm = importlib.import_module(P + "betaald.figuur")
+    echt, gezien = figm._snij, {}
+
+    def snij(context, soort, stand, graden_vrij=0):
+        gezien[nu[0]] = vorm.ACHTER_NU[0]
+        return {"CANCELLED"}
+    figm._snij, nu = snij, [None]
+    try:
+        for sleutel in ("KNEE", "ELBOW", "ANKLE"):
+            nu[0] = sleutel
+            figm.plaats_gewricht(bpy.context, sleutel)
+    finally:
+        figm._snij = echt
+    check(gezien == {"KNEE": 0.0, "ELBOW": None, "ANKLE": None} and vorm.ACHTER_NU[0] is None,
+          f"alleen een knie krijgt ACHTER_KNIE ({gezien}), daarna None")
+
+
 def main():
     naam = figuur()
+    vlag()
     rigm = importlib.import_module(P + "betaald.rig")
     echt = rigm.gewrichten
-    leden = ("knee", "elbow") if SOORT == "rigify" else ("knee",)
-    rigm.gewrichten = lambda a, meer=False: [x for x in echt(a, meer) if any(w in x[2].lower() for w in leden)]
+    rigm.gewrichten = lambda a, meer=False: [x for x in echt(a, meer) if "knee" in x[2].lower()]
     pad = os.path.join(tempfile.mkdtemp(), "figuur.blend")
     bpy.ops.wm.save_as_mainfile(filepath=pad, copy=True)
     weg_oud, knie_oud, _m, _d, _v = ronde(naam, 0.15)
     bpy.ops.wm.open_mainfile(filepath=pad)
     weg, knie, maten, delen, vorm = ronde(naam, None)
+    if SOORT == "rigify":
+        delen_ok = all(importlib.import_module(P + "gesloten").is_gesloten(o)[0] and een_stuk(o) for o in delen)
+        bpy.ops.wm.open_mainfile(filepath=pad)
+        _w, knie_nep, maten_nep, delen_nep, _v = ronde(naam, None, nep_zwaai=True)
+        ke = [round(e, 3) for s, e, _w2 in maten_nep if s == "KNEE"]
+        check(len(knie_nep) == 2 and all(g is not None and g >= knie_oud.get(n, (999, 0))[0] - 1.0
+                                         for n, (g, _z) in knie_nep.items()) and 0.15 in ke,
+              f"zwaai mislukt bij de as in het midden: knie met de oude as op vol bereik ({knie_nep}, e per poging {ke})")
+        check(all(importlib.import_module(P + "gesloten").is_gesloten(o)[0] and een_stuk(o) for o in delen_nep),
+              f"na de terugval {len(delen_nep)} delen, alle gesloten en één stuk")
     rigm.gewrichten = echt
     log(f"Blender {bpy.app.version_string}, {SOORT}")
     check(vorm.ACHTER_KNIE == 0.0 and vorm.ACHTER_NU[0] is None, "ACHTER_KNIE is 0 en ACHTER_NU staat na afloop op None")
@@ -174,16 +217,16 @@ def main():
     check(bool(km) and all(abs(e) < 1e-9 for e, _w in km), f"knie: as midden in het lid, e = 0 ({[round(e, 3) for e, _w in km]})")
     check(bool(km) and all(w >= 0.3 for _e, w in km), f"knie: wand minstens 0,3 mm ({[round(w, 2) for _e, w in km]})")
     if SOORT == "rigify":
-        em = [e for s, e, _w in maten if s == "ELBOW"]
-        check(bool(em) and all(abs(e - vorm.ACHTER) < 1e-9 for e in em), f"elleboog houdt e = 0,15 keer de dikte ({em})")
         check(len(knie) == 2 and all(z is not None for _g, z in knie.values()),
               f"zwaai-uitsparing bij elke knie ({ {n: z for n, (_g, z) in knie.items()} })")
     check(weg < weg_oud, f"minder volume weg: {weg:.0f} mm3 tegen {weg_oud:.0f} met de oude as")
     for n, (g, _z) in knie.items():
         g_oud = knie_oud.get(n, (None, None))[0]
         check(g is not None and g_oud is not None and g >= g_oud - 1.0, f"{n}: bereik {g} tegen {g_oud} met de oude as")
-    ges = importlib.import_module(P + "gesloten")
-    check(all(ges.is_gesloten(o)[0] and een_stuk(o) for o in delen), f"{len(delen)} delen, alle gesloten en één stuk")
+    if SOORT != "rigify":
+        ges = importlib.import_module(P + "gesloten")
+        delen_ok = all(ges.is_gesloten(o)[0] and een_stuk(o) for o in delen)
+    check(delen_ok, f"{len(delen)} delen, alle gesloten en één stuk")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
