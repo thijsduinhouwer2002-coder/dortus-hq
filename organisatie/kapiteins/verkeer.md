@@ -58,3 +58,4 @@ De cloudomgeving van deze geplande taak laat alleen GitHub door: curl naar dortu
 1. 2 en 7 dagen na plaatsen: bezoekers per utm_source (Umami, Gumroad), score en reacties via arctic-shift; reacties met vragen doorzetten (triage).
 2. De drie Discord-teksten van 2 en 3 dec (plek 10 tot 12) door de hoofdchat laten plaatsen of eerlijk schrappen; uitzoeken waarom ze bleven liggen (lid worden? kanaalregels?).
 3. Antwoorden in plaats van posts: wekelijks via arctic-shift vragen zoeken ("ball joint", "too big for printer", "vroid print") in r/3Dprinting, r/blender, r/meshyai en één eerlijk antwoord per vraag klaarzetten.
+- 9 dec hoofdchat (criticus): kies alleen plekken die de hoofdchat zelf kan plaatsen (formulier, mail, forum zonder captcha). Reddit, Discord en Cults3D bundel je apart onder 'voor Thijs'.

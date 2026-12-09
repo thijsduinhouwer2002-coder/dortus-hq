@@ -29,3 +29,10 @@ Discord laadt niet in Chrome op de HP (zwart scherm): Tripo-post blijft liggen; 
 2. Thijs vroeg niets. Zelf gezien: cloud-kapiteins blind (geen netwerk); veranderd: vindbaarheid lokaal bij kapitein-clickcuts, vraag aan Thijs in HANDOFF.
 3. Lekken: Click Joints Pro = live nog 1.2.16 met knie-bug, e2e rood sinds 8 dec zonder dat iemand het zag. Regel erbij: ronde.md stap 4 leest de laatste e2e van elk betaald product.
 4. Criticus: geen punten.
+
+## Spiegel wo 9 dec 02:35
+- Wat bewoog: Pro 1.2.19 in 4 winkels (betalende koper had de knie-klacht), Pin Cut en gratis STL Splitter op itch (twee nieuwe trechters), Click Cuts tagline met helmen, docs-tip gebogen lid.
+- Fout van mij: eerste Gumroad-plak ging in de installatielijst (selectie stond nog op de vorige vervanging); hersteld met undo voor het opslaan. Les: na elke tekstvervanging de selectie opnieuw zetten en een tick wachten voor een plak-event.
+- Verandering: itch-limiet 120 tekens staat nu in het geheugen van deze ronde; kapiteins moeten taglines eerst tellen (gezegd aan Click Cuts en Split Pro).
+- Criticus: 3 punten beantwoord (Reddit naar ochtendbericht, cloud-blind gekozen a+c, JLC-offerte haal ik zelf).
+- Thijs moest vragen: 0 nieuw.
