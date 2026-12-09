@@ -2,7 +2,7 @@
 
 **Pas plakken na een ja op deze kaart.** De e2e is groen (zie onderaan).
 
-**Bouwt voort op `plak-1.2.19.md`** (live sinds 9 dec volgens kapitein Click Joints; die kaart staat op tak `place-hinge-weigert`, commit 4ea8b00c, niet op main). 1.2.20 = alles van 1.2.19 plus één reparatie aan Place hinge. Werkwijze: loop de winkels zoals in `plak-1.2.19.md`, met de vervangingen hieronder. Prijzen en andere teksten niet aanraken.
+**Bouwt voort op `plak-1.2.19.md`** (live: GEZIEN met curl op 9 dec, Gumroad 2 keer en BOOTH 8 keer "Version 1.2.19"; die kaart staat op tak `place-hinge-weigert`, commit 4ea8b00c, niet op main). 1.2.20 = alles van 1.2.19 plus één reparatie aan Place hinge. Werkwijze: loop de winkels zoals in `plak-1.2.19.md`, met de vervangingen hieronder. Prijzen en andere teksten niet aanraken.
 
 **Waarom (geld):** na de knie (1.2.19) weigerde Place hinge met View direction nog de elleboog van een gewone mensfiguur, omdat die in de ruststand al gebogen staat. Een avatar met gebogen ellebogen is gewoon (MakeHuman, VRoid). Effect op verkoop: GOK.
 
@@ -26,11 +26,11 @@
 - Place hinge with View direction on a limb that is already bent, like an elbow that is bent in the rest pose: the hinge is now placed along the limb axis taken from the mesh, and the message says so. Tested on a MakeHuman figure at 300 mm (elbow bent 47 degrees) in Blender 4.2, 5.2 and 5.3. If it still does not fit, the message tells you what to try.
 ```
 - **Superhive update log:** begin met `1.2.20 (<datum>): Place hinge with View direction now also places a hinge on a limb that is already bent (an elbow bent in the rest pose), using the limb axis from the mesh (MakeHuman figure, 300 mm, Blender 4.2, 5.2 and 5.3).` Haal bij de regel van 1.2.19 het stuk `; an elbow can still be refused` weg.
-- **Superhive "New in Pro":** de kop wordt `New in Pro 1.2.20`, met als eerste regel: `Place hinge now also works on a limb that is already bent, like an elbow in the rest pose (tested on a MakeHuman figure at 300 mm).` Bij de regel van 1.2.19 het stuk `; an elbow can still be refused` weghalen.
+- **Superhive "New in Pro":** de kop wordt `New in Pro 1.2.20`, met als eerste regel: `Place hinge: you can now place a hinge on a limb that is already bent, like an elbow in the rest pose (tested on a MakeHuman figure at 300 mm).` Bij de regel van 1.2.19 het stuk `; an elbow can still be refused` weghalen.
 - **itch.io:** `Version 1.2.20. GPL-3.0-or-later. Made by Dortus.`, zip 1.2.20 erbij, 1.2.19 verbergen.
 - **BOOTH:** beide versieregels worden `Version 1.2.20`. Nieuw, onder de zin van 1.2.19 (en in die zin het laatste deel 「肘ではまだ断られることがあります。」 weghalen):
 ```
-Version 1.2.20：View direction で Place hinge を使うとき、すでに曲がっている部位（たとえば基本ポーズで曲がった肘）にも、メッシュの形から求めた腕の軸でヒンジを配置するようになりました。そのことはメッセージで知らせます。MakeHuman のフィギュア（高さ300 mm、肘は47度曲がった状態）、Blender 4.2・5.2・5.3でテスト。
+Version 1.2.20：View direction で Place hinge を使うとき、すでに曲がっている部位（たとえば基本ポーズで曲がった肘）にも、メッシュの形から求めた部位の軸でヒンジを配置するようになりました。そのことはメッセージで知らせます。MakeHuman のフィギュア（高さ300 mm、肘は47度曲がった状態）、Blender 4.2・5.2・5.3でテスト。
 ```
   (Japans van SCHARNIER: de keurder kijkt het extra na. Twijfel: alleen de versieregels veranderen.)
 - **Blendkit:** `bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro-1.2.20-blendkit.zip`, verwacht inhoud-hash `09263b0038018771eee89b9ea6556abdd1e6203f214133b897eca727156d60a6` (60 bestanden, GEZIEN eigen bouw; dezelfde bouwwijze gaf voor 1.2.19 precies a2c45605).
