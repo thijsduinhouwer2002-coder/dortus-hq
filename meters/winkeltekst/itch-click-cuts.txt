@@ -1,0 +1,11 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/click-cuts
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Click Cuts: STL Splitter, Split Models for 3D Printing to Fit Your Bed (Blender Add-on) by thijs_dortus
+meta description: Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit, with pins, even in thin helmets
+og:title: 
+og:description: Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit, with pins, even in thin helmets
+
+View all by thijs_dortus thijs_dortus
+Follow thijs_dortus Follow Following thijs_dortus Following
+Add To Collection Collection

@@ -1,0 +1,9 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://duinhouwer8.gumroad.com/l/click-joints-pro
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Click Joints Pro: Blender Add-on for Ball Joints and Hinges in 3D Printed Action Figures
+meta description: Rig in. Joints out. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your...
+og:title: Click Joints Pro: Blender Add-on for Ball Joints and Hinges in 3D Printed Action Figures
+og:description: Rig in. Joints out. Press one button and your rigged character becomes a printable, poseable figure: a hinge at every elbow and knee that stops where your...
+
+

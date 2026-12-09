@@ -1,0 +1,11 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/click-joints
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
+meta description: Click where it should bend: a printable ball joint that fits, with the bend range in degrees
+og:title: 
+og:description: Click where it should bend: a printable ball joint that fits, with the bend range in degrees
+
+View all by thijs_dortus thijs_dortus
+Follow thijs_dortus Follow Following thijs_dortus Following
+Add To Collection Collection

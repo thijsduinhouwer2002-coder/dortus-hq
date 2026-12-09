@@ -1,0 +1,11 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/pin-cut
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Pin Cut: Split Model for 3D Printing with Pins and STL Export (Free Blender Add-on) by thijs_dortus
+meta description: Free Blender add-on: split a model for 3D printing with round pins, a fit test and one STL file per part
+og:title: 
+og:description: Free Blender add-on: split a model for 3D printing with round pins, a fit test and one STL file per part
+
+View all by thijs_dortus thijs_dortus
+Follow thijs_dortus Follow Following thijs_dortus Following
+Add To Collection Collection

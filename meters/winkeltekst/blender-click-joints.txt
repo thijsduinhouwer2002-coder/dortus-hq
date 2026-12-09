@@ -1,0 +1,56 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://extensions.blender.org/add-ons/click-joints/
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Click Joints  -  Blender Extensions
+meta description: Articulated, poseable 3D print figures: ball joints, bend range
+og:title: Click Joints
+og:description: Articulated, poseable 3D print figures: ball joints, bend range
+
+December 9 : Pay it forward.
+Blender is free for everyone, forever. Donate today to secure its future.
+Today, we're asking for $5.
+Together we can meet the entire funding goal for 2027. Every contribution counts.
+I already donated
+Remind me later
+Extensions
+Home
+Add-ons
+Asset Libraries
+Themes
+Approval Queue
+About
+Upload Extension
+Sign in
+BLENDER.ORG
+Download
+Get the latest Blender, older versions, or experimental builds.
+What's New
+Stay up-to-date with the new features in the latest Blender releases.
+DEVELOPMENT
+Roadmap
+See which projects are currently being worked on and what's next.
+Documentation
+Guidelines, release notes and development docs.
+LEARNING & RESOURCES
+Blender Studio
+Access production assets and knowledge from the open movies.
+Manual
+Documentation on the usage and features in Blender.
+Benchmark
+A platform to collect and share results of the Blender Benchmark.
+Blender Conference
+The yearly event that brings the community together.
+DONATE
+Development Fund
+Support core development with a monthly contribution.
+One-time Donations
+Perform a single donation with more payment options available.
+All Add-ons
+Click Joints
+Articulated, poseable 3D print figures: ball joints, bend range.
+Add-on
+by
+Thijs-Dortus
+About
+What's New
+Permissions

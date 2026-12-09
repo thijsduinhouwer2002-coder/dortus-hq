@@ -1,0 +1,11 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/stl-splitter
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Free STL Splitter: Split an STL Online to Fit Your 3D Printer Bed by thijs_dortus
+meta description: Too big for your 3D printer? Split an STL, 3MF or OBJ in your browser into numbered parts with pins. Free, no install.
+og:title: 
+og:description: Too big for your 3D printer? Split an STL, 3MF or OBJ in your browser into numbered parts with pins. Free, no install.
+
+View all by thijs_dortus thijs_dortus
+Follow thijs_dortus Follow Following thijs_dortus Following
+Add To Collection Collection

@@ -1,0 +1,71 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://dortus.com/tools/split/
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Free STL Splitter: cut an STL to fit your printer · Dortus
+meta description: Split an STL, 3MF or OBJ that is too big for your 3D printer into numbered parts, with pin holes where they fit. Free, in your browser, nothing uploaded.
+og:title: Free STL Splitter: cut an STL to fit your printer
+og:description: Split an STL, 3MF or OBJ that is too big for your 3D printer into numbered parts, with pin holes where they fit. Free, in your browser, nothing uploaded.
+
+Skip to content
+Dortus
+Click Cuts guide
+Split a model ↓
+Free · in your browser · pins included · no Blender needed
+Free STL Splitter: split an STL online to fit your printer bed
+Drop in an STL, 3MF or OBJ, pick your printer and click Split. Free, and your file never leaves your computer.
+Printer already filled in: Bambu Lab A1 · A1 mini · P1S · Prusa MK4 · Core One · Creality Ender 3 · K1 . Or pick yours from the list below.
+Split your model
+1. Your model (STL, 3MF or OBJ, in mm)
+Drop an STL, 3MF or OBJ here
+or click to choose a file
+No model yet. Try the example sword (1030 mm)
+2. Your printer
+X (mm)
+Y (mm)
+Z (mm)
+Size (%)
+Clearance (mm)
+Split to fit
+Split Pro locked engraved joint numbers, magnet holes, parts laid flat . $19 once
+Holes for disc magnets instead of pins (two per cut where they fit, so parts cannot turn)
+Magnet diameter (mm)
+Magnet height (mm)
+Engrave matching numbers on both cut faces of every joint (like 2-3), so you know which part goes where
+Lay every part on its biggest flat face, ready to print
+Get Split Pro, $19 once
+I have a license key
+Unlock
+Split Pro is on in this browser. Remove key
+Your parts show up here, each in its own color.
+Drag to turn, scroll or pinch to zoom.
+Download all parts (.zip) One 3MF for your slicer
+Only in Click Cuts for Blender
+These are in Click Cuts, our add-on for Blender. Pick one to see how it works there.
+Part numbers engraved on every cut face In Click Cuts for Blender
+Holes for disc magnets In Click Cuts for Blender
+Parts laid flat on a cut face In Click Cuts for Blender
+How it splits
+Too big for your printer? Drop in an STL, 3MF or OBJ, pick your printer and click Split. You get numbered parts that fit your bed, with pin holes on both sides of each cut that has room for one, the pins to print, and one 3MF with everything for your slicer. Your file never leaves your computer: all the cutting happens in this page.
+It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes (4 or 3 mm on small faces) with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. A face too thin for a 3 mm pin gets none: the page tells you, and you glue that cut flat. The pins are in the zip as their own STL.
+The parts are numbered in build order: piece_01 is the lowest part, and where pins join the parts, every next number fits onto a part you already have. The numbers show in the 3D view, in the file names and in the 3MF, and README.txt lists which pieces each part joins and with how many pins.
+A 3MF from Bambu Studio, PrusaSlicer or OrcaSlicer works too: the tool reads every object in it, in the place your slicer put it, and splits them together. Colors and print settings in the 3MF are not kept.
+Every printer is different, so print a small test first and check that a pin slides into a hole. Too tight? Split again with a larger clearance.
+Want more control?
+Click Cuts for Blender does this and more: part numbers engraved on every cut face, holes for disc magnets, your own cut lines, parts laid flat for printing, closing models with holes, and a fit test block for your printer.
+Click Cuts for Blender Read the guide
+Questions
+How do I open the parts in Bambu Studio, PrusaSlicer or Cura?
+Unzip the download. In Bambu Studio or PrusaSlicer, drag all the piece files and the pins file onto the plate (or use File, Import). In Cura, use File, Open File(s) and select them all. Every part comes standing on the bed, turned 90 degrees where that helped it fit. If the parts overlap on the plate, press Arrange (A in Bambu Studio and PrusaSlicer, Ctrl+R in Cura) or give big parts a plate of their own. To print a part on its cut face, use Lay on face in Bambu Studio or Place on face in PrusaSlicer (key F).
+Does my file stay on my computer?
+Yes. The page loads the cutting engine (Manifold) once, and then all the cutting happens in your browser. Your STL is not uploaded anywhere, and the parts are made on your computer.
+Which clearance should I pick?
+Clearance is the gap between a pin and its hole. 0.20 mm is the starting value. Every printer and filament is a little different, so print one pin and two small parts first and check the fit. Pin too tight? Split again with a larger clearance, for example 0.25 or 0.30 mm. Too loose? Go smaller. Want to know before you split? Print the small test block from the free pin maker : it has holes at three clearances, and one click brings the one that fits back here.
+What pins does it make?
+5 mm pins (4 or 3 mm on small cut faces), 12 mm long. The holes are 6.3 mm deep on both sides of a cut, with at least 1.2 mm of wall around them. A face with room for only one pin gets a D-pin with one flat side, so the part cannot spin. The pins are in the zip as their own STL, sorted by size.
+My model shows up tiny. What now?
+The tool reads STL files in millimeters. A model made in meters looks a thousand times too small: set Size to 100000 % and it is back to full size. You can also use Size to scale a model up or down before you split it.
+Is it really free?
+Yes. No account, no sign up, no watermark on the parts.
+Can I choose where it cuts, or add magnets?
+The free tool cuts straight across the longest side. Split Pro ($19 once) adds holes for disc magnets in this tool, two per cut where they fit, engraves matching numbers on both cut faces of every joint, and can lay every part on its biggest flat face. To draw your own cut lines, use Click Cuts for Blender.
+Made by Dortus . Geometry by Manifold . Example sword by Dortus, CC BY 4.0.

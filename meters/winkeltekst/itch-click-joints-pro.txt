@@ -1,0 +1,11 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://thijs-dortus.itch.io/click-joints-pro
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Click Joints Pro: Ball Joints and Hinges for Poseable 3D Print Figures (Blender Add-on) by thijs_dortus
+meta description: Blender add-on: one button reads your rig and gives your figure ball joints and hinges with end stops to 3D print
+og:title: 
+og:description: Blender add-on: one button reads your rig and gives your figure ball joints and hinges with end stops to 3D print
+
+View all by thijs_dortus thijs_dortus
+Follow thijs_dortus Follow Following thijs_dortus Following
+Add To Collection Collection

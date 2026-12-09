@@ -1,0 +1,9 @@
+# GEZIEN met curl 2026-12-09 02:53 NL, https://duinhouwer8.gumroad.com/l/split-pro
+# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
+
+titel: Split Pro: STL Splitter Online with Magnet Holes (Split STL into Parts in Your Browser)
+meta description: Your model is too big for your printer. The free STL splitter on dortus.com/tools/split/ cuts it into parts that fit your bed, with pin holes. Split Pro adds...
+og:title: Split Pro: STL Splitter Online with Magnet Holes (Split STL into Parts in Your Browser)
+og:description: Your model is too big for your printer. The free STL splitter on dortus.com/tools/split/ cuts it into parts that fit your bed, with pin holes. Split Pro adds...
+
+
