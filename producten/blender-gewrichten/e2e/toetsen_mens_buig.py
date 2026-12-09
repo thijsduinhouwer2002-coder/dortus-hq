@@ -5,7 +5,7 @@ Gemeten 9 dec (Blender 4.2.23, Pro 1.2.19): geweigerd met "Tight: too little lim
 further from the end", ook gespiegeld (de stralen langs -Z verlaten de arm na 8,5 tot 12,8 mm). Met 1.2.20
 (lidas uit de vorm): geplaatst, 0 tot 135 graden.
 Eisen: (a) FINISHED; (b) twee gesloten delen; (c) bereik minstens 130 graden; (d) de melding zegt dat de lidas
-uit de vorm komt; (e) de lidas van de delen ligt binnen 35 graden van de looprichting van de arm door de elleboog
+uit de vorm komt; (e) de lidas van de delen ligt binnen 15 graden (keuring 9 dec, kan 5; gemeten 0,1) van de looprichting van de arm door de elleboog
 (richting bovenarm plus richting onderarm).
 Gebruik: blender -b --factory-startup --python e2e/toetsen_mens_buig.py -- <betaalde zip> <base.obj>
 Uitslag: regels [cj-mens-buig], laatste regel "KLAAR n FOUT"."""
@@ -85,7 +85,7 @@ def main():
     check(buig.MELDING in (a.get("cj_melding") or ""), f"melding: {a.get('cj_melding')}")
     L = Vector(a["cj_as"])
     afw = math.degrees(min(L.angle(bis), L.angle(-bis)))
-    check(afw < 35, f"lidas {afw:.1f} graden van de looprichting van de arm (bovenarm plus onderarm)")
+    check(afw < 15, f"lidas {afw:.1f} graden van de looprichting van de arm (bovenarm plus onderarm)")
 
 
 main()
