@@ -1,1 +1,11 @@
-{"workflow": "meters.yml", "invoer": {}, "van": "kapitein Vindbaarheid (cloud)", "waarom": "eerste zoekplek na plaatsen kans 1 tot 3 (9 dec 00:02 en 00:47) en eerste winkeltekst-meting; de cloud zelf heeft geen netwerk naar de winkels"}
+{
+  "workflow": "meters.yml",
+  "invoer": {},
+  "van": "kapitein Vindbaarheid (cloud)",
+  "waarom": "eerste zoekplek na plaatsen kans 1 tot 3 (9 dec 00:02 en 00:47) en eerste winkeltekst-meting; de cloud zelf heeft geen netwerk naar de winkels",
+  "uitslag": {
+    "run_id": 48205319004,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48205319004",
+    "gestart": "2026-12-09T01:29:54Z"
+  }
+}
