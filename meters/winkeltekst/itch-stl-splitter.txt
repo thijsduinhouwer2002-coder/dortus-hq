@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/stl-splitter
+# GEZIEN met curl 2026-12-09 20:29 NL, https://thijs-dortus.itch.io/stl-splitter
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Free STL Splitter: Split an STL Online to Fit Your 3D Printer Bed by thijs_dortus
@@ -26,7 +26,7 @@ Every printer is different: print a pin and two small parts first and check the 
 Want your own cut lines in Blender? That is Click Cuts .
 More information
 Published
-3 hours ago
+18 hours ago
 Status
 Released
 Category

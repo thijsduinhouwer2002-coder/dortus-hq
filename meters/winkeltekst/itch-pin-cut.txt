@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/pin-cut
+# GEZIEN met curl 2026-12-09 20:29 NL, https://thijs-dortus.itch.io/pin-cut
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Pin Cut: Split Model for 3D Printing with Pins and STL Export (Free Blender Add-on) by thijs_dortus
@@ -24,7 +24,7 @@ Free and open source (GPL-3.0-or-later).
 Need many cuts that all fit your printer bed, with part numbers and thin-wall pins? Click Cuts: thijs-dortus.itch.io/click-cuts
 More information
 Published
-3 hours ago
+19 hours ago
 Status
 Released
 Category

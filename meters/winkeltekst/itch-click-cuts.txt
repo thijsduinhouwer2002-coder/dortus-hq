@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/click-cuts
+# GEZIEN met curl 2026-12-09 20:29 NL, https://thijs-dortus.itch.io/click-cuts
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Cuts: STL Splitter, Split Models for 3D Printing to Fit Your Bed (Blender Add-on) by thijs_dortus
@@ -50,9 +50,9 @@ Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしてい
 質問・不具合：thijs@dortus.com（英語で対応します）、またはこのページにコメントしてください。
 More information
 Updated
-3 hours ago
+19 hours ago
 Published
-4 days ago
+5 days ago
 Status
 Released
 Category

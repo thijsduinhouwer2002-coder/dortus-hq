@@ -1,17 +1,17 @@
 # Meters: stand van 2026-12-09
 
-Gemeten wo 9 dec 2026, 04:34 NL door `meters/meet.py` (workflow Meters, elke dag 06:30 NL). Verschil tegen 2026-12-08. Uitleg per regel: `meters/LEESMIJ.md`.
+Gemeten wo 9 dec 2026, 20:19 NL door `meters/meet.py` (workflow Meters, elke dag 06:30 NL). Verschil tegen 2026-12-08. Uitleg per regel: `meters/LEESMIJ.md`.
 
 | Meter | Nu | Sinds vorige meting |
 |---|---|---|
 | Betaalde verkopen, alle winkels | 3 | 0 |
 | Omzet bruto USD, alle winkels | 38.22 | 0 |
 | Betaalde producten gratis weggegeven (codes, Gumroad) | 5 | 0 |
-| Blender gratis downloads | 792 | +5 |
+| Blender gratis downloads | 813 | +26 |
 | Printables downloads, alle modellen | 23 | +1 |
 | Beoordelingen, alle winkels | 1 | 0 |
-| BOOTH verlanglijst (hartjes), alle items | 6 | 0 |
-| itch.io 'blender joints', plek | niet in top 0 | was niet in top 54 |
+| BOOTH verlanglijst (hartjes), alle items | 9 | +3 |
+| itch.io 'blender joints', plek | 1 | was niet in top 54 |
 | Printables 'dummy 13', plek | niet in top 100 | 0 |
 | Blender Extensions 'ball joint', plek | 1 | 0 |
 
@@ -19,90 +19,90 @@ Gemeten wo 9 dec 2026, 04:34 NL door `meters/meet.py` (workflow Meters, elke dag
 
 | Wat | Waarde | Verschil | Gemeten | Label | Bron | Toelichting |
 |---|---|---|---|---|---|---|
-| Click Joints Pro, Gumroad betaald (totaal ooit) | 2 | 0 | 04:34 | GEZIEN | https://api.gumroad.com/v2/sales | $31.00 bruto |
-| Click Cuts, Gumroad betaald (totaal ooit) | 0 | 0 | 04:34 | GEZIEN | https://api.gumroad.com/v2/sales | $0.00 bruto |
-| Split Pro, Gumroad betaald (totaal ooit) | 0 | 0 | 04:34 | GEZIEN | https://api.gumroad.com/v2/sales | $0.00 bruto |
-| Gumroad: betaalde producten gratis weggegeven (codes) | 5 | 0 | 04:34 | GEZIEN | https://api.gumroad.com/v2/sales |  |
-| Click Joints Pro, betaald via utm_source=(geen utm) | 2 | 0 | 04:34 | GEZIEN | https://api.gumroad.com/v2/sales | $31.00 |
-| Click Joints Pro, Superhive betaald (totaal ooit) | 1 | 0 | 04:34 | GEZIEN | https://superhivemarket.com/products/click-joints-pro | $7.22 opbrengst; handmatig uit verkoopmeldingen (organisatie/meten/verkopen-superhive.csv) |
-| Click Cuts, Superhive betaald (totaal ooit) | 0 | 0 | 04:34 | GEZIEN | https://superhivemarket.com/products/click-cuts | $0.00 opbrengst; handmatig uit verkoopmeldingen (organisatie/meten/verkopen-superhive.csv) |
-| Click Joints Pro, itch.io betaald | onbekend (itch.io toont verkopen alleen ingelogd; geen ITCH_API_KEY als secret) | - | 04:34 | onbekend | https://thijs-dortus.itch.io/click-joints-pro |  |
-| Click Joints Pro, BOOTH betaald | onbekend (BOOTH heeft geen verkoop-API; alleen het hartjestal is openbaar (zie reviews)) | - | 04:34 | onbekend | https://dortus.booth.pm/items/9296907 |  |
-| Click Cuts, itch.io betaald | onbekend (itch.io toont verkopen alleen ingelogd; geen ITCH_API_KEY als secret) | - | 04:34 | onbekend | https://thijs-dortus.itch.io/click-cuts |  |
-| Click Cuts, BOOTH betaald | onbekend (BOOTH heeft geen verkoop-API; alleen het hartjestal is openbaar (zie reviews)) | - | 04:34 | onbekend | https://dortus.booth.pm/items/9304014 |  |
-| Betaald totaal ooit (Gumroad + Superhive) | 3 | 0 | 04:34 | GEZIEN | som van de regels hierboven | itch.io en BOOTH niet meegeteld (onbekend) |
-| Omzet bruto USD totaal ooit (Gumroad + Superhive) | 38.22 | 0 | 04:34 | GEZIEN | som van de regels hierboven |  |
+| Click Joints Pro, Gumroad betaald (totaal ooit) | 2 | 0 | 20:19 | GEZIEN | https://api.gumroad.com/v2/sales | $31.00 bruto |
+| Click Cuts, Gumroad betaald (totaal ooit) | 0 | 0 | 20:19 | GEZIEN | https://api.gumroad.com/v2/sales | $0.00 bruto |
+| Split Pro, Gumroad betaald (totaal ooit) | 0 | 0 | 20:19 | GEZIEN | https://api.gumroad.com/v2/sales | $0.00 bruto |
+| Gumroad: betaalde producten gratis weggegeven (codes) | 5 | 0 | 20:19 | GEZIEN | https://api.gumroad.com/v2/sales |  |
+| Click Joints Pro, betaald via utm_source=(geen utm) | 2 | 0 | 20:19 | GEZIEN | https://api.gumroad.com/v2/sales | $31.00 |
+| Click Joints Pro, Superhive betaald (totaal ooit) | 1 | 0 | 20:19 | GEZIEN | https://superhivemarket.com/products/click-joints-pro | $7.22 opbrengst; handmatig uit verkoopmeldingen (organisatie/meten/verkopen-superhive.csv) |
+| Click Cuts, Superhive betaald (totaal ooit) | 0 | 0 | 20:19 | GEZIEN | https://superhivemarket.com/products/click-cuts | $0.00 opbrengst; handmatig uit verkoopmeldingen (organisatie/meten/verkopen-superhive.csv) |
+| Click Joints Pro, itch.io betaald | onbekend (itch.io toont verkopen alleen ingelogd; geen ITCH_API_KEY als secret) | - | 20:19 | onbekend | https://thijs-dortus.itch.io/click-joints-pro |  |
+| Click Joints Pro, BOOTH betaald | onbekend (BOOTH heeft geen verkoop-API; alleen het hartjestal is openbaar (zie reviews)) | - | 20:19 | onbekend | https://dortus.booth.pm/items/9296907 |  |
+| Click Cuts, itch.io betaald | onbekend (itch.io toont verkopen alleen ingelogd; geen ITCH_API_KEY als secret) | - | 20:19 | onbekend | https://thijs-dortus.itch.io/click-cuts |  |
+| Click Cuts, BOOTH betaald | onbekend (BOOTH heeft geen verkoop-API; alleen het hartjestal is openbaar (zie reviews)) | - | 20:19 | onbekend | https://dortus.booth.pm/items/9304014 |  |
+| Betaald totaal ooit (Gumroad + Superhive) | 3 | 0 | 20:19 | GEZIEN | som van de regels hierboven | itch.io en BOOTH niet meegeteld (onbekend) |
+| Omzet bruto USD totaal ooit (Gumroad + Superhive) | 38.22 | 0 | 20:19 | GEZIEN | som van de regels hierboven |  |
 
 ## 2. Plek in de winkels op zoekwoorden
 
 | Wat | Waarde | Verschil | Gemeten | Label | Bron | Toelichting |
 |---|---|---|---|---|---|---|
-| itch.io 'blender joints' | niet in top 0 | was niet in top 54 | 04:34 | GEZIEN | https://itch.io/search?q=blender+joints |  |
-| itch.io 'ball joint blender' | niet in top 0 | was 1 | 04:34 | GEZIEN | https://itch.io/search?q=ball+joint+blender |  |
-| itch.io 'stl splitter' | niet in top 0 | was niet in top 54 | 04:34 | GEZIEN | https://itch.io/search?q=stl+splitter |  |
-| itch.io 'split stl' | niet in top 0 | was niet in top 54 | 04:34 | GEZIEN | https://itch.io/search?q=split+stl |  |
-| itch.io 'split model 3d print' | niet in top 0 | was 3 | 04:34 | GEZIEN | https://itch.io/search?q=split+model+3d+print |  |
-| Printables 'dummy 13' | niet in top 100 | 0 | 04:34 | GEZIEN | https://www.printables.com/search/models?q=dummy+13 | 2777 uitslagen |
-| Printables 'dummy 13 grip' | 4 | +3 (slechter) | 04:34 | GEZIEN | https://www.printables.com/search/models?q=dummy+13+grip | model 1939601, 7 uitslagen; van 7 bekeken |
-| Printables 'articulated figure' | niet in top 100 | 0 | 04:34 | GEZIEN | https://www.printables.com/search/models?q=articulated+figure | 263 uitslagen |
-| Printables 'split model' | 29 | was niet in top 54 | 04:34 | GEZIEN | https://www.printables.com/search/models?q=split+model | model 1945573, 56 uitslagen; van 56 bekeken |
-| Printables 'ball joint tolerance' | 2 | 0 | 04:34 | GEZIEN | https://www.printables.com/search/models?q=ball+joint+tolerance | model 1929497, 2 uitslagen; van 2 bekeken |
-| Printables 'joint tolerance' | 6 | +2 (slechter) | 04:34 | GEZIEN | https://www.printables.com/search/models?q=joint+tolerance | model 1929497, 9 uitslagen; van 9 bekeken |
-| Printables 'clearance test' | 60 | -1 (beter) | 04:34 | GEZIEN | https://www.printables.com/search/models?q=clearance+test | model 1929497, 73 uitslagen; van 73 bekeken |
-| Printables 'vroid' | 1 | 0 | 04:34 | GEZIEN | https://www.printables.com/search/models?q=vroid | model 1944474, 439 uitslagen; van 100 bekeken |
-| Gumroad Discover 'ball joint blender' | niet in top 14 | 0 | 04:34 | GEZIEN | https://gumroad.com/discover?query=ball%20joint%20blender |  |
-| Gumroad Discover 'articulated figure' | niet in top 86 | 0 | 04:34 | GEZIEN | https://gumroad.com/discover?query=articulated%20figure |  |
-| Gumroad Discover 'stl splitter' | niet in top 2 | 0 | 04:34 | GEZIEN | https://gumroad.com/discover?query=stl%20splitter |  |
-| Gumroad Discover 'split stl' | niet in top 90 | 0 | 04:35 | GEZIEN | https://gumroad.com/discover?query=split%20stl |  |
-| Gumroad Discover 'vroid figure' | niet in top 90 | 0 | 04:35 | GEZIEN | https://gumroad.com/discover?query=vroid%20figure |  |
-| Blender 'ball joint' | 1 | 0 | 04:35 | GEZIEN | https://extensions.blender.org/search/?q=ball+joint | click-joints; van 1 bekeken |
-| Blender '3d print' | 14 | 0 | 04:35 | GEZIEN | https://extensions.blender.org/search/?q=3d+print | click-joints; van 16 bekeken |
-| Blender 'joints' | 1 | 0 | 04:35 | GEZIEN | https://extensions.blender.org/search/?q=joints | click-joints; van 16 bekeken |
-| Blender 'split' | niet in top 16 | 0 | 04:35 | GEZIEN | https://extensions.blender.org/search/?q=split |  |
+| itch.io 'blender joints' | 1 | was niet in top 54 | 20:19 | GEZIEN | https://itch.io/search?q=blender+joints | click-joints; van 54 bekeken |
+| itch.io 'ball joint blender' | 1 | 0 | 20:19 | GEZIEN | https://itch.io/search?q=ball+joint+blender | click-joints; van 54 bekeken |
+| itch.io 'stl splitter' | niet in top 0 | was niet in top 54 | 20:19 | GEZIEN | https://itch.io/search?q=stl+splitter |  |
+| itch.io 'split stl' | 1 | was niet in top 54 | 20:19 | GEZIEN | https://itch.io/search?q=split+stl | stl-splitter; van 54 bekeken |
+| itch.io 'split model 3d print' | niet in top 0 | was 3 | 20:19 | GEZIEN | https://itch.io/search?q=split+model+3d+print |  |
+| Printables 'dummy 13' | niet in top 100 | 0 | 20:19 | GEZIEN | https://www.printables.com/search/models?q=dummy+13 | 2779 uitslagen |
+| Printables 'dummy 13 grip' | 4 | +3 (slechter) | 20:19 | GEZIEN | https://www.printables.com/search/models?q=dummy+13+grip | model 1939601, 7 uitslagen; van 7 bekeken |
+| Printables 'articulated figure' | niet in top 100 | 0 | 20:19 | GEZIEN | https://www.printables.com/search/models?q=articulated+figure | 263 uitslagen |
+| Printables 'split model' | 29 | was niet in top 54 | 20:19 | GEZIEN | https://www.printables.com/search/models?q=split+model | model 1945573, 56 uitslagen; van 56 bekeken |
+| Printables 'ball joint tolerance' | 2 | 0 | 20:19 | GEZIEN | https://www.printables.com/search/models?q=ball+joint+tolerance | model 1929497, 2 uitslagen; van 2 bekeken |
+| Printables 'joint tolerance' | 6 | +2 (slechter) | 20:19 | GEZIEN | https://www.printables.com/search/models?q=joint+tolerance | model 1929497, 9 uitslagen; van 9 bekeken |
+| Printables 'clearance test' | 60 | -1 (beter) | 20:19 | GEZIEN | https://www.printables.com/search/models?q=clearance+test | model 1929497, 73 uitslagen; van 73 bekeken |
+| Printables 'vroid' | 1 | 0 | 20:19 | GEZIEN | https://www.printables.com/search/models?q=vroid | model 1944474, 439 uitslagen; van 100 bekeken |
+| Gumroad Discover 'ball joint blender' | niet in top 14 | 0 | 20:19 | GEZIEN | https://gumroad.com/discover?query=ball%20joint%20blender |  |
+| Gumroad Discover 'articulated figure' | niet in top 86 | 0 | 20:19 | GEZIEN | https://gumroad.com/discover?query=articulated%20figure |  |
+| Gumroad Discover 'stl splitter' | niet in top 2 | 0 | 20:19 | GEZIEN | https://gumroad.com/discover?query=stl%20splitter |  |
+| Gumroad Discover 'split stl' | niet in top 90 | 0 | 20:19 | GEZIEN | https://gumroad.com/discover?query=split%20stl |  |
+| Gumroad Discover 'vroid figure' | niet in top 90 | 0 | 20:19 | GEZIEN | https://gumroad.com/discover?query=vroid%20figure |  |
+| Blender 'ball joint' | 1 | 0 | 20:19 | GEZIEN | https://extensions.blender.org/search/?q=ball+joint | click-joints; van 1 bekeken |
+| Blender '3d print' | 14 | 0 | 20:19 | GEZIEN | https://extensions.blender.org/search/?q=3d+print | click-joints; van 16 bekeken |
+| Blender 'joints' | 1 | 0 | 20:19 | GEZIEN | https://extensions.blender.org/search/?q=joints | click-joints; van 16 bekeken |
+| Blender 'split' | niet in top 16 | 0 | 20:19 | GEZIEN | https://extensions.blender.org/search/?q=split |  |
 
 ## 3. Beoordelingen en hartjes per productpagina
 
 | Wat | Waarde | Verschil | Gemeten | Label | Bron | Toelichting |
 |---|---|---|---|---|---|---|
-| Click Joints Pro, Gumroad | 0 | 0 | 04:35 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-joints-pro |  |
-| Click Cuts, Gumroad | 0 | 0 | 04:35 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-cuts |  |
-| Split Pro, Gumroad | 0 | 0 | 04:35 | GEZIEN | https://duinhouwer8.gumroad.com/l/split-pro |  |
-| Click Joints (gratis), Gumroad | 0 | 0 | 04:35 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-joints-free |  |
-| VRoid-printkit (gratis), Gumroad | 0 | 0 | 04:35 | GEZIEN | https://duinhouwer8.gumroad.com/l/free-vroid-figure |  |
-| Click Joints Pro, itch.io | 0 | 0 | 04:35 | GEZIEN | https://thijs-dortus.itch.io/click-joints-pro |  |
-| Click Cuts, itch.io | 0 | 0 | 04:35 | GEZIEN | https://thijs-dortus.itch.io/click-cuts |  |
-| Click Joints (gratis), itch.io | 0 | 0 | 04:35 | GEZIEN | https://thijs-dortus.itch.io/click-joints |  |
-| Click Joints Pro, Superhive | 0 | 0 | 04:35 | GEZIEN | https://superhivemarket.com/products/click-joints-pro | verkoopklasse niet getoond (onder 10) |
-| Click Cuts, Superhive | onbekend (pagina niet leesbaar (403); Superhive weigert soms verkeer) | - | 04:35 | onbekend | https://superhivemarket.com/products/click-cuts |  |
-| Click Joints Pro, BOOTH hartjes | 0 | 0 | 04:35 | GEZIEN | https://dortus.booth.pm/items/9296907 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
-| Click Cuts, BOOTH hartjes | 1 | 0 | 04:35 | GEZIEN | https://dortus.booth.pm/items/9304014 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
-| Click Joints (gratis), BOOTH hartjes | 2 | 0 | 04:35 | GEZIEN | https://dortus.booth.pm/items/9296940 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
-| VRoid-voorbeeldfiguur (gratis), BOOTH hartjes | 3 | 0 | 04:35 | GEZIEN | https://dortus.booth.pm/items/9318023 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
-| BOOTH hartjes, alle items | 6 | 0 | 04:35 | GEZIEN | som hierboven |  |
-| Click Joints (gratis), Blender Extensions | 0 | 0 | 04:35 | GEZIEN | https://extensions.blender.org/add-ons/click-joints/reviews/ |  |
-| Printables, beoordelingen alle modellen | 1 | 0 | 04:35 | GEZIEN | https://www.printables.com/@ThijsDortus_5743372/models |  |
-| Beoordelingen samen (Gumroad, itch.io, Superhive, Blender, Printables) | 1 | 0 | 04:35 | GEZIEN | som van de regels hierboven |  |
+| Click Joints Pro, Gumroad | 0 | 0 | 20:19 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-joints-pro |  |
+| Click Cuts, Gumroad | 0 | 0 | 20:19 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-cuts |  |
+| Split Pro, Gumroad | 0 | 0 | 20:19 | GEZIEN | https://duinhouwer8.gumroad.com/l/split-pro |  |
+| Click Joints (gratis), Gumroad | 0 | 0 | 20:19 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-joints-free |  |
+| VRoid-printkit (gratis), Gumroad | 0 | 0 | 20:19 | GEZIEN | https://duinhouwer8.gumroad.com/l/free-vroid-figure |  |
+| Click Joints Pro, itch.io | 0 | 0 | 20:19 | GEZIEN | https://thijs-dortus.itch.io/click-joints-pro |  |
+| Click Cuts, itch.io | 0 | 0 | 20:19 | GEZIEN | https://thijs-dortus.itch.io/click-cuts |  |
+| Click Joints (gratis), itch.io | 0 | 0 | 20:19 | GEZIEN | https://thijs-dortus.itch.io/click-joints |  |
+| Click Joints Pro, Superhive | 0 | 0 | 20:19 | GEZIEN | https://superhivemarket.com/products/click-joints-pro | verkoopklasse niet getoond (onder 10) |
+| Click Cuts, Superhive | 0 | - | 20:19 | GEZIEN | https://superhivemarket.com/products/click-cuts | verkoopklasse niet getoond (onder 10) |
+| Click Joints Pro, BOOTH hartjes | 1 | +1 | 20:19 | GEZIEN | https://dortus.booth.pm/items/9296907 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
+| Click Cuts, BOOTH hartjes | 2 | +1 | 20:19 | GEZIEN | https://dortus.booth.pm/items/9304014 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
+| Click Joints (gratis), BOOTH hartjes | 2 | 0 | 20:19 | GEZIEN | https://dortus.booth.pm/items/9296940 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
+| VRoid-voorbeeldfiguur (gratis), BOOTH hartjes | 4 | +1 | 20:19 | GEZIEN | https://dortus.booth.pm/items/9318023 | BOOTH heeft geen beoordelingen; hartjes = verlanglijst |
+| BOOTH hartjes, alle items | 9 | +3 | 20:19 | GEZIEN | som hierboven |  |
+| Click Joints (gratis), Blender Extensions | 0 | 0 | 20:19 | GEZIEN | https://extensions.blender.org/add-ons/click-joints/reviews/ |  |
+| Printables, beoordelingen alle modellen | 1 | 0 | 20:19 | GEZIEN | https://www.printables.com/@ThijsDortus_5743372/models |  |
+| Beoordelingen samen (Gumroad, itch.io, Superhive, Blender, Printables) | 1 | 0 | 20:19 | GEZIEN | som van de regels hierboven |  |
 
 ## 4. Gratis downloads
 
 | Wat | Waarde | Verschil | Gemeten | Label | Bron | Toelichting |
 |---|---|---|---|---|---|---|
-| Click Joints (gratis), Blender Extensions | 792 | +5 | 04:35 | GEZIEN | https://extensions.blender.org/add-ons/click-joints/ |  |
-| Click Cuts Lite (gratis), Blender Extensions | onbekend (pagina niet leesbaar (404); nog niet goedgekeurd?) | - | 04:35 | onbekend | https://extensions.blender.org/add-ons/click-cuts-lite/ |  |
-| Printables: Cosplay Sword Split Model, 1030 mm, Fits a 256 mm Bed, with  | 1 | 0 | 04:35 | GEZIEN | https://www.printables.com/model/1945573 |  |
-| Printables: Articulated Anime Figure from a VRoid Sample Avatar, Poseabl | 4 | 0 | 04:35 | GEZIEN | https://www.printables.com/model/1944474 |  |
-| Printables: Dummy 13 Tighter Joints for Loose Knees, Elbows, Hips and An | 12 | +1 | 04:35 | GEZIEN | https://www.printables.com/model/1939601 |  |
-| Printables: Pin Tolerance Test for Split Models: 5 mm Dowel Pin, 0.15 to | 1 | 0 | 04:35 | GEZIEN | https://www.printables.com/model/1934261 |  |
-| Printables: Click Joints: Free Blender Add-on for Ball Joints in Articul | 2 | 0 | 04:35 | GEZIEN | https://www.printables.com/model/1931596 |  |
-| Printables: Ball Joint Clearance and Tolerance Test for Poseable Figures | 3 | 0 | 04:35 | GEZIEN | https://www.printables.com/model/1929497 |  |
-| Printables, alle 6 modellen samen | 23 | +1 | 04:35 | GEZIEN | https://www.printables.com/@ThijsDortus_5743372/models |  |
-| Click Joints (gratis), Gumroad | 0 | 0 | 04:35 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-joints-free |  |
-| VRoid-printkit (gratis), Gumroad | 0 | 0 | 04:35 | GEZIEN | https://duinhouwer8.gumroad.com/l/free-vroid-figure |  |
+| Click Joints (gratis), Blender Extensions | 813 | +26 | 20:19 | GEZIEN | https://extensions.blender.org/add-ons/click-joints/ |  |
+| Click Cuts Lite (gratis), Blender Extensions | onbekend (pagina niet leesbaar (404); nog niet goedgekeurd?) | - | 20:19 | onbekend | https://extensions.blender.org/add-ons/click-cuts-lite/ |  |
+| Printables: Cosplay Sword Split Model, 1030 mm, Fits a 256 mm Bed, with  | 1 | 0 | 20:19 | GEZIEN | https://www.printables.com/model/1945573 |  |
+| Printables: Articulated Anime Figure from a VRoid Sample Avatar, Poseabl | 4 | 0 | 20:19 | GEZIEN | https://www.printables.com/model/1944474 |  |
+| Printables: Dummy 13 Tighter Joints for Loose Knees, Elbows, Hips and An | 12 | +1 | 20:19 | GEZIEN | https://www.printables.com/model/1939601 |  |
+| Printables: Pin Tolerance Test for Split Models: 5 mm Dowel Pin, 0.15 to | 1 | 0 | 20:19 | GEZIEN | https://www.printables.com/model/1934261 |  |
+| Printables: Click Joints: Free Blender Add-on for Ball Joints in Articul | 2 | 0 | 20:19 | GEZIEN | https://www.printables.com/model/1931596 |  |
+| Printables: Ball Joint Clearance and Tolerance Test for Poseable Figures | 3 | 0 | 20:19 | GEZIEN | https://www.printables.com/model/1929497 |  |
+| Printables, alle 6 modellen samen | 23 | +1 | 20:19 | GEZIEN | https://www.printables.com/@ThijsDortus_5743372/models |  |
+| Click Joints (gratis), Gumroad | 0 | 0 | 20:19 | GEZIEN | https://duinhouwer8.gumroad.com/l/click-joints-free |  |
+| VRoid-printkit (gratis), Gumroad | 0 | 0 | 20:19 | GEZIEN | https://duinhouwer8.gumroad.com/l/free-vroid-figure |  |
 
 ## 5. Steam
 
 | Wat | Waarde | Verschil | Gemeten | Label | Bron | Toelichting |
 |---|---|---|---|---|---|---|
-| Hats of the Fallen, verlanglijsten | onbekend (handmatig: nog geen openbare Steam-pagina, en verlanglijsten kan alleen met STEAM_FINANCIAL_API_KEY (Financial API Group, ontbreekt)) | - | 04:35 | onbekend | https://partner.steamgames.com/ |  |
+| Hats of the Fallen, verlanglijsten | onbekend (handmatig: nog geen openbare Steam-pagina, en verlanglijsten kan alleen met STEAM_FINANCIAL_API_KEY (Financial API Group, ontbreekt)) | - | 20:19 | onbekend | https://partner.steamgames.com/ |  |
 
 Plek: 1 is bovenaan; lager is beter. GEZIEN = op het meetmoment zelf met curl gezien op de bron. onbekend = kon niet zonder sleutel of de pagina weigerde; de reden staat erbij.

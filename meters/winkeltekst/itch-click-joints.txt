@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 04:45 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2026-12-09 20:29 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
@@ -35,9 +35,9 @@ Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issu
 GPL-3.0-or-later. Made by Dortus.
 More information
 Updated
-5 hours ago
+21 hours ago
 Published
-5 days ago
+6 days ago
 Status
 Released
 Category
