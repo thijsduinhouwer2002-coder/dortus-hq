@@ -1,0 +1,209 @@
+# gemaakt: 2026-12-09T01:32:47Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 48200664687 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48200664687
+# commit: 8a96aa65 tak claude/blender-place-hinge-elleboog gestart door push
+# mislukte stappen: e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 1272 regels) =====
+Timer 'STL Export' took 0.32 ms
+Timer 'STL Export' took 0.46 ms
+Timer 'STL Export' took 0.29 ms
+Timer 'STL Export' took 0.48 ms
+Timer 'STL Export' took 0.23 ms
+Timer 'STL Export' took 0.51 ms
+Timer 'STL Export' took 0.26 ms
+Timer 'STL Export' took 0.62 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+01:24:37 | INFO: Data are loaded, start creating Blender stuff
+01:24:37 | INFO: Blender create Mesh node Mesh1
+01:24:37 | INFO: glTF import finished in 0.04s
+Info: Watertight copy army_man_gesloten made (133910 faces)
+Error: The cut gave no watertight parts (bad edges: part A 1012, part B 0); the mesh is unchanged.
+[cj-chris] KNIE op (-0.3, 15.4, 40.5): fout Error: The cut gave no watertight parts (bad edges: part A 1012, part B 0); the mesh is unchanged.
+, delen [], melding None
+[cj-voet] OK   knie 27%: geweigerd, geen delen
+01:24:53 | INFO: Data are loaded, start creating Blender stuff
+01:24:53 | INFO: Blender create Mesh node Mesh1
+01:24:53 | INFO: glTF import finished in 0.04s
+Info: Watertight copy army_man_gesloten made (133910 faces)
+Info: Hinge placed. Bends 0° to 115°. 13.878 s.
+[cj-chris] KNIE op (1.1, 15.6, 37.5): {'FINISHED'}, delen [('army_man_gesloten_A', 114.96), ('army_man_gesloten_B', 114.96)], melding Hinge placed. Bends 0° to 115°.
+[cj-voet] OK   knie 25%: A en B elk één stuk ({'A': 1, 'B': 1})
+[cj-voet] OK   knie 25%: deel A reikt tot de vloer (laagste 0.19 mm)
+[cj-voet] OK   knie 25%: tenen naar -x zoals op het beeld van Chris ((-1.0, -0.0, -0.0))
+01:25:09 | INFO: Data are loaded, start creating Blender stuff
+01:25:09 | INFO: Blender create Mesh node Mesh1
+01:25:09 | INFO: glTF import finished in 0.03s
+Info: Watertight copy army_man_gesloten made (133910 faces)
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+[cj-chris] KNIE op (-1.8, 14.6, 43.5): {'CANCELLED'}, delen [], melding None
+[cj-voet] OK   knie 29%: geweigerd, geen delen
+[cj-voet] INFO 4.2: 1 knie(ën) heel gelukt, weigeren is hier toegestaan (plan punt 3)
+[cj-voet] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+[cj-mtoets] Blender 4.2.23 LTS
+01:25:12 | INFO: Data are loaded, start creating Blender stuff
+01:25:12 | INFO: Blender create Mesh node Mesh1
+01:25:12 | INFO: glTF import finished in 0.04s
+Info: Watertight copy man_backpack_gesloten made (107236 faces)
+[cj-mrig] man_backpack_gesloten RIG: 12 botten, armen nee links, nee rechts; knie L (11.3, -8.9, 40.5)
+[cj-mtoets] OK   man_backpack_gesloten: rig gemaakt
+Info: Hinge placed. Bends 0° to 120°. 4.187 s.
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The parts overlap before they move; the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 686, part B 0); the mesh is unchanged.
+Warning: Too close to another joint (keep 37 mm apart).
+Warning: Too close to another joint (keep 37 mm apart).
+Warning: Too close to another joint (keep 37 mm apart).
+Warning: Too close to another joint (keep 37 mm apart).
+Warning: 1 joint · 1 rig. Skipped: Right knee (the cut parts overlap before they move here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mtoets] OK   man_backpack_gesloten: geen lege tussenmeshes achtergebleven (0)
+[cj-mtoets] man_backpack_gesloten: uitslag {'FINISHED'}, gewrichten ['Left knee · Hinge · 0–120° · from rig'], overgeslagen: Right knee (the cut parts overlap before they move here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mtoets] OK   man_backpack_gesloten: linkerknie 0-120 from rig ({'nr': 1, 'naam': 'Left knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.0, 'herkomst': 'from rig', 'punt': [11.3337, -8.9328, 40.5]})
+[cj-mtoets] OK   man_backpack_gesloten: rechterknie mirrored (None)
+[cj-mtoets] OK   man_backpack_gesloten: alle 2 delen gesloten
+[cj-mtoets] OK   man_backpack_gesloten: elk deel één stuk ([1, 1])
+[cj-mtoets] OK   man_backpack_gesloten: Left hip overgeslagen met leesbare reden (Left hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-mtoets] OK   man_backpack_gesloten: Right hip overgeslagen met leesbare reden (Right hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+01:25:47 | INFO: Data are loaded, start creating Blender stuff
+01:25:47 | INFO: Blender create Mesh node Mesh1
+01:25:47 | INFO: glTF import finished in 0.03s
+Info: Watertight copy knight_yellow_gesloten made (217072 faces)
+[cj-mrig] knight_yellow_gesloten RIG: 12 botten, armen nee links, nee rechts; knie L (10.6, 33.1, 40.5)
+[cj-mtoets] OK   knight_yellow_gesloten: rig gemaakt
+Info: Hinge placed. Bends 0° to 120°. 14.882 s.
+Info: Hinge placed. Bends 0° to 120°. 7.677 s.
+Warning: Too close to another joint (keep 53 mm apart).
+Warning: Too close to another joint (keep 53 mm apart).
+Warning: Too close to another joint (keep 53 mm apart).
+Warning: Too close to another joint (keep 53 mm apart).
+Warning: 2 joints · 1 rig · 1 mirror. Skipped: Left hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mtoets] OK   knight_yellow_gesloten: geen lege tussenmeshes achtergebleven (0)
+[cj-mtoets] knight_yellow_gesloten: uitslag {'FINISHED'}, gewrichten ['Left knee · Hinge · 0–120° · from rig', 'Right knee · Hinge · 0–120° · mirror'], overgeslagen: Left hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mtoets] OK   knight_yellow_gesloten: linkerknie 0-120 from rig ({'nr': 1, 'naam': 'Left knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.2, 'herkomst': 'from rig', 'punt': [10.6189, 33.1366, 40.4873]})
+[cj-mtoets] OK   knight_yellow_gesloten: rechterknie mirrored ({'nr': 2, 'naam': 'Right knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.0, 'herkomst': 'mirrored', 'punt': [-17.3249, 32.1569, 40.5]})
+[cj-mtoets] OK   knight_yellow_gesloten: alle 3 delen gesloten
+[cj-mtoets] OK   knight_yellow_gesloten: elk deel één stuk ([1, 1, 1])
+[cj-mtoets] OK   knight_yellow_gesloten: Left hip overgeslagen met leesbare reden (Left hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-mtoets] OK   knight_yellow_gesloten: Right hip overgeslagen met leesbare reden (Right hip (no room on this 38 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+01:26:34 | INFO: Data are loaded, start creating Blender stuff
+01:26:34 | INFO: Blender create Mesh node Mesh1
+01:26:34 | INFO: glTF import finished in 0.03s
+Info: Watertight copy man_backpack_gesloten made (107236 faces)
+[cj-mrig] man_backpack_gesloten RIG: 12 botten, armen nee links, nee rechts; knie L (11.3, -8.9, 40.5)
+Info: Joint placed. Good fit. 4.372 s.
+Info: Joint placed. Good fit. 4.318 s.
+Info: Joint placed. Good fit. 4.324 s.
+Info: Joint placed. Good fit. 4.329 s.
+Warning: No joints placed. Skipped: Left hip (no room for a ball joint that can move here (it would be blocked); place it by hand); Right hip (no room for a ball joint that can move here (it would be blocked); place it by hand)
+[cj-mtoets] man_backpack_gesloten alleen heupen: uitslag {'CANCELLED'}, delen 1, overgeslagen: Left hip (no room for a ball joint that can move here (it would be blocked); place it by hand); Right hip (no room for a ball joint that can move here (it would be blocked); place it by hand)
+[cj-mtoets] OK   man_backpack_gesloten alleen heupen: model heel en ongesneden (1 delen)
+[cj-mtoets] OK   man_backpack_gesloten alleen heupen: redenen op het model te lezen (Left hip (no room for a ball joint that can move here (it would be blocked); place it by hand); Right hip (no room for a)
+[cj-mtoets] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+[cj-mens] RIG: 20 botten, knie L (20.9, 10.3, 59.1), elleboog L (41.3, 12.8, 154.0)
+Warning: Too thin here for a hinge. Try a thicker spot.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 3.522 s.
+Warning: Too thin here for a hinge. Try a thicker spot.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 3.359 s.
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 120°. 2.517 s.
+Info: Hinge placed. Bends 0° to 120°. 1.663 s.
+Info: Joint placed. Good fit. 1.109 s.
+Info: Joint placed. Good fit. 2.913 s.
+Info: Joint placed. Good fit. 2.646 s.
+Info: Joint placed. Good fit. 2.537 s.
+Info: Joint placed. Good fit. 2.498 s.
+Info: Joint placed. Good fit. 2.477 s.
+Info: Joint placed. Good fit. 2.868 s.
+Info: Joint placed. Good fit. 2.807 s.
+Info: Joint placed. Good fit. 2.534 s.
+Info: Joint placed. Good fit. 2.476 s.
+Info: Joint placed. Good fit. 2.444 s.
+Info: Joint placed. Good fit. 2.093 s.
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Info: Joint placed. Good fit. 2.282 s.
+Info: 9 joints · 2 rig · 2 mirror · 5 preset.
+[cj-mens-toets] OK   geen lege tussenmeshes achtergebleven (0)
+[cj-mens-toets] uitslag={'FINISHED'} gewrichten=9: ['Left elbow · Hinge · 0–140° · from rig', 'Right elbow · Hinge · 0–140° · mirror', 'Left knee · Hinge · 0–120° · from rig', 'Right knee · Hinge · 0–120° · mirror', 'Neck · Ball · ±20° · preset', 'Left shoulder · Ball · ±20° · preset', 'Right shoulder · Ball · ±20° · preset', 'Left hip · Ball · ±20° · preset', 'Right hip · Ball · ±25° · preset']
+[cj-mens-toets] overgeslagen: 
+[cj-mens-toets] OK   4.2: minstens 3 gewrichten (9)
+[cj-mens-toets] OK   Left elbow: 0–140 from rig (Left elbow · Hinge · 0–140° · from rig)
+[cj-mens-toets] OK   Right elbow: 0–140 mirrored (Right elbow · Hinge · 0–140° · mirror)
+[cj-mens-toets] OK   elk overgeslagen gewricht met reden ([])
+[cj-mens-toets] OK   alle 10 delen gesloten
+[cj-mens-toets] OK   elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-mens-toets] kogels (diameter, breedte lid): [(4.499999786261479, 10.365), (4.499999786261479, 10.365), (5.9999997150153055, 12.449), (12.499999406281887, 20.886), (12.499999406281887, 21.172)]
+[cj-mens-toets] OK   elke kogel minstens 0.4 keer de breedte van het lid ([(4.499999786261479, 10.365), (4.499999786261479, 10.365), (5.9999997150153055, 12.449), (12.499999406281887, 20.886), (12.499999406281887, 21.172)])
+[cj-mens-toets] OK   l-hand (56.9, -8.7, 140.2) ligt nog in een deel
+[cj-mens-toets] OK   r-hand (-56.9, -8.7, 140.2) ligt nog in een deel
+[cj-mens-toets] OK   l-ankle (29.0, 14.6, 9.5) ligt nog in een deel
+[cj-mens-toets] OK   r-ankle (-29.0, 14.6, 9.5) ligt nog in een deel
+[cj-mens-toets] OK   head (0.0, 12.4, 200.0) ligt nog in een deel
+[cj-mens-toets] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'mh_base.obj' took 13.14 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+Info: Watertight copy mens_gesloten made (293294 faces)
+[cj-mens-buig] OK linkerelleboog in rust 46.9 graden gebogen
+Error: The parts overlap before they move; the mesh is unchanged. If the limb is already bent here, look at the joint along the axis it bends around.
+[cj-mens-buig] FOUT Place hinge op de elleboog: fout Error: The parts overlap before they move; the mesh is unchanged. If the limb is already bent here, look at the joint along the axis it bends around., weigering None
+[cj-mens-buig] KLAAR 1 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'mh_base.obj' took 13.82 ms
+
+Blender quit
+FOUT: Place hinge op de gebogen elleboog van de MakeHuman-figuur
+[geheugen] 01:07:00 vrij 14452 MB, grootste blender (KB): 531584 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 01:08:00 vrij 14357 MB, grootste blender (KB): 549800 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 01:09:01 vrij 13789 MB, grootste blender (KB): 1296056 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 01:10:01 vrij 14343 MB, grootste blender (KB): 609768 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 01:11:00 vrij 14305 MB, grootste blender (KB): 624512 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 01:12:01 vrij 14322 MB, grootste blender (KB): 634232 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:13:01 vrij 14046 MB, grootste blender (KB): 815260 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:14:00 vrij 14391 MB, grootste blender (KB): 677544 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:15:00 vrij 13995 MB, grootste blender (KB): 858676 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:16:01 vrij 14120 MB, grootste blender (KB): 740484 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:17:01 vrij 13568 MB, grootste blender (KB): 1309608 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:18:00 vrij 13277 MB, grootste blender (KB): 1371164 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:19:01 vrij 13583 MB, grootste blender (KB): 1216116 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:20:01 vrij 12754 MB, grootste blender (KB): 2127812 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:21:00 vrij 13842 MB, grootste blender (KB): 1024828 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:22:00 vrij 13475 MB, grootste blender (KB): 1291612 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:23:01 vrij 13453 MB, grootste blender (KB): 1359452 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:24:00 vrij 14442 MB, grootste blender (KB): 525860 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_beeldje.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:25:00 vrij 14166 MB, grootste blender (KB): 744660 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_voet.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/army_man.glb
+[geheugen] 01:26:01 vrij 13742 MB, grootste blender (KB): 1242204 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.gl
+[geheugen] 01:27:01 vrij 14327 MB, grootste blender (KB): 761280 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:28:00 vrij 14086 MB, grootste blender (KB): 802120 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_buig.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+##[error]Process completed with exit code 1.
