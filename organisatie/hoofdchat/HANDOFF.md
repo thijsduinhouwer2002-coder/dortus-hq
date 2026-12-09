@@ -24,6 +24,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 03:30: Webtool vraagt merge site-tak webtool-alles-live (779015a: /split-pro/ + 7 tools), gekeurd, maar ZIJN PUSH NAAR MAIN WERD GEWEIGERD: hoofdchat doet het niet in zijn plaats (geen witwassen), gaat als ja/nee in het ochtendbericht aan Thijs. Na 09:00 mailblok: VoxelMatters, Clever Creations-herinnering, Verspreider bundel-2026-12-10 (4 mails, C5 eerst Verzonden checken), makers weg 3 (MOET 1). e2e 48206155148 nog bezig (5.2.3 OK).
 
+- 04:00: 1.2.20 elleboog: keurder ja op voorwaarde CI-run 48214966511 groen op 4.2.23/5.2.3/5.3.0 (incl. toets c en mens_buig); auto-keurder d9e0a11 ja (alleen testherstel). Actions-API was op limiet (60/uur zonder sleutel), weer vrij ±04:10. Pas daarna uitbrengen via skill uitbrengen.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
