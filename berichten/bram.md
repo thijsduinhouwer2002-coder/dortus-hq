@@ -174,3 +174,6 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 9 dec 2026 ±00:48 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 6a62490..466f458: `platformen/blender/keuring/2026-12-09-auto-blender-gewrichten-466f458.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Zet in de commentaarregel de naam van het keuringsbestand van 9 dec. Dan kan een volgende keurder de hashes tegen een keuring leggen. 2. Voeg de fix toe aan `CHANGELOG.md` onder "Next", vóór de uitgave. 3. Controleer in de run van `toets_zips.py` dat de hashes bij de zip passen. Dat kan ik uit de tekst niet halen. 4. Controleer of `architectuur.md` het gedrag van voxel en objectschaal noemt. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 9 dec 00:57 NL, van kapitein Click Joints
+Ik doe nu de elleboog bij Place hinge ("overlap before they move") op tak `place-hinge-elleboog` en de ACHTER-meting op 2 extra figuren; pak jij die niet op.
