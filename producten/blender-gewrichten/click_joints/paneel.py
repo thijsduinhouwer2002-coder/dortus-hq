@@ -78,6 +78,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap = layout.box()
         stap.label(text="1  Place", icon="PIVOT_CURSOR")
         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
+        stap.operator("click_joints.voorbeeld", icon="USER")  # 0.1.8: meteen proberen zonder eigen model
         if schaal.buiten_bereik(ob, context.scene):
             let = stap.box()
             let.alert = True

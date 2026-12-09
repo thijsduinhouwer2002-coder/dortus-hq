@@ -24,6 +24,7 @@ import toetsen_melden  # noqa: E402
 import toetsen_schaal  # noqa: E402
 import toetsen_teksten  # noqa: E402
 import toetsen_uit_elkaar  # noqa: E402
+import toetsen_voorbeeld  # noqa: E402
 
 
 def main():
@@ -137,6 +138,9 @@ def main():
     # 5. Correcties van de controleur: Exact met en zonder Self Intersection, modifiers en spiegeling,
     #    kijkrichting zonder 3D-venster, en als laatste de scene in meters.
     toetsen_correcties.alles(arm)
+
+    # 0.1.8: Load sample character (meters en mm, elleboog en knie). Ruimt zelf op, eindigt in de mm-scene.
+    toetsen_voorbeeld.alles()
 
     # 0.1.4 (#593): Place joint na Shift + rechtsklik (cursor op de huid). Wist de scene, dus als laatste.
     toetsen_huid.alles()

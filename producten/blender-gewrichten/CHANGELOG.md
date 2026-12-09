@@ -5,7 +5,13 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
-## 0.1.7 (not released yet)
+## 0.1.8 (not released yet)
+
+### Added
+- "Load sample character" in step 1 adds a small watertight figure (117 mm tall) at the 3D cursor, so you can try Place joint without a model of your own: Shift + right click on an arm or leg, then click Place joint.
+- The sample character is built by the add-on itself, so there is no extra model file. Made by Dortus, same license as the add-on (GPL-3.0-or-later).
+
+## 0.1.7 (9 Dec 2026)
 
 ### Fixed
 - A character that is in real size in meters, like a Mixamo FBX of 1.65 m: Convert to mm now makes it 165 mm instead of 16.5 mm, so joints are no longer refused as "Too thin".
