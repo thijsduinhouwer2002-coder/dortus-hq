@@ -1,0 +1,613 @@
+# gemaakt: 2026-12-09T23:31:12Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 48423679052 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48423679052
+# commit: bec274f5 tak claude/blender-knie-achter0 gestart door push
+# mislukte stappen: e2e (5.2.3): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.3.0): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.2.3) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 972 regels) =====
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Info: Hinge placed. Bends 0° to 60°. 8.027 s.
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Info: Hinge placed. Bends 0° to 60°. 7.732 s.
+Info: 9 joints. 12 loose bits thinner than the voxel left out (a thin skirt or frill: give it thickness or lower the voxel to keep it).
+[cj-vroid-heup] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-heup] OK   geen deel met beide dijen (goed)
+[cj-vroid-heup]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Neck · Ball · ±20° · preset
+[cj-vroid-heup]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Left hip · Hinge · 0–60° · preset
+[cj-vroid-heup]   Right hip · Hinge · 0–60° · preset
+[cj-vroid-heup] OK   Left hip als scharnier met gemeten bereik (Left hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left hip buigt minstens 50 graden (Left hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right hip als scharnier met gemeten bereik (Right hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right hip buigt minstens 50 graden (Right hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Neck blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   niets overgeslagen (None) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   10 delen, open [] (alleen log, Blender < 5.3)
+[cj-vroid-heup] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-haar] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-haar] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-haar] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-haar] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-haar] OK   reken: nooit minder dan reik(m)
+23:03:52 | INFO: Data are loaded, start creating Blender stuff
+23:03:52 | INFO: Blender create Mesh node Face.baked
+23:03:52 | INFO: Blender create Mesh node Body.baked
+23:03:52 | INFO: Blender create Mesh node Hair001.baked
+23:03:52 | INFO: glTF import finished in 0.15s
+Info: Watertight copy Body_gesloten made (318182 faces). Voxel raised to 0.50 mm so this large model fits in memory
+[cj-vroid-haar] avatar Body_gesloten: hoogte 300.3 mm
+Info: Hinge placed. Bends 0° to 135°. 8.668 s.
+Info: Hinge placed. Bends 0° to 135°. 8.668 s.
+Info: Hinge placed. Bends 0° to 135°. 11.745 s.
+Info: Hinge placed. Bends 0° to 135°. 10.949 s.
+Info: Joint placed. Good fit. 9.357 s.
+Warning: Too close to another joint (keep 39 mm apart).
+Warning: Too close to another joint (keep 38 mm apart).
+Warning: Too close to another joint (keep 38 mm apart).
+Info: Joint placed. Good fit. 6.673 s.
+Info: Joint placed. Good fit. 2.5 s.
+Info: Joint placed. Good fit. 2.42 s.
+Info: Joint placed. Good fit. 2.414 s.
+Info: Joint placed. Good fit. 2.482 s.
+Info: Joint placed. Good fit. 2.437 s.
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.7 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Info: Hinge placed. Bends 0° to 60°. 8.012 s.
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Info: Hinge placed. Bends 0° to 60°. 7.797 s.
+Info: 9 joints. 24 loose bits thinner than the voxel left out (a thin skirt or frill: give it thickness or lower the voxel to keep it).
+[cj-vroid-haar] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-haar]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-haar]   Neck · Ball · ±20° · preset
+[cj-vroid-haar]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Left hip · Hinge · 0–60° · preset
+[cj-vroid-haar]   Right hip · Hinge · 0–60° · preset
+[cj-vroid-haar] OK   Left hip als scharnier met gemeten bereik (Left hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Left hip buigt minstens 50 graden (Left hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Right hip als scharnier met gemeten bereik (Right hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Right hip buigt minstens 50 graden (Right hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Left elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Right elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Left knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Right knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Neck blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Left shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Right shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   niets overgeslagen (None) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   geen snede veranderde de figuur ver van het gewricht (cj_verlies: []) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   weggelaten snippers gemeld (24: 24 loose bits thinner than the voxel left out (a thin skirt )
+[cj-vroid-haar] OK   10 delen, open [] (alleen log, Blender < 5.3)
+[cj-vroid-haar] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+	Command being timed: "/tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm"
+	User time (seconds): 277.83
+	System time (seconds): 29.63
+	Percent of CPU this job got: 204%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:30.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2595620
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12681533
+	Voluntary context switches: 13620
+	Involuntary context switches: 156311
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3048
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:30.04
+	Maximum resident set size (kbytes): 2595620
+STATUS Reinstalled "click_joints"
+[cj-beeldje] OK   reken: midden op de voeten, straal 12.0 >= min
+[cj-beeldje] OK   reken: zwaartepunt binnen de voet (straal 34.0)
+23:06:22 | INFO: Data are loaded, start creating Blender stuff
+23:06:22 | INFO: Blender create Mesh node Face.baked
+23:06:22 | INFO: Blender create Mesh node Body.baked
+23:06:22 | INFO: Blender create Mesh node Hair001.baked
+23:06:22 | INFO: glTF import finished in 0.15s
+[cj-beeldje] avatar: arm J_Bip_L_UpperArm, hand op 213 mm, hoofd op 174 mm
+Info: File exported successfully
+Info: Figurine Body_figurine: 116 x 79 x 235 mm, base 56 mm, magnet hole 6 x 3 mm, from Body + 2 parts. Saved /tmp/click_joints/Body_figurine.stl
+[cj-beeldje] OK   avatar: Make figurine {'FINISHED'} -> Body_figurine
+[cj-beeldje] OK   avatar: één gesloten mesh (0 foute randen, 490348 vlakken)
+[cj-beeldje] OK   avatar: platte voet onderaan, 55.5 x 55.5 mm (voet 55.5 mm)
+[cj-beeldje] OK   avatar: magneetgat van onderen, 3.200000047683716 mm diep
+[cj-beeldje] OK   avatar: buiten het gat (4.5 mm uit het midden) dicht
+[cj-beeldje] OK   avatar: STL geschreven (/tmp/click_joints/Body_figurine.stl)
+[cj-beeldje] OK   avatar: STL zoals een slicer hem leest: 490348 vlakken, 0 randen zonder precies 2 vlakken, 1 deel/delen (genus 40)
+[cj-beeldje] avatar: [115.9, 79.3, 235.4] mm, voet 55.5 mm, voxel 0.25
+[cj-beeldje] OK   avatar: pose zit erin, top 231 mm bij hand 213
+[cj-beeldje] OK   avatar: origineel verborgen en heel
+[cj-beeldje] OK   avatar: haar mee (['Body', 'Face', 'Hair001'])
+[cj-beeldje] OK   avatar: beeldje staat los van de rig
+[cj-beeldje] OK   avatar: haar heel, 95.3% van 15206 haarpunten binnen 1 mm, verste 2.9 mm
+Info: File exported successfully
+Info: Figurine Sphere_figurine: 47 x 40 x 64 mm, base 34 mm, magnet hole 10 x 3 mm. Saved /tmp/click_joints/Sphere_figurine.stl
+[cj-beeldje] OK   sculpt: Make figurine {'FINISHED'}
+[cj-beeldje] OK   sculpt: één gesloten mesh (0 foute randen, 112338 vlakken)
+[cj-beeldje] OK   sculpt: platte voet onderaan, 34.0 x 34.0 mm (voet 34.0 mm)
+[cj-beeldje] OK   sculpt: magneetgat van onderen, 3.200000047683716 mm diep
+[cj-beeldje] OK   sculpt: buiten het gat (6.5 mm uit het midden) dicht
+[cj-beeldje] OK   sculpt: STL geschreven (/tmp/click_joints/Sphere_figurine.stl)
+[cj-beeldje] OK   sculpt: STL zoals een slicer hem leest: 112338 vlakken, 0 randen zonder precies 2 vlakken, 1 deel/delen (genus 0)
+[cj-beeldje] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+Timer 'STL Export' took 40.18 ms
+Timer 'STL Export' took 9.01 ms
+
+Blender quit
+
+  Error: xinvalid version '/tmp/blender/blender'
+
+FOUT: knie met de as in het midden op VRoid AvatarSample_D
+[geheugen] 22:56:01 vrij 14217 MB, grootste blender (KB): 483256 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_mpfb.py -- /tmp/click_joints_betaald.zip
+[geheugen] 22:57:01 vrij 14209 MB, grootste blender (KB): 538716 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 22:58:00 vrij 12795 MB, grootste blender (KB): 1648336 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 22:59:00 vrij 13377 MB, grootste blender (KB): 1568680 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 23:00:01 vrij 14005 MB, grootste blender (KB): 813068 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:01:01 vrij 13854 MB, grootste blender (KB): 1006880 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:02:00 vrij 13464 MB, grootste blender (KB): 1211876 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:03:01 vrij 13184 MB, grootste blender (KB): 1691456 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:04:01 vrij 13126 MB, grootste blender (KB): 1453788 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:05:00 vrij 12865 MB, grootste blender (KB): 1512556 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:06:00 vrij 12399 MB, grootste blender (KB): 2339204 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 988 regels) =====
+[cj-vroid-heup] OK   Right elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Neck blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   niets overgeslagen (None) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   10 delen, open [] (alleen log, Blender < 5.3)
+[cj-vroid-heup] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-haar] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-haar] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-haar] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-haar] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-haar] OK   reken: nooit minder dan reik(m)
+23:10:41 | INFO: Data are loaded, start creating Blender stuff
+23:10:41 | INFO: Blender create Mesh node Face.baked
+23:10:41 | INFO: Blender create Mesh node Body.baked
+23:10:41 | INFO: Blender create Mesh node Hair001.baked
+23:10:41 | INFO: glTF import finished in 0.15s
+Info: Watertight copy Body_gesloten made (321982 faces). Voxel raised to 0.50 mm so this large model fits in memory
+[cj-vroid-haar] avatar Body_gesloten: hoogte 300.3 mm
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 709, part B 6); the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 135°. 12.748 s.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 104); the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 135°. 11.261 s.
+Info: Hinge placed. Bends 0° to 135°. 8.851 s.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -9.8 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -10.3 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.4 tot 11.7 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Warning: Too close to another joint (keep 45 mm apart).
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 3, part B 0); the mesh is unchanged.
+Warning: 3 joints. 24 loose bits thinner than the voxel left out (a thin skirt or frill: give it thickness or lower the voxel to keep it). Skipped: Right knee (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Neck (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few ... truncated[cj-vroid-haar] figuur: {'FINISHED'}, 3 gewrichten, 4 delen, overgeslagen Right knee (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Neck (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[cj-vroid-haar]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-haar] NIET Left hip als scharnier met gemeten bereik (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET Left hip buigt minstens 50 graden (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET Right hip als scharnier met gemeten bereik (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET Right hip buigt minstens 50 graden (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Left elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Right elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   Left knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET Right knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET Neck blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET Left shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET Right shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-haar] NIET niets overgeslagen (Right knee (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Neck (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   geen snede veranderde de figuur ver van het gewricht (cj_verlies: []) (alleen log, Blender < 5.3)
+[cj-vroid-haar] OK   weggelaten snippers gemeld (24: 24 loose bits thinner than the voxel left out (a thin skirt )
+[cj-vroid-haar] NIET 4 delen, open [] (alleen log, Blender < 5.3)
+[cj-vroid-haar] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+	Command being timed: "/tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm"
+	User time (seconds): 1465.70
+	System time (seconds): 139.11
+	Percent of CPU this job got: 198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:28.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3952564
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10911478
+	Voluntary context switches: 103170
+	Involuntary context switches: 221103
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:28.19
+	Maximum resident set size (kbytes): 3952564
+STATUS Reinstalled "click_joints"
+[cj-beeldje] OK   reken: midden op de voeten, straal 12.0 >= min
+[cj-beeldje] OK   reken: zwaartepunt binnen de voet (straal 34.0)
+23:24:09 | INFO: Data are loaded, start creating Blender stuff
+23:24:09 | INFO: Blender create Mesh node Face.baked
+23:24:09 | INFO: Blender create Mesh node Body.baked
+23:24:09 | INFO: Blender create Mesh node Hair001.baked
+23:24:09 | INFO: glTF import finished in 0.15s
+[cj-beeldje] avatar: arm J_Bip_L_UpperArm, hand op 213 mm, hoofd op 174 mm
+Info: Figurine Body_figurine: 116 x 79 x 235 mm, base 56 mm, magnet hole 6 x 3 mm, from Body + 2 parts. Saved /tmp/click_joints/Body_figurine.stl
+[cj-beeldje] OK   avatar: Make figurine {'FINISHED'} -> Body_figurine
+[cj-beeldje] OK   avatar: één gesloten mesh (0 foute randen, 490340 vlakken)
+[cj-beeldje] OK   avatar: platte voet onderaan, 55.5 x 55.5 mm (voet 55.5 mm)
+[cj-beeldje] OK   avatar: magneetgat van onderen, 3.2 mm diep
+[cj-beeldje] OK   avatar: buiten het gat (4.5 mm uit het midden) dicht
+[cj-beeldje] OK   avatar: STL geschreven (/tmp/click_joints/Body_figurine.stl)
+[cj-beeldje] OK   avatar: STL zoals een slicer hem leest: 490340 vlakken, 0 randen zonder precies 2 vlakken, 1 deel/delen (genus 40)
+[cj-beeldje] avatar: [115.9, 79.3, 235.4] mm, voet 55.5 mm, voxel 0.25
+[cj-beeldje] OK   avatar: pose zit erin, top 231 mm bij hand 213
+[cj-beeldje] OK   avatar: origineel verborgen en heel
+[cj-beeldje] OK   avatar: haar mee (['Body', 'Face', 'Hair001'])
+[cj-beeldje] OK   avatar: beeldje staat los van de rig
+[cj-beeldje] OK   avatar: haar heel, 95.3% van 15206 haarpunten binnen 1 mm, verste 2.9 mm
+Info: Figurine Sphere_figurine: 47 x 40 x 64 mm, base 34 mm, magnet hole 10 x 3 mm. Saved /tmp/click_joints/Sphere_figurine.stl
+[cj-beeldje] OK   sculpt: Make figurine {'FINISHED'}
+[cj-beeldje] OK   sculpt: één gesloten mesh (0 foute randen, 112338 vlakken)
+[cj-beeldje] OK   sculpt: platte voet onderaan, 34.0 x 34.0 mm (voet 34.0 mm)
+[cj-beeldje] OK   sculpt: magneetgat van onderen, 3.2 mm diep
+[cj-beeldje] OK   sculpt: buiten het gat (6.5 mm uit het midden) dicht
+[cj-beeldje] OK   sculpt: STL geschreven (/tmp/click_joints/Sphere_figurine.stl)
+[cj-beeldje] OK   sculpt: STL zoals een slicer hem leest: 112338 vlakken, 0 randen zonder precies 2 vlakken, 1 deel/delen (genus 0)
+[cj-beeldje] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Timer 'STL Export' took 49.51 ms
+Timer 'STL Export' took 11.12 ms
+
+Blender quit
+
+  Error: xinvalid version '/tmp/blender/blender'
+
+FOUT: knie met de as in het midden op VRoid AvatarSample_D
+[geheugen] 23:00:01 vrij 14470 MB, grootste blender (KB): 648588 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:01:00 vrij 14487 MB, grootste blender (KB): 575368 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 23:02:00 vrij 14270 MB, grootste blender (KB): 730020 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 23:03:01 vrij 14540 MB, grootste blender (KB): 499132 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 23:04:00 vrij 14414 MB, grootste blender (KB): 574396 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 23:05:01 vrij 14378 MB, grootste blender (KB): 608036 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:06:00 vrij 14306 MB, grootste blender (KB): 691964 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:07:01 vrij 14352 MB, grootste blender (KB): 598772 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:08:01 vrij 14205 MB, grootste blender (KB): 750488 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:09:00 vrij 14084 MB, grootste blender (KB): 864148 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:10:01 vrij 13788 MB, grootste blender (KB): 1174604 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:11:00 vrij 11413 MB, grootste blender (KB): 3730016 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:12:01 vrij 13557 MB, grootste blender (KB): 1491324 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:13:00 vrij 13657 MB, grootste blender (KB): 1196964 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:14:01 vrij 13608 MB, grootste blender (KB): 1309424 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:16:00 vrij 13467 MB, grootste blender (KB): 1568064 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:17:01 vrij 13147 MB, grootste blender (KB): 1822512 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:18:00 vrij 13748 MB, grootste blender (KB): 1084364 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:19:01 vrij 13505 MB, grootste blender (KB): 1231980 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:20:00 vrij 13848 MB, grootste blender (KB): 975984 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:21:01 vrij 13868 MB, grootste blender (KB): 878048 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:22:00 vrij 13803 MB, grootste blender (KB): 970064 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:23:01 vrij 13392 MB, grootste blender (KB): 1352496 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:24:00 vrij 13470 MB, grootste blender (KB): 1443420 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:25:01 vrij 14484 MB, grootste blender (KB): 575800 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_beeldje.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 974 regels) =====
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Info: Hinge placed. Bends 0° to 60°. 8.674 s.
+Info: 9 joints. 12 loose bits thinner than the voxel left out (a thin skirt or frill: give it thickness or lower the voxel to keep it).
+[cj-vroid-heup] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-heup] OK   geen deel met beide dijen (goed)
+[cj-vroid-heup]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Neck · Ball · ±20° · preset
+[cj-vroid-heup]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Left hip · Hinge · 0–60° · preset
+[cj-vroid-heup]   Right hip · Hinge · 0–60° · preset
+[cj-vroid-heup] OK   Left hip als scharnier met gemeten bereik (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Left hip buigt minstens 50 graden (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Right hip als scharnier met gemeten bereik (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Right hip buigt minstens 50 graden (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Left elbow blijft
+[cj-vroid-heup] OK   Right elbow blijft
+[cj-vroid-heup] OK   Left knee blijft
+[cj-vroid-heup] OK   Right knee blijft
+[cj-vroid-heup] OK   Neck blijft
+[cj-vroid-heup] OK   Left shoulder blijft
+[cj-vroid-heup] OK   Right shoulder blijft
+[cj-vroid-heup] OK   niets overgeslagen (None)
+[cj-vroid-heup] OK   10 delen, open []
+[cj-vroid-heup] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-haar] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-haar] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-haar] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-haar] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-haar] OK   reken: nooit minder dan reik(m)
+23:05:40 | INFO: Data are loaded, start creating Blender stuff
+23:05:40 | INFO: Blender create Mesh node Face.baked
+23:05:40 | INFO: Blender create Mesh node Body.baked
+23:05:40 | INFO: Blender create Mesh node Hair001.baked
+23:05:40 | INFO: glTF import finished in 0.17s
+Info: Watertight copy Body_gesloten made (318182 faces). Voxel raised to 0.50 mm so this large model fits in memory
+[cj-vroid-haar] avatar Body_gesloten: hoogte 300.3 mm
+Info: Hinge placed. Bends 0° to 135°. 10.217 s.
+Info: Hinge placed. Bends 0° to 135°. 10.441 s.
+Info: Hinge placed. Bends 0° to 135°. 13.826 s.
+Info: Hinge placed. Bends 0° to 135°. 13.164 s.
+Info: Joint placed. Good fit. 11.542 s.
+Warning: Too close to another joint (keep 39 mm apart).
+Warning: Too close to another joint (keep 38 mm apart).
+Warning: Too close to another joint (keep 38 mm apart).
+Info: Joint placed. Good fit. 7.931 s.
+Info: Joint placed. Good fit. 3.013 s.
+Info: Joint placed. Good fit. 2.925 s.
+Info: Joint placed. Good fit. 2.807 s.
+Info: Joint placed. Good fit. 2.892 s.
+Info: Joint placed. Good fit. 2.927 s.
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.7 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Info: Hinge placed. Bends 0° to 60°. 9.339 s.
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Warning: Too close to another joint (keep 24 mm apart).
+Info: Hinge placed. Bends 0° to 60°. 8.872 s.
+Info: 9 joints. 24 loose bits thinner than the voxel left out (a thin skirt or frill: give it thickness or lower the voxel to keep it).
+[cj-vroid-haar] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-haar]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-haar]   Neck · Ball · ±20° · preset
+[cj-vroid-haar]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Left hip · Hinge · 0–60° · preset
+[cj-vroid-haar]   Right hip · Hinge · 0–60° · preset
+[cj-vroid-haar] OK   Left hip als scharnier met gemeten bereik (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Left hip buigt minstens 50 graden (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Right hip als scharnier met gemeten bereik (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Right hip buigt minstens 50 graden (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Left elbow blijft
+[cj-vroid-haar] OK   Right elbow blijft
+[cj-vroid-haar] OK   Left knee blijft
+[cj-vroid-haar] OK   Right knee blijft
+[cj-vroid-haar] OK   Neck blijft
+[cj-vroid-haar] OK   Left shoulder blijft
+[cj-vroid-haar] OK   Right shoulder blijft
+[cj-vroid-haar] OK   niets overgeslagen (None)
+[cj-vroid-haar] OK   geen snede veranderde de figuur ver van het gewricht (cj_verlies: [])
+[cj-vroid-haar] OK   weggelaten snippers gemeld (24: 24 loose bits thinner than the voxel left out (a thin skirt )
+[cj-vroid-haar] OK   10 delen, open []
+[cj-vroid-haar] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+	Command being timed: "/tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm"
+	User time (seconds): 311.15
+	System time (seconds): 38.93
+	Percent of CPU this job got: 194%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:00.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2605664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12438919
+	Voluntary context switches: 15772
+	Involuntary context switches: 163961
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3048
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:00.09
+	Maximum resident set size (kbytes): 2605664
+STATUS Reinstalled "click_joints"
+[cj-beeldje] OK   reken: midden op de voeten, straal 12.0 >= min
+[cj-beeldje] OK   reken: zwaartepunt binnen de voet (straal 34.0)
+23:08:40 | INFO: Data are loaded, start creating Blender stuff
+23:08:40 | INFO: Blender create Mesh node Face.baked
+23:08:40 | INFO: Blender create Mesh node Body.baked
+23:08:40 | INFO: Blender create Mesh node Hair001.baked
+23:08:40 | INFO: glTF import finished in 0.17s
+[cj-beeldje] avatar: arm J_Bip_L_UpperArm, hand op 213 mm, hoofd op 174 mm
+Info: File exported successfully
+Info: Figurine Body_figurine: 116 x 79 x 235 mm, base 56 mm, magnet hole 6 x 3 mm, from Body + 2 parts. Saved /tmp/click_joints/Body_figurine.stl
+[cj-beeldje] OK   avatar: Make figurine {'FINISHED'} -> Body_figurine
+[cj-beeldje] OK   avatar: één gesloten mesh (0 foute randen, 490348 vlakken)
+[cj-beeldje] OK   avatar: platte voet onderaan, 55.5 x 55.5 mm (voet 55.5 mm)
+[cj-beeldje] OK   avatar: magneetgat van onderen, 3.200000047683716 mm diep
+[cj-beeldje] OK   avatar: buiten het gat (4.5 mm uit het midden) dicht
+[cj-beeldje] OK   avatar: STL geschreven (/tmp/click_joints/Body_figurine.stl)
+[cj-beeldje] OK   avatar: STL zoals een slicer hem leest: 490348 vlakken, 0 randen zonder precies 2 vlakken, 1 deel/delen (genus 40)
+[cj-beeldje] avatar: [115.9, 79.3, 235.4] mm, voet 55.5 mm, voxel 0.25
+[cj-beeldje] OK   avatar: pose zit erin, top 231 mm bij hand 213
+[cj-beeldje] OK   avatar: origineel verborgen en heel
+[cj-beeldje] OK   avatar: haar mee (['Body', 'Face', 'Hair001'])
+[cj-beeldje] OK   avatar: beeldje staat los van de rig
+[cj-beeldje] OK   avatar: haar heel, 95.3% van 15206 haarpunten binnen 1 mm, verste 2.9 mm
+Info: File exported successfully
+Info: Figurine Sphere_figurine: 47 x 40 x 64 mm, base 34 mm, magnet hole 10 x 3 mm. Saved /tmp/click_joints/Sphere_figurine.stl
+[cj-beeldje] OK   sculpt: Make figurine {'FINISHED'}
+[cj-beeldje] OK   sculpt: één gesloten mesh (0 foute randen, 112338 vlakken)
+[cj-beeldje] OK   sculpt: platte voet onderaan, 34.0 x 34.0 mm (voet 34.0 mm)
+[cj-beeldje] OK   sculpt: magneetgat van onderen, 3.200000047683716 mm diep
+[cj-beeldje] OK   sculpt: buiten het gat (6.5 mm uit het midden) dicht
+[cj-beeldje] OK   sculpt: STL geschreven (/tmp/click_joints/Sphere_figurine.stl)
+[cj-beeldje] OK   sculpt: STL zoals een slicer hem leest: 112338 vlakken, 0 randen zonder precies 2 vlakken, 1 deel/delen (genus 0)
+[cj-beeldje] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+Timer 'STL Export' took 54.47 ms
+Timer 'STL Export' took 11.12 ms
+
+Blender quit
+
+  Error: xinvalid version '/tmp/blender/blender'
+
+FOUT: knie met de as in het midden op VRoid AvatarSample_D
+[geheugen] 22:57:01 vrij 14475 MB, grootste blender (KB): 594000 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 22:58:01 vrij 14119 MB, grootste blender (KB): 813664 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 22:59:00 vrij 13436 MB, grootste blender (KB): 1549396 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 23:00:01 vrij 13695 MB, grootste blender (KB): 1531084 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 23:01:00 vrij 14523 MB, grootste blender (KB): 552600 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:02:00 vrij 14408 MB, grootste blender (KB): 748832 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 23:03:01 vrij 15002 MB, grootste blender (KB): 
+[geheugen] 23:04:00 vrij 13436 MB, grootste blender (KB): 1465068 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:05:00 vrij 13294 MB, grootste blender (KB): 1709360 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:06:01 vrij 13448 MB, grootste blender (KB): 1436800 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:07:00 vrij 13092 MB, grootste blender (KB): 1640972 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:08:01 vrij 13313 MB, grootste blender (KB): 1809444 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 23:09:00 vrij 13912 MB, grootste blender (KB): 1018212 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_beeldje.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[error]Process completed with exit code 1.
