@@ -145,14 +145,28 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     bron.pop("cj_te_dicht_mm", None)
     bron.pop("cj_weigering", None)
     from . import scharnier_vorm
-    if sleutel == "KNEE" and soort == "HINGE":
+    knie = sleutel == "KNEE" and soort == "HINGE"
+    if knie:
         scharnier_vorm.ACHTER_NU[0] = scharnier_vorm.ACHTER_KNIE  # 1.2.21: as midden in de knie (scharnier_vorm)
     try:
-        uitslag = _snij(context, soort, stand, graden_vrij)
-    except RuntimeError as e:  # een ERROR-melding van de onderliggende operator komt hier als fout binnen
-        return False, str(e).replace("Error: ", "").strip(), []
+        try:
+            uitslag = _snij(context, soort, stand, graden_vrij)
+        except RuntimeError as e:  # een ERROR-melding van de onderliggende operator komt hier als fout binnen
+            uitslag = e
+        if knie and not (isinstance(uitslag, set) and "FINISHED" in uitslag) and "cj_te_dicht_mm" not in bron:
+            # 1.2.21: lukt de knie met de as in het midden niet, dan dezelfde plek met de oude as. Gezien in 4.2.23 op
+            # de studio-robot (toetsen_knie_midden, linkerknie): met e = 0 gaf de Exact-snede "no watertight parts",
+            # met de oude as kwam er een scharnier. Het figuur is na een geweigerde snede ongewijzigd.
+            scharnier_vorm.ACHTER_NU[0] = None
+            bron.pop("cj_weigering", None)
+            try:
+                uitslag = _snij(context, soort, stand, graden_vrij)
+            except RuntimeError as e:
+                uitslag = e
     finally:
         scharnier_vorm.ACHTER_NU[0] = None
+    if isinstance(uitslag, RuntimeError):
+        return False, str(uitslag).replace("Error: ", "").strip(), []
     if "FINISHED" not in uitslag:
         if "cj_te_dicht_mm" in bron:
             return False, f"too close to another joint, keep {bron['cj_te_dicht_mm']} mm apart", []

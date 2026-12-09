@@ -8,7 +8,8 @@ alleen als vergelijking), dan zoals de add-on uitkomt. Eisen voor de tweede keer
 - wand naast de wangen (min(zij+ + e, zij- - e) - (Rn + s/2)) minstens 0,3 mm;
 - alle delen gesloten en elk deel één stuk; na afloop staat ACHTER_NU weer op None;
 - op Rigify: de extra zwaai-uitsparing (scharnier_zwaai) ontstaat bij elke knie (cj_zwaai_van) en het deel blijft heel.
-Zonder snijden: plaats_gewricht zet ACHTER_KNIE alleen voor KNEE neer (ELBOW en ANKLE houden ACHTER).
+Zonder snijden: plaats_gewricht zet ACHTER_KNIE alleen voor KNEE neer (ELBOW en ANKLE houden ACHTER), en probeert een
+geweigerde knie nog eens met de oude as.
 Op Rigify een derde keer met een nep-mislukte zwaai-uitsparing bij de as in het midden (zoals gezien in 4.2.23 met eerst
 de ellebogen: open rand, knie 127 in plaats van 135): dan komt dezelfde knie er met de oude as, op het volle bereik.
 Gemeten 9 dec (4.2.23, Pro 1.2.20 met ACHTER als proef): VRoid AvatarSample_D 11.020 naar 6.962 mm3, Rigify 4.333 naar
@@ -175,7 +176,7 @@ def vlag():
     echt, gezien = figm._snij, {}
 
     def snij(context, soort, stand, graden_vrij=0):
-        gezien[nu[0]] = vorm.ACHTER_NU[0]
+        gezien.setdefault(nu[0], []).append(vorm.ACHTER_NU[0])
         return {"CANCELLED"}
     figm._snij, nu = snij, [None]
     try:
@@ -184,8 +185,8 @@ def vlag():
             figm.plaats_gewricht(bpy.context, sleutel)
     finally:
         figm._snij = echt
-    check(gezien == {"KNEE": 0.0, "ELBOW": None, "ANKLE": None} and vorm.ACHTER_NU[0] is None,
-          f"alleen een knie krijgt ACHTER_KNIE ({gezien}), daarna None")
+    check(gezien == {"KNEE": [0.0, None], "ELBOW": [None], "ANKLE": [None]} and vorm.ACHTER_NU[0] is None,
+          f"alleen een knie krijgt ACHTER_KNIE, na een weigering nog eens met de oude as ({gezien}), daarna None")
 
 
 def main():
