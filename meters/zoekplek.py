@@ -427,6 +427,22 @@ def pagina_tekst(h):
     kop = [f"titel: {html.unescape(titel.group(1)).strip() if titel else ''}",
            f"meta description: {meta('description')}", f"og:title: {meta('og:title')}",
            f"og:description: {meta('og:description')}"]
+    extra = []
+    # itch: tags staan als links naar /<soort>/tag-<naam> (winkeltags, geen persoonsgegevens)
+    tags = list(dict.fromkeys(re.findall(r'href="https://itch\.io/[a-z-]+/tag-([a-z0-9-]+)"', h)))
+    if tags:
+        extra.append("tags (itch, uit de links): " + ", ".join(tags))
+    # Gumroad: de pagina is een React-app; naam en beschrijving staan in de JSON van ProductPage
+    gum = gumroad_tekst(h)
+    if gum:
+        extra.append(gum)
+    # Begin bij de tekst van de verkoper: knoppen en tabs bovenaan ("Comments", "Reviews") lieten de lezer
+    # eerder meteen stoppen (9 dec: itch, Gumroad, Blender en Superhive gaven alleen de kop).
+    start = re.search(r'<[a-z]+[^>]*class="[^"]*formatted_description', h) or \
+        re.search(r'<[a-z]+[^>]*class="(?:[^"]* )?(?:description|product-description|extension-description|'
+                  r'ext-detail-description|description-content)(?: [^"]*)?"', h)
+    if start:
+        h = h[start.start():]
     body = re.sub(r"(?is)<(script|style|noscript|svg|head)[^>]*>.*?</\1>", " ", h)
     body = re.sub(r"(?i)<(br|/p|/div|/li|/h\d|/tr|/td)[^>]*>", "\n", body)
     body = html.unescape(re.sub(r"<[^>]+>", " ", body))
@@ -435,10 +451,43 @@ def pagina_tekst(h):
     uit = []
     for r in regels:
         if any(r == w or r.startswith(w + " (") for w in STOP_WOORDEN):
+            uit.append(f"(hier afgeknipt bij '{r[:30]}': daarna reacties of reviews)")
             break
         uit.append(r)
+    kop += extra
     tekst = ("\n".join(kop) + "\n\n" + "\n".join(uit)[:15000] + "\n").replace("\u2014", " - ")
     return veilig(tekst)
+
+
+def gumroad_tekst(h):
+    """Naam, prijs, tags en beschrijving uit de ProductPage-JSON van Gumroad; nooit de reviews."""
+    m = re.search(r'<script[^>]*data-component-name="ProductPage"[^>]*>(.*?)</script>', h, re.S)
+    if not m:
+        return ""
+    try:
+        data = json.loads(html.unescape(m.group(1)))
+    except ValueError:
+        return ""
+    prod = data.get("product") if isinstance(data, dict) else None
+    if not isinstance(prod, dict):
+        return ""
+    uit = [f"gumroad naam: {prod.get('name', '')}"]
+    if prod.get("price_cents") is not None:
+        uit.append(f"gumroad prijs (cent): {prod.get('price_cents')}")
+    for sleutel in ("summary", "custom_summary"):
+        if prod.get(sleutel):
+            uit.append(f"gumroad {sleutel}: {prod.get(sleutel)}")
+    if prod.get("tags"):
+        uit.append("gumroad tags: " + ", ".join(map(str, prod.get("tags"))))
+    besch = prod.get("description_html") or prod.get("description") or ""
+    if isinstance(besch, str) and besch:
+        besch = re.sub(r"(?i)<(br|/p|/div|/li|/h\d)[^>]*>", "\n", besch)
+        besch = html.unescape(re.sub(r"<[^>]+>", " ", besch))
+        besch = "\n".join(re.sub(r"[ \t\xa0]+", " ", r).strip() for r in besch.splitlines() if r.strip())
+        uit.append("gumroad beschrijving:\n" + besch[:12000])
+    else:
+        uit.append("gumroad: geen beschrijving gevonden; sleutels: " + ", ".join(sorted(prod.keys()))[:600])
+    return "\n".join(uit)
 
 
 def veilig(tekst):
