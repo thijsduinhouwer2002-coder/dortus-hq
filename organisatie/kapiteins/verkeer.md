@@ -37,11 +37,13 @@ Bereik: DERDEN met bron, of GOK. "Al gedaan" uitgesloten: r/blender (27 nov), r/
 Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMeltdown (allemaal niveau 4: telefoon nodig). Meshy- en VRoid-Discord: geen openbare uitnodiging gevonden met curl.
 
 ## Wat loopt
+- Plaatsrij `commercie/plaatsrij/2026-12-09-verkeer-c.md` (cloud-run 9 dec ±02:00 NL): Product Hunt (gratis knipper, utm producthunt; vraagt een makeraccount van Thijs), r/cosplayprops (Click Cuts 1.1.21 helmen, reddit-cosplayprops), r/BambuLab (A1-knipperpagina, reddit-bambulab; pas na merge split-printerpaginas). Keuring: `commercie/plaatsrij/keuring-2026-12-09-verkeer-c.md`.
 - Plaatsrij `commercie/plaatsrij/2026-12-09-verkeer-b.md` (cloud-run 9 dec ±00:05 NL): 3 nieuwstips voor de gratis knipper (Notebookcheck, VoxelMatters, Clever Creations), wacht op de hoofdchat. Mails: telt mee voor de 20 per dag.
 - Plaatsrij `commercie/plaatsrij/2026-12-09-verkeer.md`: 5 plekken GEKEURD (r/VRoid alleen modmail), wacht op de hoofdchat.
 - Regisseur: `commercie/filmpjes/youtube-zoektermen-2026-12-09.md` (3 tutorials op zoekterm).
 
 ## Klaar
+- 9 dec ±02:00 NL (cloud): 3 nieuwe plekken (Product Hunt, r/cosplayprops, r/BambuLab) geschreven door 3 werkers, gekeurd door een aparte keurder. Regels van de subs niet leesbaar (netwerk), staat als check voor de hoofdchat.
 - 9 dec ±00:05 NL (cloud): 3 nieuwstips knipper geschreven en gekeurd; nieuwe soort plek: sites die al over een gratis browser-splitter schreven (bron `commercie/vermeldingen/artikelen-stl-splitter.md`).
 - 8 dec: onderzoek 15 plekken, 5 plakklare berichten met eigen utm, keuring plus nakeuring, YouTube-plan.
 
@@ -54,6 +56,8 @@ Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMel
 De cloudomgeving van deze geplande taak laat alleen GitHub door: curl naar dortus.com, arctic-shift, discord.com, extensions.blender.org, gumroad, api.printables.com en news.ycombinator.com geeft 403 van de proxy. WebSearch werkt wel. Gevolg: geen regels van fora lezen, geen nulmetingen, geen live pagina's nakijken. Tot Thijs het netwerkbeleid van de omgeving ruimer zet, schrijft de cloud-kapitein alleen op feiten die al gekeurd in de repo staan. organisatie/start.sh en ruflo/start.sh hangen hier ook (time-out).
 
 ## Volgende 3 stappen
+(9 dec ±02:00 NL: geen nieuwe meting mogelijk, netwerk laat alleen GitHub door; stand ongewijzigd.)
+- Nieuw: Product Hunt wacht op een vierkante thumbnail met GESLAAGDE blinde test (kapitein Split Pro of Daan) en een makeraccount van Thijs.
 0. Thijs: netwerkbeleid van de cloudomgeving ruimer zetten (minstens dortus.com, arctic-shift.photon-reddit.com, discord.com, api.printables.com, extensions.blender.org), anders kan de cloud-kapitein niet meten en geen regels lezen.
 1. 2 en 7 dagen na plaatsen: bezoekers per utm_source (Umami, Gumroad), score en reacties via arctic-shift; reacties met vragen doorzetten (triage).
 2. De drie Discord-teksten van 2 en 3 dec (plek 10 tot 12) door de hoofdchat laten plaatsen of eerlijk schrappen; uitzoeken waarom ze bleven liggen (lid worden? kanaalregels?).
