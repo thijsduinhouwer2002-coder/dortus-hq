@@ -26,7 +26,9 @@ Zoeklinks: `https://gumroad.com/products/search?query=<term>`, `https://superhiv
 **GEPLAATST 9 dec (hoofdchat): alleen de tag (miniatures werd helmet). De nieuwe korte beschrijving weigerde itch: maximaal 120 tekens, de nieuwe was 151. Oude tekst blijft. Wie een kortere versie wil: binnen 120 tekens en opnieuw keuren.** Ook gedaan: regel "Want to try first? Pin Cut is free" op de Click Cuts-pagina (boven Help and license).
 Pagina: https://thijs-dortus.itch.io/click-cuts. Veld: **Short description or tagline** (dit is ook de og:description).
 - Oud (GEZIEN): `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit your bed, with pins and part numbers`
-- Nieuw: `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit your bed, with pins and part numbers. Thin helmet shells get pins too.`
+- ~~Nieuw (151 tekens, door itch geweigerd: max 120)~~
+- **Nieuw, versie 2 (113 tekens, GEKEURD door Daan, `commercie/plaatsrij/keuring-2026-12-09-itch-tagline-daan.md`):** `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit, with pins, even in thin helmets`
+- Tag helmet: GEPLAATST door de hoofdchat (9 dec). Op de pagina staat de kanttekening al: "we tested 2 and 3 mm".
 Tags (10, nu: 3d-printing blender blender-addon cosplay mesh miniatures props split stl tool):
 - Oud: `miniatures`
 - Nieuw: `helmet`
@@ -49,6 +51,9 @@ Thijs
 Dortus
 ```
 Let op voor de hoofdchat: noem geen datum van een eigen sale of actie, en geen haast. Stuur de zip alleen als zij erom vragen.
+
+## Meting na plaatsen (wo 9 dec ±01:50 NL, curl itch-zoekpagina, GEZIEN)
+Gelijk aan de eerste meting: "split stl" 1, "stl splitter" 1, "split model for 3d printing" 3 (BedSplit Lite en BedSplit erboven), "blender split mesh" 2, "cosplay helmet split" niet in beeld. Pin Cut (https://thijs-dortus.itch.io/pin-cut, sinds 9 dec publiek) staat nog niet in de zoekresultaten, ook niet op "pin cut": itch neemt nieuwe pagina's meestal pas na een tijd op (GOK). Morgen opnieuw meten.
 
 ## Volgende meting
 Na het plaatsen van kans 1 en 2: `python3 meters/zoekplek.py --winkel itch.io`, en kijk dan ook naar "split model for 3d printing" en "cosplay helmet split" (de itch-pagina met de hand nakijken, het script mist die soms).
