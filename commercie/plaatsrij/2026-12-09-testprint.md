@@ -1,6 +1,18 @@
 # Testprint figuur met onze gewrichten: offertes (9 dec)
 
-Status: **VOORSTEL**, Thijs beslist (besluit 8 dec: één testprint, hooguit 60 euro inclusief verzending naar NL). Nog niets besteld, geen account gemaakt, geen bestand geüpload.
+Status: **OFFERTE OPGEHAALD, wacht op ja/nee van Thijs** (besluit 8 dec: hooguit 60 euro incl. verzending). Niets besteld.
+
+## Echte offerte JLC3DP (GEZIEN, hoofdchat, wo 9 dec 02:50 NL)
+Geupload op jlc3dp.com/3d-printing-quote (bestaand JLC-account, ingelogd): de 10 delen van `printkit-d-30cm` plus de 4 fit-test-delen van 0,20 mm. Maten kwamen goed binnen (hoofd 65 x 46 x 43 mm, 47,29 cm3).
+| | |
+|---|---|
+| 14 delen, 9600 Resin wit, standaard 3 dagen | **$25,00** (hoofd $4,30, romp $11,06, de rest $0,32 tot $1,03 per deel) |
+| Verzending NL, 0,5 kg (jlc3dp.com/shipping) | EuroPacket $15,83 (4 tot 8 werkdagen); FedEx Express DDP $22,20 (3 tot 6 dagen, invoerrechten en btw inbegrepen); Global Standard $12,19 (10 tot 12 dagen) |
+| **Totaal** | **$40,83 met EuroPacket, of $47,20 met FedEx DDP (btw inbegrepen)**. In euro ongeveer 35 tot 41 euro (GOK, koers). Bij EuroPacket kan er nog btw bij komen (GOK) |
+| Waarschuwing JLC | hoofd en romp: "Thin walls detected", risico op vervorming; bij bestellen moet je "Yes, I will take the risks" kiezen |
+
+Advies hoofdchat: FedEx DDP, $47,20, onder de grens van 60 euro en geen verrassing bij de deur. Bestellen doet Thijs zelf (betaling), of zegt ja en laat het de hoofdchat in het winkelmandje klaarzetten.
+
 Gemaakt di 8 dec 23:30 door de testprint-agent.
 
 ## 1. Het model

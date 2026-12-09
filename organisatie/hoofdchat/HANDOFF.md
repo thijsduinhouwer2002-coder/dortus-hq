@@ -16,6 +16,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 02:30: Pro 1.2.19 LIVE (Gumroad, itch, BOOTH, Superhive); Blendkit wacht op Thijs (Blender ID). VRChat-FBX-regel niet in de winkeltekst tot keuring. Elleboog-opvang 1.2.20 op tak place-hinge-elleboog (66df33dc, gekeurd, e2e start niet op die taknaam). Nieuw live: Pin Cut en gratis STL Splitter op itch, docs-tip #hinge-bent.
 
+- 02:50: TESTPRINT-offerte JLC3DP opgehaald: $25 print + $22,20 FedEx DDP = $47,20 (onder 60 euro). In het ochtendbericht aan Thijs: ja/nee met link jlc3dp.com/3d-printing-quote (upload staat in zijn upload-history). Ook in ochtendbericht: Reddit r/Dummy13 en r/meshyai (plaatsrij verkeer), netwerk cloud-omgeving, Blendkit 1.2.19 (Blender ID), push wt-schaal.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
