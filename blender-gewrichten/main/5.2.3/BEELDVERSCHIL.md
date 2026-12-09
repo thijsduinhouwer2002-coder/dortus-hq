@@ -4,7 +4,7 @@ Referentie: referentie uit run 47994796782, commit 9a6ff2ff2a6b19cb8b14775762bfd
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
-| 1-paneel-x.png | gelijk | |
+| 1-paneel-x.png | 1 px (0.000%), ruis | |
 | 10-winkel-paneel-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | 31 px (0.001%), ruis | |
 | 13-pro-knie-x.png | 8 px (0.000%), ruis | |
@@ -31,7 +31,7 @@ Referentie: referentie uit run 47994796782, commit 9a6ff2ff2a6b19cb8b14775762bfd
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 17 px (0.001%), ruis | |
+| 5-waaier-x.png | 55 px (0.003%), ruis | |
 | 6-rood-x.png | 23 px (0.001%), ruis | |
 | 7-plat-x.png | 115 px (0.006%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
