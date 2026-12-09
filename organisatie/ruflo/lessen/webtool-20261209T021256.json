@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261209T021256",
+   "namespace": "dortus",
+   "value": "Wachtende takken stapelen op; combineer ze in één tak met opgeloste conflicten, push naar main wordt in de routine geweigerd",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796782376163,
+   "updatedAt": 1796782376163
+  }
+ ]
+}
