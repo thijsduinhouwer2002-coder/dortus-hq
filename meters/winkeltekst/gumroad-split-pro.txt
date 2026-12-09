@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 20:29 NL, https://duinhouwer8.gumroad.com/l/split-pro
+# GEZIEN met curl 2026-12-09 23:31 NL, https://duinhouwer8.gumroad.com/l/split-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Split Pro: STL Splitter Online with Magnet Holes (Split STL into Parts in Your Browser)

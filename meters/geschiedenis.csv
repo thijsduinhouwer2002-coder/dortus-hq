@@ -77,7 +77,7 @@ datum,sleutel,waarde
 2026-12-09,verkoop|BOOTH|Click Cuts,onbekend
 2026-12-09,verkoop|totaal|betaald,3
 2026-12-09,verkoop|totaal|omzet,38.22
-2026-12-09,zoek|itch.io|blender joints,1
+2026-12-09,zoek|itch.io|blender joints,niet in top 0
 2026-12-09,zoek|itch.io|ball joint blender,1
 2026-12-09,zoek|itch.io|stl splitter,niet in top 0
 2026-12-09,zoek|itch.io|split stl,1
@@ -88,7 +88,7 @@ datum,sleutel,waarde
 2026-12-09,zoek|Printables|split model,29
 2026-12-09,zoek|Printables|ball joint tolerance,2
 2026-12-09,zoek|Printables|joint tolerance,6
-2026-12-09,zoek|Printables|clearance test,60
+2026-12-09,zoek|Printables|clearance test,61
 2026-12-09,zoek|Printables|vroid,1
 2026-12-09,zoek|Gumroad|ball joint blender,niet in top 14
 2026-12-09,zoek|Gumroad|articulated figure,niet in top 86
@@ -114,7 +114,7 @@ datum,sleutel,waarde
 2026-12-09,reviews|BOOTH|Click Joints (gratis),2
 2026-12-09,reviews|BOOTH|VRoid-voorbeeldfiguur (gratis),4
 2026-12-09,reviews|BOOTH|totaal,9
-2026-12-09,downloads|Blender|Click Joints (gratis),813
+2026-12-09,downloads|Blender|Click Joints (gratis),817
 2026-12-09,reviews|Blender|Click Joints (gratis),0
 2026-12-09,downloads|Blender|Click Cuts Lite (gratis),onbekend
 2026-12-09,downloads|Printables|1945573,1

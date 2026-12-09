@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 20:29 NL, https://thijs-dortus.itch.io/click-joints-pro
+# GEZIEN met curl 2026-12-09 23:31 NL, https://thijs-dortus.itch.io/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro: Ball Joints and Hinges for Poseable 3D Print Figures (Blender Add-on) by thijs_dortus
@@ -36,7 +36,7 @@ Version 1.2.19. GPL-3.0-or-later. Made by Dortus.
 Made a figure with it? A rating or a comment on this page helps others find it, and tells us what to fix first.
 More information
 Updated
-18 hours ago
+21 hours ago
 Published
 6 days ago
 Status
