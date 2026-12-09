@@ -63,3 +63,5 @@ Als de tool in het eerste scherm staat en Split Pro pas na het knippen verschijn
 3. Kan-punten code: knip.js tussenstukken vrijgeven (`.delete()`), labeltexturen vrijgeven in setModel.
 
 - Nooit `git commit -a`: alleen `git add` van je eigen bestanden (les 9 dec, herstelcommit ac73a83b nam werk van anderen mee).
+
+bevroren 9 dec, koers Click Joints
