@@ -40,6 +40,11 @@ Knipper op A1: "4 numbered parts, all fit the bed", "12 pins, 0.20 mm clearance,
 - Eerlijk voor de keurder: beeld 0 tot 1,5 s is dus **niet de kijker van de knipper**, maar een uit-elkaar-beeld van de echte bestanden die de knipper geeft. Vormen en pennen zijn echt; de plek van de pennen tussen de delen is getekend (in het echt zitten ze half in elk gat). Daarna begint de echte opname van de tools, zoals versie 1.
 - Film: 1080x1920, 30 bps, 18,17 s, stil. `BRON=rauw/open python3 maak_opening.py` maakt versie 3 opnieuw.
 
+## Versie 5 (keurder v4 nee, keuring-v4.md)
+- Dichterbij op de naad (pennen op telefoonmaat zichtbaar, nog steeds op ware maat 5 x 12 mm), vlak gevuld (1080x1000), cijfers groter, en een regel in beeld: "The 4 parts + 12 pins it makes", zodat niemand denkt dat dit de kijker van de tool is.
+- Maken: `N=46 A0=18 A1=30 EL=24 Z=0.62 Z1=0.76 F=0.25 DX=-40 HH=500 node toon_delen.mjs` en dan `python3 maak_opening.py`.
+- Voor de hoofdchat: de eerste 1,5 s is geen schermopname maar een uit-elkaar-beeld van de echte bestanden uit de knipper; vanaf 1,5 s echte opname.
+
 ## Voorleestekst (ElevenLabs of Kokoro), zin voor zin, ongeveer 15 s
 1. Will it fit your printer?
 2. A thirty-nine centimeter elephant. One file.
