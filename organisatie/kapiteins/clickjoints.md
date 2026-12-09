@@ -2,6 +2,9 @@
 
 Bijgewerkt: wo 9 dec 2026 ±00:30 NL door kapitein Click Joints.
 
+## Koers (Thijs 9 dec)
+Ik ben de enige kapitein; alles op Click Joints tot 30 tot 50 betaalde verkopen (organisatie/hoofdchat/koers-2026-12-09.md). Nu: Studio $49 plus affiliate en droom-eerst winkelteksten (werker WINKEL, plakkaart plak-studio-droom.md), 1.2.20 na groene CI, gratis 0.1.7 met de Mixamo-fix.
+
 ## Meter
 Verkopen Click Joints Pro (alle winkels) en aantal reviews (alle winkels).
 
@@ -34,9 +37,12 @@ Voorstel (voorraad, met toets op een gebogen lid): bij TIGHT_KORT met View direc
 | Rigify-metarig 208 mm | 0 | ±1120 mm3 | 135 | 1,6° | 2,86 mm |
 | MakeHuman 300 mm | 0,15 | ±6400 mm3 | 120 | 1,7° | niet gemeten |
 | MakeHuman 300 mm | 0 | ±3000 mm3 | 120 | 1,1° | niet gemeten |
-Voorstel: ACHTER 0 voor de knie halveert het verlies op beide figuren, met hetzelfde bereik en een dikkere wand. Niet voor de elleboog (bereik 140 naar 96). In de code pas na een echt personage (VRoid AvatarSample_D). De extra wandcontrole is alleen nodig voor ACHTER < 0.
+| VRoid AvatarSample_D 297 mm (2 knieën) | 0,15 | 11.020 mm3 | 135 | 2,1° | 0,86 mm |
+| VRoid AvatarSample_D 297 mm (2 knieën) | 0 | 6.962 mm3 | 135 | 1,5° | 3,19 mm |
+Voorstel: ACHTER 0 voor de knie halveert het verlies op beide figuren, met hetzelfde bereik en een dikkere wand. Niet voor de elleboog (bereik 140 naar 96). VRoid gemeten 9 dec (GEZIEN, Pro 1.2.20, Blender 4.2.23): 37% minder weg, zelfde bereik, dikkere wand. Op 3 figuren dezelfde kant op: voorstel ACHTER 0 voor de knie in 1.2.21, op een tak met keurder en e2e. De extra wandcontrole is alleen nodig voor ACHTER < 0.
 
 ## Klaar
+- 9 dec avond: Pro 1.2.20 klaar om te plakken (elleboog die al gebogen is, plak-1.2.20.md op claude/blender-place-hinge-elleboog 66b46bb7, zip df5764b1, e2e 48214966511 en 48399517197 groen in 4.2, 5.2, 5.3, keurder ja). Gratis 0.1.7 met Mixamo-fix klaar op claude/blender-gratis-017 (3c3b5452, zip ed1bd850, e2e 48400727657 groen, keurder ja); tag click-joints-v0.1.7 zet de hoofdchat. VRoid ACHTER gemeten.
 - 9 dec nacht: Pro 1.2.19 live (hoofdchat, inhoud-hash 8ecc8346); docs-tip #hinge-bent live (site 354b720, gekeurd); elleboog-opvang voor 1.2.20 op tak place-hinge-elleboog (66df33dc, gekeurd), CI via claude/blender-place-hinge-elleboog; makerslijst weg 3 (3 makers met eigen kanaal, gekeurd).
 - 8 dec: docs-pagina (live sinds 8 dec 23:55), bewijsplan in de plaatsrij (nagekeurd ja), dit dossier.
 - 9 dec: Place hinge-fix op tak (gekeurd), ACHTER-proef, concept antwoord koper over de knie (`commercie/antwoorden/2026-12-09-koper-knie.md`); Pro 1.2.19 uitbrengklaar op tak `place-hinge-weigert` (790a57bf; code 39217af4 met melding "Placed mirrored"), plakkaart `producten/blender-gewrichten/winkel/plak-1.2.19.md`, keurder akkoord ja.
