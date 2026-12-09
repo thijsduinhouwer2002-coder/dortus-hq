@@ -453,3 +453,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 9 dec 00:47 hoofdchat: BOOTH Click Joints vindbaar-kans 3 (Pro 9296907: 2 regels boven, 12 tags erbij; gratis 9296940: naam 【無料】 vooraan, eerste regels, 10 tags, ♡-regel), curl GEZIEN ("Blender addon", 球体関節). Bron plaatsrij 2026-12-09-vindbaar.md.
 - 9 dec 00:47 hoofdchat: dortus.com Split Pro: takken splitpro-proberen (Pro-preview, ontgrendelen toont weer gratis delen) en split-knop-360 live (merge 60f1ef8), keurder nakeuring ja.
 - 9 dec 01:45 itch.io: Pin Cut gratis (No payments) live op https://thijs-dortus.itch.io/pin-cut als instap naar Click Cuts (plaatsrij pincut-itch, gekeurd Daan); Click Cuts itch: tag miniatures werd helmet, plus regel naar Pin Cut. Korte beschrijving met helmen niet geplaatst (itch max 120 tekens). GEZIEN curl 200.
+- 9 dec 01:35 itch.io Click Cuts: korte beschrijving versie 2 (113 tekens, 'even in thin helmets', gekeurd Daan) live. GEZIEN curl.

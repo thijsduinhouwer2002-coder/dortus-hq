@@ -27,7 +27,7 @@ Zoeklinks: `https://gumroad.com/products/search?query=<term>`, `https://superhiv
 Pagina: https://thijs-dortus.itch.io/click-cuts. Veld: **Short description or tagline** (dit is ook de og:description).
 - Oud (GEZIEN): `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit your bed, with pins and part numbers`
 - ~~Nieuw (151 tekens, door itch geweigerd: max 120)~~
-- **Nieuw, versie 2 (113 tekens, GEKEURD door Daan, `commercie/plaatsrij/keuring-2026-12-09-itch-tagline-daan.md`):** `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit, with pins, even in thin helmets`
+- **GEPLAATST 9 dec ±01:35 (hoofdchat), curl GEZIEN. Nieuw, versie 2 (113 tekens, was GEKEURD door Daan, `commercie/plaatsrij/keuring-2026-12-09-itch-tagline-daan.md`):** `Too big for your 3D printer? Split an STL or mesh in Blender into parts that fit, with pins, even in thin helmets`
 - Tag helmet: GEPLAATST door de hoofdchat (9 dec). Op de pagina staat de kanttekening al: "we tested 2 and 3 mm".
 Tags (10, nu: 3d-printing blender blender-addon cosplay mesh miniatures props split stl tool):
 - Oud: `miniatures`
