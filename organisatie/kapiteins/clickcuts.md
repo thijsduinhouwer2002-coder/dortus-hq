@@ -34,6 +34,9 @@ Alle cijfers GEZIEN met curl op de link, behalve Superhive-tellers van Split 3D 
 - Meting op 4 winkels en 5 termen (`commercie/plaatsrij/2026-12-09-clickcuts-vindbaar.md`). itch: plek 1 voor "split stl" en "stl splitter", 2 voor "blender split mesh", 3 voor "split model for 3d printing" (BedSplit Lite, gratis, staat 1). Gumroad Discover: nergens, want het account voldoet nog niet aan de eis van $100 saldo plus een risk-controle (DERDEN). Superhive: nog in review (403). Pin Cut: Awaiting Review. "cosplay helmet split": niemand staat daar.
 - Gekeurd door Daan: itch-tagline plus tag helmet, en gratis Pin Cut op itch (omslag blinde test GESLAAGD). Superhive-mail ligt klaar, alleen als antwoord.
 
+## Klaar (9 dec, run 4)
+- Helmbeeld voorbereid zonder Blender: `ontwerp/cuts-helm/` (Sci-Fi Helmet, CC0, holle schaal 3 mm, Split to fit A1 mini, exploded view, close-up blokje, draai van 24 frames, tekst). Scripts gecompileerd, tekst.py getest, maar nog niet in Blender gedraaid. Wacht op Blender (Click Joints gaat voor).
+
 ## Loopt
 - Superhive-review (wacht op Superhive).
 - Uitbrengen 1.1.21 en Pin Cut herindienen: bij de hoofdchat en Thijs (plaatsrij GEKEURD).
