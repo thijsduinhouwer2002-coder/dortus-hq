@@ -1,0 +1,137 @@
+# gemaakt: 2026-12-09T01:44:41Z
+# workflow: Meters (elke dag 06:30 NL) (.github/workflows/meters.yml)
+# run: 48205319004 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48205319004
+# commit: 72f40d9c tak main gestart door workflow_dispatch
+# mislukte stappen: meet: Meten, controleren en naar main
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== meet / Meten, controleren en naar main (laatste 128 van 128 regels) =====
+##[group]Run git config user.name "github-actions[bot]"
+git config user.name "github-actions[bot]"
+git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+for poging in 1 2 3 4; do
+  git fetch -q origin main
+  git reset -q --hard origin/main
+  python3 meters/meet.py
+  python3 meters/zoekplek.py || echo "zoekplek faalde, meet.py gaat wel door"   # plek per winkel per term, meters/zoekplek.md en .csv
+  python3 meters/zoekplek.py --paginas || echo "winkeltekst faalde"   # onze eigen winkelpagina's als tekst in meters/winkeltekst/ ("oud" voor de plaatsrij, ook voor de cloud)
+  git add meters
+  if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
+  git commit -q -m "Meters $(date +%F) (workflow Meters, run ${GITHUB_RUN_ID})"
+  python3 organisatie/controle/check.py HEAD~1 HEAD
+  if git push -q origin HEAD:main; then echo "gepusht"; exit 0; fi
+  sleep $((poging * 10))
+done
+echo "push niet gelukt"; exit 1
+shell: /usr/bin/bash -e {0}
+env:
+  GUMROAD_ACCESS_TOKEN: ***
+  TZ: Europe/Amsterdam
+##[endgroup]
+stand.md geschreven, 65 metingen, verschil tegen 2026-12-08
+itch.io                  blender joints                         onbekend
+itch.io                  ball joint blender                     1
+itch.io                  articulated figure                     8
+itch.io                  action figure joints                   onbekend
+itch.io                  blender addon 3d print                 2
+itch.io                  split model 3d print                   4
+itch.io                  split stl                              2
+itch.io                  stl splitter                           2
+itch.io                  blender split mesh                     onbekend
+itch.io                  3d print too big                       niet in top 54
+Gumroad Discover         ball joint blender                     niet in top 14
+Gumroad Discover         articulated figure                     niet in top 86
+Gumroad Discover         action figure joints                   niet in top 71
+Gumroad Discover         vroid figure                           niet in top 90
+Gumroad Discover         blender joints                         niet in top 90
+Gumroad Discover         split stl                              niet in top 90
+Gumroad Discover         stl splitter                           niet in top 2
+Gumroad Discover         split model 3d print                   niet in top 90
+Gumroad Discover         blender split                          niet in top 90
+Gumroad Discover         3d print splitter                      niet in top 2
+Superhive                ball joint                             2
+Superhive                joints                                 9
+Superhive                action figure                          1
+Superhive                articulated                            9
+Superhive                3d print                               niet in top 47
+Superhive                split                                  niet in top 48
+Superhive                split mesh                             niet in top 47
+Superhive                3d printing                            niet in top 48
+Superhive                cut                                    niet in top 48
+Superhive                stl                                    niet in top 48
+Blender Extensions       ball joint                             1
+Blender Extensions       joints                                 1
+Blender Extensions       3d print                               14
+Blender Extensions       figure                                 1
+Blender Extensions       rig                                    niet in top 16
+Blender Extensions       split                                  niet in top 16
+Blender Extensions       cut                                    niet in top 16
+Blender Extensions       3d printing                            14
+Blender Extensions       connector                              niet in top 8
+Blender Extensions       dowel                                  niet in top 1
+BOOTH                    関節 blender                             12
+BOOTH                    可動フィギュア                                niet in top 60
+BOOTH                    VRoid フィギュア                            26
+BOOTH                    blender アドオン 3Dプリント                    2
+BOOTH                    ボールジョイント                               22
+BOOTH                    分割 3Dプリント                              33
+BOOTH                    blender 分割                             13
+BOOTH                    Blender addon                          niet in top 60
+BOOTH                    3Dプリント                                 niet in top 60
+BOOTH                    VRoid 3Dプリント                           2
+Printables               dummy 13 grip                          4
+Printables               dummy 13 joints                        10
+Printables               ball joint tolerance                   2
+Printables               poseable figure                        29
+Printables               vroid                                  1
+Printables               blender addon                          niet in top 1
+Printables               split model                            29
+Printables               clearance test                         60
+Printables               magnet tolerance                       niet in top 16
+Printables               split sword                            7
+Thingiverse              ball joint                             onbekend
+Thingiverse              dummy 13                               onbekend
+Thingiverse              split model                            onbekend
+Thingiverse              articulated figure                     onbekend
+Thingiverse              clearance test                         onbekend
+Cults3D                  ball joint                             onbekend
+Cults3D                  dummy 13 joints                        onbekend
+Cults3D                  split model                            onbekend
+Cults3D                  articulated figure                     onbekend
+Cults3D                  blender addon                          onbekend
+dortus.com (DuckDuckGo)  split stl online                       onbekend
+dortus.com (DuckDuckGo)  stl splitter                           onbekend
+dortus.com (DuckDuckGo)  split stl for 3d printing              onbekend
+dortus.com (DuckDuckGo)  cut stl into parts free                onbekend
+dortus.com (DuckDuckGo)  model too big for 3d printer           onbekend
+dortus.com (DuckDuckGo)  blender ball joint addon               onbekend
+dortus.com (DuckDuckGo)  3d print ball joint generator          onbekend
+dortus.com (DuckDuckGo)  vroid to 3d print                      onbekend
+dortus.com (DuckDuckGo)  blender split model for 3d printing    onbekend
+dortus.com (DuckDuckGo)  stl bed fit check                      onbekend
+dortus.com (Bing)        split stl online                       onbekend
+dortus.com (Bing)        stl splitter                           niet in top 10
+dortus.com (Bing)        blender ball joint addon               onbekend
+dortus.com (Bing)        vroid to 3d print                      onbekend
+dortus.com (Bing)        model too big for 3d printer           onbekend
+zoekplek.md geschreven, 85 regels erbij in zoekplek.csv
+itch-click-cuts: geschreven (200)
+itch-click-joints: geschreven (200)
+itch-click-joints-pro: geschreven (200)
+itch-pin-cut: geschreven (200)
+itch-stl-splitter: geschreven (200)
+gumroad-click-joints-pro: geschreven (200)
+gumroad-click-cuts: geschreven (200)
+gumroad-split-pro: geschreven (200)
+superhive-click-joints-pro: geschreven (200)
+superhive-click-cuts: niet gelezen (http 403), oud bestand blijft staan
+booth-click-joints-pro: geschreven (200)
+booth-click-joints: geschreven (200)
+booth-click-cuts: geschreven (200)
+blender-click-joints: geschreven (200)
+blender-click-cuts-lite: niet gelezen (http 404), oud bestand blijft staan
+dortus-split: geschreven (200)
+Controle openbare repo: NIET OK. Haal dit weg (persoonsgegevens: schrijf 'staat bij Thijs'):
+  meters/winkeltekst/blender-click-joints.txt:4: gedachtestreepje
+##[error]Process completed with exit code 1.
