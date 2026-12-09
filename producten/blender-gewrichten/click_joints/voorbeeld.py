@@ -56,7 +56,10 @@ def maak_figuur(context):
     bm.to_mesh(ruw)
     bm.free()
     hulp = bpy.data.objects.new(NAAM + " (raw)", ruw)
-    collectie = context.collection or context.scene.collection
+    collectie = context.scene.collection
+    laag = context.view_layer.active_layer_collection
+    if laag is not None and not (laag.exclude or laag.hide_viewport or laag.collection.hide_viewport):
+        collectie = laag.collection  # anders (uitgesloten of verborgen) de scene zelf, zodat de remesh telt en het figuur te zien is
     collectie.objects.link(hulp)
     try:
         rm = hulp.modifiers.new("remesh", "REMESH")
@@ -90,7 +93,7 @@ class CLICK_JOINTS_OT_voorbeeld(bpy.types.Operator):
     bl_idname = "click_joints.voorbeeld"
     bl_label = "Load sample character"
     bl_description = ("Add a small sample character (117 mm tall, watertight) at the 3D cursor, "
-                      "so you can try Place joint right away")
+                      "so you can try Place joint right away. Works in Object Mode")
     bl_options = {"REGISTER", "UNDO"}
 
     @classmethod

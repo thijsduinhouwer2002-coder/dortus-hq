@@ -103,6 +103,22 @@ def alles():
     bpy.context.view_layer.update()
     bpy.data.objects.remove(tijdelijk)
     ob = _nieuw("mm")
+    # keuring Kan 1: actieve collectie uitgesloten: het figuur komt dan in de scene zelf, gesloten en zichtbaar
+    uit = bpy.data.collections.new("cj_uitgesloten")
+    bpy.context.scene.collection.children.link(uit)
+    laag = bpy.context.view_layer.layer_collection.children[uit.name]
+    bpy.context.view_layer.active_layer_collection = laag
+    laag.exclude = True
+    bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children[uit.name]
+    extra = _nieuw("uitgesloten collectie")
+    stap("voorbeeld uitgesloten collectie: in de scene zelf en zichtbaar",
+         extra is not None and extra.name in bpy.context.scene.collection.objects and extra.visible_get())
+    if extra is not None:
+        weg([extra])
+    bpy.data.collections.remove(uit)
+    bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection
+    if ob is not None:
+        figuren.maak_actief(ob)
     if ob is not None:
         # knie: voorkant van het rechterbeen (x = -11, straal 7,5) op z = 26, kijker van voren, zoals Shift + rechtsklik
         raak, punt, _, _ = ob.ray_cast(Vector((-11, -60, 26)) * u(), Vector((0, 1, 0)))

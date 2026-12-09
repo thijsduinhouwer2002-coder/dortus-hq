@@ -40,7 +40,7 @@ env:
   # figuur in code gebouwd, eigen werk onder GPL). Geen Pro-knop (voorwaarden 6.1 en 6.3). Release-stap blijft continue-on-error.
   TAG: click-joints-v0.1.8
   ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.8.zip
-  SHA: ed1bd85065b491f5b858779194540a82103dba5647b074093b1e4737b64dcb1d
+  SHA: 046e34641d811ca980ca57a5403e9ef3c96ff98b6d7e12ddb04d355c7bc49c74
   EXTENSIE: click_joints
   CHANGELOG: producten/blender-gewrichten/CHANGELOG.md
 

@@ -82,6 +82,7 @@ for n in namen:
 # 10 dec (GRATIS-018, tak claude/blender-gratis-018): gratis 0.1.8 = 0.1.7 (824a467a) plus voorbeeld.py (knop "Load sample character":
 # een in code gebouwd figuur, geen modelbestand, eigen werk onder GPL), paneel.py (die knop in stap 1), __init__.py (registreert
 # voorbeeld) en manifest 0.1.8. Geen Pro-knop: voorwaarden extensions.blender.org 6.1 en 6.3 verbieden dat in de Blender-UI.
+# Nakeuring 10 dec: voorbeeld.py zet het figuur in de scene zelf als de actieve collectie uitgesloten of verborgen is.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
@@ -101,7 +102,7 @@ GEKEURD = {
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "cb7fc96052343d360dffcd5b864d25620068d85316547eef5c88047efc0a576b",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
-    "voorbeeld.py": "21df3853786b8b98fcd803677c18f77c82c5c14ac1183a682053856b6d54de49",
+    "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "5517142f7f3572a9805f34abfb23fc45e983f684338831e8d896a3112ff29bd7",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
 }
