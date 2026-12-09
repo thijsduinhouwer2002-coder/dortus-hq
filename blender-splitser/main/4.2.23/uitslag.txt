@@ -14,7 +14,7 @@
 [sj-e2e] OK   operator split_joints.assemble_clip bestaat 
 [sj-e2e] waterdicht Suzanne: {'FINISHED'} -> Suzanne_watertight 2044 vlakken
 [sj-e2e] suzanne: plan {'FINISHED'} 8 stukken, n=[2, 2, 2]
-[sj-e2e] suzanne: split {'FINISHED'} in 1.82 s, solver EXACT
+[sj-e2e] suzanne: split {'FINISHED'} in 1.22 s, solver EXACT
 [sj-e2e] OK   suzanne: meer dan 1 stuk 8 stukken
 [sj-e2e] OK   suzanne stuk 1: past op het bed [84.7, 96.4, 115.3]
 [sj-e2e] OK   suzanne stuk 1: waterdicht slechte randen 0, volume 255459 mm3, per stap [0, 0, 0, 0, 0]
@@ -346,7 +346,7 @@
 [sj-e2e] OK   verschuif stuk 7: past en waterdicht 
 [sj-e2e] OK   verschuif stuk 8: past en waterdicht 
 [sj-e2e] haak: plan {'FINISHED'} 6 stukken, n=[3, 1, 3]
-[sj-e2e] haak: split {'FINISHED'} in 0.93 s, solver EXACT
+[sj-e2e] haak: split {'FINISHED'} in 0.67 s, solver EXACT
 [sj-e2e] OK   haak: meer dan 1 stuk 6 stukken
 [sj-e2e] OK   haak stuk 1: past op het bed [114.3, 114.3, 133.3]
 [sj-e2e] OK   haak stuk 1: waterdicht slechte randen 0, volume 1741063 mm3, per stap [0, 0, 0, 0, 0]
@@ -538,7 +538,7 @@
 [sj-e2e] OK   haak kleur: mesh en status blijven gelijk 
 [sj-e2e] waterdicht GlassAlpha: {'FINISHED'} -> GlassAlpha_watertight 3200 vlakken
 [sj-e2e] vaas: plan {'FINISHED'} 16 stukken, n=[2, 2, 4]
-[sj-e2e] vaas: split {'FINISHED'} in 3.76 s, solver EXACT
+[sj-e2e] vaas: split {'FINISHED'} in 2.67 s, solver EXACT
 [sj-e2e] OK   vaas: meer dan 1 stuk 16 stukken
 [sj-e2e] vaas: meldingen: 'Cut 8-10: thin wall: 2 pins in inner bosses\nCut 12-14: thin wall: 2 pins in inner bosses\nCut 11-13: thin wall: 2 pins in inner bosses\nCut 15-16: thin wall: 2 pins in inner bosses\nCut 8-11: thin wall: 2 pins in inner bosses\nCut 12-15: thin wall: 2 pins in inner bosses\nCut 10-13: thin wall: 2 pins in inner bosses\nCut 14-16: thin wall: 2 pins in inner bosses\nCut 4-8: no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint\nCut 7-11: no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint\nCut 6-10: no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint\nCut 9-13: no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint\nCut 8-12: too small for a pin: the face is 5.4 mm across, a 3 mm pin needs 5.8 mm. Glue this joint\nCut 11-15: too small for a pin: the face is 5.4 mm across, a 3 mm pin needs 5.8 mm. Glue this joint\nCut 10-14: too small for a pin: the face is 5.4 mm across, a 3 mm pin needs 5.8 mm. Glue this joint\nCut 13-16: too small for a pin: the face is 5.4 mm across, a 3 mm pin needs 5.8 mm. Glue this joint'
 [sj-e2e] OK   vaas stuk 1: past op het bed [144.3, 144.3, 150.0]
@@ -1039,7 +1039,7 @@
 [sj-e2e] OK   vaas kleur: mesh en status blijven gelijk 
 [sj-e2e] waterdicht Skull: {'FINISHED'} -> Skull_watertight 79582 vlakken
 [sj-e2e] schedel: plan {'FINISHED'} 8 stukken, n=[2, 2, 2]
-[sj-e2e] schedel: split {'FINISHED'} in 8.12 s, solver EXACT
+[sj-e2e] schedel: split {'FINISHED'} in 6.22 s, solver EXACT
 [sj-e2e] OK   schedel: meer dan 1 stuk 8 stukken
 [sj-e2e] OK   schedel stuk 1: past op het bed [90.2, 149.9, 106.6]
 [sj-e2e] OK   schedel stuk 1: waterdicht slechte randen 0, volume 335391 mm3, per stap [0, 0, 0, 0, 9, 0]
@@ -1396,7 +1396,7 @@
 [sj-e2e] OK   buis met blokjes stuk 2: past, waterdicht, buitenkant r max 30 r max 30.000
 [sj-e2e] OK   doos: 8 hoekpunten, geen voxel 
 [sj-e2e] doos: plan {'FINISHED'} 3 stukken, n=[3, 1, 1]
-[sj-e2e] doos: split {'FINISHED'} in 0.33 s, solver EXACT
+[sj-e2e] doos: split {'FINISHED'} in 0.24 s, solver EXACT
 [sj-e2e] OK   doos: meer dan 1 stuk 3 stukken
 [sj-e2e] OK   doos stuk 1: past op het bed [166.7, 150.0, 120.0]
 [sj-e2e] OK   doos stuk 1: waterdicht slechte randen 0, volume 2999634 mm3, per stap [0, 0, 0, 0, 0]
@@ -1510,7 +1510,7 @@
 [sj-e2e] melding: 'Error: These cuts make 301 cells (limit 200). Remove cuts or plan again\n'
 [sj-e2e] OK   meter fout: Split weigert 301 cellen {'CANCELLED'} cellen:301
 [sj-e2e] meter-omgezet: plan {'FINISHED'} 3 stukken, n=[3, 1, 1]
-[sj-e2e] meter-omgezet: split {'FINISHED'} in 0.34 s, solver EXACT
+[sj-e2e] meter-omgezet: split {'FINISHED'} in 0.24 s, solver EXACT
 [sj-e2e] OK   meter-omgezet: meer dan 1 stuk 3 stukken
 [sj-e2e] OK   meter-omgezet stuk 1: past op het bed [166.7, 150.0, 120.0]
 [sj-e2e] OK   meter-omgezet stuk 1: waterdicht slechte randen 0, volume 2999634 mm3, per stap [0, 0, 0, 0, 0]
@@ -1610,7 +1610,7 @@
 [sj-e2e] OK   meter fout: na omzetten 3 stukken 3
 [sj-e2e] waterdicht Suzanne: {'FINISHED'} -> Suzanne_watertight 2044 vlakken
 [sj-e2e] meter-suzanne: plan {'FINISHED'} 8 stukken, n=[2, 2, 2]
-[sj-e2e] meter-suzanne: split {'FINISHED'} in 1.77 s, solver EXACT
+[sj-e2e] meter-suzanne: split {'FINISHED'} in 1.24 s, solver EXACT
 [sj-e2e] OK   meter-suzanne: meer dan 1 stuk 8 stukken
 [sj-e2e] OK   meter-suzanne stuk 1: past op het bed [84.7, 96.4, 115.3]
 [sj-e2e] OK   meter-suzanne stuk 1: waterdicht slechte randen 0, volume 0 mm3, per stap [0, 0, 0, 0, 0]
@@ -1931,10 +1931,10 @@
 [sj-e2e] OK   meter-suzanne kleur: terug naar Per piece geeft dezelfde kleuren 
 [sj-e2e] OK   meter-suzanne kleur: mesh en status blijven gelijk 
 [sj-e2e] OK   meter echt: 8 stukken zoals in de mm-scene 8
-[sj-e2e] OK   schaal: basis zonder schaal heeft stukken en pennen ({'FINISHED'}, 8, 2840396.2878395347, 2)
-[sj-e2e] OK   schaal S 0.5: zelfde stukken, pennen en volume als zonder {'FINISHED'} 8 stukken, volume 2840400 tegen 2840396
-[sj-e2e] OK   schaal S Y 0.5: zelfde stukken, pennen en volume als zonder {'FINISHED'} 8 stukken, volume 2840400 tegen 2840396
-[sj-e2e] OK   schaal S X -1: zelfde stukken, pennen en volume als zonder {'FINISHED'} 8 stukken, volume 2840358 tegen 2840396
+[sj-e2e] OK   schaal: basis zonder schaal heeft stukken en pennen ({'FINISHED'}, 8, 2840357.7287389273, 2)
+[sj-e2e] OK   schaal S 0.5: zelfde stukken, pennen en volume als zonder {'FINISHED'} 8 stukken, volume 2840396 tegen 2840358
+[sj-e2e] OK   schaal S Y 0.5: zelfde stukken, pennen en volume als zonder {'FINISHED'} 8 stukken, volume 2840400 tegen 2840358
+[sj-e2e] OK   schaal S X -1: zelfde stukken, pennen en volume als zonder {'FINISHED'} 8 stukken, volume 2840400 tegen 2840358
 [sj-e2e] OK   tekst: paneel zegt dat het tekst is 'This is text, not a mesh'
 [sj-e2e] OK   tekst: Split to fit grijs 
 [sj-e2e] OK   tekst: na Convert to mesh geen tekstregel meer 
@@ -2194,7 +2194,7 @@
 [sj-e2e] OK   klik: geheugen 5000000 MANIFOLD 'Needs about 8 GB of memory'
 [sj-e2e] OK   klik: plek in mm gelijk aan de plek -83.3333 -83.3333
 [sj-e2e] klik: met de hand {'FINISHED'} {'FINISHED'} [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8
-[sj-e2e] klik: een klik {'FINISHED'} in 0.3 s [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8
+[sj-e2e] klik: een klik {'FINISHED'} in 0.2 s [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8
 [sj-e2e] OK   klik: een klik lukt {'FINISHED'}
 [sj-e2e] OK   klik: zelfde stukken als Plan plus Split 3 tegen 3
 [sj-e2e] OK   klik: zelfde pennen 8 tegen 8
@@ -2270,7 +2270,7 @@
 [sj-e2e] OK   video: link is onze Short van Draw cut https://youtube.com/shorts/lpwzHKMwZ-s
 [sj-e2e] OK   video: knoptip zegt wat het is Watch Draw cut (short video)
 [sj-e2e] OK   video: klik geeft precies die link door, één keer {'FINISHED'} ['https://youtube.com/shorts/lpwzHKMwZ-s']
-[sj-e2e] OK   video: filmknop direct na Cut piece, apart van de werkrij, zonder tekst {'FINISHED'} [(872, 'split_joints.split_to_fit', 'MOD_EXPLODE'), (168, 'split_joints.vrije_snede_tekenen', 'GREASEPENCIL'), (168, 'split_joints.vrije_snede', 'MOD_BOOLEAN'), (592, 'split_joints.video_draw_cut', 'FILE_MOVIE'), (592, 'split_joints.exporteer', 'EXPORT')]
+[sj-e2e] OK   video: filmknop direct na Cut piece, apart van de werkrij, zonder tekst {'FINISHED'} [(648, 'split_joints.split_to_fit', 'MOD_EXPLODE'), (376, 'split_joints.vrije_snede_tekenen', 'GREASEPENCIL'), (376, 'split_joints.vrije_snede', 'MOD_BOOLEAN'), (424, 'split_joints.video_draw_cut', 'FILE_MOVIE'), (424, 'split_joints.exporteer', 'EXPORT')]
 [sj-e2e] OK   video: één filmknop in het paneel ['split_joints.split_to_fit', 'split_joints.vrije_snede_tekenen', 'split_joints.vrije_snede', 'split_joints.video_draw_cut', 'split_joints.exporteer']
 [sj-e2e] magneet doos 6x2: split {'FINISHED'}, meldingen ''
 [sj-e2e] OK   magneet doos: 2 stukken 2
@@ -2564,7 +2564,7 @@
 [sj-e2e] OK   web eigen: zonder size_mm blijft het model gelijk 
 [sj-e2e] OK   web weigert zip zonder json Error: No click_cuts_settings.json in this zip. Split again on dortus.com/tools/split/
 [sj-e2e] OK   web weigert ander json Error: This is not a web tool settings file
-[sj-e2e] helm: split {'FINISHED'} in 0.85 s
+[sj-e2e] helm: split {'FINISHED'} in 0.59 s
 [sj-e2e] helm 3 mm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 3-4: thin wall: 2 pins in inner bosses\nCut 3-4: no room for the number on a part of this face\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 2-4: thin wall: 2 pins in inner bosses\nCut 2-4: no room for the number on a part of this face'
 [sj-e2e] OK   helm 3 mm: meer dan 1 stuk 4 stukken
 [sj-e2e] OK   helm 3 mm stuk 1: past op het bed [110.0, 110.0, 110.1]
@@ -2617,9 +2617,9 @@
 [sj-e2e] helm 3 mm: UITSLAG ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] OK   helm 3 mm: uitslag noemt de binnenblokjes ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] naven: beeld niet gemaakt: RuntimeError('Error: Cannot write a single file with an animation format selected\n')
-[sj-e2e] helm: split {'FINISHED'} in 0.39 s
+[sj-e2e] helm: split {'FINISHED'} in 0.28 s
 [sj-e2e] OK   helm 3 mm: zonder binnenblokjes geen pennen (zoals voor 1.1.20) 0 gaten
-[sj-e2e] helm: split {'FINISHED'} in 0.7 s
+[sj-e2e] helm: split {'FINISHED'} in 0.49 s
 [sj-e2e] helm 2 mm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 3-4: thin wall: 2 pins in inner bosses\nCut 3-4: no room for the number on a part of this face\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 2-4: thin wall: 2 pins in inner bosses\nCut 2-4: no room for the number on a part of this face'
 [sj-e2e] OK   helm 2 mm: meer dan 1 stuk 4 stukken
 [sj-e2e] OK   helm 2 mm stuk 1: past op het bed [110.0, 110.0, 110.1]
@@ -2672,6 +2672,6 @@
 [sj-e2e] helm 2 mm: UITSLAG ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] OK   helm 2 mm: uitslag noemt de binnenblokjes ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] naven: beeld niet gemaakt: RuntimeError('Error: Cannot write a single file with an animation format selected\n')
-[sj-e2e] helm: split {'FINISHED'} in 0.24 s
+[sj-e2e] helm: split {'FINISHED'} in 0.17 s
 [sj-e2e] OK   helm 2 mm: zonder binnenblokjes geen pennen (zoals voor 1.1.20) 0 gaten
 [sj-e2e] KLAAR 0 FOUT []
