@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (claude-blender-place-hinge-1.2.19) (terugval: laatste run, geslaagd of niet)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 48187344715, commit 87c3605ee48dd75faf15e3cf3640145eed424d0b, 2026-12-08T23:39:03Z
+Referentie: run 48189860925, commit 6a62490561a9523b4e51f589af3a70f4b9689040, 2026-12-08T23:56:31Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -43,3 +43,5 @@ Referentie: run 48187344715, commit 87c3605ee48dd75faf15e3cf3640145eed424d0b, 20
 | p13-d-x.png | 57 px (0.003%), ruis | |
 | p13-e-x.png | 8 px (0.000%), ruis | |
 | p14b-e-x.png | gelijk | |
+| 11-scharnier-x.png | nieuw (niet in de referentie) | |
+| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
