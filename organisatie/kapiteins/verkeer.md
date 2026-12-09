@@ -43,6 +43,7 @@ Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMel
 - Regisseur: `commercie/filmpjes/youtube-zoektermen-2026-12-09.md` (3 tutorials op zoekterm).
 
 ## Klaar
+- 9 dec ±04:00 NL (cloud): geen nieuwe plekken (11 gekeurd en niet geplaatst, stap 1 van de opdracht). Contactwegen nagekeken: Clever Creations als antwoord in het eigen Gmail-gesprek van 28 nov (geen formulier); VoxelMatters heeft geen redactie-adres, route is formulier /contribute/ (DERDEN, WebSearch). Overzicht 'plaatsbaar door de hoofdchat' en 'voor Thijs' bovenaan `commercie/plaatsrij/2026-12-09-verkeer-b.md`. Netwerk nog steeds dicht (curl 000).
 - 9 dec ±02:00 NL (cloud): 3 nieuwe plekken (Product Hunt, r/cosplayprops, r/BambuLab) geschreven door 3 werkers, gekeurd door een aparte keurder. Regels van de subs niet leesbaar (netwerk), staat als check voor de hoofdchat.
 - 9 dec ±00:05 NL (cloud): 3 nieuwstips knipper geschreven en gekeurd; nieuwe soort plek: sites die al over een gratis browser-splitter schreven (bron `commercie/vermeldingen/artikelen-stl-splitter.md`).
 - 8 dec: onderzoek 15 plekken, 5 plakklare berichten met eigen utm, keuring plus nakeuring, YouTube-plan.
@@ -56,6 +57,7 @@ Afgevallen: Blender Community Discord, VRChat Discord, Bambu Lab Official, 3DMel
 De cloudomgeving van deze geplande taak laat alleen GitHub door: curl naar dortus.com, arctic-shift, discord.com, extensions.blender.org, gumroad, api.printables.com en news.ycombinator.com geeft 403 van de proxy. WebSearch werkt wel. Gevolg: geen regels van fora lezen, geen nulmetingen, geen live pagina's nakijken. Tot Thijs het netwerkbeleid van de omgeving ruimer zet, schrijft de cloud-kapitein alleen op feiten die al gekeurd in de repo staan. organisatie/start.sh en ruflo/start.sh hangen hier ook (time-out).
 
 ## Volgende 3 stappen
+(9 dec ±04:00 NL: van 11 gekeurde plekken zijn er 2 door de hoofdchat te versturen (Clever Creations, VoxelMatters); de andere 9 vragen een account van Thijs. Volgende run: pas nieuwe plekken als er minder dan 5 open staan, en dan alleen mail aan redacties of formulieren zonder captcha.)
 (9 dec ±02:00 NL: geen nieuwe meting mogelijk, netwerk laat alleen GitHub door; stand ongewijzigd.)
 - Nieuw: Product Hunt wacht op een vierkante thumbnail met GESLAAGDE blinde test (kapitein Split Pro of Daan) en een makeraccount van Thijs.
 0. Thijs: netwerkbeleid van de cloudomgeving ruimer zetten (minstens dortus.com, arctic-shift.photon-reddit.com, discord.com, api.printables.com, extensions.blender.org), anders kan de cloud-kapitein niet meten en geen regels lezen.
