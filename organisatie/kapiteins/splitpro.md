@@ -44,6 +44,12 @@ Als de tool in het eerste scherm staat en Split Pro pas na het knippen verschijn
 - Open kan-punt: knip.js geeft tussenstukken nooit vrij (`.delete()`), bij elke knipbeurt, gratis of Pro (vermoeden, niet gemeten).
 - Voorstel volgende stap (verkeer is nu het knelpunt, ±19 weergaven van de knipper per dag): een gratis itch.io-pagina voor de browserknipper, met de koopknop naar Split Pro (utm_source=itch). Daar staan BedSplit Lite en PrintForge bovenaan bij "split stl", en wij hebben er niets voor de webtool. Dat is een nieuwe winkelpagina, dus Daan of Lotte keuren mee, en het omslagbeeld (een echte schermafbeelding van de tool) gaat door de blinde test. Samen met kapitein Vindbaarheid, die itch meet.
 
+## Run 5 (9 dec, gekeurd, plaatsrij `commercie/plaatsrij/2026-12-09-splitpro-itch.md`)
+- Gratis itch.io-pagina voor de browserknipper, plakklaar: titel, korte tekst, beschrijving, tags, projectinstellingen, omslag 630x500 (blinde test GESLAAGD, Gemini 1,0, Daan ja), 4 schermafbeeldingen en een voorbeeldzip uit de echte tool.
+- Zoekplek op itch (GEZIEN 9 dec): Click Cuts staat 1 op "split stl", "stl splitter" en "split stl online"; er staat geen enkele browserknipper op itch.
+- Les: met de headless vlag `--use-gl=swiftshader` raakt de WebGL-context kwijt (een kapot-icoon in de 3D-weergave). Alleen `--enable-unsafe-swiftshader` werkt goed.
+- Volgende: een week na plaatsen de plek op itch meten en Amami/Gumroad bekijken voor `itch-split-*`.
+
 ## Volgende 3 stappen
 1. Na merge en live: meting na 24 en 72 uur (Amami `split-bestand-geladen` per weergave, `pro-kaart-getoond`, `koop-gumroad-split-pro` per plek; Gumroad checkout-opens). Vraag het scorebord om een regel Split Pro-kliks per plek (bestand van de meter-agent, niet van mij).
 2. Kan-punten uit de keuring: knop ook op 390 x 844 en 1366 x 768 in het eerste scherm; nummer in de tekening altijd horizontaal; kaart direct onder de downloadknoppen; app.js splitsen (kaart naar `procard.js`).
