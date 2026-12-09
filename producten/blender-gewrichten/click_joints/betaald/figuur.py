@@ -145,7 +145,8 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     bron.pop("cj_te_dicht_mm", None)
     bron.pop("cj_weigering", None)
     from . import scharnier_vorm
-    knie = sleutel == "KNEE" and soort == "HINGE"
+    knie = sleutel == "KNEE" and soort == "HINGE" and not soort_over  # de schuine knie (#1073) houdt de oude as
+    scharnier_vorm.TERUG[0] = False
     if knie:
         scharnier_vorm.ACHTER_NU[0] = scharnier_vorm.ACHTER_KNIE  # 1.2.21: as midden in de knie (scharnier_vorm)
     try:
@@ -153,10 +154,12 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
             uitslag = _snij(context, soort, stand, graden_vrij)
         except RuntimeError as e:  # een ERROR-melding van de onderliggende operator komt hier als fout binnen
             uitslag = e
-        if knie and not (isinstance(uitslag, set) and "FINISHED" in uitslag) and "cj_te_dicht_mm" not in bron:
-            # 1.2.21: lukt de knie met de as in het midden niet, dan dezelfde plek met de oude as. Gezien in 4.2.23 op
-            # de studio-robot (toetsen_knie_midden, linkerknie): met e = 0 gaf de Exact-snede "no watertight parts",
-            # met de oude as kwam er een scharnier. Het figuur is na een geweigerde snede ongewijzigd.
+        if knie and isinstance(uitslag, RuntimeError) and "no watertight parts" in str(uitslag) and not scharnier_vorm.TERUG[0]:
+            # 1.2.21: geeft de snede van de knie met de as in het midden open randen, dan dezelfde plek met de oude as.
+            # Gezien in 4.2.23 op de studio-robot (toetsen_knie_midden, linkerknie): met e = 0 "no watertight parts",
+            # met de oude as een scharnier. Alleen bij die snijfout: bij "overlap" of Tight neemt Figure from rig zelf
+            # de volgende plek, nog met e = 0 (keuring bec274f5: op MakeHuman werd het anders de oude as). Niet als
+            # scharnier.py de oude as al probeerde (TERUG). Het figuur is na een geweigerde snede ongewijzigd.
             scharnier_vorm.ACHTER_NU[0] = None
             bron.pop("cj_weigering", None)
             try:
@@ -165,6 +168,7 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
                 uitslag = e
     finally:
         scharnier_vorm.ACHTER_NU[0] = None
+        scharnier_vorm.TERUG[0] = False
     if isinstance(uitslag, RuntimeError):
         return False, str(uitslag).replace("Error: ", "").strip(), []
     if "FINISHED" not in uitslag:

@@ -383,6 +383,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             ruim_op(hulp)
             oud = vorm.ACHTER_NU[0]
             vorm.ACHTER_NU[0] = None
+            vorm.TERUG[0] = True
             try:
                 return CLICK_JOINTS_OT_plaats_scharnier.execute(self, context)
             finally:

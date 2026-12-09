@@ -8,8 +8,8 @@ alleen als vergelijking), dan zoals de add-on uitkomt. Eisen voor de tweede keer
 - wand naast de wangen (min(zij+ + e, zij- - e) - (Rn + s/2)) minstens 0,3 mm;
 - alle delen gesloten en elk deel één stuk; na afloop staat ACHTER_NU weer op None;
 - op Rigify: de extra zwaai-uitsparing (scharnier_zwaai) ontstaat bij elke knie (cj_zwaai_van) en het deel blijft heel.
-Zonder snijden: plaats_gewricht zet ACHTER_KNIE alleen voor KNEE neer (ELBOW en ANKLE houden ACHTER), en probeert een
-geweigerde knie nog eens met de oude as.
+Zonder snijden: plaats_gewricht zet ACHTER_KNIE alleen voor een gewone KNEE neer (de schuine knie, ELBOW en ANKLE
+houden ACHTER), en probeert een knie alleen na "no watertight parts" nog eens met de oude as (niet na "overlap").
 Op Rigify een derde keer met een nep-mislukte zwaai-uitsparing bij de as in het midden (zoals gezien in 4.2.23 met eerst
 de ellebogen: open rand, knie 127 in plaats van 135): dan komt dezelfde knie er met de oude as, op het volle bereik.
 Gemeten 9 dec (4.2.23, Pro 1.2.20 met ACHTER als proef): VRoid AvatarSample_D 11.020 naar 6.962 mm3, Rigify 4.333 naar
@@ -170,23 +170,31 @@ def ronde(naam, achter_knie, nep_zwaai=False):
 
 
 def vlag():
-    """Zonder snijden: welke ACHTER_NU ziet de snede per sleutel, en staat hij daarna weer op None."""
+    """Zonder snijden: welke ACHTER_NU ziet de snede per geval, en staat hij daarna weer op None."""
     vorm = importlib.import_module(P + "betaald.scharnier_vorm")
     figm = importlib.import_module(P + "betaald.figuur")
-    echt, gezien = figm._snij, {}
+    echt, gezien, nu = figm._snij, {}, [None, None]
 
     def snij(context, soort, stand, graden_vrij=0):
-        gezien.setdefault(nu[0], []).append(vorm.ACHTER_NU[0])
+        rij = gezien.setdefault(nu[0], [])
+        rij.append(vorm.ACHTER_NU[0])
+        if nu[1] and len(rij) == 1:
+            raise RuntimeError("Error: " + nu[1])
         return {"CANCELLED"}
-    figm._snij, nu = snij, [None]
+    figm._snij = snij
+    gevallen = (("KNEE open", "KNEE", "The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.", None),
+                ("KNEE overlap", "KNEE", "The parts overlap before they move; the mesh is unchanged.", None),
+                ("KNEE schuin", "KNEE", None, ("HINGE", 90)),
+                ("ELBOW", "ELBOW", None, None), ("ANKLE", "ANKLE", None, None))
     try:
-        for sleutel in ("KNEE", "ELBOW", "ANKLE"):
-            nu[0] = sleutel
-            figm.plaats_gewricht(bpy.context, sleutel)
+        for naam, sleutel, fout, over in gevallen:
+            nu[:] = [naam, fout]
+            figm.plaats_gewricht(bpy.context, sleutel, soort_over=over)
     finally:
         figm._snij = echt
-    check(gezien == {"KNEE": [0.0, None], "ELBOW": [None], "ANKLE": [None]} and vorm.ACHTER_NU[0] is None,
-          f"alleen een knie krijgt ACHTER_KNIE, na een weigering nog eens met de oude as ({gezien}), daarna None")
+    verwacht = {"KNEE open": [0.0, None], "KNEE overlap": [0.0], "KNEE schuin": [None], "ELBOW": [None], "ANKLE": [None]}
+    check(gezien == verwacht and vorm.ACHTER_NU[0] is None and not vorm.TERUG[0],
+          f"alleen een gewone knie krijgt ACHTER_KNIE; alleen na open randen nog eens met de oude as ({gezien}), daarna None")
 
 
 def main():

@@ -36,9 +36,10 @@ ACHTER = 0.15     # e = ACHTER keer de dikte langs de buigkant
 # AvatarSample_D (297 mm): voor twee knieen 6.962 mm3 weg in plaats van 11.020, bereik 135 bij beide, wand 3,2 mm in
 # plaats van 0,86; op MakeHuman per knie ongeveer 3.000 in plaats van 6.400 mm3. Niet bij de elleboog: daar zakte het
 # bereik op MakeHuman van 140 naar 96 graden. Alleen via figuur.plaats_gewricht met sleutel KNEE (Figure from rig en
-# de knop Knee); de gewone knop Place hinge weet niet welk lid het is en houdt ACHTER.
+# de knop Knee), niet de schuine knie (#1073); de gewone knop Place hinge weet niet welk lid het is en houdt ACHTER.
 ACHTER_KNIE = 0.0
 ACHTER_NU = [None]  # None = ACHTER; figuur.plaats_gewricht zet hier ACHTER_KNIE neer zolang een knie wordt gesneden
+TERUG = [False]     # scharnier.py viel voor deze knie al terug op ACHTER (dan probeert figuur.py dat niet nog eens)
 KNOKKEL = 0.35    # R = KNOKKEL keer de halve dikte
 WANG = 0.20       # Rn = R + s + WANG keer de halve dikte
 MARGE = 0.0       # graden onder de stand; 0, want de rand van het stopvlak wordt gemeten (vlak_lengte)
