@@ -32,6 +32,13 @@ from . import scharnier_neus as neus
 STANDEN = (90, 115, 135)
 STAND_STANDAARD = 115
 ACHTER = 0.15     # e = ACHTER keer de dikte langs de buigkant
+# 1.2.21 (9 dec): bij een knie ligt de as midden in het lid (e = 0). Gemeten met Figure from rig op VRoid
+# AvatarSample_D (297 mm): voor twee knieen 6.962 mm3 weg in plaats van 11.020, bereik 135 bij beide, wand 3,2 mm in
+# plaats van 0,86; op MakeHuman per knie ongeveer 3.000 in plaats van 6.400 mm3. Niet bij de elleboog: daar zakte het
+# bereik op MakeHuman van 140 naar 96 graden. Alleen via figuur.plaats_gewricht met sleutel KNEE (Figure from rig en
+# de knop Knee); de gewone knop Place hinge weet niet welk lid het is en houdt ACHTER.
+ACHTER_KNIE = 0.0
+ACHTER_NU = [None]  # None = ACHTER; figuur.plaats_gewricht zet hier ACHTER_KNIE neer zolang een knie wordt gesneden
 KNOKKEL = 0.35    # R = KNOKKEL keer de halve dikte
 WANG = 0.20       # Rn = R + s + WANG keer de halve dikte
 MARGE = 0.0       # graden onder de stand; 0, want de rand van het stopvlak wordt gemeten (vlak_lengte)
@@ -139,7 +146,7 @@ def maten(bvh, frame, s, stand, u):
         return None, "Put the 3D cursor inside the mesh to place a hinge."
     wx = min(zij[0], zij[1])          # halve breedte langs H
     wy = min(zij[2], zij[3])          # halve dikte langs de buigkant
-    e = ACHTER * 2 * wy
+    e = (ACHTER if ACHTER_NU[0] is None else ACHTER_NU[0]) * 2 * wy
     r = KNOKKEL * wy
     rn = r + s + WANG * wy
     tw = wx / 3 - s / 2
