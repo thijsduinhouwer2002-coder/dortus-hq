@@ -10,10 +10,11 @@ OUD = 'rauw/film-v1.mp4'
 if not os.path.exists(OUD): shutil.copy('film-stil.mp4', OUD)
 # 1. beelden: bijsnijden rond de olifant (zit iets links van het midden), op de achtergrond van versie 1
 bg0 = Image.new('RGB', (1080, 1920), (236, 238, 244))
-fr = sorted(glob.glob('rauw/open/f*.png'))[:45]
+BRON = os.environ.get('BRON', 'rauw/open4')   # rauw/open4 = toon_delen.mjs (versie 4), rauw/open = opening.mjs (versie 3)
+fr = sorted(glob.glob(BRON + '/f*.png'))[:45]
 for i, f in enumerate(fr):
     im = Image.open(f).convert('RGB'); w, h = 940, 761; cx, cy = 515, 450
-    im = im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2)).resize((1080, 874), Image.LANCZOS)
+    if BRON == 'rauw/open': im = im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2)).resize((1080, 874), Image.LANCZOS)
     b = bg0.copy(); b.paste(im, (0, 380)); b.save(f'tekst/open/{i:03d}.png')
 # 2. teksten zoals versie 1: gele vraag, PART 4, band "Free, in your browser"
 im = Image.new('RGBA', (1080, 1920), (0,0,0,0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, 74)

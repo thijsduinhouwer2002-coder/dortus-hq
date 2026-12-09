@@ -34,6 +34,12 @@ Knipper op A1: "4 numbered parts, all fit the bed", "12 pins, 0.20 mm clearance,
 - Blinde test: set `organisatie/blindtest/sets/groei-tiktok-fit-4.json` (zelfde rol en concurrenten als fit-3).
 - Kan-punt A5 (band "A 39 cm elephant" iets later) niet gedaan: de rest van de film is bewust gelijk gelaten, zodat alleen beeld 0 nagekeurd hoeft.
 
+## Versie 4: opening met de pennen in beeld (blinde test v3 NIET GESLAAGD, 9 dec 03:58)
+- Blinde test van versie 3: Gemini twee keer plek 3, "lacks visible connectors", "show visible alignment pins" (organisatie/blindtest/uitslag/groei-tiktok-fit-4-2026-12-09-0358.md). De kijker van de knipper toont de delen dicht op elkaar, dus de pennen zie je daar niet.
+- Nieuw: `export_delen.mjs` draait de echte splitModel uit knip.js (lokale kopie, md5 gelijk aan live) op de olifant voor de A1 en schrijft de echte bestanden weg: 4 delen met gaten en de pen (5 x 5 x 12 mm), plus de plek en richting van alle 12 gaten (GEZIEN: 4 delen, 12 pennen, pins_5mm_x12.stl). `toon_delen.mjs` zet die bestanden in een eigen three.js-beeld (zelfde kleuren en nummers als de knipper): delen 38 procent uit elkaar, elke pen op de plek van zijn gat, verschoven met de delen eromheen. De draai gaat van 8 naar 30 graden.
+- Eerlijk voor de keurder: beeld 0 tot 1,5 s is dus **niet de kijker van de knipper**, maar een uit-elkaar-beeld van de echte bestanden die de knipper geeft. Vormen en pennen zijn echt; de plek van de pennen tussen de delen is getekend (in het echt zitten ze half in elk gat). Daarna begint de echte opname van de tools, zoals versie 1.
+- Film: 1080x1920, 30 bps, 18,17 s, stil. `BRON=rauw/open python3 maak_opening.py` maakt versie 3 opnieuw.
+
 ## Voorleestekst (ElevenLabs of Kokoro), zin voor zin, ongeveer 15 s
 1. Will it fit your printer?
 2. A thirty-nine centimeter elephant. One file.
