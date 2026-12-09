@@ -1,6 +1,6 @@
 # Plaatsrij: gratis STL Splitter (browser) op itch.io, met de weg naar Split Pro
 
-Status: GEKEURD (tekst: aparte keurder, nakeuring ja, `producten/blender-splitser/webtool/keuring/2026-12-09-itch-tekst.md`; beelden: blinde test r2 GESLAAGD, Gemini gemiddeld plek 1,0, plus Daan, nakeuring ja na zijn ene tekstpunt, `producten/blender-splitser/webtool/keuring/2026-12-09-itch-beeld-daan.md`)
+Status: GEPLAATST 9 dec ±02:00 (hoofdchat), https://thijs-dortus.itch.io/stl-splitter, curl 200 GEZIEN. Afwijkingen: korte tekst "with pin holes" werd "with pins" (itch max 120 tekens, 123 was te lang); sidebar-link itch-split-sidebar niet gezet (het formulier heeft geen websiteveld); AI-vraag ja voor tekst en code. Was: GEKEURD (tekst: aparte keurder, nakeuring ja, `producten/blender-splitser/webtool/keuring/2026-12-09-itch-tekst.md`; beelden: blinde test r2 GESLAAGD, Gemini gemiddeld plek 1,0, plus Daan, nakeuring ja na zijn ene tekstpunt, `producten/blender-splitser/webtool/keuring/2026-12-09-itch-beeld-daan.md`)
 
 Kapitein Split Pro, 9 dec 2026. De hoofdchat maakt de pagina aan op het bestaande itch-account (thijs-dortus). Niets is geplaatst.
 

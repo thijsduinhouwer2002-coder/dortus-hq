@@ -10,7 +10,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 00:47: ook live: Click Cuts 1.1.21 (Gumroad, itch, BOOTH, site), utm-door.js, Split-knop 390/360, Split Pro proberen, BOOTH Click Joints zoekwoorden. Pro 1.2.19 (knie-fix) wacht op groene e2e: oorzaak rood = #1182 gratis bestanden zonder keuring; fix 56782aa09 nagekeurd ja, kapitein-clickjoints werkt toets_zips-lijst bij en meldt run-ids.
 - Cloud-kapiteins Vindbaarheid en Verkeer hebben GEEN netwerk (proxy 403 op elke winkel, alleen github). Vraag aan Thijs: netwerktoegang van de cloud-omgeving 'Default' ruimer zetten (claude.ai/code, environment). Tot dan doet kapitein-clickcuts vindbaarheid lokaal.
-- Na 09:00: knie-antwoord koper (commercie/antwoorden/2026-12-09-koper-knie.md, 'small' weghalen), VoxelMatters en Clever Creations (plaatsrij verkeer-b, eerst Gmail), Click Joints bewijsplan-mails.
+- Na 09:00: knie-antwoord koper (commercie/antwoorden/2026-12-09-koper-knie.md, 'small' weghalen; docs-tip gebogen lid live: https://dortus.com/click-joints/docs/?utm_source=mail-koper-docs#hinge-bent, alleen elleboog getoetst, knie zelfde code: als extra regel toevoegen en de zin laten nakeuren), VoxelMatters en Clever Creations (plaatsrij verkeer-b, eerst Gmail), Click Joints bewijsplan-mails.
 
 - VRAAG THIJS (01:15): de toestemmingscontrole weigerde kapitein-clickjoints een push naar main (fix #1182 schaalfout 56782aa0 + bijgewerkte GEKEURD-lijst in e2e/toets_zips.py 096978ff, beide nagekeurd ja; klaar in worktree scratchpad/wt-schaal). Hoofdchat voert een geweigerde push niet via zichzelf uit. Thijs: zelf pushen of toestaan. Zonder dit blijft de Pro-build op main rood.
 
