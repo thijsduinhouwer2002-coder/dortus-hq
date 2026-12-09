@@ -20,6 +20,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 02:40: splitpro-4 (preview) live GEZIEN; splitpro-5 printerpagina's nog 404, kapitein-splitpro gevraagd te mergen. Makersberichten (weg 3) en VoxelMatters pas na 09:00; scharnier-MOET uit de makerskaart volgen.
 
+- 02:58: printerpagina's Split Pro live (4x200). Verkeer-trigger prompt strenger (alleen zelf plaatsbaar). Ochtendbericht Thijs bevat ook Product Hunt ja/nee (makeraccount). 1.2.20 elleboog: e2e 48206155148 loopt, 4.2-toets NIET versoepelen.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
