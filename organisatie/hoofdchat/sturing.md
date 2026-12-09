@@ -36,3 +36,8 @@ Discord laadt niet in Chrome op de HP (zwart scherm): Tripo-post blijft liggen; 
 - Verandering: itch-limiet 120 tekens staat nu in het geheugen van deze ronde; kapiteins moeten taglines eerst tellen (gezegd aan Click Cuts en Split Pro).
 - Criticus: 3 punten beantwoord (Reddit naar ochtendbericht, cloud-blind gekozen a+c, JLC-offerte haal ik zelf).
 - Thijs moest vragen: 0 nieuw.
+
+## Spiegel wo 9 dec 02:40
+- Wat bewoog: preview Split Pro live bevestigd; kerstsale Superhive afgevinkt (stond al aan, vraag aan Thijs vervalt).
+- Fout van mij: "kerstcampagne-formulier niet opgeslagen" stond sinds 00:15 als vraag bij Thijs, terwijl één blik in het dashboard het oploste. Les: voor iets naar Thijs gaat, eerst zelf kijken of het al geregeld is.
+- Criticus: geen nieuwe punten. Thijs moest vragen: 0 nieuw.

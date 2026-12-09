@@ -6,7 +6,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Live 8/9 dec nacht: Split Pro op dortus.com (tool boven de vouw, Pro na knippen) en Gumroad (nieuwe tekst, omslag); docs-pagina Click Joints; itch Click Cuts titel met STL Splitter; Superhive Pro $19, tag 3d-print, nieuwe eerste zin. Alles in commercie/geplaatst.md.
 - Kapiteins lokaal (SendMessage): kapitein-clickjoints (Place hinge-fix, werker loopt), kapitein-splitpro (utm-door, keurder loopt), kapitein-clickcuts (1.1.20 uitbrengklaar, keurder loopt). Cloud: Vindbaarheid, Verkeer, Criticus.
 - Plaatsrij open: Tripo Discord (Discord laadt niet in Chrome), BOOTH-teksten (vindbaar kans 3), bundel (wacht blinde test + testaankoop), Click Joints bewijsplan (mails pas na 09:00), Pin Cut herindienen (alleen Thijs, Blender ID), Reddit (Thijs).
-- Bij Thijs: testprint ja/nee (JLC-prijs nog ophalen), Reddit-posts, Pin Cut, Superhive kerstcampagne-formulier niet opgeslagen.
+- Bij Thijs: testprint ja/nee (JLC-prijs nog ophalen), Reddit-posts, Pin Cut. (Superhive kerst: opgelost 02:40, opt-in sitewide staat aan.)
 
 - 00:47: ook live: Click Cuts 1.1.21 (Gumroad, itch, BOOTH, site), utm-door.js, Split-knop 390/360, Split Pro proberen, BOOTH Click Joints zoekwoorden. Pro 1.2.19 (knie-fix) wacht op groene e2e: oorzaak rood = #1182 gratis bestanden zonder keuring; fix 56782aa09 nagekeurd ja, kapitein-clickjoints werkt toets_zips-lijst bij en meldt run-ids.
 - Cloud-kapiteins Vindbaarheid en Verkeer hebben GEEN netwerk (proxy 403 op elke winkel, alleen github). Vraag aan Thijs: netwerktoegang van de cloud-omgeving 'Default' ruimer zetten (claude.ai/code, environment). Tot dan doet kapitein-clickcuts vindbaarheid lokaal.
@@ -17,6 +17,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - 02:30: Pro 1.2.19 LIVE (Gumroad, itch, BOOTH, Superhive); Blendkit wacht op Thijs (Blender ID). VRChat-FBX-regel niet in de winkeltekst tot keuring. Elleboog-opvang 1.2.20 op tak place-hinge-elleboog (66df33dc, gekeurd, e2e start niet op die taknaam). Nieuw live: Pin Cut en gratis STL Splitter op itch, docs-tip #hinge-bent.
 
 - 02:50: TESTPRINT-offerte JLC3DP opgehaald: $25 print + $22,20 FedEx DDP = $47,20 (onder 60 euro). In het ochtendbericht aan Thijs: ja/nee met link jlc3dp.com/3d-printing-quote (upload staat in zijn upload-history). Ook in ochtendbericht: Reddit r/Dummy13 en r/meshyai (plaatsrij verkeer), netwerk cloud-omgeving, Blendkit 1.2.19 (Blender ID), push wt-schaal.
+
+- 02:40: splitpro-4 (preview) live GEZIEN; splitpro-5 printerpagina's nog 404, kapitein-splitpro gevraagd te mergen. Makersberichten (weg 3) en VoxelMatters pas na 09:00; scharnier-MOET uit de makerskaart volgen.
 
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
