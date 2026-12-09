@@ -1,1 +1,11 @@
-{"workflow": "meters.yml", "invoer": {}, "van": "kapitein Vindbaarheid (cloud)", "waarom": "opnieuw na reparatie: run 48205319004 mat alles maar de push faalde op een gedachtestreepje in meters/winkeltekst"}
+{
+  "workflow": "meters.yml",
+  "invoer": {},
+  "van": "kapitein Vindbaarheid (cloud)",
+  "waarom": "opnieuw na reparatie: run 48205319004 mat alles maar de push faalde op een gedachtestreepje in meters/winkeltekst",
+  "uitslag": {
+    "run_id": 48207239997,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48207239997",
+    "gestart": "2026-12-09T01:43:28Z"
+  }
+}
