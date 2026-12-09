@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-groei-20261209T001246",
+   "namespace": "dortus",
+   "value": "Knipfilm: draai eerst delen.mjs op je model; dieren met dunne uitsteeksels (paard, stierenkop) geven bij elke maat losse snippers, een compact model (olifant) niet. Kies in de bedpasser een printer waar het model zichtbaar buiten de doos steekt, anders leest 'too big' als 'past'.",
+   "tags": [
+    "groei"
+   ],
+   "createdAt": 1796775166568,
+   "updatedAt": 1796775166568
+  }
+ ]
+}
