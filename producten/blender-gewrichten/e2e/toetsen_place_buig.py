@@ -44,9 +44,19 @@ def gebogen_lid(naam="knik", r=5.0, lengte=40.0, knokkel=1.0):
 
 
 def _plaats(as_bron):
-    _herstart(stap, eigen)
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
+    figuren.mm_scene()
+    inst = bpy.context.scene.click_joints
+    inst.speling_mm, inst.as_bron, inst.uit_elkaar = 0.2, as_bron, False
+    lid = gebogen_lid()
+    figuren.maak_actief(lid)
+    _cursor((0.0, 0.0, 0.0), Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))  # zonder rotatie
+    try:
+        r = bpy.ops.click_joints.plaats_scharnier(stand="115", kijk_richting=(1.0, 0.0, 0.0), kijk_omhoog=(0.0, 0.0, 1.0))
+    except RuntimeError as e:
+        r = f"fout {str(e).strip()[:200]}"
+    return r, lid
 
 
 def _herstart(stap, eigen):
@@ -86,17 +96,6 @@ def _herstart(stap, eigen):
     stap("Herstart na overlap met verlies._Stil als self: volgende kandidaat geplaatst",
          r == {"FINISHED"} and a is not None and len(tel) >= 2, f"{r} beweegproeven {len(tel)} {stil.berichten[-2:]}")
     stap("  OVERSLAAN weer op 0", buig is not None and buig.OVERSLAAN[0] == 0, str(buig.OVERSLAAN if buig else None))
-    figuren.mm_scene()
-    inst = bpy.context.scene.click_joints
-    inst.speling_mm, inst.as_bron, inst.uit_elkaar = 0.2, as_bron, False
-    lid = gebogen_lid()
-    figuren.maak_actief(lid)
-    _cursor((0.0, 0.0, 0.0), Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))  # zonder rotatie
-    try:
-        r = bpy.ops.click_joints.plaats_scharnier(stand="115", kijk_richting=(1.0, 0.0, 0.0), kijk_omhoog=(0.0, 0.0, 1.0))
-    except RuntimeError as e:
-        r = f"fout {str(e).strip()[:200]}"
-    return r, lid
 
 
 def toets(stap, eigen):
@@ -111,5 +110,6 @@ def toets(stap, eigen):
     r2, lid2 = _plaats("CURSOR")
     stap("Place hinge op een scherp geknikte buis (as-bron Cursor): blijft TIGHT_KORT",
          r2 == {"CANCELLED"} and lid2.get("cj_weigering") == neus.TIGHT_KORT, f"{r2} {lid2.get('cj_weigering')}")
+    _herstart(stap, eigen)
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
