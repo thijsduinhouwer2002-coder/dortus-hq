@@ -45,12 +45,14 @@ const nKlik = k;
 await page.evaluate(() => document.querySelector('#go').scrollIntoView({ block: 'center' }));
 await page.waitForTimeout(400);
 const b = await page.locator('#go').boundingBox(); const gx = b.x + b.width / 2, gy = b.y + b.height / 2;
-const G = { x: 20, y: Math.max(0, gy - 500), width: 500, height: 889 };
-await page.mouse.move(gx + 100, gy + 90);
-for (let i = 1; i <= 10; i++) { await page.mouse.move(gx + 100 - 100 * i / 10, gy + 90 - 90 * i / 10); await shot(G); }
-await page.mouse.down(); await shot(G); await page.mouse.up();
-await page.waitForFunction(() => !document.querySelector('#result').hidden, null, { timeout: 120000 });
+// Lotte #1251 moet 3: ingezoomd op de knop, muis op de knop op het klikmoment, en pas na de klik naar het resultaat.
+const ZW = 480, ZH = Math.round(480 * 16 / 9);
+const G = { x: Math.max(0, Math.min(540 - ZW, gx - ZW / 2)), y: Math.max(0, gy - ZH * 0.45), width: ZW, height: ZH };
+await page.mouse.move(gx + 70, gy + 120);
+for (let i = 1; i <= 12; i++) { await page.mouse.move(gx + 70 - 70 * i / 12, gy + 120 - 120 * i / 12); await shot(G); }
 for (let i = 0; i < 6; i++) await shot(G);
+await page.mouse.down(); for (let i = 0; i < 4; i++) await shot(G); await page.mouse.up();
+await page.waitForFunction(() => !document.querySelector('#result').hidden, null, { timeout: 120000 });
 const sum = await page.textContent('#sum'), sub = await page.textContent('#sub'); console.log('sum', sum, '|', sub);
 const nMake = k;
 await page.evaluate(() => window.scrollTo(0, document.querySelector('#view').getBoundingClientRect().top + scrollY - 50));

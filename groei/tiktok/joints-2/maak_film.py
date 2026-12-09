@@ -6,7 +6,11 @@ os.makedirs('tekst', exist_ok=True)
 from PIL import Image, ImageDraw, ImageFont
 B = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'; S = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 w = json.load(open('rauw/web.json'))
-NP, NW, NS, HOOK, DE = 150, w['n'], 195, 1.5, 3.5
+import glob  # ingezoomde knopbeelden (Lotte #1251) op dezelfde maat als de rest, anders breekt ffmpeg de reeks af
+for f in sorted(glob.glob('rauw/web/*.png')):
+    im = Image.open(f)
+    if im.size != (1000, 1778): im.convert('RGB').resize((1000, 1778), Image.LANCZOS).save(f)
+NP, NW, NS, HOOK, DE = 150, w['n'], 210, 1.5, 3.5
 tA, tB, tD = NP / 30, NW / 30, NS / 30
 def bord(txt, naam, y, maat=68):
     im = Image.new('RGBA', (1080, 1920), (0,0,0,0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(B, maat)
@@ -20,7 +24,7 @@ subs = [("This tail swings\non a ball joint.", HOOK, tA, 300),
         ("Click where\nit should bend.", tA, k1, 1400),
         ("Hit Make joint.", k1, k2, 1400),
         ("Ball part +\nsocket part.", k2, s0, 1400),
-        ("Cut open:\nthe ball sits\nin the socket.", s0, s0 + tD * 0.48, 330),
+        ("Cut open:\nthe ball sits\nin the socket.", s0, s0 + tD * 0.48, 1720),
         ("0.20 mm clearance.\nRoom to swing\n30° each way.", s0 + tD * 0.48, s0 + tD, 330)]
 for i, s in enumerate(subs): assert ImageDraw.Draw(Image.new('L',(1,1))).multiline_textbbox((0,0), s[0], font=ImageFont.truetype(B, 68), spacing=14)[2] < 840, s[0]
 for i, s in enumerate(subs): bord(s[0], f'tekst/sub{i}.png', y=s[3])

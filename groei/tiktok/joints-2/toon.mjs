@@ -2,6 +2,8 @@ import { createRequire } from 'module'; const { chromium } = createRequire('/hom
 // Joints you can print? Part 2 (#1250): de twee echte STL's die de gewricht-maker gaf voor de haai (Poly Haven, CC0)
 // (rauw/haai_ball.stl = staart met bal, rauw/haai_socket.stl = lijf met kom). Vorm niet veranderd: alleen camera, licht
 // en de stand van de staart (draait om het midden van de bal om de hoogte-as, hooguit 25 graden; de tool zegt 30).
+// Lotte #1251: snede begint met de hele haai van boven (geen snede), dan zakt het snijvlak naar de bal terwijl de camera inzoomt;
+// snedevlak licht (bijna wit), zodat de gele kom als holte leest.
 // haai: hele haai met licht en schaduw, de staart zwaait vanaf beeld 1.  snede: van boven doorgesneden op balhoogte, staart schuift aan en zwaait.
 import fs from 'fs';
 const R_BAL = 4.0;                                   // tool: 8.0 mm bal
@@ -32,7 +34,7 @@ const m = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, meta
 const ball = new THREE.Mesh(g('${b64('rauw/haai_ball.stl')}'), m(0x5847d4));
 const sock = new THREE.Mesh(g('${b64('rauw/haai_socket.stl')}'), m(0xe0a526));
 for (const x of [ball, sock]) { x.castShadow = true; x.receiveShadow = true; }
-if (MODE === 'snede') { vloer.visible = false; for (const [mesh, c] of [[ball, 0x2e2380], [sock, 0x8a6210]]) { const back = mesh.clone(); back.material = new THREE.MeshBasicMaterial({ color: c, side: THREE.BackSide, clippingPlanes: [clip] }); back.castShadow = false; mesh.add(back); } }
+if (MODE === 'snede') { vloer.visible = false; S.fog = null; for (const [mesh, c] of [[ball, 0xa79cf2], [sock, 0xfaf6ea]]) { const back = mesh.clone(); back.material = new THREE.MeshBasicMaterial({ color: c, side: THREE.BackSide, clippingPlanes: [clip] }); back.castShadow = false; mesh.add(back); } }
 // alles om het lijf centreren: lijf loopt van x 54 tot 200, y 3 tot 92
 const OX = -127, OY = -48;
 const wereld = new THREE.Group(); wereld.position.set(OX, OY, LIFT); S.add(wereld); wereld.add(sock);
@@ -48,13 +50,17 @@ window.frame = (i, n) => {
     piv.rotation.z = 25 * DEG * Math.sin(s * 3.2);
     C.position.set(-44 - 15 * t, -450 + 35 * t, 340 - 20 * t); C.up.set(1.1, 0, 1); C.lookAt(-44, 8, 25);
   } else {
-    const los = 1 - e((t - 0.1) / 0.3);
+    const z = e((t - 0.2) / 0.28);                       // 0 = hele haai, 1 = ingezoomd op de bal
+    clip.constant = BC[2] + 90 * (1 - e((t - 0.22) / 0.22)); // snijvlak zakt van boven de rugvin naar balhoogte
+    const los = e((t - 0.5) / 0.07) - e((t - 0.6) / 0.07);  // staart even los en weer terug
     piv.position.x = BC[0] - 30 * los;
-    const k = e((t - 0.45) / 0.14) - e((t - 0.63) / 0.12) * 2 + e((t - 0.8) / 0.12);
+    const k = e((t - 0.68) / 0.09) - e((t - 0.8) / 0.09) * 2 + e((t - 0.91) / 0.08);
     piv.rotation.z = 25 * DEG * k;
-    const cx = OX + BC[0], cy = OY + BC[1];
-    const r = 420 - 90 * e(t / 0.45);
-    C.position.set(cx + 25, cy - 0.25 * r, BC[2] + r); C.up.set(1, 0, 0); C.lookAt(cx + 25, cy, BC[2]);
+    const hx = OX + 100, hy = OY + 46;                    // midden van de hele haai
+    const cx = hx + (OX + BC[0] + 8 - hx) * z, cy = hy + (OY + BC[1] - hy) * z;
+    const r = 420 - 140 * z;
+    const sch = 0.18 + 0.85 * (1 - z);                  // eerst schuin (vin en kop te zien), dan recht van boven
+    C.position.set(cx, cy - sch * r, BC[2] + r); C.up.set(1, 0, 0); C.lookAt(cx, cy, BC[2]);
   }
   R.render(S, C);
   return R.domElement.toDataURL('image/png');
