@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three'; import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+const W = 260, H = 260;
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setPixelRatio(2); document.body.append(r.domElement);
+const s = new THREE.Scene();
+s.add(new THREE.HemisphereLight(0xffffff, 0x8890a0, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 1.8); d.position.set(40, -60, 120); s.add(d);
+const L = new STLLoader();
+const load = (u) => new Promise((ok) => L.load(u, ok));
+const g1 = await load('piece_01.stl'); g1.computeVertexNormals();
+const m1 = new THREE.Mesh(g1, new THREE.MeshStandardMaterial({ color: 0x5b4bd6, roughness: 0.55 })); s.add(m1);
+const gp = await load('pin1.stl'); gp.computeVertexNormals();
+const pin = new THREE.Mesh(gp, new THREE.MeshStandardMaterial({ color: 0xe0a21a, roughness: 0.45 }));
+pin.position.set(118.36 - 4.5, 120.22 - 4.5, 199.7 + 0.2); s.add(pin);
+const cam = new THREE.PerspectiveCamera(30, W / H, 1, 2000); cam.up.set(0, 0, 1);
+const at = new THREE.Vector3(126, 126, 202);
+cam.position.set(at.x + 30, at.y - 52, at.z + 62); cam.lookAt(at);
+let n = 0; const loop = () => { r.render(s, cam); if (++n > 20) window.done = true; else requestAnimationFrame(loop); }; loop();
+</script></body></html>

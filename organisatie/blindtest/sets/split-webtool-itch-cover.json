@@ -2,7 +2,7 @@
   "titel": "Gratis STL Splitter (browser) op itch.io: omslag 630x500",
   "rol": "You own a home 3D printer. You downloaded a model (a statue, a cosplay prop, a sword) that is too big for your print bed. You search itch.io for a free tool to split an STL so the parts fit your printer, and in the search results you only see the small cover image of each project. Based on this image alone, which one would you click first and most likely try?",
   "ons": [
-    {"naam": "STL Splitter: FREE, tekst links, zwaard in 5 genummerde delen uit de echte tool rechts", "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/webtool/itch/itch-cover-630x500.png"}
+    {"naam": "STL Splitter r2: FREE, tekst links, zwaard in 5 genummerde delen uit de echte tool, inzet snijvlak met pen en gat", "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/blender-splitser/webtool/itch/itch-cover-630x500.png"}
   ],
   "concurrenten": [
     {"naam": "BedSplit Lite, Mendbox, gratis (name your own price), plek 4 op itch voor 'split stl' (GEZIEN curl 9 dec)", "url": "https://img.itch.zone/aW1nLzMyODU5ODMzLmpwZw==/original/V0N%2FYM.jpg"},
