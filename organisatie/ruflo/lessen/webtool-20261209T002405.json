@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261209T002405",
+   "namespace": "dortus",
+   "value": "Lithofaan: raster op de langste zijde begrenzen, niet alleen de breedte; hoge telefoonfoto's gaven 64 MB. Winding per vlak eerst met de hand narekenen, globaal omdraaien op volume redt alleen een consistente mesh.",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1796775845742,
+   "updatedAt": 1796775845742
+  }
+ ]
+}
