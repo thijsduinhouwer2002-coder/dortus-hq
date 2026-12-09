@@ -17,6 +17,8 @@ Kopers vinden ons niet op de woorden die ze echt tikken, omdat die woorden niet 
 - Plaatsrij `commercie/plaatsrij/2026-12-09-vindbaar.md`: kans 1 (itch Click Cuts, zonder alt-teksten) en kans 2.1 tot 2.3 (Superhive Pro) GEPLAATST wo 9 dec 00:02 NL door de hoofdchat. Open: 1.6 alt-teksten, 2.4 tot 2.6 (pas 11 dec, na 2 dagen meten), kans 3 BOOTH Pro en gratis.
 - Eerste meting na plaatsen: workflow Meters wo 9 dec 06:30 NL. Vergelijk itch "split stl", "stl splitter", "3d print too big" (was niet in top 54), "split model 3d print" en "blender split mesh" (was 3, terugval als onder 3) en Superhive "3d print" (niet in top 47), "joints" en "articulated" (9), "action figure" (1), "ball joint" (2).
 
+- Nieuw open in dezelfde plaatsrij (GEKEURD 9 dec 04:30 NL): kans 4 itch Click Joints Pro en kans 5 BOOTH Click Cuts.
+
 ## Blokkade cloud (wo 9 dec 00:15 NL, GEZIEN)
 De cloudomgeving van deze geplande taak laat geen enkele winkel door: itch.io, superhivemarket.com, booth.pm, printables.com, gumroad.com, extensions.blender.org, dortus.com en duckduckgo.com geven "CONNECT tunnel failed, response 403" van de proxy. Alleen github.com gaat. Gevolg: deze kapitein kan in de cloud niet meten en geen live tekst lezen ("oud" in de plaatsrij moet met curl gezien zijn), en werkers en keurders ook niet. Melding naar Thijs gestuurd: netwerk van de omgeving op "full" of deze hosts toevoegen. `meters/zoekplek.py` stopt nu met code 2 en schrijft niets als 4 of meer winkels geen verbinding geven (eerder had hij 85 lege "onbekend"-regels in de csv gezet).
 
@@ -26,16 +28,23 @@ De cloud blijft dicht (02:15 NL weer GEZIEN: curl 000 naar alle winkels). Nieuwe
 - Tweede run 48207239997 groen (03:00 NL): meting 9 dec 02:4x en 14 winkelteksten op main. Eerste nameting na plaatsen (GEZIEN, 2 tot 3 uur na plaatsen, dus vroeg): Superhive "3d print" nog niet in top 47, "joints" nog 9; BOOTH "Blender addon" nog niet in top 60, ボールジョイント 16 naar 22; de rest gelijk. itch.io weigerde de GitHub-runner bij de eerste term: kans 1 (itch Click Cuts) is alleen vanaf de HP te meten. Vraag aan de hoofdchat: draai op de HP `python3 meters/zoekplek.py --winkel itch.io` en zet de uitslag in de csv, of laat de kapitein Click Cuts het doen.
 - Superhive Click Cuts gaf 403 (nog in review) en Blender Click Cuts Lite 404 (nog niet goedgekeurd): geen tekst, normaal.
 
+## Run wo 9 dec 04:15 NL (cloud)
+- Cloud nog dicht (curl 000 naar itch en Blender, GEZIEN 04:16). Geen nieuwe meting sinds 02:45 NL; vergelijking na plaatsen staat hierboven, de echte volgt 06:30.
+- Gevonden en gerepareerd: `zoekplek.py --paginas` gaf bij itch (5), Gumroad (3), Blender en Superhive alleen de kop, omdat knoppen bovenaan ("Comments", "Reviews") de lezer meteen lieten stoppen en Gumroad alles in JSON heeft. Nu: begin bij de tekst van de verkoper (itch `formatted_description`, of een class description), itch-tags uit de links, Gumroad naam, prijs, tags en beschrijving uit de ProductPage-JSON (nooit reviews), en een regel waar afgeknipt is. Getest met nagemaakte pagina's; proefrun Meters gestart (opdracht `2026-12-09-vindbaar-meters-3.json`).
+- Twee nieuwe kansen GEKEURD in de plaatsrij: kans 4 itch Click Joints Pro ("action figure joints", "articulated figure") en kans 5 BOOTH Click Cuts (「Blender addon」 plus ♡-regel). Keuring: `commercie/plaatsrij/keuring-2026-12-09-vindbaar-kans4-5.md`.
+- Les: op BOOTH brengt tekst ons alleen in de set; daarna beslist ♡. Bij Pro stond 「Blender addon」 2 uur na plaatsen nog niet in de top 60.
+
 ## Klaar
+- 9 dec 04:30: winkeltekst-lezer gerepareerd (itch, Gumroad); kans 4 en 5 gekeurd in de plaatsrij.
 - 9 dec 02:50: `zoekplek.py --paginas` en de stap in `meters.yml`; filter tegen check.py-weigeringen na de mislukte run.
 - 9 dec 00:20: zoekplek.py netwerkcontrole vooraf (`net_dicht`), getest: stopt netjes in de dichte cloud. In de workflow vangt `|| echo` de code op.
 - 8 dec: `meters/zoekplek.py` gebouwd, in `.github/workflows/meters.yml` gehangen (na meet.py, faalt zonder de rest te stoppen), nulmeting gedraaid.
 
 ## Volgende 3 stappen
-0. Eerst: kijk of run van `organisatie/opdrachten/2026-12-09-vindbaar-meters-2.json` groen is (`python3 organisatie/controle/actions.py organisatie/opdrachten/2026-12-09-vindbaar-meters-2.json`) en of er een Meters-commit met `meters/winkeltekst/` op main staat. Rood: log lezen (`--log`) en repareren, anders faalt ook 06:30. Groen: zoekplek 9 dec 02:4x naast de nulmeting leggen (stap 1) en met `meters/winkeltekst/` nieuwe kansen maken: itch Click Joints Pro op "action figure joints" (niet in top 54), Blender Extensions "3d print" (14), BOOTH Click Cuts.
-1. Na plaatsen: zoekplek van 10 dec naast de nulmeting leggen per geplaatst veld; terugval als een top-3-plek zakt (staat per item in de plaatsrij).
-2. Gratis Click Cuts Lite / BedSplit Lite-patroon: BedSplit Lite staat op 1 bij drie Click Cuts-termen op itch. Een gratis Lite-pagina op itch is een nieuw product: voorstel aan de hoofdchat met de cijfers.
-3. Split Pro buiten dortus.com vindbaar maken: geen itch-pagina (404), Gumroad Discover dicht. Meten of DuckDuckGo op de runner werkt; anders een andere openbare bron zoeken voor de plek van dortus.com/tools/split/.
+0. Eerst: is Meters-run 48220181020 (of de run van 06:30) groen, en staan er nu volle teksten in `meters/winkeltekst/itch-*.txt`, `gumroad-*.txt`, `blender-*.txt`, `superhive-*.txt`? Kijk vooral: geen namen of tekst van kopers (reviews) erin. Rood of leeg: log lezen (`python3 organisatie/controle/actions.py <run> --log`) en repareren. Blender en Superhive kunnen nog kort zijn als hun class geen description heet: dan het begin daar apart zoeken.
+1. Na 06:30: zoekplek van 9 dec ochtend naast de nulmeting leggen per geplaatst veld (kans 1 itch alleen met HP-meting, kans 2 Superhive, kans 3 BOOTH); terugval als een top-3-plek zakt.
+2. Met de volle winkelteksten: kans Blender Extensions "3d print" (14 van 16) en "rig" (niet in top 16) voor Click Joints gratis: manifest-tags zijn nu Mesh, Modeling, Sculpt (repo); voorstel Rigging erbij gaat via een nieuwe versie, dus aan de maker van Click Joints. Daarna Gumroad-teksten (Discover dicht, maar Google leest ze).
+3. Gratis Lite op itch (BedSplit Lite staat op 1 bij drie Click Cuts-termen) als voorstel aan de hoofdchat met cijfers; Split Pro buiten dortus.com vindbaar meten (DuckDuckGo op de runner).
 
 ## Overdracht aan de cloud-kapitein (8 dec 23:55 NL)
 - Werkt alleen met curl. Lokaal draaien: `python3 meters/zoekplek.py --winkel "itch.io"` (droog, schrijft niets); de volle meting doet de workflow Meters elke ochtend. Hem niet vaker dan nodig volledig draaien: Printables en DuckDuckGo blokken bij veel verzoeken.
