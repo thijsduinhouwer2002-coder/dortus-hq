@@ -34,6 +34,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 23:35: gratis 0.1.7 LIVE op extensions.blender.org (tag v0.1.7b). Release-stap gaf 403 (Resource not accessible by integration) ondanks contents: write; oorzaak onbekend, omzeild met continue-on-error. Pro 1.2.20-zips in C:/Users/thijs/Projects/dortus-uitgaven/click-joints-pro-1.2.20/, plaatsen samen met Studio na ja Thijs. Kapitein bouwt 1.2.21 (ACHTER 0 knie).
 
+- 00:35 (10 dec): gratis 0.1.8 (Load sample character, eigen figuur GPL; GEEN Pro-knop: ToS extensions 6.1/6.3 verbiedt reclame in UI) gekeurd, tak claude/blender-gratis-018 ae3450bd, tag mag van hoofdchat zodra e2e 48428466960 groen. Pro 1.2.21 (knie-as midden) gekeurd, e2e 48424980989; bij groen plaatsen we 1.2.21 i.p.v. 1.2.20, samen met Studio. Ochtend: Superhive-link op extensions.blender.org-beschrijving utm_source=blender-extensions geven (kleine wijziging; inloggen Blender ID nodig, anders klaarzetten voor Thijs). dortus.com/click-joints/ noemt Studio $59, bij ja op $49 meeaanpassen.
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
