@@ -22,6 +22,8 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 
 - 02:58: printerpagina's Split Pro live (4x200). Verkeer-trigger prompt strenger (alleen zelf plaatsbaar). Ochtendbericht Thijs bevat ook Product Hunt ja/nee (makeraccount). 1.2.20 elleboog: e2e 48206155148 loopt, 4.2-toets NIET versoepelen.
 
+- 03:30: Webtool vraagt merge site-tak webtool-alles-live (779015a: /split-pro/ + 7 tools), gekeurd, maar ZIJN PUSH NAAR MAIN WERD GEWEIGERD: hoofdchat doet het niet in zijn plaats (geen witwassen), gaat als ja/nee in het ochtendbericht aan Thijs. Na 09:00 mailblok: VoxelMatters, Clever Creations-herinnering, Verspreider bundel-2026-12-10 (4 mails, C5 eerst Verzonden checken), makers weg 3 (MOET 1). e2e 48206155148 nog bezig (5.2.3 OK).
+
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
 - Thijs 8 dec: "koningin die zelfstandig doorgaat en autonoom keuzes maakt, alles behalve geld uitgeven". CLAUDE.md versie 4: hoofdchat beslist over tekst onder naam Thijs na keuring. Hats of the Fallen blijft (Steam-sleutel gekocht), Thijs wil het samen oppakken.
