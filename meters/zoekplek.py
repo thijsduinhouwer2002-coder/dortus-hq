@@ -437,7 +437,22 @@ def pagina_tekst(h):
         if any(r == w or r.startswith(w + " (") for w in STOP_WOORDEN):
             break
         uit.append(r)
-    return "\n".join(kop) + "\n\n" + "\n".join(uit)[:15000] + "\n"
+    tekst = ("\n".join(kop) + "\n\n" + "\n".join(uit)[:15000] + "\n").replace("\u2014", " - ")
+    return veilig(tekst)
+
+
+def veilig(tekst):
+    """Haalt regels weg die organisatie/controle/check.py zou weigeren (de Meters-run pusht anders niets)."""
+    try:
+        sys.path.insert(0, os.path.join(HIER, "..", "organisatie", "controle"))
+        from check import REGELS
+    except Exception:  # noqa: BLE001  zonder check.py: alleen het gedachtestreepje
+        REGELS = []
+    uit = []
+    for r in tekst.splitlines():
+        fout = next((naam for naam, patroon, _ in REGELS if patroon.search(r)), None)
+        uit.append(f"(regel weggelaten: {fout})" if fout else r)
+    return "\n".join(uit) + "\n"
 
 
 def paginas():
@@ -450,7 +465,7 @@ def paginas():
             print(f"{naam}: niet gelezen (http {code}), oud bestand blijft staan")
             continue
         with open(os.path.join(map_, naam + ".txt"), "w", encoding="utf-8") as f:
-            f.write(f"# GEZIEN met curl {tijd} NL, {url}\n# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt\n\n")
+            f.write(f"# GEZIEN met curl {tijd} NL, {url}\n# gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '\n\n")
             f.write(pagina_tekst(h))
         print(f"{naam}: geschreven ({code})")
 

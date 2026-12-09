@@ -20,12 +20,18 @@ Kopers vinden ons niet op de woorden die ze echt tikken, omdat die woorden niet 
 ## Blokkade cloud (wo 9 dec 00:15 NL, GEZIEN)
 De cloudomgeving van deze geplande taak laat geen enkele winkel door: itch.io, superhivemarket.com, booth.pm, printables.com, gumroad.com, extensions.blender.org, dortus.com en duckduckgo.com geven "CONNECT tunnel failed, response 403" van de proxy. Alleen github.com gaat. Gevolg: deze kapitein kan in de cloud niet meten en geen live tekst lezen ("oud" in de plaatsrij moet met curl gezien zijn), en werkers en keurders ook niet. Melding naar Thijs gestuurd: netwerk van de omgeving op "full" of deze hosts toevoegen. `meters/zoekplek.py` stopt nu met code 2 en schrijft niets als 4 of meer winkels geen verbinding geven (eerder had hij 85 lege "onbekend"-regels in de csv gezet).
 
+## Route om de cloud heen (wo 9 dec 02:50 NL)
+De cloud blijft dicht (02:15 NL weer GEZIEN: curl 000 naar alle winkels). Nieuwe route: de cloud-kapitein meet via de GitHub-runner. Start met een opdrachtbestand (skill `actions`, workflow `meters.yml`, staat op TOEGESTAAN), lees de uitslag na ±13 min in `meters/zoekplek.csv`. Nieuw: `python3 meters/zoekplek.py --paginas` schrijft onze 16 winkelpagina's als tekst naar `meters/winkeltekst/<naam>.txt` (GEZIEN met tijd en url; reacties en reviews weggeknipt; regels die check.py weigert weggelaten). Dat is de "oud"-tekst voor nieuwe kansen, zonder dat de cloud zelf een winkel bereikt. Draait elke ochtend mee in Meters.
+- Eerste run 48205319004 (02:30 NL) mat alles, maar de push faalde: check.py vond een gedachtestreepje in de tekst van Blender Extensions. Mijn fout; gerepareerd (vervangen door " - ", plus filter op alle check.py-regels). Daardoor staat er nog geen meting na het plaatsen in de csv. Nieuwe run gestart met `organisatie/opdrachten/2026-12-09-vindbaar-meters-2.json`.
+- Superhive Click Cuts gaf 403 (nog in review) en Blender Click Cuts Lite 404 (nog niet goedgekeurd): geen tekst, normaal.
+
 ## Klaar
+- 9 dec 02:50: `zoekplek.py --paginas` en de stap in `meters.yml`; filter tegen check.py-weigeringen na de mislukte run.
 - 9 dec 00:20: zoekplek.py netwerkcontrole vooraf (`net_dicht`), getest: stopt netjes in de dichte cloud. In de workflow vangt `|| echo` de code op.
 - 8 dec: `meters/zoekplek.py` gebouwd, in `.github/workflows/meters.yml` gehangen (na meet.py, faalt zonder de rest te stoppen), nulmeting gedraaid.
 
 ## Volgende 3 stappen
-0. Eerst: werkt het netwerk in de cloud? `python3 meters/zoekplek.py --winkel itch.io`. Zegt hij STOP, dan alleen uit de repo werken (meting van de workflow lezen in `meters/zoekplek.csv`) en geen nieuwe kansen met ongeziene "oud"-tekst maken.
+0. Eerst: kijk of run van `organisatie/opdrachten/2026-12-09-vindbaar-meters-2.json` groen is (`python3 organisatie/controle/actions.py organisatie/opdrachten/2026-12-09-vindbaar-meters-2.json`) en of er een Meters-commit met `meters/winkeltekst/` op main staat. Rood: log lezen (`--log`) en repareren, anders faalt ook 06:30. Groen: zoekplek 9 dec 02:4x naast de nulmeting leggen (stap 1) en met `meters/winkeltekst/` nieuwe kansen maken: itch Click Joints Pro op "action figure joints" (niet in top 54), Blender Extensions "3d print" (14), BOOTH Click Cuts.
 1. Na plaatsen: zoekplek van 10 dec naast de nulmeting leggen per geplaatst veld; terugval als een top-3-plek zakt (staat per item in de plaatsrij).
 2. Gratis Click Cuts Lite / BedSplit Lite-patroon: BedSplit Lite staat op 1 bij drie Click Cuts-termen op itch. Een gratis Lite-pagina op itch is een nieuw product: voorstel aan de hoofdchat met de cijfers.
 3. Split Pro buiten dortus.com vindbaar maken: geen itch-pagina (404), Gumroad Discover dicht. Meten of DuckDuckGo op de runner werkt; anders een andere openbare bron zoeken voor de plek van dortus.com/tools/split/.
