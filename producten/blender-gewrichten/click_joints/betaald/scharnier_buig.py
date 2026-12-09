@@ -48,31 +48,48 @@ def as_uit_vorm(bvh, punt, lid, kijk):
     return nieuw
 
 
+# 9 dec (CI 4.2.23, Linux): de eerste kandidaat paste in maten, maar na de Exact-snede overlapten de delen. Dan
+# probeert scharnier.py de volgende kandidaat (OVERSLAAN telt hoeveel er al geprobeerd zijn), net als de
+# Exact-pogingen met een verschoven snijvlak. Hooguit KANDIDATEN_MAX keer.
+OVERSLAAN = [0]
+KANDIDATEN_MAX = 4
+
+
 def _probeer(bvh, punt, nieuw, kijk, omhoog, omdraaien, s, stand, u):
+    """De geslaagde kandidaten op dit punt, in volgorde: eerst gewoon, dan gespiegeld."""
     assen = vorm.scharnier_assen(nieuw, kijk=Vector(kijk), omhoog=Vector(omhoog), omdraaien=omdraaien)
     if assen is None:
-        return None
+        return
     h, buig, l2 = assen[:3]
     frame = vorm.frame_scharnier(punt, h, buig, l2)
     maat, reden = vorm.maten(bvh, frame, s, stand, u)
     if maat is not None and not neus.maten_neus(maat, u, neus.zaag_diepte(bvh, frame, maat, u)):
-        return punt, h, buig, l2, frame, maat, False
+        yield punt, h, buig, l2, frame, maat, False
     om = scharnier_om.gespiegeld(bvh, punt, h, buig, l2, s, stand, u)
-    return None if om is None else (punt,) + om + (True,)
+    if om is not None:
+        yield (punt,) + om + (True,)
 
 
-def opnieuw(bvh, punt, lid, kijk, omhoog, omdraaien, s, stand, u):
+def opnieuw(bvh, punt, lid, kijk, omhoog, omdraaien, s, stand, u, overslaan=0):
     """(punt, H, buigkant, L, frame, maat, gespiegeld) met de lidas uit de vorm; None als er geen duidelijke
-    andere as is; False als die as er wel is maar ook geweigerd wordt (dan MELDING_BUIG). Eerst op het punt van
-    de cursor; lukt dat niet, dan nog eens met het punt in het midden van de doorsnede loodrecht op die as
-    (cursor_lid.naar_midden, zoals bij Shift + rechtsklik). Gemeten 9 dec op de MakeHuman-elleboog: op het
-    midden-punt lukt het alleen zonder dat verschuiven, op het gewrichtspunt van de rig geen van beide."""
+    andere as is; False als die as er wel is maar geen (volgende) kandidaat past (dan MELDING_BUIG).
+    Kandidaten: op het punt van de cursor (gewoon, gespiegeld), dan met het punt in het midden van de doorsnede
+    loodrecht op die as (cursor_lid.naar_midden, zoals bij Shift + rechtsklik). overslaan: zoveel geslaagde
+    kandidaten overslaan (na een overlap bij de beweegproef). Gemeten 9 dec op de MakeHuman-elleboog: op het
+    midden-punt lukt het zonder verschuiven; eerst verschuiven brak het."""
     nieuw = as_uit_vorm(bvh, punt, lid, kijk)
     if nieuw is None:
         return None
-    uit = _probeer(bvh, Vector(punt), nieuw, kijk, omhoog, omdraaien, s, stand, u)
-    if uit is None:
-        p2 = cursor_lid.naar_midden(bvh, Vector(punt), nieuw, Vector(kijk), u)
-        if (p2 - Vector(punt)).length > 1e-6:
-            uit = _probeer(bvh, p2, as_uit_vorm(bvh, p2, lid, kijk) or nieuw, kijk, omhoog, omdraaien, s, stand, u)
-    return False if uit is None else uit
+    punt = Vector(punt)
+    n = 0
+    for k in _probeer(bvh, punt, nieuw, kijk, omhoog, omdraaien, s, stand, u):
+        if n == overslaan:
+            return k
+        n += 1
+    p2 = cursor_lid.naar_midden(bvh, punt, nieuw, Vector(kijk), u)
+    if (p2 - punt).length > 1e-6:
+        for k in _probeer(bvh, p2, as_uit_vorm(bvh, p2, lid, kijk) or nieuw, kijk, omhoog, omdraaien, s, stand, u):
+            if n == overslaan:
+                return k
+            n += 1
+    return False

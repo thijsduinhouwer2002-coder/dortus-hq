@@ -244,10 +244,15 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         buig_om = False
         ko = kijk_en_omhoog(context, self.kijk_richting, self.kijk_omhoog) if as_bron == "KIJK" else None
         if reden == neus.TIGHT_KORT and maat is None and ko is not None and not preset:  # 9 dec: scharnier_buig.py
-            nu = scharnier_buig.opnieuw(bvh, punt, lid, ko[0], ko[1], self.flip_bend, s, stand, u)
+            nu = scharnier_buig.opnieuw(bvh, punt, lid, ko[0], ko[1], self.flip_bend, s, stand, u,
+                                        overslaan=scharnier_buig.OVERSLAAN[0])
             if nu:
                 punt, h, buig, lid, frame, maat, gespiegeld_om = nu
                 buig_om = True
+            elif nu is False and scharnier_buig.OVERSLAAN[0]:  # geen volgende kandidaat na een overlap
+                bpy.data.meshes.remove(me)
+                self.report({"ERROR"}, f"The parts overlap before they move; the mesh is unchanged. {scharnier_buig.TIP}")
+                return {"CANCELLED"}
             elif nu is False:
                 reden = scharnier_buig.MELDING_BUIG
         if maat is None:
@@ -355,6 +360,12 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"])
         if voor is None:
             ruim_op(hulp)
+            if buig_om and scharnier_buig.OVERSLAAN[0] < scharnier_buig.KANDIDATEN_MAX - 1:  # 9 dec, zie scharnier_buig
+                scharnier_buig.OVERSLAAN[0] += 1
+                try:
+                    return self.execute(context)
+                finally:
+                    scharnier_buig.OVERSLAAN[0] -= 1
             tip = f" {scharnier_buig.TIP}" if as_bron == "KIJK" else ""  # 9 dec: scharnier_buig.py
             self.report({"ERROR"}, f"The parts overlap before they move; the mesh is unchanged.{tip}")
             return {"CANCELLED"}
