@@ -1,6 +1,6 @@
-## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-place-hinge-elleboog) (terugval: laatste run, geslaagd of niet)
+## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-place-hinge-elleboog)
 GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 48200664687, commit 8a96aa6510a571c5f911f9c18941c43d2a6bb8d6, 2026-12-09T01:31:51Z
+Referentie: referentie uit run 48206155148, commit 8968b8b24f7196eab36ef22045ec3db9c50cd37b, commitdatum 1796780131, 2026-12-09T02:33:58Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -8,7 +8,7 @@ Referentie: run 48200664687, commit 8a96aa6510a571c5f911f9c18941c43d2a6bb8d6, 20
 | 10-winkel-paneel-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 1 px (0.000%), ruis | |
+| 13d-pro-knie-dicht-x.png | 55 px (0.003%), ruis | |
 | 14-pro-knie-rood-x.png | 12 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
@@ -31,9 +31,9 @@ Referentie: run 48200664687, commit 8a96aa6510a571c5f911f9c18941c43d2a6bb8d6, 20
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 8 px (0.000%), ruis | |
+| 5-waaier-x.png | 9 px (0.000%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 116 px (0.006%), ruis | |
+| 7-plat-x.png | 110 px (0.005%), ruis | |
 | 8-winkel-x.png | 28 px (0.001%), ruis | |
 | 9-winkel-rood-x.png | 36 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
@@ -43,5 +43,5 @@ Referentie: run 48200664687, commit 8a96aa6510a571c5f911f9c18941c43d2a6bb8d6, 20
 | p13-d-x.png | 33 px (0.002%), ruis | |
 | p13-e-x.png | 1 px (0.000%), ruis | |
 | p14b-e-x.png | 7 px (0.000%), ruis | |
-| 11-scharnier-x.png | nieuw (niet in de referentie) | |
-| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
+| 11-scharnier-x.png | verdwenen (wel in de referentie) | |
+| 12-scharnier-rood-x.png | verdwenen (wel in de referentie) | |
