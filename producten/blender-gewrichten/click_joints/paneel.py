@@ -62,6 +62,21 @@ def buig_tekst(ob):
     return f"Bends \u00b1{hoek}\u00b0"
 
 
+GROOT_VLAKKEN = 150_000  # daarboven zegt het paneel vooraf dat een gewricht minuten kan duren
+
+
+def kogel_plek_tekst(inst, scene):
+    """Waar het kogelmidden landt: zoveel mm voorbij de cursor langs de as (maat.maten, zonder het model te meten).
+    Met Auto kiest Click Joints de maat pas bij Place joint; dan de verhouding (1,4 keer de straal = 0,7 keer de
+    diameter, voor kleine kogels iets meer)."""
+    from .eigenschappen import eenheid_per_mm
+    from .maat import maten
+    if inst.kogel_auto:
+        return "Ball centre lands past the cursor (0.7 x the diameter)"
+    u = eenheid_per_mm(scene)
+    return f"Ball centre lands {maten(inst, u)['midden_z'] / u:.0f} mm past the cursor"
+
+
 class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
     bl_label = "Click Joints"
     bl_idname = "CLICK_JOINTS_PT_paneel"
@@ -115,6 +130,12 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         rij.prop(inst, "kogel_mm")
         rij.prop(inst, "kogel_auto", toggle=True)
         stap.prop(inst, "speling_mm", slider=True)
+        if inst.soort == "KOGEL":
+            # Mixamo-proef 10 dec (punt 2): de koper verwachtte de kogel op de cursor; hij ligt een stuk verder langs de as.
+            stap.label(text=kogel_plek_tekst(inst, context.scene), icon="INFO")
+        if ob is not None and ob.type == "MESH" and len(ob.data.polygons) > GROOT_VLAKKEN:
+            # Mixamo-proef 10 dec (punt 5): 234.000 vlakken gaf 60 tot 260 s per gewricht zonder dat je iets zag.
+            stap.label(text=f"Large model ({len(ob.data.polygons):,} faces): a joint can take minutes", icon="TIME")
         teken(STAP2, stap, context)
         grote_knop(stap, "click_joints.plaats", "Place joint", "MOD_BOOLEAN")
         teken(STAP2_KEUS, stap, context)

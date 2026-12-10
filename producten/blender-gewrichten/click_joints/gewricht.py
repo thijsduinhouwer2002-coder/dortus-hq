@@ -4,6 +4,7 @@ Werkt op kopieën in wereldcoördinaten; het origineel blijft verborgen staan zo
 Booleans: Manifold-solver op Blender 4.5+, anders Exact. Het snijvlak ligt een fractie naast de
 3D-cursor, want een snijvlak precies door bestaande punten gaf in 4.2 open randen.
 """
+import contextlib
 import math
 import time
 
@@ -216,6 +217,26 @@ def markeer(ob, kleur, gegevens, maat=None, u=1.0):
                            maat["midden_z"] - maat["schuif"] + maat["r"] + maat["s"])
 
 
+_voortgang_diepte = [0]
+
+
+@contextlib.contextmanager
+def voortgang(wm, stappen):
+    """Voortgang als getal op de muiswijzer (Blender progress_begin) tijdens een lange berekening. Geeft stap(i).
+    Genest (Pro: Figure from rig roept Place joint per gewricht aan) telt alleen de buitenste, anders zette de
+    binnenste progress_end de voortgang van het hele figuur uit."""
+    eigen = _voortgang_diepte[0] == 0
+    _voortgang_diepte[0] += 1
+    if eigen:
+        wm.progress_begin(0, stappen)
+    try:
+        yield (lambda i: wm.progress_update(i)) if eigen else (lambda i: None)
+    finally:
+        _voortgang_diepte[0] -= 1
+        if eigen:
+            wm.progress_end()
+
+
 class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
     bl_idname = "click_joints.plaats"
     bl_label = "Place joint"
@@ -230,6 +251,12 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         return context.active_object is not None and context.active_object.type == "MESH"
 
     def execute(self, context):
+        # Mixamo-proef 10 dec (punt 5): op 234.000 vlakken duurt Place joint minuten. Blender toont de voortgang als
+        # getal op de muiswijzer (progress_begin); de stappen: model ingelezen, maat gekozen, gesneden, gemeten.
+        with voortgang(context.window_manager, 4) as stap:
+            return self._plaats(context, stap)
+
+    def _plaats(self, context, stap):
         t0 = time.perf_counter()
         bron = context.active_object
         inst = context.scene.click_joints
@@ -262,6 +289,8 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             bm.to_mesh(me)
         bvh = BVHTree.FromBMesh(bm)
         bm.free()
+        stap(1)
+        cursor_punt = punt.copy()
         punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, self.kijk_richting)
         op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
         frame = vormen.frame_voor(punt, richting)
@@ -276,7 +305,11 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             # Auto vond geen breedte (cursor buiten het figuur of open snede): oude maat blijft, wel melden.
             auto_noot = f" Auto found no width at the cut, kept {inst.kogel_mm:.1f} mm."
         maat, kleur, wand, uitleg = beste_maat(inst, u, bvh, frame)
+        stap(2)
         centrum = frame @ Vector((0, 0, maat["midden_z"]))
+        # Mixamo-proef 10 dec (punt 2): zeg waar de kogel ligt, de koper verwachtte hem op de cursor.
+        plek = (f" Ball centre {(centrum - cursor_punt).length / u:.0f} mm past the cursor, along the axis."
+                if inst.soort == "KOGEL" else "")
         gegevens = {"cj_bron": bron.name, "cj_gespiegeld": gespiegeld(bron), "cj_soort": inst.soort, "cj_speling_mm": inst.speling_mm,
                     "cj_wand_mm": round(wand, 3), "cj_centrum": list(centrum), "cj_as": list(richting), "cj_as_bron": as_bron,
                     "cj_as_terugval": terugval, "cj_snijpunt": list(frame @ Vector((0, 0, maat["schuif"]))),
@@ -302,7 +335,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             if inst.soort == "KOGEL":
                 # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
-                self.report({"WARNING"}, TE_DUN + op_huid + schaal.klein_noot(bron, context.scene))
+                self.report({"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene))
             else:
                 self.report({"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
                                          "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
@@ -324,6 +357,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
         finally:
             een_lid.reset()
+        stap(3)
         uitslag = [is_gesloten(d.data) for d in (deel_a, deel_b)]
         if not all(ok for ok, _ in uitslag):
             ruim_op(hulp)
@@ -361,7 +395,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                 o.select_set(False)
         context.view_layer.objects.active = deel_a
         extra = " (axis along the cursor: no 3D viewport)" if terugval else ""
-        self.report({"INFO"}, f"Joint placed. {passing.fit_tekst(kleur, wand)}. {gegevens['cj_duur_s']} s{extra}.{auto_noot}{op_huid}")
+        self.report({"INFO"}, f"Joint placed. {passing.fit_tekst(kleur, wand)}. {gegevens['cj_duur_s']} s{extra}.{auto_noot}{op_huid}{plek}")
         return {"FINISHED"}
 
 

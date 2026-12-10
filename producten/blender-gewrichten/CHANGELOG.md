@@ -11,6 +11,7 @@ Write each line from the user's side, at most 5 lines per version.
 - "Load sample character" now sits at the top of the panel, with the next step once the figure is in: Shift + right click on a knee, then Place joint.
 - Make watertight takes the whole character: clothes, hair and other meshes on the same rig (or all selected meshes) become one watertight mesh, so a joint cuts the trousers along with the leg.
 - After your first export, one quiet line at the bottom asks for a rating on Blender Extensions. No pop-up, no button.
+- Before you place a ball joint, the panel says how far past the 3D cursor its centre lands. Large models get a note that a joint can take minutes, and a progress counter shows while it works.
 
 ### Fixed
 - Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump.
