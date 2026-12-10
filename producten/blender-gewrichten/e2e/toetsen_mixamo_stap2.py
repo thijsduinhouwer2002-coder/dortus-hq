@@ -55,9 +55,9 @@ def toets(stap, eigen):
         u = sys.modules[eigen + ".eigenschappen"].eenheid_per_mm(bpy.context.scene)
         verwacht = round(sys.modules[eigen + ".maat"].maten(inst, u)["midden_z"] / u)
         t = paneel.kogel_plek_tekst(inst, bpy.context.scene)
-        stap("(2) paneel: kogelmidden voorbij de cursor in mm", t == f"Ball centre lands {verwacht:.0f} mm past the cursor", t)
+        stap("(2) paneel: kogelmidden voorbij de cursor in mm", t == f"Ball centre {verwacht:.0f} mm past cursor", t)
         inst.kogel_auto = True
-        stap("(2) paneel: Auto noemt de verhouding", "0.7 x the diameter" in paneel.kogel_plek_tekst(inst, bpy.context.scene))
+        stap("(2) paneel: Auto noemt de verhouding", "0.7 x size" in paneel.kogel_plek_tekst(inst, bpy.context.scene))
     finally:
         inst.soort, inst.kogel_auto, inst.kogel_mm = oud
 

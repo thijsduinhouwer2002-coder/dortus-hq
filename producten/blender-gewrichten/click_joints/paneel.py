@@ -68,13 +68,13 @@ GROOT_VLAKKEN = 150_000  # daarboven zegt het paneel vooraf dat een gewricht min
 def kogel_plek_tekst(inst, scene):
     """Waar het kogelmidden landt: zoveel mm voorbij de cursor langs de as (maat.maten, zonder het model te meten).
     Met Auto kiest Click Joints de maat pas bij Place joint; dan de verhouding (1,4 keer de straal = 0,7 keer de
-    diameter, voor kleine kogels iets meer)."""
+    diameter, voor kleine kogels iets meer). Kort: de zijbalk is standaard zo'n 35 tekens breed (lokaal schermbeeld)."""
     from .eigenschappen import eenheid_per_mm
     from .maat import maten
     if inst.kogel_auto:
-        return "Ball centre lands past the cursor (0.7 x the diameter)"
+        return "Ball centre 0.7 x size past cursor"
     u = eenheid_per_mm(scene)
-    return f"Ball centre lands {maten(inst, u)['midden_z'] / u:.0f} mm past the cursor"
+    return f"Ball centre {maten(inst, u)['midden_z'] / u:.0f} mm past cursor"
 
 
 class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
@@ -135,7 +135,8 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
             stap.label(text=kogel_plek_tekst(inst, context.scene), icon="INFO")
         if ob is not None and ob.type == "MESH" and len(ob.data.polygons) > GROOT_VLAKKEN:
             # Mixamo-proef 10 dec (punt 5): 234.000 vlakken gaf 60 tot 260 s per gewricht zonder dat je iets zag.
-            stap.label(text=f"Large model ({len(ob.data.polygons):,} faces): a joint can take minutes", icon="TIME")
+            stap.label(text=f"Large model: {len(ob.data.polygons):,} faces", icon="TIME")
+            stap.label(text="Each joint can take minutes", icon="BLANK1")
         teken(STAP2, stap, context)
         grote_knop(stap, "click_joints.plaats", "Place joint", "MOD_BOOLEAN")
         teken(STAP2_KEUS, stap, context)

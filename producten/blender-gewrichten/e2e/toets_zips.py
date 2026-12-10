@@ -100,7 +100,8 @@ for n in namen:
 # Nakeuring 10 dec: voorbeeld.py zet het figuur in de scene zelf als de actieve collectie uitgesloten of verborgen is.
 # Opnieuw 10 dec (kapitein Click Joints, tak claude/blender-stap2): samenvoeging Pro 1.2.21 met gratis 0.1.8 plus gratis
 # 0.1.9 (voorbeeld bovenaan, rustige beoordeelregel na export, kogelplek vooraf, voortgang), gekeurd en nagekeurd 10 dec
-# (keuring/2026-12-10-stap2.md): blender_manifest.toml, gesloten.py (= Pro-stand dac2e31a), gewricht.py, meld.py, paneel.py.
+# (keuring/2026-12-10-stap2.md): blender_manifest.toml, gesloten.py (= Pro-stand dac2e31a), gewricht.py, meld.py, paneel.py (kortere
+# paneelteksten na het schermbeeld, nakeuring 2).
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
@@ -116,7 +117,7 @@ GEKEURD = {
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
     "meld.py": "3712dd350126c561f51fe1539d85c2876410c55ffe6bd6bd9ced371c60b7a330",
-    "paneel.py": "9ba8cbd016859631859b5804dcb2e7c0ada7d0f4d788004dcccee437a98ab010",
+    "paneel.py": "b5f58a4f6ab66efe98bcc597f83151ce08dad9cececf079434b653c9583392da",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "cb7fc96052343d360dffcd5b864d25620068d85316547eef5c88047efc0a576b",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
