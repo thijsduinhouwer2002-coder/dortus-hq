@@ -5,15 +5,17 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
-## Next (not released yet)
+## 0.1.9 (not released yet)
 
 ### Added
-- Make watertight now takes the whole character: clothes, hair and other meshes on the same rig (or all selected meshes, without a rig) become one watertight mesh (one mesh, one colour), so a joint cuts the trousers along with the leg. Open parts like trouser legs and sleeves are closed first. Step 1 shows how many parts join before you click, and which ones are left out and why.
+- "Load sample character" now sits at the top of the panel, with the next step once the figure is in: Shift + right click on a knee, then Place joint.
+- Make watertight takes the whole character: clothes, hair and other meshes on the same rig (or all selected meshes) become one watertight mesh, so a joint cuts the trousers along with the leg.
+- After your first export, one quiet line at the bottom asks for a rating on Blender Extensions. No pop-up, no button.
 
 ### Fixed
-- Figure from rig on a VRoid avatar with hair and clothes no longer runs Blender out of memory: on the CC0 AvatarSample_D at 300 mm all 9 joints are placed in Blender 5.2 and 5.3 (in 4.2 LTS one or more joints, like the neck, a shoulder or the hips, can be skipped, with the reason in the list), and the bangs and strands keep their shape. A skirt thinner than the voxel is left out, and the message after Figure from rig now tells you so.
-- Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump: holes are closed first, and if the copy still comes out much smaller than your model, it says so and keeps your model as it was.
-- Make watertight on a large model (like a life-size character) no longer runs Blender out of memory, also in Blender 4.2 LTS: the voxel size grows to fit, and the message says which size it used.
+- Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump.
+- Make watertight on a large model no longer runs Blender out of memory, also in Blender 4.2 LTS.
+
 ## 0.1.8 (not released yet)
 
 ### Added

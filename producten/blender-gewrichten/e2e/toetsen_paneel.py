@@ -110,6 +110,21 @@ def toets(stap, eigen):
         meld.GEVRAAGD[0] = False
 
     schoon()
+    # 0.1.9 (besluit hoofdchat 10 dec): extensions-build zonder knoppen, één rustige tekstregel pas na de eerste export.
+    pro_winkels = list(meld.BEOORDEEL)
+    meld.BEOORDEEL[:] = meld.BEOORDEEL_GRATIS
+    stap("beoordelen gratis: geen tekst vóór een export", not meld.vraag_tekst(scene) and not meld.vraag_beoordeling(scene))
+    scene["cj_laatste_export"] = ["/tmp/paneel_gratis_A.stl"]
+    log_t = []
+    meld.CLICK_JOINTS_PT_meld.draw(SimpleNamespace(layout=Nep(log_t)), SimpleNamespace(scene=scene))
+    knoppen = [t for s_, t in log_t if s_ == "op"]
+    stap("beoordelen gratis: na export alleen tekst, geen knop of link behalve Report a problem",
+         meld.vraag_tekst(scene) and plek(log_t, "label", "Enjoying Click Joints") >= 0 and knoppen == ["click_joints.meld"],
+         str(log_t))
+    stap("beoordelen gratis: tekst noemt geen Pro, prijs of winkel om te kopen",
+         not any(w in " ".join(meld.TEKST_GRATIS) for w in ("Pro", "$", "Gumroad", "Superhive", "buy", "Buy")))
+    meld.BEOORDEEL[:] = pro_winkels
+    schoon()
     stap("beoordelen: niet zonder goed resultaat", not meld.goed_resultaat([lijf]) and not meld.vraag_beoordeling(scene))
     lijf["cj_passing"] = "groen"
     stap("beoordelen: Good fit telt", meld.goed_resultaat([lijf]))

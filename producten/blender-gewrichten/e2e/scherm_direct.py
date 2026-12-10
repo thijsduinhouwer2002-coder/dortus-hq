@@ -41,7 +41,7 @@ def venster():
     xdo("mousemove", str(x), str(y))
     time.sleep(0.3)
     with bpy.context.temp_override(window=win, area=gebied, region=regio):
-        uit = bpy.ops.click_joints.pro_slot("INVOKE_DEFAULT", functie="Figure from rig")
+        uit = bpy.ops.click_joints.pro_slot("INVOKE_DEFAULT", functie="Whole figure in one click")
     log(f"DIRECT venster {uit}")
 
 

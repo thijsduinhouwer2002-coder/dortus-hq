@@ -50,10 +50,18 @@ def main():
     if direct is None:
         return
     stap("slotknoppen hangen onder het hoofdpaneel", direct.teken in tekenfuncties())
-    stap("drie functies met slot", direct.FUNCTIES == ("Figure from rig", "Hinge with end stop", "Body-part presets"))
-    stap("link naar de Pro-pagina", direct.URL == "https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=blender-free-addon")
+    stap("drie functies met slot", direct.FUNCTIES == ("Whole figure in one click", "Knees and elbows that stop",
+                                                       "Body-part buttons, no rig"))
+    stap("link Get Pro met utm_source=free-addon", direct.URL.startswith("https://duinhouwer8.gumroad.com/l/click-joints-pro?")
+         and "utm_source=free-addon" in direct.URL and all("utm_source=free-addon" in direct.url_voor(f) for f in direct.FUNCTIES))
+    stap("eigen utm_content per functie", len({direct.url_voor(f) for f in direct.FUNCTIES} | {direct.URL}) == 4)
     stap("teksten", (direct.VENSTER, direct.KNOP, direct.ONDERAAN, direct.KOP)
-         == ("This is in Click Joints Pro", "See Click Joints Pro", "See Click Joints Pro", "Click Joints Pro adds:"))
+         == ("Click Joints Pro does this for you.", "Get Pro", "Get Pro", "Turn your character into a figure:"))
+    stap("uitleg bij elke functie", all(direct.UITLEG.get(f) for f in direct.FUNCTIES))
+    meld = sys.modules.get(eigen + ".meld")
+    stap("eigen build: beoordelen als knop naar Blender Extensions",
+         meld is not None and [w for w, _l in meld.BEOORDEEL] == ["Blender Extensions"])
+    stap("geen prijs in Blender", not any("$" in t for t in (direct.KOP, direct.VENSTER, direct.KNOP, *direct.FUNCTIES)))
     # Zonder venster (achtergrond) doet de knop niets en opent hij geen link; het venster zelf staat op het scherm.
     try:
         uit = bpy.ops.click_joints.pro_slot("EXEC_DEFAULT", functie="Figure from rig")

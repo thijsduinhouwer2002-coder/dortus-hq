@@ -60,7 +60,11 @@ def url_hier():
 # Approved staat (GEZIEN 8 dec; GOK: nieuwe versies gaan mogelijk zonder handmatige keuring online). Regels 6.1 en 6.3 van de voorwaarden gaan over kopen en reclame,
 # niet over beoordelen. Daarom terug in 0.1.6 (conversie, 8 dec): één knop "Rate Click Joints" (knoptekst_beoordeel),
 # geen venster, weg na een klik of het kruisje. Leeg = geen regel.
-BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
+BEOORDEEL_GRATIS = ()
+# 0.1.9 (besluit hoofdchat 10 dec, masterplan stap 2): de extensions-build krijgt geen knop meer, alleen één vaste,
+# rustige tekstregel onderaan, pas na de eerste export (dan heeft de gebruiker iets om te printen). Geen venster, geen
+# knop, geen link. De direct-build (onze eigen winkels) zet BEOORDEEL op een knop; dan vervalt deze regel.
+TEKST_GRATIS = ("Enjoying Click Joints? A rating on", "Blender Extensions helps others find it.")
 BEOORDEEL = list(BEOORDEEL_GRATIS)
 MERK = "rating_asked"
 # Issue 660: in de gratis versie is het eerste gewricht met Good fit al het eerste succes. Wie vastloopt vóór een
@@ -122,6 +126,11 @@ def vraag_beoordeling(scene):
     return goed_resultaat(scene.objects) and not al_gevraagd(scene)
 
 
+def vraag_tekst(scene):
+    """De rustige regel van de extensions-build: geen winkelknoppen, en de gebruiker heeft al eens geëxporteerd."""
+    return not BEOORDEEL and bool(TEKST_GRATIS) and "cj_laatste_export" in scene
+
+
 class CLICK_JOINTS_OT_beoordeel(bpy.types.Operator):
     """Winkelknop (url gevuld) of kruisje (url leeg): daarna vragen we niet meer."""
     bl_idname = "click_joints.beoordeel"
@@ -175,6 +184,10 @@ class CLICK_JOINTS_PT_meld(bpy.types.Panel):
             for winkel, link in BEOORDEEL:
                 rij.operator(CLICK_JOINTS_OT_beoordeel.bl_idname, text=knoptekst_beoordeel(winkel), icon="URL").url = link
             rij.operator(CLICK_JOINTS_OT_beoordeel.bl_idname, text="", icon="X", emboss=False).url = ""
+        elif vraag_tekst(context.scene):
+            kol = self.layout.column(align=True)
+            for regel in TEKST_GRATIS:
+                kol.label(text=regel)
         self.layout.operator(CLICK_JOINTS_OT_meld.bl_idname, icon="URL", emboss=False)
 
 

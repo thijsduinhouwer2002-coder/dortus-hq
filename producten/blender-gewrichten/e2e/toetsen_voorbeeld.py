@@ -18,6 +18,9 @@ import figuren
 from hulp import addon, delen, gesloten_delen, log, meting, stap, u, weg
 
 
+LAAD_S = [0.0]
+
+
 def _nieuw(label):
     voor = set(bpy.data.objects)
     meshes_voor = set(bpy.data.meshes)
@@ -25,7 +28,10 @@ def _nieuw(label):
     eenheid = (bpy.context.scene.unit_settings.scale_length, bpy.context.scene.unit_settings.length_unit)
     inst = bpy.context.scene.click_joints
     instellingen = (inst.as_bron, inst.kogel_auto, inst.speling_mm, inst.soort)
+    import time
+    t0 = time.perf_counter()
     r = bpy.ops.click_joints.voorbeeld()
+    LAAD_S[0] = time.perf_counter() - t0
     nieuw = [o for o in bpy.data.objects if o not in voor]
     stap(f"voorbeeld {label}: uitslag FINISHED ({r})", r == {"FINISHED"})
     stap(f"voorbeeld {label}: precies één nieuw object ({[o.name for o in nieuw]})", len(nieuw) == 1)
@@ -79,8 +85,9 @@ def _place(label, ob, punt_mm, as_richting, as_bron, kijk=(0, 0, 0)):
 
 def alles():
     paneel = addon("paneel")
-    stap("voorbeeld: knop in stap 1 van het paneel",
-         'operator("click_joints.voorbeeld"' in inspect.getsource(paneel.CLICK_JOINTS_PT_paneel.draw))
+    bron_paneel = inspect.getsource(paneel.CLICK_JOINTS_PT_paneel.draw)
+    stap("voorbeeld: knop bovenaan het paneel, vóór stap 1 (0.1.9)",
+         0 <= bron_paneel.find('operator("click_joints.voorbeeld"') < bron_paneel.find('"1  Place"'))
     stap("voorbeeld: operator bestaat met tekst Load sample character",
          "voorbeeld" in dir(bpy.ops.click_joints)
          and bpy.ops.click_joints.voorbeeld.get_rna_type().name == "Load sample character")
@@ -124,6 +131,11 @@ def alles():
         raak, punt, _, _ = ob.ray_cast(Vector((-11, -60, 26)) * u(), Vector((0, 1, 0)))
         stap("voorbeeld mm: voorkant van de knie geraakt", raak)
         huid = tuple(punt / u()) if raak else (-11, -7.5, 26)
+        import time
+        t0 = time.perf_counter()
         _place("mm knie (huid, View direction)", ob, huid, (0, -1, 0), "KIJK", kijk=(0, 1, 0))
+        log(f"VOORBEELD TIJD: Place joint op de knie {time.perf_counter() - t0:.1f} s, laden {LAAD_S[0]:.1f} s")
+        stap(f"voorbeeld: laden plus eerste gewricht onder 20 s ({LAAD_S[0] + time.perf_counter() - t0:.1f} s, zonder klikken)",
+             LAAD_S[0] + time.perf_counter() - t0 < 20.0)
         _place("mm elleboog", ob, (-46, 0, 80), (-1, 0, 0), "CURSOR")
         weg([o for o in bpy.data.objects if o.name.startswith("Sample character")])

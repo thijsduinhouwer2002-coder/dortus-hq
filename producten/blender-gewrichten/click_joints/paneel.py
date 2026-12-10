@@ -74,11 +74,16 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         ob = context.active_object
         layout = self.layout
         teken(BOVEN, layout, context)
+        # 0.1.9 (stap 2 masterplan): bovenaan, zodat een nieuwe gebruiker zonder eigen model meteen iets ziet werken.
+        layout.operator("click_joints.voorbeeld", icon="USER")
+        if ob is not None and ob.get("cj_voorbeeld") and not any(o.get("cj_bron") == ob.name for o in context.scene.objects):
+            tip = layout.box()
+            tip.label(text="Next: Shift + right click on a knee,", icon="INFO")
+            tip.label(text="then click Place joint below.", icon="BLANK1")
 
         stap = layout.box()
         stap.label(text="1  Place", icon="PIVOT_CURSOR")
         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
-        stap.operator("click_joints.voorbeeld", icon="USER")  # 0.1.8: meteen proberen zonder eigen model
         if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
             # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
             mee, buiten = gesloten.figuur_delen(context, ob)
