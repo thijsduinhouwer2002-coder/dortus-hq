@@ -5,11 +5,12 @@ import math
 
 from mathutils import Vector
 
-from ..cursor_lid import (STAPPEN, _basis, _breedte, diepte_midden, lid_uit_vorm, naar_midden,  # noqa: F401
-                         op_huid)
+from ..cursor_lid import (STAPPEN, _basis, _breedte, _gemiddelde_breedte, diepte_midden, kantel,  # noqa: F401
+                         lid_uit_vorm, naar_midden, op_huid)
 
 
 ROND = 1.5  # breedste / smalste doorsnede in het schermvlak onder dit getal: je kijkt langs het lid
+SCHUIN_MIN = 5.0  # graden: wijkt de gekantelde lidas meer af van de kijkrichting, dan kijk je schuin op het lid
 
 
 def kogel_bijstellen(bvh, punt, kijk, u, centrum=None, preset=False):
@@ -49,8 +50,17 @@ def kogel_bijstellen(bvh, punt, kijk, u, centrum=None, preset=False):
         return punt, kijk, ""
     smal, breed = min(breedtes, key=lambda b: b[0]), max(breedtes, key=lambda b: b[0])
     wat = []
-    if breed[0] >= ROND * smal[0]:
-        lid = kijk.cross(smal[1]).normalized()
+    # Samenvoeging 0.1.9 (e2e 48534072024, toetsen_huid op de Pro-zip): kijk je schuin op het lid (staaf 20 graden
+    # van de kijkrichting, robotknie schuin van boven), dan ligt de lidas uit het schermvlak. Zonder kanteling bleef
+    # de as hier de kijkrichting (staaf 20 graden scheef) of te plat (knie "Too thin"). Daarom dezelfde kantel als
+    # de gratis Place joint (../cursor_lid.kantel): de stand met de kleinste gemiddelde doorsnede.
+    lid = kantel(bvh, start, kijk.cross(smal[1]).normalized(), kijk)
+    # Alleen schuin als die stand echt smaller is dan dwars op de kijkrichting: bij een bol (hoofd) is elke stand
+    # even breed en mag de as niet op een toevallige stand vallen.
+    g_lid, g_kijk = _gemiddelde_breedte(bvh, start, lid), _gemiddelde_breedte(bvh, start, kijk)
+    schuin = (math.degrees(min(lid.angle(kijk), lid.angle(-kijk))) > SCHUIN_MIN and g_lid is not None
+              and g_kijk is not None and g_lid < 0.995 * g_kijk)
+    if breed[0] >= ROND * smal[0] or schuin:
         if centrum is not None and lid.dot(start - Vector(centrum)) < 0:
             lid = -lid
         nieuw = naar_midden(bvh, punt, lid, kijk, u)
