@@ -1,16 +1,16 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-knie-achter0) (terugval: laatste run, geslaagd of niet)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 48423679052, commit bec274f56e333d9b8faa64237cdb444595d0b70e, 2026-12-09T23:29:40Z
+Referentie: run 48424980989, commit 3d12a7454829a4eed179a527820e202145faca72, 2026-12-09T23:36:18Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
-| 13-pro-knie-schoon-x.png | gelijk | |
-| 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | gelijk | |
+| 13-pro-knie-schoon-x.png | 19 px (0.001%), ruis | |
+| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
+| 13d-pro-knie-dicht-x.png | 56 px (0.003%), ruis | |
 | 14-pro-knie-rood-x.png | gelijk | |
-| 14b-pro-knie-rood-los-x.png | gelijk | |
+| 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
 | 16-figuur-rig-paneel.png | gelijk | |
@@ -21,7 +21,7 @@ Referentie: run 48423679052, commit bec274f56e333d9b8faa64237cdb444595d0b70e, 20
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | gelijk | |
+| 2-gewricht-x.png | 20 px (0.001%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
@@ -43,3 +43,5 @@ Referentie: run 48423679052, commit bec274f56e333d9b8faa64237cdb444595d0b70e, 20
 | p13-d-x.png | gelijk | |
 | p13-e-x.png | gelijk | |
 | p14b-e-x.png | gelijk | |
+| 11-scharnier-x.png | nieuw (niet in de referentie) | |
+| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
