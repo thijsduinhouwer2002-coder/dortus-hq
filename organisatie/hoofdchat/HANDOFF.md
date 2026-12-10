@@ -2,6 +2,15 @@
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
+## Stand do 10 dec 21:15 (all in op sales, Thijs: "jij staat aan het roer", alles mag behalve geld uitgeven)
+- Verkopen: vandaag 2 (Gumroad 04:02, Superhive 15:06 via affiliate Inspirationtuts), ooit 5 betaald (Gumroad 3, Superhive 2). GEZIEN.
+- Live vandaag (curl GEZIEN): vindbaar-teksten BOOTH, itch, Superhive, Gumroad (VRoid/VRChat/Mixamo in titel); film gratis tegen Pro op docs, Gumroad gratis, itch gratis, Superhive-galerij; conversie-1 en -5 op dortus.com; affiliate-blok op dortus.com/click-joints/#creators; CJTHANKS25 (25%, 1x).
+- Verzonden: 19 van 20 mails, BOOTH 3 van 3, 2 formulieren (Ryan King, 3D人). Digital Production schreef 10 dec een artikel.
+- Wacht op 0.1.9 (kapitein, tag verwacht vanavond): conversie-2 (FREE2PRO-code nog aanmaken, 25%, 7 dagen, ook Studio) en -3 (zips itch/Gumroad/dortus.com), mail Everret (commercie/antwoorden/2026-12-10-everret-019.md, gekeurd, via bestaande draad "Click Joints Pro" in thijs@dortus.com), extensions-tekst regel 2.
+- Morgen: herinneringen plus ronde 4 (outreach-overzicht zet klaar, ±10 kandidaten), Thangs en Cults3D gratis figuur (commercie/plaatsrij/2026-12-10-printplatforms.md), YouTube Short na naluisteren stem door Thijs, Instagram-DM's makers, meting per bron in meters/bronnen.md.
+- Bij Thijs: stem naluisteren, ArtStation-account, Blender ID (extensions), r/blender-post, itch-uitbetaaladres, Hyperwallet. Jinxxy: beide producten BANNED not VR related, laten rusten.
+- Wekker: CronCreate ed5af618 elke 30 min 8-21 uur (alleen deze sessie).
+
 ## Stand do 10 dec 08:34 (pauze opgeheven: Thijs 'volg het plan', masterplan loopt)
 - Gedaan: hero-GIF op Gumroad (eerste cover), Superhive (poster als featured), BOOTH (2e beeld), itch (1e screenshot); knie-antwoord aan koper Pro; antwoord maker Rexouium; 8 outreach-mails; 1 BOOTH-bericht. Mails vandaag 10 van 20.
 - Vandaag nog: BOOTH-bericht 13:00 (#2) en 17:00 (#3) uit commercie/plaatsrij/2026-12-10-outreach-reply-first.md; antwoord aan de Mixamo-koper zodra agent klant-mixamo klaar en gekeurd is (alles staat bij Thijs, buiten de repo).
