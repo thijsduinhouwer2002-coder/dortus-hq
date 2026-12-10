@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-knie-achter0)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 48441400477, commit f397134c35921772bae870cd5593a612ef9a928e, commitdatum 1796863052, 2026-12-10T01:26:20Z
+Referentie: referentie uit run 48458151683, commit 80a0c6ce06d1b3aafb5645258f210dc72fa67e8b, commitdatum 1796870323, 2026-12-10T03:19:11Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -8,8 +8,8 @@ Referentie: referentie uit run 48441400477, commit f397134c35921772bae870cd5593a
 | 10-winkel-paneel-x.png | gelijk | |
 | 11-scharnier-x.png | gelijk | |
 | 12-scharnier-rood-x.png | gelijk | |
-| 13-pro-knie-schoon-x.png | 31 px (0.001%), ruis | |
-| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
+| 13-pro-knie-schoon-x.png | gelijk | |
+| 13-pro-knie-x.png | gelijk | |
 | 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
 | 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
