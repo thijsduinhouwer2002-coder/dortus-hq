@@ -16,7 +16,7 @@ import math
 
 from mathutils import Vector
 
-from . import cursor_lid
+from .. import cursor_lid
 from . import scharnier_neus as neus
 from . import scharnier_om
 from . import scharnier_vorm as vorm
