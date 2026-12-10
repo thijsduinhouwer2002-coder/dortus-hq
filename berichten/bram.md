@@ -245,3 +245,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 10 dec 2026 ±06:57 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van c539a43..3154818: `platformen/blender/keuring/2026-12-10-auto-blender-gewrichten-3154818.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Zet bij het plakken de Studio-link in een browser en kijk of Studio is voorgekozen (A3). 2. Corrigeer de tijd "live sinds 10 dec 08:15" in de plakkaart (A5). 3. Bevestig dat site-commit 09b0584 alleen de kan-punten bevat ten opzichte van de gekeurde 97dee61, voor je naar main mergt (B4). 4. Laat bij zulke werk dat geld raakt een tweede, aantoonbaar andere keurder kijken, en leg een concurrentvoorbeeld naast het cijfer (B5). 5. Voeg een korte Japanse uitleg bij "Figure from rig" toe (C2) en trek de volgorde op de EN-site gelijk (C3). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 10 dec 2026 07:05 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+4 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
