@@ -92,7 +92,7 @@ Click Joints is free software under GPL-3.0-or-later. The GPL lets anyone run, s
 - Studio ($49): for a team or business of up to 5 people. You may sell what you make with Click Joints: figures, prints and articulated STL files, also when you make them on commission for a client.
 - The name Click Joints and the Dortus name are ours: please do not sell copies of the add-on under our name. The code itself stays GPL: anyone may share or sell copies under the GPL, with the source.
 - Your character is your part. Studio is our permission only. You still need the right to print and sell the character itself: your own avatar, or one whose terms allow it. Bought your avatar? Check that its terms allow a print, and selling prints if you want to sell.
-- Already bought Personal and want to sell? Email thijs@dortus.com with your Jinxxy order number and we help you upgrade for the difference ($30).
+- Already bought Personal and want to sell? Email thijs@dortus.com with your Jinxxy order number and we send you a $30 upgrade link to Studio on Gumroad.
 
 AFTER YOU BUY
 Install: click Download All on Jinxxy. In Blender 4.2 or newer, go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right and choose Install from Disk. Pick the zip file you get with Download All on Jinxxy (do not unzip it).
@@ -110,7 +110,7 @@ Made by Thijs at Dortus. Blender is a trademark of the Blender Foundation. VRoid
 - **"WHAT WE TESTED (HONEST)"** is korter dan op 7 dec: de oude tekst noemde 1.2.14 tot 1.2.16 los. De zinnen komen uit Gumroad "Good to know" (Studio-kaart 1b) en uit het VRoid-blok van 1.2.15 tot 1.2.18. "hinges at the elbows, knees and hips and ball joints at the shoulders and neck" op VRoid 300 mm: changelog 1.2.15 en 1.2.16 (9 joints op AvatarSample, vier avatars getest). Weggelaten: "Thin clothing such as a skirt is lost when the mesh is made watertight" (sinds 1.2.18 klopt dat niet meer: rokken blijven, open zomen worden gesloten).
 - **Studio-regel**: plus de zin voor avatarmakers in het Engels (kan-punt van de nakeuring Studio: "Avatar makers: offer a printable figure as a bonus").
 - **"Bought your avatar? Check that its terms allow a print, and selling prints if you want to sell."**: samengevoegd uit de oude Jinxxy-zin en de Studio-regel "Your character is your part".
-- **Upgrade-regel**: "we help you upgrade for the difference ($30)" in plaats van "we send you a code": of Jinxxy kortingscodes heeft is GOK. Zie open vraag 2.
+- **Upgrade-regel**: geen upgrade-route op Jinxxy of ArtStation; wie Personal heeft mailt het ordernummer en krijgt een upgrade-link van $30 via Gumroad (besluit hoofdchat 10 dec).
 - **Weggelaten** (staan wel op Gumroad): de kitdienst ($29) en de gratis kit, allebei Gumroad-links. Een link naar een andere winkel op Jinxxy: GOK of dat mag; niet nodig.
 - **"Full guide to every option"** met utm: nieuw, de docs-pagina is van ons.
 - **AI-regel in de tekst**: nieuw, verplicht door 6.7.2 ("easily visible"), daarom direct onder de Blender-alinea. Korte vorm van het meldveld.
@@ -214,7 +214,7 @@ Bron van 1 en 3: Gumroad-tekst in `plak-studio-droom.md` 1b ("Turn any rigged ch
 
 ## Open vragen (voor de keurder of de hoofdchat)
 1. **Jinxxy uit de wacht:** wachten op het antwoord op het bezwaar (advies), of het product na een week zonder antwoord opnieuw indienen? Dat laatste is een besluit van de hoofdchat.
-2. **Upgrade Personal naar Studio op Jinxxy en ArtStation:** hoe betaalt iemand het verschil van $30? Op Gumroad met een code (Studio-kaart open vraag 4). Op Jinxxy en ArtStation: GOK of er codes zijn. Advies: de zin laten staan ("we help you upgrade") en per geval oplossen, bijvoorbeeld door Studio op Gumroad met een code van $19.
+2. **Upgrade Personal naar Studio op Jinxxy en ArtStation:** besloten door de hoofdchat (10 dec): geen route in die winkels, Personal $19 en Studio $49 los; upgrade via een Gumroad-link van $30 op mail.
 3. **ArtStation licentiesoorten (2a punt 2):** kan pas na kijken in Chrome.
 
 Webpagina's lees je met curl in Bash, nooit met WebFetch.
