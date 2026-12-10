@@ -1,0 +1,133 @@
+# gemaakt: 2026-12-10T21:55:00Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 48648215725 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48648215725
+# commit: 5e68f5d8 tak main gestart door push
+# mislukte stappen: e2e (5.3.0): Systeempakketten (Xvfb en software-OpenGL); e2e (5.3.0): Schermafbeeldingen met de echte interface; e2e (5.3.0): Direct-zip (gratis met Pro-knoppen op slot, niet voor extensions.blender.org); e2e (5.3.0): Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan); e2e (5.3.0): Schermafbeelding Figure from rig (Pro 1.1, plaatje 16 voor Daan, bogen per gewricht en from rig); e2e (5.3.0): Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie); e2e (5.3.0): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (5.3.0): Schermafbeelding echte mensfiguur (Pro 1.1, plaatje 19, eindbeeld voor Daan); e2e (5.3.0): Standaardbeeld Labels Selected (mooier overlay, moet 1 keuring 23 nov); e2e (5.3.0): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); e2e (5.3.0): Winkelplaatjes Pro (betaalde zip, houten knie, plaatjes 13 en 14); e2e (4.2.23): Systeempakketten (Xvfb en software-OpenGL); e2e (4.2.23): Schermafbeeldingen met de echte interface; e2e (4.2.23): Direct-zip (gratis met Pro-knoppen op slot, niet voor extensions.blender.org); e2e (4.2.23): Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan); e2e (4.2.23): Schermafbeelding Figure from rig (Pro 1.1, plaatje 16 voor Daan, bogen per gewricht en from rig); e2e (4.2.23): Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie); e2e (4.2.23): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (4.2.23): Schermafbeelding echte mensfiguur (Pro 1.1, plaatje 19, eindbeeld voor Daan); e2e (4.2.23): Standaardbeeld Labels Selected (mooier overlay, moet 1 keuring 23 nov); e2e (4.2.23): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); e2e (4.2.23): Winkelplaatjes Pro (betaalde zip, houten knie, plaatjes 13 en 14)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Systeempakketten (Xvfb en software-OpenGL) (laatste 22 van 22 regels) =====
+##[group]Run sudo apt-get update -q
+sudo apt-get update -q
+sudo apt-get install -y -q xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip imagemagick xdotool python3-numpy python3-pytest
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+##[endgroup]
+Get:1 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+Get:2 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [206 kB]
+Get:3 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+Get:4 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [191 kB]
+Fetched 401 kB in 0s (1252 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package libegl1
+E: Unable to locate package imagemagick
+E: Unable to locate package xdotool
+E: Unable to locate package python3-numpy
+E: Unable to locate package python3-pytest
+##[error]Process completed with exit code 100.
+
+===== e2e (5.3.0) / Schermafbeeldingen met de echte interface (laatste 32 van 32 regels) =====
+##[group]Run # Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# met het opstartscherm uit, en start de interface zonder --factory-startup.
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+ls -la /tmp/bu/config || true
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/schermen.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_joints.zip 2>&1 | tee /tmp/schermen.log || true
+ls -la e2e/screenshots/5.3.0 || true
+# Rood als het tabblad niet lukte of de plaatjes ontbreken, zodat Daan nooit verkeerde plaatjes krijgt.
+grep -q "TABBLAD OK" /tmp/schermen.log || { echo "FOUT: tabblad Click Joints niet actief"; exit 1; }
+# As langs de kijkrichting vanuit de zijbalk: gewricht geplaatst, as gelijk aan de kijkrichting, delen gesloten.
+grep -q "KIJK OK" /tmp/schermen.log || { echo "FOUT: as langs de kijkrichting niet goed"; exit 1; }
+# Plaatje 7 moet echt een gewricht op het platte lid tonen (controleur ronde l).
+grep -q "PLAT plaats: .*, 2 delen" /tmp/schermen.log || { echo "FOUT: geen gewricht op het platte lid"; exit 1; }
+# Gradenboog (Daan, beoordeling 3): getal gelijk aan het paneel, streepjes, rood voorbij de grens.
+grep -q "BOOG OK waaier" /tmp/schermen.log || { echo "FOUT: gradenboog binnen de grens niet goed"; exit 1; }
+grep -q "BOOG OK rood" /tmp/schermen.log || { echo "FOUT: gradenboog voorbij de grens niet goed"; exit 1; }
+# Winkelschermen (lanceerlijst Daan): gradenboog binnen en voorbij de grens, hele venster.
+grep -q "BOOG OK winkel " /tmp/schermen.log || { echo "FOUT: winkelscherm 8 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-rood" /tmp/schermen.log || { echo "FOUT: winkelscherm 9 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-paneel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 boog niet goed"; exit 1; }
+grep -q "PANEEL OK winkel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 paneel niet goed"; exit 1; }
+for f in 1-paneel-x.png 2-gewricht-x.png 5-waaier-x.png 6-rood-x.png 7-plat-x.png 8-winkel-x.png 9-winkel-rood-x.png 10-winkel-paneel-x.png; do [ -s "e2e/screenshots/5.3.0/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/bu
+  BLENDER_USER_CONFIG: /tmp/bu/config
+##[endgroup]
+/home/runner/work/_temp/28f65a5d-c9c0-4df4-875e-151131c06faf.sh: line 3: /tmp/blender/blender: No such file or directory
+##[error]Process completed with exit code 127.
+
+===== e2e (5.3.0) / Direct-zip (gratis met Pro-knoppen op slot, niet voor extensions.blender.org) (laatste 46 van 46 regels) =====
+##[group]Run bash e2e/maak_zip.sh gratis
+bash e2e/maak_zip.sh gratis
+bash e2e/maak_zip.sh direct
+python3 -I e2e/toets_direct_zip.py /tmp/click_joints.zip /tmp/click_joints_direct.zip
+! unzip -p /tmp/click_joints.zip '*.py' | grep -qiw "pro" || { echo "FOUT: Pro in de extensions-zip"; exit 1; }
+/tmp/blender/blender --command extension validate /tmp/click_joints_direct.zip
+/tmp/blender/blender -b --factory-startup --python e2e/test_direct.py -- /tmp/click_joints_direct.zip
+rm -rf /tmp/cj_direct
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_d.blend')"
+mkdir -p "e2e/screenshots/5.3.0"
+timeout 240 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start_d.blend --python e2e/scherm_direct.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_joints_direct.zip 2>&1 | tee /tmp/direct.log || true
+grep "\[cj-scherm\] DIRECT" /tmp/direct.log || true
+grep -q "DIRECT OK d1-slot" /tmp/direct.log || { echo "FOUT: scherm d1-slot niet goed"; exit 1; }
+V=$(grep '^version' click_joints/blender_manifest.toml | cut -d'"' -f2)
+mkdir -p "/tmp/direct-zip/5.3.0"
+cp /tmp/click_joints_direct.zip "/tmp/direct-zip/5.3.0/click_joints-${V}-direct.zip"
+sha256sum /tmp/click_joints_direct.zip | tee "/tmp/direct-zip/5.3.0/click_joints-${V}-direct.sha256"
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_direct
+  BLENDER_USER_CONFIG: /tmp/cj_direct/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_direct/extensions
+##[endgroup]
+/tmp/click_joints.zip
+/tmp/click_joints_direct.zip
+[cj-direct-zip] OK extensions-zip noemt Pro nergens
+[cj-direct-zip] OK extensions-zip heeft geen direct.py
+[cj-direct-zip] OK direct-zip = gratis zip plus direct.py 22 bestanden
+[cj-direct-zip] OK direct-zip zonder betaald/
+[cj-direct-zip] OK direct.py is e2e/direct/direct.py
+[cj-direct-zip] OK __init__.py = gratis plus fragment
+[cj-direct-zip] OK direct.py bevat 'Whole figure in one click'
+[cj-direct-zip] OK direct.py bevat 'Knees and elbows that stop'
+[cj-direct-zip] OK direct.py bevat 'Body-part buttons, no rig'
+[cj-direct-zip] OK direct.py bevat 'Click Joints Pro does this for you.'
+[cj-direct-zip] OK direct.py bevat '"Get Pro"'
+[cj-direct-zip] OK direct.py bevat 'Turn your character into a figure:'
+[cj-direct-zip] OK direct.py bevat 'https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=free-addon'
+[cj-direct-zip] OK direct.py bevat 'LOCKED'
+[cj-direct-zip] OK geen prijs in de add-on
+[cj-direct-zip] KLAAR 0 FOUT
+/home/runner/work/_temp/ec6a618c-5b9c-4a45-bcb1-cc6f54d64abc.sh: line 5: /tmp/blender/blender: No such file or directory
+##[error]Process completed with exit code 127.
+
+===== e2e (5.3.0) / Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan) (laatste 18 van 18 regels) =====
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_f.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start_f.blend --python e2e/scherm_figuur.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/figuur_s.log || true
+grep -q "FIGUUR OK" /tmp/figuur_s.log || { echo "FOUT: plaatje 15 figuurpresets"; exit 1; }
+for f in 15-figuur-x.png 15-figuur-paneel.png; do [ -s "e2e/screenshots/5.3.0/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_fig_s
+  BLENDER_USER_CONFIG: /tmp/cj_fig_s/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_fig_s/extensions
+##[endgroup]
+/tmp/click_joints_betaald.zip
+/home/runner/work/_temp/b13be953-d056-4af7-b959-498d15fcfbbb.sh: line 2: /tmp/blender/blender: No such file or directory
+##[error]Process completed with exit code 127.
