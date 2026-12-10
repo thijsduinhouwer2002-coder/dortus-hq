@@ -1,10 +1,10 @@
-# GEZIEN met curl 2026-12-09 23:31 NL, https://superhivemarket.com/products/click-joints-pro
+# GEZIEN met curl 2026-12-10 22:36 NL, https://superhivemarket.com/products/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: Click Joints Pro - Articulated, Poseable 3D Print Action Figures from Your Rig (Hinges with End Stops, Ball Joints, Fit Test Strip) - Superhive (formerly Blender Market)
-meta description: A Blender add-on that turns your rigged character into a 3D printable action figure: ball joints at shoulders, hips and neck, and hinges at elbows and knees that stop where your rig stops.
-og:title: Click Joints Pro - Articulated, Poseable 3D Print Action Figures From Your Rig (Hinges With End Stops, Ball Joints, Fit Test Strip)
-og:description: A Blender add-on that turns your rigged character into a 3D printable action figure: ball joints at shoulders, hips and neck, and hinges at elbows and knees that stop where your rig stops.
+titel: Click Joints Pro - Your VRoid, VRChat or Mixamo Character as an Articulated, Poseable 3D Print Action Figure (Ball Joints, Hinges) - Superhive (formerly Blender Market)
+meta description: Your own VRoid, VRChat or Mixamo character as a poseable action figure on your desk: a Blender add-on that reads your rig and gives it ball joints and hinges to 3D print.
+og:title: Click Joints Pro - Your VRoid, VRChat or Mixamo Character as an Articulated, Poseable 3D Print Action Figure (Ball Joints, Hinges)
+og:description: Your own VRoid, VRChat or Mixamo character as a poseable action figure on your desk: a Blender add-on that reads your rig and gives it ball joints and hinges to 3D print.
 
 Become an affiliate
 Start selling
@@ -59,7 +59,7 @@ Bundles
 SALE
 Items
 X
-Click Joints Pro - Articulated, Poseable 3D Print Action Figures From Your Rig (Hinges With End Stops, Ball Joints, Fit Test Strip)
+Click Joints Pro - Your VRoid, VRChat or Mixamo Character as an Articulated, Poseable 3D Print Action Figure (Ball Joints, Hinges)
 Dortus
 in Rigging
 About

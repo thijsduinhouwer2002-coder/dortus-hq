@@ -1,44 +1,76 @@
-# GEZIEN met curl 2026-12-09 23:31 NL, https://thijs-dortus.itch.io/click-joints-pro
+# GEZIEN met curl 2026-12-10 22:36 NL, https://thijs-dortus.itch.io/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: Click Joints Pro: Ball Joints and Hinges for Poseable 3D Print Figures (Blender Add-on) by thijs_dortus
-meta description: Blender add-on: one button reads your rig and gives your figure ball joints and hinges with end stops to 3D print
+titel: Click Joints Pro: Turn VRoid and VRChat Characters into 3D Print Action Figures with Ball Joints (Blender Add-on) by thijs_dortus
+meta description: Your own VRoid, VRChat or Mixamo character as a poseable action figure, with ball joints and hinges to 3D print
 og:title: 
-og:description: Blender add-on: one button reads your rig and gives your figure ball joints and hinges with end stops to 3D print
-tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, rigging, stl, vrchat, vroid
+og:description: Your own VRoid, VRChat or Mixamo character as a poseable action figure, with ball joints and hinges to 3D print
+tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, mixamo, poseable, vrchat, vroid
 
-Rigged? One button. Just an STL? Click the knee.
-Click Joints Pro is a Blender add-on that turns your character into a printable, poseable figure: knees and elbows become hinges with an end stop, so they do not bend backwards; shoulders, hips and neck become ball joints. Before you print, you see how far each joint bends, in degrees, and the Fit test strip tells you which clearance fits your printer.
+Your own character, standing on your desk, in any pose you like.
+Click Joints Pro turns your VRoid avatar, VRChat avatar, Mixamo character or rigged Blender model into an articulated, poseable action figure to 3D print, with ball joints and hinges with end stops.
+Rig in. Joints out. Also for models from tools like Meshy or Tripo. No Blender experience needed: import your character, click Figure from rig, export STL.
+Mixamo or VRChat FBX? Import it, scale it to about 30 cm tall, then click Figure from rig. It reads Mixamo, CATS and Unity humanoid bone names.
+Free, Pro or Studio?
+Free ($0, here on itch.io): ball and pin joints, one at a time, with the bend range in degrees, a fit colour, Auto size, clearance in mm, Make watertight and export to STL or 3MF. https://thijs-dortus.itch.io/click-joints
+Pro Personal ($19): everything in Free, plus Figure from rig (the whole figure in one click, end stops from your rig), hinges with end stops at 90, 115 or 135 degrees, six body-part buttons for models without a rig, ankles, the Fit test strip, Make figurine (your character as one statue with a magnet base) and VRoid avatar support. For one person and your own projects.
+Studio ($49): the same download as Pro, with a commercial licence: sell the figures, prints and articulated STLs you make, also on commission. Up to 5 people. Get Studio on Gumroad: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&utm_source=itchio&utm_medium=referral&utm_content=studio
+From VRM to STL: a little Blender, not much
+Rename your .vrm to .glb and open it with File > Import > glTF 2.0. Set Bone Dir to Temperance.
+Make it about 30 cm tall: select the armature, press S and scale it until the Item tab shows a height of about 0.3 m. Thin anime arms need some size for a hinge.
+In the Click Joints tab (press N), click Check mesh. If it says the mesh is not watertight, click Make watertight.
+Click Figure from rig and check the list: each joint with its range, and a reason for any joint it skipped.
+Click Export for one STL or 3MF per part, in millimetres.
+Want to see the result first? Free print kit of a VRoid sample figure (CC0, 10 parts, 9 joints): https://duinhouwer8.gumroad.com/l/free-vroid-figure?utm_source=itchio&utm_medium=free-kit&utm_campaign=free-kit-link
+From rig to a figure that moves.
+Rigged your character already? Then the hard part is done. Figure from rig reads the bones you made, puts a hinge at every elbow and knee and a ball joint at shoulders, hips and neck, and gives each hinge the limit your rig sets, where it sets one. One button, then you check the list.
+Split with anything. Make it move.
+Already split your model into printable parts with another tool? Keep those parts. Open one, put the 3D cursor on the knee or elbow, and Click Joints Pro cuts a hinge or a ball joint right there, with the clearance you set and the range in degrees. Splitting makes it fit on the bed. Click Joints makes it move.
+Built for real 3D printers
+Clearance in millimetres, 0.20 mm by default, used for every ball, pin and hinge.
+Fit test strip: five small joints from 0.10 to 0.30 mm clearance, each with its number. Print them, then set the clearance of the one that turns without wobble.
+End stops: a hinge stops at 90, 115 or 135 degrees, or at the limit in your rig, and has a back stop, so a knee does not bend backwards.
+Wall check: Good fit means the thinnest wall next to the joint is 1.5 mm or more; under 0.8 mm the joint is not cut, and the panel tells you why.
+Watertight parts, named after what they are, exported as STL or 3MF in millimetres. 3MF opens in Bambu Studio, PrusaSlicer and Cura.
+Make figurine: a solid statue with a round base and a hole for a 6 x 3 mm disc magnet, with extra room so the magnet presses in.
+Why not a ball joint by hand?
+You can. A sphere, a boolean and some offset get you a joint. What you only find out after the print is that the knee bends backwards, the wall next to the socket is 0.4 mm thin, or the ball is stuck. Click Joints shows all three before you print: an end stop on every hinge, the wall and clearance as a number, and the range in degrees.
 What you get
 Figure from rig. One button reads your armature. Elbows and knees become hinges with an end stop, shoulders, hips and neck become ball joints.
 The end stop comes from your rig. If a bone has a Limit Rotation constraint, the hinge stops at that angle (30° to 150°). No limit on one side? It takes the other side (mirrored). No limit at all: a preset per body part.
-Every range in one view. A small degree arc at each joint with its number, and a list in the panel: name, type, range and where the range came from.
+Every range in one view. A small degree arc at each joint with its number, and a list in the panel: name, type, range and where the range came from (from rig, mirror or preset).
 Honest when it can not. A joint that does not fit is skipped, and the list tells you why and what to try.
 Recognises common bone names: Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, 3ds Max Biped and Daz.
-No rig? Six presets: Shoulder, Hip, Neck, Elbow, Knee and Ankle. Place the 3D cursor and click the body part.
-Pose slider, red where parts hit past the stop, green fit band, spacing checks, split into parts, export to STL or 3MF in millimetres.
-Fit test strip
-Print this first: five joints from 0.10 to 0.30 mm clearance, each with its number, so you know which gap fits your printer. Clearance is 0.2 mm by default.
+No rig? Six presets: Shoulder, Hip, Neck, Elbow, Knee and Ankle, each with its own icon. Place the 3D cursor and click the body part.
+Make figurine: your posed character, hair and clothes included, as one solid statue. No joints, one STL.
 Good to know
 Works best on figures with separate arms and legs, at about 200 mm tall or more. On a realistic figure at 150 mm the arms are too thin for a hinge; the list says so.
 On figures where the legs touch (trousers, tunic), hips are skipped with a reason; knees still work.
 Blender 4.2 or newer, tested on 4.2 LTS, 5.2 LTS and 5.3. Best in Blender 4.5 and newer; in 4.2 some joints may need to be placed by hand (the list tells you which).
-Already split your model with another tool? Keep those parts: put the 3D cursor on the knee or elbow and Pro cuts the joint right there.
-Pro includes everything in the free Click Joints. No account, licence key or extra download needed.
-Install
+Print the Fit test strip first: every printer is different.
+Licence
+Click Joints is free software under GPL-3.0-or-later. The GPL lets anyone run, study, change and share the code, and nothing on this page takes that away. When you buy Pro or Studio, you pay for the ready-to-install download, 12 months of updates, help when something does not work, and the promise below about what you may do with what you make.
+Free: GPL code, for anything the GPL allows. If you sell what you make with it, we would be glad if you chose Studio; it keeps the updates coming.
+Pro Personal ($19 here on itch.io): for one person and your own figures and prints. Please do not sell the STLs, prints or figures you make with it. Want to sell? Choose Studio.
+Studio ($49): for a team or business of up to 5 people. You may sell what you make with Click Joints: figures, prints and articulated STL files, also when you make them on commission for a client. Selling on Etsy or taking commissions? This is the one. Avatar makers can also offer the buyers of their avatar a printable, poseable figure as a bonus.
+The name Click Joints and the Dortus name are ours: please do not sell copies of the add-on under our name. The code itself stays GPL: anyone may share or sell copies under the GPL, with the source.
+Your character is your part. Studio is our permission only. You still need the right to print and sell the character itself: your own model, or one whose licence allows it.
+Already bought Pro and want to sell? Email thijs@dortus.com with your order number and we send you a code to upgrade to Studio for the difference ($30).
+After you buy
 Download the zip and do not unpack it. In Blender: Edit > Preferences > Get Extensions > the arrow at the top right > Install from Disk, and pick the zip. Then press N in the 3D viewport and open the Click Joints tab.
+Coming from the free version: just enable Pro. It turns the free Click Joints off for you and removes nothing. Your joints and settings stay in the .blend file.
 Blender says "acquire(): cookie doesn't exist! (when it should)" when I install the zip? Your zip is fine. Blender's temporary folder for this session was removed while Blender was still open, so it cannot install anything until it starts again. Close every Blender window, open Blender again and choose Install from Disk once more. Still there after a restart? Send us your Blender version and system and we will help.
-Not sure yet? Try the free Click Joints first: https://thijs-dortus.itch.io/click-joints
-Model too big for your printer? Click Cuts splits it into parts that fit your bed, with pins and a number on every part: https://thijs-dortus.itch.io/click-cuts
-Help and license
 Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issues (your Blender version, what you clicked and the message the panel showed). Email: thijs@dortus.com
-Version 1.2.19. GPL-3.0-or-later. Made by Dortus.
+Changelog
+1.2.21 (10 Dec 2026): Place hinge with View direction on a limb that is already bent, like an elbow bent in the rest pose: the hinge is now placed along the limb axis taken from the mesh, and the message says so. If it still does not fit, the message tells you what to try. Tested on a MakeHuman figure at 300 mm (elbow bent 47 degrees) in Blender 4.2, 5.2 and 5.3. Knees from Figure from rig and the Knee button: the hinge axis now sits in the middle of the knee. The cut removes less of the figure (37 to 53 percent less on our three test figures), with the same bend range and a thicker wall next to the hinge. Tested on a VRoid avatar (AvatarSample_D), a MakeHuman figure and the Rigify metarig. Elbows, ankles and the plain Place hinge button keep the hinge axis they had.
+1.2.19 (9 Dec 2026): Place hinge with View direction no longer refuses a knee on an ordinary human figure with "too little limb past this joint": the same hinge is placed mirrored and the message says so. Tested on a MakeHuman figure at 300 mm in Blender 4.2.
+Version 1.2.21. GPL-3.0-or-later. Made by Dortus.
 Made a figure with it? A rating or a comment on this page helps others find it, and tells us what to fix first.
 More information
 Updated
-21 hours ago
+3 hours ago
 Published
-6 days ago
+7 days ago
 Status
 Released
 Category
@@ -46,12 +78,12 @@ Tool
 Author
 thijs_dortus
 Tags
-3d-printing , action-figure , articulated , ball-joint , Blender , blender-addon , rigging , stl , VRChat , vroid
+3d-printing , action-figure , articulated , ball-joint , Blender , blender-addon , mixamo , poseable , VRChat , vroid
 AI Disclosure
 AI Assisted , Code , Text
 Purchase
 Buy Now $19.00 USD or more
 In order to download this tool you must purchase it at or above the
 minimum price of $19 USD. You will get access to the following files:
-click_joints_pro-1.2.19.zip 227 kB
+click_joints_pro-1.2.21.zip 231 kB
 (hier afgeknipt bij 'Leave a comment': daarna reacties of reviews)

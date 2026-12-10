@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 23:31 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2026-12-10 22:36 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
@@ -27,17 +27,18 @@ Click Export for one STL or 3MF per part.
 Print the Fit test strip first, every printer is different: https://dortus.com/click-joints/#fit-test
 Works best on figures with separate arms and legs, at about 200 mm tall or more.
 Want a whole figure that moves?
-Click Joints Pro (paid) reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. Everything above is in the free version; Pro adds the rig button, hinges with end stops and body-part presets. You see those three buttons in the panel with a lock.
-Click Joints Pro on itch.io: thijs-dortus.itch.io/click-joints-pro
+See the difference: free places one joint at a time; Pro does your whole rigged figure in one click (Mixamo, VRoid, Rigify and more). Click Joints Pro, $19
+Want your whole character as a poseable figure? Click Joints Pro (paid) does it with one button, Figure from rig: it reads common rigs (Mixamo, VRoid, Rigify, Auto-Rig Pro and more) and puts the joints in at the shoulders, elbows, hips, knees and neck. Knees and elbows become hinges that stop where your rig stops, or at a preset per body part. No Blender experience needed. Everything above is in the free version. In the panel you see what Pro adds, with a lock; click one to read what it does.
+Click Joints Pro: duinhouwer8.gumroad.com/l/click-joints-pro
 Happy with the free version? An honest rating here on itch.io helps other makers find it.
 Help and license
 Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issues (your Blender version, what you clicked and the message the panel showed). Email: thijs@dortus.com
 GPL-3.0-or-later. Made by Dortus.
 More information
 Updated
-1 day ago
+12 minutes ago
 Published
-6 days ago
+7 days ago
 Status
 Released
 Category
@@ -49,5 +50,7 @@ Tags
 AI Disclosure
 AI Assisted , Code , Text
 Download
-Download click_joints_direct-0.1.4.zip 53 kB
+Download click_joints_direct-0.1.9.zip 62 kB
+Development log
+Click Joints 0.1.9: sample character, whole-character watertight 12 minutes ago
 (hier afgeknipt bij 'Comments': daarna reacties of reviews)

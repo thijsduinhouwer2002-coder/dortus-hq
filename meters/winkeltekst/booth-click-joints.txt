@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-09 23:31 NL, https://booth.pm/ja/items/9296940
+# GEZIEN met curl 2026-12-10 22:36 NL, https://booth.pm/ja/items/9296940
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
@@ -49,7 +49,7 @@ Click Cuts｜3Dプリント用にモデルをベッドに収まるパーツへ�
 Dortus
 ¥ 3,000
 3Dツール・システム
-Click Joints Pro｜VRoid・VRMやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】
+Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】
 Dortus
 ¥ 3,000
 BOOTHで「売りたい」
