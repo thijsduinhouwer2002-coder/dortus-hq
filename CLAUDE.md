@@ -10,6 +10,8 @@ Dortus is het bedrijf van Thijs. Een ploeg Claudes bouwt en verkoopt Blender-add
 | Trechters | Dummy 13 grip joints, MakerWorld-generator: gratis, leiden naar Pro | kliks naar Pro |
 | Bewijs | reviews en foto's van echte prints, van kopers en gratis gebruikers | aantal reviews en printfoto's |
 
+**Het plan (Thijs 10 dec): het Masterplan Click Joints 2026 van Thijs.** Het staat lokaal bij Thijs (dortus-uitgaven/strategie, niet in deze openbare repo); versie 2 maakt Thijs zelf. Volgorde: (1) alle winkels, dortus.com en docs live met de droom eerst; (2) de gratis versie: Mixamo-schaalfout, hinge-fix, knop "Load sample character", vraag om een beoordeling (Pro-knoppen alleen in de gratis versie van onze eigen winkels, niet op extensions.blender.org, regel 6.1 en 6.3); (3) elke dag 15 tot 20 reply-first mails plus 40% affiliate; (4) pas dan v1.3: standaard met pin, dubbele knie en elleboog, graden zelf invullen, voorbeeld van de snede, elastiekkanalen en wisselgezichten voor Studio. Teksten: de droom verkopen, niet de techniek; "No Blender experience needed" mag. Functies uit v1.3 pas noemen als ze er zijn.
+
 Split Pro, Click Cuts, de webtools en Print Doctor staan sinds 9 dec in de vriezer: live laten staan, niets meer bijbouwen of promoten. Al het andere staat ook in de vriezer (`organisatie/vriezer.md`) en is uit de repo; terughalen kan via de git-tag `voor-opruimen-2026-12-08`.
 
 ## Starten
