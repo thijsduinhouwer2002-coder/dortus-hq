@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder-agent, keuring plus nakeuring 10 dec 2026, keuring-2026-12-10-vindbaar-winkels.md)
+STATUS: GEPLAATST 10 dec. GEKEURD (aparte keurder-agent, keuring plus nakeuring 10 dec 2026, keuring-2026-12-10-vindbaar-winkels.md)
 
 # Vindbaar Superhive: Click Joints Pro (do 10 dec 2026, vindbaarheids-agent)
 
