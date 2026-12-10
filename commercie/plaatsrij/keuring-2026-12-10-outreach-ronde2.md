@@ -58,3 +58,31 @@ Na het schrappen van mail 4 zijn mail 1, 2 en 3 akkoord en mag de hoofdchat ze v
 2. Mail 1 en 2: halve zin over de route zonder rig (C3), zodat een ongerigd Tripo- of Meshy-model niet direct afvalt.
 3. Mail 1: "end up on a desk" vervangen door "end up as a real print" (A6), tenzij iemand het bureau in de video zag.
 4. Mail 2: leeg compliment vervangen door een echt detail (C2).
+
+## Nakeuring (10 dec 2026, zelfde keurder, één keer)
+Wat ik keurde: de nieuwe versie van `commercie/plaatsrij/2026-12-10-outreach-ronde2.md` (mail 1 tot 3 aangepast, mail 4 eruit, mail 5 tot 9 nieuw). Alles met curl gelezen op 10 dec; VRoid Hub alleen via de API.
+Akkoord: nee (alleen mail 6; de andere zeven zijn akkoord)
+
+| # | Maker | Akkoord | Wat ik zag |
+|---|---|---|---|
+| 1 | Alpha Nerd Tech | ja | Kan-punten verwerkt. Route zonder rig ("a plain mesh where you click the joints yourself") valt binnen de lat (cursor op knie, presets). Kleine kan: "real print" staat nu twee keer achter elkaar; de tweede zin kan weg. |
+| 2 | 3D Printscape | ja | Leeg compliment weg, route zonder rig erbij. Spatie aan het eind van regel 39 is onschuldig. |
+| 3 | Hauke Scheer | ja | "The Coo" en "Glyptodor" staan als prototypes in de galerij op zijn site (alt-teksten). Onderwerp nu eerlijk. |
+| 4 | Eldritch Foundry | n.v.t. | Geschrapt, ook in het adressenbestand. Goed. |
+| 5 | meetme_ 3D | ja | VGen-pagina heet "Uriel's Custom 3D Model" ("Uriel Judge, made for VRM, Warudo"). Carrd: "Creating 1:1 3D models for vtubing & vrchat", $700+, Magica Cloth 2, ARKit Blendshapes, levert een Blender-bestand. Alles in de mail klopt. Kanaal: adres onder CONTACT op de commissiepagina, openbaar en voor opdrachten. Let op (kan, besluit hoofdchat): de prijslijst biedt ook NSFW-uitbreidingen aan; een Studio-licentie maakt het verkopen van zulke prints mogelijk. Geen regel verbiedt het, wel iets om bewust te kiezen. |
+| 6 | Bunnairry | **nee** | Ghosty is een lakenspook: ronde body, losse handbolletjes, geen ellebogen of knieën (hoofdbeeld van de Gumroad-pagina zelf bekeken; tekst: "Floaty and stretchy physbone body"). Precies dat figuur kan geen beweegbare print met scharnieren worden, en de mail zet het juist in het onderwerp ("Ghosty as a poseable 3D print?"). De pagina staat ook op "(UNDER MAINTENANCE)". De maker zelf past wel: carrd toont avatars vanaf nul ($900+), modelleren, rigging, Blender. |
+| 7 | fuku368 | ja | VRoid Hub API: model "fuku (oc)", tags OC, girl, white_hair, fox_ears, fox_tail, gepubliceerd 11 dec 2025, niet R15/R18. Carrd: VRoid op bestelling $30 tot $80, levert VRM + VROID "fully rigged". VRoid-zin ("official 3D print service (with pixivFACTORY) has ended, and it only made static figures anyway") valt precies binnen het feitenbestand (geen datum, geen "recently", en het mag gezegd worden dat het een vast beeldje was). Kanaal: "email" naast Discord op de commissiepagina; niet als zakelijk gelabeld maar wel de openbare plek om opdrachten te vragen. Acceptabel. |
+| 8 | Chipiku | ja | Carrd: "A shy dog girl who likes to bake! Owning a bakery shop", "Bachelor of 3D & VFX", Maya en ZBrush, adres bij "for business inquiries". Mail is eerlijk dat er nog geen gerigd 3D-model is ("If she ever gets a rigged 3D or VRoid version"). "One button" klopt met de lat (Figure from rig, één knop als er een rig is). Kans op een ja is laag (geen 3D-model, geen Blender), maar de mail belooft niets wat niet bestaat. |
+| 9 | Anyu | ja | VGen: "fruit bat Vtuber \| digital artist \| model artist \| emote artist \| Live2d rigger", item "Anyu's ANIMATED CHIBI BOOM!!". Commissiecarrd: "VROID models", base 200 euro, adres onder "send me an E-mail to". VRoid-zin ("VRoid's own 3D print service has ended") valt binnen het feitenbestand. |
+
+**Vraag (b), rig en one button:** "reads a character's rig and places snap-fit ball joints and hinges" (6, 7) en "one button" (8) vallen binnen de lat: "Rig lezen, één knop voor heel figuur: ja" en VRoid is getest (CHANGELOG: AvatarSample_D, 9 van 9 gewrichten in Blender 5.2 en 5.3; in 4.2 kunnen er een paar overgeslagen worden, met reden in de lijst). Geen bewering gaat verder.
+
+**Deel B (regels):** geen persoonsgegevens in het repo-bestand (aanhef "[voornaam, staat bij Thijs]", adressen alleen buiten de repo). Geen link, geen prijs, ondertekening klopt in alle mails. Geen concurrent bij naam. Acht mails, binnen 20 per dag.
+
+### Moet (nakeuring)
+1. **Mail 6 (Bunnairry): niet over Ghosty.** Ghosty heeft geen armen of benen met gewrichten; als poseerbare print kan het niet. Vervang het onderwerp en de eerste alinea door een humanoïde avatar die ze **zelf vanaf nul** maakten (niet een "Avatar Edit" op de basis van een ander, zoals Ember van FoxiPaws of Aria/Karasuma van BOOTH: daar ligt het recht bij de basismaker). Of noem hun werk in het algemeen ("your from-scratch avatars"). Daarna is mail 6 akkoord zonder nieuwe keuring, mits verder niets verandert.
+
+### Kan (nakeuring)
+1. Mail 1: de dubbele "real print" weghalen (tweede zin schrappen).
+2. Mail 5: hoofdchat kiest bewust of een Studio-licentie naar een maker met NSFW-aanbod gaat; zo ja, niets aan de mail veranderen.
+3. Mail 6: als er een avatar-edit van een ander als voorbeeld komt, liever een eigen ontwerp kiezen (zie moet-punt).
