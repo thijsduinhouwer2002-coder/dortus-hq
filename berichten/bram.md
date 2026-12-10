@@ -297,3 +297,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 10 dec 2026 ±19:07 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van b240923..f520778: `platformen/blender/keuring/2026-12-10-auto-blender-gewrichten-f520778.md`. Moet en kan: **Moet:** geen. **Kan:** - Open de zip en controleer manifest, versie en gelijkheid met de bron, voor je de tag zet (A3). - Controleer dat de uitgave-workflow echt op 0.1.9 staat (A2). - Maak de beoordelingsregel in de changelog kloppend met het gedrag in de code (A4, C3). - Ruim de dubbele sectie 0.1.4 op (B3). - Controleer of 0.1.8 al live stond voor je hem als uitgebracht dateert (A5). - Tel de tekens van de 0.1.9-sectie met een commando (B2). - Vraag een akkoord voor gratis 0.1.9 vóór het uploaden (B7). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 10 dec 2026 22:54 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+21 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
