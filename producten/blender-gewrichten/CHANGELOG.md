@@ -14,8 +14,7 @@ Write each line from the user's side, at most 5 lines per version.
 - Before you place a ball joint, the panel says how far past the 3D cursor its centre lands. Large models get a note that a joint can take minutes, and a progress counter shows while it works.
 
 ### Fixed
-- Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump.
-- Make watertight on a large model no longer runs Blender out of memory, also in Blender 4.2 LTS.
+- Make watertight no longer shrinks a model with a small hole (common in STL files from model sites) into a lump, and no longer runs Blender out of memory on a large model.
 
 ## 0.1.8 (not released yet)
 

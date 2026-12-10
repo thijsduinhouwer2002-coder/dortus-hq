@@ -223,7 +223,7 @@ _voortgang_diepte = [0]
 @contextlib.contextmanager
 def voortgang(wm, stappen):
     """Voortgang als getal op de muiswijzer (Blender progress_begin) tijdens een lange berekening. Geeft stap(i).
-    Genest (Pro: Figure from rig roept Place joint per gewricht aan) telt alleen de buitenste, anders zette de
+    Genest (een figuurknop die Place joint per gewricht aanroept) telt alleen de buitenste, anders zette de
     binnenste progress_end de voortgang van het hele figuur uit."""
     eigen = _voortgang_diepte[0] == 0
     _voortgang_diepte[0] += 1
@@ -307,9 +307,14 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         maat, kleur, wand, uitleg = beste_maat(inst, u, bvh, frame)
         stap(2)
         centrum = frame @ Vector((0, 0, maat["midden_z"]))
-        # Mixamo-proef 10 dec (punt 2): zeg waar de kogel ligt, de koper verwachtte hem op de cursor.
-        plek = (f" Ball centre {(centrum - cursor_punt).length / u:.0f} mm past the cursor, along the axis."
-                if inst.soort == "KOGEL" else "")
+        # Mixamo-proef 10 dec (punt 2): zeg waar de kogel ligt, de koper verwachtte hem op de cursor. Schoof de cursor
+        # van de huid naar het midden van het lid, dan de rechte afstand (niet langs de as), anders het paneelgetal.
+        if inst.soort != "KOGEL":
+            plek = ""
+        elif bijgesteld:
+            plek = f" Ball centre {(centrum - cursor_punt).length / u:.0f} mm from the cursor."
+        else:
+            plek = f" Ball centre {maat['midden_z'] / u:.0f} mm past the cursor, along the axis."
         gegevens = {"cj_bron": bron.name, "cj_gespiegeld": gespiegeld(bron), "cj_soort": inst.soort, "cj_speling_mm": inst.speling_mm,
                     "cj_wand_mm": round(wand, 3), "cj_centrum": list(centrum), "cj_as": list(richting), "cj_as_bron": as_bron,
                     "cj_as_terugval": terugval, "cj_snijpunt": list(frame @ Vector((0, 0, maat["schuif"]))),

@@ -98,22 +98,25 @@ for n in namen:
 # een in code gebouwd figuur, geen modelbestand, eigen werk onder GPL), paneel.py (die knop in stap 1), __init__.py (registreert
 # voorbeeld) en manifest 0.1.8. Geen Pro-knop: voorwaarden extensions.blender.org 6.1 en 6.3 verbieden dat in de Blender-UI.
 # Nakeuring 10 dec: voorbeeld.py zet het figuur in de scene zelf als de actieve collectie uitgesloten of verborgen is.
+# Opnieuw 10 dec (kapitein Click Joints, tak claude/blender-stap2): samenvoeging Pro 1.2.21 met gratis 0.1.8 plus gratis
+# 0.1.9 (voorbeeld bovenaan, rustige beoordeelregel na export, kogelplek vooraf, voortgang), gekeurd en nagekeurd 10 dec
+# (keuring/2026-12-10-stap2.md): blender_manifest.toml, gesloten.py (= Pro-stand dac2e31a), gewricht.py, meld.py, paneel.py.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "182d781c2d3f90cd8b990a43960b03c8e33ec5a6c5ce0624fa7af3701c502c59",
+    "blender_manifest.toml": "bf8a7ea8a91dcb5e5858d5a730438730592d9e1f83904c74a331dde576e87f33",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
-    "gesloten.py": "c377e52c26287015f8c897040b6d77d76f8563bedbf39847e9d998c18182ce2f",
+    "gesloten.py": "dac2e31acf1fe361634882f2bed4377171f34de2b7221b468477bc10935056c0",
     "een_lid.py": "549b2fcd0f19543edf92095f8e44e7a6fd9cfa8ac71171f679cb12f726d96674",
-    "gewricht.py": "42b32dc130263736f2011c431cbbfae50172eb983c188f2b16af842a34d71e61",
+    "gewricht.py": "676ad8395215581c70e648e01f80360507c2a63f1f1e64ee9ec2687744b68557",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
-    "meld.py": "51f33fd0108d9feed10619c4819d8285e008b04a9f901e55172a4e95c36e6b84",
-    "paneel.py": "2fb1d5b07aec82533c6336a6b52a0215959ec113b5075e7d05c2e96195c03a2c",
+    "meld.py": "3712dd350126c561f51fe1539d85c2876410c55ffe6bd6bd9ced371c60b7a330",
+    "paneel.py": "9ba8cbd016859631859b5804dcb2e7c0ada7d0f4d788004dcccee437a98ab010",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "cb7fc96052343d360dffcd5b864d25620068d85316547eef5c88047efc0a576b",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
