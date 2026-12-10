@@ -249,3 +249,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 10 dec 2026 07:05 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 4 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 10 dec 2026 ±07:16 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 4d73db3..b29b2e0: `platformen/blender/keuring/2026-12-10-auto-blender-gewrichten-b29b2e0.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Voor uitbrengen: de groene e2e-run op b29b2e0 (4.2, 5.2, 5.3) ophalen, inclusief Pro, en toets_zips groen (Deel A 6, 7 en 8). 2. De reviews-URL controleren met `curl -I` (Deel A 5). 3. Dode Pro-code (`kogel_bijstellen`, `_binnen_lid`, commentaar over presets) uit de gratis kopie halen, of de verwijzingen weghalen (Deel B 3). 4. architectuur.md: de dubbele meld.py-alinea samenvoegen en de zin "gratis toont nooit de regel" corrigeren. Voeg voorbeeld.py en de verplaatste cursor_lid.py toe (Deel B 4). 5. CHANGELOG.md opruimen: dubbele "0.1.4", de zin "rating line from 0 Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
