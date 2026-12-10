@@ -1,14 +1,16 @@
-## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-stap2) (terugval: laatste run, geslaagd of niet)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 48534072024, commit 4b8803eb43eea602504d8553fd5b228d27bfa90e, 2026-12-10T11:32:26Z
+## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-stap2)
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 48604202082, commit b2409236c41a72378aea18fc9c40b7dc0448f965, commitdatum 1796923591, 2026-12-10T18:20:08Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
+| 11-scharnier-x.png | gelijk | |
+| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 73 px (0.004%), ruis | |
+| 13d-pro-knie-dicht-x.png | gelijk | |
 | 14-pro-knie-rood-x.png | gelijk | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
@@ -43,5 +45,3 @@ Referentie: run 48534072024, commit 4b8803eb43eea602504d8553fd5b228d27bfa90e, 20
 | p13-d-x.png | gelijk | |
 | p13-e-x.png | gelijk | |
 | p14b-e-x.png | gelijk | |
-| 11-scharnier-x.png | nieuw (niet in de referentie) | |
-| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
