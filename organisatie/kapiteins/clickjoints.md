@@ -5,6 +5,9 @@ Bijgewerkt: wo 9 dec 2026 ±00:30 NL door kapitein Click Joints.
 ## Koers (Thijs 9 dec)
 Ik ben de enige kapitein; alles op Click Joints tot 30 tot 50 betaalde verkopen (organisatie/hoofdchat/koers-2026-12-09.md). Nu: Studio $49 plus affiliate en droom-eerst winkelteksten (werker WINKEL, plakkaart plak-studio-droom.md), 1.2.20 na groene CI, gratis 0.1.7 met de Mixamo-fix.
 
+## Vaste regel: geen Pro-knop in de gratis extensie
+De voorwaarden van extensions.blender.org (6.1 en 6.3) verbieden reclame in de UI van een extensie. Dus geen Pro-knop, geen upgrade-regel en geen popup in de gratis Click Joints (werker 0.1.8, 9 dec; eerder al issue 115 en 981). Een verwijzing naar Pro mag alleen in de beschrijving op het platform (6.1); die staat er (curl 10 dec GEZIEN: Gumroad met utm_source=blender-extensions, Superhive nog zonder utm).
+
 ## Meter
 Verkopen Click Joints Pro (alle winkels) en aantal reviews (alle winkels).
 
