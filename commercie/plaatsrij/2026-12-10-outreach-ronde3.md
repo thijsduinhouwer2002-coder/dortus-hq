@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 3 mails (aparte keurder-agent 10 dec 2026: mail 3 en 5 akkoord, mail 2 akkoord na het verwerkte moet-punt; mail 4 Helene Holz en mail 6 Captain Creativity geschrapt door de hoofdchat (stil sinds 2023, past te weinig); mail 1 Bookie geschrapt op moet-punt: NSFW-aanbod en Serena is een bewerking van andermans basis). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-ronde3.md`.
+STATUS: VERZONDEN 10 dec 18:05 (3 mails). GEKEURD, 3 mails (aparte keurder-agent 10 dec 2026: mail 3 en 5 akkoord, mail 2 akkoord na het verwerkte moet-punt; mail 4 Helene Holz en mail 6 Captain Creativity geschrapt door de hoofdchat (stil sinds 2023, past te weinig); mail 1 Bookie geschrapt op moet-punt: NSFW-aanbod en Serena is een bewerking van andermans basis). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-ronde3.md`.
 
 # Click Joints: outreach reply-first ronde 3, 10 dec 2026 (Engelstalig, 3 makers)
 
