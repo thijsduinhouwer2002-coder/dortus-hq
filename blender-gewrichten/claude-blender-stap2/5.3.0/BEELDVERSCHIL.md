@@ -1,11 +1,13 @@
-## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-stap2) (terugval: laatste run, geslaagd of niet)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 48534072024, commit 4b8803eb43eea602504d8553fd5b228d27bfa90e, 2026-12-10T11:34:00Z
+## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-stap2)
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 48604202082, commit b2409236c41a72378aea18fc9c40b7dc0448f965, commitdatum 1796923591, 2026-12-10T18:18:20Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
+| 11-scharnier-x.png | gelijk | |
+| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | 26 px (0.001%), ruis | |
 | 13-pro-knie-x.png | 8 px (0.000%), ruis | |
 | 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
@@ -33,7 +35,7 @@ Referentie: run 48534072024, commit 4b8803eb43eea602504d8553fd5b228d27bfa90e, 20
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 6 px (0.000%), ruis | |
 | 6-rood-x.png | 23 px (0.001%), ruis | |
-| 7-plat-x.png | 24 px (0.001%), ruis | |
+| 7-plat-x.png | 114 px (0.005%), ruis | |
 | 8-winkel-x.png | 98 px (0.005%), ruis | |
 | 9-winkel-rood-x.png | 84 px (0.004%), ruis | |
 | d1-slot-paneel.png | gelijk | |
@@ -43,5 +45,3 @@ Referentie: run 48534072024, commit 4b8803eb43eea602504d8553fd5b228d27bfa90e, 20
 | p13-d-x.png | 40 px (0.002%), ruis | |
 | p13-e-x.png | 1 px (0.000%), ruis | |
 | p14b-e-x.png | 7 px (0.000%), ruis | |
-| 11-scharnier-x.png | nieuw (niet in de referentie) | |
-| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
