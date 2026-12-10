@@ -33,7 +33,7 @@ jobs:
           filter: blob:none
           sparse-checkout: organisatie/controle
       - id: klok
-        run: python3 -I organisatie/controle/klok.py scorebord 1d-na-06:30UTC --paden ".github/workflows/scorebord.yml,organisatie/controle/scorebord*.py"
+        run: python3 -I organisatie/controle/klok.py scorebord 1d-na-06:30UTC --paden ".github/workflows/scorebord.yml,organisatie/controle/scorebord*.py,meters/bronnen.py"
 
   meet:
     needs: klok
@@ -67,8 +67,11 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             python3 organisatie/controle/scorebord.py
+            # conversie 10 dec: meting per nieuwe utm-bron (bezoek, kliks, verkopen) uit dezelfde sleutels en verkopen.csv
+            python3 meters/bronnen.py || echo "bronnen faalde, scorebord gaat wel door"
             # Meter 23 nov: herkomst per Gumroad-verkoop (zonder persoonsgegevens) en één regel per bron per dag
             git add organisatie/scorebord.md organisatie/scorebord-data.csv organisatie/meten
+            git add meters/bronnen.md meters/bronnen.csv 2>/dev/null || true
             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
             git commit -q -m "Scorebord $(date -u +%F) (workflow Scorebord, run ${GITHUB_RUN_ID})"
             python3 organisatie/controle/check.py HEAD~1 HEAD

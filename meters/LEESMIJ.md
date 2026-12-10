@@ -27,3 +27,7 @@ Bovenaan een korte tabel met de 10 belangrijkste meters en het verschil met de v
 4. Test: `python3 meters/meet.py --droog`.
 
 Regels: nooit gegevens van kopers (alleen product, bedrag, `utm_source`, terugbetaald). Sleutels alleen als GitHub-secret in de workflow, nooit in een bestand of in de uitvoer.
+
+## Meting per nieuwe bron (sinds 10 dec)
+
+`meters/bronnen.md` en `meters/bronnen.csv`: per utm_source die op 10 dec live ging (gumroad-free-gif, itch-free-gif, docs-gif, dortus-already-free, dortus-free-kit-top, social-gif, outreach-mail, reddit-blender-film) het bezoek op dortus.com en de kliks naar Gumroad (Amami, waar de link eerst op dortus.com landt of een event heeft) en de betaalde Gumroad-verkopen met die utm_source (uit `organisatie/meten/verkopen.csv`), plus Superhive-verkopen (`verkopen-superhive.csv`). `meters/bronnen.py` draait in de workflow Scorebord direct na `scorebord.py`, met dezelfde leessleutels. Een nieuwe bron: voeg hem toe aan `BRONNEN` bovenaan het script. Lokaal: `python3 meters/bronnen.py --droog`.
