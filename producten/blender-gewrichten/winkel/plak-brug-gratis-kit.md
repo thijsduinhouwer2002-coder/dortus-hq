@@ -1,6 +1,6 @@
 # Plakkaart: brug van de gratis VRoid-kit naar Pro en Studio $49 (kapitein Click Joints, do 10 dec 2026)
 
-**Status: GEKEURD** (aparte keurder, akkoord ja, 10 dec; `keuring/2026-12-10-brug-gratis-kit.md`; kan 1, 2 en 4 verwerkt).
+**Status: GEPLAATST 10 dec** (was GEKEURD) (aparte keurder, akkoord ja, 10 dec; `keuring/2026-12-10-brug-gratis-kit.md`; kan 1, 2 en 4 verwerkt).
 
 **Waarom (geld):** de gratis kit van AvatarSample_D (Printables 1944474, Gumroad free-vroid-figure, BOOTH 9318023, dortus.com/avatar/free-kit/) is onze etalage. Onderaan staat nu alleen "Click Joints Pro" met één link en geen prijs; de gratis extensie en Studio $49 (live sinds 10 dec 08:15, `commercie/geplaatst.md`) staan er niet. Wie de kit downloadt en zelf een figuur wil maken of verkopen, ziet nu niet wat hij kan kopen. Effect op verkoop: GOK. Meten: per plek een eigen `utm_source`, Pro- en Studio-links met `utm_medium=free-kit` en `utm_campaign=gratis-kit-d`, Studio met `utm_content=studio`.
 
