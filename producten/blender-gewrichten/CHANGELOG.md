@@ -5,7 +5,7 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
-## 0.1.9 (not released yet)
+## 0.1.9 (10 Dec 2026)
 
 ### Added
 - "Load sample character" now sits at the top of the panel, with the next step once the figure is in: Shift + right click on a knee, then Place joint.
@@ -16,7 +16,7 @@ Write each line from the user's side, at most 5 lines per version.
 ### Fixed
 - Make watertight no longer shrinks a model with a small hole (common in STL files from model sites) into a lump, and no longer runs Blender out of memory on a large model.
 
-## 0.1.8 (not released yet)
+## 0.1.8 (10 Dec 2026)
 
 ### Added
 - "Load sample character" in step 1 adds a small watertight figure (117 mm tall) at the 3D cursor, so you can try Place joint without a model of your own: Shift + right click on an arm or leg, then click Place joint.
