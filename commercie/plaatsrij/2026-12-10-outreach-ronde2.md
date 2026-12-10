@@ -1,6 +1,6 @@
-STATUS: GEKEURD, 8 mails (aparte keurder-agent 10 dec 2026, keuring plus één nakeuring: mail 1, 2, 3, 5, 7, 8, 9 akkoord; mail 6 akkoord na het verwerkte moet-punt (niet over Ghosty); mail 4 Eldritch Foundry geschrapt op moet-punt; kan-punten verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-ronde2.md`.
+STATUS: GEKEURD, 7 mails (aparte keurder-agent 10 dec 2026, keuring plus één nakeuring: mail 1, 2, 3, 7, 8, 9 akkoord; mail 5 meetme_ 3D geschrapt door de hoofdchat (NSFW-uitbreidingen); mail 6 akkoord na het verwerkte moet-punt (niet over Ghosty); mail 4 Eldritch Foundry geschrapt op moet-punt; kan-punten verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-ronde2.md`.
 
-# Click Joints: outreach reply-first ronde 2, 10 dec 2026 (Engelstalig, 8 makers)
+# Click Joints: outreach reply-first ronde 2, 10 dec 2026 (Engelstalig, 7 makers)
 
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
@@ -56,22 +56,6 @@ Sjablonen: masterplan deel 4.1 (`dortus-uitgaven/strategie/masterplan-2026-tekst
 > I make a Blender add-on, Click Joints Studio. Instead of building every joint by hand for each new character, it takes a rigged model and adds snap-fit ball joints and hinges that stop where the rig stops, with your printer's clearance in mm and a bend check before you print. Studio includes a commercial license, so you can sell the prints.
 >
 > Since you also make custom figures for clients, I'd be curious whether it saves you time. If you'd like to try it, reply and I'll send you a free Studio license. No obligation at all.
->
-> Thijs, Dortus (dortus.com)
-
-### 5. meetme_ 3D (meetme_x), VTuber/VRChat 3D, Studio
-- Werk: https://vgen.co/meetme_x/portfolio/showcase/uriel-s-custom-3d-model-vtuber-warudo-/b4d06be4-a9b3-4a73-9415-4cf08e2b275d ("Uriel's Custom 3D Model").
-- Waarom: bouwt op bestelling volledig gerigde 1:1-modellen voor VTubing en VRChat in Blender (Warudo, Magica Cloth 2, ARKit), vanaf $700 (GEZIEN door hulpagent, carrd). Een printbare figuur is een extra voor hun klanten, daarom Studio.
-- Kanaal: zakelijk mailadres onder "CONTACT" op hun carrd.
-- Let op (hoofdchat): biedt ook NSFW-uitbreidingen aan; kies bewust of hier een Studio-licentie heen gaat.
-- Onderwerp: `A printable figure of Uriel?`
-> Hi,
->
-> I came across your custom 3D model for Uriel on VGen. Building 1:1 VTuber and VRChat models in Blender, with cloth physics and face tracking on top, is careful work.
->
-> I make a Blender add-on, Click Joints Studio. It takes a rigged character and adds snap-fit ball joints and hinges that stop where the rig stops, so the model can be 3D printed as a poseable figure. Studio includes a commercial license, so you could offer printable figures to your clients.
->
-> If you'd like to try it on one of your models, reply and I'll send you a free Studio license. No obligation at all.
 >
 > Thijs, Dortus (dortus.com)
 
