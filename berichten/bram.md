@@ -257,3 +257,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 10 dec 2026 ±07:20 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 6f90f2e..bb19480: `platformen/blender/keuring/2026-12-10-auto-blender-gewrichten-bb19480.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Zet bij de status een verwijzing naar het bewijs, bijvoorbeeld de regel in `commercie/geplaatst.md` met tijd en vier links, zodat GEPLAATST toetsbaar is. 2. Controleer het tijdstip "Studio live sinds 10 dec 08:15" tegen deze keuring van 07:20. Eén van de twee klopt niet, of het is een andere tijdzone. 3. Pas "Waarom (geld)" aan naar de nieuwe stand, of zet "was" erbij. 4. Laat de vier live pagina's apart keuren op uiterlijk en duidelijkheid, want dat valt buiten wat ik uit deze tekst kan zien. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 10 dec 2026 07:30 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
