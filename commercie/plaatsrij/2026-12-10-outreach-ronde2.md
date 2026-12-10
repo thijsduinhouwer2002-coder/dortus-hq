@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 7 mails (aparte keurder-agent 10 dec 2026, keuring plus één nakeuring: mail 1, 2, 3, 7, 8, 9 akkoord; mail 5 meetme_ 3D geschrapt door de hoofdchat (NSFW-uitbreidingen); mail 6 akkoord na het verwerkte moet-punt (niet over Ghosty); mail 4 Eldritch Foundry geschrapt op moet-punt; kan-punten verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-ronde2.md`.
+STATUS: VERZONDEN 10 dec (7 mails). GEKEURD, 7 mails (aparte keurder-agent 10 dec 2026, keuring plus één nakeuring: mail 1, 2, 3, 7, 8, 9 akkoord; mail 5 meetme_ 3D geschrapt door de hoofdchat (NSFW-uitbreidingen); mail 6 akkoord na het verwerkte moet-punt (niet over Ghosty); mail 4 Eldritch Foundry geschrapt op moet-punt; kan-punten verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-ronde2.md`.
 
 # Click Joints: outreach reply-first ronde 2, 10 dec 2026 (Engelstalig, 7 makers)
 
