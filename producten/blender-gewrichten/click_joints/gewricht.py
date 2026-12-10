@@ -9,10 +9,11 @@ import time
 
 import bmesh
 import bpy
+from bpy.props import FloatVectorProperty
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import beweeg, een_lid, kleur as kleuren, passing, schaal, uit_elkaar, vormen
+from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, uit_elkaar, vormen
 from .eigenschappen import eenheid_per_mm, zet_auto_diameter
 from .gesloten import gespiegeld, is_gesloten
 
@@ -49,15 +50,41 @@ def kijk_regio(context):
     return None
 
 
-def as_en_punt(context, inst):
+def kijkrichting(context, kijk=None):
+    """Kijkrichting in wereldcoördinaten, of None zonder 3D-weergave. Een meegegeven kijk (eigenschap kijk_richting
+    van de operator, lengte groter dan 0) gaat voor, zodat de toets in Blender zonder venster een kijker heeft."""
+    if kijk is not None and Vector(kijk).length > 1e-9:
+        return Vector(kijk).normalized()
+    rv3d = kijk_regio(context)
+    if rv3d is None:
+        return None
+    return (rv3d.view_rotation @ Vector((0, 0, -1))).normalized()
+
+
+def as_en_punt(context, inst, kijk=None):
     """(punt, as, bron van de as). Bron is "KIJK" of "CURSOR"; zonder 3D-weergave valt KIJK terug op CURSOR."""
     cursor = context.scene.cursor
     if inst.as_bron == "KIJK":
-        rv3d = kijk_regio(context)
-        if rv3d is not None:
-            richting = rv3d.view_rotation @ Vector((0, 0, -1))
-            return cursor.location.copy(), richting.normalized(), "KIJK"
+        richting = kijkrichting(context, kijk)
+        if richting is not None:
+            return cursor.location.copy(), richting, "KIJK"
     return cursor.location.copy(), cursor.matrix.col[2].xyz.normalized(), "CURSOR"
+
+
+def cursor_naar_lid(context, bvh, punt, richting, u, kijk=None):
+    """0.1.4 (#593): Shift + rechtsklik zet de cursor op de huid; daar is elk lid "Too thin here". Ligt het punt op de
+    huid, dan schuift het naar het midden van het lid, en wijst de as langs de kijkrichting, dan komt de lidas uit het
+    figuur (cursor_lid.py). Een geschatte lidas wijst omhoog (wereld-Z), of langs +X als hij plat ligt, zodat
+    dezelfde klik altijd hetzelfde deel A geeft. Geeft (punt, as, uitleg); uitleg leeg als er niets veranderde."""
+    k = kijkrichting(context, kijk)
+    nieuw_punt, nieuwe_as, wat = cursor_lid.bijstellen(bvh, punt, richting, k, u)
+    if not wat:
+        return punt, richting, ""
+    if "axis" in wat:
+        z = nieuwe_as.z if abs(nieuwe_as.z) > 0.2 else nieuwe_as.x
+        if z < 0:
+            nieuwe_as = -nieuwe_as
+    return nieuw_punt, nieuwe_as.normalized(), wat
 
 
 def boolean(doel, gereedschap, actie, solver):
@@ -195,6 +222,9 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
     bl_description = "Cut the mesh at the 3D cursor into two watertight parts with a joint"
     bl_options = {"REGISTER", "UNDO"}
 
+    # Alleen voor de toets zonder venster: een kijkrichting in plaats van de 3D-weergave (0, 0, 0 = de weergave).
+    kijk_richting: FloatVectorProperty(size=3, default=(0.0, 0.0, 0.0), options={"HIDDEN", "SKIP_SAVE"})
+
     @classmethod
     def poll(cls, context):
         return context.active_object is not None and context.active_object.type == "MESH"
@@ -210,12 +240,11 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                                    "2 faces). Click Make watertight first.")
             return {"CANCELLED"}
         u = eenheid_per_mm(context.scene)
-        punt, richting, as_bron = as_en_punt(context, inst)
+        punt, richting, as_bron = as_en_punt(context, inst, self.kijk_richting)
         terugval = inst.as_bron == "KIJK" and as_bron != "KIJK"
         if terugval:
             self.report({"WARNING"}, "No 3D viewport found for the view direction; the axis now follows the "
                                      "Z axis of the 3D cursor. Click Place joint in the 3D viewport.")
-        frame = vormen.frame_voor(punt, richting)
         solver = solver_naam()
 
         hulp = bpy.data.collections.new("cj_hulp")
@@ -233,6 +262,9 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             bm.to_mesh(me)
         bvh = BVHTree.FromBMesh(bm)
         bm.free()
+        punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, self.kijk_richting)
+        op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
+        frame = vormen.frame_voor(punt, richting)
         breedte = passing.smalste_breedte(bvh, frame)
         keuze, auto_noot = "", ""
         if inst.kogel_auto and breedte is not None:
@@ -251,7 +283,8 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                     "cj_kogel_r": maat["r"], "cj_open_r": maat["open_r"], "cj_nek_r": maat["nek_r"],
                     "cj_naad_r": maat.get("naad_r", -1.0), "cj_lip_d": maat.get("lip_d", -1.0),
                     "cj_grens_graden": round(maat.get("grens_graden", -1.0), 2), "cj_solver": solver,
-                    "cj_hoek": maat.get("hoek", -1), "cj_kogel_auto": inst.kogel_auto, "cj_auto_keuze": keuze, "cj_breedte_mm": round(breedte / u, 3) if breedte else -1.0}
+                    "cj_hoek": maat.get("hoek", -1), "cj_kogel_auto": inst.kogel_auto, "cj_auto_keuze": keuze, "cj_breedte_mm": round(breedte / u, 3) if breedte else -1.0,
+                    "cj_bijgesteld": bijgesteld}
 
         nodig = te_dicht(bron, centrum, richting, maat, u)  # ook bij rood: te dicht is dan de echte reden
         if nodig is not None:
@@ -269,7 +302,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             if inst.soort == "KOGEL":
                 # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
-                self.report({"WARNING"}, TE_DUN + schaal.klein_noot(bron, context.scene))
+                self.report({"WARNING"}, TE_DUN + op_huid + schaal.klein_noot(bron, context.scene))
             else:
                 self.report({"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
                                          "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
@@ -328,7 +361,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                 o.select_set(False)
         context.view_layer.objects.active = deel_a
         extra = " (axis along the cursor: no 3D viewport)" if terugval else ""
-        self.report({"INFO"}, f"Joint placed. {passing.fit_tekst(kleur, wand)}. {gegevens['cj_duur_s']} s{extra}.{auto_noot}")
+        self.report({"INFO"}, f"Joint placed. {passing.fit_tekst(kleur, wand)}. {gegevens['cj_duur_s']} s{extra}.{auto_noot}{op_huid}")
         return {"FINISHED"}
 
 

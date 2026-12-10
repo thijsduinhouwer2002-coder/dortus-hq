@@ -77,30 +77,66 @@ for n in namen:
 # Click Cuts Lite is op extensions.blender.org afgewezen op een "intrusive pop-up asking for rating". Pro vraagt nog wel.
 # Opnieuw 9 dec (kapitein Click Joints): #1182 b49f7bbc plus fix, gekeurd 9 dec (Mixamo op ware grootte, voxel volgt
 # objectschaal; mm gaat voor als die binnen bereik valt): gesloten.py, gewricht.py, schaal.py. Nergens de betaalde versie.
+# Opnieuw 30 nov (Bram, issue 585): alleen de tagline van 0.1.3, met "articulated" en "poseable" zodat het zoekvak in
+# Blender (zoekt in naam en tagline) ons vindt op de woorden van de koper. Code gelijk.
+# Opnieuw 30 nov (Bram, issue 639): alleen de website in het manifest krijgt utm_source=blender&utm_medium=addon-prefs,
+# zodat de Meter de klik op "Website" in de voorkeuren van Blender ziet. Geen tekst over Pro, code gelijk. Voor 0.1.4.
+# Opnieuw 30 nov (Bram, issue 593): cursor_lid.py komt uit betaald/ naar het gratis deel (docstring zonder verwijzing naar de
+# betaalde versie); gewricht.py schuift een cursor op de huid (Shift + rechtsklik) naar het midden van het lid. Gaat mee in gratis 0.1.4.
+# Opnieuw 30 nov (Bram, keuring Daan 614): cursor_lid.py kantelt de geschatte lidas ook uit het schermvlak (schuin kijken).
+# Opnieuw 30 nov middag (Bram, issue 593): kantel kiest op de kleinste gemiddelde breedte in plaats van de grootste (robotknie schuin van boven).
+# Opnieuw 30 nov (Bram, issue 660): meld.py vraagt in de gratis versie al na het eerste gewricht met Good fit, zonder export
+# (Pro zet EXPORT_NODIG en houdt issue 100). Nog steeds één regel, één keer, nergens de betaalde versie.
+# Opnieuw 1 dec (Bram, issue 660 en 689): gratis 0.1.4 op tak claude/blender-014 = 0.1.3 + #639 (website) + #593
+# (cursor op de huid, gewricht.py en cursor_lid.py) + #660 (meld.py). Manifest naar 0.1.4. Nergens de betaalde versie.
+# Opnieuw 8 dec (conversie): gratis 0.1.6 = 0.1.5 zoals live (meld.py zonder winkels, #981) plus de knop "Rate Click Joints"
+# na de eerste Good fit (meld.py, knoptekst_beoordeel, tooltip "Open the reviews on Blender Extensions") en manifest 0.1.6 met kale website (A6). Geen venster, nergens de betaalde versie.
+# 9 dec (SCHARNIER, tak claude/blender-gratis-017): gratis 0.1.7 = 0.1.6 (744d3abf) plus #1182 met de mm-fix: schaal.py
+# (Convert to mm: Mixamo 1,65 m wordt 165 mm, mm blijft mm, klein_noot), gewricht.py (klein_noot bij Too thin), gesloten.py
+# (voxel gedeeld door de objectschaal), manifest 0.1.7. Keuring: zie de tak.
+# 10 dec (GRATIS-018, tak claude/blender-gratis-018): gratis 0.1.8 = 0.1.7 (824a467a) plus voorbeeld.py (knop "Load sample character":
+# een in code gebouwd figuur, geen modelbestand, eigen werk onder GPL), paneel.py (die knop in stap 1), __init__.py (registreert
+# voorbeeld) en manifest 0.1.8. Geen Pro-knop: voorwaarden extensions.blender.org 6.1 en 6.3 verbieden dat in de Blender-UI.
+# Nakeuring 10 dec: voorbeeld.py zet het figuur in de scene zelf als de actieve collectie uitgesloten of verborgen is.
 GEKEURD = {
-    "__init__.py": "526d677349cf407344d268dc15dbcb1bb68116dcdff387ceb221f6e80d88861e",
+    "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
+    "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "5019f44b4c76232c138460f632a9524fb1edce0750b508eb2066419a910d1da7",
+    "blender_manifest.toml": "182d781c2d3f90cd8b990a43960b03c8e33ec5a6c5ce0624fa7af3701c502c59",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
-    "gesloten.py": "dac2e31acf1fe361634882f2bed4377171f34de2b7221b468477bc10935056c0",
+    "gesloten.py": "c377e52c26287015f8c897040b6d77d76f8563bedbf39847e9d998c18182ce2f",
     "een_lid.py": "549b2fcd0f19543edf92095f8e44e7a6fd9cfa8ac71171f679cb12f726d96674",
-    "gewricht.py": "7f25f9bef99cb820315e4761d08b0fce1e585268d6adff76a4586b6938df1f9e",
+    "gewricht.py": "42b32dc130263736f2011c431cbbfae50172eb983c188f2b16af842a34d71e61",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
-    "meld.py": "a490918652e72adc782c9197c8fd810b41f4d498e9b4c2bbca6ed670c80063cc",
-    "paneel.py": "518b9620ac28dafdaa0715e79039301b83ee22f6f56bc7a4908958c8605e7c45",
+    "meld.py": "51f33fd0108d9feed10619c4819d8285e008b04a9f901e55172a4e95c36e6b84",
+    "paneel.py": "2fb1d5b07aec82533c6336a6b52a0215959ec113b5075e7d05c2e96195c03a2c",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "cb7fc96052343d360dffcd5b864d25620068d85316547eef5c88047efc0a576b",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
+    "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "5517142f7f3572a9805f34abfb23fc45e983f684338831e8d896a3112ff29bd7",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]
 stap("gratis zip gelijk aan de gekeurde stand 014172e (sha256 per bestand)", not anders, "; ".join(anders))
+
+man_g = zg.read("blender_manifest.toml").decode()
+tag_g = [r.split('"')[1] for r in man_g.splitlines() if r.startswith("tagline")]
+stap("gratis tagline hooguit 64 tekens, zonder punt, met articulated of poseable, ball joint en 3d print (#585)",
+     len(tag_g) == 1 and len(tag_g[0]) <= 64 and not tag_g[0].endswith(".")
+     and ("articulated" in tag_g[0].lower() or "poseable" in tag_g[0].lower())
+     and "ball joint" in tag_g[0].lower() and "3d print" in tag_g[0].lower(), tag_g[0] if tag_g else "geen tagline")
+
+web_g = [r.split('"')[1] for r in man_g.splitlines() if r.startswith("website")]
+# 8 dec (conversie, keuring A6, besluit hoofdchat): de website zonder utm. Met utm_source=blender toonde dortus.com het
+# verkoopblok #from-blender voor Pro, en de knop Website in de voorkeuren is Blender-UI (voorwaarden 6.1 en 6.3).
+stap("gratis website kaal https://dortus.com/click-joints/, zonder utm (keuring A6, voorwaarden 6.1 en 6.3)",
+     web_g == ["https://dortus.com/click-joints/"], web_g[0] if web_g else "geen website")
 
 zb = zipfile.ZipFile(betaald)
 nb = zb.namelist()

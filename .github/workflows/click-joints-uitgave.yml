@@ -29,12 +29,18 @@ env:
   # e2e-run 43804760150 op die commit groen in 4.2.23, 5.2.3 en 5.3.0. Plaatjes op de site blijven gelijk.
   # 0.1.2 (26 nov 2026, Olaf, issue 115): meldknop, reviewregel, voetfix, tag Sculpt; geen regel naar Pro (regel 6.1/6.3).
   # Akkoord ja Daan in #127; e2e-run 45728117479 op e6c73f4 groen in 4.2.23, 5.2.3 en 5.3.0.
-  # 0.1.6 (8 Dec 2026, hoofdchat): beoordeel-knop na eerste Good fit (geen venster), website zonder utm; tak conversie-gratis-pro-link 744d3abf,
-  # gekeurd door keurder-agent (akkoord ja 8/8/8), toetsen 0 FOUT in Blender 4.2.23, zip gevalideerd (extension validate). 0.1.4 en 0.1.5 gingen via de site.
-  VERSIE: "0.1.6"
-  TAG: click-joints-v0.1.6
-  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.6.zip
-  SHA: fedef3a35a8e05151f333a198931ce0fec78a2d2fd254b7acec0f6c73fa05156
+  # 0.1.6 (8 Dec 2026): zie main (tag click-joints-v0.1.6 op a939446d, zip uit tak conversie-gratis-pro-link 744d3abf).
+  # 0.1.7 (9 Dec 2026, SCHARNIER, tak claude/blender-gratis-017): 0.1.6 plus #1182 met de mm-fix (Convert to mm: Mixamo 1,65 m
+  # wordt 165 mm, mm blijft mm; Make watertight onder een geschaalde rig; maat bij Too thin). Zip uit git (LF), 4 bestanden anders
+  # dan 0.1.6. Tag pas na een ja (kapitein Click Joints / hoofdchat). Een tag op deze tak start deze workflow van deze commit.
+  VERSIE: "0.1.8"
+  # 0.1.7b (9 dec): tag click-joints-v0.1.7 gaf 403 bij het maken van de release (run 48412491781, twee pogingen);
+  # zelfde zip en versie 0.1.7, alleen een nieuwe tag, zonder de oude te verwijderen.
+  # 0.1.8 (10 dec, GRATIS-018, tak claude/blender-gratis-018): 0.1.7 plus de knop "Load sample character" (voorbeeld.py,
+  # figuur in code gebouwd, eigen werk onder GPL). Geen Pro-knop (voorwaarden 6.1 en 6.3). Release-stap blijft continue-on-error.
+  TAG: click-joints-v0.1.8
+  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.8.zip
+  SHA: 046e34641d811ca980ca57a5403e9ef3c96ff98b6d7e12ddb04d355c7bc49c74
   EXTENSIE: click_joints
   CHANGELOG: producten/blender-gewrichten/CHANGELOG.md
 
@@ -96,6 +102,9 @@ jobs:
           cp "$ZIP" "/tmp/uit/click_joints-$VERSIE.zip"
           (cd /tmp/uit && sha256sum * | tee SHA256SUMS.txt)
       - name: Release maken of bijwerken
+        # 403 "Resource not accessible by integration" bij een tag op een claude/-tak (0.1.7, 9 dec). De upload
+        # naar extensions.blender.org heeft de release niet nodig (zip in /tmp/uit uit stap 9), dus niet laten blokkeren.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

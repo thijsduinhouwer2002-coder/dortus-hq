@@ -1,18 +1,22 @@
-"""Pro 1.2.7: scharnier na Shift + rechtsklik (melding Regisseur 24 nov, opname clip 3).
+"""Cursor op de huid naar het midden van het lid (Shift + rechtsklik).
 
 Shift + rechtsklik zet de 3D-cursor op de huid, met de standaard keymap gedraaid naar de kijker (orientation VIEW):
-de Z-as van de cursor wijst dan langs de kijkrichting. Met as-bron View direction gaf dat "Look at the joint from
-the side" (lidas langs de kijkrichting) en met een rechte cursor "Too thin" (punt op de huid, breedte bijna 0).
+de Z-as van de cursor wijst dan langs de kijkrichting. Op de huid is het lid voor een gewricht bijna 0 mm breed
+("Too thin here"), en een lidas langs de kijkrichting snijdt het figuur van voor naar achter.
 
 Hier twee stappen, alleen voor die gevallen:
-1. lid_uit_vorm: ligt de cursor-Z binnen 30 graden van de kijkrichting, dan schatten we de lidas uit het figuur.
+1. lid_uit_vorm: ligt de lidas binnen 30 graden van de kijkrichting, dan schatten we de lidas uit het figuur.
    In het vlak van het scherm door het punt meten we de breedte in 36 richtingen; het lid loopt dwars op de
    smalste. De smalste richting is plaatselijk (de doorsnede van de knie); de langste kan een voet of romp raken.
+   Daarna kantel: de echte lidas ligt in het vlak van die schermas en de kijkrichting (dwars op de smalste), maar
+   kijk je schuin, dan steekt hij uit het schermvlak. We kantelen de as naar de kijkrichting (-85 tot +90 graden,
+   per 5 en dan per 1) en kiezen de stand met de kleinste gemiddelde breedte in het snijvlak: loodrecht op een lid
+   is de doorsnede het kleinst (keuring Daan #614, moet 1).
 2. naar_midden: ligt het punt op de huid (binnen RAND_MM), dan schuift het naar het midden van de doorsnede
    loodrecht op het lid: eerst langs de kijkrichting (voorkant en achterkant), dan dwars daarop.
 Alleen als het punt op de huid ligt (het kenmerk van Shift + rechtsklik). Een cursor binnen het figuur blijft zoals
-hij was, ook de weigering bij een lidas langs de kijkrichting (toetsen_kijk): rig.py, de presets uit scripts en de
-e2e zetten de cursor zelf binnen het lid. Met as-bron Cursor verandert er niets."""
+hij was: scripts en de e2e zetten de cursor zelf binnen het lid. Zonder kijkrichting verandert er niets.
+Gebruikt door gewricht.py (Place joint, sinds 0.1.4)."""
 import math
 
 from mathutils import Vector
@@ -83,6 +87,50 @@ def lid_uit_vorm(bvh, punt, kijk):
     return k.cross(beste[1]).normalized(), beste[1]
 
 
+def _gemiddelde_breedte(bvh, punt, as_):
+    """Gemiddelde breedte in het vlak loodrecht op as_ door punt (STAPPEN richtingen), of None als te veel stralen
+    missen. Gemiddelde en niet de grootste: bij een knie is de grootste breedte over 35 graden kanteling bijna gelijk
+    (knieschijf, dij erboven), zodat een toevallig minimum de as 31 graden scheef zette (robot schuin van boven,
+    e2e 46372464832). Het gemiddelde daalt wel netjes naar loodrecht op het lid (lokaal 5.3.0: 8 kijkrichtingen
+    binnen 5 graden, GEZIEN)."""
+    e1, e2 = _basis(as_)
+    som, geldig = 0.0, 0
+    for i in range(STAPPEN):
+        a = math.pi * i / STAPPEN
+        b = _breedte(bvh, punt, (e1 * math.cos(a) + e2 * math.sin(a)).normalized())
+        if b is not None:
+            geldig += 1
+            som += b[0]
+    return som / geldig if geldig >= STAPPEN // 2 else None
+
+
+def kantel(bvh, punt, lid0, kijk):
+    """Lidas uit het schermvlak gekanteld naar de kijkrichting: de stand met de kleinste gemiddelde breedte. lid0 staat
+    loodrecht op de kijkrichting (uit lid_uit_vorm); bij +90 graden is de as de kijkrichting zelf (je kijkt langs
+    het lid). Eerst per 5 graden, dan per graad rond de beste. Geeft lid0 terug als geen stand meetbaar is."""
+    l0, k = lid0.normalized(), kijk.normalized()
+
+    def as_bij(graden):
+        t = math.radians(graden)
+        return (l0 * math.cos(t) + k * math.sin(t)).normalized()
+
+    beste = None
+    for graden in list(range(-85, 91, 5)):
+        g = _gemiddelde_breedte(bvh, punt, as_bij(graden))
+        if g is not None and (beste is None or g < beste[0] - 1e-9):
+            beste = (g, graden)
+    if beste is None:
+        return l0
+    midden = beste[1]
+    for graden in range(midden - 4, midden + 5):
+        if graden == midden or graden < -90 or graden > 90:
+            continue
+        g = _gemiddelde_breedte(bvh, punt, as_bij(graden))
+        if g is not None and g < beste[0] - 1e-9:
+            beste = (g, graden)
+    return as_bij(beste[1])
+
+
 def naar_midden(bvh, punt, lid, kijk, u):
     """Punt naar het midden van de doorsnede loodrecht op lid: langs de kijkrichting (op het lid geprojecteerd),
     dan dwars daarop in het snijvlak. Geeft het oude punt terug als een straal mist."""
@@ -109,7 +157,8 @@ def naar_midden(bvh, punt, lid, kijk, u):
 
 def bijstellen(bvh, punt, lid, kijk, u):
     """(punt, lid, wat) na Shift + rechtsklik. wat: lege tekst als er niets veranderde, anders een korte uitleg
-    voor de melding. kijk None (as-bron Cursor of geen 3D-weergave): niets aanpassen."""
+    voor de melding. kijk None (geen 3D-weergave en geen kijk_richting): niets aanpassen. Bij Place joint komt
+    bij beide as-bronnen een kijkrichting mee, dus ook bij 3D cursor wordt bijgesteld."""
     if kijk is None:
         return punt, lid, ""
     punt, lid, kijk = Vector(punt), Vector(lid).normalized(), Vector(kijk).normalized()
@@ -123,7 +172,7 @@ def bijstellen(bvh, punt, lid, kijk, u):
         uit = lid_uit_vorm(bvh, start, kijk)
         if uit is None:
             return punt, lid, ""
-        lid = uit[0]
+        lid = kantel(bvh, start, uit[0], kijk)
         wat.append("limb axis from the mesh")
     nieuw = naar_midden(bvh, punt, lid, kijk, u)
     if (nieuw - punt).length > 1e-9:

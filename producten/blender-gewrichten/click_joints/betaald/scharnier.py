@@ -25,7 +25,7 @@ from ..gewricht import kijk_regio, ruim_op, solver_naam, verhuis
 from ..uit_elkaar import echte_matrix
 from .. import een_lid, uit_elkaar
 from . import afstand
-from . import cursor_lid
+from .. import cursor_lid
 from . import snippers
 from . import herstel
 from . import een_lid_diep

@@ -1,5 +1,5 @@
 """Schermen van de direct-zip (Pro-knoppen op slot, Afkijker 21 nov): het echte paneel met de drie knoppen met slot en
-"Upgrade to Pro", en het venstertje na een klik op een slot.
+"See Click Joints Pro", en het venstertje na een klik op een slot.
     blender --gpu-backend opengl start.blend --python e2e/scherm_direct.py -- <map> <direct zip>
 Plaatjes: d1-slot (hele scherm) en d1-slot-paneel (uitsnede zijbalk), d2-venster en d2-venster-paneel (na een klik op
 "Figure from rig"). Regels "DIRECT OK <naam>" in het log; d1 is verplicht, d2 is een extra (een venster bij de muis

@@ -14,6 +14,19 @@ Write each line from the user's side, at most 5 lines per version.
 - Figure from rig on a VRoid avatar with hair and clothes no longer runs Blender out of memory: on the CC0 AvatarSample_D at 300 mm all 9 joints are placed in Blender 5.2 and 5.3 (in 4.2 LTS one or more joints, like the neck, a shoulder or the hips, can be skipped, with the reason in the list), and the bangs and strands keep their shape. A skirt thinner than the voxel is left out, and the message after Figure from rig now tells you so.
 - Make watertight on a model with a small hole (common in STL files from model sites) no longer turns it into a shrunken lump: holes are closed first, and if the copy still comes out much smaller than your model, it says so and keeps your model as it was.
 - Make watertight on a large model (like a life-size character) no longer runs Blender out of memory, also in Blender 4.2 LTS: the voxel size grows to fit, and the message says which size it used.
+## 0.1.8 (not released yet)
+
+### Added
+- "Load sample character" in step 1 adds a small watertight figure (117 mm tall) at the 3D cursor, so you can try Place joint without a model of your own: Shift + right click on an arm or leg, then click Place joint.
+- The sample character is built by the add-on itself, so there is no extra model file. Made by Dortus, same license as the add-on (GPL-3.0-or-later).
+
+## 0.1.7 (9 Dec 2026)
+
+### Fixed
+- A character that is in real size in meters, like a Mixamo FBX of 1.65 m: Convert to mm now makes it 165 mm instead of 16.5 mm, so joints are no longer refused as "Too thin".
+- A model in mm stays in mm with Convert to mm (a 32 mm part stays 32 mm).
+- Make watertight on a model under a scaled rig (like Mixamo, scale 0.01) uses the voxel size you set, not 100 times finer.
+- When the whole mesh is smaller than 50 mm, "Too thin" also says how big the mesh is and how to change Unit Scale.
 
 ## 0.1.6 (8 Dec 2026)
 
@@ -32,6 +45,13 @@ Write each line from the user's side, at most 5 lines per version.
 
 ### Added
 - Shift + right click on the skin of a limb and click Place joint: the joint now moves to the middle of that limb and lines up with it, also from an angle.
+- The rating line from 0.1.4 is gone.
+
+## 0.1.4 (1 Dec 2026)
+
+### Added
+- Shift + right click on the skin of a limb and click Place joint: the joint now moves to the middle of that limb and lines up with it, also from an angle.
+- After your first joint with a Good fit, one small line at the bottom of the panel links to the reviews on Blender Extensions. Click the link or the X and it does not ask again. No popups.
 
 ### Changed
 - The Website button in Preferences opens dortus.com/click-joints with a tag that shows the visit came from Blender. Nothing is sent by the add-on itself.

@@ -114,16 +114,9 @@ def toets(stap, eigen):
     lijf["cj_passing"] = "groen"
     stap("beoordelen: Good fit telt", meld.goed_resultaat([lijf]))
     stap("beoordelen: Pro nog niet vóór een export (issue 100)", meld.EXPORT_NODIG[0] and not meld.vraag_beoordeling(scene))
-    meld.EXPORT_NODIG[0] = False
-    stap("beoordelen: zonder export-eis wel na Good fit (issue 660)",
+    meld.EXPORT_NODIG[0] = False  # zoals in de gratis build, waar Pro dit nooit op True zet
+    stap("beoordelen: gratis wel na Good fit zonder export (issue 660)",
          "cj_laatste_export" not in scene and meld.vraag_beoordeling(scene))
-    pro_winkels = list(meld.BEOORDEEL)
-    meld.BEOORDEEL[:] = meld.BEOORDEEL_GRATIS  # zoals in de gratis build
-    log_g = []
-    meld.CLICK_JOINTS_PT_meld.draw(SimpleNamespace(layout=Nep(log_g)), SimpleNamespace(scene=scene))
-    stap("beoordelen: gratis build nooit een regel, ook niet na Good fit (issue 981)",
-         not meld.vraag_beoordeling(scene) and plek(log_g, "label", "Happy with it") < 0, str(log_g))
-    meld.BEOORDEEL[:] = pro_winkels
     lijf["cj_passing"] = "oranje"
     stap("beoordelen: Tight (oranje) telt niet als Good fit", not meld.goed_resultaat([lijf]))
     lijf["cj_passing"] = "groen"

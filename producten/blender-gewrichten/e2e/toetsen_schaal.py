@@ -66,6 +66,34 @@ def alles():
     weg([ob])
     figuren.mm_scene()
 
+    # 0.1.7 (#1182, gesloten.py): Make watertight onder een rig met schaal 0,01 (zoals Mixamo). De voxel rekent in de
+    # eenheden van het object; zonder deling door de objectschaal werd hij 100 keer te fijn (GEZIEN 4.2.23, 9 dec: lid van
+    # 4 x 4 x 10 mm met voxel 1 mm gaf 1.855.310 vlakken in 0.1.6, 126 in 0.1.7).
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=200, radius2=200, depth=1000)
+    lid = figuren._object("lid_rig", bm)
+    rig = bpy.data.objects.new("rig_001", None)
+    bpy.context.scene.collection.objects.link(rig)
+    rig.scale = (0.01, 0.01, 0.01)
+    lid.parent = rig
+    bpy.context.view_layer.update()
+    inst0 = bpy.context.scene.click_joints
+    oud_voxel, inst0.voxel_mm = inst0.voxel_mm, 1.0
+    figuren.maak_actief(lid)
+    try:
+        r = bpy.ops.click_joints.maak_gesloten()
+    except RuntimeError as e:
+        r = f"fout {e}"
+    inst0.voxel_mm = oud_voxel
+    kopie = bpy.context.view_layer.objects.active
+    n = len(kopie.data.polygons) if kopie is not None and kopie is not lid else -1
+    log(f"VOXEL RIG: {r} {n} vlakken")
+    stap("Make watertight onder rig met schaal 0,01: voxel 1 mm blijft 1 mm (minder dan 5000 vlakken)",
+         r == {"FINISHED"} and 0 < n < 5000)
+    weg([o for o in bpy.data.objects if o.name.startswith(("lid_rig", "rig_001"))])
+    figuren.mm_scene()
+
     # Lege exportmap: standaard leeg (Blender kleurt een niet bestaand pad rood) met een hint in het paneel.
     inst = bpy.context.scene.click_joints
     exp = addon("exporteer")
