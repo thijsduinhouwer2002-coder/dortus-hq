@@ -1,5 +1,7 @@
 # Plakkaart Click Joints Pro 1.2.20 (SCHARNIER, wo 9 dec 2026)
 
+**VERVANGEN door `plak-1.2.21.md` (10 dec): deze kaart niet meer plakken.**
+
 **Pas plakken na een ja op deze kaart.** De e2e is groen (zie onderaan).
 
 **Bouwt voort op `plak-1.2.19.md`** (live: GEZIEN met curl op 9 dec, Gumroad 2 keer en BOOTH 8 keer "Version 1.2.19"; die kaart staat op tak `place-hinge-weigert`, commit 4ea8b00c, niet op main). 1.2.20 = alles van 1.2.19 plus één reparatie aan Place hinge. Werkwijze: loop de winkels zoals in `plak-1.2.19.md`, met de vervangingen hieronder. Prijzen en andere teksten niet aanraken.
