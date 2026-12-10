@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261210T105433",
+   "namespace": "dortus",
+   "value": "Affiliate-blok: Gumroad affiliates is een aanvraag, geen directe link; zo ook schrijven",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1796900073201,
+   "updatedAt": 1796900073201
+  }
+ ]
+}
