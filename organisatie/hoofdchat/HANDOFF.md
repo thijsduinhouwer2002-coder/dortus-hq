@@ -2,6 +2,12 @@
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
+## Stand do 10 dec 08:34 (pauze opgeheven: Thijs 'volg het plan', masterplan loopt)
+- Gedaan: hero-GIF op Gumroad (eerste cover), Superhive (poster als featured), BOOTH (2e beeld), itch (1e screenshot); knie-antwoord aan koper Pro; antwoord maker Rexouium; 8 outreach-mails; 1 BOOTH-bericht. Mails vandaag 10 van 20.
+- Vandaag nog: BOOTH-bericht 13:00 (#2) en 17:00 (#3) uit commercie/plaatsrij/2026-12-10-outreach-reply-first.md; antwoord aan de Mixamo-koper zodra agent klant-mixamo klaar en gekeurd is (alles staat bij Thijs, buiten de repo).
+- Bij Thijs: Discord-bericht aan de Rexouium-tester; aanbod betaalde video-sponsoring (niet doen zonder ja); testprint ja/nee; BOOTH-prijzen.
+- Jinxxy: product nog in bezwaar sinds 7 dec; plak-jinxxy-artstation wacht daarop.
+
 ## Stand wo 9 dec 00:15 (bovenop de stand van 8 dec hieronder)
 - Live 8/9 dec nacht: Split Pro op dortus.com (tool boven de vouw, Pro na knippen) en Gumroad (nieuwe tekst, omslag); docs-pagina Click Joints; itch Click Cuts titel met STL Splitter; Superhive Pro $19, tag 3d-print, nieuwe eerste zin. Alles in commercie/geplaatst.md.
 - Kapiteins lokaal (SendMessage): kapitein-clickjoints (Place hinge-fix, werker loopt), kapitein-splitpro (utm-door, keurder loopt), kapitein-clickcuts (1.1.20 uitbrengklaar, keurder loopt). Cloud: Vindbaarheid, Verkeer, Criticus.
