@@ -25,13 +25,15 @@ from ..gewricht import kijk_regio, ruim_op, solver_naam, verhuis
 from ..uit_elkaar import echte_matrix
 from .. import een_lid, uit_elkaar
 from . import afstand
-from . import cursor_lid
+from .. import cursor_lid
 from . import snippers
 from . import herstel
 from . import een_lid_diep
 from . import scharnier_beweeg as beweeg
 from . import scharnier_kleur
 from . import scharnier_neus as neus
+from . import scharnier_om
+from . import scharnier_buig
 from . import scharnier_vorm as vorm
 from . import scharnier_zwaai as zwaai
 from . import verlies
@@ -228,11 +230,31 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 self.report({"WARNING"}, f"End stop {self.graden}°: pick {GRADEN_MIN}° to {GRADEN_MAX}°.")
                 return {"CANCELLED"}
             stand = int(self.graden)
+        gespiegeld_om = False
         maat, reden = vorm.maten(bvh, frame, s, stand, u)
         if maat is not None:
             # Eis 3: klikneus en rek, of Tight (dan geen scharnier); de sleuf nooit door de onderkant van A.
             reden = neus.maten_neus(maat, u, neus.zaag_diepte(bvh, frame, maat, u))
             maat = None if reden else maat
+        if reden == neus.TIGHT_KORT and as_bron == "KIJK" and not preset:  # 8 dec: zie scharnier_om.py
+            om = scharnier_om.gespiegeld(bvh, punt, h, buig, lid, s, stand, u)
+            if om is not None:
+                h, buig, lid, frame, maat = om
+                gespiegeld_om = True
+        buig_om = False
+        ko = kijk_en_omhoog(context, self.kijk_richting, self.kijk_omhoog) if as_bron == "KIJK" else None
+        if reden == neus.TIGHT_KORT and maat is None and ko is not None and not preset:  # 9 dec: scharnier_buig.py
+            nu = scharnier_buig.opnieuw(bvh, punt, lid, ko[0], ko[1], self.flip_bend, s, stand, u,
+                                        overslaan=scharnier_buig.OVERSLAAN[0])
+            if nu:
+                punt, h, buig, lid, frame, maat, gespiegeld_om = nu
+                buig_om = True
+            elif nu is False and scharnier_buig.OVERSLAAN[0]:  # geen volgende kandidaat na een overlap
+                bpy.data.meshes.remove(me)
+                self.report({"ERROR"}, f"The parts overlap before they move; the mesh is unchanged. {scharnier_buig.TIP}")
+                return {"CANCELLED"}
+            elif nu is False:
+                reden = scharnier_buig.MELDING_BUIG
         if maat is None:
             bpy.data.meshes.remove(me)
             bron["cj_weigering"] = reden  # 1.1: Figure from rig zet de reden in "Skipped: ..."
@@ -338,13 +360,34 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"])
         if voor is None:
             ruim_op(hulp)
-            self.report({"ERROR"}, "The parts overlap before they move; the mesh is unchanged.")
+            if buig_om and scharnier_buig.OVERSLAAN[0] < scharnier_buig.KANDIDATEN_MAX - 1:  # 9 dec, zie scharnier_buig
+                scharnier_buig.OVERSLAAN[0] += 1
+                try:
+                    # keuring 9 dec: niet self.execute; in de tweede poging van verlies.py is self een verlies._Stil
+                    return CLICK_JOINTS_OT_plaats_scharnier.execute(self, context)
+                finally:
+                    scharnier_buig.OVERSLAAN[0] -= 1
+            tip = f" {scharnier_buig.TIP}" if as_bron == "KIJK" else ""  # 9 dec: scharnier_buig.py
+            self.report({"ERROR"}, f"The parts overlap before they move; the mesh is unchanged.{tip}")
             return {"CANCELLED"}
         # 1.1 run 25: botst het vlees voor de stand, dan de zwaairuimte van B uit A halen (scharnier_zwaai.py).
         voor_oud = voor
         voor, achter, uitgesneden = zwaai.uitsnijden(deel_a, deel_b, draaipunt, h, buig, lid,
                                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"],
                                                      maat["stand"], voor, achter, maat["rn"], s, u, solver, hulp)
+        if vorm.ACHTER_NU[0] is not None and not beweeg.geen_stop(voor) and voor < maat["stand"] - zwaai.MARGE:
+            # 1.2.21: knie met de as midden in het lid (scharnier_vorm.ACHTER_KNIE) haalt de stand niet en de
+            # zwaai-uitsparing hielp niet. Gezien op de Rigify-metarig in 4.2.23 met eerst de ellebogen: de Exact-snede
+            # van de uitsparing gaf een open rand, dus bleef A zoals het was en kwam de knie op 127 in plaats van 135.
+            # Dan dezelfde knie opnieuw met de oude as (ACHTER); de delen zijn nog niet verhuisd, het figuur is heel.
+            ruim_op(hulp)
+            oud = vorm.ACHTER_NU[0]
+            vorm.ACHTER_NU[0] = None
+            vorm.TERUG[0] = True
+            try:
+                return CLICK_JOINTS_OT_plaats_scharnier.execute(self, context)
+            finally:
+                vorm.ACHTER_NU[0] = oud
         if uitgesneden:
             gegevens["cj_zwaai_van"] = round(voor_oud, 2)
         gegevens["cj_bereik_graden"] = round(voor, 2)
@@ -383,6 +426,10 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         context.view_layer.objects.active = deel_a
         kop = "Hinge placed, bend flipped" if self.flip_bend else "Hinge placed"
         melding = f"{kop}. {beweeg.tekst(voor, maat['stand'])}."
+        if gespiegeld_om:  # 1.2.19: scharnier_om.py
+            melding = f"{melding} {scharnier_om.MELDING}"
+        if buig_om:  # 1.2.20: scharnier_buig.py
+            melding = f"{melding} {scharnier_buig.MELDING}"
         if beweeg.geen_stop(voor):
             melding = f"{kop}, but no end stop was found. Check the shape near the joint."
         terug = verlies.ZONDER[0]  # 1.2.12 (keuring Daan #506): de oude snede na een verlies, nooit stil

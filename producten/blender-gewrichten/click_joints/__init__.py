@@ -1,9 +1,9 @@
 """Click Joints: snijdt een figuur in twee printbare delen met een kogel- of pengewricht."""
 import bpy
 
-from . import eigenschappen, exporteer, gesloten, gewricht, meld, paneel, schaal, waaier
+from . import eigenschappen, exporteer, gesloten, gewricht, meld, paneel, schaal, voorbeeld, waaier
 
-MODULES = (eigenschappen, gesloten, gewricht, exporteer, schaal, waaier, paneel, meld)  # meld na paneel: knop onderaan
+MODULES = (eigenschappen, gesloten, gewricht, exporteer, schaal, voorbeeld, waaier, paneel, meld)  # meld na paneel: knop onderaan
 
 
 def register():

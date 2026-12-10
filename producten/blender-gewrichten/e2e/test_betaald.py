@@ -21,6 +21,7 @@ import toetsen_as_laagpoly  # noqa: E402
 import toetsen_maat_leesbaar  # noqa: E402
 import toetsen_knie_eind  # noqa: E402
 import toetsen_elleboog_lijf  # noqa: E402
+import toetsen_mixamo_stap2  # noqa: E402
 from hulp_scharnier import cursor as _cursor  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:]
@@ -88,6 +89,11 @@ def main():
     except Exception:
         traceback.print_exc()
         stap("toetsen elleboog niets ver weg liepen zonder fout", False)
+    try:
+        toetsen_mixamo_stap2.toets(stap, eigen)  # Mixamo-proef 10 dec: los lid melden, kogelplek, voortgang
+    except Exception:
+        traceback.print_exc()
+        stap("toetsen Mixamo stap 2 liepen zonder fout", False)
     try:
         toetsen_maat_leesbaar.toets(stap, eigen)  # 1.2.10 (issue 412): maat in stap 1 zonder e+
     except Exception:

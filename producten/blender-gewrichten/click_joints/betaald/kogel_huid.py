@@ -12,7 +12,7 @@ from mathutils.bvhtree import BVHTree
 from ..eigenschappen import eenheid_per_mm
 from ..gesloten import gespiegeld
 from ..uit_elkaar import echte_matrix
-from . import cursor_lid
+from . import kogel_lid as cursor_lid
 
 _oud = [None]
 _oud_markeer = [None]
@@ -45,9 +45,9 @@ def _bvh(context):
     return bvh, Vector([(a + b) / 2.0 for a, b in zip(lo, hi)])
 
 
-def as_en_punt_huid(context, inst):
+def as_en_punt_huid(context, inst, kijk=None):
     LAATSTE[0] = ""
-    punt, richting, bron = _oud[0](context, inst)
+    punt, richting, bron = _oud[0](context, inst, kijk)
     if bron != "KIJK":
         return punt, richting, bron
     uit = _bvh(context)

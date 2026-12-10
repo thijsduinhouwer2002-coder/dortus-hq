@@ -197,6 +197,7 @@ def knie_schuin(armature, pose_bot, m):
 import bpy  # noqa: E402
 from bpy.props import BoolProperty  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
+from ..gewricht import voortgang  # noqa: E402
 
 
 def zoek_armature(mesh):
@@ -675,6 +676,44 @@ def stukken(ob):
     return n
 
 
+LOS_DEEL = 0.15  # een los stuk telt als het minstens zo'n deel van de lengte van zijn deel is (kleiner: snipper)
+LOS_TEKST = "a loose piece with no joint stayed inside this part; check it before you print"
+
+
+def los_stukken(ob):
+    """Mixamo-proef 10 dec (punt 1): na Figure from rig zat een los onderbeen in het romp-deel, zonder melding (de knie
+    was overgeslagen: "the cut lost part of the model"). Telt de losse stukken naast het grootste die minstens LOS_DEEL
+    van de langste maat van het deel zijn. Kleinere stukjes zijn snippers (snippers.py) of details zoals oogbollen."""
+    import bmesh
+    if ob.type != "MESH" or not ob.data.vertices:
+        return 0
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    gezien, maten = set(), []
+    for v in bm.verts:
+        if v.index in gezien:
+            continue
+        lo, hi = Vector(v.co), Vector(v.co)
+        rij = [v]
+        gezien.add(v.index)
+        while rij:
+            w = rij.pop()
+            for i in range(3):
+                lo[i], hi[i] = min(lo[i], w.co[i]), max(hi[i], w.co[i])
+            for e in w.link_edges:
+                o = e.other_vert(w)
+                if o.index not in gezien:
+                    gezien.add(o.index)
+                    rij.append(o)
+        maten.append(max(hi - lo))
+    bm.free()
+    if len(maten) < 2:
+        return 0
+    maten.sort(reverse=True)
+    return sum(1 for m in maten[1:] if m >= LOS_DEEL * maten[0])
+
+
 def verloren_stuk(context, bron, nieuw, centrum, straal, n=400):
     """Pro 1.1 vangnet (17 nov run 19, Blender 4.2.23): na een gelukte scharniersnede kan een ver lid helemaal weg
     zijn (toetsfiguur met armen: de rechterscheen zat in geen enkel deel meer, daarna "joint outside the mesh").
@@ -948,7 +987,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         oud_as = inst.as_bron
         inst.as_bron = "CURSOR"
         try:
-            return self._uit_rig(context)
+            with voortgang(context.window_manager, 100) as self._stap:
+                return self._uit_rig(context)
         finally:
             if inst.as_bron != oud_as:
                 inst.as_bron = oud_as
@@ -1010,7 +1050,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         per_naam = spiegel_stops(stops)
         voorkant = figuur_voor(arm, lijst)
         uit_voeten = heeft_voeten(arm, lijst)
-        for botnaam, sleutel, naam in lijst:
+        for i_stap, (botnaam, sleutel, naam) in enumerate(lijst):
+            self._stap(1 + int(98 * i_stap / len(lijst)))  # Mixamo-proef 10 dec (punt 5): 745 s zonder voortgang
             pb = arm.pose.bones.get(botnaam)
             soort = figuur.PER_SLEUTEL[sleutel][2]
             stop, herkomst = per_naam[naam]
@@ -1255,6 +1296,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
         tekst = figuur.samenvatting(alle) if alle else "No joints placed"
         noem_delen(list(context.scene.objects), fig)  # #858: "Dog body" in plaats van "Dog_A_A_A_A"
+        for o in context.scene.objects:  # Mixamo-proef 10 dec (punt 1): een los lid in een deel nooit meer stil
+            if o.get("cj_figuur") == fig and o.get("cj_deel") and o.visible_get() and los_stukken(o):
+                overgeslagen.append(f"{o.name} ({LOS_TEKST})")
         # Een zichtbaar deel actief maken: de eerste met cj_deel kan een al weer gesneden, verborgen tussendeel zijn
         # (dan staan de knoppen grijs en is de lijst leeg; gezien op plaatje 16).
         mesh_of_deel = next((o for o in context.scene.objects if o.get("cj_figuur") == fig and o.get("cj_deel")
