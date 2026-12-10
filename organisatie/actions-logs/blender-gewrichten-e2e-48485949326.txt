@@ -1,0 +1,171 @@
+# gemaakt: 2026-12-10T07:03:52Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 48485949326 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48485949326
+# commit: b29b2e0c tak claude/blender-stap2 gestart door push
+# mislukte stappen: e2e (5.3.0): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (5.3.0): Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan); e2e (5.3.0): Schermafbeelding Figure from rig (Pro 1.1, plaatje 16 voor Daan, bogen per gewricht en from rig); e2e (5.3.0): Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie); e2e (5.3.0): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (5.3.0): Schermafbeelding echte mensfiguur (Pro 1.1, plaatje 19, eindbeeld voor Daan); e2e (5.3.0): Standaardbeeld Labels Selected (mooier overlay, moet 1 keuring 23 nov); e2e (5.3.0): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); e2e (5.3.0): Winkelplaatjes Pro (betaalde zip, houten knie, plaatjes 13 en 14); e2e (4.2.23): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (4.2.23): Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan); e2e (4.2.23): Schermafbeelding Figure from rig (Pro 1.1, plaatje 16 voor Daan, bogen per gewricht en from rig); e2e (4.2.23): Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie); e2e (4.2.23): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (4.2.23): Schermafbeelding echte mensfiguur (Pro 1.1, plaatje 19, eindbeeld voor Daan); e2e (4.2.23): Standaardbeeld Labels Selected (mooier overlay, moet 1 keuring 23 nov); e2e (4.2.23): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); e2e (4.2.23): Winkelplaatjes Pro (betaalde zip, houten knie, plaatjes 13 en 14); e2e (5.2.3): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (5.2.3): Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan); e2e (5.2.3): Schermafbeelding Figure from rig (Pro 1.1, plaatje 16 voor Daan, bogen per gewricht en from rig); e2e (5.2.3): Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie); e2e (5.2.3): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (5.2.3): Schermafbeelding echte mensfiguur (Pro 1.1, plaatje 19, eindbeeld voor Daan); e2e (5.2.3): Standaardbeeld Labels Selected (mooier overlay, moet 1 keuring 23 nov); e2e (5.2.3): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); e2e (5.2.3): Winkelplaatjes Pro (betaalde zip, houten knie, plaatjes 13 en 14)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 36 van 36 regels) =====
+##[group]Run bash e2e/maak_zip.sh betaald
+bash e2e/maak_zip.sh betaald
+python3 -I e2e/toets_zips.py /tmp/click_joints.zip /tmp/click_joints_betaald.zip
+python3 -I e2e/toets_namen.py  # #526: naamregels van Figure from rig zonder Blender
+python3 -m pytest -q kern/tests  # #1018: kern zonder Blender (test_pro_gelijk vraagt bpy, hier overgeslagen)
+/tmp/blender/blender --command extension validate /tmp/click_joints_betaald.zip
+/tmp/blender/blender -b --factory-startup --python e2e/test_betaald.py -- /tmp/click_joints_betaald.zip /tmp/click_joints.zip
+# De betaalde zip hoort NIET bij de schermen (die gaan openbaar naar de tak schermen): eigen map en eigen
+# artefact met korte bewaartijd, dat click-joints-pro-uitgave.yml ophaalt (keuring R4, 19 nov).
+mkdir -p "e2e/screenshots/5.3.0" "/tmp/pro-zip/5.3.0"
+cp /tmp/click_joints_betaald.zip "/tmp/pro-zip/5.3.0/click_joints_pro-${PRO_VERSIE}.zip"
+sha256sum /tmp/click_joints_betaald.zip | tee "/tmp/pro-zip/5.3.0/click_joints_pro-${PRO_VERSIE}.sha256"
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  BLENDER_USER_RESOURCES: /tmp/cj_betaald
+  BLENDER_USER_CONFIG: /tmp/cj_betaald/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_betaald/extensions
+##[endgroup]
+/tmp/click_joints_betaald.zip
+[cj-zips] OK gratis zip zonder betaald/
+[cj-zips] OK regex vangt het hele woord []
+[cj-zips] OK regex negeert delen van woorden []
+[cj-zips] OK gratis code noemt de betaalde versie niet
+[cj-zips] OK gratis zip is precies de bronmap 21 bestanden
+[cj-zips] FOUT gratis zip gelijk aan de gekeurde stand 014172e (sha256 per bestand) cursor_lid.py; gesloten.py; paneel.py
+[cj-zips] OK gratis tagline hooguit 64 tekens, zonder punt, met articulated of poseable, ball joint en 3d print (#585) Articulated, poseable 3D print figures: ball joints, bend range
+[cj-zips] OK gratis website kaal https://dortus.com/click-joints/, zonder utm (keuring A6, voorwaarden 6.1 en 6.3) https://dortus.com/click-joints/
+[cj-zips] OK betaalde zip heeft betaald/__init__.py
+[cj-zips] OK betaalde __init__ registreert betaald
+[cj-zips] OK betaalde __init__ begint met de gratis __init__
+[cj-zips] OK betaalde zip zonder __pycache__
+[cj-zips] OK betaalde manifest: naam Click Joints Pro, versie 1.2.21, id gelijk
+[cj-zips] OK betaalde tagline hooguit 64 tekens zonder punt aan het eind
+[cj-zips] klaar: 1 FOUT
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan) (laatste 39 van 39 regels) =====
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_f.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start_f.blend --python e2e/scherm_figuur.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/figuur_s.log || true
+grep -q "FIGUUR OK" /tmp/figuur_s.log || { echo "FOUT: plaatje 15 figuurpresets"; exit 1; }
+for f in 15-figuur-x.png 15-figuur-paneel.png; do [ -s "e2e/screenshots/5.3.0/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_fig_s
+  BLENDER_USER_CONFIG: /tmp/cj_fig_s/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_fig_s/extensions
+##[endgroup]
+00:00.194  blend            | Writing user preferences: "/tmp/cj_fig_s/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start_f.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.367  blend            | Read blend: "/tmp/start_f.blend"
+[cj-scherm] Blender 5.3.0, betaalde zip /tmp/click_joints_betaald.zip
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_figuur.py", line 80, in stap
+    bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: cannot import name 'cursor_lid' from partially initialized module 'bl_ext.user_default.click_joints.betaald' (most likely due to a circular import) (/tmp/cj_fig_s/extensions/user_default/click_joints/betaald/__init__.py)
+
+FOUT: plaatje 15 figuurpresets
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Schermafbeelding Figure from rig (Pro 1.1, plaatje 16 voor Daan, bogen per gewricht en from rig) (laatste 41 van 41 regels) =====
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+mkdir -p "e2e/screenshots/5.3.0"
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_r.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start_r.blend --python e2e/scherm_rig.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rig_s.log || true
+grep -q "RIG BEELD OK" /tmp/rig_s.log || { echo "FOUT: plaatje 16 Figure from rig"; exit 1; }
+grep -q "RIG BOVEN OK" /tmp/rig_s.log || { echo "FOUT: plaatje 16a Rig found bovenaan (issue 70)"; exit 1; }
+for f in 16a-rig-boven-paneel.png 16-figuur-rig-x.png 16-figuur-rig-paneel.png; do [ -s "e2e/screenshots/5.3.0/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_rig_s
+  BLENDER_USER_CONFIG: /tmp/cj_rig_s/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_rig_s/extensions
+##[endgroup]
+00:00.216  blend            | Writing user preferences: "/tmp/cj_rig_s/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start_r.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.345  blend            | Read blend: "/tmp/start_r.blend"
+[cj-scherm] Blender 5.3.0, betaalde zip /tmp/click_joints_betaald.zip
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_rig.py", line 90, in stap
+    bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: cannot import name 'cursor_lid' from partially initialized module 'bl_ext.user_default.click_joints.betaald' (most likely due to a circular import) (/tmp/cj_rig_s/extensions/user_default/click_joints/betaald/__init__.py)
+
+FOUT: plaatje 16 Figure from rig
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie) (laatste 40 van 40 regels) =====
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+mkdir -p "e2e/screenshots/5.3.0"
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_d.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start_d.blend --python e2e/scherm_delen.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/delen_s.log || true
+grep -q "DELEN BEELD OK" /tmp/delen_s.log || { echo "FOUT: plaatje 30 figuur van drie meshes"; exit 1; }
+for f in 30a-delen-voor-paneel.png 30-delen-na-x.png; do [ -s "e2e/screenshots/5.3.0/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_delen_s
+  BLENDER_USER_CONFIG: /tmp/cj_delen_s/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_delen_s/extensions
+##[endgroup]
+00:00.230  blend            | Writing user preferences: "/tmp/cj_delen_s/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start_d.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.341  blend            | Read blend: "/tmp/start_d.blend"
+[cj-scherm] Blender 5.3.0, betaalde zip /tmp/click_joints_betaald.zip
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_delen.py", line 84, in stap
+    bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: cannot import name 'cursor_lid' from partially initialized module 'bl_ext.user_default.click_joints.betaald' (most likely due to a circular import) (/tmp/cj_delen_s/extensions/user_default/click_joints/betaald/__init__.py)
+
+FOUT: plaatje 30 figuur van drie meshes
+##[error]Process completed with exit code 1.
