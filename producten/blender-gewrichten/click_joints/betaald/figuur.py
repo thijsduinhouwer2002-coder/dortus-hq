@@ -205,7 +205,7 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
             d["cj_passing"] = "groen"
     noot = ""
     if soort_echt != "HINGE" and nieuw[0].get("cj_bijgesteld"):  # 1.2.10 (issue 410): zelfde zin als het scharnier
-        from ..cursor_lid import BINNEN_TEKST
+        from .kogel_lid import BINNEN_TEKST
         wat = nieuw[0]["cj_bijgesteld"]
         noot = f" {wat}." if wat == BINNEN_TEKST else f" Cursor on the surface: {wat}."  # 1.2.11: issue 419
     return True, f"{naam}: {SOORT_TEKST[soort_echt].lower()}, {bereik_tekst(soort_echt, g)}.{noot}", nieuw

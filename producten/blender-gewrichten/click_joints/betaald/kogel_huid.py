@@ -12,7 +12,7 @@ from mathutils.bvhtree import BVHTree
 from ..eigenschappen import eenheid_per_mm
 from ..gesloten import gespiegeld
 from ..uit_elkaar import echte_matrix
-from .. import cursor_lid
+from . import kogel_lid as cursor_lid
 
 _oud = [None]
 _oud_markeer = [None]
