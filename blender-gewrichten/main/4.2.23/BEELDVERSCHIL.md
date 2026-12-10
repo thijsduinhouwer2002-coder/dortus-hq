@@ -13,8 +13,8 @@ Referentie: referentie uit run 47994796782, commit 9a6ff2ff2a6b19cb8b14775762bfd
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
-| 16-figuur-rig-paneel.png | 938 px (0.359%), x 16 tot 252, y 850 tot 895 | GROOT |
-| 16-figuur-rig-x.png | 938 px (0.045%), x 1311 tot 1547, y 931 tot 976 | GROOT |
+| 16-figuur-rig-paneel.png | 938 px (0.359%), x 16 tot 252, y 849 tot 894 | GROOT |
+| 16-figuur-rig-x.png | 938 px (0.045%), x 1311 tot 1547, y 930 tot 975 | GROOT |
 | 16a-rig-boven-paneel.png | gelijk | |
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
@@ -31,9 +31,9 @@ Referentie: referentie uit run 47994796782, commit 9a6ff2ff2a6b19cb8b14775762bfd
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 11 px (0.001%), ruis | |
+| 5-waaier-x.png | gelijk | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 53 px (0.003%), ruis | |
+| 7-plat-x.png | gelijk | |
 | 8-winkel-x.png | gelijk | |
 | 9-winkel-rood-x.png | gelijk | |
 | d1-slot-paneel.png | gelijk | |
