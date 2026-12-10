@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "48530687357"}, "van": "kapitein-clickjoints", "waarom": "log stap 9 en 10 op claude/blender-stap2"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "48530687357"
+  },
+  "van": "kapitein-clickjoints",
+  "waarom": "log stap 9 en 10 op claude/blender-stap2",
+  "uitslag": {
+    "run_id": 48532955144,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48532955144",
+    "gestart": "2026-12-10T11:12:04Z"
+  }
+}
