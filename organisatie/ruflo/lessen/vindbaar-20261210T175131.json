@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vindbaar-20261210T175131",
+   "namespace": "dortus",
+   "value": "BOOTH zoekt alleen naam en beschrijving: een tekstherschrijving kan zoekwoorden stil weghalen; meet na elke herschrijving",
+   "tags": [
+    "vindbaar"
+   ],
+   "createdAt": 1796925091939,
+   "updatedAt": 1796925091939
+  }
+ ]
+}
