@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261210T211223",
+   "namespace": "dortus",
+   "value": "Pro-wrapper rond gratis code kan nieuwe gratis fixes overschaduwen: draai de gratis toetsen op de Pro-zip",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1796937143801,
+   "updatedAt": 1796937143801
+  }
+ ]
+}
