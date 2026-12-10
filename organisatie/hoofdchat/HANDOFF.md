@@ -40,6 +40,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - 02:36: rustig. 0.1.8 live. 1.2.21 e2e 48441400477 (na fix f397134c) loopt nog sinds 01:37; kapitein meldt uitslag. Niets te plaatsen tot ja Thijs op Studio.
 - 03:36: 1.2.21 e2e 48441400477 GROEN (4.2/5.2/5.3). Kapitein maakt plak-1.2.21 plus zips plus keuring; 1.2.21 vervangt 1.2.20 in de Studio-winkelronde.
 - 03:50: Pro 1.2.21 KLAAR om te plakken: plak-1.2.21.md op claude/blender-knie-achter0 (4d73db3f), zips in dortus-uitgaven/click-joints-pro-1.2.21/ (gebouwd van f397134c), keuring ja zonder moet. Vervangt 1.2.19/1.2.20 in de Studio-winkelronde (wacht op ja Thijs).
+- 04:36: klaar en gekeurd (fb1cb53c, d5a60ef0): outreach reply-first 10 makers (commercie/plaatsrij/2026-12-10-outreach-reply-first.md, adressen buiten repo; besluitpunt 5 BOOTH-tempo lezen; versturen vanaf 09:00); koper-antwoord knie v2 (pas na 1.2.21 live); docs-tak click-joints-docs-1221 (2712817, live met 1.2.21); plak-jinxxy-artstation.md (Jinxxy wacht op vrijgave bezwaar, ArtStation eisen eerst in Chrome checken; upgrade $30 via Gumroad-link op mail). Kapitein werkt nu aan gratis figuren (koers punt 6).
 
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
