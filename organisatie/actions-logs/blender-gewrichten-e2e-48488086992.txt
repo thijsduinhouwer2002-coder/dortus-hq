@@ -1,4 +1,4 @@
-# gemaakt: 2026-12-10T06:44:45Z
+# gemaakt: 2026-12-10T10:41:41Z
 # workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
 # run: 48488086992 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48488086992
 # commit: 02d06883 tak claude/blender-stap2 gestart door push
@@ -6,7 +6,169 @@
 # per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
 # wordt na 7 dagen vanzelf opgeruimd.
 
-===== e2e (4.2.23) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 36 van 36 regels) =====
+===== e2e (4.2.23) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 1854 regels) =====
+[cj-e2e] OK   huid robot l-knee: Good fit
+[cj-e2e] OK   huid robot l-knee: delen gesloten
+[cj-e2e] HUID robot l-knee: knie (18.5, -1.0, 57.0), punt (18.5, -14.6, 57.0), snijpunt (18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot l-knee: snijpunt midden in de knie (< 3 mm, 1.32)
+[cj-e2e] OK   huid robot l-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot r-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-e2e] HUID robot r-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 9.644 s. Cursor was on the surface: limb axis from the mesh and centred in the limb.
+[cj-e2e] HUID robot r-knee CURSOR: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.56 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot r-knee (CURSOR): geplaatst, twee delen
+[cj-e2e] OK   huid robot r-knee: Good fit
+[cj-e2e] OK   huid robot r-knee: delen gesloten
+[cj-e2e] HUID robot r-knee: knie (-18.5, -1.0, 57.0), punt (-18.5, -14.6, 57.0), snijpunt (-18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot r-knee: snijpunt midden in de knie (< 3 mm, 1.33)
+[cj-e2e] OK   huid robot r-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-e2e] HUID robot l-knee schuin boven zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 10.743 s. Cursor was on the surface: limb axis from the mesh and centred in the limb.
+[cj-e2e] HUID robot l-knee schuin boven KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 13.0 mm, wand 1.534 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee schuin boven (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee schuin boven: Good fit
+[cj-e2e] OK   huid robot l-knee schuin boven: delen gesloten
+[cj-e2e] HUID robot l-knee schuin boven: knie (18.5, -1.0, 57.0), punt (18.5, -11.8, 65.1), snijpunt (18.3, -0.9, 65.4), as (-0.0, -0.02, 1.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: snijpunt midden in de knie (< 3 mm, 0.25)
+[cj-e2e] OK   huid robot l-knee schuin boven: as omhoog langs het been (< 15 graden, 1.1)
+[cj-e2e] klaar, fouten: []
+Timer 'STL Import' took 6.01 ms
+Timer 'STL Import' took 5.93 ms
+##[group]Run # Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# met het opstartscherm uit, en start de interface zonder --factory-startup.
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+ls -la /tmp/bu/config || true
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/schermen.py -- "$PWD/e2e/screenshots/4.2.23" /tmp/click_joints.zip 2>&1 | tee /tmp/schermen.log || true
+ls -la e2e/screenshots/4.2.23 || true
+# Rood als het tabblad niet lukte of de plaatjes ontbreken, zodat Daan nooit verkeerde plaatjes krijgt.
+grep -q "TABBLAD OK" /tmp/schermen.log || { echo "FOUT: tabblad Click Joints niet actief"; exit 1; }
+# As langs de kijkrichting vanuit de zijbalk: gewricht geplaatst, as gelijk aan de kijkrichting, delen gesloten.
+grep -q "KIJK OK" /tmp/schermen.log || { echo "FOUT: as langs de kijkrichting niet goed"; exit 1; }
+# Plaatje 7 moet echt een gewricht op het platte lid tonen (controleur ronde l).
+grep -q "PLAT plaats: .*, 2 delen" /tmp/schermen.log || { echo "FOUT: geen gewricht op het platte lid"; exit 1; }
+# Gradenboog (Daan, beoordeling 3): getal gelijk aan het paneel, streepjes, rood voorbij de grens.
+grep -q "BOOG OK waaier" /tmp/schermen.log || { echo "FOUT: gradenboog binnen de grens niet goed"; exit 1; }
+grep -q "BOOG OK rood" /tmp/schermen.log || { echo "FOUT: gradenboog voorbij de grens niet goed"; exit 1; }
+# Winkelschermen (lanceerlijst Daan): gradenboog binnen en voorbij de grens, hele venster.
+grep -q "BOOG OK winkel " /tmp/schermen.log || { echo "FOUT: winkelscherm 8 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-rood" /tmp/schermen.log || { echo "FOUT: winkelscherm 9 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-paneel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 boog niet goed"; exit 1; }
+grep -q "PANEEL OK winkel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 paneel niet goed"; exit 1; }
+for f in 1-paneel-x.png 2-gewricht-x.png 5-waaier-x.png 6-rood-x.png 7-plat-x.png 8-winkel-x.png 9-winkel-rood-x.png 10-winkel-paneel-x.png; do [ -s "e2e/screenshots/4.2.23/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/bu
+  BLENDER_USER_CONFIG: /tmp/bu/config
+##[endgroup]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Writing userprefs: "/tmp/bu/config/userpref.blend" ok
+Info: Total files 0 | Changed 0 | Failed 0
+Info: Preferences saved
+Info: Saved "start.blend"
+
+Blender quit
+total 180
+drwxr-xr-x 2 runner runner   4096 Dec 10 06:35 .
+drwxr-xr-x 3 runner runner   4096 Dec 10 06:35 ..
+-rw-r--r-- 1 runner runner 172840 Dec 10 06:35 userpref.blend
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[cj-scherm] Blender 4.2.23 LTS, splash in voorkeuren: False
+[cj-scherm] pop gemaakt met solver EXACT, 3162 vlakken
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Click Joints (poging 3)
+[cj-scherm] TABBLAD OK
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/1-paneel-x.png True 
+Info: Joint placed. Good fit. 0.323 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.473 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] close-up: midden=(16.45, 0.0, 3.0) afstand=24 kogel_r=1.7499999168794642
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/2-gewricht-x.png True 
+[cj-scherm] kijk: context regio=UI region_data=None
+Info: Joint placed. Tight: wall 0.84 mm (aim for 1.5 mm or more). 0.414 s.
+[cj-scherm] KIJK deel pop_A: gesloten=True foute_randen=0 volume=3825.81 as_bron=KIJK as=(0.03, 0.02, -0.9994) kijkrichting=(0.03, 0.02, -0.9994) hoek=0.000000rad passing=oranje
+[cj-scherm] KIJK deel pop_B: gesloten=True foute_randen=0 volume=158.15 as_bron=KIJK as=(0.03, 0.02, -0.9994) kijkrichting=(0.03, 0.02, -0.9994) hoek=0.000000rad passing=oranje
+[cj-scherm] kijk: {'FINISHED'}, 2 delen
+[cj-scherm] KIJK OK (hoek 0.0 rad, marge 0,01)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/3-kijkrichting-x.png True 
+[cj-scherm] proefstrook: Material Preview met ['Good fit #00D696', 'Tight #FFEA00', 'Too thin #FF4D4D'], weergave MATERIAL
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/4-material-preview-x.png True 
+[cj-scherm] KLEUR meting op 4-material-preview-x.png, weergave AgX
+[cj-scherm] KLEUR Good fit #00D696: belicht #4EA181 schaduw #208D6D monsters=17
+[cj-scherm] KLEUR Tight #FFEA00: belicht #B3A544 schaduw #988D10 monsters=17
+[cj-scherm] KLEUR Too thin #FF4D4D: belicht #BD504B schaduw #922F2D monsters=17
+[cj-scherm] pop gemaakt met solver EXACT, 3162 vlakken
+Info: Joint placed. Good fit. 0.318 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.473 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] WAAIER bereik=[20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4] tijd=0.039 s pose=15.0 richting=2 rood=0 delta_rot_B=(0.0173, -0.1841, -0.1872)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/5-waaier-x.png True 
+[cj-scherm] BOOG waaier: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 88.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (471.57550048828125, 607.3058471679688)}]
+[cj-scherm] BOOG OK waaier getal=20° paneel=20 kijkhoek=88.0 mis=[]
+[cj-scherm] ROOD grens=20 pose=28.0 rood=25 vlakken
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/6-rood-x.png True 
+[cj-scherm] BOOG rood: [{'pose': 28.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 88.0, 'omtrek': 48, 'voorbij': True, 'voorbij_tekst': '+8° past limit', 'label_px': (471.57550048828125, 607.3058471679688)}]
+[cj-scherm] BOOG OK rood getal=20° paneel=20 kijkhoek=88.0 mis=[]
+Info: Joint placed. Good fit. 0.375 s.
+[cj-scherm] PLAT plaats: {'FINISHED'}, 2 delen, kogel 3.0 mm, passing groen, wand 1.514, bereik [20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4]
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/7-plat-x.png True 
+[cj-scherm] pop gemaakt met solver EXACT, 3162 vlakken
+Info: Joint placed. Good fit. 0.318 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.473 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] WINKEL pose=15.0 uit_elkaar=False gebied=1920x1080
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/8-winkel-x.png True 
+[cj-scherm] BOOG winkel: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] WINKEL pose=28.0 uit_elkaar=False gebied=1920x1080
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/9-winkel-rood-x.png True 
+[cj-scherm] BOOG winkel-rood: [{'pose': 28.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': True, 'voorbij_tekst': '+8° past limit', 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel-rood getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] actief tabblad: Click Joints (poging 0)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/4.2.23/10-winkel-paneel-x.png True 
+[cj-scherm] BOOG winkel-paneel: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel-paneel getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] PANEEL OK winkel tekst=Bends ±20° breed=291 mis=[]
+Read blend: "/tmp/start.blend"
+Saved session recovery to "/tmp/quit.blend"
+Writing userprefs: "/tmp/bu/config/userpref.blend" ok
+Info: Preferences saved
+
+Blender quit
+total 2872
+drwxr-xr-x 2 runner runner   4096 Dec 10 06:36 .
+drwxr-xr-x 3 runner runner   4096 Dec 10 06:35 ..
+-rw-r--r-- 1 runner runner 243935 Dec 10 06:35 1-paneel-x.png
+-rw-r--r-- 1 runner runner 201722 Dec 10 06:36 10-winkel-paneel-x.png
+-rw-r--r-- 1 runner runner 287062 Dec 10 06:35 2-gewricht-x.png
+-rw-r--r-- 1 runner runner 246862 Dec 10 06:35 3-kijkrichting-x.png
+-rw-r--r-- 1 runner runner 791793 Dec 10 06:36 4-material-preview-x.png
+-rw-r--r-- 1 runner runner 294045 Dec 10 06:36 5-waaier-x.png
+-rw-r--r-- 1 runner runner 308289 Dec 10 06:36 6-rood-x.png
+-rw-r--r-- 1 runner runner 188725 Dec 10 06:36 7-plat-x.png
+-rw-r--r-- 1 runner runner 158894 Dec 10 06:36 8-winkel-x.png
+-rw-r--r-- 1 runner runner 186341 Dec 10 06:36 9-winkel-rood-x.png
 ##[group]Run bash e2e/maak_zip.sh betaald
 bash e2e/maak_zip.sh betaald
 python3 -I e2e/toets_zips.py /tmp/click_joints.zip /tmp/click_joints_betaald.zip
@@ -43,8 +205,172 @@ env:
 [cj-zips] OK betaalde tagline hooguit 64 tekens zonder punt aan het eind
 [cj-zips] klaar: 1 FOUT
 ##[error]Process completed with exit code 1.
+##[group]Run bash e2e/maak_zip.sh gratis
+bash e2e/maak_zip.sh gratis
 
-===== e2e (5.3.0) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 36 van 36 regels) =====
+===== e2e (5.3.0) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 1888 regels) =====
+[cj-e2e] HUID robot l-knee: knie (18.5, -1.0, 57.0), punt (18.5, -14.6, 57.0), snijpunt (18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot l-knee: snijpunt midden in de knie (< 3 mm, 1.32)
+[cj-e2e] OK   huid robot l-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot r-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-e2e] HUID robot r-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 13.134 s. Cursor was on the surface: limb axis from the mesh and centred in the limb.
+[cj-e2e] HUID robot r-knee CURSOR: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.56 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot r-knee (CURSOR): geplaatst, twee delen
+[cj-e2e] OK   huid robot r-knee: Good fit
+[cj-e2e] OK   huid robot r-knee: delen gesloten
+[cj-e2e] HUID robot r-knee: knie (-18.5, -1.0, 57.0), punt (-18.5, -14.6, 57.0), snijpunt (-18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot r-knee: snijpunt midden in de knie (< 3 mm, 1.33)
+[cj-e2e] OK   huid robot r-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-e2e] HUID robot l-knee schuin boven zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 14.208 s. Cursor was on the surface: limb axis from the mesh and centred in the limb.
+[cj-e2e] HUID robot l-knee schuin boven KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 13.0 mm, wand 1.534 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee schuin boven (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee schuin boven: Good fit
+[cj-e2e] OK   huid robot l-knee schuin boven: delen gesloten
+[cj-e2e] HUID robot l-knee schuin boven: knie (18.5, -1.0, 57.0), punt (18.5, -11.8, 65.1), snijpunt (18.3, -0.9, 65.4), as (-0.0, -0.02, 1.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: snijpunt midden in de knie (< 3 mm, 0.25)
+[cj-e2e] OK   huid robot l-knee schuin boven: as omhoog langs het been (< 15 graden, 1.1)
+[cj-e2e] klaar, fouten: []
+Timer 'STL Export' took 4.91 ms
+Timer 'STL Export' took 4.77 ms
+Timer 'STL Import' took 6.96 ms
+Timer 'STL Import' took 6.80 ms
+##[group]Run # Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# met het opstartscherm uit, en start de interface zonder --factory-startup.
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+ls -la /tmp/bu/config || true
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/schermen.py -- "$PWD/e2e/screenshots/5.3.0" /tmp/click_joints.zip 2>&1 | tee /tmp/schermen.log || true
+ls -la e2e/screenshots/5.3.0 || true
+# Rood als het tabblad niet lukte of de plaatjes ontbreken, zodat Daan nooit verkeerde plaatjes krijgt.
+grep -q "TABBLAD OK" /tmp/schermen.log || { echo "FOUT: tabblad Click Joints niet actief"; exit 1; }
+# As langs de kijkrichting vanuit de zijbalk: gewricht geplaatst, as gelijk aan de kijkrichting, delen gesloten.
+grep -q "KIJK OK" /tmp/schermen.log || { echo "FOUT: as langs de kijkrichting niet goed"; exit 1; }
+# Plaatje 7 moet echt een gewricht op het platte lid tonen (controleur ronde l).
+grep -q "PLAT plaats: .*, 2 delen" /tmp/schermen.log || { echo "FOUT: geen gewricht op het platte lid"; exit 1; }
+# Gradenboog (Daan, beoordeling 3): getal gelijk aan het paneel, streepjes, rood voorbij de grens.
+grep -q "BOOG OK waaier" /tmp/schermen.log || { echo "FOUT: gradenboog binnen de grens niet goed"; exit 1; }
+grep -q "BOOG OK rood" /tmp/schermen.log || { echo "FOUT: gradenboog voorbij de grens niet goed"; exit 1; }
+# Winkelschermen (lanceerlijst Daan): gradenboog binnen en voorbij de grens, hele venster.
+grep -q "BOOG OK winkel " /tmp/schermen.log || { echo "FOUT: winkelscherm 8 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-rood" /tmp/schermen.log || { echo "FOUT: winkelscherm 9 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-paneel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 boog niet goed"; exit 1; }
+grep -q "PANEEL OK winkel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 paneel niet goed"; exit 1; }
+for f in 1-paneel-x.png 2-gewricht-x.png 5-waaier-x.png 6-rood-x.png 7-plat-x.png 8-winkel-x.png 9-winkel-rood-x.png 10-winkel-paneel-x.png; do [ -s "e2e/screenshots/5.3.0/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/bu
+  BLENDER_USER_CONFIG: /tmp/bu/config
+##[endgroup]
+00:00.254  blend            | Writing user preferences: "/tmp/bu/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+total 188
+drwxr-xr-x 2 runner runner   4096 Dec 10 06:36 .
+drwxr-xr-x 3 runner runner   4096 Dec 10 06:36 ..
+-rw-r--r-- 1 runner runner 182126 Dec 10 06:36 userpref.blend
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.968  blend            | Read blend: "/tmp/start.blend"
+[cj-scherm] Blender 5.3.0, splash in voorkeuren: False
+[cj-scherm] pop gemaakt met solver MANIFOLD, 3160 vlakken
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Animation (poging 3)
+[cj-scherm] actief tabblad: Click Joints (poging 4)
+[cj-scherm] TABBLAD OK
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/1-paneel-x.png True 
+Info: Joint placed. Good fit. 0.276 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.4732 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] close-up: midden=(16.45, 0.0, 3.0) afstand=24 kogel_r=1.7499999168794642
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/2-gewricht-x.png True 
+[cj-scherm] kijk: context regio=UI region_data=None
+Info: Joint placed. Tight: wall 0.84 mm (aim for 1.5 mm or more). 0.295 s.
+[cj-scherm] KIJK deel pop_A: gesloten=True foute_randen=0 volume=3825.81 as_bron=KIJK as=(0.03, 0.02, -0.9994) kijkrichting=(0.03, 0.02, -0.9994) hoek=0.000000rad passing=oranje
+[cj-scherm] KIJK deel pop_B: gesloten=True foute_randen=0 volume=158.15 as_bron=KIJK as=(0.03, 0.02, -0.9994) kijkrichting=(0.03, 0.02, -0.9994) hoek=0.000000rad passing=oranje
+[cj-scherm] kijk: {'FINISHED'}, 2 delen
+[cj-scherm] KIJK OK (hoek 0.0 rad, marge 0,01)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/3-kijkrichting-x.png True 
+[cj-scherm] proefstrook: Material Preview met ['Good fit #00D696', 'Tight #FFEA00', 'Too thin #FF4D4D'], weergave MATERIAL
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/4-material-preview-x.png True 
+[cj-scherm] KLEUR meting op 4-material-preview-x.png, weergave AgX
+[cj-scherm] KLEUR Good fit #00D696: belicht #67B193 schaduw #439F81 monsters=17
+[cj-scherm] KLEUR Tight #FFEA00: belicht #C0B35C schaduw #A79D31 monsters=17
+[cj-scherm] KLEUR Too thin #FF4D4D: belicht #CE635D schaduw #A53B38 monsters=17
+[cj-scherm] pop gemaakt met solver MANIFOLD, 3160 vlakken
+Info: Joint placed. Good fit. 0.275 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.4732 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] WAAIER bereik=[20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4] tijd=0.053 s pose=15.0 richting=2 rood=0 delta_rot_B=(0.0173, -0.1841, -0.1872)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/5-waaier-x.png True 
+[cj-scherm] BOOG waaier: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 88.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (468.0074768066406, 606.3123168945312)}]
+[cj-scherm] BOOG OK waaier getal=20° paneel=20 kijkhoek=88.0 mis=[]
+[cj-scherm] ROOD grens=20 pose=28.0 rood=25 vlakken
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/6-rood-x.png True 
+[cj-scherm] BOOG rood: [{'pose': 28.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 88.0, 'omtrek': 48, 'voorbij': True, 'voorbij_tekst': '+8° past limit', 'label_px': (468.0074768066406, 606.3123168945312)}]
+[cj-scherm] BOOG OK rood getal=20° paneel=20 kijkhoek=88.0 mis=[]
+Info: Joint placed. Good fit. 0.374 s.
+[cj-scherm] PLAT plaats: {'FINISHED'}, 2 delen, kogel 3.0 mm, passing groen, wand 1.514, bereik [20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4]
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/7-plat-x.png True 
+[cj-scherm] pop gemaakt met solver MANIFOLD, 3160 vlakken
+Info: Joint placed. Good fit. 0.278 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.4732 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] WINKEL pose=15.0 uit_elkaar=False gebied=1920x1080
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/8-winkel-x.png True 
+[cj-scherm] BOOG winkel: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] WINKEL pose=28.0 uit_elkaar=False gebied=1920x1080
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/9-winkel-rood-x.png True 
+[cj-scherm] BOOG winkel-rood: [{'pose': 28.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': True, 'voorbij_tekst': '+8° past limit', 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel-rood getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] actief tabblad: Click Joints (poging 0)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.3.0/10-winkel-paneel-x.png True 
+[cj-scherm] BOOG winkel-paneel: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel-paneel getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] PANEEL OK winkel tekst=Bends ±20° breed=292 mis=[]
+00:47.891  blend            | Saved session recovery to "/tmp/quit.blend"
+00:47.893  blend            | Writing user preferences: "/tmp/bu/config/userpref.blend" 
+00:47.894  reports          | Preferences saved
+
+Blender quit
+total 2928
+drwxr-xr-x 2 runner runner   4096 Dec 10 06:37 .
+drwxr-xr-x 3 runner runner   4096 Dec 10 06:36 ..
+-rw-r--r-- 1 runner runner 254354 Dec 10 06:37 1-paneel-x.png
+-rw-r--r-- 1 runner runner 205399 Dec 10 06:37 10-winkel-paneel-x.png
+-rw-r--r-- 1 runner runner 297663 Dec 10 06:37 2-gewricht-x.png
+-rw-r--r-- 1 runner runner 263085 Dec 10 06:37 3-kijkrichting-x.png
+-rw-r--r-- 1 runner runner 786501 Dec 10 06:37 4-material-preview-x.png
+-rw-r--r-- 1 runner runner 299372 Dec 10 06:37 5-waaier-x.png
+-rw-r--r-- 1 runner runner 318947 Dec 10 06:37 6-rood-x.png
+-rw-r--r-- 1 runner runner 199833 Dec 10 06:37 7-plat-x.png
+-rw-r--r-- 1 runner runner 156172 Dec 10 06:37 8-winkel-x.png
+-rw-r--r-- 1 runner runner 182496 Dec 10 06:37 9-winkel-rood-x.png
 ##[group]Run bash e2e/maak_zip.sh betaald
 bash e2e/maak_zip.sh betaald
 python3 -I e2e/toets_zips.py /tmp/click_joints.zip /tmp/click_joints_betaald.zip
@@ -81,8 +407,172 @@ env:
 [cj-zips] OK betaalde tagline hooguit 64 tekens zonder punt aan het eind
 [cj-zips] klaar: 1 FOUT
 ##[error]Process completed with exit code 1.
+##[group]Run bash e2e/maak_zip.sh gratis
+bash e2e/maak_zip.sh gratis
 
-===== e2e (5.2.3) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 36 van 36 regels) =====
+===== e2e (5.2.3) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 1849 regels) =====
+[cj-e2e] HUID robot l-knee: knie (18.5, -1.0, 57.0), punt (18.5, -14.6, 57.0), snijpunt (18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot l-knee: snijpunt midden in de knie (< 3 mm, 1.32)
+[cj-e2e] OK   huid robot l-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot r-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-e2e] HUID robot r-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 16.283 s. Cursor was on the surface: limb axis from the mesh and centred in the limb.
+[cj-e2e] HUID robot r-knee CURSOR: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.56 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot r-knee (CURSOR): geplaatst, twee delen
+[cj-e2e] OK   huid robot r-knee: Good fit
+[cj-e2e] OK   huid robot r-knee: delen gesloten
+[cj-e2e] HUID robot r-knee: knie (-18.5, -1.0, 57.0), punt (-18.5, -14.6, 57.0), snijpunt (-18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot r-knee: snijpunt midden in de knie (< 3 mm, 1.33)
+[cj-e2e] OK   huid robot r-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot.
+[cj-e2e] HUID robot l-knee schuin boven zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 17.602 s. Cursor was on the surface: limb axis from the mesh and centred in the limb.
+[cj-e2e] HUID robot l-knee schuin boven KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 13.0 mm, wand 1.534 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee schuin boven (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee schuin boven: Good fit
+[cj-e2e] OK   huid robot l-knee schuin boven: delen gesloten
+[cj-e2e] HUID robot l-knee schuin boven: knie (18.5, -1.0, 57.0), punt (18.5, -11.8, 65.1), snijpunt (18.3, -0.9, 65.4), as (-0.0, -0.02, 1.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: snijpunt midden in de knie (< 3 mm, 0.25)
+[cj-e2e] OK   huid robot l-knee schuin boven: as omhoog langs het been (< 15 graden, 1.1)
+[cj-e2e] klaar, fouten: []
+Timer 'STL Export' took 6.08 ms
+Timer 'STL Export' took 6.04 ms
+Timer 'STL Import' took 8.73 ms
+Timer 'STL Import' took 8.32 ms
+##[group]Run # Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# Quick Setup verschijnt alleen als er nog geen voorkeuren zijn. Sla ze daarom eerst op,
+# met het opstartscherm uit, en start de interface zonder --factory-startup.
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')"
+ls -la /tmp/bu/config || true
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/schermen.py -- "$PWD/e2e/screenshots/5.2.3" /tmp/click_joints.zip 2>&1 | tee /tmp/schermen.log || true
+ls -la e2e/screenshots/5.2.3 || true
+# Rood als het tabblad niet lukte of de plaatjes ontbreken, zodat Daan nooit verkeerde plaatjes krijgt.
+grep -q "TABBLAD OK" /tmp/schermen.log || { echo "FOUT: tabblad Click Joints niet actief"; exit 1; }
+# As langs de kijkrichting vanuit de zijbalk: gewricht geplaatst, as gelijk aan de kijkrichting, delen gesloten.
+grep -q "KIJK OK" /tmp/schermen.log || { echo "FOUT: as langs de kijkrichting niet goed"; exit 1; }
+# Plaatje 7 moet echt een gewricht op het platte lid tonen (controleur ronde l).
+grep -q "PLAT plaats: .*, 2 delen" /tmp/schermen.log || { echo "FOUT: geen gewricht op het platte lid"; exit 1; }
+# Gradenboog (Daan, beoordeling 3): getal gelijk aan het paneel, streepjes, rood voorbij de grens.
+grep -q "BOOG OK waaier" /tmp/schermen.log || { echo "FOUT: gradenboog binnen de grens niet goed"; exit 1; }
+grep -q "BOOG OK rood" /tmp/schermen.log || { echo "FOUT: gradenboog voorbij de grens niet goed"; exit 1; }
+# Winkelschermen (lanceerlijst Daan): gradenboog binnen en voorbij de grens, hele venster.
+grep -q "BOOG OK winkel " /tmp/schermen.log || { echo "FOUT: winkelscherm 8 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-rood" /tmp/schermen.log || { echo "FOUT: winkelscherm 9 niet goed"; exit 1; }
+grep -q "BOOG OK winkel-paneel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 boog niet goed"; exit 1; }
+grep -q "PANEEL OK winkel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 paneel niet goed"; exit 1; }
+for f in 1-paneel-x.png 2-gewricht-x.png 5-waaier-x.png 6-rood-x.png 7-plat-x.png 8-winkel-x.png 9-winkel-rood-x.png 10-winkel-paneel-x.png; do [ -s "e2e/screenshots/5.2.3/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.21
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/bu
+  BLENDER_USER_CONFIG: /tmp/bu/config
+##[endgroup]
+00:00.423  blend            | Writing user preferences: "/tmp/bu/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start.blend"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+total 188
+drwxr-xr-x 2 runner runner   4096 Dec 10 06:37 .
+drwxr-xr-x 3 runner runner   4096 Dec 10 06:37 ..
+-rw-r--r-- 1 runner runner 180242 Dec 10 06:37 userpref.blend
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:02.346  blend            | Read blend: "/tmp/start.blend"
+[cj-scherm] Blender 5.2.3 LTS, splash in voorkeuren: False
+[cj-scherm] pop gemaakt met solver MANIFOLD, 3160 vlakken
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Animation (poging 3)
+[cj-scherm] actief tabblad: Click Joints (poging 4)
+[cj-scherm] TABBLAD OK
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/1-paneel-x.png True 
+Info: Joint placed. Good fit. 0.345 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.4732 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] close-up: midden=(16.45, 0.0, 3.0) afstand=24 kogel_r=1.7499999168794642
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/2-gewricht-x.png True 
+[cj-scherm] kijk: context regio=UI region_data=None
+Info: Joint placed. Tight: wall 0.84 mm (aim for 1.5 mm or more). 0.364 s.
+[cj-scherm] KIJK deel pop_A: gesloten=True foute_randen=0 volume=3825.81 as_bron=KIJK as=(0.03, 0.02, -0.9994) kijkrichting=(0.03, 0.02, -0.9994) hoek=0.000000rad passing=oranje
+[cj-scherm] KIJK deel pop_B: gesloten=True foute_randen=0 volume=158.15 as_bron=KIJK as=(0.03, 0.02, -0.9994) kijkrichting=(0.03, 0.02, -0.9994) hoek=0.000000rad passing=oranje
+[cj-scherm] kijk: {'FINISHED'}, 2 delen
+[cj-scherm] KIJK OK (hoek 0.0 rad, marge 0,01)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/3-kijkrichting-x.png True 
+[cj-scherm] proefstrook: Material Preview met ['Good fit #00D696', 'Tight #FFEA00', 'Too thin #FF4D4D'], weergave MATERIAL
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/4-material-preview-x.png True 
+[cj-scherm] KLEUR meting op 4-material-preview-x.png, weergave AgX
+[cj-scherm] KLEUR Good fit #00D696: belicht #67B193 schaduw #439F81 monsters=17
+[cj-scherm] KLEUR Tight #FFEA00: belicht #C0B35C schaduw #A79D31 monsters=17
+[cj-scherm] KLEUR Too thin #FF4D4D: belicht #CE635D schaduw #A53B38 monsters=17
+[cj-scherm] pop gemaakt met solver MANIFOLD, 3160 vlakken
+Info: Joint placed. Good fit. 0.337 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.4732 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] WAAIER bereik=[20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4] tijd=0.072 s pose=15.0 richting=2 rood=0 delta_rot_B=(0.0173, -0.1841, -0.1872)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/5-waaier-x.png True 
+[cj-scherm] BOOG waaier: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 88.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (468.0074768066406, 606.3123168945312)}]
+[cj-scherm] BOOG OK waaier getal=20° paneel=20 kijkhoek=88.0 mis=[]
+[cj-scherm] ROOD grens=20 pose=28.0 rood=25 vlakken
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/6-rood-x.png True 
+[cj-scherm] BOOG rood: [{'pose': 28.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 88.0, 'omtrek': 48, 'voorbij': True, 'voorbij_tekst': '+8° past limit', 'label_px': (468.0074768066406, 606.3123168945312)}]
+[cj-scherm] BOOG OK rood getal=20° paneel=20 kijkhoek=88.0 mis=[]
+Info: Joint placed. Good fit. 0.453 s.
+[cj-scherm] PLAT plaats: {'FINISHED'}, 2 delen, kogel 3.0 mm, passing groen, wand 1.514, bereik [20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4]
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/7-plat-x.png True 
+[cj-scherm] pop gemaakt met solver MANIFOLD, 3160 vlakken
+Info: Joint placed. Good fit. 0.336 s.
+[cj-scherm] deel pop_A passing=groen wand=1.536 ring=0.4732 weergaveverschuiving=(0.0, 0.0, 0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] deel pop_B passing=groen wand=1.536 ring=0.9411 weergaveverschuiving=(5.25, 0.0, -0.0) location=(0.0, 0.0, 0.0)
+[cj-scherm] plaats: {'FINISHED'}, 2 delen, kogel 3.5 mm (auto=True)
+[cj-scherm] HOOFDPLAATJE passing=groen keuze=goed breedte=7.985mm
+[cj-scherm] WINKEL pose=15.0 uit_elkaar=False gebied=1920x1080
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/8-winkel-x.png True 
+[cj-scherm] BOOG winkel: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] WINKEL pose=28.0 uit_elkaar=False gebied=1920x1080
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/9-winkel-rood-x.png True 
+[cj-scherm] BOOG winkel-rood: [{'pose': 28.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': True, 'voorbij_tekst': '+8° past limit', 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel-rood getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] actief tabblad: Click Joints (poging 0)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/10-winkel-paneel-x.png True 
+[cj-scherm] BOOG winkel-paneel: [{'pose': 15.0, 'richting': 2, 'getal': '20°', 'getal_getekend': True, 'streepjes': 5, 'kijkhoek': 90.0, 'omtrek': 48, 'voorbij': False, 'voorbij_tekst': None, 'label_px': (404.157958984375, 742.31005859375)}]
+[cj-scherm] BOOG OK winkel-paneel getal=20° paneel=20 kijkhoek=90.0 mis=[]
+[cj-scherm] PANEEL OK winkel tekst=Bends ±20° breed=292 mis=[]
+00:58.118  blend            | Saved session recovery to "/tmp/quit.blend"
+00:58.121  blend            | Writing user preferences: "/tmp/bu/config/userpref.blend" 
+00:58.122  reports          | Preferences saved
+
+Blender quit
+total 2888
+drwxr-xr-x 2 runner runner   4096 Dec 10 06:38 .
+drwxr-xr-x 3 runner runner   4096 Dec 10 06:37 ..
+-rw-r--r-- 1 runner runner 253465 Dec 10 06:38 1-paneel-x.png
+-rw-r--r-- 1 runner runner 205414 Dec 10 06:38 10-winkel-paneel-x.png
+-rw-r--r-- 1 runner runner 293444 Dec 10 06:38 2-gewricht-x.png
+-rw-r--r-- 1 runner runner 262466 Dec 10 06:38 3-kijkrichting-x.png
+-rw-r--r-- 1 runner runner 785251 Dec 10 06:38 4-material-preview-x.png
+-rw-r--r-- 1 runner runner 288751 Dec 10 06:38 5-waaier-x.png
+-rw-r--r-- 1 runner runner 318491 Dec 10 06:38 6-rood-x.png
+-rw-r--r-- 1 runner runner 196636 Dec 10 06:38 7-plat-x.png
+-rw-r--r-- 1 runner runner 148290 Dec 10 06:38 8-winkel-x.png
+-rw-r--r-- 1 runner runner 174960 Dec 10 06:38 9-winkel-rood-x.png
 ##[group]Run bash e2e/maak_zip.sh betaald
 bash e2e/maak_zip.sh betaald
 python3 -I e2e/toets_zips.py /tmp/click_joints.zip /tmp/click_joints_betaald.zip
@@ -119,3 +609,5 @@ env:
 [cj-zips] OK betaalde tagline hooguit 64 tekens zonder punt aan het eind
 [cj-zips] klaar: 1 FOUT
 ##[error]Process completed with exit code 1.
+##[group]Run bash e2e/maak_zip.sh gratis
+bash e2e/maak_zip.sh gratis
