@@ -261,3 +261,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 10 dec 2026 07:30 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 10 dec 2026 ±07:32 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van b29b2e0..02d0688: `platformen/blender/keuring/2026-12-10-auto-blender-gewrichten-02d0688.md`. Moet en kan: **Moet:** geen. **Kan:** - Wacht op een groene e2e-run (4.2.23, 5.2.3, 5.3.0) op deze commit voor het uitbrengen. Dat bevestigt punt A2 en A4. Zonder die run is dit akkoord alleen een tekstoordeel. - Zoek in `betaald/` naar overgebleven oude imports van `cursor_lid` (A3). - Zet de fix in een regel in `CHANGELOG.md` als het een gebruiker raakte. Als het alleen een interne samenvoegfout was, hoeft dat niet. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
