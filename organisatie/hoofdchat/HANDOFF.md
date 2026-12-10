@@ -39,6 +39,7 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - 01:40: e2e 0.1.8 groen (3 versies), tag click-joints-v0.1.8 op ae3450bd gezet door hoofdchat; uitgave loopt, kapitein controleert. 1.2.21 e2e 48424980989 ROOD op stap 14 Figuurpresets (alle versies); kapitein repareert. Tot groen: 1.2.20 plaatsen met Studio.
 - 02:36: rustig. 0.1.8 live. 1.2.21 e2e 48441400477 (na fix f397134c) loopt nog sinds 01:37; kapitein meldt uitslag. Niets te plaatsen tot ja Thijs op Studio.
 - 03:36: 1.2.21 e2e 48441400477 GROEN (4.2/5.2/5.3). Kapitein maakt plak-1.2.21 plus zips plus keuring; 1.2.21 vervangt 1.2.20 in de Studio-winkelronde.
+- 03:50: Pro 1.2.21 KLAAR om te plakken: plak-1.2.21.md op claude/blender-knie-achter0 (4d73db3f), zips in dortus-uitgaven/click-joints-pro-1.2.21/ (gebouwd van f397134c), keuring ja zonder moet. Vervangt 1.2.19/1.2.20 in de Studio-winkelronde (wacht op ja Thijs).
 
 ## Wie en hoe
 - Hoofdchat = de Claude-sessie op de HP van Thijs (sinds 7 dec 19:20). Geen `gh`; tijd = `date -u` plus 1 uur. Op Windows: `python3` leest git-uitvoer nu als UTF-8 (check.py gerepareerd 8 dec).
