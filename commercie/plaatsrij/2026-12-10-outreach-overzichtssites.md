@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 4 mails (aparte keurder-agent 10 dec 2026: mail 2 en 3 akkoord; mail 1 InspirationTuts akkoord als kale dank zonder aanbod of vraag, derde bericht in de draad, hoofdchat beslist of hij gaat; mail 4 Fabbaloo akkoord na verwerkt moet-punt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-overzichtssites.md`.
+STATUS: VERZONDEN 10 dec 19:15 (4). GEKEURD, 4 mails (aparte keurder-agent 10 dec 2026: mail 2 en 3 akkoord; mail 1 InspirationTuts akkoord als kale dank zonder aanbod of vraag, derde bericht in de draad, hoofdchat beslist of hij gaat; mail 4 Fabbaloo akkoord na verwerkt moet-punt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-10-outreach-overzichtssites.md`.
 
 # Click Joints: InspirationTuts bedanken en 3 overzichtssites, 10 dec 2026 (Engelstalig, 4 mails)
 
