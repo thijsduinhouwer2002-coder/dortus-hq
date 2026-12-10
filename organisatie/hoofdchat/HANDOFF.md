@@ -57,3 +57,4 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - Gumroad Emails werkt pas na $100 omzet en een uitbetaling: mail kopers persoonlijk vanaf thijs@dortus.com.
 - Cloud-agents: RemoteTrigger list toont alleen Groei en Webtool aan (pagina 2 werkt niet); de rest (Daan, Regisseur, Verspreider, Bram, ...) commit wel. Waar die draaien nog uitzoeken.
 - 10 dec 06:49 ronde: Studio $49 en Pro 1.2.21 live op Gumroad, Superhive, itch, BOOTH en dortus.com (alles curl GEZIEN, zie geplaatst.md). Open: extensions.blender.org beschrijving (Blender ID, bij Thijs), knie-antwoord koper versturen, outreach vanaf 09:00.
+- 10 dec 06:50 gratis MakeHuman-figuur: niet plaatsen (20 graden bereik, naakte basis, nek 3,5 mm). Voor dagrapport 21:30: Thijs vragen of de Dortus-tekenpop CC0 mag voor een gratis figuur. Kapitein: free-naar-Pro-brug met Studio $49.
