@@ -1,11 +1,13 @@
-## Beeldvergelijking Click Joints, Blender 5.2.3 (claude-blender-knie-achter0) (terugval: laatste run, geslaagd of niet)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 48424980989, commit 3d12a7454829a4eed179a527820e202145faca72, 2026-12-09T23:21:16Z
+## Beeldvergelijking Click Joints, Blender 5.2.3 (claude-blender-knie-achter0)
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 48441400477, commit f397134c35921772bae870cd5593a612ef9a928e, commitdatum 1796863052, 2026-12-10T01:27:46Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
+| 11-scharnier-x.png | gelijk | |
+| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
 | 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
@@ -43,5 +45,3 @@ Referentie: run 48424980989, commit 3d12a7454829a4eed179a527820e202145faca72, 20
 | p13-d-x.png | 57 px (0.003%), ruis | |
 | p13-e-x.png | 8 px (0.000%), ruis | |
 | p14b-e-x.png | 9 px (0.000%), ruis | |
-| 11-scharnier-x.png | nieuw (niet in de referentie) | |
-| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
