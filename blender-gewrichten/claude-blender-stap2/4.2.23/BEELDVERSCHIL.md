@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-stap2)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 48604202082, commit b2409236c41a72378aea18fc9c40b7dc0448f965, commitdatum 1796923591, 2026-12-10T18:20:08Z
+GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 48612312876, commit f520778fcdaa8f6e13fdd53a8d53684d87d9a6c2, commitdatum 1796926005, 2026-12-10T19:00:45Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -32,10 +32,10 @@ Referentie: referentie uit run 48604202082, commit b2409236c41a72378aea18fc9c40b
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
-| 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | gelijk | |
+| 4-material-preview-x.png | 2319 px (0.112%), x 346 tot 1239, y 144 tot 808 | GROOT |
+| 5-waaier-x.png | 10 px (0.000%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | gelijk | |
+| 7-plat-x.png | 53 px (0.003%), ruis | |
 | 8-winkel-x.png | gelijk | |
 | 9-winkel-rood-x.png | gelijk | |
 | d1-slot-paneel.png | gelijk | |
