@@ -1,0 +1,63 @@
+# gemaakt: 2026-12-10T06:12:48Z
+# workflow: Wegwijzer (dode verwijzingen in instructies) (.github/workflows/wegwijzer.yml)
+# run: 48485228770 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48485228770
+# commit: ee2bc389 tak main gestart door push
+# mislukte stappen: wegwijzer: Run python3 organisatie/controle/wegwijzer.py
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== wegwijzer / Run python3 organisatie/controle/wegwijzer.py (laatste 54 van 54 regels) =====
+##[group]Run python3 organisatie/controle/wegwijzer.py
+python3 organisatie/controle/wegwijzer.py
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Wegwijzer: dode verwijzingen (pas de verwijzing aan of zet het bestand terug):
+  .claude/skills/uitbrengen/SKILL.md:8: `platformen/ideeen/afkijken-2026-11-18/` bestaat niet
+  organisatie/regels/bouwen.md:20: `.github/workflows/rollwright-e2e.yml` bestaat niet
+  organisatie/regels/opslaan.md:27: `organisatie/middelen.md` bestaat niet
+  organisatie/regels/werken.md:30: `organisatie/gereedschap.md` bestaat niet
+  organisatie/regels/uitbrengen.md:16: `[weggehaald: lange base64-reeks].md` bestaat niet
+  organisatie/regels/uitbrengen.md:16: `J-brede-scan.md` bestaat niet
+  organisatie/regels/uitbrengen.md:27: `organisatie/lanceerlijst.md` bestaat niet
+  organisatie/rollen/commercieel-manager.md:22: `commercie/adviezen.md` bestaat niet
+  organisatie/rollen/commercieel-manager.md:28: `organisatie/lanceerlijst.md` bestaat niet
+  organisatie/rollen/commercieel-manager.md:28: `organisatie/middelen.md` bestaat niet
+  organisatie/rollen/commercieel-manager.md:28: `[weggehaald: lange base64-reeks].md` bestaat niet
+  organisatie/rollen/afschieter.md:10: `organisatie/koers-kingmaker.md` bestaat niet
+  organisatie/rollen/afschieter.md:10: `organisatie/ideeentest.md` bestaat niet
+  organisatie/rollen/afschieter.md:12: `platformen/ideeen/keuring.md` bestaat niet
+  organisatie/rollen/afschieter.md:12: `platformen/ideeen/overlevers.md` bestaat niet
+  organisatie/rollen/afschieter.md:21: `platformen/ideeen/keuring.md` bestaat niet
+  organisatie/rollen/afschieter.md:21: `platformen/ideeen/overlevers.md` bestaat niet
+  organisatie/rollen/afschieter.md:21: `onderzoek/afschieter/` bestaat niet
+  organisatie/rollen/afschieter.md:24: `onderzoek/verkenner/onderzocht.md` bestaat niet
+  organisatie/rollen/pionier.md:12: `organisatie/koers-kingmaker.md` bestaat niet
+  organisatie/rollen/pionier.md:12: `organisatie/ideeentest.md` bestaat niet
+  organisatie/rollen/pionier.md:18: `platformen/ideeen/keuring.md` bestaat niet
+  organisatie/rollen/pionier.md:18: `onderzoek/verkenner/onderzocht.md` bestaat niet
+  organisatie/rollen/pionier.md:23: `noor.md` bestaat niet
+  organisatie/rollen/pionier.md:23: `lars.md` bestaat niet
+  organisatie/rollen/pionier.md:23: `joris.md` bestaat niet
+  organisatie/rollen/pionier.md:23: `onderzoek/pionier/` bestaat niet
+  organisatie/rollen/pionier.md:26: `platformen/ideeen/overlevers.md` bestaat niet
+  organisatie/rollen/marketeer-spel.md:19: `berichten/sem.md` bestaat niet
+  organisatie/rollen/marketeer-spel.md:22: `platformen/succes/verhalen-spellen.md` bestaat niet
+  organisatie/rollen/marketeer-spel.md:22: `onderzoek/verkenner/steam-desktop-2026-11.md` bestaat niet
+  organisatie/rollen/platformmanager.md:15: `organisatie/koers-kingmaker.md` bestaat niet
+  organisatie/rollen/platformmanager.md:19: `organisatie/ideeentest.md` bestaat niet
+  organisatie/rollen/platformmanager.md:28: `organisatie/lanceerlijst.md` bestaat niet
+  organisatie/rollen/ontwerper.md:17: `ontwerp/logboek.md` bestaat niet
+  organisatie/rollen/ontwerper.md:28: `organisatie/lanceerlijst.md` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:3: `[weggehaald: lange base64-reeks].md` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:13: `platformen/succes/lessen.md` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:20: `platformen/succes/` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:20: `verhalen.md` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:20: `verhalen-spellen.md` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:20: `verhalen-groei.md` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:20: `lessen.md` bestaat niet
+  organisatie/rollen/succesonderzoeker.md:23: `[weggehaald: lange base64-reeks].md` bestaat niet
+  organisatie/rollen/hoofdmanager.md:9: `organisatie/hoofdchat-ronde.md` bestaat niet
+  organisatie/rollen/hoofdmanager.md:9: `organisatie/koers-kingmaker.md` bestaat niet
+  organisatie/rollen/hoofdmanager.md:12: `platformen/ideeen/overlevers.md` bestaat niet
+  organisatie/rollen/hoofdmanager.md:36: `organisatie/overdracht.md` bestaat niet
+##[error]Process completed with exit code 1.
