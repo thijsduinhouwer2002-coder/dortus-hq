@@ -577,3 +577,5 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 20:24 hoofdchat: BOOTH 9318023 gratis kit: droomregel bovenaan. items/9318023.json GEZIEN.
 - 11 dec 20:24 hoofdchat: Gumroad uelwya gratis kit: vette droomregel bovenaan. 'Changes saved!' en curl GEZIEN.
 - 11 dec 20:24 hoofdchat: Gumroad yttrsb kitdienst: vette droomregel bovenaan, Japanse alinea naar het eind, Pro-link utm gumroad-kitdienst (als regel onder 'Want to try first?'). curl GEZIEN.
+- 11 dec 20:36 Roep: TikTok @screencuts.co, Metricool 464413932, ingepland za 12 dec 12:00 NL, Japanse droomclip marketing/wachtrij/2026-12-12-clip-figuur-9x16-ja.mp4, link via bio (utm_source=tiktok-clip-figuur-ja).
+- 11 dec 20:36 Roep: YouTube Short, Metricool 464413953, ingepland za 12 dec 12:00 NL, Japanse droomclip marketing/wachtrij/2026-12-12-clip-figuur-9x16-ja-yt.mp4, link https://dortus.booth.pm/items/9296907?utm_source=youtube-clip-figuur-ja.
