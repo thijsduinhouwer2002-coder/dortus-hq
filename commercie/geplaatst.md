@@ -587,3 +587,5 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 21:24 hoofdchat: itch 5510885: zip 1.2.23 erbij, 1.2.22 verborgen, 'Version 1.2.23'. curl GEZIEN: Version 1.2.23, zip 1.2.23.
 - 11 dec 21:24 hoofdchat: BOOTH 9296907: beide versieregels 'Version 1.2.23', zip 1.2.23 aan, 1.2.22 uitgevinkt. curl GEZIEN: Version 1.2.23 x3.
 - 11 dec 21:24 hoofdchat: BlendKit Pro aaa840a4: click_joints_pro-1.2.23-blendkit.zip, 'Version 1.2.23', 'Add-on saved.' GEZIEN; API toont 1.2.23.
+- 11 dec 22:15 hoofdchat: herinneringen ronde 4 H4 (Lomi's Playground, Beth), H5 (NemoDingo, Noah) en H1 (nianhere) als antwoord in de eigen draad van 6 dec, op hun middag (VS); eerst gezien dat elke draad alleen ons bericht had. 'Bericht gestuurd' x3 GEZIEN.
+- 11 dec 22:15 hoofdchat: outreach ronde 4 mail 9 (Ikonoblaster Studio, "How you build Viceclaw's joints") verzonden via ikonoblaster.com/contact, bevestiging 'Thanks for contacting us!' GEZIEN. Ronde 4 is nu helemaal verstuurd. Mails 11 dec: ±19 van 20.
