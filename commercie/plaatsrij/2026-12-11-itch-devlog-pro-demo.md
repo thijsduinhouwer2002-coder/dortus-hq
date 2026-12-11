@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder-agent a32578b, `commercie/plaatsrij/keuring-2026-12-11-itch-devlog-pro-demo.md`, akkoord ja zonder moet-punten; kan 1 tot 5 verwerkt). Klaar om te plaatsen door de hoofdchat; Printables- en Cults3D-link bij plaatsen in Chrome even aanklikken (curl geeft 403).
+STATUS: GEKEURD; GEPLAATST 11 dec ±10:00: https://thijs-dortus.itch.io/click-joints/devlog/1850651/send-us-your-character-well-show-you-pro-on-it (curl GEZIEN: 3 links met utm, beeld bovenaan, bijschrift).
 
 # itch-devlog Pro demo op de gratis Click Joints (experiment hoofdchat 11 dec)
 
