@@ -720,7 +720,10 @@ def verloren_stuk(context, bron, nieuw, centrum, straal, n=400):
     Neem tot n punten van de bron, 0,6 mm naar binnen geschoven; buiten een bol rond het gewricht moet elk punt in een
     van de nieuwe delen liggen. Geeft het deel van de punten dat nergens ligt (0.0 tot 1.0). Gemeten 17 nov: een
     verloren scheen 9 tot 12%; Make watertight-kopieën (knight_yellow) 3 tot 6% door binnenschillen die de UNION
-    terecht weghaalt. Daarom de grens 6%."""
+    terecht weghaalt. Daarom de grens 6%.
+    11 dec (MakeHuman-mens van een koper, rig in rust plat op de grond): de punten komen uit de mesh zoals hij er in de
+    pose bij staat (geëvalueerd, met de Armature-modifier), net als de BVH van de bron en de delen. Eerst las dit de
+    rust (bron.data): bij een rig waarvan rust en pose verschillen lagen de proefpunten dan ergens anders dan de delen."""
     from ..eigenschappen import eenheid_per_mm
     delen = [d for d in nieuw or [] if d.type == "MESH" and d.get("cj_deel") in ("A", "B")]
     if not delen or not bron.data.vertices:
@@ -730,11 +733,16 @@ def verloren_stuk(context, bron, nieuw, centrum, straal, n=400):
     eigen = bvh_van(bron, dg)
     u = eenheid_per_mm(context.scene)
     mw, rot = bron.matrix_world, bron.matrix_world.to_3x3()
-    vs = bron.data.vertices
+    ev = bron.evaluated_get(dg)
+    me = ev.to_mesh()
+    try:
+        vs = [(v.co.copy(), v.normal.copy()) for v in me.vertices]
+    finally:
+        ev.to_mesh_clear()
     stap = max(1, len(vs) // n)
     geteld = mis = 0
-    for v in list(vs)[::stap]:
-        p = mw @ v.co - (rot @ v.normal).normalized() * 0.6 * u
+    for co, normaal_v in vs[::stap]:
+        p = mw @ co - (rot @ normaal_v).normalized() * 0.6 * u
         if (p - centrum).length < straal:
             continue
         plek, normaal, _i, _a = eigen.find_nearest(p)
@@ -988,7 +996,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         inst.as_bron = "CURSOR"
         try:
             with voortgang(context.window_manager, 100) as self._stap:
-                return self._uit_rig(context)
+                # 11 dec (MakeHuman-mens van een koper): verliest een snede op de fijne mesh een stuk, dan nog eens
+                # op een dichte kopie (rig_dicht.py). Het eindbericht komt pas na die keuze.
+                from .rig_dicht import met_dichte_kopie
+                self._uitslag = None
+                uit = met_dichte_kopie(self, context)
+                if self._uitslag is not None:
+                    self.report(*self._uitslag)
+                return uit
         finally:
             if inst.as_bron != oud_as:
                 inst.as_bron = oud_as
@@ -1012,6 +1027,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         from ..gesloten import dichte_kopie, delen_tekst, figuur_delen, fout_tekst
         mee, buiten = figuur_delen(context, mesh)
         samen = delen_tekst(mee, buiten)
+        self._al_dicht = len(mee) > 1 or bool(mesh.get("cj_voxel"))  # rig_dicht: dan geen tweede poging
         if len(mee) > 1:
             kopie, fout = dichte_kopie(context, mee, context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene),
                                        mesh.name + "_gesloten")
@@ -1321,10 +1337,13 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             tekst += f" (one mesh from {samen})"
         if snippers:
             tekst += f". {snippers}"
+        self._gelukt = len(gelukt)
+        self._verloren = sum("lost part of the model" in o for o in overgeslagen)
+        self._tekst, self._overgeslagen = tekst, overgeslagen
         if overgeslagen:
-            self.report({"WARNING"}, f"{tekst}. Skipped: {'; '.join(overgeslagen)}")
+            self._uitslag = ({"WARNING"}, f"{tekst}. Skipped: {'; '.join(overgeslagen)}")
         else:
-            self.report({"INFO"}, f"{tekst}.")
+            self._uitslag = ({"INFO"}, f"{tekst}.")
         return {"FINISHED"} if gelukt else {"CANCELLED"}
 
 
