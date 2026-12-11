@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-11-real-results.md, akkoord, kan 2 tot 4 verwerkt). #results LIVE op dortus.com/click-joints 11 dec (site 6f1d7b6, curl GEZIEN, zes beelden 200). Winkels: hoofdchat plaatst.
+STATUS: GEKEURD (keuring-2026-12-11-real-results.md, akkoord, kan 2 tot 4 verwerkt). #results LIVE op dortus.com/click-joints 11 dec (site 6f1d7b6, curl GEZIEN, zes beelden 200). Winkels: hoofdchat plaatst. Hoofdchat 11 dec: BOOTH Mixamo-zin vervangen (5987 tekens); Gumroad, Superhive en itch hadden de oude zin niet (curl 0). VRoid-beeld achteraan in Superhive-galerij (2:1 aangevuld met achtergrondkleur, 2160x1080) en als laatste Gumroad-cover; hoofdbeeld onveranderd. Mixamo-rig-beeld alleen op dortus.com (keuze hoofdchat: winkelgalerij toont de sterke uitslag, de zwakke staat met uitleg op de site).
 
 # "Real results": galerij met de uitslagen van de demostraat (11 dec 2026)
 
