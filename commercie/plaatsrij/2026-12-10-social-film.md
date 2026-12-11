@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder-agent a154dc0, keuring en nakeuring in `commercie/plaatsrij/keuring-2026-12-10-social-film.md`; de voorwaarde, een Kokoro-stem met geluid_check GOED, is op 10 dec vervuld, volgens de nakeuring zonder nieuwe keuring). YouTube Shorts plaatst de hoofdchat in YouTube Studio. TikTok plant Roep via Metricool, pas na #704 en Daan 8+. Instagram en X: nee.
+STATUS: AANGEHOUDEN 11 dec 16:17 door hoofdchat: niet geplaatst, technische vergelijking botst met de lijn van Thijs (11 dec "een duidelijk verhaal en geen technisch gelul"; hij noemde onze TikToks in deze stijl "onze kak"). YouTube krijgt eerst de droomvideo (8 of hoger). Was: GEKEURD (aparte keurder-agent a154dc0, keuring en nakeuring in `commercie/plaatsrij/keuring-2026-12-10-social-film.md`; de voorwaarde, een Kokoro-stem met geluid_check GOED, is op 10 dec vervuld, volgens de nakeuring zonder nieuwe keuring). YouTube Shorts plaatst de hoofdchat in YouTube Studio. TikTok plant Roep via Metricool, pas na #704 en Daan 8+. Instagram en X: nee.
 
 # Socialpakket: staande film gratis tegen Pro
 
