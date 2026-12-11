@@ -502,3 +502,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 10 dec 22:25 hoofdchat: conversie 2 plek A (Gumroad-post) NIET verstuurd: publiek na uitsluiten Pro-kopers 1 van 8, Publish now liep vast zonder melding (niets in Published). Laten rusten; waarde 1 ontvanger.
 - 11 dec 00:13 hoofdchat: outreach ronde 4 mail 7 (Meechu) en mail 10 (WoofWatch) verzonden vanaf thijs@dortus.com op hun middag (VS), toast 'Bericht gestuurd' GEZIEN. Mails 11 dec: 2 van 20.
 - 11 dec 01:13 hoofdchat: BOOTH-bericht ronde 4 #4 (xiaoqiang) verzonden via Contact this Shop (09:12 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 1 van 3. Mails 11 dec: 3 van 20.
+- 11 dec 02:07 hoofdchat: BOOTH-bericht ronde 4 #5 (koujis_lab) verzonden via Contact this Shop (10:07 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 2 van 3. Mails 11 dec: 4 van 20.
