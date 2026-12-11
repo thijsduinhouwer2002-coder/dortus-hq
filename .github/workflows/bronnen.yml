@@ -15,7 +15,7 @@ permissions:
 jobs:
   meet:
     concurrency:
-      group: scorebord   # zelfde groep als Scorebord: nooit tegelijk in meters/bronnen.*
+      group: bronnen   # eigen groep: een gedeelde groep annuleerde de run (11 dec); botsingen vangt de lus hieronder op
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
