@@ -237,6 +237,35 @@ def delen():
     render(sc, "delen", n)
 
 
+def delen_dicht():
+    """De pop al in delen op het bed, van schuin boven, delen vullen het staande beeld (opening tip 4)."""
+    sc = leeg()
+    licht()
+    b, g = mat("beige", BEIGE), mat("groen", GROEN)
+    bpy.ops.mesh.primitive_plane_add(size=3000, location=(0, 0, 0))
+    bpy.context.object.data.materials.append(mat("bed", BED, ruw=0.9))
+    lig = (math.radians(90), 0, 0)  # cilinder in de lengte van Y
+    # (naam, straal, lengte, x, y) liggend op het bed; groene kogel aan het gewrichtseinde (+Y of -Y)
+    delen_ = [("been_l", 3.4, 30, -15, -14, 1), ("been_r", 3.4, 30, 15, -14, 1),
+              ("arm_l", 2.6, 24, -24, 22, -1), ("arm_r", 2.6, 24, 24, 22, -1),
+              ("romp", 8.0, 22, 0, 12, 0)]
+    for naam, r, h, x, y, kant in delen_:
+        cil(naam, r, h, (x, y, r), b, rot=lig)
+        if kant:
+            bol(naam + "_kogel", r * 0.75, (x, y + kant * (h / 2 + r * 0.45), r), g)
+    bol("hoofd", 5.5, (0, 36, 5.5), b)
+    bol("hoofd_kogel", 2.4, (0, 30, 5.5), g)
+    for x, y in [(0, 23.5), (-6.5, 21), (6.5, 21), (-4, 1), (4, 1)]:  # kommen in de romp
+        bpy.ops.mesh.primitive_torus_add(major_radius=2.6, minor_radius=0.9, location=(x, y, 8.2))
+        bpy.context.object.data.materials.append(g)
+    cam = camera((0, -62, 88), (0, 8, 0), lens=36)
+    n = int(3 * FPS)
+    for f in range(1, n + 1):
+        cam.data.lens = 36 + 5 * (f - 1) / n
+        cam.data.keyframe_insert("lens", frame=f)
+    render(sc, "delen_dicht", n)
+
+
 for s in KEUZE:
     if s == "wiebel":
         wiebel()
@@ -248,3 +277,5 @@ for s in KEUZE:
         staaf(sc, False, False)
     elif s == "delen":
         delen()
+    elif s == "delen_dicht":
+        delen_dicht()

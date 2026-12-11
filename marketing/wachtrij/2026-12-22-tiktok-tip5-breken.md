@@ -1,6 +1,6 @@
 # TikTok di 22 dec: Where does a printed figure break? (tipvideo 5 van 5)
 
-- status: gekeurd door aparte keurder aaeabf9 (`commercie/plaatsrij/keuring-2026-12-11-tipvideos.md`); wacht op de vaste TikTok-keuring (Regisseur #704 haak, Daan 8+, REGELS) en het besluit van de hoofdchat over de stopregel van 14 dec
+- status: wacht op besluit Thijs (stopregel TikTok vanaf 14 dec, REGELS; de hoofdchat legt het voor). beeld en tekst gekeurd door aparte keurder aaeabf9; daarna de vaste TikTok-keuring (Regisseur #704, Daan 8+). Niet inplannen tot dan.
 - kanaal: tiktok (@dortusstudio, via Metricool, plaatst de Maker van Roep)
 - soort: video
 - product: click-joints (gratis)

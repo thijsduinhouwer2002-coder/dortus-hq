@@ -36,7 +36,7 @@ TIPS = {
     "tip3": {"kop": "Knee flops\nsideways?", "slotzin": 5,
              "clips": [(rd("wiebel"), 0.3, 3.7), (st(1), 0, 2.0), (st(3), 0, 4.5), (st(4), 0, 3.2)]},
     "tip4": {"kop": "One piece\nor in parts?", "slotzin": 3,
-             "clips": [(st(5), 0, 3.0), (rd("delen"), 0.8, 4.2), (st(6), 0, 3.0), (st(6), 10.5, 2.5)]},
+             "clips": [(rd("delen_dicht"), 0, 3.0), (rd("delen"), 0.8, 4.2), (st(5), 0, 3.3), (st(6), 10.5, 2.5)]},
     "tip5": {"kop": "Where does a\nprinted figure break?", "slotzin": 6,
              "clips": [(rd("staand"), 0, 11.0), (rd("liggend"), 0, 3.0), (st(5), 0, 3.3), (st(6), 0, 3.0)]},
 }

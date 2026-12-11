@@ -128,3 +128,102 @@ Waarom: video 2 is nu strak en kort, met de sterkste bron (Prusa). Video 3 opent
 **Moet voor video 4 (blijft):** het eerste beeld: pop groter en lager in beeld (camera dichterbij, geen lege vloer onder), kop niet over het hoofd, en ook aan heupen een groen gewricht; of open op de echte opname van kogel en kom en zet de pop als tweede beeld. Dit was mijn ene nakeuring; een volgende keuring van video 4 doet een andere keurder of de hoofdchat.
 
 **Blijven staan voor alle vijf (geen keuring, wel voorwaarde):** raw-url's 200 na push (punt 6), en voor TikTok de Regisseur (#704) en Daan 8+ en het besluit van de hoofdchat over de stopregel van 14 dec (punt 7).
+
+## Keuring video 4 (tweede keurder)
+# Keuring tipvideo 4 "One piece or in parts?", 11 dec 2026, tweede aparte keurder (niet de maker, niet keurder aaeabf9)
+Wat ik keurde: `marketing/wachtrij/2026-12-21-tiktok-tip4-delen-geluid.mp4` (werkkopie, niet gecommit), "Video 4", de bronnentabel en "Na de keuring" punt 6 in `commercie/plaatsrij/2026-12-11-tipvideos.md`, de wachtrijkaart `marketing/wachtrij/2026-12-21-tiktok-tip4-delen.md`.
+Akkoord: **nee**
+
+GEZIEN door mij: ffprobe 1080x1920, 30/1, h264 + aac 48 kHz mono, 17,716 s. `geluid_check.py`: GOED, gemiddeld -15,4 dB, piek -1,4 dB. Beelden op 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16 s en het laatste beeld, plus het eerste beeld op 1080x1920, met Read bekeken (`C:\Users\thijs\AppData\Local\Temp\claude\s\124162530576\scratchpad\keur-tip4\`), en het eerste beeld naast dat van video 1 en 5 (`naast.png`) en naast video 1 op 1, 2, 3 en 5 s (`v1-rij.png`). Prusa-pagina met curl: de zin "Both the visual and mechanical properties of your model can be improved by splitting it into multiple parts. This way, they can be optimized for better orientation and placement on the print platform." staat er letterlijk. `marketing/STOP` bestaat niet.
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | De Moet uit de nakeuring is uitgevoerd zoals voorgesteld: 0 tot 3 s echte opname kogel en kom met de kop "One piece or in parts?" groot bovenin, vanaf 3 s de pop (groene gewrichten aan schouders, vanaf 4 s ook aan de heupen) die op de naden uit elkaar gaat en plat komt, 7 tot 12,6 s het proefje, 12,6 s het slot met installeren en eindkaart. | feit | hoog | beelden t0 tot t16 |
+| A2 | Stem en onderschrift kloppen met Prusa (B8): "splitting ... lets you lay each part the best way on the bed, so it looks better and holds up better" is een eerlijke samenvatting van "visual and mechanical properties ... improved ... better orientation and placement on the print platform". "The joints are the natural place to split" staat als eigen zin, niet als Prusa. | feit | hoog | curl Prusa |
+| A3 | Het eerste beeld is nu precies dezelfde opname en kadrering als het eerste beeld van video 1 ("Ball joint stuck or too loose?"); alleen de kop verschilt. Ook 7 tot 12,6 s is hetzelfde proefje als in video 1 en 2. Van de 17,7 s is ongeveer 4 s nieuw beeld (de pop). | feit | hoog | `naast.png`, `v1-rij.png` |
+| A4 | Het beeld bij de vraag "One piece or in parts?" toont geen figuur en geen keuze tussen heel of in delen; het antwoord zie je pas vanaf 3 s. De haak in de eerste 1,5 s is daardoor zwakker dan het onderwerp toelaat. | vermoeden | midden | kijkduur op 1 tot 3 s na plaatsen (YouTube Analytics) |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Geen AI in titel, beschrijving of TikTok-tekst; AI-stem (Kokoro) met Altered content Yes en `isAigc` true geregeld in kaart en wachtrijkaart. | feit | hoog | REGELS 23 nov, harde regel 5 |
+| B2 | Nergens dat wij printten of dat het klikt; geen "not print tested". De pop is een uitleg-render van vormen, geen print, en wordt ook niet zo genoemd. | feit | hoog | harde regel 5 |
+| B3 | YouTube-beschrijving heeft een eigen `https://dortus.com/yt/?utm_source=yt-tip4` (tip 1 tot 5 elk een eigen bron); TikTok `dortus.com/tt` met doel `utm_source=tiktok-tip4`, geen klikbare link, eerste reactie leeg. Geen Gumroad, geen `<` of `>`. | feit | hoog | REGELS meetadressen, techniek-check |
+| B4 | Bestand eindigt op `-geluid.mp4`, `geluid_check` GOED; beeld uit het echte product plus eigen Blender-renders, geen AI-beeld of AI-persoon. | feit | hoog | vraag 5 en 9 |
+| B5 | Vraag 8 (niet bijna gelijk aan een post van de laatste 14 dagen op hetzelfde kanaal): de video als geheel is een ander onderwerp, maar de eerste 3 s zijn dezelfde als video 1, die 3 dagen eerder op hetzelfde YouTube-kanaal uitgaat (12 en 15 dec; TikTok 18 en 21 dec). Wie video 1 zag, ziet bij het opengaan een herhaling. | feit (overlap), vermoeden (effect) | hoog / midden | vraag 7 en 8 |
+| B6 | Wachtrijkaart noemt geluid_check -15,3 / -1,5 dB; het huidige bestand meet -15,4 / -1,4 dB. Klein, waarschijnlijk van het vorige bestand. | feit | hoog | eerlijk cijfer |
+
+### Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Eerste beeld is schoon, groot en scherp, veel beter dan de kleine pop van de vorige versie. Maar het is het beeld van video 1, en het zegt niets over "heel of in delen". | Open op de pop die al uit elkaar valt of al in delen met groene uiteinden op het bed ligt (het beeld van 4 tot 5 s), camera dichterbij zodat de delen de breedte vullen, kop erboven. Dat is nieuw beeld én het antwoord in één oogopslag. | klein |
+| C2 | Daarna nog eens kogel en kom of het proefje: na 3 tipvideo's met dezelfde twee opnames voelt het herhalend. | Bij "the joints are the natural place to split" een echte opname waar Click Joints een figuur op het gewricht snijdt (Place joint), als die er is; anders het proefje korter. | midden |
+| C3 | De pop zelf blijft een eenvoudige vormenpop; in beweging werkt het uit elkaar vallen wel. | mag zo | - |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 7 | Losse beelden zijn net en scherp; vergeleken met video 5 (eigen staaf met laaglijnen, eigen haak) en video 3 (Pro-scharnier met graden) heeft video 4 geen eigen beeld in de eerste 3 s. Lat van @obloid.app ("Why holes print undersized"): het eerste beeld toont het probleem zelf. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 7 | Als nieuwe kijker zou ik misschien blijven hangen; als iemand die video 1 drie dagen eerder zag, denk ik op 0 s "die heb ik al gezien" en scrol ik door. |
+| Zou Thijs er trots op zijn? | 7 | Het eerste probleem is opgelost, maar met hergebruik: de vraag over delen wordt geopend met een beeld dat een ander onderwerp al gebruikte. |
+
+Elk cijfer onder 8: **Akkoord: nee**.
+
+### Moet (blokkeert akkoord)
+1. **Eerste beeld eigen en op het onderwerp:** open niet met de opname van video 1. Open op de pop die al in delen uiteenvalt of in delen op het bed ligt, groot in beeld (delen vullen de breedte, geen lege vloer onder), kop "One piece or in parts?" erboven. Kogel en kom mag daarna als tweede beeld.
+
+### Kan (mag later)
+1. Wachtrijkaart: geluid_check-cijfers bijwerken naar het huidige bestand (-15,4 / -1,4 dB).
+2. Bij "the joints are the natural place to split" een opname van het snijden op het gewricht in plaats van weer het proefje (C2).
+3. Plan: zet video 4 niet direct na video 1 op hetzelfde kanaal, ook als de Moet is opgelost.
+
+Voorwaarden die blijven staan (geen keuring): raw-url 200 na push, voor TikTok de Regisseur (#704), Daan 8+ en het besluit van de hoofdchat over de stopregel van 14 dec. Hierna keurt de hoofdchat of een derde keurder alleen Moet 1.
+
+## Keuring video 4 (derde keurder)
+# Keuring tipvideo 4 "One piece or in parts?", 11 dec 2026, derde aparte keurder (niet de maker, niet keurder 1 of 2)
+Wat ik keurde: alleen de Moet van de tweede keurder (eigen eerste beeld op het onderwerp) en de cijfers van deel C, voor `marketing/wachtrij/2026-12-21-tiktok-tip4-delen-geluid.mp4` (werkkopie, niet gecommit); kaart "Video 4" en "Na de keuring" punt 7.
+Akkoord: **ja**
+
+GEZIEN door mij: ffprobe 1080x1920, 30/1, h264 + aac 48 kHz mono, 17,716 s. `geluid_check.py`: GOED, gemiddeld -15,4 dB, piek -1,4 dB (wachtrijkaart noemt nu ook -15,4 / -1,4, dus Kan 1 van keurder 2 is gedaan). Beelden op 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16 s en het laatste beeld, het eerste beeld op 1080x1920, en het eerste beeld naast dat van video 1 en 5 (`naast.png`), met Read bekeken in `C:\Users\thijs\AppData\Local\Temp\claude\s\124162530576\scratchpad\keur-tip4-3\`. `marketing/STOP` bestaat niet.
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Moet uitgevoerd: 0 tot ongeveer 2,5 s opent op een eigen render, de pop al in zes delen op het bed (romp met hoofd, twee armen, twee benen), groene kogels en kommen aan de gewrichtseinden, van schuin boven; de delen vullen de breedte, kop "One piece or in parts?" groot erboven. Het beeld beantwoordt de vraag in één oogopslag. | feit | hoog | `eerste-groot.png`, t0 t/m t2 |
+| A2 | Niet meer de opening van video 1: naast elkaar zijn video 1 (kogel en kom op de buis), video 4 (pop in delen) en video 5 (staaf met laaglijnen) drie verschillende eerste beelden met dezelfde huisstijl. | feit | hoog | `naast.png` |
+| A3 | Verloop klopt met kaart punt 7: 3 s de hele pop die op de naden uit elkaar gaat, ongeveer 8 tot 10 s kogel en kom (echte opname), 12 s kort het proefje, daarna het slot (installeren, eindkaart). Kogel en kom komt nu pas na 8 s, niet als opening. | feit | hoog | t3 t/m laatste |
+| A4 | In het eerste beeld liggen de armen met de kogel aan de handkant (onderaan), terwijl de kommen voor de schouders bovenaan de romp zitten; staand (3 s) zitten de armgewrichten wel aan de schouders. Een oplettende kijker ziet dat de arm omgekeerd ligt. Het beweert niets onwaars, het is een vormfout in de uitleg. | feit | hoog | `eerste-groot.png` naast t3 |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Het eerste beeld is zichtbaar een eenvoudige render van vormen (cilinders, bol, effen vloer), geen print: geen laaglijnen, geen printbed, geen tekst die zegt dat wij printten of dat het klikt. Onderschriften zeggen "Prusa says ..." en "the joints are the natural place to split", niets over eigen prints. Geen "not print tested". | feit | hoog | harde regel 5 |
+| B2 | Geen AI-beeld of AI-persoon; render uit Blender, echte opnames uit Click Joints, slot uit eerder gekeurde video. | feit | hoog | harde regel 5 |
+| B3 | Overlap met video 1 in de eerste seconden is weg; video 1 en 4 delen nog het kogel-en-kom-beeld en het proefje later in de video. | feit | hoog | vraag 8 |
+
+### Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Zou ik stoppen met scrollen: ja, waarschijnlijk. Een figuur in losse delen met felgroene gewrichten is meteen leesbaar als "bouwpakket", en de vraag erboven is kort. Beter dan de vorige opening. | - | - |
+| C2 | Armen liggen omgekeerd (A4). | In `delen_dicht` de armen 180 graden draaien zodat de kogels bij de schoudercommen liggen. | klein |
+| C3 | Onder de benen nog wat lege vloer (ongeveer het onderste zesde); de bovenkant is donker. Mag. | Camera iets lager of dichterbij, als de render toch opnieuw gaat. | klein |
+| C4 | Volgorde delen, dan heel, dan weer uit elkaar voelt even terug in de tijd, maar werkt als "zo zag hij eruit, zo gaat hij uit elkaar". | mag zo | - |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 8 | Schoon, scherp, grote kop, eigen beeld dat het onderwerp toont; zelfde lat als @obloid.app ("Why holes print undersized"): het eerste beeld laat het onderwerp zelf zien. Eenvoudige vormen, en de omgekeerde armen houden het op 8. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 8 | Als printer van figuren blijf ik hangen bij "one piece or in parts" met het antwoord al in beeld; ook wie video 1 zag, ziet nu iets nieuws. |
+| Zou Thijs er trots op zijn? | 8 | De Moet is echt opgelost met nieuw beeld in plaats van hergebruik; drie tipvideo's naast elkaar ogen als één reeks. |
+
+Geen cijfer onder 8: **Akkoord: ja**.
+
+### Moet (blokkeert akkoord)
+Geen. Moet 1 van de tweede keurder is opgelost.
+
+### Kan (mag later)
+1. Armen in de render `delen_dicht` omdraaien, kogel bij de schouder (A4, C2). Klein; doen als de video toch opnieuw gerenderd wordt.
+2. Kan 2 en 3 van keurder 2 blijven staan (snij-opname bij "natural place to split"; video 4 niet direct na video 1 op hetzelfde kanaal).
+
+Voorwaarden die blijven staan (geen keuring): bestand committen en raw-url 200 na push, voor TikTok de Regisseur (#704), Daan 8+ en het besluit van de hoofdchat over de stopregel van 14 dec.

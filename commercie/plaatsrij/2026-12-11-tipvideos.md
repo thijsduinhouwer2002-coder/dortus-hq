@@ -1,4 +1,4 @@
-STATUS: GEKEURD video 1, 2, 3 en 5 (aparte keurder aaeabf9, keuring en nakeuring in `commercie/plaatsrij/keuring-2026-12-11-tipvideos.md`). Video 4: nakeuring nee op het eerste beeld; na de nakeuring hersteld (opent nu op de echte opname van kogel en kom, pop als tweede beeld), wacht op een keuring door een andere keurder of de hoofdchat. YouTube Shorts plaatst de hoofdchat in YouTube Studio. TikTok plant Roep via Metricool, na de vaste TikTok-keuring uit `marketing/REGELS.md` (Regisseur #704 op de haak, Daan 8+) en het besluit van de hoofdchat over de stopregel van 14 dec. Instagram en X: nee.
+STATUS: GEKEURD alle vijf. Video 1, 2, 3 en 5: aparte keurder aaeabf9 (keuring en nakeuring); video 4: derde aparte keurder ja na herstel (alles in `commercie/plaatsrij/keuring-2026-12-11-tipvideos.md`). YouTube Shorts: de hoofdchat plaatst, 1 per dag om 16:00 vanaf za 12 dec (akkoord hoofdchat 11 dec). TikTok: status "wacht op besluit Thijs" (stopregel vanaf 14 dec in `marketing/REGELS.md`; de hoofdchat legt het Thijs voor). Instagram en X: nee.
 
 # Vijf tipvideo's: gewrichten en figuren printen
 
@@ -104,7 +104,7 @@ Why does your figure's knee flop sideways? A ball joint turns every way. A knee 
 
 ## Video 4: One piece or in parts?
 - **Bestand:** `marketing/wachtrij/2026-12-21-tiktok-tip4-delen-geluid.mp4` (17,7 s)
-- **Beeld:** 0 s kogel en kom op de naad (gratis, echte opname); 3 s render: pop uit vormen gaat op de naden uit elkaar (de groene gewrichten blijven aan de delen) en de delen komen plat op het bed; 7,2 s proefje (gratis); 12,6 s slot.
+- **Beeld:** 0 s render: de pop al in delen op het bed, van schuin boven, groene kogels aan de gewrichtseinden, delen vullen het beeld; 3 s render: de hele pop gaat op de naden uit elkaar; 7,2 s kogel en kom op de naad (gratis, echte opname); 10,5 s proefje (gratis); 12,6 s slot.
 - **Stem:**
 ```
 Print a figure in one piece, or in parts? Prusa says splitting a model into parts lets you lay each part the best way on the bed, so it looks better and holds up better. And the joints are the natural place to split. Click Joints places them for you in Blender. Free in Get Extensions.
@@ -149,8 +149,8 @@ Where does a printed figure break? Between the layers. A thin arm printed standi
 ```
 
 ## Plan (1 per dag per kanaal)
-- **YouTube Shorts (hoofdchat, YouTube Studio):** za 12 dec tot wo 16 dec, video 1 tot 5 op volgorde, 17:00 NL (vaste Short-tijd het dichtst bij 16:00, het beste uur volgens Metricool voor ons kanaal, `2026-12-10-social-film.md`). Altered content: Yes. Niet voor kinderen. Als gerelateerde video de nieuwste lange Pro-video (REGELS).
-- **TikTok (Roep, Metricool):** 12 dec 10:00 en 13 tot 17 dec 18:00 zijn al bezet (`marketing/wachtrij/`, `commercie/geplaatst.md`; hooguit 1 per dag). Daarom vr 18 dec tot di 22 dec, 18:00 NL, video 1 tot 5. Voorstel aan de hoofdchat: de opdracht zegt dat tips de productdemo's vervangen; wil de hoofdchat sneller, dan kan zij de Pro-knie-haken van 15, 16 en 17 dec (`tiktok-hook-*-pro-knie*`) laten vervangen door tip 1 tot 3. Dat beslist de hoofdchat, niet ik. Quotum Metricool (20 per maand voor het merk) telt Roep.
+- **YouTube Shorts (hoofdchat, YouTube Studio, @Dortusapps):** 1 per dag om 16:00 NL (beste uur volgens Metricool, `2026-12-10-social-film.md`; akkoord hoofdchat 11 dec): za 12 dec video 1, zo 13 dec video 2, ma 14 dec video 3, di 15 dec video 5, wo 16 dec video 4 (als die dan gekeurd is; zo staat 4 ook niet direct na 1, Kan van de tweede keurder). Altered content: Yes. Niet voor kinderen. Als gerelateerde video de nieuwste lange Pro-video (REGELS).
+- **TikTok (Roep, Metricool): wacht op besluit Thijs** (stopregel vanaf 14 dec). Kaarten staan klaar. Als Thijs ja zegt: 12 dec 10:00 en 13 tot 17 dec 18:00 zijn al bezet (`marketing/wachtrij/`, `commercie/geplaatst.md`; hooguit 1 per dag). Daarom vr 18 dec tot di 22 dec, 18:00 NL, video 1 tot 5. Voorstel aan de hoofdchat: de opdracht zegt dat tips de productdemo's vervangen; wil de hoofdchat sneller, dan kan zij de Pro-knie-haken van 15, 16 en 17 dec (`tiktok-hook-*-pro-knie*`) laten vervangen door tip 1 tot 3. Dat beslist de hoofdchat, niet ik. Quotum Metricool (20 per maand voor het merk) telt Roep.
 - **Meten:** YouTube: bezoek op `/yt` met `utm_source=yt-tip1` tot `yt-tip5` (Amami), weergaven in de RSS. TikTok: de link is daar niet klikbaar; bezoek op `/tt` per plaatsdag, doel in de wachtrijkaart met `utm_source=tiktok-tip1` tot `tiktok-tip5`. Verkoop: Gumroad.
 
 ## Gekeken (skill kijken, 11 dec, met Read)
@@ -169,3 +169,4 @@ Beelden: `commercie/plaatsrij/beelden/2026-12-11-tipvideos/eerste-beelden.png` (
 5. Video 5: de staaf breekt nu één keer (op 7,2 s, bij de zin over staand printen), met een langzame inzoom ervoor; vullicht van voren, zodat beide helften gelijk belicht zijn.
 Kan overgenomen: titels met het antwoord bij video 1 en 5. Niet gedaan: "Usually between the layers" (de volgende zin zegt "can snap").
 6. Video 4 na de nakeuring (Moet eerste beeld): opent nu op de echte opname van kogel en kom (0 tot 3 s), daarna de pop vanaf 0,8 s van de render (al met groene gewrichten, groter in beeld), dan het proefje. Nog niet opnieuw gekeurd.
+7. Video 4 na de keuring van de tweede keurder (Moet: eigen eerste beeld op het onderwerp): nieuwe render `delen_dicht` (renders.py), de pop al in delen op het bed met groene kogels, delen vullen het beeld; daarna de pop die uit elkaar gaat, kogel en kom, kort het proefje. Niet meer de opening van video 1. geluid_check GOED (-15,4 dB, piek -1,4).
