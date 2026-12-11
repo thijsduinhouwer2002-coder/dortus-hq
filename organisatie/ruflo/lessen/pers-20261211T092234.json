@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pers-20261211T092234",
+   "namespace": "dortus",
+   "value": "Perskit: kijk voor feiten eerst naar de nieuwste site-commit op origin/main; die kan claims net aangescherpt hebben (VRChat, teststrip)",
+   "tags": [
+    "pers"
+   ],
+   "createdAt": 1796980954972,
+   "updatedAt": 1796980954972
+  }
+ ]
+}
