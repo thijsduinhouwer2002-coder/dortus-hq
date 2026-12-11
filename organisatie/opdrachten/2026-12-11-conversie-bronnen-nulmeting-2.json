@@ -1,1 +1,11 @@
-{"workflow": "bronnen.yml", "invoer": {}, "van": "conversie", "waarom": "nulmeting opnieuw na weergavefix andere bronnen en events"}
+{
+  "workflow": "bronnen.yml",
+  "invoer": {},
+  "van": "conversie",
+  "waarom": "nulmeting opnieuw na weergavefix andere bronnen en events",
+  "uitslag": {
+    "run_id": 48755087661,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48755087661",
+    "gestart": "2026-12-11T09:32:45Z"
+  }
+}
