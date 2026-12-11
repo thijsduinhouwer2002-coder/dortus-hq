@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder-agent a6ff020, `commercie/plaatsrij/keuring-2026-12-11-pro-demo-winkels.md`, akkoord ja zonder moet-punten; kan 1, 2, 4, 5 verwerkt, kan 3 niet: onderwerp blijft overal "Pro demo" zoals de hoofdchat vroeg). Klaar om te plaatsen door de hoofdchat.
+STATUS: GEKEURD; GEPLAATST 11 dec ±10:45: BOOTH 9296907 (5884 tekens in het veld, curl op de pagina ziet 無料デモ) en Superhive (Product Page saved; curl ziet de alinea, mailadres zichtbaar in de browser).
 
 # Pro demo op Superhive en BOOTH (hoofdchat 11 dec)
 

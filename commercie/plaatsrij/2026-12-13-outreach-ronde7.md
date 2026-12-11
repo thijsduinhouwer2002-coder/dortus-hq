@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-13-outreach-ronde7.md). Niets verstuurd. Voor zo 13 dec of later: 5 nieuwe makers (3 BOOTH Japans, 2 Engels).
+STATUS: GEKEURD, INGEPLAND (BOOTH 1-3 op 14 dec 02:07 NL wegens max 3 BOOTH per dag; Renato 13 dec 15:07, Johnny Rampant 13 dec 21:07) (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-13-outreach-ronde7.md). Niets verstuurd. Voor zo 13 dec of later: 5 nieuwe makers (3 BOOTH Japans, 2 Engels).
 
 # Click Joints: outreach ronde 7 (tabletop, eigen OC en VRoid op BOOTH)
 
