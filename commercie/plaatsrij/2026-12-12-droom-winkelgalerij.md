@@ -1,6 +1,6 @@
 # Droomvideo in de winkelgalerij (Click Joints Pro), 12 dec
 
-STATUS: DEELS GEPLAATST 11 dec: Gumroad cover 1 droombeeld, cover 3 droom-MOV, techniek weg; itch cover plus screenshots (droom-GIF klein, loop-GIF, droombeeld), techniek weg. Open: BOOTH (beeld 1 vierkant-ja, ja-GIF, 3 tot 7 weg), Superhive 2x1 plus opruimen, YouTube-embeds. Was: GEKEURD 8/9/8
+STATUS: DEELS GEPLAATST 11 dec: Gumroad (cover 1 droombeeld, 3 droom-MOV, techniek weg), itch (cover, droom-GIF klein, techniek weg), BOOTH (beeld 1 vierkant-ja, droom-GIF ja, 3 tot 7 weg). Open: Superhive 2x1 plus opruimen, YouTube-embeds. Was: GEKEURD 8/9/8
 
 Masterplan stap 1: de droom in de winkels zelf. Zelfde verhaal en tekst als de Short (uit4 / uit4_ja), nu liggend 16:9, figuur groter en rechts, tekst links, label "Render" (JA "レンダー") linksonder. Eigen render (Blender, Cycles, 1920x1080), eigen muziek, gratis VRoid-voorbeeldavatar (CC0). Geen AI-beelden.
 
