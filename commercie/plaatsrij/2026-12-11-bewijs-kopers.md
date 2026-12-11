@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-11-bewijs-kopers.md, nakeuring akkoord). dortus.com-blok #your-prints LIVE 11 dec (site 24aa706, curl GEZIEN). Rest: hoofdchat verstuurt en plaatst.
+STATUS: GEKEURD (keuring-2026-12-11-bewijs-kopers.md, nakeuring akkoord). dortus.com-blok #your-prints LIVE 11 dec (site 24aa706, curl GEZIEN). Rest: hoofdchat verstuurt en plaatst. Fotoregel GEPLAATST door hoofdchat 11 dec op itch click-joints (curl GEZIEN) en Gumroad click-joints-free Content-tab ("Changes saved"). G3 ingepland 11 dec 15:52 (VS-middag). S1/S2 via Superhive volgt.
 
 # Bewijs: review- en fotovraag aan kopers en gratis gebruikers (11 dec 2026)
 
