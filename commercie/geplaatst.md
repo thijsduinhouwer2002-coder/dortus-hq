@@ -526,3 +526,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 09:51 hoofdchat: fotovraag gratis gebruikers live op itch click-joints (curl GEZIEN) en Gumroad click-joints-free downloadpagina (bewijs-kopers, gekeurd). Nulmeting Bewijs: 0 beoordelingen Gumroad Pro en Superhive, 0 printfoto's (conversie, GEZIEN).
 - 11 dec 09:53 hoofdchat: reviewvraag Superhive-kopers S1/S2 overgeslagen: Email Customers voor Click Joints Pro bereikt 0 klanten (geen toestemming), niets verstuurd (GEZIEN).
 - vr 11 dec 09:55 dortus.com/click-joints/docs: hoogte aflezen aan de mesh (site d98c57b), vindbaarheids-agent
+- 11 dec 10:03 hoofdchat: twijfelblok 'Will it work on my character?' op Superhive (vervangt Pro-demo-alinea), itch Pro en Gumroad Pro (gekeurd, utm *-twijfel, curl GEZIEN). BOOTH later apart.

@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-11-twijfelblok.md, akkoord; nakeuring Mixamo-zin akkoord). dortus.com-blok #will-it-work LIVE 11 dec (site f46f745, curl GEZIEN). Winkels: hoofdchat plaatst, met de nieuwe Mixamo-zin.
+STATUS: GEKEURD (keuring-2026-12-11-twijfelblok.md, akkoord; nakeuring Mixamo-zin akkoord). dortus.com-blok #will-it-work LIVE 11 dec (site f46f745, curl GEZIEN). Winkels: hoofdchat plaatst, met de nieuwe Mixamo-zin. Winkels GEPLAATST door hoofdchat 11 dec: Superhive (vervangt Pro-demo-alinea), itch Pro en Gumroad Pro (met 14 dagen geld terug), curl GEZIEN. BOOTH later.
 
 # "Will it work on my character?": twijfelblok voor Pro (11 dec 2026)
 
