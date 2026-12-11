@@ -23,9 +23,9 @@ jobs:
           d=$(mktemp -d)
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python "$GITHUB_WORKSPACE/.github/cj-debug/kopie42.py" -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj "$PWD/e2e" > /tmp/dbg.log 2>&1 || true
-          grep -a "\[dbg\]\|\[cj-rig\]\|^Error\|^Warning\|^Info\|Traceback\|Error:" /tmp/dbg.log | cut -c1-600 > "$GITHUB_WORKSPACE/dbg-${{ matrix.blender }}.txt" || true
-          tail -30 /tmp/dbg.log >> "$GITHUB_WORKSPACE/dbg-${{ matrix.blender }}.txt"
+          grep -a "\[dbg\]\|\[cj-rig\]\|^Error\|^Warning\|^Info\|Traceback\|Error:" /tmp/dbg.log | cut -c1-600 > "$GITHUB_WORKSPACE/dbg-${{ matrix.blender }}-${{ github.run_id }}.txt" || true
+          tail -30 /tmp/dbg.log >> "$GITHUB_WORKSPACE/dbg-${{ matrix.blender }}-${{ github.run_id }}.txt"
       - run: |
           git config user.name "dbg"; git config user.email "dbg"
-          f="dbg-${{ matrix.blender }}.txt"; git add -f "$f"; git commit -qm "dbg $f"
+          f="dbg-${{ matrix.blender }}-${{ github.run_id }}.txt"; git add -f "$f"; git commit -qm "dbg $f"
           for i in 1 2 3 4 5; do git pull -q --rebase origin claude/blender-1222-ci2 && git push -q origin HEAD:claude/blender-1222-ci2 && break; sleep 5; done
