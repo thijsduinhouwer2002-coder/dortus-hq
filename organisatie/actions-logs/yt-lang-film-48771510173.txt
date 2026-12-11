@@ -1,0 +1,55 @@
+# gemaakt: 2026-12-11T12:19:03Z
+# workflow: YouTube lang: VRoid avatar naar figuur, gratis + Pro (yt-lang) (.github/workflows/yt-lang-film.yml)
+# run: 48771510173 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48771510173
+# commit: 86d170b9 tak main gestart door push
+# mislukte stappen: film: Controles (ffprobe, geluid, whisper, vangnet)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== film / Controles (ffprobe, geluid, whisper, vangnet) (laatste 46 van 46 regels) =====
+##[group]Run cd /tmp/klaar; ok=0
+cd /tmp/klaar; ok=0
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 yt-lang.mp4 | tee ffprobe.txt
+ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 yt-lang.mp4 | sort -n | awk 'NR>1{d=$1-p; if (d<0.030||d>0.037) b++} {p=$1} END{print "tijdstempels buiten 1/30 s:", b+0}' | tee -a ffprobe.txt
+grep -q "tijdstempels buiten 1/30 s: 0" ffprobe.txt || ok=1
+python3 $GITHUB_WORKSPACE/organisatie/controle/geluid_check.py yt-lang.mp4 | tee geluid_check.txt
+grep -q "FOUT" geluid_check.txt && ok=1
+python3 $GITHUB_WORKSPACE/$MAP/monteer_lang.py --controle yt-lang.mp4 /tmp/tijden > synchroon.txt 2> synchroon-uitleg.txt || ok=1; cat synchroon.txt synchroon-uitleg.txt
+# vangnet: alleen 'bones poging 0' mag (eerste klik klapt Bones & Skin niet open, de tweede echte klik wel)
+python3 - <<'PY' | tee vangnet.txt || ok=1
+import json, sys
+f = json.load(open("film.json"))
+rest = [v for v in f.get("vangnet", []) if v != "bones poging 0"]
+print("vangnet:", f.get("vangnet"), " laat:", f.get("laat"), " metingen:", json.dumps(f.get("metingen"), ensure_ascii=False)[:1500])
+sys.exit(1 if rest or f.get("laat") else 0)
+PY
+exit $ok
+shell: /usr/bin/bash -e {0}
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  MAP: commercie/filmpjes/yt-lang
+  OPN: /tmp/opname
+  VROID: /home/maker/Documents/VRoid
+  AVATAR_ZIP: https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+width=1920
+height=1080
+r_frame_rate=30/1
+avg_frame_rate=30/1
+nb_frames=10136
+duration=337.867000
+tijdstempels buiten 1/30 s: 0
+GOED: yt-lang.mp4: gemiddeld -16.4 dB, piek -1.3 dB
+{"zinnen": 51, "gemeten": 51, "buiten_0_3": 1, "grootste": 1.3, "per_zin": [[1, 0.04], [2, 0.03], [3, 0.08], [4, 0.05], [5, 0.06], [6, 0.05], [7, 0.03], [8, 0.05], [9, 0.04], [10, 0.08], [11, 0.04], [12, 0.04], [13, 0.06], [14, 0.03], [15, 0.06], [16, 0.03], [17, 0.03], [18, 0.05], [19, 0.03], [20, 0.02], [21, 0.03], [22, 0.04], [23, 0.03], [24, -1.3], [25, 0.06], [26, 0.09], [27, 0.05], [28, 0.05], [29, 0.03], [30, 0.04], [31, 0.09], [32, 0.05], [33, 0.05], [34, 0.04], [35, 0.08], [36, 0.02], [37, 0.08], [38, 0.04], [39, 0.03], [40, 0.03], [41, 0.05], [42, 0.05], [43, 0.03], [44, 0.04], [45, 0.02], [46, 0.04], [47, 0.02], [48, 0.04], [49, 0.08], [50, 0.04], [51, 0.02]]}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"zin": 24, "begin": 140.281, "woord_nr": 0, "woord_t": 139.3, "rond_begin": [["centimeters", 138.24], ["tall", 138.72], ["press", 139.3], ["in", 140.46], ["again", 140.72], ["and", 141.06], ["open", 141.5]]}
+vangnet: ['bones poging 0']  laat: [['zin 8+0.1', 1.56], ['zin 8+1.3', 0.96]]  metingen: {"gratis_weergave": [74, 96, 1502, 880], "gratis_sample": "Sample character", "gratis_knie_punt": [585, 710], "gratis_cursor": [-9.85, -7.33, 27.36], "gratis_gratis_delen": [["Sample character_A", "groen"], ["Sample character_B", "groen"]], "weergave": [74, 96, 1502, 880], "bones_poging": 1, "bone_dir": [1702, 537], "bone_dir_rig": "OCTAHEDRAL", "body_m": 1.598, "fittest_nieuw": 10, "strook_ocr": [1682, 153], "strook_gekozen": 0, "kies_punt": {"Body": [644, 451]}, "gesloten": ["Body_gesloten"], "gewrichten": ["Left elbow · Hinge · 0–135° · preset", "Right elbow · Hinge · 0–135° · preset", "Left knee · Hinge · 0–135° · preset", "Right knee · Hinge · 0–135° · preset", "Left shoulder · Ball · ±20° · preset", "Right shoulder · Ball · ±20° · preset", "Left hip · Hinge · 0–60° · preset", "Right hip · Hinge · 0–60° · preset"], "lijst_tikken": 12, "lijst_labels": [1263, 734], "knie_stop": 135.0, "onderbeen_punt": [667, 552], "bend_kandidaten": [[1394, 852], [1278, 877]], "bend_ocr": [1278, 877], "bend_ui": [1214, 96, 362, 880], "bend_spoor": [0.0, 0.0, 0.0, 1.6, 3.2, 4.7, 6.3, 7.9, 9.5, 11.1, 12.6, 14.2, 15.8, 17.4, 18.9, 20.5, 22.1, 23.7, 25.3, 26.8, 28.4, 30.0, 31.6, 33.2, 34.7, 36.3, 37.9, 39.5, 41.1, 42.6, 44.2, 45.8, 47.4, 48.9, 50.5, 52.1, 53.7, 55.3, 56.8, 58.4, 60.0, 61.6, 63.2, 64.7, 66.3, 67.9, 69.5, 71.1, 72.6, 74.2, 75.8, 77.4, 78.9, 80.5, 82.1, 83.7, 85.3, 86.8, 88.4, 90.0, 91.6, 93.2, 94.7, 96.3, 97.9, 99.5, 101.1, 102.6, 104.2, 105.8, 107.4, 108.9, 110.5, 112.1, 113.7,
+##[error]Process completed with exit code 1.
