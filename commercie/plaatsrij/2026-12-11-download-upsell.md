@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder-agent a30a07b, `commercie/plaatsrij/keuring-2026-12-11-download-upsell.md`, akkoord ja zonder moet-punten; kan 1 tot 5 verwerkt). Klaar om te plaatsen door de hoofdchat.
+STATUS: GEKEURD; GEPLAATST 11 dec ±09:30 op Gumroad click-joints-free (beide "Changes saved" GEZIEN; achter inloggen, dus geen curl). Bon: max 500 tekens, dus bedankje plus reviewvraag plus regel 1 (496); Pro-demo-zin niet in de bon. Content-tab: regel 1 en 2 boven de zip, links volledig. itch: geen veld, niets veranderd.
 
 # Pro laten zien op het moment van de gratis download (experiment hoofdchat 11 dec)
 
