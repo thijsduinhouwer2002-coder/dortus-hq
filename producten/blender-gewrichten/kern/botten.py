@@ -39,8 +39,8 @@ def snipper_tekst(n):
     """Melding voor de koper als Make watertight losse snippers wegliet (Daan #921 kan); leeg bij 0."""
     if n <= 0:
         return ""
-    return (f"{n} loose bit{'s' if n > 1 else ''} thinner than the voxel left out (a thin skirt or frill: "
-            "give it thickness or lower the voxel to keep it)")
+    return (f"{n} loose bit{'s' if n > 1 else ''} thinner than the voxel left out (thin hair strands, a skirt or "
+            "frill; to keep them, give them thickness or use a smaller Voxel when you click Make watertight)")
 
 
 def kant_en_kern(botnaam):

@@ -62,7 +62,9 @@ class CLICK_JOINTS_OT_exporteer(bpy.types.Operator):
                 o.select_set(o in gekozen)
         context.view_layer.objects.active = actief
         context.scene["cj_laatste_export"] = geschreven
-        self.report({"INFO"}, f"{len(geschreven)} {formaat} files in {map_}")
+        waar = "" if bpy.data.filepath or context.scene.click_joints.exportmap else \
+            " (temporary folder: save your .blend and export again to get them next to it)"
+        self.report({"INFO"}, f"{len(geschreven)} {formaat} files in {map_}{waar}")  # reis nieuwe koper 11 dec
         return {"FINISHED"}
 
     @staticmethod
