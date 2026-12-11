@@ -39,6 +39,7 @@ BRONNEN = {
     "social-gif": ("TikTok en YouTube Shorts, staande film", "dortus.com/yt en /tt, dan Gumroad Pro", None, True),
     "outreach-mail": ("reply-first mails", "Gumroad Pro", None, False),
     "reddit-blender-film": ("r/blender, film gratis tegen Pro", "dortus.com/click-joints, dan Gumroad Pro", None, True),
+    "pro-demo": ("antwoord op een Pro demo-mail (sinds 11 dec)", "Gumroad Pro", None, False),
 }
 CSV = os.path.join(HIER, "bronnen.csv")
 MD = os.path.join(HIER, "bronnen.md")
