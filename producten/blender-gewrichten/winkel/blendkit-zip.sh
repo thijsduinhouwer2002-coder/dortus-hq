@@ -7,14 +7,14 @@
 # De gratis-uit-stap van #114 blijft werken: Pro zoekt modules die op .click_joints eindigen en dat is de gratis.
 #
 #   bash blendkit-zip.sh <uit.zip>
-#     bouwt Pro 1.2.22 uit de commit van plak-1.2.22.md (11 dec, of CJ_COMMIT; daarvoor 1.2.21 uit f397134c, 1.2.20 uit d9e0a114, 1.2.19 uit 466f4585, 1.2.18 uit 960392af, 1.2.17 uit 413aedc7 en 1.2.12 uit 06d47adf) (eerst GELIJK aan de geteste zip), zet id = "click_joints_pro",
+#     bouwt Pro 1.2.23 uit de commit van plak-1.2.23.md (11 dec, of CJ_COMMIT; daarvoor 1.2.22 uit de commit van plak-1.2.22.md, 1.2.21 uit f397134c, 1.2.20 uit d9e0a114, 1.2.19 uit 466f4585, 1.2.18 uit 960392af, 1.2.17 uit 413aedc7 en 1.2.12 uit 06d47adf) (eerst GELIJK aan de geteste zip), zet id = "click_joints_pro",
 #     pakt opnieuw in en eindigt met GELIJK (exit 0) of FOUT (exit 1) tegen de vaste inhoud-hash hieronder.
 set -euo pipefail
 
-COMMIT="${CJ_COMMIT:-$(git -C "$(dirname "$0")" log -1 --format=%H -- plak-1.2.22.md)}"
-VERSIE=1.2.22
-PRO_HASH=de821d83e720bdbf0be610dc86f5cd117ac53fb00aef212eb23fac70d19c4c6b       # gewone Pro-zip (Gumroad, Superhive)
-BLENDKIT_HASH=d1059a69b529116484f0c8d259dcb1d7d49c6fb824f727ddda384913fb71c4ce  # zelfde 63 bestanden, alleen het id anders
+COMMIT="${CJ_COMMIT:-$(git -C "$(dirname "$0")" log -1 --format=%H -- plak-1.2.23.md)}"
+VERSIE=1.2.23
+PRO_HASH=142afc4de87faad5dcaafe49f8bd4fff083a917493459b1b989b268abfd7bf7c       # gewone Pro-zip (Gumroad, Superhive)
+BLENDKIT_HASH=c39e73728d16356058dde5b12028d49b3f5f74730b9cc60f73d63a229df7808e  # zelfde 63 bestanden, alleen het id anders
 
 uit="$(realpath -m "${1:?gebruik: blendkit-zip.sh <uit.zip>}")"
 hier="$(cd "$(dirname "$0")" && pwd)"

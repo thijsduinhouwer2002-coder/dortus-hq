@@ -10,6 +10,7 @@ Elk deel krijgt een lijst `cj_gewrichten` (JSON) met alle gewrichten aan zijn ka
 naam, soort, graden en herkomst ("preset" nu, "from rig" in stap 2). Het paneel toont die lijst per figuur.
 """
 import json
+import math
 
 import bpy
 from bpy.props import EnumProperty
@@ -211,6 +212,22 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     return True, f"{naam}: {SOORT_TEKST[soort_echt].lower()}, {bereik_tekst(soort_echt, g)}.{noot}", nieuw
 
 
+def kogel_te_klein_tight(context, delen):
+    """1.2.23: melding als de knop een kogel met Tight plaatste die te klein is voor het lid (diameter onder
+    rig.KOGEL_MIN_DEEL keer de breedte bij de snede), anders None. Een kleine kogel met Good fit blijft staan."""
+    from ..eigenschappen import eenheid_per_mm
+    from .rig import KOGEL_MIN_DEEL, kogel_te_klein
+    u = eenheid_per_mm(context.scene)
+    kogel = [d for d in delen or [] if d.get("cj_deel") in ("A", "B") and d.get("cj_soort", "KOGEL") == "KOGEL"]
+    if not kogel or kogel[0].get("cj_passing") == "groen" or not kogel_te_klein(kogel, u):
+        return None
+    d_mm = 2 * float(kogel[0].get("cj_kogel_r", 0.0)) / u
+    b_mm = float(kogel[0].get("cj_breedte_mm", 0.0))
+    nodig = math.ceil(KOGEL_MIN_DEEL * b_mm)  # naar boven: de genoemde maat is zelf niet te klein (keuring K1)
+    return (f"Not placed: only a {d_mm:.1f} mm ball fits here, too small for this {b_mm:.0f} mm thick part "
+            f"(at least {nodig} mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)")
+
+
 class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
     bl_idname = "click_joints.plaats_preset"
     bl_label = "Place figure joint"
@@ -225,11 +242,23 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
 
     def execute(self, context):
         from . import kogel_huid
+        bron = context.active_object
+        voor = {o.name for o in bpy.data.objects}
         kogel_huid.PRESET[0] = True  # 1.2.11, issue 419: alleen de knop, niet Figure from rig of Place joint
         try:
             ok, melding, _delen = plaats_gewricht(context, self.deel)
         finally:
             kogel_huid.PRESET[0] = False
+        if ok:
+            te_klein = kogel_te_klein_tight(context, _delen)
+            if te_klein:
+                # 1.2.23 (MakeHuman-koper 11 dec): de knop plaatste een kogel van 2 mm in een nek van 20 mm met alleen
+                # "Tight". Figure from rig weigert dat al (rig.kogel_te_klein); hier ook, als de passing niet groen is.
+                from .rig import draai_terug
+                draai_terug(context, bron, voor)
+                bron.select_set(True)  # keuring 1.2.23 M1: anders geen actief object en alle knoppen grijs
+                context.view_layer.objects.active = bron
+                ok, melding = False, te_klein
         if not ok:
             if melding:
                 self.report({"ERROR"}, melding)
