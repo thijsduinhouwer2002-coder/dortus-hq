@@ -83,3 +83,14 @@ Nieuw: plek 2 = droom-16x9-ja.gif (plek 1 als Daan ja zegt), plek 4 = eerste-16x
 ## Keuring
 Aparte keurder, 11 dec: 1 droom en verhaal 8, 2 eerlijk en regels 9, 3 klaar om te plaatsen 8. MOET: niets. Akkoord ja.
 KAN (niet gedaan): bij 4,5 tot 5,5 s ("Say hi.") vallen de schoenen net onder de rand, zoals in de gekeurde Short; de GIF's missen de eindkaart; in eerste-16x9 en de itch-cover raken de zolen de onderrand; een eerste beeld met de gewrichtsbolletjes kan de eerste indruk sterker maken (idee voor Daan en de blinde test). Gumroad-advies hierboven is na de keuring letterlijk overgenomen.
+
+## Hoofdbeelden (blinde test plus Daan, 11 dec 18:50)
+Blinde test (Gemini, 2 rondes, 3 concurrenten; Mistral 402, deed niet mee): alle kandidaten GESLAAGD met plek 1,0 tot 1,5, dus geen onderscheid. Uitslagen: organisatie/blindtest/uitslag/click-joints-pro-gumroad-droom-hoofdbeeld-2026-12-11-1833.md, -itch-droom-cover-2026-12-11-1840.md, -booth-droom-hoofdbeeld-2026-12-11-1827.md. Daan besliste (A droom in pose, B figuur in delen met bolletjes, huidig):
+
+| Winkel | Cijfers A / B / huidig | Akkoord Daan: bestand | Plek |
+|---|---|---|---|
+| Gumroad Pro | 8 / 4 / 6 | marketing/wachtrij/2026-12-12-eerste-16x9-en-1920x1080.jpg | cover 1; loop-GIF naar plek 2 |
+| itch Pro | 8 / 4 / 6 | marketing/wachtrij/2026-12-12-eerste-itch-cover-en-630x500.jpg | cover (vervangt "Rig in. Joints out.") |
+| BOOTH Pro 9296907 | 8 / 4 / 7 | marketing/wachtrij/2026-12-12-eerste-vierkant-ja-1200x1200.jpg | beeld 1; huidig beeld 1 naar beeld 2 |
+
+B (bolletjes) nergens live: uitvergroot zijn de dijen half doorzichtig en houden de onderbenen op zonder voeten. Daan vroeg te bevestigen dat de avatar de CC0-sample is: ja, VRoid AvatarSample_D (CC0), zelfde render als de gekeurde Short. KAN: itch-cover figuur raakt rechts de rand, schoenen net afgesneden; de oude itch-cover heeft geen label Render, dus niet elders hergebruiken.
