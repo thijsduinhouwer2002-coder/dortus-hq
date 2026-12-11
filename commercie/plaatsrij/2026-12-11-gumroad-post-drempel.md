@@ -1,0 +1,1 @@
+Gumroad-post (Emails) aan klanten van click-joints-free pas na $100 verdiend na kosten plus een uitbetaling (Gumroad-help 169-how-to-send-an-update, curl 11 dec); publiek nu 1 ontvanger (hoofdchat 10 dec 22:25). Tot dan niet klaarzetten.
