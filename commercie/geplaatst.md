@@ -532,3 +532,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 10:17 hoofdchat: eerlijkheidsronde winkels: BOOTH gratis biedt nu click_joints_direct-0.1.9 (0.1.4 uitgevinkt), Superhive Lite-tekst 0.1.9, schaalstap via Dimensions Z van de mesh op Superhive, itch en Gumroad Pro (curl GEZIEN).
 - 11 dec 10:25 hoofdchat: Real results: VRoid-uitslagbeeld (renders, 9 van 9) achteraan in Superhive-galerij en Gumroad Pro-covers; BOOTH twijfelblok 'Mixamo のリグを付けたテスト用フィギュア'. Hoofdbeelden onveranderd.
 - 11 dec 10:28 hoofdchat: eerlijkheid-2 A (VRChat-zin) en G (Mixamo-uitslag in twijfelblok) op Superhive, itch en Gumroad Pro; persmails ingepland 12 dec 02:37 (Japans) en 15:37 (Engels).
+- 11 dec 10:29 hoofdchat: BOOTH Pro 9296907 volledige nieuwe beschrijving (eerlijkheid-2 C en F, 5915 tekens).
