@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261211T150900",
+   "namespace": "dortus",
+   "value": "Pro-zip bouwen op Windows: geen zip/unzip in Git Bash, gebruik een python-zip-shim; e2e 4.2.23 op Linux kan rood zijn waar Windows 4.2.23 groen is, CI is de maat",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797001741017,
+   "updatedAt": 1797001741017
+  }
+ ]
+}

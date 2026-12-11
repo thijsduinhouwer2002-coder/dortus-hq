@@ -13,8 +13,8 @@ set -euo pipefail
 
 COMMIT="${CJ_COMMIT:-$(git -C "$(dirname "$0")" log -1 --format=%H -- plak-1.2.22.md)}"
 VERSIE=1.2.22
-PRO_HASH=7ba82287d979279252e14ef47dce0e4c249bb538f64a6d2e1f294a0531e2d7e9       # gewone Pro-zip (Gumroad, Superhive)
-BLENDKIT_HASH=d335ccf3c014ffde72981c7f0a111c99943ed5470472d529d01a7eddd9c18831  # zelfde 63 bestanden, alleen het id anders
+PRO_HASH=de821d83e720bdbf0be610dc86f5cd117ac53fb00aef212eb23fac70d19c4c6b       # gewone Pro-zip (Gumroad, Superhive)
+BLENDKIT_HASH=d1059a69b529116484f0c8d259dcb1d7d49c6fb824f727ddda384913fb71c4ce  # zelfde 63 bestanden, alleen het id anders
 
 uit="$(realpath -m "${1:?gebruik: blendkit-zip.sh <uit.zip>}")"
 hier="$(cd "$(dirname "$0")" && pwd)"

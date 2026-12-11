@@ -29,11 +29,26 @@ def _terug(context, bron, voor):
 
 
 def _kopie(context, bron):
-    """Dichte kopie zoals Make watertight (gesloten.py), actief en geselecteerd; None als dat niet lukt."""
+    """Dichte kopie zoals Make watertight (gesloten.py), actief en geselecteerd; None als dat niet lukt.
+
+    Met de Exact-solver (Blender 4.2) hooguit MAX_VLAKKEN_EXACT vlakken, net als de samengevoegde kopie in
+    dichte_kopie. GEZIEN 11 dec, CI 4.2.23 Linux (tak claude/blender-1222-ci2): de kopie van de MakeHuman-mens van
+    300 mm kreeg bij voxel 0,5 mm 293.294 vlakken; de vijfde snede (bron 205.641 vlakken) gaf deel A met 2.029 in
+    plaats van ±180.000 vertices (op Windows 4.2.23 wel goed), daarna alleen nog lege delen. Pakt de grovere kopie
+    slechter uit, dan telt de fijne mesh weer (met_dichte_kopie)."""
     from ..eigenschappen import eenheid_per_mm
-    from ..gesloten import dichte_kopie, rig_van
-    kopie, _fout = dichte_kopie(context, [bron], context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene),
-                                bron.name + "_gesloten")
+    from ..gesloten import MAX_VLAKKEN_EXACT, dichte_kopie, rig_van
+    from ..gewricht import solver_naam
+    voxel = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
+    kopie, _fout = dichte_kopie(context, [bron], voxel, bron.name + "_gesloten")
+    for _ in range(3):
+        if kopie is None or solver_naam() != "EXACT" or len(kopie.data.polygons) <= MAX_VLAKKEN_EXACT:
+            break
+        voxel *= (len(kopie.data.polygons) / MAX_VLAKKEN_EXACT) ** 0.5 * 1.05
+        me = kopie.data
+        bpy.data.objects.remove(kopie)
+        bpy.data.meshes.remove(me)
+        kopie, _fout = dichte_kopie(context, [bron], voxel, bron.name + "_gesloten")
     if kopie is None:
         return None
     rig = rig_van(bron)
@@ -67,7 +82,9 @@ def met_dichte_kopie(op, context):
         uit = op._uit_rig(context)
         if op._gelukt >= eerste:
             niveau, tekst = op._uitslag
-            op._uitslag = (niveau, tekst.replace(op._tekst, f"{op._tekst} {DICHT_TEKST}", 1))
+            # Direct achter het aantal, vóór een eventuele tweede zin (zoals "2 loose bits thinner than the voxel").
+            kop, punt, rest = op._tekst.partition(". ")
+            op._uitslag = (niveau, tekst.replace(op._tekst, f"{kop} {DICHT_TEKST}{punt}{rest}", 1))
             return uit
         print(f"[cj-rig] watertight copy gave {op._gelukt} joints, the fine mesh {eerste}: back to the fine mesh",
               flush=True)

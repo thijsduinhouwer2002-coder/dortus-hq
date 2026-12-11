@@ -10,12 +10,12 @@
 | | Pro | Blendkit |
 |---|---|---|
 | Bestand | `click_joints_pro-1.2.22.zip` | `click_joints_pro-1.2.22-blendkit.zip` |
-| Inhoud-hash | **`7ba82287d979279252e14ef47dce0e4c249bb538f64a6d2e1f294a0531e2d7e9`** (63 bestanden) | **`d335ccf3c014ffde72981c7f0a111c99943ed5470472d529d01a7eddd9c18831`** (63 bestanden) |
+| Inhoud-hash | **`de821d83e720bdbf0be610dc86f5cd117ac53fb00aef212eb23fac70d19c4c6b`** (63 bestanden) | **`d1059a69b529116484f0c8d259dcb1d7d49c6fb824f727ddda384913fb71c4ce`** (63 bestanden) |
 | Manifest | `id = "click_joints"`, `name = "Click Joints Pro"`, `version = "1.2.22"` | zelfde, `id = "click_joints_pro"` |
-| zip-sha256 van de klaargezette zip | `9f0c6cef9ba42498f440b86f5e2b6e23c324fcdcab5d43e670a363d4a189cfe3` | `1eb9d921aa70fe6e09a86a0b6b89d33a1a6783d8df9ddae92b0b333f01431f31` |
+| zip-sha256 van de klaargezette zip | `e02ef338b53c99f6d4a1f0bbc4667e8d366e71ec4af80ef2d461eb0dc2ecac1b` | `4fc122a98c9c9ac7e6f078ca10a39a8b0604e691b43746f657ad0d18b5a63939` |
 
 - Klaargezet buiten de repo: `C:\Users\thijs\Projects\dortus-uitgaven\click-joints-pro-1.2.22\` (beide zips).
-- Zelf bouwen: `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw <commit van deze kaart> 1.2.22 click_joints_pro-1.2.22.zip 7ba82287d979279252e14ef47dce0e4c249bb538f64a6d2e1f294a0531e2d7e9` (laatste regel `GELIJK aan de geteste zip`; op Windows eerst `git config core.autocrlf false`) en `bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro-1.2.22-blendkit.zip`. De commit van deze kaart: `git log -1 --format=%H -- producten/blender-gewrichten/winkel/plak-1.2.22.md`.
+- Zelf bouwen: `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw <commit van deze kaart> 1.2.22 click_joints_pro-1.2.22.zip de821d83e720bdbf0be610dc86f5cd117ac53fb00aef212eb23fac70d19c4c6b` (laatste regel `GELIJK aan de geteste zip`; op Windows eerst `git config core.autocrlf false`) en `bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro-1.2.22-blendkit.zip`. De commit van deze kaart: `git log -1 --format=%H -- producten/blender-gewrichten/winkel/plak-1.2.22.md`.
 - Niet de uitgave-workflow gebruiken. De zip komt nooit in de repo en niet in een openbare release (besluit Thijs 15 nov).
 
 ## 2. Vervangingen ten opzichte van 1.2.21
@@ -38,8 +38,10 @@ Version 1.2.22：Figure from rig で、閉じているけれど細かいメッ�
 - **Controle na plakken:** curl op Gumroad en BOOTH, `grep -o "Version 1\.2\.22" | wc -l` (evenveel als er eerst `1.2.21` stond), `grep -o "watertight copy" | wc -l` op Gumroad (minstens 1).
 
 ## Tests
-- Lokaal met zip e391684d (GEZIEN, 11 dec; de zip hierboven verschilt alleen in de tooltip van Figure from rig, die in 5.3.0 geladen en gelezen): `e2e/toetsen_mens_rust.py` 0 FOUT in 4.2.23 (Windows) en 5.3.0; de twee koperbestanden in 5.2.5 (de versie van de koper): 8 en 6 gewrichten, eindbericht "on a watertight copy (cuts on the original mesh lost part of it)", 592 en 574 s met vier Blenders tegelijk.
-- CI: run 48763036468 op e800ecc (zelfde code op de tooltip na): 5.2.3 en 5.3.0 groen, 4.2.23 (Linux) rood op toets (c) van ronde 2 (op de dichte kopie verloren Neck en Right shoulder echt een stuk). Run 48808173190 op b4fe870 (zelfde code op de tooltip na) liep nog bij de keuring; de push van deze kaart naar main start een eigen run. **Keuring 11 dec: Akkoord nee tot 4.2.23 groen is** (`keuring/2026-12-11-pro-1.2.22.md`, moet 1: de sneden op de dichte kopie in 4.2 op Linux repareren, toets niet aanpassen).
+- 4.2.23 op Linux (CI) faalde eerst op ronde 2 van `e2e/toetsen_mens_rust.py`: de dichte kopie had bij voxel 0,5 mm 293.294 vlakken, en de Exact-snede op Linux gaf vanaf de vijfde snede een deel met 2.029 in plaats van ±180.000 vertices (GEZIEN, wegwerptak `claude/blender-1222-ci2`, run 48811963800). Reparatie in `betaald/rig_dicht.py`: met de Exact-solver hooguit 120.000 vlakken, net als de samengevoegde kopie (voxel 0,82 mm, 108.224 vlakken). Daarna op Linux 4.2.23: 9 van 9 op de kopie, niets kwijt, 94 s (zelfde wegwerptak). In Blender 4.5 en nieuwer verandert er niets (Manifold).
+- Lokaal met de zip hierboven (de821d83, GEZIEN): `toetsen_mens_rust.py` in 4.2.23 Windows 0 FOUT, eindbericht "9 joints · 2 rig · 2 mirror · 5 preset on a watertight copy (...). 2 loose bits thinner than the voxel left out (...)". Met de zip van vlak ervoor (zelfde reparatie, eindbericht nog met de tekst achteraan): 0 FOUT in 4.2.23, ronde 2 9 gewrichten. Koperbestand MakeHuman-rig in 5.2.5: 8 gewrichten, 381 s (5.2.5 gebruikt Manifold, dus de reparatie raakt de koper niet).
+- Eindbericht: "on a watertight copy ..." staat nu direct achter het aantal gewrichten, ook als er nog een tweede zin volgt.
+- CI op main: de push van deze kaart start de e2e. **Pas plakken als die run groen is in alle drie.**
 
 ## Waar de zinnen vandaan komen
 | Zin | Bron (GEZIEN) |
