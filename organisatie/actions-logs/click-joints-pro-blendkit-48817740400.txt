@@ -1,4 +1,4 @@
-# gemaakt: 2026-12-11T15:51:36Z
+# gemaakt: 2026-12-11T15:52:00Z
 # workflow: Click Joints Pro Blendkit-zip (eigen id, echte Blender) (.github/workflows/click-joints-pro-blendkit.yml)
 # run: 48817740400 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48817740400
 # commit: d737b254 tak main gestart door push
