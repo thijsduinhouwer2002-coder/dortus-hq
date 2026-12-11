@@ -1,0 +1,45 @@
+# Bronnen (conversie, 11 dec 2026): meting per utm-bron en per knop op dortus.com, 's avonds voor het
+# dagrapport van 21:30 NL. Alleen meters/bronnen.py; leest Amami en Gumroad met leessleutels, schrijft
+# alleen meters/bronnen.md en meters/bronnen.csv. Niets naar buiten, kost niets. 's Ochtends draait
+# hetzelfde script in de workflow Scorebord.
+name: Bronnen
+
+on:
+  schedule:
+    - cron: "50 19 * * *"  # 19:50 UTC = 20:50 NL (winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  meet:
+    concurrency:
+      group: scorebord   # zelfde groep als Scorebord: nooit tegelijk in meters/bronnen.*
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Meten en naar main
+        env:
+          AMAMI_API_KEY: ${{ secrets.AMAMI_API_KEY }}
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin main
+            git reset -q --hard origin/main
+            python3 meters/bronnen.py
+            git add meters/bronnen.md meters/bronnen.csv
+            if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
+            git commit -q -m "Bronnen $(date -u +'%F %H:%M') (workflow Bronnen, run ${GITHUB_RUN_ID})"
+            python3 organisatie/controle/check.py HEAD~1 HEAD
+            if git push -q origin HEAD:main; then echo "gepusht"; exit 0; fi
+            sleep $((poging * 5))
+          done
+          echo "push niet gelukt"; exit 1

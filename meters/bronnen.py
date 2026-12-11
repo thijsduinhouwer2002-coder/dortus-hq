@@ -1,13 +1,15 @@
-"""Meting per nieuwe bron (conversie, opdracht hoofdchat 10 dec 2026).
+"""Meting per bron en per knop (conversie; 10 dec 2026, uitgebreid 11 dec).
 
-Per utm_source die op 10 dec live ging: bezoek op dortus.com en kliks naar Gumroad (Amami), en
-verkopen (Gumroad /v2/sales, via organisatie/meten/verkopen.csv die scorebord.py in dezelfde stap
-schrijft). Plus Superhive-verkopen uit organisatie/meten/verkopen-superhive.csv (met de hand).
+Per utm_source: bezoek op dortus.com (Amami, bezoeken met die utm_source) en betaalde verkopen op Gumroad
+(Gumroad /v2/sales: vers uit de API als GUMROAD_ACCESS_TOKEN er is, anders uit organisatie/meten/verkopen.csv
+die scorebord.py schrijft). Per knop op dortus.com: kliks (Amami-events), en koop-gumroad-pro ook per plek.
+Plus Superhive-verkopen uit organisatie/meten/verkopen-superhive.csv (met de hand).
 Schrijft meters/bronnen.md en meters/bronnen.csv (datum, bron, maat, waarde, label).
 
-Draait in de workflow Scorebord, direct na scorebord.py (zelfde stap, zelfde leessleutels).
-Lokaal: python3 meters/bronnen.py --droog (schrijft niets; zonder AMAMI_API_KEY staat bezoek op onbekend).
-Nooit gegevens van kopers: alleen datum, product, bedrag en utm_source.
+Draait in de workflow Scorebord (06:41 UTC, na scorebord.py) en in de workflow Bronnen (19:50 UTC, alleen dit
+script), met dezelfde leessleutels. Lokaal: python3 meters/bronnen.py --droog (schrijft niets; zonder sleutels
+staat bezoek op onbekend en komen verkopen uit verkopen.csv). Alleen GEZIEN-cijfers; wat niet te meten is staat
+er als "niet meetbaar". Nooit gegevens van kopers: alleen datum, bedrag en utm_source.
 """
 import csv
 import datetime as dt
@@ -15,40 +17,81 @@ import os
 import re
 import sys
 import urllib.request
-from zoneinfo import ZoneInfo
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 sys.path.insert(0, os.path.join(REPO, "organisatie", "controle"))
 import scorebord_amami as amami  # noqa: E402
 
-START = dt.date(2026, 12, 10)  # alle bronnen hieronder gingen op 10 dec live; nulmeting die avond
+START = dt.date(2026, 12, 10)  # eerste bronnen live op 10 dec; nulmeting die avond
 try:
+    from zoneinfo import ZoneInfo
     TZ = ZoneInfo("Europe/Amsterdam")
 except Exception:  # noqa: BLE001  (Windows zonder tzdata; december = UTC+1)
     TZ = dt.timezone(dt.timedelta(hours=1))
 
-# bron: (waar de link staat, waar hij heen gaat, plek van het koop-gumroad-pro-event op dortus.com of None,
-#        komt de bezoeker eerst op dortus.com (dan telt Amami het bezoek)?)
+# bron: (waar de link staat, waar hij landt). Landt: "dortus" (Amami telt bezoek), "gumroad" (alleen verkopen
+# tellen), "elders" (extensions.blender.org, itch, Superhive: wij zien bezoek noch verkoop per bron).
 BRONNEN = {
-    "gumroad-free-gif": ("Gumroad gratis Click Joints, onder de GIF", "Gumroad Pro", None, False),
-    "itch-free-gif": ("itch gratis Click Joints, onder de GIF", "Gumroad Pro", None, False),
-    "docs-gif": ("dortus.com/click-joints/docs, onder de film", "Gumroad Pro", "docs-gif", False),
-    "dortus-already-free": ("dortus.com/click-joints, regel voor wie de gratis al heeft", "Gumroad Pro", "already-free", False),
-    "dortus-free-kit-top": ("dortus.com/avatar/free-kit, Pro-stap", "Gumroad Pro", "onder-download", False),
-    "social-gif": ("TikTok en YouTube Shorts, staande film", "dortus.com/yt en /tt, dan Gumroad Pro", None, True),
-    "outreach-mail": ("reply-first mails", "Gumroad Pro", None, False),
-    "reddit-blender-film": ("r/blender, film gratis tegen Pro", "dortus.com/click-joints, dan Gumroad Pro", None, True),
-    "pro-demo": ("antwoord op een Pro demo-mail (sinds 11 dec)", "Gumroad Pro", None, False),
-    "itch-devlog": ("itch-devlogs van de gratis Click Joints (10 dec FREE2PRO, 11 dec Pro demo)", "Gumroad Pro", None, False),
-    "gumroad-download": ("Gumroad gratis: bon en Content-pagina na de download (sinds 11 dec)", "Gumroad Pro", None, False),
-    "itch-download": ("itch gratis: download- of bedanktekst, als die plek er is (sinds 11 dec)", "Gumroad Pro", None, False),
+    "gumroad-free-gif": ("Gumroad gratis, onder de GIF (10 dec)", "gumroad"),
+    "itch-free-gif": ("itch gratis, onder de GIF (10 dec)", "gumroad"),
+    "docs-gif": ("dortus.com docs, onder de film (10 dec)", "gumroad"),
+    "dortus-already-free": ("dortus.com/click-joints, regel voor wie de gratis al heeft (10 dec)", "gumroad"),
+    "dortus-free-kit-top": ("dortus.com/avatar/free-kit, Pro-stap (10 dec)", "gumroad"),
+    "social-gif": ("TikTok en YouTube Shorts, staande film (10 dec)", "dortus"),
+    "outreach-mail": ("reply-first mails", "gumroad"),
+    "reddit-blender-film": ("r/blender, film gratis tegen Pro (10 dec)", "dortus"),
+    "itch-devlog": ("itch-devlogs gratis Click Joints (10 en 11 dec)", "gumroad"),
+    "pro-demo": ("antwoord op een Pro demo-mail (11 dec)", "gumroad"),
+    "superhive-pro-demo": ("Superhive Pro, Pro demo-alinea (11 dec)", "dortus"),
+    "gumroad-download": ("Gumroad gratis: bon en Content-pagina (11 dec)", "gumroad"),
+    "itch-download": ("itch gratis: download-tekst, als die plek er is (11 dec)", "gumroad"),
+    "koper-review": ("reviewvraag aan kopers, link naar Gumroad Pro (11 dec)", "gumroad"),
+    "gumroad-twijfel": ("Gumroad Pro, twijfelblok, link naar de gratis versie (11 dec)", "elders"),
+    "superhive-twijfel": ("Superhive Pro, twijfelblok, link naar de gratis versie (11 dec)", "elders"),
+    "itch-twijfel": ("itch Pro, twijfelblok, link naar de gratis versie (11 dec)", "elders"),
+    "gumroad-docs": ("Gumroad Pro, link naar de docs (11 dec)", "dortus"),
+    "superhive-docs": ("Superhive Pro, link naar de docs (11 dec)", "dortus"),
+    "itch-docs": ("itch Pro, link naar de docs (11 dec)", "dortus"),
+    "press-kit": ("dortus.com/click-joints/press, links naar Gumroad (11 dec)", "gumroad"),
 }
+# voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
+VOORVOEGSELS = {"dortus-gids-": ("gidsen op dortus.com, Pro- en gratis-knop (11 dec)", "gumroad"),
+                "pers-": ("nieuwstips aan de pers (11 dec)", "dortus")}
+# knoppen op dortus.com (data-umami-event); "winkel" = klik naar een winkel of download
+KNOPPEN = {
+    "koop-gumroad-pro": ("Koop Pro op Gumroad", True), "koop-gumroad-studio": ("Koop Studio op Gumroad", True),
+    "koop-superhive-pro": ("Pro op Superhive", True), "gratis-extensions": ("Gratis versie op Blender Extensions", True),
+    "naar-extensions": ("Naar Blender Extensions", True), "gratis-zip": ("Gratis zip downloaden", True),
+    "twijfel-gratis": ("Twijfelblok: naar de gratis versie (11 dec)", False),
+    "twijfel-demo": ("Twijfelblok: naar de Pro demo (11 dec)", False),
+    "results-demo": ("Real results: naar de Pro demo (11 dec)", False),
+    "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
+    "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
+    "beoordeel-extensions": ("Beoordeel op Extensions", False),
+}
+PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top"}
 CSV = os.path.join(HIER, "bronnen.csv")
 MD = os.path.join(HIER, "bronnen.md")
 VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
 SUPERHIVE = os.path.join(REPO, "organisatie", "meten", "verkopen-superhive.csv")
-UA = "Mozilla/5.0 (Dortus meters; 1 keer per dag)"
+UA = "Mozilla/5.0 (Dortus meters; 2 keer per dag)"
+
+
+def soort(b):
+    if b in BRONNEN:
+        return BRONNEN[b]
+    for v, w in VOORVOEGSELS.items():
+        if b.startswith(v):
+            return w
+    return ("andere bron (niet door ons gezet of ouder)", "dortus")
+
+
+def dagen():
+    d, eind = START, dt.datetime.now(TZ).date()
+    while d <= eind:
+        yield d
+        d += dt.timedelta(days=1)
 
 
 def site_id():
@@ -62,77 +105,100 @@ def site_id():
     return m.group(1) if m else None
 
 
+def lijst(r):
+    return r.get("data", []) if isinstance(r, dict) else r
+
+
 def amami_dagen(rijen, noten):
-    """Per dag sinds START (Amami bewaart 7 dagen): bezoek per utm_source en kliks per plek."""
+    """Per dag (Amami bewaart 7 dagen): bezoek per utm_source, kliks per knop, koop-gumroad-pro per plek."""
     sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
-    nu = dt.datetime.now(TZ)
     if not sleutel:
-        noten.append("Bezoek en kliks: onbekend, geen AMAMI_API_KEY (alleen in de workflow Scorebord).")
-        return
+        noten.append("Bezoek en kliks: onbekend, geen AMAMI_API_KEY (alleen in de workflows Scorebord en Bronnen).")
+        return False
     site = site_id()
     if not site:
         noten.append("Bezoek en kliks: onbekend, website-id niet gevonden op dortus.com.")
-        return
-    dag = max(START, nu.date() - dt.timedelta(days=amami.AMAMI_DAGEN))
-    while dag <= nu.date():
+        return False
+    nu = dt.datetime.now(TZ)
+    for dag in dagen():
+        if dag < nu.date() - dt.timedelta(days=amami.AMAMI_DAGEN):
+            continue
         begin = dt.datetime.combine(dag, dt.time(0), TZ)
         eind = min(begin + dt.timedelta(days=1), nu)
         bereik = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
         d = dag.isoformat()
-        r = amami.amami_get(f"/websites/{site}/metrics", dict(bereik, type="query", limit=200), sleutel)
-        q = r.get("data", []) if isinstance(r, dict) else r
+        q = lijst(amami.amami_get(f"/websites/{site}/metrics", dict(bereik, type="query", limit=500), sleutel))
         if isinstance(q, list):
-            tel = {}
+            tel = {b: 0 for b, (_, land) in BRONNEN.items() if land == "dortus"}
             for x in q:
                 if isinstance(x, dict):
-                    b = amami.utm_uit_query(x.get("x") or "")
-                    tel[b] = tel.get(b, 0) + int(amami.getal_uit(x.get("y")) or 0)
-            for b, (_, _, _, op_dortus) in BRONNEN.items():
-                if op_dortus:
-                    rijen[(d, b, "bezoek dortus.com")] = (tel.get(b, 0), "GEZIEN, Amami (bezoeken met deze utm_source)")
+                    b = (amami.utm_uit_query(x.get("x") or "") or "").strip().lower()
+                    if b and b != "(geen)":
+                        tel[b] = tel.get(b, 0) + int(amami.getal_uit(x.get("y")) or 0)
+            for b, n in tel.items():
+                rijen[(d, b, "bezoek dortus.com")] = (n, "GEZIEN, Amami (bezoeken met deze utm_source)")
         else:
             noten.append(f"Bezoek {d}: Amami niet leesbaar.")
-        r = amami.amami_get(f"/websites/{site}/event-data/values",
-                            dict(bereik, eventName="koop-gumroad-pro", event="koop-gumroad-pro", propertyName="plek"), sleutel)
-        e = r.get("data", []) if isinstance(r, dict) else r
+        e = lijst(amami.amami_get(f"/websites/{site}/metrics", dict(bereik, type="event", limit=200), sleutel))
         if isinstance(e, list):
-            plek = {}
+            tel = {k: 0 for k in KNOPPEN}
             for x in e:
-                if isinstance(x, dict):
-                    p = str(x.get("value") or x.get("x") or "")
-                    plek[p] = plek.get(p, 0) + int(amami.getal_uit(x.get("total", x.get("y"))) or 0)
-            for b, (_, _, p, _) in BRONNEN.items():
-                if p:
-                    rijen[(d, b, "kliks naar Gumroad")] = (plek.get(p, 0), f"GEZIEN, Amami event koop-gumroad-pro, plek {p}")
+                if isinstance(x, dict) and x.get("x"):
+                    tel[str(x["x"])] = tel.get(str(x["x"]), 0) + int(amami.getal_uit(x.get("y")) or 0)
+            for k, n in tel.items():
+                rijen[(d, "knop:" + k, "kliks")] = (n, "GEZIEN, Amami event")
         else:
-            noten.append(f"Kliks {d}: Amami niet leesbaar.")
-        dag += dt.timedelta(days=1)
+            noten.append(f"Kliks per knop {d}: Amami niet leesbaar.")
+        p = lijst(amami.amami_get(f"/websites/{site}/event-data/values",
+                                  dict(bereik, eventName="koop-gumroad-pro", event="koop-gumroad-pro", propertyName="plek"), sleutel))
+        if isinstance(p, list):
+            plek = {}
+            for x in p:
+                if isinstance(x, dict):
+                    w = str(x.get("value") or x.get("x") or "")
+                    plek[w] = plek.get(w, 0) + int(amami.getal_uit(x.get("total", x.get("y"))) or 0)
+            for w, b in PLEKKEN.items():
+                rijen[(d, b, "kliks naar Gumroad")] = (plek.get(w, 0), f"GEZIEN, Amami event koop-gumroad-pro, plek {w}")
+    return True
+
+
+def gumroad_rijen(noten):
+    try:
+        import scorebord_bronnen as sb
+        vers = sb.gumroad_verkopen(noten) if os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip() else None
+    except Exception as e:  # noqa: BLE001
+        noten.append(f"Gumroad vers lezen lukte niet ({type(e).__name__}); verkopen.csv gebruikt.")
+        vers = None
+    if vers is not None:
+        return vers, "Gumroad /v2/sales (vers)"
+    if not os.path.exists(VERKOPEN):
+        noten.append("Verkopen Gumroad: onbekend, geen sleutel en geen organisatie/meten/verkopen.csv.")
+        return None, ""
+    with open(VERKOPEN, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f)), "Gumroad /v2/sales via verkopen.csv (scorebord.py)"
 
 
 def gumroad_dagen(rijen, noten):
-    """Verkopen per utm_source per dag uit verkopen.csv (scorebord.py, Gumroad /v2/sales)."""
-    if not os.path.exists(VERKOPEN):
-        noten.append("Verkopen Gumroad: onbekend, organisatie/meten/verkopen.csv ontbreekt.")
+    alle, bron = gumroad_rijen(noten)
+    if alle is None:
         return
-    with open(VERKOPEN, encoding="utf-8", newline="") as f:
-        alle = list(csv.DictReader(f))
-    vandaag = dt.datetime.now(TZ).date()
-    dag = START
-    while dag <= vandaag:
+    for dag in dagen():
         d = dag.isoformat()
-        for b in BRONNEN:
-            n, som = 0, 0.0
-            for r in alle:
-                if r.get("datum") == d and (r.get("utm_source") or "").strip().lower() == b and r.get("terug") != "ja":
-                    try:
-                        bedrag = float(r.get("bedrag") or 0)
-                    except ValueError:
-                        bedrag = 0.0
-                    if bedrag > 0:
-                        n, som = n + 1, som + bedrag
-            rijen[(d, b, "verkopen Gumroad")] = (n, "GEZIEN, Gumroad /v2/sales (verkopen.csv), betaald, niet terugbetaald")
-            rijen[(d, b, "omzet Gumroad USD")] = (round(som, 2), "GEZIEN, idem, bruto")
-        dag += dt.timedelta(days=1)
+        tel = {b: [0, 0.0] for b, (_, land) in BRONNEN.items() if land != "elders"}  # utm gaat via utm-door.js mee naar Gumroad
+        for r in alle:
+            b = (r.get("utm_source") or "").strip().lower()
+            if r.get("datum") != d or not b or r.get("terug") == "ja":
+                continue
+            try:
+                bedrag = float(r.get("bedrag") or 0)
+            except ValueError:
+                bedrag = 0.0
+            if bedrag > 0:
+                t = tel.setdefault(b, [0, 0.0])
+                t[0], t[1] = t[0] + 1, t[1] + bedrag
+        for b, (n, som) in tel.items():
+            rijen[(d, b, "verkopen Gumroad")] = (n, f"GEZIEN, {bron}, betaald, niet terugbetaald")
+            rijen[(d, b, "omzet Gumroad USD")] = (round(som, 2), f"GEZIEN, {bron}, bruto")
 
 
 def superhive_dagen(rijen, noten):
@@ -141,9 +207,7 @@ def superhive_dagen(rijen, noten):
         return
     with open(SUPERHIVE, encoding="utf-8", newline="") as f:
         alle = list(csv.DictReader(f))
-    vandaag = dt.datetime.now(TZ).date()
-    dag = START
-    while dag <= vandaag:
+    for dag in dagen():
         d = dag.isoformat()
         z = [r for r in alle if r.get("datum") == d]
         som = 0.0
@@ -154,7 +218,6 @@ def superhive_dagen(rijen, noten):
                 pass
         rijen[(d, "superhive", "verkopen Superhive")] = (len(z), "GEZIEN, verkoopmeldingen (verkopen-superhive.csv, met de hand)")
         rijen[(d, "superhive", "opbrengst Superhive USD")] = (round(som, 2), "GEZIEN, idem, na kosten van Superhive")
-        dag += dt.timedelta(days=1)
 
 
 def lees_oud():
@@ -174,36 +237,57 @@ def getal(w):
         return 0
 
 
+def som(alles, b, m, dag=None):
+    ws = [alles[k][0] for k in alles if k[1] == b and k[2] == m and (dag is None or k[0] == dag)]
+    return None if not ws else sum(getal(w) for w in ws)
+
+
+def cel(v, usd=False):
+    return "onbekend" if v is None else (f"{v:.2f}" if usd else str(v))
+
+
 def maak_md(alles, noten, gemeten):
-    dagen = sorted({k[0] for k in alles})
-    maten = ["bezoek dortus.com", "kliks naar Gumroad", "verkopen Gumroad", "omzet Gumroad USD"]
-    r = ["# Meting per nieuwe bron (sinds 10 dec 2026)", "",
-         f"Gemeten {gemeten} (Amsterdamse tijd) met `meters/bronnen.py`, in de workflow Scorebord direct na `scorebord.py`. "
-         "Nulmeting: de eerste run op 10 dec 's avonds. Alles GEZIEN tenzij er onbekend staat; de bron staat in `meters/bronnen.csv`. "
-         "Bezoek telt alleen waar de link eerst op dortus.com landt; kliks alleen waar de knop een Amami-event heeft. "
-         "Gumroad zelf geeft geen kliks of bezoek, daar telt alleen de verkoop. De utm gaat via `utm-door.js` van dortus.com mee naar Gumroad.", "",
-         "## Opgeteld sinds 10 dec", "",
-         "| Bron | Waar de link staat | Gaat naar | Bezoek dortus.com | Kliks naar Gumroad | Verkopen Gumroad | Omzet USD |",
+    vandaag = dt.datetime.now(TZ).date().isoformat()
+    bronnen = sorted({k[1] for k in alles if not k[1].startswith("knop:") and k[1] != "superhive"} | set(BRONNEN),
+                     key=lambda b: (list(BRONNEN).index(b) if b in BRONNEN else 999, b))
+    r = ["# Meting per bron en per knop (sinds 10 dec 2026)", "",
+         f"Gemeten {gemeten} (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). "
+         "Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt "
+         "(Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive "
+         "landt, zien wij bezoek noch verkoop per bron: daar staat \"niet meetbaar\". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.", "",
+         f"## Per bron (utm_source): sinds 10 dec, en vandaag ({vandaag})", "",
+         "| Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |",
          "|---|---|---|---|---|---|---|"]
-    for b, (waar, naar, plek, op_dortus) in BRONNEN.items():
-        cel = []
-        for m in maten:
-            ws = [alles[k][0] for k in alles if k[1] == b and k[2] == m]
-            if not ws:
-                cel.append("n.v.t." if (m == "bezoek dortus.com" and not op_dortus) or (m == "kliks naar Gumroad" and not plek) else "onbekend")
-            else:
-                s = sum(getal(w) for w in ws)
-                cel.append(f"{s:.2f}" if "USD" in m else str(s))
-        r.append(f"| {b} | {waar} | {naar} | " + " | ".join(cel) + " |")
-    sv = [getal(alles[k][0]) for k in alles if k[1] == "superhive" and k[2] == "verkopen Superhive"]
-    so = [getal(alles[k][0]) for k in alles if k[1] == "superhive" and k[2] == "opbrengst Superhive USD"]
-    r.append(f"| Superhive (alle bronnen) | superhivemarket.com | Superhive | n.v.t. | n.v.t. | {sum(sv) if sv else 'onbekend'} (Superhive) | {sum(so):.2f} (na kosten) |")
-    r += ["", "## Per dag", "", "| Dag | Bron | Maat | Waarde |", "|---|---|---|---|"]
-    for d in dagen:
-        for k in sorted(k for k in alles if k[0] == d):
-            if getal(alles[k][0]) or k[2] in ("bezoek dortus.com", "kliks naar Gumroad", "verkopen Superhive"):
-                r.append(f"| {d} | {k[1]} | {k[2]} | {alles[k][0]} |")
-    r += ["", "Verkopen met waarde 0 per bron en dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment."]
+    for b in bronnen:
+        waar, land = soort(b)
+        if land == "elders":
+            r.append(f"| {b} | {waar} | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |")
+            continue
+        bz, vk, om = som(alles, b, "bezoek dortus.com"), som(alles, b, "verkopen Gumroad"), som(alles, b, "omzet Gumroad USD")
+        bzv, vkv = som(alles, b, "bezoek dortus.com", vandaag), som(alles, b, "verkopen Gumroad", vandaag)
+        if land == "gumroad" and bz is None:
+            bz = bzv = "n.v.t."
+        r.append(f"| {b} | {waar} | {cel(bz) if not isinstance(bz, str) else bz} | {cel(vk)} | {cel(om, True)} | "
+                 f"{cel(bzv) if not isinstance(bzv, str) else bzv} | {cel(vkv)} |")
+    sv, so = som(alles, "superhive", "verkopen Superhive"), som(alles, "superhive", "opbrengst Superhive USD")
+    r.append(f"| Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | {cel(sv)} (Superhive) | "
+             f"{cel(so, True)} (na kosten) | n.v.t. | {cel(som(alles, 'superhive', 'verkopen Superhive', vandaag))} |")
+    r += ["", f"## Per knop op dortus.com: kliks sinds 10 dec, en vandaag ({vandaag})", "",
+          "| Knop (event) | Wat | Naar een winkel | Kliks | Vandaag |", "|---|---|---|---|---|"]
+    for k, (wat, winkel) in KNOPPEN.items():
+        r.append(f"| {k} | {wat} | {'ja' if winkel else 'nee'} | {cel(som(alles, 'knop:' + k, 'kliks'))} | "
+                 f"{cel(som(alles, 'knop:' + k, 'kliks', vandaag))} |")
+    extra = sorted({k[1][5:] for k in alles if k[1].startswith("knop:")} - set(KNOPPEN))
+    for k in extra:
+        r.append(f"| {k} | ander event | ? | {cel(som(alles, 'knop:' + k, 'kliks'))} | {cel(som(alles, 'knop:' + k, 'kliks', vandaag))} |")
+    r += ["", "Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
+    for w, b in PLEKKEN.items():
+        r.append(f"| {w} | {b} | {cel(som(alles, b, 'kliks naar Gumroad'))} |")
+    r += ["", "## Per dag", "", "| Dag | Bron of knop | Maat | Waarde |", "|---|---|---|---|"]
+    for d in sorted({k[0] for k in alles}):
+        for k in sorted(k for k in alles if k[0] == d and getal(alles[k][0])):
+            r.append(f"| {d} | {k[1]} | {k[2]} | {alles[k][0]} |")
+    r += ["", "Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment."]
     if noten:
         r += ["", "## Noten", ""] + [f"- {n}" for n in noten]
     return "\n".join(r) + "\n"
@@ -220,7 +304,7 @@ def main():
     gemeten = dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
     md = maak_md(alles, noten, gemeten)
     if droog:
-        print(md)
+        sys.stdout.buffer.write(md.encode("utf-8"))
         return
     with open(CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")

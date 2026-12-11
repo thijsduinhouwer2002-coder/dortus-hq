@@ -28,6 +28,10 @@ Bovenaan een korte tabel met de 10 belangrijkste meters en het verschil met de v
 
 Regels: nooit gegevens van kopers (alleen product, bedrag, `utm_source`, terugbetaald). Sleutels alleen als GitHub-secret in de workflow, nooit in een bestand of in de uitvoer.
 
-## Meting per nieuwe bron (sinds 10 dec)
+## Meting per bron en per knop (sinds 10 dec, uitgebreid 11 dec)
 
-`meters/bronnen.md` en `meters/bronnen.csv`: per utm_source die op 10 dec live ging (gumroad-free-gif, itch-free-gif, docs-gif, dortus-already-free, dortus-free-kit-top, social-gif, outreach-mail, reddit-blender-film) het bezoek op dortus.com en de kliks naar Gumroad (Amami, waar de link eerst op dortus.com landt of een event heeft) en de betaalde Gumroad-verkopen met die utm_source (uit `organisatie/meten/verkopen.csv`), plus Superhive-verkopen (`verkopen-superhive.csv`). `meters/bronnen.py` draait in de workflow Scorebord direct na `scorebord.py`, met dezelfde leessleutels. Een nieuwe bron: voeg hem toe aan `BRONNEN` bovenaan het script. Lokaal: `python3 meters/bronnen.py --droog`.
+`meters/bronnen.md` en `meters/bronnen.csv`, gemaakt door `meters/bronnen.py`:
+- per utm_source: bezoek op dortus.com (Amami) en betaalde Gumroad-verkopen (Gumroad /v2/sales, vers met GUMROAD_ACCESS_TOKEN, anders uit `organisatie/meten/verkopen.csv`), totaal sinds 10 dec en vandaag. Bronnen met een voorvoegsel (`dortus-gids-`, `pers-`) en elke andere utm_source die Amami of Gumroad ziet, komen er vanzelf bij;
+- per knop op dortus.com (`data-umami-event`): kliks per dag, en `koop-gumroad-pro` ook per plek;
+- Superhive-verkopen uit `verkopen-superhive.csv` (met de hand).
+Links die op Blender Extensions, itch of Superhive landen (zoals `*-twijfel`) staan op "niet meetbaar": daar zien wij bezoek noch verkoop per bron. Het script draait in de workflow Scorebord (06:41 UTC, na `scorebord.py`) en in de eigen workflow Bronnen (19:50 UTC, voor het dagrapport; ook te starten met een opdrachtbestand, skill `actions`). Een nieuwe bron of knop: voeg hem toe aan `BRONNEN` of `KNOPPEN` bovenaan het script. Lokaal: `python3 meters/bronnen.py --droog`.
