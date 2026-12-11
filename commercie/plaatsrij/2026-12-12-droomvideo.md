@@ -26,13 +26,15 @@ Eén verhaal: je avatar zit vast op een scherm, wordt een figuur, krijgt 9 gewri
 
 ## YouTube Short
 Titel:
-> Your VRoid avatar as a posable figure #shorts
+> Your avatar, off the screen and in your hand #shorts
 
 Beschrijving:
-> Turn your VRoid avatar into a posable figure with 9 joints: hinges at the elbows, knees and hips, ball joints at the shoulders and neck. Click Joints Pro is a Blender add-on, no Blender experience needed.
+> Your VRoid avatar as a figure you print yourself, with 9 joints so it can wave, walk and strike a pose. Click Joints Pro is a Blender add-on, no Blender experience needed.
 > Render, not a print.
-> https://dortus.com/click-joints/?utm_source=yt-droom1
-> Sample avatar: AvatarSample_D by VRoid (CC0). Music: our own.
+> https://dortus.com/yt/?utm_source=yt-droom1
+> Sample avatar: AvatarSample_D by VRoid (CC0). Music and sound: our own.
+
+Altered content: nee (geen AI-stem, geen AI-beeld; de muziek is zelfgemaakt in Python).
 
 ## TikTok-bijschrift
 > Your avatar, off the screen and in your hand. 9 joints, print it yourself. Click Joints Pro, no Blender experience needed. Link in bio. (Render) #vroid #vtuber #3dprinting #blender #bjd
