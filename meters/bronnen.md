@@ -1,31 +1,78 @@
-# Meting per nieuwe bron (sinds 10 dec 2026)
+# Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-10 21:11 (Amsterdamse tijd) met `meters/bronnen.py`, in de workflow Scorebord direct na `scorebord.py`. Nulmeting: de eerste run op 10 dec 's avonds. Alles GEZIEN tenzij er onbekend staat; de bron staat in `meters/bronnen.csv`. Bezoek telt alleen waar de link eerst op dortus.com landt; kliks alleen waar de knop een Amami-event heeft. Gumroad zelf geeft geen kliks of bezoek, daar telt alleen de verkoop. De utm gaat via `utm-door.js` van dortus.com mee naar Gumroad.
+Gemeten 2026-12-11 10:30 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
-## Opgeteld sinds 10 dec
+## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-11)
 
-| Bron | Waar de link staat | Gaat naar | Bezoek dortus.com | Kliks naar Gumroad | Verkopen Gumroad | Omzet USD |
+| Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |
 |---|---|---|---|---|---|---|
-| gumroad-free-gif | Gumroad gratis Click Joints, onder de GIF | Gumroad Pro | n.v.t. | n.v.t. | 0 | 0.00 |
-| itch-free-gif | itch gratis Click Joints, onder de GIF | Gumroad Pro | n.v.t. | n.v.t. | 0 | 0.00 |
-| docs-gif | dortus.com/click-joints/docs, onder de film | Gumroad Pro | n.v.t. | 0 | 0 | 0.00 |
-| dortus-already-free | dortus.com/click-joints, regel voor wie de gratis al heeft | Gumroad Pro | n.v.t. | 0 | 0 | 0.00 |
-| dortus-free-kit-top | dortus.com/avatar/free-kit, Pro-stap | Gumroad Pro | n.v.t. | 0 | 0 | 0.00 |
-| social-gif | TikTok en YouTube Shorts, staande film | dortus.com/yt en /tt, dan Gumroad Pro | 0 | n.v.t. | 0 | 0.00 |
-| outreach-mail | reply-first mails | Gumroad Pro | n.v.t. | n.v.t. | 0 | 0.00 |
-| reddit-blender-film | r/blender, film gratis tegen Pro | dortus.com/click-joints, dan Gumroad Pro | 0 | n.v.t. | 0 | 0.00 |
-| Superhive (alle bronnen) | superhivemarket.com | Superhive | n.v.t. | n.v.t. | 1 (Superhive) | 11.61 (na kosten) |
+| gumroad-free-gif | Gumroad gratis, onder de GIF (10 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| itch-free-gif | itch gratis, onder de GIF (10 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| docs-gif | dortus.com docs, onder de film (10 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-already-free | dortus.com/click-joints, regel voor wie de gratis al heeft (10 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-free-kit-top | dortus.com/avatar/free-kit, Pro-stap (10 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| social-gif | TikTok en YouTube Shorts, staande film (10 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| outreach-mail | reply-first mails | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| reddit-blender-film | r/blender, film gratis tegen Pro (10 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| itch-devlog | itch-devlogs gratis Click Joints (10 en 11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| pro-demo | antwoord op een Pro demo-mail (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| superhive-pro-demo | Superhive Pro, Pro demo-alinea (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-download | Gumroad gratis: bon en Content-pagina (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| itch-download | itch gratis: download-tekst, als die plek er is (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| koper-review | reviewvraag aan kopers, link naar Gumroad Pro (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-twijfel | Gumroad Pro, twijfelblok, link naar de gratis versie (11 dec) | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
+| superhive-twijfel | Superhive Pro, twijfelblok, link naar de gratis versie (11 dec) | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
+| itch-twijfel | itch Pro, twijfelblok, link naar de gratis versie (11 dec) | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
+| gumroad-docs | Gumroad Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| superhive-docs | Superhive Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| itch-docs | itch Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| press-kit | dortus.com/click-joints/press, links naar Gumroad (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| blender | andere bron (niet door ons gezet of ouder) | 2 | onbekend | onbekend | 1 | onbekend |
+| digitalproduction.com | andere bron (niet door ons gezet of ouder) | 2 | onbekend | onbekend | onbekend | onbekend |
+| Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 1 (Superhive) | 11.61 (na kosten) | n.v.t. | 0 |
+
+## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-11)
+
+| Knop (event) | Wat | Naar een winkel | Kliks | Vandaag |
+|---|---|---|---|---|
+| koop-gumroad-pro | Koop Pro op Gumroad | ja | 1 | 0 |
+| koop-gumroad-studio | Koop Studio op Gumroad | ja | 0 | 0 |
+| koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
+| gratis-extensions | Gratis versie op Blender Extensions | ja | 1 | 0 |
+| naar-extensions | Naar Blender Extensions | ja | 0 | 0 |
+| gratis-zip | Gratis zip downloaden | ja | 0 | 0 |
+| twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
+| twijfel-demo | Twijfelblok: naar de Pro demo (11 dec) | nee | 0 | 0 |
+| results-demo | Real results: naar de Pro demo (11 dec) | nee | 0 | 0 |
+| pro-demo-mail | Mail voor een Pro demo (11 dec) | nee | 0 | 0 |
+| print-foto-mail | Mail met een printfoto (11 dec) | nee | 0 | 0 |
+| beoordeel-extensions | Beoordeel op Extensions | nee | 0 | 0 |
+| menu-pro | ander event | ? | 1 | onbekend |
+| naar-tools-split | ander event | ? | 2 | onbekend |
+| split-bestand-geladen | ander event | ? | 4 | onbekend |
+
+Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):
+
+| Plek | Bron | Kliks |
+|---|---|---|
+| docs-gif | docs-gif | 0 |
+| already-free | dortus-already-free | 0 |
+| onder-download | dortus-free-kit-top | 0 |
 
 ## Per dag
 
-| Dag | Bron | Maat | Waarde |
+| Dag | Bron of knop | Maat | Waarde |
 |---|---|---|---|
-| 2026-12-10 | docs-gif | kliks naar Gumroad | 0 |
-| 2026-12-10 | dortus-already-free | kliks naar Gumroad | 0 |
-| 2026-12-10 | dortus-free-kit-top | kliks naar Gumroad | 0 |
-| 2026-12-10 | reddit-blender-film | bezoek dortus.com | 0 |
-| 2026-12-10 | social-gif | bezoek dortus.com | 0 |
+| 2026-12-10 | blender | bezoek dortus.com | 1 |
+| 2026-12-10 | digitalproduction.com | bezoek dortus.com | 2 |
+| 2026-12-10 | knop:gratis-extensions | kliks | 1 |
+| 2026-12-10 | knop:koop-gumroad-pro | kliks | 1 |
+| 2026-12-10 | knop:koop-superhive-pro | kliks | 1 |
+| 2026-12-10 | knop:menu-pro | kliks | 1 |
+| 2026-12-10 | knop:naar-tools-split | kliks | 2 |
+| 2026-12-10 | knop:split-bestand-geladen | kliks | 4 |
 | 2026-12-10 | superhive | opbrengst Superhive USD | 11.61 |
 | 2026-12-10 | superhive | verkopen Superhive | 1 |
+| 2026-12-11 | blender | bezoek dortus.com | 1 |
 
-Verkopen met waarde 0 per bron en dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
+Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
