@@ -1,0 +1,89 @@
+[dbg] blender 4.2.23 LTS solver EXACT voxel_mm 0.5
+[dbg] fijn: v 13380 f 13378 fout 0 vol 320611.5
+[dbg] kopie: mens_gesloten v 108226 f 108224 fout 0 vol 321793.9 cj_voxel 0.8207676847048566 1.4s
+[dbg] kopie kader [-89.09, -37.82, 0.13] [89.09, 37.98, 299.94]
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The parts overlap before they move; the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_a f 104444 fout 391 vol 300908.25
+[dbg]   niet gesloten (mesh): cj_deel_b f 4860 fout 43 vol 2960.21
+[dbg]   niet gesloten (mesh): cj_deel_a f 104444 fout 391 vol 300908.25
+[dbg]   niet gesloten (mesh): cj_deel_b f 4860 fout 43 vol 2960.21
+[dbg]   niet gesloten (mesh): cj_deel_a f 104444 fout 391 vol 300908.25
+[dbg]   niet gesloten (mesh): cj_deel_b f 4860 fout 43 vol 2960.21
+Info: Hinge placed. Bends 0° to 140°. 10.431 s.
+[dbg]   verloren_stuk bron mens_gesloten delen ['mens_gesloten_A', 'mens_gesloten_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A v 104309 f 103940 fout 0 vol 317240.3
+[dbg]     deel mens_gesloten_B v 5016 f 4793 fout 0 vol 3092.6
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The parts overlap before they move; the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 4760 fout 3 vol 3093.64
+[dbg]   niet gesloten (mesh): cj_deel_b f 4760 fout 3 vol 3093.64
+[dbg]   niet gesloten (mesh): cj_deel_b f 4760 fout 3 vol 3093.64
+Info: Hinge placed. Bends 0° to 140°. 15.908 s.
+[dbg]   verloren_stuk bron mens_gesloten_A delen ['mens_gesloten_A_A', 'mens_gesloten_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A v 100382 f 99660 fout 0 vol 312684.0
+[dbg]     deel mens_gesloten_A_B v 5034 f 4797 fout 0 vol 3095.5
+Info: Hinge placed. Bends 0° to 120°. 4.214 s.
+[dbg]   verloren_stuk bron mens_gesloten_A_A delen ['mens_gesloten_A_A_A', 'mens_gesloten_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A v 90246 f 89104 fout 0 vol 293099.3
+[dbg]     deel mens_gesloten_A_A_B v 10981 f 10736 fout 0 vol 17135.6
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 120°. 4.111 s.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A delen ['mens_gesloten_A_A_A_A', 'mens_gesloten_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A v 80111 f 78608 fout 0 vol 273574.7
+[dbg]     deel mens_gesloten_A_A_A_B v 11055 f 10786 fout 0 vol 17263.6
+Info: Joint placed. Good fit. 3.442 s. Ball centre 6 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 72903 f 71196 fout 0 vol 248321.6
+[dbg]     deel mens_gesloten_A_A_A_A_B v 12122 f 11878 fout 0 vol 24412.4
+Info: Joint placed. Good fit. 3.97 s. Ball centre 4 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A v 70894 f 69366 fout 0 vol 243198.5
+[dbg]     deel mens_gesloten_A_A_A_A_A_B v 6895 f 6314 fout 0 vol 4730.8
+Info: Joint placed. Good fit. 3.965 s. Ball centre 4 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A v 68888 f 67527 fout 0 vol 238079.0
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_B v 6878 f 6320 fout 0 vol 4727.6
+Info: Joint placed. Good fit. 3.572 s. Ball centre 12 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_A v 62326 f 61139 fout 0 vol 213110.3
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_B v 11767 f 11050 fout 0 vol 22183.9
+Info: Joint placed. Good fit. 3.413 s. Ball centre 12 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_A_A v 55732 f 54679 fout 0 vol 188070.2
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_A_B v 11745 f 11117 fout 0 vol 22251.1
+Info: 9 joints · 2 rig · 2 mirror · 5 preset. 2 loose bits thinner than the voxel left out (a thin skirt or frill: give it thickness or lower the voxel to keep it).
+[dbg] uitslag {'FINISHED'} 94s overgeslagen: 
+[dbg] KLAAR
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A delen ['mens_gesloten_A_A_A_A', 'mens_gesloten_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A v 80111 f 78608 fout 0 vol 273574.7
+[dbg]     deel mens_gesloten_A_A_A_B v 11055 f 10786 fout 0 vol 17263.6
+Info: Joint placed. Good fit. 3.442 s. Ball centre 6 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 72903 f 71196 fout 0 vol 248321.6
+[dbg]     deel mens_gesloten_A_A_A_A_B v 12122 f 11878 fout 0 vol 24412.4
+Info: Joint placed. Good fit. 3.97 s. Ball centre 4 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A v 70894 f 69366 fout 0 vol 243198.5
+[dbg]     deel mens_gesloten_A_A_A_A_A_B v 6895 f 6314 fout 0 vol 4730.8
+Info: Joint placed. Good fit. 3.965 s. Ball centre 4 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A v 68888 f 67527 fout 0 vol 238079.0
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_B v 6878 f 6320 fout 0 vol 4727.6
+Info: Joint placed. Good fit. 3.572 s. Ball centre 12 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_A v 62326 f 61139 fout 0 vol 213110.3
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_B v 11767 f 11050 fout 0 vol 22183.9
+Info: Joint placed. Good fit. 3.413 s. Ball centre 12 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A_A_A_A_A delen ['mens_gesloten_A_A_A_A_A_A_A_A_A', 'mens_gesloten_A_A_A_A_A_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_A_A v 55732 f 54679 fout 0 vol 188070.2
+[dbg]     deel mens_gesloten_A_A_A_A_A_A_A_A_B v 11745 f 11117 fout 0 vol 22251.1
+Info: 9 joints · 2 rig · 2 mirror · 5 preset. 2 loose bits thinner than the voxel left out (a thin skirt or frill: give it thickness or lower the voxel to keep it).
+[dbg] uitslag {'FINISHED'} 94s overgeslagen: 
+[dbg] KLAAR
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'mh_base.obj' took 12.86 ms
+
+Blender quit
