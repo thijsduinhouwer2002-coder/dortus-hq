@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder-agent, keuring-2026-12-11-dortus-index.md, akkoord ja, geen moet-punten; kan-punten 1 tot 6 verwerkt). Sitedeel GEPLAATST door de maker (site c2d96c3, curl GEZIEN: menu, gidsen, lastmod 2026-12-11 live). Plakregels in deel 3 wachten op de hoofdchat; vraag over 60 oude pagina's in deel 1 wacht op Thijs of de hoofdchat.
+STATUS: GEKEURD (aparte keurder-agent, keuring-2026-12-11-dortus-index.md, akkoord ja, geen moet-punten; kan-punten 1 tot 6 verwerkt). Sitedeel GEPLAATST door de maker (site c2d96c3, curl GEZIEN: menu, gidsen, lastmod 2026-12-11 live). Plakregels in deel 3 wachten op de hoofdchat; vraag over 60 oude pagina's in deel 1 wacht op Thijs of de hoofdchat. Winkeldeel GEPLAATST door de hoofdchat 11 dec (curl GEZIEN: Superhive, itch, Gumroad, BOOTH). Sitemap opnieuw ingediend in Search Console. README nog niet (kapitein).
 
 # dortus.com in Google: sitemap, interne links, links van buiten, ontdubbelen
 
