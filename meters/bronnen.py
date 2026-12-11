@@ -185,6 +185,7 @@ def gumroad_dagen(rijen, noten):
     for dag in dagen():
         d = dag.isoformat()
         tel = {b: [0, 0.0] for b, (_, land) in BRONNEN.items() if land != "elders"}  # utm gaat via utm-door.js mee naar Gumroad
+        tel.update({k[1]: [0, 0.0] for k in rijen if k[2] == "bezoek dortus.com" and soort(k[1])[1] != "elders"})
         for r in alle:
             b = (r.get("utm_source") or "").strip().lower()
             if r.get("datum") != d or not b or r.get("terug") == "ja":
@@ -265,6 +266,8 @@ def maak_md(alles, noten, gemeten):
             continue
         bz, vk, om = som(alles, b, "bezoek dortus.com"), som(alles, b, "verkopen Gumroad"), som(alles, b, "omzet Gumroad USD")
         bzv, vkv = som(alles, b, "bezoek dortus.com", vandaag), som(alles, b, "verkopen Gumroad", vandaag)
+        if bzv is None and bz is not None and any(k[0] == vandaag and k[2] == "bezoek dortus.com" for k in alles):
+            bzv = 0  # Amami vandaag gelezen, deze bron niet gezien
         if land == "gumroad" and bz is None:
             bz = bzv = "n.v.t."
         r.append(f"| {b} | {waar} | {cel(bz) if not isinstance(bz, str) else bz} | {cel(vk)} | {cel(om, True)} | "
@@ -278,8 +281,10 @@ def maak_md(alles, noten, gemeten):
         r.append(f"| {k} | {wat} | {'ja' if winkel else 'nee'} | {cel(som(alles, 'knop:' + k, 'kliks'))} | "
                  f"{cel(som(alles, 'knop:' + k, 'kliks', vandaag))} |")
     extra = sorted({k[1][5:] for k in alles if k[1].startswith("knop:")} - set(KNOPPEN))
+    gelezen = som(alles, "knop:koop-gumroad-pro", "kliks", vandaag) is not None  # Amami vandaag gelezen: ontbrekend = 0
     for k in extra:
-        r.append(f"| {k} | ander event | ? | {cel(som(alles, 'knop:' + k, 'kliks'))} | {cel(som(alles, 'knop:' + k, 'kliks', vandaag))} |")
+        v = som(alles, 'knop:' + k, 'kliks', vandaag)
+        r.append(f"| {k} | ander event | ? | {cel(som(alles, 'knop:' + k, 'kliks'))} | {cel(0 if v is None and gelezen else v)} |")
     r += ["", "Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
     for w, b in PLEKKEN.items():
         r.append(f"| {w} | {b} | {cel(som(alles, b, 'kliks naar Gumroad'))} |")
