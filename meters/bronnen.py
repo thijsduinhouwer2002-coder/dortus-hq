@@ -40,6 +40,8 @@ BRONNEN = {
     "outreach-mail": ("reply-first mails", "Gumroad Pro", None, False),
     "reddit-blender-film": ("r/blender, film gratis tegen Pro", "dortus.com/click-joints, dan Gumroad Pro", None, True),
     "pro-demo": ("antwoord op een Pro demo-mail (sinds 11 dec)", "Gumroad Pro", None, False),
+    "gumroad-download": ("Gumroad gratis: bon en Content-pagina na de download (sinds 11 dec)", "Gumroad Pro", None, False),
+    "itch-download": ("itch gratis: download- of bedanktekst, als die plek er is (sinds 11 dec)", "Gumroad Pro", None, False),
 }
 CSV = os.path.join(HIER, "bronnen.csv")
 MD = os.path.join(HIER, "bronnen.md")
