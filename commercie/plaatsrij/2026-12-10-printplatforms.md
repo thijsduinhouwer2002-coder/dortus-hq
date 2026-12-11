@@ -1,4 +1,4 @@
-STATUS: GEKEURD; Cults3D GEPLAATST 11 dec (zie geplaatst.md), Thangs volgt (aparte keurder-agent, keuring nee op 2 moet-punten, nakeuring ja, 10 dec 2026, keuring-2026-12-10-printplatforms.md)
+STATUS: GEKEURD; Cults3D GEPLAATST 11 dec (zie geplaatst.md), Thangs GEPLAATST 11 dec 15:52 (model 1677781, zie geplaatst.md) (aparte keurder-agent, keuring nee op 2 moet-punten, nakeuring ja, 10 dec 2026, keuring-2026-12-10-printplatforms.md)
 
 # Printplatforms: de gratis VRoid-figuur (kit D) op Thangs en Cults3D (MakerWorld en Thingiverse bewust niet) (do 10 dec 2026, vindbaarheids-agent)
 
