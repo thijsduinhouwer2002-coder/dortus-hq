@@ -32,3 +32,8 @@ MOET: niets meer (itch: regels Free en Pro groter gemaakt, nakeuring akkoord). K
 - Voorstel hoofdbeeld: video marketing/wachtrij/2026-12-12-droom-16x9-en-1080p.mp4 (gekeurd 8/9/8) met poster 2026-12-12-eerste-16x9-en-1920x1080.jpg, in plaats van pro-rig-loop.mp4 / pro-rig.jpg.
 - og:image: 2026-12-12-og-click-joints-1200x630.jpg (Daan: regels kloppen).
 - Blinde test dortus-click-joints-droom-hero: nog geen rechter antwoordde, staat in organisatie/blindtest/wachtrij.txt. Uitslag en Daan volgen hieronder.
+
+## dortus.com/click-joints: LIVE (11 dec 19:48)
+Let op: het zichtbare hoofdbeeld bovenaan was bend-loop.mp4 (houten paspop), niet pro-rig-loop (die staat in een verborgen blok voor bezoekers uit Blender). Blinde test (uitslag dortus-click-joints-droom-hero-2026-12-11-1925.md): droom 1,0 GESLAAGD, pro-rig 2,0; de paspop zakte in de Gumroad-test naar 4,0. Daan: nieuw 8/9/8, huidig (paspop) 5/4/5, akkoord ja.
+Nu live (dortus-site f13c082, uitgerold met ec12799 omdat de eerste deploy van Pages mislukte): hoofdbeeld droom.mp4 (1280x720, zonder geluid, 0,85 MB) met poster droom-poster.jpg en onderschrift "Render, not a print. Figure made with Click Joints Pro from the free VRoid sample avatar (CC0). Free places one joint at a time."; og:image og-droom-1200.jpg. curl GEZIEN: alle drie 200, pagina bevat droom.mp4, og-droom-1200.jpg en het onderschrift.
+KAN (Daan): de lus laten beginnen bij "Now a figure." (het eerste beeld is het donkere telefoonbeeld); bij prefers-reduced-motion alleen de poster; een echte printfoto van een koper naast de render zodra die er is.
