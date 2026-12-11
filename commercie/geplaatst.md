@@ -524,3 +524,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 09:36 hoofdchat: concurrent gezien (zoekagent ronde 8, DERDEN): Hi3D zet sinds juni 2026 zelf kogelgewrichten in AI-figuren uit één afbeelding. In outreach eerlijk noemen wat Click Joints anders doet (rig lezen in Blender, scharnieren met stop, eigen speling); YouTube 'View email' (captcha) valt af als kanaal.
 - vr 11 dec 09:40 dortus.com: 6 gidsen droomregel en Pro/gratis-knoppen met utm, Mixamo-gids 300 mm (site e00c111), vindbaarheids-agent
 - 11 dec 09:51 hoofdchat: fotovraag gratis gebruikers live op itch click-joints (curl GEZIEN) en Gumroad click-joints-free downloadpagina (bewijs-kopers, gekeurd). Nulmeting Bewijs: 0 beoordelingen Gumroad Pro en Superhive, 0 printfoto's (conversie, GEZIEN).
+- 11 dec 09:53 hoofdchat: reviewvraag Superhive-kopers S1/S2 overgeslagen: Email Customers voor Click Joints Pro bereikt 0 klanten (geen toestemming), niets verstuurd (GEZIEN).

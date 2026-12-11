@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-11-bewijs-kopers.md, nakeuring akkoord). dortus.com-blok #your-prints LIVE 11 dec (site 24aa706, curl GEZIEN). Rest: hoofdchat verstuurt en plaatst. Fotoregel GEPLAATST door hoofdchat 11 dec op itch click-joints (curl GEZIEN) en Gumroad click-joints-free Content-tab ("Changes saved"). G3 ingepland 11 dec 15:52 (VS-middag). S1/S2 via Superhive volgt.
+STATUS: GEKEURD (keuring-2026-12-11-bewijs-kopers.md, nakeuring akkoord). dortus.com-blok #your-prints LIVE 11 dec (site 24aa706, curl GEZIEN). Rest: hoofdchat verstuurt en plaatst. Fotoregel GEPLAATST door hoofdchat 11 dec op itch click-joints (curl GEZIEN) en Gumroad click-joints-free Content-tab ("Changes saved"). G3 ingepland 11 dec 15:52 (VS-middag). S1/S2 OVERGESLAGEN: Superhive Email Customers voor kopers van Click Joints Pro "will reach 0 customers" (kopers gaven geen toestemming voor maker-mail, GEZIEN 11 dec); inbox heeft geen gesprek met hen; niets verstuurd. Eerder ook geen vendor-mail verstuurd (0 emails), dus A2 van 8 dec ging nooit uit.
 
 # Bewijs: review- en fotovraag aan kopers en gratis gebruikers (11 dec 2026)
 
