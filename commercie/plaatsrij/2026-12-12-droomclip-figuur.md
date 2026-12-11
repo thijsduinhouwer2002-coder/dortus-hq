@@ -1,6 +1,6 @@
 # Droomclip "Now a figure." (8 s, 16:9 en 1:1), 12 dec
 
-STATUS: GEKEURD (aparte keurder, nakeuring akkoord ja, 11 dec 20:02)
+STATUS: INGEPLAND Metricool 12 dec 10:00 NL, alleen TikTok (id 464376919, utm_source=tiktok-clip-figuur); Instagram, Bluesky, Threads en X niet gekoppeld in Metricool (GEKEURD 11 dec 20:02)
 
 Voor posts en het itch-devlog, als tweede beeld naast een tekst. Uit de gekeurde liggende droomvideo (8/9/8): van "Now a figure." tot het eindbeeld "Your avatar. In your hand. / Click Joints Pro / No Blender experience needed", met de eigen muziek, zacht in en uit. Label "Render" in elk beeld. CC0 VRoid-avatar, geen AI-beelden, geen v1.3.
 
