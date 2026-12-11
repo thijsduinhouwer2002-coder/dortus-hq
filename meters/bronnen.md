@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-11 10:46 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-11 11:35 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-11)
 
@@ -27,6 +27,8 @@ Gemeten 2026-12-11 10:46 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | superhive-docs | Superhive Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | itch-docs | itch Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | press-kit | dortus.com/click-joints/press, links naar Gumroad (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gids-ai3d | dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gids-mixamo | dortus.com gids Mixamo, Pro- en gratis-knop en bron (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | blender | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 1 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 1 (Superhive) | 11.61 (na kosten) | n.v.t. | 0 |
@@ -44,6 +46,7 @@ Gemeten 2026-12-11 10:46 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
 | twijfel-demo | Twijfelblok: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | results-demo | Real results: naar de Pro demo (11 dec) | nee | 0 | 0 |
+| gids-demo | Gids: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | pro-demo-mail | Mail voor een Pro demo (11 dec) | nee | 0 | 0 |
 | print-foto-mail | Mail met een printfoto (11 dec) | nee | 0 | 0 |
 | beoordeel-extensions | Beoordeel op Extensions | nee | 0 | 0 |
