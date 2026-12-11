@@ -1,0 +1,41 @@
+# gemaakt: 2026-12-11T20:30:25Z
+# workflow: Click Joints Pro Blendkit-zip (eigen id, echte Blender) (.github/workflows/click-joints-pro-blendkit.yml)
+# run: 48869131845 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48869131845
+# commit: 7e3f32a1 tak main gestart door push
+# mislukte stappen: blendkit (4.2.23): Gratis zip en toetsen van 1.2.12 (zelfde commit); blendkit (5.3.0): Gratis zip en toetsen van 1.2.12 (zelfde commit)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== blendkit (4.2.23) / Gratis zip en toetsen van 1.2.12 (zelfde commit) (laatste 15 van 15 regels) =====
+##[group]Run mkdir -p /tmp/oud
+mkdir -p /tmp/oud
+# Knight.blend (CC0) hoort erbij: toetsen_elleboog_lijf.py leest hem via gids_stl_bron.py (5.x).
+git archive [weggehaald: lange hex-reeks] producten/blender-gewrichten commercie/filmpjes/monsters/blends/Knight.blend | tar -x -C /tmp/oud
+cd /tmp/oud/producten/blender-gewrichten
+bash e2e/maak_zip.sh
+# De toets zocht alleen modules op click_joints; de Blendkit-zip heet click_joints_pro.
+sed -i 's/if a.module.endswith("click_joints")\]/if a.module.endswith(("click_joints", "click_joints_pro"))]/' e2e/test_betaald.py
+grep -q 'endswith(("click_joints", "click_joints_pro"))' e2e/test_betaald.py || { echo "FOUT: toets niet aangepast"; exit 1; }
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+fatal: not a tree object: [weggehaald: lange hex-reeks]
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+##[error]Process completed with exit code 2.
+
+===== blendkit (5.3.0) / Gratis zip en toetsen van 1.2.12 (zelfde commit) (laatste 15 van 15 regels) =====
+##[group]Run mkdir -p /tmp/oud
+mkdir -p /tmp/oud
+# Knight.blend (CC0) hoort erbij: toetsen_elleboog_lijf.py leest hem via gids_stl_bron.py (5.x).
+git archive [weggehaald: lange hex-reeks] producten/blender-gewrichten commercie/filmpjes/monsters/blends/Knight.blend | tar -x -C /tmp/oud
+cd /tmp/oud/producten/blender-gewrichten
+bash e2e/maak_zip.sh
+# De toets zocht alleen modules op click_joints; de Blendkit-zip heet click_joints_pro.
+sed -i 's/if a.module.endswith("click_joints")\]/if a.module.endswith(("click_joints", "click_joints_pro"))]/' e2e/test_betaald.py
+grep -q 'endswith(("click_joints", "click_joints_pro"))' e2e/test_betaald.py || { echo "FOUT: toets niet aangepast"; exit 1; }
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+fatal: not a tree object: [weggehaald: lange hex-reeks]
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+##[error]Process completed with exit code 2.
