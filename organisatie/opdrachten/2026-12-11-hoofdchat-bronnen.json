@@ -1,1 +1,11 @@
-{"workflow": "bronnen.yml", "invoer": {}, "van": "hoofdchat", "waarom": "geplande run viel weg"}
+{
+  "workflow": "bronnen.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "geplande run viel weg",
+  "uitslag": {
+    "run_id": 48864564017,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48864564017",
+    "gestart": "2026-12-11T20:02:25Z"
+  }
+}
