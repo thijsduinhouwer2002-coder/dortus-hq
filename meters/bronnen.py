@@ -54,6 +54,7 @@ BRONNEN = {
     "superhive-docs": ("Superhive Pro, link naar de docs (11 dec)", "dortus"),
     "itch-docs": ("itch Pro, link naar de docs (11 dec)", "dortus"),
     "press-kit": ("dortus.com/click-joints/press, links naar Gumroad (11 dec)", "gumroad"),
+    "gids-ai3d": ("dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec)", "gumroad"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
 VOORVOEGSELS = {"dortus-gids-": ("gidsen op dortus.com, Pro- en gratis-knop (11 dec)", "gumroad"),
@@ -66,6 +67,7 @@ KNOPPEN = {
     "twijfel-gratis": ("Twijfelblok: naar de gratis versie (11 dec)", False),
     "twijfel-demo": ("Twijfelblok: naar de Pro demo (11 dec)", False),
     "results-demo": ("Real results: naar de Pro demo (11 dec)", False),
+    "gids-demo": ("Gids: naar de Pro demo (11 dec)", False),
     "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
     "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
     "beoordeel-extensions": ("Beoordeel op Extensions", False),
