@@ -220,6 +220,19 @@ def markeer(ob, kleur, gegevens, maat=None, u=1.0):
 _voortgang_diepte = [0]
 
 
+STIL = [False]  # 11 dec (kopersreis, R1): aan tijdens een knop die veel plekken na elkaar probeert
+
+
+def meld(op, soort, tekst):
+    """self.report, behalve als STIL aan staat: dan geen WARNING of INFO van elke tussenpoging in de statusbalk. Op de
+    VRoid-voorbeeldavatar waren dat negen keer "Too close to another joint" en twee keer "This limb is joined ..."
+    (GEZIEN 11 dec), die een beginner als fouten leest; de knop die STIL aanzet geeft zelf één eindbericht. ERROR
+    blijft: die wordt in bpy.ops een fout die de aanroeper leest. Hier staat STIL nooit aan."""
+    if STIL[0] and "ERROR" not in soort:
+        return
+    op.report(soort, tekst)
+
+
 @contextlib.contextmanager
 def voortgang(wm, stappen):
     """Voortgang als getal op de muiswijzer (Blender progress_begin) tijdens een lange berekening. Geeft stap(i).
@@ -263,14 +276,14 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         dg = context.evaluated_depsgraph_get()
         ok, fout = is_gesloten(bron, dg)  # geëvalueerd: niet toegepaste modifiers tellen mee
         if not ok:
-            self.report({"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
+            meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
                                    "2 faces). Click Make watertight first.")
             return {"CANCELLED"}
         u = eenheid_per_mm(context.scene)
         punt, richting, as_bron = as_en_punt(context, inst, self.kijk_richting)
         terugval = inst.as_bron == "KIJK" and as_bron != "KIJK"
         if terugval:
-            self.report({"WARNING"}, "No 3D viewport found for the view direction; the axis now follows the "
+            meld(self, {"WARNING"}, "No 3D viewport found for the view direction; the axis now follows the "
                                      "Z axis of the 3D cursor. Click Place joint in the 3D viewport.")
         solver = solver_naam()
 
@@ -329,7 +342,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             # Regel Daan (ronde j): de bolnaad mag niet in kom of trechter van een ander gewricht komen.
             ruim_op(hulp)
             bron["cj_te_dicht_mm"] = nodig
-            self.report({"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
+            meld(self, {"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
             return {"CANCELLED"}
         if kleur == "rood":
             ruim_op(hulp)
@@ -340,9 +353,9 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             if inst.soort == "KOGEL":
                 # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
-                self.report({"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene))
+                meld(self, {"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene))
             else:
-                self.report({"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
+                meld(self, {"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
                                          "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
             return {"FINISHED"}
 
@@ -354,9 +367,14 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         else:  # vlak bij de cursor; kogel of pen steekt tot midden_z + r of top_z uit
             diepte = max(abs(maat["midden_z"]) + maat["r"], abs(maat.get("top_z", 0.0))) + 2 * maat["s"]
         ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
+        heel_vlak = False
+        if not ok_lid and melding == een_lid.MELD_VAST and een_lid.HEEL_VLAK[0]:
+            # 11 dec (R2): met HEEL_VLAK door het hele vlak, ook door het haar dat tegen de rug hangt (zie een_lid).
+            een_lid.reset()
+            ok_lid, melding, heel_vlak = True, None, True
         if not ok_lid:
             ruim_op(hulp)
-            self.report({"WARNING"}, melding)
+            meld(self, {"WARNING"}, melding)
             return {"CANCELLED"}
         try:
             deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
@@ -366,12 +384,14 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         uitslag = [is_gesloten(d.data) for d in (deel_a, deel_b)]
         if not all(ok for ok, _ in uitslag):
             ruim_op(hulp)
-            self.report({"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
+            meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                    f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
             return {"CANCELLED"}
         for deel, letter in ((deel_a, "A"), (deel_b, "B")):
             verhuis(deel, f"{bron.name}_{letter}", bron)
             deel["cj_deel"] = letter
+            if heel_vlak:
+                deel["cj_heel_vlak"] = True
         if inst.soort == "KOGEL":
             bm = bmesh.new()
             bm.from_mesh(deel_b.data)
@@ -400,7 +420,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                 o.select_set(False)
         context.view_layer.objects.active = deel_a
         extra = " (axis along the cursor: no 3D viewport)" if terugval else ""
-        self.report({"INFO"}, f"Joint placed. {passing.fit_tekst(kleur, wand)}. {gegevens['cj_duur_s']} s{extra}.{auto_noot}{op_huid}{plek}")
+        meld(self, {"INFO"}, f"Joint placed. {passing.fit_tekst(kleur, wand)}. {gegevens['cj_duur_s']} s{extra}.{auto_noot}{op_huid}{plek}")
         return {"FINISHED"}
 
 

@@ -102,6 +102,9 @@ for n in namen:
 # 0.1.9 (voorbeeld bovenaan, rustige beoordeelregel na export, kogelplek vooraf, voortgang), gekeurd en nagekeurd 10 dec
 # (keuring/2026-12-10-stap2.md): blender_manifest.toml, gesloten.py (= Pro-stand dac2e31a), gewricht.py, meld.py, paneel.py (kortere
 # paneelteksten na het schermbeeld, nakeuring 2).
+# Opnieuw 11 dec (kapitein Click Joints, kopersreis): exporteer.py (melding tijdelijke map als de .blend nog niet bewaard is,
+# keuring/2026-12-11-kopersreis.md), een_lid.py (vlag HEEL_VLAK voor de nek, hier altijd uit) en gewricht.py (meld/STIL,
+# hier altijd uit; HEEL_VLAK gelezen), keuring/2026-12-11-pro-1224.md. Het gratis gedrag verandert alleen in de exportmelding.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
@@ -109,10 +112,10 @@ GEKEURD = {
     "blender_manifest.toml": "bf8a7ea8a91dcb5e5858d5a730438730592d9e1f83904c74a331dde576e87f33",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
-    "exporteer.py": "d0e8b467db37c190b4173cbb8ce7bb075f2520b53a0b59325a8c233f7e3bd03f",
+    "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
     "gesloten.py": "dac2e31acf1fe361634882f2bed4377171f34de2b7221b468477bc10935056c0",
-    "een_lid.py": "549b2fcd0f19543edf92095f8e44e7a6fd9cfa8ac71171f679cb12f726d96674",
-    "gewricht.py": "676ad8395215581c70e648e01f80360507c2a63f1f1e64ee9ec2687744b68557",
+    "een_lid.py": "c22cd99e23a8e1de933132bbb5c965ec579cb131684573740f4c56c877f9c91c",
+    "gewricht.py": "60e6597e9af4bf26adf668e77e5656b49a27ce6e52516e4fdbfc8841fc3d90a3",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",

@@ -258,11 +258,17 @@ def binnen_streng(ob, punt, dg):
     return sum(_snijpunten(bvh, punt, r) % 2 for r in richtingen) >= 2
 
 
-def bvh_van(ob, dg):
+def bvh_van(ob, dg, echt=False):
+    """BVH van het geëvalueerde object in wereldcoördinaten. echt=True: op de echte plek, zonder de verschuiving van
+    Exploded view (1.2.24, zie verloren_stuk)."""
     ev = ob.evaluated_get(dg)
     me = ev.to_mesh()
     try:
-        mw = ob.matrix_world
+        if echt:
+            from ..uit_elkaar import echte_matrix
+            mw = echte_matrix(ob)
+        else:
+            mw = ob.matrix_world
         return BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
     finally:
         ev.to_mesh_clear()
@@ -729,10 +735,15 @@ def verloren_stuk(context, bron, nieuw, centrum, straal, n=400):
     if not delen or not bron.data.vertices:
         return 0.0
     dg = context.evaluated_depsgraph_get()
-    bvhs = [bvh_van(d, dg) for d in delen]
-    eigen = bvh_van(bron, dg)
+    # 1.2.24 (R2, kopersreis 11 dec): de delen op hun echte plek. Met Exploded view aan (de standaard) stond deel B
+    # 1,5 kogel verder; op de VRoid-voorbeeldavatar telde de nek daardoor 14 tot 18% "verloren" (het hele hoofd lag
+    # 11 mm verschoven), met Exploded view uit 0,2% op dezelfde snede (GEZIEN). Toetsen draaiden met Exploded view uit.
+    bvhs = [bvh_van(d, dg, echt=True) for d in delen]
+    eigen = bvh_van(bron, dg, echt=True)  # ook de bron: een gewricht op een verschoven deel B (keuring 1.2.24 K1)
     u = eenheid_per_mm(context.scene)
-    mw, rot = bron.matrix_world, bron.matrix_world.to_3x3()
+    from ..uit_elkaar import echte_matrix
+    mw = echte_matrix(bron)
+    rot = mw.to_3x3()
     ev = bron.evaluated_get(dg)
     me = ev.to_mesh()
     try:
@@ -1000,8 +1011,13 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # 11 dec (MakeHuman-mens van een koper): verliest een snede op de fijne mesh een stuk, dan nog eens
                 # op een dichte kopie (rig_dicht.py). Het eindbericht komt pas na die keuze.
                 from .rig_dicht import met_dichte_kopie
+                from .. import gewricht
                 self._uitslag = None
-                uit = met_dichte_kopie(self, context)
+                gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
+                try:
+                    uit = met_dichte_kopie(self, context)
+                finally:
+                    gewricht.STIL[0] = False
                 if self._uitslag is not None:
                     self.report(*self._uitslag)
                 return uit

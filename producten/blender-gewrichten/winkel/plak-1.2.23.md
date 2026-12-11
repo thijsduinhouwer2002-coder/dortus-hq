@@ -10,12 +10,13 @@
 | | Pro | Blendkit |
 |---|---|---|
 | Bestand | `click_joints_pro-1.2.23.zip` | `click_joints_pro-1.2.23-blendkit.zip` |
-| Inhoud-hash | **`142afc4de87faad5dcaafe49f8bd4fff083a917493459b1b989b268abfd7bf7c`** (63 bestanden) | **`c39e73728d16356058dde5b12028d49b3f5f74730b9cc60f73d63a229df7808e`** (63 bestanden) |
+| Inhoud-hash | **`a342721c8cbded8296d4ba6552ec3aab126fad9d0b8e9c352c667e629f2a7462`** (63 bestanden) | **`36717e24e1cb9162d448d5293b55025b18cad0e6295e398c328e3f2b19e508f8`** (63 bestanden) |
 | Manifest | `id = "click_joints"`, `name = "Click Joints Pro"`, `version = "1.2.23"` | zelfde, `id = "click_joints_pro"` |
-| zip-sha256 van de klaargezette zip | `77c2b165178a5310c0d0273022b5f045c074401d757d7f4909525882ea5d569a` | `548b452c875c7b14bcf68e6ae40c45e419f4b699a3a26d68ec5456ba7107ea65` |
+| zip-sha256 van de klaargezette zip | `f4e93595203cfad7af59143cbfcae71944118841d12bdb637c94891246992651` | `ad5ab32b35403fef036b015e99661089bc94b1bbac8d844a6504ea2cefb903e8` |
 
 - Klaargezet buiten de repo: `C:\Users\thijs\Projects\dortus-uitgaven\click-joints-pro-1.2.23\` (beide zips).
-- Zelf bouwen: `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw <commit van deze kaart> 1.2.23 click_joints_pro-1.2.23.zip 142afc4de87faad5dcaafe49f8bd4fff083a917493459b1b989b268abfd7bf7c` (laatste regel `GELIJK aan de geteste zip`; op Windows eerst `git config core.autocrlf false`) en `bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro-1.2.23-blendkit.zip`. De commit van deze kaart: `git log -1 --format=%H -- producten/blender-gewrichten/winkel/plak-1.2.23.md`.
+- **Hersteld 11 dec avond:** de eerste zips (inhoud-hash 142afc4d) kwamen uit een werkboom met Windows-regeleinden en gaven bij `pro-zip-vast.sh bouw` FOUT. De zips hierboven zijn uit de commit gebouwd; zelfde 63 bestanden, alleen regeleinden anders (vergeleken). De oude staan in de submap `oud-crlf`.
+- Zelf bouwen: `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 3e5a5e97a3127f078954141b8eacf92db7c98aba 1.2.23 click_joints_pro-1.2.23.zip a342721c8cbded8296d4ba6552ec3aab126fad9d0b8e9c352c667e629f2a7462` (laatste regel `GELIJK aan de geteste zip`; op Windows eerst `git config core.autocrlf false`) en `bash producten/blender-gewrichten/winkel/blendkit-zip.sh click_joints_pro-1.2.23-blendkit.zip`. De code komt uit commit `3e5a5e97a3127f078954141b8eacf92db7c98aba` (de eerste commit van deze kaart; latere commits aan de kaart veranderen alleen tekst en hashes).
 - Niet de uitgave-workflow gebruiken. De zip komt nooit in de repo en niet in een openbare release (besluit Thijs 15 nov).
 - De gratis versie verandert niet: de knoppen Shoulder, Hip en Neck zitten alleen in Pro.
 
@@ -35,7 +36,7 @@
 ## Tests
 - Keuring: `keuring/2026-12-11-pro-1223.md` (eerst nee: M1 geen actief object na de weigering, M2 winkeltekst te breed; beide verwerkt, nakeuring daar onderaan).
 - Nieuwe toets `e2e/toetsen_nek_klein.py` (MakeHuman-basis, CC0, 300 mm; cursor een kwart in het nekbot, gedraaid langs het bot; daar kiest de automatische maat 3 mm met Tight in een nek van 16 mm). Met de zip van 1.2.22 in 5.3.0: 3 FOUT (knop gaf FINISHED, kogel 3 mm, oranje). GEZIEN.
-- Met de zip hierboven (142afc4d), lokaal Windows: 0 FOUT in 4.2.23, 5.2.5 en 5.3.0. Melding: "Not placed: only a 3.0 mm ball fits here, too small for this 16 mm thick part (at least 7 mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)". Daarna is de mens weer actief en geselecteerd en werkt Neck rechtop meteen (a2). Controle (b): rechtop op het begin van het nekbot blijft een nek met Good fit. GEZIEN.
+- Met de eerste zip (142afc4d, zelfde code met Windows-regeleinden), lokaal Windows: 0 FOUT in 4.2.23, 5.2.5 en 5.3.0. Melding: "Not placed: only a 3.0 mm ball fits here, too small for this 16 mm thick part (at least 7 mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)". Daarna is de mens weer actief en geselecteerd en werkt Neck rechtop meteen (a2). Controle (b): rechtop op het begin van het nekbot blijft een nek met Good fit. GEZIEN.
 - Koperbestand (bij Thijs) in 5.2.5 met de zip van vlak ervoor (zelfde code, alleen de tip aan het eind van de melding was "or point the 3D cursor along the part"): Neck langs het bot geweigerd ("only a 2.0 mm ball fits here, too small for this 20 mm thick part (at least 8 mm)", met de afronding van toen), het figuur blijft 8 gewrichten; Neck met de cursor rechtop: Good fit, 9 gewrichten. GEZIEN.
 - CI op main: de push van deze kaart start de e2e met de nieuwe toets in de stap Figuurpresets. **Pas plakken als die run groen is in alle drie.**
 

@@ -21,7 +21,7 @@ from mathutils.bvhtree import BVHTree
 
 from ..eigenschappen import eenheid_per_mm
 from ..gesloten import gespiegeld, is_gesloten
-from ..gewricht import kijk_regio, ruim_op, solver_naam, verhuis
+from ..gewricht import kijk_regio, meld, ruim_op, solver_naam, verhuis
 from ..uit_elkaar import echte_matrix
 from .. import een_lid, uit_elkaar
 from . import afstand
@@ -185,7 +185,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         dg = context.evaluated_depsgraph_get()
         ok, fout = is_gesloten(bron, dg)
         if not ok:
-            self.report({"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
+            meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
                                    "2 faces). Click Make watertight first.")
             return {"CANCELLED"}
         u = eenheid_per_mm(context.scene)
@@ -205,7 +205,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         bm.free()
         if uit is None:
             bpy.data.meshes.remove(me)
-            self.report({"WARNING"}, vorm.KIJK_LANGS)
+            meld(self, {"WARNING"}, vorm.KIJK_LANGS)
             return {"CANCELLED"}
         punt, h, buig, lid, as_bron, terugval, bijgesteld = uit
         # Controleur (d), punt 1: niet opnieuw snijden op dezelfde plek van een bestaand scharnier (bijvoorbeeld na
@@ -216,18 +216,18 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         oud_punt = None if oud_punt is None else tuple(oud_punt)
         if any((Vector(punt) - p).length < 2.0 * k + 1e-9 for p, _r, k in oude):
             bpy.data.meshes.remove(me)
-            self.report({"WARNING"}, "There is already a hinge here. Undo first, or use Flip bend in the "
+            meld(self, {"WARNING"}, "There is already a hinge here. Undo first, or use Flip bend in the "
                                      "Redo panel right after placing.")
             return {"CANCELLED"}
         if terugval:
-            self.report({"WARNING"}, "No 3D viewport found for the view direction; the hinge axis now follows "
+            meld(self, {"WARNING"}, "No 3D viewport found for the view direction; the hinge axis now follows "
                                      "the X axis of the 3D cursor.")
         frame = vorm.frame_scharnier(punt, h, buig, lid)
         stand = int(self.stand)
         if self.graden:
             if not GRADEN_MIN <= self.graden <= GRADEN_MAX:
                 bpy.data.meshes.remove(me)
-                self.report({"WARNING"}, f"End stop {self.graden}°: pick {GRADEN_MIN}° to {GRADEN_MAX}°.")
+                meld(self, {"WARNING"}, f"End stop {self.graden}°: pick {GRADEN_MIN}° to {GRADEN_MAX}°.")
                 return {"CANCELLED"}
             stand = int(self.graden)
         gespiegeld_om = False
@@ -251,20 +251,20 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 buig_om = True
             elif nu is False and scharnier_buig.OVERSLAAN[0]:  # geen volgende kandidaat na een overlap
                 bpy.data.meshes.remove(me)
-                self.report({"ERROR"}, f"The parts overlap before they move; the mesh is unchanged. {scharnier_buig.TIP}")
+                meld(self, {"ERROR"}, f"The parts overlap before they move; the mesh is unchanged. {scharnier_buig.TIP}")
                 return {"CANCELLED"}
             elif nu is False:
                 reden = scharnier_buig.MELDING_BUIG
         if maat is None:
             bpy.data.meshes.remove(me)
             bron["cj_weigering"] = reden  # 1.1: Figure from rig zet de reden in "Skipped: ..."
-            self.report({"WARNING"}, reden)
+            meld(self, {"WARNING"}, reden)
             return {"CANCELLED"}
         nodig = vorm.te_dicht(bron, punt, maat, u, bvh)  # 1.1: een scharnier op een ander lid telt niet  # eis 6: zelfde melding als bij de kogel
         if nodig is not None:
             bpy.data.meshes.remove(me)
             bron["cj_te_dicht_mm"] = nodig
-            self.report({"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
+            meld(self, {"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
             return {"CANCELLED"}
         solver = solver_naam()
         # 1.1: met alleen de Exact-solver (Blender voor 4.5) gaf een tweede knie op hetzelfde deel soms open randen
@@ -287,7 +287,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 ruim_op(hulp)
                 bpy.data.meshes.remove(me_bron)
                 bron["cj_weigering"] = melding
-                self.report({"WARNING"}, melding)
+                meld(self, {"WARNING"}, melding)
                 return {"CANCELLED"}
             try:
                 deel_a, deel_b = vorm.snij(hulp, werk, frame_i, maat, solver)
@@ -303,7 +303,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 if i < laatste:
                     continue
                 bpy.data.meshes.remove(me_bron)
-                self.report({"ERROR"}, f"The cut failed ({e}); the mesh is unchanged.")
+                meld(self, {"ERROR"}, f"The cut failed ({e}); the mesh is unchanged.")
                 return {"CANCELLED"}
             finally:
                 een_lid.reset()
@@ -318,13 +318,13 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 bpy.data.meshes.remove(me_bron)
                 bron["cj_weigering"] = (f"The cut left a loose piece (part A {los[0]}, part B {los[1]} pieces); "
                                         "the mesh is unchanged")
-                self.report({"WARNING"}, bron["cj_weigering"] + ".")
+                meld(self, {"WARNING"}, bron["cj_weigering"] + ".")
                 return {"CANCELLED"}
             if los is not None:
                 continue
             if i == laatste:
                 bpy.data.meshes.remove(me_bron)
-                self.report({"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
+                meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                        f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
                 return {"CANCELLED"}
         # 1.2.12 (melding Beeldmaker): verdween ver van het gewricht een stuk van het figuur (een scharnieras langs
@@ -368,7 +368,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 finally:
                     scharnier_buig.OVERSLAAN[0] -= 1
             tip = f" {scharnier_buig.TIP}" if as_bron == "KIJK" else ""  # 9 dec: scharnier_buig.py
-            self.report({"ERROR"}, f"The parts overlap before they move; the mesh is unchanged.{tip}")
+            meld(self, {"ERROR"}, f"The parts overlap before they move; the mesh is unchanged.{tip}")
             return {"CANCELLED"}
         # 1.1 run 25: botst het vlees voor de stand, dan de zwaairuimte van B uit A halen (scharnier_zwaai.py).
         voor_oud = voor
@@ -440,7 +440,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             if terug:
                 deel["cj_verlies"] = list(verlies.LAATST[0])
         extra = f" Cursor on the surface: {bijgesteld}." if bijgesteld else ""  # 1.2.7, cursor_lid.py
-        self.report({"WARNING"} if beweeg.geen_stop(voor) or terug else {"INFO"},
+        meld(self, {"WARNING"} if beweeg.geen_stop(voor) or terug else {"INFO"},
                     f"{melding}{extra} {gegevens['cj_duur_s']} s.")
         return {"FINISHED"}
 

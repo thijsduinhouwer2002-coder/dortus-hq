@@ -28,6 +28,11 @@ MELD_VAST = ("This limb is joined to another part of the mesh on both sides of t
 MELD_DICHT = ("Another part of the mesh is too close to this limb (for example the other leg), so the joint would "
               "cut it too. Pick another spot, or move the parts a little apart first.")
 
+# 11 dec (kopersreis, R2): een vlag voor de nek, standaard uit. Op de VRoid-voorbeeldavatar hangt na Make watertight
+# het haar tegen de rug; de snede door de nek raakt ook het haar en dan zijn hoofd en romp aan beide kanten verbonden
+# (MELD_VAST), dus de nek lukte nooit. Staat de vlag aan, dan mag de snede voor de nek door het hele vlak, ook door dat
+# haar: het bovenste haar gaat met het hoofd mee, de rest blijft aan de rug. Hier staat hij nooit aan.
+HEEL_VLAK = [False]
 STAND = {"h": None, "kant": None, "solver": None, "bronnen": {}}
 LAATSTE = {}  # voor de toetsen: wat bereid de laatste keer besloot
 PROEF = []  # 0.1.3 (#306): punten van het lid zelf (zonder marge), in het frame; _samen kijkt of H ze bevat

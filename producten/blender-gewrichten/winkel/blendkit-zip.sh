@@ -11,10 +11,10 @@
 #     pakt opnieuw in en eindigt met GELIJK (exit 0) of FOUT (exit 1) tegen de vaste inhoud-hash hieronder.
 set -euo pipefail
 
-COMMIT="${CJ_COMMIT:-$(git -C "$(dirname "$0")" log -1 --format=%H -- plak-1.2.23.md)}"
+COMMIT="${CJ_COMMIT:-3e5a5e97a3127f078954141b8eacf92db7c98aba}"  # de code van 1.2.23 (plak-1.2.23.md)
 VERSIE=1.2.23
-PRO_HASH=142afc4de87faad5dcaafe49f8bd4fff083a917493459b1b989b268abfd7bf7c       # gewone Pro-zip (Gumroad, Superhive)
-BLENDKIT_HASH=c39e73728d16356058dde5b12028d49b3f5f74730b9cc60f73d63a229df7808e  # zelfde 63 bestanden, alleen het id anders
+PRO_HASH=a342721c8cbded8296d4ba6552ec3aab126fad9d0b8e9c352c667e629f2a7462       # gewone Pro-zip (Gumroad, Superhive)
+BLENDKIT_HASH=36717e24e1cb9162d448d5293b55025b18cad0e6295e398c328e3f2b19e508f8  # zelfde 63 bestanden, alleen het id anders
 
 uit="$(realpath -m "${1:?gebruik: blendkit-zip.sh <uit.zip>}")"
 hier="$(cd "$(dirname "$0")" && pwd)"

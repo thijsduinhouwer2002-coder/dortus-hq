@@ -148,6 +148,8 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     from . import scharnier_vorm
     knie = sleutel == "KNEE" and soort == "HINGE" and not soort_over  # de schuine knie (#1073) houdt de oude as
     scharnier_vorm.TERUG[0] = False
+    from .. import een_lid
+    een_lid.HEEL_VLAK[0] = sleutel == "NECK"  # 1.2.24 (R2): de nek mag door het haar dat tegen de rug hangt
     if knie:
         scharnier_vorm.ACHTER_NU[0] = scharnier_vorm.ACHTER_KNIE  # 1.2.21: as midden in de knie (scharnier_vorm)
     try:
@@ -170,6 +172,7 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     finally:
         scharnier_vorm.ACHTER_NU[0] = None
         scharnier_vorm.TERUG[0] = False
+        een_lid.HEEL_VLAK[0] = False
     if isinstance(uitslag, RuntimeError):
         return False, str(uitslag).replace("Error: ", "").strip(), []
     if "FINISHED" not in uitslag:
@@ -209,6 +212,8 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
         from .kogel_lid import BINNEN_TEKST
         wat = nieuw[0]["cj_bijgesteld"]
         noot = f" {wat}." if wat == BINNEN_TEKST else f" Cursor on the surface: {wat}."  # 1.2.11: issue 419
+    if nieuw[0].get("cj_heel_vlak"):  # 1.2.24 (R2)
+        noot += " Hair or clothing that touches the body here was cut at the same height."
     return True, f"{naam}: {SOORT_TEKST[soort_echt].lower()}, {bereik_tekst(soort_echt, g)}.{noot}", nieuw
 
 
