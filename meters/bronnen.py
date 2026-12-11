@@ -55,6 +55,7 @@ BRONNEN = {
     "itch-docs": ("itch Pro, link naar de docs (11 dec)", "dortus"),
     "press-kit": ("dortus.com/click-joints/press, links naar Gumroad (11 dec)", "gumroad"),
     "gids-ai3d": ("dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec)", "gumroad"),
+    "gids-mixamo": ("dortus.com gids Mixamo, Pro- en gratis-knop en bron (11 dec)", "gumroad"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
 VOORVOEGSELS = {"dortus-gids-": ("gidsen op dortus.com, Pro- en gratis-knop (11 dec)", "gumroad"),
