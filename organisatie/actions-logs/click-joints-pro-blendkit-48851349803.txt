@@ -1,0 +1,21 @@
+# gemaakt: 2026-12-11T18:50:31Z
+# workflow: Click Joints Pro Blendkit-zip (eigen id, echte Blender) (.github/workflows/click-joints-pro-blendkit.yml)
+# run: 48851349803 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48851349803
+# commit: 3e5a5e97 tak main gestart door push
+# mislukte stappen: blendkit (5.3.0): Blendkit-zip bouwen (moet GELIJK zeggen); blendkit (4.2.23): Blendkit-zip bouwen (moet GELIJK zeggen)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== blendkit (5.3.0) / Blendkit-zip bouwen (moet GELIJK zeggen) (laatste 5 van 5 regels) =====
+##[group]Run bash producten/blender-gewrichten/winkel/blendkit-zip.sh /tmp/blendkit.zip
+bash producten/blender-gewrichten/winkel/blendkit-zip.sh /tmp/blendkit.zip
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[error]Process completed with exit code 1.
+
+===== blendkit (4.2.23) / Blendkit-zip bouwen (moet GELIJK zeggen) (laatste 5 van 5 regels) =====
+##[group]Run bash producten/blender-gewrichten/winkel/blendkit-zip.sh /tmp/blendkit.zip
+bash producten/blender-gewrichten/winkel/blendkit-zip.sh /tmp/blendkit.zip
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[error]Process completed with exit code 1.
