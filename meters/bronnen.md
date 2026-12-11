@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-11 10:30 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-11 10:46 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-11)
 
@@ -27,8 +27,8 @@ Gemeten 2026-12-11 10:30 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | superhive-docs | Superhive Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | itch-docs | itch Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | press-kit | dortus.com/click-joints/press, links naar Gumroad (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
-| blender | andere bron (niet door ons gezet of ouder) | 2 | onbekend | onbekend | 1 | onbekend |
-| digitalproduction.com | andere bron (niet door ons gezet of ouder) | 2 | onbekend | onbekend | onbekend | onbekend |
+| blender | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 1 | 0 |
+| digitalproduction.com | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 1 (Superhive) | 11.61 (na kosten) | n.v.t. | 0 |
 
 ## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-11)
@@ -47,9 +47,9 @@ Gemeten 2026-12-11 10:30 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | pro-demo-mail | Mail voor een Pro demo (11 dec) | nee | 0 | 0 |
 | print-foto-mail | Mail met een printfoto (11 dec) | nee | 0 | 0 |
 | beoordeel-extensions | Beoordeel op Extensions | nee | 0 | 0 |
-| menu-pro | ander event | ? | 1 | onbekend |
-| naar-tools-split | ander event | ? | 2 | onbekend |
-| split-bestand-geladen | ander event | ? | 4 | onbekend |
+| menu-pro | ander event | ? | 1 | 0 |
+| naar-tools-split | ander event | ? | 2 | 0 |
+| split-bestand-geladen | ander event | ? | 4 | 0 |
 
 Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):
 
