@@ -38,6 +38,11 @@ FPS = 30
 film = {"fps": FPS, "delen": {}, "kliks": [], "metingen": {}, "vangnet": [], "echt": True, "laat": []}
 # Stem eerst (tijden_lang.py): elke stap wacht op zijn zin, zodat beeld en stem zonder knippen gelijk lopen.
 TIJDEN = json.load(open(os.environ["CC_TIJDEN"])) if os.environ.get("CC_TIJDEN") else None
+# yt-lang run 2: twee losse Blender-sessies (gratis, dan Pro) op één tijdlijn. Run 1 wisselde de extensie midden in de
+# sessie en daarna vond de OCR geen enkele Pro-knop (vermoeden: paneel na de wissel kapot). Nu: CJ_DEEL=gratis neemt
+# beeld 0 tot WISSEL_N op, CJ_DEEL=pro begint zijn klok op WISSEL_N; voeg.py plakt ze aan elkaar.
+DEEL = os.environ.get("CJ_DEEL", "pro")
+WISSEL_N = int(round((TIJDEN["zinnen"][11]["eind"] + 0.3) * 30)) if TIJDEN else 0
 D = xdisplay.Display()
 MUIS = {"x": 300, "y": 1100}
 K = {"n": 0, "rec": False, "haken": [], "ff": None, "sct": None, "muis": None}
@@ -112,7 +117,7 @@ def begin_opname():
          "-f", "mpegts", os.path.join(MAP, "scherm-ruw.ts")], stdin=subprocess.PIPE)
     K["muis"] = open(os.path.join(MAP, "muis.txt"), "w", buffering=1)
     K["rec"] = True
-    K["n"] = 0
+    K["n"] = WISSEL_N if DEEL == "pro" else 0
     log(f"KORT opname begint, scherm {mon['width']}x{mon['height']}")
 
 
@@ -664,7 +669,8 @@ def opzet():
     """Niet opgenomen: Pro erin, lege scène zonder kubus, gewone indeling. De avatar komt pas in beeld via File > Import."""
     log(f"Blender {bpy.app.version_string}")
     # yt-lang: eerst de gratis Click Joints (deel 1); Pro komt pas bij zin 13 (wissel_naar_pro)
-    bpy.ops.extensions.package_install_files(filepath=GRATIS, repo="user_default", enable_on_install=True)
+    bpy.ops.extensions.package_install_files(filepath=GRATIS if DEEL == "gratis" else ZIP, repo="user_default",
+                                             enable_on_install=True)
     yield 0.5
     s = bpy.context.scene
     for o in list(s.objects):
@@ -715,16 +721,21 @@ def figuur_lijst():
     return uit
 
 
-def shift_rechts(x, y):
-    """Shift + rechtsklik (3D-cursor op het oppervlak), echte X-invoer."""
+def shift_rechts():
+    """Shift + rechtsklik (3D-cursor op het oppervlak), echte X-invoer, verdeeld over een paar beelden zoals een hand
+    (run 1: alles in één tik, de cursor bewoog niet)."""
     m = D.keysym_to_keycode(XK.string_to_keysym("Shift_L"))
     xtest.fake_input(D, X.KeyPress, m)
     D.sync()
+    yield 2.0 / FPS
     xknop(3, True)
+    film["kliks"].append(round(tijd(), 3))
+    yield 2.0 / FPS
     xknop(3, False)
+    yield 2.0 / FPS
     xtest.fake_input(D, X.KeyRelease, m)
     D.sync()
-    film["kliks"].append(round(tijd(), 3))
+    yield 1.0 / FPS
 
 
 def voorbeeld_obj():
@@ -780,20 +791,18 @@ def gratis_deel(midden_x, w):
     E = importlib.import_module("bl_ext.user_default.click_joints.eigenschappen")
     e = E.eenheid_per_mm(s)
     voor = Quaternion((1, 0, 0), math.radians(90))   # recht van voren (numpad 1): zo is Shift + rechtsklik getoetst
-    yield kader([ob], duur=1.0, factor=0.95, rot=voor)
-    yield 1.2
+    yield kader([ob], duur=1.2, factor=0.65, rot=voor)
+    yield 1.3
     # zin 8: Shift + rechtsklik op de voorkant van de rechterknie (x = -11 mm, z = 26 mm in voorbeeld.py)
-    yield from op(8, 0.2)
+    yield from op(8, 0.1)
     knie = ob.matrix_world @ (Vector((-11.0, 0.0, 26.0)) * e)
-    yield kader([ob], duur=0.8, factor=0.6, rot=voor)
-    yield 0.9
     pt = scherm_punt(tuple(knie))
     film["metingen"]["knie_punt"] = pt
     c0 = s.cursor.location.copy()
     if pt:
         yield from naar(pt[0], pt[1], 0.6)
-        yield from op(8, 1.6)
-        shift_rechts(pt[0], pt[1])
+        yield from op(8, 1.3)
+        yield from shift_rechts()
         deel("cursor op knie")
     yield 0.5
     if (s.cursor.location - c0).length < 1e-6:
@@ -803,13 +812,16 @@ def gratis_deel(midden_x, w):
     # zin 9: Place joint
     yield from op(9, 0.3)
     voor_n = len([o for o in s.objects if o.get("cj_deel")])
-    yield from druk("Place joint", vak=rect("UI"), scrol=10, niet="below")   # niet de tip "then click Place joint below."
+    yield from druk("Place joint", vak=rect("UI"), scrol=-10, niet="below")   # run 1: +10 scrolde de verkeerde kant op   # niet de tip "then click Place joint below."
     yield 0.6
     delen = [o for o in s.objects if o.get("cj_deel")]
     if len(delen) <= voor_n:
         film["vangnet"].append("place joint")
         try:
-            bpy.ops.click_joints.plaats()
+            venster, gebied = gebied_3d()
+            regio = next(r for r in gebied.regions if r.type == "WINDOW")
+            with bpy.context.temp_override(window=venster, area=gebied, region=regio):
+                bpy.ops.click_joints.plaats(kijk_richting=(0.0, 1.0, 0.0))
         except Exception as f_:  # noqa: BLE001
             log(f"KORT plaats {f_}")
         delen = [o for o in s.objects if o.get("cj_deel")]
@@ -824,7 +836,9 @@ def gratis_deel(midden_x, w):
     we = rect("WINDOW")
     yield from naar(we[0] + int(we[2] * 0.42), we[1] + int(we[3] * 0.55), 0.5)
     if TIJDEN:
-        yield from wacht(TIJDEN["zinnen"][12 - 1]["eind"] + 0.3, True, "gratis eind", 55)
+        yield from wacht(WISSEL_N / FPS - 0.5, True, "gratis eind", 55)
+    while K["n"] < WISSEL_N:   # precies tot het wisselbeeld (voeg.py knipt of rekt hier)
+        yield 1.0 / FPS
     deel("gratis klaar")
 
 
@@ -860,11 +874,10 @@ def verloop():
     yield 0.6
     teken()
     begin_opname()
-    deel("start")
-    yield from gratis_deel(midden_x, w)
-    yield from wissel_naar_pro()
-    w = rect("WINDOW")
-    midden_x = w[0] + w[2] // 2
+    deel("start" if DEEL == "gratis" else "pro")
+    if DEEL == "gratis":
+        yield from gratis_deel(midden_x, w)
+        return
     # ---------------------------------------------------------- HOOFDSTUK import: File > Import > glTF 2.0
     yield from naar(midden_x + 120, w[1] + int(w[3] * 0.55), 0.4)
     yield from sleep_middel(-120, 0, 1.6)
