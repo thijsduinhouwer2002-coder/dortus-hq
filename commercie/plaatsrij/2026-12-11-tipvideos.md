@@ -1,4 +1,4 @@
-STATUS: GEKEURD alle vijf. Video 1, 2, 3 en 5: aparte keurder aaeabf9 (keuring en nakeuring); video 4: derde aparte keurder ja na herstel (alles in `commercie/plaatsrij/keuring-2026-12-11-tipvideos.md`). YouTube Shorts: de hoofdchat plaatst, 1 per dag om 16:00 vanaf za 12 dec (akkoord hoofdchat 11 dec). TikTok: status "wacht op besluit Thijs" (stopregel vanaf 14 dec in `marketing/REGELS.md`; de hoofdchat legt het Thijs voor). Instagram en X: nee.
+STATUS: GEKEURD alle vijf. Video 1, 2, 3 en 5: aparte keurder aaeabf9 (keuring en nakeuring); video 4: derde aparte keurder ja na herstel (alles in `commercie/plaatsrij/keuring-2026-12-11-tipvideos.md`). YouTube Shorts: ingepland door de hoofdchat, 17:07 vanaf za 12 dec. TikTok: status "wacht op besluit Thijs" (stopregel vanaf 14 dec in `marketing/REGELS.md`; de hoofdchat legt het Thijs voor). Instagram en X: nee.
 
 # Vijf tipvideo's: gewrichten en figuren printen
 
@@ -149,7 +149,7 @@ Where does a printed figure break? Between the layers. A thin arm printed standi
 ```
 
 ## Plan (1 per dag per kanaal)
-- **YouTube Shorts (hoofdchat, YouTube Studio, @Dortusapps):** 1 per dag om 16:00 NL (beste uur volgens Metricool, `2026-12-10-social-film.md`; akkoord hoofdchat 11 dec): za 12 dec video 1, zo 13 dec video 2, ma 14 dec video 3, di 15 dec video 5, wo 16 dec video 4 (als die dan gekeurd is; zo staat 4 ook niet direct na 1, Kan van de tweede keurder). Altered content: Yes. Niet voor kinderen. Als gerelateerde video de nieuwste lange Pro-video (REGELS).
+- **YouTube Shorts (hoofdchat, YouTube Studio, @Dortusapps): ingepland door de hoofdchat (11 dec), steeds 17:07 NL:** za 12 dec video 1, zo 13 dec video 2, ma 14 dec video 3, di 15 dec video 4 (gekeurd door de derde keurder), daarna video 5. Altered content: Yes. Niet voor kinderen.
 - **TikTok (Roep, Metricool): wacht op besluit Thijs** (stopregel vanaf 14 dec). Kaarten staan klaar. Als Thijs ja zegt: 12 dec 10:00 en 13 tot 17 dec 18:00 zijn al bezet (`marketing/wachtrij/`, `commercie/geplaatst.md`; hooguit 1 per dag). Daarom vr 18 dec tot di 22 dec, 18:00 NL, video 1 tot 5. Voorstel aan de hoofdchat: de opdracht zegt dat tips de productdemo's vervangen; wil de hoofdchat sneller, dan kan zij de Pro-knie-haken van 15, 16 en 17 dec (`tiktok-hook-*-pro-knie*`) laten vervangen door tip 1 tot 3. Dat beslist de hoofdchat, niet ik. Quotum Metricool (20 per maand voor het merk) telt Roep.
 - **Meten:** YouTube: bezoek op `/yt` met `utm_source=yt-tip1` tot `yt-tip5` (Amami), weergaven in de RSS. TikTok: de link is daar niet klikbaar; bezoek op `/tt` per plaatsdag, doel in de wachtrijkaart met `utm_source=tiktok-tip1` tot `tiktok-tip5`. Verkoop: Gumroad.
 
