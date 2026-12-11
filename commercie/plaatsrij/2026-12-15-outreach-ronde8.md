@@ -11,7 +11,7 @@ Herinnering na 5 dagen, alleen aan wie niet antwoordde, één keer. Uit `commerc
 - **do 17 en vr 18 dec:** herinneringen ronde 5 (BOOTH en CHAOS FRAME-formulier, geen herinnering via formulier) en ronde 6 (This Printed Thing, Nir Levie, AMP Multi Media; Aka nooit). Ronde 7 valt op 18 en 19 dec.
 - **Voorstel:** di 15 dec mail 1 tot 6 (6 mails), wo 16 dec mail 7 (formulier) plus 3 herinneringen = 4. Ruim onder 20. Geen BOOTH-berichten in deze ronde.
 
-Vorm zoals ronde 4 tot 7 (gekeurd): eerst één vraag over hun eigen werk, droom eerst, geen link, geen prijs, niets uit v1.3, nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), gemaakt voor tweearmige, tweebenige personages, het best vanaf ongeveer 20 cm; zonder rig eerst riggen of de gewrichten zelf aanklikken. Geen concurrent noemen (ook niet de AI-tool die zelf gewrichten zet, al kennen mail 6 en 7 die). Aanbod: gratis Pro, of Studio voor wie verkoopt, in ruil voor een printfoto als het bevalt; affiliatelink pas na een ja. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-15-ronde8-adressen.md` (staat bij Thijs).
+Vorm zoals ronde 4 tot 7 (gekeurd): eerst één vraag over hun eigen werk, droom eerst, geen link, geen prijs, niets uit v1.3, nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), gemaakt voor tweearmige, tweebenige personages, het best vanaf ongeveer 20 cm; zonder rig eerst riggen of de gewrichten zelf aanklikken. Geen concurrent noemen. Mail 6 en 7 kennen een AI-tool die zelf kogelgewrichten zet (sinds juni 2026); daarom zeggen ze eerlijk wat Click Joints anders doet, zonder die tool te noemen of af te kraken: de rig lezen in Blender, scharnieren met een stop, zelf de speling kiezen (hoofdchat 11 dec; Superhive Pro noemt end stops met back stop, clearance in mm en de Fit test strip, GEZIEN curl 11 dec). Aanbod: gratis Pro, of Studio voor wie verkoopt, in ruil voor een printfoto als het bevalt; affiliatelink pas na een ja. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-15-ronde8-adressen.md` (staat bij Thijs).
 
 ## Voor het versturen (hoofdchat)
 1. Uur van de ontvanger: 1 VS, 2 Duitsland, 3 VS, 4 Frankrijk (GOK), 5 Estland (bedrijf; woonplaats GOK), 6 en 7 Japan.
@@ -113,7 +113,7 @@ Vorm zoals ronde 4 tot 7 (gekeurd): eerst één vraag over hun eigen werk, droom
 > はじめまして。オランダのDortusのThijsと申します。
 > YouTubeで、セルフィー1枚から25cmのフィギュアを作られた動画を拝見しました。とても分かりやすく、楽しい動画でした。
 > ひとつ質問させてください。あのフィギュアを、腕や脚を動かしてポーズを変えられるようにしてみたいと思ったことはありますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。ひじやひざのヒンジにはストッパーが付くので逆向きに曲がらず、すき間（クリアランス）もお使いのプリンターに合わせてご自身で選べます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。Pro版の無料ライセンスをお送りします。気に入っていただけたら、プリントした写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -130,7 +130,7 @@ Vorm zoals ronde 4 tot 7 (gekeurd): eerst één vraag over hun eigen werk, droom
 > はじめまして。オランダのDortusのThijsと申します。
 > YouTubeで、1枚の画像から動かせるフィギュアを作られた動画と、ご自身のイラストをフィギュアにされた動画を拝見しました。
 > ひとつ質問させてください。動かせるフィギュアを作ってみて、関節まわりで難しかった点や、もっとこうしたいと思った点はありましたか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、Blenderの中で3Dプリント用の動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、Blenderの中で3Dプリント用の動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。ひじやひざのヒンジにはストッパーが付くので逆向きに曲がらず、すき間（クリアランス）もお使いのプリンターに合わせてご自身で選べます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。Pro版の無料ライセンスをお送りします（作品を販売される場合は商用ライセンス付きのStudio版）。気に入っていただけたら、プリントした写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
