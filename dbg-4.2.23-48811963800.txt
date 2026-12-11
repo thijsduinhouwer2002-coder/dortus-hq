@@ -1,0 +1,212 @@
+[dbg] blender 4.2.23 LTS solver EXACT voxel_mm 0.5
+[dbg] fijn: v 13380 f 13378 fout 0 vol 320611.5
+[dbg] kopie: mens_gesloten v 293296 f 293294 fout 0 vol 321947.2 cj_voxel 0.5000000516573588 0.9s
+[dbg] kopie kader [-89.24, -38.01, 0.07] [89.24, 38.02, 299.96]
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 7.661 s.
+[dbg]   verloren_stuk bron mens_gesloten delen ['mens_gesloten_A', 'mens_gesloten_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A v 279703 f 279252 fout 0 vol 316910.0
+[dbg]     deel mens_gesloten_B v 12712 f 12413 fout 0 vol 3509.6
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 140°. 7.495 s.
+[dbg]   verloren_stuk bron mens_gesloten_A delen ['mens_gesloten_A_A', 'mens_gesloten_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A v 266966 f 266089 fout 0 vol 312308.3
+[dbg]     deel mens_gesloten_A_B v 11888 f 11605 fout 0 vol 3133.7
+Info: Hinge placed. Bends 0° to 120°. 6.973 s.
+[dbg]   verloren_stuk bron mens_gesloten_A_A delen ['mens_gesloten_A_A_A', 'mens_gesloten_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A v 237281 f 235866 fout 0 vol 292682.6
+[dbg]     deel mens_gesloten_A_A_B v 28039 f 27700 fout 0 vol 17171.4
+Info: Hinge placed. Bends 0° to 120°. 7.941 s.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A delen ['mens_gesloten_A_A_A_A', 'mens_gesloten_A_A_A_B'] -> 0.000 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A v 207523 f 205641 fout 0 vol 273054.6
+[dbg]     deel mens_gesloten_A_A_A_B v 28044 f 27698 fout 0 vol 17173.6
+Info: Joint placed. Good fit. 4.792 s. Ball centre 6 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.889 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2029 f 2001 fout 0 vol 610.0
+[dbg]     deel mens_gesloten_A_A_A_A_B v 29915 f 29598 fout 0 vol 24282.8
+Info: Joint placed. Good fit. 4.368 s. Ball centre 6 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.852 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2029 f 2001 fout 0 vol 690.1
+[dbg]     deel mens_gesloten_A_A_A_A_B v 31705 f 31343 fout 0 vol 25164.6
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol 0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol 0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol 0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 12 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.199 s. Ball centre 4 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.839 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2045 f 2017 fout 0 vol 153.9
+[dbg]     deel mens_gesloten_A_A_A_A_B v 26 f 18 fout 0 vol 0.0
+Info: Joint placed. Good fit. 3.175 s. Ball centre 4 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.839 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2045 f 2017 fout 0 vol 154.6
+[dbg]     deel mens_gesloten_A_A_A_A_B v 26 f 18 fout 0 vol 0.0
+[dbg]   niet gesloten (mesh): cj_deel_a f 17815 fout 781 vol 13056.48
+[dbg]   niet gesloten (mesh): cj_deel_a f 17815 fout 781 vol 13056.48
+[dbg]   niet gesloten (mesh): cj_deel_a f 17815 fout 781 vol 13056.48
+Error: The cut gave no watertight parts (bad edges: part A 781, part B 0); the mesh is unchanged.
+Info: Joint placed. Good fit. 3.211 s. Ball centre 5 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.839 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2045 f 2017 fout 0 vol 239.0
+[dbg]     deel mens_gesloten_A_A_A_A_B v 26 f 18 fout 0 vol 0.0
+Info: Joint placed. Good fit. 3.229 s. Ball centre 5 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.839 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2045 f 2017 fout 0 vol 290.1
+[dbg]     deel mens_gesloten_A_A_A_A_B v 26 f 18 fout 0 vol 0.0
+Info: Joint placed. Good fit. 3.35 s. Ball centre 5 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.837 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2045 f 2017 fout 0 vol 348.7
+[dbg]     deel mens_gesloten_A_A_A_A_B v 26 f 18 fout 0 vol 0.0
+[dbg]   niet gesloten (mesh): cj_deel_b f 18 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 18 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 18 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Info: Joint placed. Good fit. 3.251 s. Ball centre 6 mm past the cursor, along the axis.
+[dbg]   verloren_stuk bron mens_gesloten_A_A_A_A delen ['mens_gesloten_A_A_A_A_A', 'mens_gesloten_A_A_A_A_B'] -> 0.837 (grens 0.06)
+[dbg]     deel mens_gesloten_A_A_A_A_A v 2029 f 2001 fout 0 vol 418.1
+[dbg]     deel mens_gesloten_A_A_A_A_B v 26 f 18 fout 0 vol 0.0
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 6 mm past the cursor, along the axis.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Warning: 4 joints · 2 rig · 2 mirror. Skipped: Neck (the cut lost part of the model here, place it by hand); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut lost part of the model here, place it by hand); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer
+[dbg] uitslag {'FINISHED'} 217s overgeslagen: Neck (the cut lost part of the model here, place it by hand); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut lost part of the model here, place it by hand); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer 
+[dbg] KLAAR
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+[dbg]   niet gesloten (mesh): cj_deel_b f 6 fout 0 vol -0.00
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Warning: 4 joints · 2 rig · 2 mirror. Skipped: Neck (the cut lost part of the model here, place it by hand); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut lost part of the model here, place it by hand); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[dbg] uitslag {'FINISHED'} 217s overgeslagen: Neck (the cut lost part of the model here, place it by hand); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut lost part of the model here, place it by hand); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[dbg] KLAAR
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'mh_base.obj' took 9.98 ms
+
+Blender quit
