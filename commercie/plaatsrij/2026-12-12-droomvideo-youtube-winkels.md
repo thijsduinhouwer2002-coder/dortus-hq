@@ -1,6 +1,6 @@
 # Liggende droomvideo als winkelvideo via YouTube (Superhive, itch, BOOTH), 12 dec
 
-STATUS: GEKEURD (tekst: Daan 11 dec, nakeuring 8/9/9 akkoord; video's al GEKEURD 8/9/8)
+STATUS: GEPLAATST 11 dec avond (hoofdchat): YouTube EN aSZYpGMjmio, JA 1BLOss691Z8; itch, Superhive (beide plekken) en BOOTH vervangen, curl GEZIEN. Open: categorie Science & Technology en vastgepinde reactie nog zetten. Was: GEKEURD (Daan 8/9/9)
 
 Masterplan stap 1, laatste stuk. Superhive, itch (trailer) en BOOTH nemen alleen YouTube-links. Twee openbare uploads op @Dortusapps: Engels (Superhive, itch) en Japans (BOOTH). Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
