@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-11 01:10 NL, https://duinhouwer8.gumroad.com/l/click-cuts
+# GEZIEN met curl 2026-12-11 23:28 NL, https://duinhouwer8.gumroad.com/l/click-cuts
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Cuts: Blender Add-on to Split Models for 3D Printing to Fit Your Printer Bed

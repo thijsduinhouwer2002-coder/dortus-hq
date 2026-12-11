@@ -1,32 +1,38 @@
-# GEZIEN met curl 2026-12-11 01:10 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-11 23:28 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】 - Dortus - BOOTH
-meta description: 自分のキャラクターが、好きなポーズで机の上に。VRoid・VRChatアバターやMixamoなど、リグ付きのキャラクターを3Dプリント用の可動フィギュアにするBlenderアドオン（Blender addon）です。 肩と首にはボールジョイント（球体関節）、ひじ・ひざ・股関節にはストッパー付きヒンジ。Rig in. Joints out.（リグを読み込めば、関節はおまかせ。）VRoid（.vrm）、Blenderでリグを入れたモデル、MeshyやTripoなどのツールで作ったモデルに対応しています。 Blenderの経験は不要。キャラクターを読み込んで、Figure from rig
+meta description: あなたのキャラクターが、机の上に立つ。 VRoidで作ったアバター。VRChatでいつも一緒のアバター。何か月も動かしてきたMixamoのキャラクター。今はまだ、画面の中にしかいません。 Click Joints Pro は、そのキャラクターを3Dプリント用の可動フィギュア（球体関節）にするBlenderアドオン（Blender addon）です。手に取って、ひざを曲げて、腕を上げて、首をかしげる。いちばんその子らしいポーズで、机に飾れます。やっと、手で持てる。 Blenderの経験は不要。キャラクターを読み込んで、ボタンを押して、パーツを書き出すだけ。Rig in. Joints
 og:title: Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】 - Dortus - BOOTH
-og:description: 自分のキャラクターが、好きなポーズで机の上に。VRoid・VRChatアバターやMixamoなど、リグ付きのキャラクターを3Dプリント用の可動フィギュアにするBlenderアドオン（Blender addon）です。 肩と首にはボールジョイント（球体関節）、ひじ・ひざ・股関節にはストッパー付きヒンジ。Rig in. Joints out.（リグを読み込めば、関節はおまかせ。）VRoid（.vrm）、Blenderでリグを入れたモデル、MeshyやTripoなどのツールで作ったモデルに対応しています。 Blenderの経験は不要。キャラクターを読み込んで、Figure from rig
+og:description: あなたのキャラクターが、机の上に立つ。 VRoidで作ったアバター。VRChatでいつも一緒のアバター。何か月も動かしてきたMixamoのキャラクター。今はまだ、画面の中にしかいません。 Click Joints Pro は、そのキャラクターを3Dプリント用の可動フィギュア（球体関節）にするBlenderアドオン（Blender addon）です。手に取って、ひざを曲げて、腕を上げて、首をかしげる。いちばんその子らしいポーズで、机に飾れます。やっと、手で持てる。 Blenderの経験は不要。キャラクターを読み込んで、ボタンを押して、パーツを書き出すだけ。Rig in. Joints
 
-自分のキャラクターが、好きなポーズで机の上に。VRoid・VRChatアバターやMixamoなど、リグ付きのキャラクターを3Dプリント用の可動フィギュアにするBlenderアドオン（Blender addon）です。
-肩と首にはボールジョイント（球体関節）、ひじ・ひざ・股関節にはストッパー付きヒンジ。Rig in. Joints out.（リグを読み込めば、関節はおまかせ。）VRoid（.vrm）、Blenderでリグを入れたモデル、MeshyやTripoなどのツールで作ったモデルに対応しています。
-Blenderの経験は不要。キャラクターを読み込んで、Figure from rig をクリックして、STLで書き出すだけ（3クリック）。
+あなたのキャラクターが、机の上に立つ。
+VRoidで作ったアバター。VRChatでいつも一緒のアバター。何か月も動かしてきたMixamoのキャラクター。今はまだ、画面の中にしかいません。
+Click Joints Pro は、そのキャラクターを3Dプリント用の可動フィギュア（球体関節）にするBlenderアドオン（Blender addon）です。手に取って、ひざを曲げて、腕を上げて、首をかしげる。いちばんその子らしいポーズで、机に飾れます。やっと、手で持てる。
+Blenderの経験は不要。キャラクターを読み込んで、ボタンを押して、パーツを書き出すだけ。Rig in. Joints out.（リグを読み込めば、関節はおまかせ。）VRoid（.vrm）や、MeshyやTripoなどのツールで作ったモデルにも対応しています。
 MixamoやVRChatのFBXは、読み込んだら高さ約30cmにスケールしてから Figure from rig をクリックしてください。Mixamo、CATS、Unity Humanoid のボーン名を読み取ります。
+English: your VRoid or VRChat avatar, standing on your desk in any pose. A Blender addon that turns it into a poseable 3D print figure with ball joints and hinges; no Blender experience needed.
 ■ 無料版・Pro・Studio のちがい
 ・無料版（¥0）：ボールジョイントとピンジョイントを1か所ずつ配置。曲がる角度の表示、フィット判定の色、Auto size、mm単位のクリアランス、Make watertight、STL・3MF書き出し。https://dortus.booth.pm/items/9296940
 ・Pro（¥3,000・個人利用）：無料版のすべてに加えて、Figure from rig（ボタンひとつでフィギュア全体、ストッパーの角度はリグから）、90°・115°・135°で止まるヒンジ、リグなしでも使える部位別ボタン6つ、足首、Fit test strip、Make figurine（台座と磁石穴付きの一体フィギュア）、VRoidアバター対応。1人で、自分の制作に。
 ・Studio（¥7,800・商用利用）：Pro と同じzipに、商用ライセンスが付きます。作ったフィギュア・プリント・可動STLを販売できます（依頼制作・コミッションも可）。最大5人まで。
-※ BOOTHで Studio を選べない場合は、こちらから：https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&utm_source=booth&utm_medium=referral&utm_content=studio
+※ BOOTHで Studio を選べない場合は、こちらから：https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&utm_source=booth&utm_content=studio
 ■ VRoid・VRChatアバターを可動フィギュアに
-VRoid Studioで作ったアバター（VRChatで使っているものも）は、すでにリグを持っています。Click Joints Pro はそのリグを読み取り、ひじとひざはストッパー付きのヒンジ、肩と首はボールジョイントにして、3Dプリントできる可動フィギュアにします。
+VRoid Studioで作ったアバター（VRChatで使っているものも）は、すでにリグを持っています。Click Joints Pro はそのリグを読み取り、ひじ・ひざ・股関節はストッパー付きのヒンジ、肩と首はボールジョイントにして、3Dプリントできる可動フィギュアにします。
 ※ VRoidアバターには Version 1.2.15 以降をお使いください。
 VRM 0.x と 1.0 について：Click Joints に VRM 専用の読み込み機能はありません。VRM ファイルの中身は glTF（.glb）なので、拡張子を .glb に変えて Blender 標準の glTF インポーターで開きます。テストに使ったのは VRoid のサンプルアバターです。VRM 1.0 で書き出したファイルは、まだ個別に確認していません。
 手順（Blender を少しだけ使います）
 1. VRM の拡張子を .vrm から .glb に変え、File > Import > glTF 2.0 で開きます。Bone Dir は「Temperance」にしてください。ボーンが正しい向きになります。
-2. アーマチュアを選んで S キーで拡大・縮小し、高さを約30 cm（Item タブで約0.3 m）にします。アニメ調の細い腕にヒンジを入れるには、ある程度の大きさが必要です。
+2. アーマチュアを選んで S キーで拡大・縮小し、メッシュの高さを約30 cmにします（メッシュを選んで N キーを押し、Item タブの Dimensions Z で確認できます）。アニメ調の細い腕にヒンジを入れるには、ある程度の大きさが必要です。
 3. Nキーで「Click Joints」タブを開き、「Check mesh」を押します。メッシュが閉じていない（not watertight）と表示されたら、「Make watertight」を押します。
 4. 「Figure from rig」を押し、一覧を確認します。各関節の可動域と、スキップした関節の理由が表示されます。
 5. 「Export」で、パーツごとに STL または 3MF（mm単位）を書き出します。
 テストした結果（正直に）
-Version 1.2.15 で、VRoidのサンプルアバター1体を高さ300 mmにしてテストしました。9つの関節がすべて入り、両方の股関節は0〜60度曲がりました。Version 1.2.16 からは、VRoidアバターの脚は必ず1本ずつ別のパーツになります（VRoidアバター4体を高さ300 mm・Blender 5.2でテストし、1体は関節が6つから8つに増えました）。股関節は、脚を前に振るヒンジです（立つ・歩くポーズ向け）。脚を後ろや横には動かせません。裾が開いたワンピースは、Version 1.2.18 からギザギザや穴のない、なめらかに閉じた形で残ります（VRoidのサンプルアバター、高さ300 mm・Blender 5.2でテスト）。ばらばらの薄いスカートのパーツは、プリントするフィギュアから外されます。アバターごとに結果は違うので、Pro が表示する一覧を確認してください。
+Version 1.2.15 で、VRoidのサンプルアバター1体を高さ300 mmにしてテストし、9つの関節がすべて入りました。Version 1.2.16 からは、VRoidアバターの脚は必ず1本ずつ別のパーツになります。股関節は、脚を前に振るヒンジです（立つ・歩くポーズ向け）。脚を後ろや横には動かせません。裾が開いたワンピースは、Version 1.2.18 からなめらかに閉じた形で残ります。ばらばらの薄いスカートのパーツは、プリントするフィギュアから外されます。VRChatアバター：CATS と Unity Humanoid のボーン名は、手元のテスト用フィギュア（MakeHuman）で確認しました。BOOTHで購入したアバターでは、まだテストしていません。アバターごとに結果は違うので、Pro が表示する一覧を確認してください。
+■ 自分のキャラクターで使える？
+1. まず無料版で試せます：無料版 Click Joints を入れ、キャラクターを高さ約30 cmにして、肩にボールジョイントを1つ置いてみてください。緑は Good fit、黄色は壁が薄めですが入ります。「Too thin here」と出るときは、たいていはフィギュアが小さすぎるのが原因です。無料版：https://dortus.booth.pm/items/9296940
+2. Pro はリグから作ります：アーマチュアを読み取り、関節とヒンジを自動で配置します。
+3. それでも迷ったら、キャラクターを送ってください：リグ付きのモデル（FBX、GLB、.blend、VRM）を件名「Pro demo」で thijs@dortus.com へお送りください。Pro を使った画像（レンダー）と、入った関節・スキップした関節の正直なメモを無料でお送りします（返信は英語）。結果はモデルごとに違います。VRoidのサンプルアバターでは9つの関節すべて、Mixamo のリグを付けたテスト用フィギュアでは7つ（高さ30 cmでは股関節がほかの関節に近すぎました）、ある購入者の方の Mixamo モデルでは両ひじの2つだけでした。そのため、まずはお手持ちのモデルでお見せします。モデルはこのデモにだけ使います。
 ■ 実際の3Dプリンター向けの設計
 ・クリアランスはmm単位。初期値は0.20 mmで、ボール・ピン・ヒンジすべてに使われます。
 ・Fit test strip：クリアランス0.10〜0.30 mmの小さな関節が5つ、それぞれ番号付き。プリントして、ガタつかずに回る番号をクリアランスに設定します。
@@ -43,7 +49,7 @@ Version 1.2.15 で、VRoidのサンプルアバター1体を高さ300 mmにし�
 ・リグがなくても：肩・股関節・首・ひじ・ひざ・足首の6つのプリセット。3Dカーソルを置いて、部位をクリックするだけです。
 ・Make figurine：ポーズを付けたアバター（髪と服も）を、関節なしの一体のフィギュア（STL）にします。
 ■ ライセンス（プリントと販売について）
-Click Joints のコードは GPL-3.0-or-later です。GPL で認められた権利（実行・調べる・改変・再配布）は、このページの内容で制限されません。ご購入いただくのは、すぐ使えるzip、12か月のアップデート、困ったときのサポート、そして下記の「作ったものをどう使ってよいか」の約束です。
+Click Joints のコードは GPL-3.0-or-later です。GPL で認められた権利（実行・調べる・改変・再配布）は、このページの内容で制限されません。ご購入いただくのは、すぐ使えるzip、Pro 1.x のすべてのアップデート、困ったときのサポート、そして下記の「作ったものをどう使ってよいか」の約束です。
 ・無料版：GPL のコードで、GPL で認められた範囲なら何にでも使えます。作ったものを販売する場合は、Studio を選んでいただけるとアップデートを続ける力になります。
 ・Pro（¥3,000・個人利用）：1人で、ご自分で楽しむフィギュアやプリントに。作ったSTL・プリント・フィギュアは販売しないでください。販売したい場合は Studio をお選びください。
 ・Studio（¥7,800・商用利用）：最大5人のチームや事業者向け。Click Joints で作ったフィギュア、プリント、可動STLを販売できます（依頼制作・コミッションも可）。アバター制作者の方は、ご自分のアバターの購入者向けに、プリントできる可動フィギュアを特典として用意することもできます。
@@ -54,25 +60,22 @@ Click Joints のコードは GPL-3.0-or-later です。GPL で認められた権
 ・Blender 4.2以降。4.2 LTS、5.2 LTS、5.3でテスト済み。おすすめは Blender 4.5以降です。4.2では一部の関節を手動で配置する必要がある場合があります（どの関節かは一覧に表示されます）。
 ・Blender が動く Windows・macOS・Linux。
 ・腕と脚が分かれた、高さ約200 mm以上のフィギュアで最もよく機能します。リアルな体型で150 mmだと腕が細すぎてヒンジが入りません。その場合は一覧にそう表示されます。
-・脚がくっついているフィギュア（ズボン、チュニックなど）では、股関節は理由付きでスキップされます。ひざは使えます。
+・脚がくっついているフィギュア（ズボン、チュニックなど）では、股関節は理由付きでスキップされます。
 ・Pro には無料版 Click Joints の機能がすべて含まれています。アカウント、ライセンスキー、追加ダウンロードは不要です。
 ・アドオンの画面表示は英語です。
 ■ インストール
 zipをダウンロードしたら、解凍せずに使います。Blenderで Edit > Preferences > Get Extensions > 右上の矢印 > Install from Disk を選び、zipを指定してください。3DビューポートでNキーを押し、「Click Joints」タブを開きます。
+VRoidアバターを可動フィギュアにする手順（日本語ページ）
+https://dortus.com/ja/avatar/?utm_source=booth-pro&utm_medium=winkel
 ■ サポート
 不具合の報告：https://github.com/thijsduinhouwer2002-coder/click-joints/issues （Blenderのバージョン、クリックした操作、パネルに表示されたメッセージを書いてください）
 メール：thijs@dortus.com（英語で対応します）
-■ 更新履歴
-Version 1.2.21：View direction で Place hinge を使うとき、すでに曲がっている部位（たとえば基本ポーズで曲がった肘）にも、メッシュの形から求めた部位の軸でヒンジを配置するようになりました（MakeHuman のフィギュア、高さ300 mm、Blender 4.2・5.2・5.3でテスト）。また、Figure from rig と Knee ボタンで作る膝のヒンジは、軸が膝の中央に来るようになりました。削る量が減り（テストした3体で37〜53%減）、曲がる範囲は同じで、ヒンジ横の壁が厚くなります（VRoid の AvatarSample_D、MakeHuman、Rigify でテスト）。
-Version 1.2.19：View direction で Place hinge を使うと、普通の人型フィギュアの膝で「too little limb past this joint」と断られることがなくなりました。反対側が短すぎるときは、同じヒンジを逆向きに（パーツAとBを入れ替えて）配置し、そのことをメッセージで知らせます。MakeHuman のフィギュア、高さ300 mm・Blender 4.2でテスト。
-Version 1.2.18：新機能「Make figurine」。ポーズを付けたアバター（髪と服も）を、丸い台座と 6 x 3 mm の磁石用の穴が付いた一体のフィギュア（STL、mm 単位）にします。関節なし。VRoidのサンプルアバター、高さ200 mm・Blender 5.3でテスト。
-Version 1.2.21。GPL-3.0-or-later。Made by Dortus.
+Version 1.2.24。GPL-3.0-or-later。Made by Dortus.
 気に入っていただけたら、BOOTHで♡（スキ）を押していただけると励みになります。作ったフィギュアの感想もお待ちしています。
-If you like it, a ♡ on BOOTH helps us a lot. We would love to hear how your figure turned out.
 利用規約
 ライセンス：GPL-3.0-or-later。Pro は個人利用、Studio は商用利用（作ったフィギュア・プリント・STLの販売可）。Made by Dortus.
 更新情報
-Version 1.2.21
+Version 1.2.24
 Dortus
 FANBOX開設中
 3Dモデル（その他）

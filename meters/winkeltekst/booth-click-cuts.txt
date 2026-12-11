@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-11 01:10 NL, https://booth.pm/ja/items/9304014
+# GEZIEN met curl 2026-12-11 23:28 NL, https://booth.pm/ja/items/9304014
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Cuts｜3Dプリント用にモデルをベッドに収まるパーツへ分割【Blenderアドオン】 - Dortus - BOOTH

@@ -207,11 +207,11 @@ datum,sleutel,waarde
 2026-12-11,verkoop|BOOTH|Click Cuts,onbekend
 2026-12-11,verkoop|totaal|betaald,5
 2026-12-11,verkoop|totaal|omzet,68.83
-2026-12-11,zoek|itch.io|blender joints,1
+2026-12-11,zoek|itch.io|blender joints,niet in top 0
 2026-12-11,zoek|itch.io|ball joint blender,niet in top 0
 2026-12-11,zoek|itch.io|stl splitter,niet in top 0
-2026-12-11,zoek|itch.io|split stl,1
-2026-12-11,zoek|itch.io|split model 3d print,1
+2026-12-11,zoek|itch.io|split stl,niet in top 0
+2026-12-11,zoek|itch.io|split model 3d print,niet in top 0
 2026-12-11,zoek|Printables|dummy 13,niet in top 100
 2026-12-11,zoek|Printables|dummy 13 grip,4
 2026-12-11,zoek|Printables|articulated figure,niet in top 100
@@ -244,7 +244,7 @@ datum,sleutel,waarde
 2026-12-11,reviews|BOOTH|Click Joints (gratis),2
 2026-12-11,reviews|BOOTH|VRoid-voorbeeldfiguur (gratis),4
 2026-12-11,reviews|BOOTH|totaal,10
-2026-12-11,downloads|Blender|Click Joints (gratis),870
+2026-12-11,downloads|Blender|Click Joints (gratis),913
 2026-12-11,reviews|Blender|Click Joints (gratis),0
 2026-12-11,downloads|Blender|Click Cuts Lite (gratis),onbekend
 2026-12-11,downloads|Printables|1945573,1

@@ -1,11 +1,12 @@
-# GEZIEN met curl 2026-12-11 01:10 NL, https://booth.pm/ja/items/9296940
+# GEZIEN met curl 2026-12-11 23:28 NL, https://booth.pm/ja/items/9296940
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
-meta description: 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place joint」をクリック。ボールとソケットが閉じた（ウォータータイトな）2つのパーツに分かれ、切断面にはフィットリング、そして計測した可動域が角度で表示されます。Blender 4.2 LTS、5.2 LTS、5.3 に対応。 ■ できること
+meta description: あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ、リグのあるアバターならPro版が全身の関節をワンクリックで入れます。 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place
 og:title: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
-og:description: 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place joint」をクリック。ボールとソケットが閉じた（ウォータータイトな）2つのパーツに分かれ、切断面にはフィットリング、そして計測した可動域が角度で表示されます。Blender 4.2 LTS、5.2 LTS、5.3 に対応。 ■ できること
+og:description: あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ、リグのあるアバターならPro版が全身の関節をワンクリックで入れます。 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place
 
+あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ、リグのあるアバターならPro版が全身の関節をワンクリックで入れます。
 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。
 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。
 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place joint」をクリック。ボールとソケットが閉じた（ウォータータイトな）2つのパーツに分かれ、切断面にはフィットリング、そして計測した可動域が角度で表示されます。Blender 4.2 LTS、5.2 LTS、5.3 に対応。
@@ -27,8 +28,9 @@ og:description: 曲げたい場所をクリックするだけ。Click Joints は
 プリンターごとに差があるので、まず Fit test strip をプリントしてください：https://dortus.com/click-joints/#fit-test
 腕と脚が分かれた、高さ約200 mm以上のフィギュアで最もよく機能します。アドオンの画面表示は英語です。
 ■ 体全体を動かせるフィギュアにしたいなら
-Click Joints Pro（有料）はリグを読み取り、ひじとひざにはストッパー付きのヒンジ、肩・股関節・首にはボールジョイントを配置します。上の機能はすべて無料版に入っています。Pro ではリグボタン、ストッパー付きヒンジ、部位別プリセットが加わります。この3つのボタンは、パネルに鍵マーク付きで表示されます。
-Click Joints Pro：https://dortus.booth.pm/items/9296907
+Click Joints Pro（有料）はリグを読み取り、ひじとひざにはストッパー付きのヒンジ、肩と首にはボールジョイント、股関節にはボールジョイント（入らないとき、たとえばVRoidでは脚を前に振るヒンジ）を配置します。上の機能はすべて無料版に入っています。Pro ではリグボタン、ストッパー付きヒンジ、部位別プリセットが加わります。この3つのボタンは、パネルに鍵マーク付きで表示されます。
+Click Joints Pro：https://dortus.booth.pm/items/9296907?utm_source=booth-free-cj
+海外カード・ドル払いの方：Gumroad（$19） https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=booth-free-cj&utm_medium=free-addon&utm_campaign=pro-link
 ■ サポート・ライセンス
 不具合の報告：https://github.com/thijsduinhouwer2002-coder/click-joints/issues （Blenderのバージョン、クリックした操作、パネルに表示されたメッセージを書いてください）
 メール：thijs@dortus.com（英語で対応します）
@@ -37,7 +39,7 @@ GPL-3.0-or-later。Made by Dortus.
 利用規約
 ライセンス：GPL-3.0-or-later。Made by Dortus.
 更新情報
-Version 0.1.4
+Version 0.1.9
 Dortus
 FANBOX開設中
 3Dモデル（その他）

@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-11 01:10 NL, https://extensions.blender.org/add-ons/click-joints/
+# GEZIEN met curl 2026-12-11 23:28 NL, https://extensions.blender.org/add-ons/click-joints/
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints  -  Blender Extensions
