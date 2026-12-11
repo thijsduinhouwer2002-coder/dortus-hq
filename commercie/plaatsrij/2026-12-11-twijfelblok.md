@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-11-twijfelblok.md, akkoord, kan 1 tot 3 verwerkt). dortus.com-blok #will-it-work LIVE 11 dec (site c941147, curl GEZIEN). Winkels: hoofdchat plaatst.
+STATUS: GEKEURD (keuring-2026-12-11-twijfelblok.md, akkoord; nakeuring Mixamo-zin akkoord). dortus.com-blok #will-it-work LIVE 11 dec (site f46f745, curl GEZIEN). Winkels: hoofdchat plaatst, met de nieuwe Mixamo-zin.
 
 # "Will it work on my character?": twijfelblok voor Pro (11 dec 2026)
 
@@ -17,6 +17,7 @@ Let op: dat zijn 3 tot 4 mensen (Everret is ook de Mixamo-koper van 8 dec), dus 
 **Antwoord op die twijfel:** test het eerst gratis op je eigen model (de gratis versie zegt meteen of armen dik genoeg zijn, met dezelfde "Too thin here"-melding), Pro voegt het rig-deel toe, en wie nog twijfelt krijgt een gratis Pro-demo op zijn eigen model. Geld terug alleen noemen waar de winkel het zelf biedt: Gumroad heeft "14-day money back guarantee" op de Pro-pagina (GEZIEN, curl 11 dec, `refund_policy`). Superhive, itch en BOOTH: niets over geld terug.
 
 ## Getallen in de tekst (GEZIEN)
+- Mixamo-model van een koper (10 dec, Pro 1.2.21, Blender 5.2.5, 300 mm): paneel "2 joints", beide ellebogen (`organisatie/voorraad/bevindingen-mixamo-2026-12-10.md`). Toegevoegd na opmerking hoofdchat uit de keuring van vindbaar.
 - VRoid AvatarSample_D 9 van 9 gewrichten; Mixamo-figuur 7, heupen overgeslagen ("too close to another joint") op 30 cm: demostraat-test 11 dec, Blender 5.2.5, Pro 1.2.21 (`commercie/antwoorden/sjabloon-pro-demo.md`, werkwijze stap 2).
 - "works best from about 20 cm": staat al op de pagina ("Works best on figures of about 200 mm or taller").
 - Botnamen: staat al op de pagina (lijst "Recognises common bone names").
@@ -29,7 +30,7 @@ Not sure yet?
 Will it work on my character?
 1. Try it free, on your own model. Install the free Click Joints, scale your figure to about 30 cm and place one ball joint at a shoulder. Green means a good fit, yellow fits with a thin wall. "Too thin here" usually means the figure is too small: Pro works best from about 20 cm. [Get the free version -> #install]
 2. Pro adds the rig part. It reads your armature and places the joints and hinges for you. It knows Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz bone names.
-3. Still unsure? Send us your character. We run Pro on it and send you pictures, with an honest note on what it placed and what it skipped. On the VRoid sample avatar Pro placed 9 of 9 joints; on a Mixamo figure 7, because the hips sat too close to other joints at 30 cm. [Ask for a free Pro demo -> #pro-demo]
+3. Still unsure? Send us your character. We run Pro on it and send you pictures, with an honest note on what it placed and what it skipped. Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on a standard Mixamo figure 7 (the hips sat too close to other joints at 30 cm), and on one buyer's own Mixamo model only the two elbows. That is why we show you yours first. [Ask for a free Pro demo -> #pro-demo]
 Buying on Gumroad? Gumroad's 14-day money back guarantee applies.
 ```
 

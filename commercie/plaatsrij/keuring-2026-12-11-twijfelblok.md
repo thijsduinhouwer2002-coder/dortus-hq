@@ -55,3 +55,17 @@ Geen.
 3. A2: in de werknotitie de tabel eerlijk maken (Everret staat er twee of drie keer in; het zijn 2 tot 3 mensen) en de conclusie als GOK met kleine steekproef markeren.
 4. C2: één droomzin in punt 3.
 5. C3: na een week de events `twijfel-gratis` en `twijfel-demo` naast `koop-gumroad-pro` leggen; bij weinig kliks de plek testen.
+
+## Nakeuring Mixamo-zin (11 dec, aparte keurder-agent)
+Wat ik keurde: de nieuwe zin in punt 3, in de kaart (regel 33) en in de site-clone (index.html regel 260, branch twijfelblok-mixamo): "Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on a standard Mixamo figure 7 (the hips sat too close to other joints at 30 cm), and on one buyer's own Mixamo model only the two elbows. That is why we show you yours first."
+Akkoord: ja
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | "only the two elbows": `organisatie/voorraad/bevindingen-mixamo-2026-12-10.md` punt 1, Pro 1.2.21 (de huidige versie), Blender 5.2.5, 0,3 m, Make watertight, Figure from rig: paneel "2 joints" (beide ellebogen), linkerheup en linkerknie overgeslagen; punt 10 bevestigt "5.2.5: beide ellebogen". In Blender 4.2.23 gaf hetzelfde model rechterelleboog en rechterknie, ook 2. De zin klopt en zegt eerder te weinig dan te veel. | feit | hoog |
+| N2 | "too close to other joints" lost mijn kan-punt 2 op (bron: "too close to another joint"). | feit | hoog |
+| N3 | 9 van 9 en 7 ongewijzigd en onderbouwd (sjabloon-pro-demo.md). "standard Mixamo figure" onderscheidt de demostraat-test eerlijk van het kopermodel. | feit | hoog |
+| N4 | Geen persoonsgegevens: "one buyer" zonder naam. check.py-regels niet geraakt. | feit | hoog |
+| N5 | "That is why we show you yours first" maakt van de slechte uitslag een reden voor de demo: eerlijk en verkopend tegelijk. Geen belofte over een uitslag. | feit | hoog |
+
+Kan: de zin is lang voor een smal scherm; eventueel "Results differ per model:" als eigen regel of de drie uitslagen als korte opsomming. Niet blokkerend.
