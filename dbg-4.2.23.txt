@@ -1,0 +1,19 @@
+[dbg] blender 4.2.23 LTS solver EXACT voxel_mm 0.5
+[dbg] fijn: v 13380 f 13378 fout 0 vol 320611.5
+Traceback (most recent call last):
+KeyError: 'bl_ext.user_default.click_joints.betaald.rig_dicht'
+STATUS Installed "click_joints"
+[cj-ai] Pro geladen: True
+[dbg] blender 4.2.23 LTS solver EXACT voxel_mm 0.5
+[cj-mens] RIG: 20 botten, knie L (28.5, 80.5, -14.0), elleboog L (56.4, 210.0, -17.4)
+[dbg] fijn: v 13380 f 13378 fout 0 vol 320611.5
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'mh_base.obj' took 16.53 ms
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/.github/cj-debug/kopie42.py", line 65, in <module>
+    rd = mod("betaald.rig_dicht")
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "toetsen_mens_rust.py", line 66, in mod
+KeyError: 'bl_ext.user_default.click_joints.betaald.rig_dicht'
+
+Blender quit
