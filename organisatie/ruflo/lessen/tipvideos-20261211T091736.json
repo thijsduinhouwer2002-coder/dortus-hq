@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-tipvideos-20261211T091736",
+   "namespace": "dortus",
+   "value": "Tipvideo's lokaal maken kan: Blender 5.3 portable (download.blender.org, zip uitpakken met python zipfile) en kokoro-onnx 0.6.1 via 'python' (3.13, niet python3); schone staande opnames zonder tekst staan in ontwerp/click-joints/pro/film/staand/. Cilinders met shade_auto_smooth, anders donkere band bij de dekvlakken.",
+   "tags": [
+    "tipvideos"
+   ],
+   "createdAt": 1796980656331,
+   "updatedAt": 1796980656331
+  }
+ ]
+}
