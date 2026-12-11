@@ -1,6 +1,6 @@
 # Droom eerst in de docs: README click-joints, 12 dec
 
-STATUS: GEKEURD (README akkoord ja 8/8/8, aparte keurder; gidsen en docs live, Daan akkoord, 11 dec 19:48)
+STATUS: GEPLAATST 11 dec: README click-joints 79250d9 (hoofdchat), gidsen en site live. Was: GEKEURD 8/8/8
 
 ## Wat ik bekeek (curl, 11 dec ±19:45)
 - **dortus.com/click-joints/docs/** (handleiding plus beginnersgids #first-figure): opent al met de droom: "Your character, as a poseable figure on your desk", "No Blender experience needed", eerlijk "Free places one joint at a time. Pro does your whole rigged figure in one click", beelden zijn renders van de VRoid-avatar met "Renders in Blender, not prints". Niets veranderd.
