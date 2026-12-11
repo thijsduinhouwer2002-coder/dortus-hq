@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder-agent, keuring-2026-12-11-eerlijkheid.md; moet 1 en 2 en kan 1 tot 5 verwerkt). Sitedeel GEPLAATST door de maker; plakregels A tot F wachten op de hoofdchat.
+STATUS: GEKEURD (aparte keurder-agent, keuring-2026-12-11-eerlijkheid.md; moet 1 en 2 en kan 1 tot 5 verwerkt). Sitedeel GEPLAATST door de maker; plakregels A tot F wachten op de hoofdchat. Hoofdchat 11 dec: B (Superhive, itch, Gumroad, curl GEZIEN), D (BOOTH gratis 0.1.9 aan, 0.1.4 uitgevinkt, niet gewist) en E (Superhive Lite-tekst 0.1.9; Lite-versie had 0.1.9 al) GEPLAATST. A, C en F terug naar maker: A botst met twijfelblok (standaard Mixamo 7), BOOTH Pro heeft geen ruimte (5982 van 6000).
 
 # Eerlijkheidsronde: wat zeggen de winkels en dortus.com, en klopt het?
 
