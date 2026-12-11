@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-11-winkelzoek.md: één moet-punt, bjd eruit, verwerkt; kan-punten 1 en 3 verwerkt), klaar om te plaatsen (winkelzoek-agent, vr 11 dec 2026)
+STATUS: GEKEURD (keuring-2026-12-11-winkelzoek.md: één moet-punt, bjd eruit, verwerkt; kan-punten 1 en 3 verwerkt), klaar om te plaatsen (winkelzoek-agent, vr 11 dec 2026) GEPLAATST hoofdchat 11 dec: 1a, 1b (naam en tags), 2, 3b, 4 live; 3a: kit kreeg de regel, gratis had al een eigen ♡-regel (niet dubbel). Nameten 13 dec met de zoeklinks uit de meting, ook op "blender addon" en "ball joint".
 
 # Winkelzoek: hoger in de interne zoek van de winkels (Click Joints)
 
