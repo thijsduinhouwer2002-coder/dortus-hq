@@ -1,6 +1,6 @@
 # Trechterpagina's droom eerst, met één link naar Pro (12 dec)
 
-STATUS: GEKEURD (Daan, 11 dec 20:20; BOOTH-teksten na nakeuring)
+STATUS: GEPLAATST 11 dec avond (hoofdchat): Gumroad yttrsb en uelwya, BOOTH 9318023 en 9296940. Was: GEKEURD (Daan, 11 dec 20:20)
 
 Masterplan stap 1, laatste stuk. Per pagina: opent hij met de droom, en staat er één duidelijke link naar Pro met een eigen utm_source? Bekeken met curl op 11 dec ±21:00 (Gumroad uit de paginadata, BOOTH uit items/<id>.json, beelden bekeken).
 
