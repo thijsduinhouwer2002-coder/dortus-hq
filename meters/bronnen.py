@@ -69,6 +69,7 @@ KNOPPEN = {
     "twijfel-demo": ("Twijfelblok: naar de Pro demo (11 dec)", False),
     "results-demo": ("Real results: naar de Pro demo (11 dec)", False),
     "gids-demo": ("Gids: naar de Pro demo (11 dec)", False),
+    "docs-naar-gids": ("Docs: eerste scherm naar de 4 stappen (11 dec)", False),
     "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
     "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
     "beoordeel-extensions": ("Beoordeel op Extensions", False),
