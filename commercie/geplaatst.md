@@ -503,3 +503,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 00:13 hoofdchat: outreach ronde 4 mail 7 (Meechu) en mail 10 (WoofWatch) verzonden vanaf thijs@dortus.com op hun middag (VS), toast 'Bericht gestuurd' GEZIEN. Mails 11 dec: 2 van 20.
 - 11 dec 01:13 hoofdchat: BOOTH-bericht ronde 4 #4 (xiaoqiang) verzonden via Contact this Shop (09:12 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 1 van 3. Mails 11 dec: 3 van 20.
 - 11 dec 02:07 hoofdchat: BOOTH-bericht ronde 4 #5 (koujis_lab) verzonden via Contact this Shop (10:07 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 2 van 3. Mails 11 dec: 4 van 20.
+- 11 dec 02:13 hoofdchat: BOOTH-bericht ronde 4 #6 (Cloudz) verzonden via Contact this Shop (10:13 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 3 van 3. Mails 11 dec: 5 van 20.
