@@ -1,4 +1,4 @@
-STATUS: KLAAR VOOR KEURING (vindbaarheids-agent, vr 11 dec 2026)
+STATUS: GEKEURD (aparte keurder-agent, keuring-2026-12-11-dortus-index.md, akkoord ja, geen moet-punten; kan-punten 1 tot 6 verwerkt). Sitedeel GEPLAATST door de maker (site c2d96c3, curl GEZIEN: menu, gidsen, lastmod 2026-12-11 live). Plakregels in deel 3 wachten op de hoofdchat; vraag over 60 oude pagina's in deel 1 wacht op Thijs of de hoofdchat.
 
 # dortus.com in Google: sitemap, interne links, links van buiten, ontdubbelen
 
@@ -8,7 +8,10 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. Aanleiding: Search C
 - Alle 19 Click Joints- en avatarpagina's staan er al in, elk met lastmod: /click-joints/, /click-joints/docs/ (sinds 8 dec, site-commit 69e51f6), 6 gidsen onder /click-joints/gids/, /avatar/, /avatar/free-kit/, 6 gidsen onder /avatar/gids/, /ja/avatar/, /ja/avatar/free-kit/, /ja/avatar/gids/vroid-figure-3d-print/. Er is geen /ja/click-joints/.
 - Elk bestand in de site staat in de sitemap, op juridische pagina's, bedankpagina's en een paar oude Confluence-pagina's na. Geen sitemapregel zonder bestand.
 - robots.txt: `Allow: /` en `Sitemap: https://dortus.com/sitemap.xml`. Niets geblokkeerd.
-- **Wat er dus waarschijnlijk mis is (GOK):** Google heeft de sitemap sinds 8 dec niet opnieuw gelezen, of de sitemap is nooit in Search Console ingediend. Google gebruikt geen IndexNow en de oude sitemap-ping van Google bestaat sinds 2023 niet meer, dus alleen Search Console helpt hier.
+- **Diagnose, twee aparte gevallen (GOK):**
+  - /click-joints/docs/ "onbekend": Google heeft de sitemap sinds 8 dec niet opnieuw gelezen, of hij is nooit in Search Console ingediend, en er linkten maar 4 pagina's naar. Google gebruikt geen IndexNow en de oude sitemap-ping van Google bestaat sinds 2023 niet meer, dus alleen Search Console helpt hier.
+  - /click-joints/ en /avatar/ "Gevonden, niet geïndexeerd": Google kent ze al, maar geeft ze lage voorrang. Meer interne links helpen een beetje; de grotere oorzaak is waarschijnlijk de hele site. **60 van de 124 URL's in de sitemap zijn oude Confluence-, Jira-, Mermaid- en mailpagina's** (vriezer, live met 200). Voor Google is dortus.com daardoor half een Atlassian-site, en daar horen 3D-print-pagina's niet bij.
+  - **Vraag voor Thijs of de hoofdchat (besluit, niet aan mij):** die 60 oude pagina's uit de sitemap halen en op `noindex` zetten. Ze blijven live, zoals de vriezer zegt. Dit is de stap met de meeste invloed op Google (GOK). Ik heb ze niet aangeraakt.
 - Wijziging (site): lastmod naar 2026-12-11 voor /, /click-joints/, /click-joints/docs/ en /avatar/, want die zijn vandaag inhoudelijk veranderd. Bij de push stuurt de workflow `indexnow.yml` alle URL's naar Bing en de andere IndexNow-zoekmachines.
 
 ## 2. Homepage en interne links
@@ -42,30 +45,31 @@ Het menu is getest op 920 en 1280 px breed (Edge headless): past op één regel.
 | Printables 1944474 | /avatar/ met utm (via api.printables.com) | niets |
 | Cults3D | niet te meten: curl krijgt 403 | onbekend |
 
-De drie Pro-pagina's buiten BOOTH linken nergens naar onze site. Dat is de grootste gat, en het zijn juist de pagina's met de meeste bezoekers.
+Alle vier de Pro-pagina's (Superhive, Gumroad, itch, BOOTH) linken in de tekst nergens naar onze site; Superhive alleen via het makersprofiel. Daar komen de kopers (de 5 betaalde verkopen kwamen via Gumroad en Superhive, GEZIEN in de overdracht), dus daar mist de weg naar de gids het meest. Let op: links vanaf Superhive en Gumroad zijn nofollow (GEZIEN in de html). Ze leveren bezoekers en ontdekking van de URL op, nauwelijks rangschikking.
 
 ### Voor de hoofdchat: plakken (één regel per winkel, onderaan de beschrijving, boven het blok over steun of mail)
 Superhive (Pro):
 ```
-New to Blender? Step-by-step beginner guide and every setting explained: https://dortus.com/click-joints/docs/?utm_source=superhive-docs&utm_medium=winkel
+New to Blender? Step-by-step beginner guide and every setting explained: https://dortus.com/click-joints/docs/?utm_source=superhive-docs&utm_medium=winkel#first-figure
 ```
 Gumroad (click-joints-pro):
 ```
-New to Blender? Step-by-step beginner guide and every setting explained: https://dortus.com/click-joints/docs/?utm_source=gumroad-docs&utm_medium=winkel
+New to Blender? Step-by-step beginner guide and every setting explained: https://dortus.com/click-joints/docs/?utm_source=gumroad-docs&utm_medium=winkel#first-figure
 ```
 itch (click-joints-pro):
 ```
-New to Blender? Step-by-step beginner guide and every setting explained: https://dortus.com/click-joints/docs/?utm_source=itch-docs&utm_medium=winkel
+New to Blender? Step-by-step beginner guide and every setting explained: https://dortus.com/click-joints/docs/?utm_source=itch-docs&utm_medium=winkel#first-figure
 ```
 BOOTH (9296907, Pro):
 ```
-VRoid アバターからフィギュアまでの流れ（日本語）：https://dortus.com/ja/avatar/?utm_source=booth-pro&utm_medium=winkel
+VRoidアバターを可動フィギュアにする手順（日本語ページ）
+https://dortus.com/ja/avatar/?utm_source=booth-pro&utm_medium=winkel
 ```
 GitHub README click-joints (kapitein of hoofdchat), onder de bestaande link naar #fit-test:
 ```
-New to Blender? [Beginner guide and every setting](https://dortus.com/click-joints/docs/?utm_source=github-readme&utm_medium=docs)
+New to Blender? [Beginner guide and every setting](https://dortus.com/click-joints/docs/?utm_source=github-readme&utm_medium=docs#first-figure)
 ```
-Geen browser op live Gumroad /l/-pagina's: plakken in het Gumroad-dashboard.
+Geen browser op live Gumroad /l/-pagina's: plakken in het Gumroad-dashboard. Na plaatsen met curl controleren dat er een echte `href` met de utm staat; niet elke winkeleditor maakt van platte tekst een link.
 
 ## 4. Ontdubbelen (GEZIEN)
 - Canonical op elke Click Joints- en avatarpagina wijst naar zichzelf met slash aan het eind (19 van 19).
