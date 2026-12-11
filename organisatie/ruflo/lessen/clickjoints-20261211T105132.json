@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261211T105132",
+   "namespace": "dortus",
+   "value": "Cleave-stijl render: kleuren per vlak uit de avatartextuur via UV, ogen als shrinkwrap-laag, rok in één kleur; keurder wil spanning in seconde 0 en felle gewrichten",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1796986292130,
+   "updatedAt": 1796986292130
+  }
+ ]
+}
