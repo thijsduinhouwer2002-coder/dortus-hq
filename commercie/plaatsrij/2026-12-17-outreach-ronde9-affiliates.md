@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-17-outreach-ronde9-affiliates.md). Niets verstuurd. Voor do 17 en vr 18 dec: 10 affiliate-mails (tutorial- en makerkanalen, 1K tot 100K; 3 Japans).
+STATUS: GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-17-outreach-ronde9-affiliates.md). Niets verstuurd. Voor do 17 en vr 18 dec: 10 affiliate-mails (tutorial- en makerkanalen, 1K tot 100K; 3 Japans). INGEPLAND door hoofdchat 11 dec: do 17 en vr 18 dec om 02:22 (Japans) en 15:22 (VS/EU), met herinneringen ronde 5, 6 en 7 volgens de telling.
 
 # Click Joints: outreach ronde 9, affiliates (40%)
 
