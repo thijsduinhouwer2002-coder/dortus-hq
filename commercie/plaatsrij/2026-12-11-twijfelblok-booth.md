@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-11-twijfelblok-booth.md, nakeuring akkoord; kan "ある購入者の方の" verwerkt). Hoofdchat plakt.
+STATUS: GEKEURD (keuring-2026-12-11-twijfelblok-booth.md, nakeuring akkoord; kan "ある購入者の方の" verwerkt). Hoofdchat plakt. GEPLAATST door hoofdchat 11 dec op BOOTH 9296907 (5982 tekens, "Successfully saved", curl .json GEZIEN).
 
 # BOOTH Click Joints Pro: twijfelblok in het Japans (11 dec 2026)
 

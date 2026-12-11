@@ -528,3 +528,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - vr 11 dec 09:55 dortus.com/click-joints/docs: hoogte aflezen aan de mesh (site d98c57b), vindbaarheids-agent
 - 11 dec 10:03 hoofdchat: twijfelblok 'Will it work on my character?' op Superhive (vervangt Pro-demo-alinea), itch Pro en Gumroad Pro (gekeurd, utm *-twijfel, curl GEZIEN). BOOTH later apart.
 - vr 11 dec 10:09 dortus.com: eerlijkheidscorrecties gidsen, /avatar/, /click-joints/ (site fb1e844), vindbaarheids-agent
+- 11 dec 10:11 hoofdchat: BOOTH Pro 9296907 twijfelblok in het Japans (vervangt 無料デモ, testalinea en changelog 1.2.21 korter, Engelse slotzin weg; 5982 tekens; gekeurd), curl GEZIEN.
