@@ -522,3 +522,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - vr 11 dec 09:28 dortus.com: menu Click Joints en VRoid avatars, gidsenlinks, sitemap lastmod 11 dec (site c2d96c3), vindbaarheids-agent
 - 11 dec 09:32 hoofdchat: gidslink naar dortus.com/click-joints/docs (BOOTH: /ja/avatar/) op alle 4 Pro-pagina's (Superhive, itch, Gumroad, BOOTH), elk met eigen utm, curl GEZIEN. Sitemap opnieuw ingediend in Search Console ("Sitemap ingediend").
 - 11 dec 09:36 hoofdchat: concurrent gezien (zoekagent ronde 8, DERDEN): Hi3D zet sinds juni 2026 zelf kogelgewrichten in AI-figuren uit één afbeelding. In outreach eerlijk noemen wat Click Joints anders doet (rig lezen in Blender, scharnieren met stop, eigen speling); YouTube 'View email' (captcha) valt af als kanaal.
+- vr 11 dec 09:40 dortus.com: 6 gidsen droomregel en Pro/gratis-knoppen met utm, Mixamo-gids 300 mm (site e00c111), vindbaarheids-agent
