@@ -504,3 +504,7 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 01:13 hoofdchat: BOOTH-bericht ronde 4 #4 (xiaoqiang) verzonden via Contact this Shop (09:12 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 1 van 3. Mails 11 dec: 3 van 20.
 - 11 dec 02:07 hoofdchat: BOOTH-bericht ronde 4 #5 (koujis_lab) verzonden via Contact this Shop (10:07 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 2 van 3. Mails 11 dec: 4 van 20.
 - 11 dec 02:13 hoofdchat: BOOTH-bericht ronde 4 #6 (Cloudz) verzonden via Contact this Shop (10:13 Japan), zichtbaar in het gesprek GEZIEN. BOOTH 11 dec: 3 van 3. Mails 11 dec: 5 van 20.
+- 11 dec 08:1x hoofdchat: mail ronde 4 #1 (Suuria, Japans) verzonden vanaf thijs@dortus.com (16:1x Japan), in Verzonden GEZIEN. Mails 11 dec: 6 van 20.
+- 11 dec 08:2x hoofdchat: formulier ronde 4 #3 (Sakura-Gear, Japans, sakura-gear.com/contact/company, soort キャラクターコンテンツ) verzonden, bevestiging "メッセージは送信されました" GEZIEN. Mails 11 dec: 7 van 20.
+- 11 dec 08:3x hoofdchat: herinnering H3 (Tengu craft, Japans) en H2 (Oehrchen) als antwoord in de eigen draad van 6 dec; eerst gecontroleerd dat geen van de vijf had geantwoord (elke draad 1 bericht, GEZIEN). Draad nu 2 berichten GEZIEN. Mails 11 dec: 9 van 20. H1, H4, H5 en Ikonoblaster (#9, formulier, en-US) na 15:00 NL.
+- 11 dec 08:0x hoofdchat: Everret (Pro-koper) stuurde 03:48 een MakeHuman-mens (2 FBX) met de vraag Pro erop te laten zien; bestanden in dortus-uitgaven/klanten (niet in de repo), agent draait Pro erop en zet een gekeurd antwoord klaar.
