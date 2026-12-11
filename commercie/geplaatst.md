@@ -527,3 +527,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 09:53 hoofdchat: reviewvraag Superhive-kopers S1/S2 overgeslagen: Email Customers voor Click Joints Pro bereikt 0 klanten (geen toestemming), niets verstuurd (GEZIEN).
 - vr 11 dec 09:55 dortus.com/click-joints/docs: hoogte aflezen aan de mesh (site d98c57b), vindbaarheids-agent
 - 11 dec 10:03 hoofdchat: twijfelblok 'Will it work on my character?' op Superhive (vervangt Pro-demo-alinea), itch Pro en Gumroad Pro (gekeurd, utm *-twijfel, curl GEZIEN). BOOTH later apart.
+- vr 11 dec 10:09 dortus.com: eerlijkheidscorrecties gidsen, /avatar/, /click-joints/ (site fb1e844), vindbaarheids-agent
