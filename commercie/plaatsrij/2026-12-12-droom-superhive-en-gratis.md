@@ -1,6 +1,6 @@
 # Droom eerst: Superhive uitgelicht beeld en de gratis pagina's, 12 dec
 
-STATUS: GEKEURD (Daan, vr 11 dec 19:22) voor Superhive, Gumroad gratis en itch gratis. dortus.com/click-joints hoofdbeeld: wacht op de blinde test (staat in de wachtrij van de workflow), zie onderaan.
+STATUS: DEELS GEPLAATST 11 dec: Superhive uitgelicht, Gumroad gratis cover, itch gratis cover plus screenshots. Open: dortus.com/click-joints hoofdbeeld (wacht op blinde test en Daan). Was: GEKEURD (Daan, vr 11 dec 19:22)
 
 Zelfde CC0-avatar (VRoid AvatarSample_D), eigen render, label "Render" op elk beeld, geen v1.3, geen AI-beelden. Op de gratis beelden staat eerlijk wat gratis doet en wat Pro doet ("Free: place each joint yourself / Pro: the whole figure in one click"; op de itch-cover korter: "Free: joint by joint / Pro: the whole figure"). Pro staat alleen op onze eigen winkels, niet op extensions.blender.org.
 
