@@ -37,6 +37,49 @@ Werkbestanden en bouwscript: dortus-uitgaven/werk-droomvideo/maak_l.sh (staat bi
 
 Hoofdbeeld (plek 1) vervangen gaat langs Daan of Lotte en de blinde test; de galerijplekken niet.
 
+## Nieuwe volgorde per winkel: wat weg moet (aanvulling hoofdchat 11 dec)
+Lijn: eerste plek de droomvideo liggend, dan droom en echte renders, techniek (mm, speling, robot met oude telling "4 hinges, 5 ball joints") eruit. De film "gratis tegen Pro" niet in de Pro-galerij. Huidige stand GEZIEN met curl op 11 dec ±18:40 (Gumroad covers uit de paginadata, Superhive en itch uit de HTML, BOOTH uit items/9296907.json); de beelden zelf bekeken.
+
+**Gumroad Pro** (nu 9 covers)
+| Nu | Beeld | Wat |
+|---|---|---|
+| 1 | loop-GIF "Your character as a poseable figure" (Blender, 4 stappen) | blijft, wordt plek 2 |
+| 2 | video, Blender-opname "Your avatar as a poseable figure" | blijft, wordt plek 5 |
+| 3 | "Click Joints Pro / Rig in. Joints out." met "0.10 to 0.30 mm clearance" | **weg** |
+| 4 | robot "Rig in. Parts out." (4 hinges, 5 ball joints) | **weg** |
+| 5 | "Every joint and how far it bends, in one view" (graden) | blijft, achteraan (plek 6) |
+| 6 | robot "Every joint knows its limit" (0.20 mm) | **weg** |
+| 7 | "Find the fit for your printer" (0.10 tot 0.30 mm) | **weg** |
+| 8 | "One figure. 10 printable parts." | blijft, wordt plek 4 |
+| 9 | "VRoid sample avatar: 9 of 9 joints placed by Pro" | blijft, wordt plek 3 |
+
+Nieuw: plek 1 = droom-16x9-en-720p.mov (Gumroad raadt zelf een beeld als eerste cover aan; wil je dat volgen, dan plek 1 eerste-16x9-en-1920x1080.jpg en de MOV op plek 2). Daarna 6 covers in totaal plus de droom.
+
+**Superhive Pro** (uitgelicht beeld plus 8 galerijbeelden; video kan alleen als YouTube-embed)
+- Uitgelicht beeld (loop-poster): blijft tot Daan en de blinde test anders zeggen.
+- Galerij nieuw: 1 eerste-2x1-en-2400x1200.jpg, 2 "Your avatar, in a real pose", 3 "One figure. 10 printable parts.", 4 "VRoid sample avatar: 9 of 9 joints", 5 graden in één beeld.
+- **Weg:** "Every joint knows its limit" (robot, 0.20 mm), "Rig in. Parts out." (robot), "Find the fit for your printer" (mm), "Free: one joint at a time / Pro: the whole figure" (de film gratis tegen Pro). Daarna 5 galerijbeelden, de checklist vraagt er 4.
+- Overview: de droom 16:9 (1080p, eerst niet vermeld op YouTube) als eerste embed, boven GBSOitt9sl4. De lange video 4-3l3MZZWPc ("Ball Joints for 3D Printed Action Figures") is techniek: naar onderen of weg.
+
+**itch Pro** (cover plus 5 screenshots, trailer GBSOitt9sl4)
+- Cover (630x500, "Rig in. Joints out." met kniegraden): techniek; vervangen door eerste-itch-cover-en-630x500.jpg, maar de cover is het hoofdbeeld, dus eerst Daan.
+- Screenshots nieuw: 1 droom-16x9-en.gif (of -klein), 2 loop-GIF "Your character as a poseable figure", 3 eerste-16x9-en-1920x1080.jpg.
+- **Weg:** "Find the fit for your printer", "Every joint knows its limit", "Click Joints Pro / Rig in. Joints out." (0.10 tot 0.30 mm), "Rig in. Parts out." (robot).
+- Trailer: de droom 16:9 op YouTube (niet vermeld) in plaats van GBSOitt9sl4, want die staat boven de screenshots.
+
+**BOOTH Pro 9296907** (7 beelden)
+| Nu | Beeld | Wat |
+|---|---|---|
+| 1 | あなたのアバターを可動フィギュアに (VRoid, Japans) | hoofdbeeld; blijft tenzij Daan de droom-GIF op 1 wil |
+| 2 | Japanse loop-GIF (4 stappen) | blijft, wordt plek 3 |
+| 3 | "Rig in. Joints out." Japans, kniegraden | **weg** |
+| 4 | "Click Joints Pro / Rig in. Joints out." Engels, 0.10 tot 0.30 mm | **weg** |
+| 5 | robot "Rig in. Parts out." | **weg** |
+| 6 | robot "Every joint knows its limit" | **weg** |
+| 7 | "Find the fit for your printer" | **weg** |
+
+Nieuw: plek 2 = droom-16x9-ja.gif (plek 1 als Daan ja zegt), plek 4 = eerste-16x9-ja-1920x1080.jpg. De Japanse droom 16:9 kan als YouTube-embed bovenaan de beschrijving, naast de Short 6-5rpiggTlg.
+
 ## Keuring
 Aparte keurder, 11 dec: 1 droom en verhaal 8, 2 eerlijk en regels 9, 3 klaar om te plaatsen 8. MOET: niets. Akkoord ja.
 KAN (niet gedaan): bij 4,5 tot 5,5 s ("Say hi.") vallen de schoenen net onder de rand, zoals in de gekeurde Short; de GIF's missen de eindkaart; in eerste-16x9 en de itch-cover raken de zolen de onderrand; een eerste beeld met de gewrichtsbolletjes kan de eerste indruk sterker maken (idee voor Daan en de blinde test). Gumroad-advies hierboven is na de keuring letterlijk overgenomen.
