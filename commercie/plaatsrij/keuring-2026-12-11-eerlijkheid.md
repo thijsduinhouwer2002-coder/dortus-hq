@@ -70,3 +70,29 @@ De sitewijziging (diff) zelf keur ik goed: die mag live, los van de plakregels.
 4. A16: in plakregel D de zin over de tekst schrappen; alleen het bestand wisselen.
 5. Plakregel E, als het bestand niet te wisselen is: "on extensions.blender.org" laten vallen, want daar staat nu 0.1.9.
 6. Rij 15 /avatar/: de oude zin "8 joints in 9 parts ... neck skipped" en de nieuwe zin "9 joints in 10 parts" naast elkaar lezen als tegenspraak; als de maker van het filmpje bevestigt, één zin maken.
+
+## Nakeuring ronde 2
+Wat ik keurde: `commercie/plaatsrij/2026-12-11-eerlijkheid-2.md` (plakregel A nieuw, BOOTH Pro volledige tekst). Aparte keurder (Claude), vr 11 dec ±10:20 NL. Live gelezen met gewone curl: Superhive, itch en Gumroad Pro, BOOTH 9296907.json. Geen browser.
+Akkoord: ja
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | Anker A staat letterlijk op alle drie (`It reads Mixamo, CATS and Unity humanoid bone names.`), in de alinea "Mixamo or VRChat FBX?" bovenaan. Moet 1 van ronde 1 is opgelost. | feit | hoog |
+| N2 | A is waar: architectuur.md #1152/#1153, CATS en Unity-namen 9 van 9 op de MakeHuman-mens en de skeletten in toets_namen, nooit op een gekochte avatar. Moet 2 (geen "2 m") is opgelost: er staat geen Mixamo-zin meer in A. | feit | hoog |
+| N3 | **De reden voor de nieuwe A klopt niet.** Het twijfelblok op Superhive, itch en Gumroad noemt GEEN Mixamo-uitslagen. Live staat daar punt 3 kort: "Still unsure? Email your rigged model ... Free." De zin "Results differ per model: ... 9 of 9 ..., on a standard Mixamo figure 7 ..., on one buyer's own Mixamo model only the two elbows" staat alleen op dortus.com (#will-it-work) en in het Japans op BOOTH. De winkelversie in `2026-12-11-twijfelblok.md` regel 45 had hem nooit. A leest dus niet dubbel, maar op de drie Engelse winkels blijft rij 12 (Mixamo "te ruim") open. | feit | hoog |
+| N4 | BOOTH: de nieuwe tekst wijkt alleen af op de 6 genoemde plekken (difflib regel voor regel tegen het live veld description); niets anders weggevallen of veranderd. | feit | hoog |
+| N5 | BOOTH lengte: live 5982, nieuw 5899 (zelf geteld, Python len, live zonder \r). Onder 6000. | feit | hoog |
+| N6 | Wijziging 1 (intro): klopt met rig.py r. 1275 (kogel eerst; scharnier als terugval). De terugval geldt voor elke rig met voeten (`heeft_voeten`), niet alleen VRoid; bij VRoid is het in de proeven altijd het scharnier (#881). "（VRoidでは前に振るヒンジ）" is dus een vereenvoudiging, geen onwaarheid; "■ できること" verderop zegt het precies. | feit | hoog |
+| N7 | Wijziging 2 (VRoid-alinea, heup scharnier met stop): klopt met #881 en de testalinea (0 tot 60, alleen naar voren). | feit | hoog |
+| N8 | Wijziging 3 (Dimensions Z van de mesh): gelijk aan de docs en de Engelse winkels (A14 ronde 1). | feit | hoog |
+| N9 | Wijziging 4 (VRChat-zin JP): waar en natuurlijk Japans. Kleine kanttekening: "自作のテスト用フィギュア" kan lezen als "zelf gemodelleerd"; het is een MakeHuman-figuur. | feit | midden |
+| N10 | Wijziging 5 ("ひざは使えます" weg) en 6 (更新履歴 weg): minder beloven, geen nieuwe bewering. Versieregel 1.2.21 blijft. | feit | hoog |
+| N11 | Geen gedachtestreepjes (em/en-dash 0 in de kaart en in de nieuwe BOOTH-tekst). `check.py`: OK. Geen nieuwe persoonsgegevens; thijs@dortus.com stond er al. | feit | hoog |
+
+### Moet (in dezelfde plaatsronde, blokkeert A en BOOTH niet)
+1. Superhive, itch en Gumroad Pro: in het twijfelblok, punt "Still unsure? ...", na "Free." de al gekeurde zin van dortus.com toevoegen (nakeuring twijfelblok, N1 daar): `Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on a standard Mixamo figure 7 (the hips sat too close to other joints at 30 cm), and on one buyer's own Mixamo model only the two elbows. That is why we show you yours first.` Pas dan is rij 12 op de Engelse winkels eerlijk. Geen nieuwe keuring nodig, de zin is al gekeurd.
+
+### Kan
+1. BOOTH wijziging 4: "自作のテスト用フィギュア" vervangen door "手元のテスト用フィギュア（MakeHuman）" (zelfde lengte ongeveer, ruim onder 6000).
+2. BOOTH intro: "股関節はボールジョイント（入らないときは前に振るヒンジ。VRoidではこちら）" sluit nog nauwer aan bij de code; mag ook zo blijven.
+3. De kaart (regel 8 en 23) rechtzetten: het twijfelblok op de Engelse winkels noemt de Mixamo-uitslag niet.
