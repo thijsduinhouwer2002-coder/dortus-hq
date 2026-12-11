@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder-agent 11 dec 2026, akkoord zonder moet-punten; kan 1 verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-11-instagram-dm-bjd.md`.
+STATUS: GEEN BEREIKBAAR KANAAL (11 dec): het Instagram-account uit haar Gumroad-pagina geeft "Deze pagina is niet beschikbaar" (hoofdchat, ingelogd); de handle op Gumroad klopt letterlijk, dus het account is verwijderd of hernoemd. Discord is geen kanaal voor ons. Niet versturen. Tekst was gekeurd (keuring-2026-12-11-instagram-dm-bjd.md).
 
 # Instagram-DM aan een BJD-maker (ronde 6, reserve), vr 11 dec 2026
 
