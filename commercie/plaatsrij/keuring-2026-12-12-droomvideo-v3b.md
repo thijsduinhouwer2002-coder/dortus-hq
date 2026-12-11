@@ -100,3 +100,41 @@ Elk cijfer onder 8, dus **Akkoord: nee**. Van de zeven moet-punten zijn er vijf 
 
 ### Zou je hier op TikTok voor blijven hangen?
 Misschien wel, en dat is nieuw. De eerste seconde is nog rustig (een poppetje op een telefoon), maar de flits naar de figuur en de drop met "9 JOINTS" en de stippen die oplichten komen nu binnen 2 s, en daarna verandert er elke halve seconde iets. Het verhaal is in één keer te volgen. Wat goedkoop oogt is het gezicht en haar van dichtbij in de punch-ins. Het grootste verschil voor een 8: een nieuwe render waarin de figuur net zo mooi is als de avatar, en een haak waarin het scherm barst.
+
+## Nakeuring versie 4
+Vr 11 dec, dezelfde aparte keurder. Wat ik keurde: `dortus-uitgaven/werk-droomvideo/uit4.mp4` (1080x1920, 10,7 s), nieuwe render `beelden4/`. Bekeken: beelden elke 0,5 s, de eerste 1,5 s op 10 per seconde, vier beelden op volle maat (barst, scherven, pose, eindkaart), uitsneden van gezicht (5,0 s en 7,6 s) en knie (6,5 s), naast dezelfde uitsneden uit 3c en naast Cleave (`tt/b.mp4`). Geluid gemeten. Beelden: scratchpad `keur-droom/v4/` (`cmp.png` = 3c links, 4 rechts).
+Akkoord: **ja**
+
+| Punt uit 3c | Nu | Opgelost? |
+|---|---|---|
+| Render: haar, mond, vest, mouwen | Haar egaal donkerblauw met de glans van de textuur, kleine rustige mond (de rode veeg is weg), witte mouw schoon zonder grijze vlekken, vest één textuur. Naast 3c (`cmp.png`) een duidelijk verschil: de figuur lijkt nu op de avatar op het scherm. | ja |
+| Haak aandikken | Telefoon zoomt snel in, scherm barst in twee stappen (0,73 en 0,93 s), bij de flits op 1,1 s vliegen scherven weg terwijl de figuur er staat. Spanning en een reden om te blijven kijken in de eerste seconde. Gebruikt "aandikken" zoals Thijs vroeg, zonder feit te verdraaien. | ja |
+| Eén richting, "Print it.", 9 stippen, geen stilstand | Ongewijzigd goed. 0 van 20 halve seconden stil, mediaan verschil 19,1 (Cleave 18,5). | ja |
+| Geluid | -15,5 LUFS, true peak -3,5 dBFS (gemeten). | ja |
+
+Eerlijkheid: in orde. "Render" de hele video, geen print- of klikclaim, "In your hand." na "Print it." als belofte. De gele ringen bij knie en schouder zijn de echte gewrichten van de add-on. Het glasgeluid is een effect bij een barstend scherm, geen klikgeluid van een gewricht.
+
+Wat ik nog zie (geen blokkade):
+- Dunne witte lijntjes rond het oog en langs de haarlok naast het oog (rand van de ooglaag), en donkere puntjes aan de haarpunten (`face76.png`). Alleen zichtbaar in de punch-ins.
+- Twee dunne witte naadlijntjes op de sok (enkel en boven de schoen, `cmp.png` rechtsonder). Nieuw in deze render.
+- De scherven zijn platte halfdoorzichtige driehoeken; ze lezen als glas, maar wel als 2D-effect.
+- Nog steeds één camerahoek (punch-ins zijn uitsneden); Cleave wisselt echt van hoek.
+
+### Is het goed genoeg? (naast Cleave)
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 8 | Tempo, tekst en haak zijn nu zo strak als Cleave, en de figuur is schoon en lijkt op de avatar. Cleave heeft meer camerahoeken en felle kleuren per deel; wij hebben de barst, de oplichtende gewrichten en een figuur met een gezicht. De kleine randjes rond oog en sok zie je op een telefoon nauwelijks. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 8 | In 10 s snap je het: je avatar komt van het scherm, krijgt 9 gewrichten, je print hem, hij poseert. De figuur ziet er nu uit als iets dat je wilt hebben. |
+| Zou Thijs er trots op zijn? | 8 | Precies zijn opdracht: één verhaal, geen techniek, aangedikt in beeld en tempo, eerlijk in feiten. Beter dan elke video die we eerder hadden. |
+
+Alle drie 8, dus **Akkoord: ja**.
+
+### Voorwaarde voor plaatsen (geen nieuwe keuring nodig)
+- `marketing/wachtrij/2026-12-12-droom-vroid.mp4` vervangen door `uit4.mp4` (nu nog de oude video van 16 s), poster uit uit4, en de STATUS-regel van de kaart bijwerken. Daarna met ffprobe en md5 controleren dat de wachtrij echt uit4 is.
+
+### Kan (mag later)
+- Witte randjes rond het oog, donkere haarpuntjes en de naadlijntjes op de sok wegwerken in een volgende render.
+- Een echte tweede camerahoek (laag, of close-up op een buigende knie) voor een volgende video.
+
+### Zou je hier op TikTok voor blijven hangen?
+Ja, waarschijnlijk wel. Het scherm dat barst geeft in de eerste seconde een reden om te stoppen met scrollen, de figuur die uit de scherven komt is de beloning, en daarna gebeurt er elke halve seconde iets: drop, 9 stippen, "Print it.", drie poses. Het verhaal is in één keer te volgen. Wat nog een tikje goedkoop oogt: de platte scherven en de witte randjes rond het oog in de close-up. Het grootste verschil met Cleave is nu nog de camera: zij wisselen echt van hoek, wij zoomen in.

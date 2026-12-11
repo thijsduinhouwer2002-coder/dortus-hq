@@ -1,13 +1,14 @@
 # Droomvideo VRoid (Cleave-stijl), za 12 dec
 
-STATUS: NIET GOEDGEKEURD (versie 3c, nakeuring 11 dec: 7/7/7, lat 8; verhaal, tempo, gewrichten, print en geluid opgelost, eerlijkheid in orde). Over voor een 8: nieuwe 3D-render met egaal donkerblauw haar, gewone mond, egaal vest, geen witte naden bij de knie; en een haak waarin het scherm barst. De video staat nog NIET in de wachtrij (daar staat versie 2 van 16 s); de nieuwe staat in `dortus-uitgaven/werk-droomvideo/uit3.mp4`. Niet plaatsen zonder besluit van de hoofdchat.
+STATUS: GEKEURD (versie 4, nakeuring vr 11 dec: 8/8/8, akkoord ja, zie `keuring-2026-12-12-droomvideo-v3b.md`). Klaar om te plaatsen door de hoofdchat; YouTube en TikTok elk met eigen utm (yt-droom1, tt-droom1).
 
-Bestand (na goedkeuring): `marketing/wachtrij/2026-12-12-droom-vroid.mp4`; nu `dortus-uitgaven/werk-droomvideo/uit3.mp4` (1080x1920, 10,7 s, 30 fps, -15 LUFS), poster `marketing/wachtrij/2026-12-12-droom-vroid.jpg`. Bron en scripts: `dortus-uitgaven/werk-droomvideo/` (montage.py, maak3.sh, tekst_v3b.py).
+Bestand: `marketing/wachtrij/2026-12-12-droom-vroid.mp4` (1080x1920, 10,7 s, 30 fps, -15,5 LUFS, md5 893868fb), poster `marketing/wachtrij/2026-12-12-droom-vroid.jpg` (beeld 3,8 s: 9 gewrichten lichten op). Bron en scripts: `dortus-uitgaven/werk-droomvideo/` (scene.py met blok v4, beelden4/, montage.py, maak4.sh, tekst_v3b.py).
 
-## Wat je ziet (versie 3c, opdracht Thijs 11 dec: duidelijk verhaal, geen technisch gelul, aandikken mag)
+## Wat je ziet (versie 4, opdracht Thijs 11 dec: duidelijk verhaal, geen technisch gelul, aandikken mag)
 Eén verhaal: je avatar zit vast op een scherm, wordt een figuur, krijgt 9 gewrichten, je print hem, hij poseert, en ligt in je hand.
-- 0 tot 1,1 s: de VRoid-voorbeeldavatar AvatarSample_D (CC0) op een telefoonscherm. "Stuck on a screen?"
-- 1,1 s: witte flits, de figuur na Click Joints Pro 1.2.21 "Figure from rig" breekt uit het scherm. "Now a figure."
+- 0 tot 1,1 s: de VRoid-voorbeeldavatar AvatarSample_D (CC0) op een telefoonscherm dat snel inzoomt en in twee stappen barst (glasgeluid). "Stuck on a screen?"
+- 1,1 s: flits, het glas spat in scherven uit elkaar, de figuur na Click Joints Pro 1.2.21 "Figure from rig" staat er. "Now a figure."
+- De figuur draagt de echte textuur van de avatar (UV per hoekpunt uit het origineel, materialen van het origineel); de gele vlakken bij knie en schouder zijn de gewrichten van de add-on.
 - 2,1 s: drop in de muziek, de delen springen uit elkaar. "9 JOINTS", daarna lichten de 9 gewrichten één voor één geel op.
 - 3,9 s: de delen gaan terug. "Print it."
 - 4,5 tot 8,2 s: drie poses met inzoomen: "Say hi.", "Walk.", "Strike a pose."
