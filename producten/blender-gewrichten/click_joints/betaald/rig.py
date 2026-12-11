@@ -975,7 +975,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
     bl_idname = "click_joints.figuur_uit_rig"
     bl_label = "Figure from rig"
     bl_description = ("Read the rig of this mesh and place the right joint on each main bone: ball joints for "
-                      "shoulders, hips and neck, hinges with an end stop for elbows and knees")
+                      "shoulders and neck, hinges with an end stop for elbows and knees. Hips get a ball joint, "
+                      "or a hinge that swings forward where no ball fits")
     bl_options = {"REGISTER", "UNDO"}
 
     meer: BoolProperty(name="More bones", default=False, description="Also the ankles")

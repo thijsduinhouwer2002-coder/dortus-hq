@@ -4,8 +4,11 @@ mesh watertight noemt, met een rig waarvan de rustpose anders staat dan de pose.
 De koper exporteerde een MakeHuman-mens (13.378 vlakken, één gesloten stuk) met een rig die in rust plat op de grond
 ligt en pas in de pose rechtop staat. Check mesh zei "watertight", dus het paneel verborg Make watertight. Figure from
 rig gaf dan 7 gewrichten en "the cut lost part of the model here" bij de rechterschouder en de nek; na Make watertight
-8. Oorzaak: het vangnet verloren_stuk (betaald/rig.py) las de punten van de mesh in rust (mesh.data), de delen na de
-snede staan in de pose. Elk punt lag dus "buiten" de delen.
+8. Het vangnet verloren_stuk (betaald/rig.py) las de punten van de mesh in rust (mesh.data), de delen na de snede
+staan in de pose. Bij een rig waarvan rust en pose verschillen lagen de proefpunten dus ergens anders dan de delen;
+die punten telden niet mee, zodat het vangnet daar blind was (0%, zie (b)), niet te streng. De 2 verliezen bij de
+koper kwamen van iets anders (dunne hand); met het vangnet in de pose zag de fijne mesh van de koper er 9. Ronde 1
+hieronder faalde met de oude code dus niet; (b) en ronde 2 wel.
 
 Hier hetzelfde met eigen materiaal: de MakeHuman-basis (CC0, zelfde als toetsen_mens.py) met dichte gaatjes (geen
 voxel, dus Check mesh zegt watertight), de mesh in rust 90 graden plat gelegd en de rig in rust ook, en in de pose het
