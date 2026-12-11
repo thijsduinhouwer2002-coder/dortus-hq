@@ -62,7 +62,8 @@ def ver(context, bron, nieuw, centrum, straal, n=400):
 
 
 rigm.verloren_stuk = ver
-rd = mod("betaald.rig_dicht")
+import importlib
+rd = importlib.import_module(rigm.__package__ + ".rig_dicht")
 t = time.time()
 kopie = rd._kopie(bpy.context, ob)
 km = kopie.data
