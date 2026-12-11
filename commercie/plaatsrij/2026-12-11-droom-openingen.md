@@ -1,6 +1,6 @@
 # Droom-openingen Pro-pagina's (vr 11 dec, Vindbaar)
 
-STATUS: GEKEURD (keurder ja mits; M1, M2 en K1 tot K4 verwerkt, zie onderaan)
+STATUS: GEPLAATST 11 dec door hoofdchat (E1 itch, Superhive, Gumroad; E2 BOOTH; curl GEZIEN). Was: GEKEURD (keurder ja mits; M1, M2 en K1 tot K4 verwerkt, zie onderaan)
 
 Opdracht (lead, richting Thijs 11 dec): het eerste scherm wordt één verhaal in korte zinnen. Titel en zoekwoorden blijven staan. Geen mm, geen speling en geen operatornamen bovenaan; techniek naar onderen. Aandikken mag in gevoel en beeld; aantallen en wat getest is blijven waar.
 
