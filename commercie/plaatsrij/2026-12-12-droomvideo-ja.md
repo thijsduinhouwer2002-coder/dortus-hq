@@ -1,6 +1,6 @@
 # Droomvideo VRoid, Japanse versie (Short), za 12 dec
 
-STATUS: GEKEURD (nakeuring 11 dec: 8/8/8, akkoord ja, zie `keuring-2026-12-12-droomvideo-ja.md`). Klaar om te plaatsen door de hoofdchat. md5 de136731.
+STATUS: GEPLAATST YouTube 11 dec door hoofdchat: https://youtube.com/shorts/3MZVuNhh-FA (openbaar, niet voor kinderen, geen betaalde promotie, AI-gebruik Ja zoals de Engelse). Was: GEKEURD (nakeuring 11 dec: 8/8/8, akkoord ja, zie `keuring-2026-12-12-droomvideo-ja.md`). Klaar om te plaatsen door de hoofdchat. md5 de136731.
 
 Bestand: `marketing/wachtrij/2026-12-12-droom-vroid-ja.mp4` (1080x1920, 10,7 s, 30 fps), poster `marketing/wachtrij/2026-12-12-droom-vroid-ja.jpg` (beeld 0,9 s, barstend scherm met まだ 画面の中だけ？). Zelfde render en montage als de Engelse versie (`2026-12-12-droomvideo.md`, gekeurd 8/8/8), alleen de tekst is Japans. Bron: `dortus-uitgaven/werk-droomvideo/` (tekst_ja.py, lagen_ja/, montage.py met LAGEN=lagen_ja, maak4_ja.sh).
 
