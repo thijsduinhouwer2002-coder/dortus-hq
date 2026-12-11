@@ -589,3 +589,8 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 21:24 hoofdchat: BlendKit Pro aaa840a4: click_joints_pro-1.2.23-blendkit.zip, 'Version 1.2.23', 'Add-on saved.' GEZIEN; API toont 1.2.23.
 - 11 dec 22:15 hoofdchat: herinneringen ronde 4 H4 (Lomi's Playground, Beth), H5 (NemoDingo, Noah) en H1 (nianhere) als antwoord in de eigen draad van 6 dec, op hun middag (VS); eerst gezien dat elke draad alleen ons bericht had. 'Bericht gestuurd' x3 GEZIEN.
 - 11 dec 22:15 hoofdchat: outreach ronde 4 mail 9 (Ikonoblaster Studio, "How you build Viceclaw's joints") verzonden via ikonoblaster.com/contact, bevestiging 'Thanks for contacting us!' GEZIEN. Ronde 4 is nu helemaal verstuurd. Mails 11 dec: ±19 van 20.
+- 11 dec 22:57 hoofdchat: Click Joints Pro 1.2.24 op Gumroad (zip 6739e418 gewisseld, kopers niet gemaild, installregel, gratis-updateregel, changelog; curl: 1.2.24 x6, "skips the neck" x2). CI 48869131899 groen in 4.2.23, 5.2.3, 5.3.0.
+- 11 dec 22:57 hoofdchat: Click Joints Pro 1.2.24 op Superhive (versies Personal en Studio "Version was successfully created.", productpagina installregel, updateregel en changelog; curl: 1.2.24 x3, "skips the neck" x1).
+- 11 dec 22:57 hoofdchat: Click Joints Pro 1.2.24 op itch (zip erbij, 1.2.23 verborgen, "Version 1.2.24"; curl thijs-dortus.itch.io/click-joints-pro: Version 1.2.24 x1, zip 1.2.24 x2).
+- 11 dec 22:57 hoofdchat: Click Joints Pro 1.2.24 op BOOTH 9296907 (beide versieregels, zip 1.2.24 aan, 1.2.23 uit, "Successfully saved!"; json: Version 1.2.24).
+- 11 dec 22:57 hoofdchat: Click Joints Pro 1.2.24 op BlendKit (zip 1.2.24-blendkit, "Add-on saved."; API: 1.2.24 x4).
