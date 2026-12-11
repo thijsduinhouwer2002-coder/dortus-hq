@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-10 22:36 NL, https://dortus.com/tools/split/
+# GEZIEN met curl 2026-12-11 01:10 NL, https://dortus.com/tools/split/
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Free STL Splitter: cut an STL to fit your printer · Dortus

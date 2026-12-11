@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-10 22:36 NL, https://booth.pm/ja/items/9296940
+# GEZIEN met curl 2026-12-11 01:10 NL, https://booth.pm/ja/items/9296940
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH

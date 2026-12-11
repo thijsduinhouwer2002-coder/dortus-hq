@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-10 22:36 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-11 01:10 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】 - Dortus - BOOTH
