@@ -1,0 +1,28 @@
+{
+  "titel": "Click Joints gratis op itch.io, cover (12 dec): droomcover (render) tegen de huidige cover (robot, Ball joints in one click)",
+  "rol": "You made an anime avatar in VRoid Studio (or a character in Blender, or a model in a tool like Meshy) and you want a small poseable figure of it to 3D print at home. You have little Blender experience. You browse Blender tools for 3D printing on itch.io and only see the small cover image of each tool in the list. Based on this cover alone, which tool would you click and download first?",
+  "ons": [
+    {
+      "naam": "Droom gratis cover (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-gratis-itch-cover-en-630x500.jpg"
+    },
+    {
+      "naam": "Huidig: robot, Ball joints in one click, Good fit, Clearance 0.20 mm",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-huidig-itch-gratis-cover.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "BedSplit ($22, op sale $15,40, itch.io tag 3d-printing, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyNzA1MzE2LmpwZw==/315x250%23c/bIiRLG.jpg"
+    },
+    {
+      "naam": "LayerMechanic Pin & Socket Maker ($12, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMwMzk2Nzk3LnBuZw==/315x250%23c/VIX6H%2F.png"
+    },
+    {
+      "naam": "BrickCast Blender Plugin for Brick-Style 3D Printing (15,99 euro, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzIxNTU3NzM1LnBuZw==/315x250%23c/cIpARR.png"
+    }
+  ]
+}
