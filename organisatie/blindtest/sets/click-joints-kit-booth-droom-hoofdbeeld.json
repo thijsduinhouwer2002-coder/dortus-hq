@@ -1,0 +1,28 @@
+{
+  "titel": "Gratis printkit op BOOTH (9318023), beeld 1 (12 dec): Japans droombeeld (render, 机の上で、好きなポーズに。無料・CC0 STL) tegen het huidige Engelse beeld 1 (Free print kit)",
+  "rol": "You are a Japanese VRoid and VRChat user with a 3D printer at home. You would love a small poseable anime figure for your desk. You browse BOOTH (booth.pm) for free 3D print data and only see the small square image of each item in the search list. You read Japanese first. Based on this image alone, which item would you click first?",
+  "ons": [
+    {
+      "naam": "Droom kit JA: 机の上で、好きなポーズに。 無料・CC0 STL, 可動フィギュア, 10パーツ・関節9か所・30cm (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-kit-vierkant-ja-1200x1200.jpg"
+    },
+    {
+      "naam": "Huidig: Free print kit: a poseable figure. 10 parts, 9 joints, 30 cm (Engels)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-huidig-booth-kit-1.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "兎美ショーコさん（牛服） 3Dプリンタ用STLデータ, ¥0, 232 wensenlijsten (GEZIEN curl booth.pm/ja/items/3140935.json, 11 dec)",
+      "url": "https://booth.pximg.net/c/300x300_a2_g5/5f1815d8-e4a0-4c63-8ce1-11b08b6f8d85/i/3140935/e522188e-2c4c-4647-a05b-1489debfb949_base_resized.jpg"
+    },
+    {
+      "naam": "【無料データ】3Dプリンター用 Smol Ame, ¥0, 177 wensenlijsten (GEZIEN curl 11 dec)",
+      "url": "https://booth.pximg.net/c/300x300_a2_g5/05628582-400e-4656-9758-ac6c16ba56a6/i/3960947/a9ead0a8-3b67-42fd-8b86-4cb13241a748_base_resized.jpg"
+    },
+    {
+      "naam": "Pose to Print, Meshwright, ¥3.500, rig naar printfiguur (GEZIEN curl 3 dec)",
+      "url": "https://booth.pximg.net/c/300x300_a2_g5/95e14f20-636b-4a8d-943e-d4bd67569d8e/i/9089234/c19f82a8-fe12-4eb9-8fa4-6735d601d667_base_resized.jpg"
+    }
+  ]
+}
