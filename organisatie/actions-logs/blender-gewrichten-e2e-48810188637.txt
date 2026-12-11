@@ -1,0 +1,411 @@
+# gemaakt: 2026-12-11T16:13:31Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 48810188637 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48810188637
+# commit: 8666235f tak main gestart door push
+# mislukte stappen: e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.3.0): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 1478 regels) =====
+[cj-rust-toets] OK   (b) verloren_stuk, deel = kopie in de pose: 0% kwijt (hooguit 1%)
+[cj-rust-toets] OK   (b) verloren_stuk, deel = kopie in de rust (plat): 100% kwijt (minstens 80%)
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 140°. 4.474 s.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The cut gave no watertight parts (bad edges: part A 170, part B 3); the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 140°. 8.707 s.
+Info: Hinge placed. Bends 0° to 120°. 3.683 s.
+Info: Hinge placed. Bends 0° to 120°. 1.286 s.
+Info: Joint placed. Good fit. 1.038 s. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.403 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.331 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.412 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.354 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 2.95 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 2.967 s. Ball centre 12 mm past the cursor, along the axis.
+Info: 9 joints · 2 rig · 2 mirror · 5 preset.
+[cj-rust-toets] ronde 1: uitslag={'FINISHED'} gewrichten=9: Left elbow · Hinge · 0–140° · from rig; Right elbow · Hinge · 0–140° · mirror; Left knee · Hinge · 0–120° · from rig; Right knee · Hinge · 0–120° · mirror; Neck · Ball · ±20° · preset; Left shoulder · Ball · ±20° · preset; Right shoulder · Ball · ±20° · preset; Left hip · Ball · ±25° · preset; Right hip · Ball · ±25° · preset
+[cj-rust-toets] ronde 1: overgeslagen: 
+[cj-rust-toets] OK   (c) ronde 1: geen gewricht overgeslagen met 'lost part of the model'
+[cj-rust-toets] OK   (d) ronde 1: minstens 3 gewrichten met Left elbow, Right elbow (9)
+[cj-rust-toets] OK   (e) ronde 1: alle 10 delen gesloten
+[cj-rust-toets] OK   (e) ronde 1: elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-mens] RIG: 20 botten, knie L (28.5, 80.5, -14.0), elleboog L (56.4, 210.0, -17.4)
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 140°. 4.506 s.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 16.83 s.
+Info: Hinge placed. Bends 0° to 140°. 13.249 s.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The cut gave no watertight parts (bad edges: part A 170, part B 3); the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 140°. 8.768 s.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 4.983 s.
+Info: Hinge placed. Bends 0° to 140°. 4.762 s.
+Info: Hinge placed. Bends 0° to 120°. 3.725 s.
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 119°. 3.79 s.
+Info: Hinge placed. Bends 0° to 118°. 8.575 s.
+Info: Hinge placed. Bends 0° to 120°. 3.657 s.
+Info: Hinge placed. Bends 0° to 120°. 3.32 s.
+Info: Hinge placed. Bends 0° to 119°. 3.792 s.
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Joint placed. Good fit. 1.112 s. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.147 s. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.405 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.357 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.324 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.304 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.242 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.244 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.222 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.271 s. Ball centre 6 mm past the cursor, along the axis.
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.406 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.336 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.349 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.308 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.256 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.236 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.25 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.278 s. Ball centre 6 mm past the cursor, along the axis.
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.202 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.167 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.19 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.163 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.17 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.13 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.122 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.118 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.039 s. Ball centre 13 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.165 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.284 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.193 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.181 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.175 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.158 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.143 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.126 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.112 s. Ball centre 12 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 2.999 s. Ball centre 13 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 3.191 s. Ball centre 12 mm past the cursor, along the axis.
+[cj-rig] 9 joint(s) lost part of the fine mesh: again on a watertight copy
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 10.77 s.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Error: The parts overlap before they move; the mesh is unchanged.
+Info: Hinge placed. Bends 0° to 140°. 10.809 s.
+Info: Hinge placed. Bends 0° to 120°. 10.324 s.
+Info: Hinge placed. Bends 0° to 120°. 12.186 s.
+Info: Joint placed. Good fit. 7.285 s. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 6.823 s. Ball centre 6 mm past the cursor, along the axis.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 6 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.966 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.927 s. Ball centre 4 mm past the cursor, along the axis.
+Error: The cut gave no watertight parts (bad edges: part A 783, part B 0); the mesh is unchanged.
+Info: Joint placed. Good fit. 4.907 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 4.89 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 5.139 s. Ball centre 5 mm past the cursor, along the axis.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Info: Joint placed. Good fit. 4.935 s. Ball centre 6 mm past the cursor, along the axis.
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 6 mm past the cursor, along the axis.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Warning: 4 joints · 2 rig · 2 mirror on a watertight copy (cuts on the original mesh lost part of it). Skipped: Neck (the cut lost part of the model here, place it by hand); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut lost part of the model here, place it by hand); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[cj-rust-toets] ronde 2: uitslag={'FINISHED'} gewrichten=4: Left elbow · Hinge · 0–140° · from rig; Right elbow · Hinge · 0–140° · mirror; Left knee · Hinge · 0–120° · from rig; Right knee · Hinge · 0–120° · mirror
+[cj-rust-toets] ronde 2: overgeslagen: Neck (the cut lost part of the model here, place it by hand); Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut lost part of the model here, place it by hand); Left hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[cj-rust-toets] FOUT (c) ronde 2: geen gewricht overgeslagen met 'lost part of the model'
+[cj-rust-toets] OK   (d) ronde 2: minstens 3 gewrichten met Left elbow, Right elbow (4)
+[cj-rust-toets] OK   (e) ronde 2: alle 5 delen gesloten
+[cj-rust-toets] OK   (e) ronde 2: elk deel één stuk ([1, 1, 1, 1, 1])
+[cj-rust-toets] OK   (f) ronde 2: eerst op de fijne mesh (50 sneden), dan een dichte kopie (mens_gesloten), origineel verborgen bewaard (True)
+[cj-rust-toets] KLAAR 1 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'mh_base.obj' took 16.14 ms
+OBJ import of 'mh_base.obj' took 16.83 ms
+
+Blender quit
+FOUT: figure from rig op een gesloten MakeHuman-mens met platte rust
+[geheugen] 15:25:01 vrij 14700 MB, grootste blender (KB): 423692 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:26:00 vrij 14425 MB, grootste blender (KB): 646476 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 15:27:01 vrij 13888 MB, grootste blender (KB): 1139144 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 15:28:00 vrij 13779 MB, grootste blender (KB): 1160564 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 15:29:01 vrij 14545 MB, grootste blender (KB): 488612 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 15:30:00 vrij 14477 MB, grootste blender (KB): 547124 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:31:00 vrij 13857 MB, grootste blender (KB): 1211372 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:32:01 vrij 13703 MB, grootste blender (KB): 1343744 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:33:00 vrij 15017 MB, grootste blender (KB): 
+[geheugen] 15:34:01 vrij 14129 MB, grootste blender (KB): 769204 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:35:00 vrij 14024 MB, grootste blender (KB): 907728 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:36:01 vrij 13773 MB, grootste blender (KB): 1133192 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:37:00 vrij 11286 MB, grootste blender (KB): 3844344 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:38:01 vrij 12230 MB, grootste blender (KB): 2823448 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:39:00 vrij 13411 MB, grootste blender (KB): 1608536 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:40:00 vrij 13820 MB, grootste blender (KB): 1065392 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:41:01 vrij 13979 MB, grootste blender (KB): 964984 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:42:00 vrij 11906 MB, grootste blender (KB): 3173004 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:43:01 vrij 13267 MB, grootste blender (KB): 1502936 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:44:00 vrij 13703 MB, grootste blender (KB): 1276128 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:45:01 vrij 13812 MB, grootste blender (KB): 1050512 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:46:00 vrij 13880 MB, grootste blender (KB): 943080 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:47:01 vrij 13583 MB, grootste blender (KB): 1386308 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:48:00 vrij 13879 MB, grootste blender (KB): 979624 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:49:01 vrij 13692 MB, grootste blender (KB): 1149368 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:50:00 vrij 14232 MB, grootste blender (KB): 803752 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_beeldje.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:51:01 vrij 14191 MB, grootste blender (KB): 765556 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip vroid /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:52:00 vrij 14757 MB, grootste blender (KB): 338860 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_testkaart.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:53:01 vrij 14468 MB, grootste blender (KB): 605836 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.glb
+[geheugen] 15:54:00 vrij 14295 MB, grootste blender (KB): 712280 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.glb
+[geheugen] 15:55:00 vrij 14351 MB, grootste blender (KB): 591672 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.glb
+[geheugen] 15:56:01 vrij 14433 MB, grootste blender (KB): 711936 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:57:00 vrij 14372 MB, grootste blender (KB): 732260 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:58:01 vrij 14082 MB, grootste blender (KB): 954424 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:59:01 vrij 14453 MB, grootste blender (KB): 574680 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:00:00 vrij 14124 MB, grootste blender (KB): 957780 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:01:01 vrij 14424 MB, grootste blender (KB): 524532 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:02:00 vrij 14211 MB, grootste blender (KB): 856004 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:03:01 vrij 14161 MB, grootste blender (KB): 783440 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:04:00 vrij 13773 MB, grootste blender (KB): 1069668 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:05:01 vrij 13574 MB, grootste blender (KB): 1084232 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:06:00 vrij 13859 MB, grootste blender (KB): 940536 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 16:07:01 vrij 13556 MB, grootste blender (KB): 1367796 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 1730 regels) =====
+Warning: Too thin here for a hinge. Try a thicker spot.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 0.835 s.
+Info: Hinge placed. Bends 0° to 120°. 2.439 s.
+Info: Hinge placed. Bends 0° to 120°. 0.336 s.
+Info: Joint placed. Good fit. 0.416 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.795 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.737 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.73 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.731 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.679 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.738 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.725 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.731 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.726 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.71 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.544 s. Ball centre 9 mm past the cursor, along the axis.
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Info: Joint placed. Good fit. 1.553 s. Ball centre 9 mm past the cursor, along the axis.
+Info: 9 joints · 2 rig · 2 mirror · 5 preset.
+[cj-mens-toets] verlies gemeten bij kogels: ['Neck', 'Left shoulder', 'Left shoulder', 'Left shoulder', 'Left shoulder', 'Left shoulder', 'Right shoulder', 'Right shoulder', 'Right shoulder', 'Right shoulder', 'Right shoulder', 'Left hip', 'Right hip']
+[cj-mens-toets] OK   het vangnet 'lost part of the model' meet ook bij kogelsneden
+[cj-mens-toets] OK   na een kogelsnede die te veel verliest neemt de knop een volgende plek (linkerschouder)
+[cj-mens-toets] OK   geen lege tussenmeshes achtergebleven (0)
+[cj-mens-toets] uitslag={'FINISHED'} gewrichten=9: ['Left elbow · Hinge · 0–140° · from rig', 'Right elbow · Hinge · 0–140° · mirror', 'Left knee · Hinge · 0–120° · from rig', 'Right knee · Hinge · 0–120° · mirror', 'Neck · Ball · ±20° · preset', 'Left shoulder · Ball · ±20° · preset', 'Right shoulder · Ball · ±20° · preset', 'Left hip · Ball · ±20° · preset', 'Right hip · Ball · ±20° · preset']
+[cj-mens-toets] overgeslagen: 
+[cj-mens-toets] OK   minstens 6 gewrichten (9)
+[cj-mens-toets] OK   Left shoulder geplaatst en beweegt minstens ±15 (Left shoulder · Ball · ±20° · preset)
+[cj-mens-toets] OK   Right shoulder geplaatst en beweegt minstens ±15 (Right shoulder · Ball · ±20° · preset)
+[cj-mens-toets] OK   Left hip geplaatst en beweegt minstens ±15 (Left hip · Ball · ±20° · preset)
+[cj-mens-toets] OK   Right hip geplaatst en beweegt minstens ±15 (Right hip · Ball · ±20° · preset)
+[cj-mens-toets] OK   Left knee: 0–120 from rig (Left knee · Hinge · 0–120° · from rig)
+[cj-mens-toets] OK   Right knee: 0–120 mirrored (Right knee · Hinge · 0–120° · mirror)
+[cj-mens-toets] OK   Left elbow: 0–140 from rig (Left elbow · Hinge · 0–140° · from rig)
+[cj-mens-toets] OK   Right elbow: 0–140 mirrored (Right elbow · Hinge · 0–140° · mirror)
+[cj-mens-toets] OK   linkerschouder toch geplaatst na de geweigerde snede ()
+[cj-mens-toets] OK   elk overgeslagen gewricht met reden ([])
+[cj-mens-toets] OK   alle 10 delen gesloten
+[cj-mens-toets] OK   elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-mens-toets] kogels (diameter, breedte lid): [(4.499999786261479, 10.365), (4.499999786261479, 10.365), (5.9999997150153055, 12.449), (12.499999406281887, 20.886), (12.499999406281887, 20.886)]
+[cj-mens-toets] OK   elke kogel minstens 0.4 keer de breedte van het lid ([(4.499999786261479, 10.365), (4.499999786261479, 10.365), (5.9999997150153055, 12.449), (12.499999406281887, 20.886), (12.499999406281887, 20.886)])
+[cj-mens-toets] OK   beide heupkogels minstens 8 mm in de dij ([12.499999406281887, 12.499999406281887])
+[cj-mens-toets] OK   elke kogel beweegt na alle sneden nog even ver ([('mens head', True), ('mens left upper arm', True), ('mens right upper arm', True), ('mens left thigh', True), ('mens right thigh', True)])
+[cj-mens-toets] OK   l-hand (56.9, -8.7, 140.2) ligt nog in een deel
+[cj-mens-toets] OK   r-hand (-56.9, -8.7, 140.2) ligt nog in een deel
+[cj-mens-toets] OK   l-ankle (29.0, 14.6, 9.5) ligt nog in een deel
+[cj-mens-toets] OK   r-ankle (-29.0, 14.6, 9.5) ligt nog in een deel
+[cj-mens-toets] OK   head (0.0, 12.4, 200.0) ligt nog in een deel
+[cj-mens-toets] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+OBJ import of 'mh_base.obj' took 21.67 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+[cj-mens] RIG: 20 botten, knie L (20.9, 10.3, 59.1), elleboog L (41.3, 12.8, 154.0)
+Warning: Too thin here for a hinge. Try a thicker spot.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 0.84 s.
+Warning: Too thin here for a hinge. Try a thicker spot.
+Warning: Tight: too little limb past this joint to click. Try a spot further from the end.
+Info: Hinge placed. Bends 0° to 140°. 0.824 s.
+Info: Hinge placed. Bends 0° to 120°. 2.363 s.
+Info: Hinge placed. Bends 0° to 90°. 0.196 s.
+Info: Hinge placed. Bends 0° to 120°. 0.331 s.
+Info: Hinge placed. Bends 0° to 90°. 0.19 s.
+Info: Joint placed. Good fit. 0.414 s. Ball centre 4 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.764 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.692 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.675 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.714 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.697 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.75 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.744 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.72 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.733 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.723 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 1.516 s. Ball centre 9 mm past the cursor, along the axis.
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Warning: Too close to another joint (keep 34 mm apart).
+Warning: Too close to another joint (keep 33 mm apart).
+Info: Joint placed. Good fit. 1.483 s. Ball centre 9 mm past the cursor, along the axis.
+Info: 11 joints · 2 rig · 2 mirror · 7 preset.
+[cj-mens-toets] OK   geen lege tussenmeshes achtergebleven (0)
+[cj-mens-toets] uitslag={'FINISHED'} gewrichten=11: ['Left elbow · Hinge · 0–140° · from rig', 'Right elbow · Hinge · 0–140° · mirror', 'Left knee · Hinge · 0–120° · from rig', 'Left ankle · Hinge · 0–90° · preset', 'Right knee · Hinge · 0–120° · mirror', 'Right ankle · Hinge · 0–90° · preset', 'Neck · Ball · ±20° · preset', 'Left shoulder · Ball · ±20° · preset', 'Right shoulder · Ball · ±20° · preset', 'Left hip · Ball · ±20° · preset', 'Right hip · Ball · ±20° · preset']
+[cj-mens-toets] overgeslagen: 
+[cj-mens-toets] OK   minstens 6 gewrichten (11)
+[cj-mens-toets] OK   Left shoulder geplaatst en beweegt minstens ±15 (Left shoulder · Ball · ±20° · preset)
+[cj-mens-toets] OK   Right shoulder geplaatst en beweegt minstens ±15 (Right shoulder · Ball · ±20° · preset)
+[cj-mens-toets] OK   Left hip geplaatst en beweegt minstens ±15 (Left hip · Ball · ±20° · preset)
+[cj-mens-toets] OK   Right hip geplaatst en beweegt minstens ±15 (Right hip · Ball · ±20° · preset)
+[cj-mens-toets] OK   Left knee: 0–120 from rig (Left knee · Hinge · 0–120° · from rig)
+[cj-mens-toets] OK   Right knee: 0–120 mirrored (Right knee · Hinge · 0–120° · mirror)
+[cj-mens-toets] OK   Left elbow: 0–140 from rig (Left elbow · Hinge · 0–140° · from rig)
+[cj-mens-toets] OK   Right elbow: 0–140 mirrored (Right elbow · Hinge · 0–140° · mirror)
+[cj-mens-toets] OK   Left ankle geplaatst en buigt minstens 45 graden (Left ankle · Hinge · 0–90° · preset)
+[cj-mens-toets] OK   Right ankle geplaatst en buigt minstens 45 graden (Right ankle · Hinge · 0–90° · preset)
+[cj-mens-toets] OK   met enkels: Left knee nog 0–120 from rig (Left knee · Hinge · 0–120° · from rig)
+[cj-mens-toets] OK   met enkels: Right knee nog 0–120 mirrored (Right knee · Hinge · 0–120° · mirror)
+[cj-mens-toets] OK   elk overgeslagen gewricht met reden ([])
+[cj-mens-toets] OK   alle 12 delen gesloten
+[cj-mens-toets] OK   elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-mens-toets] kogels (diameter, breedte lid): [(4.499999786261479, 10.365), (4.499999786261479, 10.365), (5.9999997150153055, 12.449), (12.499999406281887, 20.886), (12.499999406281887, 20.886)]
+[cj-mens-toets] OK   elke kogel minstens 0.4 keer de breedte van het lid ([(4.499999786261479, 10.365), (4.499999786261479, 10.365), (5.9999997150153055, 12.449), (12.499999406281887, 20.886), (12.499999406281887, 20.886)])
+[cj-mens-toets] OK   beide heupkogels minstens 8 mm in de dij ([12.499999406281887, 12.499999406281887])
+[cj-mens-toets] OK   elke kogel beweegt na alle sneden nog even ver ([('mens head', True), ('mens left upper arm', True), ('mens right upper arm', True), ('mens left thigh', True), ('mens right thigh', True)])
+[cj-mens-toets] OK   l-hand (56.9, -8.7, 140.2) ligt nog in een deel
+[cj-mens-toets] OK   r-hand (-56.9, -8.7, 140.2) ligt nog in een deel
+[cj-mens-toets] OK   l-ankle (29.0, 14.6, 9.5) ligt nog in een deel
+[cj-mens-toets] OK   r-ankle (-29.0, 14.6, 9.5) ligt nog in een deel
+[cj-mens-toets] OK   head (0.0, 12.4, 200.0) ligt nog in een deel
+[cj-mens-toets] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+OBJ import of 'mh_base.obj' took 21.38 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+[studio] robot: 20100 punten voor de remesh, maat (148.5, 42.2, 220.4)
+Info: Watertight copy Figuur_gesloten made (273116 faces)
+[studio] kleuren per vorm: 273116 vlakken, 3199 buiten elke vorm
+[studio] robot na voxel: 273118 punten, {'open_randen': 0, 'stukken': 1}
+[cj-mens] RIG: 20 botten, knie L (18.5, 4.0, 57.0), elleboog L (50.0, -3.6, 132.0)
+Info: Hinge placed. Bends 0° to 140°. 10.912 s.
+Info: Hinge placed. Bends 0° to 140°. 10.709 s.
+Info: Hinge placed. Bends 0° to 120°. 12.548 s.
+Info: Hinge placed. Bends 0° to 90°. 0.824 s.
+Info: Hinge placed. Bends 0° to 120°. 12.035 s.
+Info: Hinge placed. Bends 0° to 90°. 0.822 s.
+Info: Joint placed. Good fit. 2.785 s. Ball centre 5 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 8.093 s. Ball centre 8 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 7.8 s. Ball centre 8 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 9.859 s. Ball centre 9 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 9.7 s. Ball centre 9 mm past the cursor, along the axis.
+Info: 11 joints · 2 rig · 2 mirror · 7 preset.
+[cj-robot-toets] uitslag={'FINISHED'} gewrichten=11: ['Left elbow · Hinge · 0–140° · from rig', 'Right elbow · Hinge · 0–140° · mirror', 'Left knee · Hinge · 0–120° · from rig', 'Left ankle · Hinge · 0–90° · preset', 'Right knee · Hinge · 0–120° · mirror', 'Right ankle · Hinge · 0–90° · preset', 'Neck · Ball · ±20° · preset', 'Left shoulder · Ball · ±30° · preset', 'Right shoulder · Ball · ±30° · preset', 'Left hip · Ball · ±22° · preset', 'Right hip · Ball · ±30° · preset']
+[cj-robot-toets] overgeslagen: 
+[cj-robot-toets] OK   Left ankle geplaatst en buigt minstens 45 graden (90.0; )
+[cj-robot-toets] OK   Right ankle geplaatst en buigt minstens 45 graden (90.0; )
+[cj-robot-toets] OK   met enkels: Left knee nog 0-120 (120.0)
+[cj-robot-toets] OK   met enkels: Right knee nog 0-120 (120.0)
+[cj-robot-toets] OK   elk overgeslagen gewricht met reden ([])
+[cj-robot-toets] OK   alle 12 delen gesloten
+[cj-robot-toets] OK   elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-robot-toets] A3 Left ankle: bol 25.9 mm, zonder voet 5% verloren, met voet 0%
+[cj-robot-toets] FOUT A3 Left ankle: weggevallen voet gevangen (5% > 6%)
+[cj-robot-toets] OK   A3 Left ankle: hele voet niet verloren (0% <= 6%)
+[cj-robot-toets] A3 Right ankle: bol 25.9 mm, zonder voet 14% verloren, met voet 0%
+[cj-robot-toets] OK   A3 Right ankle: weggevallen voet gevangen (14% > 6%)
+[cj-robot-toets] OK   A3 Right ankle: hele voet niet verloren (0% <= 6%)
+[cj-robot-toets] KLAAR 1 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+FOUT: More bones geeft op de studio-robot geen enkels
+[geheugen] 15:22:00 vrij 14184 MB, grootste blender (KB): 753620 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:23:01 vrij 14037 MB, grootste blender (KB): 787996 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 15:24:00 vrij 13117 MB, grootste blender (KB): 1982224 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 15:25:01 vrij 13098 MB, grootste blender (KB): 1724376 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 15:26:00 vrij 13687 MB, grootste blender (KB): 1537084 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 15:27:00 vrij 14261 MB, grootste blender (KB): 786968 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:28:01 vrij 14280 MB, grootste blender (KB): 829188 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:29:00 vrij 13628 MB, grootste blender (KB): 1335980 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:30:01 vrij 13207 MB, grootste blender (KB): 2000300 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:31:01 vrij 13415 MB, grootste blender (KB): 1752288 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:32:00 vrij 13852 MB, grootste blender (KB): 1127904 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:33:01 vrij 12903 MB, grootste blender (KB): 1731092 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:34:00 vrij 13266 MB, grootste blender (KB): 1772152 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:35:01 vrij 14010 MB, grootste blender (KB): 907740 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_beeldje.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:36:00 vrij 13228 MB, grootste blender (KB): 1876084 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip vroid /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 15:37:00 vrij 13923 MB, grootste blender (KB): 811116 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_voet.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/army_man.glb
+[geheugen] 15:38:01 vrij 14001 MB, grootste blender (KB): 925388 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.glb
+[geheugen] 15:39:00 vrij 13431 MB, grootste blender (KB): 1505312 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.gl
+[geheugen] 15:40:01 vrij 14444 MB, grootste blender (KB): 639160 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:41:00 vrij 14231 MB, grootste blender (KB): 630356 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:42:01 vrij 14236 MB, grootste blender (KB): 632952 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:43:00 vrij 14260 MB, grootste blender (KB): 656668 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:44:01 vrij 13279 MB, grootste blender (KB): 1559436 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:45:00 vrij 13004 MB, grootste blender (KB): 2042380 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:46:01 vrij 14311 MB, grootste blender (KB): 698516 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:47:00 vrij 14301 MB, grootste blender (KB): 567404 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 15:48:01 vrij 13324 MB, grootste blender (KB): 1403136 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_robot_meer.py -- /tmp/click_joints_betaald.zip
+[geheugen] 15:49:00 vrij 13421 MB, grootste blender (KB): 1512068 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_robot_meer.py -- /tmp/click_joints_betaald.zip
+##[error]Process completed with exit code 1.
