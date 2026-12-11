@@ -1,1 +1,11 @@
-{"workflow": "bronnen.yml", "invoer": {}, "van": "conversie", "waarom": "nulmeting per utm-bron en knop na uitbreiding bronnen.py op 11 dec"}
+{
+  "workflow": "bronnen.yml",
+  "invoer": {},
+  "van": "conversie",
+  "waarom": "nulmeting per utm-bron en knop na uitbreiding bronnen.py op 11 dec",
+  "uitslag": {
+    "run_id": 48754548923,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/48754548923",
+    "gestart": "2026-12-11T09:29:26Z"
+  }
+}
