@@ -1,4 +1,4 @@
-# Eerlijkheid gratis items (vr 11 dec 10:35, Vindbaar)
+# Eerlijkheid gratis items (vr 11 dec 10:35, Vindbaar) P1, P2 en P4 GEPLAATST door hoofdchat 11 dec (curl GEZIEN). P3 ligt bij Thijs (Blender ID).
 
 STATUS: GEKEURD (keurder ja, geen moeten; K1 tot K4 en K6 verwerkt, zie onderaan)
 

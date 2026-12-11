@@ -533,3 +533,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 10:25 hoofdchat: Real results: VRoid-uitslagbeeld (renders, 9 van 9) achteraan in Superhive-galerij en Gumroad Pro-covers; BOOTH twijfelblok 'Mixamo のリグを付けたテスト用フィギュア'. Hoofdbeelden onveranderd.
 - 11 dec 10:28 hoofdchat: eerlijkheid-2 A (VRChat-zin) en G (Mixamo-uitslag in twijfelblok) op Superhive, itch en Gumroad Pro; persmails ingepland 12 dec 02:37 (Japans) en 15:37 (Engels).
 - 11 dec 10:29 hoofdchat: BOOTH Pro 9296907 volledige nieuwe beschrijving (eerlijkheid-2 C en F, 5915 tekens).
+- 11 dec 10:45 hoofdchat: eerlijkheid gratis P1+P4 (Gumroad gratis) en P2 (BOOTH gratis) geplaatst; updatebelofte op Gumroad Pro, itch Pro en BOOTH Pro van '12 months' naar 'all Pro 1.x updates' (besluit hoofdchat, Thijs liet de keuze aan ons 11 dec); Superhive blijft 12 maanden (eigen systeem van Superhive).
