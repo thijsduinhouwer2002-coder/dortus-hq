@@ -1,6 +1,6 @@
 # Droomvideo VRoid (Cleave-stijl), za 12 dec
 
-STATUS: GEKEURD (versie 4, nakeuring vr 11 dec: 8/8/8, akkoord ja, zie `keuring-2026-12-12-droomvideo-v3b.md`). Klaar om te plaatsen door de hoofdchat; YouTube en TikTok elk met eigen utm (yt-droom1, tt-droom1).
+STATUS: GEPLAATST YouTube 11 dec door hoofdchat: https://youtube.com/shorts/B2oYTvPmOfU (link naar dortus.com/yt/?utm_source=yt-droom1, meetadres volgens marketing/REGELS.md; AI-vraag eerlijk Ja om de zelfgemaakte muziek uit door Claude geschreven code). TikTok: Roep via Metricool, tt-droom1. Was: GEKEURD (versie 4, nakeuring vr 11 dec: 8/8/8, akkoord ja, zie `keuring-2026-12-12-droomvideo-v3b.md`). Klaar om te plaatsen door de hoofdchat; YouTube en TikTok elk met eigen utm (yt-droom1, tt-droom1).
 
 Bestand: `marketing/wachtrij/2026-12-12-droom-vroid.mp4` (1080x1920, 10,7 s, 30 fps, -15,5 LUFS, md5 893868fb), poster `marketing/wachtrij/2026-12-12-droom-vroid.jpg` (beeld 3,8 s: 9 gewrichten lichten op). Bron en scripts: `dortus-uitgaven/werk-droomvideo/` (scene.py met blok v4, beelden4/, montage.py, maak4.sh, tekst_v3b.py).
 
