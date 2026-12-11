@@ -1,4 +1,4 @@
-STATUS: GEKEURD; GEPLAATST 11 dec ±09:30 op Gumroad click-joints-free (beide "Changes saved" GEZIEN; achter inloggen, dus geen curl). Bon: max 500 tekens, dus bedankje plus reviewvraag plus regel 1 (496); Pro-demo-zin niet in de bon. Content-tab: regel 1 en 2 boven de zip, links volledig. itch: geen veld, niets veranderd.
+STATUS: GEKEURD; GEPLAATST 11 dec 09:01 op Gumroad click-joints-free (beide "Changes saved" GEZIEN; achter inloggen, dus geen curl). Bon: max 500 tekens, dus bedankje plus reviewvraag plus regel 1 (496); Pro-demo-zin niet in de bon. Content-tab: regel 1 en 2 boven de zip, links volledig. itch: geen veld, niets veranderd.
 
 # Pro laten zien op het moment van de gratis download (experiment hoofdchat 11 dec)
 

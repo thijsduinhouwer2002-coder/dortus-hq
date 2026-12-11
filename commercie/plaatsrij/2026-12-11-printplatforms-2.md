@@ -1,4 +1,4 @@
-STATUS: GEKEURD; Printables GEPLAATST 11 dec ±09:15 (API GEZIEN). Afwijkingen: samenvatting max 120 tekens, dus ingekort tot "An anime figure on your desk that you can pose: a free, articulated action figure kit of a VRoid sample avatar, 30 cm." (118); tags zijn losse woorden, alleen "action" kwam erbij. MakerWorld overgeslagen (printfoto verplicht). Nameten 13 dec.
+STATUS: GEKEURD; Printables GEPLAATST 11 dec 08:59 (API GEZIEN). Afwijkingen: samenvatting max 120 tekens, dus ingekort tot "An anime figure on your desk that you can pose: a free, articulated action figure kit of a VRoid sample avatar, 30 cm." (118); tags zijn losse woorden, alleen "action" kwam erbij. MakerWorld overgeslagen (printfoto verplicht). Nameten 13 dec.
 
 # Printplatforms 2: de gratis VRoid-figuur op Printables en MakerWorld (vr 11 dec 2026, vindbaarheids-agent)
 

@@ -1,4 +1,4 @@
-STATUS: GEKEURD; GEPLAATST 11 dec ±10:00: https://thijs-dortus.itch.io/click-joints/devlog/1850651/send-us-your-character-well-show-you-pro-on-it (curl GEZIEN: 3 links met utm, beeld bovenaan, bijschrift).
+STATUS: GEKEURD; GEPLAATST 11 dec 09:10: https://thijs-dortus.itch.io/click-joints/devlog/1850651/send-us-your-character-well-show-you-pro-on-it (curl GEZIEN: 3 links met utm, beeld bovenaan, bijschrift).
 
 # itch-devlog Pro demo op de gratis Click Joints (experiment hoofdchat 11 dec)
 

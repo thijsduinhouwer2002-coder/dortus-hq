@@ -1,4 +1,4 @@
-STATUS: GEKEURD; GEPLAATST 11 dec ±10:45: BOOTH 9296907 (5884 tekens in het veld, curl op de pagina ziet 無料デモ) en Superhive (Product Page saved; curl ziet de alinea, mailadres zichtbaar in de browser).
+STATUS: GEKEURD; GEPLAATST 11 dec 09:20: BOOTH 9296907 (5884 tekens in het veld, curl op de pagina ziet 無料デモ) en Superhive (Product Page saved; curl ziet de alinea, mailadres zichtbaar in de browser).
 
 # Pro demo op Superhive en BOOTH (hoofdchat 11 dec)
 
