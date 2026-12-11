@@ -1,0 +1,32 @@
+{
+  "titel": "Click Joints Pro op itch.io, cover (12 dec): twee droomcovers (render) tegen de huidige cover 'Rig in. Joints out.' en drie betaalde printtools op itch",
+  "rol": "You made an anime avatar in VRoid Studio (or a character in Blender) and you want a small poseable figure of it to 3D print at home. You have little Blender experience. You browse paid Blender tools for 3D printing on itch.io and you only see the small cover image of each tool in the list. Based on this cover alone, which paid tool would you click and buy first?",
+  "ons": [
+    {
+      "naam": "Droom A: 'Your avatar. In your hand.', figuur in pose (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-eerste-itch-cover-en-630x500.jpg"
+    },
+    {
+      "naam": "Droom B: zelfde tekst, figuur in delen met 9 gewrichtsbolletjes (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-eerste-itch-cover-gewrichten-en-630x500.jpg"
+    },
+    {
+      "naam": "Huidig: Rig in. Joints out., kniegraden",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-huidig-itch-pro-cover.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "BedSplit ($22, op sale $15,40, itch.io tag 3d-printing, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyNzA1MzE2LmpwZw==/315x250%23c/bIiRLG.jpg"
+    },
+    {
+      "naam": "LayerMechanic Pin & Socket Maker ($12, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMwMzk2Nzk3LnBuZw==/315x250%23c/VIX6H%2F.png"
+    },
+    {
+      "naam": "BrickCast Blender Plugin for Brick-Style 3D Printing (15,99 euro, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzIxNTU3NzM1LnBuZw==/315x250%23c/cIpARR.png"
+    }
+  ]
+}

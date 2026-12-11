@@ -1,0 +1,32 @@
+{
+  "titel": "Click Joints Pro op Gumroad, plek 1 (12 dec): twee droombeelden uit de droomvideo (render) tegen het huidige eerste beeld (loop-GIF, Blender-scherm met 4 stappen) en drie gewrichten-add-ons uit de lat van Pro",
+  "rol": "You made an anime avatar in VRoid Studio (or a character in Blender, or a model in a tool like Meshy) and you want a small poseable figure of it to 3D print at home. You have little Blender experience. You are looking at the first image on each product's store page. Based on this first image alone, which product would you click and most likely buy first?",
+  "ons": [
+    {
+      "naam": "Droom A: eindbeeld 'Your avatar. In your hand.', figuur in pose (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-eerste-16x9-en-1920x1080.jpg"
+    },
+    {
+      "naam": "Droom B: zelfde tekst, figuur in delen met 9 gewrichtsbolletjes (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-eerste-16x9-gewrichten-en-1920x1080.jpg"
+    },
+    {
+      "naam": "Huidig: eerste beeld van de loop-GIF, Blender-scherm met 4 stappen",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/marketing/wachtrij/2026-12-12-huidig-gumroad-pro-1.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "JointLab (galerij: ball joint in the editor)",
+      "url": "https://assets.superhivemarket.com/store/productimage/1286536/image/xlarge-02a6952858be27a5baa3e1ac76ed4439.png"
+    },
+    {
+      "naam": "NB Figure Joints (galerij: figure split into jointed parts)",
+      "url": "https://assets.superhivemarket.com/store/productimage/1402677/image/xlarge-3ed65939fcb82b756c3c2413b9e48521.png"
+    },
+    {
+      "naam": "Cut Flex (galerij: Different joints. Better fits.)",
+      "url": "https://assets.superhivemarket.com/store/productimage/1361086/image/xlarge-6a03fd998dafc569e4434b2e3a7636e4.png"
+    }
+  ]
+}
