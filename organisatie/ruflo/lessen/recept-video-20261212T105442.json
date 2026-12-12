@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-recept-video-20261212T105442",
+   "namespace": "dortus",
+   "value": "Realistische figuurvideo: vaste filamentkleuren per stof (geen VRoid-textuur), mat PLA met Subsurface Scale 0,0006, HDRI artist_workshop 220 graden, 100 mm f/5,6, noise op de camera zelf onder een statief-leeg; recept in commercie/filmpjes/recept/RECEPT.md. Blender 5: fcurves via action_get_channelbag_for_slot.",
+   "tags": [
+    "recept-video"
+   ],
+   "createdAt": 1797072882199,
+   "updatedAt": 1797072882199
+  }
+ ]
+}
