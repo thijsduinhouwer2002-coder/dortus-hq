@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261212T092640",
+   "namespace": "dortus",
+   "value": "Bluesky-zoek-API (api.bsky.app searchPosts) vindt verse makers; altijd het veld labels van eigen posts nalopen op NSFW, trefwoorden missen dat",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797067600884,
+   "updatedAt": 1797067600884
+  }
+ ]
+}
