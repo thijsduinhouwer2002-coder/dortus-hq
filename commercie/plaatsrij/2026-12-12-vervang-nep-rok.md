@@ -51,6 +51,7 @@ Rechts nu de echte delen uit 1.2.25 uit elkaar (rok met dikte, happen in de zoom
 Kapitein mat: gratis 0.1.9 verliest de rok bij Make watertight. Vervangers met geel label "Made with Pro" / "Pro版で作成" bij de figuur: `commercie/filmpjes/recept/vervang/gratis-pro/` (zelfde namen en maten, bron `opmaak_gratis_pro.py`). Blinde tests click-joints-gratis-*-gratispro-* ingezet; Daan volgt. Hoofdkeuze (figuur zonder rok, gebouwd met gratis 0.1.9) nog open: gratis heeft geen Figure from rig, dus elk gewricht apart plaatsen; niet vandaag.
 
 ## Nog open
+- MORGEN (hoofdchat 12 dec): gratis-figuur echt met 0.1.9: avatar zonder rok of eigen testfiguur, elk gewricht apart met Place joint zoals een gratis gebruiker; kliks en tijd meten (GEZIEN) voor "Free: joint by joint"; label "Made with Click Joints FREE" + Render; Daan, blinde test, plakkaart. Daarna kan "Made with Pro" van de gratis pagina's. Let op: gratis heeft geen Figure from rig (alleen gewricht.py/een_lid.py/cursor_lid.py), en Make watertight van 0.1.9 houdt dunne kleding niet.
 - Gumroad-video t8ie1vjj en de gewrichten-varianten: weghalen door de hoofdchat (geen vervanger).
 - Metricool-concepten 13 t/m 17 dec en de geplaatste TikTok 464376919, YouTube B2oYTvPmOfU, 3MZVuNhh-FA, aSZYpGMjmio, 1BLOss691Z8: video's, geen vervanger (Thijs); beslissing hoofdchat.
 - Let op (geen nep-rok, wel verouderd): media/results/vroid-* en avatar og-2026-12 tonen de delen van Pro 1.2.21 zonder rok. Dat was toen eerlijk; sinds 1.2.25 houdt Pro de rok. Kan later vervangen worden door een render van de delen uit 1.2.25.
