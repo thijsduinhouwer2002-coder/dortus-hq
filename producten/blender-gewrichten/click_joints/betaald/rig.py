@@ -321,26 +321,6 @@ def kogel_schuif(context, doel, m, lengte):
     return uit
 
 
-# Pro 1.2.25 (CI 48974493866, GEZIEN 12 dec lokaal): op AvatarSample_D ligt het haar achter tegen de nek. Of de
-# achterste straal van midden_doorsnede het haar of de nek raakt, hangt af van een kleine verschuiving van de remesh
-# (hier: de rok met dikte). Het kogelmidden lag dan 1,0 tot 1,6 mm verder naar achter, de kogel werd 6 tot 7 mm in
-# een nek van 18,5 tot 19,3 mm en "only a tiny ball fits here"; zonder die verschuiving 8,5 mm en goed. Daarom bij de
-# nek, na alle gewone plekken (komt alleen aan de beurt na een weigering), dezelfde plek 1,5 en 3 mm verschoven.
-NEK_SCHUIF_MM = (1.5, -1.5, 3.0, -3.0)
-
-
-def nek_verschoven(m, mm, u):
-    """Extra nekplekken: m verschoven langs kolom 1 en 0 (dwars op de lidas) met NEK_SCHUIF_MM."""
-    uit = []
-    for kol in (1, 0):
-        w = m.col[kol].to_3d().normalized()
-        for s in NEK_SCHUIF_MM:
-            k = m.copy()
-            k.col[3][:3] = m.to_translation() + w * s * u
-            uit.append((k, mm))
-    return uit
-
-
 def midden_doorsnede(bvh, o, m, u):
     """Punt o in het midden van de doorsnede dwars op de lidas (kolom 2 van m): langs kolom 0 en 1 naar het midden
     tussen de twee huidtreffers, twee keer. None als een straal niets raakt of het punt buiten de mesh valt."""
@@ -666,16 +646,21 @@ def kleinere_maten(d0):
     stap = max(0.5, d0 * (1 - KLEINE_KOGEL_DEEL) / KLEINE_KOGEL_STAPPEN)
     return [round(d0 - stap * k, 3) for k in range(1, KLEINE_KOGEL_STAPPEN + 1) if d0 - stap * k >= KLEINE_KOGEL_MIN_MM]
 KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van het lid bij de snede
+# Pro 1.2.25 (CI 48974493866, GEZIEN 12 dec): bij de nek telt het haar mee in de breedte. Op AvatarSample_D (gids, scène
+# in meters) smelt de remesh het haar achter tegen de nek; de "nek" is dan 18,5 tot 19,3 mm. Of de kogel 8,5 of 7 mm
+# werd, hing af van een verschil in de voxel van 0,0001 mm (0,002693 goed, 0,0027 mis, 0,002716 goed; met en zonder
+# dikte van de rok precies gelijk bij dezelfde voxel). Een kogel van 7 mm in die nek is goed; 0,4 wees hem af.
+KOGEL_MIN_DEEL_NEK = 0.35
 
 
-def kogel_te_klein(nieuw, u):
+def kogel_te_klein(nieuw, u, deel=None):
     """Pro 1.1 (run 21): True als de automatische maat een kogel koos die veel kleiner is dan het lid (diameter onder
     0,4 keer de breedte bij de snede). Gezien op de MakeHuman-mens: kogel van 2,5 mm in een dij van 20,7 mm, Good
     fit volgens de wand, maar zo'n kogel breekt bij het poseren. Zonder gegevens: False."""
     for d in nieuw or []:
         if d.get("cj_deel") in ("A", "B") and d.get("cj_soort", "KOGEL") == "KOGEL":
             b, r = float(d.get("cj_breedte_mm", -1.0)), float(d.get("cj_kogel_r", 0.0)) / u
-            return b > 0 and 2 * r < KOGEL_MIN_DEEL * b
+            return b > 0 and 2 * r < (KOGEL_MIN_DEEL if deel is None else deel) * b
     return False
 
 
@@ -1141,7 +1126,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if doel is None:
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
-            kandidaten, schuin, precies_vanaf, nek_vanaf = [(m, 0.0)], None, None, None
+            kandidaten, schuin, precies_vanaf = [(m, 0.0)], None, None
             lengte = ((arm.matrix_world @ pb.tail) - (arm.matrix_world @ pb.head)).length
             vang_lengte = ((arm.matrix_world @ vang_bot.tail) - (arm.matrix_world @ vang_bot.head)).length
             if soort != "HINGE":
@@ -1156,10 +1141,6 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 if mp.col[2].to_3d().angle(m.col[2].to_3d()) > math.radians(0.5):
                     precies_vanaf = len(kandidaten)
                     kandidaten = kandidaten + kogel_schuif(context, doel, mp, lengte)
-                if sleutel == "NECK":
-                    from ..eigenschappen import eenheid_per_mm as _epm
-                    nek_vanaf = len(kandidaten)
-                    kandidaten = kandidaten + nek_verschoven(kandidaten[0][0], kandidaten[0][1], _epm(context.scene))
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
                 if sleutel == "KNEE":
@@ -1263,7 +1244,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 fout = "the cut lost part of the model here, place it by hand"
                             elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
                                 fout = "the cut would take both legs (they touch here), place it by hand"
-                            elif ok and soort != "HINGE" and kogel_te_klein(nieuw, eenheid_per_mm(context.scene)):
+                            elif ok and soort != "HINGE" and kogel_te_klein(
+                                    nieuw, eenheid_per_mm(context.scene), KOGEL_MIN_DEEL_NEK if sleutel == "NECK" else None):
                                 fout = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
                             else:
                                 fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
@@ -1282,8 +1264,6 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
                                       or "loose piece" in laag
                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
-                            if nek_vanaf is not None and i >= nek_vanaf:
-                                verder = True  # 1.2.25: binnen de verschoven nekplekken altijd de volgende proberen
                             if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
                                 # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
                                 # here for a ball joint", en dat stopte de lus voor de terugval met de lidas precies naar
@@ -1291,12 +1271,6 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 # (die waren toch niet geprobeerd) en de terugval proberen. Lukt die ook niet, dan telt
                                 # de reden van de gewone plek, zoals voorheen.
                                 sla_tot, voor_sprong = precies_vanaf, (melding, vangnet, geblokkeerd)
-                                continue
-                            if not ok and not verder and nek_vanaf is not None and i < nek_vanaf:
-                                # 1.2.25: zelfde sprong naar de verschoven nekplekken (nek_verschoven); de eerste reden blijft
-                                sla_tot = nek_vanaf
-                                if voor_sprong is None:
-                                    voor_sprong = (melding, vangnet, geblokkeerd)
                                 continue
                             if ok or i == len(kandidaten) - 1 or not verder:
                                 break
