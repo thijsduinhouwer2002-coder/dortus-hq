@@ -1368,6 +1368,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         kleding = dun.tekst(kleding_bron, overgeslagen)
         if kleding:
             tekst += f". {kleding}"
+        if not gelukt:
+            tekst = met_maat(tekst, mesh, context.scene)
         self._gelukt = len(gelukt)
         self._verloren = sum("lost part of the model" in o for o in overgeslagen)
         self._tekst, self._overgeslagen = tekst, overgeslagen
@@ -1376,6 +1378,17 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         else:
             self._uitslag = ({"INFO"}, f"{tekst}.")
         return {"FINISHED"} if gelukt else {"CANCELLED"}
+
+
+def met_maat(tekst, mesh, scene):
+    """12 dec (Pro-koper, Blender 4.2): een figuur van 17,5 mm gaf bij Figure from rig alleen "Too thin", zonder de maat
+    te noemen. Lukt er niets en is het hele figuur kleiner dan 50 mm, dan komt de maat en de uitweg erbij."""
+    from .. import schaal
+    try:
+        noot = schaal.klein_noot(mesh, scene)
+    except ReferenceError:  # mesh al weg (kopie opgeruimd): dan geen extra zin
+        noot = ""
+    return tekst + "." + noot.rstrip(".") if noot else tekst
 
 
 KLASSEN = (CLICK_JOINTS_OT_figuur_uit_rig,)

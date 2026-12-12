@@ -8,7 +8,7 @@ import addon_utils
 import bpy
 
 from .. import gewricht, meld, schaal, uit_elkaar
-from . import afstand, beeldje, dun, figuur, kogel_huid, leesbare_maat, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, naden, omhulsel, terugval, testkaart
+from . import afstand, beeldje, dun, figuur, kogel_huid, leesbare_maat, schaal_rig, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, naden, omhulsel, terugval, testkaart
 
 ACTIEF = True
 KLASSEN = scharnier.KLASSEN + testkaart.KLASSEN + beeldje.KLASSEN
@@ -195,6 +195,7 @@ def register(eigen=None):
     afstand.register(gewricht)  # kogel naast scharnier: gewricht.te_dicht en gewricht.markeer (zie afstand.py)
     kogel_huid.register(gewricht)  # 1.2.10 (issue 410): kogel na Shift + rechtsklik naar het midden van het lid
     leesbare_maat.register(schaal)  # 1.2.10 (issue 412): maat in stap 1 zonder e+ (gratis deel onveranderd)
+    schaal_rig.register(schaal)  # 1.2.27: Convert to mm kiest bij een figuur aan een rig de grootste maat (gratis deel onveranderd)
     terugval.register(gewricht)  # 1.2.2: open deel na Manifold, één keer opnieuw met Exact (na snippers en afstand: buitenom)
     if _oude_enable[0] is None and eigen:
         _oude_enable[0] = addon_utils.enable
@@ -232,6 +233,7 @@ def unregister():
         _oude_zet[0] = None
     terugval.unregister(gewricht)
     kogel_huid.unregister(gewricht)
+    schaal_rig.unregister(schaal)
     leesbare_maat.unregister(schaal)
     snippers.unregister(gewricht)
     omhulsel.unregister()

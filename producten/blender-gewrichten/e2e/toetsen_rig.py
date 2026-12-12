@@ -234,6 +234,26 @@ def main():
     log(f"samenvatting: {tekst}; overgeslagen: {delen[0].get('cj_rig_overgeslagen') if delen else None}")
     check(n_rig >= 1 and n_rig <= sum(1 for x in alle if x["soort"] == "HINGE") and " rig" in tekst and ("mirror" in tekst or rk is None),
           f"samenvatting '{tekst}'")
+    # 12 dec (Pro-koper, Blender 4.2): een figuur van ±9 mm geeft geen gewrichten; de melding noemt dan de maat
+    leeg()
+    bpy.context.scene.unit_settings.scale_length = 0.0001  # 1 eenheid = 0,1 mm: de pop is ±9 mm
+    klein = figuur()
+    rig(klein)
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    klein.select_set(True)
+    bpy.context.view_layer.objects.active = klein
+    try:
+        r3 = bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        r3 = f"fout {e}"
+    t3 = rigm.met_maat("No joints placed", klein, bpy.context.scene)
+    log(f"figuur van 9 mm: {r3}; melding '{t3}'")
+    check(r3 == {"CANCELLED"} and t3.startswith("No joints placed. The whole mesh is only")
+          and "Unit Scale" in t3 and not t3.endswith("."), f"9 mm: melding noemt de maat ({t3})")
+    bpy.context.scene.unit_settings.scale_length = 0.001
+    check(rigm.met_maat("No joints placed", klein, bpy.context.scene) == "No joints placed",
+          "gewone maat: melding ongewijzigd")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 

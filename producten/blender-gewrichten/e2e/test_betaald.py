@@ -19,6 +19,7 @@ import toetsen_paneel  # noqa: E402
 import toetsen_kogel_huid  # noqa: E402
 import toetsen_as_laagpoly  # noqa: E402
 import toetsen_maat_leesbaar  # noqa: E402
+import toetsen_schaal_rig  # noqa: E402
 import toetsen_knie_eind  # noqa: E402
 import toetsen_elleboog_lijf  # noqa: E402
 import toetsen_mixamo_stap2  # noqa: E402
@@ -99,6 +100,11 @@ def main():
     except Exception:
         traceback.print_exc()
         stap("toetsen leesbare maat liepen zonder fout", False)
+    try:
+        toetsen_schaal_rig.toets(stap, eigen)  # 1.2.27 (12 dec, Pro-koper 4.2): Convert to mm bij een figuur aan een rig
+    except Exception:
+        traceback.print_exc()
+        stap("toetsen schaal aan rig liepen zonder fout", False)
     gewricht, maat = sys.modules[eigen + ".gewricht"], sys.modules[eigen + ".maat"]
     stap("betaalde omhult gewricht.te_dicht en gewricht.markeer zolang hij aan staat",
          gewricht.te_dicht is not maat.te_dicht and gewricht.markeer.__module__ != gewricht.__name__)
