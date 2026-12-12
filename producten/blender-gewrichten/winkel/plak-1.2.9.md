@@ -110,7 +110,7 @@ First click, no rig: put the 3D cursor on a knee (Shift + right click on the ski
 By hand, on any part: 1 Place: select the mesh, set the 3D cursor, click Check mesh (Make watertight or Convert to mm if it asks). 2 Joint: set Clearance (mm), then Place joint for a ball, or under "Or a hinge that bends up to:" click 90°, 115° or 135°. 3 Fit and export: check the fit (after a hinge it says Hinge placed with its bend range), pick a folder, STL or 3MF, and click Export STL (or Export 3MF).
 
 Figure printing checklist
-- Figure about 200 mm tall or more, with separate arms and legs.
+- Figure with separate arms and legs; slim anime figures about 250 mm (10 in) tall or more.
 - Fit test strip printed, Clearance (mm) set to the joint that fit (default 0.2 mm).
 - Every joint in the list placed, or skipped with a reason you have read.
 - Show bend range on: drag Bend and check that nothing turns red before the pose you want.

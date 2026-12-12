@@ -50,7 +50,7 @@ Recognises common bone names: Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Cr
 No rig? Six presets: Shoulder, Hip, Neck, Elbow, Knee and Ankle, each with its own icon. Place the 3D cursor and click the body part.
 Make figurine: your posed character, hair and clothes included, as one solid statue. No joints, one STL.
 Good to know
-Works best on figures with separate arms and legs, at about 200 mm tall or more. On a realistic figure at 150 mm the arms are too thin for a hinge; the list says so.
+Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. On a realistic figure at 150 mm the arms are too thin for a hinge; the list says so.
 On figures where the legs touch (trousers, tunic), hips are skipped with a reason; knees still work.
 Blender 4.2 or newer, tested on 4.2 LTS, 5.2 LTS and 5.3. Best in Blender 4.5 and newer; in 4.2 some joints may need to be placed by hand (the list tells you which).
 Print the Fit test strip first: every printer is different.

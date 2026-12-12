@@ -25,7 +25,7 @@ Click Place joint. Leave Auto on for the largest ball that fits.
 Drag Bend to see how far it goes. Red means too far.
 Click Export for one STL or 3MF per part.
 Print the Fit test strip first, every printer is different: https://dortus.com/click-joints/#fit-test
-Works best on figures with separate arms and legs, at about 200 mm tall or more.
+Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more.
 Want a whole figure that moves?
 See the difference: free places one joint at a time; Pro does your whole rigged figure in one click (Mixamo, VRoid, Rigify and more). Click Joints Pro, $19
 Not sure Pro works on your character? Email your rigged model to thijs@dortus.com with the subject "Pro demo" and we'll send you pictures of Pro on your own figure, free.

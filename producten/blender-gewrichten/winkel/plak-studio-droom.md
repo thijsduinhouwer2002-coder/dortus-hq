@@ -128,7 +128,7 @@ What you get
 - Make figurine: your posed character, hair and clothes included, as one solid statue. No joints, one STL.
 
 Good to know
-- Works best on figures with separate arms and legs, at about 200 mm tall or more. On a realistic figure at 150 mm the arms are too thin for a hinge; the list says so.
+- Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. On a realistic figure at 150 mm the arms are too thin for a hinge; the list says so.
 - On figures where the legs touch (trousers, tunic), hips are skipped with a reason; knees still work.
 - Blender 4.2 or newer, tested on 4.2 LTS, 5.2 LTS and 5.3. Best in Blender 4.5 and newer; in 4.2 some joints may need to be placed by hand (the list tells you which).
 - Print the Fit test strip first: every printer is different.
@@ -276,7 +276,7 @@ Click Joints のコードは GPL-3.0-or-later です。GPL で認められた権
 ■ 動作環境
 ・Blender 4.2以降。4.2 LTS、5.2 LTS、5.3でテスト済み。おすすめは Blender 4.5以降です。4.2では一部の関節を手動で配置する必要がある場合があります（どの関節かは一覧に表示されます）。
 ・Blender が動く Windows・macOS・Linux。
-・腕と脚が分かれた、高さ約200 mm以上のフィギュアで最もよく機能します。リアルな体型で150 mmだと腕が細すぎてヒンジが入りません。その場合は一覧にそう表示されます。
+・腕と脚が分かれたフィギュアで最もよく機能します。細身のアニメ体型なら、高さ約250 mm以上がおすすめです。リアルな体型で150 mmだと腕が細すぎてヒンジが入りません。その場合は一覧にそう表示されます。
 ・脚がくっついているフィギュア（ズボン、チュニックなど）では、股関節は理由付きでスキップされます。ひざは使えます。
 ・Pro には無料版 Click Joints の機能がすべて含まれています。アカウント、ライセンスキー、追加ダウンロードは不要です。
 ・アドオンの画面表示は英語です。

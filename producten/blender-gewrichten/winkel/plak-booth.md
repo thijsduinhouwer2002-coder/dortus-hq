@@ -79,7 +79,7 @@ Click Joints Pro は、あなたのキャラクターを3Dプリントできる�
 最初にこれをプリントしてください。クリアランス0.10〜0.30 mmの関節が5つ、それぞれ番号付きで並んでいるので、お使いのプリンターに合う隙間がわかります。クリアランスの初期値は0.2 mmです。
 
 ■ 知っておいてほしいこと
-・腕と脚が分かれた、高さ約200 mm以上のフィギュアで最もよく機能します。リアルな体型で150 mmだと腕が細すぎてヒンジが入りません。その場合は一覧にそう表示されます。
+・腕と脚が分かれたフィギュアで最もよく機能します。細身のアニメ体型なら、高さ約250 mm以上がおすすめです。リアルな体型で150 mmだと腕が細すぎてヒンジが入りません。その場合は一覧にそう表示されます。
 ・脚がくっついているフィギュア（ズボン、チュニックなど）では、股関節は理由付きでスキップされます。ひざは使えます。
 ・Blender 4.2以降。4.2 LTS、5.2 LTS、5.3でテスト済み。おすすめは Blender 4.5以降です。4.2では一部の関節を手動で配置する必要がある場合があります（どの関節かは一覧に表示されます）。
 ・ほかのツールでモデルを分割済みですか？そのパーツはそのままで大丈夫です。ひざやひじに3Dカーソルを置けば、Pro がその場所に関節を切り出します。
@@ -104,7 +104,7 @@ Version 1.2.12。GPL-3.0-or-later。Made by Dortus.
 - Alinea 2: Click Joints Pro maakt van je personage een beweegbare figuur die je kunt printen. Knieën en ellebogen worden scharnieren met een eindstop en buigen niet de verkeerde kant op; schouders, heupen en nek worden kogelgewrichten. Vóór het printen zie je in graden hoe ver elk gewricht buigt, en de Fit test strip vertelt welke speling bij je printer past.
 - **Wat het doet** (■ できること): de zeven punten van "WHAT YOU GET", zelfde volgorde en inhoud: Figure from rig; eindstop uit de rig (Limit Rotation, 30° tot 150°, gespiegeld, anders preset per lichaamsdeel); alle bereiken in één beeld (gradenboog met getal, lijst met naam, soort, bereik en waar het bereik vandaan komt); eerlijk als het niet kan (overgeslagen, met reden en wat je kunt proberen); bekende botnamen (zelfde 8 namen); zes presets zonder rig; poseschuif, rood bij botsen voorbij de stop, groene pasband, afstandscontrole, in delen splitsen, STL of 3MF in mm.
 - **Fit test strip:** eerst printen; vijf gewrichten van 0,10 tot 0,30 mm speling, elk met nummer; standaard 0,2 mm.
-- **Goed om te weten** (■ 知っておいてほしいこと): de vijf punten van "GOOD TO KNOW" (200 mm en meer, 150 mm te dun met melding; benen die elkaar raken: heupen overgeslagen, knieën werken; Blender 4.2 en nieuwer, getest op 4.2 LTS, 5.2 LTS en 5.3, best vanaf 4.5, in 4.2 soms met de hand; al gesplitst met een ander programma: cursor op knie of elleboog; Pro bevat alles van gratis, geen account, sleutel of extra download). Plus één nieuwe regel: "De add-on is in het Engels."
+- **Goed om te weten** (■ 知っておいてほしいこと): de vijf punten van "GOOD TO KNOW" (250 mm en meer voor slanke animefiguren, 150 mm te dun met melding; benen die elkaar raken: heupen overgeslagen, knieën werken; Blender 4.2 en nieuwer, getest op 4.2 LTS, 5.2 LTS en 5.3, best vanaf 4.5, in 4.2 soms met de hand; al gesplitst met een ander programma: cursor op knie of elleboog; Pro bevat alles van gratis, geen account, sleutel of extra download). Plus één nieuwe regel: "De add-on is in het Engels."
 - **Installeren:** zip downloaden, niet uitpakken; Edit > Preferences > Get Extensions > pijltje rechtsboven > Install from Disk; N indrukken, tab Click Joints.
 - "Eerst proberen? Neem de gratis Click Joints: [link]".
 - **Hulp en licentie:** melden via GitHub (Blender-versie, wat je klikte, melding van het paneel); mail thijs@dortus.com "(wij antwoorden in het Engels)"; versie 1.2.12, GPL-3.0-or-later, Made by Dortus.
@@ -151,7 +151,7 @@ Click Joints｜可動フィギュアの3Dプリント用ボールジョイント
 6. 「Export」を押すと、パーツごとにSTLまたは3MFが書き出されます。
 
 プリンターごとに差があるので、まず Fit test strip をプリントしてください：https://dortus.com/click-joints/#fit-test
-腕と脚が分かれた、高さ約200 mm以上のフィギュアで最もよく機能します。アドオンの画面表示は英語です。
+腕と脚が分かれたフィギュアで最もよく機能します。細身のアニメ体型なら、高さ約250 mm以上がおすすめです。アドオンの画面表示は英語です。
 
 ■ 体全体を動かせるフィギュアにしたいなら
 Click Joints Pro（有料）はリグを読み取り、ひじとひざにはストッパー付きのヒンジ、肩・股関節・首にはボールジョイントを配置します。上の機能はすべて無料版に入っています。Pro ではリグボタン、ストッパー付きヒンジ、部位別プリセットが加わります。この3つのボタンは、パネルに鍵マーク付きで表示されます。
@@ -170,7 +170,7 @@ GPL-3.0-or-later。Made by Dortus.
 - Alinea 2: 3D-cursor in knie, elleboog of schouder, klik Place joint; kogel en kom in twee gesloten (waterdichte) delen, een pasring op de snede en het gemeten buigbereik in graden. Blender 4.2 LTS, 5.2 LTS en 5.3.
 - **Wat het doet:** de zeven punten van Blendkit blok 5, zelfde volgorde (kogel en kom of pen en gat in twee waterdichte delen; buigbereik in graden, rood voorbij de grens met hoeveel; pasring groen, geel, rood; Auto size of een duidelijke melding; speling in mm, 0,1 tot 0,3 gebruikelijk; uit elkaar getrokken weergave en Make watertight op een kopie; export STL of 3MF per deel in mm).
 - **Gebruik:** de zes stappen van de itch.io-tekst (installeren of via extensions.blender.org; figuur kiezen, N, tab; Shift + rechtsklik; Place joint met Auto; Bend slepen, rood is te ver; Export).
-- Eerst de Fit test strip printen (link); werkt het best bij losse armen en benen, ongeveer 200 mm of groter. Nieuw: "De add-on is in het Engels."
+- Eerst de Fit test strip printen (link); werkt het best bij losse armen en benen; slanke animefiguren ongeveer 250 mm of groter. Nieuw: "De add-on is in het Engels."
 - **Hele figuur laten bewegen?** de Pro-alinea van Blendkit blok 11, met link, plus één nieuwe zin (#810): "Deze drie knoppen staan in het paneel met een slotje."
 - **Hulp en licentie:** zoals bij Pro, zonder versienummer.
 
