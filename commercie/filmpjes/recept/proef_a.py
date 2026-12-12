@@ -186,7 +186,9 @@ sc.view_settings.view_transform = "AgX"; sc.view_settings.look = os.environ.get(
 lijst = [int(x) for x in os.environ["BEELDEN"].split(",")] if os.environ.get("BEELDEN") else range(EERSTE, LAATSTE + 1, STAP)
 if os.environ.get("BEWAAR"):
     bpy.ops.wm.save_as_mainfile(filepath=os.environ["BEWAAR"])
+camd.shift_x = float(os.environ.get("SHIFT_X", "0"))   # vervangers: figuur rechts, ruimte links voor tekst (camd.shift_x < 0)
+VAST = globals()[os.environ["POSE"]] if os.environ.get("POSE") else None   # vervangers: één vaste pose, bv. POSE=KNIE
 for f in lijst:
-    sc.frame_set(f); zet_pose(pose_op_f(f)); camera_op(f)
+    sc.frame_set(f); zet_pose(VAST if VAST is not None else pose_op_f(f)); camera_op(f)
     r.filepath = os.path.join(UIT, f"p{f:04d}.png"); bpy.ops.render.render(write_still=True); log(f"beeld {f}")
 log("KLAAR")

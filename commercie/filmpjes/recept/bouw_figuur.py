@@ -53,6 +53,10 @@ bpy.ops.object.join()
 body = bpy.context.view_layer.objects.active
 naam = body.name
 log(f"avatar {naam}: hoogte {body.dimensions.z:.1f} mm, open randen {open_randen(body)}, botten {len(rig.data.bones)}")
+# ORIG-kopieën hangen aan dezelfde rig: Make watertight en Figure from rig nemen dan alle zichtbare meshes op die rig mee
+# (gesloten.figuur_delen, issue 675). Dan smolten ze mee ("from Body + 3 parts") en herkende Pro 1.2.25 de rok niet
+# als dun vel: de rok viel weg (GEZIEN 12 dec, 374 loose bits). Daarom verborgen tijdens het bouwen.
+for c in orig: c.hide_set(True)
 if open_randen(body):
     actief(body)
     try:
@@ -79,5 +83,6 @@ for x in alle: log(f"  {fig.regel(x)}")
 for o in delen:
     log(f"  DEEL {o.name} soort={o.get('cj_soort')} deel={o.get('cj_deel')} bereik={o.get('cj_bereik_graden')} stand={o.get('cj_stand')} "
         f"grens={o.get('cj_grens_graden')} hoek={o.get('cj_hoek')}")
+for c in orig: c.hide_set(False)
 bpy.ops.wm.save_as_mainfile(filepath=UIT)
 log("KLAAR")

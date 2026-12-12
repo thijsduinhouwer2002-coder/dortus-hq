@@ -172,7 +172,7 @@ def kmeans(X, k, n=25):
         lab = np.argmin(((X[:, None, :] - C[None]) ** 2).sum(-1), 1)
         C = np.array([X[lab == i].mean(0) if (lab == i).any() else C[i] for i in range(len(C))])
     return C, lab
-AANTAL = {"Tops": 2, "Bottoms": 1, "Shoes": 1, "HAIR": 1, "SKIN": 1, "Accessory": 1}   # recept: zo min mogelijk tinten, zoals filament
+AANTAL = {"Tops": 2, "Bottoms": 1, "Shoes": 1, "HAIR": 1, "SKIN": int(os.environ.get("CJ_HUID_TINTEN", "2")), "Accessory": 1}   # recept: zo min mogelijk tinten, zoals filament; huid 2: VRoid schildert sokken op de huid (met 1 verdwenen de zwarte kousen, GEZIEN 12 dec)
 groep = {}
 for naam, (kl, nm) in ALLE.items():
     for i, k in enumerate(kl):

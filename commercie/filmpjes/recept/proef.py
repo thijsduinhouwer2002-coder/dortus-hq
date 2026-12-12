@@ -42,6 +42,13 @@ for n, lijst in per.items():
     for c_, w, leden in groepen:
         for l in leden: VERVANG[(n, l)] = c_
     log(f"stof {n}: {len(tel)} tinten -> {len(groepen)}")
+# mond (keurder 12 dec, moet 1): het gemiddelde van tanden, tong en lip was grijs en lag als een vlek over kin en mond.
+# Een gesloten mond in filament is huidkleur: mondvlakken krijgen de meest gebruikte huidtint.
+if os.environ.get("MOND", "huid") == "huid" and "SKIN" in per:
+    huid = Counter(VERVANG[("SKIN", l)].tobytes() for l in per["SKIN"]).most_common(1)[0][0]
+    huid = np.frombuffer(huid, dtype=next(iter(VERVANG.values())).dtype)
+    for (n, l) in list(VERVANG):
+        if "Mouth" in n: VERVANG[(n, l)] = huid
 for naam, o in P.items():
     kl, nm = ALLE[naam]; me = o.data; a = me.color_attributes["kleur"]
     d = np.zeros(len(a.data) * 4, dtype=np.float32); a.data.foreach_get("color", d); d = d.reshape(-1, 4)
