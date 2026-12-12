@@ -1,6 +1,6 @@
 # Japans beeld 1 voor de gratis printkit op BOOTH (9318023), 12 dec
 
-STATUS: GEKEURD (blinde test v2 GESLAAGD Gemini 1,0; Daan akkoord bij geslaagde test)
+STATUS: GEPLAATST 12 dec door hoofdchat (beeld 1 en kleurzin, curl GEZIEN: hoofdbeeld 4bd3250d). Was: GEKEURD (blinde test v2 GESLAAGD Gemini 1,0; Daan akkoord bij geslaagde test)
 
 Open KAN-punt uit de trechters: op https://dortus.booth.pm/items/9318023 staat als beeld 1 het Engelse "Free print kit". Nieuw: een Japans droombeeld in de stijl van het gekeurde gratis-vierkant-ja (9296940) en de Pro-beelden (9296907). Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
