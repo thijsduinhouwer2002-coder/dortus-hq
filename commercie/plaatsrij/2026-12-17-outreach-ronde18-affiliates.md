@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 9 affiliate-mails voor do 17 en vr 18 dec (keuring-2026-12-17-outreach-ronde18-affiliates.md: eerst nee op 4 moet-punten, verwerkt, nakeuring ja voor alle 9). Niets verstuurd.
+STATUS: GEKEURD, 8 affiliate-mails voor do 17 en vr 18 dec (mail 4 Noggi geschrapt door de hoofdchat) (keuring-2026-12-17-outreach-ronde18-affiliates.md: eerst nee op 4 moet-punten, verwerkt, nakeuring ja voor alle 9). Niets verstuurd.
 
 # Click Joints: outreach ronde 18, affiliates (do 17 en vr 18 dec 2026, 9 makers)
 
@@ -14,12 +14,12 @@ Zoals ronde 9 (gekeurd): eerst één echte vraag over hun werk, dan de droom (je
 2. **Verzendtijd** in NL-tijd staat bij elke mail, overdag bij de ontvanger, minstens 20 minuten ertussen.
 3. **Niemand eerder benaderd:** grep -i op naam, handle, kanaal en adres in `commercie/` (alle submappen) en `dortus-uitgaven/outreach/` door de zoekagenten, 12 dec: 0.
 4. **Na een ja:** Studio-code (bij Thijs), productlink met `utm_source=outreach-affiliate&utm_content=<handle>`. Bij het goedkeuren in Gumroad: commissie op Click Joints Pro en Studio 40% (Click Cuts stond op 30%).
-5. **Te kiezen door de hoofdchat:** mail 4 gebruikt het adres uit een Duits Impressum (wettelijk verplicht adres, wel zakelijk); mag dat niet, mail 4 overslaan. Mail 8 gebruikt zelf geen affiliatelinks (wel Superhive-verkoper): blijft hier, of gaat naar een reply-first ronde.
+5. **Keuzes hoofdchat (12 dec):** mail 4 (Noggi) GESCHRAPT: adres uit een Duits Impressum, ongevraagde zakelijke mail is juridisch riskant (UWG §7). Mail 8 (DebugDevin) blijft: hij verkoopt zelf op Superhive, 40% kan hem interesseren.
 6. **Niet meegenomen:** Moby Motion (beste match, Blender en printen, veel Superhive- en Gumroad-affiliatelinks, maar geen openbaar adres: YouTube-mail achter een captcha), Blend Tweaks (geen adres), Arts supremo (geen affiliatelinks gezien), Emoco Ch. (alleen betaalde sponsoring met vaste tarieven), Erin N Patt (staat al in `commercie/outreach/bundel-2026-12-09.md`).
 
 ---
 
-## do 17 dec (6)
+## do 17 dec (5)
 
 ### 1. しぶちょー技術研究所 (@sibucho_labo), Japan, 7,49K. Verzenden do 17 dec 03:05 (JST 11:05). Mail.
 - Werk: "【Hi3D】イラスト1枚が"本物のフィギュア"になる時代が来た!!【AI×3Dプリント】", https://www.youtube.com/watch?v=tKCgab1Mcaw, 24 aug 2026, 278.561 weergaven: van één tekening naar een geprinte figuur (GEZIEN, zoekagent). Werktuigbouwkundig ingenieur met een technische blog.
@@ -74,7 +74,8 @@ Zoals ronde 9 (gekeurd): eerst één echte vraag over hun werk, dan de droom (je
 > よろしくお願いいたします。
 > Thijs（Dortus）
 
-### 4. Noggi (@Noggi_3D, Noggi Media), Duitsland, 273K. Verzenden do 17 dec 10:00. Mail, Engels.
+### 4. Noggi (@Noggi_3D, Noggi Media), Duitsland, 273K: GESCHRAPT (hoofdchat 12 dec)
+- Reden: een ongevraagde zakelijke mail aan een adres uit een Duits Impressum is juridisch riskant (UWG §7). Niet mailen. Tekst hieronder blijft alleen ter info.
 - Werk: "The Character Rigging Tutorial I Wish I Had As A Beginner", https://www.youtube.com/watch?v=KgAdfoa32IA, 16 sep 2026: Rigify, weight painting en meta-rigs voor anime-personages (GEZIEN, zoekagent).
 - Affiliate (GEZIEN, zoekagent): Epidemic Sound-affiliatelink ("Use my affiliate link and support me"); verkoopt zelf op Blender Market, Gumroad en Patreon.
 - Waarom: zijn kijkers riggen anime-personages in Blender: precies wie Pro nodig heeft.
