@@ -58,3 +58,20 @@ Alleen voor teksten die een klant ziet.
 3. b1: noteer de terugval ("vrm" geeft na 2 dagen niets: `articulated` terug), zoals b2 die wel heeft.
 
 Nakeuring za 12 dec 11:17 NL: akkoord ja. Moet 1: b6 gebruikt letterlijk de Pro-zin uit de inleiding van het DP-artikel (curl GEZIEN) en "Read the article". Moet 2: oude nr 1 eruit, c1 en nr 10 noemen alleen wat open is (hub /click-joints/gids/ en Bing), hoofdchat in plaats van "alleen Thijs". Kan 1 tot 3 verwerkt; itch-tekst precies 120 tekens.
+
+## Keuring aanvulling za 12 dec 11:24 NL: akkoord ja
+Gekeurd: punt 0, b2 (nieuw), b7, c9, c10 en de nieuwe top 10. Alles met curl nagemeten.
+- **b7, eerlijk:** de code FREE2PRO is 25%, alleen op Pro, en verloopt 2026-12-18T07:59Z (17 dec 23:59 PST), GEZIEN in de JSON van de Gumroad-pagina. "In one click" staat letterlijk op de Pro-pagina ("Figure from rig (the whole figure in one click, end stops from your rig)") en op Gumroad gratis ("Pro does your whole rigged figure in one click"). Rig lezen, scharnieren en kogels: zie Digital Production en de Pro-pagina's. Gumroad en itch zijn onze eigen winkels, dus Pro noemen mag (niet op extensions.blender.org). Geen v1.3, en nergens dat wij printten.
+- **b2:** 114 tekens. Klopt met het besluit van Thijs zoals de hoofdchat het doorgeeft: de gratis versie wordt alleen anders beschreven, niet slechter gemaakt.
+- **c9:** echt alleen een klein linkje. De diff vervangt alleen de dode links `/#guides`: in de kop wordt "Guides" "Click Joints" (/click-joints/) en in de voet wordt "All guides" "Click Joints guides" (/click-joints/gids/). Er is niets weggehaald, omgeleid of aan andere inhoud veranderd. Het anker `id="guides"` bestaat niet op de home, dus de links waren echt dood. De oude pagina's staan op noindex, follow (GEZIEN op privacy.html).
+- **c10:** 6 regels erbij, alle 6 gidsen geven 200, en de teksten komen uit hun eigen description.
+- **Top 10:** de volgorde is te verdedigen (de code loopt af op 17 dec, dus nr 1 eerst). Elke regel heeft GEZIEN of GOK.
+- **Deel C, als koper:** het blok in b7 noemt de droom eerst, met de korting erachter: 8. De korte tekst in b2 is helder en eerlijk over gratis tegenover Pro: 8.
+
+Moet: geen.
+
+Kan:
+1. Op 6 pagina's staan nog 12 dode links `/#guides`: de/email-anhaenge-nach-jira-migration.html, de/msg-eml-in-jira-oeffnen.html, de/outlook-email-an-jira-anhaengen.html, de/phishing-meldungen-jira-service-management.html, de/winmail-dat-jira-service-management.html en docs/askspace/index.html. Neem ze mee in dezelfde commit.
+2. "93 dode links" klopt niet met de diff: daar gaan ruim 140 links `/#guides` weg in 74 bestanden. Zet het getal goed.
+3. Het besluit van Thijs ("één klik" is Pro, gratis is één gewricht tegelijk in je eigen sculpt) staat nog niet in organisatie/besluiten.md. Laat de hoofdchat er één regel van maken, zodat volgende kaarten het kunnen aanwijzen.
+4. b7: de eerste regel herhaalt op Gumroad gratis bijna de bestaande zin "Pro does your whole rigged figure in one click". Haal de oude zin weg of laat het blok alleen op itch beginnen met de droom. "Got the free version?" past beter dan "Using the free version?" voor iemand die hem nog niet heeft.

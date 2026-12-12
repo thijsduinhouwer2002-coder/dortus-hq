@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder-agent, keuring plus nakeuring za 12 dec 11:17 NL, keuring-2026-12-12-vindbaar-audit.md). dortus.com c2 tot c6 live gezet door de maker (zie geplaatst.md); winkels b1 tot b4 en b6 plaatst de hoofdchat.
+STATUS: GEKEURD (aparte keurder-agent: keuring plus nakeuring 11:17 NL, aanvulling 11:24 NL akkoord, keuring-2026-12-12-vindbaar-audit.md). dortus.com c2 tot c6 en c9, c10 live gezet door de maker (geplaatst.md); winkels b1 tot b4, b6, b7 plaatst de hoofdchat.
 
 # Vindbaar-audit Click Joints: zoekmachines, winkels, dortus.com (za 12 dec 2026, audit-agent)
 
@@ -10,6 +10,25 @@ Bron zoekmachine: de WebSearch-tool (één zoekmachine, VS-index, niet per se Go
 1. **dortus.com staat niet in de index van de WebSearch-zoekmachine.** `site:dortus.com` geeft daar 0 eigen pagina's, en ook op "dortus click joints" en "click joints blender" staat dortus.com nergens (GEZIEN). Google: /avatar/ en /click-joints/ "Gevonden, niet geïndexeerd" (Search Console 11 dec, GEZIEN door de hoofdchat).
 2. **Wat wel gevonden wordt, is wat anderen over ons schrijven en Superhive.** Het artikel van Digital Production (10 dec) staat 1 of 2 op 7 van de 20 termen; Superhive Click Joints Pro staat in de top 3 op 4 termen (GEZIEN).
 3. **De Japanse termen zijn leeg.** Op 「可動フィギュア Blender」 en 「球体関節 Blender アドオン」 staat geen enkele tool die doet wat wij doen (GEZIEN); daar kan een Japanse pagina van ons snel bovenaan komen (GOK).
+
+## 0. Punt 1: Google ziet dortus.com als een Confluence-site (aanvulling hoofdchat 12 dec)
+
+Search Console, sc-domain dortus.com, 28 dagen van 13 nov tot 10 dec (GEZIEN door de hoofdchat): 1 klik, 375 vertoningen, gemiddelde plek 43,6. Geen enkele Click Joints-pagina staat bij de 32 pagina's met vertoningen; alles komt van oude Confluence- en Jira-pagina's en de home. Zoekwoorden: dortus, confluence mail, countdown timer, flowchart; niets over figuren.
+
+Wat ik zag in de site-repo en met curl (GEZIEN, 12 dec):
+| Vraag | Stand | Gevolg |
+|---|---|---|
+| Staan de oude pagina's nog in de index? | 71 oude pagina's hebben sinds **11 dec 10:41** `noindex, follow` en staan niet meer in de sitemap (site 5462ba8). De meetperiode eindigde 10 dec, dus de cijfers hierboven zijn van vóór die stap | Google haalt ze er in de komende weken uit (GOK hoe snel); dan valt het Confluence-beeld weg. Niets weghalen of omleiden: dat beslist Thijs (vriezer) |
+| Waar linken de oude pagina's naar? | naar elkaar, atlassian.html, support.html, Atlassian Marketplace en Atlassian-docs; geen enkele oude pagina linkt naar Click Joints (alleen de home zelf). Logo linkt naar `/`. **155 links zijn dood**: `/#guides` ("Guides" in de kop en "All guides" onderaan) wijst naar een anker dat op de nieuwe home niet bestaat | de enige pagina's die Google kent, geven geen kracht door aan Click Joints, en de bezoeker loopt dood |
+| Gaat de home over Click Joints? | ja: title `Click Joints: your VRoid avatar or 3D character as a poseable 3D printed figure · Dortus`, h1 `Turn any VRoid avatar or 3D character into a poseable, 3D-printed action figure. In 3 clicks.`, meta over Click Joints, schema SoftwareApplication met 0, 19 en 49 | goed |
+| Interne links van de home | 3 naar /click-joints/, 2 naar /avatar/, docs, 6 gidsen en sinds vandaag de gidsenpagina | goed |
+| Sitemap en lastmod | 49 URL's, alleen Click Joints, Click Cuts en tools; lastmod 8, 9 en 11 dec | goed |
+| Staan de gidsen erin? | ja, alle 14 (7 Click Joints, 6 avatar, 1 JA) | goed |
+| Linkt de gidsenpagina naar alle gidsen? | **nee**: /click-joints/gids/ toont alleen de 7 Click Joints-gidsen, niet de 6 avatar-gidsen. vrm-to-stl en mmd-model-3d-print (vanochtend "onbekend bij Google") krijgen alleen links van /avatar/ en van andere avatar-gidsen | die twee zijn moeilijk te vinden voor Google |
+
+Wat ik doe (na keuring live, c9 en c10 hieronder): op de 71 oude pagina's wordt de dode link "Guides" in de kop `Click Joints` (naar /click-joints/) en "All guides" onderaan `Click Joints guides` (naar /click-joints/gids/). Klein, geen opruimen: de pagina's blijven zoals ze zijn, alleen de dode link gaat ergens heen. En de gidsenpagina krijgt de 6 avatar-gidsen.
+
+Voorstel aan Thijs (niet doen zonder zijn ja): over ±4 weken in Search Console kijken of de oude pagina's uit de index zijn. Staan er dan nog vertoningen op, dan kan een 301 van de drukste oude pagina's naar /click-joints/ (GOK of dat helpt; het zijn andere bezoekers).
 
 ## (a) Zoektermen: waar staan we, wie staat bovenaan, wat doen we
 
@@ -53,11 +72,11 @@ Nr 1 op "Mixamo 3D print", Pose to Print, heeft `vrm` en `stl` (GEZIEN 10 dec). 
 | Tag erin | `vrm` |
 Titel en tekst niet aanraken. Terugval: geeft `vrm` na 2 dagen geen plek op "vrm" of "vroid 3d print", dan `articulated` terug. Concurrenten die nieuw opvallen: JointLab ($30, early access) en ARTICULATOR staan ook in de zoekmachine op "ball joint blender addon" (GEZIEN).
 
-### b2. itch Click Joints (gratis): korte tekst met de droom
-| Veld | Nu (GEZIEN 12 dec 01:34) | Nieuw (120 tekens, max 120) |
+### b2. itch Click Joints (gratis): korte tekst (besluit Thijs 12 dec: "één klik" is Pro, gratis is "één gewricht tegelijk in je eigen sculpt")
+| Veld | Nu (GEZIEN 12 dec 01:34) | Nieuw (114 tekens, max 120) |
 |---|---|---|
-| Korte tekst | `Click where it should bend: a printable ball joint that fits, with the bend range in degrees` | `Make your own character poseable: click where it should bend, get a 3D-printable ball joint that fits. Free for Blender.` |
-Titel en tags niet aanraken (geven plek 1 op "ball joint"). Terugval: zakt "ball joint" onder 2, oude tekst terug.
+| Korte tekst | `Click where it should bend: a printable ball joint that fits, with the bend range in degrees` | `Free: one 3D-printable ball joint at a time in your own sculpt. Your whole avatar as a figure in one click is Pro.` |
+Titel en tags niet aanraken (geven plek 1 op "ball joint"). Terugval: zakt "ball joint" onder 2, oude tekst terug. Pro noemen mag hier: het is onze eigen winkel, niet extensions.blender.org.
 
 ### b3. BOOTH gratis Click Joints 9296940 (tags, mag zonder keuring)
 Nu 25 tags, zonder één avatarwoord (GEZIEN `booth.pm/ja/items/9296940.json`). Pro heeft er 36, dus er is ruimte (GEZIEN). Erbij:
@@ -76,6 +95,18 @@ Het artikel staat in de zoekmachine boven onze eigen pagina's (GEZIEN, tabel a).
 `Featured in Digital Production: "The Pro edition reads the rig, adds hinge stops and settles the clearance question with five small test joints." Read the article: https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/`
 Het citaat is de inleiding van het artikel, letterlijk, en gaat over Pro (GEZIEN, curl 12 dec op de .md-versie). Het is een artikel, geen test door de schrijver: daarom "article", niet "review".
 
+### b7. Overstapcode op de gratis downloadpagina's (tekst, keuring nodig)
+Nu: op Gumroad click-joints-free en itch click-joints staat de code FREE2PRO **nergens** (GEZIEN, curl 12 dec; op itch staat hij alleen in een devlog). De code is geldig: 25% op Pro, alle varianten, tot en met 17 dec 23:59 PST (`commercie/geplaatst.md` 10 dec 22:24; curl 12 dec: `"valid":true,"code":"FREE2PRO"`). Een gratis gebruiker heeft de add-on al open: dat is de warmste koper die we hebben.
+Blok bovenaan de beschrijving, boven de eerste zin, op beide pagina's. Alleen de utm verschilt.
+
+Gumroad click-joints-free:
+```
+Your own avatar as a figure on your desk, in one click: that is Click Joints Pro. It reads your VRoid, VRChat or Mixamo rig and gives the whole figure hinges and ball joints to 3D print. This free version does one joint at a time, in your own sculpt.
+Got the free version? 25% off Pro with code FREE2PRO, until December 17: https://duinhouwer8.gumroad.com/l/click-joints-pro/FREE2PRO?utm_source=gumroad-free-code
+```
+itch click-joints: hetzelfde blok, link `https://duinhouwer8.gumroad.com/l/click-joints-pro/FREE2PRO?utm_source=itch-free-code`.
+Elke bewering staat al op de gekeurde Pro-pagina's (rig lezen, scharnier bij elleboog en knie, kogel bij schouder en nek, "Pro does your whole rigged figure in one click" op Gumroad gratis, GEZIEN). Op 18 dec de tweede regel weghalen (code verlopen); de eerste regel blijft.
+
 ## (c) dortus.com: fouten en oplossing
 
 Wat goed is (GEZIEN, curl 12 dec): robots.txt `Allow: /` met sitemap; sitemap 49 URL's, alle Click Joints-pagina's en gidsen erin; elke pagina 200, eigen title (43 tot 69 tekens) en description (138 tot 157), één h1, canonical naar zichzelf, og-beeld; hreflang EN/JA goed op /avatar/, /avatar/free-kit/ en de VRoid-gids; schema SoftwareApplication met Offer op home, /click-joints/ en /avatar/, HowTo op de gidsen, TechArticle op docs; HTML 6 tot 50 kB, antwoord in 0,04 tot 0,5 s; alle img met alt; video's met poster en preload none of metadata.
@@ -89,22 +120,24 @@ Wat goed is (GEZIEN, curl 12 dec): robots.txt `Allow: /` met sitemap; sitemap 49
 | c5 | Geen link van home of /click-joints/ naar de gidsenpagina /click-joints/gids/ (wel naar losse gidsen) | de hub met 14 gidsen krijgt geen interne kracht | link `All guides` achter de gidsenregel op home en /click-joints/ | maker |
 | c6 | Geen enkel extern bewijs op /click-joints/; het DP-artikel linkt naar ons, wij niet terug | koper ziet niet dat een vakblad het besprak | regel `Featured in Digital Production` met het citaat uit b6 en link | maker, na keuring |
 | c7 | /ja/click-joints/ en /ja/ geven 404 | Japanse koper van de add-on komt op /ja/avatar/ uit (ok), maar /ja/ zelf is dood | niet bouwen nu; /ja/avatar/ is de Japanse landing. Zie top 10 nr 8 | later |
-| c8 | Ruim 70 oude Confluence/Jira-pagina's in de root (niet in de sitemap) trekken alle 2,34K Google-vertoningen (Search Console 11 dec) | Google ziet dortus.com als Confluence-site (GOK dat dit de indexering van Click Joints remt) | niet aanraken: opruimen beslist de hoofdchat na een ja van Thijs (CLAUDE.md regel 6) | hoofdchat/Thijs |
+| c8 | 71 oude Confluence/Jira-pagina's trekken alle Google-vertoningen (Search Console 13 nov tot 10 dec) | Google ziet dortus.com als Confluence-site | staan sinds 11 dec op noindex en uit de sitemap; afwachten. Weghalen of 301 alleen na een ja van Thijs (punt 0) | Thijs |
+| c9 | 155 dode links `/#guides` op de oude pagina's; geen enkele oude pagina linkt naar Click Joints (alleen de home zelf) | de pagina's die Google kent, geven geen kracht door aan Click Joints | kop `Guides` wordt `<a href="/click-joints/">Click Joints</a>`, voet `All guides` wordt `<a href="/click-joints/gids/">Click Joints guides</a>` (77 bestanden: 71 in de root met 404.html, 5 in de/ (Duitse 'Anleitungen' ook naar Click Joints), docs/askspace) | maker, na keuring |
+| c10 | /click-joints/gids/ mist de 6 avatar-gidsen | vrm-to-stl en mmd-model-3d-print zijn moeilijk te vinden ("onbekend bij Google") | 6 regels erbij met de titel en de eerste zin uit de meta description van elke gids, boven de Meshy-gids | maker, na keuring |
 
 ## (d) Top 10 op verwacht effect op verkoop
 
 | # | Wat | Wie | Maat | Bron |
 |---|---|---|---|---|
-| 1 | **Digital Production-citaat op Superhive, Gumroad en itch Pro (b6) en dortus.com (c6)**: bewijs van een vakblad op de plek waar de koper twijfelt | hoofdchat (winkels), maker (site) | verkopen per utm_source | GEZIEN dat het artikel bovenaan staat; effect op verkoop GOK |
-| 2 | **dortus.com fixes c2 tot c5** (og droom, Studio in schema, 球体関節 in JA-title, link naar gidsen) | maker, vandaag live | og-beeld en tekst bij delen; Search Console | GEZIEN (fouten); effect GOK |
-| 3 | **BOOTH-tags gratis en kit (b3, b4)**: de kit heeft de meeste ♡ en is onze beste deur in Japan | hoofdchat | plek op 「VRoid フィギュア」 en 「アバター 3Dプリント」 in BOOTH-zoek, 13 dec | GEZIEN (tags, ♡); effect GOK |
-| 4 | **itch gratis korte tekst met droom (b2)** | hoofdchat | kliks gratis naar Pro (utm) | GEZIEN (oude tekst); effect GOK |
-| 5 | **Meshy-kopers opvangen**: Meshy toont zelf gewrichten (DERDEN, meshy.ai/tutorials/3d-printed-action-figures). Onze AI-gids krijgt na indexering bovenaan één regel wat Pro anders doet (scharnier met eindstop, uit je eigen rig, testje vooraf), zonder Meshy af te kraken | maker, volgende run, keuren | kliks AI-gids naar Pro | DERDEN (Meshy); effect GOK |
-| 6 | **Superhive tag `articulated` naar `vrm` (b1)** | hoofdchat | Superhive-zoek "vrm", "vroid 3d print" | GEZIEN (Pose to Print heeft vrm); effect GOK |
-| 7 | **Japanse lege plek**: een Japanse gids 「Blenderで球体関節の可動フィギュアを作る」 op /ja/click-joints/gids/ (niemand staat er, tabel a 19 tot 22) | maker, aparte run, keuren | Search Console JA-vertoningen | GEZIEN (lege plek); effect GOK |
-| 8 | **Vakbladen tippen met de perskit** (/click-joints/press/): 80.lv en BlenderNation staan op "poseable action figure blender" met posing-add-ons; CG Channel schrijft over Blender-tools | hoofdchat (naar buiten onder naam Thijs) | links naar dortus.com, verkopen per utm_source | GEZIEN (zij staan in de uitslagen); of ze schrijven GOK |
-| 9 | **Superhive-index nameten 13 dec** ("vrchat", "mixamo"), plan uit `2026-12-11-vindbaar-2.md` punt 2 | hoofdchat | plek in Superhive-zoek | GEZIEN (nu niet gevonden) |
-| 10 | **Indexering hub en Bing**: indexering aanvragen voor https://dortus.com/click-joints/gids/ (na c5 live) en Bing Webmaster Tools importeren uit Search Console; de rest van de indexering vroeg de hoofdchat al aan op 11 en 12 dec | hoofdchat | vertoningen in Search Console en Bing | GEZIEN (geplaatst.md) |
+| 1 | **Overstapcode FREE2PRO met droomregel op Gumroad- en itch-gratis (b7)**: de warmste kopers, en de code loopt af op 17 dec | hoofdchat, vandaag | verkopen met code FREE2PRO per utm_source | GEZIEN (code geldig, staat er niet); effect GOK |
+| 2 | **Confluence-beeld weg (punt 0, c8 tot c10)**: dode links op 71 oude pagina's naar Click Joints, gidsenpagina compleet, daarna indexering aanvragen voor /click-joints/gids/, /avatar/gids/vrm-to-stl/ en /avatar/gids/mmd-model-3d-print/ en Bing Webmaster Tools importeren | maker (site), hoofdchat (Search Console) | vertoningen op Click Joints-pagina's in Search Console | GEZIEN (stand); effect GOK |
+| 3 | **Digital Production-citaat op Superhive, Gumroad en itch Pro (b6)**; op dortus.com al live (c6) | hoofdchat | verkopen per utm_source | GEZIEN dat het artikel bovenaan staat; effect GOK |
+| 4 | **dortus.com fixes c2 tot c5** (og droom, Studio in schema, 球体関節 in JA-title, link naar gidsen) | maker, live 12 dec | og-beeld en tekst bij delen; Search Console | GEZIEN (live, curl) |
+| 5 | **BOOTH-tags gratis en kit (b3, b4)**: de kit heeft de meeste ♡ en is onze beste deur in Japan | hoofdchat | plek op 「VRoid フィギュア」 en 「アバター 3Dプリント」 in BOOTH-zoek | GEZIEN (tags, ♡); effect GOK |
+| 6 | **itch gratis korte tekst (b2)**: gratis is één gewricht tegelijk, de hele avatar in één klik is Pro | hoofdchat | kliks gratis naar Pro (utm) | GEZIEN (oude tekst); effect GOK |
+| 7 | **Meshy-kopers opvangen**: Meshy toont zelf gewrichten (DERDEN, meshy.ai/tutorials/3d-printed-action-figures). Onze AI-gids krijgt bovenaan één regel wat Pro anders doet (scharnier met eindstop, uit je eigen rig, testje vooraf), zonder Meshy af te kraken | maker, volgende run, keuren | kliks AI-gids naar Pro | DERDEN (Meshy); effect GOK |
+| 8 | **Japanse lege plek**: een Japanse gids 「Blenderで球体関節の可動フィギュアを作る」 (niemand staat er, tabel a 19 tot 22) | maker, aparte run, keuren | Search Console JA-vertoningen | GEZIEN (lege plek); effect GOK |
+| 9 | **Vakbladen tippen met de perskit** (/click-joints/press/): 80.lv en BlenderNation staan op "poseable action figure blender"; CG Channel schrijft over Blender-tools | hoofdchat (naar buiten onder naam Thijs) | links naar dortus.com, verkopen per utm_source | GEZIEN (zij staan in de uitslagen); of ze schrijven GOK |
+| 10 | **Superhive: tag `articulated` naar `vrm` (b1) en nameten op 13 dec** ("vrchat", "mixamo", `2026-12-11-vindbaar-2.md` punt 2) | hoofdchat | plek in Superhive-zoek | GEZIEN (nu niet gevonden); effect GOK |
 
 Geen v1.3-functies, geen AI in titels, nergens dat wij printten of dat het klikt, geen Pro-reclame in de add-on op extensions.blender.org.
 
