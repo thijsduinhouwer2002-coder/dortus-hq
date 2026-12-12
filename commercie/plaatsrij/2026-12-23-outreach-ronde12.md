@@ -93,3 +93,5 @@ Reply-first zoals ronde 4 tot 11 (gekeurd): eerst iets echts over hun werk, éé
 
 ## Meten
 Antwoorden binnen 7 dagen, aantal "ja", verstuurde codes, aanmeldingen als affiliate, printfoto's.
+
+Hoofdchat 12 dec: mail 1 tot 3 vervroegd naar ma 22 dec 10:07 NL (tip keurder, 23 dec is dag voor kerst); mail 4 (formulier) do 24 dec 02:07 NL. Ingepland.
