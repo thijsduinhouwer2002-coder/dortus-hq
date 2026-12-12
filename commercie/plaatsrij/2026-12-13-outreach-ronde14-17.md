@@ -7,7 +7,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 Opdracht hoofdchat 12 dec (masterplan stap 3): ±15 per dag voor 13 tot 16 dec. Vier zoekagenten (VRoid/VTuber, BJD, AI-3D, kleine studio's) vonden er samen 29 goede; de zwakke (Tonocha BJD, ArtTallerDoll, krr3d, Working Title Models, Kiyo's, EJBScaleArt, Aviyue, Sime Returns) zijn bewust weggelaten (hoofdchat: kwaliteit boven aantal). Adressen buiten de repo, per segment: `dortus-uitgaven/outreach/2026-12-13-ronde14-adressen-{vroid,bjd,ai3d,studio}.md` (staat bij Thijs).
 
 ## Vorm en aanbod
-Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen werk en één vraag, droom eerst (hun eigen personage als figuur die je kunt poseren), geen link, geen prijs, niets uit v1.3, geen concurrent. Nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 20 cm. **Niets over kleding in de print** (Pro 1.2.25 is nog niet uit). Aanbod: gratis Pro; Studio (commerciële licentie) voor wie verkoopt (studio's, BJD-makers, wie goods verkoopt). Een printfoto als het bevalt, geen verplichting. **De 40% affiliate niet in de eerste mail** (hoofdchat 12 dec: pas na een ja). AI nergens genoemd; vraagt iemand ernaar: eerlijk antwoorden.
+Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen werk en één vraag, droom eerst (hun eigen personage als figuur die je kunt poseren), geen link, geen prijs, niets uit v1.3, geen concurrent. Nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 25 cm (meting kapitein 12 dec, producten/blender-gewrichten/taken.md R9b: op 150 en 200 mm 5 van 9 op VRoid D, op 250 en 300 mm 9 van 9). **Niets over kleding in de print** (Pro 1.2.25 is nog niet uit). Aanbod: gratis Pro; Studio (commerciële licentie) voor wie verkoopt (studio's, BJD-makers, wie goods verkoopt). Een printfoto als het bevalt, geen verplichting. **De 40% affiliate niet in de eerste mail** (hoofdchat 12 dec: pas na een ja). AI nergens genoemd; vraagt iemand ernaar: eerlijk antwoorden.
 
 ## Voor het versturen (hoofdchat)
 1. **Dubbel contact:** elke naam, handle, studio en elk adres is door de zoekagenten met grep -i gezocht in `commercie/geplaatst.md`, `commercie/plaatsrij/`, `commercie/outreach/` en `dortus-uitgaven/outreach/` (12 dec): geen treffers. Ook onderling geen dubbelen. Cyphs: nooit gemaild (alleen afgewezen in `commercie/outreach/bundel-2026-11-29-codes.md`), dus volgens de hoofdchat niets.
@@ -32,7 +32,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > YouTubeで新しいモデルのお披露目を拝見しました。前のモデルデータがなくなってしまい、VRoidで一から作り直されたと知りました。大変だったと思います。
 > ひとつ質問させてください。作り直すとき、前のモデルから変えたところはありますか？
 > そして、まい様ご自身が、ポーズを変えられるフィギュアになって机の上に立っていたら素敵だと思いました。
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。
 > もしご興味があれば、ご返信ください。Pro版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -48,7 +48,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > 「自分に似せたVtuber作ったぞ！」の動画を拝見しました。VRoidでご自分の顔に似せていく過程が、とても面白かったです。
 > ひとつ質問させてください。ご自分の顔をVRoidで再現するとき、いちばん難しかったのはどこでしたか？
 > そして、そのご自分そっくりのアバターが、ポーズを変えられるフィギュアになって机の上にいたら、と想像してしまいました。
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。
 > もしご興味があれば、ご返信ください。Pro版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -64,7 +64,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > はじめまして。オランダのDortusのThijsと申します。
 > 「3Dセルフ受肉メイキング」の動画を拝見しました。2分もない動画に、VRoid Studioでご自分のモデルを作る流れがぎゅっと詰まっていて楽しかったです。BOOTHでグッズも出されているのですね。
 > ひとつ質問させてください。次のグッズとして、ポーズを変えられるご自分のフィギュアを考えたことはありますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。
 > もしご興味があれば、ご返信ください。グッズを販売されているので、商用ライセンス付きのStudio版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -81,7 +81,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > 「40日後に3Dお披露目するVtuber」の作業雑談を拝見しました。5周年に向けて、ご自分の3DモデルをVRoid Studioで一から作られていく様子が、とても印象に残りました。
 > ひとつ質問させてください。ご自分でモデルを作っていて、いちばん時間がかかったのはどの部分でしたか？
 > そして、そのモデルがポーズを変えられるフィギュアになって、机の上に立っていたら素敵だと思いました。
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。VRoidのモデルにも使えます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。
 > もしご興味があれば、ご返信ください。Pro版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -96,7 +96,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > はじめまして。オランダのDortusのThijsと申します。
 > 「VTuberが自分のフィギュアを作ってみた」のシリーズを拝見しました。Part6の爪まで、ひとつずつ作っていく様子がとても楽しかったです。
 > ひとつ質問させてください。フィギュアを作っていて、いちばん大変だったのはどの部分でしたか？
-> 私は「Click Joints」というBlenderアドオンを作っています。3Dモデルにリグがあれば、Pro版がそれを読み取って球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。Blenderでご自分の3Dモデルも作られていたので、そのモデルから動かせるフィギュアにすることもできます。
+> 私は「Click Joints」というBlenderアドオンを作っています。3Dモデルにリグがあれば、Pro版がそれを読み取って球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。Blenderでご自分の3Dモデルも作られていたので、そのモデルから動かせるフィギュアにすることもできます。
 > いつか動かせるバージョンも作ってみたいと思われたら、ご返信ください。Pro版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -113,7 +113,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Twilight Requiem last month. Casia taking on the Lich King with the Witch Doctor and Cleo at her side makes a great cast. Did you model and rig Casia yourself? I saw there is already a Twilight Requiem merch shop, and I wondered whether a figure of her whose arms and legs move could stand next to the shirt and the poster.
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -129,7 +129,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Leash Kid in November. A tiny terror wrecking a department store while Mom finishes her shopping made me laugh. Have you ever thought about Leash Kid as a 3D printed figure whose arms and legs move, mid-tantrum on your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -149,7 +149,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > はじめまして。オランダのDortusのThijsと申します。
 > 「3Dプリンターを買ってみた！」の動画を拝見しました。A2Lが届いて、これから何を印刷しようか、というわくわく感が伝わってきました。
 > ひとつ質問させてください。印刷したいものリストに、ハクアさんご自身のフィギュアは入っていますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。
 > もしご興味があれば、ご返信ください。Pro版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -166,7 +166,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > 自作3Dモデルのお披露目配信を拝見しました。ご自分でモデルを作って、お披露目まで持っていかれたのは本当にすごいと思います。
 > ひとつ質問させてください。今回のモデルで、前よりもこだわったところはどこですか？
 > そして、そのモデルがポーズを変えられるフィギュアになって、机の上に立っていたら素敵だと思いました。
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。
 > もしご興味があれば、ご返信ください。Pro版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -182,7 +182,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > はじめまして。オランダのDortusのThijsと申します。
 > 「3Dプリンタで自キャラのフィギュアを作ろう」の動画を拝見しました。ご自分のキャラクターを3Dプリントで形にされていて、とても楽しそうでした。
 > ひとつ質問させてください。印刷するとき、キャラクターをどのようにパーツに分けられましたか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ25cmくらいからがおすすめです。
 > もしご興味があれば、ご返信ください。ゲームを販売されているので、商用ライセンス付きのStudio版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -198,7 +198,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Gefeliciteerd met de release van MASKED vorige maand. Een jongen die zich met twintig maskers uit het vagevuur vecht, is een held die je onthoudt. Hoe zijn die twintig maskers ontstaan: eerst op papier, of meteen in 3D? En hebben jullie er weleens aan gedacht om de jongen als 3D-geprinte figuur te maken, met armen en benen die bewegen? Voor op het bureau, of als merch.
 >
-> Ik maak een Blender-add-on, Click Joints, die kogelgewrichten en scharnieren in een personage zet, zodat je het als poseerbare figuur kunt printen. Pro leest de rig van het personage en plaatst de gewrichten en scharnieren voor je. Het is gemaakt voor personages met twee armen en twee benen en werkt het best vanaf ongeveer 20 cm hoog.
+> Ik maak een Blender-add-on, Click Joints, die kogelgewrichten en scharnieren in een personage zet, zodat je het als poseerbare figuur kunt printen. Pro leest de rig van het personage en plaatst de gewrichten en scharnieren voor je. Het is gemaakt voor personages met twee armen en twee benen en werkt het best vanaf ongeveer 25 cm hoog.
 >
 > Lijkt het jullie leuk om te proberen? Stuur een berichtje terug, dan krijgen jullie een gratis Studio-licentie (met de commerciële licentie, mochten jullie ooit figuren verkopen). Een foto van een print is het enige waar ik op hoop. Geen verplichting.
 >
@@ -215,7 +215,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on launching Muri: Wildwoods last week. Pelle cleaning away the corruption and befriending critters to bring the island back to life is such a warm idea. Have you ever thought about Pelle as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 25 cm (10 in) or taller.
 >
 > Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
@@ -231,7 +231,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing One Bard Move this month. A bard the size of a salt shaker, a kitchen that wants him dead and a narrator who tells everyone when he fails: I love that. Have you ever thought about your bard as a 3D printed figure whose arms and legs move, towering over a real salt shaker on your desk?
 >
-> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 25 cm (10 in) or taller.
 >
 > Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
@@ -247,7 +247,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Good luck with the launch of WakeFall on 16 December. Mara running and climbing through her own memories to find her way back is a moving idea for a platformer. Have you ever thought about Mara as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 25 cm (10 in) or taller.
 >
 > Happy to send you a free Studio license to try it after the launch (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
@@ -263,7 +263,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Ezalm: Magic's Memory in November. Spells that punish you for using them is a brave idea for an action RPG. Have you ever thought about Freya as a 3D printed figure whose arms and legs move, mid-spell on your desk or as merch?
 >
-> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 25 cm (10 in) or taller.
 >
 > Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
@@ -279,7 +279,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Wizzy the Wood in November. Wizzy setting out to win back the Stone of Eternity for the tribe is a proper adventure. Have you ever thought about Wizzy as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 25 cm (10 in) or taller.
 >
 > Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
@@ -299,7 +299,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Tamzin Twins in November. Enya and Kyra throwing swords and casting spells side by side in couch co-op is a great pair of heroes, and every character gets a miniature baseplate. Did those baseplates come from playing tabletop minis yourselves? And have you ever thought about the twins as two real 3D printed figures whose arms and legs move, posed together on your desk or as merch?
 >
-> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 25 cm (10 in) tall.
 >
 > If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
@@ -315,7 +315,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I came across the Abelina demo and loved the premise: Vasily waking up in a settlement in the afterlife, then heading into the frontier with his companions behind him. Have you ever thought about Vasily as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 25 cm (10 in) tall.
 >
 > If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
@@ -331,7 +331,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I came across Skylark 64 and smiled at the idea of a flying squirrel collecting 7 pieces of armor, with Aerial along in split-screen co-op. Have you ever thought about Skylark as a 3D printed figure whose arms and legs move, mid-glide on your desk or as merch?
 >
-> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 25 cm (10 in) tall.
 >
 > If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
@@ -350,7 +350,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Felzi this month. A small panda rolling through crates and gliding on a leaf is exactly the kind of hero I'd want on my desk. Have you ever thought about Felzi as a 3D printed figure whose arms and legs move, for a shelf or as merch?
 >
-> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 25 cm (10 in) tall.
 >
 > If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
@@ -366,7 +366,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Crystal Cub looks lovely: Biggie the Bear finding a glowing door on his daily hike and bringing a dormant library back to life. Have you ever thought about Biggie as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 25 cm (10 in) tall.
 >
 > If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
@@ -382,7 +382,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I saw that Lin and Lia now come in 1/8, 1/6 and 1/5, as a garage kit or assembled. When you made the 1/8 version, did the joints need to be refitted, or did one master file scale cleanly?
 >
-> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you or your developer would like to try it on a new doll, reply and I'll send you a free Studio license (with the commercial license, since you sell your dolls). A photo of a print is all I'd hope for. No obligation.
 >
@@ -397,7 +397,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I watched your tutorial on sculpting a torso for male BJDs from August. Do you sculpt the joints of your dolls in Blender as well, or do you fit them by hand after printing?
 >
-> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres; without a rig you place each joint yourself with a click. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres; without a rig you place each joint yourself with a click. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it on one of your own characters, reply and I'll send you a free Studio license (with the commercial license, since you sell your work). A photo of a print is all I'd hope for. No obligation.
 >
@@ -417,7 +417,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on launching ASCENT: MASKLINGS in November. Lumi, Bram and Nox, each with their own melee, shield or rune style, make a great trio. Have you ever thought about them as three 3D printed figures whose arms and legs move, for your desk or as merch?
 >
-> I'm the maker of Click Joints, a Blender add-on that turns a rigged character into a 3D printable poseable figure: Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from around 20 cm.
+> I'm the maker of Click Joints, a Blender add-on that turns a rigged character into a 3D printable poseable figure: Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from around 25 cm (10 in).
 >
 > Want to try it? Reply and I'll send you a free Studio license (commercial use included). If you like the result, a photo of a print is all I'd ask. No obligation.
 >
@@ -433,7 +433,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I watched the CoCo ball joint assembly video from 2 December and the articulation guide before it. How much clearance do you give CoCo's ball joints so they hold a pose without being too tight to assemble?
 >
-> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres; without a rig you place each joint yourself with a click. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres; without a rig you place each joint yourself with a click. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it on your next character, reply and I'll send you a free Pro license (or Studio, with the commercial license, if you sell your figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -449,7 +449,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I read on your custom BJD page that you sculpt heads digitally, then print them in UV resin or print and cast them in PU. Do you ever design a full body as well, or mostly heads that fit onto an existing body?
 >
-> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres; without a rig you place each joint yourself with a click. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a rigged character and places the joints and hinges for you, with the clearance in millimetres; without a rig you place each joint yourself with a click. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it on a full doll, reply and I'll send you a free Studio license (with the commercial license, since you sell your dolls). A photo of a print is all I'd hope for. No obligation.
 >
@@ -465,7 +465,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Eletta in November. A kidnapped girl who escapes by turning everyday objects into disaster machines is a great kind of hero. Have you ever thought about Eletta as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I'm the maker of Click Joints, a Blender add-on that turns a rigged character into a 3D printable poseable figure: Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from around 20 cm.
+> I'm the maker of Click Joints, a Blender add-on that turns a rigged character into a 3D printable poseable figure: Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from around 25 cm (10 in).
 >
 > Want to try it? Reply and I'll send you a free Studio license (commercial use included). If you like the result, a photo of a print is all I'd ask. No obligation.
 >
@@ -481,7 +481,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I saw the scale figures of White Rabbit Rosu and Cheshire Cat Mika on your site. Before a figure goes to the manufacturer, do you ever make a prototype yourself, to check a pose or the proportions?
 >
-> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall. A poseable print of your own model could be a quick way to try poses at home.
+> I ask because I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall. A poseable print of your own model could be a quick way to try poses at home.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license). A photo of a print is all I'd hope for. No obligation.
 >

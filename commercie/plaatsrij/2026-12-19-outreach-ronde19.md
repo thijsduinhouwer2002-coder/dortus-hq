@@ -13,7 +13,7 @@ Opdracht hoofdchat 12 dec (masterplan stap 3): 10 tot 12 reply-first mails, eers
 - Voorstel voor de volgende ronde: makers met een eigen winkel of site (Shopify-winkels van figuurontwerpers, Kickstarter- en BackerKit-makers van printbare figuren, MyMiniFactory- en Printables-ontwerpers van poseerbare figuren met een site), daar staat vaker een adres.
 
 ## Vorm en aanbod
-Reply-first zoals ronde 4, 6 en 14 tot 17 (gekeurd): eerst iets echts over zijn eigen werk en één vraag, droom eerst, geen link, geen prijs, niets uit v1.3, geen concurrent. Nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), tweearmig en tweebenig, het best vanaf ongeveer 20 cm. Aanbod: gratis Studio (hij verkoopt zijn modellen, zoals ronde 14 tot 18) in ruil voor (als hij wil) een foto van een print; daarbij één zin over de 40% affiliate, zonder link (die komt pas na een ja).
+Reply-first zoals ronde 4, 6 en 14 tot 17 (gekeurd): eerst iets echts over zijn eigen werk en één vraag, droom eerst, geen link, geen prijs, niets uit v1.3, geen concurrent. Nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), tweearmig en tweebenig, het best vanaf ongeveer 25 cm (meting kapitein 12 dec, producten/blender-gewrichten/taken.md R9b: op 150 en 200 mm 5 van 9 op VRoid D, op 250 en 300 mm 9 van 9). Aanbod: gratis Studio (hij verkoopt zijn modellen, zoals ronde 14 tot 18) in ruil voor (als hij wil) een foto van een print; daarbij één zin over de 40% affiliate, zonder link (die komt pas na een ja).
 - **1.2.25 als haakje:** niet gebruikt in deze mail. Zijn figuren zijn robots en mecha zonder rok of jurk; de dunne-kleding-reparatie zegt hem niets. Bij een maker met rokken of jurken zou de zin zijn: "Since this week, a skirt stays in the parts instead of being lost; where the hip joints meet the skirt they cut two small notches into the front hem."
 - **Dag-variant:** niet nodig met één mail.
 
@@ -39,7 +39,7 @@ Reply-first zoals ronde 4, 6 en 14 tot 17 (gekeurd): eerst iets echts over zijn 
 >
 > One question: when you start a new figure, how long does it take you to design and fit all the joints before the first test print?
 >
-> I ask because I make Click Joints, a Blender add-on. Click Joints Pro reads a character's rig and places the ball joints and hinges for you, each hinge with an end stop, and you choose the clearance yourself. If a model has no rig, you click where each joint goes. It is made for characters with two arms and two legs, and works best from about 20 cm tall.
+> I ask because I make Click Joints, a Blender add-on. Click Joints Pro reads a character's rig and places the ball joints and hinges for you, each hinge with an end stop, and you choose the clearance yourself. If a model has no rig, you click where each joint goes. It is made for characters with two arms and two legs, and works best from about 25 cm (10 in) tall.
 >
 > If you would like to try it on one of your figures, reply and I will send you a free Studio licence (commercial use included, since you sell your models). If it helps, a photo of the print would make my day, but there is no obligation. And if you ever want to share it with your followers, we pay 40% of every sale through your own link.
 >

@@ -14,7 +14,7 @@ Opdracht hoofdchat 12 dec: makers met een eigen winkel of site (Shopify, Kicksta
 - Kwaliteit boven aantal: geen zwakke namen erbij.
 
 ## Vorm en aanbod
-Reply-first zoals ronde 14 tot 17 en 19 (gekeurd): eerst iets echts over hun werk en één vraag, droom eerst (de klant krijgt zijn eigen personage als figuur die je kunt poseren), geen link, geen prijs, niets uit v1.3, geen concurrent. Nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), tweearmig en tweebenig, het best vanaf ongeveer 20 cm. Aanbod: gratis Studio (commercieel gebruik, ze verkopen), een foto van een print als ze willen, en één zin over de 40% affiliate zonder link (die komt na een ja).
+Reply-first zoals ronde 14 tot 17 en 19 (gekeurd): eerst iets echts over hun werk en één vraag, droom eerst (de klant krijgt zijn eigen personage als figuur die je kunt poseren), geen link, geen prijs, niets uit v1.3, geen concurrent. Nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), tweearmig en tweebenig, het best vanaf ongeveer 25 cm (meting kapitein 12 dec, producten/blender-gewrichten/taken.md R9b: op 150 en 200 mm 5 van 9 op VRoid D, op 250 en 300 mm 9 van 9). Aanbod: gratis Studio (commercieel gebruik, ze verkopen), een foto van een print als ze willen, en één zin over de 40% affiliate zonder link (die komt na een ja).
 - **1.2.25 als haakje:** in mail 2 en 3 (VTuber- en VRM-makers), begrensd tot wat getest is: "thin clothing like a VRoid skirt stays in the parts instead of being lost (tested on a VRoid sample avatar)", altijd met de twee sneden erbij. Niet in mail 1 en 4: die beeldhouwen in ZBrush, de zin zegt hun niets (keuring M1).
 - **Dag-variant:** de alinea over Click Joints en de slotalinea verschillen tussen zo 20 en ma 21 dec (geen bulkmail).
 
@@ -39,7 +39,7 @@ Reply-first zoals ronde 14 tot 17 en 19 (gekeurd): eerst iets echts over hun wer
 >
 > One question: do customers ever ask for a figure they can pose, instead of one fixed pose?
 >
-> I ask because I make Click Joints, a Blender add-on. Click Joints Pro reads a character's rig and places the ball joints and hinges for you, so a character becomes a figure you can pose. If a model has no rig, you click where each joint goes. It is made for characters with two arms and two legs, from about 20 cm tall.
+> I ask because I make Click Joints, a Blender add-on. Click Joints Pro reads a character's rig and places the ball joints and hinges for you, so a character becomes a figure you can pose. If a model has no rig, you click where each joint goes. It is made for characters with two arms and two legs, from about 25 cm (10 in) tall.
 >
 > If you would like to try it on one of your sculpts, reply and I will send you a free Studio licence (commercial use included, since you sell your work). A photo of the result would make my day, but there is no obligation. And if you ever want to recommend it, we pay 40% of every sale through your own link.
 >
@@ -57,7 +57,7 @@ Reply-first zoals ronde 14 tot 17 en 19 (gekeurd): eerst iets echts over hun wer
 >
 > One question: has a VTuber ever asked you for a version of their figure that they can pose?
 >
-> I make Click Joints, a Blender add-on. Click Joints Pro reads the rig of a VTuber model, also a VRoid model, and places the ball joints and hinges for you, so the model becomes a figure that can be posed. It is made for characters with two arms and two legs, from about 20 cm tall. Since the latest update, thin clothing like a VRoid skirt stays in the parts instead of being lost (tested on a VRoid sample avatar); where the hip joints meet it, they cut two small notches into the front hem.
+> I make Click Joints, a Blender add-on. Click Joints Pro reads the rig of a VTuber model, also a VRoid model, and places the ball joints and hinges for you, so the model becomes a figure that can be posed. It is made for characters with two arms and two legs, from about 25 cm (10 in) tall. Since the latest update, thin clothing like a VRoid skirt stays in the parts instead of being lost (tested on a VRoid sample avatar); where the hip joints meet it, they cut two small notches into the front hem.
 >
 > If you would like to try it, reply and I will send you a free Studio licence (commercial use included, since you sell figures). If you print one, a photo would be wonderful, but you are under no obligation. Should you ever want to recommend it, there is a 40% share of every sale through your own link.
 >
@@ -78,7 +78,7 @@ Reply-first zoals ronde 14 tot 17 en 19 (gekeurd): eerst iets echts over hun wer
 >
 > One question: has anyone ever asked you to turn their VTuber model into a printed figure?
 >
-> That is the gap I work on. My Blender add-on, Click Joints Pro, reads the rig you already built and places ball joints and hinges for you, so the same model can be printed as a figure that can be posed. It works for characters with two arms and two legs and is best from about 20 cm tall. Since the latest update, thin clothing like a VRoid skirt stays in the parts too (tested on a VRoid sample avatar); the hip joints do cut two small notches into the front hem.
+> That is the gap I work on. My Blender add-on, Click Joints Pro, reads the rig you already built and places ball joints and hinges for you, so the same model can be printed as a figure that can be posed. It works for characters with two arms and two legs and is best from about 25 cm (10 in) tall. Since the latest update, thin clothing like a VRoid skirt stays in the parts too (tested on a VRoid sample avatar); the hip joints do cut two small notches into the front hem.
 >
 > I would be happy to send you a free Studio licence (commercial use included, since you sell your work) if you want to try it on one of your models. If you print one, I would love to see a photo, but there is no obligation. If it ever fits your shop, there is also a 40% affiliate share on every sale through your link.
 >
@@ -96,7 +96,7 @@ Reply-first zoals ronde 14 tot 17 en 19 (gekeurd): eerst iets echts over hun wer
 >
 > One question: do your customers ever ask for an OC figure with joints, so they can change the pose?
 >
-> That is the gap I work on. My Blender add-on, Click Joints Pro, reads a character's rig and places ball joints and hinges for you, so the character can be printed as a figure that can be posed. If a model has no rig, you click where each joint goes. It works for characters with two arms and two legs and is best from about 20 cm tall.
+> That is the gap I work on. My Blender add-on, Click Joints Pro, reads a character's rig and places ball joints and hinges for you, so the character can be printed as a figure that can be posed. If a model has no rig, you click where each joint goes. It works for characters with two arms and two legs and is best from about 25 cm (10 in) tall.
 >
 > If you want to try it on one of your sculpts, just reply and I will send a free Studio licence (commercial use included, since you sell figures). A photo of a print would be great, though there is no obligation. And if it ever suits your customers, you would get 40% of every sale through your own link.
 >
