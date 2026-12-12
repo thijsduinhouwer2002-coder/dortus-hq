@@ -1,0 +1,135 @@
+{
+ "blender": "5.3.0",
+ "make_watertight_s": 1.9,
+ "gewrichten": [
+  {
+   "gewricht": "Neck",
+   "soort": "KOGEL",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'CANCELLED'}",
+     "seconden": 3.2
+    },
+    {
+     "plek": 0.3,
+     "uitslag": "{'CANCELLED'}",
+     "seconden": 4.9
+    },
+    {
+     "plek": 0.5,
+     "uitslag": "{'CANCELLED'}",
+     "seconden": 5.3
+    }
+   ],
+   "uitslag": "{'CANCELLED'}",
+   "seconden": 13.4
+  },
+  {
+   "gewricht": "Left shoulder",
+   "soort": "KOGEL",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 1.8
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 1.8
+  },
+  {
+   "gewricht": "Right shoulder",
+   "soort": "KOGEL",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 1.7
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 1.7
+  },
+  {
+   "gewricht": "Left elbow",
+   "soort": "PEN",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 5.4
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 5.4
+  },
+  {
+   "gewricht": "Right elbow",
+   "soort": "PEN",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 5.2
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 5.2
+  },
+  {
+   "gewricht": "Left hip",
+   "soort": "KOGEL",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 2.2
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 2.2
+  },
+  {
+   "gewricht": "Right hip",
+   "soort": "KOGEL",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 2.5
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 2.5
+  },
+  {
+   "gewricht": "Left knee",
+   "soort": "PEN",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 12.3
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 12.3
+  },
+  {
+   "gewricht": "Right knee",
+   "soort": "PEN",
+   "pogingen": [
+    {
+     "plek": 0.0,
+     "uitslag": "{'FINISHED'}",
+     "seconden": 11.9
+    }
+   ],
+   "uitslag": "{'FINISHED'}",
+   "seconden": 11.9
+  }
+ ],
+ "geplaatst": 8,
+ "rekentijd_place_joint_s": 56.4
+}
