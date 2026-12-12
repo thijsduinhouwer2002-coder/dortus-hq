@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 4 berichten voor za 12 dec (aparte keurder-agent 10 dec 2026: bericht 3 en 4 akkoord, bericht 1 en 2 akkoord na verwerkte moet-punten; kan-punten verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-12-outreach-ronde5.md`.
+STATUS: GEPLAATST 12 dec 01:12 tot 02:40 (alle 4: simizu-hi, afro-da-afro en zabaglione via BOOTH, CHAOS FRAME via formulier; zie geplaatst.md). Was: GEKEURD, 4 berichten voor za 12 dec (aparte keurder-agent 10 dec 2026: bericht 3 en 4 akkoord, bericht 1 en 2 akkoord na verwerkte moet-punten; kan-punten verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-12-outreach-ronde5.md`.
 
 Na een antwoord van CHAOS FRAME of 清水重工: eerst vragen of hun model een rig heeft en de route zonder rig uitleggen, dan pas de code (keuring kan 5).
 
