@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 4 mails voor za 12 of zo 13 dec (aparte keurder-agent 11 dec 2026: mail 1 en 3 akkoord, mail 2 en 4 akkoord na verwerkte moet-punten; kan 1 tot 3 verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-12-outreach-ronde6.md`.
+STATUS: GEPLAATST (mail 2 Nir 11 dec 15:38, mail 1 This Printed Thing 11 dec 17:07, mail 3 AMP 11 dec 17:08, mail 4 Aka 12 dec 03:07; zie geplaatst.md). Was: GEKEURD, 4 mails voor za 12 of zo 13 dec (aparte keurder-agent 11 dec 2026: mail 1 en 3 akkoord, mail 2 en 4 akkoord na verwerkte moet-punten; kan 1 tot 3 verwerkt). Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-12-outreach-ronde6.md`.
 
 # Click Joints: outreach ronde 6, za 12 en zo 13 dec 2026 (Engelstalig, 4 makers)
 
