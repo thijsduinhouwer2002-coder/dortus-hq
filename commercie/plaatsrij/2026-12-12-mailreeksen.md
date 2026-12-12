@@ -2,6 +2,8 @@ STATUS: GEKEURD na Moet-punten (keuring-2026-12-12-mailreeksen.md), conc-mail-be
 
 # Mailreeksen Click Joints: na gratis download en na koop (12 dec 2026)
 
+**Sneeuwbal ingetrokken (hoofdchat 12 dec):** de render van het personage is uit alle teksten gehaald; wat blijft is "send us your model and we tell you honestly what Pro places and what it skips". Sneeuwbal-render terug zodra de hoofdchat het beeld goedkeurt.
+
 Basis: `commercie/concurrentie/2026-12-12-mail-betaling.md`, punten 1, 2 en 4. Sneeuwbal uit `commercie/plaatsrij/2026-12-12-sneeuwbal-aanbod.md` (onderwerp "Figure picture"). Het bedankje direct na een koop staat al in `commercie/antwoorden/2026-12-12-koper-sneeuwbal.md` (A); de koopreeks hieronder begint daarom op dag 2.
 
 ## Kan Gumroad dit nu versturen? Nee, nog niet
@@ -63,9 +65,9 @@ Hi,
 
 The free version does one joint at a time. Click Joints Pro does your whole avatar as a figure in one click: it reads your rig and puts hinges with an end stop at elbows and knees, and ball joints at shoulders, hips and neck. VRoid, Mixamo and models made in tools like Meshy or Tripo.
 
-Not sure it works on yours? Send us your character (VRM, FBX or a VRoid export) and we send back a render of it as a figure, free. In your character's own colours with the joints in green, a short turntable clip, and an honest list of the joints Pro placed and the ones it skipped. If Pro places too few joints for a good picture, you get the honest list instead. It's a render, not a print. We delete your model afterwards and never show your picture anywhere without your yes.
+Not sure it works on yours? Send us your model (VRM, FBX or a VRoid export) and we tell you honestly which joints Pro places and which it skips. We use your model only for this and delete it afterwards.
 
-Reply with the file or a link, or email thijs@dortus.com with the subject "Figure picture".
+Reply with the file or a link, or email thijs@dortus.com with the subject "Pro demo".
 
 See Pro: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mail-gratis-d3&utm_medium=email&utm_campaign=reeks
 
@@ -98,7 +100,7 @@ https://duinhouwer8.gumroad.com/l/click-joints-pro/{CODE}?utm_source=mail-gratis
 
 You pay once, it's not a subscription. Enable Pro and it turns the free version off for you; nothing is removed, your joints stay in the .blend file. Gumroad's 14-day money back guarantee applies.
 
-Not sure yet? The free render of your own character still stands: just reply with it.
+Not sure yet? Send us your model and we tell you honestly what Pro places and what it skips: just reply with it.
 
 Thijs
 
@@ -121,6 +123,8 @@ Beginner guide: https://dortus.com/click-joints/docs/?utm_source=mail-koop-d2&ut
 
 Thijs
 
+Rather not get these? Reply 'stop' and I won't email you again.
+
 ### K2, dag 7
 Subject: Your figure on our page?
 
@@ -131,9 +135,11 @@ If you printed your figure, I'd love a photo. With your yes we show it on dortus
 A short rating helps other people find Pro: open your Gumroad library, click Click Joints Pro and leave a rating.
 https://app.gumroad.com/library?utm_source=mail-koop-d7&utm_medium=email&utm_campaign=reeks
 
-And the offer from my first mail still stands: send another character and get a render of it as a figure, free.
+Working on another character? Send it and we tell you honestly what Pro places and what it skips.
 
 Thijs
+
+Rather not get these? Reply 'stop' and I won't email you again.
 
 ### K3, dag 14
 Subject: Earn 40% sharing Click Joints
@@ -147,13 +153,15 @@ Bought Personal and now want to sell your prints or STLs? Reply with your order 
 
 Thijs
 
+Rather not get these? Reply 'stop' and I won't email you again.
+
 ---
 
 ## Blok D: downloadpagina van click-joints-free (terugval dag 1 en 3)
 
 **Your first joint, tonight.** In the Click Joints tab (press N), click Load sample character, Shift + right click on a knee, click Place joint and drag Bend. If the parts turn red, that is past how far it can bend. Print the fit test strip first: https://dortus.com/click-joints/?utm_source=gumroad-download&utm_medium=winkel&utm_campaign=reeks#fit-test
 
-**Your whole avatar?** Click Joints Pro does your whole avatar as a figure in one click. Not sure it works on yours? Send us your character and we send back a render of it as a figure, free: thijs@dortus.com, subject "Figure picture". It's a render, not a print. If Pro places too few joints for a good picture, you get an honest list of what it placed instead.
+**Your whole avatar?** Click Joints Pro does your whole avatar as a figure in one click. Not sure it works on yours? Send us your model and we tell you honestly what Pro places and what it skips: thijs@dortus.com, subject "Pro demo".
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=gumroad-download-pro&utm_medium=winkel&utm_campaign=reeks
 
 ## Feiten nagelopen (12 dec)
@@ -175,6 +183,6 @@ Zelfde zinnen als de gekeurde sectie op dortus.com/click-joints/#compare (live 1
 
 **Does the free version stay free?** Yes. It stays free on Blender Extensions, under the GPL.
 
-**Will Pro work on my character?** Send us your character (VRM, FBX or a VRoid export) and we send back a render of it as a figure, free, with an honest list of the joints Pro placed and the ones it skipped. If Pro places too few joints for a good picture, you get the list instead. It's a render, not a print. Email thijs@dortus.com, subject "Figure picture".
+**Will Pro work on my character?** Send us your model (VRM, FBX or a VRoid export) and we tell you honestly which joints Pro places and which it skips. Email thijs@dortus.com, subject "Pro demo". Buying on Gumroad? Gumroad's 14-day money back guarantee applies.
 
 **Can I go from Personal to Studio later?** (alleen Gumroad) Yes. Email thijs@dortus.com with your order number and we send you a code to upgrade to Studio for the difference ($30).
