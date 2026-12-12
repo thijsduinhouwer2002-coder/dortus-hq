@@ -4,6 +4,19 @@ Voor elke regisseur-agent die een korte video (TikTok, Shorts, Reels) of een win
 Opdracht hoofdchat 12 dec, na "onze video's zijn slecht". De analyse van virale voorbeelden staat apart in
 `commercie/concurrentie/2026-12-12-video.md`; dit is het maakrecept. Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
+## Eerst lezen: eerlijke stand (12 dec, na spec A)
+**Een render haalt het niveau van de voorbeelden niet. Er is een echte print nodig.** Thijs besliste 12 dec: geen video's
+maken of plaatsen tot we zeker weten hoe het goed moet. Alles hieronder is onderzoek; niets is voor publicatie of de wachtrij.
+
+Wat de proeven lieten zien (GEZIEN, zelf bekeken naast T13 van Kady en Black Widow van SnapForge):
+1. **Het tafereel kan wel echt lijken.** Eiken bureau, groene snijmat met cm-raster, toetsenbord, kopje, mat PLA, zacht raamlicht, handcamera: los bekeken lijkt dat op een foto.
+2. **De figuur verraadt het.** Geen handen (in elke echte video poseert een hand de figuur, en een CG-hand mag niet), anime-gezicht als opgeplakte laag, facetten op de low-poly kleding, te schoon, en de figuur beweegt zelf of staat op één been zonder om te vallen. Naast T13 en Black Widow ziet het eruit als een nette render, niet als een video van een ding. **Volgens de lat van de hoofdchat is het dus niet af, en met renders alleen komt het daar niet.**
+3. **Ronde 3 (eerste proef) toonde kleding die de koper niet krijgt.** Pro 1.2.24 laat de VRoid-rok weg bij Make watertight (#979; gemeten met `sneeuwbal/kleding.py`: Bottoms 64 procent van de punten verder dan 1,2 mm van de delen). Een "rokband" uit de droomvideo-kern kleurde dijen en heup marine, zodat het leek alsof de rok er nog was. Dat was fout. De rokband staat nu standaard uit (`CJ_ROKBAND=1` alleen om te vergelijken). Zonder die band toont AvatarSample_D een blote heup met losse reststroken: **niet te tonen**. `proef-na.mp4` niet gebruiken.
+4. **Er is nu geen VRoid-figuur die we eerlijk kunnen tonen.** AvatarSample_D: rok weg. AvatarSample_E en F (CC0, jurk): Make watertight mislukt met de standaardinstellingen ("the copy came out much smaller than your model"), geen figuur (`bouw_e.log`, `bouw_f.log`). AvatarSample_D op 150 mm (de maat uit spec A): maar 3 gewrichten (ellebogen te dun, schouders en heupen "place it by hand"); op 300 mm zijn het er 9. Spec A is daarom op 300 mm gedaan.
+5. **Wat wel nodig is:** een echte print, gefilmd met handen, door een maker die het zelf printte ("printed by @maker", nooit "we printed"). Zie de rangorde in de concurrentie-analyse, optie a. Daarvoor moet de figuur wel kloppen: eerst een avatar waarvan Pro de kleding houdt (broek of dikke kleding), of de rok in Pro oplossen.
+
+Het recept hieronder blijft bruikbaar voor het tafereel (licht, lens, materiaal, montage) zodra er een figuur is die we mogen tonen, en voor stilstaande winkelbeelden met het label Render.
+
 ## Het recept in 10 regels
 1. Een figuur, geen avatar: vaste filamentkleuren per stof, nooit de anime-textuur van VRoid (die ziet eruit als een game).
 2. Mat PLA: ruwheid 0,36 tot 0,50, printlagen van 0,16 mm als bump in objectruimte, 0,6 mm doorschijn (subsurface).
@@ -22,7 +35,8 @@ Opdracht hoofdchat 12 dec, na "onze video's zijn slecht". De analyse van virale 
 | `commercie/filmpjes/recept/bouw_figuur.py` | Figure from rig van Pro (zip als argument) op AvatarSample_D, 300 mm, bewaart een .blend. `CJ_SUBDIV=1` maakt de kleding eerst glad (zie eerlijk oordeel: kost de nek). |
 | `commercie/filmpjes/recept/figuur_kern.py` | Delen, kleur per vlak, geverfde ogen, gewrichten en poses (overgenomen uit de droomvideo, zonder textuurblok). |
 | `commercie/filmpjes/recept/proef.py` | Het tafereel: materiaal, bureau, HDRI, licht, macrolens, handcamera, tijdlijn, render. |
-| `commercie/filmpjes/recept/monteer.py` | Montage: ondertitels, label Render, zoompunch, mp4. |
+| `commercie/filmpjes/recept/proef_a.py` | Spec A "Pose voor pose": eiken bureau, snijmat met cm-raster, toetsenbord (eigen vormen), kopje (Poly Haven tea_set_01), pennen, 50 mm f/4, handcamera 0,3 graad en 2 mm, elke 0,5 s een pose op 10 standen per seconde. `RX`/`RY` en `BEELDEN` voor één still (bijv. 1080x1350). |
+| `commercie/filmpjes/recept/monteer.py` | Montage: ondertitels, label Render, zoompunch, mp4. `SPEC=A`: tekst 88 px, label Render rechtsboven 44 px. |
 | `dortus-uitgaven/recept-video/` | Alles wat niet in de repo hoort: assets van Poly Haven, de .blend-bestanden, renders, proefbeelden. |
 
 Opnieuw maken (Git Bash, Windows):
@@ -125,7 +139,7 @@ Zie onder "Voor en na". Alle paden in `C:\Users\thijs\Projects\dortus-uitgaven\r
 
 ## Voor en na
 Paden (lokaal, `C:\Users\thijs\Projects\dortus-uitgaven\recept-video\`):
-- `proef-na.mp4`: het beste proefbeeld, 5,0 s, 1080 x 1920, 150 beelden (ronde 3, Pro 1.2.24, 9 gewrichten).
+- `proef-na.mp4` (NIET GEBRUIKEN: rokband toont een rok die niet in de delen zit, zie boven): proef van ronde 3, 5,0 s, 1080 x 1920, 150 beelden (ronde 3, Pro 1.2.24, 9 gewrichten).
 - `vergelijking-voor-na-echt.jpg`: voor (droom-1), na (deze proef), en twee echte productvideo's (SnapForge en Kady, alleen lokaal, niet van ons).
 - `voor-contactblad.jpg` en `na-contactblad.jpg`: contactbladen met hetzelfde ffmpeg-commando. `na-elk-5e.jpg`: elk vijfde beeld.
 - `ronde3/p0000.png` tot `p0149.png`: losse beelden; `proef-tafereel.blend`: het tafereel om verder te werken.
@@ -143,6 +157,13 @@ Eerlijk oordeel (zelf bekeken, naast de echte beelden):
 - Gladder maken van de kleding met `CJ_SUBDIV=1` vóór Figure from rig werkte voor de vorm, maar Pro 1.2.24 sloeg toen de nek over ("only a tiny ball fits here", 8 gewrichten, 9 delen; GEZIEN, `bouw_glad.log`). Iets voor de bouwers van de add-on.
 - Nog te doen in een volgende ronde: meetlint staat net buiten beeld (positie (-0,11, 0,09) verschuiven naar ±(-0,07, 0,12)); de tekst staat vlak boven het hoofd: kader iets ruimer (afstand ±1,3 m) zodat het hoofd lager staat.
 
+## Spec A "Pose voor pose" (12 dec, proef)
+- Beelden: `C:\Users\thijs\Projects\dortus-uitgaven\recept-video\spec_a\p0000.png` tot `p0044.png` (1,5 s; render gestopt omdat de figuur niet te tonen is, zie boven). Overzicht: `spec-a-3.jpg`.
+- Assets erbij (CC0, Poly Haven): `oak_veneer_01`, `tea_set_01` (alleen `cup_small_01`), `stationery_supplies`. Mok en toetsenbord staan niet bij Poly Haven: het toetsenbord is eigen (bak met 75 toetsen), de mok is een kopje.
+- Afwijkingen van de spec, met reden: figuur 30 cm in plaats van 15 cm (op 15 cm maakt Pro maar 3 gewrichten); f/4 in plaats van f/2,8 (op 0,65 m is f/2,8 maar ±1 cm scherp, de voeten vallen weg; echte telefoonvideo's zijn juist overal scherp).
+- Rendertijd: ±20 s per beeld (toetsenbord met afgeronde toetsen plus scherptediepte, en de machine deelde de GPU met andere agents). Voor 150 beelden ±50 min.
+- Oordeel: het tafereel klopt (raster geeft de schaal in elk beeld, kopje en toetsenbord lezen als echt). De figuur niet: blote heup met reststroken van de rok, een pose op één been zonder steun, geen hand. Niet af en niet te tonen.
+
 ## Keurlat voor de volgende regisseur (hard)
 Een video gaat niet naar de hoofdchat als één van deze nee-punten waar is:
 1. Nee: T-pose of A-pose in welk beeld dan ook (behalve bewust een "voor"-beeld van de avatar in het paneel).
@@ -156,4 +177,7 @@ Een video gaat niet naar de hoofdchat als één van deze nee-punten waar is:
 9. Nee: geen label Render, of tekst die zegt of laat denken dat wij printten of dat het klikt.
 10. Nee: AI-beeld, AI-stem die zich als mens voordoet, AI-persoon, of een hand die op een echt mens lijkt.
 11. Nee: gele of oranje gewrichtsvlakken. Wel: de kleur van het deel.
-12. Nee: niet zelf bekeken. Maak een contactblad (`ffmpeg -i f.mp4 -vf "fps=1.2,scale=270:-1,tile=7x2" -frames:v 1 blad.jpg`), leg het naast een echte productvideo uit de concurrentie-analyse en vraag: zou ik hier stoppen met scrollen? Twijfel is nee.
+12. Nee: kleding of delen in beeld die niet in de geëxporteerde delen zitten (controle: `producten/blender-gewrichten/sneeuwbal/kleding.py`), of een gekleurde band die ontbrekende kleding nadoet. Ook nee: een blote heup of reststroken waar kleding was.
+13. Nee: een pose die een echte figuur niet kan houden (op één been zonder steun, zwevend).
+14. Nee: een render die naast de bovenste rij echte video's (T13, Black Widow) als game oogt. Dan is er een echte print nodig, geen betere render.
+15. Nee: niet zelf bekeken. Maak een contactblad (`ffmpeg -i f.mp4 -vf "fps=1.2,scale=270:-1,tile=7x2" -frames:v 1 blad.jpg`), leg het naast een echte productvideo uit de concurrentie-analyse en vraag: zou ik hier stoppen met scrollen? Twijfel is nee.

@@ -121,15 +121,8 @@ for o in DECALS:   # geverfde ogen: matte acrylverf
         bs = ms.material.node_tree.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = 0.55
 for o in ORIG:
     o.hide_render = True; o.hide_viewport = True
-# glad: de figuur komt als losse vlakken (gesplitste hoekpunten) uit de bouw; voor de render aan elkaar lassen en
-# glad maken tot 35 graden, zodat kleding geen facetten toont maar de snijvlakken van de gewrichten scherp blijven
-for o in P.values():
-    wm = o.modifiers.new("las", "WELD"); wm.merge_threshold = 0.002
-    o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
-    for e in o.data.edges: pass
-    with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o], selected_editable_objects=[o]):
-        bpy.ops.object.shade_auto_smooth(angle=math.radians(float(os.environ.get("GLAD", "35"))))
-    o.data.update()
+# (Weld plus Smooth by Angle geprobeerd tegen de facetten op het vest: geen verschil, want de facetten zitten in de vorm
+# zelf. Weggehaald: een echte print heeft ze ook.)
 
 # ---------- 2. tafereel: houten bureau (Poly Haven wood_table_001), HDRI (Poly Haven), rekwisieten ----------
 for o in [o for o in sc.objects if o.type in ("LIGHT", "CAMERA")]:

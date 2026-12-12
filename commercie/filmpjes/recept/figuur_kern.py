@@ -110,9 +110,12 @@ def bouw_bvh(huid, alleen=None):
     return BVHTree.FromBMesh(bm), bm, uv, info
 ALLE = {}
 BV = [bouw_bvh(True), bouw_bvh(False), bouw_bvh(None, "Bottoms")]
-ROK_Z = (min(v.co.z for v in BV[2][1].verts), max(v.co.z for v in BV[2][1].verts))
+ROK_Z = (min(v.co.z for v in BV[2][1].verts), max(v.co.z for v in BV[2][1].verts)) if BV[2][1].verts else (0.0, 0.0)   # geen VRoid-rok: leeg
 log(f"rok z {ROK_Z}")
 ROK = np.array(srgb("#2B2E40"))
+# Rokband (droomvideo) kleurt dijen en heup als rok. Pro laat de VRoid-rok weg bij Make watertight (#979), dus die band
+# toont kleding die niet in de delen zit. Recept: standaard UIT (CJ_ROKBAND=1 alleen voor vergelijken).
+MET_ROK = bool(os.environ.get("CJ_ROKBAND"))
 ROK_Z = (ROK_Z[0], min(ROK_Z[1], 178.0))
 MAT_NAAM = [""]
 def monster(k, loc, idx):
@@ -139,13 +142,13 @@ for naam, o in P.items():
     kl = []; nm = {}
     for poly in me.polygons:
         c = mw @ poly.center
-        if naam in ("torso", "left thigh", "right thigh") and ROK_Z[0] - 1 <= c.z <= ROK_Z[1]:
+        if MET_ROK and naam in ("torso", "left thigh", "right thigh") and ROK_Z[0] - 1 <= c.z <= ROK_Z[1]:
             kl.append(ROK); continue
         if poly.material_index != 0:
             kl.append(None); continue
         r_h = BV[0][0].find_nearest(c); r_o = BV[1][0].find_nearest(c)
         kand = []
-        if naam in ("torso", "left thigh", "right thigh") and ROK_Z[0] - 1 <= c.z <= ROK_Z[1]:
+        if MET_ROK and naam in ("torso", "left thigh", "right thigh") and ROK_Z[0] - 1 <= c.z <= ROK_Z[1]:
             kl.append(ROK); continue
         marge = 4.0 if (r_o[2] is not None and 'Bottoms' in BV[1][3][BV[1][1].faces[r_o[2]].material_index][0]) else 1.2
         if r_o[2] is not None and (r_h[2] is None or r_o[3] <= r_h[3] + marge):
@@ -236,11 +239,11 @@ for o in P.values():
 
 # ---------- ogen als opgeplakte laag (zoals geverfde ogen op een figuur) op de kop ----------
 DECALS = []
-fo = bpy.data.objects["ORIG_Face"]
+fo = bpy.data.objects.get("ORIG_Face")   # alleen VRoid heeft een los gezicht; anders geen opgeplakte ogen
 VOLGORDE = {"EyeWhite": 0.05, "EyeIris": 0.10, "EyeExtra": 0.12, "EyeHighlight": 0.16, "FaceBrow": 0.14,
             "FaceEyeline": 0.20, "FaceEyelash": 0.22}
-me_f = fo.evaluated_get(dg).to_mesh().copy()
-for mi, mat in enumerate(fo.data.materials):
+me_f = fo.evaluated_get(dg).to_mesh().copy() if fo else None
+for mi, mat in enumerate(fo.data.materials if fo else []):
     sleutel = next((k for k in VOLGORDE if mat and k in mat.name), None)
     if not sleutel:
         continue

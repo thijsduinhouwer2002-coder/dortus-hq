@@ -13,17 +13,22 @@ FONT = os.path.join(HIER, "..", "regisseur-31", "fonts", "Poppins-ExtraBold.ttf"
 W, H, FPS = 1080, 1920, 30
 VEILIG = (120, 240, W - 160, H - 660)          # links, boven, rechts, onder
 # (van, tot, tekst) in seconden; de wissel van de pose valt op 2,3 tot 2,9 s
-TEKST = [(0.0, 2.3, "Your avatar.\nOn your desk."), (2.5, 5.0, "Now it can\nwave back.")]
-PUNCH = (2.3, 0.25, 0.05)                      # start, duur, extra zoom
+SPEC = os.environ.get("SPEC", "")
+if SPEC == "A":   # spec A "Pose voor pose": tekst ±90 px midden-boven, label Render rechtsboven minstens 40 px
+    TEKST = [(0.0, 2.5, "Your VRoid avatar."), (2.5, 5.0, "Pose for pose.")]
+    PUNCH = (2.5, 0.2, 0.04)
+else:
+    TEKST = [(0.0, 2.3, "Your avatar.\nOn your desk."), (2.5, 5.0, "Now it can\nwave back.")]
+    PUNCH = (2.3, 0.25, 0.05)                      # start, duur, extra zoom
 
-f_groot = ImageFont.truetype(FONT, 78)
-f_label = ImageFont.truetype(FONT, 26)
+f_groot = ImageFont.truetype(FONT, 88 if SPEC == "A" else 78)
+f_label = ImageFont.truetype(FONT, 44 if SPEC == "A" else 26)
 
 def tekstlaag(t):
     laag = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(laag)
     for a, b, s in TEKST:
         if not (a <= t < b): continue
-        y = VEILIG[1] + 40
+        y = VEILIG[1] + (80 if SPEC == "A" else 40)
         for regel in s.split("\n"):
             l, tp, r, bt = d.textbbox((0, 0), regel, font=f_groot, stroke_width=8)
             x = (W - (r - l)) // 2 - l
@@ -32,7 +37,7 @@ def tekstlaag(t):
             y += (bt - tp) + 14
     # label Render: klein, linksonder boven de onderste band, altijd
     l, tp, r, bt = d.textbbox((0, 0), "Render", font=f_label)
-    x0, y0 = VEILIG[0], VEILIG[3] - 60
+    x0, y0 = (VEILIG[2] - (r - l), VEILIG[1]) if SPEC == "A" else (VEILIG[0], VEILIG[3] - 60)
     d.rounded_rectangle((x0 - 12, y0 - 8, x0 + (r - l) + 12, y0 + (bt - tp) + 10), 10, fill=(0, 0, 0, 120))
     d.text((x0 - l, y0 - tp), "Render", font=f_label, fill=(255, 255, 255, 235))
     return laag
