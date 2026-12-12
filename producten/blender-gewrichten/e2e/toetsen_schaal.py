@@ -13,11 +13,16 @@ def blok(naam, maat):
     return figuren._object(naam, bm)
 
 
-def ronde(label, scene_fn, maat_eenheden, verwacht_schaal, verwacht_mm):
+def ronde(label, scene_fn, maat_eenheden, verwacht_schaal, verwacht_mm, rig=False):
     schaal = addon("schaal")
     scene_fn()
     sc = bpy.context.scene
     ob = blok(f"blok_{label}", maat_eenheden)
+    arm = None
+    if rig:  # mesh aan een armature (als ouder), zoals een FBX-figuur
+        arm = bpy.data.objects.new(f"rig_{label}", bpy.data.armatures.new(f"rig_{label}"))
+        sc.collection.objects.link(arm)
+        ob.parent = arm
     figuren.maak_actief(ob)
     bpy.context.view_layer.update()
     voor = schaal.maat_mm(ob, sc)
@@ -33,6 +38,10 @@ def ronde(label, scene_fn, maat_eenheden, verwacht_schaal, verwacht_mm):
     stap(f"schaal {label}: figuur zelf niet veranderd", abs(max(ob.dimensions) - maat_eenheden) < 1e-6 * maat_eenheden)  # float32
     stap(f"schaal {label}: geen waarschuwing meer", not schaal.buiten_bereik(ob, sc))
     weg([ob])
+    if arm is not None:
+        data = arm.data
+        bpy.data.objects.remove(arm)
+        bpy.data.armatures.remove(data)
 
 
 def alles():
@@ -46,6 +55,10 @@ def alles():
     # 16,5 eenheden in de meterscene: mm gaat voor als die binnen 5 tot 500 mm valt, dus 16,5 mm (keuring 9 dec, moet 1:
     # #1182 maakte er cm van, 165 mm, en dan werd elke STL in mm van 5 tot 50 mm 10 keer te groot).
     ronde("cm-model in meterscene", figuren.meter_scene, 16.5, 0.001, 16.5)
+    # 0.1.10 (R12, 12 dec, MakeHuman-FBX van een koper, 17,48 m hoog in Blender): een mesh aan een rig is een figuur, dus
+    # de grootste maat (174,8 mm) en niet mm (17,5 mm, waarop elk gewricht "Too thin" gaf). Zonder rig blijft mm voorgaan.
+    ronde("figuur 17,48 m aan rig", figuren.meter_scene, 17.48, 0.01, 174.8, rig=True)
+    ronde("mens 1,65 m aan rig", figuren.meter_scene, 1.65, 0.1, 165.0, rig=True)
     # Keuring 9 dec, moet 1: een STL in mm van 32 mm in de meterscene blijft 32 mm (met #1182 werd het 320 mm).
     ronde("STL 32 mm in meterscene", figuren.meter_scene, 32.0, 0.001, 32.0)
     # Te klein figuur: bij Too thin ook de maat noemen; een gewoon figuur krijgt die zin niet.

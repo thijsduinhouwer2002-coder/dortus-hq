@@ -33,17 +33,32 @@ def buiten_bereik(ob, scene):
     return maat > 0 and (maat < MIN_MM or maat > MAX_MM)
 
 
+def met_rig(ob):
+    """Hangt de mesh aan een armature (Armature-modifier met object, of een armature als ouder)? Dan is het een figuur,
+    geen losse STL in mm."""
+    if any(m.type == "ARMATURE" and m.object is not None for m in ob.modifiers):
+        return True
+    p = ob.parent
+    while p is not None:
+        if p.type == "ARMATURE":
+            return True
+        p = p.parent
+    return False
+
+
 def beste_keuze(ob):
     """De eenheidschaal voor Convert to mm, of None. Valt 1 eenheid = 1 mm binnen 5 tot 500 mm, dan mm (een STL in mm
     in een scene in meters, ook van 5 tot 50 mm); anders de grootste maat binnen 5 tot 500 mm (#1182, Mixamo 1,65 m
-    wordt 165 mm). Keuring 9 dec, moet 1: zonder die voorrang werd een STL van 32 mm cm, dus 320 mm."""
+    wordt 165 mm). Keuring 9 dec, moet 1: zonder die voorrang werd een STL van 32 mm cm, dus 320 mm.
+    0.1.10 (R12, MakeHuman-FBX van een koper, 12 dec): die staat in Blender 17,48 m hoog (rig schaal 0,1); mm maakte er
+    17,5 mm van en elk gewricht werd "Too thin". Een mesh aan een rig is een figuur: dan wint de grootste maat (174,8 mm)."""
     eenheden = max(ob.dimensions)
     goed = [(eenheden * schaal * 1000.0, schaal, eenheid) for schaal, eenheid in KEUZES
             if MIN_MM <= eenheden * schaal * 1000.0 <= MAX_MM]
     if not goed:
         return None
     mm = next((g for g in goed if g[1] == 0.001), None)
-    if mm is not None:
+    if mm is not None and not met_rig(ob):
         return mm[1], mm[2]
     _, schaal, eenheid = max(goed)
     return schaal, eenheid

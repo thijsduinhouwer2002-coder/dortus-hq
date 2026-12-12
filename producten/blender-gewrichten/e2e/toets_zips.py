@@ -105,11 +105,14 @@ for n in namen:
 # Opnieuw 11 dec (kapitein Click Joints, kopersreis): exporteer.py (melding tijdelijke map als de .blend nog niet bewaard is,
 # keuring/2026-12-11-kopersreis.md), een_lid.py (vlag HEEL_VLAK voor de nek, hier altijd uit) en gewricht.py (meld/STIL,
 # hier altijd uit; HEEL_VLAK gelezen), keuring/2026-12-11-pro-1224.md. Het gratis gedrag verandert alleen in de exportmelding.
+# Opnieuw 13 dec (kapitein Click Joints, R12): gratis 0.1.10 = 0.1.9 plus schaal.py (Convert to mm: een mesh aan een rig
+# kiest de grootste maat, MakeHuman-FBX van 17,48 m wordt 174,8 mm in plaats van 17,5 mm) en manifest 0.1.10. Keuring
+# keuring/2026-12-13-gratis-0110.md. Nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "bf8a7ea8a91dcb5e5858d5a730438730592d9e1f83904c74a331dde576e87f33",
+    "blender_manifest.toml": "b4ea43876c9d1ba54ff7e08584482a063b25c76e581c9543bd7c1968021c674d",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
@@ -122,7 +125,7 @@ GEKEURD = {
     "meld.py": "3712dd350126c561f51fe1539d85c2876410c55ffe6bd6bd9ced371c60b7a330",
     "paneel.py": "b5f58a4f6ab66efe98bcc597f83151ce08dad9cececf079434b653c9583392da",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
-    "schaal.py": "cb7fc96052343d360dffcd5b864d25620068d85316547eef5c88047efc0a576b",
+    "schaal.py": "646124d04f8b043d02e27f1b3084c6ee8f204e5e785823d7a31d1e002613cdbe",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "5517142f7f3572a9805f34abfb23fc45e983f684338831e8d896a3112ff29bd7",
