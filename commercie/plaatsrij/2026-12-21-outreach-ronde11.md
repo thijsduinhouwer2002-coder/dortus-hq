@@ -1,4 +1,4 @@
-STATUS: TE KEUREN, NIET GEKEURD (keurder 12 dec: akkoord nee, zie keuring-2026-12-21-outreach-ronde11.md). Moet 1 en 2 verwerkt: mail 8 (18+ in de winkel) en mail 7 (alleen BOOTH-bericht, verboden door de BOOTH-voorwaarden) zijn eruit. Moet 3 staat open: aanvullen tot 8 lukte niet, een extra zoekronde vond geen Japanse maker met open adres of formulier zonder captcha. Wat over is: 6 makers (4 Engelstalig of Nederlands, 2 Japans); de keurder vond mail 1 tot 6 elk in orde, alleen met kan-punten (verwerkt). Hoofdchat beslist: deze 6 los versturen, of wachten op aanvulling. Niets verstuurd.
+STATUS: GEKEURD (nakeuring 12 dec, zie keuring-2026-12-21-outreach-ronde11.md; 6 makers)
 
 # Click Joints: outreach ronde 11, eigen personages als figuur
 

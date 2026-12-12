@@ -72,3 +72,32 @@ Alles met curl op 12 dec rond 04:30 NL: YouTube-kijkpagina's (ytInitialPlayerRes
 6. Mail 6: "フィギュア化された記事" wordt "フィギュア化の記事", want de printerfabrikant printte (A7).
 7. Kaart: weergaven mail 1 naar de stand van de dag van versturen, of "±18,8K".
 8. Tip voor een volgende ronde (CGWORLD, 8 dec 2026): "Blenderと3Dプリンターでグッズを生み出し ... イラストレーター夫婦Zappyさん・つぴーさん" lijkt precies de doelgroep; eerst grep en 18+ nalopen.
+
+## Nakeuring (hoofdchat 12 dec)
+Aparte keurder, za 12 dec 2026, enige nakeuring. Wat ik keurde: de kaart zoals hij nu is (6 makers). Besluit hoofdchat: 6 goede makers gaan voor 8 met zwakke opvullers, dus moet 3 vervalt als eis; BOOTH-berichten mogen niet (besluiten.md, 12 dec 04:46).
+Akkoord: **ja.**
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | Moet 1 en 2 verwerkt: mail 7 (HathorDolls) en mail 8 (たなか屋さん。) staan niet meer in de kaart en niet meer in het adressenbestand; beide staan bij Afgevallen, met de les "ALLE items van de winkel nalopen". Geen enkele maker loopt via een BOOTH-bericht: 1 tot 5 mail, 6 een Formrun-formulier. | feit | hoog |
+| N2 | Steekproef curl 12 dec, per maker. 1: YouTube "turning my oc into an art toy", Gretlusky, 4 dec 2026, 18.838 weergaven, familySafe; beschrijving noemt resin, Saturn en markers; "Wayfinder" en "DC" staan op gretlusky.bio; het collab-adres uit het adressenbestand staat op die linkpagina. 2: "7 Years in the Making, Almost Ready \| Devlog #17", 4 dec, 811 weergaven, "Kickstarter is coming soon" letterlijk; nethertreegames.com: "one-person studio from the Netherlands", "Hi, I'm Timo"; Steam 2414450 required_age 0, geen descriptors, geen AI-melding, support-adres gelijk aan het adressenbestand. 3: "Dev Log 111: Animating Eliana - Part 4", 1 dec, 9 weergaven; RSS-feed: "not made with AI--all art and code is made by our human team"; Steam 4076910 "Safridor: Aurora's Bridge", age 0, geen descriptors, geen AI-melding, support-adres gelijk. 4: "Hand-Fitting Every Weapon - Bribe The Brave Devlog", 5 dec, 7 weergaven, Bladedancer en "Death Knight's scythe" in de hoofdstukken; Steam 5292030 AI-melding "created with the assistance of generative AI tools, then manually and AI assisted cleaned, rigged", age 0, support-adres gelijk. 5: BOOTH 8532676 (23 jun 2026, ¥6.000, 6 wishlists, is_adult false) en 9116906 (8 nov 2026, ¥1.100, is_adult false), winkel vtuberfigure; toymedia.jp heeft 弊社連絡先 en het adres uit het adressenbestand. 6: CGWORLD-artikel noemt Undone Kittens en imiut; tenju.jp heeft Formrun, geen reCAPTCHA, hCaptcha of Turnstile in de HTML. | feit | hoog |
+| N3 | 18+ bij mail 6, eerst alleen DERDEN (40 van 63): nu alle 63 items van winkel yoyogi-mori via item-json nagelopen (BOOTH-zoekpagina, 177 treffers, 63 van deze winkel): 0 met is_adult true. Daarmee GEZIEN. Mail 2, 3, 4: Steam age 0 zonder descriptors (GEZIEN). Mail 1 en 5 zoals in de eerste keuring (A1, A6). | feit | hoog |
+| N4 | Niemand al benaderd: grep -ri op 34 termen (namen, handles, spelnamen, Steam-id's, BOOTH-subdomein en item-id's, video-id's, 森山, そむにうむ, 典樹, tenju, yoyogi, undone kittens, imiut) en op de 5 adressen en hun domeinen, in commercie/geplaatst.md, commercie/plaatsrij/, commercie/outreach/ en dortus-uitgaven/outreach/ (zonder de ronde-11-bestanden): overal 0. | feit | hoog |
+| N5 | Eerlijkheid: geen "we printed", niets over klikken, geen v1.3 (pin, dubbele knie of elleboog, graden, snede, elastiek, wisselgezichten), "places the joints and hinges for you" / "入れてくれる" zonder all of every, tweearmig en tweebenig, "about 20 cm" / "20cm前後以上" in alle 6. AI alleen genoemd bij 5 (verkopen zelf een AI-gids); niet bij 1, 2, 3 (tegen AI), 4 en 6. Cijfers in de kaart met GEZIEN, DERDEN of GOK. | feit | hoog |
+| N6 | Reply-first: geen link, geen prijs, geen utm in een mailtekst (grep op de >-regels: 0). Geen mailadres in de kaart (0), check.py "Controle openbare repo: OK". Geen gedachtestreepjes (U+2014 en U+2013: 0). Engels, Nederlands en Japans netjes; kan 2, 3, 4 en 6 uit de eerste keuring zijn verwerkt (Hoi Timo, 28 dec, "following your devlogs", "フィギュア化の記事"). | feit | hoog |
+| N7 | Telling: ma 21 dec 4 mails, di 22 dec formulier plus hooguit 5 herinneringen, mail 2 op ma 28 dec; herinneringen 26 en 27 dec onder 20. Klopt; geen BOOTH-herinneringen. | feit | hoog |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Op het niveau van de beste? | 8 | Zes echte haken op het niveau van de gekeurde rondes 8 en 10; de twee probleemgevallen zijn eruit. |
+| Zou ik antwoorden? | 8 | Als Gretel, Timo, Natalia of TOYMEDIA: ja, het gaat over mijn eigen werk. Mail 4 blijft de zwakste. |
+| Zou Thijs er trots op zijn? | 8 | Geen 18+-winkel en geen risico voor dortus.booth.pm meer. |
+
+### Moet (blokkeert akkoord)
+Geen.
+
+### Kan (mag later)
+1. Mail 1: "Lovely result." mag nog weg (kan 1 van de eerste keuring, niet verwerkt; geen blokkade).
+2. Mail 4 blijft de zwakste; vindt de hoofdchat later een betere vervanger, dan mag die erin.
+3. Kaart: de weergaven van mail 1 bij versturen opnieuw lezen (nu 18.838).
