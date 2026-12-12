@@ -1,4 +1,4 @@
-STATUS: KLAAR VOOR NAKEURING (kapitein Click Joints, 12 dec 2026; keuring in commercie/antwoorden/keuring-2026-12-12-sneeuwbal.md)
+STATUS: OFFLINE en NIET VERSTUREN (hoofdchat 12 dec: beeld niet goed genoeg; rok weg in de STL's, taak R9). Site-blokken teruggedraaid (dortus-site 4f8323a).
 
 # Sneeuwbal: "jouw personage als figuur" (aanbod, 12 dec 2026)
 

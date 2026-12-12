@@ -26,6 +26,7 @@ D = {"__name__": "pro_demo", "__file__": _DEMO}
 exec(compile(open(_DEMO, encoding="utf-8").read().replace("\nmain()\n", "\n"), _DEMO, "exec"), D)
 UITSLAG, log = D["UITSLAG"], D["log"]
 sys.path.insert(0, HIER)
+import kleding  # noqa: E402
 import kleur_over  # noqa: E402
 
 BREED, HOOG = 1080, 1350
@@ -272,15 +273,24 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(uit, "figuur.blend"))
     UITSLAG["pro_versie"] = pro_versie(zip_pad)
     log(f"Click Joints Pro {UITSLAG['pro_versie']}")
+    # kledingcontrole vóór de pose: de delen staan dan nog op de plek van het oude mesh
+    bron_ob = kleur_over.zoek_bron(delen)
+    weg = kleding.ontbrekend(bron_ob, delen, bpy.context.evaluated_depsgraph_get()) if bron_ob is not None else []
+    UITSLAG["kleding_weg"] = weg
     UITSLAG["gekleurde_punten"] = kleur_over.kleur_delen(delen)
     log(f"kleur van het personage op {UITSLAG['gekleurde_punten']} punten")
     UITSLAG["pose_graden"] = poseer(delen)
     cam, midden = opstelling(delen, rig, UITSLAG["gekleurde_punten"] > 0)
     deelbaar = len(UITSLAG["gewrichten"]) >= MIN_GEWRICHTEN
-    naam = "figuur-1080x1350.png" if deelbaar else "alleen-intern-niet-sturen.png"
     if not deelbaar:
         log(f"GEEN DEELBEELD: {len(UITSLAG['gewrichten'])} gewrichten geplaatst, minder dan {MIN_GEWRICHTEN}. "
             "Stuur alleen het eerlijke lijstje (overgeslagen.txt); het beeld is om zelf te kijken.")
+    if weg:
+        deelbaar = False
+        log("GEEN DEELBEELD: kleding ontbreekt in de delen (ook in de STL's): "
+            + ", ".join(f"{n} ({int(v * 100)}% weg)" for n, v, _s in weg)
+            + ". Nooit sturen: het figuur is naakter dan de klant het maakte.")
+    naam = "figuur-1080x1350.png" if deelbaar else "alleen-intern-niet-sturen.png"
     beeld(os.path.join(uit, naam))
     if not deelbaar:
         UITSLAG["deelbaar"] = False

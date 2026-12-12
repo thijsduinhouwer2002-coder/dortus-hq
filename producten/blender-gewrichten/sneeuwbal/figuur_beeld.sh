@@ -17,7 +17,8 @@ BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSI
   2>&1 | tee "$uit/beeld.log" | grep --line-buffered "\[cj-demo\]\|Error\|Traceback" || true
 cat "$uit/overgeslagen.txt" 2>/dev/null || true
 if grep -q "\[cj-demo\] GEEN DEELBEELD" "$uit/beeld.log"; then
-  echo "GEEN DEELBEELD: te weinig gewrichten; stuur alleen het lijstje hierboven (beeld $uit/alleen-intern-niet-sturen.png is om zelf te kijken)"
+  grep -a "\[cj-demo\] GEEN DEELBEELD" "$uit/beeld.log" | sed 's/^\[cj-demo\] //'
+  echo "Het beeld $uit/alleen-intern-niet-sturen.png is alleen om zelf te kijken."
   exit 3
 fi
 grep -q "\[cj-demo\] KLAAR" "$uit/beeld.log" || { echo "MISLUKT: zie $uit/beeld.log"; exit 1; }
