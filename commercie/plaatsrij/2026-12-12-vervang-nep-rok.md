@@ -54,3 +54,6 @@ Kapitein mat: gratis 0.1.9 verliest de rok bij Make watertight. Vervangers met g
 - Gumroad-video t8ie1vjj en de gewrichten-varianten: weghalen door de hoofdchat (geen vervanger).
 - Metricool-concepten 13 t/m 17 dec en de geplaatste TikTok 464376919, YouTube B2oYTvPmOfU, 3MZVuNhh-FA, aSZYpGMjmio, 1BLOss691Z8: video's, geen vervanger (Thijs); beslissing hoofdchat.
 - Let op (geen nep-rok, wel verouderd): media/results/vroid-* en avatar og-2026-12 tonen de delen van Pro 1.2.21 zonder rok. Dat was toen eerlijk; sinds 1.2.25 houdt Pro de rok. Kan later vervangen worden door een render van de delen uit 1.2.25.
+
+## VRoid-testrenders en og-beelden uit 1.2.25 (LIVE 12 dec, dortus-site 7697b85, zelf gezet)
+click-joints/media/results/vroid-{front,exploded,joints}.jpg opnieuw met pro_demo.sh en Pro 1.2.25 (rok blijft, KLEDING OK); avatar/og-2026-12.jpg (ook home) en ja/avatar/og-2026-12.jpg met de nieuwe render en "1.2.25", og-URL met ?v=1225. Teksten op 13 pagina's: 1.2.25 / Blender 5.3.0, "skirt was lost" weg, heupen 0 tot 56 links en 0 tot 60 rechts; Mixamo-testfiguur blijft 1.2.21. Keuring: `keuring-2026-12-12-vroid-results-1225.md` (Daan ja). curl: alle 5 beelden gelijk aan lokaal. avatar/og.jpg en avatar/figuren.jpg worden nergens meer gebruikt (geen html verwijst ernaar).

@@ -119,3 +119,4 @@ Ouder werk: berichten/archief/hoofdchat-9-t-m-10-dec-2026.md (9 en 10 dec), beri
 - 12 dec 21:05 conc-mail-betaling: maatzin 250 mm: plakkaart commercie/plaatsrij/2026-12-12-maat-250.md (winkels plus GitHub-README), outreach ronde 14 tot 20 aangepast, site had niets; ronde 7 tot 13 nog 20 cm (ronde 7 gaat 13 dec 15:07); gekeurd door keurder met nakeuring
 - 12-12 21:08 recept-video: gratis-winkelbeelden met label Made with Pro klaar om te plaatsen: commercie/filmpjes/recept/vervang/gratis-pro/, blinde tests GESLAAGD, gekeurd door Daan (ja als eerlijkheidsfix)
 - 12 dec 21:09 conc-mail-betaling: outreach ronde 7 tot 13 maat 25 cm (niet verstuurde mails; ronde 8 mail 1 tot 5 ongemoeid), gekeurd door keurder (commercie/plaatsrij/keuring-2026-12-12-maat-250-rondes7-13.md)
+- 12-12 21:22 recept-video: VRoid-testrenders en og-beelden (home, /avatar/, /ja/avatar/) live uit Pro 1.2.25 met rok, 13 pagina's tekst bijgewerkt (site 7697b85), gekeurd door Daan
