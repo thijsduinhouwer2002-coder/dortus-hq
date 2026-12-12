@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder-agent, keuring plus nakeuring 10 dec 2026, keuring-2026-12-10-vindbaar-winkels.md)
+STATUS: GEPLAATST 12 dec door hoofdchat (Updated successfully, curl GEZIEN). Was: GEKEURD (aparte keurder-agent, keuring plus nakeuring 10 dec 2026, keuring-2026-12-10-vindbaar-winkels.md)
 
 # Vindbaar extensions.blender.org: gratis Click Joints (do 10 dec 2026, vindbaarheids-agent)
 
