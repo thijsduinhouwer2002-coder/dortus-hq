@@ -1056,6 +1056,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if kopie is None:
                 self.report({"ERROR"}, f"Could not join {samen} into one watertight mesh: " + fout_tekst(fout))
                 return {"CANCELLED"}
+            samen = delen_tekst(mee, buiten)  # R10 (1.2.26, keuring M2): pas nu weet de tekst welke dubbele mesh wegbleef
             gekozen = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
             if kopie["cj_voxel"] > gekozen * 1.001:  # groot model: grotere voxel tegen geheugen vol (veilige_voxel)
                 samen += f", voxel {kopie['cj_voxel'] / eenheid_per_mm(context.scene):.2f} mm for this large model"
@@ -1071,7 +1072,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         # kopie komt uit Make watertight of uit de samenvoeging hierboven; beide houden het aantal bij.
         from . import dun  # R9 (12 dec): wat er met dunne kleding (rok, cape) gebeurde; mesh is na de sneden weg
         kleding_bron = {k: mesh.get(k, 0) for k in ("cj_vellen_dik", "cj_vellen_weg", "cj_vel_dikte_mm")}
-        kleding_bron["cj_dubbel"] = list(mesh.get("cj_dubbel", None) or [])  # R10 (1.2.26)
+        # R10 (1.2.26): de dubbele meshes; staan ze al in samen (samengevoegd in deze run), dan niet nog eens
+        kleding_bron["cj_dubbel"] = [] if "duplicate mesh" in samen else list(mesh.get("cj_dubbel", None) or [])
         snippers = snipper_tekst(int(mesh.get("cj_snippers_weg", 0)), kleding_dik=bool(kleding_bron["cj_vellen_dik"]))
         # Scharnieren eerst (ellebogen, knieën, enkels), dan de kogels: het bereik uit de rig zit in de scharnieren.
         # Liggen een schouder en een elleboog te dicht bij elkaar, dan valt zo de kogel af en niet het bereik

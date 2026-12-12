@@ -5,11 +5,10 @@ stand (toets_zips.py). Pro zet `gesloten.dicht_gaten` bij het registreren op `di
 dicht_mesh zoeken die naam pas bij het aanroepen op, dus Make watertight en Figure from rig in Pro naaien eerst.
 """
 import bmesh
-import bpy
 import numpy as np
 
 from .. import gesloten as _g
-from . import dun
+from . import dubbel, dun
 
 _oud = [None]
 _oud_kopie = [None]
@@ -295,46 +294,6 @@ def zonder_snippers(me):
     return len(weg)
 
 
-def vorm_sleutel(context, ob):
-    """Wat een mesh zoals je hem ziet (modifiers en pose, in de wereld) kenmerkt: aantal punten, doos en zwaartepunt,
-    afgerond op 0,001% van de grootte. Twee meshes met dezelfde sleutel liggen met dezelfde vorm op dezelfde plek."""
-    from ..uit_elkaar import echte_matrix
-    dg = context.evaluated_depsgraph_get()
-    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
-    try:
-        n = len(me.vertices)
-        if n == 0:
-            return None
-        co = np.empty(n * 3)
-        me.vertices.foreach_get("co", co)
-    finally:
-        bpy.data.meshes.remove(me)
-    m = np.array(echte_matrix(ob))
-    co = co.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
-    lo, hi = co.min(axis=0), co.max(axis=0)
-    stap = max(float((hi - lo).max()), 1e-9) * 1e-5
-    return (n,) + tuple(int(round(x / stap)) for x in np.concatenate([lo, hi, co.mean(axis=0)]))
-
-
-def dubbel_weg(context, delen):
-    """(houden, dubbel): delen zonder de meshes die precies dezelfde vorm op dezelfde plek hebben als een eerder deel.
-
-    R10 (1.2.26, vondst recept-video 12 dec, GEZIEN op AvatarSample_D, Pro 1.2.25): een kopie van de avatar op dezelfde
-    rig (zichtbaar) gaat met Make watertight mee (gesloten.figuur_delen). Dan liggen de rokpanelen dubbel op elkaar,
-    vrije_vellen_weg ziet ze niet meer als vrij vel, er kwam geen dikte (0 vellen, 374 snippers weg) en de rok viel
-    weg: 37% van de rokpunten binnen 1,2 mm, zonder de kopie 62%. Een dubbele mesh voegt niets toe aan de vorm."""
-    houden, dubbel, gezien = [], [], set()
-    for o in delen:
-        k = vorm_sleutel(context, o)
-        if k is not None and k in gezien and houden:
-            dubbel.append(o.name)
-            continue
-        if k is not None:
-            gezien.add(k)
-        houden.append(o)
-    return houden, dubbel
-
-
 def dichte_kopie(context, delen, voxel, naam):
     """Vervangt `gesloten.dichte_kopie`: dezelfde kopie, daarna zonder snippers (zie SNIPPER_DEEL).
 
@@ -346,11 +305,11 @@ def dichte_kopie(context, delen, voxel, naam):
     from ..eigenschappen import eenheid_per_mm
     schaal_obj = max(abs(x) for x in echte_matrix(delen[0]).to_scale()) or 1.0  # zoals gesloten.dichte_kopie
     dun.begin(voxel / schaal_obj)
-    delen, dubbel = dubbel_weg(context, delen) if len(delen) > 1 else (delen, [])
+    delen, overgeslagen = dubbel.dubbel_weg(context, delen) if len(delen) > 1 else (delen, [])
     kopie, fout = _oud_kopie[0](context, delen, voxel, naam)
-    _dubbel[:] = dubbel if kopie is not None else []
+    dubbel.zet(overgeslagen if kopie is not None else [])  # R10: alleen voor de melding direct hierna
     if kopie is not None:
-        kopie["cj_dubbel"] = dubbel
+        kopie["cj_dubbel"] = overgeslagen
         kopie["cj_snippers_weg"] = zonder_snippers(kopie.data)
         kopie["cj_vlakken"] = len(kopie.data.polygons)
         kopie["cj_vellen_dik"], kopie["cj_vellen_weg"] = dun.STAND["dik"], dun.STAND["weg"]
@@ -358,26 +317,8 @@ def dichte_kopie(context, delen, voxel, naam):
     return kopie, fout
 
 
-_dubbel = []  # namen uit de laatste dichte_kopie, voor delen_tekst
-_oud_tekst = [None]
-
-
-def delen_tekst(mee, buiten):
-    """Vervangt `gesloten.delen_tekst` (R10): de melding van Make watertight telt de overgeslagen dubbele meshes niet
-    mee en zegt dat ze zijn overgeslagen. Alleen als precies die meshes in mee staan (anders oude stand)."""
-    namen = {o.name for o in mee}
-    d = [n for n in _dubbel if n in namen]
-    if not d or len(d) != len(_dubbel):
-        return _oud_tekst[0](mee, buiten)
-    t = _oud_tekst[0]([o for o in mee if o.name not in d], buiten)
-    deel = f"{len(d)} duplicate mesh{'es' if len(d) > 1 else ''} skipped"
-    return f"{t}, {deel}" if t else f"{mee[0].name}, {deel}"
-
-
 def register():
-    if _oud_tekst[0] is None:
-        _oud_tekst[0] = _g.delen_tekst
-        _g.delen_tekst = delen_tekst
+    dubbel.register()
     if _oud[0] is None:
         _oud[0] = _g.dicht_gaten
         _g.dicht_gaten = dicht_gaten
@@ -387,11 +328,7 @@ def register():
 
 
 def unregister():
-    if _oud_tekst[0] is not None:
-        if _g.delen_tekst is delen_tekst:
-            _g.delen_tekst = _oud_tekst[0]
-        _oud_tekst[0] = None
-    _dubbel.clear()
+    dubbel.unregister()
     if _oud[0] is not None:
         if _g.dicht_gaten is dicht_gaten:
             _g.dicht_gaten = _oud[0]

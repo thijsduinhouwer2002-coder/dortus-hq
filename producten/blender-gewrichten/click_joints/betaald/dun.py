@@ -92,8 +92,9 @@ def dubbel_tekst(ob):
     namen = list(ob.get("cj_dubbel", None) or [])
     if not namen:
         return ""
+    from .dubbel import lijst
     return (f"Skipped {len(namen)} duplicate mesh{'es' if len(namen) > 1 else ''} (same shape in the same place: "
-            f"{', '.join(namen[:3])}{' ...' if len(namen) > 3 else ''})")
+            f"{lijst(namen)})")
 
 
 def tekst(ob, overgeslagen=()):

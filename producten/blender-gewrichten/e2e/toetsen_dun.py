@@ -13,7 +13,7 @@ Eisen (zonder VRM, een paar seconden):
 (e) een klein los vel (2 mm, zoals de stukjes achter in de nek van D) gaat ook bij Add thickness weg: met dikte sloeg
     Figure from rig op D de nek over (CI 48974493866);
 (f) R10 (1.2.26): een zichtbare kopie van de mesh op dezelfde rig gaat niet mee in Make watertight (zelfde vorm op
-    dezelfde plek), de rok houdt zijn dikte en de meldingen zeggen dat de kopie is overgeslagen.
+    dezelfde plek), de rok houdt zijn dikte en de meldingen noemen de overgeslagen kopie, zonder oude stand.
 Gebruik: blender -b --factory-startup --python e2e/toetsen_dun.py -- <betaalde zip>
 """
 import math
@@ -186,9 +186,18 @@ def main():
     eis(list(kopie.get("cj_dubbel", None) or []) == [dub.name], f"(f) kopie overgeslagen: {list(kopie.get('cj_dubbel', None) or [])}")
     eis(int(kopie.get("cj_vellen_dik", 0)) == 8, f"(f) rok houdt dikte: cj_vellen_dik {kopie.get('cj_vellen_dik')}")
     eis(kopie.dimensions.x > 70.0, f"(f) rok in de kopie: breedte {kopie.dimensions.x:.1f} mm")
+    # De melding: zoals Make watertight en Figure from rig het doen (eerst dichte_kopie, dan delen_tekst). Keuring
+    # 2026-12-12-pro-1226 M2: alleen de namen van dit moment, en daarna geen oude stand meer.
     gesloten = [m for k, m in sys.modules.items() if k.endswith("click_joints.gesloten")][0]
+    for o in (ob, dub):
+        o.hide_set(False)
+    eis("duplicate" not in gesloten.delen_tekst([ob, dub], []), "(f) vóór dichte_kopie geen oude stand in de melding")
+    k2, _f = gesloten.dichte_kopie(bpy.context, [ob, dub], 0.5, "rokfiguur_gesloten2")
     samen = gesloten.delen_tekst([ob, dub], [])
-    eis("1 duplicate mesh skipped" in samen and "+ 1 part" not in samen, f"(f) Make watertight-melding: {samen}")
+    eis(k2 is not None and samen == "rokfiguur, 1 duplicate mesh skipped (rokfiguur_kopie)",
+        f"(f) melding na dichte_kopie noemt de kopie: {samen}")
+    nog = gesloten.delen_tekst([ob, dub], [])
+    eis("duplicate" not in nog, f"(f) tweede keer geen oude stand: {nog}")
     eis(dun.tekst(kopie).startswith("Skipped 1 duplicate mesh"), f"(f) melding Figure from rig: {dun.tekst(kopie)}")
 
     print(f"[toetsen_dun] KLAAR {len(FOUT)} FOUT")
