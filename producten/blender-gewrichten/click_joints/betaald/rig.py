@@ -1064,7 +1064,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             context.view_layer.update()
         # Daan #921 kan: de rok van AvatarSample_D viel zonder melding weg (717 snippers, naden.zonder_snippers). De
         # kopie komt uit Make watertight of uit de samenvoeging hierboven; beide houden het aantal bij.
-        snippers = snipper_tekst(int(mesh.get("cj_snippers_weg", 0)))
+        from . import dun  # R9 (12 dec): wat er met dunne kleding (rok, cape) gebeurde; mesh is na de sneden weg
+        kleding_bron = {k: mesh.get(k, 0) for k in ("cj_vellen_dik", "cj_vellen_weg", "cj_vel_dikte_mm")}
+        snippers = snipper_tekst(int(mesh.get("cj_snippers_weg", 0)), kleding_dik=bool(kleding_bron["cj_vellen_dik"]))
         # Scharnieren eerst (ellebogen, knieën, enkels), dan de kogels: het bereik uit de rig zit in de scharnieren.
         # Liggen een schouder en een elleboog te dicht bij elkaar, dan valt zo de kogel af en niet het bereik
         # (proef met armen 16 nov: andersom vielen beide ellebogen af). Binnen elke groep de volgorde van de rig.
@@ -1354,6 +1356,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             tekst += f" (one mesh from {samen})"
         if snippers:
             tekst += f". {snippers}"
+        kleding = dun.tekst(kleding_bron, overgeslagen)
+        if kleding:
+            tekst += f". {kleding}"
         self._gelukt = len(gelukt)
         self._verloren = sum("lost part of the model" in o for o in overgeslagen)
         self._tekst, self._overgeslagen = tekst, overgeslagen

@@ -35,10 +35,14 @@ _MIXAMO_ = re.compile(r"^mixamorig\d*_")
 # (J_Bip_L_UpperArm), 3ds Max Biped (Bip01 L Thigh) en Daz (lShldrBend, lForearmBend, lThighBend, lShin).
 
 
-def snipper_tekst(n):
-    """Melding voor de koper als Make watertight losse snippers wegliet (Daan #921 kan); leeg bij 0."""
+def snipper_tekst(n, kleding_dik=False):
+    """Melding voor de koper als Make watertight losse snippers wegliet (Daan #921 kan); leeg bij 0.
+    kleding_dik (Pro 1.2.25, keuring M2): de dunne kleding kreeg al dikte en bleef, dus dan noemt de zin geen rok."""
     if n <= 0:
         return ""
+    if kleding_dik:
+        return (f"{n} loose bit{'s' if n > 1 else ''} thinner than the voxel left out (thin hair strands; to keep "
+                "them, use a smaller Voxel when you click Make watertight)")
     return (f"{n} loose bit{'s' if n > 1 else ''} thinner than the voxel left out (thin hair strands, a skirt or "
             "frill; to keep them, give them thickness or use a smaller Voxel when you click Make watertight)")
 

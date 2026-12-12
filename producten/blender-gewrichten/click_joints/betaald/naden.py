@@ -8,6 +8,7 @@ import bmesh
 import numpy as np
 
 from .. import gesloten as _g
+from . import dun
 
 _oud = [None]
 _oud_kopie = [None]
@@ -26,7 +27,9 @@ SNIPPER_DEEL = 0.002
 # is (dit deel van zijn punten ligt op een open rand) en vrij hangt (het meeste ervan ligt verder dan VEL_AFSTAND van de
 # rest), gaat er vóór de remesh uit. Bijna dichte lichamen zijn geen vel: op D hebben benen, armen en romp 0,17 tot 0,21,
 # schoenen 0,33; rokpanelen, kraag, strik en oogdelen 0,42 tot 1,0. Vellen die op het lijf liggen (kraag, ogen, top)
-# blijven zoals ze waren.
+# blijven zoals ze waren. R9 (12 dec): weghalen gaf een figuur zonder rok (92% van de rok weg in de STL's, GEZIEN);
+# nu krijgen deze vellen standaard een dunne schil (dun.py, 0,75 mm op 300 mm: 9 van 9) en gaan ze alleen bij
+# "Leave it out" weg.
 VEL_RAND = 0.75
 # Een klein vel (langste maat onder dit deel van de langste zijde, ±9 mm op 300 mm) mag al vanaf VEL_RAND_KLEIN weg.
 # Waarom twee drempels (GEZIEN 6 dec, 5.2.3, op 300 mm): met alleen 0,4 gingen op E en F ook de schoenzolen (0,50) en de
@@ -64,7 +67,7 @@ def eilanden(bm):
 
 
 def vrije_vellen_weg(bm):
-    """Vellen die vrij hangen (zie VEL_RAND) weghalen. Aantal weggehaalde eilanden."""
+    """Vellen die vrij hangen (zie VEL_RAND) dikte geven, of weghalen bij "Leave it out" (dun.py). Aantal vellen."""
     if not any(e.is_boundary for e in bm.edges):
         return 0
     from mathutils.bvhtree import BVHTree
@@ -98,8 +101,16 @@ def vrije_vellen_weg(bm):
         if i in vel and boom.find_nearest(v.co, d)[0] is not None:
             dicht[i] += 1
     weg = {i for i in vel if dicht[i] < VEL_VAST * alle[i]}
-    if weg:
+    if not weg:
+        return 0
+    # R9 (12 dec): standaard krijgen deze vellen dikte en blijven ze (dun.py); alleen bij "Leave it out" weg.
+    if dun.houden():
+        t = dun.dikte(lang)
+        dun.dik_maken(bm, [f for f in bm.faces if eiland[f.verts[0].index] in weg], t)
+        dun.tel(len(weg), 0, t)
+    else:
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if eiland[v.index] in weg], context="VERTS")
+        dun.tel(0, len(weg), 0.0)
     return len(weg)
 
 
@@ -281,10 +292,16 @@ def dichte_kopie(context, delen, voxel, naam):
     op AvatarSample_D zonder haar met "much smaller" (GEZIEN 5 dec, e2e 47514715150 in 4.2, 5.2 en 5.3, en lokaal
     5.3.0); GOK waarom: zonder haar bepalen de rokflarden de breedte. Nu pas na die controle: lokaal 5.3.0 zonder
     haar 9 van 9 (piek 2,9 GB, 231 s) en met haar 9 van 9 (piek 2,9 GB, 293 s), GEZIEN."""
+    from ..uit_elkaar import echte_matrix
+    from ..eigenschappen import eenheid_per_mm
+    schaal_obj = max(abs(x) for x in echte_matrix(delen[0]).to_scale()) or 1.0  # zoals gesloten.dichte_kopie
+    dun.begin(voxel / schaal_obj)
     kopie, fout = _oud_kopie[0](context, delen, voxel, naam)
     if kopie is not None:
         kopie["cj_snippers_weg"] = zonder_snippers(kopie.data)
         kopie["cj_vlakken"] = len(kopie.data.polygons)
+        kopie["cj_vellen_dik"], kopie["cj_vellen_weg"] = dun.STAND["dik"], dun.STAND["weg"]
+        kopie["cj_vel_dikte_mm"] = round(dun.STAND["dikte"] * schaal_obj / (eenheid_per_mm(context.scene) or 1.0), 3)
     return kopie, fout
 
 

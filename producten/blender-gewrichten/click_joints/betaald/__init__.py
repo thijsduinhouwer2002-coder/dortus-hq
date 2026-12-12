@@ -8,7 +8,7 @@ import addon_utils
 import bpy
 
 from .. import gewricht, meld, schaal, uit_elkaar
-from . import afstand, beeldje, figuur, kogel_huid, leesbare_maat, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, naden, omhulsel, terugval, testkaart
+from . import afstand, beeldje, dun, figuur, kogel_huid, leesbare_maat, figuur_teken, labels, scharnier, scharnier_beweeg, scharnier_boog, snippers, een_lid_diep, naden, omhulsel, terugval, testkaart
 
 ACTIEF = True
 KLASSEN = scharnier.KLASSEN + testkaart.KLASSEN + beeldje.KLASSEN
@@ -167,8 +167,8 @@ def register(eigen=None):
         name="Flip bend", default=False, description="Bend the other way: the end stop moves to the other side")
     kern = _kern_paneel()  # 1.2.9 (issue 70): elk Pro-stuk in zijn eigen stap, niet los onder Export
     if kern is not None:
-        for lijst, f in ((kern.BOVEN, figuur.teken_boven), (kern.BOVEN, beeldje.teken_knop), (kern.STAP2, testkaart.teken_knop),
-                         (kern.STAP2_KEUS, scharnier.teken_knop)):
+        for lijst, f in ((kern.BOVEN, dun.teken), (kern.BOVEN, figuur.teken_boven), (kern.BOVEN, beeldje.teken_knop),
+                         (kern.STAP2, testkaart.teken_knop), (kern.STAP2_KEUS, scharnier.teken_knop)):
             if f not in lijst:
                 lijst.append(f)
         if teken_overgenomen not in kern.BOVEN:
@@ -188,6 +188,7 @@ def register(eigen=None):
         _oude_zet[0] = uit_elkaar.zet
         uit_elkaar.zet = _zet
     een_lid_diep.register()  # 1.1 run 27: omhulsel H haalt de hele diepte (gratis deel onveranderd)
+    dun.register()  # R9 (12 dec): keuze Thin clothing (Keep it / Leave it out)
     naden.register()  # #900: naden van VRoid-haar dicht voor Make watertight (gratis deel onveranderd)
     omhulsel.register()  # 1.2.3: H als één schone voxelvorm (anders zijn de booleans met H niet bepaald)
     snippers.register(gewricht)  # 1.1: losse snippers na een snede met één lid weg (gratis deel onveranderd)
@@ -207,8 +208,8 @@ def unregister():
     scharnier_boog.unregister()
     kern = _kern_paneel()
     if kern is not None:
-        for lijst, f in ((kern.BOVEN, figuur.teken_boven), (kern.BOVEN, beeldje.teken_knop), (kern.STAP2, testkaart.teken_knop),
-                         (kern.STAP2_KEUS, scharnier.teken_knop)):
+        for lijst, f in ((kern.BOVEN, dun.teken), (kern.BOVEN, figuur.teken_boven), (kern.BOVEN, beeldje.teken_knop),
+                         (kern.STAP2, testkaart.teken_knop), (kern.STAP2_KEUS, scharnier.teken_knop)):
             if f in lijst:
                 lijst.remove(f)
         if teken_overgenomen in kern.BOVEN:
@@ -235,6 +236,7 @@ def unregister():
     snippers.unregister(gewricht)
     omhulsel.unregister()
     naden.unregister()
+    dun.unregister()
     een_lid_diep.unregister()
     afstand.unregister(gewricht)
     if _oude_enable[0] is not None:

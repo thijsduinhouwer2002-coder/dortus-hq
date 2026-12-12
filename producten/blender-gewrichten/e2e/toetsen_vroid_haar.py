@@ -119,10 +119,17 @@ def figuur(naam):
     verlies = [o.name for o in delen if o.get("cj_verlies")]
     zacht(not verlies, f"geen snede veranderde de figuur ver van het gewricht (cj_verlies: {verlies})")
     # Daan #921 kan: de rok valt niet meer zonder melding weg. Make watertight telt de snippers, Figure from rig meldt ze.
+    # R9 (Pro 1.2.25, 12 dec): de rok valt niet meer weg maar krijgt dikte (betaald/dun.py), en de melding zegt dat.
     weg = max([int(o.get("cj_snippers_weg", 0)) for o in bpy.data.objects] or [0])
     rig = mod("betaald.rig")
-    check(weg > 0 and "loose bits thinner than the voxel left out" in rig.snipper_tekst(weg) and not rig.snipper_tekst(0),
-          f"weggelaten snippers gemeld ({weg}: {rig.snipper_tekst(weg)[:60]})")
+    check("loose bits thinner than the voxel left out" in rig.snipper_tekst(max(weg, 2)) and not rig.snipper_tekst(0),
+          f"snippertekst ({weg} snippers)")
+    kopie = next((o for o in bpy.data.objects if o.get("cj_bron") and "cj_vellen_dik" in o), None)
+    dik = int(kopie.get("cj_vellen_dik", 0)) if kopie else -1
+    tekst = mod("betaald.dun").tekst(kopie) if kopie else ""
+    check(dik > 0 and tekst.startswith("Thin clothing kept"), f"rok gehouden en gemeld ({dik} vellen: {tekst[:70]})")
+    snip = rig.snipper_tekst(max(weg, 2), kleding_dik=dik > 0)
+    check("skirt" not in snip, f"snippertekst noemt geen rok als de rok bleef ({snip[:80]})")
     open_ = [o.name for o in delen if not ges.is_gesloten(o)[0]]
     zacht(len(delen) >= 10 and not open_, f"{len(delen)} delen, open {open_}")
 

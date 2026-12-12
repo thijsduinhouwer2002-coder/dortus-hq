@@ -1,0 +1,145 @@
+"""Toets R9 (Pro 1.2.25, 12 dec): dunne kleding (rokpanelen zonder dikte) blijft, met dikte, in plaats van weg te vallen.
+
+Op AvatarSample_D (300 mm) haalde naden.vrije_vellen_weg de rokpanelen weg vóór de remesh: 92% van de rok ontbrak in
+de STL's (GEZIEN 12 dec). Nu krijgen ze standaard een schil (betaald/dun.py); alleen bij "Leave it out" gaan ze weg.
+
+Eisen (zonder VRM, een paar seconden):
+(a) lijf plus 8 losse rokpanelen (stroken zonder dikte, vrij hangend): standaard 8 vellen met dikte, daarna geen open
+    rand, de panelen staan er nog en het figuur wordt nergens meer dan de dikte breder;
+(b) een vel met een scherpe vouw (zoals de schoenvellen van D): geen enkel nieuw punt verder dan de dikte van het vel
+    (bmesh.ops.solidify gaf daar op D punten 100 mm onder de voet);
+(c) Thin clothing op "Leave it out": de panelen zijn weg;
+(d) Make watertight op een object met rok: de kopie houdt de rok (breedte), telt cj_vellen_dik en de melding zegt het.
+Gebruik: blender -b --factory-startup --python e2e/toetsen_dun.py -- <betaalde zip>
+"""
+import math
+import sys
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+FOUT = []
+
+
+def eis(ok, tekst):
+    print(("OK   " if ok else "FOUT ") + tekst)
+    if not ok:
+        FOUT.append(tekst)
+
+
+def lijf(bm):
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=15, radius2=15, depth=120)
+
+
+def panelen(bm, n=8, rijen=6):
+    """n losse stroken stof (twee punten breed), boven bij het lijf, onder wijd uit: elk punt ligt op een open rand."""
+    for k in range(n):
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 0.8) / n
+        vorige = None
+        for j in range(rijen + 1):
+            t = j / rijen
+            r, z = 17.0 + 23.0 * t, 20.0 - 50.0 * t
+            rij = [bm.verts.new((r * math.cos(a), r * math.sin(a), z)) for a in (a0, a1)]
+            if vorige:
+                bm.faces.new((vorige[0], vorige[1], rij[1], rij[0]))
+            vorige = rij
+
+
+def vouw(bm, x=0.0, z=-80.0):
+    """Een vel met een scherpe vouw (bijna 180 graden), los onder het lijf."""
+    a = [bm.verts.new((x + i * 4.0, 0.0, z)) for i in range(4)]
+    b = [bm.verts.new((x + i * 4.0, 10.0, z)) for i in range(4)]
+    c = [bm.verts.new((x + i * 4.0, 0.3, z - 0.5)) for i in range(4)]  # terug gevouwen
+    for p, q in ((a, b), (b, c)):
+        for i in range(3):
+            bm.faces.new((p[i], p[i + 1], q[i + 1], q[i]))
+
+
+def breedte(bm):
+    xs = [v.co.x for v in bm.verts]
+    return max(xs) - min(xs)
+
+
+def main():
+    zip_pad = sys.argv[sys.argv.index("--") + 1]
+    bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
+    naden = [m for k, m in sys.modules.items() if k.endswith(".betaald.naden")][0]
+    dun = [m for k, m in sys.modules.items() if k.endswith(".betaald.dun")][0]
+    wm = bpy.context.window_manager
+    eis(wm.cj_dunne_kleding == "KEEP", f"(a) standaard Keep it: {wm.cj_dunne_kleding}")
+
+    # (a) rokpanelen krijgen dikte
+    dun.begin(0.5)
+    bm = bmesh.new()
+    lijf(bm)
+    panelen(bm)
+    b0 = breedte(bm)
+    n = naden.vrije_vellen_weg(bm)
+    t = dun.STAND["dikte"]
+    eis(n == 8 and dun.STAND["dik"] == 8, f"(a) 8 panelen met dikte: {n}, dik {dun.STAND['dik']}, dikte {t:.2f}")
+    naden.dicht_gaten(bm)
+    open_ = sum(1 for e in bm.edges if e.is_boundary)
+    eis(open_ == 0, f"(a) daarna geen open rand: {open_}")
+    rok = sum(1 for f in bm.faces if f.calc_center_median().xy.length > 30.0)
+    eis(rok > 0, f"(a) de panelen staan er nog: {rok} vlakken wijd uit")
+    eis(breedte(bm) <= b0 + 2 * t + 1e-3, f"(a) nergens breder dan de dikte: {breedte(bm):.2f} tegen {b0:.2f}")
+    bm.free()
+
+    # (b) scherpe vouw: geen pieken
+    dun.begin(0.5)
+    bm = bmesh.new()
+    lijf(bm)
+    vouw(bm)
+    oud = [v.co.copy() for v in bm.verts]
+    voor = set(bm.verts)
+    naden.vrije_vellen_weg(bm)
+    t = dun.STAND["dikte"]
+    ver = max((min((v.co - o).length for o in oud) for v in bm.verts if v not in voor), default=-1.0)
+    eis(0.0 <= ver <= t * 1.01, f"(b) vouw zonder pieken: verste nieuwe punt {ver:.2f} mm, dikte {t:.2f}")
+    bm.free()
+
+    # (c) Leave it out
+    wm.cj_dunne_kleding = "LEAVE"
+    dun.begin(0.5)
+    bm = bmesh.new()
+    lijf(bm)
+    panelen(bm)
+    n = naden.vrije_vellen_weg(bm)
+    rok = sum(1 for f in bm.faces if f.calc_center_median().xy.length > 20.0)
+    eis(n == 8 and rok == 0 and dun.STAND["weg"] == 8, f"(c) Leave it out: {n} weg, {rok} vlakken over")
+    bm.free()
+    wm.cj_dunne_kleding = "KEEP"
+
+    # (d) Make watertight houdt de rok
+    sc = bpy.context.scene
+    sc.unit_settings.system, sc.unit_settings.scale_length = "METRIC", 0.001
+    for o in list(sc.objects):
+        bpy.data.objects.remove(o)
+    me = bpy.data.meshes.new("rokfiguur")
+    bm = bmesh.new()
+    lijf(bm)
+    panelen(bm)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("rokfiguur", me)
+    sc.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    r = bpy.ops.click_joints.maak_gesloten()
+    kopie = bpy.context.view_layer.objects.active
+    eis(r == {"FINISHED"} and kopie is not ob, f"(d) Make watertight: {r}, {kopie.name}")
+    eis(int(kopie.get("cj_vellen_dik", 0)) == 8, f"(d) cj_vellen_dik {kopie.get('cj_vellen_dik')}")
+    eis(kopie.dimensions.x > 70.0, f"(d) rok in de kopie: breedte {kopie.dimensions.x:.1f} mm (lijf 30, rok 80)")
+    mm = float(kopie.get("cj_vel_dikte_mm", 0.0))
+    eis(0.7 <= mm <= 1.0, f"(d) dikte {mm} mm")
+    tekst = dun.tekst(kopie)
+    eis(tekst.startswith("Thin clothing kept: 8 thin pieces"), f"(d) melding: {tekst}")
+    eis("Leave it out" in dun.tekst(kopie, ["Left hip (x)"]), "(d) bij een overgeslagen gewricht: tip Leave it out")
+
+    print(f"[toetsen_dun] KLAAR {len(FOUT)} FOUT")
+    if FOUT:
+        sys.exit(1)
+
+
+main()
