@@ -70,3 +70,18 @@ Geen.
 - C4 blijft: bij versturen nakijken of 1.2.25 nog "the current version" is (1.2.26 gaf in 4.2 hetzelfde, `p26_300`, dus desnoods "1.2.25 and 1.2.26").
 - De bronregel "fix ready" noemt nog `schaal.py` met_rig; volgens de bouwer staat de fix nu in `betaald/schaal_rig.py` (commit 914d4e25). Alleen een interne notitie; de mail zelf zegt alleen "a fix ready for the next update", dat blijft waar. Niet zelf nagekeken.
 - In 4.2 buigen de ellebogen 0 tot 123 en 127°, in 5.2 0 tot 135°. De mail noemt geen graden, dus geen probleem; alleen weten als hij ernaar vraagt.
+
+---
+
+## Nakeuring 2 (opening) 12 dec 2026, zelfde keurder
+Wat ik keurde: alleen de eerste alinea na "Hi," in `2026-12-12-everret-42.md`, tegen zijn tweede mail van 22:15 ("Looks like it works when you scale a model down to the size of the 'Sample Character'") en de bronregels in het bestand.
+Akkoord: ja
+
+- Klopt met de bronnen: oorzaak is schaal (17,48 m wordt 17,5 mm door Convert to mm, `p26_groot/log.txt`), "dezelfde code draait in elke Blender" staat in het bestand. Zijn eigen waarneming (kleiner maken werkt) bevestigt "you are right: it is about size".
+- Eerlijk en vriendelijk: bedankt, geeft hem gelijk, houdt "I think I found why" als voorbehoud, geen nieuwe belofte. De zin "Every update ... tested in 4.2.23, 5.2 and 5.3" blijft waar (workflow-matrix).
+- Engels is goed, geen gedachtestreepjes. Rest van de mail past: de stappen leggen uit waarom schalen werkt, de fix wordt zonder datum genoemd.
+
+Moet: geen.
+Kan:
+1. "not about Blender 4.2" is stelliger dan bewezen: zonder schalen is het alleen in 4.2.23 nagespeeld (oorzaak staat in de bronnen als GOK). Veilig: "it is about size, and I think not about Blender 4.2 itself", of laten staan omdat de code gelijk is.
+2. De kop in het bestand (regel 4) noemt alleen zijn mail van 21:53; zet erbij dat dit ook zijn mail van 22:15 beantwoordt, zodat de hoofdchat in de goede draad op de laatste mail antwoordt. De afsluitende vraag "If this is not it" mag korter nu hij zelf al schalen werkend vond, maar hoeft niet.
