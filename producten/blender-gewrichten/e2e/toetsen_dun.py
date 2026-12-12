@@ -9,7 +9,9 @@ Eisen (zonder VRM, een paar seconden):
 (b) een vel met een scherpe vouw (zoals de schoenvellen van D): geen enkel nieuw punt verder dan de dikte van het vel
     (bmesh.ops.solidify gaf daar op D punten 100 mm onder de voet);
 (c) Thin clothing op "Leave it out": de panelen zijn weg;
-(d) Make watertight op een object met rok: de kopie houdt de rok (breedte), telt cj_vellen_dik en de melding zegt het.
+(d) Make watertight op een object met rok: de kopie houdt de rok (breedte), telt cj_vellen_dik en de melding zegt het;
+(e) een klein los vel (2 mm, zoals de stukjes achter in de nek van D) gaat ook bij Add thickness weg: met dikte sloeg
+    Figure from rig op D de nek over (CI 48974493866).
 Gebruik: blender -b --factory-startup --python e2e/toetsen_dun.py -- <betaalde zip>
 """
 import math
@@ -97,6 +99,18 @@ def main():
     t = dun.STAND["dikte"]
     ver = max((min((v.co - o).length for o in oud) for v in bm.verts if v not in voor), default=-1.0)
     eis(0.0 <= ver <= t * 1.01, f"(b) vouw zonder pieken: verste nieuwe punt {ver:.2f} mm, dikte {t:.2f}")
+    bm.free()
+
+    # (e) klein vel weg, ook bij Keep
+    dun.begin(0.5)
+    bm = bmesh.new()
+    lijf(bm)
+    panelen(bm)
+    k = [bm.verts.new((x, 18.0, 40.0 + z)) for x, z in ((0, 0), (2, 0), (2, 2), (0, 2))]
+    bm.faces.new(k)
+    n = naden.vrije_vellen_weg(bm)
+    over = sum(1 for v in bm.verts if abs(v.co.y - 18.0) < 1.0 and 39.0 < v.co.z < 43.0 and v.co.x > -0.5)
+    eis(n == 9 and dun.STAND["dik"] == 8 and over == 0, f"(e) klein vel weg, panelen dik: {n} vellen, dik {dun.STAND['dik']}, over {over}")
     bm.free()
 
     # (c) Leave it out

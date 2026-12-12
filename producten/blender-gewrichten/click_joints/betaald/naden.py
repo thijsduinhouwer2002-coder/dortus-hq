@@ -104,13 +104,22 @@ def vrije_vellen_weg(bm):
     if not weg:
         return 0
     # R9 (12 dec): standaard krijgen deze vellen dikte en blijven ze (dun.py); alleen bij "Leave it out" weg.
+    # Kleine vellen (onder VEL_KLEIN, ±9 mm op 300 mm) gaan altijd weg, zoals voor 1.2.25: op D liggen er 4 tot 6 mm
+    # grote stukjes achter in de nek; met dikte sloeg Figure from rig de nek over ("only a tiny ball fits here",
+    # CI 48974493866 en lokaal GEZIEN 12 dec). Rokpanelen zijn ±51 mm, schoenvellen 17 tot 25 mm.
+    dik = set()
     if dun.houden():
-        t = dun.dikte(lang)
-        dun.dik_maken(bm, [f for f in bm.faces if eiland[f.verts[0].index] in weg], t)
-        dun.tel(len(weg), 0, t)
-    else:
-        bmesh.ops.delete(bm, geom=[v for v in bm.verts if eiland[v.index] in weg], context="VERTS")
-        dun.tel(0, len(weg), 0.0)
+        for i in weg:
+            c = co[ei == i]
+            if float((c.max(axis=0) - c.min(axis=0)).max()) >= VEL_KLEIN * lang:
+                dik.add(i)
+    klein = weg - dik
+    t = dun.dikte(lang) if dik else 0.0
+    if dik:
+        dun.dik_maken(bm, [f for f in bm.faces if eiland[f.verts[0].index] in dik], t)
+    if klein:
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if eiland[v.index] in klein], context="VERTS")
+    dun.tel(len(dik), 0 if dun.houden() else len(klein), t)
     return len(weg)
 
 

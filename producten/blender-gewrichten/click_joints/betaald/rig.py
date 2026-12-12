@@ -321,6 +321,26 @@ def kogel_schuif(context, doel, m, lengte):
     return uit
 
 
+# Pro 1.2.25 (CI 48974493866, GEZIEN 12 dec lokaal): op AvatarSample_D ligt het haar achter tegen de nek. Of de
+# achterste straal van midden_doorsnede het haar of de nek raakt, hangt af van een kleine verschuiving van de remesh
+# (hier: de rok met dikte). Het kogelmidden lag dan 1,0 tot 1,6 mm verder naar achter, de kogel werd 6 tot 7 mm in
+# een nek van 18,5 tot 19,3 mm en "only a tiny ball fits here"; zonder die verschuiving 8,5 mm en goed. Daarom bij de
+# nek, na alle gewone plekken (komt alleen aan de beurt na een weigering), dezelfde plek 1,5 en 3 mm verschoven.
+NEK_SCHUIF_MM = (1.5, -1.5, 3.0, -3.0)
+
+
+def nek_verschoven(m, mm, u):
+    """Extra nekplekken: m verschoven langs kolom 1 en 0 (dwars op de lidas) met NEK_SCHUIF_MM."""
+    uit = []
+    for kol in (1, 0):
+        w = m.col[kol].to_3d().normalized()
+        for s in NEK_SCHUIF_MM:
+            k = m.copy()
+            k.col[3][:3] = m.to_translation() + w * s * u
+            uit.append((k, mm))
+    return uit
+
+
 def midden_doorsnede(bvh, o, m, u):
     """Punt o in het midden van de doorsnede dwars op de lidas (kolom 2 van m): langs kolom 0 en 1 naar het midden
     tussen de twee huidtreffers, twee keer. None als een straal niets raakt of het punt buiten de mesh valt."""
@@ -1121,7 +1141,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if doel is None:
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
-            kandidaten, schuin, precies_vanaf = [(m, 0.0)], None, None
+            kandidaten, schuin, precies_vanaf, nek_vanaf = [(m, 0.0)], None, None, None
             lengte = ((arm.matrix_world @ pb.tail) - (arm.matrix_world @ pb.head)).length
             vang_lengte = ((arm.matrix_world @ vang_bot.tail) - (arm.matrix_world @ vang_bot.head)).length
             if soort != "HINGE":
@@ -1136,6 +1156,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 if mp.col[2].to_3d().angle(m.col[2].to_3d()) > math.radians(0.5):
                     precies_vanaf = len(kandidaten)
                     kandidaten = kandidaten + kogel_schuif(context, doel, mp, lengte)
+                if sleutel == "NECK":
+                    from ..eigenschappen import eenheid_per_mm as _epm
+                    nek_vanaf = len(kandidaten)
+                    kandidaten = kandidaten + nek_verschoven(kandidaten[0][0], kandidaten[0][1], _epm(context.scene))
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
                 if sleutel == "KNEE":
@@ -1258,6 +1282,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
                                       or "loose piece" in laag
                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
+                            if nek_vanaf is not None and i >= nek_vanaf:
+                                verder = True  # 1.2.25: binnen de verschoven nekplekken altijd de volgende proberen
                             if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
                                 # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
                                 # here for a ball joint", en dat stopte de lus voor de terugval met de lidas precies naar
@@ -1265,6 +1291,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 # (die waren toch niet geprobeerd) en de terugval proberen. Lukt die ook niet, dan telt
                                 # de reden van de gewone plek, zoals voorheen.
                                 sla_tot, voor_sprong = precies_vanaf, (melding, vangnet, geblokkeerd)
+                                continue
+                            if not ok and not verder and nek_vanaf is not None and i < nek_vanaf:
+                                # 1.2.25: zelfde sprong naar de verschoven nekplekken (nek_verschoven); de eerste reden blijft
+                                sla_tot = nek_vanaf
+                                if voor_sprong is None:
+                                    voor_sprong = (melding, vangnet, geblokkeerd)
                                 continue
                             if ok or i == len(kandidaten) - 1 or not verder:
                                 break
