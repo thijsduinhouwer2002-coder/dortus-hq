@@ -17,10 +17,26 @@ Controle per beeld: `commercie/filmpjes/recept/toets_kleding.py` op het .blend v
 
 | Plek | Oud bestand | Nieuw bestand | Kleding | Keuring |
 |---|---|---|---|---|
-| dortus.com/click-joints/ hero (poster van de video) | droom-poster.jpg 1280x720 (nep-rok) | `dortus-uitgaven/recept-video/vervang/droom-poster.jpg`, ook `commercie/filmpjes/recept/vervang/droom-poster.jpg` | KLEDING OK (rok 0.38 ver, was 0.63), kapitein meet nog | ronde 1 nee, ronde 2 loopt, blinde test loopt |
+| dortus.com/click-joints/ hero (poster van de video) | droom-poster.jpg 1280x720 (nep-rok) | `dortus-uitgaven/recept-video/vervang/droom-poster.jpg`, ook `commercie/filmpjes/recept/vervang/droom-poster.jpg` | KLEDING OK (rok 0.38 ver, was 0.63), kapitein meet nog | LIVE 12 dec (dortus-site 383a998, curl: 0x droom.mp4, og 200); blinde test GESLAAGD, Daan ja als eerlijkheidsfix |
 | dortus.com/click-joints/ og:image | og-droom-1200.jpg 1200x630 | `dortus-uitgaven/recept-video/vervang/og-droom-1200.jpg` | idem | idem |
 | dortus.com/click-joints/ hero video | droom.mp4 | geen video (Thijs): poster hierboven op zijn plek, video weg | | |
 
 Voorstel tekst bij de still (vervangt aria-label en og:image:alt van de video): "Render of a VRoid sample avatar as Click Joints Pro parts, hands on hips, standing on a cutting mat on a desk."
 
 Oud naast nieuw: `dortus-uitgaven/recept-video/vervang/oud-nieuw-hero.jpg`. Nog te doen, in deze volgorde: winkelhoofdbeelden (Gumroad Pro 04/07, Superhive 00, itch Pro 00, BOOTH Pro 02), creators-stills en posters, figuren-2.jpg, de rest van de galerijen.
+
+## Winkelhoofdbeelden (zelfde naam en maat als in marketing/wachtrij; bron winkels: zelfde render, `opmaak_winkels.py`)
+Nieuw: `commercie/filmpjes/recept/vervang/winkels/` (openbaar voor de blinde test). Oud naast nieuw: `dortus-uitgaven/recept-video/vervang/oud-nieuw-winkels.jpg`. Kleding: zelfde .blend, KLEDING OK. Blinde tests: sets `*-vervang-*` in `organisatie/blindtest/sets/`.
+
+| Plek | Oud bestand | Nieuw bestand | Keuring |
+|---|---|---|---|
+| Gumroad Pro hoofdbeeld (galerij 04, 07, 14) | marketing/wachtrij/2026-12-12-eerste-16x9-en-1920x1080.jpg | vervang/winkels/2026-12-12-eerste-16x9-en-1920x1080.jpg | blinde test loopt |
+| Superhive Pro uitgelicht (00, 05) | 2026-12-12-eerste-2x1-en-2400x1200.jpg | vervang/winkels/2026-12-12-eerste-2x1-en-2400x1200.jpg | blinde test loopt |
+| itch Pro cover en galerij (00, 01, 03) | 2026-12-12-eerste-itch-cover-en-630x500.jpg, eerste-16x9-en | vervang/winkels/2026-12-12-eerste-itch-cover-en-630x500.jpg | blinde test loopt |
+| BOOTH Pro (02, 03) | 2026-12-12-eerste-vierkant-ja-1200x1200.jpg, eerste-16x9-ja | vervang/winkels/2026-12-12-eerste-vierkant-ja-1200x1200.jpg, eerste-16x9-ja | blinde test loopt |
+| itch Pro JA-cover (indien gebruikt) | 2026-12-12-eerste-itch-cover-ja-630x500.jpg | vervang/winkels/2026-12-12-eerste-itch-cover-ja-630x500.jpg | |
+| Gumroad gratis (02, 03), free-vroid-figure (02) | 2026-12-12-gratis-16x9-en-1920x1080.jpg | vervang/winkels/2026-12-12-gratis-16x9-en-1920x1080.jpg | blinde test loopt |
+| itch gratis (02, 03) | 2026-12-12-gratis-itch-cover-en-630x500.jpg | vervang/winkels/2026-12-12-gratis-itch-cover-en-630x500.jpg | blinde test loopt |
+| BOOTH gratis (02) | 2026-12-12-gratis-vierkant-ja-1200x1200.jpg | vervang/winkels/2026-12-12-gratis-vierkant-ja-1200x1200.jpg | blinde test loopt |
+| varianten met gewrichtsbolletjes (T-pose) | eerste-*-gewrichten-* | geen vervanger (lat: geen T-pose); weghalen of een still van gewone galerijbeelden | |
+| Gumroad Pro video t8ie1vjj (droomclip) | 2026-12-12-droom-16x9-en-720p.mov | geen video (Thijs): weghalen | |
