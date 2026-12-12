@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 48965135976, commit 3388af435f179f2bcf2a20e0ebb7caef42d30eb7, commitdatum 1797072507, 2026-12-12T11:44:36Z
+GROOT: 4 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 48965608626, commit 96da1a3cf228e8d75fbdabb611621f66e3fcb18d, commitdatum 1797072828, 2026-12-12T12:06:58Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -17,8 +17,8 @@ Referentie: referentie uit run 48965135976, commit 3388af435f179f2bcf2a20e0ebb7c
 | 15-figuur-x.png | gelijk | |
 | 16-figuur-rig-paneel.png | gelijk | |
 | 16-figuur-rig-x.png | gelijk | |
-| 16a-rig-boven-paneel.png | gelijk | |
-| 16a-rig-boven-x.png | gelijk | |
+| 16a-rig-boven-paneel.png | 103391 px (39.565%), x 17 tot 251, y 44 tot 896 | GROOT |
+| 16a-rig-boven-x.png | 103391 px (4.986%), x 1312 tot 1546, y 125 tot 977 | GROOT |
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
@@ -30,8 +30,8 @@ Referentie: referentie uit run 48965135976, commit 3388af435f179f2bcf2a20e0ebb7c
 | 3-kijkrichting-x.png | gelijk | |
 | 30-delen-na-paneel.png | gelijk | |
 | 30-delen-na-x.png | gelijk | |
-| 30a-delen-voor-paneel.png | gelijk | |
-| 30a-delen-voor-x.png | gelijk | |
+| 30a-delen-voor-paneel.png | 100156 px (38.327%), x 17 tot 251, y 44 tot 896 | GROOT |
+| 30a-delen-voor-x.png | 100156 px (4.830%), x 1312 tot 1546, y 125 tot 977 | GROOT |
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 9 px (0.000%), ruis | |
 | 6-rood-x.png | gelijk | |
