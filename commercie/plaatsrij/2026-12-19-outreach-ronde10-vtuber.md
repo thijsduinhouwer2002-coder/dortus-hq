@@ -1,4 +1,5 @@
 STATUS: GEKEURD (keurder 11 dec, moet-punt verwerkt, zie keuring-2026-12-19-outreach-ronde10-vtuber.md). Niets verstuurd. Voor za 19 en zo 20 dec: 8 makers uit de VTuber-hoek (5 Jinxxy-verkopers, 3 makers van 3D-VTuber-modellen op bestelling; 2 Japans).
+MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 10, VTuber-hoek (Jinxxy en modelmakers)
 
@@ -12,7 +13,7 @@ Herinnering na 5 dagen, alleen aan wie niet antwoordde, één keer; niet via for
 - **Voorstel:** za 19 dec mail 1 tot 5 plus 3 herinneringen = 8; zo 20 dec mail 6 tot 8 plus 6 herinneringen = 9 (mail 4 en 7 zijn formulieren, die tellen mee als bericht). Ruim onder 20. Geen BOOTH-berichten.
 
 ## Vorm en aanbod
-Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs. Hoek: hun kopers of klanten willen misschien een figuur van hun avatar. Daarna Click Joints, en de 40% voor wie het aanbeveelt (Thijs 9 dec, besluiten.md regel 116); aanmeldlink pas na een ja. Aanbod om te testen: Studio (commerciële licentie) voor wie avatars verkoopt of op bestelling maakt (grond: besluiten.md regel 84, 105, 117, zoals ronde 9). Lat van ronde 4 tot 9: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you", tweearmig en tweebenig, best vanaf ongeveer 20 cm; niets uit v1.3; geen concurrent noemen. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-19-ronde10-adressen.md` (staat bij Thijs).
+Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs. Hoek: hun kopers of klanten willen misschien een figuur van hun avatar. Daarna Click Joints, en de 40% voor wie het aanbeveelt (Thijs 9 dec, besluiten.md regel 116); aanmeldlink pas na een ja. Aanbod om te testen: Studio (commerciële licentie) voor wie avatars verkoopt of op bestelling maakt (grond: besluiten.md regel 84, 105, 117, zoals ronde 9). Lat van ronde 4 tot 9: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you", tweearmig en tweebenig, best vanaf ongeveer 25 cm (meting 12 dec, producten/blender-gewrichten/taken.md R9b); niets uit v1.3; geen concurrent noemen. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-19-ronde10-adressen.md` (staat bij Thijs).
 
 ## Voor het versturen (hoofdchat)
 1. Uur van de ontvanger: 1 land onbekend (GOK VS), 2 Zuid-Korea (GOK), 3 VS (GOK), 4 Japan, 5 onbekend (GOK VS), 6 onbekend (GOK VS), 7 Japan, 8 Colombia/Venezuela.
@@ -34,7 +35,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 >
 > I saw your Red Head Fighter Woman and Green Eye Fighter on Jinxxy, and noticed you list merchandise rights separately in your terms. Have any of your buyers ever asked about turning their model into a physical figure?
 >
-> I ask because I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads a VRM's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I ask because I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads a VRM's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it on one of your own models, reply and I'll send you a free Studio license (with the commercial license, since you sell models). If you ever recommend it to your buyers, our affiliate program pays 40% per sale. No obligation.
 >
@@ -51,7 +52,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 >
 > Have you ever thought about PERSES or MK-Moksung as a 3D printed figure you can pose? I saw your ORBIS robots on Jinxxy, and I liked that the series has its own story, down to the name Moksung.
 >
-> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable figure. Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable figure. Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, since you sell your models). If you ever recommend it to your buyers, our affiliate program pays 40% per sale. No obligation.
 >
@@ -68,7 +69,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 >
 > Has anyone who bought the Vulf'n ever asked for their avatar as a figure on their desk? 100 likes for your own species on Jinxxy is a lot of people who love that wolf.
 >
-> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads the avatar's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads the avatar's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it on the Vulf'n, reply and I'll send you a free Studio license (with the commercial license, since you sell avatars). If you ever recommend it to your buyers, our affiliate program pays 40% per sale. No obligation.
 >
@@ -83,7 +84,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 > relybird様
 > はじめまして。オランダのDortusのThijsと申します。
 > JinxxyでD06-Zを拝見しました。SUZURIでグッズも出されているのを見て、ひとつ質問させてください。D06-Zのようなアバターを、ポーズを変えられるフィギュアにしてみたいと思ったことはありますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はアバターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はアバターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。商用ライセンス付きのStudio版を無料でお送りします。購入者の方に紹介していただける場合は、ご紹介経由の売上の40%をお支払いするアフィリエイトもあります。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -100,7 +101,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 >
 > Have you ever pictured Coby as a figure you can pose and put on a shelf? I saw him on Jinxxy: made from scratch, 100 likes.
 >
-> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads the avatar's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads the avatar's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it on Coby, reply and I'll send you a free Studio license (with the commercial license, since you sell avatars). If you ever recommend it to your buyers, our affiliate program pays 40% per sale. No obligation.
 >
@@ -119,7 +120,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 >
 > Have any of your clients ever asked for their avatar as a physical figure? I watched your video comparing customized ARKit faces with normal ones, and you clearly care about the details of each client's model.
 >
-> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads a VRM's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads a VRM's rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, so you could offer it to clients). If you ever recommend it, our affiliate program pays 40% per sale. No obligation.
 >
@@ -135,7 +136,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 > はじめまして。オランダのDortusのThijsと申します。
 > YouTubeで、リリエル様のアバター制作のメイキング動画を拝見しました。
 > ひとつ質問させてください。これまでにお客様から、ご自身のアバターをフィギュアにしたいという声はありましたか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRMのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRMのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。お客様にご提案いただけるよう、商用ライセンス付きのStudio版を無料でお送りします。ご紹介いただける場合は、ご紹介経由の売上の40%をお支払いするアフィリエイトもあります。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -152,7 +153,7 @@ Reply-first: eerst iets echts over hun werk, één vraag, geen link, geen prijs.
 >
 > Have you thought about offering your clients a figure of their VTuber model, one whose arms and legs move? I watched your showcase of the 3D model you made for Jellycrowned, and it looks great.
 >
-> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that turns a character into a 3D printable poseable action figure. Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, so you could offer it to clients). If you ever recommend it, our affiliate program pays 40% per sale. No obligation.
 >

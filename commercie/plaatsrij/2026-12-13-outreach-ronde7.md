@@ -1,10 +1,11 @@
 STATUS: GEKEURD, INGEPLAND (BOOTH 1-3 op 14 dec 02:07 NL wegens max 3 BOOTH per dag; Renato 13 dec 15:07, Johnny Rampant 13 dec 21:07) (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-13-outreach-ronde7.md). Niets verstuurd. Voor zo 13 dec of later: 5 nieuwe makers (3 BOOTH Japans, 2 Engels).
+MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 7 (tabletop, eigen OC en VRoid op BOOTH)
 
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
-Vorm zoals ronde 4 tot 6 (gekeurd): eerst één vraag over hun eigen werk, droom eerst, geen link, geen prijs, niets uit v1.3, nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), eerlijk dat Pro gemaakt is voor tweebenige personages, het best vanaf ongeveer 20 cm, en dat je bij een model zonder rig eerst rigt of de gewrichten zelf aanklikt. Aanbod: gratis Pro of Studio (wie verkoopt) in ruil voor een printfoto als het bevalt; affiliatelink pas na een ja. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-13-ronde7-adressen.md` (staat bij Thijs).
+Vorm zoals ronde 4 tot 6 (gekeurd): eerst één vraag over hun eigen werk, droom eerst, geen link, geen prijs, niets uit v1.3, nooit beweren dat wij printten of dat het klikt. Pro "places the joints and hinges for you" (niet "all" of "every"), eerlijk dat Pro gemaakt is voor tweebenige personages, het best vanaf ongeveer 25 cm (meting 12 dec, producten/blender-gewrichten/taken.md R9b), en dat je bij een model zonder rig eerst rigt of de gewrichten zelf aanklikt. Aanbod: gratis Pro of Studio (wie verkoopt) in ruil voor een printfoto als het bevalt; affiliatelink pas na een ja. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-13-ronde7-adressen.md` (staat bij Thijs).
 
 ## Voor het versturen (hoofdchat)
 1. Telt mee in de 20 per dag. BOOTH-makers (1 tot 3) hooguit 3 per dag: precies deze drie. Versturen op het uur van de ontvanger: 1 tot 3 Japan, 4 Nieuw-Zeeland, 5 land onbekend.
@@ -24,7 +25,7 @@ Vorm zoals ronde 4 tot 6 (gekeurd): eerst één vraag over hun eigen werk, droom
 > はじめまして。オランダのDortusのThijsと申します。
 > BOOTHでワンダーフェスティバル2026夏の「朱華-Akebana-」のガレージキットを拝見しました。23cm・22パーツのガレージキットまで作られていて、とても素敵です。
 > ひとつ質問させてください。朱華や浅緋を、腕や脚を動かしてポーズを変えられるフィギュアにしてみたいと思ったことはありますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidなどのキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidなどのキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。フィギュアを販売されているので、商用ライセンス付きのStudio版を無料でお送りします。気に入っていただけたら、プリントした写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -40,7 +41,7 @@ Vorm zoals ronde 4 tot 6 (gekeurd): eerst één vraag over hun eigen werk, droom
 > はじめまして。オランダのDortusのThijsと申します。
 > BOOTHで「2026オーロラアクリルスタンド」を拝見しました。VTuber活動4周年を迎えられたとのこと、おめでとうございます。
 > ひとつ質問させてください。VRoid Studioで作られたご自身のモデルを、机に飾ってポーズを変えられるフィギュアとして持ってみたいと思ったことはありますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidモデルのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidモデルのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。Pro版の無料ライセンスをお送りします（グッズとして販売される場合は商用ライセンス付きのStudio版）。気に入っていただけたら、プリントした写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -56,7 +57,7 @@ Vorm zoals ronde 4 tot 6 (gekeurd): eerst één vraag over hun eigen werk, droom
 > はじめまして。オランダのDortusのThijsと申します。
 > BOOTHで「びびでも着れる」シリーズや「Butterfly Dragon Halloween 2026」を拝見しました。びびちゃん、ももちゃん、ゲンくんのために毎シーズン衣装を作られていて、キャラクターへの愛情が伝わってきます。
 > ひとつ質問させてください。びびちゃんやももちゃんを、机の上に飾ってポーズを変えられるフィギュアとして手に取ってみたいと思ったことはありますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidモデルのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidモデルのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。Pro版の無料ライセンスをお送りします。気に入っていただけたら、プリントした写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -72,9 +73,9 @@ Vorm zoals ronde 4 tot 6 (gekeurd): eerst één vraag over hun eigen werk, droom
 - Onderwerp: `A poseable Infernal?`
 > Hi Johnny,
 >
-> Have you ever thought about one of the Infernals as a figure you can pose, Vorgar Ashborn at about 20 cm, with arms and legs that move? I watched your Kickstarter launch video for the collection, with each character as a 75 mm mini and a 1/12 bust.
+> Have you ever thought about one of the Infernals as a figure you can pose, Vorgar Ashborn at about 25 cm, with arms and legs that move? I watched your Kickstarter launch video for the collection, with each character as a 75 mm mini and a 1/12 bust.
 >
-> I make a Blender add-on, Click Joints. Pro reads a character's rig and places the joints and hinges for you, so a character can be 3D printed as a poseable figure. It's made for two-armed, two-legged characters and works best from about 20 cm tall. A sculpt without a rig works too: you rig it first or click the joints yourself.
+> I make a Blender add-on, Click Joints. Pro reads a character's rig and places the joints and hinges for you, so a character can be 3D printed as a poseable figure. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall. A sculpt without a rig works too: you rig it first or click the joints yourself.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, since you sell your figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -82,15 +83,15 @@ Vorm zoals ronde 4 tot 6 (gekeurd): eerst één vraag over hun eigen werk, droom
 
 ### 5. Heroes and Beasts Miniatures (Renato Leite), eigen heldin Captain Valkeria
 - Werk: "Designing Captain Valkeria | From Sketch to 3D Printable Collectible", https://www.youtube.com/watch?v=ksLWHxh2gzk, 25 aug 2026, 42 weergaven: eigen heldin, piloot uit de jaren 20 met jetpack; schets, klei, 3D-scan, printklaar (GEZIEN, zoekagent). Recenter "Meet RAVEX" en "I Sculpt Every Miniature by Hand. Then I 3D Print It." (GEZIEN).
-- Waarom: eigen lijn helden, verkoopt al printbare verzamelfiguren; een poseerbare Valkeria van 20 cm ligt in het verlengde.
+- Waarom: eigen lijn helden, verkoopt al printbare verzamelfiguren; een poseerbare Valkeria van 25 cm ligt in het verlengde.
 - Twijfels: kleiscans zonder rig, dus gewrichten zelf aanklikken (de gratis route kan dan ook; de mail biedt Pro aan maar belooft geen automatisch werk). Adres staat op zijn pagina voor opdrachten. Klein kanaal. Land onbekend (GOK). Na een ja geen Meshy of Tripo noemen (zijn site is tegen AI-beelden).
 - Kanaal: mailadres op heroesandbeasts.com/custom-mini.
 - Onderwerp: `Not a commission: a question about Captain Valkeria`
 > Hi Renato,
 >
-> Have you thought about Captain Valkeria as a figure whose arms and legs move, maybe at 20 cm with her jetpack on? I watched your video on designing her, from sketch to clay to a printable collectible.
+> Have you thought about Captain Valkeria as a figure whose arms and legs move, maybe at 25 cm with her jetpack on? I watched your video on designing her, from sketch to clay to a printable collectible.
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a character's rig and places the joints and hinges for you; on a scanned sculpt without a rig, you click the joints yourself. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads a character's rig and places the joints and hinges for you; on a scanned sculpt without a rig, you click the joints yourself. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, since you sell your figures). A photo of a print is all I'd hope for. No obligation.
 >

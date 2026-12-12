@@ -1,4 +1,5 @@
 STATUS: GEKEURD (nakeuring 12 dec, zie keuring-2026-12-23-outreach-ronde12.md; 4 makers, niets verstuurd)
+MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 12, eigen personages als figuur
 
@@ -13,7 +14,7 @@ Herinnering na 5 dagen, alleen aan wie niet antwoordde, één keer; niet via for
 - Haalt de hoofdchat rondes naar voren: opnieuw tellen.
 
 ## Vorm en aanbod
-Reply-first zoals ronde 4 tot 11 (gekeurd): eerst iets echts over hun werk, één vraag, geen link, geen prijs. Droom eerst: hun eigen personage als figuur die je kunt poseren. Lat: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 20 cm; niets uit v1.3; geen concurrent noemen. Aanbod: gratis Studio (commerciële licentie), want alle vier verkopen iets of denken aan merch of beloningen (grond: besluiten.md regel 84, 105, 117); 40% affiliate alleen bij mail 1, een streamer die zelf affiliatelinks gebruikt (Thijs 9 dec, besluiten.md regel 116); aanmeldlink pas na een ja. AI: nergens genoemd. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-23-ronde12-adressen.md` (staat bij Thijs).
+Reply-first zoals ronde 4 tot 11 (gekeurd): eerst iets echts over hun werk, één vraag, geen link, geen prijs. Droom eerst: hun eigen personage als figuur die je kunt poseren. Lat: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 25 cm (meting 12 dec, producten/blender-gewrichten/taken.md R9b); niets uit v1.3; geen concurrent noemen. Aanbod: gratis Studio (commerciële licentie), want alle vier verkopen iets of denken aan merch of beloningen (grond: besluiten.md regel 84, 105, 117); 40% affiliate alleen bij mail 1, een streamer die zelf affiliatelinks gebruikt (Thijs 9 dec, besluiten.md regel 116); aanmeldlink pas na een ja. AI: nergens genoemd. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-23-ronde12-adressen.md` (staat bij Thijs).
 
 ## Voor het versturen (hoofdchat)
 1. Uur van de ontvanger: 1 VK (GEZIEN), 2 Spanje (GEZIEN), 3 België (GEZIEN), 4 Japan (GEZIEN). Europa: wo 23 dec tussen 09:00 en 11:00 NL. Japan: do 24 dec 01:00 tot 03:00 NL.
@@ -35,7 +36,7 @@ Reply-first zoals ronde 4 tot 11 (gekeurd): eerst iets echts over hun werk, éé
 >
 > I caught your "Should I Sell This?" stream, where you were painting one of the Friendslop Extraction operators in the slicer and asked chat if it's merch. Since you're already printing them: would a version whose arms and legs move feel more like something you'd sell?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, for merch). If you ever recommend it to your viewers, our affiliate program pays 40% per sale. No obligation.
 >
@@ -51,7 +52,7 @@ Reply-first zoals ronde 4 tot 11 (gekeurd): eerst iets echts over hun werk, éé
 >
 > Congratulations on the SKULD demo, and on the funded Kickstarter before it. Skuld, the Norn turned Valkyrie, is a striking hero. Have you thought about her as a 3D printed figure whose arms and legs move, for backers, a convention table or your own desk?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -67,7 +68,7 @@ Reply-first zoals ronde 4 tot 11 (gekeurd): eerst iets echts over hun werk, éé
 >
 > I read your posts about showing MegaGum at gamescom and the MIX, and how much you enjoyed watching players discover Uja. Have you ever thought about a 3D printed Uja whose arms and legs move, for the booth table or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -85,7 +86,7 @@ Reply-first zoals ronde 4 tot 11 (gekeurd): eerst iets echts over hun werk, éé
 > はじめまして。オランダのDortusのThijsと申します。
 > ブログの「アバターを3Dプリンタでフィギュア化してみる」を拝見しました。瑠璃星こねこを可動フィギュアにしたかったけれど、可動部分はメガミデバイスを流用された、というお話が印象に残りました。
 > ひとつ質問させてください。瑠璃星こねこの3Dデータそのものに関節を入れて、動かせるフィギュアにしてみたいと思われますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。ご自身のプリンタで出力できる3Dデータを作るアドオンです。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。ご自身のプリンタで出力できる3Dデータを作るアドオンです。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。商用ライセンス付きのStudio版を無料でお送りします。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。

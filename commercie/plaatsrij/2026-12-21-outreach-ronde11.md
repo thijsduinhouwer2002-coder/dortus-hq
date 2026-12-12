@@ -1,4 +1,5 @@
 STATUS: GEKEURD (nakeuring 12 dec, zie keuring-2026-12-21-outreach-ronde11.md; 6 makers)
+MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 11, eigen personages als figuur
 
@@ -12,7 +13,7 @@ Herinnering na 5 dagen, alleen aan wie niet antwoordde, één keer; niet via for
 - Haalt de hoofdchat rondes naar voren (zoals ronde 8 op 12 dec): opnieuw tellen.
 
 ## Vorm en aanbod
-Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, één vraag, geen link, geen prijs. Droom eerst: hun eigen personage als figuur die je kunt poseren. Lat: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 20 cm; zonder rig eerst riggen of de gewrichten zelf aanklikken; niets uit v1.3; geen concurrent noemen. Aanbod: gratis Pro, of Studio (commerciële licentie) voor wie verkoopt of merch plant (grond: besluiten.md regel 84, 105, 117); 40% affiliate noemen mag (Thijs 9 dec, besluiten.md regel 116), aanmeldlink pas na een ja. Bij wie geen houding over AI liet zien of tegen AI is (1, 2, 3, 6): geen AI, Meshy of Tripo noemen. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-21-ronde11-adressen.md` (staat bij Thijs).
+Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, één vraag, geen link, geen prijs. Droom eerst: hun eigen personage als figuur die je kunt poseren. Lat: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 25 cm (meting 12 dec, producten/blender-gewrichten/taken.md R9b); zonder rig eerst riggen of de gewrichten zelf aanklikken; niets uit v1.3; geen concurrent noemen. Aanbod: gratis Pro, of Studio (commerciële licentie) voor wie verkoopt of merch plant (grond: besluiten.md regel 84, 105, 117); 40% affiliate noemen mag (Thijs 9 dec, besluiten.md regel 116), aanmeldlink pas na een ja. Bij wie geen houding over AI liet zien of tegen AI is (1, 2, 3, 6): geen AI, Meshy of Tripo noemen. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-21-ronde11-adressen.md` (staat bij Thijs).
 
 ## Voor het versturen (hoofdchat)
 1. Uur van de ontvanger: 1 VK, 2 Nederland, 3 VS (GOK), 4 onbekend (GOK VS), 5 en 6 Japan.
@@ -32,7 +33,7 @@ Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, éé
 >
 > I watched you turn your OC into an art toy, printed and painted with markers. Lovely result. Did you model her yourself, and have you ever wanted a version whose arms and legs move?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you; without a rig you rig it first or click the joints yourself. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you; without a rig you rig it first or click the joints yourself. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (commercial use included). A photo of a print is all I'd hope for. No obligation.
 >
@@ -50,7 +51,7 @@ Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, éé
 >
 > Ik zag je devlog over zeven jaar Prophecy Island, met de nieuwe character creator en de Kickstarter die eraan komt. Heb je erover nagedacht om een held uit je spel als 3D-geprinte figuur aan te bieden, eentje met armen en benen die bewegen?
 >
-> Ik maak een Blender-add-on, Click Joints, die kogelgewrichten en scharnieren in een personage zet, zodat je het als poseerbare figuur kunt printen. Pro leest de rig en zet de gewrichten en scharnieren voor je. Het is gemaakt voor personages met twee armen en twee benen en werkt het best vanaf ongeveer 20 cm.
+> Ik maak een Blender-add-on, Click Joints, die kogelgewrichten en scharnieren in een personage zet, zodat je het als poseerbare figuur kunt printen. Pro leest de rig en zet de gewrichten en scharnieren voor je. Het is gemaakt voor personages met twee armen en twee benen en werkt het best vanaf ongeveer 25 cm.
 >
 > Lijkt het je wat, stuur een berichtje terug en je krijgt een gratis Studio-licentie (met commerciële licentie, voor als je figuren als beloning wilt verkopen). Een foto van een print zou ik leuk vinden. Nergens toe verplicht.
 >
@@ -66,7 +67,7 @@ Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, éé
 >
 > I've been following your devlogs on animating Eliana. Since you rig and animate her yourself: have you ever thought about holding her as a 3D printed figure whose arms and legs move?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -82,7 +83,7 @@ Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, éé
 >
 > I watched your devlog on hand-fitting every hero's weapon into its bone socket. With rigged heroes like the Bladedancer and the Death Knight already in your project: have you ever thought about one of them as a 3D printed figure you can pose?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Pro license. A photo of a print is all I'd hope for. No obligation.
 >
@@ -93,14 +94,14 @@ Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, éé
 ### 5. TOYMEDIA DESIGN / そむにうむ (森山弘樹), BOOTH vtuberfigure (Japans)
 - Werk: 「うちの子立体化プロジェクト」, https://vtuberfigure.booth.pm/items/8532676, 23 jun 2026, ¥6.000, 6 wishlists: zet "うちの子" om in een printbaar 3D-model (GEZIEN, curl 12 dec). Nieuwste: 「生成AIによる フィギュア・花の 3Dプリンター製造入門」, https://vtuberfigure.booth.pm/items/9116906, 8 nov 2026, ¥1.100 (GEZIEN). Eigen VRChat-avatar 牧瀬留くあ (2023, zoekagent).
 - Waarom: maken van eigen personages van kopers figuren met een full-color 3D-printer; die figuren staan stil, gewrichten zijn een nieuwe stap. Werken openlijk met generatieve AI, dus hier mag het genoemd worden.
-- Twijfels: eerder dienstverlener of partner dan eindklant (daarom Studio en de 40%); figuren van ongeveer 10 cm zijn klein (de mail noemt 20 cm). まめひなた is een avatar van een derde: niet noemen. 18+: 11 van 11 items is_adult false (GEZIEN, zoekagent; 2 zelf gecontroleerd).
+- Twijfels: eerder dienstverlener of partner dan eindklant (daarom Studio en de 40%); figuren van ongeveer 10 cm zijn klein (de mail noemt 25 cm). まめひなた is een avatar van een derde: niet noemen. 18+: 11 van 11 items is_adult false (GEZIEN, zoekagent; 2 zelf gecontroleerd).
 - Kanaal: adres onder 「弊社連絡先」 op toymedia.jp (de site zegt dat X sneller is; mail is het openbare zakelijke kanaal).
 - Onderwerp: `「うちの子立体化プロジェクト」について`
 > TOYMEDIA DESIGN 森山様
 > はじめまして。オランダのDortusのThijsと申します。
 > BOOTHで「うちの子立体化プロジェクト」と、生成AIによる3Dプリンター製造入門を拝見しました。
 > ひとつ質問させてください。お客様から、「うちの子」の腕や脚を動かしてポーズを変えたい、という声はありましたか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。生成AIで作ったモデルのようにリグがない場合は、先にリグを付けるか、関節の位置をご自身でクリックして指定します。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。生成AIで作ったモデルのようにリグがない場合は、先にリグを付けるか、関節の位置をご自身でクリックして指定します。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。商用ライセンス付きのStudio版を無料でお送りします。ご紹介いただける場合は、ご紹介経由の売上の40%をお支払いするアフィリエイトもあります。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -116,7 +117,7 @@ Reply-first zoals ronde 4 tot 10 (gekeurd): eerst iets echts over hun werk, éé
 > はじめまして。オランダのDortusのThijsと申します。
 > CGWORLDで、Undone Kittensやimiut CHIBIのフルカラー3Dプリントによるフィギュア化の記事を拝見しました。
 > ひとつ質問させてください。次は、腕や脚を動かしてポーズを変えられるフィギュアにしてみたいと思われますか？
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はアバターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はアバターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > ご興味があれば、ご返信ください。商用ライセンス付きのStudio版を無料でお送りします。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。

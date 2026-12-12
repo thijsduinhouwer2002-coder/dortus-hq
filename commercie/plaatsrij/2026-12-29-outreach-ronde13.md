@@ -1,4 +1,5 @@
 STATUS: GEKEURD (nakeuring 12 dec, zie keuring-2026-12-29-outreach-ronde13.md; 4 makers, niets verstuurd)
+MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 13, helden van indie-spellen
 
@@ -12,7 +13,7 @@ Herinnering na 5 dagen, alleen aan wie niet antwoordde, één keer; niet via for
 - Haalt de hoofdchat rondes naar voren: opnieuw tellen.
 
 ## Vorm en aanbod
-Reply-first zoals ronde 4 tot 12 (gekeurd): eerst iets echts over hun werk, één vraag, geen link, geen prijs. Droom eerst: hun eigen held als figuur die je kunt poseren. Lat: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 20 cm; zonder rig eerst riggen of de gewrichten zelf aanklikken; niets uit v1.3; geen concurrent noemen. Aanbod: gratis Studio (commerciële licentie), want alle vier verkopen spellen en kunnen figuren als merch of beloning gebruiken (grond: besluiten.md regel 84, 105, 117); 40% affiliate niet genoemd; na een ja mag het (besluiten.md regel 116). AI: nergens genoemd. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-29-ronde13-adressen.md` (staat bij Thijs).
+Reply-first zoals ronde 4 tot 12 (gekeurd): eerst iets echts over hun werk, één vraag, geen link, geen prijs. Droom eerst: hun eigen held als figuur die je kunt poseren. Lat: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you" (niet "all" of "every"), voor tweearmige, tweebenige personages, het best vanaf ongeveer 25 cm (meting 12 dec, producten/blender-gewrichten/taken.md R9b); zonder rig eerst riggen of de gewrichten zelf aanklikken; niets uit v1.3; geen concurrent noemen. Aanbod: gratis Studio (commerciële licentie), want alle vier verkopen spellen en kunnen figuren als merch of beloning gebruiken (grond: besluiten.md regel 84, 105, 117); 40% affiliate niet genoemd; na een ja mag het (besluiten.md regel 116). AI: nergens genoemd. Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-29-ronde13-adressen.md` (staat bij Thijs).
 
 ## Voor het versturen (hoofdchat)
 1. Uur van de ontvanger: 1 Oostenrijk (GEZIEN, imprint), 2 Israël (GOK: PlayStation-link "en-il" op hun site, Ltd), 3 VK (GOK: "Ltd"), 4 VS (GEZIEN: "Hailing from the greater Atlanta area" op hun About-pagina, voor één teamlid; GOK voor het team). Mail 1 en 3: di 29 dec 09:00 tot 11:00 NL. Mail 2: di 29 dec 08:00 tot 10:00 NL (09:00 tot 11:00 in Israël). Mail 4: wo 30 dec 15:00 tot 17:00 NL.
@@ -36,7 +37,7 @@ Reply-first zoals ronde 4 tot 12 (gekeurd): eerst iets echts over hun werk, éé
 >
 > Congratulations on launching Edenfall this month, and on the 40,000 wishlists before it. Venya shifting between human, wolf, raccoon and raven is a lovely idea. Have you ever thought about Venya as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -52,7 +53,7 @@ Reply-first zoals ronde 4 tot 12 (gekeurd): eerst iets echts over hun werk, éé
 >
 > Congratulations on Alpha Nomos, on PC, PS5 and Xbox, and on bringing it to Comic Con Stuttgart. Cello slicing through those puppets to the beat makes a great hero. Have you ever thought about Cello as a 3D printed figure whose arms and legs move, for a con table or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -68,7 +69,7 @@ Reply-first zoals ronde 4 tot 12 (gekeurd): eerst iets echts over hun werk, éé
 >
 > I've been following the Chaos The Devil demo updates. A multi-year solo project with its own little devil hero, coming out in February, is something to be proud of. Have you ever thought about Chaos as a 3D printed figure whose arms and legs move, for your desk or as launch merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >
@@ -84,7 +85,7 @@ Reply-first zoals ronde 4 tot 12 (gekeurd): eerst iets echts over hun werk, éé
 >
 > I keep seeing players rave about the Mouseward demo, "what if Dark Souls was on the N64?" with a mouse knight. Have you ever thought about the Royal Mouse Guard as a 3D printed figure whose arms and legs move, for your booth table, your players or merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
 >

@@ -1,4 +1,5 @@
 STATUS: GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-17-outreach-ronde9-affiliates.md). Niets verstuurd. Voor do 17 en vr 18 dec: 10 affiliate-mails (tutorial- en makerkanalen, 1K tot 100K; 3 Japans). INGEPLAND door hoofdchat 11 dec: do 17 en vr 18 dec om 02:22 (Japans) en 15:22 (VS/EU), met herinneringen ronde 5, 6 en 7 volgens de telling.
+MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 9, affiliates (40%)
 
@@ -14,7 +15,7 @@ Herinnering na 5 dagen, alleen aan wie niet antwoordde, één keer; niet via for
 Eerst iets echts over hun werk, dan het aanbod, één vraag, hooguit één link (de aanmeldlink van het affiliateprogramma). Aanbod:
 - 40% van elke verkoop via hun link, via het Gumroad-affiliateprogramma (Thijs 9 dec, besluiten.md regel 116; uitgevoerd bij VRelity regel 117; aanmeldlink https://duinhouwer8.gumroad.com/affiliates).
 - Een gratis Pro-licentie om eerst zelf te testen. Grond: Thijs gaf bij VRelity een affiliatevoorstel met gratis licentie vrij (besluiten.md regel 84) en houdt de 100%-code voor reviews en printfoto's (regel 105, 117). Geen bedragen per verkoop noemen (Gumroad-kosten gaan eraf, bedrag GOK).
-Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you", tweearmig en tweebenig, best vanaf ongeveer 20 cm; zonder rig zelf riggen of aanklikken; niets uit v1.3; geen concurrent noemen (meerdere kanalen promoten AI-tools die zelf gewrichten zetten: niet noemen, wel eerlijk het verschil: rig lezen in Blender, scharnieren met stop, zelf de speling kiezen). Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-17-ronde9-adressen.md` (staat bij Thijs).
+Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt; Pro "places the joints and hinges for you", tweearmig en tweebenig, best vanaf ongeveer 25 cm (meting 12 dec, producten/blender-gewrichten/taken.md R9b); zonder rig zelf riggen of aanklikken; niets uit v1.3; geen concurrent noemen (meerdere kanalen promoten AI-tools die zelf gewrichten zetten: niet noemen, wel eerlijk het verschil: rig lezen in Blender, scharnieren met stop, zelf de speling kiezen). Adressen buiten de repo: `dortus-uitgaven/outreach/2026-12-17-ronde9-adressen.md` (staat bij Thijs).
 
 ## Voor het versturen (hoofdchat)
 1. Uur van de ontvanger: 1 Maleisië, 2 VS, 3 Japan, 4 VS, 5 VS, 6 Duitsland, 7 en 8 Japan, 9 en 10 Spanje.
@@ -34,7 +35,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 >
 > Your VRoid Studio to Blender 5.0.1 video is exactly the step right before ours, so I wanted to reach out.
 >
-> I make Click Joints, a Blender add-on that turns a character into a poseable action figure you can 3D print. Pro reads the character's rig (VRoid, Mixamo and others) and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make Click Joints, a Blender add-on that turns a character into a poseable action figure you can 3D print. Pro reads the character's rig (VRoid, Mixamo and others) and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > Since your viewers already have their characters in Blender, the next step could be holding one. Our affiliate program pays 40% of every sale through your link: https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=freedomarts3d. I'd also send you a free Pro license first, so you can try it on your own character before deciding anything.
 >
@@ -52,7 +53,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 >
 > Your video on AI software for multicolor 3D printing made me curious: have your viewers ever asked how to make one of those characters poseable, with arms and legs that move?
 >
-> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools like Tripo or Meshy work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 20 cm tall. No Blender experience needed, but it does run inside Blender.
+> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools like Tripo or Meshy work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall. No Blender experience needed, but it does run inside Blender.
 >
 > Our affiliate program pays 40% of every sale through your link: https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=hh3dp. I'd also send you a free Studio license first (with the commercial license, since you sell prints), so you can test it on one of your own characters.
 >
@@ -69,7 +70,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 > 夢天狗様
 > はじめまして。オランダのDortusのThijsと申します。
 > YouTubeで「VRoidモデルを立体化しよう！【Blender】」を拝見しました。VRoidモデルをBlenderで形にしていく流れがとても分かりやすかったです。
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidなどのキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はVRoidなどのキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで動かせるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > Gumroadのアフィリエイトプログラムでは、ご紹介リンクからの売上の40%をお支払いしています：https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=yumetengu
 > ご希望でしたら、まずはご自身のモデルで試していただけるよう、Pro版の無料ライセンスをお送りします。
 > チャンネルでご紹介いただくことは可能でしょうか？ご検討いただけましたら幸いです。
@@ -87,7 +88,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 >
 > Your full workflow from an image to a huge resin print, through Blender, is the kind of video our users look for. One step further would be a figure whose arms and legs move.
 >
-> I make Click Joints, a Blender add-on for that. Pro reads a character's rig in Blender and places the ball joints and hinges for you; hinges get an end stop so a knee doesn't bend backwards, and you set the clearance to suit your printer. Models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make Click Joints, a Blender add-on for that. Pro reads a character's rig in Blender and places the ball joints and hinges for you; hinges get an end stop so a knee doesn't bend backwards, and you set the clearance to suit your printer. Models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > Our affiliate program pays 40% of every sale through your link: https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=geekatplay. I'd also send you a free Pro license first, so you can test it before deciding anything.
 >
@@ -105,7 +106,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 >
 > Your "No Modeling Skills?" video fits our users well: people with a character they love and no modeling background.
 >
-> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable action figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 20 cm tall. No Blender experience needed.
+> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable action figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall. No Blender experience needed.
 >
 > Our affiliate program pays 40% of every sale through your link: https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=davetriesthis. I'd also send you a free Pro license first, so you can try it yourself.
 >
@@ -123,7 +124,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 >
 > In your Tripo3D video you mention personalized action figures, and that's exactly where I'd love to help: making them poseable, with arms and legs that move.
 >
-> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > Our affiliate program pays 40% of every sale through your link: https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=nadinmacht. I'd also send you a free Pro license first, so you can test it in your workshop.
 >
@@ -140,7 +141,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 > 物欲名古屋人様
 > はじめまして。オランダのDortusのThijsと申します。
 > YouTubeで「写真1枚が本物のフィギュアに。」を拝見しました。眠っていた3Dプリンターでオリジナルキャラのフィギュアができあがるところ、とても楽しかったです。
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで腕や脚を動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。ひじやひざのヒンジにはストッパーが付くので逆向きに曲がらず、すき間（クリアランス）もお使いのプリンターに合わせてご自身で選べます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで腕や脚を動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。ひじやひざのヒンジにはストッパーが付くので逆向きに曲がらず、すき間（クリアランス）もお使いのプリンターに合わせてご自身で選べます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > Gumroadのアフィリエイトプログラムでは、ご紹介リンクからの売上の40%をお支払いしています：https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=butsuyoku-nagoyajin
 > ご希望でしたら、まずはご自身のキャラクターで試していただけるよう、Pro版の無料ライセンスをお送りします。
 > チャンネルでご紹介いただくことは可能でしょうか？ご検討いただけましたら幸いです。
@@ -157,7 +158,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 > Tak Channel様
 > はじめまして。オランダのDortusのThijsと申します。
 > YouTubeで、写真1枚からTripoとBambu Lab A1 miniでフィギュアを作られた動画を拝見しました。
-> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで腕や脚を動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。ひじやひざのヒンジにはストッパーが付くので逆向きに曲がらず、すき間（クリアランス）もお使いのプリンターに合わせてご自身で選べます。腕と脚が2本ずつのキャラクター向けで、20cm前後以上のサイズが向いています。
+> 私は「Click Joints」というBlenderアドオンを作っています。Pro版はキャラクターのリグを読み取り、球体関節とヒンジを入れてくれるので、3Dプリントで腕や脚を動かせるフィギュアにできます。リグのないモデルは、先にリグを付けるか、関節の位置をご自身でクリックして指定します。ひじやひざのヒンジにはストッパーが付くので逆向きに曲がらず、すき間（クリアランス）もお使いのプリンターに合わせてご自身で選べます。腕と脚が2本ずつのキャラクター向けで、25cm前後以上のサイズが向いています。
 > Gumroadのアフィリエイトプログラムでは、ご紹介リンクからの売上の40%をお支払いしています：https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=tak-channel
 > ご希望でしたら、まずはご自身で試していただけるよう、Pro版の無料ライセンスをお送りします。
 > チャンネルでご紹介いただくことは可能でしょうか？ご検討いただけましたら幸いです。
@@ -175,7 +176,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 >
 > Your video where you make a Funko-style figure from zero with AI and a 3D printer did really well, and it made me wonder: would your viewers like the next one to have arms and legs that move?
 >
-> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > Our affiliate program pays 40% of every sale through your link: https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=doble-nodo. I'd also send you a free Pro license first, so you can try it yourself.
 >
@@ -193,7 +194,7 @@ Verder de lat van ronde 4 tot 8: nooit beweren dat wij printten of dat het klikt
 >
 > In "Crea cualquier Personaje en 3D con IA" you show how to make any character in 3D. The step after that could be a figure whose arms and legs move.
 >
-> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). Hinges get an end stop, and you set the clearance to suit your printer. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I make Click Joints, a Blender add-on that turns a character into a 3D printable poseable figure. Pro reads the character's rig and places the ball joints and hinges for you; models from AI tools work too (rig them first, or click the joints yourself). Hinges get an end stop, and you set the clearance to suit your printer. It's made for two-armed, two-legged characters and works best from about 25 cm (10 in) tall.
 >
 > Our affiliate program pays 40% of every sale through your link: https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=capacero3d. I'd also send you a free Studio license first (with the commercial license, in case you sell prints), so you can test it on your printers.
 >
