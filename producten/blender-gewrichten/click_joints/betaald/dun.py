@@ -87,8 +87,23 @@ def tel(dik, weg, t):
         STAND["dikte"] = t
 
 
+def dubbel_tekst(ob):
+    """R10 (1.2.26): welke dubbele meshes (zelfde vorm op dezelfde plek) niet mee gingen; leeg als er geen waren."""
+    namen = list(ob.get("cj_dubbel", None) or [])
+    if not namen:
+        return ""
+    return (f"Skipped {len(namen)} duplicate mesh{'es' if len(namen) > 1 else ''} (same shape in the same place: "
+            f"{', '.join(namen[:3])}{' ...' if len(namen) > 3 else ''})")
+
+
 def tekst(ob, overgeslagen=()):
     """Melding voor de koper over dunne kleding op deze dichte kopie (object of dict); leeg als er geen was."""
+    t = _tekst(ob, overgeslagen)
+    d = dubbel_tekst(ob)
+    return f"{d}. {t}" if d and t else (d or t)
+
+
+def _tekst(ob, overgeslagen=()):
     dik, weg = int(ob.get("cj_vellen_dik", 0)), int(ob.get("cj_vellen_weg", 0))
     if dik:
         mm = float(ob.get("cj_vel_dikte_mm", 0.0))
@@ -117,6 +132,9 @@ def teken(layout, context):
                          icon="MOD_SOLIDIFY")
         elif weg:
             layout.label(text="Thin clothing left out", icon="INFO")
+        n = len(ob.get("cj_dubbel", None) or [])
+        if n:  # R10: zo ziet de koper dat zijn tweede kopie niet meetelde
+            layout.label(text=f"Skipped {n} duplicate mesh{'es' if n > 1 else ''}", icon="INFO")
         return
     from . import rig
     if rig.zoek_armature(ob) is None and not ("cj_gesloten" in ob and not ob["cj_gesloten"]):

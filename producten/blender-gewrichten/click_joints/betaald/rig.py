@@ -1071,6 +1071,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         # kopie komt uit Make watertight of uit de samenvoeging hierboven; beide houden het aantal bij.
         from . import dun  # R9 (12 dec): wat er met dunne kleding (rok, cape) gebeurde; mesh is na de sneden weg
         kleding_bron = {k: mesh.get(k, 0) for k in ("cj_vellen_dik", "cj_vellen_weg", "cj_vel_dikte_mm")}
+        kleding_bron["cj_dubbel"] = list(mesh.get("cj_dubbel", None) or [])  # R10 (1.2.26)
         snippers = snipper_tekst(int(mesh.get("cj_snippers_weg", 0)), kleding_dik=bool(kleding_bron["cj_vellen_dik"]))
         # Scharnieren eerst (ellebogen, knieën, enkels), dan de kogels: het bereik uit de rig zit in de scharnieren.
         # Liggen een schouder en een elleboog te dicht bij elkaar, dan valt zo de kogel af en niet het bereik

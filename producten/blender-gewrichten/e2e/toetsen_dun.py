@@ -11,7 +11,9 @@ Eisen (zonder VRM, een paar seconden):
 (c) Thin clothing op "Leave it out": de panelen zijn weg;
 (d) Make watertight op een object met rok: de kopie houdt de rok (breedte), telt cj_vellen_dik en de melding zegt het;
 (e) een klein los vel (2 mm, zoals de stukjes achter in de nek van D) gaat ook bij Add thickness weg: met dikte sloeg
-    Figure from rig op D de nek over (CI 48974493866).
+    Figure from rig op D de nek over (CI 48974493866);
+(f) R10 (1.2.26): een zichtbare kopie van de mesh op dezelfde rig gaat niet mee in Make watertight (zelfde vorm op
+    dezelfde plek), de rok houdt zijn dikte en de meldingen zeggen dat de kopie is overgeslagen.
 Gebruik: blender -b --factory-startup --python e2e/toetsen_dun.py -- <betaalde zip>
 """
 import math
@@ -150,6 +152,44 @@ def main():
     tekst = dun.tekst(kopie)
     eis(tekst.startswith("Thin clothing kept: 8 thin pieces"), f"(d) melding: {tekst}")
     eis("Leave it out" in dun.tekst(kopie, ["Left hip (x)"]), "(d) bij een overgeslagen gewricht: tip Leave it out")
+
+    # (f) R10 (1.2.26): een zichtbare kopie op dezelfde rig laat de rok niet meer wegvallen
+    for o in list(sc.objects):
+        bpy.data.objects.remove(o)
+    arm = bpy.data.objects.new("rig", bpy.data.armatures.new("rig"))
+    sc.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    bot = arm.data.edit_bones.new("Spine")
+    bot.head, bot.tail = (0, 0, -60), (0, 0, 60)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    me = bpy.data.meshes.new("rokfiguur")
+    bm = bmesh.new()
+    lijf(bm)
+    panelen(bm)
+    bm.to_mesh(me)
+    bm.free()
+    figuren = []
+    for naam, data in (("rokfiguur", me), ("rokfiguur_kopie", me.copy())):
+        o = bpy.data.objects.new(naam, data)
+        sc.collection.objects.link(o)
+        o.modifiers.new("Armature", "ARMATURE").object = arm
+        figuren.append(o)
+    ob, dub = figuren
+    for o in sc.objects:
+        o.select_set(False)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    r = bpy.ops.click_joints.maak_gesloten()
+    kopie = bpy.context.view_layer.objects.active
+    eis(r == {"FINISHED"} and kopie is not ob, f"(f) Make watertight met kopie op de rig: {r}, {kopie.name}")
+    eis(list(kopie.get("cj_dubbel", None) or []) == [dub.name], f"(f) kopie overgeslagen: {list(kopie.get('cj_dubbel', None) or [])}")
+    eis(int(kopie.get("cj_vellen_dik", 0)) == 8, f"(f) rok houdt dikte: cj_vellen_dik {kopie.get('cj_vellen_dik')}")
+    eis(kopie.dimensions.x > 70.0, f"(f) rok in de kopie: breedte {kopie.dimensions.x:.1f} mm")
+    gesloten = [m for k, m in sys.modules.items() if k.endswith("click_joints.gesloten")][0]
+    samen = gesloten.delen_tekst([ob, dub], [])
+    eis("1 duplicate mesh skipped" in samen and "+ 1 part" not in samen, f"(f) Make watertight-melding: {samen}")
+    eis(dun.tekst(kopie).startswith("Skipped 1 duplicate mesh"), f"(f) melding Figure from rig: {dun.tekst(kopie)}")
 
     print(f"[toetsen_dun] KLAAR {len(FOUT)} FOUT")
     if FOUT:
