@@ -44,8 +44,10 @@ Nieuw: `commercie/filmpjes/recept/vervang/winkels/` (openbaar voor de blinde tes
 ## dortus.com/click-joints/creators/ (LIVE 12 dec, dortus-site a9b650c, zelf gezet)
 4 clips met nep-rok weg (curl: 0 verwijzingen, mp4 404); in de plaats stills click-joints-{en,ja}-{9x16,1x1}.jpg; 16:9-stills, posters en zip (6 beelden) vervangen. Keuring: `commercie/plaatsrij/keuring-2026-12-12-vervang-nep-rok-creators.md` (Daan ja als eerlijkheidsfix). Bron: `opmaak_creators.py`.
 
+## dortus.com home avatar/figuren-2.jpg (LIVE 12 dec, dortus-site 706193d, zelf gezet)
+Rechts nu de echte delen uit 1.2.25 uit elkaar (rok met dikte, happen in de zoom zichtbaar). Keuring: `keuring-2026-12-12-vervang-nep-rok-figuren-2.md` (Daan ja als eerlijkheidsfix, 8/8/8). curl: 200, zelfde bestand als lokaal. Bron: `figuren_render.py` + `figuren_opmaak.py`.
+
 ## Nog open
-- home `avatar/figuren-2.jpg` (rechter figuur met band): vervanger volgt.
 - Gumroad-video t8ie1vjj en de gewrichten-varianten: weghalen door de hoofdchat (geen vervanger).
 - Metricool-concepten 13 t/m 17 dec en de geplaatste TikTok 464376919, YouTube B2oYTvPmOfU, 3MZVuNhh-FA, aSZYpGMjmio, 1BLOss691Z8: video's, geen vervanger (Thijs); beslissing hoofdchat.
 - Let op (geen nep-rok, wel verouderd): media/results/vroid-* en avatar og-2026-12 tonen de delen van Pro 1.2.21 zonder rok. Dat was toen eerlijk; sinds 1.2.25 houdt Pro de rok. Kan later vervangen worden door een render van de delen uit 1.2.25.
