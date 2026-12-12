@@ -64,10 +64,10 @@ for taal in ("en", "ja"):
         tekst(dr, 470, y, "No Blender experience needed", F(SBF, 44), WIT, 6)
         label(im, "Render", F(SBF, 34), 40, 990)
     else:
-        y = tekst(dr, 470, 260, "あなたのアバターを、", F(JF, 92), WIT, 10) + 24
-        y = tekst(dr, 470, y, "その手に。", F(JF, 128), GEEL, 12) + 70
-        y = pil(dr, 470, y, "Click Joints Pro", F(SBF, 72)) + 40
-        tekst(dr, 470, y, "Blender未経験でもOK", F(JF, 46), WIT, 6)
+        y = tekst(dr, 530, 260, "あなたのアバターを、", F(JF, 86), WIT, 10) + 24
+        y = tekst(dr, 530, y, "その手に。", F(JF, 128), GEEL, 12) + 70
+        y = pil(dr, 530, y, "Click Joints Pro", F(SBF, 72)) + 40
+        tekst(dr, 530, y, "Blender未経験でもOK", F(JF, 46), WIT, 6)
         label(im, "レンダー", F(JF, 32), 40, 990)
     bewaar(im, f"2026-12-12-eerste-16x9-{taal}-1920x1080.jpg")
     if taal == "en":
