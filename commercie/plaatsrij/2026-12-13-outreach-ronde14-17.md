@@ -1,4 +1,4 @@
-STATUS: TER NAKEURING (JA 3 en 10, EN 6, 11, 17 en de dagvarianten). Moet-punten verwerkt; EN-nakeuring van 11, 13 en 27 akkoord. Mail 20 geschrapt. Niets verstuurd.
+STATUS: GEKEURD (hoofdchat 15:49: JA-nakeuring ja voor 1-5 en 8-10; tweede EN-nakeuring ja na moet T1, "holds a pose" vervangen door "poseable figure" in mail 17, 18, 19, 21, 22 door hoofdchat). Moet-punten verwerkt; EN-nakeuring van 11, 13 en 27 akkoord. Mail 20 geschrapt. Niets verstuurd.
 
 # Click Joints: outreach ronde 14 tot 17, zo 13 tot wo 16 dec 2026 (28 makers)
 
