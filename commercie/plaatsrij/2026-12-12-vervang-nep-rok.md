@@ -47,6 +47,9 @@ Nieuw: `commercie/filmpjes/recept/vervang/winkels/` (openbaar voor de blinde tes
 ## dortus.com home avatar/figuren-2.jpg (LIVE 12 dec, dortus-site 706193d, zelf gezet)
 Rechts nu de echte delen uit 1.2.25 uit elkaar (rok met dikte, happen in de zoom zichtbaar). Keuring: `keuring-2026-12-12-vervang-nep-rok-figuren-2.md` (Daan ja als eerlijkheidsfix, 8/8/8). curl: 200, zelfde bestand als lokaal. Bron: `figuren_render.py` + `figuren_opmaak.py`.
 
+## Gratis-winkelbeelden (gratis-*): NIET de versies uit vervang/winkels plaatsen
+Kapitein mat: gratis 0.1.9 verliest de rok bij Make watertight. Vervangers met geel label "Made with Pro" / "Pro版で作成" bij de figuur: `commercie/filmpjes/recept/vervang/gratis-pro/` (zelfde namen en maten, bron `opmaak_gratis_pro.py`). Blinde tests click-joints-gratis-*-gratispro-* ingezet; Daan volgt. Hoofdkeuze (figuur zonder rok, gebouwd met gratis 0.1.9) nog open: gratis heeft geen Figure from rig, dus elk gewricht apart plaatsen; niet vandaag.
+
 ## Nog open
 - Gumroad-video t8ie1vjj en de gewrichten-varianten: weghalen door de hoofdchat (geen vervanger).
 - Metricool-concepten 13 t/m 17 dec en de geplaatste TikTok 464376919, YouTube B2oYTvPmOfU, 3MZVuNhh-FA, aSZYpGMjmio, 1BLOss691Z8: video's, geen vervanger (Thijs); beslissing hoofdchat.
