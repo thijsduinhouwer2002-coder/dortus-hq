@@ -17,6 +17,12 @@ from . import kogel_lid as cursor_lid
 _oud = [None]
 _oud_markeer = [None]
 LAATSTE = [""]
+# 1.2.28 (R13, MakeHuman-koper 12 dec): de knop Hip of Shoulder met de 3D-cursor op het bot weigerde ("Too thin") op een
+# hoogte waar Figure from rig wel lukt. Riggers zetten dij- en bovenarmbot dicht bij de huid; Figure from rig zet het
+# kogelmidden eerst in het midden van de doorsnede (rig.midden_doorsnede), de knop deed dat niet. Nu wel, alleen bij
+# as-bron 3D cursor en alleen voor Hip en Shoulder.
+MIDDEN = [False]
+MIDDEN_BEGIN = "Ball moved "  # figuur.py: deze uitleg zonder "Cursor on the surface"
 PRESET = [False]  # issue 419: True tijdens de knop van een figuurpreset; kogel: cursor_lid._binnen_lid, scharnier (1.2.12): scharnier.lid_naar_buiten
 
 
@@ -48,6 +54,8 @@ def _bvh(context):
 def as_en_punt_huid(context, inst, kijk=None):
     LAATSTE[0] = ""
     punt, richting, bron = _oud[0](context, inst, kijk)
+    if bron == "CURSOR" and MIDDEN[0]:
+        return _naar_midden(context, punt, richting, bron)
     if bron != "KIJK":
         return punt, richting, bron
     uit = _bvh(context)
@@ -57,6 +65,22 @@ def as_en_punt_huid(context, inst, kijk=None):
                                                  preset=PRESET[0])
     LAATSTE[0] = wat
     return nieuw, as_, bron
+
+
+def _naar_midden(context, punt, richting, bron):
+    """Cursor binnen het lid: het punt naar het midden van de doorsnede dwars op de as (zoals Figure from rig)."""
+    from .rig import midden_doorsnede
+    uit = _bvh(context)
+    if uit is None:
+        return punt, richting, bron
+    u = eenheid_per_mm(context.scene)
+    m = richting.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    m.col[3][:3] = punt
+    nieuw = midden_doorsnede(uit[0], punt.copy(), m, u)
+    if nieuw is None or (nieuw - punt).length < 0.2 * u:
+        return punt, richting, bron
+    LAATSTE[0] = f"Ball moved {(nieuw - punt).length / u:.1f} mm to the middle of the limb"
+    return nieuw, richting, bron
 
 
 def _markeer(ob, kleur, gegevens, maat=None, u=1.0):

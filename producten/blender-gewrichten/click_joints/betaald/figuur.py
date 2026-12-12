@@ -211,7 +211,9 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     if soort_echt != "HINGE" and nieuw[0].get("cj_bijgesteld"):  # 1.2.10 (issue 410): zelfde zin als het scharnier
         from .kogel_lid import BINNEN_TEKST
         wat = nieuw[0]["cj_bijgesteld"]
-        noot = f" {wat}." if wat == BINNEN_TEKST else f" Cursor on the surface: {wat}."  # 1.2.11: issue 419
+        from .kogel_huid import MIDDEN_BEGIN
+        noot = (f" {wat}." if wat == BINNEN_TEKST or wat.startswith(MIDDEN_BEGIN)  # 1.2.28 (R13): cursor binnen het lid
+                else f" Cursor on the surface: {wat}.")  # 1.2.11: issue 419
     if nieuw[0].get("cj_heel_vlak"):  # 1.2.24 (R2)
         noot += " Hair or clothing that touches the body here was cut at the same height."
     return True, f"{naam}: {SOORT_TEKST[soort_echt].lower()}, {bereik_tekst(soort_echt, g)}.{noot}", nieuw
@@ -250,10 +252,12 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
         bron = context.active_object
         voor = {o.name for o in bpy.data.objects}
         kogel_huid.PRESET[0] = True  # 1.2.11, issue 419: alleen de knop, niet Figure from rig of Place joint
+        kogel_huid.MIDDEN[0] = self.deel in ("HIP", "SHOULDER")  # 1.2.28 (R13): kogel naar het midden van het lid
         try:
             ok, melding, _delen = plaats_gewricht(context, self.deel)
         finally:
             kogel_huid.PRESET[0] = False
+            kogel_huid.MIDDEN[0] = False
         if ok:
             te_klein = kogel_te_klein_tight(context, _delen)
             if te_klein:
