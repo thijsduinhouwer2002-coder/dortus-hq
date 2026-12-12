@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (main)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 48869335502, commit 126daf5193c74c5e9cfc7bdf344b82e0d6645e72, commitdatum 1797020962, 2026-12-11T21:18:38Z
+Referentie: referentie uit run 48963982871, commit c965150ef322a788f4a70e341c37a9df852db98c, commitdatum 1797071730, 2026-12-12T11:36:51Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -23,7 +23,7 @@ Referentie: referentie uit run 48869335502, commit 126daf5193c74c5e9cfc7bdf344b8
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | 60 px (0.003%), ruis | |
+| 2-gewricht-x.png | 4 px (0.000%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
@@ -35,7 +35,7 @@ Referentie: referentie uit run 48869335502, commit 126daf5193c74c5e9cfc7bdf344b8
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | 17 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 115 px (0.006%), ruis | |
+| 7-plat-x.png | 24 px (0.001%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
 | 9-winkel-rood-x.png | 47 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
