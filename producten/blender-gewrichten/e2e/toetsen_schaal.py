@@ -19,10 +19,13 @@ def ronde(label, scene_fn, maat_eenheden, verwacht_schaal, verwacht_mm, rig=Fals
     sc = bpy.context.scene
     ob = blok(f"blok_{label}", maat_eenheden)
     arm = None
-    if rig:  # mesh aan een armature (als ouder), zoals een FBX-figuur
+    if rig:  # mesh aan een armature (als ouder, of met een Armature-modifier), zoals een FBX-figuur
         arm = bpy.data.objects.new(f"rig_{label}", bpy.data.armatures.new(f"rig_{label}"))
         sc.collection.objects.link(arm)
-        ob.parent = arm
+        if rig == "modifier":
+            ob.modifiers.new("Armature", "ARMATURE").object = arm
+        else:
+            ob.parent = arm
     figuren.maak_actief(ob)
     bpy.context.view_layer.update()
     voor = schaal.maat_mm(ob, sc)
@@ -59,6 +62,7 @@ def alles():
     # de grootste maat (174,8 mm) en niet mm (17,5 mm, waarop elk gewricht "Too thin" gaf). Zonder rig blijft mm voorgaan.
     ronde("figuur 17,48 m aan rig", figuren.meter_scene, 17.48, 0.01, 174.8, rig=True)
     ronde("mens 1,65 m aan rig", figuren.meter_scene, 1.65, 0.1, 165.0, rig=True)
+    ronde("figuur 17,48 m met Armature-modifier", figuren.meter_scene, 17.48, 0.01, 174.8, rig="modifier")
     # Keuring 9 dec, moet 1: een STL in mm van 32 mm in de meterscene blijft 32 mm (met #1182 werd het 320 mm).
     ronde("STL 32 mm in meterscene", figuren.meter_scene, 32.0, 0.001, 32.0)
     # Te klein figuur: bij Too thin ook de maat noemen; een gewoon figuur krijgt die zin niet.
