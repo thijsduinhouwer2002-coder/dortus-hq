@@ -30,13 +30,22 @@ Nieuw: `commercie/filmpjes/recept/vervang/winkels/` (openbaar voor de blinde tes
 
 | Plek | Oud bestand | Nieuw bestand | Keuring |
 |---|---|---|---|
-| Gumroad Pro hoofdbeeld (galerij 04, 07, 14) | marketing/wachtrij/2026-12-12-eerste-16x9-en-1920x1080.jpg | vervang/winkels/2026-12-12-eerste-16x9-en-1920x1080.jpg | blinde test loopt |
-| Superhive Pro uitgelicht (00, 05) | 2026-12-12-eerste-2x1-en-2400x1200.jpg | vervang/winkels/2026-12-12-eerste-2x1-en-2400x1200.jpg | blinde test loopt |
-| itch Pro cover en galerij (00, 01, 03) | 2026-12-12-eerste-itch-cover-en-630x500.jpg, eerste-16x9-en | vervang/winkels/2026-12-12-eerste-itch-cover-en-630x500.jpg | blinde test loopt |
-| BOOTH Pro (02, 03) | 2026-12-12-eerste-vierkant-ja-1200x1200.jpg, eerste-16x9-ja | vervang/winkels/2026-12-12-eerste-vierkant-ja-1200x1200.jpg, eerste-16x9-ja | blinde test loopt |
+| Gumroad Pro hoofdbeeld (galerij 04, 07, 14) | marketing/wachtrij/2026-12-12-eerste-16x9-en-1920x1080.jpg | vervang/winkels/2026-12-12-eerste-16x9-en-1920x1080.jpg | Daan ja (eerlijkheidsfix), blinde test GESLAAGD (Gemini 1.0) |
+| Superhive Pro uitgelicht (00, 05) | 2026-12-12-eerste-2x1-en-2400x1200.jpg | vervang/winkels/2026-12-12-eerste-2x1-en-2400x1200.jpg | Daan ja (eerlijkheidsfix), blinde test GESLAAGD (Gemini 1.0) |
+| itch Pro cover en galerij (00, 01, 03) | 2026-12-12-eerste-itch-cover-en-630x500.jpg, eerste-16x9-en | vervang/winkels/2026-12-12-eerste-itch-cover-en-630x500.jpg | Daan ja (eerlijkheidsfix), blinde test GESLAAGD (Gemini 1.0) |
+| BOOTH Pro (02, 03) | 2026-12-12-eerste-vierkant-ja-1200x1200.jpg, eerste-16x9-ja | vervang/winkels/2026-12-12-eerste-vierkant-ja-1200x1200.jpg, eerste-16x9-ja | Daan ja (eerlijkheidsfix), blinde test GESLAAGD (Gemini 1.0) |
 | itch Pro JA-cover (indien gebruikt) | 2026-12-12-eerste-itch-cover-ja-630x500.jpg | vervang/winkels/2026-12-12-eerste-itch-cover-ja-630x500.jpg | |
-| Gumroad gratis (02, 03), free-vroid-figure (02) | 2026-12-12-gratis-16x9-en-1920x1080.jpg | vervang/winkels/2026-12-12-gratis-16x9-en-1920x1080.jpg | blinde test loopt |
-| itch gratis (02, 03) | 2026-12-12-gratis-itch-cover-en-630x500.jpg | vervang/winkels/2026-12-12-gratis-itch-cover-en-630x500.jpg | blinde test loopt |
-| BOOTH gratis (02) | 2026-12-12-gratis-vierkant-ja-1200x1200.jpg | vervang/winkels/2026-12-12-gratis-vierkant-ja-1200x1200.jpg | blinde test loopt |
+| Gumroad gratis (02, 03), free-vroid-figure (02) | 2026-12-12-gratis-16x9-en-1920x1080.jpg | vervang/winkels/2026-12-12-gratis-16x9-en-1920x1080.jpg | Daan ja (eerlijkheidsfix), blinde test GESLAAGD (Gemini 1.0) |
+| itch gratis (02, 03) | 2026-12-12-gratis-itch-cover-en-630x500.jpg | vervang/winkels/2026-12-12-gratis-itch-cover-en-630x500.jpg | Daan ja (eerlijkheidsfix), blinde test GESLAAGD (Gemini 1.0) |
+| BOOTH gratis (02) | 2026-12-12-gratis-vierkant-ja-1200x1200.jpg | vervang/winkels/2026-12-12-gratis-vierkant-ja-1200x1200.jpg | Daan ja (eerlijkheidsfix), blinde test GESLAAGD (Gemini 1.0) |
 | varianten met gewrichtsbolletjes (T-pose) | eerste-*-gewrichten-* | geen vervanger (lat: geen T-pose); weghalen of een still van gewone galerijbeelden | |
 | Gumroad Pro video t8ie1vjj (droomclip) | 2026-12-12-droom-16x9-en-720p.mov | geen video (Thijs): weghalen | |
+
+## dortus.com/click-joints/creators/ (LIVE 12 dec, dortus-site a9b650c, zelf gezet)
+4 clips met nep-rok weg (curl: 0 verwijzingen, mp4 404); in de plaats stills click-joints-{en,ja}-{9x16,1x1}.jpg; 16:9-stills, posters en zip (6 beelden) vervangen. Keuring: `commercie/plaatsrij/keuring-2026-12-12-vervang-nep-rok-creators.md` (Daan ja als eerlijkheidsfix). Bron: `opmaak_creators.py`.
+
+## Nog open
+- home `avatar/figuren-2.jpg` (rechter figuur met band): vervanger volgt.
+- Gumroad-video t8ie1vjj en de gewrichten-varianten: weghalen door de hoofdchat (geen vervanger).
+- Metricool-concepten 13 t/m 17 dec en de geplaatste TikTok 464376919, YouTube B2oYTvPmOfU, 3MZVuNhh-FA, aSZYpGMjmio, 1BLOss691Z8: video's, geen vervanger (Thijs); beslissing hoofdchat.
+- Let op (geen nep-rok, wel verouderd): media/results/vroid-* en avatar og-2026-12 tonen de delen van Pro 1.2.21 zonder rok. Dat was toen eerlijk; sinds 1.2.25 houdt Pro de rok. Kan later vervangen worden door een render van de delen uit 1.2.25.

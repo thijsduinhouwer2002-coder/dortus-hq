@@ -187,6 +187,7 @@ lijst = [int(x) for x in os.environ["BEELDEN"].split(",")] if os.environ.get("BE
 if os.environ.get("BEWAAR"):
     bpy.ops.wm.save_as_mainfile(filepath=os.environ["BEWAAR"])
 camd.shift_x = float(os.environ.get("SHIFT_X", "0"))   # vervangers: figuur rechts, ruimte links voor tekst (camd.shift_x < 0)
+camd.shift_y = float(os.environ.get("SHIFT_Y", "0"))   # staand: figuur lager, ruimte boven voor tekst
 VAST = globals()[os.environ["POSE"]] if os.environ.get("POSE") else None   # vervangers: één vaste pose, bv. POSE=KNIE
 for f in lijst:
     sc.frame_set(f); zet_pose(VAST if VAST is not None else pose_op_f(f)); camera_op(f)
