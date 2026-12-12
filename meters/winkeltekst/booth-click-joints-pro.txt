@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-12 22:08 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-13 00:24 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】 - Dortus - BOOTH
@@ -70,12 +70,12 @@ https://dortus.com/ja/avatar/?utm_source=booth-pro&utm_medium=winkel
 ■ サポート
 不具合の報告：https://github.com/thijsduinhouwer2002-coder/click-joints/issues （Blenderのバージョン、クリックした操作、パネルに表示されたメッセージを書いてください）
 メール：thijs@dortus.com（英語で対応します）
-Version 1.2.25。GPL-3.0-or-later。Made by Dortus.
+Version 1.2.26。GPL-3.0-or-later。Made by Dortus.
 気に入っていただけたら、BOOTHで♡（スキ）を押していただけると励みになります。作ったフィギュアの感想もお待ちしています。
 利用規約
 ライセンス：GPL-3.0-or-later。Pro は個人利用、Studio は商用利用（作ったフィギュア・プリント・STLの販売可）。Made by Dortus.
 更新情報
-Version 1.2.25
+Version 1.2.26
 Dortus
 FANBOX開設中
 3Dモデル（その他）
