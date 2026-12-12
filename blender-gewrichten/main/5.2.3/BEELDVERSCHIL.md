@@ -1,16 +1,18 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (main)
-GROOT: 4 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+GROOT: 4 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
 Referentie: referentie uit run 48965608626, commit 96da1a3cf228e8d75fbdabb611621f66e3fcb18d, commitdatum 1797072828, 2026-12-12T11:43:48Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
-| 1-paneel-x.png | 1 px (0.000%), ruis | |
+| 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
-| 13-pro-knie-schoon-x.png | gelijk | |
-| 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 98 px (0.005%), ruis | |
-| 14-pro-knie-rood-x.png | gelijk | |
-| 14b-pro-knie-rood-los-x.png | gelijk | |
+| 11-scharnier-x.png | gelijk | |
+| 12-scharnier-rood-x.png | gelijk | |
+| 13-pro-knie-schoon-x.png | 31 px (0.001%), ruis | |
+| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
+| 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
+| 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
+| 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
 | 16-figuur-rig-paneel.png | gelijk | |
@@ -31,17 +33,15 @@ Referentie: referentie uit run 48965608626, commit 96da1a3cf228e8d75fbdabb611621
 | 30a-delen-voor-paneel.png | 100898 px (38.479%), x 17 tot 267, y 44 tot 897 | GROOT |
 | 30a-delen-voor-x.png | 100898 px (4.866%), x 1301 tot 1551, y 125 tot 978 | GROOT |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 28 px (0.001%), ruis | |
+| 5-waaier-x.png | 17 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 116 px (0.006%), ruis | |
-| 8-winkel-x.png | gelijk | |
-| 9-winkel-rood-x.png | gelijk | |
+| 7-plat-x.png | 24 px (0.001%), ruis | |
+| 8-winkel-x.png | 72 px (0.003%), ruis | |
+| 9-winkel-rood-x.png | 64 px (0.003%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
 | d2-venster.png | gelijk | |
-| p13-d-x.png | gelijk | |
-| p13-e-x.png | gelijk | |
-| p14b-e-x.png | gelijk | |
-| 11-scharnier-x.png | verdwenen (wel in de referentie) | |
-| 12-scharnier-rood-x.png | verdwenen (wel in de referentie) | |
+| p13-d-x.png | 57 px (0.003%), ruis | |
+| p13-e-x.png | 8 px (0.000%), ruis | |
+| p14b-e-x.png | 9 px (0.000%), ruis | |
