@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-12 01:34 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-12 22:08 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】 - Dortus - BOOTH
@@ -13,13 +13,13 @@ Blenderの経験は不要。キャラクターを読み込んで、ボタンを�
 MixamoやVRChatのFBXは、読み込んだら高さ約30cmにスケールしてから Figure from rig をクリックしてください。Mixamo、CATS、Unity Humanoid のボーン名を読み取ります。
 English: your VRoid or VRChat avatar, standing on your desk in any pose. A Blender addon that turns it into a poseable 3D print figure with ball joints and hinges; no Blender experience needed.
 ■ 無料版・Pro・Studio のちがい
+無料版は関節を1か所ずつ（全身でクリック約50回）、Proはボタンひとつで9か所すべて（VRoidサンプル）。
 ・無料版（¥0）：ボールジョイントとピンジョイントを1か所ずつ配置。曲がる角度の表示、フィット判定の色、Auto size、mm単位のクリアランス、Make watertight、STL・3MF書き出し。https://dortus.booth.pm/items/9296940
 ・Pro（¥3,000・個人利用）：無料版のすべてに加えて、Figure from rig（ボタンひとつでフィギュア全体、ストッパーの角度はリグから）、90°・115°・135°で止まるヒンジ、リグなしでも使える部位別ボタン6つ、足首、Fit test strip、Make figurine（台座と磁石穴付きの一体フィギュア）、VRoidアバター対応。1人で、自分の制作に。
 ・Studio（¥7,800・商用利用）：Pro と同じzipに、商用ライセンスが付きます。作ったフィギュア・プリント・可動STLを販売できます（依頼制作・コミッションも可）。最大5人まで。
 ※ BOOTHで Studio を選べない場合は、こちらから：https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&utm_source=booth&utm_content=studio
 ■ VRoid・VRChatアバターを可動フィギュアに
 VRoid Studioで作ったアバター（VRChatで使っているものも）は、すでにリグを持っています。Click Joints Pro はそのリグを読み取り、ひじ・ひざ・股関節はストッパー付きのヒンジ、肩と首はボールジョイントにして、3Dプリントできる可動フィギュアにします。
-※ VRoidアバターには Version 1.2.15 以降をお使いください。
 VRM 0.x と 1.0 について：Click Joints に VRM 専用の読み込み機能はありません。VRM ファイルの中身は glTF（.glb）なので、拡張子を .glb に変えて Blender 標準の glTF インポーターで開きます。テストに使ったのは VRoid のサンプルアバターです。VRM 1.0 で書き出したファイルは、まだ個別に確認していません。
 手順（Blender を少しだけ使います）
 1. VRM の拡張子を .vrm から .glb に変え、File > Import > glTF 2.0 で開きます。Bone Dir は「Temperance」にしてください。ボーンが正しい向きになります。
@@ -70,12 +70,12 @@ https://dortus.com/ja/avatar/?utm_source=booth-pro&utm_medium=winkel
 ■ サポート
 不具合の報告：https://github.com/thijsduinhouwer2002-coder/click-joints/issues （Blenderのバージョン、クリックした操作、パネルに表示されたメッセージを書いてください）
 メール：thijs@dortus.com（英語で対応します）
-Version 1.2.24。GPL-3.0-or-later。Made by Dortus.
+Version 1.2.25。GPL-3.0-or-later。Made by Dortus.
 気に入っていただけたら、BOOTHで♡（スキ）を押していただけると励みになります。作ったフィギュアの感想もお待ちしています。
 利用規約
 ライセンス：GPL-3.0-or-later。Pro は個人利用、Studio は商用利用（作ったフィギュア・プリント・STLの販売可）。Made by Dortus.
 更新情報
-Version 1.2.24
+Version 1.2.25
 Dortus
 FANBOX開設中
 3Dモデル（その他）
