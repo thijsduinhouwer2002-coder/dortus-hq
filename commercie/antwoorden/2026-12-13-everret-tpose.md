@@ -1,6 +1,6 @@
 # Antwoord aan de Pro-koper met de MakeHuman-mens: T-pose herkent de botten slecht (13 dec 2026, nacht)
 
-STATUS: GEKEURD (keuring nee, nakeuring ja: keuring-2026-12-13-everret-tpose.md). Klaar om te versturen door de hoofdchat. De hoofdchat verstuurt vanaf thijs@dortus.com in de bestaande draad "Click Joints Pro", als antwoord op zijn mail van 12 dec 23:54 ("I just tried it with a model in t-pose and it didnt detect the bones nearly as well ..."). Naam en adres staan bij Thijs. Geen bijlagen.
+STATUS: VERZONDEN 13 dec 00:48 door de hoofdchat in de draad "Click Joints Pro", als antwoord op zijn mail van 12 dec 23:54.
 
 Zijn mail heb ik zelf niet gezien; de hoofdchat gaf de tekst en zette het bestand klaar (BasicMaleNoBones-tpose.fbx, staat bij Thijs, sha begint met 60a8fa07).
 

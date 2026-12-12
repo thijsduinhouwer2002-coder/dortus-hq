@@ -654,3 +654,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 12 dec 23:20 hoofdchat: 1.2.26 op BOOTH 9296907: beide versieregels, zip 1.2.26 aan, 1.2.25 uit, 'Successfully saved!'. curl booth.pm/ja: Version 1.2.26 x3, 1.2.25 x0.
 - 12 dec 23:20 hoofdchat: 1.2.26 op BlendKit aaa840a4: click_joints_pro-1.2.26-blendkit.zip, 'Version 1.2.26', 'Add-on saved.'; API: 1.2.26 x4.
 - 12 dec 23:49 hoofdchat: antwoord aan Studio-koper over heupen te laag en schouder in de romp verzonden in de bestaande draad (commercie/antwoorden/2026-12-12-everret-heup.md, gekeurd; zijn screenshot zelf naast de nabouw gelegd). Verbetering als R13 bij de kapitein, geen datum beloofd.
+- 13 dec 00:48 hoofdchat: antwoord aan Studio-koper over T-pose verzonden in de bestaande draad (commercie/antwoorden/2026-12-13-everret-tpose.md, keuring nee, nakeuring ja). Verbetering T-pose als R14 bij de kapitein, geen datum.
