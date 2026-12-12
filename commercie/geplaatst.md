@@ -595,3 +595,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 11 dec 22:57 hoofdchat: Click Joints Pro 1.2.24 op BOOTH 9296907 (beide versieregels, zip 1.2.24 aan, 1.2.23 uit, "Successfully saved!"; json: Version 1.2.24).
 - 11 dec 22:57 hoofdchat: Click Joints Pro 1.2.24 op BlendKit (zip 1.2.24-blendkit, "Add-on saved."; API: 1.2.24 x4).
 - 12 dec 01:12 hoofdchat: BOOTH-bericht ronde 5 #2 (清水重工, simizu-hi) verzonden via Contact this Shop (09:12 Japan), gekeurde tekst uit commercie/plaatsrij/2026-12-12-outreach-ronde5.md, zichtbaar in het gesprek GEZIEN. BOOTH 12 dec: 1 van 3. Mails 12 dec: 1 van 20.
+- 12 dec 02:07 hoofdchat: BOOTH-bericht ronde 5 #3 (afro-da-afro) verzonden via Contact this Shop (10:07 Japan), gekeurde tekst uit commercie/plaatsrij/2026-12-12-outreach-ronde5.md, zichtbaar in het gesprek GEZIEN. BOOTH 12 dec: 2 van 3. Mails 12 dec: 2 van 20.
