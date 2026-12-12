@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 28 mails (keuring-2026-12-13-outreach-ronde14-17-ja.md en -en.md; moet-punten verwerkt, EN-nakeuring van mail 11, 13 en 27: zie onderaan die keuring). Mail 20 geschrapt. Niets verstuurd.
+STATUS: TER NAKEURING (JA 3 en 10, EN 6, 11, 17 en de dagvarianten). Moet-punten verwerkt; EN-nakeuring van 11, 13 en 27 akkoord. Mail 20 geschrapt. Niets verstuurd.
 
 # Click Joints: outreach ronde 14 tot 17, zo 13 tot wo 16 dec 2026 (28 makers)
 
@@ -12,7 +12,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 ## Voor het versturen (hoofdchat)
 1. **Dubbel contact:** elke naam, handle, studio en elk adres is door de zoekagenten met grep -i gezocht in `commercie/geplaatst.md`, `commercie/plaatsrij/`, `commercie/outreach/` en `dortus-uitgaven/outreach/` (12 dec): geen treffers. Ook onderling geen dubbelen. Cyphs: nooit gemaild (alleen afgewezen in `commercie/outreach/bundel-2026-11-29-codes.md`), dus volgens de hoofdchat niets.
 2. **Telling per dag** (deze kaart): zo 13 dec 7, ma 14 dec 9, di 15 dec 7, wo 16 dec 5 (samen 28). Daarbij komen de rondes en herinneringen die al gepland staan (ronde 7 op 13 dec, ronde 8 op 15 dec, herinneringen); samen onder 20 houden, anders schuift de laatste mail van die dag een dag op.
-3. **Verzendtijd** staat bij elke mail, in Nederlandse tijd (CET), gericht op ±10 tot 11 uur bij de ontvanger. Japan en Korea: 02:00 tot 03:00 bij ons. Land met GOK: middag bij ons (ochtend VS-oost, middag Europa).
+3. **Verzendtijd** staat bij elke mail, in Nederlandse tijd (CET), gericht op ±10 tot 11 uur bij de ontvanger. Minstens 20 minuten tussen twee mails, en alinea 2 en 3 van de studiomails verschillen per dag (geen bulkmail). Eerste verzending pas op 13 dec (12 dec zit op 20). Japan en Korea: 02:00 tot 03:00 bij ons. Land met GOK: middag bij ons (ochtend VS-oost, middag Europa).
 4. **Formulieren** (mail 1 en 9, Google-formulieren): geen herinnering daarna; velden en keuze staan erbij. Mail 9 heeft geen onderwerpveld: zet de onderwerpregel als eerste regel in 要件.
 5. **Na een ja:** de code (bij Thijs), productlink met `utm_source=outreach-mail&utm_content=<handle>`, en pas dan de affiliate-aanmeldlink https://duinhouwer8.gumroad.com/affiliates?utm_source=outreach-affiliate&utm_content=<handle>.
 7. **Headers:** de EN-keurder bekeek alle 16 Steam-headers; de regels "header niet bekeken" mogen genegeerd worden (alle helden staan rechtop met twee armen en twee benen).
@@ -38,7 +38,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > よろしくお願いいたします。
 > Thijs（Dortus）
 
-### 2. たやま。 (@tayama_v), Japan. Verzenden zo 13 dec 02:10. Mail.
+### 2. たやま。 (@tayama_v), Japan. Verzenden zo 13 dec 02:20. Mail.
 - Werk: "【セルフ受肉】自分に似せたVtuber作ったぞ！【VRoid】", https://www.youtube.com/watch?v=HACea0qeY2U, 2 sep 2026: VRoid-VTuber naar zijn eigen gezicht (GEZIEN, zoekagent).
 - Waarom: een figuur van "jezelf" is de sterkste droom.
 - Kanaal: adres onder 【お問い合わせ】 op zijn YouTube-about.
@@ -54,7 +54,8 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > よろしくお願いいたします。
 > Thijs（Dortus）
 
-### 3. しーぴーでぃー cpd (@cpd-create), Japan. Verzenden zo 13 dec 02:20. Mail.
+### 3. しーぴーでぃー cpd (@cpd-create), Japan. Verzenden zo 13 dec 02:40. Mail.
+- **Hoofdchat controleert BOOTH op 18+ in Chrome vlak voor versturen.**
 - Werk: "【VroidStudio】たったの〇円で！？3Dセルフ受肉メイキング【個人勢Vtuber】", https://www.youtube.com/watch?v=pFTtsFMMZdU, 15 mei 2026: making-of van het eigen VRoid-model. Verkoopt al goods op BOOTH (GEZIEN, zoekagent; BOOTH zelf niet op 18+ te controleren, 403).
 - Waarom: eigen model en al merch. Studio, omdat cpd goods verkoopt.
 - Kanaal: adres achter de knop 「ご連絡先」 op lit.link/cpd.
@@ -69,7 +70,8 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > よろしくお願いいたします。
 > Thijs（Dortus）
 
-### 4. 希月紫季 / kizuki shiki (@kizuki4ki), Japan. Verzenden zo 13 dec 02:30. Mail.
+### 4. 希月紫季 / kizuki shiki (@kizuki4ki), Japan. Verzenden zo 13 dec 03:00. Mail.
+- **Hoofdchat controleert BOOTH op 18+ in Chrome vlak voor versturen.**
 - Werk: "【VRoid Studio】40日後に3Dお披露目するVtuber希月紫季の限界作業雑談 #1", https://www.youtube.com/watch?v=NxX3gokV5as, 18 mrt 2026: bouwt in werkstreams haar eigen VRoid-model voor een 3D-debuut rond haar vijfjarig jubileum (GEZIEN, zoekagent). Of het debuut doorging: niet gezien, dus niet naar vragen.
 - Waarom: zelfgemaakt VRoid-model, zelfstandig. Neemt ook opdrachten aan (GEZIEN); Pro is genoeg, ze verkoopt geen figuren.
 - Kanaal: adres in de sectie 「ご依頼について」 op lit.link/kizuki4ki.
@@ -85,7 +87,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > よろしくお願いいたします。
 > Thijs（Dortus）
 
-### 5. ヘアピンまみれ (@hairpin_mamire), Japan, 304K abonnees. Verzenden zo 13 dec 02:40. Mail.
+### 5. ヘアピンまみれ (@hairpin_mamire), Japan, 304K abonnees. Verzenden zo 13 dec 03:20. Mail.
 - Werk: "VTuberが自分のフィギュアを作ってみた【Part6/爪編】", https://www.youtube.com/watch?v=DpdPisU5hns, 4 jun 2026: afspeellijst waarin ze een figuur van zichzelf maakt, met de hand in klei (GEZIEN, keurder: titels Part 1 tot 3); ze heeft ook een eigen 3D-model in Blender (GEZIEN, kanaal; rig onbekend).
 - Waarom: wil aantoonbaar een figuur van haar eigen personage. Twijfel: groot kanaal, kans op antwoord kleiner; als ze met de hand boetseert, past Pro minder.
 - Kanaal: adres op haar YouTube-about (「ご連絡はメールから」).
@@ -110,7 +112,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 - Onderwerp: `Casia as a poseable figure?`
 > Hi Wyatt,
 >
-> Congratulations on releasing Twilight Requiem last month. Casia taking on the Lich King with the Witch Doctor and Cleo at her side makes a great cast. I saw there is already a Twilight Requiem merch shop: have you ever thought about a figure of Casia whose arms and legs move, next to the shirt and the poster?
+> Congratulations on releasing Twilight Requiem last month. Casia taking on the Lich King with the Witch Doctor and Cleo at her side makes a great cast. Did you model and rig Casia yourself? I saw there is already a Twilight Requiem merch shop, and I wondered whether a figure of her whose arms and legs move could stand next to the shirt and the poster.
 >
 > I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
 >
@@ -118,7 +120,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Thijs, Dortus (dortus.com)
 
-### 7. Intake Solo Works, Leash Kid, land onbekend (GOK VS). Verzenden zo 13 dec 17:10. Mail.
+### 7. Intake Solo Works, Leash Kid, land onbekend (GOK VS). Verzenden zo 13 dec 17:20. Mail.
 - Werk: https://store.steampowered.com/app/4294820/, uit op 18 nov 2026: "a physics based destruction game where you play a mischievous kid on a leash, dragged through a department store while Mom shops" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: een eenling ("Solo Works") met een held die je meteen herkent. Een poseerbare Leash Kid is grappige merch.
 - Twijfel: land onbekend; header niet bekeken.
@@ -139,6 +141,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 ## ma 14 dec (9)
 
 ### 8. 霧狼ハクア (@kirigamihakua), Japan. Verzenden ma 14 dec 02:00. Mail.
+- **Hoofdchat controleert BOOTH op 18+ in Chrome vlak voor versturen.**
 - Werk: "【A2L】3Dプリンターを買ってみた！", https://www.youtube.com/watch?v=Oq5MNUb8nws, 22 aug 2026: nieuwe VTuber kocht een Bambu Lab-printer (GEZIEN, zoekagent). Of het model zelfgemaakt is: GOK.
 - Waarom: heeft al een printer en een eigen personage.
 - Kanaal: adres in kanaal- en videobeschrijving. Daar staat: alleen werk en samenwerking; dit is een voorstel tot samenwerking.
@@ -153,7 +156,8 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > よろしくお願いいたします。
 > Thijs（Dortus）
 
-### 9. 三雲ヒカリ / Hikari Mikumo (@HikariMikumo), Japan. Verzenden ma 14 dec 02:10. Formulier.
+### 9. 三雲ヒカリ / Hikari Mikumo (@HikariMikumo), Japan. Verzenden ma 14 dec 02:20. Formulier.
+- **Hoofdchat controleert BOOTH op 18+ in Chrome vlak voor versturen.**
 - Werk: "自作3Dモデル#お披露目 配信", https://www.youtube.com/watch?v=Ve67fjnz-U8, 14 okt 2026: onthulling van haar zelfgemaakte 3D-model (GEZIEN, zoekagent).
 - Waarom: zelfgemaakt 3D-model, onafhankelijke VTuber.
 - Kanaal: Google-formulier gelinkt op piku.page/@MikumoHikari/com, keuze 「お仕事関連・Work-related」. Haar kleding is van andere BOOTH-makers: bij een ja alleen Pro (persoonlijk), geen Studio.
@@ -169,7 +173,8 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > よろしくお願いいたします。
 > Thijs（Dortus）
 
-### 10. 凡 / EgoMixer (@EgoMixer), Japan, gamemaker. Verzenden ma 14 dec 02:20. Mail.
+### 10. 凡 / EgoMixer (@EgoMixer), Japan, gamemaker. Verzenden ma 14 dec 02:40. Mail.
+- **Hoofdchat controleert BOOTH op 18+ in Chrome vlak voor versturen.**
 - Werk: "3Dプリンタで自キャラのフィギュアを作ろう", https://www.youtube.com/watch?v=IHwGlNFqUQ0, 20 dec 2025: print al figuren van eigen personages (GEZIEN, zoekagent). Activiteit in 2026: Steam-spel "Buzz or Die" op egomixer.jp (GOK). Spel met 尊厳破壊-thema: eerst nakijken op 18+ (keurder).
 - Waarom: print al eigen personages; beweegbaar is de volgende stap. Studio, omdat hij spellen verkoopt.
 - Kanaal: mail, het adres onder 「メール」 in CONTACT op egomixer.jp (niet het Google-formulier: dat is het formulier van uitgever Kodansha voor BUZZ or DIE; keuring JA moet 1). Studio geldt voor zijn eigen personages, niet per se voor die van BUZZ or DIE (personages van een mangaka voor Kodansha).
@@ -192,7 +197,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 - Onderwerp: `De jongen uit MASKED als figuur?`
 > Hoi,
 >
-> Gefeliciteerd met de release van MASKED vorige maand. Een jongen die zich met twintig maskers uit het vagevuur vecht, is een held die je onthoudt. Hebben jullie er weleens aan gedacht om hem als 3D-geprinte figuur te maken, met armen en benen die bewegen? Voor op het bureau, of als merch.
+> Gefeliciteerd met de release van MASKED vorige maand. Een jongen die zich met twintig maskers uit het vagevuur vecht, is een held die je onthoudt. Hoe zijn die twintig maskers ontstaan: eerst op papier, of meteen in 3D? En hebben jullie er weleens aan gedacht om de jongen als 3D-geprinte figuur te maken, met armen en benen die bewegen? Voor op het bureau, of als merch.
 >
 > Ik maak een Blender-add-on, Click Joints, die kogelgewrichten en scharnieren in een personage zet, zodat je het als poseerbare figuur kunt printen. Pro leest de rig van het personage en plaatst de gewrichten en scharnieren voor je. Het is gemaakt voor personages met twee armen en twee benen en werkt het best vanaf ongeveer 20 cm hoog.
 >
@@ -201,7 +206,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > Groet,
 > Thijs, Dortus (dortus.com)
 
-### 12. Speldosa Interactive, Muri: Wildwoods, Zweden (GOK). Verzenden ma 14 dec 10:10. Mail.
+### 12. Speldosa Interactive, Muri: Wildwoods, Zweden (GOK). Verzenden ma 14 dec 10:20. Mail.
 - Werk: https://store.steampowered.com/app/3284200/, uit op 7 dec 2026: "Play as Pelle, a curious cleaner muri tasked with restoring an island back to life!" (GEZIEN, appdetails 12 dec). Studio van 10 ontwikkelaars sinds 2023, eerder mobiele spellen Castle Cats en Dungeon Dogs (GEZIEN, speldosa.com 12 dec).
 - Waarom: net uitgebracht, schattige held, team dat merch kan gebruiken. Studio.
 - Twijfel: wat een "muri" is en of Pelle twee armen en benen heeft: header niet bekeken (keurder). Land GOK.
@@ -211,13 +216,13 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on launching Muri: Wildwoods last week. Pelle cleaning away the corruption and befriending critters to bring the island back to life is such a warm idea. Have you ever thought about Pelle as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
 > Thijs, Dortus (dortus.com)
 
-### 13. Oddquill Games, One Bard Move, Italië (GOK). Verzenden ma 14 dec 10:20. Mail.
+### 13. Oddquill Games, One Bard Move, Italië (GOK). Verzenden ma 14 dec 10:40. Mail.
 - Werk: https://store.steampowered.com/app/5160910/, uit op 1 dec 2026: "You are a bard the size of a salt shaker, and the kitchen wants you dead. [...] an exasperated narrator will tell everyone about it" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: een held die zo klein is als een zoutvaatje vraagt om een figuur op het bureau. Studio.
 - Twijfel: header niet bekeken; land GOK.
@@ -227,13 +232,13 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing One Bard Move this month. A bard the size of a salt shaker, a kitchen that wants him dead and a narrator who tells everyone when he fails: I love that. Have you ever thought about your bard as a 3D printed figure whose arms and legs move, towering over a real salt shaker on your desk?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
 > Thijs, Dortus (dortus.com)
 
-### 14. hommelette (HMLT), WakeFall, Frankrijk (GOK). Verzenden ma 14 dec 10:30. Mail.
+### 14. hommelette (HMLT), WakeFall, Frankrijk (GOK). Verzenden ma 14 dec 11:00. Mail.
 - Werk: https://store.steampowered.com/app/5645970/, uitgave 16 dec 2026: "After a car crash, Mara falls into a coma. In a dream that is falling apart, run, jump and climb through her shattered memories" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: lancering deze week, één heldin. Studio.
 - Twijfel: zwaar onderwerp (coma); de mail blijft licht en kort. Drukke week voor de lancering. Header niet bekeken.
@@ -243,13 +248,13 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Good luck with the launch of WakeFall on 16 December. Mara running and climbing through her own memories to find her way back is a moving idea for a platformer. Have you ever thought about Mara as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
 >
-> If you'd like to try it after the launch, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> Happy to send you a free Studio license to try it after the launch (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
 > Thijs, Dortus (dortus.com)
 
-### 15. Arcanyon studio, Ezalm: Magic's Memory, Frankrijk (GOK). Verzenden ma 14 dec 10:40. Mail.
+### 15. Arcanyon studio, Ezalm: Magic's Memory, Frankrijk (GOK). Verzenden ma 14 dec 11:20. Mail.
 - Werk: https://store.steampowered.com/app/3744470/, uit op 23 nov 2026: "A narrative-driven action RPG where each spell you use will punish you [...] unravel the secrets of magic to return home and defend the people you swore to protect" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: net uit, actie-RPG met een held. Studio.
 - Held: Freya ("Freya is a formidable and experienced warrior", Steam, GEZIEN door keurder).
@@ -259,13 +264,13 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Ezalm: Magic's Memory in November. Spells that punish you for using them is a brave idea for an action RPG. Have you ever thought about Freya as a 3D printed figure whose arms and legs move, mid-spell on your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
 > Thijs, Dortus (dortus.com)
 
-### 16. Lukasz Cnota, Wizzy the Wood, Polen (GOK). Verzenden ma 14 dec 10:50. Mail.
+### 16. Lukasz Cnota, Wizzy the Wood, Polen (GOK). Verzenden ma 14 dec 11:40. Mail.
 - Werk: https://store.steampowered.com/app/3837450/, uit op 12 nov 2026: "a 3D adventure platformer where you play as a forest creature on a quest to reclaim the Stone of Eternity from an evil sorcerer and save your tribe" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: eenling, één held. Studio.
 - Twijfel: "forest creature": of Wizzy twee armen en benen heeft, niet gezien (keurder: header bekijken; zo niet, schrappen).
@@ -275,9 +280,9 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Wizzy the Wood in November. Wizzy setting out to win back the Stone of Eternity for the tribe is a proper adventure. Have you ever thought about Wizzy as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> Some context: I build Click Joints, a Blender add-on for poseable 3D printed figures. The Pro version reads a character's rig and puts the ball joints and hinges in for you. It works on characters with two arms and two legs, best at about 20 cm or taller.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> Happy to send you a free Studio license to try it (that one includes the commercial license, should you ever want to sell figures). Just reply. If it works for you, a photo of a print would make my day. No strings attached.
 >
 > Thijs, Dortus (dortus.com)
 
@@ -293,11 +298,11 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 - Onderwerp: `Enya and Kyra as poseable figures?`
 > Hi,
 >
-> Congratulations on releasing Tamzin Twins in November. Enya and Kyra throwing swords and casting spells side by side in couch co-op is a great pair of heroes, and every character gets a miniature baseplate. Have you ever thought about the twins as two real 3D printed figures whose arms and legs move, posed together on your desk or as merch?
+> Congratulations on releasing Tamzin Twins in November. Enya and Kyra throwing swords and casting spells side by side in couch co-op is a great pair of heroes, and every character gets a miniature baseplate. Did those baseplates come from playing tabletop minis yourselves? And have you ever thought about the twins as two real 3D printed figures whose arms and legs move, posed together on your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
 > Thijs, Dortus (dortus.com)
 
@@ -305,19 +310,19 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 - Werk: https://store.steampowered.com/app/3727610/, demo sinds 27 nov 2026: "Vasily died and woke up in Abelina, a settlement in the afterlife. Now he's heading into the frontier with his companions following behind" (GEZIEN, appdetails 12 dec). Content-notitie: "mature themes and occasional depictions of stylized blood" (GEZIEN); geen 18+ (required_age 0).
 - Waarom: "hand-crafted" spel van één maker met een duidelijke held. Studio.
 - Twijfel: uitgever in Melbourne; merch kan bij de uitgever liggen. Header niet bekeken.
-- Kanaal: het ontwikkelaarsadres uit Steam support_info (niet het persadres van Indieformer).
+- Kanaal: het adres van Gabe zelf, uit Steam support_info (niet het persadres van uitgever Indieformer).
 - Onderwerp: `Vasily as a poseable figure?`
 > Hi Gabe,
 >
 > I came across the Abelina demo and loved the premise: Vasily waking up in a settlement in the afterlife, then heading into the frontier with his companions behind him. Have you ever thought about Vasily as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
 > Thijs, Dortus (dortus.com)
 
-### 19. Kumori Games, Skylark 64, land onbekend (GOK VS). Verzenden di 15 dec 16:10. Mail.
+### 19. Kumori Games, Skylark 64, land onbekend (GOK VS). Verzenden di 15 dec 16:20. Mail.
 - Werk: https://store.steampowered.com/app/2960750/, 2026: "Play as Skylark, A flying squirrel who must save The World's Tree from King Murasaki! [...] Have a friend play as Aerial, Skylark's sister in split-screen co-op" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: collect-a-thon met een held die je wilt neerzetten. Studio.
 - Twijfel: een vliegende eekhoorn: of Skylark rechtop staat met twee armen en twee benen, niet gezien (keurder: header bekijken; zo niet, schrappen).
@@ -327,16 +332,16 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > I came across Skylark 64 and smiled at the idea of a flying squirrel collecting 7 pieces of armor, with Aerial along in split-screen co-op. Have you ever thought about Skylark as a 3D printed figure whose arms and legs move, mid-glide on your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
 > Thijs, Dortus (dortus.com)
 
 ### 20. Hyacinth, Daisy la Fleur: GESCHRAPT bij de keuring
 - Moet 1 (keuring EN): geseksualiseerde heldin op het hoofdbeeld, ratings Indonesië 18, Duitsland "Sexuelle Andeutungen", Brazilië "Conteúdo sexual". Zelfde lat als ronde 12 en 13. Niet versturen.
 
-### 21. TeamSkewl, Felzi, land onbekend (GOK Europa). Verzenden di 15 dec 16:30. Mail.
+### 21. TeamSkewl, Felzi, land onbekend (GOK Europa). Verzenden di 15 dec 16:40. Mail.
 - Werk: https://store.steampowered.com/app/4922110/, uit op 1 dec 2026: "You play a small panda with a big roll: smash through crates, set off chain reactions [...] open your leaf and ride the wind" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: net uit, schattige held. Studio.
 - Twijfel: een panda die rolt; of Felzi rechtop staat met twee armen en twee benen, niet gezien (keurder: header bekijken).
@@ -346,13 +351,13 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Felzi this month. A small panda rolling through crates and gliding on a leaf is exactly the kind of hero I'd want on my desk. Have you ever thought about Felzi as a 3D printed figure whose arms and legs move, for a shelf or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
 > Thijs, Dortus (dortus.com)
 
-### 22. lit_lee (LitSoft, LLC), Crystal Cub, VS. Verzenden di 15 dec 16:40. Mail.
+### 22. lit_lee (LitSoft, LLC), Crystal Cub, VS. Verzenden di 15 dec 17:00. Mail.
 - Werk: https://store.steampowered.com/app/3638310/, 2026: "Assume the role of Biggie the Bear who stumbles upon a magical library [...] Collect all of the crystal pieces and bring it back to it's former glory" (GEZIEN, appdetails 12 dec). required_age 0, geen content descriptors (GEZIEN).
 - Waarom: cozy spel met één held. Studio.
 - Twijfel: een beer: of Biggie rechtop loopt, niet gezien (keurder). Het adres op litlee.me is afgeschermd; alleen het Steam-adres gebruiken (zoekagent).
@@ -362,13 +367,13 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Crystal Cub looks lovely: Biggie the Bear finding a glowing door on his daily hike and bringing a dormant library back to life. Have you ever thought about Biggie as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> A bit about me: I make Click Joints, a Blender add-on. Its Pro version takes a rigged character, reads the rig and places the ball joints and hinges for you, so the character can be printed as a poseable figure. It's built for two-armed, two-legged characters from about 20 cm tall.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> If that sounds fun, reply and I'll send you a free Studio license, with commercial use included in case figures ever become merch. A photo of a print would be lovely if you like it. No obligation either way.
 >
 > Thijs, Dortus (dortus.com)
 
-### 23. The Crafty Atelier (Angela), Omaha, VS. Verzenden di 15 dec 17:00 (Omaha 10:00). Mail.
+### 23. The Crafty Atelier (Angela), Omaha, VS. Verzenden di 15 dec 17:20 (Omaha 10:20). Mail.
 - Werk: BJD-tweeling Lin en Lia, in BJD-hars geprint, nu 12 hoofden in 1/8, 1/6 en 1/5, als garage kit of gemonteerd (GEZIEN, zoekagent, thecraftyatelier.com/custom-bjd/; site bijgewerkt 16 apr 2026).
 - Waarom: verkoopt 3D-geprinte BJD's. Studio.
 - Twijfel: liet het ontwerp maken door "a developer"; modelleert misschien niet zelf. De vraag gaat daarom over schalen, niet over boetseren.
@@ -384,7 +389,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Thijs, Dortus (dortus.com)
 
-### 24. 2BeeSweet (@2BeeSweet_Art), VS (GOK). Verzenden di 15 dec 17:10. Mail.
+### 24. 2BeeSweet (@2BeeSweet_Art), VS (GOK). Verzenden di 15 dec 17:40. Mail.
 - Werk: "How to Sculpt a Torso for Male BJDs", https://www.youtube.com/watch?v=DtiqhPSsqL0, 27 aug 2026; eerder een art toy in Blender (11 jun 2026). Maakt art dolls en BJD's van eigen personages, print in hars en filament, Etsy-winkel (GEZIEN, zoekagent).
 - Waarom: BJD's in Blender, eigen personages, verkoopt. Studio.
 - Kanaal: "Business Email" op haar YouTube-about.
@@ -413,13 +418,13 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on launching ASCENT: MASKLINGS in November. Lumi, Bram and Nox, each with their own melee, shield or rune style, make a great trio. Have you ever thought about them as three 3D printed figures whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I'm the maker of Click Joints, a Blender add-on that turns a rigged character into a 3D printable poseable figure: Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from around 20 cm.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> Want to try it? Reply and I'll send you a free Studio license (commercial use included). If you like the result, a photo of a print is all I'd ask. No obligation.
 >
 > Thijs, Dortus (dortus.com)
 
-### 26. Side Quest Club (@SideQuestClub_Lab), Zuid-Korea. Verzenden wo 16 dec 02:10. Mail.
+### 26. Side Quest Club (@SideQuestClub_Lab), Zuid-Korea. Verzenden wo 16 dec 02:20. Mail.
 - Werk: "[New Edit][Quest 02] CoCo Ball Joint Assembly", https://www.youtube.com/watch?v=pzSy6XSOoOw, 2 dec 2026, en "CoCo - Articulation Guide", 20 nov 2026: eigen geprinte figuur CoCo met kogelgewrichten (GEZIEN, zoekagent). Kanaal met 7 abonnees.
 - Waarom: maakt precies poseerbare geprinte figuren van een eigen personage. Ontwerpt de gewrichten al zelf, dus de vraag gaat daarover.
 - Twijfel: zeer klein kanaal; of ze verkopen: GOK. Daarom Pro, met Studio als ze verkopen.
@@ -461,9 +466,9 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 >
 > Congratulations on releasing Eletta in November. A kidnapped girl who escapes by turning everyday objects into disaster machines is a great kind of hero. Have you ever thought about Eletta as a 3D printed figure whose arms and legs move, for your desk or as merch?
 >
-> I make a Blender add-on, Click Joints, that adds ball joints and hinges to a character so it can be 3D printed as a poseable figure. Pro reads the character's rig and places the joints and hinges for you. It's made for two-armed, two-legged characters and works best from about 20 cm tall.
+> I'm the maker of Click Joints, a Blender add-on that turns a rigged character into a 3D printable poseable figure: Pro reads the rig and places the ball joints and hinges for you. It's made for two-armed, two-legged characters and works best from around 20 cm.
 >
-> If you'd like to try it, reply and I'll send you a free Studio license (with the commercial license, in case you ever sell figures). A photo of a print is all I'd hope for. No obligation.
+> Want to try it? Reply and I'll send you a free Studio license (commercial use included). If you like the result, a photo of a print is all I'd ask. No obligation.
 >
 > Thijs, Dortus (dortus.com)
 
