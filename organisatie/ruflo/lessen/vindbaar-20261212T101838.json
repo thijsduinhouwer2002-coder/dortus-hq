@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vindbaar-20261212T101838",
+   "namespace": "dortus",
+   "value": "dortus.com staat niet in de WebSearch-index; DP-artikel en Superhive zijn onze zichtbare pagina's",
+   "tags": [
+    "vindbaar"
+   ],
+   "createdAt": 1797070718366,
+   "updatedAt": 1797070718366
+  }
+ ]
+}
