@@ -1,6 +1,6 @@
 # Antwoord aan de Pro-koper met de MakeHuman-mens: heupen te laag, arm in de romp (12 dec 2026, nacht)
 
-STATUS: GEKEURD (`commercie/antwoorden/keuring-2026-12-12-everret-heup.md`: akkoord ja, geen moet; kan 1, 2, 4, 5 en 6 verwerkt). Hoofdchat, voor versturen (kan 3): leg zijn exportedbody.png naast `ev53/p26/r/dicht.png` (scratchpad); ziet zijn romp er anders uit (een hap uit de oksel in plaats van de schouderkop aan de romp), dan klopt de schouderzin niet en eerst terug naar mij. Niets verstuurd.
+STATUS: VERZONDEN 12 dec 23:49 door de hoofdchat in de draad "Click Joints Pro", als antwoord op zijn mail van 23:34. Kan 3 gedaan: zijn exportedbody.png (romp met schouderkop en stuk bovenarm, gewricht halverwege de bovenarm, dijtoppen met kogels eronder) naast ev53/p26/r/dicht.png gelegd, klopt met de schouderzin.
 De hoofdchat verstuurt vanaf thijs@dortus.com in de bestaande draad "Click Joints Pro", als antwoord op zijn mails van 12 dec 23:32 ("I've got it working in blender 5.3 ... I feel like the hip joints need to be much higher", met blenderscreenshotHL.png) en 23:34 ("It also cuts a large portion of the arm out of the body", met exportedbody.png). Naam en adres staan bij Thijs. Geen bijlagen.
 
 Zijn screenshots heb ik zelf niet gezien (niet in de Gmail-koppeling van deze sessie te vinden); de hoofdchat beschreef ze. Wat hij ziet klopt met mijn eigen nabouw (zie bronnen).
