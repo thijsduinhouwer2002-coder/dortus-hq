@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-11 23:28 NL, https://thijs-dortus.itch.io/click-joints-pro
+# GEZIEN met curl 2026-12-12 01:34 NL, https://thijs-dortus.itch.io/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro: Turn VRoid and VRChat Characters into 3D Print Action Figures with Ball Joints (Blender Add-on) by thijs_dortus
@@ -75,7 +75,7 @@ Version 1.2.24. GPL-3.0-or-later. Made by Dortus.
 Made a figure with it? A rating or a comment on this page helps others find it, and tells us what to fix first.
 More information
 Updated
-34 minutes ago
+2 hours ago
 Published
 8 days ago
 Status

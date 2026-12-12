@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-11 23:28 NL, https://extensions.blender.org/add-ons/click-joints/
+# GEZIEN met curl 2026-12-12 01:34 NL, https://extensions.blender.org/add-ons/click-joints/
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints  -  Blender Extensions
@@ -6,7 +6,7 @@ meta description: Articulated, poseable 3D print figures: ball joints, bend rang
 og:title: Click Joints
 og:description: Articulated, poseable 3D print figures: ball joints, bend range
 
-December 11 : Pay it forward.
+December 12 : Pay it forward.
 Blender is free for everyone, forever. Donate today to secure its future.
 Today, we're asking for $5.
 Together we can meet the entire funding goal for 2027. Every contribution counts.
