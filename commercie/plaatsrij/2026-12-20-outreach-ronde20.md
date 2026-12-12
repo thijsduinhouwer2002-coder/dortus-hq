@@ -98,7 +98,7 @@ Reply-first zoals ronde 14 tot 17 en 19 (gekeurd): eerst iets echts over hun wer
 >
 > That is the gap I work on. My Blender add-on, Click Joints Pro, reads a character's rig and places ball joints and hinges for you, so the character can be printed as a figure that can be posed. If a model has no rig, you click where each joint goes. It works for characters with two arms and two legs and is best from about 20 cm tall.
 >
-> I would be happy to send you a free Studio licence (commercial use included, since you sell figures) if you want to try it on one of your sculpts. If you print one, I would love to see a photo, but there is no obligation. If it ever fits your shop, there is also a 40% affiliate share on every sale through your link.
+> If you want to try it on one of your sculpts, just reply and I will send a free Studio licence (commercial use included, since you sell figures). A photo of a print would be great, though there is no obligation. And if it ever suits your customers, you would get 40% of every sale through your own link.
 >
-> Thanks for reading,
+> Kind regards,
 > Thijs (Dortus)
