@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-15-outreach-ronde8.md). Niets verstuurd. Voor di 15 en wo 16 dec: 7 nieuwe makers (5 indie-gamedevs, 2 Japanse makers die personages uit AI-3D-tools printen). Hoofdchat 12 dec 03:10: naar voren gehaald (masterplan 15 tot 20 per dag, 12 dec stond op 8): mail 1 tot 5 op 12 dec op het uur van de ontvanger, 6 en 7 (Japans) 13 dec 01:00 tot 03:00 NL.
+STATUS: GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-15-outreach-ronde8.md). Niets verstuurd. Voor di 15 en wo 16 dec: 7 nieuwe makers (5 indie-gamedevs, 2 Japanse makers die personages uit AI-3D-tools printen). Hoofdchat 12 dec 03:10: naar voren gehaald (masterplan 15 tot 20 per dag, 12 dec stond op 8): mail 1 tot 5 op 12 dec 15:07 NL (cron, telt mee in de 20); 6 en 7 (Japans) blijven op 15 en 16 dec 02:07 NL.
 
 # Click Joints: outreach ronde 8 (indie-gamedevs en AI-3D-printers)
 
