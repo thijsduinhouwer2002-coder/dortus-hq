@@ -4,3 +4,4 @@
 - 12 dec 10:38 Roep: 454604779 (nu 465006645) TikTok di 15 dec 18:00 'knee that stops at 115°' op CONCEPT: opent met graden (115°), techniek; 'Fit test strip' en eindstop zijn niet de droom.
 - 12 dec 10:38 Roep: 454604847 (nu 465006658) TikTok wo 16 dec 18:00 'knees that bend like this, 120°' op CONCEPT: tweede beeld 'The knee stops at 120°' met '+3° past limit', techniek.
 - 12 dec 10:38 Roep: 454604909 (nu 465006667) TikTok do 17 dec 18:00 'Stop guessing how far your knee bends, 115°' op CONCEPT: opent met graden, techniek. Geen van de vijf noemt AI of beweert dat wij printten; ze vallen af op (a) droom eerst. Niets gewist.
+- 12 dec 10:49 Roep: let op, in Metricool heet het TikTok-account nog @screencuts.co, maar dat is hetzelfde account als @dortusstudio (hernoemd; hoofdchat 12 dec: de droomclips staan op tiktok.com/@dortusstudio, @screencuts.co bestaat niet meer). Niets koppelen of verplaatsen; alle TikToks via Metricool gaan naar @dortusstudio.
