@@ -1,6 +1,6 @@
 # TikTok-reeks droom eerst, @dortusstudio, 13 tot 17 dec 18:00 NL
 
-STATUS: GEKEURD (Daan 12 dec: 8/9/8, akkoord ja)
+STATUS: INGEPLAND Metricool 13 tot 17 dec 18:00 NL op TikTok @screencuts.co (het enige TikTok-account in Metricool, waar ook de droomclips van 12 dec staan; @dortusstudio is niet gekoppeld), ids 465012829, 465012842, 465012854, 465012873, 465012886, AI-markering ja (GEKEURD Daan 12 dec: 8/9/8, akkoord ja)
 
 Vervangt de 5 oude TikToks (techniek eerst, paneel van eind november) die Roep op concept zette. Vijf keer dezelfde gekeurde droomfilm (8/8/8, 10,7 s, 1080x1920, eigen muziek, label Render of レンダー in elk beeld), met elke dag een andere hook. Zo testen we meteen welke hook het best werkt: zelfde film, alleen de eerste seconde verschilt.
 
