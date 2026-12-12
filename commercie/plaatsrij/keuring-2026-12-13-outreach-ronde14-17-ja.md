@@ -64,3 +64,22 @@ Akkoord: **nee** zolang moet 1 en 2 open staan. Daarna ja voor alle acht; geen n
 4. Mail 4 en 8: kizuki verkoopt goods en materialen op BOOTH, Hakua heeft een BOOTH-winkel. Volgens de lijn van mail 3 (goods, dus Studio) kan Studio hier ook; Pro is ook verdedigbaar. Hoofdchat kiest, één lijn.
 5. Mail 9: geen onderwerpveld; zet de onderwerpregel als eerste regel in 要件. Kleding is van andere BOOTH-makers: bij een ja alleen Pro (persoonlijk), geen Studio voorstellen.
 6. Mail 10: "Werk"-regel: BUZZ or DIE uit op 30 okt 2026 (GEZIEN, Steam), uitgever Kodansha. De personages van dat spel zijn getekend door een mangaka voor Kodansha; Studio geldt voor zijn eigen personages, niet per se voor die van BUZZ or DIE. In de mail niets aan te passen.
+
+## Nakeuring, za 12 dec 2026, zelfde keurder
+Wat ik keurde: de gewijzigde Japanse mails 1, 3, 4, 5, 8, 9, 10 en punt 4 van "Voor het versturen" in 2026-12-13-outreach-ronde14-17.md.
+Akkoord: **ja** voor alle acht Japanse mails (1, 2, 3, 4, 5, 8, 9, 10).
+
+| Punt | Verwerkt | Opmerking |
+|---|---|---|
+| Moet 1, mail 10 | ja | Kanaal is nu het adres onder メール op egomixer.jp, met de reden erbij; mail 10 staat niet meer in de formulierenlijst (punt 4 noemt alleen mail 1 en 9). |
+| Moet 2, mail 3 | ja | "2分もない動画に...ぎゅっと詰まっていて" klopt bij de video van 1:56. |
+| Moet 3, mail 3, 4, 8, 9, 10 | ja | Regel "Hoofdchat controleert BOOTH op 18+ in Chrome vlak voor versturen" staat bij elk. Bij een R-18-item: schrappen. |
+| Kan 1, mail 1 | ja | Eén vraag; "大変だったと思います" leest warm. |
+| Kan 2 en 3, mail 5 | ja | Werk-regel nu klei en Blender-model GEZIEN. |
+| Kan 5, mail 9 | ja | Alleen Pro; onderwerp in 要件 via punt 4. |
+| Kan 6, mail 10 | ja | Studio-notitie staat erbij. |
+| Verzendtijden | ja | 02:00 tot 03:20 en 02:00 tot 02:40 CET is 10:00 tot 11:20 JST, overdag. |
+
+Nieuwe kan-punten (blokkeren niet):
+7. Mail 5: de nieuwe zin over haar Blender-model staat vóór de uitleg van Click Joints, dus "印刷することもできます" komt voordat de lezer weet waarmee. Leest beter direct na de Click Joints-alinea, bijvoorbeeld: "Blenderでご自分の3Dモデルも作られていたので、そのモデルから動かせるフィギュアにすることもできます。"
+8. Mail 10, Werk-regel (niet zichtbaar voor de ontvanger): "Activiteit in 2026 ... (GOK)" en "eerst nakijken op 18+ (keurder)" zijn achterhaald: BUZZ or DIE uit op 30 okt 2026 (GEZIEN, Steam), 18+ nagekeken (B2: geen seksuele inhoud, leeftijd 16).

@@ -96,8 +96,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 > はじめまして。オランダのDortusのThijsと申します。
 > 「VTuberが自分のフィギュアを作ってみた」のシリーズを拝見しました。Part6の爪まで、ひとつずつ作っていく様子がとても楽しかったです。
 > ひとつ質問させてください。フィギュアを作っていて、いちばん大変だったのはどの部分でしたか？
-> Blenderでご自分の3Dモデルも作られていたので、そのモデルから動かせるフィギュアを印刷することもできます。
-> 私は「Click Joints」というBlenderアドオンを作っています。3Dモデルにリグがあれば、Pro版がそれを読み取って球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。
+> 私は「Click Joints」というBlenderアドオンを作っています。3Dモデルにリグがあれば、Pro版がそれを読み取って球体関節とヒンジを入れてくれるので、3Dプリントでポーズを変えられるフィギュアにできます。腕と脚が2本ずつのキャラクター向けで、高さ20cmくらいからがおすすめです。Blenderでご自分の3Dモデルも作られていたので、そのモデルから動かせるフィギュアにすることもできます。
 > いつか動かせるバージョンも作ってみたいと思われたら、ご返信ください。Pro版を無料でお送りします。気に入っていただけたら、印刷した写真を見せていただけるとうれしいです。義務は一切ありません。
 > 日本語に不自然な点がありましたら、ご容赦ください。
 > よろしくお願いいたします。
@@ -175,7 +174,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 
 ### 10. 凡 / EgoMixer (@EgoMixer), Japan, gamemaker. Verzenden ma 14 dec 02:40. Mail.
 - **Hoofdchat controleert BOOTH op 18+ in Chrome vlak voor versturen.**
-- Werk: "3Dプリンタで自キャラのフィギュアを作ろう", https://www.youtube.com/watch?v=IHwGlNFqUQ0, 20 dec 2025: print al figuren van eigen personages (GEZIEN, zoekagent). Activiteit in 2026: Steam-spel "Buzz or Die" op egomixer.jp (GOK). Spel met 尊厳破壊-thema: eerst nakijken op 18+ (keurder).
+- Werk: "3Dプリンタで自キャラのフィギュアを作ろう", https://www.youtube.com/watch?v=IHwGlNFqUQ0, 20 dec 2025: print al figuren van eigen personages (GEZIEN, zoekagent). Activiteit in 2026: BUZZ or DIE uit op 30 okt 2026 (GEZIEN, Steam, keurder). 18+ nagekeken door de keurder: geen seksuele inhoud, leeftijd 16.
 - Waarom: print al eigen personages; beweegbaar is de volgende stap. Studio, omdat hij spellen verkoopt.
 - Kanaal: mail, het adres onder 「メール」 in CONTACT op egomixer.jp (niet het Google-formulier: dat is het formulier van uitgever Kodansha voor BUZZ or DIE; keuring JA moet 1). Studio geldt voor zijn eigen personages, niet per se voor die van BUZZ or DIE (personages van een mangaka voor Kodansha).
 - Onderwerp: `自キャラのフィギュアについて`

@@ -120,3 +120,25 @@ Kan (mag later):
 - N1. Mail 17: wie het veiliger wil, schrijft "and every character gets a miniature baseplate", dichter bij de Steam-tekst.
 - N2. Mail 27: het onderwerp "Your digital sculpts and PU casting" past nog, maar "Full bodies or heads?" sluit beter aan bij de nieuwe vraag.
 - N3. In de kaart staan bij mail 6, 11, 13, 17, 19 en 21 nog "header niet bekeken" of "keurder: header bekijken": die zijn nu bekeken (zie A1 tot A15); de hoofdchat kan die twijfelregels negeren.
+
+## Tweede nakeuring, za 12 dec 2026, zelfde keurder
+Wat ik keurde: de nieuwe vragen in mail 6, 11 en 17, de drie nieuwe varianten van alinea 2 en 3 (ma 14: 12 tot 16; di 15: 17, 18, 19, 21, 22; wo 16: 25, 28), de verzendtijden en het kanaal van mail 18.
+Akkoord: **nee.** Eén zin in de variant van di 15 dec belooft meer dan getest is; met één woordwissel in vijf mails is het ja.
+
+| # | Punt | Uitslag |
+|---|---|---|
+| T1 | Mail 6 "Did you model and rig Casia yourself?": echte vraag over hun werk, en ook nuttig (zonder rig werkt Pro niet). Het kernteam is vier mensen; "yourself" laat ruimte voor "nee, Vlad deed dat". | goed |
+| T2 | Mail 11 "Hoe zijn die twintig maskers ontstaan: eerst op papier, of meteen in 3D?": echte vraag, natuurlijk Nederlands, "jullie" blijft consequent. | goed |
+| T3 | Mail 17 "every character gets a miniature baseplate. Did those baseplates come from playing tabletop minis yourselves?": dicht bij Steam ("miniature baseplates for all characters", "Baseplates for all characters!"), echte vraag. | goed |
+| T4 | Variant ma 14 ("Some context: ... puts the ball joints and hinges in for you ... best at about 20 cm or taller"): waar, geen "all", geen link, prijs of affiliate. "a photo of a print would make my day. No strings attached." is natuurlijk Engels. Mail 14 houdt "to try it after the launch". | goed |
+| T5 | **Variant di 15 (mail 17, 18, 19, 21, 22): "so the character can be printed as a figure that holds a pose".** Dat is een belofte over de geprinte figuur (de gewrichten zijn stijf genoeg om een houding vast te houden). Wij hebben dat niet getest; het is dezelfde soort zin als "het klikt" (regel 5, lat: niet beweren dat het klikt, niet meer beloven dan getest is). De rest van de variant ("takes a rigged character, reads the rig and places the ball joints and hinges for you", "built for two-armed, two-legged characters from about 20 cm tall") is goed. | moet T1 |
+| T6 | Variant wo 16 (mail 25, 28): "turns a rigged character into a 3D printable poseable figure: Pro reads the rig and places the ball joints and hinges for you", "commercial use included": waar en kort. | goed |
+| T7 | Verzendtijden: binnen elke dag minstens 20 minuten uit elkaar (zo 13: 17:00, 17:20; ma 14: 10:00 tot 11:40; di 15: 16:00 tot 17:40 en 18:00; wo 16: 02:00, 02:20, 03:00, 16:00, 17:00). Allemaal overdag bij de ontvanger. | goed |
+| T8 | Mail 18: kanaal is nu het adres van Gabe zelf uit Steam support_info, niet het persadres van de uitgever. | goed |
+| T9 | Alle varianten: geen link, prijs, affiliate, kleding, v1.3 of AI; Pro steeds "for you", nergens "all" of "every". | goed |
+
+### Moet
+- T1. In mail 17, 18, 19, 21 en 22: "so the character can be printed as a figure that holds a pose" wordt "so the character can be printed as a poseable figure" (of de zin na "for you" laten eindigen).
+
+### Kan
+- T2. Mail 17 heeft nu twee vragen achter elkaar; dat mag, maar de eerste (baseplates) is de sterke. Wie korter wil, laat "And have you ever thought ..." staan als losse zin zonder "And".
