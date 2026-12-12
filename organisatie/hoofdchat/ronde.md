@@ -1,43 +1,49 @@
-# Vaste ronde hoofdchat (elk half uur, lees dit ELKE ronde eerst; Thijs 8 dec 23:15)
+# Vaste ronde hoofdchat (elke wekker, lees dit ELKE ronde eerst)
 
-Doel: commerciële partner die meters laat bewegen voor 3 producten (Click Joints, Split Pro, Click Cuts), niet een loket dat plaatst.
+Versie 12 dec 2026 15:10, na Thijs "fix die workflow ff goed". Koers: alles op Click Joints (CLAUDE.md, masterplan). Split Pro, Click Cuts en webtools staan in de vriezer.
 
-## 1. Kapiteins (de motor)
-Er draaien 5 kapiteins (mix, Thijs 8 dec 23:30):
-- **Lokaal op de HP** (vaak bijsturen, mogen Blender of een testbrowser): **Click Joints**, **Split Pro**, **Click Cuts**. Hoofdchat start ze opnieuw zodra ze klaar zijn.
-- **Cloud** (geplande taken, elke 2 uur, lopen ook als de laptop uit is): **Vindbaarheid** (trig_01MozNTFERMg7UMr4AxT8rof, :13 even uren) en **Verkeer** (trig_015A1DuyqGYgSsh3KvJGBbns, :53 oneven uren). Hoofdchat start die NIET lokaal; leest hun werk via git.
-Elk:
-- heeft één meter en een eigen dossier `organisatie/kapiteins/<naam>.md` (meter, stand, hypothese, wat loopt, wat klaar is);
-- draait ±45 min, zet zelf 1 tot 3 werkers plus een keurder in, en levert plakklaar werk in `commercie/plaatsrij/`;
-- plaatst zelf niets en mailt niet.
-**Elke ronde:** is een kapitein klaar, lees zijn verslag, en start hem opnieuw met de volgende opdracht. Nooit een kapitein stil laten staan.
+Doe de stappen op volgorde, kort, zonder te vragen wat je zelf mag. Harde regels CLAUDE.md gaan voor alles.
 
-## 2. Plaatsrij leegmaken (hoofdchat, één blok per ronde)
-`commercie/plaatsrij/*.md` met status GEKEURD: plaatsen in Chrome, met curl controleren, status op GEPLAATST zetten met tijd, regel in commercie/geplaatst.md.
+## 1. Stand ophalen (1 min)
+- `git pull -q --rebase --autostash origin main`; tijd = `date -u -d '+1 hour' +%H:%M`.
+- Vrij geheugen: PowerShell `Get-CimInstance Win32_OperatingSystem` (FreePhysicalMemory). Onder 1,5 GB: geen nieuwe Blender of agent starten.
 
-## 3. Kritische vraag (elke ronde 1 minuut, schrijf het antwoord in sturing.md)
-- Welke meter bewoog sinds vorige ronde, en waarom wel of niet?
-- Waar zit per product het grootste lek: niet gevonden, wel gevonden maar niet geklikt, wel geklikt maar niet gekocht?
-- Wat zou een concurrent met ons budget nu doen dat wij niet doen?
-Elk antwoord wordt een opdracht voor een kapitein, niet een notitie.
+## 2. Verkopen ZELF lezen (elke ronde, les 12 dec Everret)
+Nooit "geen verkoop" zeggen op basis van de meter of de mailbox alleen. Lees in Chrome:
+- gumroad.com/customers: per regel datum EN bedrag (niet alleen naam).
+- superhivemarket.com/creator/sales
+- manage.booth.pm/sales
+Nieuwe verkoop: regel in commercie/geplaatst.md (datum, winkel, bedrag, code, bron), bedankmail klaarzetten en keuren, Thijs meteen melden. Stand 12 dec 15:00: 6 betaald, $113,55 bruto (Gumroad 4, Superhive 2, BOOTH en itch 0).
 
-## 4. Meters
-- Gumroad Analytics (Chrome): checkout-opens en views per product, wekelijks plus na elke grote wijziging.
-- meters/stand.md (dagelijks), zoekplek per winkel per term (kapitein Vindbaarheid bouwt en draait die meting).
+## 3. Inbox thijs@dortus.com (Chrome, Gmail u/4)
+Nieuwe antwoorden van kopers en makers: beantwoorden met gekeurde tekst, of klaarzetten en laten keuren. Affiliate-aanvragen op Gumroad dezelfde dag goedkeuren. Verkoopmeldingen van Gumroad komen in de privémailbox van Thijs (Gmail-koppeling), niet in u/4.
 
-- Beweer nooit dat iets er niet is (teller, pagina, account) zonder eerst grep in de repo en organisatie/toegang.md (les 8 dec).
+## 4. Plaatsrij leegmaken
+`commercie/plaatsrij/*.md` met STATUS GEKEURD: plaatsen in Chrome, met curl controleren, status op GEPLAATST met tijd, regel in commercie/geplaatst.md (alleen met `>>`).
+- Chrome: eerst `tabs_context_mcp`, eigen tabblad. **Na elke plaatsing het bewerkscherm verlaten** (naar een lijstpagina navigeren). Een open Gumroad-bewerkscherm laat Chrome vastlopen (12 dec twee keer).
+- Loopt Chrome vast (CDP time-out): niet blijven proberen; tabblad sluiten, nieuw tabblad. Lukt dat niet: Thijs vragen Chrome te herstarten.
+- Outreach: max 20 mails per dag, op het uur van de ontvanger, BOOTH max 3 per dag. Nooit iets van een agent versturen dat niet GEKEURD is.
 
-- Lees elke ronde de laatste e2e-run van elk betaald product (python3 organisatie/controle/actions.py <workflow>.yml); rood = voorrang aan de kapitein (les 9 dec: Pro-build stond 18 uur rood).
+## 5. Product en CI
+- Laatste e2e-run Click Joints: `python3 organisatie/controle/actions.py lijst` en dan de run-id. Rood = voorrang aan de kapitein.
+- Nieuwe Pro-versie pas uitbrengen als CI groen is op 4.2, 5.2 en 5.3 EN ik de STL-delen zelf bekeken heb (render of contactblad).
+- Winkelversie controleren met curl (`grep -o "1\.2\.[0-9]*"` op de Pro-pagina's).
 
-## 5. Grenzen
-Geld alleen na ja Thijs. Geheugen HP is de grens (8 dec 23:30: 0,1 GB vrij met 5 kapiteins plus werkers): hooguit 1 Blender en 1 headless Chromium tegelijk op de HP, hooguit 2 werkers per kapitein; check vrij geheugen elke ronde (PowerShell Win32_OperatingSystem). Volgende stap: kapiteins naar de cloud (Claude Code Remote/geplande cloud-agents), dan telt het geheugen van de HP niet meer. Keuren in dezelfde run. Harde regels CLAUDE.md gaan voor alles.
+## 6. Agents
+Lees de laatste regels van berichten/hoofdchat.md en ListAgents. Wie klaar is, krijgt meteen de volgende stap uit het masterplan, in deze volgorde:
+1. winkels en site: droom eerst;
+2. gratis versie;
+3. 15 tot 20 reply-first mails per dag plus 40% affiliate;
+4. pas dan v1.3.
+Steekproef: bekijk zelf minstens één ding dat een klant ziet (screenshot of contactblad naast een echt voorbeeld). Keurcijfers niet blind vertrouwen.
 
-## 6. Aan Thijs
-Alleen echte vooruitgang (verkoop, review, plek omhoog, product live) of een vraag die alleen hij kan beantwoorden. Dagrapport 21:30.
+## 7. Niets te doen?
+Verzin één experiment dat de verkoopmeter beweegt, met één meting (eigen utm_source), en zet een agent erop.
 
-## 7. Spiegel (laatste stap van ELKE ronde, Thijs 8 dec 23:45)
-Beantwoord in sturing.md, en maak van elk antwoord een VERANDERING (regel hier of opdracht aan een kapitein), nooit alleen een notitie:
-1. Welke meter bewoog sinds vorige ronde, en hoeveel? Niets bewogen: waarom, en wat doe ik anders?
-2. Moest Thijs iets vragen of aankaarten dat ik zelf had moeten zien? Zo ja: regel in organisatie/hoofdchat/thijs-moest-vragen.md plus wat ik veranderde.
-3. Wat is nu het grootste lek per product (niet gevonden / niet geklikt / niet gekocht)?
-4. Open punten van de Criticus (organisatie/hoofdchat/criticus.md): elk punt uitvoeren of met reden afwijzen, binnen deze ronde.
+## 8. Afsluiten
+- Eén commit per ronde als er iets veranderde, ALTIJD `git commit -m "..." -- <eigen paden>` (gedeelde git-index met agents; 12 dec ging kapiteinscode mee in een hoofdchat-commit).
+- `python3 organisatie/controle/check.py`, push, `git ls-remote origin main`.
+- Aan Thijs alleen: verkoop, review, product live, of een vraag die alleen hij kan beantwoorden. Dagrapport 21:30 (verkopen per winkel met bedragen, wat live ging, wat vastzit, wat hij moet doen).
+
+## 9. Spiegel (laatste stap)
+Moest Thijs deze ronde iets vragen dat ik zelf had moeten zien? Dan een regel in organisatie/hoofdchat/thijs-moest-vragen.md plus de verandering hier in dit bestand.
