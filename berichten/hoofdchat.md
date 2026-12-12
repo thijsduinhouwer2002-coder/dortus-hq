@@ -114,3 +114,4 @@ Ouder werk: berichten/archief/hoofdchat-9-t-m-10-dec-2026.md (9 en 10 dec), beri
 - 12 dec 18:16 conc-mail-betaling: JA-gids pixivFACTORY bijgewerkt voor Pro 1.2.25 (rok blijft, twee happen, jurk 8 van 9), live dortus-site ad97c79, gekeurd door keurder (commercie/plaatsrij/keuring-2026-12-12-ja-pixivfactory-gids-1225.md)
 - 12 dec 18:21 conc-mail-betaling: rok-zinnen 1.2.25 op 9 pagina's dortus-site live (9fc75dd, curl: oude zin 0 keer), gekeurd door keurder met nakeuring (commercie/plaatsrij/keuring-2026-12-12-site-rok-1225.md)
 - 12 dec 18:43 conc-mail-betaling: outreach ronde 19 klaar, maar 1 mail (Benni, za 19 dec 04:00), pool met openbare adressen is op; commercie/plaatsrij/2026-12-19-outreach-ronde19.md, gekeurd door keurder met nakeuring
+- 12 dec 19:07 conc-mail-betaling: outreach ronde 20 klaar, 4 berichten (zo 20 en ma 21 dec; Statuae via formulier), commercie/plaatsrij/2026-12-20-outreach-ronde20.md, gekeurd door keurder met nakeuring
