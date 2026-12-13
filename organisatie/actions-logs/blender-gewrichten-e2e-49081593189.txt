@@ -1,7 +1,7 @@
-# gemaakt: 2026-12-06T08:17:39Z
+# gemaakt: 2026-12-13T08:30:52Z
 # workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
-# run: 47623340989 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47623340989
-# commit: d15a6405 tak main gestart door push
+# run: 49081593189 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49081593189
+# commit: 563469a4 tak main gestart door push
 # mislukte stappen: beeldbericht: Beeldbericht aan Bram (alleen bij een groot of leeg plaatje dat nog niet gemeld is)
 # per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
 # wordt na 7 dagen vanzelf opgeruimd.
@@ -14,8 +14,8 @@ shell: /usr/bin/bash -e {0}
 env:
   TOKEN: ***
 ##[endgroup]
-blender-gewrichten main 3fedf1946a1a
+blender-gewrichten main c3fc91538694
 Controle omvang: NIET OK.
-  berichten/bram.md: 60129 tekens, grens 60000. Maak het korter (oud naar het archief) en commit opnieuw.
+  berichten/bram.md: 60318 tekens, grens 60000. Maak het korter (oud naar het archief) en commit opnieuw.
 controle NIET OK, bericht niet geplaatst
 ##[error]Process completed with exit code 1.
