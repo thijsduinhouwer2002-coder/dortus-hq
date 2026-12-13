@@ -1,4 +1,4 @@
-STATUS: GEKEURD door Keurder-winkeltekst (aparte keurder, 13 dec 2026: eerste keuring nee met 5 moets, nakeuring ja, alle moets opgelost)
+STATUS: GEPLAATST 13 dec (Gumroad, Superhive About en docs, itch, BOOTH; Superhive FAQ en VRM-blok nog niet: Cloudflare). GEKEURD door Keurder-winkeltekst (aparte keurder, 13 dec 2026: eerste keuring nee met 5 moets, nakeuring ja, alle moets opgelost)
 
 # Click Joints Pro: winkeltekst met de droom boven, linkrij, tabel, upgrade-FAQ (13 dec 2026)
 
