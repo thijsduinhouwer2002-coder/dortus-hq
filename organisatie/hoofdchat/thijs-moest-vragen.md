@@ -17,5 +17,6 @@ Stand per dag: 8 dec = 7.
 | 12 dec 10:58 | Thijs zag zelf de verkoop van Everret ($36,75) terwijl ik "geen nieuwe verkoop" zei | ronde.md stap 2: elke ronde Gumroad, Superhive en BOOTH zelf lezen, datum en bedrag |
 | 12 dec 15:00 | "moeten we niet ff kijken hoe het gaat met alle verkopen": meterbestand liep achter (5 i.p.v. 6) | idem, plus stand per winkel in het dagrapport |
 | 12 dec 15:05 | "zit je nu goed in de workflow?": ronde.md ging nog over 3 producten en kapiteins die niet meer bestaan | ronde.md herschreven voor Click Joints, met Chrome- en commitlessen |
+| 13 dec 18:45 | "wat doe je nu anders" en "kijk in githubs voor tiktok": uren alleen checkrondes zonder nieuws, opdracht GitHub-tools nergens vastgelegd | ronde.md stap 7: nooit twee lege rondes, agent op zwakste meter; opdrachten van Thijs meteen in HANDOFF.md; GitHub-onderzoek en outreach ronde 21 gedaan |
 
-Stand per dag: 12 dec = 3.
+Stand per dag: 12 dec = 3; 13 dec = 2.

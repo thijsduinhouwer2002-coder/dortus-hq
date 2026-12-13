@@ -39,6 +39,7 @@ Steekproef: bekijk zelf minstens één ding dat een klant ziet (screenshot of co
 
 ## 7. Niets te doen?
 Verzin één experiment dat de verkoopmeter beweegt, met één meting (eigen utm_source), en zet een agent erop.
+Twee rondes achter elkaar alleen "niets nieuws" mag niet: dan start je in deze ronde een agent op de zwakste meter (meestal: mails per dag onder 15, dan nieuwe makers zoeken en laten keuren). Elke opdracht van Thijs zet je meteen als regel in HANDOFF.md, anders raakt hij kwijt (13 dec: GitHub-tools).
 
 ## 8. Afsluiten
 - Eén commit per ronde als er iets veranderde, ALTIJD `git commit -m "..." -- <eigen paden>` (gedeelde git-index met agents; 12 dec ging kapiteinscode mee in een hoofdchat-commit).
