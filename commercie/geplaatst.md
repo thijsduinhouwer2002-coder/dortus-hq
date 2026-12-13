@@ -685,3 +685,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 13 dec 14:12 hoofdchat: ronde: geen nieuwe verkoop (Gumroad laatst 12 dec EUR 0, Superhive 12-13-26 6:32 AM $19, BOOTH 0 JPY), inbox alleen nieuwsbrieven; printfoto-pagina gelinkt vanaf /click-joints/ en in sitemap (GEZIEN).
 - 13 dec 15:08 hoofdchat: outreach ronde 7 mail 5 (Heroes and Beasts, Renato, 'Not a commission: a question about Captain Valkeria') verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden 15:08. Teller 13 dec: 8 (6 outreach plus 2 antwoorden).
 - 13 dec 16:54 hoofdchat: outreach ronde 14 mail 6 (Twilight Requiem, Wyatt, 'Casia as a poseable figure?') verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden 16:54. Teller 13 dec: 9.
+- 13 dec 17:20 hoofdchat: outreach ronde 14 mail 7 (Leash Kid, Intake Solo Works, 'Leash Kid as a poseable figure?') verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden. Teller 13 dec: 10.
