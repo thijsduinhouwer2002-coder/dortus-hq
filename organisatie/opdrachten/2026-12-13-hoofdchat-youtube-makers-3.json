@@ -1,1 +1,11 @@
-{"workflow": "youtube-makers.yml", "invoer": {}, "van": "hoofdchat", "waarom": "run met overslaan al benaderde makers en 6 nieuwe zoektermen"}
+{
+  "workflow": "youtube-makers.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "run met overslaan al benaderde makers en 6 nieuwe zoektermen",
+  "uitslag": {
+    "run_id": 49170749997,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49170749997",
+    "gestart": "2026-12-13T22:10:56Z"
+  }
+}
