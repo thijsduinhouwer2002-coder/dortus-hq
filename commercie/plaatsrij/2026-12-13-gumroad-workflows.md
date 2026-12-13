@@ -1,4 +1,4 @@
-STATUS: GEKEURD door keurder abb2016e (aparte agent, 13 dec 2026): akkoord na de 2 moets, verwerkt; ook 7 kan-punten verwerkt. Niet verwerkt: render en citaat Digital Production in free-d5 (kan).
+STATUS: KLAAR ALS CONCEPT 13 dec (Gumroad: publiceren pas na $100 en uitbetaling). GEKEURD door keurder abb2016e (aparte agent, 13 dec 2026): akkoord na de 2 moets, verwerkt; ook 7 kan-punten verwerkt. Niet verwerkt: render en citaat Digital Production in free-d5 (kan).
 
 # Gumroad Workflows Click Joints: na gratis download (5 mails) en na koop Pro (3 mails)
 
