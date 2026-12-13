@@ -6,7 +6,7 @@ Referentie: referentie uit run 49044122799, commit 7eab9da47d9041ec044086045ed4c
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
-| 11-scharnier-x.png | 2 px (0.000%), ruis | |
+| 11-scharnier-x.png | gelijk | |
 | 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
