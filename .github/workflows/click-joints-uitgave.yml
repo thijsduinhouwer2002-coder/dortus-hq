@@ -33,7 +33,7 @@ env:
   # 0.1.7 (9 Dec 2026, SCHARNIER, tak claude/blender-gratis-017): 0.1.6 plus #1182 met de mm-fix (Convert to mm: Mixamo 1,65 m
   # wordt 165 mm, mm blijft mm; Make watertight onder een geschaalde rig; maat bij Too thin). Zip uit git (LF), 4 bestanden anders
   # dan 0.1.6. Tag pas na een ja (kapitein Click Joints / hoofdchat). Een tag op deze tak start deze workflow van deze commit.
-  VERSIE: "0.1.9"
+  VERSIE: "0.1.10"
   # 0.1.7b (9 dec): tag click-joints-v0.1.7 gaf 403 bij het maken van de release (run 48412491781, twee pogingen);
   # zelfde zip en versie 0.1.7, alleen een nieuwe tag, zonder de oude te verwijderen.
   # 0.1.8 (10 dec, GRATIS-018, tak claude/blender-gratis-018): 0.1.7 plus de knop "Load sample character" (voorbeeld.py,
@@ -41,9 +41,12 @@ env:
   # 0.1.9 (10 dec, kapitein Click Joints, tak claude/blender-stap2): voorbeeld bovenaan met tip, kogelplek vooraf,
   # voortgang, waarschuwing groot model, beoordeelregel na export zonder knop of link (6.1 en 6.3). Keuring
   # keuring/2026-12-10-stap2.md. Zip uit git (LF), inhoud gelijk aan de gratis bestanden van de tak.
-  TAG: click-joints-v0.1.9
-  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.9.zip
-  SHA: b79f81338b534b0c2d521f6a32fc9424fa49077f7e52a0e225f3a518b4c24fe7
+  # 0.1.10 (13 dec, kapitein Click Joints, R12): Convert to mm kiest bij een mesh aan een rig de grootste maat (MakeHuman-FBX
+  # van 17,48 m werd 17,5 mm, nu 174,8 mm), plus de gekeurde exportzin van 11 dec. Keuring keuring/2026-12-13-gratis-0110.md.
+  # Zip uit git (LF), commit 97547855, gelijk aan dortus-uitgaven/click-joints-0.1.10/.
+  TAG: click-joints-v0.1.10
+  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.10.zip
+  SHA: d46b3db672c77e9a4767cc8695a9bc2a9b67fe3713e9516a14008fb99954e387
   EXTENSIE: click_joints
   CHANGELOG: producten/blender-gewrichten/CHANGELOG.md
 

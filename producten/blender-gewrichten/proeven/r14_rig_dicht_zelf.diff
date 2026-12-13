@@ -1,0 +1,81 @@
+diff --git a/producten/blender-gewrichten/click_joints/betaald/rig_dicht.py b/producten/blender-gewrichten/click_joints/betaald/rig_dicht.py
+index 2d0d736f..7e6c032d 100644
+--- a/producten/blender-gewrichten/click_joints/betaald/rig_dicht.py
++++ b/producten/blender-gewrichten/click_joints/betaald/rig_dicht.py
+@@ -14,6 +14,13 @@ ronde opnieuw (op de fijne mesh). Een mesh waar alles lukt merkt niets: geen ext
+ import bpy
+ 
+ DICHT_TEKST = "on a watertight copy (cuts on the original mesh lost part of it)"
++# R14 (13 dec, Pro-koper, MakeHuman-mens met Mixamo-rig in T-pose): de dijen liepen in elkaar en bij de oksels ook (124
++# paren vlakken die elkaar snijden zonder een punt te delen; in A-pose en op de nabouw 0, GEZIEN). De mesh had 0 open
++# randen, dus Make watertight bleef verborgen; de spleet tussen de benen gaf open randen en het heupscharnier kwam via
++# beide dijen op de middenlijn uit. Op 300 mm met 1.2.26: 5 gewrichten op de fijne mesh, 6 na Make watertight.
++ZELF_TEKST = "on a watertight copy (the mesh runs into itself, for example at the thighs)"
++ZELF_GRENS = 20  # paren; minder is ruis (een paar vlakken in een plooi)
++ZELF_MAX_VLAKKEN = 300000  # daarboven niet meten (tijd), dan alleen de gewone regel
+ 
+ 
+ def _terug(context, bron, voor):
+@@ -65,17 +72,50 @@ def _kopie(context, bron):
+     return kopie
+ 
+ 
++def zelf_snijdt(context, ob):
++    """True als de mesh (zoals je hem ziet, met pose) zichzelf snijdt: meer dan ZELF_GRENS paren vlakken die elkaar
++    raken zonder een punt te delen. Snel (MakeHuman-mens, 13.378 vlakken: 0,06 s)."""
++    from mathutils.bvhtree import BVHTree
++    if ob is None or ob.type != "MESH" or len(ob.data.polygons) > ZELF_MAX_VLAKKEN:
++        return False
++    oe = ob.evaluated_get(context.evaluated_depsgraph_get())
++    me = oe.to_mesh()
++    try:
++        vlakken = [tuple(p.vertices) for p in me.polygons]
++        if not vlakken or len(vlakken) > ZELF_MAX_VLAKKEN:
++            return False
++        bvh = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], vlakken)
++        tel = 0
++        for i, j in bvh.overlap(bvh):
++            if i < j and not set(vlakken[i]) & set(vlakken[j]):
++                tel += 1
++                if tel > ZELF_GRENS:
++                    return True
++        return False
++    finally:
++        oe.to_mesh_clear()
++
++
+ def met_dichte_kopie(op, context):
+     """Figure from rig (op._uit_rig), en zo nodig een tweede ronde op een dichte kopie. Geeft de uitslag van de
+     ronde die telt; op._uitslag is het bericht daarvan."""
+     bron = context.active_object
+     voor = {o.name for o in bpy.data.objects}
++    zelf = False
++    if bron is not None and bron.type == "MESH" and not bron.get("cj_voxel") and not bron.get("cj_gesloten"):
++        zelf = zelf_snijdt(context, bron)  # vóór de eerste ronde: daarna is bron verborgen en gesneden
+     uit = op._uit_rig(context)
++    verloren = getattr(op, "_verloren", 0)
++    over_n = len(getattr(op, "_overgeslagen", None) or [])
+     if (bron is None or bron.type != "MESH" or getattr(op, "_al_dicht", True)
+-            or not getattr(op, "_verloren", 0)):
++            or not (verloren or (zelf and over_n))):
+         return uit
+     eerste = op._gelukt
+-    print(f"[cj-rig] {op._verloren} joint(s) lost part of the fine mesh: again on a watertight copy", flush=True)
++    if verloren:
++        print(f"[cj-rig] {verloren} joint(s) lost part of the fine mesh: again on a watertight copy", flush=True)
++    else:
++        print(f"[cj-rig] the mesh runs into itself and {over_n} joint(s) were skipped: again on a "
++              f"watertight copy", flush=True)
+     _terug(context, bron, voor)
+     kopie = _kopie(context, bron)
+     if kopie is not None:
+@@ -84,7 +124,8 @@ def met_dichte_kopie(op, context):
+             niveau, tekst = op._uitslag
+             # Direct achter het aantal, vóór een eventuele tweede zin (zoals "2 loose bits thinner than the voxel").
+             kop, punt, rest = op._tekst.partition(". ")
+-            op._uitslag = (niveau, tekst.replace(op._tekst, f"{kop} {DICHT_TEKST}{punt}{rest}", 1))
++            reden = DICHT_TEKST if verloren else ZELF_TEKST
++            op._uitslag = (niveau, tekst.replace(op._tekst, f"{kop} {reden}{punt}{rest}", 1))
+             return uit
+         print(f"[cj-rig] watertight copy gave {op._gelukt} joints, the fine mesh {eerste}: back to the fine mesh",
+               flush=True)
