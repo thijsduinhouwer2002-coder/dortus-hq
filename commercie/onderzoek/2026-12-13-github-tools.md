@@ -136,3 +136,5 @@ eigen klein script per winkel blijft de weg; gumroad-mcp is het startpunt voor G
 
 Overgeslagen: yuki-koyama/blender-cli-rendering (laatste push 2023-11-29, niet meer onderhouden) en ChestMimic/
 blender-automatic-turntable (2017).
+
+- 13 dec 20:45 hoofdchat, steekproef gumroad-mcp: server.py (7495 bytes) zelf gelezen via curl. Alleen GET naar https://api.gumroad.com/v2 met urllib, token uit GUMROAD_ACCESS_TOKEN, geen andere hosts, geen subprocess of eval; enige afhankelijkheid mcp (GEZIEN). Veilig om te gebruiken, maar vraagt een Gumroad-toegangssleutel: aanmaken alleen na een ja van Thijs. Tot dan lezen we verkopen in Chrome.
