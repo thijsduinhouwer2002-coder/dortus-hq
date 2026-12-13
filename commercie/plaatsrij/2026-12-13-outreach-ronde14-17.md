@@ -498,3 +498,4 @@ Zwak of buiten de lat: Tonocha BJD (geen werk uit 2026 gezien), ArtTallerDoll (s
 - Mail 2 (たやま。): VERZONDEN 13 dec 03:30 vanaf thijs@dortus.com, GEZIEN in Verzonden (later dan 02:20: hoofdchat wachtte op overleg met Thijs).
 - Mail 3 (cpd): VERZONDEN 13 dec 03:50, GEZIEN in Verzonden.
 - Mail 4 (希月紫季): VERZONDEN 13 dec 04:11, GEZIEN in Verzonden.
+- Mail 5 (ヘアピンまみれ): VERZONDEN 13 dec 04:31, GEZIEN in Verzonden. Japan-deel 13 dec klaar (5 van 5).
