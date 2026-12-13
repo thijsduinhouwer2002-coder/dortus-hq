@@ -1,0 +1,53 @@
+name: YouTube-makers vinden (elke dag 07:15 NL)
+
+# 13 dec 2026, opdracht Thijs (GitHub-tools, top 1): makers vinden voor reply-first outreach Click Joints.
+# Leest alleen YouTube (sleutel YOUTUBE_API_KEY, alleen YouTube Data API v3, gratis quotum), zet niets naar buiten
+# en kost niets. Schrijft alleen commercie/vinden/youtube-*.{md,csv}, zonder mailadressen, na check.py.
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+    inputs:
+      zoek:
+        description: "Eigen zoekterm (leeg = standaardlijst)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-makers
+  cancel-in-progress: false
+
+jobs:
+  vind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      - name: Zoeken, controleren en naar main
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ZOEK: ${{ inputs.zoek }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          python3 commercie/vinden/yt_makers.py "$ZOEK"
+          cp commercie/vinden/youtube-makers.md commercie/vinden/youtube-gezien.csv "$RUNNER_TEMP/"
+          for poging in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/youtube-makers.md" "$RUNNER_TEMP/youtube-gezien.csv" commercie/vinden/
+            git add commercie/vinden
+            if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
+            git commit -q -m "YouTube-makers $(date +%F) (run ${GITHUB_RUN_ID})"
+            python3 organisatie/controle/check.py HEAD~1 HEAD
+            if git push -q origin HEAD:main; then echo "gepusht"; exit 0; fi
+            sleep $((poging * 10))
+          done
+          echo "push niet gelukt"; exit 1
