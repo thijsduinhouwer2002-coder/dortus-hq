@@ -1,1 +1,11 @@
-{"workflow": "youtube-makers.yml", "invoer": {}, "van": "hoofdchat", "waarom": "tweede run na fix gedachtestreepjes"}
+{
+  "workflow": "youtube-makers.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "tweede run na fix gedachtestreepjes",
+  "uitslag": {
+    "run_id": 49166315210,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49166315210",
+    "gestart": "2026-12-13T21:29:13Z"
+  }
+}
