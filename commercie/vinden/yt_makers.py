@@ -39,6 +39,11 @@ WINKELS = ("etsy.com", "booth.pm", "gumroad.com", "ko-fi.com", "patreon.com", "a
            "cgtrader.com", "printables.com", "thangs.com", "cults3d.com", "makerworld.com", "superhivemarket.com")
 
 
+def schoon(t):
+    """Titels van anderen: geen gedachtestreepjes of pijpen in onze openbare repo (check.py)."""
+    return re.sub(r"\s*[\u2012-\u2015\u2212]\s*", ", ", t).replace("|", "/").strip()
+
+
 def vraag(eind, **p):
     p["key"] = os.environ["YOUTUBE_API_KEY"]
     url = API + eind + "?" + urllib.parse.urlencode(p)
@@ -66,7 +71,7 @@ def main():
     nieuw, waarom = [], {}
     for term in zoek:
         d = vraag("search", part="snippet", q=term, type="video", maxResults=50,
-                  relevanceLanguage="en", publishedAfter=(datetime.datetime.utcnow() - datetime.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+                  relevanceLanguage="en", publishedAfter=(datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         if d is None:
             continue
         for it in d.get("items", []):
@@ -90,11 +95,11 @@ def main():
             if not 1000 <= subs <= 500000:   # reply-first: kleine en middelgrote makers antwoorden vaker
                 score -= 5
             term, video = waarom[c["id"]]
-            rijen.append({"kanaal": c["id"], "naam": s.get("title", "")[:60].replace("|", "/"),
+            rijen.append({"kanaal": c["id"], "naam": schoon(s.get("title", ""))[:60],
                           "handle": s.get("customUrl", ""), "land": s.get("country", "?"), "abonnees": subs,
                           "mail_in_beschrijving": "ja" if MAIL.search(beschr) else "nee",
                           "winkels": " ".join(winkel), "score": score, "zoekterm": term,
-                          "video": video.replace("|", "/"), "datum": datetime.date.today().isoformat()})
+                          "video": schoon(video), "datum": datetime.date.today().isoformat()})
     rijen.sort(key=lambda r: -r["score"])
     velden = ["kanaal", "naam", "handle", "land", "abonnees", "mail_in_beschrijving", "winkels", "score", "zoekterm", "video", "datum"]
     nieuwbestand = not os.path.exists(GEZIEN)
