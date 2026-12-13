@@ -1,1 +1,11 @@
-{"workflow": "youtube-makers.yml", "invoer": {}, "van": "hoofdchat", "waarom": "eerste run makers zoeken via YouTube API"}
+{
+  "workflow": "youtube-makers.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "eerste run makers zoeken via YouTube API",
+  "uitslag": {
+    "run_id": 49165910282,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49165910282",
+    "gestart": "2026-12-13T21:25:22Z"
+  }
+}
