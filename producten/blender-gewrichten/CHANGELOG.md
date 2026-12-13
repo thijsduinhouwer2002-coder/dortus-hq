@@ -5,6 +5,11 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
+## 0.1.11 (13 Dec 2026)
+
+### Changed
+- After your first joint with a Good fit, a small "Rate Click Joints" button at the bottom of the panel opens the reviews on Blender Extensions. No pop-up. Click it or the X and it stays away, also in other files.
+
 ## 0.1.10 (13 Dec 2026)
 
 ### Fixed

@@ -97,7 +97,8 @@ def toets(stap, eigen):
         str(t).startswith(("Not sure", "Or a hinge", "Rig found")) for _s, t in log[export:]))
 
     stap("beoordelen: Pro wijst naar Superhive en Gumroad", [w for w, _l in meld.BEOORDEEL] == ["Superhive", "Gumroad"])
-    stap("beoordelen: gratis vraagt niet (issue 981, regels extensions.blender.org)", list(meld.BEOORDEEL_GRATIS) == [])
+    stap("beoordelen: gratis wijst alleen naar de reviews op Blender Extensions (0.1.11)",
+         list(meld.BEOORDEEL_GRATIS) == [("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/")])
     scene = bpy.context.scene
 
     def schoon():
@@ -110,19 +111,31 @@ def toets(stap, eigen):
         meld.GEVRAAGD[0] = False
 
     schoon()
-    # 0.1.9 (besluit hoofdchat 10 dec): extensions-build zonder knoppen, één rustige tekstregel pas na de eerste export.
-    pro_winkels = list(meld.BEOORDEEL)
+    # 0.1.11 (hoofdchat 13 dec, masterplan stap 2): extensions-build met één knop "Rate Click Joints" na de eerste
+    # Good fit, zonder export, geen venster; weg na een klik of het kruisje. Geen Pro, prijs of winkel (regels 6.1, 6.3).
+    pro_winkels, pro_export = list(meld.BEOORDEEL), meld.EXPORT_NODIG[0]
     meld.BEOORDEEL[:] = meld.BEOORDEEL_GRATIS
-    stap("beoordelen gratis: geen tekst vóór een export", not meld.vraag_tekst(scene) and not meld.vraag_beoordeling(scene))
-    scene["cj_laatste_export"] = ["/tmp/paneel_gratis_A.stl"]
+    meld.EXPORT_NODIG[0] = False  # zoals in de gratis build
+    stap("beoordelen gratis: geen tekstregel meer naast de knop", not meld.vraag_tekst(scene))
+    lijf["cj_passing"] = "groen"
     log_t = []
+    OPS.clear()
     meld.CLICK_JOINTS_PT_meld.draw(SimpleNamespace(layout=Nep(log_t)), SimpleNamespace(scene=scene))
     knoppen = [t for s_, t in log_t if s_ == "op"]
-    stap("beoordelen gratis: na export alleen tekst, geen knop of link behalve Report a problem",
-         meld.vraag_tekst(scene) and plek(log_t, "label", "Enjoying Click Joints") >= 0 and knoppen == ["click_joints.meld"],
-         str(log_t))
-    stap("beoordelen gratis: tekst noemt geen Pro, prijs of winkel om te kopen",
-         not any(w in " ".join(meld.TEKST_GRATIS) for w in ("Pro", "$", "Gumroad", "Superhive", "buy", "Buy")))
+    stap("beoordelen gratis: na Good fit zonder export de knop Rate Click Joints, kruisje en Report a problem",
+         "cj_laatste_export" not in scene and plek(log_t, "label", "Happy with it") == 0
+         and knoppen == [f"Rate {meld.manifest()[0]}", "", "click_joints.meld"], str(log_t))  # gratis manifest: Click Joints
+    stap("beoordelen gratis: knop en kruisje via click_joints.beoordeel", OPS[:2] == ["click_joints.beoordeel"] * 2, str(OPS))
+    stap("beoordelen gratis: geen Pro, prijs of winkel om te kopen in de knop",
+         not any(w in " ".join(str(t) for s_, t in log_t if s_ != "op" or not str(t).startswith("Rate "))
+                 for w in ("Pro", "$", "Gumroad", "Superhive", "buy", "Buy")))
+    bpy.ops.click_joints.beoordeel(url="")  # het kruisje
+    log_t = []
+    meld.CLICK_JOINTS_PT_meld.draw(SimpleNamespace(layout=Nep(log_t)), SimpleNamespace(scene=scene))
+    stap("beoordelen gratis: na het kruisje weg, Report a problem blijft",
+         [t for s_, t in log_t if s_ == "op"] == ["click_joints.meld"], str(log_t))
+    del lijf["cj_passing"]
+    meld.EXPORT_NODIG[0] = pro_export
     meld.BEOORDEEL[:] = pro_winkels
     schoon()
     stap("beoordelen: niet zonder goed resultaat", not meld.goed_resultaat([lijf]) and not meld.vraag_beoordeling(scene))

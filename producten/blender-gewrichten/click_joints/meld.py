@@ -60,11 +60,12 @@ def url_hier():
 # Approved staat (GEZIEN 8 dec; GOK: nieuwe versies gaan mogelijk zonder handmatige keuring online). Regels 6.1 en 6.3 van de voorwaarden gaan over kopen en reclame,
 # niet over beoordelen. Daarom terug in 0.1.6 (conversie, 8 dec): één knop "Rate Click Joints" (knoptekst_beoordeel),
 # geen venster, weg na een klik of het kruisje. Leeg = geen regel.
-BEOORDEEL_GRATIS = ()
-# 0.1.9 (besluit hoofdchat 10 dec, masterplan stap 2): de extensions-build krijgt geen knop meer, alleen één vaste,
-# rustige tekstregel onderaan, pas na de eerste export (dan heeft de gebruiker iets om te printen). Geen venster, geen
-# knop, geen link. De direct-build (onze eigen winkels) zet BEOORDEEL op een knop; dan vervalt deze regel.
-TEKST_GRATIS = ("Enjoying Click Joints? A rating on", "Blender Extensions helps others find it.")
+# 0.1.9 (besluit hoofdchat 10 dec) had hier alleen een tekstregel na de eerste export. 0.1.11 (hoofdchat 13 dec,
+# masterplan stap 2: 967 downloads en 0 reviews, GEZIEN op extensions.blender.org) zet de knop van 0.1.6 terug: na het
+# eerste gewricht met Good fit, geen venster, weg na een klik of het kruisje. Link nagekeken met curl op 13 dec (200).
+BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
+# Tekstregel van 0.1.9, alleen nog voor een build zonder winkels (BEOORDEEL leeg). Leeg = geen regel.
+TEKST_GRATIS = ()
 BEOORDEEL = list(BEOORDEEL_GRATIS)
 MERK = "rating_asked"
 # Issue 660: in de gratis versie is het eerste gewricht met Good fit al het eerste succes. Wie vastloopt vóór een

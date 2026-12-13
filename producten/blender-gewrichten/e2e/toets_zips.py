@@ -108,11 +108,14 @@ for n in namen:
 # Opnieuw 13 dec (kapitein Click Joints, R12): gratis 0.1.10 = 0.1.9 plus schaal.py (Convert to mm: een mesh aan een rig
 # kiest de grootste maat, MakeHuman-FBX van 17,48 m wordt 174,8 mm in plaats van 17,5 mm) en manifest 0.1.10. Keuring
 # keuring/2026-12-13-gratis-0110.md. Nergens de betaalde versie.
+# Opnieuw 13 dec (kapitein Click Joints, masterplan stap 2): gratis 0.1.11 = 0.1.10 plus meld.py (knop "Rate Click Joints"
+# naar de reviews op extensions.blender.org na de eerste Good fit, zoals 0.1.6; geen tekstregel meer) en manifest 0.1.11.
+# Keuring keuring/2026-12-13-gratis-0111.md. Nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "b4ea43876c9d1ba54ff7e08584482a063b25c76e581c9543bd7c1968021c674d",
+    "blender_manifest.toml": "9d96d450049d5b4f09d24b4a495141e971c312e9093c130a396d7aa242b0f656",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
@@ -122,7 +125,7 @@ GEKEURD = {
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
-    "meld.py": "3712dd350126c561f51fe1539d85c2876410c55ffe6bd6bd9ced371c60b7a330",
+    "meld.py": "3ee6859ec72152e14178b9f9560302a10fa1a841d9aab7deb1b92b08ca5dfd3c",
     "paneel.py": "b5f58a4f6ab66efe98bcc597f83151ce08dad9cececf079434b653c9583392da",
     "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
     "schaal.py": "646124d04f8b043d02e27f1b3084c6ee8f204e5e785823d7a31d1e002613cdbe",
