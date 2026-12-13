@@ -1,6 +1,6 @@
 # Prints-galerij en Print of the month op dortus.com (13 dec 2026, 10:40)
 
-**EERST AAN THIJS VOORLEGGEN. NIET LIVE.** Nieuwe belofte met een prijs: elke maand een gratis Studio-licentie ($49), of een gratis upgrade naar Studio. De hoofdchat legt dit eerst aan Thijs voor; pas na zijn ja mergen.
+STATUS: GEPLAATST 13 dec na ja van Thijs (dortus.com/click-joints/prints/ live).
 
 ## Status
 - Gebouwd en gekeurd, staat op tak `prints-galerij` in de site-repo (commit 8dde602, gepusht; `git ls-remote origin prints-galerij` toont hem). Main is niet aangeraakt.
