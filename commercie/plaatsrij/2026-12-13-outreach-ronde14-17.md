@@ -491,3 +491,7 @@ Reply-first zoals ronde 4, 6 en 13 (gekeurd): eerst iets echts over hun eigen we
 
 ## Afgevallen (kort)
 Zwak of buiten de lat: Tonocha BJD (geen werk uit 2026 gezien), ArtTallerDoll (site half af), krr3d (fanbeeldjes, niet beweegbaar), Working Title Models en EJBScaleArt (schaalfiguren, te klein), Kiyo's 3D Printing Crafts (één AI-figuur van een gast, nu andere dingen), Aviyue (Live2D), Sime Returns (Steam: "revealing clothing"), Joshua Schiergens (groot, doet betaalde deals). Al benaderd of eerder afgewezen: zie de zoekverslagen (o.a. Sonia Verdu/Shira staat al in de mappen; alleen formulier). Geen openbaar adres: ME-らぶりぃ, 春凪さく, Elsie Moonshadow, Lantern Lane Press (alleen Etsy-berichten), en anderen.
+
+## Verzendlog (hoofdchat)
+- 13 dec 01:59 18+-controle in Chrome: cpd.booth.pm (21 items), cpdtrpg.booth.pm (36), cpd.fanbox.cc (profiel en 10 posts), kizuki4ki.booth.pm (28): geen R-18. Mail 3 en 4 blijven.
+- Mail 1 (錫奏まい): VERZONDEN 13 dec 02:00 via Google-formulier, keuze その他, 'Je antwoord is opgeslagen' GEZIEN.
