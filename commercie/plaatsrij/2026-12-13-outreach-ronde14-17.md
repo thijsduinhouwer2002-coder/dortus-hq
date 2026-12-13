@@ -495,3 +495,4 @@ Zwak of buiten de lat: Tonocha BJD (geen werk uit 2026 gezien), ArtTallerDoll (s
 ## Verzendlog (hoofdchat)
 - 13 dec 01:59 18+-controle in Chrome: cpd.booth.pm (21 items), cpdtrpg.booth.pm (36), cpd.fanbox.cc (profiel en 10 posts), kizuki4ki.booth.pm (28): geen R-18. Mail 3 en 4 blijven.
 - Mail 1 (錫奏まい): VERZONDEN 13 dec 02:00 via Google-formulier, keuze その他, 'Je antwoord is opgeslagen' GEZIEN.
+- Mail 2 (たやま。): VERZONDEN 13 dec 03:30 vanaf thijs@dortus.com, GEZIEN in Verzonden (later dan 02:20: hoofdchat wachtte op overleg met Thijs).
