@@ -667,3 +667,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 13 dec 02:00 hoofdchat: outreach ronde 14 mail 1 (錫奏まい, VRoid) verzonden via haar Google-formulier, tekst letterlijk uit de kaart, 'antwoord opgeslagen' GEZIEN. 18+-controle cpd (2 BOOTH-winkels, FANBOX) en kizuki4ki (BOOTH): geen R-18.
 - 13 dec 03:30 hoofdchat: outreach ronde 14 mail 2 (たやま。, VRoid) verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden.
 - 13 dec 03:35 hoofdchat: antwoord aan Dex (draad 'Gino, but poseable?') verzonden: code heeft geen einddatum (GEZIEN Gumroad: 0/1, No end date, Live). Gekeurd JA.
+- 13 dec 03:50 hoofdchat: outreach ronde 14 mail 3 (cpd, VRoid, Studio-aanbod) verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden.
