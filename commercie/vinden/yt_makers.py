@@ -11,6 +11,7 @@ Quotum: search.list = 100 eenheden, channels.list = 1 per 50 kanalen. Standaard 
 Gebruik: YOUTUBE_API_KEY=... python3 commercie/vinden/yt_makers.py ["eigen zoekterm"]
 """
 import csv
+import html
 import datetime
 import json
 import os
@@ -43,7 +44,7 @@ WINKELS = ("etsy.com", "booth.pm", "gumroad.com", "ko-fi.com", "patreon.com", "a
 
 def schoon(t):
     """Titels van anderen: geen gedachtestreepjes of pijpen in onze openbare repo (check.py)."""
-    return re.sub(r"\s*[\u2012-\u2015\u2212]\s*", ", ", t).replace("|", "/").strip()
+    return re.sub(r"\s*[\u2012-\u2015\u2212]\s*", ", ", html.unescape(t)).replace("|", "/").strip()
 
 
 def benaderd():
