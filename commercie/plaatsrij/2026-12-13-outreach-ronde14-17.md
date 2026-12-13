@@ -499,3 +499,4 @@ Zwak of buiten de lat: Tonocha BJD (geen werk uit 2026 gezien), ArtTallerDoll (s
 - Mail 3 (cpd): VERZONDEN 13 dec 03:50, GEZIEN in Verzonden.
 - Mail 4 (希月紫季): VERZONDEN 13 dec 04:11, GEZIEN in Verzonden.
 - Mail 5 (ヘアピンまみれ): VERZONDEN 13 dec 04:31, GEZIEN in Verzonden. Japan-deel 13 dec klaar (5 van 5).
+- Mail 1 (錫奏まい): ANTWOORD 13 dec 06:28, vriendelijk nee: heeft geen 3D-printer. Vertelde wel wat ze veranderde (gezicht en haartextuur, minder VRoid-achtig). Geen vervolg nodig. Les: printer-bezit vooraf zwaarder wegen (stond als twijfel GOK in de kaart).

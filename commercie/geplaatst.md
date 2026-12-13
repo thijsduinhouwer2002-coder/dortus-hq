@@ -670,3 +670,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 13 dec 03:50 hoofdchat: outreach ronde 14 mail 3 (cpd, VRoid, Studio-aanbod) verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden.
 - 13 dec 04:11 hoofdchat: outreach ronde 14 mail 4 (希月紫季, VRoid) verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden.
 - 13 dec 04:31 hoofdchat: outreach ronde 14 mail 5 (ヘアピンまみれ) verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden. Telling 13 dec: 7 (Everret, Dex, mail 1 tot 5).
+- 13 dec 06:50 hoofdchat: antwoord 錫奏まい (ronde 14 mail 1) gelezen: nee, geen 3D-printer. Niet verder benaderen.
