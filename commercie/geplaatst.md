@@ -671,3 +671,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 13 dec 04:11 hoofdchat: outreach ronde 14 mail 4 (希月紫季, VRoid) verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden.
 - 13 dec 04:31 hoofdchat: outreach ronde 14 mail 5 (ヘアピンまみれ) verzonden, tekst letterlijk uit de kaart, GEZIEN in Verzonden. Telling 13 dec: 7 (Everret, Dex, mail 1 tot 5).
 - 13 dec 06:50 hoofdchat: antwoord 錫奏まい (ronde 14 mail 1) gelezen: nee, geen 3D-printer. Niet verder benaderen.
+- 13 dec 10:15 hoofdchat: gratis Click Joints 0.1.11 (knop Rate Click Joints na de eerste Good fit, masterplan stap 2) live op extensions.blender.org: curl toont 0.1.11 (x11). Tag click-joints-v0.1.11 op 563469a4 opnieuw gepusht na ja van Thijs (de eerste tag kwam van de release-stap en startte geen upload); run 49091153893 groen. e2e 49081593189 groen op 4.2.23, 5.2.3, 5.3.0. Andere winkels houden de direct-zip 0.1.10 (alleen het versienummer zou verschillen).
