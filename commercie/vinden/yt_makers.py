@@ -30,6 +30,8 @@ ZOEK = [
     "ball jointed doll blender", "BJD 3d print", "3d printed action figure blender",
     "articulated figure 3d print", "VRChat avatar 3d print", "indie game merch figure",
     "blender character to 3d print", "poseable figure 3d print", "Mixamo character 3d print",
+    "resin kit doll 3d printed", "vtuber merch figure acrylic", "indie game plush figure kickstarter",
+    "3d printed bjd articulated", "vroid model blender tutorial", "my oc as a figure 3d print",
 ]
 SLEUTELWOORDEN = ["3d print", "3d-print", "resin", "figure", "figurine", "merch", "vtuber", "vroid", "vrchat",
                   "bjd", "doll", "etsy", "booth.pm", "gumroad", "ko-fi", "patreon", "commission", "blender", "indie"]
@@ -42,6 +44,25 @@ WINKELS = ("etsy.com", "booth.pm", "gumroad.com", "ko-fi.com", "patreon.com", "a
 def schoon(t):
     """Titels van anderen: geen gedachtestreepjes of pijpen in onze openbare repo (check.py)."""
     return re.sub(r"\s*[\u2012-\u2015\u2212]\s*", ", ", t).replace("|", "/").strip()
+
+
+def benaderd():
+    """Alles wat al in een outreach-kaart of het logboek staat (namen, handles), kleine letters, voor overslaan."""
+    import glob
+    tekst = []
+    root = os.path.dirname(os.path.dirname(MAP))
+    for f in glob.glob(os.path.join(root, "commercie", "plaatsrij", "*.md")) + [os.path.join(root, "commercie", "geplaatst.md")]:
+        try:
+            tekst.append(open(f, encoding="utf-8").read().lower())
+        except OSError:
+            pass
+    return "\n".join(tekst)
+
+
+def al_benaderd(corpus, naam, handle):
+    h = handle.lstrip("@").lower()
+    n = naam.lower().strip()
+    return (len(h) >= 4 and h in corpus) or (len(n) >= 5 and n in corpus)
 
 
 def vraag(eind, **p):
@@ -81,12 +102,16 @@ def main():
             waarom.setdefault(k, (term, it["snippet"]["title"][:80]))
             if k not in nieuw:
                 nieuw.append(k)
-    rijen = []
+    rijen, overgeslagen = [], 0
+    corpus = benaderd()
     for i in range(0, len(nieuw), 50):
         d = vraag("channels", part="snippet,statistics", id=",".join(nieuw[i:i + 50]))
         for c in (d or {}).get("items", []):
             s, st = c["snippet"], c.get("statistics", {})
             subs = int(st.get("subscriberCount", 0) or 0)
+            if al_benaderd(corpus, s.get("title", ""), s.get("customUrl", "")):
+                overgeslagen += 1
+                continue
             beschr = s.get("description", "")
             laag = beschr.lower()
             links = sorted({u.rstrip(".,") for u in URL.findall(beschr)})
@@ -118,6 +143,7 @@ def main():
             link = f"https://www.youtube.com/{r['handle']}" if r["handle"] else f"https://www.youtube.com/channel/{r['kanaal']}"
             f.write(f"| {r['score']} | [{r['naam']}]({link}) | {r['land']} | {r['abonnees']} | {r['mail_in_beschrijving']} | "
                     f"{r['winkels']} | {r['zoekterm']}: {r['video']} |\n")
+    print(f"{overgeslagen} al benaderd, overgeslagen")
     print(f"{len(rijen)} nieuwe kanalen, top {min(60, len(rijen))} in {os.path.relpath(UIT)}")
 
 
