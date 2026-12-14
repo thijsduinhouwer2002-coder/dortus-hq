@@ -61,3 +61,32 @@ Blinde test: **geen uitslag** (set staat klaar, nooit gedraaid of nog niet binne
 - Dubbele "Print the Fit test strip first" in de beschrijving inkorten (A6).
 
 Tekst, cijfers, licentie, utm en de MakerWorld-regel zijn goed: na de moet-punten hoef ik alleen de beelden en de uitslag van de blinde test na te keuren.
+
+## Nakeuring alleen de moet-punten, ma 14 dec 2026, dezelfde aparte keurder
+Wat ik keurde: origin/main 5f5176ba5, het nieuwe `AvatarSample_G-hoofd-1600x1200.jpg` (met Read bekeken), `organisatie/blindtest/uitslag/voorbeeldfiguur-hoofd-2026-12-14-1619.md`, de beschrijving in de kaart.
+Akkoord: **nee, voorlopig** (één moet-punt open: de uitslag van de blinde test voor dít beeld)
+
+| Moet | Stand | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| 1. Blinde test GESLAAGD | **Open.** De uitslag van 16:19 (GESLAAGD, Gemini 1,5) gaat over het beeld uit de eerste ronde (`?r=1`, de stijve pose), niet over het nieuwe beeld. Mistral deed niet mee (HTTP 402). Voor het nieuwe beeld (`?r=3`) staat er nog geen uitslag op origin/main. Daan moet daarna ook nog kijken. | feit | hoog |
+| 2. Hoofdbeeld met echte pose | **Opgelost.** Eén been naar achter opgetild met een duidelijk gebogen knie, één onderarm voor de borst en de andere arm gestrekt, figuur gedraaid. De uitvergroting "Ball joint and hinge, up close" toont een gouden kogel op de torso en de tong en gleuf van een elleboog. Een printer ziet nu wat er beweegt. | feit | hoog |
+| 3. Render-regel leesbaar | **Opgelost.** "Render in Blender, not a photo of a print. Free VRoid sample avatar, CC0." staat groot, wit en vet op een donkere balk onderaan. Op tegelgrootte te lezen. | feit | hoog |
+| (Kan) zin over één kleur | **Opgelost** in de beschrijving: "The colours come from the avatar's texture; your print will be the colour of your filament, or paint it." | feit | hoog |
+
+Nieuwe kleine dingen (kan, blokkeert niet):
+- De uitvergroting snijdt het hoofd en een stuk borst raar af. Een uitsnede met alleen de schouder en de elleboog oogt rustiger.
+- De figuur staat in de render op één been. Dat mag binnen het gemeten bereik, maar of een print zo blijft staan weten we niet. Nergens beweren dat hij zo staat; nu doet de tekst dat ook niet.
+- Het net blijft hoekig (facetten in de jurk en mouwen, rafelig haar). Met smooth shading in de render verdwijnt dat meteen. Dat is de kleinste stap naar een 8 op de eerste vraag.
+
+### Deel C opnieuw (nieuwe hoofdbeeld naast Iron Man MK3 en Omega-Man)
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 7 | Veel beter dan ronde 1: een pose die beweging toont en gewrichten in beeld. Het blijft een render met een hoekig net naast echte foto's van geprinte figuren. Zonder printfoto haal je hier hooguit een 8, en dan alleen met smooth shading. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 8 | Als anime- of VRoid-fan open ik dit: gratis, lief figuurtje, je ziet meteen dat het beweegt en hoe de gewrichten eruitzien. |
+| Zou Thijs er trots op zijn? | 8 | Eerlijk, helder opgemaakt, de droom (figuur op je bureau die je poseert) is nu te zien. |
+
+Elk cijfer onder 8 betekent volgens het formulier nee. Twee dingen tot akkoord ja:
+1. De uitslag van de blinde test voor `?r=3` is GESLAAGD (plek 2 of beter), en Daan heeft gekeken.
+2. De eerste vraag komt op een 8. De kleinste route: smooth shading in de render, daarna dezelfde opmaak. Lukt dat niet, dan beslist de hoofdchat of een 7 genoeg is voor een gratis model zonder printfoto. Een echte printfoto, net als voor MakerWorld, tilt hem vanzelf over de lat.
+
+Tekst, cijfers, licentie, utm en de MakerWorld-regel blijven goed. Daar hoeft niemand meer naar te kijken.
