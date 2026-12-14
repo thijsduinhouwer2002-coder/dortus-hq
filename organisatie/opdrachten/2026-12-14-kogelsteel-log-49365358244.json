@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "49365358244"}, "van": "kogelsteel", "waarom": "uitslag meetrun kogelmaat lezen (API-limiet op)"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "49365358244"
+  },
+  "van": "kogelsteel",
+  "waarom": "uitslag meetrun kogelmaat lezen (API-limiet op)",
+  "uitslag": {
+    "run_id": 49366949161,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49366949161",
+    "gestart": "2026-12-14T18:59:35Z"
+  }
+}
