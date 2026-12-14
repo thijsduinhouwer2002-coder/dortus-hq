@@ -32,6 +32,8 @@ import math
 import bpy
 from mathutils import Vector
 
+from ..maat import grote_naad, spleet_afstand, spleet_van
+
 STAP = 5
 # Pro 1.1 (run 21): tijdens de tweede poging van "Figure from rig" staat de kernregel kogel naast kogel uit; daarna
 # bewijst de beweegproef van de andere kogels dat niets stuk ging (rig.kogel_heel).
@@ -70,11 +72,18 @@ def kom_reik(r, s, u=1.0):
     return r + s + 0.5 * u
 
 
-def reik_naar(punt, centrum, as_, naad_r, r, s, u=1.0):
+def reik_naar(punt, centrum, as_, naad_r, r, s, u=1.0, spleet=None):
     """Reik van de kogel in de richting van punt: aan de komkant r + s, aan de snijvlakkant kogel_reik.
-    Een pen (geen bolnaad) houdt overal 1,5 r + s, want zijn pen en gat liggen aan beide kanten."""
+    Een pen (geen bolnaad) houdt overal 1,5 r + s, want zijn pen en gat liggen aan beide kanten.
+    Kraag-naad (keuring 14 dec, moet 4; spleet = (kraag_r, a, b) uit maat.spleet_van): naad_r is dan al kraag_r
+    (grote_naad), en aan de komkant ligt ook de kegel van B boven het vlak. Daar is de reik naar punt minstens
+    |punt - centrum| min de afstand van punt tot de spleet: dan geldt "afstand >= reik + reik van het scharnier"
+    precies als het scharnier met zijn reik buiten de spleet blijft."""
     if naad_r > 0 and as_ is not None and (Vector(punt) - Vector(centrum)).dot(Vector(as_)) > 0:
-        return kom_reik(r, s, u)
+        reik = kom_reik(r, s, u)
+        if spleet is not None:
+            reik = max(reik, (Vector(punt) - Vector(centrum)).length - spleet_afstand(punt, centrum, as_, *spleet))
+        return reik
     return kogel_reik(naad_r, r, s)
 
 
@@ -84,9 +93,11 @@ def kogel_van(ob, u, punt=None):
         return None
     s = float(ob.get("cj_speling_mm", 0.2)) * u
     naad, r = float(ob.get("cj_naad_r", -1.0)), float(ob.get("cj_kogel_r", 0.0))
+    spleet = spleet_van(ob) if naad > 0 else None
+    naad = grote_naad(naad, ob) if naad > 0 else naad
     if punt is None or ob.get("cj_soort") != "KOGEL":
         return Vector(ob["cj_centrum"]), kogel_reik(naad, r, s)
-    return Vector(ob["cj_centrum"]), reik_naar(punt, ob["cj_centrum"], ob.get("cj_as"), naad, r, s, u)
+    return Vector(ob["cj_centrum"]), reik_naar(punt, ob["cj_centrum"], ob.get("cj_as"), naad, r, s, u, spleet)
 
 
 def nodig_mm(paren, u):
@@ -100,7 +111,10 @@ def te_dicht_kogel(bron, centrum, richting, maat, u):
     """Omhulsel van gewricht.te_dicht: eerst de kern (kogel naast kogel), dan elk scharnier op het deel."""
     kern = None if kk_uit[0] else _oud_te_dicht[0](bron, centrum, richting, maat, u)
     naad = maat.get("naad_r", -1.0)
-    paren = [((Vector(centrum) - p).length, reik + reik_naar(p, centrum, richting, naad, maat["r"], maat["s"], u))
+    spleet = spleet_van(maat) if naad > 0 else None
+    naad = grote_naad(naad, maat) if naad > 0 else naad
+    paren = [((Vector(centrum) - p).length,
+              reik + reik_naar(p, centrum, richting, naad, maat["r"], maat["s"], u, spleet))
              for p, reik, _k in scharnieren(bron) if reik >= 0]
     eigen = nodig_mm(paren, u)
     uit = [n for n in (kern, eigen) if n is not None]

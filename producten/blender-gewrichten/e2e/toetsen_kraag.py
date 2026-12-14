@@ -17,7 +17,10 @@ Op een lid dat veel breder is dan de kogel (rond 24 mm, en een platte nek 16 x 3
   alleen de kraag (vlakken buiten de kleine bol): tot de kraaghoek min 1 graad geen botsing, en 2 graden voorbij de
   kraaghoek wel (zo weten we dat de toets kan falen);
 - met de instelling uit (kraag False): geen kraag (cj_kraag_r -1), een langere vrije steel dan met kraag en een steel
-  die niet dikker is dan met kraag (maat.beste_maat kiest met de kraag de dikste steel met Good fit)."""
+  die niet dikker is dan met kraag (maat.beste_maat kiest met de kraag de dikste steel met Good fit);
+- afstand (keuring 14 dec, moet 4): maat.te_dicht en, in de Pro-zip, betaald/afstand.py rekenen de spleet zijwaarts
+  tot kraag_r. Een gewricht in de spleet van een ander, of met zijn eigen spleet over het andere, heet te dicht; ver
+  langs de as aan de komkant (zoals de elleboog bij de schouder) niet. Rekentoets zonder snede."""
 import math
 
 import bmesh
@@ -239,8 +242,48 @@ def toets_kraag(label, lijst, m):
     stap(f"{label}: kraag 2 graden voorbij de kraaghoek botst wel (de toets kan falen; raak: {raak})", bool(raak))
 
 
+def toets_afstand():
+    """Rekentoets: twee gewrichten in elkaars spleet. Oud gewricht in de oorsprong, as +X (komkant +X), kogel 11 mm,
+    kraag_r 16,8 mm, kegels 20,75 en 2,75 graden (zoals de schouder van D, meetrun 49401149880)."""
+    maat_m, ee = addon("maat"), u()
+    s = 0.2 * ee
+    oud = {"cj_centrum": [0.0, 0.0, 0.0], "cj_as": [1.0, 0.0, 0.0], "cj_soort": "KOGEL", "cj_kogel_r": 5.5 * ee,
+           "cj_speling_mm": 0.2, "cj_naad_r": 7.8 * ee, "cj_kraag_r": 16.8 * ee, "cj_kraag_a_graden": 20.75,
+           "cj_kraag_b_graden": 2.75}
+    klein = {"r": 3.0 * ee, "s": s, "naad_r": 6.0 * ee}
+    # 1. klein gewricht 16 mm opzij, 0,3 mm aan de komkant: in de spleet (die is daar 0,77 mm hoog). Voor deze
+    # reparatie: komkant alleen r + s, nodig 5,7 + 7,2 = 12,9 mm, 16 mm leek ver genoeg.
+    n1 = maat_m.te_dicht(oud, Vector((0.3 * ee, 16.0 * ee, 0.0)), Vector((0, 1, 0)), klein, ee)
+    stap(f"afstand: gewricht in de spleet van een kraag heet te dicht (nodig {n1} mm)", n1 is not None and n1 > 16)
+    # 2. 26 mm langs de as aan de komkant (elleboog bij de schouder, afstand.py): ver genoeg
+    n2 = maat_m.te_dicht(oud, Vector((26.0 * ee, 0.0, 0.0)), Vector((1, 0, 0)), klein, ee)
+    stap(f"afstand: 26 mm langs de as aan de komkant niet te dicht (nodig {n2})", n2 is None)
+    # 3. nieuw gewricht met kraag 20 mm van een oud zonder kraag, aan de snijvlakkant van het oude: de nieuwe spleet
+    # reikt 16,8 mm opzij; met naad_r (7,8) leek 17,4 mm genoeg
+    oud2 = {"cj_centrum": [0.0, 0.0, 0.0], "cj_as": [1.0, 0.0, 0.0], "cj_soort": "KOGEL", "cj_kogel_r": 3.0 * ee,
+            "cj_speling_mm": 0.2, "cj_naad_r": 7.0 * ee}
+    groot = {"r": 5.5 * ee, "s": s, "naad_r": 7.8 * ee, "kraag_r": 16.8 * ee, "kraag_a_graden": 20.75,
+             "kraag_b_graden": 2.75}
+    n3 = maat_m.te_dicht(oud2, Vector((-20.0 * ee, 0.0, 0.0)), Vector((0, 1, 0)), groot, ee)
+    stap(f"afstand: eigen spleet tot kraag_r telt mee (nodig {n3} mm, 20 mm is te dicht)", n3 is not None and n3 > 20)
+    try:
+        afst = addon("betaald.afstand")
+    except ImportError:
+        log("afstand: betaald/afstand.py niet in deze zip (gratis), alleen de kern getoetst")
+        return
+    # 4. scharnier (reik 4 mm) 16 mm opzij aan de komkant van de kraag: te dicht; 26 mm langs de as niet
+    _c, reik4 = afst.kogel_van(oud, ee, Vector((0.3 * ee, 16.0 * ee, 0.0)))
+    stap(f"afstand (Pro): scharnier in de spleet, kogelreik {reik4 / ee:.2f} mm + 4 > 16 mm", reik4 + 4 * ee > 16 * ee)
+    _c, reik5 = afst.kogel_van(oud, ee, Vector((26.0 * ee, 0.0, 0.0)))
+    stap(f"afstand (Pro): scharnier 26 mm langs de as, kogelreik {reik5 / ee:.2f} mm + 4 < 26 mm", reik5 + 4 * ee < 26 * ee)
+    _c, reik6 = afst.kogel_van(oud, ee, Vector((-20.0 * ee, 0.0, 0.0)))
+    stap(f"afstand (Pro): snijvlakkant reikt tot kraag_r + 0,4 r ({reik6 / ee:.2f} mm)",
+         abs(reik6 / ee - (16.8 + 0.4 * 5.5)) < 1e-6)
+
+
 def alles():
     figuren.mm_scene()
+    toets_afstand()
     inst = bpy.context.scene.click_joints
     oud = (inst.uit_elkaar, inst.kraag, inst.kogel_auto)
     try:

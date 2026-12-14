@@ -324,6 +324,48 @@ def kies_auto(inst, u, bvh, frame, breedte_mm):
     return boven, "regel"
 
 
+def spleet_afstand(punt, centrum, as_, kraag_r, a_graden, b_graden):
+    """Afstand van punt tot de kegelvormige spleet van een kraag-naad (Blender-eenheden). In (rho, h) om de as (h langs
+    as_, naar de kom) is de spleet de driehoek (0, 0), (R, -R tan a), (R, R tan b): tussen de kegel van A en die van B,
+    tot kraag_r. 0 als het punt erin ligt."""
+    rel = Vector(punt) - Vector(centrum)
+    as_ = Vector(as_).normalized()
+    h = rel.dot(as_)
+    q = ((rel - as_ * h).length, h)
+    R = kraag_r
+    hoeken = [(0.0, 0.0), (R, -R * math.tan(math.radians(a_graden))), (R, R * math.tan(math.radians(b_graden)))]
+
+    def kruis(o, p1, p2):
+        return (p1[0] - o[0]) * (p2[1] - o[1]) - (p1[1] - o[1]) * (p2[0] - o[0])
+    d = [kruis(hoeken[i], hoeken[(i + 1) % 3], q) for i in range(3)]
+    if all(x >= 0 for x in d) or all(x <= 0 for x in d):
+        return 0.0
+
+    def tot_lijn(p1, p2):
+        vx, vy = p2[0] - p1[0], p2[1] - p1[1]
+        lengte2 = vx * vx + vy * vy
+        f = 0.0 if lengte2 == 0 else max(0.0, min(1.0, ((q[0] - p1[0]) * vx + (q[1] - p1[1]) * vy) / lengte2))
+        return math.hypot(q[0] - p1[0] - f * vx, q[1] - p1[1] - f * vy)
+    return min(tot_lijn(hoeken[i], hoeken[(i + 1) % 3]) for i in range(3))
+
+
+def spleet_van(ob_of_maat):
+    """(kraag_r, a_graden, b_graden) van een deel (cj_-sleutels) of een maat, of None zonder kraag."""
+    g = ob_of_maat
+    if "kraag_r" in g:
+        return g["kraag_r"], g["kraag_a_graden"], g["kraag_b_graden"]
+    if g.get("cj_kraag_r", -1.0) > 0 and g.get("cj_kraag_a_graden", -1.0) >= 0:
+        return g["cj_kraag_r"], g["cj_kraag_a_graden"], g["cj_kraag_b_graden"]
+    return None
+
+
+def grote_naad(naad_r, ob_of_maat):
+    """Hoe ver de snede zijwaarts reikt: kraag_r bij een kraag-naad (de spleet loopt tot daar, zoals de bolnaad van
+    voor 14 dec), anders naad_r."""
+    spleet = spleet_van(ob_of_maat)
+    return max(naad_r, spleet[0]) if spleet else naad_r
+
+
 def te_dicht(bron, centrum, richting, maat, u):
     """Nodige afstand in mm (naar boven afgerond) als het nieuwe gewricht te dicht bij het gewricht op `bron`
     ligt, anders None. Rekensom (afstand tussen de kogelmiddens):
@@ -331,7 +373,11 @@ def te_dicht(bron, centrum, richting, maat, u):
     - oud, aan de kant van de kom (boven het oude kogelmidden langs de oude as): kom r + s;
     - oud, aan de kant van het snijvlak: trechter en nek tot de oude bolnaad, naad_r + 0,4r.
     Komt de bolnaad van het nieuwe gewricht in kom of trechter van het oude, dan gaan de delen stuk
-    (run 42471820202: tweede gewricht 8 mm verder gaf 0 delen)."""
+    (run 42471820202: tweede gewricht 8 mm verder gaf 0 delen).
+    Kraag-naad (keuring 14 dec, moet 4): de spleet loopt zijwaarts tot kraag_r. Voor de reik telt dan kraag_r in plaats
+    van naad_r, zoals voor 14 dec (nieuw: kraag_r + 0,4r; oud aan de snijvlakkant: kraag_r + 0,4r). Aan de komkant
+    van een oud gewricht met kraag ligt ook de kegel van B boven het vlak: het nieuwe gewricht moet met zijn reik ook
+    buiten die spleet blijven (spleet_afstand), niet alleen buiten de kom."""
     if "cj_centrum" not in bron or bron.get("cj_soort", "KOGEL") != "KOGEL" or "naad_r" not in maat:
         return None
     oud_c, oud_as = Vector(bron["cj_centrum"]), Vector(bron["cj_as"])
@@ -339,14 +385,18 @@ def te_dicht(bron, centrum, richting, maat, u):
     oud_s = bron.get("cj_speling_mm", 0.2) * u
     oud_naad = bron.get("cj_naad_r", -1.0)
     verschil = centrum - oud_c
-    if verschil.dot(oud_as) >= 0 or oud_naad < 0:
+    nieuw_bereik = grote_naad(maat["naad_r"], maat) + 0.4 * maat["r"]
+    komkant = verschil.dot(oud_as) >= 0 or oud_naad < 0
+    if komkant:
         oud_bereik = oud_r + oud_s
     else:
-        oud_bereik = oud_naad + 0.4 * oud_r
-    nieuw_bereik = maat["naad_r"] + 0.4 * maat["r"]
-    if "kraag_r" in maat:  # kraag-naad: de kegelvormige spleet reikt kraag_r * tan(halve kraaghoek) langs de as
-        nieuw_bereik = max(nieuw_bereik, kraag_reik(maat) + maat["s"])
+        oud_bereik = grote_naad(oud_naad, bron) + 0.4 * oud_r
     nodig = (oud_bereik + nieuw_bereik) / u
-    if verschil.length / u >= nodig:
+    spleet = spleet_van(bron) if komkant and oud_naad > 0 else None
+    if spleet is not None:
+        tekort = nieuw_bereik - spleet_afstand(centrum, oud_c, oud_as, *spleet)
+        if tekort > 0:
+            nodig = max(nodig, (verschil.length + tekort) / u)
+    if verschil.length / u >= nodig - 1e-9:
         return None
     return math.ceil(nodig - 1e-9)
