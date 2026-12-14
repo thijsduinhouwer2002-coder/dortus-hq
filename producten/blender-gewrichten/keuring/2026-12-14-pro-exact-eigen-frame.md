@@ -33,3 +33,17 @@ Interne code, geen klantbeeld. Voor de koper telt: werkt de tweede knie op 4.2 n
 - B2: architectuurregel aanvullen na moet 1; "verlies" weglaten of zeggen dat het voor Exact niet draait.
 - B3: `scharnier.py` onder de 400 regels brengen (bijv. de snijlus naar een eigen module).
 - Uitslag e2e 4.2.23, 5.2.3 en 5.3.0 in Actions nalezen voor het uitbrengen.
+
+## Nakeuring A1 en A7, 14 dec 2026 15:00, dezelfde keurder
+Wat ik keurde: commit 4091af991 (`scharnier.py`, `e2e/toetsen_pro_verschoven.py`, `architectuur.md`). Alleen code gelezen, geen Blender.
+Akkoord: ja
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | A1 opgelost: na de lus `frame = Matrix.Translation(Vector(lid) * (eps * u)) @ frame`. Dat is het wereldframe met de schuif, voor Manifold precies de oude `frame_i`, voor Exact gelijk aan `frame @ frame_i(lokaal)`. `punt` schuift mee zoals vroeger. `draaipunt`, `cj_scharnier_punt` en `vorm.kant` krijgen nu wereldwaarden. | Feit | hoog |
+| N2 | A7 opgelost: `me_snij` wordt nu weggehaald bij alle vier de returns in de lus (bereid weigert, RuntimeError op de laatste poging, los stuk, niet gesloten), alleen als `lokaal`; na de lus blijft het gewone weghalen. Geen dubbel weghalen: bij een `continue` blijft `me_snij` voor de volgende poging staan. | Feit | hoog |
+| N3 | `toets_poging2` is een nieuwe toets, de bestaande stappen zijn niet veranderd (alleen toegevoegd in `toets`). Hij laat de eerste `vorm.snij` falen, eist precies 2 snedes, draaipunt 0,013 verder (tolerantie 0,002) en dezelfde eindstop (`TOL_GRADEN` 0,5). Hij zet `vorm.snij` in `finally` terug. Dit vangt A1: het draaipunt bij de oorsprong had de afstand en de stop laten mislukken (bouwer zag 2 FOUT met de oude regel, 0 met de fix, GEZIEN lokaal 4.2.23; niet door mij nagemeten). | Feit (code), uitslag GEZIEN door bouwer | hoog |
+| N4 | Kan: de 0,013 in de toets is in scene-eenheden en klopt alleen als de toets in mm draait (u = 1); in een meterscène zou het 0,000013 moeten zijn. Nu geen probleem, want de toets slaagt lokaal. | Vermoeden | midden |
+| N5 | Architectuurregel aangevuld met de wereldframe-regel en `toets_poging2`. Klopt met de code. | Feit | hoog |
+
+Moet: geen. Kan: N4, en de punten B2 (verlies), B3 (504 regels) en de e2e-uitslag in Actions van hierboven.
