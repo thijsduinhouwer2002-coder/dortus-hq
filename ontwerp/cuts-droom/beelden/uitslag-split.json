@@ -1,0 +1,91 @@
+{
+ "model": "Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0 (Michael Pavlovic 2017; glTF Norbert Nopper)",
+ "helm": {
+  "model": "Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0 (Michael Pavlovic 2017; glTF Norbert Nopper)",
+  "wand_doel_mm": 3.0,
+  "slechte_randen": 0,
+  "volume_mm3": 955556,
+  "wand_gemeten": {
+   "metingen": 634,
+   "mediaan_mm": 3.1,
+   "p5_mm": 2.44,
+   "p95_mm": 17.42
+  },
+  "open_onder_mm": 40.8
+ },
+ "maat_mm": [
+  213.7,
+  290.9,
+  303.1
+ ],
+ "printer": "A1MINI",
+ "split": [
+  "FINISHED"
+ ],
+ "stukken": 8,
+ "pennen": 16,
+ "pennen_in_blokjes": 6,
+ "gaten": 32,
+ "gaten_met_blokje": 12,
+ "uitslagregel": [
+  "8 parts, all fit the bed",
+  "16 pins (6 in inner bosses), 0.20 mm clearance",
+  true
+ ],
+ "paneel_uitslag": "",
+ "alles_waterdicht": true,
+ "status_per_stuk": {
+  "1": "groen",
+  "2": "groen",
+  "3": "groen",
+  "4": "groen",
+  "5": "groen",
+  "6": "groen",
+  "7": "groen",
+  "8": "groen"
+ },
+ "maat_per_stuk_mm": {
+  "1": [
+   104.1,
+   145.4,
+   149.9
+  ],
+  "2": [
+   104.1,
+   145.5,
+   149.8
+  ],
+  "3": [
+   106.7,
+   145.4,
+   151.5
+  ],
+  "4": [
+   101.2,
+   134.6,
+   139.6
+  ],
+  "5": [
+   106.7,
+   145.4,
+   151.5
+  ],
+  "6": [
+   101.2,
+   134.6,
+   139.6
+  ],
+  "7": [
+   106.9,
+   135.5,
+   151.5
+  ],
+  "8": [
+   106.8,
+   135.5,
+   151.5
+  ]
+ },
+ "meldingen": "Cut 1-2: too small for a pin: the face is 4.7 mm across, a 3 mm pin needs 5.8 mm. Glue this joint\nCut 1-2: no room for the number on a part of this face\nCut 1-3: thin wall: 1 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 4-7: too small for a pin: the face is 3.2 mm across, a 3 mm pin needs 5.8 mm. Glue this joint\nCut 2-5: thin wall: 1 pins in inner bosses\nCut 2-5: no room for the number on a part of this face\nCut 6-8: too small for a pin: the face is 3.2 mm across, a 3 mm pin needs 5.8 mm. Glue this joint\nCut 6-8: no room for the number on a part of this face\nCut 3-7: thin wall: 2 pins in inner bosses\nCut 3-7: no room for the number on a part of this face\nCut 5-8: thin wall: 2 pins in inner bosses\nCut 5-8: no room for the number on a part of this face",
+ "blender": "5.3.0"
+}
