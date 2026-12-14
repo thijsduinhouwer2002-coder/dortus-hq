@@ -86,3 +86,17 @@ Interne code, geen klantbeeld. Voor de koper telt dat Figure from rig op 4.2 nie
 - R9: duur van Figure from rig op 4.2.23 in Actions vergelijken.
 - B3: snijlus en haken naar een eigen module, onder 400 regels.
 - CI 4.2.23, 5.2.3 en 5.3.0 nalezen vóór uitbrengen.
+
+## Nakeuring R3 en R4 (commit 1ad5f6688), 14 Dec 2026 17:57, dezelfde keurder
+Wat ik keurde: `git show 1ad5f6688` (scharnier.py, alinea architectuur.md). Alleen code gelezen, geen Blender.
+Akkoord: ja
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | R3 opgelost: bij `voor is None` eerst `ruim_op(hulp)`, dan met `EIGEN_FRAME[0]` meteen CANCELLED, vóór `_eigen_frame_opnieuw` en de `scharnier_buig`-recursie. `me_bron` was daar al weg. De redding probeert dus alleen deze plek; de wereldweg neemt de volgende kandidaat met een eigen redding. Daarmee zijn ook de kwadratische kosten en het blijvende `cj_te_dicht_mm` uit de redding weg. | Feit | hoog |
+| N2 | R4 opgelost: bij `geen_stop` in de redding `ruim_op(hulp)` en CANCELLED; de buitenste haak houdt dan zijn eigen wereld-delen en gaat verder zoals vóór 14 dec ("no end stop"-melding). | Feit | hoog |
+| N3 | toets_poging2 zet zelf `EIGEN_FRAME` aan: gaf die snede overlap of geen stop, dan wordt het nu CANCELLED en dus FOUT in plaats van verborgen. Geen eis versoepeld. | Feit | hoog |
+| N4 | Architectuuralinea aangevuld met R3 en R4; klopt met de code. | Feit | hoog |
+| N5 | Kan: de ACHTER/TERUG-tak (knie haalt de stand niet) mag in de redding nog één keer de oude as proberen, in het eigen frame. Dat is dezelfde plek en geen kandidatenreeks; toetsen_knie_achter 0 FOUT (GEZIEN door de bouwer, niet door mij nagemeten). | Feit (code), uitslag GEZIEN bouwer | midden |
+
+Moet: geen. Kan: N5, en uit de keuring hierboven een toets voor de reddingsweg, de duur op 4.2.23, 559 regels, en de CI (4.2.23, 5.2.3, 5.3.0) nalezen vóór uitbrengen.
