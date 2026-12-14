@@ -114,11 +114,13 @@ for n in namen:
 # Opnieuw 14 dec (b8046807, kern 0.1.12): passing.py (nieuwe straal(): een gemiste straal langs een rand nog eens licht
 # gedraaid) en cursor_lid.py (gebruikt passing.straal). Keuring keuring/2026-12-14-verschoven-straal.md, akkoord ja voor
 # de code; deze lijst was in die commit vergeten (e2e run 49260976103 rood op deze stap).
+# Opnieuw 14 dec (uitgave 0.1.12): alleen de versie in blender_manifest.toml naar 0.1.12, na groene e2e-run 49265620444
+# op fe0b1615. Kern gelijk aan die run. Nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "9d96d450049d5b4f09d24b4a495141e971c312e9093c130a396d7aa242b0f656",
+    "blender_manifest.toml": "ab34a0ff3ec4d32016b8e983af5ed30e9bab0fd9a18719aa9a97335309388ffc",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
@@ -139,7 +141,7 @@ GEKEURD = {
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]
-stap("gratis zip gelijk aan de gekeurde stand 014172e (sha256 per bestand)", not anders, "; ".join(anders))
+stap("gratis zip gelijk aan de gekeurde stand, zie GEKEURD (sha256 per bestand)", not anders, "; ".join(anders))
 
 man_g = zg.read("blender_manifest.toml").decode()
 tag_g = [r.split('"')[1] for r in man_g.splitlines() if r.startswith("tagline")]

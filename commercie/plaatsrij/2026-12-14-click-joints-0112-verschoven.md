@@ -1,4 +1,4 @@
-STATUS: GEKEURD (code en toets, keuring producten/blender-gewrichten/keuring/2026-12-14-verschoven-straal.md, akkoord ja). Uitbrengen pas als de e2e-workflow op deze commit groen is (moet-punt M1, zie Testen).
+STATUS: GEKEURD (code en toets, keuring producten/blender-gewrichten/keuring/2026-12-14-verschoven-straal.md, akkoord ja). Uitbrengen pas als de e2e-workflow op deze commit groen is (moet-punt M1, zie Testen). M1 en M2: groen in run 49265620444, zie "Uitslag e2e"; uitgebracht als 0.1.12 (tag `click-joints-v0.1.12`).
 
 # Click Joints 0.1.12: Place joint gaf "Too thin" op een gewone cilinder naast de oorsprong
 
@@ -25,6 +25,20 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 - `test_achtergrond.py` gratis, 5.3.0: 727 OK, 0 FOUT, afgebroken door geheugentekort in de laatste toets (toetsen_huid, robot l-knee).
 - `test_direct.py` (eigen zip), `test_betaald.py` (Pro) en `test_achtergrond.py` met de Pro-zip: lokaal niet gedraaid (geheugen).
 - Daarom moet-punt M1: de workflow `blender-gewrichten-e2e.yml` start vanzelf bij de push en draait gratis, Pro en direct op 4.2.23, 5.2.3 en 5.3.0. Pas uitbrengen als die run groen is; run-nummer hieronder.
+
+## Uitslag e2e (M1 en M2, GEZIEN 14 dec met `organisatie/controle/actions.py 49265620444`)
+Run 49265620444 (`blender-gewrichten-e2e.yml`, push, commit fe0b1615; na fe0b1615 is er niets in `producten/blender-gewrichten` veranderd tot de uitgave-commit). Elke suite stopt met code 1 bij één FOUT, dus "OK" = tot het eind gelopen met 0 FOUT. Het aantal OK-regels per suite staat alleen in het joblog, dat zonder sleutel niet te lezen is; niet gezien.
+
+| Suite (stap in de job) | 4.2.23 | 5.2.3 | 5.3.0 |
+|---|---|---|---|
+| `test_achtergrond.py` gratis, met `toetsen_verschoven.py` (stap 7) | OK | OK | OK |
+| `toets_zips.py`, `kern/tests`, `test_betaald.py` Pro (stap 9) | OK | OK | OK |
+| `toets_direct_zip.py`, `test_direct.py` eigen zip (stap 10) | OK | OK | OK |
+| `test_achtergrond.py` op de Pro-zip, geen terugval (stap 11) | OK | OK | OK |
+| Overige toetsen en schermen (stappen 12 tot 25) | OK | OK | OK |
+
+De run als geheel staat op "failure" door één job buiten de toetsen: `beeldbericht` (stap "Beeldbericht aan Bram", door de omvang van `berichten/bram.md`), geen add-on-toets.
+Na de versiewissel (alleen `blender_manifest.toml` naar 0.1.12 en de hash daarvan in `toets_zips.py`): eigen zip lokaal `toets_direct_zip.py` 0 FOUT en `test_direct.py` 0 FOUT op Blender 4.2.23 en 5.2.5, beide zips `extension validate` goed (5.2.5); de gratis zip gelijk aan alle 21 hashes in GEKEURD.
 - Lokaal gebruikt: `toetsen_teksten.py` en `toetsen_reis_vroid.py` gebruiken `ctypes.CDLL(None)`, dat werkt niet op Windows; de lokale runs gingen via een starter in de scratchpad die dat op ucrtbase zet (toetsen zelf ongewijzigd).
 
 ## Wat nodig is voor 0.1.12 (niet gedaan: niets uitgebracht)

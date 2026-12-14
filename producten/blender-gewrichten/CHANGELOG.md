@@ -5,6 +5,11 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
+## 0.1.12 (14 Dec 2026)
+
+### Fixed
+- Place joint said "Too thin" on a plain cylinder or rod that was not at the centre of the scene, even when it was thick enough. It now gives the same fit as at the centre.
+
 ## 0.1.11 (13 Dec 2026)
 
 ### Changed
