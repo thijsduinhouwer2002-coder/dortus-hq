@@ -1,0 +1,627 @@
+# gemaakt: 2026-12-14T18:14:31Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 49354715939 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49354715939
+# commit: 2c4a2f22 tak main gestart door push
+# mislukte stappen: e2e (5.2.3): Test zonder scherm (gewricht, speling, passing, gesloten, STL); e2e (4.2.23): Test zonder scherm (gewricht, speling, passing, gesloten, STL); e2e (5.3.0): Test zonder scherm (gewricht, speling, passing, gesloten, STL); beeldbericht: Beeldbericht aan Bram (alleen bij een groot of leeg plaatje dat nog niet gemeld is)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.2.3) / Test zonder scherm (gewricht, speling, passing, gesloten, STL) (laatste 200 van 1180 regels) =====
+[cj-e2e] OK   voorbeeld meters: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld meters: naam Sample character
+[cj-e2e] OK   voorbeeld meters: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld meters: op de 3D-cursor
+[cj-e2e] OK   voorbeeld meters: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD meters: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld meters: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld meters: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld meters: hooguit 120.000 driehoeken (47144)
+Info: Joint placed. Good fit. 0.621 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-e2e] VOORBEELD meters elleboog: uitslag {'FINISHED'}, delen 2, passing groen, kogel 5.5 mm, wand 1.596 mm
+[cj-e2e] OK   voorbeeld meters elleboog: precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld meters elleboog: deel Sample character_A foute_randen=0 volume=50276.52mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A gesloten
+[cj-e2e] RING voorbeeld meters elleboog: Sample character_A vak=1 Click Joints Good fit met_passing=2638/24867 (10.6%) ring=1118/1118 kogel_of_kom=1952/1952 oppervlak_met_passing=2.6% addon_deel=0.1061
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld meters elleboog: deel Sample character_B foute_randen=0 volume=1437.60mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B gesloten
+[cj-e2e] RING voorbeeld meters elleboog: Sample character_B vak=1 Click Joints Good fit met_passing=2196/3231 (68.0%) ring=700/700 kogel_of_kom=1632/1632 oppervlak_met_passing=29.7% addon_deel=0.6797
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: geen rode passing
+Info: Sample character added: Shift + right click on an arm or leg, then click Place joint
+[cj-e2e] OK   voorbeeld mm: uitslag FINISHED ({'FINISHED'})
+[cj-e2e] OK   voorbeeld mm: precies één nieuw object (['Sample character'])
+[cj-e2e] OK   voorbeeld mm: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld mm: naam Sample character
+[cj-e2e] OK   voorbeeld mm: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld mm: op de 3D-cursor
+[cj-e2e] OK   voorbeeld mm: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD mm: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld mm: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld mm: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld mm: hooguit 120.000 driehoeken (47144)
+Info: Sample character.001 added: Shift + right click on an arm or leg, then click Place joint
+[cj-e2e] OK   voorbeeld uitgesloten collectie: uitslag FINISHED ({'FINISHED'})
+[cj-e2e] OK   voorbeeld uitgesloten collectie: precies één nieuw object (['Sample character.001'])
+[cj-e2e] OK   voorbeeld uitgesloten collectie: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld uitgesloten collectie: naam Sample character
+[cj-e2e] OK   voorbeeld uitgesloten collectie: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld uitgesloten collectie: op de 3D-cursor
+[cj-e2e] OK   voorbeeld uitgesloten collectie: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD uitgesloten collectie: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld uitgesloten collectie: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld uitgesloten collectie: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld uitgesloten collectie: hooguit 120.000 driehoeken (47144)
+[cj-e2e] OK   voorbeeld uitgesloten collectie: in de scene zelf en zichtbaar
+[cj-e2e] OK   voorbeeld mm: voorkant van de knie geraakt
+Info: Joint placed. Good fit. 3.361 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 10 mm from the cursor.
+[cj-e2e] VOORBEELD mm knie (huid, View direction): uitslag {'FINISHED'}, delen 2, passing groen, kogel 9.0 mm, wand 1.805 mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld mm knie (huid, View direction): deel Sample character_A foute_randen=0 volume=4053.99mm3 passing=groen wand=1.805mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A gesloten
+[cj-e2e] RING voorbeeld mm knie (huid, View direction): Sample character_A vak=1 Click Joints Good fit met_passing=2969/4882 (60.8%) ring=1071/1071 kogel_of_kom=1996/1996 oppervlak_met_passing=40.9% addon_deel=0.6082
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld mm knie (huid, View direction): deel Sample character_B foute_randen=0 volume=47371.21mm3 passing=groen wand=1.805mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B gesloten
+[cj-e2e] RING voorbeeld mm knie (huid, View direction): Sample character_B vak=1 Click Joints Good fit met_passing=2602/23213 (11.2%) ring=917/917 kogel_of_kom=1564/1564 oppervlak_met_passing=6.2% addon_deel=0.1121
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): geen rode passing
+[cj-e2e] VOORBEELD TIJD: Place joint op de knie 3.7 s, laden 0.7 s
+[cj-e2e] OK   voorbeeld: laden plus eerste gewricht onder 20 s (4.3 s, zonder klikken)
+Info: Joint placed. Good fit. 0.61 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-e2e] VOORBEELD mm elleboog: uitslag {'FINISHED'}, delen 2, passing groen, kogel 5.5 mm, wand 1.596 mm
+[cj-e2e] OK   voorbeeld mm elleboog: precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld mm elleboog: deel Sample character_A foute_randen=0 volume=50276.52mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A gesloten
+[cj-e2e] RING voorbeeld mm elleboog: Sample character_A vak=1 Click Joints Good fit met_passing=2638/24867 (10.6%) ring=1118/1118 kogel_of_kom=1952/1952 oppervlak_met_passing=2.6% addon_deel=0.1061
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld mm elleboog: deel Sample character_B foute_randen=0 volume=1437.60mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B gesloten
+[cj-e2e] RING voorbeeld mm elleboog: Sample character_B vak=1 Click Joints Good fit met_passing=2196/3231 (68.0%) ring=700/700 kogel_of_kom=1632/1632 oppervlak_met_passing=29.7% addon_deel=0.6797
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: geen rode passing
+Info: Joint placed. Good fit. 0.243 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf a View direction: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid staaf a View direction: geplaatst, twee delen
+[cj-e2e] OK   huid staaf a View direction: Good fit
+[cj-e2e] HUID staaf a View direction: punt (2.0, -5.987, 0.37), as (1.0, -0.0, 0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf a View direction: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf a View direction: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf a View direction: delen gesloten
+[cj-e2e] OK   huid staaf a View direction: melding bewaard
+Info: Joint placed. Good fit. 0.243 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf b 3D cursor, Z naar de kijker: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: geplaatst, twee delen
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: Good fit
+[cj-e2e] HUID staaf b 3D cursor, Z naar de kijker: punt (2.0, -5.987, 0.37), as (1.0, -0.0, 0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: delen gesloten
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: melding bewaard
+Info: Joint placed. Good fit. 0.241 s. Cursor was on the surface: centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf c 3D cursor, Z langs de staaf: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'centred in the limb'
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: geplaatst, twee delen
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: Good fit
+[cj-e2e] HUID staaf c 3D cursor, Z langs de staaf: punt (2.0, -5.987, 0.37), as (1.0, 0.0, -0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: delen gesloten
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: melding bewaard
+Info: Joint placed. Good fit. 0.657 s. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID staaf d binnen: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 2.0 mm, wand 1.61 mm, bijgesteld ''
+[cj-e2e] OK   huid staaf d: cursor binnen de staaf geplaatst
+[cj-e2e] OK   huid staaf d: niets bijgesteld, snijpunt op de cursor (0.0000 mm)
+[cj-e2e] OK   huid schuin 20: straal raakt de huid
+Info: Joint placed. Good fit. 0.246 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 20: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 20: punt (-16.45, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 20: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 20: delen gesloten
+[cj-e2e] OK   huid schuin 45: straal raakt de huid
+Info: Joint placed. Good fit. 0.241 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 45: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 45: punt (-5.99, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 45: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 45: delen gesloten
+[cj-e2e] OK   huid schuin 60: straal raakt de huid
+Info: Joint placed. Good fit. 0.242 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 60: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 60: punt (-3.46, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 60: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 60: delen gesloten
+[studio] robot: 20100 punten voor de remesh, maat (148.5, 42.2, 220.4)
+Info: Watertight copy Figuur_gesloten made (273120 faces)
+[studio] kleuren per vorm: 273120 vlakken, 3200 buiten elke vorm
+[studio] robot na voxel: 273122 punten, {'open_randen': 0, 'stukken': 1}
+[cj-mens] RIG: 20 botten, knie L (18.5, 4.0, 57.0), elleboog L (50.0, -3.6, 132.0)
+[cj-e2e] OK   huid robot: gesloten figuur zonder rig (foute_randen=0)
+[cj-e2e] OK   huid robot l-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot l-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 15.893 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 15 mm from the cursor.
+[cj-e2e] HUID robot l-knee KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.562 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee: Good fit
+[cj-e2e] OK   huid robot l-knee: delen gesloten
+[cj-e2e] HUID robot l-knee: knie (18.5, -1.0, 57.0), punt (18.5, -14.6, 57.0), snijpunt (18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot l-knee: snijpunt midden in de knie (< 3 mm, 1.32)
+[cj-e2e] OK   huid robot l-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot r-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot r-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 15.816 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 15 mm from the cursor.
+[cj-e2e] HUID robot r-knee CURSOR: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.56 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot r-knee (CURSOR): geplaatst, twee delen
+[cj-e2e] OK   huid robot r-knee: Good fit
+[cj-e2e] OK   huid robot r-knee: delen gesloten
+[cj-e2e] HUID robot r-knee: knie (-18.5, -1.0, 57.0), punt (-18.5, -14.6, 57.0), snijpunt (-18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot r-knee: snijpunt midden in de knie (< 3 mm, 1.33)
+[cj-e2e] OK   huid robot r-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot l-knee schuin boven zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 17.22 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 14 mm from the cursor.
+[cj-e2e] HUID robot l-knee schuin boven KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 13.0 mm, wand 1.534 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee schuin boven (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee schuin boven: Good fit
+[cj-e2e] OK   huid robot l-knee schuin boven: delen gesloten
+[cj-e2e] HUID robot l-knee schuin boven: knie (18.5, -1.0, 57.0), punt (18.5, -11.8, 65.1), snijpunt (18.3, -0.9, 65.4), as (-0.0, -0.02, 1.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: snijpunt midden in de knie (< 3 mm, 0.25)
+[cj-e2e] OK   huid robot l-knee schuin boven: as omhoog langs het been (< 15 graden, 1.1)
+[cj-e2e] klaar, fouten: ['BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)']
+Timer 'STL Export' took 5.66 ms
+Timer 'STL Export' took 5.65 ms
+Timer 'STL Import' took 10.59 ms
+Timer 'STL Import' took 9.56 ms
+##[error][cj-e2e] FOUT BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error]Error: The mesh open_arm is not watertight (3 edges without exactly 2 faces). Click Make watertight first.
+##[error][cj-e2e] OPEN: melding: Error: The mesh open_arm is not watertight (3 edges without exactly 2 faces). Click Make watertight first.
+##[error]Error: Make watertight failed: 288 bad edges. Try a larger voxel size.
+##[error][cj-e2e] VANGNET 1.5 mm: geweigerd: Error: Make watertight failed: 288 bad edges. Try a larger voxel size.
+##[error]Error: Make watertight failed: 324 bad edges. Try a larger voxel size.
+##[error][cj-e2e] VANGNET 3.0 mm: geweigerd: Error: Make watertight failed: 324 bad edges. Try a larger voxel size.
+##[error]Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error][cj-e2e] KLONT: actief arm_klont, melding: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error]Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.
+##[error][cj-e2e] TIJD exact zelf aan: 133.32s uitslag=None delen=0 melding=Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.
+##[error][cj-e2e] EXACT_ZELF driehoeken=261120 tijd_uit=5.66s (gesloten) tijd_aan=133.32s (geweigerd: Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.)
+##[error]Error: The mesh arm_masker is not watertight (128 edges without exactly 2 faces). Click Make watertight first.
+##[error][cj-e2e] MODIFIER opent: uitslag=None melding=Error: The mesh arm_masker is not watertight (128 edges without exactly 2 faces). Click Make watertight first.
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Test zonder scherm (gewricht, speling, passing, gesloten, STL) (laatste 200 van 1147 regels) =====
+[cj-e2e] OK   voorbeeld meters: uitslag FINISHED ({'FINISHED'})
+[cj-e2e] OK   voorbeeld meters: precies één nieuw object (['Sample character'])
+[cj-e2e] OK   voorbeeld meters: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld meters: naam Sample character
+[cj-e2e] OK   voorbeeld meters: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld meters: op de 3D-cursor
+[cj-e2e] OK   voorbeeld meters: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD meters: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld meters: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld meters: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld meters: hooguit 120.000 driehoeken (47144)
+Info: Joint placed. Good fit. 0.836 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-e2e] VOORBEELD meters elleboog: uitslag {'FINISHED'}, delen 2, passing groen, kogel 5.5 mm, wand 1.596 mm
+[cj-e2e] OK   voorbeeld meters elleboog: precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld meters elleboog: deel Sample character_A foute_randen=0 volume=50276.52mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A gesloten
+[cj-e2e] RING voorbeeld meters elleboog: Sample character_A vak=1 Click Joints Good fit met_passing=2638/24867 (10.6%) ring=1118/1118 kogel_of_kom=1952/1952 oppervlak_met_passing=2.6% addon_deel=0.1061
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld meters elleboog: deel Sample character_B foute_randen=0 volume=1437.60mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B gesloten
+[cj-e2e] RING voorbeeld meters elleboog: Sample character_B vak=1 Click Joints Good fit met_passing=2196/3231 (68.0%) ring=700/700 kogel_of_kom=1632/1632 oppervlak_met_passing=29.7% addon_deel=0.6797
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: geen rode passing
+Info: Sample character added: Shift + right click on an arm or leg, then click Place joint
+[cj-e2e] OK   voorbeeld mm: uitslag FINISHED ({'FINISHED'})
+[cj-e2e] OK   voorbeeld mm: precies één nieuw object (['Sample character'])
+[cj-e2e] OK   voorbeeld mm: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld mm: naam Sample character
+[cj-e2e] OK   voorbeeld mm: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld mm: op de 3D-cursor
+[cj-e2e] OK   voorbeeld mm: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD mm: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld mm: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld mm: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld mm: hooguit 120.000 driehoeken (47144)
+Info: Sample character.001 added: Shift + right click on an arm or leg, then click Place joint
+[cj-e2e] OK   voorbeeld uitgesloten collectie: uitslag FINISHED ({'FINISHED'})
+[cj-e2e] OK   voorbeeld uitgesloten collectie: precies één nieuw object (['Sample character.001'])
+[cj-e2e] OK   voorbeeld uitgesloten collectie: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld uitgesloten collectie: naam Sample character
+[cj-e2e] OK   voorbeeld uitgesloten collectie: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld uitgesloten collectie: op de 3D-cursor
+[cj-e2e] OK   voorbeeld uitgesloten collectie: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD uitgesloten collectie: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld uitgesloten collectie: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld uitgesloten collectie: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld uitgesloten collectie: hooguit 120.000 driehoeken (47144)
+[cj-e2e] OK   voorbeeld uitgesloten collectie: in de scene zelf en zichtbaar
+[cj-e2e] OK   voorbeeld mm: voorkant van de knie geraakt
+Info: Joint placed. Good fit. 2.771 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 10 mm from the cursor.
+[cj-e2e] VOORBEELD mm knie (huid, View direction): uitslag {'FINISHED'}, delen 2, passing groen, kogel 9.0 mm, wand 1.805 mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld mm knie (huid, View direction): deel Sample character_A foute_randen=0 volume=4053.99mm3 passing=groen wand=1.805mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A gesloten
+[cj-e2e] RING voorbeeld mm knie (huid, View direction): Sample character_A vak=1 Click Joints Good fit met_passing=2969/4882 (60.8%) ring=1071/1071 kogel_of_kom=1996/1996 oppervlak_met_passing=40.9% addon_deel=0.6082
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld mm knie (huid, View direction): deel Sample character_B foute_randen=0 volume=47371.20mm3 passing=groen wand=1.805mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B gesloten
+[cj-e2e] RING voorbeeld mm knie (huid, View direction): Sample character_B vak=1 Click Joints Good fit met_passing=2602/23213 (11.2%) ring=917/917 kogel_of_kom=1564/1564 oppervlak_met_passing=6.2% addon_deel=0.1121
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): geen rode passing
+[cj-e2e] VOORBEELD TIJD: Place joint op de knie 3.0 s, laden 0.7 s
+[cj-e2e] OK   voorbeeld: laden plus eerste gewricht onder 20 s (3.7 s, zonder klikken)
+Info: Joint placed. Good fit. 0.775 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-e2e] VOORBEELD mm elleboog: uitslag {'FINISHED'}, delen 2, passing groen, kogel 5.5 mm, wand 1.596 mm
+[cj-e2e] OK   voorbeeld mm elleboog: precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld mm elleboog: deel Sample character_A foute_randen=0 volume=50276.51mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A gesloten
+[cj-e2e] RING voorbeeld mm elleboog: Sample character_A vak=1 Click Joints Good fit met_passing=2638/24867 (10.6%) ring=1118/1118 kogel_of_kom=1952/1952 oppervlak_met_passing=2.6% addon_deel=0.1061
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld mm elleboog: deel Sample character_B foute_randen=0 volume=1437.60mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B gesloten
+[cj-e2e] RING voorbeeld mm elleboog: Sample character_B vak=1 Click Joints Good fit met_passing=2196/3231 (68.0%) ring=700/700 kogel_of_kom=1632/1632 oppervlak_met_passing=29.7% addon_deel=0.6797
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: geen rode passing
+Info: Joint placed. Good fit. 0.4 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf a View direction: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid staaf a View direction: geplaatst, twee delen
+[cj-e2e] OK   huid staaf a View direction: Good fit
+[cj-e2e] HUID staaf a View direction: punt (2.0, -5.987, 0.37), as (1.0, -0.0, 0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf a View direction: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf a View direction: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf a View direction: delen gesloten
+[cj-e2e] OK   huid staaf a View direction: melding bewaard
+Info: Joint placed. Good fit. 0.392 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf b 3D cursor, Z naar de kijker: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: geplaatst, twee delen
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: Good fit
+[cj-e2e] HUID staaf b 3D cursor, Z naar de kijker: punt (2.0, -5.987, 0.37), as (1.0, -0.0, 0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: delen gesloten
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: melding bewaard
+Info: Joint placed. Good fit. 0.39 s. Cursor was on the surface: centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf c 3D cursor, Z langs de staaf: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'centred in the limb'
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: geplaatst, twee delen
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: Good fit
+[cj-e2e] HUID staaf c 3D cursor, Z langs de staaf: punt (2.0, -5.987, 0.37), as (1.0, 0.0, -0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: delen gesloten
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: melding bewaard
+Info: Joint placed. Good fit. 0.744 s. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID staaf d binnen: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 2.0 mm, wand 1.61 mm, bijgesteld ''
+[cj-e2e] OK   huid staaf d: cursor binnen de staaf geplaatst
+[cj-e2e] OK   huid staaf d: niets bijgesteld, snijpunt op de cursor (0.0000 mm)
+[cj-e2e] OK   huid schuin 20: straal raakt de huid
+Info: Joint placed. Good fit. 0.396 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 20: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 20: punt (-16.45, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 20: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 20: delen gesloten
+[cj-e2e] OK   huid schuin 45: straal raakt de huid
+Info: Joint placed. Good fit. 0.399 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 45: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 45: punt (-5.99, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 45: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 45: delen gesloten
+[cj-e2e] OK   huid schuin 60: straal raakt de huid
+Info: Joint placed. Good fit. 0.418 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 60: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 60: punt (-3.46, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 60: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 60: delen gesloten
+[studio] robot: 20100 punten voor de remesh, maat (148.5, 42.2, 220.4)
+Info: Watertight copy Figuur_gesloten made (273110 faces)
+[studio] kleuren per vorm: 273110 vlakken, 3200 buiten elke vorm
+[studio] robot na voxel: 273112 punten, {'open_randen': 0, 'stukken': 1}
+[cj-mens] RIG: 20 botten, knie L (18.5, 4.0, 57.0), elleboog L (50.0, -3.6, 132.0)
+[cj-e2e] OK   huid robot: gesloten figuur zonder rig (foute_randen=0)
+[cj-e2e] OK   huid robot l-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot l-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 12.211 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 15 mm from the cursor.
+[cj-e2e] HUID robot l-knee KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.562 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee: Good fit
+[cj-e2e] OK   huid robot l-knee: delen gesloten
+[cj-e2e] HUID robot l-knee: knie (18.5, -1.0, 57.0), punt (18.5, -14.6, 57.0), snijpunt (18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot l-knee: snijpunt midden in de knie (< 3 mm, 1.32)
+[cj-e2e] OK   huid robot l-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot r-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot r-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 12.283 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 15 mm from the cursor.
+[cj-e2e] HUID robot r-knee CURSOR: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.56 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot r-knee (CURSOR): geplaatst, twee delen
+[cj-e2e] OK   huid robot r-knee: Good fit
+[cj-e2e] OK   huid robot r-knee: delen gesloten
+[cj-e2e] HUID robot r-knee: knie (-18.5, -1.0, 57.0), punt (-18.5, -14.6, 57.0), snijpunt (-18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot r-knee: snijpunt midden in de knie (< 3 mm, 1.33)
+[cj-e2e] OK   huid robot r-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot l-knee schuin boven zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 13.57 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 14 mm from the cursor.
+[cj-e2e] HUID robot l-knee schuin boven KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 13.0 mm, wand 1.534 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee schuin boven (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee schuin boven: Good fit
+[cj-e2e] OK   huid robot l-knee schuin boven: delen gesloten
+[cj-e2e] HUID robot l-knee schuin boven: knie (18.5, -1.0, 57.0), punt (18.5, -11.8, 65.1), snijpunt (18.3, -0.9, 65.4), as (-0.0, -0.02, 1.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: snijpunt midden in de knie (< 3 mm, 0.25)
+[cj-e2e] OK   huid robot l-knee schuin boven: as omhoog langs het been (< 15 graden, 1.1)
+[cj-e2e] klaar, fouten: ['BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)']
+Timer 'STL Import' took 8.57 ms
+Timer 'STL Import' took 7.67 ms
+##[error][cj-e2e] FOUT BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error]Error: The mesh open_arm is not watertight (3 edges without exactly 2 faces). Click Make watertight first.
+##[error][cj-e2e] OPEN: melding: Error: The mesh open_arm is not watertight (3 edges without exactly 2 faces). Click Make watertight first.
+##[error]Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error][cj-e2e] VANGNET 1.5 mm: geweigerd: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error]Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error][cj-e2e] VANGNET 3.0 mm: geweigerd: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error]Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error][cj-e2e] KLONT: actief arm_klont, melding: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error]Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.
+##[error][cj-e2e] TIJD exact zelf aan: 81.85s uitslag=None delen=0 melding=Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.
+##[error][cj-e2e] EXACT_ZELF driehoeken=261120 tijd_uit=3.95s (gesloten) tijd_aan=81.85s (geweigerd: Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.)
+##[error]Error: The mesh arm_masker is not watertight (128 edges without exactly 2 faces). Click Make watertight first.
+##[error][cj-e2e] MODIFIER opent: uitslag=None melding=Error: The mesh arm_masker is not watertight (128 edges without exactly 2 faces). Click Make watertight first.
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Test zonder scherm (gewricht, speling, passing, gesloten, STL) (laatste 200 van 1180 regels) =====
+[cj-e2e] OK   voorbeeld meters: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld meters: naam Sample character
+[cj-e2e] OK   voorbeeld meters: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld meters: op de 3D-cursor
+[cj-e2e] OK   voorbeeld meters: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD meters: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld meters: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld meters: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld meters: hooguit 120.000 driehoeken (47144)
+Info: Joint placed. Good fit. 0.532 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-e2e] VOORBEELD meters elleboog: uitslag {'FINISHED'}, delen 2, passing groen, kogel 5.5 mm, wand 1.596 mm
+[cj-e2e] OK   voorbeeld meters elleboog: precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld meters elleboog: deel Sample character_A foute_randen=0 volume=50276.52mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A gesloten
+[cj-e2e] RING voorbeeld meters elleboog: Sample character_A vak=1 Click Joints Good fit met_passing=2638/24867 (10.6%) ring=1118/1118 kogel_of_kom=1952/1952 oppervlak_met_passing=2.6% addon_deel=0.1061
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld meters elleboog: deel Sample character_B foute_randen=0 volume=1437.60mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B gesloten
+[cj-e2e] RING voorbeeld meters elleboog: Sample character_B vak=1 Click Joints Good fit met_passing=2196/3231 (68.0%) ring=700/700 kogel_of_kom=1632/1632 oppervlak_met_passing=29.7% addon_deel=0.6797
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld meters elleboog: geen rode passing
+Info: Sample character added: Shift + right click on an arm or leg, then click Place joint
+[cj-e2e] OK   voorbeeld mm: uitslag FINISHED ({'FINISHED'})
+[cj-e2e] OK   voorbeeld mm: precies één nieuw object (['Sample character'])
+[cj-e2e] OK   voorbeeld mm: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld mm: naam Sample character
+[cj-e2e] OK   voorbeeld mm: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld mm: op de 3D-cursor
+[cj-e2e] OK   voorbeeld mm: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD mm: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld mm: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld mm: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld mm: hooguit 120.000 driehoeken (47144)
+Info: Sample character.001 added: Shift + right click on an arm or leg, then click Place joint
+[cj-e2e] OK   voorbeeld uitgesloten collectie: uitslag FINISHED ({'FINISHED'})
+[cj-e2e] OK   voorbeeld uitgesloten collectie: precies één nieuw object (['Sample character.001'])
+[cj-e2e] OK   voorbeeld uitgesloten collectie: geen hulpmesh achtergebleven
+[cj-e2e] OK   voorbeeld uitgesloten collectie: naam Sample character
+[cj-e2e] OK   voorbeeld uitgesloten collectie: actief en als enige geselecteerd
+[cj-e2e] OK   voorbeeld uitgesloten collectie: op de 3D-cursor
+[cj-e2e] OK   voorbeeld uitgesloten collectie: cursor, eenheden en instellingen onveranderd
+[cj-e2e] VOORBEELD uitgesloten collectie: maat 135.6 mm, afmetingen [135.6, 25.6, 116.9] mm, driehoeken 47144, foute_randen 0, volume 51815 mm3
+[cj-e2e] OK   voorbeeld uitgesloten collectie: 100 tot 140 mm en geen schaalwaarschuwing
+[cj-e2e] OK   voorbeeld uitgesloten collectie: gesloten (foute randen 0, volume 51815)
+[cj-e2e] OK   voorbeeld uitgesloten collectie: hooguit 120.000 driehoeken (47144)
+[cj-e2e] OK   voorbeeld uitgesloten collectie: in de scene zelf en zichtbaar
+[cj-e2e] OK   voorbeeld mm: voorkant van de knie geraakt
+Info: Joint placed. Good fit. 2.842 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 10 mm from the cursor.
+[cj-e2e] VOORBEELD mm knie (huid, View direction): uitslag {'FINISHED'}, delen 2, passing groen, kogel 9.0 mm, wand 1.805 mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld mm knie (huid, View direction): deel Sample character_A foute_randen=0 volume=4053.99mm3 passing=groen wand=1.805mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A gesloten
+[cj-e2e] RING voorbeeld mm knie (huid, View direction): Sample character_A vak=1 Click Joints Good fit met_passing=2969/4882 (60.8%) ring=1071/1071 kogel_of_kom=1996/1996 oppervlak_met_passing=40.9% addon_deel=0.6082
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld mm knie (huid, View direction): deel Sample character_B foute_randen=0 volume=47371.21mm3 passing=groen wand=1.805mm
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B gesloten
+[cj-e2e] RING voorbeeld mm knie (huid, View direction): Sample character_B vak=1 Click Joints Good fit met_passing=2602/23213 (11.2%) ring=917/917 kogel_of_kom=1564/1564 oppervlak_met_passing=6.2% addon_deel=0.1121
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld mm knie (huid, View direction): geen rode passing
+[cj-e2e] VOORBEELD TIJD: Place joint op de knie 3.1 s, laden 0.7 s
+[cj-e2e] OK   voorbeeld: laden plus eerste gewricht onder 20 s (3.8 s, zonder klikken)
+Info: Joint placed. Good fit. 0.554 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-e2e] VOORBEELD mm elleboog: uitslag {'FINISHED'}, delen 2, passing groen, kogel 5.5 mm, wand 1.596 mm
+[cj-e2e] OK   voorbeeld mm elleboog: precies twee delen (gevonden 2)
+[cj-e2e] voorbeeld mm elleboog: deel Sample character_A foute_randen=0 volume=50276.52mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A gesloten
+[cj-e2e] RING voorbeeld mm elleboog: Sample character_A vak=1 Click Joints Good fit met_passing=2638/24867 (10.6%) ring=1118/1118 kogel_of_kom=1952/1952 oppervlak_met_passing=2.6% addon_deel=0.1061
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_A kogel of kom in passingkleur
+[cj-e2e] voorbeeld mm elleboog: deel Sample character_B foute_randen=0 volume=1437.60mm3 passing=groen wand=1.596mm
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B gesloten
+[cj-e2e] RING voorbeeld mm elleboog: Sample character_B vak=1 Click Joints Good fit met_passing=2196/3231 (68.0%) ring=700/700 kogel_of_kom=1632/1632 oppervlak_met_passing=29.7% addon_deel=0.6797
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B passingmateriaal in kleur groen
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: Sample character_B kogel of kom in passingkleur
+[cj-e2e] OK   voorbeeld mm elleboog: geen rode passing
+Info: Joint placed. Good fit. 0.225 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf a View direction: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid staaf a View direction: geplaatst, twee delen
+[cj-e2e] OK   huid staaf a View direction: Good fit
+[cj-e2e] HUID staaf a View direction: punt (2.0, -5.987, 0.37), as (1.0, -0.0, 0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf a View direction: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf a View direction: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf a View direction: delen gesloten
+[cj-e2e] OK   huid staaf a View direction: melding bewaard
+Info: Joint placed. Good fit. 0.228 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf b 3D cursor, Z naar de kijker: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: geplaatst, twee delen
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: Good fit
+[cj-e2e] HUID staaf b 3D cursor, Z naar de kijker: punt (2.0, -5.987, 0.37), as (1.0, -0.0, 0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: delen gesloten
+[cj-e2e] OK   huid staaf b 3D cursor, Z naar de kijker: melding bewaard
+Info: Joint placed. Good fit. 0.23 s. Cursor was on the surface: centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID staaf c 3D cursor, Z langs de staaf: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'centred in the limb'
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: geplaatst, twee delen
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: Good fit
+[cj-e2e] HUID staaf c 3D cursor, Z langs de staaf: punt (2.0, -5.987, 0.37), as (1.0, 0.0, -0.0), hoek 0.00, snijpunt tot de as 0.000 mm
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: as langs de staaf (< 3 graden, 0.00)
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: snijpunt in het midden (< 0.3 mm, 0.000)
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: delen gesloten
+[cj-e2e] OK   huid staaf c 3D cursor, Z langs de staaf: melding bewaard
+Info: Joint placed. Good fit. 0.573 s. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID staaf d binnen: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 2.0 mm, wand 1.61 mm, bijgesteld ''
+[cj-e2e] OK   huid staaf d: cursor binnen de staaf geplaatst
+[cj-e2e] OK   huid staaf d: niets bijgesteld, snijpunt op de cursor (0.0000 mm)
+[cj-e2e] OK   huid schuin 20: straal raakt de huid
+Info: Joint placed. Good fit. 0.229 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 20: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 20: punt (-16.45, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 20: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 20: delen gesloten
+[cj-e2e] OK   huid schuin 45: straal raakt de huid
+Info: Joint placed. Good fit. 0.228 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 45: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 45: punt (-5.99, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 45: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 45: delen gesloten
+[cj-e2e] OK   huid schuin 60: straal raakt de huid
+Info: Joint placed. Good fit. 0.228 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 8 mm from the cursor.
+[cj-e2e] HUID schuin 60: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 7.0 mm, wand 1.779 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] HUID schuin 60: punt (-3.46, -5.99, 0.37), as (1.0, -0.0, 0.0), hoek met de staaf 0.0, passing groen
+[cj-e2e] OK   huid schuin 60: as langs de staaf (< 10 graden, 0.0)
+[cj-e2e] OK   huid schuin 60: delen gesloten
+[studio] robot: 20100 punten voor de remesh, maat (148.5, 42.2, 220.4)
+Info: Watertight copy Figuur_gesloten made (273120 faces)
+[studio] kleuren per vorm: 273120 vlakken, 3200 buiten elke vorm
+[studio] robot na voxel: 273122 punten, {'open_randen': 0, 'stukken': 1}
+[cj-mens] RIG: 20 botten, knie L (18.5, 4.0, 57.0), elleboog L (50.0, -3.6, 132.0)
+[cj-e2e] OK   huid robot: gesloten figuur zonder rig (foute_randen=0)
+[cj-e2e] OK   huid robot l-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot l-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 13.701 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 15 mm from the cursor.
+[cj-e2e] HUID robot l-knee KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.562 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee: Good fit
+[cj-e2e] OK   huid robot l-knee: delen gesloten
+[cj-e2e] HUID robot l-knee: knie (18.5, -1.0, 57.0), punt (18.5, -14.6, 57.0), snijpunt (18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot l-knee: snijpunt midden in de knie (< 3 mm, 1.32)
+[cj-e2e] OK   huid robot l-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot r-knee: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot r-knee zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 13.776 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 15 mm from the cursor.
+[cj-e2e] HUID robot r-knee CURSOR: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 11.5 mm, wand 1.56 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot r-knee (CURSOR): geplaatst, twee delen
+[cj-e2e] OK   huid robot r-knee: Good fit
+[cj-e2e] OK   huid robot r-knee: delen gesloten
+[cj-e2e] HUID robot r-knee: knie (-18.5, -1.0, 57.0), punt (-18.5, -14.6, 57.0), snijpunt (-18.5, -2.3, 57.0), as (-0.0, -0.0, 1.0)
+[cj-e2e] OK   huid robot r-knee: snijpunt midden in de knie (< 3 mm, 1.33)
+[cj-e2e] OK   huid robot r-knee: as omhoog langs het been (< 15 graden, 0.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: Shift-klik raakt de voorkant van de knie
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] HUID robot l-knee schuin boven zonder bijstellen (oud gedrag): uitslag {'FINISHED'}, delen 0, rood 1
+Info: Joint placed. Good fit. 14.721 s. Cursor was on the surface: limb axis from the mesh and centred in the limb. Ball centre 14 mm from the cursor.
+[cj-e2e] HUID robot l-knee schuin boven KIJK: uitslag {'FINISHED'}, delen 2, rood 0, passing groen, kogel 13.0 mm, wand 1.534 mm, bijgesteld 'limb axis from the mesh and centred in the limb'
+[cj-e2e] OK   huid robot l-knee schuin boven (KIJK): geplaatst, twee delen
+[cj-e2e] OK   huid robot l-knee schuin boven: Good fit
+[cj-e2e] OK   huid robot l-knee schuin boven: delen gesloten
+[cj-e2e] HUID robot l-knee schuin boven: knie (18.5, -1.0, 57.0), punt (18.5, -11.8, 65.1), snijpunt (18.3, -0.9, 65.4), as (-0.0, -0.02, 1.0)
+[cj-e2e] OK   huid robot l-knee schuin boven: snijpunt midden in de knie (< 3 mm, 0.25)
+[cj-e2e] OK   huid robot l-knee schuin boven: as omhoog langs het been (< 15 graden, 1.1)
+[cj-e2e] klaar, fouten: ['BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)']
+Timer 'STL Export' took 5.00 ms
+Timer 'STL Export' took 4.97 ms
+Timer 'STL Import' took 7.47 ms
+Timer 'STL Import' took 7.53 ms
+##[error][cj-e2e] FOUT BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error][cj-e2e] FOUT BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)
+##[error]Error: The mesh open_arm is not watertight (3 edges without exactly 2 faces). Click Make watertight first.
+##[error][cj-e2e] OPEN: melding: Error: The mesh open_arm is not watertight (3 edges without exactly 2 faces). Click Make watertight first.
+##[error]Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error][cj-e2e] VANGNET 1.5 mm: geweigerd: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error]Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error][cj-e2e] VANGNET 3.0 mm: geweigerd: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error]Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error][cj-e2e] KLONT: actief arm_klont, melding: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+##[error]Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.
+##[error][cj-e2e] TIJD exact zelf aan: 106.4s uitslag=None delen=0 melding=Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.
+##[error][cj-e2e] EXACT_ZELF driehoeken=261120 tijd_uit=4.99s (gesloten) tijd_aan=106.4s (geweigerd: Error: The cut gave no watertight parts (bad edges: part A 139, part B 0); the mesh is unchanged.)
+##[error]Error: The mesh arm_masker is not watertight (128 edges without exactly 2 faces). Click Make watertight first.
+##[error][cj-e2e] MODIFIER opent: uitslag=None melding=Error: The mesh arm_masker is not watertight (128 edges without exactly 2 faces). Click Make watertight first.
+##[error]Process completed with exit code 1.
+
+===== beeldbericht / Beeldbericht aan Bram (alleen bij een groot of leeg plaatje dat nog niet gemeld is) (laatste 12 van 12 regels) =====
+##[group]Run mkdir -p /tmp/bv
+mkdir -p /tmp/bv
+bash organisatie/controle/beelden.sh meld blender-gewrichten bram /tmp/bv main
+shell: /usr/bin/bash -e {0}
+env:
+  TOKEN: ***
+##[endgroup]
+blender-gewrichten main fa806d12f3e0
+Controle omvang: NIET OK.
+  berichten/bram.md: 60319 tekens, grens 60000. Maak het korter (oud naar het archief) en commit opnieuw.
+controle NIET OK, bericht niet geplaatst
+##[error]Process completed with exit code 1.
