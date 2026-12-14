@@ -31,7 +31,7 @@ Referentie: referentie uit run 49341609385, commit e4aaefa45745d3743ee87d1d9ff77
 | 30a-delen-voor-paneel.png | 29001 px (11.060%), x 22 tot 247, y 605 tot 897 | GROOT |
 | 30a-delen-voor-x.png | 29001 px (1.399%), x 1306 tot 1531, y 686 tot 978 | GROOT |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 325 px (0.016%), ruis | |
+| 5-waaier-x.png | 347 px (0.017%), ruis | |
 | 6-rood-x.png | 932 px (0.045%), x 893 tot 977, y 457 tot 547 | GROOT |
 | 7-plat-x.png | gelijk | |
 | 8-winkel-x.png | 59 px (0.003%), ruis | |
