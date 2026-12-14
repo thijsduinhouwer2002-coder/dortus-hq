@@ -17,3 +17,4 @@ Alleen **Click Joints Pro** (`producten/blender-gewrichten`, met de gratis Click
 | dummy13-gewrichten | gewrichtenset Dummy 13 (hoort bij Click Joints) | **ontdooid 7 dec 19:20** (Thijs): gratis trechter naar Pro op MakerWorld en Printables |
 
 De sites en pagina's van bevroren producten op dortus.com blijven staan.
+- 14 dec 17:19 hoofdchat, nagekeken met de Marketplace-API (GEZIEN): 6 Atlassian-apps van verkoper Dortus, samen 40 installaties, 0 reviews. Mermaid Editor for Confluence 29, Math for Confluence 4 (gratis tot 10 gebruikers), PlantUML Editor 3, Live Countdown 3, Markdown Live Editor 1, Mermaid Live Preview for Jira 0. Ebb (Garmin) niet gevonden in de zoek-API. Besluit: in de vriezer laten, live laten staan.
