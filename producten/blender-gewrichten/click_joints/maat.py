@@ -146,11 +146,27 @@ def zet_naad(maat, bvh, frame, u):
 def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
     """(maat, kleur, wand, uitleg). Kogel: de grootste hoekstand (30, 25, 20) met Good fit; geen Good fit,
     dan de grootste met Tight; ook geen Tight, dan de stand 20 (rood: niet snijden, melding TE_DUN).
-    Per stand de vormen van VORMEN, van dikke naar dunne nek (zie KLIK). vormen: alleen deze (kies_auto: smal).
+    Stand en vorm zoals voor 14 dec (dik, dan smal), daarna bij die stand de dikste tussenvorm uit VORMEN met Good
+    fit. vormen: alleen deze vormen per stand (kies_auto: smal).
     Op de maat staat "pogingen": per geprobeerde stand en vorm de kleur, wand en nek (voor cj_pogingen)."""
     if inst.soort != "KOGEL":
         m = maten(inst, u, kogel_mm)
         return (m,) + tuple(passing.beoordeel(bvh, frame, m, inst.soort, u))
+    if vormen is None:
+        # Eerst de stand zoals voor 14 dec (dik, dan smal; e2e toetsen_teksten: staaf 10 mm, kogel 5 blijft stand 25),
+        # dan bij die stand de dikste tussenvorm die ook Good fit geeft (zie VORMEN).
+        m, kleur, wand, uitleg = beste_maat(inst, u, bvh, frame, kogel_mm, vormen=(True, False))
+        pogingen = [m["pogingen"]]
+        if kleur == "groen" and not m["dik"]:
+            for dik in VORMEN[1:-1]:
+                t = zet_naad(maten(inst, u, kogel_mm, m["hoek"], dik), bvh, frame, u)
+                tk, tw, tu = passing.beoordeel(bvh, frame, t, inst.soort, u)
+                pogingen.append(f"{m['hoek']}/{dik:.2f}:{tk[0]}{tw:.2f}/n{2 * t['nek_r'] / u:.2f}")
+                if tk == "groen":
+                    m, kleur, wand, uitleg = t, tk, tw, tu
+                    break
+        m["pogingen"] = " ".join(pogingen)
+        return m, kleur, wand, uitleg
     krap = laatste = dun = None
     pogingen = []  # meetrun 14 dec: welke vorm faalde waarop (cj_pogingen op deel A)
 
@@ -158,7 +174,6 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
         uit[0]["pogingen"] = " ".join(pogingen)
         return uit
 
-    vormen = VORMEN if vormen is None else vormen
     for hoek in HOEKEN:
         for dik in vormen:  # van dikke naar dunne nek (zie VORMEN)
             m = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
