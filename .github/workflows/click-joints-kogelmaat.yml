@@ -1,0 +1,98 @@
+name: Click Joints kogelmaat voor en na (klikrand 14 dec)
+
+# 14 dec 2026: eerste klantprint (D-kit 30 cm, PLA): kogels gingen niet in de kom, nek brak. Deze run maakt AvatarSample_D
+# en _G op 30 cm met Pro van voor de reparatie (b816bcb49) en erna (deze commit), en meet per kogelgewricht kogel,
+# klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag gaat als json naar tak
+# claude/blender-kogelmaat-uit.
+on:
+  push:
+    branches: ["claude/blender-kogel-opening"]
+    paths: [".github/workflows/click-joints-kogelmaat.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  meet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        letter: [D, G]
+        versie: [voor, na]
+    env:
+      L: ${{ matrix.letter }}
+      V: ${{ matrix.versie }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender 5.3.0 als module, avatar, Pro-zip
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgl1-mesa-dri xvfb zip >/dev/null
+          pip install -q bpy==5.3.0 numpy
+          cat > /tmp/meet_kogels.py <<'PYEOF'
+          """Meet de kogelgewrichten in een kit.blend (ontwerp/voorbeeldfiguur/bron/bouw.py): per gewricht kogel, klikopening
+          en steel (nek) in mm, uit de eigenschappen die gewricht.py op deel A zet. Voor de tabel voor/na van 14 dec
+          (klikrand 0,85 naar 0,98). Gebruik: python3 meet_kogels.py -- <kit.blend> <label>   (pip bpy)
+          Uitslag: regels [cj-kogelmaat] en een json-regel per gewricht."""
+          import json
+          import math
+          import sys
+
+          import bpy
+
+          pad, label = sys.argv[sys.argv.index("--") + 1:][:2]
+          bpy.ops.wm.open_mainfile(filepath=pad)
+          sc = bpy.context.scene
+          u = 1.0 / (sc.unit_settings.scale_length * 1000.0)
+          for ob in sorted(bpy.data.objects, key=lambda o: o.name):
+              if ob.get("cj_deel") != "A" or ob.get("cj_soort", "KOGEL") != "KOGEL" or "cj_kogel_r" not in ob:
+                  continue
+              if any(c.name.startswith("Fit test") for c in ob.users_collection):
+                  continue
+              r, s = ob["cj_kogel_r"], ob.get("cj_speling_mm", 0.2) * u
+              klik = ob.get("cj_klik_r", -1.0)
+              opening = klik if klik > 0 else ob["cj_open_r"]
+              rij = {"label": label, "deel": ob.name, "gewricht": ob.get("cj_naam", ""), "kogel_mm": round(2 * r / u, 2),
+                     "opening_mm": round(2 * opening / u, 2), "opening_x_kogel": round(opening / r, 3),
+                     "nek_mm": round(2 * ob["cj_nek_r"] / u, 2), "stand": ob.get("cj_hoek", -1),
+                     "rand_onder_midden_mm": round(math.sqrt(max((r + s) ** 2 - opening ** 2, 0)) / u, 2),
+                     "passing": ob.get("cj_passing", ""), "wand_mm": ob.get("cj_wand_mm", -1)}
+              print("[cj-kogelmaat] " + json.dumps(rij, ensure_ascii=False), flush=True)
+          print("[cj-kogelmaat] KLAAR", label, flush=True)
+
+          PYEOF
+          if [ "$V" = voor ]; then git worktree add -q /tmp/bron b816bcb49; else ln -s "$GITHUB_WORKSPACE" /tmp/bron; fi
+          l=$(echo "$L" | tr 'A-Z' 'a-z')
+          curl -fsSL --retry 3 -o /tmp/a.zip "https://opengameart.org/sites/default/files/avatarsample_${l}.zip"
+          mkdir -p /tmp/a && unzip -o -q /tmp/a.zip -d /tmp/a
+          A=$(find /tmp/a -name "AvatarSample_${L}.vrm" | head -1); [ -s "$A" ] || { echo "FOUT: geen vrm"; ls -R /tmp/a; exit 1; }
+          cp "$A" "/tmp/AvatarSample_${L}.vrm"
+          (cd /tmp/bron/producten/blender-gewrichten && PRO_VERSIE=1.2.99 bash e2e/maak_zip.sh betaald)
+          cp /tmp/click_joints_betaald.zip /tmp/pro.zip
+      - name: Figuur maken (Figure from rig, 30 cm) en meten
+        run: |
+          timeout 3000 xvfb-run -a python3 /tmp/bron/ontwerp/voorbeeldfiguur/bron/bouw.py -- /tmp/pro.zip "/tmp/AvatarSample_${L}.vrm" 30 /tmp/w > /tmp/bouw.txt 2>&1 || true
+          grep -E "\[cj-kit\]|\[bouw\]|Traceback|Error" /tmp/bouw.txt | cut -c1-300
+          [ -s /tmp/w/kit.blend ] || { tail -80 /tmp/bouw.txt; echo "FOUT: geen blend"; exit 1; }
+          python3 /tmp/meet_kogels.py -- /tmp/w/kit.blend "${L}-${V}" | tee /tmp/meet.txt
+          grep '^\[cj-kogelmaat\] {' /tmp/meet.txt | sed 's/^\[cj-kogelmaat\] //' > "/tmp/${L}-${V}.jsonl"
+          cp /tmp/w/uitslag.json "/tmp/${L}-${V}-uitslag.json"
+          ls /tmp/w/fit_test | head -40
+      - name: Uitslag naar tak claude/blender-kogelmaat-uit
+        run: |
+          git config user.name "kogelmaat-bot"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/u && git clone -q --depth 1 --branch claude/blender-kogelmaat-uit "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/u 2>/dev/null \
+              || { git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/u && git -C /tmp/u checkout -q --orphan claude/blender-kogelmaat-uit && git -C /tmp/u rm -rq . ; }
+            cp "/tmp/${L}-${V}.jsonl" "/tmp/${L}-${V}-uitslag.json" /tmp/u/
+            git -C /tmp/u add -A && git -C /tmp/u -c user.name=kogelmaat-bot -c user.email=actions@users.noreply.github.com commit -qm "kogelmaat ${L} ${V} run ${GITHUB_RUN_ID}" || true
+            git -C /tmp/u push -q origin HEAD:claude/blender-kogelmaat-uit && break
+            sleep $((RANDOM % 20 + 5))
+          done
