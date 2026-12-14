@@ -40,13 +40,13 @@ jobs:
           curl -fsSL --retry 3 -o /tmp/a.zip "https://opengameart.org/sites/default/files/avatarsample_${l}.zip"
           mkdir -p /tmp/a && unzip -o -q /tmp/a.zip -d /tmp/a
           V=$(find /tmp/a -name "AvatarSample_${L}.vrm" | head -1); [ -s "$V" ] || { echo "FOUT: geen vrm"; ls -R /tmp/a; exit 1; }
-          cp "$V" /tmp/avatar.vrm
+          cp "$V" "/tmp/AvatarSample_${L}.vrm"
           (cd producten/blender-gewrichten && PRO_VERSIE=1.2.99 bash e2e/maak_zip.sh betaald)
           cp /tmp/click_joints_betaald.zip /tmp/pro.zip
-          sha256sum /tmp/pro.zip /tmp/avatar.vrm
+          sha256sum /tmp/pro.zip "/tmp/AvatarSample_${L}.vrm"
       - name: Figuur maken (Figure from rig, 30 cm)
         run: |
-          timeout 2400 xvfb-run -a python3 ontwerp/voorbeeldfiguur/bron/bouw.py -- /tmp/pro.zip /tmp/avatar.vrm 30 /tmp/w > /tmp/bouw.txt 2>&1 || true
+          timeout 2400 xvfb-run -a python3 ontwerp/voorbeeldfiguur/bron/bouw.py -- /tmp/pro.zip "/tmp/AvatarSample_${L}.vrm" 30 /tmp/w > /tmp/bouw.txt 2>&1 || true
           grep -E "\[cj-kit\]|\[bouw\]|Traceback|Error" /tmp/bouw.txt | cut -c1-300
           [ -s /tmp/w/kit.blend ] || { tail -80 /tmp/bouw.txt; echo "FOUT: geen blend"; exit 1; }
           cat /tmp/w/uitslag.json

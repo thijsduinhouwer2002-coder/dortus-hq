@@ -47,6 +47,8 @@ def main():
         if oud not in tekst:
             sys.exit(f"FOUT: regel niet gevonden in README: {oud[:60]!r}")
         tekst = tekst.replace(oud, nieuw, 1)
+    if "the head is part of the body" in tekst:  # geen nekgewricht: dan gaat er ook geen hoofd "als laatste" op
+        tekst = tekst.replace("work out to the hands and feet; the head goes on last.", "work out to the hands and feet.")
     if "email" in tekst:
         sys.exit("FOUT: er staat nog 'email' in de gratis README")
     open(uit, "w", encoding="utf-8").write(tekst)
