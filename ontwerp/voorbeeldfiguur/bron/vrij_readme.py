@@ -1,0 +1,56 @@
+"""Maakt van de README.txt van levering/maak_kit.py de README van de gratis voorbeeldfiguur (14 dec 2026).
+
+Zoals producten/blender-gewrichten/gratis-kit/gratis_readme.py (kit D), maar voor elke CC0 VRoid-voorbeeldavatar van
+opengameart: bron en licentie bovenaan, geen "reply to our email", vragen en printfoto's via dortus.com.
+    python3 vrij_readme.py <README.txt van maak_kit> <naam, bv. AvatarSample_G> <uit README.txt>
+Stopt met een fout als een te vervangen regel niet (meer) in de README staat.
+"""
+import sys
+
+KOP = """Free poseable figure: {naam}
+======================{streep}
+
+Source: free VRoid sample avatar from opengameart (CC0, early VRoid Studio alpha):
+  https://opengameart.org/content/vroid-studio-cc0-models
+  Note: this {naam} comes from an early alpha of VRoid Studio and is not the same as the
+  sample with that name in VRoid Studio today.
+License: CC0, like the original avatar. Use it however you like.
+"""
+
+VERVANG = [
+    ("If 0.20 is too tight or too loose on your printer, reply to our email and we'll make the kit again\n"
+     "with the clearance that works for you.",
+     "This free figure comes in 0.20 mm only. If another clearance fits your printer better, Click Joints Pro\n"
+     "lets you set it yourself (see the link at the bottom)."),
+    ("Too tight? Don't force it: a part can break. Print the fit test (see above) and compare. If a\n"
+     "  looser clearance fits better on your printer, reply to our email and we'll make the kit again\n"
+     "  with more clearance.",
+     "Too tight? Don't force it: a part can break. Print the fit test (see above) and compare."),
+    ("Questions: reply to the email this kit came with.",
+     "The joints were made with Click Joints Pro, a Blender add-on by Dortus. Want a figure like this of your\n"
+     "own VRoid avatar? See how it works: https://dortus.com/avatar/?utm_source=figure-readme&utm_medium=free-figure\n"
+     "\n"
+     "Printed it? Show us your print, or tell us where you got stuck (no account, no name needed):\n"
+     "  https://dortus.com/click-joints/feedback/?utm_source=figure-readme-feedback&utm_medium=free-figure"),
+]
+
+
+def main():
+    bron, naam, uit = sys.argv[1], sys.argv[2], sys.argv[3]
+    tekst = open(bron, encoding="utf-8").read()
+    kop_oud = "Your poseable print kit\n=======================\n"
+    if kop_oud not in tekst:
+        sys.exit("FOUT: kop niet gevonden in README")
+    tekst = tekst.replace(kop_oud, KOP.format(naam=naam, streep="=" * len(naam)), 1)
+    tekst = tekst.replace("Made with Click Joints Pro (Dortus). Files", "Joints by Click Joints Pro (Dortus). Files")
+    for oud, nieuw in VERVANG:
+        if oud not in tekst:
+            sys.exit(f"FOUT: regel niet gevonden in README: {oud[:60]!r}")
+        tekst = tekst.replace(oud, nieuw, 1)
+    if "email" in tekst:
+        sys.exit("FOUT: er staat nog 'email' in de gratis README")
+    open(uit, "w", encoding="utf-8").write(tekst)
+
+
+if __name__ == "__main__":
+    main()

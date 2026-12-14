@@ -1,0 +1,118 @@
+name: Gratis voorbeeldfiguur (CC0 VRoid-voorbeeldavatar door Click Joints Pro)
+
+# 14 dec 2026, ja Thijs: gratis beweegbaar voorbeeldfiguur voor Printables, MakerWorld, Thangs en Cults3D, met link
+# naar Pro. AvatarSample_D staat daar al (printkit-d-30cm); dit maakt E, F en G van opengameart (CC0; in het VRM zelf:
+# VRoid Hub-licentie met commercieel, bewerken en herverdelen toegestaan, vermelding niet nodig). Pro van main,
+# levering/maak_kit.py via ontwerp/voorbeeldfiguur/bron/bouw.py, 30 cm. Daarna twee Cycles-renders van de echte
+# delen (render_kit.py van kit D: geposeerd met de eigen gewrichten binnen het gemeten bereik, en uit elkaar).
+# Render, geen foto van een print. Alles in release voorbeeldfiguur-<letter> (CC0-avatar, mag openbaar).
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/voorbeeldfiguur.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  figuur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        letter: [E, F, G]
+    env:
+      L: ${{ matrix.letter }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender 5.3.0 als module, avatar, Pro-zip
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgl1-mesa-dri xvfb zip >/dev/null
+          pip install -q bpy==5.3.0 numpy
+          l=$(echo "$L" | tr 'A-Z' 'a-z')
+          curl -fsSL --retry 3 -o /tmp/a.zip "https://opengameart.org/sites/default/files/avatarsample_${l}.zip"
+          mkdir -p /tmp/a && unzip -o -q /tmp/a.zip -d /tmp/a
+          V=$(find /tmp/a -name "AvatarSample_${L}.vrm" | head -1); [ -s "$V" ] || { echo "FOUT: geen vrm"; ls -R /tmp/a; exit 1; }
+          cp "$V" /tmp/avatar.vrm
+          (cd producten/blender-gewrichten && PRO_VERSIE=1.2.99 bash e2e/maak_zip.sh betaald)
+          cp /tmp/click_joints_betaald.zip /tmp/pro.zip
+          sha256sum /tmp/pro.zip /tmp/avatar.vrm
+      - name: Figuur maken (Figure from rig, 30 cm)
+        run: |
+          timeout 2400 xvfb-run -a python3 ontwerp/voorbeeldfiguur/bron/bouw.py -- /tmp/pro.zip /tmp/avatar.vrm 30 /tmp/w > /tmp/bouw.txt 2>&1 || true
+          grep -E "\[cj-kit\]|\[bouw\]|Traceback|Error" /tmp/bouw.txt | cut -c1-300
+          [ -s /tmp/w/kit.blend ] || { tail -80 /tmp/bouw.txt; echo "FOUT: geen blend"; exit 1; }
+          cat /tmp/w/uitslag.json
+      - name: Renders (geposeerd en uit elkaar)
+        run: |
+          python3 - <<'EOF' > /tmp/pose.env
+          import json, re, shlex
+          u = json.load(open("/tmp/w/uitslag.json", encoding="utf-8"))
+          sch, kog = {}, {}
+          for g in u["gewrichten"]:
+              naam = g.split(" · ")[0].strip()
+              m = re.search(r"(\d+)\D+?(\d+)\s*°", g)
+              hoog = int(m.group(2)) if m else 0
+              if " · Hinge" in g and hoog:
+                  keer = {"Left knee": 0.8, "Right knee": 0.1, "Left elbow": 0.85, "Right elbow": 0.55,
+                          "Left hip": 0.0, "Right hip": 0.9}.get(naam, 0.5)
+                  if keer:
+                      sch[naam] = round(hoog * keer)
+              elif " · Ball" in g:
+                  if "shoulder" in naam.lower():
+                      kog[naam] = [20, [0, 0, -1]]
+                  elif naam.lower() == "neck":
+                      kog[naam] = [15, [1, 0, 0]]
+          print("AV_SCHARNIER=" + shlex.quote(json.dumps(sch)))
+          print("AV_KOGEL=" + shlex.quote(json.dumps(kog)))
+          EOF
+          cat /tmp/pose.env
+          set -a; . /tmp/pose.env; set +a
+          R=ontwerp/pro-avatar-kit-d/bron/render_kit.py
+          for a in figuur uit; do
+            if [ $a = figuur ]; then BX=1100; BY=1400; else BX=1400; BY=1200; fi
+            AV_ALLEEN=$a AV_BX=$BX AV_BY=$BY AV_UIT=1.5 AV_AFSTAND=290 AV_HOEK=195 AV_DRAAI=40 \
+              timeout 1500 xvfb-run -a python3 $R -- /tmp/pro.zip /tmp/w/kit.blend /tmp/r 64 100 > /tmp/r-$a.txt 2>&1 || true
+            grep -E "\[kit\]|Traceback|Error" /tmp/r-$a.txt | cut -c1-300
+          done
+          ls -la /tmp/r
+      - name: Pakket
+        run: |
+          set -e
+          N="AvatarSample_${L}"
+          mkdir -p /tmp/b /tmp/g
+          python3 ontwerp/voorbeeldfiguur/bron/vrij_readme.py /tmp/w/README.txt "$N" /tmp/g/README.txt
+          cp -r /tmp/w/parts /tmp/w/fit_test /tmp/g/
+          [ -s /tmp/w/exploded.jpg ] && cp /tmp/w/exploded.jpg /tmp/g/ || true
+          (cd /tmp/g && zip -qr "/tmp/b/${N}_free_poseable_figure_30cm.zip" .)
+          (cd /tmp/g && zip -qr "/tmp/b/${N}_fit_test.zip" fit_test README.txt)
+          for f in /tmp/w/parts/*.stl; do cp "$f" "/tmp/b/${N}_$(basename "$f")"; done
+          cp /tmp/g/README.txt "/tmp/b/${N}_free_README.txt"
+          cp /tmp/w/uitslag.json "/tmp/b/${N}_uitslag.json"
+          [ -s /tmp/w/exploded.jpg ] && cp /tmp/w/exploded.jpg "/tmp/b/${N}_exploded.jpg" || true
+          for f in /tmp/r/*.png /tmp/r/*.json; do [ -s "$f" ] && cp "$f" "/tmp/b/${N}_render_$(basename "$f")"; done
+          grep -E "\[cj-kit\]|\[bouw\]" /tmp/bouw.txt > "/tmp/b/${N}_log.txt" || true
+          ls -l /tmp/b && sha256sum /tmp/b/*
+      - name: In release voorbeeldfiguur-${{ matrix.letter }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="voorbeeldfiguur-${L}"
+          printf '%s\n' \
+            "Free poseable figure: AvatarSample_${L}, a free VRoid sample avatar from opengameart (CC0, early VRoid Studio alpha, https://opengameart.org/content/vroid-studio-cc0-models), 30 cm. Not the same as the sample with that name in VRoid Studio today." \
+            "" \
+            "Joints made with the Blender add-on Click Joints Pro (https://dortus.com/avatar/?utm_source=github&utm_medium=free-figure&utm_campaign=voorbeeldfiguur). Pictures are renders in Blender, not photos of a print. Print the fit test first. README.txt is in the zip." > /tmp/notes.md
+          for i in 1 2 3; do
+            if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+            else
+              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Free poseable figure: AvatarSample_${L}, 30 cm" --notes-file /tmp/notes.md --latest=false && break
+            fi
+            sleep 15
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
