@@ -23,7 +23,7 @@ CREME, GOUD, ZACHT, GRIJS = (255, 246, 230), (255, 205, 96), (206, 194, 222), (1
 u = json.load(open(os.path.join(MAP, f"{N}_uitslag.json"), encoding="utf-8"))
 DELEN, GEW = u["delen"], len(u["gewrichten"])
 FEIT = f"{DELEN} parts, {GEW} joints, 30 cm"
-BRON = "Rendered in Blender, not a photo of a print. Free VRoid sample avatar (CC0)."
+BRON = "Render in Blender, not a photo of a print. Free VRoid sample avatar, CC0."
 
 
 def f(pad, maat):
@@ -73,7 +73,8 @@ def kop(im, W, H, k, links):
     d = ImageDraw.Draw(im)
     d.text((links, int(60 * k)), "Free poseable figure", font=f(POP, int(64 * k)), fill=CREME)
     pil(d, links, int(150 * k), FEIT, f(POP, int(26 * k)), k)
-    d.text((W / 2, H - int(34 * k)), BRON, font=f(MON, int(22 * k)), fill=ZACHT, anchor="mm")
+    d.rounded_rectangle((int(W*0.12), H - int(70 * k), int(W*0.88), H - int(18 * k)), radius=int(26*k), fill=(20, 13, 27))
+    d.text((W / 2, H - int(44 * k)), BRON, font=f(POP, int(27 * k)), fill=CREME, anchor="mm")
     return d
 
 
@@ -81,8 +82,16 @@ def kop(im, W, H, k, links):
 W, H = 1600, 1200
 k = 1.0
 im = achtergrond(W, H)
-im = zet(im, dln, (40, 300, 760, H - 110))
-im = zet(im, fig, (700, 60, W - 40, H - 80))
+im = zet(im, dln, (40, 560, 700, H - 100))
+im = zet(im, fig, (700, 60, W - 40, H - 90))
+# uitvergroting van een echte kogel en een echt scharnier (linkerarm uit de render van de delen, keuring: gewricht tonen)
+r = Image.open(dln).convert("RGBA").crop((420, 195, 800, 345))
+r = r.resize((r.width * 17 // 10, r.height * 17 // 10), Image.LANCZOS)
+kx, ky = 60, 245
+ImageDraw.Draw(im).rounded_rectangle((kx - 8, ky - 8, kx + r.width + 8, ky + r.height + 52), radius=18, fill=(20, 13, 27))
+im.alpha_composite(r, (kx, ky))
+ImageDraw.Draw(im).text((kx + r.width / 2, ky + r.height + 24), "Ball joint and hinge, up close",
+                        font=f(POP, 26), fill=GOUD, anchor="mm")
 kop(im, W, H, k, 60)
 bewaar(im, f"{N}-hoofd-1600x1200.jpg")
 
@@ -98,7 +107,7 @@ bewaar(im, f"{N}-1200x1200.jpg")
 W, H = 1200, 1500
 im = achtergrond(W, H)
 im = zet(im, fig, (80, 60, W - 80, H - 90))
-ImageDraw.Draw(im).text((W / 2, H - 40), BRON, font=f(MON, 22), fill=ZACHT, anchor="mm")
+ImageDraw.Draw(im).text((W / 2, H - 40), BRON, font=f(POP, 26), fill=CREME, anchor="mm")
 bewaar(im, f"{N}-figuur-1200x1500.jpg")
 
 # 4. alleen de delen, met onderschrift
@@ -107,5 +116,5 @@ im = achtergrond(W, H)
 im = zet(im, dln, (80, 150, W - 80, H - 110))
 d = ImageDraw.Draw(im)
 d.text((W / 2, 80), f"The {DELEN} parts, pulled apart", font=f(POP, 48), fill=CREME, anchor="mm")
-d.text((W / 2, H - 40), BRON, font=f(MON, 22), fill=ZACHT, anchor="mm")
+d.text((W / 2, H - 40), BRON, font=f(POP, 26), fill=CREME, anchor="mm")
 bewaar(im, f"{N}-delen-1600x1200.jpg")

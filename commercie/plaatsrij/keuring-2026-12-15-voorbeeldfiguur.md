@@ -1,0 +1,63 @@
+# Keuring voorbeeldfiguur AvatarSample_G, ma 14 dec 2026, aparte keurder-agent
+Wat ik keurde: `commercie/plaatsrij/2026-12-15-voorbeeldfiguur.md` (commit 3cc7b6149), de 4 beelden in `ontwerp/voorbeeldfiguur/beelden/`, release `voorbeeldfiguur-G` (lijst, README, uitslag.json, render_kit_figuur.json en exploded.jpg met curl gelezen), `organisatie/blindtest/sets/voorbeeldfiguur-hoofd.json`. Vergeleken met de gekeurde D-kaart `2026-12-10-printplatforms.md` en de hoofdbeelden van Iron Man MK3 (225299) en Omega-Man (638093), met Read bekeken.
+Akkoord: **nee** (de tekst klopt; het hoofdbeeld heeft geen blinde test en haalt de lat van deel C niet)
+
+## Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Cijfers kloppen met `uitslag.json` en de README: 9 delen, 8 gewrichten; ellebogen en knieën scharnier 0 tot 135°, heupen scharnier 0 tot 56°, schouders kogel ±20°; nek overgeslagen, hoofd vast aan de torso; speling 0,20 mm; fit test 20 STL's, 0,10 tot 0,30 mm. | feit | hoog | curl uitslag.json en README, 14 dec |
+| A2 | Release bevat alle bestanden uit deel 3 (9 STL, fit_test.zip, de hele zip, README, exploded.jpg). De 3MF staat zoals gezegd niet in de release. | feit | hoog | expanded_assets met curl |
+| A3 | Kaart deel 3 zegt "dijen samen: nee"; in uitslag.json staat `"dijen_samen": null`. Komt op hetzelfde neer, wel even exact schrijven. | feit | hoog | uitslag.json |
+| A4 | `AvatarSample_G_render_kit_figuur.json` in de openbare G-release zegt `"figuur": "AvatarSample_D (...)"`: een verkeerd label (overgenomen uit het D-script). De poshoeken zelf (115, 74, 47, 31) kloppen met de kaart. | feit | hoog | curl render_kit_figuur.json |
+| A5 | Links werken: dortus.com/avatar/, /click-joints/prints/ en /click-joints/feedback/ geven 200. De belofte "send a photo (even just of the Fit test strip) and get a free Click Joints Pro code" staat echt op /prints/ ("One photo of it gets you a free Pro code right away"). | feit | hoog | curl 14 dec |
+| A6 | De tekst noemt "Print the Fit test strip first" twee keer kort na elkaar (alinea 2 en stap 1). Niet fout, wel dubbel. | feit | hoog | beschrijving deel 6 |
+| A7 | In het geposeerde beeld zie je de heup (31°) en de knie (47°) bijna niet: de jurk dekt de heup en het been staat recht naar voren. Het beeld bewijst dus vooral de ellebogen. | vermoeden (op het oog) | midden | render van opzij of een pose met een duidelijk gebogen knie |
+
+## Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Nergens "klikt", nergens dat wij printten; "We did not print this figure ourselves. The pictures are renders in Blender, not photos of a print." staat erin. "not print tested" komt niet voor. | feit | hoog | regel 5 |
+| B2 | Licentie juist: CC0 via opengameart met link; "early VRoid Studio alpha ... not the same as the sample with that name in VRoid Studio today". Nergens "the sample avatar from VRoid Studio". opengameart-pagina met curl nagekeken (CC0 en "unrelated to the samples with the same names" staan er). | feit | hoog | regel 5 |
+| B3 | Geen AI-beeld: alle vier beelden zijn renders van de echte delen; geen AI in titel of tekst; AI-vakje eerlijk ja. | feit | hoog | regel 5 |
+| B4 | Elk beeld draagt "Rendered in Blender, not a photo of a print. Free VRoid sample avatar (CC0)." Maar de regel is heel klein en grijs op paars: op Printables-tegelgrootte niet te lezen. Zelfde keuze als de gekeurde D-beelden, dus geen blokkade, wel beter maken. | feit | hoog | regel 5 (render duidelijk als render) |
+| B5 | Printadvies "Settings we suggest" is geen meting; de kaart zegt dat eerlijk (deel 7), en "we did not print" staat in de tekst. Geen printtijd of grammen verzonnen. | feit | hoog | regel 5 |
+| B6 | Eigen utm_source per platform (printables, thangs, cults3d, makerworld), medium free-figure, campaign voorbeeldfiguur, op beide links. | feit | hoog | meten |
+| B7 | MakerWorld goed tegengehouden tot 3 echte printfoto's; regel met bron genoemd. Accounts: alle vier bestaan (Printables, Thangs, Cults3D, MakerWorld). | feit | hoog | regel 5, deel 5 kaart |
+| B8 | Geen mailadressen, telefoon of adres in de kaart. Wel de Thangs-gebruikersnaam en een lokaal pad met de Windows-gebruikersnaam; beide geen persoonsgegevens in de zin van regel 2 (de gebruikersnaam is openbaar op Thangs). | feit | hoog | regel 2 |
+| B9 | **Geen uitslag van de blinde test.** De set `voorbeeldfiguur-hoofd.json` staat er (3 goede concurrenten), maar in `organisatie/blindtest/uitslag/` (lokaal en op origin/main) is niets voor deze set, en hij staat niet in de wachtrij. Zonder GESLAAGD is het akkoord altijd nee. | feit | hoog | skill keuren, deel C; blindtest/LEESMIJ.md |
+
+## Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | De pose is stijf: rechte benen, beide onderarmen recht vooruit met hangende handjes ("zombie-armen"). Iron Man en Omega-Man tonen een stoere of handen-op-de-heupen-pose. Een printer ziet niet dat dit iets kan. | Eén arm omhoog of in de zij, één knie duidelijk gebogen (binnen 135°), hoofd van de camera iets gedraaid; camera iets lager en meer van opzij zodat de knie leest. | midden |
+| C2 | Gewrichten bijna onzichtbaar in het hoofdbeeld: alleen de gouden schouderkogels. Bij Omega-Man zijn de gekleurde gewrichten juist het beeld. | Een klein uitsnede-beeld (inzet) van één scharnier en één kogel, groot en in goud. | midden |
+| C3 | Hoekige, lage-poly look: facetten in jurk en mouwen, rafelige haarplukken in de paardenstaart. Leest als "game-asset", niet als printbaar speelgoed. | Smooth shading in de render (alleen beeld, de STL blijft eerlijk); of een effen grijs/wit "printkleur"-render als tweede beeld, dat ook laat zien hoe een print eruitziet. | klein tot midden |
+| C4 | Het beeld is in kleur van de textuur; een print is één kleur. Wie dat niet weet, verwacht een kleurige figuur. | In de tekst één zin: "Prints in one colour; the colours in the pictures come from the avatar's texture." en/of een effen-render (zie C3). | klein |
+| C5 | Losse delen links in het hoofdbeeld: de onderarmen met de platte, oranje snijvlakken en wijzende vingertjes lijken op "snoeppapiertjes", en de dijen zitten nog onder de jurk zodat je de heup niet ziet. | Delen verder uit elkaar, dijen onder de rok vandaan, iets schuiner zodat je de tong en gleuf ziet. | midden |
+| C6 | `exploded.jpg` uit de release (beeld 4): delen nauwelijks uit elkaar (benen en knieën plakken), en kleuren herhalen (torso en één scheen allebei groen), zodat je de 9 delen niet telt. | Voor de winkel beeld 3 gebruiken en exploded.jpg weglaten, of opnieuw met meer afstand en 9 verschillende kleuren. | klein |
+| C7 | Onderregel ("Rendered in Blender ...") is te klein en te zwak (zie B4). | Groter en lichter, bijvoorbeeld een kleine pil linksonder. | klein |
+| C8 | Titel noemt "Sample Avatar G": voor een printer betekent "G" niets. | Kan blijven voor de vindbaarheid op "vroid"; eventueel "VRoid Anime Girl Poseable Action Figure ..." met G pas in de tekst. | klein |
+
+## Deel C: is het goed genoeg?
+Blinde test: **geen uitslag** (set staat klaar, nooit gedraaid of nog niet binnen). Daarom akkoord nee, los van de cijfers.
+| Vraag | Cijfer 1 tot 10 | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 5 | Naast Iron Man MK3 (https://www.printables.com/model/225299, echte foto, drie figuren in actie, gewrichten zichtbaar) en Omega-Man (https://www.printables.com/model/638093, foto, gouden gewrichten zijn het beeld) oogt ons hoofdbeeld als een stijve game-render: rechte benen, zombie-armen, hoekig net, gewrichten verstopt. Netjes opgemaakt, kop leesbaar, maar het "dit kan ik poseren" ontbreekt. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 5 | Een anime-fan klikt misschien op "free" en het meisje; een printer die beweegbare figuren zoekt ziet geen enkel gebogen gewricht en geen print. |
+| Zou Thijs er trots op zijn? | 6 | De tekst is eerlijk en goed; het beeld is "techniek, geen droom": geen pose die iets vertelt. |
+
+## Moet (blokkeert akkoord)
+1. **Blinde test draaien** op `organisatie/blindtest/sets/voorbeeldfiguur-hoofd.json` en GESLAAGD halen (plek 2 of beter), daarna Daan laten kijken. Zonder uitslag geen plaatsing.
+2. **Hoofdbeeld met een echte pose** (C1, C2, A7): minstens één duidelijk gebogen knie en één arm die iets anders doet dan de andere, camera zo dat je de gebogen gewrichten ziet, plus een inzet of uitsnede met een gouden scharnier en kogel. Alles binnen het gemeten bereik, zoals nu. Dan opnieuw de blinde test.
+3. **Render-regel leesbaar** op tegelgrootte (B4, C7): groter en lichter, zodat "Rendered in Blender, not a photo of a print" ook in het overzicht te lezen is.
+
+## Kan (mag later)
+- In de beschrijving één zin dat een print één kleur is (C4); eventueel een effen-render als extra beeld (C3).
+- Smooth shading in de render om de facetten weg te halen (C3).
+- `exploded.jpg` uit de beeldenlijst laten of opnieuw met meer afstand en 9 kleuren (C6).
+- Losse delen in het hoofdbeeld verder uit elkaar, dijen onder de jurk vandaan (C5).
+- `render_kit_figuur.json` in de release: label "AvatarSample_D" verbeteren naar G (A4).
+- Kaart deel 3: "dijen samen: nee" exact als `null` (A3).
+- Dubbele "Print the Fit test strip first" in de beschrijving inkorten (A6).
+
+Tekst, cijfers, licentie, utm en de MakerWorld-regel zijn goed: na de moet-punten hoef ik alleen de beelden en de uitslag van de blinde test na te keuren.

@@ -1,4 +1,4 @@
-STATUS: KLAAR OM TE KEUREN (nog niet geplaatst)
+STATUS: IN KEURING (keuring 1 nee, beeld ronde 3 bij de nakeuring; nog niet plaatsen)
 
 # Gratis voorbeeldfiguur AvatarSample_G op Printables, Thangs, Cults3D (en MakerWorld zodra er printfoto's zijn) (ma 14 dec 2026, voorbeeldfiguur-agent)
 
@@ -68,7 +68,7 @@ Points of articulation:
 - Shoulders: ball joints, 20° each way
 The head and neck are part of the torso (the neck was too thin at 30 cm for a ball joint). Every joint has 0.20 mm clearance.
 
-1. Print the Fit test strip first
+1. Fit test strip
 fit_test has five ball joints and five hinges with clearances from 0.10 to 0.30 mm, each marked on top. Print them with the same printer and settings as the figure. If 0.20 is too tight or too loose on your printer, the figure joints will be too.
 
 2. Print the parts
@@ -77,7 +77,7 @@ Settings we suggest: PLA, 0.2 mm layers, 3 walls, 15% infill, supports on (tree 
 3. Put it together
 Shoulders: the ball sits on one part and the socket on the other. The socket opening is a little narrower than the ball, so it takes firm, even pressure to push the ball in. Elbows, knees and hips: push the tongue straight into the slot. Don't force a tight joint, a part can break. README.txt explains each joint and the order to put it together.
 
-We did not print this figure ourselves. The pictures are renders in Blender, not photos of a print. Very thin loose bits of hair and clothing were left out because they are too thin to print.
+We did not print this figure ourselves. The pictures are renders in Blender, not photos of a print. The colours come from the avatar's texture; your print will be the colour of your filament, or paint it. Very thin loose bits of hair and clothing were left out because they are too thin to print.
 
 Show us your print! Post a make here, or send a photo (even just of the Fit test strip) and get a free Click Joints Pro code: https://dortus.com/click-joints/prints/?utm_source=<bron>&utm_medium=free-figure&utm_campaign=voorbeeldfiguur
 
@@ -97,7 +97,7 @@ Thangs weigert het gradenteken: daar "degrees" in plaats van "°" (zoals bij D).
 
 ## 8. Beelden, in deze volgorde (alle vier echte Cycles-renders van de STL-delen, geen AI, geen nep-foto)
 Map `ontwerp/voorbeeldfiguur/beelden/` (opmaak `bron/opmaak.py`, renders uit de release):
-1. `AvatarSample_G-hoofd-1600x1200.jpg` (4:3): hoofdbeeld op alle platforms. Geposeerde figuur groot rechts, de 9 delen uit elkaar links, kop "Free poseable figure", pil "9 parts, 8 joints, 30 cm", onderregel "Rendered in Blender, not a photo of a print. Free VRoid sample avatar (CC0)." Vraagt een site vierkant: `AvatarSample_G-1200x1200.jpg`.
+1. `AvatarSample_G-hoofd-1600x1200.jpg` (4:3): hoofdbeeld op alle platforms. Geposeerde figuur groot rechts (been omhoog, knie gebogen), links een uitvergroting van een echte kogel en scharnier en de 9 delen uit elkaar, kop "Free poseable figure", pil "9 parts, 8 joints, 30 cm", onderregel (groot, licht) "Render in Blender, not a photo of a print. Free VRoid sample avatar, CC0." Vraagt een site vierkant: `AvatarSample_G-1200x1200.jpg`.
 2. `AvatarSample_G-figuur-1200x1500.jpg`: alleen de geposeerde figuur.
 3. `AvatarSample_G-delen-1600x1200.jpg`: "The 9 parts, pulled apart".
 4. `AvatarSample_G_exploded.jpg` uit de release (Workbench, elk deel een kleur).
@@ -107,7 +107,7 @@ Let op: de kleuren komen van de textuur van de avatar; een print is één kleur 
 ## 9. Hoe gemaakt (GEZIEN)
 - Avatar: `avatarsample_g.zip` van opengameart (curl in de workflow), `AvatarSample_G.vrm`.
 - Pro: `e2e/maak_zip.sh betaald` van main op het moment van de run; `bron/bouw.py` doet precies `levering/maak_kit.py` (glTF Temperance, alle meshes samen, schalen naar 30 cm op het lichaam, Make watertight, Figure from rig, STL per deel, Fit test strip, README) en bewaart het .blend.
-- Renders: `bron/render.py` = `ontwerp/pro-avatar-kit-d/bron/render_kit.py` (Cycles 64 samples, kleur per punt van de avatar, goud bij de gewrichten) met doorzichtige PNG. Pose alleen met de eigen gewrichten en binnen het gemeten bereik (GEZIEN `AvatarSample_G_render_kit_figuur.json`): linkerelleboog 115 van 135, rechterelleboog 74 van 135, rechterheup 31 van 56, rechterknie 47 van 135, schouders 20 van 20 omlaag.
+- Renders: `bron/render.py` = `ontwerp/pro-avatar-kit-d/bron/render_kit.py` (Cycles 64 samples, kleur per punt van de avatar, goud bij de gewrichten) met doorzichtige PNG. Pose alleen met de eigen gewrichten en binnen het gemeten bereik (GEZIEN `AvatarSample_G_render_kit_figuur.json`): ronde 3 (na keuring 1): linkerheup 45 van 56, linkerknie 94 van 135, linkerelleboog 40 van 135, rechterelleboog 122 van 135, schouders 20 van 20 omlaag, figuur 55 graden gedraaid.
 - README: `bron/vrij_readme.py` (zoals gratis_readme.py van D, zonder rokzin want G heeft geen losse rokpanelen; geen "reply to our email").
 - Geen AI-beeld, geen foto, niets geprint.
 
@@ -119,4 +119,7 @@ Let op: de kleuren komen van de textuur van de avatar; een print is één kleur 
 5. Meten na 7 dagen: downloads per platform en bezoeken met utm_source printables, thangs, cults3d op dortus.com (Umami), in `meters/stand.md`.
 
 ## 11. Keuring
-{KEURING}
+- Keuring 1 (aparte keurder, `commercie/plaatsrij/keuring-2026-12-15-voorbeeldfiguur.md`): **nee** op beeld (cijfers 5/5/6). Tekst, cijfers, licentie, utm en accounts goed. Moet: (1) blinde test, (2) pose te stijf, gewricht niet te zien, (3) render-regel onleesbaar.
+- Blinde test van het beeld uit ronde 2: **GESLAAGD**, Gemini gemiddeld plek 1,5 (`organisatie/blindtest/uitslag/voorbeeldfiguur-hoofd-2026-12-14-1619.md`; Mistral deed niet mee, 402).
+- Opgelost in ronde 3: nieuwe pose (been omhoog met gebogen knie, armen verschillend), uitvergroting kogel en scharnier, onderregel groot en licht; zin over één kleur in de tekst. Blinde test opnieuw gestart voor dit beeld (`?r=3`).
+- Nog nodig voor plaatsen: nakeuring van het beeld, uitslag blinde test ronde 3, en Daan of Lotte op het hoofdbeeld (gevraagd in `berichten/daan.md`).

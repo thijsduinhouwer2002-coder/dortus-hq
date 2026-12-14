@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-voorbeeldfiguur-20261214T151841",
+   "namespace": "dortus",
+   "value": "pip bpy 5.3.0 bewaart render_kit.py-PNG als RGB (zwarte achtergrond): zet image_settings.color_mode RGBA na film_transparent; voorbeeldfiguur-workflow bouwt elke CC0 VRoid-avatar in ±6 min in Actions zonder lokale Blender",
+   "tags": [
+    "voorbeeldfiguur"
+   ],
+   "createdAt": 1797261521927,
+   "updatedAt": 1797261521927
+  }
+ ]
+}
