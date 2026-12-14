@@ -213,8 +213,8 @@ def toets_kraag(label, lijst, m):
     kg = a["cj_kraag_graden"]
     stap(f"{label}: kraaghoek {kg} = grens {a['cj_grens_graden']} + 3 en minstens 23",
          abs(kg - (a["cj_grens_graden"] + 3.0)) < 0.02 and kg >= 23.0 - 1e-6)
-    stap(f"{label}: kegel A {a['cj_kraag_a_graden']} + kegel B {a['cj_kraag_b_graden']} = kraaghoek",
-         abs(a["cj_kraag_a_graden"] + a["cj_kraag_b_graden"] - kg) < 0.01)
+    ka, kb = a["cj_kraag_a_graden"], a["cj_kraag_b_graden"]
+    stap(f"{label}: kegel A {ka} + kegel B {kb} = kraaghoek, B nooit onder het vlak", kb >= -1e-9 and abs(ka + kb - kg) < 0.01)
     ra = rand_a(a, c, as_)
     stap(f"{label}: rand van deel A gemeten {ra:.2f} mm, minstens 1,5 (add-on {a.get('cj_kraag_rand_mm')})", ra >= 1.5)
     in_a, in_b = spleet_leeg(a, b, c, as_)

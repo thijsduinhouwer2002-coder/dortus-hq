@@ -63,7 +63,6 @@ NAAD_MARGE_MM = 0.5
 # langs die van A (top in het draaipunt, dus exact). Alleen als de bol daardoor minstens KRAAG_WINST_MM kleiner wordt;
 # in een dun lid (staaf van 10 mm) blijft alles zoals voor 14 dec.
 KRAAG_WAND_MM = 2.0   # wand van deel B rond de kom: Good fit (1,5) plus 0,5 mm (GOK, geen bron voor PLA)
-KRAAG_A_MAX = 45.0   # graden: zo ver mag de kegel van deel A zakken om de rand van A dik genoeg te maken
 KRAAG_WINST_MM = 2.0  # mm: alleen waar het echt scheelt (staaf of arm van 10 mm met kogel 5: 0,9 tot 1,1 mm)
 TE_DUN = "Too thin here for a ball joint. Try a thicker spot."
 
@@ -178,9 +177,10 @@ def zet_kraag(maat, u, bvh=None, frame=None):
     de instelling aan, en als de bol minstens KRAAG_WINST_MM kleiner wordt.
     Rand van deel A (opdracht hoofdchat 14 dec: bij een platte nek werd die 0,5 tot 0,9 mm): A krijgt eerst de helft
     van de kraaghoek; is de rand van A (kleine bol tot de huid, langs de kegel van A) daar dunner dan Good fit
-    (passing.GRENS_ORANJE_MM), dan zakt de kegel van A per graad verder (tot KRAAG_A_MAX graden) en krijgt B de rest
-    (kraag_b_graden = kraag - kraag_a, mag onder 0: dan ligt ook B buiten de bol onder het vlak). Haalt de rand het
-    nergens, dan geen kraag (de bolnaad van voor 14 dec). Zonder bvh (alleen rekenen): de helft."""
+    (passing.GRENS_ORANJE_MM), dan zakt de kegel van A per graad verder, hooguit tot de hele kraaghoek, en krijgt B de
+    rest (kraag_b_graden = kraag - kraag_a, nooit onder 0). Haalt de rand het niet, dan geen kraag (de bolnaad van voor
+    14 dec). Meetrun 49392412913 (A tot 45 graden, B mocht onder het vlak): bij de nek van D zakte A naar 35,75 en B
+    naar -12,25 graden; de kegel sneed de borst weg en de rechterschouder viel weg ("joint outside the mesh"). Zonder bvh (alleen rekenen): de helft."""
     if not maat.get("kraag_aan") or "grens_graden" not in maat:
         return maat
     s = maat["s"]
@@ -191,7 +191,7 @@ def zet_kraag(maat, u, bvh=None, frame=None):
     proef = dict(maat, naad_r=klein)
     a, rand = kraag / 2, None
     if bvh is not None:
-        while a <= KRAAG_A_MAX + 1e-9:
+        while a <= kraag + 1e-9:  # hooguit de hele kraaghoek voor A (B dan 0, nooit onder het vlak)
             rand = kraag_rand(bvh, frame, proef, a)
             if rand is None or rand >= passing.GRENS_ORANJE_MM * u:
                 break
