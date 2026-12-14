@@ -1,0 +1,59 @@
+# gemaakt: 2026-12-14T16:18:31Z
+# workflow: Click Cuts droombeelden (helm, renders) (.github/workflows/cuts-droom.yml)
+# run: 49329780301 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49329780301
+# commit: 25be5470 tak main gestart door push
+# mislukte stappen: beeld (blokje): Render blokje
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== beeld (blokje) / Render blokje (laatste 50 van 50 regels) =====
+##[group]Run set +e
+set +e
+export HELMB_BRON=$PWD/ontwerp/cuts-droom/bron
+set -a; . ontwerp/cuts-droom/bron/instellingen.env; set +a
+mkdir -p /tmp/uit
+BL=/tmp/blender/blender
+case "$SOORT" in
+  held)
+    timeout 3000 $BL -b --factory-startup --python $HELMB_BRON/hb_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/uit/held.png /tmp/uit/held.json 64 100 > /tmp/log.txt 2>&1 ;;
+  bed)
+    timeout 3000 $BL -b --factory-startup --python ontwerp/cuts-galerij/bron/bed.py -- $HELMB_BRON/hb_helm.py /tmp/click_cuts.zip /tmp/helm /tmp/uit/bed.png /tmp/uit/bed.json 64 100 > /tmp/log.txt 2>&1 ;;
+  blokje)
+    timeout 2000 $BL -b --factory-startup --python $HELMB_BRON/splits_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/hb > /tmp/log.txt 2>&1
+    timeout 2000 $BL -b /tmp/hb/helm.blend --python ontwerp/cuts-helm/bron/render.py -- /tmp/hb >> /tmp/log.txt 2>&1
+    cp /tmp/hb/*.png /tmp/hb/*.json /tmp/uit/ 2>/dev/null ;;
+  paneel)
+    $BL -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')" > /dev/null 2>&1
+    LIBGL_ALWAYS_SOFTWARE=1 timeout 1500 xvfb-run --auto-servernum --server-args="-screen 0 2880x1620x24" \
+      $BL --gpu-backend opengl /tmp/start.blend --python $HELMB_BRON/paneel_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/uit > /tmp/log.txt 2>&1 ;;
+esac
+grep -E "\[helm\]|\[hb\]|\[pn\]|\[bd\]|\[helm-render\]|Traceback|Error|FOUT" /tmp/log.txt | cut -c1-400 | tail -60
+for f in /tmp/uit/*; do mv "$f" "/tmp/uit/${SOORT}_$(basename "$f")"; done
+cp /tmp/log.txt /tmp/uit/${SOORT}_log.txt
+ls -la /tmp/uit
+[ "$(ls /tmp/uit/*.png 2>/dev/null | wc -l)" -ge 1 ] || { echo "FOUT: geen beeld"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  BLENDER_USER_RESOURCES: /tmp/cc
+  BLENDER_USER_CONFIG: /tmp/cc/config
+  BLENDER_USER_EXTENSIONS: /tmp/cc/extensions
+  SOORT: blokje
+##[endgroup]
+[helm] geimporteerd: 70074 punten, maat [268.3, 291.6, 340.0] mm
+[helm] nekplaat eraf onder z = 40.8 mm, 23054 vlakken
+[helm] voxel remesh 0.75 mm: 1396326 vlakken
+[helm] 8 losse snippers weg, over 1396278 vlakken
+[helm] decimate naar 115034 vlakken
+[helm] holle schaal: slechte randen 0, volume 955722 mm3
+[helm] helm klaar [213.8, 291.1, 303.2] mm, wand {'metingen': 670, 'mediaan_mm': 3.1, 'p5_mm': 2.47, 'p95_mm': 18.45}
+[helm] UITSLAG {"model": "Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0 (Michael Pavlovic 2017; glTF Norbert Nopper)", "helm": {"model": "Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0 (Michael Pavlovic 2017; glTF Norbert Nopper)", "wand_doel_mm": 3.0, "slechte_randen": 0, "volume_mm3": 955722, "wand_gemeten": {"metingen": 670, "mediaan_mm": 3.1, "p5_mm": 2.47, "p95_mm": 18.45},
+[helm] HELM OK /tmp/hb
+Traceback (most recent call last):
+AttributeError: 'Scene' object has no attribute 'split_joints'
+total 16
+drwxr-xr-x  2 runner runner 4096 Dec 14 16:06 .
+drwxrwxrwt 16 root   root   4096 Dec 14 16:06 ..
+-rw-r--r--  1 runner runner 2873 Dec 14 16:06 blokje_log.txt
+-rw-r--r--  1 runner runner 2164 Dec 14 16:06 blokje_uitslag.json
+FOUT: geen beeld
+##[error]Process completed with exit code 1.
