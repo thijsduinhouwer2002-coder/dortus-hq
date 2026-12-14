@@ -272,12 +272,24 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         # langs het lid; dat verschil is niet te printen en niet te meten in het bereik.
         pogingen = (0.0, 0.013, -0.017) if solver == "EXACT" else (0.0,)
         me_bron = me
+        # 14 dec (toetsen_pro_verschoven, CI 4.2.23): de Exact-solver snijdt in het eigen assenstelsel van het
+        # scharnier (punt op de oorsprong, X = H, Y = buigkant, Z = lid), daarna terug naar de wereld. Schuin in de
+        # wereld vallen de vlakken van het gereedschap die precies samen moeten vallen door afronding net naast
+        # elkaar; dan gaf Exact open randen, een overlap bij 0 graden of geen eindstop (stop 150 in plaats van 115).
+        # Manifold (4.5 en nieuwer) had daar geen last van en blijft in wereldcoordinaten.
+        lokaal = solver == "EXACT"
+        me_snij = me_bron
+        if lokaal:
+            me_snij = me_bron.copy()
+            me_snij.transform(frame.inverted())
         laatste = len(pogingen) - 1
         for i, eps in enumerate(pogingen):
             frame_i = (Matrix.Translation(Vector(lid) * (eps * u)) @ frame) if eps else frame
+            if lokaal:
+                frame_i = Matrix.Translation((0.0, 0.0, eps * u)) if eps else Matrix.Identity(4)
             hulp = bpy.data.collections.new("cj_hulp")
             context.scene.collection.children.link(hulp)
-            werk = bpy.data.objects.new("cj_werk", me_bron.copy())
+            werk = bpy.data.objects.new("cj_werk", me_snij.copy())
             hulp.objects.link(werk)
             # 1.0.2: alleen het lid onder de cursor snijden, niet ook het andere been (proef Meshy-figuren 15 nov).
             # Run 28: met alleen Exact (4.2) de gratis bereid, het diepe omhulsel kostte daar het andere onderbeen.
@@ -298,6 +310,10 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                     herstel.na_exact((deel_a, deel_b), u)
                 else:
                     herstel.herstel((deel_a, deel_b))
+                if lokaal:  # 14 dec: terug uit het assenstelsel van het scharnier naar de wereld
+                    for d in (deel_a, deel_b):
+                        d.data.transform(frame)
+                        d.data.update()
             except RuntimeError as e:  # controleur (d), punt 4: geen hulpobjecten achterlaten
                 ruim_op(hulp)
                 if i < laatste:
@@ -327,6 +343,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                        f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
                 return {"CANCELLED"}
+        if lokaal:
+            bpy.data.meshes.remove(me_snij)
         # 1.2.12 (melding Beeldmaker): verdween ver van het gewricht een stuk van het figuur (een scharnieras langs
         # het lijf zonder omhulsel H), dan opnieuw met H (een_lid_diep.ALTIJD_H, zoals het vangnet van rig.py).
         # Lukt dat niet, dan de snede zoals voor 1.2.12 (nooit slechter dan nu live). Zie verlies.py.
