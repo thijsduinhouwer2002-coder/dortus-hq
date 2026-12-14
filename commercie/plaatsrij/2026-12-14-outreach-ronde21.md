@@ -174,3 +174,4 @@ Zelfde vorm als de gekeurde ronde 14 tot 17: eerst iets echts over hun eigen wer
 Per maker `utm_content=<handle>` in de productlink na een ja. Antwoorden en codes in `commercie/geplaatst.md`, één regel per gebeurtenis.
 - 14 dec 03:18 hoofdchat: mail 2 (yellowAMIKO) GEHOUDEN: formulier vraagt akkoord op hun voorwaarden; wacht op ja van Thijs. BOOTH nagekeken, schoon. Tekst blijft klaar.
 - 14 dec 09:54 hoofdchat: mail 2 yellowAMIKO VERZONDEN via Google-formulier (ja Thijs 14 dec 'je mag alles doen wat jou goeddunkt'); 3 vinkjes gezet (verzoeknotities, opdrachtvoorwaarden, contactvoorwaarden: geen antwoordgarantie, Japans), reCAPTCHA was alleen het onzichtbare logo. Bedankpagina GEZIEN.
+- 14 dec 16:00 hoofdchat: mail 3 (Fabraz) en 4 (Logan Dolls, formulier) VERSTUURD.
