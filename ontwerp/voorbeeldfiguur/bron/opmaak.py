@@ -82,11 +82,11 @@ def kop(im, W, H, k, links):
 W, H = 1600, 1200
 k = 1.0
 im = achtergrond(W, H)
-im = zet(im, dln, (40, 560, 700, H - 100))
+im = zet(im, dln, (40, 600, 700, H - 100))
 im = zet(im, fig, (700, 60, W - 40, H - 90))
 # uitvergroting van een echte kogel en een echt scharnier (linkerarm uit de render van de delen, keuring: gewricht tonen)
-r = Image.open(dln).convert("RGBA").crop((420, 195, 800, 345))
-r = r.resize((r.width * 17 // 10, r.height * 17 // 10), Image.LANCZOS)
+r = Image.open(dln).convert("RGBA").crop((420, 205, 668, 335))
+r = r.resize((r.width * 2, r.height * 2), Image.LANCZOS)
 kx, ky = 60, 245
 ImageDraw.Draw(im).rounded_rectangle((kx - 8, ky - 8, kx + r.width + 8, ky + r.height + 52), radius=18, fill=(20, 13, 27))
 im.alpha_composite(r, (kx, ky))

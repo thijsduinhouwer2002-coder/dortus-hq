@@ -1,6 +1,6 @@
 STATUS: IN KEURING (keuring 1 nee, beeld ronde 3 bij de nakeuring; nog niet plaatsen)
 
-# Gratis voorbeeldfiguur AvatarSample_G op Printables, Thangs, Cults3D (en MakerWorld zodra er printfoto's zijn) (ma 14 dec 2026, voorbeeldfiguur-agent)
+# Gratis voorbeeldfiguur AvatarSample_G op Printables, Thangs, Cults3D (ma 14 dec 2026, voorbeeldfiguur-agent)
 
 Opdracht: ja Thijs 14 dec, gratis beweegbaar voorbeeldfiguur gemaakt met Click Joints Pro van een CC0 VRoid-voorbeeldavatar, met link naar Pro. Doel: printers bereiken en printfoto's krijgen. Plaatsen doet de hoofdchat (Chrome, bestaande accounts). Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
@@ -40,8 +40,8 @@ Patroon dat we kopiëren (niet de inhoud): korte titel met de naam vooraan en "P
 | **Printables** | "Thijs (Dortus)", Google via het Dortus-adres (25 nov) | ja, renders mogen (D staat er zo) | `printables` |
 | **Thangs** | "Dortus", gebruikersnaam thijs96514971290 (4 dec) | ja; "Show a real photo ... whenever possible" is een tip (11 dec) | `thangs` |
 | **Cults3D** | thijs_dortus (4 dec) | ja; printfoto's zijn een tip; geen downloadlinks in bestanden; geen links naar andere winkels | `cults3d` |
-| **MakerWorld** | "thijs dortus" bestaat, 0 modellen (28 nov) | **nog niet**: de regels eisen "at least three real printed images from different angles" en bij CC0 "photos of a personally printed physical object" (wiki.bambulab.com, curl 14 dec, GEZIEN). Renders als printfoto is nep. Plaatsen zodra een maker ons 3 foto's met toestemming geeft (dortus.com/click-joints/prints/). Tekst hieronder staat klaar. | `makerworld` |
-**Ontbrekende accounts: geen.** Alle vier bestaan; er hoeft niets nieuws gemaakt te worden.
+**Ontbrekende accounts: geen.** Printables, Thangs en Cults3D bestaan; er hoeft niets nieuws gemaakt te worden.
+MakerWorld staat bewust niet op deze kaart: de regels eisen 3 echte printfoto's (wiki.bambulab.com, curl 14 dec, GEZIEN). Pas als een maker die met toestemming geeft, komt er een aparte kaart. (Het account "thijs dortus" bestaat al.)
 
 Link naar Pro (zelfde doel als de D-kit, de pagina heeft de knoppen naar Pro $19 en Studio $49):
 `https://dortus.com/avatar/?utm_source=<bron>&utm_medium=free-figure&utm_campaign=voorbeeldfiguur`
@@ -51,7 +51,7 @@ Cults3D zet links als platte tekst; dat is goed zo.
 **Titel Printables en Cults3D:** `VRoid Sample Avatar G: Poseable Anime Action Figure, 30 cm, 8 Points of Articulation (Free, CC0)`
 **Titel Thangs (max 50 tekens):** `Poseable VRoid Anime Figure G (Free, CC0)`
 **Samenvatting (Printables max 120 tekens):** `A free anime action figure you can pose: a VRoid sample avatar in 9 parts with 8 joints, 30 cm tall. Print it, pose it.`
-**Categorie:** Printables: Toys & Games > Action Figures & Statues. Cults3D: Game > Action Figures, meta Articulated en Remix. Thangs: Action Figures & Collectibles en Articulated. MakerWorld (later): Toys & Games > Action Figures.
+**Categorie:** Printables: Toys & Games > Action Figures & Statues. Cults3D: Game > Action Figures, meta Articulated en Remix. Thangs: Action Figures & Collectibles en Articulated.
 **Tags (Printables: losse woorden; anders zoals hier, van voren af als er minder plekken zijn):** `actionfigure`, `poseable`, `articulated`, `vroid`, `anime`, `figure`, `balljoint`, `hinge`, `cc0`, `fittest`
 **Licentie:** CC0 (Printables "Creative Commons, Public Domain"; Cults3D CC0 uit de lijst; Thangs licentiebestand CC0-1.0.txt zoals bij D). **Soort:** Remix van https://opengameart.org/content/vroid-studio-cc0-models.
 **AI-vraag:** eerlijk **ja** / "AI-assisted" (zelfde als D: het script en de tekst zijn met hulp van AI gemaakt). Geen AI-regel in de tekst zelf.
@@ -95,12 +95,11 @@ Thangs weigert het gradenteken: daar "degrees" in plaats van "°" (zoals bij D).
 - Torso is 186 mm hoog: past op bedden met minstens ±190 mm bouwhoogte (MK4, Bambu X1/P1/A1, Ender 3); op een A1 mini (180 mm) niet zonder te schalen, en schalen verandert de speling.
 - Geen printtijd of grammen: er is voor G geen slicer gedraaid (bij D wel). Niet verzinnen.
 
-## 8. Beelden, in deze volgorde (alle vier echte Cycles-renders van de STL-delen, geen AI, geen nep-foto)
+## 8. Beelden, in deze volgorde (alle drie echte Cycles-renders van de STL-delen, geen AI, geen nep-foto)
 Map `ontwerp/voorbeeldfiguur/beelden/` (opmaak `bron/opmaak.py`, renders uit de release):
 1. `AvatarSample_G-hoofd-1600x1200.jpg` (4:3): hoofdbeeld op alle platforms. Geposeerde figuur groot rechts (been omhoog, knie gebogen), links een uitvergroting van een echte kogel en scharnier en de 9 delen uit elkaar, kop "Free poseable figure", pil "9 parts, 8 joints, 30 cm", onderregel (groot, licht) "Render in Blender, not a photo of a print. Free VRoid sample avatar, CC0." Vraagt een site vierkant: `AvatarSample_G-1200x1200.jpg`.
 2. `AvatarSample_G-figuur-1200x1500.jpg`: alleen de geposeerde figuur.
 3. `AvatarSample_G-delen-1600x1200.jpg`: "The 9 parts, pulled apart".
-4. `AvatarSample_G_exploded.jpg` uit de release (Workbench, elk deel een kleur).
 Bijschrift waar dat kan: "Render in Blender, not a photo of a print." Op Thangs: elk beeld als "Render" markeren (zoals D).
 Let op: de kleuren komen van de textuur van de avatar; een print is één kleur (of beschilderd). Dat staat niet op het beeld; de onderregel zegt wel dat het een render is (zelfde keuze als de gekeurde D-beelden).
 
@@ -115,8 +114,7 @@ Let op: de kleuren komen van de textuur van de avatar; een print is één kleur 
 1. Printables, Cults3D, Thangs: model aanmaken met deel 6, bestanden uit deel 3, beelden uit deel 8. Weigert een site een STL omdat hij te groot is: hoofd en romp als 3MF (zoals D op Printables) of de hele zip.
 2. Na plaatsen: één regel in `commercie/geplaatst.md` met de link.
 3. Op de pagina van de D-kit (Printables 1944474, Cults3D, Thangs 1677781) mag een regel "Another free figure: <link>" erbij (kleine wijziging, geen keuring).
-4. MakerWorld: pas met 3 echte printfoto's van een maker (met toestemming, naam zoals hij wil). Dan dezelfde tekst, met de foto's voorop en de zin over renders aangepast.
-5. Meten na 7 dagen: downloads per platform en bezoeken met utm_source printables, thangs, cults3d op dortus.com (Umami), in `meters/stand.md`.
+4. Meten na 7 dagen: downloads per platform en bezoeken met utm_source printables, thangs, cults3d op dortus.com (Umami), in `meters/stand.md`.
 
 ## 11. Keuring
 - Keuring 1 (aparte keurder, `commercie/plaatsrij/keuring-2026-12-15-voorbeeldfiguur.md`): **nee** op beeld (cijfers 5/5/6). Tekst, cijfers, licentie, utm en accounts goed. Moet: (1) blinde test, (2) pose te stijf, gewricht niet te zien, (3) render-regel onleesbaar.
