@@ -187,7 +187,11 @@ def held(render, meta, uit, maat=None, crop=None, taal="en", vorm="breed", bijsc
         # vierkant: de schilden staan te dicht op elkaar, dus de pijl gaat boven de schilden langs,
         # van het midden van het hele schild naar het midden van de delen
         top = min(vak["vak_voor"][2], vak["vak_na"][2]) * H
-        ya = top - 0.03 * H
+        # pijl in de strook tussen merkplaatje en schilden, met lucht boven en onder
+        boven, onder = pil_onder + 0.018 * H, top - 0.012 * H
+        k = int(max(6, min(k, (onder - boven) / 2)))
+        dik = max(3, min(dik, int(k * 0.6)))
+        ya = (boven + onder) / 2
         x1 = int((vak["vak_voor"][0] + vak["vak_voor"][1]) / 2 * W)
         x2 = int((vak["vak_na"][0] + vak["vak_na"][1]) / 2 * W)
         d.line((x1, ya, x2 - k // 2, ya), fill=GOUD, width=dik)

@@ -187,3 +187,58 @@ Blinde test: ronde 2 GESLAAGD (Gemini plek 1,5, alleen Gemini deed mee); ronde 3
 - g3: duidelijker dat het een stuk van het schild is (inzetje of dichterbij).
 - g4: harder zijlicht zodat de schuine randen in bed 2 niet wazig ogen.
 - g2: zelfde kant als het hoofdbeeld; paneel.json ook het aantal meldingen laten bewaren.
+
+## Ronde 4 (nakeuring)
+# Nakeuring Click Cuts-beelden ronde 4 (pijl en pijltekst), 14 dec 2026 20:11, aparte nakeurder
+Wat ik keurde: commit fb61544b2, de zeven hoofdbeelden in ontwerp/cuts-droom/beelden/ (held-1920x1080, held-2400x1200, held-ja-1920x1080, held-vierkant-1200x1200, held-vierkant-600x600, held-vierkant-ja-1200x1200, held-itch-630x500), met Read bekeken, plus uitsneden rond de pijl op 2 tot 4 keer vergroot (PIL) en pixelmetingen langs de pijlpunt.
+Akkoord: nee (pijlpunt raakt het merkplaatje in held-vierkant-ja-1200x1200 en held-itch-630x500; blinde test ronde 3 nog zonder uitslag op origin/main).
+
+### Moet-punt ronde 3: opgelost?
+| Beeld | Pijltekst vrij van de schilden? | Pijl vrij van het merkplaatje? |
+|---|---|---|
+| held-1920x1080 | ja, "1 click" midden in de opening | ja |
+| held-2400x1200 | ja | ja |
+| held-ja-1920x1080 | ja, "ワンクリック" kleiner en past met ruimte aan beide kanten in de opening (uitsnede 2x) | ja |
+| held-vierkant-1200x1200 | ja, "1 click" en pijl lopen boven de schilden langs, ruim vrij | ja, ruim 30 px tussen plaatje en tekst |
+| held-vierkant-600x600 | ja (uitsnede 4x) | ja |
+| held-vierkant-ja-1200x1200 | ja, "ワンクリック" staat links van de pijl in leeg vlak | NEE. De bovenpunt van de pijlpunt (x ongeveer 705 tot 720) loopt 2 tot 4 px in de onderrand van het merkplaatje (gemeten: geel op y 446 tot 450, plaatje loopt tot y 450). Op ware grootte zie je de pijlpunt onder het plaatje geklemd. |
+| held-itch-630x500 | ja, "1 click" links van de pijl | NEE, rakelings. Bovenpunt van de pijlpunt op y 165, onderrand plaatje op y 161 tot 163: 1 tot 2 px donker ertussen; oogt vastgeplakt. |
+
+Het moet-punt uit ronde 3 (tekst over de schilden) is dus opgelost in alle vier genoemde beelden. Maar de nieuwe opmaak voor vierkant-ja en itch zet de pijl zo hoog dat de pijlpunt tegen het merkplaatje komt. Dat is nieuw kapot, en held-vierkant-ja is het eerste BOOTH-beeld voor de Japanse markt.
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Getallen ongewijzigd en kloppen met held.json: 1.39 m (hoogte_mm 1394.0), Bambu Lab A1 256 mm, 18 parts (stukken 18), 77 pins (pennen 77), every part fits (alle_passen true). Japans gelijk. | feit | hoog | |
+| A2 | Renders niet veranderd; alleen opmaak.py en de jpg's (git show --stat). Oordelen A5 tot A7 uit ronde 3 blijven gelden. | feit | hoog | |
+| A3 | Geen klik-, magneet- of printclaim; nergens "we printed" of "not print tested". "1 click" slaat op het splitsen, zoals in ronde 3. | feit | hoog | |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Render-regel op elk beeld, Engels en Japans, los van de schilden. | feit | hoog | regel 5 |
+| B2 | Maten ongewijzigd (1920x1080, 2400x1200, 1200x1200, 600x600, 630x500). | feit | hoog | |
+| B3 | Geen persoonsgegevens, geen AI-beeld. | feit | hoog | regel 2, 5 |
+
+### Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Engels vierkant (1200 en 600): de oplossing is netjes. Plaatje, "1 click", pijl, schilden: een rustige stapel van boven naar beneden. Beter dan ronde 3. | | |
+| C2 | Japans vierkant en itch: de pijl hangt aan het merkplaatje, de pijlpunt zit eronder geklemd. Daardoor oogt de bovenkant propvol, terwijl er tussen plaatje en schilden wel ruimte is. | Pijl 15 tot 25 px (1200) of 8 px (itch) lager zetten, of het plaatje iets hoger; de pijlpunt moet duidelijk lucht hebben, net als in het Engelse vierkant. | klein |
+| C3 | Japans vierkant: de pijl begint in leeg vlak rechts van "ワンクリック" en niet bij het linkerschild; de richting links naar rechts leest wel. | Mag zo. | |
+| C4 | held-ja-1920: tekst nu kleiner dan "1 click" in het Engels, maar nog goed leesbaar en vrij. Goed. | | |
+
+### Deel C: is het goed genoeg?
+Blinde test: ronde 3 (set click-cuts-droom-held) staat in wachtrij.txt en heeft nog geen uitslag op origin/main (laatste Click Cuts-uitslag is click-cuts-droom-held-r2). Volgens de regel geen akkoord zonder uitslag GESLAAGD.
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Droom | 8 | Ongewijzigd ten opzichte van ronde 3: levensgroot schild naast een bed tot zijn knie, rechts in gekleurde delen. |
+| Duidelijkheid | 8 | Pijl en tekst lezen nu in elk formaat zonder botsing met de schilden; Engels vierkant duidelijk beter. |
+| Vakwerk | 7 | 1920, 2400, ja-1920 en beide Engelse vierkanten zijn nu netjes (8). Het cijfer blijft 7 door de pijlpunt die het merkplaatje raakt in het Japanse BOOTH-vierkant en het itch-beeld. |
+
+### Moet (blokkeert akkoord)
+1. held-vierkant-ja-1200x1200 en held-itch-630x500: pijlpunt duidelijk los van het merkplaatje (minstens zo veel lucht als in held-vierkant-1200x1200), zonder dat pijl of "ワンクリック" / "1 click" een schild raakt.
+2. Blinde test ronde 3 (of een nieuwe ronde met deze beelden) GESLAAGD.
+
+### Kan (mag later)
+- Kan-punten uit ronde 3 blijven staan (vierkant: schilden groter, g3 inzetje, g4 zijlicht, g2 zelfde kant).
