@@ -116,10 +116,12 @@ def knip_echt(stukken, echt):
         me = bpy.data.meshes.new(f"knip_{o.name}")
         bm.to_mesh(me)
         bm.free()
-        k = bpy.data.objects.new(f"Knip {o.name}", me)
-        bpy.context.scene.collection.objects.link(k)
-        k.matrix_world = o.matrix_world.copy()
+        # het deel zelf krijgt de geknipte vorm als mesh (zelfde plek, zelfde naam), zodat alles wat daarna met
+        # de delen gebeurt (kaders, zichtbaarheid per beeld) gewoon blijft werken
         kleur = tuple(o.color)
+        k = o
+        oud = o.data
+        o.data = me
         for m0 in echt.data.materials:
             m = m0.copy()
             nt = m.node_tree
@@ -153,8 +155,7 @@ def knip_echt(stukken, echt):
         mod.loop_mapping = "POLYINTERP_NEAREST"
         for p_ in me.polygons:
             p_.use_smooth = True
-        o.hide_render = True
-        o.hide_set(True)
+        bpy.data.meshes.remove(oud)
     print("[hb] geknipt echt schild op", len(stukken), "delen; textuur",
           [n.image.name for m in echt.data.materials if m and m.node_tree for n in m.node_tree.nodes
            if n.type == "TEX_IMAGE" and n.image])
