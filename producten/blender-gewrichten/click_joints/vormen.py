@@ -58,3 +58,17 @@ def kegel(naam, r0, r1, z0, z1, frame, collectie):
     bmesh.ops.create_cone(bm, cap_ends=True, segments=SEGMENTEN, radius1=r0, radius2=r1, depth=z1 - z0)
     bm.transform(frame @ Matrix.Translation((0, 0, (z0 + z1) / 2)) @ _HALF)
     return _object(naam, bm, collectie)
+
+
+def draai(naam, profiel, frame, collectie):
+    """Gesloten draaivorm om Z uit een profiel [(straal, z), ...] dat op de as begint en eindigt (straal 0).
+    Eén vorm in plaats van een union van kegel en cilinder: die union gaf in 4.2.23 open randen (14 dec)."""
+    bm = bmesh.new()
+    punten = [bm.verts.new((r, 0.0, z)) for r, z in profiel]
+    randen = [bm.edges.new((punten[i], punten[i + 1])) for i in range(len(punten) - 1)]
+    bmesh.ops.spin(bm, geom=punten + randen, cent=(0, 0, 0), axis=(0, 0, 1), angle=2 * math.pi, steps=SEGMENTEN,
+                   use_merge=True)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-9 + 1e-7 * max(abs(r) + abs(z) for r, z in profiel))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.transform(frame @ _HALF)
+    return _object(naam, bm, collectie)

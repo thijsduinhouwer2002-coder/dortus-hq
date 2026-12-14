@@ -75,7 +75,11 @@ jobs:
       - name: Extensie-zip valideren (zoals extensions.blender.org)
         run: /tmp/blender/blender --command extension validate /tmp/click_joints.zip
       - name: Test zonder scherm (gewricht, speling, passing, gesloten, STL)
-        run: /tmp/blender/blender -b --factory-startup --python e2e/test_achtergrond.py -- /tmp/click_joints.zip
+        run: |
+          # 14 dec (zoals stap 9): bij een fout de FOUT-regels als openbare annotatie, leesbaar zonder sleutel.
+          exec > >(tee /tmp/stap7.log) 2>&1
+          trap 'sleep 1; grep -E "FOUT|Error|Traceback|failed|AssertionError" /tmp/stap7.log | tail -40 | sed "s/^/::error title=Test zonder scherm::/"' ERR
+          /tmp/blender/blender -b --factory-startup --python e2e/test_achtergrond.py -- /tmp/click_joints.zip
       - name: Schermafbeeldingen met de echte interface
         if: always()
         env:

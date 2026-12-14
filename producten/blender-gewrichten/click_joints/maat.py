@@ -24,6 +24,12 @@ BODEM_MM = 1.55  # minimale bodem van deel B naast de klikopening: net boven de 
 KLIK = 0.98
 OPENING_SMAL = 0.85
 OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de scad
+# Harde ondergrens van de steel (nek van de kogel) in mm. De nek die bij de eerste klantprint brak was volgens de
+# rekensom ±4,95 mm (kogel 8,5 mm, stand 20), en brak bij het indrukken door een te nauwe rand. 3 mm is een GOK (geen
+# bron voor PLA gevonden; ontwerpgidsen noemen 0,8 mm als printgrens, niet als sterkte). Vorm smal met een dunnere
+# steel kiest beste_maat alleen als geen stand een Good fit met een dikkere steel geeft (dan eerst een kleinere
+# hoekstand, met dezelfde kogel); Figure from rig slaat een kogel met een dunnere steel over (rig.steel_te_dun).
+NEK_MIN_MM = 3.0
 # Vorm v0.3 (8 nov, Bram): onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
 # over het hele bereik vrij blijft. De naad tussen deel A en B is een bol om het kogelmidden (straal: grootste
 # straal van het figuur rond de as plus NAAD_MARGE_MM).
@@ -85,18 +91,22 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None):
     if inst.soort != "KOGEL":
         m = maten(inst, u, kogel_mm)
         return (m,) + tuple(passing.beoordeel(bvh, frame, m, inst.soort, u))
-    krap = laatste = None
+    krap = laatste = dun = None
     for hoek in HOEKEN:
         for dik in (True, False):  # eerst de dikke nek; past die niet, dan de nek van voor 14 dec (zie KLIK)
             m = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
             kleur, wand, uitleg = passing.beoordeel(bvh, frame, m, inst.soort, u)
+            if kleur == "groen" and 2 * m["nek_r"] < (NEK_MIN_MM - 1e-6) * u:
+                dun = dun or (m, kleur, wand, uitleg)  # Good fit, maar steel onder NEK_MIN_MM: liever een kleinere stand
+                continue
             if kleur == "groen":
                 return m, kleur, wand, uitleg
             if dik:
                 laatste = (m, kleur, wand, uitleg)
             if kleur == "oranje" and krap is None:
                 krap = (m, kleur, wand, uitleg)
-    return krap or laatste
+    # Geen Good fit met een steel van NEK_MIN_MM of meer: zoals voor 14 dec (Figure from rig slaat hem dan over).
+    return dun or krap or laatste
 
 
 def kies_auto(inst, u, bvh, frame, breedte_mm):

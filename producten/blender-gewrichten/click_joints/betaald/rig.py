@@ -653,11 +653,9 @@ KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van he
 KOGEL_MIN_DEEL_NEK = 0.35
 
 
-# 14 dec (eerste klantprint in PLA, D-kit 30 cm: de nek van de hoofdkogel brak, steel ±4,95 mm volgens de rekensom
-# bij kogel 8,5 mm en stand 20). Harde ondergrens van de steel in mm; daaronder slaat Figure from rig de kogel over met
-# een melding. 3 mm is een GOK (geen bron voor PLA gevonden; ontwerpgidsen noemen 0,8 mm als printgrens, niet als
-# sterkte), bewust ruim boven die printgrens. Bijstellen zodra er printfoto's of breuken van kopers zijn.
-NEK_MIN_MM = 3.0
+# 14 dec (eerste klantprint in PLA): harde ondergrens van de steel, zie maat.NEK_MIN_MM (3 mm, GOK). Daaronder slaat
+# Figure from rig de kogel over met een melding.
+from ..maat import NEK_MIN_MM  # noqa: E402
 
 
 def steel_te_dun(nieuw, u):

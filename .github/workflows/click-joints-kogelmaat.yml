@@ -2,11 +2,11 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 
 # 14 dec 2026: eerste klantprint (D-kit 30 cm, PLA): kogels gingen niet in de kom, nek brak. Deze run maakt AvatarSample_D
 # en _G op 30 cm met Pro van voor de reparatie (b816bcb49) en erna (deze commit), en meet per kogelgewricht kogel,
-# klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag staat als
+# (run 2, 14 dec: na de reparatie voor 4.2, draaivorm en ondergrens steel) klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag staat als
 # annotatie (notice) bij elke job.
 on:
   push:
-    branches: ["claude/blender-kogel-opening"]
+    branches: [main]
     paths: [".github/workflows/click-joints-kogelmaat.yml"]
   workflow_dispatch:
 
