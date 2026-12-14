@@ -1,7 +1,7 @@
-# gemaakt: 2026-12-07T21:32:05Z
+# gemaakt: 2026-12-14T21:50:37Z
 # workflow: Automatische keurder (.github/workflows/keurder.yml)
-# run: 47923418093 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/47923418093
-# commit: 825dd4be tak main gestart door push
+# run: 49401150086 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49401150086
+# commit: 8343d9a6 tak claude/blender-kraag-naad-2 gestart door push
 # mislukte stappen: keuren: Controle en opslaan (altijd bovenop de nieuwste main)
 # per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
 # wordt na 7 dagen vanzelf opgeruimd.
