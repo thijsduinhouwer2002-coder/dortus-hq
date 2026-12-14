@@ -47,3 +47,42 @@ Akkoord: ja
 | N5 | Architectuurregel aangevuld met de wereldframe-regel en `toets_poging2`. Klopt met de code. | Feit | hoog |
 
 Moet: geen. Kan: N4, en de punten B2 (verlies), B3 (504 regels) en de e2e-uitslag in Actions van hierboven.
+
+## Keuring 8cb796eeb, 14 dec 2026 17:53, keurder (agent, niet de bouwer)
+Wat ik keurde: commit 8cb796eeb (`betaald/scharnier.py`, `e2e/toetsen_pro_verschoven.py` toets_poging2, alinea `architectuur.md`), plus `git diff 6f147f3b4 8cb796eeb` op scharnier.py. Alleen code gelezen, geen Blender gestart (opdracht). CI-uitslag niet gezien (loopt nog).
+Akkoord: nee
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| R1 | Wereldweg gelijk aan vóór 14 dec. Met `EIGEN_FRAME` uit is `lokaal` False: `me_snij` is `me_bron`, `werk` krijgt `me_snij.copy()` (= de oude `me_bron.copy()`), `frame_i` is de oude formule, `lok` slaat het terugzetten over, alle `remove(me_snij)` staan achter `if lokaal`. Na de lus is `frame = T(lid·eps·u) @ frame` precies de oude `frame_i`. Enige verschil zijn de drie haken. | Feit | hoog | |
+| R2 | Haak 1 (geen gesloten delen na de laatste poging): `ruim_op(hulp)` is al gedaan, `me_bron` (en bij lokaal `me_snij`) weg vóór de redding, de bron is onaangeroerd. Opruimen klopt. Geen haak bij een RuntimeError of een los stuk op de laatste poging; past bij de alinea, zie Kan. | Feit | hoog | |
+| R3 | Haak 2 (`voor is None`): `ruim_op(hulp)` en `me_bron` weg vóór de redding, opruimen klopt. Volgorde: redding vóór `scharnier_buig`. **Maar de redding loopt zelf de hele `scharnier_buig`-keten door** (en de ACHTER/TERUG-tak): binnen `execute(stil)` staat `EIGEN_FRAME` aan, dus faalt kandidaat k in het eigen frame, dan probeert de redding k+1, k+2 ... in het eigen frame vóórdat de wereldweg k+1 probeert. Gevolg 1: waar de oude code kandidaat k+1 in de wereld zou nemen, komt nu kandidaat k+1 uit het eigen frame, precies de delen die de commit wil vermijden (heup/schouder open randen, plaatje 17). Dat is niet "alleen als de wereld mislukt". Gevolg 2: kosten kwadratisch, met `KANDIDATEN_MAX` 4 tot 4 + 4+3+2+1 = 14 snedes (elk tot 3 eps-pogingen) in plaats van 4. Gevolg 3: een kandidaat in de redding die op `te_dicht` stuit zet `cj_te_dicht_mm` op de bron; dat wordt niet teruggezet (alleen `cj_weigering`). Oplossing (aan de bouwer): in de redding geen vervolgwegen, bij `EIGEN_FRAME[0]` in de `voor is None`-tak meteen CANCELLED (geen `scharnier_buig`-recursie), de wereldweg doet zelf de volgende kandidaat met een eigen redding. | Feit (code), gevolg 1 vermoeden | hoog / midden | Toets op 4.2.23 met buig_om (scharnier_buig) waar kandidaat 1 overlapt: tel snedes en kijk of `cj_solver`-delen uit het eigen frame komen |
+| R4 | **Haak 3 (geen eindstop) neemt ook een redding zonder eindstop aan.** In de redding staat `EIGEN_FRAME` aan, dus daar geeft `_eigen_frame_opnieuw` None bij `geen_stop` en loopt `execute` door tot FINISHED met "Hinge placed, but no end stop was found". De buitenste haak ziet FINISHED, ruimt de eigen (wereld)delen op en levert de eigen-frame-delen, ook zonder stop. Strijdig met de docstring en architectuur ("alleen een geslaagde redding telt"); geen winst voor de koper, wel de eigen-frame-delen met het bekende risico voor latere kogels, en dubbele tijd. Oplossing: in de redding bij `geen_stop` ruim_op en CANCELLED (of de buitenste haak alleen FINISHED accepteren als de nieuwe delen een stop hebben). | Feit | hoog | Cilinder/staaf waar ook het eigen frame geen stop geeft |
+| R5 | Haak 3 draait terwijl de eerste delen nog in `cj_hulp` in de scene staan. Ik vond in de snijweg geen opzoeking over de hele scene (`te_dicht`, `afstand.scharnieren`, `kogel_van` kijken naar de bron; `figuur.py` 184 telt alleen nieuwe objecten met `cj_deel`, dat krijgen de oude delen nooit). Bij een geslaagde redding ruimt de buitenste `ruim_op(hulp)` ze daarna op; namen botsen niet (de oude delen zijn nog niet verhuisd). Wel twee keer de delen in het geheugen tegelijk. | Feit (gelezen), geheugen vermoeden | midden | |
+| R6 | Recursie: `EIGEN_FRAME` gaat in `finally` terug, ook bij een uitzondering; binnen de redding geeft elke geneste `_eigen_frame_opnieuw` None. Geen hangende vlag, geen redding in een redding. Wel herhaalde reddingen over de wereldweg heen (zie R3). | Feit | hoog | |
+| R7 | Stilte: `_Stil` vangt alle meldingen; bij een mislukte redding gaan ze weg en meldt de buitenste weg zijn eigen tekst (ERROR "no watertight parts" of "overlap"), dus `figuur.py` 160 (knie met de oude as) en "Skipped: ..." kiezen hetzelfde. `cj_weigering` wordt goed teruggezet (ook "was er niet"). ERROR plus FINISHED uit de redding: elke ERROR-tak in `execute` eindigt in CANCELLED, ook via de geneste `scharnier_buig`/ACHTER-recursie die het resultaat direct teruggeeft, dus doorgestuurde berichten bij FINISHED zijn INFO/WARNING. Geen RuntimeError via bpy.ops te verwachten. | Feit | hoog (op wat ik las) | |
+| R8 | toets_poging2 test nog A1: met `EIGEN_FRAME` aan geen redding, dus precies 2 snedes, draaipunt 0,013 verder, zelfde stop; eisen niet versoepeld (zelfde `teller == 2`, 0,002, `TOL_GRADEN`), vlag in `finally` terug. De wereldweg met eps wordt niet meer apart getoetst, maar die regel is wiskundig de oude `frame_i` (R1). Er is geen toets die de reddingsweg zelf raakt (dat de redding liep, en dat een mislukte redding melding en `cj_weigering` terugzet); de stappen staaf/cilinder/figuur slagen alleen via de redding maar zeggen dat niet. | Feit | hoog | |
+| R9 | Kosten op 4.2: elke snede die na alle pogingen mislukt, overlapt of geen stop geeft, snijdt nog een keer helemaal (tot 3 eps-pogingen plus beweegproef). Weigeringen vóór de snede (Tight, te dicht, bereid) kosten niets extra. Figure from rig op 4.2 wordt trager op figuren met veel mislukte plekken; met R3 erbij tot ±3,5 keer bij buig_om. | Vermoeden | midden | Duur van de e2e 4.2.23 in Actions tegen de run vóór 14 dec |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Toets niet versoepeld: in toets_poging2 alleen de vlag aan/uit en docstring (R8). | Feit | hoog | Tests niet aanpassen om te slagen |
+| B2 | Architectuuralinea klopt met de code (wereld eerst, drie redenen, eigen frame, frame na poging 2/3, `_Stil`, `cj_weigering`, toets), behalve "alleen een geslaagde redding telt" (R4) en "Figure from rig kiest hetzelfde vervolg" bij buig_om (R3). | Feit | hoog | architectuur.md bijgewerkt |
+| B3 | `scharnier.py` 559 regels (485 vóór 14 dec), ver boven ±400. | Feit | hoog | Bestanden onder ±400 regels |
+| B4 | Cijfers (8 gewrichten, 0 FOUT) GEZIEN door de bouwer lokaal, niet door mij nagemeten; geen persoonsgegevens. | Feit | hoog | Eerlijk |
+
+### Deel C
+Interne code, geen klantbeeld. Voor de koper telt dat Figure from rig op 4.2 niet minder gewrichten geeft dan vóór 14 dec; R3 en R4 laten juist daar eigen-frame-delen binnen waar de wereld (later) wel slaagde of waar de redding niets wint.
+
+### Moet (blokkeert akkoord)
+1. R3: in de redding (`EIGEN_FRAME[0]`) geen `scharnier_buig`-kandidaten meer aflopen; bij `voor is None` meteen CANCELLED, zodat de wereldweg de volgende kandidaat neemt.
+2. R4: een redding zonder eindstop niet als geslaagd tellen (in de redding bij `geen_stop` opruimen en CANCELLED).
+
+### Kan (mag later)
+- R8: een toets die de redding raakt: een mislukte redding laat melding en `cj_weigering` gelijk aan de wereldweg.
+- R2: ook redden bij RuntimeError of los stuk op de laatste poging, als de CI daar 4.2-fouten toont.
+- R9: duur van Figure from rig op 4.2.23 in Actions vergelijken.
+- B3: snijlus en haken naar een eigen module, onder 400 regels.
+- CI 4.2.23, 5.2.3 en 5.3.0 nalezen vóór uitbrengen.

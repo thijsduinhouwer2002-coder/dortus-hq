@@ -425,6 +425,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"])
         if voor is None:
             ruim_op(hulp)
+            if EIGEN_FRAME[0]:  # keuring 8cb796eeb R3: de redding probeert alleen deze plek, geen buigkandidaten
+                return {"CANCELLED"}
             nu = _eigen_frame_opnieuw(self, context, solver)
             if nu is not None:
                 return nu
@@ -457,6 +459,9 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             finally:
                 vorm.ACHTER_NU[0] = oud
         if beweeg.geen_stop(voor):  # 14 dec: geen eindstop; de delen zijn nog niet verhuisd, het figuur is heel
+            if EIGEN_FRAME[0]:  # keuring 8cb796eeb R4: een redding zonder eindstop telt niet
+                ruim_op(hulp)
+                return {"CANCELLED"}
             nu = _eigen_frame_opnieuw(self, context, solver)
             if nu is not None:
                 ruim_op(hulp)
