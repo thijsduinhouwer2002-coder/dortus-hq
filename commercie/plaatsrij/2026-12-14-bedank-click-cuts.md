@@ -30,3 +30,4 @@ Dortus (dortus.com)
 ## Toets
 - Woorden in de tekst (aanhef tot en met ondertekening): 55 (wc -w), onder de 70.
 - Geen bewering dat wij printten of dat iets klikt. Geen functie genoemd behalve splitsen, wat Click Cuts doet (Gumroad heeft 1.1.21, `commercie/geplaatst.md` 9 dec 00:42).
+- 14 dec 16:38 hoofdchat: VERZONDEN (in Verzonden GEZIEN).
