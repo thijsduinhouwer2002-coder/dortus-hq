@@ -7,6 +7,8 @@ Opdracht Thijs 14 dec 16:53: nieuwe winkelbeelden voor Click Cuts met de formule
 
 Kite Shield van Poly Haven (Ulan Cabanilla), licentie **CC0**, https://polyhaven.com/a/kite_shield (licentie: https://polyhaven.com/license, GEZIEN met curl). Op ware grootte: 1394 mm hoog, 543 mm breed. De workflow haalt het via de API van Poly Haven op (1k glTF); het model staat niet in de repo. `DROOM_MODEL=schild` in `bron/instellingen.env` kiest het schild, anders de helm hieronder. Links in het hoofdbeeld staat het schild met zijn eigen textuur; voor de snede wordt een kopie eerst één dichte vorm (voxel remesh 1,2 mm), omdat bord en beslag losse overlappende schillen zijn. Printer: Bambu Lab A1 (256 mm). Uitkomst render 4: 18 delen, 77 pennen, alles groen, 6 bedden.
 
+Delen rechts in het hoofdbeeld (sinds render 10, `knip_echt` in `bron/hb_helm.py`): Split to fit snijdt de dichte remesh-vorm; elk deel is een cel tussen de rechte snijvlakken van de add-on. Voor de weergave krijgt elk deel de vorm van het echte schild, geknipt langs precies die vlakken (de grenzen van het deel), met de echte textuur half overgekleurd in de kleur van het deel en de normalen van het origineel. Aantal delen, pennen, maten en plek komen van de echte delen; alleen het oppervlak in het beeld is dat van het origineel in plaats van de voxel-remesh (die zag er gekreukt uit, keuring ronde 2). De galerijbeelden (paneel, bed, close-up) tonen de echte delen van de add-on.
+
 Waarom gewisseld: keuring ronde 1 (5/5/5) zag de helm als schedel of ei met een gesmolten oppervlak.
 
 ## Model ronde 1 (helm)

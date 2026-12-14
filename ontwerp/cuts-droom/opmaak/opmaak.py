@@ -18,7 +18,7 @@ RM, UM, FM, ICOON = sys.argv[1:5]
 os.makedirs(UM, exist_ok=True)
 WIT, GOUD, CREME, NACHT, ZACHT = (255, 255, 255), (255, 196, 64), (250, 244, 232), (22, 14, 30), (226, 218, 236)
 RENDER_EN = "Render in Blender, not a photo of a print."
-RENDER_JA = "Blenderのレンダー画像です。造形物の写真ではありません。"
+RENDER_JA = "Blenderのレンダリング画像です。プリント品の写真ではありません。"
 
 
 def lees(naam):
@@ -123,8 +123,8 @@ def bijschriften(meta, taal):
     printer = {"A1MINI": "Bambu Lab A1 mini", "A1": "Bambu Lab A1"}.get(meta["printer"], meta["printer"])
     n, p = meta["stukken"], meta["pennen"]
     if taal == "ja":
-        return ([f"高さ {hoog} mm", f"金の枠: {printer} ({bed} mm)"], [f"{n} パーツ、ピン {p} 本", "すべてベッドに収まる"])
-    return ([f"{hoog} mm tall", f"gold box: {printer}, {bed} mm"], [f"{n} parts, {p} pins", "every part fits the bed"])
+        return ([f"高さ{hoog / 1000:.2f} m", f"金の枠: {printer} ({bed} mm)"], [f"{n}パーツ、ピン{p}本", "すべてベッドに収まる"])
+    return ([f"{hoog / 1000:.2f} m tall", f"gold box: {printer}, {bed} mm"], [f"{n} parts, {p} pins", "every part fits the bed"])
 
 
 def held(render, meta, uit, maat=None, crop=None, taal="en", vorm="breed", bijschrift=True):
@@ -168,7 +168,7 @@ def held(render, meta, uit, maat=None, crop=None, taal="en", vorm="breed", bijsc
         pil(img, (mx, y), t["naam"], fn, icoon=True, anchor="m")
     # pijl van het hele model naar de delen, met "1 click" (zoals Split 3D Print en ons paard)
     xa, xb_ = max(vak["vak_bed"][1], vak["vak_voor"][1]) * W, vak["vak_na"][0] * W
-    if xb_ - xa > 0.07 * W:
+    if xb_ - xa > 0.05 * W:
         ya = (0.42 if vorm == "breed" else 0.62) * H
         d = ImageDraw.Draw(img)
         x1, x2 = int(xa + 0.18 * (xb_ - xa)), int(xb_ - 0.28 * (xb_ - xa))
@@ -191,8 +191,12 @@ def held(render, meta, uit, maat=None, crop=None, taal="en", vorm="breed", bijsc
     yv = int(max(vak["vak_voor"][3], vak["vak_bed"][3]) * H + 0.012 * H)
     yn = int(vak["vak_na"][3] * H + 0.012 * H)
     y_onder = min(max(yv, yn), int(H - 0.075 * H - 2.5 * fb1.size))
-    onderschrift(img, (int((vak["vak_bed"][0] + vak["vak_bed"][1]) / 2 * W), y_onder), bv, fb1, fb2)
-    onderschrift(img, (int((vak["vak_na"][0] + vak["vak_na"][1]) / 2 * W), y_onder), bn, fb1, fb2)
+    if vorm == "boven":  # vierkant: te smal voor twee bijschriften naast elkaar, dus één blok in het midden
+        sep = "、" if taal == "ja" else " · "
+        onderschrift(img, (W // 2, y_onder), [bv[0] + sep + bn[0], bv[1]], fb1, fb2)
+    else:
+        onderschrift(img, (int((vak["vak_bed"][0] + vak["vak_bed"][1]) / 2 * W), y_onder), bv, fb1, fb2)
+        onderschrift(img, (int((vak["vak_na"][0] + vak["vak_na"][1]) / 2 * W), y_onder), bn, fb1, fb2)
     label(img, t["render"], font(tekst_soort, max(12, int(0.019 * H)), "SemiBold" if taal != "ja" else "Medium"),
           int(0.025 * H), plek="lo")
     opslaan(img, uit, maat)
@@ -203,7 +207,11 @@ def alle_held():
     if not m:
         return
     held("held_held.png", m, "held-1920x1080.jpg", maat=(1920, 1080))
-    held("held_held.png", m, "held-2400x1200.jpg", crop=(0, 75, 2400, 1275))
+    mb = lees("held_held-breed.json")
+    if mb:
+        held("held_held-breed.png", mb, "held-2400x1200.jpg", maat=(2400, 1200))
+    else:
+        held("held_held.png", m, "held-2400x1200.jpg", crop=(0, 75, 2400, 1275))
     held("held_held.png", m, "held-ja-1920x1080.jpg", maat=(1920, 1080), taal="ja")
     mv = lees("held_held-vierkant.json")
     if mv:
@@ -295,7 +303,7 @@ def g_paneel(W, H):
     # kaart rechts: het venster, iets bijgesneden; daarbij het paneel vergroot, pixel voor pixel uit dezelfde opname
     x0, y0, x1, y1 = int(0.38 * W), int(0.09 * H), int(0.80 * W), int(0.91 * H)
     kaart(img, scherm, (x0, y0, x1, y1), rand=None,
-          bron=(int(0.16 * sw), int(0.04 * sh), int(0.84 * sw), int(0.96 * sh)))
+          bron=(int(0.16 * sw), int(0.075 * sh), int(0.84 * sw), int(0.96 * sh)))
     x1 = int(0.965 * W)
     pb = (ux, sh - (uy + uh), ux + uw, sh - uy)
     p_ = scherm.crop(pb)
@@ -340,9 +348,17 @@ def g_bed(W, H):
     m = lees("bed_bed.json")
     img = achtergrond(W, H)
     b = Image.open(os.path.join(RM, "bed_bed.png")).convert("RGBA")
-    x0, y0, x1, y1 = int(0.40 * W), int(0.08 * H), int(0.965 * W), int(0.92 * H)
-    kaart(img, b, (x0, y0, x1, y1), rand=GOUD,
-          bron=(int(0.36 * b.width), int(0.02 * b.height), int(0.99 * b.width), int(0.98 * b.height)))
+    # uitsnede rond de bedden zelf (vak_bedden uit de render), met wat lucht; kaart met dezelfde verhouding
+    vx0, vx1, vy0, vy1 = m.get("vak_bedden", [0.36, 0.99, 0.02, 0.98])
+    lx, ly = 0.04 * b.width, 0.06 * b.height
+    bron = (max(0, int(vx0 * b.width - lx)), max(0, int(vy0 * b.height - ly)),
+            min(b.width, int(vx1 * b.width + lx)), min(b.height, int(vy1 * b.height + ly)))
+    asp = (bron[2] - bron[0]) / (bron[3] - bron[1])
+    vw, vh = 0.565 * W, 0.84 * H
+    w, h = (vw, vw / asp) if vw / asp <= vh else (vh * asp, vh)
+    cx, cy = 0.6825 * W, 0.5 * H
+    x0, y0, x1, y1 = int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2)
+    kaart(img, b, (x0, y0, x1, y1), rand=GOUD, bron=bron)
     bed = round(m.get("bed_mm", 180))
     tekstblok(img, ["Every part", "fits your bed."],
               f"Export lays every part flat on {bed} mm beds and writes one 3MF, ready for your slicer.",
