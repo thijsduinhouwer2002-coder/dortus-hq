@@ -1,6 +1,6 @@
 # Click Cuts: nieuwe winkelbeelden, droom eerst (ridderschild op ware grootte)
 
-STATUS: GEKEURD (nakeurder-cuts-r5, 14 dec 2026, 8/8/8, akkoord ja; blinde test ronde 3 GESLAAGD)
+STATUS: GEPLAATST 14 dec 20:25 in Gumroad, Superhive, BOOTH, itch (hoofdchat). Was: GEKEURD (nakeurder-cuts-r5, 14 dec 2026, 8/8/8, akkoord ja; blinde test ronde 3 GESLAAGD)
 
 Opdracht: Thijs 14 dec, via de hoofdchat. Plaatsen doet de hoofdchat. Click Cuts staat in de vriezer (live laten, niet promoten); deze beelden vervangen alleen de bestaande beelden op de bestaande pagina's.
 
