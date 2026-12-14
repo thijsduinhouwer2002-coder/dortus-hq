@@ -21,7 +21,7 @@ Referentie: referentie uit run 49341609385, commit e4aaefa45745d3743ee87d1d9ff77
 | 17-figuur-heel-x.png | 61599 px (2.971%), x 614 tot 1551, y 172 tot 977 | GROOT |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | 8024 px (0.387%), x 750 tot 1164, y 201 tot 703 | GROOT |
-| 2-gewricht-x.png | 60956 px (2.940%), x 646 tot 1531, y 429 tot 972 | GROOT |
+| 2-gewricht-x.png | 60974 px (2.940%), x 646 tot 1531, y 429 tot 972 | GROOT |
 | 20-testkaart.png | 1224 px (0.059%), x 203 tot 937, y 507 tot 607 | GROOT |
 | 20d-testkaart-getal.png | 17478 px (0.843%), x 45 tot 1907, y 291 tot 1063 | GROOT |
 | 20h-testkaart-scharnier.png | gelijk | |
