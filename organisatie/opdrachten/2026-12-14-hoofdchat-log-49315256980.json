@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "49315256980"}, "van": "hoofdchat", "waarom": "welke toets faalt in stap 14 en 19 op Blender 4.2.23"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "49315256980"
+  },
+  "van": "hoofdchat",
+  "waarom": "welke toets faalt in stap 14 en 19 op Blender 4.2.23",
+  "uitslag": {
+    "run_id": 49328732953,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49328732953",
+    "gestart": "2026-12-14T15:58:57Z"
+  }
+}
