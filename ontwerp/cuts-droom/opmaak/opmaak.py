@@ -165,20 +165,41 @@ def held(render, meta, uit, maat=None, crop=None, taal="en", vorm="breed", bijsc
         schaduw(img, (mx, y), t["kop"][0], f1, WIT, blur=14, anchor="ma")
         schaduw(img, (mx, y + regel), t["kop"][1], f1, GOUD, blur=14, anchor="ma")
         y += 2 * regel + int(f1.size * (0.45 if taal == "ja" else 0.3))
-        pil(img, (mx, y), t["naam"], fn, icoon=True, anchor="m")
+        pil_onder = pil(img, (mx, y), t["naam"], fn, icoon=True, anchor="m")[3]
     # pijl van het hele model naar de delen, met "1 click" (zoals Split 3D Print en ons paard)
     xa, xb_ = max(vak["vak_bed"][1], vak["vak_voor"][1]) * W, vak["vak_na"][0] * W
-    if xb_ - xa > 0.05 * W:
-        ya = (0.42 if vorm == "breed" else 0.62) * H
-        d = ImageDraw.Draw(img)
+    d = ImageDraw.Draw(img)
+    dik = max(3, int(0.006 * H))
+    k = max(10, int(0.022 * H))
+    woord = "1 click" if taal != "ja" else "ワンクリック"
+    if vorm == "breed" and xb_ - xa > 0.05 * W:
+        # pijl in de opening tussen de schilden; de tekst zo klein dat hij in die opening past (raakt geen schild)
+        ya = 0.42 * H
         x1, x2 = int(xa + 0.18 * (xb_ - xa)), int(xb_ - 0.28 * (xb_ - xa))
-        dik = max(3, int(0.006 * H))
         d.line((x1, ya, x2, ya), fill=GOUD, width=dik)
-        k = max(10, int(0.022 * H))
         d.polygon([(x2 + k, ya), (x2 - k // 2, ya - k), (x2 - k // 2, ya + k)], fill=GOUD)
+        ruimte = 0.86 * (xb_ - xa)
         fk = font(tekst_soort, max(14, int(0.03 * H)), "Bold")
-        schaduw(img, ((x1 + x2) // 2, int(ya - 0.018 * H)), "1 click" if taal != "ja" else "ワンクリック", fk, GOUD,
-                anchor="md", blur=6)
+        while fk.size > 12 and fk.getlength(woord) > ruimte:
+            fk = font(tekst_soort, fk.size - 1, "Bold")
+        schaduw(img, (int((xa + xb_) / 2), int(ya - 0.018 * H)), woord, fk, GOUD, anchor="md", blur=6)
+    elif vorm != "breed":
+        # vierkant: de schilden staan te dicht op elkaar, dus de pijl gaat boven de schilden langs,
+        # van het midden van het hele schild naar het midden van de delen
+        top = min(vak["vak_voor"][2], vak["vak_na"][2]) * H
+        ya = top - 0.03 * H
+        x1 = int((vak["vak_voor"][0] + vak["vak_voor"][1]) / 2 * W)
+        x2 = int((vak["vak_na"][0] + vak["vak_na"][1]) / 2 * W)
+        d.line((x1, ya, x2 - k // 2, ya), fill=GOUD, width=dik)
+        d.line((x1, ya - k * 0.6, x1, ya + k * 0.6), fill=GOUD, width=dik)
+        d.polygon([(x2 + k // 2, ya), (x2 - k, ya - k), (x2 - k, ya + k)], fill=GOUD)
+        fk = font(tekst_soort, max(14, int(0.032 * H)), "Bold")
+        if ya - 0.015 * H - fk.size > pil_onder + 0.01 * H:
+            schaduw(img, ((x1 + x2) // 2, int(ya - 0.015 * H)), woord, fk, GOUD, anchor="md", blur=6)
+        elif x1 - fk.getlength(woord) > 0.04 * W:  # geen plek onder het merkplaatje: tekst links van de pijl
+            schaduw(img, (int(x1 - 0.015 * W), int(ya)), woord, fk, GOUD, anchor="rm", blur=6)
+        else:
+            schaduw(img, (int(x2 + k + 0.015 * W), int(ya)), woord, fk, GOUD, anchor="lm", blur=6)
     if not bijschrift:
         label(img, t["render"], font(tekst_soort, max(11, int(0.026 * H)), "SemiBold" if taal != "ja" else "Medium"),
               int(0.02 * H), plek="ro")

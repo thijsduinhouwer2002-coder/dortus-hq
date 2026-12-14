@@ -120,3 +120,70 @@ Blinde test: set organisatie/blindtest/sets/click-cuts-droom-held-r2.json bestaa
 - g3: dichter op het snijvlak, buurdeel 18 erbij.
 - Rechts het schild als één geheel laten lezen (minder uit elkaar of textuur behouden).
 - Japans: レンダリング画像, プリント品の写真ではありません, 18パーツ、ピン77本.
+
+## Ronde 3
+# Keuring Click Cuts-beelden ronde 3 (ridderschild, strakke delen met textuur), 14 dec 2026, keurder-cuts-r3
+Wat ik keurde: commit ca28bdc8d, ontwerp/cuts-droom/beelden/ (held-1920x1080, held-2400x1200, held-vierkant-1200x1200, held-vierkant-600x600, held-ja-1920x1080, held-vierkant-ja-1200x1200, held-itch-630x500, g2-paneel, g3-vlak, g4-bed in 1920x1080 en 2400x1200), getoetst aan held.json, bed.json, vlak.json, paneel.json en LEESMIJ.md. Uitsneden op ware grootte bekeken met PIL (rechterschild boven en onder in 2400, gouden doos, "1 click" en "ワンクリック" in drie formaten, bedden in g4-2400).
+Vergeleken met (met curl gehaald, met Read naast elkaar): huidig eerste Gumroad-beeld (paard, https://public-files.gumroad.com/tlcfbojlwk76ujjh17za9tlpntao), Cleave (https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg), Split 3D Print (https://assets.superhivemarket.com/store/product/260162/image/xlarge-cbce8fe22af80b8910cefc7fa2b42080.png).
+Akkoord: nee (pijltekst over het schild in drie formaten; blinde test ronde 3 nog zonder uitslag). held-1920x1080, held-2400x1200, held-itch-630x500 en g2, g3, g4 zijn zelf in orde.
+
+### Moet-punten ronde 2: opgelost?
+| Moet r2 | Stand r3 |
+|---|---|
+| 1. 2400: onderschrift niet door doos en punt, schild niet tegen bovenrand | OPGELOST. Eigen kader: onderschrift staat onder de doos, rechterschild begint op ongeveer y 120. |
+| 2. Vierkant en ja-vierkant: doos en punt vrij; ja: merkplaatje en ワンクリック niet over het schild | DEELS. Doos en punt staan nu vrij en het merkplaatje ligt los boven de schilden. Maar in held-vierkant-ja-1200x1200 loopt "ワンクリック" over het linkerschild en raakt het rechterschild, en in held-vierkant-1200x1200 en -600x600 staat de "1" van "1 click" op de rand van het linkerschild. |
+| 3. Rechterschild strak in plaats van gekreukt | OPGELOST. Uitsnede 2400: strakke delen met houtnerf, beslag, gespen en het rode kruis; naden donker met kleine gouden pennen. Leest nu als één schild in delen, niet meer als folie of kleurenkaart. |
+| 4. g4: alle 6 bedden binnen het kader, beter licht, delen scherp | GROTENDEELS. Alle 6 bedden volledig binnen het kader, lichter, nummers en pengaten zichtbaar. Twee delen in bed 2 (wit en rood) hebben een zachte vage band langs de lange kant (schuine rand van het beslag van boven gezien); oogt een beetje wazig. Geen blokkade. |
+| 5. vlak.json juist model | OPGELOST. "Kite Shield, Poly Haven", stuk 17, buur 18, label 17-18, model_log 1394 mm. |
+| 6. Blinde test ronde 2 GESLAAGD | OPGELOST (Gemini gemiddelde plek 1,5). Ronde 3 (set click-cuts-droom-held-r3.json): nog geen uitslag op origin/main. |
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Getallen kloppen met held.json: 1.39 m (hoogte_mm 1394.0), Bambu Lab A1 256 mm, 18 parts (stukken 18), 77 pins, every part fits (alle_passen true, 18 keer groen). Japans zelfde getallen. Rechts tel ik 6 rijen van 3 = 18 delen. | feit | hoog | |
+| A2 | "1.39 m" op het hoofdbeeld en "Print size (mm) 1393" in g2 spreken elkaar niet meer zichtbaar tegen (kan-punt r2 vervallen). | feit | hoog | |
+| A3 | g4: 18 parts op 6 bedden, ik tel 5+3+3+4+2+1 = 18, pennenplaat in bed 6; klopt met bed.json (bedden 6, alle_binnen_bed true, 3MF). | feit | hoog | |
+| A4 | g3: label 17-18, 3 pennen zichtbaar, buurdeel 18 (groen) ernaast; klopt met vlak.json. "5 mm pins, 0.20 mm clearance" klopt (pen_d_mm 5, speling 0.2). | feit | hoog | |
+| A5 | Eerlijkheid van het rechterschild (LEESMIJ, render 10): aantal, grenzen, plek en pennen komen van de echte delen; alleen het oppervlak is dat van het origineel in plaats van de voxel-remesh van 1,2 mm. Dat vind ik eerlijk: de vorm van de echte delen in g2 is dezelfde (beslag en gespen zitten erop), een remesh van 1,2 mm op een schild van 1394 mm verschilt in het beeld alleen in fijne kreukels, en het beeld draagt "Render in Blender, not a photo of a print." De textuur rechts suggereert niet dat de add-on kleur print: links staat dezelfde textuur als "jouw model", de kleuren per deel zijn de kleurcode van de add-on. | feit (bron), oordeel | midden | Een koper die het schild zelf splitst ziet in Blender gekleurde delen zonder textuur (zoals g2); dat is te zien in g2, dus geen verrassing. |
+| A6 | Geen beloften buiten Click Cuts: geen klik, geen magneten, nergens "we printed", nergens "not print tested". | feit | hoog | |
+| A7 | g2 "1 note: see More settings": paneel.json noemt het aantal meldingen niet, dus niet na te gaan. Is wel echte uitvoer van de add-on (echte schermafbeelding). | feit | midden | paneel.json uitbreiden met meldingen |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Elke render draagt "Render in Blender, not a photo of a print."; Japans nu "Blenderのレンダリング画像です。プリント品の写真ではありません。" (kan-punt r1/r2 opgelost); g2 "Screenshot of Blender with Click Cuts." | feit | hoog | regel 5 |
+| B2 | Model CC0 (Poly Haven), bron in LEESMIJ en alle json. Geen AI-beeld, geen AI-persoon, geen foto-nep. | feit | hoog | regel 5 |
+| B3 | Maten: 1920x1080 (Gumroad), 2400x1200 (Superhive 2:1), 1200x1200 en 600x600 (BOOTH), 630x500 (itch). | feit | hoog | |
+| B4 | Geen persoonsgegevens. | feit | hoog | regel 2 |
+
+### Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | held-1920 en held-2400: nu echt sterk. Links een herkenbaar ridderschild met een piepklein goud bed aan zijn voet, rechts hetzelfde schild met kruis en beslag, alleen in gekleurde vakken met pennen in de naden. Je ziet in één tel "te groot, één klik, past". Naast het paard is dit een grotere droom (1,39 m tegen 520 mm). | | |
+| C2 | held-vierkant-1200 en -600: de "1" van "1 click" staat op de metalen rand van het linkerschild. Op 600 px valt het minder op, maar het oogt slordig. | Pijl en tekst in het midden tussen de schilden, of de schilden iets verder uit elkaar. | klein |
+| C3 | held-vierkant-ja-1200: "ワンクリック" is breder dan de ruimte tussen de schilden; "ワン" ligt over het linkerschild, "ク" raakt het rechterschild. | Pijltekst kleiner, op twee regels, of onder de pijl; of schilden verder uit elkaar. | klein |
+| C4 | held-ja-1920: "ワ" raakt net de rand van het linkerschild. | Tekst 20 tot 30 px naar rechts of iets kleiner. | klein |
+| C5 | Vierkante formaten: de schilden zijn klein (ongeveer 40 procent van de hoogte), met een lege donkere band tussen merkplaatje en schilden. Op 600 px is het rechterschild nog als schild in vakken te lezen, maar de pennen zijn weg. | Schilden 15 tot 20 procent groter en iets hoger; daarmee ontstaat ook ruimte voor de pijltekst (C2, C3). | klein |
+| C6 | itch 630x500: helder, kop groot, render-regel los. Goed. | | |
+| C7 | g2: kopbalk-resten weg, heel schild in beeld. De delen staan in de verkenningsweergave ver uit elkaar en van achteren gezien (andere kleurvolgorde dan het hoofdbeeld: groen links boven tegen paars). Een koper zal dat niet merken. | Eventueel dezelfde kant als het hoofdbeeld. | klein |
+| C8 | g3: veel beter dan r2. Label 17-18 en drie pennen duidelijk, buurdeel erbij. Linksonder is nog een groot donker vlak; je ziet niet dat het een stuk van het schild is (een roze plank). | Camera iets dichter, of een klein inzetje van het hele schild met deel 17 gemarkeerd. | midden |
+| C9 | g4: overzichtelijk, 6 bedden in een raster, pennenplaat in bed 6 is een mooi detail. Twee delen in bed 2 zien wat wazig uit (C-tabel r2 punt 4). | Licht iets harder van opzij zodat de schuine rand niet als vage band leest. | klein |
+| C10 | Japans: natuurlijk; kan-punten r1/r2 (レンダリング画像, プリント品, 18パーツ、ピン77本) zijn verwerkt. | | |
+
+### Deel C: is het goed genoeg?
+Blinde test: ronde 2 GESLAAGD (Gemini plek 1,5, alleen Gemini deed mee); ronde 3 heeft nog geen uitslag op origin/main. De opbouw is gelijk aan ronde 2, alleen het rechterschild is beter; ik verwacht geen achteruitgang, maar volgens de regel telt pas een uitslag.
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Droom (spreekt het meteen aan) | 8 | Een levensgroot ridderschild naast een bed dat tot zijn knie komt, en rechts hetzelfde schild met textuur in delen: dat is "dat wil ik ook maken". Cleave en Split 3D Print tonen een figuur met meer karakter (gezicht, vleugels), maar geen van beide laat de schaal zien; wij wel. Ruim beter dan het paard op Gumroad. |
+| Duidelijkheid (snap je het in 2 tellen) | 8 | Kop, doos, pijl, delen: in 1920, 2400 en 630x500 meteen te lezen, met minder tekst dan het paard. In de vierkante formaten zijn de schilden klein en botst de pijltekst. |
+| Vakwerk (kwaliteit, opmaak, eerlijkheid) | 7 | 1920, 2400, itch, g2, g3 en g4 zijn netjes (die zou ik elk een 8 geven). Het cijfer zakt door de pijltekst over het schild in drie formaten (vierkant en ja-vierkant zijn de BOOTH-beelden, de Japanse markt ziet die als eerste). |
+
+### Moet (blokkeert akkoord)
+1. held-vierkant-1200x1200, held-vierkant-600x600, held-vierkant-ja-1200x1200 en held-ja-1920x1080: "1 click" en "ワンクリック" volledig vrij van beide schilden.
+2. Blinde test ronde 3 (click-cuts-droom-held-r3) GESLAAGD.
+
+### Kan (mag later)
+- Vierkant: schilden 15 tot 20 procent groter en hoger, minder lege band onder het merkplaatje.
+- g3: duidelijker dat het een stuk van het schild is (inzetje of dichterbij).
+- g4: harder zijlicht zodat de schuine randen in bed 2 niet wazig ogen.
+- g2: zelfde kant als het hoofdbeeld; paneel.json ook het aantal meldingen laten bewaren.
