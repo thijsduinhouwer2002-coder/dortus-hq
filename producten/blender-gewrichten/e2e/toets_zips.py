@@ -116,27 +116,31 @@ for n in namen:
 # de code; deze lijst was in die commit vergeten (e2e run 49260976103 rood op deze stap).
 # Opnieuw 14 dec (uitgave 0.1.12): alleen de versie in blender_manifest.toml naar 0.1.12, na groene e2e-run 49265620444
 # op fe0b1615. Kern gelijk aan die run. Nergens de betaalde versie.
+# Opnieuw 14 dec avond (kogelreparatie na de eerste klantprint, nog niet uitgebracht): klikopening 0,98 en schuif Opening
+# (316fdc8ec tot 2c4a2f221: eigenschappen.py, gewricht.py, maat.py, paneel.py, passing.py, vormen.py) en de sterkere nek
+# (6485acd5c, 3756ee16d: maat.py, gewricht.py). Keuring keuring/2026-12-14-kogel-opening.md en de nakeuring
+# keuring/2026-12-14-kogel-nek.md (N3: tooltip Opening zonder verwijzing naar de Pro-teststrip). De gratis uitgave volgt pas na een besluit van de hoofdchat.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
     "blender_manifest.toml": "ab34a0ff3ec4d32016b8e983af5ed30e9bab0fd9a18719aa9a97335309388ffc",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
-    "eigenschappen.py": "677238f80391b6ddc7db3831ed074ea663b9a918100da1110d95414ec0117101",
+    "eigenschappen.py": "bf006d38d563cd3949ddb33334143160a3d880337ea2996f445b36498eaf1f5b",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
     "gesloten.py": "dac2e31acf1fe361634882f2bed4377171f34de2b7221b468477bc10935056c0",
     "een_lid.py": "c22cd99e23a8e1de933132bbb5c965ec579cb131684573740f4c56c877f9c91c",
-    "gewricht.py": "60e6597e9af4bf26adf668e77e5656b49a27ce6e52516e4fdbfc8841fc3d90a3",
+    "gewricht.py": "41b1017a172840c3d0999a5abb35144eb30d32e629431d6c51a89b8880e1d249",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
-    "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
+    "maat.py": "2e41802220c3ba528644ca357a59c308579bbba7ac4b9029f6b18b826fdd58d4",
     "meld.py": "3ee6859ec72152e14178b9f9560302a10fa1a841d9aab7deb1b92b08ca5dfd3c",
-    "paneel.py": "b5f58a4f6ab66efe98bcc597f83151ce08dad9cececf079434b653c9583392da",
-    "passing.py": "8617d29c596e0d84e59d4e199f7c642d84ee4efc033e0b905e42ec48941c3d39",
+    "paneel.py": "ee64f8c4dff84a9599484860fcc68a3bba219754959f3967b7175678174b53cb",
+    "passing.py": "184a3265a7c5a4925f8c9bcd88727ef735df6fcb2e2ef4f88445898666675671",
     "schaal.py": "646124d04f8b043d02e27f1b3084c6ee8f204e5e785823d7a31d1e002613cdbe",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
-    "vormen.py": "5517142f7f3572a9805f34abfb23fc45e983f684338831e8d896a3112ff29bd7",
+    "vormen.py": "2456899cc1adedc6c5e01535a27dc7033a03154596614a0e266cf125b0900c64",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))

@@ -30,7 +30,7 @@ VORMEN = (True, 0.94, 0.90, False)
 # Steel als kegel (14 dec): onder de plek waar de nek bij de grootste buiging de rand raakt, wijkt de trechterwand nog
 # MARGE_HOEK graden van de nek af. Daar mag de steel dus met STEEL_KEGEL graden (1 graad marge) dikker worden naar het
 # lijf toe, waar een steel breekt (grootste hefboom). Recht tot minstens STEEL_RECHT keer de kogelstraal onder het
-# kogelmidden (daar is de steel gelijk aan nek_r), dan de kegel tot in deel A (gewricht.steel_profiel).
+# kogelmidden (daar is de steel gelijk aan nek_r), dan de kegel tot in deel A (gewricht.steel_vorm).
 STEEL_KEGEL = 2.0
 STEEL_RECHT = 1.1
 OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de scad

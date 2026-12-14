@@ -29,7 +29,7 @@ class ClickJointsInstellingen(bpy.types.PropertyGroup):
         default=0.2, min=0.05, max=1.0, step=1, precision=2)
     opening: FloatProperty(
         name="Opening", description="Width of the socket rim as a fraction of the ball (0.98 = 98%). Lower holds the "
-        "ball tighter, higher pushes in easier. Print the opening fit test strip to find what suits your printer",
+        "ball tighter, higher pushes in easier",
         default=0.98, min=0.90, max=1.0, step=0.5, precision=3)
     kogel_mm: FloatProperty(
         name="Diameter (mm)", description="Diameter of the ball or pin in millimeters",
