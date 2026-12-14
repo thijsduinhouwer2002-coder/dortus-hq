@@ -56,6 +56,14 @@ BRONNEN = {
     "press-kit": ("dortus.com/click-joints/press, links naar Gumroad (11 dec)", "gumroad"),
     "gids-ai3d": ("dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec)", "gumroad"),
     "gids-mixamo": ("dortus.com gids Mixamo, Pro- en gratis-knop en bron (11 dec)", "gumroad"),
+    # vraag aan gratis gebruikers, dortus.com/click-joints/feedback/ (14 dec); de pagina zelf heeft geen Pro-link
+    "docs-feedback": ("dortus.com docs, regel naar de vraag aan gratis gebruikers (14 dec)", "dortus"),
+    "free-kit-feedback": ("dortus.com/avatar/free-kit, regel naar de vraag (14 dec)", "dortus"),
+    "kit-readme-feedback": ("README van de gratis printkit, regel naar de vraag (14 dec)", "dortus"),
+    "gumroad-free-feedback": ("Gumroad gratis: Content-pagina, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
+    "itch-free-feedback": ("itch gratis: download-tekst, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
+    "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
+    "free-addon-feedback": ("direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec)", "dortus"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
 VOORVOEGSELS = {"dortus-gids-": ("gidsen op dortus.com, Pro- en gratis-knop (11 dec)", "gumroad"),
@@ -73,6 +81,15 @@ KNOPPEN = {
     "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
     "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
     "beoordeel-extensions": ("Beoordeel op Extensions", False),
+    # antwoorden op dortus.com/click-joints/feedback/ (14 dec), elke klik op een antwoord telt één keer
+    "naar-feedback": ("Link naar de vraag aan gratis gebruikers (14 dec)", False),
+    "feedback-geprint": ("Vraag gratis: ik heb geprint", False),
+    "feedback-vast-blender": ("Vraag gratis: vastgelopen in Blender", False),
+    "feedback-twijfel-model": ("Vraag gratis: weet niet of het op mijn model werkt", False),
+    "feedback-geen-printer": ("Vraag gratis: nog geen printer", False),
+    "feedback-gratis-genoeg": ("Vraag gratis: de gratis versie is genoeg", False),
+    "feedback-anders": ("Vraag gratis: iets anders", False),
+    "feedback-tekst": ("Vraag gratis: tekst verstuurd (tekst zelf alleen in Amami, niet in de repo)", False),
 }
 PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top"}
 CSV = os.path.join(HIER, "bronnen.csv")

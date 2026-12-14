@@ -33,7 +33,10 @@ VERVANG = [
      "Too tight? Don't force it: a part can break. Print the fit test (see above) and compare."),
     ("Questions: reply to the email this kit came with.",
      "The joints were made with Click Joints Pro, a Blender add-on by Dortus. Want a kit like this of your\n"
-     "own VRoid avatar? See how it works: https://dortus.com/avatar/?utm_source=kit-readme&utm_medium=kit"),
+     "own VRoid avatar? See how it works: https://dortus.com/avatar/?utm_source=kit-readme&utm_medium=kit\n"
+     "\n"
+     "Printed it, or got stuck? Tell us in one click (no account, no name needed):\n"
+     "  https://dortus.com/click-joints/feedback/?utm_source=kit-readme-feedback&utm_medium=kit"),
 ]
 
 
