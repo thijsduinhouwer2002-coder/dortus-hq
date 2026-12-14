@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "49341916946"}, "van": "kogelopening", "waarom": "log van de e2e-run op tak claude/blender-kogel-opening (klikrand 0,98)"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "49341916946"
+  },
+  "van": "kogelopening",
+  "waarom": "log van de e2e-run op tak claude/blender-kogel-opening (klikrand 0,98)",
+  "uitslag": {
+    "run_id": 49349338107,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49349338107",
+    "gestart": "2026-12-14T17:34:15Z"
+  }
+}
