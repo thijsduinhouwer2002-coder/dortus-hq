@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-14-bewijs-vraag.md: keuring nee, 3 moet-punten verwerkt, nakeuring akkoord ja). Hoofdchat verstuurt; niets verstuurd.
+STATUS: GEKEURD; mail 2 Valentin VERZONDEN 14 dec 09:01 (zonder beoordelingsalinea) (keuring-2026-12-14-bewijs-vraag.md: keuring nee, 3 moet-punten verwerkt, nakeuring akkoord ja). Hoofdchat verstuurt; niets verstuurd.
 
 # Bewijs-vraag: printfoto en beoordeling aan wie Pro al heeft of ja zei (vanaf ma 14 dec 2026)
 
