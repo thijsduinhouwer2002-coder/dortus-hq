@@ -90,6 +90,12 @@ class _Stil:
     geeft opnieuw de meldingen alsnog door."""
 
     def __init__(self, op):
+        if not hasattr(op, "properties"):
+            # 14 dec (e2e 49389342115, 4.2.23, toetsen_place_buig): op is zelf al een _Stil, want de redding in het
+            # eigen frame (scharnier._eigen_frame_opnieuw) draait binnen een stille poging. Dan de waarden overnemen.
+            self.__dict__.update({k: v for k, v in vars(op).items() if k != "berichten"})
+            self.berichten = []
+            return
         for p in op.properties.bl_rna.properties:  # kan-punt Daan #506: alle eigenschappen, ook een die er later bij komt
             if p.identifier != "rna_type":
                 setattr(self, p.identifier, getattr(op, p.identifier))
