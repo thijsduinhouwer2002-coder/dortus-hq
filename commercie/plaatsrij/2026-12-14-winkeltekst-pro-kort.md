@@ -200,3 +200,4 @@ Vóór en na plaatsen, per winkel: verkopen per utm in Gumroad (`gumroad-quickst
 
 ## Keuring
 Zie `keuring-2026-12-14-winkeltekst-pro-kort.md`: eerst nee (moet: VRChat- en Blender 4.2-voorbehoud terug in de Gumroad-FAQ), verwerkt; nakeuring ja 8/8/8. Open kan-punten voor de hoofdchat: FAQ-tab en videoveld Superhive in dezelfde ronde, een beeld onder "What you get" op Gumroad, galerijbeeld 5 nakijken op de rok.
+- 14 dec 16:14 hoofdchat: Gumroad GEPLAATST (Superhive al eerder). Kaart klaar.
