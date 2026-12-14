@@ -24,6 +24,27 @@ KNOP = "Get Pro"
 ONDERAAN = "Get Pro"
 KOP = "Turn your character into a figure:"
 REVIEWS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
+# 0.1.11 eigen build (14 dec, gekozen idee 2 uit gratis-tegen-pro-2026-12-14.md): vanaf het derde gewricht dat de
+# gebruiker met de hand plaatste één regel boven "Get Pro", en die knop krijgt dan utm_content=teller. Eerlijk: Pro
+# 1.2.25 Figure from rig leest het rig en plaatst de gewrichten die het kan (zie UITLEG), dus geen "all of them".
+# Telt per bestand: elk Place joint maakt precies één nieuw deel A (cj_deel == "A"); geen opslag, geen venster.
+TELLER_VANAF = 3
+TELLER = ("{n} joints placed by hand.", "Pro reads your character's rig", "and places the joints it can", "in one click.")
+URL_TELLER = BASIS + "&utm_content=teller"
+# Feedbackvraag (commercie/plaatsrij/2026-12-14-feedback-gratis.md, gekeurd): pas na de eerste export (exporteer.py zet
+# cj_laatste_export), dan heeft de gebruiker iets om over te vertellen. Opent de browser, zegt dat ook (regel 4.4).
+FEEDBACK_VRAAG = "Did you get a print?"
+FEEDBACK = "Tell us (opens browser)"
+URL_FEEDBACK = "https://dortus.com/click-joints/feedback/?utm_source=free-addon-feedback&utm_medium=addon"
+
+
+def met_de_hand(scene):
+    """Aantal gewrichten in deze scène: elk Place joint maakt één deel A. In de gratis build is elk gewricht handwerk."""
+    return sum(1 for o in scene.objects if o.get("cj_deel") == "A")
+
+
+def teller_aan(scene):
+    return met_de_hand(scene) >= TELLER_VANAF
 
 
 def url_voor(functie):
@@ -63,7 +84,20 @@ def teken(self, context):
     kol = vak.column(align=True)
     for f in FUNCTIES:
         kol.operator(CLICK_JOINTS_OT_pro_slot.bl_idname, text=f, icon="LOCKED").functie = f
-    self.layout.operator("wm.url_open", text=ONDERAAN, icon="URL").url = URL
+    n = met_de_hand(context.scene)
+    url = URL
+    if n >= TELLER_VANAF:
+        tel = self.layout.column(align=True)
+        tel.label(text=TELLER[0].format(n=n), icon="INFO")
+        for regel in TELLER[1:]:
+            tel.label(text=regel)
+        url = URL_TELLER
+    self.layout.operator("wm.url_open", text=ONDERAAN, icon="URL").url = url
+    if "cj_laatste_export" in context.scene:
+        self.layout.separator()
+        fb = self.layout.column(align=True)
+        fb.label(text=FEEDBACK_VRAAG, icon="QUESTION")
+        fb.operator("wm.url_open", text=FEEDBACK, icon="URL").url = URL_FEEDBACK
 
 
 KLASSEN = (CLICK_JOINTS_OT_pro_slot,)

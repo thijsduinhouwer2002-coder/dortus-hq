@@ -34,6 +34,10 @@ treffers = [f"{n}: {m.group(0)}" for n in ng for m in woord.finditer(zg.read(n).
 treffers = [t for t in treffers if not t.startswith("blender_manifest.toml: dortus.com/click-joints")]
 stap("extensions-zip noemt Pro nergens", not treffers, "; ".join(treffers[:5]))
 stap("extensions-zip heeft geen direct.py", "direct.py" not in ng)
+# 0.1.11 eigen build (14 dec): teller en feedbackknop alleen in de direct-zip.
+rest = [f"{n}: {t}" for n in ng for t in ("utm_content=teller", "placed by hand", "free-addon-feedback", "Did you get a print")
+        if t in zg.read(n).decode("utf-8", "replace")]
+stap("extensions-zip zonder teller en feedbackknop", not rest, "; ".join(rest[:5]))
 stap("direct-zip = gratis zip plus direct.py", nd == sorted(ng + ["direct.py"]), f"{len(nd)} bestanden")
 stap("direct-zip zonder betaald/", not any(n.startswith("betaald/") for n in nd))
 for n in ng:
@@ -47,7 +51,10 @@ stap("__init__.py = gratis plus fragment",
 tekst = zd.read("direct.py").decode("utf-8") if "direct.py" in nd else ""
 for t in ("Whole figure in one click", "Knees and elbows that stop", "Body-part buttons, no rig",
           "Click Joints Pro does this for you.", '"Get Pro"', "Turn your character into a figure:",
-          "https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=free-addon", "LOCKED"):
+          "https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=free-addon", "LOCKED",
+          "joints placed by hand.", '"&utm_content=teller"', "TELLER_VANAF = 3",
+          "Did you get a print?", "Tell us (opens browser)",
+          "https://dortus.com/click-joints/feedback/?utm_source=free-addon-feedback&utm_medium=addon"):
     stap(f"direct.py bevat {t!r}", t in tekst)
 stap("geen prijs in de add-on", not re.search(r"[$€]\s?\d|\d+[.,]\d\d\s?(usd|eur)", tekst, re.I))
 print(f"[cj-direct-zip] KLAAR {fout} FOUT")
