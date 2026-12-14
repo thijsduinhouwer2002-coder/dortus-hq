@@ -2,8 +2,8 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 
 # 14 dec 2026: eerste klantprint (D-kit 30 cm, PLA): kogels gingen niet in de kom, nek brak. Deze run maakt AvatarSample_D
 # en _G op 30 cm met Pro van voor de reparatie (b816bcb49) en erna (deze commit), en meet per kogelgewricht kogel,
-# klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag gaat als json naar tak
-# claude/blender-kogelmaat-uit.
+# klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag staat als
+# annotatie (notice) bij elke job.
 on:
   push:
     branches: ["claude/blender-kogel-opening"]
@@ -70,7 +70,8 @@ jobs:
           PYEOF
           if [ "$V" = voor ]; then git worktree add -q /tmp/bron b816bcb49; else ln -s "$GITHUB_WORKSPACE" /tmp/bron; fi
           l=$(echo "$L" | tr 'A-Z' 'a-z')
-          curl -fsSL --retry 3 -o /tmp/a.zip "https://opengameart.org/sites/default/files/avatarsample_${l}.zip"
+          Z="avatarsample_${l}.zip"; [ "$L" = D ] && Z="avatarsample_d_0.zip"
+          curl -fsSL --retry 3 -o /tmp/a.zip "https://opengameart.org/sites/default/files/$Z"
           mkdir -p /tmp/a && unzip -o -q /tmp/a.zip -d /tmp/a
           A=$(find /tmp/a -name "AvatarSample_${L}.vrm" | head -1); [ -s "$A" ] || { echo "FOUT: geen vrm"; ls -R /tmp/a; exit 1; }
           cp "$A" "/tmp/AvatarSample_${L}.vrm"
@@ -85,14 +86,6 @@ jobs:
           grep '^\[cj-kogelmaat\] {' /tmp/meet.txt | sed 's/^\[cj-kogelmaat\] //' > "/tmp/${L}-${V}.jsonl"
           cp /tmp/w/uitslag.json "/tmp/${L}-${V}-uitslag.json"
           ls /tmp/w/fit_test | head -40
-      - name: Uitslag naar tak claude/blender-kogelmaat-uit
-        run: |
-          git config user.name "kogelmaat-bot"; git config user.email "actions@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
-            rm -rf /tmp/u && git clone -q --depth 1 --branch claude/blender-kogelmaat-uit "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/u 2>/dev/null \
-              || { git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/u && git -C /tmp/u checkout -q --orphan claude/blender-kogelmaat-uit && git -C /tmp/u rm -rq . ; }
-            cp "/tmp/${L}-${V}.jsonl" "/tmp/${L}-${V}-uitslag.json" /tmp/u/
-            git -C /tmp/u add -A && git -C /tmp/u -c user.name=kogelmaat-bot -c user.email=actions@users.noreply.github.com commit -qm "kogelmaat ${L} ${V} run ${GITHUB_RUN_ID}" || true
-            git -C /tmp/u push -q origin HEAD:claude/blender-kogelmaat-uit && break
-            sleep $((RANDOM % 20 + 5))
-          done
+          # uitslag als annotatie: leesbaar zonder sleutel via de check-runs-API (annotations)
+          while read -r regel; do echo "::notice title=kogelmaat ${L}-${V}::${regel}"; done < "/tmp/${L}-${V}.jsonl"
+          python3 -c "import json; u=json.load(open('/tmp/w/uitslag.json')); print('::notice title=gewrichten ${L}-${V}::' + json.dumps({k: u.get(k) for k in ('gewrichten', 'overgeslagen', 'fouten')}, ensure_ascii=False)[:3000])"
