@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-14 08:29 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-14 09:51 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-14)
 
@@ -29,7 +29,7 @@ Gemeten 2026-12-14 08:29 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | press-kit | dortus.com/click-joints/press, links naar Gumroad (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | gids-ai3d | dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | gids-mixamo | dortus.com gids Mixamo, Pro- en gratis-knop en bron (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
-| blender | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
+| blender | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 1 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | mail-magnetenspecialist | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | pers-mogura | nieuwstips aan de pers (11 dec) | 2 | 0 | 0.00 | 2 | 0 |
@@ -118,6 +118,7 @@ Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):
 | 2026-12-13 | youtube-cuts-lang-comment | bezoek dortus.com | 1 |
 | 2026-12-13 | yt-droom-ja-dortus | bezoek dortus.com | 1 |
 | 2026-12-13 | yt-droom1 | bezoek dortus.com | 1 |
+| 2026-12-14 | blender | bezoek dortus.com | 1 |
 | 2026-12-14 | knop:gratis-extensions | kliks | 1 |
 | 2026-12-14 | knop:naar-ja | kliks | 1 |
 | 2026-12-14 | pers-mogura | bezoek dortus.com | 2 |

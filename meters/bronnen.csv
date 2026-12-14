@@ -365,6 +365,7 @@ datum,bron,maat,waarde,label
 2026-12-13,yt-droom1,verkopen Gumroad,0,"GEZIEN, Gumroad /v2/sales (vers), betaald, niet terugbetaald"
 2026-12-13,yt-droom1-ja,omzet Gumroad USD,0.0,"GEZIEN, Gumroad /v2/sales (vers), bruto"
 2026-12-13,yt-droom1-ja,verkopen Gumroad,0,"GEZIEN, Gumroad /v2/sales (vers), betaald, niet terugbetaald"
+2026-12-14,blender,bezoek dortus.com,1,"GEZIEN, Amami (bezoeken met deze utm_source)"
 2026-12-14,blender,omzet Gumroad USD,0.0,"GEZIEN, Gumroad /v2/sales (vers), bruto"
 2026-12-14,blender,verkopen Gumroad,0,"GEZIEN, Gumroad /v2/sales (vers), betaald, niet terugbetaald"
 2026-12-14,digitalproduction.com,omzet Gumroad USD,0.0,"GEZIEN, Gumroad /v2/sales (vers), bruto"
