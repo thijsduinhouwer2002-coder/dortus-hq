@@ -24,6 +24,7 @@ import toetsen_kogel_midden  # noqa: E402
 import toetsen_knie_eind  # noqa: E402
 import toetsen_elleboog_lijf  # noqa: E402
 import toetsen_mixamo_stap2  # noqa: E402
+import toetsen_pro_verschoven  # noqa: E402
 from hulp_scharnier import cursor as _cursor  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:]
@@ -111,6 +112,11 @@ def main():
     except Exception:
         traceback.print_exc()
         stap("toetsen kogel naar het midden liepen zonder fout", False)
+    try:
+        toetsen_pro_verschoven.toets(stap, eigen)  # 14 dec (K3 keuring verschoven-straal): Pro naast de oorsprong
+    except Exception:
+        traceback.print_exc()
+        stap("toetsen Pro verschoven liepen zonder fout", False)
     gewricht, maat = sys.modules[eigen + ".gewricht"], sys.modules[eigen + ".maat"]
     stap("betaalde omhult gewricht.te_dicht en gewricht.markeer zolang hij aan staat",
          gewricht.te_dicht is not maat.te_dicht and gewricht.markeer.__module__ != gewricht.__name__)
