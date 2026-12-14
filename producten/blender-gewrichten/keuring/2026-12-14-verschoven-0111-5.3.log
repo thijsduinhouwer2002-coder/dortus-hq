@@ -1,0 +1,22 @@
+[cj-e2e] VERSCHOVEN oorsprong: delen=2 passing=['groen'] rood=[]
+[cj-e2e] OK   verschoven staaf, oorsprong: twee delen
+[cj-e2e] OK   verschoven staaf, oorsprong: Good fit
+[cj-e2e] VERSCHOVEN object 30 mm langs Y: delen=0 passing=[] rood=[-1.0]
+[cj-e2e] FOUT verschoven staaf, object 30 mm langs Y: twee delen
+[cj-e2e] FOUT verschoven staaf, object 30 mm langs Y: Good fit
+[cj-e2e] VERSCHOVEN object 30 mm langs Z: delen=2 passing=['groen'] rood=[]
+[cj-e2e] OK   verschoven staaf, object 30 mm langs Z: twee delen
+[cj-e2e] OK   verschoven staaf, object 30 mm langs Z: Good fit
+[cj-e2e] VERSCHOVEN object schuin verschoven: delen=0 passing=[] rood=[-1.0]
+[cj-e2e] FOUT verschoven staaf, object schuin verschoven: twee delen
+[cj-e2e] FOUT verschoven staaf, object schuin verschoven: Good fit
+[cj-e2e] VERSCHOVEN meshdata 30 mm langs Y: delen=0 passing=[] rood=[-1.0]
+[cj-e2e] FOUT verschoven staaf, meshdata 30 mm langs Y: twee delen
+[cj-e2e] FOUT verschoven staaf, meshdata 30 mm langs Y: Good fit
+[cj-e2e] VERSCHOVEN cilinder (0, 0, 0): delen=2 passing=['groen'] rood=[]
+[cj-e2e] OK   standaardcilinder op (0, 0, 0): twee delen en Good fit
+[cj-e2e] VERSCHOVEN cilinder (30, 0, 0): delen=0 passing=[] rood=[-1.0]
+[cj-e2e] FOUT standaardcilinder op (30, 0, 0): twee delen en Good fit
+[cj-e2e] VERSCHOVEN cilinder (17, -23, 40): delen=0 passing=[] rood=[-1.0]
+[cj-e2e] FOUT standaardcilinder op (17, -23, 40): twee delen en Good fit
+[cj-e2e] klaar, fouten: ['verschoven staaf, object 30 mm langs Y: twee delen', 'verschoven staaf, object 30 mm langs Y: Good fit', 'verschoven staaf, object schuin verschoven: twee delen', 'verschoven staaf, object schuin verschoven: Good fit', 'verschoven staaf, meshdata 30 mm langs Y: twee delen', 'verschoven staaf, meshdata 30 mm langs Y: Good fit', 'standaardcilinder op (30, 0, 0): twee delen en Good fit', 'standaardcilinder op (17, -23, 40): twee delen en Good fit']

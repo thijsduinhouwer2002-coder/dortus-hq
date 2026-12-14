@@ -19,6 +19,29 @@ AUTO_FACTOR = 0.6     # standaard kogelmaat: 60% van de smalste breedte op de sn
 AUTO_STAP_MM = 0.5
 AUTO_MIN_MM = 2.0
 AUTO_MAX_MM = 50.0    # gelijk aan het maximum van de instelling Diameter
+# 0.1.12: BVHTree.ray_cast mist soms een straal die precies over een rand van de mesh loopt (twee driehoeken, geen
+# van beide telt de treffer). Op de wereldoorsprong rekent Blender daar exact (coördinaten 0); een staaf 30 mm opzij
+# gaf door afronding een gemiste straal en dan rood "sticks out" (GEZIEN 14 dec, 4.2.23 en 5.3.0, e2e
+# toetsen_verschoven.py). Mist een straal, dan nog eens met de richting een fractie gedraaid (KANTEL_RAD, 0,1 en
+# 1 mrad: op 50 mm 0,005 en 0,05 mm verschil). Mist hij dan nog steeds, dan is er echt niets.
+KANTEL_RAD = (1e-4, 1e-3)
+
+
+def straal(bvh, oorsprong, richting):
+    """bvh.ray_cast, maar een straal die alleen langs een rand glipt telt toch: zie KANTEL_RAD."""
+    hit = bvh.ray_cast(oorsprong, richting)
+    if hit[0] is not None:
+        return hit
+    d = Vector(richting).normalized()
+    hulp = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))
+    e1 = d.cross(hulp).normalized()
+    e2 = d.cross(e1).normalized()
+    for k in KANTEL_RAD:
+        for e in (e1, e2, -e1, -e2):
+            nieuw = bvh.ray_cast(oorsprong, (d + e * k).normalized())
+            if nieuw[0] is not None:
+                return nieuw
+    return hit
 
 
 def smalste_breedte(bvh, frame, n=36):
@@ -32,7 +55,7 @@ def smalste_breedte(bvh, frame, n=36):
     for i in range(n):
         hoek = math.pi * i / n  # halve cirkel: elke richting telt met zijn tegenovergestelde
         d = (rot @ Vector((math.cos(hoek), math.sin(hoek), 0))).normalized()
-        voor, achter = bvh.ray_cast(o, d), bvh.ray_cast(o, -d)
+        voor, achter = straal(bvh, o, d), straal(bvh, o, -d)
         if voor[0] is None or achter[0] is None:
             return None
         kleinste = min(kleinste, voor[3] + achter[3])
@@ -48,7 +71,7 @@ def grootste_straal(bvh, frame, hoogtes, n=36):
         o = frame @ Vector((0, 0, z))
         for i in range(n):
             hoek = 2 * math.pi * i / n
-            hit = bvh.ray_cast(o, (rot @ Vector((math.cos(hoek), math.sin(hoek), 0))).normalized())
+            hit = straal(bvh, o, (rot @ Vector((math.cos(hoek), math.sin(hoek), 0))).normalized())
             if hit[0] is None:
                 return None
             grootste = max(grootste, hit[3])
@@ -127,7 +150,7 @@ def beoordeel(bvh, frame, maat, soort, eenheid_per_mm):
                 afstand = maat["naad_r"] - maat["s"] / 2  # tot de bolnaad: daar eindigt deel B
             else:
                 afstand = (o.z - maat["schuif"]) / -d.z  # tot het snijvlak: de bodem van deel B
-        hit = bvh.ray_cast(frame @ o, (rot @ d).normalized())
+        hit = straal(bvh, frame @ o, (rot @ d).normalized())
         if hit[0] is None:
             return "rood", -1.0, "the joint sticks out of the mesh"
         kleinste = min(kleinste, min(hit[3], afstand) - nodig)
@@ -171,7 +194,7 @@ def trechter_wand(bvh, frame, maat, n=48):
         for d in ring(n):
             p = Vector((d.x * x, d.y * x, z))
             normaal = Vector((d.x * math.cos(a), d.y * math.cos(a), math.sin(a)))
-            hit = bvh.ray_cast(frame @ p, (rot @ normaal).normalized())
+            hit = straal(bvh, frame @ p, (rot @ normaal).normalized())
             if hit[0] is None:
                 return -1.0
             kleinste = min(kleinste, hit[3])

@@ -25,6 +25,7 @@ import toetsen_melden  # noqa: E402
 import toetsen_schaal  # noqa: E402
 import toetsen_teksten  # noqa: E402
 import toetsen_uit_elkaar  # noqa: E402
+import toetsen_verschoven  # noqa: E402
 import toetsen_voorbeeld  # noqa: E402
 
 
@@ -135,6 +136,9 @@ def main():
     weg(lijst)
     for o in list(bpy.context.scene.objects):
         o.hide_set(True)
+
+    # 4a. 0.1.12: een staaf 30 mm naast de oorsprong gaf "Too thin" (gemiste straal over een rand).
+    toetsen_verschoven.alles()
 
     # 4b. Gat van een paar mm (Regisseur 2 dec): eerst stil een klont met "made", nu de goede maat of een nette fout.
     toetsen_gat.alles()

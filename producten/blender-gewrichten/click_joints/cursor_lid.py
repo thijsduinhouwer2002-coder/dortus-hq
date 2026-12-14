@@ -21,13 +21,15 @@ import math
 
 from mathutils import Vector
 
+from . import passing
+
 RAND_MM = 0.5     # dichter bij de huid dan dit: het punt telt als "op de huid"
 STAPPEN = 36      # richtingen in het schermvlak (elke 5 graden over 180)
 KIJK_MIN = 30.0   # zelfde grens als scharnier_vorm.scharnier_assen
 
 
 def _straal(bvh, oorsprong, richting):
-    hit = bvh.ray_cast(oorsprong, richting)
+    hit = passing.straal(bvh, oorsprong, richting)  # 0.1.12: ook een straal langs een rand telt
     return None if hit[0] is None else hit[3]
 
 
