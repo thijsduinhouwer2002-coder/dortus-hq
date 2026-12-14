@@ -126,3 +126,4 @@ Let op: de kleuren komen van de textuur van de avatar; een print is één kleur 
 - Blinde test ronde 4 (beeld r4, set ?r=5): **GESLAAGD**, Gemini gemiddeld plek 1,0 (twee keer eerste keus); Mistral deed niet mee (402). Daarmee is het moet-punt van de keurder weg: akkoord ja volgens zijn nakeuring 2, op de blik van Daan na.
 - Eerder nodig (nu alleen nog Daan): nakeuring van het beeld, uitslag blinde test ronde 3, en Daan of Lotte op het hoofdbeeld (gevraagd in `berichten/daan.md`).
 - 14 dec 17:35 hoofdchat: Printables GEPLAATST (1957720). Thangs en Cults3D volgen.
+- 14 dec 17:37 hoofdchat: STOP plaatsen: Jim printte de D-kit, kogels schouder en hoofd te strak, nek brak. G wacht op de reparatie (commercie/antwoorden/2026-12-14-jim-printfeedback.md).
