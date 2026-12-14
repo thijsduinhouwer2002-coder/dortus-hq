@@ -298,6 +298,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             if not ok_lid:
                 ruim_op(hulp)
                 bpy.data.meshes.remove(me_bron)
+                if lokaal:  # 14 dec (keuring A7): ook de kopie in het eigen frame weg
+                    bpy.data.meshes.remove(me_snij)
                 bron["cj_weigering"] = melding
                 meld(self, {"WARNING"}, melding)
                 return {"CANCELLED"}
@@ -319,6 +321,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 if i < laatste:
                     continue
                 bpy.data.meshes.remove(me_bron)
+                if lokaal:  # 14 dec (keuring A7): ook de kopie in het eigen frame weg
+                    bpy.data.meshes.remove(me_snij)
                 meld(self, {"ERROR"}, f"The cut failed ({e}); the mesh is unchanged.")
                 return {"CANCELLED"}
             finally:
@@ -332,6 +336,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 # 1.2.8 (issue 14, CI 4.2.23 op army_man): de Exact-boolean gaf een gesloten maar half gelukt
                 # scharnier, voet los in deel B en geen eindstop. Nooit zo'n deel afleveren: weigeren met reden.
                 bpy.data.meshes.remove(me_bron)
+                if lokaal:  # 14 dec (keuring A7): ook de kopie in het eigen frame weg
+                    bpy.data.meshes.remove(me_snij)
                 bron["cj_weigering"] = (f"The cut left a loose piece (part A {los[0]}, part B {los[1]} pieces); "
                                         "the mesh is unchanged")
                 meld(self, {"WARNING"}, bron["cj_weigering"] + ".")
@@ -340,6 +346,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 continue
             if i == laatste:
                 bpy.data.meshes.remove(me_bron)
+                if lokaal:  # 14 dec (keuring A7): ook de kopie in het eigen frame weg
+                    bpy.data.meshes.remove(me_snij)
                 meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                        f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
                 return {"CANCELLED"}
@@ -359,7 +367,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 return verlies.opnieuw(self, context)
         bpy.data.meshes.remove(me_bron)
         if eps:
-            frame = frame_i
+            # 14 dec (keuring A1): frame_i is met Exact een matrix in het eigen frame; hier het wereldframe met de schuif
+            frame = Matrix.Translation(Vector(lid) * (eps * u)) @ frame
             punt = Vector(punt) + Vector(lid) * (eps * u)
         draaipunt = frame @ Vector((0, -maat["e"], 0))
         gegevens = {"cj_bron": bron.name, "cj_soort": "SCHARNIER", "cj_speling_mm": inst.speling_mm,

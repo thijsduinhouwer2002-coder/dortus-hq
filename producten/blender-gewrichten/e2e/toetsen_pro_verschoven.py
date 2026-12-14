@@ -144,8 +144,39 @@ def toets_figuur(stap, eigen):
              f"oorsprong {basis} hier {uit}")
 
 
+def toets_poging2(stap, eigen):
+    """Keuring 2026-12-14-pro-exact-eigen-frame (A1): met Exact (4.2) snijdt scharnier.py in het eigen frame. Slaagt
+    pas poging 2 (snijvlak 0,013 mm langs het lid), dan moeten draaipunt en eindstop toch in de wereld kloppen: de
+    eerste vorm.snij geeft hier zogenaamd een RuntimeError. Alleen met Exact; Manifold heeft één poging."""
+    if sys.modules[eigen + ".gewricht"].solver_naam() != "EXACT":
+        return
+    sch = sys.modules[eigen + ".betaald.scharnier"]
+    echt, teller = sch.vorm.snij, [0]
+
+    def nep(*a, **k):
+        teller[0] += 1
+        if teller[0] == 1:
+            raise RuntimeError("toets: eerste poging faalt")
+        return echt(*a, **k)
+    for plek in ("oorsprong", "object"):
+        basis = _scharnier(stap, eigen, "staaf", plek)
+        p1 = Vector(bpy.data.objects["vlid_B"]["cj_scharnier_punt"]) if basis else None
+        sch.vorm.snij, teller[0] = nep, 0
+        try:
+            uit = _scharnier(stap, eigen, "staaf", plek)
+        finally:
+            sch.vorm.snij = echt
+        b = bpy.data.objects.get("vlid_B")
+        p2 = Vector(b["cj_scharnier_punt"]) if (uit and b) else None
+        ok = (p1 is not None and p2 is not None and teller[0] == 2 and abs((p2 - p1).length - 0.013) < 0.002
+              and abs(uit["stop"] - basis["stop"]) <= TOL_GRADEN)
+        stap(f"Place hinge staaf, {plek}, pas poging 2: draaipunt 0,013 mm verder en zelfde eindstop", ok,
+             f"snedes {teller[0]} punt {p1} -> {p2} stop {basis and basis['stop']} -> {uit and uit['stop']}")
+
+
 def toets(stap, eigen):
     toets_scharnier(stap, eigen)
+    toets_poging2(stap, eigen)
     toets_figuur(stap, eigen)
     _leeg()
 
