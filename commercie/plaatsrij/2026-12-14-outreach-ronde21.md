@@ -172,3 +172,4 @@ Zelfde vorm als de gekeurde ronde 14 tot 17: eerst iets echts over hun eigen wer
 
 ## Meten
 Per maker `utm_content=<handle>` in de productlink na een ja. Antwoorden en codes in `commercie/geplaatst.md`, één regel per gebeurtenis.
+- 14 dec 03:18 hoofdchat: mail 2 (yellowAMIKO) GEHOUDEN: formulier vraagt akkoord op hun voorwaarden; wacht op ja van Thijs. BOOTH nagekeken, schoon. Tekst blijft klaar.
