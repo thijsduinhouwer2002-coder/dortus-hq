@@ -20,6 +20,7 @@ H_WAND = float(os.environ.get("HELM_WAND", "3.0"))
 H_VOXEL2 = float(os.environ.get("HELM_VOXEL2", "0.75"))
 H_OPEN = float(os.environ.get("HELM_OPEN", "0.12"))
 H_VLAKKEN = int(os.environ.get("HELM_VLAKKEN", "120000"))
+H_GLAD = int(os.environ.get("HELM_GLAD", "0"))
 H_DRAAI = float(os.environ.get("HELM_DRAAI_Z", "0"))  # graden om z, als de voorkant niet naar -Y kijkt
 H_NAAM = "Helmet"
 H_BRON = "Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0 (Michael Pavlovic 2017; glTF Norbert Nopper)"
@@ -114,6 +115,11 @@ def _maak_hol(ob):
     m.use_quality_normals = True
     _pas_toe(ob, m)
     _remesh(ob, H_VOXEL2)
+    if H_GLAD > 0:  # voxelruis glad, de vorm blijft
+        g = ob.modifiers.new("glad", "SMOOTH")
+        g.factor, g.iterations = 0.5, H_GLAD
+        _pas_toe(ob, g)
+        _hlog(f"glad: {H_GLAD} keer")
     bm = bmesh.new()
     bm.from_mesh(ob.data)
     bm.verts.ensure_lookup_table()

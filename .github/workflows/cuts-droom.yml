@@ -22,13 +22,23 @@ env:
   BLENDER_USER_EXTENSIONS: /tmp/cc/extensions
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      soorten: ${{ steps.p.outputs.soorten }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "soorten=$(tr -d '\n ' < ontwerp/cuts-droom/bron/soorten.json)" >> "$GITHUB_OUTPUT"
+
   beeld:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        soort: [held, bed, blokje, paneel]
+        soort: ${{ fromJSON(needs.plan.outputs.soorten) }}
     steps:
       - uses: actions/checkout@v4
       - name: Blender 5.3.0, Click Cuts-zip en de helm
@@ -62,10 +72,11 @@ jobs:
             held)
               timeout 3000 $BL -b --factory-startup --python $HELMB_BRON/hb_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/uit/held.png /tmp/uit/held.json 64 100 > /tmp/log.txt 2>&1 ;;
             bed)
-              timeout 3000 $BL -b --factory-startup --python ontwerp/cuts-galerij/bron/bed.py -- $HELMB_BRON/hb_helm.py /tmp/click_cuts.zip /tmp/helm /tmp/uit/bed.png /tmp/uit/bed.json 64 100 > /tmp/log.txt 2>&1 ;;
+              timeout 3000 $BL -b --factory-startup --python $HELMB_BRON/bed_helm.py -- $HELMB_BRON/hb_helm.py /tmp/click_cuts.zip /tmp/helm /tmp/uit/bed.png /tmp/uit/bed.json 64 100 > /tmp/log.txt 2>&1 ;;
             blokje)
               timeout 2000 $BL -b --factory-startup --python $HELMB_BRON/splits_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/hb > /tmp/log.txt 2>&1
-              timeout 2000 $BL -b /tmp/hb/helm.blend --python ontwerp/cuts-helm/bron/render.py -- /tmp/hb >> /tmp/log.txt 2>&1
+              timeout 2000 $BL -b /tmp/hb/helm.blend --python-expr "import bpy; bpy.ops.extensions.package_install_files(filepath='/tmp/click_cuts.zip', repo='user_default', enable_on_install=True)" \
+                --python ontwerp/cuts-helm/bron/render.py -- /tmp/hb >> /tmp/log.txt 2>&1
               cp /tmp/hb/*.png /tmp/hb/*.json /tmp/uit/ 2>/dev/null ;;
             paneel)
               $BL -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')" > /dev/null 2>&1

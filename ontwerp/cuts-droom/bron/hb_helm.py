@@ -55,6 +55,10 @@ def main():
     vol = bouwvolume(links)
     studio(h * float(os.environ.get("HB_STUDIO", "1.0")))
     s = bpy.context.scene
+    licht = float(os.environ.get("HB_LICHT", "1.0"))
+    for o in s.objects:
+        if o.type == "LIGHT":
+            o.data.energy *= licht
     s.render.engine = "CYCLES"
     s.cycles.device = "CPU"
     s.cycles.samples = SAMPLES
