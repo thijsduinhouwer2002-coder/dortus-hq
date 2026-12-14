@@ -1,0 +1,512 @@
+# gemaakt: 2026-12-14T17:21:40Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 49342467122 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49342467122
+# commit: 5935a1a8 tak main gestart door push
+# mislukte stappen: e2e (5.2.3): Test zonder scherm (gewricht, speling, passing, gesloten, STL); e2e (5.2.3): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (5.2.3): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); e2e (5.3.0): Test zonder scherm (gewricht, speling, passing, gesloten, STL); e2e (5.3.0): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (5.3.0): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); e2e (4.2.23): Test zonder scherm (gewricht, speling, passing, gesloten, STL); e2e (4.2.23): Schermafbeeldingen met de echte interface; e2e (4.2.23): Direct-zip (gratis met Pro-knoppen op slot, niet voor extensions.blender.org); e2e (4.2.23): Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan); e2e (4.2.23): Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik); e2e (4.2.23): Schermafbeelding echte mensfiguur (Pro 1.1, plaatje 19, eindbeeld voor Daan); e2e (4.2.23): Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan); beeldbericht: Beeldbericht aan Bram (alleen bij een groot of leeg plaatje dat nog niet gemeld is)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.2.3) / Test zonder scherm (gewricht, speling, passing, gesloten, STL) (laatste 200 van 720 regels) =====
+[cj-e2e] OK   BOOG staaf richting 135: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 135: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 135: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 135: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG staaf richting 135: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 180: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 180: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 180: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 180: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 180: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 180: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG staaf richting 180: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 225: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 225: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 225: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 225: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 225: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 225: boog en getal in het buigvlak (0.00e+00)
+[cj-e2e] OK   BOOG staaf richting 225: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 270: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 270: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 270: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 270: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 270: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 270: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG staaf richting 270: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 315: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 315: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 315: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 315: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 315: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 315: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG staaf richting 315: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf: gesloten lijn heeft 48 punten
+[cj-e2e] OK   BOOG staaf: gesloten lijn door de grenzen, lineair ertussen (afwijkend: [])
+[cj-e2e] OK   BOOG staaf: gelijk bereik, elk getal is Bends ±25
+[cj-e2e] OK   BOOG pose 25 (grens 25.00): wit, niet voorbij
+[cj-e2e] OK   BOOG pose 25.5: voorbij de boog van 25 graden, tekst '+1° past limit'
+[cj-e2e] OK   BOOG pose 30: voorbij, tekst '+5° past limit'
+[cj-e2e] OK   BOOG pose 30: rood vlak van 25.00 tot 30.00 graden
+[cj-e2e] OK   BOOG pose 30: pose-lijn op 30.00 graden, langer dan de boog
+[cj-e2e] OK   BOOG ongelijk richting 0: getal 15 gelijk aan eigen som 15 en paneel 15
+[cj-e2e] OK   BOOG ongelijk richting 0: tekst 15°
+[cj-e2e] OK   BOOG ongelijk richting 0: boog eindigt op 15.000 graden (getal 15)
+[cj-e2e] OK   BOOG ongelijk richting 0: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 0: streepjes [0, 5, 10, 15]
+[cj-e2e] OK   BOOG ongelijk richting 0: boog en getal in het buigvlak (1.85e-15)
+[cj-e2e] OK   BOOG ongelijk richting 0: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 45: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 45: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 45: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 45: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 45: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 45: boog en getal in het buigvlak (0.00e+00)
+[cj-e2e] OK   BOOG ongelijk richting 45: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 90: getal 21 gelijk aan eigen som 21 en paneel 21
+[cj-e2e] OK   BOOG ongelijk richting 90: tekst 21°
+[cj-e2e] OK   BOOG ongelijk richting 90: boog eindigt op 21.000 graden (getal 21)
+[cj-e2e] OK   BOOG ongelijk richting 90: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 90: streepjes [0, 5, 10, 15, 20]
+[cj-e2e] OK   BOOG ongelijk richting 90: boog en getal in het buigvlak (1.79e-15)
+[cj-e2e] OK   BOOG ongelijk richting 90: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 135: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 135: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 135: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 135: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 135: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 135: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG ongelijk richting 135: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 180: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 180: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 180: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 180: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 180: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 180: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG ongelijk richting 180: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 225: getal 10 gelijk aan eigen som 10 en paneel 10
+[cj-e2e] OK   BOOG ongelijk richting 225: tekst 10°
+[cj-e2e] OK   BOOG ongelijk richting 225: boog eindigt op 10.000 graden (getal 10)
+[cj-e2e] OK   BOOG ongelijk richting 225: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 225: streepjes [0, 5, 10]
+[cj-e2e] OK   BOOG ongelijk richting 225: boog en getal in het buigvlak (0.00e+00)
+[cj-e2e] OK   BOOG ongelijk richting 225: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 270: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 270: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 270: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 270: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 270: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 270: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG ongelijk richting 270: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 315: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 315: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 315: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 315: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 315: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 315: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG ongelijk richting 315: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk: gesloten lijn heeft 48 punten
+[cj-e2e] OK   BOOG ongelijk: gesloten lijn door de grenzen, lineair ertussen (afwijkend: [])
+[cj-e2e] BOOG ongelijk: bereik [15.4, 26.0, 21.8, 26.0, 26.0, 10.1, 26.0, 26.0], getallen [15, 25, 21, 25, 25, 10, 25, 25], paneel Bends ±10
+[cj-e2e] OK   BOOG ongelijk: getallen verschillen ([10, 15, 21, 25])
+[cj-e2e] OK   BOOG ongelijk: paneel Bends is de kleinste boog
+[cj-e2e] OK   BOOG rood: geen boog
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 3 mm past the cursor, along the axis. The whole mesh is only 40 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm).
+[cj-e2e] TIJD arm dunne plek: 0.18s solver=- driehoeken_bron=261120 uitslag={'FINISHED'}
+[cj-e2e] DUN: delen=0 rode_gewrichten=['arm_joint_too_thin'] wand=[-1.229]
+[cj-e2e] OK   dunne plek: cj_passing == rood
+[cj-e2e] KLEUR dunne plek: arm_joint_too_thin passing=rood materialen=['Click Joints Too thin'] diffuse=[(1.0, 0.074, 0.074, 1.0)]
+[cj-e2e] OK   dunne plek: arm_joint_too_thin materiaal in passingkleur rood
+[cj-e2e] OK   dunne plek: niet gesneden
+[cj-e2e] OK   dunne plek: origineel heel en zichtbaar (foute_randen=0)
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 3 mm past the cursor, along the axis. The whole mesh is only 40 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm).
+[cj-e2e] TIJD staaf 3.1: 0.03s solver=- driehoeken_bron=508 uitslag={'FINISHED'}
+[cj-e2e] WAND staaf straal 3.1: passing=rood wand=0.178mm delen=0
+[cj-e2e] OK   staaf 3.1: passing rood
+[cj-e2e] OK   staaf 3.1: niet gesneden, origineel zichtbaar
+Info: Joint placed. Tight: wall 0.85 mm (aim for 1.5 mm or more). 0.175 s. Ball centre 3 mm past the cursor, along the axis.
+[cj-e2e] OK   staaf 3.8: na plaatsen niets geselecteerd
+[cj-e2e] OK   staaf 3.8: Manifold onder 5 s (0.24s)
+[cj-e2e] TIJD staaf 3.8: 0.24s solver=MANIFOLD driehoeken_bron=508 uitslag={'FINISHED'}
+[cj-e2e] WAND staaf straal 3.8: passing=oranje wand=0.846mm delen=2
+[cj-e2e] OK   staaf 3.8: passing oranje
+[cj-e2e] OK   staaf 3.8: precies twee delen (gevonden 2)
+[cj-e2e] staaf 3.8: deel staaf_3.8_A foute_randen=0 volume=970.42mm3 passing=oranje wand=0.846mm
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A gesloten
+[cj-e2e] RING staaf 3.8: staaf_3.8_A vak=1 Click Joints Tight met_passing=2548/2549 (100.0%) ring=1024/1024 kogel_of_kom=2008/2008 oppervlak_met_passing=93.4% addon_deel=0.9996
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A passingmateriaal in kleur oranje
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A kogel of kom in passingkleur
+[cj-e2e] staaf 3.8: deel staaf_3.8_B foute_randen=0 volume=775.17mm3 passing=oranje wand=0.846mm
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B gesloten
+[cj-e2e] RING staaf 3.8: staaf_3.8_B vak=1 Click Joints Tight met_passing=2140/2141 (100.0%) ring=648/648 kogel_of_kom=1640/1640 oppervlak_met_passing=92.7% addon_deel=0.9995
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B passingmateriaal in kleur oranje
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B kogel of kom in passingkleur
+[cj-e2e] POP: driehoeken=6774 foute_randen=0 volume=3009.9
+Info: Joint placed. Tight: wall 0.89 mm (aim for 1.5 mm or more). 0.219 s. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] OK   pop arm: na plaatsen niets geselecteerd
+[cj-e2e] OK   pop arm: Manifold onder 5 s (0.28s)
+[cj-e2e] TIJD pop arm: 0.28s solver=MANIFOLD driehoeken_bron=6774 uitslag={'FINISHED'}
+[cj-e2e] OK   pop: precies twee delen (gevonden 2)
+[cj-e2e] pop: deel pop_A foute_randen=0 volume=2879.24mm3 passing=oranje wand=0.888mm
+[cj-e2e] OK   pop: pop_A gesloten
+[cj-e2e] RING pop: pop_A vak=1 Click Joints Tight met_passing=2448/5317 (46.0%) ring=2072/2072 kogel_of_kom=2004/2004 oppervlak_met_passing=6.4% addon_deel=0.4604
+[cj-e2e] OK   pop: pop_A passingmateriaal in kleur oranje
+[cj-e2e] OK   pop: pop_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   pop: pop_A kogel of kom in passingkleur
+[cj-e2e] pop: deel pop_B foute_randen=0 volume=110.46mm3 passing=oranje wand=0.888mm
+[cj-e2e] OK   pop: pop_B gesloten
+[cj-e2e] RING pop: pop_B vak=1 Click Joints Tight met_passing=2252/2301 (97.9%) ring=1752/1752 kogel_of_kom=1772/1772 oppervlak_met_passing=71.0% addon_deel=0.9787
+[cj-e2e] OK   pop: pop_B passingmateriaal in kleur oranje
+[cj-e2e] OK   pop: pop_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   pop: pop_B kogel of kom in passingkleur
+Traceback (most recent call last):
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 285, in execute
+    return self._plaats(context, stap)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 396, in _plaats
+    deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 141, in snij
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
+                           ^^^
+NameError: name 'tan' is not defined
+Traceback (most recent call last):
+00:41.321  bpy.rna          | ERROR Python script error in CLICK_JOINTS_OT_plaats.execute
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/test_achtergrond.py", line 165, in <module>
+Error: Python: Traceback (most recent call last):
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 285, in execute
+    return self._plaats(context, stap)
+    main()
+    ~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/test_achtergrond.py", line 108, in main
+    lijst = plaats("pop pen", pop, (-11, 0, 3), (-1, 0, 0), kogel=2.0, soort="PEN")
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/hulp.py", line 160, in plaats
+    uitslag = bpy.ops.click_joints.plaats()
+RuntimeError: Error: Python: Traceback (most recent call last):
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 285, in execute
+    return self._plaats(context, stap)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 396, in _plaats
+    deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 141, in snij
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
+                           ^^^
+NameError: name 'tan' is not defined
+Location: /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/hulp.py:160
+
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 396, in _plaats
+    deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.2/extensions/user_default/click_joints/gewricht.py", line 141, in snij
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
+                           ^^^
+NameError: name 'tan' is not defined
+Location: /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/hulp.py:160
+[cj-e2e] klaar, fouten: ['BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'uitzondering']
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik) (laatste 50 van 50 regels) =====
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+mkdir -p "e2e/screenshots/5.2.3"
+/tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_a.blend')"
+timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender --gpu-backend opengl /tmp/start_a.blend --python e2e/scherm_rig_armen.py -- "$PWD/e2e/screenshots/5.2.3" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/armen_s.log || true
+grep -q "ARMEN BEELD OK" /tmp/armen_s.log || { echo "FOUT: plaatje 17 hele figuur"; exit 1; }
+for f in 17-figuur-heel-x.png 17-figuur-heel-paneel.png; do [ -s "e2e/screenshots/5.2.3/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.24
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_armen_s
+  BLENDER_USER_CONFIG: /tmp/cj_armen_s/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_armen_s/extensions
+##[endgroup]
+00:00.297  blend            | Writing user preferences: "/tmp/cj_armen_s/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start_a.blend"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.413  blend            | Read blend: "/tmp/start_a.blend"
+[cj-scherm] Blender 5.2.3 LTS, betaalde zip /tmp/click_joints_betaald.zip
+Warning: 6 joints · 1 rig · 1 mirror · 4 preset. Skipped: Left shoulder (the neck of the ball would be thinner than 3 mm and could break when printed, place it by hand); Right shoulder (the neck of the ball would be thinner than 3 mm and could break when printed, place it by hand)
+[cj-scherm] ARMEN knop {'FINISHED'} regels=['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left hip · Ball · ±8° · preset', 'Right hip · Ball · ±30° · preset'] samenvatting=6 joints · 1 rig · 1 mirror · 4 preset
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Animation (poging 3)
+[cj-scherm] actief tabblad: Click Joints (poging 4)
+[cj-scherm] actief tabblad: Click Joints (poging 4)
+[cj-scherm] X-scherm /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/17-figuur-heel-x.png True 
+[cj-scherm] ARMEN KOGELS FOUT kogels=[('Left hip', '±8°', (894.618896484375, 459.5262756347656)), ('Right hip', '±30°', (666.248046875, 454.1820373535156))] kleinste_gat_px=45.1 stap3_passing=groen fout=None
+[cj-scherm] ARMEN BEELD FOUT samenvatting=6 joints · 1 rig · 1 mirror · 4 preset bogen=[('Left knee', '135°', 37.0), ('Left elbow', '140°', 50.4), ('Right knee', '135°', 37.0), ('Right elbow', '140°', 50.4)] koppen=1 actief=held left shin zichtbaar=True groen=True getal=True from_rig=True uitsnede=True fout=None
+00:32.216  blend            | Saved session recovery to "/tmp/quit.blend"
+00:32.217  blend            | Writing user preferences: "/tmp/cj_armen_s/config/userpref.blend" 
+00:32.218  reports          | Preferences saved
+
+Blender quit
+FOUT: plaatje 17 hele figuur
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan) (laatste 47 van 47 regels) =====
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+mkdir -p "e2e/screenshots/5.2.3"
+timeout 400 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+  /tmp/blender/blender -b --factory-startup --python e2e/scherm_testkaart.py -- "$PWD/e2e/screenshots/5.2.3" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/kaart_s.log || true
+grep -q "KAART BEELD OK" /tmp/kaart_s.log || { echo "FOUT: plaatje 20 fit test strip"; exit 1; }
+for f in 20-testkaart.png 20d-testkaart-getal.png 20h-testkaart-scharnier.png; do [ -s "e2e/screenshots/5.2.3/$f" ] || { echo "FOUT: $f ontbreekt"; exit 1; }; done
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.24
+  LIBGL_ALWAYS_SOFTWARE: 1
+  BLENDER_USER_RESOURCES: /tmp/cj_kaart_s
+  BLENDER_USER_CONFIG: /tmp/cj_kaart_s/config
+  BLENDER_USER_EXTENSIONS: /tmp/cj_kaart_s/extensions
+##[endgroup]
+STATUS Installed "click_joints"
+[cj-kaart-scherm] Blender 5.2.3 LTS
+Info: Joint placed. Good fit. 0.175 s. Ball centre 8 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 0.172 s. Ball centre 8 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 0.175 s. Ball centre 8 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 0.174 s. Ball centre 8 mm past the cursor, along the axis.
+Info: Joint placed. Good fit. 0.173 s. Ball centre 8 mm past the cursor, along the axis.
+Warning: Print all five. Use the clearance of the one that turns without wobble. No number on: 0.10, 0.15, 0.20, 0.25, 0.30 mm.
+Info: Hinge placed. Bends 0° to 115°. 0.209 s.
+Info: Hinge placed. Bends 0° to 115°. 0.204 s.
+Info: Hinge placed. Bends 0° to 115°. 0.203 s.
+Info: Hinge placed. Bends 0° to 115°. 0.2 s.
+Info: Hinge placed. Bends 0° to 115°. 0.216 s.
+Info: Print all five. Use the clearance of the one that turns without wobble.
+[cj-kaart-scherm] knoppen: [{'FINISHED'}, {'FINISHED'}]
+[cj-kaart-scherm] Fit test: 10 delen, getallen []
+[cj-kaart-scherm] Fit test.001: 10 delen, getallen ['0.10', '0.15', '0.20', '0.25', '0.30']
+[cj-kaart-scherm] midden (127.5, 0.0, 41.3) maat (275.0, 20.0, 82.6)
+[cj-kaart-scherm] camera afstand 461.6 x 0.055..0.942 y 0.297..0.715
+00:06.253  render           | Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/20-testkaart.png'
+[cj-kaart-scherm] render /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/20-testkaart.png True
+00:08.537  render           | Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/20d-testkaart-getal.png'
+[cj-kaart-scherm] render /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/20d-testkaart-getal.png True
+[cj-kaart-scherm] camera afstand 373.8 x 0.32..0.704 y 0.122..0.875
+00:09.694  render           | Saved: '/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/20h-testkaart-scharnier.png'
+[cj-kaart-scherm] render /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/screenshots/5.2.3/20h-testkaart-scharnier.png True
+[cj-kaart-scherm] KAART BEELD FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+FOUT: plaatje 20 fit test strip
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Test zonder scherm (gewricht, speling, passing, gesloten, STL) (laatste 200 van 720 regels) =====
+[cj-e2e] OK   BOOG staaf richting 135: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 135: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 135: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 135: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG staaf richting 135: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 180: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 180: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 180: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 180: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 180: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 180: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG staaf richting 180: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 225: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 225: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 225: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 225: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 225: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 225: boog en getal in het buigvlak (0.00e+00)
+[cj-e2e] OK   BOOG staaf richting 225: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 270: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 270: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 270: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 270: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 270: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 270: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG staaf richting 270: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf richting 315: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG staaf richting 315: tekst 25°
+[cj-e2e] OK   BOOG staaf richting 315: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG staaf richting 315: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG staaf richting 315: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG staaf richting 315: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG staaf richting 315: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG staaf: gesloten lijn heeft 48 punten
+[cj-e2e] OK   BOOG staaf: gesloten lijn door de grenzen, lineair ertussen (afwijkend: [])
+[cj-e2e] OK   BOOG staaf: gelijk bereik, elk getal is Bends ±25
+[cj-e2e] OK   BOOG pose 25 (grens 25.00): wit, niet voorbij
+[cj-e2e] OK   BOOG pose 25.5: voorbij de boog van 25 graden, tekst '+1° past limit'
+[cj-e2e] OK   BOOG pose 30: voorbij, tekst '+5° past limit'
+[cj-e2e] OK   BOOG pose 30: rood vlak van 25.00 tot 30.00 graden
+[cj-e2e] OK   BOOG pose 30: pose-lijn op 30.00 graden, langer dan de boog
+[cj-e2e] OK   BOOG ongelijk richting 0: getal 15 gelijk aan eigen som 15 en paneel 15
+[cj-e2e] OK   BOOG ongelijk richting 0: tekst 15°
+[cj-e2e] OK   BOOG ongelijk richting 0: boog eindigt op 15.000 graden (getal 15)
+[cj-e2e] OK   BOOG ongelijk richting 0: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 0: streepjes [0, 5, 10, 15]
+[cj-e2e] OK   BOOG ongelijk richting 0: boog en getal in het buigvlak (1.85e-15)
+[cj-e2e] OK   BOOG ongelijk richting 0: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 45: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 45: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 45: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 45: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 45: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 45: boog en getal in het buigvlak (0.00e+00)
+[cj-e2e] OK   BOOG ongelijk richting 45: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 90: getal 21 gelijk aan eigen som 21 en paneel 21
+[cj-e2e] OK   BOOG ongelijk richting 90: tekst 21°
+[cj-e2e] OK   BOOG ongelijk richting 90: boog eindigt op 21.000 graden (getal 21)
+[cj-e2e] OK   BOOG ongelijk richting 90: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 90: streepjes [0, 5, 10, 15, 20]
+[cj-e2e] OK   BOOG ongelijk richting 90: boog en getal in het buigvlak (1.79e-15)
+[cj-e2e] OK   BOOG ongelijk richting 90: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 135: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 135: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 135: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 135: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 135: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 135: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG ongelijk richting 135: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 180: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 180: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 180: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 180: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 180: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 180: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG ongelijk richting 180: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 225: getal 10 gelijk aan eigen som 10 en paneel 10
+[cj-e2e] OK   BOOG ongelijk richting 225: tekst 10°
+[cj-e2e] OK   BOOG ongelijk richting 225: boog eindigt op 10.000 graden (getal 10)
+[cj-e2e] OK   BOOG ongelijk richting 225: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 225: streepjes [0, 5, 10]
+[cj-e2e] OK   BOOG ongelijk richting 225: boog en getal in het buigvlak (0.00e+00)
+[cj-e2e] OK   BOOG ongelijk richting 225: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 270: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 270: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 270: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 270: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 270: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 270: boog en getal in het buigvlak (1.74e-15)
+[cj-e2e] OK   BOOG ongelijk richting 270: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk richting 315: getal 25 gelijk aan eigen som 25 en paneel 25
+[cj-e2e] OK   BOOG ongelijk richting 315: tekst 25°
+[cj-e2e] OK   BOOG ongelijk richting 315: boog eindigt op 25.000 graden (getal 25)
+[cj-e2e] OK   BOOG ongelijk richting 315: boog op straal 4r (afwijking 1.30e-06)
+[cj-e2e] OK   BOOG ongelijk richting 315: streepjes [0, 5, 10, 15, 20, 25]
+[cj-e2e] OK   BOOG ongelijk richting 315: boog en getal in het buigvlak (2.46e-15)
+[cj-e2e] OK   BOOG ongelijk richting 315: geen pose, geen pose-lijn
+[cj-e2e] OK   BOOG ongelijk: gesloten lijn heeft 48 punten
+[cj-e2e] OK   BOOG ongelijk: gesloten lijn door de grenzen, lineair ertussen (afwijkend: [])
+[cj-e2e] BOOG ongelijk: bereik [15.4, 26.0, 21.8, 26.0, 26.0, 10.1, 26.0, 26.0], getallen [15, 25, 21, 25, 25, 10, 25, 25], paneel Bends ±10
+[cj-e2e] OK   BOOG ongelijk: getallen verschillen ([10, 15, 21, 25])
+[cj-e2e] OK   BOOG ongelijk: paneel Bends is de kleinste boog
+[cj-e2e] OK   BOOG rood: geen boog
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 3 mm past the cursor, along the axis. The whole mesh is only 40 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm).
+[cj-e2e] TIJD arm dunne plek: 0.24s solver=- driehoeken_bron=261120 uitslag={'FINISHED'}
+[cj-e2e] DUN: delen=0 rode_gewrichten=['arm_joint_too_thin'] wand=[-1.229]
+[cj-e2e] OK   dunne plek: cj_passing == rood
+[cj-e2e] KLEUR dunne plek: arm_joint_too_thin passing=rood materialen=['Click Joints Too thin'] diffuse=[(1.0, 0.074, 0.074, 1.0)]
+[cj-e2e] OK   dunne plek: arm_joint_too_thin materiaal in passingkleur rood
+[cj-e2e] OK   dunne plek: niet gesneden
+[cj-e2e] OK   dunne plek: origineel heel en zichtbaar (foute_randen=0)
+Warning: Too thin here for a ball joint. Try a thicker spot. Ball centre 3 mm past the cursor, along the axis. The whole mesh is only 40 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm).
+[cj-e2e] TIJD staaf 3.1: 0.05s solver=- driehoeken_bron=508 uitslag={'FINISHED'}
+[cj-e2e] WAND staaf straal 3.1: passing=rood wand=0.178mm delen=0
+[cj-e2e] OK   staaf 3.1: passing rood
+[cj-e2e] OK   staaf 3.1: niet gesneden, origineel zichtbaar
+Info: Joint placed. Tight: wall 0.85 mm (aim for 1.5 mm or more). 0.257 s. Ball centre 3 mm past the cursor, along the axis.
+[cj-e2e] OK   staaf 3.8: na plaatsen niets geselecteerd
+[cj-e2e] OK   staaf 3.8: Manifold onder 5 s (0.35s)
+[cj-e2e] TIJD staaf 3.8: 0.35s solver=MANIFOLD driehoeken_bron=508 uitslag={'FINISHED'}
+[cj-e2e] WAND staaf straal 3.8: passing=oranje wand=0.846mm delen=2
+[cj-e2e] OK   staaf 3.8: passing oranje
+[cj-e2e] OK   staaf 3.8: precies twee delen (gevonden 2)
+[cj-e2e] staaf 3.8: deel staaf_3.8_A foute_randen=0 volume=970.42mm3 passing=oranje wand=0.846mm
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A gesloten
+[cj-e2e] RING staaf 3.8: staaf_3.8_A vak=1 Click Joints Tight met_passing=2548/2549 (100.0%) ring=1024/1024 kogel_of_kom=2008/2008 oppervlak_met_passing=93.4% addon_deel=0.9996
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A passingmateriaal in kleur oranje
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   staaf 3.8: staaf_3.8_A kogel of kom in passingkleur
+[cj-e2e] staaf 3.8: deel staaf_3.8_B foute_randen=0 volume=775.17mm3 passing=oranje wand=0.846mm
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B gesloten
+[cj-e2e] RING staaf 3.8: staaf_3.8_B vak=1 Click Joints Tight met_passing=2140/2141 (100.0%) ring=648/648 kogel_of_kom=1640/1640 oppervlak_met_passing=92.7% addon_deel=0.9995
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B passingmateriaal in kleur oranje
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   staaf 3.8: staaf_3.8_B kogel of kom in passingkleur
+[cj-e2e] POP: driehoeken=6774 foute_randen=0 volume=3009.9
+Info: Joint placed. Tight: wall 0.89 mm (aim for 1.5 mm or more). 0.317 s. Ball centre 2 mm past the cursor, along the axis.
+[cj-e2e] OK   pop arm: na plaatsen niets geselecteerd
+[cj-e2e] OK   pop arm: Manifold onder 5 s (0.40s)
+[cj-e2e] TIJD pop arm: 0.40s solver=MANIFOLD driehoeken_bron=6774 uitslag={'FINISHED'}
+[cj-e2e] OK   pop: precies twee delen (gevonden 2)
+[cj-e2e] pop: deel pop_A foute_randen=0 volume=2879.24mm3 passing=oranje wand=0.888mm
+[cj-e2e] OK   pop: pop_A gesloten
+[cj-e2e] RING pop: pop_A vak=1 Click Joints Tight met_passing=2448/5317 (46.0%) ring=2072/2072 kogel_of_kom=2004/2004 oppervlak_met_passing=6.4% addon_deel=0.4604
+[cj-e2e] OK   pop: pop_A passingmateriaal in kleur oranje
+[cj-e2e] OK   pop: pop_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   pop: pop_A kogel of kom in passingkleur
+[cj-e2e] pop: deel pop_B foute_randen=0 volume=110.46mm3 passing=oranje wand=0.888mm
+[cj-e2e] OK   pop: pop_B gesloten
+[cj-e2e] RING pop: pop_B vak=1 Click Joints Tight met_passing=2252/2301 (97.9%) ring=1752/1752 kogel_of_kom=1772/1772 oppervlak_met_passing=71.0% addon_deel=0.9787
+Traceback (most recent call last):
+[cj-e2e] OK   pop: pop_B passingmateriaal in kleur oranje
+[cj-e2e] OK   pop: pop_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   pop: pop_B kogel of kom in passingkleur
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 285, in execute
+    return self._plaats(context, stap)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 396, in _plaats
+    deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 141, in snij
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
+                           ^^^
+NameError: name 'tan' is not defined
+01:02.624  bpy.rna          | ERROR Python script error in CLICK_JOINTS_OT_plaats.execute
+Traceback (most recent call last):
+Error: Python: Traceback (most recent call last):
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 285, in execute
+    return self._plaats(context, stap)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 396, in _plaats
+    deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 141, in snij
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/test_achtergrond.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/test_achtergrond.py", line 108, in main
+    lijst = plaats("pop pen", pop, (-11, 0, 3), (-1, 0, 0), kogel=2.0, soort="PEN")
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/hulp.py", line 160, in plaats
+    uitslag = bpy.ops.click_joints.plaats()
+RuntimeError: Error: Python: Traceback (most recent call last):
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 285, in execute
+    return self._plaats(context, stap)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 396, in _plaats
+    deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/5.3/extensions/user_default/click_joints/gewricht.py", line 141, in snij
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
+                           ^^^
+NameError: name 'tan' is not defined
+Location: /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/hulp.py:160
+
+                           ^^^
+NameError: name 'tan' is not defined
+Location: /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/hulp.py:160
+[cj-e2e] klaar, fouten: ['BUIG staaf richting 0: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 45: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 90: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 135: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 180: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 225: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 270: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'BUIG staaf richting 315: 26.0 tussen rekensom - 1,0 en rekensom + 0,1 (25.50)', 'uitzondering']
+##[error]Process completed with exit code 1.
