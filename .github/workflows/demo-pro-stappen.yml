@@ -1,0 +1,82 @@
+name: "Demo Pro: Quick Start-beelden stap 1 tot 3 (demo-pro, CJ_STAPPEN)"
+
+# 14 dec 2026, opdracht hoofdchat: beelden voor Quick Start stap 1 (Install from Disk), 2 (Fit test: ball) en 3 (VRoid
+# net na de import, Rig found) uit dezelfde echte Blender 5.3.0 met Pro 1.2.25 als de demo (demo.py met CJ_STAPPEN=1).
+# Release demo-pro-stappen: alleen png's en controles, nooit de Pro-zip. Niets geplaatst.
+on:
+  push:
+    branches: [main]
+    paths: ["commercie/filmpjes/demo-pro/stappen.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  MAP: commercie/filmpjes/demo-pro
+  OPN: /tmp/opname
+  VROID: /home/maker/Documents/VRoid
+  AVATAR_ZIP: https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Systeempakketten (apt-snel)
+        uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip ffmpeg tesseract-ocr x11-xserver-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python-pakketten
+        run: |
+          python3 -m pip install --target /tmp/pylib mss==9.0.2 python-xlib
+          python3 -m pip install -q numpy pillow
+      - name: Blender 5.3.0, Pro-zip 1.2.25 en de avatar
+        run: |
+          V="5.3.0"; KORT="5.3"; B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 4566f2f6f 1.2.25 /tmp/pro.zip 7f60b5b9823b646ada715caff9a89da8318488308c6890a40a07c38c18d39997 | tee /tmp/pro-zip.txt
+          grep -q "GELIJK" /tmp/pro-zip.txt || { echo "FOUT: Pro-zip niet gelijk"; exit 1; }
+          sudo mkdir -p "$VROID" && sudo chown -R "$(id -u):$(id -g)" /home/maker
+          mkdir -p /tmp/avz && curl -fsSL --retry 3 -o /tmp/avz/a.zip "$AVATAR_ZIP" && unzip -o -q /tmp/avz/a.zip -d /tmp/avz
+          VRM=$(find /tmp/avz -iname '*.vrm' | head -1); [ -n "$VRM" ] || { echo "FOUT: geen .vrm in de zip"; exit 1; }
+          cp "$VRM" "$VROID/AvatarSample_D.glb"
+          /tmp/blender/blender -b --factory-startup --python-expr "import bpy; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; bpy.ops.wm.save_as_mainfile(filepath='$VROID/avatar.blend')"
+      - name: Beelden maken (CJ_STAPPEN=1)
+        env:
+          CJ_PYLIB: /tmp/pylib
+          CJ_STAPPEN: "1"
+          CJ_TIMEOUT: "1500"
+        run: |
+          mkdir -p /tmp/klaar
+          bash $MAP/neem_op.sh $OPN /tmp/pro.zip || true
+          grep -E "KORT|Traceback|Error|KLAAR" $OPN.log | tail -40 || true
+          cp $OPN.log /tmp/klaar/opname.log
+          cp $OPN/film.json $OPN/muis.txt /tmp/klaar/ || true
+          for f in $OPN/*.ppm; do ffmpeg -v error -y -i "$f" /tmp/klaar/$(basename "$f" .ppm).png; done
+          ls -la /tmp/klaar
+          python3 -c "import json,sys; f=json.load(open('/tmp/klaar/film.json')); print(f['vangnet'], f['metingen']); sys.exit(1 if f['vangnet'] else 0)"
+      - name: In de release zetten (alleen film, beelden en controles, nooit de Pro-zip)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/klaar 2>/dev/null || exit 1
+          TAG=demo-pro-stappen
+          echo "Demo Click Joints Pro 1.2.25 (demo-pro, 14 dec 2026): echte Blender 5.3.0-opname op AvatarSample_D (CC0). Niets geplaatst; wacht op oordeel Thijs." > /tmp/notes.md
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Demo Click Joints Pro: Quick Start-beelden" --notes-file /tmp/notes.md
+          for f in *; do
+            [ -s "$f" ] || continue
+            gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+          done

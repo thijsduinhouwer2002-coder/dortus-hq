@@ -981,7 +981,148 @@ def verloop():
     xtoets("Escape")
     yield 0.6
     deel("eind")
-gang = verloop()
+
+
+# ================================================================ Quick Start: stilstaande beelden stap 1 tot 3 (CJ_STAPPEN=1)
+def foto(naam):
+    """Schermbeeld op ware grootte als PPM (Blender heeft geen PIL); de workflow maakt er jpg's van."""
+    import numpy as np
+    teken()
+    s = K["sct"] or mss.mss()
+    g = s.grab(s.monitors[0])
+    arr = np.frombuffer(g.raw, np.uint8).reshape(g.height, g.width, 4)[:, :, 2::-1]
+    with open(os.path.join(MAP, f"{naam}.ppm"), "wb") as f_:
+        f_.write(f"P6 {g.width} {g.height} 255\n".encode() + np.ascontiguousarray(arr).tobytes())
+    with open(os.path.join(MAP, "muis.txt"), "a") as f_:
+        f_.write(f"{naam} {MUIS['x']} {MUIS['y']}\n")
+    log(f"KORT foto {naam}")
+
+
+def paneel_klaar():
+    w = rect("WINDOW")
+    xzet(w[0] + w[2] // 2, w[1] + w[3] // 2)
+    yield 0.3
+    toets_combi("Control_L", "space")
+    yield 0.8
+    teken()
+    w = rect("WINDOW")
+    xzet(w[0] + w[2] // 2, w[1] + w[3] // 2)
+    yield 0.2
+    xtoets("n")
+    yield 0.6
+    for _ in range(12):
+        teken()
+        if tabblad():
+            break
+        yield 0.3
+    film["metingen"]["tab"] = tabblad()
+
+
+def verloop_stappen():
+    yield from opzet()
+    venster = bpy.context.window_manager.windows[0]
+    # ---- stap 1: Preferences > Get Extensions, menu met Install from Disk. Edit > Preferences opent onder Xvfb zonder
+    # vensterbeheer een los venster half buiten beeld (yt-lang op3); daarom de Preferences-editor in het grote vak.
+    _, gebied = gebied_3d()
+    bpy.context.preferences.active_section = "EXTENSIONS"
+    gebied.type = "PREFERENCES"
+    yield 1.5
+    teken()
+    regio = next(r for r in gebied.regions if r.type == "WINDOW")
+    x = venster.x + regio.x + regio.width - 70
+    y = venster.y + venster.height - (regio.y + regio.height) + 40
+    film["metingen"]["get_extensions"] = ocr("Get Extensions", vak=SCHERM)
+    xzet(x, y)
+    yield 0.4
+    try:
+        with bpy.context.temp_override(window=venster, area=gebied, region=regio):
+            bpy.ops.wm.call_menu(name="USERPREF_MT_extensions_settings")
+    except Exception as f_:  # noqa: BLE001
+        film["vangnet"].append(f"menu {f_!r}")
+    yield 0.8
+    teken()
+    q = ocr("Install from Disk", vak=SCHERM)
+    film["metingen"]["install_from_disk"] = q
+    if q:
+        xzet(q[0] - 40, q[1])
+        yield 0.5
+    else:
+        film["vangnet"].append("install from disk niet in beeld")
+    foto("stap1-install")
+    xtoets("Escape")
+    yield 0.5
+    gebied.type = "VIEW_3D"
+    yield 0.8
+    kijk()
+    sp = gebied_3d()[1].spaces.active
+    sp.shading.color_type = "TEXTURE"
+    sp.overlay.show_bones = False
+    yield 0.4
+    # ---- stap 2: Fit test: ball, met de echte knop
+    yield from paneel_klaar()
+    yield 0.4
+    voor = {o.name for o in bpy.context.scene.objects}
+    q = yield from knop("Fit test: ball", vak=rect("UI"), scrol=10)
+    if q:
+        xzet(*q)
+        yield 0.2
+        klik()
+        yield 1.0
+    nieuw = [o for o in bpy.context.scene.objects if o.name not in voor]
+    if not nieuw:
+        film["vangnet"].append("fit test ball")
+    film["metingen"]["fittest_nieuw"] = len(nieuw)
+    _, gebied = gebied_3d()
+    rv = gebied.spaces.active.region_3d
+    if nieuw:
+        loc, d, r = zicht_rechts(nieuw, 0.9, Quaternion((0, 0, 1), math.radians(20)) @ Quaternion((1, 0, 0), math.radians(60)))
+        rv.view_location, rv.view_distance, rv.view_rotation = loc, d, r
+    yield 0.6
+    teken()
+    q = ocr("Fit test: ball", vak=rect("UI"))
+    if q:
+        xzet(q[0] + 10, q[1] + 6)
+    yield 0.5
+    foto("stap2-fittest")
+    lc = bpy.context.view_layer.layer_collection.children.get("Fit test")
+    if lc is not None:
+        lc.hide_viewport = True
+    for o in nieuw:
+        if o.name in bpy.data.objects:
+            o.hide_set(True)
+    # ---- stap 3: de VRoid-avatar net na de import (S 0.2, Ctrl A), Body gekozen: "Rig found" bovenaan het paneel
+    bpy.ops.import_scene.gltf(filepath=GLB, bone_heuristic="TEMPERANCE")
+    yield 0.3
+    rig = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
+    for o in list(bpy.context.scene.objects):
+        if o.name.startswith("Icosphere"):
+            bpy.data.objects.remove(o)
+    rig.scale = (0.2, 0.2, 0.2)
+    bpy.context.view_layer.update()
+    for o in bpy.context.scene.objects:
+        o.select_set(o is rig or o.parent is rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    for o in bpy.context.scene.objects:
+        o.select_set(False)
+    body = bpy.data.objects["Body"]
+    body.select_set(True)
+    bpy.context.view_layer.objects.active = body
+    yield 0.5
+    loc, d, r = zicht_rechts(zichtbaar(), 0.85, VOOR)
+    rv.view_location, rv.view_distance, rv.view_rotation = loc, d, r
+    yield 0.5
+    teken()
+    film["metingen"]["rig_found"] = ocr("Rig found", vak=rect("UI"))
+    q = ocr("Figure from rig", vak=rect("UI"))
+    if q:
+        xzet(q[0] + 10, q[1] + 6)
+    yield 0.5
+    foto("stap3-avatar")
+    deel("eind")
+
+
+gang = verloop_stappen() if os.environ.get("CJ_STAPPEN") else verloop()
 RUST = {"rest": 0}
 
 

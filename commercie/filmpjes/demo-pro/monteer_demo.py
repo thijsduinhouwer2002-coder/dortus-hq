@@ -127,7 +127,7 @@ def main(opn, uit):
     ui = film["metingen"].get("ui") or [W - 520, 0, 520, H]
     x_rechts = max(0, min(W - VW, ui[0] + ui[2] - VW - 60))   # de tabstrook rechts mag eraf, de figuur niet
     venster = film["delen"].get("venster open", 1e9)
-    still_t = film["delen"].get("figuur klaar", 5.0) + 2.4
+    still_t = film["delen"].get("figuur klaar", 5.0) + 3.0   # na de kleine regel "processing time cut"
     lagen_l, lagen_s = {}, {}
     liggend, staand = schrijver(uit / "demo-pro-16x9.mp4", W, H), schrijver(uit / "demo-pro-9x16.mp4", VW, VH)
     laatst, n_uit = (W // 2, H // 2), 0
