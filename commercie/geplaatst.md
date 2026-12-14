@@ -700,3 +700,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 14 dec 02:32 hoofdchat: ronde 15 mail 8 VERSTUURD aan 霧狼ハクア (onderwerp A2Lでハクアさんのフィギュアを, aanbod Pro gratis), Verzonden GEZIEN.
 - 14 dec 02:32 hoofdchat: ronde 15 mail 9 VERSTUURD aan 三雲ヒカリ via Google-formulier (お仕事関連, onderwerpregel als eerste regel in 要件, antwoordadres thijs@dortus.com), bevestiging 'Je antwoord is opgeslagen' GEZIEN.
 - 14 dec 02:32 hoofdchat: ronde 15 mail 10 VERSTUURD aan 凡 / EgoMixer per mail naar het adres onder メール op egomixer.jp (niet het Kodansha-formulier), onderwerp 自キャラのフィギュアについて, aanbod Studio gratis, Verzonden GEZIEN.
+- 14 dec 02:44 hoofdchat: outreach ronde 7 BOOTH-mail 3 VERSTUURD aan びび製作所 (onderwerp びびちゃんとももちゃんのフィギュアについて, aanbod Pro gratis), Verzonden GEZIEN. BOOTH 14 dec 3 van 3, vol.

@@ -1,4 +1,4 @@
-STATUS: GEKEURD, INGEPLAND (BOOTH 1-3 op 14 dec 02:07 NL wegens max 3 BOOTH per dag; Renato 13 dec 15:07, Johnny Rampant 13 dec 21:07) (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-13-outreach-ronde7.md). Niets verstuurd. Voor zo 13 dec of later: 5 nieuwe makers (3 BOOTH Japans, 2 Engels).
+STATUS: BOOTH 1-3 VERSTUURD 14 dec. GEKEURD, INGEPLAND (BOOTH 1-3 op 14 dec 02:07 NL wegens max 3 BOOTH per dag; Renato 13 dec 15:07, Johnny Rampant 13 dec 21:07) (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-13-outreach-ronde7.md). Niets verstuurd. Voor zo 13 dec of later: 5 nieuwe makers (3 BOOTH Japans, 2 Engels).
 MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 7 (tabletop, eigen OC en VRoid op BOOTH)
