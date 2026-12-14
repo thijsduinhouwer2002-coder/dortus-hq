@@ -242,3 +242,20 @@ Blinde test: ronde 3 (set click-cuts-droom-held) staat in wachtrij.txt en heeft 
 
 ### Kan (mag later)
 - Kan-punten uit ronde 3 blijven staan (vierkant: schilden groter, g3 inzetje, g4 zijlicht, g2 zelfde kant).
+
+## Daan, 14 dec 20:14
+Wat ik keurde: `ontwerp/cuts-droom/beelden/held-1920x1080.jpg` (commit fb61544b2, ronde 4; met Read groot bekeken en met PIL verkleind naar 400x225), ter samenhang held-2400x1200, held-vierkant-600x600, held-vierkant-ja-1200x1200, held-itch-630x500, g2-paneel, g3-vlak en g4-bed (1920). Getoetst aan held.json, LEESMIJ.md (model Kite Shield, Poly Haven, CC0; `knip_echt`) en de blinde test r3 (GESLAAGD, Gemini plek 1,0, Mistral deed niet mee). Naast het tegeltje gelegd (met curl gehaald): het huidige og:image van https://duinhouwer8.gumroad.com/l/click-cuts (paard, https://public-files.gumroad.com/tlcfbojlwk76ujjh17za9tlpntao), en de hoofdbeelden van twee vaste toppers op Superhive: BoxCutter (https://assets.superhivemarket.com/store/product/112542/image/xlarge-0f95a3f206efc281fcff3c2140bd8786.png) en FLIP Fluids (https://assets.superhivemarket.com/store/product/152315/image/xlarge-c9f955c778bbb4d4db2223fc1fb33749.jpeg). De lijst op verkoop sorteren lukte met curl niet; dat het toppers zijn is GOK op naam.
+Akkoord: **ja**
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Leesbaar als klein tegeltje | 8 | Op 400x225 lees je "Life-size shield. Home printer." en het merkplaatje meteen; de twee schilden en de pijl "1 click" zijn duidelijk. Minder tekst dan het paard (geen drie opsommingen meer), dus rustiger. De bijschriften onder de schilden ("1.39 m tall", "18 parts, 77 pins") en de render-regel zijn op tegelgrootte te klein om te lezen; op de productpagina zelf zijn ze goed leesbaar. BoxCutter en FLIP Fluids zijn sfeerbeelden zonder uitleg; wij zeggen in één regel wat het doet. |
+| Droom in één oogopslag | 9 | Een levensgroot ridderschild waarvan het hele bouwvolume van de printer maar tot de punt reikt, en ernaast hetzelfde schild in vakken: "dat kan ik ook maken" zonder te lezen. Veel sterker dan het paard (520 mm, oogt als beeldje). Het enige wat de droom nog groter maakt is iets draagbaars (helm, harnas), zoals Gemini ook noemde. |
+| Eerlijkheid | 9 | "Render in Blender, not a photo of a print." staat op alle renders (Japans ook), g2 draagt "Screenshot of Blender with Click Cuts." Getallen kloppen met held.json: 1394 mm = 1.39 m, A1 256 mm, 18 stukken (rechts 6 rijen van 3), 77 pennen, alle_passen true; g2 toont 1393 en 18 parts, 77 pins. Rechts is het origineel geknipt langs de echte snijvlakken (LEESMIJ, render 10); dat is eerlijk zolang de galerij (g2, g4) de echte delen van de add-on laat zien, en dat doet hij. Geen merk of inhoud van anderen: het schild is CC0, het zwaard en kruis horen bij die textuur, Bambu Lab A1 staat er alleen als printermaat. Eén puntje: de textuur rechts kan doen denken dat de delen in kleur uit de printer komen; links staat dezelfde textuur als "jouw model", dus ik laat het staan. |
+
+De reeks hoort bij elkaar: zelfde paarse achtergrond, letter, merkplaatje en onderregel. De pijltekst staat in alle formaten nu vrij van de schilden (moet-punt r3 opgelost).
+
+Kan (blokkeert niet):
+- held-vierkant-ja-1200x1200: de pijlpunt raakt de onderrand van het merkplaatje "Click Cuts"; 10 tot 15 px lager zetten.
+- Op het tegeltje zijn de bijschriften onleesbaar; "1.39 m" eventueel groter of dichter bij de kop, want dat getal is de droom.
+- Volgende ronde: een draagbaar stuk (helm of schouderstuk) als tweede beeld, en zodra er een echte printfoto is die vooraan.
