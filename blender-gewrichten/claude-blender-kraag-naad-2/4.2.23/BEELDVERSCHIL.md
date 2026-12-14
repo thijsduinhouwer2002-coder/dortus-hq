@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-kraag-naad-2) (terugval: laatste run, geslaagd of niet)
 GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 49412396801, commit 6a11dd7646fca0a835fc7348d844713fb2cb7de1, 2026-12-14T22:58:58Z
+Referentie: run 49413329013, commit 94488b0a978c27f590389554445a345becf765db, 2026-12-14T23:07:01Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -8,7 +8,7 @@ Referentie: run 49412396801, commit 6a11dd7646fca0a835fc7348d844713fb2cb7de1, 20
 | 10-winkel-paneel-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | gelijk | |
+| 13d-pro-knie-dicht-x.png | 55 px (0.003%), ruis | |
 | 14-pro-knie-rood-x.png | 12 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
@@ -21,20 +21,20 @@ Referentie: run 49412396801, commit 6a11dd7646fca0a835fc7348d844713fb2cb7de1, 20
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | 11 px (0.001%), ruis | |
-| 20-testkaart.png | 1 px (0.000%), ruis | |
+| 2-gewricht-x.png | 22 px (0.001%), ruis | |
+| 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
-| 3-kijkrichting-x.png | gelijk | |
+| 3-kijkrichting-x.png | 5 px (0.000%), ruis | |
 | 30-delen-na-paneel.png | gelijk | |
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 61 px (0.003%), ruis | |
+| 5-waaier-x.png | 27 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 8 px (0.000%), ruis | |
-| 8-winkel-x.png | 23 px (0.001%), ruis | |
+| 7-plat-x.png | 54 px (0.003%), ruis | |
+| 8-winkel-x.png | 58 px (0.003%), ruis | |
 | 9-winkel-rood-x.png | 36 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
