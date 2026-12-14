@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "49389342115"}, "van": "kogelsteel", "waarom": "log e2e 742713b74 stap 11 zonder foutregel lezen"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "49389342115"
+  },
+  "van": "kogelsteel",
+  "waarom": "log e2e 742713b74 stap 11 zonder foutregel lezen",
+  "uitslag": {
+    "run_id": 49402060475,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49402060475",
+    "gestart": "2026-12-14T21:52:42Z"
+  }
+}
