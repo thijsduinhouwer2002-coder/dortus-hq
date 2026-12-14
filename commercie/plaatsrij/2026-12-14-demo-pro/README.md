@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder: eerst nee 7/7/7 met 2 montage-moetpunten, verwerkt; nakeuring ja 8/8/8). Thijs akkoord richting 14 dec. Niets geplaatst; plaatsen doet de hoofdchat, YouTube-upload Roep of de hoofdchat.
+STATUS: GEKEURD (aparte keurder: eerst nee 7/7/7 met 2 montage-moetpunten, verwerkt; nakeuring ja 8/8/8). Thijs akkoord richting 14 dec. YouTube lang LIVE 14 dec 12:15: video-ID **Yte--ysR1ZI** (https://youtu.be/Yte--ysR1ZI, Metricool 467478709). TikTok gepland 14 dec 18:00 (Metricool 467480614), YouTube Short gepland 15 dec 18:00 (Metricool 467480654), beide via Roep. dortus.com live (hoofdchat). Winkels (Gumroad, Superhive, itch, BOOTH) en docs: nog te doen door de hoofdchat met deze ID.
 
 # Demo-video Click Joints Pro (ma 14 dec 2026)
 
