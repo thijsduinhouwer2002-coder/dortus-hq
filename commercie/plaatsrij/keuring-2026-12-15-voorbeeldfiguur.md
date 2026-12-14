@@ -114,3 +114,19 @@ Akkoord: **nee tot de blinde test binnen is; deel C is nu wel goed genoeg.** Wor
 
 ## Kan
 - Zodra een maker een printfoto stuurt (met toestemming): die als eerste beeld. Dat is de enige stap van 8 naar hoger.
+
+## Daan, 14 dec 17:29
+Wat ik keurde: `ontwerp/voorbeeldfiguur/beelden/AvatarSample_G-hoofd-1600x1200.jpg` (met Read bekeken, groot en verkleind naar 400x300), de drie andere beelden in die map naast elkaar, de kaart (deel 8) en de uitslag van de blinde test (r5, GESLAAGD, Gemini 1,0). Naast het tegeltje gelegd: de vijf best scorende poseerbare figuren op Printables uit `searchPrints2` "poseable action figure" (met curl): Iron Man MK3 (225299), Substratum Protobody Girl (962949), Omega-Man (638093), Dragon Kit Card Dummy 13 (1382566), FNAF The Mimic (1521009). Thangs gaf met curl alleen een Cloudflare-scherm, dus daar geen vergelijking (GEZIEN).
+Akkoord: **ja**
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Leesbaar als klein tegeltje | 8 | Op 400x300 lees je de kop, de pil "9 parts, 8 joints, 30 cm" en het bijschrift van de uitvergroting. De figuur is groot, licht op donker, en springt eruit tussen vijf foto's met donkere of drukke achtergronden. De onderregel is op tegelgrootte klein maar nog te lezen. |
+| Droom in één oogopslag | 8 | Je ziet meteen: een anime-figuur die je kunt poseren (gebogen knie, armen verschillend), plus de delen en een echt gewricht. Dat is precies wat de anime-printer zoekt. Wat ontbreekt is "van je eigen personage": dat staat niet op het beeld, alleen in de tekst ("Made with Click Joints Pro"). Voor het hoofdbeeld van een gratis model is dat goed zo; een reclameregel erop zou afleiden. De concurrenten winnen op echte printfoto's en meerdere poses (Substratum), niet op helderheid. |
+| Eerlijkheid | 9 | "Render in Blender, not a photo of a print. Free VRoid sample avatar, CC0." staat groot en licht onderaan op alle vier beelden. Geen tekst die zegt dat het geprint, getest of stevig is. 9 parts, 8 joints en 30 cm kloppen met de kaart. Geen merk of beeld van anderen: VRoid staat er alleen als eerlijke bron van de CC0-avatar. Eén puntje: de kleuren komen van de textuur, een print is één kleur; dat staat in de beschrijving, niet op het beeld. |
+
+De vier beelden horen bij elkaar: zelfde paarse achtergrond, letter, onderregel en figuur.
+
+Kan (blokkeert niet):
+- Een vijfde beeld achteraan: "Turn your own VRoid avatar into a poseable figure" met de link naar Click Joints in de tekst. Daar zit de trechter, niet in het hoofdbeeld.
+- Zodra een maker een printfoto stuurt (met toestemming): die vooraan. Alle vijf concurrenten tonen echte prints; dat is de enige stap naar hoger.
