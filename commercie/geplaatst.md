@@ -714,3 +714,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 14 dec 10:40 hoofdchat: outreach ronde 16 mail 13 Oddquill Games (One Bard Move) VERZONDEN vanaf thijs@dortus.com (Verzonden GEZIEN), tekst letterlijk uit de kaart. Mailteller 14 dec: 11 van 20.
 - 14 dec 11:00 hoofdchat: outreach ronde 16 mail 14 hommelette (WakeFall) VERZONDEN vanaf thijs@dortus.com (Verzonden GEZIEN), tekst letterlijk uit de kaart. Mailteller 14 dec: 12 van 20.
 - 14 dec 11:13 hoofdchat: feedbackregel gratis gebruikers live op itch click-joints (kaart 2026-12-14-feedback-gratis.md punt 3, utm_source=itch-free-feedback; curl GEZIEN). Ronde: verkopen onveranderd (Gumroad laatste 13 dec 2:42 p.m. $11,40; Superhive 12-13-26 $19; BOOTH 0 JPY), inbox alleen automatische mails.
+- 14 dec 11:20 hoofdchat: outreach ronde 16 mail 15 Arcanyon studio (Ezalm) VERZONDEN vanaf thijs@dortus.com (Verzonden GEZIEN), tekst letterlijk uit de kaart. Mailteller 14 dec: 13 van 20.
