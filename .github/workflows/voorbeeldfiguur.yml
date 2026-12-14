@@ -6,6 +6,8 @@ name: Gratis voorbeeldfiguur (CC0 VRoid-voorbeeldavatar door Click Joints Pro)
 # levering/maak_kit.py via ontwerp/voorbeeldfiguur/bron/bouw.py, 30 cm. Daarna twee Cycles-renders van de echte
 # delen (render_kit.py van kit D: geposeerd met de eigen gewrichten binnen het gemeten bereik, en uit elkaar).
 # Render, geen foto van een print. Alles in release voorbeeldfiguur-<letter> (CC0-avatar, mag openbaar).
+# Ronde 2 (14 dec): E 8 (rechterschouder vast), G 8 (nek vast, armen en benen symmetrisch): alleen G opnieuw, met een
+# staande stap-pose en een echt doorzichtige PNG (render.py).
 on:
   push:
     branches: [main]
@@ -22,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        letter: [E, F, G]
+        letter: [G]
     env:
       L: ${{ matrix.letter }}
     steps:
@@ -59,8 +61,8 @@ jobs:
               m = re.search(r"(\d+)\D+?(\d+)\s*°", g)
               hoog = int(m.group(2)) if m else 0
               if " · Hinge" in g and hoog:
-                  keer = {"Left knee": 0.8, "Right knee": 0.1, "Left elbow": 0.85, "Right elbow": 0.55,
-                          "Left hip": 0.0, "Right hip": 0.9}.get(naam, 0.5)
+                  keer = {"Left knee": 0.0, "Right knee": 0.35, "Left elbow": 0.85, "Right elbow": 0.55,
+                          "Left hip": 0.0, "Right hip": 0.55}.get(naam, 0.5)
                   if keer:
                       sch[naam] = round(hoog * keer)
               elif " · Ball" in g:
@@ -73,7 +75,7 @@ jobs:
           EOF
           cat /tmp/pose.env
           set -a; . /tmp/pose.env; set +a
-          R=ontwerp/pro-avatar-kit-d/bron/render_kit.py
+          R=ontwerp/voorbeeldfiguur/bron/render.py
           for a in figuur uit; do
             if [ $a = figuur ]; then BX=1100; BY=1400; else BX=1400; BY=1200; fi
             AV_ALLEEN=$a AV_BX=$BX AV_BY=$BY AV_UIT=1.5 AV_AFSTAND=290 AV_HOEK=195 AV_DRAAI=40 \
