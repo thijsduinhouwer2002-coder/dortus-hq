@@ -133,16 +133,31 @@ def knip_echt(stukken, echt):
                 mix.inputs[0].default_value = tint
                 a_in = next(s for s in mix.inputs if s.identifier == "A_Color")
                 b_in = next(s for s in mix.inputs if s.identifier == "B_Color")
-                if bron is not None:
+                tx = next((n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image
+                           and "diff" in n.image.name.lower()), None)
+                if tx is not None:
+                    nt.links.new(tx.outputs["Color"], a_in)
+                elif bron is not None:
                     nt.links.new(bron, a_in)
                 else:
                     a_in.default_value = tuple(inp.default_value)
                 b_in.default_value = kleur
                 nt.links.new(next(s for s in mix.outputs if s.identifier == "Result_Color"), inp)
             me.materials.append(m)
+        # normalen van het echte schild (zelfde oppervlak, in modelruimte), anders strepen door de lange driehoeken
+        mod = k.modifiers.new("normalen", "DATA_TRANSFER")
+        mod.object = echt
+        mod.use_object_transform = False
+        mod.use_loop_data = True
+        mod.data_types_loops = {"CUSTOM_NORMAL"}
+        mod.loop_mapping = "POLYINTERP_NEAREST"
+        for p_ in me.polygons:
+            p_.use_smooth = True
         o.hide_render = True
         o.hide_set(True)
-    print("[hb] geknipt echt schild op", len(stukken), "delen")
+    print("[hb] geknipt echt schild op", len(stukken), "delen; textuur",
+          [n.image.name for m in echt.data.materials if m and m.node_tree for n in m.node_tree.nodes
+           if n.type == "TEX_IMAGE" and n.image])
 
 
 def main():
