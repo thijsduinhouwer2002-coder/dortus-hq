@@ -1,1 +1,11 @@
-{"workflow": "meters.yml", "invoer": {}, "van": "hoofdchat", "waarom": "geplande meting 06:30 viel weg; controle of Click Cuts-verkoop 13 dec meetelt (totaal 7)"}
+{
+  "workflow": "meters.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "geplande meting 06:30 viel weg; controle of Click Cuts-verkoop 13 dec meetelt (totaal 7)",
+  "uitslag": {
+    "run_id": 49226220773,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49226220773",
+    "gestart": "2026-12-14T06:20:31Z"
+  }
+}
