@@ -729,3 +729,17 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 14 dec 13:10 hoofdchat: BOOTH 9296907 galerij: demo-pro-still.jpg achteraan toegevoegd (kaart 2026-12-14-demo-pro sectie 4, GEKEURD), 'Save to publish'; curl: 5 verschillende galerijbeelden (was 4), Japanse droomvideo 1BLOss691Z8 blijft; pagina openbaar gezien.
 - 14 dec 13:15 hoofdchat: antwoord aan 霧狼ハクア VERSTUURD in haar draad 'A2Lでハクアさんのフィギュアを' (gekeurd, commercie/antwoorden/2026-12-14-hakua-zelf.md; zij doet het hele traject zelf met Pro; docs-link utm_source=hakua-mail, Fit test eerst). 'Bericht gestuurd' gezien. Mailteller 14 dec: 16 van 20.
 - 14 dec 14:32 hoofdchat: gratis Click Joints 0.1.12 naar extensions.blender.org: e2e 49275791086 op ec191964 groen (3 versies plus beeldbericht); tag click-joints-v0.1.12 (bestond al via proefdraai-release, startte geen workflow) met ja Thijs weggehaald en opnieuw gepusht op dezelfde commit ec191964; uitgave-run 49297808718 op de tag groen, stap 11 Uploaden OK. Wacht op moderator.
+- 14 dec 15:49 NL Roep: clip 1 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND op TikTok @dortusstudio 15 dec 18:00, Metricool 467832918, utm tt-clip-1215, AI nee.
+- 14 dec 15:49 NL Roep: clip 1 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND als YouTube Short 16 dec 18:00, Metricool 467834289, utm shorts-clip-1216, AI nee, niet voor kinderen.
+- 14 dec 15:49 NL Roep: clip 2 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND op TikTok @dortusstudio 16 dec 18:00, Metricool 467833494, utm tt-clip-1216, AI nee.
+- 14 dec 15:49 NL Roep: clip 2 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND als YouTube Short 17 dec 18:00, Metricool 467834317, utm shorts-clip-1217, AI nee, niet voor kinderen.
+- 14 dec 15:49 NL Roep: clip 3 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND op TikTok @dortusstudio 17 dec 18:00, Metricool 467833523, utm tt-clip-1217, AI nee.
+- 14 dec 15:49 NL Roep: clip 3 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND als YouTube Short 18 dec 18:00, Metricool 467834346, utm shorts-clip-1218, AI nee, niet voor kinderen.
+- 14 dec 15:49 NL Roep: clip 4 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND op TikTok @dortusstudio 18 dec 18:00, Metricool 467833555, utm tt-clip-1218, AI nee.
+- 14 dec 15:49 NL Roep: clip 4 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND als YouTube Short 19 dec 18:00, Metricool 467834373, utm shorts-clip-1219, AI nee, niet voor kinderen.
+- 14 dec 15:49 NL Roep: clip 5 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND op TikTok @dortusstudio 19 dec 18:00, Metricool 467833584, utm tt-clip-1219, AI nee.
+- 14 dec 15:49 NL Roep: clip 5 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND als YouTube Short 20 dec 18:00, Metricool 467834397, utm shorts-clip-1220, AI nee, niet voor kinderen.
+- 14 dec 15:49 NL Roep: clip 6 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND op TikTok @dortusstudio 20 dec 18:00, Metricool 467833624, utm tt-clip-1220, AI nee.
+- 14 dec 15:49 NL Roep: clip 6 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND als YouTube Short 21 dec 18:00, Metricool 467834425, utm shorts-clip-1221, AI nee, niet voor kinderen.
+- 14 dec 15:49 NL Roep: clip 7 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND op TikTok @dortusstudio 21 dec 18:00, Metricool 467833653, utm tt-clip-1221, AI nee.
+- 14 dec 15:49 NL Roep: clip 7 (kaart 2026-12-14-clips-week, GEKEURD) GEPLAND als YouTube Short 22 dec 18:00, Metricool 467834448, utm shorts-clip-1222, AI nee, niet voor kinderen.
