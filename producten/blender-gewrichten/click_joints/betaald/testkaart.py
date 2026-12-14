@@ -11,8 +11,12 @@ from ..eigenschappen import eenheid_per_mm
 from ..gesloten import is_gesloten
 
 SPELINGEN = (0.10, 0.15, 0.20, 0.25, 0.30)
+# 14 dec (eerste klantprint: kogel ging niet door de rand van 0,85): derde strip met de klikopening als proef, bij
+# speling 0,20. Getal op de staaf: de opening in procent van de kogel. Standaard van de instelling Opening: 0,98.
+OPENINGEN = (0.96, 0.98, 1.00)
+UITLEG_OPENING = "Print all three. Use the opening that pushes in by hand and still holds: set it as Opening."
 LENGTE_MM = 60.0
-STRAAL_MM = {"KOGEL": 10.0, "SCHARNIER": 7.0}
+STRAAL_MM = {"KOGEL": 10.0, "SCHARNIER": 7.0, "OPENING": 10.0}
 TUSSEN_MM = 10.0  # ruimte tussen twee staafjes
 LETTER_MM = 3.6
 RELIEF_MM = 0.6
@@ -135,7 +139,8 @@ class CLICK_JOINTS_OT_testkaart(bpy.types.Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     soort: bpy.props.EnumProperty(
-        name="Joint", items=(("KOGEL", "Ball", "Five ball joints"), ("SCHARNIER", "Hinge", "Five hinges")),
+        name="Joint", items=(("KOGEL", "Ball", "Five ball joints"), ("SCHARNIER", "Hinge", "Five hinges"),
+                             ("OPENING", "Ball opening", "Three ball joints with a socket opening of 96, 98 and 100%")),
         default="KOGEL")
 
     def execute(self, context):
@@ -153,8 +158,8 @@ class CLICK_JOINTS_OT_testkaart(bpy.types.Operator):
         collectie = bpy.data.collections.new("Fit test")
         scene.collection.children.link(collectie)
         # kogel_mm vóór kogel_auto: een nieuwe kogel_mm zet Auto uit (eigenschappen._handmatig).
-        oud = {k: getattr(inst, k) for k in ("speling_mm", "soort", "kogel_mm", "kogel_auto", "as_bron", "uit_elkaar",
-                                              "pose_graden") if hasattr(inst, k)}
+        oud = {k: getattr(inst, k) for k in ("speling_mm", "opening", "soort", "kogel_mm", "kogel_auto", "as_bron",
+                                              "uit_elkaar", "pose_graden") if hasattr(inst, k)}
         oud_cursor = scene.cursor.matrix.copy()
         oud_actief = context.view_layer.objects.active
         oud_kies = [o for o in context.view_layer.objects if o.select_get()]
@@ -163,16 +168,22 @@ class CLICK_JOINTS_OT_testkaart(bpy.types.Operator):
             inst.as_bron, inst.uit_elkaar = "CURSOR", False
             if hasattr(inst, "pose_graden"):
                 inst.pose_graden = 0.0
-            if self.soort == "KOGEL":
+            if self.soort in ("KOGEL", "OPENING"):
                 inst.soort, inst.kogel_auto = "KOGEL", True
-            for i, s in enumerate(SPELINGEN):
-                tekst = f"{s:.2f}"
+            reeks = OPENINGEN if self.soort == "OPENING" else SPELINGEN
+            for i, s in enumerate(reeks):
+                tekst = f"{round(s * 100)}%" if self.soort == "OPENING" else f"{s:.2f}"
+                naam = f"Fit opening {s:.2f}" if self.soort == "OPENING" else f"Fit {tekst}"
                 plek = begin + Vector((i * stap, 0, 0))
-                staaf = _staaf(f"Fit {tekst}", r, LENGTE_MM * u, plek, collectie)
-                inst.speling_mm = s
+                staaf = _staaf(naam, r, LENGTE_MM * u, plek, collectie)
+                if self.soort == "OPENING":
+                    inst.speling_mm, inst.opening = 0.20, s
+                else:
+                    inst.speling_mm = s
                 delen = []
                 for schuif in SCHUIVEN_MM:
-                    delen = _snijd(context, inst, self.soort, staaf, plek, u, schuif, collectie)
+                    delen = _snijd(context, inst, "SCHARNIER" if self.soort == "SCHARNIER" else "KOGEL", staaf, plek,
+                                   u, schuif, collectie)
                     if delen:
                         break
                 if not delen:
@@ -181,7 +192,7 @@ class CLICK_JOINTS_OT_testkaart(bpy.types.Operator):
                     continue
                 bpy.data.objects.remove(staaf)  # de bron is van ons, niet van de koper: weg na de snede
                 for o in delen:
-                    o.name = f"Fit {tekst} {o['cj_deel']}"
+                    o.name = f"{naam} {o['cj_deel']}"
                 boven = max(delen, key=lambda o: max((o.matrix_world @ Vector(h)).z for h in o.bound_box))
                 if not _zet_getal(boven, tekst, u, collectie):
                     zonder_getal.append(tekst)
@@ -203,7 +214,9 @@ class CLICK_JOINTS_OT_testkaart(bpy.types.Operator):
             extra += f" Missing: {', '.join(mis)} mm."
         if zonder_getal:
             extra += f" No number on: {', '.join(zonder_getal)} mm."
-        self.report({"WARNING"} if extra else {"INFO"}, UITLEG + extra)
+        if self.soort == "OPENING":
+            extra = extra.replace(" mm.", ".")
+        self.report({"WARNING"} if extra else {"INFO"}, (UITLEG_OPENING if self.soort == "OPENING" else UITLEG) + extra)
         return {"FINISHED"}
 
 
@@ -214,6 +227,8 @@ def teken_knop(layout, context):
     rij = vak.row(align=True)
     rij.operator(CLICK_JOINTS_OT_testkaart.bl_idname, text="Fit test: ball").soort = "KOGEL"
     rij.operator(CLICK_JOINTS_OT_testkaart.bl_idname, text="Fit test: hinge").soort = "SCHARNIER"
+    if context.scene.click_joints.soort == "KOGEL":
+        vak.operator(CLICK_JOINTS_OT_testkaart.bl_idname, text="Fit test: ball opening").soort = "OPENING"
 
 
 KLASSEN = (CLICK_JOINTS_OT_testkaart,)

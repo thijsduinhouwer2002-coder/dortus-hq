@@ -131,6 +131,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         rij.prop(inst, "kogel_auto", toggle=True)
         stap.prop(inst, "speling_mm", slider=True)
         if inst.soort == "KOGEL":
+            stap.prop(inst, "opening", slider=True)  # 14 dec: klikrand, te vinden met de Fit test: opening
             # Mixamo-proef 10 dec (punt 2): de koper verwachtte de kogel op de cursor; hij ligt een stuk verder langs de as.
             stap.label(text=kogel_plek_tekst(inst, context.scene), icon="INFO")
         if ob is not None and ob.type == "MESH" and len(ob.data.polygons) > GROOT_VLAKKEN:

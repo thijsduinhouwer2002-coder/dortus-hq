@@ -1,7 +1,7 @@
 // Figure Joint Generator by Dortus (makers of Click Joints Pro for Blender)
 // Ball joint and hinge with end stop for printed figures, plus a fit test strip.
 // Print the test strip first: every printer is different.
-// Same joint logic as the Click Joints Pro add-on: socket opening 0.85 x ball diameter,
+// Same joint logic as the Click Joints Pro add-on: socket opening 0.98 x ball diameter,
 // neck sized for the chosen swing, side bumps that sit in dimples on the hinge.
 // Plain OpenSCAD (2021.01 or newer), no libraries. License: CC BY 4.0.
 
@@ -43,7 +43,7 @@ function label(s) = str(floor(s + 0.0001), ".", floor(s * 100 + 0.5) % 100 < 10 
                         floor(s * 100 + 0.5) % 100);
 
 // ---------- Ball joint (sizes as in Click Joints Pro, maat.py) ----------
-OPENING = 0.85;      // socket opening = 0.85 x ball diameter
+OPENING = 0.98;      // socket opening = 0.98 x ball diameter (was 0.85: too tight in PLA)
 MARGE_STAND = 0.5;   // degrees: neck touches the rim just past the chosen swing
 MARGE_HOEK = 3.0;    // funnel opens 3 degrees wider than the swing limit
 

@@ -653,6 +653,21 @@ KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van he
 KOGEL_MIN_DEEL_NEK = 0.35
 
 
+# 14 dec (eerste klantprint in PLA, D-kit 30 cm: de nek van de hoofdkogel brak, steel ±4,95 mm volgens de rekensom
+# bij kogel 8,5 mm en stand 20). Harde ondergrens van de steel in mm; daaronder slaat Figure from rig de kogel over met
+# een melding. 3 mm is een GOK (geen bron voor PLA gevonden; ontwerpgidsen noemen 0,8 mm als printgrens, niet als
+# sterkte), bewust ruim boven die printgrens. Bijstellen zodra er printfoto's of breuken van kopers zijn.
+NEK_MIN_MM = 3.0
+
+
+def steel_te_dun(nieuw, u):
+    """True als de steel (nek) van de nieuwe kogel dunner is dan NEK_MIN_MM. Zonder gegevens: False."""
+    for d in nieuw or []:
+        if d.get("cj_deel") == "A" and d.get("cj_soort", "KOGEL") == "KOGEL" and "cj_nek_r" in d:
+            return 2 * float(d["cj_nek_r"]) / u < NEK_MIN_MM - 1e-6
+    return False
+
+
 def kogel_te_klein(nieuw, u, deel=None):
     """Pro 1.1 (run 21): True als de automatische maat een kogel koos die veel kleiner is dan het lid (diameter onder
     0,4 keer de breedte bij de snede). Gezien op de MakeHuman-mens: kogel van 2,5 mm in een dij van 20,7 mm, Good
@@ -1250,6 +1265,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             elif ok and soort != "HINGE" and kogel_te_klein(
                                     nieuw, eenheid_per_mm(context.scene), KOGEL_MIN_DEEL_NEK if sleutel == "NECK" else None):
                                 fout = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
+                            elif ok and soort != "HINGE" and steel_te_dun(nieuw, eenheid_per_mm(context.scene)):
+                                fout = (f"the neck of the ball would be thinner than {NEK_MIN_MM:.0f} mm and could break "
+                                        "when printed, place it by hand")
                             else:
                                 fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
                             if fout:

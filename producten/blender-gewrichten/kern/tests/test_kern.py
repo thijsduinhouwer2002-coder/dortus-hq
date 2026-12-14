@@ -73,7 +73,7 @@ def test_cursor_matrix_kogel_omgekeerd():
 
 def test_kogel_maten():
     k = kogel.maten(8.0, 0.2, 1.0, "KOGEL", 30)
-    assert k["r"] == 4.0 and k["open_r"] == pytest.approx(3.4)
+    assert k["r"] == 4.0 and k["open_r"] == pytest.approx(3.92)  # 0,98 x r sinds 14 dec (was 0,85: 3,4)
     assert k["grens_graden"] == pytest.approx(30.5, abs=1e-9)  # stand plus MARGE_STAND
     assert kogel.auto_diameter(14.0) == 8.5 and kogel.auto_diameter(1.0) == 2.0 and kogel.auto_diameter(200) == 50.0
     assert kogel.bodem(k) >= kogel.BODEM_MM - 1e-9

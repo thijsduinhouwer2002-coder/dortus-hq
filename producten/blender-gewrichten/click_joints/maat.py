@@ -8,9 +8,22 @@ from . import passing
 
 SCHUIF_MM = 0.0137
 BODEM_MM = 1.55  # minimale bodem van deel B naast de klikopening: net boven de grens van Good fit (1,5 mm)
-# Klikopening van de kom: 0,85 keer de kogeldiameter, zodat twee los geprinte delen met wat druk
-# in elkaar klikken. Zonder extra speling: anders komt de opening bij kleine kogels boven 0,90 keer de diameter.
-OPENING = 0.85
+# Klikopening van de kom (14 dec, eerste echte klantprint in PLA, gratis D-kit 30 cm): kogels van schouders en hoofd
+# gingen er niet in en de nek brak. Bij een opening van 0,85 keer de kogel moet de rand 17,6% oprekken (12 mm kogel
+# door 10,2 mm); dat kan PLA niet. Afgekeken: PLA-proef met een kogel van 20 mm (tara-bich, "3D Printing Ball Joints",
+# steemit 2017): drie proeven met een opening van 0,980 keer de kogel gingen erin, 0,967 en lager niet; de proef
+# zelf koos 0,985. Nu: KLIK = 0,98 (2% oprekken). Geen sleuven: de kom zit in het lijf, zonder vrije ruimte erachter
+# kunnen vingers niet veren. Zonder extra speling, zodat de opening altijd kleiner is dan de kogel.
+# Twee vormen per hoekstand (keuring 14 dec, besluit hoofdchat: Auto mag geen kleinere kogel kiezen, de nek mag niet
+# dunner):
+# - dik: trechter begint op de klikrand (KLIK); de nek wordt bij dezelfde stand veel dikker (30 graden: 0,68 in
+#   plaats van 0,43 keer de kogel bij 12 mm), maar de trechter is wijder, dus de wand van deel B dunner;
+# - smal: nek en trechter als voor 14 dec (trechter begint op OPENING_SMAL), alleen de klikrand is een korte cilinder
+#   met straal KLIK * r tot waar de trechter zelf zo wijd is. Zelfde wand en dus zelfde Auto als voor 14 dec.
+# beste_maat neemt per stand eerst dik, dan smal: de nek wordt nooit dunner dan voor 14 dec.
+KLIK = 0.98
+OPENING_SMAL = 0.85
+OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de scad
 # Vorm v0.3 (8 nov, Bram): onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
 # over het hele bereik vrij blijft. De naad tussen deel A en B is een bol om het kogelmidden (straal: grootste
 # straal van het figuur rond de as plus NAAD_MARGE_MM).
@@ -27,11 +40,12 @@ NAAD_MARGE_MM = 0.5
 TE_DUN = "Too thin here for a ball joint. Try a thicker spot."
 
 
-def maten(inst, u, kogel_mm=None, hoek=HOEKEN[0]):
+def maten(inst, u, kogel_mm=None, hoek=HOEKEN[0], dik=True):
     r = (inst.kogel_mm if kogel_mm is None else kogel_mm) / 2 * u
     s = inst.speling_mm * u
-    maat = {"r": r, "s": s, "nek_r": NEK_PEN * r, "open_r": OPENING * r, "schuif": SCHUIF_MM * u,
-            "onder_z": -0.4 * r, "midden_z": 1.4 * r, "top_z": 2.2 * r}
+    klik = getattr(inst, "opening", KLIK)  # instelling Opening (standaard KLIK); dik: trechter begint daar
+    maat = {"r": r, "s": s, "nek_r": NEK_PEN * r, "open_r": (klik if dik else min(OPENING_SMAL, klik)) * r,
+            "schuif": SCHUIF_MM * u, "onder_z": -0.4 * r, "midden_z": 1.4 * r, "top_z": 2.2 * r}
     if inst.soort == "PEN":
         maat["midden_z"] = maat["top_z"] / 2
         return maat
@@ -43,7 +57,10 @@ def maten(inst, u, kogel_mm=None, hoek=HOEKEN[0]):
     # (beweegproef run 42475385547: stap 30 botste, gemeten 27,5). Zo is de stand zelf echt vrij.
     maat["nek_r"] = rk * math.cos(math.radians(hoek + MARGE_STAND) + math.atan2(d_lip, open_r))
     grens = math.degrees(math.acos(min(maat["nek_r"] / rk, 1.0)) - math.atan2(d_lip, open_r))
-    maat["lip_d"] = d_lip            # klikrand: zo ver onder het kogelmidden
+    maat["lip_d"] = d_lip            # begin van de trechter: zo ver onder het kogelmidden (dik: de klikrand zelf)
+    maat["klik_r"] = klik * r        # klikrand: nauwste plek waar de kogel door moet
+    maat["klik_d"] = math.sqrt(max(rk * rk - maat["klik_r"] ** 2, 0.0))  # klikrand: zo ver onder het kogelmidden
+    maat["dik"] = dik
     maat["hoek"] = hoek              # gekozen stand
     maat["grens_graden"] = grens     # rekensom: nek tegen klikrand (minstens de stand)
     maat["trechter_graden"] = grens + MARGE_HOEK
@@ -63,19 +80,22 @@ def zet_naad(maat, bvh, frame, u):
 
 def beste_maat(inst, u, bvh, frame, kogel_mm=None):
     """(maat, kleur, wand, uitleg). Kogel: de grootste hoekstand (30, 25, 20) met Good fit; geen Good fit,
-    dan de grootste met Tight; ook geen Tight, dan de stand 20 (rood: niet snijden, melding TE_DUN)."""
+    dan de grootste met Tight; ook geen Tight, dan de stand 20 (rood: niet snijden, melding TE_DUN).
+    Per stand eerst vorm dik, dan smal (zie KLIK)."""
     if inst.soort != "KOGEL":
         m = maten(inst, u, kogel_mm)
         return (m,) + tuple(passing.beoordeel(bvh, frame, m, inst.soort, u))
     krap = laatste = None
     for hoek in HOEKEN:
-        m = zet_naad(maten(inst, u, kogel_mm, hoek), bvh, frame, u)
-        kleur, wand, uitleg = passing.beoordeel(bvh, frame, m, inst.soort, u)
-        if kleur == "groen":
-            return m, kleur, wand, uitleg
-        laatste = (m, kleur, wand, uitleg)
-        if kleur == "oranje" and krap is None:
-            krap = laatste
+        for dik in (True, False):  # eerst de dikke nek; past die niet, dan de nek van voor 14 dec (zie KLIK)
+            m = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
+            kleur, wand, uitleg = passing.beoordeel(bvh, frame, m, inst.soort, u)
+            if kleur == "groen":
+                return m, kleur, wand, uitleg
+            if dik:
+                laatste = (m, kleur, wand, uitleg)
+            if kleur == "oranje" and krap is None:
+                krap = (m, kleur, wand, uitleg)
     return krap or laatste
 
 

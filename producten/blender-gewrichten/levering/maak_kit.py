@@ -161,10 +161,11 @@ def beeld(delen, pad):
 
 
 def fit_test(map_):
-    """Fit test strip van de add-on (ball en hinge), ieder vijf spelingen, als STL in fit_test/."""
+    """Fit test strip van de add-on (ball en hinge, ieder vijf spelingen; sinds 14 dec ook drie kogels met een
+    klikopening van 96, 98 en 100%), als STL in fit_test/."""
     sc = bpy.context.scene
     geschreven = []
-    for soort, woord in (("KOGEL", "ball"), ("SCHARNIER", "hinge")):
+    for soort, woord in (("KOGEL", "ball"), ("SCHARNIER", "hinge"), ("OPENING", "ball_opening")):
         voor = set(sc.objects)
         try:
             bpy.ops.click_joints.testkaart(soort=soort)
@@ -172,7 +173,7 @@ def fit_test(map_):
             UITSLAG["fouten"].append(f"fit test {soort}: {str(e).strip()[:200]}")
         nieuw = [o for o in sc.objects if o not in voor and o.type == "MESH" and o.visible_get()]
         for o in nieuw:  # "Fit 0.20 A" wordt "fit_ball_0.20_A"; de tweede set kreeg anders .001-namen
-            m = re.match(r"Fit (\d\.\d\d) ([AB])", o.name)
+            m = re.match(r"Fit (?:opening )?(\d\.\d\d) ([AB])", o.name)
             if m:
                 o.name = f"fit_{woord}_{m.group(1)}_{m.group(2)}"
         geschreven += schrijf_stl(nieuw, map_)
@@ -180,7 +181,7 @@ def fit_test(map_):
 
 
 # Daan #942 moet 1: hoe de kit in elkaar gaat. Alleen wat waar is voor onze vormen (architectuur.md): de kom heeft
-# een rand met een opening van 0,85 keer de kogel; het scharnier is een tong met knokkel en aan beide kanten een
+# een rand met een opening van 0,98 keer de kogel (was 0,85 tot 14 dec); het scharnier is een tong met knokkel en aan beide kanten een
 # neusje, tussen twee wangen met elk een kuiltje, en de wangen veren opzij door de zaagsnede. Nooit zeggen dat het
 # klikt of dat wij het printten (CLAUDE.md regel 5).
 def in_elkaar(gewrichten):
@@ -192,8 +193,8 @@ def in_elkaar(gewrichten):
     if kogel:
         r += [f"Ball joints: {', '.join(kogel).lower()}.",
               "  One part has a ball on a short neck, the other has a round socket.",
-              "  The opening of the socket is a little narrower than the ball (0.85 times the ball), so it takes",
-              "  firm, even pressure to push the ball past the rim. That narrow rim is what keeps the ball in.",
+              "  The opening of the socket is a little narrower than the ball (98% of the ball), so it takes",
+              "  some even pressure to push the ball past the rim. That narrow rim is what keeps the ball in.",
               "  Line the ball up straight with the opening and press; don't twist it in at an angle."]
     if scharnier:
         r += [f"Hinges: {', '.join(scharnier).lower()}.",
@@ -272,8 +273,11 @@ def leesmij(pad, vrm, hoogte_cm, stl, fit):
         "",
         "Print the fit test first",
         "------------------------",
-        "fit_test/ has five ball joints and five hinges, each with its clearance in mm on top (0.10 to 0.30).",
-        "Print them with the same printer and settings as the figure. The figure uses 0.20 mm.",
+        "fit_test/ has five ball joints and five hinges, each with its clearance in mm on top (0.10 to 0.30),",
+        "and three ball joints with a different socket opening (96%, 98% and 100% of the ball, on top).",
+        "Print them with the same printer and settings as the figure. The figure uses 0.20 mm and 98%.",
+        "Too tight to push in? Use the opening that fits on your strip: in Click Joints Pro that is the",
+        "Opening slider under Joint (or reply to our email and we'll make the kit again with that opening).",
         "If 0.20 is too tight or too loose on your printer, reply to our email and we'll make the kit again",
         "with the clearance that works for you.",
         "",

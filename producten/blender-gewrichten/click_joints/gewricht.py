@@ -138,6 +138,7 @@ def snij(hulp, werk, frame, maat, soort, solver):
         kom = vormen.cilinder("cj_gat", maat["r"] + s, maat["onder_z"] - s, maat["top_z"] + s, frame, hulp)
         gat = None
         uitsteek = [pen]
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
     a = bak(werk, "cj_a_bron", hulp)
     boolean(a, boven, "DIFFERENCE", solver)
     for vorm in uitsteek:
@@ -153,6 +154,17 @@ def snij(hulp, werk, frame, maat, soort, solver):
     boolean(b, kom, "DIFFERENCE", solver)
     deel_b = bak(b, "cj_deel_b", hulp)
     return deel_a, deel_b
+
+
+def klik_band(maat, tan, z_lip, frame, hulp):
+    """Vorm smal (maat.KLIK): korte cilinder met de straal van de klikrand, van net in de kom tot net in de trechter,
+    zodat de nauwste plek op weg naar binnen KLIK * r is en niet de trechterrand van voor 14 dec. Vorm dik: None."""
+    r, klik_r, open_r = maat["r"], maat.get("klik_r", 0.0), maat["open_r"]
+    if klik_r <= open_r + 1e-9 * r:
+        return None
+    z_boven = maat["midden_z"] - maat["klik_d"] + 0.05 * r      # binnen de kom (bol r + s is daar wijder)
+    z_onder = z_lip - (klik_r - open_r) / tan - 0.05 * r         # binnen de trechter (daar al wijder dan klik_r)
+    return vormen.cilinder("cj_klik", klik_r, z_onder, z_boven, frame, hulp)
 
 
 def snij_kogel(hulp, werk, frame, maat, solver, groot):
@@ -177,6 +189,7 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
     z_bodem = mz - maat["naad_r"] - s - 0.5 * r
     trechter = vormen.kegel("cj_trechter", maat["open_r"] + (z_lip - z_bodem) * tan, maat["open_r"] - 0.25 * r * tan,
                             z_bodem, z_top, frame, hulp)
+    klik = klik_band(maat, tan, z_lip, frame, hulp)
     a = bak(werk, "cj_a_bron", hulp)
     boolean(a, boven, "DIFFERENCE", solver)
     boolean(a, bol_a, "DIFFERENCE", solver)
@@ -188,6 +201,8 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
     snij_b = bak(onder, "cj_snij_b", hulp)
     snij_b.hide_set(True)
     boolean(kom, trechter, "UNION", solver)
+    if klik is not None:
+        boolean(kom, klik, "UNION", solver)
     kom = bak(kom, "cj_snijvorm", hulp)
     kom.hide_set(True)
     b = bak(werk, "cj_b_bron", hulp)
@@ -332,6 +347,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                     "cj_wand_mm": round(wand, 3), "cj_centrum": list(centrum), "cj_as": list(richting), "cj_as_bron": as_bron,
                     "cj_as_terugval": terugval, "cj_snijpunt": list(frame @ Vector((0, 0, maat["schuif"]))),
                     "cj_kogel_r": maat["r"], "cj_open_r": maat["open_r"], "cj_nek_r": maat["nek_r"],
+                    "cj_klik_r": maat.get("klik_r", -1.0), "cj_klik_d": maat.get("klik_d", -1.0),
                     "cj_naad_r": maat.get("naad_r", -1.0), "cj_lip_d": maat.get("lip_d", -1.0),
                     "cj_grens_graden": round(maat.get("grens_graden", -1.0), 2), "cj_solver": solver,
                     "cj_hoek": maat.get("hoek", -1), "cj_kogel_auto": inst.kogel_auto, "cj_auto_keuze": keuze, "cj_breedte_mm": round(breedte / u, 3) if breedte else -1.0,

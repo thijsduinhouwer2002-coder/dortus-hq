@@ -8,7 +8,7 @@ import numpy as np
 
 SCHUIF_MM = 0.0137
 BODEM_MM = 1.55  # minimale bodem van deel B naast de klikopening: net boven de grens van Good fit (1,5 mm)
-OPENING = 0.85   # klikopening van de kom: 0,85 keer de kogeldiameter
+OPENING = 0.98   # klikopening van de kom: 0,98 keer de kogeldiameter (was 0,85; zie click_joints/maat.py)
 HOEKEN = (30, 25, 20)  # vaste hoekstanden per gewricht (regel Daan, 8 nov)
 NEK_PEN = 0.40
 MARGE_HOEK = 3.0
@@ -41,6 +41,9 @@ def maten(kogel_mm, speling_mm, u=1.0, soort="KOGEL", hoek=HOEKEN[0]):
     maat["nek_r"] = rk * math.cos(math.radians(hoek + MARGE_STAND) + math.atan2(d_lip, open_r))
     grens = math.degrees(math.acos(min(maat["nek_r"] / rk, 1.0)) - math.atan2(d_lip, open_r))
     maat["lip_d"] = d_lip
+    maat["klik_r"] = OPENING * r  # klikrand (vorm dik van Pro: trechter begint op de klikrand)
+    maat["klik_d"] = math.sqrt(max(rk * rk - maat["klik_r"] ** 2, 0.0))
+    maat["dik"] = True
     maat["hoek"] = hoek
     maat["grens_graden"] = grens
     maat["trechter_graden"] = grens + MARGE_HOEK

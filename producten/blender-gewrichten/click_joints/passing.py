@@ -111,7 +111,7 @@ def monsters(maat, soort):
     if soort == "KOGEL":
         c = Vector((0, 0, maat["midden_z"]))
         for d in richtingen(400):
-            lijst.append((c, d, maat["r"] + maat["s"], maat["open_r"]))
+            lijst.append((c, d, maat["r"] + maat["s"], max(maat["open_r"], maat.get("klik_r", 0.0))))
         for d in ring():
             lijst.append((Vector((0, 0, maat["schuif"] * 2)), d, maat["open_r"], None))
     else:
@@ -195,6 +195,26 @@ def trechter_wand(bvh, frame, maat, n=48):
             p = Vector((d.x * x, d.y * x, z))
             normaal = Vector((d.x * math.cos(a), d.y * math.cos(a), math.sin(a)))
             hit = straal(bvh, frame @ p, (rot @ normaal).normalized())
+            if hit[0] is None:
+                return -1.0
+            kleinste = min(kleinste, hit[3])
+    return min(kleinste, klik_wand(bvh, frame, maat, n))
+
+
+def klik_wand(bvh, frame, maat, n=48):
+    """Vorm smal (maat.KLIK): wand van deel B rond de cilinder van de klikrand, recht naar buiten gemeten, van de
+    klikrand tot waar de trechter wijder is dan de klikrand. Vorm dik: geen cilinder, geen meting."""
+    r, open_r, klik_r = maat["r"], maat["open_r"], maat.get("klik_r", 0.0)
+    if klik_r <= open_r + 1e-9 * r:
+        return math.inf
+    rot = frame.to_3x3()
+    mz, tan = maat["midden_z"], math.tan(math.radians(maat["trechter_graden"]))
+    z_boven, z_onder = mz - maat["klik_d"], mz - maat["lip_d"] - (klik_r - open_r) / tan
+    kleinste = math.inf
+    for k in range(6):
+        z = z_boven + (z_onder - z_boven) * k / 5
+        for d in ring(n):
+            hit = straal(bvh, frame @ Vector((d.x * klik_r, d.y * klik_r, z)), (rot @ d).normalized())
             if hit[0] is None:
                 return -1.0
             kleinste = min(kleinste, hit[3])

@@ -199,7 +199,11 @@ def speling_meten(lijst, ingesteld, label="SPELING"):
 
 
 def toets_opening(lijst, label):
-    """Klikopening gemeten in de mesh: tussen 0,80 en 0,90 keer de kogeldiameter, en de nek past erdoor."""
+    """Klikopening en steel gemeten in de mesh. Sinds 14 dec (eerste echte print: in PLA ging een opening van 0,85 keer
+    de kogel er niet in en brak de nek): opening tussen 0,97 en 0,995 keer de kogeldiameter (bron: PLA-proef met
+    kogel 20 mm, 0,967 ging er niet in; boven 0,995 houdt de rand niets meer), en de steel gemeten gelijk aan
+    cj_nek_r en nooit dunner dan de nek van voor 14 dec (opening 0,85, zelfde kogel, speling en stand). Bewuste
+    wijziging van de eis (was 0,80 tot 0,90), keuring 14 dec."""
     a = next(d for d in lijst if d["cj_deel"] == "A")
     b = next(d for d in lijst if d["cj_deel"] == "B")
     c, as_r, r = Vector(a["cj_centrum"]), Vector(a["cj_as"]).normalized(), a["cj_kogel_r"]
@@ -225,20 +229,30 @@ def toets_opening(lijst, label):
 
     if a.get("cj_lip_d", -1.0) > 0:
         # Vorm v0.3: onder de klikrand zit een trechter die wijder wordt, dus de opening (het nauwste punt)
-        # ligt op de klikrand zelf. Meet rond de klikrand (0,2r eronder tot 0,15r erboven); de grenzen
-        # 0,80 tot 0,90 blijven gelijk. Wijziging van de toets, apart goed te keuren door de controleur.
+        # ligt op de klikrand zelf. Meet van 0,15r boven de klikrand tot 0,2r onder het begin van de trechter
+        # (vorm smal van 14 dec: daartussen de korte cilinder van de klikrand).
         lip = a["cj_lip_d"] / r
-        gat = stralen(b, -lip - 0.2, -lip + 0.15)
+        klik = a.get("cj_klik_d", -1.0) / r if a.get("cj_klik_d", -1.0) > 0 else lip
+        gat = stralen(b, -max(lip, klik) - 0.2, -min(lip, klik) + 0.15)
     else:
         gat = stralen(b, -1.35, -0.8)   # tussen snijvlak en kom: alleen de opening en de buitenkant
     nek = stralen(a, -1.35, -1.05)  # onder de kogel: alleen de nek
-    if not gat or not nek:
+    steel = stralen(a, -1.10, -1.02)  # net onder de kogel, binnen de bolnaad: de steel zelf (dunste plek)
+    if not gat or not nek or not steel:
         stap(f"{label}: opening en nek gevonden", False)
         return
     opening, nek_d, kogel_d = 2 * min(gat), 2 * max(nek), 2 * r / u()
+    steel_d, steel_som = 2 * min(steel), 2 * a["cj_nek_r"] / u()
+    rk = r + a["cj_speling_mm"] * u()  # nek van voor 14 dec bij dezelfde kogel, speling en stand (maat.py, opening 0,85)
+    d_oud = math.sqrt(max(rk * rk - (0.85 * r) ** 2, 0.0))
+    steel_oud = 2 * rk * math.cos(math.radians(a["cj_hoek"] + 0.5) + math.atan2(d_oud, 0.85 * r)) / u()
     log(f"OPENING {label}: opening={opening:.3f}mm ({opening / kogel_d:.3f} x kogel) nek={nek_d:.3f}mm "
-        f"kogel={kogel_d:.3f}mm")
-    stap(f"{label}: opening tussen 0,80 en 0,90 x kogeldiameter", 0.80 <= opening / kogel_d <= 0.90)
+        f"steel={steel_d:.3f}mm ({steel_d / kogel_d:.3f} x kogel, rekensom {steel_som:.3f}mm, voor 14 dec "
+        f"{steel_oud:.3f}mm) kogel={kogel_d:.3f}mm")
+    stap(f"{label}: opening tussen 0,97 en 0,995 x kogeldiameter", 0.97 <= opening / kogel_d <= 0.995)
+    stap(f"{label}: steel niet dunner dan voor 14 dec ({steel_d:.2f} mm, was {steel_oud:.2f} mm)",
+         steel_d >= steel_oud * 0.97)
+    stap(f"{label}: steel gemeten gelijk aan de rekensom (3%)", abs(steel_d - steel_som) <= 0.03 * steel_som)
     stap(f"{label}: nek past door de opening", nek_d < opening)
     return kogel_d
 
