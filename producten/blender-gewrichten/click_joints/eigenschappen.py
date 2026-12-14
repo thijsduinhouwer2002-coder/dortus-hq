@@ -31,6 +31,11 @@ class ClickJointsInstellingen(bpy.types.PropertyGroup):
         name="Opening", description="Width of the socket rim as a fraction of the ball (0.98 = 98%). Lower holds the "
         "ball tighter, higher pushes in easier. Print the opening fit test strip to find what suits your printer",
         default=0.98, min=0.90, max=1.0, step=0.5, precision=3)
+    kraag: BoolProperty(
+        name="Collar gap (short neck)", description="Ball joint: the ball sits deep in the part with the socket, "
+        "on a short, strong neck. Between the two parts you see a small V-shaped gap, like on a ball-jointed doll, so "
+        "the joint can still bend. Off: the parts meet in a large round seam and the neck is longer",
+        default=True)
     kogel_mm: FloatProperty(
         name="Diameter (mm)", description="Diameter of the ball or pin in millimeters",
         default=5.0, min=1.0, max=50.0, step=10, precision=1, update=_handmatig)
