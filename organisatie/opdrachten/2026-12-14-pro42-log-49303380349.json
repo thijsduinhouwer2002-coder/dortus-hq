@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "49303380349"}, "van": "pro42", "waarom": "log van stap 14 en 19 op 4.2.23 na de Exact-fix"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "49303380349"
+  },
+  "van": "pro42",
+  "waarom": "log van stap 14 en 19 op 4.2.23 na de Exact-fix",
+  "uitslag": {
+    "run_id": 49325310911,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49325310911",
+    "gestart": "2026-12-14T15:43:09Z"
+  }
+}
