@@ -1,1 +1,13 @@
-{"workflow":"actions-log.yml","invoer":{"run":"49260976103"},"van":"e2e-herstel","waarom":"log van rode e2e run na b8046807 lezen"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "49260976103"
+  },
+  "van": "e2e-herstel",
+  "waarom": "log van rode e2e run na b8046807 lezen",
+  "uitslag": {
+    "run_id": 49263449954,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/49263449954",
+    "gestart": "2026-12-14T10:18:04Z"
+  }
+}
