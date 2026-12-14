@@ -95,3 +95,18 @@ Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik ni
 - 14 dec 17:56 Thijs: "fix het gewoon ff goed" (kogelgewricht na Jims print). Hoofdchat: opening 0,85 was de oorzaak; eisen: geen kleinere kogel om tests te halen, harde ondergrens nek in mm, fit test varieert ook de opening, tabel voor/na D-kit en G die de hoofdchat zelf nakijkt. Daarna nieuwe gratis versie, nieuwe kits, G pas dan weer live.
 - 14 dec 18:52 hoofdchat: kogelfix (opening 0,85 naar 0,98, schuif Opening, dikke nek, nek-minimum 3 mm GOK, Fit test opening 96/98/100) staat deels op main (316fdc8ec, 9e87fd4dd), ONGETEST: 4.2 faalde stap 7 op de tak. Niets uitbrengen tot 4.2, 5.2 en 5.3 groen en nakeuring ja. Rode 4.2-stappen kunnen nu ook van de kogelfix komen.
 - 14 dec 19:42 hoofdchat: meetrun 49354715779 zelf gelezen: opening 0,85 naar 0,98 overal goed (D nek 7,23 naar 8,33 mm), maar nek NIET dikker (D nek 4,95, schouders 6,47/6,17, G 4,95/4,64 mm, voor = na), vorm 'dik' nooit gekozen. e2e 2c4a2f22 faalt alleen op BUIG-rekensom (26,0 tegen 25,50). Nieuwe agent: nek echt sterker (kortere vrije steel ±13 mm of dikker) en rekensom volgt klik_trechter.
+
+## 14 dec 20:44 Thijs: "fix eerst het product" (OUTREACH GEPAUZEERD)
+Alle uitgaande mails, formulieren, affiliates, pers en bewijs-vragen staan stil tot de kogelreparatie live is (e2e groen op 4.2/5.2/5.3, meettabel nek dikker, nakeuring ja, nieuwe gratis versie, kits D en G opnieuw). Plaats in de rondes GEEN outreach-kaarten, ook niet als ze GEKEURD zijn. Daarna opnieuw inplannen uit de plaatsrij-bestanden (verzendtijden staan in de kaarten; verschuif naar na de fix, zelfde uur van de ontvanger).
+Geschrapte crons (id, geplande tijd, onderwerp):
+- 257beb26 15/12 02:07 ronde 8 Japan TokyoMakers; 46268645 16/12 02:07 AobecoArt formulier; 06ca3a14 16/12 15:07 herinneringen ronde 4 (Meechu, WoofWatch, Suuria)
+- 552098d1 17/12 02:22 + ba3f310e 17/12 15:22 (plaatsrij 2026-12-17-outreach); 8ca40582 18/12 02:22 + 7c901674 18/12 15:22
+- fc276b71 19/12 02:22 + 5c2d0d33 19/12 15:22 + ca87b761 20/12 02:22 + 060c9f56 20/12 15:22 (plaatsrij 2026-12-19-outreach)
+- c275d1ca 21/12 02:22, b95be281 21/12 15:22, 530eb429 22/12 02:22, 619249ce 28/12 09:22 (ronde 11)
+- 15e86287 22/12 10:07, 98ba01c6 24/12 02:07 (ronde 12); c0675149 29/12 09:07, 288dfcb2 4/1 10:07 (ronde 13)
+- d802bc3e 16/12 02:27, 22f42f0e 16/12 15:53, 218c39fd 15/12 15:53 (ronde 17); 1d698a56 17/12 02:57, 029e4883 17/12 10:13, 4bd74e29 17/12 16:53, 5593565d 18/12 16:53 (affiliate-ronde 18)
+- 4b9e135e 19/12 03:57 (ronde 19 Benni); e5a1ea13 20/12 02:57, 5152928c 20/12 09:53, 6a3cdc59 21/12 09:57 (ronde 20)
+- 213ae740 15/12 09:57 (ronde 21); 8e0374f6 22/12 11:07, a805e6fc 22/12 16:27, f627ad5b 23/12 15:57, 85bdccad 23/12 17:57 (ronde 22)
+- 64abf71c 17/12 00:17, 420f04b4 17/12 01:17, 8a5e2a41 18/12 02:39 (ronde 23)
+- b3187a13 15/12 00:57 bewijs-vraag mail 1; 75f933d8 15/12 02:37 PANORA persmail; 86842a3b 16/12 03:18, f402ff7f 16/12 17:17, 9ff18597 18/12 17:57 (affiliates-ronde 2026-12-15)
+Blijven: de 3 wekkers, 26edd5d6 (Windows Update), 7b43eda0 (FREE2PRO verlopen).
