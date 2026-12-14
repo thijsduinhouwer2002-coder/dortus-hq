@@ -1,4 +1,4 @@
-STATUS: IN KEURING (keuring 1 nee, beeld ronde 3 bij de nakeuring; nog niet plaatsen)
+STATUS: GEKEURD (aparte keurder: nakeuring 2 deel C 8/8/8; blinde test hoofdbeeld GESLAAGD, Gemini 1,0, organisatie/blindtest/uitslag/voorbeeldfiguur-hoofd-2026-12-14-1726.md). Daan op het hoofdbeeld is gevraagd (berichten/daan.md) maar heeft nog niet gekeken. Nog niet geplaatst.
 
 # Gratis voorbeeldfiguur AvatarSample_G op Printables, Thangs, Cults3D (ma 14 dec 2026, voorbeeldfiguur-agent)
 
@@ -123,4 +123,5 @@ Let op: de kleuren komen van de textuur van de avatar; een print is één kleur 
 - Nakeuring (zelfde keurder, onderaan het keurbestand): pose en render-regel opgelost, cijfers 7/8/8, **Akkoord nee voorlopig**: wacht op de blinde test van dit beeld (?r=3) en een 8 op "top niveau" (keurder: smooth shading in de render is de kleinste stap; anders beslist de hoofdchat of een 7 genoeg is voor een gratis model zonder printfoto).
 - Ronde 4 (15 dec, opdracht coordinator): smooth shading alleen in de render (`bron/render.py`, scherpe randen boven 35 graden blijven), STL's ongewijzigd. Uitslag (GEZIEN, pixelvergelijking ronde 3 tegen 4: gemiddeld verschil 0,29 van 765): bijna geen verschil. Het hoekige zit niet in de shading maar in de vorm zelf: Make watertight maakt een dicht net van 557.516 vlakken dat de platte vlakken van de VRoid-kleding volgt. Wat je ziet is dus de echte vorm van de STL; gladder renderen zonder de vorm te veranderen kan niet, en de vorm veranderen zou de print verkeerd voorstellen. Uitvergroting strakker (alleen schouder en elleboog).
 - Nakeuring 2 (ronde 4): deel C **8/8/8**; het hoekige is de echte vorm van de STL, binnen wat eerlijk kan haalt het de lat. Uitvergroting en MakerWorld goed. Enige open punt: de blinde test van dit beeld (r4); bij GESLAAGD is het akkoord ja zonder nieuwe nakeuring.
-- Nog nodig voor plaatsen: nakeuring van het beeld, uitslag blinde test ronde 3, en Daan of Lotte op het hoofdbeeld (gevraagd in `berichten/daan.md`).
+- Blinde test ronde 4 (beeld r4, set ?r=5): **GESLAAGD**, Gemini gemiddeld plek 1,0 (twee keer eerste keus); Mistral deed niet mee (402). Daarmee is het moet-punt van de keurder weg: akkoord ja volgens zijn nakeuring 2, op de blik van Daan na.
+- Eerder nodig (nu alleen nog Daan): nakeuring van het beeld, uitslag blinde test ronde 3, en Daan of Lotte op het hoofdbeeld (gevraagd in `berichten/daan.md`).
