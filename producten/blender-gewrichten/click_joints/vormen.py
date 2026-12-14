@@ -60,9 +60,16 @@ def kegel(naam, r0, r1, z0, z1, frame, collectie):
     return _object(naam, bm, collectie)
 
 
-def draai(naam, profiel, frame, collectie):
+# Kraag-naad (14 dec): de kegels van de spleet liepen met _HALF precies langs de staanderranden van een staaf met 128
+# zijden (halve stap van 64 = hele stap van 128); Exact in 4.2.23 gaf dan 9 open randen in deel A waar kegel en huid
+# elkaar raken. Een draaiing die bij geen 2^n-indeling past (0,382 stap) voorkomt dat.
+SCHEEF = Matrix.Rotation(0.381966 * 2 * math.pi / SEGMENTEN, 4, "Z")
+
+
+def draai(naam, profiel, frame, collectie, fase=None):
     """Gesloten draaivorm om Z uit een profiel [(straal, z), ...] dat op de as begint en eindigt (straal 0).
-    Eén vorm in plaats van een union van kegel en cilinder: die union gaf in 4.2.23 open randen (14 dec)."""
+    Eén vorm in plaats van een union van kegel en cilinder: die union gaf in 4.2.23 open randen (14 dec).
+    fase: draaiing om Z vóór het frame (standaard _HALF, de kraag gebruikt SCHEEF)."""
     bm = bmesh.new()
     punten = [bm.verts.new((r, 0.0, z)) for r, z in profiel]
     randen = [bm.edges.new((punten[i], punten[i + 1])) for i in range(len(punten) - 1)]
@@ -70,5 +77,5 @@ def draai(naam, profiel, frame, collectie):
                    use_merge=True)
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-9 + 1e-7 * max(abs(r) + abs(z) for r, z in profiel))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    bm.transform(frame @ _HALF)
+    bm.transform(frame @ (_HALF if fase is None else fase))
     return _object(naam, bm, collectie)
