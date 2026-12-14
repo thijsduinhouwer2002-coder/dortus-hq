@@ -8,6 +8,7 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 # Run 4 (14 dec, kraag-naad, tak claude/blender-kraag-naad): "voor" is de stand van main waar de tak op staat
 # (merge-base, opening 0,98 en bolnaad), "na" deze commit met de kraag; plus kraag_r, kraaghoek, vrije steel volgens de
 # add-on, en een render van de nek (buiten en doorsnede) naar de tak schermen, map blender-gewrichten/kraag-naad.
+# Run 5: met de kraag de dikste steel met Good fit (run 4 gaf de nek van D stand 30 met een dunnere steel).
 on:
   push:
     branches: [main, "claude/blender-kraag-*"]

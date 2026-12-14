@@ -14,7 +14,8 @@ Op een lid dat veel breder is dan de kogel (rond 24 mm, en een platte nek 16 x 3
 - draaien: hele delen, deel B 20 graden om het kogelmidden in 8 richtingen, geen botsing (BVH-overlap);
   alleen de kraag (vlakken buiten de kleine bol): tot de kraaghoek min 1 graad geen botsing, en 2 graden voorbij de
   kraaghoek wel (zo weten we dat de toets kan falen);
-- met de instelling uit (kraag False): geen kraag (cj_kraag_r -1) en een langere vrije steel dan met kraag."""
+- met de instelling uit (kraag False): geen kraag (cj_kraag_r -1), een langere vrije steel dan met kraag en een steel
+  die niet dikker is dan met kraag (maat.beste_maat kiest met de kraag de dikste steel met Good fit)."""
 import math
 
 import bmesh
@@ -216,6 +217,7 @@ def alles():
             ob = maak()
             lijst, m = een(label, ob)
             vrij_aan = m[-1] if m else None
+            nek_aan = 2 * m[5] / u() if m else None
             if m:
                 toets_kraag(label, lijst, m)
             weg(lijst)
@@ -226,6 +228,9 @@ def alles():
                 if vrij_aan is not None:
                     stap(f"{label}: vrije steel met kraag {vrij_aan:.2f} mm korter dan zonder {m[-1]:.2f} mm",
                          vrij_aan < m[-1])
+                    # meetrun 14 dec (run 49385273920): met de kraag koos de nek van D eerst een dunnere steel
+                    stap(f"{label}: steel met kraag {nek_aan:.2f} mm niet dunner dan zonder {2 * m[5] / u():.2f} mm",
+                         nek_aan >= 2 * m[5] / u() - 1e-3)
             weg(lijst)
             for o in (ob, ob2):
                 me = o.data
