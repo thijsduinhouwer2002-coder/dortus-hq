@@ -3,7 +3,9 @@
 Ontwerp (maat.KRAAG_WAND_MM): kleine bol om de kom, daarbuiten een kegelvormige spleet met de top in het kogelmidden.
 Op een lid dat veel breder is dan de kogel (rond 24 mm, en een platte nek 16 x 32 mm zoals de nek van D met haar):
 - twee gesloten delen (elke rand twee vlakken), de spleet echt open: geen punt van A of B in de kegelvormige spleet;
-- kraaghoek = grens + 3 graden en minstens 20 + 3;
+- kraaghoek = grens + 3 graden en minstens 20 + 3, verdeeld over de kegel van A en die van B;
+- rand van deel A (kleine bol tot de huid, net onder de kegel van A) in de mesh gemeten minstens 1,5 mm (hoofdchat
+  14 dec: bij een platte nek was die 0,5 tot 0,9 mm);
 - vrije steel in de mesh gemeten (van de kogel tot het lijf van A) korter dan 8 mm, of de nek bij de kogel 6,5 mm of
   meer; gelijk aan cj_vrije_steel_mm (0,3 mm);
 - wand van deel B rond de kom in de mesh gemeten (stralen vanuit het kogelmidden net onder en boven de evenaar):
@@ -49,7 +51,9 @@ def punten(ob):
 
 
 def bvh_van(co, ob, houd=None):
-    vlakken = [list(p.vertices) for p in ob.data.polygons if houd is None or all(houd[i] for i in p.vertices)]
+    """houd: functie (midden van het vlak) -> bool; alleen die vlakken."""
+    vlakken = [list(p.vertices) for p in ob.data.polygons
+               if houd is None or houd(sum((co[i] for i in p.vertices), Vector()) / len(p.vertices))]
     return BVHTree.FromPolygons(co, vlakken) if vlakken else None
 
 
@@ -59,17 +63,19 @@ def richtingen(as_, n=8):
 
 
 def botst(a, b, c, as_, hoek, buiten=None):
-    """Raakt deel B (om c gedraaid over hoek graden, per richting) deel A? Met buiten: alleen vlakken waarvan elk punt
-    verder dan buiten van c ligt. Geeft de lijst richtingen (index) met overlap."""
+    """Raakt deel B (om c gedraaid over hoek graden, per richting) deel A? Met buiten: alleen vlakken waarvan het midden
+    verder dan buiten van c ligt (de kegelvlakken lopen van de kleine bol tot de huid, dus niet "elk punt": dan viel
+    bij de platte nek de hele kraag weg en botste 2 graden voorbij de kraaghoek niets meer). Geeft de lijst
+    richtingen (index) met overlap."""
     pa, pb = punten(a), punten(b)
-    ha = [(p - c).length > buiten for p in pa] if buiten else None
-    hb = [(p - c).length > buiten for p in pb] if buiten else None
-    bvh_a = bvh_van(pa, a, ha)
+    houd = (lambda m: (m - c).length > buiten) if buiten else None
+    bvh_a = bvh_van(pa, a, houd)
     raak = []
     for k, d in enumerate(richtingen(as_)):
         rot = Matrix.Rotation(math.radians(hoek), 3, as_.cross(d))
         gedraaid = [c + rot @ (p - c) for p in pb]
-        bvh_b = bvh_van(gedraaid, b, hb)
+        houd_b = (lambda m, rot=rot: (m - c).length > buiten) if buiten else None
+        bvh_b = bvh_van(gedraaid, b, houd_b)
         if bvh_a is not None and bvh_b is not None and bvh_a.overlap(bvh_b):
             raak.append(k)
     return raak
@@ -132,20 +138,41 @@ def spleet_leeg(a, b, c, as_):
     """Geen punt van A boven en geen punt van B onder zijn kegel, buiten de kleine bol en binnen kraag_r.
     Geeft (aantal punten van A, aantal van B) in de spleet."""
     naad, s = a["cj_naad_r"], a["cj_speling_mm"] * u()
-    R, t = a["cj_kraag_r"], math.tan(math.radians(a["cj_kraag_graden"] / 2))
+    R = a["cj_kraag_r"]
+    ta, tb = math.tan(math.radians(a["cj_kraag_a_graden"])), math.tan(math.radians(a["cj_kraag_b_graden"]))
     eps = 1e-3 * u()
 
-    def tel(pts, rand, teken):
+    def tel(pts, rand, is_a):
         n = 0
         for p in pts:
             rel = p - c
             h = rel.dot(as_)
             rho = (rel - as_ * h).length
             # 0,99 R: de draaivorm is een veelhoek (64 stappen), de rand bij kraag_r ligt op een koorde
-            if rel.length > rand + eps and rho < 0.99 * R and teken * h + rho * t > eps:
-                n += 1  # A: h > -rho t (boven zijn kegel); B: h < rho t (onder zijn kegel)
+            fout = h > -rho * ta + eps if is_a else h < rho * tb - eps  # A boven zijn kegel, B onder de zijne
+            if rel.length > rand + eps and rho < 0.99 * R and fout:
+                n += 1
         return n
-    return tel(punten(a), naad + s / 2, 1.0), tel(punten(b), naad - s / 2, -1.0)
+    return tel(punten(a), naad + s / 2, True), tel(punten(b), naad - s / 2, False)
+
+
+def rand_a(a, c, as_):
+    """Dikte van de rand van deel A, gemeten: stralen vanuit het kogelmidden 0,5 graad onder de kegel van A
+    (16 richtingen): eerst de holte (kleine bol), dan door A tot de huid."""
+    bvh = bvh_van(punten(a), a)
+    f = math.radians(a["cj_kraag_a_graden"] + 0.5)
+    ra = a["cj_naad_r"] + a["cj_speling_mm"] * u() / 2
+    dun = math.inf
+    for d in richtingen(as_, 16):
+        r = (d * math.cos(f) - as_ * math.sin(f)).normalized()
+        hit = bvh.ray_cast(c + r * (ra - 0.05 * u()), r)
+        if hit[0] is None:
+            return -1.0
+        uit = bvh.ray_cast(hit[0] + r * 1e-4 * u(), r)
+        if uit[0] is None:
+            return -1.0
+        dun = min(dun, uit[3] + 1e-4 * u())
+    return dun / u()
 
 
 def een(label, ob, kraag=True):
@@ -172,7 +199,8 @@ def een(label, ob, kraag=True):
     vrij = vrije_steel(a, c, as_, r, n)
     log(f"KRAAG {label}: kogel={2 * r / u():.2f}mm nek={2 * n / u():.2f}mm stand={a['cj_hoek']} "
         f"grens={a['cj_grens_graden']} naad_r={a['cj_naad_r'] / u():.2f}mm kraag_r={a.get('cj_kraag_r', -1) / u():.2f}mm "
-        f"kraag_graden={a.get('cj_kraag_graden')} vrije_steel gemeten={vrij:.2f}mm rekensom={a.get('cj_vrije_steel_mm')}mm "
+        f"kraag_graden={a.get('cj_kraag_graden')} A/B={a.get('cj_kraag_a_graden')}/{a.get('cj_kraag_b_graden')} "
+        f"rand_A={a.get('cj_kraag_rand_mm')}mm vrije_steel gemeten={vrij:.2f}mm rekensom={a.get('cj_vrije_steel_mm')}mm "
         f"wand={a.get('cj_wand_mm')}mm passing={a.get('cj_passing')}")
     return lijst, (a, b, c, as_, r, n, s, vrij)
 
@@ -185,6 +213,10 @@ def toets_kraag(label, lijst, m):
     kg = a["cj_kraag_graden"]
     stap(f"{label}: kraaghoek {kg} = grens {a['cj_grens_graden']} + 3 en minstens 23",
          abs(kg - (a["cj_grens_graden"] + 3.0)) < 0.02 and kg >= 23.0 - 1e-6)
+    stap(f"{label}: kegel A {a['cj_kraag_a_graden']} + kegel B {a['cj_kraag_b_graden']} = kraaghoek",
+         abs(a["cj_kraag_a_graden"] + a["cj_kraag_b_graden"] - kg) < 0.01)
+    ra = rand_a(a, c, as_)
+    stap(f"{label}: rand van deel A gemeten {ra:.2f} mm, minstens 1,5 (add-on {a.get('cj_kraag_rand_mm')})", ra >= 1.5)
     in_a, in_b = spleet_leeg(a, b, c, as_)
     stap(f"{label}: spleet open (punten van A {in_a}, van B {in_b} in de spleet)", in_a == 0 and in_b == 0)
     nek_mm = 2 * n / u()

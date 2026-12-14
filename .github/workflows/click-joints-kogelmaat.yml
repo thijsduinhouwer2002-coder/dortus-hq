@@ -8,6 +8,7 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 # Run 4 (14 dec, kraag-naad, tak claude/blender-kraag-naad): "voor" is de stand van main waar de tak op staat
 # (merge-base, opening 0,98 en bolnaad), "na" deze commit met de kraag; plus kraag_r, kraaghoek, vrije steel volgens de
 # add-on, en een render van de nek (buiten en doorsnede) naar de tak schermen, map blender-gewrichten/kraag-naad.
+# Run 7: rand van deel A (kegel van A zakt tot de rand Good fit is), op main 742713b74.
 # Run 6: render kleurt deel A (kogel) en B (kom) uit de vorm, niet uit de eigenschappen.
 # Run 5: met de kraag de dikste steel met Good fit (run 4 gaf de nek van D stand 30 met een dunnere steel).
 on:
@@ -82,6 +83,8 @@ jobs:
               rij["vrije_steel_addon_mm"] = ob.get("cj_vrije_steel_mm", -1)
               rij["kraag_r_mm"] = round(ob.get("cj_kraag_r", -1.0) / u, 2) if ob.get("cj_kraag_r", -1.0) > 0 else -1
               rij["kraag_graden"] = ob.get("cj_kraag_graden", -1)
+              rij["kraag_a_b_graden"] = [ob.get("cj_kraag_a_graden", -1), ob.get("cj_kraag_b_graden", -1)]
+              rij["rand_a_mm"] = ob.get("cj_kraag_rand_mm", -1)
               rij["centrum_z"] = round(ob["cj_centrum"][2] / u, 2) if "cj_centrum" in ob else None
               rij["pogingen"] = ob.get("cj_pogingen", "")
               print("[cj-kogelmaat] " + json.dumps(rij, ensure_ascii=False), flush=True)

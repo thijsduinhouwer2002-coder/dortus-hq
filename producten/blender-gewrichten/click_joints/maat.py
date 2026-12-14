@@ -63,6 +63,7 @@ NAAD_MARGE_MM = 0.5
 # langs die van A (top in het draaipunt, dus exact). Alleen als de bol daardoor minstens KRAAG_WINST_MM kleiner wordt;
 # in een dun lid (staaf van 10 mm) blijft alles zoals voor 14 dec.
 KRAAG_WAND_MM = 2.0   # wand van deel B rond de kom: Good fit (1,5) plus 0,5 mm (GOK, geen bron voor PLA)
+KRAAG_A_MAX = 45.0   # graden: zo ver mag de kegel van deel A zakken om de rand van A dik genoeg te maken
 KRAAG_WINST_MM = 2.0  # mm: alleen waar het echt scheelt (staaf of arm van 10 mm met kogel 5: 0,9 tot 1,1 mm)
 TE_DUN = "Too thin here for a ball joint. Try a thicker spot."
 
@@ -151,45 +152,85 @@ def zet_naad(maat, bvh, frame, u):
     if straal is None:
         return maat
     maat["naad_r"] = max(straal + (NAAD_MARGE_MM * u) + maat["s"], maat["r"] + maat["s"] + 1.0 * u)
-    zet_kraag(maat, u)
+    zet_kraag(maat, u, bvh, frame)
     maat["onder_z"] = min(maat["onder_z"], maat["midden_z"] - maat["naad_r"] - 0.4 * maat["r"])
     return maat
 
 
-def zet_kraag(maat, u):
+def kraag_rand(bvh, frame, maat, graden, n=36):
+    """Dikte van de rand van deel A (kleine bol naad_r + s/2 tot de huid) langs de kegel van A, graden onder het vlak
+    door het kogelmidden, 36 richtingen; de dunste. None als een straal niets raakt."""
+    rot, c = frame.to_3x3(), frame @ Vector((0, 0, maat["midden_z"]))
+    f = math.radians(graden)
+    kleinste = math.inf
+    for i in range(n):
+        d = Vector((math.cos(2 * math.pi * i / n) * math.cos(f), math.sin(2 * math.pi * i / n) * math.cos(f), -math.sin(f)))
+        hit = passing.straal(bvh, c, (rot @ d).normalized())
+        if hit[0] is None:
+            return None
+        kleinste = min(kleinste, hit[3])
+    return kleinste - (maat["naad_r"] + maat["s"] / 2)
+
+
+def zet_kraag(maat, u, bvh=None, frame=None):
     """Kraag-naad (zie KRAAG_WAND_MM): naad_r wordt de kleine bol om de kom, kraag_r de oude bolnaad (tot daar loopt
-    de kegelvormige spleet), kraag_graden de hele openingshoek van de spleet (A en B elk de helft). Alleen bij een
-    kogel met hoekstand, met de instelling aan, en als de bol minstens KRAAG_WINST_MM kleiner wordt."""
+    de kegelvormige spleet), kraag_graden de hele openingshoek van de spleet. Alleen bij een kogel met hoekstand, met
+    de instelling aan, en als de bol minstens KRAAG_WINST_MM kleiner wordt.
+    Rand van deel A (opdracht hoofdchat 14 dec: bij een platte nek werd die 0,5 tot 0,9 mm): A krijgt eerst de helft
+    van de kraaghoek; is de rand van A (kleine bol tot de huid, langs de kegel van A) daar dunner dan Good fit
+    (passing.GRENS_ORANJE_MM), dan zakt de kegel van A per graad verder (tot KRAAG_A_MAX graden) en krijgt B de rest
+    (kraag_b_graden = kraag - kraag_a, mag onder 0: dan ligt ook B buiten de bol onder het vlak). Haalt de rand het
+    nergens, dan geen kraag (de bolnaad van voor 14 dec). Zonder bvh (alleen rekenen): de helft."""
     if not maat.get("kraag_aan") or "grens_graden" not in maat:
         return maat
     s = maat["s"]
     klein = maat["r"] + s + KRAAG_WAND_MM * u + s / 2  # deel B eindigt op naad_r - s/2 = r + s + wand
     if klein > maat["naad_r"] - KRAAG_WINST_MM * u:
         return maat
+    kraag = maat["grens_graden"] + MARGE_HOEK
+    proef = dict(maat, naad_r=klein)
+    a, rand = kraag / 2, None
+    if bvh is not None:
+        while a <= KRAAG_A_MAX + 1e-9:
+            rand = kraag_rand(bvh, frame, proef, a)
+            if rand is None or rand >= passing.GRENS_ORANJE_MM * u:
+                break
+            a += 1.0
+        if rand is None or rand < passing.GRENS_ORANJE_MM * u:
+            return maat  # geen dikke genoeg rand van A: bolnaad
     maat["kraag_r"] = maat["naad_r"]
     maat["naad_r"] = klein
-    maat["kraag_graden"] = maat["grens_graden"] + MARGE_HOEK
+    maat["kraag_graden"] = kraag
+    maat["kraag_a_graden"] = a
+    maat["kraag_b_graden"] = kraag - a
+    if rand is not None:
+        maat["kraag_rand"] = rand
     return maat
+
+
+def kraag_reik(maat):
+    """Hoe ver de kegelvormige spleet langs de as van het vlak door het kogelmidden reikt (bij kraag_r)."""
+    t = max(math.tan(math.radians(maat["kraag_a_graden"])), abs(math.tan(math.radians(maat["kraag_b_graden"]))))
+    return maat["kraag_r"] * t
 
 
 def kraag_profielen(maat, groot, n_boog=24):
     """Profielen (straal, z) in het gewrichtsframe voor vormen.draai, of None zonder kraag.
-    weg_a: wat deel A kwijtraakt (boven de bovenkant van A: bol naad_r + s/2, kegel half de kraaghoek onder het vlak
+    weg_a: wat deel A kwijtraakt (boven de bovenkant van A: bol naad_r + s/2, kegel kraag_a_graden onder het vlak
     door het kogelmidden tot kraag_r, daarbuiten het vlakke snijvlak). weg_b: wat deel B kwijtraakt (onder de
-    onderkant van B: bol naad_r - s/2, kegel half de kraaghoek erboven tot kraag_r, daarbuiten het snijvlak)."""
+    onderkant van B: bol naad_r - s/2, kegel kraag_b_graden boven het vlak tot kraag_r, daarbuiten het snijvlak)."""
     if "kraag_r" not in maat:
         return None
     mz, s, R = maat["midden_z"], maat["s"], maat["kraag_r"]
     vlak = mz + maat["schuif"]
-    half = math.radians(maat["kraag_graden"] / 2)
-    t = math.tan(half)
+    ha, hb = math.radians(maat["kraag_a_graden"]), math.radians(maat["kraag_b_graden"])
     ra, rb = maat["naad_r"] + s / 2, maat["naad_r"] - s / 2
     boog_a = [(ra * math.cos(f), mz + ra * math.sin(f))
-              for f in (-math.pi / 2 + (math.pi / 2 - half) * i / n_boog for i in range(n_boog + 1))]
-    weg_a = boog_a + [(R, mz - R * t), (R, vlak), (groot, vlak), (groot, groot), (0.0, groot)]
+              for f in (-math.pi / 2 + (math.pi / 2 - ha) * i / n_boog for i in range(n_boog + 1))]
+    weg_a = boog_a + [(R, mz - R * math.tan(ha)), (R, vlak), (groot, vlak), (groot, groot), (0.0, groot)]
     boog_b = [(rb * math.cos(f), mz + rb * math.sin(f))
-              for f in (half - (math.pi / 2 + half) * i / n_boog for i in range(n_boog + 1))]
-    weg_b = [(0.0, -groot), (groot, -groot), (groot, vlak), (R, vlak), (R, mz + R * t)] + boog_b
+              for f in (hb - (math.pi / 2 + hb) * i / n_boog for i in range(n_boog + 1))]
+    weg_b = [(0.0, -groot), (groot, -groot), (groot, vlak), (R, vlak), (R, mz + R * math.tan(hb))] + boog_b
     return weg_a, weg_b
 
 
@@ -304,7 +345,7 @@ def te_dicht(bron, centrum, richting, maat, u):
         oud_bereik = oud_naad + 0.4 * oud_r
     nieuw_bereik = maat["naad_r"] + 0.4 * maat["r"]
     if "kraag_r" in maat:  # kraag-naad: de kegelvormige spleet reikt kraag_r * tan(halve kraaghoek) langs de as
-        nieuw_bereik = max(nieuw_bereik, maat["kraag_r"] * math.tan(math.radians(maat["kraag_graden"] / 2)) + maat["s"])
+        nieuw_bereik = max(nieuw_bereik, kraag_reik(maat) + maat["s"])
     nodig = (oud_bereik + nieuw_bereik) / u
     if verschil.length / u >= nodig:
         return None

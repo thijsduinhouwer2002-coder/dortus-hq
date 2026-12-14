@@ -18,7 +18,7 @@ from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, ui
 from .eigenschappen import eenheid_per_mm, zet_auto_diameter
 from .gesloten import gespiegeld, is_gesloten
 
-from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, steel, te_dicht  # maten: maat.py
+from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, kraag_reik, steel, te_dicht  # maten: maat.py
 
 # Exact-solver: Self Intersection uit. Afwijking van het ontwerp, gemeten 8 nov in 4.2.23 en 5.2.3:
 # met use_self aan gaf dezelfde snede op de arm van 261K driehoeken open delen (zie ontwerp.md).
@@ -372,6 +372,9 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                     "cj_klik_r": maat.get("klik_r", -1.0), "cj_klik_d": maat.get("klik_d", -1.0),
                     "cj_naad_r": maat.get("naad_r", -1.0), "cj_lip_d": maat.get("lip_d", -1.0),
                     "cj_kraag_r": maat.get("kraag_r", -1.0), "cj_kraag_graden": round(maat.get("kraag_graden", -1.0), 3),
+                    "cj_kraag_a_graden": round(maat.get("kraag_a_graden", -1.0), 3),
+                    "cj_kraag_b_graden": round(maat.get("kraag_b_graden", -1.0), 3),
+                    "cj_kraag_rand_mm": round(maat.get("kraag_rand", -1.0) / u, 3) if "kraag_rand" in maat else -1.0,
                     "cj_grens_graden": round(maat.get("grens_graden", -1.0), 2), "cj_solver": solver,
                     "cj_hoek": maat.get("hoek", -1), "cj_kogel_auto": inst.kogel_auto, "cj_auto_keuze": keuze, "cj_breedte_mm": round(breedte / u, 3) if breedte else -1.0,
                     "cj_bijgesteld": bijgesteld, "cj_pogingen": maat.get("pogingen", "")}
@@ -407,7 +410,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         if inst.soort == "KOGEL" and "naad_r" in maat:  # vlak door het kogelmidden; trechter reikt het verst
             diepte = maat["naad_r"] + 0.5 * maat["r"] + 2 * maat["s"] + abs(maat["schuif"])
             if "kraag_r" in maat:  # kegelvormige spleet: reikt kraag_r * tan(halve kraaghoek) van het vlak
-                diepte = max(diepte, maat["kraag_r"] * math.tan(math.radians(maat["kraag_graden"] / 2)) + 2 * maat["s"])
+                diepte = max(diepte, kraag_reik(maat) + 2 * maat["s"])
         else:  # vlak bij de cursor; kogel of pen steekt tot midden_z + r of top_z uit
             diepte = max(abs(maat["midden_z"]) + maat["r"], abs(maat.get("top_z", 0.0))) + 2 * maat["s"]
         ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
