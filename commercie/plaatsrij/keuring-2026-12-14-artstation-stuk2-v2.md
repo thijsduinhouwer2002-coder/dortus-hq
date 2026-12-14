@@ -61,3 +61,39 @@ Akkoord: nee
 Cijfers deel C: 6, 6, 6 (was 5, 5, 5). Beter door de haarkleur en de weg gewerkte pixels, nog niet op het niveau van [Cut Flex](https://assets.superhivemarket.com/store/productimage/1361086/image/xlarge-6a03fd998dafc569e4434b2e3a7636e4.png): daar is het materiaal egaal en het mechaniek groot in beeld.
 
 Wat het waarschijnlijk wel over de lat krijgt (kan, de keurder bouwt niet): het gezicht niet van zo dichtbij en niet scherp laten zien (de fouten zitten vooral in pony, ogen en mond), bijvoorbeeld een kader van schouder tot hand met het gezicht onscherp of half buiten beeld. Niet doen: hoofd en romp van de originele avatar mengen met een arm uit de dichte kopie; dan toont de tegel iets wat de add-on niet maakt (regel 5). Daarnaast het gewricht groter in beeld; de jury noemt het "crude".
+
+---
+
+## Nakeuring v3, 14 dec 2026, aparte keurder (Claude)
+Wat ik keurde: `stuk2-tegel-v2-1200.jpg` uit commit a15486c5 ("tegel v3, schouder tot hand"), bekeken met Read op ware grootte, op 240x240, uitsnede linkerrand en uitsnede gewricht (3x). Naast [Cut Flex](https://assets.superhivemarket.com/store/productimage/1361086/image/xlarge-6a03fd998dafc569e4434b2e3a7636e4.png) (curl 14 dec, Read). Ook gelezen: blinde-testuitslag `organisatie/blindtest/uitslag/artstation-stuk2-v2-2026-12-14-0241.md` (v2b, GESLAAGD 2,0). Uitslag ronde 3 op v3 nog niet gezien.
+Akkoord: nee
+
+| # | Toets | Uitslag | Wat ik zag |
+|---|---|---|---|
+| 1 | Gezicht buiten beeld | ja (feit, hoog) | Geen hoofd, haar of gezicht in beeld. De pixel- en gatenfouten van v2/v2b zijn daarmee weg. |
+| 2 | Geen nep-rok, geen persoon, geen origineel model gemengd | ja (feit hoog; mengen vermoeden niet, midden) | Alleen een witte mouw, een blote arm en hand. Linksonder in de hoek een klein lichtgrijs vlekje (rand van romp of heup), geen rok. Mouw en arm hebben dezelfde vlakke facetten, past bij één dichte kopie; ik zie geen origineel model ertussen. |
+| 3 | Alleen gratis functies | ja (feit, hoog) | Eén Pin in de elleboog, Exploded view, passingstatus "Good fit"; zie A2 hierboven. Melding "Joint placed. Good fit." zelf niet gezien, alleen het woord van de bouwer. |
+| 4 | Leesbaar op 240 px | deels (feit, hoog) | Kop en "Click where it bends" goed leesbaar. Gewricht is een groen blokje van zo'n 12 px, label "Elbow: Good fit" net leesbaar. De arm is een dunne horizontale streep; bovenste en onderste derde van de tegel zijn leeg zwart. |
+| 5 | Herkenbaar als personage | nee (feit, hoog) | Zonder gezicht, haar, strik of vest is het een witte mouw met een kale, hoekige arm. Niets zegt nog "VRoid" of "anime". Het lijkt eerder een etalagepop of een ledenpop, precies wat de jury weg wilde hebben. De blinde test op v2b gaf plek 2 juist omdat Gemini het anime-personage zag ("catches my eye by using a VRoid-style anime character"); dat voordeel is nu weg. |
+| 6 | Gewricht als onderwerp | zwak (feit gezien, oordeel vermoeden midden) | Groter dan v2b, maar het oogt als een groen halter tussen twee stompen: twee egale kragen en een staafje, platte facetten, geen tweede deel of snede die uitlegt hoe het klikt. Cut Flex toont per gewricht het mechaniek groot, egaal en met schaduw. De jury noemde het al "crude green joint"; dat is niet opgelost. |
+| 7 | Mouw | nee (feit, hoog) | De mouw eindigt als een buis met een vlak afgesneden rand, de bovenarm steekt er los uit. Op dit kader is dat het grootste vlak in beeld en het oogt onaf. |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 5 | Schoner dan v2b (geen kapot gezicht), maar leeg: een lage-poly arm op zwart, twee derde van de tegel ongebruikt. Cut Flex vult elk vak met één groot, glad mechaniek. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 5 | Als character artist zie ik geen karakter meer, alleen een arm met een groen staafje. Ik klik eerder op Cut Flex. |
+| Zou Thijs er trots op zijn? | 5 | Het lost het gezichtsprobleem op door het personage weg te halen, en daarmee ook de reden waarom stuk 2 het beter deed dan de ledenpop. |
+
+Cijfers: 5, 5, 5 (v2b was 6, 6, 6). Akkoord nee. Ook bij een GESLAAGD in ronde 3 blijft het nee door de cijfers onder 8; zonder GESLAAGD is akkoord altijd nee (een akkoord zonder GESLAAGD zou hooguit voorwaardelijk zijn).
+
+### Moet (blokkeert akkoord)
+1. Het personage moet herkenbaar blijven. Minstens één kenmerk van de avatar in beeld (schouder met vest en strik, een punt van het haar, of het gezicht onscherp en half buiten de rand), zodat het een VRoid-karakter is en geen ledenpop. Niet: origineel hoofd mengen met de kopie (regel 5, zie vorige nakeuring).
+2. Kader vullen: arm schuin of gebogen door de tegel (elleboog iets gebogen laat ook zien dat het gewricht werkt), gewricht minstens twee keer zo groot als nu. Geen leeg zwart boven en onder de arm.
+3. De mouw mag niet eindigen als een losse buis met vlakke rand in het midden van het beeld: uitsnede zo dat de mouw aansluit op de romp, of de rand buiten beeld.
+4. Blinde test ronde 3 moet GESLAAGD zijn. Let op: v2b is al GESLAAGD (Gemini 2,0, alleen één rechter want Mistral deed niet mee). Als v3 lager scoort dan v2b, is v3 een stap terug.
+
+### Kan (mag later)
+- Overweeg terug naar v2b met het hoofd half buiten beeld of onscherp (diepte van veld) in plaats van helemaal weg; dat houdt het karakter en verbergt de gezichtsfouten.
+- Gewricht met wat meer Exploded, of een kleine inzet met de pen los, zodat "click" zichtbaar wordt.
+- Screenshot van "Joint placed. Good fit." bewaren als bewijs bij A2.
