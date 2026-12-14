@@ -1,5 +1,5 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (main)
-GROOT: 21 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+GROOT: 24 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
 Referentie: referentie uit run 49341609385, commit e4aaefa45745d3743ee87d1d9ff776a26b14ce85, commitdatum 1797267479, 2026-12-14T17:42:37Z
 
 | plaatje | verschil met de vorige geslaagde run | |
@@ -8,22 +8,22 @@ Referentie: referentie uit run 49341609385, commit e4aaefa45745d3743ee87d1d9ff77
 | 10-winkel-paneel-x.png | 64988 px (3.134%), x 1636 tot 1889, y 348 tot 979 | GROOT |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 98 px (0.005%), ruis | |
-| 14-pro-knie-rood-x.png | gelijk | |
-| 14b-pro-knie-rood-los-x.png | gelijk | |
-| 15-figuur-paneel.png | 63649 px (24.273%), x 22 tot 247, y 348 tot 897 | GROOT |
-| 15-figuur-x.png | 64998 px (3.135%), x 816 tot 1531, y 429 tot 978 | GROOT |
+| 13d-pro-knie-dicht-x.png | 146 px (0.007%), ruis | |
+| 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
+| 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
+| 15-figuur-paneel.png | 63657 px (24.277%), x 22 tot 247, y 348 tot 897 | GROOT |
+| 15-figuur-x.png | 65091 px (3.139%), x 814 tot 1531, y 429 tot 978 | GROOT |
 | 16-figuur-rig-paneel.png | 59841 px (22.821%), x 17 tot 252, y 348 tot 893 | GROOT |
 | 16-figuur-rig-x.png | 59841 px (2.886%), x 1301 tot 1536, y 429 tot 974 | GROOT |
 | 16a-rig-boven-paneel.png | 29673 px (11.316%), x 22 tot 247, y 576 tot 897 | GROOT |
 | 16a-rig-boven-x.png | 29673 px (1.431%), x 1306 tot 1531, y 657 tot 978 | GROOT |
 | 17-figuur-heel-paneel.png | 60099 px (22.920%), x 17 tot 267, y 348 tot 896 | GROOT |
-| 17-figuur-heel-x.png | 61593 px (2.970%), x 614 tot 1551, y 172 tot 977 | GROOT |
+| 17-figuur-heel-x.png | 61599 px (2.971%), x 614 tot 1551, y 172 tot 977 | GROOT |
 | 19-mens-paneel.png | gelijk | |
-| 19-mens-x.png | 8546 px (0.412%), x 750 tot 1164, y 200 tot 590 | GROOT |
-| 2-gewricht-x.png | 60933 px (2.939%), x 646 tot 1531, y 429 tot 972 | GROOT |
-| 20-testkaart.png | 4 px (0.000%), ruis | |
-| 20d-testkaart-getal.png | gelijk | |
+| 19-mens-x.png | 8024 px (0.387%), x 750 tot 1164, y 201 tot 703 | GROOT |
+| 2-gewricht-x.png | 61008 px (2.942%), x 220 tot 1531, y 411 tot 972 | GROOT |
+| 20-testkaart.png | 1224 px (0.059%), x 203 tot 937, y 507 tot 607 | GROOT |
+| 20d-testkaart-getal.png | 17478 px (0.843%), x 45 tot 1907, y 291 tot 1063 | GROOT |
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | 60878 px (2.936%), x 1304 tot 1531, y 429 tot 973 | GROOT |
 | 30-delen-na-paneel.png | 63201 px (24.103%), x 17 tot 252, y 348 tot 897 | GROOT |
@@ -31,17 +31,17 @@ Referentie: referentie uit run 49341609385, commit e4aaefa45745d3743ee87d1d9ff77
 | 30a-delen-voor-paneel.png | 29001 px (11.060%), x 22 tot 247, y 605 tot 897 | GROOT |
 | 30a-delen-voor-x.png | 29001 px (1.399%), x 1306 tot 1531, y 686 tot 978 | GROOT |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 37 px (0.002%), ruis | |
-| 6-rood-x.png | gelijk | |
-| 7-plat-x.png | 94 px (0.005%), ruis | |
-| 8-winkel-x.png | gelijk | |
-| 9-winkel-rood-x.png | gelijk | |
+| 5-waaier-x.png | 412 px (0.020%), ruis | |
+| 6-rood-x.png | 932 px (0.045%), x 893 tot 977, y 457 tot 547 | GROOT |
+| 7-plat-x.png | 127 px (0.006%), ruis | |
+| 8-winkel-x.png | 72 px (0.003%), ruis | |
+| 9-winkel-rood-x.png | 47 px (0.002%), ruis | |
 | d1-slot-paneel.png | 47941 px (18.283%), x 17 tot 252, y 348 tot 831 | GROOT |
 | d1-slot.png | 47941 px (2.312%), x 1301 tot 1536, y 429 tot 912 | GROOT |
 | d2-venster-paneel.png | 47941 px (18.283%), x 17 tot 252, y 348 tot 831 | GROOT |
 | d2-venster.png | 47941 px (2.312%), x 1301 tot 1536, y 429 tot 912 | GROOT |
-| p13-d-x.png | gelijk | |
-| p13-e-x.png | gelijk | |
-| p14b-e-x.png | gelijk | |
+| p13-d-x.png | 57 px (0.003%), ruis | |
+| p13-e-x.png | 8 px (0.000%), ruis | |
+| p14b-e-x.png | 9 px (0.000%), ruis | |
 | 11-scharnier-x.png | verdwenen (wel in de referentie) | |
 | 12-scharnier-rood-x.png | verdwenen (wel in de referentie) | |
