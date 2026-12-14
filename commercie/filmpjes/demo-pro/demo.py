@@ -724,7 +724,7 @@ def figuur_lijst():
 # ================================================================ demo-pro: het verloop
 VOOR = Quaternion((0, 0, 1), math.radians(200)) @ Quaternion((1, 0, 0), math.radians(78))   # bijna van voren
 ZIJ = Quaternion((0, 0, 1), math.radians(290)) @ Quaternion((1, 0, 0), math.radians(80))    # van opzij: knie buigt naar voren
-FRAC = float(os.environ.get("CJ_FRAC", "0.66"))   # figuur rechts van het midden: dicht bij het paneel (staande uitsnede)
+FRAC = float(os.environ.get("CJ_FRAC", "0.75"))   # figuur rechts van het midden: dicht bij het paneel (staande uitsnede)
 
 
 def zicht_rechts(objs, factor=1.0, rot=None, frac=FRAC):
@@ -814,7 +814,7 @@ def verloop():
     yield 0.4
     _, gebied = gebied_3d()
     rv = gebied.spaces.active.region_3d
-    loc, d, r = zicht_rechts(zichtbaar(), 1.0, VOOR)
+    loc, d, r = zicht_rechts(zichtbaar(), 0.85, VOOR)
     rv.view_location, rv.view_distance, rv.view_rotation = loc, d, r
     yield 0.4
     film["metingen"]["ui"] = rect("UI")
@@ -845,21 +845,21 @@ def verloop():
     film["metingen"]["objecten_nieuw"] = len(bpy.context.scene.objects) - voor
     deel("figuur klaar")
     yield 0.8
-    yield kader_rechts(stukken(), duur=0.9)
+    yield kader_rechts(stukken(), duur=0.9, factor=0.85)
     yield 1.6
     if klaar_bij("figuur"):
         return
     # ---------------------------------------------------------- Exploded view: dicht, open, dicht
     inst = bpy.context.scene.click_joints
     film["metingen"]["exploded_begin"] = bool(inst.uit_elkaar)
-    for stand in ([False, True, False] if inst.uit_elkaar else [True, False]):
+    for nr, stand in enumerate([False, True, False] if inst.uit_elkaar else [True, False]):
         yield from druk("Exploded view", vak=rect("UI"), scrol=10)
         yield 0.3
         if bool(inst.uit_elkaar) != stand:
             film["vangnet"].append(f"exploded {stand}")
             inst.uit_elkaar = stand
-        deel(f"exploded {'open' if stand else 'dicht'}")
-        yield kader_rechts(stukken(), duur=0.7)
+        deel(f"exploded {nr} {'open' if stand else 'dicht'}")
+        yield kader_rechts(stukken(), duur=0.7, factor=0.85)
         yield 1.3
     if klaar_bij("exploded"):
         return
@@ -932,7 +932,7 @@ def verloop():
     if klaar_bij("knie"):
         return
     # ---------------------------------------------------------- Export STL, dan de bestanden in het venster
-    yield kader_rechts(stukken(), duur=0.9, rot=VOOR)
+    yield kader_rechts(stukken(), duur=0.9, factor=0.85, rot=VOOR)
     yield 0.3
     exportmap = os.path.join(os.path.dirname(bpy.data.filepath), "click_joints")
     t_klik = time.time()
@@ -960,9 +960,9 @@ def verloop():
             klik()
             deel("venster open")
             yield 0.8
-            m = yield from wacht_ocr("click_joints", keer=15)
+            m = yield from wacht_ocr("click joints", keer=12)   # opname 1: tesseract leest de _ als spatie
             if m is None:
-                m = yield from wacht_ocr("click joints", keer=3)
+                m = yield from wacht_ocr("click_joints", keer=3)
             if m:
                 yield from naar(m[0], m[1], 0.5)
                 yield 0.15

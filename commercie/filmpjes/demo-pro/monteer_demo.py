@@ -47,7 +47,7 @@ def plan(film):
     d = film["delen"]
     eind = d.get("eind", max(d.values()))
     fig = d.get("knop Figure from rig", d.get("figuur klaar", 3.0))
-    exp = min([v for k, v in d.items() if k.startswith("exploded ")] or [fig + 3.0])
+    exp = min([v for k, v in d.items() if k.startswith("exploded ")] or [fig + 3.6]) - 0.3   # deel komt 0,3 s na de klik
     knie = d.get("onderbeen", d.get("bend begin", exp + 6.0)) - 1.0
     export = d.get("knop Export STL", d.get("export", knie + 5.0)) - 0.4
     kaarten = [
@@ -125,7 +125,7 @@ def main(opn, uit):
     kaarten, eind = plan(film)
     muis, pl = muis_lees(opn), pijl()
     ui = film["metingen"].get("ui") or [W - 520, 0, 520, H]
-    x_rechts = max(0, min(W - VW, ui[0] + ui[2] - VW))
+    x_rechts = max(0, min(W - VW, ui[0] + ui[2] - VW - 60))   # de tabstrook rechts mag eraf, de figuur niet
     venster = film["delen"].get("venster open", 1e9)
     still_t = film["delen"].get("figuur klaar", 5.0) + 2.4
     lagen_l, lagen_s = {}, {}
