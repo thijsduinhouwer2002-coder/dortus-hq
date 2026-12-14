@@ -111,9 +111,12 @@ for n in namen:
 # Opnieuw 13 dec (kapitein Click Joints, masterplan stap 2): gratis 0.1.11 = 0.1.10 plus meld.py (knop "Rate Click Joints"
 # naar de reviews op extensions.blender.org na de eerste Good fit, zoals 0.1.6; geen tekstregel meer) en manifest 0.1.11.
 # Keuring keuring/2026-12-13-gratis-0111.md. Nergens de betaalde versie.
+# Opnieuw 14 dec (b8046807, kern 0.1.12): passing.py (nieuwe straal(): een gemiste straal langs een rand nog eens licht
+# gedraaid) en cursor_lid.py (gebruikt passing.straal). Keuring keuring/2026-12-14-verschoven-straal.md, akkoord ja voor
+# de code; deze lijst was in die commit vergeten (e2e run 49260976103 rood op deze stap).
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
-    "cursor_lid.py": "5c1a889f796c654765cc24b4e3f445814170d9d8f522e4dd6bee84c2bde1b7c1",
+    "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
     "blender_manifest.toml": "9d96d450049d5b4f09d24b4a495141e971c312e9093c130a396d7aa242b0f656",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
@@ -127,7 +130,7 @@ GEKEURD = {
     "maat.py": "db5be6fea8bf18b478ba699a5cf68f564aeb7f33e7923f226b4cff108d2c9a9f",
     "meld.py": "3ee6859ec72152e14178b9f9560302a10fa1a841d9aab7deb1b92b08ca5dfd3c",
     "paneel.py": "b5f58a4f6ab66efe98bcc597f83151ce08dad9cececf079434b653c9583392da",
-    "passing.py": "26d843fc8fd39a519b82539811365cfe46d8115072ddafd85e9ca61889ea3aa9",
+    "passing.py": "8617d29c596e0d84e59d4e199f7c642d84ee4efc033e0b905e42ec48941c3d39",
     "schaal.py": "646124d04f8b043d02e27f1b3084c6ee8f204e5e785823d7a31d1e002613cdbe",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
