@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261214T014344",
+   "namespace": "dortus",
+   "value": "Gratis add-on op VRoid: kleuren per hoekpunt uit de glb-textures met baseColorFactor; Body_gesloten hide_render anders bruine vlekken",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797212625055,
+   "updatedAt": 1797212625055
+  }
+ ]
+}

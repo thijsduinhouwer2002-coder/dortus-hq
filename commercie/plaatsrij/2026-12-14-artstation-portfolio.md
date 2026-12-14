@@ -80,6 +80,9 @@ Blender, ball joints, 3D print, poseable figure, Blender add-on, free add-on, ar
 
 ---
 
+**Nieuwe tegel v2 (14 dec, ±02:45 NL):** `C:\Users\thijs\Projects\dortus-hq\commercie\plaatsrij\artstation-2026-12-14\stuk2-tegel-v2-1200.jpg` vervangt de ledenpop (jury: "te basic"). Render uit Blender 5.3.0 met de gratis Click Joints 0.1.11 (live op extensions.blender.org): VRoid AvatarSample_D (CC0) op 300 mm, Make watertight, Place joint met Pin in de linkerelleboog, Blender zei "Joint placed. Good fit." (GEZIEN), Exploded view aan. Kleuren per hoekpunt overgenomen uit de eigen textures van de avatar; de groene ring is het passingmateriaal van de add-on. Uitsnede tot de zoom van het vest: Make watertight laat de rok weg, dus geen nep-rok. Tekst: "Free: one joint at a time", "Click where it bends", "Elbow: Good fit", label "Render". Kan in de beschrijving: "Colours taken from the avatar's own textures for this render; the joint parts come out uncoloured."
+Blinde test: eerste versie NIET GESLAAGD (Gemini 2,5, `organisatie/blindtest/uitslag/artstation-stuk2-v2-2026-12-14-0234.md`: "broken textures"); na haarkleur en nettere kleuren **GESLAAGD, Gemini 2,0** (`artstation-stuk2-v2-2026-12-14-0241.md`, twee keer plek 2, eerste keus Cut Flex; jury wil een strakkere render zonder "low-poly glitch"). Keuring (aparte keurder): **nee**, cijfers 6, 6, 6 na nakeuring (`commercie/plaatsrij/keuring-2026-12-14-artstation-stuk2-v2.md`): rafels in de pony, uitgesmeerde ogen en mond en het vestpatroon (geometrie van de dichte kopie). Dus nog niet plaatsen; volgende stap: kader van schouder tot hand met het gewricht groter in beeld, daarna Daan.
+
 ## Stuk 3: van rig naar figuur (utm_source=artstation-rig)
 
 **Titel**
