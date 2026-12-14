@@ -6,9 +6,9 @@ Referentie: referentie uit run 49275791086, commit ec19196488ae973d6dadbea826e56
 |---|---|---|
 | 1-paneel-x.png | 33862 px (1.633%), x 1316 tot 1541, y 429 tot 780 | GROOT |
 | 13-pro-knie-schoon-x.png | gelijk | |
-| 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | gelijk | |
-| 14-pro-knie-rood-x.png | gelijk | |
+| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
+| 13d-pro-knie-dicht-x.png | 55 px (0.003%), ruis | |
+| 14-pro-knie-rood-x.png | 12 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 16-figuur-rig-paneel.png | 59776 px (22.875%), x 21 tot 246, y 348 tot 894 | GROOT |
 | 16-figuur-rig-x.png | 92451 px (4.458%), x 571 tot 1918, y 28 tot 975 | GROOT |
@@ -25,9 +25,9 @@ Referentie: referentie uit run 49275791086, commit ec19196488ae973d6dadbea826e56
 | 30-delen-na-x.png | 74452 px (3.590%), x 636 tot 1918, y 108 tot 977 | GROOT |
 | 30a-delen-voor-paneel.png | 28829 px (11.032%), x 22 tot 246, y 605 tot 896 | GROOT |
 | 30a-delen-voor-x.png | 28829 px (1.390%), x 1317 tot 1541, y 686 tot 977 | GROOT |
-| p13-d-x.png | gelijk | |
-| p13-e-x.png | gelijk | |
-| p14b-e-x.png | gelijk | |
+| p13-d-x.png | 33 px (0.002%), ruis | |
+| p13-e-x.png | 1 px (0.000%), ruis | |
+| p14b-e-x.png | 7 px (0.000%), ruis | |
 | 10-winkel-paneel-x.png | verdwenen (wel in de referentie) | |
 | 11-scharnier-x.png | verdwenen (wel in de referentie) | |
 | 12-scharnier-rood-x.png | verdwenen (wel in de referentie) | |
