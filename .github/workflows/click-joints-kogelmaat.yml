@@ -8,6 +8,7 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 # Run 4 (14 dec, kraag-naad, tak claude/blender-kraag-naad): "voor" is de stand van main waar de tak op staat
 # (merge-base, opening 0,98 en bolnaad), "na" deze commit met de kraag; plus kraag_r, kraaghoek, vrije steel volgens de
 # add-on, en een render van de nek (buiten en doorsnede) naar de tak schermen, map blender-gewrichten/kraag-naad.
+# Run 6: render kleurt deel A (kogel) en B (kom) uit de vorm, niet uit de eigenschappen.
 # Run 5: met de kraag de dikste steel met Good fit (run 4 gaf de nek van D stand 30 met een dunnere steel).
 on:
   push:
@@ -148,10 +149,21 @@ jobs:
               m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = kleur
               m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.6
               return m
-          m_a, m_b, m_r = mat("A", (0.25, 0.42, 0.62, 1)), mat("B", (0.95, 0.5, 0.15, 1)), mat("rest", (0.75, 0.75, 0.75, 1))
+          m_a, m_b, m_r = mat("A", (0.12, 0.3, 0.6, 1)), mat("B", (0.95, 0.5, 0.15, 1)), mat("rest", (0.6, 0.6, 0.6, 1))
+          from mathutils.bvhtree import BVHTree
+
+          def bevat(o, p):
+              # op de echte plek (geen Exploded view in kit.blend): punt binnen de mesh (dichtstbijzijnde vlak)
+              me = o.data
+              bvh = BVHTree.FromPolygons([o.matrix_world @ v.co for v in me.vertices], [list(f.vertices) for f in me.polygons])
+              loc, nor, _, _ = bvh.find_nearest(p)
+              return loc is not None and (p - loc).dot(nor) < 0
+          rk = a["cj_kogel_r"] + a.get("cj_speling_mm", 0.2) * u
+          deel_a = next((o for o in delen if bevat(o, c)), None)  # de kogel
+          deel_b = next((o for o in delen if o is not deel_a and bevat(o, c + as_ * (rk + 1.0 * u))), None)  # boven de kom
+          print("[render] A", deel_a.name if deel_a else None, "B", deel_b.name if deel_b else None, flush=True)
           for o in delen:
-              dicht = (Vector(o.get("cj_centrum", (1e9, 1e9, 1e9))) - c).length < 1e-4 * u
-              m = m_a if o is a else (m_b if dicht and o.get("cj_deel") == "B" else m_r)
+              m = m_a if o is deel_a else (m_b if o is deel_b else m_r)
               o.data.materials.clear()
               o.data.materials.append(m)
               for p in o.data.polygons:
@@ -163,7 +175,7 @@ jobs:
           sc.render.image_settings.file_format = "PNG"
           w = bpy.data.worlds.new("w")
           w.use_nodes = True
-          w.node_tree.nodes["Background"].inputs[0].default_value = (0.9, 0.9, 0.92, 1)
+          w.node_tree.nodes["Background"].inputs[0].default_value = (1.0, 1.0, 1.0, 1)
           w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
           sc.world = w
           zon = bpy.data.objects.new("zon", bpy.data.lights.new("zon", "SUN"))
