@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-blender-kraag-naad) (terugval: laatste run, geslaagd of niet)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 49385274089, commit c1b0f6090c487b4b9afef1172761e5fee4b1ea8f, 2026-12-14T20:43:03Z
+GROOT: 5 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+Referentie: run 49388449879, commit 3aebd406d86b2f696b3059b267af803df030cc8b, 2026-12-14T20:59:18Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -19,11 +19,11 @@ Referentie: run 49385274089, commit c1b0f6090c487b4b9afef1172761e5fee4b1ea8f, 20
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
-| 19-mens-paneel.png | gelijk | |
-| 19-mens-x.png | gelijk | |
+| 19-mens-paneel.png | 133 px (0.047%), x 122 tot 178, y 316 tot 407 | GROOT |
+| 19-mens-x.png | 10934 px (0.527%), x 759 tot 1807, y 186 tot 653 | GROOT |
 | 2-gewricht-x.png | 20 px (0.001%), ruis | |
-| 20-testkaart.png | gelijk | |
-| 20d-testkaart-getal.png | gelijk | |
+| 20-testkaart.png | 6856 px (0.331%), x 142 tot 973, y 433 tot 601 | GROOT |
+| 20d-testkaart-getal.png | 27873 px (1.344%), x 47 tot 1904, y 296 tot 1076 | GROOT |
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | gelijk | |
 | 30-delen-na-paneel.png | gelijk | |
@@ -32,8 +32,8 @@ Referentie: run 49385274089, commit c1b0f6090c487b4b9afef1172761e5fee4b1ea8f, 20
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | gelijk | |
-| 6-rood-x.png | gelijk | |
-| 7-plat-x.png | gelijk | |
+| 6-rood-x.png | 13 px (0.001%), ruis | |
+| 7-plat-x.png | 42797 px (2.064%), x 485 tot 943, y 192 tot 897 | GROOT |
 | 8-winkel-x.png | gelijk | |
 | 9-winkel-rood-x.png | gelijk | |
 | d1-slot-paneel.png | gelijk | |
