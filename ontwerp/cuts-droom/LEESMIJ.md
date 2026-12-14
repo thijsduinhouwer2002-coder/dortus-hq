@@ -3,6 +3,14 @@
 Opdracht Thijs 14 dec 16:53: nieuwe winkelbeelden voor Click Cuts met de formule van Click Joints (droom eerst, echte renders), meerdere rondes tot het top is, voor Gumroad, Superhive, BOOTH en itch. Kaart: `commercie/plaatsrij/2026-12-15-clickcuts-beelden.md`.
 
 ## Model en licentie
+## Model sinds ronde 2 (render 4)
+
+Kite Shield van Poly Haven (Ulan Cabanilla), licentie **CC0**, https://polyhaven.com/a/kite_shield (licentie: https://polyhaven.com/license, GEZIEN met curl). Op ware grootte: 1394 mm hoog, 543 mm breed. De workflow haalt het via de API van Poly Haven op (1k glTF); het model staat niet in de repo. `DROOM_MODEL=schild` in `bron/instellingen.env` kiest het schild, anders de helm hieronder. Links in het hoofdbeeld staat het schild met zijn eigen textuur; voor de snede wordt een kopie eerst één dichte vorm (voxel remesh 1,2 mm), omdat bord en beslag losse overlappende schillen zijn. Printer: Bambu Lab A1 (256 mm). Uitkomst render 4: 18 delen, 77 pennen, alles groen, 6 bedden.
+
+Waarom gewisseld: keuring ronde 1 (5/5/5) zag de helm als schedel of ei met een gesmolten oppervlak.
+
+## Model ronde 1 (helm)
+
 Sci-Fi Helmet uit KhronosGroup glTF-Sample-Assets, licentie **CC0 1.0** (Michael Pavlovic 2017; glTF Norbert Nopper). Bron en licentie: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SciFiHelmet (metadata.json, GEZIEN met curl in de workflow). Het model staat niet in de repo; de workflow haalt het op. Geen AI-beeld, geen AI-persoon, geen foto.
 
 ## Wat er echt gebeurt (alles in `bron/`, draait in `.github/workflows/cuts-droom.yml`)

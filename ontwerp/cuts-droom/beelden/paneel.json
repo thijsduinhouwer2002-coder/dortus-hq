@@ -1,27 +1,28 @@
 {
  "model_mm": [
-  213.7,
-  290.9,
-  303.1
+  543.2,
+  134.7,
+  1394.0
  ],
  "helm": {
-  "model": "Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0 (Michael Pavlovic 2017; glTF Norbert Nopper)",
-  "wand_doel_mm": 3.0,
-  "slechte_randen": 0,
-  "volume_mm3": 955556,
-  "wand_gemeten": {
-   "metingen": 634,
-   "mediaan_mm": 3.1,
-   "p5_mm": 2.44,
-   "p95_mm": 17.42
-  },
-  "open_onder_mm": 40.8
+  "model": "Kite Shield, Poly Haven (Ulan Cabanilla), CC0, https://polyhaven.com/a/kite_shield",
+  "voxel_mm": 1.2
  },
  "split": [
   "FINISHED"
  ],
- "stukken": 8,
+ "stukken": 18,
  "status": [
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
+  "groen",
   "groen",
   "groen",
   "groen",
@@ -31,15 +32,15 @@
   "groen",
   "groen"
  ],
- "printer": "A1MINI",
+ "printer": "A1",
  "formaat": "STL",
  "pen_mm": 5.0,
  "speling_mm": 0.2,
  "uitslag_fout": "StopIteration()",
  "kader_mm": [
-  240.4,
-  327.3,
-  340.9
+  633.1,
+  134.1,
+  1683.6
  ],
  "zijbalk_px": [
   2444,

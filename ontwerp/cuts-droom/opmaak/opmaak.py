@@ -110,9 +110,9 @@ def opslaan(img, naam, maat=None):
 
 # ------------------------------------------------------------------ teksten (Engels, en Japans voor BOOTH)
 TEKST = {
-    "en": {"kop": ["Full-size helmet.", "Small printer."], "naam": "Click Cuts",
+    "en": {"kop": ["Life-size shield.", "Home printer."], "naam": "Click Cuts",
            "sub": "Pick your printer. Click once. Every part fits.", "render": RENDER_EN},
-    "ja": {"kop": ["実物大のヘルメットも、", "小さなプリンターで。"], "naam": "Click Cuts",
+    "ja": {"kop": ["実物大の盾も、", "家庭用プリンターで。"], "naam": "Click Cuts",
            "sub": "ワンクリックで、ベッドに収まるパーツに分割。", "render": RENDER_JA},
 }
 
@@ -167,11 +167,11 @@ def held(render, meta, uit, maat=None, crop=None, taal="en", vorm="breed", bijsc
         y += 2 * regel + int(f1.size * (0.45 if taal == "ja" else 0.3))
         pil(img, (mx, y), t["naam"], fn, icoon=True, anchor="m")
     # pijl van het hele model naar de delen, met "1 click" (zoals Split 3D Print en ons paard)
-    xa, xb_ = vak["vak_bed"][1] * W, vak["vak_na"][0] * W
+    xa, xb_ = max(vak["vak_bed"][1], vak["vak_voor"][1]) * W, vak["vak_na"][0] * W
     if xb_ - xa > 0.07 * W:
         ya = (0.42 if vorm == "breed" else 0.62) * H
         d = ImageDraw.Draw(img)
-        x1, x2 = int(xa + 0.2 * (xb_ - xa)), int(xb_ - 0.2 * (xb_ - xa))
+        x1, x2 = int(xa + 0.18 * (xb_ - xa)), int(xb_ - 0.28 * (xb_ - xa))
         dik = max(3, int(0.006 * H))
         d.line((x1, ya, x2, ya), fill=GOUD, width=dik)
         k = max(10, int(0.022 * H))
@@ -345,9 +345,9 @@ def g_bed(W, H):
           bron=(int(0.36 * b.width), int(0.02 * b.height), int(0.99 * b.width), int(0.98 * b.height)))
     bed = round(m.get("bed_mm", 180))
     tekstblok(img, ["Every part", "fits your bed."],
-              f"Export lays the parts flat on {bed} mm beds and writes one 3MF, ready for your slicer.",
+              f"Export lays every part flat on {bed} mm beds and writes one 3MF, ready for your slicer.",
               int(0.05 * W), 0.32 * W, H * 0.5,
-              feit=f"This helmet: {m.get('stukken')} parts on {m.get('bedden')} beds")
+              feit=f"This shield: {m.get('stukken')} parts on {m.get('bedden')} beds")
     label(img, RENDER_EN, font("tekst", int(0.019 * H), "SemiBold"), int(0.025 * H))
     return img
 
@@ -365,9 +365,24 @@ def g_delen(W, H):
     return img
 
 
+def g_vlak(W, H):
+    m = lees("vlak_vlak.json") or {}
+    img = achtergrond(W, H)
+    x0, y0, x1, y1 = int(0.42 * W), int(0.08 * H), int(0.965 * W), int(0.92 * H)
+    kaart(img, os.path.join(RM, "vlak_vlak.png"), (x0, y0, x1, y1), rand=GOUD)
+    nr = str(m.get("label", ""))
+    voorbeeld = f", like {nr} where part {nr.split('-')[0]} meets part {nr.split('-')[1]}" if "-" in str(nr) else ""
+    tekstblok(img, ["Numbered for", "assembly."],
+              f"Each cut face gets pin holes where a pin fits, and an engraved part number{voorbeeld}.",
+              int(0.05 * W), 0.33 * W, H * 0.5,
+              feit=(f"{m['pen_d_mm']:g} mm pins, {m['speling_mm']:.2f} mm clearance" if m.get("pen_d_mm") else None))
+    label(img, RENDER_EN, font("tekst", int(0.019 * H), "SemiBold"), int(0.025 * H))
+    return img
+
+
 def alle_galerij():
-    for naam, f, nodig in (("g2-paneel", g_paneel, "paneel_paneel.json"), ("g3-blokje", g_blokje, "blokje_uitslag.json"),
-                           ("g4-bed", g_bed, "bed_bed.json"), ("g5-delen", g_delen, "blokje_a_exploded.png")):
+    for naam, f, nodig in (("g2-paneel", g_paneel, "paneel_paneel.json"), ("g3-vlak", g_vlak, "vlak_vlak.png"),
+                           ("g4-bed", g_bed, "bed_bed.json")):
         if os.path.exists(os.path.join(RM, nodig)):
             galerij(naam, f)
         else:
