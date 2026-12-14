@@ -36,6 +36,61 @@ def laad():
     return ob, dims
 
 
+def echte_huid(stukken, echt):
+    """Delen krijgen de normalen en de UV van het echte model (Data Transfer), zodat het oppervlak strak is zoals
+    het origineel en niet gekreukt door de voxel remesh. De kleur van elk deel blijft, over de echte textuur heen
+    (HB_TINT), zodat je het kruis van het schild ook rechts terugziet. Alleen voor het beeld: de vorm verandert niet."""
+    beeld = None
+    for m in echt.data.materials:
+        if m and m.node_tree and "body" in m.name.lower():
+            beeld = next((n.image for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image
+                          and "diff" in n.image.name.lower()), None)
+    if beeld is None:
+        for m in echt.data.materials:
+            if m and m.node_tree:
+                beeld = beeld or next((n.image for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image), None)
+    tint = float(os.environ.get("HB_TINT", "0.55"))
+    afst = float(os.environ.get("HB_HUID_AFST", "2.5"))
+    for o in stukken:
+        if not o.data.uv_layers:
+            o.data.uv_layers.new(name="UVMap")
+        mod = o.modifiers.new("huid", "DATA_TRANSFER")
+        mod.object = echt
+        mod.use_loop_data = True
+        mod.data_types_loops = {"CUSTOM_NORMAL", "UV"}
+        mod.loop_mapping = "POLYINTERP_NEAREST"
+        mod.use_max_distance = True
+        mod.max_distance = afst
+        for x in bpy.context.view_layer.objects:
+            x.select_set(False)
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        try:
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+        except Exception as e:  # noqa: BLE001
+            print("[hb] huid niet toegepast", o.name, e)
+            o.modifiers.remove(mod)
+        if beeld is not None:
+            m = o.data.materials[0]
+            nt = m.node_tree
+            b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+            kleur = tuple(b.inputs["Base Color"].default_value)
+            tx = nt.nodes.new("ShaderNodeTexImage")
+            tx.image = beeld
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            mix.blend_type = "MIX"
+            mix.inputs[0].default_value = tint
+            a_in = next(s for s in mix.inputs if s.identifier == "A_Color")
+            b_in = next(s for s in mix.inputs if s.identifier == "B_Color")
+            uit = next(s for s in mix.outputs if s.identifier == "Result_Color")
+            nt.links.new(tx.outputs["Color"], a_in)
+            b_in.default_value = kleur
+            nt.links.new(uit, b.inputs["Base Color"])
+            b.inputs["Roughness"].default_value = 0.55
+    print("[hb] echte huid op", len(stukken), "delen, textuur", beeld.name if beeld else None)
+
+
 def main():
     global BX, BY
     ob, dims = laad()
@@ -44,6 +99,12 @@ def main():
     for b in bak:
         bpy.data.objects.remove(b)
     kleur_stukken(stukken)
+    echt0 = next((o for o in bpy.context.scene.objects if o.get("droom_echt")), None)
+    if echt0 is not None and os.environ.get("HB_ECHT_HUID", "1") == "1":
+        echt0.hide_set(False)
+        bpy.context.view_layer.update()
+        echte_huid(stukken, echt0)
+        echt0.hide_set(True)
     afstand = float(os.environ.get("HB_AFSTAND", str(BED * 1.9)))
     links, rechts = Vector((-afstand, 0, 0)), Vector((afstand * float(os.environ.get("HB_RECHTS", "0.6")), 0, 0))
     echt = next((o for o in bpy.context.scene.objects if o.get("droom_echt")), None)

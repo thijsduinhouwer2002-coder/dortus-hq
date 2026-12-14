@@ -88,7 +88,9 @@ jobs:
                 --python $HELMB_BRON/closeup_helm.py -- /tmp/hb >> /tmp/log.txt 2>&1
               cp /tmp/hb/*.png /tmp/hb/*.json /tmp/uit/ 2>/dev/null ;;
             vlak)
-              timeout 3000 $BL -b --factory-startup --python ontwerp/cuts-galerij/bron/snijvlak.py -- $HELMB_BRON/hb_helm.py /tmp/click_cuts.zip /tmp/helm /tmp/uit/vlak.png /tmp/uit/vlak.json 64 100 > /tmp/log.txt 2>&1 ;;
+              timeout 3000 $BL -b --factory-startup --python ontwerp/cuts-galerij/bron/snijvlak.py -- $HELMB_BRON/hb_helm.py /tmp/click_cuts.zip /tmp/helm /tmp/uit/vlak.png /tmp/uit/vlak.json 64 100 > /tmp/log.txt 2>&1
+              # snijvlak.py schrijft vast "Horse Statue" als model; hier het echte model en het bewijs uit het log
+              python3 -c "import json,re; p='/tmp/uit/vlak.json'; m=json.load(open(p)); log=open('/tmp/log.txt',errors='ignore').read(); m['model']='Kite Shield, Poly Haven (Ulan Cabanilla), CC0, https://polyhaven.com/a/kite_shield' if '$DROOM_MODEL'=='schild' else m['model']; m['model_log']=re.findall(r'schild klaar[^\\n]*', log)[:1]; json.dump(m, open(p,'w'), indent=1)" || true ;;
             paneel)
               $BL -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')" > /dev/null 2>&1
               LIBGL_ALWAYS_SOFTWARE=1 timeout 1500 xvfb-run --auto-servernum --server-args="-screen 0 2880x1620x24" \
