@@ -1,0 +1,109 @@
+name: "Demo Pro: echte schermopname Click Joints Pro 1.2.25 (demo-pro)"
+
+# 14 dec 2026, opdracht hoofdchat (Thijs: "een demo hoe het product werkt, dus de extensie"). Zelfde keten als
+# yt-lang-film.yml zonder stem: echte Blender 5.3.0 met interface onder Xvfb 1920x1080 (demo.py: echte X-muis, kliks
+# en OCR), dan montage (monteer_demo.py): liggend 16x9, staand 9x16 en een still 1600x900. Pro 1.2.25 uit commit
+# 4566f2f6f, gelijk aan de verkochte (plak-1.2.25.md). De Pro-zip komt nooit in de release (besluit Thijs 15 nov);
+# de release demo-pro-1 krijgt alleen de film, de beelden en de controles. Niets geplaatst.
+on:
+  push:
+    branches: [main]
+    paths: ["commercie/filmpjes/demo-pro/start.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  MAP: commercie/filmpjes/demo-pro
+  OPN: /tmp/opname
+  VROID: /home/maker/Documents/VRoid
+  AVATAR_ZIP: https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Systeempakketten (apt-snel)
+        uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip ffmpeg tesseract-ocr x11-xserver-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python-pakketten
+        run: |
+          python3 -m pip install --target /tmp/pylib mss==9.0.2 python-xlib
+          python3 -m pip install -q numpy pillow
+      - name: Blender 5.3.0, Pro-zip 1.2.25 en de avatar
+        run: |
+          V="5.3.0"; KORT="5.3"; B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 4566f2f6f 1.2.25 /tmp/pro.zip 7f60b5b9823b646ada715caff9a89da8318488308c6890a40a07c38c18d39997 | tee /tmp/pro-zip.txt
+          grep -q "GELIJK" /tmp/pro-zip.txt || { echo "FOUT: Pro-zip niet gelijk"; exit 1; }
+          sudo mkdir -p "$VROID" && sudo chown -R "$(id -u):$(id -g)" /home/maker
+          mkdir -p /tmp/avz && curl -fsSL --retry 3 -o /tmp/avz/a.zip "$AVATAR_ZIP" && unzip -o -q /tmp/avz/a.zip -d /tmp/avz
+          VRM=$(find /tmp/avz -iname '*.vrm' | head -1); [ -n "$VRM" ] || { echo "FOUT: geen .vrm in de zip"; exit 1; }
+          cp "$VRM" "$VROID/AvatarSample_D.glb"
+          /tmp/blender/blender -b --factory-startup --python-expr "import bpy; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; bpy.ops.wm.save_as_mainfile(filepath='$VROID/avatar.blend')"
+      - name: Opnemen (echt scherm 1920x1080, 30 bps)
+        env:
+          CJ_PYLIB: /tmp/pylib
+          CJ_TIMEOUT: "5400"
+        run: |
+          mkdir -p /tmp/klaar
+          bash $MAP/neem_op.sh $OPN /tmp/pro.zip || true
+          grep -E "KORT|Traceback|Error|KLAAR|deel " $OPN.log | tail -60 || true
+          cp $OPN.log /tmp/klaar/opname.log
+          [ -s $OPN/film.json ] || { echo "FOUT: geen film.json"; exit 1; }
+          ls -la /home/maker/Documents/VRoid/click_joints || true
+      - name: Montage
+        run: |
+          python3 $MAP/monteer_demo.py $OPN /tmp/klaar | tee /tmp/klaar/montage.json
+          cp $OPN/film.json /tmp/klaar/
+          for f in demo-pro-16x9 demo-pro-9x16; do
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/klaar/$f.mp4)
+            ffmpeg -v error -y -i /tmp/klaar/$f.mp4 -vf "fps=12/$D,scale=640:-1,tile=3x4" -frames:v 1 /tmp/klaar/$f-blad.jpg
+          done
+          mkdir -p /tmp/beelden && for s in 1 4 7 10 13 16 19 22 25 28 31 34 37 40; do
+            ffmpeg -v error -y -ss $s -i /tmp/klaar/demo-pro-16x9.mp4 -frames:v 1 -q:v 2 /tmp/beelden/s$s.jpg || true
+          done
+          cd /tmp/beelden && zip -q /tmp/klaar/beelden.zip *.jpg
+      - name: Controles (ffprobe, vangnet)
+        run: |
+          cd /tmp/klaar; ok=0
+          for f in demo-pro-16x9.mp4 demo-pro-9x16.mp4; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=nw=1 $f | tee -a ffprobe.txt
+          done
+          python3 - <<'PY' | tee vangnet.txt || ok=1
+          import json, sys
+          f = json.load(open("film.json"))
+          m = f.get("metingen", {})
+          print("vangnet:", f.get("vangnet"))
+          print("delen:", json.dumps(f.get("delen")))
+          print("metingen:", json.dumps({k: v for k, v in m.items() if k != "bend_spoor"}, ensure_ascii=False)[:3000])
+          sys.exit(1 if f.get("vangnet") else 0)
+          PY
+          exit $ok
+      - name: In de release zetten (alleen film, beelden en controles, nooit de Pro-zip)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/klaar 2>/dev/null || exit 1
+          TAG=demo-pro-1
+          echo "Demo Click Joints Pro 1.2.25 (demo-pro, 14 dec 2026): echte Blender 5.3.0-opname op AvatarSample_D (CC0). Niets geplaatst; wacht op oordeel Thijs." > /tmp/notes.md
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Demo Click Joints Pro (echte schermopname)" --notes-file /tmp/notes.md
+          for f in *; do
+            [ -s "$f" ] || continue
+            gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
+          done
