@@ -125,3 +125,4 @@ Let op: de kleuren komen van de textuur van de avatar; een print is één kleur 
 - Nakeuring 2 (ronde 4): deel C **8/8/8**; het hoekige is de echte vorm van de STL, binnen wat eerlijk kan haalt het de lat. Uitvergroting en MakerWorld goed. Enige open punt: de blinde test van dit beeld (r4); bij GESLAAGD is het akkoord ja zonder nieuwe nakeuring.
 - Blinde test ronde 4 (beeld r4, set ?r=5): **GESLAAGD**, Gemini gemiddeld plek 1,0 (twee keer eerste keus); Mistral deed niet mee (402). Daarmee is het moet-punt van de keurder weg: akkoord ja volgens zijn nakeuring 2, op de blik van Daan na.
 - Eerder nodig (nu alleen nog Daan): nakeuring van het beeld, uitslag blinde test ronde 3, en Daan of Lotte op het hoofdbeeld (gevraagd in `berichten/daan.md`).
+- 14 dec 17:35 hoofdchat: Printables GEPLAATST (1957720). Thangs en Cults3D volgen.
