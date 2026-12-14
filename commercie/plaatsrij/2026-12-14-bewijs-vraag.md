@@ -132,3 +132,4 @@ If you print Gino, I'd love to see a photo. With your OK I'd show it on https://
 
 ## Eerlijkheid
 Geen bewering dat wij printten of dat iets klikt, geen versienummers of functies uit v1.3, geen AI, niets in ruil voor een beoordeling, wie het gratis kreeg zegt dat erbij. Woorden per mail (links meegeteld): 1: 85, 2: 88, 3: 49; losse zinnen 20 en 21. Een foto die binnenkomt: in het bedankje erbij zeggen dat de beloning op de printpagina (Pro-code, maandprijs Studio) los staat van een beoordeling.
+- 14 dec 17:42 hoofdchat: bewijs-vraag mail 3 aan Jim GESCHRAPT (wekker 7223261e weg): Jim printte al en stuurde feedback, antwoord verstuurd 17:39.
