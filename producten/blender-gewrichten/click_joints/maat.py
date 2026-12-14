@@ -215,6 +215,22 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
                 if tk == "groen":
                     m, kleur, wand, uitleg = t, tk, tw, tu
                     break
+        if "kraag_r" in m:
+            # Kraag-naad (meetrun 14 dec, run 49385273920): met de kraag haalde de nek van D stand 30 met tussenvorm
+            # 0,90 en werd de steel dunner (4,35 mm, was 5,66). Met de kraag daarom de dikste steel die Good fit geeft,
+            # over alle standen en vormen (bij gelijke steel de grootste stand): de korte steel moet ook dik zijn.
+            beste = (m, kleur, wand, uitleg) if kleur == "groen" else None
+            for hoek in HOEKEN:
+                for dik in VORMEN:
+                    t = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
+                    if "kraag_r" not in t or (beste and t["nek_r"] <= beste[0]["nek_r"] + 1e-9 * u):
+                        continue
+                    tk, tw, tu = passing.beoordeel(bvh, frame, t, inst.soort, u)
+                    pogingen.append(f"k{hoek}/{t['open_r'] / t['r']:.2f}:{tk[0]}{tw:.2f}/n{2 * t['nek_r'] / u:.2f}")
+                    if tk == "groen":
+                        beste = (t, tk, tw, tu)
+            if beste is not None:
+                m, kleur, wand, uitleg = beste
         m["pogingen"] = " ".join(pogingen)
         return m, kleur, wand, uitleg
     krap = laatste = dun = None
