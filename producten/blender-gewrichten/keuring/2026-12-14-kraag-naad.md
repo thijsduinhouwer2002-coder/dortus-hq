@@ -82,3 +82,50 @@ Akkoord: **nee**
 De stand is **niet** gekeurd: de hoofdchat werkt de GEKEURD-lijst nog niet bij. Na de moet-punten 1, 2 en 4 een
 nakeuring; daarna mag GEKEURD naar de vijf bestanden (eigenschappen, gewricht, maat, paneel, vormen) van die stand, en
 moet de Pro-e2e (moet 3) groen zijn voor uitbrengen.
+
+---
+
+# Nakeuring moet 3 en 4 (en 1, 2), 15 dec 2026, dezelfde aparte keurder
+Wat ik keurde: tak `claude/blender-kraag-naad-2`, HEAD 94488b0a9 (8343d9a, 993f541, merge 25abf70 met main ccb8b3f66).
+Gelezen: diff van 993f541 (maat.spleet_afstand, spleet_van, grote_naad, te_dicht; betaald/afstand.py; toetsen_kraag.toets_afstand),
+CI-annotaties en de render van meetrun 49413329240.
+Akkoord: **ja**, onder de voorwaarde onderaan (Pro-stappen nakijken zodra GEKEURD is bijgewerkt, vóór uitbrengen).
+
+## CI die ik zag (GEZIEN)
+- e2e 49413329013 (94488b0a): stap 7 groen op 4.2.23, 5.2.3 en 5.3.0. Stap 9 rood op alle drie, alleen `[cj-zips]` GEKEURD:
+  eigenschappen.py, gewricht.py, maat.py, paneel.py, vormen.py. Stappen 11 tot 15 en 23 overgeslagen.
+- Meetrun 49413329240 (94488b0a), Figure from rig met de Pro-zip, 5.3.0:
+  - D voor 9, na **9** gewrichten; G voor 8, na 8 (nek in beide overgeslagen). Moet 1 opgelost.
+  - D rechterschouder: kogel 11, nek 6,66 naar 8,8 mm, vrije steel 12,11 naar 3,22, wand 1,814, kegels 20,75/2,75, rand A 1,506.
+  - D linkerschouder: kogel 10,5, nek 7,06 naar 8,38, vrije steel 10,85 naar 3,19, wand 1,793, kegels 21,75/1,75, rand A 1,637.
+  - G schouders: nek 5,66 en 4,78 naar 6,7 en 6,7, vrije steel 8,59 en 10,1 naar 3,09, wand 2,0, rand A 1,78 en 1,9.
+  - D nek: geen kraag (terugval), 5,66 mm en vrije steel 14,22 mm, precies als op main.
+- Render nek-D-na-buiten (run 9): de nek ziet er weer uit als op main (bolnaad), geen kraagflappen aan het hoofd, geen kegelvormige
+  borst. Moet 2 opgelost door de terugval.
+
+## Per moet-punt
+| # | Oordeel | Zekerheid |
+|---|---|---|
+| 1 | Opgelost: D 9 gewrichten, G 8 (GEZIEN). | hoog |
+| 2 | Opgelost: kegel A hooguit de hele kraaghoek, B nooit onder het vlak, anders bolnaad. Meetkunde blijft exact: a + b = grens + 3, dus 3 graden vrij na de grens. | hoog |
+| 3 | Deels: lokaal toetsen_een_lid (Pro-zip) en toetsen_tenen 0 FOUT volgens de bouwer (niet zelf gezien); de meetrun maakt D en G met Figure from rig van de Pro-zip zonder verloren gewrichten (verloren_stuk zit in die weg, rig.py r. 516). De CI-stappen 11 tot 15 kunnen pas na GEKEURD draaien; dat is een volgorde, geen fout van de bouwer. | midden |
+| 4 | Opgelost. `spleet_afstand` rekent juist (afstand tot een draaivorm = afstand in het (straal, hoogte)-vlak; driehoek (0,0), (R,-R tan a), (R,R tan b); binnen = 0). `te_dicht`: snijvlakkant en nieuw gewricht weer kraag_r + 0,4r (zoals voor 14 dec), komkant plus de eis buiten de spleet. `afstand.py`: snijvlakkant kraag_r + 0,4r, komkant minstens \|p-c\| min afstand tot de spleet. Ik heb de vier kerngevallen van `toets_afstand` nagerekend (16 mm opzij in de spleet: spleet loopt daar van -6,06 tot +0,77 mm, dus binnen; 26 mm langs de as: ver buiten). De toetsen kunnen falen (geval 1 en 3 slagen niet met de oude regel). | hoog |
+
+## Wat de hoofdchat moet weten (eerlijk)
+- **De nek van D is niet sterker geworden.** Hij valt terug op de bolnaad: 5,66 mm met 14,22 mm vrije steel, dezelfde nek die bij
+  de eerste klantprint brak. Dat is het besluit van de hoofdchat (rand van A boven 1,5 mm gaat voor). Beloof de koper dus niet dat
+  de nek van D nu sterker is; alleen de schouders (en elk gewricht met genoeg rand) krijgen de korte steel.
+- Kern (`kern/snede.py`, `kern/kogel.py`) en de scad volgen de kraag niet (kan-punt blijft).
+- Kan-punten van de eerste keuring (A5 kraag_r over de hele hoogte, gewricht.py boven 400 regels, toets op een figuur) blijven kan.
+
+## Voorwaarde: wat de hoofdchat nakijkt na het bijwerken van GEKEURD
+GEKEURD mag naar de stand van 94488b0a voor eigenschappen.py, gewricht.py, maat.py, paneel.py en vormen.py (niets anders). Daarna,
+vóór uitbrengen van gratis of Pro:
+1. e2e op deze tak: stap 9 groen op alle drie de versies (dus ook `[cj-betaald]` zonder fout).
+2. Stappen 11 tot 15 groen op 4.2.23 (op main ccb8b3f66 groen, dus elke FOUT daar komt van de kraag).
+3. Op 5.2.3 en 5.3.0: in stap 11 alleen de FOUTen die main ccb8b3f66 (run 49402310966) ook heeft (Make watertight, arm_klont);
+   elke andere FOUT in 11 tot 15 blokkeert. Let vooral op toetsen_een_lid "volume A+B" (0,93), toetsen_tenen (6 %),
+   en "verloren" in Figure from rig (6 %).
+4. Stap 25 (beeldvergelijking): verschillen alleen op plaatjes met een kogel van meer dan ±8 mm in een breed lid (kraag); bekijk die
+   plaatjes zelf met Read.
+Is één hiervan rood door de kraag, dan GEKEURD terug naar de vorige stand en de bouwer repareert; dan opnieuw nakeuren.
