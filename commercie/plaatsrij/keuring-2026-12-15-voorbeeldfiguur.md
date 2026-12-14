@@ -90,3 +90,27 @@ Elk cijfer onder 8 betekent volgens het formulier nee. Twee dingen tot akkoord j
 2. De eerste vraag komt op een 8. De kleinste route: smooth shading in de render, daarna dezelfde opmaak. Lukt dat niet, dan beslist de hoofdchat of een 7 genoeg is voor een gratis model zonder printfoto. Een echte printfoto, net als voor MakerWorld, tilt hem vanzelf over de lat.
 
 Tekst, cijfers, licentie, utm en de MakerWorld-regel blijven goed. Daar hoeft niemand meer naar te kijken.
+
+## Laatste nakeuring alleen de open punten, ma 14 dec 2026, dezelfde aparte keurder
+Wat ik keurde: het hoofdbeeld van ronde 4 op origin/main (met Read bekeken), de kaart (deel 5 en Keuring), `organisatie/blindtest/wachtrij.txt` en `uitslag/`.
+Akkoord: **nee tot de blinde test binnen is; deel C is nu wel goed genoeg.** Wordt vanzelf ja zodra de uitslag voor dit beeld GESLAAGD is en Daan heeft gekeken. Hoeft niet nog eens langs mij.
+
+| Punt | Stand | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| Blinde test voor het nieuwe beeld | **Open.** Op origin/main staat alleen de uitslag van ronde 1 (?r=1). `voorbeeldfiguur-hoofd` staat in `wachtrij.txt`; er is nog geen uitslag voor r3 of r4. | feit | hoog |
+| Uitvergroting | **Opgelost.** Nu alleen de elleboog (tong, gleuf, goud) en de schouderkogel; het hoofd wordt niet meer raar afgesneden. Rustig en leesbaar. | feit | hoog |
+| Hoekig net | **Is de echte vorm.** Smooth shading verandert bijna niets (de bouwer heeft het gemeten). Het hoekige komt van de platte vlakken in de VRoid-kleding, en die zitten zo in de STL. Een gladder beeld zou meer beloven dan er geprint wordt (regel 5). Ik reken het daarom niet meer als beeldfout. | feit (meting van de bouwer, niet zelf nagemeten); beeld zelf bekeken | midden tot hoog |
+| MakerWorld | Staat niet meer als platform op de kaart. Wel een zin waarom (3 echte printfoto's verplicht) en dat het pas op een aparte kaart komt. Goed. | feit | hoog |
+
+### Deel C, ronde 4
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 8 | Heldere opmaak, een pose die beweging laat zien (gebogen knie, armen verschillend), gewrichten groot in beeld, eerlijke render-regel. Naast Iron Man MK3 en Omega-Man ontbreekt alleen de echte printfoto, en die kan geen render inhalen. De hoekjes zijn de echte vorm; mooier maken zou oneerlijk zijn. Binnen wat eerlijk kan, haalt het de lat. Een 9 of hoger kan pas met een echte printfoto. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 8 | Als anime- of VRoid-fan open ik dit meteen: gratis, en je ziet dat het beweegt. |
+| Zou Thijs er trots op zijn? | 8 | De droom (een figuur die je poseert) staat voorop, en het beeld is eerlijk. |
+
+## Moet (blokkeert akkoord)
+1. Blinde test voor het nieuwe beeld GESLAAGD (plek 2 of beter), daarna een blik van Daan. Zakt het: terug naar de bouwer met "Over ons" en "Beter maken" uit de uitslag.
+
+## Kan
+- Zodra een maker een printfoto stuurt (met toestemming): die als eerste beeld. Dat is de enige stap van 8 naar hoger.
