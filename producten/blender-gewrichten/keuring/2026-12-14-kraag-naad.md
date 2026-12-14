@@ -1,0 +1,84 @@
+# Keuring kraag-naad, 14 dec 2026, aparte keurder (Claude, niet de bouwer)
+Wat ik keurde: `git diff origin/main...HEAD` op HEAD 8abbf5263 (tak `claude/blender-kraag-naad-2`, gerebased op main
+742713b74): 03188deea, b0b313c57, f56df417d, f96dcb1d0, 8abbf5263. Eerder op de oude tak ook c1b0f6090 en 3da55c326
+gelezen. Code gelezen (maat.py, gewricht.py, vormen.py, eigenschappen.py, paneel.py, toetsen_kraag.py, workflow),
+CI gelezen (actions.py en de annotaties van de jobs), renders van de meetruns bekeken met Read.
+Akkoord: **nee**
+
+## CI die ik zag (GEZIEN)
+- e2e 49392412990 (8abbf526, tak -2): stap 7 (alle gratis toetsen, ook toetsen_kraag) groen op 4.2.23, 5.2.3, 5.3.0;
+  stap 8 groen. Stap 9 rood op alle drie, alleen `[cj-zips]` "gratis zip gelijk aan de gekeurde stand": eigenschappen.py,
+  gewricht.py, maat.py, paneel.py, vormen.py (precies de vijf gewijzigde bestanden; passing.py komt nu overeen met de
+  GEKEURD-lijst van main, ook lokaal nagerekend met sha256). Stappen 11 tot 15 en 23 (Pro) niet gedraaid.
+- e2e 49389342115 op **main** 742713b7: ook rood, los van deze tak. 4.2.23: stap 9 `[cj-betaald]` "Herstart na overlap
+  met verlies._Stil als self ... AttributeError: '_Stil' object has no attribute 'properties'"; 5.2.3 en 5.3.0: stap 11
+  "Geen terugval" rood. De Pro-e2e is dus nergens groen; de volumetoetsen (toetsen_een_lid 0,93, toetsen_tenen 6 %,
+  rig.verloren_stuk 6 %) zijn met de kraag nooit gedraaid.
+- e2e 49385274089 (c1b0f609, oude tak): stap 7 groen op alle drie, stap 9 rood op de GEKEURD-toets.
+- Meetrun 49392412913 (8abbf526), D en G, Figure from rig 30 cm, Blender 5.3.0 (annotaties GEZIEN):
+
+| | gewrichten | nek bij de kogel | vrije steel | kraag A/B graden | rand A |
+|---|---|---|---|---|---|
+| D-voor nek | 9 | 5,66 mm (kogel 8,5) | 14,22 mm | geen | |
+| D-na nek | **8: Right shoulder overgeslagen, "joint outside the mesh"** | 6,16 mm | 2,93 mm | 35,75 / -12,25 | 1,971 mm |
+| D-na linkerschouder | | 8,8 mm (was 7,06, kogel 11 was 10,5) | 3,22 (was 10,85) | 21,75 / 1,75 | 1,661 |
+| G-voor schouders | 8 (nek overgeslagen: tiny ball) | 5,66 en 4,78 | 8,59 en 10,1 | geen | |
+| G-na schouders | 8 (nek overgeslagen: blocked) | 6,7 en 6,7 | 3,09 en 3,09 | 11,75 / 11,75 | 1,78 en 1,9 |
+
+- Meetrun 49385273920 (c1b0f609, voor de regel "dikste steel"): D 9 gewrichten, nek 4,35 mm (dunner), stand 30.
+
+## Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Met 8abbf526 verdwijnt een gewricht van D: Right shoulder "joint outside the mesh" (voor 9, na 8). De opdracht zegt: geen gewricht van D of G verdwijnt. | feit (meetrun 49392412913) | hoog | meetrun na de reparatie met 9 gewrichten bij D |
+| A2 | De nek van D haalt nu de rand van A pas met kegel A 35,75 graden (en B -12,25). Die kegel loopt tot kraag_r 17,6 mm en zakt daar 17,6 x tan 35,75 = 12,7 mm onder het kogelmidden: de borst en de kraag van het shirt worden een kegel ("vulkaan"), de kraagpunten van het shirt hangen nu aan het hoofd (deel B), en rechts staat een los, dun stuk kraag. Vermoedelijk ook de oorzaak van A1 (de rechterschouder ligt ±19 mm lager). | feit (render nek-D-na-buiten en -doorsnede van run 7); oorzaak A1 vermoeden | hoog (beeld), midden (oorzaak) | render met A en B per stuk geteld (aantal losse stukken per deel), en de meetrun met KRAAG_A_MAX lager of zonder kraag op de nek |
+| A3 | Wat wel werkt: vrije steel overal 2,9 tot 3,2 mm (was 8,6 tot 14,2), nek van D 6,16 mm (was 5,66), schouders dikker (D 8,8, G 6,7), opening 0,98 gebleven, Good fit, wand 1,57 tot 2,0. Doel "vrije steel ruim korter dan 8 mm" gehaald. | feit | hoog | |
+| A4 | Meetkunde van de spleet klopt: top van beide kegels in het kogelmidden; B over de grens gedraaid laat tussen de kegels precies kraag - grens = MARGE_HOEK = 3 graden, ook met de ongelijke verdeling A/B (b - grens + a = 3). De toets bewijst het in de mesh (vrij tot kraag - 1, botst bij kraag + 2). | feit (nagerekend) | hoog | |
+| A5 | De spleet kan toch beperken buiten kraag_r: kraag_r is de grootste huidafstand alleen op twee hoogtes bij het snijvlak (`passing.grootste_straal`, eerste treffer). Buiten kraag_r blijft het vlakke snijvlak zonder spleet en heeft A een staande wand bij kraag_r tot de kegel. Waar het lijf binnen de hoogte van de spleet breder wordt (schouders, kraag, haar) kan B daar eerder botsen dan de grens. In de oude meetrun had de nek van D stand 30 maar "Bends ±23". | vermoeden | midden | cj_buig_graden per richting van de nek en welk vlak botst (rood vlak) |
+| A6 | `te_dicht` (kern) telt voor het nieuwe gewricht wel `kraag_reik` langs de as, maar niet dat de spleet zijwaarts tot kraag_r reikt (de afstand is in alle richtingen gelijk). Voor 14 dec telde naad_r = kraag_r mee; de regel is dus losser geworden terwijl de snede zijwaarts even ver gaat. Ook het oude gewricht telt aan de komkant alleen r + s, terwijl de kegel van B nu boven het vlak kan uitkomen (bij b > 0). | feit (code) / gevolg vermoeden | hoog (logica), midden (komt voor) | toets met twee kogels naast elkaar op 1,2 x kraag_r |
+| A7 | `betaald/afstand.py` (Pro, scharnier naast kogel) rekent nog met naad_r + 0,4r (nu de kleine bol, 8,25 mm bij de nek van D) en aan de komkant r + s + 0,5. Met de kraag reikt de spleet 12,7 mm onder het midden (D-nek) en zijwaarts tot kraag_r. De uitleg in afstand.py ("aan de komkant ligt alleen de kom") klopt niet meer als kegel B boven het vlak ligt. | feit (code) | hoog (logica), laag (komt bij D/G niet voor) | Pro-proef scharnier op 10 mm van een kraagkogel |
+| A8 | De rand van deel A wordt nu gemeten (maat.kraag_rand, en in de mesh in de toets: platte nek 1,57 mm). Goed. Maar alleen op één hoek, langs de kegel van A; dieper is de rand bij een rechte nek dikker, bij een lid dat smaller wordt onder de kraag niet. | feit / vermoeden | midden | |
+| A9 | KRAAG_WINST_MM = 2 is een redelijke drempel (staaf 10 mm met kogel 5 blijft gelijk, toets_teksten groen), maar meet de winst aan de grootste huidafstand; de echte beperking is de rand van A (nu apart gemeten). Geen bezwaar meer na 8abbf526. | feit | midden | |
+| A10 | kern/snede.py, kern/kogel.py en de scad volgen de kraag niet (staat eerlijk in architectuur.md). kern/tests/test_snede_pro.py blijft gelijk omdat die zijn maat uit kern.kogel haalt (geen kraag_r). Gevolg: de kern geeft nu een andere snede dan de add-on met de standaardinstelling. | feit | hoog | |
+| A11 | Volumetoetsen: de spleet haalt bij de nek van D nu een wig tot 17,6 mm straal en 12,7 mm diep weg (zie A2); bij een los lid kan dat toetsen_een_lid (A+B > 0,93 x figuur) of verloren_stuk (6 %, bol 15 mm of 0,6 x lengte, kleiner dan kraag_r 17,6) raken. Niet gedraaid. | vermoeden | midden | Pro-stappen 11 tot 15 groen |
+
+## Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Bestaande toetsen niet aangepast; toetsen_kraag is nieuw. Verboden bestanden (naden.py, toetsen_dun.py, grof_net.py) niet geraakt. GEKEURD-lijst niet zelf bijgewerkt. | feit | hoog | tests niet aanpassen |
+| B2 | De nieuwe toetsen kunnen echt falen: "kraag + 2 graden botst wel", spleet leeg (punten tellen), rand A en wand B in de mesh, vrije steel in de mesh tegen de rekensom, kraag uit tegen kraag aan. De wijziging naar "midden van het vlak" in `botst` is terecht uitgelegd. Zwak: alleen een ronde en een elliptische staaf; geen toets op een figuur met schouders of kraag (waar A1 en A2 gebeuren), geen toets dat het aantal gewrichten gelijk blijft. | feit | hoog | |
+| B3 | gewricht.py 480 regels (was al 465), boven de ±400. | feit | hoog | bestanden onder ±400 |
+| B4 | architectuur.md bijgewerkt voor de eerste stand; de verdeling A/B en de rand van A (8abbf526) staan alleen in de code-uitleg, controleer de regel in architectuur.md. | vermoeden | laag | architectuur bijgewerkt |
+| B5 | Eerlijkheid: paneeltekst "like on a ball-jointed doll, so the joint can still bend" beweert niet dat het klikt of geprint is. KRAAG_WAND_MM als GOK gemerkt. Dummy 13 met bron. Goed. | feit | hoog | eerlijk |
+| B6 | Geen persoonsgegevens gezien. | feit | hoog | |
+
+## Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Stand 3da55c3 (kegels 16,75/16,75): hoofd met een kort rond nekje in de kraag van het shirt, net een BJD-pop. Mooi en geloofwaardig. | dat beeld is het doel | |
+| C2 | Stand 8abbf526: de kraag van het shirt is half aan het hoofd geplakt (oranje flappen onder de kin), de borst is een scherpe kegel, een los dun stuk kraag rechts. Een koper ziet dit als stuk. | kegel van A niet ver laten zakken; liever geen kraag (bolnaad) of een kleinere kraag_r tot de huid van de nek zelf dan een kegel van 35 graden door kraag en borst | midden |
+| C3 | Render "doorsnede": in de oudere runs was de bovenhelft van de kom zwart; in run 7 is de kogel blauw en heel. Geen punt meer. | | |
+
+## Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit? | 4 | nek-D-na-buiten van run 7: kraagflappen aan het hoofd, kegelvormige borst (C2). De stand van 3da55c3 zou een 7 tot 8 zijn. |
+| Zou ik het kopen op basis hiervan? | 4 | een ontbrekende rechterschouder op het voorbeeldfiguur D |
+| Zou Thijs er trots op zijn? | 4 | idem |
+
+## Moet (blokkeert akkoord)
+1. **Geen gewricht van D mag verdwijnen** (A1, hoog): Right shoulder van D wordt overgeslagen met de kraag van 8abbf526. Repareer en laat de meetrun D 9 en G 8 gewrichten zien.
+2. **De kegel van A mag de borst en kraag niet wegsnijden** (A2/C2, hoog): bij de nek van D zakte A naar 35,75 graden tot 17,6 mm. Kies bijvoorbeeld een lagere KRAAG_A_MAX, of val terug op de bolnaad als de rand alleen met een steile kegel lukt, of laat kraag_r de huid van de nek volgen in plaats van de grootste straal met kraag en haar. Toon het met een nieuwe render (buiten en doorsnede) en tel de losse stukken per deel.
+3. **Pro-e2e moet draaien voor de kraag live gaat** (A11, hoog): stappen 11 tot 15 (geen terugval, een lid 0,93, tenen 6 %, figuurpresets, Figure from rig) zijn met de kraag nooit gedraaid; ze draaien ook op main niet groen (4.2.23 `_Stil`-fout, 5.x stap 11). Eerst main groen, dan deze tak met een bijgewerkte GEKEURD-lijst (hoofdchat) en de uitslag hier noemen.
+4. **Afstandsregels volgen de kraag** (A6, A7, hoog op logica): `maat.te_dicht` zijwaarts tot kraag_r (zoals voor 14 dec) en het oude gewricht met cj_kraag_r; `betaald/afstand.py` kogel_reik/kom_reik met de reik van de spleet (kraag_reik, en zijwaarts kraag_r). Met een toets: twee kogels naast elkaar.
+
+## Kan (mag later)
+- A5: kraag_r meten over de hele hoogte van de spleet, niet alleen bij het snijvlak; en cj_buig_graden van de nek tegen de stand leggen.
+- A10: kern/snede.py en de scad de kraag laten volgen, of in de kern de kraag uit zetten met een zin in de docs.
+- B3: gewricht.py onder 400 regels.
+- Toets op een figuur (D of een preset met schouders) die het aantal gewrichten met en zonder kraag vergelijkt.
+
+## Over GEKEURD
+De stand is **niet** gekeurd: de hoofdchat werkt de GEKEURD-lijst nog niet bij. Na de moet-punten 1, 2 en 4 een
+nakeuring; daarna mag GEKEURD naar de vijf bestanden (eigenschappen, gewricht, maat, paneel, vormen) van die stand, en
+moet de Pro-e2e (moet 3) groen zijn voor uitbrengen.
