@@ -21,8 +21,18 @@ BODEM_MM = 1.55  # minimale bodem van deel B naast de klikopening: net boven de 
 # - smal: nek en trechter als voor 14 dec (trechter begint op OPENING_SMAL), alleen de klikrand is een korte cilinder
 #   met straal KLIK * r tot waar de trechter zelf zo wijd is. Zelfde wand en dus zelfde Auto als voor 14 dec.
 # beste_maat neemt per stand eerst dik, dan smal: de nek wordt nooit dunner dan voor 14 dec.
+# Meetrun 14 dec (run 49354715779): dik werd op D en G nergens gekozen, de nek die brak bleef 4,95 mm. Daarom (VORMEN)
+# ook twee tussenvormen (trechter begint op 0,94 en 0,90 keer de kogel): de dikste nek die nog Good fit geeft. Auto
+# kiest de kogel nog steeds met vorm smal (de ruimste wand), dus dezelfde kogel als voor 14 dec.
 KLIK = 0.98
 OPENING_SMAL = 0.85
+VORMEN = (True, 0.94, 0.90, False)
+# Steel als kegel (14 dec): onder de plek waar de nek bij de grootste buiging de rand raakt, wijkt de trechterwand nog
+# MARGE_HOEK graden van de nek af. Daar mag de steel dus met STEEL_KEGEL graden (1 graad marge) dikker worden naar het
+# lijf toe, waar een steel breekt (grootste hefboom). Recht tot minstens STEEL_RECHT keer de kogelstraal onder het
+# kogelmidden (daar is de steel gelijk aan nek_r), dan de kegel tot in deel A (gewricht.steel_profiel).
+STEEL_KEGEL = 2.0
+STEEL_RECHT = 1.1
 OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de scad
 # Harde ondergrens van de steel (nek van de kogel) in mm. De nek die bij de eerste klantprint brak was volgens de
 # rekensom ±4,95 mm (kogel 8,5 mm, stand 20), en brak bij het indrukken door een te nauwe rand. 3 mm is een GOK (geen
@@ -46,11 +56,32 @@ NAAD_MARGE_MM = 0.5
 TE_DUN = "Too thin here for a ball joint. Try a thicker spot."
 
 
+def hoekpunt(maat):
+    """(x, h): de hoek van deel B waar de nek bij het buigen als eerste tegenaan komt, x van de as, h onder het
+    kogelmidden. Vorm dik: de klikrand zelf (open_r, lip_d). Andere vormen (gewricht.klik_trechter): boven de plek
+    waar de trechter KLIK * r breed is staat een cilinder met de straal van de klikrand, dus de oude rand
+    (open_r, lip_d) bestaat niet meer; de nek raakt de onderkant van die cilinder (klik_r, lip_d + (klik_r - open_r) /
+    tan(trechterhoek)). E2e 14 dec (toetsen_beweeg, run op 2c4a2f22): de rekensom volgde nog de oude rand en de echte
+    vorm boog 0,5 graad verder (26,0 tegen 25,5)."""
+    klik_r, open_r = maat.get("klik_r", 0.0), maat["open_r"]
+    if klik_r <= open_r + 1e-9 * maat["r"]:
+        return open_r, maat["lip_d"]
+    return klik_r, maat["lip_d"] + (klik_r - open_r) / math.tan(math.radians(maat["trechter_graden"]))
+
+
 def maten(inst, u, kogel_mm=None, hoek=HOEKEN[0], dik=True):
+    """Maten bij een hoekstand. dik: True (trechter begint op de klikrand), False (vorm smal, OPENING_SMAL) of een
+    getal: de trechter begint op dat getal keer de kogelstraal (tussenvorm, zie VORMEN)."""
     r = (inst.kogel_mm if kogel_mm is None else kogel_mm) / 2 * u
     s = inst.speling_mm * u
     klik = getattr(inst, "opening", KLIK)  # instelling Opening (standaard KLIK); dik: trechter begint daar
-    maat = {"r": r, "s": s, "nek_r": NEK_PEN * r, "open_r": (klik if dik else min(OPENING_SMAL, klik)) * r,
+    if dik is True:
+        begin = klik
+    elif dik is False:
+        begin = min(OPENING_SMAL, klik)
+    else:
+        begin = min(float(dik), klik)
+    maat = {"r": r, "s": s, "nek_r": NEK_PEN * r, "open_r": begin * r,
             "schuif": SCHUIF_MM * u, "onder_z": -0.4 * r, "midden_z": 1.4 * r, "top_z": 2.2 * r}
     if inst.soort == "PEN":
         maat["midden_z"] = maat["top_z"] / 2
@@ -66,11 +97,39 @@ def maten(inst, u, kogel_mm=None, hoek=HOEKEN[0], dik=True):
     maat["lip_d"] = d_lip            # begin van de trechter: zo ver onder het kogelmidden (dik: de klikrand zelf)
     maat["klik_r"] = klik * r        # klikrand: nauwste plek waar de kogel door moet
     maat["klik_d"] = math.sqrt(max(rk * rk - maat["klik_r"] ** 2, 0.0))  # klikrand: zo ver onder het kogelmidden
-    maat["dik"] = dik
+    maat["dik"] = begin >= klik - 1e-9
+    if not maat["dik"]:
+        # Vorm smal of tussenvorm: de nek uit de echte hoek van deel B (hoekpunt), niet uit de oude rand. De trechter
+        # blijft gelijk (stand + MARGE_STAND + MARGE_HOEK), alleen de nek wordt iets dikker en de rekensom klopt.
+        t = math.radians(hoek + MARGE_STAND)
+        maat["trechter_graden"] = hoek + MARGE_STAND + MARGE_HOEK
+        x, h = hoekpunt(maat)
+        maat["nek_r"] = x * math.cos(t) - h * math.sin(t)
+        grens = min(math.degrees(math.acos(min(maat["nek_r"] / math.hypot(x, h), 1.0)) - math.atan2(h, x)),
+                    math.degrees(math.acos(min(maat["nek_r"] / rk, 1.0)) - math.atan2(maat["klik_d"], maat["klik_r"])))
+    else:
+        maat["trechter_graden"] = grens + MARGE_HOEK
     maat["hoek"] = hoek              # gekozen stand
-    maat["grens_graden"] = grens     # rekensom: nek tegen klikrand (minstens de stand)
-    maat["trechter_graden"] = grens + MARGE_HOEK
+    maat["grens_graden"] = grens     # rekensom: nek tegen de eerste hoek van deel B (minstens de stand)
     return maat
+
+
+def steel(maat):
+    """(h0, voet_r, vrij): de steel is recht (nek_r) tot h0 onder het kogelmidden en wordt daaronder STEEL_KEGEL graden
+    breder (zie STEEL_KEGEL). h0 is minstens de diepte waar de hoek van deel B bij de grootste buiging de nek raakt
+    (hoekpunt, gedraaid over grens_graden): daaronder wijkt de trechterwand MARGE_HOEK graden af. voet_r: straal waar
+    de steel het lijf (bolnaad van deel A) raakt; vrij: lengte van de vrije steel tussen kogel en lijf. Zonder
+    bolnaad: voet_r = nek_r en vrij = -1."""
+    r, n = maat["r"], maat["nek_r"]
+    x, h = hoekpunt(maat)
+    t = math.radians(maat["grens_graden"])
+    h0 = max(x * math.sin(t) + h * math.cos(t), STEEL_RECHT * r)
+    if "naad_r" not in maat:
+        return h0, n, -1.0
+    lijf = maat["naad_r"] + maat["s"] / 2
+    voet_r = n + max(0.0, lijf - h0) * math.tan(math.radians(STEEL_KEGEL))
+    vrij = math.sqrt(max(lijf * lijf - voet_r * voet_r, 0.0)) - math.sqrt(max(r * r - n * n, 0.0))
+    return h0, voet_r, vrij
 
 
 def zet_naad(maat, bvh, frame, u):
@@ -84,29 +143,38 @@ def zet_naad(maat, bvh, frame, u):
     return maat
 
 
-def beste_maat(inst, u, bvh, frame, kogel_mm=None):
+def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
     """(maat, kleur, wand, uitleg). Kogel: de grootste hoekstand (30, 25, 20) met Good fit; geen Good fit,
     dan de grootste met Tight; ook geen Tight, dan de stand 20 (rood: niet snijden, melding TE_DUN).
-    Per stand eerst vorm dik, dan smal (zie KLIK)."""
+    Per stand de vormen van VORMEN, van dikke naar dunne nek (zie KLIK). vormen: alleen deze (kies_auto: smal).
+    Op de maat staat "pogingen": per geprobeerde stand en vorm de kleur, wand en nek (voor cj_pogingen)."""
     if inst.soort != "KOGEL":
         m = maten(inst, u, kogel_mm)
         return (m,) + tuple(passing.beoordeel(bvh, frame, m, inst.soort, u))
     krap = laatste = dun = None
+    pogingen = []  # meetrun 14 dec: welke vorm faalde waarop (cj_pogingen op deel A)
+
+    def klaar(uit):
+        uit[0]["pogingen"] = " ".join(pogingen)
+        return uit
+
+    vormen = VORMEN if vormen is None else vormen
     for hoek in HOEKEN:
-        for dik in (True, False):  # eerst de dikke nek; past die niet, dan de nek van voor 14 dec (zie KLIK)
+        for dik in vormen:  # van dikke naar dunne nek (zie VORMEN)
             m = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
             kleur, wand, uitleg = passing.beoordeel(bvh, frame, m, inst.soort, u)
+            pogingen.append(f"{hoek}/{m['open_r'] / m['r']:.2f}:{kleur[0]}{wand:.2f}/n{2 * m['nek_r'] / u:.2f}")
             if kleur == "groen" and 2 * m["nek_r"] < (NEK_MIN_MM - 1e-6) * u:
                 dun = dun or (m, kleur, wand, uitleg)  # Good fit, maar steel onder NEK_MIN_MM: liever een kleinere stand
                 continue
             if kleur == "groen":
-                return m, kleur, wand, uitleg
-            if dik:
+                return klaar((m, kleur, wand, uitleg))
+            if dik is vormen[0]:
                 laatste = (m, kleur, wand, uitleg)
             if kleur == "oranje" and krap is None:
                 krap = (m, kleur, wand, uitleg)
     # Geen Good fit met een steel van NEK_MIN_MM of meer: zoals voor 14 dec (Figure from rig slaat hem dan over).
-    return dun or krap or laatste
+    return klaar(dun or krap or laatste)
 
 
 def kies_auto(inst, u, bvh, frame, breedte_mm):
@@ -124,7 +192,7 @@ def kies_auto(inst, u, bvh, frame, breedte_mm):
         d -= passing.AUTO_STAP_MM
     eerste_krap = None
     for d in kandidaten:
-        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d)
+        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d, vormen=(False,))  # smal: ruimste wand, zelfde kogel
         if kleur == "groen":
             return d, "goed"
         if kleur == "oranje" and eerste_krap is None:

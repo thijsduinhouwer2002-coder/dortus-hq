@@ -2,7 +2,8 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 
 # 14 dec 2026: eerste klantprint (D-kit 30 cm, PLA): kogels gingen niet in de kom, nek brak. Deze run maakt AvatarSample_D
 # en _G op 30 cm met Pro van voor de reparatie (b816bcb49) en erna (deze commit), en meet per kogelgewricht kogel,
-# (run 2, 14 dec: na de reparatie voor 4.2, draaivorm en ondergrens steel) klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag staat als
+# (run 2, 14 dec: na de reparatie voor 4.2, draaivorm en ondergrens steel; run 3: tussenvormen, steel als kegel, vrije
+# steel in mm) klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag staat als
 # annotatie (notice) bij elke job.
 on:
   push:
@@ -64,6 +65,16 @@ jobs:
                      "nek_mm": round(2 * ob["cj_nek_r"] / u, 2), "stand": ob.get("cj_hoek", -1),
                      "rand_onder_midden_mm": round(math.sqrt(max((r + s) ** 2 - opening ** 2, 0)) / u, 2),
                      "passing": ob.get("cj_passing", ""), "wand_mm": ob.get("cj_wand_mm", -1)}
+              # vrije steel: van de onderkant van de kogel (waar de steel begint) tot het lijf van deel A (bolnaad
+              # naad_r + s/2 om het kogelmidden), langs de as; voet: steeldiameter waar hij het lijf raakt
+              n, naad = ob["cj_nek_r"], ob.get("cj_naad_r", -1.0)
+              voet = ob.get("cj_steel_voet_r", n)
+              if naad > 0:
+                  lijf = naad + s / 2
+                  rij["vrije_steel_mm"] = round((math.sqrt(max(lijf ** 2 - voet ** 2, 0)) - math.sqrt(max(r * r - n * n, 0))) / u, 2)
+                  rij["naad_mm"] = round(naad / u, 2)
+              rij["steel_voet_mm"] = round(2 * voet / u, 2)
+              rij["pogingen"] = ob.get("cj_pogingen", "")
               print("[cj-kogelmaat] " + json.dumps(rij, ensure_ascii=False), flush=True)
           print("[cj-kogelmaat] KLAAR", label, flush=True)
 

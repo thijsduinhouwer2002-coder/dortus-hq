@@ -18,7 +18,7 @@ from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, ui
 from .eigenschappen import eenheid_per_mm, zet_auto_diameter
 from .gesloten import gespiegeld, is_gesloten
 
-from .maat import TE_DUN, beste_maat, kies_auto, te_dicht  # maten en hoeken: maat.py
+from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, steel, te_dicht  # maten en hoeken: maat.py
 
 # Exact-solver: Self Intersection uit. Afwijking van het ontwerp, gemeten 8 nov in 4.2.23 en 5.2.3:
 # met use_self aan gaf dezelfde snede op de arm van 261K driehoeken open delen (zie ontwerp.md).
@@ -170,6 +170,18 @@ def klik_trechter(maat, tan, z_lip, z_top, z_bodem, frame, hulp):
     return vormen.draai("cj_trechter", profiel, frame, hulp)
 
 
+def steel_vorm(maat, frame, hulp):
+    """Steel van de kogel (14 dec, eerste klantprint: de nek brak): recht met nek_r tot h0 onder het kogelmidden, dan
+    een kegel van maat.STEEL_KEGEL graden tot onder_z (maat.steel). Eén draaivorm, zoals de trechter."""
+    n, mz, onder = maat["nek_r"], maat["midden_z"], maat["onder_z"]
+    h0, _, _ = steel(maat)
+    z0 = mz - h0
+    if z0 <= onder + 1e-6 * maat["r"]:
+        return vormen.cilinder("cj_nek", n, onder, mz, frame, hulp)
+    voet = n + (z0 - onder) * math.tan(math.radians(STEEL_KEGEL))
+    return vormen.draai("cj_nek", [(0.0, onder), (voet, onder), (n, z0), (n, mz), (0.0, mz)], frame, hulp)
+
+
 def snij_kogel(hulp, werk, frame, maat, solver, groot):
     """Vorm v0.3: bolnaad om het kogelmidden, nek 0,40r, trechter onder de klikrand.
 
@@ -184,7 +196,7 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
     bol_a = vormen.bol("cj_naad_a", maat["naad_r"] + s / 2, mz, frame, hulp)
     bol_b = vormen.bol("cj_naad_b", maat["naad_r"] - s / 2, mz, frame, hulp)
     kogel = vormen.bol("cj_kogel", r, mz, frame, hulp)
-    nek = vormen.cilinder("cj_nek", maat["nek_r"], maat["onder_z"], mz, frame, hulp)
+    nek = steel_vorm(maat, frame, hulp)
     kom = vormen.bol("cj_kom", r + s, mz, frame, hulp)
     tan = math.tan(math.radians(maat["trechter_graden"]))
     z_lip = mz - maat["lip_d"]
@@ -352,7 +364,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                     "cj_naad_r": maat.get("naad_r", -1.0), "cj_lip_d": maat.get("lip_d", -1.0),
                     "cj_grens_graden": round(maat.get("grens_graden", -1.0), 2), "cj_solver": solver,
                     "cj_hoek": maat.get("hoek", -1), "cj_kogel_auto": inst.kogel_auto, "cj_auto_keuze": keuze, "cj_breedte_mm": round(breedte / u, 3) if breedte else -1.0,
-                    "cj_bijgesteld": bijgesteld}
+                    "cj_bijgesteld": bijgesteld, "cj_pogingen": maat.get("pogingen", "")}
+        if inst.soort == "KOGEL" and "lip_d" in maat:
+            _, voet_r, vrij = steel(maat)
+            gegevens["cj_steel_voet_r"], gegevens["cj_vrije_steel_mm"] = voet_r, round(vrij / u, 3) if vrij >= 0 else -1.0
 
         nodig = te_dicht(bron, centrum, richting, maat, u)  # ook bij rood: te dicht is dan de echte reden
         if nodig is not None:
