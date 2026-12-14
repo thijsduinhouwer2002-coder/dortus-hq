@@ -55,3 +55,4 @@ Two quick questions, if you have a moment: which nozzle, layer height and print 
 Thanks again,
 Thijs
 ```
+- 14 dec 17:40 hoofdchat: antwoord aan Jim VERSTUURD (eindtekst van de keurder).
