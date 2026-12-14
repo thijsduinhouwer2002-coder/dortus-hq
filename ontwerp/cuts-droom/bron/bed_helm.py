@@ -154,10 +154,8 @@ def main():
         voor.scale = (vs, vs, vs)
         voor.rotation_euler = (0, 0, float(os.environ.get("BD_PAARD_DRAAI", "-0.5")))
         voor.location = (-float(os.environ.get("BD_PAARD_X", "330")), (rijen * stap_y) / 2, 0)
-    elif os.environ.get("BD_INZET", "0") != "1":
-        bpy.data.objects.remove(voor)
     else:
-        voor.hide_render = True
+        voor.hide_render = True  # niet weghalen: verderop wordt voor nog gelezen (fout in bed.py bij BD_PAARD=0)
     totaal_x = (min(nb, kol) - 1) * stap + maat
     groot = max(totaal_x, rijen * stap_y) * float(os.environ.get("BD_STUDIO", "0.7"))
     studio(groot)

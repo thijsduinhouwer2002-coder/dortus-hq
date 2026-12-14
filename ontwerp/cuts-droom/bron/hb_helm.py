@@ -55,6 +55,11 @@ def main():
     vol = bouwvolume(links)
     studio(h * float(os.environ.get("HB_STUDIO", "1.0")))
     s = bpy.context.scene
+    # vloer naar voren verlengen: anders ziet de camera de voorrand van de studiovloer
+    bpy.ops.mesh.primitive_plane_add(size=60 * h, location=(0, -25 * h, -0.4))
+    vloer = bpy.context.active_object
+    vloer.name = "wand vloer"
+    vloer.data.materials.append(next(o for o in s.objects if o.name == "wand").data.materials[0])
     licht = float(os.environ.get("HB_LICHT", "1.0"))
     for o in s.objects:
         if o.type == "LIGHT":
@@ -72,7 +77,7 @@ def main():
         pass
     bpy.context.view_layer.update()
     objs = [voor] + stukken + vol
-    zichtbaar = set(objs) | {o for o in s.objects if o.get("hb_pen") or o.name == "wand"}
+    zichtbaar = set(objs) | {o for o in s.objects if o.get("hb_pen") or o.name.startswith("wand")}
     for o in s.objects:
         if o.type == "MESH":
             o.hide_render = o not in zichtbaar
