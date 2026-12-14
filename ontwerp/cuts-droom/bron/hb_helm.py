@@ -1,0 +1,122 @@
+"""Click Cuts droombeeld (14 dec 2026): een draagbare cosplay-helm die niet op het bed past, en dezelfde helm in delen.
+
+blender -b --factory-startup --python hb_helm.py -- <click_cuts.zip> <modelmap SciFiHelmet> <uit.png> <json> [samples] [schaal%]
+Omgeving: HELMB_BRON=<deze map> (verplicht), HB_PRINTER (standaard A1MINI), en de HB_*- en HELM_*-knoppen.
+
+Gebruikt de functies van ../../cuts-hoofdbeeld/bron/hoofdbeeld.py (studio, goud, pennen, bouwvolume, camera) en
+helmmodel.py (holle helm). Snijden met de echte knop Split to fit van Click Cuts uit de zip van main, met
+Thin walls (binnenblokjes) aan zoals standaard. Kleuren per stuk komen van de add-on. Alleen voor het beeld: de
+stukken staan uit elkaar en een gouden pen staat op elk gatenpaar halverwege de twee stukken.
+Ook bruikbaar als <hoofdbeeld.py> voor ../../cuts-galerij/bron/bed.py (dat leest laad() en splits()).
+Model: Sci-Fi Helmet (Khronos glTF-Sample-Assets, CC0 1.0). Render in Blender, geen foto van een print, geen AI-beeld.
+"""
+import os
+
+_d = os.environ["HELMB_BRON"]
+exec(compile(open(os.path.join(_d, "../../cuts-hoofdbeeld/bron/hoofdbeeld.py")).read().rsplit("\nmain()", 1)[0],
+             "hoofdbeeld.py", "exec"))  # noqa: S102
+exec(compile(open(os.path.join(_d, "helmmodel.py")).read(), "helmmodel.py", "exec"))  # noqa: S102
+
+PRINTER = os.environ.get("HB_PRINTER", "A1MINI")
+BED = {"A1MINI": 180.0, "MINI": 180.0, "A1": 256.0, "ENDER3": 220.0}.get(PRINTER, 256.0)
+HELM_INFO = {}
+
+
+def laad():
+    bpy.ops.extensions.package_install_files(filepath=ZIP, repo="user_default", enable_on_install=True)
+    s = bpy.context.scene
+    for o in list(s.objects):
+        bpy.data.objects.remove(o)
+    s.unit_settings.system = "METRIC"
+    s.unit_settings.scale_length = 0.001
+    s.unit_settings.length_unit = "MILLIMETERS"
+    ob, dims, info = maak_helm(MODEL)
+    HELM_INFO.update(info)
+    log("model mm", [round(v, 1) for v in dims])
+    return ob, dims
+
+
+def main():
+    global BX, BY
+    ob, dims = laad()
+    h = dims.z
+    voor, stukken, bak = splits(ob)
+    for b in bak:
+        bpy.data.objects.remove(b)
+    kleur_stukken(stukken)
+    afstand = float(os.environ.get("HB_AFSTAND", str(BED * 1.9)))
+    links, rechts = Vector((-afstand, 0, 0)), Vector((afstand * float(os.environ.get("HB_RECHTS", "0.6")), 0, 0))
+    voor.location = links
+    voor.rotation_euler = (0, 0, float(os.environ.get("HB_VOOR_DRAAI", "0")))
+    voor.data.materials.clear()
+    voor.data.materials.append(plastic("voor", srgb(os.environ.get("HB_VOOR_KLEUR", "C9C2CF")), rough=0.45, coat=0.1))
+    d = uit_elkaar(stukken, rechts)
+    n_pen = pennen(stukken, d, rechts, goud())
+    vol = bouwvolume(links)
+    studio(h * float(os.environ.get("HB_STUDIO", "1.0")))
+    s = bpy.context.scene
+    s.render.engine = "CYCLES"
+    s.cycles.device = "CPU"
+    s.cycles.samples = SAMPLES
+    s.cycles.use_denoising = True
+    s.cycles.max_bounces = 6
+    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = BX, BY, SCHAAL
+    s.view_settings.view_transform = "AgX"
+    try:
+        s.view_settings.look = "AgX - Punchy"
+    except Exception:  # noqa: BLE001
+        pass
+    bpy.context.view_layer.update()
+    objs = [voor] + stukken + vol
+    zichtbaar = set(objs) | {o for o in s.objects if o.get("hb_pen") or o.name == "wand"}
+    for o in s.objects:
+        if o.type == "MESH":
+            o.hide_render = o not in zichtbaar
+    xb = (float(os.environ.get("HB_X0", "0.40")), float(os.environ.get("HB_X1", "0.975")))
+    camera(objs, Vector((float(os.environ.get("HB_DRAAI", "0.3")), -1.0, float(os.environ.get("HB_KANTEL", "0.22")))),
+           xb, (float(os.environ.get("HB_Y0", "0.17")), float(os.environ.get("HB_Y1", "0.90"))), lens=70)
+    cam = s.camera
+
+    def vak(lijst):
+        uv = [world_to_camera_view(s, cam, p) for p in punten(lijst)]
+        return [min(q.x for q in uv), max(q.x for q in uv), 1 - max(q.y for q in uv), 1 - min(q.y for q in uv)]
+
+    def vak_stuk(o):
+        return vak([o])
+
+    maten = [sorted(round(v, 1) for v in o.dimensions) for o in stukken]
+    meta = {"model": H_BRON, "hoogte_mm": round(h, 1), "breedte_mm": round(dims.x, 1), "diepte_mm": round(dims.y, 1),
+            "printer": PRINTER, "bed_mm": BED, "stukken": len(stukken), "pennen": n_pen,
+            "pennen_in_blokjes": int(s.get("sj_naven", 0)),
+            "status": [o.get("sj_status") for o in stukken], "grootste_stuk_mm": max(maten, key=lambda m: m[2]),
+            "alle_passen": all(m[2] <= BED for m in maten), "helm": HELM_INFO,
+            "uitslag": s.split_joints.uitslag,
+            "vak_voor": vak([voor]), "vak_bed": vak(vol[:1]), "vak_na": vak(stukken),
+            "vak_stukken": {str(o["sj_stuk"]): vak_stuk(o) for o in stukken}}
+    with open(META, "w") as f:
+        json.dump(meta, f, indent=1)
+    log("meta", json.dumps(meta))
+    if os.environ.get("HB_BLEND"):
+        bpy.ops.wm.save_as_mainfile(filepath=os.environ["HB_BLEND"])
+    s.render.filepath = UIT
+    bpy.ops.render.render(write_still=True)
+    log("klaar", UIT)
+    # extra kaders: HB_EXTRA="naam:BxH:x0,x1,y0,y1;..." (vak van het hele tafereel, y van onder), zelfde scene
+    for deel in [x for x in os.environ.get("HB_EXTRA", "").split(";") if x.strip()]:
+        naam, maat, v = deel.split(":")
+        BX, BY = (int(x) for x in maat.split("x"))
+        x0, x1, y0, y1 = (float(x) for x in v.split(","))
+        s.render.resolution_x, s.render.resolution_y = BX, BY
+        camera(objs, Vector((float(os.environ.get("HB_DRAAI", "0.3")), -1.0, float(os.environ.get("HB_KANTEL", "0.22")))),
+               (x0, x1), (y0, y1), lens=70)
+        cam = s.camera
+        m2 = dict(meta, vak_voor=vak([voor]), vak_bed=vak(vol[:1]), vak_na=vak(stukken),
+                  vak_stukken={str(o["sj_stuk"]): vak_stuk(o) for o in stukken}, maat=[BX, BY])
+        with open(META.replace(".json", f"-{naam}.json"), "w") as f:
+            json.dump(m2, f, indent=1)
+        s.render.filepath = UIT.replace(".png", f"-{naam}.png")
+        bpy.ops.render.render(write_still=True)
+        log("klaar", s.render.filepath)
+
+
+main()

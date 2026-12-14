@@ -1,0 +1,112 @@
+name: Click Cuts droombeelden (helm, renders)
+
+# 14 dec 2026, opdracht Thijs: nieuwe winkelbeelden voor Click Cuts met de formule van Click Joints (droom eerst,
+# echte renders). Een draagbare cosplay-helm (Sci-Fi Helmet, Khronos glTF-Sample-Assets, CC0 1.0) wordt eerlijk hol
+# gemaakt (3 mm wand) en gaat door de echte knop Split to fit van Click Cuts (zip van main, Bambu Lab A1 mini).
+# Vier beelden: held (heel naast het bouwvolume en in delen), bed (Export 3MF op de bedden), blokje (close-up van een
+# binnenblokje met pen) en paneel (echte schermafbeelding van Blender). Alleen renders en schermafbeeldingen, geen AI,
+# geen foto van een print. Alles in release cuts-droom-r<ronde> (ronde uit ontwerp/cuts-droom/bron/ronde.txt).
+# Niets wordt geplaatst, niets kost geld.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/cuts-droom.yml", "ontwerp/cuts-droom/bron/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_USER_RESOURCES: /tmp/cc
+  BLENDER_USER_CONFIG: /tmp/cc/config
+  BLENDER_USER_EXTENSIONS: /tmp/cc/extensions
+
+jobs:
+  beeld:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        soort: [held, bed, blokje, paneel]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.0, Click Cuts-zip en de helm
+        run: |
+          B="release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+          sudo apt-get update -q
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libgl1-mesa-dri xvfb xdotool imagemagick zip >/dev/null || true
+          bash producten/blender-splitser/e2e/maak_zip.sh
+          sha256sum /tmp/click_cuts.zip
+          M=/tmp/helm && mkdir -p $M && cd $M
+          for f in SciFiHelmet.gltf SciFiHelmet.bin SciFiHelmet_BaseColor.png SciFiHelmet_Normal.png SciFiHelmet_MetallicRoughness.png SciFiHelmet_AmbientOcclusion.png metadata.json; do
+            p=glTF/$f; [ $f = metadata.json ] && p=$f
+            curl -fsSL --retry 3 -o $f "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SciFiHelmet/$p"
+          done
+          grep -i -o '"license"[^,}]*\|CC0[^"]*' metadata.json | head -3
+      - name: Render ${{ matrix.soort }}
+        env:
+          SOORT: ${{ matrix.soort }}
+        run: |
+          set +e
+          export HELMB_BRON=$PWD/ontwerp/cuts-droom/bron
+          set -a; . ontwerp/cuts-droom/bron/instellingen.env; set +a
+          mkdir -p /tmp/uit
+          BL=/tmp/blender/blender
+          case "$SOORT" in
+            held)
+              timeout 3000 $BL -b --factory-startup --python $HELMB_BRON/hb_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/uit/held.png /tmp/uit/held.json 64 100 > /tmp/log.txt 2>&1 ;;
+            bed)
+              timeout 3000 $BL -b --factory-startup --python ontwerp/cuts-galerij/bron/bed.py -- $HELMB_BRON/hb_helm.py /tmp/click_cuts.zip /tmp/helm /tmp/uit/bed.png /tmp/uit/bed.json 64 100 > /tmp/log.txt 2>&1 ;;
+            blokje)
+              timeout 2000 $BL -b --factory-startup --python $HELMB_BRON/splits_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/hb > /tmp/log.txt 2>&1
+              timeout 2000 $BL -b /tmp/hb/helm.blend --python ontwerp/cuts-helm/bron/render.py -- /tmp/hb >> /tmp/log.txt 2>&1
+              cp /tmp/hb/*.png /tmp/hb/*.json /tmp/uit/ 2>/dev/null ;;
+            paneel)
+              $BL -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')" > /dev/null 2>&1
+              LIBGL_ALWAYS_SOFTWARE=1 timeout 1500 xvfb-run --auto-servernum --server-args="-screen 0 2880x1620x24" \
+                $BL --gpu-backend opengl /tmp/start.blend --python $HELMB_BRON/paneel_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/uit > /tmp/log.txt 2>&1 ;;
+          esac
+          grep -E "\[helm\]|\[hb\]|\[pn\]|\[bd\]|\[helm-render\]|Traceback|Error|FOUT" /tmp/log.txt | cut -c1-400 | tail -60
+          for f in /tmp/uit/*; do mv "$f" "/tmp/uit/${SOORT}_$(basename "$f")"; done
+          cp /tmp/log.txt /tmp/uit/${SOORT}_log.txt
+          ls -la /tmp/uit
+          [ "$(ls /tmp/uit/*.png 2>/dev/null | wc -l)" -ge 1 ] || { echo "FOUT: geen beeld"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d-${{ matrix.soort }}
+          path: /tmp/uit/
+          retention-days: 7
+
+  release:
+    needs: beeld
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/a
+      - name: In release cuts-droom-r<ronde>
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$(tr -dc '0-9' < ontwerp/cuts-droom/bron/ronde.txt); TAG="cuts-droom-r${R}"
+          mkdir -p /tmp/b && find /tmp/a -type f -exec cp {} /tmp/b/ \;
+          ls -la /tmp/b
+          [ "$(ls /tmp/b | wc -l)" -ge 1 ] || exit 1
+          printf '%s\n' "Click Cuts droombeelden, ronde ${R}, 14 dec 2026. Renders en schermafbeeldingen uit Blender 5.3.0 in deze workflow, geen AI-beeld, geen foto van een print." "Model: Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0. Stukken, gaten, blokjes en kleuren uit de echte knop Split to fit van Click Cuts (zip van main)." > /tmp/notes.md
+          for i in 1 2 3; do
+            if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+            else
+              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Click Cuts droombeelden r${R}" --notes-file /tmp/notes.md --latest=false && break
+            fi
+            sleep 20
+          done
