@@ -8,6 +8,7 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 # Run 4 (14 dec, kraag-naad, tak claude/blender-kraag-naad): "voor" is de stand van main waar de tak op staat
 # (merge-base, opening 0,98 en bolnaad), "na" deze commit met de kraag; plus kraag_r, kraaghoek, vrije steel volgens de
 # add-on, en een render van de nek (buiten en doorsnede) naar de tak schermen, map blender-gewrichten/kraag-naad.
+# Run 9: afstandsregels met kraag_r en de spleet (keuring moet 4), main ccb8b3f66 erin.
 # Run 8: kegel van A hooguit de hele kraaghoek, B nooit onder het vlak (keuring nee op run 7: rechterschouder D weg).
 # Run 7: rand van deel A (kegel van A zakt tot de rand Good fit is), op main 742713b74.
 # Run 6: render kleurt deel A (kogel) en B (kom) uit de vorm, niet uit de eigenschappen.
