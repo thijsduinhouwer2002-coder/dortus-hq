@@ -259,3 +259,55 @@ Kan (blokkeert niet):
 - held-vierkant-ja-1200x1200: de pijlpunt raakt de onderrand van het merkplaatje "Click Cuts"; 10 tot 15 px lager zetten.
 - Op het tegeltje zijn de bijschriften onleesbaar; "1.39 m" eventueel groter of dichter bij de kop, want dat getal is de droom.
 - Volgende ronde: een draagbaar stuk (helm of schouderstuk) als tweede beeld, en zodra er een echte printfoto is die vooraan.
+
+## Ronde 5 (nakeuring)
+# Nakeuring Click Cuts-beelden ronde 5 (pijl tussen merkplaatje en schilden), 14 dec 2026 20:15, aparte nakeurder
+Wat ik keurde: commit 803f5c191. De vier gewijzigde beelden (held-vierkant-1200x1200, held-vierkant-600x600, held-vierkant-ja-1200x1200, held-itch-630x500) met Read op ware grootte bekeken, uitsneden rond plaatje, pijl en schilden 2 tot 5 keer vergroot (PIL), en per kolom de pixels gemeten van onderrand plaatje, pijl met punt en bovenkant rechterschild. Daarna held-1920x1080, held-2400x1200, held-ja-1920x1080, g2-paneel, g3-vlak en g4-bed (1920) met Read bekeken. git show --stat: alleen de vier beelden, opmaak.py en dit bestand veranderd.
+Akkoord: ja
+
+### Moet-punten ronde 4: opgelost?
+| Beeld | Onderrand plaatje | Pijl met punt (bovenkant tot onderkant) | Lucht tot plaatje | Bovenkant rechterschild onder de punt | Lucht tot schild |
+|---|---|---|---|---|---|
+| held-vierkant-1200x1200 | y 392 | y 426 tot 470 | 33 px | y 504 | ongeveer 33 px |
+| held-vierkant-600x600 | y 195 | y 214 tot 235 | 18 px | y 252 | ongeveer 16 px |
+| held-vierkant-ja-1200x1200 | y 450 | y 474 tot 487 (kleinere punt) | 23 px | y 504 | ongeveer 16 px |
+| held-itch-630x500 | y 162 | y 172 tot 183 (kleinere punt) | 9 px | y 190 | ongeveer 6 px |
+
+1. Pijlpunt los van het merkplaatje in vierkant-ja en itch: opgelost. Vierkant-ja ging van 2 tot 4 px overlap naar 23 px lucht, itch van 1 tot 2 px naar 9 px. Op ware grootte en vergroot zie je overal een duidelijke donkere strook boven en onder de pijl. Pijl en "ワンクリック" / "1 click" raken geen schild; de tekst staat links van de pijl in leeg vlak, boven het linkerschild (dat begint pas rond y 565 in 1200).
+2. Blinde test ronde 3: GESLAAGD (organisatie/blindtest/uitslag/click-cuts-droom-held-r3-2026-12-14-2007.md, regel 9).
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Getallen ongewijzigd: 1.39 m, 18 parts, 77 pins, Bambu Lab A1 256 mm, Japans gelijk. | feit | hoog | |
+| A2 | Alleen de pijl is verplaatst; renders, koppen en bijschriften gelijk aan ronde 4. | feit | hoog | git show --stat |
+| A3 | Geen klik-, magneet- of printclaim. | feit | hoog | |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Render-regel op elk beeld (Engels en Japans; g2 zegt eerlijk "Screenshot of Blender"). | feit | hoog | regel 5 |
+| B2 | Maten kloppen, geen persoonsgegevens, geen AI-beeld. | feit | hoog | regel 2, 5 |
+
+### Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | De bovenkant van vierkant-ja en itch oogt nu rustig: plaatje, pijl, schilden als drie losse lagen, net als het Engelse vierkant. | | |
+| C2 | In vierkant-ja en itch is de pijl dunner en de punt kleiner dan in het Engelse vierkant (punt ongeveer 13 px tegen 44 px hoog). Leest goed, maar het Engelse vierkant heeft meer kracht. | Mag zo; kan later bij een nieuwe opmaak gelijk getrokken worden. | klein |
+| C3 | Itch: 6 px tot de bovenrand van het rechterschild is krap maar vrij; op 630x500 valt het niet op. | | |
+| C4 | Rest (1920, 2400, ja-1920, g2, g3, g4) ongewijzigd en heel; niets verschoven of afgesneden. | | |
+
+### Deel C: is het goed genoeg?
+Blinde test ronde 3 GESLAAGD.
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Droom | 8 | Ongewijzigd: levensgroot schild naast het gouden bedkader, rechts in 18 gekleurde delen. |
+| Duidelijkheid | 8 | Kop, merk, "1 click" met pijl van heel naar delen, getallen eronder; in elk formaat zonder botsing. |
+| Vakwerk | 8 | Het enige moet-punt uit ronde 4 is weg, met gemeten lucht in alle vier beelden; de rest van de set is netjes. |
+
+### Moet (blokkeert akkoord)
+Geen.
+
+### Kan (mag later)
+- Pijl in vierkant-ja en itch even dik maken als in het Engelse vierkant (C2).
+- Kan-punten uit ronde 3 blijven staan (vierkant: schilden groter, g3 inzetje, g4 zijlicht, g2 zelfde kant).
