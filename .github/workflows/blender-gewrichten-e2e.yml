@@ -113,6 +113,10 @@ jobs:
           BLENDER_USER_CONFIG: /tmp/cj_betaald/config
           BLENDER_USER_EXTENSIONS: /tmp/cj_betaald/extensions
         run: |
+          # Hoofdchat 14 dec: actions-log schrijft sinds 10 dec niets weg; bij een fout de FOUT-regels als openbare
+          # annotatie, zodat agents zonder sleutel zien welke toets faalt (actions.py toont annotaties).
+          exec > >(tee /tmp/stap9.log) 2>&1
+          trap 'sleep 1; grep -E "FOUT|Error|Traceback|failed|AssertionError" /tmp/stap9.log | tail -40 | sed "s/^/::error title=Betaalde build::/"' ERR
           bash e2e/maak_zip.sh betaald
           python3 -I e2e/toets_zips.py /tmp/click_joints.zip /tmp/click_joints_betaald.zip
           python3 -I e2e/toets_namen.py  # #526: naamregels van Figure from rig zonder Blender

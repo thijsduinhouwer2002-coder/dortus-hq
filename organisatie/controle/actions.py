@@ -81,6 +81,18 @@ def toon(rid):
                 mislukt.append(f"{j['name']}: stap {s['number']} {s['name']}")
     if mislukt:
         print("  MISLUKT: " + "; ".join(mislukt))
+        # Annotaties (::error::) zijn zonder sleutel leesbaar; de e2e-workflow zet de FOUT-regels daarin (14 dec).
+        for j in jobs:
+            if j.get("conclusion") != "failure":
+                continue
+            try:
+                ann = haal(f"{API}/check-runs/{j['id']}/annotations?per_page=50")
+            except Exception as e:  # noqa: BLE001
+                print(f"  (annotaties {j['name']} niet te lezen: {e})")
+                continue
+            for a in ann if isinstance(ann, list) else []:
+                if a.get("annotation_level") == "failure" and "exit code" not in (a.get("message") or ""):
+                    print(f"    ! {j['name']}: {(a.get('title') or '')} {a.get('message', '')[:300]}")
     return r, jobs
 
 
