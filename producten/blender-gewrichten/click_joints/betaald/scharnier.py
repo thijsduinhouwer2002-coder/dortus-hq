@@ -42,6 +42,37 @@ from . import verlies
 # omhulsel sneed zichzelf (zie omhulsel.py). Proef 23 nov met de schone voxelvorm en het diepe omhulsel in 4.2 (run
 # 45261862637, GEZIEN): geen gewricht erbij op de testset, dus de oude keuze blijft. True zet de proef aan.
 DIEP_EXACT = [False]
+# 14 dec (CI 4.2.23, toetsen_pro_verschoven): True tijdens de reddingspoging in het eigen frame van het scharnier.
+EIGEN_FRAME = [False]
+
+
+def _eigen_frame_opnieuw(op, context, solver):
+    """Met Exact (4.2) en een snede in de wereld die mislukte (geen gesloten delen, overlap in rust of geen eindstop):
+    dezelfde plek nog eens, nu gesneden in het eigen frame van het scharnier. Schuin in de wereld vallen vlakken van het
+    gereedschap die precies samen moeten vallen door afronding net naast elkaar; staaf of cilinder verplaatst en
+    gedraaid gaf zo "overlap before they move" of eindstop 150, een figuur 25 graden gedraaid vier keer "no watertight
+    parts" (GEZIEN lokaal 4.2.23). Stil (verlies._Stil): alleen een geslaagde poging telt, met haar meldingen; anders
+    None en gaat de aanroeper verder zoals voor 14 dec (zelfde melding en cj_weigering, dus Figure from rig kiest
+    hetzelfde vervolg). Ook None met Manifold of als dit al de reddingspoging is."""
+    if solver != "EXACT" or EIGEN_FRAME[0]:
+        return None
+    bron = context.active_object
+    oud = bron.get("cj_weigering")
+    stil = verlies._Stil(op)
+    EIGEN_FRAME[0] = True
+    try:
+        uit = CLICK_JOINTS_OT_plaats_scharnier.execute(stil, context)
+    finally:
+        EIGEN_FRAME[0] = False
+    if uit == {"FINISHED"}:
+        for soort, tekst in stil.berichten:
+            op.report(soort, tekst)
+        return uit
+    if oud is None:
+        bron.pop("cj_weigering", None)
+    else:
+        bron["cj_weigering"] = oud
+    return None
 
 GRADEN_MIN, GRADEN_MAX = 30, 150  # vrije eindstop (Pro 1.1); buiten dit bereik geen getoetste vorm
 STAND_KEUZES = [(str(n), f"{n}°", f"Bends up to {n}°") for n in vorm.STANDEN]
@@ -277,15 +308,19 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         # wereld vallen de vlakken van het gereedschap die precies samen moeten vallen door afronding net naast
         # elkaar; dan gaf Exact open randen, een overlap bij 0 graden of geen eindstop (stop 150 in plaats van 115).
         # Manifold (4.5 en nieuwer) had daar geen last van en blijft in wereldcoordinaten.
-        lokaal = solver == "EXACT"
+        # Alleen als redding (EIGEN_FRAME): eerst snijdt Exact in de wereld zoals voor 14 dec. Altijd in het eigen frame
+        # gaf op 4.2.23 andere delen, en de kogels daarna in heup en schouder open randen (toetsen_rig_armen op 90 mm:
+        # 4 in plaats van 8 gewrichten, GEZIEN lokaal); zie _eigen_frame_opnieuw.
+        lokaal = solver == "EXACT" and EIGEN_FRAME[0]
         me_snij = me_bron
         if lokaal:
             me_snij = me_bron.copy()
             me_snij.transform(frame.inverted())
         laatste = len(pogingen) - 1
         for i, eps in enumerate(pogingen):
+            lok = lokaal
             frame_i = (Matrix.Translation(Vector(lid) * (eps * u)) @ frame) if eps else frame
-            if lokaal:
+            if lok:
                 frame_i = Matrix.Translation((0.0, 0.0, eps * u)) if eps else Matrix.Identity(4)
             hulp = bpy.data.collections.new("cj_hulp")
             context.scene.collection.children.link(hulp)
@@ -312,7 +347,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                     herstel.na_exact((deel_a, deel_b), u)
                 else:
                     herstel.herstel((deel_a, deel_b))
-                if lokaal:  # 14 dec: terug uit het assenstelsel van het scharnier naar de wereld
+                if lok:  # 14 dec: terug uit het assenstelsel van het scharnier naar de wereld
                     for d in (deel_a, deel_b):
                         d.data.transform(frame)
                         d.data.update()
@@ -348,6 +383,9 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 bpy.data.meshes.remove(me_bron)
                 if lokaal:  # 14 dec (keuring A7): ook de kopie in het eigen frame weg
                     bpy.data.meshes.remove(me_snij)
+                nu = _eigen_frame_opnieuw(self, context, solver)
+                if nu is not None:
+                    return nu
                 meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                        f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
                 return {"CANCELLED"}
@@ -387,6 +425,9 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"])
         if voor is None:
             ruim_op(hulp)
+            nu = _eigen_frame_opnieuw(self, context, solver)
+            if nu is not None:
+                return nu
             if buig_om and scharnier_buig.OVERSLAAN[0] < scharnier_buig.KANDIDATEN_MAX - 1:  # 9 dec, zie scharnier_buig
                 scharnier_buig.OVERSLAAN[0] += 1
                 try:
@@ -415,6 +456,11 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 return CLICK_JOINTS_OT_plaats_scharnier.execute(self, context)
             finally:
                 vorm.ACHTER_NU[0] = oud
+        if beweeg.geen_stop(voor):  # 14 dec: geen eindstop; de delen zijn nog niet verhuisd, het figuur is heel
+            nu = _eigen_frame_opnieuw(self, context, solver)
+            if nu is not None:
+                ruim_op(hulp)
+                return nu
         if uitgesneden:
             gegevens["cj_zwaai_van"] = round(voor_oud, 2)
         gegevens["cj_bereik_graden"] = round(voor, 2)
