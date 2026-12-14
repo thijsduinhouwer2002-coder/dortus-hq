@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kapitein-clickjoints-20261214T092910",
+   "namespace": "dortus",
+   "value": "Amami bewaart eventdata 7 dagen; vrije tekst via umami.track kan stil wegvallen, dus nooit 'we got it' beloven",
+   "tags": [
+    "kapitein-clickjoints"
+   ],
+   "createdAt": 1797240550818,
+   "updatedAt": 1797240550818
+  }
+ ]
+}
