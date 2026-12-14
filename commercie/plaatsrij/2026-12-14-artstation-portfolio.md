@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring nee met 3 moets, verwerkt hieronder; nakeuring zie onderaan). Nakeuring: Akkoord ja, voorwaardelijk. Stuk 1 mag meteen. Stuk 2 en 3 elk pas plaatsen na een ja van Daan en als `organisatie/blindtest/uitslag/artstation-portfolio-tegels-*.md` voor die tegel GESLAAGD zegt; anders alleen stuk 1.
+STATUS: STUK 1 GEPLAATST 14 dec (artstation.com/artwork/lE9wx5); stuk 2 en 3 GEKEURD, wachten op blinde test en Daan. Was: GEKEURD (keuring nee met 3 moets, verwerkt hieronder; nakeuring zie onderaan). Nakeuring: Akkoord ja, voorwaardelijk. Stuk 1 mag meteen. Stuk 2 en 3 elk pas plaatsen na een ja van Daan en als `organisatie/blindtest/uitslag/artstation-portfolio-tegels-*.md` voor die tegel GESLAAGD zegt; anders alleen stuk 1.
 
 # ArtStation-portfolio: 3 stukken voor artstation.com/dortusstudio (ma 14 dec 2026)
 
