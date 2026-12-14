@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-kraag-naad-2) (terugval: laatste run, geslaagd of niet)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 49412396801, commit 6a11dd7646fca0a835fc7348d844713fb2cb7de1, 2026-12-14T23:01:19Z
+Referentie: run 49413329013, commit 94488b0a978c27f590389554445a345becf765db, 2026-12-14T23:08:11Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
