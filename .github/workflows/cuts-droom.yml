@@ -59,6 +59,15 @@ jobs:
             curl -fsSL --retry 3 -o $f "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SciFiHelmet/$p"
           done
           grep -i -o '"license"[^,}]*\|CC0[^"]*' metadata.json | head -3
+          curl -fsSL --retry 3 -o /tmp/ph.json https://api.polyhaven.com/files/kite_shield
+          python3 - <<'PY'
+          import json, subprocess
+          d = json.load(open("/tmp/ph.json"))["gltf"]["1k"]["gltf"]
+          subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", "/tmp/helm/kite_shield_1k.gltf", d["url"]], check=True)
+          for pad, inc in d.get("include", {}).items():
+              subprocess.run(["curl", "-fsSL", "--retry", "3", "--create-dirs", "-o", f"/tmp/helm/{pad}", inc["url"]], check=True)
+          PY
+          ls /tmp/helm
       - name: Render ${{ matrix.soort }}
         env:
           SOORT: ${{ matrix.soort }}
@@ -78,12 +87,14 @@ jobs:
               timeout 2000 $BL -b /tmp/hb/helm.blend --python-expr "import bpy; bpy.ops.extensions.package_install_files(filepath='/tmp/click_cuts.zip', repo='user_default', enable_on_install=True)" \
                 --python $HELMB_BRON/closeup_helm.py -- /tmp/hb >> /tmp/log.txt 2>&1
               cp /tmp/hb/*.png /tmp/hb/*.json /tmp/uit/ 2>/dev/null ;;
+            vlak)
+              timeout 3000 $BL -b --factory-startup --python ontwerp/cuts-galerij/bron/snijvlak.py -- $HELMB_BRON/hb_helm.py /tmp/click_cuts.zip /tmp/helm /tmp/uit/vlak.png /tmp/uit/vlak.json 64 100 > /tmp/log.txt 2>&1 ;;
             paneel)
               $BL -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start.blend')" > /dev/null 2>&1
               LIBGL_ALWAYS_SOFTWARE=1 timeout 1500 xvfb-run --auto-servernum --server-args="-screen 0 2880x1620x24" \
                 $BL --gpu-backend opengl /tmp/start.blend --python $HELMB_BRON/paneel_helm.py -- /tmp/click_cuts.zip /tmp/helm /tmp/uit > /tmp/log.txt 2>&1 ;;
           esac
-          grep -E "\[helm\]|\[hb\]|\[pn\]|\[bd\]|\[helm-render\]|Traceback|Error|FOUT" /tmp/log.txt | cut -c1-400 | tail -60
+          grep -E "\[helm\]|\[hb\]|\[sv\]|\[pn\]|\[bd\]|\[helm-render\]|Traceback|Error|FOUT" /tmp/log.txt | cut -c1-400 | tail -60
           for f in /tmp/uit/*; do mv "$f" "/tmp/uit/${SOORT}_$(basename "$f")"; done
           cp /tmp/log.txt /tmp/uit/${SOORT}_log.txt
           ls -la /tmp/uit

@@ -183,8 +183,77 @@ def meet_wand(ob, n=1500):
             "p5_mm": round(uit[int(len(uit) * 0.05)], 2), "p95_mm": round(uit[int(len(uit) * 0.95)], 2)}
 
 
+def _schild(map_):
+    """Kite Shield van Poly Haven (CC0, https://polyhaven.com/a/kite_shield, Ulan Cabanilla), op ware grootte.
+    Alle meshes samen (bord en beslag), materialen en UV blijven (voor het hele schild links in beeld)."""
+    import math
+    voor = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(map_, "kite_shield_1k.gltf"))
+    nieuw = [o for o in bpy.data.objects if o not in voor]
+    meshes = [o for o in nieuw if o.type == "MESH"]
+    for o in meshes:
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+    for o in nieuw:
+        if o not in meshes:
+            bpy.data.objects.remove(o)
+    _actief(meshes[0])
+    for o in meshes[1:]:
+        o.select_set(True)
+    if len(meshes) > 1:
+        bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    ob.name = "Shield"
+    me = ob.data
+    me.transform(ob.matrix_world)
+    ob.matrix_world = Matrix.Identity(4)
+    if H_DRAAI:
+        me.transform(Matrix.Rotation(math.radians(H_DRAAI), 4, "Z"))
+    zs = [v.co.z for v in me.vertices]
+    me.transform(Matrix.Scale(H_HOOGTE / (max(zs) - min(zs)), 4))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.05)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    ps = [v.co for v in me.vertices]
+    mn = Vector([min(p[i] for p in ps) for i in range(3)])
+    mx = Vector([max(p[i] for p in ps) for i in range(3)])
+    me.transform(Matrix.Translation(Vector((-(mn.x + mx.x) / 2, -(mn.y + mx.y) / 2, -mn.z))))
+    # kopie met de echte textuur voor het hele schild links in beeld; het origineel wordt één dichte vorm,
+    # want bord en beslag zijn losse overlappende schillen en dan snijden de booleans maar een paar vakken
+    echt = ob.copy()
+    echt.data = ob.data.copy()
+    echt.name = "Shield (textured)"
+    bpy.context.scene.collection.objects.link(echt)
+    echt.hide_set(True)
+    echt["droom_echt"] = 1
+    ob.data.materials.clear()
+    _remesh(ob, H_VOXEL2)
+    n = len(ob.data.polygons) * 2
+    if n > H_VLAKKEN:
+        d = ob.modifiers.new("minder", "DECIMATE")
+        d.ratio = H_VLAKKEN / n
+        _pas_toe(ob, d)
+        _hlog(f"decimate naar {len(ob.data.polygons)} vlakken")
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    info = {"model": "Kite Shield, Poly Haven (Ulan Cabanilla), CC0, https://polyhaven.com/a/kite_shield",
+            "voxel_mm": H_VOXEL2}
+    _hlog(f"schild klaar {[round(v, 1) for v in (mx - mn)]} mm, {len(me.polygons)} vlakken")
+    return ob, mx - mn, info
+
+
 def maak_helm(map_):
-    """Holle helm in de huidige scene; geeft (object, maat als Vector in mm, info)."""
+    """Model in de huidige scene (DROOM_MODEL=schild: het schild; anders de holle helm); geeft (object, maat, info)."""
+    if os.environ.get("DROOM_MODEL") == "schild":
+        global H_BRON, H_NAAM
+        ob, maat, info = _schild(map_)
+        H_BRON, H_NAAM = info["model"], "Shield"
+        return ob, maat, info
     ob = _importeer(map_)
     slecht, vol = _maak_hol(ob)
     ps = [v.co for v in ob.data.vertices]

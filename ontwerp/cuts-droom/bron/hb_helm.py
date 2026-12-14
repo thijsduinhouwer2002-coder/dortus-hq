@@ -46,10 +46,16 @@ def main():
     kleur_stukken(stukken)
     afstand = float(os.environ.get("HB_AFSTAND", str(BED * 1.9)))
     links, rechts = Vector((-afstand, 0, 0)), Vector((afstand * float(os.environ.get("HB_RECHTS", "0.6")), 0, 0))
+    echt = next((o for o in bpy.context.scene.objects if o.get("droom_echt")), None)
+    if echt is not None:  # het model met zijn eigen textuur links in beeld (het schild)
+        bpy.data.objects.remove(voor)
+        voor = echt
+        voor.hide_set(False)
+    else:
+        voor.data.materials.clear()
+        voor.data.materials.append(plastic("voor", srgb(os.environ.get("HB_VOOR_KLEUR", "C9C2CF")), rough=0.45, coat=0.1))
     voor.location = links
     voor.rotation_euler = (0, 0, float(os.environ.get("HB_VOOR_DRAAI", "0")))
-    voor.data.materials.clear()
-    voor.data.materials.append(plastic("voor", srgb(os.environ.get("HB_VOOR_KLEUR", "C9C2CF")), rough=0.45, coat=0.1))
     d = uit_elkaar(stukken, rechts)
     n_pen = pennen(stukken, d, rechts, goud())
     vol = bouwvolume(links)
