@@ -8,6 +8,7 @@ name: Gratis voorbeeldfiguur (CC0 VRoid-voorbeeldavatar door Click Joints Pro)
 # Render, geen foto van een print. Alles in release voorbeeldfiguur-<letter> (CC0-avatar, mag openbaar).
 # Ronde 2 (14 dec): E 8 (rechterschouder vast), G 8 (nek vast, armen en benen symmetrisch): alleen G opnieuw, met een
 # staande stap-pose en een echt doorzichtige PNG (render.py).
+# Ronde 3 (keuring nee, pose te stijf): linkerbeen hoog met gebogen knie, armen verschillend, figuur meer van opzij.
 on:
   push:
     branches: [main]
@@ -61,8 +62,8 @@ jobs:
               m = re.search(r"(\d+)\D+?(\d+)\s*°", g)
               hoog = int(m.group(2)) if m else 0
               if " · Hinge" in g and hoog:
-                  keer = {"Left knee": 0.0, "Right knee": 0.35, "Left elbow": 0.85, "Right elbow": 0.55,
-                          "Left hip": 0.0, "Right hip": 0.55}.get(naam, 0.5)
+                  keer = {"Left knee": 0.7, "Right knee": 0.0, "Left elbow": 0.3, "Right elbow": 0.9,
+                          "Left hip": 0.8, "Right hip": 0.0}.get(naam, 0.5)
                   if keer:
                       sch[naam] = round(hoog * keer)
               elif " · Ball" in g:
@@ -78,7 +79,7 @@ jobs:
           R=ontwerp/voorbeeldfiguur/bron/render.py
           for a in figuur uit; do
             if [ $a = figuur ]; then BX=1100; BY=1400; else BX=1400; BY=1200; fi
-            AV_ALLEEN=$a AV_BX=$BX AV_BY=$BY AV_UIT=1.5 AV_AFSTAND=290 AV_HOEK=195 AV_DRAAI=40 \
+            AV_ALLEEN=$a AV_BX=$BX AV_BY=$BY AV_UIT=1.5 AV_AFSTAND=290 AV_HOEK=195 AV_DRAAI=55 \
               timeout 1500 xvfb-run -a python3 $R -- /tmp/pro.zip /tmp/w/kit.blend /tmp/r 64 100 > /tmp/r-$a.txt 2>&1 || true
             grep -E "\[kit\]|Traceback|Error" /tmp/r-$a.txt | cut -c1-300
           done
