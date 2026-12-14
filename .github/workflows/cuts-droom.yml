@@ -125,12 +125,13 @@ jobs:
           mkdir -p /tmp/b && find /tmp/a -type f -exec cp {} /tmp/b/ \;
           ls -la /tmp/b
           [ "$(ls /tmp/b | wc -l)" -ge 1 ] || exit 1
-          printf '%s\n' "Click Cuts droombeelden, ronde ${R}, 14 dec 2026. Renders en schermafbeeldingen uit Blender 5.3.0 in deze workflow, geen AI-beeld, geen foto van een print." "Model: Sci-Fi Helmet, KhronosGroup glTF-Sample-Assets, CC0 1.0. Stukken, gaten, blokjes en kleuren uit de echte knop Split to fit van Click Cuts (zip van main)." > /tmp/notes.md
+          printf '%s\n' "Click Cuts droombeelden, ronde ${R}, 14 dec 2026. Renders en schermafbeeldingen uit Blender 5.3.0 in deze workflow, geen AI-beeld, geen foto van een print." "Model: Kite Shield, Poly Haven (Ulan Cabanilla), CC0 (ronde 1: Sci-Fi Helmet, KhronosGroup, CC0 1.0). Stukken, gaten, blokjes en kleuren uit de echte knop Split to fit van Click Cuts (zip van main)." > /tmp/notes.md
           for i in 1 2 3; do
             if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
               gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
             else
-              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Click Cuts droombeelden r${R}" --notes-file /tmp/notes.md --latest=false && break
+              gh release create "$TAG" /tmp/b/* -R "$GITHUB_REPOSITORY" --title "Click Cuts droombeelden r${R}" --notes-file /tmp/notes.md --latest=false && break
             fi
-            sleep 20
+            sleep 30
           done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' || { echo "FOUT: release $TAG niet gemaakt"; exit 1; }
