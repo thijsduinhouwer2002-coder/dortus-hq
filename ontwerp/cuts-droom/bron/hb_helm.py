@@ -91,6 +91,60 @@ def echte_huid(stukken, echt):
     print("[hb] echte huid op", len(stukken), "delen, textuur", beeld.name if beeld else None)
 
 
+def knip_echt(stukken, echt):
+    """Weergave van de delen rechts: het echte schild (eigen vorm en textuur) geknipt langs dezelfde sneden die
+    Split to fit maakte. Elk deel van de add-on is een cel tussen de snijvlakken; zijn grenzen (bounding box in
+    modelruimte) zijn precies die vlakken. Het geknipte stuk komt op de plek van het echte deel, dat verborgen
+    wordt in de render. Pennen, aantallen en maten komen van de echte delen. Alleen voor het hoofdbeeld."""
+    import bmesh
+    tint = float(os.environ.get("HB_TINT", "0.5"))
+    rand = 0.3  # mm, zodat buren elkaar net raken op het snijvlak
+    for o in stukken:
+        ps = [v.co for v in o.data.vertices]
+        lo = Vector([min(p[i] for p in ps) for i in range(3)])
+        hi = Vector([max(p[i] for p in ps) for i in range(3)])
+        bm = bmesh.new()
+        bm.from_mesh(echt.data)
+        for i in range(3):
+            for waarde, teken in ((lo[i] - rand, -1), (hi[i] + rand, 1)):
+                no = Vector((0, 0, 0))
+                no[i] = teken
+                co = Vector((0, 0, 0))
+                co[i] = waarde
+                geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+                bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no, clear_outer=True)
+        me = bpy.data.meshes.new(f"knip_{o.name}")
+        bm.to_mesh(me)
+        bm.free()
+        k = bpy.data.objects.new(f"Knip {o.name}", me)
+        bpy.context.scene.collection.objects.link(k)
+        k.matrix_world = o.matrix_world.copy()
+        kleur = tuple(o.color)
+        for m0 in echt.data.materials:
+            m = m0.copy()
+            nt = m.node_tree
+            b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if b is not None:
+                inp = b.inputs["Base Color"]
+                bron = inp.links[0].from_socket if inp.is_linked else None
+                mix = nt.nodes.new("ShaderNodeMix")
+                mix.data_type = "RGBA"
+                mix.blend_type = "MIX"
+                mix.inputs[0].default_value = tint
+                a_in = next(s for s in mix.inputs if s.identifier == "A_Color")
+                b_in = next(s for s in mix.inputs if s.identifier == "B_Color")
+                if bron is not None:
+                    nt.links.new(bron, a_in)
+                else:
+                    a_in.default_value = tuple(inp.default_value)
+                b_in.default_value = kleur
+                nt.links.new(next(s for s in mix.outputs if s.identifier == "Result_Color"), inp)
+            me.materials.append(m)
+        o.hide_render = True
+        o.hide_set(True)
+    print("[hb] geknipt echt schild op", len(stukken), "delen")
+
+
 def main():
     global BX, BY
     ob, dims = laad()
@@ -100,7 +154,7 @@ def main():
         bpy.data.objects.remove(b)
     kleur_stukken(stukken)
     echt0 = next((o for o in bpy.context.scene.objects if o.get("droom_echt")), None)
-    if echt0 is not None and os.environ.get("HB_ECHT_HUID", "1") == "1":
+    if echt0 is not None and os.environ.get("HB_ECHT_HUID", "0") == "1":
         echt0.hide_set(False)
         bpy.context.view_layer.update()
         echte_huid(stukken, echt0)
@@ -119,6 +173,8 @@ def main():
     voor.rotation_euler = (0, 0, float(os.environ.get("HB_VOOR_DRAAI", "0")))
     d = uit_elkaar(stukken, rechts)
     n_pen = pennen(stukken, d, rechts, goud())
+    if echt is not None and os.environ.get("HB_KNIP", "1") == "1":
+        knip_echt(stukken, echt)
     vol = bouwvolume(links)
     studio(h * float(os.environ.get("HB_STUDIO", "1.0")))
     s = bpy.context.scene
