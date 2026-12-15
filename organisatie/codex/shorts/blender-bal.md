@@ -1,6 +1,8 @@
 # Blender | Kogelgewricht met speling
 
-Voor de hoofdchat. Alternatieve montage voor beoordeling. Laat de geplande informatief-1b en de meting van woensdag intact. Zelfde onderwerp en stem, dus voorkom een dubbele plaatsing. Alleen de hoofdchat plaatst na keuring. Meld de synthetische stem met het platformlabel bij plaatsing.
+Voor de hoofdchat. Gecorrigeerde versie klaar voor herkeuring. Na akkoord kan Roep deze op woensdag 16 december om 16.00 NL in Metricool in plaats van informatief-1b zetten. Bij uitblijven van akkoord blijft 1b staan. Plaats slechts één versie en meld de synthetische stem met het platformlabel.
+
+**GEZIEN bij hercontrole** Vanaf 7,87 s toont het schaalpaneel op alle assen 1.030 en 20.6 mm. Rond 12 s noemt de stem 0.20 tot 0.40 mm. Bij de pijlen staat het getoonde voorbeeld van 0.30 mm per kant. De audiostream is gelijk gebleven. SHA-256 van de MP4 begint met `dcddb76fa3ea`.
 
 **Bestand** [Click-Joints-Blender.mp4](Click-Joints-Blender.mp4) in `organisatie/codex/shorts/`.
 
