@@ -1,5 +1,5 @@
 ## Beeldvergelijking Click Joints, Blender 4.2.23 (main)
-GROOT: 2 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
 Referentie: referentie uit run 49450408442, commit ea9ddde47fb4487e3d029a16a2e0e1a5fdeb08f4, commitdatum 1797303155, 2026-12-15T03:58:24Z
 
 | plaatje | verschil met de vorige geslaagde run | |
@@ -14,13 +14,13 @@ Referentie: referentie uit run 49450408442, commit ea9ddde47fb4487e3d029a16a2e0e
 | 15-figuur-paneel.png | gelijk | |
 | 15-figuur-x.png | gelijk | |
 | 16-figuur-rig-paneel.png | gelijk | |
-| 16-figuur-rig-x.png | 920 px (0.044%), x 571 tot 1018, y 276 tot 351 | GROOT |
+| 16-figuur-rig-x.png | gelijk | |
 | 16a-rig-boven-paneel.png | gelijk | |
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
-| 19-mens-x.png | 6981 px (0.337%), x 750 tot 1161, y 202 tot 585 | GROOT |
+| 19-mens-x.png | 6183 px (0.298%), x 750 tot 1161, y 202 tot 585 | GROOT |
 | 2-gewricht-x.png | gelijk | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
