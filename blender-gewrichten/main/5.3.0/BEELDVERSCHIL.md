@@ -12,7 +12,7 @@ Referentie: referentie uit run 49341609385, commit e4aaefa45745d3743ee87d1d9ff77
 | 14-pro-knie-rood-x.png | gelijk | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | 63657 px (24.277%), x 22 tot 247, y 348 tot 897 | GROOT |
-| 15-figuur-x.png | 65090 px (3.139%), x 814 tot 1531, y 429 tot 978 | GROOT |
+| 15-figuur-x.png | 65091 px (3.139%), x 814 tot 1531, y 429 tot 978 | GROOT |
 | 16-figuur-rig-paneel.png | 59841 px (22.821%), x 17 tot 252, y 348 tot 893 | GROOT |
 | 16-figuur-rig-x.png | 59841 px (2.886%), x 1301 tot 1536, y 429 tot 974 | GROOT |
 | 16a-rig-boven-paneel.png | 29673 px (11.316%), x 22 tot 247, y 576 tot 897 | GROOT |
