@@ -788,3 +788,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 15 dec 15:56 hoofdchat: outreach ronde 17 mail 22 lit_lee / LitSoft (Crystal Cub) VERSTUURD (gekeurde tekst letterlijk, adres uit dortus-uitgaven, Gmail 'Bericht gestuurd').
 - 15 dec 15:56 hoofdchat: outreach ronde 17 mail 23 The Crafty Atelier (Angela) VERSTUURD (gekeurde tekst letterlijk, adres uit dortus-uitgaven, Gmail 'Bericht gestuurd').
 - 15 dec 15:56 hoofdchat: outreach ronde 17 mail 24 2BeeSweet VERSTUURD (gekeurde tekst letterlijk, adres uit dortus-uitgaven, Gmail 'Bericht gestuurd').
+- 15 dec 15:59 hoofdchat: Gumroad-profiel GEPLAATST: avatar deur-D, bio, banner (droom, gekeurd Daan) bovenaan, productvolgorde Click Joints eerst (Pro, gratis, kit, gratis figuur; daarna vriezer). Zelf bekeken op duinhouwer8.gumroad.com. Pro-thumbnail wacht op blinde test.

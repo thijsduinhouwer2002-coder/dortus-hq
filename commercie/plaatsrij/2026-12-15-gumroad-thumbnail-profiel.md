@@ -1,6 +1,6 @@
 # Gumroad: Click Joints Pro thumbnail, profielavatar en profielbanner (di 15 dec 2026)
 
-STATUS: avatar en banner GEKEURD (Daan, 8/8/8, `commercie/plaatsrij/keuring-2026-12-15-gumroad-thumbnail-profiel.md`). Thumbnail: Daan 8/8/8 maar NOG NIET GEKEURD: wacht op de blinde test (set `click-joints-pro-gumroad-thumbnail-droom`, run 49565681942 kreeg geen antwoord van een rechter, staat in `organisatie/blindtest/wachtrij.txt`, draait elk uur op minuut 23). Thumbnail pas plaatsen bij GESLAAGD in `organisatie/blindtest/uitslag/click-joints-pro-gumroad-thumbnail-droom-*.md`.
+STATUS: avatar en banner GEPLAATST 15 dec (plus bio en productvolgorde, zelf bekeken); GEKEURD (Daan, 8/8/8, `commercie/plaatsrij/keuring-2026-12-15-gumroad-thumbnail-profiel.md`). Thumbnail: Daan 8/8/8 maar NOG NIET GEKEURD: wacht op de blinde test (set `click-joints-pro-gumroad-thumbnail-droom`, run 49565681942 kreeg geen antwoord van een rechter, staat in `organisatie/blindtest/wachtrij.txt`, draait elk uur op minuut 23). Thumbnail pas plaatsen bij GESLAAGD in `organisatie/blindtest/uitslag/click-joints-pro-gumroad-thumbnail-droom-*.md`.
 
 ## Wat de hoofdchat in Gumroad doet
 1. **Avatar:** Settings, Profile, Avatar: upload `avatar-1024.png`. Save. Controle: `curl -s https://duinhouwer8.gumroad.com/` toont een nieuwe `avatar_url`.
