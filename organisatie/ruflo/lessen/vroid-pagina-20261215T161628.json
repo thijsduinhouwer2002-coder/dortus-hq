@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vroid-pagina-20261215T161628",
+   "namespace": "dortus",
+   "value": "dortus-site schermen op smal: chrome.exe --headless=new heeft min. breedte ~500 px en snijdt 390 px vals af; gebruik ms-playwright/chromium_headless_shell-1255/chrome-headless-shell.exe --window-size=390,8000 --virtual-time-budget=6000 (anders staan enter-animaties nog half doorzichtig). python -m http.server op achtergrond werkt wel.",
+   "tags": [
+    "vroid-pagina"
+   ],
+   "createdAt": 1797351388792,
+   "updatedAt": 1797351388792
+  }
+ ]
+}
