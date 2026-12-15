@@ -218,7 +218,8 @@ jobs:
               if [ "$vrij" -lt 1500 ]; then echo "FOUT geheugen: nog ${vrij} MB vrij, blender gestopt: ${groot}"; pkill -9 -x blender; fi
             done ) >> /tmp/geheugen.log 2>&1 &
           WACHTER=$!
-          trap 'kill $WACHTER 2>/dev/null; tail -n 80 /tmp/geheugen.log 2>/dev/null' EXIT
+          # 14 dec: één EXIT-trap (een tweede trap verving die met de FOUT-annotaties hierboven)
+          trap 'rc=$?; kill $WACHTER 2>/dev/null; tail -n 80 /tmp/geheugen.log 2>/dev/null; [ $rc -eq 0 ] || { sleep 1; grep -ahE "FOUT|Traceback|AssertionError|Segmentation|Killed|klaar, fouten" /tmp/stap14.log /tmp/geheugen.log | tail -9 | sed "s/^/::error title=Figuurpresets::/"; }' EXIT
           [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
           d=/tmp/cj_figuur
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
@@ -391,7 +392,7 @@ jobs:
               if [ "$vrij" -lt 1500 ]; then echo "FOUT geheugen: nog ${vrij} MB vrij, blender gestopt"; pkill -9 -x blender; fi
             done ) >> /tmp/geheugen_rigify.log 2>&1 &
           WACHTER=$!
-          trap 'kill $WACHTER 2>/dev/null; cat /tmp/geheugen_rigify.log 2>/dev/null' EXIT
+          trap 'rc=$?; kill $WACHTER 2>/dev/null; cat /tmp/geheugen_rigify.log 2>/dev/null; [ $rc -eq 0 ] || { sleep 1; grep -ahE "FOUT|Traceback|AssertionError|Segmentation|Killed|klaar, fouten" /tmp/stap15.log /tmp/geheugen_rigify.log | tail -9 | sed "s/^/::error title=Rigify-metarig::/"; }' EXIT
           d=/tmp/cj_figuur
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rigify.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rigify.log
