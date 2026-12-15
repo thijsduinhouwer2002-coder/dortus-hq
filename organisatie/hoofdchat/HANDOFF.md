@@ -12,6 +12,7 @@ Doel: aankopen die vanzelf komen. Drie sporen, elk eerst afkijken:
 Niet: bouwen aan gratis of Pro (pas v1.3), nieuwe winkels, reclameclips.
 
 ## Vaste feiten (nagekeken 15 dec)
+- Thijs 15 dec 18:40 (na sparren ChatGPT/Gemini, commercie/sparren/): (1) gratis Pro-demo boven de prijs (agent bezig); (2) nieuwe mailrondes: minder (±10/dag), vooral makers die zelf printen, als testers, geen verplichte post; gekeurde rondes lopen door; (3) geen nieuwe SEO-pagina's tot Search Console laat zien wat werkt. "In 3 clicks" boeit Thijs niet: laten staan. Sparren met ChatGPT/Gemini mag de hoofdchat zelf, zonder opdracht.
 - 15 dec 18:2x: ronde 22 mail 3 (Summitsphere) al VERSTUURD; dagtelling 15 dec op 20. Ronde 18 mail 6 en ronde 9 mail 2, 4, 5 zijn NIET naar voren gehaald en gaan op hun plandag (17/18 dec).
 - Thijs 15 dec 18:10: geen extra RAM kopen (werk binnen 16 GB, één Blender tegelijk); Search1API heeft geen credits, niet gebruiken, zoeken via curl of WebSearch. Niet meer vragen.
 - Shorts: lat is commercie/filmpjes/voorbeeld-blendervitals/ (Thijs: "al 100x gezegd"). Echte Blender-viewport, toetsknoppen, één woord, ElevenLabs-stem via Chrome van de hoofdchat (agents hebben geen sleutel). Geen Kokoro.
