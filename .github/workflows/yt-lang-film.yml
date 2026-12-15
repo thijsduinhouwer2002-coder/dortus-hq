@@ -1,5 +1,7 @@
 name: "YouTube lang: VRoid avatar naar figuur, gratis + Pro (yt-lang)"
 
+# 15 dec 2026: opname 3 met gratis 0.1.14 (zip uit de repo, zoals op extensions.blender.org) en Pro 1.2.29 (commit
+# 73f599d9, inhoud-hash 0a78ccd1, GELIJK aan de verkochte); daarnaast ook een artefact.
 # 11 dec 2026, agent yt-lang (opdracht hoofdchat). Zelfde keten als regisseur-71 (gekeurd 9 dec): stem eerst
 # (tijden_lang.py, Kokoro am_michael, besluit Thijs 8 dec 18:23), dan de echte opname van Blender 5.3.0 met interface
 # onder Xvfb 1920x1080 (lang.py: echte X-muis, kliks en OCR), dan montage (monteer_lang.py). Nieuw: eerst de gratis
@@ -53,7 +55,7 @@ jobs:
             echo "$KOKORO_ONNX_SHA  /tmp/kokoro/kokoro-v1.0.onnx" | sha256sum -c
             echo "$KOKORO_VOICES_SHA  /tmp/kokoro/voices-v1.0.bin" | sha256sum -c
           fi
-      - name: Blender 5.3.0, gratis zip, Pro-zip 1.2.21 en de avatar
+      - name: Blender 5.3.0, gratis zip 0.1.14, Pro-zip 1.2.29 en de avatar
         run: |
           V="5.3.0"; KORT="5.3"; B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
           for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
@@ -62,11 +64,12 @@ jobs:
           done
           [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
           mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
-          # Pro 1.2.21 precies zoals verkocht (plak-1.2.21.md): moet eindigen met GELIJK
-          bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw f397134c35921772bae870cd5593a612ef9a928e 1.2.21 /tmp/pro.zip 2240b1b147e0d94251ebe14243ea8502283b74ce056874a04fa26125cf2d46de | tee /tmp/pro-zip.txt
+          # Pro 1.2.29 precies zoals verkocht (commercie/plaatsrij/2026-12-15-click-joints-0114-1229.md): moet eindigen met GELIJK
+          bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw 73f599d9e7eadb252b8acbb779f839cdca8e2c02 1.2.29 /tmp/pro.zip 0a78ccd15495ec17d3080a298c3f3b048b4cc6e61dc651e3be2791af16729536 | tee /tmp/pro-zip.txt
           grep -q "GELIJK" /tmp/pro-zip.txt || { echo "FOUT: Pro-zip niet gelijk"; exit 1; }
-          # gratis Click Joints van main (0.1.9, met Load sample character), zoals op extensions.blender.org
-          bash producten/blender-gewrichten/e2e/maak_zip.sh && cp /tmp/click_joints.zip /tmp/gratis.zip
+          # gratis Click Joints 0.1.14, dezelfde zip als op extensions.blender.org (sha256 uit de plakkaart)
+          cp producten/blender-gewrichten/uitgave/click_joints-0.1.14.zip /tmp/gratis.zip
+          echo "00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c  /tmp/gratis.zip" | sha256sum -c
           unzip -p /tmp/gratis.zip blender_manifest.toml | grep -E '^(name|version) ='
           sudo mkdir -p "$VROID" && sudo chown -R "$(id -u):$(id -g)" /home/maker
           mkdir -p /tmp/avz && curl -fsSL --retry 3 -o /tmp/avz/a.zip "$AVATAR_ZIP" && unzip -o -q /tmp/avz/a.zip -d /tmp/avz
@@ -135,9 +138,16 @@ jobs:
         run: |
           cd /tmp/klaar 2>/dev/null || exit 1
           TAG=yt-lang-1
-          echo "Lange YouTube-tutorial (yt-lang, 11 dec 2026): echte Blender 5.3.0-opname, gratis Click Joints 0.1.9 en daarna Pro 1.2.21 op AvatarSample_D (CC0). Stem Kokoro (am_michael). Controles: ffprobe.txt, geluid_check.txt, synchroon.txt, vangnet.txt. Niets geplaatst; de hoofdchat plaatst na keuring." > /tmp/notes.md
+          echo "Lange YouTube-tutorial (yt-lang, opname 3, 15 dec 2026): echte Blender 5.3.0-opname, gratis Click Joints 0.1.14 en daarna Pro 1.2.29 op AvatarSample_D (CC0). Stem Kokoro (am_michael). Controles: ffprobe.txt, geluid_check.txt, synchroon.txt, vangnet.txt. Niets geplaatst; de hoofdchat plaatst na keuring." > /tmp/notes.md
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "YouTube lang: VRoid avatar naar figuur (gratis + Pro)" --notes-file /tmp/notes.md
           for f in yt-lang.mp4 $(ls | grep -v '^yt-lang.mp4$'); do
             [ -s "$f" ] || { echo "leeg, overgeslagen: $f"; continue; }
             gh release upload "$TAG" "$f" --clobber -R "$GITHUB_REPOSITORY" || echo "upload mislukt: $f"
           done
+      - name: Artefact (film en controles, nooit de Pro-zip)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-lang
+          path: /tmp/klaar/
+          retention-days: 14

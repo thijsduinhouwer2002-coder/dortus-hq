@@ -743,7 +743,7 @@ def voorbeeld_obj():
 
 
 def gratis_deel(midden_x, w):
-    """yt-lang, deel 1 (zin 5 tot 12): de gratis Click Joints 0.1.9. Edit > Preferences laten zien (Get Extensions
+    """yt-lang, deel 1 (zin 5 tot 12): de gratis Click Joints (sinds 15 dec 0.1.14). Edit > Preferences laten zien (Get Extensions
     staat daar), N, tab Click Joints, Load sample character, Shift + rechtsklik op de knie, Place joint, groene pasband."""
     import importlib
     s = bpy.context.scene
@@ -792,7 +792,7 @@ def gratis_deel(midden_x, w):
     e = E.eenheid_per_mm(s)
     voor = Quaternion((1, 0, 0), math.radians(90))   # recht van voren (numpad 1): zo is Shift + rechtsklik getoetst
     yield kader([ob], duur=1.2, factor=0.65, rot=voor)
-    yield 1.3
+    yield 0.7   # opname 2: zin 8 kwam 1,56 s te laat; korter wachten en zin 7 iets langer (15 dec)
     # zin 8: Shift + rechtsklik op de voorkant van de rechterknie (x = -11 mm, z = 26 mm in voorbeeld.py)
     yield from op(8, 0.1)
     knie = ob.matrix_world @ (Vector((-11.0, 0.0, 26.0)) * e)
@@ -843,7 +843,7 @@ def gratis_deel(midden_x, w):
 
 
 def wissel_naar_pro():
-    """yt-lang, tussen zin 12 en 13: harde knip naar Pro. Scène leeg, gratis eruit en Click Joints Pro 1.2.21 erin
+    """yt-lang, tussen zin 12 en 13: harde knip naar Pro. Scène leeg, gratis eruit en Click Joints Pro (sinds 15 dec 1.2.29) erin
     (zelfde id, Blender meldt Reinstalled; lokaal getoetst 11 dec), zijbalk dicht, weergave zoals regisseur-71."""
     s = bpy.context.scene
     for o in list(s.objects):
