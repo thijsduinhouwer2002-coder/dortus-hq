@@ -796,3 +796,7 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 15 dec 16:13 hoofdchat: itch gratis 5510827: direct-0.1.14 erbij ('Success'), 0.1.13 verborgen, 'Saved'.
 - 15 dec 16:13 hoofdchat: BOOTH 9296907: versieregels 'Version 1.2.29', zip 1.2.29 aan, 1.2.28 uit, 'Successfully saved!'. curl booth.pm/ja: Version 1.2.29 x5.
 - 15 dec 16:13 Mail: antwoord aan lit_lee (Crystal Cub) VERSTUURD in zijn draad, gekeurd (commercie/antwoorden/2026-12-15-litlee-ja.md), link CJBIGGIE (curl valid true, 100%). 'Bericht gestuurd' gezien. Antwoord in bestaande draad.
+- 15 dec 16:16 hoofdchat: extensions.blender.org: tag click-joints-v0.1.14 opnieuw gepusht op a3cdbe82, uitgave-run 49571383188 groen (upload, wacht op moderator).
+- 15 dec 16:16 hoofdchat: BlendKit aaa840a4: click_joints_pro-1.2.29-blendkit.zip, versie 1.2.29, 'Add-on saved.'.
+- 15 dec 16:16 hoofdchat: BOOTH gratis 9296940 (stond nog op 0.1.10): 'Version 0.1.14', zip direct-0.1.14 aan, 0.1.10 uit, 'Successfully saved!'; curl Version 0.1.14 x1.
+- 15 dec 16:16 hoofdchat: dortus.com (dortus-site c0a3320, 6a?): click-joints-free.zip is direct-0.1.14 (curl sha a40d4067 GEZIEN), 0.1.14 in de knoppen, Pro softwareVersion 1.2.29 op avatar-pagina's. Gratis 0.1.14 en Pro 1.2.29 staan nu overal behalve extensions.blender.org (wacht op moderator).
