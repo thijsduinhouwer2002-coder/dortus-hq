@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-demo-straat-20261215T184757",
+   "namespace": "dortus",
+   "value": "Pro demo-straat: Blender met eigen lege BLENDER_USER_* mappen draaien, anders doen de add-ons van Thijs mee; hasattr(bpy.ops.x, 'y') is altijd waar, gebruik get_rna_type(); Pro kleurt na voxel-remesh grote driehoeken ver van het gewricht, filter op afstand tot cj_snijpunt; glTF maakt lege vertex groups voor alle botten, kies het lijf op hoogte.",
+   "tags": [
+    "pro-demo-straat"
+   ],
+   "createdAt": 1797360477723,
+   "updatedAt": 1797360477723
+  }
+ ]
+}

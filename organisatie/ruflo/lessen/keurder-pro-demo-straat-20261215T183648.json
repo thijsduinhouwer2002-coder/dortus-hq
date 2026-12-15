@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-pro-demo-straat-20261215T183648",
+   "namespace": "dortus",
+   "value": "Pro-demo: sjabloon vult alleen overgeslagen gewrichten, niet wat Make watertight wegliet; VRoid-uitkomst bij standaard voxel te ruw voor de doelgroep",
+   "tags": [
+    "keurder-pro-demo-straat"
+   ],
+   "createdAt": 1797359808142,
+   "updatedAt": 1797359808142
+  }
+ ]
+}
