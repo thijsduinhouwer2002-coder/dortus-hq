@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-informatief-1b-20261215T171218",
+   "namespace": "dortus",
+   "value": "Shorts: toets elke getal-uitspraak tegen de echte maat in opname.py; standaardbol is 1 m, niet 20 mm",
+   "tags": [
+    "keurder-informatief-1b"
+   ],
+   "createdAt": 1797354738810,
+   "updatedAt": 1797354738810
+  }
+ ]
+}

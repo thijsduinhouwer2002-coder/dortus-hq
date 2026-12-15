@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-short-v2-20261215T171933",
+   "namespace": "dortus",
+   "value": "Short als het voorbeeld: Blender in een staand venster (--window-geometry 0 0 586 1042, eerst een lege .blend openen zodat het splashscherm wegblijft), per beeld bpy.ops.screen.screenshot vanuit een timer; N-paneel met mm-eenheden maakt de maat zichtbaar; woorden op whisper-tijden",
+   "tags": [
+    "short-v2"
+   ],
+   "createdAt": 1797355173600,
+   "updatedAt": 1797355173600
+  }
+ ]
+}
