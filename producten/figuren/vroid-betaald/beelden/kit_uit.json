@@ -1,0 +1,71 @@
+{
+ "figuur": "AvatarSample_G (VRoid sample avatar, CC0 volgens opengameart), betaalde versie met standaard",
+ "pro": "Click Joints Pro van main, levering/maak_kit.py, 30 cm",
+ "delen": 9,
+ "gewrichten": [
+  "Left elbow",
+  "Left hip",
+  "Left knee",
+  "Left shoulder",
+  "Right elbow",
+  "Right hip",
+  "Right knee",
+  "Right shoulder"
+ ],
+ "goud_vlakken": 57973,
+ "uit_keer": 1.5,
+ "pose": {
+  "Left elbow": [
+   40.0,
+   135.0
+  ],
+  "Right elbow": [
+   122.0,
+   135.0
+  ],
+  "Left knee": [
+   94.0,
+   135.04
+  ],
+  "Left hip": [
+   45.0,
+   55.86
+  ]
+ },
+ "kogels": {
+  "Left shoulder": [
+   20,
+   7,
+   0.0
+  ],
+  "Right shoulder": [
+   20,
+   5,
+   0.0
+  ]
+ },
+ "ouders": {
+  "Left elbow": "Body left upper arm",
+  "Right elbow": "Body right upper arm",
+  "Left knee": "Body left thigh",
+  "Right knee": "Body right thigh",
+  "Left shoulder": "Body torso",
+  "Right shoulder": "Body torso",
+  "Left hip": "Body torso",
+  "Right hip": "Body torso"
+ },
+ "draai": 55.0,
+ "alleen": "uit",
+ "vak_uit": [
+  0.12,
+  0.052,
+  0.8802,
+  0.9481
+ ],
+ "vak_figuur": [
+  0.8549,
+  0.1655,
+  1.1672,
+  0.9813
+ ]
+}
