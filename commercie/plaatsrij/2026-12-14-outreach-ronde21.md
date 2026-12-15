@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring 13 dec akkoord nee, moet 1 tot 5 verwerkt: mail 1 en 6 geschrapt, mail 5 en 7 en de telling aangepast; nakeuring akkoord na N1, "twelve" in mail 5 verwerkt). Niets verstuurd.
+STATUS: GEKEURD, 15 dec VERSTUURD mail 5, 8, 9, 10; mail 7 geblokkeerd door reCAPTCHA (zie geplaatst.md). (keuring 13 dec akkoord nee, moet 1 tot 5 verwerkt: mail 1 en 6 geschrapt, mail 5 en 7 en de telling aangepast; nakeuring akkoord na N1, "twelve" in mail 5 verwerkt). Niets verstuurd.
 
 # Click Joints: outreach ronde 21, ma 14 en di 15 dec 2026 (8 makers, 2 geschrapt bij de keuring)
 

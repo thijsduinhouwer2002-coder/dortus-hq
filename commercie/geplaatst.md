@@ -775,3 +775,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 15 dec 12:47 hoofdchat: outreach ronde 21 mail 5 VERSTUURD (Enchanterium, gekeurde tekst letterlijk, Gmail 'Bericht gestuurd').
 - 15 dec 13:09 hoofdchat: outreach ronde 21 mail 8 VERSTUURD (Chibig, info@-adres, gekeurde tekst letterlijk, Gmail 'Bericht gestuurd').
 - 15 dec 13:32 hoofdchat: outreach ronde 21 mail 7 (Gears for Breakfast) NIET verstuurd: formulier geweigerd door reCAPTCHA ('The reCAPTCHA was invalid'), captcha niet omzeild. De pagina noemt ook contact@ (onder 'Prefer to email?'); de keuring koos het formulier, dus alleen na een korte nakeuring van het kanaal.
+- 15 dec 13:51 hoofdchat: outreach ronde 21 mail 10 VERSTUURD (Team Reptile, collab-adres, gekeurde tekst letterlijk, Gmail 'Bericht gestuurd'). Ronde 21 di 15 dec: 4 van 5 weg (mail 7 reCAPTCHA).
