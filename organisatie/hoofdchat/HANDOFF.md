@@ -150,3 +150,7 @@ In hun eigen draad, met een gekeurde tekst: Jim (nieuwe delen D), 凡 / EgoMixer
 ## 15 dec 11:10 outreach weer aan (kogelfix live, kits overal vervangen)
 Opnieuw ingepland (sessie-crons): 8860bf65 15/12 15:53 r17; c9735d9d 16/12 00:57 bewijs-vraag; 1244365e 16/12 02:27 r17; e152a891 16/12 02:07 r8 TokyoMakers+AobecoArt; 9885f3e4 16/12 02:37 PANORA (1.2.27 naar 1.2.28); 01eb6ce3 16/12 03:18 affiliates; 6021e58b 16/12 09:57 r21; dfc0d49d 16/12 15:07 herinneringen r4; e4dfd5c8 16/12 15:53 r17; a3ce1f11 16/12 17:17 affiliates; 404d6446 17/12 00:17 r23; 7135ca26 17/12 02:22 en 7841cfe3 17/12 15:22 (r9/r18 affiliates); b1b3a56d 17/12 02:57 r18 (plant zelf 10:13, 16:53, 18/12 16:53 in).
 NOG IN TE PLANNEN (oude tijden, zie lijst 14 dec): 18/12 02:22 + 15:22, 18/12 02:39 r23, 18/12 17:57 affiliates; 19/12 t/m 4/1 (r19 Benni, r20, r22, r10 vtuber, r11, r12, r13, 2026-12-19-outreach). Jim-mail 33eeba9a 15/12 15:07.
+
+## Nacht 15 op 16 dec (voor het ochtendplan van 07:43)
+- Bind to rig prototype werkt (commit 4979fac3a5, producten/bind-to-rig/): VRoid D 17.575 van 25.152 punten zonder gewicht met Ctrl+P, 0 met Bind to rig (GEZIEN, Blender 5.3.0). Beeld producten/bind-to-rig/proef/vroid-voor-na.png door hoofdchat bekeken: links tweede hoofd en gescheurde laars, rechts netjes. Nog niet goed: vingers smelten samen, laars en rok licht. Dit beeld naar Thijs in het ochtendplan.
+- Pro 1.2.30 live op Gumroad en Superhive (Personal en Studio); BOOTH, itch, Blendkit volgen 16 dec 09:37 (cron 6204093e).
