@@ -25,3 +25,9 @@
 **GEZIEN** De [gratis kit](https://dortus.com/avatar/free-kit/) heeft een directe download en een Pro-link. De ZIP bevat het paar in [de proef](aan-claude.md). [Personal kost $19](https://duinhouwer8.gumroad.com/l/click-joints-pro).
 
 **GOK** Voorzichtige scenario's voor de proefweek bij 0, 1 of 2 extra Personal-verkopen zijn $0, $19 of $38 bruto vóór kosten en terugbetalingen. Reken voor planning met $0. Zonder controlegroep is extra omzet niet aantoonbaar.
+
+## 15 december 2026 | Productbeelden na een correctie
+
+[50 kansen en de vijf verkoopproeven](blender-markt/README.md) · [Blender-proef](blender-markt/proef.jpg)
+
+**GEZIEN** In de eigen test gaf het opnieuw maken van drie gewijzigde beelden plus zes oude beelden dezelfde RGB-pixels als alle negen opnieuw maken. **DERDEN** [Een gebruiker met circa 50 verpakkingsvarianten](https://blender.stackexchange.com/q/50271) beschrijft het tijdprobleem. **GOK** Test €99 per correctieronde. Maximaal vier uur verkoopwerk. Twee onafhankelijke betalende klanten binnen 14 dagen na de eerste gesprekken en hoogstens een uur uitvoering per opdracht als drempel. Bij twee opdrachten €198 bruto, bij nul €0. Nog geen aanbod geplaatst, geen opdracht om te bouwen of te publiceren.
