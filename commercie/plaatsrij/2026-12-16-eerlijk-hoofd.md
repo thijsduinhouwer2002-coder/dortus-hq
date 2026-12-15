@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder-eerlijk-hoofd: keuring nee 8/7/8, nakeuring 15 dec ja 8/8/8: commercie/plaatsrij/keuring-2026-12-16-eerlijk-hoofd.md). Hoofdchat plaatst.
+STATUS: AANGEHOUDEN door hoofdchat 15 dec 20:55 (beeld toont gaten in nek en kraag, gescheurd haar: schrikt meer af dan het eerlijk maakt; tekst op BOOTH zegt de ruwheid al. Eerst Pro-uitvoer verbeteren (voxelgrens), dan nieuw eerlijk beeld). Was GEKEURD (keurder-eerlijk-hoofd: keuring nee 8/7/8, nakeuring 15 dec ja 8/8/8: commercie/plaatsrij/keuring-2026-12-16-eerlijk-hoofd.md). Hoofdchat plaatst.
 
 # Eerlijk extra winkelbeeld: grijze Pro-uitvoer, hoofd en bovenlijf (di 15 dec 2026, agent eerlijk-beeld)
 
