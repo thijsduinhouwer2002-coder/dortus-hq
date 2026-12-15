@@ -40,6 +40,11 @@ OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de sca
 # steel kiest beste_maat alleen als geen stand een Good fit met een dikkere steel geeft (dan eerst een kleinere
 # hoekstand, met dezelfde kogel); Figure from rig slaat een kogel met een dunnere steel over (rig.steel_te_dun).
 NEK_MIN_MM = 3.0
+# Figure from rig (betaald/rig.py) zet dit aan: steel van NEK_MIN_MM gaat dan voor de grootste stand, ook met een
+# tussenvorm. E2e 15 dec (MakeHuman in T-pose op 5.x): beide schouders weg; vermoeden (niet gezien in het log): de
+# kleinere schouderkogels haalden met smal en dik nergens 3 mm. Place joint zelf houdt de stand van voor 14 dec
+# (e2e toetsen_teksten).
+NEK_EERST = [False]
 # Vorm v0.3 (8 nov, Bram): onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
 # over het hele bereik vrij blijft. De naad tussen deel A en B is een bol om het kogelmidden (straal: grootste
 # straal van het figuur rond de as plus NAAD_MARGE_MM).
@@ -164,6 +169,20 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
                 pogingen.append(f"{m['hoek']}/{dik:.2f}:{tk[0]}{tw:.2f}/n{2 * t['nek_r'] / u:.2f}")
                 if tk == "groen":
                     m, kleur, wand, uitleg = t, tk, tw, tu
+                    break
+        if NEK_EERST[0] and kleur == "groen" and 2 * m["nek_r"] < (NEK_MIN_MM - 1e-6) * u:
+            klaar_nek = False
+            for hoek in HOEKEN:
+                for dik in VORMEN[1:-1]:
+                    t = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
+                    if 2 * t["nek_r"] < (NEK_MIN_MM - 1e-6) * u:
+                        continue
+                    tk, tw, tu = passing.beoordeel(bvh, frame, t, inst.soort, u)
+                    pogingen.append(f"nek-eerst:{hoek}/{dik:.2f}:{tk[0]}{tw:.2f}/n{2 * t['nek_r'] / u:.2f}")
+                    if tk == "groen":
+                        m, kleur, wand, uitleg, klaar_nek = t, tk, tw, tu, True
+                        break
+                if klaar_nek:
                     break
         m["pogingen"] = " ".join(pogingen)
         return m, kleur, wand, uitleg
