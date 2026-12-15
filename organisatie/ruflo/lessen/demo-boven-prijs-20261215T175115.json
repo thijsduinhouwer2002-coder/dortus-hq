@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-demo-boven-prijs-20261215T175115",
+   "namespace": "dortus",
+   "value": "Gumroad-editor (ProseMirror): DOM-selectie telt niet; echt klikken aan het eind van de alinea, plakken via paste-event, daarna voor het eerste woord klikken en Enter. Superhive en itch: textarea plus editor-innerHTML zetten werkt.",
+   "tags": [
+    "demo-boven-prijs"
+   ],
+   "createdAt": 1797357075170,
+   "updatedAt": 1797357075170
+  }
+ ]
+}
