@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-roep-20261215T194830",
+   "namespace": "dortus",
+   "value": "Wissel pas na keuring: hoofdchat stopte 1b-wissel om 1 absolute stemzin, Metricool-post 469964214 ongemoeid",
+   "tags": [
+    "roep"
+   ],
+   "createdAt": 1797364110669,
+   "updatedAt": 1797364110669
+  }
+ ]
+}
