@@ -29,7 +29,7 @@ def bouw():
 def stand(t, k):
     bal, kom = S["bal"], S["kom"]
     T_ALT = k.w(0, 0) + 0.25
-    T_BAL, T_KUB = k.w(1, 1), k.w(1, 4)     # "ball", "cube"
+    T_BAL, T_KUB = k.w(1, 1), k.w(1, 6)     # "ball", "cube"
     T_S = k.van(5)
     T_EIND = k.van(6)
     k.sp.shading.show_xray = T_ALT <= t < T_EIND
@@ -41,27 +41,31 @@ def stand(t, k):
     g = ease((t - T_DOEL) / 0.5) * (1 - ease((t - T_RUIMTE) / 0.5))
     f = 1.0 + (13.0 / 11.6 - 1.0) * g
     kom.scale = (f, f, 1.0)
-    if T_KUB <= t < k.van(4):
-        kader.kies([bal, kom], [kom])
-    elif t >= T_EIND:
+    # selectie per stap (keuring M4.1: elke 1 a 2 s iets nieuws): kogel, kubus, dan beide = de wand ertussen
+    T_WAND = k.w(1, 8)
+    if t >= T_EIND:
         kader.kies([bal, kom], [])
+    elif T_KUB <= t < T_WAND or T_DOEL <= t < T_RUIMTE:
+        kader.kies([bal, kom], [kom])
+    elif T_WAND <= t < T_DOEL:
+        kader.kies([bal, kom], [bal, kom])
     else:
         kader.kies([bal, kom], [bal])
     k.sp.show_region_ui = T_BAL <= t < T_EIND
-    az = 8 + 1.0 * t
-    el = 62 - 34 * ease((t - k.van(1)) / 0.8)     # na de hook van boven: cirkel in het vierkant, de wand ertussen
-    dist = 4.0 - 1.1 * ease((t - k.van(1)) / 0.8)
-    loc = Vector((0, 0, -0.1))
-    z = ease((t - k.van(2)) / 0.6) * (1 - ease((t - k.van(3)) / 0.5))   # bij "thinnest printable wall": dicht op de wand
-    dist -= 1.2 * z; loc = loc + Vector((0.4 * z, -0.1 * z, 0))
+    # zijaanzicht in X-ray: de hele kubus in beeld, de wand is de strook tussen de kogelrand en de kubusrand
+    el = 62 + 28 * ease((t - T_ALT) / 0.8)
+    az = 25 - 25 * ease((t - T_ALT) / 0.8)
+    az += 9 * math.sin((t - k.van(2)) * 1.4) * ease((t - k.van(2)) / 0.5) * (1 - ease((t - k.van(3)) / 0.4))
+    az -= 9 * math.sin((t - k.van(4)) * 1.4) * ease((t - k.van(4)) / 0.5) * (1 - ease((t - k.van(5)) / 0.4))   # ook bij "No room?"
+    dist = 3.7 - 0.35 * ease((t - T_WAND) / 0.5) * (1 - ease((t - k.van(3)) / 0.5))
     if t >= T_EIND:
-        el = 28 + 36 * ease((t - T_EIND) / 0.8); dist = 3.4 + 0.8 * ease((t - T_EIND) / 0.8)
-        az = 8 + 1.0 * t + 25 * ease((t - T_EIND) / 1.0)
+        el = 90 - 25 * ease((t - T_EIND) / 0.8); az = 25 * ease((t - T_EIND) / 0.8)
     rot = Euler((R(el), 0, R(az))).to_quaternion()
     k.r3.view_rotation = rot
     k.r3.view_distance = dist
+    loc = Vector((0, 0, -0.1))
     if k.sp.show_region_ui:
-        loc = loc + rot @ Vector((0.04 * dist, 0, 0))
+        loc = loc + rot @ Vector((0.07 * dist, 0, 0))
     k.r3.view_location = loc
 
 

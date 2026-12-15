@@ -13,7 +13,7 @@ STATUS: (volgt na keuring)
 - Getallen: Suzanne 150 mm breed, voxel 0,5 mm = 300 voxels (rekensom; eigen keuze in gesloten.py). Open randen voor 42, na Remesh 0 (GEZIEN, geteld in Blender bij de opname).
 
 ## informatief-3: ball or hinge
-STATUS: (volgt na keuring)
+STATUS: GEKEURD (ja 8/8/8; kanaalvraag: ja, qua ritme het dichtst bij het voorbeeld)
 - Bestand: `commercie/filmpjes/informatief-3/informatief-3.mp4`, contactblad `informatief-3/contactblad.jpg`.
 - Titel: `Ball joint or hinge? Lock a knee from 0 to 135 degrees in Blender`
 - Beschrijving: `Knees and elbows fold in one plane, hips and shoulders turn every way. Angles from Wikipedia (Elbow: active flexion limited to 145°; Knee: flexion 120 to 150°). A Limit Rotation constraint on X keeps the hinge between 0 and 135. #blender #3dprinting #articulated`

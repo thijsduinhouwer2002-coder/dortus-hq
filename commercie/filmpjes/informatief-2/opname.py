@@ -91,6 +91,11 @@ def stand(t, k):
         zet(k, "EDIT", S["dicht"], True, False)
     else:
         zet(k, "OBJECT", S["dicht"], False, False)
+    # na de remesh: 0,5 mm-gaas in Edit Mode zou zwart worden; randen dun en lichtgrijs, zodat je ziet dat niets oranje is
+    th = bpy.context.preferences.themes[0].view_3d
+    dicht = t >= T_CTRL + 0.5
+    th.edge_width = 1 if dicht else 3
+    th.wire_edit = (0.42, 0.42, 0.42) if dicht else (0.0, 0.0, 0.0)
     S["o"].show_wire = k.van(5) + 0.5 <= t < T_CTRL   # voxels zichtbaar bij "300 voxels"
     if S["o"].mode == "OBJECT":
         S["o"].select_set(not (T_REM <= t < T_CTRL))   # draad grijs, niet oranje
@@ -110,10 +115,10 @@ def stand(t, k):
         dist = D - 15.0 * a; loc = oog * a
     if T_CTRL + 0.5 <= t < T_EIND:           # zelfde oog: niets licht meer op
         a = ease((t - T_CTRL - 0.5) / 0.6)
-        dist = D - 23.0 * a; loc = oog * a
+        dist = D - 8.0 * a; loc = oog * 0.4 * a
     if t >= T_EIND:
         a = ease((t - T_EIND) / 0.5)
-        dist = 4.0 + (D - 4.0) * a; loc = oog * (1 - a)
+        dist = (D - 8.0) + 8.0 * a; loc = oog * 0.4 * (1 - a)
     rot = Euler((math.radians(el), 0, math.radians(az))).to_quaternion()
     k.r3.view_rotation = rot
     k.r3.view_distance = dist

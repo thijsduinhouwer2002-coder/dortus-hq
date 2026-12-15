@@ -74,3 +74,130 @@ Nieuw gezien, geen Moet: na het kantelen staat de vorm van ±14 tot 18,6 s stil 
 | Ziet het er top uit, op het niveau van de beste? | 8 | naast elke-seconde.jpg en 1b: zelfde look, nu ook elke seconde beweging tot 14 s, toetsen compleet. Eén truc in plaats van drie, en het staartje staat stil. |
 | Zou ik het zelf bekijken op basis van dit? | 8 | hook en beeld van de bouwende laagjes trekken; de getallen staan nu in beeld. |
 | Zou Thijs er trots op zijn? | 8 | geen zwevende pen meer, alles met bron, lijkt op het voorbeeld. |
+
+# informatief-2 (is je model waterdicht, Suzanne, Remesh 0,5 mm)
+Wat ik keurde: `informatief-2/informatief-2.mp4` (21,30 s, 1080x1920, -16,2 LUFS, geen stilte boven 0,3 s), `contactblad.jpg`, `script.json`, `tijdlijn.json`, `opname.py`; losse beelden op 15,6 / 17,2 / 18,6 / 20,5 s. Lat: `elke-seconde.jpg` en `informatief-1b/contactblad.jpg`, naast elkaar met Read. Bronnen met curl, 15 dec ±19:30.
+Akkoord: **nee**
+
+**Zou een kijker denken dat dit hetzelfde soort kanaal is als het voorbeeld (BlenderVitals)?** Ja. Zelfde sjabloon als 1b: echte viewport, Suzanne als herkenbare vorm (zoals de kubus en het ei daar), toetsknoppen, één woord tegelijk. Verschil: het eind zoomt zo ver in dat je de vorm kwijt bent, dat doet het voorbeeld nooit.
+
+## Deel A
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Woorden op de stem: contactblad 0 tot 21 s klopt met tijdlijn.json. Getallen staan in beeld: "0.5 MM" (11 tot 12 s), "150 MM" (14 s), "300" (15,6 s). | feit | hoog | contactblad, beeld 15,6 s |
+| A2 | Toetsen: Tab, muis bij Select, muis bij Remesh, Ctrl A en muis. Ctrl A in Object Mode opent Object ‣ Apply; daar zit Visual Geometry to Mesh (docs.blender.org, apply, curl), dus Ctrl A plus klik is een echte weg. Het menu zelf zie je niet. | feit | hoog | beeld 17,2 s |
+| A3 | **"Check again: nothing lights up" (17 tot 19 s) is niet te zien.** Contactblad 17 en 18 s en los beeld 18,6 s: zo ver ingezoomd dat alleen een stukje gaas beeld vult; je kunt niet zien dat er nergens oranje meer is. Op 19 s ("WATERTIGHT") is het een vlak grijs stuk wang. Dezelfde fout als A7 bij 1b (vorm niet in beeld). Op 20,5 s staat de hele kop weer goed. | feit | hoog | contactblad 17 tot 19 s |
+| A4 | 6,2 tot 9,3 s ("edge, hole, closed, shells"): zelfde ingezoomde kop, alleen de camera draait iets. Rond de grens van 2 s. | feit | midden | contactblad 6 tot 9 s |
+| A5 | 12 tot 15 s: het geremeshte gaas is zwart en druk (draadmodel op 300 voxels); op een telefoon één donkere vlek. | vermoeden | midden | op telefoon kijken |
+| A6 | Remesh-paneel en Apply-menu nooit in beeld, alleen een muis. Zelfde als 1b (Boolean met muis), die Thijs goedkeurde. | feit | hoog | |
+
+## Deel B
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | docs.blender.org all_by_trait (curl): "Mode: Edit Mode, Menu: Select ‣ Select All by Trait ‣ Non Manifold". Klopt met de stem en Tab. | feit | hoog | 5 |
+| B2 | 150 mm: N-paneel op 15,6 s toont X 150 mm, Y 93,1 mm, Z 108 mm, schaal 1,000. opname.py: voxel_size 0,05 eenheden bij 1 eenheid = 10 mm, dus 0,5 mm; 150 / 0,5 = 300. Klopt. "This head is 150 mm wide" klopt met X. | feit | hoog | 5 |
+| B3 | 42 open randen voor en 0 na: opname.py telt het en schrijft "GEZIEN open randen voor ... na remesh" in de log. De log zelf heb ik niet gezien; het getal 42 komt niet in stem of beeld, dus geen risico. "nothing lights up" rust op die 0. | feit (code), vermoeden (uitkomst) | midden | 5 |
+| B4 | "Every orange edge is a hole": bij Suzanne zijn de niet-manifold randen de open randen rond de ogen; in het algemeen kan non-manifold ook iets anders zijn (randen met drie vlakken). Voor dit model klopt het. | feit | midden | 5 (Kan) |
+| B5 | Geen merk, prijs, "we printed". Script zegt niet dat een slicer weigert. | feit | hoog | 2, 5 |
+
+## Deel C
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | De sterkste tel (oranje randen rond de ogen) is goed te zien op 5 tot 9 s. | | |
+| C2 | De beloning (niets meer oranje) ontbreekt, juist dat moet de kijker zien. | hele kop in Edit Mode, gaas licht, geen oranje | klein |
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 7 | naast elke-seconde.jpg: goede start, maar 17 tot 19 s is de vorm weg en 12 tot 15 s zwart gaas |
+| Zou ik het zelf bekijken? | 7 | nuttige vraag, maar het bewijs aan het eind zie je niet |
+| Zou Thijs er trots op zijn? | 7 | de eindtel is precies wat hij bij 1b afkeurde (te ver ingezoomd) |
+
+## Moet
+- **M2.1 (A3, C2)** 17 tot 19,9 s: hele kop in beeld, in Edit Mode, zodat je ziet dat er nergens oranje oplicht ("nothing lights up"), en bij "Watertight" de hele kop. Stem hoeft niet te veranderen.
+
+## Kan
+- K2.1 (A2) Apply-menu met Visual Geometry to Mesh even laten zien bij Ctrl A.
+- K2.2 (A5) Gaas na remesh minder zwart (wireframe-overlay lager of uit in Object Mode).
+- K2.3 (A4) Op "hole" één oog dichterbij of laten knipperen, zodat 6 tot 9 s niet stilstaat.
+
+# informatief-3 (kogel of scharnier, Limit Rotation 0 tot 135)
+Wat ik keurde: `informatief-3/informatief-3.mp4` (22,90 s, -16,1 LUFS, geen stilte), `contactblad.jpg`, `script.json`, `tijdlijn.json`, `opname.py` (regels 47 en 48); losse beelden op 3,5 / 10,3 / 12,8 / 18,5 s.
+Akkoord: **ja**
+
+**Zou een kijker denken dat dit hetzelfde soort kanaal is als het voorbeeld (BlenderVitals)?** Ja. Simpel been (bol, staaf, voet) in de viewport, R R, R X en muis als grote toetsen, elke seconde een andere stand. Het dichtst bij het voorbeeld van de drie.
+
+## Deel A
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Woorden op de stem (contactblad naast tijdlijn.json); getallen in beeld: "145 DEGREES", "120", "150", "0", "135". | feit | hoog | contactblad |
+| A2 | Elke seconde verandert de stand: R R zwaait de scheen opzij (2 tot 6 s), R X vouwt (7 tot 9 s), buigen naar 145 / 120 / 150, Limit Rotation 0 en 135, R X stopt, heup zwaait. | feit | hoog | contactblad |
+| A3 | Het getal in het N-paneel loopt achter op het gesproken getal: bij "145 DEGREES" (10,3 s) staat er 134,26°, bij "150" (12,8 s) 123,39°. Wie het paneel leest ziet een ander getal dan de ondertitel. | feit | hoog | beeld 10,3 en 12,8 s |
+| A4 | Bij "Elbows stop near 145" zie je een been, geen arm. | feit | hoog | contactblad 10 en 11 s |
+| A5 | Limit Rotation-paneel nooit in beeld, alleen de muis (zoals 1b). | feit | hoog | |
+
+## Deel B
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Wikipedia (curl): Elbow "Active flexion is limited to 145°"; Knee tabel "Maximum movements ... Flexion 120–150°"; Hinge_joint "permit motion only in one plane". Klopt met de stem ("near 145", "120 to 150", "folds in one plane"). | feit | hoog | 5 |
+| B2 | opname.py regel 47 en 48: LIMIT_ROTATION, alleen use_limit_x, min 0, max 135°, lokaal. Klopt met "on X, from 0 to 135". Y en Z zijn niet beperkt; "never bends the wrong way" gaat over X (achteruit), dat klopt. Wie daarna R R doet kan de scheen nog opzij draaien. | feit | hoog | 5 (Kan) |
+| B3 | 135 = eigen keuze (figuur.py PRESETS), past binnen 145 en 120 tot 150. Niet beweerd dat een figuur zo staat of houdt. Geen merk, prijs, v1.3-functie. | feit | hoog | 5 |
+
+## Deel C
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Fout, eigen lichaam als bewijs, sneltoets, uitkomst: goed te volgen. Eind (heup zwaait) laat de regel zien. | | |
+| C2 | Het been staat vrij klein in beeld (±25% van de breedte). | camera iets dichterbij | klein |
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 8 | naast elke-seconde.jpg: zelfde ritme (elke seconde andere stand), toetsen op tijd; model wat klein |
+| Zou ik het zelf bekijken? | 8 | de zwaaiende scheen op 3 tot 5 s is een duidelijke fout die je wilt zien opgelost |
+| Zou Thijs er trots op zijn? | 8 | alle getallen met bron, geen productbeeld, lijkt op 1b |
+
+## Moet
+Geen.
+
+## Kan
+- K3.1 (A3) Het been eerder op de gesproken hoek laten staan, zodat het paneel 145 toont bij "145" en 150 bij "150".
+- K3.2 (B2) Ook Y en Z vastzetten in de Limit Rotation (0 tot 0), dan is het echt een scharnier; stem blijft kloppen.
+- K3.3 (C2) Camera dichter op het been.
+
+# informatief-4 (wand rond de kogel, 0,8 tegen 1,5 mm)
+Wat ik keurde: `informatief-4/informatief-4.mp4` (20,20 s, -16,3 LUFS, geen stilte), `contactblad.jpg`, `script.json`, `tijdlijn.json`; losse beelden op 9,5 en 11,2 s.
+Akkoord: **nee**
+
+**Zou een kijker denken dat dit hetzelfde soort kanaal is als het voorbeeld (BlenderVitals)?** Ja qua look (kogel in een kubus, Alt Z, S, maten in het N-paneel). Qua ritme minder: van ±4 tot 9 s blijft hetzelfde beeld staan terwijl de stem getallen opnoemt.
+
+## Deel A
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Woorden op de stem; getallen in beeld: "10 MM", "11.6", "1.5", "8 MM". "0.8" en "1.8" vallen tussen de beelden (6,14 en 18,2 s), los niet nagekeken. | feit | midden | beeld 6,2 en 18,3 s |
+| A2 | N-paneel klopt met de stem: bal 10 mm, kubus 11,6 x 11,6 x 9 mm; bij "1.5" kubus 13 x 13 mm (schaal 1,121); na "No room?" weer 11,6; na S 0,8 bal 8 mm (schaal 0,800). | feit | hoog | beeld 11,2 s, contactblad 11 tot 18 s |
+| A3 | **Stilstand ±4 tot 9 s**: contactblad 4 tot 8 s (10 MM, 11.6, 11.6, OF, DESIGN) toont vijf keer bijna hetzelfde beeld; alleen de selectie wisselt van bal naar kubus. Dezelfde fout als M5.4. | feit | hoog | contactblad rij 1, beeld 4 tot 8 |
+| A4 | **De wand van 0,8 mm zie je nergens.** Waar de stem "0.8 mm of wall" en "the thinnest printable wall" zegt, zie je een bal in een kubus van bovenaf, en op 9 tot 10 s zo ver ingezoomd dat de bal het beeld vult en de kubusrand half buiten beeld valt (los beeld 9,5 s). Het verschil tussen 0,8 en 1,8 mm, de kern van de Short, is niet te zien. | feit | hoog | beeld 9,5 s |
+| A5 | Eind (19 s, "ENJOY") springt naar een kleine kubus ver weg. | feit | hoog | contactblad 19 s |
+
+## Deel B
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Hubs key-design (curl): "All 3D printers can successfully print components with wall thicknesses greater than 0.8 mm." Stem: "Design guides call that the thinnest printable wall." Past (M4.1 uit de scriptkeuring is opgelost). "Design guides" is meervoud op één bron. | feit | hoog | 5 (Kan) |
+| B2 | 1,5 mm = eigen grens (passing.py GRENS_ORANJE_MM), gebracht als "Aim for"; kleinere kogel = eigen werkwijze (KAART #953, #1137). Rekensommen (11,6 - 10) / 2 = 0,8 en (11,6 - 8) / 2 = 1,8 kloppen en staan in het paneel. | feit | hoog | 5 |
+| B3 | Geen merk, prijs, "clicks" of "we printed"; niet gezegd dat het onder 1,5 breekt. | feit | hoog | 2, 5 |
+
+## Deel C
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Het mooiste moment (kubus groeit naar 13 mm, bal krimpt naar 8 mm) werkt, maar je ziet alleen getallen veranderen, niet de wand dikker worden. | doorsnede of bovenaanzicht in X-ray waar de wand een zichtbare rand is | midden |
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 7 | naast elke-seconde.jpg: 5 s stilstand en 2 s te ver ingezoomd |
+| Zou ik het zelf bekijken? | 7 | regel is nuttig, maar je moet het paneel lezen om het te snappen |
+| Zou Thijs er trots op zijn? | 7 | de kern (dunne tegen dikke wand) zie je niet |
+
+## Moet
+- **M4.1 (A3, A4)** Van ±3 tot 10,6 s de wand zelf laten zien en laten bewegen, met de hele kubus in beeld: bv. camera naar een zijaanzicht in X-ray waar de wand tussen bal en kubus als dunne rand te zien is, die rand oplicht op "0.8 mm of wall", en bij "1.5" en bij S 0,8 zichtbaar dikker wordt. Niet zo ver inzoomen dat de vorm buiten beeld valt. Stem hoeft niet te veranderen.
+
+## Kan
+- K4.1 (A5) Eindbeeld niet uitzoomen naar een klein blokje; terug naar het beginbeeld voor een lus.
+- K4.2 (B1) "Design guides" rust op één gids; mag blijven (stem kan niet opnieuw).
