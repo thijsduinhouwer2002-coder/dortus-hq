@@ -31,11 +31,11 @@ Referentie: referentie uit run 49341609385, commit e4aaefa45745d3743ee87d1d9ff77
 | 30a-delen-voor-paneel.png | 29001 px (11.060%), x 22 tot 247, y 605 tot 897 | GROOT |
 | 30a-delen-voor-x.png | 29001 px (1.399%), x 1306 tot 1531, y 686 tot 978 | GROOT |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 357 px (0.017%), ruis | |
+| 5-waaier-x.png | 362 px (0.017%), ruis | |
 | 6-rood-x.png | 932 px (0.045%), x 893 tot 977, y 457 tot 547 | GROOT |
-| 7-plat-x.png | 116 px (0.006%), ruis | |
-| 8-winkel-x.png | gelijk | |
-| 9-winkel-rood-x.png | gelijk | |
+| 7-plat-x.png | 94 px (0.005%), ruis | |
+| 8-winkel-x.png | 59 px (0.003%), ruis | |
+| 9-winkel-rood-x.png | 47 px (0.002%), ruis | |
 | d1-slot-paneel.png | 47941 px (18.283%), x 17 tot 252, y 348 tot 831 | GROOT |
 | d1-slot.png | 47941 px (2.312%), x 1301 tot 1536, y 429 tot 912 | GROOT |
 | d2-venster-paneel.png | 47941 px (18.283%), x 17 tot 252, y 348 tot 831 | GROOT |
