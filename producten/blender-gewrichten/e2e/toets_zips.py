@@ -119,7 +119,7 @@ for n in namen:
 # Opnieuw 14 dec avond (kogelreparatie na de eerste klantprint, nog niet uitgebracht): klikopening 0,98 en schuif Opening
 # (316fdc8ec tot 2c4a2f221: eigenschappen.py, gewricht.py, maat.py, paneel.py, passing.py, vormen.py) en de sterkere nek
 # (6485acd5c, 3756ee16d: maat.py, gewricht.py). Keuring keuring/2026-12-14-kogel-opening.md en de nakeuring
-# keuring/2026-12-14-kogel-nek.md (N3: tooltip Opening zonder verwijzing naar de Pro-teststrip). maat.py daarna Auto met de vorm van voor 14 dec (nakeuring 4, 15 dec). De gratis uitgave volgt pas na een besluit van de hoofdchat.
+# keuring/2026-12-14-kogel-nek.md (N3: tooltip Opening zonder verwijzing naar de Pro-teststrip). maat.py daarna Auto met de vorm van voor 14 dec (nakeuring 4) en Tight met steel van 3 mm in Figure from rig (nakeuring 5, 15 dec). De gratis uitgave volgt pas na een besluit van de hoofdchat.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
@@ -133,7 +133,7 @@ GEKEURD = {
     "gewricht.py": "9241f07febaac408aa45e5fd260c1c87bdfccd93392ec0ed7020ac42b2f6702c",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
-    "maat.py": "f4e7cf172ad2759efb84a3038fff9c7244e1bfdc29d93c2d91c6b290e308713c",
+    "maat.py": "52d1eedff1fda82836ca49e7b5827e2760a03a4bb5a0bc0c28e2c0a525926c6e",
     "meld.py": "3ee6859ec72152e14178b9f9560302a10fa1a841d9aab7deb1b92b08ca5dfd3c",
     "paneel.py": "ee64f8c4dff84a9599484860fcc68a3bba219754959f3967b7175678174b53cb",
     "passing.py": "184a3265a7c5a4925f8c9bcd88727ef735df6fcb2e2ef4f88445898666675671",
