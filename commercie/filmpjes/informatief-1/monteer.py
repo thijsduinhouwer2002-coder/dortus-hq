@@ -25,7 +25,7 @@ VEILIG = (120, 240, W - 160, H - 660)
 LEAD, PAUZE, STAART = 0.05, 0.22, 1.5
 
 CHIPS = {  # tekst bovenin per shot (kort, alleen wat de stem al zegt)
-    "fout_a": ("FUSED", (230, 40, 40)), "fout_b": ("FUSED", (230, 40, 40)),
+    "fout_a": ("FUSED", (230, 40, 40)), "fout_b": ("FUSED", (230, 40, 40)), "fig_fout_a": ("FUSED", (230, 40, 40)),
     "snijbol_b": ("0.35 mm gap", (30, 140, 70)), "vrij_a": ("0.35 mm gap", (30, 140, 70)),
     "fout_zoom_a": ("0 mm gap", (230, 40, 40)), "fout_zoom_b": ("0 mm gap", (230, 40, 40)),
     "spleet_a": ("0.2 mm", (40, 40, 40)), "spleet_b": (None, (40, 40, 40)),   # None: volgt de spleet in beeld
@@ -65,8 +65,9 @@ def tijdlijn(script_pad, stemmap, uit):
     for i, z in enumerate(script["zinnen"]):
         a, b = grenzen[i], grenzen[i + 1]
         mid = (a + b) / 2
-        shots += [{"naam": z["shot"] + "_a", "van": round(a, 3), "tot": round(mid, 3)},
-                  {"naam": z["shot"] + "_b", "van": round(mid, 3), "tot": round(b, 3)}]
+        na, nb = z.get("shots") or (z["shot"] + "_a", z["shot"] + "_b")   # "shots": eigen namen per helft
+        shots += [{"naam": na, "van": round(a, 3), "tot": round(mid, 3)},
+                  {"naam": nb, "van": round(mid, 3), "tot": round(b, 3)}]
     json.dump({"duur": round(eind_film, 3), "zinnen": zinnen, "shots": shots, "woorden": woorden,
                "stem": stem["info"]}, open(uit, "w", encoding="utf8"), indent=1)
     print("duur", round(eind_film, 2), "s,", len(shots), "shots, langste",
@@ -103,12 +104,20 @@ def film(tl_pad, beelden, uit):
         tot = min(tot, zin["van"] + zin["duur"] + 0.15) if i + 1 < len(gr) and gr[i + 1][0]["zin"] != g[0]["zin"] else tot
         kaarten.append((van, tot, g))
     n = round(tl["duur"] * FPS)
+    # achtergrond: zacht verloop (boven koel donker, onder warm), zoals een bureau in de avond
+    yy = np.linspace(0, 1, H)[:, None, None]
+    boven, onder = np.array([34, 38, 48]), np.array([74, 62, 54])
+    rgb = (boven * (1 - yy) + onder * yy) * np.ones((1, W, 1))
+    xx = np.linspace(-1, 1, W)[None, :, None]
+    rgb = rgb * (1 - 0.18 * xx ** 2)
+    achter = Image.fromarray(np.dstack([rgb.astype(np.uint8)[:, :, :3], np.full((H, W, 1), 255, np.uint8)]), "RGBA")
     tmp = os.path.join(os.path.dirname(os.path.abspath(uit)), "_beelden")
     os.makedirs(tmp, exist_ok=True)
     for f in range(n):
         t = f / FPS
         sh = next(s for s in tl["shots"] if s["van"] <= t + 1e-6 < s["tot"] + 1e-6)
-        img = Image.open(os.path.join(beelden, f"b{f:04d}.png")).convert("RGB")
+        img = Image.open(os.path.join(beelden, f"b{f:04d}.png")).convert("RGBA")
+        img = Image.alpha_composite(achter, img).convert("RGB")
         dt = t - sh["van"]
         z = 1.0 + 0.035 * max(0.0, 1 - dt / 0.22) ** 2      # zoompunch op de snede
         if z > 1.0001:
@@ -156,17 +165,34 @@ def film(tl_pad, beelden, uit):
                     x += d.textlength(w["w"] + " ", font=f_ond)
                 y += (bt - tp) + 12
         img.save(os.path.join(tmp, f"m{f:04d}.png"))
-    # stem
-    audio = np.zeros(int(tl["duur"] * SR) + SR, np.float32)
+    # stem (24 kHz) naar 48 kHz, plus eigen geluid uit ../geluid/geluid.py (met code gemaakt: sinus en ruis, geen
+    # muziek of geluid van een ander): heel zacht bed in A-majeur, een zoef op elke nieuwe zin, een tik op de snede
+    # halverwege een zin
+    sys.path.insert(0, os.path.join(HIER, "..", "geluid"))
+    import geluid as gl
+    SR2 = gl.SR
+    n2 = int(tl["duur"] * SR2) + SR2
+    audio = np.zeros(n2, np.float64)
     for z in tl["zinnen"]:
         x = lees_wav(z["wav"])
-        i0 = int(z["van"] * SR)
-        audio[i0:i0 + len(x)] += x
+        x2 = np.interp(np.arange(int(len(x) * SR2 / SR)) * SR / SR2, np.arange(len(x)), x)
+        gl.plak(audio, z["van"], x2)
+    bed = gl.bed_joints(tl["duur"] + 1.0) * 0.45            # rond -28 dB onder de stempiek
+    t_bed = np.arange(len(bed)) / SR2
+    bed *= np.clip(t_bed / 0.6, 0, 1) * np.clip((tl["duur"] - t_bed) / 1.2, 0, 1)   # in- en uitfaden
+    audio[:len(bed)] += bed[:n2]
+    zin_starts = {round(z["van"] - 0.04, 2) for z in tl["zinnen"]}
+    for s in tl["shots"][1:]:
+        if any(abs(s["van"] - z) < 0.06 for z in zin_starts):
+            gl.plak(audio, max(0.0, s["van"] - 0.12), gl.zoef(0.26) * 1.2)
+        else:
+            gl.plak(audio, s["van"], gl.tik() * 0.8)
+    SR_UIT = SR2
     wav = os.path.join(tmp, "stem.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
-        w.setframerate(SR)
+        w.setframerate(SR_UIT)
         w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i",
                     os.path.join(tmp, "m%04d.png"), "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",

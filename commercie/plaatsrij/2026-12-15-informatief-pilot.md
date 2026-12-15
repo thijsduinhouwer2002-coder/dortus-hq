@@ -7,10 +7,23 @@ Eerst afgekeken bij 19 korte video's met veel views; de formule staat in `commer
 Dit is één pilot volgens die formule. Geen merknaam, geen product, geen prijs in beeld of stem.
 
 ## Video
-- Bestand: `commercie/filmpjes/informatief-1/informatief-1.mp4` (1080x1920, 30 bps, ±30,3 s, H.264 + AAC, stem op -14 LUFS).
+- Bestand: `commercie/filmpjes/informatief-1/informatief-1.mp4` (1080x1920, 30 bps, ±30,3 s, H.264 + AAC, loudnorm met doel -14 LUFS, gemeten -16,0 LUFS integrated).
 - Contactblad: `commercie/filmpjes/informatief-1/contactblad.jpg`.
 - Maken: `informatief-1/maak_stem.py` (stem), `monteer.py tijdlijn` (tijden en woorden), `beelden.py` (Blender 5.3,
   Workbench), `monteer.py film` (ondertitels, chips, label Render, geluid). Script met bronnen: `informatief-1/script.json`.
+
+## Ronde 2 (opdracht hoofdchat 15 dec ±16:45: "te abstract")
+- Hook (0 tot 1,4 s): de figuur AvatarSample_G zoals Click Joints Pro hem in delen maakte (de STL's uit release
+  `voorbeeldfiguur-G`; VRoid-voorbeeld, CC0, geen AI-beeld), de rechterarm oranje, een rode ring en "FUSED" op de
+  schouder; de camera duikt in 1,4 s naar de schouder, daarna de doorsnede die als één stuk kantelt.
+- Slot (26,3 s tot eind): dezelfde figuur met de armen langs het lijf; de rechterarm zwaait vrij om de schouder (±16 graden,
+  binnen de ±20 graden die Pro voor die kogel meldt). Label Render blijft staan.
+- Beeld vullen: de brede shots dichterbij; achtergrond een zacht verloop (koel boven, warm onder) in plaats van effen grijs.
+- Testpennen: getallen wit op een donkere voorkant, groter, camera dichterbij.
+- Geluid: heel zacht bed (A-majeur, ±-28 dB onder de stem), een zoef op elke nieuwe zin, een tik op de andere sneden.
+  Alles zelf met code gemaakt in `commercie/filmpjes/geluid/geluid.py` (sinus en ruis, functies `bed_joints`, `zoef`, `tik`);
+  geen muziek of geluid van een ander, dus geen rechten van derden.
+- Eerlijk: de figuur in de hook zit niet echt vast; het is een tekening van de fout ("don't ever model it like this").
 
 ## Wat er gezegd wordt (Engels, Kokoro-stem af_heart, snelheid 1,06)
 1. Don't ever model a printed ball joint like this.
@@ -47,4 +60,6 @@ Volledig: `commercie/filmpjes/keuring/2026-12-15-informatief-pilot.md` (aparte k
 - Keuring: akkoord **nee** (5/5/5). Vier moet-punten: fout niet zichtbaar in de hook, niets beweegt, zin 6 strenger dan de bron, ondertitel 2 tot 22 px te ver rechts.
 - Nakeuring: akkoord **nee** (7/7/7). Moet 2, 3 en 4 opgelost, moet 1 grotendeels. Nog open: (1) begin met iets herkenbaars (arm, knie of poppenheup) en zoom dan naar het gewricht; (2) het onderwerp op 0 tot 2,8 s groter, zodat de onderste derde niet leeg is.
 - Na de nakeuring zelf nog gedaan, **niet meer gekeurd**: hook 0 tot 2,8 s ingezoomd en hoger in beeld (kogel en rode lijn vullen nu het midden, de ondertitel staat eronder), en het eindshot zwaait 13 graden in plaats van 20, zodat de hals niet door de rand van de kom gaat (kan-punt). Moet 1 uit de nakeuring (iets herkenbaars eerst) is **niet** gedaan.
-- Oordeel voor Thijs: stem, tempo, geen merk en getallen met bron zijn in orde. Het blijft een grijs-oranje doorsnede zonder figuur; dat is het zwakke punt.
+- Oordeel na ronde 1 (achterhaald): het bleef een grijs-oranje doorsnede zonder figuur.
+- Ronde 2 (figuur, verloop, geluid, leesbare pennen): akkoord **nee** (7/8/7). Drie moet-punten: lege oogkassen en Render-label op het gezicht, een ruisvlek over de opening (2,4 tot 2,8 en 8,3 tot 9,4 s), hook-doorsnede lager en groter.
+- Ronde 2, nakeuring: akkoord **ja** (8/8/8). Alle drie opgelost; oorzaak van de vlek was een scriptfout (kom 2,2 mm te hoog), gerepareerd en alles opnieuw gerenderd. Naast WiseFrog gelijk of beter in tempo en stem; WiseFrog is mooier van materiaal en heeft meer wow in het slot. Kan-punten: ogen effen donker (0,6 tot 0,9 s nog klein te zien), onderkant leeg bij de testpennen (5,8 tot 7,7 en 22,6 tot 26,3 s), matcap in plaats van grijs, slot 0,5 s korter.

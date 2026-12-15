@@ -201,16 +201,16 @@ for i, g in enumerate((0.2, 0.25, 0.3, 0.35, 0.4)):
     kleur(b, KLEUR_KOGEL)
     cu = bpy.data.curves.new(f"t_txt{i}", "FONT")
     cu.body = f"{g:.2f}".rstrip("0") if g not in (0.2, 0.3, 0.4) else f"{g:.1f}"
-    cu.size = 6.5
+    cu.size = 6.0
     cu.extrude = 0.25
     cu.align_x = "CENTER"
     t = link(bpy.data.objects.new(f"t_txt{i}", cu))
-    t.location = (x, -8.3, -4.5)
+    t.location = (x, -11.3, -13.6)
     t.rotation_euler = (math.radians(90), 0, 0)
-    kleur(t, GEEL)
+    kleur(t, WIT)
     test += [k, b, t]
-plaat = doos("plaat", 118, 22, 2, (200, 0, -8))
-kleur(plaat, (0.35, 0.4, 0.48, 1))
+plaat = doos("plaat", 118, 22, 9, (200, 0, -11.5))
+kleur(plaat, (0.13, 0.14, 0.17, 1))
 test.append(plaat)
 
 # ---------- camera, licht, Workbench ----------
@@ -245,8 +245,11 @@ if sc.world is None:
 sc.world.color = (0.105, 0.105, 0.11)
 sc.view_settings.view_transform = "Standard"
 sc.render.image_settings.file_format = "PNG"
+sc.render.image_settings.color_mode = "RGBA"
+sc.render.film_transparent = True
 
 draai = link(bpy.data.objects.new("draai", None))   # kom en kogel samen draaien = vastgesmolten, één stuk
+bpy.context.view_layer.update()   # anders is matrix_world nog leeg en schuiven kom en opening (bleef een dun plaatje staan)
 for o in (kom, kogel, holte, opening, rood_l, rood_r, rood_onder):
     mw = o.matrix_world.copy()
     o.parent = draai
@@ -259,6 +262,9 @@ ALLE_EXTRA = [rood_l, rood_r, rood_onder, snijbol, maat_open, maat_kogel, pijl_s
 
 def zet(cam_loc, doel_loc, lens, gap=0.3, toon=(), zakken=0.0, kogel_z=0.0, kogel_rot=0.0, koppeling=True,
         laag_rood=0.0, kogel_weg=False, vast=0.0):
+    for o in FIG.values():          # figuur alleen in de figuurshots (die zetten hem daarna weer aan)
+        if hasattr(o, "hide_render"):
+            o.hide_render = True
     cam.location = cam_loc
     doel.location = doel_loc
     cam_data.lens = lens
@@ -299,29 +305,29 @@ def staat(shot, u):
     """shot = naam, u = 0..1 binnen het shot. Elk shot beweegt: camera rijdt of iets in beeld verandert."""
     g = glad(u)
     if shot == "fout_a":     # doorsnede heel, spleet 0, rode lijnen
-        zet(mix((0, -52, 3), (0, -44, 2), g), (0, 0, -2.5), 50, gap=0.0, toon=("rood_l", "rood_r", "rood_onder"),
+        zet(mix((0, -52, 3), (0, -44, 2), g), (0, 0, -2.5), 50, gap=0.02, toon=("rood_l", "rood_r", "rood_onder"),
             vast=-16 * math.sin(math.pi * min(1, u * 1.4)))
     elif shot == "fout_b":   # schuin, zelfde fout
-        zet(mix((-15, -46, 6), (-11, -41, 4), g), (0, 0, -3.0), 50, gap=0.0, toon=("rood_l", "rood_r", "rood_onder"),
+        zet(mix((-2, -38, 2), (-1, -33, 1.5), g), (0, 0, 2.5), 50, gap=0.02, toon=("rood_l", "rood_r", "rood_onder"),
             vast=14 * math.sin(math.pi * u))
     elif shot == "fout_zoom_a":   # macro op de rechterkant: kogel tegen de kom
-        zet(mix((4.4, -16, -1.0), (4.5, -12, -1.2), g), (4.4, 0, -1.2), 50, gap=0.0, toon=("rood_r",))
+        zet(mix((4.4, -16, -1.0), (4.5, -12, -1.2), g), (4.4, 0, -1.2), 50, gap=0.02, toon=("rood_r",))
     elif shot == "fout_zoom_b":   # macro op de onderkant
-        zet(mix((0.0, -15, -4.0), (0.0, -11.5, -4.4), g), (0, 0, -4.4), 50, gap=0.0, toon=("rood_onder",))
+        zet(mix((0.0, -15, -4.0), (0.0, -11.5, -4.4), g), (0, 0, -4.4), 50, gap=0.02, toon=("rood_onder",))
     elif shot == "snijbol_a":     # kogel weg, een bol snijdt de holte uit de kom (groeit tot net groter dan de kogel)
-        zet(mix((0, -62, 2), (0, -54, 1), g), (0, 0, 1.0), 50, gap=-R * 0.9 + (R * 0.9 + 0.35) * glad(min(1, u * 1.3)),
+        zet(mix((0, -44, 1), (0, -38, 0), g), (0, 0, 0.0), 50, gap=-R * 0.9 + (R * 0.9 + 0.35) * glad(min(1, u * 1.3)),
             toon=(), kogel_weg=True)
     elif shot == "snijbol_b":     # de kom is opnieuw gesneden: er is een spleet
         snijbol.scale = (1, 1, 1)
-        zet(mix((16, -56, 8), (9, -52, 5), g), (0, 0, 2.0), 50, gap=0.35, toon=(),
-            kogel_rot=18 * math.sin(2 * math.pi * glad(min(1, u * 1.2))))
+        zet(mix((2, -42, 2), (1, -37, 1.5), g), (0, 0, 2.0), 50, gap=0.35, toon=(),
+            kogel_rot=10 * math.sin(2 * math.pi * glad(min(1, u * 1.2))))
     elif shot == "spleet_a":      # macro: de spleet van 0,2 mm, camera rijdt erheen
         zet(mix((3.0, -14, 0.5), (4.9, -8.5, -1.0), g), mix((3.0, 0, 0.0), (4.9, 0, -1.0), g), 50, gap=0.2, toon=())
     elif shot == "spleet_b":      # macro: spleet groeit van 0,2 naar 0,4 (zelfde moment als de stem)
         gg = 0.2 + 0.2 * glad(min(1.0, max(0.0, (u - 0.15) / 0.45)))
         zet(mix((4.9, -8.5, -1.0), (4.9, -9.0, -1.3), g), (4.9, 0, -1.2), 50, gap=gg, toon=())
     elif shot == "lagen_a":       # lagen van 0,2 mm op de doorsnede
-        zet(mix((0, -44, 0), (0, -38, -1), g), (0, 0, -0.5), 50, gap=0.4, toon=("lagen",))
+        zet(mix((0, -34, 0), (0, -29, -1), g), (0, 0, -1.0), 50, gap=0.4, toon=("lagen",))
     elif shot == "lagen_b":       # onderste lagen rood: die hangen in de lucht
         zet(mix((0, -24, -6), (0, -20, -6.5), g), (0, 0, -3.6), 50, gap=0.4, toon=("lagen",), laag_rood=0.3 + 1.3 * g)
     elif shot == "zakken_a":      # onderkant zakt op de kom (spleet 0,2)
@@ -330,7 +336,7 @@ def staat(shot, u):
     elif shot == "zakken_b":      # zelfde zak, spleet 0,4: blijft vrij
         zet(mix((1.5, -13, -5.2), (0.5, -12, -5.4), g), (0, 0, -4.4), 50, gap=0.4, toon=("lagen",), laag_rood=0.9)
     elif shot == "opening_a":     # maatlijnen: opening smaller dan de kogel
-        zet(mix((0, -50, 4), (0, -44, 3), g), (0, 0, 2.0), 50, gap=0.35, toon=("maat_open", "maat_kogel"))
+        zet(mix((0, -38, 3), (0, -33, 2), g), (0, 0, 1.0), 50, gap=0.35, toon=("maat_open", "maat_kogel"))
     elif shot == "opening_b":     # kogel schuift omhoog en blijft hangen tegen de rand
         zet(mix((3.9, -11, 3.0), (3.9, -9.5, 3.1), g), (3.9, 0, 3.1), 50, gap=0.35, kogel_z=0.5 * min(1, g * 1.6),
             toon=())
@@ -340,14 +346,98 @@ def staat(shot, u):
     elif shot == "vrij_b":
         zet(mix((-24, -66, 10), (-18, -62, 8), g), (0, 0, 4.0), 50, gap=0.35, toon=(),
             kogel_rot=-13 * math.sin(2 * math.pi * u * 0.75))
+    elif shot.startswith("fig_"):
+        figuur_staat(shot, u, g)
     elif shot == "test_a":        # spleettest van 0,2 tot 0,4, camera draait
-        x = 200 - 30 + 22 * g
-        zet((x - 10, -170, 60), (x, 0, -12), 50, koppeling=False)
+        x = 200 - 24 + 14 * g
+        zet((x - 6, -118, 34), (x, 0, -8), 50, koppeling=False)
     elif shot == "test_b":        # dichterbij, rijdt langs de rij
-        x = 200 + 6 + 30 * g
-        zet((x + 8, -130, 40), (x, 0, -10), 50, koppeling=False)
+        x = 200 + 10 + 16 * g
+        zet((x + 6, -96, 26), (x, 0, -8), 50, koppeling=False)
     else:
         raise ValueError(shot)
+
+
+FIG = {}
+
+
+def bouw_figuur():
+    """AvatarSample_G (VRoid, CC0) als delen uit Click Joints Pro: de STL's uit dortus-uitgaven/voorbeeldfiguur-G."""
+    import glob
+    map_ = os.environ.get("FIGUUR", "C:/Users/thijs/Projects/dortus-uitgaven/voorbeeldfiguur-G")
+    for p in sorted(glob.glob(os.path.join(map_, "AvatarSample_G_Body_*.stl"))):
+        voor = set(bpy.data.objects)
+        bpy.ops.wm.stl_import(filepath=p)
+        o = (set(bpy.data.objects) - voor).pop()
+        naam = os.path.basename(p)[len("AvatarSample_G_Body_"):-4]
+        FIG[naam] = o
+        kleur(o, (0.86, 0.86, 0.84, 1))
+        for f in o.data.polygons:
+            f.use_smooth = False
+    kleur(FIG["right_upper_arm"], KLEUR_KOGEL)
+    kleur(FIG["right_forearm"], KLEUR_KOGEL)
+    tors = FIG["torso"]
+    tx = sum(v.co.x for v in list(tors.data.vertices)[::50]) / len(list(tors.data.vertices)[::50])
+    for kant in ("right", "left"):
+        arm = FIG[kant + "_upper_arm"]
+        xs = [v.co.x for v in arm.data.vertices]
+        binnen = min(xs, key=lambda x: abs(x - tx))       # kant van het lijf: daar zit de kom om de kogel
+        lengte = max(xs) - min(xs)
+        vs = [v for v in arm.data.vertices if abs(v.co.x - binnen) < 0.16 * lengte]
+        pv = Vector((sum(v.co.x for v in vs), sum(v.co.y for v in vs), sum(v.co.z for v in vs))) / len(vs)
+        leeg = link(bpy.data.objects.new("schouder_" + kant, None))
+        leeg.location = pv
+        bpy.context.view_layer.update()
+        for o in (arm, FIG[kant + "_forearm"]):
+            o.parent = leeg
+            o.matrix_parent_inverse = leeg.matrix_world.inverted()
+        FIG["piv_" + kant], FIG["schouder_" + kant] = pv, leeg
+    piv, as_ = FIG["piv_right"], FIG["schouder_right"]
+    ring = bpy.data.curves.new("fring", "CURVE")
+    ring.dimensions = "3D"
+    sp = ring.splines.new("POLY")
+    sp.points.add(63)
+    for i in range(64):
+        a = 2 * math.pi * i / 63
+        sp.points[i].co = (piv.x + 13 * math.cos(a), piv.y + 30, piv.z + 13 * math.sin(a), 1)
+    ring.bevel_depth = 1.0
+    r = link(bpy.data.objects.new("fring", ring))
+    kleur(r, ROOD)
+    FIG["piv"], FIG["schouder"], FIG["ring"] = piv, as_, r
+    zs = [v.co.z for v in list(tors.data.vertices)[::20]]
+    FIG["mid"] = Vector((tx, 0, (min(zs) + 300 * 0.0) / 1 if False else (min(zs) + max(zs)) / 2))
+
+
+def figuur_staat(shot, u, g):
+    if not FIG:
+        bouw_figuur()
+    piv, mid = FIG["piv"], FIG["mid"]
+    voet = min(v.co.z for v in list(FIG["right_shin"].data.vertices)[::10])
+    midden = (mid.x, mid.y, (voet + piv.z) / 2 + 25)
+    teken = 1 if piv.x > mid.x else -1          # aan welke kant de rechterarm zit
+    omlaag = 62                                  # armen langs het lijf: rust, geen T-pose
+    if shot == "fig_fout_a":    # hele figuur, snel inzoomen op de schouder; ring rood
+        zwaai = 0.0
+        k = glad(min(1.0, u * 1.25))
+        doel_ = mix(midden, (piv.x, piv.y, piv.z - 20), k)
+        cam_ = mix((midden[0] + 60, midden[1] + 820, midden[2] + 40), (piv.x + 45, piv.y + 150, piv.z - 32), k)
+        zet(cam_, doel_, 50, koppeling=False)
+    else:                       # fig_vrij: de figuur poseert, de rechterarm zwaait vrij om de schouder (kogel, +-20 graden)
+        zwaai = 16 * math.sin(2 * math.pi * u * (1.0 if shot == "fig_vrij_a" else 0.8))
+        if shot == "fig_vrij_a":
+            zet(mix((midden[0] + 110, midden[1] + 600, midden[2] + 30), (midden[0] + 70, midden[1] + 540, midden[2] + 20), g),
+                (midden[0], midden[1], midden[2] + 18), 50, koppeling=False)
+        else:
+            zet(mix((piv.x + 60, piv.y + 175, piv.z - 50), (piv.x + 45, piv.y + 160, piv.z - 55), g),
+                (piv.x + 8 * teken, piv.y, piv.z - 48), 50, koppeling=False)
+    FIG["schouder_right"].rotation_euler = (0, math.radians(teken * (omlaag + zwaai)), 0)
+    FIG["schouder_left"].rotation_euler = (0, math.radians(-teken * omlaag), 0)
+    for o in [kom, kogel] + test + ALLE_EXTRA:
+        o.hide_render = True
+    for o in FIG.values():
+        if hasattr(o, "hide_render"):
+            o.hide_render = False
+    FIG["ring"].hide_render = shot != "fig_fout_a"
 
 
 cam_data.shift_y = -0.08   # beeld iets omhoog: onderin komen de ondertitels

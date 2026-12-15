@@ -8,7 +8,11 @@
   "zinnen": [
     {
       "tekst": "Don't ever model a printed ball joint like this.",
-      "shot": "fout"
+      "shot": "fout",
+      "shots": [
+        "fig_fout_a",
+        "fout_b"
+      ]
     },
     {
       "tekst": "With zero gap, the ball prints fused to the socket.",
@@ -41,7 +45,11 @@
     },
     {
       "tekst": "Get it right, and the ball turns instead of fusing.",
-      "shot": "vrij"
+      "shot": "vrij",
+      "shots": [
+        "fig_vrij_a",
+        "fig_vrij_b"
+      ]
     }
   ],
   "bronnen": {

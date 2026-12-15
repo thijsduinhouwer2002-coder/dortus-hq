@@ -58,7 +58,7 @@
  ],
  "shots": [
   {
-   "naam": "fout_a",
+   "naam": "fig_fout_a",
    "van": 0.0,
    "tot": 1.438
   },
@@ -138,12 +138,12 @@
    "tot": 26.343
   },
   {
-   "naam": "vrij_a",
+   "naam": "fig_vrij_a",
    "van": 26.343,
    "tot": 28.335
   },
   {
-   "naam": "vrij_b",
+   "naam": "fig_vrij_b",
    "van": 28.335,
    "tot": 30.328
   }

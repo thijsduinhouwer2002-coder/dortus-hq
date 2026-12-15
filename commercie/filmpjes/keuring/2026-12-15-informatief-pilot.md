@@ -101,3 +101,111 @@ Elk cijfer onder 8, dus **Akkoord: nee**. Moet 2, 3 en 4 zijn opgelost, moet 1 v
 2. Controleer of de kom stil staat in het slotshot.
 3. Kleur of materiaal (Workbench met een tweede kleur of een zachte achtergrondverloop) zodat het minder als een technische tekening oogt.
 4. Zacht muziekbed of montagetik (nog steeds alleen stem).
+
+## Ronde 2, 15 dec 2026, aparte keurder (niet de maker, niet de vorige keurder)
+Wat ik keurde: `commercie/filmpjes/informatief-1/informatief-1.mp4` (1080x1920, 30,333 s, H.264 + AAC), `script.json` en de kaart `commercie/plaatsrij/2026-12-15-informatief-pilot.md` (kopje "Ronde 2"). Niet gecommit, werkmap van de maker.
+Akkoord: **nee**
+
+Hoe gekeken (GEZIEN): 21 beelden met Read (0,1 / 0,5 / 0,9 / 1,3 / 1,8 / 2,6 / 4,0 / 6,5 / 8,5 / 11,0 / 13,5 / 15,5 / 18,0 / 20,5 / 23,0 / 25,5 / 26,6 / 27,6 / 28,6 / 29,6 / 30,2 s) plus uitsnedes op volle grootte op 1,1 / 1,6 / 2,2 / 2,6 / 7,8 / 8,5 / 9,2 s; sneden met ffmpeg scene > 0,06; transcript met faster-whisper small.en (cpu, int8) met woordtijden; geluid met volumedetect, astats en ebur128, plus RMS per 0,5 s; tekstrand op pixels gemeten (4 beelden per seconde, wit en geel); WiseFrog (x-RfewFysxM, 45,05 s) zelf gedownload op 480x854, contactblad 1 per 2 s en de hook 2 per s, sneden met dezelfde drempel.
+
+### Deel A: doet het wat de opdracht vraagt? (8 regels en de wensen van ronde 2)
+| # | Regel of wens | Ja/nee | Bewijs | Zekerheid |
+|---|---|---|---|---|
+| 1 | Stem op 0,0 s, noemt de fout terwijl je die ziet | ja | Whisper: eerste woord "Don't" op 0,00 s. Figuur met oranje arm, rode ring en chip "FUSED" vanaf beeld 1; daarna de doorsnede die als één stuk kantelt (1,43 tot 2,87 s). Op de figuur zelf zie je de fout niet (alleen de ring), pas in de doorsnede. | hoog |
+| 2 | Stem de hele tijd, 2,5 tot 4,5 w/s | ja | 102 woorden, stem 0,00 tot 28,66 s = 3,4 w/s over de hele video; langste pauze 0,52 s (10,18 s). Transcript klopt met de 9 zinnen van het script ("fuse" voor "fused" is whisper). | hoog |
+| 3 | Elke 1 tot 2 s verandert er iets | ja | 16 sneden (1,43 / 2,87 / 4,33 / 5,80 / 7,67 / 9,50 / 13,57 / 14,73 / 15,87 / 17,77 / 19,67 / 21,13 / 22,63 / 24,47 / 26,33 / 28,33 s) = 5,3 per 10 s. Langste shot 9,50 tot 13,57 s (4,1 s), maar daarin beweegt de camera en wisselt de chip van 0.2 naar 0.4 mm. | hoog |
+| 4 | Eén ding, echte getallen | ja | Spleet 0,2 tot 0,4 mm, testpennen 0,2 tot 0,35 in beeld. Zin 7 (opening smaller dan de kogel) blijft een kort tweede lesje. | hoog |
+| 5 | Geen merk, product of prijs | ja | Niets in beeld of stem. Figuur zonder naam. | hoog |
+| 6 | Eindigen op de uitkomst, geen outro | ja | Slotzin 26,40 tot 28,66 s "Get it right and the ball turns instead of fusing.", figuur met vrij zwaaiende arm tot 30,33 s; geen logo of eindkaart. | hoog |
+| 7 | Tekst groot en kort, een gekleurd woord | ja | 2 tot 3 woorden per regel, wit vet met zwarte rand, het gesproken woord geel, op y ±1180 onder het onderwerp. | hoog |
+| 8 | Staand, vol beeld, onderwerp groot | deels | Doorsnedes zijn groot, maar staan steeds in de bovenste helft; onder de ondertitel leeg verloop op 1,4 tot 2,9 s (onderste ±45%, y 1060 tot 1920), 5,8 tot 7,7 s (y 1240+), 13,6 tot 21,1 s (y 1210 tot 1400+), 22,6 tot 26,3 s (y 1100+). Alleen 2,9 tot 5,8 s en 9,5 tot 13,6 s vullen het hele beeld. | hoog |
+| 9 | Ronde 2: figuur in de hook | ja | AvatarSample_G vol in beeld op 0,1 tot 0,5 s, camera duikt in 1,4 s naar de schouder. | hoog |
+| 10 | Ronde 2: verloop als achtergrond | ja | Koel blauwgrijs boven, warm bruin onder, in elk shot. | hoog |
+| 11 | Ronde 2: tik of zoef en muziekbed | ja | Bed na de laatste zin (29,5 tot 30,3 s): RMS -41,9 dB, piek -31,0 dB; stem rond -12 tot -16 dB per 0,5 s. Dus ±27 dB onder de stem: zacht, hoorbaar met oortjes, op een telefoonspeaker nauwelijks. Zoef en tik niet los gemeten; bron staat in de kaart. | midden |
+| 12 | Ronde 2: leesbare testpennen | ja | 23,0 en 25,5 s: "0.25", "0.35" licht op donker en groot. De pennen links en rechts vallen half uit beeld ("0.2" afgesneden op 23,0 s). | hoog |
+| 13 | Ronde 2: slot waarin de figuur poseert | deels | 26,33 tot 30,33 s: de oranje arm zwaait om de schouder, camera schuift in. Het hoofd valt aan de bovenrand weg (26,6 tot 30,2 s) en de rest staat stil: het leest als "arm beweegt", niet als poseren. | hoog |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| 1 | Nergens "we printed", "it clicks" of "not print tested" (transcript en chips). | feit | hoog | eerlijk |
+| 2 | Label Render in alle 21 bekeken beelden, op dezelfde plek. | feit | hoog | eerlijk |
+| 3 | Veilige zone: wit en geel over de hele video minstens 144 px links (19,75 s), 177 px rechts, 668 px onder; bovenste witte pixel op y 246 (Render-label). Binnen 240/660/120/160. | feit | hoog | veilige zone |
+| 4 | Getallen volgen script.json: 0,2 tot 0,4 mm (Maker's Muse 0,2 vrij, Engineer3D 0,4 print-in-place), "can stick" en "0.4 mm: more room". | feit | hoog | GEZIEN/DERDEN |
+| 5 | AI-stem (Kokoro-82M, af_heart) en geluidsbron (`commercie/filmpjes/geluid/geluid.py`, zelf gemaakt) staan in de kaart, met YouTube "Altered or synthetic content" en TikTok AI-label. | feit | hoog | eerlijk |
+| 6 | Geen AI-beeld: VRoid-figuur in Workbench, delen uit Click Joints Pro (CC0-voorbeeld volgens de kaart). | feit (beeld), bron volgens kaart | midden | geen AI-beeld |
+| 7 | De kaart zegt "stem op -14 LUFS"; gemeten integrated -16,0 LUFS (ebur128). Klein, YouTube trekt het gelijk. | feit | hoog | cijfers exact |
+| 8 | Geen persoonsgegevens. | feit | hoog | openbaar |
+
+### Deel C: zou een kijker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| 1 | **Gezicht van de figuur.** Op 0,8 tot 1,3 s (de duik) en 28,3 tot 30,3 s staat het gezicht groot in beeld: lege oogkassen met rafelige randen (de VRoid-ogen zijn een textuur, Workbench toont het gat), plus het Render-label precies op de kin (1,1 s) en op het gezicht (29,6 s). Leest als kapot of eng, juist voor VRoid- en poppenmakers. | Duik langs de schouder, niet langs het gezicht; in het slot het hoofd heel en klein, of buiten beeld; of de ogen effen donker. | klein |
+| 2 | **Renderfout bij de snijbol.** 8,3 tot 9,4 s: waar de hals door de bovenplaat van het blok gaat een donkere ruizige vlek (z-fighting, uitsnedes 8,5 en 9,2 s); lichtere vlek op 2,4 tot 2,8 s. Een printer ziet: de hals gaat door de rand. | Kleiner zwaaien of de bovenplaat bij de hals uitsparen. | klein |
+| 3 | Onderste ±40% leeg in de meeste doorsnedes (zie A8). | Onderwerp lager (midden op y ±900 tot 1000) of camera dichterbij. | klein |
+| 4 | 9,5 tot 14,7 s: extreme close-up, je ziet een oranje vlak en een grijze rand, niet kogel en kom samen. | Iets uitzoomen. | klein |
+| 5 | Grijs Workbench met platte vlakken: oogt als klei of technische tekening naast de texturen van WiseFrog. | Matcap of zachte huid- en stofkleur, de oranje arm blijft het accent. | midden |
+| 6 | 28,66 tot 30,33 s alleen bed en zwaaiende arm (1,7 s). | 0,5 s korter. | klein |
+
+### Vergelijking met WiseFrog (Why Your 3D Ketchup Looks Fake, 12,9 mln, gemeten)
+| | WiseFrog | Wij (ronde 2) |
+|---|---|---|
+| Haak 0 tot 3 s | Getextureerde hotdog met witte saus als de foute versie, groot geel woord per woord ("DON'T", "TRY", "KETCHUP" in rood). Je ziet meteen wat het is en waarom het lelijk is. | Figuur met oranje arm en "FUSED", duik naar de schouder, dan doorsnede. Herkenbaar als figuur, maar de fout zie je op de figuur niet en het gezicht valt tegen. |
+| Tempo | 8 sneden in 45 s (1,8 per 10 s), maar steeds een handeling in het Blender-scherm (menu's, panelen, sneltoets). | 16 sneden in 30,3 s (5,3 per 10 s) plus camerabeweging. Sneller dan WiseFrog. |
+| Beeldvulling | Hotdog in het midden (±25 tot 70% van de hoogte); eromheen het Blender-scherm met raster en tijdlijn, leeg maar het hoort bij het verhaal. | Onderwerp in de bovenste helft, onderaan leeg verloop zonder betekenis. |
+| Uitkomst | Rode glanzende ketchup die over de hotdog loopt: een wow-beeld. | Arm zwaait om de schouder: duidelijk, geen wow, hoofd half afgesneden. |
+| Materiaal | Echte texturen en kleur. | Grijs Workbench met één oranje accent. |
+Kort: in stem, tempo en eerlijkheid gelijk of beter; in beeldkwaliteit en het "dat wil ik zien" van haak en slot zit WiseFrog duidelijk hoger.
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 7 | Echte stap: figuur, verloop, geluid, sneller dan [WiseFrog](https://www.youtube.com/shorts/x-RfewFysxM). Maar lege oogkassen in duik en slot, de ruisvlek op 8,5 s en grijs kleimateriaal ogen goedkoper dan de hotdog van WiseFrog. |
+| Zou ik het zelf bekijken op basis van dit? | 8 | Als VRoid- of poppenmaker stop ik bij een anime-figuur met een rode "FUSED" op de schouder, en ik leer in 30 s een regel met getallen. |
+| Zou Thijs er trots op zijn? | 7 | Zijn drie bezwaren (ad, geen stem, statisch) zijn weg. Maar het eerste wat hij na 1 s groot ziet is een gezicht zonder ogen met "Render" op de kin. |
+
+Twee cijfers onder 8, dus **Akkoord: nee**. Het verschil met een 8 zit in drie plekken die in één nieuwe render op te lossen zijn.
+
+## Moet (ronde 2, blokkeert akkoord)
+1. **Gezicht, 0,8 tot 1,4 s en 26,3 tot 30,3 s.** Geen lege oogkassen groot in beeld en geen Render-label op het gezicht: duik langs de schouder, slot zo kaderen dat het hoofd heel en klein in beeld is of erbuiten; of de ogen effen donker.
+2. **Ruisvlek weg, 8,3 tot 9,4 s (donker) en 2,4 tot 2,8 s (licht).** De hals gaat door de bovenplaat van het blok; kleiner zwaaien of uitsparen, geen z-fighting in beeld.
+3. **Hook 1,4 tot 2,9 s: onderwerp lager en groter.** Nu is y 1060 tot 1920 leeg verloop; kogel en kom in het midden, tot net boven de ondertitel.
+
+## Kan (ronde 2)
+1. Overige doorsnedes (5,8 tot 7,7 s, 13,6 tot 26,3 s) ook lager in beeld.
+2. 9,5 tot 14,7 s iets uitzoomen zodat kogel, spleet en kom samen te zien zijn.
+3. Matcap of zachte kleur op de figuur in plaats van grijs Workbench.
+4. Kaart: "-14 LUFS" wordt "-16 LUFS integrated" (gemeten), of de mix 2 dB harder.
+5. Na de laatste zin 0,5 s inkorten.
+6. Op 0 tot 0,5 s de fout ook op de figuur laten zien (de arm probeert te bewegen en blijft hangen), niet alleen een ring.
+
+## Ronde 2, nakeuring (de enige), 15 dec 2026, zelfde keurder, moet 1 tot 3 plus een algemene blik
+Wat ik keurde: nieuwe `informatief-1.mp4` (1080x1920, 30,333 s) en de kaart.
+Akkoord: **ja**
+
+Hoe gekeken (GEZIEN): 25 beelden met Read (0,1 / 0,6 / 0,9 / 1,2 / 1,6 / 2,4 / 4,0 / 6,5 / 8,0 / 8,8 / 9,3 / 11,0 / 13,5 / 15,5 / 18,0 / 20,5 / 23,0 / 26,6 / 27,8 / 28,8 / 29,8 s), uitsnedes op volle grootte op 0,75 / 0,9 / 1,05 s (gezicht) en 2,5 / 8,4 / 8,9 / 9,3 s (hals en rand); sneden met scene > 0,06; transcript faster-whisper small.en; ebur128 en volumedetect; tekstrand op pixels (4 per seconde).
+
+| Moet | Opgelost? | Bewijs |
+|---|---|---|
+| 1. Gezicht | **ja, grotendeels** | De duik gaat nu langs de schouder: op 0,75 s is het gezicht klein en bovenaan, op 0,9 s half uit beeld, op 1,05 s alleen de kin. De lege oogkassen zijn nog ±0,3 s klein te zien (0,6 tot 0,9 s), niet meer groot. Render-label staat niet meer op het gezicht. Slot 26,3 tot 28,3 s: hele figuur, hoofd heel en klein, arm zwaait naar buiten; 28,3 tot 30,3 s close-up van arm en schouder, gezicht buiten beeld. |
+| 2. Ruisvlek | **ja** | Op 2,5 / 8,4 / 8,9 / 9,3 s op volle grootte: geen vlek meer, de hals gaat door een open sleuf boven de kom. |
+| 3. Hook 1,4 tot 2,9 s lager en groter | **ja** | Doorsnede loopt nu van de bovenrand tot y ±1650; ondertitel ligt op de kogel en blijft leesbaar door de zwarte rand. Ook 9,5 tot 13,6 s, 15,9 tot 21,1 s vullen nu tot y ±1500 tot 1560. |
+
+Opnieuw gecontroleerd: stem op 0,00 s, 102 woorden, laatste woord 28,66 s, transcript gelijk aan ronde 2 en aan het script. 16 sneden op dezelfde tijden (5,3 per 10 s). Veilige zone: links 144, rechts 177, boven 246, onder 668 px. Label Render in alle bekeken beelden. Integrated -16,0 LUFS, bed na de stem -41,9 dB gemiddeld; de kaart noemt nu "gemeten -16,0 LUFS integrated". Geen merk, prijs, "we printed" of "it clicks". Chip op 4,0 s zegt nog "0 mm gap" terwijl de vorm 0,02 mm is: voor de kijker juist, geen punt.
+
+Naast WiseFrog: tempo en stem blijven gelijk of beter. Haak: nu een herkenbare figuur die in 1,4 s naar een volle doorsnede duikt, zonder storend gezicht. Het slot is nu een figuur die de arm vrij naar buiten zwaait. WiseFrog blijft mooier van materiaal (getextureerde hotdog tegen grijs Workbench) en zijn slot heeft meer wow, maar het verschil zit nu in afwerking, niet meer in fouten.
+
+### Deel C opnieuw
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 8 | Geen renderfouten meer, beeld vol, figuur heel. Naast [WiseFrog](https://www.youtube.com/shorts/x-RfewFysxM) minder rijk van materiaal, maar schoon en verzorgd. |
+| Zou ik het zelf bekijken op basis van dit? | 8 | Figuur met "FUSED" op de schouder en een duik naar de doorsnede houdt een VRoid- of poppenmaker vast; de les met getallen zit erin in 30 s. |
+| Zou Thijs er trots op zijn? | 8 | Zijn drie bezwaren zijn weg en er is niets meer dat als kapot oogt. |
+
+Alle cijfers 8, dus **Akkoord: ja** (voor de pilot aan Thijs; plaatsen pas na zijn ja, zoals op de kaart).
+
+## Kan (na nakeuring ronde 2)
+1. 0,6 tot 0,9 s: de lege oogkassen zijn nog even klein te zien; ogen effen donker maken haalt dat weg.
+2. 22,6 tot 26,3 s (testpennen) en 5,8 tot 7,7 s: onderste ±40% nog leeg verloop.
+3. Matcap of zachte kleur op de figuur in plaats van grijs Workbench.
+4. Na de laatste zin (28,66 s) 0,5 s inkorten.
