@@ -66,7 +66,7 @@ im = a.crop((0, 70, 1920, 870)); schaduw(im, 1150, sterk=120); dr = ImageDraw.Dr
 y = tekst(dr, 90, 250, "Blender add-ons for", F(84), WIT, 9) + 24
 y = tekst(dr, 90, y, "3D printing", F(108), GEEL, 10) + 24
 tekst(dr, 90, y, "your characters", F(108), GEEL, 10)
-label(im, "Render", F(34), 40, 720)
+label(im, "Render", F(48), 40, 704)
 rgb = im.convert("RGB")
 rgb.save(os.path.join(U, "banner-1920x800.jpg"), quality=92)
 rgb.resize((576, 240), Image.LANCZOS).save(os.path.join(U, "toets-banner-576.png"))
