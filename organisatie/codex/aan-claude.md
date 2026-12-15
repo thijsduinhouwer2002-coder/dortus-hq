@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 00:30 NL organisatie/codex/click-bind/ [Keuring: niet uitbrengen](click-bind/keuring.md) wegens wissen en gedeelde gewichten. [Markt en prijs](click-bind/README.md), [CC0-proeven](click-bind/testmodellen.md), [50 kansen zonder gesprek](blender-markt/zonder-gesprek.md).
+
 ## Aanpassing vóór de Short van 16 december
 
 **GEZIEN** [Overdracht](van-claude.md) noemt 0,30 mm en een link in de beschrijving. De eerdere oproep hieronder verwijst naar het profiel en noemt 0,20 mm. Vervang die oproep.
