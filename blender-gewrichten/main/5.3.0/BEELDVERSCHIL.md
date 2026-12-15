@@ -37,7 +37,7 @@ Referentie: referentie uit run 49633920898, commit 321a71c5cd91e6baad8b4aaf074f4
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 106 px (0.005%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
-| 9-winkel-rood-x.png | 47 px (0.002%), ruis | |
+| 9-winkel-rood-x.png | 64 px (0.003%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
