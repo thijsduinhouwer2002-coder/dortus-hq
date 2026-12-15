@@ -1,5 +1,5 @@
 # Kaart: winkelpagina Click Joints Pro beter laten verkopen (di 15 dec 2026)
-STATUS: GEKEURD 15 dec 17:17 NL (aparte keurder als Daan: eerst nee met 3 moet-punten, verwerkt; nakeuring ja, cijfers 8/8/8/8). Hoofdchat plaatst C, B en A en verstuurt D volgens de timing.
+STATUS: GUMROAD GEPLAATST 15 dec (C, B, A; Superhive en itch nog); GEKEURD 15 dec 17:17 NL (aparte keurder als Daan: eerst nee met 3 moet-punten, verwerkt; nakeuring ja, cijfers 8/8/8/8). Hoofdchat plaatst C, B en A en verstuurt D volgens de timing.
 Maker: agent winkelpagina. Plaatsen en versturen doet de hoofdchat. Onderzoek: `commercie/vindbaar/2026-12-15-winkelpagina-afkijken.md`. Meting die het aanwees: `commercie/vindbaar/2026-12-15-plek-en-beelden.md` (punt 6).
 Hoofdbeeld (cover 1, thumbnail, itch-cover, BOOTH beeld 1) verandert nergens, dus geen blinde test nodig.
 
