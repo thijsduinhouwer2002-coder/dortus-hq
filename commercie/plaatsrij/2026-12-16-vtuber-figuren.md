@@ -1,4 +1,4 @@
-STATUS: IN KEURING
+STATUS: GEPARKEERD (Lotte nee 6/7/6 op de beelden; hoofdchat 15 dec: eerst productkwaliteit, zie HANDOFF)
 
 # Click Joints: experiment "jouw character als figuur" (ongevraagde Pro-demo voor makers)
 
