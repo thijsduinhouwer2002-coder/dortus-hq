@@ -1,0 +1,51 @@
+{
+  "titel": "Why printed ball joints fuse (and how much gap they need)",
+  "stem": {
+    "bron": "Kokoro-82M v1.0",
+    "stemnaam": "af_heart",
+    "snelheid": 1.06
+  },
+  "zinnen": [
+    {
+      "tekst": "Don't ever model a printed ball joint like this.",
+      "shot": "fout"
+    },
+    {
+      "tekst": "With zero gap, the ball prints fused to the socket.",
+      "shot": "fout_zoom"
+    },
+    {
+      "tekst": "Instead, cut the socket with a sphere that's slightly bigger than the ball.",
+      "shot": "snijbol"
+    },
+    {
+      "tekst": "How much bigger? Makers use between 0.2 and 0.4 mm.",
+      "uitspraak": "How much bigger? Makers use between point two and point four millimeters.",
+      "shot": "spleet"
+    },
+    {
+      "tekst": "Printing it in place? Go to the bigger end.",
+      "shot": "lagen"
+    },
+    {
+      "tekst": "The bottom layers of the ball print in mid-air and can stick to the socket.",
+      "shot": "zakken"
+    },
+    {
+      "tekst": "Keep the opening narrower than the ball, so it stays in.",
+      "shot": "opening"
+    },
+    {
+      "tekst": "Then print a quick gap test. Your printer decides, not the model.",
+      "shot": "test"
+    },
+    {
+      "tekst": "Get it right, and the ball turns instead of fusing.",
+      "shot": "vrij"
+    }
+  ],
+  "bronnen": {
+    "0.2 vrij, 0.15 vast op zijn printer": "Maker's Muse, https://www.youtube.com/watch?v=XnJBpCWf9Mc (rond 2:56 tot 3:10)",
+    "0.4 mm spleet bij print-in-place, onderste lagen van de kogel hangen in de lucht": "Engineer3D, https://www.youtube.com/watch?v=9vAkUrdSFvo (rond 1:34 tot 1:50): ook bij 0.4 blijven de eerste lagen 'ever so slightly attached'"
+  }
+}

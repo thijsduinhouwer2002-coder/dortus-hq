@@ -1,0 +1,655 @@
+{
+ "duur": 30.328,
+ "zinnen": [
+  {
+   "wav": "stem/zin-01.wav",
+   "van": 0.05,
+   "duur": 2.646,
+   "tekst": "Don't ever model a printed ball joint like this."
+  },
+  {
+   "wav": "stem/zin-02.wav",
+   "van": 2.916,
+   "duur": 2.711,
+   "tekst": "With zero gap, the ball prints fused to the socket."
+  },
+  {
+   "wav": "stem/zin-03.wav",
+   "van": 5.847,
+   "duur": 3.473,
+   "tekst": "Instead, cut the socket with a sphere that's slightly bigger than the ball."
+  },
+  {
+   "wav": "stem/zin-04.wav",
+   "van": 9.54,
+   "duur": 3.847,
+   "tekst": "How much bigger? Makers use between 0.2 and 0.4 mm."
+  },
+  {
+   "wav": "stem/zin-05.wav",
+   "van": 13.607,
+   "duur": 2.086,
+   "tekst": "Printing it in place? Go to the bigger end."
+  },
+  {
+   "wav": "stem/zin-06.wav",
+   "van": 15.913,
+   "duur": 3.581,
+   "tekst": "The bottom layers of the ball print in mid-air and can stick to the socket."
+  },
+  {
+   "wav": "stem/zin-07.wav",
+   "van": 19.714,
+   "duur": 2.729,
+   "tekst": "Keep the opening narrower than the ball, so it stays in."
+  },
+  {
+   "wav": "stem/zin-08.wav",
+   "van": 22.663,
+   "duur": 3.5,
+   "tekst": "Then print a quick gap test. Your printer decides, not the model."
+  },
+  {
+   "wav": "stem/zin-09.wav",
+   "van": 26.383,
+   "duur": 2.445,
+   "tekst": "Get it right, and the ball turns instead of fusing."
+  }
+ ],
+ "shots": [
+  {
+   "naam": "fout_a",
+   "van": 0.0,
+   "tot": 1.438
+  },
+  {
+   "naam": "fout_b",
+   "van": 1.438,
+   "tot": 2.876
+  },
+  {
+   "naam": "fout_zoom_a",
+   "van": 2.876,
+   "tot": 4.341
+  },
+  {
+   "naam": "fout_zoom_b",
+   "van": 4.341,
+   "tot": 5.807
+  },
+  {
+   "naam": "snijbol_a",
+   "van": 5.807,
+   "tot": 7.654
+  },
+  {
+   "naam": "snijbol_b",
+   "van": 7.654,
+   "tot": 9.5
+  },
+  {
+   "naam": "spleet_a",
+   "van": 9.5,
+   "tot": 11.534
+  },
+  {
+   "naam": "spleet_b",
+   "van": 11.534,
+   "tot": 13.567
+  },
+  {
+   "naam": "lagen_a",
+   "van": 13.567,
+   "tot": 14.72
+  },
+  {
+   "naam": "lagen_b",
+   "van": 14.72,
+   "tot": 15.873
+  },
+  {
+   "naam": "zakken_a",
+   "van": 15.873,
+   "tot": 17.773
+  },
+  {
+   "naam": "zakken_b",
+   "van": 17.773,
+   "tot": 19.674
+  },
+  {
+   "naam": "opening_a",
+   "van": 19.674,
+   "tot": 21.148
+  },
+  {
+   "naam": "opening_b",
+   "van": 21.148,
+   "tot": 22.623
+  },
+  {
+   "naam": "test_a",
+   "van": 22.623,
+   "tot": 24.483
+  },
+  {
+   "naam": "test_b",
+   "van": 24.483,
+   "tot": 26.343
+  },
+  {
+   "naam": "vrij_a",
+   "van": 26.343,
+   "tot": 28.335
+  },
+  {
+   "naam": "vrij_b",
+   "van": 28.335,
+   "tot": 30.328
+  }
+ ],
+ "woorden": [
+  {
+   "w": "Don't",
+   "t": 0.05,
+   "zin": 0
+  },
+  {
+   "w": "ever",
+   "t": 0.41,
+   "zin": 0
+  },
+  {
+   "w": "model",
+   "t": 0.59,
+   "zin": 0
+  },
+  {
+   "w": "a",
+   "t": 0.95,
+   "zin": 0
+  },
+  {
+   "w": "printed",
+   "t": 1.27,
+   "zin": 0
+  },
+  {
+   "w": "ball",
+   "t": 1.55,
+   "zin": 0
+  },
+  {
+   "w": "joint",
+   "t": 1.83,
+   "zin": 0
+  },
+  {
+   "w": "like",
+   "t": 2.07,
+   "zin": 0
+  },
+  {
+   "w": "this.",
+   "t": 2.27,
+   "zin": 0
+  },
+  {
+   "w": "With",
+   "t": 2.916,
+   "zin": 1
+  },
+  {
+   "w": "zero",
+   "t": 3.056,
+   "zin": 1
+  },
+  {
+   "w": "gap,",
+   "t": 3.416,
+   "zin": 1
+  },
+  {
+   "w": "the",
+   "t": 4.016,
+   "zin": 1
+  },
+  {
+   "w": "ball",
+   "t": 4.116,
+   "zin": 1
+  },
+  {
+   "w": "prints",
+   "t": 4.296,
+   "zin": 1
+  },
+  {
+   "w": "fused",
+   "t": 4.616,
+   "zin": 1
+  },
+  {
+   "w": "to",
+   "t": 4.896,
+   "zin": 1
+  },
+  {
+   "w": "the",
+   "t": 5.116,
+   "zin": 1
+  },
+  {
+   "w": "socket.",
+   "t": 5.216,
+   "zin": 1
+  },
+  {
+   "w": "Instead,",
+   "t": 5.847,
+   "zin": 2
+  },
+  {
+   "w": "cut",
+   "t": 6.527,
+   "zin": 2
+  },
+  {
+   "w": "the",
+   "t": 6.687,
+   "zin": 2
+  },
+  {
+   "w": "socket",
+   "t": 6.827,
+   "zin": 2
+  },
+  {
+   "w": "with",
+   "t": 7.067,
+   "zin": 2
+  },
+  {
+   "w": "a",
+   "t": 7.307,
+   "zin": 2
+  },
+  {
+   "w": "sphere",
+   "t": 7.427,
+   "zin": 2
+  },
+  {
+   "w": "that's",
+   "t": 7.707,
+   "zin": 2
+  },
+  {
+   "w": "slightly",
+   "t": 8.187,
+   "zin": 2
+  },
+  {
+   "w": "bigger",
+   "t": 8.347,
+   "zin": 2
+  },
+  {
+   "w": "than",
+   "t": 8.687,
+   "zin": 2
+  },
+  {
+   "w": "the",
+   "t": 8.907,
+   "zin": 2
+  },
+  {
+   "w": "ball.",
+   "t": 8.987,
+   "zin": 2
+  },
+  {
+   "w": "How",
+   "t": 9.54,
+   "zin": 3
+  },
+  {
+   "w": "much",
+   "t": 9.68,
+   "zin": 3
+  },
+  {
+   "w": "bigger?",
+   "t": 9.86,
+   "zin": 3
+  },
+  {
+   "w": "Makers",
+   "t": 10.94,
+   "zin": 3
+  },
+  {
+   "w": "use",
+   "t": 11.18,
+   "zin": 3
+  },
+  {
+   "w": "between",
+   "t": 11.48,
+   "zin": 3
+  },
+  {
+   "w": "0.2",
+   "t": 11.68,
+   "zin": 3
+  },
+  {
+   "w": "and",
+   "t": 12.02,
+   "zin": 3
+  },
+  {
+   "w": "0.4",
+   "t": 12.46,
+   "zin": 3
+  },
+  {
+   "w": "mm.",
+   "t": 12.8,
+   "zin": 3
+  },
+  {
+   "w": "Printing",
+   "t": 13.607,
+   "zin": 4
+  },
+  {
+   "w": "it",
+   "t": 13.887,
+   "zin": 4
+  },
+  {
+   "w": "in",
+   "t": 14.007,
+   "zin": 4
+  },
+  {
+   "w": "place?",
+   "t": 14.107,
+   "zin": 4
+  },
+  {
+   "w": "Go",
+   "t": 14.747,
+   "zin": 4
+  },
+  {
+   "w": "to",
+   "t": 14.907,
+   "zin": 4
+  },
+  {
+   "w": "the",
+   "t": 15.027,
+   "zin": 4
+  },
+  {
+   "w": "bigger",
+   "t": 15.107,
+   "zin": 4
+  },
+  {
+   "w": "end.",
+   "t": 15.287,
+   "zin": 4
+  },
+  {
+   "w": "The",
+   "t": 15.913,
+   "zin": 5
+  },
+  {
+   "w": "bottom",
+   "t": 16.033,
+   "zin": 5
+  },
+  {
+   "w": "layers",
+   "t": 16.313,
+   "zin": 5
+  },
+  {
+   "w": "of",
+   "t": 16.693,
+   "zin": 5
+  },
+  {
+   "w": "the",
+   "t": 16.853,
+   "zin": 5
+  },
+  {
+   "w": "ball",
+   "t": 16.953,
+   "zin": 5
+  },
+  {
+   "w": "print",
+   "t": 17.193,
+   "zin": 5
+  },
+  {
+   "w": "in",
+   "t": 17.493,
+   "zin": 5
+  },
+  {
+   "w": "mid-air",
+   "t": 17.613,
+   "zin": 5
+  },
+  {
+   "w": "and",
+   "t": 17.973,
+   "zin": 5
+  },
+  {
+   "w": "can",
+   "t": 18.433,
+   "zin": 5
+  },
+  {
+   "w": "stick",
+   "t": 18.533,
+   "zin": 5
+  },
+  {
+   "w": "to",
+   "t": 18.833,
+   "zin": 5
+  },
+  {
+   "w": "the",
+   "t": 18.993,
+   "zin": 5
+  },
+  {
+   "w": "socket.",
+   "t": 19.093,
+   "zin": 5
+  },
+  {
+   "w": "Keep",
+   "t": 19.714,
+   "zin": 6
+  },
+  {
+   "w": "the",
+   "t": 19.874,
+   "zin": 6
+  },
+  {
+   "w": "opening",
+   "t": 20.014,
+   "zin": 6
+  },
+  {
+   "w": "narrower",
+   "t": 20.354,
+   "zin": 6
+  },
+  {
+   "w": "than",
+   "t": 20.734,
+   "zin": 6
+  },
+  {
+   "w": "the",
+   "t": 20.974,
+   "zin": 6
+  },
+  {
+   "w": "ball,",
+   "t": 21.074,
+   "zin": 6
+  },
+  {
+   "w": "so",
+   "t": 21.314,
+   "zin": 6
+  },
+  {
+   "w": "it",
+   "t": 21.714,
+   "zin": 6
+  },
+  {
+   "w": "stays",
+   "t": 21.814,
+   "zin": 6
+  },
+  {
+   "w": "in.",
+   "t": 22.034,
+   "zin": 6
+  },
+  {
+   "w": "Then",
+   "t": 22.663,
+   "zin": 7
+  },
+  {
+   "w": "print",
+   "t": 22.803,
+   "zin": 7
+  },
+  {
+   "w": "a",
+   "t": 22.983,
+   "zin": 7
+  },
+  {
+   "w": "quick",
+   "t": 23.143,
+   "zin": 7
+  },
+  {
+   "w": "gap",
+   "t": 23.303,
+   "zin": 7
+  },
+  {
+   "w": "test.",
+   "t": 23.543,
+   "zin": 7
+  },
+  {
+   "w": "Your",
+   "t": 24.363,
+   "zin": 7
+  },
+  {
+   "w": "printer",
+   "t": 24.443,
+   "zin": 7
+  },
+  {
+   "w": "decides,",
+   "t": 24.723,
+   "zin": 7
+  },
+  {
+   "w": "not",
+   "t": 25.143,
+   "zin": 7
+  },
+  {
+   "w": "the",
+   "t": 25.503,
+   "zin": 7
+  },
+  {
+   "w": "model.",
+   "t": 25.703,
+   "zin": 7
+  },
+  {
+   "w": "Get",
+   "t": 26.383,
+   "zin": 8
+  },
+  {
+   "w": "it",
+   "t": 26.523,
+   "zin": 8
+  },
+  {
+   "w": "right,",
+   "t": 26.623,
+   "zin": 8
+  },
+  {
+   "w": "and",
+   "t": 27.183,
+   "zin": 8
+  },
+  {
+   "w": "the",
+   "t": 27.283,
+   "zin": 8
+  },
+  {
+   "w": "ball",
+   "t": 27.383,
+   "zin": 8
+  },
+  {
+   "w": "turns",
+   "t": 27.583,
+   "zin": 8
+  },
+  {
+   "w": "instead",
+   "t": 27.903,
+   "zin": 8
+  },
+  {
+   "w": "of",
+   "t": 28.243,
+   "zin": 8
+  },
+  {
+   "w": "fusing.",
+   "t": 28.383,
+   "zin": 8
+  }
+ ],
+ "stem": {
+  "stem": "Kokoro-82M v1.0",
+  "stemnaam": "af_heart",
+  "snelheid": 1.06,
+  "licentie": "Apache-2.0 (model en stemmen, hexgrad/Kokoro-82M); kokoro-onnx MIT",
+  "soort": "kokoro"
+ }
+}
