@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-yt-lang-20261215T161804",
+   "namespace": "dortus",
+   "value": "GitHub Actions zonder sleutel: actions.py --wacht niet naast andere pollers draaien, de limiet is 60 per uur per IP; wacht met Monitor op de HTML van de run-pagina",
+   "tags": [
+    "yt-lang"
+   ],
+   "createdAt": 1797351484420,
+   "updatedAt": 1797351484420
+  }
+ ]
+}
