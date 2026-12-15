@@ -5,6 +5,7 @@ name: Click Joints schouders in T-pose voor en na (15 dec)
 # voor 14 dec (b8046807a, 13 dec gemeten: 9 van 9) en op deze commit, en zet de regels per schouder als annotatie
 # (cj-maat: kogel, breedte, Auto-keuze, passing, stand, nek, reden; cj-rig: kleinere kogel). Zet niets naar buiten.
 # Run 2 (15 dec): na de reparatie NEK_EERST (Tight met een steel van 3 mm als Good fit alleen dunner kan).
+# Run 3 (15 dec, hoofdchat): nooit Tight; Good fit met de dikste steel, overslaan pas onder 2,5 mm (maat.NEK_ONDER_MM).
 on:
   push:
     branches: [main]

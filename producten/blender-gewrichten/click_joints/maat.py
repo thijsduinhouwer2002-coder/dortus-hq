@@ -38,13 +38,17 @@ OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de sca
 # rekensom ±4,95 mm (kogel 8,5 mm, stand 20), en brak bij het indrukken door een te nauwe rand. 3 mm is een GOK (geen
 # bron voor PLA gevonden; ontwerpgidsen noemen 0,8 mm als printgrens, niet als sterkte). Vorm smal met een dunnere
 # steel kiest beste_maat alleen als geen stand een Good fit met een dikkere steel geeft (dan eerst een kleinere
-# hoekstand, met dezelfde kogel); Figure from rig slaat een kogel met een dunnere steel over (rig.steel_te_dun).
+# hoekstand, met dezelfde kogel). Figure from rig slaat pas een kogel over onder NEK_ONDER_MM.
 NEK_MIN_MM = 3.0
-# Figure from rig zet dit aan: steel van NEK_MIN_MM gaat dan voor de grootste stand, ook met een
-# tussenvorm, en geeft alleen Tight die steel, dan Tight. Een kogel met een te dunne steel slaat Figure from rig anders
-# over. Gezien in meetrun 49466828159 (MakeHuman in T-pose, bpy 5.3.0): schouderkogel 5 mm, Good fit alleen met een
-# steel van 2,90 mm, dus overgeslagen; voor 14 dec (geen ondergrens) 9 van 9. Place joint zelf houdt de stand van voor
-# 14 dec (e2e toetsen_teksten).
+# Ondergrens voor Figure from rig (hoofdchat 15 dec, GOK): pas onder 2,5 mm wordt een kogel overgeslagen. Daarboven
+# gaat een wand van minstens 1,5 mm (Good fit, vaste regel; de klikrand rekt op bij het inklikken) voor een steel van
+# 3 mm.
+NEK_ONDER_MM = 2.5
+# Figure from rig zet dit aan: geeft de gekozen Good fit een steel onder NEK_MIN_MM, dan zoekt beste_maat over alle
+# standen en vormen de Good fit met een steel van minstens NEK_MIN_MM (grootste stand eerst), en anders de Good fit met
+# de dikste steel; nooit Tight. Gezien in meetrun 49466828159 (MakeHuman in T-pose, bpy 5.3.0): schouderkogel 5 mm,
+# Good fit alleen met een steel van 2,90 mm (als voor 14 dec), overgeslagen door de oude grens van 3 mm. Place joint
+# zelf houdt de stand van voor 14 dec (e2e toetsen_teksten).
 NEK_EERST = [False]
 # Vorm v0.3 (8 nov, Bram): onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
 # over het hele bereik vrij blijft. De naad tussen deel A en B is een bol om het kogelmidden (straal: grootste
@@ -176,26 +180,24 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
                     m, kleur, wand, uitleg = t, tk, tw, tu
                     break
         if NEK_EERST[0] and kleur == "groen" and 2 * m["nek_r"] < (NEK_MIN_MM - 1e-6) * u:
-            klaar_nek, krap_nek = False, None
+            beste = None  # Good fit met de dikste steel, als geen enkele NEK_MIN_MM haalt
             for hoek in HOEKEN:
-                for dik in VORMEN[1:-1]:
+                for dik in VORMEN:
                     t = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
-                    if 2 * t["nek_r"] < (NEK_MIN_MM - 1e-6) * u:
-                        continue
                     tk, tw, tu = passing.beoordeel(bvh, frame, t, inst.soort, u)
-                    pogingen.append(f"nek-eerst:{hoek}/{dik:.2f}:{tk[0]}{tw:.2f}/n{2 * t['nek_r'] / u:.2f}")
-                    if tk == "groen":
-                        m, kleur, wand, uitleg, klaar_nek = t, tk, tw, tu, True
+                    nek = 2 * t["nek_r"] / u
+                    pogingen.append(f"nek-eerst:{hoek}/{float(dik):.2f}:{tk[0]}{tw:.2f}/n{nek:.2f}")
+                    if tk != "groen":
+                        continue
+                    if nek >= NEK_MIN_MM - 1e-6:
+                        beste = (t, tk, tw, tu)
                         break
-                    if tk == "oranje" and krap_nek is None:
-                        krap_nek = (t, tk, tw, tu)
-                if klaar_nek:
+                    if beste is None or nek > 2 * beste[0]["nek_r"] / u + 1e-6:
+                        beste = (t, tk, tw, tu)
+                if beste is not None and 2 * beste[0]["nek_r"] / u >= NEK_MIN_MM - 1e-6:
                     break
-            if not klaar_nek and krap_nek is not None:
-                # 15 dec (meetrun 49466828159, MakeHuman-schouder in T-pose, kogel 5 mm): alleen Tight haalt 3 mm
-                # (20/0,94: wand 1,23, nek 3,50; Good fit 20/0,85 had nek 2,90 en werd overgeslagen). Dan Tight met
-                # de sterkere steel in plaats van geen gewricht; de kogel blijft even groot.
-                m, kleur, wand, uitleg = krap_nek
+            if beste is not None and beste[0]["nek_r"] > m["nek_r"]:
+                m, kleur, wand, uitleg = beste
         m["pogingen"] = " ".join(pogingen)
         return m, kleur, wand, uitleg
     krap = laatste = dun = None

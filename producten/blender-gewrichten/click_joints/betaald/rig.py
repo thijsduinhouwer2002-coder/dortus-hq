@@ -653,16 +653,17 @@ KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van he
 KOGEL_MIN_DEEL_NEK = 0.35
 
 
-# 14 dec (eerste klantprint in PLA): harde ondergrens van de steel, zie maat.NEK_MIN_MM (3 mm, GOK). Daaronder slaat
+# 14 dec (eerste klantprint in PLA): harde ondergrens van de steel. Sinds 15 dec (hoofdchat) maat.NEK_ONDER_MM (2,5
+# mm, GOK): een Good fit met een steel van 2,5 tot 3 mm gaat voor Tight met een dikkere steel. Daaronder slaat
 # Figure from rig de kogel over met een melding.
-from ..maat import NEK_MIN_MM  # noqa: E402
+from ..maat import NEK_ONDER_MM  # noqa: E402
 
 
 def steel_te_dun(nieuw, u):
-    """True als de steel (nek) van de nieuwe kogel dunner is dan NEK_MIN_MM. Zonder gegevens: False."""
+    """True als de steel (nek) van de nieuwe kogel dunner is dan NEK_ONDER_MM. Zonder gegevens: False."""
     for d in nieuw or []:
         if d.get("cj_deel") == "A" and d.get("cj_soort", "KOGEL") == "KOGEL" and "cj_nek_r" in d:
-            return 2 * float(d["cj_nek_r"]) / u < NEK_MIN_MM - 1e-6
+            return 2 * float(d["cj_nek_r"]) / u < NEK_ONDER_MM - 1e-6
     return False
 
 
@@ -674,7 +675,7 @@ def _log_maat(naam, nieuw, u, fout):
             dia, b = 2 * float(d.get("cj_kogel_r", 0.0)) / u, float(d.get("cj_breedte_mm", -1.0))
             print(f"cj-maat {naam}: kogel {dia:.2f} mm, breedte {b:.2f} mm, verhouding "
                   f"{dia / b if b > 0 else -1:.2f}, auto {d.get('cj_auto_keuze', '?')}, passing "
-                  f"{d.get('cj_passing', d.get('cj_kleur', '?'))}, stand {d.get('cj_hoek', '?')}, nek "
+                  f"{d.get('cj_passing', d.get('cj_kleur', '?'))}, wand {float(d.get('cj_wand_mm', -1)):.2f} mm, stand {d.get('cj_hoek', '?')}, nek "
                   f"{2 * float(d.get('cj_nek_r', 0.0)) / u:.2f} mm, pogingen {d.get('cj_pogingen', '')}, "
                   f"{('overgeslagen: ' + fout) if fout else 'geplaatst'}", flush=True)
             return
@@ -1281,7 +1282,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                     nieuw, eenheid_per_mm(context.scene), KOGEL_MIN_DEEL_NEK if sleutel == "NECK" else None):
                                 fout = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
                             elif ok and soort != "HINGE" and steel_te_dun(nieuw, eenheid_per_mm(context.scene)):
-                                fout = (f"the neck of the ball would be thinner than {NEK_MIN_MM:.0f} mm and could break "
+                                fout = (f"the neck of the ball would be thinner than {NEK_ONDER_MM:.1f} mm and could break "
                                         "when printed, place it by hand")
                             else:
                                 fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
