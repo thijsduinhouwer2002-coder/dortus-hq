@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-22-outreach-ronde22.md: akkoord ja, geen moet-punten; kan 1 tot 5 verwerkt). Niets verstuurd.
+STATUS: GEKEURD, 15 dec VERSTUURD mail 1 en 2 (naar voren gehaald, Thijs: verkopen nu), rest volgens plan (keuring-2026-12-22-outreach-ronde22.md: akkoord ja, geen moet-punten; kan 1 tot 5 verwerkt).
 
 # Click Joints: outreach ronde 22, di 22 en wo 23 dec 2026 (9 makers)
 
