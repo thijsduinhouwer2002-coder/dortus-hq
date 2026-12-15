@@ -23,7 +23,8 @@ BODEM_MM = 1.55  # minimale bodem van deel B naast de klikopening: net boven de 
 # beste_maat neemt per stand eerst dik, dan smal: de nek wordt nooit dunner dan voor 14 dec.
 # Meetrun 14 dec (run 49354715779): dik werd op D en G nergens gekozen, de nek die brak bleef 4,95 mm. Daarom (VORMEN)
 # ook twee tussenvormen (trechter begint op 0,94 en 0,90 keer de kogel): de dikste nek die nog Good fit geeft. Auto
-# kiest de kogel nog steeds met vorm smal (de ruimste wand), dus dezelfde kogel als voor 14 dec.
+# kiest de kogel met de vorm van voor 14 dec (dik="oud"), dus dezelfde kogel als voor 14 dec; de echte vorm kan dan
+# Tight geven (Place joint meldt dat).
 KLIK = 0.98
 OPENING_SMAL = 0.85
 VORMEN = (True, 0.94, 0.90, False)
@@ -186,7 +187,7 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
                     t = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
                     tk, tw, tu = passing.beoordeel(bvh, frame, t, inst.soort, u)
                     nek = 2 * t["nek_r"] / u
-                    pogingen.append(f"nek-eerst:{hoek}/{float(dik):.2f}:{tk[0]}{tw:.2f}/n{nek:.2f}")
+                    pogingen.append(f"nek-eerst:{hoek}/{t['open_r'] / t['r']:.2f}:{tk[0]}{tw:.2f}/n{nek:.2f}")
                     if tk != "groen":
                         continue
                     if nek >= NEK_MIN_MM - 1e-6:
@@ -226,7 +227,9 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
 
 
 def kies_auto(inst, u, bvh, frame, breedte_mm):
-    """Automatische diameter (Daan, tussenreactie 2): de grootste kogel met Good fit (bij welke hoekstand ook).
+    """Automatische diameter (Daan, tussenreactie 2): de grootste kogel met Good fit (bij welke hoekstand ook),
+    gerekend met de vorm van voor 14 dec (dik="oud"). De echte vorm (klikrand KLIK) kan daarna Tight geven; keuze
+    "goed" belooft dus geen Good fit van het geplaatste gewricht (gewricht.py meldt het dan).
 
     Begint bij 0,6 keer de smalste breedte (afgerond op 0,5 mm, de bovengrens) en zakt in stappen van
     0,5 mm tot 2 mm, tot de passing groen is. Lukt groen nergens, dan de grootste met Tight; is ook dat er

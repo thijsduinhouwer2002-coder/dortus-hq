@@ -346,6 +346,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             # Auto vond geen breedte (cursor buiten het figuur of open snede): oude maat blijft, wel melden.
             auto_noot = f" Auto found no width at the cut, kept {inst.kogel_mm:.1f} mm."
         maat, kleur, wand, uitleg = beste_maat(inst, u, bvh, frame)
+        if keuze == "goed" and kleur == "oranje":
+            # Nakeuring 4 (M2): Auto koos de kogel met de vorm van voor 14 dec; met de klikrand kan de wand krap
+            # worden. Dan geen Good fit beloven.
+            auto_noot = " Auto kept the ball size; the wall is tight here."
         stap(2)
         centrum = frame @ Vector((0, 0, maat["midden_z"]))
         # Mixamo-proef 10 dec (punt 2): zeg waar de kogel ligt, de koper verwachtte hem op de cursor. Schoof de cursor
