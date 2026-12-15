@@ -1,0 +1,28 @@
+{
+  "titel": "Click Joints Pro op Gumroad: vierkante thumbnail (profiel, Discover, bibliotheek), droom 'Your avatar. In your hand.' (render) tegen de huidige oranje mannequin-thumbnail, tegen de drie 3D-print-add-ons die op Gumroad Discover bovenaan staan (15 dec)",
+  "rol": "You made an anime avatar in VRoid Studio (or a character in Blender, or a model in a tool like Meshy) and you want a small poseable figure of it to 3D print at home. You browse Blender add-ons on Gumroad Discover and only see the small square thumbnail of each product in the grid. Prices are about $12 to $25. Based on this thumbnail alone, which product would you click and most likely buy first?",
+  "ons": [
+    {
+      "naam": "Nieuw: droom vierkant 'Your avatar. In your hand.', figuur groot op een bureau, label Render, 600x600",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/plaatsrij/2026-12-15-gumroad-thumbnail-profiel/thumbnail-600x600.jpg"
+    },
+    {
+      "naam": "Huidig: oranje vlak, mannequin, 'Turn your rig into a poseable 3D print' (GEZIEN curl duinhouwer8.gumroad.com, 15 dec)",
+      "url": "https://public-files.gumroad.com/vpho9mknzclkjvrzreyru2933k6u"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave, split en cut voor 3D-print ($20, 8 beoordelingen, nr 1 op 'ball joint blender' in Gumroad Discover, GEZIEN 15 dec)",
+      "url": "https://public-files.gumroad.com/0n5agf225mklkftij1et90ma2h7e"
+    },
+    {
+      "naam": "CatPin, splitsen voor 3D-print ($19,50, 89 beoordelingen, nr 1 op 'articulated figure blender', GEZIEN 15 dec)",
+      "url": "https://public-files.gumroad.com/a0wz8ly669d8y8ibl732iqpz2hvz"
+    },
+    {
+      "naam": "SlicerJoint Pro ($20, nr 1 op 'print in place joints blender', GEZIEN 15 dec)",
+      "url": "https://public-files.gumroad.com/z3hj1xqaykq4pq1t387stxix2p2w"
+    }
+  ]
+}
