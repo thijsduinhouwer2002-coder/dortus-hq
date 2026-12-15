@@ -24,8 +24,11 @@ Some very thin loose bits of hair and clothing were left out because they are to
 
 Print the fit test first
 ------------------------
-fit_test/ has five ball joints and five hinges, each with its clearance in mm on top (0.10 to 0.30).
-Print them with the same printer and settings as the figure. The figure uses 0.20 mm.
+fit_test/ has five ball joints and five hinges, each with its clearance in mm on top (0.10 to 0.30),
+and three ball joints with a different socket opening (96%, 98% and 100% of the ball, on top).
+Print them with the same printer and settings as the figure. The figure uses 0.20 mm and 98%.
+Too tight to push in? Use the opening that fits on your strip: in Click Joints Pro that is the
+Opening slider under Joint (or reply to our email and we'll make the kit again with that opening).
 If 0.20 is too tight or too loose on your printer, reply to our email and we'll make the kit again
 with the clearance that works for you.
 
@@ -34,8 +37,8 @@ Putting it together
 Look at exploded.jpg first: it shows where every part goes.
 Ball joints: neck, left shoulder, right shoulder.
   One part has a ball on a short neck, the other has a round socket.
-  The opening of the socket is a little narrower than the ball (0.85 times the ball), so it takes
-  firm, even pressure to push the ball past the rim. That narrow rim is what keeps the ball in.
+  The opening of the socket is a little narrower than the ball (98% of the ball), so it takes
+  some even pressure to push the ball past the rim. That narrow rim is what keeps the ball in.
   Line the ball up straight with the opening and press; don't twist it in at an angle.
 Hinges: left elbow, right elbow, left knee, right knee, left hip, right hip.
   One part has a flat tongue with a rounded end and a small bump on each side; the other part
@@ -61,7 +64,7 @@ parts/ (10 files): one STL per part of the figure:
   Body_right_thigh.stl
   Body_right_upper_arm.stl
   Body_torso.stl
-fit_test/ (20 files)
+fit_test/ (26 files)
 exploded.jpg: the figure pulled apart, so you see every part before you print.
 
 We don't print or ship anything, and we can't promise how a part prints on your printer.
