@@ -778,3 +778,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 15 dec 13:51 hoofdchat: outreach ronde 21 mail 10 VERSTUURD (Team Reptile, collab-adres, gekeurde tekst letterlijk, Gmail 'Bericht gestuurd'). Ronde 21 di 15 dec: 4 van 5 weg (mail 7 reCAPTCHA).
 - 15 dec 14:12 hoofdchat: outreach ronde 22 mail 1 VERSTUURD (Amicus Dolls, info-adres, gekeurde tekst letterlijk, Gmail 'Bericht gestuurd'); naar voren gehaald van 22 dec (Thijs 15 dec: verkopen nu). Telling vandaag: ronde 21 vier, dit vijf.
 - 15 dec 14:33 hoofdchat: outreach ronde 22 mail 2 VERSTUURD (Mothiwumpus / Dandelion Bloom, aan Fee, contactadres, gekeurde tekst letterlijk, Gmail 'Bericht gestuurd'); naar voren gehaald van 22 dec. Telling vandaag: 6.
+- 15 dec 15:08 hoofdchat: update-mail aan Jim VERSTUURD (draad 'Your character IP as a poseable figure?', gekeurde tekst letterlijk, link nieuwe kit D printkit-d-30cm, Gmail 'Bericht gestuurd').
