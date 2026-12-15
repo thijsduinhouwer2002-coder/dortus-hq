@@ -1,4 +1,4 @@
-STATUS: VOOR THIJS (hij kijkt eerst; niets plannen in Metricool)
+STATUS: GEPLAND als YouTube Short wo 16 dec 16:00 NL (beste uur volgens Metricool), Metricool 469857353, versie 2 (informatief-1b.mp4, media https://dortus.com/click-joints/media/clips/informatief-1b-ball-joint-gap.mp4), AI-content ja, niet voor kinderen, alleen YouTube. Goedgekeurd door Thijs 15 dec ("prima zo, we kijken wel wat hij doet").
 
 ## Versie 2 (15 dec 18:19): precies volgens het BlenderVitals-voorbeeld
 - Bestand: `commercie/filmpjes/informatief-1b/informatief-1b.mp4` (1080x1920, 30 bps, 22,2 s, H.264 + AAC, loudnorm -14 LUFS). Contactblad: `informatief-1b/contactblad.jpg` (één beeld per seconde, leg naast `voorbeeld-blendervitals/elke-seconde.jpg`).

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-roep-20261215T173502",
+   "namespace": "dortus",
+   "value": "Short via Metricool: mp4 eerst in dortus-site click-joints/media/clips pushen en wachten tot Pages 200 geeft (±40 s); Python op Windows schrijft CRLF, altijd newline='' of >> gebruiken",
+   "tags": [
+    "roep"
+   ],
+   "createdAt": 1797356102715,
+   "updatedAt": 1797356102715
+  }
+ ]
+}
