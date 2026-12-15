@@ -129,3 +129,54 @@ vóór uitbrengen van gratis of Pro:
 4. Stap 25 (beeldvergelijking): verschillen alleen op plaatjes met een kogel van meer dan ±8 mm in een breed lid (kraag); bekijk die
    plaatjes zelf met Read.
 Is één hiervan rood door de kraag, dan GEKEURD terug naar de vorige stand en de bouwer repareert; dan opnieuw nakeuren.
+
+---
+
+# Merge main 15 dec (bouwer, 15 dec 2026 12:30)
+Merge-commit 73b312f2ee: origin/main (1af97f1bd5, kogelfix gratis 0.1.13 en Pro 1.2.28: klikrand 0,98, schuif Opening,
+NEK_EERST en NEK_ONDER_MM 2,5 voor Figure from rig, kies_auto met de vorm van voor 14 dec, tweede snede met rechte steel weg)
+in deze tak (9815f45c27). Merge, geen rebase.
+
+## Conflicten en oplossing
+- `click_joints/maat.py`, `beste_maat`: kraag-blok (tak) en NEK_EERST-blok (main) allebei gehouden, na elkaar: eerst de
+  dikste Good fit met kraag, dan (alleen in Figure from rig) NEK_EERST als de steel nog onder 3 mm zit. Met NEK_EERST kan
+  dan een maat zonder kraag (bolnaad) met een dikkere steel gekozen worden; bij Place joint niet.
+- `architectuur.md`: alinea "nek sterker" in de versie van main, daarna de kraag-alinea van de tak, plus één zin over het
+  samengaan (kan-punt keurder).
+- `berichten/hoofdchat.md`: beide regels gehouden.
+- Automatisch samengevoegd zonder conflict: gewricht.py, eigenschappen.py, betaald/rig.py, e2e/toets_zips.py en de rest.
+
+## Toetsen lokaal (GEZIEN, Windows, zips uit deze stand, Pro als 1.2.28)
+- toetsen_een_lid: gratis 4.2.23, Pro 4.2.23 en Pro 5.3.0 "[cj-lid] KLAAR 0 FOUT" (kogel: volume A+B 54569 bij figuur 55282).
+- toetsen_tenen (Human Base Meshes v1.4.1): Pro 4.2.23 en 5.3.0 "[cj-tenen] KLAAR 0 FOUT".
+- test_achtergrond (met toetsen_kraag en toets_opening): gratis en Pro op 4.2.23 en 5.3.0 "klaar, fouten: []". Lokaal
+  zonder toetsen_teksten: die gebruikt `ctypes.CDLL(None)` en dat werkt niet op Windows (de volledige run stopte daar met
+  een uitzondering; mijn lokale kopie wijkt op 2 regels af, de toets zelf is niet aangepast). Onder meer: "kraag rond 24 mm:
+  opening 0.980 x kogel, tussen 0,97 en 0,995", "kraag platte nek 16 x 32 mm: kegel A 22.75 + kegel B 0.75", "rand van
+  deel A gemeten 1.57 mm", "vrije steel 3.20 mm", "arm 0.1: steel niet dunner dan voor 14 dec (3.35 mm, was 2.93 mm)",
+  "afstand: gewricht in de spleet van een kraag heet te dicht".
+- test_betaald 4.2.23: "klaar: 3 FOUT": tijdsgrens beweegproef 10.794 s tegen 10 s (drie Blenders tegelijk op de machine)
+  en twee keer dezelfde `ctypes.CDLL(None)`-fout (toetsen_scharnier, toetsen_scharnier_afstand). Geen van de drie komt
+  aantoonbaar van de merge; CI op Linux moet het bevestigen.
+- toets_zips: alleen de bekende GEKEURD-fout (eigenschappen, gewricht, maat, paneel, vormen) en de Pro-versie (ik zette
+  1.2.28 in de zip, de toets verwacht PRO_VERSIE). toets_namen: 114 namen, 0 FOUT.
+
+## Opnieuw bekijken
+`click_joints/maat.py` (beste_maat) en `architectuur.md` (r20 en r21). GEKEURD moet voor eigenschappen.py, gewricht.py,
+maat.py, paneel.py en vormen.py naar de stand van deze merge (niet meer 94488b0a); daarna e2e met de voorwaarden hierboven.
+
+# Keuring merge main in kraag-naad, 15 dec 2026, aparte keurder
+Wat ik keurde: merge-commit 73b312f2ee (ouders 9815f45c27 kraag, 1af97f1bd5 main), click_joints, architectuur.md,
+hoofdchat.md, en de lokale logs. Akkoord: **ja** (geen moet-punten, mits CI op Linux groen is).
+- Niets van een van beide kanten verloren: de +/- regels van merge-base..kraag zijn gelijk aan main..merge, en andersom
+  (gesorteerd vergeleken, click_joints). Feit, hoog.
+- Kogelfix helemaal aanwezig (KLIK 0,98, NEK_ONDER_MM, NEK_EERST in try/finally in rig.py, _log_maat, Auto-tekst bij Tight,
+  steel_recht weg, schuif Opening, manifest 0.1.13). Kraag helemaal aanwezig (zet_kraag, kraag_rand, kraag_profielen,
+  spleet_afstand, te_dicht, betaald/afstand.py, schuif kraag). Feit, hoog.
+- Oplossing in beste_maat klopt; kies_auto ("oud") en de eerste ronde raken geen van beide blokken. Feit, hoog.
+- Met NEK_EERST (alleen Figure from rig) kan een maat zonder kraag gekozen worden: niet erg (geteste bolnaad, dikkere steel,
+  wel langere vrije steel). Vermoeden, midden.
+- Toetsuitslagen GEZIEN zoals hierboven; test_betaald-fouten komen van Windows en drukte, niet van de merge.
+- Regels: geen toets aangepast, geen conflictmarkeringen, geen persoonsgegevens. maat.py 438 regels (tak al 402).
+Kan: maat.py splitsen (kraag.py); tijdsgrens 10 s van test_betaald in CI in de gaten houden (twee blokken samen hooguit
+24 extra snedes per kogel); in cj_pogingen laten zien of een poging een kraag had.
