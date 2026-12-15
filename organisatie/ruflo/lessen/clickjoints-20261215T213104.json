@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261215T213104",
+   "namespace": "dortus",
+   "value": "VRoid ruw gezicht komt door oogvlies vlak op gezicht in een voxelgrid, niet door voxelgrootte; dik klein eiland apart remeshen plus lijm 1,5 voxel naar binnen en Manifold-union haalt ringen weg. Haar en strik apart remeshen maakt het slechter.",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797370264485,
+   "updatedAt": 1797370264485
+  }
+ ]
+}
