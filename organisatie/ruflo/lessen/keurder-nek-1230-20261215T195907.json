@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-nek-1230-20261215T195907",
+   "namespace": "dortus",
+   "value": "Nek-fix 1.2.30: extra plek alleen na eigen weigeringen (fout/blocked) en verder-meldingen; bij niet-verder breekt de lus ervoor. Plekken worden vooraf berekend, kost elke nek een BVH. Keur cijfers in de DIAG-regels (o, as, kortst) naast de toets.",
+   "tags": [
+    "keurder-nek-1230"
+   ],
+   "createdAt": 1797364747719,
+   "updatedAt": 1797364747719
+  }
+ ]
+}
