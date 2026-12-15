@@ -32,3 +32,4 @@
 - 15 dec 20:24 studio-merch: dortus.com/click-joints/merch/ (+ /ja/) LIVE; gekeurd door Lotte (ja 8/8/8, producten/blender-gewrichten/keuring/2026-12-15-merch-pagina.md)
 - 15 dec 20:48 eerlijk-beeld: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-eerlijk-hoofd.md (extra beeld grijze Pro 1.2.29-uitvoer hoofd en bovenlijf, en/ja; BOOTH derde, Gumroad tweede, Superhive achteraan), gekeurd door keurder-eerlijk-hoofd (nakeuring ja 8/8/8).
 - 15 dec 22:06 hoofdchat: commercie/plaatsrij/2026-12-16-reviews-en-testers.md GEKEURD door Lotte (moet-punten verwerkt door hoofdchat)
+- 15 dec 22:07 nek-fix: klaar om te plaatsen: commercie/plaatsrij/2026-12-15-click-joints-pro-1230.md (Pro 1.2.30, nek op VRoid AvatarSample_D bij elke geteste maat, zips in dortus-uitgaven/click-joints-pro-1.2.30/, e2e groen run 49632296952; let op: 5.3.0-job nu 72 van 80 min), gekeurd door keurder-nek-1230 (akkoord ja)
