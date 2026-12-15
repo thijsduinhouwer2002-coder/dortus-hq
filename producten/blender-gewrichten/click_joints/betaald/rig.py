@@ -674,7 +674,9 @@ def _log_maat(naam, nieuw, u, fout):
             dia, b = 2 * float(d.get("cj_kogel_r", 0.0)) / u, float(d.get("cj_breedte_mm", -1.0))
             print(f"cj-maat {naam}: kogel {dia:.2f} mm, breedte {b:.2f} mm, verhouding "
                   f"{dia / b if b > 0 else -1:.2f}, auto {d.get('cj_auto_keuze', '?')}, passing "
-                  f"{d.get('cj_passing', d.get('cj_kleur', '?'))}, {'overgeslagen' if fout else 'geplaatst'}", flush=True)
+                  f"{d.get('cj_passing', d.get('cj_kleur', '?'))}, stand {d.get('cj_hoek', '?')}, nek "
+                  f"{2 * float(d.get('cj_nek_r', 0.0)) / u:.2f} mm, pogingen {d.get('cj_pogingen', '')}, "
+                  f"{('overgeslagen: ' + fout) if fout else 'geplaatst'}", flush=True)
             return
 
 
