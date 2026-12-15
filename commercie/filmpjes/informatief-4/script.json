@@ -1,126 +1,66 @@
 {
-  "titel": "How thick the wall around a printed ball joint must be",
-  "onderwerp": "wanddikte rond de kom van een kogelgewricht",
-  "waarom_dit_onderwerp": "Afgekeken 15 dec 2026 ±16:10 UTC met yt-dlp (GEZIEN, ytsearch30): 'How to Design a Print with Perfect Tolerance EVERY Time' (Slant 3D) 1.037.860 views, 'Why your 3d printed stuff doesn't fit together' (Lost In Tech) 1.105.443, '10 Secret 3D Printing Tricks Only Experts Know' (3D Printer Academy) 1.127.804. Ontwerpregels met één getal trekken veel; over de wand rond een kom is geen Short te vinden (zoektocht 'wall thickness 3d print ball joint' en '... minimum shorts': beste korte video 3.663 views).",
-  "stem": {
-    "bron": "Kokoro-82M v1.0",
-    "stemnaam": "af_heart",
-    "snelheid": 1.06
+ "titel": "How thick the wall around a printed ball joint should be (0.8 vs 1.5 mm)",
+ "versie": "2: Blender-viewport met toetsen, zoals informatief-1b (15 dec)",
+ "zinnen": [
+  {
+   "tekst": "Don't leave the wall around a ball joint this thin.",
+   "toetsen": [
+    [
+     0,
+     [
+      "Alt",
+      "Z"
+     ]
+    ]
+   ]
   },
-  "lengte_doel_s": "38 tot 41 (125 woorden uitgesproken)",
-  "zinnen": [
-    {
-      "tekst": "Don't ever leave the wall around a ball joint this thin.",
-      "shot": "fout",
-      "in_beeld": "DON'T EVER (geel)"
-    },
-    {
-      "tekst": "Design guides put the thinnest printable wall at 0.8 mm.",
-      "uitspraak": "Design guides put the thinnest printable wall at point eight millimeters.",
-      "shot": "grens",
-      "in_beeld": "0.8 mm"
-    },
-    {
-      "tekst": "With a 0.4 mm nozzle, that's about two lines of plastic.",
-      "uitspraak": "With a point four millimeter nozzle, that's about two lines of plastic.",
-      "shot": "twee_lijnen",
-      "in_beeld": "2 lines"
-    },
-    {
-      "tekst": "And this wall has to stretch to let the ball in.",
-      "shot": "rekken"
-    },
-    {
-      "tekst": "So aim for 1.5 mm or more, all the way round.",
-      "uitspraak": "So aim for one point five millimeters or more, all the way round.",
-      "shot": "doel",
-      "in_beeld": "1.5 mm"
-    },
-    {
-      "tekst": "The thin spot hides where the limb gets narrow: wrists, ankles, the neck.",
-      "shot": "smal"
-    },
-    {
-      "tekst": "Cut the part in half with a boolean, and measure the thinnest point.",
-      "shot": "doorsnede"
-    },
-    {
-      "tekst": "And keep the socket wrapped past the middle of the ball, like your hip does.",
-      "shot": "evenaar"
-    },
-    {
-      "tekst": "No room for both? Make the ball smaller, never the wall thinner.",
-      "shot": "kleiner"
-    },
-    {
-      "tekst": "Thick enough all round, and the socket has room to hold the ball.",
-      "shot": "klaar"
-    }
-  ],
-  "shots": {
-    "fout": {
-      "wat": "doorsnede van een pols met kogel en kom, wand op het dunste punt rood (0,6 mm), camera schuift in 1,5 s naar die plek",
-      "bron": "nieuw te renderen met het recept van informatief-1/beelden.py (doorsnede kogel en kom, Workbench); onderarm uit AvatarSample_D (CC0)",
-      "label": "Render"
-    },
-    "grens": {
-      "wat": "liniaal in beeld, wand groeit van 0,4 naar 0,8 mm, rode lijn bij 0,8",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "twee_lijnen": {
-      "wat": "zelfde wand in dwarsdoorsnede als twee ronde lijnen plastic van 0,4 mm naast elkaar",
-      "bron": "nieuw (twee buisjes)",
-      "label": "Render"
-    },
-    "rekken": {
-      "wat": "kogel schuift in de kom, de rand buigt even uit (overdreven, 1 s) en veert terug",
-      "bron": "nieuw (animatie met shape key)",
-      "label": "Render"
-    },
-    "doel": {
-      "wat": "wand groeit naar 1,5 mm en wordt groen, maat in beeld",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "smal": {
-      "wat": "drie snelle zooms (elk 0,8 s): pols, enkel, nek; elke keer licht de dunste plek rood op",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "doorsnede": {
-      "wat": "echte Blender: een doos met Boolean Difference snijdt de onderarm half weg, de maat verschijnt; toetsicoon voor Boolean",
-      "bron": "nieuwe schermopname van Blender zonder add-ons (factory startup); alleen viewport en de modifier-kaart van Blender zelf",
-      "label": "geen (schermopname)"
-    },
-    "evenaar": {
-      "wat": "doorsnede met een stippellijn over het midden van de kogel; de kom loopt er net voorbij",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "kleiner": {
-      "wat": "kogel krimpt van 10 naar 8 mm, wand wordt van rood groen",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "klaar": {
-      "wat": "pols in doorsnede, alles groen, kogel draait rustig in de kom; 1 s stil",
-      "bron": "nieuw",
-      "label": "Render"
-    }
+  {
+   "tekst": "The ball is 10 mm, the cube 11.6: 0.8 mm of wall.",
+   "toetsen": [],
+   "uitspraak": "The ball is ten millimeters, the cube eleven point six: point eight millimeters of wall."
   },
-  "niet_zeggen": [
-    "geen merknaam of productnaam",
-    "niet 'clicks' of 'snaps' over een eigen ontwerp",
-    "niet beweren dat 1,5 mm getest is op een print: zeg 'aim for'",
-    "niet dat het breekt onder 1,5 mm (geen bron)"
-  ],
-  "bronnen": {
-    "0,8 mm is ongeveer twee lijnen van een 0,4 mm-spuitmond": "rekensom (0,8 / 0,4 = 2); 'about' omdat de lijnbreedte in de slicer vaak iets breder is dan de spuitmond",
-    "de rand rekt op bij het inbrengen van de kogel": "GEZIEN, producten/blender-gewrichten/click_joints/maat.py (commentaar bij NEK_MIN_MM: 'de klikrand rekt op bij het inklikken')",
-    "1,5 mm als doel (onder 1,5 krap, onder 0,8 te dun)": "GEZIEN, eigen grenzen in producten/blender-gewrichten/click_joints/passing.py (GRENS_ORANJE_MM 1.5, GRENS_ROOD_MM 0.8). Eigen ontwerpregel, niet door een print bewezen: daarom 'aim for'",
-    "de kom moet voorbij de evenaar van de kogel reiken, zoals de heup": "DERDEN, https://en.wikipedia.org/wiki/Ball-and-socket_joint ('An enarthrosis is a special kind of spheroidal joint in which the socket covers the sphere beyond its equator ... hip')",
-    "liever een kleinere kogel dan een dunnere wand": "GEZIEN, eigen werkwijze: producten/blender-gewrichten/KAART.md (#953 stap 2 en #1137: kleinere schouderkogel als er geen ruimte is)",
-    "dunste printbare wand 0,8 mm": "DERDEN, Protolabs Network (Hubs), https://www.hubs.com/knowledge-base/key-design-considerations-3d-printing/ (curl 15 dec 2026: 'All 3D printers can successfully print components with wall thicknesses greater than 0.8 mm')"
+  {
+   "tekst": "Design guides call that the thinnest printable wall.",
+   "toetsen": []
+  },
+  {
+   "tekst": "Aim for 1.5 or more.",
+   "toetsen": [],
+   "uitspraak": "Aim for one point five or more."
+  },
+  {
+   "tekst": "No room? Make the ball smaller, never the wall thinner.",
+   "toetsen": []
+  },
+  {
+   "tekst": "S, 0.8: an 8 mm ball, and 1.8 of wall.",
+   "toetsen": [
+    [
+     0,
+     [
+      "S"
+     ]
+    ]
+   ],
+   "uitspraak": "S, point eight: an eight millimeter ball, and one point eight of wall."
+  },
+  {
+   "tekst": "Enjoy.",
+   "toetsen": []
   }
+ ],
+ "bronnen": {
+  "dunste printbare wand 0,8 mm": "DERDEN, Protolabs Network (Hubs), https://www.hubs.com/knowledge-base/key-design-considerations-3d-printing/ ('All 3D printers can successfully print components with wall thicknesses greater than 0.8 mm')",
+  "1,5 mm als doel": "GEZIEN, eigen grens in producten/blender-gewrichten/click_joints/passing.py (GRENS_ORANJE_MM 1.5, GRENS_ROOD_MM 0.8). Eigen ontwerpregel, niet door een print bewezen: daarom 'aim for'",
+  "liever een kleinere kogel dan een dunnere wand": "GEZIEN, eigen werkwijze: producten/blender-gewrichten/KAART.md (#953 stap 2 en #1137)",
+  "wand: (11,6 - 10) / 2 = 0,8 mm; (11,6 - 8) / 2 = 1,8 mm": "rekensom, maten in het N-paneel van Blender in beeld"
+ },
+ "toetsen_uitleg": "[woordindex in de zin, toetsen]: toetsknoppen komen op dat woord en blijven tot de volgende zin",
+ "niet_zeggen": [
+  "geen merknaam of productnaam",
+  "niet 'clicks' of 'snaps' over een eigen ontwerp",
+  "niet beweren dat 1,5 mm getest is op een print: zeg 'aim for'",
+  "niet dat het breekt onder 1,5 mm (geen bron)"
+ ],
+ "waarom_dit_onderwerp": "Afgekeken 15 dec 2026 ±16:10 UTC met yt-dlp (GEZIEN, ytsearch30): 'How to Design a Print with Perfect Tolerance EVERY Time' (Slant 3D) 1.037.860 views, 'Why your 3d printed stuff doesn't fit together' (Lost In Tech) 1.105.443, '10 Secret 3D Printing Tricks Only Experts Know' (3D Printer Academy) 1.127.804. Ontwerpregels met één getal trekken veel; over de wand rond een kom is geen Short te vinden (zoektocht 'wall thickness 3d print ball joint' en '... minimum shorts': beste korte video 3.663 views)."
 }

@@ -1,0 +1,355 @@
+{
+ "duur": 21.56,
+ "zinnen": [
+  {
+   "van": 0.0,
+   "tekst": "Is your model watertight? Tab into Edit Mode.",
+   "toetsen": [
+    [
+     4,
+     [
+      "Tab"
+     ]
+    ]
+   ],
+   "tot": 2.92
+  },
+  {
+   "van": 2.92,
+   "tekst": "Select, All by Trait, Non Manifold.",
+   "toetsen": [
+    [
+     0,
+     [
+      "muis"
+     ]
+    ]
+   ],
+   "tot": 5.28
+  },
+  {
+   "van": 5.28,
+   "tekst": "Every orange edge is a hole.",
+   "toetsen": [],
+   "tot": 7.2
+  },
+  {
+   "van": 7.2,
+   "tekst": "A printer needs closed shells.",
+   "toetsen": [],
+   "tot": 9.28
+  },
+  {
+   "van": 9.28,
+   "tekst": "Add a Remesh, voxel size 0.5 mm.",
+   "toetsen": [
+    [
+     0,
+     [
+      "muis"
+     ]
+    ]
+   ],
+   "tot": 12.48
+  },
+  {
+   "van": 12.48,
+   "tekst": "This head is 150 mm wide, so that's 300 voxels.",
+   "toetsen": [],
+   "tot": 16.76
+  },
+  {
+   "van": 16.76,
+   "tekst": "Ctrl A to apply. Check again: nothing lights up.",
+   "toetsen": [
+    [
+     0,
+     [
+      "Ctrl",
+      "A"
+     ]
+    ],
+    [
+     4,
+     [
+      "muis"
+     ]
+    ]
+   ],
+   "tot": 19.9
+  },
+  {
+   "van": 19.9,
+   "tekst": "Watertight. Enjoy.",
+   "toetsen": [],
+   "tot": 21.56
+  }
+ ],
+ "woorden": [
+  {
+   "w": "Is",
+   "t": 0.0,
+   "zin": 0
+  },
+  {
+   "w": "your",
+   "t": 0.18,
+   "zin": 0
+  },
+  {
+   "w": "model",
+   "t": 0.34,
+   "zin": 0
+  },
+  {
+   "w": "watertight?",
+   "t": 0.68,
+   "zin": 0
+  },
+  {
+   "w": "Tab",
+   "t": 1.78,
+   "zin": 0
+  },
+  {
+   "w": "into",
+   "t": 1.8,
+   "zin": 0
+  },
+  {
+   "w": "Edit",
+   "t": 2.06,
+   "zin": 0
+  },
+  {
+   "w": "Mode.",
+   "t": 2.3,
+   "zin": 0
+  },
+  {
+   "w": "Select,",
+   "t": 2.92,
+   "zin": 1
+  },
+  {
+   "w": "All",
+   "t": 3.12,
+   "zin": 1
+  },
+  {
+   "w": "by",
+   "t": 3.52,
+   "zin": 1
+  },
+  {
+   "w": "Trait,",
+   "t": 3.7,
+   "zin": 1
+  },
+  {
+   "w": "Non",
+   "t": 4.32,
+   "zin": 1
+  },
+  {
+   "w": "Manifold.",
+   "t": 4.5,
+   "zin": 1
+  },
+  {
+   "w": "Every",
+   "t": 5.28,
+   "zin": 2
+  },
+  {
+   "w": "orange",
+   "t": 5.52,
+   "zin": 2
+  },
+  {
+   "w": "edge",
+   "t": 5.88,
+   "zin": 2
+  },
+  {
+   "w": "is",
+   "t": 6.2,
+   "zin": 2
+  },
+  {
+   "w": "a",
+   "t": 6.42,
+   "zin": 2
+  },
+  {
+   "w": "hole.",
+   "t": 6.56,
+   "zin": 2
+  },
+  {
+   "w": "A",
+   "t": 7.2,
+   "zin": 3
+  },
+  {
+   "w": "printer",
+   "t": 7.32,
+   "zin": 3
+  },
+  {
+   "w": "needs",
+   "t": 7.56,
+   "zin": 3
+  },
+  {
+   "w": "closed",
+   "t": 7.9,
+   "zin": 3
+  },
+  {
+   "w": "shells.",
+   "t": 8.34,
+   "zin": 3
+  },
+  {
+   "w": "Add",
+   "t": 9.28,
+   "zin": 4
+  },
+  {
+   "w": "a",
+   "t": 9.42,
+   "zin": 4
+  },
+  {
+   "w": "Remesh,",
+   "t": 9.52,
+   "zin": 4
+  },
+  {
+   "w": "voxel",
+   "t": 10.36,
+   "zin": 4
+  },
+  {
+   "w": "size",
+   "t": 10.56,
+   "zin": 4
+  },
+  {
+   "w": "0.5",
+   "t": 10.82,
+   "zin": 4
+  },
+  {
+   "w": "mm.",
+   "t": 11.54,
+   "zin": 4
+  },
+  {
+   "w": "This",
+   "t": 12.48,
+   "zin": 5
+  },
+  {
+   "w": "head",
+   "t": 12.64,
+   "zin": 5
+  },
+  {
+   "w": "is",
+   "t": 12.86,
+   "zin": 5
+  },
+  {
+   "w": "150",
+   "t": 13.02,
+   "zin": 5
+  },
+  {
+   "w": "mm",
+   "t": 13.64,
+   "zin": 5
+  },
+  {
+   "w": "wide,",
+   "t": 14.18,
+   "zin": 5
+  },
+  {
+   "w": "so",
+   "t": 15.0,
+   "zin": 5
+  },
+  {
+   "w": "that's",
+   "t": 15.02,
+   "zin": 5
+  },
+  {
+   "w": "300",
+   "t": 15.3,
+   "zin": 5
+  },
+  {
+   "w": "voxels.",
+   "t": 15.8,
+   "zin": 5
+  },
+  {
+   "w": "Ctrl",
+   "t": 16.76,
+   "zin": 6
+  },
+  {
+   "w": "A",
+   "t": 16.86,
+   "zin": 6
+  },
+  {
+   "w": "to",
+   "t": 17.14,
+   "zin": 6
+  },
+  {
+   "w": "apply.",
+   "t": 17.32,
+   "zin": 6
+  },
+  {
+   "w": "Check",
+   "t": 17.96,
+   "zin": 6
+  },
+  {
+   "w": "again:",
+   "t": 18.08,
+   "zin": 6
+  },
+  {
+   "w": "nothing",
+   "t": 18.88,
+   "zin": 6
+  },
+  {
+   "w": "lights",
+   "t": 19.02,
+   "zin": 6
+  },
+  {
+   "w": "up.",
+   "t": 19.32,
+   "zin": 6
+  },
+  {
+   "w": "Watertight.",
+   "t": 19.9,
+   "zin": 7
+  },
+  {
+   "w": "Enjoy.",
+   "t": 20.86,
+   "zin": 7
+  }
+ ]
+}

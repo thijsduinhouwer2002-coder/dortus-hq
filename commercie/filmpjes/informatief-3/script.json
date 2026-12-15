@@ -1,137 +1,84 @@
 {
-  "titel": "Ball joint or hinge? Where each one goes on a printed figure",
-  "onderwerp": "scharnier versus kogel: knie en elleboog krijgen een scharnier, schouder en heup een kogel",
-  "waarom_dit_onderwerp": "Afgekeken 15 dec 2026 ±16:10 UTC met yt-dlp (GEZIEN, ytsearch30): 'Learn 15 Print-in-Place Mechanisms in 15 Minutes' (Slant 3D) 532.859 views, 'Fusion Print-in-Place Hinge Tutorial' (What Make Art) 340.165, 'Design 3D Printable Hinges' (Product Design Online) 389.751, 'I 3D Printed a Dummy 13 at 800% scale' (Brandon Tucker 3D) 1.221.740, 'Amazing Articulated 3D Prints' (Triton Print 3D) 1.804.017. Gelede figuren en scharnieren trekken veel; de keuze per gewricht legt niemand kort uit.",
-  "stem": {
-    "bron": "Kokoro-82M v1.0",
-    "stemnaam": "af_heart",
-    "snelheid": 1.06
+ "titel": "Ball joint or hinge? Lock a knee to 0 to 135 degrees in Blender",
+ "versie": "2: Blender-viewport met toetsen, zoals informatief-1b (15 dec)",
+ "zinnen": [
+  {
+   "tekst": "Don't put a ball joint in a knee.",
+   "toetsen": []
   },
-  "lengte_doel_s": "39 tot 42 (131 woorden uitgesproken)",
-  "zinnen": [
-    {
-      "tekst": "Don't ever put a ball joint in a knee like this.",
-      "shot": "fout",
-      "in_beeld": "DON'T EVER (geel)"
-    },
-    {
-      "tekst": "A ball turns every way, so the lower leg can swing out sideways.",
-      "shot": "zwaai_opzij"
-    },
-    {
-      "tekst": "Your own knee doesn't. It's a hinge: it folds in one plane.",
-      "shot": "een_vlak",
-      "in_beeld": "1 plane"
-    },
-    {
-      "tekst": "So is your elbow.",
-      "shot": "elleboog"
-    },
-    {
-      "tekst": "Shoulders and hips are the real ball and socket joints.",
-      "shot": "kogels"
-    },
-    {
-      "tekst": "So: balls where a limb swings in every direction, hinges where it only folds.",
-      "shot": "kaart",
-      "in_beeld": "BALL / HINGE"
-    },
-    {
-      "tekst": "How far should a hinge bend? A real elbow stops at about 145 degrees.",
-      "uitspraak": "How far should a hinge bend? A real elbow stops at about one hundred forty five degrees.",
-      "shot": "boog_elleboog",
-      "in_beeld": "145°"
-    },
-    {
-      "tekst": "A knee, somewhere between 120 and 150.",
-      "uitspraak": "A knee, somewhere between one hundred twenty and one hundred fifty.",
-      "shot": "boog_knie",
-      "in_beeld": "120–150°"
-    },
-    {
-      "tekst": "So model a hard stop at around 135. It fits both.",
-      "uitspraak": "So model a hard stop at around one thirty five. It fits both.",
-      "shot": "stop",
-      "in_beeld": "135°"
-    },
-    {
-      "tekst": "And a stop at zero, so the knee can't bend backwards.",
-      "shot": "nul"
-    },
-    {
-      "tekst": "Ball where it swings, hinge where it folds, and your figure bends like a person.",
-      "shot": "klaar"
-    }
-  ],
-  "shots": {
-    "fout": {
-      "wat": "doorsnede van een been van AvatarSample_D met een kogel in de knie, grijs Workbench; het onderbeen zwaait in 1,5 s 30 graden opzij (fout, rode boog)",
-      "bron": "nieuw te renderen met het recept van informatief-1/beelden.py; been uit AvatarSample_D (CC0)",
-      "label": "Render"
-    },
-    "zwaai_opzij": {
-      "wat": "zelfde been van voren, de voet draait rond in een kegel; spoor van de voet als rode cirkel",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "een_vlak": {
-      "wat": "been met een scharnier in de knie, buigt in één plat vlak (blauw doorzichtig vlak door het been)",
-      "bron": "nieuw; 932-kit-beeld alleen als referentie, niet in de video (keuring MA.1)",
-      "label": "Render"
-    },
-    "elleboog": {
-      "wat": "arm buigt in de elleboog, hetzelfde blauwe vlak",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "kogels": {
-      "wat": "schouder en heup met een kogel, de arm draait een rondje",
-      "bron": "nieuw; 932-kit-beeld alleen als referentie, niet in de video (keuring MA.1)",
-      "label": "Render"
-    },
-    "kaart": {
-      "wat": "hele figuur in grijs, gewrichten verschijnen één voor één met een label BALL (schouders, heupen) of HINGE (ellebogen, knieën), elk 0,5 s",
-      "bron": "nieuw (labels in de montage)",
-      "label": "Render"
-    },
-    "boog_elleboog": {
-      "wat": "arm buigt van 0 naar 145 graden, gradenboog met getal dat meetelt",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "boog_knie": {
-      "wat": "been buigt, boog kleurt van 120 tot 150 als band",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "stop": {
-      "wat": "doorsnede van het scharnier: het stopvlak dat bij 135 graden tegen elkaar komt, oplichten op het moment van raken",
-      "bron": "nieuw (knie-render-blad.png niet gebruiken, toont 115°)",
-      "label": "Render"
-    },
-    "nul": {
-      "wat": "been strekt tot recht, tweede stopvlak raakt bij 0, been staat",
-      "bron": "nieuw",
-      "label": "Render"
-    },
-    "klaar": {
-      "wat": "hele figuur in een loophouding: knie gebogen, arm gebogen, schouder opzij; 1 s stil",
-      "bron": "nieuw (AvatarSample_D in pose, grijs, zonder gekleurde delen)",
-      "label": "Render"
-    }
+  {
+   "tekst": "A ball turns every way, so the shin swings out sideways.",
+   "toetsen": [
+    [
+     0,
+     [
+      "R",
+      "R"
+     ]
+    ]
+   ]
   },
-  "niet_zeggen": [
-    "geen merknaam of productnaam",
-    "niet dat een figuur hiermee 'staat' of 'houdt': niet getest op een print",
-    "geen 'clicks'",
-    "geen dubbele knie of andere functies uit v1.3"
-  ],
-  "bronnen": {
-    "knie: 'modified hinge joint', buigen en strekken plus een beetje draaien; buigen 120 tot 150 graden": "DERDEN, https://en.wikipedia.org/wiki/Knee (curl 15 dec 2026; tabel Maximum movements: Flexion 120–150°)",
-    "elleboog: scharniergewricht; actief buigen houdt op bij 145 graden": "DERDEN, https://en.wikipedia.org/wiki/Elbow (curl 15 dec 2026: 'Active flexion is limited to 145°')",
-    "scharnier beweegt in één vlak": "DERDEN, https://en.wikipedia.org/wiki/Hinge_joint ('permit motion only in one plane')",
-    "heup en schouder zijn kogelgewrichten": "DERDEN, https://en.wikipedia.org/wiki/Ball-and-socket_joint",
-    "eindstop op 135 graden voor knie en elleboog": "GEZIEN, eigen keuze in producten/blender-gewrichten/click_joints/betaald/figuur.py (PRESETS: Elbow en Knee HINGE 135); 135 ligt binnen 145 en binnen 120 tot 150 (rekensom)",
-    "stop op 0 (scharnier 0 tot N graden)": "GEZIEN, figuur.py: bereik getoond als '0–N°' voor HINGE"
+  {
+   "tekst": "Your knee is a hinge. R, X: it folds in one plane.",
+   "toetsen": [
+    [
+     5,
+     [
+      "R",
+      "X"
+     ]
+    ]
+   ]
+  },
+  {
+   "tekst": "Elbows stop near 145 degrees, knees at 120 to 150.",
+   "toetsen": [],
+   "uitspraak": "Elbows stop near one forty five degrees, knees at one twenty to one fifty."
+  },
+  {
+   "tekst": "So add a Limit Rotation on X, from 0 to 135.",
+   "toetsen": [
+    [
+     0,
+     [
+      "muis"
+     ]
+    ]
+   ],
+   "uitspraak": "So add a Limit Rotation on X, from zero to one thirty five."
+  },
+  {
+   "tekst": "Now it stops at 135, and never bends the wrong way.",
+   "toetsen": [
+    [
+     0,
+     [
+      "R",
+      "X"
+     ]
+    ]
+   ],
+   "uitspraak": "Now it stops at one thirty five, and never bends the wrong way."
+  },
+  {
+   "tekst": "Balls for hips and shoulders. Enjoy.",
+   "toetsen": []
   }
+ ],
+ "bronnen": {
+  "knie: aangepast scharnier; buigen 120 tot 150 graden": "DERDEN, https://en.wikipedia.org/wiki/Knee (tabel Maximum movements: Flexion 120–150°)",
+  "elleboog: actief buigen houdt op bij 145 graden": "DERDEN, https://en.wikipedia.org/wiki/Elbow ('Active flexion is limited to 145°')",
+  "scharnier beweegt in één vlak": "DERDEN, https://en.wikipedia.org/wiki/Hinge_joint ('permit motion only in one plane')",
+  "heup en schouder zijn kogelgewrichten": "DERDEN, https://en.wikipedia.org/wiki/Ball-and-socket_joint",
+  "stop op 135 graden (past binnen 145 en binnen 120 tot 150)": "GEZIEN, eigen keuze in producten/blender-gewrichten/click_joints/betaald/figuur.py (PRESETS: Elbow en Knee HINGE 135); rekensom",
+  "Limit Rotation-constraint": "DERDEN, https://docs.blender.org/manual/en/latest/animation/constraints/transform/limit_rotation.html"
+ },
+ "toetsen_uitleg": "[woordindex in de zin, toetsen]: toetsknoppen komen op dat woord en blijven tot de volgende zin",
+ "niet_zeggen": [
+  "geen merknaam of productnaam",
+  "niet dat een figuur hiermee 'staat' of 'houdt': niet getest op een print",
+  "geen 'clicks'",
+  "geen dubbele knie of andere functies uit v1.3"
+ ],
+ "waarom_dit_onderwerp": "Afgekeken 15 dec 2026 ±16:10 UTC met yt-dlp (GEZIEN, ytsearch30): 'Learn 15 Print-in-Place Mechanisms in 15 Minutes' (Slant 3D) 532.859 views, 'Fusion Print-in-Place Hinge Tutorial' (What Make Art) 340.165, 'Design 3D Printable Hinges' (Product Design Online) 389.751, 'I 3D Printed a Dummy 13 at 800% scale' (Brandon Tucker 3D) 1.221.740, 'Amazing Articulated 3D Prints' (Triton Print 3D) 1.804.017. Gelede figuren en scharnieren trekken veel; de keuze per gewricht legt niemand kort uit."
 }

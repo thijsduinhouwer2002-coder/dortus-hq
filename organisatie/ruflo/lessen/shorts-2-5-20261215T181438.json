@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-2-5-20261215T181438",
+   "namespace": "dortus",
+   "value": "Shorts in de Blender-viewport: getal en eenheid als een woordkaart, elke 2 s iets nieuws in beeld, model zo bouwen dat het klopt (pen op het bed)",
+   "tags": [
+    "shorts-2-5"
+   ],
+   "createdAt": 1797358478155,
+   "updatedAt": 1797358478155
+  }
+ ]
+}
