@@ -12,6 +12,8 @@ Doel: aankopen die vanzelf komen. Drie sporen, elk eerst afkijken:
 Niet: bouwen aan gratis of Pro (pas v1.3), nieuwe winkels, reclameclips.
 
 ## Vaste feiten (nagekeken 15 dec)
+- Thijs 15 dec 18:10: geen extra RAM kopen (werk binnen 16 GB, één Blender tegelijk); Search1API heeft geen credits, niet gebruiken, zoeken via curl of WebSearch. Niet meer vragen.
+- Shorts: lat is commercie/filmpjes/voorbeeld-blendervitals/ (Thijs: "al 100x gezegd"). Echte Blender-viewport, toetsknoppen, één woord, ElevenLabs-stem via Chrome van de hoofdchat (agents hebben geen sleutel). Geen Kokoro.
 - Search Console: dortus.com zit erin sinds uiterlijk 18 nov (googlea547bc0bcbdf5f4e.html). Nooit meer aan Thijs vragen. Probleem is ranking van de 3D-pagina's, niet aanmelding.
 - Masterplan stap 1 (winkels, site, droom eerst): af. Stap 2 gratis versie: af (Mixamo-schaal 0.1.10, Rate-knop 0.1.11, voorbeeldfiguur, kogelfix 0.1.13, kraag-naad 0.1.14). Niets meer aan de gratis versie bouwen tot v1.3 (pas na 30 tot 50 verkopen).
 - Nu: stap 3 (15 tot 20 mails per dag plus 40% affiliate) en dingen die vanzelf verkopen: informatieve Shorts en YouTube, zoekpagina's dortus.com (gat: VRoid-figuur die beweegt), affiliates, klantprints.
