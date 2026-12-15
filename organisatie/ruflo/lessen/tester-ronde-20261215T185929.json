@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-tester-ronde-20261215T185929",
+   "namespace": "dortus",
+   "value": "tester-ronde: MakerWorld-profiel-API (/api/v1/user-service/user/profile/<uid>, bio en links) is de enige route naar contact van MakerWorld-makers; gekeurde maar nooit verstuurde mails leveren makers op; land op de voet van de eigen site nakijken, YouTube-land kan fout zijn; herinneringen tellen uit geplaatst.md, niet schatten",
+   "tags": [
+    "tester-ronde"
+   ],
+   "createdAt": 1797361169346,
+   "updatedAt": 1797361169346
+  }
+ ]
+}
