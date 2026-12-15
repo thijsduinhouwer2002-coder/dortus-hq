@@ -14,7 +14,7 @@ Joints
 - Neck · Ball · ±20°
 - Left shoulder · Ball · ±20°
 - Right shoulder · Ball · ±20°
-- Left hip · Hinge · 0–60°
+- Left hip · Hinge · 0–56°
 - Right hip · Hinge · 0–60°
 
 Skipped, and why
