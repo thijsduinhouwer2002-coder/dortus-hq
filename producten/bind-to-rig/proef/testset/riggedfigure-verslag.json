@@ -1,0 +1,49 @@
+{
+ "blender": "5.3.0",
+ "model": "riggedfigure",
+ "botten_vervormend": 19,
+ "punten": 370,
+ "meshes": 1,
+ "piek_ram_mb": {
+  "voor": 183.9,
+  "na_v0": 358.5,
+  "na_v01": 363.5
+ },
+ "Automatic Weights (Ctrl+P)": {
+  "tijd_s": 0.01,
+  "lege_punten": 0,
+  "botten_met_gewicht": 19,
+  "lekken": 13
+ },
+ "Bind to rig prototype (v0)": {
+  "tijd_s": 3.25,
+  "lege_punten": 0,
+  "botten_met_gewicht": 19,
+  "lekken": 18
+ },
+ "Click Bind v0.1": {
+  "tijd_s": 3.71,
+  "rapport": {
+   "botten_vervormend": 19,
+   "huid_eilanden_voor": 1,
+   "voxel_m": 0.0097,
+   "huid_vlakken": 22036,
+   "tijd_remesh_s": 0.24,
+   "tijd_heat_s": 3.03,
+   "huid_lege_punten": 0,
+   "handen": [],
+   "onzeker_ingevuld": 0,
+   "lege_punten": 0,
+   "punten": 370,
+   "botten_met_gewicht": 19,
+   "botten_zonder_gewicht": [],
+   "botten_zonder_gewicht_echt": [],
+   "botten_eind": 0,
+   "tijd_totaal_s": 3.71
+  },
+  "lege_punten": 0,
+  "botten_met_gewicht": 19,
+  "lekken": 18
+ },
+ "hand_beelden": []
+}

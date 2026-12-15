@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-to-rig-20261215T225231",
+   "namespace": "dortus",
+   "value": "Click Bind: glTF-import standaard laat alle botten recht omhoog wijzen, daarmee faalt heat overal; testen met bone_heuristic TEMPERANCE. Fijne huid rond een hand: recht door de pols snijden (bisect_plane) en dichtmaken, een ronde uitsnede met holes_fill laat heat stil mislukken. Undo kan niet in blender -b.",
+   "tags": [
+    "bind-to-rig"
+   ],
+   "createdAt": 1797375151511,
+   "updatedAt": 1797375151511
+  }
+ ]
+}

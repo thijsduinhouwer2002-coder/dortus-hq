@@ -1,0 +1,49 @@
+{
+ "blender": "5.3.0",
+ "model": "cesiumman",
+ "botten_vervormend": 19,
+ "punten": 3273,
+ "meshes": 1,
+ "piek_ram_mb": {
+  "voor": 189.5,
+  "na_v0": 398.1,
+  "na_v01": 405.8
+ },
+ "Automatic Weights (Ctrl+P)": {
+  "tijd_s": 0.15,
+  "lege_punten": 0,
+  "botten_met_gewicht": 19,
+  "lekken": 11
+ },
+ "Bind to rig prototype (v0)": {
+  "tijd_s": 3.34,
+  "lege_punten": 0,
+  "botten_met_gewicht": 17,
+  "lekken": 190
+ },
+ "Click Bind v0.1": {
+  "tijd_s": 4.34,
+  "rapport": {
+   "botten_vervormend": 19,
+   "huid_eilanden_voor": 1,
+   "voxel_m": 0.01,
+   "huid_vlakken": 20426,
+   "tijd_remesh_s": 0.29,
+   "tijd_heat_s": 3.2,
+   "huid_lege_punten": 0,
+   "handen": [],
+   "onzeker_ingevuld": 0,
+   "lege_punten": 0,
+   "punten": 3273,
+   "botten_met_gewicht": 19,
+   "botten_zonder_gewicht": [],
+   "botten_zonder_gewicht_echt": [],
+   "botten_eind": 0,
+   "tijd_totaal_s": 4.34
+  },
+  "lege_punten": 0,
+  "botten_met_gewicht": 19,
+  "lekken": 9
+ },
+ "hand_beelden": []
+}
