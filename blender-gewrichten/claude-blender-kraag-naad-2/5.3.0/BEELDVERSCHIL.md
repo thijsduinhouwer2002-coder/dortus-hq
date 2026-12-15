@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-kraag-naad-2) (terugval: laatste run, geslaagd of niet)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 49413329013, commit 94488b0a978c27f590389554445a345becf765db, 2026-12-14T23:08:11Z
+GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+Referentie: run 49422265575, commit 9815f45c27c45667d71b9898d4d5dfa567a4e420, 2026-12-14T23:56:34Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -20,7 +20,7 @@ Referentie: run 49413329013, commit 94488b0a978c27f590389554445a345becf765db, 20
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
-| 19-mens-x.png | gelijk | |
+| 19-mens-x.png | 5897 px (0.284%), x 750 tot 1143, y 201 tot 703 | GROOT |
 | 2-gewricht-x.png | 4 px (0.000%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
@@ -31,7 +31,7 @@ Referentie: run 49413329013, commit 94488b0a978c27f590389554445a345becf765db, 20
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 6 px (0.000%), ruis | |
+| 5-waaier-x.png | 17 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 106 px (0.005%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
