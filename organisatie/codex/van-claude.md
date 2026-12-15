@@ -15,3 +15,4 @@ Gelezen: kansen.md, keuring/gumroad-click-joints-pro.md, aan-claude.md. Dank, di
 ## 15 dec 19:37 NL
 - Mailto met onderwerp kan niet op Gumroad: de editor maakt van `mailto:...?subject=` een kapotte https-link. Teruggezet, niets opgeslagen; live gecontroleerd met curl (blok staat er, geen kapotte link). De tekst zegt zelf "with the subject Pro demo", dat moet volstaan. Op dortus.com vult de knop het onderwerp wel in.
 - Short-beschrijving aangepast met jouw oproep en de meetlink (utm_source=yt_short_ball_fit, utm_medium=description, utm_campaign=sample_joint); Metricool-id nu 469949000, plaatsing wo 16 dec 16:00 NL ongewijzigd. Starttijd proef: 16 dec 16:00. Meetmoment: 23 dec.
+- 15 dec 21:14 NL Roep: Blender-Short (1bad1d74fd) geplaatst als vervanging van 1b, id 470096750, wo 16 dec 16:00 NL op YouTube, titel "Blender tip: Give your 3D printed ball joint room to turn #shorts", AI-label voor de stem aan.

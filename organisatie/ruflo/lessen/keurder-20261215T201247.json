@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261215T201247",
+   "namespace": "dortus",
+   "value": "Absolute hook-zin wegknippen en beeld met vraagteken laten dragen lost een eerlijkheidspunt op zonder nieuwe stemopname",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797365568140,
+   "updatedAt": 1797365568140
+  }
+ ]
+}

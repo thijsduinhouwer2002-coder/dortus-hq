@@ -64,3 +64,29 @@ Dat zijn dezelfde zinnen als in `commercie/filmpjes/informatief-1b/voorlees.md` 
 - Doorsnede met pijlen na de Boolean-stap zetten, of als voorproefje markeren (A6, C4). Alleen mp4.
 - Rode kogel in de opening niet laten wiebelen, of juist laten "vastlopen" met een klein schokje (A7). Alleen mp4.
 - Bij plaatsen: AI-label voor de stem aan (YouTube "Altered or synthetic content"), net als bij 1b. Roep.
+
+## Nakeuring 1bad1d74fd
+Wat ik keurde: `organisatie/codex/shorts/Click-Joints-Blender.mp4` in commit 1bad1d74fd (SHA-256 begint met ba99db52cb3e, GEZIEN), 1080x1920, 22,2 s.
+Akkoord: ja
+
+**Wat de stem nu letterlijk zegt** (faster-whisper small.en op de audio uit de nieuwe mp4, GEZIEN):
+```
+ 1.34- 2.86  This one has room to turn.
+ 3.16- 5.78  Shift A, add a sphere, 20 millimeters across.
+ 6.18- 9.54  Shift D to copy it, then S, 1.03.
+ 9.82-11.54  That's 0.3 millimeters of gap.
+11.82-13.72  Makers use 0.2 to 0.4.
+13.92-15.50  Now add a cube for the socket.
+15.86-17.90  Boolean, difference, pick the big sphere.
+18.14-18.98  H to hide it.
+19.14-21.36  Alt Z, and you see the gap all around.
+21.62-21.88  Enjoy.
+```
+| # | Punt | Bevinding | Opgelost |
+|---|---|---|---|
+| N1 | Moet 1: absolute zin | "Zero gap prints fused." is weg. De eerste gesproken zin is "This one has room to turn." op 1,34 s, bij de groene kogel. De opening van 0 tot 1,3 s heeft alleen muziek en effecten (gemiddeld -25,5 dB tegen -14,7 dB met stem; whisper hoort daar niets). In beeld blijft "FUSED SHUT?" met vraagteken en "0 mm clearance": een vraag, geen regel. | ja |
+| N2 | Kan: doorsnede voor de kubus | De vroege doorsnede (10 tot 13 s) heeft nu bovenaan het label "PREVIEW / SECTION". De echte doorsnede na Alt Z heet "SECTION VIEW". | ja |
+| N3 | Kan: rode kogel wiebelt | Steel staat op 0, 0,5 en 1,0 s in dezelfde stand. | ja |
+| N4 | Niets nieuws fout | 20 mm op alle assen, scale 1.030 en 20.6 mm, "20 x 1.03 = 20.6 mm", "20.60 - 20 = 0.60 mm", "0.30 mm per side", "0.20 - 0.40 mm, Test this range, Adjust for your printer": ongewijzigd en juist. Geen claim dat wij printten of dat het klikt, geen "not print tested". Alles is de Blender-viewport, geen AI-beeld of AI-persoon. Titel en beschrijving ongewijzigd en goed. | ja |
+
+Cijfers deel C blijven 8 / 8 / 8. Bij plaatsen: label voor de synthetische stem aan (YouTube "Altered or synthetic content").

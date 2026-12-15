@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-roep-20261215T201438",
+   "namespace": "dortus",
+   "value": "Nakeuring via dezelfde keurder (SendMessage) scheelt uitleg; Metricool-update geeft nieuw id, Metricool-kopie met curl op grootte checken",
+   "tags": [
+    "roep"
+   ],
+   "createdAt": 1797365679067,
+   "updatedAt": 1797365679067
+  }
+ ]
+}
