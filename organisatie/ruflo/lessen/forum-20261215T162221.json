@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-forum-20261215T162221",
+   "namespace": "dortus",
+   "value": "Reddit en zoekmachines blokkeren curl; WebSearch vindt wel forumdraden. Blender SE en Blender Artists verbieden AI-tekst, 3D Printing SE staat het toe met naam van het hulpmiddel. Keurder ving de mm-schaalfout in elk antwoord.",
+   "tags": [
+    "forum"
+   ],
+   "createdAt": 1797351741195,
+   "updatedAt": 1797351741195
+  }
+ ]
+}
