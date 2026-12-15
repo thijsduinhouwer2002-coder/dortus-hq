@@ -5,9 +5,17 @@ name: Click Joints kogelmaat voor en na (klikrand 14 dec)
 # (run 2, 14 dec: na de reparatie voor 4.2, draaivorm en ondergrens steel; run 3: tussenvormen, steel als kegel, vrije
 # steel in mm) klikopening en steel in mm (script hieronder, /tmp/meet_kogels.py). Zet niets naar buiten: de uitslag staat als
 # annotatie (notice) bij elke job.
+# Run 4 (14 dec, kraag-naad, tak claude/blender-kraag-naad): "voor" is de stand van main waar de tak op staat
+# (merge-base, opening 0,98 en bolnaad), "na" deze commit met de kraag; plus kraag_r, kraaghoek, vrije steel volgens de
+# add-on, en een render van de nek (buiten en doorsnede) naar de tak schermen, map blender-gewrichten/kraag-naad.
+# Run 9: afstandsregels met kraag_r en de spleet (keuring moet 4), main ccb8b3f66 erin.
+# Run 8: kegel van A hooguit de hele kraaghoek, B nooit onder het vlak (keuring nee op run 7: rechterschouder D weg).
+# Run 7: rand van deel A (kegel van A zakt tot de rand Good fit is), op main 742713b74.
+# Run 6: render kleurt deel A (kogel) en B (kom) uit de vorm, niet uit de eigenschappen.
+# Run 5: met de kraag de dikste steel met Good fit (run 4 gaf de nek van D stand 30 met een dunnere steel).
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/blender-kraag-*"]
     paths: [".github/workflows/click-joints-kogelmaat.yml"]
   workflow_dispatch:
 
@@ -74,12 +82,21 @@ jobs:
                   rij["vrije_steel_mm"] = round((math.sqrt(max(lijf ** 2 - voet ** 2, 0)) - math.sqrt(max(r * r - n * n, 0))) / u, 2)
                   rij["naad_mm"] = round(naad / u, 2)
               rij["steel_voet_mm"] = round(2 * voet / u, 2)
+              rij["vrije_steel_addon_mm"] = ob.get("cj_vrije_steel_mm", -1)
+              rij["kraag_r_mm"] = round(ob.get("cj_kraag_r", -1.0) / u, 2) if ob.get("cj_kraag_r", -1.0) > 0 else -1
+              rij["kraag_graden"] = ob.get("cj_kraag_graden", -1)
+              rij["kraag_a_b_graden"] = [ob.get("cj_kraag_a_graden", -1), ob.get("cj_kraag_b_graden", -1)]
+              rij["rand_a_mm"] = ob.get("cj_kraag_rand_mm", -1)
+              rij["centrum_z"] = round(ob["cj_centrum"][2] / u, 2) if "cj_centrum" in ob else None
               rij["pogingen"] = ob.get("cj_pogingen", "")
               print("[cj-kogelmaat] " + json.dumps(rij, ensure_ascii=False), flush=True)
           print("[cj-kogelmaat] KLAAR", label, flush=True)
 
           PYEOF
-          if [ "$V" = voor ]; then git worktree add -q /tmp/bron b816bcb49; else ln -s "$GITHUB_WORKSPACE" /tmp/bron; fi
+          if [ "$V" = voor ]; then
+            VOOR=$(git merge-base HEAD origin/main); [ "$VOOR" = "$(git rev-parse HEAD)" ] && VOOR=b816bcb49
+            echo "voor = $VOOR"; git worktree add -q /tmp/bron "$VOOR"
+          else ln -s "$GITHUB_WORKSPACE" /tmp/bron; fi
           l=$(echo "$L" | tr 'A-Z' 'a-z')
           Z="avatarsample_${l}.zip"; [ "$L" = D ] && Z="avatarsample_d_0.zip"
           curl -fsSL --retry 3 -o /tmp/a.zip "https://opengameart.org/sites/default/files/$Z"
@@ -100,3 +117,130 @@ jobs:
           # uitslag als annotatie: leesbaar zonder sleutel via de check-runs-API (annotations)
           while read -r regel; do echo "::notice title=kogelmaat ${L}-${V}::${regel}"; done < "/tmp/${L}-${V}.jsonl"
           python3 -c "import json; u=json.load(open('/tmp/w/uitslag.json')); print('::notice title=gewrichten ${L}-${V}::' + json.dumps({k: u.get(k) for k in ('gewrichten', 'overgeslagen', 'fouten')}, ensure_ascii=False)[:3000])"
+      - name: Render van de nek (buiten en doorsnede) naar de tak schermen
+        if: matrix.letter == 'D'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cat > /tmp/render_nek.py <<'PYEOF'
+          """Render van het nekgewricht (hoogste kogel) in kit.blend: buiten (vooraanzicht schuin) en doorsnede (vlak door
+          de as, van opzij). Deel A (kogel) blauwgrijs, deel B (kom) oranje, de rest lichtgrijs. Cycles op de CPU.
+          Gebruik: python3 render_nek.py -- <kit.blend> <uitmap> <label>"""
+          import math
+          import os
+          import sys
+
+          import bpy
+          from mathutils import Vector
+
+          pad, uit, label = sys.argv[sys.argv.index("--") + 1:][:3]
+          bpy.ops.wm.open_mainfile(filepath=pad)
+          sc = bpy.context.scene
+          u = 1.0 / (sc.unit_settings.scale_length * 1000.0)
+          kogels = [o for o in sc.objects if o.type == "MESH" and o.get("cj_deel") == "A" and o.get("cj_soort", "KOGEL") == "KOGEL"
+                    and "cj_kogel_r" in o and not any(c.name.startswith("Fit test") for c in o.users_collection)]
+          a = max(kogels, key=lambda o: o["cj_centrum"][2])
+          c, as_ = Vector(a["cj_centrum"]), Vector(a["cj_as"]).normalized()
+          R = a.get("cj_kraag_r", -1.0) if a.get("cj_kraag_r", -1.0) > 0 else a["cj_naad_r"]
+          print("[render] nek", a.name, "kogel", round(2 * a["cj_kogel_r"] / u, 2), "R", round(R / u, 2), flush=True)
+          delen = [o for o in sc.objects if o.type == "MESH" and o.get("cj_deel") and o.visible_get()
+                   and not any(cc.name.startswith("Fit test") for cc in o.users_collection)]
+          for o in sc.objects:
+              o.hide_render = o not in delen
+
+          def mat(naam, kleur):
+              m = bpy.data.materials.new(naam)
+              m.use_nodes = True
+              m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = kleur
+              m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.6
+              return m
+          m_a, m_b, m_r = mat("A", (0.12, 0.3, 0.6, 1)), mat("B", (0.95, 0.5, 0.15, 1)), mat("rest", (0.6, 0.6, 0.6, 1))
+          from mathutils.bvhtree import BVHTree
+
+          def bevat(o, p):
+              # op de echte plek (geen Exploded view in kit.blend): punt binnen de mesh (dichtstbijzijnde vlak)
+              me = o.data
+              bvh = BVHTree.FromPolygons([o.matrix_world @ v.co for v in me.vertices], [list(f.vertices) for f in me.polygons])
+              loc, nor, _, _ = bvh.find_nearest(p)
+              return loc is not None and (p - loc).dot(nor) < 0
+          rk = a["cj_kogel_r"] + a.get("cj_speling_mm", 0.2) * u
+          deel_a = next((o for o in delen if bevat(o, c)), None)  # de kogel
+          deel_b = next((o for o in delen if o is not deel_a and bevat(o, c + as_ * (rk + 1.0 * u))), None)  # boven de kom
+          print("[render] A", deel_a.name if deel_a else None, "B", deel_b.name if deel_b else None, flush=True)
+          for o in delen:
+              m = m_a if o is deel_a else (m_b if o is deel_b else m_r)
+              o.data.materials.clear()
+              o.data.materials.append(m)
+              for p in o.data.polygons:
+                  p.material_index = 0
+          sc.render.engine = "CYCLES"
+          sc.cycles.device = "CPU"
+          sc.cycles.samples = 24
+          sc.render.resolution_x = sc.render.resolution_y = 900
+          sc.render.image_settings.file_format = "PNG"
+          w = bpy.data.worlds.new("w")
+          w.use_nodes = True
+          w.node_tree.nodes["Background"].inputs[0].default_value = (1.0, 1.0, 1.0, 1)
+          w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
+          sc.world = w
+          zon = bpy.data.objects.new("zon", bpy.data.lights.new("zon", "SUN"))
+          zon.data.energy = 3.0
+          zon.rotation_euler = (math.radians(50), math.radians(10), math.radians(150))
+          sc.collection.objects.link(zon)
+          cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+          sc.collection.objects.link(cam)
+          sc.camera = cam
+          cam.data.type, cam.data.clip_end, cam.data.ortho_scale = "ORTHO", 1e5, 2.6 * R
+
+          def kijk(richting):
+              cam.location = c + richting.normalized() * 40 * R
+              cam.rotation_euler = (-richting).to_track_quat("-Z", "Y").to_euler()
+
+          os.makedirs(uit, exist_ok=True)
+          # 1. buiten: van voren (VRoid kijkt naar +Y), 35 graden opzij
+          kijk(Vector((math.sin(math.radians(35)), math.cos(math.radians(35)), 0.15)))
+          sc.render.filepath = os.path.join(uit, f"nek-{label}-buiten.png")
+          bpy.ops.render.render(write_still=True)
+          # 2. doorsnede: alles binnen 3R van het kogelmidden, de helft met x > c.x weg (Boolean), van opzij (+X)
+          blok = bpy.data.objects.new("blok", bpy.data.meshes.new("blok"))
+          import bmesh
+          bm = bmesh.new()
+          bmesh.ops.create_cube(bm, size=1.0)
+          bm.to_mesh(blok.data)
+          bm.free()
+          sc.collection.objects.link(blok)
+          blok.scale = (20 * R, 20 * R, 20 * R)
+          blok.location = c + Vector((10 * R, 0, 0))
+          blok.hide_render = True
+          for o in delen:
+              lo = [min((o.matrix_world @ Vector(b))[i] for b in o.bound_box) for i in range(3)]
+              hi = [max((o.matrix_world @ Vector(b))[i] for b in o.bound_box) for i in range(3)]
+              bij = all(lo[i] - 3 * R <= c[i] <= hi[i] + 3 * R for i in range(3))
+              if not bij:
+                  o.hide_render = True
+                  continue
+              mo = o.modifiers.new("snede", "BOOLEAN")
+              mo.operation, mo.object = "DIFFERENCE", blok
+              mo.solver = "MANIFOLD" if "MANIFOLD" in {s.identifier for s in bpy.types.BooleanModifier.bl_rna.properties["solver"].enum_items} else "EXACT"
+          kijk(Vector((1, 0, 0)))
+          sc.render.filepath = os.path.join(uit, f"nek-{label}-doorsnede.png")
+          bpy.ops.render.render(write_still=True)
+          print("[render] KLAAR", label, flush=True)
+          PYEOF
+          python3 /tmp/render_nek.py -- /tmp/w/kit.blend /tmp/nek "${L}-${V}" 2>&1 | grep -E "\[render\]|Error|Traceback" | head -20
+          ls -la /tmp/nek || exit 0
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5; do
+            rm -rf /tmp/s
+            git clone -q --depth 1 --filter=blob:none --sparse --branch schermen "$URL" /tmp/s || exit 1
+            git -C /tmp/s sparse-checkout set "blender-gewrichten/kraag-naad"
+            D="/tmp/s/blender-gewrichten/kraag-naad"
+            mkdir -p "$D" && cp /tmp/nek/*.png "$D"/
+            echo "run ${GITHUB_RUN_ID}, commit ${GITHUB_SHA}, $(date -u +%FT%TZ)" > "$D/RUN-${L}-${V}.txt"
+            (cd /tmp/s && git add -A && git commit -q -m "Kraag-naad nek ${L}-${V} run ${GITHUB_RUN_ID}") || exit 0
+            if git -C /tmp/s push -q origin schermen; then break; fi
+            sleep $((poging * 5))
+          done
+          echo "::notice title=render ${L}-${V}::https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/schermen/blender-gewrichten/kraag-naad/nek-${L}-${V}-doorsnede.png"

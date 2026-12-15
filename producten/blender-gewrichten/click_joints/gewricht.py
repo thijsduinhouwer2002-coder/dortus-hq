@@ -18,7 +18,7 @@ from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, ui
 from .eigenschappen import eenheid_per_mm, zet_auto_diameter
 from .gesloten import gespiegeld, is_gesloten
 
-from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, steel, te_dicht  # maten en hoeken: maat.py
+from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, kraag_reik, steel, te_dicht  # maten: maat.py
 
 # Exact-solver: Self Intersection uit. Afwijking van het ontwerp, gemeten 8 nov in 4.2.23 en 5.2.3:
 # met use_self aan gaf dezelfde snede op de arm van 261K driehoeken open delen (zie ontwerp.md).
@@ -191,10 +191,12 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
     tot de nek tegen de klikrand komt."""
     s, mz, r = maat["s"], maat["midden_z"], maat["r"]
     vlak = mz + maat["schuif"]  # vlakke snede alleen nog buiten de bol, door het kogelmidden
-    boven = vormen.doos("cj_boven", groot, vlak, groot, frame, hulp)
-    onder = vormen.doos("cj_onder", groot, -groot, vlak, frame, hulp)
-    bol_a = vormen.bol("cj_naad_a", maat["naad_r"] + s / 2, mz, frame, hulp)
-    bol_b = vormen.bol("cj_naad_b", maat["naad_r"] - s / 2, mz, frame, hulp)
+    kraag = kraag_profielen(maat, groot)
+    if kraag is None:
+        boven = vormen.doos("cj_boven", groot, vlak, groot, frame, hulp)
+        onder = vormen.doos("cj_onder", groot, -groot, vlak, frame, hulp)
+        bol_a = vormen.bol("cj_naad_a", maat["naad_r"] + s / 2, mz, frame, hulp)
+        bol_b = vormen.bol("cj_naad_b", maat["naad_r"] - s / 2, mz, frame, hulp)
     kogel = vormen.bol("cj_kogel", r, mz, frame, hulp)
     nek = steel_vorm(maat, frame, hulp)
     kom = vormen.bol("cj_kom", r + s, mz, frame, hulp)
@@ -206,14 +208,21 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
         "cj_trechter", maat["open_r"] + (z_lip - z_bodem) * tan, maat["open_r"] - 0.25 * r * tan, z_bodem, z_top, frame,
         hulp)
     a = bak(werk, "cj_a_bron", hulp)
-    boolean(a, boven, "DIFFERENCE", solver)
-    boolean(a, bol_a, "DIFFERENCE", solver)
+    if kraag is None:
+        boolean(a, boven, "DIFFERENCE", solver)
+        boolean(a, bol_a, "DIFFERENCE", solver)
+    else:
+        # Kraag-naad (maat.KRAAG_WAND_MM): één draaivorm per kant, kleine bol om de kom plus de kegelvormige spleet.
+        boolean(a, vormen.draai("cj_naad_a", kraag[0], frame, hulp, vormen.SCHEEF), "DIFFERENCE", solver)
     boolean(a, kogel, "UNION", solver)
     boolean(a, nek, "UNION", solver)
     deel_a = bak(a, "cj_deel_a", hulp)
     # Snijvormen eerst los tot één gesloten vorm (les uit de bouwproef op 4.2).
-    boolean(onder, bol_b, "DIFFERENCE", solver)
-    snij_b = bak(onder, "cj_snij_b", hulp)
+    if kraag is None:
+        boolean(onder, bol_b, "DIFFERENCE", solver)
+        snij_b = bak(onder, "cj_snij_b", hulp)
+    else:
+        snij_b = vormen.draai("cj_snij_b", kraag[1], frame, hulp, vormen.SCHEEF)
     snij_b.hide_set(True)
     boolean(kom, trechter, "UNION", solver)
     kom = bak(kom, "cj_snijvorm", hulp)
@@ -366,6 +375,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                     "cj_kogel_r": maat["r"], "cj_open_r": maat["open_r"], "cj_nek_r": maat["nek_r"],
                     "cj_klik_r": maat.get("klik_r", -1.0), "cj_klik_d": maat.get("klik_d", -1.0),
                     "cj_naad_r": maat.get("naad_r", -1.0), "cj_lip_d": maat.get("lip_d", -1.0),
+                    "cj_kraag_r": maat.get("kraag_r", -1.0), "cj_kraag_graden": round(maat.get("kraag_graden", -1.0), 3),
+                    "cj_kraag_a_graden": round(maat.get("kraag_a_graden", -1.0), 3),
+                    "cj_kraag_b_graden": round(maat.get("kraag_b_graden", -1.0), 3),
+                    "cj_kraag_rand_mm": round(maat.get("kraag_rand", -1.0) / u, 3) if "kraag_rand" in maat else -1.0,
                     "cj_grens_graden": round(maat.get("grens_graden", -1.0), 2), "cj_solver": solver,
                     "cj_hoek": maat.get("hoek", -1), "cj_kogel_auto": inst.kogel_auto, "cj_auto_keuze": keuze, "cj_breedte_mm": round(breedte / u, 3) if breedte else -1.0,
                     "cj_bijgesteld": bijgesteld, "cj_pogingen": maat.get("pogingen", "")}
@@ -400,6 +413,8 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         # Hoe ver kom, bolnaad en trechter van het snijvlak reiken (naar beide kanten), plus wat speling.
         if inst.soort == "KOGEL" and "naad_r" in maat:  # vlak door het kogelmidden; trechter reikt het verst
             diepte = maat["naad_r"] + 0.5 * maat["r"] + 2 * maat["s"] + abs(maat["schuif"])
+            if "kraag_r" in maat:  # kegelvormige spleet: reikt kraag_r * tan(halve kraaghoek) van het vlak
+                diepte = max(diepte, kraag_reik(maat) + 2 * maat["s"])
         else:  # vlak bij de cursor; kogel of pen steekt tot midden_z + r of top_z uit
             diepte = max(abs(maat["midden_z"]) + maat["r"], abs(maat.get("top_z", 0.0))) + 2 * maat["s"]
         ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)

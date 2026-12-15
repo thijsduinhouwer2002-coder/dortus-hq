@@ -120,27 +120,29 @@ for n in namen:
 # (316fdc8ec tot 2c4a2f221: eigenschappen.py, gewricht.py, maat.py, paneel.py, passing.py, vormen.py) en de sterkere nek
 # (6485acd5c, 3756ee16d: maat.py, gewricht.py). Keuring keuring/2026-12-14-kogel-opening.md en de nakeuring
 # keuring/2026-12-14-kogel-nek.md (N3: tooltip Opening zonder verwijzing naar de Pro-teststrip). maat.py daarna Auto met de vorm van voor 14 dec (nakeuring 4) en in Figure from rig nooit Tight, Good fit met de dikste steel, grens 2,5 mm (nakeuring 6), tekst Auto bij Tight in maat.py, gewricht.py en eigenschappen.py (nakeuring 7), manifest 0.1.13 (nakeuring 8 en 9, 15 dec). De gratis uitgave volgt pas na een besluit van de hoofdchat.
+# Opnieuw 15 dec (kraag-naad, tak claude/blender-kraag-naad-2 op d5ef095a, merge van main met de kraag): eigenschappen.py,
+# gewricht.py, maat.py, paneel.py en vormen.py naar die stand. Keuring keuring/2026-12-14-kraag-naad.md (merge akkoord ja).
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
     "blender_manifest.toml": "2dfe84622d9af305857389c7c610131c3fdb839e0cca652abed21fb744df86bc",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
-    "eigenschappen.py": "d2e51b96ac3814f546b5e76a710c0bb7e86bba18a29c788f99dbef5aa6734f2d",
+    "eigenschappen.py": "21f4025730aa40ce5037e892961bab76f0784716661625674541e049c3bdb89b",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
     "gesloten.py": "dac2e31acf1fe361634882f2bed4377171f34de2b7221b468477bc10935056c0",
     "een_lid.py": "c22cd99e23a8e1de933132bbb5c965ec579cb131684573740f4c56c877f9c91c",
-    "gewricht.py": "bcf62df154a95bed6f3f7468f6e2e611643d1b568d5afebac3246021800b1120",
+    "gewricht.py": "55770fe6cdc5d78290e972c032468a0fbd8c79301968da9f6ad8cc3c4de2a36c",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
-    "maat.py": "c55938285f3c1fbafbc348159f1b99e49988a72215f7fc100fce6cc3b78052aa",
+    "maat.py": "4193f0e1149b8bc25d0d7322fa9b93aab90535bf2a603e4784126e3b2b1f0806",
     "meld.py": "3ee6859ec72152e14178b9f9560302a10fa1a841d9aab7deb1b92b08ca5dfd3c",
-    "paneel.py": "ee64f8c4dff84a9599484860fcc68a3bba219754959f3967b7175678174b53cb",
+    "paneel.py": "71a5c58cd1a72e593e04df058d84ad3fb0673fd46fbbb8533fcc08b6f5045d75",
     "passing.py": "184a3265a7c5a4925f8c9bcd88727ef735df6fcb2e2ef4f88445898666675671",
     "schaal.py": "646124d04f8b043d02e27f1b3084c6ee8f204e5e785823d7a31d1e002613cdbe",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
-    "vormen.py": "2456899cc1adedc6c5e01535a27dc7033a03154596614a0e266cf125b0900c64",
+    "vormen.py": "03575cd00fad6b14044a87d132fca53e4c34b045afc9cc77ba993030bb1b8af6",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
