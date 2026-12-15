@@ -1,4 +1,20 @@
-# Overdracht hoofdchat (staat: di 8 dec 2026 20:45; oudere versie in git)
+# Overdracht hoofdchat (staat: di 15 dec 2026 18:00; alles onder 'Oud' is geschiedenis)
+
+## Eerst: zo voorkom je dat je naast de werkelijkheid zit (Thijs 15 dec)
+- Zeg nooit iets over de stand (wat af is, wat Thijs moet doen, wat ontbreekt) zonder het in DEZE ronde na te kijken in repo, CHANGELOG of live (curl, winkel). Niet uit een samenvatting of geheugen.
+- Weet je het niet zeker: eerst kijken, dan praten. Liever één zin later dan een fout advies.
+
+## Vaste feiten (nagekeken 15 dec)
+- Search Console: dortus.com zit erin sinds uiterlijk 18 nov (googlea547bc0bcbdf5f4e.html). Nooit meer aan Thijs vragen. Probleem is ranking van de 3D-pagina's, niet aanmelding.
+- Masterplan stap 1 (winkels, site, droom eerst): af. Stap 2 gratis versie: af (Mixamo-schaal 0.1.10, Rate-knop 0.1.11, voorbeeldfiguur, kogelfix 0.1.13, kraag-naad 0.1.14). Niets meer aan de gratis versie bouwen tot v1.3 (pas na 30 tot 50 verkopen).
+- Nu: stap 3 (15 tot 20 mails per dag plus 40% affiliate) en dingen die vanzelf verkopen: informatieve Shorts en YouTube, zoekpagina's dortus.com (gat: VRoid-figuur die beweegt), affiliates, klantprints.
+- Versies live overal: Pro 1.2.29, gratis 0.1.14 (Gumroad, Superhive incl. Lite, itch, BOOTH, BlendKit Pro en gratis, dortus.com); extensions.blender.org wacht op moderator.
+- Thijs heeft geen printer. Niet beginnen over gebrek aan printfoto's. Jinxxy: geweigerd, laten rusten.
+- Gratis codes: CJEGOMIXER en CJHAKUA gebruikt, CJBIGGIE (lit_lee) en CJVALKERIA nog niet.
+- Gumroad Discover: drempel $100, wij $98,15.
+- Open vraag aan Thijs: betaalde figuur in de vriezer? Doelgroepen verdelen in de mails (VTuber, gamestudio, merchmakers)?
+
+## Oud
 
 Regel: wat hier niet staat en niet in de repo, weet je niet. Zeg dan "weet ik niet" of zoek het op.
 
