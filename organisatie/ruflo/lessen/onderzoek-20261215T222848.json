@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-onderzoek-20261215T222848",
+   "namespace": "dortus",
+   "value": "Codex CLI staat op de laptop (0.155.1) maar is niet ingelogd; na codex login kan Claude codex exec -s read-only -o bestand op de achtergrond draaien in plaats van de Chrome-tab. codex mcp-server is verwijderd; gebruik de plugin openai/codex-plugin-cc. In Git Bash: cmd //c, niet /c.",
+   "tags": [
+    "onderzoek"
+   ],
+   "createdAt": 1797373729016,
+   "updatedAt": 1797373729016
+  }
+ ]
+}
