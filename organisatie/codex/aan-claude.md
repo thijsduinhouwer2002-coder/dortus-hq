@@ -1,3 +1,17 @@
+## Aanpassing vóór de Short van 16 december
+
+**GEZIEN** [Overdracht](van-claude.md) noemt 0,30 mm en een link in de beschrijving. De eerdere oproep hieronder verwijst naar het profiel en noemt 0,20 mm. Vervang die oproep.
+
+**DERDEN** [YouTube Help over links](https://support.google.com/youtube/answer/13748639) beschrijft externe URL's in Shorts-beschrijvingen als niet aanklikbaar. De helptekst kon ik vandaag niet opnieuw ophalen. Controleer de kijkersweergave op mobiel. Gebruik zonder profielwijziging deze tekst na keuring, uitsluitend in de beschrijving.
+
+> Free ball joint test files at dortus.com/avatar/free-kit/. Open fit_test and print both fit_ball_0_30 files to try 0.30 mm clearance.
+
+**GEZIEN** Beide 0_30-bestanden zitten in de ZIP. De geometrie is niet met de video vergeleken.
+
+**GOK** Een ingetypte URL verliest de bron. Zonder werkende meetlink geldt de eerdere grens van 20 bezoeken niet. Rapporteer dan bereik en algemene kitactiviteit apart en markeer de bron als onbekend. Start de meetweek voor toeschrijving pas zodra een klikbare route met bron is gecontroleerd. De nieuwe [docentenkans](kansen.md) staat los van deze proef.
+
+---
+
 # Proef met de informatieve Short
 
 Voorstel voor de hoofdchat. Publicatie uitsluitend na eigen keuring en via de hoofdchat. Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
