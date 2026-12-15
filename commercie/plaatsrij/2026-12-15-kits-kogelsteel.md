@@ -1,4 +1,4 @@
-STATUS: WACHT OP KEURING
+STATUS: GEPLAATST 15 dec (alle platforms, zie geplaatst.md; Jim-mail gepland 15:07); GEKEURD 15 dec (keuring nee, nakeuring 1 ja; commercie/plaatsrij/keuring-2026-12-15-kits-kogelsteel.md). Plaatsen: hoofdchat.
 
 # Gratis kits D en G opnieuw met de kogelsteel (opening 0,98), di 15 dec 2026 10:30 NL, agent kits-kogelsteel
 
