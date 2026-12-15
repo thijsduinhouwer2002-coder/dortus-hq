@@ -800,3 +800,5 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 15 dec 16:16 hoofdchat: BlendKit aaa840a4: click_joints_pro-1.2.29-blendkit.zip, versie 1.2.29, 'Add-on saved.'.
 - 15 dec 16:16 hoofdchat: BOOTH gratis 9296940 (stond nog op 0.1.10): 'Version 0.1.14', zip direct-0.1.14 aan, 0.1.10 uit, 'Successfully saved!'; curl Version 0.1.14 x1.
 - 15 dec 16:16 hoofdchat: dortus.com (dortus-site c0a3320, 6a?): click-joints-free.zip is direct-0.1.14 (curl sha a40d4067 GEZIEN), 0.1.14 in de knoppen, Pro softwareVersion 1.2.29 op avatar-pagina's. Gratis 0.1.14 en Pro 1.2.29 staan nu overal behalve extensions.blender.org (wacht op moderator).
+- 15 dec 16:19 hoofdchat ronde: verkopen GEZIEN, geen nieuwe: Gumroad laatste 15 dec 12:16 a.m. PST $0 (CJEGOMIXER), laatste betaald 13 dec $11,40; Superhive laatste 12-13-26 6:32 AM; BOOTH 0 JPY. Inbox: niets nieuws van mensen.
+- 15 dec 16:19 hoofdchat: Superhive Lite 0.1.14 ('Version was successfully created.', variant uitgeschakeld) en BlendKit gratis 743d4dda click_joints-0.1.14.zip ('Add-on saved.').
