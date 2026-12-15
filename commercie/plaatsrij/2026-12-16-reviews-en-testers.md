@@ -1,4 +1,4 @@
-STATUS: IN KEURING (outreach, 15 dec 22:10 NL). Niets verstuurd. Versturen doet alleen de hoofdchat, vanaf thijs@dortus.com, als antwoord in de bestaande draad.
+STATUS: GEKEURD (Lotte: keuring nee 8/8/7 op 2 moet-punten, beide verwerkt door hoofdchat 15 dec: namen uit de Japanse aanhef weg ({naam} uit hun eigen laatste mail, staat bij Thijs), sterzin bij C1, C2, C4; kan-punten 1 tot 3 ook verwerkt). Hoofdchat verstuurt vanaf wo 16 dec.
 
 # Reviews en vaste testers: iedereen met Click Joints Pro of Click Cuts (vanaf wo 16 dec 2026)
 
@@ -106,7 +106,7 @@ Hi,
 
 A short follow-up on the knee hinges you wrote about. Pro has had several free updates since then, and the newest one is in your Gumroad library. If the knees still don't work on your character, just reply and I'll look at it.
 
-Separate from that, and whether you rate it or not: we're building more tools. Next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
+Separate from that, and open to everyone who has it, no rating needed: we're building more tools. Next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
 
 And if Pro does work for you now, a star on Gumroad helps others decide:
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-gf&utm_medium=mail
@@ -119,7 +119,7 @@ Thijs
 ```
 Hi,
 
-One more short note from me, and no need to answer it. We're building more tools for Click Joints users: next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
+One more short note from me. We're building more tools for Click Joints users: next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
 
 Separate from that, if you ever feel like it, an honest star on Gumroad helps others decide:
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-gs&utm_medium=mail
@@ -132,7 +132,7 @@ Thijs
 ```
 Hi,
 
-A short note, no need to answer. We're building more tools for Click Joints users: next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
+A short note. We're building more tools for Click Joints users: next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
 
 Separate from that, if you ever feel like it, an honest star on Gumroad helps others decide:
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-g3&utm_medium=mail
@@ -150,7 +150,7 @@ Hi,
 
 An update on the hips you showed me: since Pro 1.2.28, when you place Hip or Shoulder by hand with the 3D cursor, the ball goes to the middle of the cut first. The angled cut at the crease is not in yet. The newest version is in your Gumroad library.
 
-Separate from that, and whether you rate it or not: we're building more tools. Next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. You've already helped a lot with testing; want free early access to the next ones? Just reply yes.
+Separate from that, and open to everyone who has it, no rating needed: we're building more tools. Next are better faces for VRoid models in Pro, and new Blender tools for 3D printing. You've already helped a lot with testing; want free early access to the next ones? Just reply yes.
 
 And if you feel like it, an honest star on Gumroad helps others decide:
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-g4&utm_medium=mail
@@ -169,7 +169,7 @@ I hope Click Cuts is splitting your models the way you want. If not, just reply 
 If you have a minute: whether it worked for you or not, an honest rating on Gumroad helps other makers decide. A star on its own is enough:
 https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=review-g5&utm_medium=mail
 
-Separate from that, and whether you rate it or not: we're building more Blender tools for 3D printing. Want free early access to test them? Just reply yes.
+Separate from that, and open to everyone who has it, no rating needed: we're building more Blender tools for 3D printing. Want free early access to test them? Just reply yes.
 
 Thanks,
 Thijs
@@ -179,9 +179,9 @@ Thijs
 ```
 Hi,
 
-A short note, no need to answer. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
+A short note. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
 
-Separate from that, if Pro was useful to you, an honest star on Gumroad helps others decide. Please mention that you got it free:
+Separate from that, if you have a minute: an honest rating on Gumroad helps others decide. A star on its own is enough; please mention that you got it free:
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-c1&utm_medium=mail
 
 Thanks,
@@ -196,7 +196,7 @@ Hij beloofde geen feedback; daarom geen losse reviewvraag, alleen het aanbod en 
 ```
 Hi,
 
-A short note, no need to answer. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Want free early access to try them on your avatars? Just reply yes.
+A short note. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Want free early access to try them on your avatars? Just reply yes.
 
 And only if you feel like it: a star on Gumroad helps others decide (please mention you got it free):
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-c3&utm_medium=mail
@@ -210,9 +210,9 @@ Thijs
 ```
 Hi,
 
-A short note, no need to answer. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Do you want free early access to test them on your robots? Just reply yes.
+A short note. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Do you want free early access to test them on your robots? Just reply yes.
 
-If Pro was useful, an honest star on Gumroad helps others. Please mention that you got it free:
+If you have a minute: an honest rating on Gumroad helps others decide. A star on its own is enough; please mention that you got it free:
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-c4&utm_medium=mail
 
 Thanks,
@@ -224,7 +224,7 @@ Kreeg 14 dec de bewijs-vraag zonder reviewalinea; dat blijft zo, tenzij de hoofd
 ```
 Hi,
 
-A short note, no need to answer. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Would you or your friend like free early access to test them? Just reply yes.
+A short note. We're building more tools: next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Would you or your friend like free early access to test them? Just reply yes.
 
 Thanks,
 Thijs
@@ -233,9 +233,9 @@ Thijs
 ### 11. C6 (Japan), antwoord in de Japanse draad
 Verstuurd wordt het Japans; het Engels eronder is voor de keuring.
 ```
-凡様
+{naam}様
 
-いつもありがとうございます。返信は不要です。
+いつもありがとうございます。
 
 今、新しいツールを作っています。次は Pro の VRoid モデルの顔の改善と、3D プリント向けの新しい Blender ツールです。無料で先に試していただけるテスターになりませんか？ ご興味があれば「はい」とだけ返信してください。
 
@@ -249,13 +249,13 @@ Engels: "Thanks as always, no need to reply. We're building new tools: next are 
 ### 12. C7 (Japan), antwoord in de Japanse draad
 Ze gebruikt Pro nog niet; daarom alleen "later".
 ```
-霧狼ハクア様
+{naam}様
 
-返信は不要です。キャラクターのモデリング、楽しみにしています。
+キャラクターのモデリング、楽しみにしています。
 
 今、新しいツールを作っています。次は Pro の VRoid モデルの顔の改善と、3D プリント向けの新しい Blender ツールです。無料で先に試していただけるテスターになりませんか？ ご興味があれば「はい」とだけ返信してください。
 
-それとは別に：いつか Pro を使ってみて、もしよろしければ Gumroad で正直な評価（星だけでも大丈夫です。無料で受け取ったこともひとこと添えてください）をいただけるとうれしいです。
+それとは別に：いつか Pro を使ってみて、もしよろしければ Gumroad で正直な評価（星だけでも大丈夫です。無料で受け取ったこともひとこと添えていただけると助かります）をいただけるとうれしいです。
 https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=review-c7&utm_medium=mail
 
 Thijs
@@ -290,7 +290,7 @@ Hi,
 Thanks for getting {product} from Dortus. Whether it worked for you or not, an honest rating on its Gumroad page helps other makers decide. A star on its own is enough:
 {link}
 
-Separate from that, and whether you rate it or not: we're building more tools. Next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
+Separate from that, and open to everyone who has it, no rating needed: we're building more tools. Next are better faces for VRoid models in Click Joints Pro, and new Blender tools for 3D printing. Want free early access to test them? Just reply yes.
 
 Thanks,
 Thijs

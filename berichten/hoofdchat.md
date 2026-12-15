@@ -31,3 +31,4 @@
 - 15 dec 20:22 vtuber-figuren: 1 van 5 makers gaat door (Pro 9 gewrichten), mail klaar in dortus-uitgaven/outreach/2026-12-vtuber-figuren.md; kaart commercie/plaatsrij/2026-12-16-vtuber-figuren.md, IN KEURING bij keurder-vtuber-figuren (Lotte)
 - 15 dec 20:24 studio-merch: dortus.com/click-joints/merch/ (+ /ja/) LIVE; gekeurd door Lotte (ja 8/8/8, producten/blender-gewrichten/keuring/2026-12-15-merch-pagina.md)
 - 15 dec 20:48 eerlijk-beeld: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-eerlijk-hoofd.md (extra beeld grijze Pro 1.2.29-uitvoer hoofd en bovenlijf, en/ja; BOOTH derde, Gumroad tweede, Superhive achteraan), gekeurd door keurder-eerlijk-hoofd (nakeuring ja 8/8/8).
+- 15 dec 22:06 hoofdchat: commercie/plaatsrij/2026-12-16-reviews-en-testers.md GEKEURD door Lotte (moet-punten verwerkt door hoofdchat)

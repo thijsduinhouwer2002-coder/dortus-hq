@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261215T210338",
+   "namespace": "dortus",
+   "value": "Testersaanbod altijd in eigen alinea los van de reviewvraag; dagen 16-20 dec vol, klantmails gaan voor koude outreach",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797368618552,
+   "updatedAt": 1797368618552
+  }
+ ]
+}
