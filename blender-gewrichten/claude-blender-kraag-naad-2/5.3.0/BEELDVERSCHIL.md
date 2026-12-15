@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-blender-kraag-naad-2) (terugval: laatste run, geslaagd of niet)
-GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 49422265575, commit 9815f45c27c45667d71b9898d4d5dfa567a4e420, 2026-12-14T23:56:34Z
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+Referentie: run 49527584781, commit 73b312f2ee782e88ab5bb060de7ff99e6f422b2f, 2026-12-15T11:30:09Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -20,8 +20,8 @@ Referentie: run 49422265575, commit 9815f45c27c45667d71b9898d4d5dfa567a4e420, 20
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
-| 19-mens-x.png | 5897 px (0.284%), x 750 tot 1143, y 201 tot 703 | GROOT |
-| 2-gewricht-x.png | 4 px (0.000%), ruis | |
+| 19-mens-x.png | gelijk | |
+| 2-gewricht-x.png | 54 px (0.003%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
