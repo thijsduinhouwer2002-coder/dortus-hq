@@ -4,7 +4,7 @@ Concepten voor keuring. Nog niet inplannen. Laat de lopende proef ongemoeid.
 
 GEZIEN in README.txt van de gratis AvatarSample_D-kit en in Blender 4.3.2. Tien losse STL-bestanden uit Click Joints Pro, lichaamslengte 30 cm, grijs. Bron is de [vroege VRoid Studio alpha via OpenGameArt](https://opengameart.org/content/vroid-studio-cc0-models), CC0. De gekozen figuur komt overeen met die van eerlijk_hoofd.py. De kit kan uit een andere export komen. De beperkingen bij haar en kraag blijven zichtbaar.
 
-Echte Blender-viewport, met gescripte bewegingen en montage van aanwijzer, toetsen, menu-opnames, eigen muziek en effecten. Geen voice-over of AI-beeld. Geen fysieke print of passing getest. Beide MP4's staan naast deze kaart.
+Echte Blender-viewport, met gescripte bewegingen en montage van aanwijzer, toetsen, menu-opnames, eigen muziek (elektrische piano, bas en drums met TimGM6mb) en zachte klikeffecten. Geen voice-over of AI-beeld. Geen fysieke print of passing getest. Beide MP4's staan naast deze kaart.
 
 ## VRoid-Neck.mp4
 
