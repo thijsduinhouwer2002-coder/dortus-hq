@@ -40,7 +40,7 @@ OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de sca
 # steel kiest beste_maat alleen als geen stand een Good fit met een dikkere steel geeft (dan eerst een kleinere
 # hoekstand, met dezelfde kogel); Figure from rig slaat een kogel met een dunnere steel over (rig.steel_te_dun).
 NEK_MIN_MM = 3.0
-# Figure from rig (betaald/rig.py) zet dit aan: steel van NEK_MIN_MM gaat dan voor de grootste stand, ook met een
+# Figure from rig zet dit aan: steel van NEK_MIN_MM gaat dan voor de grootste stand, ook met een
 # tussenvorm. E2e 15 dec (MakeHuman in T-pose op 5.x): beide schouders weg; vermoeden (niet gezien in het log): de
 # kleinere schouderkogels haalden met smal en dik nergens 3 mm. Place joint zelf houdt de stand van voor 14 dec
 # (e2e toetsen_teksten).
