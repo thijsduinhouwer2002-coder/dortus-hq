@@ -1,4 +1,4 @@
-STATUS: DEELS GEPLAATST (Printables 14 dec, gepubliceerd 15 dec; Cults3D 15 dec; Thangs nog niet). GEKEURD (aparte keurder: nakeuring 2 deel C 8/8/8; blinde test hoofdbeeld GESLAAGD, Gemini 1,0, organisatie/blindtest/uitslag/voorbeeldfiguur-hoofd-2026-12-14-1726.md). Daan op het hoofdbeeld is gevraagd (berichten/daan.md) maar heeft nog niet gekeken. Nog niet geplaatst.
+STATUS: GEPLAATST (Printables 1957720, Cults3D en Thangs 1680794, 15 dec; zie geplaatst.md). GEKEURD (aparte keurder: nakeuring 2 deel C 8/8/8; blinde test hoofdbeeld GESLAAGD, Gemini 1,0, organisatie/blindtest/uitslag/voorbeeldfiguur-hoofd-2026-12-14-1726.md). Daan op het hoofdbeeld is gevraagd (berichten/daan.md) maar heeft nog niet gekeken. Nog niet geplaatst.
 
 # Gratis voorbeeldfiguur AvatarSample_G op Printables, Thangs, Cults3D (ma 14 dec 2026, voorbeeldfiguur-agent)
 
