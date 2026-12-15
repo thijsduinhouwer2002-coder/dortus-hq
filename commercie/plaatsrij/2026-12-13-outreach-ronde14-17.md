@@ -1,4 +1,4 @@
-STATUS: GEKEURD; mail 17, 19, 21, 22, 23, 24 VERSTUURD 15 dec ±16:00 (mail 18 Gabe 18:03); mail 8 tot 16 VERSTUURD 14 dec (ronde 16 compleet) (R-18 nagekeken, schoon). (hoofdchat 15:49: JA-nakeuring ja voor 1-5 en 8-10; tweede EN-nakeuring ja na moet T1, "holds a pose" vervangen door "poseable figure" in mail 17, 18, 19, 21, 22 door hoofdchat). Moet-punten verwerkt; EN-nakeuring van 11, 13 en 27 akkoord. Mail 20 geschrapt.
+STATUS: GEKEURD; mail 17, 19, 21, 22, 23, 24 VERSTUURD 15 dec ±16:00 (mail 18 Gabe VERSTUURD 15 dec 18:05); mail 8 tot 16 VERSTUURD 14 dec (ronde 16 compleet) (R-18 nagekeken, schoon). (hoofdchat 15:49: JA-nakeuring ja voor 1-5 en 8-10; tweede EN-nakeuring ja na moet T1, "holds a pose" vervangen door "poseable figure" in mail 17, 18, 19, 21, 22 door hoofdchat). Moet-punten verwerkt; EN-nakeuring van 11, 13 en 27 akkoord. Mail 20 geschrapt.
 
 # Click Joints: outreach ronde 14 tot 17, zo 13 tot wo 16 dec 2026 (28 makers)
 
