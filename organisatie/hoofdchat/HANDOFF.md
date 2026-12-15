@@ -4,6 +4,13 @@
 - Zeg nooit iets over de stand (wat af is, wat Thijs moet doen, wat ontbreekt) zonder het in DEZE ronde na te kijken in repo, CHANGELOG of live (curl, winkel). Niet uit een samenvatting of geheugen.
 - Weet je het niet zeker: eerst kijken, dan praten. Liever één zin later dan een fout advies.
 
+## Focus vanaf 15 dec avond (Thijs: "gewoon nu doen, meer agents, goed afkijken")
+Doel: aankopen die vanzelf komen. Drie sporen, elk eerst afkijken:
+1. Gevonden worden: VRoid-figuurpagina op dortus.com (EN en JA), lange YouTube-tutorial op huidige versies, elke week een informatieve Short.
+2. Winkelpagina verkoopt: elleboog-graden op Gumroad-covers gelijk, afkijken bij Cleave/CatPin/SlicerJoint, reviewvraag aan codehouders, Pro-thumbnail na blinde test.
+3. Anderen verkopen: 30 makers in drie groepen (VTuber/VRoid, gamestudio, merch- en printmakers), 40% affiliate of code voor een post; per groep meten.
+Niet: bouwen aan gratis of Pro (pas v1.3), nieuwe winkels, reclameclips.
+
 ## Vaste feiten (nagekeken 15 dec)
 - Search Console: dortus.com zit erin sinds uiterlijk 18 nov (googlea547bc0bcbdf5f4e.html). Nooit meer aan Thijs vragen. Probleem is ranking van de 3D-pagina's, niet aanmelding.
 - Masterplan stap 1 (winkels, site, droom eerst): af. Stap 2 gratis versie: af (Mixamo-schaal 0.1.10, Rate-knop 0.1.11, voorbeeldfiguur, kogelfix 0.1.13, kraag-naad 0.1.14). Niets meer aan de gratis versie bouwen tot v1.3 (pas na 30 tot 50 verkopen).
