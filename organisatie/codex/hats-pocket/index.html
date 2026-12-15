@@ -1,0 +1,169 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hats of the Fallen · Nachtwacht</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111324;color:#fff4d4;min-height:100svh;display:grid;place-items:center;font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 50% 20%,#2d294b,transparent 70%),#10121f}main{width:min(846px,97vw);padding:16px 0}header,footer,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin:0 4px 17px}small{font-size:10px;font-weight:800;letter-spacing:2px;color:#edb879}h1{font: bold clamp(23px,5vw,39px) Georgia,serif;letter-spacing:-1px;margin:3px 0;color:#ffefcd}button{color:#f7ecd9;font:inherit;font-weight:650;font-size:13px;border:1px solid #554963;background:#282638;border-radius:8px;padding:10px 12px;cursor:pointer;box-shadow:0 2px #100f1f;touch-action:manipulation}button:hover{background:#403951;border-color:#ffc277}button:active{transform:translateY(2px)}button.on{color:#172126;background:#82dfbb;border-color:#b3f6d5}button:disabled{opacity:.52;cursor:default}#frame{overflow:hidden;background:#1a192c;border:1px solid #62536e;border-radius:16px;box-shadow:0 14px 50px #09071975}canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}nav{justify-content:space-between;padding:11px 16px;background:#242136;font-size:14px}strong{color:#ffcb78}#msg{padding:12px 16px;color:#b1f0d7;font-size:14px;min-height:46px;background:#242136;line-height:1.55}.tools{padding:16px}#hint{font-size:14px;color:#cbc1da;line-height:1.55;margin-top:12px}.shop{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.shop button{color:#ffd58b}footer{justify-content:space-between;margin:13px 3px;color:#b6aac9;font-size:12px}#reset{font-size:12px;color:#b6aac9;background:none;border:none;box-shadow:none;padding:6px}#shelf{display:flex;gap:5px;flex-wrap:wrap}#shelf span{display:inline-block;padding:6px 9px;border-radius:5px;background:#28263e}#shelf .got{color:#ffda8b}#goal{margin-left:auto;color:#f6cb86}#drag{cursor:grab;touch-action:none}body.mini{background:#10121f}body.mini main{position:fixed;bottom:2px;left:2px;width:min(462px,99vw);padding:0}body.mini header,body.mini .tools,body.mini footer,body.mini #goal{display:none}body.mini nav{padding:3px 8px;gap:4px;font-size:12px}body.mini #msg{font-size:12px;min-height:0;padding:4px 8px}body.mini nav button{padding:4px 7px;font-size:11px}body.mini canvas{height:auto;margin-top:-8.4%}body.mini nav{position:relative;z-index:1}body.mini #msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}button#bite{margin-left:auto;background:#563670;color:#ffdf92}#help{color:#e0d9eb;font-size:14px;line-height:1.6;border-top:1px solid #4d4359;padding:12px 0 0;margin-top:14px}#help b{color:#9ee3c9}@media(max-width:580px){button{padding:9px 8px;font-size:12px}.tools{padding:10px}#goal{margin-left:0}#bite{margin-left:0}nav{padding:7px;gap:6px}#msg{font-size:13px;padding:8px}.row{gap:5px}main{padding-top:5px}}
+</style>
+<main id="box"><header><div><small>DORTUS &nbsp; / &nbsp; NACHTWACHT</small><h1>Hats of the Fallen</h1></div><div class="row"><button id="sound">Geluid uit</button><button id="how">Speluitleg</button></div></header>
+<div id="frame"><nav><b id="drag">⠿ &nbsp; Gloop</b><strong id="stats"></strong><span id="goal"></span><button id="speed">1×</button><button id="pause">Pauze</button><button id="mini">Klein</button></nav>
+<canvas id="scene" width="480" height="154" aria-label="Twee routes naar Gloop. Klik op een gestippeld vak om een val te zetten."></canvas>
+<div id="msg" aria-live="polite"></div><div class="tools">
+<div class="row"><button id="gate">Route ↑</button><button id="spring">1 · Veer</button><button id="glue">2 · Lijm</button><button id="erase">Wegnemen</button><button id="bite">Gloop hapt</button></div>
+<div id="hint"></div><div class="shop"><button id="more"></button><button id="grow"></button><button id="luck"></button></div>
+<div id="help" hidden><b>Doel</b> · Verzamel zes hoeden. Kies een val en klik op een leeg vak. Klik op een andere val om hem te vervangen. Het wegnemen van een val geeft de volledige prijs terug.<br><b>Route</b> · De pijl bij de splitsing bepaalt het pad. Verander de route voordat een bezoeker de splitsing voorbij is. Een veer vangt wandelaars, lijm vangt springers. Terugkerende dieven en verkenners ontwijken het rode vak. Plaats de val verderop of wissel van pad.<br><b>Gloop</b> · Laat hem happen als een bezoeker binnen de groene kring komt. Gloop hapt vanzelf bij nieuwe bezoekers. Bij terugkeerders moet je zelf happen. Een kroon vraagt twee treffers. Upgrade Gloop voor meer bereik en sneller herstel.<br><b>Toetsen</b> · R wisselt de route, 1 en 2 kiezen een val, spatie laat Gloop happen en P pauzeert. Sleep in kleine modus aan ⠿. Je voortgang wordt lokaal bewaard.</div>
+</div></div><footer><div id="shelf"></div><button id="reset">Opnieuw beginnen</button></footer></main>
+<script>
+const $=s=>document.getElementById(s),c=$('scene'),ctx=c.getContext('2d'),key='dortus-hats-pocket-1',xs=[154,246,338],ys=[78,130],gold='#ffd276',mint='#84f6be',ink='#171628'
+let g,newgame=()=>({money:18,hats:[],score:0,route:0,tiles:[0,0,0,0,0,0],level:0,luck:0,limit:2,count:0,cd:0,next:3,queue:[],people:[],time:0}),tool=1,mini=false,paused=false,speed=1,sound=false,audio,fx=[],flash=0
+try{g=JSON.parse(localStorage.getItem(key))||newgame()}catch{g=newgame()}
+let say=s=>$('msg').textContent=s,save=()=>{try{localStorage.setItem(key,JSON.stringify(g))}catch{}}
+const names=['Muts','Puntmuts','Baret','Hoge hoed','Verenhoed','Kroon'],colors=['#ff7770','#bd92ff','#6ad9e2','#89b4ff','#89dd88','#ffcd57'],heroes=['Pim','Mira','Jip','Otis','Nox','Koning Pip']
+function beep(f){if(!sound)return;audio??=new AudioContext();let a=audio.createOscillator(),v=audio.createGain();v.gain.value=.055;a.type='triangle';a.frequency.value=f;v.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.28);a.connect(v).connect(audio.destination);a.start();a.stop(audio.currentTime+.3)}
+function pop(x,y,s,color=gold){fx.push({x,y,s,color,t:1.5})}
+function ui(){
+ $('stats').textContent='◆ '+g.money+'   ·   '+g.score+' vangsten'
+ $('goal').textContent=g.hats.length===6?'Collectie compleet!':g.hats.length+'/6 hoeden'
+ $('gate').textContent='Route '+(g.route?'↓ onder':'↑ boven')
+ $('speed').textContent=speed+'×';$('pause').textContent=paused?'Verder':'Pauze'
+ ;['erase','spring','glue'].forEach((id,i)=>$(id).classList.toggle('on',i===tool))
+ $('hint').textContent=['Klik op een bezet vak voor +6 goud.','Klik op een vak voor een veer. Vangt wandelaars.','Klik op een vak voor lijm. Vangt springers.'][tool]+'  '+g.tiles.filter(Boolean).length+'/'+g.limit+' vallen geplaatst · 6 goud per val.'
+ for(let [id,label,prop,cap,cost] of [['more','Valplek','limit',6,12*(g.limit-1)],['grow','Groei','level',3,10*(g.level+1)],['luck','Bonusgoud','luck',3,14*(g.luck+1)]]){
+ const b=$(id);b.textContent=label+(g[prop]>=cap?' ✓':' +  ·  '+cost+' ◆');b.disabled=g[prop]>=cap||g.money<cost;b.onclick=()=>{if(g.money<cost||g[prop]>=cap)return;g.money-=cost;g[prop]++;say(label+' verbeterd.');beep(575);ui()}}
+ $('shelf').innerHTML=names.map((n,i)=>g.hats.includes(i)?'<span class="got">✦ '+n+'</span>':'<span>· · ·</span>').join('')
+ save()
+}
+function place(k){
+ let old=g.tiles[k];if(!old&&tool&&g.tiles.filter(Boolean).length>=g.limit){say('Alle plekken bezet. Neem een val weg of koop een extra plek.');return}
+ if(!old&&tool&&g.money<6){say('Je hebt 6 goud nodig. Verplaats een bestaande val.');return}
+ if(old===tool)return
+ g.money+=6*(!!old-!!tool);g.tiles[k]=tool;beep(320+tool*180);say(['Val teruggenomen.','Veer klaar voor wandelaars.','Lijm klaar voor springers.'][tool]);ui()
+}
+function gate(){g.route^=1;beep(400);say('De volgende bij de splitsing gaat '+(g.route?'onderlangs.':'bovenlangs.'));ui()}
+function spawn(){
+ let p=g.queue.shift()
+ if(!p){let id=[0,1,2,0,3,4,1,5,2,4,5,3][g.count++%12];p={id,memory:-1,visits:0};if(g.count>4&&g.count%3===0){let idx=g.tiles.findIndex((v,k)=>Math.floor(k/3)===g.route&&v===(id%2?2:1));if(idx>=0){p.memory=idx;p.visits=1}}}
+ Object.assign(p,{x:11,lane:-1,passed:0,hp:p.id===5?2:1,leap:0,last:-1});g.people.push(p)
+ say(heroes[p.id]+(p.visits?' kent je route! '+(p.memory>=0?'Ontwijkt vak '+(p.memory+1)+'. Hap zelf!':'Hap zelf of plaats een val.'):(p.id===5?' draagt een kroon. Twee treffers nodig.':p.id%2?' springt over veren. Gebruik lijm.':' loopt. Plaats een veer.')))
+}
+function py(p){return p.lane<0?104:104+(ys[p.lane]-104)*Math.min(1,(p.x-63)/44)}
+function hit(p){
+ if(--p.hp>0){pop(p.x,py(p)-25,'Nog 1!',gold);beep(300);return}
+ let reward=5+p.visits*2+g.luck+(p.id===5?7:0)
+ p.dead=true;g.money+=reward;g.score++;let fresh=!g.hats.includes(p.id);if(fresh)g.hats.push(p.id)
+ pop(p.x,py(p)-20,'+'+reward+' ◆',gold);flash=.4;beep(712);say(fresh&&g.hats.length===6?'Alle hoeden verzameld! Hoeveel vangsten haal je?':heroes[p.id]+' gevangen! '+(fresh?'Nieuw in je collectie · '+names[p.id]:'+'+reward+' goud'));ui()
+}
+function bite(manual){
+ if(g.cd>0)return
+ let targets=g.people.filter(p=>!p.dead&&p.x>=380-13*g.level)
+ if(!targets.length){if(manual)say('Wacht tot de held in de groene zone is.');return}
+ g.cd=12-2*g.level;flash=.4;for(let p of targets)hit(p)
+}
+function tick(dt){
+ g.time+=dt;flash=Math.max(0,flash-dt);g.cd=Math.max(0,g.cd-dt);g.next-=dt
+ if(g.next<=0){spawn();g.next=Math.max(3.1,6.8-g.score*.12)}
+ for(let p of g.people){
+ if(p.dead)continue
+ p.x+=(p.id===5?29:39+p.id*2)*dt;p.leap=Math.max(0,p.leap-dt)
+ if(p.lane<0&&p.x>=63)p.lane=g.route
+ while(p.passed<3&&p.x>=xs[p.passed]){
+ let k=p.lane*3+p.passed++,v=g.tiles[k];if(!v)continue
+ p.last=k
+ if(k!==p.memory&&(p.id===5||v===(p.id%2?2:1)))hit(p)
+ else{p.leap=.48;pop(p.x,py(p)-18,k===p.memory?'Herken ik!':'Mis!', '#ffa989');beep(195)}
+ }
+ if(p.dead)continue
+ if(p.x>414&&p.visits===0)bite(false)
+ if(p.x>453&&!p.dead){p.dead=true;if(p.visits<2)g.queue.push({id:p.id,memory:p.last,visits:Math.min(5,p.visits+1)});say(p.visits>=2?heroes[p.id]+' is voorgoed ontsnapt.':heroes[p.id]+' ontsnapt en komt terug. '+(p.last>=0?'Verplaats val '+(p.last+1)+'.':'Leg een val op de route.'));pop(439,84,'Tot zo!');beep(120)}
+ }
+ g.people=g.people.filter(p=>!p.dead);fx=fx.filter(f=>(f.t-=dt)>0)
+}
+function rect(x,y,w,h,k){ctx.fillStyle=k;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function ellipse(x,y,w,h,k){for(let j=-h;j<=h;j++){let l=Math.round(w*Math.sqrt(1-(j/h)**2));rect(x-l,y+j,l*2+1,1,k)}}
+function text(x,y,s,k=gold,n=8){ctx.font='bold '+n+'px monospace';ctx.textAlign='center';ctx.lineWidth=2;ctx.strokeStyle=ink;ctx.strokeText(s,x,y);ctx.fillStyle=k;ctx.fillText(s,x,y)}
+function glow(x,y,r,col){let f=ctx.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,col);f.addColorStop(1,'#00000000');rect(x-r,y-r,2*r,2*r,f)}
+function hat(x,y,id){
+ const col=colors[id]
+ rect(x-8,y,17,3,ink);rect(x-7,y,15,2,col)
+ if(id===5){for(let j=-6;j<=6;j+=6){rect(x+j-1,y-6,3,7,col);rect(x+j-1,y-8,3,2,'#fff0ae')}rect(x-6,y-3,13,4,col);rect(x-1,y-2,3,3,'#ea5363')}
+ else if(id===1){for(let j=0;j<10;j++)rect(x-5+j*.7,y-j,11-j,1,col);rect(x+1,y-10,3,2,gold)}
+ else if(id===3){rect(x-5,y-9,11,10,col);rect(x-5,y-3,11,2,ink)}
+ else{ellipse(x,y-2,6,4,col);if(id===4){rect(x+3,y-9,3,8,gold);rect(x+5,y-11,3,4,gold)}else rect(x-1,y-8,3,3,white)}
+ rect(x-5,y-3,3,1,'#fff4bf')
+}
+const white='#fff6d8'
+let seed=412;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function world(){
+ let sky=ctx.createLinearGradient(0,0,0,47);sky.addColorStop(0,'#38316a');sky.addColorStop(1,'#ef8e83');rect(0,0,480,154,'#1c182d');rect(0,0,480,46,sky)
+ for(let j=0;j<65;j++)rect(rand()*480,rand()*31,1,1,white)
+ glow(392,20,37,'#ffb566aa');ellipse(392,19,13,13,'#fff0ba')
+ for(let j=0;j<2;j++)for(let x=0;x<480;x++){
+ let h=8+Math.sin(x*.038+j*5)*5+Math.cos(x*.1+j)*3+rand()*2+9*(1-j);rect(x,46-h,1,h+1,j?'#25203e':'#534273')}
+ for(let j=0;j<37;j++){
+ let x=rand()*480,h=8+rand()*21;for(let z=0;z<h;z++){let w=z*.24;rect(x-w,44-h+z,w*2,1,'#211d37')}}
+ for(let x=0;x<480;x+=5){rect(x,41-rand()*3,5,5,'#45796c');rect(x,40-rand()*2,5,2,'#8dc37f')}
+ for(let i=0;i<30;i++){let x=rand()*480;rect(x,37,2,4,'#abd483');rect(x-1,36,4,2,i%2?gold:'#ff989c')}
+ for(let y=46;y<154;y+=9)for(let x=-(y%2)*11;x<480;x+=23)rect(x,y,22,8,['#2d253e','#32273e','#372b43','#2a233a'][Math.floor(rand()*4)])
+ for(let x=115;x<400;x+=46){ellipse(x,68,17,19,'#211c34');rect(x-17,67,35,62,'#211c34');rect(x-19,51,3,78,'#483451');rect(x-21,58,8,4,'#654359')}
+ for(let y of ys){
+ for(let x=101;x<392;x+=12){rect(x,y,12,9,'#171326');rect(x,y,11,6,'#75506a');rect(x,y,11,2,'#c48572');rect(x+rand()*7,y+3,4,1,'#9b6163')}
+ for(let x=0;x<44;x++){let z=104+(y-104)*x/44;rect(62+x,z,2,5,'#765368');rect(62+x,z,2,1,'#d69971')}
+ }
+ rect(0,104,64,6,'#896379');rect(0,104,64,2,gold);rect(390,105,90,6,'#896379');rect(390,105,90,2,gold)
+ for(let i=0;i<63;i++)rect(419+rand()*60,103-rand()*5,4,2,i%2?gold:'#cc7246')
+ for(let i=0;i<19;i++){let x=rand()*480,h=rand()*10+4;rect(x,152-h,2,h,'#efd2bc');ellipse(x,152-h,4,2,i%3?'#ed786f':'#87cfc1');rect(x-2,151-h,2,1,white)}
+}
+world();let bg=ctx.getImageData(0,0,480,154)
+function draw(){
+ ctx.putImageData(bg,0,0);let t=g.time
+ for(let x of [18,202,294,460]){
+ let y=63+Math.sin(t*5+x)*1.3;glow(x,y,26,gold+'66');rect(x-2,y+2,5,7,'#974d46');ellipse(x,y,3,4,'#fb8254');rect(x-1,y-4,3,6,'#fff2a1')
+ }
+ for(let i=0;i<23;i++)rect((i*37+4*Math.sin(i+t))%480,15+(i*17%22)+3*Math.cos(t+i),1.5,1.5,'#fff5b3')
+ for(let i=0;i<2;i++)for(let j=0;j<44;j++)rect(62+j,104+(ys[i]-104)*j/44,2,2,i===g.route?mint:'#655367')
+ ellipse(55,96,12,12,ink);ellipse(55,96,10,10,mint);ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();let dy=g.route?1:-1;ctx.moveTo(50,96-5*dy);ctx.lineTo(60,96+5*dy);ctx.lineTo(60,96-2*dy);ctx.moveTo(60,96+5*dy);ctx.lineTo(53,96+5*dy);ctx.stroke()
+ rect(380-13*g.level,50,73+13*g.level,83,g.cd>0?'#ec826011':'#5bebaf26')
+ for(let k=0;k<6;k++){
+ let x=xs[k%3],y=ys[k<3?0:1],v=g.tiles[k]
+ let col=g.people.some(p=>p.memory===k)?'#ff7184':g.route===(k<3?0:1)?mint:'#92819f'
+ rect(x-17,y-15,34,15,'#201e35');ctx.strokeStyle=col;ctx.setLineDash([3,2]);ctx.strokeRect(x-16.5,y-14.5,33,14);ctx.setLineDash([])
+ if(!v)text(x,y-4,'+ '+(k+1),col,9)
+ if(v===1){rect(x-11,y-3,23,3,'#b56346');for(let z=0;z<3;z++)rect(x-5+z%2*3,y-5-z*3,9,2,white);rect(x-11,y-13,23,4,'#fa7363');rect(x-10,y-13,20,1,white)}
+ if(v===2){ellipse(x,y-3,13,3,'#9a6dd9');ellipse(x-4,y-5,6,4,'#c69bff');rect(x-6,y-7,4,2,white);ellipse(x+6,y-9+2*sinT(t),2,2,'#c69bff')}
+ }
+ let gx=432,gy=94+Math.sin(t*3)*1.7,r=14+g.level*2+flash*9
+ ellipse(gx,104,r+3,3,ink);ellipse(gx,gy,r+1,12,ink);ellipse(gx,gy,r,11,'#3cc599');ellipse(gx-1,gy-3,r-3,8,'#78efbc');rect(gx-9,gy-8,4,2,white)
+ for(let x of [-6,3]){rect(gx+x,gy-4,4,6,ink);rect(gx+x,gy-4,2,2,white)}
+ rect(gx-3,gy+3,6,flash>0?5:2,ink)
+ g.hats.slice(-4).forEach((id,j)=>hat(gx+Math.sin(t*2+j)*2,gy-12-j*6,id))
+ for(let p of g.people){
+ let x=p.x,y=py(p);if(x>382)y+= (104-y)*Math.min(1,(x-382)/30)
+ ellipse(x,y,7,1,ink);y-=12*Math.sin(p.leap/.48*Math.PI);let step=Math.sin(t*16)*2
+ rect(x-4,y-6,3,6-Math.max(0,step),ink);rect(x+2,y-6,3,6+Math.min(0,step),ink);rect(x-5,y-12,11,8,colors[p.id]);rect(x-6,y-19,13,9,ink);rect(x-3,y-18,10,7,'#ffce98');rect(x+4,y-17,2,3,ink);hat(x,y-20,p.id)
+ if(p.visits)text(x-11,y-25,'!',red,10)
+ }
+ for(let f of fx)text(f.x,Math.max(14,f.y-(1.5-f.t)*12),f.s,f.color,10)
+ $('bite').textContent=g.cd>0?'Hap · '+Math.ceil(g.cd)+' s':'Gloop hapt';$('bite').disabled=g.cd>0
+ if(paused){rect(0,0,480,154,'#100d2090');text(240,83,'PAUZE',white,16)}
+}
+const red='#ff8474',sinT=Math.sin
+c.onclick=e=>{let b=c.getBoundingClientRect(),x=(e.clientX-b.left)*480/b.width,y=(e.clientY-b.top)*154/b.height
+ if(x<100)return gate();if(x>378)return bite(true)
+ let k=(y<95?0:3)+Math.min(2,Math.max(0,Math.round((x-154)/92)))
+ if(mini)tool=(g.tiles[k]+1)%3
+ place(k);ui()
+}
+$('gate').onclick=gate;$('bite').onclick=()=>bite(true)
+;['erase','spring','glue'].forEach((id,i)=>$(id).onclick=()=>{tool=i;ui()})
+$('how').onclick=()=>{$('help').hidden=!$('help').hidden}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Geluid aan':'Geluid uit';beep(621)}
+$('pause').onclick=()=>{paused=!paused;ui()}
+$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;ui()}
+$('reset').onclick=()=>{if(confirm('Alle hoeden en goud wissen en opnieuw spelen?')){g=newgame();fx=[];paused=false;speed=1;tool=1;start()}}
+$('mini').onclick=()=>{mini=!mini;document.body.classList.toggle('mini',mini);$('mini').textContent=mini?'Groter':'Klein';$('box').style.cssText='';say(mini?'Klik op een vak om te wisselen. Sleep aan ⠿.':'Kies een val en klik op een vak.')}
+let drag=null;$('drag').onpointerdown=e=>{if(!mini)return;let r=$('box').getBoundingClientRect();drag=[e.clientX-r.left,e.clientY-r.top];e.target.setPointerCapture(e.pointerId)}
+$('drag').onpointermove=e=>{if(!drag)return;let box=$('box');box.style.cssText='bottom:auto;left:'+Math.max(0,Math.min(innerWidth-box.offsetWidth,e.clientX-drag[0]))+'px;top:'+Math.max(0,Math.min(innerHeight-box.offsetHeight,e.clientY-drag[1]))+'px'}
+$('drag').onpointerup=$('drag').onpointercancel=()=>drag=null
+document.onkeydown=e=>{if(e.repeat)return;let id=({'1':'spring','2':'glue',r:'gate',' ':'bite',p:'pause'})[e.key];if(id){e.preventDefault();$(id).click()}}
+function start(){say(g.count?'De nacht gaat verder. Klik op een vak om je val te wijzigen.':'Pim komt bovenlangs. Klik op vak 1 om een veer te plaatsen.');ui()}
+start();let last=performance.now()
+function loop(now){let dt=Math.min(.12,(now-last)/1000);last=now;if(!paused){tick(dt*speed);if(Math.floor(g.time)!==Math.floor(g.time-dt*speed))save()}draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop)
+</script></html>
