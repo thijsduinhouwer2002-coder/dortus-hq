@@ -41,9 +41,9 @@ OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de sca
 # hoekstand, met dezelfde kogel); Figure from rig slaat een kogel met een dunnere steel over (rig.steel_te_dun).
 NEK_MIN_MM = 3.0
 # Figure from rig zet dit aan: steel van NEK_MIN_MM gaat dan voor de grootste stand, ook met een
-# tussenvorm. E2e 15 dec (MakeHuman in T-pose op 5.x): beide schouders weg; vermoeden (niet gezien in het log): de
-# kleinere schouderkogels haalden met smal en dik nergens 3 mm. Place joint zelf houdt de stand van voor 14 dec
-# (e2e toetsen_teksten).
+# tussenvorm. Vangnet: een kogel met een te dunne steel slaat Figure from rig anders over. (E2e 15 dec, MakeHuman in
+# T-pose op 5.x: de schouders vielen weg om een andere reden, de Auto-maat; zie kies_auto.) Place joint zelf houdt de
+# stand van voor 14 dec (e2e toetsen_teksten).
 NEK_EERST = [False]
 # Vorm v0.3 (8 nov, Bram): onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
 # over het hele bereik vrij blijft. De naad tussen deel A en B is een bol om het kogelmidden (straal: grootste
@@ -80,7 +80,11 @@ def maten(inst, u, kogel_mm=None, hoek=HOEKEN[0], dik=True):
     r = (inst.kogel_mm if kogel_mm is None else kogel_mm) / 2 * u
     s = inst.speling_mm * u
     klik = getattr(inst, "opening", KLIK)  # instelling Opening (standaard KLIK); dik: trechter begint daar
-    if dik is True:
+    if dik == "oud":
+        # Vorm van voor 14 dec (rand en trechter op OPENING_SMAL, geen klikcilinder): alleen om de kogelmaat te kiezen
+        # (kies_auto), zodat Auto dezelfde kogel kiest als voor 14 dec (besluit hoofdchat 14 dec).
+        begin = klik = min(OPENING_SMAL, klik)
+    elif dik is True:
         begin = klik
     elif dik is False:
         begin = min(OPENING_SMAL, klik)
@@ -152,7 +156,7 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
     """(maat, kleur, wand, uitleg). Kogel: de grootste hoekstand (30, 25, 20) met Good fit; geen Good fit,
     dan de grootste met Tight; ook geen Tight, dan de stand 20 (rood: niet snijden, melding TE_DUN).
     Stand en vorm zoals voor 14 dec (dik, dan smal), daarna bij die stand de dikste tussenvorm uit VORMEN met Good
-    fit. vormen: alleen deze vormen per stand (kies_auto: smal).
+    fit. vormen: alleen deze vormen per stand (kies_auto: "oud", de vorm van voor 14 dec).
     Op de maat staat "pogingen": per geprobeerde stand en vorm de kleur, wand en nek (voor cj_pogingen)."""
     if inst.soort != "KOGEL":
         m = maten(inst, u, kogel_mm)
@@ -226,7 +230,7 @@ def kies_auto(inst, u, bvh, frame, breedte_mm):
         d -= passing.AUTO_STAP_MM
     eerste_krap = None
     for d in kandidaten:
-        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d, vormen=(False,))  # smal: ruimste wand, zelfde kogel
+        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d, vormen=("oud",))  # vorm van voor 14 dec: zelfde kogel
         if kleur == "groen":
             return d, "goed"
         if kleur == "oranje" and eerste_krap is None:

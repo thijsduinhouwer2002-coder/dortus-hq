@@ -666,6 +666,18 @@ def steel_te_dun(nieuw, u):
     return False
 
 
+def _log_maat(naam, nieuw, u, fout):
+    """Nakeuring 4 (15 dec, M1): een regel per kogel in de console (e2e-log): diameter, breedte bij de snede,
+    Auto-keuze, passing en de verhouding kogel gedeeld door breedte. Alleen lezen, verandert niets."""
+    for d in nieuw or []:
+        if d.get("cj_deel") in ("A", "B") and d.get("cj_soort", "KOGEL") == "KOGEL":
+            dia, b = 2 * float(d.get("cj_kogel_r", 0.0)) / u, float(d.get("cj_breedte_mm", -1.0))
+            print(f"cj-maat {naam}: kogel {dia:.2f} mm, breedte {b:.2f} mm, verhouding "
+                  f"{dia / b if b > 0 else -1:.2f}, auto {d.get('cj_auto_keuze', '?')}, passing "
+                  f"{d.get('cj_passing', d.get('cj_kleur', '?'))}, {'overgeslagen' if fout else 'geplaatst'}", flush=True)
+            return
+
+
 def kogel_te_klein(nieuw, u, deel=None):
     """Pro 1.1 (run 21): True als de automatische maat een kogel koos die veel kleiner is dan het lid (diameter onder
     0,4 keer de breedte bij de snede). Gezien op de MakeHuman-mens: kogel van 2,5 mm in een dij van 20,7 mm, Good
@@ -1271,6 +1283,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                         "when printed, place it by hand")
                             else:
                                 fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
+                            if soort != "HINGE":
+                                _log_maat(naam, nieuw, eenheid_per_mm(context.scene), fout)
                             if fout:
                                 draai_terug(context, doel, voor)
                                 ok, melding, vangnet = False, fout, fout
