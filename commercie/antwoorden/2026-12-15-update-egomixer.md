@@ -1,5 +1,5 @@
 # Antwoord aan 凡 / EgoMixer: de beloofde update is er (draad "自キャラのフィギュアについて", thijs@dortus.com)
-STATUS: GEKEURD 15 dec (aparte keurder, één keuring voor de drie update-mails: akkoord nee met moet-punten, die zijn letterlijk verwerkt zoals voorgesteld; kan-punten ook verwerkt). Pas versturen nadat gratis 0.1.13 en Pro 1.2.28 echt live staan (Gumroad Pro-zip vervangen); de hoofdchat brengt ze 15 dec uit en verstuurt daarna in de bestaande draad.
+STATUS: VERSTUURD 15 dec 10:09 (hoofdchat, in de bestaande draad, 'Bericht gestuurd'); GEKEURD 15 dec (aparte keurder, één keuring voor de drie update-mails: akkoord nee met moet-punten, die zijn letterlijk verwerkt zoals voorgesteld; kan-punten ook verwerkt). Pas versturen nadat gratis 0.1.13 en Pro 1.2.28 echt live staan (Gumroad Pro-zip vervangen); de hoofdchat brengt ze 15 dec uit en verstuurt daarna in de bestaande draad.
 Aanleiding: in commercie/antwoorden/2026-12-15-egomixer-ja.md (verstuurd 15 dec 08:11) is hem beloofd: 「公開しましたら、このメールでお知らせいたします」 en de Fit test strip aangeraden. Dit is die melding.
 Feiten met bron:
 - Opening kom 0,98 van de kogel in plaats van 0,85, na de eerste klantprint waarbij de kogels er niet in gingen; nek dikker bij dezelfde kogelmaat waar de wand het toelaat (producten/blender-gewrichten/CHANGELOG.md kop 0.1.13; winkel/plak-1.2.28.md).

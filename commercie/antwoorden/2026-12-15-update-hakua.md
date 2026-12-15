@@ -1,5 +1,5 @@
 # Antwoord aan 霧狼ハクア: de update van Click Joints is er (draad "A2Lでハクアさんのフィギュアを", thijs@dortus.com)
-STATUS: GEKEURD 15 dec (aparte keurder, één keuring voor de drie update-mails: akkoord nee met moet-punten, die zijn letterlijk verwerkt zoals voorgesteld; kan-punten ook verwerkt). Pas versturen nadat gratis 0.1.13 en Pro 1.2.28 echt live staan (Gumroad Pro-zip vervangen); de hoofdchat brengt ze 15 dec uit en verstuurt daarna in de bestaande draad.
+STATUS: VERSTUURD 15 dec 10:09 (hoofdchat, in de bestaande draad, 'Bericht gestuurd'); GEKEURD 15 dec (aparte keurder, één keuring voor de drie update-mails: akkoord nee met moet-punten, die zijn letterlijk verwerkt zoals voorgesteld; kan-punten ook verwerkt). Pas versturen nadat gratis 0.1.13 en Pro 1.2.28 echt live staan (Gumroad Pro-zip vervangen); de hoofdchat brengt ze 15 dec uit en verstuurt daarna in de bestaande draad.
 Aanleiding: na de eerste klantprint (Jim, 14 dec: kogels gingen er niet in, nek brak) is het kogelgewricht aangepast. Hakua heeft Pro Personal via code CJHAKUA (commercie/antwoorden/2026-12-15-hakua-code.md, verstuurd 15 dec 01:13) en wil met Pro een figuur voor haar A2L maken.
 Feiten met bron:
 - Opening kom 0,98 van de kogel in plaats van 0,85; nek dikker bij dezelfde kogelmaat waar de wand het toelaat (producten/blender-gewrichten/CHANGELOG.md kop 0.1.13; winkel/plak-1.2.28.md).
