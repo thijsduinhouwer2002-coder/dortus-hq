@@ -90,3 +90,27 @@ Blok 4: 「最大5人。」 → 「最大5人まで使えます。」 (Kan 4)
 5. Bij ③ 3Dプリンター iets voor wie geen printer heeft, alleen als het getest of door derden bevestigd is (bijv. een printservice die STL aanneemt). Niet verzinnen.
 6. Q&A Meshy/Tripo: 「Meshyのモデル（Mixamo形式のリグ）でテスト済みです。Tripoはまだテストしていません。」 (A6)
 7. Nagaan of beeld 1 uit Pro-uitvoer na Make watertight komt; zo niet, dan een tweede beeld met de echte uitvoer van dichtbij (C5).
+
+## Nakeuring, di 15 dec 2026 ±20:25 NL, Lotte
+Wat ik keurde: de verwerkte punten in `commercie/plaatsrij/2026-12-16-booth-ja.md` (regels 38, 43, 61 tot 69, 74 tot 78, 87, 88, 99, 106, 107, 117, sectie 2f). `check.py` op de kaart: OK.
+Akkoord: **ja**
+
+| Punt | Uitslag |
+|---|---|
+| Moet 1 | Gedaan, r.38: 「ひじとひざにはストッパー付きのヒンジが入ります」. Natuurlijk. |
+| Moet 2 | Gedaan, r.76: VRM 1.0-zin staat terug na stap 2. |
+| Moet 3 | Gedaan, r.87: letterlijk, geen 「少し」 meer, ボクセル erbij. |
+| Moet 4 | Gedaan, r.107: 利用規約-zin na het mailadres. |
+| Kan 1 tot 4 | Gedaan (r.38, 61, 63, 64, 69, 74, 78, 99, 106). Natuurlijk Japans. |
+| Kan 5 (r.43) | 「自分のものでなくても大丈夫。STLデータを受け付ける出力サービスや、プリンターを持っている友だちに頼む方法もあります」: eerlijk (geen dienst genoemd, geen belofte over resultaat), goed Japans, haalt de grootste afhaakdrempel weg. |
+| Kan 6 (r.117) | Klopt met `toetsen_meshy_rig.py` (heupen en knieën) en zegt eerlijk dat Tripo niet getest is. Kleine kanttekening: in die toets werden de heupen met reden overgeslagen; 「テストしました」 zegt niet dat ze erin kwamen, dus geen overdrijving. Mag zo. |
+| Nieuw r.88 | 「画像の色や目は、レンダーで元のモデルの色を重ねたものです。」 Klopt met 2f (figuur_kern.py), begrijpelijk Japans. |
+| 2f | Eerlijke en juiste risicobeschrijving van beeld 1; het extra grijze close-upbeeld blijft een Kan (besluit hoofdchat). |
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 8 | Opbouw als Kisetter (7721082), kop nu zonder vertaalzinnen, eerlijker dan Merge Armatures (6551022). Beeld blijft rustiger dan Kisetter. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 8 | Droom in 2 regels, geen printer nodig, gratis proberen en demo; de eerlijke blokken maken het geloofwaardig. |
+| Zou Thijs er trots op zijn? | 8 | Eerlijk, droom eerst, duidelijk beter dan live. |
+
+Blijft Kan: extra beeld met de echte grijze uitvoer van het hoofd (Kan 7, 2f). Hoofdbeeld zelf: blinde test (set click-joints-pro-booth-ja-16dec) apart.
