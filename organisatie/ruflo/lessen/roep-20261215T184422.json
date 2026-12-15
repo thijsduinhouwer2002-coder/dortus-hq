@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-roep-20261215T184422",
+   "namespace": "dortus",
+   "value": "Kitzip eerst zelf uitpakken voor een bestandsnaam in een beschrijving; Shorts-beschrijving zonder klikbare link",
+   "tags": [
+    "roep"
+   ],
+   "createdAt": 1797360262861,
+   "updatedAt": 1797360262861
+  }
+ ]
+}
