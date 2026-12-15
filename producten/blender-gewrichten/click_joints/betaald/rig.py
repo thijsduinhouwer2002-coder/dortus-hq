@@ -334,66 +334,6 @@ def midden_doorsnede(bvh, o, m, u):
     return o if _binnen_bvh(bvh, o) else None
 
 
-# Pro 1.2.30 (onderzoek 15 dec, nek van AvatarSample_D): op een dichte kopie met haar ligt achter de nek het
-# weggesmolten haar. midden_doorsnede neemt het midden tussen de eerste huidtreffers en dat valt dan tegen de rug of
-# een naad aan; Auto koos daar 3 mm in een nek van 20 mm (alleen als de hele figuur 300 mm is, niet bij Body precies
-# 300). Na die weigering nog een plek: het punt in het snijvlak met de meeste ruimte tot de huid, gemeten bij het
-# snijvlak en waar het kogelmidden komt (NEK_RUIM_VOOR keer de breedte verder langs de as).
-NEK_RUIM_VOOR = 0.25
-NEK_RUIM_BEREIK = 0.3   # zoeken tot 0,3 keer de breedte van het midden af
-NEK_RUIM_STAP_MM = 0.5
-
-
-def ruimste_midden(bvh, o, m, u):
-    """Punt in het vlak door o dwars op de lidas (kolom 2 van m) met de grootste kleinste afstand tot de huid, gemeten
-    in o en NEK_RUIM_VOOR keer de breedte verder langs de as. Grof raster, dan fijn rond het beste punt. None als o
-    buiten de mesh ligt of geen breedte heeft."""
-    from .. import passing
-    if not _binnen_bvh(bvh, o):
-        return None
-    b = passing.smalste_breedte(bvh, m)
-    if not b:
-        return None
-    x, y = m.col[0].to_3d().normalized(), m.col[1].to_3d().normalized()
-    voor = m.col[2].to_3d().normalized() * NEK_RUIM_VOOR * b
-
-    def ruimte(p):
-        a, c = bvh.find_nearest(p), bvh.find_nearest(p + voor)
-        if a[0] is None or c[0] is None or not _binnen_bvh(bvh, p) or not _binnen_bvh(bvh, p + voor):
-            return -1.0
-        return min(a[3], c[3])
-
-    beste, score = o, ruimte(o)
-    stap = max(NEK_RUIM_STAP_MM * u, NEK_RUIM_BEREIK * b / 6)
-    for bereik, s in ((NEK_RUIM_BEREIK * b, stap), (stap, stap / 4)):
-        midden, n = beste, int(round(bereik / s))
-        for i in range(-n, n + 1):
-            for j in range(-n, n + 1):
-                p = midden + x * (i * s) + y * (j * s)
-                r = ruimte(p)
-                if r > score:
-                    beste, score = p, r
-    return beste if score > 0 else None
-
-
-def nek_ruim_plekken(context, doel, assen):
-    """Extra kandidaten voor de nek (zie NEK_RUIM_VOOR): per (matrix, mm) uit assen dezelfde as en hoogte, met het
-    kogelmidden op het ruimste punt. Alleen punten die echt anders liggen (meer dan een halve mm)."""
-    from ..eigenschappen import eenheid_per_mm
-    bvh = bvh_van(doel, context.evaluated_depsgraph_get())
-    u = eenheid_per_mm(context.scene)
-    uit = []
-    for k, mm in assen:
-        o = k.to_translation()
-        p = ruimste_midden(bvh, o, k, u)
-        if p is None or (p - o).length < 0.5 * u:
-            continue
-        n = k.copy()
-        n.col[3][:3] = p
-        uit.append((n, mm))
-    return uit
-
-
 def scharnier_plekken(context, doel, m, lengte, factoren=(0.0, 0.1, 0.2)):
     """Pro 1.1 (17 nov run 18): kandidaten voor een scharnier. Rigs zetten het bot van knie en elleboog vaak niet in
     het midden van het lid (MakeHuman-mens op 180 mm: elleboog 2,75 mm tot de voorkant en 6,55 tot de achterkant),
@@ -1236,9 +1176,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     precies_vanaf = len(kandidaten)
                     kandidaten = kandidaten + kogel_schuif(context, doel, mp, lengte)
                 if sleutel == "NECK":
-                    # 1.2.30: na alle gewone plekken het ruimste punt van het snijvlak (ruimste_midden), eerst met de
+                    # 1.2.30: na alle gewone plekken het ruimste punt van het snijvlak (nek_ruim.py), eerst met de
                     # lidas precies naar het kind. Komt alleen aan de beurt na een weigering.
                     eerst = [kandidaten[precies_vanaf]] if precies_vanaf is not None else []
+                    from .nek_ruim import nek_ruim_plekken
                     kandidaten = kandidaten + nek_ruim_plekken(context, doel, eerst + [kandidaten[0]])
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
