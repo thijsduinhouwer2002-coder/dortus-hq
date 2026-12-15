@@ -25,3 +25,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 10 dec 2026 22:54 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 21 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 15 dec 2026 ±22:36 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van c21c9ca..b3e3ddd: `platformen/blender/keuring/2026-12-15-auto-blender-gewrichten-b3e3ddd.md`. Moet en kan: **Moet:** niets voor deze wijziging, want de code is niet geregistreerd en het gratis deel is ongewijzigd. **Kan, maar hoort erbij vóór registreren in Pro 1.2.31 (dan is het een moet):** - Voor/na-beelden naast poging 1 bekijken, bij voorkeur ook van haar, strik, kraag en de ogen van dichtbij. - Een e2e-test of vaste proef die vastlegt dat het resultaat gesloten is en de terugval werkt. - Tijd en piek-RAM meten op een groot figuur. - Een tweede en derde figuur proberen (Mixamo, koperfiguur). - Daan keurt het uiterlijk. Zonder dat is akkoord voor uitbrengen nee. **Kan, klein:** - De dode regel  Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
