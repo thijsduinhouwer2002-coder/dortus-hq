@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-nek-vroid-20261215T191309",
+   "namespace": "dortus",
+   "value": "Neklot op VRoid D hangt op de schaal: toets op meer dan een maat, anders is groen geluk",
+   "tags": [
+    "nek-vroid"
+   ],
+   "createdAt": 1797361989182,
+   "updatedAt": 1797361989182
+  }
+ ]
+}
