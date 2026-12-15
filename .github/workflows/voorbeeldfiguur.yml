@@ -11,6 +11,7 @@ name: Gratis voorbeeldfiguur (CC0 VRoid-voorbeeldavatar door Click Joints Pro)
 # Ronde 4 (15 dec, keuring 7 op top niveau): smooth shading in de render (render.py), STL's ongewijzigd. Start alleen
 # bij workflow_dispatch of wijzigingen in de workflow of ontwerp/voorbeeldfiguur/bron/, niet bij elke push.
 # Ronde 3 (keuring nee, pose te stijf): linkerbeen hoog met gebogen knie, armen verschillend, figuur meer van opzij.
+# 15 dec 2026: alleen G opnieuw na kogelsteel 0.1.13/1.2.28, opening 0,98 (was 0,85); vrij_readme.py kent de schuif Opening.
 on:
   push:
     branches: [main]

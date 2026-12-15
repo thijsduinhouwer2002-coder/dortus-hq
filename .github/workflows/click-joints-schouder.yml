@@ -1,0 +1,48 @@
+name: Click Joints schouders in T-pose voor en na (15 dec)
+
+# 15 dec 2026: e2e stap 14 (toetsen_mens_t, MakeHuman-mens in T-pose) slaat op 5.x beide schouders over met "only a
+# tiny ball fits here", sinds de kogelreparatie van 14 dec. Deze run draait dezelfde toets in bpy 5.3.0 op de commit van
+# voor 14 dec (b8046807a, 13 dec gemeten: 9 van 9) en op deze commit, en zet de regels per schouder als annotatie
+# (cj-maat: kogel, breedte, Auto-keuze, passing, stand, nek, reden; cj-rig: kleinere kogel). Zet niets naar buiten.
+# Run 2 (15 dec): na de reparatie NEK_EERST (Tight met een steel van 3 mm als Good fit alleen dunner kan).
+# Run 3 (15 dec, hoofdchat): nooit Tight; Good fit met de dikste steel, overslaan pas onder 2,5 mm (maat.NEK_ONDER_MM).
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/click-joints-schouder.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schouder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        versie: [voor, na]
+    env:
+      V: ${{ matrix.versie }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: bpy 5.3.0, Pro-zip, MakeHuman
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgl1-mesa-dri xvfb zip >/dev/null
+          pip install -q bpy==5.3.0 numpy
+          if [ "$V" = voor ]; then git worktree add -q /tmp/bron b8046807af; else ln -s "$GITHUB_WORKSPACE" /tmp/bron; fi
+          (cd /tmp/bron/producten/blender-gewrichten && PRO_VERSIE=1.2.99 bash e2e/maak_zip.sh betaald)
+          curl -fsSL --retry 3 -o /tmp/mh_base.obj https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj
+      - name: toetsen_mens_t
+        run: |
+          cd /tmp/bron/producten/blender-gewrichten
+          timeout 2700 xvfb-run -a python3 e2e/toetsen_mens_t.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj > /tmp/t.log 2>&1 || true
+          grep -aE "\[cj-mens-t\]|cj-maat|\[cj-rig\]|Traceback|Error" /tmp/t.log | cut -c1-400 | tail -150
+          grep -aiE "cj-maat .*shoulder|\[cj-rig\].*shoulder" /tmp/t.log | cut -c1-900 | head -6 | sed "s/^/::notice title=schouder ${V}::/"
+          grep -aE "KLAAR|overgeslagen|minstens 8" /tmp/t.log | cut -c1-900 | tail -3 | sed "s/^/::notice title=uitslag ${V}::/"

@@ -111,3 +111,10 @@ Geschrapte crons (id, geplande tijd, onderwerp):
 - b3187a13 15/12 00:57 bewijs-vraag mail 1; 75f933d8 15/12 02:37 PANORA persmail; 86842a3b 16/12 03:18, f402ff7f 16/12 17:17, 9ff18597 18/12 17:57 (affiliates-ronde 2026-12-15)
 Blijven: de 3 wekkers, 26edd5d6 (Windows Update), 7b43eda0 (FREE2PRO verlopen).
 - 14 dec 20:56 Thijs "ga door" op de vraag kraag-naad: na deze kogelronde (e2e groen, nakeuring, gratis versie, kits D en G, Jim) meteen de ronde kraag-naad bouwen (korte vrije steel, kogel diep in het hoofd, zichtbare kraag/spleet zoals Dummy 13), met nieuwe toetsen die Daan keurt. Niet meer vragen.
+
+## 15 dec 08:11 na de kogeluitgave laten weten
+In hun eigen draad, met een gekeurde tekst: Jim (nieuwe delen D), 凡 / EgoMixer (beloofd: 'update komt binnen enkele dagen, ik laat het weten'), 霧狼ハクア (heeft Pro via CJHAKUA). Daarna de gepauzeerde outreach opnieuw inplannen (lijst hierboven).
+
+## 15 dec 11:10 outreach weer aan (kogelfix live, kits overal vervangen)
+Opnieuw ingepland (sessie-crons): 8860bf65 15/12 15:53 r17; c9735d9d 16/12 00:57 bewijs-vraag; 1244365e 16/12 02:27 r17; e152a891 16/12 02:07 r8 TokyoMakers+AobecoArt; 9885f3e4 16/12 02:37 PANORA (1.2.27 naar 1.2.28); 01eb6ce3 16/12 03:18 affiliates; 6021e58b 16/12 09:57 r21; dfc0d49d 16/12 15:07 herinneringen r4; e4dfd5c8 16/12 15:53 r17; a3ce1f11 16/12 17:17 affiliates; 404d6446 17/12 00:17 r23; 7135ca26 17/12 02:22 en 7841cfe3 17/12 15:22 (r9/r18 affiliates); b1b3a56d 17/12 02:57 r18 (plant zelf 10:13, 16:53, 18/12 16:53 in).
+NOG IN TE PLANNEN (oude tijden, zie lijst 14 dec): 18/12 02:22 + 15:22, 18/12 02:39 r23, 18/12 17:57 affiliates; 19/12 t/m 4/1 (r19 Benni, r20, r22, r10 vtuber, r11, r12, r13, 2026-12-19-outreach). Jim-mail 33eeba9a 15/12 15:07.

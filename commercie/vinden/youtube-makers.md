@@ -1,66 +1,55 @@
-# YouTube-makers, nieuw gevonden 2026-12-13
+# YouTube-makers, nieuw gevonden 2026-12-15
 
 Bron: YouTube Data API v3 (GEZIEN), workflow youtube-makers.yml. Geen mailadressen in deze openbare repo; "mail" zegt alleen of er een adres in de kanaalbeschrijving staat. Score = passende woorden plus winkels plus mail; buiten 1.000 tot 500.000 abonnees min 5. Alles in youtube-gezien.csv wordt niet nog eens getoond.
 
 | score | kanaal | land | abonnees | mail | winkels | gevonden via |
 |---|---|---|---|---|---|---|
-| 5 | [TomGrave3D](https://www.youtube.com/@tomgrave3d) | PL | 12000 | ja |  | blender character to 3d print: How to Model a Simple Character in Blender (Step-by-Step) |
-| 4 | [JayFazbear](https://www.youtube.com/@jayfazbearr) | US | 36700 | ja |  | indie game merch figure: Let&#39;s do a FNAF Toy Hunt at my local GameStop!! #FNAF #GameStop #ToyHunt |
-| 4 | [The Epic Guys](https://www.youtube.com/@theepicguys7) | GB | 2950 | ja |  | indie game merch figure: ENDO 02 PARTS AND SERVICE FNAF JAZWARES!? #fnaf #jazwares #news #leak #actionfig |
-| 4 | [AsaToshi_2nd](https://www.youtube.com/@asatoshi2nd) | JP | 137000 | ja |  | vroid model blender tutorial: Dance Trace Challenge（Two - bbno$）#shorts #animation #vroid #blender |
-| 3 | [AbyssalCactus](https://www.youtube.com/@abyssalcactus3d) | ? | 39400 | ja |  | blender character to 3d print: The PERFECT 3D-Printed Bearing… #3dprinting #bearing #shorts |
-| 3 | [zolpidemmm](https://www.youtube.com/@zolpidemmm) | HK | 23000 | ja |  | print my vtuber model: I PRINT MY ART LIKE THISS-‼️ #digitalart #art #digitalartist #relatable #funny # |
-| 3 | [Slant 3D](https://www.youtube.com/@slant3d) | US | 233000 | ja |  | blender character to 3d print: The ultimate snap-fit joint for 3D prints |
-| 3 | [Crystal Moonlitt](https://www.youtube.com/@crystalmoonlitt) | ? | 3360 | ja |  | print my vtuber model: I Turned My Drawing Into a 3D Vtuber Model |
-| 3 | [Heavenlys Dolls](https://www.youtube.com/@heavenlysdolls) | US | 452000 | ja |  | indie game merch figure: NEW Poppy Playtime PLUSH #shorts #viral #shortfeed #haul #collection #catnap #sm |
-| 3 | [Vograce](https://www.youtube.com/@vograce) | ? | 23600 | ja |  | vtuber merch figure acrylic: Big or Small size?Mami Tomoe’s head and body will no longer come apart!Up to 19% |
-| 3 | [Shift4cube](https://www.youtube.com/@shift4cube) | IN | 9330 | nee |  | resin kit doll 3d printed: Naruto Uzumaki 3D Printed Miniature 🔥 / Resin 3D Printing &amp; Curing #Shorts |
-| 3 | [GracefulFigures](https://www.youtube.com/@gracefulfigures) | GB | 4170 | ja |  | vtuber merch figure acrylic: I Spent $900+ on Hoyoverse Figures &amp; Merch... Was It Worth It? / Showcase &a |
-| 3 | [YacilMoon](https://www.youtube.com/@yacilmoonn) | GB | 2620 | ja |  | vtuber merch figure acrylic: Unboxing anime merch from JPfans 🤍✨#jpfans #animemerch #animeplush #animefigures |
-| 3 | [How I Roll](https://www.youtube.com/@howiroll) | ? | 3480 | ja |  | indie game plush figure kickstarter: Baba is You is live on Kickstarter now! Check out my full review now!#BoardGames |
-| 3 | [Zhain Gaming](https://www.youtube.com/@zhaingaming) | CL | 54600 | ja |  | indie game plush figure kickstarter: ENDACOPIA Jumpscares #shorts #gaming #endacopia |
-| 3 | [Visual Thinker](https://www.youtube.com/@visual_thinker_yt) | US | 125000 | ja |  | my oc as a figure 3d print: Turning a Concept Computer Case Into The Real Thing - Full Build |
-| 2 | [Damian Malliaros](https://www.youtube.com/@softwaregent7443) | GR | 20400 | ja |  | Mixamo character 3d print: What’s the Best AI 3D Model Texturing Tool? (Meshy 7 vs Tripo) |
-| 2 | [Dan - Smart Tutorials](https://www.youtube.com/@dansmarttutorials) | ? | 375000 | ja |  | VRChat avatar 3d print: Tripo AI Tutorial - 2026 / How to Create Production-Ready 3D Models / How to Use |
-| 2 | [The Hippie Hacker](https://www.youtube.com/@thehippiehacker-) | US | 41200 | ja |  | BJD 3d print: What 3D printer should you buy? A beginner’s guide |
-| 2 | [3D Printing Canada](https://www.youtube.com/@3dprintingcanada) | ? | 85100 | nee |  | blender character to 3d print: Here&#39;s How To Make Your Supports Easy To Remove - Model by 3D Paint Lab on M |
-| 2 | [Nized](https://www.youtube.com/@nized) | US | 272000 | ja |  | indie game merch figure: The Poppy Playtime Funko Pops ARE HERE! #poppyplaytime #huggywuggy #catnap |
-| 2 | [Kyle - Retrobeans](https://www.youtube.com/@theretrobeans) | GB | 118000 | ja |  | indie game merch figure: I found DANDYS WORLD in B&amp;M yet again 😯 #dandysworld #roblox #toys #bandm |
-| 2 | [Liqui AI](https://www.youtube.com/@liquiai) | US | 428000 | ja |  | Mixamo character 3d print: Meshy 6 / Create Production-Ready 3D Assets With AI |
-| 2 | [cozytealeaf](https://www.youtube.com/@cozytealeaf) | US | 173000 | ja |  | resin kit doll 3d printed: DIY home decor with 3d printing🍀✨ #cozyapartment #pinterestaesthetic #homedecor |
-| 2 | [Lucky Tran](https://www.youtube.com/@helloluckytran) | ? | 230000 | ja |  | resin kit doll 3d printed: why buy it when i can print it cuter?! 🎀 #bambulab #3dprinting #Printyourspace # |
-| 2 | [Hayden Schreier Builds](https://www.youtube.com/@haydenschreiermk2) | US | 47700 | ja |  | resin kit doll 3d printed: Porsche wanted $2,000... So I 3D printed it for $20 instead😳😳😳 #3dprinting #crea |
-| 2 | [Use New AI](https://www.youtube.com/@usenewai) | US | 293000 | ja |  | Mixamo character 3d print: Hi3D V3.0 Review: AI Image to 3D Model From One Photo |
-| 2 | [Taryn Lela ┃ manga_lela](https://www.youtube.com/@manga_lela) | US | 16100 | ja |  | vtuber merch figure acrylic: 7th Time Loop Cafe Merch |
-| 2 | [ChillyChivy](https://www.youtube.com/@chillychivy435) | ? | 87600 | ja |  | vtuber merch figure acrylic: Why Are Digital Circus Fans HATING On Ribbit Merch? #theamazingdigitalcircus #ta |
-| 2 | [Commander Jaime](https://www.youtube.com/@commanderjaime) | US | 6270 | ja |  | indie game plush figure kickstarter: Lavaddle is TOO CUTE! 😂 / Elestrals Awakened |
-| 2 | [Church Of Lia](https://www.youtube.com/@churchoflia) | US | 8410 | ja |  | vtuber merch figure acrylic: When you own a home but want to decorate like a wealthy vampire Shorts Vtuber Re |
-| 2 | [Watch & Learn Tutorials](https://www.youtube.com/@watchandlearntutorials1) | ? | 12700 | ja |  | vroid model blender tutorial: How To Import VRoid To Blender (2026) - Full Guide |
-| 2 | [Nefuu](https://www.youtube.com/@nefuu) | CL | 8920 | nee |  | vroid model blender tutorial: Togichu ✨ / VTuber 3D Model〚 VRoid + Blender Timelapse 〛62 |
-| 2 | [Ralphtailz](https://www.youtube.com/@ralphtailz) | ? | 23800 | ja |  | indie game plush figure kickstarter: Hollow Knight: Silksong เกมที่ทำให้ร้าน Steam ล่มในวันวางขายวันแรก #shorts |
-| 2 | [Grief](https://www.youtube.com/@griefspeaking) | US | 332000 | ja |  | indie game plush figure kickstarter: This ADORABLE Sunday Comic Is Actually DISTURBING / DWELLINGS Explained |
-| 2 | [DnDHunter](https://www.youtube.com/@thedndhunter) | CA | 27700 | ja |  | my oc as a figure 3d print: I Tried 3D Printing D&amp;D Miniatures… Was It Worth It? |
-| 2 | [AI Savvy](https://www.youtube.com/@theaisavvy) | US | 8160 | ja |  | vroid model blender tutorial: How to Connect Claude to Blender and Create AI Video References |
-| 2 | [3Dreamer 삼드리머](https://www.youtube.com/@3dreamer) | KR | 172000 | ja |  | my oc as a figure 3d print: I Made Link from The Legend of Zelda with a 3D Pen! |
-| 2 | [NR3D](https://www.youtube.com/@nr3dofficial) | ? | 27800 | nee |  | my oc as a figure 3d print: Only 1 minute!!Get your OC made into a physical figure!#figuremods  #figure |
-| 2 | [Shnoudles](https://www.youtube.com/@shnoudles) | ? | 67200 | ja |  | my oc as a figure 3d print: Creating my own Dandy&#39;s World figure |
-| 1 | [Maker3DPrint](https://www.youtube.com/@maker3dprint) | GB | 175000 | nee |  | blender character to 3d print: Custom 3D Printed Name Keychain, Personalized 3 Layer Design |
-| 1 | [Print N Repeat](https://www.youtube.com/@printnrepeat) | US | 21100 | nee |  | blender character to 3d print: AI Is Getting Scary Good.. Claude Can Model Anything! |
-| 1 | [StarNest Engineering](https://www.youtube.com/@starnestengineering) | BE | 12300 | nee |  | 3d printed action figure blender: 3D Printable Keyboard Clickers! |
-| 1 | [Forged By Filament](https://www.youtube.com/@forgedbyfilament) | ? | 8820 | nee |  | resin kit doll 3d printed: 3d printing a Frieren statue out of Resin! #3dprintinforbeginners #3dprintedprop |
-| 1 | [Mamikon Painting](https://www.youtube.com/@mamikonpainting) | GB | 36600 | nee |  | vtuber merch figure acrylic: Captain, Space King (the Kickstarter is live!) 1 of 4 minis I’ve done for the gu |
-| 1 | [Galactic Armory](https://www.youtube.com/@galacticarmory) | US | 394000 | nee |  | resin kit doll 3d printed: Spirit of Fire Model Kit 3D Print |
-| 1 | [Artinvader](https://www.youtube.com/@artinvader_) | DE | 15500 | nee |  | Mixamo character 3d print: Create Blender 3D Models in Seconds with Meshy AI |
-| 1 | [The Kit Kiln](https://www.youtube.com/@thekitkiln) | ? | 46300 | nee |  | resin kit doll 3d printed: This 3D Printed Master Sword assembles with NO GLUE |
-| 1 | [Formlabs](https://www.youtube.com/@formlabs) | US | 187000 | nee |  | resin kit doll 3d printed: SLA 3D-printed mold for silicone casting |
-| 1 | [osasart](https://www.youtube.com/@osasart) | US | 182000 | nee |  | Mixamo character 3d print: Claude just Rigged My Blender Character 😲 #shorts #claude #blender3d |
-| 1 | [Galactic3DEmpire](https://www.youtube.com/@galactic3dempire) | ? | 3710 | nee |  | resin kit doll 3d printed: Coolest 3D Printed Tanks (Part 3) #shorts #3dprinting #bambulab #ww1 #tank |
-| 1 | [JanTec Engineering](https://www.youtube.com/@jantecengineering) | DE | 56700 | nee |  | resin kit doll 3d printed: Chemically Smooth 3D Prints: PLA, PETG, ABS! #3dprinting #3dprinted #3dprinter |
-| 1 | [One12customs](https://www.youtube.com/@one12customs) | ? | 3260 | nee |  | resin kit doll 3d printed: Use a 3d resin printer from Elegoo to upgrade your action figure collection #cus |
-| 1 | [Jensen Dean](https://www.youtube.com/@jensendean) | AU | 302000 | nee |  | vtuber merch figure acrylic: I PAINTED Walt Disney With Mickey Mouse! 😳 #art #disney #mickeymouse #abstractar |
-| 1 | [Okie Doki Club](https://www.youtube.com/@okiedokiddlc) | US | 17800 | nee |  | indie game plush figure kickstarter: Everything New Coming to MiSide / Merch and Peaceful mode |
-| 1 | [Ron Swex Ch.](https://www.youtube.com/@ronswex) | US | 2610 | nee |  | vtuber merch figure acrylic: 🎄 Hololive Christmas Gifts 🎁 / Tokyo Station Official Shop Haul (Plushies &amp; |
-| 1 | [Koyuwho](https://www.youtube.com/@koyuwho) | ? | 4050 | nee |  | vtuber merch figure acrylic: 💚super green sketchbook page🎨Draw with me🌻with acrylic markers!🌈 |
-| 1 | [Indie Games Hub](https://www.youtube.com/@indiehub01) | ID | 306000 | nee |  | indie game plush figure kickstarter: Toymaker: Threads of Joy - Official Kickstarter Date Trailer |
-| 1 | [Joei / joeiwanko](https://www.youtube.com/@joeiwanko) | US | 46400 | nee |  | vtuber merch figure acrylic: UNBOX MY SLOW DAMAGE AND DMMD ACRYLICS 🎀 |
-| 1 | [Mlostep](https://www.youtube.com/@mlostep) | MY | 8080 | nee |  | indie game plush figure kickstarter: Baldi steals Cheese 🧀 |
+| 3 | [T3Collects](https://www.youtube.com/@t3collects) | US | 6570 | ja |  | indie game merch figure: @mcfarlane_toys_official Poppy's Playtime Figures found at Target 😱 #toyhunt |
+| 3 | [Layers with Luca](https://www.youtube.com/@layerswithluca) | US | 7020 | ja |  | vtuber figure 3d printed: 3D Printed Meccha Chameleon Figures #viral #3dprinting #3dprints #mecchachameleo |
+| 3 | [It's Lightning](https://www.youtube.com/@itslightnings) | ? | 108000 | ja |  | indie game merch figure: I Got Some of the MOST Accurate FNAF Merch That Actually EXISTS In The Games... |
+| 3 | [Gamefromscratch](https://www.youtube.com/@gamefromscratch) | CA | 292000 | nee | patreon.com | Mixamo character 3d print: Mesh2Motion - Stupidly Easy FREE Animation App! |
+| 2 | [Dan Kieft](https://www.youtube.com/@dankieft) | ? | 345000 | ja |  | Mixamo character 3d print: Claude + Blender Is The Best Way To Make AI Videos (Full Course) |
+| 2 | [Memodeth](https://www.youtube.com/@memodeth) | US | 3360 | nee |  | indie game merch figure: Buy Monika or nah? |
+| 2 | [Peek](https://www.youtube.com/@peekart12) | IN | 8330 | ja |  | print my vtuber model: THE NEW IBIS 3D MODEL IS HERE #art #digitalart #ibispaintx #artist #funny #tutor |
+| 2 | [Zac Frulloni](https://www.youtube.com/@zac-frulloni) | GB | 3340 | ja |  | Mixamo character 3d print: Tripo vs Meshy: Which AI 3D Model Is Actually Game-Ready? |
+| 2 | [Kenshin-shrts](https://www.youtube.com/@kenshnshrts-m6o) | US | 417000 | ja |  | 3d printed bjd articulated: 🎨 What Did This 9-Year-Old Create With A 3D Pen? 🤯 |
+| 2 | [Living Plastilins](https://www.youtube.com/@livingplastilins97-j) | ? | 55000 | ja |  | my oc as a figure 3d print: Making My Sprunki OC: Blue/Red Tank (from diep.io) NEW Phase 3 ! #sprunkioc #inc |
+| 1 | [Send to Print](https://www.youtube.com/@send_to_print) | ? | 19100 | nee |  | blender character to 3d print: Turn a Flat 3D Print into a 3D Form / Fusion 360 Tutorial |
+| 1 | [Aurelia Tempris](https://www.youtube.com/@aureliatempris) | US | 77200 | nee |  | vtuber merch figure acrylic: Painting My friend's FIRST Warhammer MINI / w/ @TheKyraNikita  !discord  !xe |
+| 1 | [Chroniko :33](https://www.youtube.com/@chroniko_o) | US | 77500 | nee |  | print my vtuber model: choose your character..... !!! ヽ(*・ω・)ﾉ  #envtuber #vtuber |
+| 1 | [ZeikoMiray](https://www.youtube.com/@zeikomiray) | US | 36300 | nee |  | VRChat avatar 3d print: hey you #furry #vrchat #comedy #comedyshorts #furries #shorts #shortsfilm #foryo |
+| 1 | [Chiyu](https://www.youtube.com/@chips_cooked) | ? | 207000 | nee |  | vtuber merch figure acrylic: Sell merch with ArtistStore!! |
+| 1 | [Ronnys 3d Prints](https://www.youtube.com/@ronnys3dprints) | ? | 33200 | nee |  | vtuber figure 3d printed: Astrobot!! #3dprinting #flashforge #ps5 #gaming #astrobot |
+| 0 | [Louis DeSimone / AI Game Dev Lab](https://www.youtube.com/@louisdesimone9191) | US | 6270 | nee |  | Mixamo character 3d print: Claude Can Make 3D Game Assets Now |
+| 0 | [Toybox 3d Printer](https://www.youtube.com/@toybox3dprinter) | ES | 4320 | nee |  | poseable figure 3d print: CHUBBY SPIDER-MAN 3D TOY! 🕷️ Custom Big Boy Spidey Figure on Turntable! #Shorts |
+| 0 | [Biscuitnoc](https://www.youtube.com/@spontaneous_face) | ? | 13600 | nee |  | indie game merch figure: Jazwares Bonnie & Withered Bonnie Endo Series Figure! Five Nights at Freddy& |
+| 0 | [Halloween fan1890](https://www.youtube.com/@halloweenfan-1890) | ? | 1140 | nee |  | indie game merch figure: FNAF Stuff At Walmart! #fnaf #fnafmerch #fivenightsatfreddys #fnafplushies #jazw |
+| 0 | [sacha antoine](https://www.youtube.com/@sachantoine) | ? | 3970 | nee |  | vtuber figure 3d printed: Part 1 of printing all Eevee evolutions🤩 #3dprinting #3dprinted #flareon #umbreo |
+| 0 | [WR10](https://www.youtube.com/@wr10draws) | ? | 28900 | nee |  | VRoid 3D print figure: Tried the new clipstudio paint 3D feature! Someone get the ref 🙏 #oc #digitalart |
+| 0 | [lanternhollow3d](https://www.youtube.com/@lanternhollow3d) | ? | 0 | nee | cults3d.com | vtuber figure 3d printed: Meet the Spooky Squad 🦇 Chibi Halloween 3D Prints #shorts |
+| 0 | [FunToys Corner](https://www.youtube.com/@funtoyscorner) | US | 6390 | nee |  | indie game merch figure: Unboxing and Review Five Nights at Freddy / Pigpatch vs Orville, Who Will Win? # |
+| 0 | [Versatile 3D](https://www.youtube.com/@versatile3dstudio) | CA | 38500 | nee |  | print my vtuber model: I 3D Printed Fried Egg Clicker ASMR 🔉🤤 |
+| 0 | [Esteban Padro / Art Tips](https://www.youtube.com/@estebanarttips) | US | 6010 | nee |  | vtuber merch figure acrylic: how to perform magic on krita, create silhouettes instantly #krita #art #tips #h |
+| 0 | [Collector's Conquest](https://www.youtube.com/@collectorsconquest) | ? | 39400 | nee |  | indie game merch figure: Five Nights at Freddy's Funko POP Figures at Walmart FNAF Toy Freddy |
+| -1 | [Nostalgic 3D](https://www.youtube.com/@nostalgic3d) | ? | 123 | nee | patreon.com | vtuber figure 3d printed: Chocobo 400% 3D Printable afidgeg Clicker 👀🐥 Nostalgic 3D Models #anime #finalfa |
+| -1 | [Ava Studio](https://www.youtube.com/@myavastudio) | RS | 310 | nee | etsy.com | vtuber figure 3d printed: South Park: I 3D Printed Kenny |
+| -1 | [[maw] VroidStudio](https://www.youtube.com/@mawvroidstudio) | ? | 21 | nee | booth.pm | vtuber merch figure acrylic: Creating a Gothic Outfit in Vroid Studio |
+| -3 | [MONSTER_DOLLS](https://www.youtube.com/@monster_dolls_yt) | ? | 247 | nee |  | vtuber figure 3d printed: 3d printable models Monster high / Integrity Toys / BJD / MLP and other. |
+| -3 | [sailner3D](https://www.youtube.com/@zhangsam-z9x) | ? | 175 | ja |  | resin kit doll 3d printed: Full-Color + Optical Clear 3D Printing: No Hand-Painting, No Manual Support Scra |
+| -3 | [Nogla](https://www.youtube.com/@daithidenogla) | IE | 7420000 | ja |  | print my vtuber model: Pasta SHOCKED by BasicallyIDoWrk Printer! 😱 |
+| -3 | [Wudhelm](https://www.youtube.com/@wudhelm) | ? | 125 | nee |  | 3d printed bjd articulated: Turning a 3D print into a high-end Art Toy |
+| -4 | [Printsculptors](https://www.youtube.com/@printsculptors) | NZ | 2220000 | nee |  | resin kit doll 3d printed: 7 3D Prints That Are WAY Too Satisfying 🤫 (ASMR) |
+| -4 | [R3D_Filament](https://www.youtube.com/@r3d_filament) | ? | 371 | nee |  | vtuber figure 3d printed: This 3D-printed skeleton has a mind of its own!  #3dprinted #fidgettoys  #3dprin |
+| -4 | [VTubify Official](https://www.youtube.com/@vtubifyofficial) | ? | 119 | nee |  | print my vtuber model: How to Make a VTuber Model (the Traditional Way), Step by Step |
+| -4 | [The Spooky Ringmaster](https://www.youtube.com/@thespookyringmaster6719) | ? | 547000 | nee |  | indie game merch figure: FNaF Merch Hunt at Target! Rare Endo Series found!!! #endoskeleton #series #rare |
+| -4 | [LayersWithLily 🌱](https://www.youtube.com/@layerswithlily) | ? | 634 | nee |  | vtuber figure 3d printed: 🐻Fluid Bear |
+| -4 | [Doll4All](https://www.youtube.com/@doll4all) | ? | 422 | nee |  | 3d printed bjd articulated: Sphynx Cat Girl BJD in Motion 🐱 / 3D model 25 cm Ball-Jointed Doll / Doll4All / |
+| -5 | [めいぷるのおもちゃ箱](https://www.youtube.com/@めいぷるのおもちゃ箱) | ? | 62 | nee |  | vtuber figure 3d printed: I made this doll from scratch with a 3D printer…✨ #3Dprinting #Doll #Figure #bjd |
+| -5 | [bucketandshovel](https://www.youtube.com/@bucketandshovel-j3k) | ? | 340 | nee |  | vtuber merch figure acrylic: One of the most epic Arknights: Endfield figures ever! Every detail of Zhuang Fa |
+| -5 | [TRUEREALITY](https://www.youtube.com/@christianvichi5808) | CH | 129 | nee |  | VRoid 3D print figure: 10 FREE 3D MODELING TOOLS YOU SHOULD KNOW |
+| -5 | [OfficialP-kvr](https://www.youtube.com/@p-kvr) | ? | 980 | nee |  | poseable figure 3d print: Peak gilla 3d print #gilla #gillavr #3dprinting #speedgtag4aa #vr @MrBeast |
+| -5 | [IGN](https://www.youtube.com/@ign) | US | 20100000 | nee |  | indie game plush figure kickstarter: Oh, My Doug! - Official Kickstarter Trailer / Latin-American Games Showcase 2026 |
+| -5 | [Ket Kety](https://www.youtube.com/@ketkety-d3g) | ? | 110 | nee |  | articulated figure 3d print: Funny Little Articulated Figure! 😄 3D Printing |
+| -5 | [The Maestro Team](https://www.youtube.com/@themaestroteam) | US | 641 | nee |  | indie game plush figure kickstarter: Mewgenics Mystery Minis: Available for Pre-order Now! |
+| -5 | [Lucy and Leify](https://www.youtube.com/@5lsforever) | ? | 109 | nee |  | 3d printed bjd articulated: #lucy made an #egg with her 3D #printer 🥚 what should we make #next ? |
+| -5 | [Qmax](https://www.youtube.com/@qmax1-n3e) | ? | 301 | nee |  | indie game plush figure kickstarter: Today I’m Gonna Turn Into A Cute Little / Baldi Animation #shorts |

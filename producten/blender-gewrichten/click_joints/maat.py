@@ -23,7 +23,8 @@ BODEM_MM = 1.55  # minimale bodem van deel B naast de klikopening: net boven de 
 # beste_maat neemt per stand eerst dik, dan smal: de nek wordt nooit dunner dan voor 14 dec.
 # Meetrun 14 dec (run 49354715779): dik werd op D en G nergens gekozen, de nek die brak bleef 4,95 mm. Daarom (VORMEN)
 # ook twee tussenvormen (trechter begint op 0,94 en 0,90 keer de kogel): de dikste nek die nog Good fit geeft. Auto
-# kiest de kogel nog steeds met vorm smal (de ruimste wand), dus dezelfde kogel als voor 14 dec.
+# kiest de kogel met de vorm van voor 14 dec (dik="oud"), dus dezelfde kogel als voor 14 dec; de echte vorm kan dan
+# Tight geven (Place joint meldt dat).
 KLIK = 0.98
 OPENING_SMAL = 0.85
 VORMEN = (True, 0.94, 0.90, False)
@@ -38,8 +39,18 @@ OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de sca
 # rekensom ±4,95 mm (kogel 8,5 mm, stand 20), en brak bij het indrukken door een te nauwe rand. 3 mm is een GOK (geen
 # bron voor PLA gevonden; ontwerpgidsen noemen 0,8 mm als printgrens, niet als sterkte). Vorm smal met een dunnere
 # steel kiest beste_maat alleen als geen stand een Good fit met een dikkere steel geeft (dan eerst een kleinere
-# hoekstand, met dezelfde kogel); Figure from rig slaat een kogel met een dunnere steel over (rig.steel_te_dun).
+# hoekstand, met dezelfde kogel). Figure from rig slaat pas een kogel over onder NEK_ONDER_MM.
 NEK_MIN_MM = 3.0
+# Ondergrens voor Figure from rig (hoofdchat 15 dec, GOK): pas onder 2,5 mm wordt een kogel overgeslagen. Daarboven
+# gaat een wand van minstens 1,5 mm (Good fit, vaste regel; de klikrand rekt op bij het inklikken) voor een steel van
+# 3 mm.
+NEK_ONDER_MM = 2.5
+# Figure from rig zet dit aan: geeft de gekozen Good fit een steel onder NEK_MIN_MM, dan zoekt beste_maat over alle
+# standen en vormen de Good fit met een steel van minstens NEK_MIN_MM (grootste stand eerst), en anders de Good fit met
+# de dikste steel; nooit Tight. Gezien in meetrun 49466828159 (MakeHuman in T-pose, bpy 5.3.0): schouderkogel 5 mm,
+# Good fit alleen met een steel van 2,90 mm (als voor 14 dec), overgeslagen door de oude grens van 3 mm. Place joint
+# zelf houdt de stand van voor 14 dec (e2e toetsen_teksten).
+NEK_EERST = [False]
 # Vorm v0.3 (8 nov, Bram): onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
 # over het hele bereik vrij blijft. De naad tussen deel A en B is een bol om het kogelmidden (straal: grootste
 # straal van het figuur rond de as plus NAAD_MARGE_MM).
@@ -86,7 +97,11 @@ def maten(inst, u, kogel_mm=None, hoek=HOEKEN[0], dik=True):
     r = (inst.kogel_mm if kogel_mm is None else kogel_mm) / 2 * u
     s = inst.speling_mm * u
     klik = getattr(inst, "opening", KLIK)  # instelling Opening (standaard KLIK); dik: trechter begint daar
-    if dik is True:
+    if dik == "oud":
+        # Vorm van voor 14 dec (rand en trechter op OPENING_SMAL, geen klikcilinder): alleen om de kogelmaat te kiezen
+        # (kies_auto), zodat Auto dezelfde kogel kiest als voor 14 dec (besluit hoofdchat 14 dec).
+        begin = klik = min(OPENING_SMAL, klik)
+    elif dik is True:
         begin = klik
     elif dik is False:
         begin = min(OPENING_SMAL, klik)
@@ -238,7 +253,7 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
     """(maat, kleur, wand, uitleg). Kogel: de grootste hoekstand (30, 25, 20) met Good fit; geen Good fit,
     dan de grootste met Tight; ook geen Tight, dan de stand 20 (rood: niet snijden, melding TE_DUN).
     Stand en vorm zoals voor 14 dec (dik, dan smal), daarna bij die stand de dikste tussenvorm uit VORMEN met Good
-    fit. vormen: alleen deze vormen per stand (kies_auto: smal).
+    fit. vormen: alleen deze vormen per stand (kies_auto: "oud", de vorm van voor 14 dec).
     Op de maat staat "pogingen": per geprobeerde stand en vorm de kleur, wand en nek (voor cj_pogingen)."""
     if inst.soort != "KOGEL":
         m = maten(inst, u, kogel_mm)
@@ -272,6 +287,25 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
                         beste = (t, tk, tw, tu)
             if beste is not None:
                 m, kleur, wand, uitleg = beste
+        if NEK_EERST[0] and kleur == "groen" and 2 * m["nek_r"] < (NEK_MIN_MM - 1e-6) * u:
+            beste = None  # Good fit met de dikste steel, als geen enkele NEK_MIN_MM haalt
+            for hoek in HOEKEN:
+                for dik in VORMEN:
+                    t = zet_naad(maten(inst, u, kogel_mm, hoek, dik), bvh, frame, u)
+                    tk, tw, tu = passing.beoordeel(bvh, frame, t, inst.soort, u)
+                    nek = 2 * t["nek_r"] / u
+                    pogingen.append(f"nek-eerst:{hoek}/{t['open_r'] / t['r']:.2f}:{tk[0]}{tw:.2f}/n{nek:.2f}")
+                    if tk != "groen":
+                        continue
+                    if nek >= NEK_MIN_MM - 1e-6:
+                        beste = (t, tk, tw, tu)
+                        break
+                    if beste is None or nek > 2 * beste[0]["nek_r"] / u + 1e-6:
+                        beste = (t, tk, tw, tu)
+                if beste is not None and 2 * beste[0]["nek_r"] / u >= NEK_MIN_MM - 1e-6:
+                    break
+            if beste is not None and beste[0]["nek_r"] > m["nek_r"]:
+                m, kleur, wand, uitleg = beste
         m["pogingen"] = " ".join(pogingen)
         return m, kleur, wand, uitleg
     krap = laatste = dun = None
@@ -300,7 +334,9 @@ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
 
 
 def kies_auto(inst, u, bvh, frame, breedte_mm):
-    """Automatische diameter (Daan, tussenreactie 2): de grootste kogel met Good fit (bij welke hoekstand ook).
+    """Automatische diameter (Daan, tussenreactie 2): de grootste kogel met Good fit (bij welke hoekstand ook),
+    gerekend met de vorm van voor 14 dec (dik="oud"). De echte vorm (klikrand KLIK) kan daarna Tight geven; keuze
+    "goed" belooft dus geen Good fit van het geplaatste gewricht (gewricht.py meldt het dan).
 
     Begint bij 0,6 keer de smalste breedte (afgerond op 0,5 mm, de bovengrens) en zakt in stappen van
     0,5 mm tot 2 mm, tot de passing groen is. Lukt groen nergens, dan de grootste met Tight; is ook dat er
@@ -314,7 +350,7 @@ def kies_auto(inst, u, bvh, frame, breedte_mm):
         d -= passing.AUTO_STAP_MM
     eerste_krap = None
     for d in kandidaten:
-        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d, vormen=(False,))  # smal: ruimste wand, zelfde kogel
+        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d, vormen=("oud",))  # vorm van voor 14 dec: zelfde kogel
         if kleur == "groen":
             return d, "goed"
         if kleur == "oranje" and eerste_krap is None:

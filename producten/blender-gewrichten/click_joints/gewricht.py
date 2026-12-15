@@ -176,7 +176,7 @@ def steel_vorm(maat, frame, hulp):
     n, mz, onder = maat["nek_r"], maat["midden_z"], maat["onder_z"]
     h0, _, _ = steel(maat)
     z0 = mz - h0
-    if maat.get("steel_recht") or z0 <= onder + 1e-6 * maat["r"]:
+    if z0 <= onder + 1e-6 * maat["r"]:
         return vormen.cilinder("cj_nek", n, onder, mz, frame, hulp)
     voet = n + (z0 - onder) * math.tan(math.radians(STEEL_KEGEL))
     return vormen.draai("cj_nek", [(0.0, onder), (voet, onder), (n, z0), (n, mz), (0.0, mz)], frame, hulp)
@@ -355,6 +355,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             # Auto vond geen breedte (cursor buiten het figuur of open snede): oude maat blijft, wel melden.
             auto_noot = f" Auto found no width at the cut, kept {inst.kogel_mm:.1f} mm."
         maat, kleur, wand, uitleg = beste_maat(inst, u, bvh, frame)
+        if keuze == "goed" and kleur == "oranje":
+            # Nakeuring 4 (M2): Auto koos de kogel met de vorm van voor 14 dec; met de klikrand kan de wand krap
+            # worden. Dan geen Good fit beloven.
+            auto_noot = " Auto kept the ball size; the wall is tight here."
         stap(2)
         centrum = frame @ Vector((0, 0, maat["midden_z"]))
         # Mixamo-proef 10 dec (punt 2): zeg waar de kogel ligt, de koper verwachtte hem op de cursor. Schoof de cursor
@@ -425,12 +429,6 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             return {"CANCELLED"}
         try:
             deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
-            if inst.soort == "KOGEL" and not all(is_gesloten(d.data)[0] for d in (deel_a, deel_b)):
-                # E2e 14 dec (run 49365358155): met de steel als kegel gaf één snede een open deel A (139 randen).
-                # Dan nog eens met de rechte steel van voor 14 dec, zodat er nooit een gewricht verdwijnt.
-                maat["steel_recht"] = True
-                deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
-                gegevens["cj_steel_voet_r"], gegevens["cj_steel_recht"] = maat["nek_r"], True
         finally:
             een_lid.reset()
         stap(3)

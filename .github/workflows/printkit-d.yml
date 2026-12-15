@@ -6,6 +6,7 @@ name: Printkit D 30 cm (gratis kit voor de printfoto-mails, #961)
 # 6 dec (#986, Verspreider): opnieuw na de schone rok (dc51d0e, Daan #982 kit ja). Nu ook de GRATIS zip met een eigen README
 # (gratis-kit/gratis_readme.py: bron, CC0, geen "reply to our email") en elke STL los, voor Printables, Gumroad gratis en BOOTH.
 # Ronde 2: pakketten zoals de e2e (ronde 1 stopte voor KLAAR). Lokaal al gedraaid op a550660: KLAAR 10 delen, 9 gewrichten, README gelijk, beeld gelijk aan 932-kit (GEZIEN).
+# 15 dec 2026: opnieuw na kogelsteel 0.1.13/1.2.28, opening 0,98 (Jim printte D: kogels gingen er niet in, nek brak); voorbeeld_README.txt mee; run 49504908286: linkerheup nu 0 tot 56.
 on:
   push:
     branches: [main]
@@ -65,7 +66,7 @@ jobs:
           printf '%s\n' \
             "Free print kit: AvatarSample_D, a free VRoid sample avatar from opengameart (CC0, early VRoid Studio alpha, https://opengameart.org/content/vroid-studio-cc0-models), as a poseable figure, 30 cm tall, in 10 parts. Not the same as the sample with that name in VRoid Studio today." \
             "" \
-            "The 9 joints were made with the Blender add-on Click Joints Pro (https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=github&utm_medium=avatar&utm_campaign=printkit-d): hinges at the elbows and knees (0 to 135 degrees) and at the hips (0 to 60 degrees), ball joints at the neck and shoulders (20 degrees each way), 0.2 mm clearance. Very thin loose bits of hair and clothing were left out because they are too thin to print, and so were the loose skirt panels with no thickness. We did not print this kit ourselves. The kit has a fit test with clearances from 0.10 to 0.30 mm; print that first. README.txt is in the zip." \
+            "The 9 joints were made with the Blender add-on Click Joints Pro (https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=github&utm_medium=avatar&utm_campaign=printkit-d): hinges at the elbows and knees (0 to 135 degrees) and at the hips (left 0 to 56, right 0 to 60 degrees), ball joints at the neck and shoulders (20 degrees each way), 0.2 mm clearance, socket opening 98% of the ball. Very thin loose bits of hair and clothing were left out because they are too thin to print, and so were the loose skirt panels with no thickness. We did not print this kit ourselves. The kit has a fit test with clearances from 0.10 to 0.30 mm; print that first. README.txt is in the zip." \
             "" \
             "Files: AvatarSample_D_free_poseable_figure_30cm.zip (all STL files and README, CC0), the same parts one by one (AvatarSample_D_Body_*.stl), AvatarSample_D_fit_test.zip, and AvatarSample_D_30cm_exploded.jpg (render of the parts in Blender). AvatarSample_D_print_kit_30cm.zip is the same kit with the README we send with paid kits." > /tmp/notes.md
           for i in 1 2 3; do

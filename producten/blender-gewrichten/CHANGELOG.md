@@ -5,6 +5,14 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
+## 0.1.13 (15 Dec 2026)
+
+### Changed
+- Ball joints are easier to push in. After the first customer print, where the ball would not go into the socket, the rim of the socket now opens to 98% of the ball instead of 85%.
+- The neck of a ball joint is thicker at the same ball size where the wall around the socket allows it, sometimes with a little less bend (the panel shows the range), and it now widens a little towards the body.
+- New Opening slider (0.90 to 1.00) under Clearance: lower holds the ball tighter, higher pushes in easier.
+- Auto still picks the same ball size as before. If the wall around the wider rim comes out under 1.5 mm, Place joint says Tight and tells you Auto kept the size.
+
 ## 0.1.12 (14 Dec 2026)
 
 ### Fixed

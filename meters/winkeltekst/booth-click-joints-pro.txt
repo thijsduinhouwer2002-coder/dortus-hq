@@ -1,31 +1,44 @@
-# GEZIEN met curl 2026-12-14 07:31 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-15 04:42 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】 - Dortus - BOOTH
-meta description: あなたのキャラクターが、机の上に立つ。 ▶ 日本語ガイド：https://dortus.com/ja/avatar/ ▶ 無料版：https://dortus.booth.pm/items/9296940 ▶ よくある質問：このページの下 VRoidで作ったアバター。VRChatでいつも一緒のアバター。何か月も動かしてきたMixamoのキャラクター。MeshyやTripoなどのツールで作ったモデル。今はまだ、画面の中にしかいません。 Click Joints Pro
-og:title: Click Joints Pro｜VRoid・VRChatアバターやリグ付きキャラを3Dプリント用の可動フィギュアに【Blenderアドオン】 - Dortus - BOOTH
-og:description: あなたのキャラクターが、机の上に立つ。 ▶ 日本語ガイド：https://dortus.com/ja/avatar/ ▶ 無料版：https://dortus.booth.pm/items/9296940 ▶ よくある質問：このページの下 VRoidで作ったアバター。VRChatでいつも一緒のアバター。何か月も動かしてきたMixamoのキャラクター。MeshyやTripoなどのツールで作ったモデル。今はまだ、画面の中にしかいません。 Click Joints Pro
+titel: 【Blenderアドオン】Click Joints Pro｜VRoid・VRChatアバターを3Dプリントの可動フィギュアに（球体関節・ヒンジ） - Dortus - BOOTH
+meta description: あなたのキャラクターが、机の上に立つ。ひざを曲げて、腕を上げて、首をかしげる。 Click Joints Pro は、VRoid・VRChatアバターやMixamoなど、リグ付きのキャラクターを3Dプリント用の可動フィギュアにするBlenderアドオン（Blender addon）です。肩と首には球体関節（ボールジョイント）、ひじ・ひざにはストッパー付きのヒンジ（90°・115°・135°）。Blenderの経験は不要です。 ✅ 必要なものは3つだけ 　① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBXなど） 　② Blender 4.2以降（無料） 　③ 3Dプリンター
+og:title: 【Blenderアドオン】Click Joints Pro｜VRoid・VRChatアバターを3Dプリントの可動フィギュアに（球体関節・ヒンジ） - Dortus - BOOTH
+og:description: あなたのキャラクターが、机の上に立つ。ひざを曲げて、腕を上げて、首をかしげる。 Click Joints Pro は、VRoid・VRChatアバターやMixamoなど、リグ付きのキャラクターを3Dプリント用の可動フィギュアにするBlenderアドオン（Blender addon）です。肩と首には球体関節（ボールジョイント）、ひじ・ひざにはストッパー付きのヒンジ（90°・115°・135°）。Blenderの経験は不要です。 ✅ 必要なものは3つだけ 　① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBXなど） 　② Blender 4.2以降（無料） 　③ 3Dプリンター
 
-あなたのキャラクターが、机の上に立つ。
-▶ 日本語ガイド：https://dortus.com/ja/avatar/
-▶ 無料版：https://dortus.booth.pm/items/9296940
-▶ よくある質問：このページの下
-VRoidで作ったアバター。VRChatでいつも一緒のアバター。何か月も動かしてきたMixamoのキャラクター。MeshyやTripoなどのツールで作ったモデル。今はまだ、画面の中にしかいません。
-Click Joints Pro は、そのキャラクターを3Dプリント用の可動フィギュアにするBlenderアドオンです。ひざを曲げて、腕を上げて、首をかしげる。やっと、手で持てる。自分のために、プレゼントにも。
-腕2本・脚2本の3Dキャラクターと、3Dプリンターがあれば使えます。Blenderの経験は不要。キャラクターを読み込んで、Figure from rig を押して、パーツを書き出すだけ。手順はこのページの下にあります。
-Pro：¥3,000（買い切り・個人利用）。作ったものを販売するなら Studio（$49・商用利用、Gumroadで購入）。
-English: your VRoid or VRChat avatar, standing on your desk. A Blender addon that turns it into a poseable 3D print figure with ball joints and hinges; no Blender experience needed. Pro ¥3,000, one payment.
-■ 2026年11月19日から、無料アップデート15回
-最新：Version 1.2.27（2026年12月13日）。最近の3つ：
-・1.2.27：約17 mの大きさで読み込まれるFBXキャラクターも、正しい大きさ（17 mmではなく175 mm）に変換されます。
-・1.2.26：シーンに同じアバターが2体あっても、スカートが消えなくなりました。
-・1.2.25：スカートなどの薄い服に少し厚みが付き、パーツに残ります（「Thin clothing」で外すこともできます）。
-一度買えば、Pro 1.x のアップデートはすべて無料です。
-■ 無料版・Pro・Studio のちがい
+あなたのキャラクターが、机の上に立つ。ひざを曲げて、腕を上げて、首をかしげる。
+Click Joints Pro は、VRoid・VRChatアバターやMixamoなど、リグ付きのキャラクターを3Dプリント用の可動フィギュアにするBlenderアドオン（Blender addon）です。肩と首には球体関節（ボールジョイント）、ひじ・ひざにはストッパー付きのヒンジ（90°・115°・135°）。Blenderの経験は不要です。
+✅ 必要なものは3つだけ
+① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBXなど）
+② Blender 4.2以降（無料）
+③ 3Dプリンター
+▶ 流れ：読み込む → Figure from rig → STL / 3MF で書き出す（詳しい手順は下の「使い方」）
+▶ 日本語ガイド：https://dortus.com/ja/click-joints/vroid/
+▶ 無料版で先に試せます：https://dortus.booth.pm/items/9296940
+正直に：画像はBlenderのレンダーで、プリントの写真ではありません。VRoidのサンプルアバターでは9か所すべての関節が入りました。キャラクターによっては入らない関節があり、その場合は理由が表示されます。BOOTHで購入したアバターでは、まだテストしていません。
+買い切り ¥3,000（個人利用）。アップデート（Pro 1.x）はすべて無料。
+English: turns your VRoid or VRChat avatar into a poseable 3D print figure with ball joints and hinges. Blender addon, no Blender experience needed.
+한국어: VRoid·VRChat 아바타를 3D 프린팅용 관절 피규어로 만드는 블렌더 애드온입니다. 블렌더 경험이 없어도 됩니다.
+■ 使い方｜How to Use｜사용방법
+1. .vrm の拡張子を .glb に変え、File > Import > glTF 2.0 で開きます（Bone Dir は「Temperance」）。FBX は File > Import > FBX。
+（VRM 1.0 で書き出したファイルは、まだ個別に確認していません。）
+2. S キーで拡大・縮小し、高さを約30 cmにします（N キー、Item タブの Dimensions Z）。
+3. N キーで「Click Joints」タブを開き、「Check mesh」。not watertight なら「Make watertight」。
+4. 「Figure from rig」を押し、一覧で各関節の可動域とスキップの理由を確認します。
+5. 「Export」で、パーツごとに STL または 3MF（mm単位）を書き出します。
+zipを解凍せずに、Blenderで Edit > Preferences > Get Extensions > 右上の矢印 > Install from Disk を選びます。3DビューポートでNキーを押し、「Click Joints」タブを開きます。
+■ 無料版・Pro・Studio のちがい｜Free, Pro, Studio｜무료·Pro·Studio 비교
 ・無料版（¥0）：ボールジョイントとピンジョイントを1か所ずつ（全身でクリック約50回）。曲がる角度の表示、フィット判定の色、Auto size、mm単位のクリアランス、Make watertight、Load sample character、STL・3MF書き出し。
 ・Pro（¥3,000・個人利用）：無料版のすべてに加えて、Figure from rig（ボタンひとつでフィギュア全体、VRoidサンプルでは9か所すべて）、90°・115°・135°で止まるヒンジ、リグなしでも使える部位別ボタン6つ（足首を含む）、Fit test strip、Make figurine、薄い服をパーツに残す機能。1人で、自分の制作に。
 ・Studio（$49・商用利用）：Pro と同じzipに商用ライセンス。作ったフィギュア・プリント・可動STLを販売できます（コミッションも可）。最大5人。Studio は Gumroad で購入できます：https://duinhouwer8.gumroad.com/l/click-joints-pro
-■ よくある質問
+■ 実際の3Dプリンター向けの設計｜Made for real printers｜실제 프린터를 위한 설계
+・クリアランスはmm単位。初期値は0.20 mmで、ボール・ピン・ヒンジすべてに使われます。
+・Fit test strip：クリアランス0.10〜0.30 mmの小さな関節が5つ、それぞれ番号付き。プリントして、ガタつかずに回る番号をクリアランスに設定します。
+・ストッパー：ヒンジは90°・115°・135°、またはリグの制限角度で止まります。逆方向へのストッパーもあるので、ひざが逆に曲がりません。
+・壁の厚さチェック：関節まわりの一番薄い壁が1.5 mm以上なら Good fit。0.8 mm未満なら関節は切り出さず、理由をパネルに表示します。
+・STL または 3MF（mm単位）で書き出し。3MF は Bambu Studio、PrusaSlicer、Cura で開けます。
+・Make figurine：丸い台座と 6 x 3 mm の磁石用の穴が付いた一体のフィギュア。
+■ よくある質問｜Q&A｜자주 묻는 질문
 Q. サブスクリプションですか？
 A. いいえ。買い切りです。Pro 1.x のアップデートはすべて含まれます。
 Q. 無料版からProにすると、何か失いますか？
@@ -38,33 +51,23 @@ Q. うまくいかなかったら？
 A. thijs@dortus.com（英語）にご連絡ください。多くの場合、原因は大きさか読み込み方で、使えるようになるまでお手伝いします。購入から14日以内なら、ご希望に応じて全額返金します。
 Q. 作ったフィギュアを販売したいです。
 A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注文番号を添えてご連絡いただければ、差額（30ドル）でアップグレードできるコードをお送りします。
-■ 手順（VRMからSTLまで）
-1. .vrm の拡張子を .glb に変え、File > Import > glTF 2.0 で開きます（Bone Dir は「Temperance」）。FBX は File > Import > FBX。
-（VRM 1.0 で書き出したファイルは、まだ個別に確認していません。）
-2. S キーで拡大・縮小し、高さを約30 cmにします（N キー、Item タブの Dimensions Z）。
-3. N キーで「Click Joints」タブを開き、「Check mesh」。not watertight なら「Make watertight」。
-4. 「Figure from rig」を押し、一覧で各関節の可動域とスキップの理由を確認します。
-5. 「Export」で、パーツごとに STL または 3MF（mm単位）を書き出します。
-■ 実際の3Dプリンター向けの設計
-・クリアランスはmm単位。初期値は0.20 mmで、ボール・ピン・ヒンジすべてに使われます。
-・Fit test strip：クリアランス0.10〜0.30 mmの小さな関節が5つ、それぞれ番号付き。プリントして、ガタつかずに回る番号をクリアランスに設定します。
-・ストッパー：ヒンジは90°・115°・135°、またはリグの制限角度で止まります。逆方向へのストッパーもあるので、ひざが逆に曲がりません。
-・壁の厚さチェック：関節まわりの一番薄い壁が1.5 mm以上なら Good fit。0.8 mm未満なら関節は切り出さず、理由をパネルに表示します。
-・STL または 3MF（mm単位）で書き出し。3MF は Bambu Studio、PrusaSlicer、Cura で開けます。
-・Make figurine：丸い台座と 6 x 3 mm の磁石用の穴が付いた一体のフィギュア。
-■ ライセンス
+■ 動作環境｜System Requirements｜동작 환경
+・Blender 4.2以降（4.2 LTS、5.2 LTS、5.3でテスト済み、おすすめは4.5以降）。Windows・macOS・Linux。
+・脚がくっついているフィギュア（ズボンなど）では、股関節は理由付きでスキップされます。
+・アカウント、ライセンスキーは不要。アドオンの画面表示は英語です。
+■ 利用規約｜License｜이용약관
 コードは GPL-3.0-or-later です。GPL の権利は、このページの内容で制限されません。
 ・Pro（個人利用）：作ったSTL・プリント・フィギュアは販売しないでください。
 ・Studio（商用利用、Gumroad）：作ったフィギュア・プリント・可動STLを販売できます（コミッションも可）。
 ・キャラクター自体をプリント・販売する権利は別に必要です。購入したアバターは利用規約を確認してください。
 ・「Click Joints」と「Dortus」の名前は当社のものです。当社の名前でアドオンのコピーを販売しないでください。
-■ 動作環境
-・Blender 4.2以降（4.2 LTS、5.2 LTS、5.3でテスト済み、おすすめは4.5以降）。Windows・macOS・Linux。
-・脚がくっついているフィギュア（ズボンなど）では、股関節は理由付きでスキップされます。
-・アカウント、ライセンスキーは不要。アドオンの画面表示は英語です。
-■ インストール
-zipを解凍せずに、Blenderで Edit > Preferences > Get Extensions > 右上の矢印 > Install from Disk を選びます。3DビューポートでNキーを押し、「Click Joints」タブを開きます。
-■ サポート
+■ 更新履歴｜Update History｜업데이트 내역
+最新：Version 1.2.27（2026年12月13日）。最近の3つ：
+・1.2.27：約17 mの大きさで読み込まれるFBXキャラクターも、正しい大きさ（17 mmではなく175 mm）に変換されます。
+・1.2.26：シーンに同じアバターが2体あっても、スカートが消えなくなりました。
+・1.2.25：スカートなどの薄い服に少し厚みが付き、パーツに残ります（「Thin clothing」で外すこともできます）。
+一度買えば、Pro 1.x のアップデートはすべて無料です。
+■ サポート｜Support｜지원
 不具合の報告：https://github.com/thijsduinhouwer2002-coder/click-joints/issues
 メール：thijs@dortus.com（英語で対応します）
 Version 1.2.27。GPL-3.0-or-later。Made by Dortus.

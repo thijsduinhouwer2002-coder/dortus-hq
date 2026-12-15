@@ -18,10 +18,13 @@ License: CC0, like the original avatar. Use it however you like.
 """
 
 VERVANG = [
-    ("If 0.20 is too tight or too loose on your printer, reply to our email and we'll make the kit again\n"
+    # 15 dec 2026 (kogelsteel 0.1.13/1.2.28): maak_kit noemt nu ook de opening (98%) en de schuif Opening.
+    ("Too tight to push in? Use the opening that fits on your strip: in Click Joints Pro that is the\n"
+     "Opening slider under Joint (or reply to our email and we'll make the kit again with that opening).\n"
+     "If 0.20 is too tight or too loose on your printer, reply to our email and we'll make the kit again\n"
      "with the clearance that works for you.",
-     "This free figure comes in 0.20 mm only. If another clearance fits your printer better, Click Joints Pro\n"
-     "lets you set it yourself (see the link at the bottom)."),
+     "This free figure comes in 0.20 mm and 98% only. If another clearance or opening fits your printer\n"
+     "better, Click Joints Pro lets you set both yourself (see the link at the bottom)."),
     ("Too tight? Don't force it: a part can break. Print the fit test (see above) and compare. If a\n"
      "  looser clearance fits better on your printer, reply to our email and we'll make the kit again\n"
      "  with more clearance.",
