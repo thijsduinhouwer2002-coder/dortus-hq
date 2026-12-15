@@ -1,6 +1,6 @@
 # Gumroad Click Joints Pro: droombeeld als eerste cover (di 15 dec 2026)
 
-STATUS: GEKEURD (Daan, nakeuring 15 dec: akkoord ja, 8/8/8; blinde test GESLAAGD). Nog niet geplaatst op Gumroad (dat doet de hoofdchat).
+STATUS: GEPLAATST 15 dec (droomcover naar plek 1, film plek 2; curl og:image is de droomcover, zelf bekeken); GEKEURD (Daan, nakeuring 15 dec: akkoord ja, 8/8/8; blinde test GESLAAGD). Nog niet geplaatst op Gumroad (dat doet de hoofdchat).
 
 ## Waarom
 Op https://duinhouwer8.gumroad.com/l/click-joints-pro staat als eerste cover de loop-GIF met het grijze Blender-scherm ("Click Figure from rig"). Superhive en BOOTH tonen al de droom. Thijs wil overal de droom eerst.
