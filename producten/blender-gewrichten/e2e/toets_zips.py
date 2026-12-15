@@ -122,11 +122,13 @@ for n in namen:
 # keuring/2026-12-14-kogel-nek.md (N3: tooltip Opening zonder verwijzing naar de Pro-teststrip). maat.py daarna Auto met de vorm van voor 14 dec (nakeuring 4) en in Figure from rig nooit Tight, Good fit met de dikste steel, grens 2,5 mm (nakeuring 6), tekst Auto bij Tight in maat.py, gewricht.py en eigenschappen.py (nakeuring 7), manifest 0.1.13 (nakeuring 8 en 9, 15 dec). De gratis uitgave volgt pas na een besluit van de hoofdchat.
 # Opnieuw 15 dec (kraag-naad, tak claude/blender-kraag-naad-2 op d5ef095a, merge van main met de kraag): eigenschappen.py,
 # gewricht.py, maat.py, paneel.py en vormen.py naar die stand. Keuring keuring/2026-12-14-kraag-naad.md (merge akkoord ja).
+# Uitgave 15 dec (gratis 0.1.14, Pro 1.2.29): alleen de versie in blender_manifest.toml naar 0.1.14, na groene e2e op main
+# aaeff872 (merge van de kraag-naad). Nergens de betaalde versie.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "2dfe84622d9af305857389c7c610131c3fdb839e0cca652abed21fb744df86bc",
+    "blender_manifest.toml": "14c70cedb2322afd828b2ed9e2e2142a9c4ad37cb55e71e3a4f0632bb30d904b",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "21f4025730aa40ce5037e892961bab76f0784716661625674541e049c3bdb89b",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",

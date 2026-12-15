@@ -5,6 +5,13 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
+## 0.1.14 (15 Dec 2026)
+
+### New
+- Ball joints with a collar gap, like on a ball-jointed doll. Where the part around the joint is wide enough, such as a shoulder, the ball now sits deep in the socket part on a short neck, with a small V-shaped gap between the two parts so the joint can still bend, sometimes with a little less bend (the panel shows the range).
+- Where there is not enough room around the joint for that, for example at the neck of some figures, Click Joints keeps the round seam from before, so those joints come out as in 0.1.13.
+- New checkbox "Collar gap (short neck)" under Clearance, on by default. Turn it off to get the round seam and the longer neck from before.
+
 ## 0.1.13 (15 Dec 2026)
 
 ### Changed
