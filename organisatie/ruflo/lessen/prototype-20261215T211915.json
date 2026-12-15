@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-prototype-20261215T211915",
+   "namespace": "dortus",
+   "value": "Bind to rig: heat weighting faalt al op een schone voxelhuid als er losse binnenbellen zijn (ogen, mond); alleen het grootste eiland houden en alle meshes samen in een huid lost het op. VRoid D: 17575 naar 0 lege punten.",
+   "tags": [
+    "prototype"
+   ],
+   "createdAt": 1797369555735,
+   "updatedAt": 1797369555735
+  }
+ ]
+}

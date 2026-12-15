@@ -1,0 +1,24 @@
+{
+ "blender": "5.3.0",
+ "punten": 1884,
+ "vlakken": 1768,
+ "gewoon": {
+  "lege_punten": 224,
+  "tijd_s": 0.03,
+  "piek_ram_mb_na": 178.6
+ },
+ "bind": {
+  "voxel_m": 0.0116,
+  "huid_vlakken": 21948,
+  "huid_eilanden_voor": 1,
+  "huid_lege_punten": 0,
+  "lege_punten": 0,
+  "botten_met_gewicht": 11,
+  "botten_vervormend": 11,
+  "tijd_remesh_s": 0.08,
+  "tijd_heat_s": 1.06,
+  "tijd_totaal_s": 1.25,
+  "piek_ram_mb_na": 332.6
+ },
+ "piek_ram_mb_voor": 172.8
+}

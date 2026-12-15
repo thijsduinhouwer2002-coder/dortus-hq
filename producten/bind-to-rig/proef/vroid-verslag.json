@@ -1,0 +1,42 @@
+{
+ "blender": "5.3.0",
+ "bron": "VRoid AvatarSample_D (CC0)",
+ "meshes": {
+  "Face": 2148,
+  "Body": 7798,
+  "Hair001": 15206
+ },
+ "botten": 139,
+ "voor_min_y": false,
+ "punten": 25152,
+ "gewoon": {
+  "tijd_s": 0.73,
+  "lege_punten": 17575,
+  "per_mesh": {
+   "Face": 2148,
+   "Body": 221,
+   "Hair001": 15206
+  },
+  "piek_ram_mb_na": 258.6
+ },
+ "bind": {
+  "voxel_m": 0.0108,
+  "huid_vlakken": 17332,
+  "huid_eilanden_voor": 41,
+  "huid_lege_punten": 0,
+  "lege_punten": 0,
+  "botten_met_gewicht": 131,
+  "botten_vervormend": 139,
+  "tijd_remesh_s": 0.21,
+  "tijd_heat_s": 2.15,
+  "tijd_totaal_s": 2.82,
+  "per_mesh": {
+   "Face.001": 0,
+   "Body.001": 0,
+   "Hair001.001": 0
+  },
+  "tijd_s": 2.91,
+  "piek_ram_mb_na": 395.0
+ },
+ "piek_ram_mb_voor": 246.0
+}
