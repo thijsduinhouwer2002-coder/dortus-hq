@@ -119,12 +119,12 @@ for n in namen:
 # Opnieuw 14 dec avond (kogelreparatie na de eerste klantprint, nog niet uitgebracht): klikopening 0,98 en schuif Opening
 # (316fdc8ec tot 2c4a2f221: eigenschappen.py, gewricht.py, maat.py, paneel.py, passing.py, vormen.py) en de sterkere nek
 # (6485acd5c, 3756ee16d: maat.py, gewricht.py). Keuring keuring/2026-12-14-kogel-opening.md en de nakeuring
-# keuring/2026-12-14-kogel-nek.md (N3: tooltip Opening zonder verwijzing naar de Pro-teststrip). maat.py daarna Auto met de vorm van voor 14 dec (nakeuring 4) en in Figure from rig nooit Tight, Good fit met de dikste steel, grens 2,5 mm (nakeuring 6), tekst Auto bij Tight in maat.py, gewricht.py en eigenschappen.py (nakeuring 7, 15 dec). De gratis uitgave volgt pas na een besluit van de hoofdchat.
+# keuring/2026-12-14-kogel-nek.md (N3: tooltip Opening zonder verwijzing naar de Pro-teststrip). maat.py daarna Auto met de vorm van voor 14 dec (nakeuring 4) en in Figure from rig nooit Tight, Good fit met de dikste steel, grens 2,5 mm (nakeuring 6), tekst Auto bij Tight in maat.py, gewricht.py en eigenschappen.py (nakeuring 7), manifest 0.1.13 (nakeuring 8 en 9, 15 dec). De gratis uitgave volgt pas na een besluit van de hoofdchat.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
-    "blender_manifest.toml": "ab34a0ff3ec4d32016b8e983af5ed30e9bab0fd9a18719aa9a97335309388ffc",
+    "blender_manifest.toml": "2dfe84622d9af305857389c7c610131c3fdb839e0cca652abed21fb744df86bc",
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "d2e51b96ac3814f546b5e76a710c0bb7e86bba18a29c788f99dbef5aa6734f2d",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
