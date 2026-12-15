@@ -1,0 +1,147 @@
+{
+  "titel": "Your avatar isn't printable yet (make it watertight first)",
+  "onderwerp": "waarom een VRoid- of VRChat-avatar eerst waterdicht moet voor je hem print",
+  "waarom_dit_onderwerp": "Afgekeken 15 dec 2026 ±16:10 UTC met yt-dlp (GEZIEN, ytsearch30): 'Healing Non-Manifold Objects with Blender' (GridSpace) 170.361 views, 'Blender 3D Fix all mesh problems' (Rinat Sahbiev) 136.182, 'How To Import a VRoid File Into Blender' (Syafire) 142.529, 'How to 3D Print PMD / PMX Models from MikuMikuDance' (Maker's Muse) 54.948. Over avatars printen bestaat bijna geen korte uitleg: 'How to 3D Print your VRChat Avatar' (20nik) 3.792, 'How to print a VRoid model using Blender and Chitubox' 4.361. Vraag is er, aanbod in Shorts niet.",
+  "stem": {
+    "bron": "Kokoro-82M v1.0",
+    "stemnaam": "af_heart",
+    "snelheid": 1.06
+  },
+  "lengte_doel_s": "45 tot 48 (150 woorden uitgesproken; informatief-1 haalde 3,33 w/s met pauzes)",
+  "zinnen": [
+    {
+      "tekst": "Don't ever send an avatar to the printer like this.",
+      "shot": "fout",
+      "in_beeld": "DON'T EVER (geel, woord voor woord)"
+    },
+    {
+      "tekst": "On a VRoid avatar, every lock of hair is a thin front and back shell, open at the edges.",
+      "shot": "haar_schil",
+      "in_beeld": "open"
+    },
+    {
+      "tekst": "A printer needs one closed shell: a watertight mesh.",
+      "shot": "dicht_vs_open",
+      "in_beeld": "WATERTIGHT"
+    },
+    {
+      "tekst": "To find the problems, go to Edit Mode, Select, All by Trait, Non Manifold.",
+      "shot": "menu",
+      "in_beeld": "Select > All by Trait > Non Manifold"
+    },
+    {
+      "tekst": "Everything that lights up is an open or broken edge.",
+      "shot": "oplichten"
+    },
+    {
+      "tekst": "First, merge the seams that sit on top of each other: Mesh, Clean Up, Merge by Distance.",
+      "shot": "naden"
+    },
+    {
+      "tekst": "Then a voxel remesh wraps everything in one skin.",
+      "shot": "remesh"
+    },
+    {
+      "tekst": "Scale to print size first. At half a millimeter per voxel, a 150 millimeter figure gets 300 voxels.",
+      "uitspraak": "Scale to print size first. At half a millimeter per voxel, a one hundred fifty millimeter figure gets three hundred voxels.",
+      "shot": "voxels",
+      "in_beeld": "0.5 mm = 300 voxels"
+    },
+    {
+      "tekst": "Remesh a life size model at that setting, and Blender can run out of memory.",
+      "shot": "te_groot",
+      "in_beeld": "1.7 m"
+    },
+    {
+      "tekst": "Thin parts can vanish. On this avatar, the skirt broke into loose bits.",
+      "shot": "rok",
+      "in_beeld": "loose bits"
+    },
+    {
+      "tekst": "So compare the size before and after.",
+      "shot": "maat"
+    },
+    {
+      "tekst": "One closed shell, the same size, and your slicer knows what's inside.",
+      "shot": "klaar"
+    }
+  ],
+  "shots": {
+    "fout": {
+      "wat": "AvatarSample_D (CC0), Workbench grijs, vanaf 0,0 s close op het haar met de open randen al oranje; daarna in 2 s uitzoomen naar de hele figuur",
+      "bron": "nieuw te renderen met het recept van informatief-1/beelden.py (Workbench, 1080x1920); figuur uit opengameart.org/content/vroid-studio-cc0-models; los beeld al te zien links in producten/blender-gewrichten/proeven/900-haar/voor_na.png",
+      "label": "Render"
+    },
+    "haar_schil": {
+      "wat": "één hairlok los getrokken en gedraaid: je ziet voor- en achterschil met een kier ertussen, open rand oranje",
+      "bron": "nieuw (zelfde scène)",
+      "label": "Render"
+    },
+    "dicht_vs_open": {
+      "wat": "split screen: links een bol met een gat (rand oranje), rechts een dichte bol; elke seconde wisselt de nadruk",
+      "bron": "nieuw (twee primitieven)",
+      "label": "Render"
+    },
+    "menu": {
+      "wat": "het echte Blender-menu Select > Select All by Trait > Non Manifold, uitgeknipt en groot, de muis loopt stap voor stap (3 stappen in 3 s), toetsicoon Tab voor Edit Mode",
+      "bron": "nieuwe schermopname van Blender zelf zonder add-ons (factory startup), alleen menu en viewport; geen paneel van een add-on in beeld",
+      "label": "geen (schermopname)"
+    },
+    "oplichten": {
+      "wat": "AvatarSample_D in Edit Mode, niet-manifold randen oranje opgelicht: eerst haar, dan rok, dan mouwen (drie beelden in 2,5 s)",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "naden": {
+      "wat": "close-up van een naad: twee randen op dezelfde plek schuiven samen, oranje wordt grijs",
+      "bron": "nieuw (animatie, zelfde scène)",
+      "label": "Render"
+    },
+    "remesh": {
+      "wat": "voor en na de voxel-remesh, een veegovergang over de figuur",
+      "bron": "nieuw: kale Blender zonder add-on (factory startup) op AvatarSample_D op 150 mm: Merge by Distance, Remesh 0,5 mm; grijs renderen. Niet uit 900-haar, 979-rok of een Make-watertight-resultaat (keuring M2.1, MA.1)",
+      "label": "Render"
+    },
+    "voxels": {
+      "wat": "zoom op de hand: blokjes van 0,5 mm zichtbaar (voxelraster over de vingers), getal groot in beeld",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "te_groot": {
+      "wat": "dezelfde figuur schaalt op tot 1,7 m naast een liniaal, het raster wordt een grijze waas, tekst 1.7 m",
+      "bron": "nieuw (motion graphic in de montage mag)",
+      "label": "Render"
+    },
+    "rok": {
+      "wat": "de rok voor en na: flarden, getal 717 groot",
+      "bron": "nieuw: kale Blender zonder add-on (factory startup) op AvatarSample_D op 150 mm: Merge by Distance, Remesh 0,5 mm; grijs renderen. Niet uit 900-haar, 979-rok of een Make-watertight-resultaat (keuring M2.1, MA.1)",
+      "label": "Render"
+    },
+    "maat": {
+      "wat": "twee silhouetten over elkaar met maatlijnen (hoogte en breedte) die gelijk blijken",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "klaar": {
+      "wat": "de dichte grijze figuur draait een halve slag, eindbeeld blijft 1 s staan",
+      "bron": "nieuw: kale Blender zonder add-on (factory startup) op AvatarSample_D op 150 mm: Merge by Distance, Remesh 0,5 mm; grijs renderen. Niet uit 900-haar, 979-rok of een Make-watertight-resultaat (keuring M2.1, MA.1)",
+      "label": "Render"
+    }
+  },
+  "niet_zeggen": [
+    "geen merknaam of productnaam (geen Click Joints, geen Dortus)",
+    "niet 'we printed' of 'it prints fine'",
+    "niet beloven dat elke slicer weigert: veel slicers repareren zelf een beetje"
+  ],
+  "bronnen": {
+    "watertight = gesloten volume; niet-manifold kan niet in de echte wereld bestaan": "DERDEN, Blender-handleiding, verklarende woordenlijst 'Manifold' en 'Non-manifold': https://docs.blender.org/manual/en/latest/glossary/index.html (curl 15 dec 2026)",
+    "menu Select > Select All by Trait > Non Manifold, in Edit Mode": "DERDEN, https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html (curl 15 dec 2026)",
+    "VRoid-haar is per lok een voor- en achterschil met open randen; naden op dezelfde plek eerst dichtnaaien": "GEZIEN, eigen code en notitie: producten/blender-gewrichten/architectuur.md (gesloten.py en betaald/naden.py, #900)",
+    "voxel 0,5 mm; figuur van 150 mm krijgt 300 voxels": "GEZIEN, producten/blender-gewrichten/click_joints/gesloten.py (commentaar bij MAX_VOXELS)",
+    "mens van 1,7 m op 0,5 mm: meer dan 4,5 GB, Blender gedood na 22 s": "GEZIEN, zelfde commentaar in gesloten.py (proef 1 dec, Daan #745)",
+    "maat vergelijken: een gat kan een stuk wegslikken": "GEZIEN, gesloten.py (MIN_MAAT: tekenpop met gat van ±3 mm werd een klont, 2 dec)",
+    "AvatarSample_D is CC0": "DERDEN, https://opengameart.org/content/vroid-studio-cc0-models",
+    "rok valt uiteen in losse delen na een voxel remesh": "te tonen met de eigen kale render (keuring M2.1); getal pas noemen als het daar geteld is",
+    "Merge by Distance in Mesh > Clean Up": "DERDEN, https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html (keurder, curl 15 dec 2026)"
+  }
+}

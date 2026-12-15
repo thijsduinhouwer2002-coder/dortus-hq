@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-scripts-20261215T162003",
+   "namespace": "dortus",
+   "value": "informatieve Shorts: elk getal letterlijk naar de bron formuleren (can be, design guides), anders keurt de keurder af; na-beelden moeten uit dezelfde kale stappen komen die de stem noemt",
+   "tags": [
+    "shorts-scripts"
+   ],
+   "createdAt": 1797351603529,
+   "updatedAt": 1797351603529
+  }
+ ]
+}

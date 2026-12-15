@@ -1,0 +1,121 @@
+{
+  "titel": "Why thin pegs break: print them lying down",
+  "onderwerp": "laaglijnen: dunne pennen en halzen liggend printen, niet staand",
+  "waarom_dit_onderwerp": "Afgekeken 15 dec 2026 ±16:10 UTC met yt-dlp (GEZIEN, ytsearch30): 'Stop Printing Flat: The 45° Secret for Stronger Parts' (CNC Kitchen) 1.640.933 views, '5 must-know 3D printing tips & tricks (stronger and better looking prints)' (3D Printer Academy) 498.850, en de Short 'Why printing 3D pins horizontally works better' (Slant 3D, 27 nov 2026) 22.958 in 2 weken. Sterkte door de richting van de lagen trekt veel; voor figuren (nekken, pennen in gewrichten) legt niemand het uit.",
+  "stem": {
+    "bron": "Kokoro-82M v1.0",
+    "stemnaam": "af_heart",
+    "snelheid": 1.06
+  },
+  "lengte_doel_s": "34 tot 37 (114 woorden uitgesproken)",
+  "zinnen": [
+    {
+      "tekst": "Don't ever print a thin peg standing up like this.",
+      "shot": "fout",
+      "in_beeld": "DON'T EVER (geel)"
+    },
+    {
+      "tekst": "A printed part is a stack of layers.",
+      "shot": "lagen"
+    },
+    {
+      "tekst": "Pegs thinner than 5 mm can end up as only outer walls, no infill inside.",
+      "uitspraak": "Pegs thinner than five millimeters can end up as only outer walls, no infill inside.",
+      "shot": "binnenkant",
+      "in_beeld": "< 5 mm"
+    },
+    {
+      "tekst": "Standing up, that's a pile of tiny rings, held together only where the layers touch.",
+      "shot": "ringen"
+    },
+    {
+      "tekst": "Guides warn that a thin standing pin has a weak joint to the rest of the part, and can snap off.",
+      "shot": "zwak"
+    },
+    {
+      "tekst": "Lay the peg on its side, and the lines run along it instead.",
+      "shot": "liggend"
+    },
+    {
+      "tekst": "On a figure, that's every neck and every pin in a joint.",
+      "shot": "figuur"
+    },
+    {
+      "tekst": "Keep them at least 3 mm thick.",
+      "uitspraak": "Keep them at least three millimeters thick.",
+      "shot": "dikte",
+      "in_beeld": "3 mm"
+    },
+    {
+      "tekst": "Can't lay the part down? Cut it, so the thin bit can.",
+      "shot": "snijden"
+    },
+    {
+      "tekst": "Same plastic, same peg, turned on its side, and the layers work with you.",
+      "shot": "klaar"
+    }
+  ],
+  "shots": {
+    "fout": {
+      "wat": "een pen van 3 mm staand op een bouwplaat (grijs vlak), camera draait er in 1,5 s omheen; pen opgebouwd uit zichtbare laagjes",
+      "bron": "nieuw te renderen met het recept van informatief-1/beelden.py (Workbench, gestapelde dunne cilinders als laagjes)",
+      "label": "Render"
+    },
+    "lagen": {
+      "wat": "de pen bouwt laag voor laag op (snelle opbouw in 1,5 s)",
+      "bron": "nieuw (animatie, schijfjes verschijnen)",
+      "label": "Render"
+    },
+    "binnenkant": {
+      "wat": "doorsnede: alleen een ring van wanden, binnenin leeg; daarnaast een dikke pen van 10 mm met vulling (raster)",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "ringen": {
+      "wat": "de laagjes schuiven iets uit elkaar (exploded), elk als los ringetje",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "zwak": {
+      "wat": "een zijwaartse pijl duwt tegen de pen; de voet van de pen, waar hij aan het stuk vastzit, licht rood op (geen breuk getoond)",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "liggend": {
+      "wat": "pen kantelt 90 graden en ligt plat; de lijnen lopen nu over de lengte van de pen (lange strepen)",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "figuur": {
+      "wat": "AvatarSample_D (CC0) grijs, halfdoorzichtig; nek en pennen in de gewrichten lichten één voor één op (elk 0,6 s)",
+      "bron": "nieuw; 932-kit-beeld alleen als referentie, niet in de video (keuring MA.1)",
+      "label": "Render"
+    },
+    "dikte": {
+      "wat": "schuifmaat (getekend) over de nek, 3 mm groot in beeld",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "snijden": {
+      "wat": "een arm die niet plat kan liggen wordt met een vlak doorgesneden; het stuk met de pen kantelt plat op de bouwplaat",
+      "bron": "nieuw",
+      "label": "Render"
+    },
+    "klaar": {
+      "wat": "twee pennen naast elkaar, staand en liggend, de liggende licht groen op; 1 s stil",
+      "bron": "nieuw",
+      "label": "Render"
+    }
+  },
+  "niet_zeggen": [
+    "geen merknaam of productnaam",
+    "geen breuk tonen of beloven hoeveel sterker (geen getal met bron)",
+    "niet 'we tested' of 'we printed'"
+  ],
+  "bronnen": {
+    "pennen dunner dan 5 mm worden alleen wanden zonder vulling; zwakke verbinding die kan breken": "DERDEN, Protolabs Network (Hubs), https://www.hubs.com/knowledge-base/how-design-parts-fdm-3d-printing/ (curl 15 dec 2026, deel 'Vertical pins': 'Smaller diameter pins (less than 5mm diameter) can be made up of only perimeter prints with no infill ... resulting in a weak connection susceptible to breaking')",
+    "pennen liggend printen werkt beter": "DERDEN, Slant 3D, https://www.youtube.com/shorts/zvz2kJJYw7A ('Why printing 3D pins horizontally works better', 22.958 views op 15 dec 2026)",
+    "sterkte hangt af van de richting van de lagen": "DERDEN, CNC Kitchen, https://www.youtube.com/watch?v=7aJ4dDyyf20 ('Stop Printing Flat: The 45° Secret for Stronger Parts', 1.640.933 views op 15 dec 2026) ; alleen als achtergrond, niet als bewijs voor liggend printen (video pleit voor 45 graden)",
+    "nek of pen minstens 3 mm dik": "GEZIEN, eigen regel in producten/blender-gewrichten/click_joints/maat.py (NEK_MIN_MM = 3.0). Eigen ontwerpregel, niet door een print bewezen: daarom 'keep them', zonder belofte"
+  }
+}
