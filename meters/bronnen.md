@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-15 07:41 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-15 15:53 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-15)
 
@@ -39,6 +39,7 @@ Gemeten 2026-12-15 07:41 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | blender | andere bron (niet door ons gezet of ouder) | 4 | 0 | 0.00 | 1 | 0 |
 | chatgpt.com | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
+| itch-split-top | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 1 | 0 |
 | mail-magnetenspecialist | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | pers-mogura | nieuwstips aan de pers (11 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | youtube-cuts-lang | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
@@ -84,7 +85,7 @@ Gemeten 2026-12-15 07:41 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | naar-click-joints | ander event | ? | 3 | 0 |
 | naar-ja | ander event | ? | 1 | 0 |
 | naar-tools-split | ander event | ? | 4 | 0 |
-| split-bestand-geladen | ander event | ? | 5 | 0 |
+| split-bestand-geladen | ander event | ? | 6 | 1 |
 | split-klaar | ander event | ? | 1 | 0 |
 
 Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):
@@ -147,5 +148,7 @@ Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):
 | 2026-12-14 | pers-mogura | bezoek dortus.com | 2 |
 | 2026-12-14 | yt-demo-pro | bezoek dortus.com | 2 |
 | 2026-12-15 | blender | bezoek dortus.com | 1 |
+| 2026-12-15 | itch-split-top | bezoek dortus.com | 1 |
+| 2026-12-15 | knop:split-bestand-geladen | kliks | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
