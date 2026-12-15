@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-winkelpagina-20261215T161719",
+   "namespace": "dortus",
+   "value": "Gumroad-landingspagina's van concurrenten (Cleave, CatPin) staan in een iframe: curl /l/<id>/landing/embed, de gewone /l/<naam> geeft alleen de kop; en een pil in een bestaand winkelbeeld vervang je met Pillow door het vlak per kolom te verlopen tussen rij erboven en eronder",
+   "tags": [
+    "winkelpagina"
+   ],
+   "createdAt": 1797351440026,
+   "updatedAt": 1797351440026
+  }
+ ]
+}
