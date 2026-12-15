@@ -1,4 +1,4 @@
-STATUS: wacht op opname 3 (run 49583686298 van `yt-lang-film.yml`, gestart 15 dec 17:01 NL, gratis 0.1.14 en Pro 1.2.29). Opname 2 (run 48771510173) is NIET bruikbaar: oude versies 0.1.9 en 1.2.21, zin 33 zei dat de rok wegvalt (sinds 1.2.25 krijgt hij dikte), heup als scharnier, geen kraag. Daarna: zelf nakijken, keuren (skill keuren), dan pas GEKEURD.
+STATUS: WACHT op ElevenLabs-tegoed (besluit hoofdchat 15 dec: geen Kokoro). STATUS: wacht op opname 3 (run 49583686298 van `yt-lang-film.yml`, gestart 15 dec 17:01 NL, gratis 0.1.14 en Pro 1.2.29). Opname 2 (run 48771510173) is NIET bruikbaar: oude versies 0.1.9 en 1.2.21, zin 33 zei dat de rok wegvalt (sinds 1.2.25 krijgt hij dikte), heup als scharnier, geen kraag. Daarna: zelf nakijken, keuren (skill keuren), dan pas GEKEURD.
 
 # Lange YouTube-tutorial: VRoid avatar naar beweegbare printfiguur (gratis + Pro)
 
