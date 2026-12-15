@@ -1,5 +1,16 @@
 STATUS: VOOR THIJS (hij kijkt eerst; niets plannen in Metricool)
 
+## Versie 2 (15 dec 18:19): precies volgens het BlenderVitals-voorbeeld
+- Bestand: `commercie/filmpjes/informatief-1b/informatief-1b.mp4` (1080x1920, 30 bps, 22,2 s, H.264 + AAC, loudnorm -14 LUFS). Contactblad: `informatief-1b/contactblad.jpg` (één beeld per seconde, leg naast `voorbeeld-blendervitals/elke-seconde.jpg`).
+- Beeld: schermafdrukken van het echte Blender 5.3-venster (staand, menubalk, kop, gereedschapsbalk, raster, Solid-grijs, oranje selectie), per beeld gemaakt door `opname.py`; geen render. N-paneel toont de maat: kogel 20 mm, snijbol 20,6 mm (S 1.03 = 0,3 mm rondom), bij "0.2 to 0.4" 20,4 en 20,8 mm.
+- Toetsen groot en wit bovenin op het woord: Shift A, Shift D, S, muis (Boolean), H, Alt Z, R. Eén woord tegelijk, wit met zwarte rand, op whisper-tijden van de stem (`tijden.py`, `monteer.py`).
+- Stem: ElevenLabs (Max, Eleven v4, gemaakt door de hoofdchat), `stem-elevenlabs-2.mp3`; stiltes ingekort en 1,06x (ffmpeg silenceremove stop_duration 0,14 en atempo 1,06, geeft stem-kort.wav). Tekst: `informatief-1b/voorlees.md`. Bij plaatsen: Altered content aan (AI-stem).
+- Les en bronnen gelijk aan versie 1 (Maker's Muse 0,2 mm, Engineer3D 0,4 mm, in `informatief-1b/script.json`). Geen merknaam, geen prijs, nergens dat wij printten.
+- Keuring `commercie/filmpjes/keuring/2026-12-15-informatief-1b.md`: keuring nee (8/7/7; maat niet genoemd, stilstand 7 tot 10 s, kubus uit beeld aan het eind), nakeuring **ja 8/8/8**. Kanaalvraag "zou een kijker denken dat dit hetzelfde soort kanaal is?": ja, beide keren.
+- Wijkt nog af van het voorbeeld: meer Blender-UI in beeld (hele gereedschapsbalk, N-paneel), één les in plaats van drie trucs, spleet bij Alt Z dun, bol staat bij 7 tot 11 s links van het midden, eind loopt niet naadloos terug naar het begin.
+
+Versie 1 hieronder is achterhaald.
+
 # Informatieve pilot 1: "Why printed ball joints fuse (and how much gap they need)", 15 dec 2026
 
 Waarom: Thijs keurde op 15 dec de geplande clips af ("ziet eruit als een ad", "ik hoor geen stem", "statisch en sloom").
