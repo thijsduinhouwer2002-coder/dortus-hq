@@ -74,30 +74,109 @@ Losse bestanden voor uploads (niet in de release, staat bij Thijs: `C:\Users\thi
 | AvatarSample_D_Body_head.3mf | 2,1 MB | aa5d6d7eca9d8389c787bccd757e34f599fd1942bd3cb708c84132bb2bf26e61 |
 | AvatarSample_D_Body_torso.3mf | 3,6 MB | 20fdab988a0917cf6d8daf32760bc5774202ee7f191a2e1629fbfc2ad6b9a3ab |
 | AvatarSample_G_Body_torso.3mf | 9,3 MB | effd624cb12d5456e5291b65d6f5761662f367ea5e08f72871ada300f689d568 |
-| AvatarSample_D_booth_1_head.zip (3MF + README) | 2,13 MB | c8b90daf86cc71816bf75c804b668da6e82f3755920c2c8e65db5d7d581fa66f |
-| AvatarSample_D_booth_2_torso.zip (3MF + README) | 3,68 MB | 86eeb2b467644067c68cca3a90b353a9e823866b55540e2492249adbdad42e70 |
-| AvatarSample_D_booth_3_arms.zip (4 STL + README) | 2,26 MB | 4aa4e7ebb498452f407563e9cb2f16dd9e29fa8b70f3f54320d7c6305b003282 |
-| AvatarSample_D_booth_4_legs.zip (4 STL + README) | 3,26 MB | 5cc553b009abfe0dc430fafdccecad3b0ed8940593458f6cf166fefa9c736bdf |
-| AvatarSample_D_booth_5_fit_test.zip (26 STL + README) | 1,93 MB | 0d83c5eef5f2a931b40f26896f9363c1608a5b7012f8796356e6796687cf54c9 |
+| AvatarSample_D_booth_1_head.zip (Body_head.3mf + README) | 2,13 MB | d3507484baf491302e17e4714d61e52c05c0dab03571eb13f19a6e623bfbe85e |
+| AvatarSample_D_booth_2_torso.zip (Body_torso.3mf + README) | 3,69 MB | 0459614d4620862502160fd6e96587ff20a074f779ae551821601225b2f18567 |
+| AvatarSample_D_booth_3_arms.zip (4 STL + README) | 2,26 MB | adc14087b6ad3c3c4afce350e2a7f2c0c998fe7abebc253673e587931de532d6 |
+| AvatarSample_D_booth_4_legs.zip (4 STL + README) | 3,25 MB | 7949cd825c4a72a319287a4282ec1dfc0885961d932c59a646ae0f1ca48b55a9 |
+| AvatarSample_D_booth_5_fit_test.zip (26 STL + exploded.jpg + README) | 2,02 MB | 4daf869b9999094ab8b5762d804b92ac245822563268d415febeabf712e28615 |
+
+BOOTH-zips opnieuw gemaakt na de keuring (15 dec): in alle vijf een eigen BOOTH-README (`README_booth.txt` in dezelfde map, sha256 b9c3a9e50c63ed1674432267aebeb5795e73f7e93293de13f50a543fc2e408b7). Die is de gratis D-README met een ander deel "Files": welke zip wat heeft, dat hoofd en romp .3mf zijn en de rest .stl, en "Look at exploded.jpg (zip 5) first". De 3MF's heten in de zip nu `parts/Body_head.3mf` en `parts/Body_torso.3mf`, zoals de STL's. `exploded.jpg` (= `AvatarSample_D_30cm_exploded.jpg` uit de release, sha256 50ff8c59...) zit in zip 5. Alle vijf onder 3,8 MB, `testzip` zonder fout (GEZIEN).
 De oude 3MF van G in `dortus-uitgaven\voorbeeldfiguur-G\` is van de oude opening: niet meer gebruiken.
 
 ## 4. Per platform: wat vervangen
 Alles wat vervangen wordt: alle onderdelen (STL of 3MF), de fit test (nu 26 bestanden) en de README. Beelden mogen blijven: de figuur, de delen en de pose zijn gelijk, alleen de rand van de kom is anders (0,3 mm), dat zie je niet op de winkelbeelden.
 
-1. **Printables 1944474 (D)**: alle 10 delen vervangen (hoofd en romp als de nieuwe 3MF, de 8 andere STL's uit de release), de 20 oude fit-STL's weg en de 26 nieuwe erbij (uit `AvatarSample_D_fit_test.zip`), README vervangen door `AvatarSample_D_free_README.txt`. Tekst nalezen: staat er "0 to 60" bij de heupen, dan wordt het "left hip 0 to 56, right hip 0 to 60".
-2. **Printables 1957720 (G, staat in DRAFT)**: torso door de nieuwe `AvatarSample_G_Body_torso.3mf`, de 8 andere STL's, fit test en README vervangen. Pas publiceren als de hoofdchat dat beslist (stond in concept na de printfeedback van Jim).
-3. **Thangs 1677781 (D)**: de 10 STL's, de fit test en README vervangen; licentiebestand CC0-1.0.txt blijft. Ook hier heupen nalezen.
-4. **Cults3D (D)**, https://cults3d.com/en/3d-model/game/poseable-anime-action-figure-from-a-vroid-sample-avatar-articulated-30-cm-9-j : 10 STL's, `AvatarSample_D_fit_test.zip` en README vervangen. Heupen nalezen.
-5. **Gumroad gratis "free-vroid-figure" (product uelwya)**: de inhoud is een link naar de release printkit-d-30cm; die bestanden zijn al vervangen. Niets te uploaden. Wel nalezen of de tekst "hips 0 to 60" of iets over de opening zegt.
-6. **BOOTH 9318023 (D, gratis)**: de 5 oude zips vervangen door de 5 `AvatarSample_D_booth_*.zip` hierboven (elk onder 3,8 MB, elk met README).
+0. **dortus.com /avatar/free-kit/ en /ja/avatar/free-kit/ (D)**: geen upload, de knop linkt al naar de release-zip. Tekst vervangen met deel 5, EN: A1 tot en met A5, JA: D1 tot en met D5 (bron: repo dortus-site, `avatar/free-kit/index.html` en `ja/avatar/free-kit/index.html`). Dit doet de hoofdchat (HTML in dortus-site), daarna controleren met curl: geen "0° to 60°", "0°〜60°", "firm" en "15 MB" meer.
+1. **Printables 1944474 (D)**: alle 10 delen vervangen (hoofd en romp als de nieuwe 3MF, de 8 andere STL's uit de release), de 20 oude fit-STL's weg en de 26 nieuwe erbij (uit `AvatarSample_D_fit_test.zip`), README vervangen door `AvatarSample_D_free_README.txt`. Tekst: deel 5 A2 tot en met A5. Updateregel A hieronder.
+2. **Printables 1957720 (G, staat in DRAFT)**: torso door de nieuwe `AvatarSample_G_Body_torso.3mf`, de 8 andere STL's, fit test en README vervangen. Tekst: deel 5 C1 en C2. Updateregel B hieronder (of geen: dit model heeft nooit publiek gestaan met de oude opening). Pas publiceren als de hoofdchat dat beslist (stond in concept na de printfeedback van Jim).
+3. **Thangs 1677781 (D)**: de 10 STL's, de fit test en README vervangen; licentiebestand CC0-1.0.txt blijft. Tekst: deel 5 B. Updateregel A hieronder.
+4. **Cults3D (D)**, https://cults3d.com/en/3d-model/game/poseable-anime-action-figure-from-a-vroid-sample-avatar-articulated-30-cm-9-j : 10 STL's, `AvatarSample_D_fit_test.zip` en README vervangen. Tekst: deel 5 A2 tot en met A5. Updateregel A hieronder.
+5. **Gumroad gratis "free-vroid-figure" (product uelwya)**: de inhoud is een link naar de release printkit-d-30cm; die bestanden zijn al vervangen. Niets te uploaden. Tekst: deel 5 A2 tot en met A5 (alle vier staan er, GEZIEN met curl). Updateregel A hieronder mag, hoeft niet.
+6. **BOOTH 9318023 (D, gratis)**: de 5 oude zips vervangen door de 5 `AvatarSample_D_booth_*.zip` hierboven (elk onder 3,8 MB, elk met de BOOTH-README). Tekst: deel 5 D2 tot en met D5, updateregel D6 (Japans).
 7. **GitHub-releases**: al vervangen door de runs (D 09:25 UTC, G 09:21 UTC). Niets meer te doen.
 8. **Jim**: krijgt de nieuwe delen van D via de hoofdchat (antwoord staat in `commercie/antwoorden/2026-12-15-update-jim.md`). Link: de release D hierboven of `AvatarSample_D_free_poseable_figure_30cm.zip`.
 
-Regel voor de updatenotitie op Printables, Thangs, Cults3D en BOOTH (Engels, letterlijk):
+Updateregel A, voor Printables 1944474, Thangs en Cults3D (Engels, letterlijk; BOOTH krijgt D6 in het Japans):
 
-> Updated 15 Dec 2026: the socket opening is now 98% of the ball (was 85%), and the neck under each ball is thicker. The fit test now also has three ball joints with a 96%, 98% and 100% opening. Print the fit test first.
+> Updated 15 Dec 2026: the socket opening is now 98% of the ball (was 85%), and the stem under each ball is thicker. The fit test now also has three ball joints with a 96%, 98% and 100% opening. Print the fit test first.
+
+Updateregel B, alleen voor Printables 1957720 (G, nooit publiek met 85%):
+
+> Updated 15 Dec 2026: the socket opening is now 98% of the ball, and the stem under each ball is thicker. The fit test now also has three ball joints with a 96%, 98% and 100% opening. Print the fit test first.
 
 Nooit schrijven dat het nu klikt of past (niet geprint, regel 5), en nooit "not print tested". "We did not print this kit ourselves" blijft staan waar het staat.
 
-## 5. Keuring
-(volgt)
+## 5. Vervangende zinnen (letterlijk plakken)
+Gelezen met curl op 15 dec 2026: dortus.com /avatar/free-kit/ en /ja/avatar/free-kit/ (bron: repo dortus-site, `avatar/free-kit/index.html` en `ja/avatar/free-kit/index.html`), Gumroad free-vroid-figure en BOOTH 9318023 (`items/9318023.json`). Printables 1944474, Printables 1957720, Thangs 1677781 en Cults3D gaven met curl geen tekst (Cloudflare); hun tekst komt uit dezelfde bron (`producten/blender-gewrichten/winkel/plak-gratis-avatarkit.md`, voor G `commercie/plaatsrij/2026-12-15-voorbeeldfiguur.md` deel 6). De hoofdchat zoekt daar de oude zin in Chrome en zet de nieuwe ervoor in de plaats. Wat klopt (GEZIEN in de README's van de releases, sha256 f099ec52... en 6cf412d5...): D linkerheup 0 tot 56, rechterheup 0 tot 60; G beide heupen 0 tot 56; fit test 26 bestanden (13 testgewrichten van elk 2 delen: 5 kogels en 5 scharnieren met speling 0,10 tot 0,30 mm, 3 kogels met opening 96, 98 en 100%); de figuur gebruikt 0,20 mm en 98%; de zip van D is 17.956.780 bytes (18 MB, curl Content-Length).
+
+De slicertijd (7,5 uur, 134 g) is gemeten op de delen van voor deze update. Het verschil is klein (rand van de kom 0,3 mm, steel iets dikker), maar opnieuw gesliced is er niet; daarom krijgt die zin "before the 15 Dec 2026 update".
+
+### A. Engelse zinnen (dortus.com /avatar/free-kit/, Gumroad free-vroid-figure, Printables 1944474, Cults3D)
+A2, A4 en A5 staan zo op dortus.com en Gumroad (GEZIEN) en in de bron van Printables en Cults3D. A1 alleen op dortus.com; A3 op dortus.com en Gumroad (niet in de bron van Printables en Cults3D: staat hij daar niet, dan overslaan).
+
+**A1. Downloadknop (alleen dortus.com)**
+Oud: `Download the kit (ZIP, 15 MB)`
+Nieuw: `Download the kit (ZIP, 18 MB)`
+
+**A2. Heupen**
+Oud: `Hips: hinges that bend 0° to 60°`
+Nieuw: `Hips: hinges that bend 0° to 56° (left) and 0° to 60° (right)`
+
+**A3. Slicertijd**
+Oud: `These are PrusaSlicer's estimates; we did not print this figure ourselves.`
+Nieuw: `These are PrusaSlicer's estimates, made before the 15 Dec 2026 update; we did not print this figure ourselves.`
+
+**A4. Fit test** (op Gumroad, Printables en Cults3D staat "Print the fit test first." in dezelfde alinea; die blijft staan)
+Oud: `fit_test has five ball joints and five hinges with clearances from 0.10 to 0.30 mm, each marked on top. Print them with the same printer and settings as the figure. If 0.20 is too tight or too loose on your printer, the figure parts will be too.`
+Nieuw: `fit_test has 26 files, 13 small test joints of two parts each: five ball joints and five hinges with clearances from 0.10 to 0.30 mm, and three ball joints with a socket opening of 96%, 98% and 100% of the ball, each marked on top. Print them with the same printer and settings as the figure. The figure uses 0.20 mm and 98%; if those are too tight or too loose on your printer, the figure joints will be too.`
+
+**A5. Kogel indrukken ("firm" weg)**
+Oud: `The ball sits on one part and the socket on the other; the socket opening is a little narrower than the ball, so it takes firm, even pressure to push the ball in.`
+Nieuw: `The ball sits on one part and the socket on the other; the socket opening is a little narrower than the ball (98% of the ball), so it takes some even pressure to push the ball past the rim. Line the ball up straight with the opening and press; don't twist it in at an angle.`
+
+### B. Thangs 1677781 (D)
+Zelfde als A2 tot en met A5, maar Thangs weigert het teken °: daar "degrees". Geen README-zin (stond er al niet).
+Oud (GOK over de precieze vorm; zoek de heupregel op "60"): `Hips: hinges that bend 0 degrees to 60 degrees`
+Nieuw: `Hips: hinges that bend 0 to 56 degrees (left) and 0 to 60 degrees (right)`
+A4 en A5 (en A3 als hij er staat): letterlijk de Engelse zinnen hierboven (er staat geen ° in).
+
+### C. Printables 1957720 (G, staat in concept)
+Heupen staan al goed ("0° to 56°"). Twee zinnen uit deel 6 van `2026-12-15-voorbeeldfiguur.md`:
+**C1. Fit test**
+Oud: `fit_test has five ball joints and five hinges with clearances from 0.10 to 0.30 mm, each marked on top. Print them with the same printer and settings as the figure. If 0.20 is too tight or too loose on your printer, the figure joints will be too.`
+Nieuw: `fit_test has 26 files, 13 small test joints of two parts each: five ball joints and five hinges with clearances from 0.10 to 0.30 mm, and three ball joints with a socket opening of 96%, 98% and 100% of the ball, each marked on top. Print them with the same printer and settings as the figure. The figure uses 0.20 mm and 98%; if those are too tight or too loose on your printer, the figure joints will be too.`
+**C2. Schouders**
+Oud: `Shoulders: the ball sits on one part and the socket on the other. The socket opening is a little narrower than the ball, so it takes firm, even pressure to push the ball in.`
+Nieuw: `Shoulders: the ball sits on one part and the socket on the other. The socket opening is a little narrower than the ball (98% of the ball), so it takes some even pressure to push the ball past the rim. Line the ball up straight with the opening and press; don't twist it in at an angle.`
+
+### D. Japanse zinnen (BOOTH 9318023 en dortus.com /ja/avatar/free-kit/)
+Elke zin hieronder staat zo op BOOTH en op de JA-pagina (GEZIEN). Op BOOTH begint de heupregel met "・".
+
+**D1. Downloadknop (alleen dortus.com JA)**
+Oud: `キットをダウンロード（ZIP、15 MB）`
+Nieuw: `キットをダウンロード（ZIP、18 MB）`
+
+**D2. Heupen**
+Oud: `股関節：ヒンジ（0°〜60°）`
+Nieuw: `股関節：ヒンジ（左0°〜56°、右0°〜60°）`
+
+**D3. Slicertijd**
+Oud: `PrusaSlicerの推定値で、私たち自身では印刷していません。`
+Nieuw: `2026年12月15日の更新前のパーツでのPrusaSlicerの推定値で、私たち自身では印刷していません。`
+
+**D4. Fit test**
+Oud: `fit_test にはすき間0.10〜0.30 mmのボールジョイント5個とヒンジ5個が入っていて、上面にすき間の数字があります。フィギュアと同じプリンター・同じ設定で印刷してください。0.20がきつすぎる、またはゆるすぎる場合は、フィギュアの関節も同じです。`
+Nieuw: `fit_test には26ファイル（小さなテスト関節13個、各2パーツ）が入っています。すき間0.10〜0.30 mmのボールジョイント5個とヒンジ5個、それに受け側の口がボールの96%・98%・100%のボールジョイント3個で、上面に数字があります。フィギュアと同じプリンター・同じ設定で印刷してください。フィギュアはすき間0.20 mm・口98%です。これがきつすぎる、またはゆるすぎる場合は、フィギュアの関節も同じです。`
+
+**D5. Kogel indrukken**
+Oud: `受け側の口はボールより少し狭いので、まっすぐ均等に押し込んでください。`
+Nieuw: `受け側の口はボールより少し狭い（ボールの98%）ので、ボールを口にまっすぐ合わせて、均等に押し込んでください。斜めにねじ込まないでください。`
+
+**D6. Updateregel BOOTH (Japans, onderaan of bovenaan de beschrijving)**
+`2026年12月15日更新：受け側の口をボールの98%に広げ（以前は85%）、ボールの下の軸を太くしました。フィットテストに、口が96%・98%・100%のボールジョイント3個を追加しました。まずフィットテストを印刷してください。`
+
+### E. Niet veranderen
+"Every joint has 0.20 mm clearance." / 「すべての関節のすき間は0.20 mmです。」, "Don't force a tight joint, a part can break.", "we did not print this figure ourselves" en de bron- en licentiezinnen blijven zoals ze zijn.
+
+## 6. Keuring
+Eerste keuring: nee (2 moet-punten, zie `keuring-2026-12-15-kits-kogelsteel.md`). Verwerkt: dortus.com in het overzicht (punt 0), deel 5 met vervangende zinnen, kan-punten 1 tot en met 3 (BOOTH-zips, "stem", G zonder "(was 85%)"). Nakeuring: zie onderaan het keuringsbestand.
