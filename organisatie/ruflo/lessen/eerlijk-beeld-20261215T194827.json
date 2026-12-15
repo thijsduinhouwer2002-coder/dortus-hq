@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-eerlijk-beeld-20261215T194827",
+   "namespace": "dortus",
+   "value": "Eerlijk beeld: .blend uit bouw_figuur staat in mm, lampen en camera mee schalen; breed apart renderen met shift_x zodat armen niet afgesneden worden; uitleg over ruwheid (0,5 mm blokken) hoort in het beeld zelf",
+   "tags": [
+    "eerlijk-beeld"
+   ],
+   "createdAt": 1797364107219,
+   "updatedAt": 1797364107219
+  }
+ ]
+}

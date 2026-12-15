@@ -18,7 +18,7 @@ for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 us = bpy.context.scene.unit_settings; us.system, us.scale_length, us.length_unit = "METRIC", 0.001, "MILLIMETERS"
 if "figuur_uit_rig" not in dir(bpy.ops.click_joints):
     bpy.ops.extensions.package_install_files(filepath=ZIP, repo="user_default", enable_on_install=True)
-log(f"Pro geladen: {'figuur_uit_rig' in dir(bpy.ops.click_joints)}")
+log(f"Pro geladen: {'figuur_uit_rig' in dir(bpy.ops.click_joints)}, zip {os.path.basename(ZIP)}")
 bpy.ops.import_scene.gltf(filepath=GLB, bone_heuristic="TEMPERANCE")
 for o in list(bpy.context.scene.objects):
     if o.name.startswith("Icosphere"): bpy.data.objects.remove(o)

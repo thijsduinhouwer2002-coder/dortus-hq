@@ -30,3 +30,4 @@
 - 15 dec 20:18 booth-ja: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-booth-ja.md (BOOTH Pro 9296907, nieuwe Japanse tekst plus blokken en tags; beeld 1 blijft; risico beeld 1 in 2f), gekeurd door Lotte (nakeuring ja 8/8/8), blinde test GESLAAGD.
 - 15 dec 20:22 vtuber-figuren: 1 van 5 makers gaat door (Pro 9 gewrichten), mail klaar in dortus-uitgaven/outreach/2026-12-vtuber-figuren.md; kaart commercie/plaatsrij/2026-12-16-vtuber-figuren.md, IN KEURING bij keurder-vtuber-figuren (Lotte)
 - 15 dec 20:24 studio-merch: dortus.com/click-joints/merch/ (+ /ja/) LIVE; gekeurd door Lotte (ja 8/8/8, producten/blender-gewrichten/keuring/2026-12-15-merch-pagina.md)
+- 15 dec 20:48 eerlijk-beeld: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-eerlijk-hoofd.md (extra beeld grijze Pro 1.2.29-uitvoer hoofd en bovenlijf, en/ja; BOOTH derde, Gumroad tweede, Superhive achteraan), gekeurd door keurder-eerlijk-hoofd (nakeuring ja 8/8/8).
