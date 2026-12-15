@@ -120,6 +120,22 @@ Akkoord: **nee**
 - K2.2 (A5) Gaas na remesh minder zwart (wireframe-overlay lager of uit in Object Mode).
 - K2.3 (A4) Op "hole" één oog dichterbij of laten knipperen, zodat 6 tot 9 s niet stilstaat.
 
+## Nakeuring informatief-2 (alleen M2.1), 15 dec ±20:00, keurder-shorts-2-5
+Wat ik keurde: nieuwe `informatief-2.mp4` en `contactblad.jpg`; losse beelden op 17,3 / 18,2 / 19,5 s.
+Akkoord: **ja**
+
+| Moet | Opgelost? | Bewijs |
+|---|---|---|
+| M2.1 hele kop bij "Check again: nothing lights up" en "Watertight" | ja | contactblad 17 tot 20 s en losse beelden 17,3 / 18,2 / 19,5 s: de hele kop staat in beeld, in Edit Mode met dunne lichtgrijze randen en nergens oranje; op 19 s ("WATERTIGHT") de hele kop in Object Mode. Ctrl A en muis blijven bovenin. |
+
+Blijft Kan: zwart gaas 12 tot 15 s (K2.2), Apply-menu niet in beeld (K2.1).
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 8 | naast elke-seconde.jpg en 1b: de vorm blijft nu tot het eind in beeld, de beloning (geen oranje meer) is te zien |
+| Zou ik het zelf bekijken? | 8 | duidelijke vraag, fout (oranje ogen) en bewijs |
+| Zou Thijs er trots op zijn? | 8 | geen inzoomfout meer, alle getallen met bron |
+
 # informatief-3 (kogel of scharnier, Limit Rotation 0 tot 135)
 Wat ik keurde: `informatief-3/informatief-3.mp4` (22,90 s, -16,1 LUFS, geen stilte), `contactblad.jpg`, `script.json`, `tijdlijn.json`, `opname.py` (regels 47 en 48); losse beelden op 3,5 / 10,3 / 12,8 / 18,5 s.
 Akkoord: **ja**
@@ -201,3 +217,19 @@ Akkoord: **nee**
 ## Kan
 - K4.1 (A5) Eindbeeld niet uitzoomen naar een klein blokje; terug naar het beginbeeld voor een lus.
 - K4.2 (B1) "Design guides" rust op één gids; mag blijven (stem kan niet opnieuw).
+
+## Nakeuring informatief-4 (alleen M4.1), 15 dec ±20:00, keurder-shorts-2-5
+Wat ik keurde: nieuwe `informatief-4.mp4` en `contactblad.jpg`; losse beelden op 5 / 6,5 / 8,5 / 9,8 / 11,3 / 18,5 s.
+Akkoord: **ja**
+
+| Moet | Opgelost? | Bewijs |
+|---|---|---|
+| M4.1 wand zichtbaar, beweging, hele kubus in beeld | ja | vanaf 1 s zijaanzicht in X-ray; de hele kubus staat in elk beeld van 1 tot 18 s (contactblad). De wand is de grijze strook tussen de oranje kogelrand en de kubusrand: bij "0.8 MM" (6,5 s) zijn beide oranje, de strook is smal. Bij "1.5" (11,3 s) is de kubus 13 mm en de strook zichtbaar breder; na S 0,8 (18,5 s) kogel 8 mm en duidelijk de breedste strook. Van 4 tot 10 s wisselt de selectie (kogel, kubus, beide), zoomt en zwenkt de camera licht; elke 1 tot 2 s iets anders. |
+
+Nieuw gezien, geen Moet: 4 tot 10 s blijft het rustigste stuk (zelfde aanzicht, alleen selectie en camera); de strook van 0,8 mm is op een telefoon smal. Kan: de wand zelf een kleur geven of laten oplichten. Eindbeeld zoomt nog uit (K4.1).
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 8 | naast elke-seconde.jpg: kern (dun tegen dik) nu te zien, vorm steeds helemaal in beeld; middenstuk rustiger dan het voorbeeld |
+| Zou ik het zelf bekijken? | 8 | je ziet de wand groeien bij 1.5 en bij S 0,8 |
+| Zou Thijs er trots op zijn? | 8 | getallen in het paneel kloppen met de stem, met bron |
