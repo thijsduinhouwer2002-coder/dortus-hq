@@ -1,0 +1,32 @@
+{
+  "titel": "Beelddag gratis Gumroad ronde 1",
+  "rol": "You have a 3D printer and want a downloadable anime figure to pose on your desk. You are browsing Gumroad. Rank by which listing you would open first, regardless of price.",
+  "ons": [
+    {
+      "naam": "gratis a",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/beelddag/gratis-a.jpg"
+    },
+    {
+      "naam": "gratis b",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/beelddag/gratis-b.jpg"
+    },
+    {
+      "naam": "gratis c",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/beelddag/gratis-c.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Live gratis",
+      "url": "https://public-files.gumroad.com/sbqtn0v43s57krc7bi2qeo68wp8r"
+    },
+    {
+      "naam": "Cleave",
+      "url": "https://public-files.gumroad.com/pzicqk6vp8tfimzqkzg2ef72jemg"
+    },
+    {
+      "naam": "Athro Fenrir",
+      "url": "https://public-files.gumroad.com/phaeypnfs25bq2a0ifyb2g9w7cxw"
+    }
+  ]
+}
