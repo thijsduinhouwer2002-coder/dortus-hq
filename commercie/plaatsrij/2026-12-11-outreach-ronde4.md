@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 13 berichten voor vr 11 dec (aparte keurder-agent 10 dec 2026): 8 nieuwe makers (1, 3, 4, 5, 6, 7, 9, 10; mail 1 en 9 akkoord na verwerkte moet-punten) en 5 herinneringen (H1 tot H5). Mail 2 Mujo Moroyuki en mail 8 BetaEtaDelota geschrapt op moet-punt. Kan-punten verwerkt. Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-11-outreach-ronde4.md`.
+STATUS: Deel C (3 herinneringen) GEPLAND 16 dec (19:45, 20:10, 17 dec 02:30). Eerder: GEKEURD, 13 berichten voor vr 11 dec (aparte keurder-agent 10 dec 2026): 8 nieuwe makers (1, 3, 4, 5, 6, 7, 9, 10; mail 1 en 9 akkoord na verwerkte moet-punten) en 5 herinneringen (H1 tot H5). Mail 2 Mujo Moroyuki en mail 8 BetaEtaDelota geschrapt op moet-punt. Kan-punten verwerkt. Niets verstuurd. Keuring: `commercie/plaatsrij/keuring-2026-12-11-outreach-ronde4.md`.
 
 # Click Joints: outreach ronde 4 en herinneringen, vr 11 dec 2026
 
@@ -183,3 +183,29 @@ Elk als antwoord in de eigen draad, kort, geen nieuwe link (de code en de kit st
 
 ## Meten
 Antwoorden binnen 7 dagen, aantal "ja", verstuurde codes, printfoto's, affiliates aangemeld.
+
+## Deel C: herinneringen eerste mail (wo 16 dec, cron 06ca3a14; hoofdchat schreef ze 16 dec 14:55; GEKEURD 16 dec (Lotte: C1 C2 ja, C3 ja na moet 1, verwerkt; kan C2 verwerkt))
+
+Wie: mail 7 Meechu en mail 10 WoofWatch (11 dec 00:13) en mail 1 Suuria (11 dec 08:1x). In Gmail u/4 op 16 dec 14:50 gezocht: geen antwoord van alle drie (GEZIEN). Eén herinnering, als antwoord in de eigen draad, daarna nooit meer. Geen link, geen prijs, niets over versies of "klikt". Tijd: Meechu en WoofWatch op hun middag VS (16 dec ±19:00 tot 21:00 NL); Suuria do 17 dec ±02:30 NL (10:30 JST).
+
+### C1. Meechu (draad "Havoc as a poseable figure?")
+> Hi Meechu,
+>
+> Just a friendly nudge on my question about Havoc as a poseable figure, in case it got buried. If you'd like to try Click Joints on him, reply and I'll send the free Studio license. If not, no problem at all, and I won't write again about it.
+>
+> Thijs
+
+### C2. WoofWatch (draad "A poseable WoofWatch figure for your convention table?")
+> Hi JD,
+>
+> Just a friendly nudge on my question about a poseable WoofWatch dog for your convention table, in case it got buried. If you'd like to try Click Joints on one of the dogs, reply and I'll send a free license. If not, no problem at all, and I won't write again about it.
+>
+> Thijs
+
+### C3. Suuria (draad "SuuriaUSAGIのフィギュアについて：動かせる版のご提案", Japans)
+> Suuria 様
+>
+> 12月11日にお送りした、SuuriaUSAGIを動かせるフィギュアにするご提案について、念のためご連絡いたしました。もしご興味がございましたら、このメールにご返信ください。商用ライセンス付きのStudio版を無料でお送りします。ご興味がなければ、もちろん問題ありません。このご連絡はこれで最後にいたします。
+> よろしくお願いいたします。
+>
+> Thijs（Dortus）

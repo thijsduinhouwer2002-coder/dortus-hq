@@ -79,3 +79,48 @@ Na punt 3 en 4 zijn mail 1 en 9 akkoord zonder nieuwe keuring. Dan mogen 8 eerst
 4. Mail 10: naam Verdict of Plastic en scherpere eerlijkheidszin (C5, C6).
 5. Kopregel van het bestand: "vr 11 dec" in plaats van "do 11 dec".
 6. Voortaan bij BOOTH-makers standaard `https://<winkel>.booth.pm/items` met curl lezen en tellen op `"is_adult":true` (werkt, geeft 200); bij YouTubers de RSS-feed van de laatste weken lezen voor je een haak kiest.
+
+## Keuring Deel C 16 dec
+Keurder: Lotte (aparte keurder-agent), 16 dec 15:08 NL. Wat ik keurde: Deel C (C1 Meechu, C2 WoofWatch, C3 Suuria) in `commercie/plaatsrij/2026-12-11-outreach-ronde4.md`, naast mail 1, 7, 10 en H1 tot H5.
+Akkoord: ja voor C1 en C2; C3 ja na moet-punt 1 (geen nieuwe keuring nodig).
+
+### Deel A: klopt het met de eerste mail?
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| A1 | Verzonden: Meechu en WoofWatch 11 dec 00:13, Suuria 11 dec 08:1x (geplaatst.md regel 503 en 507). Herinnering op 16 en 17 dec = 5 tot 6 dagen: klopt met regel 4 (na 5 dagen, één keer). | feit | hoog |
+| A2 | C1 belooft "the free Studio license": klopt met mail 7 (Studio, commerciële licentie). | feit | hoog |
+| A3 | C2 belooft "the free license": klopt met mail 10 (Pro, of Studio als hij verkoopt); vaag maar niet fout. | feit | hoog |
+| A4 | C3 belooft "Studio版の無料ライセンス": klopt met mail 1. | feit | hoog |
+| A5 | Geen nieuwe beloftes: geen "klikt", geen "past", geen v1.3, geen prijs, geen link. Het voorbehoud over vier poten uit mail 10 blijft gelden, C2 belooft niets extra. | feit | hoog |
+
+### Deel B: regels
+| # | Bevinding | Zekerheid | Regel |
+|---|---|---|---|
+| B1 | Geen persoonsgegevens; check.py: "Controle openbare repo: OK". | hoog | 2 |
+| B2 | Geen gedachtestreepjes, geen AI-woorden, eerlijk. | hoog | 5, 8 |
+| B3 | Zelfde vorm als de gekeurde H1 tot H5: kort, "in case it got buried", "I won't write again"; C3 volgt H3. Wel anders dan H: er zat geen code in de eerste mail, dus "reply and I'll send" in plaats van "did it come through". Dat is juist. | hoog | |
+
+### Deel C: leuk en fijn voor de ontvanger
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | C3: "ご興味があれば、ご返信いただければ…お送りします" stapelt twee voorwaarden (ば…ば); leest stroef voor een Japanse lezer. | Zie moet 1. | klein |
+| C2 | C3: geen "よろしくお願いいたします。" boven de naam; in de eerste mail stond het wel, en de vorige keuring raadde het sterk aan. Zonder klinkt een herinnering in het Japans kortaf. | Zie moet 1. | klein |
+| C3 | C2: "If you'd like to try it" kan lezen als "de hond proberen". | "If you'd like to try Click Joints on one of the dogs, reply and I'll send a free license." | klein |
+| C4 | C1 is persoonlijk (Havoc, "on him") en niet opdringerig. Goed. | geen | |
+
+### Cijfers
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Top, op niveau van een goede herinnering? | C1: 8, C2: 8, C3: 7 (8 na fix) | Naast H1 tot H5 en H3: zelfde korte, vriendelijke vorm. C3 stroef zonder fix. |
+| Zou ik als maker antwoorden? | 8 | Eén zin, geen druk, het aanbod staat er nog eens. |
+| Trots? | 8 (C3 na fix) | Netjes, eerlijk, geen spam. |
+
+### Moet (blokkeert akkoord)
+1. **C3 (Suuria):** vervang de tekst tussen "Suuria 様" en "Thijs（Dortus）" door:
+   > 12月11日にお送りした、SuuriaUSAGIを動かせるフィギュアにするご提案について、念のためご連絡いたしました。もしご興味がございましたら、このメールにご返信ください。商用ライセンス付きのStudio版を無料でお送りします。ご興味がなければ、もちろん問題ありません。このご連絡はこれで最後にいたします。
+   > よろしくお願いいたします。
+
+### Kan (mag later)
+1. C2: "If you'd like to try Click Joints on one of the dogs, reply and I'll send a free license." (C3 hierboven).
+2. C3 eventueel openen met "先日は突然のご連絡、失礼いたしました。" vóór de eerste zin; netjes, niet nodig.
+3. Versturen alleen als in de draad nog niets van hen kwam (vlak voor versturen in Gmail kijken), zoals in het bestand staat.
