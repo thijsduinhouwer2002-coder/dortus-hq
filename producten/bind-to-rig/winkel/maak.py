@@ -424,8 +424,9 @@ def clip(werk):
                 pb.keyframe_insert("rotation_quaternion", frame=f)
                 pb.keyframe_insert("location", frame=f)
     xm = sum(a.location.x for a in arms.values()) / 2
-    instellen((1920, 1080))
-    camera((xm, 0, z0 + h * 0.655), h * 2.4, S)
+    instellen((1500, 1080))   # zelfde kader als het 16:9-hoofdbeeld ("zestien"), doorzichtig
+    sc.render.film_transparent = True
+    camera((xm, 0, z0 - h * 0.03 + h * 2.1 * 1080 / 1500 / 2), h * 2.1, S)
     os.makedirs(os.path.join(werk, "clip"), exist_ok=True)
     for f in range(1, eind + 1):  # per beeld: pose uit de sleutels, staafjes bijwerken, renderen
         sc.frame_set(f)

@@ -122,22 +122,28 @@ def opmaak(werk, uit):
     d.text((1440, 1050), "CesiumMan by Cesium, CC BY 4.0 (Khronos glTF samples)", font=font(22, False), fill=GRIJS, anchor="mb")
     bewaar(im, "5-grenzen.jpg")
 
-    # clip: dezelfde labels als laag over de frames
-    laag = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
-    d = labels(laag, 78, 36, xs=(480, 1250))
-    d.line([(960, 210), (960, 1050)], fill=(170, 174, 180, 255), width=3)
-    d.text((480, 180), "orange = arm bone", font=font(46), fill=ORANJE, anchor="mt")
-    lp = os.path.join(werk, "laag.png")
+    # clip: donkere stijl van het 16:9-hoofdbeeld; achtergrond onder, doorzichtige frames erop, tekst erover
+    GROEN, WIT, LICHT = (120, 220, 160), (245, 247, 250), (180, 190, 205)
+
+    def links(d):
+        d.text((44, 470), "Click Bind", font=font(90), fill=WIT)
+        d.text((49, 591), "Free Blender add-on", font=font(42), fill=GROEN)
+        d.text((49, 680), "orange = arm bone", font=font(38), fill=ORANJE)
+    bg, laag = donker(werk, pos["zestien"], 1920, 1080, 420, 0, None, 0.8, links, font, ORANJE, bot_label=False)
+    bp, lp = os.path.join(werk, "clip-bg.png"), os.path.join(werk, "clip-tekst.png")
+    bg.save(bp)
     laag.save(lp)
     mp4 = os.path.join(uit, "2-clip-arm-omhoog.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(werk, "clip", "f%04d.png"),
-                    "-i", lp, "-filter_complex", "[0][1]overlay=0:0,format=yuv420p", "-c:v", "libx264", "-crf", "24",
-                    "-preset", "slow", "-movflags", "+faststart", "-an", mp4], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", bp,
+                    "-framerate", "30", "-i", os.path.join(werk, "clip", "f%04d.png"), "-loop", "1", "-framerate", "30", "-i", lp,
+                    "-filter_complex", "[0][1]overlay=420:0:shortest=1[a];[a][2]overlay=0:0:shortest=1,format=yuv420p",
+                    "-c:v", "libx264", "-crf", "22", "-preset", "slow", "-movflags", "+faststart", "-an", mp4], check=True)
     print("2-clip-arm-omhoog.mp4", os.path.getsize(mp4))
 
 
 
-def donker(werk, p, W, H, ox, oy, render, s, titel, font, ORANJE):
+def donker(werk, p, W, H, ox, oy, render, s, titel, font, ORANJE, cb_kop=CB, fout_regels=None, halve=False,
+           bot_label=True):
     """Donkere stijl van het geslaagde 2:1-hoofdbeeld: verloop met een lichte gloed achter elke figuur (alleen
     achtergrond), de Blender-render met zijn eigen alfa erop, dan tekst. s = lettergrootte ten opzichte van 2400x1200."""
     bg = Image.new("RGB", (W, H))
@@ -153,30 +159,52 @@ def donker(werk, p, W, H, ox, oy, render, s, titel, font, ORANJE):
         g.ellipse([cx - 430 * s, cy - 520 * s, cx + 430 * s, cy + 520 * s], fill=255)
     gloed = gloed.filter(ImageFilter.GaussianBlur(160 * s))
     bg = Image.composite(Image.new("RGB", (W, H), (214, 222, 234)), bg, gloed)
-    fig = Image.open(os.path.join(werk, render)).convert("RGBA")
-    bg.paste(fig, (ox, oy), fig)
-    d = ImageDraw.Draw(bg)
+    if render:
+        fig = Image.open(os.path.join(werk, render)).convert("RGBA")
+        bg.paste(fig, (ox, oy), fig)
+    laag = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # tekst apart, zodat de clip hem over de beelden kan leggen
+    d = ImageDraw.Draw(laag)
     (ax, ay), (bx, by) = p["koppen"]
     f = lambda g, vet=True: font(max(12, round(g * s)), vet)
     top = oy + 40 * s
-    for x, t, kl, sub in ((ox + ax, AW, (205, 50, 50), "mesh stays put"), (ox + bx - 60 * s, CB, (25, 140, 80), "arm follows the rig")):
+    for x, t, kl, sub in ((ox + ax, AW, (205, 50, 50), "mesh stays put"), (ox + bx - 60 * s, cb_kop, (25, 140, 80), "arm follows the rig")):
         d.text((x, top), t, font=f(76), fill=kl, anchor="mt")
         d.text((x, top + 92 * s), sub, font=f(58), fill=(255, 255, 255), anchor="mt",
                stroke_width=max(2, round(4 * s)), stroke_fill=(35, 40, 50))
-    fz = "\"Bone Heat Weighting: failed to find solution\""
-    breedte = d.textlength(fz, font=f(44))
-    fx = min(max(ox + ax, breedte / 2 + 30 * s), W - breedte / 2 - 30 * s)   # foutvlak binnen het beeld houden
-    x0, y0, x1, y1 = d.textbbox((fx, top + 182 * s), fz, font=f(44), anchor="mt")
+    regels = fout_regels or ["\"Bone Heat Weighting: failed to find solution\""]
+    gf = 44 if fout_regels is None else 54
+    breedte = max(d.textlength(t, font=f(gf)) for t in regels)
+    rechts = (ox + (ax + bx) / 2 - 20 * s) if halve else W   # vierkant: binnen de linkerhelft
+    fx = min(max(ox + ax, breedte / 2 + 30 * s), rechts - breedte / 2 - 30 * s)
+    y = top + 182 * s
+    vak = []
+    for t in regels:
+        vak.append(d.textbbox((fx, y), t, font=f(gf), anchor="mt"))
+        y += gf * 1.2 * s
+    x0, y0 = min(v[0] for v in vak), vak[0][1]
+    x1, y1 = max(v[2] for v in vak), vak[-1][3]
     d.rounded_rectangle([x0 - 18 * s, y0 - 10 * s, x1 + 18 * s, y1 + 12 * s], radius=12 * s, fill=(150, 30, 30))
-    d.text((fx, top + 182 * s), fz, font=f(44), fill=(255, 255, 255), anchor="mt")
+    y = top + 182 * s
+    for t in regels:
+        d.text((fx, y), t, font=f(gf), fill=(255, 255, 255), anchor="mt")
+        y += gf * 1.2 * s
     rx, ry = p["rig_top"]
     lucht = oy + ry - (y1 + 12 * s)
     print(render, "lucht tussen foutvlak en staafje:", round(lucht), "px")
-    d.text((ox + rx + 18 * s, oy + ry + 90 * s), "arm bone", font=f(48), fill=ORANJE, anchor="lm",
-           stroke_width=max(2, round(3 * s)), stroke_fill=(40, 30, 20))
-    d.line([((ox + ax + ox + bx) / 2, oy + ry), ((ox + ax + ox + bx) / 2, H - 50 * s)], fill=(150, 158, 170), width=3)
+    midden = ox + (ax + bx) / 2
+    if bot_label:   # naast de top van het staafje, en weg van de middenstreep
+        g = 46
+        while g > 26 and ox + rx + 12 * s + d.textlength("arm bone", font=f(g)) > midden - 80 * s:
+            g -= 2
+        d.text((ox + rx + 12 * s, oy + ry + 90 * s), "arm bone", font=f(g), fill=ORANJE, anchor="lm",
+               stroke_width=1, stroke_fill=(40, 30, 20))
+    d.line([(midden, oy + ry), (midden, H - 50 * s)], fill=(150, 158, 170, 255), width=3)
     titel(d)
-    return bg
+    if render is None:
+        return bg, laag
+    bg = bg.convert("RGBA")
+    bg.alpha_composite(laag)
+    return bg.convert("RGB")
 
 
 def breed(werk, uit, pos, font, bewaar, ORANJE):
@@ -201,7 +229,8 @@ def breed(werk, uit, pos, font, bewaar, ORANJE):
     def boven(d):
         d.text((40, 34), "Click Bind", font=font(110), fill=WIT)
         d.text((48, 168), "Free Blender add-on", font=font(50), fill=GROEN)
-    bg = donker(werk, pos["vierkant-d"], 1200, 1200, 0, 240, "vierkant-d.png", 0.62, boven, font, ORANJE)
+    bg = donker(werk, pos["vierkant-d"], 1200, 1200, 0, 240, "vierkant-d.png", 0.62, boven, font, ORANJE,
+                cb_kop="With Click Bind", fout_regels=["\"Bone Heat Weighting:", "failed to find solution\""], halve=True)
     bewaar(bg, "1-hoofdbeeld-1200x1200.jpg")
 
 

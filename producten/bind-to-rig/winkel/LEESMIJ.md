@@ -10,7 +10,7 @@ Modellen: VRoid AvatarSample_D (CC0, het bestand staat bij Thijs, `dortus-uitgav
 | `1-hoofdbeeld-1920x1080.jpg` | 16:9 in dezelfde donkere stijl, voor extensions.blender.org. Naam en belofte links, vergelijking rechts. |
 | `1-hoofdbeeld-1200x1200.jpg` | Vierkant in dezelfde donkere stijl, voor de Gumroad-thumbnail: "Click Bind" en "Free Blender add-on" boven, daaronder de vergelijking met de foutzin. Zelf bekeken op 300 px: naam, "Free" en de twee koppen leesbaar. |
 | `oud/` | De eerdere lichte 1920x1080 en 1200x1200 (niet meer gebruiken als eerste beeld). |
-| `2-clip-arm-omhoog.mp4` | 6,5 s, 1920x1080, 30 fps, H.264, 126 KB. Beide armen tegelijk omhoog (0,5 s stil, 4,5 s omhoog, 1,5 s stil). 195 Eevee-renders, staafje per beeld bijgewerkt, labels als vaste laag erover (ffmpeg). |
+| `2-clip-arm-omhoog.mp4` | 6,5 s, 1920x1080, 30 fps, H.264, 174 KB, in de donkere stijl van het 16:9-hoofdbeeld. Beide armen tegelijk omhoog (0,5 s stil, 4,5 s omhoog, 1,5 s stil). 195 doorzichtige Eevee-renders (zelfde kader als het 16:9-beeld), staafje per beeld bijgewerkt; ffmpeg legt ze op de achtergrond en de tekstlaag erover. |
 | `3-meetbewijs.jpg` | Zelfde render, rechts de tekstplaat met de getallen hieronder, de Blender-waarschuwing en de regel uit het Click Bind-rapport. |
 | `4-handen.jpg` | Click Bind, één hand van AvatarSample_D groot, schuin van voren en iets van onder (Eevee), vingers 60 graden gebogen in Pose Mode, duim recht. |
 | `5-grenzen.jpg` | Links: Click Bind met gebogen knie (dij 60, knie 85 graden); de schoen van dat been vervormt (uitsnede rood). Rechts: CesiumMan bij beide methoden in een rustige pose, allebei goed. |
@@ -41,3 +41,6 @@ python3 opmaak.py $W .
 - "0 punten zonder gewicht" zegt niets over hoe goed de vervorming is; dat staat ook in beeld 3. Arm-naar-lijf lekken (655 punten in de testset) is niet in beeld.
 - De schoen bij een diepe kniebuiging blijft een zwakke plek (beeld 5).
 - Beeld 2 uit het beeldplan (bediening in het paneel) is niet gemaakt: een paneel in de interface kan Blender in de achtergrond niet renderen.
+
+## Laatste ronde (16 dec, opdracht hoofdchat, zonder nieuwe keuring)
+Opbouw en inhoud gelijk aan de gekeurde beelden; alleen de kan-punten van nakeuring 2: in het vierkant heet de kolomkop "With Click Bind" (naam niet twee keer) en staat de foutzin op twee regels binnen de linkerhelft; "arm bone" blijft minstens 80 px (op 2400 breed) van de middenstreep en heeft een rand van 1 px in plaats van 2 tot 3; de clip is opnieuw gemaakt in de donkere stijl. Zelf nagekeken op 300 px (vierkant) en 480 px (2:1, 16:9, clip).
