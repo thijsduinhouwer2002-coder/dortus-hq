@@ -4,9 +4,15 @@
 
 [Openingsbeeld](01-avatar.jpg) · [MP4](01-avatar.mp4) · [Paginavoorbeeld](paginaproef.jpg) · [Losse winkelproef downloaden](https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/winkelproef.html) · [Tegelproeven](tegels/README.md)
 
-**GEZIEN · Clip A.** De MP4 duurt 3,5 seconden, 1280 × 720, 24 beelden per seconde. De GIF is een verkleinde voorvertoning. Alle bewegingen komen uit de Blender-scène. De losse onderdelen verschuiven en de figuren draaien licht. De terugweg gebruikt de omgekeerde volgorde. Dit toont de onderverdeling. Het is geen demonstratie van een posewissel of simulatie van een fysieke verbinding. De kop over poseren vraagt dus nog om clip B uit het plan.
+**GEZIEN · Clip A.** De MP4 duurt 3,5 seconden, 1280 × 720, 24 beelden per seconde. De GIF is een verkleinde voorvertoning. Alle bewegingen komen uit de Blender-scène. De losse onderdelen verschuiven en de figuren draaien licht. De terugweg gebruikt de omgekeerde volgorde. Dit toont de onderverdeling. Het is geen demonstratie van een posewissel of simulatie van een fysieke verbinding.
 
-**Winkelproef.** Sla [winkelproef.html](winkelproef.html) op en open het bestand lokaal. De video zit in het bestand. De schuifbalk pauzeert de video en laat de onderdelen van dichtbij vergelijken. GEZIEN op 390 en 1350 pixels breed in Chromium, met afspelen, pauzeren, naar de losse delen schuiven en hervatten. De tekst en bedragen komen uit de openbare productinformatie. Het is een ontwerp om de volgorde te testen. Er is geen checkout ingebouwd. De externe links gaan wel naar de bestaande pagina’s. De mogelijkheid om dit in Gumroad zelf in te bouwen is niet bevestigd.
+![Avatar F buigt de knie en heft een hand](pose.gif)
+
+**GEZIEN · [Clip B](02-pose.mp4) en [vergelijkingsbeeld](03-poses.jpg).** Avatar F in Blender, 9 STL-delen uit de vrijgegeven kit. De rechterelleboog gaat van 8° naar 86°, de rechterknie van 0° naar 93°. De balken tonen de rotaties in de scène. Ze geven geen mechanische eindstop aan. De heup blijft binnen 29° vanwege het [probleem met de opgegeven 57°](controle-f/README.md). De nek is vast. De voet is digitaal op zijn plaats gehouden. De pose bewijst niet dat een print zelfstandig kan staan.
+
+GEZIEN · 1280 × 720, 24 beelden per seconde, 3,75 seconden inclusief terugweg. Alle 33 unieke standen zijn [gecontroleerd](controle-f/standen.csv) op doorsnijdingen tussen de oppervlakken van de delen. Geen gevonden. Een fysieke test ontbreekt.
+
+**Winkelproef.** Sla [winkelproef.html](winkelproef.html) op en open het bestand lokaal. Beide video’s zitten in het bestand. Kies Change pose of Explore parts. De schuifbalk pauzeert de video en laat de onderdelen van dichtbij vergelijken. GEZIEN op 390 en 1350 pixels breed in Chromium, met afspelen, pauzeren, naar de losse delen schuiven en hervatten. De tekst en bedragen komen uit de openbare productinformatie. Het is een ontwerp om de volgorde te testen. Er is geen checkout ingebouwd. De externe links gaan wel naar de bestaande pagina’s. De mogelijkheid om dit in Gumroad zelf in te bouwen is niet bevestigd.
 
 ## Controle
 
