@@ -75,7 +75,7 @@ def beeld(bg, slug):
         zet(bg, bronbeeld('bind'), 233, 465, 515)
     elif slug == 'pose-and-print-bundle':
         laag = bg.copy()
-        zet(laag, bronbeeld('kit_uit'), 155, 411, 644)
+        zet(laag, bronbeeld('kit_bundel'), 155, 411, 644)
         zet(bg, bronbeeld('bind'), 351, 448, 460)
         m = Image.new('L',bg.size)
         ImageDraw.Draw(m).polygon([(0,0),(392*S,0),(257*S,600*S),(0,600*S)],255)
