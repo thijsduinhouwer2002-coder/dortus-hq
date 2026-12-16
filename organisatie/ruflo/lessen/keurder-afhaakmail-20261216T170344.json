@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-afhaakmail-20261216T170344",
+   "namespace": "dortus",
+   "value": "Afhaakmail Gumroad: belofte dat de wagen bewaard blijft staat nergens in het hulpartikel; vaste productlijst zonder utm, dus workflow-klikcijfers ook tellen",
+   "tags": [
+    "keurder-afhaakmail"
+   ],
+   "createdAt": 1797440624952,
+   "updatedAt": 1797440624952
+  }
+ ]
+}

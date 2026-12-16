@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-afhaakmail-20261216T170444",
+   "namespace": "dortus",
+   "value": "Gumroad-afhaakmail: de vaste productlijst blijft erin en de wagen wordt niet beloofd bewaard; nooit 'your cart is still there' schrijven, wel 'one click away below'",
+   "tags": [
+    "afhaakmail"
+   ],
+   "createdAt": 1797440684770,
+   "updatedAt": 1797440684770
+  }
+ ]
+}
