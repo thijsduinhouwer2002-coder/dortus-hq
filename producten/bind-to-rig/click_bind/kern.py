@@ -28,6 +28,7 @@ from . import controle
 from .huid import _huid, _randen, _wereld_bmesh, stukken, voxelmaat  # noqa: F401  (stukken ook voor strikt)
 from . import delen as _delen
 from . import hulp as _hulp
+from . import oppervlak as _oppervlak
 from . import posecontrole as _pose
 from . import strikt as _strikt
 from .botten import _hand_bol, _kanten, _vervormend, handen  # noqa: F401  (ook gebruikt door proef/meet.py)
@@ -209,7 +210,8 @@ def bind(objs, arm, **opties):
 MIN_DELEN = 3          # AUTO: losse delen beschermen als de armen los van de romp zijn en minstens zoveel delen eigen botten hebben
 
 
-def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=True, strikt=False, delen="AUTO"):
+def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=True, strikt=False, delen="AUTO",
+          langs=True):
     objs = [o for o in objs if len(o.data.vertices)]
     t0 = time.perf_counter()
     if bpy.context.mode != "OBJECT":
@@ -334,6 +336,14 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
                 r["delen"] = "on"
         except Exception as e:  # nooit een binding breken die zonder deze stap wel lukt: dan de gewone huid
             r["delen_fout"] = f"{type(e).__name__}: {e}"
+    # 6b2. gewicht alleen langs het oppervlak van het eigen ledemaat (oppervlak.py, v0.2.3): hand tegen heup
+    if langs:
+        try:
+            Ws, r["oppervlak_punten"] = _oppervlak.langs_oppervlak([o for o, _ in klaar], arm, botten,
+                                                                  [W for _, W in klaar], hoogte)
+            klaar = [(o, W) for (o, _), W in zip(klaar, Ws)]
+        except Exception as e:  # noqa: BLE001  nooit een binding breken die zonder deze stap wel lukt
+            r["oppervlak_fout"] = f"{type(e).__name__}: {e}"
     klaar = [(o, beperk(W)) for o, W in klaar]
 
     # 6c. posecontrole: arm omhoog, knie gebogen, op de nieuwe gewichten (posecontrole.py), niets in de scène

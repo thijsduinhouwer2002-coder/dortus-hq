@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "click_bind"
-version = "0.2.2"
+version = "0.2.3"
 name = "Click Bind"
 tagline = "Bind to rig when Bone Heat Weighting fails to find a solution"
 maintainer = "Dortus"

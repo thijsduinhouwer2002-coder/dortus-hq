@@ -1,0 +1,124 @@
+{
+ "model": "Mage",
+ "blender": "5.3.0",
+ "arm_l": [
+  "upperarm.l",
+  "lowerarm.l"
+ ],
+ "been_r": [
+  "upperleg.r",
+  "lowerleg.r"
+ ],
+ "arm_r": [
+  "upperarm.r",
+  "lowerarm.r"
+ ],
+ "hand_r": "wrist.r",
+ "pose": "pe",
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 6,
+ "punten": 3348,
+ "delen_optie": "OFF",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0278
+ },
+ "v01": {
+  "afwijking_gem": 0.0235,
+  "afwijking_p95": 0.0873,
+  "afwijking_max": 0.2496,
+  "rek_max": 0.1485,
+  "slechtst": {
+   "object": "Mage_ArmLeft",
+   "punt": 159,
+   "afwijking": 0.25,
+   "botten": [
+    [
+     "handIK.l",
+     0.67
+    ],
+    [
+     "hand.l",
+     0.19
+    ],
+    [
+     "handslot.l",
+     0.14
+    ]
+   ]
+  },
+  "tijd_s": 4.83,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.011,
+  "afwijking_p95": 0.0577,
+  "afwijking_max": 0.078,
+  "rek_max": 0.0244,
+  "slechtst": {
+   "object": "Mage_Body",
+   "punt": 1040,
+   "afwijking": 0.078,
+   "botten": [
+    [
+     "upperleg.r",
+     0.63
+    ],
+    [
+     "spine",
+     0.3
+    ],
+    [
+     "hips",
+     0.05
+    ]
+   ]
+  },
+  "tijd_s": 3.92,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": null,
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0312,
+  "pose_fout": null,
+  "hulpbotten": [
+   "IK-foot.l",
+   "IK-foot.r",
+   "IK-toe.l",
+   "IK-toe.r",
+   "control-foot-roll.l",
+   "control-foot-roll.r",
+   "control-heel-roll.l",
+   "control-heel-roll.r",
+   "control-toe-roll.l",
+   "control-toe-roll.r",
+   "elbowIK.l",
+   "elbowIK.r",
+   "handIK.l",
+   "handIK.r",
+   "handslot.l",
+   "handslot.r",
+   "heelIK.l",
+   "heelIK.r",
+   "kneeIK.l",
+   "kneeIK.r",
+   "root"
+  ],
+  "oppervlak_punten": 0,
+  "oppervlak_fout": null
+ }
+}

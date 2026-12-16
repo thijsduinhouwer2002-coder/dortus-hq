@@ -44,7 +44,7 @@ def laden():
     if MODEL.lower().endswith(".fbx"):
         bpy.ops.import_scene.fbx(filepath=MODEL)
     else:
-        bpy.ops.import_scene.gltf(filepath=MODEL, bone_heuristic="TEMPERANCE")
+        bpy.ops.import_scene.gltf(filepath=MODEL, bone_heuristic=os.environ.get("CB_HEUR", "TEMPERANCE"))
     arm = max((o for o in bpy.context.scene.objects if o.type == "ARMATURE"), key=lambda a: len(a.data.bones))
     if arm.animation_data:
         arm.animation_data_clear()
@@ -234,7 +234,7 @@ def main():
     k = kant_ketens(arm)
     uitslag = {"model": NAAM, "blender": bpy.app.version_string, "arm_l": [b.name for b in k[0]],
                "been_r": [b.name for b in k[1]], "arm_r": [b.name for b in k[3]],
-               "hand_r": k[4].name if k[4] else None, "pose": os.environ.get("CB_POSE", "codex"), "voor": [round(x, 2) for x in k[2]],
+               "hand_r": k[4].name if k[4] else None, "pose": os.environ.get("CB_POSE", "codex"), "heur": os.environ.get("CB_HEUR", "TEMPERANCE"), "voor": [round(x, 2) for x in k[2]],
                "meshes": len(meshes), "punten": sum(len(o.data.vertices) for o in meshes), "delen_optie": DELEN}
     R = punten(meshes)
     E = randen(meshes)
@@ -262,7 +262,8 @@ def main():
         m["slechtst"] = slechtst(meshes, P, Pbron, hoogte)
         m.update({"tijd_s": sec, "lege_punten": r.get("lege_punten"), "delen": r.get("delen"),
                   "delen_info": r.get("delen_info"), "pose_waarschuwingen": r.get("pose_waarschuwingen"),
-                  "pose_rek": r.get("pose_rek"), "pose_fout": r.get("pose_fout"), "hulpbotten": r.get("hulpbotten")})
+                  "pose_rek": r.get("pose_rek"), "pose_fout": r.get("pose_fout"), "hulpbotten": r.get("hulpbotten"),
+                  "oppervlak_punten": r.get("oppervlak_punten"), "oppervlak_fout": r.get("oppervlak_fout")})
         uitslag[tag] = m
         render(arm, meshes, os.path.join(UIT, f"{NAAM}-{tag}.png"), k)
         rust(arm)

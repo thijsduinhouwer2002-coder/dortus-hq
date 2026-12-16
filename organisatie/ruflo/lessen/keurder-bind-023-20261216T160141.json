@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-bind-023-20261216T160141",
+   "namespace": "dortus",
+   "value": "Keurder Click Bind: versie in blender_manifest.toml van de zip zelf uitlezen (0.2.3-zip had 0.2.2); paneeltekening met lange lijst nooit in een proef uitgevoerd, schermbeeld met beginscherm uit eisen",
+   "tags": [
+    "keurder-bind-023"
+   ],
+   "createdAt": 1797436902073,
+   "updatedAt": 1797436902073
+  }
+ ]
+}

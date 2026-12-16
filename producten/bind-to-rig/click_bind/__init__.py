@@ -94,6 +94,9 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
         return {"FINISHED"}
 
 
+LIJST_OPEN = 5  # tot zoveel hulpbotten staat de lijst open
+
+
 class CLICKBIND_PG_hulp(bpy.types.PropertyGroup):
     skip: bpy.props.BoolProperty(name="Skip", description="Leave this bone out when binding (its old weights are removed)", default=True)
     reden: bpy.props.StringProperty()
@@ -116,6 +119,7 @@ class CLICKBIND_OT_hulp(bpy.types.Operator):
         for naam, reden in hulp.standaard(arm).items():
             i = lijst.add()
             i.name, i.reden, i.skip = naam, reden, True
+        arm.data.click_bind_hulp_open = len(lijst) <= LIJST_OPEN  # lange lijst dicht, met het aantal in de kop
         if not len(lijst):
             self.report({"INFO"}, "Click Bind: no helper bones found, all deform bones are used")
         return {"FINISHED"}
@@ -140,10 +144,15 @@ class CLICKBIND_PT_panel(bpy.types.Panel):
             lijst = arm.data.click_bind_hulp
             if len(lijst):
                 box = col.box()
-                box.label(text="Helper bones left out:")
-                for i in lijst:
-                    box.prop(i, "skip", text=f"{i.name} ({i.reden})")
-                box.operator(CLICKBIND_OT_hulp.bl_idname, text="Reset list", icon="FILE_REFRESH")
+                open_ = arm.data.click_bind_hulp_open
+                uit = sum(1 for i in lijst if i.skip)
+                box.prop(arm.data, "click_bind_hulp_open", emboss=False,
+                         icon="DISCLOSURE_TRI_DOWN" if open_ else "DISCLOSURE_TRI_RIGHT",
+                         text=f"Helper bones left out: {uit} of {len(lijst)}")
+                if open_:
+                    for i in lijst:
+                        box.prop(i, "skip", text=f"{i.name} ({i.reden})")
+                    box.operator(CLICKBIND_OT_hulp.bl_idname, text="Reset list", icon="FILE_REFRESH")
             else:
                 n = len(hulp.standaard(arm))
                 col.operator(CLICKBIND_OT_hulp.bl_idname, text=f"Helper bones: {n} left out", icon="BONE_DATA")
@@ -169,6 +178,8 @@ def register():
     for k in KLASSEN:
         bpy.utils.register_class(k)
     bpy.types.Armature.click_bind_hulp = bpy.props.CollectionProperty(type=CLICKBIND_PG_hulp)
+    bpy.types.Armature.click_bind_hulp_open = bpy.props.BoolProperty(
+        name="Show helper bones", description="Show or hide the list of helper bones", default=True)
     bpy.types.WindowManager.click_bind_parts = bpy.props.EnumProperty(
         name="Separate parts", description=DELEN_UITLEG, items=DELEN_KEUZES, default="AUTO")
     bpy.types.VIEW3D_MT_object_parent.append(_menu)
@@ -177,6 +188,7 @@ def register():
 def unregister():
     del bpy.types.WindowManager.click_bind_parts
     del bpy.types.Armature.click_bind_hulp
+    del bpy.types.Armature.click_bind_hulp_open
     bpy.types.VIEW3D_MT_object_parent.remove(_menu)
     for k in reversed(KLASSEN):
         bpy.utils.unregister_class(k)

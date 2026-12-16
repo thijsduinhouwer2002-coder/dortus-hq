@@ -1,0 +1,159 @@
+{
+ "model": "RobotExpressive",
+ "blender": "5.3.0",
+ "arm_l": [
+  "UpperArm.L",
+  "LowerArm.L"
+ ],
+ "been_r": [
+  "UpperLeg.R",
+  "LowerLeg.R"
+ ],
+ "arm_r": [
+  "UpperArm.R",
+  "LowerArm.R"
+ ],
+ "hand_r": "Palm2.R",
+ "pose": "pe",
+ "heur": "TEMPERANCE",
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 14,
+ "punten": 7214,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0243
+ },
+ "v01": {
+  "afwijking_gem": 0.0063,
+  "afwijking_p95": 0.0332,
+  "afwijking_max": 0.1198,
+  "rek_max": 0.0626,
+  "slechtst": {
+   "object": "LowerLeg.R",
+   "punt": 4,
+   "afwijking": 0.12,
+   "botten": [
+    [
+     "Foot.R",
+     0.97
+    ],
+    [
+     "LowerLeg.R",
+     0.03
+    ]
+   ]
+  },
+  "tijd_s": 2.12,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.001,
+  "afwijking_p95": 0.0077,
+  "afwijking_max": 0.0454,
+  "rek_max": 0.0354,
+  "slechtst": {
+   "object": "Hand.R",
+   "punt": 422,
+   "afwijking": 0.045,
+   "botten": [
+    [
+     "Palm2.R",
+     0.66
+    ],
+    [
+     "Index.R",
+     0.29
+    ],
+    [
+     "Ring1.R",
+     0.04
+    ]
+   ]
+  },
+  "tijd_s": 2.37,
+  "lege_punten": 0,
+  "delen": "on",
+  "delen_info": {
+   "delen": 63,
+   "delen_met_botten": 14,
+   "modulair": true,
+   "delen_aangesloten": 49,
+   "punten_beperkt": 7214,
+   "indeling": [
+    [
+     "Abdomen",
+     "Torso"
+    ],
+    [
+     "Head",
+     "Neck"
+    ],
+    [
+     "UpperArm.L"
+    ],
+    [
+     "Index.L",
+     "LowerArm.L",
+     "Palm1.L",
+     "Palm2.L",
+     "Palm3.L",
+     "Ring1.L"
+    ],
+    [
+     "UpperArm.R"
+    ],
+    [
+     "Index.R",
+     "LowerArm.R",
+     "Palm1.R",
+     "Palm2.R",
+     "Palm3.R",
+     "Ring1.R"
+    ],
+    [
+     "LowerLeg.L"
+    ],
+    [
+     "LowerLeg.R"
+    ],
+    [
+     "UpperLeg.L"
+    ],
+    [
+     "UpperLeg.R"
+    ],
+    [
+     "Foot.L"
+    ],
+    [
+     "Shoulder.L"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0159,
+  "pose_fout": null,
+  "hulpbotten": [
+   "Bone",
+   "PoleTarget.L",
+   "PoleTarget.R"
+  ],
+  "oppervlak_punten": 0,
+  "oppervlak_fout": null
+ }
+}

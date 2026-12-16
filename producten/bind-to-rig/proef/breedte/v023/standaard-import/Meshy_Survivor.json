@@ -1,0 +1,100 @@
+{
+ "model": "Meshy_Survivor",
+ "blender": "5.3.0",
+ "arm_l": [
+  "LeftArm",
+  "LeftForeArm"
+ ],
+ "been_r": [],
+ "arm_r": [],
+ "hand_r": null,
+ "pose": "pe",
+ "heur": "BLENDER",
+ "voor": [
+  0.19,
+  -0.98,
+  0.0
+ ],
+ "meshes": 1,
+ "punten": 14577,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0706
+ },
+ "v01": {
+  "afwijking_gem": 0.0121,
+  "afwijking_p95": 0.0625,
+  "afwijking_max": 0.4891,
+  "rek_max": 0.1902,
+  "slechtst": {
+   "object": "char1",
+   "punt": 13781,
+   "afwijking": 0.489,
+   "botten": [
+    [
+     "LeftHand",
+     0.99
+    ],
+    [
+     "LeftUpLeg",
+     0.01
+    ]
+   ]
+  },
+  "tijd_s": 8.11,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0064,
+  "afwijking_p95": 0.0402,
+  "afwijking_max": 0.1045,
+  "rek_max": 0.0626,
+  "slechtst": {
+   "object": "char1",
+   "punt": 7810,
+   "afwijking": 0.105,
+   "botten": [
+    [
+     "LeftArm",
+     0.34
+    ],
+    [
+     "LeftForeArm",
+     0.29
+    ],
+    [
+     "Spine02",
+     0.22
+    ]
+   ]
+  },
+  "tijd_s": 8.57,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 0,
+   "indeling": []
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0,
+  "pose_fout": null,
+  "hulpbotten": [],
+  "oppervlak_punten": 472,
+  "oppervlak_fout": null
+ }
+}

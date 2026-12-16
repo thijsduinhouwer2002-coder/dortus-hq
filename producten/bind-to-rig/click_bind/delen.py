@@ -105,10 +105,10 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
         if STUUR.search(botten[j]):
             continue
         p = bones[j].parent
+        los = False
         if p is not None:
             ph, pt = np.array((mw @ p.head_local)[:]), np.array((mw @ p.tail_local)[:])
-            if _segafstand(np.array([kop[j][:]]), ph, pt)[0] > LOS * hoogte:
-                continue
+            los = _segafstand(np.array([kop[j][:]]), ph, pt)[0] > LOS * hoogte
         beste, bf = None, 0.0
         for di, (_oi, idx, boom, lo, hi) in enumerate(delen):
             if len(idx) < MIN_PUNTEN:
@@ -117,18 +117,38 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
                     for p in monsters[j]) / len(monsters[j])
             if f > bf:
                 beste, bf = di, f
-        if beste is not None and bf >= BINNEN_DEEL:
+        if los:
+            # los bot (ver van zijn ouder): alleen een deel waar verder geen bot in ligt (een IK-voet met een eigen
+            # voetstuk, v0.2.3); een los bot in een hand of knie naast de echte botten telt niet
+            if beste is not None and bf >= BINNEN_DEEL:
+                twijfel.append((j, beste))
+        elif beste is not None and bf >= BINNEN_DEEL:
             eigen.setdefault(beste, set()).add(j)
         elif beste is not None and bf >= BINNEN_LEEG:
             twijfel.append((j, beste))
     # tweede ronde: een bot dat nergens genoeg in ligt, krijgt een deel waar nog geen enkel bot in zit (een
     # onderarmstuk waar het bot maar half in ligt), anders volgt dat stuk de bovenarm en buigt de elleboog niet
+    # AUTO beslist alleen op de strenge toewijzing hierboven: een mouwstuk waar een armbot maar half in ligt, maakt
+    # van een VRoid-figuur geen figuur uit losse delen (0.2.2 deed dat bij import met de standaard botrichting)
+    streng = {di: set(B) for di, B in eigen.items()}
     for j, di in twijfel:
         if di not in eigen:
             eigen[di] = {j}
+    # derde ronde (v0.2.3): een deel zonder bot waar de kop van een nog vrij bot in ligt, krijgt dat bot (een
+    # IK-voet aan de wortel die omhoog door de enkel wijst: alleen zijn kop zit in het voetstuk)
+    vrij = set(range(len(botten))) - {j for B in eigen.values() for j in B}
+    for j in sorted(vrij):
+        if STUUR.search(botten[j]):
+            continue
+        p = kop[j]
+        for di, (_oi, idx, boom, lo, hi) in enumerate(delen):
+            if di in eigen or len(idx) < MIN_PUNTEN:
+                continue
+            if np.all(np.array(p[:]) >= lo) and np.all(np.array(p[:]) <= hi) and _binnen(boom, p, hoogte):
+                eigen[di] = {j}
+                break
 
-    deel_van = {j: di for di, B in eigen.items() for j in B}
-    modulair = _modulair(arm, botten, deel_van, hoogte)
+    modulair = _modulair(arm, botten, {j: di for di, B in streng.items() for j in B}, hoogte)
     if auto and not modulair:  # Auto laat dit model toch met rust: niet verder rekenen
         return [W.copy() for W in Ws], {"delen": len(delen), "delen_met_botten": len(eigen), "modulair": False,
                                         "delen_aangesloten": 0, "punten_beperkt": 0, "indeling": []}

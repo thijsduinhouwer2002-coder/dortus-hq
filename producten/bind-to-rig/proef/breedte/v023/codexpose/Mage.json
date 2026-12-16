@@ -1,0 +1,164 @@
+{
+ "model": "Mage",
+ "blender": "5.3.0",
+ "arm_l": [
+  "upperarm.l",
+  "lowerarm.l"
+ ],
+ "been_r": [
+  "upperleg.r",
+  "lowerleg.r"
+ ],
+ "arm_r": [
+  "upperarm.r",
+  "lowerarm.r"
+ ],
+ "hand_r": "wrist.r",
+ "pose": "codex",
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 6,
+ "punten": 3348,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0145
+ },
+ "v01": {
+  "afwijking_gem": 0.0187,
+  "afwijking_p95": 0.0765,
+  "afwijking_max": 0.2496,
+  "rek_max": 0.1302,
+  "slechtst": {
+   "object": "Mage_ArmLeft",
+   "punt": 159,
+   "afwijking": 0.25,
+   "botten": [
+    [
+     "handIK.l",
+     0.67
+    ],
+    [
+     "hand.l",
+     0.19
+    ],
+    [
+     "handslot.l",
+     0.14
+    ]
+   ]
+  },
+  "tijd_s": 4.91,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0002,
+  "afwijking_p95": 0.0006,
+  "afwijking_max": 0.0189,
+  "rek_max": 0.0138,
+  "slechtst": {
+   "object": "Mage_LegRight",
+   "punt": 152,
+   "afwijking": 0.019,
+   "botten": [
+    [
+     "upperleg.r",
+     0.85
+    ],
+    [
+     "lowerleg.r",
+     0.15
+    ],
+    [
+     "foot.r",
+     0.0
+    ]
+   ]
+  },
+  "tijd_s": 4.08,
+  "lege_punten": 0,
+  "delen": "on",
+  "delen_info": {
+   "delen": 15,
+   "delen_met_botten": 6,
+   "modulair": true,
+   "delen_aangesloten": 9,
+   "punten_beperkt": 3345,
+   "indeling": [
+    [
+     "chest",
+     "hips",
+     "spine"
+    ],
+    [
+     "hand.l",
+     "lowerarm.l",
+     "upperarm.l",
+     "wrist.l"
+    ],
+    [
+     "hand.r",
+     "lowerarm.r",
+     "upperarm.r",
+     "wrist.r"
+    ],
+    [
+     "head"
+    ],
+    [
+     "foot.l",
+     "lowerleg.l",
+     "toes.l",
+     "upperleg.l"
+    ],
+    [
+     "foot.r",
+     "lowerleg.r",
+     "toes.r",
+     "upperleg.r"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0168,
+  "pose_fout": null,
+  "hulpbotten": [
+   "IK-foot.l",
+   "IK-foot.r",
+   "IK-toe.l",
+   "IK-toe.r",
+   "control-foot-roll.l",
+   "control-foot-roll.r",
+   "control-heel-roll.l",
+   "control-heel-roll.r",
+   "control-toe-roll.l",
+   "control-toe-roll.r",
+   "elbowIK.l",
+   "elbowIK.r",
+   "handIK.l",
+   "handIK.r",
+   "handslot.l",
+   "handslot.r",
+   "heelIK.l",
+   "heelIK.r",
+   "kneeIK.l",
+   "kneeIK.r",
+   "root"
+  ],
+  "oppervlak_punten": 0,
+  "oppervlak_fout": null
+ }
+}

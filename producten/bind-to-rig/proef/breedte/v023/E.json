@@ -1,0 +1,112 @@
+{
+ "model": "E",
+ "blender": "5.3.0",
+ "arm_l": [
+  "J_Bip_R_UpperArm",
+  "J_Bip_R_LowerArm"
+ ],
+ "been_r": [
+  "J_Bip_L_UpperLeg",
+  "J_Bip_L_LowerLeg"
+ ],
+ "arm_r": [
+  "J_Bip_L_UpperArm",
+  "J_Bip_L_LowerArm"
+ ],
+ "hand_r": "J_Bip_L_Hand",
+ "pose": "pe",
+ "heur": "TEMPERANCE",
+ "voor": [
+  -0.01,
+  1.0,
+  0.0
+ ],
+ "meshes": 3,
+ "punten": 18743,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0357
+ },
+ "v01": {
+  "afwijking_gem": 0.0015,
+  "afwijking_p95": 0.0121,
+  "afwijking_max": 0.1009,
+  "rek_max": 0.0728,
+  "slechtst": {
+   "object": "Body",
+   "punt": 6548,
+   "afwijking": 0.101,
+   "botten": [
+    [
+     "Position",
+     0.65
+    ],
+    [
+     "J_Bip_L_Foot",
+     0.22
+    ],
+    [
+     "J_Bip_L_ToeBase",
+     0.12
+    ]
+   ]
+  },
+  "tijd_s": 5.74,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0014,
+  "afwijking_p95": 0.0105,
+  "afwijking_max": 0.1,
+  "rek_max": 0.0728,
+  "slechtst": {
+   "object": "Body",
+   "punt": 6548,
+   "afwijking": 0.1,
+   "botten": [
+    [
+     "Position",
+     0.65
+    ],
+    [
+     "J_Bip_L_Foot",
+     0.22
+    ],
+    [
+     "J_Bip_L_ToeBase",
+     0.13
+    ]
+   ]
+  },
+  "tijd_s": 8.17,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": {
+   "delen": 110,
+   "delen_met_botten": 20,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 0,
+   "indeling": []
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0849,
+  "pose_fout": null,
+  "hulpbotten": [
+   "Root"
+  ],
+  "oppervlak_punten": 1622,
+  "oppervlak_fout": null
+ }
+}

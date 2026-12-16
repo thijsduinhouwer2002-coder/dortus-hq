@@ -1,0 +1,124 @@
+{
+ "model": "Skeleton_Rogue",
+ "blender": "5.3.0",
+ "arm_l": [
+  "upperarm.l",
+  "lowerarm.l"
+ ],
+ "been_r": [
+  "upperleg.r",
+  "lowerleg.r"
+ ],
+ "arm_r": [
+  "upperarm.r",
+  "lowerarm.r"
+ ],
+ "hand_r": "wrist.r",
+ "pose": "pe",
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 8,
+ "punten": 4811,
+ "delen_optie": "OFF",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0085
+ },
+ "v01": {
+  "afwijking_gem": 0.0175,
+  "afwijking_p95": 0.0819,
+  "afwijking_max": 0.2768,
+  "rek_max": 0.1805,
+  "slechtst": {
+   "object": "Skeleton_Rogue_ArmLeft",
+   "punt": 397,
+   "afwijking": 0.277,
+   "botten": [
+    [
+     "handIK.l",
+     0.73
+    ],
+    [
+     "hand.l",
+     0.14
+    ],
+    [
+     "handslot.l",
+     0.12
+    ]
+   ]
+  },
+  "tijd_s": 4.25,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0072,
+  "afwijking_p95": 0.0378,
+  "afwijking_max": 0.0656,
+  "rek_max": 0.0232,
+  "slechtst": {
+   "object": "Skeleton_Rogue_Body",
+   "punt": 655,
+   "afwijking": 0.066,
+   "botten": [
+    [
+     "upperarm.l",
+     0.78
+    ],
+    [
+     "chest",
+     0.13
+    ],
+    [
+     "head",
+     0.09
+    ]
+   ]
+  },
+  "tijd_s": 3.55,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": null,
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0297,
+  "pose_fout": null,
+  "hulpbotten": [
+   "IK-foot.l",
+   "IK-foot.r",
+   "IK-toe.l",
+   "IK-toe.r",
+   "control-foot-roll.l",
+   "control-foot-roll.r",
+   "control-heel-roll.l",
+   "control-heel-roll.r",
+   "control-toe-roll.l",
+   "control-toe-roll.r",
+   "elbowIK.l",
+   "elbowIK.r",
+   "handIK.l",
+   "handIK.r",
+   "handslot.l",
+   "handslot.r",
+   "heelIK.l",
+   "heelIK.r",
+   "kneeIK.l",
+   "kneeIK.r",
+   "root"
+  ],
+  "oppervlak_punten": 36,
+  "oppervlak_fout": null
+ }
+}

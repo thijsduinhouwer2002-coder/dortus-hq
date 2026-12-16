@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-undo-20261216T161352",
+   "namespace": "dortus",
+   "value": "Test de import zoals de koper hem doet: met de standaard glTF-botrichting zette 0.2.2 bij VRoid losse delen aan en verloor de onderarm zijn gewicht, wat mijn proef met Temperance niet zag. Teken het paneel ook echt met venster: een niet-bestaand icoon brak het hele paneel en geen enkele proef zonder venster ving dat. Gewicht langs het oppervlak (geodetisch tegen recht) lost hand tegen heup op zonder VRoid te raken.",
+   "tags": [
+    "bind-undo"
+   ],
+   "createdAt": 1797437632476,
+   "updatedAt": 1797437632476
+  }
+ ]
+}
