@@ -1,0 +1,5 @@
+Warning: Bone Heat Weighting: failed to find solution for one or more bones
+Warning: Bone Heat Weighting: failed to find solution for one or more bones
+Warning: Bone Heat Weighting: failed to find solution for one or more bones
+CBW_CTRLP {'FINISHED'}
+CBW_CLICKBIND {'FINISHED'} Bound 3 mesh(es) in 11.9 s|0 of 25152 vertices without weight|111 of 121 bones used (+18 tip bones)|No weight: HairJoint-07972c93-5c49-440c-aab6-666d97f53896, HairJoint-b6fab7f2-19e4-4f4c-9184-b1dfe71f0e31, HairJoint-09341a53-cba3-4835-b2d0-91b5066b5dda, HairJoint-8fcd18cf

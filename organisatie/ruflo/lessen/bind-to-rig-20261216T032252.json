@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-to-rig-20261216T032252",
+   "namespace": "dortus",
+   "value": "Winkelbeelden Blender: Eevee geeft VRoid (glTF unlit) de echte look, Workbench maakt de ogen wit; camera.matrix_world is oud tot view_layer.update(); hoofdbeeld Superhive is 2:1 (1200x600)",
+   "tags": [
+    "bind-to-rig"
+   ],
+   "createdAt": 1797391372927,
+   "updatedAt": 1797391372927
+  }
+ ]
+}

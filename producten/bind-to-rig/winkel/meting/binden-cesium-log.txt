@@ -1,0 +1,3 @@
+CBW_CTRLP {'FINISHED'}
+Warning: Bound 1 mesh(es) in 3.63 s. 0 of 3273 vertices without weight. 19 of 19 bones used. Hands: not found, fingers use the coarse skin
+CBW_CLICKBIND {'FINISHED'} Bound 1 mesh(es) in 3.63 s|0 of 3273 vertices without weight|19 of 19 bones used|Hands: not found, fingers use the coarse skin

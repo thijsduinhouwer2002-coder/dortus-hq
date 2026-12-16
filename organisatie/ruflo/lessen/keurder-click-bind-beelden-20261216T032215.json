@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-click-bind-beelden-20261216T032215",
+   "namespace": "dortus",
+   "value": "Nakeuring: dunne rode tekst op een verloop verdwijnt op telefoonformaat; contrast van kleine tekst in hoofdbeelden altijd op 480 px checken",
+   "tags": [
+    "keurder-click-bind-beelden"
+   ],
+   "createdAt": 1797391336107,
+   "updatedAt": 1797391336107
+  }
+ ]
+}

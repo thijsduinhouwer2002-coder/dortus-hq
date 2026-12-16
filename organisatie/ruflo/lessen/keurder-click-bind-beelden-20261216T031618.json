@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-click-bind-beelden-20261216T031618",
+   "namespace": "dortus",
+   "value": "Superhive-galerijbeelden zijn 1200x600 (2:1): hoofdbeelden in 16:9 verliezen koppen bij bijsnijden; altijd eerst de maat van concurrenten meten",
+   "tags": [
+    "keurder-click-bind-beelden"
+   ],
+   "createdAt": 1797390978799,
+   "updatedAt": 1797390978799
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "blender": "5.3.0",
+ "model": "avatar_d.glb",
+ "import": "glTF, bone_heuristic=TEMPERANCE",
+ "meshes": 3,
+ "punten": 25152,
+ "botten_vervormend": 139,
+ "Automatic Weights": {
+  "operator": "{'FINISHED'}",
+  "lege_punten": 25152,
+  "botten_met_gewicht": 0
+ },
+ "Click Bind": {
+  "operator": "{'FINISHED'}",
+  "melding": "Bound 3 mesh(es) in 11.9 s|0 of 25152 vertices without weight|111 of 121 bones used (+18 tip bones)|No weight: HairJoint-07972c93-5c49-440c-aab6-666d97f53896, HairJoint-b6fab7f2-19e4-4f4c-9184-b1dfe71f0e31, HairJoint-09341a53-cba3-4835-b2d0-91b5066b5dda, HairJoint-8fcd18cf-f70c-4b57-958b-1d705adf7c8d ...|Hands: J_Bip_L_Hand refined, J_Bip_R_Hand refined",
+  "lege_punten": 0,
+  "botten_met_gewicht": 117
+ }
+}

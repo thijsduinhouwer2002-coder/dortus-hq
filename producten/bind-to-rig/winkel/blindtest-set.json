@@ -1,0 +1,12 @@
+{
+  "titel": "Click Bind gratis: hoofdbeeld 1200x600 (Automatic Weights links, Click Bind rechts) tegen de skinning-add-ons op Superhive",
+  "rol": "You use Blender and just imported a VRoid or other messy character. Ctrl+P With Automatic Weights failed with 'Bone Heat Weighting: failed to find solution'. You browse Blender add-ons on Superhive and only see the first gallery image of each product. Based on this image alone, which add-on would you click first and most likely download or buy?",
+  "ons": [
+    {"naam": "Click Bind hoofdbeeld 1200x600 (2:1, maat van de Superhive-galerij)", "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/producten/bind-to-rig/winkel/1-hoofdbeeld-1200x600.jpg"}
+  ],
+  "concurrenten": [
+    {"naam": "Voxel Heat Diffuse Skinning (Superhive, eerste galerijbeeld, curl 16 dec)", "url": "https://assets.superhivemarket.com/store/product/151551/image/xlarge-2c104d731ffa151cc6f075801c68b9cf.webp"},
+    {"naam": "SkinKit (Superhive, eerste galerijbeeld, curl 16 dec)", "url": "https://assets.superhivemarket.com/store/product/266964/image/xlarge-53821c01b6da5478e44c9a83f07b9aaa.png"},
+    {"naam": "Adaptive Auto Skinning (Superhive, eerste galerijbeeld, curl 16 dec)", "url": "https://assets.superhivemarket.com/store/product/259688/image/xlarge-f7122df262404da9a4179faea6a5635e.png"}
+  ]
+}
