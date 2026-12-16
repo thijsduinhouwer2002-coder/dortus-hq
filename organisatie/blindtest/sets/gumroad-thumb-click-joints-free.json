@@ -1,0 +1,28 @@
+{
+  "titel": "Click Joints Free op Gumroad: nieuwe vierkante thumbnail (kogelgewricht, huisstijl Codex) tegen de huidige en drie printgereedschappen (16 dec 2026)",
+  "rol": "You have a VRoid avatar or a character made in a 3D tool and dream of printing it as a posable figure with real joints on your home 3D printer. You browse Gumroad for a Blender add-on that adds print-ready joints. You only see the small square thumbnail of each product. Based on this image alone, which product would you click first and most likely download or buy?",
+  "ons": [
+    {
+      "naam": "NIEUW: Gumroad-thumbnail 1200x1200 uit organisatie/codex/thumbnails (click-joints-free-1200.png)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/thumbnails/click-joints-free-1200.png"
+    },
+    {
+      "naam": "HUIDIG LIVE: Gumroad-thumbnail nu op het profiel (curl 16 dec)",
+      "url": "https://public-files.gumroad.com/tye4owvoe990xcfvv31hs8p84iwt"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave ($20, nr 1 op 'ball joint blender' op Gumroad, curl 16 dec)",
+      "url": "https://public-files.gumroad.com/0n5agf225mklkftij1et90ma2h7e"
+    },
+    {
+      "naam": "CatPin ($19,50, 92 beoordelingen, nr 1 op 'articulated blender', curl 16 dec)",
+      "url": "https://public-files.gumroad.com/a0wz8ly669d8y8ibl732iqpz2hvz"
+    },
+    {
+      "naam": "SlicerJoint Pro ($20, Gumroad 'articulated blender', curl 16 dec)",
+      "url": "https://public-files.gumroad.com/z3hj1xqaykq4pq1t387stxix2p2w"
+    }
+  ]
+}
