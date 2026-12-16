@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261216T211309",
+   "namespace": "dortus",
+   "value": "Kerstkorting: Superhive eigen campagne (dashboard Sale Campaigns, tijden Central Time, werkt niet tijdens sitebrede sale) en Gumroad code met geldigheidsperiode plus Automatically apply discount code zijn allebei vooruit te plannen en lopen vanzelf af; BOOTH heeft geen salefunctie, alleen prijs met de hand",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797455589363,
+   "updatedAt": 1797455589363
+  }
+ ]
+}

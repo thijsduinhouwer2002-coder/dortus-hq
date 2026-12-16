@@ -47,3 +47,4 @@
 - 16 dec 17:13 bind-undo: Click Bind 0.2.3 klaar om te plaatsen (vervangt 0.2.1, plaats 0.2.2 niet): commercie/plaatsrij/2026-12-16-click-bind-v023.md, zip producten/bind-to-rig/dist/click_bind-0.2.3.zip, gekeurd door keurder-bind-023 (nakeuring ja, 8/8/8)
 - 16 dec 19:03 titels: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-titels-gumroad.md (Gumroad 8 titels, samenvattingen, tags; Superhive Pro en Bind), gekeurd door Lotte (8/8/9).
 - 16 dec 19:34 booth-namen-tags: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-booth-namen-tags.md (BOOTH Bind 9410457 naam + 27 tags, Pro 9296907 naam + 53 tags, 商用利用/販売OK eraf; kop beeld 1 Pro als tekst), gekeurd door Lotte (nakeuring ja, 8/8/8).
+- 16 dec 22:13 kerstkorting Pro klaar om in te stellen: commercie/plaatsrij/2026-12-22-kerstkorting-pro.md (Superhive-campagne en Gumroad-code XMAS30 kunnen vandaag met begindatum; BOOTH alleen voorstel), gekeurd door keurder-kerstkorting (moet-punten verwerkt)
