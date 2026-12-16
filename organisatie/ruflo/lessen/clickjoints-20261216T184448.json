@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261216T184448",
+   "namespace": "dortus",
+   "value": "Licentieregel avatars: alle drie winkels hadden al 'You still need the right to print and sell the character itself'; vervang die zin. VN3 Q geverifieerd met pdftotext: Kikyo, Shinano (ponderogen) en Milltina (DOLOS) Q = 許可します",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797446688437,
+   "updatedAt": 1797446688437
+  }
+ ]
+}

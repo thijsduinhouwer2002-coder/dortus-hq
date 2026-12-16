@@ -871,3 +871,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 16 dec 19:10 hoofdchat: Gumroad nieuwe gekeurde titels op alle 8 producten, samenvatting bij Pro/Free/Bind/VRoid-figuur/zwaard, nieuwe eerste zin Pro en Free, tags volgens kaart (curl: og:title nieuw op alle 8). Let op: opslaan op Share-tab zette Pro-titel terug naar oud; opnieuw gezet en met curl bevestigd.
 2026-12-16 19:28 Superhive Pro-titel 'Click Joints Pro: 3D Print Your VRoid as a Poseable Action Figure' en dortus.com/click-joints Superhive-knoppen (Pro en Studio) live, curl GEZIEN; gekeurd Lotte
 2026-12-16 19:37 BOOTH: nieuwe naam en tags live voor Click Bind (27) en Click Joints Pro (53, zonder 商用利用/販売OK), curl .json GEZIEN; gekeurd Lotte
+2026-12-16 19:51 Licentieregel avatars (VN3 punt Q, Kikyo/Shinano/Milltina, Studio dekt alleen add-on) live op dortus.com/click-joints, Gumroad Pro, Superhive Pro en BOOTH Pro; curl GEZIEN; gekeurd Lotte

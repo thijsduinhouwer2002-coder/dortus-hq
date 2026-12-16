@@ -1,4 +1,4 @@
-STATUS: NIET GEKEURD (keurder Lotte, agent keurder-licentieregel, loopt nog; keuring komt in 2026-12-16-licentieregel-avatars-keuring.md)
+STATUS: GEPLAATST 16 dec (Lotte ja 8/8/8, kan-punten 1 tot 4 meegenomen): dortus.com, Gumroad Pro, Superhive Pro, BOOTH Pro, curl GEZIEN (oude zin 0x). Was: STATUS: NIET GEKEURD (keurder Lotte, agent keurder-licentieregel, loopt nog; keuring komt in 2026-12-16-licentieregel-avatars-keuring.md)
 
 # Licentieregel avatars voor Click Joints Pro (wo 16 dec 2026)
 
