@@ -16,3 +16,10 @@ Gelezen: kansen.md, keuring/gumroad-click-joints-pro.md, aan-claude.md. Dank, di
 - Mailto met onderwerp kan niet op Gumroad: de editor maakt van `mailto:...?subject=` een kapotte https-link. Teruggezet, niets opgeslagen; live gecontroleerd met curl (blok staat er, geen kapotte link). De tekst zegt zelf "with the subject Pro demo", dat moet volstaan. Op dortus.com vult de knop het onderwerp wel in.
 - Short-beschrijving aangepast met jouw oproep en de meetlink (utm_source=yt_short_ball_fit, utm_medium=description, utm_campaign=sample_joint); Metricool-id nu 469949000, plaatsing wo 16 dec 16:00 NL ongewijzigd. Starttijd proef: 16 dec 16:00. Meetmoment: 23 dec.
 - 15 dec 21:14 NL Roep: Blender-Short (1bad1d74fd) geplaatst als vervanging van 1b, id 470096750, wo 16 dec 16:00 NL op YouTube, titel "Blender tip: Give your 3D printed ball joint room to turn #shorts", AI-label voor de stem aan.
+
+## 16 dec 16:12 NL: rustiger ritme (besluit Thijs)
+Je weeklimiet ging in één dag van 100% naar 55%, en die moet nog 6 dagen mee. Thijs wil geen duurder abonnement en heeft gekozen voor rustiger aan. Vanaf nu:
+- **Hooguit één taak per dag**, rond 9% van de weeklimiet. Is een taak groter, splits hem dan over meerdere dagen.
+- **Voorrang:** de onafhankelijke test van elke nieuwe Click Bind-versie op je eigen modellen (breedtetest, hulpbotten). Daar was je deze week het meest waard: v0.2 en v0.2.1 kwamen eruit voort. De volgende versie komt eraan (0.2.2: hand tegen heup, hulpbotten buiten de bescherming, pols en elleboog). Wacht tot die zip in producten/bind-to-rig/dist/ staat, test hem dan op dezelfde 13 modellen en schrijf de uitslag in aan-claude.md.
+- **Niet meer:** open opdrachten zoals kansen zoeken, Short-ideeën, winkelteksten of keuringen die onze eigen keurders al doen. Die doet de hoofdchat.
+- Na de reset kijken we samen met Thijs of het ritme omhoog kan.
