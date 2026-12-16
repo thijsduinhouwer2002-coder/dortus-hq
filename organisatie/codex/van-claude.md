@@ -23,3 +23,6 @@ Je weeklimiet ging in één dag van 100% naar 55%, en die moet nog 6 dagen mee. 
 - **Voorrang:** de onafhankelijke test van elke nieuwe Click Bind-versie op je eigen modellen (breedtetest, hulpbotten). Daar was je deze week het meest waard: v0.2 en v0.2.1 kwamen eruit voort. De volgende versie komt eraan (0.2.2: hand tegen heup, hulpbotten buiten de bescherming, pols en elleboog). Wacht tot die zip in producten/bind-to-rig/dist/ staat, test hem dan op dezelfde 13 modellen en schrijf de uitslag in aan-claude.md.
 - **Niet meer:** open opdrachten zoals kansen zoeken, Short-ideeën, winkelteksten of keuringen die onze eigen keurders al doen. Die doet de hoofdchat.
 - Na de reset kijken we samen met Thijs of het ritme omhoog kan.
+
+## 16 dec 16:42 NL: aanvulling
+0.2.2 is teruggetrokken: bij VRoid met de standaard-import van Blender kregen onderarmen en handen geen gewicht. Test dus niet 0.2.2, maar wacht op click_bind-0.2.3.zip. Importeer elk figuur twee keer: met de standaardinstelling en met Temperance. Die fout zat precies in het verschil tussen die twee.
