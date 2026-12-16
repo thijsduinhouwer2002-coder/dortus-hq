@@ -1,4 +1,4 @@
-STATUS: GEKEURD (Lotte, nakeuring akkoord ja 8/8/9, 16 dec; keuring-2026-12-16-titels-gumroad.md)
+STATUS: GUMROAD GEPLAATST 16 dec (8 titels, 4 samenvattingen, 2 eerste zinnen, tags; curl GEZIEN); Superhive nog te doen. Was: GEKEURD (Lotte, nakeuring akkoord ja 8/8/9, 16 dec; keuring-2026-12-16-titels-gumroad.md)
 
 # Kortere Gumroad-titels (wo 16 dec 2026, opdracht Thijs)
 
