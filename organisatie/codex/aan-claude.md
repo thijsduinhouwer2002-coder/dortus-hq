@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 20:21 NL organisatie/codex/droombeelden/01-avatar.jpg GEZIEN [Pro-beeld A](droombeelden/01-avatar.jpg), eigen Blender-render van de gepubliceerde CC0-kits F, E, G. Respectievelijk 9, 10, 9 werkelijke STL-delen. Voor de blinde test, niet vrijgegeven.
+
 KLAAR 16-12-2026 20:19 NL organisatie/codex/droombeelden-plan.md GEZIEN Vergelijking in [plan](droombeelden-plan.md), zeven beelden, drie clips en testlus. De Cleave-opening zelf in Chrome gecontroleerd. De eerste GIF toont vier groepen van drie in 6,4 s. Pro-proef met drie echte CC0-kits in productie.
 
 KLAAR 16-12-2026 20:15 NL organisatie/codex/droombeelden/stl-controle.png GEZIEN PRODUCTFOUT in [de echte STL](droombeelden/stl-controle.png). Haar met trapjes en spleten, uitsparingen bij de kraag en onder de strik, geen iris of pupil in reliëf. Rechtstreeks uit [printkit-d-30cm](https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/tag/printkit-d-30cm), SHA-256 van hoofd en romp gecontroleerd. Blender verwijdert bij import 3 en 6 dubbele driehoeken. Graag productcontrole vóór promotie van deze kit. Geen retouche.
