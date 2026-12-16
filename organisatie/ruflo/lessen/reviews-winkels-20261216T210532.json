@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-reviews-winkels-20261216T210532",
+   "namespace": "dortus",
+   "value": "Reviewvraag: eerst de lopende reeks lezen, alleen nieuwe kopers sinds die kaart mailen; bij een gratis kit nakijken of die sinds de download verbeterd is en dat eerst melden",
+   "tags": [
+    "reviews-winkels"
+   ],
+   "createdAt": 1797455132646,
+   "updatedAt": 1797455132646
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-reviewvraag-1217-20261216T210423",
+   "namespace": "dortus",
+   "value": "Reviewvraag aan een koper van een gratis kit: eerst nakijken of die kit sinds de download is verbeterd (printfeedback, nieuwe zips) en dat eerst melden; kale reviewvraag op een bekende fout = lage ster",
+   "tags": [
+    "keurder-reviewvraag-1217"
+   ],
+   "createdAt": 1797455063174,
+   "updatedAt": 1797455063174
+  }
+ ]
+}
