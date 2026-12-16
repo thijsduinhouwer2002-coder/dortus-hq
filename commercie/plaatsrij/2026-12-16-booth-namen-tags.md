@@ -1,4 +1,4 @@
-STATUS: GEKEURD (Lotte, keuring nee 8/8/6 om 商用利用 en 販売OK, nakeuring akkoord ja 8/8/8: commercie/plaatsrij/keuring-2026-12-16-booth-namen-tags.md). Hoofdchat plaatst; niets is al op BOOTH veranderd.
+STATUS: GEPLAATST 16 dec (Lotte nakeuring ja 8/8/8): Bind naam + 27 tags, Pro naam + 53 tags live (curl .json GEZIEN). Kop stap 6 nog niet (beeld). Was: STATUS: GEKEURD (Lotte, keuring nee 8/8/6 om 商用利用 en 販売OK, nakeuring akkoord ja 8/8/8: commercie/plaatsrij/keuring-2026-12-16-booth-namen-tags.md). Hoofdchat plaatst; niets is al op BOOTH veranderd.
 
 # BOOTH: nieuwe namen en tags voor Click Bind en Click Joints Pro (wo 16 dec 2026, stap 1, 2, 4, 5 en de kop van stap 6)
 
