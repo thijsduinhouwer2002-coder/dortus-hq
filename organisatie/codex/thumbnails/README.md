@@ -6,7 +6,7 @@ GEZIEN · De links in de eerste kolom openen het bedoelde product. Gebruik allee
 
 | Gumroad | 600 px | 120 px | Weergegeven detail |
 |---|---|---|---|
-| [Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro) | [Pro](click-joints-pro-600.png) | [Pro](click-joints-pro-120.png) | Ongeverfde Pro-uitvoer, losse hals en schouders |
+| [Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro) | [Pro](click-joints-pro-600.png) | [Pro](click-joints-pro-120.png) | [Gekleurde Pro-render](../../../marketing/wachtrij/2026-12-11-figuren-v2.jpg), losse delen met nek- en schouderkogels |
 | [Click Joints free](https://duinhouwer8.gumroad.com/l/click-joints-free) | [Free](click-joints-free-600.png) | [Free](click-joints-free-120.png) | Kogelgewricht in detail |
 | [Click Bind](https://duinhouwer8.gumroad.com/l/clickbind) | [Bind](click-bind-600.png) | [Bind](click-bind-120.png) | Arm omhoog uit de winkelproef |
 | [Click Joints Pro + Click Bind](https://duinhouwer8.gumroad.com/l/pose-and-print-bundle) | [Bundel](pose-and-print-bundle-600.png) | [Bundel](pose-and-print-bundle-120.png) | Beide toepassingen naast elkaar |

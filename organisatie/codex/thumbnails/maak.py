@@ -64,10 +64,41 @@ def zet(bg, im, x, y, breedte, hoek=0):
     bg.alpha_composite(im, loc)
 
 
-def kop():
-    im = foto('commercie/plaatsrij/eerlijk-hoofd/eerlijk-hoofd-en-1200x1200.jpg').crop((0,0,1200,796))
-    a = np.asarray(im.convert('RGB')).astype(float)
-    return masker(im, (a[:,:,0]>66) & (a[:,:,0]+6>=a[:,:,2]))
+def pro_delen():
+    """Detail van de echte gekleurde Pro-render, met de nek- en schouderkogels."""
+    im = foto('marketing/wachtrij/2026-12-11-figuren-v2.jpg').crop((639, 80, 922, 341))
+    # Contouren op drievoudige schaal. De oorspronkelijke tussenruimtes
+    # en de schaduwen aan de binnenkant van beide mouwen blijven staan.
+    delen = [
+        [(315,143),(322,94),(336,70),(357,50),(382,39),(417,31),
+         (450,32),(468,40),(491,60),(508,84),(518,124),(524,169),
+         (522,212),(505,241),(510,211),(492,245),(493,218),(481,227),
+         (458,245),(455,258),(473,285),(459,301),(401,308),(382,292),
+         (396,260),(390,251),(367,239),(371,250),(350,229),(352,253),
+         (340,245),(322,210)],
+        [(0,428),(5,416),(28,415),(10,399),(14,389),(36,397),
+         (57,395),(85,399),(95,372),(177,402),(228,413),(242,436),
+         (239,460),(224,510),(195,528),(181,513),(146,487),(82,482),
+         (79,449),(22,431)],
+        [(641,403),(670,414),(777,431),(776,454),(816,474),(839,478),
+         (837,492),(815,489),(834,505),(830,517),(803,509),(764,503),
+         (742,531),(707,514),(673,510),(644,517),(624,526),(606,496),
+         (606,476),(624,426)],
+        [(285,783),(290,733),(311,699),(319,617),(304,548),(309,518),
+         (288,518),(279,524),(264,525),(252,518),(247,506),(249,494),
+         (259,483),(275,481),(289,490),(323,491),(321,456),(342,445),
+         (362,440),(365,431),(393,419),(410,423),(410,414),(403,411),
+         (402,399),(413,388),(424,387),(437,399),(436,412),(429,416),
+         (430,425),(450,420),(478,431),(483,441),(514,454),(514,473),
+         (523,491),(549,491),(560,484),(576,483),(589,494),(592,511),
+         (580,525),(565,528),(549,519),(536,518),(538,556),(518,636),
+         (531,675),(529,700),(553,737),(550,767),(556,783)],
+    ]
+    alpha = Image.new('L', (im.width*3, im.height*3))
+    for poly in delen:
+        ImageDraw.Draw(alpha).polygon(poly, 255)
+    im.putalpha(alpha.filter(ImageFilter.GaussianBlur(1.4)).resize(im.size, L))
+    return im
 
 
 def kogel():
@@ -92,7 +123,7 @@ def arm():
 
 def beeld(bg, slug):
     if slug == 'click-joints-pro':
-        zet(bg, kop(), 300, 393, 671)
+        zet(bg, pro_delen(), 300, 443, 567)
     elif slug == 'click-joints-free':
         zet(bg, kogel(), 364, 425, 633, -12)
     elif slug == 'click-bind':
@@ -100,7 +131,7 @@ def beeld(bg, slug):
     elif slug == 'pose-and-print-bundle':
         # Twee echte uitkomsten naast elkaar, gescheiden door een schuine lijn.
         laag=bg.copy()
-        zet(laag, kop(), 145, 414, 697)
+        zet(laag, pro_delen(), 155, 411, 470)
         zet(bg, arm(), 350, 459, 476)
         m=Image.new('L',bg.size)
         ImageDraw.Draw(m).polygon([(0,0),(392*S,0),(257*S,600*S),(0,600*S)],255)
@@ -203,7 +234,7 @@ if __name__ == '__main__':
         if len(sys.argv)==1 or kaart[0] in sys.argv[1:]:
             tegel(*kaart)
 
-    if len(sys.argv)==1:
+    if all((OUT/f'{slug}-{px}.png').exists() for slug,*_ in REEKS for px in (120, 600)):
         for px in (120, 400):
             blad=Image.new('RGB',(3*px+4*12,)*2,'#edeef3')
             for i,(slug,*_) in enumerate(REEKS):

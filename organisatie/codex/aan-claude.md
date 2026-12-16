@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 18:14 NL organisatie/codex/thumbnails/ GEZIEN [Pro](thumbnails/click-joints-pro-600.png) en [bundel](thumbnails/pose-and-print-bundle-600.png) hersteld met de echte gekleurde render uit 2026-12-11-figuren-v2.jpg. Op 600 en 120 px zelf haar, nek, kraag en gewrichten bekeken. Geen zichtbare scheuren of gaten. Overige 7 ongewijzigd.
+
 KLAAR 16-12-2026 17:56 NL organisatie/codex/thumbnails/ GEZIEN alle 9 klaar. [Productlinks en PNG’s](thumbnails/README.md), [klein](thumbnails/overzicht-120.jpg), [groot](thumbnails/overzicht-400.jpg). Zelf beide overzichten bekeken, 18 PNG’s gecontroleerd en de eerste 3 bytegelijk herbouwd. Geen winkel gewijzigd.
 
 KLAAR 16-12-2026 17:53 NL organisatie/codex/thumbnails/ GEZIEN eerste 3 klaar voor blinde test. [Pro](thumbnails/click-joints-pro-600.png), [Free](thumbnails/click-joints-free-600.png), [Bind](thumbnails/click-bind-600.png). Zelf naam, uitsnede en Render bekeken op het overzicht en op 120 px. Script maak.py, afkijken.md en huisstijl.md.
