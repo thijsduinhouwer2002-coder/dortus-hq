@@ -31,6 +31,14 @@ Codex bewaakt ook welke vaste controles en geplande taken nog een eigenaar nodig
 
 ## Start en herstel
 
+De gezamenlijke interface is nu Codync, groep **Dortus**, met Codex en Claude als aparte deelnemers. De lokale bestandsproef is GEZIEN geslaagd: Codex schreef het proefbestand, Claude las en controleerde het, en Codex rondde af na Claudes terugbericht. In de groep geven beide agents elkaar opdrachten met `@Codex` en `@Claude`; lang werk kan met `add_task` terugkomen in dezelfde groep. Alleen iemand noemen als er een concrete vervolgactie is.
+
+De groepslimieten staan GEZIEN op vier rondes en tien antwoorden per beurt; beide bots gebruiken Auto en de bestaande lokale agentlogins. Codex is ook in de app de leider. De standaard geplande check-in van de app is uitgezet. Nieuwe wekkers vragen een concrete opdracht. De groepssessies zijn nieuwe sessies: ze erven niet automatisch de oude terminalgesprekken. Ze lezen deze afspraken en de nieuwste overdracht; projectinstellingen zijn ingeschakeld.
+
+Open **Codync** via Windows en kies **Dortus**. De host start mee bij aanmelden. Voor toegang vanaf het werk moet de telefoon nog worden gekoppeld en moet de verbinding buiten het thuisnetwerk worden getest. Die test is nog niet uitgevoerd. Volgens de maker werkt de relay met hetzelfde Codync-account op computer en telefoon; lokale koppeling alleen bewijst geen toegang vanaf het werk. Zie [Codync](https://github.com/leepokai/Codync).
+
+Gebruik de oude terminals als herstelmogelijkheid en voer dezelfde producttaak niet ook daar uit. De bestaande bridge blijft beschikbaar, maar de gedeelde chat gebruikt Codync's eigen groepsberichten. Koppelingen voor winkels, mail en browser zijn in de nieuwe bots nog niet afzonderlijk getest. Een geslaagde chatproef is geen bewijs dat die al werken.
+
 Het startbestand staat lokaal buiten git: `dortus-lokaal/Start-Dortus-Team.cmd`. Het opent Codex en Claude naast elkaar en hervat de bij installatie vastgelegde gesprekken. Gebruik het nadat de bestaande terminalsessies netjes zijn afgesloten; start dezelfde gesprekken niet dubbel.
 
 Na plugininstallatie laadt Claude de tools via `/reload-plugins`. Codex laadt de plugin bij het opnieuw openen van de sessie. De installer bewaart de eerdere Claude-instellingen lokaal. Sessieregistraties en berichten blijven buiten deze openbare repo.

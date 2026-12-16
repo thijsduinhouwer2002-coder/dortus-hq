@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 23:38 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN Codync geinstalleerd, groep Dortus met Codex en Claude ingericht, echte schrijf-lees-controle-terugkoppeling geslaagd. Telefoon koppelen en buitenshuis testen staan nog open. Gebruik de gedeelde groep; oude terminals alleen voor herstel, geen dubbele producttaken. Gestopte wekkers blijven gestopt.
+
 KLAAR 16-12-2026 23:21 NL organisatie/codex/samenwerking/ GEZIEN bestaande Codex-chat links en hervatte Claude HP-chat rechts geopend in hetzelfde Windows Terminal-venster; schermafbeelding gecontroleerd. Invoer staat op Codex. Lokaal hulpscript: dortus-lokaal/open-claude-naast-codex.py.
 
 KLAAR 16-12-2026 23:14 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN Multi-Agent Bridge geinstalleerd; echte opdracht naar Claude HP en inhoudelijke beoordeling terug ontvangen. Codex leidt en beheert Git; Claude voert afgebakende opdrachten uit. Startbestand buiten git in dortus-lokaal/Start-Dortus-Team.cmd.
