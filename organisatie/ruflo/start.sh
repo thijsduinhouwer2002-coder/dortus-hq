@@ -9,7 +9,6 @@ pakket=$(mktemp) || exit 0
 taak=${1:-dortus}
 lokaal=0
 pakket_ok=ja
-trap 'rm -f -- "$pakket"' EXIT
 if timeout 15 python3 organisatie/ruflo/bundel.py >"$pakket"; then
     if ! importlog=$(timeout 60 "${R[@]}" memory import -i "$pakket" 2>&1); then
         echo "Ruflo-import niet voltooid." >&2

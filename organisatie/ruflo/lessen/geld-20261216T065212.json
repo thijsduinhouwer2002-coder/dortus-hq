@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-geld-20261216T065212",
+   "namespace": "dortus",
+   "value": "GELD (GEZIEN 16 dec): pers levert zelden een eigen artikel op. CG Channel had Click Joints Pro al in de Black Friday-roundup, maar belooft geen stuk over een update. Persmails zijn goedkoop, maar reken er niet op voor verkopen; persoonlijke mails aan makers en affiliates gaan voor.",
+   "tags": [
+    "geld"
+   ],
+   "createdAt": 1797403932898,
+   "updatedAt": 1797403932898
+  }
+ ]
+}

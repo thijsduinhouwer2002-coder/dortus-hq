@@ -44,7 +44,7 @@ Twee rondes achter elkaar alleen "niets nieuws" mag niet: dan start je in deze r
 ## 8. Afsluiten
 - Eén commit per ronde als er iets veranderde, ALTIJD `git commit -m "..." -- <eigen paden>` (gedeelde git-index met agents; 12 dec ging kapiteinscode mee in een hoofdchat-commit).
 - `python3 organisatie/controle/check.py`, push, `git ls-remote origin main`.
-- Aan Thijs alleen: verkoop, review, product live, of een vraag die alleen hij kan beantwoorden. Dagrapport 21:30 (verkopen per winkel met bedragen, wat live ging, wat vastzit, wat hij moet doen).
+- Aan Thijs alleen: verkoop, review, product live, of een vraag die alleen hij kan beantwoorden. Dagrapport 21:30 (verkopen per winkel met bedragen, wat live ging, wat vastzit, wat hij moet doen). Bij het dagrapport ook 1 tot 3 geldlessen in Ruflo: `bash organisatie/ruflo/eind.sh "GELD (GEZIEN datum): <wat verkocht of niet, waarom, wat we anders doen>" geld` (Thijs 16 dec), zodat agents ze bij start zien.
 
 ## 9. Spiegel (laatste stap)
 Moest Thijs deze ronde iets vragen dat ik zelf had moeten zien? Dan een regel in organisatie/hoofdchat/thijs-moest-vragen.md plus de verandering hier in dit bestand.
