@@ -1,4 +1,4 @@
-STATUS: GEKEURD door keurder-gumroad-extra (rol Daan, bundel en upsell: akkoord na nakeuring, 8/8/8) en keurder-bind-d3 (rol Daan, mail bind-d3: akkoord na nakeuring, 8/8/8), 16 dec 2026. Workflow pas aan na $100 omzet plus eerste uitbetaling.
+STATUS: GEPLAATST 16 dec (bundel, upsell A en B live; workflow concept; testaankoop en afzendernaam wachten op Thijs). Was: GEKEURD door keurder-gumroad-extra (rol Daan, bundel en upsell: akkoord na nakeuring, 8/8/8) en keurder-bind-d3 (rol Daan, mail bind-d3: akkoord na nakeuring, 8/8/8), 16 dec 2026. Workflow pas aan na $100 omzet plus eerste uitbetaling.
 
 # Gumroad: bundel, upsell bij het afrekenen, kopersmail (16 dec 2026)
 
