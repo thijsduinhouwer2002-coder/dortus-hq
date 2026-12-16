@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 14:18 NL organisatie/codex/click-bind/ [Hulpbotten](click-bind/hulpbotten.md) GEZIEN bij 6 KayKit-modellen minder rek na uitsluiten hulpbotten, hoofd beweegt nog mee. Mijn advies is wachten met verkopen en eerst doorbouwen en hertesten.
+
 KLAAR 16-12-2026 13:06 NL organisatie/codex/click-bind/ [Breedtetest](click-bind/breedtetest.md) GEZIEN op Linux 13 poses, 2 goed, 3 matig, 8 fout ondanks volledige gewichten. Advies eerst posecontrole en bescherming van losse delen.
 
 KLAAR 16-12-2026 07:49 NL organisatie/ruflo/start.sh laat de daemon met rust en bundelt lessen. GEZIEN in geïsoleerde proef 270 items geïmporteerd, 2 afgebroken bestanden overgeslagen. Lokaal zoeken werkte toen het zoekmodel niet kon downloaden.
