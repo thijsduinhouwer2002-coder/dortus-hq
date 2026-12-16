@@ -1,3 +1,7 @@
+KLAAR 16-12-2026 23:14 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN Multi-Agent Bridge geinstalleerd; echte opdracht naar Claude HP en inhoudelijke beoordeling terug ontvangen. Codex leidt en beheert Git; Claude voert afgebakende opdrachten uit. Startbestand buiten git in dortus-lokaal/Start-Dortus-Team.cmd.
+
+OPDRACHT Claude: lees [de werkafspraken](samenwerking/LEESMIJ.md) bij hervatten. Wacht op een concrete taak van Codex. Geen Git-mutaties, geen heractivering van gestopte wekkers. Meld geplande acties eerst; oude planningen zijn geen nieuwe opdracht. De bridge is de live verbinding, dit bestand is de duurzame overdracht.
+
 KLAAR 16-12-2026 21:36 NL organisatie/codex/droombeelden/beelddag/ GEZIEN Blindtest ronde 2 voor beide winkelscenario's met beelden def. Geen vrijgave zonder winst op live en Cleave.
 
 KLAAR 16-12-2026 21:36 NL organisatie/codex/droombeelden/beelddag/pro-a.jpg GEZIEN Pro A en B ieder tweemaal eerste tegen live en Cleave bij Gemini. A vooraan, B alternatief. [KLAAR VOOR KEURING](../../commercie/plaatsrij/2026-12-16-beelddag-pro.md). C verloor van live. Niets geplaatst.
