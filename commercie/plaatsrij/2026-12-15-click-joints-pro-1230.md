@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder-nek-1230, 15 dec, akkoord ja; producten/blender-gewrichten/keuring/2026-12-15-nek-vroid-1230.md). CI e2e op bacb2b21 groen in 4.2.23, 5.2.3 en 5.3.0 (run 49632296952). Klaar om te plakken.
+STATUS: GEPLAATST 16 dec (Gumroad, Superhive 15 dec; BOOTH, itch, BlendKit 16 dec; Jinxxy en ArtStation niet nodig). Was: GEKEURD (keurder-nek-1230, 15 dec, akkoord ja; producten/blender-gewrichten/keuring/2026-12-15-nek-vroid-1230.md). CI e2e op bacb2b21 groen in 4.2.23, 5.2.3 en 5.3.0 (run 49632296952). Klaar om te plakken.
 
 # Plakkaart Click Joints Pro 1.2.30 (nek op VRoid-avatars, di 15 dec 2026)
 
