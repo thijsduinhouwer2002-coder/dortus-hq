@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261216T144259",
+   "namespace": "dortus",
+   "value": "Antwoordmail na een nee-voor-nu: alleen haar eigen punten terugzeggen, geen getal in haar mond leggen, deur open zonder vraag; keurder kan Gmail u/4 niet lezen, dus groet en ondertekening laat de hoofdchat nalezen",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797432179846,
+   "updatedAt": 1797432179846
+  }
+ ]
+}
