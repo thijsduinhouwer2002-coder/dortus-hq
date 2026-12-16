@@ -1,0 +1,72 @@
+name: Voorbeeldfiguur F, README-correctie heupen (0 tot 38 graden)
+
+# 16 dec 2026: Codex mat (organisatie/codex/droombeelden/controle-f/) dat in de uitgebrachte STL's van
+# release voorbeeldfiguur-F beide bovenbenen vanaf 39 graden de voorkant van de romp raken; de README noemt 0 tot 57.
+# Zelf nagemeten in Blender 5.3.0 op de release-zip: 38 graden 0 snijdende vlakparen, 39 graden 42 (rechts) en 50 (links).
+# Dit verandert alleen README.txt (los, in de kit-zip en in de fit-test-zip); STL's en beelden blijven zoals ze zijn.
+# Start alleen bij een wijziging van dit bestand of met workflow_dispatch.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/voorbeeldfiguur-f-readme.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: voorbeeldfiguur-F
+      N: AvatarSample_F
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Ophalen
+        run: |
+          set -e
+          mkdir -p /tmp/in /tmp/b && cd /tmp/in
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "${N}_free_README.txt" -p "${N}_free_poseable_figure_30cm.zip" -p "${N}_fit_test.zip"
+          ls -l && sha256sum *
+      - name: README aanpassen
+        run: |
+          set -e
+          python3 - <<'EOF'
+          import os, zipfile
+          n = os.environ["N"]
+          oud = ["- Left hip · Hinge · 0–57°\n- Right hip · Hinge · 0–57°\n"]
+          nieuw = ("- Left hip · Hinge · 0–38°\n- Right hip · Hinge · 0–38°\n"
+                   "  The hip hinges themselves turn to 57°, but in these parts the thigh touches the front of the\n"
+                   "  body from 39°, so 0–38° is what the printed figure can do.\n")
+          def fix(t):
+              if "0–38°" in t:
+                  return t
+              assert t.count(oud[0]) == 1, "FOUT: heupregels niet gevonden"
+              t = t.replace(oud[0], nieuw, 1)
+              assert "57°\n" not in t.replace("turn to 57°", "")
+              return t
+          los = f"/tmp/in/{n}_free_README.txt"
+          t = fix(open(los, encoding="utf-8").read())
+          open(f"/tmp/b/{n}_free_README.txt", "w", encoding="utf-8").write(t)
+          for z in (f"{n}_free_poseable_figure_30cm.zip", f"{n}_fit_test.zip"):
+              src = zipfile.ZipFile(f"/tmp/in/{z}")
+              with zipfile.ZipFile(f"/tmp/b/{z}", "w", zipfile.ZIP_DEFLATED) as uit:
+                  gezien = False
+                  for info in src.infolist():
+                      data = src.read(info)
+                      if info.filename == "README.txt":
+                          data = t.encode("utf-8"); gezien = True
+                      uit.writestr(info, data)
+              assert gezien, f"FOUT: geen README.txt in {z}"
+              print(z, "README vervangen")
+          EOF
+          grep -n "hip" "/tmp/b/${N}_free_README.txt"
+          ls -l /tmp/b && sha256sum /tmp/b/*
+      - name: In release
+        run: |
+          for i in 1 2 3; do
+            gh release upload "$TAG" /tmp/b/* --clobber -R "$GITHUB_REPOSITORY" && break
+            sleep 15
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) \(.updatedAt)"'
