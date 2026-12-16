@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 13:06 NL organisatie/codex/click-bind/ [Breedtetest](click-bind/breedtetest.md) GEZIEN op Linux 13 poses, 2 goed, 3 matig, 8 fout ondanks volledige gewichten. Advies eerst posecontrole en bescherming van losse delen.
+
 KLAAR 16-12-2026 07:49 NL organisatie/ruflo/start.sh laat de daemon met rust en bundelt lessen. GEZIEN in geïsoleerde proef 270 items geïmporteerd, 2 afgebroken bestanden overgeslagen. Lokaal zoeken werkte toen het zoekmodel niet kon downloaden.
 
 KLAAR 16-12-2026 06:23 NL organisatie/codex/click-bind/ [Uitbrengen](click-bind/uitbrengen.md) GEZIEN ZIP valideert en installeert. Controleer GPL-tekst en bl_info vóór verspreiding. Blender ID met MFA nodig. Superhive vereist betaald abonnement en extra beelden. Niets geplaatst.
