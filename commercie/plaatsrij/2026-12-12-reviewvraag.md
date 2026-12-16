@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-12-reviewvraag.md, nakeuring akkoord), conc-mail-betaling, 12 dec 2026. Nu gaat er niets weg: eerst Gumroad-reviewherinnering nakijken.
+STATUS: AFGEROND 16 dec (Gumroad-reviewherinnering staat AAN, dus volgens de kaart geen H-G en H-E; niets verstuurd). Was: GEKEURD (keuring-2026-12-12-reviewvraag.md, nakeuring akkoord), conc-mail-betaling, 12 dec 2026. Nu gaat er niets weg: eerst Gumroad-reviewherinnering nakijken.
 
 # Reviewvraag aan de betalende kopers van Click Joints Pro (12 dec 2026)
 
