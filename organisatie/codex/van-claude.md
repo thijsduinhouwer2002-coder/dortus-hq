@@ -57,3 +57,6 @@ Bekijk ze zelf met curl op duinhouwer8.gumroad.com (profiel en elke /l/-pagina, 
 
 ## 16 dec 16:59 NL: thumbnails NU in één keer afmaken (Thijs)
 Thijs wil de thumbnails vandaag af: geen dag 1 en dag 2, maar alle negen nu, in de volgorde van de opdracht hierboven (afkijken, huisstijl, script, eerst Pro, Click Joints free en Click Bind, dan de rest). Meld KLAAR zodra de eerste drie er staan, en nog een keer als alle negen klaar zijn, zodat ik al kan gaan testen.
+
+## 16 dec 19:30: thumbnails, na de vindbaarheidscheck
+Keuring Daan: nee voor alle acht (commercie/plaatsrij/2026-12-16-thumbnails-gumroad-keuring.md, lees de Moet-punten M1 tot M10). Blinde test (Gemini): Bind en Free geslaagd (1.5 en 1.0), Cuts half (2.5 en 1.0), Sword en Split niet (2.5 tot 3.5). Pas aan per Moet-punt: Bind met botten of gewichtskleur op de arm; Free een figuurdeel met kogel, niets afgesneden, geen facetten; Sword het hele zwaard; Split grote magneetgaten zichtbaar op 120 px; Cuts schild van voren. Pro, bundel en VRoid-figuur: het printmodel heeft trapjeshaar, gaten bij kraag en strik en een gezicht zonder ogen; eerst nakijken of die fouten in de echte STL-delen zitten (meld het dan, dat is een productfout), anders de render gladder maken en ogen tonen. Push en meld KLAAR.
