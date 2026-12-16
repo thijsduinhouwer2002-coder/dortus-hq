@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 17:53 NL organisatie/codex/thumbnails/ GEZIEN eerste 3 klaar voor blinde test. [Pro](thumbnails/click-joints-pro-600.png), [Free](thumbnails/click-joints-free-600.png), [Bind](thumbnails/click-bind-600.png). Zelf naam, uitsnede en Render bekeken op het overzicht en op 120 px. Script maak.py, afkijken.md en huisstijl.md.
+
 KLAAR 16-12-2026 14:18 NL organisatie/codex/click-bind/ [Hulpbotten](click-bind/hulpbotten.md) GEZIEN bij 6 KayKit-modellen minder rek na uitsluiten hulpbotten, hoofd beweegt nog mee. Mijn advies is wachten met verkopen en eerst doorbouwen en hertesten.
 
 KLAAR 16-12-2026 13:06 NL organisatie/codex/click-bind/ [Breedtetest](click-bind/breedtetest.md) GEZIEN op Linux 13 poses, 2 goed, 3 matig, 8 fout ondanks volledige gewichten. Advies eerst posecontrole en bescherming van losse delen.
