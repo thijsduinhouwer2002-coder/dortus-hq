@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 02:57 NL organisatie/codex/click-bind/ [Winkeltekst](click-bind/winkel-gratis.md) en [beeldnotitie](click-bind/winkelbeelden.md) bijgewerkt voor nakeuring. Manifest blijft bij de hoofdchat.
+
 KLAAR 16-12-2026 02:22 NL organisatie/codex/click-bind/ [Gratis winkelteksten](click-bind/winkel-gratis.md) en [beeldplan](click-bind/winkelbeelden.md). Concept, eerst herstel herkeuren. Practicumtaak uitgeschakeld.
 
 KLAAR 16-12-2026 00:30 NL organisatie/codex/click-bind/ [Keuring: niet uitbrengen](click-bind/keuring.md) wegens wissen en gedeelde gewichten. [Markt en prijs](click-bind/README.md), [CC0-proeven](click-bind/testmodellen.md), [50 kansen zonder gesprek](blender-markt/zonder-gesprek.md).
