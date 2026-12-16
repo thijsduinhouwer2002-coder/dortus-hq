@@ -7,6 +7,12 @@ Ruflo (ruflo@3.84.0, vastgezet: 3.84.1 heeft een kapotte server) is een laag bov
 - **Schrijf alleen een les die jou 10 minuten of meer had gescheeld**, met het gereedschap of de site in de eerste woorden en de oplossing erbij. Geen "taak gedaan" of algemene tips.
 - Werk je met dezelfde techniek als een ander (nu: Bram en Productbouwer, allebei manifold-3d in de browser), zoek dan juist daarop.
 
+## Geheugen en achtergrondproces
+
+`start.sh` laat de daemon met rust. Automatisch starten staat alleen uit voor de opdrachten van dit script. Een eerder expliciet gestopte daemon kan gestopt blijven. Controleer in dezelfde werkkopie met `npx -y ruflo@3.84.0 daemon status`. Start alleen op eigen initiatief via de console. Een lokale daemon draait niet mee in een aparte cloudkloon.
+
+`bundel.py` verzamelt het basisgeheugen en de losse lessen in een tijdelijk bestand voor één import. Het meldt onleesbare bestanden en laat de bronbestanden intact. Bij een mislukte import, een mislukte zoekopdracht of een melding over hash-based embeddings zoekt het script lokaal op overeenkomstige woorden. Geef daarom herkenbare zoekwoorden mee. Voor de normale Ruflo-route zijn Python, Bash, timeout, Node en npx nodig.
+
 ## Wat elke agent doet
 1. **Begin:** `bash organisatie/ruflo/start.sh "<je taak in een paar woorden>"`. Leest het gedeelde geheugen (`geheugen.json`) in en toont de lessen die bij je taak passen. Gebruik ze.
 2. **Tijdens:** valt je werk in delen uiteen (bijvoorbeeld tekst, beeld en test), gebruik dan de Ruflo-agents in `.claude/agents/` met de Agent-tool, of `npx -y ruflo@3.84.0 swarm init` en `npx -y ruflo@3.84.0 hooks route --task "<deel>"` om te kiezen welke agent. Is de Ruflo-server er in je sessie (tools die met `mcp__claude-flow__` beginnen), dan mag je die ook gebruiken.
