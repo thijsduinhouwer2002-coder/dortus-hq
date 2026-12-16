@@ -45,3 +45,4 @@
 - 16 dec 15:35 bind-undo: Click Bind 0.2.1 en verbrede Mixamo/Meshy/Tripo-zin klaar om te plaatsen: commercie/plaatsrij/2026-12-16-click-bind-v021.md (zip producten/bind-to-rig/dist/click_bind-0.2.1.zip), gekeurd door keurder-bind-v021 (akkoord ja 8/8/8).
 - 16 dec 16:14 bind-undo: Click Bind 0.2.2 klaar om te plaatsen: commercie/plaatsrij/2026-12-16-click-bind-v022.md, zip producten/bind-to-rig/dist/click_bind-0.2.2.zip, gekeurd door keurder-bind-022 (nakeuring ja, 8/8/8)
 - 16 dec 17:13 bind-undo: Click Bind 0.2.3 klaar om te plaatsen (vervangt 0.2.1, plaats 0.2.2 niet): commercie/plaatsrij/2026-12-16-click-bind-v023.md, zip producten/bind-to-rig/dist/click_bind-0.2.3.zip, gekeurd door keurder-bind-023 (nakeuring ja, 8/8/8)
+- 16 dec 19:03 titels: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-titels-gumroad.md (Gumroad 8 titels, samenvattingen, tags; Superhive Pro en Bind), gekeurd door Lotte (8/8/9).

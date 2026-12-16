@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-titels-20261216T180214",
+   "namespace": "dortus",
+   "value": "Titels inkorten: houd het woord waar je in de winkelzoeker op plek 1 staat in de titel (Superhive action figure/poseable); Gumroad FEATURED sorteert op total_fee_cents 3 mnd, dan sales_volume",
+   "tags": [
+    "keurder-titels"
+   ],
+   "createdAt": 1797444134345,
+   "updatedAt": 1797444134345
+  }
+ ]
+}

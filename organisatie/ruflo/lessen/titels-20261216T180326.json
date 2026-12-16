@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-titels-20261216T180326",
+   "namespace": "dortus",
+   "value": "Gumroad: Discover zoekt in name, description en tags, niet in summary; meta description = eerste 160 tekens van de beschrijving; volgorde op omzet. Zoekwoorden dus in titel, eerste zin en tags",
+   "tags": [
+    "titels"
+   ],
+   "createdAt": 1797444206754,
+   "updatedAt": 1797444206754
+  }
+ ]
+}
