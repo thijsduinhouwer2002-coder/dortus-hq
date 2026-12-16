@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261216T203053",
+   "namespace": "dortus",
+   "value": "Hoekclaim in README van een kit altijd narekenen tegen botsing van de geexporteerde STL's (bovenbeen tegen romp), niet alleen de aanslag uit Pro; Avatar F: aanslag 57, botsing bij 39. README-only correctie kan met een kleine release-workflow die alleen README.txt in de zips vervangt, zonder herbouw.",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797453053841,
+   "updatedAt": 1797453053841
+  }
+ ]
+}
