@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261216T015551",
+   "namespace": "dortus",
+   "value": "Winkeltekst toetsen tegen de code: optienamen veranderen na een fix (Keep limbs apart), en manifest-tagline is wat extensions.blender.org toont",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797386151477,
+   "updatedAt": 1797386151477
+  }
+ ]
+}
