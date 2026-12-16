@@ -66,6 +66,8 @@ Already getting good results with Automatic Weights? Stick with it. Our clean te
 
 Free Blender extension ZIP. Bring your own character and rig.
 
+**Image credits:** VRoid AvatarSample_D (CC0, VRoid Project). CesiumMan by Cesium, from the Khronos glTF Sample Models, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Superhive
 
 **Product name**
@@ -99,6 +101,8 @@ Save a separate copy first. Existing weights for deform bones will be replaced. 
 In Object Mode, select the meshes and their armature. Choose **Object → Parent → Click Bind: bind to rig** or **Sidebar → Click Bind → Bind to rig**.
 
 Check the report for unused bones and unweighted vertices. Try a shoulder lift and a deep knee bend before animating. If Blender already binds your clean mesh well, use that result. Our tests on clean meshes showed no improvement.
+
+**Image credits:** VRoid AvatarSample_D (CC0, VRoid Project). CesiumMan by Cesium, from the Khronos glTF Sample Models, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Suggested tags**
 
