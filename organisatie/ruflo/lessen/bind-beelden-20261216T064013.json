@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-beelden-20261216T064013",
+   "namespace": "dortus",
+   "value": "2:1-galerij: oude renders hergebruiken via een eigen Blender-script dat maak.py importeert, film_transparent aan; keurder wijst een galerijbeeld af als het dezelfde render als het hoofdbeeld gebruikt",
+   "tags": [
+    "bind-beelden"
+   ],
+   "createdAt": 1797403213446,
+   "updatedAt": 1797403213446
+  }
+ ]
+}
