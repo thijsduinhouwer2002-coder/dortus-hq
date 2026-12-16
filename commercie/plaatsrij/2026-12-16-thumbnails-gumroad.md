@@ -20,9 +20,9 @@ Wat: acht nieuwe vierkante thumbnails in `organisatie/codex/thumbnails/` (1200 p
 | Split Pro | 3.0 (3, 3) NIET GESLAAGD | 2.5 (2, 3) NIET GESLAAGD | CatPin, Cleave, Split 3D Print | 6 / 5 / 6 | AFGEKEURD |
 | Click Joints Pro | 1.0 (1, 1) GESLAAGD | 1.0 (1, 1) GESLAAGD | Cleave, CatPin, SlicerJoint Pro | 6 / 6 / 5 | AFGEKEURD |
 | Pro + Bind bundel | 1.0 (1, 1) GESLAAGD | 1.0 (1, 1) GESLAAGD | Hard Ops/Boxcutter-bundel, Zen Bundle, CatPin | 6 / 6 / 6 | AFGEKEURD |
-| Free VRoid figure | nog geen uitslag (Gemini-quotum, staat in `wachtrij.txt`, draait vanzelf) | nog geen uitslag | Motoko, Athro-Fenrir, Evanescia (anime-figuur-STL's) | 4 / 4 / 3 | AFGEKEURD |
+| Free VRoid figure | 4.0 (4, 4) NIET GESLAAGD (uit de wachtrij, 22:51) | 3.5 (3, 4) NIET GESLAAGD | Motoko, Athro-Fenrir, Evanescia (anime-figuur-STL's) | 4 / 4 / 3 | AFGEKEURD |
 
-Samengevat: nieuw verslaat live nergens. Gelijk bij Pro en de bundel (beide 1.0), slechter bij Bind, Cuts en Free, en bij Sword en Split zakken nieuw en live allebei. Wat de rechter steeds als reden geeft voor live: het laat het probleem of de droom zien ("Bone Heat Weighting failed", "Life-size shield. Home printer.", "Your avatar. In your hand."). De nieuwe tegels tonen alleen een naam en een onderdeel.
+Samengevat: nieuw verslaat live nergens. Gelijk bij Pro en de bundel (beide 1.0), slechter bij Bind, Cuts en Free, en bij Sword, Split en de VRoid-figuur zakken nieuw en live allebei. Bij de VRoid-figuur noemt de rechter het nieuwe beeld "low-poly, messy hair geometry, hollow facial features": hetzelfde wat Daan zag. Wat de rechter steeds als reden geeft voor live: het laat het probleem of de droom zien ("Bone Heat Weighting failed", "Life-size shield. Home printer.", "Your avatar. In your hand."). De nieuwe tegels tonen alleen een naam en een onderdeel.
 
 Wel goed: de acht vormen samen duidelijk één winkel (vaste kop, Render rechtsboven, accentkleur per product), veel rustiger dan de huidige mix. "Render" staat op alle acht. Het zijn Blender-renders van eigen onderdelen (bronnen.md), geen AI-beeld.
 
