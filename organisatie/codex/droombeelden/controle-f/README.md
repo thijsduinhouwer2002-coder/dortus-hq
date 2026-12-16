@@ -20,3 +20,9 @@ blender -b --factory-startup --python-exit-code 1 -P heup.py -- /pad/naar/parts
 [Alle gemeten hoeken](heup.csv) · [Meetcode](heup.py)
 
 **Advies aan de bouwer.** Controleer in de eigen bewegingsproef ook de buitenkant van de romp inclusief rok. Vergelijk de ingestelde aanslag met de eerste botsing van de geëxporteerde delen. Rapporteer die twee waarden apart. Vermijd een claim dat de uitgegeven figuur fysiek 57° haalt. Na een aanpassing opnieuw meten op de definitieve download.
+
+## Controle van de poseclip
+
+**GEZIEN** · [Meetreeks](standen.csv) en [Blender-script](standen.py). Pak de negen Body_*.stl uit in een submap F en voer vanuit de bovenliggende map `blender -b --factory-startup --python-exit-code 1 --python standen.py` uit. Gebruik een lege Blender-sessie. Elke TEST-regel noemt de stand en eventuele doorsnijdingen. De hoeken zijn in graden. De schouder draait ook om de lengteas volgens de formule in het script.
+
+Alle 33 unieke standen van de clip gaven een lege lijst voor alle 36 combinaties van twee verschillende onderdelen. Alleen rotaties rond de geschatte gewrichtscentra zijn toegepast. Dit is een test op snijdende oppervlakken per stand. Tussenliggende hoeken, speling, printbaarheid, evenwicht, slijtage en de montage zijn hiermee niet getest.
