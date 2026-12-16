@@ -1,0 +1,72 @@
+{
+ "Body_head.stl": {
+  "driehoeken": 177728,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 12,
+  "randen_anders": 0,
+  "volume_mm3": 50201
+ },
+ "Body_left_forearm.stl": {
+  "driehoeken": 21684,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 0,
+  "randen_anders": 0,
+  "volume_mm3": 3264
+ },
+ "Body_left_shin.stl": {
+  "driehoeken": 51714,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 0,
+  "randen_anders": 0,
+  "volume_mm3": 14720
+ },
+ "Body_left_thigh.stl": {
+  "driehoeken": 30260,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 0,
+  "randen_anders": 0,
+  "volume_mm3": 12126
+ },
+ "Body_left_upper_arm.stl": {
+  "driehoeken": 27840,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 5,
+  "randen_anders": 0,
+  "volume_mm3": 5120
+ },
+ "Body_right_forearm.stl": {
+  "driehoeken": 21636,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 0,
+  "randen_anders": 0,
+  "volume_mm3": 3264
+ },
+ "Body_right_shin.stl": {
+  "driehoeken": 51664,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 0,
+  "randen_anders": 0,
+  "volume_mm3": 14720
+ },
+ "Body_right_thigh.stl": {
+  "driehoeken": 27502,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 1,
+  "randen_anders": 0,
+  "volume_mm3": 10586
+ },
+ "Body_right_upper_arm.stl": {
+  "driehoeken": 28554,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 3,
+  "randen_anders": 0,
+  "volume_mm3": 5340
+ },
+ "Body_torso.stl": {
+  "driehoeken": 346800,
+  "open_randen_1_vlak": 0,
+  "randen_4_vlakken_raakpunt": 12,
+  "randen_anders": 0,
+  "volume_mm3": 153004
+ }
+}

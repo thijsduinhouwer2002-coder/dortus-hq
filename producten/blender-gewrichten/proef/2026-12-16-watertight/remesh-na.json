@@ -1,0 +1,15 @@
+{
+ "label": "na",
+ "max_voxels": 600,
+ "voxel_mm": 0.5058,
+ "seconden": 3.5,
+ "vlakken": 381658,
+ "gesloten": true,
+ "foute_randen": 0,
+ "maat_mm": [
+  259.4,
+  53.8,
+  303.8
+ ],
+ "blender": "5.3.0"
+}

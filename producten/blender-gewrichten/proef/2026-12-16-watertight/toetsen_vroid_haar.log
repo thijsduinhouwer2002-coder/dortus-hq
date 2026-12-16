@@ -1,0 +1,36 @@
+[cj-vroid-haar] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-haar] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-haar] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-haar] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-haar] OK   reken: nooit minder dan reik(m)
+[cj-vroid-haar] avatar Body_gesloten: hoogte 303.8 mm
+[cj-vroid-haar] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-haar]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-haar]   Neck · Ball · ±15° · preset
+[cj-vroid-haar]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Left hip · Hinge · 0–60° · preset
+[cj-vroid-haar]   Right hip · Hinge · 0–60° · preset
+[cj-vroid-haar] OK   Left hip als scharnier met gemeten bereik (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Left hip buigt minstens 50 graden (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Right hip als scharnier met gemeten bereik (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Right hip buigt minstens 50 graden (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-haar] OK   Left elbow blijft
+[cj-vroid-haar] OK   Right elbow blijft
+[cj-vroid-haar] OK   Left knee blijft
+[cj-vroid-haar] OK   Right knee blijft
+[cj-vroid-haar] OK   Neck blijft
+[cj-vroid-haar] OK   Left shoulder blijft
+[cj-vroid-haar] OK   Right shoulder blijft
+[cj-vroid-haar] OK   niets overgeslagen (None)
+[cj-vroid-haar] OK   geen snede veranderde de figuur ver van het gewricht (cj_verlies: [])
+[cj-vroid-haar] OK   snippertekst (13 snippers)
+[cj-vroid-haar] OK   rok gehouden en gemeld (48 vellen: Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.76 mm )
+[cj-vroid-haar] OK   snippertekst noemt geen rok als de rok bleef (13 loose bits thinner than the voxel left out (thin hair strands; to keep them, )
+[cj-vroid-haar] OK   10 delen, open []
+[cj-vroid-haar] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+Blender quit

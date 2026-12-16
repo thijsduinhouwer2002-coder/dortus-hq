@@ -1,0 +1,27 @@
+[cj-delen] Blender 5.3.0
+[cj-delen] mee ['pop', 'haar', 'broek'], buiten [('lijn', 'no faces')]
+[cj-delen] OK   lichaam eerst, dan haar en broek; het losse blok zonder rig telt niet
+[cj-delen] OK   mesh zonder vlakken bij left out met reden: [('lijn', 'no faces')]
+[cj-delen] OK   pop + 2 parts, 1 left out (lijn: no faces)
+[cj-delen] OK   Make watertight ({'FINISHED'})
+[cj-delen] kopie pop_gesloten: 53984 vlakken, kader (-19.0, -12.0, -0.0) tot (19.0, 10.0, 100.0)
+[cj-delen] OK   kopie gesloten
+[cj-delen] OK   haar zit erin: top 100.0 mm (romp tot 92, haar tot 100)
+[cj-delen] OK   broek zit erin: x -19.0 tot 19.0, y -12.0
+[cj-delen] OK   cj_delen ['pop', 'haar', 'broek']
+[cj-delen] OK   originelen verborgen
+[cj-delen] OK   rig staat op de kopie
+[cj-delen] OK   rig zonder vertex groups verschuift niets (0.000000 mm)
+[cj-delen] OK   Figure from rig ({'FINISHED'})
+[cj-delen] regel: Left knee · Hinge · 0–120° · from rig
+[cj-delen] OK   Left knee geplaatst (['Left knee'])
+[cj-delen] 2 delen: ['pop body', 'pop left shin']
+[cj-delen] OK   alle 2 delen gesloten
+[cj-delen] OK   originelen verborgen
+[cj-delen] OK   broek onder de linkerknie zit in een deel (2160 punten buiten r 7,6 mm)
+[cj-delen] OK   haar zit in een deel (top 100.0 mm)
+[cj-delen] Left knee: {'nr': 1, 'naam': 'Left knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.0, 'herkomst': 'from rig', 'punt': [-8.969, 0.137, 30.071]}
+[cj-delen] OK   zonder rig: geselecteerde meshes samen (z -5.0 tot 13.0)
+[cj-delen] OK   zonder rig: alleen de kopie zichtbaar
+[cj-delen] OK   één mesh zonder rig: geen cj_delen, geen rig erbij
+[cj-delen] KLAAR 0 FOUT

@@ -1,0 +1,15 @@
+{
+ "label": "voor",
+ "max_voxels": 600,
+ "voxel_mm": 0.5058,
+ "seconden": 3.1,
+ "vlakken": 385440,
+ "gesloten": true,
+ "foute_randen": 0,
+ "maat_mm": [
+  259.1,
+  53.8,
+  303.3
+ ],
+ "blender": "5.3.0"
+}

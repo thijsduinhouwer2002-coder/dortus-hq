@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261216T201043",
+   "namespace": "dortus",
+   "value": "Gaten in VRoid-haar en kraag kwamen van plaatjes dunner dan de voxel, niet van de voxelgrens: schil van 2 voxels op de open mesh (niet op de gedichte) sluit ze. STL-controle: punten op exact dezelfde plek samen, niet remove_doubles.",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797451843234,
+   "updatedAt": 1797451843234
+  }
+ ]
+}

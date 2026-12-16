@@ -1,0 +1,15 @@
+{
+ "label": "s600",
+ "max_voxels": 600,
+ "voxel_mm": 0.5059,
+ "seconden": 5.1,
+ "vlakken": 384890,
+ "gesloten": true,
+ "foute_randen": 0,
+ "maat_mm": [
+  259.3,
+  53.8,
+  303.4
+ ],
+ "blender": "5.3.0"
+}

@@ -1,0 +1,111 @@
+[cj-e2e] SCHAAL STL in meterscene: voor=8e+04mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=0.0010000000474974513 lengte=MILLIMETERS na=80mm ribbe_eenheden=80
+[cj-e2e] OK   schaal STL in meterscene: waarschuwing bij 8e+04 mm
+[cj-e2e] OK   schaal STL in meterscene: eenheidschaal 0.001
+[cj-e2e] OK   schaal STL in meterscene: figuur nu 80.0 mm
+[cj-e2e] OK   schaal STL in meterscene: figuur zelf niet veranderd
+[cj-e2e] OK   schaal STL in meterscene: geen waarschuwing meer
+[cj-e2e] SCHAAL meters in mm-scene: voor=0.08mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=1.0 lengte=METERS na=80mm ribbe_eenheden=0.08
+[cj-e2e] OK   schaal meters in mm-scene: waarschuwing bij 0.08 mm
+[cj-e2e] OK   schaal meters in mm-scene: eenheidschaal 1.0
+[cj-e2e] OK   schaal meters in mm-scene: figuur nu 80.0 mm
+[cj-e2e] OK   schaal meters in mm-scene: figuur zelf niet veranderd
+[cj-e2e] OK   schaal meters in mm-scene: geen waarschuwing meer
+[cj-e2e] SCHAAL mens 1,65 m in meterscene: voor=1650mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=0.10000000149011612 lengte=MILLIMETERS na=165mm ribbe_eenheden=1.65
+[cj-e2e] OK   schaal mens 1,65 m in meterscene: waarschuwing bij 1650 mm
+[cj-e2e] OK   schaal mens 1,65 m in meterscene: eenheidschaal 0.1
+[cj-e2e] OK   schaal mens 1,65 m in meterscene: figuur nu 165.0 mm
+[cj-e2e] OK   schaal mens 1,65 m in meterscene: figuur zelf niet veranderd
+[cj-e2e] OK   schaal mens 1,65 m in meterscene: geen waarschuwing meer
+[cj-e2e] SCHAAL cm-model in meterscene: voor=1.65e+04mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=0.0010000000474974513 lengte=MILLIMETERS na=16.5mm ribbe_eenheden=16.5
+[cj-e2e] OK   schaal cm-model in meterscene: waarschuwing bij 1.65e+04 mm
+[cj-e2e] OK   schaal cm-model in meterscene: eenheidschaal 0.001
+[cj-e2e] OK   schaal cm-model in meterscene: figuur nu 16.5 mm
+[cj-e2e] OK   schaal cm-model in meterscene: figuur zelf niet veranderd
+[cj-e2e] OK   schaal cm-model in meterscene: geen waarschuwing meer
+[cj-e2e] SCHAAL figuur 17,48 m aan rig: voor=1.748e+04mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=0.009999999776482582 lengte=CENTIMETERS na=174.8mm ribbe_eenheden=17.48
+[cj-e2e] OK   schaal figuur 17,48 m aan rig: waarschuwing bij 1.748e+04 mm
+[cj-e2e] OK   schaal figuur 17,48 m aan rig: eenheidschaal 0.01
+[cj-e2e] OK   schaal figuur 17,48 m aan rig: figuur nu 174.8 mm
+[cj-e2e] OK   schaal figuur 17,48 m aan rig: figuur zelf niet veranderd
+[cj-e2e] OK   schaal figuur 17,48 m aan rig: geen waarschuwing meer
+[cj-e2e] SCHAAL mens 1,65 m aan rig: voor=1650mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=0.10000000149011612 lengte=MILLIMETERS na=165mm ribbe_eenheden=1.65
+[cj-e2e] OK   schaal mens 1,65 m aan rig: waarschuwing bij 1650 mm
+[cj-e2e] OK   schaal mens 1,65 m aan rig: eenheidschaal 0.1
+[cj-e2e] OK   schaal mens 1,65 m aan rig: figuur nu 165.0 mm
+[cj-e2e] OK   schaal mens 1,65 m aan rig: figuur zelf niet veranderd
+[cj-e2e] OK   schaal mens 1,65 m aan rig: geen waarschuwing meer
+[cj-e2e] SCHAAL figuur 17,48 m met Armature-modifier: voor=1.748e+04mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=0.009999999776482582 lengte=CENTIMETERS na=174.8mm ribbe_eenheden=17.48
+[cj-e2e] OK   schaal figuur 17,48 m met Armature-modifier: waarschuwing bij 1.748e+04 mm
+[cj-e2e] OK   schaal figuur 17,48 m met Armature-modifier: eenheidschaal 0.01
+[cj-e2e] OK   schaal figuur 17,48 m met Armature-modifier: figuur nu 174.8 mm
+[cj-e2e] OK   schaal figuur 17,48 m met Armature-modifier: figuur zelf niet veranderd
+[cj-e2e] OK   schaal figuur 17,48 m met Armature-modifier: geen waarschuwing meer
+[cj-e2e] SCHAAL STL 32 mm in meterscene: voor=3.2e+04mm waarschuwing=True uitslag={'FINISHED'} eenheidschaal=0.0010000000474974513 lengte=MILLIMETERS na=32mm ribbe_eenheden=32
+[cj-e2e] OK   schaal STL 32 mm in meterscene: waarschuwing bij 3.2e+04 mm
+[cj-e2e] OK   schaal STL 32 mm in meterscene: eenheidschaal 0.001
+[cj-e2e] OK   schaal STL 32 mm in meterscene: figuur nu 32.0 mm
+[cj-e2e] OK   schaal STL 32 mm in meterscene: figuur zelf niet veranderd
+[cj-e2e] OK   schaal STL 32 mm in meterscene: geen waarschuwing meer
+[cj-e2e] KLEIN: ' The whole mesh is only 16.5 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm).'
+[cj-e2e] OK   schaal 16,5 mm: Too thin noemt de maat
+[cj-e2e] OK   schaal 80 mm: geen extra zin
+[cj-e2e] OK   schaal 80 mm: geen waarschuwing
+[cj-e2e] OK   schaal 80 mm: knop niet beschikbaar
+[cj-e2e] VOXEL RIG: {'FINISHED'} 126 vlakken
+[cj-e2e] OK   Make watertight onder rig met schaal 0,01: voxel 1 mm blijft 1 mm (minder dan 5000 vlakken)
+[cj-e2e] MAP: standaard='' hint='Saves to a temporary folder' doel='C:\\Users\\thijs\\AppData\\Local\\Temp\\click_joints'
+[cj-e2e] OK   exportmap standaard leeg
+[cj-e2e] OK   exportmap leeg: hint in paneel
+[cj-e2e] OK   exportmap leeg: export gaat naar click_joints
+[cj-e2e] GAT 1.5 mm: 988 vlakken weg, kopie arm_gat_1.5_gesloten 15418 vlakken, maat [60.0, 12.0, 12.0] (was [60.0, 12.0, 12.0]), foute_randen=0
+[cj-e2e] OK   gat 1.5 mm: kopie gesloten
+[cj-e2e] OK   gat 1.5 mm: kopie op ware maat
+[cj-e2e] OK   gat 1.5 mm: na plaatsen niets geselecteerd
+[cj-e2e] TIJD gat 1.5 mm: 1.43s solver=EXACT driehoeken_bron=30836 uitslag={'FINISHED'}
+[cj-e2e] OK   gat 1.5 mm: precies twee delen (gevonden 2)
+[cj-e2e] gat 1.5 mm: deel arm_gat_1.5_gesloten_A foute_randen=0 volume=2172.52mm3 passing=groen wand=1.702mm
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_A gesloten
+[cj-e2e] RING gat 1.5 mm: arm_gat_1.5_gesloten_A vak=1 Click Joints Good fit met_passing=3492/10329 (33.8%) ring=2080/2080 kogel_of_kom=1892/1892 oppervlak_met_passing=32.9% addon_deel=0.3381
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_A passingmateriaal in kleur groen
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_A minder dan de helft van het oppervlak in passingkleur
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_A kogel of kom in passingkleur
+[cj-e2e] gat 1.5 mm: deel arm_gat_1.5_gesloten_B foute_randen=0 volume=2150.51mm3 passing=groen wand=1.702mm
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_B gesloten
+[cj-e2e] RING gat 1.5 mm: arm_gat_1.5_gesloten_B vak=1 Click Joints Good fit met_passing=2860/9577 (29.9%) ring=1380/1380 kogel_of_kom=1640/1640 oppervlak_met_passing=30.7% addon_deel=0.2986
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_B passingmateriaal in kleur groen
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_B minder dan de helft van het oppervlak in passingkleur
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   gat 1.5 mm: arm_gat_1.5_gesloten_B kogel of kom in passingkleur
+[cj-e2e] GAT 3.0 mm: 2004 vlakken weg, kopie arm_gat_3.0_gesloten 15422 vlakken, maat [60.0, 12.0, 12.0] (was [60.0, 12.0, 12.0]), foute_randen=0
+[cj-e2e] OK   gat 3.0 mm: kopie gesloten
+[cj-e2e] OK   gat 3.0 mm: kopie op ware maat
+[cj-e2e] OK   gat 3.0 mm: na plaatsen niets geselecteerd
+[cj-e2e] TIJD gat 3.0 mm: 1.46s solver=EXACT driehoeken_bron=30844 uitslag={'FINISHED'}
+[cj-e2e] OK   gat 3.0 mm: precies twee delen (gevonden 2)
+[cj-e2e] gat 3.0 mm: deel arm_gat_3.0_gesloten_A foute_randen=0 volume=2171.34mm3 passing=groen wand=1.554mm
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_A gesloten
+[cj-e2e] RING gat 3.0 mm: arm_gat_3.0_gesloten_A vak=1 Click Joints Good fit met_passing=3482/10319 (33.7%) ring=2070/2070 kogel_of_kom=1892/1892 oppervlak_met_passing=32.8% addon_deel=0.3374
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_A passingmateriaal in kleur groen
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_A minder dan de helft van het oppervlak in passingkleur
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_A alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_A kogel of kom in passingkleur
+[cj-e2e] gat 3.0 mm: deel arm_gat_3.0_gesloten_B foute_randen=0 volume=2149.78mm3 passing=groen wand=1.554mm
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_B gesloten
+[cj-e2e] RING gat 3.0 mm: arm_gat_3.0_gesloten_B vak=1 Click Joints Good fit met_passing=2870/9587 (29.9%) ring=1390/1390 kogel_of_kom=1640/1640 oppervlak_met_passing=30.7% addon_deel=0.2994
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_B passingmateriaal in kleur groen
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_B minder dan de helft van het oppervlak in passingkleur
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_B alle vlakken binnen de ring in passingkleur
+[cj-e2e] OK   gat 3.0 mm: arm_gat_3.0_gesloten_B kogel of kom in passingkleur
+[cj-e2e] VANGNET 1.5 mm: kopie [60.0, 12.0, 12.0] (was [60.0, 12.0, 12.0])
+[cj-e2e] OK   vangnet 1.5 mm: kopie zonder melding is op ware maat
+[cj-e2e] VANGNET 3.0 mm: kopie [60.0, 12.0, 11.9] (was [60.0, 12.0, 12.0])
+[cj-e2e] OK   vangnet 3.0 mm: kopie zonder melding is op ware maat
+[cj-e2e] KLONT: actief arm_klont, melding: Error: Make watertight failed: the copy came out much smaller than your model, so part of it was lost. Your model was not changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.
+[cj-e2e] OK   klont: weigert met 'much smaller'
+[cj-e2e] OK   klont: raad noemt kleinere voxel en Sides 0
+[cj-e2e] OK   klont: geen kopie, origineel blijft actief
+[cj-e2e] LOSSE PUNT: actief arm_losse_punt_gesloten, maat [60.0, 12.0, 12.0] (arm [60.0, 12.0, 12.0]), melding: None
+[cj-e2e] OK   losse punt: kopie gemaakt, geen valse 'much smaller'
+[cj-e2e] OK   losse punt: kopie op maat van de arm
+[cj-e2e] klaar, fouten: []

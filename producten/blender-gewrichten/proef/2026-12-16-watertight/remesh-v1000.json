@@ -1,0 +1,15 @@
+{
+ "label": "v1000",
+ "max_voxels": 1000,
+ "voxel_mm": 0.5,
+ "seconden": 4.5,
+ "vlakken": 395288,
+ "gesloten": true,
+ "foute_randen": 0,
+ "maat_mm": [
+  259.1,
+  53.9,
+  303.3
+ ],
+ "blender": "5.3.0"
+}

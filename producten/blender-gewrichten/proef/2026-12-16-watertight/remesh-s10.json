@@ -1,0 +1,15 @@
+{
+ "label": "s10",
+ "max_voxels": 600,
+ "voxel_mm": 0.5066,
+ "seconden": 4.7,
+ "vlakken": 380742,
+ "gesloten": true,
+ "foute_randen": 0,
+ "maat_mm": [
+  259.6,
+  53.8,
+  303.8
+ ],
+ "blender": "5.3.0"
+}

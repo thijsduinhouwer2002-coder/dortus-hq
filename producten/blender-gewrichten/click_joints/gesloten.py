@@ -160,6 +160,40 @@ def veilige_voxel(me, voxel):
 MAX_VLAKKEN_EXACT = 120_000
 
 
+# Codex 16 dec (GEZIEN in de gratis VRoid-kit, release printkit-d-30cm): gaten en spleten in pony en haar, twee gaten
+# in de kraag en uitsparingen onder de strik. Oorzaak: VRoid-haar en kleren zijn plaatjes zonder dikte. Gaten dichten
+# maakt er een dubbel plaatje van, en dat is dunner dan de voxel: de remesh laat het rafelen of wegvallen. Niet de
+# grens van 600 voxels (de voxel bleef 0,5 mm, de standaard; met 1000 gaf de remesh hetzelfde beeld). Nu krijgt elke
+# open mesh eerst een schil van 2 voxels dik naar binnen (Solidify, zoals bij Lotte #1112). Bij een
+# dicht lichaam ligt die schil binnen de huid, dus de figuur wordt er niet dikker van. Een dichte mesh krijgt geen schil
+# en blijft zoals hij was. Eigen proef 16 dec (5.3.0, AvatarSample_D 300 mm): 1 voxel liet nog twee gaten in de kraag,
+# 2 voxels sloot pony, haar, kraag en strik; remesh 3,4 tot 3,6 s, zonder schil 3,1 tot 4,3 s (GEZIEN).
+SCHIL_VOXELS = 2.0
+
+
+def schil_erbij(context, basis, meshes, dikte):
+    """Voegt aan mesh basis voor elke mesh in meshes een schil toe: elk vlak dikte naar binnen (tegen de normaal in).
+    Ruimt meshes op. De schil komt van de open mesh zoals hij binnenkwam, niet van de gedichte: een schil van de
+    gedichte mesh (dubbele plaatjes) liet op VRoid de spleten in het haar en de gaten in de kraag gewoon staan (eigen
+    proef 16 dec). De Solidify-modifier met gewone dikte: bmesh.ops.solidify (even thickness) maakte op losse punten
+    van VRoid pieken van tientallen mm (eigen proef 7 dec)."""
+    bm = bmesh.new()
+    bm.from_mesh(basis)
+    for me in meshes:
+        ob = bpy.data.objects.new("cj_schil_tmp", me)
+        context.scene.collection.objects.link(ob)
+        mod = ob.modifiers.new("cj_schil", "SOLIDIFY")
+        mod.thickness, mod.offset, mod.use_even_offset, mod.use_rim = dikte, -1.0, False, True
+        dg = context.evaluated_depsgraph_get()
+        uit = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+        bpy.data.objects.remove(ob)
+        bpy.data.meshes.remove(me)
+        bm.from_mesh(uit)
+        bpy.data.meshes.remove(uit)
+    bm.to_mesh(basis)
+    bm.free()
+
+
 def _remesh(context, basis, naar, naam, voxel):
     """Nieuwe mesh: basis met een voxel remesh van deze maat, op de plek naar."""
     tijdelijk = bpy.data.objects.new(naam + "_cj_tmp", basis)
@@ -182,13 +216,26 @@ def dichte_kopie(context, delen, voxel, naam):
     if len(delen) == 1:
         dg = context.evaluated_depsgraph_get()
         basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))  # met de modifiers van het figuur
+        open_delen = [basis.copy()] if not is_gesloten(basis)[0] else []  # vóór het dichten, voor de schil
         dicht_mesh(basis)  # een STL van een modelsite heeft vaak een gaatje (zie MIN_MAAT)
     else:
         basis = samen_mesh(context, delen, naar)
+        open_delen = []
+        dg = context.evaluated_depsgraph_get()
+        terug = naar.inverted()
+        for o in delen:
+            m = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+            if is_gesloten(m)[0]:
+                bpy.data.meshes.remove(m)
+                continue
+            m.transform(terug @ echte_matrix(o))
+            open_delen.append(m)
     # #1182: de remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met schaal 0,01,
     # dus zonder deze deling werd de voxel 100 keer te fijn (en de melding "Voxel raised to" 100 keer te groot).
     schaal_obj = max(abs(x) for x in naar.to_scale()) or 1.0
     voxel = veilige_voxel(basis, voxel / schaal_obj)
+    if open_delen:
+        schil_erbij(context, basis, open_delen, SCHIL_VOXELS * voxel)
     me = _remesh(context, basis, naar, bron.name, voxel)
     from .gewricht import solver_naam  # hier, want gewricht importeert gesloten
     # Daan #758 kan 1: hooguit 3 keer, want één grotere voxel komt niet altijd onder de grens.
