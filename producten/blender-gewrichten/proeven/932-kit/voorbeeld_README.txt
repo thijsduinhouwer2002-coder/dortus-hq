@@ -11,10 +11,10 @@ Joints
 - Right elbow · Hinge · 0–135°
 - Left knee · Hinge · 0–135°
 - Right knee · Hinge · 0–135°
-- Neck · Ball · ±20°
+- Neck · Ball · ±15°
 - Left shoulder · Ball · ±20°
 - Right shoulder · Ball · ±20°
-- Left hip · Hinge · 0–56°
+- Left hip · Hinge · 0–60°
 - Right hip · Hinge · 0–60°
 
 Skipped, and why
