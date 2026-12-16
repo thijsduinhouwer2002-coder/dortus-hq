@@ -48,3 +48,4 @@
 - 16 dec 19:03 titels: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-titels-gumroad.md (Gumroad 8 titels, samenvattingen, tags; Superhive Pro en Bind), gekeurd door Lotte (8/8/9).
 - 16 dec 19:34 booth-namen-tags: klaar om te plaatsen: commercie/plaatsrij/2026-12-16-booth-namen-tags.md (BOOTH Bind 9410457 naam + 27 tags, Pro 9296907 naam + 53 tags, 商用利用/販売OK eraf; kop beeld 1 Pro als tekst), gekeurd door Lotte (nakeuring ja, 8/8/8).
 - 16 dec 22:13 kerstkorting Pro klaar om in te stellen: commercie/plaatsrij/2026-12-22-kerstkorting-pro.md (Superhive-campagne en Gumroad-code XMAS30 kunnen vandaag met begindatum; BOOTH alleen voorstel), gekeurd door keurder-kerstkorting (moet-punten verwerkt)
+- wo 16 dec 22:22 codex-shorts: klaar om te plaatsen commercie/plaatsrij/2026-12-17-shorts-codex-vroid.md (2 VRoid-Shorts met ElevenLabs-stem, 1080x1920, YouTube en TikTok 17 en 18 dec 15:00 ET), gekeurd door keurder-shorts-codex-vroid (nee 7/7/7, nakeuring ja 8/8/8)

@@ -1,0 +1,280 @@
+{
+ "stem": {
+  "soort": "elevenlabs",
+  "bestand": "neck-elevenlabs.mp3",
+  "knippen": "whisper; grens 6|7 onzeker",
+  "onzeker": [
+   "6|7"
+  ]
+ },
+ "lengte": 15.175,
+ "stukken": [
+  {
+   "zin": "What holds her head on?",
+   "bron_van": 0.0,
+   "bron_tot": 1.6,
+   "factor": 1.0,
+   "vast": 0.0,
+   "start": 0.0,
+   "stem_start": 0.08,
+   "stem_duur": 1.324
+  },
+  {
+   "zin": "Click the head. It's a separate part.",
+   "bron_van": 1.6,
+   "bron_tot": 3.53,
+   "factor": 1.052,
+   "vast": 0.0,
+   "start": 1.55,
+   "stem_start": 1.63,
+   "stem_duur": 1.778
+  },
+  {
+   "zin": "G, Z, 36, Enter.",
+   "bron_van": 3.53,
+   "bron_tot": 5.0,
+   "factor": 1.35,
+   "vast": 0.406,
+   "start": 3.528,
+   "stem_start": 3.608,
+   "stem_duur": 2.123
+  },
+  {
+   "zin": "There's a ball on the neck.",
+   "bron_van": 5.0,
+   "bron_tot": 7.0,
+   "factor": 1.0,
+   "vast": 0.0,
+   "start": 5.851,
+   "stem_start": 5.931,
+   "stem_duur": 1.206
+  },
+  {
+   "zin": "And a socket under the head.",
+   "bron_van": 7.0,
+   "bron_tot": 9.43,
+   "factor": 1.0,
+   "vast": 0.0,
+   "start": 7.801,
+   "stem_start": 7.881,
+   "stem_duur": 1.497
+  },
+  {
+   "zin": "Alt G puts it back.",
+   "bron_van": 9.43,
+   "bron_tot": 11.4,
+   "factor": 1.0,
+   "vast": 0.0,
+   "start": 10.181,
+   "stem_start": 10.261,
+   "stem_duur": 1.272
+  },
+  {
+   "zin": "Ten parts, all STL files. Enjoy.",
+   "bron_van": 11.4,
+   "bron_tot": 14.0,
+   "factor": 1.205,
+   "vast": 0.0,
+   "start": 12.101,
+   "stem_start": 12.181,
+   "stem_duur": 2.874
+  }
+ ],
+ "woorden": [
+  [
+   0.0,
+   0.3,
+   "What"
+  ],
+  [
+   0.3,
+   0.58,
+   "holds"
+  ],
+  [
+   0.58,
+   0.8,
+   "her"
+  ],
+  [
+   0.8,
+   1.02,
+   "head"
+  ],
+  [
+   1.02,
+   1.28,
+   "on?"
+  ],
+  [
+   1.66,
+   1.8,
+   "Click"
+  ],
+  [
+   1.8,
+   1.98,
+   "the"
+  ],
+  [
+   1.98,
+   2.24,
+   "head."
+  ],
+  [
+   2.52,
+   2.6,
+   "It's"
+  ],
+  [
+   2.6,
+   2.72,
+   "a"
+  ],
+  [
+   2.72,
+   3.0,
+   "separate"
+  ],
+  [
+   3.0,
+   3.36,
+   "part."
+  ],
+  [
+   3.96,
+   3.96,
+   "G,"
+  ],
+  [
+   3.96,
+   4.48,
+   "Z,"
+  ],
+  [
+   4.48,
+   5.12,
+   "36,"
+  ],
+  [
+   5.12,
+   5.6,
+   "Enter."
+  ],
+  [
+   5.94,
+   6.12,
+   "There's"
+  ],
+  [
+   6.12,
+   6.24,
+   "a"
+  ],
+  [
+   6.24,
+   6.46,
+   "ball"
+  ],
+  [
+   6.46,
+   6.66,
+   "on"
+  ],
+  [
+   6.66,
+   6.78,
+   "the"
+  ],
+  [
+   6.78,
+   7.08,
+   "neck."
+  ],
+  [
+   7.8,
+   8.02,
+   "And"
+  ],
+  [
+   8.02,
+   8.14,
+   "a"
+  ],
+  [
+   8.14,
+   8.48,
+   "socket"
+  ],
+  [
+   8.48,
+   8.78,
+   "under"
+  ],
+  [
+   8.78,
+   9.0,
+   "the"
+  ],
+  [
+   9.0,
+   9.36,
+   "head."
+  ],
+  [
+   10.34,
+   10.46,
+   "Alt"
+  ],
+  [
+   10.46,
+   10.78,
+   "G"
+  ],
+  [
+   10.78,
+   11.04,
+   "puts"
+  ],
+  [
+   11.04,
+   11.24,
+   "it"
+  ],
+  [
+   11.24,
+   11.52,
+   "back."
+  ],
+  [
+   12.2,
+   12.4,
+   "Ten"
+  ],
+  [
+   12.4,
+   12.84,
+   "parts,"
+  ],
+  [
+   13.2,
+   13.28,
+   "all"
+  ],
+  [
+   13.28,
+   13.76,
+   "STL"
+  ],
+  [
+   13.76,
+   14.22,
+   "files."
+  ],
+  [
+   14.62,
+   14.84,
+   "Enjoy."
+  ]
+ ]
+}

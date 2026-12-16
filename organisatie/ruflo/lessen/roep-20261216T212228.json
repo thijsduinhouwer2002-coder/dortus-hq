@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-roep-20261216T212228",
+   "namespace": "dortus",
+   "value": "Codex-opnames afmaken: stem eerst laten inspreken, dan beeld per zin rekken (hooguit 1,35x trager, rest vasthouden); pauzes binnen zinnen inkorten; ingebrande merknaam afdekken; ondertitelwoorden uit het script, tijden uit whisper",
+   "tags": [
+    "roep"
+   ],
+   "createdAt": 1797456148452,
+   "updatedAt": 1797456148452
+  }
+ ]
+}

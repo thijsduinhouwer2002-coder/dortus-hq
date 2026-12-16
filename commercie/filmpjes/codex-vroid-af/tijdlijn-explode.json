@@ -1,0 +1,281 @@
+{
+ "stem": {
+  "soort": "elevenlabs",
+  "bestand": "explode-elevenlabs.mp3",
+  "knippen": "whisper; grens 2|3 onzeker, grens 3|4 onzeker",
+  "onzeker": [
+   "2|3",
+   "3|4"
+  ]
+ },
+ "lengte": 17.977,
+ "stukken": [
+  {
+   "zin": "Ten parts. One drag.",
+   "bron_van": 0.0,
+   "bron_tot": 1.9,
+   "factor": 1.042,
+   "vast": 0.0,
+   "start": 0.0,
+   "stem_start": 0.08,
+   "stem_duur": 1.727
+  },
+  {
+   "zin": "A to select all.",
+   "bron_van": 1.9,
+   "bron_tot": 2.67,
+   "factor": 1.35,
+   "vast": 0.494,
+   "start": 1.927,
+   "stem_start": 2.007,
+   "stem_duur": 1.266
+  },
+  {
+   "zin": "F3, origin to geometry.",
+   "bron_van": 2.67,
+   "bron_tot": 4.37,
+   "factor": 1.35,
+   "vast": 0.096,
+   "start": 3.393,
+   "stem_start": 3.473,
+   "stem_duur": 2.124
+  },
+  {
+   "zin": "F9, bounds center.",
+   "bron_van": 4.37,
+   "bron_tot": 5.97,
+   "factor": 1.33,
+   "vast": 0.0,
+   "start": 5.717,
+   "stem_start": 5.797,
+   "stem_duur": 1.862
+  },
+  {
+   "zin": "Options, affect only locations.",
+   "bron_van": 5.97,
+   "bron_tot": 8.27,
+   "factor": 1.124,
+   "vast": 0.0,
+   "start": 7.779,
+   "stem_start": 7.859,
+   "stem_duur": 2.329
+  },
+  {
+   "zin": "Now S, and drag.",
+   "bron_van": 8.27,
+   "bron_tot": 10.03,
+   "factor": 1.063,
+   "vast": 0.0,
+   "start": 10.308,
+   "stem_start": 10.388,
+   "stem_duur": 1.617
+  },
+  {
+   "zin": "Same size, just more space.",
+   "bron_van": 10.03,
+   "bron_tot": 12.83,
+   "factor": 1.0,
+   "vast": 0.0,
+   "start": 12.125,
+   "stem_start": 12.205,
+   "stem_duur": 1.942
+  },
+  {
+   "zin": "Drag them back in.",
+   "bron_van": 12.83,
+   "bron_tot": 13.97,
+   "factor": 1.1,
+   "vast": 0.0,
+   "start": 14.875,
+   "stem_start": 14.955,
+   "stem_duur": 0.999
+  },
+  {
+   "zin": "Untick Locations. Enjoy.",
+   "bron_van": 13.97,
+   "bron_tot": 15.0,
+   "factor": 1.35,
+   "vast": 0.58,
+   "start": 16.074,
+   "stem_start": 16.154,
+   "stem_duur": 1.703
+  }
+ ],
+ "woorden": [
+  [
+   0.0,
+   0.32,
+   "Ten"
+  ],
+  [
+   0.32,
+   0.72,
+   "parts."
+  ],
+  [
+   1.04,
+   1.34,
+   "One"
+  ],
+  [
+   1.34,
+   1.78,
+   "drag."
+  ],
+  [
+   2.12,
+   2.24,
+   "A"
+  ],
+  [
+   2.24,
+   2.46,
+   "to"
+  ],
+  [
+   2.46,
+   2.74,
+   "select"
+  ],
+  [
+   2.74,
+   3.18,
+   "all."
+  ],
+  [
+   3.62,
+   4.08,
+   "F3,"
+  ],
+  [
+   4.08,
+   4.62,
+   "origin"
+  ],
+  [
+   4.62,
+   4.9,
+   "to"
+  ],
+  [
+   4.9,
+   5.4,
+   "geometry."
+  ],
+  [
+   5.72,
+   6.46,
+   "F9,"
+  ],
+  [
+   6.46,
+   6.98,
+   "bounds"
+  ],
+  [
+   6.98,
+   7.56,
+   "center."
+  ],
+  [
+   7.94,
+   8.34,
+   "Options,"
+  ],
+  [
+   8.34,
+   8.98,
+   "affect"
+  ],
+  [
+   8.98,
+   9.42,
+   "only"
+  ],
+  [
+   9.42,
+   10.04,
+   "locations."
+  ],
+  [
+   10.6,
+   10.66,
+   "Now"
+  ],
+  [
+   10.66,
+   11.08,
+   "S,"
+  ],
+  [
+   11.08,
+   11.54,
+   "and"
+  ],
+  [
+   11.54,
+   11.94,
+   "drag."
+  ],
+  [
+   12.28,
+   12.48,
+   "Same"
+  ],
+  [
+   12.48,
+   12.88,
+   "size,"
+  ],
+  [
+   13.14,
+   13.28,
+   "just"
+  ],
+  [
+   13.28,
+   13.56,
+   "more"
+  ],
+  [
+   13.56,
+   13.96,
+   "space."
+  ],
+  [
+   14.88,
+   15.16,
+   "Drag"
+  ],
+  [
+   15.16,
+   15.36,
+   "them"
+  ],
+  [
+   15.36,
+   15.58,
+   "back"
+  ],
+  [
+   15.58,
+   15.92,
+   "in."
+  ],
+  [
+   16.28,
+   16.56,
+   "Untick"
+  ],
+  [
+   16.56,
+   17.1,
+   "Locations."
+  ],
+  [
+   17.62,
+   17.64,
+   "Enjoy."
+  ]
+ ]
+}
