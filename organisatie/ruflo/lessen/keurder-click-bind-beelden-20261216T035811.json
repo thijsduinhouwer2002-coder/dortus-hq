@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-click-bind-beelden-20261216T035811",
+   "namespace": "dortus",
+   "value": "Nakeuring 2: bij een vierkante thumbnail op 300 px kijken of naam en verhaal nog leesbaar zijn; kleine tekst mag wegvallen als het verhaal zonder tekst werkt",
+   "tags": [
+    "keurder-click-bind-beelden"
+   ],
+   "createdAt": 1797393492031,
+   "updatedAt": 1797393492031
+  }
+ ]
+}

@@ -6,9 +6,10 @@ Modellen: VRoid AvatarSample_D (CC0, het bestand staat bij Thijs, `dortus-uitgav
 
 | bestand | wat erop staat |
 |---|---|
-| `1-hoofdbeeld-1200x600.jpg` en `-2400x1200.jpg` | **Hoofdbeeld voor Superhive (2:1, zelfde maat als de concurrenten).** Links "Click Bind", "Free Blender add-on" en de belofte; rechts dezelfde vergelijking als hieronder, met de foutzin klein onder "Automatic Weights". Figuren gerenderd op een doorzichtige achtergrond (Eevee, 1800x1200); het donkere verloop met lichte gloed achter elke figuur is alleen achtergrond uit `opmaak.py`. |
-| `1-hoofdbeeld-1920x1080.jpg` | AvatarSample_D twee keer, zelfde rig, zelfde pose (bovenarm 60, onderarm 20 graden omhoog). Links Automatic Weights: mesh blijft in T-pose, oranje = arm bone. Rechts Click Bind: arm en mouw gaan mee. Eevee, lichte achtergrond. |
-| `1-hoofdbeeld-1200x1200.jpg` | Hetzelfde, vierkant; de buitenste handen vallen buiten beeld zodat de figuren groter zijn. |
+| `1-hoofdbeeld-1200x600.jpg` en `-2400x1200.jpg` | **Hoofdbeeld voor Superhive (2:1, zelfde maat als de concurrenten).** Links "Click Bind", "Free Blender add-on" en de belofte; rechts dezelfde vergelijking als hieronder, met de foutzin wit op een rood vlak onder "Automatic Weights". Blinde test GESLAAGD (Gemini, 2 rondes plek 1) en gekeurd door Daan (8/8/8). Daarna alleen Daans kan-punten: ondertitels wit en groter, en meer lucht tussen het oranje staafje en het foutvlak (figuren iets kleiner; de opmaak meldt de afstand: 83 px op 2400x1200). Figuren gerenderd op een doorzichtige achtergrond (Eevee, 1800x1200); het donkere verloop met lichte gloed achter elke figuur is alleen achtergrond uit `opmaak.py`. |
+| `1-hoofdbeeld-1920x1080.jpg` | 16:9 in dezelfde donkere stijl, voor extensions.blender.org. Naam en belofte links, vergelijking rechts. |
+| `1-hoofdbeeld-1200x1200.jpg` | Vierkant in dezelfde donkere stijl, voor de Gumroad-thumbnail: "Click Bind" en "Free Blender add-on" boven, daaronder de vergelijking met de foutzin. Zelf bekeken op 300 px: naam, "Free" en de twee koppen leesbaar. |
+| `oud/` | De eerdere lichte 1920x1080 en 1200x1200 (niet meer gebruiken als eerste beeld). |
 | `2-clip-arm-omhoog.mp4` | 6,5 s, 1920x1080, 30 fps, H.264, 126 KB. Beide armen tegelijk omhoog (0,5 s stil, 4,5 s omhoog, 1,5 s stil). 195 Eevee-renders, staafje per beeld bijgewerkt, labels als vaste laag erover (ffmpeg). |
 | `3-meetbewijs.jpg` | Zelfde render, rechts de tekstplaat met de getallen hieronder, de Blender-waarschuwing en de regel uit het Click Bind-rapport. |
 | `4-handen.jpg` | Click Bind, één hand van AvatarSample_D groot, schuin van voren en iets van onder (Eevee), vingers 60 graden gebogen in Pose Mode, duim recht. |

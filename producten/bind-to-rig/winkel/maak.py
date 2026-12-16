@@ -319,14 +319,16 @@ def beelden(werk):
     camera((xm, 0, z0 + h * 0.625), h * 1.45, S)   # buitenste handen vallen buiten beeld, figuren groter
     pos["vierkant"] = toppen(arms, ketens)
     render(os.path.join(werk, "vierkant.png"))
-    # 2:1 (Superhive): figuren op een doorzichtige achtergrond, opmaak.py zet er de achtergrond en tekst bij
-    instellen((1800, 1200))
-    bpy.context.scene.render.film_transparent = True
-    camera((xm, 0, z0 + h * 0.64), h * 2.0, S)
-    pos["breed"] = toppen(arms, ketens)
-    pos["breed"]["koppen"] = [in_beeld(arms[k].matrix_world @ next(b for b in arms[k].pose.bones if "head" in b.name.lower()).tail) for k in ("aw", "cb")]
-    pos["breed"]["hand_cb"] = in_beeld(arms["cb"].matrix_world @ arms["cb"].pose.bones[ketens["cb"][-1].name].tail)
-    render(os.path.join(werk, "breed.png"))
+    # donkere stijl (2:1 Superhive, 16:9 extensions.blender.org, vierkant Gumroad): figuren op een doorzichtige
+    # achtergrond, opmaak.py zet er de achtergrond en tekst bij. Onderkant net onder de voeten.
+    for naam, res, ortho in (("breed", (1800, 1200), 2.3), ("zestien", (1500, 1080), 2.1), ("vierkant-d", (1200, 960), 1.8)):
+        instellen(res)
+        bpy.context.scene.render.film_transparent = True
+        camera((xm, 0, z0 - h * 0.03 + h * ortho * res[1] / res[0] / 2), h * ortho, S)
+        pos[naam] = toppen(arms, ketens)
+        pos[naam]["koppen"] = [in_beeld(arms[k].matrix_world @ next(b for b in arms[k].pose.bones if "head" in b.name.lower()).tail) for k in ("aw", "cb")]
+        pos[naam]["hand_cb"] = in_beeld(arms["cb"].matrix_world @ arms["cb"].pose.bones[ketens["cb"][-1].name].tail)
+        render(os.path.join(werk, naam + ".png"))
     with open(os.path.join(werk, "posities.json"), "w") as f:
         json.dump(pos, f)
     # meetbeeld: zelfde pose, links; de tekstplaat komt rechts
