@@ -26,6 +26,7 @@ OVERGANG = 0.35        # straal van de overgang bij een gewricht, als deel van d
 MIN_PUNTEN = 8         # kleinere delen krijgen geen eigen bot, maar volgen wel het deel waar ze tegenaan zitten
 LOS = 0.12            # een bot verder dan dit (deel van de hoogte) van zijn ouder is een los stuurbot
 BOOM = 0.3             # een tweede boom in een deel telt mee vanaf dit deel van de botlengte van de grootste
+KLEIN = 0.08          # een los stuk kleiner dan dit (deel van de hoogte) is een gewrichtje, geen mantel
 AANSLUIT = 0.03        # tegen een ander deel aan: binnen dit deel van de modelhoogte
 
 
@@ -183,7 +184,15 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
                         x = x.parent
                     paden.append(pad)
             samen = set(paden[0]).intersection(*paden[1:])
-            if samen:
+            pts = w[idx]
+            geraakt = [dj for _n, _d, dj in ander_obj]
+            gewricht = any(ouder_van(j) in eigen[dk] for dj in geraakt for dk in geraakt if dj != dk for j in eigen[dj])
+            if gewricht and float(np.max(np.ptp(pts, axis=0))) < KLEIN * hoogte:
+                # een klein los stuk tussen een deel en zijn kinddeel (kogelgewricht bij een knie of elleboog) buigt
+                # mee met beide; een knoop of embleem tegen borst en arm niet
+                eigen_rest[di] = set().union(*(eigen[dj] for _n, _d, dj in ander_obj))
+                rapport_aan += 1
+            elif samen:
                 stam = max(samen, key=lambda j: diepte[j])
                 eigen_rest[di] = {j for j in samen if diepte[j] <= diepte[stam] and not STUUR.search(botten[j])}
                 rapport_aan += 1

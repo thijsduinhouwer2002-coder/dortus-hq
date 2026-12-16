@@ -1,4 +1,4 @@
-# Click Bind v0.2 (map bind-to-rig, v0.1 15 dec, v0.2 16 dec 2026)
+# Click Bind v0.2.1 (map bind-to-rig, v0.1 15 dec, v0.2 en v0.2.1 16 dec 2026)
 
 Eerste versie die als gratis extensie kan, nog niet uitgebracht en niets naar buiten. Naam van de hoofdchat: Click Bind (familie van Click Joints en Click Cuts). Tagline: "Fixes Bone Heat Weighting: failed to find solution". Achtergrond: kans 1 in `organisatie/onderzoek-2026-12-16/volgend-product.md` (de foutmelding heeft één Stack Exchange-vraag met 320.007 weergaven, DERDEN: https://blender.stackexchange.com/questions/15964, geteld 15 dec).
 
@@ -45,6 +45,25 @@ Zelfde opzet als Codex: modellen met de bron-URL uit `organisatie/codex/click-bi
 - Ons eigen rommelig figuur (`proef/meet.py rommelig-a`): lijfpunten met armgewicht 62 bij v0.1, 0 bij v0.2 (de jas zit in hetzelfde object en volgt nu de romp). De zijregel (been-naar-been 0) en 0 lege punten blijven.
 - Ook na v0.2 opnieuw gedraaid en goed (GEZIEN, 16 dec): `codex.py` 13 van 13 in 5.3.0 en 4.2.23 LTS, `paneel.py` met `dist/click_bind-0.2.0.zip` CB_PANEEL_OK in beide versies (melding nu met "Separate parts: kept on their own bones"), `fouten.py` CB_FOUTEN_OK, `undo.py` met venster 16 van 16 in 5.3.0 en 4.2.23 LTS (Ctrl+Z geeft ook na v0.2 exact de toestand van voor).
 
+### Mixamo, Meshy en Tripo (GEZIEN, Blender 5.3.0, 16 dec, v0.2.1)
+Zelfde breedtetest (`proef/breedte.sh`, eigen gewichten weg, arm 65 graden omhoog, bovenbeen 40 graden naar voren, knie 80 graden terug). Modellen met curl opgehaald, niet in de repo:
+- Xbot en Soldier: three.js-voorbeelden (https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf), daar vermeld als van mixamo.com. Michelle: zelfde map, `mixamorig:`-skelet (GEZIEN); dat het een Mixamo-figuur is, is een GOK.
+- Meshy: `survivor.glb` uit https://github.com/joseb33w/meshy-survivor-preview (volgens de README gemaakt met Meshy, auto-rig met `mixamorig:`-skelet; geen licentie, dus alleen lokaal gemeten, geen beeld in de repo).
+- Tripo: `sample_ranger.glb` uit https://github.com/bakboem/ai-3d-character-pipeline (volgens de README Tripo Studio, Mixamo-rig; licentie alleen voor testen, dus geen beeld in de repo).
+
+| Model | punten | v0.1 afwijking gem. / max, rek | v0.1 | v0.2.1 afwijking gem. / max, rek | v0.2.1 | delen |
+|---|---:|---|---|---|---|---|
+| [Xbot](proef/breedte/mixamo-meshy-tripo/Xbot.jpg) (Mixamo) | 28.374 | 0,1% / 4,3%, 1,7% | goed | 0,2% / 5,8%, 1,7% | goed | aan |
+| [Michelle](proef/breedte/mixamo-meshy-tripo/Michelle.jpg) (Mixamo-skelet) | 16.340 | 0,0% / 2,4%, 2,6% | goed | 0,0% / 2,4%, 2,6% | goed | uit |
+| [Soldier](proef/breedte/mixamo-meshy-tripo/Soldier.jpg) (Mixamo) | 7.434 | 0,4% / 7,1%, 6,1% | matig | 0,4% / 7,1%, 6,1% | matig | uit |
+| Tripo Ranger (alleen cijfers) | 11.779 | 0,3% / 8,1%, 4,6% | matig | 0,3% / 8,1%, 4,6% | matig | uit |
+| Meshy Survivor (alleen cijfers) | 14.577 | 1,1% / 42,2%, 19,4% | fout | 1,1% / 42,2%, 19,4% | fout | uit |
+
+- Soldier: twee tasjes aan de riem schuiven mee met het been. Tripo Ranger: het puntoor is korter en een hulpbot `socket_shoulder_L` krijgt gewicht. Meshy Survivor: de linkerhand ligt in rust tegen de heup; de heup en het bovenbeen rekken mee met de opgeheven arm (slechtste punt 0,97 op LeftHand). De posecontrole waarschuwt daar wel: "check the area around LeftHand when the left arm is raised (stretches 21% of the height)".
+- Xbot is een figuur uit losse schalen met kogelgewrichtjes. In v0.2.0 bleef het kniekogeltje bij het bovenbeen hangen (afwijking max 19,1%, slechter dan 0.1). **v0.2.1** lost dat op: een los stuk kleiner dan 8% van de modelhoogte dat tegen een deel en zijn kinddeel ligt (een gewricht), buigt met beide mee; een knoopje tegen borst en arm niet. Rond het kruis is v0.2.1 nog iets minder dan v0.1 (max 5,8 tegen 4,3%), in beeld een klein randje.
+- v0.2.1 opnieuw gemeten op alle KayKit-, VRoid- en Khronos-modellen uit de tabel hierboven: exact dezelfde cijfers als v0.2.0. `codex.py` 13 van 13 en `paneel.py` CB_PANEEL_OK in 5.3.0 en 4.2.23 LTS met `dist/click_bind-0.2.1.zip`, `fouten.py` OK.
+- Niet gemeten: of Blender's eigen Automatic Weights op deze vijf faalt. Ze hebben al nette gewichten van de maker; Click Bind is pas nodig als die ontbreken of kapot zijn.
+
 ## Wat het doet
 Selecteer de mesh of meshes en de armature, dan **N-balk > tab Click Bind > Bind to rig** (of Object > Parent > Click Bind: bind to rig). Opties in het paneel van de laatste actie: Smooth (3), Fine hands (aan), Keep left and right apart (aan), Separate parts (Auto, On, Off; ook als keuze in de N-balk boven de knop).
 0. **Controle vooraf** (`controle.py`), daarna pas iets veranderen. Geweigerd met de melding "Click Bind: nothing changed. ...": geen bot met Deform aan, geen mesh met punten, meshdata gedeeld met een ander object (ook als dat andere object niet geselecteerd is), vergrendelde vertex groups met de naam van een bot, een Mirror-modifier op de mesh (Click Bind rekent op de mesh zonder modifiers; Mirror wordt niet toegepast).
@@ -58,7 +77,7 @@ Selecteer de mesh of meshes en de armature, dan **N-balk > tab Click Bind > Bind
 8. Gaat het tijdens het rekenen toch mis: melding "Click Bind failed: ...", en alleen de hulpobjecten en hulpmeshes die deze aanroep zelf maakte verdwijnen (op identiteit, niet op naam). Een fout tijdens het schrijven naar het tweede van twee modellen is niet getest (Codex A8).
 9. Botkeuze: alle botten met Deform aan. Besturingsbotten met Deform aan kunnen dus ook huidgewicht krijgen (Codex zag dat bij een geïmporteerd model); "0 punten zonder gewicht" zegt niets over hoe goed de gewichten zijn.
 
-Bestanden: `click_bind/` (de extensie: `__init__.py` paneel en operator, `kern.py` rekenkern, `delen.py` losse delen (v0.2), `posecontrole.py` (v0.2), `botten.py`, `strikt.py` een proef die standaard uit staat, `blender_manifest.toml`), `dist/click_bind-0.2.0.zip` en `dist/click_bind-0.1.0.zip` (gebouwd met `blender --command extension build`), `bind_to_rig.py` (prototype v0, alleen ter vergelijking), `proef/meet.py` (testset), `proef/paneel.py` (extensietest), `proef/fouten.py` (randgevallen), `proef/codex.py` (de blokproef en handproef van Codex, `codex-voor.txt` en `codex-na.txt`), `proef/tabel.py`, `proef/breedte.py`, `breedte.sh` en `breedte_tabel.py` (breedtetest v0.1 tegen v0.2), keuring in `keuring/`. De extensie is gesplitst: `controle.py` (vooraf), `huid.py`, `botten.py`, `kern.py` (348 regels), `strikt.py`, `__init__.py`.
+Bestanden: `click_bind/` (de extensie: `__init__.py` paneel en operator, `kern.py` rekenkern, `delen.py` losse delen (v0.2), `posecontrole.py` (v0.2), `botten.py`, `strikt.py` een proef die standaard uit staat, `blender_manifest.toml`), `dist/click_bind-0.2.1.zip`, `dist/click_bind-0.2.0.zip` en `dist/click_bind-0.1.0.zip` (gebouwd met `blender --command extension build`), `bind_to_rig.py` (prototype v0, alleen ter vergelijking), `proef/meet.py` (testset), `proef/paneel.py` (extensietest), `proef/fouten.py` (randgevallen), `proef/codex.py` (de blokproef en handproef van Codex, `codex-voor.txt` en `codex-na.txt`), `proef/tabel.py`, `proef/breedte.py`, `breedte.sh` en `breedte_tabel.py` (breedtetest v0.1 tegen v0.2), keuring in `keuring/`. De extensie is gesplitst: `controle.py` (vooraf), `huid.py`, `botten.py`, `kern.py` (348 regels), `strikt.py`, `__init__.py`.
 
 Afgekeken (curl): Voxel Heat Diffuse Skinning (mesh-online.net/voxel.html: voxel-"standbeeld" plus Blender's eigen heat voor vingers en tenen), Surface Heat Diffuse Skinning op GitHub (zelfde maker, MIT: opties resolutie, invloed-botten, falloff), Robust Skin Weights Transfer (Abdrashitov 2023: zeker overzetten, onzeker invullen vanuit buren; als proef in `strikt.py`).
 

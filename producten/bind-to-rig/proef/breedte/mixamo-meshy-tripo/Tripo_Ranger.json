@@ -1,0 +1,97 @@
+{
+ "model": "Tripo_Ranger",
+ "blender": "5.3.0",
+ "arm_l": [
+  "mixamorig:LeftArm",
+  "mixamorig:LeftForeArm"
+ ],
+ "been_r": [
+  "mixamorig:RightUpLeg",
+  "mixamorig:RightLeg"
+ ],
+ "voor": [
+  0.1,
+  -1.0,
+  0.0
+ ],
+ "meshes": 1,
+ "punten": 11779,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.022
+ },
+ "v01": {
+  "afwijking_gem": 0.0028,
+  "afwijking_p95": 0.0164,
+  "afwijking_max": 0.081,
+  "rek_max": 0.0458,
+  "slechtst": {
+   "object": "tripo_node_fe2ff6ab-7be1-4e14-a40c-215ba272083e",
+   "punt": 8020,
+   "afwijking": 0.081,
+   "botten": [
+    [
+     "socket_shoulder_L",
+     0.41
+    ],
+    [
+     "mixamorig:Head",
+     0.33
+    ],
+    [
+     "socket_head",
+     0.26
+    ]
+   ]
+  },
+  "tijd_s": 6.15,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0028,
+  "afwijking_p95": 0.0164,
+  "afwijking_max": 0.081,
+  "rek_max": 0.0458,
+  "slechtst": {
+   "object": "tripo_node_fe2ff6ab-7be1-4e14-a40c-215ba272083e",
+   "punt": 8020,
+   "afwijking": 0.081,
+   "botten": [
+    [
+     "socket_shoulder_L",
+     0.41
+    ],
+    [
+     "mixamorig:Head",
+     0.33
+    ],
+    [
+     "socket_head",
+     0.26
+    ]
+   ]
+  },
+  "tijd_s": 6.27,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 0,
+   "indeling": []
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0518,
+  "pose_fout": null
+ }
+}

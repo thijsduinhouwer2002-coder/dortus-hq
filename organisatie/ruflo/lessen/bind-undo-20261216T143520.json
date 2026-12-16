@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-undo-20261216T143520",
+   "namespace": "dortus",
+   "value": "Click Bind op Mixamo/Meshy/Tripo: Mixamo-skelet goed tot matig; Meshy met hand tegen heup fout (versmolten huid, posecontrole waarschuwt); kogelgewrichtjes (Xbot) moeten met ouder en kinddeel mee, dus 0.2.1. Licentie van testmodellen eerst lezen: geen beeld in de repo als het niet mag.",
+   "tags": [
+    "bind-undo"
+   ],
+   "createdAt": 1797431721005,
+   "updatedAt": 1797431721005
+  }
+ ]
+}
