@@ -6,6 +6,6 @@
 
 **Letter.** [Poppins ExtraBold](../../../commercie/filmpjes/regisseur-31/fonts/Poppins-ExtraBold.ttf), Copyright The Poppins Project Authors, [SIL Open Font License](../../../commercie/filmpjes/regisseur-31/fonts/OFL-Poppins.txt). Het script leest het lettertype en de renders rechtstreeks uit de repo.
 
-**GEZIEN · uitvoer.** De winkelversie is 600 × 600 px. De proef op 120 × 120 px is een verkleining van dezelfde PNG. Beoordeel eerst de kleine naam, dan het silhouet. Controleer op volle grootte de randen en het label. De hoofdchat regelt de blinde test en plaatsing.
+**GEZIEN · uitvoer.** De winkelversie is 1200 × 1200 px. De proef op 120 × 120 px is een verkleining van dezelfde PNG. Beoordeel eerst de kleine naam, dan het silhouet. Controleer op volle grootte de randen en het label. De hoofdchat regelt de blinde test en plaatsing.
 
-Vanuit de hoofdmap met Python, Pillow en NumPy uit te voeren via `python3 organisatie/codex/thumbnails/maak.py`. Voor een nieuw product voeg je de bron, uitsnede, naam en kleur toe in het script. Gebruik alleen eigen, gecontroleerde bronbeelden.
+Vanuit de hoofdmap met Python, Pillow en NumPy uit te voeren via `python3 organisatie/codex/thumbnails/maak.py`. Gebruik voor elk nieuw product een transparante render waarvan het onderwerp na wegsnijden van de lege randen minstens 1000 pixels hoog is. Het script weigert elke vergroting. Voeg de bron, uitsnede, naam en kleur toe in het script. Gebruik alleen eigen, gecontroleerde bronbeelden.

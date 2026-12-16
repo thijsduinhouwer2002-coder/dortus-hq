@@ -1,5 +1,7 @@
 # Wat blijft leesbaar in de winkel?
 
+Historische vergelijking vóór de nieuwe reeks. No Blender Kit is inmiddels vervallen.
+
 GEZIEN · 16 december 2026. Met curl de [profielkaarten](https://duinhouwer8.gumroad.com/), de negen productpagina’s en hun og:image bekeken. De omslag kan verschillen van de profieltegel. Pro heeft op het profiel een oranje achtergrond en op de productpagina een bureauscène. Bij Free zie ik daar ook een bureauscène. De twee vergelijkingen met kleine poppetjes en de regels onder de productnamen zijn op winkelformaat lastig te lezen.
 
 [Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro) · [Free](https://duinhouwer8.gumroad.com/l/click-joints-free) · [Bind](https://duinhouwer8.gumroad.com/l/clickbind) · [Bundel](https://duinhouwer8.gumroad.com/l/pose-and-print-bundle) · [Figuur](https://duinhouwer8.gumroad.com/l/free-vroid-figure) · [Kit](https://duinhouwer8.gumroad.com/l/yttrsb) · [Cuts](https://duinhouwer8.gumroad.com/l/click-cuts) · [Sword](https://duinhouwer8.gumroad.com/l/cbofiz) · [Split](https://duinhouwer8.gumroad.com/l/split-pro)
