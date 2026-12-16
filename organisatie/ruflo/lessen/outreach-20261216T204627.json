@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261216T204627",
+   "namespace": "dortus",
+   "value": "Cleave groeide zonder publiek of pers: 3 tot 4 eigen Shorts per dag (180 video's, 203k weergaven, 302 abonnees), Black Friday -35% met Shorts erover, en daarna plek 3 in Popular Items op de Superhive-voorpagina. Zijn '990 sales' is Superhive plus Gumroad samen, met de hand in zijn HTML gezet.",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797453987531,
+   "updatedAt": 1797453987531
+  }
+ ]
+}
