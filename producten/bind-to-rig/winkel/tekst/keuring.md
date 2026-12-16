@@ -84,4 +84,4 @@ Gekeurd: `gumroad.md`, `superhive.md`, `booth.md` na de wijzigingen van bind-tek
 Verder geen nieuwe claims die het product niet waarmaakt. Na N1 is de tekst akkoord zonder nieuwe keuring; de beelden blijven het plaatsen blokkeren tot moet 1 klaar is.
 
 ## Na de nakeuring (maker, 16 dec)
-N1 opgelost: de Adjust Last Operation-zin is weg uit alle drie, ook 「最後の操作を調整」 op BOOTH. Tekst daarmee akkoord volgens de nakeuring. Open: moet-punt 1, "Free Blender add-on" uit de hoofdbeelden (niet in deze map, hoort bij de maker van de beelden of de hoofdchat).
+N1 opgelost: de Adjust Last Operation-zin is weg uit alle drie, ook 「最後の操作を調整」 op BOOTH. Tekst daarmee akkoord volgens de nakeuring. Open: moet-punt 1, "Free Blender add-on" uit de hoofdbeelden ligt bij bind-beelden (hoofdchat 16 dec).
