@@ -42,7 +42,7 @@ def wie(url_of_id):
         ("click-joints", "Click Joints (gratis)"), ("click-cuts-lite", "Click Cuts Lite (gratis)"),
         ("click-cuts", "Click Cuts"), ("split-pro", "Split Pro"), ("free-vroid-figure", "VRoid-printkit (gratis)"),
         ("9296907", "Click Joints Pro"), ("9304014", "Click Cuts"), ("9296940", "Click Joints (gratis)"),
-        ("9318023", "VRoid-voorbeeldfiguur (gratis)"),
+        ("9318023", "VRoid-voorbeeldfiguur (gratis)"), ("9410457", "Click Bind"),
     ]
     ons = ("thijs-dortus.itch.io", "duinhouwer8.gumroad.com", "superhivemarket.com/products/", "booth:",
            "extensions.blender.org", "printables:", "dortus.com")
@@ -68,7 +68,7 @@ def wie(url_of_id):
 
 PRINTABLES_GEBRUIKER = "5743372"     # openbaar profielnummer Dortus
 SUPERHIVE_ONS = {"click-joints-pro", "click-cuts"}
-BOOTH_ONS = {"9296907", "9304014", "9296940", "9318023"}
+BOOTH_ONS = {"9296907", "9304014", "9296940", "9318023", "9410457"}
 BLENDER_ONS = {"click-joints", "click-cuts-lite"}
 
 # ------------------------------------------------------------------ termen per winkel: (term, product)
@@ -88,7 +88,7 @@ TERMEN = {
                            ("split", CC), ("cut", CC), ("3d printing", CC), ("connector", CC), ("dowel", CC)],
     "BOOTH": [("関節 blender", CJ), ("可動フィギュア", CJ), ("VRoid フィギュア", CJ), ("blender アドオン 3Dプリント", CJ),
               ("ボールジョイント", CJ), ("分割 3Dプリント", CC), ("blender 分割", CC), ("Blender addon", CJ),
-              ("3Dプリント", CC), ("VRoid 3Dプリント", CJ)],
+              ("3Dプリント", CC), ("VRoid 3Dプリント", CJ), ("自動ウェイト", "Click Bind")],
     "Printables": [("dummy 13 grip", CJ), ("dummy 13 joints", CJ), ("ball joint tolerance", CJ),
                    ("poseable figure", CJ), ("vroid", CJ), ("blender addon", CJ),
                    ("split model", CC), ("clearance test", CC), ("magnet tolerance", CC), ("split sword", CC)],

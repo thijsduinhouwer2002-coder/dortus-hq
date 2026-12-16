@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261216T183312",
+   "namespace": "dortus",
+   "value": "BOOTH-tags toetsen tegen de licentie op dezelfde pagina: Pro droeg de tags commercieel gebruik en verkoop toegestaan, terwijl de tekst verkopen met Pro verbiedt. Tags tellen met booth.pm/ja/items?tags[]=woord (regel met het aantal items) en de zoekpagina; tags die nergens in gebruik zijn helpen als filter niet.",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797445992507,
+   "updatedAt": 1797445992507
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-booth-20261216T183432",
+   "namespace": "dortus",
+   "value": "BOOTH naamgrens is 191 tekens (meta js_const_item_name_max_length op elke pagina); zoekkaart toont maar 25 tekens dus zoekwoord vooraan. Licentietags als commercieel gebruik en verkoop OK nakijken tegen de licentie op de pagina: Pro op BOOTH is persoonlijk gebruik. Tags tellen met booth.pm/ja/items?tags[]=woord.",
+   "tags": [
+    "booth"
+   ],
+   "createdAt": 1797446072683,
+   "updatedAt": 1797446072683
+  }
+ ]
+}
