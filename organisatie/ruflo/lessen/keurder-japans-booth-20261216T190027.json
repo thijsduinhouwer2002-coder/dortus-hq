@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-japans-booth-20261216T190027",
+   "namespace": "dortus",
+   "value": "BOOTH-knop heet in de code 「スキ！」 (asset.booth.pm, スキ順, スキリスト); een ¥0-download vraagt login (downloadables/... geeft 302 naar users/sign_in), dus een zip of Extensions als tweede optie voor wie geen pixiv-account heeft is terecht. Headless Chrome met --virtual-time-budget=5000 nodig, anders staan enter-animaties nog op onzichtbaar.",
+   "tags": [
+    "keurder-japans-booth"
+   ],
+   "createdAt": 1797447628041,
+   "updatedAt": 1797447628041
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-STATUS: NIET GEKEURD (keuring loopt: commercie/plaatsrij/keuring-2026-12-16-japans-naar-booth.md)
+STATUS: GEPLAATST 16 dec (Lotte ja 8/8/8, kan-punt 2 meegenomen): 5 Japanse pagina's live, curl GEZIEN; YouTube-beschrijving 1BLOss691Z8 nog te doen (aparte keuring). Was: STATUS: NIET GEKEURD (keuring loopt: commercie/plaatsrij/keuring-2026-12-16-japans-naar-booth.md)
 
 # Japans verkeer naar BOOTH in plaats van zip en Extensions (wo 16 dec 2026, 19:56 NL)
 

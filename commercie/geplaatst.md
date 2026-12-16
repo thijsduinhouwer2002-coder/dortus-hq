@@ -872,3 +872,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 2026-12-16 19:28 Superhive Pro-titel 'Click Joints Pro: 3D Print Your VRoid as a Poseable Action Figure' en dortus.com/click-joints Superhive-knoppen (Pro en Studio) live, curl GEZIEN; gekeurd Lotte
 2026-12-16 19:37 BOOTH: nieuwe naam en tags live voor Click Bind (27) en Click Joints Pro (53, zonder 商用利用/販売OK), curl .json GEZIEN; gekeurd Lotte
 2026-12-16 19:51 Licentieregel avatars (VN3 punt Q, Kikyo/Shinano/Milltina, Studio dekt alleen add-on) live op dortus.com/click-joints, Gumroad Pro, Superhive Pro en BOOTH Pro; curl GEZIEN; gekeurd Lotte
+2026-12-16 20:02 dortus.com/ja: gratis download, kit en Pro naar BOOTH met eigen utm en スキ-zin op 5 pagina's, curl GEZIEN; gekeurd Lotte
