@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-gumroad-extra-20261216T092236",
+   "namespace": "dortus",
+   "value": "Gumroad-workflows: een upsell met extra product maakt een koper van twee producten, dus filter Has not yet bought tegen dubbele mails; afzender is de profielnaam (nu Dortus); review aan iedereen vragen, niet alleen bij succes",
+   "tags": [
+    "keurder-gumroad-extra"
+   ],
+   "createdAt": 1797412956175,
+   "updatedAt": 1797412956175
+  }
+ ]
+}

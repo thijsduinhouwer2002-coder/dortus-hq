@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-gumroad-extra-20261216T092814",
+   "namespace": "dortus",
+   "value": "Gumroad: workflows mailen pas na $100 plus uitbetaling; 100%-code test faalt bij bedragfilter, laat $1 over; eerst bestaande concepten zoeken voor je nieuwe mails schrijft",
+   "tags": [
+    "gumroad-extra"
+   ],
+   "createdAt": 1797413294266,
+   "updatedAt": 1797413294266
+  }
+ ]
+}
