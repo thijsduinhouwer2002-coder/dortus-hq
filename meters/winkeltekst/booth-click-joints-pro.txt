@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-16 04:04 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-16 17:39 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【Blenderアドオン】Click Joints Pro｜VRoid・VRChatアバターを3Dプリントの可動フィギュアに（球体関節・ヒンジ） - Dortus - BOOTH
@@ -79,7 +79,7 @@ A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注
 ・キャラクター自体をプリント・販売する権利は別に必要です。購入したアバターは、その利用規約を確認してください。
 ・「Click Joints」と「Dortus」の名前は当社のものです。当社の名前でアドオンのコピーを販売しないでください。
 更新情報｜Update History｜업데이트 내역
-最新：Version 1.2.29（2026年12月15日）
+最新：Version 1.2.30（2026年12月16日）
 ・1.2.27：約17 mの大きさで読み込まれるFBXキャラクターも、正しい大きさ（175 mm）に変換されます。
 ・1.2.26：シーンに同じアバターが2体あっても、スカートが消えなくなりました。
 ・1.2.25：スカートなどの薄い服に少し厚みが付き、パーツに残ります（「Thin clothing」で外すこともできます）。
@@ -89,6 +89,10 @@ A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注
 気に入っていただけたら、♡（スキ）を押していただけると励みになります。
 Dortus
 FANBOX開設中
+3Dツール・システム
+Click Bind｜「自動のウェイトで」が失敗するキャラをリグにバインド【Blenderアドオン】
+Dortus
+¥ 1,500
 3Dモデル（その他）
 【無料・CC0】VRoidサンプルアバター 可動フィギュア STL（10パーツ・9関節・30cm）
 Dortus

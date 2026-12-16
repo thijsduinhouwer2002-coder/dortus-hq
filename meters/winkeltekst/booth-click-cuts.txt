@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-16 04:04 NL, https://booth.pm/ja/items/9304014
+# GEZIEN met curl 2026-12-16 17:39 NL, https://booth.pm/ja/items/9304014
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Cuts｜3Dプリント用にモデルをベッドに収まるパーツへ分割【Blenderアドオン】 - Dortus - BOOTH
@@ -62,6 +62,10 @@ Version 1.1.21。GPL-3.0-or-later。Made by Dortus.
 Version 1.1.19
 Dortus
 FANBOX開設中
+3Dツール・システム
+Click Bind｜「自動のウェイトで」が失敗するキャラをリグにバインド【Blenderアドオン】
+Dortus
+¥ 1,500
 3Dモデル（その他）
 【無料・CC0】VRoidサンプルアバター 可動フィギュア STL（10パーツ・9関節・30cm）
 Dortus

@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-16 04:04 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2026-12-16 17:39 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
@@ -41,7 +41,7 @@ Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issu
 GPL-3.0-or-later. Made by Dortus.
 More information
 Updated
-11 hours ago
+1 day ago
 Published
 12 days ago
 Status
@@ -57,6 +57,6 @@ AI Assisted , Code , Text
 Download
 Download click_joints_direct-0.1.14.zip 72 kB
 Development log
-Send us your character, we'll show you Pro on it 4 days ago
+Send us your character, we'll show you Pro on it 5 days ago
 Click Joints 0.1.9: sample character, whole-character watertight 5 days ago
 (hier afgeknipt bij 'Comments': daarna reacties of reviews)
