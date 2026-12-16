@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-undo-20261216T141314",
+   "namespace": "dortus",
+   "value": "Click Bind v0.2: losse delen per object scheiden na lassen van gelijke punten; botten aan een deel via 60% binnen; stuurbotten (IK) en losse botten uitsluiten; mantel zonder bot aan gezamenlijk ouderbot; Auto alleen als arm en romp in verschillende delen zitten, anders wordt VRoid slechter. KayKit 9 van 9 fout naar goed, VRoid gelijk.",
+   "tags": [
+    "bind-undo"
+   ],
+   "createdAt": 1797430394524,
+   "updatedAt": 1797430394524
+  }
+ ]
+}

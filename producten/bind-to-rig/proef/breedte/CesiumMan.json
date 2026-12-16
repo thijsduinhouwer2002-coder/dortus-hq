@@ -1,0 +1,95 @@
+{
+ "model": "CesiumMan",
+ "blender": "5.3.0",
+ "arm_l": [],
+ "been_r": [
+  "leg_joint_R_1",
+  "leg_joint_L_2"
+ ],
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 1,
+ "punten": 3273,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0158
+ },
+ "v01": {
+  "afwijking_gem": 0.0007,
+  "afwijking_p95": 0.0037,
+  "afwijking_max": 0.0495,
+  "rek_max": 0.0384,
+  "slechtst": {
+   "object": "Cesium_Man",
+   "punt": 195,
+   "afwijking": 0.05,
+   "botten": [
+    [
+     "leg_joint_L_2",
+     0.76
+    ],
+    [
+     "leg_joint_L_1",
+     0.24
+    ]
+   ]
+  },
+  "tijd_s": 1.0,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0007,
+  "afwijking_p95": 0.0037,
+  "afwijking_max": 0.0495,
+  "rek_max": 0.0384,
+  "slechtst": {
+   "object": "Cesium_Man",
+   "punt": 195,
+   "afwijking": 0.05,
+   "botten": [
+    [
+     "leg_joint_L_2",
+     0.76
+    ],
+    [
+     "leg_joint_L_1",
+     0.24
+    ]
+   ]
+  },
+  "tijd_s": 1.02,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 3068,
+   "indeling": [
+    [
+     "Skeleton_neck_joint_1",
+     "Skeleton_neck_joint_2",
+     "Skeleton_torso_joint_1",
+     "Skeleton_torso_joint_2",
+     "leg_joint_L_2",
+     "leg_joint_L_3"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0248,
+  "pose_fout": null
+ }
+}

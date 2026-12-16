@@ -29,6 +29,16 @@ def melding(r, n_meshes, fijn_aan=True):
     if zonder:
         regels.append("No weight: " + ", ".join(zonder[:4]) + (" ..." if len(zonder) > 4 else ""))
     waarschuwing = bool(r["lege_punten"])
+    if r.get("delen") == "on":
+        regels.append("Separate parts: kept on their own bones")
+    if r.get("delen_fout"):
+        regels.append("Separate parts: skipped, weights come from the shared skin (" + r["delen_fout"][:80] + ")")
+        waarschuwing = True
+    for w in r.get("pose_waarschuwingen") or []:
+        regels.append("Pose check: " + w)
+        waarschuwing = True
+    if r.get("pose_waarschuwingen"):
+        regels.append("Ctrl+Z puts the old weights back")
     if not fijn_aan:
         regels.append("Hands: fine skin turned off")
     elif not r["handen"]:
@@ -40,6 +50,12 @@ def melding(r, n_meshes, fijn_aan=True):
     return regels, waarschuwing
 
 
+DELEN_UITLEG = "A separate part (arm, helmet, tunic) only gets weight from the bones inside it, plus a narrow blend at its joints"
+DELEN_KEUZES = [("AUTO", "Auto", "On when the arms are separate parts from the body (modular and low-poly characters)"),
+                ("ON", "On", "Always keep separate parts on their own bones"),
+                ("OFF", "Off", "Weights straight from the shared skin, as in version 0.1")]
+
+
 class CLICKBIND_OT_bind(bpy.types.Operator):
     """Heat weighting on a clean voxel copy of all selected meshes, transferred back. Works where Ctrl+P fails"""
     bl_idname = "object.click_bind"
@@ -49,6 +65,7 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
     smooth: bpy.props.IntProperty(name="Smooth", description="Smoothing passes on the weights", default=3, min=0, max=20)
     fine_hands: bpy.props.BoolProperty(name="Fine hands", description="Separate finer skin around each hand, so fingers bend on their own", default=True)
     keep_apart: bpy.props.BoolProperty(name="Keep left and right apart", description="Vertices clearly left of the middle get no weight from right-side bones, and the other way round (stops one leg pulling the other)", default=True)
+    protect_parts: bpy.props.EnumProperty(name="Separate parts", description=DELEN_UITLEG, items=DELEN_KEUZES, default="AUTO")
 
     @classmethod
     def poll(cls, context):
@@ -62,7 +79,8 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
             self.report({"ERROR"}, "Click Bind: nothing changed. " + "; ".join(p))
             return {"CANCELLED"}
         try:
-            r = kern.bind(meshes, arm, glad_keer=self.smooth, handen_fijn=self.fine_hands, los_houden=self.keep_apart)
+            r = kern.bind(meshes, arm, glad_keer=self.smooth, handen_fijn=self.fine_hands, los_houden=self.keep_apart,
+                          delen=self.protect_parts)
         except Exception as e:  # noqa: BLE001  laat de gebruiker zien wat er misging, niets half achterlaten
             self.report({"ERROR"}, f"Click Bind failed: {e}")
             return {"CANCELLED"}
@@ -85,9 +103,13 @@ class CLICKBIND_PT_panel(bpy.types.Panel):
         arm, meshes = _armature(context), _meshes(context)
         col.label(text=f"Rig: {arm.name}" if arm else "Rig: select one armature", icon="ARMATURE_DATA")
         col.label(text=f"Meshes: {len(meshes)} selected", icon="MESH_DATA")
+        rij = col.row(align=True)
+        rij.label(text="Separate parts")
+        rij.prop(context.window_manager, "click_bind_parts", text="")
         col.separator()
         op = col.operator(CLICKBIND_OT_bind.bl_idname, text="Bind to rig", icon="BONE_DATA")
         op.smooth, op.fine_hands, op.keep_apart = 3, True, True
+        op.protect_parts = context.window_manager.click_bind_parts
         laatste = context.window_manager.get("click_bind_last")
         if laatste:
             box = col.box()
@@ -105,10 +127,13 @@ KLASSEN = (CLICKBIND_OT_bind, CLICKBIND_PT_panel)
 def register():
     for k in KLASSEN:
         bpy.utils.register_class(k)
+    bpy.types.WindowManager.click_bind_parts = bpy.props.EnumProperty(
+        name="Separate parts", description=DELEN_UITLEG, items=DELEN_KEUZES, default="AUTO")
     bpy.types.VIEW3D_MT_object_parent.append(_menu)
 
 
 def unregister():
+    del bpy.types.WindowManager.click_bind_parts
     bpy.types.VIEW3D_MT_object_parent.remove(_menu)
     for k in reversed(KLASSEN):
         bpy.utils.unregister_class(k)

@@ -10,7 +10,10 @@ Werkwijze:
      proef, standaard uit (strikt.py): punten met gewicht van botten die je vanaf het punt niet kunt zien
      opnieuw invullen vanuit hun buren (idee uit Robust Skin Weights Transfer, Abdrashitov 2023);
   5. links blijft links: een punt duidelijk links van het midden krijgt geen gewicht van rechtse botten;
-  6. hooguit 4 botten per punt, normaliseren, parent en Armature-modifier erop.
+  6. losse delen (delen.py, v0.2): bij een figuur uit losse harde delen (armen los van de romp) krijgt elk deel
+     alleen gewicht van de botten die erin liggen, met een smalle overgang bij de gewrichten;
+  7. hooguit 4 botten per punt, normaliseren, posecontrole (posecontrole.py: arm omhoog, knie gebogen, waarschuwen
+     als een rand ver uitrekt), parent en Armature-modifier erop.
 """
 import time
 
@@ -23,6 +26,8 @@ from mathutils.interpolate import poly_3d_calc
 
 from . import controle
 from .huid import _huid, _randen, _wereld_bmesh, stukken, voxelmaat  # noqa: F401  (stukken ook voor strikt)
+from . import delen as _delen
+from . import posecontrole as _pose
 from . import strikt as _strikt
 from .botten import _hand_bol, _kanten, _vervormend, handen  # noqa: F401  (ook gebruikt door proef/meet.py)
 
@@ -181,7 +186,10 @@ def bind(objs, arm, **opties):
         raise
 
 
-def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=True, strikt=False):
+MIN_DELEN = 3          # AUTO: losse delen beschermen als de armen los van de romp zijn en minstens zoveel delen eigen botten hebben
+
+
+def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=True, strikt=False, delen="AUTO"):
     objs = [o for o in objs if len(o.data.vertices)]
     t0 = time.perf_counter()
     if bpy.context.mode != "OBJECT":
@@ -291,9 +299,32 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
                 # alleen als er iets overblijft
                 houd = Wn.sum(axis=1) > 1e-6
                 Wo[houd] = Wn[houd]
-        Wo = beperk(Wo)
-        gebruikt |= Wo.max(axis=0) > 1e-4
         klaar.append((obj, Wo))
+
+    # 6b. losse delen: alleen de eigen botten (delen.py)
+    r["delen"] = "off"
+    hoogte = float(np.ptp(np.array([(o.matrix_world @ Vector(c)).z for o in objs for c in o.bound_box])))  # zoals Codex
+    if delen != "OFF":
+        try:
+            Ws, rd = _delen.bescherm([o for o, _ in klaar], arm, botten, [W for _, W in klaar], hoogte,
+                                     auto=delen == "AUTO")
+            r["delen_info"] = rd
+            if delen == "ON" or (rd["modulair"] and rd["delen_met_botten"] >= MIN_DELEN):
+                klaar = [(o, W) for (o, _), W in zip(klaar, Ws)]
+                r["delen"] = "on"
+        except Exception as e:  # nooit een binding breken die zonder deze stap wel lukt: dan de gewone huid
+            r["delen_fout"] = f"{type(e).__name__}: {e}"
+    klaar = [(o, beperk(W)) for o, W in klaar]
+
+    # 6c. posecontrole: arm omhoog, knie gebogen, op de nieuwe gewichten (posecontrole.py), niets in de scène
+    try:
+        r["pose_waarschuwingen"], r["pose_rek"] = _pose.controle([o for o, _ in klaar], [W for _, W in klaar],
+                                                                 arm, botten, hoogte)
+    except Exception as e:  # noqa: BLE001  een controle mag het binden nooit tegenhouden
+        r["pose_waarschuwingen"], r["pose_rek"] = [], None
+        r["pose_fout"] = str(e)
+    for _o, Wo in klaar:
+        gebruikt |= Wo.max(axis=0) > 1e-4
     for obj, Wo in klaar:
         _schrijf(obj, botten, Wo)
         mwc = obj.matrix_world.copy()

@@ -1,9 +1,52 @@
-# Click Bind v0.1 (map bind-to-rig, 15 dec 2026)
+# Click Bind v0.2 (map bind-to-rig, v0.1 15 dec, v0.2 16 dec 2026)
 
 Eerste versie die als gratis extensie kan, nog niet uitgebracht en niets naar buiten. Naam van de hoofdchat: Click Bind (familie van Click Joints en Click Cuts). Tagline: "Fixes Bone Heat Weighting: failed to find solution". Achtergrond: kans 1 in `organisatie/onderzoek-2026-12-16/volgend-product.md` (de foutmelding heeft één Stack Exchange-vraag met 320.007 weergaven, DERDEN: https://blender.stackexchange.com/questions/15964, geteld 15 dec).
 
+## Nieuw in v0.2 (16 dec): losse delen en posecontrole
+**Losse delen beschermen** (`click_bind/delen.py`, optie "Separate parts", standaard Auto). Een figuur uit losse harde delen (KayKit: losse armen naast een tuniek, losse benen, hoofd, riem) kreeg in v0.1 gewicht dwars over de delen heen: de hand trok bij het hoofd uit, de tuniek boog mee met de knie. Nu:
+- Gaat er in deze stap iets mis, dan valt Click Bind terug op de gewone huid met een WARNING ("Separate parts: skipped ..."); de binding zelf lukt dan gewoon.
+- Delen per object na het samenvoegen van punten op dezelfde plek (UV-naden en harde randen maken anders honderden eilandjes).
+- Elk bot hoort bij het deel waar minstens 60% van het bot binnen ligt. Stuurbotten (IK, ctrl, pole, target, mch, ook `handIK.l`) en botten ver van hun ouder tellen niet mee.
+- Een deel krijgt alleen gewicht van zijn eigen botten, plus een smalle overgang (35% van de botlengte, aflopend) bij het gewricht waar het vastzit.
+- Een deel zonder bot (vinger, riem, gesp) volgt het deel in hetzelfde object waar de meeste punten tegenaan liggen. Een los object zonder bot (mantel, cape) volgt alleen het gezamenlijke ouderbot van alles wat het raakt (de romp), niet de arm.
+- Auto zet dit alleen aan als een arm in een ander deel zit dan de romp waar hij aan hangt, en er minstens 3 delen met botten zijn. Een doorlopende huid (VRoid, CesiumMan, RiggedFigure) blijft dus precies als v0.1: dezelfde gewichten, gemeten hieronder.
+
+**Posecontrole** (`click_bind/posecontrole.py`). Na het binden rekent Click Bind, zonder iets in de scène te veranderen, elke arm 65 graden omhoog, elk bovenbeen 40 graden naar voren en elke knie 80 graden terug. Rekt een rand meer dan 10% van de modelhoogte uit, dan een WARNING in de melding: "Pose check: check the area around hand.l when the left arm is raised (stretches 15% of the height)", plus "Ctrl+Z puts the old weights back". Beweegt er niets bij een knie of arm: "nothing moves when ...". Armen en benen worden uit de vorm van de rig gezocht, niet uit de namen.
+- Drempel 10%: bij Codex gaven de eigen gewichten van de makers 0,7 tot 1,8% en de foute bindingen 11 tot 17% (GEZIEN, `organisatie/codex/click-bind/breedtetest.md`).
+- Getest (GEZIEN, 16 dec): met Separate parts op Off (dus de gewichten van v0.1) waarschuwt hij bij alle 9 KayKit-figuren, telkens bij beide handen (11 tot 16%, `proef/breedte/zonder-delen/*.json`); met v0.2 bij geen enkel model in de tabel. Bij RobotExpressive meldt hij terecht "nothing moves when the left knee bends: bones UpperLeg.L and below have no weight". Bij VRoid D, E en F waarschuwt hij niet (5,6 tot 8,5%), ook al scheurt de schoen van het gebogen been: hij vangt dus niet alles.
+- CesiumMan: zijn romp wordt voor een arm aangezien (rig met een andere opbouw); daar test hij de verkeerde ketting. Geen waarschuwing, geen schade.
+
+### Breedtetest v0.1 tegen v0.2 (GEZIEN, Blender 5.3.0 in de achtergrond, 16 dec)
+Zelfde opzet als Codex: modellen met de bron-URL uit `organisatie/codex/click-bind/breedtetest.md` met curl opgehaald (CC0 of CC-BY, staan niet in de repo), eigen gewichten weg, binden, dan linkerarm 65 graden omhoog, rechterbovenbeen 40 graden naar voren en knie 80 graden terug. Links de gewichten van de maker, midden v0.1, rechts v0.2, in dezelfde pose. Afwijking = hoe ver een punt van de pose met de eigen gewichten ligt, rek = langste uitgerekte rand, beide als deel van de modelhoogte. Draaien: `bash proef/breedte.sh <modellen> <uit> <map met click_bind_v01> delen=AUTO`, dan `python proef/breedte_tabel.py <uit> <jpgmap>`. Beelden en cijfers per model in `proef/breedte/`. Goed/matig/fout zoals bij Codex (goed: bruikbaar in deze pose; matig: plaatselijk schilderwerk; fout: stilstand of ernstige vervorming), zelf beoordeeld op de beelden.
+
+| Model (bron) | punten | v0.1 afwijking gem. / max, rek | v0.1 | v0.2 afwijking gem. / max, rek | v0.2 | delen |
+|---|---:|---|---|---|---|---|
+| [VRoid D](proef/breedte/D.jpg) (CC0) | 25.152 | 0,1% / 7,0%, 5,6% | matig | 0,1% / 7,0%, 5,6% | matig | uit |
+| [VRoid E](proef/breedte/E.jpg) (CC0) | 18.743 | 0,1% / 10,1%, 7,3% | matig | 0,1% / 10,1%, 7,3% | matig | uit |
+| [VRoid F](proef/breedte/F.jpg) (CC0) | 19.086 | 0,2% / 11,8%, 7,6% | matig | 0,2% / 11,8%, 7,6% | matig | uit |
+| [Knight](proef/breedte/Knight.jpg) (KayKit, CC0) | 3.716 | 1,2% / 25,2%, 14,6% | fout | 0,0% / 1,3%, 0,9% | goed | aan |
+| [Mage](proef/breedte/Mage.jpg) (KayKit, CC0) | 3.348 | 1,9% / 25,0%, 13,0% | fout | 0,0% / 1,8%, 1,1% | goed | aan |
+| [Rogue](proef/breedte/Rogue.jpg) (KayKit, CC0) | 3.511 | 1,8% / 26,9%, 15,8% | fout | 0,0% / 0,9%, 1,1% | goed | aan |
+| [Barbarian, FBX](proef/breedte/Barbarian.jpg) (KayKit, CC0) | 2.095 | 1,5% / 26,5%, 13,1% | fout | 0,1% / 1,3%, 0,9% | goed | aan |
+| [Skeleton Mage](proef/breedte/Skeleton_Mage.jpg) (KayKit, CC0) | 3.716 | 1,5% / 32,5%, 11,3% | fout | 0,0% / 4,4%, 0,4% | goed | aan |
+| [Skeleton Warrior](proef/breedte/Skeleton_Warrior.jpg) (KayKit, CC0) | 5.048 | 1,4% / 27,7%, 16,4% | fout | 0,1% / 3,4%, 0,2% | goed | aan |
+| [Cesium Man](proef/breedte/CesiumMan.jpg) (Khronos, CC-BY 4.0) | 3.273 | 0,1% / 5,0%, 3,8% | goed | 0,1% / 5,0%, 3,8% | goed | uit |
+| [Rigged Figure](proef/breedte/RiggedFigure.jpg) (Khronos, CC-BY 4.0) | 370 | 0,3% / 2,8%, 3,8% | goed | 0,3% / 2,8%, 3,8% | goed | uit |
+| *extra, niet bij Codex:* | | | | | | |
+| [Rogue Hooded](proef/breedte/Rogue_Hooded.jpg) (KayKit, CC0) | 3.196 | 1,7% / 26,6%, 15,4% | fout | 0,1% / 1,9%, 0,9% | goed | aan |
+| [Skeleton Minion](proef/breedte/Skeleton_Minion.jpg) (KayKit, CC0) | 4.858 | 1,3% / 32,5%, 11,3% | fout | 0,1% / 4,4%, 0,7% | goed | aan |
+| [Skeleton Rogue](proef/breedte/Skeleton_Rogue.jpg) (KayKit, CC0) | 4.811 | 1,4% / 27,7%, 16,4% | fout | 0,1% / 3,4%, 0,5% | goed | aan |
+
+- Van de 11 modellen van Codex zonder de scans: v0.1 2 goed, 3 matig, 6 fout; v0.2 8 goed, 3 matig, 0 fout. Met de drie extra KayKit-figuren: 11 goed, 3 matig, 0 fout van 14.
+- VRoid D, E, F: v0.2 is gelijk aan v0.1 (Auto zet de bescherming daar niet aan), niet slechter. Met de bescherming geforceerd aan werd VRoid wel slechter (gemiddelde afwijking 0,1 naar 2,4% bij E): de rok mocht dan alleen nog rokbotten volgen. Daarom staat On niet standaard aan.
+- F is hier de VRM van VRoid (als glb), niet de eigen FBX-export van Codex. De twee scans (Kneeling Winged Monster, Figure of a Dancer) zijn overgeslagen: een scan van een beeld is geen doel van Click Bind.
+- RobotExpressive (Quaternius, CC0) is ook gedraaid, maar de proef nam alleen de twee handen mee (de rest hangt zonder Armature-modifier aan botten), dus geen bruikbaar beeld of cijfer.
+- "Goed" geldt voor deze ene pose. Andere poses, Mixamo-, Meshy- en Tripo-modellen zijn niet getest.
+- Ons eigen rommelig figuur (`proef/meet.py rommelig-a`): lijfpunten met armgewicht 62 bij v0.1, 0 bij v0.2 (de jas zit in hetzelfde object en volgt nu de romp). De zijregel (been-naar-been 0) en 0 lege punten blijven.
+- Ook na v0.2 opnieuw gedraaid en goed (GEZIEN, 16 dec): `codex.py` 13 van 13 in 5.3.0 en 4.2.23 LTS, `paneel.py` met `dist/click_bind-0.2.0.zip` CB_PANEEL_OK in beide versies (melding nu met "Separate parts: kept on their own bones"), `fouten.py` CB_FOUTEN_OK, `undo.py` met venster 16 van 16 in 5.3.0 en 4.2.23 LTS (Ctrl+Z geeft ook na v0.2 exact de toestand van voor).
+
 ## Wat het doet
-Selecteer de mesh of meshes en de armature, dan **N-balk > tab Click Bind > Bind to rig** (of Object > Parent > Click Bind: bind to rig). Opties in het paneel van de laatste actie: Smooth (3), Fine hands (aan), Keep left and right apart (aan).
+Selecteer de mesh of meshes en de armature, dan **N-balk > tab Click Bind > Bind to rig** (of Object > Parent > Click Bind: bind to rig). Opties in het paneel van de laatste actie: Smooth (3), Fine hands (aan), Keep left and right apart (aan), Separate parts (Auto, On, Off; ook als keuze in de N-balk boven de knop).
 0. **Controle vooraf** (`controle.py`), daarna pas iets veranderen. Geweigerd met de melding "Click Bind: nothing changed. ...": geen bot met Deform aan, geen mesh met punten, meshdata gedeeld met een ander object (ook als dat andere object niet geselecteerd is), vergrendelde vertex groups met de naam van een bot, een Mirror-modifier op de mesh (Click Bind rekent op de mesh zonder modifiers; Mirror wordt niet toegepast).
 1. Alle meshes samen door een voxel-remesh tot één gesloten huid. Losse stukken blijven alleen als er een bot in zit en ze niet binnen een groter stuk liggen (ogen en mondholte weg; een los hoofd blijft, v0 gooide dat weg).
 2. Blender's eigen heat weighting op die huid, daarna 3 keer gladstrijken.
@@ -15,7 +58,7 @@ Selecteer de mesh of meshes en de armature, dan **N-balk > tab Click Bind > Bind
 8. Gaat het tijdens het rekenen toch mis: melding "Click Bind failed: ...", en alleen de hulpobjecten en hulpmeshes die deze aanroep zelf maakte verdwijnen (op identiteit, niet op naam). Een fout tijdens het schrijven naar het tweede van twee modellen is niet getest (Codex A8).
 9. Botkeuze: alle botten met Deform aan. Besturingsbotten met Deform aan kunnen dus ook huidgewicht krijgen (Codex zag dat bij een geïmporteerd model); "0 punten zonder gewicht" zegt niets over hoe goed de gewichten zijn.
 
-Bestanden: `click_bind/` (de extensie: `__init__.py` paneel en operator, `kern.py` rekenkern, `botten.py`, `strikt.py` een proef die standaard uit staat, `blender_manifest.toml`), `dist/click_bind-0.1.0.zip` (gebouwd met `blender --command extension build`), `bind_to_rig.py` (prototype v0, alleen ter vergelijking), `proef/meet.py` (testset), `proef/paneel.py` (extensietest), `proef/fouten.py` (randgevallen), `proef/codex.py` (de blokproef en handproef van Codex, `codex-voor.txt` en `codex-na.txt`), `proef/tabel.py`, keuring in `keuring/`. De extensie is gesplitst: `controle.py` (vooraf), `huid.py`, `botten.py`, `kern.py` (314 regels), `strikt.py`, `__init__.py`.
+Bestanden: `click_bind/` (de extensie: `__init__.py` paneel en operator, `kern.py` rekenkern, `delen.py` losse delen (v0.2), `posecontrole.py` (v0.2), `botten.py`, `strikt.py` een proef die standaard uit staat, `blender_manifest.toml`), `dist/click_bind-0.2.0.zip` en `dist/click_bind-0.1.0.zip` (gebouwd met `blender --command extension build`), `bind_to_rig.py` (prototype v0, alleen ter vergelijking), `proef/meet.py` (testset), `proef/paneel.py` (extensietest), `proef/fouten.py` (randgevallen), `proef/codex.py` (de blokproef en handproef van Codex, `codex-voor.txt` en `codex-na.txt`), `proef/tabel.py`, `proef/breedte.py`, `breedte.sh` en `breedte_tabel.py` (breedtetest v0.1 tegen v0.2), keuring in `keuring/`. De extensie is gesplitst: `controle.py` (vooraf), `huid.py`, `botten.py`, `kern.py` (348 regels), `strikt.py`, `__init__.py`.
 
 Afgekeken (curl): Voxel Heat Diffuse Skinning (mesh-online.net/voxel.html: voxel-"standbeeld" plus Blender's eigen heat voor vingers en tenen), Surface Heat Diffuse Skinning op GitHub (zelfde maker, MIT: opties resolutie, invloed-botten, falloff), Robust Skin Weights Transfer (Abdrashitov 2023: zeker overzetten, onzeker invullen vanuit buren; als proef in `strikt.py`).
 
@@ -57,7 +100,7 @@ Zelfde rig, eigen gewichten van het model eerst weg. "Lekken" = punten met meer 
 - **Ongedaan maken, opnieuw en F9: getest met venster (16 dec), 16 van 16 goed in Blender 5.3.0 en 4.2.23 LTS** (`proef/undo.py`, uitslag en screenshots in `proef/undo/`). VRoid AvatarSample_D zonder eigen gewichten (Ctrl+P faalt daarop): binden, Ctrl+Z geeft exact de toestand van voor (groepen, modifiers, parent, matrices, gewichten, geen hulpobjecten of meshes over of weg), Ctrl+Shift+Z geeft exact de binding terug. F9 (laatste stap bijstellen, `ed.undo_redo` net als het redo-paneel): Smooth 0 en Fine hands uit geeft één binding met andere gewichten, terug naar de standaard geeft precies dezelfde gewichten als de eerste keer, Ctrl+Z daarna geeft de toestand van voor. Geweigerd binden (gedeelde mesh) en een fout halverwege: niets veranderd, geen undo-stap, Ctrl+Z draait alleen de stap van de gebruiker ervoor terug. Het rommelig figuur: binden, undo, redo goed. De oude meting op een lege scène kwam door de proef: een operator die je vanuit Python aanroept maakt in Blender geen undo-stap tenzij je `undo=True` meegeeft (ook een lege proefoperator niet, gezien met `print_undo_steps`); een klik op de knop doet dat wel. Click Bind zelf hoefde niet te veranderen.
 
 ## Wat nog niet werkt
-- **Arm tegen lijf**: been-naar-been is opgelost (zijregel), arm-naar-lijf niet: eigen figuur 62 lijfpunten met armgewicht (Ctrl+P 0), VRoid 655 en 691 lekkende punten. De proef "strikt" (zicht-regel plus invullen) gaf 58 op het eigen figuur maar scheurde VRoid, dus staat uit.
+- **Arm tegen lijf** bij een doorlopende huid: been-naar-been is opgelost (zijregel); bij losse delen lost v0.2 het op (eigen figuur 62 naar 0), bij een doorlopende huid niet: eigen figuur 62 lijfpunten met armgewicht (Ctrl+P 0), VRoid 655 en 691 lekkende punten. De proef "strikt" (zicht-regel plus invullen) gaf 58 op het eigen figuur maar scheurde VRoid, dus staat uit.
 - **Kleding tussen arm en lijf** (open jas): waaiert mee met de arm, net als bij v0.
 - **Schoenen** van een sterk gebogen been scheuren nog (VRoid); onderbeen van het eigen figuur draait tot een lint.
 - Handen alleen bij een rig met vingerketens. Een synthetische rig met 90 graden draaiing werkt (codex.py); een echte Mixamo-FBX is niet getest.

@@ -1,0 +1,138 @@
+{
+ "model": "F",
+ "blender": "5.3.0",
+ "arm_l": [
+  "J_Bip_R_UpperArm",
+  "J_Bip_R_LowerArm"
+ ],
+ "been_r": [
+  "J_Bip_L_UpperLeg",
+  "J_Bip_L_LowerLeg"
+ ],
+ "voor": [
+  -0.01,
+  1.0,
+  0.0
+ ],
+ "meshes": 3,
+ "punten": 19086,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0334
+ },
+ "v01": {
+  "afwijking_gem": 0.0017,
+  "afwijking_p95": 0.0118,
+  "afwijking_max": 0.1179,
+  "rek_max": 0.0764,
+  "slechtst": {
+   "object": "Body",
+   "punt": 6548,
+   "afwijking": 0.118,
+   "botten": [
+    [
+     "Position",
+     0.69
+    ],
+    [
+     "J_Bip_L_Foot",
+     0.18
+    ],
+    [
+     "J_Bip_L_ToeBase",
+     0.1
+    ]
+   ]
+  },
+  "tijd_s": 6.41,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0017,
+  "afwijking_p95": 0.0118,
+  "afwijking_max": 0.1179,
+  "rek_max": 0.0764,
+  "slechtst": {
+   "object": "Body",
+   "punt": 6548,
+   "afwijking": 0.118,
+   "botten": [
+    [
+     "Position",
+     0.69
+    ],
+    [
+     "J_Bip_L_Foot",
+     0.18
+    ],
+    [
+     "J_Bip_L_ToeBase",
+     0.1
+    ]
+   ]
+  },
+  "tijd_s": 8.17,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": {
+   "delen": 79,
+   "delen_met_botten": 8,
+   "modulair": false,
+   "delen_aangesloten": 71,
+   "punten_beperkt": 19032,
+   "indeling": [
+    [
+     "J_Bip_C_Chest",
+     "J_Bip_C_Head",
+     "J_Bip_C_Hips",
+     "J_Bip_C_Neck",
+     "J_Bip_C_Spine",
+     "J_Bip_C_UpperChest"
+    ],
+    [
+     "J_Sec_L_SkirtBack1",
+     "J_Sec_L_SkirtBack2",
+     "J_Sec_L_SkirtFront1",
+     "J_Sec_L_SkirtFront2",
+     "J_Sec_L_SkirtSide1",
+     "J_Sec_L_SkirtSide2"
+    ],
+    [
+     "HairJoint-222813cf-ea26-4f48-a337-9211c9ecb861",
+     "HairJoint-4e1fbe13-d23e-44fc-bd71-a8b900607724",
+     "HairJoint-6321c55f-f5c2-4e8b-b556-774a1f8d2bd9",
+     "HairJoint-97f1861b-4225-48a8-82a7-83298efe6d1d",
+     "J_Adj_L_FaceEyeSet",
+     "J_Adj_R_FaceEyeSet"
+    ],
+    [
+     "HairJoint-245c78de-5156-428a-a204-d0d365e05ba6"
+    ],
+    [
+     "HairJoint-228d3cb8-acdc-423e-ba0b-348633783c8d"
+    ],
+    [
+     "HairJoint-624404ef-6900-4636-a7e8-8f21a085e1a1"
+    ],
+    [
+     "HairJoint-f5673e45-468b-4385-9e7f-884dd40a42d9"
+    ],
+    [
+     "HairJoint-9afbe9a6-9679-4e3e-93eb-7fbac488fb0b",
+     "HairJoint-b2ad7ba8-6449-4705-8265-acf10ff1e0b6"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0764,
+  "pose_fout": null
+ }
+}
