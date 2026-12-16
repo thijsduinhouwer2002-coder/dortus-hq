@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261216T201351",
+   "namespace": "dortus",
+   "value": "printkit-d.yml schrijft in een release en staat niet op TOEGESTAAN: opnieuw draaien gaat alleen via een push op de workflow zelf (on push paths) of workflow_dispatch door de hoofdchat; de notes in die workflow noemen nog 56 en 20 graden. Open randen tellen kan zonder Blender met numpy unique op float32-punten.",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797452031295,
+   "updatedAt": 1797452031295
+  }
+ ]
+}
