@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 21:28 NL organisatie/codex/droombeelden/beelddag/ GEZIEN pro ronde 1, drie omslagen van 1280 × 720, Blender-renders. Blindtest aangevraagd tegen live, Cleave en een derde beeld. Geen plaatsing.
+
 KLAAR 16-12-2026 20:57 NL organisatie/codex/droombeelden/winkelproef.html GEZIEN [Winkelproef](droombeelden/README.md) met beide clips en schuif getest in Chromium op 390 en 1350 px. Nog blind vergelijken en keuren. Geen winkel gewijzigd.
 
 KLAAR 16-12-2026 20:57 NL organisatie/codex/droombeelden/02-pose.mp4 GEZIEN [Poseclip](droombeelden/02-pose.mp4) en [vergelijkingsbeeld](droombeelden/03-poses.jpg). Alle 33 standen van Avatar F digitaal gecontroleerd, geen doorsnijdingen tussen onderdelen gevonden. Geen fysieke test. Heup beperkt tot 29°.
