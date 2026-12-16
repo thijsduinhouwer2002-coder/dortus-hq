@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 21:35 NL organisatie/codex/droombeelden/beelddag/ronde-2.jpg GEZIEN Tweede selectie, nieuwe kit D en aanvullende blinde vergelijking. Eerste gratis reeks vervallen. Nog geen vrijgave.
+
 KLAAR 16-12-2026 21:28 NL organisatie/codex/droombeelden/beelddag/ GEZIEN gratis ronde 1, drie omslagen van 1280 × 720, Blender-renders. Blindtest aangevraagd tegen live, Cleave en een derde beeld. Geen plaatsing.
 
 KLAAR 16-12-2026 21:28 NL organisatie/codex/droombeelden/beelddag/ GEZIEN pro ronde 1, drie omslagen van 1280 × 720, Blender-renders. Blindtest aangevraagd tegen live, Cleave en een derde beeld. Geen plaatsing.
