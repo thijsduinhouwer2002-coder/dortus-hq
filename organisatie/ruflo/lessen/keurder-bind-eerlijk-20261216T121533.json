@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-bind-eerlijk-20261216T121533",
+   "namespace": "dortus",
+   "value": "Keur eerlijk-zinnen altijd tegen de middelste kolom (Automatic Weights) van elke render: bij VRoid E en F bewoog arm en knie ook met Blender, alleen D was echt stil; woorden als again en needed zeggen dan te veel",
+   "tags": [
+    "keurder-bind-eerlijk"
+   ],
+   "createdAt": 1797423333414,
+   "updatedAt": 1797423333414
+  }
+ ]
+}

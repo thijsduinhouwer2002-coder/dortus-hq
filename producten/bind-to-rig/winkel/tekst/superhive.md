@@ -18,7 +18,7 @@ $14.99 (one-time)
 
 “Bone Heat Weighting: failed to find solution for one or more bones”
 
-Your character is modeled, the rig fits, and when you raise the arm bone, nothing moves. Click Bind is for characters that won't bind cleanly to an existing armature: a VRoid avatar with overlapping clothing, separate meshes, open edges. Select, press **Bind to rig**, and pose.
+Your character is modeled, the rig fits, and when you raise the arm bone, nothing moves. Click Bind is for characters that won't bind cleanly to an existing armature, like a VRoid avatar with layered clothing, overlapping surfaces and open edges. Select, press **Bind to rig**, and pose.
 
 ### Same character, same rig, different bind
 
@@ -41,7 +41,7 @@ Check the report for unused bones and unweighted vertices. Try a shoulder lift a
 ### FAQ
 
 **Will it work on my model?**
-We can't promise that for every character. In our tests every vertex got a weight on a VRoid avatar where Blender failed, and on ten more free characters (KayKit and an early VRoid sample); we have not checked their poses yet. We have not tested Mixamo, Meshy or Tripo models yet. You need a rig that already fits the character.
+It is made for anime-style characters like VRoid avatars. On three VRoid sample avatars where Blender's Automatic Weights failed and left thousands of vertices without weight, Click Bind weighted every vertex and the raised arm and bent knee followed the rig. Check skirts, shoes and shoulders; you may still need some weight painting. It is not made for low-poly characters built from separate rigid pieces, like KayKit kits: hands near the head stretch and coats bend at the knee. Scanned statues are not a fit either. We have not tested Mixamo, Meshy or Tripo characters. You need a rig that already fits the character.
 
 **Which Blender versions?**
 Blender 4.2 and newer. We tested it on 4.2 LTS, 4.3 and 5.3.

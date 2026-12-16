@@ -30,7 +30,7 @@ We imported VRoid AvatarSample_D in a T-pose with Blender's glTF importer (bone 
 
 Click Bind does not just run Ctrl+P again. It builds a temporary voxel surface from your selection, lets Blender's own heat weighting run on that, and transfers the weights back to your original meshes.
 
-Use Click Bind if your character has separate pieces, overlapping surfaces or open edges and Automatic Weights gives up. You need a skeleton that already lines up with the character. Click Bind does not build the rig for you.
+Use Click Bind on characters like VRoid avatars, with layered clothing, overlapping surfaces or open edges, when Automatic Weights gives up. It is not for low-poly characters built from separate rigid pieces. You need a skeleton that already lines up with the character. Click Bind does not build the rig for you.
 
 **Your first bind**
 
@@ -45,7 +45,7 @@ Already getting good results with Automatic Weights? Keep using it. On our clean
 **FAQ**
 
 *Will it work on my model?*
-We can't promise that for every character. In our tests every vertex got a weight on a VRoid avatar where Blender failed, and on ten more free characters (KayKit and an early VRoid sample); we have not checked their poses yet. We have not tested Mixamo, Meshy or Tripo models yet. If the result is not usable for your character, you get your money back (see below).
+It is made for anime-style characters like VRoid avatars. On three VRoid sample avatars where Blender's Automatic Weights failed and left thousands of vertices without weight, Click Bind weighted every vertex and the raised arm and bent knee followed the rig. Check skirts, shoes and shoulders; you may still need some weight painting. It is not made for low-poly characters built from separate rigid pieces, like KayKit kits: hands near the head stretch and coats bend at the knee. Scanned statues are not a fit either. We have not tested Mixamo, Meshy or Tripo characters. If the result is not usable for your character, you get your money back (see below).
 
 *Which Blender versions?*
 Blender 4.2 and newer. We tested it on 4.2 LTS, 4.3 and 5.3.

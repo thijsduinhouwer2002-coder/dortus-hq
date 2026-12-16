@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-tekst-20261216T121848",
+   "namespace": "dortus",
+   "value": "Nul lege punten is geen werkende pose; elke verkoopzin over modellen pas na een posetest met beeld, en woorden als again en needed toetsen tegen elk model",
+   "tags": [
+    "bind-tekst"
+   ],
+   "createdAt": 1797423528989,
+   "updatedAt": 1797423528989
+  }
+ ]
+}
