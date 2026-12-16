@@ -63,3 +63,18 @@ Akkoord: nee (drie kleine moet-punten; na die fixes is de tekst plaatsbaar)
 - Bij het VRoid-getal kort de import noemen ("imported as glTF") of het verslag linken (A8).
 - r3 en winkelbeelden r30 bijwerken: nakeuring is akkoord, weigeringen bestaan nu (A11).
 - Winkelbeelden: blinde test en Daan of Lotte voor opname 1 toevoegen (D5); opname 2 zonder knieknik (D3).
+
+## Nakeuring 16 dec 03:20, keurder
+Gekeurd: `winkel-gratis.md` en `winkelbeelden.md` na 7e4518ada1, manifest na 2dea6fa. Getoetst tegen `producten/bind-to-rig/LEESMIJ.md`, `click_bind/__init__.py`, `controle.py` en `proef/meet.py`.
+Akkoord: ja, na één woordwijziging hieronder (geen nieuwe keuring nodig)
+
+| # | Moet-punt of nieuwe claim | Uitkomst |
+|---|---|---|
+| 1 | Superhive optienaam | Opgelost: "Keep left and right apart", gelijk aan `__init__.py:60`. |
+| 2 | Tagline | Opgelost: tekst en `blender_manifest.toml:6` allebei "Bind to rig when Bone Heat Weighting fails to find a solution"; "Fixes" weg. |
+| 3 | "or a generated mesh" | Opgelost: weg; ook "kit character" is weg (kan-punt A7). |
+| 4 | Nieuw: zin over weigeringen vooraf (gedeelde meshdata, Mirror, vergrendelde groep van een deform-bot) in alle drie | Klopt met `controle.py:16-26`. |
+| 5 | Nieuw: Superhive-uitleg Smooth, Fine hands, voxel-huid, 4 botten per punt, menupad | Klopt met `__init__.py:55-60`, `huid.py:117`, LEESMIJ stap 1 tot 6. |
+| 6 | **Nieuw: Gumroad en Superhive "with the VRM/glTF importer (bone heuristic set to TEMPERANCE)"** | Onjuist genoemd: de proef gebruikte alleen Blender's glTF-import (`proef/meet.py:43`), niet de VRM-add-on; LEESMIJ noemt de gelijkenis met de VRM-add-on een GOK. Moet: "with Blender's glTF importer (bone heuristic set to TEMPERANCE)" in beide winkels. `winkelbeelden.md` r30 zegt het al goed. |
+
+Verder geen nieuwe claims die het product niet waarmaakt. Hoofdbeeld (opname 1) blijft voor plaatsing naar de blinde test en Daan of Lotte (D5).

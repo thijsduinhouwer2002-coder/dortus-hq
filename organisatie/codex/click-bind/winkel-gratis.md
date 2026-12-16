@@ -46,7 +46,7 @@ Click Bind | Free Blender add-on for failed automatic weights
 
 You raise the arm bone. The arm stays put.
 
-We imported VRoid AvatarSample_D in a T-pose with the VRM/glTF importer (bone heuristic set to TEMPERANCE), removed the original weights and tried the same rig twice. Blender’s Automatic Weights left all 25,152 vertices without weights. With Click Bind, every vertex got a weight and the arms followed the rig. The shoe still tore when we bent the leg.
+We imported VRoid AvatarSample_D in a T-pose with Blender's glTF importer (bone heuristic set to TEMPERANCE), removed the original weights and tried the same rig twice. Blender’s Automatic Weights left all 25,152 vertices without weights. With Click Bind, every vertex got a weight and the arms followed the rig. The shoe still tore when we bent the leg.
 
 **When to try it**
 
@@ -84,7 +84,7 @@ Click Bind is a free Blender add-on for characters that won’t bind cleanly to 
 
 ### Same character, same rig, different bind
 
-We imported VRoid AvatarSample_D in a T-pose with the VRM/glTF importer (bone heuristic set to TEMPERANCE) and removed the original weights. In our Blender 5.3.0 test, Automatic Weights left 25,152 vertices unweighted. Click Bind left none. The arms moved with the rig, but the shoe still tore when we bent the leg. A weight on every vertex doesn’t guarantee a good pose.
+We imported VRoid AvatarSample_D in a T-pose with Blender's glTF importer (bone heuristic set to TEMPERANCE) and removed the original weights. In our Blender 5.3.0 test, Automatic Weights left 25,152 vertices unweighted. Click Bind left none. The arms moved with the rig, but the shoe still tore when we bent the leg. A weight on every vertex doesn’t guarantee a good pose.
 
 ### How it works
 
