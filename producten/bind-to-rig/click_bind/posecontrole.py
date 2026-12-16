@@ -15,6 +15,7 @@ from .botten import _kanten
 
 REK = 0.10          # waarschuwen vanaf deze verlenging van een rand, als deel van de modelhoogte
 HOEK_ARM, HOEK_DIJ, HOEK_KNIE = 65, 40, 80
+HOEK_ELLEBOOG, HOEK_POLS = 90, 50
 
 
 def _hoofdketen(b, hoogte, mw):
@@ -110,6 +111,13 @@ def _plek(arm, botten, w):
     return botten[int(np.argmax(w))]
 
 
+def _hand(onderarm, botten):
+    """Het bot na de onderarm in de keten: het kind met de meeste nakomelingen (geen stuur- of slotbot)."""
+    from .hulp import HOUDER, STUUR
+    kids = [c for c in onderarm.children if c.name in botten and not STUUR.search(c.name) and not HOUDER.search(c.name)]
+    return max(kids, key=lambda c: len(c.children_recursive)) if kids else None
+
+
 def controle(objs, Ws, arm, botten, hoogte):
     """objs en Ws (N x B) zoals ze geschreven worden. Geeft (waarschuwingen, grootste rek)."""
     mw = arm.matrix_world
@@ -122,6 +130,14 @@ def controle(objs, Ws, arm, botten, hoogte):
         b = kt[0]
         proeven.append((f"the {zij(s)} arm is raised",
                         {b.name: _draai(mw @ b.head_local, mw @ b.tail_local, Vector((0, 0, 1)), HOEK_ARM)}, kt))
+        if len(kt) > 1:
+            el = kt[1]
+            proeven.append((f"the {zij(s)} elbow bends",
+                            {el.name: _draai(mw @ el.head_local, mw @ el.tail_local, voor, HOEK_ELLEBOOG)}, kt[1:]))
+            hand = _hand(el, botten)
+            if hand is not None:
+                proeven.append((f"the {zij(s)} wrist bends",
+                                {hand.name: _draai(mw @ hand.head_local, mw @ hand.tail_local, voor, HOEK_POLS)}, [hand]))
     for s, kt in led["been"]:
         dij = kt[0]
         eigen = {dij.name: _draai(mw @ dij.head_local, mw @ dij.tail_local, voor, HOEK_DIJ)}

@@ -27,6 +27,7 @@ from mathutils.interpolate import poly_3d_calc
 from . import controle
 from .huid import _huid, _randen, _wereld_bmesh, stukken, voxelmaat  # noqa: F401  (stukken ook voor strikt)
 from . import delen as _delen
+from . import hulp as _hulp
 from . import posecontrole as _pose
 from . import strikt as _strikt
 from .botten import _hand_bol, _kanten, _vervormend, handen  # noqa: F401  (ook gebruikt door proef/meet.py)
@@ -176,14 +177,33 @@ def bind(objs, arm, **opties):
         raise ValueError("; ".join(p))
     voor_o = {o.as_pointer() for o in bpy.data.objects}
     voor_m = {m.as_pointer() for m in bpy.data.meshes}
+    skip = opties.pop("overslaan", None)
+    skip = _hulp.overslaan(arm) if skip is None else set(skip)
+    skip = {n for n in skip if n in arm.data.bones and arm.data.bones[n].use_deform}
+    if skip and len(skip) >= len(_vervormend(arm)):
+        skip = set()
     try:
-        return _bind(objs, arm, **opties)
+        # hulpbotten tijdens het rekenen even zonder Deform, zodat heat weighting ze niet ziet; daarna terug
+        for n in skip:
+            arm.data.bones[n].use_deform = False
+        r = _bind(objs, arm, **opties)
     except Exception:
         for o in [o for o in bpy.data.objects if o.as_pointer() not in voor_o]:
             bpy.data.objects.remove(o)
         for m in [m for m in bpy.data.meshes if m.as_pointer() not in voor_m]:
             bpy.data.meshes.remove(m)
         raise
+    finally:
+        for n in skip:
+            arm.data.bones[n].use_deform = True
+    # oude gewichten van overgeslagen botten weg, anders trekken ze nog aan de mesh
+    for o in objs:
+        for n in skip:
+            g = o.vertex_groups.get(n)
+            if g is not None:
+                o.vertex_groups.remove(g)
+    r["hulpbotten"] = sorted(skip)
+    return r
 
 
 MIN_DELEN = 3          # AUTO: losse delen beschermen als de armen los van de romp zijn en minstens zoveel delen eigen botten hebben

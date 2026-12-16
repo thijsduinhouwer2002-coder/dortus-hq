@@ -20,8 +20,9 @@ from .huid import stukken
 
 # stuurbotten (IK, control, pole, target, MCH) liggen vaak precies in een voet of hand, maar sturen alleen
 # andere botten. Ze tellen niet als eigen bot van een deel (dus een beschermd deel krijgt er geen gewicht van).
-STUUR = re.compile(r"(?i:(^|[^a-z])(ik|ctrl|control|pole|target|mch)([^a-z]|$))|[a-z]IK")
+from .hulp import STUUR  # noqa: E402,F401  (een bron voor de naamregel)
 BINNEN_DEEL = 0.6      # een bot hoort bij een deel als minstens dit deel van zijn lengte erbinnen ligt
+BINNEN_LEEG = 0.25     # ... of minstens dit deel, als dat deel verder geen enkel bot heeft (v0.2.2)
 OVERGANG = 0.35        # straal van de overgang bij een gewricht, als deel van de botlengte
 MIN_PUNTEN = 8         # kleinere delen krijgen geen eigen bot, maar volgen wel het deel waar ze tegenaan zitten
 LOS = 0.12            # een bot verder dan dit (deel van de hoogte) van zijn ouder is een los stuurbot
@@ -99,6 +100,7 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
     naam_j = {nm: j for j, nm in enumerate(botten)}
     ouder_van = lambda j: naam_j.get(bones[j].parent.name) if bones[j].parent else None  # noqa: E731
     eigen = {}  # deel-index -> set botindices
+    twijfel = []  # (bot, deel) voor botten tussen BINNEN_LEEG en BINNEN_DEEL
     for j in range(len(botten)):
         if STUUR.search(botten[j]):
             continue
@@ -117,6 +119,13 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
                 beste, bf = di, f
         if beste is not None and bf >= BINNEN_DEEL:
             eigen.setdefault(beste, set()).add(j)
+        elif beste is not None and bf >= BINNEN_LEEG:
+            twijfel.append((j, beste))
+    # tweede ronde: een bot dat nergens genoeg in ligt, krijgt een deel waar nog geen enkel bot in zit (een
+    # onderarmstuk waar het bot maar half in ligt), anders volgt dat stuk de bovenarm en buigt de elleboog niet
+    for j, di in twijfel:
+        if di not in eigen:
+            eigen[di] = {j}
 
     deel_van = {j: di for di, B in eigen.items() for j in B}
     modulair = _modulair(arm, botten, deel_van, hoogte)

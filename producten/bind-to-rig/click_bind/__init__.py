@@ -2,7 +2,7 @@
 ("Bone Heat Weighting: failed to find solution for one or more bones")."""
 import bpy
 
-from . import controle, kern
+from . import controle, hulp, kern
 
 
 
@@ -29,6 +29,9 @@ def melding(r, n_meshes, fijn_aan=True):
     if zonder:
         regels.append("No weight: " + ", ".join(zonder[:4]) + (" ..." if len(zonder) > 4 else ""))
     waarschuwing = bool(r["lege_punten"])
+    if r.get("hulpbotten"):
+        h = r["hulpbotten"]
+        regels.append("Helper bones skipped: " + ", ".join(h[:4]) + (" ..." if len(h) > 4 else ""))
     if r.get("delen") == "on":
         regels.append("Separate parts: kept on their own bones")
     if r.get("delen_fout"):
@@ -91,6 +94,33 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class CLICKBIND_PG_hulp(bpy.types.PropertyGroup):
+    skip: bpy.props.BoolProperty(name="Skip", description="Leave this bone out when binding (its old weights are removed)", default=True)
+    reden: bpy.props.StringProperty()
+
+
+class CLICKBIND_OT_hulp(bpy.types.Operator):
+    """List the helper bones (IK targets, weapon sockets, a root on the floor) that Click Bind leaves out. Uncheck one to bind it after all"""
+    bl_idname = "object.click_bind_helpers"
+    bl_label = "Show helper bones"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        return _armature(context) is not None
+
+    def execute(self, context):
+        arm = _armature(context)
+        lijst = arm.data.click_bind_hulp
+        lijst.clear()
+        for naam, reden in hulp.standaard(arm).items():
+            i = lijst.add()
+            i.name, i.reden, i.skip = naam, reden, True
+        if not len(lijst):
+            self.report({"INFO"}, "Click Bind: no helper bones found, all deform bones are used")
+        return {"FINISHED"}
+
+
 class CLICKBIND_PT_panel(bpy.types.Panel):
     bl_label = "Click Bind"
     bl_idname = "CLICKBIND_PT_panel"
@@ -106,6 +136,17 @@ class CLICKBIND_PT_panel(bpy.types.Panel):
         rij = col.row(align=True)
         rij.label(text="Separate parts")
         rij.prop(context.window_manager, "click_bind_parts", text="")
+        if arm is not None:
+            lijst = arm.data.click_bind_hulp
+            if len(lijst):
+                box = col.box()
+                box.label(text="Helper bones left out:")
+                for i in lijst:
+                    box.prop(i, "skip", text=f"{i.name} ({i.reden})")
+                box.operator(CLICKBIND_OT_hulp.bl_idname, text="Reset list", icon="FILE_REFRESH")
+            else:
+                n = len(hulp.standaard(arm))
+                col.operator(CLICKBIND_OT_hulp.bl_idname, text=f"Helper bones: {n} left out", icon="BONE_DATA")
         col.separator()
         op = col.operator(CLICKBIND_OT_bind.bl_idname, text="Bind to rig", icon="BONE_DATA")
         op.smooth, op.fine_hands, op.keep_apart = 3, True, True
@@ -121,12 +162,13 @@ def _menu(self, context):
     self.layout.operator(CLICKBIND_OT_bind.bl_idname)
 
 
-KLASSEN = (CLICKBIND_OT_bind, CLICKBIND_PT_panel)
+KLASSEN = (CLICKBIND_PG_hulp, CLICKBIND_OT_hulp, CLICKBIND_OT_bind, CLICKBIND_PT_panel)
 
 
 def register():
     for k in KLASSEN:
         bpy.utils.register_class(k)
+    bpy.types.Armature.click_bind_hulp = bpy.props.CollectionProperty(type=CLICKBIND_PG_hulp)
     bpy.types.WindowManager.click_bind_parts = bpy.props.EnumProperty(
         name="Separate parts", description=DELEN_UITLEG, items=DELEN_KEUZES, default="AUTO")
     bpy.types.VIEW3D_MT_object_parent.append(_menu)
@@ -134,6 +176,7 @@ def register():
 
 def unregister():
     del bpy.types.WindowManager.click_bind_parts
+    del bpy.types.Armature.click_bind_hulp
     bpy.types.VIEW3D_MT_object_parent.remove(_menu)
     for k in reversed(KLASSEN):
         bpy.utils.unregister_class(k)

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-bind-022-20261216T151153",
+   "namespace": "dortus",
+   "value": "Keurder Click Bind: winkeltekst over vinkjes altijd naast de paneelcode leggen (vinkje aan = overslaan, tekst zei terug aanvinken); breedte.py ketenkeuze per json nalopen (CesiumMan arm_r fout)",
+   "tags": [
+    "keurder-bind-022"
+   ],
+   "createdAt": 1797433913313,
+   "updatedAt": 1797433913313
+  }
+ ]
+}

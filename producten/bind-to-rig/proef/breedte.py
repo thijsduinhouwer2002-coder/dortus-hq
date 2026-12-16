@@ -51,7 +51,9 @@ def laden():
     for pb in arm.pose.bones:
         pb.matrix_basis = Matrix.Identity(4)
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"
-              and any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers)]
+              and (any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers)
+                   # CB_STIJF=1: ook stijve stukken die aan een bot hangen (Quaternius RobotExpressive)
+                   or (os.environ.get("CB_STIJF") == "1" and o.parent == arm and o.parent_type == "BONE"))]
     for o in [o for o in bpy.context.scene.objects if o.type == "MESH" and o not in meshes]:
         bpy.data.objects.remove(o)
     for o in meshes:
@@ -84,7 +86,15 @@ def kant_ketens(arm):
         d.z = 0
         if d.length > 1e-6:
             voor = d.normalized()
-    return arm_l, been_r, voor
+    arm_r = sorted([b for b in arm.data.bones if k[b.name] == -1 and b.use_deform and "arm" in b.name.lower()
+                    and "hand" not in b.name.lower() and "ik" not in b.name.lower() and "sec" not in b.name.lower()
+                    and "twist" not in b.name.lower()], key=diep)[:2]
+    hand_r = None
+    if len(arm_r) > 1:
+        kids = [c for c in arm.data.bones[arm_r[1].name].children if c.use_deform
+                and not any(x in c.name.lower() for x in ("ik", "slot", "socket", "twist"))]
+        hand_r = max(kids, key=lambda c: len(c.children_recursive)) if kids else None
+    return arm_l, been_r, voor, arm_r, hand_r
 
 
 def draai_naar(arm, pb_naam, doel, graden):
@@ -104,7 +114,7 @@ def draai_naar(arm, pb_naam, doel, graden):
 
 
 def pose(arm, k):
-    arm_l, been_r, voor = k
+    arm_l, been_r, voor, arm_r, hand_r = k
     for pb in arm.pose.bones:
         pb.matrix_basis = Matrix.Identity(4)
     if arm_l:
@@ -113,6 +123,11 @@ def pose(arm, k):
         draai_naar(arm, been_r[0].name, voor, 40)
         if len(been_r) > 1:
             draai_naar(arm, been_r[1].name, -voor, 80)
+    if os.environ.get("CB_POSE") == "pe" and len(arm_r) > 1:
+        # pols en elleboog (16 dec): rechter elleboog 90 graden naar voren, rechter pols 50 graden naar voren
+        draai_naar(arm, arm_r[1].name, voor, 90)
+        if hand_r is not None:
+            draai_naar(arm, hand_r.name, voor, 50)
 
 
 def rust(arm):
@@ -218,7 +233,8 @@ def main():
     arm, meshes = laden()
     k = kant_ketens(arm)
     uitslag = {"model": NAAM, "blender": bpy.app.version_string, "arm_l": [b.name for b in k[0]],
-               "been_r": [b.name for b in k[1]], "voor": [round(x, 2) for x in k[2]],
+               "been_r": [b.name for b in k[1]], "arm_r": [b.name for b in k[3]],
+               "hand_r": k[4].name if k[4] else None, "pose": os.environ.get("CB_POSE", "codex"), "voor": [round(x, 2) for x in k[2]],
                "meshes": len(meshes), "punten": sum(len(o.data.vertices) for o in meshes), "delen_optie": DELEN}
     R = punten(meshes)
     E = randen(meshes)
@@ -246,7 +262,7 @@ def main():
         m["slechtst"] = slechtst(meshes, P, Pbron, hoogte)
         m.update({"tijd_s": sec, "lege_punten": r.get("lege_punten"), "delen": r.get("delen"),
                   "delen_info": r.get("delen_info"), "pose_waarschuwingen": r.get("pose_waarschuwingen"),
-                  "pose_rek": r.get("pose_rek"), "pose_fout": r.get("pose_fout")})
+                  "pose_rek": r.get("pose_rek"), "pose_fout": r.get("pose_fout"), "hulpbotten": r.get("hulpbotten")})
         uitslag[tag] = m
         render(arm, meshes, os.path.join(UIT, f"{NAAM}-{tag}.png"), k)
         rust(arm)

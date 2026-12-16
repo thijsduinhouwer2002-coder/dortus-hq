@@ -1,0 +1,157 @@
+{
+ "model": "Skeleton_Minion",
+ "blender": "5.3.0",
+ "arm_l": [
+  "upperarm.l",
+  "lowerarm.l"
+ ],
+ "been_r": [
+  "upperleg.r",
+  "lowerleg.r"
+ ],
+ "arm_r": [
+  "upperarm.r",
+  "lowerarm.r"
+ ],
+ "hand_r": "wrist.r",
+ "pose": "pe",
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 9,
+ "punten": 4858,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0061
+ },
+ "v01": {
+  "afwijking_gem": 0.0163,
+  "afwijking_p95": 0.0872,
+  "afwijking_max": 0.3254,
+  "rek_max": 0.1296,
+  "slechtst": {
+   "object": "Skeleton_Minion_ArmLeft",
+   "punt": 52,
+   "afwijking": 0.325,
+   "botten": [
+    [
+     "handIK.l",
+     0.87
+    ],
+    [
+     "handslot.l",
+     0.09
+    ],
+    [
+     "hand.l",
+     0.04
+    ]
+   ]
+  },
+  "tijd_s": 5.01,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0007,
+  "afwijking_p95": 0.0058,
+  "afwijking_max": 0.0443,
+  "rek_max": 0.0073,
+  "slechtst": {
+   "object": "Skeleton_Minion_LegRight",
+   "punt": 503,
+   "afwijking": 0.044,
+   "botten": [
+    [
+     "lowerleg.r",
+     1.0
+    ]
+   ]
+  },
+  "tijd_s": 4.36,
+  "lege_punten": 0,
+  "delen": "on",
+  "delen_info": {
+   "delen": 25,
+   "delen_met_botten": 15,
+   "modulair": true,
+   "delen_aangesloten": 9,
+   "punten_beperkt": 4638,
+   "indeling": [
+    [
+     "hips"
+    ],
+    [
+     "upperarm.l"
+    ],
+    [
+     "wrist.l"
+    ],
+    [
+     "hand.l"
+    ],
+    [
+     "upperarm.r"
+    ],
+    [
+     "wrist.r"
+    ],
+    [
+     "hand.r"
+    ],
+    [
+     "head"
+    ],
+    [
+     "upperleg.l"
+    ],
+    [
+     "lowerleg.l"
+    ],
+    [
+     "foot.l",
+     "toes.l"
+    ],
+    [
+     "upperleg.r"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0073,
+  "pose_fout": null,
+  "hulpbotten": [
+   "IK-foot.l",
+   "IK-foot.r",
+   "IK-toe.l",
+   "IK-toe.r",
+   "control-foot-roll.l",
+   "control-foot-roll.r",
+   "control-heel-roll.l",
+   "control-heel-roll.r",
+   "control-toe-roll.l",
+   "control-toe-roll.r",
+   "elbowIK.l",
+   "elbowIK.r",
+   "handIK.l",
+   "handIK.r",
+   "handslot.l",
+   "handslot.r",
+   "heelIK.l",
+   "heelIK.r",
+   "kneeIK.l",
+   "kneeIK.r",
+   "root"
+  ]
+ }
+}

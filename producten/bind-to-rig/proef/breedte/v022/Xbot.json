@@ -1,0 +1,135 @@
+{
+ "model": "Xbot",
+ "blender": "5.3.0",
+ "arm_l": [
+  "mixamorig:LeftArm",
+  "mixamorig:LeftForeArm"
+ ],
+ "been_r": [
+  "mixamorig:RightUpLeg",
+  "mixamorig:RightLeg"
+ ],
+ "arm_r": [
+  "mixamorig:RightArm",
+  "mixamorig:RightForeArm"
+ ],
+ "hand_r": "mixamorig:RightHand",
+ "pose": "pe",
+ "voor": [
+  -0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 2,
+ "punten": 28374,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0313
+ },
+ "v01": {
+  "afwijking_gem": 0.0015,
+  "afwijking_p95": 0.0113,
+  "afwijking_max": 0.043,
+  "rek_max": 0.0173,
+  "slechtst": {
+   "object": "Beta_Joints",
+   "punt": 10697,
+   "afwijking": 0.043,
+   "botten": [
+    [
+     "mixamorig:RightUpLeg",
+     0.98
+    ],
+    [
+     "mixamorig:RightLeg",
+     0.02
+    ]
+   ]
+  },
+  "tijd_s": 3.25,
+  "lege_punten": 0,
+  "delen": null,
+  "delen_info": null,
+  "pose_waarschuwingen": null,
+  "pose_rek": null,
+  "pose_fout": null,
+  "hulpbotten": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0019,
+  "afwijking_p95": 0.0143,
+  "afwijking_max": 0.0584,
+  "rek_max": 0.0167,
+  "slechtst": {
+   "object": "Beta_Surface",
+   "punt": 185,
+   "afwijking": 0.058,
+   "botten": [
+    [
+     "mixamorig:RightUpLeg",
+     1.0
+    ]
+   ]
+  },
+  "tijd_s": 6.41,
+  "lege_punten": 0,
+  "delen": "on",
+  "delen_info": {
+   "delen": 95,
+   "delen_met_botten": 47,
+   "modulair": true,
+   "delen_aangesloten": 48,
+   "punten_beperkt": 26726,
+   "indeling": [
+    [
+     "mixamorig:Hips"
+    ],
+    [
+     "mixamorig:Spine",
+     "mixamorig:Spine1"
+    ],
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     "mixamorig:Spine2"
+    ],
+    [
+     "mixamorig:Neck"
+    ],
+    [
+     "mixamorig:Head",
+     "mixamorig:LeftEye",
+     "mixamorig:RightEye"
+    ],
+    [
+     "mixamorig:LeftArm"
+    ],
+    [
+     "mixamorig:LeftForeArm"
+    ],
+    [
+     "mixamorig:LeftHand"
+    ],
+    [
+     "mixamorig:LeftHandThumb1"
+    ],
+    [
+     "mixamorig:LeftHandThumb2"
+    ],
+    [
+     "mixamorig:LeftHandThumb3"
+    ],
+    [
+     "mixamorig:LeftHandIndex1"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0167,
+  "pose_fout": null,
+  "hulpbotten": []
+ }
+}
