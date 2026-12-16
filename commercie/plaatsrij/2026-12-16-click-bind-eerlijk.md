@@ -1,3 +1,5 @@
+STATUS: DEELS GEPLAATST 16 dec (Gumroad clickbind: FAQ en When it helps vervangen, curl oud 0 nieuw 2; bundel had de zin niet; BOOTH 9410457: twee blokken vervangen, curl nieuw aanwezig en oud weg; dortus.com door bind-tekst). Superhive: bewerken uit tijdens review, plakken zodra goedgekeurd. GEKEURD (keuring-eerlijk.md, rol Daan, nakeuring ja 8/8/8).
+
 # Click Bind eerlijk na de posetest (16 dec 2026)
 
 **Voor de hoofdchat, klaar om te plakken.** Aanleiding: de posetest van Codex (`organisatie/codex/click-bind/breedtetest.md`, GEZIEN 16 dec, 13 modellen): 13 van 13 gebonden met 0 lege punten, maar in de pose 2 goed, 3 matig (VRoid D, E, F) en 8 fout (KayKit-figuren, twee scans). De oude zin "ten more free characters ... we have not checked their poses yet" klopt daardoor niet meer. Bronteksten zijn al bijgewerkt in `producten/bind-to-rig/winkel/tekst/`. dortus.com/click-bind/ zet de maker zelf live. Keuring: `producten/bind-to-rig/winkel/tekst/keuring-eerlijk.md`.
