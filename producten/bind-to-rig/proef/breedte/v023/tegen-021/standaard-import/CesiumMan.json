@@ -1,0 +1,117 @@
+{
+ "model": "CesiumMan",
+ "blender": "5.3.0",
+ "arm_l": [
+  "Skeleton_arm_joint_L__2_",
+  "Skeleton_arm_joint_R__3_"
+ ],
+ "been_r": [
+  "leg_joint_L_3",
+  "leg_joint_R_3"
+ ],
+ "arm_r": [
+  "Skeleton_arm_joint_L__4_",
+  "Skeleton_arm_joint_R"
+ ],
+ "hand_r": "Skeleton_arm_joint_R__2_",
+ "pose": "pe",
+ "heur": "BLENDER",
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 1,
+ "punten": 3273,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0285
+ },
+ "v01": {
+  "afwijking_gem": 0.004,
+  "afwijking_p95": 0.0238,
+  "afwijking_max": 0.1083,
+  "rek_max": 0.0915,
+  "slechtst": {
+   "object": "Cesium_Man",
+   "punt": 2350,
+   "afwijking": 0.108,
+   "botten": [
+    [
+     "Skeleton_arm_joint_R",
+     0.81
+    ],
+    [
+     "torso_joint_3",
+     0.07
+    ],
+    [
+     "Skeleton_arm_joint_R__2_",
+     0.07
+    ]
+   ]
+  },
+  "tijd_s": 1.06,
+  "lege_punten": 1,
+  "delen": "off",
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 0,
+   "indeling": []
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0039,
+  "afwijking_p95": 0.0238,
+  "afwijking_max": 0.1083,
+  "rek_max": 0.0915,
+  "slechtst": {
+   "object": "Cesium_Man",
+   "punt": 2350,
+   "afwijking": 0.108,
+   "botten": [
+    [
+     "Skeleton_arm_joint_R",
+     0.81
+    ],
+    [
+     "torso_joint_3",
+     0.07
+    ],
+    [
+     "Skeleton_arm_joint_R__2_",
+     0.07
+    ]
+   ]
+  },
+  "tijd_s": 1.18,
+  "lege_punten": 1,
+  "delen": "off",
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 0,
+   "indeling": []
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0,
+  "pose_fout": null,
+  "hulpbotten": [],
+  "oppervlak_punten": 23,
+  "oppervlak_fout": null
+ }
+}

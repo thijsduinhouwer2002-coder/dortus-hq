@@ -1,0 +1,189 @@
+{
+ "model": "RobotExpressive",
+ "blender": "5.3.0",
+ "arm_l": [
+  "UpperArm.L",
+  "LowerArm.L"
+ ],
+ "been_r": [
+  "UpperLeg.R",
+  "LowerLeg.R"
+ ],
+ "arm_r": [
+  "UpperArm.R",
+  "LowerArm.R"
+ ],
+ "hand_r": "Palm2.R",
+ "pose": "pe",
+ "heur": "BLENDER",
+ "voor": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "meshes": 14,
+ "punten": 7214,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.028
+ },
+ "v01": {
+  "afwijking_gem": 0.0204,
+  "afwijking_p95": 0.1024,
+  "afwijking_max": 0.1864,
+  "rek_max": 0.0384,
+  "slechtst": {
+   "object": "Arm.L",
+   "punt": 5,
+   "afwijking": 0.186,
+   "botten": [
+    [
+     "Torso",
+     0.59
+    ],
+    [
+     "Neck",
+     0.25
+    ],
+    [
+     "Shoulder.R",
+     0.11
+    ]
+   ]
+  },
+  "tijd_s": 2.45,
+  "lege_punten": 0,
+  "delen": "on",
+  "delen_info": {
+   "delen": 63,
+   "delen_met_botten": 4,
+   "modulair": true,
+   "delen_aangesloten": 55,
+   "punten_beperkt": 6986,
+   "indeling": [
+    [
+     "Abdomen",
+     "Hips"
+    ],
+    [
+     "Head",
+     "UpperArm.L",
+     "UpperArm.R"
+    ],
+    [
+     "Index.L",
+     "Index2.L",
+     "Middle1.L",
+     "Middle2.L",
+     "Ring1.L",
+     "Ring2.L"
+    ],
+    [
+     "Index.R",
+     "Index2.R",
+     "Middle1.R",
+     "Middle2.R",
+     "Ring1.R",
+     "Ring2.R"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0384,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.021,
+  "afwijking_p95": 0.1059,
+  "afwijking_max": 0.1864,
+  "rek_max": 0.0384,
+  "slechtst": {
+   "object": "Arm.L",
+   "punt": 5,
+   "afwijking": 0.186,
+   "botten": [
+    [
+     "Shoulder.L",
+     1.0
+    ]
+   ]
+  },
+  "tijd_s": 2.47,
+  "lege_punten": 0,
+  "delen": "on",
+  "delen_info": {
+   "delen": 63,
+   "delen_met_botten": 13,
+   "modulair": true,
+   "delen_aangesloten": 50,
+   "punten_beperkt": 7086,
+   "indeling": [
+    [
+     "Abdomen",
+     "Hips"
+    ],
+    [
+     "Head",
+     "UpperArm.L",
+     "UpperArm.R"
+    ],
+    [
+     "Index.L",
+     "Index2.L",
+     "Middle1.L",
+     "Middle2.L",
+     "Ring1.L",
+     "Ring2.L"
+    ],
+    [
+     "Index.R",
+     "Index2.R",
+     "Middle1.R",
+     "Middle2.R",
+     "Ring1.R",
+     "Ring2.R"
+    ],
+    [
+     "Foot.L"
+    ],
+    [
+     "Torso"
+    ],
+    [
+     "UpperLeg.L"
+    ],
+    [
+     "LowerLeg.L"
+    ],
+    [
+     "UpperLeg.R"
+    ],
+    [
+     "LowerLeg.R"
+    ],
+    [
+     "Foot.R"
+    ],
+    [
+     "Shoulder.L"
+    ]
+   ]
+  },
+  "pose_waarschuwingen": [],
+  "pose_rek": 0.0384,
+  "pose_fout": null,
+  "hulpbotten": [
+   "Bone",
+   "PoleTarget.L",
+   "PoleTarget.R"
+  ],
+  "oppervlak_punten": 0,
+  "oppervlak_fout": null
+ }
+}

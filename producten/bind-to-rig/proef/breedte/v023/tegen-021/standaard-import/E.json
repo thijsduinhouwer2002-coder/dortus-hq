@@ -1,0 +1,125 @@
+{
+ "model": "E",
+ "blender": "5.3.0",
+ "arm_l": [
+  "J_Bip_R_UpperArm",
+  "J_Bip_R_LowerArm"
+ ],
+ "been_r": [
+  "J_Bip_L_UpperLeg",
+  "J_Bip_L_LowerLeg"
+ ],
+ "arm_r": [
+  "J_Bip_L_UpperArm",
+  "J_Bip_L_LowerArm"
+ ],
+ "hand_r": "J_Bip_L_Hand",
+ "pose": "pe",
+ "heur": "BLENDER",
+ "voor": [
+  -0.01,
+  1.0,
+  0.0
+ ],
+ "meshes": 3,
+ "punten": 18743,
+ "delen_optie": "AUTO",
+ "bron": {
+  "afwijking_gem": 0.0,
+  "afwijking_p95": 0.0,
+  "afwijking_max": 0.0,
+  "rek_max": 0.0181
+ },
+ "v01": {
+  "afwijking_gem": 0.0018,
+  "afwijking_p95": 0.0076,
+  "afwijking_max": 0.1998,
+  "rek_max": 0.1902,
+  "slechtst": {
+   "object": "Body",
+   "punt": 6540,
+   "afwijking": 0.2,
+   "botten": [
+    [
+     "J_Bip_L_LowerLeg",
+     0.98
+    ],
+    [
+     "J_Sec_L_UpperLeg",
+     0.02
+    ],
+    [
+     "Root",
+     0.0
+    ]
+   ]
+  },
+  "tijd_s": 10.69,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": {
+   "delen": 110,
+   "delen_met_botten": 5,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 0,
+   "indeling": []
+  },
+  "pose_waarschuwingen": [
+   "check the area around J_Bip_L_LowerLeg when the left knee bends (stretches 19% of the height)",
+   "check the area around J_Bip_L_LowerLeg when the right knee bends (stretches 19% of the height)"
+  ],
+  "pose_rek": 0.1938,
+  "pose_fout": null,
+  "hulpbotten": null,
+  "oppervlak_punten": null,
+  "oppervlak_fout": null
+ },
+ "v02": {
+  "afwijking_gem": 0.0018,
+  "afwijking_p95": 0.009,
+  "afwijking_max": 0.1977,
+  "rek_max": 0.1883,
+  "slechtst": {
+   "object": "Body",
+   "punt": 6540,
+   "afwijking": 0.198,
+   "botten": [
+    [
+     "J_Bip_L_LowerLeg",
+     0.97
+    ],
+    [
+     "J_Sec_L_UpperLeg",
+     0.02
+    ],
+    [
+     "Global",
+     0.0
+    ]
+   ]
+  },
+  "tijd_s": 10.94,
+  "lege_punten": 0,
+  "delen": "off",
+  "delen_info": {
+   "delen": 110,
+   "delen_met_botten": 19,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 0,
+   "indeling": []
+  },
+  "pose_waarschuwingen": [
+   "check the area around J_Bip_L_LowerLeg when the left knee bends (stretches 19% of the height)",
+   "check the area around J_Bip_L_LowerLeg when the right knee bends (stretches 19% of the height)"
+  ],
+  "pose_rek": 0.1911,
+  "pose_fout": null,
+  "hulpbotten": [
+   "Root"
+  ],
+  "oppervlak_punten": 1207,
+  "oppervlak_fout": null
+ }
+}
