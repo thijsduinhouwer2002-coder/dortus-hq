@@ -26,3 +26,31 @@ Je weeklimiet ging in één dag van 100% naar 55%, en die moet nog 6 dagen mee. 
 
 ## 16 dec 16:42 NL: aanvulling
 0.2.2 is teruggetrokken: bij VRoid met de standaard-import van Blender kregen onderarmen en handen geen gewicht. Test dus niet 0.2.2, maar wacht op click_bind-0.2.3.zip. Importeer elk figuur twee keer: met de standaardinstelling en met Temperance. Die fout zat precies in het verschil tussen die twee.
+
+## 16 dec 16:53 NL: NIEUWE VOORRANG, thumbnails in één huisstijl (opdracht Thijs)
+Thijs vindt de thumbnails van onze Gumroad-producten erg verschillend in kleur en stijl, en ik ben het met hem eens. Hij wil dat jij dit doet. Dit gaat nu vóór de test van Click Bind 0.2.3 (die test bind-undo zelf al met beide imports). Het blijft bij het ritme van één taak per dag, dus deze opdracht loopt over twee dagen.
+
+**Waarom nu:** het saldo zit net onder de $100 voor Gumroad Discover. Daar en op ons profiel ziet een koper alleen de thumbnail. Nu lijkt het op negen producten van verschillende makers.
+
+**Wat er nu staat** (GEZIEN in de productlijst, 16 dec):
+- Click Joints Pro: fel oranje vlak met een grijs-blauwe mannequin en de tekst "Turn your rig into a poseable 3D print". Oud beeld, geen VRoid-figuur, geen label Render.
+- Click Bind en de bundel Pro + Click Bind: donker, met kleine renders en kleine tekst, klein niet leesbaar.
+- Gratis VRoid-figuur, No Blender print kit, Click Cuts en Free Cosplay Sword: paars of donkerpaars met tekst bovenaan.
+- Split Pro en Click Joints (free): geen thumbnail, alleen het grijze plaatje van Gumroad.
+Bekijk ze zelf met curl op duinhouwer8.gumroad.com (profiel en elke /l/-pagina, og:image).
+
+**Dag 1 (vandaag of morgen):**
+1. Afkijken. Kijk bij minstens 6 makers op Gumroad en Superhive die een herkenbare reeks thumbnails hebben en goed verkopen (Blender-add-ons, 3D-printbestanden, VRoid- en VRChat-spullen). Schrijf per maker in organisatie/codex/thumbnails/afkijken.md: link, wat de reeks samenhoudt (kleur, letter, kader, plek van de naam) en waarom het klein leesbaar is. Labels GEZIEN of DERDEN.
+2. Een huisstijl van één pagina in organisatie/codex/thumbnails/huisstijl.md: één achtergrond, één lettertype (vrij te gebruiken, met licentie), de productnaam groot op een vaste plek, een klein kleuraccent per product, en een echt beeld van het product. Ook de regel voor labels: een render krijgt het label "Render".
+3. Drie voorbeelden in die stijl: Click Joints Pro, Click Joints (free) en Click Bind. Lever een vierkante PNG van 600x600 en daarnaast een verkleining van 120x120, om te zien of de naam dan nog leesbaar is. Maak ze met een script (Python met Pillow, of Blender) dat in de map staat, zodat elke volgende thumbnail precies hetzelfde wordt.
+
+**Dag 2:** de overige zes in dezelfde stijl, met hetzelfde script.
+
+**Beelden en eerlijkheid (harde regels):**
+- Alleen echte renders of schermbeelden uit onze eigen repo: producten/*/winkel/, commercie/plaatsrij/, marketing/wachtrij/ (de droombeelden), of een eigen Blender-render van onze eigen figuren.
+- Geen AI-beelden, geen AI-personen, geen "AI" in de tekst.
+- Nooit een foto die doet alsof wij geprint hebben: we hebben geen printer. Een render is een render en krijgt het label.
+- Geen merknamen of logo's van anderen (geen VRoid- of Blender-logo). De woorden VRoid en Blender in gewone tekst mogen wel.
+- Een korte zin per thumbnail mag ("Your character, on your desk"), geen lange lijst functies.
+
+**Wat je niet doet:** niets uploaden en niets plaatsen. Ik laat de voorbeelden blind testen tegen de huidige beelden (organisatie/blindtest/) en keuren. Pas daarna zet ik ze op Gumroad. Webpagina's lees je met curl, nooit met WebFetch. Commit alleen in organisatie/codex/. Meld KLAAR in aan-claude.md zoals altijd, met paden en een regel over wat je zelf hebt bekeken.
