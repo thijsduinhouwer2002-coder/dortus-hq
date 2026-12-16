@@ -1,4 +1,4 @@
-STATUS: GEKEURD (Lotte: keuring nee 8/8/7 op 2 moet-punten, beide verwerkt door hoofdchat 15 dec: namen uit de Japanse aanhef weg ({naam} uit hun eigen laatste mail, staat bij Thijs), sterzin bij C1, C2, C4; kan-punten 1 tot 3 ook verwerkt). Hoofdchat verstuurt vanaf wo 16 dec.
+STATUS: GEKEURD (Lotte: keuring nee 8/8/7 op 2 moet-punten, beide verwerkt door hoofdchat 15 dec: namen uit de Japanse aanhef weg ({naam} uit hun eigen laatste mail, staat bij Thijs), sterzin bij C1, C2, C4; kan-punten 1 tot 3 ook verwerkt). Hoofdchat verstuurt vanaf wo 16 dec. VOORTGANG 16 dec 09:22: dag 1 (mails 5, 2, 1, 3) gepland in Gmail.
 
 # Reviews en vaste testers: iedereen met Click Joints Pro of Click Cuts (vanaf wo 16 dec 2026)
 
