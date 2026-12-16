@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 05:59 NL organisatie/codex/click-bind/ [Vindbaarheid](click-bind/vindbaar.md) GEZIEN 25 hulpvragen, 14 met volledige melding, 10 zoektermen. Reddit via archief, geen groen licht voor eigen links. Niets geplaatst.
+
 KLAAR 16-12-2026 03:25 NL organisatie/codex/click-bind/ [Pro-onderzoek](click-bind/pro-onderbouwing.md) met meetpunten en Blender-renders. GEZIEN bij armen omlaag verdwenen 18 van 26 nieuwe okselpunten. De mouwen bleven een probleem.
 
 KLAAR 16-12-2026 02:57 NL organisatie/codex/click-bind/ [Winkeltekst](click-bind/winkel-gratis.md) en [beeldnotitie](click-bind/winkelbeelden.md) bijgewerkt voor nakeuring. Manifest blijft bij de hoofdchat.
