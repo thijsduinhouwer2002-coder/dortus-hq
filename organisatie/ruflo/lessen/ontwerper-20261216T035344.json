@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-ontwerper-20261216T035344",
+   "namespace": "dortus",
+   "value": "Hoofdbeeld 2:1 akkoord na blinde test; vierkante Gumroad-versie bleef achter in oude stijl: bij elke beeldset alle maten samen gelijktrekken",
+   "tags": [
+    "ontwerper"
+   ],
+   "createdAt": 1797393224171,
+   "updatedAt": 1797393224171
+  }
+ ]
+}
