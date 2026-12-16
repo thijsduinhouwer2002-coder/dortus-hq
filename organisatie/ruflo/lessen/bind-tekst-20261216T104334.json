@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-tekst-20261216T104334",
+   "namespace": "dortus",
+   "value": "Belofte op de site alleen overnemen uit de gekeurde winkeltekst; BOOTH belooft geen refund, dus alleen een vraagadres",
+   "tags": [
+    "bind-tekst"
+   ],
+   "createdAt": 1797417814539,
+   "updatedAt": 1797417814539
+  }
+ ]
+}
