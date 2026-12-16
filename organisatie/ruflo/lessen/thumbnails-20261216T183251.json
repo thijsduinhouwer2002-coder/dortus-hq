@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-thumbnails-20261216T183251",
+   "namespace": "dortus",
+   "value": "Blinde test thumbnail: zet de huidige live thumbnail als tweede kandidaat in dezelfde set (ons: NIEUW en HUIDIG LIVE), dan zie je in een run of nieuw echt beter is; live thumbnail_url staat per kaart in de HTML van het Gumroad-profiel",
+   "tags": [
+    "thumbnails"
+   ],
+   "createdAt": 1797445972071,
+   "updatedAt": 1797445972071
+  }
+ ]
+}
