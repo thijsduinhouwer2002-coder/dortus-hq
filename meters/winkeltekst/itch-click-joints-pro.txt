@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-13 21:25 NL, https://thijs-dortus.itch.io/click-joints-pro
+# GEZIEN met curl 2026-12-16 04:04 NL, https://thijs-dortus.itch.io/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro: Turn VRoid and VRChat Characters into 3D Print Action Figures with Ball Joints (Blender Add-on) by thijs_dortus
@@ -10,15 +10,27 @@ tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, 
 Your character. On your desk. In your hand.
 Beginner guide · Try it free · FAQ below
 The avatar you made in VRoid. The one you wear in VRChat every night. The Mixamo hero you have been animating for months, or the model you made in a tool like Meshy or Tripo. Right now they only live on a screen.
-Click Joints Pro turns them into a poseable figure you can 3D print. Bend the knees. Raise an arm. Turn the head. Finally something you can hold, for yourself or as a gift.
+Click Joints Pro turns them into a poseable figure you can 3D print. Bend the knees. Swing an arm. Turn the head. Finally something you can hold, for yourself or as a gift.
+See your own character as a poseable figure, before you pay.
+Email your rigged model (FBX, GLB, .blend or VRM, or a download link) to thijs@dortus.com with the subject "Pro demo". We run Pro on it and send you pictures of your own figure with the joints Pro placed, and an honest note on what it skipped.
+Free, no strings, and your model stays yours. Bought Pro and it does not work for you? Your money back within 14 days.
 For anyone with a 3D character with two arms and two legs, and a 3D printer. No Blender experience needed: load your character, click Figure from rig, export the parts. The guide below shows every click.
+Real screen recording in Blender. Processing time cut.
+Not a split tool. Most split add-ons cut your model into pieces with rigid pins: great for a statue, but nothing moves. Click Joints reads your character's rig and gives it joints that move: hinges at the elbows and knees that stop where the rig says (0° to 135° when the rig sets no limit), and ball joints at the shoulders and neck, and at the hips where a ball fits.
+A good fit
+A character with two arms and two legs and a rig: VRoid, Mixamo, Rigify, Auto-Rig Pro, Daz and more; VRChat too (tested on our own figure, not yet on a BOOTH avatar)
+About 25 cm (10 in) tall or more
+Blender 4.2 or newer, best in 4.5 and newer
+Not yet
+Fingers, tails and wings: Pro adds no joints there
+Every model is different: on the VRoid sample avatar Pro placed 9 of 9 joints, on one buyer's Mixamo model only the two elbows. Not sure? Try the free version, or ask for the free Pro demo above.
 Pro: $19 here, one payment. Want to sell what you make? Studio ($49) on Gumroad .
 Featured in Digital Production : "The Pro edition reads the rig, adds hinge stops and settles the clearance question with five small test joints."
 15 free updates since 19 Nov 2026
-Latest: 1.2.27 on 13 Dec 2026. The last three:
+Latest: 1.2.29 on 15 Dec 2026. The last three:
+1.2.29: Your figures can now look like a real ball-jointed doll: where the part around a ball joint is wide enough, such as a shoulder, the ball sits deep in the socket part on a short neck, with a small V-shaped gap between the two parts so the joint can still bend.
+1.2.28: ball joints are easier to push in. After the first customer print, where the ball would not go into the socket, the rim of the socket now opens to 98% of the ball instead of 85%.
 1.2.27: FBX characters that came into Blender about 17 m tall now convert to the right size (175 mm, not 17 mm).
-1.2.26: a character that was in the scene twice no longer loses its skirt.
-1.2.25: skirts and other thin clothing stay in your printed parts.
 Buy once, and every Pro 1.x update is yours: the new zip shows up on your itch.io download page.
 Free, Pro or Studio?
 Free ($0, here on itch.io ): ball and pin joints, one at a time. Bend range in degrees, fit colour, Auto size, clearance in mm, Make watertight, Load sample character, export to STL or 3MF.
@@ -90,16 +102,18 @@ Download the zip and do not unpack it. In Blender: Edit > Preferences > Get Exte
 Blender says "acquire(): cookie doesn't exist! (when it should)" when you install the zip? Your zip is fine. Close every Blender window, open Blender again and choose Install from Disk once more. Still there after a restart? Send us your Blender version and system and we will help.
 Report a problem on GitHub (your Blender version, what you clicked and the message the panel showed). Email: thijs@dortus.com
 Changelog
+1.2.29 (15 Dec 2026): ball joints with a collar gap, like on a ball-jointed doll: where the part is wide enough, such as a shoulder, the ball sits deep on a short neck with a small V-shaped gap between the parts, sometimes with a little less bend (also in Figure from rig); where there is not enough room it keeps the round seam; new checkbox Collar gap (short neck), on by default.
+1.2.28 (15 Dec 2026): ball joints are easier to push in (socket rim 98% of the ball instead of 85%, after the first customer print), a thicker neck where the wall allows it, a new Opening slider and Fit test: ball opening (96, 98 and 100%), and Figure from rig picks a thicker neck where it can and skips a ball whose neck would be under 2.5 mm (it tells you).
 1.2.27 (13 Dec 2026): Every joint "Too thin" on an FBX character? Some exports come into Blender about 17 m tall, and Convert to mm made them about 17 mm. Convert to mm now picks the bigger size for a character on a rig, so that export becomes 175 mm instead of 17 mm. If Figure from rig places nothing on a character under 50 mm, it now tells you the size and how to fix it. Hip and Shoulder buttons with Axis set to 3D cursor now move the ball to the middle of the limb first, the same way Figure from rig does.
 1.2.26 (12 Dec 2026): Skirt missing because your avatar was in the scene twice? Make watertight now skips an exact copy that sits in the same spot and pose, so the skirt keeps its thickness. The message names the copy it skipped.
 1.2.25 (12 Dec 2026): Skirts are no longer lost. Make watertight and Figure from rig give clothing without thickness a little thickness (about 0.75 mm on a 300 mm figure), so it stays in your parts. Tested on the VRoid sample avatar: the skirt is in the STL files and all 9 joints are placed. Where the hip joints meet the skirt, the joint cuts two small notches into the front hem. On two other VRoid sample avatars with a dress, 8 of 9 joints are placed: place the neck joint by hand. New choice above step 1, "Thin clothing": Add thickness (default) or Leave it out.
-Version 1.2.27. GPL-3.0-or-later. Made by Dortus.
+Version 1.2.29. GPL-3.0-or-later. Made by Dortus.
 Made a figure with it? A rating or a comment on this page helps others find it, and tells us what to fix first.
 More information
 Updated
-7 hours ago
+9 hours ago
 Published
-10 days ago
+12 days ago
 Status
 Released
 Category
@@ -114,5 +128,5 @@ Purchase
 Buy Now $19.00 USD or more
 In order to download this tool you must purchase it at or above the
 minimum price of $19 USD. You will get access to the following files:
-click_joints_pro-1.2.27.zip 250 kB
+click_joints_pro-1.2.29.zip 262 kB
 (hier afgeknipt bij 'Leave a comment': daarna reacties of reviews)
