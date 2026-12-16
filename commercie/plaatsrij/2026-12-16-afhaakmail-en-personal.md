@@ -1,4 +1,4 @@
-STATUS: GEKEURD (Lotte, wo 16 dec 2026; afhaakmail 8/8/8, Personal-regel 9/9/8; moet-punt verwerkt, nakeuring akkoord ja)
+STATUS: Personal-regel GEPLAATST 16 dec op Gumroad Pro (curl GEZIEN: nieuwe zin 1x, oude 0x); afhaakmail wacht op eerste uitbetaling (concept). Was: GEKEURD (Lotte, wo 16 dec 2026; afhaakmail 8/8/8, Personal-regel 9/9/8; moet-punt verwerkt, nakeuring akkoord ja)
 
 # Afhaakmail Click Joints Pro en regel bij Personal (wo 16 dec 2026)
 
