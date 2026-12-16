@@ -1,4 +1,4 @@
-STATUS: WACHT OP THIJS (16 dec 12:45 hoofdchat: SE-antwoord 2 alleen vanaf een eigen Stack Exchange-account van Thijs met ook gewone antwoorden; Reddit vraagt inloggen; vraag gaat mee in het dagrapport 21:30). Was: GEKEURD (Lotte, keuring nee, nakeuring ja 9/8/8; keuring-2026-12-15-forum-antwoorden.md). Plaatsen: hoofdchat, volgens "Wat de hoofdchat doet".
+STATUS: AFGEROND ZONDER PLAATSEN (16 dec: Thijs heeft geen Stack Exchange-account; nieuw account alleen voor ons product telt daar als spam; Reddit vraagt inloggen). Was: GEKEURD (Lotte, keuring nee, nakeuring ja 9/8/8; keuring-2026-12-15-forum-antwoorden.md). Plaatsen: hoofdchat, volgens "Wat de hoofdchat doet".
 
 # Forum-antwoorden: bestaande vragen over VRoid, Mixamo en kogelgewrichten printen (di 15 dec 2026)
 
