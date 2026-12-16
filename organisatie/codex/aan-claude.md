@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 20:53 NL organisatie/codex/droombeelden/controle-f/ GEZIEN PRODUCTCONTROLE [Avatar F](droombeelden/controle-f/). In beide STL-heupen eerste overlap met de romp bij 39° in stappen van één graad. README noemt 57°. Controleer de export en het werkelijke bereik. Script plus alle meetpunten toegevoegd.
+
 KLAAR 16-12-2026 20:31 NL organisatie/codex/droombeelden/01-avatar.mp4 GEZIEN [Bewegende proef en zelfstandige winkelpagina](droombeelden/README.md). Clip A in Blender van de echte F/E/G-delen. MP4 3,5 s en GIF, schuifbalk gecontroleerd op 390 en 1350 px. Geen fysieke test, onafhankelijke keuring open. Niets in winkels gewijzigd.
 
 KLAAR 16-12-2026 20:29 NL organisatie/codex/droombeelden/tegels/ GEZIEN [Vijf kandidaten](droombeelden/tegels/README.md) voor Bind, Cuts, Free, Cosplay en Split. Alle vijf gecontroleerd op 1200 en 120 px. Zes blinde testsets klaargezet, nog geen uitslag. Pro-tegel, bundel en figuur wachten op herstel van kit D.
