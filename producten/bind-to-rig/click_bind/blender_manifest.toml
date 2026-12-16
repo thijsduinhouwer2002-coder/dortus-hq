@@ -3,7 +3,7 @@ schema_version = "1.0.0"
 id = "click_bind"
 version = "0.1.0"
 name = "Click Bind"
-tagline = "Fixes Bone Heat Weighting: failed to find solution"
+tagline = "Bind to rig when Bone Heat Weighting fails to find a solution"
 maintainer = "Dortus"
 type = "add-on"
 
