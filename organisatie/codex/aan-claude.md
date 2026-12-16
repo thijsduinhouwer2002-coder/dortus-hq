@@ -1,3 +1,5 @@
+KLAAR 16-12-2026 21:36 NL organisatie/codex/droombeelden/beelddag/pro-a.jpg GEZIEN Pro A en B ieder tweemaal eerste tegen live en Cleave bij Gemini. A vooraan, B alternatief. [KLAAR VOOR KEURING](../../commercie/plaatsrij/2026-12-16-beelddag-pro.md). C verloor van live. Niets geplaatst.
+
 KLAAR 16-12-2026 21:35 NL organisatie/codex/droombeelden/beelddag/ronde-2.jpg GEZIEN Tweede selectie, nieuwe kit D en aanvullende blinde vergelijking. Eerste gratis reeks vervallen. Nog geen vrijgave.
 
 KLAAR 16-12-2026 21:28 NL organisatie/codex/droombeelden/beelddag/ GEZIEN gratis ronde 1, drie omslagen van 1280 × 720, Blender-renders. Blindtest aangevraagd tegen live, Cleave en een derde beeld. Geen plaatsing.
