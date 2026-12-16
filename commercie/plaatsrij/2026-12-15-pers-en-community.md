@@ -1,6 +1,6 @@
 # Pers en community Click Joints Pro (klaargezet ma 14 dec 2026 15:53 NL, voor 15 dec)
 
-STATUS: KLAAR NA NAKEURING (keuring `keuring-2026-12-15-pers-en-community.md`: eerst nee 6/7/6 met 6 moet-punten, alle 6 verwerkt, zie onderaan; nakeuring in hetzelfde bestand). Niets verstuurd, niets geplaatst.
+STATUS: P1 PANORA VERSTUURD 16 dec 02:4x (hoofdchat). Was: KLAAR NA NAKEURING (keuring `keuring-2026-12-15-pers-en-community.md`: eerst nee 6/7/6 met 6 moet-punten, alle 6 verwerkt, zie onderaan; nakeuring in hetzelfde bestand). Niets verstuurd, niets geplaatst.
 Opdracht: ja van Thijs 14 dec op (3) pers en (9) community-posts. Versturen en inzenden doet de hoofdchat, posten op Reddit doet Thijs met zijn eigen account.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. Alles hieronder is GEZIEN met curl of de Arctic Shift-API op 14 dec tussen 14:00 en 14:55 UTC, tenzij er DERDEN of GOK staat.
 
