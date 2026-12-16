@@ -1,4 +1,4 @@
-STATUS: GEKEURD, 7 affiliate-mails voor wo 16 dec (5) en vr 18 dec (2) (keuring-2026-12-15-affiliates-ronde.md: eerst nee op moet 1 tot 6, verwerkt, nakeuring akkoord ja). Mail 1 VERSTUURD 16 dec 03:2x. Mail 2 VERSTUURD 16 dec 03:4x. Mail 5 (Duane) GESCHOVEN naar ma 21 dec 18:10 NL (dag 16 dec boven 20). Was: niets verstuurd.
+STATUS: GEKEURD, 7 affiliate-mails voor wo 16 dec (5) en vr 18 dec (2) (keuring-2026-12-15-affiliates-ronde.md: eerst nee op moet 1 tot 6, verwerkt, nakeuring akkoord ja). Mail 1 VERSTUURD 16 dec 03:2x. Mail 2 VERSTUURD 16 dec 03:4x. Mail 3 (Mick) en 4 (Billy) GEPLAND do 17 dec 17:20 en 17:40 NL (dag 16 dec vol). Mail 5 (Duane) GESCHOVEN naar ma 21 dec 18:10 NL (dag 16 dec boven 20). Was: niets verstuurd.
 
 # Click Joints: affiliates-ronde (wo 16 en vr 18 dec 2026, 7 makers die al printen, figuren of merch maken)
 
