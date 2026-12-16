@@ -1,0 +1,14 @@
+CB_PROEF A1_vreemd_object_blijft GOED Error: Click Bind: nothing changed. select at least one mesh with vertices
+CB_PROEF A1b_fout_halverwege_alleen_eigen_hulp_weg GOED Error: Click Bind failed: geforceerde fout objecten 4->4 meshes 3->3
+CB_PROEF A2_gedeelde_data_geweigerd GOED Error: Click Bind: nothing changed. 'pos' shares its mesh data with 1 other object(s): use Object > Relations > Make Single User first; 'neg' shares its mesh d
+CB_PROEF A2_alleen_een_gebruiker_gekozen GOED Error: Click Bind: nothing changed. 'pos' shares its mesh data with 1 other object(s): use Object > Relations > Make Single User first
+CB_PROEF A2_aparte_data_eigen_bot GOED pos L=1.00 neg R=1.00
+CB_PROEF A3_gelijke_eilanden_pos_eerst GOED pos L=1.00 R=0.00 neg R=1.00 L=0.00
+CB_PROEF A3_gelijke_eilanden_neg_eerst GOED pos L=1.00 R=0.00 neg R=1.00 L=0.00
+CB_PROEF A4_slot_blijft GOED Error: Click Bind: nothing changed. 'pos' has locked vertex groups (Side.L): unlock them or work on a copy
+CB_PROEF A5_mirror_geweigerd GOED Error: Click Bind: nothing changed. 'pos' has a Mirror modifier (Mirror): Click Bind uses the mesh without modifiers, apply or remove the Mirror first
+CB_PROEF A7_geen_vervormend_bot GOED Error: Click Bind: nothing changed. no bone has Deform turned on (Bone Properties > Deform)
+CB_PROEF A6_hand_in_beide_stelsels GOED gevonden=[1, 1]
+CB_PROEF A6b_melding_per_hand GOED Bound 1 mesh(es) in 7.26 s|0 of 8 vertices without weight|1 of 8 bones used|No weight: hand, v0a, v0b, v1a ...|Hands: hand coarse
+CB_PROEF A6c_meldingstekst GOED Hands: L refined, R refined | Hands: L refined, R coarse | Hands: not found, fingers use the coarse skin
+CB_CODEX 13 van 13 goed

@@ -2,7 +2,7 @@
 ("Bone Heat Weighting: failed to find solution for one or more bones")."""
 import bpy
 
-from . import kern
+from . import controle, kern
 
 bl_info = {
     "name": "Click Bind",
@@ -27,6 +27,28 @@ def _armature(context):
     return arms[0] if len(arms) == 1 else None
 
 
+def melding(r, n_meshes, fijn_aan=True):
+    """Regels voor de melding en het paneel, en of het een waarschuwing is."""
+    zonder = r["botten_zonder_gewicht_echt"]
+    eind_met = r["botten_eind"] - (len(r["botten_zonder_gewicht"]) - len(zonder))  # eindbotjes die toch gewicht kregen
+    regels = [f"Bound {n_meshes} mesh(es) in {r['tijd_totaal_s']} s",
+              f"{r['lege_punten']} of {r['punten']} vertices without weight",
+              f"{r['botten_met_gewicht'] - eind_met} of {r['botten_vervormend'] - r['botten_eind']} bones used"
+              + (f" (+{r['botten_eind']} tip bones)" if r["botten_eind"] else "")]
+    if zonder:
+        regels.append("No weight: " + ", ".join(zonder[:4]) + (" ..." if len(zonder) > 4 else ""))
+    waarschuwing = bool(r["lege_punten"])
+    if not fijn_aan:
+        regels.append("Hands: fine skin turned off")
+    elif not r["handen"]:
+        regels.append("Hands: not found, fingers use the coarse skin")
+        waarschuwing = True
+    else:
+        regels.append("Hands: " + ", ".join(f"{h['bot']} {h['status']}" for h in r["handen"]))
+        waarschuwing |= any(h["status"] != "refined" for h in r["handen"])
+    return regels, waarschuwing
+
+
 class CLICKBIND_OT_bind(bpy.types.Operator):
     """Heat weighting on a clean voxel copy of all selected meshes, transferred back. Works where Ctrl+P fails"""
     bl_idname = "object.click_bind"
@@ -35,7 +57,7 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
 
     smooth: bpy.props.IntProperty(name="Smooth", description="Smoothing passes on the weights", default=3, min=0, max=20)
     fine_hands: bpy.props.BoolProperty(name="Fine hands", description="Separate finer skin around each hand, so fingers bend on their own", default=True)
-    keep_apart: bpy.props.BoolProperty(name="Keep limbs apart", description="Stop weights leaking between arms, legs and body where they touch", default=True)
+    keep_apart: bpy.props.BoolProperty(name="Keep left and right apart", description="Vertices clearly left of the middle get no weight from right-side bones, and the other way round (stops one leg pulling the other)", default=True)
 
     @classmethod
     def poll(cls, context):
@@ -44,25 +66,17 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
     def execute(self, context):
         arm = _armature(context)
         meshes = _meshes(context)
+        p = controle.problemen(meshes, arm)
+        if p:
+            self.report({"ERROR"}, "Click Bind: nothing changed. " + "; ".join(p))
+            return {"CANCELLED"}
         try:
             r = kern.bind(meshes, arm, glad_keer=self.smooth, handen_fijn=self.fine_hands, los_houden=self.keep_apart)
         except Exception as e:  # noqa: BLE001  laat de gebruiker zien wat er misging, niets half achterlaten
-            kern.opruimen()
             self.report({"ERROR"}, f"Click Bind failed: {e}")
             return {"CANCELLED"}
-        zonder = r["botten_zonder_gewicht_echt"]
-        eind_met = r["botten_eind"] - (len(r["botten_zonder_gewicht"]) - len(zonder))  # eindbotjes die toch gewicht kregen
-        regels = [f"Bound {len(meshes)} mesh(es) in {r['tijd_totaal_s']} s",
-                  f"{r['lege_punten']} of {r['punten']} vertices without weight",
-                  f"{r['botten_met_gewicht'] - eind_met} of {r['botten_vervormend'] - r['botten_eind']} bones used"
-                  + (f" (+{r['botten_eind']} tip bones)" if r["botten_eind"] else "")]
-        if zonder:
-            regels.append("No weight: " + ", ".join(zonder[:4]) + (" ..." if len(zonder) > 4 else ""))
-        terug = [h["bot"] for h in r["handen"] if h["terugval"]]
-        if terug:
-            regels.append("Fine hands failed, coarse used: " + ", ".join(terug))
-        msg = ". ".join(regels)
-        self.report({"WARNING"} if r["lege_punten"] or terug else {"INFO"}, msg)
+        regels, waarschuwing = melding(r, len(meshes), self.fine_hands)
+        self.report({"WARNING"} if waarschuwing else {"INFO"}, ". ".join(regels))
         context.window_manager["click_bind_last"] = "|".join(regels)
         kern._alleen(arm, *meshes)
         return {"FINISHED"}

@@ -18,9 +18,11 @@ def handen(arm):
         ketens = [c for c in b.children if c.children]
         if len(ketens) >= 3 and not any(h in uit for h in b.parent_recursive):
             # niet de heup (benen, staart) of de borst (armen, nek): vingers zijn kort t.o.v. de rig
-            lengte = max((c.head_local - b.head_local).length for c in b.children_recursive)
-            hoogte = max(x.tail_local.z for x in arm.data.bones) - min(x.head_local.z for x in arm.data.bones)
-            if lengte < 0.2 * hoogte:
+            # in wereldruimte: een rig met lokale Y omhoog en 90 graden op het object (Mixamo) telt hetzelfde
+            mw = arm.matrix_world
+            lengte = max((mw @ c.head_local - mw @ b.head_local).length for c in b.children_recursive)
+            zs = [(mw @ p).z for x in arm.data.bones for p in (x.head_local, x.tail_local)]
+            if lengte < 0.2 * (max(zs) - min(zs)):
                 uit.append(b)
     return uit
 

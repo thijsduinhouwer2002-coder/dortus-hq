@@ -1,0 +1,13 @@
+Oude versie (commit 4680d2c), zelfde proef:
+CB_PROEF A1_vreemd_object_blijft FOUT Error: Python: Traceback (most recent call last):
+CB_PROEF A1b_fout_halverwege_alleen_eigen_hulp_weg FOUT Error: Python: Traceback (most recent call last):
+CB_PROEF A2_gedeelde_data_geweigerd FOUT 
+CB_PROEF A2_alleen_een_gebruiker_gekozen FOUT 
+CB_PROEF A2_aparte_data_eigen_bot GOED pos L=1.00 neg R=1.00
+CB_PROEF A3_gelijke_eilanden_pos_eerst FOUT pos L=0.00 R=1.00 neg R=1.00 L=0.00
+CB_PROEF A3_gelijke_eilanden_neg_eerst FOUT pos L=0.00 R=1.00 neg R=1.00 L=0.00
+CB_PROEF A4_slot_blijft FOUT 
+CB_PROEF A5_mirror_geweigerd FOUT 
+CB_PROEF A7_geen_vervormend_bot FOUT 
+CB_PROEF A6_hand_in_beide_stelsels FOUT gevonden=[1, 0]
+CB_CODEX 1 van 11 goed

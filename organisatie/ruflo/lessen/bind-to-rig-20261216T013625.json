@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-to-rig-20261216T013625",
+   "namespace": "dortus",
+   "value": "Codex-punten Click Bind: controle vooraf in apart bestand, opruimen op identiteit (as_pointer voor/na), elke fix eerst een falende proef tegen de oude commit",
+   "tags": [
+    "bind-to-rig"
+   ],
+   "createdAt": 1797384985505,
+   "updatedAt": 1797384985505
+  }
+ ]
+}
