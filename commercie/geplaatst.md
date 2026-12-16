@@ -874,3 +874,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 2026-12-16 19:51 Licentieregel avatars (VN3 punt Q, Kikyo/Shinano/Milltina, Studio dekt alleen add-on) live op dortus.com/click-joints, Gumroad Pro, Superhive Pro en BOOTH Pro; curl GEZIEN; gekeurd Lotte
 2026-12-16 20:02 dortus.com/ja: gratis download, kit en Pro naar BOOTH met eigen utm en スキ-zin op 5 pagina's, curl GEZIEN; gekeurd Lotte
 2026-12-16 20:14 Gumroad Pro: kapotte maillinks hersteld (dortus.co</a>m en losse 'r'-link), 4 links heel, curl GEZIEN; gevonden door Codex vindbaarheid-2026-12-16
+2026-12-16 21:33 NL | Gumroad free-vroid-figure en BOOTH 9318023 | hoeken kit D na watertight-fix: heupen 0 tot 60 elk, nek 15, schouders 20 (curl GEZIEN beide) | plaatsrij 2026-12-16-printkit-d-hoeken.md; zips volgen

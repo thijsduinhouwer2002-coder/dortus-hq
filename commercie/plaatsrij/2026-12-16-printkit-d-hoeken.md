@@ -1,4 +1,4 @@
-STATUS: GEKEURD (alleen feitelijke getallen bijgewerkt: kleine wijziging zonder keuring volgens CLAUDE.md)
+STATUS: TEKST GEPLAATST 2026-12-16 21:33 (Gumroad en BOOTH, curl GEZIEN); zips nog uploaden. Was: GEKEURD (alleen feitelijke getallen bijgewerkt: kleine wijziging zonder keuring volgens CLAUDE.md)
 
 # Printkit D na de watertight-fix: hoeken in de winkels (16 dec 2026)
 
