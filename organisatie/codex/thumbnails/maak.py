@@ -97,6 +97,52 @@ def beeld(bg, slug):
         zet(bg, kogel(), 364, 425, 633, -12)
     elif slug == 'click-bind':
         zet(bg, arm(), 230, 475, 550)
+    elif slug == 'pose-and-print-bundle':
+        # Twee echte uitkomsten naast elkaar, gescheiden door een schuine lijn.
+        laag=bg.copy()
+        zet(laag, kop(), 145, 414, 697)
+        zet(bg, arm(), 350, 459, 476)
+        m=Image.new('L',bg.size)
+        ImageDraw.Draw(m).polygon([(0,0),(392*S,0),(257*S,600*S),(0,600*S)],255)
+        bg.paste(laag,mask=m)
+        ImageDraw.Draw(bg).line([(345*S,209*S),(257*S,600*S)],fill=INK,width=8*S)
+    elif slug == 'free-vroid-figure':
+        im=foto('marketing/wachtrij/2026-12-12-huidig-booth-kit-1.jpg').crop((699,215,1024,905))
+        im=contour(im,[(24,194),(51,178),(52,167),(111,147),(133,153),(150,141),
+            (144,135),(132,139),(117,134),(106,115),(98,84),(99,56),(106,41),
+            (122,28),(143,22),(166,24),(185,39),(195,60),(203,102),(202,127),
+            (197,101),(191,126),(201,150),(217,147),(257,159),(265,166),(285,173),
+            (284,204),(250,203),(245,210),(224,199),(215,248),(216,277),(228,325),
+            (219,330),(221,362),(195,458),(118,410),(106,375),(110,326),(103,321),
+            (119,277),(119,263),(124,251),(118,202),(109,202),(56,218),(29,212)],1)
+        zet(bg,im.crop((0,0,325,342)),306,408,471)
+    elif slug == 'no-blender-kit':
+        im=foto('marketing/wachtrij/2026-12-11-figuren-v2.jpg').crop((475,58,1080,430))
+        r,g,b=np.asarray(im).astype(float).transpose(2,0,1)[:3]
+        im=masker(im, (b-r<16)|(r>105)|(g>72)|(r-g<7))
+        alpha=im.getchannel('A')
+        # Verwijder kleine losse compressieresten buiten het silhouet.
+        steun=alpha.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(13))
+        im.putalpha(Image.fromarray(np.minimum(np.asarray(alpha),np.asarray(steun))))
+        im=im.crop((0,0,605,357))
+        zet(bg,im,301,397,580)
+    elif slug == 'click-cuts':
+        im=foto('ontwerp/cuts-droom/beelden/held-1920x1080.jpg').crop((1338,25,1753,877))
+        im=contour(im,[(17,55),(36,36),(60,18),(61,48),(66,48),(66,18),(78,14),(101,14),
+            (118,19),(118,51),(125,51),(125,18),(149,29),(181,55),(160,281),
+            (154,312),(143,343),(125,380),(118,362),(116,382),(99,404),(91,405),
+            (71,385),(69,359),(63,359),(63,379),(46,341),(32,282)],415/200)
+        im=ImageEnhance.Brightness(im).enhance(1.32)
+        zet(bg,im,300,400,210,-32)
+    elif slug == 'split-pro':
+        im=foto('producten/blender-splitser/winkel/split-pro-beeld/bron/full3_c.png')
+        zet(bg,ImageEnhance.Brightness(im).enhance(1.22),305,397,140,-22)
+    elif slug == 'cosplay-sword':
+        im=foto('producten/blender-splitser/voorbeeld-zwaard/beelden/zwaard-bed-1600x1200.jpg')
+        im=im.crop((89,374,1373,790))
+        a=np.asarray(im.convert('RGB')).astype(float)
+        im=masker(im,np.ptp(a,axis=2)>19)
+        zet(bg,ImageEnhance.Brightness(im).enhance(1.65),300,395,566,24)
 
 
 def tegel(slug, naam, label, tint):
@@ -141,9 +187,26 @@ REEKS = [
     ('click-joints-pro','Click Joints','Pro','#ff9855'),
     ('click-joints-free','Click Joints','Free','#61ebc5'),
     ('click-bind','Click Bind','','#88acff'),
+    ('pose-and-print-bundle','Pro + Bind','Bundle','#ffd36b'),
+    ('free-vroid-figure','VRoid Figure','Free','#fc98bd'),
+    ('no-blender-kit','No Blender Kit','','#b9a2ff'),
+    ('click-cuts','Click Cuts','','#ff836e'),
+    ('split-pro','Split','Pro','#69deff'),
+    ('cosplay-sword','Cosplay Sword','Free','#d1ed68'),
 ]
 
 if __name__ == '__main__':
+    onbekend=set(sys.argv[1:])-{kaart[0] for kaart in REEKS}
+    if onbekend:
+        sys.exit(f'Onbekend product {onbekend}')
     for kaart in REEKS:
         if len(sys.argv)==1 or kaart[0] in sys.argv[1:]:
             tegel(*kaart)
+
+    if len(sys.argv)==1:
+        for px in (120, 400):
+            blad=Image.new('RGB',(3*px+4*12,)*2,'#edeef3')
+            for i,(slug,*_) in enumerate(REEKS):
+                im=Image.open(OUT/f'{slug}-{600 if px==400 else px}.png')
+                blad.paste(im.resize((px,px),L),(12+(i%3)*(px+12),12+(i//3)*(px+12)))
+            blad.save(OUT/f'overzicht-{px}.jpg',quality=95,subsampling=0)
