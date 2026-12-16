@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-undo-20261216T082606",
+   "namespace": "dortus",
+   "value": "Undo-test met venster: bpy.ops vanuit Python maakt geen undo-stap tenzij je undo=True meegeeft (op(..., 'EXEC_DEFAULT', True)), ook ed.undo_redo voor F9; splash weg met Escape, zijbalktab is alleen-lezen, kies hem met een muisklik",
+   "tags": [
+    "bind-undo"
+   ],
+   "createdAt": 1797409566200,
+   "updatedAt": 1797409566200
+  }
+ ]
+}

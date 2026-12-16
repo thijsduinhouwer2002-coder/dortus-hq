@@ -1,0 +1,70 @@
+Click Bind 0.1.0, Ctrl+Z / Ctrl+Shift+Z / F9 met venster (proef/undo.py), 16 dec 2026
+
+CB_UNDO extensie_aan GOED 
+CB_INFO tab niet gezet: bpy_struct: attribute "active_panel_category" from "Region" is read-only
+CB_INFO VRoid: 3 meshes, rig Armature, 6 objecten, 4 meshdata
+CB_BEELD undo\4.2.23-1-voor.png
+CB_UNDO 2_binden_vroid GOED {'FINISHED'}  []
+CB_INFO melding: Bound 3 mesh(es) in 6.35 s|0 of 25152 vertices without weight|119 of 121 bones used (+18 tip bones)|No weight: HairJoint-47abc8e5-1a6d-4b56-a4a2-ce87870c9c4b, HairJoint-5a19dd4b-e27f-4e05-ae88-ce6f37072a1d|Hands: J_Bip_L_Hand refined, J_Bip_R_Hand refined
+CB_UNDO 2_geen_hulpobjecten GOED 
+CB_BEELD undo\4.2.23-2-gebonden.png
+CB_UNDO 3_undo_alles_terug GOED 
+CB_BEELD undo\4.2.23-3-na-undo.png
+CB_UNDO 4_redo_binding_terug GOED 
+CB_BEELD undo\4.2.23-4-na-redo.png
+CB_UNDO 5_operator_in_redo_paneel GOED OBJECT_OT_click_bind
+CB_UNDO 5_f9_bijstellen_een_binding GOED 
+CB_INFO F9: smooth 0, meshes met andere gewichten 3 van 3; melding Bound 3 mesh(es) in 2.57 s|0 of 25152 vertices without weight|119 of 121 bones used (+18 tip bones)|No weight: HairJoint-47abc8e5-1a6d-4b56-a4a2-ce87870c9c4b, HairJoint-5a19dd4b-e27f-4e05-ae88-ce6f37072a1d|Hands: fine skin turned off
+CB_UNDO 5_f9_terug_naar_standaard_zelfde GOED 
+CB_UNDO 5_undo_na_f9_alles_terug GOED 
+CB_BEELD undo\4.2.23-5-undo-na-f9.png
+CB_UNDO 6_geweigerd_niets_veranderd GOED Error: Click Bind: nothing changed. 'figuur' shares its mesh data with 1 other object(s): use Object > Relations > Make  | 
+CB_BEELD undo\4.2.23-6-geweigerd.png
+CB_UNDO 6_undo_na_weigering_alleen_vorige_stap GOED paal.mw: (1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 1.0) -> (1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0)
+CB_BEELD undo\4.2.23-6-undo-na-weigering.png
+CB_UNDO 7_fout_halverwege_niets_over GOED Error: Click Bind failed: geforceerde fout | 
+CB_UNDO 7_undo_na_fout_kopie_terug GOED 
+CB_UNDO 8_figuur_binden GOED 
+CB_UNDO 8_figuur_undo GOED 
+CB_UNDO 8_figuur_redo GOED 
+CB_BEELD undo\4.2.23-8-figuur-redo.png
+CB_INFO paneelbeeld binden {'FINISHED'} 
+CB_INFO zijbalk tab Click Bind breedte 350
+CB_BEELD undo\4.2.23-10-paneel-na-binden.png
+CB_BEELD undo\4.2.23-9-f9-paneel.png
+CB_UNDO_UITSLAG Blender 4.2.23 LTS: 16 van 16 goed
+
+CB_UNDO extensie_aan GOED 
+CB_INFO tab niet gezet: bpy_struct: attribute "active_panel_category" from "Region" is read-only
+CB_INFO VRoid: 3 meshes, rig Armature, 6 objecten, 4 meshdata
+CB_BEELD undo\5.3.0-1-voor.png
+CB_UNDO 2_binden_vroid GOED {'FINISHED'}  []
+CB_INFO melding: Bound 3 mesh(es) in 5.35 s|0 of 25152 vertices without weight|119 of 121 bones used (+18 tip bones)|No weight: HairJoint-47abc8e5-1a6d-4b56-a4a2-ce87870c9c4b, HairJoint-5a19dd4b-e27f-4e05-ae88-ce6f37072a1d|Hands: J_Bip_L_Hand refined, J_Bip_R_Hand refined
+CB_UNDO 2_geen_hulpobjecten GOED 
+CB_BEELD undo\5.3.0-2-gebonden.png
+CB_UNDO 3_undo_alles_terug GOED 
+CB_BEELD undo\5.3.0-3-na-undo.png
+CB_UNDO 4_redo_binding_terug GOED 
+CB_BEELD undo\5.3.0-4-na-redo.png
+CB_UNDO 5_operator_in_redo_paneel GOED OBJECT_OT_click_bind
+CB_UNDO 5_f9_bijstellen_een_binding GOED 
+CB_INFO F9: smooth 0, meshes met andere gewichten 3 van 3; melding Bound 3 mesh(es) in 2.47 s|0 of 25152 vertices without weight|119 of 121 bones used (+18 tip bones)|No weight: HairJoint-47abc8e5-1a6d-4b56-a4a2-ce87870c9c4b, HairJoint-5a19dd4b-e27f-4e05-ae88-ce6f37072a1d|Hands: fine skin turned off
+CB_UNDO 5_f9_terug_naar_standaard_zelfde GOED 
+CB_UNDO 5_undo_na_f9_alles_terug GOED 
+CB_BEELD undo\5.3.0-5-undo-na-f9.png
+CB_UNDO 6_geweigerd_niets_veranderd GOED Error: Click Bind: nothing changed. 'figuur' shares its mesh data with 1 other object(s): use Object > Relations > Make  | 
+CB_BEELD undo\5.3.0-6-geweigerd.png
+CB_UNDO 6_undo_na_weigering_alleen_vorige_stap GOED paal.mw: (1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 1.0) -> (1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0)
+CB_BEELD undo\5.3.0-6-undo-na-weigering.png
+CB_UNDO 7_fout_halverwege_niets_over GOED Error: Click Bind failed: geforceerde fout | 
+CB_UNDO 7_undo_na_fout_kopie_terug GOED 
+CB_UNDO 8_figuur_binden GOED 
+CB_UNDO 8_figuur_undo GOED 
+CB_UNDO 8_figuur_redo GOED 
+CB_BEELD undo\5.3.0-8-figuur-redo.png
+CB_INFO paneelbeeld binden {'FINISHED'} 
+CB_INFO zijbalk tab Click Bind breedte 610
+CB_BEELD undo\5.3.0-10-paneel-na-binden.png
+CB_BEELD undo\5.3.0-9-f9-paneel.png
+CB_UNDO_UITSLAG Blender 5.3.0: 16 van 16 goed
+
