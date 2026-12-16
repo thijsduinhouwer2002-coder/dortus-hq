@@ -1,4 +1,4 @@
-STATUS: NIET GEKEURD (keuring loopt)
+STATUS: GEPLAATST 16 dec (Lotte ja 8/8/8): Superhive-titel A live (curl GEZIEN), site-knoppen live met K2 (Get Pro/Get Studio on Superhive, curl GEZIEN), mail NIET verstuurd (kopers niet bereikbaar), add-on-regel bij volgende release. Was: STATUS: NIET GEKEURD (keuring loopt)
 
 # Superhive: stap 1, 3 en 4 klaar om te plaatsen (wo 16 dec 2026)
 

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261216T182555",
+   "namespace": "dortus",
+   "value": "Superhive-ratings: JSON-LD zonder aggregateRating = 0 ratings; productpagina heeft twee varianten (Personal 26083, Studio 26084), dus een Studio-knop naar Superhive moet Studio heten; diff toetsen met git apply --check",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797445555400,
+   "updatedAt": 1797445555400
+  }
+ ]
+}
