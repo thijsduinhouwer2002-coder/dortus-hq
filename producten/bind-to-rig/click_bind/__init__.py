@@ -4,15 +4,6 @@ import bpy
 
 from . import controle, kern
 
-bl_info = {
-    "name": "Click Bind",
-    "author": "Dortus",
-    "version": (0, 1, 0),
-    "blender": (4, 2, 0),
-    "location": "View3D > Sidebar > Click Bind, and Object > Parent",
-    "description": "Fixes Bone Heat Weighting: failed to find solution. Weights for messy models in one click",
-    "category": "Rigging",
-}
 
 
 def _meshes(context):

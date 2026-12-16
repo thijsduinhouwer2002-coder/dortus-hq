@@ -6,6 +6,7 @@ name = "Click Bind"
 tagline = "Bind to rig when Bone Heat Weighting fails to find a solution"
 maintainer = "Dortus"
 type = "add-on"
+website = "https://dortus.com"
 
 tags = ["Rigging", "Animation"]
 
