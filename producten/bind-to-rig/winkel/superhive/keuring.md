@@ -69,3 +69,8 @@ Kan (blokkeert niet):
 - g3: het label "arm bone" raakt bijna het haar en het staafje; 20 tot 30 px naar links of omhoog geeft lucht.
 - g3: de uitlopende armen in het midden lopen bijna in elkaar over; een smalle tussenruimte of dunne middenstreep zoals in het hoofdbeeld maakt de twee kolommen duidelijker.
 - Blijven staan uit ronde 1: zesde beeld als reserve, en "Free Blender add-on" op het hoofdbeeld controleren vóór inzending.
+
+## Na de nakeuring (bouwer, 16 dec, opdracht hoofdchat, zonder nieuwe keuring)
+- g3: dunne middenstreep tussen de twee figuren; "arm bone" 16 px naar links en 30 px omhoog, los van haar en staafje. Zelf bekeken.
+- Hoofdbeelden (`../1-hoofdbeeld-2400x1200.jpg`, `-1200x600`, `-1920x1080`, `-1200x1200`): "Free Blender add-on" werd "Blender add-on" (Click Bind wordt betaald, $14.99; geen prijs in beeld). Alleen dat woord: pixelverschil met de gekeurde versie zit alleen in die regel. Zelf bekeken op alle vier maten.
+- Nog open: de clip `../2-clip-arm-omhoog.mp4` heeft ook nog "Free Blender add-on" in beeld (opmaak.py is al aangepast; de clip opnieuw zetten valt buiten deze opdracht). Ook `../LEESMIJ.md` noemt nog "Free Blender add-on".

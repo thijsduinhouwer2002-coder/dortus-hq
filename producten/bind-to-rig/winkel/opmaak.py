@@ -127,7 +127,7 @@ def opmaak(werk, uit):
 
     def links(d):
         d.text((44, 470), "Click Bind", font=font(90), fill=WIT)
-        d.text((49, 591), "Free Blender add-on", font=font(42), fill=GROEN)
+        d.text((49, 591), "Blender add-on", font=font(42), fill=GROEN)
         d.text((49, 680), "orange = arm bone", font=font(38), fill=ORANJE)
     bg, laag = donker(werk, pos["zestien"], 1920, 1080, 420, 0, None, 0.8, links, font, ORANJE, bot_label=False)
     bp, lp = os.path.join(werk, "clip-bg.png"), os.path.join(werk, "clip-tekst.png")
@@ -216,7 +216,7 @@ def breed(werk, uit, pos, font, bewaar, ORANJE):
     def links(x, y, s):
         def t(d):
             d.text((x, y), "Click Bind", font=font(round(116 * s)), fill=WIT)
-            d.text((x + 6 * s, y + 155 * s), "Free Blender add-on", font=font(round(54 * s)), fill=GROEN)
+            d.text((x + 6 * s, y + 155 * s), "Blender add-on", font=font(round(54 * s)), fill=GROEN)
             for i, r in enumerate(belofte):
                 d.text((x + 6 * s, y + 250 * s + i * 56 * s), r, font=font(round(44 * s), False), fill=LICHT)
         return t
@@ -228,7 +228,7 @@ def breed(werk, uit, pos, font, bewaar, ORANJE):
 
     def boven(d):
         d.text((40, 34), "Click Bind", font=font(110), fill=WIT)
-        d.text((48, 168), "Free Blender add-on", font=font(50), fill=GROEN)
+        d.text((48, 168), "Blender add-on", font=font(50), fill=GROEN)
     bg = donker(werk, pos["vierkant-d"], 1200, 1200, 0, 240, "vierkant-d.png", 0.62, boven, font, ORANJE,
                 cb_kop="With Click Bind", fout_regels=["\"Bone Heat Weighting:", "failed to find solution\""], halve=True)
     bewaar(bg, "1-hoofdbeeld-1200x1200.jpg")
