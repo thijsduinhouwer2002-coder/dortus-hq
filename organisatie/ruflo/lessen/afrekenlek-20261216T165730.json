@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-afrekenlek-20261216T165730",
+   "namespace": "dortus",
+   "value": "Gumroad-kassa lezen met curl: gumroad.com/checkout?product=<permalink> geeft supports_paypal, cross_sells en opties; bij eigen-HTML-pagina's staat de echte permalink in iframe src /l/<id>/landing/embed. Abandoned-cart-workflow vraagt 100 dollar saldo na kosten plus een uitbetaling; PayPal Connect telt niet mee",
+   "tags": [
+    "afrekenlek"
+   ],
+   "createdAt": 1797440250121,
+   "updatedAt": 1797440250121
+  }
+ ]
+}
