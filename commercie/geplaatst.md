@@ -828,3 +828,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 - 16 dec 00:57 hoofdchat: bewijs-vraag mail 1 (WOORIYA) niet verstuurd: vervalt, want hij krijgt de review- en testermail C4 (kaart 2026-12-16-reviews-en-testers.md: één mail per persoon).
 - 16 dec 01:00 hoofdchat: affiliate-ronde mail 1 (猫電めうる, @meuden) verstuurd via Chrome Gmail u/4, gekeurde tekst letterlijk, 'Bericht gestuurd' GEZIEN. BOOTH 18+ vooraf: 0 van 13 adult. Dagtelling 16 dec: 2.
 - 16 dec 01:22 hoofdchat: affiliate-ronde mail 2 (おうまゆう, @OUMAU) verstuurd via Chrome Gmail u/4, gekeurde tekst letterlijk, 'Bericht gestuurd' GEZIEN. BOOTH 18+ vooraf: 0 van 8 adult. Dagtelling 16 dec: 3.
+- 16 dec 02:08 hoofdchat: outreach ronde 8 mail 6 (TokyoMakers 東京九段工作ラボ) verstuurd via Chrome Gmail u/4, gekeurde tekst letterlijk, 'Bericht gestuurd' GEZIEN. Dagtelling 16 dec: 4. Mail 7 (AobecoArt, formulier) volgt om 02:30.
