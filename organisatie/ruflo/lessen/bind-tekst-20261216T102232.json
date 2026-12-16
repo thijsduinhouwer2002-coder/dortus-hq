@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bind-tekst-20261216T102232",
+   "namespace": "dortus",
+   "value": "Sitepagina: CSS-klassen eerst nalezen (.droom dwingt 16:9 af, .steps strong is een blok); headless Edge snijdt smal af onder ongeveer 500 px, vergelijk met een bestaande pagina",
+   "tags": [
+    "bind-tekst"
+   ],
+   "createdAt": 1797416553057,
+   "updatedAt": 1797416553057
+  }
+ ]
+}

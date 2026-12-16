@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-bind-pagina-20261216T101908",
+   "namespace": "dortus",
+   "value": "Productpagina keuren: tekst en links kloppen vaak al; wat ontbreekt is de droom in beeld. Leg de pagina naast het hoofdbeeld van de concurrent (SkinKit toont een geposeerd figuur plus video). Let ook op CRLF naar LF in bewerkte html, dat maakt de diff onleesbaar.",
+   "tags": [
+    "keurder-bind-pagina"
+   ],
+   "createdAt": 1797416349001,
+   "updatedAt": 1797416349001
+  }
+ ]
+}
