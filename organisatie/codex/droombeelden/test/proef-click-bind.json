@@ -1,0 +1,28 @@
+{
+  "titel": "Gumroad | click-bind | nieuwe weergave van de functie",
+  "rol": "You use Blender and want to turn a VRoid or other anime character into a posable rig, but the automatic weights fail or the mesh deforms badly. You browse Gumroad and only see the small square thumbnail of each product. Based on this image alone, which product would you click first and most likely download or buy?",
+  "ons": [
+    {
+      "naam": "NIEUW click-bind",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/tegels/click-bind-1200.png"
+    },
+    {
+      "naam": "HUIDIG LIVE: Gumroad-thumbnail nu op het profiel (curl 16 dec)",
+      "url": "https://public-files.gumroad.com/eonevzswuc07a7et5kqt2q782rgh"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Weight Paint Tools ($12, 108 beoordelingen, Gumroad-zoekopdracht 'skinning blender addon', curl 16 dec)",
+      "url": "https://public-files.gumroad.com/9ufiqs5don6slqdz0yxhxe11biqf"
+    },
+    {
+      "naam": "Adaptive Auto Skinning ($35, Gumroad, curl 16 dec)",
+      "url": "https://public-files.gumroad.com/xuhzs8q5ntx85oc0jfwxvzbont7y"
+    },
+    {
+      "naam": "Super Skin Pro ($20, 13 beoordelingen, Gumroad, curl 16 dec)",
+      "url": "https://public-files.gumroad.com/5f68sp6dkhwpj13s1nsl51livxhr"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "titel": "Click Joints Pro | Drie avatars tegenover de huidige opening",
+  "rol": "You want to turn your own rigged avatar into a poseable figure for 3D printing. Which Blender add-on page would you investigate first? Judge the clarity of the transformation and how much the result earns your trust. Penalize ambiguous physical print claims.",
+  "ons": [
+    {
+      "naam": "NIEUW drie avatars",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/01-avatar.jpg"
+    },
+    {
+      "naam": "HUIDIG LIVE Gumroad",
+      "url": "https://public-files.gumroad.com/g8krspw3yh9xnjuh0hbkoj30tqks"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave",
+      "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"
+    },
+    {
+      "naam": "Cut Flex",
+      "url": "https://assets.superhivemarket.com/store/product/266047/image/xlarge-813ffe7a58b7103639104b43e4c7dcfd.png"
+    },
+    {
+      "naam": "Pose to Print",
+      "url": "https://assets.superhivemarket.com/store/product/268298/image/xlarge-e3d5552d6a10daf29fc66e2c0c1dca1a.jpeg"
+    }
+  ]
+}

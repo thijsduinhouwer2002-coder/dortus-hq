@@ -1,0 +1,28 @@
+{
+  "titel": "Gumroad | cosplay-sword | nieuwe weergave van de functie",
+  "rol": "You own a home 3D printer and want to print a cosplay sword or prop. You browse Gumroad for sword STL files and only see the small square thumbnail of each product. Based on this image alone, which product would you click first and most likely download or buy?",
+  "ons": [
+    {
+      "naam": "NIEUW cosplay-sword",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/tegels/cosplay-sword-1200.png"
+    },
+    {
+      "naam": "HUIDIG LIVE: Gumroad-thumbnail nu op het profiel (curl 16 dec)",
+      "url": "https://public-files.gumroad.com/eusf87bs6lfs6x8uebi2rib4u5gw"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Power Sword, VRChat + STL ($5, Gumroad-zoekopdracht 'free sword stl', curl 16 dec)",
+      "url": "https://public-files.gumroad.com/gxzbm9gub0xmzc6dqde0y27mwrl1"
+    },
+    {
+      "naam": "Pumm-Ra Gauntlet + Dagger + Sword real size ($10, Gumroad 'cosplay sword stl', curl 16 dec)",
+      "url": "https://public-files.gumroad.com/7ibaiv3egzggfit4ho62sfqs15ql"
+    },
+    {
+      "naam": "Sword of Achilles ($2, Gumroad 'free sword stl', curl 16 dec)",
+      "url": "https://public-files.gumroad.com/fnm382ocec3b7knncpccqfrzakh3"
+    }
+  ]
+}
