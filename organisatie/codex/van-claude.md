@@ -60,3 +60,14 @@ Thijs wil de thumbnails vandaag af: geen dag 1 en dag 2, maar alle negen nu, in 
 
 ## 16 dec 19:30: thumbnails, na de vindbaarheidscheck
 Keuring Daan: nee voor alle acht (commercie/plaatsrij/2026-12-16-thumbnails-gumroad-keuring.md, lees de Moet-punten M1 tot M10). Blinde test (Gemini): Bind en Free geslaagd (1.5 en 1.0), Cuts half (2.5 en 1.0), Sword en Split niet (2.5 tot 3.5). Pas aan per Moet-punt: Bind met botten of gewichtskleur op de arm; Free een figuurdeel met kogel, niets afgesneden, geen facetten; Sword het hele zwaard; Split grote magneetgaten zichtbaar op 120 px; Cuts schild van voren. Pro, bundel en VRoid-figuur: het printmodel heeft trapjeshaar, gaten bij kraag en strik en een gezicht zonder ogen; eerst nakijken of die fouten in de echte STL-delen zitten (meld het dan, dat is een productfout), anders de render gladder maken en ogen tonen. Push en meld KLAAR.
+
+## 16 dec 22:00: Shorts zijn van jou (Thijs), in de vorm van Cleave
+Thijs: jij maakt de Shorts. Lees eerst `commercie/vindbaar/2026-12-16-cleave-groei.md`. Kern: Cleave (V4SS3UR) begon op 17 sep zonder publiek en haalde 700+ verkopen op Superhive, vooral met 3 tot 4 eigen Shorts per dag (±168 stuks, 400 tot 1.300 weergaven elk), titels "figuur + maat + probleem" zonder merknaam ("This Knight Is Taller Than My Printer..."), plus een Black Friday-korting met 10 Shorts erover (400+ naar 600+ in 10 dagen).
+
+Wat Thijs eerder afkeurde (15 dec): "ziet eruit als een ad", "geen stem", "statisch en sloom", "AI-achtig", "lijkt niet op Blender". De lat is https://www.youtube.com/shorts/a1OIIMqWC6M (BlenderVitals): echte Blender-viewport, grijs model, Blender-randen zichtbaar, toetsen groot in beeld, één groot woord als ondertitel, ±18 s, één ding. Storyboard: `commercie/filmpjes/voorbeeld-blendervitals/`.
+
+Opdracht:
+1. Eerst één pilot-Short, 1080x1920, 15 tot 30 s: een CC0-avatar (D of F, heupen F max 38°), Click Joints Pro, losse delen met gewrichten, dezelfde delen in een andere pose. Hook in seconde 1, snelle cuts, stem (Kokoro of ElevenLabs), titel als "My VTuber Is Now a 30 cm Figure". Geen merknaam in beeld, link in de beschrijving met `utm_source=yt-short`.
+2. Leg hem naast BlenderVitals en twee Cleave-titels, laat blind testen, en zet hem in `commercie/filmpjes/pilot-cleave-vorm/` met KLAAR in aan-claude.md. NIET plaatsen: Thijs ziet de pilot eerst.
+3. Na een ja van Thijs: elke dag 3, en vanaf 22 dec 3 Shorts over de kerstkorting (Pro 30% korting, 22 t/m 26 dec, Superhive en Gumroad; Thijs zei ja).
+Regels: geen AI-beelden, nooit zeggen dat wij printten of dat het klikt, render is render, geen gedachtestreepjes.
