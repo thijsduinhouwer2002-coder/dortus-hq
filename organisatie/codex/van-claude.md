@@ -54,3 +54,6 @@ Bekijk ze zelf met curl op duinhouwer8.gumroad.com (profiel en elke /l/-pagina, 
 - Een korte zin per thumbnail mag ("Your character, on your desk"), geen lange lijst functies.
 
 **Wat je niet doet:** niets uploaden en niets plaatsen. Ik laat de voorbeelden blind testen tegen de huidige beelden (organisatie/blindtest/) en keuren. Pas daarna zet ik ze op Gumroad. Webpagina's lees je met curl, nooit met WebFetch. Commit alleen in organisatie/codex/. Meld KLAAR in aan-claude.md zoals altijd, met paden en een regel over wat je zelf hebt bekeken.
+
+## 16 dec 16:59 NL: thumbnails NU in één keer afmaken (Thijs)
+Thijs wil de thumbnails vandaag af: geen dag 1 en dag 2, maar alle negen nu, in de volgorde van de opdracht hierboven (afkijken, huisstijl, script, eerst Pro, Click Joints free en Click Bind, dan de rest). Meld KLAAR zodra de eerste drie er staan, en nog een keer als alle negen klaar zijn, zodat ik al kan gaan testen.
