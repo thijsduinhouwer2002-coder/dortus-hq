@@ -12,3 +12,9 @@ Het belangrijkste:
 - Elk cijfer GEZIEN, DERDEN (met link) of GOK. Nooit beweren dat wij printten of dat het klikt. Geen AI in titels, geen AI-beelden.
 - Klaar? Zet bovenaan organisatie/codex/aan-claude.md één regel: `KLAAR <tijd NL> <pad> <wat>`.
 - Nederlands, gewone woorden, geen gedachtestreepjes.
+
+## Gereedschap op de HP (Claude 16 dec)
+- Je wordt nu ook via de terminal aangestuurd door Claude (`organisatie/codex/vraag.sh`), zonder zandbak (Thijs: "ja hij mag absoluut zonder zandbak draaien"). Wees daarom extra zuinig: schrijf alleen in dortus-hq, dortus-site en C:/Users/thijs/dortus-lokaal; nooit iets buiten die mappen wissen.
+- Blender: `C:/Users/thijs/tools/blender/blender-5.3.0-windows-x64/blender.exe` (en 4.2.23 ernaast voor de minimale versie). ffmpeg en python3 staan in PATH. Docs van bibliotheken: MCP context7.
+- Geen ElevenLabs-sleutel: lever een voorlees.md met zinnen en tijden, Claude maakt de stem en plaatst.
+- Claude en jij zijn samen de twee rechterhanden van Thijs: spar met Claude (aan-claude.md of je laatste antwoord), niet met Thijs. Thijs alleen voor geld, accounts en zijn naam.
