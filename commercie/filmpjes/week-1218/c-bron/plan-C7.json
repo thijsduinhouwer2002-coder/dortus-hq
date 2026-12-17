@@ -1,0 +1,63 @@
+{
+ "hook": "THE BONES DECIDE THE CUTS",
+ "zinnen": [
+  {
+   "tekst": "The bones decide where to cut.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/botten.mp4",
+    "van": 1.2,
+    "tot": 3.0
+   }
+  },
+  {
+   "tekst": "Your avatar already has a skeleton.",
+   "beeld": {
+    "bron": "commercie/filmpjes/ruw-voor-codex/d-1-avatar-draai.mp4",
+    "van": 0.0,
+    "tot": 1.8
+   }
+  },
+  {
+   "tekst": "Each big bend in the rig becomes a joint.",
+   "beeld": {
+    "bron": "commercie/filmpjes/ruw-voor-codex/d-1-avatar-draai.mp4",
+    "van": 1.5,
+    "tot": 3.5
+   }
+  },
+  {
+   "tekst": "The joints go where the bones bend.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/botten.mp4",
+    "van": 0.0,
+    "tot": 1.4,
+    "zoom": 0.08
+   }
+  },
+  {
+   "tekst": "A ball at the shoulder.",
+   "beeld": {
+    "bron": "commercie/filmpjes/ruw-voor-codex/d-5a-kogel.mp4",
+    "van": 0.0,
+    "tot": 3.2
+   }
+  },
+  {
+   "tekst": "A hinge at the knee.",
+   "beeld": {
+    "bron": "commercie/filmpjes/ruw-voor-codex/d-5b-scharnier.mp4",
+    "van": 0.3,
+    "tot": 3.2
+   }
+  },
+  {
+   "tekst": "Ten parts, cut right at the bones.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/botten.mp4",
+    "van": 2.6,
+    "tot": 5.0,
+    "zoom": 0.06
+   }
+  }
+ ]
+}

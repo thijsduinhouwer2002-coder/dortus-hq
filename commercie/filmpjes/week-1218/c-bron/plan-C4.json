@@ -1,0 +1,74 @@
+{
+ "hook": "HER HIPS CAN'T BE BALLS",
+ "zinnen": [
+  {
+   "tekst": "Her hips can't be ball joints.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/heup.mp4",
+    "van": 0.0,
+    "tot": 1.0,
+    "zoom": 0.08
+   }
+  },
+  {
+   "tekst": "Look how close the thighs sit.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/heup.mp4",
+    "van": 0.0,
+    "tot": 1.0,
+    "zoom": 0.15
+   }
+  },
+  {
+   "tekst": "A ball needs room all around it.",
+   "beeld": {
+    "bron": "commercie/filmpjes/ruw-voor-codex/d-5a-kogel.mp4",
+    "van": 0.0,
+    "tot": 3.2
+   }
+  },
+  {
+   "tekst": "The shoulder has that room. The hip doesn't.",
+   "beeld": {
+    "bron": "commercie/filmpjes/ruw-voor-codex/d-5a-kogel.mp4",
+    "van": 1.0,
+    "tot": 3.2
+   }
+  },
+  {
+   "tekst": "So the hips get hinges instead.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/heup.mp4",
+    "van": 0.9,
+    "tot": 2.4
+   }
+  },
+  {
+   "tekst": "They swing forward, like a step.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/heup.mp4",
+    "van": 1.3,
+    "tot": 3.0
+   }
+  },
+  {
+   "tekst": "This one goes up to 56 degrees.",
+   "uitspraak": "This one goes up to fifty six degrees.",
+   "groot": "0–56°",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/heup.mp4",
+    "van": 2.6,
+    "tot": 4.0,
+    "zoom": 0.08
+   }
+  },
+  {
+   "tekst": "Ball where there's room, hinge where there isn't.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/heup.mp4",
+    "van": 3.6,
+    "tot": 5.0
+   }
+  }
+ ]
+}

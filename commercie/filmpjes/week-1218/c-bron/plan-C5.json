@@ -1,0 +1,96 @@
+{
+ "hook": "HER NECK CAN'T BE A HINGE",
+ "zinnen": [
+  {
+   "tekst": "A neck can't be a hinge.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/nek.mp4",
+    "van": 0.3,
+    "tot": 1.8
+   }
+  },
+  {
+   "tekst": "A head tilts, nods and turns.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/nek.mp4",
+    "van": 1.5,
+    "tot": 3.5
+   }
+  },
+  {
+   "tekst": "So the neck gets a ball joint.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/nek.mp4",
+    "van": 2.5,
+    "tot": 4.5,
+    "zoom": 0.08
+   }
+  },
+  {
+   "tekst": "On this figure, 20 degrees each way.",
+   "uitspraak": "On this figure, twenty degrees each way.",
+   "groot": "±20°",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/nek.mp4",
+    "van": 0.0,
+    "tot": 2.0
+   }
+  },
+  {
+   "tekst": "The ball sits on top of the neck.",
+   "beeld": {
+    "bron": "commercie/filmpjes/codex-vroid-af/vroid-neck-nieuw-kit.mp4",
+    "van": 5.0,
+    "tot": 7.0,
+    "crop": [
+     146,
+     0,
+     788,
+     1400
+    ]
+   }
+  },
+  {
+   "tekst": "The socket is inside the head.",
+   "beeld": {
+    "bron": "commercie/filmpjes/codex-vroid-af/vroid-neck-nieuw-kit.mp4",
+    "van": 7.0,
+    "tot": 9.4,
+    "crop": [
+     146,
+     0,
+     788,
+     1400
+    ]
+   }
+  },
+  {
+   "tekst": "Put it back, and she can look around.",
+   "beeld": {
+    "bron": "commercie/filmpjes/codex-vroid-af/vroid-neck-nieuw-kit.mp4",
+    "van": 9.43,
+    "tot": 11.4,
+    "crop": [
+     146,
+     0,
+     788,
+     1400
+    ]
+   }
+  },
+  {
+   "tekst": "Ball for the neck, hinge for the knee.",
+   "beeld": {
+    "bron": "C:/Users/thijs/Projects/dortus-site/click-joints/media/clips/clip-2-knee-stop.mp4",
+    "van": 6.6,
+    "tot": 9.0,
+    "crop": [
+     200,
+     640,
+     608,
+     1080
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "hook": "WHERE DO YOU CUT HER?",
+ "zinnen": [
+  {
+   "tekst": "Don't print her in one piece.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 0.0,
+    "tot": 1.5
+   }
+  },
+  {
+   "tekst": "Cut her at the joints instead.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 0.4,
+    "tot": 1.6
+   }
+  },
+  {
+   "tekst": "The head.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 1.6,
+    "tot": 2.45
+   }
+  },
+  {
+   "tekst": "The body.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 2.45,
+    "tot": 3.3
+   }
+  },
+  {
+   "tekst": "Upper arms.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 3.3,
+    "tot": 4.15
+   }
+  },
+  {
+   "tekst": "Forearms.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 4.15,
+    "tot": 5.0
+   }
+  },
+  {
+   "tekst": "Thighs.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 5.0,
+    "tot": 5.85
+   }
+  },
+  {
+   "tekst": "And shins.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 5.85,
+    "tot": 6.7
+   }
+  },
+  {
+   "tekst": "Ten parts, joined by nine joints.",
+   "groot": "10 PARTS",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/delen.mp4",
+    "van": 6.6,
+    "tot": 7.2,
+    "zoom": 0.1
+   }
+  },
+  {
+   "tekst": "Each part saves as its own STL file.",
+   "groot": "10 STL",
+   "groot_y": 1750,
+   "beeld": {
+    "bron": "C:/Users/thijs/Projects/dortus-site/click-joints/media/clips/clip-4-stl-per-part.mp4",
+    "van": 7.3,
+    "tot": 10.0,
+    "crop": [
+     300,
+     740,
+     562,
+     1000
+    ]
+   }
+  }
+ ]
+}

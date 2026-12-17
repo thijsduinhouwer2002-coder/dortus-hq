@@ -1,0 +1,95 @@
+{
+ "hook": "THIS KNEE BENDS TOO FAR",
+ "zinnen": [
+  {
+   "tekst": "This knee bends too far.",
+   "woord_y": 1600,
+   "beeld": {
+    "bron": "C:/Users/thijs/Projects/dortus-site/click-joints/media/clips/clip-3-red-past-limit.mp4",
+    "van": 2.7,
+    "tot": 4.6,
+    "crop": [
+     60,
+     640,
+     700,
+     1080
+    ],
+    "pad": true
+   }
+  },
+  {
+   "tekst": "In Blender, a leg can bend anywhere.",
+   "woord_y": 1600,
+   "beeld": {
+    "bron": "C:/Users/thijs/Projects/dortus-site/click-joints/media/clips/clip-3-red-past-limit.mp4",
+    "van": 0.0,
+    "tot": 2.4,
+    "crop": [
+     60,
+     640,
+     700,
+     1080
+    ],
+    "pad": true
+   }
+  },
+  {
+   "tekst": "This one has a stop at 135 degrees.",
+   "uitspraak": "This one has a stop at one hundred thirty five degrees.",
+   "groot": "0–135°",
+   "beeld": {
+    "bron": "commercie/filmpjes/ruw-voor-codex/d-5b-scharnier.mp4",
+    "van": 0.3,
+    "tot": 3.2
+   }
+  },
+  {
+   "tekst": "Go past it, and the part turns red.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/rood.mp4",
+    "van": 0.6,
+    "tot": 2.2
+   }
+  },
+  {
+   "tekst": "The label tells you how far: 15 degrees.",
+   "uitspraak": "The label tells you how far. Fifteen degrees.",
+   "groot": "+15°",
+   "woord_y": 1600,
+   "beeld": {
+    "bron": "C:/Users/thijs/Projects/dortus-site/click-joints/media/clips/clip-3-red-past-limit.mp4",
+    "van": 4.4,
+    "tot": 6.0,
+    "zoom": 0.18,
+    "zoom_xy": [
+     420,
+     1250
+    ],
+    "crop": [
+     60,
+     640,
+     700,
+     1080
+    ],
+    "pad": true
+   }
+  },
+  {
+   "tekst": "Bring it back until the red is gone.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/rood.mp4",
+    "van": 3.0,
+    "tot": 4.4
+   }
+  },
+  {
+   "tekst": "Green again. Now the pose fits the joints.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/rood.mp4",
+    "van": 4.2,
+    "tot": 5.5,
+    "zoom": 0.06
+   }
+  }
+ ]
+}
