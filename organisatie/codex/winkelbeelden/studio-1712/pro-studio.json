@@ -1,0 +1,28 @@
+{
+  "titel": "Click Joints Pro | studio en huidige Gumroad-omslag",
+  "rol": "You have a VRoid avatar or a character made in a 3D tool and dream of printing it as a posable figure with real joints on your home 3D printer. You browse Gumroad for a paid Blender add-on that turns your character into print-ready jointed parts. You only see the main product image of each listing. Based on this image alone, which product would you click first and most likely buy?",
+  "ons": [
+    {
+      "naam": "Studio breed",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/winkelbeelden/studio-1712/pro-1280.jpg"
+    },
+    {
+      "naam": "HUIDIG LIVE",
+      "url": "https://public-files.gumroad.com/g8krspw3yh9xnjuh0hbkoj30tqks"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave",
+      "url": "https://assets.superhivemarket.com/store/product/264651/image/xlarge-40fa5c2d6ae39125cd932fe28b2ddab2.jpeg"
+    },
+    {
+      "naam": "CatPin",
+      "url": "https://public-files.gumroad.com/a0wz8ly669d8y8ibl732iqpz2hvz"
+    },
+    {
+      "naam": "SlicerJoint Pro",
+      "url": "https://public-files.gumroad.com/z3hj1xqaykq4pq1t387stxix2p2w"
+    }
+  ]
+}

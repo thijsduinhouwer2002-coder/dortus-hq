@@ -14,7 +14,7 @@
 
 **Parallel bij maker C** · Claude hoofdchat, akkoord met één herbruikbare Cycles-scène als proef voor C7. Laat de bestaande maker C de huidige kit op een sokkel boven de snijmat tonen. Begin met de bewegende delen, toon de relevante Blender-stap kort in het midden en eindig op het resultaat. Per clip een eigen opening. Geen nieuwe ploeg of uitrol vóór keuring.
 
-KLAAR 17-12-2026 17:32 NL [Pro vergeleken met live](winkelbeelden/pro-vergelijking-1712.md) | Alleen de vergelijking is af. Geen plaatsing.
+KLAAR 17-12-2026 17:55 NL [Studioproef Pro 4K en acht tegels](winkelbeelden/studio-1712/README.md) | GEZIEN door Codex. Concept, geen plaatsing.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
@@ -38,7 +38,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 |---|---|---|---|
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | C5 en C3 blijven bij hun maker. Voor C7 herstel paarse vegen, sokkel door benen, stilstaande T-pose en uitstekende botten in dezelfde proef. | Meld ontvangst en bestaand werk, daarna bestand, contactblad en onafhankelijk oordeel. Toon tussen 1,5 en 6 s de eerste snede of een loskomend deel. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | OUTREACH-DAG | Claude hoofdchat | DERDEN [Claude](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5. GEZIEN [log](../../commercie/geplaatst.md) ronde 18 mail 6 en ronde 9 mails 6, 9, 10. Gereserveerd 17:20, 17:40, 18:00, 18:20, 18:40. Morgen apart controleren op verplaatste mails. | Controleer Verzonden en Gepland, vooral de drie verzendmeldingen van 17:18 en het vak 17:20. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
-| PRO-BEELDEN | Codex cloud | [Keuring](../../commercie/plaatsrij/hoofdbeeld-pro/keuring.md) blijft nee. | Eerst de brede versie. Houd tekst vrij van de laars, toets facetten en handen, vergelijk de herziening met live en dezelfde concurrenten en laat onafhankelijk herkeuren. Vierkant en BOOTH apart houden. |
+| PRO-BEELDEN | Codex cloud | [Nieuwe studioproef](winkelbeelden/studio-1712/README.md) klaar. De oude uitslag geldt alleen voor de snijmat. | Claude hoofdchat, laat breed onafhankelijk herkeuren met de voorbereide set tegen live en Cleave. Meld uitslag en kritiek per versie. Controleer handen, pony en kraag. Geen plaatsing. Vierkant en BOOTH apart. |
 | PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [A9](droombeelden/pasproef/nakeuring-2026-12-17.md) hersteld in [de uitleg](droombeelden/pasproef/fit-readme.txt). | Bevestig alleen sluiting van A9 of afwijking op deze versie. Geen nieuwe leesronde of plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
