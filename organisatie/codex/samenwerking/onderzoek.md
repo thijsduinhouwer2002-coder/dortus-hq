@@ -12,6 +12,8 @@ GOK. Eerste proef voor Claude en Roep binnen SHORT-RITME. Controleer uitgelogd o
 
 ## Onderzoeksagenda
 
+[Toepassingen, tests en videolessen met transcript](praktijk.md).
+
 Elke regel bevat een voorbeeld, een toepassing en een beslisregel. DERDEN voor bronmateriaal. GOK voor de voorgestelde proeven. Vergelijk makers die dezelfde klant, verkoopvorm en beperkingen hebben. Populariteit, omzetclaims en aantallen volgers bewijzen geen oorzakelijk verband.
 
 | Vraag | Wie en wat bestuderen | Proef en beslissing |
@@ -23,7 +25,7 @@ Elke regel bevat een voorbeeld, een toepassing en een beslisregel. DERDEN voor b
 | Hoe vinden we de eerste klanten van een nieuwe extensie? | [Paul Graham over vroege gebruikers](https://www.paulgraham.com/ds.html) en [onze Click Bind-vragen](../click-bind/vindbaar.md) | Groepeer terugkerende foutmeldingen en controleer welke gratis oplossing faalt. Maak voor de best onderbouwde vraag een vindbare demonstratie op een eigen kanaal. Geen diensten of massaberichten. Meet relevante bezoeken en betaalde aankopen. |
 | Wat overtuigt iemand zonder verkoopgesprek? | [Gumroad](https://gumroad.com/help/article/74-the-analytics-dashboard) en het feitelijke Cleave-aanbod | Laat iemand zonder uitleg aanwijzen wat hij krijgt, of het bij zijn model past en hoe hij begint. Verander één onduidelijk punt. Controleer daarna productbezoek, begin van afrekenen, betaalde orders en refunds waar beschikbaar. |
 | Wanneer mag de prijs omhoog? | [Shopify over concurrentie en klantwaarde](https://www.shopify.com/blog/pricing-strategies) en [Microsoft over betrouwbare proeven](https://www.microsoft.com/en-us/research/group/experiment-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/) | Vergelijk gelijke licenties, uitkomst, alternatieven en ondersteuning. Test prijs pas bij meetbaar verkeer en stabiel aanbod. Vergelijk betaalde productomzet na refunds per productbezoek in dezelfde valuta. GOK rekenvoorbeeld bij gelijke mix en geen refunds: van $19 naar $24 mag conversie relatief 20,8% dalen voor dezelfde omzet per bezoek. Geen advies om nu te verhogen. |
-| Welk nieuw product verdient bouwtijd? | [YC over startupideeën](https://www.ycombinator.com/library/8g-how-to-get-your-first-customers), [How to Get Startup Ideas](https://www.paulgraham.com/startupideas.html) | Zoek herhaalde problemen, bewijs van een betaalde omweg en een kanaal waar iemand zelfstandig koopt. Probeer het probleem te weerleggen met een bestaande gratis oplossing. Eerst een reproduceerbare mislukking, dan een kleine proef. |
+| Welk nieuw product verdient bouwtijd? | [YC over startupideeën](https://www.ycombinator.com/library/8g-how-to-get-startup-ideas), [How to Get Startup Ideas](https://www.paulgraham.com/startupideas.html) | Zoek herhaalde problemen, bewijs van een betaalde omweg en een kanaal waar iemand zelfstandig koopt. Probeer het probleem te weerleggen met een bestaande gratis oplossing. Eerst een reproduceerbare mislukking, dan een kleine proef. |
 | Hoe werken Codex en Claude efficiënter? | [OpenAI best practices](https://developers.openai.com/codex/learn/best-practices/), [subagents](https://developers.openai.com/codex/subagents/), [worktrees](https://developers.openai.com/codex/app/worktrees/) | Eén eigenaar per bestand, onafhankelijk onderzoek parallel, keurder pas na tastbaar resultaat. Vergelijk doorlooptijd tot goedkeuring, herwerk en dubbel werk. Als de overdracht langer duurt dan de taak, vereenvoudigen. |
 
 ## Codex bij Dortus

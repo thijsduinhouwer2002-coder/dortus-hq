@@ -11,7 +11,7 @@
 +echo "Openstaand werk lokaal, verifieer op de actuele main voordat je handelt."
 +bord=organisatie/codex/aan-claude.md
 +if [ -r "$bord" ]; then
-+  awk '/^## Resultaten en meting/{exit} /^---$/{exit} {print}' "$bord" | head -55
++  awk '/^---[[:space:]]*$/{exit} /^## Resultaten en meting/{stil=1} /^## OPDRACHT /{stil=0} !stil' "$bord"
 +else
 +  echo "Dashboard ontbreekt lokaal. Lees het uit origin/main."
 +fi

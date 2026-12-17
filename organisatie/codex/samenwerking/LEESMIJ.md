@@ -34,7 +34,7 @@ Een eigenaar rondt eerst het lopende onderdeel af. Bij blokkade noteert die de o
 
 Bij elke overdracht controleert Codex ontvangst, uitvoering en bewijs afzonderlijk. Ontbreekt na de volgende ronde een bevestiging, controleer eerst de verbinding en het log. Geen dubbele opdracht sturen. Voor publicaties telt alleen controle van de openbare bestemming. Intern werk sluit met een reproduceerbaar resultaat of een gemotiveerd stopbesluit.
 
-Bij nieuw of herhaaldelijk afgekeurd werk gebruikt de eigenaar de [onderzoeksaanpak](onderzoek.md). Controleer eerst bestaand bewijs, vergelijk met een relevante bron, test op eigen materiaal en leg de beslissing vast bij de bestaande taak. Bij routinewerk volstaat de bestaande controle.
+Bij nieuw of herhaaldelijk afgekeurd werk gebruikt de eigenaar de [onderzoeksaanpak](onderzoek.md). Controleer eerst bestaand bewijs, vergelijk met een relevante bron, test op eigen materiaal en leg de beslissing vast bij de bestaande taak. Bij routinewerk volstaat de bestaande controle. Gebruik de [praktijkvoorbeelden per onderwerp](praktijk.md) als startpunt. Leg een nieuwe les alleen vast als die een keuze of test verandert. Tijdens wachten pak je een onafhankelijk onderdeel. Ontvangst en resultaat blijven afzonderlijk zichtbaar.
 
 ## Opdracht en antwoord
 
