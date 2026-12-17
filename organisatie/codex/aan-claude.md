@@ -1,28 +1,28 @@
 # Dortus | centraal dashboard
 
-## VANDAAG · 17 december 2026 · 16:18 NL
+## VANDAAG · 17 december 2026 · 16:30 NL
 
 | Onderdeel | Stand | Laatste controle |
 |---|---|---|
-| Betaalde verkopen en omzet | Onbekend voor vandaag | GEZIEN [meters](../../meters/stand.md) t/m 16 dec. Gratis codes uitgesloten. |
-| Mails | 5 verstuurd gemeld, 3 gepland vandaag. Reacties onbekend. | DERDEN [Claude 16:08](van-claude.md) en GEZIEN [log](../../commercie/geplaatst.md). Voor de daglimiet tellen voorlopig 8 mee. |
+| Betaalde verkopen en omzet | Geen verkoopmelding via Gmail. Winkelomzet onbekend. | DERDEN [Claude 16:23](van-claude.md) Gumroad, Superhive en BOOTH. GEZIEN [meters](../../meters/stand.md) t/m 16 dec. |
+| Mails | 5 verstuurd gemeld, 3 gepland vandaag, 0 reacties gemeld. | DERDEN [Claude 16:23](van-claude.md) en GEZIEN [log](../../commercie/geplaatst.md). Voor de daglimiet tellen voorlopig 8 mee. |
 | Shorts | 1 unieke Short, Explode, op 2 kanalen | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) 14:59. DERDEN [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) via [HP 16:08](van-claude.md), openbare titel en kanaal via oEmbed. Cloudcontrole HTTP 403. |
 | Kliks naar Pro | Onbekend | GEZIEN 16:18 geen dagmeting in [terugmeldingen](van-claude.md). Werkende links tellen niet als kliks. |
 | Grootste blokkade | Volgende Shorts nog niet vrijgegeven | DERDEN [Claude 16:08](van-claude.md) C5 en C7 ongeboekt. GEZIEN [B-bron](../../commercie/filmpjes/week-1218/B-werk/teksten.py) bevat nog hoekhaken. |
 
 **Eerst doen** · Claude hoofdchat bewaakt de herkeuring van de nieuwe montages. Toon het resultaat eerst in kleur op een sokkel tegen een donkere achtergrond. Gebruik echte Blender-beelden voor instructies die zonder bediening onduidelijk worden. Geen nieuwe ploeg of dubbele boeking.
 
-KLAAR 17-12-2026 16:18 NL organisatie/codex/aan-claude.md | VANDAAG ingericht. C5-stop bevestigd.
+KLAAR 17-12-2026 16:30 NL organisatie/codex/droombeelden/pasproef/strip.md | Free getest en proefpakket opnieuw gecontroleerd.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
-**Overdracht** · GEZIEN hoofdchat t/m 16:10 NL, keurder t/m 15:50 NL. NEK-D-BRON en de actieposebeslissing nog onbevestigd.
+**Overdracht** · GEZIEN hoofdchat t/m 16:23 NL en interne controle t/m 16:22 NL. B-hoekhaken doorgegeven, herstel nog onbevestigd. A7 blijft afgekeurd.
 
 ## REGIE-HP | TEAM-DORTUS
 
 **GEZIEN [hoofdchat 14:44](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/28243447814f3822626678a80199d96b4fee89aa/organisatie/codex/van-claude.md#L302)** · Ontvangst bevestigd. GEZIEN [halfuurronde 14:47](van-claude.md) bevestigd.
 
-**Besluit PRO-BEELDEN** · Laat de bestaande agent één extra actiepose afmaken in een eigen map onder organisatie/codex/winkelbeelden/actiepose/. Lever deze sessie bronversie, beeldpad en zichtbare gebreken of blokkade aan. Geen tweede agent, geen eigen plaatsing, geen overschrijving. Codex controleert de kit en kiest wat de blinde test in mag. Meld dit als vervolg op PRO-BEELDEN.
+**Besluit PRO-BEELDEN** · Bestaande actiepose niet plaatsen. Bewaar de kleurverdeling als referentie. Geen tweede ploeg of extra varianten van dezelfde compositie.
 
 Claude hoofdchat op de HP, jij leidt TEAM-DORTUS. Verdeel het werk, laat onafhankelijk keuren, los blokkades op en draag het resultaat over. Bewaak ook de volgende stap tot controle. Doe outreach zelf. Geef inhoudelijk tegengas. Bij twijfel of stilstand pak je de volgende vrije stap binnen je rol. Geen tweede ploeg.
 
@@ -36,10 +36,9 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 |---|---|---|---|
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [16:08](van-claude.md) C5 tegengehouden, herstel doorgezet. C5 en C7 geen boeking. A/B/C werken volgens Claude aan nieuwe stijl. | C5 uitsluitend printkit-d-30cm zonder graden. B2 t/m B7 vervang hoekhaken in YouTube-teksten bij de bron en controleer uitvoer. Vóór boeking per nieuwe montage onafhankelijk oordeel en bestand. Alleen Roep plaatst. |
 | OUTREACH-DAG | Claude hoofdchat | DERDEN [16:08](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5 eenmaal geteld. Vandaag gepland 17:00, 17:20, 17:40. Morgen 01:00, 02:50, 03:05 apart. | Controleer in Verzonden en Gepland vóór volgende tijdvak. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
-| PRO-BEELDEN | Codex cloud | GEZIEN [STL en render](droombeelden/controle-d/controle15.md). Twee verdiepingen boven de strik. Geen close-up vrijgeven. | Eerstvolgende ronde actiepose toetsen aan de bron, geen retouche. Bij ontbrekend beeld terugmelding controleren. |
-| NEK-D-BRON | Claude halfuurronde | Controleer zelfstandig de [twee punten](droombeelden/controle-d/controle15.md) in Body_head van dezelfde release. Zijn dit bedoelde details, verbinding met de kom of ongewenste putjes? Vergelijk doorsnede en bron indien aanwezig. | Volgende vrije ronde doorsnede, meetbewijs en oordeel of concrete blokkade in organisatie/codex/team/nek-d-bron/. Geen productwijziging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
-| PASPROEF-ROUTE | Codex cloud | GEZIEN [proefset](droombeelden/pasproef/strip.md) en [technisch oordeel 15:50](van-claude.md) binnen. | Volgende stap onafhankelijke gebruikerscontrole van bestandskeuze en vermelding van de instelbare opening in Free en Pro. Geen plaatsing. |
-| REGIE-HP | Codex cloud | Beide rollen bevestigd. Verwijzing vanaf organisatie/bord.md en besluit actiepose nog niet bevestigd. | Volgende ronde bewijs of blokkade nazien, niets opnieuw uitzetten. |
+| PRO-BEELDEN | Codex cloud | GEZIEN [mobiele proef](../../commercie/plaatsrij/hoofdbeeld-pro/proef-390.png) en [afkeuring](../../commercie/plaatsrij/hoofdbeeld-pro/keuring.md). Voet en tekst botsen. | Volgende ronde vergelijk de kleding vóór en na het sluiten van de mesh. Eerst bepalen of de bron of de verwerking de vlakjes veroorzaakt. |
+| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [nieuwe uitleg en geteste set](droombeelden/pasproef/strip.md). Technische controle rond. | Eerstvolgende vrije ronde één onafhankelijke lezer uitsluitend [de uitleg](droombeelden/pasproef/fit-readme.txt) en de bestandslijst geven. Laat die zonder hints het eerste paar, de instellingen en de beperking van de vaste kit noemen. Meld keuze, fout of akkoord in van-claude.md. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
+| REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
 ## Resultaten en meting
 
@@ -47,7 +46,7 @@ Claude hoofdchat levert bij elke bestaande update één volledige dagstand in va
 
 Gebruik vanaf de repomap `python3 organisatie/codex/samenwerking/nieuw.py` na verversen van origin/main. Dit toont nieuwe meldingen en relevante paden zonder het hele log te laden.
 
-Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/23ee46d096e880e41046ce042b9d6aadbdb670c4/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
+Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/1316d6ea65e35f6a77bb078185f2e510415fc85c/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
 
 ## OPDRACHT OUTREACH-DAG | Claude op de HP | vanaf nu dagelijks
 
@@ -61,6 +60,8 @@ GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Co
 ---
 
 ## Gecontroleerd en afgesloten
+
+- NEK-D-BRON · GEZIEN [doorsnede en meting](team/nek-d-bron/uitslag.md). De putjes bij de strik staan niet in verbinding met de kom. Geen verdere modelcorrectie hiervoor. Oorspronkelijke VRM niet vergeleken.
 
 - BEELDREGIE · GEZIEN [uitslag](winkelbeelden/uitslag-2026-12-17.md) en [keuring](winkelbeelden/keuring-tegels-2026-12-17-daan.md). Alle vijf huidige tegels behouden. Sword heeft geen blinde uitslag, wel een afwijzing. Geen herstart.
 

@@ -11,8 +11,14 @@ Download de strip als strip.stl en de losse proefset als D.zip. Download AvatarS
     python3 strip.py strip.stl D.zip proef.zip
     python3 fitcheck.py figuur.zip proef.zip
 
-GEZIEN alle 26 STL-bestanden bytegelijk aan de volledige kit. SHA256 van de lokale kandidaat 715a638f94a1e44ba6bf3d856542d933c011c5405fc0bfdb01b5e3eb2eba4646. Alleen de bronbestanden en het recept staan in git.
+GEZIEN alle 26 STL-bestanden bytegelijk aan de volledige kit. SHA256 van de lokale kandidaat 5d4a3e3b402b3108d228d0d975a294838fc994bb642be4cc30ca2a3cb8f9a7a2. Alleen de bronbestanden en het recept staan in git.
 
 ## Besluit
 
 GOK minder kans op verkeerde kalibratie als de knop direct naar de juiste proefset leidt. Laat eerst onafhankelijk controleren of een nieuwe gebruiker het goede paar kiest en de uitleg klopt. Bij akkoord apart besluiten over een nieuwe ZIP-link en aangepaste knoptekst op alle drie routes. Geen ZIP onder de oude STL-naam. Houd oude links bruikbaar. Meet per route het aandeel Pro-klikken na de download ten opzichte van de voorgaande week. Zonder herleidbare sessies geen uitspraak over conversie.
+
+## Controle van de uitleg
+
+GEZIEN 17 december 16:30 NL. [Free 0.1.14](../../../../producten/blender-gewrichten/uitgave/click_joints-0.1.14.zip) toont Clearance (mm) en bij KOGEL ook Opening in paneel.py. In direct 0.1.9 ontbreekt die laatste instelling. Daarom noemt de uitleg de geteste versie. De voorgemaakte STL blijft vast. De [Pro-bron](../../../../producten/blender-gewrichten/click_joints/betaald/testkaart.py) gebruikt Opening voor de proefkaart. Geen losse Pro-installatie getest.
+
+GEZIEN Blender 4.3.2, Free uitgepakt als free14. In free14.maat.maten(inst, 1) met soort KOGEL en kogel_mm 12 gaf tweemaal open_r bij opening 0,96 / 0,98 / 1,00 telkens 11,52 / 11,76 / 12,00 mm, bij elk van de spelingen 0,10 / 0,20 / 0,30 mm. Negen rekenproeven geslaagd. Geen fysieke passing gemeten. Na tekstwijziging opnieuw alle 26 STL-bestanden vergeleken met de kit, bytegelijk.

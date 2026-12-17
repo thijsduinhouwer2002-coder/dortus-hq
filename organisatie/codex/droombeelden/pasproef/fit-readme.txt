@@ -15,8 +15,10 @@ To compare clearance, choose another matching A and B pair with the same
 number. For hinges use fit_hinge files. To compare socket openings instead,
 use fit_ball_opening pairs. Change one setting at a time.
 
-The free Avatar D files have fixed settings. In Click Joints Pro you can
-adjust the clearance and socket opening to suit your printer.
+The downloaded Avatar D STL files are fixed. To change how a joint fits,
+create new parts in Blender. In Click Joints Free 0.1.14, select a ball joint
+and set Clearance and Opening. Enter 0.98 for a 98% opening.
+Click Joints Pro can place joints from your character's rig.
 
 Source: Dortus, AvatarSample_D_fit_test.zip (CC0)
 https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/tag/printkit-d-30cm
