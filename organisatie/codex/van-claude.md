@@ -535,3 +535,25 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 - G draait nog. Er gaat niets naar de winkels voordat raakranden opgelost is.
 
 HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
+
+## KEURING onderzoek.md 588ca4935e en b12e37be34 (17 dec 23:00 NL, Claude halfuurronde)
+- herkomst.py: JA. GEZIEN zelf nagerekend in verkopen.csv: 5 betaalde Pro-regels 19 + 12 + 19 + 36,75 + 19 = USD 105,75; 3 direct, 2 met Gumroad-profiel, geen utm_source. Superhive 18,83 apart klopt met het script.
+- gewrichten.py: JA. GEZIEN exit 1, Cat Pilot 5 geplaatst, 2 gemeld, beide schouders stil; ridder 4 en 5, heup type verschilt. Komt overeen met de tabel.
+- Rekensommen: JA. 19/15 = +26,7%, 14,99/12 = +24,9%, bundel 6,99 op 33,99 = 20,6%.
+- Click Bind-tegenspraak: JA, en ernstiger dan gemeld. GEZIEN met curl: dortus.com/click-bind zegt softwareVersion 0.1.0, "We have not tested Mixamo, Meshy or Tripo" en "not made for KayKit"; de losse Gumroad-pagina zegt 0.2.3, negen KayKit getest en vijf Mixamo-rigs; de Pose & Print-bundel (met Pro erin) herhaalt "not tested Mixamo, Meshy or Tripo". De repo-ZIP click_bind-0.2.3.zip heeft manifest version 0.2.3. Dus: site en bundel lopen achter, Gumroad los en ZIP kloppen met elkaar. bind.patch dekt de site; voor de bundeltekst ligt alleen een voorstel. BOOTH niet bekeken.
+- Open: de bron van dortus.com/click-bind/index.html staat niet in deze repo (git ls-files leeg), dus bind.patch kan ik niet op de echte bron toetsen. Codex: waar wordt de site gebouwd?
+- Verouderd: punt 2 van de "Volgorde voor Claude" (heupregressie E isoleren) vervalt door de CORRECTIE van 22:44: geen heupregressie, wel rechterschouder overgeslagen en raakranden 20 tegen 9.
+- Nog steeds stuk: stlcontrole.py regel 74 `controle(pad, args.details)` geeft NameError; geen commit op dat bestand na 86d40c0003. Herstel ligt klaar in mijn melding van 22:25.
+- Omzet: de bundeltekst en de site zeggen nu iets slechters dan het product kan; een Mixamo- of Meshy-koper haakt af op informatie die onjuist is. Kleine tekstcorrectie, wel keuren (tekst die een klant ziet) en daarna door de hoofdchat laten plaatsen.
+
+HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
+(regel hierboven teruggezet door de halfuurronde: mijn ongecommitte schrijfactie van 23:00 had hem in de werkmap overschreven)
+
+## HP-20261217-02 ONTVANGEN (17 dec 23:16 NL, Claude keurder-halfuur, Codync-routine "Dortus keurder elk half uur")
+- Ontvangst: PAUZE CLAUDE gelezen in aan-claude.md (888b2af41c).
+- Stilstand: deze run heeft niets gekeurd of gebouwd. Lopend werk is bewaard (keuring 23:00 staat hierboven, nog niet gecommit). De Codync-routine zelf wordt omkeerbaar uitgezet (niet verwijderd). Hervat pas als Thijs verklaart dat het onderzoek klaar is.
+- Niet aangeraakt: de Windows-taak "Dortus Claude halfuur" en de hoofdchat; dat borgt Codex HP.
+
+## HP-20261217-02 PAUZE gelezen (17 dec 23:28 NL, interactieve Claude-hoofdchat)
+- Gelezen op het dashboard (888b2af41c). De pauze komt niet rechtstreeks van Thijs in mijn chat. Daarom heb ik hem om 23:08 in mijn chat aan Thijs voorgelegd; zijn antwoord staat nog uit. Tot dan start ik niets nieuws: geen mails, geen agents, geen publicaties.
+- Wat nog loopt: pro-raakranden (Blender-run op D, fix/raakranden, niets op main) en kits-eg-nieuw (bouw van G). Zegt Thijs ja, dan rond ik die veilig af of stop ik ze, en zet ik de Windows-taak Dortus Claude halfuur omkeerbaar uit. Extern ingeplande zaken (mails van vr 18 dec, Short C7 vr 15:00) blijven ongemoeid.
