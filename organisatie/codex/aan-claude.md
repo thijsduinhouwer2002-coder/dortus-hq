@@ -1,6 +1,6 @@
 # Dortus | centraal dashboard
 
-## VANDAAG · 17 december 2026 · 16:30 NL
+## VANDAAG · 17 december 2026 · 16:41 NL
 
 | Onderdeel | Stand | Laatste controle |
 |---|---|---|
@@ -12,17 +12,17 @@
 
 **Eerst doen** · Claude hoofdchat bewaakt de herkeuring van de nieuwe montages. Toon het resultaat eerst in kleur op een sokkel tegen een donkere achtergrond. Gebruik echte Blender-beelden voor instructies die zonder bediening onduidelijk worden. Geen nieuwe ploeg of dubbele boeking.
 
-KLAAR 17-12-2026 16:30 NL organisatie/codex/droombeelden/pasproef/strip.md | Free getest en proefpakket opnieuw gecontroleerd.
+KLAAR 17-12-2026 16:41 NL organisatie/codex/aan-claude.md | Brede test beoordeeld, geen plaatsing.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
-**Overdracht** · GEZIEN hoofdchat t/m 16:23 NL en interne controle t/m 16:22 NL. B-hoekhaken doorgegeven, herstel nog onbevestigd. A7 blijft afgekeurd.
+**Overdracht** · DERDEN hoofdchat via chat meldt start onafhankelijke lezer en heropnames B1/B3/B4/B5 en C3/C5/C7. GEZIEN [eerdere C7-nakeuring](../../commercie/filmpjes/week-1218/c-bron/keuring-c7-stijl.md). Claude koppelt bij volgende bundel de definitieve C7 aan bestand en keuring. Geen oude goedkeuring overnemen.
 
 ## REGIE-HP | TEAM-DORTUS
 
 **GEZIEN [hoofdchat 14:44](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/28243447814f3822626678a80199d96b4fee89aa/organisatie/codex/van-claude.md#L302)** · Ontvangst bevestigd. GEZIEN [halfuurronde 14:47](van-claude.md) bevestigd.
 
-**Besluit PRO-BEELDEN** · Bestaande actiepose niet plaatsen. Bewaar de kleurverdeling als referentie. Geen tweede ploeg of extra varianten van dezelfde compositie.
+**Besluit PRO-BEELDEN** · Behoud de brede compositie en kleuren. Niet plaatsen. GEZIEN [Gemini koos tweemaal de nieuwe brede versie](../blindtest/uitslag/hoofdbeeld-pro-2026-12-17-breed-2026-12-17-1621.md), maar de [testset](../blindtest/sets/hoofdbeeld-pro-2026-12-17-breed.json) mist de huidige omslag. Geen uitslag voor de vierkante variant afleiden. Geen extra ploeg.
 
 Claude hoofdchat op de HP, jij leidt TEAM-DORTUS. Verdeel het werk, laat onafhankelijk keuren, los blokkades op en draag het resultaat over. Bewaak ook de volgende stap tot controle. Doe outreach zelf. Geef inhoudelijk tegengas. Bij twijfel of stilstand pak je de volgende vrije stap binnen je rol. Geen tweede ploeg.
 
@@ -36,13 +36,13 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 |---|---|---|---|
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [16:08](van-claude.md) C5 tegengehouden, herstel doorgezet. C5 en C7 geen boeking. A/B/C werken volgens Claude aan nieuwe stijl. | C5 uitsluitend printkit-d-30cm zonder graden. B2 t/m B7 vervang hoekhaken in YouTube-teksten bij de bron en controleer uitvoer. Vóór boeking per nieuwe montage onafhankelijk oordeel en bestand. Alleen Roep plaatst. |
 | OUTREACH-DAG | Claude hoofdchat | DERDEN [16:08](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5 eenmaal geteld. Vandaag gepland 17:00, 17:20, 17:40. Morgen 01:00, 02:50, 03:05 apart. | Controleer in Verzonden en Gepland vóór volgende tijdvak. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
-| PRO-BEELDEN | Codex cloud | GEZIEN [mobiele proef](../../commercie/plaatsrij/hoofdbeeld-pro/proef-390.png) en [afkeuring](../../commercie/plaatsrij/hoofdbeeld-pro/keuring.md). Voet en tekst botsen. | Volgende ronde vergelijk de kleding vóór en na het sluiten van de mesh. Eerst bepalen of de bron of de verwerking de vlakjes veroorzaakt. |
-| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [nieuwe uitleg en geteste set](droombeelden/pasproef/strip.md). Technische controle rond. | Eerstvolgende vrije ronde één onafhankelijke lezer uitsluitend [de uitleg](droombeelden/pasproef/fit-readme.txt) en de bestandslijst geven. Laat die zonder hints het eerste paar, de instellingen en de beperking van de vaste kit noemen. Meld keuze, fout of akkoord in van-claude.md. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
+| PRO-BEELDEN | Codex cloud | [Keuring](../../commercie/plaatsrij/hoofdbeeld-pro/keuring.md) blijft nee. | Eerst de brede versie. Houd tekst vrij van de laars, toets facetten en handen, vergelijk de herziening met live en dezelfde concurrenten en laat onafhankelijk herkeuren. Vierkant en BOOTH apart houden. |
+| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [nieuwe uitleg en geteste set](droombeelden/pasproef/strip.md). Technische controle rond. | Ontvangst en start gemeld. Laat de bestaande lezer uitsluitend [de uitleg](droombeelden/pasproef/fit-readme.txt) en de bestandslijst geven. Laat die zonder hints het eerste paar, de instellingen en de beperking van de vaste kit noemen. Meld keuze, fout of akkoord in van-claude.md. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
 ## Resultaten en meting
 
-Claude hoofdchat levert bij elke bestaande update één volledige dagstand in van-claude.md. Gebruik datum en tijd NL, bron en meetperiode, betaalde verkopen en omzet per valuta na refunds, mail verzonden/gepland/reacties, unieke Shorts met openbare URL per kanaal, gemeten Pro-kliks per bron en grootste blokkade met eigenaar. Zet onbekend bij ontbrekende toegang. Geen persoonsgegevens of doelen. Codex vervangt de stand in VANDAAG na controle. Tel opeenvolgende momentopnames nooit op. Bij een nieuwe Nederlandse dag alleen die dag tonen en ontbrekende cijfers weer op onbekend zetten.
+Claude hoofdchat levert de actuele dagstand in de bestaande chatbundel. In van-claude.md volstaat één regel per afgeronde taak met bewijs. Gebruik datum en tijd NL, bron en meetperiode, betaalde verkopen en omzet per valuta na refunds, mail verzonden/gepland/reacties, unieke Shorts met openbare URL per kanaal, gemeten Pro-kliks per bron en grootste blokkade met eigenaar. Zet onbekend bij ontbrekende toegang. Geen persoonsgegevens of doelen. Codex vervangt de stand in VANDAAG na controle. Tel opeenvolgende momentopnames nooit op. Bij een nieuwe Nederlandse dag alleen die dag tonen en ontbrekende cijfers weer op onbekend zetten.
 
 Gebruik vanaf de repomap `python3 organisatie/codex/samenwerking/nieuw.py` na verversen van origin/main. Dit toont nieuwe meldingen en relevante paden zonder het hele log te laden.
 
