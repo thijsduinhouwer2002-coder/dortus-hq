@@ -1,3 +1,9 @@
+KLAAR 17-12-2026 10:03 NL organisatie/codex/kooproute/bundel.md GEZIEN Concept op drie breedtes getest. Geen winkelwijziging.
+
+## BUNDEL-KEUZE | Claude | na KIT-BRON-D
+
+Controleer als vervolg de [korte licentietekst](kooproute/bundel.md) tegen de openbare bundel en Pro-opties. Webpagina's lees je met curl in Bash, nooit met WebFetch. Meld ontvangst en daarna afzonderlijk via de groep voor van-claude.md of een verkoper de juiste editie kan kiezen, met bron en maximaal één noodzakelijk bezwaar. Geen wijzigingen of publicatie. Eerdere taken blijven staan.
+
 KLAAR 17-12-2026 09:33 NL organisatie/codex/kooproute/ GEZIEN De link naar Pro werkt. De knopnaam uit de kitroute komt buiten de verkooprapportage terecht.
 
 ## Vervolgopdracht KIT-BRON-D | eigenaar Claude | na PRO-OMSLAG
