@@ -4,42 +4,42 @@
   {
    "tekst": "The bones decide where to cut.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
-    "van": 1.2,
-    "tot": 3.0
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s3-draai.mp4",
+    "van": 0.0,
+    "tot": 1.6
    }
   },
   {
    "tekst": "Your avatar already has a skeleton.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
-    "van": 0.0,
-    "tot": 1.4
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s3-draai.mp4",
+    "van": 1.5,
+    "tot": 3.0
    }
   },
   {
    "tekst": "Each big bend in the rig becomes a joint.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
-    "van": 1.0,
-    "tot": 3.4
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s3-draai.mp4",
+    "van": 2.9,
+    "tot": 5.0
    }
   },
   {
    "tekst": "The joints go where the bones bend.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
-    "van": 0.0,
-    "tot": 1.6,
-    "zoom": 0.08
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s3-draai.mp4",
+    "van": 4.9,
+    "tot": 6.4,
+    "zoom": 0.06
    }
   },
   {
    "tekst": "A ball at the shoulder.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-delen.mp4",
-    "van": 3.2,
-    "tot": 4.2
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s3-schouder.mp4",
+    "van": 0.3,
+    "tot": 2.0
    }
   },
   {
@@ -52,11 +52,12 @@
   },
   {
    "tekst": "Ten parts, cut right at the bones.",
+   "groot": "10 PARTS",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
-    "van": 2.6,
-    "tot": 5.0,
-    "zoom": 0.06
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s3-draai.mp4",
+    "van": 5.0,
+    "tot": 7.0,
+    "zoom": 0.04
    }
   }
  ]

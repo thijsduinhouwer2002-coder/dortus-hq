@@ -281,8 +281,8 @@ def _srgb(h):
 
 
 KLEUR = {"wit": _srgb("F2EFE9"), "teal": _srgb("2EC4B6"), "oranje": _srgb("FF8C42"), "paars": _srgb("9B8CFF"),
-         "roze": _srgb("FF6F91")}
-REEKS = {"head": "wit", "torso": "teal", "left upper arm": "oranje", "right upper arm": "oranje", "left forearm": "paars",
+         "roze": _srgb("FF6F91"), "geel": _srgb("FFD166")}
+REEKS = {"head": "geel", "torso": "teal", "left upper arm": "oranje", "right upper arm": "oranje", "left forearm": "paars",
          "right forearm": "paars", "left thigh": "roze", "right thigh": "roze", "left shin": "oranje", "right shin": "oranje"}
 
 
@@ -444,6 +444,17 @@ def stand(t, sp, r3, n):
         if n == 0 and "head" in P:
             kies([P["head"]])
         kijk(r3, J["neck"]["p"] + Vector((0, 0, GROOT * 0.04)), GROOT * 0.36, 15 + 20 * ease(u), 84)
+    elif CLIP == "draai":  # huisstijl C7: delen schuiven snel uit elkaar, camera draait langzaam in driekwart
+        if n == 0:
+            kies([])
+        zet({}, uit=0.15 + 0.85 * ease((t - 0.3) / 0.9), uit_mm=GROOT * 0.06)
+        kijk(r3, C0 + Vector((0, 0, -GROOT * 0.02)), GROOT * 1.02, 32 + 30 * ease(u), 80)
+    elif CLIP == "schouder":  # kogel van de schouder tussen romp en bovenarm, opengewerkt, zonder label
+        if n == 0:
+            kies([])
+        zet({}, uit=1.0, uit_mm=GROOT * 0.06)
+        k = "left shoulder" if "left shoulder" in J else next(x for x in J if "ax" not in J[x])
+        kijk(r3, J[k]["p"] + Vector((GROOT * 0.03, 0, 0)), GROOT * 0.34, 35 + 25 * ease(u), 76)
     elif CLIP == "nekuit":  # hoofd los van de nek: de kogel op de nek, de kom in het hoofd
         if n == 0:
             kies([])
@@ -571,8 +582,8 @@ def _tik():
             stijl_beeld(sp)
             w.screen.show_statusbar = False
         if RIG:
-            RIG.show_in_front = CLIP in ("avatar", "botten")
-            RIG.hide_viewport = CLIP not in ("avatar", "botten")
+            RIG.show_in_front = CLIP in ("avatar", "botten", "draai")
+            RIG.hide_viewport = CLIP not in ("avatar", "botten", "draai")
         r3 = sp.region_3d
         r3.view_perspective = "PERSP"
         if CLIP in ("paneel-a", "paneel"):

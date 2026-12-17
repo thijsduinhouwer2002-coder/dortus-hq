@@ -1,17 +1,17 @@
 # C7: bron en controle (shorts reeks C, week 18 dec 2026)
 
-Video: `c7.mp4`, GEZIEN 13.97 s, 1080x1920, 30 bps, stem am_michael.
+Video: `c7.mp4`, GEZIEN 14.00 s, 1080x1920, 30 bps, stem am_michael.
 Titel: Her Skeleton Decided Where to Cut This 30 cm Figure, in Blender
 
 | Tijd | Zin | Beeld |
 |---|---|---|
-| 0.00 s | The bones decide where to cut. | s-botten.mp4 1.2-3.0 s |
-| 1.88 s | Your avatar already has a skeleton. | s-botten.mp4 0.0-1.4 s |
-| 4.29 s | Each big bend in the rig becomes a joint. | s-botten.mp4 1.0-3.4 s |
-| 6.95 s | The joints go where the bones bend. | s-botten.mp4 0.0-1.6 s |
-| 8.93 s | A ball at the shoulder. | s-delen.mp4 3.2-4.2 s |
+| 0.00 s | The bones decide where to cut. | s3-draai.mp4 0.0-1.6 s |
+| 1.88 s | Your avatar already has a skeleton. | s3-draai.mp4 1.5-3.0 s |
+| 4.29 s | Each big bend in the rig becomes a joint. | s3-draai.mp4 2.9-5.0 s |
+| 6.95 s | The joints go where the bones bend. | s3-draai.mp4 4.9-6.4 s |
+| 8.93 s | A ball at the shoulder. | s3-schouder.mp4 0.3-2.0 s |
 | 10.35 s | A hinge at the knee. | s-rood.mp4 4.0-5.5 s |
-| 11.73 s | Ten parts, cut right at the bones. | s-botten.mp4 2.6-5.0 s |
+| 11.73 s | Ten parts, cut right at the bones. | s3-draai.mp4 5.0-7.0 s |
 
 ## Feiten en bronnen
 - Knie: scharnier met eindstop op 135 graden (GEZIEN `producten/blender-gewrichten/click_joints/betaald/figuur.py`, PRESETS KNEE 135; gemeten bereik 134,96 graden op AvatarSample_D 300 mm in `commercie/filmpjes/pilot-pro/bron-controle.json`, Pro 1.2.30). Ellebogen worden in stem en tekst niet genoemd.
