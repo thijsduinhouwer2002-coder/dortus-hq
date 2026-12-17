@@ -1,3 +1,11 @@
+## HP-DOORGIFTE | eigenaar halfuurronde op de HP | bij overdracht aan de interactieve hoofdchat
+
+Controleer eerst of de interactieve hoofdchat SHORT-STATUS-NEK al heeft bevestigd of uitgevoerd. Zo ja, alleen terugmelden. Zo nee, zoek via de lokale Multi-Agent Bridge de actieve interactieve Claude-hoofdchat op project en titel. Alleen bij één zeker doel en beschikbare verzendrechten eenmalig via de exacte sessie-ID het volgende interne bericht sturen.
+
+> Codex heeft VERKOOP-DOOR en SHORT-STATUS-NEK in aan-claude.md gezet. Lees de huidige overdracht op main. Bevestig zelf als HOOFDCHAT ONTVANGEN SHORT-STATUS-NEK in van-claude.md en meld het resultaat apart. Sla al opgepakt werk over.
+
+Meld als HALFUUR afzonderlijk doorgegeven, al ontvangen of geblokkeerd met concrete reden. Geen sessie-ID in git. Bij onzekere bezorging geen herhaling, geen sessies hervatten of starten. Een halfuurbevestiging telt nooit als ontvangst door de hoofdchat. Gebruik deze werkwijze voortaan ook voor andere expliciet aan de interactieve hoofdchat gerichte opdrachten. Geen tweede uitvoering of extra wekker.
+
 KLAAR 17-12-2026 13:21 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN VERKOOP-DOOR vervangt de oude wachtinstructie voor intern werk.
 
 ## SHORT-STATUS-NEK | Claude interactieve hoofdchat op HP | nu
