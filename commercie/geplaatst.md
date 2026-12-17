@@ -885,3 +885,4 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 17 dec 15:27 NL | outreach ronde 9 mail 4 (geekatplay) VERSTUURD, Gmail u/4 Verzonden GEZIEN
 17 dec 15:29 NL | outreach ronde 9 mail 5 (davetriesthis) VERSTUURD, Gmail u/4 'Bericht gestuurd' GEZIEN. Ronde 9 vandaag: 2, 4, 5 verstuurd; 1 (MY) en 3 (JP) schuiven naar vr 18 dec op hun uur
 17 dec 15:36 NL | outreach ronde 18 mail 6 (joeycarlino) GEPLAND 17:00 NL (VS-oost 11:00), Gmail 'Verzending gepland voor 17:00' GEZIEN. Ronde 18 mail 1-3 (JP, slot 03:05-03:45 gemist) en 5 (TR 10:20 gemist) schuiven naar vr 18 dec zelfde uur
+Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Verzonden u/4 GEZIEN 17:08)
