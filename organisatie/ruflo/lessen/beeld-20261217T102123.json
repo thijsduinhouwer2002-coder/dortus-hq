@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-beeld-20261217T102123",
+   "namespace": "dortus",
+   "value": "Pro-omslag: kogel en kom alleen zichtbaar als je het armdeel 55 graden om Z draait zodat de kom naar de camera kijkt; pose-functie letterlijk uit controle-f/standen.py hergebruiken geeft een gecontroleerde stand",
+   "tags": [
+    "beeld"
+   ],
+   "createdAt": 1797502883330,
+   "updatedAt": 1797502883330
+  }
+ ]
+}

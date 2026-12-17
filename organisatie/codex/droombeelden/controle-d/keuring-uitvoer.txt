@@ -1,0 +1,74 @@
+=== elleboog links: left_upper_arm vs left_forearm, as Z, richting -1, driehoeken 21746/21680
+rust 0 graden paren: 0
+EERSTE_CONTACT voor 129.78  achter 2.81
+KANTEL 0.5 om (1, 0, 0) -1: eerste contact voor 129.78
+KANTEL 0.5 om (1, 0, 0) +1: eerste contact voor 129.79
+KANTEL 0.5 om (0, 1, 0) -1: eerste contact voor 129.78
+KANTEL 0.5 om (0, 1, 0) +1: eerste contact voor 129.8
+HOEK 130: 36 paren
+  r tot as min/med/max 25.15/25.30/25.42 mm; langs as min/max -0.83/1.00; afstand draaipunt min/max 25.15/25.42
+  midden contact [-39.98, 11.0, 237.47]  bbox min [-40.08, 10.75, 236.3] max [-39.89, 11.11, 238.13]
+  >6mm van as: 36 paren, r 25.15..25.42
+HOEK 135: 169 paren
+  r tot as min/med/max 20.64/25.15/27.62 mm; langs as min/max -3.08/3.07; afstand draaipunt min/max 20.64/27.62
+  midden contact [-39.28, 9.74, 236.9]  bbox min [-42.41, 5.57, 234.05] max [-37.24, 11.01, 240.2]
+  >6mm van as: 169 paren, r 20.64..27.62
+HOEK 140: 822 paren
+  r tot as min/med/max 2.46/13.55/30.63 mm; langs as min/max -5.19/5.89; afstand draaipunt min/max 2.50/30.64
+  midden contact [-48.34, 3.29, 236.89]  bbox min [-59.16, -2.76, 231.94] max [-33.77, 10.82, 243.02]
+  <=6mm van as: 252 paren, r 2.46..5.99
+  >6mm van as: 570 paren, r 6.01..30.63
+=== elleboog rechts: right_upper_arm vs right_forearm, as Z, richting +1, driehoeken 28544/21640
+rust 0 graden paren: 0
+EERSTE_CONTACT voor 129.82  achter 2.81
+KANTEL 0.5 om (1, 0, 0) -1: eerste contact voor 129.81
+KANTEL 0.5 om (1, 0, 0) +1: eerste contact voor 129.83
+KANTEL 0.5 om (0, 1, 0) -1: eerste contact voor 129.8
+KANTEL 0.5 om (0, 1, 0) +1: eerste contact voor 129.84
+HOEK 130: 54 paren
+  r tot as min/med/max 25.16/25.27/25.54 mm; langs as min/max -0.78/0.71; afstand draaipunt min/max 25.17/25.55
+  midden contact [40.12, 11.03, 237.12]  bbox min [39.94, 10.92, 236.35] max [40.22, 11.26, 237.84]
+  >6mm van as: 54 paren, r 25.16..25.54
+HOEK 135: 286 paren
+  r tot as min/med/max 20.27/24.85/27.62 mm; langs as min/max -3.15/3.09; afstand draaipunt min/max 20.34/27.62
+  midden contact [39.57, 9.52, 236.87]  bbox min [37.33, 5.42, 233.98] max [42.85, 11.06, 240.22]
+  >6mm van as: 286 paren, r 20.27..27.62
+HOEK 140: 963 paren
+  r tot as min/med/max 2.46/17.84/30.80 mm; langs as min/max -5.19/5.86; afstand draaipunt min/max 2.47/30.81
+  midden contact [46.64, 4.23, 236.84]  bbox min [33.73, -2.76, 231.94] max [59.26, 10.89, 242.99]
+  <=6mm van as: 242 paren, r 2.46..5.98
+  >6mm van as: 721 paren, r 6.05..30.80
+=== knie links: left_thigh vs left_shin, as X, richting -1, driehoeken 30260/51714
+rust 0 graden paren: 0
+EERSTE_CONTACT voor 134.98  achter 1.45
+KANTEL 0.5 om (0, 1, 0) -1: eerste contact voor 134.98
+KANTEL 0.5 om (0, 1, 0) +1: eerste contact voor 134.98
+KANTEL 0.5 om (0, 0, 1) -1: eerste contact voor 134.86
+KANTEL 0.5 om (0, 0, 1) +1: eerste contact voor 134.93
+HOEK 135: 54 paren
+  r tot as min/med/max 21.81/27.31/29.56 mm; langs as min/max -3.64/1.34; afstand draaipunt min/max 21.81/29.58
+  midden contact [-11.79, -10.88, 121.63]  bbox min [-14.27, -12.06, 117.32] max [-9.28, -9.12, 124.5]
+  >6mm van as: 54 paren, r 21.81..29.56
+HOEK 140: 739 paren
+  r tot as min/med/max 3.12/19.10/40.23 mm; langs as min/max -7.31/6.55; afstand draaipunt min/max 3.12/40.24
+  midden contact [-11.81, -6.34, 115.49]  bbox min [-17.93, -12.98, 100.14] max [-4.08, 1.02, 135.56]
+  <=6mm van as: 131 paren, r 3.12..5.99
+  >6mm van as: 608 paren, r 6.12..40.23
+VOET y min/max -14.81/25.37 (de tenen wijzen naar de kant met de grootste uitslag)
+=== knie rechts: right_thigh vs right_shin, as X, richting -1, driehoeken 27502/51664
+rust 0 graden paren: 0
+EERSTE_CONTACT voor 134.98  achter 1.47
+KANTEL 0.5 om (0, 1, 0) -1: eerste contact voor 134.98
+KANTEL 0.5 om (0, 1, 0) +1: eerste contact voor 134.98
+KANTEL 0.5 om (0, 0, 1) -1: eerste contact voor 134.93
+KANTEL 0.5 om (0, 0, 1) +1: eerste contact voor 134.86
+HOEK 135: 42 paren
+  r tot as min/med/max 25.33/27.40/28.51 mm; langs as min/max -1.24/2.54; afstand draaipunt min/max 25.39/28.51
+  midden contact [11.46, -11.14, 122.27]  bbox min [9.49, -11.66, 120.59] max [13.27, -10.44, 123.54]
+  >6mm van as: 42 paren, r 25.33..28.51
+HOEK 140: 707 paren
+  r tot as min/med/max 3.12/14.54/40.22 mm; langs as min/max -6.56/7.58; afstand draaipunt min/max 3.19/40.24
+  midden contact [11.61, -6.02, 114.82]  bbox min [4.17, -13.03, 100.14] max [18.31, 1.04, 135.54]
+  <=6mm van as: 132 paren, r 3.12..5.98
+  >6mm van as: 575 paren, r 6.03..40.22
+VOET y min/max -14.80/25.37 (de tenen wijzen naar de kant met de grootste uitslag)

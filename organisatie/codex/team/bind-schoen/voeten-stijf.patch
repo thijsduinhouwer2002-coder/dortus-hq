@@ -1,0 +1,56 @@
+diff --git a/producten/bind-to-rig/click_bind/kern.py b/producten/bind-to-rig/click_bind/kern.py
+index 22c7684451..52b4209e70 100644
+--- a/producten/bind-to-rig/click_bind/kern.py
++++ b/producten/bind-to-rig/click_bind/kern.py
+@@ -156,6 +156,41 @@ def lege_punten(obj, botten=None):
+     return n
+ 
+ 
++VOET_DREMPEL = 0.5     # punt hoort bij de voet als voet plus tenen minstens zoveel gewicht hebben
++
++
++def _voeten(arm, botten):
++    """(voetkolommen, onderbeenkolom) per voet: bot met foot/ankle in de naam, met zijn vervormende kinderen."""
++    idx = {n: j for j, n in enumerate(botten)}
++    uit = []
++    for b in arm.data.bones:
++        n = b.name.lower()
++        if b.name not in idx or not any(x in n for x in ("foot", "ankle")) or "ik" in n:
++            continue
++        if b.parent is not None and b.parent.name in idx and any(x in b.parent.name.lower() for x in ("foot", "ankle")):
++            continue  # alleen het bovenste voetbot
++        voet = [idx[b.name]] + [idx[c.name] for c in b.children_recursive if c.name in idx]
++        knie = idx.get(b.parent.name) if b.parent is not None else None
++        uit.append((voet, knie))
++    return uit
++
++
++def voeten_stijf(W, arm, botten):
++    W = W.copy()
++    for voet, knie in _voeten(arm, botten):
++        wv = W[:, voet].sum(axis=1)
++        sel = wv >= VOET_DREMPEL
++        if not sel.any():
++            continue
++        houd = voet + ([knie] if knie is not None else [])
++        rest = np.ones(W.shape[1], dtype=bool)
++        rest[houd] = False
++        W[np.ix_(sel, np.flatnonzero(rest))] = 0.0
++        s = W[sel].sum(axis=1, keepdims=True)
++        W[sel] = W[sel] / np.maximum(s, 1e-9)
++    return W
++
++
+ def _schrijf(obj, botten, W):
+     for naam in botten:
+         g = obj.vertex_groups.get(naam)
+@@ -346,6 +381,9 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
+         except Exception as e:  # noqa: BLE001  nooit een binding breken die zonder deze stap wel lukt
+             r["oppervlak_fout"] = f"{type(e).__name__}: {e}"
+     klaar = [(o, beperk(W)) for o, W in klaar]
++    # 6b3. voeten stijf (TEAM-BIND-SCHOEN): waar de voet de baas is, alleen voet en onderbeen laten trekken
++    klaar = [(o, voeten_stijf(W, arm, botten)) for o, W in klaar]
++    r["voeten_stijf"] = len(_voeten(arm, botten))
+ 
+     # 6c. posecontrole: arm omhoog, knie gebogen, op de nieuwe gewichten (posecontrole.py), niets in de scène
+     try:

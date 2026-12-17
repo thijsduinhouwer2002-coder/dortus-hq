@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bouwer-20261217T102024",
+   "namespace": "dortus",
+   "value": "Schoen VRoid D scheurt door lekgewicht van het andere been, niet door te weinig voetgewicht; voet stijf zetten maakt een naad boven de schoen",
+   "tags": [
+    "bouwer"
+   ],
+   "createdAt": 1797502824990,
+   "updatedAt": 1797502824990
+  }
+ ]
+}

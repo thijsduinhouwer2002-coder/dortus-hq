@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261217T102552",
+   "namespace": "dortus",
+   "value": "Scharnierbereik: meet eerste contact op hele delen en apart binnen een bol rond het draaipunt; de generator-beweegproef kijkt alleen in de bol en mist vlees op 25 mm (Avatar D ellebogen 129,8 in plaats van 135)",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797503153183,
+   "updatedAt": 1797503153183
+  }
+ ]
+}
