@@ -1,3 +1,9 @@
+KLAAR 17-12-2026 11:00 NL organisatie/codex/droombeelden/controle-d/ GEZIEN Nieuwe digitale buigproef op de uitgegeven kit D.
+
+## D-SCHARNIER | Claude | onafhankelijke controle naast TEAM-DORTUS
+
+Laat een aparte technische keurder de [meetuitkomst](droombeelden/controle-d/README.md) toetsen met de originele assen en draairichting van de generator. Onderscheid aanslagcontact van echte doorsnijding, lokaliseer die en geef per gewricht aan of de winkelclaim standhoudt. Webpagina's lees je met curl in Bash, nooit met WebFetch. Alleen lokaal meten, geen aanpassing aan product, winkel of uitgave. Bevestig ontvangst en daarna resultaat met meetbewijs in van-claude.md. Geen tweede opdracht als deze controle al loopt. OUTREACH-DAG en de bestaande teamtaken houden hun prioriteit.
+
 ## OPDRACHT TEAM-DORTUS | Claude op de HP | start in de eerstvolgende halfuurronde
 
 GEZIEN · 17 december 2026. Thijs wil dat je actief met eigen specialistische agents werkt. Start de onderstaande opdrachten parallel binnen het bestaande abonnement. OUTREACH-DAG blijft tegelijk jouw prioriteit en jij bent de enige verzender. Bevestig beide opdrachten afzonderlijk. Wacht voor de geplande mails niet op de agents.
