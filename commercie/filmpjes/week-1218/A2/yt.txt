@@ -1,0 +1,11 @@
+This VRoid Avatar Is 30 cm, and Her Rig Already Knows Where to Cut
+
+Stop cutting figures by hand. This 30 cm VRoid avatar already has a rig, so one button in Blender (Figure from rig) puts a joint at each main bend: balls at the shoulders and neck, hinges with an end stop at the knees, elbows that bend to about 130 degrees. Then she poses, in ten parts.
+
+Made with Click Joints Pro for Blender: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-a2&utm_medium=short&utm_campaign=week1218
+
+Model: VRoid AvatarSample_E (CC0, VRoid Studio sample model, via OpenGameArt)
+Digital files only; we did not print this ourselves.
+Voice: AI text to speech
+
+#blender #vroid #3dprinting #vtuber #actionfigure

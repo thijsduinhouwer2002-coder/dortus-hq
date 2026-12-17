@@ -1,0 +1,338 @@
+{
+ "duur": 17.327,
+ "kop": "Stop cutting by hand",
+ "zinnen": [
+  {
+   "van": 0.0,
+   "tekst": "Stop cutting figures by hand.",
+   "shot": {
+    "soort": "explode",
+    "start": 0.3,
+    "kleur": true,
+    "az": [
+     -30,
+     0
+    ],
+    "afstand": 1.0
+   },
+   "spreek_van": 0.05,
+   "spreek_tot": 1.819,
+   "tot": 2.169
+  },
+  {
+   "van": 2.169,
+   "tekst": "This VRoid avatar is 30 centimeters tall.",
+   "shot": {
+    "soort": "samen",
+    "kleur": true,
+    "az": [
+     0,
+     40
+    ],
+    "afstand": 1.0
+   },
+   "spreek_van": 2.169,
+   "spreek_tot": 5.386,
+   "tot": 5.736
+  },
+  {
+   "van": 5.736,
+   "tekst": "Every big bend becomes a joint.",
+   "shot": {
+    "soort": "scharnier",
+    "gw": "left knee",
+    "graden": 100,
+    "kleur": true,
+    "zij": true,
+    "afstand": 0.9,
+    "terug": true
+   },
+   "spreek_van": 5.736,
+   "spreek_tot": 7.556,
+   "tot": 7.906
+  },
+  {
+   "van": 7.906,
+   "tekst": "The shoulders get a ball.",
+   "shot": {
+    "soort": "kogel",
+    "gw": "right shoulder",
+    "kleur": true,
+    "az": [
+     -20,
+     15
+    ],
+    "el": 65,
+    "afstand": 0.5,
+    "uit": 0.1
+   },
+   "spreek_van": 7.906,
+   "spreek_tot": 9.312,
+   "tot": 9.662
+  },
+  {
+   "van": 9.662,
+   "tekst": "The knees get a hinge that stops.",
+   "shot": {
+    "soort": "scharnier",
+    "gw": "left knee",
+    "graden": 134,
+    "kleur": true,
+    "zij": true,
+    "afstand": 0.6
+   },
+   "spreek_van": 9.662,
+   "spreek_tot": 11.534,
+   "tot": 11.884
+  },
+  {
+   "van": 11.884,
+   "tekst": "The elbows bend to about 130.",
+   "shot": {
+    "soort": "scharnier",
+    "gw": "left elbow",
+    "graden": 127,
+    "kleur": true,
+    "zij": true,
+    "afstand": 0.7,
+    "boven": true
+   },
+   "spreek_van": 11.884,
+   "spreek_tot": 14.332,
+   "tot": 14.682
+  },
+  {
+   "van": 14.682,
+   "tekst": "Ten parts. Now she poses.",
+   "shot": {
+    "soort": "pose",
+    "kleur": true,
+    "az": [
+     -45,
+     -15
+    ],
+    "afstand": 1.0,
+    "pose": {
+     "right elbow": 45
+    }
+   },
+   "spreek_van": 14.682,
+   "spreek_tot": 16.427,
+   "tot": 17.327
+  }
+ ],
+ "woorden": [
+  {
+   "w": "Stop",
+   "t": 0.05,
+   "zin": 0
+  },
+  {
+   "w": "cutting",
+   "t": 0.35,
+   "zin": 0
+  },
+  {
+   "w": "figures",
+   "t": 0.71,
+   "zin": 0
+  },
+  {
+   "w": "by",
+   "t": 1.15,
+   "zin": 0
+  },
+  {
+   "w": "hand.",
+   "t": 1.43,
+   "zin": 0
+  },
+  {
+   "w": "This",
+   "t": 2.169,
+   "zin": 1
+  },
+  {
+   "w": "VRoid",
+   "t": 2.552,
+   "zin": 1
+  },
+  {
+   "w": "avatar",
+   "t": 3.012,
+   "zin": 1
+  },
+  {
+   "w": "is",
+   "t": 3.548,
+   "zin": 1
+  },
+  {
+   "w": "30",
+   "t": 3.778,
+   "zin": 1
+  },
+  {
+   "w": "centimeters",
+   "t": 4.008,
+   "zin": 1
+  },
+  {
+   "w": "tall.",
+   "t": 4.927,
+   "zin": 1
+  },
+  {
+   "w": "Every",
+   "t": 5.736,
+   "zin": 2
+  },
+  {
+   "w": "big",
+   "t": 6.016,
+   "zin": 2
+  },
+  {
+   "w": "bend",
+   "t": 6.276,
+   "zin": 2
+  },
+  {
+   "w": "becomes",
+   "t": 6.656,
+   "zin": 2
+  },
+  {
+   "w": "a",
+   "t": 6.996,
+   "zin": 2
+  },
+  {
+   "w": "joint.",
+   "t": 7.216,
+   "zin": 2
+  },
+  {
+   "w": "The",
+   "t": 7.906,
+   "zin": 3
+  },
+  {
+   "w": "shoulders",
+   "t": 8.046,
+   "zin": 3
+  },
+  {
+   "w": "get",
+   "t": 8.446,
+   "zin": 3
+  },
+  {
+   "w": "a",
+   "t": 8.746,
+   "zin": 3
+  },
+  {
+   "w": "ball.",
+   "t": 8.886,
+   "zin": 3
+  },
+  {
+   "w": "The",
+   "t": 9.662,
+   "zin": 4
+  },
+  {
+   "w": "knees",
+   "t": 9.782,
+   "zin": 4
+  },
+  {
+   "w": "get",
+   "t": 10.042,
+   "zin": 4
+  },
+  {
+   "w": "a",
+   "t": 10.242,
+   "zin": 4
+  },
+  {
+   "w": "hinge",
+   "t": 10.382,
+   "zin": 4
+  },
+  {
+   "w": "that",
+   "t": 10.642,
+   "zin": 4
+  },
+  {
+   "w": "stops.",
+   "t": 10.902,
+   "zin": 4
+  },
+  {
+   "w": "The",
+   "t": 11.884,
+   "zin": 5
+  },
+  {
+   "w": "elbows",
+   "t": 12.004,
+   "zin": 5
+  },
+  {
+   "w": "bend",
+   "t": 12.384,
+   "zin": 5
+  },
+  {
+   "w": "to",
+   "t": 12.824,
+   "zin": 5
+  },
+  {
+   "w": "about",
+   "t": 13.184,
+   "zin": 5
+  },
+  {
+   "w": "130.",
+   "t": 13.424,
+   "zin": 5
+  },
+  {
+   "w": "Ten",
+   "t": 14.682,
+   "zin": 6
+  },
+  {
+   "w": "parts.",
+   "t": 14.862,
+   "zin": 6
+  },
+  {
+   "w": "Now",
+   "t": 15.502,
+   "zin": 6
+  },
+  {
+   "w": "she",
+   "t": 15.582,
+   "zin": 6
+  },
+  {
+   "w": "poses.",
+   "t": 15.762,
+   "zin": 6
+  }
+ ],
+ "stem": {
+  "stem": "Kokoro-82M v1.0",
+  "stemnaam": "am_michael",
+  "snelheid": 1.0,
+  "licentie": "Apache-2.0 (model en stemmen, hexgrad/Kokoro-82M); kokoro-onnx MIT",
+  "soort": "kokoro"
+ }
+}

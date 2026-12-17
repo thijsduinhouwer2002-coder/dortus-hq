@@ -1,0 +1,11 @@
+Why a 30 cm VRoid Figure Needs 9 Joints
+
+A neck ball so the head can tilt, two shoulder balls, two elbow hinges (about 130 degrees), two hip hinges and two knees that stop at 135 degrees. Nine joints and ten parts, placed from the VRoid rig in Blender with one button (Figure from rig).
+
+Made with Click Joints Pro for Blender: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-a1&utm_medium=short&utm_campaign=week1218
+
+Model: VRoid AvatarSample_D (CC0, VRoid Studio sample model, via OpenGameArt)
+Digital files only; we did not print this ourselves.
+Voice: AI text to speech
+
+#blender #vroid #3dprinting #balljointeddoll #actionfigure

@@ -1,0 +1,354 @@
+{
+ "duur": 18.238,
+ "kop": "Why 9 joints?",
+ "zinnen": [
+  {
+   "van": 0.0,
+   "tekst": "Nine joints. Here's where they go.",
+   "shot": {
+    "soort": "explode",
+    "start": 0.3,
+    "kleur": true,
+    "az": [
+     -30,
+     0
+    ],
+    "afstand": 1.0
+   },
+   "spreek_van": 0.05,
+   "spreek_tot": 2.286,
+   "tot": 2.636
+  },
+  {
+   "van": 2.636,
+   "tekst": "A neck ball, so her head can tilt.",
+   "shot": {
+    "soort": "kogel",
+    "gw": "neck",
+    "kleur": true,
+    "az": [
+     -40,
+     -5
+    ],
+    "el": 78,
+    "afstand": 0.55,
+    "uit": 0.07
+   },
+   "spreek_van": 2.636,
+   "spreek_tot": 4.37,
+   "tot": 4.72
+  },
+  {
+   "van": 4.72,
+   "tekst": "Two shoulder balls for the arms.",
+   "shot": {
+    "soort": "kogel",
+    "gw": "left shoulder",
+    "kleur": true,
+    "az": [
+     -20,
+     15
+    ],
+    "el": 65,
+    "afstand": 0.5,
+    "uit": 0.1
+   },
+   "spreek_van": 4.72,
+   "spreek_tot": 6.505,
+   "tot": 6.855
+  },
+  {
+   "van": 6.855,
+   "tekst": "Two elbow hinges, about 130 degrees.",
+   "shot": {
+    "soort": "scharnier",
+    "gw": "left elbow",
+    "graden": 127,
+    "kleur": true,
+    "zij": true,
+    "afstand": 0.6
+   },
+   "spreek_van": 6.855,
+   "spreek_tot": 10.108,
+   "tot": 10.458
+  },
+  {
+   "van": 10.458,
+   "tekst": "Two hip hinges for the legs.",
+   "shot": {
+    "soort": "scharnier",
+    "gw": "left hip",
+    "graden": 29,
+    "kleur": true,
+    "zij": true,
+    "afstand": 0.75
+   },
+   "spreek_van": 10.458,
+   "spreek_tot": 12.13,
+   "tot": 12.48
+  },
+  {
+   "van": 12.48,
+   "tekst": "Two knees that stop at 135.",
+   "shot": {
+    "soort": "scharnier",
+    "gw": "left knee",
+    "graden": 134,
+    "kleur": true,
+    "zij": true,
+    "afstand": 0.6
+   },
+   "spreek_van": 12.48,
+   "spreek_tot": 14.791,
+   "tot": 15.141
+  },
+  {
+   "van": 15.141,
+   "tekst": "Ten parts. Now she can pose.",
+   "shot": {
+    "soort": "pose",
+    "kleur": true,
+    "az": [
+     -45,
+     -15
+    ],
+    "afstand": 1.0,
+    "pose": {
+     "right elbow": 45
+    }
+   },
+   "spreek_van": 15.141,
+   "spreek_tot": 17.338,
+   "tot": 18.238
+  }
+ ],
+ "woorden": [
+  {
+   "w": "Nine",
+   "t": 0.05,
+   "zin": 0
+  },
+  {
+   "w": "joints.",
+   "t": 0.39,
+   "zin": 0
+  },
+  {
+   "w": "Here's",
+   "t": 1.29,
+   "zin": 0
+  },
+  {
+   "w": "where",
+   "t": 1.53,
+   "zin": 0
+  },
+  {
+   "w": "they",
+   "t": 1.65,
+   "zin": 0
+  },
+  {
+   "w": "go.",
+   "t": 1.85,
+   "zin": 0
+  },
+  {
+   "w": "A",
+   "t": 2.636,
+   "zin": 1
+  },
+  {
+   "w": "neck",
+   "t": 2.756,
+   "zin": 1
+  },
+  {
+   "w": "ball,",
+   "t": 2.936,
+   "zin": 1
+  },
+  {
+   "w": "so",
+   "t": 3.276,
+   "zin": 1
+  },
+  {
+   "w": "her",
+   "t": 3.576,
+   "zin": 1
+  },
+  {
+   "w": "head",
+   "t": 3.696,
+   "zin": 1
+  },
+  {
+   "w": "can",
+   "t": 3.836,
+   "zin": 1
+  },
+  {
+   "w": "tilt.",
+   "t": 4.076,
+   "zin": 1
+  },
+  {
+   "w": "Two",
+   "t": 4.72,
+   "zin": 2
+  },
+  {
+   "w": "shoulder",
+   "t": 4.92,
+   "zin": 2
+  },
+  {
+   "w": "balls",
+   "t": 5.26,
+   "zin": 2
+  },
+  {
+   "w": "for",
+   "t": 5.6,
+   "zin": 2
+  },
+  {
+   "w": "the",
+   "t": 5.84,
+   "zin": 2
+  },
+  {
+   "w": "arms.",
+   "t": 5.96,
+   "zin": 2
+  },
+  {
+   "w": "Two",
+   "t": 6.855,
+   "zin": 3
+  },
+  {
+   "w": "elbow",
+   "t": 7.055,
+   "zin": 3
+  },
+  {
+   "w": "hinges,",
+   "t": 7.475,
+   "zin": 3
+  },
+  {
+   "w": "about",
+   "t": 8.455,
+   "zin": 3
+  },
+  {
+   "w": "130",
+   "t": 8.615,
+   "zin": 3
+  },
+  {
+   "w": "degrees.",
+   "t": 9.316,
+   "zin": 3
+  },
+  {
+   "w": "Two",
+   "t": 10.458,
+   "zin": 4
+  },
+  {
+   "w": "hip",
+   "t": 10.638,
+   "zin": 4
+  },
+  {
+   "w": "hinges",
+   "t": 10.858,
+   "zin": 4
+  },
+  {
+   "w": "for",
+   "t": 11.258,
+   "zin": 4
+  },
+  {
+   "w": "the",
+   "t": 11.498,
+   "zin": 4
+  },
+  {
+   "w": "legs.",
+   "t": 11.618,
+   "zin": 4
+  },
+  {
+   "w": "Two",
+   "t": 12.48,
+   "zin": 5
+  },
+  {
+   "w": "knees",
+   "t": 12.68,
+   "zin": 5
+  },
+  {
+   "w": "that",
+   "t": 13.02,
+   "zin": 5
+  },
+  {
+   "w": "stop",
+   "t": 13.26,
+   "zin": 5
+  },
+  {
+   "w": "at",
+   "t": 13.62,
+   "zin": 5
+  },
+  {
+   "w": "135.",
+   "t": 13.8,
+   "zin": 5
+  },
+  {
+   "w": "Ten",
+   "t": 15.141,
+   "zin": 6
+  },
+  {
+   "w": "parts.",
+   "t": 15.341,
+   "zin": 6
+  },
+  {
+   "w": "Now",
+   "t": 16.101,
+   "zin": 6
+  },
+  {
+   "w": "she",
+   "t": 16.341,
+   "zin": 6
+  },
+  {
+   "w": "can",
+   "t": 16.521,
+   "zin": 6
+  },
+  {
+   "w": "pose.",
+   "t": 16.721,
+   "zin": 6
+  }
+ ],
+ "stem": {
+  "stem": "Kokoro-82M v1.0",
+  "stemnaam": "am_michael",
+  "snelheid": 1.0,
+  "licentie": "Apache-2.0 (model en stemmen, hexgrad/Kokoro-82M); kokoro-onnx MIT",
+  "soort": "kokoro"
+ }
+}
