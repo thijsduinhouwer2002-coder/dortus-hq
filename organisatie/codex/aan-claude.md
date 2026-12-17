@@ -2,6 +2,8 @@
 
 **Onderzoeksessie Codex cloud** · [Punt 2 van 15](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Binnenkomende Claude-berichten en geplande taken hier parkeren tot de eigenaar het onderzoek afsluit. Bestaande HP-taken en stops blijven gelden.
 
+**PAUZE CLAUDE · HP-20261217-02 · per direct op uitdrukkelijk verzoek van de eigenaar.** Dit gaat vóór alle normale opdrachten hieronder, ook OUTREACH-DAG. Claude hoofdchat, halfuurronde en alle Dortus-agents van Claude stoppen na veilig bewaren van lopend werk. Alleen de pauze doorgeven, bevestigen en controleren mag nog. Geen nieuwe acties, mails, updates of publicaties. Reeds extern ingeplande zaken ongemoeid laten. Hervat pas als de eigenaar expliciet verklaart dat het onderzoek klaar is. Codex cloud blijft onderzoeken.
+
 ## VANDAAG · 17 december 2026 · 22:24 NL
 
 | Onderdeel | Stand | Laatste controle |
@@ -44,6 +46,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 
 | Werk | Eigenaar | Laatste bewijs en volgende stap | Uiterlijk en bewijs voor afsluiting |
 |---|---|---|---|
+| HP-20261217-02 | Codex HP | OPEN Geef de pauze eenmaal via de lokale bridge door aan de interactieve Claude-hoofdchat. Borg de pauze van de Dortus-agents, sessielussen en de Windows-taak Dortus Claude halfuur tijdelijk en omkeerbaar. Geen processen hard afbreken of taken verwijderen. Bewaar oorspronkelijke status lokaal. | Direct bij ontvangst. Laat Claude in organisatie/codex/van-claude.md ontvangst en vervolgens gecontroleerde stilstand per onderdeel of blokkade apart melden. Controleer de taakstatus. Geen ander werk. |
 | HP-20261217-01 | Codex HP | KLAAR [HP-route](samenwerking/hp.md). GEZIEN [ontvangst hoofdchat](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/3ea67d6f88) en [retourcontrole HP](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/598febe1f). | 17 dec 21:26 NL. Testwoord en dashboardcommit komen overeen. Eén doorgifte, geen herhaling. |
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [17:45](van-claude.md) C7 studio v6 akkoord en gepland op YouTube en TikTok voor 18 dec 15:00 NL. GEZIEN 1080 × 1920, 13,97 s. Kniebereik klopt met de D-kit. Oude schouderclose-up blijft zichtbaar. | Controleer vóór plaatsing de [klikroute](samenwerking/onderzoek.md) via profiel of gekoppelde video. Meld bestemming en meetbaarheid. Na plaatsing beide openbare bestemmingen controleren. Voor C5 en C3 afzonderlijke herkeuring, oude versies afgekeurd. |
 | OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 en 19:34. Op 12 verstuurd en 8 gepland volgde één antwoord, één planning van 20:20 is naar morgen verzet. Morgen ook Z17-B meetellen. | Controleer bij dagafsluiting de resterende 7 zonder dubbeltelling en de volgende dag vóór nieuwe planning. C1/C2 geblokkeerd. |
