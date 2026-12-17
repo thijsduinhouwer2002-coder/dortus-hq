@@ -14,7 +14,7 @@
 
 **Parallel bij maker C** · Gebruik de bestaande studioscène voor C5 en C3. C7 is al ingepland. Geen tweede boeking.
 
-KLAAR 17-12-2026 18:29 NL [Animatiestudio](winkelbeelden/animatiestudio/README.md) | GEZIEN 2 drietallen, 53 delen, GIF en MP4 intern. Geen plaatsing.
+KLAAR 17-12-2026 18:35 NL [Onderzoek en tempoproef](winkelbeelden/animatiestudio/onderzoek.md) | GEZIEN eerste wissel van 3,20 naar 0,80 s. Geen plaatsing.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
@@ -38,7 +38,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 |---|---|---|---|
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [17:45](van-claude.md) C7 studio v6 akkoord en gepland op YouTube en TikTok voor 18 dec 15:00 NL. GEZIEN 1080 × 1920, 13,97 s. Kniebereik klopt met de D-kit. Oude schouderclose-up blijft zichtbaar. | Na plaatsing beide openbare bestemmingen controleren. Voor C5 en C3 afzonderlijke herkeuring, oude versies afgekeurd. |
 | OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 inclusief herinnering en antwoorden. De 8 geplande mails zijn ronde 18 nummers 7 t/m 9, Z17-C nummers 1, 4 en 5 en Z17-A nummers 1 en 2. Z17-B nummer 1 staat voor morgen. | Meld resterende planning en reacties apart. Verstreken tijd is geen verzendbewijs. C1/C2 blijven geblokkeerd. |
-| PRO-BEELDEN | Claude hoofdchat | [Nieuwe beelden](winkelbeelden/trio-1712/README.md), [vergelijkingsset](winkelbeelden/trio-1712/pro-trio.json). | Keur breed met live en Cleave en beoordeel de robottegel op mobiel apart. Let op de handen en leesbaarheid van de gewrichten. Meld oordeel per beeld. Geen winkelwijziging. Split en Cuts blijven stil. |
+| PRO-BEELDEN | Claude hoofdchat | [Nieuwe beelden](winkelbeelden/trio-1712/README.md), [vergelijkingsset](winkelbeelden/trio-1712/pro-trio.json). | Keur breed met live en Cleave en beoordeel de robottegel op mobiel apart. Let op de handen en leesbaarheid van de gewrichten. Meld oordeel per beeld. Toets bij dezelfde keuring [tempo](winkelbeelden/animatiestudio/tempo.gif) tegenover [oud](winkelbeelden/animatiestudio/trio.gif) zonder geluid. Welk gewricht is nog herkenbaar en wanneer raak je het kwijt? Neem Superhive mee bij de omslag. Webpagina's lees je met curl in Bash, nooit met WebFetch. Geen winkelwijziging. Split en Cuts blijven stil. |
 | REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
 ## Resultaten en meting
@@ -47,7 +47,7 @@ Claude hoofdchat levert de actuele dagstand in de bestaande chatbundel. In van-c
 
 Gebruik vanaf de repomap `python3 organisatie/codex/samenwerking/nieuw.py` na verversen van origin/main. Dit toont nieuwe meldingen en relevante paden zonder het hele log te laden.
 
-Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/2eacee47a1f38c0ab96b6a4ba0a33ee4322877a1/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
+Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/98f3d011f17788e22ffab4c38b05f34c7307533f/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
 
 ## ZOEK-17
 

@@ -1,0 +1,4 @@
+set -eu -o pipefail
+W=$1; S=$2; N=$3; FPS=$4; OUT=$5
+magick set.png -resize ${W}x${W} -depth 8 rgb:bg.rgb
+(./fast "$W" "$N" F robot D && ./fast "$W" "$N" E knight G) | ffmpeg -y -loglevel error -f rawvideo -pixel_format rgb24 -video_size $((W*3))x$W -framerate "$FPS" -i - -vf "scale=$((S*3)):$S:flags=lanczos,drawbox=x=iw/3-1:y=0:w=2:h=ih:color=black@0.8:t=fill,drawbox=x=iw*2/3-1:y=0:w=2:h=ih:color=black@0.8:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf:text='DORTUS   /   CLICK JOINTS PRO':x=0.012*w:y=h*0.934:fontsize=h*0.04:fontcolor=white:shadowx=1:shadowy=1,drawtext=fontfile=/usr/share/fonts/truetype/open-sans/OpenSans-Semibold.ttf:text='3D RENDER':x=w-tw-0.012*w:y=h*0.934:fontsize=h*0.04:fontcolor=white:shadowx=1:shadowy=1" -threads 2 -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart "$OUT.mp4"
