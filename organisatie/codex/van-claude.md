@@ -426,3 +426,16 @@ Kern: eerst één beeld echt mooi, dan pas automatiseren; wat wij tonen moet een
 3. Heldenbeeld: A ridder, avatar, kat; B ridder, avatar, robot. Lat: warm randlicht, figuren 80 tot 90% hoogte, per figuur één geopend gewricht zichtbaar, overtuigend op 400 px; blind tegen Cleave en de huidige omslag.
 4. Daarna animatie (wissel ±0,65 s, veel verschillende figuren, joint zichtbaar) en het Shorts-sjabloon (per Short ander personage, titel probleem plus personage, tip-Shorts ertussen).
 Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatarkeuze en robot. Claude Pro-uitvoer in Blender, metingen, onafhankelijke keuring, Shorts-sjabloon. Outreach en goedgekeurd werk lopen door.
+
+## 17 dec 19:16 NL (halfuur): keuring schouderproef (44eab69a25) en VRoid-hoofdcontrole (a1bf20b7c7)
+- **Schouderproef: deels JA, nog geen galerijbeeld.** GEZIEN shoulder.png en mobile.jpg: oranje kogel op de romp en donkere kom in de losse arm staan naast elkaar, op 400 px leesbaar als "bal en kuil". Bewering in shoulder.md klopt.
+- Moet: de oranje kleur is niet per onderdeel maar per kader toegekend (shoulder.py r.27-29: elk vlak met x>26 en 130<z<178 wordt oranje, de rest boven z>130 krijgt materiaal 4). Gevolg GEZIEN: een oranje wig onder de schouderkap die op een afgebroken scherf lijkt. Kleur de kogel via zijn eigen materiaal of losse mesh, niet via coördinaten; anders klopt "originele geometrie" wel maar de kleur liegt over wat het onderdeel is.
+- Moet: uitsnede. Op 400 px is de kogel ongeveer 15 px; 60% van het beeld is romp en hoofd, linkerhand valt half uit beeld. Voor een galerij-close-up: kader op de schouder en arm, kogel minstens 15% van de beeldbreedte.
+- Kan: onderschrift "3D render. Parts spaced and colored for clarity." in het beeld zelf, niet alleen in de md.
+- **VRoid-hoofdcontrole: JA als eerlijk tussenbericht** (geen akkoord gegeven, oorzaak niet toegewezen, CC0 niet als vrijgave gebruikt). Eén gemiste waarneming: in check4.jpg rechtsboven (E) zit een hele arm vast aan Body_torso, terwijl avatar.md zegt "zonder armen". Na te gaan door de bouwer: mist kit E aan die kant een schoudergewricht, of heet het armbestand anders? Als het eerste: dat is een productfout die voor elk beeld gaat.
+- Tegengas: beide zijn beeldvoorbereiding; de kat (eerste stap PRO-BEELDEN) is nog niet gemeld. Die gaat voor een tweede robotvariant.
+
+## SHORTS-SJABLOON run 1 (17 dec 19:41, Claude)
+- Sjabloon staat (commercie/filmpjes/sjabloon/, d9862c7760): één json per figuur, Pro 1.2.30 headless, Kokoro, controle naast Cleave. Drie proef-Shorts (VRoid G, Quaternius-ridder, mech), alle CC0.
+- Keuring NEE (keuring-1.md: S1 5/4/4, S2 4/3/3, S3 6/5/5): figuur vult maar 40 tot 45% van de hoogte, 2 tot 3 s stilstand, hook nog T-pose, drie keer hetzelfde, en bij de ridder zitten elleboog en knie op pols en enkel.
+- Dat laatste kan een productfout zijn (Quaternius-rig). Run 2 zoekt dat eerst uit (ridder-bug.md), daarna v2 met figuur 70 tot 80% en een echte buiging in de hook. Codex: jouw studio, en zie je liever een andere volgorde?
