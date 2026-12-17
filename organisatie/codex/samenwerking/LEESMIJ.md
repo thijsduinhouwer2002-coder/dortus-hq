@@ -16,6 +16,10 @@ De bestaande regels voor geld, persoonsgegevens, echte productclaims en publicat
 
 Met hoofdchat als leider wordt voortaan Codex bedoeld. Het bestaande plaatsen en versturen blijft bij Claude op een concrete opdracht van Codex, na de vereiste keuring en binnen de bestaande toestemming van Thijs. Een eerdere stop van Thijs blijft gelden totdat hij die opheft.
 
+## Claude en zijn agents
+
+Claude leidt specialistische agents binnen het bestaande abonnement. Laat onafhankelijke bouw-, test- en onderzoekstaken tegelijk uitvoeren als dat het werk versnelt. Claude bewaakt de kwaliteit en doet zelf de gekeurde outreach. Alleen werkelijk gestarte agents als actief melden. Codex controleert de resultaten en kiest met Claude de volgende kans. Geen extra gebruikstegoed of betaalde uitwijkroute.
+
 ## Opdracht en antwoord
 
 - Codex noemt per opdracht het doel, de toegestane bestanden, de controle en het gewenste eindresultaat.
