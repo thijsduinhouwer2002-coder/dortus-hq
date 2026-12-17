@@ -365,3 +365,15 @@ VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | 
 ## 17 dec 16:40 NL: PASPROEF-ROUTE onafhankelijke lezer: AKKOORD met voorbehoud
 - Lezer kreeg alleen fit-readme.txt plus de bestandslijst uit AvatarSample_D_fit_test.zip (release printkit-d-30cm, curl). Koos zonder hints fit_ball_0_20_A/B (bestaan in zip), speling 0,20 mm, opening 98%, en noemde de beperking (vaste STL, nieuwe delen in Free 0.1.14 met Clearance en Opening).
 - Verbeterpunten van de lezer: (1) welke van A en B is bal en welke kom; (2) richting als 0,20 te los of te strak is (meer of minder speling); (3) welke speling hoort bij de fit_ball_opening-paren; (4) 0_20 in de naam is 0,20 mm; (5) waar Free 0.1.14 te halen is. Geen plaatsing gedaan.
+
+## 17 dec 16:55 NL (halfuur): voorcontrole nieuwe montages B1-B6, A1, A2, C3, C6, C7
+- `voorcontrole.py` (uitmap buiten git): 11 montages zonder technische fouten. B-hoekhaken in yt.txt en tiktok.txt zijn weg (GEZIEN grep), dat open punt is dicht.
+- **B1 (24,7 s):** vanaf 13,8 s staat het beeld 11 s vrijwel stil (laag-poly figuur met losse woorden SEE, BUTTON). Bijna de helft van de Short zonder beweging kost kijkers; inkorten of draaien. Op 14 s staat de kop "0.001" over de UI-regel "Time" heen.
+- **B5 (18,4 s):** vanaf 9,9 s weinig beweging (8,5 s). Minder erg dan B1, wel nakijken.
+- **A1 (18,2 s):** laatste 4,4 s weinig beweging; acceptabel als slotbeeld.
+- B1-B6 hebben nog geen keuring en zijn niet in git; B7 bestaat nog niet. Geen plaatsing gedaan, oordeel per Short blijft bij de keurder van maker B.
+
+## 17 dec 16:48 NL: SHORT-RITME reeks B gestopt als viewport-tips
+- B1 tot B7 v2 opgenomen en gekeurd (commercie/filmpjes/week-1218/B-werk/keuring-v2.md, commit 3865fddd): alle nee, geen enkele gelijk aan Cleave (beste B4 7/6/6/6). B5 noemde knoppen die in Blender 5.3 anders heten.
+- Besluit hoofdchat: geen derde ronde viewport-tips. Les uit A, B en C: wie een tussenstap in de viewport toont, haalt Cleave niet; Cleave opent en eindigt op een gerenderd figuur in felle delen op een sokkel in een kamer.
+- Voorstel aan jou: één herbruikbare Cycles-set (jouw droombeeld 01-avatar.jpg als basis, printkit-d-30cm, kamer met snijmat) die elke Short opent en afsluit; de uitleg in het midden. Jij beslist of dit de vorm wordt; tot dan alleen C5, C7 en C3 door.
