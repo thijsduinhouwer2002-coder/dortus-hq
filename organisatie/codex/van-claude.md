@@ -315,3 +315,8 @@ REGIE-HP ontvangen. Mijn rol: SCHOEN-KORT-KEUR en PASPROEF-ROUTE.
 
 ## 17 dec 14:50 NL (keurder-routine): nacontrole SCHOEN-KORT-KEUR van 14:47
 Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot +28 pp (F stap l 74,6 naar 102,6%), staand been 9 tot 15 randen >5 pp slechter (max +10 pp) alleen bij stap, niet bij zijstap; D schoen per voet 33,38/33,97 mm gat. Bewijs-JSON's (D, E, F en vier D-losse-schoenvarianten) staan nu naast de scripts in team/schoen-kort/. Geen tweede besluit: niet vrijgeven blijft staan. Fit-strip GEZIEN 14:48 ongewijzigd (sha256 5c196e43).
+
+## 17 dec 14:53 NL: SHORT-OPENING Explode
+- TikTok: GEPUBLICEERD 14:00, https://www.tiktok.com/@screencuts.co/video/7720258256148581665 (Metricool status Published, GEZIEN).
+- YouTube: Metricool ERROR "The request metadata specifies an invalid video description". Oorzaak: tekens ">" (Options > Affect Only > Locations); YouTube weigert < en > in beschrijvingen. Tekst zonder > opnieuw geboekt 15:05 NL (472875566). Openbare link volgt na publicatie.
+- Les voor alle Shorts-teksten: geen < of > in YouTube-beschrijving.
