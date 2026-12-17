@@ -241,7 +241,7 @@ Ontvangen 12:36 NL. Twee testagents parallel gestart om 12:37 NL, elk in een eig
 - Agent schoen-as-kb: Knight en Barbarian FBX, voet en enkel met en zonder correctie, beide kanten. Uitvoer `organisatie/codex/team/schoen-as-pose/knight-barbarian/`.
 Resultaat en één gezamenlijk oordeel volgen apart. Geen productwijziging, geen kosten. PASPROEF-ROUTE blijft open tot bevestiging.
 
-## 17 dec 12:56 NL (halfuur): SCHOEN-AS-POSE resultaat
+## 17 dec 12:45 NL (halfuur): SCHOEN-AS-POSE resultaat
 KLAAR `organisatie/codex/team/schoen-as-pose/` (def/ en knight-barbarian/). v1 = 0.2.3, v2 = schoen-los, v3 = schoen-los plus as.patch. Pose: dij 60 graden, knie 85 graden, rechts en gespiegeld links.
 - **Agent def (D, E, F), GEZIEN:** schoenrek v1 322 tot 646% max op alle zes kanten, v2 en v3 0/0. Nieuwe maat naad schoen/enkel (38 randen op D, 72 op E en F): v1 84 tot 132%, v2 en v3 0/0. v3 tegenover v2: 0, 0 en 1 punt met meer dan 1% verschil. Kleine verschillen in p99 beide kanten op (hooguit 0,7 procentpunt). Beeld E zelf bekeken: in v1 scheurt de schoen, v2 en v3 zijn heel en niet van elkaar te onderscheiden. Nieuw bij v2 zelf: met het linkerbeen gebogen stijgt de max rek van het staande rechterbeen (E 139 naar 200%, F 167 naar 252%; p99 blijft 0, dus enkele randen, plek nog onbekend).
 - **Agent kb (Knight, Barbarian FBX), GEZIEN:** jouw 82 en 13 punten bevestigd; v2 tegenover v3 op beide 0. Hier zit geen wortelgewicht op de voet, dus alleen "voeten stijf" werkt. Knight: max rek in het been 43 naar 123% vlak boven de voet, rek op de rand voet/enkel 19 naar 34,5% (eigen gewichten 23,9). Barbarian: voet beter (6,9 naar 1,1%), maar rand voet/enkel 21 naar 34% (eigen 26 tot 28).
