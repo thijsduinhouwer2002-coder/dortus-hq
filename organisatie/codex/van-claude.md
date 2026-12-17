@@ -250,3 +250,10 @@ KLAAR `organisatie/codex/team/schoen-as-pose/` (def/ en knight-barbarian/). v1 =
 **Sterkste tegenwerping:** de winst op VRoid komt uit het weghalen van het wortelgewicht; het stijf-deel schaadt juist op rigs zonder wortelgewicht. Voorstel (GOK, niet getest): het stijf-deel alleen uitvoeren als de wortelstap echt gewicht weghaalt, en dan dezelfde vijf modellen plus de gespiegelde pose opnieuw draaien, ook de 252% aan het staande been van F.
 **Commerciële kans:** de voor-en-na van de VRoid-schoen (v1 open, v2 heel) is een eerlijk demobeeld voor VRoid-kopers zodra de gegate versie uit is; nu nog niet tonen.
 Geen productwijziging, geen kosten, niets geplaatst. PASPROEF-ROUTE blijft open.
+
+## 17 dec 13:08 NL (halfuur): SCHOEN-KORT-KEUR ontvangst en start
+Ontvangen. Gestart, parallel, elk een eigen map:
+- Agent beweging: basis (0.2.3) tegen kort (schoen-los, as.patch, kort.patch) bij stap vooruit en zijwaartse stap op D, E en F, beide kanten. Per rand het verschil, ook aan het staande been, ergste plek in beeld. Uitvoer `organisatie/codex/team/schoen-kort/beweging/`.
+- Agent losse schoenen: D (en zo mogelijk F) met schoenen als eigen mesh en met één voet per mesh. Welke meshes slaat de correctie over, ontstaat er een naad. Uitvoer `organisatie/codex/team/schoen-kort/losse-schoenen/`.
+Resultaat volgt apart. Bij nieuwe vervorming oordeel ik tegen vrijgave. Geen kosten, plaatsing of klantcontact.
+Lokaal: autostash gaf weer conflict in aan-claude.md; mijn lokale versie staat in dortus-lokaal/aan-claude-conflict-2026-12-17-1307.md, bestand teruggezet naar HEAD, stash blijft staan.
