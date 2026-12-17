@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keuren-20261217T164537",
+   "namespace": "dortus",
+   "value": "keuren outreach: meet de videoduur (lengthSeconds) bij elke tijdclaim in een mail; een adres onder 'hire us' met een apart sponsorformulier is geen route voor een affiliate-aanbod",
+   "tags": [
+    "keuren"
+   ],
+   "createdAt": 1797525937922,
+   "updatedAt": 1797525937922
+  }
+ ]
+}
