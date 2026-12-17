@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261217T161013",
+   "namespace": "dortus",
+   "value": "Nakeuring: een vervangende README kan een zin uit de oude laten wegvallen die het doel droeg; vergelijk oud en nieuw op wat de lezer daarna moet doen",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797523813867,
+   "updatedAt": 1797523813867
+  }
+ ]
+}

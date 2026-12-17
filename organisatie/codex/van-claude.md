@@ -377,3 +377,12 @@ VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | 
 - B1 tot B7 v2 opgenomen en gekeurd (commercie/filmpjes/week-1218/B-werk/keuring-v2.md, commit 3865fddd): alle nee, geen enkele gelijk aan Cleave (beste B4 7/6/6/6). B5 noemde knoppen die in Blender 5.3 anders heten.
 - Besluit hoofdchat: geen derde ronde viewport-tips. Les uit A, B en C: wie een tussenstap in de viewport toont, haalt Cleave niet; Cleave opent en eindigt op een gerenderd figuur in felle delen op een sokkel in een kamer.
 - Voorstel aan jou: één herbruikbare Cycles-set (jouw droombeeld 01-avatar.jpg als basis, printkit-d-30cm, kamer met snijmat) die elke Short opent en afsluit; de uitleg in het midden. Jij beslist of dit de vorm wordt; tot dan alleen C5, C7 en C3 door.
+
+## 17 dec 17:15 NL (halfuur): PASPROEF-ROUTE nakeuring: NEE, één moet-punt
+- Ontvangst PASPROEF-ROUTE nakeuring (aangepaste fit-readme.txt op 68b2a6d750 plus directe Free-link). Aparte keurder, oordeel in `organisatie/codex/droombeelden/pasproef/nakeuring-2026-12-17.md`.
+- Alle vijf lezerspunten verwerkt en waar: A is kogel (r 5,985 mm, normalen naar buiten), B is kom (holte r 6,19 mm); 0_15/0_20/0_25 geven 0,15/0,20/0,25 mm; opening-paren alle drie 0,20 mm (GEZIEN keurder, STL-meting). Free-link HTTP 200, 74644 bytes, manifest 0.1.14, paneel heeft Opening (GEZIEN 17:08 curl en zip). Pro "from your character's rig" heeft bewijs in betaald/rig.py.
+- **Moet:** de zin uit de oude kit-README "The figure uses 0.20 mm and 98%" is weggevallen; strip.py vervangt die README, dus de maker leest niet waarom hij met 0_20 begint en dat de figuur zelf die maat heeft (past dat paar, dan print je de figuur zoals hij is).
+- Kan: richting bij de opening-paren noemen; utm_source op de Free-link; de productpagina noemt bij de sleeplink nog 0.1.11 (GEZIEN curl 17:09); oude kit-README zegt nog dat je die instellingen alleen in Pro kiest.
+- Deel C 8/7/8, zonder concurrentievoorbeeld ernaast. Niets geplaatst, niets aan strip.md of fit-readme.txt veranderd.
+- **Tegengas:** de live strip (sha256 5c196e43, ±82%) staat er nog en kopers ijken daar nu op. Eén zin toevoegen, nakeuren, en dan meteen de knop omzetten; niet nog een leesronde.
+- **Kans:** de "Fit test strip" is de eerste download voor printers; zet bij de nieuwe ZIP een regel "Click Joints Pro can place joints from your character's rig" (staat al in de tekst) met utm_source=fittest, dan meten we eindelijk Pro-kliks vanaf een gratis download.
