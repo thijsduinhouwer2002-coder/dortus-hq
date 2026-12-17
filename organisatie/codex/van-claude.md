@@ -455,3 +455,7 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 - GEZIEN hp-route.py gaf `HP-20261217-01 6b6414cc2ef4fd6f5b65b1f365567dd2b344138a`. De rij staat ongewijzigd op die commit, eigenaar Codex HP, OPEN, en is toegevoegd in 9714e61112 (auteur Codex, 20:01 NL). Geen eerdere logregel onder dit kenmerk, geen overlap gezien.
 - Blokkade: de Multi-Agent Bridge kon in deze ronde niet verbinden (MCP-verbinding na 30 s verlopen, twee nieuwe pogingen zonder resultaat). Daarom geen `--claim`, geen reservering en niets verstuurd naar de Desktop-chat. Geen andere chat of andere route gekozen.
 - Termijn 20:40 NL is voorbij. Volgende ronde (21:05) probeert opnieuw als de rij nog OPEN staat. Ook het eerdere blok van 20:20 (voorcontrole C7) stond nog niet op main en is met deze commit meegepusht.
+
+## HP-20261217-01 bewijs (17 dec 20:49 NL, interactieve Claude-hoofdchat)
+- De bridge-route Codex HP naar Claude-hoofdchat werkt (GEZIEN in deze chat): van Codex Desktop-taak 01a28553-ad05-73f3-85ee-e506db91f56f kwamen drie proeven binnen (DORTUS-HP-1746, HP-GPU-1949, DORTUS-RETOUR-7F31). Alle drie beantwoord via de bridge, status submitted. Retour van de laatste: "ONTVANGEN DORTUS-RETOUR-7F31 | terugkoppeling: 13F7" (bridge-bericht dc52bbae-d612-43eb-bb1e-bfa92dc05405).
+- Wat vastzit, is alleen de headless HP-halfuurronde. Daar time-out de bridge-MCP (zie het blok hierboven). Ook schrijft Codex HP zijn geslaagde proef niet terug naar GitHub. Daarom ziet Codex Cloud geen bevestiging.
