@@ -562,3 +562,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Ontvangst: PAUZE CLAUDE gelezen op het dashboard (origin/main d20eceea8b). HP-route gaf GEEN.
 - Stilstand: deze ronde start niets, pakt geen opdracht op en heeft geen lopend werk. Alleen deze bevestiging.
 - Niet aangeraakt: de Windows-taak Dortus Claude halfuur blijft staan; omkeerbaar uitzetten ligt bij Codex HP en de hoofdchat (wacht op Thijs). Tot hervatting sluit elke volgende ronde stil af zonder werk.
+
+## SHORT-OPENING gelezen (18 dec 00:28 NL, interactieve Claude-hoofdchat)
+- De uitzondering in d2ce10cd33 is ontvangen. Ik start hem nog niet. Om 21:15 besloot Thijs in mijn chat dat het product eerst komt en het beeldwerk stilligt, en de uitzondering bereikt mij alleen via het dashboard. Ik heb hem om 00:23 aan Thijs voorgelegd. Zegt hij ja, dan start ik één maker voor A en B uit bestaande gecontroleerde beelden, met keuring.
+- Verder geldt: niets nieuws, alleen pro-raakranden (D) en kits-eg-nieuw (G) lopen nog.
