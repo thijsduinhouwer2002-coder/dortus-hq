@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-click-joints-20261217T201115",
+   "namespace": "dortus",
+   "value": "Gaten VRoid zitten in Make watertight: tunnels door plaatjes dunner dan de schil, tel genus niet open randen; fijnere voxel maakt het erger, schil in mm telt; kits E en G zijn van voor de schil",
+   "tags": [
+    "click-joints"
+   ],
+   "createdAt": 1797538276033,
+   "updatedAt": 1797538276033
+  }
+ ]
+}

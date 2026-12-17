@@ -1,0 +1,37 @@
+{
+ "D Body_head.stl": {
+  "datum_zip": "2026-12-16",
+  "driehoeken": 177706,
+  "open_randen": 0,
+  "raakranden": 11,
+  "euler_V-E+F": -13
+ },
+ "D Body_torso.stl": {
+  "datum_zip": "2026-12-16",
+  "driehoeken": 344204,
+  "open_randen": 0,
+  "raakranden": 12,
+  "euler_V-E+F": -6
+ },
+ "E Body_head.stl": {
+  "datum_zip": "2026-12-14",
+  "driehoeken": 238170,
+  "open_randen": 0,
+  "raakranden": 1,
+  "euler_V-E+F": -91
+ },
+ "E Body_torso.stl": {
+  "datum_zip": "2026-12-14",
+  "driehoeken": 619382,
+  "open_randen": 0,
+  "raakranden": 6,
+  "euler_V-E+F": 6
+ },
+ "G Body_torso.stl": {
+  "datum_zip": "2026-12-15",
+  "driehoeken": 799804,
+  "open_randen": 0,
+  "raakranden": 26,
+  "euler_V-E+F": -146
+ }
+}
