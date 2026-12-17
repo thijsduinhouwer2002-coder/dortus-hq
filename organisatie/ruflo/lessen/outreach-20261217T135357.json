@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261217T135357",
+   "namespace": "dortus",
+   "value": "Bron voor printende figuurmakers met openbaar adres is bijna op (EN: 33 namen al benaderd); 2 sterke Japanse makers via note.com en ASCII-columns. Dienstpagina altijd zelf lezen: GUZOU bleek AI-beeldjes van foto's zonder rig.",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797515637367,
+   "updatedAt": 1797515637367
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261217T133654",
+   "namespace": "dortus",
+   "value": "Engelstalige figuurmakers zijn grotendeels al benaderd; nieuwe vind je via Bluesky-zoek (searchPosts) en via doll-shops met eigen squarespace-site, niet via Printables (geen adressen) of YouTube (al gemijnd). Cloudflare-mail op carrd decoderen met XOR van de eerste byte.",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797514614718,
+   "updatedAt": 1797514614718
+  }
+ ]
+}

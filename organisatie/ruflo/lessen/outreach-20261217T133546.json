@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261217T133546",
+   "namespace": "dortus",
+   "value": "Japanse figuurmakers: YouTube-kanalen tonen geen adres aan curl en BOOTH-winkels zitten achter Cloudflare; adressen vind je via eigen WordPress-sites van makers die over 3D-print-figuren schrijven (note.com-profiel naar eigen site, ASCII-columnisten) en via persberichten (PR TIMES-bedrijfsblok noemt de site). Grep ook commercie/vinden/youtube-gezien.csv.",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797514546733,
+   "updatedAt": 1797514546733
+  }
+ ]
+}
