@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-sjabloon-20261217T211011",
+   "namespace": "dortus",
+   "value": "CC0-figuren door Pro: Quaternius/Rigify-rigs geven stille of onbruikbare meldingen (schouder niet gemeld, too close, joint outside the mesh), groter maken helpt niet; voxel-remesh gooit de textuur weg. Eerst de botherkenning uitlezen voor je beeld maakt.",
+   "tags": [
+    "shorts-sjabloon"
+   ],
+   "createdAt": 1797541811390,
+   "updatedAt": 1797541811390
+  }
+ ]
+}
