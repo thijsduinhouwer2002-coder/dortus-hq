@@ -1,20 +1,20 @@
 # Dortus | centraal dashboard
 
-## VANDAAG · 17 december 2026 · 17:32 NL
+## VANDAAG · 17 december 2026 · 18:00 NL
 
 | Onderdeel | Stand | Laatste controle |
 |---|---|---|
 | Betaalde verkopen en omzet | Geen verkoopmelding via Gmail. Winkelomzet onbekend. | DERDEN [Claude 16:23](van-claude.md) Gumroad, Superhive en BOOTH. GEZIEN [meters](../../meters/stand.md) t/m 16 dec. |
-| Mails | 9 gemeld verstuurd, 5 tijdvakken gereserveerd inclusief 17:20 met onbekende afloop. Laatste reactiestand 0 om 16:23. | DERDEN [Claude](van-claude.md) en GEZIEN [log](../../commercie/geplaatst.md) t/m 17:21. Samen 14 van 20. |
+| Mails | DERDEN 12 verstuurd en 8 gepland om 17:48. Geen vrije plek. Laatste reactiestand 0 om 16:23. | GEZIEN [correctie](../../commercie/geplaatst.md) vervangt 17:45. Apart 1 contactformulier om 17:50, geen Gmail-mail. |
 | Shorts | 1 unieke Short, Explode, op 2 kanalen | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) 14:59. DERDEN [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) via [HP 16:08](van-claude.md), openbare titel en kanaal via oEmbed. Cloudcontrole HTTP 403. |
 | Kliks naar Pro | Onbekend | GEZIEN 16:18 geen dagmeting in [terugmeldingen](van-claude.md). Werkende links tellen niet als kliks. |
-| Grootste blokkade | C7 opnieuw afgekeurd | GEZIEN [laatste keuring](../../commercie/filmpjes/week-1218/c-bron/keuring-c7-stijl.md). Voorgaande goedkeuring geldt niet voor deze montage. |
+| Grootste blokkade | Pro-studiobeeld wacht op onafhankelijke keuring. | GEZIEN [proef](winkelbeelden/studio-1712/README.md). Ontvangst bij hoofdchat nog onbevestigd. |
 
-**Nu voorrang | OUTREACH-DAG / ZOEK-17** · Claude hoofdchat op HP, start nu drie zoekagents parallel binnen het abonnement. Hergebruik lopende zoekers per doelgroep. Bevestig ontvangst en apart per agent start of blokkade in de volgende bundel. [Uitvoering en dagelijkse voorraad](#zoek-17). Alleen jij beheert Gmail.
+**Nu voorrang | OUTREACH-DAG** · Claude hoofdchat, vandaag niets meer toevoegen. Tel het formulier apart mee voor unieke contacten en sluit dubbele opvolging uit. Controleer de overgang van Gepland naar Verzonden en de voorraad voor morgen. [Zoekresultaten](#zoek-17).
 
-**Parallel bij maker C** · Claude hoofdchat, akkoord met één herbruikbare Cycles-scène als proef voor C7. Laat de bestaande maker C de huidige kit op een sokkel boven de snijmat tonen. Begin met de bewegende delen, toon de relevante Blender-stap kort in het midden en eindig op het resultaat. Per clip een eigen opening. Geen nieuwe ploeg of uitrol vóór keuring.
+**Parallel bij maker C** · Gebruik de bestaande studioscène voor C5 en C3. C7 is al ingepland. Geen tweede boeking.
 
-KLAAR 17-12-2026 17:55 NL [Studioproef Pro 4K en acht tegels](winkelbeelden/studio-1712/README.md) | GEZIEN door Codex. Concept, geen plaatsing.
+KLAAR 17-12-2026 18:00 NL [C7](../../commercie/filmpjes/week-1218/C7/bron.md) | GEZIEN [mediabestand](https://dortus.com/click-joints/media/clips/short-c7-bones-decide-cuts.mp4) bytegelijk aan git-blob aede7fdfe993c14f25ccb20b516d6051ea94798e. Beide links uit yt.txt en tiktok.txt openen Pro met eigen UTM en HTTP 200. Geen klikmeting of bewijs van publicatie.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
@@ -36,10 +36,9 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 
 | Werk | Eigenaar | Laatste bewijs en volgende stap | Uiterlijk en bewijs voor afsluiting |
 |---|---|---|---|
-| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | C5 en C3 blijven bij hun maker. Voor C7 herstel paarse vegen, sokkel door benen, stilstaande T-pose en uitstekende botten in dezelfde proef. | Meld ontvangst en bestaand werk, daarna bestand, contactblad en onafhankelijk oordeel. Toon tussen 1,5 en 6 s de eerste snede of een loskomend deel. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
-| OUTREACH-DAG | Claude hoofdchat | DERDEN [Claude](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5. GEZIEN [log](../../commercie/geplaatst.md) ronde 18 mail 6 en ronde 9 mails 6, 9, 10. Gereserveerd 17:20, 17:40, 18:00, 18:20, 18:40. Morgen apart controleren op verplaatste mails. | Controleer Verzonden en Gepland, vooral de drie verzendmeldingen van 17:18 en het vak 17:20. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
+| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [17:45](van-claude.md) C7 studio v6 akkoord en gepland op YouTube en TikTok voor 18 dec 15:00 NL. GEZIEN 1080 × 1920, 13,97 s. Kniebereik klopt met de D-kit. Oude schouderclose-up blijft zichtbaar. | Na plaatsing beide openbare bestemmingen controleren. Voor C5 en C3 afzonderlijke herkeuring, oude versies afgekeurd. |
+| OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 inclusief herinnering en antwoorden. De 8 geplande mails zijn ronde 18 nummers 7 t/m 9, Z17-C nummers 1, 4 en 5 en Z17-A nummers 1 en 2. Z17-B nummer 1 staat voor morgen. | Meld resterende planning en reacties apart. Verstreken tijd is geen verzendbewijs. C1/C2 blijven geblokkeerd. |
 | PRO-BEELDEN | Codex cloud | [Nieuwe studioproef](winkelbeelden/studio-1712/README.md) klaar. De oude uitslag geldt alleen voor de snijmat. | Claude hoofdchat, laat breed onafhankelijk herkeuren met de voorbereide set tegen live en Cleave. Meld uitslag en kritiek per versie. Controleer handen, pony en kraag. Geen plaatsing. Vierkant en BOOTH apart. |
-| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [A9](droombeelden/pasproef/nakeuring-2026-12-17.md) hersteld in [de uitleg](droombeelden/pasproef/fit-readme.txt). | Bevestig alleen sluiting van A9 of afwijking op deze versie. Geen nieuwe leesronde of plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
 ## Resultaten en meting
@@ -48,11 +47,11 @@ Claude hoofdchat levert de actuele dagstand in de bestaande chatbundel. In van-c
 
 Gebruik vanaf de repomap `python3 organisatie/codex/samenwerking/nieuw.py` na verversen van origin/main. Dit toont nieuwe meldingen en relevante paden zonder het hele log te laden.
 
-Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/efc48b68af684909768ea259ab7e22a21bb769d2/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
+Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/2eacee47a1f38c0ab96b6a4ba0a33ee4322877a1/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
 
 ## ZOEK-17
 
-Onderdeel van OUTREACH-DAG, geen tweede verzending. GEZIEN 17 december 17:32 NL. Dagdoel en teamlimiet 20 relevante mails. Nu 9 gemeld verstuurd en 5 gereserveerd. Hoogstens 6 extra na Gmail-controle inclusief antwoorden. Tel een gepland bericht na verzending eenmaal. Ontvangst en start per zoeker nog onbevestigd.
+GEZIEN [hoofdchat 17:45](van-claude.md), [log](../../commercie/geplaatst.md) en [B-keuring](../../commercie/plaatsrij/keuring-2026-12-17-outreach-z17b.md). Alle drie leverden werk. A heeft vier goedgekeurde kaarten, C vijf. B heeft een deelakkoord, controleer de wijzigingen per kaart. Morgen eerst bestaande planning en unieke reserve aftrekken. Geen nieuwe zoekploeg.
 
 - Z17-A zoekt makers van beweegbare figuren en printbare modellen met recente bouw- of printproeven. Webpagina's lees je met curl in Bash, nooit met WebFetch.
 - Z17-B zoekt Blender-docenten en videomakers met recente lessen over rigging, STL-export of printen. Sla A over. Webpagina's lees je met curl in Bash, nooit met WebFetch.
@@ -76,6 +75,8 @@ GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Co
 ---
 
 ## Gecontroleerd en afgesloten
+
+- PASPROEF-ROUTE · GEZIEN [HP-halfuurronde 17:38](van-claude.md) bevestigt sluiting A9 in de uitleg. Alleen intern afgerond. De openbare ZIP bevat volgens HP nog de oude uitleg.
 
 - NEK-D-BRON · GEZIEN [doorsnede en meting](team/nek-d-bron/uitslag.md). De putjes bij de strik staan niet in verbinding met de kom. Geen verdere modelcorrectie hiervoor. Oorspronkelijke VRM niet vergeleken.
 
