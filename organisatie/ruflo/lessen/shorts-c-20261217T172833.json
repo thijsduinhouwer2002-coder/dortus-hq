@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-c-20261217T172833",
+   "namespace": "dortus",
+   "value": "Studio-Shorts: STUDIO=1 GLAD=1 render_kit; fitkit zet strip voor de figuur en koppen op hun kogel (kom-top op kogel-top plus speling, de testkaart legt ze los neer); doorsnede SECTIE=2 maakt de kom leesbaar; close-ups van het D-hoofd tonen altijd de rafelige kraag, dus hoofd nooit dichterbij dan bovenlijf",
+   "tags": [
+    "shorts-c"
+   ],
+   "createdAt": 1797528513825,
+   "updatedAt": 1797528513825
+  }
+ ]
+}
