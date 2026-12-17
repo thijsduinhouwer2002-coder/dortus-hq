@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keuren-20261217T163832",
+   "namespace": "dortus",
+   "value": "Videobeschrijving lezen vangt een eerste zin die de video verkeerd samenvat (review van gekochte prints is niet zelf printen)",
+   "tags": [
+    "keuren"
+   ],
+   "createdAt": 1797525513091,
+   "updatedAt": 1797525513091
+  }
+ ]
+}

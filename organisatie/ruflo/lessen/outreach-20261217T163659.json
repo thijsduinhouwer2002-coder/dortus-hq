@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261217T163659",
+   "namespace": "dortus",
+   "value": "YouTube-adressen staan vaak in videobeschrijvingen; python urllib op /about en de laatste 4 video's vindt ze snel",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797525419465,
+   "updatedAt": 1797525419465
+  }
+ ]
+}

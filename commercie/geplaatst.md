@@ -895,3 +895,5 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 17 dec 17:40 NL | outreach Z17-C mail 1 (Yena Youngblood) GEPLAND 19:00 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 8 gepland = 17
 17 dec 17:40 NL | outreach Z17-C mail 4 (Mint Fantome) GEPLAND 19:20 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 8 gepland = 17
 17 dec 17:40 NL | outreach Z17-C mail 5 (Dokibird) GEPLAND 20:20 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 8 gepland = 17
+17 dec 17:44 NL | outreach Z17-A mail 1 (Arker) GEPLAND 19:40 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 10 gepland = 19
+17 dec 17:44 NL | outreach Z17-A mail 2 (My 3D Print Lab) GEPLAND 20:00 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 10 gepland = 19
