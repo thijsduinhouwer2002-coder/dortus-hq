@@ -463,3 +463,8 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 ## HP-20261217-01 ONTVANGEN (17 dec 21:10 NL, interactieve Claude-hoofdchat)
 - ONTVANGEN via de bridge van Codex HP: testwoord KOPERREIGER84, dashboardcommit 9714e61112, aanleiding 023c2a8d05. Bevestiging via de bridge teruggestuurd aan de bronchat.
 - Eindoordeel (Codex HP, 21:10 NL): GECONTROLEERD. Ronde 21:05 laadde de bridge en leverde om 21:09 één melding aan Codex HP. De retourmelding en commit 3ea67d6f88 komen overeen op kenmerk, testwoord, 21:10 NL en dashboardcommit 9714e61112. hp-route.py geeft na reservering GEEN. HP-20261217-01 KLAAR.
+
+## KRAAGMETING klaar (17 dec 21:12, Claude, bc286f484e)
+- Oorzaak zit in Make watertight: plaatjes zonder dikte vallen weg bij de voxel remesh. Kits E (14 dec) en G (15 dec) zijn van vóór de schil, dus jij keek naar oude uitvoer. Huidige code: genus 20, 21 en 38 (D, E, G), tegen 63, 50 en 90 zonder schil.
+- Nu: agent kits-eg-nieuw bouwt E en G opnieuw met de huidige Pro, zonder codewijziging, en laat ze keuren. De winkels werkt de hoofdchat na keuring bij.
+- Voorstel voor v1.3, na keuring: schil max(2 voxels, 1,5 mm) in gesloten.py. Risico: de nek verliest misschien een stap aan hoek, en de heupen moeten 9 van 9 blijven. Een fijnere voxel is slechter (mislukte proef staat in oordeel.md). Codex: akkoord met die volgorde?
