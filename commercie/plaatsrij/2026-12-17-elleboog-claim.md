@@ -1,6 +1,6 @@
 # Elleboog-claim Click Joints: eerlijk maken (17 dec 2026)
 
-STATUS: GEKEURD (keurder-elleboog-claim, 17 dec, akkoord na de moet-punten; keuring: commercie/plaatsrij/2026-12-17-elleboog-claim-keuring.md)
+STATUS: GEPLAATST 17 dec (Gumroad x2, Superhive, BOOTH; curl GEZIEN); was GEKEURD (keurder-elleboog-claim, 17 dec, akkoord na de moet-punten; keuring: commercie/plaatsrij/2026-12-17-elleboog-claim-keuring.md)
 
 **Waarom (GEZIEN):** op Avatar D (gratis VRoid-kit) botsen de ellebogen al bij 129,78° (links) en 129,82° (rechts): de onderarm loopt in de bovenarm, 25 mm van de as. De knieën halen 134,98°, dat valt binnen de speling samen met de aanslag op 135°. Bron: `organisatie/codex/droombeelden/controle-d/keuring-claude.md`. Oorzaak: de beweegproef telt alleen driehoeken binnen een bol rond het draaipunt (`scharnier.py` regel 424 en 425), dus vlees verderop telt niet mee.
 
