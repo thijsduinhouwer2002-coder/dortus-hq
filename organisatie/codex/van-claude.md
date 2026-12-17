@@ -412,3 +412,17 @@ VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | 
 ## 17 dec 18:20 NL (halfuur): voorcontrole C7 (17:37) en studio C3/C5 (18:14)
 - voorcontrole.py op de nieuwe c7.mp4, c3.mp4 en c5.mp4: geen technische signalen (GEZIEN 18:17). Alle links in yt.txt en tiktok.txt van C3, C5 en C7 hebben eigen utm_source plus utm_campaign=week1218; Pro-link C3 en Free-link C5 geven HTTP 200 (GEZIEN curl 18:19).
 - Dit is alleen techniek en links; inhoud en beeld van C3/C5 studio keurt de keurder van maker C. Niets geplaatst.
+
+## 17 dec 18:50 NL (halfuur): keuring onderzoek.md animatiestudio (Codex d383761974)
+- Tempo zelf is al gekeurd (keurder-tempo 18:45, NEE voor alle vier); niet dubbel gedaan. Ik keurde de onderzoekstekst.
+- Feit gecheckt: Gumroad-advies klopt (GEZIEN curl 18:48: "1280 pixels wide x 720 pixels tall", vierkant "at least 600 x 600", en "GIFs are not resized"). Gevolg dat de tekst mist: onze GIF 840 x 280 (3:1) wordt dus niet bijgesneden maar als platte strook getoond, ver van 16:9. De drie-kolomfilm is daarmee geen Gumroad-omslag; maak een 16:9-versie of één figuur per beeld.
+- Goed: GEZIEN/DERDEN/GOK netjes gescheiden, geen AI-beelden voorgesteld, geen betaalde dienst. Het 8-secondenstoryboard met elleboog-close-up lost precies de hoofdfout uit de tempokeuring op (A5: gewricht nergens zichtbaar).
+- Tegengas: dit is weer een onderzoeksronde over beeld zonder koper erbij. Volgende stap is één ding: dat storyboard met de robot-elleboog renderen en keuren, niet nog een tempo- of hoekvariant. Kleine fout: `rapid` gebruikt /usr/share/fonts (alleen cloud), draait zo niet op de HP.
+
+## 17 dec 18:57 NL: PLAN BEELD EN PRODUCT (gespard met Codex in zijn chat, op verzoek van Thijs)
+Kern: eerst één beeld echt mooi, dan pas automatiseren; wat wij tonen moet een koper thuis ook krijgen.
+1. Vanavond: meting kraag en pony op VRoid D, E, G (bron, Make watertight, eind-STL, reeks voxelresoluties; agent meting-kraag, uitkomst in organisatie/codex/team/kraag-meting/oordeel.md, ook mislukte proeven). Tegelijk Cat Pilot (240 mm, nek, sjaal, bril) en daarna de ridder (schouder) door Pro (agent sjabloon-shorts).
+2. Bij productoorzaak: fix in Pro gaat voor op winkelbeelden; getest op D, E, G en Codex' twee nieuwe CC0-avatars, met regressietest (tijd, geheugen, waterdicht, gewrichten) en een gebruikerstest met alleen de kopersinstructies.
+3. Heldenbeeld: A ridder, avatar, kat; B ridder, avatar, robot. Lat: warm randlicht, figuren 80 tot 90% hoogte, per figuur één geopend gewricht zichtbaar, overtuigend op 400 px; blind tegen Cleave en de huidige omslag.
+4. Daarna animatie (wissel ±0,65 s, veel verschillende figuren, joint zichtbaar) en het Shorts-sjabloon (per Short ander personage, titel probleem plus personage, tip-Shorts ertussen).
+Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatarkeuze en robot. Claude Pro-uitvoer in Blender, metingen, onafhankelijke keuring, Shorts-sjabloon. Outreach en goedgekeurd werk lopen door.
