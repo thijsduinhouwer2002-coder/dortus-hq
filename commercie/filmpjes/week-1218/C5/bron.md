@@ -1,35 +1,28 @@
-# C5: bron en controle (shorts reeks C, week 18 dec 2026)
+# C5: bron en controle (shorts reeks C, week 18 dec 2026), versie 17 dec in de huisstijl
 
-Video: `c5.mp4`, GEZIEN 16.17 s, 1080x1920, 30 bps, stem am_michael.
+Video: `c5.mp4`, GEZIEN 11,53 s, 1080x1920, 30 bps, stem Kokoro am_michael, geen muziek.
 Titel: Her Neck Can't Be a Hinge: the Ball Joint on This 30 cm VRoid Figure, in Blender
 
 | Tijd | Zin | Beeld |
 |---|---|---|
-| 0.00 s | A neck can't be a hinge. | nek.mp4 0.3-1.8 s |
-| 1.48 s | A head tilts, nods and turns. | nek.mp4 1.5-3.5 s |
-| 3.75 s | So the neck gets a ball joint. | nek.mp4 2.5-4.5 s |
-| 5.57 s | On this figure, 20 degrees each way. | nek.mp4 0.0-2.0 s |
-| 8.15 s | The ball sits on top of the neck. | vroid-neck-nieuw-kit.mp4 5.0-7.0 s |
-| 10.11 s | The socket is inside the head. | vroid-neck-nieuw-kit.mp4 7.0-9.4 s |
-| 12.03 s | Put it back, and she can look around. | vroid-neck-nieuw-kit.mp4 9.43-11.4 s |
-| 14.02 s | Ball for the neck, hinge for the knee. | clip-2-knee-stop.mp4 6.6-9.0 s |
+| 0.00 s | A neck can't be a hinge. | k-kantel 0,0-1,5 s: hoofd kantelt opzij |
+| 1.48 s | A head tilts, nods and turns. | k-kantel 1,5-3,7 s: opzij, knikken, draaien |
+| 3.75 s | So the neck gets a ball joint. | k-nekuit 0,1-1,9 s: hoofd gaat omhoog, kogel komt vrij |
+| 5.57 s | The ball sits on top of the neck. | k-nekuit 2,25-3,4 s: kogel op de nek van dichtbij |
+| 7.53 s | The socket is inside the head. | k-nekuit 4,1-5,15 s: kom onder in het hoofd (crop) |
+| 9.45 s | Back on, and she can look around. | k-nekuit 6,2-9,6 s: hoofd terug, kijkt rond |
+
+## Wat er anders is dan de vorige versie (Codex hield die tegen)
+- Alleen de actuele kit: de tien STL's uit release printkit-d-30cm (lokaal `dortus-lokaal/printkit-d-30cm-2026-12-16`, README: Neck · Ball · ±15°). Geen nek.mp4, geen d-figuur, geen Pro-labels in beeld.
+- Geen graden in stem, beeld of teksten. In de opname kantelt het hoofd hooguit 13 graden om het middelpunt van de nekkogel (binnen de ±15 uit de README).
+- Kraag- en haarranden: de camera blijft van voren of boven bij het optillen, de kom is uitgesneden zonder de rafelige kraagrand.
 
 ## Feiten en bronnen
-- Knie: scharnier met eindstop op 135 graden (GEZIEN `producten/blender-gewrichten/click_joints/betaald/figuur.py`, PRESETS KNEE 135; gemeten bereik 134,96 graden op AvatarSample_D 300 mm in `commercie/filmpjes/pilot-pro/bron-controle.json`, Pro 1.2.30). Ellebogen worden in stem en tekst niet genoemd.
-- Rood voorbij de grens met "+N° past limit" (GEZIEN `betaald/scharnier_boog.py` regel 146).
-- Standaard Clearance 0,20 mm (GEZIEN `eigenschappen.py`, speling_mm default 0.2; ook in beeld in het paneel).
-- Fit test strip: vijf gewrichten van 0,10 tot 0,30 mm, getal bovenop, plus "Fit test: hinge" (GEZIEN `betaald/testkaart.py`: SPELINGEN, UITLEG "Print all five. Use the clearance of the one that turns without wobble.").
-- AvatarSample_D op 300 mm: 10 delen, 9 gewrichten, schouders en nek kogel, knieën en ellebogen scharnier, heupen scharnier 0 tot 56 en 0 tot 60 (GEZIEN `commercie/filmpjes/pilot-pro/bron-controle.json`).
-- Nek: kogel, plus en min 20 graden op AvatarSample_D 300 mm (GEZIEN `pilot-pro/bron-controle.json` en het label "Neck ±20°" dat Pro zelf in beeld tekent). De kogel zit op de nek, de kom in het hoofd (GEZIEN `codex-vroid-af/vroid-neck-nieuw-kit.mp4`). "Een hoofd kantelt, knikt en draait" is uitleg, geen meting.
-- Heupen op VRoid als scharnier naar voren omdat de dijen te dicht op elkaar zitten (GEZIEN `producten/blender-gewrichten/KAART.md`, #881).
-- Bestandslijst met 10 STL's (GEZIEN in clip-4, demo-pro-1, `commercie/plaatsrij/2026-12-14-clips-week.md`: "10 STL's in export_nieuw").
-- Algemene printkennis zonder getal ("elke printer is anders", "te strak draait niet, te los flapt") is uitleg, geen meting van ons. Niet geprint door ons; geen uitspraak dat iets klikt.
+- Nek: kogel op de nek (romp-STL), kom in het hoofd (GEZIEN in de STL's; middelpunt kogel gemeten met een bolfit, straal 4,5 mm, `render-kit.json`).
+- "Een hoofd kantelt, knikt en draait" is uitleg, geen meting. Het hoofd wordt in Blender om de kogel gedraaid; geen claim over hoe ver het geprint draait.
+- De kit is gratis ($0+) op Gumroad (`producten/blender-gewrichten/winkel/plak-gratis-avatarkit.md`, slug free-vroid-figure).
+- Niet geprint door ons; geen uitspraak dat iets klikt.
 
 ## Beeld
-Alleen echte schermopnames uit Blender, geen AI-beeld:
-- `commercie/filmpjes/ruw-voor-codex/d-*.mp4`: Blender 5.3, Pro 1.2.30, AvatarSample_D 300 mm (zie `../pilot-pro/voorlees.md`).
-- `dortus-site/click-joints/media/clips/clip-2,3,4,5`: echte schermopnames (gekeurd 14 dec, `commercie/plaatsrij/2026-12-14-clips-week.md`); de bovenbalk met merknaam en de onderregel zijn weggesneden.
-- Eigen opnames 17 dec (rood, heup, delen, botten, nek, fitpan, fitscharnier): Blender 5.3.0, Pro 1.2.30, AvatarSample_D 300 mm uit `werk/d`, script `c-bron/opname_c.py`; de knie gaat voorbij de eindstop met de echte Bend-schuif van Pro (stap 3 van het paneel).
-- Fit test strip: eigen opname 17 dec, Blender 5.3.0, Pro 1.2.30 in een lege scene (`c-bron/bouw_fit.py`, `c-bron/rec_fit.py`).
-Stem: Kokoro-82M v1.0, stem am_michael (besluit 8 dec), alleen stem, geen muziek. Montage: `c-bron/maak_c.py` met `c-bron/plan-<n>.json`.
-
+Workbench-render in Blender 5.3.0 (matcap basic_side, elk deel een eigen filamentkleur, sokkel, doorzichtig) op de paarse gradiënt: `c-bron/render_kit.py` (scene kit, clips kantel en nekuit), `c-bron/kit_mp4.py`. Montage: `c-bron/maak_c.py` met `c-bron/plan-C5-kit.json`. Geen AI-beeld.
+Avatar: VRoid AvatarSample_D (CC0).

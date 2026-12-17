@@ -1,17 +1,19 @@
 # C7: bron en controle (shorts reeks C, week 18 dec 2026)
 
-Video: `c7.mp4`, GEZIEN 14.00 s, 1080x1920, 30 bps, stem am_michael.
+Video: `c7.mp4`, GEZIEN 14,02 s, 1080x1920, 30 bps, stem am_michael.
 Titel: Her Skeleton Decided Where to Cut This 30 cm Figure, in Blender
 
 | Tijd | Zin | Beeld |
 |---|---|---|
-| 0.00 s | The bones decide where to cut. | s3-draai.mp4 0.0-1.6 s |
-| 1.88 s | Your avatar already has a skeleton. | s3-draai.mp4 1.5-3.0 s |
-| 4.29 s | Each big bend in the rig becomes a joint. | s3-draai.mp4 2.9-5.0 s |
-| 6.95 s | The joints go where the bones bend. | s3-draai.mp4 4.9-6.4 s |
-| 8.93 s | A ball at the shoulder. | s3-schouder.mp4 0.3-2.0 s |
-| 10.35 s | A hinge at the knee. | s-rood.mp4 4.0-5.5 s |
-| 11.73 s | Ten parts, cut right at the bones. | s3-draai.mp4 5.0-7.0 s |
+| 0.00 s | The bones decide where to cut. | s6-botten 0,0-1,75 s: figuur op de sokkel, delen schuiven uit elkaar |
+| 1.88 s | Your avatar already has a skeleton. | s6-botten 1,9-3,88 s: 1,4 s alleen het skelet van de rig (camera draait), dan de figuur terug |
+| 4.29 s | Each big bend in the rig becomes a joint. | s6-botten 3,9-6,6 s: delen komen één voor één los, witte knopen op de gewrichten |
+| 6.95 s | The joints go where the bones bend. | s6-botten 6,6-8,5 s: camera naar de schouder |
+| 8.93 s | A ball at the shoulder. | c-werk/s3-schouder.mp4 0,3-2,0 s: de Blender-stap (viewport) |
+| 10.34 s | A hinge at the knee. | s6-knie 0-2,1 s: in de studio buigt de echte scheen van de kit om de knie, groot 0–135° bovenin |
+| 11.73 s | Ten parts, cut right at the bones. | s7-delen 0-3,5 s: tien delen ver uit elkaar, "10 PARTS" onder de sokkel |
+
+Vijfde versie (17 dec, besluit Codex): herbruikbare studioscène, `c-bron/render_kit.py` met STUDIO=1 (EEVEE met schaduw, drie vlaklampen, sokkel op een groene snijmat met raster van 10 en 50 mm, donkere wand). De tien STL's uit release printkit-d-30cm; het skelet uit de VRoid-rig van `werk/d-figuur.blend` (RIG_BLEND), getekend van bot naar bot. Scène als bestand: `dortus-lokaal/week-1218/c35/studio-kit.blend` (BEWAAR=pad). Montage `c-bron/plan-C7-studio2.json` (zesde versie: knie in de studio, figuur groter, hoofd onder de hookkop). Contactblad 4 bps: `contactblad-studio.jpg`. De kleuren en de sokkel zitten niet in de printbestanden.
 
 ## Feiten en bronnen
 - Knie: scharnier met eindstop op 135 graden (GEZIEN `producten/blender-gewrichten/click_joints/betaald/figuur.py`, PRESETS KNEE 135; gemeten bereik 134,96 graden op AvatarSample_D 300 mm in `commercie/filmpjes/pilot-pro/bron-controle.json`, Pro 1.2.30). Ellebogen worden in stem en tekst niet genoemd.

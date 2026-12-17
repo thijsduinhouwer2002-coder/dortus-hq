@@ -162,3 +162,111 @@ Moet (C3), één punt:
 1. Slot 12,6 s tot eind: laat in het paneel de Clearance-waarde echt veranderen (bv. van 0.20 naar 0.25 typen of slepen, opnieuw opnemen met `rec_fit.py`/clip in dezelfde scene), zodat de stilstand van 13,3 s tot het eind verdwijnt en de stem klopt met het beeld.
 
 Eindoordeel: C5 vrij om te plaatsen. C3 niet, tot het slot de waarde laat veranderen.
+
+## Keuring C5 huisstijl (kit), 17 dec, keurder-c5-kit
+Wat ik keurde: `C5/c5.mp4` (GEZIEN 11,53 s, 1080x1920), `C5/yt.txt`, `C5/tiktok.txt`, `C5/bron.md`, `c-bron/plan-C5-kit.json` (niet gecommit, werkmap 17 dec)
+Akkoord: **nee**
+
+Werkwijze: storyboard fps=4 + tile (46 beelden, bekeken met Read), losse beelden op 0,5 / 4,6 / 6,5 / 8,5 / 11,3 s, freezedetect n=0.003 d=1.0 op crop 1080x1300 (boven de ondertitels), daarnaast gemiddeld pixelverschil per 0,2 s, en de twee Cleave-beelden (Gd28NJgyklg, JpFpqWGrtcA, oar2.jpg via curl) naast een C5-beeld.
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Alleen kitdelen in beeld (eigen kleur per deel: hoofd goud, romp teal, armen oranje), donkere paarse gradiënt, geen Blender-UI, geen gebruikersnaam. Geen oude nek.mp4 meer te zien. | feit | hoog | storyboard |
+| A2 | Stem en beeld lopen gelijk: "tilts, nods and turns" met kantelend hoofd, "ball joint" met hoofd dat omhoog gaat, "ball sits on top" met kogel close-up, "socket inside the head" met de kom, "look around" met hoofd terug. | feit | hoog | storyboard 0 tot 11,5 s |
+| A3 | freezedetect (n=0.003, d=1.0) meldt niets. Maar de kogel-close-up (5,8 tot 7,4 s) en de kom (7,6 tot 9,4 s) bewegen nauwelijks: gemiddeld pixelverschil 0,1 tot 0,45 per beeld, tegen 2 tot 4 in de rest. Voor het oog staan die twee shots samen ruim 3 s bijna stil. | feit (meting), oordeel "voelt stil" vermoeden | midden | kijken op telefoon |
+| A4 | De kom (7,5 tot 9,4 s) is een sterk ingezoomde uitsnede: een vlakke goudkleurige schaal met zichtbare facetten. Niets laat zien dat dit onder in het hoofd zit; een kijker leest het niet als "socket inside the head". | feit (beeld f85) | hoog | beeld 8,5 s |
+| A5 | Op 4,6 s staat de grote gele tekst BALL JOINT precies over de kogel heen: het woord bedekt het ding dat het noemt. | feit | hoog | beeld 4,6 s |
+| A6 | Gerafelde randen nog zichtbaar: de goudkleurige kraag onder de kin (vast aan het hoofd) is rafelig in het openingsbeeld en weer in het slotbeeld (10 tot 11,5 s); losse haarslierten rechts rafelig. Kleiner dan de vorige versie, maar wel in het eerste en laatste beeld. | feit | hoog | beelden 0,5 en 11,3 s |
+| A7 | Armen: T-pose, onderarmen en handen buiten beeld afgesneden in elk beeld met de hele figuur; je ziet oranje stompen tegen de rand. Geen sokkel in beeld (de opdracht noemt sokkel als huisstijl); de figuur is afgesneden halverwege de rok, onderaan steekt een roze stukje (been) in beeld. | feit | hoog | storyboard |
+| A8 | Eindigt op een uitkomst ("Back on, and she can look around"), maar het rondkijken is klein; het laatste beeld is een T-pose met dichte ogen. Geen rustpunt of pose als slot. | feit, oordeel vermoeden | midden | slotbeeld |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Geen graden in stem (zinnen in plan), beeld (storyboard) of tekst (grep op °, degree: niets). | feit | hoog | opdracht |
+| B2 | Geen < of > in yt.txt en tiktok.txt (grep: niets). | feit | hoog | opdracht |
+| B3 | utm per kanaal klopt: `utm_source=yt-short-c5` in yt.txt, `utm_source=tiktok-short-c5` in tiktok.txt, medium short, campaign week1218. | feit | hoog | meten |
+| B4 | Eerlijk: "Digital files only; we did not print this ourselves", "Voice: AI text to speech", geen claim dat het klikt, geen "not print tested". Avatar CC0 met bron. | feit | hoog | regel 5 |
+| B5 | Tekst zegt "These are the real parts of the free 30 cm print kit", maar de enige link gaat naar Click Joints Pro, niet naar de gratis kit. Niet onwaar, wel een gemiste link en mogelijk verwarrend. | feit | hoog | trechter (kan) |
+
+### Deel C: zou een kijker het leuk vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | De eerste 2 s: statische T-pose, hoofd kantelt nauwelijks, gezicht met dichte, ingesneden ogen. Er gebeurt niets dat je laat blijven. | Open op het moment dat het hoofd van de kogel komt (nu 3,8 s), of een draaiende camera met delen uit elkaar | midden |
+| C2 | Bijna 3,5 s van de 11,5 s zijn twee bijna stilstaande close-ups. | Camera laten draaien om kogel en kom, of het hoofd over de kogel laten zakken als één shot | midden |
+| C3 | De kom is abstract. | Hoofd half doorzichtig of doorgesneden met kogel erin, zodat je ziet dat de kogel in het hoofd valt | midden |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 4 | Cleave (https://i.ytimg.com/vi/Gd28NJgyklg/oar2.jpg, https://i.ytimg.com/vi/JpFpqWGrtcA/oar2.jpg): hele figuur met sokkel en alle delen zwevend in een ingerichte ruimte met schaduw, zachte filamentkleuren, gedetailleerd model, rustige kaartjestekst. C5: figuur afgesneden aan alle kanten (armen, onderkant, geen sokkel), facetten zichtbaar in de close-ups, rafelige kraag, vlakke matcap zonder schaduw. Duidelijk onder Cleave. |
+| Zou ik het bekijken op basis van dit? | 4 | Hook is een stilstaande T-pose; de uitleg is helder maar het midden staat stil. |
+| Zou Thijs er trots op zijn? | 4 | Beter dan de vorige C5 (één kit, geen graden), maar niet gelijk aan Cleave. |
+
+**Hookcijfer (eerste 2 s): 4/10.** Goede zin ("Her neck can't be a hinge"), maar het beeld eronder staat vrijwel stil.
+
+### Moet (blokkeert akkoord)
+1. Niet gelijk aan of beter dan Cleave (regel Thijs): hele figuur met sokkel in beeld, armen en handen binnen beeld (of een pose zonder T-armen tegen de rand).
+2. Geen rafelige kraag onder de kin in het eerste en laatste beeld (A6).
+3. Hook: in de eerste 2 s moet er iets gebeuren (hoofd los van de kogel, of draaiende camera met delen uit elkaar) (C1).
+4. Kom laten lezen als "in het hoofd" (doorzicht of doorsnede, geen vlakke uitsnede met facetten) (A4).
+5. Kogel- en kom-shot niet bijna stil laten staan; samen ruim 3 s nu (A3).
+6. BALL JOINT-tekst niet over de kogel heen (A5).
+
+### Kan (mag later)
+- Link naar de gratis kit naast de Pro-link, nu de tekst de gratis kit noemt (B5).
+- Ogen: dichte, ingesneden ogen ogen wat eng in close-up; een hoek iets van boven of opzij helpt.
+
+## Keuring C3 huisstijl, 17 dec, keurder-c3-stijl
+Wat ik keurde: `C3/c3.mp4` (GEZIEN 14,60 s, 1080x1920, 30 bps), `C3/yt.txt`, `C3/tiktok.txt`, `C3/bron.md`, `c-bron/plan-C3-stijl.json` (werkmap 17 dec, niet gecommit)
+Akkoord: **nee**
+
+Werkwijze: storyboard fps=4 + tile (59 beelden, bekeken met Read); freezedetect n=0.003 d=1.0 en ook d=0.6 op crop 1080x1500 (boven de ondertitels); losse beelden op 9,0 en 14,3 s naast de twee Cleave-beelden (Gd28NJgyklg en JpFpqWGrtcA, oar2.jpg via curl); feiten tegen `betaald/testkaart.py` en `eigenschappen.py`.
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Het oude moet-punt is opgelost: van 12,6 s tot eind gaat het echte veld "Clearance (mm)" van Pro in beeld van 0.20 via 0.21, 0.22, 0.23, 0.24 naar 0.25, precies onder "Then type that number in Clearance", boven de kop met 0.25. | feit | hoog | storyboard 12,75 tot 14,5 s |
+| A2 | Stem en beeld lopen gelijk: "Which gap" op kop 0.10 dichtbij, "Every printer prints a bit different" en "print a fit test" op de hele strip, "from 0.10 to 0.30" met de camera langs 0.10, 0.15, 0.20, 0.25, 0.30 (het getal in beeld valt samen met het woord), "turns without wobble" met de kop 0.25 die echt op zijn kogel draait. | feit | hoog | storyboard |
+| A3 | freezedetect meldt niets, ook niet met d=0.6. Na 0.25 staat het paneel nog ongeveer 1 s, met een langzame zoom. | feit | hoog | meting |
+| A4 | Huisstijl klopt: eigen kleur per kop (roze, oranje, goud, blauw, teal), donkere paarse gradiënt, geen Blender-menubalk of gereedschap, alleen het uitgesneden N-paneel van Pro als bewijs. Geen gebruikersnaam in beeld. | feit | hoog | storyboard |
+| A5 | Getallen op de koppen zijn leesbaar in de close-ups (0.10 tot 0.30); op de hele strip (2 tot 4,2 s) zijn ze te klein om te lezen. De paneelgetallen zijn scherp. | feit | hoog | storyboard |
+| A6 | Op ongeveer 13,0 s (overgang) staat het woord WOBBLE over de regel "Collar gap" van het paneel. | feit | hoog | storyboard beeld 53 |
+| A7 | Eindigt op een uitkomst: Clearance 0.25 onder kop 0.25. | feit | hoog | slotbeeld |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Feiten kloppen met de code: SPELINGEN = (0.10, 0.15, 0.20, 0.25, 0.30) en UITLEG "Use the clearance of the one that turns without wobble" (`testkaart.py` r13 en r25); er is een knop "Fit test: hinge" (r229); speling_mm heet "Clearance (mm)", standaard 0.2 (`eigenschappen.py` r27 tot 29), zoals het paneel begint. | feit | hoog | regel 5 |
+| B2 | Geen < of > in yt.txt en tiktok.txt (grep: niets). | feit | hoog | opdracht |
+| B3 | utm per kanaal: `yt-short-c3` en `tiktok-short-c3`, medium short, campaign week1218. | feit | hoog | meten |
+| B4 | Eerlijk: "Digital files only; we did not print this ourselves", "Voice: AI text to speech"; geen claim dat het klikt of dat wij printten; geen "not print tested". bron.md zegt zelf dat het draaien een Blender-beweging is. | feit | hoog | regel 5 |
+| B5 | Titel noemt "Before Your VRoid Figure", maar in de video komt geen figuur voor. Niet onwaar, wel een belofte die het beeld niet waarmaakt. | feit | hoog | kan |
+
+### Deel C: zou een kijker het leuk vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Hook is helder: vraag "0.10 OR 0.30 MM?" boven een bewegende close-up van de kop 0.10. Maar wie geen printer heeft, snapt in 2 s niet waarom dit over een figuur gaat. | Eerste beeld: een VRoid-figuur in delen die overgaat in de strip, of de kop die op de kogel valt | midden |
+| C2 | Het is een rij grijze cilinders met gekleurde doppen op een kale grijze plaat met harde rand; de kogels en sokkels tonen facetten, geen schaduw. Het ziet eruit als een testobject, niet als iets wat je wilt hebben. | Zachte schaduw, gladde (subdiv) kogels, sokkel of mat in plaats van de kale plaat, eventueel de figuur op de achtergrond | midden |
+| C3 | Het slot is sterk: je ziet het getal tikken van 0.20 naar 0.25. Dat is het beste moment van de video. | laten zo | klein |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 5 | Cleave (https://i.ytimg.com/vi/Gd28NJgyklg/oar2.jpg, https://i.ytimg.com/vi/JpFpqWGrtcA/oar2.jpg): gedetailleerde figuren in delen, in een ingerichte ruimte met muur, snijmat, zachte schaduw en sokkel, rustig kaartje als tekst. C3 (9,0 en 14,3 s ernaast gelegd): strak en netjes in onze huisstijl, maar platte Workbench-render zonder schaduw, facetten op de kogels, een kale grijze plaat, en geen figuur. Duidelijk onder Cleave. |
+| Zou ik het bekijken op basis van dit? | 6 | Wie al print en een figuur wil maken, blijft hangen bij de getallen en het tikkende veld. Een gewone kijker niet. |
+| Zou Thijs er trots op zijn? | 6 | Het oude moet-punt is netjes opgelost en de uitleg klopt, maar het beeld haalt Cleave niet. |
+
+**Hookcijfer (eerste 2 s): 6/10.** Goede vraag in beeld en beweging, maar alleen een dop op een cilinder; geen figuur, geen droom.
+
+### Moet (blokkeert akkoord)
+1. Niet gelijk aan of beter dan Cleave (regel Thijs): de strip moet er als een mooi ding uitzien, met zachte schaduw, gladde kogels zonder facetten en geen kale grijze plaat met harde rand (C2). Alle cijfers in deel C zijn onder 8.
+2. Hook: laat in de eerste 2 s zien waarvoor het is (de figuur, of de kop die op de kogel valt), niet alleen een dop (C1).
+3. WOBBLE niet over de paneelregel "Collar gap" laten vallen bij de overgang op 13,0 s (A6).
+
+### Kan (mag later)
+- Een kort beeld van een VRoid-figuur, nu de titel "Before Your VRoid Figure" belooft (B5).
+- Op de hele strip (2 tot 4,2 s) zijn de getallen te klein; even naar één getal inzoomen of het getal groot erbij.
+
+Eindoordeel: het oude moet-punt (veld verandert echt) is opgelost en de feiten kloppen, maar C3 is niet vrij om te plaatsen tot het beeld naast Cleave standhoudt.

@@ -1,16 +1,18 @@
 # C3: bron en controle (shorts reeks C, week 18 dec 2026)
 
-Video: `c3.mp4`, GEZIEN 14.67 s, 1080x1920, 30 bps, stem am_michael.
+Video: `c3.mp4`, GEZIEN 14,59 s, 1080x1920, 30 bps, stem am_michael. Versie 17 dec in de huisstijl.
 Titel: 0.10 or 0.30 mm? Print These 5 Test Joints Before Your VRoid Figure
 
 | Tijd | Zin | Beeld |
 |---|---|---|
-| 0.00 s | Which gap does your printer need? | fitpan.mp4 0.0-1.6 s |
-| 1.82 s | Every printer prints a bit different. | fit.mp4 4.0-6.0 s |
-| 3.94 s | So print a fit test first. | fit.mp4 15.0-16.6 s |
-| 5.72 s | Five ball joints, from 0.10 to 0.30 millimeters. | fitpan.mp4 0.0-4.0 s |
-| 10.28 s | Keep the one that turns without wobble. | fit.mp4 16.4-18.0 s |
-| 12.62 s | Then type that number in Clearance. | clip-2-knee-stop.mp4 1.0-3.5 s |
+| 0.00 s | Which gap does your printer need? | k3-strip 0,0-2,0 s: dichtbij langs 0.10 tot 0.30 |
+| 1.86 s | Every printer prints a bit different. | k3-strip 2,0-3,2 s: hele strip, draaiend |
+| 3.97 s | So print a fit test first. | k3-strip 3,2-4,2 s |
+| 5.76 s | Five ball joints, from 0.10 to 0.30 millimeters. | k3-strip 4,2-7,5 s: langs alle vijf getallen |
+| 10.31 s | Keep the one that turns without wobble. | k3-strip 7,6-10,5 s: de kop 0.25 draait op zijn kogel |
+| 12.65 s | Then type that number in Clearance. | k3-clearance 0,9-3,3 s: het echte veld Clearance (mm) van Pro gaat van 0.20 naar 0.25, boven de kop 0.25 |
+
+Beeld: Fit test strip van Pro 1.2.30 (`werk/fit/beide.blend`, gemaakt met `bouw_fit.py`), Workbench-render met eigen kleur per kop op de huisstijl-gradiënt (`render_kit.py` scene fit, clip strip; `kit_mp4.py`). Het slot is een schermopname van het N-paneel van Click Joints Pro 1.2.30 in Blender 5.3 (`rec_clearance.py`): het script zet de eigenschap Clearance in stapjes van 0,01 van 0.20 naar 0.25, Pro tekent het veld zelf; uitgesneden en op de gradiënt gezet. Montage `plan-C3-stijl.json`. Het draaien van de kop is een beweging in Blender, geen bewijs dat een print zo draait.
 
 ## Feiten en bronnen
 - Knie: scharnier met eindstop op 135 graden (GEZIEN `producten/blender-gewrichten/click_joints/betaald/figuur.py`, PRESETS KNEE 135; gemeten bereik 134,96 graden op AvatarSample_D 300 mm in `commercie/filmpjes/pilot-pro/bron-controle.json`, Pro 1.2.30). Ellebogen worden in stem en tekst niet genoemd.
