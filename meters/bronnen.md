@@ -1,8 +1,8 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-17 08:28 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-18 00:10 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
-## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-17)
+## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-18)
 
 | Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |
 |---|---|---|---|---|---|---|
@@ -25,18 +25,18 @@ Gemeten 2026-12-17 08:28 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | itch-twijfel | itch Pro, twijfelblok, link naar de gratis versie (11 dec) | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
 | gumroad-docs | Gumroad Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | superhive-docs | Superhive Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
-| itch-docs | itch Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| itch-docs | itch Pro, link naar de docs (11 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | press-kit | dortus.com/click-joints/press, links naar Gumroad (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | gids-ai3d | dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | gids-mixamo | dortus.com gids Mixamo, Pro- en gratis-knop en bron (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
-| docs-feedback | dortus.com docs, regel naar de vraag aan gratis gebruikers (14 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| docs-feedback | dortus.com docs, regel naar de vraag aan gratis gebruikers (14 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | free-kit-feedback | dortus.com/avatar/free-kit, regel naar de vraag (14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | kit-readme-feedback | README van de gratis printkit, regel naar de vraag (14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | gumroad-free-feedback | Gumroad gratis: Content-pagina, regel naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | itch-free-feedback | itch gratis: download-tekst, regel naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | extensions-feedback | Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | free-addon-feedback | direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
-| blender | andere bron (niet door ons gezet of ouder) | 6 | 0 | 0.00 | 1 | 0 |
+| blender | andere bron (niet door ons gezet of ouder) | 6 | 0 | 0.00 | 0 | 0 |
 | chatgpt.com | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | onbekend |
 | itch-split-top | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
@@ -46,17 +46,17 @@ Gemeten 2026-12-17 08:28 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | youtube-cuts-lang-comment | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | youtube-cuts-short-comment | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
-| yt-droom-en-dortus | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
+| yt-droom-en-dortus | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | onbekend |
 | yt-droom-ja-dortus | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | yt-droom1 | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
-| yt-droom1-ja | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| yt-droom1-ja | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 1 (Superhive) | 11.61 (na kosten) | n.v.t. | 0 |
 
-## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-17)
+## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-18)
 
 | Knop (event) | Wat | Naar een winkel | Kliks | Vandaag |
 |---|---|---|---|---|
-| koop-gumroad-pro | Koop Pro op Gumroad | ja | 4 | 0 |
+| koop-gumroad-pro | Koop Pro op Gumroad | ja | 5 | 0 |
 | koop-gumroad-studio | Koop Studio op Gumroad | ja | 0 | 0 |
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
 | gratis-extensions | Gratis versie op Blender Extensions | ja | 6 | 0 |
@@ -159,5 +159,8 @@ Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):
 | 2026-12-16 | knop:naar-tools-split | kliks | 1 |
 | 2026-12-16 | youtube-cuts-lang | bezoek dortus.com | 1 |
 | 2026-12-17 | blender | bezoek dortus.com | 1 |
+| 2026-12-17 | docs-feedback | bezoek dortus.com | 1 |
+| 2026-12-17 | itch-docs | bezoek dortus.com | 1 |
+| 2026-12-17 | knop:koop-gumroad-pro | kliks | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
