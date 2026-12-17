@@ -1,0 +1,12 @@
+This Mech Couldn't Take a Step, So I Gave Him Knees and Hips: a 22.5 cm Robot in 7 Parts
+
+This mech can't take a step. Let's give him knees and hips. Click Joints Pro cuts him at the bones of his rig. Balls at the hips. Hinges at the knees and elbows. Seven parts. Twenty-two and a half centimeters tall.
+
+Shown in Blender with Click Joints Pro, an add-on that turns a rigged character into a poseable figure with ball joints and hinges, exported as STL parts.
+Get it: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-s3&utm_medium=short&utm_campaign=sjabloon1217
+
+Digital files only; we did not print this ourselves.
+Voice: AI text to speech
+Model: Mike from the Animated Mech Pack by Quaternius (CC0, https://quaternius.com/packs/animatedmech.html)
+
+#3dprinting #blender #mech #robot #articulated

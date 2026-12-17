@@ -1,0 +1,26 @@
+{
+ "naam": "S2-knight",
+ "stl": "C:/Users/thijs/dortus-lokaal/sjabloon/delen/Knight",
+ "werk": "C:/Users/thijs/dortus-lokaal/sjabloon/werk-knight",
+ "uit": "C:/Users/thijs/Projects/dortus-hq/commercie/filmpjes/sjabloon/S2/s2.mp4",
+ "hook": "HIS ARMOR WON'T BEND.\\NLET'S GIVE HIM KNEES.",
+ "label": "Click Joints Pro: Figure from rig",
+ "eind_groot": "6 PARTS · 24 CM",
+ "zinnen": {
+  "hook": "His armor won't bend. Let's give him knees.",
+  "stap": "Click Joints Pro cuts him at the bones of his rig.",
+  "los": "Hinges at the knees and elbows. A ball at the neck.",
+  "eind": "Six parts. Twenty-four centimeters tall."
+ },
+ "titel": "His Armor Won't Bend, So I Gave This 24 cm Knight Knees and Elbows in Blender",
+ "utm": "s2",
+ "bron": "Model: Knight by Quaternius (CC0, https://quaternius.com/packs/knightcharacter.html)",
+ "tags": "#3dprinting #blender #knight #articulated #actionfigure",
+ "kleuren": {
+  "head": "C9CED6",
+  "body": "8C9BB0",
+  "forearm": "D4A24C",
+  "shin": "D4A24C"
+ },
+ "metaal": 0.6
+}

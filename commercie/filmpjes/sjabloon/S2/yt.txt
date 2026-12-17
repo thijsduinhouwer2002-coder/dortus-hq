@@ -1,0 +1,12 @@
+His Armor Won't Bend, So I Gave This 24 cm Knight Knees and Elbows in Blender
+
+His armor won't bend. Let's give him knees. Click Joints Pro cuts him at the bones of his rig. Hinges at the knees and elbows. A ball at the neck. Six parts. Twenty-four centimeters tall.
+
+Shown in Blender with Click Joints Pro, an add-on that turns a rigged character into a poseable figure with ball joints and hinges, exported as STL parts.
+Get it: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-s2&utm_medium=short&utm_campaign=sjabloon1217
+
+Digital files only; we did not print this ourselves.
+Voice: AI text to speech
+Model: Knight by Quaternius (CC0, https://quaternius.com/packs/knightcharacter.html)
+
+#3dprinting #blender #knight #articulated #actionfigure

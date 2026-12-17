@@ -1,0 +1,19 @@
+{
+ "naam": "S1-vroid-g",
+ "stl": "C:/Users/thijs/dortus-lokaal/hoofdbeeld-pro/stl/G",
+ "werk": "C:/Users/thijs/dortus-lokaal/sjabloon/werk-g",
+ "uit": "C:/Users/thijs/Projects/dortus-hq/commercie/filmpjes/sjabloon/S1/s1.mp4",
+ "hook": "SHE CAN'T EVEN WAVE.\\NLET'S GIVE HER ELBOWS.",
+ "label": "Click Joints Pro: Figure from rig",
+ "eind_groot": "9 PARTS · 30 CM",
+ "zinnen": {
+  "hook": "She can't even wave. Let's give her elbows.",
+  "stap": "Click Joints Pro cuts her at the bends of her rig.",
+  "los": "Balls at the shoulders. Hinges at elbows, knees and hips.",
+  "eind": "Nine parts. Thirty centimeters tall."
+ },
+ "titel": "She Couldn't Even Wave, So I Gave This 30 cm Anime Girl 8 Joints in Blender",
+ "utm": "s1",
+ "bron": "Avatar: VRoid AvatarSample_G (CC0, https://opengameart.org/content/vroid-studio-cc0-models)",
+ "tags": "#3dprinting #blender #vroid #balljoint #articulated"
+}

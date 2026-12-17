@@ -1,0 +1,19 @@
+{
+ "naam": "S3-mech",
+ "stl": "C:/Users/thijs/dortus-lokaal/sjabloon/delen/Mike",
+ "werk": "C:/Users/thijs/dortus-lokaal/sjabloon/werk-mike",
+ "uit": "C:/Users/thijs/Projects/dortus-hq/commercie/filmpjes/sjabloon/S3/s3.mp4",
+ "hook": "THIS MECH CAN'T TAKE A STEP.\\NLET'S GIVE HIM KNEES AND HIPS.",
+ "label": "Click Joints Pro: Figure from rig",
+ "eind_groot": "7 PARTS · 22.5 CM",
+ "zinnen": {
+  "hook": "This mech can't take a step. Let's give him knees and hips.",
+  "stap": "Click Joints Pro cuts him at the bones of his rig.",
+  "los": "Balls at the hips. Hinges at the knees and elbows.",
+  "eind": "Seven parts. Twenty-two and a half centimeters tall."
+ },
+ "titel": "This Mech Couldn't Take a Step, So I Gave Him Knees and Hips: a 22.5 cm Robot in 7 Parts",
+ "utm": "s3",
+ "bron": "Model: Mike from the Animated Mech Pack by Quaternius (CC0, https://quaternius.com/packs/animatedmech.html)",
+ "tags": "#3dprinting #blender #mech #robot #articulated"
+}
