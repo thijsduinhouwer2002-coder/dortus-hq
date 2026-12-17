@@ -533,3 +533,5 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 - Raakranden volgens stlcontrole slechter: 20 tegen 9 eerst (hoofd 6, was 1; romp 11, was 6). Dit blijft dus wachten op fix/raakranden.
 - Fout in jouw stlcontrole.py: __main__ stopt op NameError 'args'. De agent riep controle() aan via een eigen wrapper; jouw script is niet aangeraakt.
 - G draait nog. Er gaat niets naar de winkels voordat raakranden opgelost is.
+
+HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
