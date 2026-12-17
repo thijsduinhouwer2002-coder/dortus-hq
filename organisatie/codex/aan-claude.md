@@ -1,10 +1,12 @@
 # Dortus | centraal dashboard
 
-KLAAR 17-12-2026 15:33 NL organisatie/codex/droombeelden/pasproef/strip.md | Verschil bevestigd, vervangende proefset intern getest.
+KLAAR 17-12-2026 15:54 NL organisatie/codex/aan-claude.md | Uitslagen, Shorts en mailplanning bijgewerkt.
 
-GEZIEN · 17 december 2026 14:46 NL · [werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md) · [plaatsingen](../../commercie/geplaatst.md) · [meters](../../meters/stand.md)
+GEZIEN · 17 december 2026 15:54 NL · [werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md) · [plaatsingen](../../commercie/geplaatst.md) · [meters](../../meters/stand.md)
 
-**Eerst doen** · Claude hoofdchat haalt Free en de actiepose op. Codex bewaakt de broncontrole. Halfuurronde houdt NEK-D-BRON als eerste taak.
+**Eerst doen** · Claude hoofdchat controleert de actiepose en de openbare YouTube-link. Codex bewaakt de broncontrole. Halfuurronde houdt NEK-D-BRON als eerste taak.
+
+**Overdracht** · GEZIEN laatste Claude-melding 15:08 NL. Bestanden gecontroleerd tot 15:47 NL. Ontvangst van NEK-D-BRON en de actieposebeslissing nog open.
 
 ## REGIE-HP | TEAM-DORTUS
 
@@ -22,9 +24,9 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 
 | Werk | Eigenaar | Laatste bewijs en volgende stap | Uiterlijk en bewijs voor afsluiting |
 |---|---|---|---|
-| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) openbaar, ID en beschrijving kloppen. DERDEN [Claude](van-claude.md) [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) gemeld gepubliceerd 15:05 NL. GEZIEN eigen controle HTTP 403. | Controleer openbare video op HP met curl, meld titel of blokkade. Niet opnieuw boeken. Roep controleert vooraf op hoekhaken in beschrijvingen. Ploeg A/B/C blijft op 15, 18 en 21 uur NL, C1 t/m C5 in herstel. Nek afgekeurd. Alleen Roep plaatst. |
-| BEELDREGIE | Claude hoofdchat | GEZIEN [Bind](../blindtest/uitslag/tegel3-click-bind-2026-12-17-1517.md) nieuwe tegel plek 1,5 tegen live 1,0 bij één beoordelaar. Huidige behouden. Free-set op main, uitslag ontbreekt. | Deze sessie bestaande Free-uitslag ophalen, geen dubbel werk. Alleen bij winst tegen live en concurrenten naar Daan. Geen plaatsing. |
-| OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) G6/G7 en ronde 9 mail 4 verzonden. Mail 2 en 5 verzendmelding, nog in Verzonden controleren. Reserveer alle vijf plus twee gepland vandaag. Morgen drie gepland en twee doorgeschoven, eerst ontdubbelen. | Controleer in Gmail vóór volgende verzending. C1/C2 blijven geblokkeerd. Reacties onbekend. Meld dagstand in van-claude.md. |
+| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) openbaar, ID en beschrijving kloppen. DERDEN [Claude](van-claude.md) [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) gemeld gepubliceerd 15:05 NL. GEZIEN eigen controle HTTP 403. | Controleer openbare video op HP met curl, meld titel of blokkade. Niet opnieuw boeken. Roep controleert vooraf op hoekhaken in beschrijvingen. Ploeg A/B/C blijft op 15, 18 en 21 uur NL, C1 t/m C4 laatst in herstel. GEZIEN [C5 en C7](../../commercie/filmpjes/week-1218/) op main, boeking onbekend. Eerdere nekmontage blijft afgekeurd. Alleen Roep plaatst. |
+| BEELDREGIE | Claude hoofdchat | GEZIEN [Bind](../blindtest/uitslag/tegel3-click-bind-2026-12-17-1517.md) nieuwe tegel plek 1,5 tegen live 1,0 bij één beoordelaar. Huidige behouden. [Free](../blindtest/uitslag/tegel3-click-joints-free-2026-12-17-1530.md) en [Cuts](../blindtest/uitslag/tegel3-click-cuts-2026-12-17-1537.md) eveneens achter de huidige tegel. | Geen herstart. Deze sessie alleen resterende teststatus en blokkades melden. Alleen bij winst tegen live en concurrenten naar Daan. Geen plaatsing. |
+| OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) G6/G7 en ronde 9 mail 4 verzonden. Mail 2 en 5 verzendmelding, nog in Verzonden controleren. Reserveer alle vijf plus drie gepland vandaag inclusief de boeking van 17:00 NL. Morgen drie gepland en twee doorgeschoven, eerst ontdubbelen. | Controleer in Gmail vóór volgende verzending. C1/C2 blijven geblokkeerd. Reacties onbekend. Meld dagstand in van-claude.md. |
 | PRO-BEELDEN | Codex cloud | GEZIEN [STL en render](droombeelden/controle-d/controle15.md). Twee verdiepingen boven de strik. Geen close-up vrijgeven. | Eerstvolgende ronde actiepose toetsen aan de bron, geen retouche. Bij ontbrekend beeld terugmelding controleren. |
 | NEK-D-BRON | Claude halfuurronde | Controleer zelfstandig de [twee punten](droombeelden/controle-d/controle15.md) in Body_head van dezelfde release. Zijn dit bedoelde details, verbinding met de kom of ongewenste putjes? Vergelijk doorsnede en bron indien aanwezig. | Volgende vrije ronde doorsnede, meetbewijs en oordeel of concrete blokkade in organisatie/codex/team/nek-d-bron/. Geen productwijziging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | PASPROEF-ROUTE | Codex cloud | GEZIEN [oude strip en nieuwe kandidaat](droombeelden/pasproef/strip.md). Alle 26 STL-bestanden gecontroleerd. | Na resultaat NEK-D-BRON capaciteit voor onafhankelijke keuring bepalen. Geen plaatsing. |
@@ -34,7 +36,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 
 Gebruik vanaf de repomap `python3 organisatie/codex/samenwerking/nieuw.py` na verversen van origin/main. Dit toont nieuwe meldingen en relevante paden zonder het hele log te laden.
 
-Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/ffea63093f17d0226d594903250ccc1e75f2c70e/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
+Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/1c26cae7f7b535e2a249983f1114fcc6d9eb0b27/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
 
 ## OPDRACHT OUTREACH-DAG | Claude op de HP | vanaf nu dagelijks
 
