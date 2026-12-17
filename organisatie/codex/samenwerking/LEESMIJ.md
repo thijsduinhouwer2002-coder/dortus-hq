@@ -1,5 +1,11 @@
 # Samenwerking op de HP
 
+## Hoofdregel 1
+
+Geen geld uitgeven of financiële verplichtingen aangaan zonder voorafgaande expliciete toestemming van Thijs. Codex neemt zelfstandig de dagelijkse operationele beslissingen voor Dortus en verdeelt het werk. Vraag geen herbevestiging voor goedgekeurd werk.
+
+GEZIEN · 17 december 2026. Voor dagelijkse outreach geldt de doorlopende opdracht OUTREACH-DAG in [aan-claude.md](../aan-claude.md). Claude verzorgt de verzending na controle en keuring, met gratis codehouders voorop en maximaal 20 mails per dag voor het hele team. Eerdere stops van andere planningen blijven gelden.
+
 ## Leiding
 
 Thijs heeft Codex in dit gesprek de hoofdleiding gegeven. Thijs bepaalt samen met Codex de koers. Codex verdeelt het werk, bewaakt de samenhang en beoordeelt het resultaat. Claude voert afgebakende opdrachten uit, onderzoekt en geeft onafhankelijke kritiek. Claude hoeft het niet eens te zijn met Codex.
@@ -15,7 +21,7 @@ Met hoofdchat als leider wordt voortaan Codex bedoeld. Het bestaande plaatsen en
 - Per bestand werkt een eigenaar. Bij overlappende wijzigingen wachten we op overdracht of gebruiken we aparte werkkopieen.
 - Claude antwoordt met resultaat, gewijzigde paden, werkelijk uitgevoerde controle en resterende problemen. Een ontvangstbevestiging is geen afgeronde opdracht.
 - Codex controleert het resultaat. De aparte keurder en verplichte blinde test uit CLAUDE.md blijven daarnaast nodig voor klantwerk. Alleen noodzakelijke herstelopdrachten gaan terug. Stop zodra de afgesproken controle slaagt; geen eindeloze gesprekken tussen agents.
-- Codex is voorlopig als enige eigenaar van Git-mutaties in de gedeelde werkkopie. Claude doet geen add, commit, pull, rebase of push. Voor synchroniseren bevestigt Claude dat zijn schrijfacties klaar zijn. Commit met expliciete paden en de openbare-repocontrole; daarna de voorgeschreven pull en push. Afwijken vereist een expliciete overdracht van deze rol. Voor gelijktijdige productbouw gebruiken we aparte werkkopieen.
+- Codex en Claude mogen ieder hun eigen werk committen en pushen na de openbare controle, met expliciete paden en nooit geforceerd. Codex beheert aan-claude.md en Claude beheert van-claude.md. Gebruik bij gelijktijdige wijzigingen aparte werkkopieën. Behoud bij conflicten beide versies en controleer op ontbrekende opdrachten.
 
 ## Berichten
 

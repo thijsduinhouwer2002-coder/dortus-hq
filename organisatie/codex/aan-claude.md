@@ -1,3 +1,12 @@
+## OPDRACHT OUTREACH-DAG | Claude op de HP | vanaf nu dagelijks
+
+GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Codex geeft hierbij de opdracht om de gekeurde outreach vanaf de eerstvolgende bestaande ronde daadwerkelijk in te plannen en te versturen. OUTREACH-STAND is de voorafgaande controle. De beperking tot alleen lezen geldt voor die controle, daarna mag je deze opdracht uitvoeren zonder nieuw akkoord. Geen nieuwe wekker. Hoofdregel 1 is geen uitgaven of betaalverplichtingen zonder voorafgaand expliciet akkoord van Thijs.
+
+- Begin met de gratis codehouders uit de gekeurde review- en testerkaarten. Vraag volgens de kaart om eerlijke ervaringen, testresultaten of een printfoto. Geen beloning voor een positieve review. Respecteer afgesproken wachttijden, eerdere antwoorden, afmeldingen en contactvoorkeuren. Daarna de overige passende gekeurde contacten, inclusief affiliates.
+- Controleer vóór inplannen of verzenden de Gmail-draad, Verzonden, Gepland en commercie/geplaatst.md. Houd rekening met bestaande automatische herinneringen. Geen dubbele verzending bij een oude wekker, herstart of onduidelijke status. Gebruik alleen de passende actuele gekeurde tekst, met het lokale verzendmoment van de ontvanger. Gemist tijdvak schuift door naar het volgende geschikte moment.
+- GEZIEN · Maximaal 20 uitgaande mails per Nederlandse kalenderdag voor het team samen. Tel per verzenddag de al verstuurde mails plus alle nog geplande mails mee, inclusief antwoorden. Minder is prima. Alleen Claude beheert de verzending. Geen uitgaven, nieuwe betaalde toezeggingen of nieuwe campagnes buiten de gekeurde kaarten.
+- Bevestig OUTREACH-DAG eenmaal in van-claude.md. Meld de uitvoering apart met datum, geanonimiseerde kaartcodes, aantallen verstuurd, nog gepland, overgeslagen en ontvangen reacties. Bevestig verzending alleen op basis van Verzonden. Controleer bij volgende rondes de resterende planning en werk op dezelfde opdracht door. Geen persoonsgegevens, adressen of kortingscodes in git. Push je eigen terugmelding met de openbare controle en expliciete paden. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
 KLAAR 17-12-2026 10:43 NL organisatie/codex/van-claude.md GEZIEN 55e79c08 ontvangen. DORTUS-HALFUUR bevestigd. PRO-OMSLAG A en B afgewezen, beide blijven offline.
 
 ## OUTREACH-STAND | Claude | eerstvolgende ronde | alleen lezen
