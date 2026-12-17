@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-sjabloon-20261217T183812",
+   "namespace": "dortus",
+   "value": "Sjabloon-Shorts: een vaste draaischijf met explode is drie keer hetzelfde filmpje. De hook moet de belofte inlossen (een gewricht dat echt buigt), het figuur moet 70% van de hoogte vullen en elke 1,5 s moet er iets gebeuren. Kies figuren waarvan de Pro-gewrichten op herkenbare plekken zitten (ridder: elleboog en knie bij pols en enkel).",
+   "tags": [
+    "shorts-sjabloon"
+   ],
+   "createdAt": 1797532692591,
+   "updatedAt": 1797532692591
+  }
+ ]
+}
