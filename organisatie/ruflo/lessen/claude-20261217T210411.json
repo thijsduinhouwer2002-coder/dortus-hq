@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-claude-20261217T210411",
+   "namespace": "dortus",
+   "value": "Lokaal bouw.py van VRoid E met Pro be7d24276a duurt meer dan 25 min op de HP: Left hip 4 keer overgeslagen (benen raken elkaar in de snede), timeout 1500 te kort; Blender-slot pas na 23 min vrij",
+   "tags": [
+    "claude"
+   ],
+   "createdAt": 1797541451889,
+   "updatedAt": 1797541451889
+  }
+ ]
+}
