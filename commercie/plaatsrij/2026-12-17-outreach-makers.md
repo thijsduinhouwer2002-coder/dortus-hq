@@ -1,4 +1,4 @@
-STATUS: GEKEURD (aparte keurder 17 dec: nee op 2 moet-punten, beide verwerkt: zin in bericht 2 aangepast, GUZOU geschrapt; keuring-2026-12-17-outreach-makers.md). 2 berichten (Japans) voor vr 18 dec 2026, reply-first. Niets verstuurd.
+STATUS: DEELS GEPLAND (2: kyunkun gepland vr 02:50 NL; 1: Routine Labo formulier nog te versturen) | was GEKEURD (aparte keurder 17 dec: nee op 2 moet-punten, beide verwerkt: zin in bericht 2 aangepast, GUZOU geschrapt; keuring-2026-12-17-outreach-makers.md). 2 berichten (Japans) voor vr 18 dec 2026, reply-first. Niets verstuurd.
 
 # Click Joints Pro: outreach makers die al figuren printen (17 dec 2026)
 
