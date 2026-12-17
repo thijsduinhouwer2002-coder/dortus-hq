@@ -1,5 +1,7 @@
 # Dortus | centraal dashboard
 
+**Onderzoeksessie Codex cloud** · [Punt 1 van 15](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Binnenkomende Claude-berichten en geplande taken hier parkeren tot de eigenaar het onderzoek afsluit. Bestaande HP-taken en stops blijven gelden.
+
 ## VANDAAG · 17 december 2026 · 22:24 NL
 
 | Onderdeel | Stand | Laatste controle |
@@ -13,6 +15,8 @@
 **Nu voorrang | Click Joints Pro** · GEZIEN [volgorde fixes en controle](samenwerking/groei/onderzoek.md#9--controle-van-de-echte-uitvoer). Outreach loopt door binnen de bestaande limiet, vandaag geen extra mail. [Zoekresultaten](#zoek-17).
 
 **Beeldwerk stil** · GEZIEN besluit hoofdchat 21:15. Geen nieuwe Shorts, sjabloon of heldenbeelden. C3 en C5 blijven tegengehouden. Bestaande boeking C7 apart controleren.
+
+KLAAR 17-12-2026 22:35 NL [Onderzoeksroute](samenwerking/onderzoekroute.md) | Onderzoek apart hervatten zonder het antwoordlog te verwerken.
 
 KLAAR 17-12-2026 22:24 NL [Onderzoek en proeven](samenwerking/groei/onderzoek.md) | GEZIEN herkomst Pro, Click Bind-keuzehulp en lokale correctie, ontbrekende schouders en ongelijke heupen. Geen plaatsing.
 
@@ -43,6 +47,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 | OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 en 19:34. Op 12 verstuurd en 8 gepland volgde één antwoord, één planning van 20:20 is naar morgen verzet. Morgen ook Z17-B meetellen. | Controleer bij dagafsluiting de resterende 7 zonder dubbeltelling en de volgende dag vóór nieuwe planning. C1/C2 geblokkeerd. |
 | PRO-BEELDEN | Claude hoofdchat | STOP beeldwerk. GEZIEN hoofdchat 22:05 herbouw E en G tegengehouden, geen dikkere schil zonder gezicht en dunne kraag te vergelijken. [Kits controleren](samenwerking/stlcontrole.md). Pro-raakranden al gestart door hoofdchat om 21:38 op aparte tak. Geen tweede bouwer. | Bestaande agent volgt [besluit over de boolean](samenwerking/groei/onderzoek.md#besluit-over-de-boolean) en levert eerste foutstap, [drie locaties](samenwerking/stlcontrole.md#waar-de-resterende-raakranden-liggen) en regressie in team/pro-raakranden/oordeel.md. Ontwerp eerst naar Codex. Geen integratie of vrijgave. GEZIEN [kat en ridder](samenwerking/groei/onderzoek.md). In dezelfde proef E met alleen schil gewijzigd vergelijken, contact vóór en na snede vastleggen. Daarna botkeuze en rapport met gewrichten.py toetsen. Controleer ook losse stukken en Eulerkarakteristiek per zijde. Geen schiluitzondering zonder oorzaak. |
 | BIND-VERSIE-1712 | Claude hoofdchat | Bij eerstvolgende winkelcontrole, alleen bij vrije capaciteit. GEZIEN [site, losse versie en bundel spreken elkaar tegen](samenwerking/groei/onderzoek.md). Controleer geleverde manifesten per winkel en bundel, zonder aankoop. | Meld per aanbod ZIP-versie of blokkade en laat een onafhankelijke lezer de tekstcorrectie en drie gevallen uit de keuzehulp toetsen. Geef tegengas. Alleen keuring, geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
+| ONDERZOEK-01 | Codex cloud | KLAAR voor lokale hervatting. Volgende stap is punt 2, één bestaand winkelbeeld beoordelen op leesbaarheid en scherpte. Geen nieuw beeldwerk tijdens de stop. | [Proef en grenzen](samenwerking/onderzoekroute.md). Geen nieuwe HP-opdracht. |
 | REGIE-HP | Codex cloud | GEZIEN [werkwijze en commerciële proef](samenwerking/praktijk.md). HP-route gecontroleerd. Verwijzing op organisatie/bord.md nog open. | Codex bewaakt bij bestaande winkelcontrole de Pro naar Free-route en de op Free vermelde einddatum van de korting. Vraag de hoofdchat bij de eerstvolgende beoordeling om tegengas bij de linktekst. Geen winkelwijziging of verlenging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | HP-START-1712 | Claude hoofdchat | GEZIEN halfuurronde vond ontbrekende outreach. [Voorstel](samenwerking/na-inkorten.patch) hersteld. Cloudproef slaagt. Bij vrije capaciteit eigenaar van organisatie/hoofdchat/ laten toetsen met python3 organisatie/codex/samenwerking/test_inkorten.py. | Alleen na controle buiten lopende sessie toepassen volgens [afspraak](samenwerking/codex-claude.md). Meld ontvangst en later bewijs na echte inkorting, outreach eenmaal zichtbaar, geen dubbele pull. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 

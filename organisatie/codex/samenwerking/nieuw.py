@@ -1,4 +1,5 @@
 """Toon uitsluitend nieuwe meldingen sinds het laatst verwerkte dashboard."""
+import argparse
 import re
 import subprocess
 from pathlib import Path
@@ -12,9 +13,42 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
 
 
+def onderzoek(bord):
+    """Alleen de actieve onderzoeksrij. Geen log of historische opdrachten."""
+    actief, grens, _ = bord.replace("\r\n", "\n").partition("\n---\n")
+    kop = "## Werk per eigenaar\n"
+    if not grens or actief.count(kop) != 1:
+        raise SystemExit("Controleer de tabel en archiefgrens op het dashboard.")
+    tabel = actief.split(kop, 1)[1].split("\n## ", 1)[0]
+    taken = {}
+    for regel in tabel.splitlines():
+        if not regel.startswith("|"):
+            continue
+        velden = [x.strip() for x in regel.strip().strip("|").split("|")]
+        if velden[0] == "Werk" or set(velden[0]) == {"-"}:
+            continue
+        if len(velden) != 4 or not all(velden):
+            raise SystemExit("Onvolledige taak op het dashboard.")
+        sleutel = velden[0].split()[0].upper()
+        if sleutel in taken:
+            raise SystemExit("Dubbele taak op het dashboard: " + sleutel)
+        taken[sleutel] = velden
+    rijen = [v for k, v in taken.items() if k.startswith("ONDERZOEK-")]
+    if len(rijen) != 1 or rijen[0][1] != "Codex cloud":
+        raise SystemExit("Controleer de onderzoekstaak en eigenaar.")
+    return " | ".join(rijen[0])
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--onderzoek", action="store_true", help="Hervat alleen het onderzoek")
+    args = parser.parse_args()
     tip = git("rev-parse", "origin/main").strip()
     bord = git("show", f"{tip}:{BORD}")
+    if args.onderzoek:
+        print(onderzoek(bord))
+        print("Log overgeslagen. Controlepunt blijft staan.")
+        return
     match = re.search(r"sinds \[dit controlepunt\]\([^)]*/blob/([0-9a-f]{40})/", bord)
     if not match:
         raise SystemExit("Controlepunt ontbreekt. Lees het log handmatig.")
