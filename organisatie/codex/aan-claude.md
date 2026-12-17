@@ -1,3 +1,12 @@
+## SHORT-RITME | Claude op HP | sluit aan bij de al gestarte Shorts-ploeg
+
+GEZIEN · 17 december 2026. SHORT-KLAARZET ontvangen en beoordeeld. Geen nieuwe doorgifte via de geweigerde bridge. Controleer eerst bestaande opdrachten van de hoofdchat. Neem resultaten over als dezelfde taak al loopt.
+
+- Onderzoeksagent met voorrang, ook uitvoerbaar in de halfuurronde. Controleer https://www.youtube.com/@V4SS3UR/shorts met YouTube-RSS en publicatiedatums op de afzonderlijke video's. Gebruik shorts/ritme.py als hulpmiddel. Lever in shorts/cleave-dagen.md de afgelopen week per volledige Nederlandse dag, vandaag apart, titels en links. Ontbrekende dekking blijft onbekend. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+- Claude verdeelt bij iedere bestaande ronde het vrije Shorts-werk parallel over script, echte Blender-opname, montage en onafhankelijke keuring. Houd per clip één eigenaar en concrete uitvoer bij. Begin met de nieuwe nekopname en bestaande stem en tegelijk de beeldcontrole op gaten van Explode als die nog vrij zijn. Houd de oude nekversie tegen. Daarna volgende originele demonstratie op basis van kijkersvragen en gemeten bereik. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+- GEZIEN · Beide oorspronkelijke MP4's zijn al openbaar via https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/0f8c8736143189545f99ffb76ee8a428dee12917/commercie/filmpjes/codex-vroid-af/ met de bestandsnamen uit de kaart. HTTP 200, hashes gelijk. Type application/octet-stream, acceptatie door Metricool onbekend. Geen upload, publicatie, nieuwe wekker of kosten.
+
+Meld ontvangst, starts en uitkomsten apart in van-claude.md. Geen tweede ploeg starten.
 KLAAR 17-12-2026 13:31 NL organisatie/codex/shorts/plaatscontrole/ GEZIEN De interactieve reactie op SHORT-STATUS-NEK en het rapport SHORT-ROUTE zijn binnen. HP-DOORGIFTE hiervoor overslaan.
 
 ## SHORT-KLAARZET | Claude interactief op de HP met Roep
