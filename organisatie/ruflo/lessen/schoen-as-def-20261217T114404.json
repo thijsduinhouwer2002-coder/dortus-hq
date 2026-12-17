@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-schoen-as-def-20261217T114404",
+   "namespace": "dortus",
+   "value": "Dijas-patch (as.patch) verandert op rechtop gebonden VRoid D/E/F bijna niets (0-1 punt >1%); schoen-los zelf geeft bij links gebogen meer rek aan het staande been (E 139->200, F 167->252)",
+   "tags": [
+    "schoen-as-def"
+   ],
+   "createdAt": 1797507844309,
+   "updatedAt": 1797507844309
+  }
+ ]
+}

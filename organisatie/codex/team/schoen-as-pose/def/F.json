@@ -1,0 +1,380 @@
+{
+ "model": "F",
+ "blender": "5.3.0",
+ "hoogte_m": 1.713,
+ "pose": "dij 60.0 graden voor, knie 85.0 graden achter, ander been in rust",
+ "benen": {
+  "r": {
+   "dij": "J_Bip_R_UpperLeg",
+   "knie": "J_Bip_R_LowerLeg",
+   "voet": "J_Bip_R_Foot"
+  },
+  "l": {
+   "dij": "J_Bip_L_UpperLeg",
+   "knie": "J_Bip_L_LowerLeg",
+   "voet": "J_Bip_L_Foot"
+  }
+ },
+ "kern_sha1": {
+  "v1": "ec47b97344ea",
+  "v2": "fb67dd11d939",
+  "v3": "bffb6b06e545"
+ },
+ "bind": {
+  "v1": {
+   "sec": 45.5,
+   "lege_punten": 0,
+   "versie": null
+  },
+  "v2": {
+   "sec": 82.5,
+   "lege_punten": 0,
+   "versie": null
+  },
+  "v3": {
+   "sec": 55.9,
+   "lege_punten": 0,
+   "versie": null
+  }
+ },
+ "kanten": {
+  "r": {
+   "eigen": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 709,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 41.1,
+     "rek_p99": 20.7,
+     "punten": 260,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 78.4,
+     "rek_p99": 35.3
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 57.3,
+     "rek_p99": 0.0
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 113.1,
+     "rek_p99": 3.5
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   },
+   "v1": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 645.7,
+     "rek_p99": 233.3,
+     "punten": 709,
+     "afw_max": 11.55,
+     "afw_p95": 8.32
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 148.1,
+     "rek_p99": 121.9,
+     "punten": 260,
+     "afw_max": 5.24,
+     "afw_p95": 3.69
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 645.7,
+     "rek_p99": 215.4
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 42.3,
+     "rek_p99": 0.0
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 645.7,
+     "rek_p99": 45.5
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 132.2,
+     "rek_p99": 131.1
+    }
+   },
+   "v2": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 709,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 0.7,
+     "rek_p99": 0.0,
+     "punten": 260,
+     "afw_max": 1.77,
+     "afw_p95": 0.5
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 245.7,
+     "rek_p99": 70.8
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 42.3,
+     "rek_p99": 0.0
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 301.1,
+     "rek_p99": 9.1
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   },
+   "v3": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 709,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 0.6,
+     "rek_p99": 0.0,
+     "punten": 260,
+     "afw_max": 1.77,
+     "afw_p95": 0.5
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 241.5,
+     "rek_p99": 71.5
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 42.3,
+     "rek_p99": 0.0
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 300.8,
+     "rek_p99": 9.1
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   }
+  },
+  "l": {
+   "eigen": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 709,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 41.1,
+     "rek_p99": 20.7,
+     "punten": 260,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 64.9,
+     "rek_p99": 0.0
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 78.4,
+     "rek_p99": 37.2
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 113.1,
+     "rek_p99": 3.5
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   },
+   "v1": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 585.8,
+     "rek_p99": 234.6,
+     "punten": 709,
+     "afw_max": 11.49,
+     "afw_p95": 8.28
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 149.1,
+     "rek_p99": 119.8,
+     "punten": 260,
+     "afw_max": 5.21,
+     "afw_p95": 3.71
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 166.5,
+     "rek_p99": 0.0
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 585.8,
+     "rek_p99": 216.7
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 585.8,
+     "rek_p99": 48.8
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 126.4,
+     "rek_p99": 126.4
+    }
+   },
+   "v2": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 709,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 0.8,
+     "rek_p99": 0.0,
+     "punten": 260,
+     "afw_max": 1.77,
+     "afw_p95": 0.5
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 251.8,
+     "rek_p99": 0.0
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 206.7,
+     "rek_p99": 93.1
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 292.3,
+     "rek_p99": 9.6
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   },
+   "v3": {
+    "schoen": {
+     "randen": 1730,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 709,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 621,
+     "rek_max": 0.7,
+     "rek_p99": 0.0,
+     "punten": 260,
+     "afw_max": 1.77,
+     "afw_p95": 0.5
+    },
+    "been_r": {
+     "randen": 3128,
+     "rek_max": 247.2,
+     "rek_p99": 0.0
+    },
+    "been_l": {
+     "randen": 3156,
+     "rek_max": 206.7,
+     "rek_p99": 93.4
+    },
+    "alles": {
+     "randen": 45336,
+     "rek_max": 291.6,
+     "rek_p99": 9.6
+    },
+    "grens": {
+     "randen": 72,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   }
+  }
+ },
+ "kern_bevat": {
+  "v1": {
+   "schoen_los": false,
+   "dijas": false
+  },
+  "v2": {
+   "schoen_los": true,
+   "dijas": false
+  },
+  "v3": {
+   "schoen_los": true,
+   "dijas": true
+  }
+ },
+ "v3_tegen_v2": {
+  "punten_totaal": 19086,
+  "punten_halve_som_>1%": 1,
+  "punten_max_bot_>1%": 1,
+  "max_halve_som": 0.01,
+  "in_schoen_r_l": [
+   0,
+   0
+  ],
+  "in_enkel_r_l": [
+   0,
+   0
+  ]
+ },
+ "v2_tegen_v1_punten_>1%": 1978,
+ "sec_totaal": 211.7
+}

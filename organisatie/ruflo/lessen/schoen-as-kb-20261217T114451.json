@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-schoen-as-kb-20261217T114451",
+   "namespace": "dortus",
+   "value": "Schoen-los op KayKit-rigs (Knight, Barbarian): geen wortelgewicht op de voet, dus alleen voeten stijf; grensrek voet/enkel 19-21 naar 34-35%, Knight rekpiek 43 naar 123% boven de voet. as.patch verandert niets.",
+   "tags": [
+    "schoen-as-kb"
+   ],
+   "createdAt": 1797507891676,
+   "updatedAt": 1797507891676
+  }
+ ]
+}
