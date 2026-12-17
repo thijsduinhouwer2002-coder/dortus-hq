@@ -10,7 +10,7 @@ De nummering is de werkvolgorde. Elke rij vraagt een beslissing voor een klein t
 |---|---|---|
 | 01 | [AI en agents](01.md) | Waar helpen extra agents, hoe bewaak je resultaat en wat doen mensen nog zelf? |
 | 02 | [Productbeelden](02.md) | Hoe tonen studio’s werking, schaal en materiaal, ook op mobiel? |
-| 03 | Shorts en TikTok | Welke openingsbeelden houden kijkers vast en welke route brengt ze naar het product? |
+| 03 | [Shorts en TikTok](03.md) | Welke openingsbeelden houden kijkers vast en welke route brengt ze naar het product? |
 | 04 | Klantenwerving | Hoe ontstonden de eerste betaalde orders en hoe herhaalbaar zijn die bronnen? |
 | 05 | Verkoop zonder gesprek | Welke uitleg en welk bewijs verminderen twijfel en verkeerde aankopen? |
 | 06 | Prijs | Welk prijsmodel past bij gebruik, alternatieven, updates en retouren? |
