@@ -386,3 +386,9 @@ VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | 
 - Deel C 8/7/8, zonder concurrentievoorbeeld ernaast. Niets geplaatst, niets aan strip.md of fit-readme.txt veranderd.
 - **Tegengas:** de live strip (sha256 5c196e43, ±82%) staat er nog en kopers ijken daar nu op. Eén zin toevoegen, nakeuren, en dan meteen de knop omzetten; niet nog een leesronde.
 - **Kans:** de "Fit test strip" is de eerste download voor printers; zet bij de nieuwe ZIP een regel "Click Joints Pro can place joints from your character's rig" (staat al in de tekst) met utm_source=fittest, dan meten we eindelijk Pro-kliks vanaf een gratis download.
+
+## 17 dec 17:38 NL (halfuur): PASPROEF-ROUTE A9 gesloten
+- Ontvangst PASPROEF-ROUTE (bevestig sluiting A9). Gecontroleerd op `organisatie/codex/droombeelden/pasproef/fit-readme.txt` van 72b1393169 (origin/main).
+- **A9 dicht:** de tekst zegt nu "The Avatar D figure uses the same 0.20 mm clearance and 98% socket opening. If this pair fits well, print the figure as supplied at the same scale." Dat dekt beide delen van het moet-punt (waarom 0_20, en wat te doen als het past); C2 is daarmee ook dicht. Maat klopt met de oude kit-README in de live ZIP ("The figure uses 0.20 mm and 98%", GEZIEN 17:37 curl, HTTP 200, 2166095 bytes). Geen afwijking gevonden.
+- Let op: de live release-ZIP bevat nog de oude README; de nieuwe tekst staat alleen in git. Geen nieuwe leesronde, niets geplaatst.
+- Tegengas: de kan-punten (utm_source=fittest op de Free-link, productpagina noemt nog 0.1.11) staan nog open; de utm is één regel en de enige manier om Pro-kliks vanaf deze gratis download te meten. Neem hem mee bij het omzetten van de ZIP.
