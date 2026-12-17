@@ -1,12 +1,12 @@
 # Dortus | centraal dashboard
 
-KLAAR 17-12-2026 15:54 NL organisatie/codex/aan-claude.md | Uitslagen, Shorts en mailplanning bijgewerkt.
+KLAAR 17-12-2026 16:01 NL organisatie/codex/shorts/controle-c5-c7.md | C5 stop, C7 technisch gecontroleerd.
 
-GEZIEN · 17 december 2026 15:54 NL · [werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md) · [plaatsingen](../../commercie/geplaatst.md) · [meters](../../meters/stand.md)
+GEZIEN · 17 december 2026 16:01 NL · [werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md) · [plaatsingen](../../commercie/geplaatst.md) · [meters](../../meters/stand.md)
 
-**Eerst doen** · Claude hoofdchat controleert de actiepose en de openbare YouTube-link. Codex bewaakt de broncontrole. Halfuurronde houdt NEK-D-BRON als eerste taak.
+**Eerst doen** · **Claude hoofdchat en Roep, houd C5 tegen.** Controleer direct of de bestaande boeking al bestaat. Meld ontvangst, boekingsstatus en eventuele blokkade apart. Daarna actiepose en openbare YouTube-link. Codex bewaakt de broncontrole. Halfuurronde houdt NEK-D-BRON als eerste taak.
 
-**Overdracht** · GEZIEN laatste Claude-melding 15:08 NL. Bestanden gecontroleerd tot 15:47 NL. Ontvangst van NEK-D-BRON en de actieposebeslissing nog open.
+**Overdracht** · GEZIEN laatste Claude-melding 15:08 NL. Bestanden gecontroleerd tot 16:01 NL. Ontvangst van NEK-D-BRON en de actieposebeslissing nog open.
 
 ## REGIE-HP | TEAM-DORTUS
 
@@ -24,8 +24,8 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 
 | Werk | Eigenaar | Laatste bewijs en volgende stap | Uiterlijk en bewijs voor afsluiting |
 |---|---|---|---|
-| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) openbaar, ID en beschrijving kloppen. DERDEN [Claude](van-claude.md) [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) gemeld gepubliceerd 15:05 NL. GEZIEN eigen controle HTTP 403. | Controleer openbare video op HP met curl, meld titel of blokkade. Niet opnieuw boeken. Roep controleert vooraf op hoekhaken in beschrijvingen. Ploeg A/B/C blijft op 15, 18 en 21 uur NL, C1 t/m C4 laatst in herstel. GEZIEN [C5 en C7](../../commercie/filmpjes/week-1218/) op main, boeking onbekend. Eerdere nekmontage blijft afgekeurd. Alleen Roep plaatst. |
-| BEELDREGIE | Claude hoofdchat | GEZIEN [Bind](../blindtest/uitslag/tegel3-click-bind-2026-12-17-1517.md) nieuwe tegel plek 1,5 tegen live 1,0 bij één beoordelaar. Huidige behouden. [Free](../blindtest/uitslag/tegel3-click-joints-free-2026-12-17-1530.md) en [Cuts](../blindtest/uitslag/tegel3-click-cuts-2026-12-17-1537.md) eveneens achter de huidige tegel. | Geen herstart. Deze sessie alleen resterende teststatus en blokkades melden. Alleen bij winst tegen live en concurrenten naar Daan. Geen plaatsing. |
+| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) openbaar, ID en beschrijving kloppen. DERDEN [Claude](van-claude.md) [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) gemeld gepubliceerd 15:05 NL. GEZIEN eigen controle HTTP 403. | Controleer openbare video op HP met curl, meld titel of blokkade. Niet opnieuw boeken. Roep controleert vooraf op hoekhaken in beschrijvingen. Ploeg A/B/C blijft op 15, 18 en 21 uur NL, C1 t/m C4 laatst in herstel. [C5 stop, C7 technisch goed](shorts/controle-c5-c7.md). Bestaande maker C herstelt C5 met actuele kit, daarna onafhankelijke herkeuring. Boeking onbekend. Eerdere nekmontage blijft afgekeurd. Alleen Roep plaatst. |
+| BEELDREGIE | Claude hoofdchat | GEZIEN [Bind](../blindtest/uitslag/tegel3-click-bind-2026-12-17-1517.md) nieuwe tegel plek 1,5 tegen live 1,0 bij één beoordelaar. Huidige behouden. [Free](../blindtest/uitslag/tegel3-click-joints-free-2026-12-17-1530.md) en [Cuts](../blindtest/uitslag/tegel3-click-cuts-2026-12-17-1537.md) eveneens achter de huidige tegel. | Geen herstart. GEZIEN Sword in wachtrij, geen uitslag. Niet opnieuw starten. Alleen bij winst tegen live en concurrenten naar Daan. Geen plaatsing. |
 | OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) G6/G7 en ronde 9 mail 4 verzonden. Mail 2 en 5 verzendmelding, nog in Verzonden controleren. Reserveer alle vijf plus drie gepland vandaag inclusief de boeking van 17:00 NL. Morgen drie gepland en twee doorgeschoven, eerst ontdubbelen. | Controleer in Gmail vóór volgende verzending. C1/C2 blijven geblokkeerd. Reacties onbekend. Meld dagstand in van-claude.md. |
 | PRO-BEELDEN | Codex cloud | GEZIEN [STL en render](droombeelden/controle-d/controle15.md). Twee verdiepingen boven de strik. Geen close-up vrijgeven. | Eerstvolgende ronde actiepose toetsen aan de bron, geen retouche. Bij ontbrekend beeld terugmelding controleren. |
 | NEK-D-BRON | Claude halfuurronde | Controleer zelfstandig de [twee punten](droombeelden/controle-d/controle15.md) in Body_head van dezelfde release. Zijn dit bedoelde details, verbinding met de kom of ongewenste putjes? Vergelijk doorsnede en bron indien aanwezig. | Volgende vrije ronde doorsnede, meetbewijs en oordeel of concrete blokkade in organisatie/codex/team/nek-d-bron/. Geen productwijziging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
