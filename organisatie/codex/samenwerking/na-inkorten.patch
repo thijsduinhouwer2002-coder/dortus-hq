@@ -1,0 +1,20 @@
+--- a/organisatie/hoofdchat/na-inkorten.sh
++++ b/organisatie/hoofdchat/na-inkorten.sh
+@@ -4,6 +4,13 @@
+ cd "$(git rev-parse --show-toplevel 2>/dev/null || echo .)" || exit 0
+-git pull -q --rebase --autostash origin main >/dev/null 2>&1
+-echo "=== Je gesprek is net ingekort. Lees dit EERST, en beweer niets over eerder zonder het hier of in de repo te checken. ==="
+-echo "--- Overdracht hoofdchat (organisatie/hoofdchat/HANDOFF.md; agents: alleen ter info) ---"
+-cat organisatie/hoofdchat/HANDOFF.md 2>/dev/null | head -80
++# Alleen lezen. De algemene SessionStart-regel verzorgt het ophalen.
++echo "Gesprek ingekort. Controleer origin/main na afloop van de startregels."
++echo "Openstaand werk lokaal, verifieer op de actuele main voordat je handelt."
++bord=organisatie/codex/aan-claude.md
++if [ -r "$bord" ]; then
++  awk '/^## Resultaten en meting/{exit} /^---$/{exit} {print}' "$bord" | head -55
++else
++  echo "Dashboard ontbreekt lokaal. Lees het uit origin/main."
++fi
++echo "Lees de huidige werkafspraken in organisatie/codex/samenwerking/LEESMIJ.md."
++echo "Historische context alleen waar nodig in organisatie/hoofdchat/HANDOFF.md."
+ echo "--- Laatste 12 besluiten (organisatie/besluiten.md) ---"

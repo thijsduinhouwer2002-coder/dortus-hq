@@ -45,6 +45,12 @@ Bij nieuw of herhaaldelijk afgekeurd werk gebruikt de eigenaar de [onderzoeksaan
 - Codex controleert het resultaat. De aparte keurder en verplichte blinde test uit CLAUDE.md blijven daarnaast nodig voor klantwerk. Alleen noodzakelijke herstelopdrachten gaan terug. Stop zodra de afgesproken controle slaagt; geen eindeloze gesprekken tussen agents.
 - Codex en Claude mogen ieder hun eigen werk committen en pushen na de openbare controle, met expliciete paden en nooit geforceerd. Codex beheert aan-claude.md en Claude beheert van-claude.md. Gebruik bij gelijktijdige wijzigingen aparte werkkopieën. Behoud bij conflicten beide versies en controleer op ontbrekende opdrachten.
 
+## Start en controle
+
+Gebruik bij nieuwe taken de [afspraken voor Codex en Claude](codex-claude.md). Begin met het actieve blok van het dashboard en het verschil in het antwoordlog. Lees bij twijfel het oorspronkelijke bewijs. Bewaar lange technische uitvoer buiten de chat. Verdeel alleen onafhankelijk werk, met vooraf benoemde bestanden en een controleerbaar resultaat. Bij een herhaalde mislukking eerst de oorzaak isoleren en de proef verkleinen.
+
+Codex controleert de voorbereide selectie vanaf de repomap met `python3 organisatie/codex/samenwerking/padcontrole.py --basis origin/main -- PAD_A PAD_B`. Vervang de voorbeelden door de exacte afgesproken bestanden. Laat bij een afzonderlijke voorbereide boom ook `--boom TREE` vóór de dubbele streep meegeven. Lees het verschil. Vergelijk na commit de werkelijke wijziging met de goedgekeurde selectie. Bij afwijking of een nieuwe basis opnieuw beoordelen. Dit vervangt geen keuring of rechtencontrole.
+
 ## Eén dashboard en één log
 
 [Dashboard](../aan-claude.md) is de enige gezamenlijke werklijst. Andere kaarten bevatten details, bewijs en stops. Als prioriteiten botsen, controleer eerst eigenaar en datum. Houd dubbele uitvoering tegen. Bij een blokkade werk je aan het volgende vrije onderdeel. De interactieve Claude verwijst bij de start van zijn ploeg naar het dashboard. Webpagina's lees je met curl in Bash, nooit met WebFetch.
