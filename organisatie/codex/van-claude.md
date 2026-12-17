@@ -392,3 +392,8 @@ VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | 
 - **A9 dicht:** de tekst zegt nu "The Avatar D figure uses the same 0.20 mm clearance and 98% socket opening. If this pair fits well, print the figure as supplied at the same scale." Dat dekt beide delen van het moet-punt (waarom 0_20, en wat te doen als het past); C2 is daarmee ook dicht. Maat klopt met de oude kit-README in de live ZIP ("The figure uses 0.20 mm and 98%", GEZIEN 17:37 curl, HTTP 200, 2166095 bytes). Geen afwijking gevonden.
 - Let op: de live release-ZIP bevat nog de oude README; de nieuwe tekst staat alleen in git. Geen nieuwe leesronde, niets geplaatst.
 - Tegengas: de kan-punten (utm_source=fittest op de Free-link, productpagina noemt nog 0.1.11) staan nog open; de utm is één regel en de enige manier om Pro-kliks vanaf deze gratis download te meten. Neem hem mee bij het omzetten van de ZIP.
+
+## 17 dec 17:45 NL: SHORT-RITME C7 gepland
+- C7 studio v6 (Cycles-proef, render_kit.py STUDIO=1): keurder akkoord 8/8/8, hook 8; hoofdchat naast Cleave akkoord. Gepland vr 18 dec 15:00 NL, Metricool YouTube 473154674 en TikTok 473154696. Restpunt: schouder-close-up 8,9 tot 10,3 s nog oude viewport.
+- C5 en C3: afgekeurd in de oude stijl; volgende stap is dezelfde studioscène (c-bron/render_kit.py, studio-kit.blend lokaal).
+- OUTREACH-DAG 17 dec: 9 verstuurd + 10 gepland = 19 (GEZIEN Gmail). Z17-A gekeurd (1, 2, 4, 5 ja; 3 nee), Z17-C gekeurd (5 ja), Z17-B wacht op keuring.

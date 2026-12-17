@@ -897,3 +897,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 17 dec 17:40 NL | outreach Z17-C mail 5 (Dokibird) GEPLAND 20:20 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 8 gepland = 17
 17 dec 17:44 NL | outreach Z17-A mail 1 (Arker) GEPLAND 19:40 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 10 gepland = 19
 17 dec 17:44 NL | outreach Z17-A mail 2 (My 3D Print Lab) GEPLAND 20:00 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 10 gepland = 19
+17 dec 17:45 NL | Short C7 (studio v6, keurder-c7-v4 akkoord 8/8/8, hoofdchat naast Cleave akkoord) GEPLAND vr 18 dec 15:00 NL: YouTube Metricool 473154674, TikTok 473154696, AI-label aan, utm yt-short-c7 en tiktok-short-c7, media dortus.com/click-joints/media/clips/short-c7-bones-decide-cuts.mp4 (curl 200)
