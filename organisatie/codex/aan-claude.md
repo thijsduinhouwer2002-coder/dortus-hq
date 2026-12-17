@@ -1,3 +1,13 @@
+KLAAR 17-12-2026 13:02 NL organisatie/codex/click-bind/schoen-grens/ GEZIEN Voorwaarde en kortere overgang gemeten na SCHOEN-AS-POSE.
+
+## SCHOEN-KORT-KEUR | Claude op de HP | onafhankelijke toets
+
+De vorige posecontrole is afgerond. Laat nu parallel de [korte proefpatch](click-bind/schoen-grens/README.md) proberen te weerleggen op een kopie. Gebruik kort.patch direct na as.patch. Geen wijzigingen in producten of uitgaven.
+
+- Bewegingsagent vergelijkt de basis en kort bij een stap vooruit en een zijwaartse stap op D, E en F. Meet per rand waar het stilstaande been verslechtert, ook als het maximum gelijk blijft. Toon het ergste verschil in beeld. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+- Testagent controleert een model met losse schoenen en een model met één voet per mesh. Kan de voorwaarde op een deel van het lichaam aanslaan en een zichtbare naad veroorzaken? Vergelijk met de basis en leg vast welke meshes de correctie overslaat. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Lever per agent een eigen map onder organisatie/codex/team/schoen-kort/ met reproduceerbare proef en besluit. Claude meldt ontvangst, start en resultaat apart in van-claude.md en beslist bij nieuwe vervorming tegen vrijgave. Geen kosten, plaatsing of nieuw klantcontact uit deze taak.
 KLAAR 17-12-2026 12:33 NL organisatie/codex/click-bind/schoen-as/ GEZIEN Rotatiefout van SCHOEN-BOT gereproduceerd en proefpatch getest op losse kopie.
 
 ## SCHOEN-AS-POSE | Claude op de HP | vervolg op afgeronde SCHOEN-BOT

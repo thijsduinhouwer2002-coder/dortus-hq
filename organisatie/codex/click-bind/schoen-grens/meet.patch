@@ -1,0 +1,78 @@
+--- a/as_pose.py
++++ b/as_pose.py
+@@ -318 +318 @@
+-        render(arm, meshes, pad)
++        pass
+@@ -321,7 +321,17 @@
+-    Wv = {}
+-    for v, map_ in CBMAPPEN.items():
+-        kern = laad_kern(map_)
+-        kp = os.path.join(map_, "click_bind", "kern.py")
+-        uit["kern_sha1"][v] = hashlib.sha1(open(kp, "rb").read()).hexdigest()[:12]
+-        uit.setdefault("kern_bevat", {})[v] = {"schoen_los": "def schoen_los" in open(kp, encoding="utf-8").read(),
+-                                                "dijas": "aslijn" in open(kp, encoding="utf-8").read()}
++    import inspect
++    kern=laad_kern(CBMAPPEN["v1"])
++    functie=kern.schoen_los
++    tekst=inspect.getsource(functie)
++    rust(arm)
++    strip(meshes)
++    kern.schoen_los=lambda o,W,a,b: W
++    kern.bind(meshes,arm)
++    basis=[lees(o,botten) for o in meshes]
++    for label,fractie in [('basis',None),('poort',0.5),('knie',0.0),('kuit',-0.25),('kort',0.15)]:
++        ns=vars(kern).copy()
++        if fractie is not None:
++            code=tekst.replace('zk + 0.5 * (zd - zk)',f'zk + {max(fractie,0)} * (zd - zk)').replace('max(z1 - zk, 1e-6)',f'{0.5 if fractie==0.5 else 0.25} * (zd - zk)')
++            if fractie<0:
++                code=code.replace('zk + 0 * (zd - zk)','zk - 0.25 * (zd - zk)')
++            code=code.replace('/ 0.25 * (zd - zk)','/ (0.25 * (zd - zk))').replace('/ 0.5 * (zd - zk)','/ (0.5 * (zd - zk))')
++            exec(code,ns)
+@@ -329,41 +339,6 @@
+-        strip(meshes)
+-        t = time.time()
+-        r = kern.bind(meshes, arm)
+-        uit["bind"][v] = {"sec": round(time.time() - t, 1), **{x: r.get(x) for x in ("lege_punten", "versie")}}
+-        Wv[v] = [lees(o, botten) for o in meshes]
+-        for k in "rl":
+-            pose(arm, B, k)
+-            P = punten(meshes)
+-            uit["kanten"][k][v] = meet(R, P, Peig[k], E, SETS[k], hoogte)
+-            sp = np.concatenate([p[s | e] for p, s, e in zip(Peig[k], SETS[k]["schoen"], SETS[k]["enkel"])])
+-            camera(sp, B[k]["voor"], k)
+-            pad = os.path.join(UIT, f"_{NAAM}-{k}-{v}.png")
+-            render(arm, meshes, pad)
+-            tegels[k].append(pad)
+-            print("CB_AS", NAAM, k, v, json.dumps(uit["kanten"][k][v]), flush=True)
+-
+-    def verschil(a, b):
+-        halve = np.concatenate([np.abs(x - y).sum(axis=1) / 2 for x, y in zip(a, b)])
+-        maxabs = np.concatenate([np.abs(x - y).max(axis=1) for x, y in zip(a, b)])
+-        return halve, maxabs
+-
+-    halve, maxabs = verschil(Wv["v3"], Wv["v2"])
+-    sch = {k: np.concatenate(SETS[k]["schoen"]) for k in "rl"}
+-    enk = {k: np.concatenate(SETS[k]["enkel"]) for k in "rl"}
+-    uit["v3_tegen_v2"] = {
+-        "punten_totaal": int(len(halve)),
+-        "punten_halve_som_>1%": int((halve > 0.01).sum()),
+-        "punten_max_bot_>1%": int((maxabs > 0.01).sum()),
+-        "max_halve_som": round(float(halve.max()), 4),
+-        "in_schoen_r_l": [int(((halve > 0.01) & sch[k]).sum()) for k in "rl"],
+-        "in_enkel_r_l": [int(((halve > 0.01) & enk[k]).sum()) for k in "rl"],
+-    }
+-    h2, _ = verschil(Wv["v2"], Wv["v1"])
+-    uit["v2_tegen_v1_punten_>1%"] = int((h2 > 0.01).sum())
+-    plak([tegels["r"], tegels["l"]], os.path.join(UIT, f"{NAAM}-vergelijk.png"))
+-    uit["sec_totaal"] = round(time.time() - t0, 1)
+-    with open(os.path.join(UIT, f"{NAAM}.json"), "w", encoding="utf-8") as fh:
+-        json.dump(uit, fh, indent=1, default=str)
+-    print("CB_AS klaar", NAAM, json.dumps(uit["v3_tegen_v2"]), flush=True)
+-
+-
++        for obj,w in zip(meshes,basis):
++            schrijf(obj,botten,w if fractie is None else ns['schoen_los'](obj,w,arm,botten))
++        for k in 'rl':
++            pose(arm,B,k)
++            result=meet(R,punten(meshes),Peig[k],E,SETS[k],hoogte)
++            print('REK',NAAM,k,label,*[result[n]['rek_max'] for n in ['schoen','enkel','grens','been_r','been_l','alles']],flush=True)

@@ -1,0 +1,11 @@
+--- a/kern.py
++++ b/kern.py
+@@ -198 +198 @@
+-    if not voeten:
++    if not wortel or len(voeten) != 2:
+@@ -199,0 +200,5 @@
++    # Alleen een mesh met aan beide voeten aantoonbare wortelinvloed.
++    for voet, _ in voeten:
++        schoen = W[:, voet].sum(axis=1) >= VOET_DREMPEL
++        if not schoen.any() or W[schoen][:, wortel].sum(axis=1).mean() < 0.01:
++            return W

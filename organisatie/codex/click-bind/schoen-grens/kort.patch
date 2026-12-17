@@ -1,0 +1,19 @@
+--- a/kern.py
++++ b/kern.py
+@@ -198 +198 @@
+-    if not voeten:
++    if not wortel or len(voeten) != 2:
+@@ -199,0 +200,5 @@
++    # Alleen een mesh met aan beide voeten aantoonbare wortelinvloed.
++    for voet, _ in voeten:
++        schoen = W[:, voet].sum(axis=1) >= VOET_DREMPEL
++        if not schoen.any() or W[schoen][:, wortel].sum(axis=1).mean() < 0.01:
++            return W
+@@ -205,0 +211,2 @@
++        if zd - zk <= 1e-6:
++            return W
+@@ -207,2 +214,2 @@
+-        z1 = zk + 0.5 * (zd - zk)
+-        f = np.clip((z1 - z) / max(z1 - zk, 1e-6), 0.0, 1.0)
++        z1 = zk + 0.15 * (zd - zk)
++        f = np.clip((z1 - z) / (0.25 * (zd - zk)), 0.0, 1.0)
