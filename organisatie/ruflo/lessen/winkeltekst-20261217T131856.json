@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-winkeltekst-20261217T131856",
+   "namespace": "dortus",
+   "value": "Elleboog-claim: zet 'about' voor het onzekere getal (0 to about 130), niet voor de 0; grep de site op alle taalvarianten van een claim (0 to 135, 0° to 135, 〜135), gidsen herhalen winkelzinnen",
+   "tags": [
+    "winkeltekst"
+   ],
+   "createdAt": 1797513536762,
+   "updatedAt": 1797513536762
+  }
+ ]
+}

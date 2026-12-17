@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261217T131610",
+   "namespace": "dortus",
+   "value": "Bij een bereik met 'about' het woord voor het onzekere getal zetten (0 tot about 130), niet voor de 0; grep op de bron vindt alle claims sneller dan curl per pagina",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797513370343,
+   "updatedAt": 1797513370343
+  }
+ ]
+}
