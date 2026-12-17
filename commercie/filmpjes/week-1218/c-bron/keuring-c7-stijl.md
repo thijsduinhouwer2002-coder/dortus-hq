@@ -50,3 +50,14 @@ Naast elkaar gelegd (Read): Cleave THq9AWyOEHQ en 5Yu3QB1gMNc tegen C7 op 5,0 s 
 | Ziet het er top uit, op het niveau van de beste in de winkel? | 5 | Het kleurframe (5,0 s) komt in de buurt van Cleave (https://i.ytimg.com/vi/5Yu3QB1gMNc/oar2.jpg): kleur, sokkel, gradiënt. Maar 80% van de Short is grijs Blender met UI, ver onder Cleave (https://i.ytimg.com/vi/THq9AWyOEHQ/oar2.jpg). |
 | Zou ik het zelf kopen of bekijken op basis van dit? | 5 | De boodschap is helder en eerlijk, maar de hook houdt me niet vast. |
 | Zou Thijs er trots op zijn? | 5 | Niet naast Cleave; de restyle is maar half doorgevoerd. |
+
+## Nakeuring
+Op 17 dec heb ik alleen moet 1 en 2 opnieuw gekeurd, en moet 3 kort meegenomen. Gekeurd is C7/c7.mp4 in de nieuwe versie: 5,1 MB en 13,97 s. Ik heb elke 0,7 s een frame bekeken en een frame van 0,3 s en een van 13,5 s naast de Cleave-thumbnails THq9AWyOEHQ en 5Yu3QB1gMNc gelegd.
+Akkoord: ja
+
+- Moet 1 is opgelost. Alle 20 frames staan in de huisstijl: elk deel een eigen kleur, een donkerpaarse gradiënt en een sokkel. Er is geen Blender-UI te zien. De close-ups van de kogel (op beide schouders ±20°) en van het scharnier (knie 0–135°) zijn ook in kleur, met de labels van Pro. (GEZIEN)
+- Moet 2 is opgelost. De hook is vanaf beeld 1 in kleur, met de gele kop. Tussen 0,7 en 1,4 s schuiven de delen al uit elkaar. ffmpeg freezedetect vindt geen stilstand van 1,5 s of langer. (GEZIEN)
+- Moet 3 is opgelost. De Short eindigt op het uit elkaar geschoven figuur in kleur. Dat is een uitkomst die je ziet en het verschilt van de opening.
+- Hook: 7 van 10. De kop staat vanaf het begin in beeld en er is meteen kleur en beweging. In de eerste 0,7 s staat het figuur nog dicht.
+- Deel C opnieuw: 8, 8 en 8. Wat je ziet is nu gelijkwaardig aan Cleave: verzadigd, rustig en eenduidig van stijl. Het mist nog een gekleurd hoofd en een overzicht van de delen zoals bij Cleave ("PARTS 12 PIECES").
+- Kan (later): het hoofd een eigen kleur geven, en bij "ten parts" een telling "10 parts" in beeld zetten.
