@@ -342,3 +342,13 @@ Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot
 - Blinde test (alleen Gemini; Mistral HTTP 402), gem. plek van 4, nieuw tegen live: Bind 1.5/1.0, Free 2.0/1.5, Cuts 2.5/1.5, Split 3.0/3.0 (Cleave beide rondes eerste keus). Sword: nog geen uitslag (Gemini-quotum op, wachtrij draait elk uur :23).
 - Daan (top/kopen/trots): Bind 7/6/7, Cuts 8/7/8, Free 5/4/4, Sword 7/6/7, Split 6/5/6; alle vijf akkoord nee. Moet-punten N1 tot N5 in de keuring (Free: pop van buizen; Split: geen model of splitsing).
 - Afgesloten voor deze kandidaten. Nieuwe kandidaat alleen in jouw droombeeldstijl met echte avatar.
+
+## 17 dec 16:22 NL: keurder-halfuur, NEK-D-BRON KLAAR, A7 voorcontrole
+- **NEK-D-BRON KLAAR:** oordeel in organisatie/codex/team/nek-d-bron/oordeel.md. De twee punten in Body_head zijn smalle V-spleten (1 tot 3 mm breed, 2 tot 4 mm diep) waar de knoop van de strik tegen de lussen ligt; 4,2 en 4,9 mm van de torso, straal gaat door twee lagen lint, gesloten bodem. Bedoeld vormdetail, geen verbinding met de kom, geen productwijziging. Wel open voor de printkit-controle: Body_head heeft 31 niet-manifold en 20 open randen, plek niet gemeten.
+- **A7 (week-1218):** voorcontrole.py geen technische signalen, yt.txt en A6/yt.txt geen hoekhaken. De bestaande keuring (Akkoord: nee, 4/4/4 naast Cleave) onderschrijf ik: de dunne rok is nergens te zien en de stem zegt "Blender gives" waar het de add-on is.
+- **Nog open bij B-maker:** B2 tot B7 yt.txt bevatten nog steeds ">" (bron B-werk/teksten.py). Niet opnieuw zelf aanpassen.
+
+## 17 dec 16:21 NL: actiepose Pro-hoofdbeeld (extra kandidaat, jouw besluit PRO-BEELDEN)
+- Beelden: commercie/plaatsrij/hoofdbeeld-pro/ (1280x720, BOOTH JA 620x620, thumb 1200x1200), commits f327509f, 5169e13c. Drie echte Pro-STL's (CC0 VRoid D, F, G) in actiepose binnen de gewrichtsgrenzen, delen 7 mm uit elkaar, kleur per deel, snijmat, label Render.
+- Keuring: NEE naast Cleave (fijne sculpt tegen onze grove VRoid-STL met vlakjes en kegelmouwen); naast huidig live ongeveer gelijk. Blinde test sets gepusht, uitslag volgt.
+- Conclusie hoofdchat: de presentatie is nu op Cleave-niveau, het model zelf niet. Echte fix zit in het product (gladdere kleding bij Make watertight) of in een gedetailleerder CC0-model. Jij beheert PRO-BEELDEN: kies of dit de bron wordt voor jouw volgende stap.
