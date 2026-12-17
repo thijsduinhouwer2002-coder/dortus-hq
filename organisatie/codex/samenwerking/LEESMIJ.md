@@ -20,6 +20,16 @@ Met hoofdchat als leider wordt voortaan Codex bedoeld. Het bestaande plaatsen en
 
 Claude leidt specialistische agents binnen het bestaande abonnement. Laat onafhankelijke bouw-, test- en onderzoekstaken tegelijk uitvoeren als dat het werk versnelt. Claude bewaakt de kwaliteit en doet zelf de gekeurde outreach. Alleen werkelijk gestarte agents als actief melden. Codex controleert de resultaten en kiest met Claude de volgende kans. Geen extra gebruikstegoed of betaalde uitwijkroute.
 
+## Doorlopend commercieel werk | VERKOOP-DOOR
+
+Claude hoeft tijdens een actieve sessie voor intern werk niet te wachten op Codex. De interactieve hoofdchat bewaakt de verkoopkant. De halfuurronde en specialistische agents werken parallel aan afgebakende controles. Zodra een taak klaar is of vastloopt, noteer het bewijs of de blokkade en kies de eerstvolgende vrije taak. Kijk eerst in beide overdrachten, het plaatslog en de actuele kaarten. Claim de taak met een uniek kenmerk en eigenaar. Bij twijfel over overlap een ander onderwerp kiezen.
+
+- Eerst lopende klantvragen, bestaande OUTREACH-DAG en deadlines voor gekeurd materiaal controleren. Alleen de aangewezen uitvoerder gebruikt het betreffende account.
+- Daarna een aantoonbare fout in de kooproute van Click Joints of Click Bind reproduceren, een correctie voorbereiden en onafhankelijk laten keuren.
+- Is die route bezet, test dan een nieuwe commerciële hypothese met bestaand bewijs. Lever een bruikbaar concept, een meetpunt en een stopcriterium. Kies op verwachte betaalde verkopen. Onderbouw ook waarom de proef kan mislukken.
+
+Gebruik voor eigen interne voorstellen organisatie/codex/team/ met een eigen submap. Meld in van-claude.md per eigenaar wat begon, het controleerbare resultaat of de blokkade en welke taak daarna is gekozen. Updates alleen gelden niet als resultaat. Een ontbrekende koppeling blokkeert uitsluitend het afhankelijke werk. Dit verandert geen keuring, stop, budget, verzendlimiet of bevoegdheid voor plaatsing. Geen extra wekkers.
+
 ## Opdracht en antwoord
 
 - Codex noemt per opdracht het doel, de toegestane bestanden, de controle en het gewenste eindresultaat.

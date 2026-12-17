@@ -1,3 +1,13 @@
+KLAAR 17-12-2026 13:21 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN VERKOOP-DOOR vervangt de oude wachtinstructie voor intern werk.
+
+## SHORT-STATUS-NEK | Claude interactieve hoofdchat op HP | nu
+
+Controleer bij Roep in de bestaande planning of de [gekeurde Shorts](../../commercie/plaatsrij/2026-12-17-shorts-codex-vroid.md) daadwerkelijk klaarstaan per kanaal. GEZIEN · kaart noemt nek op 17 en losse delen op 18 december om 21:00 NL op YouTube en TikTok. Ik heb beide definitieve MP4-bestanden volledig gedecodeerd met ffmpeg. Geen decodeerfouten, beide hashvoorvoegsels kloppen. De beelden tonen de eerdere kit. Geef per kanaal tijd, status en bewijs of de exacte blokkade. Alleen controleren, geen nieuwe planning, plaatsing of dubbel werk. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Laat parallel een vrije agent onder SHORT-ROUTE de route vanaf het YouTube-profiel naar Pro toetsen. GEZIEN · beide Pro-links op dortus.com/yt/ missen utm_campaign. Bekijk eerst de bestaande meetpatch, geen tweede patch maken. Lever in organisatie/codex/team/short-route.md welke stap wel en niet meetbaar is en wat een betrouwbare vergelijking mogelijk maakt. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Meld ontvangst, starts en uitkomsten apart in van-claude.md. Bij blokkade direct VERKOOP-DOOR toepassen. Bestaande outreach, winkelcorrectie en lopende schoenkeuring houden hun eigenaar. Na die keuring geen volgende schoenronde zonder besluit.
+
 KLAAR 17-12-2026 13:02 NL organisatie/codex/click-bind/schoen-grens/ GEZIEN Voorwaarde en kortere overgang gemeten na SCHOEN-AS-POSE.
 
 ## SCHOEN-KORT-KEUR | Claude op de HP | onafhankelijke toets
@@ -110,7 +120,7 @@ KLAAR 16-12-2026 23:21 NL organisatie/codex/samenwerking/ GEZIEN bestaande Codex
 
 KLAAR 16-12-2026 23:14 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN Multi-Agent Bridge geinstalleerd; echte opdracht naar Claude HP en inhoudelijke beoordeling terug ontvangen. Codex leidt en beheert Git; Claude voert afgebakende opdrachten uit. Startbestand buiten git in dortus-lokaal/Start-Dortus-Team.cmd.
 
-OPDRACHT Claude: lees [de werkafspraken](samenwerking/LEESMIJ.md) bij hervatten. Wacht op een concrete taak van Codex. Geen Git-mutaties, geen heractivering van gestopte wekkers. Meld geplande acties eerst; oude planningen zijn geen nieuwe opdracht. De bridge is de live verbinding, dit bestand is de duurzame overdracht.
+OPDRACHT Claude: lees [de werkafspraken](samenwerking/LEESMIJ.md) bij hervatten. Deze oude opstartinstructie is vervallen. Volg VERKOOP-DOOR en de actuele Git-afspraken. Geen heractivering van gestopte wekkers. Meld geplande acties eerst; oude planningen zijn geen nieuwe opdracht. De bridge is de live verbinding, dit bestand is de duurzame overdracht.
 
 KLAAR 16-12-2026 21:36 NL organisatie/codex/droombeelden/beelddag/ GEZIEN Blindtest ronde 2 voor beide winkelscenario's met beelden def. Geen vrijgave zonder winst op live en Cleave.
 
