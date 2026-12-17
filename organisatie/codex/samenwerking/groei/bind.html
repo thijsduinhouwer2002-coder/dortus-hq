@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bone Heat Weighting failed in Blender? Check your rig | Dortus</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f1;margin:0;color:#142e31;font:17px/1.5 system-ui}main{max-width:980px;margin:auto;padding:4vw}header{font-weight:750;letter-spacing:.1em;color:#09675e;font-size:14px}h1{font-size:clamp(34px,5.3vw,60px);letter-spacing:-.05em;line-height:1.04;margin:.48em 0}blockquote{margin:0;padding:12px 16px;border-left:4px solid #009982;background:#e2eee9;font:15px/1.45 monospace}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}article,aside{padding:clamp(16px,3vw,30px);border-radius:16px;background:white}aside{background:#133a3c;color:white}h2{font-size:24px;line-height:1.2;margin:0 0 16px}label{display:block;font-weight:650}select{display:block;width:100%;margin:7px 0 18px;font:inherit;color:inherit;padding:10px 6px;border:1px solid #8dacaa;border-radius:6px;background:#fff}small{color:#abebd7;font-weight:650}a{color:#025f58}aside a{background:#a2f5ce;color:#12383a;padding:11px 16px;border-radius:8px;display:inline-block;font-weight:650} [hidden]{display:none}footer{font-size:15px}p{max-width:72ch}@media(max-width:700px){section{grid-template-columns:1fr}select{font-size:16px}}
+</style>
+<main><header>DORTUS &nbsp; / &nbsp; BLENDER RIGGING</header>
+<h1>Automatic Weights failed.<br>What should I try first?</h1>
+<blockquote>Bone Heat Weighting: failed to find solution for one or more bones</blockquote>
+<p>Save a separate copy before rebinding. New weights can replace work you want to keep. This guide uses your answers only. Your model stays on your computer.</p>
+<section><article><h2>Check your setup</h2>
+<label for="rig">Does a skeleton fit the mesh?</label>
+<select id="rig"><option value="">Choose one</option><option value="no">No, or I’m not sure</option><option value="yes">Yes, the bones line up</option></select>
+<label for="issue">What happened?</label>
+<select id="issue"><option value="">Choose one</option><option value="fail">Binding failed or left empty groups</option><option value="pose">It bends in the wrong place</option><option value="move">I need to transfer animation</option><option value="ok">It already poses well</option></select>
+<label for="mesh">What are you posing?</label>
+<select id="mesh"><option value="">Choose one</option><option value="avatar">A layered avatar or VRoid</option><option value="kit">A rigid KayKit character</option><option value="mix">A character with a Mixamo rig</option><option value="scan">A scanned statue</option><option value="other">Another mesh or kit</option></select>
+<label for="risk">Any of these on the mesh?</label>
+<select id="risk"><option value="">Check before rebinding</option><option value="stop">Shared mesh data or Mirror</option><option value="lock">Locked deform group</option><option value="clear">None of these</option></select></article>
+<aside aria-live="polite"><small>YOUR NEXT STEP</small><h2 id="title">Start with the skeleton</h2>
+<p id="result">In the rest pose, check whether the elbow and knee bones line up with the model.</p>
+<p id="more" hidden>Click Bind uses a temporary surface to calculate weights and transfers them back to your mesh. It replaces deform weights. Check shoulders, knees and shoes after binding. You may still need to paint weights.</p>
+<a id="buy" href="https://duinhouwer8.gumroad.com/l/clickbind" hidden>See Click Bind on Gumroad</a></aside></section>
+<footer><h2 style="margin-top:24px">Try this in Blender first</h2>
+<p>On the copy, select the mesh in Object Mode, then Shift-select the fitted armature last. Use Ctrl+P → With Automatic Weights. If separate objects fail together, test one at a time on fresh copies to isolate the problem. Inspect overlapping internal faces before changing geometry.</p>
+<p>In Pose Mode, raise an arm and bend a knee. Watch the sleeve and shoe, then undo the pose. A mesh can have weights on every vertex and still move badly.</p>
+<noscript>This guide needs JavaScript for custom advice. The manual steps above work without it.</noscript></footer></main>
+<script>
+function advise(r,i,m,s){
+ if(r!=='yes')return ['Start with the skeleton','In the rest pose, check whether the elbow and knee bones line up with the model. Click Bind needs an existing fitted rig. It cannot build one.']
+ if(i==='move')return ['Look for retargeting','Moving an animation between rigs is a different task. Binding assigns weights to a mesh.']
+ if(i==='ok')return ['Keep your current weights','If the poses look right, there is no reason to replace them.']
+ if(i==='pose')return ['Inspect the affected area','Select the bone that pulls the wrong part. Inspect its vertex group in Weight Paint. Fix local influence before replacing weights across the model.']
+ if(i!=='fail')return ['Test a pose','Try the steps below. Did the bind fail, or did the mesh move incorrectly?']
+ if(m==='scan'||m==='other')return ['Try one part at a time','Scanned statues are a poor fit. For other untested meshes, isolate the failing part using the steps below. A working result on another kit does not predict yours.']
+ if(!m||!s)return ['Check the mesh','Look in Object Data Properties for shared mesh data and locked vertex groups. Also check the modifier stack for Mirror.']
+ if(s!=='clear')return ['Pause before rebinding',s==='lock'?'Click Bind refuses locked deform groups. Check why the weights were protected before changing them.':'Click Bind refuses shared meshes and Mirror modifiers. Keep the original file intact. Check linked copies and symmetry before making changes.']
+ return ['An option if the free steps fail',({avatar:'On VRoid AvatarSample_D our arm moved after rebinding, but a deep knee bend still tore the shoe.',kit:'Check the download version first. KayKit support starts with Click Bind 0.2. Older builds can stretch rigid parts.',mix:'Results on Mixamo rigs varied. Small accessories and jacket flaps can still stretch.'})[m],true]
+}
+const el=id=>document.getElementById(id)
+function update(){const [title,copy,show]=advise(...['rig','issue','mesh','risk'].map(k=>el(k).value))
+ el('title').textContent=title
+ el('result').textContent=copy
+ el('buy').hidden=el('more').hidden=!show}
+document.addEventListener('change',update)
+update()
+</script></html>

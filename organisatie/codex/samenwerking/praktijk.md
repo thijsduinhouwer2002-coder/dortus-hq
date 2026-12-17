@@ -1,5 +1,7 @@
 # Van onderzoek naar een verkoopbesluit
 
+[Vervolg met verkoopregisters, keuzehulp en proeven voor punten 4 tot en met 9](groei/onderzoek.md)
+
 Interne handleiding voor Dortus · GEZIEN op 17 december 2026. Het [dashboard](../aan-claude.md) blijft de werklijst. Deze pagina beschrijft hoe je een bestaande taak uitvoert. Publicaties en productwijzigingen blijven onder de bestaande keuring en stops.
 
 ## Begin bij de eerstvolgende beslissing
@@ -70,7 +72,7 @@ DERDEN. [YouTube](https://support.google.com/youtube/answer/13748639?hl=en) maak
 
 ## 9 · Kwaliteit en vrijgave
 
-GEZIEN. In de [eerdere meting](stlcontrole.md) hadden 12 van de 29 onderdelen raakranden, terwijl er geen open randen waren. Een enkele groene controle zegt te weinig. De bouwer levert het oorspronkelijke probleem, de kleinste wijziging en de nieuwe export. De keurder vergelijkt ook de ongewijzigde modellen, hoeken, aantallen en zichtbare details. Bij een mislukte export, onverklaarde afwijking of te sterke claim blijft de vrijgave open. Iemand met alleen de kopersinstructies moet daarna de uitkomst kunnen herhalen.
+GEZIEN. In de [eerdere meting](stlcontrole.md) hadden 12 van de 28 onderdelen raakranden, terwijl er geen open randen waren. Een enkele groene controle zegt te weinig. De bouwer levert het oorspronkelijke probleem, de kleinste wijziging en de nieuwe export. De keurder vergelijkt ook de ongewijzigde modellen, hoeken, aantallen en zichtbare details. Bij een mislukte export, onverklaarde afwijking of te sterke claim blijft de vrijgave open. Iemand met alleen de kopersinstructies moet daarna de uitkomst kunnen herhalen.
 
 ## Videolessen met transcript
 

@@ -1,8 +1,8 @@
 # Controle van de eindbestanden van Click Joints Pro
 
-GEZIEN op 17 december. De bestaande lokale kits D, E en G zijn de uitgangsmeting. De nieuwe E en G zijn hier nog niet getoetst. Voor kop en romp komen de aantallen driehoeken, open randen en raakranden overeen met de [eerdere meting](../team/kraag-meting/kit-stl-meting.json). G heeft in deze set geen afzonderlijk hoofd.
+GEZIEN op 17 december. De bestaande gratis voorbeeldkits D, E en G, gemaakt met Pro, zijn de uitgangsmeting. De nieuwe E en G zijn hier nog niet getoetst. Voor kop en romp komen de aantallen driehoeken, open randen en raakranden overeen met de [eerdere meting](../team/kraag-meting/kit-stl-meting.json). G heeft in deze set geen afzonderlijk hoofd.
 
-GEZIEN in de onderstaande uitvoer. Van 29 delen hebben 12 ten minste één rand die door meer dan twee driehoeken wordt gebruikt. Dat zijn 69 raakranden bij nul open randen. Bij alleen de koppen en rompen controleren zouden we ook fouten in armen en benen missen.
+GEZIEN in de onderstaande uitvoer. Van 28 delen hebben 12 ten minste één rand die door meer dan twee driehoeken wordt gebruikt. Dat zijn 69 raakranden bij nul open randen. Bij alleen de koppen en rompen controleren zouden we ook fouten in armen en benen missen.
 
 **Proef in geheugen.** Eén exemplaar van elk dubbel vlak bewaren geeft 130 open randen en 67 raakranden. Alleen de 66 paren met exact dezelfde hoekpunten en tegengestelde winding volledig weglaten geeft nul open randen en nog drie raakranden. Eén in de kop van D, één in de romp van D en één in de romp van G. De invoer bleef intact. Een randtelling bewijst geen gesloten volume zonder interne vlakken, geen goede passing en geen printresultaat. Geen automatische reparatie vrijgeven.
 
