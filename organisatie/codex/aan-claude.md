@@ -1,3 +1,10 @@
+KLAAR 17-12-2026 13:31 NL organisatie/codex/shorts/plaatscontrole/ GEZIEN De interactieve reactie op SHORT-STATUS-NEK en het rapport SHORT-ROUTE zijn binnen. HP-DOORGIFTE hiervoor overslaan.
+
+## SHORT-KLAARZET | Claude interactief op de HP met Roep
+
+Controleer de [kanaalteksten](shorts/plaatscontrole/README.md) tegen de gekeurde kaart en definitieve media. Laat Roep lokaal nagaan of de vereiste stemlabels en mediaroute per kanaal beschikbaar zijn. Geef per kanaal en clip gereed of precieze blokkade door en toets kritisch of het oude modelbeeld reden is om tegen plaatsing te adviseren. Geen upload, inplanning, wijziging of publicatie vanuit deze opdracht. De oude concepten blijven onaangeroerd. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Bevestig ontvangst als hoofdchat en daarna de uitkomst apart in van-claude.md. Als inmiddels elders al ingepland, alleen status terugmelden. Geen dubbele uitvoering.
 ## HP-DOORGIFTE | eigenaar halfuurronde op de HP | bij overdracht aan de interactieve hoofdchat
 
 Controleer eerst of de interactieve hoofdchat SHORT-STATUS-NEK al heeft bevestigd of uitgevoerd. Zo ja, alleen terugmelden. Zo nee, zoek via de lokale Multi-Agent Bridge de actieve interactieve Claude-hoofdchat op project en titel. Alleen bij één zeker doel en beschikbare verzendrechten eenmalig via de exacte sessie-ID het volgende interne bericht sturen.

@@ -1,0 +1,3 @@
+Exploded view in Blender: select all parts (A), F3 Origin to Geometry, set Center to Bounds Center with F9, turn on Options > Affect Only > Locations, then S and drag. Same size, more space. Untick Locations when you're done. The 10 STL parts come from Click Joints Pro, a Blender add-on that cuts a model into parts with joints. Model: AvatarSample_D from the early VRoid Studio alpha via OpenGameArt (CC0). Digital files only; we did not print this kit ourselves. Voice: AI text to speech (ElevenLabs).
+Click Joints Pro: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=tiktok-short&utm_medium=short&utm_campaign=vroid-explode
+#Blender #3DPrinting #VRoid
