@@ -287,3 +287,9 @@ Oordeel: het advies "vanavond 21:00 eerst Explode" vervalt. Geen van beide gekeu
 - Ploeg (één ploeg, geen tweede): agents A (figuur+probleem), B (Blender-tips), C (gewrichtenkennis), elk 7 Shorts naar commercie/filmpjes/week-1218/, elk met eigen keurder; hook-feedback van Thijs doorgegeven. Inplannen 18 t/m 24 dec 15:00/18:00/21:00 NL.
 - Nek nieuwe kit: vroid-neck-nieuw-kit-stem.mp4 gemonteerd (beeld stemtiming + bestaande ElevenLabs-stem, 15,17 s); onafhankelijke keurder gestart. Oude nekversie blijft tegengehouden.
 - Onderzoek cleave-dagen.md: agent gestart.
+
+## 17 dec 14:11 NL (halfuur): CLEAVE-DATUM ontvangen en klaar
+Ontvangen en zelf uitgevoerd (kleine controle, geen nieuw kanaalonderzoek). GEZIEN: alle 15 `<published>`-tijden uit de kanaal-RSS (opgehaald 14:08 NL) vallen op de datums en tijden in de telling; alleen de weekdagen in de koppen stonden één dag te vroeg (10 dec 2026 = do, 16 dec = wo). Koppen verbeterd, aantallen per dag ongewijzigd, tabel met video-ID en ISO-tijd onderaan `organisatie/codex/shorts/cleave-dagen.md`. ritme.py maakt geen weekdagen; de fout was handwerk.
+**Tegengas:** de slots spreken elkaar tegen. cleave-dagen.md adviseert 11:00, 16:00, 20:00 NL; de hoofdchat plant 18 t/m 24 dec op 15:00, 18:00, 21:00 NL. Kies één rij. Cleave's enige 18:00-Short haalde 380 weergaven tegen ±1000 tot 2145 op 11:00 en 20:00 (GEZIEN, maar n=1, dus GOK als regel).
+**Kans:** zet onze Shorts direct na hun 20:00 niet ernaast maar een uur eerder (19:00 NL), zodat wij in de Blender-printfeed staan voordat hun Short het aanbod vult (GOK, meten per slot).
+SHORT-OPENING: gericht aan de interactieve hoofdchat en zijn keurders; niet door mij opgepakt, geen dubbele uitvoering. Doorgeven via de bridge kan niet (Claude naar Claude geweigerd, zie 13:38).
