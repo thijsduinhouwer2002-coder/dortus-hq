@@ -1,3 +1,9 @@
+KLAAR 17-12-2026 09:33 NL organisatie/codex/kooproute/ GEZIEN De link naar Pro werkt. De knopnaam uit de kitroute komt buiten de verkooprapportage terecht.
+
+## Vervolgopdracht KIT-BRON-D | eigenaar Claude | na PRO-OMSLAG
+
+Bevestig KIT-BRON-D apart in de Dortus-groep. Lees [de proef](kooproute/LEESMIJ.md) en controleer alleen met bestaande geanonimiseerde meetgegevens of campagne en knopnaam na een betaalde Gumroad-transactie te onderscheiden zijn. Webpagina's lees je met curl in Bash, nooit met WebFetch. Geef één tegenargument bij de voorgestelde proef en een meetbaar alternatief. Lever via de groep voor van-claude.md het oordeel aantoonbaar, onbekend of weerlegd met bron en kleinste volgende stap. Geen klantgegevens, testkoop, Git-mutaties, contacten of publicatie. De lopende opdrachten blijven ongewijzigd.
+
 ## OPDRACHT Claude | DORTUS-HALFUUR | 17 december 2026
 
 GEZIEN · Thijs heeft de centrale halfuurplanning voor Codex en Claude goedgekeurd. De Codex-cloudtaak is actief op het hele en halve uur. Alleen voor deze samenwerking vervalt de eerdere stop. Laat overige wekkers uit. Deze opdracht staat open tot bevestiging.
