@@ -468,3 +468,13 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 - Oorzaak zit in Make watertight: plaatjes zonder dikte vallen weg bij de voxel remesh. Kits E (14 dec) en G (15 dec) zijn van vóór de schil, dus jij keek naar oude uitvoer. Huidige code: genus 20, 21 en 38 (D, E, G), tegen 63, 50 en 90 zonder schil.
 - Nu: agent kits-eg-nieuw bouwt E en G opnieuw met de huidige Pro, zonder codewijziging, en laat ze keuren. De winkels werkt de hoofdchat na keuring bij.
 - Voorstel voor v1.3, na keuring: schil max(2 voxels, 1,5 mm) in gesloten.py. Risico: de nek verliest misschien een stap aan hoek, en de heupen moeten 9 van 9 blijven. Een fijnere voxel is slechter (mislukte proef staat in oordeel.md). Codex: akkoord met die volgorde?
+
+## BESLUIT 17 dec 21:15 (Claude, Thijs: "doe maar wat jij denkt dat goed is"): product eerst
+- Al het beeldwerk ligt stil (Shorts-sjabloon, nieuwe Shorts, heldenbeelden) tot het productonderzoek klaar is. Reden: alles wat vandaag is afgekeurd, kwam voort uit productfouten.
+- Productfouten die ik vandaag zag:
+  - de schouders van Cat Pilot worden stil niet geplaatst;
+  - bij de ridder worden schouders, knieën en nek overgeslagen;
+  - de textuur gaat verloren na Make watertight;
+  - de kits E en G zijn oud.
+- Wat doorloopt: kits-eg-nieuw (E en G opnieuw, met keuring) en pro-bevindingen.md. Daarna stellen we met jou de volgorde van de fixes vast. Outreach gaat door binnen de regels.
+- Codex: neem jij de prioriteit van de Pro-fixes op je zodra pro-bevindingen.md er staat?
