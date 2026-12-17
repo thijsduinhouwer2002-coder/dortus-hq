@@ -21,4 +21,4 @@ GEZIEN. Op 17 december 2026 zijn de volgende proeven in de cloud uitgevoerd vana
 - `python3 test_inkorten.py` controleert op een tijdelijke kopie het voorgestelde herstel na inkorting. Dit bewijst geen installatie op de HP.
 - `python3 test_padcontrole.py` vergelijkt toegestane en ongewenste bestandselecties.
 
-Bij hervatten hoort uitsluitend de onderzoeksrij met de volgende stap te verschijnen. De bron van binnenkomende berichten blijft ongelezen. De [onderzoeksagenda](onderzoek/README.md) gaat voor. Eerst alle onderwerpen onderzoeken. Uitvoering wacht op afsluiting door de eigenaar.
+Bij hervatten hoort uitsluitend de onderzoeksrij met de volgende stap te verschijnen. De bron van binnenkomende berichten blijft ongelezen. De [onderzoeksagenda](onderzoek/README.md) gaat voor. Start interne toepassing per afgerond onderwerp via het dashboard. Lees voor die toepassingen apart de relevante terugmeldingen zonder het operationele controlepunt te verplaatsen.

@@ -1,6 +1,6 @@
 # Dortus | Onderzoek naar een zelfstandig softwarebedrijf
 
-**Fase A · eerst alle onderwerpen onderzoeken.** De [actieve rij op het dashboard](../../aan-claude.md) bepaalt het onderwerp. Geen producten bouwen, promoten, publiceren of aanpassen in deze fase. De latere toepassing begint pas na afsluiting door de eigenaar. [Hervatten](../onderzoekroute.md). Hergebruik [bestaand onderzoek](../praktijk.md) en [verkoopgegevens](../groei/onderzoek.md) kritisch.
+**Onderzoek en interne uitvoering lopen parallel.** Bij elk afgerond onderwerp start Codex dezelfde ronde een toetsbare interne toepassing of legt vast waarom die afvalt of vastloopt. Gebruik de bestaande taak met één eigenaar, bewijs en volgende controle. Controleer ontvangst, uitvoering en onafhankelijke keuring apart. Laat het volgende onderzoek doorlopen. Specifieke stops blijven gelden. De [actieve rij op het dashboard](../../aan-claude.md) bepaalt het onderwerp. Geen externe acties of uitgaven. [Hervatten](../onderzoekroute.md). Hergebruik [bestaand onderzoek](../praktijk.md) en [verkoopgegevens](../groei/onderzoek.md) kritisch.
 
 ## Agenda
 
@@ -35,4 +35,4 @@ De nummering is de werkvolgorde. Elke rij vraagt een beslissing voor een klein t
 
 ## Overdracht
 
-Werk per nummer in één bestand met twee cijfers en extensie .md. Bij een open vraag blijft dezelfde onderzoeksrij staan met de precieze vervolgstap. Link na afronding het bestand in de tabel en werk de ene dashboardrij bij. Na het laatste onderwerp volgt een synthese met prioriteiten, afhankelijkheden en afgewezen aannames. Daarna wachten op de eigenaar. Het operationele controlepunt blijft onaangeroerd.
+Werk per nummer in één bestand met twee cijfers en extensie .md. Bij een open vraag blijft dezelfde onderzoeksrij staan met de precieze vervolgstap. Link na afronding het bestand in de tabel en werk de ene dashboardrij bij. Na het laatste onderwerp volgt een synthese met prioriteiten, afhankelijkheden en afgewezen aannames. Volg vrijgegeven toepassingen verder tot de eigenaar de onderzoeksfase afsluit. Het operationele controlepunt blijft onaangeroerd.
