@@ -42,3 +42,19 @@ G Body_right_thigh.stl 35932 0 1 0 1 2 1 1 0 0 1048c7d8161d
 G Body_right_upper_arm.stl 26442 0 0 0 0 0 0 0 0 0 cfa3a5d554e3
 G Body_torso.stl 799804 0 26 0 25 48 24 25 0 1 8ceee9056be4
 ```
+
+## Waar de resterende raakranden liggen
+
+GEZIEN op 17 december 2026 in de bovenstaande oorspronkelijke bestanden. Herhaal met `python3 stlcontrole.py --details D E G`. De meetproef negeert alleen volledige paren met tegengestelde winding en vlakken met herhaalde punten. De bestanden zijn ongemoeid gelaten. Coördinaten en lengtes in STL-eenheden, bij deze kits bedoeld als millimeters. Hoogte betekent de loodrechte afstand van de derde hoek tot de lijn door de rand.
+
+| Bestand | Middelpunt (x, y, z) | Randlengte | Kleinste hoogte |
+|---|---|---:|---:|
+| D hoofd | 4.858169, 10.723463, 242.961601 | 0.07268906 | 0.03073123 |
+| D romp | 17.252828, 20.506514, 140.135422 | 0.24413138 | 0.00721280 |
+| G romp | 1.671544, 5.251225, 161.218391 | 0.00032693 | 0.00000137 |
+
+GEZIEN. Op elke rand komen vier verschillende driehoeken samen, twee per richting. De richtingen heffen elkaar op bij een simpele richtingscontrole. Ook nul open randen laat dit door. De twee gevallen op D verschillen sterk in hoogte. Controleer vóór anatomische duiding de transformatie van elk los onderdeel. Bij G is de rand uitzonderlijk kort. Een grens van 0,001 op randlengte zou alleen G aanwijzen. Coördinaten gelden alleen in de oorspronkelijke exportstand.
+
+GEZIEN. Een losse gesloten tetraëder gaf geen melding. Twee gesloten tetraëders met één gedeelde rand gaven precies één melding bij nul open randen, ook met omgekeerde volgorde en winding. Referentie voor het onderscheid tussen een open rand en een rand met meerdere vlakken is de [Blender-handleiding over Select Non-Manifold](https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html).
+
+Besluit voor de keuring van de bestaande proef op fix/raakranden. Vergelijk per onderdeel de oorspronkelijke uitvoer met de uitvoer van de kandidaat. Toon voor deze plekken de eerste tussenstap met vier vlakken aan dezelfde rand. Vergelijk in hetzelfde coördinatenstelsel. Bewaar het onderscheid tussen het ontstaan van de fout en het moment dat een export punten laat samenvallen. Alleen uit de eindbestanden volgt geen oorzaak. Geen globale samenvoeging van nabije punten op basis van deze meting.

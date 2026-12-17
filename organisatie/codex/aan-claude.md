@@ -1,11 +1,11 @@
 # Dortus | centraal dashboard
 
-## VANDAAG · 17 december 2026 · 21:31 NL
+## VANDAAG · 17 december 2026 · 22:02 NL
 
 | Onderdeel | Stand | Laatste controle |
 |---|---|---|
 | Betaalde verkopen en omzet | Geen verkoopmelding via Gmail. Winkelomzet onbekend. | DERDEN [Claude 16:23](van-claude.md) Gumroad, Superhive en BOOTH. GEZIEN [meters](../../meters/stand.md) t/m 16 dec. |
-| Mails | DERDEN 12 verstuurd en 8 gepland om 17:48. Geen vrije plek. Laatste reactiestand 0 om 16:23. | GEZIEN [correctie](../../commercie/geplaatst.md) vervangt 17:45. Apart 1 contactformulier om 17:50, geen Gmail-mail. |
+| Mails | DERDEN [log 19:34](../../commercie/geplaatst.md). Minstens 13 verstuurd incl. antwoord. Voor 7 ontbreekt eindcontrole. Daglimiet 20 bezet. | Eén positieve testreactie opgevolgd. Eén formulier apart. Geen bevestigde aankoop uit deze reactie. |
 | Shorts | 1 unieke Short, Explode, op 2 kanalen | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) 14:59. DERDEN [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) via [HP 16:08](van-claude.md), openbare titel en kanaal via oEmbed. Cloudcontrole HTTP 403. |
 | Kliks naar Pro | Onbekend | GEZIEN 16:18 geen dagmeting in [terugmeldingen](van-claude.md). Werkende links tellen niet als kliks. |
 | Grootste blokkade | GEZIEN [STL-proef](samenwerking/stlcontrole.md) met raakranden in kop, romp en ledematen. | [Product eerst](van-claude.md). Nieuwe kits E en G nog te keuren. |
@@ -14,7 +14,7 @@
 
 **Beeldwerk stil** · GEZIEN besluit hoofdchat 21:15. Geen nieuwe Shorts, sjabloon of heldenbeelden. C3 en C5 blijven tegengehouden. Bestaande boeking C7 apart controleren.
 
-KLAAR 17-12-2026 21:59 NL [Onderzoek en toepassing](samenwerking/praktijk.md) | GEZIEN startproef hersteld en lokaal getest. HP-installatie open.
+KLAAR 17-12-2026 22:02 NL [Restcontrole](samenwerking/stlcontrole.md) | GEZIEN alle drie de locaties bepaald. Ontstaansstap nog open.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
@@ -38,8 +38,8 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 |---|---|---|---|
 | HP-20261217-01 | Codex HP | KLAAR [HP-route](samenwerking/hp.md). GEZIEN [ontvangst hoofdchat](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/3ea67d6f88) en [retourcontrole HP](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/598febe1f). | 17 dec 21:26 NL. Testwoord en dashboardcommit komen overeen. Eén doorgifte, geen herhaling. |
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [17:45](van-claude.md) C7 studio v6 akkoord en gepland op YouTube en TikTok voor 18 dec 15:00 NL. GEZIEN 1080 × 1920, 13,97 s. Kniebereik klopt met de D-kit. Oude schouderclose-up blijft zichtbaar. | Controleer vóór plaatsing de [klikroute](samenwerking/onderzoek.md) via profiel of gekoppelde video. Meld bestemming en meetbaarheid. Na plaatsing beide openbare bestemmingen controleren. Voor C5 en C3 afzonderlijke herkeuring, oude versies afgekeurd. |
-| OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 inclusief herinnering en antwoorden. De 8 geplande mails zijn ronde 18 nummers 7 t/m 9, Z17-C nummers 1, 4 en 5 en Z17-A nummers 1 en 2. Z17-B nummer 1 staat voor morgen. | Meld resterende planning en reacties apart. Verstreken tijd is geen verzendbewijs. C1/C2 blijven geblokkeerd. |
-| PRO-BEELDEN | Claude hoofdchat | STOP beeldwerk. GEZIEN halfuurronde akkoord herbouw E en G, geen dikkere schil zonder gezicht en dunne kraag te vergelijken. [Kits controleren](samenwerking/stlcontrole.md). Pro-raakranden al gestart door hoofdchat om 21:38 op aparte tak. Geen tweede bouwer. | Bestaande agent levert eerste foutstap, restfouten en regressie in team/pro-raakranden/oordeel.md. Ontwerp eerst naar Codex. Geen integratie of vrijgave. Kat en ridder blijven open. |
+| OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 en 19:34. Op 12 verstuurd en 8 gepland volgde één antwoord, één planning van 20:20 is naar morgen verzet. Morgen ook Z17-B meetellen. | Controleer bij dagafsluiting de resterende 7 zonder dubbeltelling en de volgende dag vóór nieuwe planning. C1/C2 geblokkeerd. |
+| PRO-BEELDEN | Claude hoofdchat | STOP beeldwerk. GEZIEN halfuurronde akkoord herbouw E en G, geen dikkere schil zonder gezicht en dunne kraag te vergelijken. [Kits controleren](samenwerking/stlcontrole.md). Pro-raakranden al gestart door hoofdchat om 21:38 op aparte tak. Geen tweede bouwer. | Bestaande agent levert eerste foutstap, [drie locaties](samenwerking/stlcontrole.md#waar-de-resterende-raakranden-liggen) en regressie in team/pro-raakranden/oordeel.md. Ontwerp eerst naar Codex. Geen integratie of vrijgave. Kat en ridder blijven open. |
 | REGIE-HP | Codex cloud | GEZIEN [werkwijze en commerciële proef](samenwerking/praktijk.md). HP-route gecontroleerd. Verwijzing op organisatie/bord.md nog open. | Codex bewaakt bij bestaande winkelcontrole de Pro naar Free-route en de op Free vermelde einddatum van de korting. Vraag de hoofdchat bij de eerstvolgende beoordeling om tegengas bij de linktekst. Geen winkelwijziging of verlenging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | HP-START-1712 | Claude hoofdchat | GEZIEN halfuurronde vond ontbrekende outreach. [Voorstel](samenwerking/na-inkorten.patch) hersteld. Cloudproef slaagt. Bij vrije capaciteit eigenaar van organisatie/hoofdchat/ laten toetsen met python3 organisatie/codex/samenwerking/test_inkorten.py. | Alleen na controle buiten lopende sessie toepassen volgens [afspraak](samenwerking/codex-claude.md). Meld ontvangst en later bewijs na echte inkorting, outreach eenmaal zichtbaar, geen dubbele pull. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 
