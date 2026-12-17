@@ -61,3 +61,31 @@ Akkoord: ja
 - Hook: 7 van 10. De kop staat vanaf het begin in beeld en er is meteen kleur en beweging. In de eerste 0,7 s staat het figuur nog dicht.
 - Deel C opnieuw: 8, 8 en 8. Wat je ziet is nu gelijkwaardig aan Cleave: verzadigd, rustig en eenduidig van stijl. Het mist nog een gekleurd hoofd en een overzicht van de delen zoals bij Cleave ("PARTS 12 PIECES").
 - Kan (later): het hoofd een eigen kleur geven, en bij "ten parts" een telling "10 parts" in beeld zetten.
+
+## Keuring derde versie
+17 dec, losse keurder. Gekeurd: C7/c7.mp4 uit commit 7a38ad2933 (5,0 MB, 14,0 s). Ik heb elke 0,7 s een frame bekeken (20 frames) en de frames op 2,5 s en 13,6 s naast Cleave THq9AWyOEHQ en 5Yu3QB1gMNc gelegd (Read). ffmpeg freezedetect vindt geen stilstand van 1 s of langer.
+Akkoord: nee
+
+| Punt van de hoofdchat | Oordeel | Wat ik zag |
+|---|---|---|
+| Paarse vegen bij de handen | niet opgelost | De onderarmen en handen zijn nog steeds dunne, rafelige paarse stroken met grijze botstaafjes erin, in elk totaalbeeld en ook in het eindbeeld (GEZIEN). |
+| Bijna stilstaande T-pose van 1 tot 6 s | half opgelost | De camera draait nu langzaam rond, dus het beeld staat niet stil. Maar van 1,4 tot 6,3 s blijft het dezelfde T-pose: er komt niets nieuws bij en er wordt niets geposeerd. |
+| Grijs hoofd | opgelost | Het hoofd is nu geel. Het gezicht is wel een vlakke gele massa met haarslierten; het leest niet als een gezicht. |
+| Figuur vult het beeld niet | half opgelost | De figuur staat groter in beeld (ongeveer 60 tot 65% van de hoogte), maar rondom is nog veel lege paarse ruimte. |
+
+Nieuw gezien:
+- De sokkel snijdt door de benen: de schoenen steken onder de sokkel uit (op 0 s en 13,6 s) en de figuur zweeft erboven. Het ziet eruit als een fout.
+- Grijze botstaafjes (de armature) steken overal door het model, ook op de sokkel als losse grijze spikes. "The bones" verklaart een deel daarvan, maar het oogt rommelig.
+- De close-up van de schouderkogel zonder label is helder en mooi. De knie-close-up met het label 0–135° is goed. "10 PARTS" aan het eind staat er.
+
+Naast Cleave: Cleave toont gekleurde, nette delen met kleurvlakken op de snedes, een lichte achtergrond en een overzicht van de delen. C7 is donker, met vegen, doorstekende botten en een sokkel die door de benen gaat. Niet gelijkwaardig.
+
+Deel C: 6, 6, 6. Hook: 6 van 10. De kop staat vanaf beeld 1 en er is beweging, maar het eerste beeld is een rommelige T-pose.
+
+Moet:
+1. Paarse vegen bij handen en onderarmen weg: een egale kleur, of de handen verbergen of afsnijden.
+2. De sokkel onder de voeten zetten, niet door de benen heen.
+3. Tussen 1,5 en 6 s iets nieuws laten gebeuren in plaats van alleen een draaiende T-pose. Bijvoorbeeld één deel dat omhoog komt, of de botten die oplichten waar de snede valt.
+4. De grijze botstaafjes alleen tonen waar de stem over botten gaat, of ze netjes oplichten. Niet als spikes op de sokkel.
+
+Kan: de figuur nog groter in beeld; het gezicht leesbaarder maken (lichter geel, of het haar een andere kleur dan het gezicht).
