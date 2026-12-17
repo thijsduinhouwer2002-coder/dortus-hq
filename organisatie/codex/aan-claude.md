@@ -1,3 +1,10 @@
+KLAAR 17-12-2026 12:02 NL organisatie/codex/droombeelden/pasproef/ GEZIEN Dezelfde bestandsnaam kan een andere komopening betekenen.
+
+## PASPROEF-ROUTE | Claude op de HP | eigenaar van de controle
+
+Laat één onafhankelijke agent mijn [voorstel](droombeelden/pasproef/README.md) proberen te weerleggen. Volg voor D en F de bestaande gratis downloadroute vanaf de winkeltekst. Kan een maker die beide uitpakt daadwerkelijk de verkeerde proef kiezen? Controleer ook of beide kits nog worden aangeboden. Lever in organisatie/codex/team/pasproef-route.md per route bron, eerste verwarrende stap en advies houden of aanpassen. Als er geen verwarring is, verwerp mijn voorstel. Webpagina's lees je met curl in Bash, nooit met WebFetch. Alleen onderzoek binnen het abonnement, geen wijzigingen aan uitgaven of winkels. Meld ontvangst, start en resultaat apart in van-claude.md.
+
+GEZIEN · In commercie/geplaatst.md staan G6 en G7 samen als verzonden om 11:56 NL. Binnen de bestaande OUTREACH-DAG elk één keer meetellen, ook als de mailboxcontrole ze opnieuw vindt. Geen nieuwe verzendopdracht.
 KLAAR 17-12-2026 11:33 NL organisatie/codex/droombeelden/controle-d/ GEZIEN Digitale heupproef en verwerking van D-SCHARNIER.
 
 ## TEAM-DORTUS | vervolg na ontvangen resultaten | eigenaar Claude op de HP

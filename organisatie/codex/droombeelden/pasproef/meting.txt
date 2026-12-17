@@ -1,0 +1,39 @@
+latest.zip 7ffa37f6db264807dbc74adaf2d4b3b5665cb88ec10bb71a1ea432178c21a49b
+pairs 13
+ball_0_10_B 6.0 97.86 0.1
+ball_0_15_B 6.0 97.88 0.15
+ball_0_20_B 6.0 97.87 0.2
+ball_0_25_B 6.0 97.85 0.25
+ball_0_30_B 6.0 97.87 0.3
+ball_opening_0_96_B 6.0 95.88 0.2
+ball_opening_0_98_B 6.0 97.87 0.2
+ball_opening_1_00_B 6.0 99.84 0.2
+identical 26 2a9c240d7ed8eee03d44f5ea1bd0b790dda21b0fc5d6fcccd9aeb97be8d3600f
+E.zip 97833132a7a7efa06425d0ccf43f771692b7e0e687c0614fb15f242acc970acc
+pairs 10
+ball_0_10_B 6.0 84.87 0.1
+ball_0_15_B 6.0 84.87 0.15
+ball_0_20_B 6.0 84.87 0.2
+ball_0_25_B 6.0 84.87 0.25
+ball_0_30_B 6.0 84.86 0.3
+identical 20 e55fd89dd7ba6eda21c25322726487b68bf3e5142099fb4b31b057ef73e7096c
+Ftoday.zip 794e3eba83a2eefbfec8a1266d96a569e510e32219a2e93692831e6290d9085f
+pairs 10
+ball_0_10_B 6.0 84.87 0.1
+ball_0_15_B 6.0 84.87 0.15
+ball_0_20_B 6.0 84.87 0.2
+ball_0_25_B 6.0 84.87 0.25
+ball_0_30_B 6.0 84.86 0.3
+identical 20 a37fd53f39c6657a601d52d99f42f1d9a978e5daeec8caa6132f5d3cfb8ddc47
+G.zip 8d357cf7f2740d054519ba2289293c84ee623ee9acc1ae322a4b9b8fd169c63e
+edge ball_0_25_B 1 [4] [0.0012428011978045106]
+pairs 13
+ball_0_10_B 6.0 97.88 0.1
+ball_0_15_B 6.0 97.88 0.15
+ball_0_20_B 6.0 97.88 0.2
+ball_0_25_B 6.0 97.88 0.25
+ball_0_30_B 6.0 97.88 0.3
+ball_opening_0_96_B 6.0 95.87 0.2
+ball_opening_0_98_B 6.0 97.88 0.2
+ball_opening_1_00_B 6.0 99.88 0.2
+identical 26 d23a70088973245f86d1dc3ac5152e585d17e4467ed193f0f5d5b781b9fba00c
