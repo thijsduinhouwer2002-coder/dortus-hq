@@ -79,3 +79,89 @@ def na_exact(delen, u=1.0):
     for d in delen:
         if is_gesloten(d.data)[0]:
             opschonen(d, u)
+
+
+def _heeft_dubbel_vlak(me):
+    """Snelle voortoets (numpy): zijn er twee vlakken met dezelfde punten op dezelfde plek?"""
+    import numpy as np
+    n = len(me.polygons)
+    if n < 2:
+        return False
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    _, plek = np.unique(co.reshape(-1, 3), axis=0, return_inverse=True)
+    lv = np.empty(len(me.loops), np.int64)
+    me.loops.foreach_get("vertex_index", lv)
+    tot = np.empty(n, np.int64)
+    me.polygons.foreach_get("loop_total", tot)
+    start = np.empty(n, np.int64)
+    me.polygons.foreach_get("loop_start", start)
+    k = int(tot.max())
+    f = np.full((n, k), -1, np.int64)
+    for j in range(k):  # vlakken met minder hoeken houden -1 op de rest
+        m = tot > j
+        f[m, j] = plek.reshape(-1)[lv[start[m] + j]]
+    f = np.sort(f, axis=1)
+    return len(np.unique(f, axis=0)) < n
+
+
+def vinnen_weg(ob):
+    """1.2.31 (raakranden, 17 dec): haal platte vinnen weg die een boolean in een deel laat.
+
+    Een vin is een paar vlakken met precies dezelfde punten en tegengestelde winding: nul volume. In de STL deelt
+    hij een rand met de huid, zodat die rand vier driehoeken krijgt (raakrand). Blender ziet het deel wel als
+    gesloten: de punten van de vin zijn eigen hoekpunten op dezelfde plek als die van de huid.
+    Weg gaan alleen zulke paren; daarna worden alleen hoekpunten van de vin op exact dezelfde plek als een ander
+    hoekpunt samengevoegd en losse punten weggehaald. Alleen houden als het deel daarna gesloten is en het volume
+    (bijna) gelijk; anders blijft de mesh zoals hij was. Geeft het aantal weggehaalde paren."""
+    me = ob.data
+    if not _heeft_dubbel_vlak(me):
+        return 0
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    sleutels = {}
+    for f in bm.faces:
+        sleutels.setdefault(frozenset(v.co.to_tuple() for v in f.verts), []).append(f)
+    paren = []
+    for fs in sleutels.values():
+        if len(fs) != 2 or len(fs[0].verts) != len(fs[1].verts):
+            continue
+        a = [v.co.to_tuple() for v in fs[0].verts]
+        b = [v.co.to_tuple() for v in fs[1].verts]
+        if len(set(a)) != len(a):
+            continue
+        i = b.index(a[0])
+        if b[i:] + b[:i] == a:  # zelfde richting: geen vin maar een dubbel vlak, niet aankomen
+            continue
+        paren.append(fs)
+    if not paren:
+        bm.free()
+        return 0
+    v0 = bm.calc_volume(signed=True)
+    punten = {v for fs in paren for f in fs for v in f.verts}
+    bmesh.ops.delete(bm, geom=[f for fs in paren for f in fs], context="FACES_ONLY")
+    plek = {}
+    for v in bm.verts:
+        plek.setdefault(v.co.to_tuple(), []).append(v)
+    doel = {}
+    for co in {v.co.to_tuple() for v in punten if v.is_valid}:
+        zelfde = plek.get(co, [])
+        if len(zelfde) < 2:
+            continue
+        houd = next((w for w in zelfde if w not in punten), zelfde[0])
+        for w in zelfde:
+            if w is not houd:
+                doel[w] = houd
+    if doel:
+        bmesh.ops.weld_verts(bm, targetmap=doel)
+    los = [v for v in bm.verts if not v.link_faces]
+    if los:
+        bmesh.ops.delete(bm, geom=los, context="VERTS")
+    goed = (len(bm.faces) > 0 and all(len(e.link_faces) == 2 for e in bm.edges)
+            and abs(bm.calc_volume(signed=True) - v0) <= 1e-6 * max(abs(v0), 1e-9) + 1e-9)
+    if goed:
+        bm.to_mesh(me)
+        me.update()
+        ob["cj_vinnen_weg"] = ob.get("cj_vinnen_weg", 0) + len(paren)
+    bm.free()
+    return len(paren) if goed else 0

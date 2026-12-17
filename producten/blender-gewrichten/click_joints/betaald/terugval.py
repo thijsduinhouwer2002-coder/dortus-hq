@@ -79,6 +79,8 @@ def _herstel(deel_a, deel_b, exact=False):
         herstel.na_exact((deel_a, deel_b), eenheid_per_mm(bpy.context.scene))
     elif not all(_gw[0].is_gesloten(d.data)[0] for d in (deel_a, deel_b)):
         herstel.herstel((deel_a, deel_b))
+    for d in (deel_a, deel_b):  # 1.2.31: platte vinnen (raakranden in de STL) direct na de snede weg
+        herstel.vinnen_weg(d)
 
 
 def _markeer(ob, kleur, gegevens, maat=None, u=1.0):
