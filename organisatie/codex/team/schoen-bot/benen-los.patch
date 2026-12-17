@@ -1,0 +1,49 @@
+diff --git a/producten/bind-to-rig/click_bind/kern.py b/producten/bind-to-rig/click_bind/kern.py
+index 42c8ff8..48a6d04 100644
+--- a/producten/bind-to-rig/click_bind/kern.py
++++ b/producten/bind-to-rig/click_bind/kern.py
+@@ -155,6 +155,35 @@ def lege_punten(obj, botten=None):
+     return n
+ 
+ 
++BEEN_DREMPEL = 0.5     # punt hoort bij een been als die beenketen minstens zoveel gewicht heeft (SCHOEN-BOT)
++
++
++def _beenketens(arm, botten):
++    """Per been de kolommen van de hele keten: dij en alle vervormende botten eronder."""
++    idx = {n: j for j, n in enumerate(botten)}
++    uit = []
++    for b in arm.data.bones:
++        n = b.name.lower()
++        if b.name in idx and any(x in n for x in ("upperleg", "upleg", "thigh")) and "ik" not in n:
++            uit.append([idx[b.name]] + [idx[c.name] for c in b.children_recursive if c.name in idx])
++    return uit if len(uit) == 2 else []
++
++
++def benen_los(W, arm, botten):
++    """Punt dat voor minstens BEEN_DREMPEL aan het ene been hangt, krijgt geen gewicht van het andere been."""
++    ketens = _beenketens(arm, botten)
++    if not ketens:
++        return W
++    W = W.copy()
++    a, b = ketens
++    wa, wb = W[:, a].sum(axis=1), W[:, b].sum(axis=1)
++    for sel, weg in ((wa >= BEEN_DREMPEL, b), (wb >= BEEN_DREMPEL, a)):
++        if sel.any():
++            W[np.ix_(sel, weg)] = 0.0
++    s = W.sum(axis=1, keepdims=True)
++    return np.where(s > 0, W / np.maximum(s, 1e-12), W)
++
++
+ def _schrijf(obj, botten, W):
+     for naam in botten:
+         g = obj.vertex_groups.get(naam)
+@@ -345,6 +374,8 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
+         except Exception as e:  # noqa: BLE001  nooit een binding breken die zonder deze stap wel lukt
+             r["oppervlak_fout"] = f"{type(e).__name__}: {e}"
+     klaar = [(o, beperk(W)) for o, W in klaar]
++    # 6b3. benen los (SCHOEN-BOT): geen gewicht van het andere been op een punt dat aan één been hangt
++    klaar = [(o, benen_los(W, arm, botten)) for o, W in klaar]
+ 
+     # 6c. posecontrole: arm omhoog, knie gebogen, op de nieuwe gewichten (posecontrole.py), niets in de scène
+     try:

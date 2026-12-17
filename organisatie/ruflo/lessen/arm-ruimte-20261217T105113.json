@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-arm-ruimte-20261217T105113",
+   "namespace": "dortus",
+   "value": "Elleboog D: contact zit in de hoek van het scharnierblok (r 19-28 mm), niet in vlees; handmatige snede haalt 135 maar laat randen <1,2 mm en geeft geen speling; herstel in de generator",
+   "tags": [
+    "arm-ruimte"
+   ],
+   "createdAt": 1797504673283,
+   "updatedAt": 1797504673283
+  }
+ ]
+}

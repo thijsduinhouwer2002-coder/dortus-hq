@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-schoen-bot-20261217T105936",
+   "namespace": "dortus",
+   "value": "Schoenscheur VRoid komt van wortelbotten Root/Global/Position op de zool (11-18%), niet van het andere been; wortelgewicht weg onder de knie plus voeten stijf maakt schoen en enkel heel op D, E, F",
+   "tags": [
+    "schoen-bot"
+   ],
+   "createdAt": 1797505177039,
+   "updatedAt": 1797505177039
+  }
+ ]
+}

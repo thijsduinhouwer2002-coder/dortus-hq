@@ -1,0 +1,17 @@
+[links voor] eerste contact 129.78 graden; 130: 36 paren r (np.float64(25.145989986454506), np.float64(25.41582161860782)); 135: 169 paren r (np.float64(20.63738825102928), np.float64(27.62381396041629)); niet-manifold randen 3 op r [30.0, 30.0, 30.0]; volume 5120.46 mm3
+[links voor] doorsnede vlak z=as: 344.020 mm2; dwars op de arm op 0/4/8/12/16/20/24/28 mm naar de schouder: 24.530 / 25.649 / 42.112 / 64.516 / 269.138 / 279.738 / 317.544 / 227.920
+[links na] eerste contact 135.05 graden; 130: 0 paren r None; 135: 0 paren r None; niet-manifold randen 3 op r [30.0, 30.0, 30.0]; volume 5032.34 mm3
+[links na] doorsnede vlak z=as: 334.393 mm2; dwars op de arm op 0/4/8/12/16/20/24/28 mm naar de schouder: 24.530 / 25.649 / 42.112 / 64.516 / 269.138 / 271.976 / 309.094 / 227.920
+[links] binnen 18 mm van de as: grootste afstand voor->na 0.000000 mm (26329 punten), na->voor 0.000000 mm (26335 punten)
+[links] uitsparing: 526 nieuwe vlakken, r tot as 19.00..28.63 mm, diepte (afstand tot oud oppervlak) max 1.868 mm, bbox [-45.9, 2.33, 224.3]..[-34.0, 12.75, 247.95]
+[links] vlakken met wand < 1,2 mm: 5 van 525
+[links] wanddikte loodrecht (straal naar binnen): uitsparing min 0.381 p1 1.512 mediaan 8.111 mm; gebied na min 0.000 p1 0.391; zelfde gebied voor min 0.000 p1 0.022 mm
+[rechts voor] eerste contact 129.82 graden; 130: 54 paren r (np.float64(25.160965045498187), np.float64(25.544770839761423)); 135: 286 paren r (np.float64(20.26748118414915), np.float64(27.615380236096872)); niet-manifold randen 6 op r [5.4, 5.5, 5.5, 25.2, 25.2, 25.2]; volume 5340.25 mm3
+[rechts voor] doorsnede vlak z=as: 353.351 mm2; dwars op de arm op 0/4/8/12/16/20/24/28 mm naar de schouder: 24.545 / 25.663 / 42.131 / 64.529 / 269.330 / 279.782 / 317.550 / 228.201
+[rechts na] eerste contact 135.05 graden; 130: 0 paren r None; 135: 0 paren r None; niet-manifold randen 9 op r [5.4, 5.5, 5.5, 23.6, 23.6, 23.6, 23.7, 23.7, 23.8]; volume 5255.73 mm3
+[rechts na] doorsnede vlak z=as: 344.088 mm2; dwars op de arm op 0/4/8/12/16/20/24/28 mm naar de schouder: 24.545 / 25.663 / 42.131 / 64.529 / 269.330 / 272.031 / 309.122 / 228.201
+[rechts] binnen 18 mm van de as: grootste afstand voor->na 0.000000 mm (26529 punten), na->voor 0.000000 mm (26534 punten)
+[rechts] uitsparing: 610 nieuwe vlakken, r tot as 16.72..28.62 mm, diepte (afstand tot oud oppervlak) max 1.815 mm, bbox [34.11, 2.05, 224.28]..[48.12, 12.74, 248.22]
+[rechts] vlakken met wand < 1,2 mm: 7 van 610
+[rechts] wanddikte loodrecht (straal naar binnen): uitsparing min 0.286 p1 0.886 mediaan 8.127 mm; gebied na min 0.000 p1 0.012; zelfde gebied voor min 0.000 p1 0.003 mm
+KLAAR

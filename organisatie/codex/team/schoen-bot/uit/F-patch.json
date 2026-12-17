@@ -1,0 +1,469 @@
+{
+ "model": "F",
+ "label": "patch",
+ "cb_map": "C:\\Users\\thijs\\Projects\\dortus-hq\\organisatie\\codex\\team\\schoen-bot\\patchtest",
+ "blender": "5.3.0",
+ "benen": {
+  "r": {
+   "dij": "J_Bip_R_UpperLeg",
+   "knie": "J_Bip_R_LowerLeg",
+   "voet": "J_Bip_R_Foot",
+   "keten": [
+    "J_Bip_R_UpperLeg",
+    "J_Sec_R_UpperLeg",
+    "J_Sec_R_SkirtBack1",
+    "J_Sec_R_SkirtFront1",
+    "J_Bip_R_LowerLeg",
+    "J_Sec_R_SkirtBack2",
+    "J_Sec_R_SkirtFront2",
+    "J_Sec_R_LowerLeg",
+    "J_Bip_R_Foot",
+    "J_Sec_R_SkirtBack2_end",
+    "J_Sec_R_SkirtFront2_end",
+    "J_Bip_R_ToeBase",
+    "J_Bip_R_ToeBase_end"
+   ]
+  },
+  "l": {
+   "dij": "J_Bip_L_UpperLeg",
+   "knie": "J_Bip_L_LowerLeg",
+   "voet": "J_Bip_L_Foot",
+   "keten": [
+    "J_Bip_L_UpperLeg",
+    "J_Sec_L_UpperLeg",
+    "J_Sec_L_SkirtBack1",
+    "J_Sec_L_SkirtFront1",
+    "J_Bip_L_LowerLeg",
+    "J_Sec_L_SkirtBack2",
+    "J_Sec_L_SkirtFront2",
+    "J_Sec_L_LowerLeg",
+    "J_Bip_L_Foot",
+    "J_Sec_L_SkirtBack2_end",
+    "J_Sec_L_SkirtFront2_end",
+    "J_Bip_L_ToeBase",
+    "J_Bip_L_ToeBase_end"
+   ]
+  }
+ },
+ "heup": "J_Bip_C_Hips",
+ "wortel_botten": [
+  "Position",
+  "Global",
+  "Root"
+ ],
+ "hoogte_m": 1.713,
+ "eigen": {
+  "schoen": {
+   "punten": 709,
+   "randen": 1730,
+   "rek_max": 0.0,
+   "rek_max_z_m": 0.04,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "enkel": {
+   "punten": 260,
+   "randen": 621,
+   "rek_max": 41.1,
+   "rek_max_z_m": 0.567,
+   "rek_p99": 20.7,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "been_r": {
+   "punten": 1223,
+   "randen": 3128,
+   "rek_max": 78.4,
+   "rek_max_z_m": 0.894,
+   "rek_p99": 35.3,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "been_l": {
+   "punten": 1236,
+   "randen": 3156,
+   "rek_max": 57.3,
+   "rek_max_z_m": 0.681,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "alles": {
+   "punten": 19086,
+   "randen": 45336,
+   "rek_max": 113.1,
+   "rek_max_z_m": 0.915,
+   "rek_p99": 3.5,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  }
+ },
+ "diagnose": {
+  "eigen": {
+   "schoen": {
+    "punten": 709,
+    "voet_r": 0.9576,
+    "onderbeen_r": 0.0424,
+    "dij_r": 0.0,
+    "been_l_totaal": 0.0,
+    "wortel": 0.0,
+    "overig": 0.0,
+    "been_l_max": 0.0,
+    "punten_met_been_l_>0.01": 0,
+    "punten_met_been_l_>0.10": 0,
+    "top_botten": {
+     "J_Bip_R_ToeBase": 0.5383,
+     "J_Bip_R_Foot": 0.4193,
+     "J_Bip_R_LowerLeg": 0.0424
+    }
+   },
+   "enkel": {
+    "punten": 260,
+    "voet_r": 0.1255,
+    "onderbeen_r": 0.7795,
+    "dij_r": 0.0366,
+    "been_l_totaal": 0.0,
+    "wortel": 0.0,
+    "overig": 0.0584,
+    "been_l_max": 0.0,
+    "punten_met_been_l_>0.01": 0,
+    "punten_met_been_l_>0.10": 0,
+    "top_botten": {
+     "J_Bip_R_LowerLeg": 0.7795,
+     "J_Bip_R_Foot": 0.1255,
+     "J_Sec_R_LowerLeg": 0.0584,
+     "J_Bip_R_UpperLeg": 0.0366
+    }
+   }
+  },
+  "clickbind": {
+   "schoen": {
+    "punten": 709,
+    "voet_r": 1.0,
+    "onderbeen_r": 0.0,
+    "dij_r": 0.0,
+    "been_l_totaal": 0.0,
+    "wortel": 0.0,
+    "overig": 0.0,
+    "been_l_max": 0.0,
+    "punten_met_been_l_>0.01": 0,
+    "punten_met_been_l_>0.10": 0,
+    "top_botten": {
+     "J_Bip_R_ToeBase": 0.7446,
+     "J_Bip_R_Foot": 0.2554
+    }
+   },
+   "enkel": {
+    "punten": 260,
+    "voet_r": 0.5928,
+    "onderbeen_r": 0.2933,
+    "dij_r": 0.0,
+    "been_l_totaal": 0.0,
+    "wortel": 0.0001,
+    "overig": 0.1137,
+    "been_l_max": 0.0,
+    "punten_met_been_l_>0.01": 0,
+    "punten_met_been_l_>0.10": 0,
+    "top_botten": {
+     "J_Bip_R_Foot": 0.5928,
+     "J_Bip_R_LowerLeg": 0.2933,
+     "J_Sec_R_LowerLeg": 0.1136
+    }
+   }
+  }
+ },
+ "bind": {
+  "lege_punten": 0,
+  "pose_waarschuwingen": [],
+  "versie": null
+ },
+ "huidig": {
+  "schoen": {
+   "punten": 709,
+   "randen": 1730,
+   "rek_max": 0.0,
+   "rek_max_z_m": 0.053,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "enkel": {
+   "punten": 260,
+   "randen": 621,
+   "rek_max": 0.7,
+   "rek_max_z_m": 0.578,
+   "rek_p99": 0.0,
+   "afw_max": 1.77,
+   "afw_p95": 0.5
+  },
+  "been_r": {
+   "punten": 1223,
+   "randen": 3128,
+   "rek_max": 245.7,
+   "rek_max_z_m": 0.656,
+   "rek_p99": 70.8,
+   "afw_max": 10.22,
+   "afw_p95": 2.12
+  },
+  "been_l": {
+   "punten": 1236,
+   "randen": 3156,
+   "rek_max": 42.3,
+   "rek_max_z_m": 0.828,
+   "rek_p99": 0.0,
+   "afw_max": 8.7,
+   "afw_p95": 0.0
+  },
+  "alles": {
+   "punten": 19086,
+   "randen": 45336,
+   "rek_max": 301.1,
+   "rek_max_z_m": 0.754,
+   "rek_p99": 9.1,
+   "afw_max": 10.22,
+   "afw_p95": 0.0
+  },
+  "gewijzigde_punten": 0
+ },
+ "stijf": {
+  "schoen": {
+   "punten": 709,
+   "randen": 1730,
+   "rek_max": 0.0,
+   "rek_max_z_m": 0.053,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "enkel": {
+   "punten": 260,
+   "randen": 621,
+   "rek_max": 0.7,
+   "rek_max_z_m": 0.578,
+   "rek_p99": 0.0,
+   "afw_max": 1.77,
+   "afw_p95": 0.5
+  },
+  "been_r": {
+   "punten": 1223,
+   "randen": 3128,
+   "rek_max": 245.7,
+   "rek_max_z_m": 0.656,
+   "rek_p99": 70.8,
+   "afw_max": 10.22,
+   "afw_p95": 2.12
+  },
+  "been_l": {
+   "punten": 1236,
+   "randen": 3156,
+   "rek_max": 42.3,
+   "rek_max_z_m": 0.828,
+   "rek_p99": 0.0,
+   "afw_max": 8.7,
+   "afw_p95": 0.0
+  },
+  "alles": {
+   "punten": 19086,
+   "randen": 45336,
+   "rek_max": 301.1,
+   "rek_max_z_m": 0.754,
+   "rek_p99": 9.1,
+   "afw_max": 10.22,
+   "afw_p95": 0.0
+  },
+  "gewijzigde_punten": 0
+ },
+ "gericht": {
+  "schoen": {
+   "punten": 709,
+   "randen": 1730,
+   "rek_max": 0.0,
+   "rek_max_z_m": 0.053,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "enkel": {
+   "punten": 260,
+   "randen": 621,
+   "rek_max": 0.7,
+   "rek_max_z_m": 0.578,
+   "rek_p99": 0.0,
+   "afw_max": 1.77,
+   "afw_p95": 0.5
+  },
+  "been_r": {
+   "punten": 1223,
+   "randen": 3128,
+   "rek_max": 245.7,
+   "rek_max_z_m": 0.656,
+   "rek_p99": 70.8,
+   "afw_max": 10.22,
+   "afw_p95": 2.12
+  },
+  "been_l": {
+   "punten": 1236,
+   "randen": 3156,
+   "rek_max": 42.3,
+   "rek_max_z_m": 0.828,
+   "rek_p99": 0.0,
+   "afw_max": 8.7,
+   "afw_p95": 0.0
+  },
+  "alles": {
+   "punten": 19086,
+   "randen": 45336,
+   "rek_max": 301.1,
+   "rek_max_z_m": 0.754,
+   "rek_p99": 9.1,
+   "afw_max": 10.22,
+   "afw_p95": 0.0
+  },
+  "gewijzigde_punten": 2
+ },
+ "wortel": {
+  "schoen": {
+   "punten": 709,
+   "randen": 1730,
+   "rek_max": 0.0,
+   "rek_max_z_m": 0.053,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "enkel": {
+   "punten": 260,
+   "randen": 621,
+   "rek_max": 0.1,
+   "rek_max_z_m": 0.567,
+   "rek_p99": 0.0,
+   "afw_max": 1.83,
+   "afw_p95": 0.52
+  },
+  "been_r": {
+   "punten": 1223,
+   "randen": 3128,
+   "rek_max": 383.1,
+   "rek_max_z_m": 0.656,
+   "rek_p99": 56.4,
+   "afw_max": 10.22,
+   "afw_p95": 2.86
+  },
+  "been_l": {
+   "punten": 1236,
+   "randen": 3156,
+   "rek_max": 44.5,
+   "rek_max_z_m": 0.828,
+   "rek_p99": 0.0,
+   "afw_max": 8.7,
+   "afw_p95": 0.0
+  },
+  "alles": {
+   "punten": 19086,
+   "randen": 45336,
+   "rek_max": 383.1,
+   "rek_max_z_m": 0.656,
+   "rek_p99": 10.8,
+   "afw_max": 11.13,
+   "afw_p95": 0.0
+  },
+  "gewijzigde_punten": 658
+ },
+ "knie": {
+  "schoen": {
+   "punten": 709,
+   "randen": 1730,
+   "rek_max": 0.0,
+   "rek_max_z_m": 0.053,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "enkel": {
+   "punten": 260,
+   "randen": 621,
+   "rek_max": 0.1,
+   "rek_max_z_m": 0.567,
+   "rek_p99": 0.0,
+   "afw_max": 1.83,
+   "afw_p95": 0.52
+  },
+  "been_r": {
+   "punten": 1223,
+   "randen": 3128,
+   "rek_max": 306.4,
+   "rek_max_z_m": 0.656,
+   "rek_p99": 70.4,
+   "afw_max": 10.22,
+   "afw_p95": 2.35
+  },
+  "been_l": {
+   "punten": 1236,
+   "randen": 3156,
+   "rek_max": 42.3,
+   "rek_max_z_m": 0.828,
+   "rek_p99": 0.0,
+   "afw_max": 8.7,
+   "afw_p95": 0.0
+  },
+  "alles": {
+   "punten": 19086,
+   "randen": 45336,
+   "rek_max": 309.2,
+   "rek_max_z_m": 0.705,
+   "rek_p99": 8.8,
+   "afw_max": 10.22,
+   "afw_p95": 0.0
+  },
+  "gewijzigde_punten": 253
+ },
+ "knie_stijf": {
+  "schoen": {
+   "punten": 709,
+   "randen": 1730,
+   "rek_max": 0.0,
+   "rek_max_z_m": 0.053,
+   "rek_p99": 0.0,
+   "afw_max": 0.0,
+   "afw_p95": 0.0
+  },
+  "enkel": {
+   "punten": 260,
+   "randen": 621,
+   "rek_max": 0.1,
+   "rek_max_z_m": 0.567,
+   "rek_p99": 0.0,
+   "afw_max": 1.83,
+   "afw_p95": 0.52
+  },
+  "been_r": {
+   "punten": 1223,
+   "randen": 3128,
+   "rek_max": 306.4,
+   "rek_max_z_m": 0.656,
+   "rek_p99": 70.4,
+   "afw_max": 10.22,
+   "afw_p95": 2.35
+  },
+  "been_l": {
+   "punten": 1236,
+   "randen": 3156,
+   "rek_max": 42.3,
+   "rek_max_z_m": 0.828,
+   "rek_p99": 0.0,
+   "afw_max": 8.7,
+   "afw_p95": 0.0
+  },
+  "alles": {
+   "punten": 19086,
+   "randen": 45336,
+   "rek_max": 309.2,
+   "rek_max_z_m": 0.705,
+   "rek_p99": 8.8,
+   "afw_max": 10.22,
+   "afw_p95": 0.0
+  },
+  "gewijzigde_punten": 253
+ }
+}
