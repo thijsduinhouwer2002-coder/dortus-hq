@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-halfuur-20261217T110959",
+   "namespace": "dortus",
+   "value": "Autostash bij pull geeft elke ronde conflict in aan-claude.md door lokale Codex-notities; kopie bewaren en HEAD terugzetten werkt",
+   "tags": [
+    "halfuur"
+   ],
+   "createdAt": 1797505800317,
+   "updatedAt": 1797505800317
+  }
+ ]
+}
