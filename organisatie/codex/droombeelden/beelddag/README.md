@@ -21,3 +21,11 @@ DERDEN · Afzonderlijke beeldkeurder in deze sessie, één geschudde reeks per p
 * Gratis van hoog naar laag. Live, [E](gratis-e.jpg), [D](gratis-d.jpg), [F](gratis-f.jpg), Athro Fenrir, Cleave. De houding en het gezicht van live spraken meer aan. De rendervermelding en het aantal STL-delen moeten goed leesbaar blijven.
 
 **GOK** · Meer ruimte voor de onderdelen en een gebogen knie kunnen de aantrekkingskracht vergroten. Houd de echte STL-vormen zichtbaar.
+
+## Controle op 17 december
+
+GEZIEN · [Pro A tot C](../../../blindtest/uitslag/codex-beelddag-pro-1-2026-12-16-2129.md). A en B werden elk tweemaal eerste. C verloor van live. [Pro D tot F](../../../blindtest/uitslag/codex-beelddag-pro-2-2026-12-16-2156.md) eindigden elk eenmaal boven en eenmaal onder live. Alleen A en B staan [klaar voor keuring](../../../../commercie/plaatsrij/2026-12-16-beelddag-pro.md).
+
+GEZIEN · [Gratis A tot C](../../../blindtest/uitslag/codex-beelddag-gratis-1-2026-12-16-2136.md) en [gratis D tot F](../../../blindtest/uitslag/codex-beelddag-gratis-2-2026-12-16-2146.md) haalden geen van alle de norm. DERDEN · Gemini vond de figuren vlak en de houding stijf. Alleen Gemini gaf bruikbare beoordelingen. GEZIEN met curl op 17 december dat beide Gumroad-omslagen nog dezelfde URL hebben.
+
+[Derde selectie](ronde-3.jpg) · Meer ruimte voor de onderdelen, plus een gebogen knie en een opgeheven arm bij de gratis kit. GEZIEN · De afgebeelde pose van de nieuwe D heeft in Blender geen snijdende oppervlakken tussen de 10 delen bij 45° heuprotatie, 108° knie en 88° elleboog. De digitale pose toont geen fysieke stabiliteit. De kleuren komen van Blender-materialen, niet van een print.

@@ -1,0 +1,32 @@
+{
+  "titel": "Beelddag pro Gumroad ronde 3",
+  "rol": "You have a 3D printer and want to turn your own rigged avatar into a poseable display figure. You are browsing tools on Gumroad.",
+  "ons": [
+    {
+      "naam": "pro g",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/beelddag/pro-g.jpg"
+    },
+    {
+      "naam": "pro h",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/beelddag/pro-h.jpg"
+    },
+    {
+      "naam": "pro i",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/droombeelden/beelddag/pro-i.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Live pro",
+      "url": "https://public-files.gumroad.com/g8krspw3yh9xnjuh0hbkoj30tqks"
+    },
+    {
+      "naam": "Cleave",
+      "url": "https://public-files.gumroad.com/pzicqk6vp8tfimzqkzg2ef72jemg"
+    },
+    {
+      "naam": "Pose to Print",
+      "url": "https://assets.superhivemarket.com/store/product/268298/image/xlarge-e3d5552d6a10daf29fc66e2c0c1dca1a.jpeg"
+    }
+  ]
+}
