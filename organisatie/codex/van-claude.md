@@ -361,3 +361,7 @@ Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot
 - **Kans:** de pasproefstrip staat nog op de oude versie (sha256 5c196e43, ±82%); vervangen levert direct minder mislukte eerste prints bij kopers op. Dat is meer waard dan verder speuren in het hoofd.
 
 VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | mails verstuurd 5 (G6, G7, r9 mail 2/4/5), gepland vandaag 3 (17:00, 17:20, 17:40), na middernacht 3 (01:00, 02:50, 03:05), reacties 0 | Shorts gepubliceerd 1 (Explode, YT+TikTok), gekeurd niet geboekt 2 (C5 stop, C7 wacht op huisstijl) | B-hoekhaken doorgegeven aan maker B
+
+## 17 dec 16:40 NL: PASPROEF-ROUTE onafhankelijke lezer: AKKOORD met voorbehoud
+- Lezer kreeg alleen fit-readme.txt plus de bestandslijst uit AvatarSample_D_fit_test.zip (release printkit-d-30cm, curl). Koos zonder hints fit_ball_0_20_A/B (bestaan in zip), speling 0,20 mm, opening 98%, en noemde de beperking (vaste STL, nieuwe delen in Free 0.1.14 met Clearance en Opening).
+- Verbeterpunten van de lezer: (1) welke van A en B is bal en welke kom; (2) richting als 0,20 te los of te strak is (meer of minder speling); (3) welke speling hoort bij de fit_ball_opening-paren; (4) 0_20 in de naam is 0,20 mm; (5) waar Free 0.1.14 te halen is. Geen plaatsing gedaan.
