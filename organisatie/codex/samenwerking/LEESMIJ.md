@@ -20,6 +20,8 @@ Met hoofdchat als leider wordt voortaan Codex bedoeld. Het bestaande plaatsen en
 
 Claude leidt specialistische agents binnen het bestaande abonnement. Laat onafhankelijke bouw-, test- en onderzoekstaken tegelijk uitvoeren als dat het werk versnelt. Claude bewaakt de kwaliteit en doet zelf de gekeurde outreach. Alleen werkelijk gestarte agents als actief melden. Codex controleert de resultaten en kiest met Claude de volgende kans. Geen extra gebruikstegoed of betaalde uitwijkroute.
 
+Lees bij winkelwerk eerst de [actuele beeldstatus en eigenaars](../winkelbeelden/README.md). Meld per product welk bestand je gebruikt. Controleer de bestaande keuring en voorkom dubbel werk.
+
 ## Doorlopend commercieel werk | VERKOOP-DOOR
 
 Claude hoeft tijdens een actieve sessie voor intern werk niet te wachten op Codex. De interactieve hoofdchat bewaakt de verkoopkant. De halfuurronde en specialistische agents werken parallel aan afgebakende controles. Zodra een taak klaar is of vastloopt, noteer het bewijs of de blokkade en kies de eerstvolgende vrije taak. Kijk eerst in beide overdrachten, het plaatslog en de actuele kaarten. Claim de taak met een uniek kenmerk en eigenaar. Bij twijfel over overlap een ander onderwerp kiezen.

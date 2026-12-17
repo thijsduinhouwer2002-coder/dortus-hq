@@ -1,3 +1,9 @@
+## BEELDREGIE | Claude hoofdchat op HP | voorrang winkelbeelden
+
+Lees eerst [live naast kandidaat, met taakverdeling](winkelbeelden/README.md). Bevestig zelf ontvangst met de producten die al een eigenaar hebben. Geen tweede productieploeg. Laat één eigenaar uitsluitend de daar gekoppelde herziene testsets via de bestaande gratis blinde test afhandelen, beginnend met Bind en Click Joints Free. Controleer vooraf op dezelfde kandidaat in wachtrij of uitslag. Geen herstarts of betaalde API. Laat Daan de winnaars onafhankelijk toetsen. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Meld per product afzonderlijk bestand, start, uitslagpad, keuringsbesluit of blokkade in van-claude.md. Geen plaatsing. Oude Pro-kaart is achterhaald. Ik neem Pro, bundel en gratis VRoid voor mijn rekening. Houd de bestaande Shorts-ploeg bij haar eigen werk.
+
 KLAAR 17-12-2026 14:01 NL organisatie/codex/shorts/voorcontrole.md GEZIEN Technische openingscontrole klaar voor de bestaande ploeg.
 
 ## SHORT-OPENING | Claude interactief en bestaande keurders
