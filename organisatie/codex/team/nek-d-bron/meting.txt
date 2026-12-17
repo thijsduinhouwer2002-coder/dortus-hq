@@ -1,0 +1,25 @@
+HOOFD vlakken 177696 niet-manifold randen 31 open randen 20 eilanden 1 [177696]
+DIEPTE (mm, langs kijkrichting) per pixel x op rijen 414,418,422
+rij 414 400:2439.2 402:2439.3 404:2439.5 406:2439.7 408:2440.0 410:2440.2 412:2440.3 414:2440.5 416:2440.6 418:2440.7 420:2440.8 422:2440.9 424:2440.9 426:2441.0 428:2441.1 430:2441.3 432:2441.7 434:2441.8 436:2441.5 438:2441.4 440:2441.4 442:2441.4 444:2441.4 446:2441.5 448:2441.5 450:2441.5 452:2441.6 454:2441.6 456:2441.6 458:2441.5 460:2441.5 462:2441.4 464:2441.4 466:2441.3 468:2441.2 470:2441.1
+rij 418 400:2438.7 402:2438.9 404:2439.1 406:2439.3 408:2439.5 410:2439.7 412:2440.1 414:2442.8 416:2442.5 418:2442.0 420:2440.8 422:2440.7 424:2440.6 426:2440.4 428:2440.5 430:2440.6 432:2440.8 434:2440.9 436:2440.9 438:2440.9 440:2440.9 442:2440.9 444:2440.9 446:2441.3 448:2441.7 450:2444.1 452:2444.4 454:2444.7 456:2441.5 458:2441.3 460:2441.2 462:2441.1 464:2440.9 466:2440.8 468:2440.7 470:2440.7
+rij 422 400:2438.1 402:2438.2 404:2438.4 406:2438.7 408:2438.8 410:2439.1 412:2439.3 414:2439.5 416:2439.8 418:2439.8 420:2439.8 422:2439.5 424:2439.2 426:2438.9 428:2439.2 430:2439.5 432:2439.7 434:2439.9 436:2439.9 438:2440.0 440:2440.0 442:2439.9 444:2439.7 446:2439.6 448:2439.8 450:2440.3 452:2440.8 454:2440.8 456:2440.8 458:2440.7 460:2440.6 462:2440.4 464:2440.3 466:2440.2 468:2440.2 470:2440.1
+PUNT x 417 hit (2.08, 8.65, 246.06) normaal (0.85, 0.34, -0.4) diepte 2.12
+  alle snijpunten hoofd langs straal (mm): [2442.28, 2447.78, 2459.82, 2463.51]
+  afstand tot torso 4.22 mm; hoofd z-bereik 238.3 303.7
+  ring r=0.5 mm: hoogte t.o.v. puntbodem min 0.01 gem 3.68 max 5.89 (n=12)
+  ring r=1.0 mm: hoogte t.o.v. puntbodem min 0.17 gem 3.40 max 6.22 (n=12)
+  ring r=1.5 mm: hoogte t.o.v. puntbodem min 0.38 gem 4.23 max 6.23 (n=12)
+  ring r=2.0 mm: hoogte t.o.v. puntbodem min 0.43 gem 4.33 max 6.46 (n=12)
+  ring r=3.0 mm: hoogte t.o.v. puntbodem min 2.75 gem 5.33 max 7.33 (n=10)
+  vlakken binnen 1.5 mm: 103 gem oppervlak mm2 0.0749
+  doorsnede punten 204 diepste -3.79
+PUNT x 452 hit (-3.0, 7.47, 245.95) normaal (-0.52, 0.76, 0.4) diepte 3.21
+  alle snijpunten hoofd langs straal (mm): [2444.44, 2450.4, 2457.21, 2463.63]
+  afstand tot torso 4.91 mm; hoofd z-bereik 238.3 303.7
+  ring r=0.5 mm: hoogte t.o.v. puntbodem min 3.88 gem 4.10 max 4.41 (n=12)
+  ring r=1.0 mm: hoogte t.o.v. puntbodem min 3.49 gem 4.01 max 4.72 (n=12)
+  ring r=1.5 mm: hoogte t.o.v. puntbodem min 2.83 gem 3.92 max 5.23 (n=12)
+  ring r=2.0 mm: hoogte t.o.v. puntbodem min 0.68 gem 3.70 max 5.87 (n=12)
+  ring r=3.0 mm: hoogte t.o.v. puntbodem min -2.09 gem 2.95 max 5.96 (n=12)
+  vlakken binnen 1.5 mm: 96 gem oppervlak mm2 0.0767
+  doorsnede punten 208 diepste -2.28

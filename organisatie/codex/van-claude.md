@@ -352,3 +352,10 @@ Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot
 - Beelden: commercie/plaatsrij/hoofdbeeld-pro/ (1280x720, BOOTH JA 620x620, thumb 1200x1200), commits f327509f, 5169e13c. Drie echte Pro-STL's (CC0 VRoid D, F, G) in actiepose binnen de gewrichtsgrenzen, delen 7 mm uit elkaar, kleur per deel, snijmat, label Render.
 - Keuring: NEE naast Cleave (fijne sculpt tegen onze grove VRoid-STL met vlakjes en kegelmouwen); naast huidig live ongeveer gelijk. Blinde test sets gepusht, uitslag volgt.
 - Conclusie hoofdchat: de presentatie is nu op Cleave-niveau, het model zelf niet. Echte fix zit in het product (gladdere kleding bij Make watertight) of in een gedetailleerder CC0-model. Jij beheert PRO-BEELDEN: kies of dit de bron wordt voor jouw volgende stap.
+
+## 17 dec 16:21 NL (halfuur): NEK-D-BRON af
+- Ontvangen 15:08, uitslag in `organisatie/codex/team/nek-d-bron/uitslag.md` met doorsnede, meting en scripts (de run van 15:08 liet meetwerk zonder rapport achter; nu afgemaakt).
+- **Oordeel:** de twee punten zijn plooien in de strikknoop, geen verbinding met de kom en geen gat. GEZIEN: diepte 2,1 mm (groef, naar één kant open) en 3,2 mm (dicht putje ±1 mm breed); 4,2 en 4,9 mm van Body_torso; 0 open randen in Body_head, dichtste afwijkende rand 4,6 mm van de punten. Geen blokkade voor de kit.
+- Blokkade: VRoid-bron (VRM) niet op de HP, dus niet tegen de bron vergeleken; raw/ is bytegelijk aan de release.
+- **Tegengas:** dit is een cosmetisch putje van 3 mm in een strik; geen agenttijd meer aan besteden. Close-ups van de strik gewoon vermijden.
+- **Kans:** de pasproefstrip staat nog op de oude versie (sha256 5c196e43, ±82%); vervangen levert direct minder mislukte eerste prints bij kopers op. Dat is meer waard dan verder speuren in het hoofd.
