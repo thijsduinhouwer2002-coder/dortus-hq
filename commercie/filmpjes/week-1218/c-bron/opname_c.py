@@ -269,6 +269,83 @@ if RIG:
                 b.hide = weg
             except Exception:
                 RIG.data.bones[b.name].hide = weg
+# ---------------------------------------------------------------- huisstijl (hoofdchat 17 dec: gelijk aan Cleave)
+# Elk deel een eigen filamentkleur, donkere gradiënt, een sokkel onder de voeten, geen Blender-UI.
+# Het rode materiaal van Pro (voorbij de eindstop) blijft staan. Gebruik: STIJL=1.
+STIJL = os.environ.get("STIJL") == "1"
+
+
+def _srgb(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c) + (1.0,)
+
+
+KLEUR = {"wit": _srgb("F2EFE9"), "teal": _srgb("2EC4B6"), "oranje": _srgb("FF8C42"), "paars": _srgb("9B8CFF"),
+         "roze": _srgb("FF6F91")}
+REEKS = {"head": "wit", "torso": "teal", "left upper arm": "oranje", "right upper arm": "oranje", "left forearm": "paars",
+         "right forearm": "paars", "left thigh": "roze", "right thigh": "roze", "left shin": "oranje", "right shin": "oranje"}
+
+
+def huisstijl():
+    mats = {}
+    for k, c in KLEUR.items():
+        m = bpy.data.materials.new(f"Filament {k}")
+        m.diffuse_color = c
+        m.roughness = 0.35
+        m.metallic = 0.0
+        mats[k] = m
+    for d, o in P.items():
+        k = REEKS.get(d, "wit")
+        for slot in o.material_slots:
+            if slot.material is None or "rood" not in slot.material.name.lower():
+                slot.link = "OBJECT"
+                slot.material = mats[k]
+        if not o.material_slots:
+            o.data.materials.append(mats[k])
+    lo, hi = bbox_w(list(P.values()))
+    r = GROOT * 0.17
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=r, depth=GROOT * 0.035,
+                                        location=((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - GROOT * 0.0185))
+    sok = bpy.context.active_object
+    sok.name = "Sokkel (opname)"
+    ms = bpy.data.materials.new("Sokkel"); ms.diffuse_color = (0.035, 0.05, 0.08, 1); ms.roughness = 0.3
+    sok.data.materials.append(ms)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=r * 1.015, depth=GROOT * 0.006,
+                                        location=sok.location - Vector((0, 0, GROOT * 0.012)))
+    rand = bpy.context.active_object
+    mr = bpy.data.materials.new("Sokkelrand"); mr.diffuse_color = KLEUR["teal"]; rand.data.materials.append(mr)
+    th = bpy.context.preferences.themes[0].view_3d.space.gradients
+    th.background_type = "LINEAR"
+    th.high_gradient = (0.16, 0.10, 0.30)  # paars boven
+    th.gradient = (0.03, 0.05, 0.10)  # donkerblauw onder
+    kies([])
+    log("huisstijl aan")
+
+
+def stijl_beeld(sp):
+    sp.shading.type = "SOLID"
+    sp.shading.light = os.environ.get("STIJL_LICHT", "MATCAP")
+    if sp.shading.light == "MATCAP":
+        sp.shading.studio_light = os.environ.get("STIJL_MATCAP", "basic_side.exr")
+    sp.shading.color_type = "MATERIAL"
+    sp.shading.background_type = "THEME"
+    sp.shading.show_specular_highlight = True
+    sp.shading.show_shadows = False
+    sp.shading.show_cavity = False
+    ov = sp.overlay
+    for k in ("show_floor", "show_axis_x", "show_axis_y", "show_axis_z", "show_cursor", "show_text", "show_stats",
+              "show_object_origins", "show_outline_selected", "show_relationship_lines", "show_extras",
+              "show_annotation", "show_ortho_grid"):
+        if hasattr(ov, k):
+            setattr(ov, k, False)
+    for k in ("show_region_toolbar", "show_region_header", "show_region_tool_header", "show_region_ui",
+              "show_region_hud", "show_gizmo"):
+        if hasattr(sp, k):
+            setattr(sp, k, False)
+
+
+if STIJL and P:
+    huisstijl()
 ARM_G = float(os.environ.get("ARM_G", "50"))
 ARM_AS = os.environ.get("ARM_AS", "x")
 log(f"AZ0 {AZ0}, maat {GROOT:.0f}")
@@ -367,6 +444,11 @@ def stand(t, sp, r3, n):
         if n == 0 and "head" in P:
             kies([P["head"]])
         kijk(r3, J["neck"]["p"] + Vector((0, 0, GROOT * 0.04)), GROOT * 0.36, 15 + 20 * ease(u), 84)
+    elif CLIP == "nekuit":  # hoofd los van de nek: de kogel op de nek, de kom in het hoofd
+        if n == 0:
+            kies([])
+        zet({}, uit=ease((t - 0.5) / 1.5), alleen=["head"], uit_mm=GROOT * 0.12)
+        kijk(r3, J["neck"]["p"] + Vector((0, 0, GROOT * 0.05)), GROOT * 0.42, 20 + 25 * ease(u), 72)
     elif CLIP in ("fitpan", "fitscharnier"):
         obs = FIT_K if CLIP == "fitpan" else FIT_S
         lo, hi = bbox_w(obs)
@@ -465,7 +547,7 @@ def _tik():
             log(f"FOUT venster niet {WIN}")
             bpy.ops.wm.quit_blender(); return None
         with bpy.context.temp_override(window=w, area=ar, region=[r for r in ar.regions if r.type == "WINDOW"][0]):
-            bpy.ops.screen.screen_full_area()
+            bpy.ops.screen.screen_full_area(use_hide_panels=STIJL)
         state["fase"] = 1
         return 0.6
     if state["fase"] == 1:
@@ -485,6 +567,9 @@ def _tik():
                         r.active_panel_category = "Click Joints"
                     except Exception as e:
                         log(f"tab: {e}")
+        if STIJL:
+            stijl_beeld(sp)
+            w.screen.show_statusbar = False
         if RIG:
             RIG.show_in_front = CLIP in ("avatar", "botten")
             RIG.hide_viewport = CLIP not in ("avatar", "botten")

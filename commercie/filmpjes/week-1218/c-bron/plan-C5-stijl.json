@@ -1,0 +1,73 @@
+{
+ "hook": "HER NECK CAN'T BE A HINGE",
+ "zinnen": [
+  {
+   "tekst": "A neck can't be a hinge.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-nek.mp4",
+    "van": 0.3,
+    "tot": 1.8
+   }
+  },
+  {
+   "tekst": "A head tilts, nods and turns.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-nek.mp4",
+    "van": 1.5,
+    "tot": 3.5
+   }
+  },
+  {
+   "tekst": "So the neck gets a ball joint.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-nek.mp4",
+    "van": 2.5,
+    "tot": 4.5,
+    "zoom": 0.08
+   }
+  },
+  {
+   "tekst": "On this figure, 20 degrees each way.",
+   "uitspraak": "On this figure, twenty degrees each way.",
+   "groot": "±20°",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-nek.mp4",
+    "van": 0.0,
+    "tot": 2.0
+   }
+  },
+  {
+   "tekst": "The ball sits on top of the neck.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-nekuit.mp4",
+    "van": 1.2,
+    "tot": 2.8
+   }
+  },
+  {
+   "tekst": "The socket is inside the head.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-nekuit.mp4",
+    "van": 2.6,
+    "tot": 4.0,
+    "zoom": 0.08
+   }
+  },
+  {
+   "tekst": "Back on, and she can look around.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-nek.mp4",
+    "van": 0.3,
+    "tot": 2.6
+   }
+  },
+  {
+   "tekst": "Ball for the neck, hinge for the knee.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-rood.mp4",
+    "van": 4.0,
+    "tot": 5.5
+   }
+  }
+ ]
+}

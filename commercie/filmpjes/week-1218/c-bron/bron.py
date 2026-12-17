@@ -16,6 +16,7 @@ FEITEN = """## Feiten en bronnen
 - Algemene printkennis zonder getal ("elke printer is anders", "te strak draait niet, te los flapt") is uitleg, geen meting van ons. Niet geprint door ons; geen uitspraak dat iets klikt.
 
 ## Beeld
+C7 (17 dec, tweede versie): huisstijl van de hoofdchat, `opname_c.py` met STIJL=1: per deel een filamentkleur (Solid met matcap basic_side), donkere gradiënt, sokkel, geen Blender-UI; de labels tekent Pro zelf.
 Alleen echte schermopnames uit Blender, geen AI-beeld:
 - `commercie/filmpjes/ruw-voor-codex/d-*.mp4`: Blender 5.3, Pro 1.2.30, AvatarSample_D 300 mm (zie `../pilot-pro/voorlees.md`).
 - `dortus-site/click-joints/media/clips/clip-2,3,4,5`: echte schermopnames (gekeurd 14 dec, `commercie/plaatsrij/2026-12-14-clips-week.md`); de bovenbalk met merknaam en de onderregel zijn weggesneden.

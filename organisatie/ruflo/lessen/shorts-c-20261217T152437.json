@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-c-20261217T152437",
+   "namespace": "dortus",
+   "value": "libass laat de kop weg als er een ondertitelwoord van 0 s in het ass staat; huisstijl in Blender: Solid met matcap basic_side, materiaalkleur per deel, theme-gradient, use_hide_panels",
+   "tags": [
+    "shorts-c"
+   ],
+   "createdAt": 1797521077545,
+   "updatedAt": 1797521077545
+  }
+ ]
+}

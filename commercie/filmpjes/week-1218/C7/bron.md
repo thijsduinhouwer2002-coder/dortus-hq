@@ -7,7 +7,7 @@ Titel: Her Skeleton Decided Where to Cut This 30 cm Figure, in Blender
 |---|---|---|
 | 0.00 s | The bones decide where to cut. | botten.mp4 1.2-3.0 s |
 | 1.88 s | Your avatar already has a skeleton. | d-1-avatar-draai.mp4 0.0-1.8 s |
-| 4.29 s | Each big bend in the rig becomes a joint. | d-1-avatar-draai.mp4 1.5-3.5 s |
+| 4.29 s | Each big bend in the rig becomes a joint. | s-botten.mp4 1.0-3.4 s |
 | 6.95 s | The joints go where the bones bend. | botten.mp4 0.0-1.4 s |
 | 8.93 s | A ball at the shoulder. | d-5a-kogel.mp4 0.0-3.2 s |
 | 10.34 s | A hinge at the knee. | d-5b-scharnier.mp4 0.3-3.2 s |
@@ -25,6 +25,7 @@ Titel: Her Skeleton Decided Where to Cut This 30 cm Figure, in Blender
 - Algemene printkennis zonder getal ("elke printer is anders", "te strak draait niet, te los flapt") is uitleg, geen meting van ons. Niet geprint door ons; geen uitspraak dat iets klikt.
 
 ## Beeld
+C7 (17 dec, tweede versie): huisstijl van de hoofdchat, `opname_c.py` met STIJL=1: per deel een filamentkleur (Solid met matcap basic_side), donkere gradiënt, sokkel, geen Blender-UI; de labels tekent Pro zelf.
 Alleen echte schermopnames uit Blender, geen AI-beeld:
 - `commercie/filmpjes/ruw-voor-codex/d-*.mp4`: Blender 5.3, Pro 1.2.30, AvatarSample_D 300 mm (zie `../pilot-pro/voorlees.md`).
 - `dortus-site/click-joints/media/clips/clip-2,3,4,5`: echte schermopnames (gekeurd 14 dec, `commercie/plaatsrij/2026-12-14-clips-week.md`); de bovenbalk met merknaam en de onderregel zijn weggesneden.

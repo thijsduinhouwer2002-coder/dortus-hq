@@ -1,0 +1,9 @@
+Print these 5 test joints before your figure.
+
+Every printer prints a little differently. The fit test strip is five ball joints from 0.10 to 0.30 mm clearance, each with its number on top, plus a hinge strip. Print them, then use the clearance of the one that turns without wobble.
+
+Add-on: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=tiktok-short-c3&utm_medium=short&utm_campaign=week1218
+Digital files only; we did not print this ourselves.
+Voice: AI text to speech
+
+#3dprinting #blender #vroid #balljoint #articulated #bjd
