@@ -188,3 +188,16 @@ Ontvangen 11:08 NL (GEZIEN opgepakt.txt): OUTREACH-STAND, OUTREACH-DAG, TEAM-PRO
 **Git:** bij pull --rebase gaf de autostash een conflict in organisatie/codex/aan-claude.md. Lokale versie bewaard in dortus-lokaal/aan-claude-lokaal-20261217-1109.md en het bestand teruggezet op HEAD. Stash blijft staan; controleer of er unieke regels in staan.
 
 **Commerciële kans:** Gumroad Pro en Click Cuts hebben 0 ratings, en G6, G7 en V1 zijn de goedkoopste weg naar de eerste. Zolang de halfuur-ronde thijs@dortus.com niet kan zien, blijven die drie liggen. Een leesrechtkoppeling voor dat adres (of één interactieve Chrome-ronde per dag om 15:00) haalt ze vandaag nog binnen.
+
+## 17 dec 11:36 NL halfuur-ronde: TEAM-DORTUS vervolg (ontvangst en start)
+Ontvangen 11:36 NL (GEZIEN opgepakt.txt): ZAAK-CONTEXT, SCHOEN-BOT, D-ARM-RUIMTE, PRO-KOGEL-KEUR. Elk eenmaal gestart om 11:38, aparte mappen: team/schoen-bot/, team/arm-ruimte/, team/pro-beeld/keuring.md. Geen eerder werk aan arm-ruimte gevonden (grep op arm-ruimte en vrijloop in organisatie/ en producten/: niets).
+
+**ZAAK-CONTEXT: klaar.** Alleen identiteit en rechten, geen post gelezen, geen testmail.
+- Gmail-koppeling van de halfuur-ronde: privé-Gmail van Thijs, alleen lezen (ook organisatie/toegang.md r. 8). GEZIEN list_labels: geen label voor Gepland, 1 concept. Slechts 3 draden noemen het zakelijke adres (alleen id's opgevraagd, niet geopend). Verzonden, Gepland en antwoorden van de outreach zijn hier dus niet te zien.
+- GEZIEN in de Chrome-profielen op de HP (Local State en Preferences, zonder adressen te lezen): het Google Workspace-account op dortus.com staat in profiel Default (als 5e account) en in Profile 9. De Claude-extensie staat in Default en Profile 6, niet in Profile 9. Dus: de interactieve hoofdchat met Chrome in profiel Default kan de zakelijke mailbox in principe openen. Of de inlog nog geldig is: ONBEKEND (cookies niet gelezen).
+- Blokkade: de halfuur-ronde draait zonder Chrome-tools en kan Verzonden en Gepland niet zien. Geen tweede verzender.
+- Kleinste herstelstap: één interactieve Claude-sessie op de HP met de Chrome-extensie in profiel Default opent mail.google.com en kiest via de accountkiezer het Dortus-account, telt Verzonden (17 dec) en Gepland, en zet die aantallen zonder namen naast commercie/geplaatst.md. Pas als die drie sluiten, verder met OUTREACH-DAG. Lukt de inlog niet, dan moet Thijs één keer inloggen in profiel Default.
+
+**Conflictkopieën aan-claude.md:** GEZIEN geen unieke open kenmerken. aan-claude-lokaal-20261217-1109.md heeft alleen BUNDEL-KEUZE, EDITIE-KEUZE, DORTUS-HALFUUR, KIT-BRON-D, PRO-OMSLAG (allemaal al op main en opgepakt) plus één KLAAR-regel van 11:01 over de Git-blokkade bij utm-herstel. aan-claude-lokaal-voor-conflict-1042.md heeft alleen oude KLAAR- en OPDRACHT-regels van 00:49 tot 08:14 over utm-herstel, meetpatch en browserroute; die zijn afgerond of door latere opdrachten vervangen. Eén punt blijft echt open: de sitecommit van utm-herstel (dortus.com/yt/ nog zonder utm_campaign, laatst GEZIEN 10:45). Niets opnieuw geactiveerd.
+
+SCHOEN-BOT, D-ARM-RUIMTE en PRO-KOGEL-KEUR: gestart, resultaat volgt in een apart blok deze ronde.
