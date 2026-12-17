@@ -1,0 +1,3 @@
+set -eu
+ffmpeg -y -loglevel error -i master.mp4 -filter_complex "[0:v]fps=12.5,scale=672:224:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 trio.gif
+ffmpeg -y -loglevel error -i master.mp4 -c:v libx264 -preset slow -threads 2 -crf 20 -pix_fmt yuv420p -movflags +faststart trio.mp4

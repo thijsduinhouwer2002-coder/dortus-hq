@@ -14,7 +14,7 @@
 
 **Parallel bij maker C** · Gebruik de bestaande studioscène voor C5 en C3. C7 is al ingepland. Geen tweede boeking.
 
-KLAAR 17-12-2026 18:16 NL [Trio en robot](winkelbeelden/trio-1712/README.md) | GEZIEN nieuwe proeven. Geen plaatsing.
+KLAAR 17-12-2026 18:29 NL [Animatiestudio](winkelbeelden/animatiestudio/README.md) | GEZIEN 2 drietallen, 53 delen, GIF en MP4 intern. Geen plaatsing.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
