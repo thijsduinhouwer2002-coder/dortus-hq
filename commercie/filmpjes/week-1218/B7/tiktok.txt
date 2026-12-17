@@ -1,0 +1,11 @@
+My Barbarian Stood Stiff, So I Posed Him Before Cutting
+
+Ctrl Tab for Pose Mode, R to rotate a bone, then in Object Mode Ctrl A, Visual Geometry to Mesh. The pose is now in the mesh.
+
+Click Joints Pro for Blender cuts a rigged figure into printable parts with joints, with one button (Figure from rig): https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=tiktok-short-b7&utm_medium=short&utm_campaign=week1218
+
+Digital files only; we did not print this ourselves.
+Voice: AI text to speech (Kokoro).
+Model: Barbarian (KayKit Adventurers by Kay Lousberg, CC0).
+
+#blender #3dprinting #blendertips #rigging

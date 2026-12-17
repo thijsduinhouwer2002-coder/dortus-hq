@@ -241,6 +241,10 @@ def opbouw():
 def kijk(sp, doel, afstand, az, el, schuif=0.17):
     """schuif: het onderwerp iets naar links, zodat het zijpaneel (N) het niet bedekt."""
     r = sp.region_3d
+    i_, u_ = stuk(state.get('t', 0))
+    if i_ == len(STARTS) - 1:
+        az += 55 * ease(u_)
+        afstand *= 1 - 0.08 * ease(u_)
     q = Euler((math.radians(el), 0, math.radians(az))).to_quaternion()
     rechts = q @ Vector((1, 0, 0))
     r.view_location = Vector(doel) + rechts * (afstand * (schuif if state.get('paneel') else 0.0))
@@ -283,6 +287,7 @@ STAPPEN = {
     'B3': [(3, 0.08, ('separate',)), (3, 0.50, ('esc',))],
     'B4': [(3, 0.03, ('menu', 'VIEW3D_MT_object_context_menu', (180, 640))), (3, 0.30, ('esc',)),
            (3, 0.32, ('menu', 'B_MT_set_origin', (200, 600))), (3, 0.62, ('esc',))],
+    'B5': [(2, 0.02, ('menu', 'TOPBAR_MT_file_export', (200, 600))), (2, 0.28, ('esc',))],
     'B7': [(5, 0.05, ('menu', 'VIEW3D_MT_object_apply', (200, 640))), (5, 0.55, ('esc',))],
 }
 
@@ -392,14 +397,14 @@ def stand(t, w, ar):
             sp = ar.spaces.active
         if ar.type == 'VIEW_3D':
             sp.shading.color_type = 'RANDOM' if (NAAM != 'B3' or (i >= 4)) else 'SINGLE'
-        doel, afst = (0, 0, 155), 400
+        doel, afst = (0, 0, 150), 330
         az = 195 + 6 * t
         if NAAM == 'B3':
             j = S.get('j')
             if i == 0:
-                kies([], None)
+                kies([j], j) if u > 0.12 else kies([], None)
             elif i == 1:
-                kies([j], j) if u > 0.25 else kies([], None)
+                kies([j], j)
             elif i in (2, 3):
                 if bpy.context.object.mode != 'EDIT':
                     kies([j], j)
@@ -448,7 +453,7 @@ def stand(t, w, ar):
             if i in (0, 1, 4):
                 bb = [arm.matrix_world @ Vector(c) for c in arm.bound_box]
                 m = sum(bb, Vector()) / 8
-                doel, afst = (m.x * 0.6, m.y * 0.6, 200), 300
+                doel, afst = (m.x * 0.8, m.y * 0.8, 205), 210
             kijk(sp, doel, afst, az, 82)
             return
         if NAAM == 'B5':
@@ -557,7 +562,10 @@ def stand(t, w, ar):
                 kies(ms, ms[0])
         else:
             kies([], None)
-        kijk(sp, (0, 0, 1.1), 3.7, 195 + 5 * t, 85, 0.2)
+        if 'h' not in S:
+            S['h'] = max((o.matrix_world @ Vector(c)).z for o in ms for c in o.bound_box)
+        h = S['h']
+        kijk(sp, (0, 0, h * 0.5), h * 1.45, 195 + 5 * t, 85, 0.2)
         return
 
 
@@ -592,7 +600,7 @@ KLEUREN = [(1.0, 0.35, 0.05, 1), (0.05, 0.75, 1.0, 1), (1.0, 0.8, 0.05, 1), (0.9
            (0.2, 0.9, 0.3, 1), (0.6, 0.3, 1.0, 1), (1.0, 0.5, 0.75, 1), (0.1, 0.45, 1.0, 1),
            (0.95, 0.95, 0.95, 1), (1.0, 0.15, 0.1, 1), (0.0, 0.85, 0.7, 1)]
 EEN_KLEUR = {'B1': 0, 'B2': 0, 'B6': 1}
-PANEEL = {'B1': {2, 6}, 'B2': {0, 4, 5}, 'B6': {3, 4, 5}}
+PANEEL = {'B1': {0, 1, 2, 6}, 'B2': {0, 4, 5}, 'B6': {3, 4, 5}}
 
 
 def kleur_alles():
@@ -607,6 +615,13 @@ def thema():
     th.background_type = 'LINEAR'
     th.high_gradient = (0.13, 0.15, 0.22)
     th.gradient = (0.02, 0.02, 0.04)
+    try:
+        v = prefs.themes[0].view_3d
+        v.wire_edit = (0.78, 0.8, 0.86)
+        v.vertex = (0.85, 0.86, 0.9)
+        v.vertex_size = 1
+    except Exception as e:
+        print('thema', e)
 
 
 def schaduw(sp):
@@ -674,8 +689,13 @@ def _tik():
         (UIT / 'opname.json').write_text(json.dumps({'fps': FPS, 'n': n, 'blender': bpy.app.version_string}, indent=2))
         bpy.ops.wm.quit_blender()
         return None
+    state['t'] = momenten[n]
     with bpy.context.temp_override(window=w, area=ar):
         r = stand(momenten[n], w, ar)
+    groot = 1.9 if ar.type == 'PROPERTIES' else 0.9
+    if abs(prefs.view.ui_scale - groot) > 0.01:
+        prefs.view.ui_scale = groot  # leesbaar op een telefoon (keuring v1)
+        return 0.3
     if ar.type == 'VIEW_3D':
         schaduw(ar.spaces.active)
         wil = stuk(momenten[n])[0] in PANEEL.get(NAAM, set())

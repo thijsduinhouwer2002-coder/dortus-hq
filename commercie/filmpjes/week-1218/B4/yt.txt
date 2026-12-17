@@ -1,0 +1,11 @@
+My 30 cm VRoid Figure's Arm Swung Away, So I Fixed the Origins
+
+After separating, every part keeps its origin on the floor. A, right click, Set Origin, Origin to Geometry.
+
+Click Joints Pro for Blender cuts a rigged figure into printable parts with joints, with one button (Figure from rig): https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-b4&utm_medium=short&utm_campaign=week1218
+
+Digital files only; we did not print this ourselves.
+Voice: AI text to speech (Kokoro).
+Model: VRoid AvatarSample_D (CC0, opengameart.org/content/vroid-studio-cc0-models), parts from our free 30 cm kit.
+
+#shorts #blender #3dprinting #vroid #blendertips

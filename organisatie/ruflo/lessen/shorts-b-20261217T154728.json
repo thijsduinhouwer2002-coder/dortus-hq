@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-b-20261217T154728",
+   "namespace": "dortus",
+   "value": "Shorts B v2: viewport-opnames op gradient halen de Cleave-lat niet (alle zes nee, beste B4 6/10); Cleave toont het eindbeeld (figuur in delen, kamer, sokkel), dus een tip-Short moet openen en eindigen op een gerenderd figuur in delen, niet op een Blender-venster. Let op: ui_scale 1.9 voor PROPERTIES maakt Units leesbaar, voor FILE_BROWSER duwt het de opties uit beeld",
+   "tags": [
+    "shorts-b"
+   ],
+   "createdAt": 1797522448573,
+   "updatedAt": 1797522448573
+  }
+ ]
+}
