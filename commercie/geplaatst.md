@@ -892,3 +892,6 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 17 dec 17:21 NL | outreach ronde 18 mail 7 (MidnightMan) GEPLAND 18:00 NL (VS-oost 12:xx), Gmail 'Verzending gepland' GEZIEN; naar voren gehaald van vr 18 dec op verzoek Thijs
 17 dec 17:21 NL | outreach ronde 18 mail 8 (DebugDevin) GEPLAND 18:20 NL (VS-oost 12:xx), Gmail 'Verzending gepland' GEZIEN; naar voren gehaald van vr 18 dec op verzoek Thijs
 17 dec 17:21 NL | outreach ronde 18 mail 9 (BigRig Creates) GEPLAND 18:40 NL (VS-oost 12:xx), Gmail 'Verzending gepland' GEZIEN; naar voren gehaald van vr 18 dec op verzoek Thijs
+17 dec 17:40 NL | outreach Z17-C mail 1 (Yena Youngblood) GEPLAND 19:00 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 8 gepland = 17
+17 dec 17:40 NL | outreach Z17-C mail 4 (Mint Fantome) GEPLAND 19:20 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 8 gepland = 17
+17 dec 17:40 NL | outreach Z17-C mail 5 (Dokibird) GEPLAND 20:20 NL, Gmail 'Verzending gepland' GEZIEN; dag 17 dec nu 9 verstuurd + 8 gepland = 17
