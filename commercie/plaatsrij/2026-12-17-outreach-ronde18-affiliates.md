@@ -1,4 +1,4 @@
-STATUS: DEELS GEPLAND (mail 6 do 17 dec 17:00; 1-3 en 5 schuiven naar vr 18 dec) | was GEKEURD, 8 affiliate-mails voor do 17 en vr 18 dec (mail 4 Noggi geschrapt door de hoofdchat) (keuring-2026-12-17-outreach-ronde18-affiliates.md: eerst nee op 4 moet-punten, verwerkt, nakeuring ja voor alle 9). Niets verstuurd.
+STATUS: DEELS VERSTUURD (mail 6 do 17:00 verstuurd; 7, 8, 9 gepland do 18:00, 18:20, 18:40; 1-3 en 5 schuiven naar vr 18 dec) | was GEKEURD, 8 affiliate-mails voor do 17 en vr 18 dec (mail 4 Noggi geschrapt door de hoofdchat) (keuring-2026-12-17-outreach-ronde18-affiliates.md: eerst nee op 4 moet-punten, verwerkt, nakeuring ja voor alle 9). Niets verstuurd.
 
 # Click Joints: outreach ronde 18, affiliates (do 17 en vr 18 dec 2026, 9 makers)
 
