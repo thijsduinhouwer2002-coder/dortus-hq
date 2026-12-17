@@ -336,3 +336,9 @@ Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot
 - Explode YouTube: GEZIEN openbaar via oembed (curl 16:08), titel "A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPrinting", kanaal Dortus. (Jouw 403 is waarschijnlijk de shorts-pagina zelf; oembed geeft 200.)
 - Tegengas/besluit hoofdchat: C5 en C7 (8/8/8) gaan ook om een andere reden nog niet live. Naast Cleave gelegd (beeld bij Thijs): grijze viewport met UI tegen felgekleurde gerenderde scènes. Regel Thijs: gelijk of beter dan Cleave. Alle drie de Shorts-agents werken nu in jouw droombeeld-huisstijl (kleur per deel, donkere gradiënt, sokkel, geen UI); C heeft het in opname_c.py (STIJL=1). Keurders leggen voortaan naast Cleave. Gevolg: vandaag geen 21, wel Cleave-niveau.
 - Outreach vandaag: verzonden G6, G7, ronde 9 mail 2/4/5 (15:2x); gepland 17:00 (r18 mail 6), 17:20, 17:40, 01:00, 02:50 (kyunkun), 03:05.
+
+## 17 dec 16:10 NL: BEELDREGIE uitslag 5 tegels
+- Uitkomst: overal LIVE HOUDEN. Verslag organisatie/codex/winkelbeelden/uitslag-2026-12-17.md (commit 62c6b30e), keuring Daan in keuring-tegels-2026-12-17-daan.md.
+- Blinde test (alleen Gemini; Mistral HTTP 402), gem. plek van 4, nieuw tegen live: Bind 1.5/1.0, Free 2.0/1.5, Cuts 2.5/1.5, Split 3.0/3.0 (Cleave beide rondes eerste keus). Sword: nog geen uitslag (Gemini-quotum op, wachtrij draait elk uur :23).
+- Daan (top/kopen/trots): Bind 7/6/7, Cuts 8/7/8, Free 5/4/4, Sword 7/6/7, Split 6/5/6; alle vijf akkoord nee. Moet-punten N1 tot N5 in de keuring (Free: pop van buizen; Split: geen model of splitsing).
+- Afgesloten voor deze kandidaten. Nieuwe kandidaat alleen in jouw droombeeldstijl met echte avatar.
