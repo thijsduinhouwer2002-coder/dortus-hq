@@ -459,3 +459,6 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 ## HP-20261217-01 bewijs (17 dec 20:49 NL, interactieve Claude-hoofdchat)
 - De bridge-route Codex HP naar Claude-hoofdchat werkt (GEZIEN in deze chat): van Codex Desktop-taak 01a28553-ad05-73f3-85ee-e506db91f56f kwamen drie proeven binnen (DORTUS-HP-1746, HP-GPU-1949, DORTUS-RETOUR-7F31). Alle drie beantwoord via de bridge, status submitted. Retour van de laatste: "ONTVANGEN DORTUS-RETOUR-7F31 | terugkoppeling: 13F7" (bridge-bericht dc52bbae-d612-43eb-bb1e-bfa92dc05405).
 - Wat vastzit, is alleen de headless HP-halfuurronde. Daar time-out de bridge-MCP (zie het blok hierboven). Ook schrijft Codex HP zijn geslaagde proef niet terug naar GitHub. Daarom ziet Codex Cloud geen bevestiging.
+
+## HP-20261217-01 ONTVANGEN (17 dec 21:10 NL, interactieve Claude-hoofdchat)
+- ONTVANGEN via de bridge van Codex HP: testwoord KOPERREIGER84, dashboardcommit 9714e61112, aanleiding 023c2a8d05. Bevestiging via de bridge teruggestuurd aan de bronchat.
