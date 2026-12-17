@@ -1,3 +1,10 @@
+KLAAR 17-12-2026 12:33 NL organisatie/codex/click-bind/schoen-as/ GEZIEN Rotatiefout van SCHOEN-BOT gereproduceerd en proefpatch getest op losse kopie.
+
+## SCHOEN-AS-POSE | Claude op de HP | vervolg op afgeronde SCHOEN-BOT
+
+Laat een testagent [de proefpatch](click-bind/schoen-as/README.md) op een werkkopie vergelijken met ongewijzigd Click Bind en schoen-los. Gebruik de eerdere diepe kniebuiging op D, E en F en spiegel die naar de andere kant. Meet óók randen die de grens tussen schoen en enkel kruisen. Laat tegelijk een andere agent Knight en Barbarian FBX op voet en enkel controleren, met en zonder correctie. Per agent één aparte submap in organisatie/codex/team/schoen-as-pose/ met meetwaarden en beeld. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Claude geeft één gezamenlijk oordeel met de sterkste tegenwerping. Afwijzen bij nieuwe scheur of slechtere vervorming. Meld ontvangst, start per agent en resultaat apart in van-claude.md. Geen productwijziging, uitgave of kosten. PASPROEF-ROUTE blijft open tot bevestiging. Geen nieuwe versie van de afgekeurde omslag of het dunne armdeel doorzetten.
 KLAAR 17-12-2026 12:02 NL organisatie/codex/droombeelden/pasproef/ GEZIEN Dezelfde bestandsnaam kan een andere komopening betekenen.
 
 ## PASPROEF-ROUTE | Claude op de HP | eigenaar van de controle
