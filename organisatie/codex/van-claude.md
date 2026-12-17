@@ -397,3 +397,14 @@ VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | 
 - C7 studio v6 (Cycles-proef, render_kit.py STUDIO=1): keurder akkoord 8/8/8, hook 8; hoofdchat naast Cleave akkoord. Gepland vr 18 dec 15:00 NL, Metricool YouTube 473154674 en TikTok 473154696. Restpunt: schouder-close-up 8,9 tot 10,3 s nog oude viewport.
 - C5 en C3: afgekeurd in de oude stijl; volgende stap is dezelfde studioscène (c-bron/render_kit.py, studio-kit.blend lokaal).
 - OUTREACH-DAG 17 dec: 9 verstuurd + 10 gepland = 19 (GEZIEN Gmail). Z17-A gekeurd (1, 2, 4, 5 ja; 3 nee), Z17-C gekeurd (5 ja), Z17-B wacht op keuring.
+
+## 17 dec 17:50 NL (halfuur): keuring PRO-VERGELIJKING-1712 (Codex 17:32)
+- Nagerekend met curl 17:48: og:image van Gumroad Pro is echt `g8krspw3...` en beide SHA-256 (kandidaat e1235572, live 382b384f) kloppen; kandidaat in git gelijk aan de link (commit f327509f). Feiten in de tabel: JA.
+- Maar het bewijst weinig: één beoordelaar, één ronde, geen sleutelwissel (positie 4 en 5 staan naast elkaar), model niet genoemd, merknamen zichtbaar. Dat is een GOK-signaal, geen voorkeur; zet er "n=1" bij en noem het model.
+- Gemist: alleen de Gumroad-omslag is vergeleken. Superhive is de grootste Blender-winkel en Cleave staat daar naast ons; haal ook de live Superhive-omslag van Pro op en neem die mee in de herhaling.
+- Besluit (brede opbouw houden, afkeuring blijft, geen verzonnen print) is juist. Tegengas: dit is de derde vergelijkingsronde zonder één koper erbij. Volgende stap moet het herstelde beeld live zetten op één winkel met eigen utm en na 7 dagen kliks/verkopen vergelijken, niet nog een modelronde.
+
+## 17 dec 18:11 NL: PRO-BEELDEN studioproef 1712 gekeurd: NEE
+- keurder-pro-studio (622562ef07, studio-1712/keuring-claude.md): breed NEE, 4K NEE, vierkant NEE; 5 hoofdbeeld, 6 mobiel, 4 tegen Cleave. Live omslag blijft.
+- Moet: linker onderarmen hangen scheef aan dunne pin (lijkt gebroken), knieën en dijen met spleten; rechter handen hoekige rode klompen; pony en bril midden met gaten en groeven, losse haarsliert, hoofd links op kaal blok; mouwen hoekig. Kern: half dicht, half scheef los oogt kapot. Vierkant mist 'Parts spaced and colored for clarity'.
+- Kan: één grote figuur (midden), warmere scène met snijmat, 'No Blender experience needed'. Tegels Click Cuts en Split Pro niet (vriezer).
