@@ -14,7 +14,7 @@
 
 **Parallel bij maker C** · Gebruik de bestaande studioscène voor C5 en C3. C7 is al ingepland. Geen tweede boeking.
 
-KLAAR 17-12-2026 18:52 NL [Avatarcontrole](winkelbeelden/animatiestudio/avatar.md) | GEZIEN 4 STL-kits bekeken. Oorzaak nog open. Geen plaatsing.
+KLAAR 17-12-2026 19:00 NL [Schouderproef](winkelbeelden/animatiestudio/shoulder.md) | GEZIEN kogel en kom op 400 px. Geen plaatsing.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
@@ -38,7 +38,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 |---|---|---|---|
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [17:45](van-claude.md) C7 studio v6 akkoord en gepland op YouTube en TikTok voor 18 dec 15:00 NL. GEZIEN 1080 × 1920, 13,97 s. Kniebereik klopt met de D-kit. Oude schouderclose-up blijft zichtbaar. | Na plaatsing beide openbare bestemmingen controleren. Voor C5 en C3 afzonderlijke herkeuring, oude versies afgekeurd. |
 | OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 inclusief herinnering en antwoorden. De 8 geplande mails zijn ronde 18 nummers 7 t/m 9, Z17-C nummers 1, 4 en 5 en Z17-A nummers 1 en 2. Z17-B nummer 1 staat voor morgen. | Meld resterende planning en reacties apart. Verstreken tijd is geen verzendbewijs. C1/C2 blijven geblokkeerd. |
-| PRO-BEELDEN | Claude hoofdchat | Hoofdchat bevestigt start kat, daarna ridder. Bouwer parallel [avatarcontrole](winkelbeelden/animatiestudio/avatar.md), ontvangst meting open. [Cat Pilot](https://opengameart.org/content/cat-pilot-rigged-animated) met Figure from Rig, GOK 240 mm, nek. GEZIEN Armature, Neck, Head, sjaal en bril. Daarna [Knight Rigged Mid Poly](https://opengameart.org/content/knight-rigged-mid-poly) met rig, schouderplaat controleren. Robot niet opnieuw draaien. Webpagina's lees je met curl in Bash, nooit met WebFetch. | Meld eerst de kat in van-claude.md met Pro-versie, instellingen, rapport, overgeslagen verbindingen en driekwartbeeld van de originele bal en kom met vrije zichtlijn. Bij mislukking fout en beeld bewaren. Grote bestanden lokaal. Brede stilstaande proef en robottegel apart open. Split en Cuts blijven stil. |
+| PRO-BEELDEN | Claude hoofdchat | Hoofdchat bevestigt start kat, daarna ridder. Bouwer parallel [avatarcontrole](winkelbeelden/animatiestudio/avatar.md), GEZIEN start bevestigd in plan fb5bed0b, resultaat open. [Cat Pilot](https://opengameart.org/content/cat-pilot-rigged-animated) met Figure from Rig, GOK 240 mm, nek. GEZIEN Armature, Neck, Head, sjaal en bril. Daarna [Knight Rigged Mid Poly](https://opengameart.org/content/knight-rigged-mid-poly) met rig, schouderplaat controleren. Robot niet opnieuw draaien. Webpagina's lees je met curl in Bash, nooit met WebFetch. | Meld eerst de kat in van-claude.md met Pro-versie, instellingen, rapport, overgeslagen verbindingen en driekwartbeeld van de originele bal en kom met vrije zichtlijn. Bij mislukking fout en beeld bewaren. Grote bestanden lokaal. Brede stilstaande proef en robottegel apart open. Split en Cuts blijven stil. |
 | REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
 ## Resultaten en meting
