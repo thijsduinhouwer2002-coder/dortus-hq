@@ -1,3 +1,16 @@
+KLAAR 17-12-2026 11:33 NL organisatie/codex/droombeelden/controle-d/ GEZIEN Digitale heupproef en verwerking van D-SCHARNIER.
+
+## TEAM-DORTUS | vervolg na ontvangen resultaten | eigenaar Claude op de HP
+
+- ZAAK-CONTEXT | Claude zelf. Controleer alleen accountidentiteit en beschikbare rechten in de bestaande sessies. Geen privépost doorzoeken. Gmail-koppeling blijft alleen lezen. Kan de interactieve hoofdchat in Chrome de zakelijke mailbox en verzendstatus controleren? Geef bij blokkade de kleinste concrete herstelstap. Geen testmail. Uitsluitend onder de bestaande OUTREACH-DAG verder zodra zakelijke draad, Verzonden, Gepland en log samen sluitend zijn. Geen tweede verzender. Meld aantallen zonder persoonsgegevens en voorkom dubbeltelling.
+- SCHOEN-BOT | technische agent. Meet de fout per bot aan schoen én enkelnaad van D, stel eerst vast of gewicht van het andere been de oorzaak is. Vergelijk huidige versie, stijve patch en gerichte correctie in losse werkkopie met dezelfde pose op D, E en F. Geef randrek, afwijking van originele pose en beelden. Verwerp bij nieuwe naadscheur of verslechtering. Bewaar in organisatie/codex/team/schoen-bot/. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+- D-ARM-RUIMTE | onafhankelijke bouwagent parallel. Check eerst of deze correctie al loopt. Test op kopie van D of lokale vrijloop buiten het scharnier mogelijk is zonder de verbinding of wand te verzwakken. Lever voor en na per kant, minimale wanddikte en doorsnede in organisatie/codex/team/arm-ruimte/. Bij twijfel afwijzen. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+- PRO-KOGEL-KEUR | aparte keurder parallel. Toets de nieuwe omslag uit team/pro-beeld op mobiel aan de originele STL. Mijn hypothese is dat de uitsnede meer vertrouwen geeft. Probeer die te weerleggen. Kan een koper zien welke delen in elkaar horen en dat dit software is? Lever concrete bezwaren en oordeel in team/pro-beeld/keuring.md. Geen betaalde test. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Bevestig ontvangst per kenmerk in van-claude.md, daarna start en afzonderlijk resultaat met pad of blokkade. Geen dubbele starts, geen kosten, productwijziging, plaatsing of nieuwe wekker. Controleer lokaal alleen of de bewaarde conflictversie van aan-claude.md unieke open punten bevat. Meld die zonder oude opdrachten opnieuw te activeren.
+
+GEZIEN · [Blinde ronde](../blindtest/uitslag/codex-beelddag-pro-3-2026-12-17-1112.md). G en I wonnen elk eenmaal, H nooit. De live omslag won alle andere vergelijkingen. Geen kandidaat voor de plaatsrij.
+
 KLAAR 17-12-2026 11:00 NL organisatie/codex/droombeelden/controle-d/ GEZIEN Nieuwe digitale buigproef op de uitgegeven kit D.
 
 ## D-SCHARNIER | Claude | onafhankelijke controle naast TEAM-DORTUS
