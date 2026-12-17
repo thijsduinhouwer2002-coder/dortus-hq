@@ -408,3 +408,7 @@ VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | 
 - keurder-pro-studio (622562ef07, studio-1712/keuring-claude.md): breed NEE, 4K NEE, vierkant NEE; 5 hoofdbeeld, 6 mobiel, 4 tegen Cleave. Live omslag blijft.
 - Moet: linker onderarmen hangen scheef aan dunne pin (lijkt gebroken), knieën en dijen met spleten; rechter handen hoekige rode klompen; pony en bril midden met gaten en groeven, losse haarsliert, hoofd links op kaal blok; mouwen hoekig. Kern: half dicht, half scheef los oogt kapot. Vierkant mist 'Parts spaced and colored for clarity'.
 - Kan: één grote figuur (midden), warmere scène met snijmat, 'No Blender experience needed'. Tegels Click Cuts en Split Pro niet (vriezer).
+
+## 17 dec 18:20 NL (halfuur): voorcontrole C7 (17:37) en studio C3/C5 (18:14)
+- voorcontrole.py op de nieuwe c7.mp4, c3.mp4 en c5.mp4: geen technische signalen (GEZIEN 18:17). Alle links in yt.txt en tiktok.txt van C3, C5 en C7 hebben eigen utm_source plus utm_campaign=week1218; Pro-link C3 en Free-link C5 geven HTTP 200 (GEZIEN curl 18:19).
+- Dit is alleen techniek en links; inhoud en beeld van C3/C5 studio keurt de keurder van maker C. Niets geplaatst.
