@@ -1,0 +1,385 @@
+{
+ "model": "D-orig",
+ "testmodel": "orig",
+ "blender": "5.3.0",
+ "hoogte_m": 1.6159,
+ "pose": "dij 60.0 graden voor, knie 85.0 graden achter, ander been in rust",
+ "meshes": {
+  "Face": 2148,
+  "Body": 7798,
+  "Hair001": 15206
+ },
+ "afgesplitst": [],
+ "schoenpunten_per_mesh_r_l": {
+  "Face": [
+   0,
+   0
+  ],
+  "Body": [
+   480,
+   480
+  ],
+  "Hair001": [
+   0,
+   0
+  ]
+ },
+ "naadparen": 55,
+ "naadparen_per_meshpaar": {
+  "Body + Face": 55
+ },
+ "kern_sha1": {
+  "basis": "ec47b97344ea",
+  "kort": "bbc2de2ab104"
+ },
+ "bind": {
+  "basis": {
+   "sec": 53.0,
+   "lege_punten": 0,
+   "versie": null
+  },
+  "kort": {
+   "sec": 74.6,
+   "lege_punten": 0,
+   "versie": null
+  }
+ },
+ "kanten": {
+  "r": {
+   "eigen": {
+    "schoen": {
+     "randen": 1067,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 480,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 480,
+     "rek_max": 46.0,
+     "rek_p99": 23.3,
+     "punten": 200,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "been_r": {
+     "randen": 2478,
+     "rek_max": 199.0,
+     "rek_p99": 48.0
+    },
+    "been_l": {
+     "randen": 2443,
+     "rek_max": 45.8,
+     "rek_p99": 0.0
+    },
+    "alles": {
+     "randen": 59084,
+     "rek_max": 320.4,
+     "rek_p99": 2.8
+    },
+    "grens": {
+     "randen": 38,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   },
+   "basis": {
+    "schoen": {
+     "randen": 1067,
+     "rek_max": 322.1,
+     "rek_p99": 172.1,
+     "punten": 480,
+     "afw_max": 7.0,
+     "afw_p95": 6.14
+    },
+    "enkel": {
+     "randen": 480,
+     "rek_max": 139.0,
+     "rek_p99": 120.4,
+     "punten": 200,
+     "afw_max": 4.89,
+     "afw_p95": 3.59
+    },
+    "been_r": {
+     "randen": 2478,
+     "rek_max": 322.1,
+     "rek_p99": 159.5
+    },
+    "been_l": {
+     "randen": 2443,
+     "rek_max": 95.4,
+     "rek_p99": 10.3
+    },
+    "alles": {
+     "randen": 59084,
+     "rek_max": 508.6,
+     "rek_p99": 26.8
+    },
+    "grens": {
+     "randen": 38,
+     "rek_max": 84.5,
+     "rek_p99": 84.0
+    }
+   },
+   "kort": {
+    "schoen": {
+     "randen": 1067,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 480,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 480,
+     "rek_max": 6.7,
+     "rek_p99": 2.2,
+     "punten": 200,
+     "afw_max": 1.69,
+     "afw_p95": 0.61
+    },
+    "been_r": {
+     "randen": 2478,
+     "rek_max": 321.0,
+     "rek_p99": 107.2
+    },
+    "been_l": {
+     "randen": 2443,
+     "rek_max": 95.4,
+     "rek_p99": 0.0
+    },
+    "alles": {
+     "randen": 59084,
+     "rek_max": 508.6,
+     "rek_p99": 10.3
+    },
+    "grens": {
+     "randen": 38,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   }
+  },
+  "l": {
+   "eigen": {
+    "schoen": {
+     "randen": 1067,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 480,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 480,
+     "rek_max": 46.0,
+     "rek_p99": 23.3,
+     "punten": 200,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "been_r": {
+     "randen": 2478,
+     "rek_max": 106.5,
+     "rek_p99": 0.0
+    },
+    "been_l": {
+     "randen": 2443,
+     "rek_max": 114.1,
+     "rek_p99": 47.1
+    },
+    "alles": {
+     "randen": 59084,
+     "rek_max": 333.3,
+     "rek_p99": 2.4
+    },
+    "grens": {
+     "randen": 38,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   },
+   "basis": {
+    "schoen": {
+     "randen": 1067,
+     "rek_max": 318.3,
+     "rek_p99": 183.5,
+     "punten": 480,
+     "afw_max": 7.18,
+     "afw_p95": 6.29
+    },
+    "enkel": {
+     "randen": 480,
+     "rek_max": 139.6,
+     "rek_p99": 122.2,
+     "punten": 200,
+     "afw_max": 4.99,
+     "afw_p95": 3.88
+    },
+    "been_r": {
+     "randen": 2478,
+     "rek_max": 327.9,
+     "rek_p99": 11.9
+    },
+    "been_l": {
+     "randen": 2443,
+     "rek_max": 318.3,
+     "rek_p99": 165.1
+    },
+    "alles": {
+     "randen": 59084,
+     "rek_max": 500.9,
+     "rek_p99": 27.2
+    },
+    "grens": {
+     "randen": 38,
+     "rek_max": 84.4,
+     "rek_p99": 83.8
+    }
+   },
+   "kort": {
+    "schoen": {
+     "randen": 1067,
+     "rek_max": 0.0,
+     "rek_p99": 0.0,
+     "punten": 480,
+     "afw_max": 0.0,
+     "afw_p95": 0.0
+    },
+    "enkel": {
+     "randen": 480,
+     "rek_max": 7.0,
+     "rek_p99": 2.4,
+     "punten": 200,
+     "afw_max": 1.69,
+     "afw_p95": 0.61
+    },
+    "been_r": {
+     "randen": 2478,
+     "rek_max": 327.9,
+     "rek_p99": 0.0
+    },
+    "been_l": {
+     "randen": 2443,
+     "rek_max": 287.9,
+     "rek_p99": 105.8
+    },
+    "alles": {
+     "randen": 59084,
+     "rek_max": 500.9,
+     "rek_p99": 9.9
+    },
+    "grens": {
+     "randen": 38,
+     "rek_max": 0.0,
+     "rek_p99": 0.0
+    }
+   }
+  }
+ },
+ "naad": {
+  "r": {
+   "eigen": {
+    "Body + Face": {
+     "mm": 0.0,
+     "pct_hoogte": 0.0
+    }
+   },
+   "basis": {
+    "Body + Face": {
+     "mm": 0.0,
+     "pct_hoogte": 0.0
+    }
+   },
+   "kort": {
+    "Body + Face": {
+     "mm": 0.0,
+     "pct_hoogte": 0.0
+    }
+   }
+  },
+  "l": {
+   "eigen": {
+    "Body + Face": {
+     "mm": 0.0,
+     "pct_hoogte": 0.0
+    }
+   },
+   "basis": {
+    "Body + Face": {
+     "mm": 0.0,
+     "pct_hoogte": 0.0
+    }
+   },
+   "kort": {
+    "Body + Face": {
+     "mm": 0.0,
+     "pct_hoogte": 0.0
+    }
+   }
+  }
+ },
+ "kern_bevat": {
+  "basis": {
+   "schoen_los": false,
+   "dijas": false,
+   "kort": false
+  },
+  "kort": {
+   "schoen_los": true,
+   "dijas": true,
+   "kort": true
+  }
+ },
+ "voorwaarde_op_basis": {
+  "Face": [
+   {
+    "schoenpunten": 0,
+    "wortel_gem": null
+   },
+   {
+    "schoenpunten": 0,
+    "wortel_gem": null
+   }
+  ],
+  "Body": [
+   {
+    "schoenpunten": 571,
+    "wortel_gem": 0.111
+   },
+   {
+    "schoenpunten": 571,
+    "wortel_gem": 0.1015
+   }
+  ],
+  "Hair001": [
+   {
+    "schoenpunten": 0,
+    "wortel_gem": null
+   },
+   {
+    "schoenpunten": 0,
+    "wortel_gem": null
+   }
+  ]
+ },
+ "kort_tegen_basis_punten_>1%": {
+  "Face": {
+   "punten": 2148,
+   ">1%": 0,
+   "max_halve_som": 0.0
+  },
+  "Body": {
+   "punten": 7798,
+   ">1%": 996,
+   "max_halve_som": 0.4932
+  },
+  "Hair001": {
+   "punten": 15206,
+   ">1%": 0,
+   "max_halve_som": 0.0
+  }
+ },
+ "sec_totaal": 162.4
+}
