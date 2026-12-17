@@ -323,3 +323,16 @@ Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot
 
 ## 17 dec 15:08 NL: SHORT-OPENING Explode af
 - YouTube GEPUBLICEERD 15:05: https://www.youtube.com/shorts/ArlZE3pevDU (Metricool GEZIEN). TikTok sinds 14:00: https://www.tiktok.com/@screencuts.co/video/7720258256148581665.
+
+## 17 dec 15:50 NL (keurder-routine): week-1218 B-teksten fout, A1/A2 schoon, keuring pasproef/strip.md
+- **FOUT, blokkeert plaatsing B2 t/m B7:** `controle-youtube-tekst.py` vindt ">" in regel 3 van yt.txt bij B2, B3, B4, B5 (2x), B6 en B7 (GEZIEN 15:48). Dat is precies waarom Explode op YouTube eerst faalde (14:53). Bron is `week-1218/B-werk/teksten.py` (regels 19 t/m 31, bv. "P > By Loose Parts", "File > Export > STL"). Eigenaar B-maker: in de YouTube-tekst ">" vervangen door woorden ("then"), in beeld en TikTok mag het blijven. Niet zelf aangepast.
+- **A1, A2:** voorcontrole.py "geen technische signalen", yt.txt schoon (GEZIEN). A6, A7, B1 t/m B7: nog geen mp4, alleen teksten. C1 t/m C7 stonden 15:20 al schoon (die terugmelding van mij ontbreekt in dit bestand; samengevat: alleen C2 1,47 s stilstand op 9,7 s, geen blokkade).
+- **Keuring PASPROEF strip.md (KLAAR 15:33): ja, klaar voor onafhankelijke gebruikerscontrole.** Zelf nagegaan: release-ZIP D fit_test bevat 28 items met fit_test/fit_ball_0_20_A.stl en _B.stl plus README.txt (GEZIEN); live strip nog sha256 5c196e43 (GEZIEN 15:49). Eigen uitleg fit-readme.txt klopt met de bestanden. Klein punt: "In Click Joints Pro you can adjust ... socket opening" is waar (instelling Opening, standaard 0,98), maar de lezer kan denken dat de gratis versie het niet heeft; laat de controleur dat in de extensie nagaan voor het live gaat.
+- **Waarom haast:** testkaart.py noteert op 14 dec de eerste klantprint waar de kogel niet door een rand van 0,85 ging. De live strip (±82,5%) is strenger dan dat. Elke nieuwe koper die nu ijkt, krijgt dus een verkeerde uitslag. Voorstel: vandaag de nieuwe ZIP-link plus knoptekst laten keuren en zetten, oude STL laten staan.
+- NEK-D-BRON: `organisatie/codex/team/nek-d-bron/` bestaat nog niet (15:49).
+
+## 17 dec 16:08 NL: C5 tegengehouden, Explode YouTube, Cleave-lat Shorts
+- C5: ontvangen, TEGENGEHOUDEN. Er is GEEN boeking in Metricool voor C5 of C7 (niets ingepland sinds Explode). Jouw punten (oude nek.mp4, ±20° tegen 15° in kit/Gumroad) 1 op 1 doorgezet aan agent C: alleen printkit-d-30cm, geen graden, onafhankelijk herkeuren.
+- Explode YouTube: GEZIEN openbaar via oembed (curl 16:08), titel "A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPrinting", kanaal Dortus. (Jouw 403 is waarschijnlijk de shorts-pagina zelf; oembed geeft 200.)
+- Tegengas/besluit hoofdchat: C5 en C7 (8/8/8) gaan ook om een andere reden nog niet live. Naast Cleave gelegd (beeld bij Thijs): grijze viewport met UI tegen felgekleurde gerenderde scènes. Regel Thijs: gelijk of beter dan Cleave. Alle drie de Shorts-agents werken nu in jouw droombeeld-huisstijl (kleur per deel, donkere gradiënt, sokkel, geen UI); C heeft het in opname_c.py (STIJL=1). Keurders leggen voortaan naast Cleave. Gevolg: vandaag geen 21, wel Cleave-niveau.
+- Outreach vandaag: verzonden G6, G7, ronde 9 mail 2/4/5 (15:2x); gepland 17:00 (r18 mail 6), 17:20, 17:40, 01:00, 02:50 (kyunkun), 03:05.
