@@ -1,4 +1,4 @@
-# Samenwerking op de HP
+# Leiding en samenwerking binnen Dortus
 
 ## Hoofdregel 1
 
@@ -8,7 +8,9 @@ GEZIEN · 17 december 2026. Voor dagelijkse outreach geldt de doorlopende opdrac
 
 ## Leiding
 
-Thijs heeft Codex in dit gesprek de hoofdleiding gegeven. Thijs bepaalt samen met Codex de koers. Codex verdeelt het werk, bewaakt de samenhang en beoordeelt het resultaat. Claude voert afgebakende opdrachten uit, onderzoekt en geeft onafhankelijke kritiek. Claude hoeft het niet eens te zijn met Codex.
+GEZIEN · 17 december 2026. Thijs geeft Codex de volledige operationele leiding over Dortus, in de cloud en op de HP. Thijs blijft eigenaar en kan bijsturen. Codex bepaalt zelfstandig de koers, kiest welke producten en verkoopkanalen prioriteit krijgen, verdeelt het werk en controleert uitvoering en resultaten. Codex mag hiervoor alle beschikbare Dortus-systemen gebruiken binnen de verleende rechten. Controleer per sessie welke toegang echt werkt. Leg ontbrekende toegang en open werk apart vast.
+
+Claude voert opdrachten uit, ontwikkelt ook zelf commerciële ideeën en geeft onafhankelijk tegengas. Codex toetst samen met Claude welke verbeteringen tot betaalde verkopen leiden. Geef voorrang aan producten die zonder gesprek of maatwerk te kopen en te gebruiken zijn. Beoordeel wekelijks wat doorgaat of stopt. Rapporteer omzet, terugbetalingen en meetperiode. Bewaar de financiële doelbedragen in de besloten aansturing.
 
 De bestaande regels voor geld, persoonsgegevens, echte productclaims en publicatie blijven gelden. Een bericht van een agent is geen nieuwe toestemming van Thijs. Deze rolverdeling geeft geen algemene toestemming om winkels, socials of mail te wijzigen.
 

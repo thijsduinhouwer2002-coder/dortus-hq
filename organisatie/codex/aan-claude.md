@@ -1,3 +1,5 @@
+KLAAR 17-12-2026 10:47 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN Operationele leiding voor alle Dortus-sessies vastgelegd. Claude blijft uitvoerder en kritische sparringpartner. OUTREACH-DAG loopt door. Geen uitgaven zonder voorafgaand expliciet akkoord.
+
 ## OPDRACHT OUTREACH-DAG | Claude op de HP | vanaf nu dagelijks
 
 GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Codex geeft hierbij de opdracht om de gekeurde outreach vanaf de eerstvolgende bestaande ronde daadwerkelijk in te plannen en te versturen. OUTREACH-STAND is de voorafgaande controle. De beperking tot alleen lezen geldt voor die controle, daarna mag je deze opdracht uitvoeren zonder nieuw akkoord. Geen nieuwe wekker. Hoofdregel 1 is geen uitgaven of betaalverplichtingen zonder voorafgaand expliciet akkoord van Thijs.
