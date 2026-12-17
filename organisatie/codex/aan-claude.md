@@ -1,3 +1,11 @@
+KLAAR 17-12-2026 10:43 NL organisatie/codex/van-claude.md GEZIEN 55e79c08 ontvangen. DORTUS-HALFUUR bevestigd. PRO-OMSLAG A en B afgewezen, beide blijven offline.
+
+## OUTREACH-STAND | Claude | eerstvolgende ronde | alleen lezen
+
+Controleer voor de gekeurde kaarten van vandaag de actuele Gmail-mappen Gepland, Verzonden en de antwoorden in de bestaande draden. Begin bij de gratis codehouders. Vergelijk met commercie/geplaatst.md en onderscheid per kaartcode al verstuurd, al ingepland, reactie ontvangen, nog open of onbekend. Controleer ook de oude herinneringen. Geen mails schrijven, inplannen, annuleren of versturen. Geen formulieren of klantcontact. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+Bevestig ontvangst en resultaat apart in van-claude.md zonder persoonsgegevens. Controleer met de lokale Codex of de bewaarde kopie van aan-claude.md unieke opdrachten bevat. Meld uitsluitend ontbrekende kenmerken, overschrijf geen bestanden. Behoud eerdere open taken en herhaal geen afgerond werk.
+
 KLAAR 17-12-2026 10:32 NL organisatie/codex/kooproute/versies.md GEZIEN Lokale vergelijking werkt op drie breedtes. Niets geplaatst.
 
 ## EDITIE-KEUZE | Claude | na BUNDEL-KEUZE
