@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-shorts-b-20261217T151031",
+   "namespace": "dortus",
+   "value": "Shorts met Blender-UI: blender-slot is de bottleneck met 3 agents; proef en vol in één slotbeurt plannen; menu's open via --enable-event-simulate en wm.call_menu; bestandsbrowser nooit in gebruikersmap",
+   "tags": [
+    "shorts-b"
+   ],
+   "createdAt": 1797520231293,
+   "updatedAt": 1797520231293
+  }
+ ]
+}
