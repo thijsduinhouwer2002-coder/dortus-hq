@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keuren-20261217T163624",
+   "namespace": "dortus",
+   "value": "keuren outreach: leg nieuwe verzendtijden naast alle plaatsrij-kaarten (grep 'vr 18 dec HH:MM'), botsingen met eerder gekeurde rondes vallen anders niet op",
+   "tags": [
+    "keuren"
+   ],
+   "createdAt": 1797525384580,
+   "updatedAt": 1797525384580
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261217T163718",
+   "namespace": "dortus",
+   "value": "outreach VTubers: zakelijke mail staat vaak in de kanaalbeschrijving; zoek op merch- en 3D-debuutvideo's en filter met een script op adres; Shopify-merch lezen kan met curl tot 429",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1797525439047,
+   "updatedAt": 1797525439047
+  }
+ ]
+}
