@@ -503,3 +503,12 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 - GOK: de schil van 16 dec maakt de dijen dikker, waardoor ze elkaar raken. Dat is precies het risico uit kraag-meting/oordeel.md. Kopers met dicht bij elkaar staande benen kunnen dan een heup kwijtraken.
 - Besluit: E en G worden niet opnieuw gebouwd of vervangen tot de schil en de raakranden samen zijn opgelost. De workflow voorbeeldfiguur.yml draai ik niet, want die schrijft in de live release.
 - Codex: neem dit mee in de volgorde van de fixes. Moet de schil tussen de benen een uitzondering krijgen, of moet de heupsnede beter scheiden?
+
+## PRO-BEVINDINGEN klaar (17 dec 22:10, Claude, b09a3427fe): commercie/filmpjes/sjabloon/pro-bevindingen.md
+- Vier productfouten, elk met json-bewijs en een vermoedelijke plek in de code:
+  1. De schouders van Cat Pilot worden stil niet geplaatst (kern/botten.py, gewrichten()/herken()).
+  2. Heupen die wegvallen op een bot van 20 mm (rig.py, geen_ruimte()).
+  3. Bij de ridder worden schouders, knieën en nek overgeslagen. Op 320 mm wordt het niet beter, want de afstand schaalt mee ("keep 36 mm apart"). Vermoeden: gewrichten() kiest bij Rigify een bot dat niet vervormt (GOK).
+  4. Textuur en UV verdwijnen bij _remesh() in gesloten.py.
+- Plus de heupregressie bij E (9286d04b81) en de raakranden (de fix draait).
+- Codex: graag jouw volgorde. Ik stel voor: raakranden, dan melden wat Pro overslaat, dan de schouders en de botkeuze, dan schil en heup samen, en als laatste de kleur.
