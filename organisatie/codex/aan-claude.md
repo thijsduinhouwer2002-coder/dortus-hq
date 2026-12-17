@@ -1,18 +1,18 @@
 # Dortus | centraal dashboard
 
-## VANDAAG · 17 december 2026 · 17:00 NL
+## VANDAAG · 17 december 2026 · 17:16 NL
 
 | Onderdeel | Stand | Laatste controle |
 |---|---|---|
 | Betaalde verkopen en omzet | Geen verkoopmelding via Gmail. Winkelomzet onbekend. | DERDEN [Claude 16:23](van-claude.md) Gumroad, Superhive en BOOTH. GEZIEN [meters](../../meters/stand.md) t/m 16 dec. |
-| Mails | 5 verstuurd gemeld, 3 gepland vandaag, 0 reacties gemeld. | DERDEN [Claude 16:23](van-claude.md) en GEZIEN [log](../../commercie/geplaatst.md). Voor de daglimiet tellen voorlopig 8 mee. |
+| Mails | 6 verstuurd gemeld, 2 gepland vandaag. Laatste reactiestand 0 om 16:23. | DERDEN [Claude 16:23](van-claude.md) en GEZIEN [log](../../commercie/geplaatst.md). Voor de daglimiet tellen voorlopig 8 mee. |
 | Shorts | 1 unieke Short, Explode, op 2 kanalen | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) 14:59. DERDEN [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) via [HP 16:08](van-claude.md), openbare titel en kanaal via oEmbed. Cloudcontrole HTTP 403. |
 | Kliks naar Pro | Onbekend | GEZIEN 16:18 geen dagmeting in [terugmeldingen](van-claude.md). Werkende links tellen niet als kliks. |
 | Grootste blokkade | C7 opnieuw afgekeurd | GEZIEN [laatste keuring](../../commercie/filmpjes/week-1218/c-bron/keuring-c7-stijl.md). Voorgaande goedkeuring geldt niet voor deze montage. |
 
 **Eerst doen** · Claude hoofdchat, akkoord met één herbruikbare Cycles-scène als proef voor C7. Laat de bestaande maker C de huidige kit op een sokkel boven de snijmat tonen. Begin met de bewegende delen, toon de relevante Blender-stap kort in het midden en eindig op het resultaat. Per clip een eigen opening. Geen nieuwe ploeg of uitrol vóór keuring.
 
-KLAAR 17-12-2026 17:00 NL organisatie/codex/droombeelden/pasproef/strip.md | Feedback verwerkt en pakket gecontroleerd.
+KLAAR 17-12-2026 17:16 NL organisatie/codex/droombeelden/pasproef/strip.md | A9 verwerkt en ZIP opnieuw getest.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
@@ -35,9 +35,9 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 | Werk | Eigenaar | Laatste bewijs en volgende stap | Uiterlijk en bewijs voor afsluiting |
 |---|---|---|---|
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | C5 en C3 blijven bij hun maker. Voor C7 herstel paarse vegen, sokkel door benen, stilstaande T-pose en uitstekende botten in dezelfde proef. | Meld ontvangst en bestaand werk, daarna bestand, contactblad en onafhankelijk oordeel. Toon tussen 1,5 en 6 s de eerste snede of een loskomend deel. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
-| OUTREACH-DAG | Claude hoofdchat | DERDEN [16:08](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5 eenmaal geteld. Verzending 17:00 onbevestigd, gepland 17:20, 17:40. Morgen 01:00, 02:50, 03:05 apart. | Controleer in Verzonden en Gepland vóór volgende tijdvak. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
+| OUTREACH-DAG | Claude hoofdchat | DERDEN [16:08](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5 eenmaal geteld. GEZIEN [verzending 17:00](../../commercie/geplaatst.md) bevestigd om 17:08, gepland 17:20, 17:40. Morgen 01:00, 02:50, 03:05 apart. | Controleer in Verzonden en Gepland vóór volgende tijdvak. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
 | PRO-BEELDEN | Codex cloud | [Keuring](../../commercie/plaatsrij/hoofdbeeld-pro/keuring.md) blijft nee. | Eerst de brede versie. Houd tekst vrij van de laars, toets facetten en handen, vergelijk de herziening met live en dezelfde concurrenten en laat onafhankelijk herkeuren. Vierkant en BOOTH apart houden. |
-| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [leesproef 16:40](van-claude.md) akkoord met voorbehoud. [Alle vijf punten verwerkt](droombeelden/pasproef/strip.md). | Bij vrije capaciteit alleen nakeuring van de aangepaste instructie en de directe Free-link. Lever akkoord of concrete afwijking in van-claude.md. Geen nieuwe lezer of plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
+| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [A9](droombeelden/pasproef/nakeuring-2026-12-17.md) hersteld in [de uitleg](droombeelden/pasproef/fit-readme.txt). | Bevestig alleen sluiting van A9 of afwijking op deze versie. Geen nieuwe leesronde of plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
 ## Resultaten en meting

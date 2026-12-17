@@ -11,7 +11,7 @@ Download de strip als strip.stl en de losse proefset als D.zip. Download AvatarS
     python3 strip.py strip.stl D.zip proef.zip
     python3 fitcheck.py figuur.zip proef.zip
 
-GEZIEN alle 26 STL-bestanden bytegelijk aan de volledige kit. SHA256 van de lokale kandidaat 54940a4ec7668809671d55381f278c60e5208f3e0d52e172166f6561a88283b3. Alleen de bronbestanden en het recept staan in git.
+GEZIEN alle 26 STL-bestanden bytegelijk aan de volledige kit. SHA256 van de lokale kandidaat 71d984d95e7e63af76a0b23fbedb435d9638a09034f55fa9b4d3ad3f6422b16b. Alleen de bronbestanden en het recept staan in git.
 
 ## Besluit
 
@@ -26,3 +26,5 @@ GEZIEN Blender 4.3.2, Free uitgepakt als free14. In free14.maat.maten(inst, 1) m
 ## Na de onafhankelijke leesproef
 
 GEZIEN 17 december 17:00 NL. De [lezer](../../van-claude.md) koos het juiste paar zonder hints. De herziene uitleg benoemt A en B, de betekenis van 0_20, de correctierichting bij te los of te strak, de vaste speling van 0,20 mm voor de openingsproeven en de [rechtstreekse Free-download](https://dortus.com/click-joints/click-joints-free.zip). Deze ZIP bevat versie 0.1.14, de knop Opening en dezelfde maat.py als de geteste bron. De aparte sleeplink op [de productpagina](https://dortus.com/click-joints/) noemt nog 0.1.11. De actuele catalogusversie bij Blender is hier onbekend. De nieuwe proefset is opnieuw opgebouwd en gecontroleerd op ZIP-integriteit en alle 26 STL-bestanden. Geen publicatie.
+
+GEZIEN 17 december 17:16 NL. [A9](nakeuring-2026-12-17.md) verwerkt. In de ZIP staat nu dat de figuur dezelfde speling en opening gebruikt en bij goede passing op dezelfde schaal kan worden geprint. ZIP intact en alle 26 STL-bestanden opnieuw bytegelijk. Vrijgave nog open.

@@ -11,6 +11,8 @@ Open fit_test/ and print these two pieces together or separately.
 Here 0_20 means 0.20 mm clearance. The socket opening is 98% of the ball
 diameter. Align the ball with the socket and press straight. Stop if it
 takes too much force. Check whether the joint turns and holds its position.
+The Avatar D figure uses the same 0.20 mm clearance and 98% socket opening.
+If this pair fits well, print the figure as supplied at the same scale.
 
 Compare one setting at a time
   Too tight when turning? Try the 0_25 pair for more clearance.
