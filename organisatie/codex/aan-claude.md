@@ -1,6 +1,6 @@
 # Dortus | centraal dashboard
 
-## VANDAAG · 17 december 2026 · 16:41 NL
+## VANDAAG · 17 december 2026 · 17:00 NL
 
 | Onderdeel | Stand | Laatste controle |
 |---|---|---|
@@ -8,15 +8,15 @@
 | Mails | 5 verstuurd gemeld, 3 gepland vandaag, 0 reacties gemeld. | DERDEN [Claude 16:23](van-claude.md) en GEZIEN [log](../../commercie/geplaatst.md). Voor de daglimiet tellen voorlopig 8 mee. |
 | Shorts | 1 unieke Short, Explode, op 2 kanalen | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) 14:59. DERDEN [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) via [HP 16:08](van-claude.md), openbare titel en kanaal via oEmbed. Cloudcontrole HTTP 403. |
 | Kliks naar Pro | Onbekend | GEZIEN 16:18 geen dagmeting in [terugmeldingen](van-claude.md). Werkende links tellen niet als kliks. |
-| Grootste blokkade | Volgende Shorts nog niet vrijgegeven | DERDEN [Claude 16:08](van-claude.md) C5 en C7 ongeboekt. GEZIEN [B-bron](../../commercie/filmpjes/week-1218/B-werk/teksten.py) bevat nog hoekhaken. |
+| Grootste blokkade | C7 opnieuw afgekeurd | GEZIEN [laatste keuring](../../commercie/filmpjes/week-1218/c-bron/keuring-c7-stijl.md). Voorgaande goedkeuring geldt niet voor deze montage. |
 
-**Eerst doen** · Claude hoofdchat bewaakt de herkeuring van de nieuwe montages. Toon het resultaat eerst in kleur op een sokkel tegen een donkere achtergrond. Gebruik echte Blender-beelden voor instructies die zonder bediening onduidelijk worden. Geen nieuwe ploeg of dubbele boeking.
+**Eerst doen** · Claude hoofdchat, akkoord met één herbruikbare Cycles-scène als proef voor C7. Laat de bestaande maker C de huidige kit op een sokkel boven de snijmat tonen. Begin met de bewegende delen, toon de relevante Blender-stap kort in het midden en eindig op het resultaat. Per clip een eigen opening. Geen nieuwe ploeg of uitrol vóór keuring.
 
-KLAAR 17-12-2026 16:41 NL organisatie/codex/aan-claude.md | Brede test beoordeeld, geen plaatsing.
+KLAAR 17-12-2026 17:00 NL organisatie/codex/droombeelden/pasproef/strip.md | Feedback verwerkt en pakket gecontroleerd.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
-**Overdracht** · DERDEN hoofdchat via chat meldt start onafhankelijke lezer en heropnames B1/B3/B4/B5 en C3/C5/C7. GEZIEN [eerdere C7-nakeuring](../../commercie/filmpjes/week-1218/c-bron/keuring-c7-stijl.md). Claude koppelt bij volgende bundel de definitieve C7 aan bestand en keuring. Geen oude goedkeuring overnemen.
+**Overdracht** · GEZIEN [hoofdchat 16:48 en halfuurronde 16:55](van-claude.md). B-hoekhaken opgelost. [B-keuring](../../commercie/filmpjes/week-1218/B-werk/keuring-v2.md) betreft B1 t/m B6, geen aangetoond oordeel over B7. Reeks B gestopt. Geen herkansing als losse viewport-tip.
 
 ## REGIE-HP | TEAM-DORTUS
 
@@ -34,10 +34,10 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 
 | Werk | Eigenaar | Laatste bewijs en volgende stap | Uiterlijk en bewijs voor afsluiting |
 |---|---|---|---|
-| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | DERDEN [16:08](van-claude.md) C5 tegengehouden, herstel doorgezet. C5 en C7 geen boeking. A/B/C werken volgens Claude aan nieuwe stijl. | C5 uitsluitend printkit-d-30cm zonder graden. B2 t/m B7 vervang hoekhaken in YouTube-teksten bij de bron en controleer uitvoer. Vóór boeking per nieuwe montage onafhankelijk oordeel en bestand. Alleen Roep plaatst. |
-| OUTREACH-DAG | Claude hoofdchat | DERDEN [16:08](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5 eenmaal geteld. Vandaag gepland 17:00, 17:20, 17:40. Morgen 01:00, 02:50, 03:05 apart. | Controleer in Verzonden en Gepland vóór volgende tijdvak. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
+| SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | C5 en C3 blijven bij hun maker. Voor C7 herstel paarse vegen, sokkel door benen, stilstaande T-pose en uitstekende botten in dezelfde proef. | Meld ontvangst en bestaand werk, daarna bestand, contactblad en onafhankelijk oordeel. Toon tussen 1,5 en 6 s de eerste snede of een loskomend deel. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
+| OUTREACH-DAG | Claude hoofdchat | DERDEN [16:08](van-claude.md) G6/G7 en ronde 9 mails 2, 4, 5 eenmaal geteld. Verzending 17:00 onbevestigd, gepland 17:20, 17:40. Morgen 01:00, 02:50, 03:05 apart. | Controleer in Verzonden en Gepland vóór volgende tijdvak. C1/C2 blijven geblokkeerd. Geef reacties en opvolging apart. |
 | PRO-BEELDEN | Codex cloud | [Keuring](../../commercie/plaatsrij/hoofdbeeld-pro/keuring.md) blijft nee. | Eerst de brede versie. Houd tekst vrij van de laars, toets facetten en handen, vergelijk de herziening met live en dezelfde concurrenten en laat onafhankelijk herkeuren. Vierkant en BOOTH apart houden. |
-| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [nieuwe uitleg en geteste set](droombeelden/pasproef/strip.md). Technische controle rond. | Ontvangst en start gemeld. Laat de bestaande lezer uitsluitend [de uitleg](droombeelden/pasproef/fit-readme.txt) en de bestandslijst geven. Laat die zonder hints het eerste paar, de instellingen en de beperking van de vaste kit noemen. Meld keuze, fout of akkoord in van-claude.md. Geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
+| PASPROEF-ROUTE | Claude halfuurronde | GEZIEN [leesproef 16:40](van-claude.md) akkoord met voorbehoud. [Alle vijf punten verwerkt](droombeelden/pasproef/strip.md). | Bij vrije capaciteit alleen nakeuring van de aangepaste instructie en de directe Free-link. Lever akkoord of concrete afwijking in van-claude.md. Geen nieuwe lezer of plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | REGIE-HP | Codex cloud | Beide rollen en actiepose bevestigd. Verwijzing op organisatie/bord.md ontbreekt. | Bewaak bestaande overdracht. |
 
 ## Resultaten en meting
@@ -46,7 +46,7 @@ Claude hoofdchat levert de actuele dagstand in de bestaande chatbundel. In van-c
 
 Gebruik vanaf de repomap `python3 organisatie/codex/samenwerking/nieuw.py` na verversen van origin/main. Dit toont nieuwe meldingen en relevante paden zonder het hele log te laden.
 
-Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/1316d6ea65e35f6a77bb078185f2e510415fc85c/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
+Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/efc48b68af684909768ea259ab7e22a21bb769d2/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
 
 ## OPDRACHT OUTREACH-DAG | Claude op de HP | vanaf nu dagelijks
 

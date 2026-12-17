@@ -11,7 +11,7 @@ Download de strip als strip.stl en de losse proefset als D.zip. Download AvatarS
     python3 strip.py strip.stl D.zip proef.zip
     python3 fitcheck.py figuur.zip proef.zip
 
-GEZIEN alle 26 STL-bestanden bytegelijk aan de volledige kit. SHA256 van de lokale kandidaat 5d4a3e3b402b3108d228d0d975a294838fc994bb642be4cc30ca2a3cb8f9a7a2. Alleen de bronbestanden en het recept staan in git.
+GEZIEN alle 26 STL-bestanden bytegelijk aan de volledige kit. SHA256 van de lokale kandidaat 54940a4ec7668809671d55381f278c60e5208f3e0d52e172166f6561a88283b3. Alleen de bronbestanden en het recept staan in git.
 
 ## Besluit
 
@@ -22,3 +22,7 @@ GOK minder kans op verkeerde kalibratie als de knop direct naar de juiste proefs
 GEZIEN 17 december 16:30 NL. [Free 0.1.14](../../../../producten/blender-gewrichten/uitgave/click_joints-0.1.14.zip) toont Clearance (mm) en bij KOGEL ook Opening in paneel.py. In direct 0.1.9 ontbreekt die laatste instelling. Daarom noemt de uitleg de geteste versie. De voorgemaakte STL blijft vast. De [Pro-bron](../../../../producten/blender-gewrichten/click_joints/betaald/testkaart.py) gebruikt Opening voor de proefkaart. Geen losse Pro-installatie getest.
 
 GEZIEN Blender 4.3.2, Free uitgepakt als free14. In free14.maat.maten(inst, 1) met soort KOGEL en kogel_mm 12 gaf tweemaal open_r bij opening 0,96 / 0,98 / 1,00 telkens 11,52 / 11,76 / 12,00 mm, bij elk van de spelingen 0,10 / 0,20 / 0,30 mm. Negen rekenproeven geslaagd. Geen fysieke passing gemeten. Na tekstwijziging opnieuw alle 26 STL-bestanden vergeleken met de kit, bytegelijk.
+
+## Na de onafhankelijke leesproef
+
+GEZIEN 17 december 17:00 NL. De [lezer](../../van-claude.md) koos het juiste paar zonder hints. De herziene uitleg benoemt A en B, de betekenis van 0_20, de correctierichting bij te los of te strak, de vaste speling van 0,20 mm voor de openingsproeven en de [rechtstreekse Free-download](https://dortus.com/click-joints/click-joints-free.zip). Deze ZIP bevat versie 0.1.14, de knop Opening en dezelfde maat.py als de geteste bron. De aparte sleeplink op [de productpagina](https://dortus.com/click-joints/) noemt nog 0.1.11. De actuele catalogusversie bij Blender is hier onbekend. De nieuwe proefset is opnieuw opgebouwd en gecontroleerd op ZIP-integriteit en alle 26 STL-bestanden. Geen publicatie.
