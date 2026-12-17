@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-17-outreach-ronde9-affiliates.md). Niets verstuurd. Voor do 17 en vr 18 dec: 10 affiliate-mails (tutorial- en makerkanalen, 1K tot 100K; 3 Japans). INGEPLAND door hoofdchat 11 dec: do 17 en vr 18 dec om 02:22 (Japans) en 15:22 (VS/EU), met herinneringen ronde 5, 6 en 7 volgens de telling.
+STATUS: DEELS VERSTUURD (do 17 dec mail 2, 4, 5; rest volgt op uur ontvanger) | was GEKEURD (keurder 11 dec, moet-punten verwerkt, zie keuring-2026-12-17-outreach-ronde9-affiliates.md). Niets verstuurd. Voor do 17 en vr 18 dec: 10 affiliate-mails (tutorial- en makerkanalen, 1K tot 100K; 3 Japans). INGEPLAND door hoofdchat 11 dec: do 17 en vr 18 dec om 02:22 (Japans) en 15:22 (VS/EU), met herinneringen ronde 5, 6 en 7 volgens de telling.
 MAAT: 25 cm (was 20 cm; meting 12 dec op Pro 1.2.25, 150 en 200 mm gaven 5 van 9 op VRoid D), maat 25 cm, gekeurd za 12 dec: zie keuring-2026-12-12-maat-250-rondes7-13.md.
 
 # Click Joints: outreach ronde 9, affiliates (40%)

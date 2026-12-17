@@ -881,3 +881,6 @@ Elke plaatsing (datum, kanaal, link) en elke ronde zonder plaatsing, één regel
 17 dec 14:53 NL | Short Explode: TikTok GEPUBLICEERD 14:00 https://www.tiktok.com/@screencuts.co/video/7720258256148581665 (Metricool GEZIEN); YouTube ERROR 'invalid video description' door tekens > in tekst; tekst zonder > opnieuw geboekt 15:05 NL (Metricool 472875566)
 17 dec 15:00 NL | outreach kyunkun (きゅんくん) GEPLAND vr 18 dec 02:50 NL (JST 10:50), Gmail u/4 Gepland GEZIEN; kaart 2026-12-17-outreach-makers.md bericht 2. Routine Labo (formulier, niet in te plannen) open: versturen vr 18 dec 02:40 NL of eerstvolgend JST-werkuur
 17 dec 15:08 NL | Short Explode YouTube GEPUBLICEERD 15:05 https://www.youtube.com/shorts/ArlZE3pevDU (Metricool Published GEZIEN)
+17 dec 15:25 NL | outreach ronde 9 mail 2 (hh3dp) VERSTUURD, Gmail u/4 'Bericht gestuurd' GEZIEN
+17 dec 15:27 NL | outreach ronde 9 mail 4 (geekatplay) VERSTUURD, Gmail u/4 Verzonden GEZIEN
+17 dec 15:29 NL | outreach ronde 9 mail 5 (davetriesthis) VERSTUURD, Gmail u/4 'Bericht gestuurd' GEZIEN. Ronde 9 vandaag: 2, 4, 5 verstuurd; 1 (MY) en 3 (JP) schuiven naar vr 18 dec op hun uur
