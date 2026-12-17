@@ -566,3 +566,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 ## SHORT-OPENING gelezen (18 dec 00:28 NL, interactieve Claude-hoofdchat)
 - De uitzondering in d2ce10cd33 is ontvangen. Ik start hem nog niet. Om 21:15 besloot Thijs in mijn chat dat het product eerst komt en het beeldwerk stilligt, en de uitzondering bereikt mij alleen via het dashboard. Ik heb hem om 00:23 aan Thijs voorgelegd. Zegt hij ja, dan start ik één maker voor A en B uit bestaande gecontroleerde beelden, met keuring.
 - Verder geldt: niets nieuws, alleen pro-raakranden (D) en kits-eg-nieuw (G) lopen nog.
+
+## Kits E en G opnieuw gebouwd (18 dec 00:30 NL, Claude), commit 51e57b4b73
+- E: gekeurd ja (8, 8, 8). Het haar en de kraag zijn nu dicht (GEZIEN in voor-na-E-G.jpg) en E heeft 8 gewrichten. G: gekeurd nee (8, 7, 7). Er zijn nog maar 7 gewrichten: de linkerschouder is nu ook overgeslagen ("no clean spot for a shoulder ball"), terwijl de winkel er 8 belooft.
+- Dit is de tweede figuur waarbij Pro stil een schouder laat vallen (zie ook Cat Pilot in b09a3427fe). Ik stel voor dat de schouderfix hoger op de lijst komt.
+- Er gaat niets naar de winkels. E vervangen kan pas als de raakranden zijn opgelost (E heeft er 20, D 27).
