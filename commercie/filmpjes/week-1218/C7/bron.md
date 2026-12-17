@@ -5,13 +5,13 @@ Titel: Her Skeleton Decided Where to Cut This 30 cm Figure, in Blender
 
 | Tijd | Zin | Beeld |
 |---|---|---|
-| 0.00 s | The bones decide where to cut. | botten.mp4 1.2-3.0 s |
-| 1.88 s | Your avatar already has a skeleton. | d-1-avatar-draai.mp4 0.0-1.8 s |
+| 0.00 s | The bones decide where to cut. | s-botten.mp4 1.2-3.0 s |
+| 1.88 s | Your avatar already has a skeleton. | s-botten.mp4 0.0-1.4 s |
 | 4.29 s | Each big bend in the rig becomes a joint. | s-botten.mp4 1.0-3.4 s |
-| 6.95 s | The joints go where the bones bend. | botten.mp4 0.0-1.4 s |
-| 8.93 s | A ball at the shoulder. | d-5a-kogel.mp4 0.0-3.2 s |
-| 10.34 s | A hinge at the knee. | d-5b-scharnier.mp4 0.3-3.2 s |
-| 11.72 s | Ten parts, cut right at the bones. | botten.mp4 2.6-5.0 s |
+| 6.95 s | The joints go where the bones bend. | s-botten.mp4 0.0-1.6 s |
+| 8.93 s | A ball at the shoulder. | s-delen.mp4 3.2-4.2 s |
+| 10.35 s | A hinge at the knee. | s-rood.mp4 4.0-5.5 s |
+| 11.73 s | Ten parts, cut right at the bones. | s-botten.mp4 2.6-5.0 s |
 
 ## Feiten en bronnen
 - Knie: scharnier met eindstop op 135 graden (GEZIEN `producten/blender-gewrichten/click_joints/betaald/figuur.py`, PRESETS KNEE 135; gemeten bereik 134,96 graden op AvatarSample_D 300 mm in `commercie/filmpjes/pilot-pro/bron-controle.json`, Pro 1.2.30). Ellebogen worden in stem en tekst niet genoemd.

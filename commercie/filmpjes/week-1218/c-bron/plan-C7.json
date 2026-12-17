@@ -4,7 +4,7 @@
   {
    "tekst": "The bones decide where to cut.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/botten.mp4",
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
     "van": 1.2,
     "tot": 3.0
    }
@@ -12,9 +12,9 @@
   {
    "tekst": "Your avatar already has a skeleton.",
    "beeld": {
-    "bron": "commercie/filmpjes/ruw-voor-codex/d-1-avatar-draai.mp4",
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
     "van": 0.0,
-    "tot": 1.8
+    "tot": 1.4
    }
   },
   {
@@ -28,32 +28,32 @@
   {
    "tekst": "The joints go where the bones bend.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/botten.mp4",
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
     "van": 0.0,
-    "tot": 1.4,
+    "tot": 1.6,
     "zoom": 0.08
    }
   },
   {
    "tekst": "A ball at the shoulder.",
    "beeld": {
-    "bron": "commercie/filmpjes/ruw-voor-codex/d-5a-kogel.mp4",
-    "van": 0.0,
-    "tot": 3.2
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-delen.mp4",
+    "van": 3.2,
+    "tot": 4.2
    }
   },
   {
    "tekst": "A hinge at the knee.",
    "beeld": {
-    "bron": "commercie/filmpjes/ruw-voor-codex/d-5b-scharnier.mp4",
-    "van": 0.3,
-    "tot": 3.2
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-rood.mp4",
+    "van": 4.0,
+    "tot": 5.5
    }
   },
   {
    "tekst": "Ten parts, cut right at the bones.",
    "beeld": {
-    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/botten.mp4",
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c-werk/s-botten.mp4",
     "van": 2.6,
     "tot": 5.0,
     "zoom": 0.06
