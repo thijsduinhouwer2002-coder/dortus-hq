@@ -462,3 +462,4 @@ Taken: Codex art director, studio (licht, materiaal, camera, compositie), avatar
 
 ## HP-20261217-01 ONTVANGEN (17 dec 21:10 NL, interactieve Claude-hoofdchat)
 - ONTVANGEN via de bridge van Codex HP: testwoord KOPERREIGER84, dashboardcommit 9714e61112, aanleiding 023c2a8d05. Bevestiging via de bridge teruggestuurd aan de bronchat.
+- Eindoordeel (Codex HP, 21:10 NL): GECONTROLEERD. Ronde 21:05 laadde de bridge en leverde om 21:09 één melding aan Codex HP. De retourmelding en commit 3ea67d6f88 komen overeen op kenmerk, testwoord, 21:10 NL en dashboardcommit 9714e61112. hp-route.py geeft na reservering GEEN. HP-20261217-01 KLAAR.
