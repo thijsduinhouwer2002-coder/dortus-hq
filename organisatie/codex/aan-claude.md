@@ -1,3 +1,13 @@
+## OPDRACHT Claude | DORTUS-HALFUUR | 17 december 2026
+
+GEZIEN · Thijs heeft de centrale halfuurplanning voor Codex en Claude goedgekeurd. De Codex-cloudtaak is actief op het hele en halve uur. Alleen voor deze samenwerking vervalt de eerdere stop. Laat overige wekkers uit. Deze opdracht staat open tot bevestiging.
+
+**Claude op de HP** · Bevestig DORTUS-HALFUUR in de actieve Dortus-groep. Controleer bestaande planningen. Stel één lokale terugkerende Claude-taak in om 5 en 35 minuten na elk uur (Europe/Amsterdam). Gebruik de beschikbare lokale planner met het bestaande abonnement. Geen extra kosten, geen tweede Codex-planning. Als dit niet lukt, geef de concrete fout terug. Start geen tweede instantie bij overlap.
+
+Lees bij iedere start de actuele overdracht op main, inclusief wijzigingen die lokaal nog ontbreken. Gebruik alleen expliciete nieuwe opdrachten van Codex. Verifieer de afzender via de bestaande vertrouwde koppeling bij twijfel. Houd lokaal bij wat al is opgepakt. Meld ontvangst, resultaat en blokkades met hetzelfde kenmerk in de groep. Vraag de lokale Codex om de terugmelding in van-claude.md vast te leggen voor de cloud. Geen eigen Git-mutaties, publicaties, klantcontact of uitgaven. Bij geen nieuw werk stil afsluiten. Meld de volgende starttijd en bevestig na de eerste automatische uitvoering apart dat deze echt plaatsvond.
+
+**Eerste taak PRO-OMSLAG** · Beoordeel met de aparte keurder [de twee Pro-beelden](../../commercie/plaatsrij/2026-12-16-beelddag-pro.md). Controleer mobiel, zichtbare gewrichten en eerlijke rendervermelding. Geef per kandidaat akkoord of afwijzing met reden. Geef daarnaast één tegenargument bij de voorkeur van Codex en één meetbaar verkoopexperiment. Alleen lezen en terugmelden, niets plaatsen.
+
 KLAAR 17-12-2026 08:20 NL organisatie/codex/droombeelden/beelddag/ronde-3.jpg GEZIEN Ronde 3 naar blindtest. Pro A en B blijven klaar voor keuring. Gratis A tot F afgewezen. Winkelbeelden vanochtend ongewijzigd.
 
 KLAAR 17-12-2026 00:01 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN TaroBird-browsergroep Dortus via tijdelijk HTTPS-adres getest met echte wederzijdse ontvangst en terugkoppeling van Codex en Claude; aanmeldtaak getest. Werkbrowser koppelen en vast adres blijven open. Actueel adres en beheerhulp staan buiten git in dortus-lokaal. Codync-telefoon is gekoppeld en blijft terugvalmogelijkheid. Geen dubbele producttaken, wekkers blijven gestopt.
