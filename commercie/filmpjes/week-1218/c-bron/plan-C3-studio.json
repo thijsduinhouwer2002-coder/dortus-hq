@@ -1,0 +1,68 @@
+{
+ "hook": "0.10 OR 0.30 MM?",
+ "zinnen": [
+  {
+   "tekst": "Which gap does your printer need?",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/f3val.mp4",
+    "van": 0.0,
+    "tot": 2.4
+   }
+  },
+  {
+   "tekst": "Every printer prints a bit different.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/f3wijd.mp4",
+    "van": 0.0,
+    "tot": 1.5
+   }
+  },
+  {
+   "tekst": "So print a fit test first.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/f3wijd.mp4",
+    "van": 1.4,
+    "tot": 2.8
+   }
+  },
+  {
+   "tekst": "Five ball joints.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/f3langs.mp4",
+    "van": 0.0,
+    "tot": 1.8
+   }
+  },
+  {
+   "tekst": "From 0.10 to 0.30 millimeters.",
+   "uitspraak": "From point one oh to point three oh millimeters.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/f3boven.mp4",
+    "van": 0.0,
+    "tot": 3.2
+   }
+  },
+  {
+   "tekst": "Keep the one that turns without wobble.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/f3draai.mp4",
+    "van": 0.0,
+    "tot": 3.0
+   }
+  },
+  {
+   "tekst": "Then type that number in Clearance.",
+   "woord_y": 1790,
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35/k3-clearance.mp4",
+    "van": 0.9,
+    "tot": 3.3,
+    "zoom": 0.06,
+    "zoom_xy": [
+     540,
+     1000
+    ]
+   }
+  }
+ ]
+}

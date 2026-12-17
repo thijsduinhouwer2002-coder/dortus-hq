@@ -270,3 +270,137 @@ Werkwijze: storyboard fps=4 + tile (59 beelden, bekeken met Read); freezedetect 
 - Op de hele strip (2 tot 4,2 s) zijn de getallen te klein; even naar één getal inzoomen of het getal groot erbij.
 
 Eindoordeel: het oude moet-punt (veld verandert echt) is opgelost en de feiten kloppen, maar C3 is niet vrij om te plaatsen tot het beeld naast Cleave standhoudt.
+
+## Keuring C5 studio, 17 dec, keurder-c35-studio
+Wat ik keurde: `C5/c5.mp4` (GEZIEN 13,50 s, 1080x1920, 30 bps), `C5/yt.txt`, `C5/tiktok.txt`, `C5/bron.md`, `c-bron/plan-C5-studio.json` (werkmap 17 dec, niet gecommit)
+Akkoord: **nee**
+
+Werkwijze: storyboard fps=4 + tile (54 beelden, bekeken met Read); losse beelden op 0,3 / 6,8 / 8,0 / 8,4 / 9,0 / 10,0 / 13,3 s; freezedetect n=0.003 d=1.0 op crop 1080x1300; gemiddeld pixelverschil per 0,27 s (tblend + signalstats, zelfde crop); beide Cleave-beelden (Gd28NJgyklg, JpFpqWGrtcA, oar2.jpg via curl) en C7 (4,0 s) ernaast; beide links met curl.
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | Studioscène als C7: hele figuur op de sokkel, groene snijmat, donkere wand, lichtbundel. Alleen kitdelen. Geen graden in stem, beeld of tekst (grep op °, degree: niets). | feit | hoog | storyboard, grep |
+| A2 | Kom in het hoofd is nu leesbaar: doorsnede met de voorste helft van het hoofd weg, de klokvormige holte zakt over de kogel (7,7 tot 9,4 s). Opgelost t.o.v. de vorige keuring. | feit | hoog | beelden 8,0 / 8,4 / 9,0 s |
+| A3 | Rafelige kraag weer in beeld: op 9,6 tot 11 s (close-up "Back on, and she can look around") zit onder de kin een getrapte, gerafelde kraag met gaatjes, plus getrapte haarpunten rechts. De opdracht zegt: geen rafelige kraag in beeld. | feit | hoog | beeld 10,0 s |
+| A4 | Bijna stilstand in het kogelshot: pixelverschil 0,19 tot 0,36 van 6,1 tot 7,5 s (en 0,7 tot 1,4 van 5,1 tot 6,1 s), tegen 2 tot 13 in de rest. freezedetect meldt niets, maar voor het oog staat de kogel ruim 1,4 s stil. Zelfde orde als wat de vorige keuring "bijna stil" noemde. | feit (meting) | hoog | meting, storyboard rij 3 |
+| A5 | Hook: 0 tot 1,3 s een kleine hele figuur in T-pose, camera draait heel langzaam (pixelverschil 0,5 tot 1,0); het kantelen van het hoofd is op die grootte niet te zien. Er gebeurt pas echt iets vanaf 1,6 s. Opdracht: begin met beweging. | feit (meting), oordeel vermoeden | midden | kijken op telefoon |
+| A6 | Ondertitels raken de kogel: "IS" (8,2 tot 8,5 s) staat op de steel direct onder de kogel, "THE" (9,0 s) idem, en in het storyboard (8,25 s) half over de kogel. Opdracht: geen tekst over de kogel. | feit | hoog | beelden 8,4 en 9,0 s |
+| A7 | Eindigt op de losse delen (tien delen uit elkaar op de sokkel, camera draait). Linker onderarm valt in het slotbeeld deels buiten de rand. | feit | hoog | beeld 13,3 s |
+| A8 | Doorsnede: het snijvlak is één grote vlakke gele vorm met gerafelde haarslierten aan de rand; leest technisch, niet mooi. | feit, oordeel vermoeden | midden | beeld 9,0 s |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Geen < of > in yt.txt en tiktok.txt (grep: niets). | feit | hoog | opdracht |
+| B2 | yt.txt heeft de gratis kit (`utm_source=yt-short-c5-kit`) naast Pro (`utm_source=yt-short-c5`); curl: beide 200. Kitpagina "Free poseable VRoid anime figure to 3D print", prijs 0.0, noemt 10 STL; Pro-pagina laadt. tiktok.txt eigen bron `tiktok-short-c5`. | feit | hoog | meten |
+| B3 | Eerlijk: "Digital files only; we did not print this ourselves", "Voice: AI text to speech", geen claim dat het klikt of dat wij printten, geen "not print tested", avatar CC0 met bron. | feit | hoog | regel 5 |
+| B4 | "the real parts of the free 30 cm print kit" klopt met de kitpagina (10 STL). | feit | hoog | regel 5 |
+
+### Deel C: zou een kijker het leuk vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | De doorsnede is het sterkste moment: je ziet de kom over de kogel zakken. | open hiermee, of met het hoofd dat van de kogel opstijgt (nu 3,8 s) | midden |
+| C2 | Het kogelshot (5 tot 7,5 s) is een groene kogel op een steel die stilstaat. | camera om de kogel laten draaien of meteen doorsnijden naar de kom | klein |
+| C3 | Slot met tien delen in de studio is mooi en in lijn met C7. | laten zo | klein |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 6 | Naast Cleave (https://i.ytimg.com/vi/Gd28NJgyklg/oar2.jpg, https://i.ytimg.com/vi/JpFpqWGrtcA/oar2.jpg) en C7: de wijde shots en het slot halen het niveau van C7. Maar de close-ups tonen wat Cleave nooit laat zien: een gerafelde kraag, getrapte haarpunten, een vlak geel snijvlak met rafelranden. |
+| Zou ik het bekijken op basis van dit? | 6 | Hook staat 1,3 s nagenoeg stil, midden staat 1,4 s stil; de doorsnede maakt veel goed. |
+| Zou Thijs er trots op zijn? | 6 | Kom, kit en links zijn opgelost, maar drie eisen van de opdracht (kraag, stilstand, tekst bij de kogel) niet. |
+
+**Hookcijfer (eerste 2 s): 5/10.** Sterke zin, maar een kleine T-pose die langzaam draait; het kantelen zie je niet.
+
+### Moet (blokkeert akkoord)
+1. Geen rafelige kraag in beeld: de close-up 9,6 tot 11 s toont een gerafelde kraag met gaatjes onder de kin (A3).
+2. Geen bijna stilstand: het kogelshot staat van 6,1 tot 7,5 s nagenoeg stil (pixelverschil 0,19 tot 0,36) (A4).
+3. Hook moet met zichtbare beweging beginnen: nu 1,3 s een kleine T-pose met trage camera (A5).
+4. Geen tekst over de kogel: de ondertitels "IS" en "THE" staan op 8,2 tot 9,0 s op of tegen de kogel en zijn steel (A6).
+5. Elk cijfer in deel C is onder 8 (regel Thijs).
+
+### Kan (mag later)
+- Snijvlak van de doorsnede minder vlak of met een lijn langs de rand, en de haarslierten aan de rand wegwerken (A8).
+- Linker onderarm binnen beeld in het slotbeeld (A7).
+
+## Keuring C3 studio, 17 dec, keurder-c35-studio
+Wat ik keurde: `C3/c3.mp4` (GEZIEN 14,70 s, 1080x1920, 30 bps), `C3/yt.txt`, `C3/tiktok.txt`, `C3/bron.md`, `c-bron/plan-C3-studio.json` (werkmap 17 dec, niet gecommit)
+Akkoord: **nee**
+
+Werkwijze: storyboard fps=4 + tile (59 beelden, bekeken met Read); losse beelden op 0,6 / 1,3 / 3,0 / 7,0 / 11,5 / 12,9 / 13,1 / 14,5 s; freezedetect n=0.003 d=1.0 op crop 1080x1300; pixelverschil per 0,27 s; Cleave-beelden en C7 ernaast; feiten tegen `betaald/testkaart.py` en `eigenschappen.py` (vorige keuring B1, ongewijzigd); link met curl.
+
+### Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | VRoid-figuur op de sokkel in de hook, strip ervoor op de snijmat; de vijf koppen vallen op hun kogel (1,3 tot 1,9 s). De titel "Before Your VRoid Figure" wordt nu waargemaakt. | feit | hoog | beeld 1,3 s, storyboard |
+| A2 | Strip in de studio (snijmat, sokkel, benen van de figuur erachter). Schaduw is zwak: de koppen hebben vorm door licht, maar slagschaduw op de mat is nauwelijks te zien. | feit, oordeel vermoeden | midden | beeld 3,0 s |
+| A3 | Getallen 0.10 tot 0.30 leesbaar in de close-ups (reliëf in dezelfde kleur, laag contrast; 0.15 valt op 7,0 s deels buiten beeld). Op de wijde shots niet leesbaar. | feit | hoog | storyboard rij 3 en 4, beeld 7,0 s |
+| A4 | Ondertitels en getallen lopen uit de pas: "0.10" staat in beeld terwijl de camera op de kop 0.20 staat (8,0 tot 8,5 s), en "0.30" terwijl de kop 0.25 in beeld is (9,0 tot 9,5 s); daarna "MILLIMETERS" over 0.25 en 0.30. De kijker leest dus 0.30 onder een kop met 0.25. | feit | hoog | storyboard rij 4 |
+| A5 | Het echte veld "Clearance (mm)" van Pro gaat van 0.20 via 0.21, 0.23, 0.24 naar 0.25 (12,9 tot 14,5 s), onder kop 0.25. | feit | hoog | beelden 12,9 / 13,1 / 14,5 s |
+| A6 | WOBBLE staat niet meer over de paneelregel: de overgang op 12,8 s is een harde snede, WOBBLE eindigt op de kop. Opgelost. | feit | hoog | beeld 12,9 s, storyboard |
+| A7 | freezedetect meldt niets. Eerste 1,2 s: kleine T-pose met strip, pixelverschil 0,5 tot 1,5: de val zelf zit pas op 1,3 tot 1,9 s en is klein in beeld. | feit (meting) | hoog | meting |
+| A8 | Rok met gerafelde zoom en gaatjes zichtbaar in 2 tot 4 s (benen achter de strip). | feit | hoog | beeld 3,0 s |
+
+### Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Feiten kloppen: vijf spelingen 0.10 tot 0.30, "turns without wobble", Clearance standaard 0.2 (testkaart.py, eigenschappen.py; zie vorige keuring B1, tekst ongewijzigd). | feit | hoog | regel 5 |
+| B2 | Geen < of > in yt.txt en tiktok.txt (grep: niets). | feit | hoog | opdracht |
+| B3 | utm `yt-short-c3` en `tiktok-short-c3`; curl op de Pro-link: 200. | feit | hoog | meten |
+| B4 | Eerlijk: "Digital files only; we did not print this ourselves", "Voice: AI text to speech"; bron.md zegt dat vallen en draaien Blender-beweging is; geen klikclaim. | feit | hoog | regel 5 |
+
+### Deel C: zou een kijker het leuk vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | De val van de koppen is het beste haakje, maar zit laat en klein. | open met een close-up van een kop die op zijn kogel valt, figuur erachter | midden |
+| C2 | Van 5,8 tot 12,8 s alleen grote gekleurde cilinders; de figuur komt pas als voeten terug. | tussendoor één keer de figuur, of de strip met figuur scherper achter | midden |
+| C3 | Het tikkende veld 0.20 naar 0.25 blijft het sterkste slot. | laten zo | klein |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 7 | Naast Cleave (https://i.ytimg.com/vi/Gd28NJgyklg/oar2.jpg, https://i.ytimg.com/vi/JpFpqWGrtcA/oar2.jpg) en C7: ruimte, mat en sokkel zijn er nu, veel beter dan de vorige C3. Maar zwakke slagschaduw, reliëfgetallen met laag contrast en een gerafelde rok; Cleave heeft zachte schaduw onder elk deel. |
+| Zou ik het bekijken op basis van dit? | 7 | Voor wie print duidelijk en nuttig; het uit-de-pas lopen van de getallen in het midden haalt je eruit. |
+| Zou Thijs er trots op zijn? | 7 | Drie van de vier oude punten zijn opgelost; de getallen-sync is een nieuwe, zichtbare fout. |
+
+**Hookcijfer (eerste 2 s): 6/10.** Figuur en vraag staan er meteen, maar de eerste 1,2 s staat bijna stil en de val is klein.
+
+### Moet (blokkeert akkoord)
+1. Ondertitel en getal in de pas: "0.10" en "0.30" mogen niet onder de koppen 0.20 en 0.25 staan (8,0 tot 9,5 s) (A4).
+2. Hook: de val van de koppen eerder en groter, niet 1,2 s een kleine stilstaande T-pose (A7).
+3. Elk cijfer in deel C is onder 8 (regel Thijs): duidelijker slagschaduw onder strip en koppen (A2).
+
+### Kan (mag later)
+- Getallen op de koppen met meer contrast (donkerder reliëf of iets van opzij belicht) (A3).
+- Gerafelde rokzoom buiten beeld houden (A8).
+
+## Nakeuring C5 studio, 17 dec
+Keurder: keurder-c35-studio. Wat ik keurde: nieuwe `C5/c5.mp4` (GEZIEN 13,50 s), `c-bron/plan-C5-studio.json`. Alleen de 5 moet-punten van "Keuring C5 studio".
+Akkoord: **nee**
+
+Werkwijze: storyboard fps=4 + tile (54 beelden, Read); freezedetect n=0.003 d=1.0 op crop 1080x1300: niets; pixelverschil per 0,27 s op dezelfde crop; losse beelden 0,9 / 2,8 / 8,4 / 10,0 / 13,3 s, plus uitsneden op volle resolutie van de hals op 2,8 en 10,0 s; Cleave (Gd28NJgyklg, JpFpqWGrtcA) en C7 ernaast.
+
+| Moet | Opgelost? | Bewijs |
+|---|---|---|
+| 1. Geen rafelige kraag in beeld | **nee, deels** | "Back on" (9,6 tot 11 s) is nu bovenlijf naar hele figuur: de kraag is kleiner in beeld en minder storend. Maar op volle resolutie zitten er op 10,0 s nog donkere gaatjes en korrel in de kraag onder de kin. In de close-up "nods and turns" (1,6 tot 3,7 s, beeld 2,8 s) is dezelfde kraag groot in beeld: donkere stipjes, korrelige vlekken en getrapte haarpunten ernaast. Die close-up stond er de vorige keer ook; ik heb hem toen gemist, maar de eis van de opdracht ("geen rafelige kraag in beeld") geldt voor het hele filmpje. |
+| 2. Geen bijna stilstand | ja | Kogelshot 5,1 tot 7,5 s: pixelverschil 0,84 tot 2,28 (was 0,19 tot 0,36); in het storyboard draait de camera zichtbaar door tot de snede. Laagste stuk in de hele video 0,84. |
+| 3. Hook met zichtbare beweging | ja | 0 tot 1,5 s pixelverschil 1,6 tot 2,0 (was 0,5 tot 1,0); in het storyboard draait de camera vanaf beeld 1 om de hele figuur op de sokkel. |
+| 4. Geen tekst over de kogel | ja | Ondertitels bij de doorsnede staan nu op y 1780, ruim onder kogel en steel ("IS" op 8,4 s, "THE"/"HEAD" in het storyboard). |
+| 5. Deel C onder 8 | nee | zie cijfers |
+
+### Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste? | 7 | Wijde shots, kogelshot en slot nu op het niveau van C7 en in de buurt van Cleave (https://i.ytimg.com/vi/Gd28NJgyklg/oar2.jpg, https://i.ytimg.com/vi/JpFpqWGrtcA/oar2.jpg). De close-up op 1,6 tot 3,7 s toont kraag en haarpunten die Cleave nooit zo dichtbij laat zien. |
+| Zou ik het bekijken op basis van dit? | 7 | Het loopt nu door van begin tot eind; de doorsnede blijft het sterkste moment. |
+| Zou Thijs er trots op zijn? | 7 | Vier van de vijf punten zijn opgelost; de gerafelde hals in de close-up valt op een telefoon nog op. |
+
+**Hookcijfer (eerste 2 s): 6/10** (was 5). Er beweegt nu meteen iets, maar het blijft een kleine T-pose op afstand.
+
+### Moet (blokkeert akkoord)
+1. Geen rafelige kraag in beeld, ook niet in de close-up "nods and turns" (1,6 tot 3,7 s): daar zijn gaatjes, korrel en getrapte haarpunten onder de kin goed te zien. Opties: die close-up wijder maken zoals "Back on", of een hoek waarbij de kin de kraag afdekt. Op 10,0 s zijn ook nog kleine gaatjes te zien.
+2. Elk cijfer in deel C onder 8 (regel Thijs); dit volgt grotendeels uit punt 1.
+
+### Kan
+- Snijvlak van de doorsnede en de haarslierten aan de rand (blijft van de vorige keuring).

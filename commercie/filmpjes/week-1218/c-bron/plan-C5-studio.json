@@ -1,0 +1,62 @@
+{
+ "hook": "HER NECK CAN'T BE A HINGE",
+ "zinnen": [
+  {
+   "tekst": "A neck can't be a hinge.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/s5draai.mp4",
+    "van": 0.0,
+    "tot": 1.6
+   }
+  },
+  {
+   "tekst": "A head tilts, nods and turns.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/s5draai.mp4",
+    "van": 1.6,
+    "tot": 4.2
+   }
+  },
+  {
+   "tekst": "So the neck gets a ball joint.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/s5los.mp4",
+    "van": 0.0,
+    "tot": 1.7
+   }
+  },
+  {
+   "tekst": "The ball sits on top of the neck.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/s5los.mp4",
+    "van": 1.6,
+    "tot": 3.2
+   }
+  },
+  {
+   "tekst": "The socket is inside the head.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/s5kom.mp4",
+    "van": 0.0,
+    "tot": 2.6
+   },
+   "woord_y": 1780
+  },
+  {
+   "tekst": "Back on, and she can look around.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/s5terug.mp4",
+    "van": 0.0,
+    "tot": 3.0
+   }
+  },
+  {
+   "tekst": "All ten parts are in the free kit.",
+   "beeld": {
+    "bron": "C:/Users/thijs/dortus-lokaal/week-1218/c35s/s5delen.mp4",
+    "van": 0.0,
+    "tot": 3.2
+   }
+  }
+ ]
+}

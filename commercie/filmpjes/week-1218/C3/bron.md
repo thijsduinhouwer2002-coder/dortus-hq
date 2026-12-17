@@ -1,18 +1,18 @@
 # C3: bron en controle (shorts reeks C, week 18 dec 2026)
 
-Video: `c3.mp4`, GEZIEN 14,59 s, 1080x1920, 30 bps, stem am_michael. Versie 17 dec in de huisstijl.
+Video: `c3.mp4`, GEZIEN 14,68 s, 1080x1920, 30 bps, stem am_michael. Versie 17 dec in de studio (zelfde scène als C7).
 Titel: 0.10 or 0.30 mm? Print These 5 Test Joints Before Your VRoid Figure
 
 | Tijd | Zin | Beeld |
 |---|---|---|
-| 0.00 s | Which gap does your printer need? | k3-strip 0,0-2,0 s: dichtbij langs 0.10 tot 0.30 |
-| 1.86 s | Every printer prints a bit different. | k3-strip 2,0-3,2 s: hele strip, draaiend |
-| 3.97 s | So print a fit test first. | k3-strip 3,2-4,2 s |
-| 5.76 s | Five ball joints, from 0.10 to 0.30 millimeters. | k3-strip 4,2-7,5 s: langs alle vijf getallen |
-| 10.31 s | Keep the one that turns without wobble. | k3-strip 7,6-10,5 s: de kop 0.25 draait op zijn kogel |
-| 12.65 s | Then type that number in Clearance. | k3-clearance 0,9-3,3 s: het echte veld Clearance (mm) van Pro gaat van 0.20 naar 0.25, boven de kop 0.25 |
+| 0.00 s | Which gap does your printer need? | f3val: de VRoid-figuur op de sokkel, de strip ervoor op de snijmat; de vijf koppen vallen een voor een op hun kogel, camera gaat naar de strip |
+| 1.86 s | Every printer prints a bit different. | f3wijd 0-1,5 s: strip met de benen van de figuur erachter, camera draait |
+| 3.97 s | So print a fit test first. | f3wijd 1,4-2,8 s |
+| 5.76 s | Five ball joints, from 0.10 to 0.30 millimeters. | f3langs: dicht langs de getallen 0.10, 0.15, 0.20, 0.25, 0.30 op de koppen |
+| 10.32 s | Keep the one that turns without wobble. | f3draai: de kop 0.25 draait op zijn kogel |
+| 12.66 s | Then type that number in Clearance. | k3-clearance 0,9-3,3 s: het echte veld Clearance (mm) van Pro gaat van 0.20 naar 0.25 |
 
-Beeld: Fit test strip van Pro 1.2.30 (`werk/fit/beide.blend`, gemaakt met `bouw_fit.py`), Workbench-render met eigen kleur per kop op de huisstijl-gradiënt (`render_kit.py` scene fit, clip strip; `kit_mp4.py`). Het slot is een schermopname van het N-paneel van Click Joints Pro 1.2.30 in Blender 5.3 (`rec_clearance.py`): het script zet de eigenschap Clearance in stapjes van 0,01 van 0.20 naar 0.25, Pro tekent het veld zelf; uitgesneden en op de gradiënt gezet. Montage `plan-C3-stijl.json`. Het draaien van de kop is een beweging in Blender, geen bewijs dat een print zo draait.
+Beeld: Fit test strip van Pro 1.2.30 (`werk/fit/beide.blend`, `bouw_fit.py`) en de tien STL's van printkit-d-30cm, samen in de studioscène van C7: `render_kit.py` scene fitkit met STUDIO=1 GLAD=1 (EEVEE met schaduw, sokkel op een groene snijmat, donkere wand, gladde schaduw op hoek). De koppen staan in het bestand naast hun voet (printopstelling); voor het beeld zet het script elke kop op zijn kogel: top van de kom op de top van de kogel plus de speling. Het vallen en draaien is een beweging in Blender, geen bewijs dat een print zo draait. Het slot is een schermopname van het N-paneel van Pro 1.2.30 in Blender 5.3 (`rec_clearance.py`). Montage `plan-C3-studio.json`, contactblad 4 bps `contactblad-studio.jpg`.
 
 ## Feiten en bronnen
 - Knie: scharnier met eindstop op 135 graden (GEZIEN `producten/blender-gewrichten/click_joints/betaald/figuur.py`, PRESETS KNEE 135; gemeten bereik 134,96 graden op AvatarSample_D 300 mm in `commercie/filmpjes/pilot-pro/bron-controle.json`, Pro 1.2.30). Ellebogen worden in stem en tekst niet genoemd.

@@ -136,6 +136,9 @@ def main():
         return 1420
     for k, (a, b, w) in enumerate(woorden):
         eind = woorden[k + 1][0] if k + 1 < len(woorden) and woorden[k + 1][0] - b < 0.35 else b + 0.15
+        for z_, s_ in zip(zinnen, tijdlijn):  # een woord loopt nooit door in het beeld van de volgende zin
+            if s_["start"] <= a < s_["start"] + VOOR + s_["stem_duur"] + NA:
+                eind = min(eind, s_["start"] + VOOR + s_["stem_duur"] + NA - 0.02)
         if k == 0:
             a = 0.0  # vanaf beeld 1 tekst in beeld
         if eind - a < 0.02:  # libass: een woord van 0 s laat daarna alle andere regels weg (ook de kop)
