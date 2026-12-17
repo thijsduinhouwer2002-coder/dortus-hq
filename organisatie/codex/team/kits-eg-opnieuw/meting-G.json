@@ -1,0 +1,108 @@
+{
+ "G oud": {
+  "Body_left_forearm": {
+   "driehoeken": 41248,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": -6
+  },
+  "Body_left_shin": {
+   "driehoeken": 49292,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_thigh": {
+   "driehoeken": 36052,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_upper_arm": {
+   "driehoeken": 28862,
+   "open_randen": 0,
+   "raakranden": 6,
+   "euler": 8
+  },
+  "Body_right_forearm": {
+   "driehoeken": 39196,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 0
+  },
+  "Body_right_shin": {
+   "driehoeken": 49340,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_thigh": {
+   "driehoeken": 35932,
+   "open_randen": 0,
+   "raakranden": 1,
+   "euler": 3
+  },
+  "Body_right_upper_arm": {
+   "driehoeken": 26442,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_torso": {
+   "driehoeken": 799804,
+   "open_randen": 0,
+   "raakranden": 26,
+   "euler": -146
+  }
+ },
+ "G nieuw": {
+  "Body_left_forearm": {
+   "driehoeken": 39732,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 0
+  },
+  "Body_left_shin": {
+   "driehoeken": 49326,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_thigh": {
+   "driehoeken": 36060,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_forearm": {
+   "driehoeken": 39682,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 0
+  },
+  "Body_right_shin": {
+   "driehoeken": 49362,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_thigh": {
+   "driehoeken": 35932,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_upper_arm": {
+   "driehoeken": 21896,
+   "open_randen": 0,
+   "raakranden": 1,
+   "euler": 3
+  },
+  "Body_torso": {
+   "driehoeken": 818820,
+   "open_randen": 0,
+   "raakranden": 20,
+   "euler": -48
+  }
+ }
+}

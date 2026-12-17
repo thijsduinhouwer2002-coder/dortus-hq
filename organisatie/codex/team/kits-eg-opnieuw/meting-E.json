@@ -1,0 +1,114 @@
+{
+ "E oud": {
+  "Body_head": {
+   "driehoeken": 238170,
+   "open_randen": 0,
+   "raakranden": 1,
+   "euler": -91
+  },
+  "Body_left_forearm": {
+   "driehoeken": 34338,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_shin": {
+   "driehoeken": 47710,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_thigh": {
+   "driehoeken": 31836,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_upper_arm": {
+   "driehoeken": 28500,
+   "open_randen": 0,
+   "raakranden": 1,
+   "euler": 3
+  },
+  "Body_right_forearm": {
+   "driehoeken": 29172,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_shin": {
+   "driehoeken": 47742,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_thigh": {
+   "driehoeken": 31840,
+   "open_randen": 0,
+   "raakranden": 1,
+   "euler": 3
+  },
+  "Body_torso": {
+   "driehoeken": 619382,
+   "open_randen": 0,
+   "raakranden": 6,
+   "euler": 6
+  }
+ },
+ "E nieuw": {
+  "Body_head": {
+   "driehoeken": 259308,
+   "open_randen": 0,
+   "raakranden": 6,
+   "euler": -26
+  },
+  "Body_left_forearm": {
+   "driehoeken": 29708,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_shin": {
+   "driehoeken": 47730,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_thigh": {
+   "driehoeken": 31842,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_left_upper_arm": {
+   "driehoeken": 21196,
+   "open_randen": 0,
+   "raakranden": 2,
+   "euler": 4
+  },
+  "Body_right_forearm": {
+   "driehoeken": 29836,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_shin": {
+   "driehoeken": 47764,
+   "open_randen": 0,
+   "raakranden": 0,
+   "euler": 2
+  },
+  "Body_right_thigh": {
+   "driehoeken": 31832,
+   "open_randen": 0,
+   "raakranden": 1,
+   "euler": 3
+  },
+  "Body_torso": {
+   "driehoeken": 629396,
+   "open_randen": 0,
+   "raakranden": 11,
+   "euler": 11
+  }
+ }
+}

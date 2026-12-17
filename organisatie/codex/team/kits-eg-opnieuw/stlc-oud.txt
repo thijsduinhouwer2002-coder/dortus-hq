@@ -1,0 +1,32 @@
+kit bestand driehoeken open raak herhaald_punt dubbel open_na raak_na tegengesteld open_zonder_paar raak_zonder_paar sha
+oud-D/parts Body_head.stl 177706 0 11 0 10 20 11 10 0 1 9e968ad08863
+oud-D/parts Body_left_forearm.stl 21680 0 0 0 0 0 0 0 0 0 e71d4e56606c
+oud-D/parts Body_left_shin.stl 51714 0 0 0 0 0 0 0 0 0 887baae31ccc
+oud-D/parts Body_left_thigh.stl 30260 0 0 0 0 0 0 0 0 0 883a54fa3250
+oud-D/parts Body_left_upper_arm.stl 21746 0 1 0 1 2 1 1 0 0 e02ef8d94716
+oud-D/parts Body_right_forearm.stl 21640 0 0 0 0 0 0 0 0 0 df9cc543509b
+oud-D/parts Body_right_shin.stl 51664 0 0 0 0 0 0 0 0 0 3d283f665ea2
+oud-D/parts Body_right_thigh.stl 27502 0 1 0 1 2 1 1 0 0 cb3766dac946
+oud-D/parts Body_right_upper_arm.stl 28544 0 2 0 2 4 2 2 0 0 d6a38a8b09a3
+oud-D/parts Body_torso.stl 344204 0 12 0 11 22 12 11 0 1 08ce6ce2d426
+oud-D/parts TOTAAL 776660 0 27 0 25 50 27 25 0 2
+oud-E/parts Body_head.stl 238170 0 1 0 1 2 1 1 0 0 0a210c9273ce
+oud-E/parts Body_left_forearm.stl 34338 0 0 0 0 0 0 0 0 0 5c4ff38c8236
+oud-E/parts Body_left_shin.stl 47710 0 0 0 0 0 0 0 0 0 72d7801bcaf8
+oud-E/parts Body_left_thigh.stl 31836 0 0 0 0 0 0 0 0 0 fc55b0ace092
+oud-E/parts Body_left_upper_arm.stl 28500 0 1 0 1 2 1 1 0 0 db23cd5b18cd
+oud-E/parts Body_right_forearm.stl 29172 0 0 0 0 0 0 0 0 0 8e2eaf9929a0
+oud-E/parts Body_right_shin.stl 47742 0 0 0 0 0 0 0 0 0 d0dc8ad4e0f6
+oud-E/parts Body_right_thigh.stl 31840 0 1 0 1 2 1 1 0 0 d84aa724a0df
+oud-E/parts Body_torso.stl 619382 0 6 0 6 12 6 6 0 0 f438d699298f
+oud-E/parts TOTAAL 1108690 0 9 0 9 18 9 9 0 0
+oud-G/parts Body_left_forearm.stl 41248 0 0 0 0 0 0 0 0 0 83bc1e9c7171
+oud-G/parts Body_left_shin.stl 49292 0 0 0 0 0 0 0 0 0 01d581d3d9d1
+oud-G/parts Body_left_thigh.stl 36052 0 0 0 0 0 0 0 0 0 61bed4237ddb
+oud-G/parts Body_left_upper_arm.stl 28862 0 6 0 6 12 6 6 0 0 e6e6f3c18200
+oud-G/parts Body_right_forearm.stl 39196 0 0 0 0 0 0 0 0 0 5ecaefcf1c0c
+oud-G/parts Body_right_shin.stl 49340 0 0 0 0 0 0 0 0 0 c3b7369590ff
+oud-G/parts Body_right_thigh.stl 35932 0 1 0 1 2 1 1 0 0 1048c7d8161d
+oud-G/parts Body_right_upper_arm.stl 26442 0 0 0 0 0 0 0 0 0 cfa3a5d554e3
+oud-G/parts Body_torso.stl 799804 0 26 0 25 48 24 25 0 1 8ceee9056be4
+oud-G/parts TOTAAL 1106168 0 33 0 32 62 31 32 0 1

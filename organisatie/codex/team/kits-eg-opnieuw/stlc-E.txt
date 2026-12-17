@@ -1,0 +1,11 @@
+kit bestand driehoeken open raak herhaald_punt dubbel open_na raak_na tegengesteld open_zonder_paar raak_zonder_paar sha
+w-E/parts Body_head.stl 259308 0 6 0 6 12 6 6 0 0 ab393752b20b
+w-E/parts Body_left_forearm.stl 29708 0 0 0 0 0 0 0 0 0 4fbf399bacbd
+w-E/parts Body_left_shin.stl 47730 0 0 0 0 0 0 0 0 0 ca88a78a63d7
+w-E/parts Body_left_thigh.stl 31842 0 0 0 0 0 0 0 0 0 e3630400dd5e
+w-E/parts Body_left_upper_arm.stl 21196 0 2 0 2 4 2 2 0 0 eb002020d655
+w-E/parts Body_right_forearm.stl 29836 0 0 0 0 0 0 0 0 0 4d9936aacd51
+w-E/parts Body_right_shin.stl 47764 0 0 0 0 0 0 0 0 0 e358aa932a3c
+w-E/parts Body_right_thigh.stl 31832 0 1 0 1 2 1 1 0 0 d5b23c46e410
+w-E/parts Body_torso.stl 629396 0 11 0 11 22 11 11 0 0 899c082e61f0
+w-E/parts TOTAAL 1128612 0 20 0 20 40 20 20 0 0

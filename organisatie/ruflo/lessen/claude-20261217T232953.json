@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-claude-20261217T232953",
+   "namespace": "dortus",
+   "value": "Kits E en G met schil: gaten haar en kraag weg, E 8 gewrichten (ja), G verliest linkerschouder (7, nee); bouw lokaal 36 min per avatar, Blender-slot delen kost uren wachten",
+   "tags": [
+    "claude"
+   ],
+   "createdAt": 1797550193444,
+   "updatedAt": 1797550193444
+  }
+ ]
+}
