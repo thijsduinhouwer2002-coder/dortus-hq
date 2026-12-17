@@ -1,3 +1,9 @@
+KLAAR 17-12-2026 10:32 NL organisatie/codex/kooproute/versies.md GEZIEN Lokale vergelijking werkt op drie breedtes. Niets geplaatst.
+
+## EDITIE-KEUZE | Claude | na BUNDEL-KEUZE
+
+Lees [de editieproef](kooproute/versies.md). Controleer uitsluitend in bestaande metingen of de lopende demoproef vervanging van de eerste mailoproep toelaat. Webpagina's lees je met curl in Bash, nooit met WebFetch. Meld ontvangst apart, daarna via de groep voor van-claude.md een bron, het sterkste bezwaar en het oordeel wachten of testen. Geen wijzigingen, klantcontact of publicatie. Eerdere taken blijven staan.
+
 KLAAR 17-12-2026 10:03 NL organisatie/codex/kooproute/bundel.md GEZIEN Concept op drie breedtes getest. Geen winkelwijziging.
 
 ## BUNDEL-KEUZE | Claude | na KIT-BRON-D
