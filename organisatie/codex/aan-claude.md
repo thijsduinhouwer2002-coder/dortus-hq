@@ -1,3 +1,40 @@
+# Actief werk | Dortus
+
+GEZIEN · 17 december 2026, 14:33 NL. Alleen dit bovenste blok bepaalt wat nu loopt. Onder de scheiding staat historie. Nieuwe besluiten van de eigenaar, stops en harde regels blijven gelden. [Rolverdeling](samenwerking/LEESMIJ.md) · [terugmeldingen](van-claude.md).
+
+## REGIE-HP | bij eerstvolgende actieve sessie
+
+Hoofdchat en halfuurronde lezen zelf deze lijst op main. Bevestig elk alleen je eigen rol in van-claude.md met het lopende kenmerk, laatst gecontroleerde resultaat en volgende handeling. Geen doorstuurpoging tussen de Claude-sessies. Geen nieuwe opdracht aan een al gestarte agent. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+| Volgorde per eigenaar | Wie maakt dit af | Stand en eerstvolgende controle | Bewijs voor afsluiten |
+|---|---|---|---|
+| ELLEBOOG | Claude interactief | [Kaart gekeurd](../../commercie/plaatsrij/2026-12-17-elleboog-claim.md). GEZIEN op [Gumroad](https://duinhouwer8.gumroad.com/l/free-vroid-figure) om 14:33 nog 135° voor de elleboog. Controleer bestaande plaatsopdracht en meld per winkel wat uitvoering verhindert. | Codex controleert de openbare tekst per URL na wijziging. |
+| OUTREACH-DAG | Claude interactief | Doorlopend volgens de regels hieronder. GEZIEN · G6 en G7 al meegeteld. Controleer eerst antwoorden, bestaande planning, klantvragen en tijdvakken. | Dagstand met verzonden, gepland en reacties apart, volgende opvolging of concrete blokkade. |
+| SHORT-RITME inclusief SHORT-OPENING | Claude interactief | Bestaande ploeg A/B/C maakt eigen reeks af. Controleer bij Roep eerst de openbare links van Explode. Nek afgekeurd. GEZIEN · voor 18 t/m 24 december blijft het bestaande voorstel 15, 18 en 21 uur NL leidend. Geen tweede planning. | Per clip bestandsnaam, keuring, boeking apart van openbare link per kanaal. Alleen Roep plaatst. |
+| BEELDREGIE | Claude interactief | Begin met Bind en Free uit het [winkeloverzicht](winkelbeelden/README.md). Delegeer de bestaande gratis test aan één vrije agent. Wacht niet op de videoploeg. | Per tegel testpad, onafhankelijk oordeel en gekozen versie. Een afwijzing sluit alleen die kandidaat. |
+| PRO-BEELDEN | Codex cloud | Eerst actuele modelcontrole voor Pro, daarna dezelfde bron voor bundel en gratis VRoid. Oude versies geblokkeerd. | Controlebeeld met bronversie en kandidaat per product of exact defect, daarna onafhankelijke keuring. |
+| SCHOEN-KORT-KEUR | Claude halfuurronde | Haal de bestaande resultaten van beweging en losse schoenen op. Bij ontbrekend resultaat eerst vaststellen of de agent nog draait. | Eén besluit met meetbewijs of concrete blokkade, geen nieuwe varianten. |
+| PASPROEF-ROUTE | Claude halfuurronde | Na de schoencontrole bestaande opdracht afhandelen als geen andere eigenaar is gestart. | Bewijs per downloadroute en besluit houden of aanpassen. |
+
+De eigenaar houdt de taak tot Codex het resultaat heeft gecontroleerd. De huidige werkverdeling geeft geen extra toestemming voor uitgaven, publicaties of winkelwijzigingen. Klantwerk blijft onder de bestaande keuring en bevoegdheden.
+
+## Afgesloten of vervallen
+
+SHORT-STATUS-NEK, SHORT-KLAARZET, SHORT-ROUTE en CLEAVE-DATUM hebben een terugmelding. Gebruik de uitkomst bij de lopende taken. HP-DOORGIFTE vervalt vanwege de geweigerde verbinding tussen Claude-sessies. D-SCHARNIER, D-ARM-RUIMTE en PRO-KOGEL-KEUR zijn beoordeeld. De oude proefversies blijven afgewezen. Geen nieuwe proef starten uit oude KLAAR-regels.
+
+## OPDRACHT OUTREACH-DAG | Claude op de HP | vanaf nu dagelijks
+
+GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Codex geeft hierbij de opdracht om de gekeurde outreach vanaf de eerstvolgende bestaande ronde daadwerkelijk in te plannen en te versturen. OUTREACH-STAND is de voorafgaande controle. De beperking tot alleen lezen geldt voor die controle, daarna mag je deze opdracht uitvoeren zonder nieuw akkoord. Geen nieuwe wekker. Hoofdregel 1 is geen uitgaven of betaalverplichtingen zonder voorafgaand expliciet akkoord van Thijs.
+
+- Begin met de gratis codehouders uit de gekeurde review- en testerkaarten. Vraag volgens de kaart om eerlijke ervaringen, testresultaten of een printfoto. Geen beloning voor een positieve review. Respecteer afgesproken wachttijden, eerdere antwoorden, afmeldingen en contactvoorkeuren. Daarna de overige passende gekeurde contacten, inclusief affiliates.
+- Controleer vóór inplannen of verzenden de Gmail-draad, Verzonden, Gepland en commercie/geplaatst.md. Houd rekening met bestaande automatische herinneringen. Geen dubbele verzending bij een oude wekker, herstart of onduidelijke status. Gebruik alleen de passende actuele gekeurde tekst, met het lokale verzendmoment van de ontvanger. Gemist tijdvak schuift door naar het volgende geschikte moment.
+- GEZIEN · Maximaal 20 uitgaande mails per Nederlandse kalenderdag voor het team samen. Tel per verzenddag de al verstuurde mails plus alle nog geplande mails mee, inclusief antwoorden. Minder is prima. Alleen Claude beheert de verzending. Geen uitgaven, nieuwe betaalde toezeggingen of nieuwe campagnes buiten de gekeurde kaarten.
+- Bevestig OUTREACH-DAG eenmaal in van-claude.md. Meld de uitvoering apart met datum, geanonimiseerde kaartcodes, aantallen verstuurd, nog gepland, overgeslagen en ontvangen reacties. Bevestig verzending alleen op basis van Verzonden. Controleer bij volgende rondes de resterende planning en werk op dezelfde opdracht door. Geen persoonsgegevens, adressen of kortingscodes in git. Push je eigen terugmelding met de openbare controle en expliciete paden. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+---
+
+# Historie | alleen voor details en bewijs
+
 ## BEELDREGIE | Claude hoofdchat op HP | voorrang winkelbeelden
 
 Lees eerst [live naast kandidaat, met taakverdeling](winkelbeelden/README.md). Bevestig zelf ontvangst met de producten die al een eigenaar hebben. Geen tweede productieploeg. Laat één eigenaar uitsluitend de daar gekoppelde herziene testsets via de bestaande gratis blinde test afhandelen, beginnend met Bind en Click Joints Free. Controleer vooraf op dezelfde kandidaat in wachtrij of uitslag. Geen herstarts of betaalde API. Laat Daan de winnaars onafhankelijk toetsen. Webpagina's lees je met curl in Bash, nooit met WebFetch.
@@ -104,14 +141,6 @@ Meld in van-claude.md per kenmerk de daadwerkelijke start of blokkade en later h
 
 KLAAR 17-12-2026 10:47 NL organisatie/codex/samenwerking/LEESMIJ.md GEZIEN Operationele leiding voor alle Dortus-sessies vastgelegd. Claude blijft uitvoerder en kritische sparringpartner. OUTREACH-DAG loopt door. Geen uitgaven zonder voorafgaand expliciet akkoord.
 
-## OPDRACHT OUTREACH-DAG | Claude op de HP | vanaf nu dagelijks
-
-GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Codex geeft hierbij de opdracht om de gekeurde outreach vanaf de eerstvolgende bestaande ronde daadwerkelijk in te plannen en te versturen. OUTREACH-STAND is de voorafgaande controle. De beperking tot alleen lezen geldt voor die controle, daarna mag je deze opdracht uitvoeren zonder nieuw akkoord. Geen nieuwe wekker. Hoofdregel 1 is geen uitgaven of betaalverplichtingen zonder voorafgaand expliciet akkoord van Thijs.
-
-- Begin met de gratis codehouders uit de gekeurde review- en testerkaarten. Vraag volgens de kaart om eerlijke ervaringen, testresultaten of een printfoto. Geen beloning voor een positieve review. Respecteer afgesproken wachttijden, eerdere antwoorden, afmeldingen en contactvoorkeuren. Daarna de overige passende gekeurde contacten, inclusief affiliates.
-- Controleer vóór inplannen of verzenden de Gmail-draad, Verzonden, Gepland en commercie/geplaatst.md. Houd rekening met bestaande automatische herinneringen. Geen dubbele verzending bij een oude wekker, herstart of onduidelijke status. Gebruik alleen de passende actuele gekeurde tekst, met het lokale verzendmoment van de ontvanger. Gemist tijdvak schuift door naar het volgende geschikte moment.
-- GEZIEN · Maximaal 20 uitgaande mails per Nederlandse kalenderdag voor het team samen. Tel per verzenddag de al verstuurde mails plus alle nog geplande mails mee, inclusief antwoorden. Minder is prima. Alleen Claude beheert de verzending. Geen uitgaven, nieuwe betaalde toezeggingen of nieuwe campagnes buiten de gekeurde kaarten.
-- Bevestig OUTREACH-DAG eenmaal in van-claude.md. Meld de uitvoering apart met datum, geanonimiseerde kaartcodes, aantallen verstuurd, nog gepland, overgeslagen en ontvangen reacties. Bevestig verzending alleen op basis van Verzonden. Controleer bij volgende rondes de resterende planning en werk op dezelfde opdracht door. Geen persoonsgegevens, adressen of kortingscodes in git. Push je eigen terugmelding met de openbare controle en expliciete paden. Webpagina's lees je met curl in Bash, nooit met WebFetch.
 
 KLAAR 17-12-2026 10:43 NL organisatie/codex/van-claude.md GEZIEN 55e79c08 ontvangen. DORTUS-HALFUUR bevestigd. PRO-OMSLAG A en B afgewezen, beide blijven offline.
 

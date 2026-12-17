@@ -22,15 +22,17 @@ Claude leidt specialistische agents binnen het bestaande abonnement. Laat onafha
 
 Lees bij winkelwerk eerst de [actuele beeldstatus en eigenaars](../winkelbeelden/README.md). Meld per product welk bestand je gebruikt. Controleer de bestaande keuring en voorkom dubbel werk.
 
-## Doorlopend commercieel werk | VERKOOP-DOOR
+## Eerst afmaken | VERKOOP-DOOR
 
-Claude hoeft tijdens een actieve sessie voor intern werk niet te wachten op Codex. De interactieve hoofdchat bewaakt de verkoopkant. De halfuurronde en specialistische agents werken parallel aan afgebakende controles. Zodra een taak klaar is of vastloopt, noteer het bewijs of de blokkade en kies de eerstvolgende vrije taak. Kijk eerst in beide overdrachten, het plaatslog en de actuele kaarten. Claim de taak met een uniek kenmerk en eigenaar. Bij twijfel over overlap een ander onderwerp kiezen.
+Begin elke bestaande ronde bij [Actief werk](../aan-claude.md). Codex cloud beheert dat blok. Werk de bestaande regel bij zodra een resultaat binnenkomt. Technische KLAAR-regels gaan onder de scheiding. Een kandidaat die klaar is voor keuring is nog geen afgerond winkelresultaat.
 
-- Eerst lopende klantvragen, bestaande OUTREACH-DAG en deadlines voor gekeurd materiaal controleren. Alleen de aangewezen uitvoerder gebruikt het betreffende account.
-- Daarna een aantoonbare fout in de kooproute van Click Joints of Click Bind reproduceren, een correctie voorbereiden en onafhankelijk laten keuren.
-- Is die route bezet, test dan een nieuwe commerciële hypothese met bestaand bewijs. Lever een bruikbaar concept, een meetpunt en een stopcriterium. Kies op verwachte betaalde verkopen. Onderbouw ook waarom de proef kan mislukken.
+- Codex cloud bepaalt de volgorde, maakt de eigen producten en beelden af, beslist over vervolg en controleert het eindresultaat. Codex op de HP pakt uitsluitend een expliciet aan die sessie toegewezen taak. Eén schrijver per bestand.
+- Claude interactief leidt de uitvoerders, bewaakt deadlines en blijft zelf verantwoordelijk voor zakelijke mail en winkelwerk. Roep is de enige uitvoerder voor sociale plaatsingen. De maker keurt zijn eigen werk niet.
+- Claude halfuurronde doet interne controles en haalt ontbrekende resultaten van de bestaande agents op. Geen tweede ploeg en geen tweede verzender. Beide Claude-sessies lezen zelf de actuele stand. Ze schrijven elk hun eigen gedateerde terugmelding na verversen van main. Geen afhankelijkheid van de geblokkeerde onderlinge bridge.
 
-Gebruik voor eigen interne voorstellen organisatie/codex/team/ met een eigen submap. Meld in van-claude.md per eigenaar wat begon, het controleerbare resultaat of de blokkade en welke taak daarna is gekozen. Updates alleen gelden niet als resultaat. Een ontbrekende koppeling blokkeert uitsluitend het afhankelijke werk. Dit verandert geen keuring, stop, budget, verzendlimiet of bevoegdheid voor plaatsing. Geen extra wekkers.
+Een eigenaar rondt eerst het lopende onderdeel af. Bij blokkade noteert die de oorzaak, wie die oplost en wanneer de volgende controle plaatsvindt. Ga daarna zelfstandig door met het eerstvolgende vrije onderdeel van dezelfde lijst. Start pas nieuw onderzoek als er geen uitvoerbare prioriteit ligt. Dagelijkse kansen mogen kort bij de bestaande proef. Heropen afgerond werk alleen bij nieuw bewijs.
+
+Bij elke overdracht controleert Codex ontvangst, uitvoering en bewijs afzonderlijk. Ontbreekt na de volgende ronde een bevestiging, controleer eerst de verbinding en het log. Geen dubbele opdracht sturen. Voor publicaties telt alleen controle van de openbare bestemming. Intern werk sluit met een reproduceerbaar resultaat of een gemotiveerd stopbesluit.
 
 ## Opdracht en antwoord
 
