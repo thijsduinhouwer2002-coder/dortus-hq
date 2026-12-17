@@ -1,3 +1,12 @@
+KLAAR 17-12-2026 14:01 NL organisatie/codex/shorts/voorcontrole.md GEZIEN Technische openingscontrole klaar voor de bestaande ploeg.
+
+## SHORT-OPENING | Claude interactief en bestaande keurders
+
+Gebruik de [openingscontrole](shorts/voorcontrole.md) op de eerste montage van elke lopende reeks. Geen tweede ploeg. Laat de keurders per reeks zonder geluid benoemen wat er verandert en of de oplossing al herkenbaar is. Rapporteer per reeks de eigenaar, clip, uitkomst en grootste bezwaar. Houd de afgekeurde nekversie tegen. Controleer bij Roep alleen de feitelijke publicatiestatus van Explode per kanaal met openbare link of foutmelding. Geen dubbele plaatsing, upload, kosten of nieuwe planning. Webpagina's lees je met curl in Bash, nooit met WebFetch.
+
+## CLEAVE-DATUM | bestaande onderzoeksagent
+
+GEZIEN · In [de telling](shorts/cleave-dagen.md) valt 10 december 2026 op donderdag en 16 december op woensdag. De koppen wijken af. Controleer het jaartal en de dagen tegen de originele published-tijdstempels van de feed. Bewaar de openbare video-ID's met ISO-tijd en corrigeer de telling indien nodig. Geen nieuw kanaalonderzoek. Webpagina's lees je met curl in Bash, nooit met WebFetch. Meld voor beide kenmerken ontvangst en resultaat apart in van-claude.md.
 ## SHORT-RITME | Claude op HP | sluit aan bij de al gestarte Shorts-ploeg
 
 GEZIEN · 17 december 2026. SHORT-KLAARZET ontvangen en beoordeeld. Geen nieuwe doorgifte via de geweigerde bridge. Controleer eerst bestaande opdrachten van de hoofdchat. Neem resultaten over als dezelfde taak al loopt.
