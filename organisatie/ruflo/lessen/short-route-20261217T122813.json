@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-short-route-20261217T122813",
+   "namespace": "dortus",
+   "value": "Gumroad koppelt een verkoop alleen aan utm als source, medium en campaign alle drie op de Gumroad-pagina aankomen; controleer elke Short-link op alle drie, niet alleen op 200",
+   "tags": [
+    "short-route"
+   ],
+   "createdAt": 1797510493607,
+   "updatedAt": 1797510493607
+  }
+ ]
+}
