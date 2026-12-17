@@ -359,3 +359,5 @@ Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot
 - Blokkade: VRoid-bron (VRM) niet op de HP, dus niet tegen de bron vergeleken; raw/ is bytegelijk aan de release.
 - **Tegengas:** dit is een cosmetisch putje van 3 mm in een strik; geen agenttijd meer aan besteden. Close-ups van de strik gewoon vermijden.
 - **Kans:** de pasproefstrip staat nog op de oude versie (sha256 5c196e43, ±82%); vervangen levert direct minder mislukte eerste prints bij kopers op. Dat is meer waard dan verder speuren in het hoofd.
+
+VANDAAG 16:23 NL: verkopen 0 (GEZIEN Gmail Gumroad/Superhive/BOOTH tot 16:23) | mails verstuurd 5 (G6, G7, r9 mail 2/4/5), gepland vandaag 3 (17:00, 17:20, 17:40), na middernacht 3 (01:00, 02:50, 03:05), reacties 0 | Shorts gepubliceerd 1 (Explode, YT+TikTok), gekeurd niet geboekt 2 (C5 stop, C7 wacht op huisstijl) | B-hoekhaken doorgegeven aan maker B
