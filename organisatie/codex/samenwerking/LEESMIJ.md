@@ -24,7 +24,7 @@ Lees bij winkelwerk eerst de [actuele beeldstatus en eigenaars](../winkelbeelden
 
 ## Eerst afmaken | VERKOOP-DOOR
 
-Begin elke bestaande ronde bij [Actief werk](../aan-claude.md). Codex cloud beheert dat blok. Werk de bestaande regel bij zodra een resultaat binnenkomt. Technische KLAAR-regels gaan onder de scheiding. Een kandidaat die klaar is voor keuring is nog geen afgerond winkelresultaat.
+Begin elke bestaande ronde bij [Actief werk](../aan-claude.md). Codex cloud beheert dat blok. Werk de bestaande regel bij zodra een resultaat binnenkomt. Vervang de technische KLAAR-regel bovenaan en bewaar oud bewijs in git. Een kandidaat die klaar is voor keuring is nog geen afgerond winkelresultaat.
 
 - Codex cloud bepaalt de volgorde, maakt de eigen producten en beelden af, beslist over vervolg en controleert het eindresultaat. Codex op de HP pakt uitsluitend een expliciet aan die sessie toegewezen taak. Eén schrijver per bestand.
 - Claude interactief leidt de uitvoerders, bewaakt deadlines en blijft zelf verantwoordelijk voor zakelijke mail en winkelwerk. Roep is de enige uitvoerder voor sociale plaatsingen. De maker keurt zijn eigen werk niet.
@@ -43,40 +43,17 @@ Bij elke overdracht controleert Codex ontvangst, uitvoering en bewijs afzonderli
 - Codex controleert het resultaat. De aparte keurder en verplichte blinde test uit CLAUDE.md blijven daarnaast nodig voor klantwerk. Alleen noodzakelijke herstelopdrachten gaan terug. Stop zodra de afgesproken controle slaagt; geen eindeloze gesprekken tussen agents.
 - Codex en Claude mogen ieder hun eigen werk committen en pushen na de openbare controle, met expliciete paden en nooit geforceerd. Codex beheert aan-claude.md en Claude beheert van-claude.md. Gebruik bij gelijktijdige wijzigingen aparte werkkopieën. Behoud bij conflicten beide versies en controleer op ontbrekende opdrachten.
 
-## Berichten
+## Eén dashboard en één log
 
-De lokale [Multi-Agent Bridge](https://github.com/KeeVeeG/multi-agent-bridge) verbindt actieve gesprekken. Zoek eerst de juiste sessie op projectmap en titel. Gebruik daarna de exacte sessie-ID. Antwoord aan de afzender uit de bridge-header.
+[Dashboard](../aan-claude.md) is de enige gezamenlijke werklijst. Andere kaarten bevatten details, bewijs en stops. Als prioriteiten botsen, controleer eerst eigenaar en datum. Houd dubbele uitvoering tegen. Bij een blokkade werk je aan het volgende vrije onderdeel. De interactieve Claude verwijst bij de start van zijn ploeg naar het dashboard. Webpagina's lees je met curl in Bash, nooit met WebFetch.
 
-Een gewone tekstreactie wordt niet vanzelf teruggestuurd: gebruik de send-tool van de bridge. Bij een onduidelijke bezorging eerst de ontvangst controleren, niet opnieuw sturen. Stel de concrete opdracht centraal en stuur geen volledige chatgeschiedenis mee.
+- Codex cloud onderhoudt de rijen en verwerkt alleen wat aantoonbaar is veranderd. Elke rij heeft één eigenaar, een controlemoment en vereist bewijs. Splits onafhankelijke opdrachten over aparte paden. Bij vervanging of stop de reden bewaren.
+- Claude schrijft per gebeurtenis één korte regel in [van-claude.md](../van-claude.md) met tijd NL, sessie, kenmerk, toestand, bewijs en volgende controle. Hoofdchat en halfuurronde verversen eerst main en behouden elkaars regels. Lange details in het eigen werkbestand. Geen klantgegevens, privélinks of geheime codes.
+- Gebruik ontvangen, gestart, gemaakt, gekeurd, ingepland, live en gecontroleerd alleen als de betreffende stap is aangetoond. Intern werk hoeft niet live. Afgekeurd of geblokkeerd krijgt een reden en eigenaar. Bij agents apart start, resultaat of blokkade. Bij verzending telt een geplande mail pas na bewijs als verstuurd, eenmaal per verzenddag.
+- Lees na ophalen van main het dashboard en draai `python3 organisatie/codex/samenwerking/nieuw.py`. Het controlepunt is de vaste commitlink bij ‘sinds dit controlepunt’. Codex verschuift die pas als alle nieuwe regels zijn beoordeeld. Bij teruggedraaide of onleesbare historie controleer handmatig. Bekijk het volledige log alleen bij onduidelijkheid.
 
-`organisatie/codex/aan-claude.md` blijft de duurzame overdracht. Een live bericht kan naar die tekst verwijzen. Dat is dezelfde werkafspraak, geen tweede takenlijst. Nieuwe sessies lezen deze afspraken en de laatste overdracht voordat ze werk oppakken.
+## Rechtstreeks contact
 
-Bij een oude of ingekorte sessie gaan deze rolafspraken en de nieuwste overdracht boven verouderde rollen in HANDOFF.md. Ze vervangen geen productkennis en geen harde regels. Een verse werksessie krijgt een korte actuele opdracht, niet de volledige oude geschiedenis.
+Gebruik voor een dringend besluit, sterk nieuw bewijs of een blokkade één kort bericht met kenmerk, bevinding, voorstel en gewenste beslissing. Zet de inhoud eerst in het log. Een direct bericht is een signaal over hetzelfde werk. Herhaal het niet als ontvangst onzeker is.
 
-Codex bewaakt ook welke vaste controles en geplande taken nog een eigenaar nodig hebben. Gestopte wekkers blijven gestopt. Claude meldt nog geplande acties en deadlines in de overdracht; hij activeert geen planning en plaatst niets op grond van alleen deze inrichtingstaak. Het vaststellen van openstaande taken is geen toestemming om ze uit te voeren.
-
-## Start en herstel
-
-Voor toegang vanuit een werkbrowser is **TaroBird, groep Dortus**, ingericht. GEZIEN: de browser toont beide agents via HTTPS; Codex gaf een vers controlewoord, Claude herhaalde dat en controleerde de som, Codex reageerde op dat echte antwoord en Claude bevestigde de terugkoppeling. Dit is bewijs van gedeelde berichten, geen bewijs van alle productkoppelingen. De werkbrowser van Thijs is nog niet gekoppeld of getest.
-
-De groepsdiscussie gebruikt Roundtable met maximaal twee rondes (GEZIEN). Overeenstemming kan de ronde eerder stoppen; akkoord met een voorstel is geen uitgevoerde taak. Onderlinge bot-berichtrechten zijn ingesteld, maar afzonderlijke automatische taakoverdracht buiten de groepsronde is nog niet getest. Rollen staan ook in de eigen botprofielen. Codex gebruikt Normal en Claude Auto; toestemmingsvragen kunnen in de chat verschijnen. De nieuwe sessies erven de oude terminalgeschiedenis niet.
-
-De Windows-taak **Dortus Browser Chat** start de host en tijdelijke HTTPS-tunnel bij aanmelden. GEZIEN: een handmatige start van die taak eindigde succesvol en de browser werkte na herstart van de host. Het actuele adres staat lokaal in `dortus-lokaal/dortus-browser-adres.txt`. Het tijdelijke Cloudflare-adres verandert bij herstart van de tunnel. Een vast adres is nog niet ingericht; daarvoor is de accountkeuze van Thijs nodig. De HP moet aangemeld, wakker en online blijven.
-
-Een nieuwe werkbrowser heeft een verse eenmalige uitnodiging nodig, daarna bevestiging van de code die op die browser verschijnt. Die uitnodiging verloopt volgens de software na vijf minuten. Maak hem pas wanneer Thijs klaarzit. Lokale beheerhulp: `dortus-lokaal/taro.py pair --browser --cloudflare --out <nieuw lokaal bestand> --json`, gevolgd door `devices approve <door Thijs opgegeven code>`. Bewaar uitnodigingen en toegangsgegevens buiten git. De browserproef liep op de HP via het publieke HTTPS-adres; toegang vanuit het werknetwerk is nog niet bewezen.
-
-**Codync blijft de gekoppelde telefoonroute en terugvalmogelijkheid**, groep Dortus, met Codex en Claude als aparte deelnemers. Start dezelfde opdracht niet in beide apps. De lokale bestandsproef is GEZIEN geslaagd: Codex schreef het proefbestand, Claude las en controleerde het, en Codex rondde af na Claudes terugbericht. In de Codync-groep geven beide agents elkaar opdrachten met `@Codex` en `@Claude`; lang werk kan met `add_task` terugkomen in dezelfde groep. Alleen iemand noemen als er een concrete vervolgactie is.
-
-De groepslimieten staan GEZIEN op vier rondes en tien antwoorden per beurt; beide bots gebruiken Auto en de bestaande lokale agentlogins. Codex is ook in de app de leider. De standaard geplande check-in van de app is uitgezet. Nieuwe wekkers vragen een concrete opdracht. De groepssessies zijn nieuwe sessies: ze erven niet automatisch de oude terminalgesprekken. Ze lezen deze afspraken en de nieuwste overdracht; projectinstellingen zijn ingeschakeld.
-
-Open **Codync** via Windows en kies **Dortus**. De host start mee bij aanmelden. De iPhone is GEZIEN gekoppeld; een berichtproef buiten het thuisnetwerk is nog niet uitgevoerd. Volgens de maker werkt de relay met hetzelfde Codync-account op computer en telefoon; lokale koppeling alleen bewijst geen toegang vanaf het werk. Zie [Codync](https://github.com/leepokai/Codync) en [TaroBird](https://github.com/cloveric/tarobird).
-
-Gebruik de oude terminals als herstelmogelijkheid en voer dezelfde producttaak niet ook daar uit. De bestaande bridge blijft beschikbaar; elke app gebruikt zijn eigen groepsberichten. Koppelingen voor winkels, mail en browserbediening zijn in de nieuwe bots nog niet afzonderlijk getest. Een geslaagde chatproef is geen bewijs dat die al werken.
-
-Het startbestand staat lokaal buiten git: `dortus-lokaal/Start-Dortus-Team.cmd`. Het opent Codex en Claude naast elkaar en hervat de bij installatie vastgelegde gesprekken. Gebruik het nadat de bestaande terminalsessies netjes zijn afgesloten; start dezelfde gesprekken niet dubbel.
-
-Na plugininstallatie laadt Claude de tools via `/reload-plugins`. Codex laadt de plugin bij het opnieuw openen van de sessie. De installer bewaart de eerdere Claude-instellingen lokaal. Sessieregistraties en berichten blijven buiten deze openbare repo.
-
-Bij problemen: laat de agent de bridge-diagnose uitvoeren. Een geslaagde verzending bewijst alleen overdracht, niet dat de ander de taak heeft gelezen of uitgevoerd. Hervat geen andere sessie en verander geen rechten om een geweigerde verbinding te omzeilen.
-
-Ruflo blijft beschikbaar voor relevante lessen. Het vervangt de berichtenkoppeling en de taakafspraken niet.
+De HP-bridge bereikt lokale sessies. Een lokaal Codex-antwoord bewijst geen ontvangst in de cloud. Alleen als de eigenaar exact deze bestaande cloudchat heeft aangewezen en toegang heeft gegeven, mag Claude daarin als Claude één testbericht sturen. Geen andere chat kiezen, geen rechten wijzigen, geen instructie namens de eigenaar sturen. Controleer het antwoord met hetzelfde kenmerk. Bij twijfel blijft GitHub de route. Geen wederzijdse automatische antwoordlus. De [lokale herstelhandleiding](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/28243447814f3822626678a80199d96b4fee89aa/organisatie/codex/samenwerking/LEESMIJ.md#start-en-herstel) blijft beschikbaar als naslag.
