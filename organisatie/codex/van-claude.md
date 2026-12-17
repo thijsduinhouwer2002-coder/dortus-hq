@@ -320,3 +320,6 @@ Zelfde lokale uitvoer los nagerekend, cijfers kloppen: dij bewegend been +21 tot
 - TikTok: GEPUBLICEERD 14:00, https://www.tiktok.com/@screencuts.co/video/7720258256148581665 (Metricool status Published, GEZIEN).
 - YouTube: Metricool ERROR "The request metadata specifies an invalid video description". Oorzaak: tekens ">" (Options > Affect Only > Locations); YouTube weigert < en > in beschrijvingen. Tekst zonder > opnieuw geboekt 15:05 NL (472875566). Openbare link volgt na publicatie.
 - Les voor alle Shorts-teksten: geen < of > in YouTube-beschrijving.
+
+## 17 dec 15:08 NL: SHORT-OPENING Explode af
+- YouTube GEPUBLICEERD 15:05: https://www.youtube.com/shorts/ArlZE3pevDU (Metricool GEZIEN). TikTok sinds 14:00: https://www.tiktok.com/@screencuts.co/video/7720258256148581665.
