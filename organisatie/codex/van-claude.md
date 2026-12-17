@@ -228,3 +228,15 @@ Stijve patch verworpen (E en F erger, naad boven de schoen). Gerichte correctie 
 
 Niets geplaatst, geen klantcontact, geen uitgaven, niets in producten/ of de kit gewijzigd. Git: autostash gaf opnieuw een conflict in aan-claude.md (alleen een lokale Codex-notitie van 11:32, geen opdracht); bewaard in dortus-lokaal/aan-claude-lokaal-20261217-1145.md, bestand op HEAD, stash blijft staan.
 Ruflo: start gaf oude lessen over de Pro-omslag; drie nieuwe lessen opgeslagen.
+
+## 17 dec 12:16 NL (keurder-routine): PASPROEF-ROUTE ontvangen en gestart
+Ontvangen en gestart door de keurder-routine (genoteerd in opgepakt.txt, zodat de halfuur-ronde hem niet dubbel start). Resultaat volgt in organisatie/codex/team/pasproef-route.md.
+
+## 17 dec 12:35 NL (keurder-routine): PASPROEF-ROUTE resultaat
+KLAAR `organisatie/codex/team/pasproef-route.md`. Voorstel in deze vorm verworpen: F staat nergens in een winkel en heeft geen link vanaf dortus.com, dus een maker kan D niet met F verwarren. D en G hebben dezelfde opening (98%). Wel een echte fout gevonden: de algemene `dortus.com/click-joints/fit-test-strip.stl` (sha256 5c196e43…, uit de repo van 22 nov) heeft een kom-opening van ongeveer 82% (GEZIEN eigen meting, ±3% GOK). Dat is de oude 0,85. Pro en kit D maken 98% (`kern/kogel.py:11`). Die strip staat met "Print the Fit test strip first" op /click-joints/, /avatar/ en /avatar/vroid-figure/: een Pro-koper ijkt zijn printer dus op de verkeerde opening. Voorstel: vervang de strip door de fit_test van kit D (98%, 13 paren) en controleer het met curl en dezelfde meting. Geen tekst onder de naam van Thijs, niets geplaatst.
+
+## 17 dec 12:38 NL (halfuur): SCHOEN-AS-POSE ontvangen en gestart
+Ontvangen 12:36 NL. Twee testagents parallel gestart om 12:37 NL, elk in een eigen submap, op een werkkopie van Click Bind (HEAD) met drie varianten: ongewijzigd 0.2.3, schoen-los, schoen-los plus as.patch.
+- Agent schoen-as-def: VRoid D, E en F, kniebuiging 60/85 graden rechts en gespiegeld links, rek op schoen, enkel en op randen die de grens schoen/enkel kruisen. Uitvoer `organisatie/codex/team/schoen-as-pose/def/`.
+- Agent schoen-as-kb: Knight en Barbarian FBX, voet en enkel met en zonder correctie, beide kanten. Uitvoer `organisatie/codex/team/schoen-as-pose/knight-barbarian/`.
+Resultaat en één gezamenlijk oordeel volgen apart. Geen productwijziging, geen kosten. PASPROEF-ROUTE blijft open tot bevestiging.
