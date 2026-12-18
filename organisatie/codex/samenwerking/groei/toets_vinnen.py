@@ -2,6 +2,7 @@
 blender -b --factory-startup --python-exit-code 1 -P toets_vinnen.py -- pad/naar/herstel.py
 Alleen op een vertrouwde lokale kopie van de te keuren tak.
 """
+from collections import Counter
 import runpy
 import sys
 import tempfile
@@ -27,7 +28,13 @@ def meet(obj, pad):
           open_, raak, herhaald, dubbel, "min Y", xyz[:, :, 1].min())
     if any((open_, raak, herhaald, dubbel)):
         raise ValueError("Controlemodel niet schoon in deze Blender-versie")
-    return set(map(tuple, xyz.reshape(-1, 3)))
+    # STL mag de volgorde van vlakken en het startpunt per vlak wijzigen.
+    # Een omgekeerde winding of andere diagonaal moet wel opvallen.
+    vlakken = Counter()
+    for driehoek in xyz:
+        a, b, c = map(tuple, driehoek)
+        vlakken[min((a,b,c), (b,c,a), (c,a,b))] += 1
+    return set(map(tuple, xyz.reshape(-1, 3))), vlakken
 
 
 def proef(mapnaam):
@@ -41,13 +48,17 @@ def proef(mapnaam):
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
-    voor = meet(obj, mapnaam / "voor.stl")
+    voor, oud = meet(obj, mapnaam / "voor.stl")
     if len(voor) != 9 or (.5,-.125,.25) not in voor:
         raise ValueError("Onverwachte invoer")
     print("verwijderd", corrigeer(obj))
-    na = meet(obj, mapnaam / "na.stl")
+    na, nieuw = meet(obj, mapnaam / "na.stl")
+    if oud != nieuw:
+        print("Vervallen", sum((oud - nieuw).values()), "nieuw", sum((nieuw - oud).values()))
     if voor != na:
         raise AssertionError("Punten gewijzigd bij schone STL")
+    if oud != nieuw:
+        raise AssertionError("Driehoeken gewijzigd bij gelijke punten")
 
 
 with tempfile.TemporaryDirectory() as tmp:
