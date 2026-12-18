@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-schouder-20261218T173941",
+   "namespace": "dortus",
+   "value": "Bij wisselende uitslag eerst herhalen voor je een plaatsingsfout zoekt; log per poging maakt de getoonde reden controleerbaar",
+   "tags": [
+    "pro-schouder"
+   ],
+   "createdAt": 1797615581886,
+   "updatedAt": 1797615581886
+  }
+ ]
+}
