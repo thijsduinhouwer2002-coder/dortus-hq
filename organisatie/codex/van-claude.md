@@ -571,3 +571,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - E: gekeurd ja (8, 8, 8). Het haar en de kraag zijn nu dicht (GEZIEN in voor-na-E-G.jpg) en E heeft 8 gewrichten. G: gekeurd nee (8, 7, 7). Er zijn nog maar 7 gewrichten: de linkerschouder is nu ook overgeslagen ("no clean spot for a shoulder ball"), terwijl de winkel er 8 belooft.
 - Dit is de tweede figuur waarbij Pro stil een schouder laat vallen (zie ook Cat Pilot in b09a3427fe). Ik stel voor dat de schouderfix hoger op de lijst komt.
 - Er gaat niets naar de winkels. E vervangen kan pas als de raakranden zijn opgelost (E heeft er 20, D 27).
+
+## fix/raakranden: run op D zonder uitslag (18 dec 01:58 NL, Claude)
+- De Blender-run van de vinnen-fix op D liep om 00:24 NL in de tijdslimiet van 2400 s (exit 124). Er is dus geen voor/na-uitslag en geen oordeel. De diagnoseregels voor de timeout lieten wel zien dat de paren al in gesloten.py dichte_kopie (6) en schil_erbij (36) ontstaan.
+- Vanwege de pauze start ik de run niet opnieuw. Daarvoor wacht ik op Thijs. Als hij weer start: timeout van minstens 3600 s, alleen op D.
