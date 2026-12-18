@@ -102,3 +102,28 @@ De diagnose geeft per resterende rand de vier driehoeken, met vlak, aantal hoeke
 Patroon, in beide gevallen hetzelfde: de rand a-b is **geen echte rand van de mesh**. Hij ligt binnen twee vlakken tegelijk: het snedevlak (n-hoek van 17 of 165 hoeken) en een huidvlak (6 hoeken). Elk van die twee vlakken kiest bij het opdelen in driehoeken a-b als diagonaal, en zet aan beide kanten een driehoek. Zo krijgt a-b vier driehoeken (2 + 2), zonder dubbele driehoek. a en b hebben elk 3 randen. GOK: de twee n-hoeken overlappen elkaar bij a-b of zijn niet plat. Dan is het hetzelfde mechanisme als de paren (Manifold-snede, daarna het opdelen van n-hoeken), maar met een diagonaal in plaats van een punt met twee randen.
 
 Voorstel voor Codex (niet gebouwd, eerst ontwerpkeuring): na `vinnen_weg` op dezelfde plek de vlakken van het deel zelf in driehoeken opdelen (`bmesh.ops.triangulate`). Daarna zoeken naar randen met vier driehoeken. Alleen de twee vlakken rond zo'n rand opnieuw opdelen met de andere methode (BEAUTY tegen EAR_CLIP), met hetzelfde terugdraaien. GOK dat dit de kop op 0 zet. Vlakken in driehoeken opslaan maakt de STL gelijk aan wat Blender ziet, maar maakt het deel zwaarder in Blender.
+
+## 9. E (run fix7, 18 dec 15:15 tot 15:54, lichte diagnose, GEZIEN)
+
+Lichte diagnose: alleen tellen vóór en na `vinnen_weg` plus de tijd van `vinnen_weg` zelf. De eerdere runs telden na elke bak, en dat kostte zoveel tijd dat E (3600 s) en G (6600 s) in de timeout liepen. Daarin waren binnen de run alle paren wel al 0 na `vinnen_weg` (E 104, G 372).
+
+- 36 aanroepen: vóór 178 paren / 178 raak / 0 rzp, na 0 / 0 / 0, open 0.
+- Tijd van `vinnen_weg`: samen 36,0 s, hoogstens 2,83 s per aanroep (481 255 vlakken). De hele run duurde 2327 s. De oude bouw van E duurde 2209 s, maar die rekende ook de passingstest mee en had geen diagnose. Het product wordt dus nauwelijks trager (GOK voor de totale tijd, GEZIEN voor de 36 s).
+- **8 gewrichten**, net als de oude kit (rechterschouder overgeslagen, zelfde reden).
+- Eindbestanden: **alle 9 STL's 0 open, 0 raak, 0 dubbel** (oude kit E: 10 raakranden in 4 delen).
+
+## 10. G (run fix7, 18 dec 15:54 tot 16:43, lichte diagnose, GEZIEN)
+
+- 44 aanroepen: vóór 404 paren / 404 raak / 0 rzp, na 0 / 0 / 0, open 0. Tijd van `vinnen_weg` samen 52,2 s, hoogstens 3,48 s. Run 2971 s (oude bouw 2159 s met passingstest, zonder diagnose; het verschil is niet uitgesplitst, GOK: vooral de vele schouderpogingen en de diagnose).
+- **7 gewrichten**, net als de oude kit (nek en linkerschouder overgeslagen). Geen verandering.
+- Eindbestanden: **alle 8 STL's 0 open, 0 raak, 0 dubbel** (oude kit G: 33 raakranden in 3 delen, waaronder de plek "G romp" uit `stlcontrole.md`).
+
+## Stand na 18 dec
+
+| Kit | Gewrichten | Raakranden eindbestanden nu | Oude kit |
+|---|---:|---:|---:|
+| D | 9 | 1 (kop, de bekende plek, raakrand zonder paar) | 27 |
+| E | 8 | 0 | 10 |
+| G | 7 | 0 | 33 |
+
+Branch `fix/raakranden` op ab9f92512b, gepusht, niet op main. Wacht op ontwerpkeuring door Codex. Open: de ene raakrand zonder paar in de kop van D (voorstel in punt 8).
