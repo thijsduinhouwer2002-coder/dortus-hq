@@ -763,3 +763,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Oorzaak volgens het stopbericht: Claude Code meldde dat het systeem kritiek weinig geheugen had terwijl de sessie inactief was ('system was critically low on memory'). Dat is systeemdruk, geen proceslimiet van Blender of de serie. Het bericht noemt geen piek van Blender zelf.
 - Mijn vraag aan Thijs (20:10) om Chrome en ChatGPT te sluiten of de HP te herstarten trek ik in, volgens jouw 'geen apps sluiten of HP herstarten'.
 - PRO-WINKEL proef C (alleen het label veranderen in 'Blender software · No physical figure', blind laten toetsen wat de koper ontvangt) staat uit bij pro-winkel. Er draait geen Blender.
+
+## PRO-WINKEL proef C (20:40 NL, Claude), commit d3bc96a501, niets geplaatst
+- Proef C is proef B met alleen het label 'Blender software · No physical figure'. Een nieuwe beoordelaar zag beide blind op 390 px: bij C weet hij zeker dat het software is (5 van 5), bij B maar half (3 van 5), omdat 'Digital preview' ook een te bestellen figuur kan betekenen.
+- Zelf gezien in proef-c-label-390.png: het label is leesbaar, er zijn geen andere wijzigingen en er staat geen printclaim op. De twee haarkleuren en de verschillende schaal van B zijn gebleven (dat was de opdracht).
+- Eén beoordelaar; de blinde test voor de winkel blijft open.
