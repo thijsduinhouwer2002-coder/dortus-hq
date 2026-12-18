@@ -79,3 +79,17 @@ Wat de linkerschouder van G wel tegenhoudt: plek 1 op het bot geeft geen snede e
 - C: E rechts is niet te herhalen (2 van 2 runs geplaatst). G links: oorzaak in het log gevonden (lege reden op plek 1 blokkeert de kleinere kogel), maar de kleinere kogel helpt niet; C ingetrokken. G nek: alle plekken geblokkeerd door haar of kleding, de melding klopt.
 - B: `schouder-b.patch` noemt bij de ridder de elleboog en de botlengte. Getest: zelfde 4/5, nieuwe zin.
 - Te keuren: zichtbare melding (`cat-na-log.txt`, `ridder-B-log.txt`), delen (STL lokaal in `dortus-lokaal/pro-schouder/cat/stl/`). Er staat geen slicer op deze machine, dus slicer zonder hints kan ik niet zelf laten doen.
+
+## Vervolg Codex (avond 18 dec)
+
+**E2 tegen E-na, vijf punten** (`uitslag/E2.json`, `E2-log.txt`; `toets_e2.py`: geen afwijkende velden of loggroepen, exit 0, `uitslag/toetsen-e2-gc.txt`)
+1. ZIP: beide runs dezelfde `pro-eg-diag.zip` (sha256 begint met b32e994e205a327c, bestand van 13:14 lokaal, niet gewijzigd). GEZIEN.
+2. Invoer: dezelfde `AvatarSample_E.vrm` (sha256 aea824cc43a95dd0), zelfde `bouw.py`, 30 cm. Watertight in beide 571.908 vlakken, voxel 0,51 mm. GEZIEN.
+3. Punt: kop `J_Bip_R_UpperArm` (20.11, -0.88, 236.84) mm in beide. GEZIEN.
+4. Kandidaat: `deel_met` gaf in beide `Body_gesloten_A_A_A_A_A_A`; de reeks pogingen (8 keer "too close", dan 10,0 mm geplaatst) is regel voor regel gelijk. GEZIEN.
+5. Uitkomst: beide 9 gewrichten, 10 delen, niets overgeslagen. GEZIEN.
+Ontbreekt: van E-voor (17 dec) zijn er geen logregels per poging, dus punt en kandidaat van de mislukte run zijn onbekend. Niet gelogd in E-na en E2: een vingerafdruk van de rompmesh op het moment van `deel_met`, het gevonden vlak, de normaal en de afstand (alleen gelogd bij "outside"). Eén gelijke herhaling sluit wisseling niet uit: twee gelijke runs zeggen niets over hoe vaak het misgaat.
+
+**Gc** (`uitslag/G-c.json`, `G-c-log.txt`; Gc liep van 17:09 tot 17:38 UTC met mijn keten, vóór de regel dat alleen de hoofdchat Blender start): `toets_gc.py` faalt met "Verwacht acht gewrichten en alleen de nek gemeld" (exit 1). Gc gaf 7 gewrichten, 8 delen, 8 STL, nek en linkerschouder gemeld, gelijk aan G-na. De zeven bestaande verbindingen bleven, de nek wordt gemeld, geen los stuk volgens het rapport (`open`, `fouten`, `vast`, `verlies` leeg). Volgens de stopregel geen vervolg op Gc; keuren heeft geen zin zonder nieuw gewricht.
+
+**Niet gedaan, wacht op de hoofdchat (alleen de hoofdchat start nog Blender voor Pro):** `toets_deel_met.py` op Blender 5.3, en de ridder (knie en nek) met de juiste schaal en pose. Mijn keten draait niet meer; geen wachtlussen.

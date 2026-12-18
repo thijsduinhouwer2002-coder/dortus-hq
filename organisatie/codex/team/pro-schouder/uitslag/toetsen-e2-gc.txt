@@ -1,0 +1,12 @@
+## toets_e2.py E2.json E2-log.txt
+Afwijkende velden of loggroepen: []
+exit 0
+## toets_gc.py G-c.json
+Traceback (most recent call last):
+  File "C:\Users\thijs\Projects\dortus-hq\organisatie\codex\samenwerking\groei\toets_gc.py", line 63, in <module>
+    toets(basis, lees(sys.argv[1]))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thijs\Projects\dortus-hq\organisatie\codex\samenwerking\groei\toets_gc.py", line 20, in toets
+    raise ValueError("Verwacht acht gewrichten en alleen de nek gemeld")
+ValueError: Verwacht acht gewrichten en alleen de nek gemeld
+exit 1
