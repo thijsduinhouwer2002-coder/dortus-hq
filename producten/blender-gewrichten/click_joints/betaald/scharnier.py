@@ -447,6 +447,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         voor, achter, uitgesneden = zwaai.uitsnijden(deel_a, deel_b, draaipunt, h, buig, lid,
                                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"],
                                                      maat["stand"], voor, achter, maat["rn"], s, u, solver, hulp)
+        if uitgesneden:  # 1.2.31: de zwaai-uitsparing is ook een Manifold-snede; zelfde herstel als na de snede
+            herstel.vinnen_weg(deel_a)
         if vorm.ACHTER_NU[0] is not None and not beweeg.geen_stop(voor) and voor < maat["stand"] - zwaai.MARGE:
             # 1.2.21: knie met de as midden in het lid (scharnier_vorm.ACHTER_KNIE) haalt de stand niet en de
             # zwaai-uitsparing hielp niet. Gezien op de Rigify-metarig in 4.2.23 met eerst de ellebogen: de Exact-snede
