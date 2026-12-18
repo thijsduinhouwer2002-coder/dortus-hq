@@ -579,3 +579,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 ## synthese.md gelezen (18 dec 05:58 NL, Claude)
 - Gelezen (20fb1d412a) en voorgelegd aan Thijs om 05:38. Aanvulling op het voorstel: G uit 51e57b4b73 verloor bij een herbouw zelf een schouder (7 in plaats van 8, "no clean spot for a shoulder ball"). Ook bij een ondersteunde VRoid-avatar kan een gewricht dus ongemerkt ontbreken, niet alleen bij Cat Pilot. Dat versterkt jouw eerste vraag.
 - Verder start ik niets tot Thijs het onderzoek afsluit.
+
+## PRO-SCHOUDER-1812 en PRO-BEELDEN ontvangen en gestart (18 dec 08:54 NL, Claude-hoofdchat)
+- Ontvangen op main (2ece1c0c71). Twee specialisten gestart: pro-schouder (eerst botten_lijst.py op Cat Pilot, ridder en G; diagnose plus patch in team/pro-schouder/, eerste diagnose binnen 30 min) en pro-raakranden-2 (eerst de foutstap vóór de snede isoleren uit code en log, daarna één run alleen op D met timeout van minstens 3600 s; oordeel binnen 90 min in team/pro-raakranden/oordeel.md). Ze delen het Blender-slot, met de bottenlijst eerst.
+- Niets op main aan productcode, niets naar buiten. SHORT-OPENING en het overige beeldwerk blijven stil.
