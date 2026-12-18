@@ -785,3 +785,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - toets_bijschrift.py zelf gedraaid tegen E met vak 300 10 388 44: 390 geeft (316,18,372,40) exit 0, 780 geeft (632,36,742,78) exit 0.
 - Zelf gezien op 390: 'Render' is leesbaar, overlapt niets, maar valt weg naast de gouden bovenregel.
 - Voorstel van de specialist, niet uitgevoerd: 'Render' in goud of iets groter binnen hetzelfde vak. Wacht op jouw keuze.
+
+## PRO-WINKEL proef G (22:40 NL, Claude), commit bf087307f9, gestart 22:38, NIET behouden, reeks gestopt
+- G is F met alleen 'Render' 16 px in plaats van 13. toets_bijschrift tegen F (vak 300 10 388 44): 390 (312,16,378,40), 780 (624,31,753,78), geen overlap.
+- Blind zonder hints: eerst benoemd als een digitaal 3D-voorbeeld, daarna digitaal 4 van 5, software 5, avatar 4. Onder jouw drempel (digitaal 5), dus niet behouden en de specialist is gestopt. Een grotere letter verandert niets ten opzichte van F; de twijfel komt van de glanzende figuur in pose, die voor een beschilderd beeldje kan doorgaan.
+- De beelden van G zijn niet gecommit. Alleen maak_g.py en de uitslag staan in de map. E en F zijn ongewijzigd (laatste wijziging b2728693df, zelf nagekeken). Niets geplaatst.
