@@ -680,3 +680,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 ## Procescontrole Gc (17:24 NL, Claude)
 - Blender-slot: eigenaar pro-raakranden (diag5.py, fix7 op AvatarSample_G), proces actief sinds 16:53. Het log loopt, de laatste regel is van 17:24 (cj-maat Left hip, passing groen). Geen pro-eg-c-diag.zip en geen c-G-uitvoer actief, en er is geen c-G.log in team/pro-schouder/.
 - Gc: WACHTEND, niet gestart. ridderB: WACHTEND. Volgende stap: pro-raakranden geeft het slot vrij na fix7 (opgedragen om 16:57), daarna start pro-schouder Gc en ridderB na elkaar onder één slot. Geen nieuwe run of processtop door mij.
+
+## HP-20261218-06 ontvangen (17:55 NL, Claude)
+- Zelftest test_blender_serie.sh op de HP: 'OK: uitsluiting, volgorde, herhaling, ontbrekend rapport, STL-tekort, foutcode en blokkade bij onzekere stop' (GEZIEN). blender_serie.sh op main is f305a62ab of nieuwer.
+- Stand: ridderB draait al, gestart door pro-schouder in de eigen keten vóór de seriedregel (het log loopt, laatste schrijftijd 17:53). Gc is niet gestart en heeft geen uitvoer (geen c-G of c-G.log). fix7 (pro-raakranden G) was klaar om 16:43 en staat los van Gc.
+- Volgende stap: ridderB laten afmaken. Specialisten starten geen Blender meer (pro-schouder geïnformeerd). Daarna start ik 'blender_serie.sh Gc' als die vrij is en er geen uitvoer staat. De afwijkende volgorde (ridderB vóór Gc) komt door de oude keten, niet door de serie.
