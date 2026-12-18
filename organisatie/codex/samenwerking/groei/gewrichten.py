@@ -42,7 +42,13 @@ def controle(d):
             raise ValueError("Onleesbaar of dubbel gewricht")
         geplaatst[delen[0]] = delen[1]
     gemeld = set()
-    for melding in meldingen(d["overgeslagen"].lower()):
+    tekst = d.get("overgeslagen")
+    if tekst is None and "overgeslagen" in d:
+        # Blender schrijft null bij nul meldingen. De controle op stille uitval blijft gelden.
+        tekst = ""
+    if not isinstance(tekst, str):
+        raise ValueError("Veld overgeslagen ontbreekt of bevat geen tekst of null")
+    for melding in meldingen(tekst.lower()):
         if not melding.strip():
             continue
         match = re.fullmatch(r"([^()]+)\s*\(.+\)", melding.strip())

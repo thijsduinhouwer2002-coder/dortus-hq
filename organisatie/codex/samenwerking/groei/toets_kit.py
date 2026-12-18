@@ -44,9 +44,16 @@ def zelftest():
         regels = [naam + (" · Ball" if naam in kogels ^ fout else " · Hinge")
                   for naam in d["gewrichten"]]
         for velden in (dict(gewrichten=regels), dict(gewrichten=9, regels=regels)):
-            melding = vergelijk("D", dict(velden, delen=10, stl=10, overgeslagen=""))
-            if len(melding) != len(fout):
-                raise ValueError((fout, melding))
+            for tekst in ("", None):
+                melding = vergelijk("D", dict(velden, delen=10, stl=10, overgeslagen=tekst))
+                if len(melding) != len(fout):
+                    raise ValueError((fout, melding))
+    for extra in ({}, {"overgeslagen": False}, {"overgeslagen": []}):
+        try:
+            controle(dict(gewrichten=regels, **extra))
+        except ValueError:
+            continue
+        raise ValueError("Ontbrekende of ongeldige melding geaccepteerd")
     print("D simulatie in twee formaten: drie typefouten per formaat gedetecteerd")
     for model in "EG":
         r = lees(ROOT / f"organisatie/codex/team/kits-eg-opnieuw/{model}-uitslag.json")
@@ -63,6 +70,9 @@ def zelftest():
         for proef in (fout, dict(r, stl=r["stl"]-1), dict(r, overgeslagen="")):
             if not vergelijk(model, proef):
                 raise ValueError("Fout gemist bij " + model)
+        stil = controle(dict(r, overgeslagen=None))["stil"]
+        if set(stil) != MISSEND[model]:
+            raise ValueError("Stille uitval bij null gemist voor " + model)
         print(model, "referentie herkend, kantwissel, STL-tekort en stilte gedetecteerd")
 
 
