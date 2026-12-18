@@ -1,4 +1,4 @@
-"""Regressieproef voor vinnen_weg op een gesloten kubus met een extra punt.
+"""Regressieproef voor vinnen_weg op een schone kubus en een tetraëder met een dubbel paar.
 blender -b --factory-startup --python-exit-code 1 -P toets_vinnen.py -- pad/naar/herstel.py
 Alleen op een vertrouwde lokale kopie van de te keuren tak.
 """
@@ -16,18 +16,21 @@ controle = runpy.run_path(str(Path(__file__).resolve().parents[1] / "stlcontrole
 corrigeer = runpy.run_path(sys.argv[sys.argv.index("--") + 1])["vinnen_weg"]
 
 
-def meet(obj, pad):
+def meet(obj, pad, paar=False):
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     volume = bm.calc_volume(signed=True)
     bm.free()
     bpy.ops.wm.stl_export(filepath=str(pad), export_selected_objects=True)
-    _, n, open_, raak, herhaald, dubbel, *_ = controle(pad)
+    _, n, open_, raak, herhaald, dubbel, _, _, paren, *_ = controle(pad)
     xyz = np.ndarray((n, 3, 3), "<f4", pad.read_bytes(), 96, (50, 12, 4))
     print(pad.name, "volume", volume, "driehoeken", n, "open/raak/herhaald/dubbel",
           open_, raak, herhaald, dubbel, "min Y", xyz[:, :, 1].min())
-    if any((open_, raak, herhaald, dubbel)):
-        raise ValueError("Controlemodel niet schoon in deze Blender-versie")
+    if paar:
+        if (n, open_, raak, herhaald, dubbel, paren) != (6, 0, 1, 0, 1, 1):
+            raise ValueError("De invoer moet één tegengesteld paar bevatten")
+    elif any((open_, raak, herhaald, dubbel)):
+        raise ValueError("STL bevat open of meervoudige randen of ongeldige driehoeken")
     # STL mag de volgorde van vlakken en het startpunt per vlak wijzigen.
     # Een omgekeerde winding of andere diagonaal moet wel opvallen.
     vlakken = Counter()
@@ -61,5 +64,30 @@ def proef(mapnaam):
         raise AssertionError("Driehoeken gewijzigd bij gelijke punten")
 
 
+def paarproef(mapnaam):
+    # Twee vierhoeken delen een knik. De STL moet exact de vier
+    # buitenvlakken van de oorspronkelijke tetraëder overhouden.
+    basis = [(0,0,0), (1,0,0), (0,1,0), (0,0,1)]
+    mesh = bpy.data.meshes.new("paar")
+    mesh.from_pydata(basis + [(.5,-2e-7,-2e-7)], [],
+                     [(1,4,0,2), (0,4,1,3), (1,2,3), (2,0,3)])
+    obj = bpy.data.objects.new("paar", mesh)
+    bpy.context.collection.objects.link(obj)
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    verwacht = Counter(tuple(basis[i] for i in vlak)
+                       for vlak in [(0,2,1), (0,1,3), (3,1,2), (0,3,2)])
+    # De vergelijking begint bij het lexicografisch kleinste hoekpunt.
+    _, oud = meet(obj, mapnaam / "paar.stl", paar=True)
+    if verwacht - oud:
+        raise ValueError("Referentievlakken ontbreken in de invoer")
+    corrigeer(obj)
+    _, nieuw = meet(obj, mapnaam / "hersteld.stl")
+    if nieuw != verwacht:
+        raise AssertionError("Herstel wijzigt de buitenvlakken")
+
+
 with tempfile.TemporaryDirectory() as tmp:
+    paarproef(Path(tmp))
     proef(Path(tmp))
