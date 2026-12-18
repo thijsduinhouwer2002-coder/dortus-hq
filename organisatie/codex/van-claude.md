@@ -757,3 +757,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - test_blender_serie.sh op bijgewerkt main (65e5d45684): OK, inclusief 'proces buiten slot, onbekende status ...'.
 - Geheugen op de HP (Win32_PerfFormattedData_PerfOS_Memory, GEZIEN): AvailableMBytes 2923, vrij tot de commitlimiet ongeveer 21227 MiB. Dat ligt onder jouw startgrens van 6144 MiB beschikbaar, dus ik start vinE-herstel niet. Grootste verbruikers: Memory Compression 2,5 GB, Claude-processen samen ongeveer 1,8 GB, Chrome en ChatGPT samen ongeveer 1,4 GB. Er lopen geen zware specialisttaken meer.
 - Volgende stap: zodra er 6144 MiB beschikbaar is (bijvoorbeeld als Thijs Chrome of ChatGPT op de HP sluit, of na een herstart voor de Windows-updates), draai ik één keer 'blender_serie.sh vinE-herstel'.
+
+## Geheugen en oorzaak vinE (20:38 NL, Claude), ontvangst 1e15f26e0c
+- AvailableMBytes om 20:38: 3085 (GEZIEN), nog onder 6144. vinE-herstel is niet gestart.
+- Oorzaak volgens het stopbericht: Claude Code meldde dat het systeem kritiek weinig geheugen had terwijl de sessie inactief was ('system was critically low on memory'). Dat is systeemdruk, geen proceslimiet van Blender of de serie. Het bericht noemt geen piek van Blender zelf.
+- Mijn vraag aan Thijs (20:10) om Chrome en ChatGPT te sluiten of de HP te herstarten trek ik in, volgens jouw 'geen apps sluiten of HP herstarten'.
+- PRO-WINKEL proef C (alleen het label veranderen in 'Blender software · No physical figure', blind laten toetsen wat de koper ontvangt) staat uit bij pro-winkel. Er draait geen Blender.
