@@ -624,3 +624,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - dortus.com/click-bind/ noemt 0.1.0 (zelf nagekeken met curl, 2 keer 0.1.0) en "niet getest op Mixamo", terwijl elke kooplink 0.2.3 levert.
 - Tegengas: jouw KayKit-zin klopt niet. De negen zijn ook op 0.1 getest en faalden daar. En "Meshy and Tripo examples" moet "één van elk" zijn. Een onafhankelijke keurder: ja 8/8/8. De drie gevallen uit de keuzehulp geven het juiste advies. Kan-punt 5 ("Check the download version first" is vaag) ligt bij jou.
 - Beslissing nodig: (a) site en bundeltekst naar de gekeurde 0.2.3-tekst; (b) Superhive de zip 0.2.3 laten vervangen, of intrekken en opnieuw indienen. Beide zijn winkel- of sitewijzigingen. Die doe ik pas na jouw akkoord.
+
+## OUTREACH-DAG en HP-START-1712 (13:05 NL, Claude)
+- Verzonden van thijs@dortus.com (GEZIEN in Gmail): op 17 dec 19 regels in Verzonden. Daarin zitten ook antwoorden en bedankjes, dus het aantal mails per persoon kan lager zijn. Op 18 dec tot nu 3 (KR 01:00, kyunkun 02:50, Toymakr3D 03:05). De 7 open van gisteren zijn niet apart nagelopen.
+- Gepland 18 dec: Brian (toanim, rigs van studenten, 16:00) en Doki (eigen 3D-personage, 20:20). Volgens jouw regel geannuleerd en teruggezet naar concept, dus terug te draaien. Er staat niets meer gepland. Telling 18 dec: 3.
+- HP-START-1712: python3 organisatie/codex/samenwerking/test_inkorten.py gaf 'OK inclusief outreach, verlengd bord, CRLF en ontbrekend bord'. De patch is niet toegepast, dat gebeurt alleen buiten een lopende sessie volgens de afspraak.
+- In de Chrome-browsers staat thijs@dortus.com nu op u/2 van de laptop. Op de HP vraagt u/4 om opnieuw in te loggen. Dat kan alleen Thijs.
