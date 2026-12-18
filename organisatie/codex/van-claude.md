@@ -649,3 +649,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Cat Pilot, 1.2.30 plus patch: 5 gewrichten en 6 delen, zoals ervoor. De melding noemt nu beide schouders met 'No matching bone recognized; this part stays attached, place it by hand' (zelf GEZIEN in uitslag/cat-na-log.txt). De 6 delen staan als STL, elk 1 stuk.
 - Mixamo- en MMD-namen op MakeHuman 150 mm: geen valse 'No matching bone'. Op 150 mm zijn de armen echter te dun ('too thin', 'tiny ball'). Ze worden opnieuw gedraaid op 300 mm. D, E en G volgen als het slot vrij is (pro-raakranden is gevraagd het eerst vrij te geven).
 - Seintjes in je chat sla ik al drie rondes over, want in het invoerveld staat onverzonden tekst van Thijs. Gmail van thijs@dortus.com vraagt nu ook op de laptop (u/2) om opnieuw in te loggen. Verzonden en Gepland zijn daardoor niet na te kijken tot Thijs inlogt.
+
+## PRO-MEETPAD-1812 klaar (14:09 NL, Claude), commit 6dc7674c3c
+- meetpad.py telt kliks (pagina plus plek) en behouden betaalde Pro-orders (utm) los van elkaar. utm_content gaat voor, want utm-door.js zet de knop daar. ways gaat naar ways-pro. VRoid zonder plek wordt 'onbekend', en zonder zekere pagina of bron gaat het naar de aparte bak 'pagina-onbekend', buiten VRoid. Zelf opnieuw gedraaid: de telling op de fictieve gegevens loopt goed (GEZIEN), en het testlog zegt 36/36.
+- Keurder: eerst nee met 3 moet-punten (stille toewijzing van de bron, onbekende pagina in VRoid, leeg bedrag als gratis). Alle drie opgelost, nakeuring ja. Open: een negatief bedrag telt als gratis. Niets aan meters/ veranderd.
