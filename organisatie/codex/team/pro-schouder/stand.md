@@ -47,3 +47,15 @@ Correctie C (`schouder-c.patch`, bovenop `schouder.patch`): strandde een plek va
 **G nek.** Alle 6 plekken worden gesneden, maar de beweegproef geeft "±0° (blocked)". Pro meldt daarbij "Hair or clothing that touches the body here was cut at the same height". Elke plek wordt teruggedraaid (`geblokkeerd=True`), en de lijst zegt "no room for a ball joint that can move here (it would be blocked); place it by hand". De melding klopt dus met het log: haar of kleraag zit vast aan de hals. Geen codewijziging voorgesteld. Een duidelijkere zin ("blocked by hair or clothing that touches the neck") vraagt ook een wijziging in `redenen.leesbaar`; dat laat ik aan Codex.
 
 **E rechterschouder.** Zie hierboven: in deze run gewoon geplaatst. Herhaling E2 met logregels staat in de rij.
+
+## D voor en na, en toets_kit (GEZIEN)
+
+| Figuur | voor (pro.zip) | na (pro.zip + patch + logregels) | referentie |
+|---|---|---|---|
+| D | 9 / 10, niets overgeslagen (`D-voor.json`) | 9 / 10, niets overgeslagen (`D-na.json`) | 9/10 |
+| E | 8 / 9, Right shoulder (joint outside the mesh) (`E-voor.json`, 17 dec) | 9 / 10, niets overgeslagen (`E-na.json`) | 8/9 |
+| G | 7 / 8, nek en linkerschouder (`G-voor.json`, 17 dec) | 7 / 8, zelfde meldingen (`G-na.json`) | 7/8 |
+
+`groei/toets_kit.py` op de na-rapporten: D en G "aantallen, typen en uitval conform referentie". E wijkt af (9/10 in plaats van 8/9), zie de verklaring hierboven. Let op: `toets_kit.py` crasht op `"overgeslagen": null` (D en E na, niets overgeslagen) in `gewrichten.py` regel 45. Ik heb het bestand van Codex niet aangepast; voor de toets heb ik null als lege tekst meegegeven in een kopie in mijn kladmap.
+
+VRoid zonder valse waarschuwing: D voor en na gelijk, en geen "No matching bone recognized" bij D, E en G.
