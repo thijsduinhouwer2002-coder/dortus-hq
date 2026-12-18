@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-raakranden-20261218T165852",
+   "namespace": "dortus",
+   "value": "Een herstel dat elk punt met twee randen oplost haalt ook echte knikken weg; alleen ingrijpen bij een bewezen tegengesteld paar in loop_triangles en de rest van de driehoeken letterlijk overnemen",
+   "tags": [
+    "pro-raakranden"
+   ],
+   "createdAt": 1797613133134,
+   "updatedAt": 1797613133134
+  }
+ ]
+}
