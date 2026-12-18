@@ -35,7 +35,7 @@ function advise(r,i,m,s){
  if(m==='scan'||m==='other')return ['Try one part at a time','Scanned statues are a poor fit. For other untested meshes, isolate the failing part using the steps below. A working result on another kit does not predict yours.']
  if(!m||!s)return ['Check the mesh','Look in Object Data Properties for shared mesh data and locked vertex groups. Also check the modifier stack for Mirror.']
  if(s!=='clear')return ['Pause before rebinding',s==='lock'?'Click Bind refuses locked deform groups. Check why the weights were protected before changing them.':'Click Bind refuses shared meshes and Mirror modifiers. Keep the original file intact. Check linked copies and symmetry before making changes.']
- return ['An option if the free steps fail',({avatar:'On VRoid AvatarSample_D our arm moved after rebinding, but a deep knee bend still tore the shoe.',kit:'Check the download version first. KayKit support starts with Click Bind 0.2. Older builds can stretch rigid parts.',mix:'Results on Mixamo rigs varied. Small accessories and jacket flaps can still stretch.'})[m],true]
+ return ['An option if the free steps fail',({avatar:'On VRoid AvatarSample_D our arm moved after rebinding, but a deep knee bend still tore the shoe.',kit:'In Blender, open Edit → Preferences → Add-ons, expand Click Bind and check the version. KayKit support starts with Click Bind 0.2. Older builds can stretch rigid parts.',mix:'Results on Mixamo rigs varied. Small accessories and jacket flaps can still stretch.'})[m],true]
 }
 const el=id=>document.getElementById(id)
 function update(){const [title,copy,show]=advise(...['rig','issue','mesh','risk'].map(k=>el(k).value))
