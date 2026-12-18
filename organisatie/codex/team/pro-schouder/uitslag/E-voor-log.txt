@@ -1,0 +1,19 @@
+Info: Watertight copy Body_gesloten made (571908 faces). Voxel raised to 0.51 mm so this large model fits in memory
+[cj-kit] avatar Body_gesloten: hoogte 306.0 mm, 571908 vlakken na Make watertight
+cj-maat Neck: kogel 7.00 mm, breedte 14.46 mm, verhouding 0.48, auto goed, passing groen, wand 1.57 mm, stand 30, nek 4.50 mm, pogingen 30/0.98:g1.57/n4.50, geplaatst
+cj-maat Left shoulder: kogel 10.00 mm, breedte 19.47 mm, verhouding 0.51, auto , passing groen, wand 2.00 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g2.00/n6.68 k25/0.98:g2.00/n7.35 k20/0.98:g2.00/n7.96, geplaatst
+cj-maat Left hip: kogel 5.50 mm, breedte 28.04 mm, verhouding 0.20, auto goed, passing groen, wand 1.74 mm, stand 20, nek 4.21 mm, pogingen 30/0.98:g1.74/n3.43 k25/0.98:g1.74/n3.83 k20/0.98:g1.74/n4.21, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 5.50 mm, breedte 27.71 mm, verhouding 0.20, auto goed, passing groen, wand 1.51 mm, stand 20, nek 4.21 mm, pogingen 30/0.98:g1.51/n3.43 k25/0.98:g1.51/n3.83 k20/0.98:g1.51/n4.21, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 6.00 mm, breedte 28.89 mm, verhouding 0.21, auto goed, passing groen, wand 1.71 mm, stand 20, nek 4.62 mm, pogingen 30/0.98:g1.71/n3.78 k25/0.98:g1.71/n4.22 k20/0.98:g1.71/n4.62, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 5.50 mm, breedte 28.68 mm, verhouding 0.19, auto goed, passing groen, wand 2.00 mm, stand 20, nek 4.21 mm, pogingen 30/0.98:g2.00/n3.43 k25/0.98:g2.00/n3.83 k20/0.98:g2.00/n4.21, overgeslagen: the cut would take both legs (they touch here), place it by hand
+Warning: 8 joints. 23 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 2 thin pieces (skirt, cape or frill) got 0.76 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Right shoulder (joint outside the mesh)
+[cj-kit] figuur: {'FINISHED'}, 8 gewrichten, 9 delen, overgeslagen Right shoulder (joint outside the mesh), open []
+[cj-kit]   Left elbow · Hinge · 0–135°
+[cj-kit]   Right elbow · Hinge · 0–135°
+[cj-kit]   Left knee · Hinge · 0–135°
+[cj-kit]   Right knee · Hinge · 0–135°
+[cj-kit]   Neck · Ball · ±30°
+[cj-kit]   Left shoulder · Ball · ±20°
+[cj-kit]   Left hip · Hinge · 0–58°
+[cj-kit]   Right hip · Hinge · 0–58°
+[cj-kit] KLAAR 9 delen, 26 fit test, 2209 s

@@ -26,3 +26,12 @@ Volgorde A, C, B (opdracht Codex in `organisatie/codex/aan-claude.md`).
 | Mixamo en MMD 150 mm (`*-150-log.txt`) | pro.zip + patch | 4 | 5 | nee; armen te dun op 150 mm (bestaande meldingen), dus 300 mm is de echte proef |
 
 STL's van Cat Pilot staan lokaal in `dortus-lokaal/pro-schouder/cat/stl/` (38 MB, niet in de openbare repo).
+
+## E na wijkt af van de nulmeting (GEZIEN, eerst verklaren)
+
+E na (`uitslag/E-na.json`): 9 gewrichten, 10 delen, niets overgeslagen. De nulmeting (`E-voor.json`, 17 dec) gaf 8 gewrichten en 9 delen, met "Right shoulder (joint outside the mesh)".
+- Zelfde invoer: dezelfde `bouw.py`, dezelfde pro.zip-basis (rig.py en kern verschillen alleen door de patch en de logregels), dezelfde watertight-mesh (571.908 vlakken, voxel 0,51 mm in beide logs).
+- Alles tot de rechterschouder is regel voor regel gelijk: nek 7,0 mm, linkerschouder 10,0 mm, zelfde `cj-maat`-regels (vergelijk `E-voor-log.txt` en `E-na-log.txt`).
+- De patch voegt bij E niets toe: `ontbrekend()` geeft een lege lijst voor VRoid-namen (toets), en de logregels lezen alleen.
+- Verschil: in de nulmeting vond `deel_met` geen deel rond de kop van `J_Bip_R_UpperArm`, nu wel (`Body_gesloten_A_A_A_A_A_A`). Daarna lukte de schouder met dezelfde kogel als links (10,0 mm), dus symmetrisch.
+- Verklaring (GOK, wordt nagemeten): `deel_met` beslist binnen of buiten met het teken van de normaal op het dichtstbijzijnde punt van de huid. Het commentaar in `rig.py` zegt zelf dat dat teken op een naad van een booleaanse snede "soms vals" is. De rechterschouder ligt 21 mm van de nek en vlak onder de snede van de linkerschouder in hetzelfde rompdeel. Kleine verschillen in de driehoeken van een snede tussen twee runs kunnen het teken omdraaien. Een tweede run E met logregels staat in de rij: valt de schouder dan weg, dan staat per deel binnen/buiten en de straaltelling in het log.
