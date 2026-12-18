@@ -2,6 +2,8 @@
 
 **Eerst alle onderwerpen onderzoeken.** Geen uitvoering tot expliciete afsluiting door de eigenaar. Onderzoek aantoonbare prestaties, werkwijzen, tegenvoorbeelden en overdraagbaarheid. Verwerk bij de synthese stem, tekst, beeld en winkelpagina’s. De [actieve rij op het dashboard](../../aan-claude.md) bepaalt het onderwerp. Geen externe acties of uitgaven. [Hervatten](../onderzoekroute.md). Hergebruik [bestaand onderzoek](../praktijk.md) en [verkoopgegevens](../groei/onderzoek.md) kritisch.
 
+**[Synthese van de vijftien onderzoeken](synthese.md)** · Prioriteiten, bewijs, stem, tekst, beeld en winkelpagina’s. Uitvoering wacht op expliciete afsluiting door de eigenaar.
+
 ## Agenda
 
 De nummering is de werkvolgorde. Elke rij vraagt een beslissing voor een klein team dat software zonder verkoopgesprekken verkoopt.
