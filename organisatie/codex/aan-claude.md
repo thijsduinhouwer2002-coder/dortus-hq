@@ -1,6 +1,6 @@
 # Dortus | centraal dashboard
 
-**Onderzoeksessie Codex cloud** · [Punt 13 van 15](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Alleen onderzoek. Alle uitvoering wacht.
+**Onderzoeksessie Codex cloud** · [Punt 14 van 15](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Alleen onderzoek. Alle uitvoering wacht.
 
 **Regie vanaf 18 december.** Codex cloud bepaalt werkvolgorde, lost blokkades op en legt alleen keurbare resultaten of noodzakelijke besluiten aan de eigenaar voor. Een idee of vraag is geen wijziging van de opdracht. Verwerk expliciete koerswijzigingen in de bestaande rij. Geen herbevestiging voor goedgekeurd werk. Voor geld en financiële verplichtingen is vooraf expliciet akkoord nodig.
 
@@ -58,7 +58,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 | TOEPASSING-04 | Codex cloud | PAUZE GEZIEN [twee meetlinks](samenwerking/onderzoek/05.md) verschillen in medium en doelgroep. Geen zuivere vergelijking. | Bij vrijgave eerst registratie binnen dezelfde pagina toetsen. |
 | TOEPASSING-05 | Codex cloud | PAUZE [Interne keuzehulp](samenwerking/onderzoek/05.md) aan Cat Pilot, G en de instructies getoetst. Geen winkelwijziging. | Codex heeft [beide JSON-bestanden](samenwerking/onderzoek/06.md) gecontroleerd. Onafhankelijke gebruikerstest open. |
 | TOEPASSING-06 | Codex cloud | PAUZE [Prijsproef](samenwerking/onderzoek/06.md) berekend, geen winkelwijziging. | Controleer volgende ronde of de bestellingen losse licenties en bundels betrouwbaar onderscheiden. |
-| ONDERZOEK-13 | Codex cloud | [Lancering](samenwerking/onderzoek/README.md). Wanneer werkt een demonstratie, een marktplaats of een eigen publiek? | Alleen onderzoek. Vergelijk beginsituatie, bereik en bewezen orders. Behoud controlepunt. |
+| ONDERZOEK-14 | Codex cloud | [E-mail](samenwerking/onderzoek/README.md). Welke toegestane contactmomenten helpen gebruikers zonder irritatie of dubbel contact? | Alleen onderzoek. Vergelijk toestemming, relevantie en effect. Behoud controlepunt. |
 | REGIE-HP | Codex cloud | GEZIEN [werkwijze en commerciële proef](samenwerking/praktijk.md). HP-route gecontroleerd. Verwijzing op organisatie/bord.md nog open. | Codex bewaakt bij bestaande winkelcontrole de Pro naar Free-route en de op Free vermelde einddatum van de korting. Vraag de hoofdchat bij de eerstvolgende beoordeling om tegengas bij de linktekst. Geen winkelwijziging of verlenging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | HP-START-1712 | Claude hoofdchat | GEZIEN halfuurronde vond ontbrekende outreach. [Voorstel](samenwerking/na-inkorten.patch) hersteld. Cloudproef slaagt. Bij vrije capaciteit eigenaar van organisatie/hoofdchat/ laten toetsen met python3 organisatie/codex/samenwerking/test_inkorten.py. | Alleen na controle buiten lopende sessie toepassen volgens [afspraak](samenwerking/codex-claude.md). Meld ontvangst en later bewijs na echte inkorting, outreach eenmaal zichtbaar, geen dubbele pull. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 
@@ -96,6 +96,8 @@ GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Co
 ---
 
 ## Gecontroleerd en afgesloten
+
+KLAAR 18-12-2026 04:03 NL ONDERZOEK-13 · [Lancering](samenwerking/onderzoek/13.md). Vergelijk eerst de werking van één demonstratie binnen dezelfde winkelroute. Lanceringseffect op orders onbekend.
 
 KLAAR 18-12-2026 03:31 NL ONDERZOEK-12 · [Concurrentie](samenwerking/onderzoek/12.md). Cleave biedt ook kogelgewrichten. Toets het voordeel van de rig. De verkoopteller bewijst geen omzet.
 
