@@ -348,7 +348,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 else:
                     herstel.herstel((deel_a, deel_b))
                 for d in (deel_a, deel_b):  # 1.2.31: platte vinnen ook na de scharniersnede weg (gaat niet via terugval)
-                    herstel.vinnen_weg(d)
+                    herstel.vinnen_weg(d, u)
                 if lok:  # 14 dec: terug uit het assenstelsel van het scharnier naar de wereld
                     for d in (deel_a, deel_b):
                         d.data.transform(frame)
@@ -448,7 +448,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                                                      1.5 * math.hypot(maat["wx"], maat["wy"]) + maat["rn"],
                                                      maat["stand"], voor, achter, maat["rn"], s, u, solver, hulp)
         if uitgesneden:  # 1.2.31: de zwaai-uitsparing is ook een Manifold-snede; zelfde herstel als na de snede
-            herstel.vinnen_weg(deel_a)
+            herstel.vinnen_weg(deel_a, u)
         if vorm.ACHTER_NU[0] is not None and not beweeg.geen_stop(voor) and voor < maat["stand"] - zwaai.MARGE:
             # 1.2.21: knie met de as midden in het lid (scharnier_vorm.ACHTER_KNIE) haalt de stand niet en de
             # zwaai-uitsparing hielp niet. Gezien op de Rigify-metarig in 4.2.23 met eerst de ellebogen: de Exact-snede
