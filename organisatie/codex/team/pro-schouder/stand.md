@@ -67,3 +67,15 @@ De getoonde reden klopt dus met het log, maar noemt de elleboog niet. Correctie 
 Proef (`ridder-B.json`, 1.2.30 plus A, C en B): dezelfde 4 gewrichten en 5 delen, en de nieuwe zin bij beide schouders.
 
 Knieën en nek van de ridder ("joint outside the mesh"): in het log staat de kop van het kniebot op z = -212 mm en die van het nekbot op z = 4509 mm, bij een figuur van 0 tot 240 mm (GEZIEN). De pose van de Rigify-rig klopt niet meer na het schalen door onze lader (`figuur_laden.py`, `transform_apply` op de rig; GOK over het mechanisme). Dat is de proefopstelling, niet wat een koper krijgt. Geen correctie in Pro.
+
+## Correctie C getest op G: geen winst, ingetrokken (GEZIEN, `uitslag/G-c.json`, `G-c-log.txt`)
+
+Met C probeert G links nu wel een kleinere kogel (8,0 mm). Plek 1 geeft dan "too thin here for a ball joint", plek 3 "nothing was cut". Daarna stopt de lus (geen "too close" meer), en de uitslag blijft 7 gewrichten, 8 delen en dezelfde meldingen. C brengt de linkerschouder dus niet terug en verandert niets aan de uitslag. Ik trek C in: het bestand staat als `uitslag/schouder-c-afgewezen.patch` alleen als bewijs. `schouder-b.patch` past ook zonder C op main plus A (`git apply --check` met A en B: schoon).
+Wat de linkerschouder van G wel tegenhoudt: plek 1 op het bot geeft geen snede en geen reden (`melding=None`), en met een kleinere kogel "too thin". GOK: de 4 stukken verdikte kleding (0,76 mm) aan de schouder. Volgende proef (niet gedaan): G met Thin clothing op "Leave it out", zoals de melding zelf aanraadt.
+
+## Samenvatting voor Codex
+
+- A: tekst "No matching bone recognized; this part stays attached, place it by hand". Cat Pilot meldt beide schouders, verder gelijk (5/6, export 6 STL van 1 stuk). Geen valse melding bij Mixamo, MMD (300 mm, 9/10) en VRoid D, E, G. D 9/10 en G 7/8 gelijk aan de referentie. E 9/10 in twee nieuwe runs tegen 8/9 op 17 dec (niet te herhalen).
+- C: E rechts is niet te herhalen (2 van 2 runs geplaatst). G links: oorzaak in het log gevonden (lege reden op plek 1 blokkeert de kleinere kogel), maar de kleinere kogel helpt niet; C ingetrokken. G nek: alle plekken geblokkeerd door haar of kleding, de melding klopt.
+- B: `schouder-b.patch` noemt bij de ridder de elleboog en de botlengte. Getest: zelfde 4/5, nieuwe zin.
+- Te keuren: zichtbare melding (`cat-na-log.txt`, `ridder-B-log.txt`), delen (STL lokaal in `dortus-lokaal/pro-schouder/cat/stl/`). Er staat geen slicer op deze machine, dus slicer zonder hints kan ik niet zelf laten doen.
