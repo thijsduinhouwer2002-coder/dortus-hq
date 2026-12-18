@@ -24,7 +24,17 @@ case "${!#}" in
   *) exit 88 ;;
 esac
 while [[ -e wacht ]]; do sleep .05; done
-exit "${FOUT:-0}"
+if [[ ${FOUT:-0} != 0 ]]; then exit "$FOUT"; fi
+uit=${!#}
+if [[ ${PROEF:-} == ontbreekt ]]; then exit 0; fi
+mkdir "$uit"
+if [[ $uit == */c-G ]]; then
+  echo '{"gewrichten":[],"overgeslagen":null,"delen":1,"stl":1}' > "$uit/uitslag.json"
+  mkdir "$uit/parts"
+  if [[ ${PROEF:-} != tekort ]]; then echo test > "$uit/parts/deel.stl"; fi
+else
+  echo '{"model":"Knight0","hoogte_mm":240,"delen":1,"stukken":[1],"regels":[],"gewrichten":0,"overgeslagen":""}' > "$uit/Knight0-240.json"
+fi
 FAKE
 chmod +x "$tools/blender.exe"
 verwacht() {
@@ -48,10 +58,19 @@ verwacht 73 Gc
 verwacht 64 ridderB Gc
 [[ $(cat starts) == "$(printf '%s\n' "$m/c-G" "$m/ridderB")" ]]
 rm "$m/c-G.log" "$m/ridderB.log"
+mv "$m/c-G" "$m/eerste-G"
+mv "$m/ridderB" "$m/eerste-ridder"
+PROEF=ontbreekt verwacht 65 Gc ridderB
+[[ ! -e "$m/ridderB.log" && ! -d "$l/blender-slot" ]]
+rm "$m/c-G.log"
+PROEF=tekort verwacht 65 Gc ridderB
+[[ ! -e "$m/ridderB.log" && ! -d "$l/blender-slot" ]]
+mv "$m/c-G" "$m/onvolledig"
+rm "$m/c-G.log"
 FOUT=7 verwacht 7 Gc ridderB
 [[ ! -d "$l/blender-slot" && ! -e "$m/ridderB.log" ]]
 rm "$m/c-G.log"
 FOUT=124 verwacht 124 Gc ridderB
 [[ -e "$l/blender-slot/serie" && ! -e "$m/ridderB.log" ]]
 verwacht 75 ridderB
-echo "OK: uitsluiting, volgorde, herhaling, foutcode en blokkade bij onzekere stop"
+echo "OK: uitsluiting, volgorde, herhaling, ontbrekend rapport, STL-tekort, foutcode en blokkade bij onzekere stop"

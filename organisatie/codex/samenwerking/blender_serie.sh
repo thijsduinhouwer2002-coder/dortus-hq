@@ -24,6 +24,32 @@ controleer() {
   done
 }
 controleer "$blender"
+command -v python >/dev/null || exit 69
+# Alleen volledigheid. Een complete uitvoer kan nog steeds inhoudelijk afgekeurd zijn.
+rapport() {
+  python - "$1" "$2" <<'CHECK'
+import json
+import sys
+from pathlib import Path
+
+taak, mapnaam = sys.argv[1:]
+mapnaam = Path(mapnaam)
+gc = taak == "Gc"
+pad = mapnaam / ("uitslag.json" if gc else "Knight0-240.json")
+r = json.loads(pad.read_text(encoding="utf-8-sig"))
+n = r["delen"]
+if type(n) is not int or n < 1 or "overgeslagen" not in r:
+    sys.exit("Onvolledig rapport")
+if gc:
+    delen = list((mapnaam / "parts").glob("*.stl"))
+    if not isinstance(r["gewrichten"], list) or r["stl"] != n or len(delen) != n:
+        sys.exit("Aantal delen en STL-bestanden wijkt af")
+    if any(not p.is_file() or not p.stat().st_size for p in delen):
+        sys.exit("Leeg of ongeldig deelbestand")
+elif r["model"] != "Knight0" or r["hoogte_mm"] != 240 or len(r["stukken"]) != n or r["gewrichten"] != len(r["regels"]):
+    sys.exit("Onvolledig ridderrapport")
+CHECK
+}
 # Hetzelfde atomaire mkdir als slot.sh, één keer voor de volledige serie.
 if ! mkdir "$slot" 2>/dev/null; then
   echo "Slot bezet of ontoegankelijk. Controleer eigenaar. Geen start." >&2
@@ -80,4 +106,9 @@ for taak in "$@"; do
   if (( code != 124 && code < 128 )); then actief=0; fi
   melding "$taak exit=$code"
   if (( code )); then exit "$code"; fi
+  if ! rapport "$taak" "$map/$naam" >> "$log" 2>&1; then
+    melding "$taak rapport onvolledig, serie gestopt"
+    exit 65
+  fi
+  melding "$taak uitvoer aanwezig, inhoudelijke controle open"
 done
