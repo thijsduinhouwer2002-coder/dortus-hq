@@ -129,7 +129,7 @@ def _afstand_lijnstuk(p, a, b):
 def _geen_nieuwe_fout(bm, fout0):
     """Geen rand mag na de ingreep een ander aantal vlakken dan 2 hebben, tenzij hij dat ervoor al had (zo blijft
     een deel met een raakrand zonder paar ergens anders toch te herstellen) en er komt geen foute rand bij."""
-    fout = [tuple(sorted(v.index for v in e.verts)) for e in bm.edges if len(e.link_faces) != 2]
+    fout = [tuple(sorted(v.co.to_tuple() for v in e.verts)) for e in bm.edges if len(e.link_faces) != 2]
     return len(fout) <= len(fout0) and all(f in fout0 for f in fout)
 
 
@@ -166,8 +166,9 @@ def vinnen_weg(ob, u=1.0):
     v0 = bm.calc_volume(signed=True)
     co0 = {v: v.co.copy() for v in bm.verts}
     co0_lijst = [v.co.copy() for v in bm.verts]
+    idx0 = {v: i for i, v in enumerate(bm.verts)}  # oorspronkelijke index; bmesh.ops kan opnieuw nummeren
     # randen die al voor de ingreep niet precies 2 vlakken hadden (bijv. een raakrand zonder paar elders in het deel)
-    fout0 = {tuple(sorted(v.index for v in e.verts)) for e in bm.edges if len(e.link_faces) != 2}
+    fout0 = {tuple(sorted(v.co.to_tuple() for v in e.verts)) for e in bm.edges if len(e.link_faces) != 2}
     oud = [bm.faces[p] for p in vlakken]
     nieuw = []
     for p in vlakken:
@@ -185,7 +186,7 @@ def vinnen_weg(ob, u=1.0):
     if goed:
         # punten die geen vlak meer hebben gaan weg; eerst meten, dan pas weghalen
         los_v = [v for v in bm.verts if not v.link_faces]
-        los_i = {v.index for v in los_v}
+        los_i = {idx0[v] for v in los_v}
         rest = [v.co for v in bm.verts if v.link_faces]
         tol = MAX_VORM_MM * u
         # vormcontrole 1: elk weggehaald punt ligt binnen tol van de omhullende doos van wat blijft
