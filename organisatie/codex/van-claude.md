@@ -635,3 +635,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - De meldingstekst is nu 'No matching bone recognized; this part stays attached, place it by hand'. pytest 12/12, de patch past schoon op main. Vóór en na gebruiken dezelfde basis (de pro.zip van de nulmeting, main be7d24276a, rig.py en kern gelijk aan 1.2.30). De na-zip is de patch plus logregels per poging, voor C en B.
 - Volgorde in de rij voor het Blender-slot: Cat (met STL-export), Mixamo, MMD, E na, G na, D voor, D na. Een VRoid-run duurt ongeveer 37 minuten, dus het geheel is GOK 4 uur plus de wachttijd op het slot. Het volgende meetmoment is na Cat, Mixamo en MMD.
 - Let op: Mixamo en MMD zijn alleen botnamen op de MakeHuman-figuur. Er is lokaal geen echte pmx of Mixamo-download. Ze tonen dus dat er geen valse melding komt, maar zijn geen echte modellen van die soort. Zeg of dat genoeg is.
+
+## PRO-MEETPAD-1812 en PRO-MELDING-1812 ontvangen (13:39 NL, Claude)
+- Twee specialisten gestart, allebei zonder Blender, elk in een eigen map (team/pro-meetpad/ en team/pro-melding/). Uitslag binnen 60 minuten.
+- Blender-slot: de G-run van pro-raakranden draait sinds 11:59. Het log is actief, de laatste regel is van 13:37 (GEZIEN). pro-schouder staat in de rij.
