@@ -1,0 +1,50 @@
+diff --git a/producten/blender-gewrichten/click_joints/betaald/rig.py b/producten/blender-gewrichten/click_joints/betaald/rig.py
+--- a/producten/blender-gewrichten/click_joints/betaald/rig.py
++++ b/producten/blender-gewrichten/click_joints/betaald/rig.py
+@@ -1159,7 +1159,20 @@
+             delen = [o for o in context.scene.objects if o.type == "MESH" and o.visible_get()
+                      and (o is mesh or o.get("cj_figuur") == fig)]
+             doel = deel_met(context, delen, m.to_translation())
++            print(f"[cj-diag] {naam}: bot {botnaam} kop {tuple(round(x, 2) for x in (arm.matrix_world @ pb.head))} "
++                  f"staart {tuple(round(x, 2) for x in (arm.matrix_world @ pb.tail))} punt {tuple(round(x, 2) for x in m.to_translation())} "
++                  f"doel {doel.name if doel else None}", flush=True)
+             if doel is None:
++                _dg = context.evaluated_depsgraph_get()
++                for _o in delen:
++                    _k = _in_kader(_o, m.to_translation())
++                    _b = binnen(_o, m.to_translation(), _dg) if _k else None
++                    _s = binnen_streng(_o, m.to_translation(), _dg) if _k else None
++                    print(f"[cj-diag] {naam}: buiten? deel {_o.name} in_kader={_k} binnen={_b} streng={_s}", flush=True)
++                for _t in (0.1, 0.2, 0.3):
++                    _p = (arm.matrix_world @ pb.head).lerp(arm.matrix_world @ pb.tail, _t)
++                    _d = deel_met(context, delen, _p)
++                    print(f"[cj-diag] {naam}: op {int(_t * 100)}% van het bot deel {_d.name if _d else None}", flush=True)
+                 overgeslagen.append(f"{naam} (joint outside the mesh)")
+                 continue
+             kandidaten, schuin, precies_vanaf = [(m, 0.0)], None, None
+@@ -1258,6 +1271,8 @@
+                                     ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
+                             finally:
+                                 een_lid_diep.ALTIJD_H[0] = False
++                            print(f"[cj-diag] {naam}: plek {i + 1}/{len(kandidaten)} kk={poging_kk} kogel={maten[kleiner]} "
++                                  f"ok={ok} melding={melding!r}", flush=True)
+                             if i == 0 and not ok and eerste_kand is None:
+                                 eerste_kand = melding
+                             if ok:
+@@ -1297,6 +1312,7 @@
+                             if soort != "HINGE":
+                                 _log_maat(naam, nieuw, eenheid_per_mm(context.scene), fout)
+                             if fout:
++                                print(f"[cj-diag] {naam}: plek {i + 1} teruggedraaid: {fout}", flush=True)
+                                 draai_terug(context, doel, voor)
+                                 ok, melding, vangnet = False, fout, fout
+                                 continue
+@@ -1350,6 +1366,8 @@
+                   break
+               log_kleiner = f"{naam}: smaller ball {maten[kleiner]:.1f} mm"
+               print(f"[cj-rig] {log_kleiner}", flush=True)
++            print(f"[cj-diag] {naam}: eind ok={ok} eerste_kand={eerste_kand!r} melding={melding!r} vangnet={vangnet!r} "
++                  f"geblokkeerd={geblokkeerd}", flush=True)
+             if not ok:
+                 melding = reden_eerste(eerste_kand, melding)  # 1.2.4: de plek op het bot, niet de noodplek
+             if not ok and vangnet:

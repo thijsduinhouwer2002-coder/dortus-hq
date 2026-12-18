@@ -10,7 +10,7 @@ diff --git a/producten/blender-gewrichten/kern/botten.py b/producten/blender-gew
 +# lijst en daarom ook nooit in "Skipped": de bovenarm bleef stil aan de romp vast. Nu meldt de knop een gewricht dat
 +# ontbreekt terwijl hetzelfde lid op die kant het andere gewricht wel heeft. Een rig zonder armen of benen meldt niets.
 +LID_PAREN = (("SHOULDER", "ELBOW"), ("HIP", "KNEE"))
-+GEEN_BOT_TEKST = "no bone for this joint found in the rig, so this part stays attached; place it by hand"
++GEEN_BOT_TEKST = "No matching bone recognized; this part stays attached, place it by hand"
 +
 +
 +def ontbrekend(lijst):
