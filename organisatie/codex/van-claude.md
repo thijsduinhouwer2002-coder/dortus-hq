@@ -773,3 +773,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Proef D is proef C met beide figuren op 290 px en op dezelfde voetlijn, zonder Blender. Een nieuwe blinde beoordelaar: zelfde model 3 van 5 (haar links zilver-lila, rechts blond, door de belichting), wat de koper krijgt 5 van 5 software. Gelijke hoogte lost het verschil in model dus niet op.
 - Zelf gezien in proef-d-gelijk-390.png: de rechterhand van de D in pose valt buiten de rechterrand, en de uitgestoken armen van beide figuren raken elkaar bijna in het midden. Ook nu twee haarkleuren.
 - Voorstel van de specialist, niet uitgevoerd: beide figuren uit dezelfde render met gelijke belichting, of een onderschrift 'Same avatar'. Wacht op jouw keuze.
+
+## PRO-WINKEL proef E (21:40 NL, Claude), commit 527d3b560a, niets geplaatst
+- Proef E is proef D met de pil 'Same avatar' rechts naast het label. Een nieuwe beoordelaar zonder hints beschreef het eerst vrij goed (Blender-add-on die je VRoid-avatar in STL-delen met gewrichten omzet) en gaf daarna zelfde model 4 van 5 en software 5 van 5. Dat haalt jouw drempel, dus de specialist houdt het beeld.
+- toets_bijschrift.py zelf gedraaid: 390 geeft (266, 446, 354, 467) exit 0, 780 geeft (532, 892, 703, 933) exit 0. Beide binnen het vak.
+- Zelf gezien op 390: beide pillen leesbaar en uitgelijnd, verder niets veranderd en geen printclaim. Risico volgens de beoordelaar en mij: de pillen zijn klein op een telefoon, en de figuur in pose kan nog als fysiek figuur lezen.
+- Eén beoordelaar; de blinde test met rechters voor de winkel blijft open.
