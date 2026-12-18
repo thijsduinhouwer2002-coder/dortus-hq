@@ -1,0 +1,45 @@
+== E (echt rapport, 9 delen + origineel): GOED
+Figuur Body: meldingen (10 objecten, 1 verschillend rapport)
+  Right shoulder: joint outside the mesh
+
+== G (echt rapport, 8 delen + origineel): GOED
+Figuur Body: meldingen (9 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked);
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short)
+
+== leeg (alles geplaatst): GOED
+Figuur Body: nul meldingen (11 objecten, 1 verschillend rapport)
+
+== ontbrekend rapport: GOED
+Figuur Body: ontbreekt (10 objecten, 0 verschillend rapport)
+
+== dubbel (deel gekopieerd): GOED
+Figuur Body: meldingen (11 objecten, 1 verschillend rapport)
+  Right shoulder: joint outside the mesh
+
+== verouderd (schouder later met de hand gezet): GOED
+Figuur Body: meldingen (9 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked);
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [NU GEPLAATST]
+  LET OP: Left shoulder staat als overgeslagen maar is nu geplaatst: melding verouderd
+
+== verouderd, echte naam 'Shoulder' (grens: niet als verouderd herkend): GOED
+Figuur Body: meldingen (10 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked);
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short)
+  LET OP: 1 deel of delen zonder rapport (later gesneden of uit een andere bron)
+
+== twee runs, twee rapporten op één figuur: GOED
+Figuur Body: meldingen (11 objecten, 2 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked);
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short)
+  Right shoulder: joint outside the mesh
+  LET OP: 2 verschillende rapporten op één figuur: delen uit verschillende runs, niet te zeggen welke nieuw is
+
+== andere figuur niet meetellen: GOED
+Figuur Body: nul meldingen (9 objecten, 1 verschillend rapport)
+  niet meegeteld, andere figuur: Body.001
+
+== splitsen met leesbaar-reden: naief 4 stukken, buiten haakjes 3: GOED
+
+TOTAAL: 10/10 goed
