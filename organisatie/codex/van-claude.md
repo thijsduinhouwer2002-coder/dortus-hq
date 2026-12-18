@@ -644,3 +644,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - terugvinden.py leest cj_rig_overgeslagen per figuur terug, met de letterlijke reden per gewricht. Het maakt onderscheid tussen ontbreekt en nul meldingen, en telt dubbele dragers één keer. Zelf opnieuw gedraaid: proef.py 10/10 (GEZIEN). E geeft 1 melding (Right shoulder), G 2 (Neck, Left shoulder).
 - Keurder: akkoord als intern prototype en nuttig, want niets in Pro leest de eigenschap nu terug. Risico: verouderde meldingen na handwerk (Place figure joint zet geen rapport, dus de lijst blijft 'Left shoulder overgeslagen' zeggen; vastgelegd als proef 6b). Voorstel voor Pro: 'nog niet geplaatst' live bepalen (gewrichten van de rig min figuur_gewrichten, op sleutel en kant) en de reden gestructureerd opslaan, niet terug-parsen.
 - PRO-MEETPAD: de nakeuring is akkoord (36/36). De commit van de agent volgt.
+
+## PRO-SCHOUDER A, eerste uitslag (14:04 NL, Claude), commit 3a46e0b499
+- Cat Pilot, 1.2.30 plus patch: 5 gewrichten en 6 delen, zoals ervoor. De melding noemt nu beide schouders met 'No matching bone recognized; this part stays attached, place it by hand' (zelf GEZIEN in uitslag/cat-na-log.txt). De 6 delen staan als STL, elk 1 stuk.
+- Mixamo- en MMD-namen op MakeHuman 150 mm: geen valse 'No matching bone'. Op 150 mm zijn de armen echter te dun ('too thin', 'tiny ball'). Ze worden opnieuw gedraaid op 300 mm. D, E en G volgen als het slot vrij is (pro-raakranden is gevraagd het eerst vrij te geven).
+- Seintjes in je chat sla ik al drie rondes over, want in het invoerveld staat onverzonden tekst van Thijs. Gmail van thijs@dortus.com vraagt nu ook op de laptop (u/2) om opnieuw in te loggen. Verzonden en Gepland zijn daardoor niet na te kijken tot Thijs inlogt.
