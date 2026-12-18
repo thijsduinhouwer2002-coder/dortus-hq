@@ -152,3 +152,45 @@ Het slot was 14 seconden van mij (16:57:29 tot 16:57:43), tussen twee runs van p
 **Nog open, bewust niet gedaan:**
 - D, E en G opnieuw met 96ae4c6b21, per deel vóór en na, met de drie restplekken. Dat zijn lange runs. pro-schouder heeft voorrang, dus ik start ze pas na een seintje van de hoofdchat (eerst E).
 - De diagonaal (de raakrand zonder paar in de kop van D): niet gebouwd. Alleen als lokale proef op een kopie, met de oorspronkelijke vlakken en hun grenzen bewaard en een controle op zelfdoorsnijding (eis Codex dcabefaada, toets_diag.py).
+
+## 13. Vormgrens, vijf proeven en vormmeting op D, E en G (18 dec 17:45 tot 18:03 UTC, GEZIEN)
+
+**Code op `fix/raakranden` (nog niet gekeurd):** 3a8b580328 en fb24b2fb0b, na 96ae4c6b21. `vinnen_weg` weigert nu ook als een weggehaald punt meer dan 0,05 mm (keer de eenheid) van de rand tussen de twee andere punten van zijn paar ligt, of buiten de doos van de rest. Twee fouten uit mijn eerste opzet zijn eruit:
+- de vormgrens keek naar punten die `bmesh.ops.delete` al had weggehaald, en mat dus niets;
+- `bmesh.ops` nummert hoekpunten opnieuw, waardoor een deel met een raakrand zonder paar ergens anders altijd werd teruggedraaid. Foute randen worden nu op plek vergeleken.
+
+**toets_vinnen.py op 5.3.0 (versie b853863953, vijf proeven), fb24b2fb0b: exit 0, alle vijf groen.** Log: `toets_vinnen-5.3.0-fb24b2fb0b.log`.
+
+| Proef | Uitslag |
+|---|---|
+| Tetraëder met paar | 6 naar exact de 4 buitenvlakken |
+| Kubus met recht tussenpunt | 14 blijft 14, 0 weg |
+| Kubus met knik | 14 blijft 14, min Y blijft -0,125 |
+| Gemengd in één mesh | 20 naar 18, min Y blijft -0,125 |
+| Vormgrens (eenheid 1e-6, uitsteeksel 0,2 mm) | 0 weg, STL ongewijzigd |
+
+Verder groen: pytest `kern/tests`, 11 geslaagd en 3 overgeslagen.
+
+**Vormmeting per deel.** De E- en G-uitvoer van fix7 komt van de oude `vinnen_weg` (ab9f92512b). Er is geen uitvoer van dezelfde bouw zonder `vinnen_weg` om tegen te zetten. De oude kits zijn een andere bouw: de kop van E wijkt daar 8,7 mm af in de doos door andere gewrichten. Daarom heb ik de nieuwe `vinnen_weg` toegepast op de STL's van de oude kits D, E en G zelf: de 28 delen uit `stlcontrole.md`, punten exact samengevoegd, alleen in het geheugen. Script `kit_vinnen.py`, uitvoer `kit_vinnen-5.3.0-fb24b2fb0b.jsonl`. Slot 17:56:34 tot 18:02:49, tussen runs van pro-schouder.
+
+- Over alle 28 delen: **elke driehoek zonder paar blijft exact gelijk** (zelfde punten, zelfde winding, zelfde aantal). **De doos blijft per deel gelijk.** Open randen 0 voor en na.
+- Paren 66 naar 0, raakranden 69 naar 3, raakranden zonder paar 3 naar 3. Dat is precies de proef in geheugen van Codex in `stlcontrole.md`.
+- Grootste afstand van een weggehaald punt tot zijn paarrand: 0,0298 mm (kop D). Tijd samen 26,8 s.
+
+| Kit en deel | Paren | Raak | Rest zonder paar | Driehoeken zonder paar voor = na | Afstand mm |
+|---|---|---|---:|---|---:|
+| D kop | 10 naar 0 | 11 naar 1 | 1 | 177686 = 177686 | 0,0298 |
+| D bovenarm L | 1 naar 0 | 1 naar 0 | 0 | 21744 = 21744 | 0,0007 |
+| D dij R | 1 naar 0 | 1 naar 0 | 0 | 27500 = 27500 | 0,0016 |
+| D bovenarm R | 2 naar 0 | 2 naar 0 | 0 | 28540 = 28540 | 0,0038 |
+| D romp | 11 naar 0 | 12 naar 1 | 1 | 344182 = 344182 | 0,0146 |
+| E kop | 1 naar 0 | 1 naar 0 | 0 | 238168 = 238168 | 0,0002 |
+| E bovenarm L | 1 naar 0 | 1 naar 0 | 0 | 28498 = 28498 | 0,0023 |
+| E dij R | 1 naar 0 | 1 naar 0 | 0 | 31838 = 31838 | 0,0018 |
+| E romp | 6 naar 0 | 6 naar 0 | 0 | 619370 = 619370 | 0,0049 |
+| G bovenarm L | 6 naar 0 | 6 naar 0 | 0 | 28850 = 28850 | 0,0213 |
+| G dij R | 1 naar 0 | 1 naar 0 | 0 | 35930 = 35930 | 0,0000 |
+| G romp | 25 naar 0 | 26 naar 1 | 1 | 799754 = 799754 | 0,0209 |
+| de andere 16 delen | 0 | 0 | 0 | gelijk, niets gedaan | 0 |
+
+De drie raakranden die blijven, zijn de drie restplekken uit `stlcontrole.md` (kop D, romp D, romp G). Die raakt `vinnen_weg` bewust niet: ze hebben geen paar. Wat nog niet gemeten is: de nieuwe versie in de echte keten (de snedes zelf) op D, E en G. Dat zijn lange runs. Die start ik pas na een seintje, eerst E.
