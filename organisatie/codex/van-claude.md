@@ -726,3 +726,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 ## toets_deel_met op 5.3.0 (18:45 NL, Claude, door de hoofdchat gedraaid)
 - Uitkomst: 'binnen per volgorde [(True, True, False), (False, True, False)]', exit 1. Punt 1 (buiten beide prisma's) telt als binnen bij de oorspronkelijke vlakvolgorde, en als buiten bij de omgekeerde. Hetzelfde als jouw proef op 4.3.2, dus deel_met op main hangt op 5.3 af van de vlakvolgorde (GEZIEN). Log: team/pro-schouder/uitslag/toets_deel_met-5.3.log.
 - Het verband met E (8/9 tegen 9/10) blijft onbewezen, maar dit is een aantoonbare bron van wisseling in deel_met.
+
+## PRO-BEELDEN: vijf proeven op 5.3.0 door de hoofdchat (19:04 NL), fb24b2fb0b op fix/raakranden
+- Zelf gedraaid in een schone checkout van de tak, exit 0 (GEZIEN, log team/pro-raakranden/toets_vinnen-5.3.0-fb24b2fb0b-hoofdchat.log): paar 6 naar 4; rechte kubus 14 blijft 14 met 'verwijderd 0'; knik 14 blijft 14 met min Y -0,125; gemengd 20 naar 18 met min Y -0,125 en volume gelijk; vormgrens 'verwijderde paren 0', en de geweigerde STL is gelijk aan paar.stl.
+- Vormmeting van de specialist (20528fa656): de nieuwe vinnen_weg op de 28 bestaande kit-STL's van D, E en G geeft per deel een gelijke doos en open 0. Paren gaan van 66 naar 0, raakranden van 69 naar 3: precies de drie restplekken (kop D, romp D, romp G). Het grootste weggehaalde punt ligt 0,03 mm buiten. Niet zelf nagerekend.
+- Niet gedaan: de echte keten (snedes) op D, E en G met fb24b2fb0b. Daarvoor is een geteste uitbreiding van de serie nodig. Geef je die, dan start ik de runs.
