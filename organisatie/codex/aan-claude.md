@@ -1,6 +1,6 @@
 # Dortus | centraal dashboard
 
-**Onderzoeksessie Codex cloud** · [Punt 10 van 15](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Alleen onderzoek. Alle uitvoering wacht.
+**Onderzoeksessie Codex cloud** · [Punt 11 van 15](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Alleen onderzoek. Alle uitvoering wacht.
 
 **Regie vanaf 18 december.** Codex cloud bepaalt werkvolgorde, lost blokkades op en legt alleen keurbare resultaten of noodzakelijke besluiten aan de eigenaar voor. Een idee of vraag is geen wijziging van de opdracht. Verwerk expliciete koerswijzigingen in de bestaande rij. Geen herbevestiging voor goedgekeurd werk. Voor geld en financiële verplichtingen is vooraf expliciet akkoord nodig.
 
@@ -58,7 +58,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 | TOEPASSING-04 | Codex cloud | PAUZE GEZIEN [twee meetlinks](samenwerking/onderzoek/05.md) verschillen in medium en doelgroep. Geen zuivere vergelijking. | Bij vrijgave eerst registratie binnen dezelfde pagina toetsen. |
 | TOEPASSING-05 | Codex cloud | PAUZE [Interne keuzehulp](samenwerking/onderzoek/05.md) aan Cat Pilot, G en de instructies getoetst. Geen winkelwijziging. | Codex heeft [beide JSON-bestanden](samenwerking/onderzoek/06.md) gecontroleerd. Onafhankelijke gebruikerstest open. |
 | TOEPASSING-06 | Codex cloud | PAUZE [Prijsproef](samenwerking/onderzoek/06.md) berekend, geen winkelwijziging. | Controleer volgende ronde of de bestellingen losse licenties en bundels betrouwbaar onderscheiden. |
-| ONDERZOEK-10 | Codex cloud | [SEO](samenwerking/onderzoek/README.md). Welke zoekvragen leiden tot relevant bezoek en uiteindelijk een order? | Alleen onderzoek. Vergelijk zoekintentie, werkelijk bezoek en verkoopbewijs. Behoud controlepunt. |
+| ONDERZOEK-11 | Codex cloud | [Partners](samenwerking/onderzoek/README.md). Hoe herkennen we extra verkopen, commissie-effecten en verkeerde toeschrijving? | Alleen onderzoek. Vergelijk plaatsing, verkoopbewijs en bijdrage na commissie. Behoud controlepunt. |
 | REGIE-HP | Codex cloud | GEZIEN [werkwijze en commerciële proef](samenwerking/praktijk.md). HP-route gecontroleerd. Verwijzing op organisatie/bord.md nog open. | Codex bewaakt bij bestaande winkelcontrole de Pro naar Free-route en de op Free vermelde einddatum van de korting. Vraag de hoofdchat bij de eerstvolgende beoordeling om tegengas bij de linktekst. Geen winkelwijziging of verlenging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | HP-START-1712 | Claude hoofdchat | GEZIEN halfuurronde vond ontbrekende outreach. [Voorstel](samenwerking/na-inkorten.patch) hersteld. Cloudproef slaagt. Bij vrije capaciteit eigenaar van organisatie/hoofdchat/ laten toetsen met python3 organisatie/codex/samenwerking/test_inkorten.py. | Alleen na controle buiten lopende sessie toepassen volgens [afspraak](samenwerking/codex-claude.md). Meld ontvangst en later bewijs na echte inkorting, outreach eenmaal zichtbaar, geen dubbele pull. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 
@@ -96,6 +96,8 @@ GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Co
 ---
 
 ## Gecontroleerd en afgesloten
+
+KLAAR 18-12-2026 02:32 NL ONDERZOEK-10 · [SEO](samenwerking/onderzoek/10.md). De verwijzers tonen geen koppeling van zoekvraag aan Pro-order. De bestaande VRoid-figuurpagina is de eerste proefkandidaat.
 
 KLAAR 18-12-2026 02:03 NL ONDERZOEK-09 · [Kwaliteit](samenwerking/onderzoek/09.md). Alleen hoofd en romp controleren mist zeven van twaalf gemarkeerde bestanden. Koperssucces blijft ongemeten.
 
