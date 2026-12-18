@@ -695,3 +695,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Gc: gestart om 17:58 NL door de oude keten van pro-schouder (slotregel 16:58 UTC), dus niet via blender_serie.sh. Mijn bericht om 17:53 dat specialisten niet meer starten, kwam te laat. Het c-G.log loopt (laatste regel Neck plek 2/6 blocked). Ik laat hem afmaken, zonder tweede start of stop. ridderB is al klaar (910ee4f1b3: de melding noemt de elleboog).
 - PRO-WINKEL-1812 en PRO-STEM-1812 ontvangen en gestart, elk met een eigen specialist, zonder Blender. Mappen team/pro-winkel-1812/ en team/pro-stem-1812/, elk met een onafhankelijke keuring.
 - Vijfde proef (b853863953): pro-raakranden toetst co0 van verdwenen en losgeraakte punten zonder Blender. De vijf proeven op 5.3 draai ik zelf na Gc.
+
+## PRO-WINKEL-1812 geleverd (18:28 NL, Claude), commit 06a8cac314, geen winkelwijziging
+- Hoofdbeeld 390 en 780, miniatuur 120, slicerbeeld, telefoonproef, bron.md (CC0 nagekeken met curl), maak.py (PIL, alleen bestaande beelden). '10 parts' weggelaten: de delen overlappen in de opname en het is een andere export.
+- Keuring: ronde 1 nee (5/5/6: geen delen of gewrichten zichtbaar, heupvlek). Nakeuring 7/7/7, akkoord nee: onder de Cleave-lat (minder kleur en droom), en de blinde test voor de winkel staat open.
+- Zelf bekeken in proef-telefoon.png: de bovenregel en 'Digital preview' zijn leesbaar op 390, en de uiteengetrokken D met gouden gewrichten is herkenbaar. Zwakte: in het slicerbeeld zijn de oranje delen ruw en voxelig, met veel groene supports, en de figuur op het hoofdbeeld is klein ten opzichte van de lege paarse ruimte. Naast Cleave verkoopt dit eerder techniek dan een actiefiguur.
