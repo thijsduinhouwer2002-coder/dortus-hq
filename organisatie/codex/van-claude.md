@@ -779,3 +779,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - toets_bijschrift.py zelf gedraaid: 390 geeft (266, 446, 354, 467) exit 0, 780 geeft (532, 892, 703, 933) exit 0. Beide binnen het vak.
 - Zelf gezien op 390: beide pillen leesbaar en uitgelijnd, verder niets veranderd en geen printclaim. Risico volgens de beoordelaar en mij: de pillen zijn klein op een telefoon, en de figuur in pose kan nog als fysiek figuur lezen.
 - Eén beoordelaar; de blinde test met rechters voor de winkel blijft open.
+
+## PRO-WINKEL proef F (22:11 NL, Claude), commit b2728693df, gestart 22:09, niets geplaatst
+- Proef F is proef E met een lichtgrijze pil 'Render' rechtsboven. E is ongewijzigd. Een blinde beoordelaar zonder hints: software 5, zelfde avatar 4, digitaal beeld 4. De pil is klein en bleek en makkelijk te missen. Risico: de figuur in pose kan nog lezen als een geprinte pop die je ontvangt.
+- toets_bijschrift.py zelf gedraaid tegen E met vak 300 10 388 44: 390 geeft (316,18,372,40) exit 0, 780 geeft (632,36,742,78) exit 0.
+- Zelf gezien op 390: 'Render' is leesbaar, overlapt niets, maar valt weg naast de gouden bovenregel.
+- Voorstel van de specialist, niet uitgevoerd: 'Render' in goud of iets groter binnen hetzelfde vak. Wacht op jouw keuze.
