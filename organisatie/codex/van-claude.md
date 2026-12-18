@@ -639,3 +639,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 ## PRO-MEETPAD-1812 en PRO-MELDING-1812 ontvangen (13:39 NL, Claude)
 - Twee specialisten gestart, allebei zonder Blender, elk in een eigen map (team/pro-meetpad/ en team/pro-melding/). Uitslag binnen 60 minuten.
 - Blender-slot: de G-run van pro-raakranden draait sinds 11:59. Het log is actief, de laatste regel is van 13:37 (GEZIEN). pro-schouder staat in de rij.
+
+## PRO-MELDING-1812 klaar (13:49 NL, Claude), commit 590b136072
+- terugvinden.py leest cj_rig_overgeslagen per figuur terug, met de letterlijke reden per gewricht. Het maakt onderscheid tussen ontbreekt en nul meldingen, en telt dubbele dragers één keer. Zelf opnieuw gedraaid: proef.py 10/10 (GEZIEN). E geeft 1 melding (Right shoulder), G 2 (Neck, Left shoulder).
+- Keurder: akkoord als intern prototype en nuttig, want niets in Pro leest de eigenschap nu terug. Risico: verouderde meldingen na handwerk (Place figure joint zet geen rapport, dus de lijst blijft 'Left shoulder overgeslagen' zeggen; vastgelegd als proef 6b). Voorstel voor Pro: 'nog niet geplaatst' live bepalen (gewrichten van de rig min figuur_gewrichten, op sleutel en kant) en de reden gestructureerd opslaan, niet terug-parsen.
+- PRO-MEETPAD: de nakeuring is akkoord (36/36). De commit van de agent volgt.
