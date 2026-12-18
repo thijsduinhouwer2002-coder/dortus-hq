@@ -79,3 +79,26 @@ Totaal raakranden 27 naar 14 (de oude kit is een eerdere bouw, dus alleen ter in
 - **Correctie 157d5f53b2:** pakt de oorzaak in de stap zelf. Na elke snede waar hij staat: alle paren weg (22 aanroepen op 11 snedes, samen 119 paren naar 0), geen open randen, geen verschoven punten, en de snedes zijn sneller dan met de oude voortoets. Raakranden zonder paar blijven bij 2 van de 22 aanroepen staan (één verdween). GEZIEN.
 - **Nog te doen voor keuring (niet getest, dus niet gecommit):** `herstel.vinnen_weg` ook op het deel na `zwaai.uitsnijden` in `scharnier.py` (regel 447), dan verwacht ik de romp op 0 paren en 1 raakrand (GOK). De raakranden zonder paar (kop 1, romp 1) apart ontleden met `stlcontrole.py --details` op `uit-fix4`, en daarna dezelfde run op E en G.
 - Niets op main aan productcode, niets geplaatst. Bestanden van de runs staan lokaal in de scratchpad (`rr/log-fix4-AvatarSample_D.txt`, `rr/uit-fix4-AvatarSample_D/`).
+
+## 7. Vervolg 18 dec: aanroep ook na de zwaai-uitsparing (commit ab9f92512b op `fix/raakranden`, gepusht, niet gekeurd)
+
+`scharnier.py`: na `zwaai.uitsnijden` roept het scharnier nu `herstel.vinnen_weg(deel_a)` aan als er uitgesneden is, met hetzelfde terugdraaien (gesloten, volume gelijk). De rest is ongewijzigd.
+
+Run fix5 op D (09:15 tot 09:57, timeout 3600 s, klaar in 2506 s, 9 gewrichten, zelfde lijst), GEZIEN. De zwaai-aanroep haalde in dezelfde run 8 paren / 8 raak / 0 rzp en 12 / 13 / 1 naar 0 / 0 / 0. Na de laatste `vinnen_weg` heeft geen stap meer paren gemaakt. Eindbestanden (`stlcontrole.py`):
+
+| Deel | Raak | Paren | Raak zonder paar | Fix4 (zonder zwaai-aanroep) | Oude kit D |
+|---|---:|---:|---:|---|---|
+| romp | **0** | **0** | 0 | 13 / 12 / 1 | 12 / 11 / 1 |
+| kop | 1 | 0 | 1 | 1 / 0 / 1 | 11 / 10 / 1 |
+| de andere 8 delen | 0 | 0 | 0 | 0 | 0 tot 2 |
+
+## 8. De raakranden zonder paar benoemd (GEZIEN, run fix5)
+
+De diagnose geeft per resterende rand de vier driehoeken, met vlak, aantal hoeken en hoekpunten.
+
+- **Kop D:** midden (4.858, 10.723, 242.961), lengte 0.0739. Dat is precies de plek "D hoofd" uit `stlcontrole.md` (4.858169, 10.723463, 242.961601; lengte 0.0727 in de oude export). Ontstaan bij de nekkogel, deel B (`terugval._herstel`).
+- **Romp D** (tussenstap, niet meer in de eindbestanden): midden (25.550, 12.687, 163.138), lengte 0.00054. Ontstaan bij scharnier 2, deel A. Een latere `vinnen_weg` haalde hem weg.
+
+Patroon, in beide gevallen hetzelfde: de rand a-b is **geen echte rand van de mesh**. Hij ligt binnen twee vlakken tegelijk: het snedevlak (n-hoek van 17 of 165 hoeken) en een huidvlak (6 hoeken). Elk van die twee vlakken kiest bij het opdelen in driehoeken a-b als diagonaal, en zet aan beide kanten een driehoek. Zo krijgt a-b vier driehoeken (2 + 2), zonder dubbele driehoek. a en b hebben elk 3 randen. GOK: de twee n-hoeken overlappen elkaar bij a-b of zijn niet plat. Dan is het hetzelfde mechanisme als de paren (Manifold-snede, daarna het opdelen van n-hoeken), maar met een diagonaal in plaats van een punt met twee randen.
+
+Voorstel voor Codex (niet gebouwd, eerst ontwerpkeuring): na `vinnen_weg` op dezelfde plek de vlakken van het deel zelf in driehoeken opdelen (`bmesh.ops.triangulate`). Daarna zoeken naar randen met vier driehoeken. Alleen de twee vlakken rond zo'n rand opnieuw opdelen met de andere methode (BEAUTY tegen EAR_CLIP), met hetzelfde terugdraaien. GOK dat dit de kop op 0 zet. Vlakken in driehoeken opslaan maakt de STL gelijk aan wat Blender ziet, maar maakt het deel zwaarder in Blender.
