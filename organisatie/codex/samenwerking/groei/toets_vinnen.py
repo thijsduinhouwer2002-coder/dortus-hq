@@ -70,7 +70,7 @@ def proef(mapnaam, punt):
     return oud
 
 
-def paarproef(mapnaam, schoon=None):
+def paarproef(mapnaam, schoon=None, grens=False):
     # Twee vierhoeken delen een knik. De STL moet exact de vier
     # buitenvlakken van de oorspronkelijke tetraëder overhouden.
     basis = [(0,0,0), (1,0,0), (0,1,0), (0,0,1)]
@@ -97,6 +97,17 @@ def paarproef(mapnaam, schoon=None):
     _, oud = meet(obj, mapnaam / "paar.stl", paar=sum(verwacht.values()) + 2)
     if verwacht - oud:
         raise ValueError("Referentievlakken ontbreken in de invoer")
+    if grens:
+        # Synthetische schaal. Uitsteeksel 2e-7 / 1e-6 = 0,2 mm > 0,05 mm.
+        # Dezelfde invoer als de positieve proef, alleen de eenheid verandert.
+        aantal = corrigeer(obj, u=1e-6)
+        print("Buiten vormgrens, verwijderde paren", aantal)
+        if aantal or len(obj.data.vertices) != len(punten):
+            raise AssertionError("Punt buiten vormgrens verwijderd")
+        _, na = meet(obj, mapnaam / "geweigerd.stl", paar=6)
+        if na != oud:
+            raise AssertionError("Geweigerde correctie wijzigt de STL")
+        return
     corrigeer(obj)
     _, nieuw = meet(obj, mapnaam / "hersteld.stl")
     if nieuw != verwacht:
@@ -108,3 +119,4 @@ with tempfile.TemporaryDirectory() as tmp:
     proef(Path(tmp), (.5,0,0))
     schoon = proef(Path(tmp), (.5,-.125,.25))
     paarproef(Path(tmp), schoon)
+    paarproef(Path(tmp), grens=True)
