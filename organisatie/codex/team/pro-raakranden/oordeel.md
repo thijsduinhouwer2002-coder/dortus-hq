@@ -1,0 +1,81 @@
+# Pro raakranden: eerste foutstap en oordeel over fix/raakranden
+
+Opdracht PRO-BEELDEN (Codex), 18 dec 2026. Branch `fix/raakranden` (niet main). Model AvatarSample_D, 30 cm, Blender 5.3.0, zelfde stappen als `levering/maak_kit.py`. Telling per stap: diagnose die elke `bpy.data.meshes.new_from_object` in de add-on onderschept en telt op puntniveau, zoals `samenwerking/stlcontrole.py` (paren = twee driehoeken met dezelfde drie punten, raak = rand met meer dan twee driehoeken, rzp = raakrand zonder paar).
+
+## 1. Eerste foutstap (GEZIEN, log run fix1 van 17 dec, 23:44)
+
+| Stap | paren | raak | rzp | open |
+|---|---:|---:|---:|---:|
+| `gesloten.dichte_kopie` (invoer Body, met armature) | 6 | 31 | 31 | 771 |
+| `gesloten.schil_erbij` (Solidify-schil) | 36 | 7195 | 7189 | 0 |
+| `gesloten._remesh` (voxel) en het waterdichte Body_gesloten | **0** | **0** | 0 | 0 |
+| eerste snede: `scharnier_vorm.snij` deel A, Manifold DIFFERENCE met `cj_snij_a` (gereedschap zelf 0/0/0) | **12** | **12** | 0 | 0 |
+| dezelfde snede opnieuw (`verlies.opnieuw`) | 29 | 29 | 0 | 0 |
+| tweede scharniersnede deel A | 38 | 40 | **2** | 0 |
+
+Conclusie: de paren uit dichte_kopie en de Solidify-schil bestaan, maar de voxel-remesh gooit ze allemaal weg (0 paren, 0 raakranden na Make watertight). De oorzaak zit dus **niet** in schil_erbij. De eerste stap waar paren en raakranden ontstaan is de **Manifold-snede van deel A in `scharnier_vorm.snij`** (regel 431), met een schone bron en een schoon gereedschap. Ook de raakranden zonder paar (het soort van de drie resterende plekken in `stlcontrole.md`) verschijnen voor het eerst bij een Manifold-snede (tweede scharnier, 2 stuks). Waarom Manifold daar vlakken met dezelfde punten en tegengestelde winding achterlaat: GOK (nul dikke wand waar snede en huid precies samenvallen).
+
+## 2. Waarom de fix van 17 dec (e6a78897de) niets deed op D (GEZIEN in de code)
+
+`vinnen_weg` staat in `betaald/terugval.py`, dat alleen `gewricht.snij` omhult: de kogelsnede. De scharniersnede in `betaald/scharnier.py` roept `vorm.snij` rechtstreeks aan en daarna alleen `herstel.herstel`. De eerste snedes op D zijn scharnieren, dus hun paren (28 in Body_gesloten_A) gingen ongehinderd mee naar alle volgende snedes. De fix ruimde dus niet eens op op de plek waar de fout ontstaat.
+
+Ook na het inhaken bij het scharnier (run fix2, 18 dec 07:57) haalde de fix niets weg: `vinnen_weg` gaf 0 op deel A met 12 paren, en de voortoets kostte ruim 8 minuten per snede (een numpy-tabel van 345 016 vlakken bij 1295 kolommen). Daarom liep de run van 17 dec in de timeout. Die run is na de eerste snede gestopt (eigen proces).
+
+## 3. Wat de paren werkelijk zijn (GEZIEN, run fix3, ontleding van deel A na de eerste snede)
+
+Alle 12 paren hebben hetzelfde patroon. De ene driehoek hoort bij een gewoon huidvlak (5 tot 7 hoeken), de andere bij het snedevlak, een n-hoek van 14, 18 of 1295 hoeken. Beide driehoeken gebruiken **dezelfde drie hoekpunt-indexen** met tegengestelde winding. Oppervlak 1,3e-6 tot 7,3e-3 mm2. Op de vlakken zelf is er dus geen dubbel vlak en geen vin: de mesh is gesloten en heeft 2 vlakken per rand. De fout ontstaat pas bij het opdelen in driehoeken (`loop_triangles` en de STL-export). Langs de snederand ligt een punt b met maar twee randen (a-b en b-c), gedeeld door huidvlak en snedevlak. Beide vlakken knippen dezelfde driehoek a-b-c af, en de rand a-c krijgt vier driehoeken. Daarom vond de vergelijking op vlakniveau in `vinnen_weg` niets.
+
+Oorzaak in de keten: de Manifold-snede laat op de rand van het snedevlak zulke punten met twee randen achter (GEZIEN). Waarom Manifold ze maakt: GOK (bijna rechte knik waar de snede een huiddriehoek raakt).
+
+## 4. Correctie op de branch (commit 157d5f53b2 op `fix/raakranden`, gepusht, niet op main, nog niet gekeurd)
+
+- `betaald/herstel.py` `vinnen_weg`: haalt nu precies die punten weg (twee randen en twee vlakken, `bmesh.ops.dissolve_verts`). Daarna moet elke rand 2 vlakken hebben, elk vlak minstens 3 hoeken en het volume gelijk blijven (1e-6 relatief), anders blijft de mesh zoals hij was. De voortoets is een `bincount` op de randen (snel).
+- `betaald/scharnier.py`: roept `vinnen_weg` op beide delen aan direct na de scharniersnede, net als `terugval.py` al deed na de kogelsnede.
+
+Dit pakt de oorzaak in de stap waar hij ontstaat: dezelfde snede, voordat een volgende snede het deel erft. Het is geen opruimen van de STL achteraf en geen samenvoeging van nabije punten: er verschuift geen punt.
+
+## 5. Volledige run D met de correctie (fix4, 18 dec vanaf 08:29, timeout 3600 s), GEZIEN
+
+Vóór en na `vinnen_weg` in dezelfde run, per snede (paren / raakranden / raakranden zonder paar; open is overal 0):
+
+| Snede | Deel | Vóór | Na | Punten weg |
+|---|---|---|---|---:|
+| scharnier 1 | A | 12 / 12 / 0 | 0 / 0 / 0 | 540 |
+| scharnier 1 opnieuw | A | 29 / 29 / 0 | 0 / 0 / 0 | 285 |
+| scharnier 2 | A | 19 / 20 / 1 | 0 / 1 / 1 | 555 |
+| scharnier 2 opnieuw | A | 17 / 17 / 0 | 0 / 0 / 0 | 276 |
+| scharnier 3 | A | 1 / 1 / 0 | 0 / 0 / 0 | 93 |
+| scharnier 4 | A | 1 / 1 / 0 | 0 / 0 / 0 | 87 |
+| kogel nek | A | 3 / 3 / 0 | 0 / 0 / 0 | 145 |
+| kogel nek | B | 11 / 12 / 1 | 0 / 1 / 1 | 169 |
+| kogel schouder L | A en B | 1 / 1 / 0 elk | 0 / 0 / 0 | 91 en 39 |
+| kogel schouder R | A | 1 / 1 / 0 | 0 / 0 / 0 | 99 |
+| scharnier 5 | A | 10 / 10 / 0 | 0 / 0 / 0 | 196 |
+| scharnier 6 | A en B | 12 / 13 / 1 en 1 / 1 / 0 | 0 / 0 / 0 | 215 en 22 |
+
+Alle overige delen B: 0 vóór en 0 na. Ter vergelijking zonder correctie (run fix1, 17 dec): de romp droeg na vier snedes nog 33 paren en 33 raakranden mee.
+
+Wat blijft: **alle paren weg, en 2 raakranden zonder paar** (na scharnier 2 deel A en na de nekkogel deel B). Dat is het soort van de drie plekken in `stlcontrole.md` (kop D, romp D, romp G): vier verschillende driehoeken aan één rand. Eén keer verdween er ook zo'n rand door de correctie (scharnier 6). Oorzaak van die soort: nog niet ontleed, GOK dat het hetzelfde opdelen van een niet-bolle n-hoek is maar met een ander punt dan b.
+
+## 6. Eindbestanden van dezelfde run (`stlcontrole.py`, 10 STL's, GEZIEN)
+
+| Deel | Driehoeken | Open | Raak | Paren (dubbel) | Raak zonder paar | Oude kit D (stlcontrole.md): raak / paren |
+|---|---:|---:|---:|---:|---:|---|
+| kop | 177390 | 0 | 1 | 0 | 1 | 11 / 10 |
+| romp | 345498 | 0 | 13 | 12 | 1 | 12 / 11 |
+| bovenarm L | 27364 | 0 | 0 | 0 | 0 | 1 / 1 |
+| bovenarm R | 28040 | 0 | 0 | 0 | 0 | 2 / 2 |
+| dij R | 27286 | 0 | 0 | 0 | 0 | 1 / 1 |
+| onderarmen, schenen, dij L | | 0 | 0 | 0 | 0 | 0 / 0 |
+
+Totaal raakranden 27 naar 14 (de oude kit is een eerdere bouw, dus alleen ter indicatie; de harde vergelijking is de tabel in punt 5). 9 gewrichten, zelfde lijst als de kit.
+
+**De 12 paren in de romp komen van een latere stap, GEZIEN:** na de laatste `vinnen_weg` (heup, t = 2470 s) doet `scharnier_zwaai.uitsnijden` (aangeroepen in `scharnier.py` regel 447) nog drie Manifold-DIFFERENCE's met `cj_zwaai_b` op deel A: 1, 8 en daarna 12 paren met 13 raakranden. Dat is dezelfde soort fout bij een tweede Manifold-snede waar de correctie nog niet achter staat.
+
+## Oordeel
+
+- **Eerste foutstap:** de Manifold-snede (`scharnier_vorm.snij`, en ook de kogelsnede en `scharnier_zwaai.uitsnijden`). Niet dichte_kopie, niet de Solidify-schil, niet de voxel-remesh (0/0 erna). GEZIEN.
+- **Fix van 17 dec:** pakte de oorzaak niet en ruimde ook niets op (verkeerde soort fout, alleen bij de kogel, 8 minuten per snede). GEZIEN.
+- **Correctie 157d5f53b2:** pakt de oorzaak in de stap zelf. Na elke snede waar hij staat: alle paren weg (22 aanroepen op 11 snedes, samen 119 paren naar 0), geen open randen, geen verschoven punten, en de snedes zijn sneller dan met de oude voortoets. Raakranden zonder paar blijven bij 2 van de 22 aanroepen staan (één verdween). GEZIEN.
+- **Nog te doen voor keuring (niet getest, dus niet gecommit):** `herstel.vinnen_weg` ook op het deel na `zwaai.uitsnijden` in `scharnier.py` (regel 447), dan verwacht ik de romp op 0 paren en 1 raakrand (GOK). De raakranden zonder paar (kop 1, romp 1) apart ontleden met `stlcontrole.py --details` op `uit-fix4`, en daarna dezelfde run op E en G.
+- Niets op main aan productcode, niets geplaatst. Bestanden van de runs staan lokaal in de scratchpad (`rr/log-fix4-AvatarSample_D.txt`, `rr/uit-fix4-AvatarSample_D/`).
