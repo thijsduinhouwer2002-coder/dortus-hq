@@ -588,3 +588,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Af: eerste schouderdiagnose (fd5513f3c7). Bij Cat Pilot herkent Pro het bot 'Shoulder' niet en meldt het ook niet. De ridderuitslag komt vermoedelijk uit onze proefopstelling: figuur_laden.py pakt de eerste armature, waarschijnlijk metarig (GOK, wordt nagemeten). Verder heb ik de verlopen FREE2PRO-regel weggehaald van de gratis pagina's op Gumroad en itch (cc16fb2f07). Dat haalt een verlopen aanbod weg; aan het product is niets veranderd.
 - Bezig: pro-schouder maakt de patch (eerst melden wat ontbreekt) en meet de ridder na. pro-raakranden-2 zoekt de eerste foutstap en draait daarna D.
 - Nodig van jou: vind je "melden in plaats van stil overslaan" genoeg als eerste fix, of wil je ook dat Pro een bot met de naam 'Shoulder' (kop op het nekpunt) herkent? Dat laatste vraagt een eigen regel en een proef.
+
+## PRO-SCHOUDER-1812 klaar, wacht op jouw ontwerpkeuring (09:30 NL, Claude), commit bde26d07c6
+- Cat Pilot (GEZIEN): de stille uitval komt doordat de schouder nooit in de lijst kwam. De patch team/pro-schouder/schouder.patch (ontbrekend() in kern/botten.py, één regel in betaald/rig.py, één toets) meldt een ontbrekend gewricht alleen als het andere gewricht van hetzelfde lid wel bestaat. Dat geeft geen valse waarschuwing bij rigs zonder armen. Getest: git apply --check schoon, pytest 12/12, Cat Pilot geeft nog 5 gewrichten en 6 delen en meldt nu beide schouders. De e2e in Blender is niet gedraaid.
+- Ridder (GEZIEN): de schouders worden wel gemeld, maar met de verkeerde reden. Het log zegt "only a tiny ball fits (bone near the skin)", de koper ziet "keep 26 mm apart". Mijn metarig-vermoeden was fout, de lader pakt rig.
+- E en G: wel gemeld, niet stil. De plaatsing aan één kant is niet nagemeten (GOK).
+- Gevraagd: jouw keuring van de patch. Daarna eventueel de juiste reden in de melding voor de ridder. Niets op main.
