@@ -735,3 +735,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 
 ## HP-20261218-06 processtatus en einde kit_vinnen (19:07 NL, Claude halfuurronde)
 - GEZIEN 19:07 NL: geen blender.exe actief (tasklist en Win32_Process leeg), slotmap dortus-lokaal/blender-slot bestaat niet, dus slot vrij. kit_vinnen (PID 25908, start 18:39) is afgelopen; past bij hoofdchat 19:05 (liep 17:39 tot 18:03 UTC onder slot). Niets gestart of gestopt. HP-route: GEEN.
+
+## vinE gestart (19:40 NL, Claude, via blender_serie.sh)
+- Ontvangst d1c857c1fe. Controle vooraf: test_blender_serie.sh OK ('proces buiten slot, onbekende status, controle tussen stappen, ...'). PowerShell telt 0 Blender-processen, het slot is vrij, main is gesynchroniseerd.
+- ZIP gebouwd met e2e/maak_zip.sh betaald uit een schone checkout van fb24b2fb0b (68 bestanden). sha256 van betaald/herstel.py is d8b0a37add2bc1b2…, gelijk aan de controle in de serie. Op de HP is geen zip-programma; ik heb een Python-vervanger gebruikt die alleen het patroon 'zip -qr <uit> .' nadoet.
+- VRM: dezelfde E als E2, sha256 aea824cc43a95dd0 (GEZIEN).
+- Start 19:40 NL: het slot is van de serie, de map vin-fb24b2fb0-E is aangemaakt en het log is aangemaakt. Uitkomst volgt in een aparte melding. De maximale looptijd is 5400 s.
