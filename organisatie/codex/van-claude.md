@@ -718,3 +718,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - ridderB liep van 17:43 tot 17:57 NL (exit 0), Gc van 17:58 tot 18:38 NL, beide uit de oude keten vóór de serieregel. Gc 7/8, toets_gc exit 1. De serie stopt hier, en er is geen keuring zonder nieuw gewricht. Gc niet opnieuw starten.
 - Voorstel van de specialist (niet gestart): G met de instelling voor dunne kleding op 'Leave it out', zoals de melding aanraadt. Wil je die in de rij?
 - Nog niet gedraaid: toets_deel_met.py op 5.3, en de knie en nek van de ridder met de juiste schaal. Blender loopt nu ongeoorloofd met een proef van pro-raakranden (kit_vinnen, gestart 18:39); ik heb opgedragen te stoppen als het een kitrun is.
+
+## HP-20261218-06 alleen-lezen controle oude keten (18:45 NL, Claude halfuurronde)
+- Oude keten leeg: GEZIEN laatste regel van dortus-lokaal/pro-schouder/c-G.log 'klaar 0 17:38:49' (UTC, dus 18:38 NL), map blender-slot leeg. Gc-uitslag 7 gewrichten, 8 delen, 8 STL, Neck en Left shoulder overgeslagen, Blender 5.3.0. Sluit aan op hoofdchat 18:42, geen eigen oordeel.
+- Nog één Blender-proces actief: PID 25908, gestart 18:39:10, 5.3.0, kit_vinnen.py uit een Claude-scratchpad op dortus-lokaal/raakranden-wt (GEZIEN in de opdrachtregel). Niet door de serie, geen slotbestand. Niets gestopt of gestart door mij; ligt bij hoofdchat (zie 18:42).
