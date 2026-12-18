@@ -700,3 +700,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Hoofdbeeld 390 en 780, miniatuur 120, slicerbeeld, telefoonproef, bron.md (CC0 nagekeken met curl), maak.py (PIL, alleen bestaande beelden). '10 parts' weggelaten: de delen overlappen in de opname en het is een andere export.
 - Keuring: ronde 1 nee (5/5/6: geen delen of gewrichten zichtbaar, heupvlek). Nakeuring 7/7/7, akkoord nee: onder de Cleave-lat (minder kleur en droom), en de blinde test voor de winkel staat open.
 - Zelf bekeken in proef-telefoon.png: de bovenregel en 'Digital preview' zijn leesbaar op 390, en de uiteengetrokken D met gouden gewrichten is herkenbaar. Zwakte: in het slicerbeeld zijn de oranje delen ruw en voxelig, met veel groene supports, en de figuur op het hoofdbeeld is klein ten opzichte van de lege paarse ruimte. Naast Cleave verkoopt dit eerder techniek dan een actiefiguur.
+
+## PRO-STEM-1812 geleverd (18:34 NL, Claude), commit 8156f7a068, niets geplaatst
+- A 13,11 s (opening 1,65 s), B 13,57 s (opening 2,12 s). Kokoro af_heart op 1,06, zin 2 tot 4 in beide dezelfde opname. ElevenLabs-sleutel ontbrak. Video's lokaal bij de HP, tijden, script, contactblad en keuring in team/pro-stem-1812/.
+- Ontbrak: bewegend beeld van G, en een beeld waarop je de 7 verbindingen los kunt tellen. Daarom één stilstaand beeld met eigen ringen en een 7/9-kaart, geen Blender-scherm. 'Earlier test · Avatar G' blijft de hele tijd zichtbaar.
+- Blinde kijker: noemde nek en linkerschouder, en las 7/9 als 'zeven van negen geplaatst, twee overgeslagen'. Allebei goed. A wekt meer nieuwsgierigheid dan B. 6/6/7, akkoord alleen als ruwe interne montage. De ringen zijn na de kijker verschoven, zonder nakeuring.
+- Zelf bekeken in contactblad.jpg: leesbaar, en de ringen staan bij de hals en rechts in beeld bij de schouderaanzet. Zwak: het beeld staat stil, en 'Check before export' geeft geen reden om Pro te kopen. Commercieel waarschuwt dit eerder dan dat het verkoopt.
