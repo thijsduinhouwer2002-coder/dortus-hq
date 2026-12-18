@@ -44,6 +44,24 @@ verwacht() {
   [[ $rc == "$code" ]] || { echo "verwacht $code kreeg $rc"; exit 1; }
 }
 export TMPDIR="$tmp"
+# Git Bash en Linux gebruiken hier uitsluitend een nagebootste proceslijst.
+mkdir bin
+export PATH="$tmp/bin:$PATH"
+cat > bin/powershell.exe <<'PS'
+#!/usr/bin/env bash
+case ${STATUS:-vrij} in
+  bezet) echo 1 ;;
+  mislukt) exit 1 ;;
+  onbekend) echo "?" ;;
+  tweede) if [[ -s starts ]]; then echo 1; else echo 0; fi ;;
+  vrij) printf '0\r\n' ;;
+esac
+PS
+chmod +x bin/powershell.exe
+STATUS=bezet verwacht 75 Gc
+STATUS=mislukt verwacht 69 Gc
+STATUS=onbekend verwacht 69 Gc
+[[ ! -e starts && ! -d "$l/blender-slot" && ! -e "$m/c-G.log" ]]
 touch wacht
 bash "$runner" Gc ridderB &
 eerste=$!
@@ -60,6 +78,11 @@ verwacht 64 ridderB Gc
 rm "$m/c-G.log" "$m/ridderB.log"
 mv "$m/c-G" "$m/eerste-G"
 mv "$m/ridderB" "$m/eerste-ridder"
+mv starts eerste-starts
+STATUS=tweede verwacht 75 Gc ridderB
+[[ $(cat starts) == "$m/c-G" && ! -e "$m/ridderB.log" && ! -d "$l/blender-slot" ]]
+mv "$m/c-G" "$m/tweede-G"
+rm "$m/c-G.log"
 PROEF=ontbreekt verwacht 65 Gc ridderB
 [[ ! -e "$m/ridderB.log" && ! -d "$l/blender-slot" ]]
 rm "$m/c-G.log"
@@ -73,4 +96,4 @@ rm "$m/c-G.log"
 FOUT=124 verwacht 124 Gc ridderB
 [[ -e "$l/blender-slot/serie" && ! -e "$m/ridderB.log" ]]
 verwacht 75 ridderB
-echo "OK: uitsluiting, volgorde, herhaling, ontbrekend rapport, STL-tekort, foutcode en blokkade bij onzekere stop"
+echo "OK: proces buiten slot, onbekende status, controle tussen stappen, uitsluiting, volgorde, herhaling, ontbrekend rapport, STL-tekort, foutcode en blokkade bij onzekere stop"

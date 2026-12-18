@@ -96,6 +96,21 @@ for taak in "$@"; do
     melding "$taak geweigerd, uitvoer of log bestaat"
     exit 73
   fi
+  # Een oude keten of handmatige run kan buiten het gedeelde slot draaien.
+  # Controleer onder het slot vóór elke stap. Stop nooit andermans proces.
+  if ! aantal=$(powershell.exe -NoProfile -NonInteractive -Command '$ErrorActionPreference = "Stop"; [System.Diagnostics.Process]::GetProcessesByName("blender").Length'); then
+    melding "$taak geweigerd, procescontrole mislukt"
+    exit 69
+  fi
+  aantal=${aantal%$'\r'}
+  if [[ ! $aantal =~ ^[0-9]+$ ]]; then
+    melding "$taak geweigerd, processtatus onbekend"
+    exit 69
+  fi
+  if [[ $aantal != 0 ]]; then
+    melding "$taak geweigerd, Blender actief buiten serie"
+    exit 75
+  fi
   config=$(mktemp -d)
   export BLENDER_USER_RESOURCES="$config" BLENDER_USER_CONFIG="$config/config" BLENDER_USER_EXTENSIONS="$config/extensions"
   if [[ $taak == ridderB ]]; then export CJ_NAAM=Knight0; fi
