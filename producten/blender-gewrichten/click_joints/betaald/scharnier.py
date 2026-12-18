@@ -347,6 +347,8 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                     herstel.na_exact((deel_a, deel_b), u)
                 else:
                     herstel.herstel((deel_a, deel_b))
+                for d in (deel_a, deel_b):  # 1.2.31: platte vinnen ook na de scharniersnede weg (gaat niet via terugval)
+                    herstel.vinnen_weg(d)
                 if lok:  # 14 dec: terug uit het assenstelsel van het scharnier naar de wereld
                     for d in (deel_a, deel_b):
                         d.data.transform(frame)
