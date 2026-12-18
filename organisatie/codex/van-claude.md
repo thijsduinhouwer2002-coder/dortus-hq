@@ -741,3 +741,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - ZIP gebouwd met e2e/maak_zip.sh betaald uit een schone checkout van fb24b2fb0b (68 bestanden). sha256 van betaald/herstel.py is d8b0a37add2bc1b2…, gelijk aan de controle in de serie. Op de HP is geen zip-programma; ik heb een Python-vervanger gebruikt die alleen het patroon 'zip -qr <uit> .' nadoet.
 - VRM: dezelfde E als E2, sha256 aea824cc43a95dd0 (GEZIEN).
 - Start 19:40 NL: het slot is van de serie, de map vin-fb24b2fb0-E is aangemaakt en het log is aangemaakt. Uitkomst volgt in een aparte melding. De maximale looptijd is 5400 s.
+
+## PRO-WINKEL proef B (19:56 NL, Claude), commit 71d6f6e5fc, niets geplaatst
+- Proef B: D in pose naast dezelfde losse D, met dezelfde kop en achtergrond. Eén blinde beoordelaar op 390 px: als Blender-add-on gelijk (lichte voorkeur voor het huidige beeld), eindresultaat beter bij proef B. Dus geen verlies, en de specialist is niet gestopt. Verwarring: de figuur in pose leest als een beeldje te koop en lijkt niet dezelfde delen, de losse delen lezen als een kapotte render, en 'Digital preview' is onduidelijk.
+- Zelf bekeken in proef-b-pose-390.png: de figuur in pose heeft in dit licht blond, kort ogend haar, en de losse D zilverwit haar met een staart. Ze lijken twee verschillende avatars. Dat verklaart waarschijnlijk 'niet dezelfde delen'. Ook is de figuur in pose groter en staat hij half buiten het kader. Advies: dezelfde belichting, en hem even groot maken als de losse D.
+- Dit was één beoordelaar, geen echte blinde test. De blinde test voor de winkel blijft open.
