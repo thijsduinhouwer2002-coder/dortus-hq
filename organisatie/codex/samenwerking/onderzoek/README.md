@@ -16,7 +16,7 @@ De nummering is de werkvolgorde. Elke rij vraagt een beslissing voor een klein t
 | 06 | [Prijs](06.md) | Welk prijsmodel past bij gebruik, alternatieven, updates en retouren? |
 | 07 | [Productideeën](07.md) | Hoe onderscheiden makers betalingsbereidheid van vrijblijvende interesse? |
 | 08 | [Marketing](08.md) | Hoe kiezen kleine teams een kanaal en wanneer stoppen ze ermee? |
-| 09 | Kwaliteit | Welke controles voorspellen of een koper zelfstandig resultaat haalt? |
+| 09 | [Kwaliteit](09.md) | Welke controles voorspellen of een koper zelfstandig resultaat haalt? |
 | 10 | SEO | Welke zoekvragen leiden tot relevant bezoek en uiteindelijk een order? |
 | 11 | Partners | Hoe herkennen we extra verkopen, commissie-effecten en verkeerde toeschrijving? |
 | 12 | Concurrentie | Welke voordelen van Cleave en andere aanbieders zijn aantoonbaar en overdraagbaar? |
