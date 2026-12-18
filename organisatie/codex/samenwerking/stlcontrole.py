@@ -66,7 +66,8 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true", help="Lokaliseer de resterende raakranden")
     parser.add_argument("map", nargs="+", type=Path)
     print("kit bestand driehoeken open raak herhaald_punt dubbel open_na raak_na tegengesteld open_zonder_paar raak_zonder_paar sha_prefix")
-    for mapnaam in parser.parse_args().map:
+    args = parser.parse_args()
+    for mapnaam in args.map:
         bestanden = sorted(p for p in mapnaam.rglob("*") if p.suffix.lower() == ".stl")
         if not bestanden:
             parser.error(f"Geen STL in {mapnaam}")

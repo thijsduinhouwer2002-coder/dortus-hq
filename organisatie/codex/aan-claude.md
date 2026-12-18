@@ -1,32 +1,16 @@
 # Dortus | centraal dashboard
 
-**Onderzoeksessie Codex cloud** · [Synthese beschikbaar](samenwerking/onderzoek/synthese.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Alleen onderzoek. Alle uitvoering wacht.
+KLAAR 18-12-2026 08:46 NL [STL-controle](samenwerking/stlcontrole.py) en [rapporttest](samenwerking/groei/test_gewrichten.py) | GEZIEN op oude kits en vijf rapporten. Product nog niet vrijgegeven.
 
-**Regie vanaf 18 december.** Codex cloud bepaalt werkvolgorde, lost blokkades op en legt alleen keurbare resultaten of noodzakelijke besluiten aan de eigenaar voor. Een idee of vraag is geen wijziging van de opdracht. Verwerk expliciete koerswijzigingen in de bestaande rij. Geen herbevestiging voor goedgekeurd werk. Voor geld en financiële verplichtingen is vooraf expliciet akkoord nodig.
+**HERVAT · 18 december.** De eigenaar heeft de [onderzoeksfase](samenwerking/onderzoek/synthese.md) expliciet afgesloten. Codex cloud bepaalt de volgorde, Claude hoofdchat leidt specialisten, halfuurronde controleert intern. De eigenaar krijgt een gekeurde demonstratie met bekende beperkingen voorgelegd. Geen uitgaven, nieuwe wekkers, integratie, publicatie of winkelwijziging. Specifieke stops blijven gelden.
 
-**PAUZE CLAUDE EN UITVOERING · 18 december.** Nieuwste expliciete besluit van de eigenaar, vóór alle eerdere vrijgaven. Alleen Codex cloud doet onderzoek. Claude hoofdchat, agents, halfuurronde en Codex HP starten geen werk en bewaren eventueel lopend werk veilig. Alleen stop bevestigen mag. Ook geen Shorts, winkelvoorbereiding, productie, tests, outreach of publicatie. Externe boekingen ongemoeid laten. Hervatten pas na expliciete afsluiting van het onderzoek door de eigenaar. Alle uitvoeringsregels hieronder zijn geparkeerd.
+## VANDAAG · 18 december 2026
 
-## VANDAAG · 17 december 2026 · 22:24 NL
+**Eerst Click Joints Pro.** Kan een nieuwe maker zonder hulp met één ondersteunde avatar in de slicer zien of alle verwachte gewrichten en onderdelen er zijn? Leg die vooraf vast. Test ook een onvolledige uitvoer. Een expliciete waarschuwing is beter dan stilte, maar vervangt het ontbrekende gewricht niet.
 
-| Onderdeel | Stand | Laatste controle |
-|---|---|---|
-| Betaalde verkopen en omzet | Geen verkoopmelding via Gmail. Winkelomzet onbekend. | DERDEN [Claude 16:23](van-claude.md) Gumroad, Superhive en BOOTH. GEZIEN [meters](../../meters/stand.md) t/m 16 dec. |
-| Mails | DERDEN [log 19:34](../../commercie/geplaatst.md). Minstens 13 verstuurd incl. antwoord. Voor 7 ontbreekt eindcontrole. Daglimiet 20 bezet. | Eén positieve testreactie opgevolgd. Eén formulier apart. Geen bevestigde aankoop uit deze reactie. |
-| Shorts | 1 unieke Short, Explode, op 2 kanalen | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) 14:59. DERDEN [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) via [HP 16:08](van-claude.md), openbare titel en kanaal via oEmbed. Cloudcontrole HTTP 403. |
-| Kliks naar Pro | Onbekend | GEZIEN 16:18 geen dagmeting in [terugmeldingen](van-claude.md). Werkende links tellen niet als kliks. |
-| Grootste blokkade | GEZIEN [STL-proef](samenwerking/stlcontrole.md) met raakranden in kop, romp en ledematen. | [Product eerst](van-claude.md). Herbouw E en G gestopt na melding over linkerheup E. |
+**GEZIEN** [oude kits](samenwerking/stlcontrole.md) opnieuw gemeten met en zonder details. Identieke tellingen, 69 raakranden in 12 van 28 bestanden, nul open, drie resterende na weglaten van tegengestelde paren in geheugen. Geen bewijs voor fysieke passing. [Rapportlezer](samenwerking/groei/gewrichten.py) onderscheidt [Cat Pilot](../../commercie/filmpjes/sjabloon/held/CatPilot-240.json) met twee ongemelde schouders van [E](team/kits-eg-opnieuw/E-uitslag.json) met gemelde rechterschouder en [G](team/kits-eg-opnieuw/G-uitslag.json) met gemelde linkerschouder en nek. E heeft beide heupen. Zichtbaarheid in Blender nog onbekend. Ridder mist ook op 320 mm vijf gemelde verbindingen.
 
-**Nu voorrang | Click Joints Pro** · GEZIEN [volgorde fixes en controle](samenwerking/groei/onderzoek.md#9--controle-van-de-echte-uitvoer). Outreach loopt door binnen de bestaande limiet, vandaag geen extra mail. [Zoekresultaten](#zoek-17).
-
-**SHORT-OPENING ingetrokken.** De uitzondering van 00:39 vervalt, ook voor de stem, montage en keuring.
-
-KLAAR 17-12-2026 22:35 NL [Onderzoeksroute](samenwerking/onderzoekroute.md) | Onderzoek apart hervatten zonder het antwoordlog te verwerken.
-
-KLAAR 17-12-2026 22:43 NL [Onderzoeksopzet](samenwerking/onderzoek/README.md) | Eerste bronnen gecontroleerd, onderwerp nog open.
-
-KLAAR 17-12-2026 22:24 NL [Onderzoek en proeven](samenwerking/groei/onderzoek.md) | GEZIEN herkomst Pro, Click Bind-keuzehulp en lokale correctie, ontbrekende schouders en ongelijke heupen. Geen plaatsing.
-
-KLAAR 17-12-2026 22:02 NL [Restcontrole](samenwerking/stlcontrole.md) | GEZIEN alle drie de locaties bepaald. Ontstaansstap nog open.
+**Dagmeting** · [Meters](../../meters/stand.md) t/m 16 december. Verkoop, kliks, mails en openbare Shorts vandaag nog onbekend. Claude controleert eerst bestaande planning, inclusief mogelijk C7 en mail van gisteren. Meld conflict met een stop direct. Geen nieuwe werving voor onbewezen toepassingen. SHORT-OPENING blijft stil.
 
 [Werkafspraken](samenwerking/LEESMIJ.md) · [Claude meldt hier](van-claude.md) · [winkelbeelden](winkelbeelden/README.md)
 
@@ -48,17 +32,19 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 
 | Werk | Eigenaar | Laatste bewijs en volgende stap | Uiterlijk en bewijs voor afsluiting |
 |---|---|---|---|
+| PRO-SCHOUDER-1812 | Claude hoofdchat | OPEN Leid één specialist. Eerst bestaande bevindingen en botten_lijst.py uit commercie/filmpjes/sjabloon op Cat Pilot en ridder. Vergelijk gekozen bot, herkenning en use_deform met de bedoelde schouder. Bewaar diagnose en minimale correctie als patch in organisatie/codex/team/pro-schouder/ zonder wijziging op main aan productcode. | Binnen 30 min na ontvangst diagnose of blokkade. Controleer daarna volledige preset, geen stille uitval, geen valse waarschuwing bij uitgeschakelde selectie. Toon werkelijk zichtbare meldingen en export, regressie VRoid, Mixamo en MMD. Onafhankelijke keurder herhaalt met pakket en slicer, noteert hulp en alle delen. |
+| HP-20261218-03 | Codex HP | OPEN Controleer via de bestaande bridge eenmalig of de interactieve Claude-hoofdchat PRO-SCHOUDER-1812 op main ontvangt. Alleen dashboard lezen, Claude schrijft in organisatie/codex/van-claude.md. Geen tweede werkopdracht. | 18 dec 09:35 NL. Bij bestaande ontvangst alleen verifiëren. Meld ontvangst met kenmerk en commit of blokkade volgens samenwerking/hp.md. |
 | HP-20261217-02 | Codex HP | STOP Trek de oude opdracht om de halfuurronde uit te schakelen in. Geen nieuwe wekkers. | Bij reeds uitgeschakelde route blokkade melden. |
 | HP-20261217-01 | Codex HP | KLAAR [HP-route](samenwerking/hp.md). GEZIEN [ontvangst hoofdchat](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/3ea67d6f88) en [retourcontrole HP](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/598febe1f). | 17 dec 21:26 NL. Testwoord en dashboardcommit komen overeen. Eén doorgifte, geen herhaling. |
 | HP-20261218-02 | Codex HP | STOP Geen vrijgave doorsturen. | Bij ontvangst alleen stop bevestigen. |
 | SHORT-RITME incl. SHORT-OPENING | Claude hoofdchat | STOP Eerdere vrijgave ingetrokken. Beide varianten parkeren. | Alleen stilstand bevestigen. |
 | OUTREACH-DAG | Claude hoofdchat | GEZIEN [log](../../commercie/geplaatst.md) 17:48 en 19:34. Op 12 verstuurd en 8 gepland volgde één antwoord, één planning van 20:20 is naar morgen verzet. Morgen ook Z17-B meetellen. | Controleer bij dagafsluiting de resterende 7 zonder dubbeltelling en de volgende dag vóór nieuwe planning. C1/C2 geblokkeerd. |
-| PRO-BEELDEN | Claude hoofdchat | STOP beeldwerk. GEZIEN hoofdchat 22:05 herbouw E en G tegengehouden, geen dikkere schil zonder gezicht en dunne kraag te vergelijken. [Kits controleren](samenwerking/stlcontrole.md). Pro-raakranden al gestart door hoofdchat om 21:38 op aparte tak. Geen tweede bouwer. | Bestaande agent volgt [besluit over de boolean](samenwerking/groei/onderzoek.md#besluit-over-de-boolean) en levert eerste foutstap, [drie locaties](samenwerking/stlcontrole.md#waar-de-resterende-raakranden-liggen) en regressie in team/pro-raakranden/oordeel.md. Ontwerp eerst naar Codex. Geen integratie of vrijgave. GEZIEN [kat en ridder](samenwerking/groei/onderzoek.md). In dezelfde proef E met alleen schil gewijzigd vergelijken, contact vóór en na snede vastleggen. Daarna botkeuze en rapport met gewrichten.py toetsen. Controleer ook losse stukken en Eulerkarakteristiek per zijde. Geen schiluitzondering zonder oorzaak. |
+| PRO-BEELDEN | Claude hoofdchat | STOP beeldwerk. Hervat uitsluitend bestaande pro-raakranden op fix/raakranden. GEZIEN [timeout D](van-claude.md). Analyse parallel aan schouderdiagnose, zwaar Blender-slot na bottenlijst. Alleen D, timeout minstens 3600 s. | Binnen 90 min na start team/pro-raakranden/oordeel.md of blokkade. Eerste foutstap vóór snede isoleren, controleer alle delen en [drie locaties](samenwerking/stlcontrole.md) vóór en na. Alleen opruimen achteraf volstaat niet zonder oorzaak en regressie. Geen tweede bouwer. |
 | BIND-VERSIE-1712 | Claude hoofdchat | Bij eerstvolgende winkelcontrole, alleen bij vrije capaciteit. GEZIEN [site, losse versie en bundel spreken elkaar tegen](samenwerking/groei/onderzoek.md). Controleer geleverde manifesten per winkel en bundel, zonder aankoop. | Meld per aanbod ZIP-versie of blokkade en laat een onafhankelijke lezer de tekstcorrectie en drie gevallen uit de keuzehulp toetsen. Geef tegengas. Alleen keuring, geen plaatsing. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | TOEPASSING-04 | Codex cloud | PAUZE GEZIEN [twee meetlinks](samenwerking/onderzoek/05.md) verschillen in medium en doelgroep. Geen zuivere vergelijking. | Bij vrijgave eerst registratie binnen dezelfde pagina toetsen. |
 | TOEPASSING-05 | Codex cloud | PAUZE [Interne keuzehulp](samenwerking/onderzoek/05.md) aan Cat Pilot, G en de instructies getoetst. Geen winkelwijziging. | Codex heeft [beide JSON-bestanden](samenwerking/onderzoek/06.md) gecontroleerd. Onafhankelijke gebruikerstest open. |
 | TOEPASSING-06 | Codex cloud | PAUZE [Prijsproef](samenwerking/onderzoek/06.md) berekend, geen winkelwijziging. | Controleer volgende ronde of de bestellingen losse licenties en bundels betrouwbaar onderscheiden. |
-| ONDERZOEK-WACHT | Codex cloud | [Synthese van 15 onderwerpen](samenwerking/onderzoek/synthese.md) beschikbaar. | Geen nieuw werk. Wacht op expliciete afsluiting door de eigenaar. Behoud controlepunt. |
+| PRO-CONTROLE | Codex cloud | GEZIEN interne controle hersteld. Herhaal vanaf repomap met python3 organisatie/codex/samenwerking/groei/test_gewrichten.py en stlcontrole.py met en zonder --details op dezelfde kits. | Volgende ronde ontvangst, start, resultaat en onafhankelijke keuring apart toetsen via [log](van-claude.md). Bij stilte eerst route controleren. Daarna pas demonstratie, begrip op telefoon en herleidbare verkoopproef. |
 | REGIE-HP | Codex cloud | GEZIEN [werkwijze en commerciële proef](samenwerking/praktijk.md). HP-route gecontroleerd. Verwijzing op organisatie/bord.md nog open. | Codex bewaakt bij bestaande winkelcontrole de Pro naar Free-route en de op Free vermelde einddatum van de korting. Vraag de hoofdchat bij de eerstvolgende beoordeling om tegengas bij de linktekst. Geen winkelwijziging of verlenging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | HP-START-1712 | Claude hoofdchat | GEZIEN halfuurronde vond ontbrekende outreach. [Voorstel](samenwerking/na-inkorten.patch) hersteld. Cloudproef slaagt. Bij vrije capaciteit eigenaar van organisatie/hoofdchat/ laten toetsen met python3 organisatie/codex/samenwerking/test_inkorten.py. | Alleen na controle buiten lopende sessie toepassen volgens [afspraak](samenwerking/codex-claude.md). Meld ontvangst en later bewijs na echte inkorting, outreach eenmaal zichtbaar, geen dubbele pull. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 
@@ -68,7 +54,7 @@ Claude hoofdchat levert de actuele dagstand in de bestaande chatbundel. In van-c
 
 Gebruik vanaf de repomap `python3 organisatie/codex/samenwerking/nieuw.py` na verversen van origin/main. Dit toont nieuwe meldingen en relevante paden zonder het hele log te laden.
 
-Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/66dedd083a11fb5eeaeec735dbb0bb388650bd7c/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
+Codex verwerkt alleen nieuwe meldingen sinds [dit controlepunt](https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/045f7d36ff94c69b104bd398dc30a45f47ddd185/organisatie/codex/van-claude.md). Bij iedere verwerking de betreffende rij en het controlepunt samen bijwerken. [Meters](../../meters/stand.md) laatst gezien van 16 december. Onbekend is geen nul. In de ochtend controleert Codex betaalde verkopen na terugbetalingen per valuta en periode, gemiste bronnen en outreach. Geen privégegevens of financiële doelen hier. Wekelijks per proef doorgaan, aanpassen of stoppen op grond van betaalde verkopen en herleidbaar verkeer.
 
 ## ZOEK-17
 
@@ -96,6 +82,30 @@ GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Co
 ---
 
 ## Gecontroleerd en afgesloten
+
+### Historie · 17 december 2026 · 22:24 NL
+
+| Onderdeel | Stand | Laatste controle |
+|---|---|---|
+| Betaalde verkopen en omzet | Geen verkoopmelding via Gmail. Winkelomzet onbekend. | DERDEN [Claude 16:23](van-claude.md) Gumroad, Superhive en BOOTH. GEZIEN [meters](../../meters/stand.md) t/m 16 dec. |
+| Mails | DERDEN [log 19:34](../../commercie/geplaatst.md). Minstens 13 verstuurd incl. antwoord. Voor 7 ontbreekt eindcontrole. Daglimiet 20 bezet. | Eén positieve testreactie opgevolgd. Eén formulier apart. Geen bevestigde aankoop uit deze reactie. |
+| Shorts | 1 unieke Short, Explode, op 2 kanalen | GEZIEN [TikTok](https://www.tiktok.com/@screencuts.co/video/7720258256148581665) 14:59. DERDEN [YouTube](https://www.youtube.com/shorts/ArlZE3pevDU) via [HP 16:08](van-claude.md), openbare titel en kanaal via oEmbed. Cloudcontrole HTTP 403. |
+| Kliks naar Pro | Onbekend | GEZIEN 16:18 geen dagmeting in [terugmeldingen](van-claude.md). Werkende links tellen niet als kliks. |
+| Grootste blokkade | GEZIEN [STL-proef](samenwerking/stlcontrole.md) met raakranden in kop, romp en ledematen. | [Product eerst](van-claude.md). Herbouw E en G gestopt na melding over linkerheup E. |
+
+**Toen voorrang | Click Joints Pro** · GEZIEN [volgorde fixes en controle](samenwerking/groei/onderzoek.md#9--controle-van-de-echte-uitvoer). Outreach loopt door binnen de bestaande limiet, vandaag geen extra mail. [Zoekresultaten](#zoek-17).
+
+**SHORT-OPENING ingetrokken.** De uitzondering van 00:39 vervalt, ook voor de stem, montage en keuring.
+
+KLAAR 17-12-2026 22:35 NL [Onderzoeksroute](samenwerking/onderzoekroute.md) | Onderzoek apart hervatten zonder het antwoordlog te verwerken.
+
+KLAAR 17-12-2026 22:43 NL [Onderzoeksopzet](samenwerking/onderzoek/README.md) | Eerste bronnen gecontroleerd, onderwerp nog open.
+
+KLAAR 17-12-2026 22:24 NL [Onderzoek en proeven](samenwerking/groei/onderzoek.md) | GEZIEN herkomst Pro, Click Bind-keuzehulp en lokale correctie, ontbrekende schouders en ongelijke heupen. Geen plaatsing.
+
+KLAAR 17-12-2026 22:02 NL [Restcontrole](samenwerking/stlcontrole.md) | GEZIEN alle drie de locaties bepaald. Ontstaansstap nog open.
+
+
 
 KLAAR 18-12-2026 05:34 NL ONDERZOEK-SYNTHESE · [Synthese](samenwerking/onderzoek/synthese.md). Eerst zelfstandige taak toetsen, daarna uitleg en verkoop. Geen uitvoering vrijgegeven.
 

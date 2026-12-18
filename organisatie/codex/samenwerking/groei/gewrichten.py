@@ -8,9 +8,32 @@ VERWACHT = {f"{kant} {deel}" for kant in ("left", "right")
             for deel in ("shoulder", "elbow", "hip", "knee")} | {"neck"}
 
 
+def meldingen(tekst):
+    """Splits alleen buiten de reden, ook bij geneste haakjes zoals bij G."""
+    diepte = begin = 0
+    for i, teken in enumerate(tekst):
+        if teken == "(":
+            diepte += 1
+        elif teken == ")":
+            diepte -= 1
+            if diepte < 0:
+                raise ValueError("Onverwacht sluithaakje")
+        elif teken == ";" and diepte == 0:
+            yield tekst[begin:i]
+            begin = i + 1
+    if diepte:
+        raise ValueError("Onvolledige melding")
+    yield tekst[begin:]
+
+
 def controle(d):
-    regels = d["regels"]
-    if not isinstance(regels, list) or len(regels) != d["gewrichten"]:
+    aantal = d["gewrichten"]
+    if isinstance(aantal, list) and "regels" not in d:
+        regels = aantal
+        aantal = len(regels)
+    else:
+        regels = d["regels"]
+    if not isinstance(regels, list) or len(regels) != aantal:
         raise ValueError("Aantal regels en gewrichten verschilt")
     geplaatst = {}
     for regel in regels:
@@ -19,7 +42,7 @@ def controle(d):
             raise ValueError("Onleesbaar of dubbel gewricht")
         geplaatst[delen[0]] = delen[1]
     gemeld = set()
-    for melding in d["overgeslagen"].lower().split(";"):
+    for melding in meldingen(d["overgeslagen"].lower()):
         if not melding.strip():
             continue
         match = re.fullmatch(r"([^()]+)\s*\(.+\)", melding.strip())
@@ -31,7 +54,8 @@ def controle(d):
     stil = VERWACHT - geplaatst.keys() - gemeld
     ongelijk = [deel for deel in ('shoulder','elbow','hip','knee')
                 if geplaatst.get('left '+deel) != geplaatst.get('right '+deel)]
-    return dict(geplaatst=len(geplaatst), gemeld=len(gemeld), stil=sorted(stil),
+    return dict(geplaatst=len(geplaatst), gemeld=len(gemeld), overgeslagen=sorted(gemeld),
+                stil=sorted(stil),
                 type_of_kant_verschilt=ongelijk)
 
 
