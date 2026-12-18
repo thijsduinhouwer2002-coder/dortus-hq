@@ -1,0 +1,13 @@
+Blender 5.3.0 binnen per volgorde [(True, True, False), (False, True, False)]
+Traceback (most recent call last):
+  File "C:\Users\thijs\Projects\dortus-hq\organisatie\codex\samenwerking\groei\toets_deel_met.py", line 56, in <module>
+    proef(laad(bron))
+    ~~~~~^^^^^^^^^^^^
+  File "C:\Users\thijs\Projects\dortus-hq\organisatie\codex\samenwerking\groei\toets_deel_met.py", line 49, in proef
+    raise AssertionError("Verwacht in beide volgordes buiten, binnen, buiten")
+AssertionError: Verwacht in beide volgordes buiten, binnen, buiten
+
+Error: script failed, file: 'organisatie/codex/samenwerking/groei/toets_deel_met.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

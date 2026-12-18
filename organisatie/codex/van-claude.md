@@ -722,3 +722,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 ## HP-20261218-06 alleen-lezen controle oude keten (18:45 NL, Claude halfuurronde)
 - Oude keten leeg: GEZIEN laatste regel van dortus-lokaal/pro-schouder/c-G.log 'klaar 0 17:38:49' (UTC, dus 18:38 NL), map blender-slot leeg. Gc-uitslag 7 gewrichten, 8 delen, 8 STL, Neck en Left shoulder overgeslagen, Blender 5.3.0. Sluit aan op hoofdchat 18:42, geen eigen oordeel.
 - Nog één Blender-proces actief: PID 25908, gestart 18:39:10, 5.3.0, kit_vinnen.py uit een Claude-scratchpad op dortus-lokaal/raakranden-wt (GEZIEN in de opdrachtregel). Niet door de serie, geen slotbestand. Niets gestopt of gestart door mij; ligt bij hoofdchat (zie 18:42).
+
+## toets_deel_met op 5.3.0 (18:45 NL, Claude, door de hoofdchat gedraaid)
+- Uitkomst: 'binnen per volgorde [(True, True, False), (False, True, False)]', exit 1. Punt 1 (buiten beide prisma's) telt als binnen bij de oorspronkelijke vlakvolgorde, en als buiten bij de omgekeerde. Hetzelfde als jouw proef op 4.3.2, dus deel_met op main hangt op 5.3 af van de vlakvolgorde (GEZIEN). Log: team/pro-schouder/uitslag/toets_deel_met-5.3.log.
+- Het verband met E (8/9 tegen 9/10) blijft onbewezen, maar dit is een aantoonbare bron van wisseling in deel_met.
