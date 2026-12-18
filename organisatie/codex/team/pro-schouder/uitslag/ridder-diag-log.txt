@@ -1,0 +1,148 @@
+[studio] meshes ['tongue', 'teeth-top', 'teeth-bottom', 'Shoulder-Plate', 'Shoes', 'Man', 'Helmet', 'Gauntlets', 'eyes-Right', 'eyes-Left', 'cuisse', 'BreastPlate', 'Belt']
+[studio] figuur keek naar +y: 180 graden gedraaid
+[studio] lichaam 20298 punten, {'open_randen': 890, 'stukken': 71}, maat (237.5, 75.6, 240.0)
+[studio] na watertight: 214592 punten, {'open_randen': 0, 'stukken': 1}
+[cj-diag] Left elbow: bot ORG-forearm.L kop (65.07, 1.54, 176.46) staart (90.52, 1.05, 161.21) punt (65.07, 1.54, 176.46) doel Figuur_gesloten
+[cj-diag] Left elbow: plek 1/6 kk=0 kogel=None ok=True melding='Left elbow: hinge, 0–135°.'
+[cj-diag] Left elbow: eind ok=True eerste_kand=None melding='Left elbow: hinge, 0–135°.' vangnet=None geblokkeerd=False
+[cj-diag] Right elbow: bot ORG-forearm.R kop (-65.07, 1.54, 176.46) staart (-90.52, 1.05, 161.21) punt (-65.07, 1.54, 176.46) doel Figuur_gesloten_A
+[cj-diag] Right elbow: plek 1/6 kk=0 kogel=None ok=True melding='Right elbow: hinge, 0–135°.'
+[cj-diag] Right elbow: eind ok=True eerste_kand=None melding='Right elbow: hinge, 0–135°.' vangnet=None geblokkeerd=False
+[cj-diag] Left knee: bot ORG-shin.L kop (51.23, 25.95, -212.26) staart (84.88, 34.1, -542.9) punt (51.23, 25.95, -212.26) doel None
+[cj-diag] Left knee: buiten? deel Figuur_gesloten_B in_kader=False binnen=None streng=None
+[cj-diag] Left knee: buiten? deel Figuur_gesloten_A_A in_kader=False binnen=None streng=None
+[cj-diag] Left knee: buiten? deel Figuur_gesloten_A_B in_kader=False binnen=None streng=None
+[cj-diag] Left knee: op 10% van het bot deel None
+[cj-diag] Left knee: op 20% van het bot deel None
+[cj-diag] Left knee: op 30% van het bot deel None
+[cj-diag] Right knee: bot ORG-shin.R kop (-51.18, 19.2, -212.46) staart (-84.85, 33.98, -542.53) punt (-51.18, 19.2, -212.46) doel None
+[cj-diag] Right knee: buiten? deel Figuur_gesloten_B in_kader=False binnen=None streng=None
+[cj-diag] Right knee: buiten? deel Figuur_gesloten_A_A in_kader=False binnen=None streng=None
+[cj-diag] Right knee: buiten? deel Figuur_gesloten_A_B in_kader=False binnen=None streng=None
+[cj-diag] Right knee: op 10% van het bot deel None
+[cj-diag] Right knee: op 20% van het bot deel None
+[cj-diag] Right knee: op 30% van het bot deel None
+[cj-diag] Neck: bot DEF-spine.004 kop (-0.0, 152.6, 4509.17) staart (-0.0, 11579.93, 27167.5) punt (-0.0, 152.6, 4509.17) doel None
+[cj-diag] Neck: buiten? deel Figuur_gesloten_B in_kader=False binnen=None streng=None
+[cj-diag] Neck: buiten? deel Figuur_gesloten_A_A in_kader=False binnen=None streng=None
+[cj-diag] Neck: buiten? deel Figuur_gesloten_A_B in_kader=False binnen=None streng=None
+[cj-diag] Neck: op 10% van het bot deel None
+[cj-diag] Neck: op 20% van het bot deel None
+[cj-diag] Neck: op 30% van het bot deel None
+[cj-diag] Left shoulder: bot ORG-upper_arm.L kop (33.31, 0.85, 195.37) staart (65.07, 1.54, 176.46) punt (33.31, 0.85, 195.37) doel Figuur_gesloten_A_A
+[cj-diag] Left shoulder: plek 1/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 2/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Left shoulder: plek 3/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Left shoulder: plek 4/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Left shoulder: plek 5/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Left shoulder: plek 6/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Left shoulder: plek 7/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Left shoulder: plek 8/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Left shoulder: plek 9/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Left shoulder: plek 10/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-rig] Left shoulder: smaller ball 3.5 mm
+[cj-diag] Left shoulder: plek 1/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 2/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 3/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 4/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 5/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 6/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 7/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 8/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 9/10 kk=0 kogel=3.5 ok=True melding='Left shoulder: ball, ±20°.'
+cj-maat Left shoulder: kogel 3.50 mm, breedte 22.23 mm, verhouding 0.16, auto , passing groen, wand 2.00 mm, stand 20, nek 2.56 mm, pogingen 30/0.98:g2.00/n2.01 30/0.85:g2.00/n1.33 25/0.98:g2.00/n2.30 25/0.85:g2.00/n1.65 20/0.98:g2.00/n2.56 20/0.85:g2.00/n1.96 k25/0.98:g2.00/n2.30 k20/0.98:g2.00/n2.56 nek-eerst:30/0.98:g2.00/n2.01 nek-eerst:30/0.94:g2.00/n1.79 nek-eerst:30/0.90:g2.00/n1.57 nek-eerst:30/0.85:g2.00/n1.33 nek-eerst:25/0.98:g2.00/n2.30 nek-eerst:25/0.94:g2.00/n2.08 nek-eerst:25/0.90:g2.00/n1.88 nek-eerst:25/0.85:g2.00/n1.65 nek-eerst:20/0.98:g2.00/n2.56 nek-eerst:20/0.94:g2.00/n2.37 nek-eerst:20/0.90:g2.00/n2.18 nek-eerst:20/0.85:g2.00/n1.96, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Left shoulder: plek 9 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Left shoulder: plek 10/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-rig] Left shoulder: smaller ball 3.0 mm
+[cj-diag] Left shoulder: plek 1/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 2/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 3/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 4/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 5/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 6/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 7/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 8/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: plek 9/10 kk=0 kogel=3.0 ok=True melding='Left shoulder: ball, ±20°.'
+cj-maat Left shoulder: kogel 3.00 mm, breedte 22.23 mm, verhouding 0.13, auto , passing groen, wand 2.00 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g2.00/n1.67 30/0.85:g2.00/n1.09 25/0.98:g2.00/n1.92 25/0.85:g2.00/n1.38 20/0.98:g2.00/n2.16 20/0.85:g2.00/n1.65 k25/0.98:g2.00/n1.92 k20/0.98:g2.00/n2.16 nek-eerst:30/0.98:g2.00/n1.67 nek-eerst:30/0.94:g2.00/n1.48 nek-eerst:30/0.90:g2.00/n1.30 nek-eerst:30/0.85:g2.00/n1.09 nek-eerst:25/0.98:g2.00/n1.92 nek-eerst:25/0.94:g2.00/n1.74 nek-eerst:25/0.90:g2.00/n1.57 nek-eerst:25/0.85:g2.00/n1.38 nek-eerst:20/0.98:g2.00/n2.16 nek-eerst:20/0.94:g2.00/n1.99 nek-eerst:20/0.90:g2.00/n1.84 nek-eerst:20/0.85:g2.00/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Left shoulder: plek 9 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Left shoulder: plek 10/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Left shoulder: eind ok=False eerste_kand='too close to another joint, keep 26 mm apart' melding='too close to another joint, keep 26 mm apart' vangnet=None geblokkeerd=False
+[cj-diag] Right shoulder: bot ORG-upper_arm.R kop (-33.31, 0.85, 195.37) staart (-65.07, 1.54, 176.46) punt (-33.31, 0.85, 195.37) doel Figuur_gesloten_A_A
+[cj-diag] Right shoulder: plek 1/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 2/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Right shoulder: plek 3/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Right shoulder: plek 4/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Right shoulder: plek 5/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 27 mm apart'
+[cj-diag] Right shoulder: plek 6/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Right shoulder: plek 7/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Right shoulder: plek 8/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Right shoulder: plek 9/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 28 mm apart'
+[cj-diag] Right shoulder: plek 10/10 kk=0 kogel=None ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-rig] Right shoulder: smaller ball 3.5 mm
+[cj-diag] Right shoulder: plek 1/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 2/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 3/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 4/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 5/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 6/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 7/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 8/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 9/10 kk=0 kogel=3.5 ok=True melding='Right shoulder: ball, ±20°.'
+cj-maat Right shoulder: kogel 3.50 mm, breedte 22.23 mm, verhouding 0.16, auto , passing groen, wand 2.00 mm, stand 20, nek 2.56 mm, pogingen 30/0.98:g2.00/n2.01 30/0.85:g2.00/n1.33 25/0.98:g2.00/n2.30 25/0.85:g2.00/n1.65 20/0.98:g2.00/n2.56 20/0.85:g2.00/n1.96 k25/0.98:g2.00/n2.30 k20/0.98:g2.00/n2.56 nek-eerst:30/0.98:g2.00/n2.01 nek-eerst:30/0.94:g2.00/n1.79 nek-eerst:30/0.90:g2.00/n1.57 nek-eerst:30/0.85:g2.00/n1.33 nek-eerst:25/0.98:g2.00/n2.30 nek-eerst:25/0.94:g2.00/n2.08 nek-eerst:25/0.90:g2.00/n1.88 nek-eerst:25/0.85:g2.00/n1.65 nek-eerst:20/0.98:g2.00/n2.56 nek-eerst:20/0.94:g2.00/n2.37 nek-eerst:20/0.90:g2.00/n2.18 nek-eerst:20/0.85:g2.00/n1.96, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right shoulder: plek 9 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right shoulder: plek 10/10 kk=0 kogel=3.5 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-rig] Right shoulder: smaller ball 3.0 mm
+[cj-diag] Right shoulder: plek 1/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 2/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 3/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 4/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 5/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 6/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 7/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 8/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: plek 9/10 kk=0 kogel=3.0 ok=True melding='Right shoulder: ball, ±20°.'
+cj-maat Right shoulder: kogel 3.00 mm, breedte 22.23 mm, verhouding 0.13, auto , passing groen, wand 2.00 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g2.00/n1.67 30/0.85:g2.00/n1.09 25/0.98:g2.00/n1.92 25/0.85:g2.00/n1.38 20/0.98:g2.00/n2.16 20/0.85:g2.00/n1.65 k25/0.98:g2.00/n1.92 k20/0.98:g2.00/n2.16 nek-eerst:30/0.98:g2.00/n1.67 nek-eerst:30/0.94:g2.00/n1.48 nek-eerst:30/0.90:g2.00/n1.30 nek-eerst:30/0.85:g2.00/n1.09 nek-eerst:25/0.98:g2.00/n1.92 nek-eerst:25/0.94:g2.00/n1.74 nek-eerst:25/0.90:g2.00/n1.57 nek-eerst:25/0.85:g2.00/n1.38 nek-eerst:20/0.98:g2.00/n2.16 nek-eerst:20/0.94:g2.00/n1.99 nek-eerst:20/0.90:g2.00/n1.84 nek-eerst:20/0.85:g2.00/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right shoulder: plek 9 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right shoulder: plek 10/10 kk=0 kogel=3.0 ok=False melding='too close to another joint, keep 26 mm apart'
+[cj-diag] Right shoulder: eind ok=False eerste_kand='too close to another joint, keep 26 mm apart' melding='too close to another joint, keep 26 mm apart' vangnet=None geblokkeerd=False
+[cj-diag] Left hip: bot ORG-thigh.L kop (17.37, -4.22, 126.82) staart (51.23, 25.95, -212.26) punt (17.37, -4.22, 126.82) doel Figuur_gesloten_A_A
+[cj-diag] Left hip: plek 1/10 kk=0 kogel=None ok=True melding='Left hip: ball, ±30°.'
+cj-maat Left hip: kogel 8.50 mm, breedte 15.59 mm, verhouding 0.55, auto goed, passing groen, wand 2.00 mm, stand 30, nek 5.59 mm, pogingen 30/0.98:g2.00/n5.59, geplaatst
+[cj-diag] Left hip: eind ok=True eerste_kand=None melding='Left hip: ball, ±30°.' vangnet=None geblokkeerd=False
+[cj-diag] Right hip: bot ORG-thigh.R kop (-17.37, -4.22, 126.82) staart (-51.18, 19.2, -212.46) punt (-17.37, -4.22, 126.82) doel Figuur_gesloten_A_A_A
+[cj-diag] Right hip: plek 1/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±30°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 13.26 mm, verhouding 0.38, auto goed, passing groen, wand 1.68 mm, stand 30, nek 3.07 mm, pogingen 30/0.98:g1.68/n3.07, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 1 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 2/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±30°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 13.45 mm, verhouding 0.37, auto goed, passing groen, wand 1.72 mm, stand 30, nek 3.07 mm, pogingen 30/0.98:g1.72/n3.07, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 2 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 3/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±25°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 13.66 mm, verhouding 0.37, auto goed, passing groen, wand 1.74 mm, stand 25, nek 3.45 mm, pogingen 30/0.98:g1.74/n3.07 k25/0.98:g1.74/n3.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 3 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 4/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±25°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 13.98 mm, verhouding 0.36, auto goed, passing groen, wand 1.76 mm, stand 25, nek 3.45 mm, pogingen 30/0.98:g1.76/n3.07 k25/0.98:g1.76/n3.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 4 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 5/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±25°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 14.32 mm, verhouding 0.35, auto goed, passing groen, wand 1.79 mm, stand 25, nek 3.45 mm, pogingen 30/0.98:g1.79/n3.07 k25/0.98:g1.79/n3.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 5 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 6/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±25°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 14.66 mm, verhouding 0.34, auto goed, passing groen, wand 1.79 mm, stand 25, nek 3.45 mm, pogingen 30/0.98:g1.79/n3.07 k25/0.98:g1.79/n3.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 6 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 7/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±25°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 14.97 mm, verhouding 0.33, auto goed, passing groen, wand 1.79 mm, stand 25, nek 3.45 mm, pogingen 30/0.98:g1.79/n3.07 k25/0.98:g1.79/n3.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 7 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 8/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±20°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 15.31 mm, verhouding 0.33, auto goed, passing groen, wand 1.80 mm, stand 20, nek 3.79 mm, pogingen 30/0.98:g1.80/n3.07 k25/0.98:g1.80/n3.45 k20/0.98:g1.80/n3.79, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 8 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 9/9 kk=0 kogel=None ok=True melding='Right hip: ball, ±30°.'
+cj-maat Right hip: kogel 5.00 mm, breedte 13.15 mm, verhouding 0.38, auto goed, passing groen, wand 1.65 mm, stand 30, nek 3.07 mm, pogingen 30/0.98:g1.65/n3.07, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: plek 9 teruggedraaid: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-diag] Right hip: eind ok=False eerste_kand=None melding='only a tiny ball fits here (the bone sits near the skin), place it by hand' vangnet='only a tiny ball fits here (the bone sits near the skin), place it by hand' geblokkeerd=False
+Warning: 4 joints. 31 loose bits thinner than the voxel left out (thin hair strands, a skirt or frill; to keep them, give them thickness or use a smaller Voxel when you click Make watertight). Skipped: Left knee (joint outside the mesh); Right knee (joint outside the mesh); Neck (joint outside the mesh); Left shoulder (too close to another joint, keep 26 mm apart); Right shoulder (too close to another joint, keep 26 mm apart)
+[studio] FIGUUR Knight0: uitslag={'FINISHED'} gewrichten=4
+[studio]   Left elbow · Hinge · 0–135° · preset
+[studio]   Right elbow · Hinge · 0–135° · preset
+[studio]   Left hip · Ball · ±30° · preset
+[studio]   Right hip · Hinge · 0–60° · preset
+[studio] OVERGESLAGEN: Left knee (joint outside the mesh); Right knee (joint outside the mesh); Neck (joint outside the mesh); Left shoulder (too close to another joint, keep 26 mm apart); Right shoulder (too close to another joint, keep 26 mm apart)
+[studio] DELEN: 5 ['Figuur left forearm', 'Figuur right forearm', 'Figuur left thigh', 'Figuur body', 'Figuur right thigh'] stukken [1, 1, 1, 1, 1]

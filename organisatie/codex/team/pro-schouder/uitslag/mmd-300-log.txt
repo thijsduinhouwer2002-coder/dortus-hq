@@ -1,0 +1,20 @@
+[cj-mens] MESH: 13380 punten, open randen 0, stukken 1
+[cj-mens] RIG: 20 botten, knie L (28.5, 14.0, 80.5), elleboog L (56.4, 17.4, 210.0)
+cj-maat Neck: kogel 9.50 mm, breedte 16.98 mm, verhouding 0.56, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.21/n6.31 30/0.85:g1.62/n4.17 30/0.94:g1.55/n5.56 k30/0.98:o1.21/n6.31, geplaatst
+cj-maat Left shoulder: kogel 6.50 mm, breedte 13.64 mm, verhouding 0.48, auto goed, passing groen, wand 1.71 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.71/n4.14 k25/0.98:g1.71/n4.61 k20/0.98:g1.71/n5.04, geplaatst
+cj-maat Right shoulder: kogel 6.50 mm, breedte 13.64 mm, verhouding 0.48, auto goed, passing groen, wand 1.63 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.63/n4.14 k25/0.98:g1.63/n4.61 k20/0.98:g1.63/n5.04, geplaatst
+cj-maat Left hip: kogel 17.00 mm, breedte 28.56 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, geplaatst
+cj-maat Right hip: kogel 17.00 mm, breedte 28.56 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, geplaatst
+[cj-mens] FIGUUR: uitslag={'FINISHED'} gewrichten=9
+[cj-mens]   Left elbow · Hinge · 0–140° · from rig
+[cj-mens]   Right elbow · Hinge · 0–140° · mirror
+[cj-mens]   Left knee · Hinge · 0–120° · from rig
+[cj-mens]   Right knee · Hinge · 0–120° · mirror
+[cj-mens]   Neck · Ball · ±30° · preset
+[cj-mens]   Left shoulder · Ball · ±20° · preset
+[cj-mens]   Right shoulder · Ball · ±20° · preset
+[cj-mens]   Left hip · Ball · ±20° · preset
+[cj-mens]   Right hip · Ball · ±20° · preset
+[cj-mens] OVERGESLAGEN: None
+[cj-mens] DELEN: 10, open [], stukken [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[cj-mens] KLAAR

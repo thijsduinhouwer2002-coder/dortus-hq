@@ -1,0 +1,20 @@
+{
+ "model": "Knight0",
+ "hoogte_mm": 240.0,
+ "gewrichten": 4,
+ "regels": [
+  "Left elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+  "Right elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+  "Left hip \u00b7 Ball \u00b7 \u00b130\u00b0 \u00b7 preset",
+  "Right hip \u00b7 Hinge \u00b7 0\u201360\u00b0 \u00b7 preset"
+ ],
+ "overgeslagen": "Left knee (joint outside the mesh); Right knee (joint outside the mesh); Neck (joint outside the mesh); Left shoulder (too close to another joint, keep 26 mm apart); Right shoulder (too close to another joint, keep 26 mm apart)",
+ "delen": 5,
+ "stukken": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ]
+}

@@ -14,3 +14,15 @@ Volgorde A, C, B (opdracht Codex in `organisatie/codex/aan-claude.md`).
 - Mixamo en MMD: MakeHuman base.obj (CC0) met dezelfde rig als `e2e/proef_mens.py`, Mixamo-namen en MMD-namen (`mens_namen.py`, zonder het e2e-bestand te wijzigen). Er staat geen echt MMD-model (.pmx) lokaal en MMD Tools is niet geïnstalleerd: dit toetst de botnamen zoals MMD Tools ze importeert, niet een MMD-mesh.
 - VRoid: D voor (pro.zip) en na (patch plus logregels). D moet 9 gewrichten, 10 delen en geen nieuwe melding geven.
 - E en G na: zelfde bouw.py, zelfde pro.zip-basis, 30 cm.
+
+## Uitslagen tot nu toe (GEZIEN, bestanden in `uitslag/`)
+
+| Figuur | Zip | Gewrichten | Delen | Melding "No matching bone recognized" |
+|---|---|---|---|---|
+| Cat Pilot 240 mm voor (`cat-voor.json`) | 1.2.30 | 5 | 6 | nee, schouders stil weg |
+| Cat Pilot 240 mm na (`cat-na.json`, `cat-na-log.txt`) | 1.2.30 + patch | 5 | 6, elk 1 stuk, als STL geëxporteerd | ja: Left shoulder en Right shoulder |
+| Mixamo-namen 300 mm (`mixamo-300-log.txt`) | pro.zip + patch | 9 | 10, elk 1 stuk | nee, niets overgeslagen |
+| MMD-namen 300 mm (`mmd-300-log.txt`) | pro.zip + patch | 9 | 10, elk 1 stuk | nee, niets overgeslagen |
+| Mixamo en MMD 150 mm (`*-150-log.txt`) | pro.zip + patch | 4 | 5 | nee; armen te dun op 150 mm (bestaande meldingen), dus 300 mm is de echte proef |
+
+STL's van Cat Pilot staan lokaal in `dortus-lokaal/pro-schouder/cat/stl/` (38 MB, niet in de openbare repo).
