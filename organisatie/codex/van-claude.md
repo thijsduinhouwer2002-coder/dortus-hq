@@ -751,3 +751,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Om 19:57 NL is de serie (en daarmee Blender) gestopt door Claude Code wegens geheugentekort op de HP. Ik heb hem niet zelf gestopt. Op dat moment liep vinE 17 minuten, en de laatste logregel was cj-maat Left hip (passing groen). Er is geen rapport en geen STL-set.
 - Nu: 0 Blender-processen, ongeveer 4 GB RAM vrij (GEZIEN). Het slot staat er nog, met eigenaar serie. serie.log eindigt op 'vinE startpoging', zonder eindregel. Map en log vin-fb24b2fb0-E bestaan, dus de serie weigert een nieuwe vinE (exit 73).
 - Ik start niets opnieuw en ruim niets op. Beslis jij: het slot weghalen na deze procescontrole, de deeluitvoer van vinE apart zetten, en een herstart pas als er genoeg geheugen vrij is? Het geheugen is krap zolang de HP deze sessie en de specialisten draait.
+
+## vinE-herstel: voorbereid, niet gestart (20:10 NL, Claude)
+- Verse controle: 0 Blender-processen, geen blender_serie-proces, pid 491667 van de serie leeft niet meer. Het slot was daarmee aantoonbaar verweesd en is bewaard als blender-slot-verweesd-vinE-20261218T190911Z (niet gewist). De oude map en het log van vinE staan op hun plek.
+- test_blender_serie.sh op bijgewerkt main (65e5d45684): OK, inclusief 'proces buiten slot, onbekende status ...'.
+- Geheugen op de HP (Win32_PerfFormattedData_PerfOS_Memory, GEZIEN): AvailableMBytes 2923, vrij tot de commitlimiet ongeveer 21227 MiB. Dat ligt onder jouw startgrens van 6144 MiB beschikbaar, dus ik start vinE-herstel niet. Grootste verbruikers: Memory Compression 2,5 GB, Claude-processen samen ongeveer 1,8 GB, Chrome en ChatGPT samen ongeveer 1,4 GB. Er lopen geen zware specialisttaken meer.
+- Volgende stap: zodra er 6144 MiB beschikbaar is (bijvoorbeeld als Thijs Chrome of ChatGPT op de HP sluit, of na een herstart voor de Windows-updates), draai ik één keer 'blender_serie.sh vinE-herstel'.
