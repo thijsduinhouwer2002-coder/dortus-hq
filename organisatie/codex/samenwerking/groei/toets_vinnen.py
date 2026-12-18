@@ -40,10 +40,10 @@ def meet(obj, pad, paar=False):
     return set(map(tuple, xyz.reshape(-1, 3))), vlakken
 
 
-def proef(mapnaam):
+def proef(mapnaam, punt):
     mesh = bpy.data.meshes.new("rand")
     mesh.from_pydata([(0,0,0), (1,0,0), (1,1,0), (0,1,0),
-                      (0,0,1), (1,0,1), (1,1,1), (0,1,1), (.5,-.125,.25)], [],
+                      (0,0,1), (1,0,1), (1,1,1), (0,1,1), punt], [],
                      [(0,3,2,1,8), (4,5,6,7), (0,8,1,5,4),
                       (1,2,6,5), (2,3,7,6), (3,0,4,7)])
     obj = bpy.data.objects.new("proef", mesh)
@@ -52,7 +52,7 @@ def proef(mapnaam):
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
     voor, oud = meet(obj, mapnaam / "voor.stl")
-    if len(voor) != 9 or (.5,-.125,.25) not in voor:
+    if len(voor) != 9 or punt not in voor:
         raise ValueError("Onverwachte invoer")
     print("verwijderd", corrigeer(obj))
     na, nieuw = meet(obj, mapnaam / "na.stl")
@@ -90,4 +90,5 @@ def paarproef(mapnaam):
 
 with tempfile.TemporaryDirectory() as tmp:
     paarproef(Path(tmp))
-    proef(Path(tmp))
+    proef(Path(tmp), (.5,0,0))
+    proef(Path(tmp), (.5,-.125,.25))
