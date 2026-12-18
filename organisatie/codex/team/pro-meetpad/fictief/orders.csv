@@ -1,0 +1,23 @@
+order_id,tijd,product,bedrag_cent,munt,utm_source,utm_medium,utm_campaign,utm_content,kortingscode,terug,geval
+o01,2026-12-18T10:10:00Z,pro,1900,USD,dortus-vroid-figure,landing,menu,,,nee,vier plekken menu
+o02,2026-12-18T10:11:00Z,pro,1900,USD,dortus-vroid-figure,landing,hero,,,nee,vier plekken hero
+o03,2026-12-18T10:12:00Z,pro,1900,USD,dortus-vroid-figure,landing,ways-pro,,,nee,ways naar ways-pro
+o04,2026-12-18T10:13:00Z,pro,1900,USD,dortus-vroid-figure,landing,onder,,,nee,vier plekken onder
+o05,2026-12-18T10:14:00Z,pro,1900,USD,fictief-post,social,kerst,dortus-vroid-figure-landing-ways-pro,,nee,doorgegeven bron ways via utm_content
+o06,2026-12-18T10:15:00Z,pro,1900,USD,dortus-click-joints,landing,hero,,,nee,zelfde knopnaam andere pagina
+o07,2026-12-18T10:16:00Z,pro,1900,USD,dortus-vroid-figure,landing,hero,,,nee,dubbele order (eerste)
+o07,2026-12-18T10:16:00Z,pro,1900,USD,dortus-vroid-figure,landing,hero,,,nee,dubbele order (zelfde id nog eens)
+o08,2026-12-18T10:17:00Z,pro,0,USD,dortus-vroid-figure,landing,onder,,FICTIEFGRATIS,nee,gratis code
+o09,2026-12-18T10:18:00Z,pro,1900,USD,dortus-vroid-figure,landing,menu,,,ja,refund
+o10,2026-12-18T10:19:00Z,pro,1900,USD,,,,,,nee,ontbrekende bron
+o11,2026-12-18T10:20:00Z,pro,1900,USD,dortus-vroid-figure,landing,ways,,,nee,campagne ways zonder -pro
+o12,2026-12-18T10:21:00Z,studio,4900,USD,dortus-vroid-figure,landing,hero,,,nee,studio telt niet als Pro
+o13,2026-12-18T10:22:00Z,pro,1900,USD,fictief-post,social,kerst,,,nee,externe bron zonder utm_content
+o14,2026-12-18T10:23:00Z,pro,1900,USD,dortus-vroid-figure,,,,,nee,bron zonder campagne
+o15,2026-12-18T10:24:00Z,pro,1900,USD,dortus-vroid-figure,landing,hero,,,,refundstatus ontbreekt
+o16,2026-12-18T10:25:00Z,pro,1900,USD,dortus-vroid-figure,landing,hero,dortus-vroid-figure-landing-menu,,nee,meegebrachte VRoid-bron (gedeelde link) en klik op menu
+o17,2026-12-18T10:26:00Z,pro,,USD,dortus-vroid-figure,landing,onder,,,nee,bedrag ontbreekt
+o18,2026-12-18T10:27:00Z,pro,950,USD,fictief-forum,forum,draad,dortus-vroid-figure-landing-onder,FICTIEFHALF,nee,gedeeltelijke korting
+o19,2026-12-18T10:28:00Z,pro,1900,USD,Dortus-VRoid-Figure,Landing,Hero,,,nee,hoofdletters
+o20,2026-12-18T10:29:00Z,pro,1900,USD,fictief-mail,email,kerst,fictief-blok-2,,nee,vreemde utm_content
+o21,2026-12-18T10:30:00Z,pro,1900,USD,fictief-post,social,kerst,dortus-click-joints-landing-hero,,nee,utm_content van andere eigen pagina

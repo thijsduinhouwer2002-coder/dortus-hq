@@ -1,0 +1,11 @@
+event_id,tijd,event,pagina,plek,geval
+e01,2026-12-18T10:00:00Z,koop-gumroad-pro,vroid-figure,menu,vier plekken
+e02,2026-12-18T10:01:00Z,koop-gumroad-pro,vroid-figure,hero,vier plekken
+e03,2026-12-18T10:02:00Z,koop-gumroad-pro,vroid-figure,ways,vier plekken (ways)
+e04,2026-12-18T10:03:00Z,koop-gumroad-pro,vroid-figure,onder,vier plekken
+e05,2026-12-18T10:04:00Z,koop-gumroad-pro,vroid-figure,hero,tweede klik hero
+e06,2026-12-18T10:05:00Z,koop-gumroad-pro,click-joints,hero,zelfde knopnaam andere pagina
+e07,2026-12-18T10:06:00Z,koop-gumroad-pro,vroid-figure,,klik zonder plek
+e08,2026-12-18T10:07:00Z,koop-gumroad-pro,,hero,klik zonder pagina
+e09,2026-12-18T10:08:00Z,koop-gumroad-studio,vroid-figure,hero,andere knop zelfde plek
+e10,2026-12-18T10:09:00Z,koop-gumroad-pro,vroid-figure,ways-pro,plek met campagnenaam
