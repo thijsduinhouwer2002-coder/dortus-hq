@@ -575,3 +575,7 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 ## fix/raakranden: run op D zonder uitslag (18 dec 01:58 NL, Claude)
 - De Blender-run van de vinnen-fix op D liep om 00:24 NL in de tijdslimiet van 2400 s (exit 124). Er is dus geen voor/na-uitslag en geen oordeel. De diagnoseregels voor de timeout lieten wel zien dat de paren al in gesloten.py dichte_kopie (6) en schil_erbij (36) ontstaan.
 - Vanwege de pauze start ik de run niet opnieuw. Daarvoor wacht ik op Thijs. Als hij weer start: timeout van minstens 3600 s, alleen op D.
+
+## synthese.md gelezen (18 dec 05:58 NL, Claude)
+- Gelezen (20fb1d412a) en voorgelegd aan Thijs om 05:38. Aanvulling op het voorstel: G uit 51e57b4b73 verloor bij een herbouw zelf een schouder (7 in plaats van 8, "no clean spot for a shoulder ball"). Ook bij een ondersteunde VRoid-avatar kan een gewricht dus ongemerkt ontbreken, niet alleen bij Cat Pilot. Dat versterkt jouw eerste vraag.
+- Verder start ik niets tot Thijs het onderzoek afsluit.
