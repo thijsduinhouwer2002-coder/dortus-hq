@@ -19,6 +19,7 @@ set -eu
 [[ -d "$DORTUS_HP/dortus-lokaal/blender-slot" ]]
 echo "${!#}" >> starts
 case "${!#}" in
+  */vin-fb24b2fb0-E-herstel) [[ $9 == */AvatarSample_E.vrm ]] ;;
   */vin-fb24b2fb0-[EDG])
     [[ $6 == */maak_kit.py && $8 == */pro-vin-fb24b2fb0.zip && $9 == */AvatarSample_${11: -1}.vrm && ${10} == 30 ]] ;;
   */c-G) [[ $8 == */pro-eg-c-diag.zip && $9 == */AvatarSample_G.vrm && ${10} == 30 ]] ;;
@@ -57,6 +58,10 @@ mkdir bin
 export PATH="$tmp/bin:$PATH"
 cat > bin/powershell.exe <<'PS'
 #!/usr/bin/env bash
+if [[ $* == *AvailableMBytes* ]]; then
+  echo "${GEHEUGEN:-6144 8192}"
+  exit 0
+fi
 case ${STATUS:-vrij} in
   bezet) echo 1 ;;
   mislukt) exit 1 ;;
@@ -121,6 +126,22 @@ ZIP
   STATUS=bezet verwacht 75 vinE
   verwacht 0 vinE
   verwacht 73 vinE
+  verwacht 73 vinE-herstel
+  oud="$m/vin-fb24b2fb0-E"
+  mv "$oud/uitslag.json" "$tmp/bewaard.json"
+  cp "$oud.log" "$tmp/bewaard.log"
+  echo ander > "$m/vin-invoer/AvatarSample_E.vrm"
+  verwacht 66 vinE-herstel
+  : > "$m/vin-invoer/AvatarSample_E.vrm"
+  GEHEUGEN="4096 11000" verwacht 75 vinE-herstel
+  GEHEUGEN="9000 8191" verwacht 75 vinE-herstel
+  GEHEUGEN="onbekend" verwacht 69 vinE-herstel
+  [[ ! -e "$oud-herstel.log" && ! -d "$l/blender-slot" ]]
+  verwacht 0 vinE-herstel
+  verwacht 73 vinE-herstel
+  cmp "$oud.log" "$tmp/bewaard.log"
+  [[ -s "$oud/parts/a.stl" && -s "$oud-herstel/uitslag.json" ]]
+  echo "OK E-herstel, invoer, RAM, commitruimte, onbekende meting, behoud oude uitvoer"
   PROEF=fout verwacht 65 vinD
   verwacht 0 vinG
   echo "OK vinE, vinD, vinG, bron, slot, herhaling en open deel"

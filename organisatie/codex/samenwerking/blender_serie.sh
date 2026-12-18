@@ -5,11 +5,11 @@
 # Reeds uitgevoerd? Laat die stap weg. Start nooit een tweede serie als wachtlus.
 set -eu
 case "$*" in
-  vin[EDG]|Gc|ridderB|"Gc ridderB") ;;
-  *) echo "Gebruik één vinE/vinD/vinG, of Gc, ridderB of Gc ridderB" >&2; exit 64 ;;
+  vinE-herstel|vin[EDG]|Gc|ridderB|"Gc ridderB") ;;
+  *) echo "Gebruik één vinE/vinE-herstel/vinD/vinG, of Gc, ridderB of Gc ridderB" >&2; exit 64 ;;
 esac
 for taak in "$@"; do
-  [[ $taak == vin[EDG] || $taak == Gc || $taak == ridderB ]] || exit 64
+  [[ $taak == vinE-herstel || $taak == vin[EDG] || $taak == Gc || $taak == ridderB ]] || exit 64
 done
 basis=${DORTUS_HP:-${USERPROFILE:?Gebruik Git Bash op de HP}}
 basis=${basis//\\//}
@@ -76,10 +76,18 @@ melding() {
 }
 for taak in "$@"; do
   case "$taak" in
-    vin[EDG])
+    vinE-herstel|vin[EDG])
       # Eén proef per aanroep. Pas verder na inhoudelijke controle.
       letter=${taak#vin}
       naam="vin-fb24b2fb0-$letter"
+      if [[ $taak == vinE-herstel ]]; then
+        letter=E
+        oud="$map/vin-fb24b2fb0-E"
+        if [[ ! -d $oud || ! -f $oud.log || -e $oud/uitslag.json ]]; then
+          melding "Herstel vereist de afgebroken E-proef zonder rapport"
+          exit 73
+        fi
+      fi
       script="producten/blender-gewrichten/levering/maak_kit.py"
       zip="$map/zips/pro-vin-fb24b2fb0.zip"
       model="$map/vin-invoer/AvatarSample_$letter.vrm"
@@ -127,7 +135,34 @@ for pad in sys.argv[1:]:
     print(meting.hexdigest())
 BRON
     ) || exit 66
+    if [[ $taak == vinE-herstel ]]; then
+      vorig=$(grep -F ' vinE sha256 zip vrm script ' "$map/serie.log" | tail -1)
+      if [[ ${vorig##* script } != "${hashes//$'\n'/ }" ]]; then
+        melding "E-herstel geweigerd, andere of onbekende invoer"
+        exit 66
+      fi
+    fi
     melding "$taak sha256 zip vrm script ${hashes//$'\n'/ }"
+  fi
+  if [[ $taak == vin* ]]; then
+    # Voorlopige startmarges na de afgebroken E-proef, geen voorspelling van piekgebruik.
+    if ! vrij=$(powershell.exe -NoProfile -NonInteractive -Command \
+      '$ErrorActionPreference="Stop"; $m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory; if ($null -eq $m.CommittedBytes -or $null -eq $m.CommitLimit) {exit 1}; "{0} {1}" -f $m.AvailableMBytes,[math]::Floor((([double]$m.CommitLimit)-([double]$m.CommittedBytes))/1MB)'); then
+      melding "$taak geweigerd, geheugenmeting mislukt"
+      exit 69
+    fi
+    vrij=${vrij%$'\r'}
+    if [[ ! $vrij =~ ^([0-9]+)[[:space:]]([0-9]+)$ ]]; then
+      melding "$taak geweigerd, geheugenmeting onbekend"
+      exit 69
+    fi
+    ram=${BASH_REMATCH[1]}
+    ruimte=${BASH_REMATCH[2]}
+    melding "$taak MiB beschikbaar RAM=$ram commit=$ruimte"
+    if (( 10#$ram < 6144 || 10#$ruimte < 8192 )); then
+      melding "$taak uitgesteld wegens geheugen"
+      exit 75
+    fi
   fi
   # Een oude keten of handmatige run kan buiten het gedeelde slot draaien.
   # Controleer onder het slot vóór elke stap. Stop nooit andermans proces.
