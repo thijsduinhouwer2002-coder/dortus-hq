@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-vroid-makertest-20261218T114412",
+   "namespace": "dortus",
+   "value": "Stapsgewijze mailtekst moet naar de bestaande gids wijzen en elke meetmaat moet in de vraag zelf staan, anders meet je je mail en niet het product",
+   "tags": [
+    "vroid-makertest"
+   ],
+   "createdAt": 1797594252998,
+   "updatedAt": 1797594252998
+  }
+ ]
+}
