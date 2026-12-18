@@ -59,3 +59,11 @@ Correctie C (`schouder-c.patch`, bovenop `schouder.patch`): strandde een plek va
 `groei/toets_kit.py` op de na-rapporten: D en G "aantallen, typen en uitval conform referentie". E wijkt af (9/10 in plaats van 8/9), zie de verklaring hierboven. Let op: `toets_kit.py` crasht op `"overgeslagen": null` (D en E na, niets overgeslagen) in `gewrichten.py` regel 45. Ik heb het bestand van Codex niet aangepast; voor de toets heb ik null als lege tekst meegegeven in een kopie in mijn kladmap.
 
 VRoid zonder valse waarschuwing: D voor en na gelijk, en geen "No matching bone recognized" bij D, E en G.
+
+## B: riddermelding (GEZIEN, `uitslag/ridder-diag-log.txt`, `ridder-B.json`)
+
+Log per poging (1.2.30 plus logregels, `ridder-diag-log.txt`): bij elke schouder 30 pogingen (10 plekken, met de kogel van Auto, 3,5 mm en 3,0 mm). 28 stranden op "too close to another joint, keep 26 tot 28 mm apart". 2 worden wel gesneden (plek 9 met 3,5 en 3,0 mm), maar teruggedraaid met "only a tiny ball fits here". Op dat moment staan alleen de twee ellebogen (scharnieren); nek en knieën zijn er niet, de heupen komen later. "Too close" komt dus van het scharnier op hetzelfde deel, de elleboog (`afstand.te_dicht_kogel`). De bovenarm is 37 mm (kop 33,3/0,9/195,4 naar elleboog 65,1/1,5/176,5 mm).
+De getoonde reden klopt dus met het log, maar noemt de elleboog niet. Correctie B (`schouder-b.patch`, bovenop A en C): alleen als er nog geen andere kogel staat, wordt het "too close to the elbow: on this 37 mm bone a ball joint needs 26 mm from the elbow, place it by hand or give the elbow a smaller range". In elk ander geval blijft de oude melding. `geen_ruimte` is niet aangeraakt, dus `e2e/toetsen_rig.py` blijft gelden.
+Proef (`ridder-B.json`, 1.2.30 plus A, C en B): dezelfde 4 gewrichten en 5 delen, en de nieuwe zin bij beide schouders.
+
+Knieën en nek van de ridder ("joint outside the mesh"): in het log staat de kop van het kniebot op z = -212 mm en die van het nekbot op z = 4509 mm, bij een figuur van 0 tot 240 mm (GEZIEN). De pose van de Rigify-rig klopt niet meer na het schalen door onze lader (`figuur_laden.py`, `transform_apply` op de rig; GOK over het mechanisme). Dat is de proefopstelling, niet wat een koper krijgt. Geen correctie in Pro.

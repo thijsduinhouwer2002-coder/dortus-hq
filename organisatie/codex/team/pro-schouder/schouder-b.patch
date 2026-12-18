@@ -1,0 +1,34 @@
+diff --git a/producten/blender-gewrichten/click_joints/betaald/rig.py b/producten/blender-gewrichten/click_joints/betaald/rig.py
+--- a/producten/blender-gewrichten/click_joints/betaald/rig.py
++++ b/producten/blender-gewrichten/click_joints/betaald/rig.py
+@@ -588,6 +588,21 @@
+     buur = BUUR.get(kern, "next joint")
+     return (f"no room on this {bot_mm:.0f} mm bone for a ball joint next to the {buur}, "
+             f"place it by hand or give the {buur} a smaller range")
++
++
++def dicht_bij_buur(melding, naam, bot_mm, andere_kogels):
++    """PRO-SCHOUDER B (18 dec, ridder Knight_0): de lijst zei "too close to another joint, keep 26 mm apart" terwijl de
++    koper niet weet welk gewricht. In het log (per poging) strandden 28 van 30 schouderpogingen daarop, op een
++    bovenarm van 37 mm, en toen stond er nog geen andere kogel: dan komt "too close" van het scharnier op hetzelfde
++    deel, de elleboog (afstand.te_dicht_kogel). Alleen in dat geval de buur noemen; anders None (oude melding)."""
++    import re
++    m = re.search(r"too close to another joint, keep (\d+) mm apart", melding or "")
++    kern = naam.split()[-1].lower()
++    if not m or andere_kogels or kern not in BUUR:
++        return None
++    buur = BUUR[kern]
++    return (f"too close to the {buur}: on this {bot_mm:.0f} mm bone a ball joint needs {m.group(1)} mm from the "
++            f"{buur}, place it by hand or give the {buur} a smaller range")
+ 
+ 
+ def kogel_vast(nieuw):
+@@ -1363,6 +1378,8 @@
+                 melding = vangnet  # de echte reden; latere plekken zeggen vaak alleen "nothing was cut"
+             if not ok and soort != "HINGE":
+                 melding = geen_ruimte(melding, naam, lengte / eenheid_per_mm(context.scene)) or melding
++                melding = dicht_bij_buur(melding, naam, lengte / eenheid_per_mm(context.scene),
++                                         kogels_van_figuur(context.scene, fig)) or melding
+             if not ok and not geblokkeerd:
+                 melding = kogel_reden(sleutel, melding)
+             if not ok and geblokkeerd and not melding:
