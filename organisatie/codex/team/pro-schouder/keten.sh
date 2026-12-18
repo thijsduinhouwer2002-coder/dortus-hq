@@ -17,6 +17,9 @@ for stap in "$@"; do
     mmd) CJ_RIG_NAMEN=mmd $SLOT 1500 $B -b --factory-startup --python $HIER/mens_namen.py -- $Z/pro-eg-patch.zip $L/mmd $L/a/mens/base.obj > $L/mmd.log 2>&1 ;;
     E|G) V=$(find $EG/a -name "AvatarSample_$stap.vrm" | head -1)
          $SLOT 2800 $B -b --factory-startup --python $EG/src/ontwerp/voorbeeldfiguur/bron/bouw.py -- $Z/pro-eg-diag.zip "$V" 30 $L/na-$stap > $L/na-$stap.log 2>&1 ;;
+    mixamo300) CJ_HOOGTE=300 $SLOT 1500 $B -b --factory-startup --python $HIER/mens_namen.py -- $Z/pro-eg-patch.zip $L/mixamo300 $L/a/mens/base.obj > $L/mixamo300.log 2>&1 ;;
+    mmd300) CJ_HOOGTE=300 CJ_RIG_NAMEN=mmd $SLOT 1500 $B -b --factory-startup --python $HIER/mens_namen.py -- $Z/pro-eg-patch.zip $L/mmd300 $L/a/mens/base.obj > $L/mmd300.log 2>&1 ;;
+    ridder) CJ_NAAM=Knight0 $SLOT 1500 $B -b --factory-startup --python $HQ/commercie/filmpjes/studio/proef_figuur.py -- $Z/pro-schouder-diag.zip C:/Users/thijs/dortus-lokaal/held/dl/Knight_0.blend 240 "Sword,Shield" $L/ridder > $L/ridder.log 2>&1 ;;
     Dvoor) $SLOT 2800 $B -b --factory-startup --python $EG/src/ontwerp/voorbeeldfiguur/bron/bouw.py -- $EG/pro.zip $L/a/d/AvatarSample_D.vrm 30 $L/voor-D > $L/voor-D.log 2>&1 ;;
     Dna) $SLOT 2800 $B -b --factory-startup --python $EG/src/ontwerp/voorbeeldfiguur/bron/bouw.py -- $Z/pro-eg-diag.zip $L/a/d/AvatarSample_D.vrm 30 $L/na-D > $L/na-D.log 2>&1 ;;
   esac

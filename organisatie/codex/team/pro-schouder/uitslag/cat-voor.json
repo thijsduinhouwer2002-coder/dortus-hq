@@ -1,0 +1,22 @@
+{
+ "model": "CatPilot",
+ "hoogte_mm": 240.0,
+ "gewrichten": 5,
+ "regels": [
+  "Left elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+  "Right elbow \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+  "Left knee \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+  "Right knee \u00b7 Hinge \u00b7 0\u2013135\u00b0 \u00b7 preset",
+  "Neck \u00b7 Ball \u00b7 \u00b125\u00b0 \u00b7 preset"
+ ],
+ "overgeslagen": "Left hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)",
+ "delen": 6,
+ "stukken": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ]
+}

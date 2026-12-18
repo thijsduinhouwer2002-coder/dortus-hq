@@ -1,0 +1,11 @@
+[cj-mens] MESH: 13380 punten, open randen 0, stukken 1
+[cj-mens] RIG: 20 botten, knie L (14.2, 7.0, 40.3), elleboog L (28.2, 8.7, 105.0)
+Warning: 4 joints · 1 rig · 1 mirror · 2 preset. Skipped: Left elbow (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand); Left shoulder (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right shoulder (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-mens] FIGUUR: uitslag={'FINISHED'} gewrichten=4
+[cj-mens]   Left knee · Hinge · 0–120° · from rig
+[cj-mens]   Right knee · Hinge · 0–120° · mirror
+[cj-mens]   Left hip · Ball · ±30° · preset
+[cj-mens]   Right hip · Ball · ±30° · preset
+[cj-mens] OVERGESLAGEN: Left elbow (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand); Left shoulder (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right shoulder (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-mens] DELEN: 5, open [], stukken [1, 1, 1, 1, 1]
+[cj-mens] KLAAR

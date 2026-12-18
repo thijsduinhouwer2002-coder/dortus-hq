@@ -1,0 +1,34 @@
+[studio] meshes ['CatPilot']
+[studio] lichaam 860 punten, {'open_randen': 4, 'stukken': 5}, maat (117.8, 105.4, 240.0)
+[studio] na watertight: 379350 punten, {'open_randen': 0, 'stukken': 1}
+cj-maat Neck: kogel 13.50 mm, breedte 22.37 mm, verhouding 0.60, auto goed, passing groen, wand 1.97 mm, stand 25, nek 10.11 mm, pogingen 30/0.98:g2.00/n9.24 k25/0.98:g1.97/n10.11, geplaatst
+[cj-spleet] z=44.6 mm x=18.1: dij y -12.0 tot -1.8 mm
+[cj-spleet] z=44.6 mm x=-18.1: dij y -12.0 tot -1.8 mm
+[cj-spleet] z=47.5 mm x=17.8: dij y -12.0 tot -0.7 mm
+[cj-spleet] z=47.5 mm x=-17.8: dij y -12.0 tot -0.7 mm
+[cj-spleet] z=50.4 mm x=17.6: dij y -12.1 tot 0.4 mm
+[cj-spleet] z=50.4 mm x=-17.6: dij y -12.1 tot 0.4 mm
+[cj-spleet] z=53.3 mm x=17.3: dij y -12.1 tot 1.5 mm
+[cj-spleet] z=53.3 mm x=-17.3: dij y -12.1 tot 1.5 mm
+[cj-spleet] z=56.3 mm x=17.0: dij y -12.1 tot 2.6 mm
+[cj-spleet] z=56.3 mm x=-17.0: dij y -12.1 tot 2.6 mm
+[cj-spleet] z=59.2 mm x=16.7: dij y -12.2 tot 3.7 mm
+[cj-spleet] z=59.2 mm x=-16.7: dij y -12.2 tot 3.7 mm
+[cj-spleet] spleet y -13.7 tot 5.2 mm (12 van 12 maten)
+Warning: 5 joints. 21 loose bits thinner than the voxel left out (thin hair strands, a skirt or frill; to keep them, give them thickness or use a smaller Voxel when you click Make watertight). Skipped: Left shoulder (No matching bone recognized; this part stays attached, place it by hand); Right shoulder (No matching bone recognized; this part stays attached, place it by hand); Left hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[studio] FIGUUR CatPilot: uitslag={'FINISHED'} gewrichten=5
+[studio]   Left elbow · Hinge · 0–135° · preset
+[studio]   Right elbow · Hinge · 0–135° · preset
+[studio]   Left knee · Hinge · 0–135° · preset
+[studio]   Right knee · Hinge · 0–135° · preset
+[studio]   Neck · Ball · ±25° · preset
+[studio] OVERGESLAGEN: Left shoulder (No matching bone recognized; this part stays attached, place it by hand); Right shoulder (No matching bone recognized; this part stays attached, place it by hand); Left hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[studio] DELEN: 6 ['Figuur left forearm', 'Figuur right forearm', 'Figuur left shin', 'Figuur right shin', 'Figuur body', 'Figuur head'] stukken [1, 1, 1, 1, 1, 1]
+[export] melding: Left shoulder (No matching bone recognized; this part stays attached, place it by hand); Right shoulder (No matching bone recognized; this part stays attached, place it by hand); Left hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[export] Figuur left forearm 531584 bytes
+[export] Figuur right forearm 528884 bytes
+[export] Figuur left shin 1052884 bytes
+[export] Figuur right shin 1052284 bytes
+[export] Figuur body 8757084 bytes
+[export] Figuur head 26620584 bytes
+[export] delen 6
