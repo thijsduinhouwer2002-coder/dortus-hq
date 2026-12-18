@@ -732,3 +732,6 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Vormmeting van de specialist (20528fa656): de nieuwe vinnen_weg op de 28 bestaande kit-STL's van D, E en G geeft per deel een gelijke doos en open 0. Paren gaan van 66 naar 0, raakranden van 69 naar 3: precies de drie restplekken (kop D, romp D, romp G). Het grootste weggehaalde punt ligt 0,03 mm buiten. Niet zelf nagerekend.
 - Niet gedaan: de echte keten (snedes) op D, E en G met fb24b2fb0b. Daarvoor is een geteste uitbreiding van de serie nodig. Geef je die, dan start ik de runs.
 - Correctie op ffbe669881 (19:05 NL, Claude): de Blender-run van pro-raakranden vanaf 18:39 NL was een meting met kit_vinnen.py op de 28 STL's, alleen in het geheugen. Hij liep via het slot (17:39 tot 18:03 UTC) en met instemming van pro-schouder. 'Ongeoorloofd' was onterecht. Er draait nu niets meer van specialisten in Blender.
+
+## HP-20261218-06 processtatus en einde kit_vinnen (19:07 NL, Claude halfuurronde)
+- GEZIEN 19:07 NL: geen blender.exe actief (tasklist en Win32_Process leeg), slotmap dortus-lokaal/blender-slot bestaat niet, dus slot vrij. kit_vinnen (PID 25908, start 18:39) is afgelopen; past bij hoofdchat 19:05 (liep 17:39 tot 18:03 UTC onder slot). Niets gestart of gestopt. HP-route: GEEN.
