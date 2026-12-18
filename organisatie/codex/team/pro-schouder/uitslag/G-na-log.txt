@@ -1,0 +1,97 @@
+Info: Watertight copy Body_gesloten made (555306 faces). Voxel raised to 0.51 mm so this large model fits in memory
+[cj-kit] avatar Body_gesloten: hoogte 303.7 mm, 555306 vlakken na Make watertight
+[cj-diag] Left elbow: bot J_Bip_L_LowerArm kop (-57.25, -0.35, 239.4) staart (-68.82, -0.35, 239.4) punt (-57.25, -0.35, 239.4) doel Body_gesloten
+[cj-diag] Left elbow: plek 1/8 kk=0 kogel=None ok=True melding='Left elbow: hinge, 0–135°.'
+[cj-diag] Left elbow: eind ok=True eerste_kand=None melding='Left elbow: hinge, 0–135°.' vangnet=None geblokkeerd=False
+[cj-diag] Right elbow: bot J_Bip_R_LowerArm kop (57.42, -0.35, 239.4) staart (68.99, -0.35, 239.4) punt (57.42, -0.35, 239.4) doel Body_gesloten_A
+[cj-diag] Right elbow: plek 1/8 kk=0 kogel=None ok=True melding='Right elbow: hinge, 0–135°.'
+[cj-diag] Right elbow: eind ok=True eerste_kand=None melding='Right elbow: hinge, 0–135°.' vangnet=None geblokkeerd=False
+[cj-diag] Left knee: bot J_Bip_L_LowerLeg kop (-9.56, -1.18, 102.3) staart (-9.56, -1.18, 79.11) punt (-9.56, -1.18, 102.3) doel Body_gesloten_A_A
+[cj-diag] Left knee: plek 1/4 kk=0 kogel=None ok=True melding='Left knee: hinge, 0–135°.'
+[cj-diag] Left knee: eind ok=True eerste_kand=None melding='Left knee: hinge, 0–135°.' vangnet=None geblokkeerd=False
+[cj-diag] Right knee: bot J_Bip_R_LowerLeg kop (9.73, -1.18, 102.3) staart (9.73, -1.18, 79.11) punt (9.73, -1.18, 102.3) doel Body_gesloten_A_A_A
+[cj-diag] Right knee: plek 1/4 kk=0 kogel=None ok=True melding='Right knee: hinge, 0–135°.'
+[cj-diag] Right knee: eind ok=True eerste_kand=None melding='Right knee: hinge, 0–135°.' vangnet=None geblokkeerd=False
+[cj-diag] Neck: bot J_Bip_C_Neck kop (0.09, -2.65, 248.57) staart (0.09, -2.65, 262.0) punt (0.09, -2.65, 248.57) doel Body_gesloten_A_A_A_A
+[cj-diag] Neck: plek 1/6 kk=0 kogel=None ok=True melding='Neck: ball, ±0° (blocked). Hair or clothing that touches the body here was cut at the same height.'
+[cj-diag] Neck: plek 2/6 kk=0 kogel=None ok=True melding='Neck: ball, ±0° (blocked). Hair or clothing that touches the body here was cut at the same height.'
+[cj-diag] Neck: plek 3/6 kk=0 kogel=None ok=True melding='Neck: ball, ±0° (blocked). Hair or clothing that touches the body here was cut at the same height.'
+[cj-diag] Neck: plek 4/6 kk=0 kogel=None ok=True melding='Neck: ball, ±0° (blocked). Hair or clothing that touches the body here was cut at the same height.'
+[cj-diag] Neck: plek 5/6 kk=0 kogel=None ok=True melding='Neck: ball, ±0° (blocked). Hair or clothing that touches the body here was cut at the same height.'
+[cj-diag] Neck: plek 6/6 kk=0 kogel=None ok=True melding='Neck: ball, ±0° (blocked). Hair or clothing that touches the body here was cut at the same height.'
+[cj-diag] Neck: eind ok=False eerste_kand=None melding=None vangnet=None geblokkeerd=True
+[cj-diag] Left shoulder: bot J_Bip_L_UpperArm kop (-18.93, -0.67, 241.18) staart (-37.75, -0.67, 241.18) punt (-18.93, -0.67, 241.18) doel Body_gesloten_A_A_A_A
+[cj-diag] Left shoulder: plek 1/4 kk=0 kogel=None ok=False melding=None
+[cj-diag] Left shoulder: plek 3/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Left shoulder: plek 4/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Left shoulder: eind ok=False eerste_kand=None melding=None vangnet=None geblokkeerd=False
+[cj-diag] Right shoulder: bot J_Bip_R_UpperArm kop (19.1, -0.67, 241.18) staart (37.92, -0.67, 241.18) punt (19.1, -0.67, 241.18) doel Body_gesloten_A_A_A_A
+[cj-diag] Right shoulder: plek 1/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-diag] Right shoulder: plek 2/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-diag] Right shoulder: plek 3/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-diag] Right shoulder: plek 4/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-rig] Right shoulder: smaller ball 10.5 mm
+[cj-diag] Right shoulder: plek 1/4 kk=0 kogel=10.5 ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-diag] Right shoulder: plek 2/4 kk=0 kogel=10.5 ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-diag] Right shoulder: plek 3/4 kk=0 kogel=10.5 ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-diag] Right shoulder: plek 4/4 kk=0 kogel=10.5 ok=False melding='too close to another joint, keep 33 mm apart'
+[cj-rig] Right shoulder: smaller ball 10.0 mm
+[cj-diag] Right shoulder: plek 1/4 kk=0 kogel=10.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 2/4 kk=0 kogel=10.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 3/4 kk=0 kogel=10.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 4/4 kk=0 kogel=10.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-rig] Right shoulder: smaller ball 9.5 mm
+[cj-diag] Right shoulder: plek 1/4 kk=0 kogel=9.5 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 2/4 kk=0 kogel=9.5 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 3/4 kk=0 kogel=9.5 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 4/4 kk=0 kogel=9.5 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-rig] Right shoulder: smaller ball 9.0 mm
+[cj-diag] Right shoulder: plek 1/4 kk=0 kogel=9.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 2/4 kk=0 kogel=9.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 3/4 kk=0 kogel=9.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 4/4 kk=0 kogel=9.0 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-rig] Right shoulder: smaller ball 8.5 mm
+[cj-diag] Right shoulder: plek 1/4 kk=0 kogel=8.5 ok=True melding='Right shoulder: ball, ±20°.'
+cj-maat Right shoulder: kogel 8.50 mm, breedte 18.74 mm, verhouding 0.45, auto , passing groen, wand 2.00 mm, stand 20, nek 6.70 mm, pogingen 30/0.98:g2.00/n5.59 k25/0.98:g2.00/n6.17 k20/0.98:g2.00/n6.70, overgeslagen: the cut left a loose piece here, place it by hand
+[cj-diag] Right shoulder: plek 1 teruggedraaid: the cut left a loose piece here, place it by hand
+[cj-diag] Right shoulder: plek 2/4 kk=0 kogel=8.5 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 3/4 kk=0 kogel=8.5 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-diag] Right shoulder: plek 4/4 kk=0 kogel=8.5 ok=False melding='too close to another joint, keep 32 mm apart'
+[cj-rig] Right shoulder: smaller ball 8.0 mm
+[cj-diag] Right shoulder: plek 1/4 kk=0 kogel=8.0 ok=True melding='Right shoulder: ball, ±20°.'
+cj-maat Right shoulder: kogel 8.00 mm, breedte 18.74 mm, verhouding 0.43, auto , passing groen, wand 2.00 mm, stand 20, nek 6.29 mm, pogingen 30/0.98:g2.00/n5.22 k25/0.98:g2.00/n5.78 k20/0.98:g2.00/n6.29, geplaatst
+[cj-diag] Right shoulder: eind ok=True eerste_kand='too close to another joint, keep 33 mm apart' melding='Right shoulder: ball, ±20°.' vangnet='the cut left a loose piece here, place it by hand' geblokkeerd=False
+[cj-diag] Left hip: bot J_Bip_L_UpperLeg kop (-13.41, 0.25, 169.79) staart (-13.41, 0.25, 156.36) punt (-13.41, 0.25, 169.79) doel Body_gesloten_A_A_A_A_A
+[cj-diag] Left hip: plek 1/4 kk=0 kogel=None ok=True melding='Left hip: ball, ±17°.'
+cj-maat Left hip: kogel 5.00 mm, breedte 25.88 mm, verhouding 0.19, auto goed, passing groen, wand 1.89 mm, stand 20, nek 3.79 mm, pogingen 30/0.98:g1.89/n3.07 k25/0.98:g1.89/n3.45 k20/0.98:g1.89/n3.79, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: plek 1 teruggedraaid: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: plek 2/4 kk=0 kogel=None ok=True melding='Left hip: ball, ±17°.'
+cj-maat Left hip: kogel 5.00 mm, breedte 25.72 mm, verhouding 0.19, auto goed, passing groen, wand 1.64 mm, stand 20, nek 3.79 mm, pogingen 30/0.98:g1.64/n3.07 k25/0.98:g1.64/n3.45 k20/0.98:g1.64/n3.79, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: plek 2 teruggedraaid: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: plek 3/4 kk=0 kogel=None ok=True melding='Left hip: ball, ±20°.'
+cj-maat Left hip: kogel 5.50 mm, breedte 26.61 mm, verhouding 0.21, auto goed, passing groen, wand 1.80 mm, stand 20, nek 4.21 mm, pogingen 30/0.98:g1.80/n3.43 k25/0.98:g1.80/n3.83 k20/0.98:g1.80/n4.21, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: plek 3 teruggedraaid: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: plek 4/4 kk=0 kogel=None ok=True melding='Left hip: ball, ±20°.'
+cj-maat Left hip: kogel 5.50 mm, breedte 26.38 mm, verhouding 0.21, auto goed, passing groen, wand 1.55 mm, stand 20, nek 4.21 mm, pogingen 30/0.98:g1.55/n3.43 k25/0.98:g1.55/n3.83 k20/0.98:g1.55/n4.21, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: plek 4 teruggedraaid: the cut would take both legs (they touch here), place it by hand
+[cj-diag] Left hip: eind ok=False eerste_kand=None melding='the cut would take both legs (they touch here), place it by hand' vangnet='the cut would take both legs (they touch here), place it by hand' geblokkeerd=False
+[cj-diag] Right hip: bot J_Bip_R_UpperLeg kop (13.58, 0.25, 169.79) staart (13.58, 0.25, 156.36) punt (13.58, 0.25, 169.79) doel Body_gesloten_A_A_A_A_A_A
+[cj-diag] Right hip: plek 1/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 39 mm apart'
+[cj-diag] Right hip: plek 2/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 39 mm apart'
+[cj-diag] Right hip: plek 3/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 37 mm apart'
+[cj-diag] Right hip: plek 4/4 kk=0 kogel=None ok=False melding='too close to another joint, keep 37 mm apart'
+[cj-diag] Right hip: plek 1/4 kk=1 kogel=None ok=False melding='too close to another joint, keep 39 mm apart'
+[cj-diag] Right hip: plek 2/4 kk=1 kogel=None ok=False melding='too close to another joint, keep 39 mm apart'
+[cj-diag] Right hip: plek 3/4 kk=1 kogel=None ok=False melding='too close to another joint, keep 37 mm apart'
+[cj-diag] Right hip: plek 4/4 kk=1 kogel=None ok=False melding='too close to another joint, keep 37 mm apart'
+[cj-diag] Right hip: eind ok=False eerste_kand='too close to another joint, keep 39 mm apart' melding='too close to another joint, keep 37 mm apart' vangnet=None geblokkeerd=False
+Warning: 7 joints. 29 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 4 thin pieces (skirt, cape or frill) got 0.76 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Neck (no room for a ball joint that can move here (it would be blocked); place it by hand); Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand)
+[cj-kit] figuur: {'FINISHED'}, 7 gewrichten, 8 delen, overgeslagen Neck (no room for a ball joint that can move here (it would be blocked); place it by hand); Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand), open []
+[cj-kit]   Left elbow · Hinge · 0–135°
+[cj-kit]   Right elbow · Hinge · 0–135°
+[cj-kit]   Left knee · Hinge · 0–135°
+[cj-kit]   Right knee · Hinge · 0–135°
+[cj-kit]   Right shoulder · Ball · ±20°
+[cj-kit]   Left hip · Hinge · 0–56°
+[cj-kit]   Right hip · Hinge · 0–56°
+[cj-kit] KLAAR 8 delen, 26 fit test, 1811 s

@@ -1,0 +1,24 @@
+{
+ "gewrichten": [
+  "Left elbow · Hinge · 0–135°",
+  "Right elbow · Hinge · 0–135°",
+  "Left knee · Hinge · 0–135°",
+  "Right knee · Hinge · 0–135°",
+  "Right shoulder · Ball · ±20°",
+  "Left hip · Hinge · 0–56°",
+  "Right hip · Hinge · 0–56°"
+ ],
+ "overgeslagen": "Neck (no room for a ball joint that can move here (it would be blocked);); Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short))",
+ "delen": 8,
+ "open": [],
+ "fouten": [],
+ "gelijmd": [],
+ "dijen_samen": null,
+ "vast": [],
+ "snippers_weg": 29,
+ "verlies": [],
+ "stl": 8,
+ "fit_test": 26,
+ "seconden": 1811,
+ "blender": "5.3.0"
+}

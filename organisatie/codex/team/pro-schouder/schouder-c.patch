@@ -1,0 +1,33 @@
+diff --git a/producten/blender-gewrichten/click_joints/betaald/rig.py b/producten/blender-gewrichten/click_joints/betaald/rig.py
+--- a/producten/blender-gewrichten/click_joints/betaald/rig.py
++++ b/producten/blender-gewrichten/click_joints/betaald/rig.py
+@@ -1215,6 +1215,11 @@
+             # Daarom bij een schouder die alleen op "too close" strandt: dezelfde plekken nog eens met een kogel 0,5
+             # tot 3 mm kleiner. De gewone wachters blijven (passing niet rood, kogel_te_klein, beweegproef, verlies).
+             maten, kleiner = [None], 0
++            # PRO-SCHOUDER C (18 dec, VRoid G links): de eerste plek gaf "nothing was cut" (geen reden), de plekken met
++            # de lidas precies naar het kind gaven "too close". Na de sprong telde weer de reden van de eerste plek, dus
++            # kwam de kleinere kogel nooit aan de beurt; rechts (zelfde avatar) lukte hij zo met 8,0 mm (GEZIEN, log).
++            # Nu: strandde een plek van deze schouder op "too close", dan ook de kleinere kogels proberen.
++            ooit_dicht = False
+             inst = context.scene.click_joints
+             oud_auto, oud_mm = inst.kogel_auto, inst.kogel_mm
+             while True:
+@@ -1258,6 +1263,8 @@
+                                     ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
+                             finally:
+                                 een_lid_diep.ALTIJD_H[0] = False
++                            if not ok and "too close" in (melding or "").lower():
++                                ooit_dicht = True
+                             if i == 0 and not ok and eerste_kand is None:
+                                 eerste_kand = melding
+                             if ok:
+@@ -1334,7 +1341,7 @@
+                   if maten[kleiner] is not None:
+                       inst.kogel_mm = oud_mm
+                       inst.kogel_auto = oud_auto
+-              dicht = "too close" in (melding or "").lower()
++              dicht = "too close" in (melding or "").lower() or (kleiner == 0 and ooit_dicht)
+               if ok or sleutel != "SHOULDER" or soort == "HINGE" or (kleiner == 0 and not dicht):
+                   break
+               if kleiner > 0 and not dicht:  # kleiner liep op iets anders stuk (te kleine kogel): verder heeft geen zin

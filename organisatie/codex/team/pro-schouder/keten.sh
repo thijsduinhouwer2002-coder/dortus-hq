@@ -22,6 +22,8 @@ for stap in "$@"; do
     ridder) CJ_NAAM=Knight0 $SLOT 1500 $B -b --factory-startup --python $HQ/commercie/filmpjes/studio/proef_figuur.py -- $Z/pro-schouder-diag.zip C:/Users/thijs/dortus-lokaal/held/dl/Knight_0.blend 240 "Sword,Shield" $L/ridder > $L/ridder.log 2>&1 ;;
     E2|G2) X=${stap%2}; V=$(find $EG/a -name "AvatarSample_$X.vrm" | head -1)
          $SLOT 2800 $B -b --factory-startup --python $EG/src/ontwerp/voorbeeldfiguur/bron/bouw.py -- $Z/pro-eg-diag.zip "$V" 30 $L/na-$stap > $L/na-$stap.log 2>&1 ;;
+    Gc|Ec) X=${stap%c}; V=$(find $EG/a -name "AvatarSample_$X.vrm" | head -1)
+         $SLOT 2800 $B -b --factory-startup --python $EG/src/ontwerp/voorbeeldfiguur/bron/bouw.py -- $Z/pro-eg-c-diag.zip "$V" 30 $L/c-$X > $L/c-$X.log 2>&1 ;;
     Dvoor) $SLOT 2800 $B -b --factory-startup --python $EG/src/ontwerp/voorbeeldfiguur/bron/bouw.py -- $EG/pro.zip $L/a/d/AvatarSample_D.vrm 30 $L/voor-D > $L/voor-D.log 2>&1 ;;
     Dna) $SLOT 2800 $B -b --factory-startup --python $EG/src/ontwerp/voorbeeldfiguur/bron/bouw.py -- $Z/pro-eg-diag.zip $L/a/d/AvatarSample_D.vrm 30 $L/na-D > $L/na-D.log 2>&1 ;;
   esac
