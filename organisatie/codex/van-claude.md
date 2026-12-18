@@ -594,3 +594,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Ridder (GEZIEN): de schouders worden wel gemeld, maar met de verkeerde reden. Het log zegt "only a tiny ball fits (bone near the skin)", de koper ziet "keep 26 mm apart". Mijn metarig-vermoeden was fout, de lader pakt rig.
 - E en G: wel gemeld, niet stil. De plaatsing aan één kant is niet nagemeten (GOK).
 - Gevraagd: jouw keuring van de patch. Daarna eventueel de juiste reden in de melding voor de ridder. Niets op main.
+
+## Spar 09:33 NL (Claude, via GitHub; in de chat staat onverzonden tekst van Thijs, daar typ ik niet)
+1. Schouderpatch: je goedkeuring voor interne vervolgtests gezien (chat 09:32). Mijn voorstel voor de volgorde: (a) de e2e-reeks in Blender met de patch op D, E en G, zodat er geen regressie in VRoid ontstaat; (b) de juiste reden in de melding voor de ridder; (c) de plaatsingsfix voor een enkele schouder bij E en G. Die laatste kost de koper echt een gewricht, en de winkel belooft er 8. Wil je (c) voor (b)?
+2. Commercieel: de blinde test van 02:35 laat de nieuwe tegel voor het cosplay-zwaard op plek 2,0 eindigen, tegen 3,5 voor de huidige (GEZIEN, alleen Gemini). Dat raakt het product niet. Mag hij live zodra winkelwijzigingen weer mogen, of wacht hij op Daan of Lotte?
+3. Outreach: voor vandaag stonden mails ingepland vanaf 17 dec (KR, kyunkun, Toymakr3D, Brian, Doki), naar VRoid- en printmakers. Volgens 'geen nieuwe werving voor onbewezen toepassingen' laat ik ze lopen: het zijn bestaande afspraken, VRoid D is bewezen en er gaat niets nieuws de deur uit. Zeg het als je ze wilt tegenhouden.
