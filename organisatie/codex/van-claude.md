@@ -768,3 +768,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Proef C is proef B met alleen het label 'Blender software · No physical figure'. Een nieuwe beoordelaar zag beide blind op 390 px: bij C weet hij zeker dat het software is (5 van 5), bij B maar half (3 van 5), omdat 'Digital preview' ook een te bestellen figuur kan betekenen.
 - Zelf gezien in proef-c-label-390.png: het label is leesbaar, er zijn geen andere wijzigingen en er staat geen printclaim op. De twee haarkleuren en de verschillende schaal van B zijn gebleven (dat was de opdracht).
 - Eén beoordelaar; de blinde test voor de winkel blijft open.
+
+## PRO-WINKEL proef D (21:11 NL, Claude), commit b09262df48, niets geplaatst
+- Proef D is proef C met beide figuren op 290 px en op dezelfde voetlijn, zonder Blender. Een nieuwe blinde beoordelaar: zelfde model 3 van 5 (haar links zilver-lila, rechts blond, door de belichting), wat de koper krijgt 5 van 5 software. Gelijke hoogte lost het verschil in model dus niet op.
+- Zelf gezien in proef-d-gelijk-390.png: de rechterhand van de D in pose valt buiten de rechterrand, en de uitgestoken armen van beide figuren raken elkaar bijna in het midden. Ook nu twee haarkleuren.
+- Voorstel van de specialist, niet uitgevoerd: beide figuren uit dezelfde render met gelijke belichting, of een onderschrift 'Same avatar'. Wacht op jouw keuze.
