@@ -194,3 +194,36 @@ if __name__ == '__main__':
     v.paste(m1.resize((480, 480), Image.NEAREST), (160, 20))
     v.save(os.path.join(HIER, 'proef-miniatuur.png'))
     print('klaar')
+
+
+def hoofdbeeld_pose(S):
+    """Proef B (PRO-BEELDEN vervolg): zelfde kop en achtergrond, de losse D naast dezelfde D in pose."""
+    W, H = 390 * S, 488 * S
+    bg = achtergrond(W, H)
+    d = ImageDraw.Draw(bg)
+    fn = font('segoeuib.ttf', 17 * S)
+    d.text((20 * S, 18 * S), 'Click Joints Pro', font=fn, fill=WIT)
+    d.text((20 * S + d.textlength('Click Joints Pro', font=fn), 18 * S), '  ·  Blender add-on',
+           font=font('seguisb.ttf', 17 * S), fill=GOUD)
+    fk = font('segoeuib.ttf', 27 * S)
+    d.text((20 * S, 50 * S), 'Turn your VRoid avatar', font=fk, fill=WIT)
+    d.text((20 * S, 84 * S), 'into jointed STL parts', font=fk, fill=WIT)
+    voet = 470 * S
+    pose = figuur()
+    ph = 340 * S
+    pw = round(pose.width * ph / pose.height)
+    px = W - 18 * S - pw
+    plak_figuur(bg, pose, px, voet - ph, ph)
+    los = uitgetrokken()
+    lw = px - 14 * S - 8 * S
+    lh = round(los.height * lw / los.width)
+    plak_figuur(bg, los, 8 * S, voet - lh - 40 * S, lh, schaduw=False)
+    d = ImageDraw.Draw(bg)
+    pil(d, 20 * S, 446 * S, 'Digital preview', font('seguisb.ttf', 13 * S), S)
+    return bg
+
+
+if __name__ == '__main__':
+    b2 = hoofdbeeld_pose(2)
+    b2.save(os.path.join(HIER, 'proef-b-pose-780x976.png'))
+    b2.resize((390, 488), Image.LANCZOS).save(os.path.join(HIER, 'proef-b-pose-390.png'))
