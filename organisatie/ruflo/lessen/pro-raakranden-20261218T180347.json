@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-raakranden-20261218T180347",
+   "namespace": "dortus",
+   "value": "bmesh.ops.delete nummert hoekpunten opnieuw: index van voor de ingreep vasthouden met een dict op BMVert, en foute randen op plek vergelijken",
+   "tags": [
+    "pro-raakranden"
+   ],
+   "createdAt": 1797617027346,
+   "updatedAt": 1797617027346
+  }
+ ]
+}
