@@ -14,7 +14,7 @@ De nummering is de werkvolgorde. Elke rij vraagt een beslissing voor een klein t
 | 04 | [Klantenwerving](04.md) | Hoe ontstonden de eerste betaalde orders en hoe herhaalbaar zijn die bronnen? |
 | 05 | [Verkoop zonder gesprek](05.md) | Welke uitleg en welk bewijs verminderen twijfel en verkeerde aankopen? |
 | 06 | [Prijs](06.md) | Welk prijsmodel past bij gebruik, alternatieven, updates en retouren? |
-| 07 | Productideeën | Hoe onderscheiden makers betalingsbereidheid van vrijblijvende interesse? |
+| 07 | [Productideeën](07.md) | Hoe onderscheiden makers betalingsbereidheid van vrijblijvende interesse? |
 | 08 | Marketing | Hoe kiezen kleine teams een kanaal en wanneer stoppen ze ermee? |
 | 09 | Kwaliteit | Welke controles voorspellen of een koper zelfstandig resultaat haalt? |
 | 10 | SEO | Welke zoekvragen leiden tot relevant bezoek en uiteindelijk een order? |
