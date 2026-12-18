@@ -1,0 +1,81 @@
+{
+ "stem": {
+  "stem": "Kokoro-82M v1.0",
+  "stemnaam": "af_heart",
+  "snelheid": 1.06,
+  "licentie": "Apache-2.0 (model en stemmen, hexgrad/Kokoro-82M); kokoro-onnx MIT",
+  "soort": "kokoro"
+ },
+ "varianten": {
+  "A": {
+   "openingszin": "Can you spot the two missing joints?",
+   "openingszin_duur_s": 1.652,
+   "spraak_totaal_s": 9.561,
+   "video_duur_s": 13.111,
+   "zinnen": [
+    {
+     "tekst": "Can you spot the two missing joints?",
+     "start": 0.25,
+     "duur": 1.652
+    },
+    {
+     "tekst": "On this avatar, Click Joints Pro placed seven out of nine.",
+     "start": 2.302,
+     "duur": 3.139
+    },
+    {
+     "tekst": "It skipped the neck and left shoulder.",
+     "start": 6.141,
+     "duur": 1.565
+    },
+    {
+     "tekst": "Before you export, check the joints in Blender against your rig.",
+     "start": 8.106,
+     "duur": 3.205
+    }
+   ],
+   "aanwijzers_s": {
+    "7/9": 4.5,
+    "nek": 6.58,
+    "linkerschouder": 6.96,
+    "check_before_export": 11.46
+   },
+   "mp4": "C:/Users/thijs/dortus-lokaal/pro-stem-1812/pro-stem-1812-A.mp4"
+  },
+  "B": {
+   "openingszin": "Two joints are missing from this avatar.",
+   "openingszin_duur_s": 2.115,
+   "spraak_totaal_s": 10.024,
+   "video_duur_s": 13.574,
+   "zinnen": [
+    {
+     "tekst": "Two joints are missing from this avatar.",
+     "start": 0.25,
+     "duur": 2.115
+    },
+    {
+     "tekst": "On this avatar, Click Joints Pro placed seven out of nine.",
+     "start": 2.765,
+     "duur": 3.139
+    },
+    {
+     "tekst": "It skipped the neck and left shoulder.",
+     "start": 6.604,
+     "duur": 1.565
+    },
+    {
+     "tekst": "Before you export, check the joints in Blender against your rig.",
+     "start": 8.569,
+     "duur": 3.205
+    }
+   ],
+   "aanwijzers_s": {
+    "7/9": 4.96,
+    "nek": 7.04,
+    "linkerschouder": 7.42,
+    "check_before_export": 11.92
+   },
+   "mp4": "C:/Users/thijs/dortus-lokaal/pro-stem-1812/pro-stem-1812-B.mp4"
+  }
+ }
+}

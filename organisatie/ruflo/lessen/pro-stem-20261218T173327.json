@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-stem-20261218T173327",
+   "namespace": "dortus",
+   "value": "Kokoro plus faster-whisper woordtijden geeft aanwijzers op het gesproken woord; whisper krijgt een numpy-array omdat av.open de metadata_errors-optie niet kent",
+   "tags": [
+    "pro-stem"
+   ],
+   "createdAt": 1797615207616,
+   "updatedAt": 1797615207616
+  }
+ ]
+}
