@@ -118,6 +118,21 @@ def _paren(me):
     return (vi, pi), paren
 
 
+def _afstand_lijnstuk(p, a, b):
+    ab = b - a
+    if ab.length_squared == 0.0:
+        return (p - a).length
+    t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+    return (p - (a + ab * t)).length
+
+
+def _geen_nieuwe_fout(bm, fout0):
+    """Geen rand mag na de ingreep een ander aantal vlakken dan 2 hebben, tenzij hij dat ervoor al had (zo blijft
+    een deel met een raakrand zonder paar ergens anders toch te herstellen) en er komt geen foute rand bij."""
+    fout = [tuple(sorted(v.index for v in e.verts)) for e in bm.edges if len(e.link_faces) != 2]
+    return len(fout) <= len(fout0) and all(f in fout0 for f in fout)
+
+
 def vinnen_weg(ob, u=1.0):
     """1.2.31 (raakranden, 18 dec): haal alleen bewezen tegengestelde paren weg uit de driehoeken van een deel.
 
@@ -128,8 +143,9 @@ def vinnen_weg(ob, u=1.0):
     Codex 18 dec: alleen ingrijpen bij bewezen paren, alle driehoeken zonder paar behouden. Daarom worden alleen de
     vlakken met zo'n paar vervangen door hun eigen driehoeken (zelfde punten, zelfde winding), zonder de twee van het
     paar; punten en randen die daarna los liggen gaan weg. Geen ander vlak, geen ander punt verandert.
-    Alleen houden als het deel gesloten blijft, het volume (bijna) gelijk is en elk weggehaald punt hoogstens
-    MAX_VORM_MM buiten de rand van het overgebleven deel ligt (vormcontrole per punt en op de omhullende doos).
+    Alleen houden als er geen foute rand bijkomt (randen die al fout waren, zoals een raakrand zonder paar, tellen
+    niet mee; ze mogen alleen minder worden), het volume (bijna) gelijk is en elk weggehaald punt hoogstens
+    MAX_VORM_MM van de rand tussen de twee andere punten van zijn paar en van de omhullende doos van de rest ligt.
     Geeft het aantal weggehaalde paren."""
     me = ob.data
     data, paren = _paren(me)
@@ -149,6 +165,9 @@ def vinnen_weg(ob, u=1.0):
     bm.faces.ensure_lookup_table()
     v0 = bm.calc_volume(signed=True)
     co0 = {v: v.co.copy() for v in bm.verts}
+    co0_lijst = [v.co.copy() for v in bm.verts]
+    # randen die al voor de ingreep niet precies 2 vlakken hadden (bijv. een raakrand zonder paar elders in het deel)
+    fout0 = {tuple(sorted(v.index for v in e.verts)) for e in bm.edges if len(e.link_faces) != 2}
     oud = [bm.faces[p] for p in vlakken]
     nieuw = []
     for p in vlakken:
@@ -157,31 +176,43 @@ def vinnen_weg(ob, u=1.0):
                 nieuw.append([bm.verts[int(i)] for i in vi[t]])
     bmesh.ops.delete(bm, geom=oud, context="FACES_ONLY")
     goed = True
+    uit = 0.0
     try:
         for hoeken in nieuw:
             bm.faces.new(hoeken)
     except ValueError:  # zelfde vlak bestaat al: niet bewezen, niets doen
         goed = False
     if goed:
-        los_e = [e for e in bm.edges if not e.link_faces]
-        if los_e:
-            bmesh.ops.delete(bm, geom=los_e, context="EDGES")
+        # punten die geen vlak meer hebben gaan weg; eerst meten, dan pas weghalen
         los_v = [v for v in bm.verts if not v.link_faces]
+        los_i = {v.index for v in los_v}
         rest = [v.co for v in bm.verts if v.link_faces]
         tol = MAX_VORM_MM * u
-        # vormcontrole: elk weggehaald punt ligt binnen tol van de omhullende doos van wat blijft
+        # vormcontrole 1: elk weggehaald punt ligt binnen tol van de omhullende doos van wat blijft
         lo = [min(c[k] for c in rest) for k in range(3)] if rest else [0, 0, 0]
         hi = [max(c[k] for c in rest) for k in range(3)] if rest else [0, 0, 0]
         uit = max((max(lo[k] - v.co[k], v.co[k] - hi[k], 0.0) for v in los_v for k in range(3)), default=0.0)
+        # vormcontrole 2: afstand van elk weggehaald punt tot de rand tussen de twee andere punten van zijn paar
+        for t1, _t2 in paren:
+            ids = [int(i) for i in vi[t1]]
+            for j, i in enumerate(ids):
+                if i in los_i:
+                    a, b = co0_lijst[ids[(j + 1) % 3]], co0_lijst[ids[(j + 2) % 3]]
+                    uit = max(uit, _afstand_lijnstuk(co0_lijst[i], a, b))
+        los_e = [e for e in bm.edges if not e.link_faces]
+        if los_e:
+            bmesh.ops.delete(bm, geom=los_e, context="EDGES")
+        los_v = [v for v in bm.verts if v.is_valid and not v.link_faces]
         if los_v:
             bmesh.ops.delete(bm, geom=los_v, context="VERTS")
         verschoven = max(((v.co - co0[v]).length for v in bm.verts), default=0.0)
         goed = (len(bm.faces) > 0 and uit <= tol and verschoven == 0.0
-                and all(len(e.link_faces) == 2 for e in bm.edges)
+                and _geen_nieuwe_fout(bm, fout0)
                 and abs(bm.calc_volume(signed=True) - v0) <= 1e-6 * max(abs(v0), 1e-9) + 1e-9)
     if goed:
         bm.to_mesh(me)
         me.update()
         ob["cj_vinnen_weg"] = ob.get("cj_vinnen_weg", 0) + len(paren)
+        ob["cj_vinnen_uit_mm"] = max(ob.get("cj_vinnen_uit_mm", 0.0), uit / u)
     bm.free()
     return len(paren) if goed else 0
