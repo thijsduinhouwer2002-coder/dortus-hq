@@ -5,11 +5,11 @@
 # Reeds uitgevoerd? Laat die stap weg. Start nooit een tweede serie als wachtlus.
 set -eu
 case "$*" in
-  Gc|ridderB|"Gc ridderB") ;;
-  *) echo "Gebruik Gc, ridderB of Gc ridderB" >&2; exit 64 ;;
+  vin[EDG]|Gc|ridderB|"Gc ridderB") ;;
+  *) echo "Gebruik één vinE/vinD/vinG, of Gc, ridderB of Gc ridderB" >&2; exit 64 ;;
 esac
 for taak in "$@"; do
-  [[ $taak == Gc || $taak == ridderB ]] || exit 64
+  [[ $taak == vin[EDG] || $taak == Gc || $taak == ridderB ]] || exit 64
 done
 basis=${DORTUS_HP:-${USERPROFILE:?Gebruik Git Bash op de HP}}
 basis=${basis//\\//}
@@ -34,13 +34,17 @@ from pathlib import Path
 
 taak, mapnaam = sys.argv[1:]
 mapnaam = Path(mapnaam)
-gc = taak == "Gc"
+gc = taak == "Gc" or taak.startswith("vin")
 pad = mapnaam / ("uitslag.json" if gc else "Knight0-240.json")
 r = json.loads(pad.read_text(encoding="utf-8-sig"))
 n = r["delen"]
 if type(n) is not int or n < 1 or "overgeslagen" not in r:
     sys.exit("Onvolledig rapport")
 if gc:
+    if taak.startswith("vin"):
+        if (r["blender"] != "5.3.0" or n < 2 or r["fit_test"] < 2 or
+                any(r[k] for k in ("open", "fouten", "vast", "verlies", "gelijmd", "dijen_samen"))):
+            sys.exit("Kit vraagt onderzoek")
     delen = list((mapnaam / "parts").glob("*.stl"))
     if not isinstance(r["gewrichten"], list) or r["stl"] != n or len(delen) != n:
         sys.exit("Aantal delen en STL-bestanden wijkt af")
@@ -72,6 +76,15 @@ melding() {
 }
 for taak in "$@"; do
   case "$taak" in
+    vin[EDG])
+      # Eén proef per aanroep. Pas verder na inhoudelijke controle.
+      letter=${taak#vin}
+      naam="vin-fb24b2fb0-$letter"
+      script="producten/blender-gewrichten/levering/maak_kit.py"
+      zip="$map/zips/pro-vin-fb24b2fb0.zip"
+      model="$map/vin-invoer/AvatarSample_$letter.vrm"
+      args=("$model" 30)
+      max=5400 ;;
     Gc)
       naam=c-G
       script="$eg/src/ontwerp/voorbeeldfiguur/bron/bouw.py"
@@ -95,6 +108,26 @@ for taak in "$@"; do
   if [[ -e "$map/$naam" || -e "$log" ]]; then
     melding "$taak geweigerd, uitvoer of log bestaat"
     exit 73
+  fi
+  if [[ $taak == vin* ]]; then
+    hashes=$(python - "$zip" "$model" "$script" <<'BRON'
+import hashlib, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as pakket:
+    namen = [n for n in pakket.namelist() if n.endswith("betaald/herstel.py")]
+    if len(namen) != 1:
+        sys.exit("Verwacht één herstelmodule")
+    bron = pakket.read(namen[0]).replace(b"\r\n", b"\n")
+    if hashlib.sha256(bron).hexdigest() != "d8b0a37add2bc1b2d867f60c6ca74bdea6c8c544809712430c16158de731342b":
+        sys.exit("Andere herstelmodule dan fb24b2fb0")
+for pad in sys.argv[1:]:
+    meting = hashlib.sha256()
+    with open(pad, "rb") as bestand:
+        for blok in iter(lambda: bestand.read(1048576), b""):
+            meting.update(blok)
+    print(meting.hexdigest())
+BRON
+    ) || exit 66
+    melding "$taak sha256 zip vrm script ${hashes//$'\n'/ }"
   fi
   # Een oude keten of handmatige run kan buiten het gedeelde slot draaien.
   # Controleer onder het slot vóór elke stap. Stop nooit andermans proces.

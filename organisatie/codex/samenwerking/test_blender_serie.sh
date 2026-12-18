@@ -19,6 +19,8 @@ set -eu
 [[ -d "$DORTUS_HP/dortus-lokaal/blender-slot" ]]
 echo "${!#}" >> starts
 case "${!#}" in
+  */vin-fb24b2fb0-[EDG])
+    [[ $6 == */maak_kit.py && $8 == */pro-vin-fb24b2fb0.zip && $9 == */AvatarSample_${11: -1}.vrm && ${10} == 30 ]] ;;
   */c-G) [[ $8 == */pro-eg-c-diag.zip && $9 == */AvatarSample_G.vrm && ${10} == 30 ]] ;;
   */ridderB) [[ $CJ_NAAM == Knight0 && $8 == */pro-schouder-b.zip && ${11} == Sword,Shield ]] ;;
   *) exit 88 ;;
@@ -28,7 +30,13 @@ if [[ ${FOUT:-0} != 0 ]]; then exit "$FOUT"; fi
 uit=${!#}
 if [[ ${PROEF:-} == ontbreekt ]]; then exit 0; fi
 mkdir "$uit"
-if [[ $uit == */c-G ]]; then
+if [[ $uit == */vin-* ]]; then
+  mkdir -p "$uit/parts"
+  echo test > "$uit/parts/a.stl"
+  echo test > "$uit/parts/b.stl"
+  echo '{"gewrichten":["demo"],"overgeslagen":null,"delen":2,"stl":2,"fit_test":2,"blender":"5.3.0","open":[],"fouten":[],"vast":[],"verlies":[],"gelijmd":[],"dijen_samen":null}' > "$uit/uitslag.json"
+  if [[ ${PROEF:-} == fout ]]; then sed -i 's/"open":\[\]/"open":["a"]/' "$uit/uitslag.json"; fi
+elif [[ $uit == */c-G ]]; then
   echo '{"gewrichten":[],"overgeslagen":null,"delen":1,"stl":1}' > "$uit/uitslag.json"
   mkdir "$uit/parts"
   if [[ ${PROEF:-} != tekort ]]; then echo test > "$uit/parts/deel.stl"; fi
@@ -93,6 +101,33 @@ rm "$m/c-G.log"
 FOUT=7 verwacht 7 Gc ridderB
 [[ ! -d "$l/blender-slot" && ! -e "$m/ridderB.log" ]]
 rm "$m/c-G.log"
+mkdir -p "$m/vin-invoer" producten/blender-gewrichten/levering
+touch producten/blender-gewrichten/levering/maak_kit.py "$m/vin-invoer"/AvatarSample_{E,D,G}.vrm
+verwacht 64 vinE vinD
+verwacht 66 vinE
+# Test de echte versiecontrole als de bron van de tak lokaal beschikbaar is.
+if git -C "$(dirname "$runner")" show fb24b2fb0bf1690df834e2779b30ff3a414c3430:producten/blender-gewrichten/click_joints/betaald/herstel.py > herstel.py 2>/dev/null; then
+  python - "$m/zips/pro-vin-fb24b2fb0.zip" <<'ZIP'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1], "w") as z:
+    z.writestr("betaald/herstel.py", "oud")
+ZIP
+  verwacht 66 vinE
+  python - "$m/zips/pro-vin-fb24b2fb0.zip" <<'ZIP'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1], "w") as z:
+    z.write("herstel.py", "betaald/herstel.py")
+ZIP
+  STATUS=bezet verwacht 75 vinE
+  verwacht 0 vinE
+  verwacht 73 vinE
+  PROEF=fout verwacht 65 vinD
+  verwacht 0 vinG
+  echo "OK vinE, vinD, vinG, bron, slot, herhaling en open deel"
+else
+  echo "Vinproeven onvolledig. Haal fix/raakranden op vóór kitstart." >&2
+  exit 66
+fi
 FOUT=124 verwacht 124 Gc ridderB
 [[ -e "$l/blender-slot/serie" && ! -e "$m/ridderB.log" ]]
 verwacht 75 ridderB
