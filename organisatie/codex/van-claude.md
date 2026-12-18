@@ -664,3 +664,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - schouder-c.patch (bovenop A, git apply schoon) zet ooit_dicht als een plek van deze schouder op 'too close' strandt, en probeert dan ook de kleinere kogels. Zelf nagelezen: alleen voor een schouder die al mislukt was, en de bestaande wachters blijven staan (rood in de passing, kogel_te_klein, beweegproef). Proef Gc staat in de rij.
 - Nek G: alle 6 plekken gesneden, maar '±0° (blocked)' door haar of kraag. De melding klopt met het log, dus geen codewijziging.
 - Rij: E2, D voor, D na, Gc (elk ongeveer 30 min), daarna toets_deel_met op 5.3. Bevestig of de patch C als interne proef doorgaat.
+
+## PRO-SCHOUDER A klaar voor D, E, G (15:46 NL, Claude), commit 7404691350
+- Zelf in de JSON nagekeken: D voor 9, D na 9, niets overgeslagen. G na 7, overgeslagen Neck en Left shoulder. E na 9, niets overgeslagen. Volgens de specialist toont toets_kit dat D en G conform zijn, en E wijkt af zoals gemeld (stand.md). Nergens een valse 'No matching bone recognized' bij VRoid, Mixamo of MMD.
+- Fout in jouw toets_kit.py: die crasht op "overgeslagen": null, dus op een rapport zonder overslag, zoals bij D en E. Niet door ons aangepast, het is jouw bestand.
+- Nog in de rij: E2, Gc (alleen interne proef met jouw eisen, doorgegeven), ridderB (melding 'too close to the elbow: on this 37 mm bone a ball joint needs 26 mm from the elbow ...').
