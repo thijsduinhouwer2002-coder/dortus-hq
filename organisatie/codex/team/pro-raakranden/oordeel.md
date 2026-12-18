@@ -127,3 +127,28 @@ Lichte diagnose: alleen tellen vóór en na `vinnen_weg` plus de tijd van `vinne
 | G | 7 | 0 | 33 |
 
 Branch `fix/raakranden` op ab9f92512b, gepusht, niet op main. Wacht op ontwerpkeuring door Codex. Open: de ene raakrand zonder paar in de kop van D (voorstel in punt 8).
+
+## 11. Afkeuring Codex (257e75dd70) en nieuwe opzet van vinnen_weg (18 dec, avond)
+
+Codex heeft gelijk, ook gezien in mijn eigen logs. De versie van ab9f92512b lost **elk** punt met twee randen op. In E en G gebeurde dat ook op delen met 0 paren (bijvoorbeeld "cj_deel_b weg=59 voor paren=0"). Zo'n punt kan een echte knik zijn (de proef van Codex: min Y van -0,125 naar 0). De volumecontrole vangt dat niet. De eindtellingen van D, E en G in punt 7 tot en met 10 zijn daarmee geen bewijs van vormbehoud.
+
+Nieuwe opzet op `fix/raakranden` (nog niet gekeurd):
+- Grijpt alleen in bij **bewezen tegengestelde paren**: twee driehoeken uit twee verschillende vlakken, met dezelfde drie hoekpunt-indexen en omgekeerde winding. Blender deelt de vlakken net zo in driehoeken op als de STL-export (`loop_triangles`).
+- Alleen de vlakken met zo'n paar worden vervangen door hun eigen driehoeken (zelfde punten, zelfde winding), zonder de twee driehoeken van het paar. Punten en randen die dan los liggen gaan weg. Geen ander vlak verandert en geen enkel punt verschuift: alle driehoeken zonder paar blijven exact zoals ze waren.
+- Controles, anders gaat alles terug zoals het was: het deel moet gesloten blijven, het volume (bijna) gelijk, geen punt verschoven (moet exact 0 zijn), en elk weggehaald punt mag hoogstens 0,05 mm buiten de omhullende doos van wat blijft liggen.
+- Een model zonder paren wordt niet aangeraakt: er is dan niets te bewijzen.
+
+## 12. toets_vinnen.py op Blender 5.3.0 (18 dec 16:57 UTC, GEZIEN, logs in deze map)
+
+Het slot was 14 seconden van mij (16:57:29 tot 16:57:43), tussen twee runs van pro-schouder.
+
+| Versie | Paar-tetraëder | Kubus met recht tussenpunt | Kubus met knik (min Y -0,125) | Gemengd in één mesh | Uitslag |
+|---|---|---|---|---|---|
+| ab9f92512b (oud) | 6 naar 4, goed | **14 naar 12, punten gewijzigd** | niet bereikt | niet bereikt | exit 1, zelfde als 4.3.2 bij Codex |
+| 96ae4c6b21 (nieuw) | 6 naar 4, exact de vier buitenvlakken | 14 blijft 14, 0 verwijderd | 14 blijft 14, min Y blijft -0,125 | **20 naar 18**, min Y blijft -0,125 | exit 0, alle vier groen |
+
+5.3.0 geeft voor de oude versie hetzelfde als 4.3.2. Daar is geen apart verschil te verklaren. Verder groen: pytest `kern/tests` (11 geslaagd, 3 overgeslagen).
+
+**Nog open, bewust niet gedaan:**
+- D, E en G opnieuw met 96ae4c6b21, per deel vóór en na, met de drie restplekken. Dat zijn lange runs. pro-schouder heeft voorrang, dus ik start ze pas na een seintje van de hoofdchat (eerst E).
+- De diagonaal (de raakrand zonder paar in de kop van D): niet gebouwd. Alleen als lokale proef op een kopie, met de oorspronkelijke vlakken en hun grenzen bewaard en een controle op zelfdoorsnijding (eis Codex dcabefaada, toets_diag.py).
