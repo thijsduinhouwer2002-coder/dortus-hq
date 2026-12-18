@@ -1,0 +1,72 @@
+diff --git a/producten/blender-gewrichten/kern/botten.py b/producten/blender-gewrichten/kern/botten.py
+--- a/producten/blender-gewrichten/kern/botten.py
++++ b/producten/blender-gewrichten/kern/botten.py
+@@ -207,6 +207,29 @@
+     return uit
+ 
+ 
++# PRO-SCHOUDER (18 dec, Cat Pilot): de arm heeft Shoulder.L (kop op het nekpunt) en Forearm.L, geen bovenarmbot.
++# herken() kent "shoulder" bewust niet (bij Mixamo en Rigify is dat het sleutelbeen), dus de schouder kwam nooit in de
++# lijst en daarom ook nooit in "Skipped": de bovenarm bleef stil aan de romp vast. Nu meldt de knop een gewricht dat
++# ontbreekt terwijl hetzelfde lid op die kant het andere gewricht wel heeft. Een rig zonder armen of benen meldt niets.
++LID_PAREN = (("SHOULDER", "ELBOW"), ("HIP", "KNEE"))
++GEEN_BOT_TEKST = "no bone for this joint found in the rig, so this part stays attached; place it by hand"
++
++
++def ontbrekend(lijst):
++    """Namen ("Left shoulder") van STANDAARD-gewrichten zonder herkend bot, alleen als hetzelfde lid op die kant het
++    andere gewricht wel heeft (schouder bij elleboog, heup bij knie). lijst: uitkomst van gewrichten()."""
++    namen = {n for _b, _k, n in lijst}
++    uit = []
++    for kant in ("Left", "Right"):
++        for a, b in LID_PAREN:
++            na, nb = f"{kant} {NAMEN[a]}", f"{kant} {NAMEN[b]}"
++            if na in namen and nb not in namen:
++                uit.append(nb)
++            elif nb in namen and na not in namen:
++                uit.append(na)
++    return uit
++
++
+ def _eenheid(v):
+     v = np.asarray(v, dtype=float)
+     n = np.linalg.norm(v)
+diff --git a/producten/blender-gewrichten/click_joints/betaald/rig.py b/producten/blender-gewrichten/click_joints/betaald/rig.py
+--- a/producten/blender-gewrichten/click_joints/betaald/rig.py
++++ b/producten/blender-gewrichten/click_joints/betaald/rig.py
+@@ -1115,6 +1115,8 @@
+         cursor = context.scene.cursor
+         oud_cursor = cursor.matrix.copy()
+         gelukt, overgeslagen = [], []
++        # PRO-SCHOUDER (18 dec): een gewricht zonder herkend bot nooit meer stil weg (Cat Pilot: beide schouders)
++        overgeslagen.extend(f"{n} ({_kern.GEEN_BOT_TEKST})" for n in _kern.ontbrekend(lijst))
+         # Opruimen na afloop: alleen meshes die tijdens deze knop zijn ontstaan en door niets meer gebruikt
+         # worden (17 nov run 25: 172 lege tussenmeshes bleven in het bestand). Oude data van de koper blijft.
+         al_er = set(bpy.data.meshes[:])
+diff --git a/producten/blender-gewrichten/kern/tests/test_kern.py b/producten/blender-gewrichten/kern/tests/test_kern.py
+--- a/producten/blender-gewrichten/kern/tests/test_kern.py
++++ b/producten/blender-gewrichten/kern/tests/test_kern.py
+@@ -30,6 +30,23 @@
+                                          ("J_Bip_R_UpperArm", "SHOULDER", "Right shoulder"),
+                                          ("J_Bip_R_LowerArm", "ELBOW", "Right elbow")]
+     assert ("J_Bip_L_Foot", "ANKLE", "Left ankle") in botten.gewrichten(namen, meer=True)
++
++
++def test_ontbrekend_gewricht_gemeld():
++    """PRO-SCHOUDER: Cat Pilot (Shoulder.L is geen schouder voor herken) meldt beide schouders; volledige rigs en een
++    rig zonder armen melden niets (geen valse waarschuwing)."""
++    cat = ["Hip", "Neck", "Head", "Shoulder.L", "Forearm.L", "Shoulder.R", "Forearm.R", "Thigh.L", "Shin.L", "Foot.L",
++           "Thigh.R", "Shin.R", "Foot.R", "ArmPointer.R", "ArmPointer.L", "LegPointer.R", "LegPointer.L"]
++    assert botten.ontbrekend(botten.gewrichten(cat)) == ["Left shoulder", "Right shoulder"]
++    mixamo = ["mixamorig:" + n for n in ("Hips", "Neck", "LeftShoulder", "LeftArm", "LeftForeArm", "RightShoulder",
++                                         "RightArm", "RightForeArm", "LeftUpLeg", "LeftLeg", "RightUpLeg", "RightLeg")]
++    assert botten.ontbrekend(botten.gewrichten(mixamo)) == []
++    rigify = ["DEF-spine.004", "DEF-shoulder.L", "DEF-upper_arm.L", "DEF-forearm.L", "DEF-shoulder.R",
++              "DEF-upper_arm.R", "DEF-forearm.R", "DEF-thigh.L", "DEF-shin.L", "DEF-thigh.R", "DEF-shin.R"]
++    assert botten.ontbrekend(botten.gewrichten(rigify)) == []
++    alleen_benen = ["Hips", "Thigh.L", "Shin.L", "Thigh.R", "Shin.R"]
++    assert botten.ontbrekend(botten.gewrichten(alleen_benen)) == []
++    assert botten.ontbrekend(botten.gewrichten(["Thigh.L", "Thigh.R", "Shin.R"])) == ["Left knee"]
+ 
+ 
+ def test_eindstop_en_spiegel():

@@ -14,10 +14,32 @@ Oorzaak: stille uitval in de herkenning, geen fout in het snijden. Correctie: na
 
 Niet doen (GOK, afgeraden): `Shoulder.L` als schouder herkennen. De kop staat midden in de borst op het nekpunt; een kogel daar snijdt door de romp. Het echte schouderpunt is de staart van dat bot. Dat vraagt een eigen regel en een proef, geen minimale correctie.
 
-## Ridder (Knight_0.blend): eerst de proefopstelling, dan pas Pro
+## Ridder (Knight_0.blend): schouders worden wel gemeld, de reden klopt niet met het log
 
-GEZIEN in de bottenlijst: het bestand heeft twee armatures, `rig` (Rigify, 170 botten) en `metarig`. Op `rig` kiest `gewrichten()` ORG-botten (`ORG-upper_arm.L`, `ORG-shin.L`, use_deform False), omdat die in de botvolgorde voor de DEF-botten staan. Het commentaar in `gewrichten()` zegt "de eerste met een vervormend bot gaat voor", maar de code kijkt niet naar use_deform (GEZIEN). In ruststand staan ORG en DEF wel op dezelfde kop, dus dat verklaart de plek niet (GEZIEN: zelfde coördinaten).
+Geen stille uitval: beide schouders staan in "Skipped" (GEZIEN, `held/Knight0-240.json` en `-320.json`). Wat ik nagemeten heb met `knight_rig.py` (in deze map, via het slot):
 
-GOK, wordt nu nagemeten (`knight_rig.py`): de studio-lader `commercie/filmpjes/studio/figuur_laden.py` neemt de eerste armature (`next(...)`), en dat is waarschijnlijk `metarig`, terwijl de meshes op `rig` staan. Dan zet `rust()` de verkeerde rig in ruststand, wordt de mesh in de houding van `rig` vastgezet en daarna `rig` weggegooid. Het log past daarbij: "[cj-spleet] bot buiten de dij" op 9 van 12 hoogtes, "the bone sits near the skin" bij elke schouderkogel, en knieën en nek "joint outside the mesh". Dan is de ridder-uitslag een fout in onze proefopstelling, niet wat een koper krijgt.
+- Mijn eerste vermoeden (studio-lader pakt `metarig`) is FOUT. De lader pakt `rig`, de eerste armature, en daar hangen alle meshes aan (GEZIEN: VOLGORDE `['rig', 'metarig']`, `Man`, `Helmet`, `BreastPlate` enz. met Armature-modifier `rig`).
+- Op `rig` kiest `gewrichten()` ORG-botten (use_deform False) in plaats van DEF-botten. Het commentaar in `gewrichten()` belooft "de eerste met een vervormend bot gaat voor", de code doet dat niet (GEZIEN). Maar ORG en DEF staan hier op dezelfde plek, ook in de scène (verschil hooguit 3 mm in modelmaat, GEZIEN). Dat is dus niet de oorzaak van de ridder-uitslag.
+- Het log (`dortus-lokaal/sjabloon/knight0.log`) zegt bij elke schouderpoging "only a tiny ball fits here (the bone sits near the skin)", met kogels van 3,0 en 3,5 mm op een arm van 22 mm breed (GEZIEN). De lijst voor de koper zegt toch "too close to another joint, keep 26 mm apart". De gemelde reden is dus niet de reden waarop de laatste plekken strandden (GOK: `reden_eerste`/`kleinere_maten` in `betaald/rig.py` zet de "too close" van de eerste plek boven de latere). Ook "bot buiten de dij" op 9 van 12 hoogtes in `[cj-spleet]`: de botten van deze rig lopen dicht langs of buiten de huid van het pantser (GEZIEN in log, oorzaak in de rig GOK).
+- Knieën en nek "joint outside the mesh": niet verder uitgezocht. De gemeten afstand van botkop tot huid van `Man` is 0,07 (knie) tot 0,17 (nek) modelmaat, zonder teken, dus binnen of buiten blijft open.
 
-Vervolg in deze map zodra het slot vrij is.
+Gevolg: voor de ridder is er geen minimale correctie. Wel een tweede klus: de melding bij de schouder moet de echte reden geven ("the bone sits near the skin"), anders zoekt een koper op de verkeerde plek.
+
+## VRoid E en G (kits-eg-opnieuw): gemeld, niet stil
+
+E: "Right shoulder (joint outside the mesh)". G: "Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short))" (GEZIEN in `E-uitslag.json` en `G-uitslag.json`). Beide gemeld, dus buiten de eis "geen stille uitval". Oorzaak is plaatsing aan één kant terwijl de andere kant lukt: GOK dat de botkop van de bovenarm na Make watertight net buiten de huid valt (E) of dat de arm tegen de romp ligt (G). Niet nagemeten: een herbouw van E of G kost 36 tot 37 minuten Blender per avatar.
+
+Suggestie (GOK, niet getest): in `_uit_rig` bij een kogel met de kop buiten elk deel eerst punten op 10, 20 en 30% langs het bot proberen voor "joint outside the mesh"; `kogel_schuif` schuift daarna toch al langs het bot.
+
+## Correctie: `schouder.patch` (alleen Cat Pilot-soort uitval)
+
+- `kern/botten.py`: nieuwe `ontbrekend(lijst)` en `GEEN_BOT_TEKST`. Meldt een STANDAARD-gewricht zonder herkend bot alleen als hetzelfde lid op die kant het andere gewricht wel heeft (schouder bij elleboog, heup bij knie). Een rig zonder armen of benen meldt niets; Mixamo, Rigify en VRoid melden niets (toets).
+- `click_joints/betaald/rig.py`: één regel na `gelukt, overgeslagen = [], []`: die namen gaan in `overgeslagen`.
+- `kern/tests/test_kern.py`: `test_ontbrekend_gewricht_gemeld` (Cat Pilot, Mixamo, Rigify, alleen benen, één knie mist).
+- Niet aangeraakt: `naden.py`, `e2e/toetsen_dun.py`, `grof_net.py`.
+
+Getest:
+- `git apply --check` op main: schoon (GEZIEN).
+- `pytest kern/tests/test_kern.py`: 12 geslaagd, ook `test_namen_zoals_pro` (meer dan 100 namen, 0 fout) (GEZIEN).
+- Cat Pilot 240 mm met Pro 1.2.30 plus patch (kopie van de zip in mijn kladmap, nooit main): zelfde 5 gewrichten, 6 delen, elk deel 1 stuk, en nu "Skipped: Left shoulder (no bone for this joint found in the rig, so this part stays attached; place it by hand); Right shoulder (...); Left hip (...); Right hip (...)" (GEZIEN, `dortus-lokaal/sjabloon/pro-schouder/CatPilot-240.json` en `cat.log`).
+- Niet getest: de e2e-reeks in Blender, en de ridder met de patch (daar verandert niets, want alle vier gewrichten per lid worden herkend).
