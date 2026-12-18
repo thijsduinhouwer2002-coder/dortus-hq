@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Lokale integratieproef met een nep-Blender. Geen toegang tot bestaande HP-taken.
+set -eu
+runner="$(cd "$(dirname "$0")" && pwd)/blender_serie.sh"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cd "$tmp"
+export DORTUS_HP="$tmp/test hp"
+l="$DORTUS_HP/dortus-lokaal"
+m="$l/pro-schouder"
+eg="$l/kits-eg-2026-12-17"
+tools="$DORTUS_HP/tools/blender/blender-5.3.0-windows-x64"
+mkdir -p "$tools" "$m/zips" "$eg/a" "$eg/src/ontwerp/voorbeeldfiguur/bron" "$l/held/dl" commercie/filmpjes/studio
+touch "$eg/a/AvatarSample_G.vrm" "$eg/src/ontwerp/voorbeeldfiguur/bron/bouw.py" "$l/held/dl/Knight_0.blend" commercie/filmpjes/studio/proef_figuur.py
+touch "$m/zips/pro-eg-c-diag.zip" "$m/zips/pro-schouder-b.zip"
+cat > "$tools/blender.exe" <<'FAKE'
+#!/usr/bin/env bash
+set -eu
+[[ -d "$DORTUS_HP/dortus-lokaal/blender-slot" ]]
+echo "${!#}" >> starts
+case "${!#}" in
+  */c-G) [[ $8 == */pro-eg-c-diag.zip && $9 == */AvatarSample_G.vrm && ${10} == 30 ]] ;;
+  */ridderB) [[ $CJ_NAAM == Knight0 && $8 == */pro-schouder-b.zip && ${11} == Sword,Shield ]] ;;
+  *) exit 88 ;;
+esac
+while [[ -e wacht ]]; do sleep .05; done
+exit "${FOUT:-0}"
+FAKE
+chmod +x "$tools/blender.exe"
+verwacht() {
+  local code=$1 rc=0
+  shift
+  bash "$runner" "$@" || rc=$?
+  [[ $rc == "$code" ]] || { echo "verwacht $code kreeg $rc"; exit 1; }
+}
+export TMPDIR="$tmp"
+touch wacht
+bash "$runner" Gc ridderB &
+eerste=$!
+for i in {1..100}; do [[ -s starts ]] && break; sleep .05; done
+[[ -s starts ]]
+verwacht 75 Gc
+[[ -e "$l/blender-slot/serie" ]]
+rm wacht
+wait "$eerste"
+[[ ! -d "$l/blender-slot" ]]
+verwacht 73 Gc
+verwacht 64 ridderB Gc
+[[ $(cat starts) == "$(printf '%s\n' "$m/c-G" "$m/ridderB")" ]]
+rm "$m/c-G.log" "$m/ridderB.log"
+FOUT=7 verwacht 7 Gc ridderB
+[[ ! -d "$l/blender-slot" && ! -e "$m/ridderB.log" ]]
+rm "$m/c-G.log"
+FOUT=124 verwacht 124 Gc ridderB
+[[ -e "$l/blender-slot/serie" && ! -e "$m/ridderB.log" ]]
+verwacht 75 ridderB
+echo "OK: uitsluiting, volgorde, herhaling, foutcode en blokkade bij onzekere stop"
