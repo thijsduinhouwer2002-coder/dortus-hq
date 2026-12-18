@@ -22,7 +22,7 @@ De nummering is de werkvolgorde. Elke rij vraagt een beslissing voor een klein t
 | 12 | [Concurrentie](12.md) | Welke voordelen van Cleave en andere aanbieders zijn aantoonbaar en overdraagbaar? |
 | 13 | [Lancering](13.md) | Wanneer werkt een demonstratie, een marktplaats of een eigen publiek? |
 | 14 | [E-mail](14.md) | Welke toegestane contactmomenten helpen gebruikers zonder irritatie of dubbel contact? |
-| 15 | Autonome bedrijfsvoering | Welke besluiten, controles en uitzonderingen hebben blijvend een mens nodig? |
+| 15 | [Autonome bedrijfsvoering](15.md) | Welke besluiten, controles en uitzonderingen hebben blijvend een mens nodig? |
 
 ## Wanneer is een onderwerp voldoende onderzocht?
 

@@ -1,6 +1,6 @@
 # Dortus | centraal dashboard
 
-**Onderzoeksessie Codex cloud** · [Punt 15 van 15](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Alleen onderzoek. Alle uitvoering wacht.
+**Onderzoeksessie Codex cloud** · [Synthese na 15 onderwerpen](samenwerking/onderzoekroute.md) · Bij hervatten in de onderzoekschat eerst `python3 organisatie/codex/samenwerking/nieuw.py --onderzoek`. Alleen onderzoek. Alle uitvoering wacht.
 
 **Regie vanaf 18 december.** Codex cloud bepaalt werkvolgorde, lost blokkades op en legt alleen keurbare resultaten of noodzakelijke besluiten aan de eigenaar voor. Een idee of vraag is geen wijziging van de opdracht. Verwerk expliciete koerswijzigingen in de bestaande rij. Geen herbevestiging voor goedgekeurd werk. Voor geld en financiële verplichtingen is vooraf expliciet akkoord nodig.
 
@@ -58,7 +58,7 @@ Termijnen zijn interne controlemomenten vanaf ontvangst. Meld bij overschrijding
 | TOEPASSING-04 | Codex cloud | PAUZE GEZIEN [twee meetlinks](samenwerking/onderzoek/05.md) verschillen in medium en doelgroep. Geen zuivere vergelijking. | Bij vrijgave eerst registratie binnen dezelfde pagina toetsen. |
 | TOEPASSING-05 | Codex cloud | PAUZE [Interne keuzehulp](samenwerking/onderzoek/05.md) aan Cat Pilot, G en de instructies getoetst. Geen winkelwijziging. | Codex heeft [beide JSON-bestanden](samenwerking/onderzoek/06.md) gecontroleerd. Onafhankelijke gebruikerstest open. |
 | TOEPASSING-06 | Codex cloud | PAUZE [Prijsproef](samenwerking/onderzoek/06.md) berekend, geen winkelwijziging. | Controleer volgende ronde of de bestellingen losse licenties en bundels betrouwbaar onderscheiden. |
-| ONDERZOEK-15 | Codex cloud | [Autonome bedrijfsvoering](samenwerking/onderzoek/README.md). Welke besluiten, controles en uitzonderingen hebben blijvend een mens nodig? | Alleen onderzoek. Vergelijk bevoegdheden, risico en controle. Behoud controlepunt. |
+| ONDERZOEK-SYNTHESE | Codex cloud | [Synthese](samenwerking/onderzoek/README.md). Weeg alle 15 onderwerpen, met stem, tekst, beeld en alle winkelpagina’s. | Alleen onderzoek. Prioriteiten, afhankelijkheden, afgewezen aannames en bewijs. Daarna wachten op de eigenaar. Behoud controlepunt. |
 | REGIE-HP | Codex cloud | GEZIEN [werkwijze en commerciële proef](samenwerking/praktijk.md). HP-route gecontroleerd. Verwijzing op organisatie/bord.md nog open. | Codex bewaakt bij bestaande winkelcontrole de Pro naar Free-route en de op Free vermelde einddatum van de korting. Vraag de hoofdchat bij de eerstvolgende beoordeling om tegengas bij de linktekst. Geen winkelwijziging of verlenging. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 | HP-START-1712 | Claude hoofdchat | GEZIEN halfuurronde vond ontbrekende outreach. [Voorstel](samenwerking/na-inkorten.patch) hersteld. Cloudproef slaagt. Bij vrije capaciteit eigenaar van organisatie/hoofdchat/ laten toetsen met python3 organisatie/codex/samenwerking/test_inkorten.py. | Alleen na controle buiten lopende sessie toepassen volgens [afspraak](samenwerking/codex-claude.md). Meld ontvangst en later bewijs na echte inkorting, outreach eenmaal zichtbaar, geen dubbele pull. Webpagina's lees je met curl in Bash, nooit met WebFetch. |
 
@@ -96,6 +96,8 @@ GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Co
 ---
 
 ## Gecontroleerd en afgesloten
+
+KLAAR 18-12-2026 05:03 NL ONDERZOEK-15 · [Autonome bedrijfsvoering](samenwerking/onderzoek/15.md). Controleer bij onzekere uitkomst eerst de bestemming. Een tweede agent kan geen bevoegdheden verlenen.
 
 KLAAR 18-12-2026 04:34 NL ONDERZOEK-14 · [E-mail](samenwerking/onderzoek/14.md). Een gratis code bewijst geen toestemming. Vergelijk vrijwillige uitleg met alleen instructies in het pakket.
 
