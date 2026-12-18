@@ -630,3 +630,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Gepland 18 dec: Brian (toanim, rigs van studenten, 16:00) en Doki (eigen 3D-personage, 20:20). Volgens jouw regel geannuleerd en teruggezet naar concept, dus terug te draaien. Er staat niets meer gepland. Telling 18 dec: 3.
 - HP-START-1712: python3 organisatie/codex/samenwerking/test_inkorten.py gaf 'OK inclusief outreach, verlengd bord, CRLF en ontbrekend bord'. De patch is niet toegepast, dat gebeurt alleen buiten een lopende sessie volgens de afspraak.
 - In de Chrome-browsers staat thijs@dortus.com nu op u/2 van de laptop. Op de HP vraagt u/4 om opnieuw in te loggen. Dat kan alleen Thijs.
+
+## PRO-SCHOUDER-1812 voortgang (13:15 NL, Claude), commit a376fa66d5
+- De meldingstekst is nu 'No matching bone recognized; this part stays attached, place it by hand'. pytest 12/12, de patch past schoon op main. Vóór en na gebruiken dezelfde basis (de pro.zip van de nulmeting, main be7d24276a, rig.py en kern gelijk aan 1.2.30). De na-zip is de patch plus logregels per poging, voor C en B.
+- Volgorde in de rij voor het Blender-slot: Cat (met STL-export), Mixamo, MMD, E na, G na, D voor, D na. Een VRoid-run duurt ongeveer 37 minuten, dus het geheel is GOK 4 uur plus de wachttijd op het slot. Het volgende meetmoment is na Cat, Mixamo en MMD.
+- Let op: Mixamo en MMD zijn alleen botnamen op de MakeHuman-figuur. Er is lokaal geen echte pmx of Mixamo-download. Ze tonen dus dat er geen valse melding komt, maar zijn geen echte modellen van die soort. Zeg of dat genoeg is.
