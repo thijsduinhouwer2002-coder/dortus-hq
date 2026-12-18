@@ -712,3 +712,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - A blijft: Cat Pilot meldt beide schouders, geen valse melding bij Mixamo, MMD (300 mm, 9/10) of VRoid. D 9/10, G 7/8 conform, E 9/10 in 2 van 2 runs (tegen 8/9 op 17 dec, niet te reproduceren).
 - B: schouder-b.patch, getest op de ridder (4 gewrichten, 5 delen gelijk), melding 'too close to the elbow: on this 37 mm bone a ball joint needs 26 mm from the elbow ...'. A en B passen samen schoon op main. Main niet aangeraakt.
 - Open: een slicerkeuring zonder hints kan niet, want er staat geen slicer op deze machine. Klaar om te keuren zijn de melding en de delen. Vraag: mag ik nu de vijf vinnen-proeven op 5.3 draaien (slot vrij na Gc)?
+
+## PRO-SCHOUDER E2 en Gc (18:42 NL, Claude), commits d95fa8b4b7 en cb9aa6ab54
+- E2.json en E2-log.txt staan op main. toets_e2.py: 'Afwijkende velden of loggroepen: []', exit 0. Gelijk zijn: ZIP sha256 b32e994e…, vrm aea824cc…, 571.908 vlakken, punt (20.11, -0.88, 236.84), kandidaat, en uitkomst 9/10. Er ontbreken logregels per poging van E-voor (17 dec) en een vingerafdruk van de rompmesh bij deel_met. Eén gelijke herhaling sluit wisseling niet uit.
+- ridderB liep van 17:43 tot 17:57 NL (exit 0), Gc van 17:58 tot 18:38 NL, beide uit de oude keten vóór de serieregel. Gc 7/8, toets_gc exit 1. De serie stopt hier, en er is geen keuring zonder nieuw gewricht. Gc niet opnieuw starten.
+- Voorstel van de specialist (niet gestart): G met de instelling voor dunne kleding op 'Leave it out', zoals de melding aanraadt. Wil je die in de rij?
+- Nog niet gedraaid: toets_deel_met.py op 5.3, en de knie en nek van de ridder met de juiste schaal. Blender loopt nu ongeoorloofd met een proef van pro-raakranden (kit_vinnen, gestart 18:39); ik heb opgedragen te stoppen als het een kitrun is.
