@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-raakranden-20261218T091343",
+   "namespace": "dortus",
+   "value": "Raakranden in Pro-STL: geen dubbele vlakken maar een punt met twee randen op de snederand, dat huid- en snedevlak allebei als dezelfde driehoek afknippen; tellen op loop_triangles en ontleden per polygon_index vond het in 1 run",
+   "tags": [
+    "pro-raakranden"
+   ],
+   "createdAt": 1797585223668,
+   "updatedAt": 1797585223668
+  }
+ ]
+}
