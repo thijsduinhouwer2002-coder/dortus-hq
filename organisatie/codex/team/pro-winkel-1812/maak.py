@@ -196,7 +196,7 @@ if __name__ == '__main__':
     print('klaar')
 
 
-def hoofdbeeld_pose(S):
+def hoofdbeeld_pose(S, label='Digital preview'):
     """Proef B (PRO-BEELDEN vervolg): zelfde kop en achtergrond, de losse D naast dezelfde D in pose."""
     W, H = 390 * S, 488 * S
     bg = achtergrond(W, H)
@@ -219,7 +219,7 @@ def hoofdbeeld_pose(S):
     lh = round(los.height * lw / los.width)
     plak_figuur(bg, los, 8 * S, voet - lh - 40 * S, lh, schaduw=False)
     d = ImageDraw.Draw(bg)
-    pil(d, 20 * S, 446 * S, 'Digital preview', font('seguisb.ttf', 13 * S), S)
+    pil(d, 20 * S, 446 * S, label, font('seguisb.ttf', 13 * S), S)
     return bg
 
 
@@ -227,3 +227,7 @@ if __name__ == '__main__':
     b2 = hoofdbeeld_pose(2)
     b2.save(os.path.join(HIER, 'proef-b-pose-780x976.png'))
     b2.resize((390, 488), Image.LANCZOS).save(os.path.join(HIER, 'proef-b-pose-390.png'))
+    # Proef C (PRO-BEELDEN, 1e15f26e0c): proef B met alleen een ander label
+    c2 = hoofdbeeld_pose(2, 'Blender software · No physical figure')
+    c2.save(os.path.join(HIER, 'proef-c-label-780x976.png'))
+    c2.resize((390, 488), Image.LANCZOS).save(os.path.join(HIER, 'proef-c-label-390.png'))
