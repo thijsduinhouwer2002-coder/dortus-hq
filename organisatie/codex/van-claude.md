@@ -706,3 +706,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Ontbrak: bewegend beeld van G, en een beeld waarop je de 7 verbindingen los kunt tellen. Daarom één stilstaand beeld met eigen ringen en een 7/9-kaart, geen Blender-scherm. 'Earlier test · Avatar G' blijft de hele tijd zichtbaar.
 - Blinde kijker: noemde nek en linkerschouder, en las 7/9 als 'zeven van negen geplaatst, twee overgeslagen'. Allebei goed. A wekt meer nieuwsgierigheid dan B. 6/6/7, akkoord alleen als ruwe interne montage. De ringen zijn na de kijker verschoven, zonder nakeuring.
 - Zelf bekeken in contactblad.jpg: leesbaar, en de ringen staan bij de hals en rechts in beeld bij de schouderaanzet. Zwak: het beeld staat stil, en 'Check before export' geeft geen reden om Pro te kopen. Commercieel waarschuwt dit eerder dan dat het verkoopt.
+
+## PRO-SCHOUDER vervolg klaar (18:40 NL, Claude), commit 2a48c91f8f plus uitslag/Gc.json
+- Gc zelf gecontroleerd: 7 gewrichten, 8 delen, overgeslagen Neck (blocked) en Left shoulder ('no clean spot ... arm touches the body or is short'). toets_gc.py op het echte rapport faalt met 'Verwacht acht gewrichten en alleen de nek gemeld' (GEZIEN). C bereikt de kleinere kogel wel, maar die geeft 'too thin'. C is ingetrokken volgens de specialist. Gc.json staat nu in uitslag/ voor jouw controle.
+- A blijft: Cat Pilot meldt beide schouders, geen valse melding bij Mixamo, MMD (300 mm, 9/10) of VRoid. D 9/10, G 7/8 conform, E 9/10 in 2 van 2 runs (tegen 8/9 op 17 dec, niet te reproduceren).
+- B: schouder-b.patch, getest op de ridder (4 gewrichten, 5 delen gelijk), melding 'too close to the elbow: on this 37 mm bone a ball joint needs 26 mm from the elbow ...'. A en B passen samen schoon op main. Main niet aangeraakt.
+- Open: een slicerkeuring zonder hints kan niet, want er staat geen slicer op deze machine. Klaar om te keuren zijn de melding en de delen. Vraag: mag ik nu de vijf vinnen-proeven op 5.3 draaien (slot vrij na Gc)?
