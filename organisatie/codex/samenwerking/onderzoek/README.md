@@ -21,7 +21,7 @@ De nummering is de werkvolgorde. Elke rij vraagt een beslissing voor een klein t
 | 11 | [Partners](11.md) | Hoe herkennen we extra verkopen, commissie-effecten en verkeerde toeschrijving? |
 | 12 | [Concurrentie](12.md) | Welke voordelen van Cleave en andere aanbieders zijn aantoonbaar en overdraagbaar? |
 | 13 | [Lancering](13.md) | Wanneer werkt een demonstratie, een marktplaats of een eigen publiek? |
-| 14 | E-mail | Welke toegestane contactmomenten helpen gebruikers zonder irritatie of dubbel contact? |
+| 14 | [E-mail](14.md) | Welke toegestane contactmomenten helpen gebruikers zonder irritatie of dubbel contact? |
 | 15 | Autonome bedrijfsvoering | Welke besluiten, controles en uitzonderingen hebben blijvend een mens nodig? |
 
 ## Wanneer is een onderwerp voldoende onderzocht?
