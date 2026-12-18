@@ -223,6 +223,44 @@ def hoofdbeeld_pose(S, label='Digital preview'):
     return bg
 
 
+
+def hoofdbeeld_gelijk(S, label='Blender software · No physical figure'):
+    """Proef D (PRO-BEELDEN, fc1d9581e1): proef C, maar de geposeerde D even hoog als de losse D.
+    Hoogte = dichte figuur (alfa boven 100), van kruin tot voet; beide op dezelfde voetlijn."""
+    W, H = 390 * S, 488 * S
+    bg = achtergrond(W, H)
+    d = ImageDraw.Draw(bg)
+    fn = font('segoeuib.ttf', 17 * S)
+    d.text((20 * S, 18 * S), 'Click Joints Pro', font=fn, fill=WIT)
+    d.text((20 * S + d.textlength('Click Joints Pro', font=fn), 18 * S), '  ·  Blender add-on',
+           font=font('seguisb.ttf', 17 * S), fill=GOUD)
+    fk = font('segoeuib.ttf', 27 * S)
+    d.text((20 * S, 50 * S), 'Turn your VRoid avatar', font=fk, fill=WIT)
+    d.text((20 * S, 84 * S), 'into jointed STL parts', font=fk, fill=WIT)
+    hoog = 290 * S
+    voet = 436 * S
+
+    def dicht(f):
+        return f.split()[3].point(lambda v: 255 if v > 100 else 0).getbbox()
+
+    los = uitgetrokken()
+    lb = dicht(los)
+    kl = hoog / (lb[3] - lb[1])
+    lh = round(los.height * kl)
+    lw = round(los.width * kl)
+    pose = figuur()
+    pb = dicht(pose)
+    kp = hoog / (pb[3] - pb[1])
+    ph = round(pose.height * kp)
+    pw = round(pose.width * kp)
+    px = W - 18 * S - pw
+    plak_figuur(bg, pose, px, voet - round(pb[3] * kp), ph)
+    plak_figuur(bg, los, 8 * S, voet - round(lb[3] * kl), lh, schaduw=False)
+    d = ImageDraw.Draw(bg)
+    pil(d, 20 * S, 446 * S, label, font('seguisb.ttf', 13 * S), S)
+    return bg, (lw, pw)
+
+
 if __name__ == '__main__':
     b2 = hoofdbeeld_pose(2)
     b2.save(os.path.join(HIER, 'proef-b-pose-780x976.png'))
@@ -231,3 +269,7 @@ if __name__ == '__main__':
     c2 = hoofdbeeld_pose(2, 'Blender software · No physical figure')
     c2.save(os.path.join(HIER, 'proef-c-label-780x976.png'))
     c2.resize((390, 488), Image.LANCZOS).save(os.path.join(HIER, 'proef-c-label-390.png'))
+    d2, maten = hoofdbeeld_gelijk(2)
+    d2.save(os.path.join(HIER, 'proef-d-gelijk-780x976.png'))
+    d2.resize((390, 488), Image.LANCZOS).save(os.path.join(HIER, 'proef-d-gelijk-390.png'))
+    print('proef D breedtes (2x):', maten)
