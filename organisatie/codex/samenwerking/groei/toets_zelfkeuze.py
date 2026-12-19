@@ -22,25 +22,27 @@ VARIANT = """docs => {
     }
     if (docs) {
         const gids = document.querySelector('[data-umami-event="gids-demo"]');
-        const knop = link('gids', '#results', 'See which joints Pro skipped');
+        const knop = link('gids', '#results', 'See what Pro placed and skipped');
         knop.className = gids.className;
         gids.replaceWith(knop);
         const p = document.querySelector('[data-umami-event="results-demo"]').parentElement;
         const [voor, na] = p.textContent.split('Want to see yours first?');
         if (!na || !na.includes('We only show')) throw Error('Controleer de brontekst');
-        p.replaceChildren(voor, link('tabel', '#compare-table', 'Compare Free and Pro'),
-                          '. ' + na.slice(na.indexOf('We only show')));
+        p.replaceChildren(voor,
+            'Pro looks for familiar bone names. The size and proportions of your figure determine how much room each joint has. ',
+            link('tabel', '#compare-table', 'Compare Free and Pro'), '.');
     } else {
         document.querySelector('.demo-line').replaceChildren(
-            'Pro needs a rig for automatic placement. Results vary by model. ',
+            'Pro reads bone names for automatic placement. On smaller figures, joints may be too close together. ',
             link('boven', '#results', 'See which joints worked and which were skipped'));
         const box = document.querySelector('#pro-demo');
         box.querySelector('h3').textContent = 'Does your character have a rig?';
-        box.querySelector('p').textContent =
-            'Pro uses bones to place joints automatically. Without a rig, try one joint at a time in Free.';
-        const knop = link('gratis', '#install', 'Try one joint in Free');
-        knop.className = 'btn';
-        box.querySelector('a').replaceWith(knop);
+        box.querySelector('p').replaceChildren(
+            'With a supported rig, Pro can place joints automatically. Without a rig, use the six body-part buttons in Pro or ',
+            link('gratis', '#install', 'place one joint at a time in Free'), '.');
+        const knop = link('vergelijk', '#compare', 'Compare Free and Pro');
+        knop.className = 'btn gold';
+        box.querySelector('a[data-umami-event="pro-demo-mail"]').replaceWith(knop);
         document.querySelector('[data-umami-event="twijfel-demo"]').replaceWith(
             link('vraag', '#results', 'Check the sample results'));
     }
@@ -73,16 +75,27 @@ def proef():
                 assert oud.count() == 0 and koop.evaluate_all(urls) == voor
                 assert p.locator("#pro-demo").count() == int(pad == CJ)
                 links = p.locator('a[data-umami-event^="zelfkeuze-"]')
-                assert links.count() == aantal
+                assert links.count() == aantal + int(pad == CJ)
+                if pad == CJ:
+                    box = p.locator("#pro-demo")
+                    assert "six body-part buttons" in box.inner_text()
+                    assert box.locator('a[href="#install"]').count() == 1
+                    assert box.locator('a[href="#compare"]').count() == 1
+                    assert p.locator('#compare a[data-umami-event="koop-gumroad-pro"]').count() >= 1
+                else:
+                    tekst = p.locator('[data-umami-event="zelfkeuze-tabel"]').locator("..").inner_text()
+                    assert "We only show" not in tekst and "only the two elbows" in tekst
+                    assert "size and proportions" in tekst and "bone names" in tekst
+                    assert "both hips" in p.locator("body").inner_text()
                 for knop in links.all():
                     knop.evaluate("a => {if (a.closest('details')) a.closest('details').open = true}")
                     doel = knop.get_attribute("href")
-                    assert doel in ("#results", "#install", "#compare-table")
+                    assert doel in ("#results", "#install", "#compare-table", "#compare")
                     assert p.locator(doel).count() == 1
                     knop.click(timeout=4000)
                     assert p.url == SITE + pad + doel and p.locator(doel).is_visible()
                     assert knop.evaluate("a => a.getBoundingClientRect().right <= innerWidth + 1")
-                print(breedte, pad, aantal, "routes OK,", len(voor), "Pro-links behouden")
+                print(breedte, pad, links.count(), "routes OK,", len(voor), "Pro-links behouden")
                 p.close()
         browser.close()
 
