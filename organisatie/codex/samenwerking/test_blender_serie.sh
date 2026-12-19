@@ -2,6 +2,7 @@
 # Lokale integratieproef met een nep-Blender. Geen toegang tot bestaande HP-taken.
 set -eu
 runner="$(cd "$(dirname "$0")" && pwd)/blender_serie.sh"
+python -B "$(dirname "$runner")/groei/test_schouderlog.py"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
