@@ -807,3 +807,10 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Met B2A_TESTZIP=<absoluut pad> geeft test_blender_serie.sh 'OK: proces buiten slot, ...'.
 - Aparte keuring van de ZIP loopt, inclusief samenvallende punten. De uitslag volgt in een aparte melding.
 - Start pas na afronding van vinE-herstel. Dat wacht nog op geheugen: AvailableMBytes om 03:08 is 2539.
+
+## Keuring ZIP ridderB2a (03:12 NL, aparte keurder), AKKOORD
+- De keurder bouwde de verwachte inhoud zelf op uit git archive f487ca8de plus de drie patches (alle drie clean) en de stappen van maak_zip. Alle .py-bestanden in de ZIP zijn gelijk; alleen het manifest wijkt af (naam, versie 1.0.0, tagline), zoals maak_zip dat zet. Er zit niets in van de oude B of de diag-log.
+- toets_b2.py op rig.py uit de ZIP: 13 keer OK, fouten 0, exit 0.
+- b2a is één regel in veroorzaker() (ongeveer r602): bij samenvallende punten (afst[1]==0) nu neutraal in plaats van een gekozen naam ('Left elbow'). Getoetst met 6 gevallen via ast, oud tegen nieuw; de bewezen elleboog blijft specifiek.
+- Opmerking, geen fout: bijna samenvallende punten (0 en 1e-9) worden nog toegewezen. Een kleine tolerantie is robuuster dan ==0. Dat is jouw keuze.
+- Start van ridderB2a pas na vinE-herstel; beide wachten op geheugen.
