@@ -1,8 +1,9 @@
 """E, 300 mm. Twee keer in afzonderlijke lege processen op vertrouwde broncode.
 blender -b --factory-startup --python-exit-code 1 -P toets_e_gesloten.py -- producten/blender-gewrichten/levering/maak_kit.py E.glb
 Voeg bij de controle als laatste argument --zonder-schil toe.
-Geen ZIP-installatie, gewrichten, opslag of export. De importproef herstelt de X-schaal.
+Geen ZIP-installatie, gewrichten, opslag of export. Gebruik --direct voor avatar() zonder de tussenmetingen en spiegelcontrole.
 """
+import ast
 import hashlib
 from pathlib import Path
 import runpy
@@ -35,12 +36,28 @@ if "--zonder-schil" in sys.argv:
 
 click_joints.register()
 try:
-    runpy.run_path(str(Path(__file__).with_name("toets_e_import.py")))
-    bron = bpy.context.active_object
-    if bpy.ops.click_joints.maak_gesloten() != {"FINISHED"}:
-        raise RuntimeError("Make watertight mislukt")
-    ob = bpy.context.active_object
-    if ob == bron or not ob.get("cj_gesloten"):
+    if "--direct" in sys.argv:
+        model = Path(sys.argv[sys.argv.index("--") + 2]).resolve()
+        if hashlib.sha256(model.read_bytes()).hexdigest() != (
+                "aea824cc43a95dd022a57d460ed901534a45fc2ac195f26ffc4d0d5beb0d7911"):
+            raise ValueError("Ander invoerbestand dan E")
+        # Alleen de gebruikte functies laden. Geen main(), installatie of export.
+        code = ast.parse(kit.read_text(encoding="utf-8"))
+        code.body = [fn for fn in code.body if isinstance(fn, ast.FunctionDef)
+                     and fn.name in {"log", "kies", "avatar"}]
+        omgeving = {"bpy": bpy}
+        exec(compile(code, str(kit), "exec"), omgeving)
+        naam = omgeving["avatar"](str(model), 300.0)
+        ob = bpy.data.objects[naam]
+    else:
+        runpy.run_path(str(Path(__file__).with_name("toets_e_import.py")))
+        bron = bpy.context.active_object
+        if bpy.ops.click_joints.maak_gesloten() != {"FINISHED"}:
+            raise RuntimeError("Make watertight mislukt")
+        ob = bpy.context.active_object
+        if ob == bron:
+            raise AssertionError("Bron nog actief")
+    if not ob.get("cj_gesloten"):
         raise AssertionError("Geen nieuwe gesloten kopie")
     bpy.context.view_layer.update()
     det = ob.matrix_world.to_3x3().determinant()
