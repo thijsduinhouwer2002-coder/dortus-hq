@@ -48,8 +48,9 @@ namen = ["Neck"] + [kant + " " + soort for kant in ("Left", "Right")
                     for soort in ("elbow", "knee", "shoulder", "hip")]
 r.update(delen=10, stl=10, gewrichten=[naam + " · demo" for naam in namen])
 pad.write_text(json.dumps(r))
-for i in range(8):
-    (mapnaam / "parts" / f"{i}.stl").write_text("test")
+# Alleen een structurele proef met één driehoeksrecord per bestand.
+for naam in ["a", "b"] + list(range(8)):
+    (mapnaam / "parts" / f"{naam}.stl").write_bytes(bytes(80) + (1).to_bytes(4, "little") + bytes(50))
 RESULTAAT
   fi
   if [[ ${PROEF:-} == fout ]]; then sed -i 's/"open":\[\]/"open":["a"]/' "$uit/uitslag.json"; fi
@@ -195,7 +196,18 @@ ANDERS
   cp "$tmp/volledig.json" "$rapport"
   mv "$oud-herstel/parts/a.stl" "$tmp/deel.stl"
   verwacht 65 ridderB2a
-  mv "$tmp/deel.stl" "$oud-herstel/parts/a.stl"
+  deel="$oud-herstel/parts/a.stl"
+  for lengte in 83 133 135; do
+    python - "$tmp/deel.stl" "$deel" "$lengte" <<'KORT'
+from pathlib import Path
+import sys
+Path(sys.argv[2]).write_bytes((Path(sys.argv[1]).read_bytes() + bytes(1))[:int(sys.argv[3])])
+KORT
+    verwacht 65 ridderB2a
+  done
+  python -c 'import sys, pathlib; pathlib.Path(sys.argv[1]).write_bytes(bytes(84))' "$deel"
+  verwacht 65 ridderB2a
+  mv "$tmp/deel.stl" "$deel"
   mv "$m/serie.log" "$tmp/serie.bak"
   verwacht 65 ridderB2a
   mv "$tmp/serie.bak" "$m/serie.log"

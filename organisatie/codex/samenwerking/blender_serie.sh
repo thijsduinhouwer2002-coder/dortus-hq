@@ -57,6 +57,14 @@ if gc:
         sys.exit("Aantal delen en STL-bestanden wijkt af")
     if any(not p.is_file() or not p.stat().st_size for p in delen):
         sys.exit("Leeg of ongeldig deelbestand")
+    if taak == "vinE-herstel":
+        # maak_kit.py schrijft binair. https://www.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml
+        for deel in delen:
+            with deel.open("rb") as bestand:
+                kop = bestand.read(84)
+            aantal = int.from_bytes(kop[80:84], "little")
+            if len(kop) != 84 or not aantal or deel.stat().st_size != 84 + 50 * aantal:
+                sys.exit("Ongeldige binaire STL-lengte: " + deel.name)
 elif r["model"] != "Knight0" or r["hoogte_mm"] != 240 or len(r["stukken"]) != n or r["gewrichten"] != len(r["regels"]):
     sys.exit("Onvolledig ridderrapport")
 CHECK
