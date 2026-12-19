@@ -23,7 +23,7 @@ case "${!#}" in
   */vin-fb24b2fb0-[EDG])
     [[ $6 == */maak_kit.py && $8 == */pro-vin-fb24b2fb0.zip && $9 == */AvatarSample_${11: -1}.vrm && ${10} == 30 ]] ;;
   */c-G) [[ $8 == */pro-eg-c-diag.zip && $9 == */AvatarSample_G.vrm && ${10} == 30 ]] ;;
-  */ridderB2a) [[ $CJ_NAAM == Knight0 && $8 == */pro-schouder-b2a.zip && ${10} == 240 && ${11} == Sword,Shield ]] ;;
+  */ridderB2a) [[ $6 == */groei/schouderlog.py && $CJ_NAAM == Knight0 && $8 == */pro-schouder-b2a.zip && ${10} == 240 && ${11} == Sword,Shield ]] ;;
   */ridderB) [[ $CJ_NAAM == Knight0 && $8 == */pro-schouder-b.zip && ${11} == Sword,Shield ]] ;;
   *) exit 88 ;;
 esac

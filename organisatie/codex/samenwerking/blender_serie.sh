@@ -122,7 +122,11 @@ for taak in "$@"; do
       naam=$taak
       script=commercie/filmpjes/studio/proef_figuur.py
       zip="$map/zips/pro-schouder-b.zip"
-      if [[ $taak == ridderB2a ]]; then zip="$map/zips/pro-schouder-b2a.zip"; fi
+      if [[ $taak == ridderB2a ]]; then
+        controleer "$script"
+        script="$(dirname "$0")/groei/schouderlog.py"
+        zip="$map/zips/pro-schouder-b2a.zip"
+      fi
       model="$lokaal/held/dl/Knight_0.blend"
       args=("$model" 240 Sword,Shield)
       max=1500 ;;
