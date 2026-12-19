@@ -49,5 +49,51 @@ def controle(tekst, pro):
     return proef.geturl()
 
 
+def licenties(tekst, pro):
+    """Aparte lokale variant. Alleen de twee bestaande Pro-ankers vervangen."""
+    from html import escape
+
+    ids = [o["id"] for o in pro["options"]]
+    if any(not isinstance(i, str) or not i.strip() for i in ids) or len(set(ids)) != len(ids):
+        raise ValueError("Lege of dubbele optiecode")
+    personal_gif = controle(tekst, pro)
+    opties = pro["options"]
+    studio, = [o for o in opties if o["name"].startswith("Studio (commercial licence,")]
+    if (pro["price_cents"] + studio["price_difference_cents"] != 4900
+            or studio["quantity_left"] == 0 or studio["is_pwyw"]):
+        raise ValueError("Controleer Studio")
+    basis = BASIS + "pro"
+    aantal = 0
+
+    def vervang(m):
+        nonlocal aantal
+        url = urlsplit(unescape(m["href"]))
+        if url._replace(query="", fragment="").geturl() != basis:
+            return m[0]
+        aantal += 1
+        q = parse_qs(url.query, keep_blank_values=True)
+        bron = q["utm_source"][0]
+        q.pop("option", None)
+        links = []
+        for naam, label in (("Personal", "Click Joints Pro Personal ($19) for personal use"),
+                            ("Studio", "Studio ($49) to sell physical prints")):
+            if naam == "Personal":
+                doel = urlsplit(personal_gif) if bron == "gumroad-free-gif" else url
+            else:
+                doel = url._replace(query=urlencode(dict(q, option=[studio["id"]]), doseq=True))
+            na = parse_qs(doel.query, keep_blank_values=True)
+            na.pop("option", None)
+            if na != q or (keuze(opties, doel) or "").split(" ")[0] != naam:
+                raise ValueError("Verkeerde meetcode of licentie")
+            links.append(m["begin"] + escape(doel.geturl(), quote=True) + m["eind"] + label + "</a>")
+        return " · ".join(links)
+
+    nieuw = re.sub(r'(?P<begin><a [^>]*href=")(?P<href>[^"]+)(?P<eind>"[^>]*>)[^<]*</a>', vervang, tekst)
+    if aantal != 2:
+        raise ValueError("Geen twee Pro-ankers")
+    return nieuw
+
+
 if __name__ == "__main__":
-    print(controle(product("free")["description_html"], product("pro")))
+    variant = licenties(product("free")["description_html"], product("pro"))
+    print("Twee keer Personal en Studio gecontroleerd met behoud van meetcodes.")
