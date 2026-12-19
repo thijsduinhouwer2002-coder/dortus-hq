@@ -49,6 +49,29 @@ VARIANT = """docs => {
 }"""
 
 
+def oude_demolink(browser, lokaal, breedte):
+    """Open een bestaande deeplink op de gewijzigde HTML vóór enige interactie.
+    https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+    """
+    for stappen, doel in enumerate(("#install", "#compare"), 1):
+        pagina = browser.new_page(viewport={"width": breedte, "height": 800}, service_workers="block")
+        pagina.route("**/*", lokaal)
+        pagina.goto(SITE + CJ + "#pro-demo")
+        pagina.add_style_tag(content="html {scroll-behavior:auto!important}")
+        for _ in range(stappen):
+            pagina.keyboard.press("Tab")
+        focus = pagina.locator("#pro-demo a:focus")
+        assert focus.get_attribute("href", timeout=3000) == doel
+        assert focus.evaluate("""a => {
+            const r = a.getClientRects()[0];
+            return a.contains(document.elementFromPoint(r.left + r.width/2, r.top + r.height/2));
+        }""")
+        pagina.keyboard.press("Enter")
+        assert pagina.url == SITE + CJ + doel
+        pagina.close()
+        print(breedte, "oude demolink via toetsenbord", doel, "OK")
+
+
 def proef():
     bestanden = {pad: lees(SITE + pad) for pad in (CJ, DOC, "/styles.css", "/dortus.css")}
 
@@ -74,6 +97,13 @@ def proef():
                 p.evaluate(VARIANT, pad == DOC)
                 assert oud.count() == 0 and koop.evaluate_all(urls) == voor
                 assert p.locator("#pro-demo").count() == int(pad == CJ)
+                if pad == CJ:
+                    origineel = bestanden[CJ]
+                    bestanden[CJ] = p.content().encode()
+                    try:
+                        oude_demolink(browser, lokaal, breedte)
+                    finally:
+                        bestanden[CJ] = origineel
                 links = p.locator('a[data-umami-event^="zelfkeuze-"]')
                 assert links.count() == aantal + int(pad == CJ)
                 if pad == CJ:
