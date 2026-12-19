@@ -37,6 +37,21 @@ if [[ $uit == */vin-* ]]; then
   echo test > "$uit/parts/a.stl"
   echo test > "$uit/parts/b.stl"
   echo '{"gewrichten":["demo"],"overgeslagen":null,"delen":2,"stl":2,"fit_test":2,"blender":"5.3.0","open":[],"fouten":[],"vast":[],"verlies":[],"gelijmd":[],"dijen_samen":null}' > "$uit/uitslag.json"
+  if [[ $uit == */vin-fb24b2fb0-E-herstel ]]; then
+    python - "$uit" <<'RESULTAAT'
+import json, sys
+from pathlib import Path
+mapnaam = Path(sys.argv[1])
+pad = mapnaam / "uitslag.json"
+r = json.loads(pad.read_text())
+namen = ["Neck"] + [kant + " " + soort for kant in ("Left", "Right")
+                    for soort in ("elbow", "knee", "shoulder", "hip")]
+r.update(delen=10, stl=10, gewrichten=[naam + " · demo" for naam in namen])
+pad.write_text(json.dumps(r))
+for i in range(8):
+    (mapnaam / "parts" / f"{i}.stl").write_text("test")
+RESULTAAT
+  fi
   if [[ ${PROEF:-} == fout ]]; then sed -i 's/"open":\[\]/"open":["a"]/' "$uit/uitslag.json"; fi
 elif [[ $uit == */c-G ]]; then
   echo '{"gewrichten":[],"overgeslagen":null,"delen":1,"stl":1}' > "$uit/uitslag.json"
@@ -169,6 +184,23 @@ ANDERS
   verwacht 66 ridderB2a
   [[ ! -e "$m/ridderB2a.log" && ! -d "$l/blender-slot" ]]
   cp "$B2A_TESTZIP" "$m/zips/pro-schouder-b2a.zip"
+  cp starts "$tmp/voor-ridder"
+  mv "$oud-herstel" "$tmp/zonder-herstel"
+  verwacht 65 ridderB2a
+  mv "$tmp/zonder-herstel" "$oud-herstel"
+  rapport="$oud-herstel/uitslag.json"
+  cp "$rapport" "$tmp/volledig.json"
+  sed -i 's/Right shoulder/Left shoulder/g' "$rapport"
+  verwacht 65 ridderB2a
+  cp "$tmp/volledig.json" "$rapport"
+  mv "$oud-herstel/parts/a.stl" "$tmp/deel.stl"
+  verwacht 65 ridderB2a
+  mv "$tmp/deel.stl" "$oud-herstel/parts/a.stl"
+  mv "$m/serie.log" "$tmp/serie.bak"
+  verwacht 65 ridderB2a
+  mv "$tmp/serie.bak" "$m/serie.log"
+  cmp starts "$tmp/voor-ridder"
+  [[ ! -e "$m/ridderB2a.log" && ! -d "$l/blender-slot" ]]
   GEHEUGEN="2614 9000" verwacht 75 ridderB2a
   GEHEUGEN="6144 8191" verwacht 75 ridderB2a
   verwacht 0 ridderB2a

@@ -45,6 +45,13 @@ if gc:
         if (r["blender"] != "5.3.0" or n < 2 or r["fit_test"] < 2 or
                 any(r[k] for k in ("open", "fouten", "vast", "verlies", "gelijmd", "dijen_samen"))):
             sys.exit("Kit vraagt onderzoek")
+    if taak == "vinE-herstel":
+        verwacht = {"Neck"} | {kant + " " + soort for kant in ("Left", "Right")
+                               for soort in ("elbow", "knee", "shoulder", "hip")}
+        regels = r["gewrichten"]
+        if (n != 10 or r["overgeslagen"] or not isinstance(regels, list) or
+                len(regels) != 9 or {regel.split("·")[0].strip() for regel in regels} != verwacht):
+            sys.exit("Herstel E mist een verwacht gewricht of deel")
     delen = list((mapnaam / "parts").glob("*.stl"))
     if not isinstance(r["gewrichten"], list) or r["stl"] != n or len(delen) != n:
         sys.exit("Aantal delen en STL-bestanden wijkt af")
@@ -165,6 +172,13 @@ print(waarde)
 PATCH
     ) || exit 66
     melding "$taak sha256 zip ${ziphash%$'\r'}"
+    # Alleen technisch bewijs. De inhoudelijke keuring blijft bij de hoofdchat.
+    herstel="$map/vin-fb24b2fb0-E-herstel"
+    if ! grep -Fq ' vinE-herstel uitvoer aanwezig, inhoudelijke controle open' "$map/serie.log" ||
+       [[ ! -s "$herstel/uitslag.json" ]] || ! rapport vinE-herstel "$herstel"; then
+      melding "$taak geweigerd, vinE-herstel mist succesvolle afloop of volledige uitvoer"
+      exit 65
+    fi
   fi
   if [[ $taak == vin* || $taak == ridderB2a ]]; then
     # Voorlopige startmarges na de afgebroken E-proef, geen voorspelling van piekgebruik.
