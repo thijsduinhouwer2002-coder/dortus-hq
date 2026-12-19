@@ -146,7 +146,7 @@ BRON
     melding "$taak sha256 zip vrm script ${hashes//$'\n'/ }"
   fi
   if [[ $taak == ridderB2a ]]; then
-    python - "$zip" <<'PATCH' || exit 66
+    ziphash=$(python - "$zip" <<'PATCH'
 import hashlib, sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as pakket:
     for pad, gewenst in {
@@ -156,7 +156,15 @@ with zipfile.ZipFile(sys.argv[1]) as pakket:
         if pakket.namelist().count(pad) != 1 or hashlib.sha256(
                 pakket.read(pad).replace(b"\r\n", b"\n")).hexdigest() != gewenst:
             sys.exit("Verkeerde A+B2a bron: " + pad)
+# De hoofdchat rapporteerde de eerste 16 hextekens van de gekeurde ZIP.
+with open(sys.argv[1], "rb") as bestand:
+    waarde = hashlib.sha256(bestand.read()).hexdigest()
+if not waarde.startswith("48bbee53275fb3bb"):
+    sys.exit("Andere ZIP dan gekeurde ridderB2a")
+print(waarde)
 PATCH
+    ) || exit 66
+    melding "$taak sha256 zip ${ziphash%$'\r'}"
   fi
   if [[ $taak == vin* || $taak == ridderB2a ]]; then
     # Voorlopige startmarges na de afgebroken E-proef, geen voorspelling van piekgebruik.

@@ -160,6 +160,15 @@ OUD
 verwacht 66 ridderB2a
 if [[ -n ${B2A_TESTZIP:-} ]]; then
   cp "$B2A_TESTZIP" "$m/zips/pro-schouder-b2a.zip"
+  # Zelfde twee modules, andere verpakking. Alleen de tijdelijke kopie wijzigen.
+  python - "$m/zips/pro-schouder-b2a.zip" <<'ANDERS'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1], "a") as z:
+    z.writestr("controle-extra.txt", "afwijkende verpakking")
+ANDERS
+  verwacht 66 ridderB2a
+  [[ ! -e "$m/ridderB2a.log" && ! -d "$l/blender-slot" ]]
+  cp "$B2A_TESTZIP" "$m/zips/pro-schouder-b2a.zip"
   GEHEUGEN="2614 9000" verwacht 75 ridderB2a
   GEHEUGEN="6144 8191" verwacht 75 ridderB2a
   verwacht 0 ridderB2a
