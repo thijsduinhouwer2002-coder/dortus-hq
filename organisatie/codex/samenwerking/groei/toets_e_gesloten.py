@@ -1,10 +1,11 @@
 """E, 300 mm. Twee keer in afzonderlijke lege processen op vertrouwde broncode.
 blender -b --factory-startup --python-exit-code 1 -P toets_e_gesloten.py -- producten/blender-gewrichten/levering/maak_kit.py E.glb
 Voeg bij de controle als laatste argument --zonder-schil toe.
-Geen ZIP-installatie, gewrichten, opslag of export. Gebruik --direct voor avatar() zonder de tussenmetingen en spiegelcontrole.
+Geen ZIP-installatie, opslag of export. Standaard geen gewrichten. Gebruik --direct voor avatar() zonder de tussenmetingen en spiegelcontrole.
 Voor de Pro-controle voeg --pro-map MAP toe met een vertrouwde uitgepakte MAP/click_joints.
 Met --direct --pro-map MAP --rig-log E2-log.txt toets je ook de botkoppen vóór het snijden.
 --huid bij --rig-log meet de kortste afstand tot het oppervlak, geen wanddikte of passing.
+--elleboog met --rig-log meet op Linux alleen het eerste scharnier van E, zonder export.
 """
 import ast
 import hashlib
@@ -115,5 +116,33 @@ try:
                 if afstand is None or not afstand > 0 or not rig._binnen_bvh(bvh, kop):
                     raise AssertionError(f"{naam} niet aantoonbaar binnen de gesloten kopie")
                 print(f"Huid {naam} {afstand / schaal:.3f} mm")
+    if "--elleboog" in sys.argv:
+        if "--rig-log" not in sys.argv or "--huid" in sys.argv or "--zonder-schil" in sys.argv:
+            raise ValueError("Gebruik --rig-log zonder huidmeting of schilwijziging")
+        from click_joints.betaald import figuur
+
+        def piek():
+            # https://man7.org/linux/man-pages/man5/proc_pid_status.5.html
+            return next(r for r in Path("/proc/self/status").read_text().splitlines()
+                        if r.startswith("VmHWM:"))
+
+        selectie = [r for r in lijst if r[2] == "Left elbow"]
+        if len(selectie) != 1:
+            raise AssertionError(selectie)
+        print("Voor elleboog", piek(), flush=True)
+        ob_naam = ob.name
+        origineel = rig.gewrichten
+        try:
+            rig.gewrichten = lambda armature, meer=False: selectie.copy()
+            resultaat = bpy.ops.click_joints.figuur_uit_rig()
+        finally:
+            rig.gewrichten = origineel
+        scene = bpy.context.scene.objects
+        regels = [figuur.regel(x) for x in figuur.figuur_gewrichten(scene, ob_naam)]
+        delen = [o for o in scene if o.get("cj_figuur") == ob_naam and o.visible_get() and o.type == "MESH"]
+        print("Na elleboog", piek(), resultaat, regels, len(delen), flush=True)
+        if (resultaat != {"FINISHED"} or len(delen) != 2 or len(regels) != 1
+                or not regels[0].startswith("Left elbow · Hinge")):
+            raise AssertionError("Eerste scharnier niet bevestigd")
 finally:
     click_joints.unregister()
