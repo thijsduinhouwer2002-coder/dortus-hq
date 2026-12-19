@@ -2,10 +2,10 @@
 https://playwright.dev/python/docs/network
 """
 from shutil import which
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright
-from toets_proknoppen import lees
+from toets_proknoppen import lees, varianten
 
 SITE = "https://dortus.com"
 PAD = "/click-joints/"
@@ -14,7 +14,54 @@ OUD = "You have the free Click Joints. Pro does the whole figure in one click."
 NIEUW = "On a supported rig, Pro tries to place up to nine joints in one click."
 
 
+PRO = "https://duinhouwer8.gumroad.com/l/click-joints-pro"
+LABEL = "Selling your own prints? Studio ($49) includes commercial rights. Compare with Personal ($19)."
+
+
+def controleer_link(knop, opties, naam):
+    url = urlsplit(knop.get_attribute("href"))
+    assert url._replace(query="").geturl() == PRO
+    q = parse_qs(url.query)
+    assert q["utm_source"] == ["blender"] and q["utm_medium"] == ["addon-prefs"]
+    optie, = q["option"]
+    assert opties[optie] == naam
+    return q
+
+
+def studio_route(pagina, blok, knop, opties):
+    # Aparte proef op de oorspronkelijke pagina, los van de nieuwe kop.
+    assert blok.locator('a[href="#compare"]').count() == 0
+    oud = knop.bounding_box()["y"]
+    blok.locator(".cta").evaluate("""(el, label) => {
+        const link = document.createElement("a");
+        link.href = "#compare";
+        link.textContent = label;
+        el.after(link);
+    }""", LABEL)
+    link = blok.get_by_role("link", name=LABEL, exact=True)
+    assert link.is_visible() and knop.bounding_box()["y"] == oud
+    assert link.evaluate("el => Array.from(el.getClientRects()).every(r => r.left >= 0 && r.right <= innerWidth)")
+    controleer_link(knop, opties, "Personal")
+    link.click()
+    assert urlsplit(pagina.url).fragment == "compare"
+    tabel = pagina.locator("#compare")
+    assert tabel.count() == 1
+    assert "Pro Personal" in tabel.inner_text()
+    personal = tabel.locator('[data-umami-event="koop-gumroad-pro"]')
+    assert personal.is_visible() and "$19" in personal.inner_text()
+    controleer_link(personal, opties, "Personal")
+    studio = tabel.locator('[data-umami-event="koop-gumroad-studio"]')
+    assert studio.is_visible() and "$49" in studio.inner_text()
+    assert controleer_link(studio, opties, "Studio")["utm_content"] == ["studio"]
+    studio.scroll_into_view_if_needed()
+    assert studio.evaluate("""el => {
+        const r = el.getBoundingClientRect();
+        return document.elementFromPoint(r.x+r.width/2, r.y+r.height/2)?.closest('a') === el;
+    }""")
+
+
 def proef():
+    opties = varianten(lees(PRO))
     bestanden = {pad: lees(SITE + pad) for pad in
                  (PAD, "/dortus.css", "/utm-door.js", PAD + "landing.js")}
 
@@ -47,6 +94,9 @@ def proef():
             na = knop.bounding_box()["y"]
             assert na <= voor and knop.is_visible()
             print(breedte, "eerste koopknop in px", round(voor), round(na))
+            kop.evaluate("(el, tekst) => el.textContent = tekst", OUD)
+            studio_route(pagina, blok, knop, opties)
+            print(breedte, "Personal en Studio met Blender-bron OK")
             pagina.close()
         browser.close()
 
