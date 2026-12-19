@@ -23,6 +23,7 @@ case "${!#}" in
   */vin-fb24b2fb0-[EDG])
     [[ $6 == */maak_kit.py && $8 == */pro-vin-fb24b2fb0.zip && $9 == */AvatarSample_${11: -1}.vrm && ${10} == 30 ]] ;;
   */c-G) [[ $8 == */pro-eg-c-diag.zip && $9 == */AvatarSample_G.vrm && ${10} == 30 ]] ;;
+  */ridderB2a) [[ $CJ_NAAM == Knight0 && $8 == */pro-schouder-b2a.zip && ${10} == 240 && ${11} == Sword,Shield ]] ;;
   */ridderB) [[ $CJ_NAAM == Knight0 && $8 == */pro-schouder-b.zip && ${11} == Sword,Shield ]] ;;
   *) exit 88 ;;
 esac
@@ -148,6 +149,22 @@ ZIP
 else
   echo "Vinproeven onvolledig. Haal fix/raakranden op vóór kitstart." >&2
   exit 66
+fi
+verwacht 64 vinE-herstel ridderB2a
+verwacht 66 ridderB2a
+python - "$m/zips/pro-schouder-b2a.zip" <<'OUD'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1], "w") as z:
+    z.writestr("betaald/rig.py", "oud")
+OUD
+verwacht 66 ridderB2a
+if [[ -n ${B2A_TESTZIP:-} ]]; then
+  cp "$B2A_TESTZIP" "$m/zips/pro-schouder-b2a.zip"
+  GEHEUGEN="2614 9000" verwacht 75 ridderB2a
+  GEHEUGEN="6144 8191" verwacht 75 ridderB2a
+  verwacht 0 ridderB2a
+  verwacht 73 ridderB2a
+  [[ -s "$m/ridderB2a/Knight0-240.json" ]]
 fi
 FOUT=124 verwacht 124 Gc ridderB
 [[ -e "$l/blender-slot/serie" && ! -e "$m/ridderB.log" ]]

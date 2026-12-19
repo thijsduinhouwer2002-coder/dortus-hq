@@ -1,0 +1,9 @@
+--- a/producten/blender-gewrichten/click_joints/betaald/rig.py
++++ b/producten/blender-gewrichten/click_joints/betaald/rig.py
+@@ -600,5 +600,5 @@
+     for p in scharnier_punten:
+         afst = sorted((math.dist(p, q), n) for n, q in gewricht_punten.items())
+-        if not afst or afst[0][0] > grens or (len(afst) > 1 and 2 * afst[0][0] > afst[1][0]):
++        if not afst or afst[0][0] > grens or (len(afst) > 1 and (afst[1][0] == 0 or 2 * afst[0][0] > afst[1][0])):
+             return None
+         namen.add(afst[0][1])

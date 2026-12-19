@@ -5,11 +5,11 @@
 # Reeds uitgevoerd? Laat die stap weg. Start nooit een tweede serie als wachtlus.
 set -eu
 case "$*" in
-  vinE-herstel|vin[EDG]|Gc|ridderB|"Gc ridderB") ;;
-  *) echo "Gebruik één vinE/vinE-herstel/vinD/vinG, of Gc, ridderB of Gc ridderB" >&2; exit 64 ;;
+  ridderB2a|vinE-herstel|vin[EDG]|Gc|ridderB|"Gc ridderB") ;;
+  *) echo "Gebruik één vinE/vinE-herstel/vinD/vinG, of ridderB2a, Gc, ridderB of Gc ridderB" >&2; exit 64 ;;
 esac
 for taak in "$@"; do
-  [[ $taak == vinE-herstel || $taak == vin[EDG] || $taak == Gc || $taak == ridderB ]] || exit 64
+  [[ $taak == vinE-herstel || $taak == vin[EDG] || $taak == Gc || $taak == ridderB || $taak == ridderB2a ]] || exit 64
 done
 basis=${DORTUS_HP:-${USERPROFILE:?Gebruik Git Bash op de HP}}
 basis=${basis//\\//}
@@ -103,10 +103,11 @@ for taak in "$@"; do
       model=${modellen[0]}
       args=("$model" 30)
       max=2800 ;;
-    ridderB)
-      naam=ridderB
+    ridderB|ridderB2a)
+      naam=$taak
       script=commercie/filmpjes/studio/proef_figuur.py
       zip="$map/zips/pro-schouder-b.zip"
+      if [[ $taak == ridderB2a ]]; then zip="$map/zips/pro-schouder-b2a.zip"; fi
       model="$lokaal/held/dl/Knight_0.blend"
       args=("$model" 240 Sword,Shield)
       max=1500 ;;
@@ -144,7 +145,20 @@ BRON
     fi
     melding "$taak sha256 zip vrm script ${hashes//$'\n'/ }"
   fi
-  if [[ $taak == vin* ]]; then
+  if [[ $taak == ridderB2a ]]; then
+    python - "$zip" <<'PATCH' || exit 66
+import hashlib, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as pakket:
+    for pad, gewenst in {
+        "betaald/rig.py": "431e131a75f4961e1207d9912fe431a7f47574d83469a335cf60596a66e78b20",
+        "kern/botten.py": "04fb225313601d82b3955dc04c3230d34069e8df363c3d1f1c0280d8bf08170a",
+    }.items():
+        if pakket.namelist().count(pad) != 1 or hashlib.sha256(
+                pakket.read(pad).replace(b"\r\n", b"\n")).hexdigest() != gewenst:
+            sys.exit("Verkeerde A+B2a bron: " + pad)
+PATCH
+  fi
+  if [[ $taak == vin* || $taak == ridderB2a ]]; then
     # Voorlopige startmarges na de afgebroken E-proef, geen voorspelling van piekgebruik.
     if ! vrij=$(powershell.exe -NoProfile -NonInteractive -Command \
       '$ErrorActionPreference="Stop"; $m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory; if ($null -eq $m.CommittedBytes -or $null -eq $m.CommitLimit) {exit 1}; "{0} {1}" -f $m.AvailableMBytes,[math]::Floor((([double]$m.CommitLimit)-([double]$m.CommittedBytes))/1MB)'); then
@@ -181,7 +195,7 @@ BRON
   fi
   config=$(mktemp -d)
   export BLENDER_USER_RESOURCES="$config" BLENDER_USER_CONFIG="$config/config" BLENDER_USER_EXTENSIONS="$config/extensions"
-  if [[ $taak == ridderB ]]; then export CJ_NAAM=Knight0; fi
+  if [[ $taak == ridderB || $taak == ridderB2a ]]; then export CJ_NAAM=Knight0; fi
   melding "$taak startpoging"
   actief=1
   code=0
