@@ -1,0 +1,53 @@
+--- a/producten/blender-gewrichten/click_joints/betaald/rig.py
++++ b/producten/blender-gewrichten/click_joints/betaald/rig.py
+@@ -590,6 +590,35 @@
+             f"place it by hand or give the {buur} a smaller range")
+ 
+ 
++def veroorzaker(scharnier_punten, gewricht_punten, grens):
++    """PRO-SCHOUDER B2 (19 dec): het gewricht waar elk scharnier op dit deel bij hoort, of None. scharnier_punten: de
++    snijpunten (x, y, z) van de scharnieren met bekende reik op het deel, precies die afstand.te_dicht_kogel toetst.
++    gewricht_punten: {"Left elbow": (x, y, z), ...}, de plek uit de rig van elk scharnier uit de lijst. Een snijpunt
++    hoort bij een gewricht als dat het dichtstbij ligt, binnen grens, en het tweede gewricht minstens twee keer zo ver
++    weg ligt. Geen scharnier, een twijfelgeval of scharnieren van verschillende gewrichten: None (niet bewezen)."""
++    namen = set()
++    for p in scharnier_punten:
++        afst = sorted((math.dist(p, q), n) for n, q in gewricht_punten.items())
++        if not afst or afst[0][0] > grens or (len(afst) > 1 and 2 * afst[0][0] > afst[1][0]):
++            return None
++        namen.add(afst[0][1])
++    return namen.pop() if len(namen) == 1 else None
++
++
++def dicht_bij_buur(melding, naam, bot_mm, andere_kogels, oorzaak):
++    """PRO-SCHOUDER B2 (19 dec, ridder Knight_0): "too close to another joint, keep 26 mm apart" zegt de koper niet
++    welk gewricht. afstand.te_dicht_kogel toetst de kogels (kern) en elk scharnier op het deel. De buur (elleboog bij
++    een schouder, knie bij een heup, zelfde kant) alleen noemen met bewijs: geen andere kogel op de figuur en
++    veroorzaker() wijst alle scharnieren op het deel aan die buur toe. Anders None: de neutrale melding blijft."""
++    m = re.search(r"too close to another joint, keep (\d+) mm apart", melding or "")
++    delen = naam.split()
++    buur = BUUR.get(delen[-1].lower())
++    if not m or andere_kogels or buur is None or len(delen) != 2 or oorzaak != f"{delen[0]} {buur}":
++        return None
++    return (f"too close to the {buur}: on this {bot_mm:.0f} mm bone a ball joint needs {m.group(1)} mm from the "
++            f"{buur}, place it by hand or give the {buur} a smaller range")
++
++
+ def kogel_vast(nieuw):
+     """Pro 1.1 vangnet: True als een net geplaatste kogel volgens de beweegproef (vrijwel) niet kan bewegen
+     (paneel "±0° (blocked)"). Zonder gemeten delen: False (dan beslist de rest, zoals voorheen)."""
+@@ -1356,6 +1385,14 @@
+                 melding = vangnet  # de echte reden; latere plekken zeggen vaak alleen "nothing was cut"
+             if not ok and soort != "HINGE":
+                 melding = geen_ruimte(melding, naam, lengte / eenheid_per_mm(context.scene)) or melding
++                if "too close to another joint" in (melding or ""):
++                    from .afstand import scharnieren
++                    punten = [tuple(p) for p, reik, _k in scharnieren(doel) if reik >= 0]
++                    plekken = {n: tuple((arm.matrix_world @ arm.pose.bones[b].matrix).to_translation())
++                               for b, k, n in lijst if figuur.PER_SLEUTEL[k][2] == "HINGE" and b in arm.pose.bones}
++                    melding = dicht_bij_buur(melding, naam, lengte / eenheid_per_mm(context.scene),
++                                             kogels_van_figuur(context.scene, fig),
++                                             veroorzaker(punten, plekken, lengte)) or melding
+             if not ok and not geblokkeerd:
+                 melding = kogel_reden(sleutel, melding)
+             if not ok and geblokkeerd and not melding:
