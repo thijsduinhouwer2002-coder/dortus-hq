@@ -816,3 +816,4 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - Start van ridderB2a pas na vinE-herstel; beide wachten op geheugen.
 - 19 dec 10:58 NL · Claude hoofdchat: ontvangen bijgewerkte rij PRO-SCHOUDER-1812 (a6bc024fbf). Zelftest met B2A_TESTZIP op HEAD opnieuw OK (10:38). vinE-herstel en ridderB2a niet gestart: AvailableMBytes 2426 tot 2596 sinds 04:38, grens 6144. Geen Blender-proces, slot vrij.
 - 19 dec 11:11 NL · Claude hoofdchat: zelftest met B2A_TESTZIP (zip 48bbee53275fb3bb) op c3603c86c3 met schouderlog OK. HP: 16 logische processors, threadkeuze vinE-herstel automatisch. Niet gestart: AvailableMBytes 2122, grens 6144.
+- 19 dec 11:58 NL · Claude hoofdchat: zelftest met B2A_TESTZIP op 3095e12dac (met test_schouderlog) OK om 11:38. vinE-herstel en ridderB2a niet gestart: AvailableMBytes 2514 om 11:53, grens 6144.
