@@ -2,6 +2,7 @@
 blender -b --factory-startup --python-exit-code 1 -P toets_e_gesloten.py -- producten/blender-gewrichten/levering/maak_kit.py E.glb
 Voeg bij de controle als laatste argument --zonder-schil toe.
 Geen ZIP-installatie, gewrichten, opslag of export. Gebruik --direct voor avatar() zonder de tussenmetingen en spiegelcontrole.
+Voor de Pro-controle voeg --pro-map MAP toe met een vertrouwde uitgepakte MAP/click_joints.
 """
 import ast
 import hashlib
@@ -26,8 +27,22 @@ def log_mesh(me):
 
 
 kit = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
-sys.path.insert(0, str(kit.parents[1]))
+map_cj = kit.parents[1]
+pro = "--pro-map" in sys.argv
+if pro:
+    i = sys.argv.index("--pro-map")
+    map_cj = Path(sys.argv[i + 1]).resolve()
+    del sys.argv[i:i + 2]
+sys.path.insert(0, str(map_cj))
 import click_joints
+
+if Path(click_joints.__file__).resolve() != map_cj / "click_joints" / "__init__.py":
+    raise RuntimeError("Andere module geladen")
+if pro and not hasattr(click_joints, "_betaald"):
+    raise RuntimeError("Pro-registratie ontbreekt")
+print("Pro-registratie", hasattr(click_joints, "_betaald"))
+print("Schil", click_joints.gesloten.SCHIL_VOXELS,
+      hashlib.sha256(Path(click_joints.gesloten.__file__).read_bytes()).hexdigest())
 
 # Alleen als afzonderlijke diagnose, nooit in de productcode.
 if "--zonder-schil" in sys.argv:
