@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-schouder-20261219T013549",
+   "namespace": "dortus",
+   "value": "Vlakaantal na remesh hangt niet aan de add-on als gesloten.py bytegelijk is; voxel remesh (OpenVDB) negeert normalen, dus holteproeven gelden alleen zonder sluiten; een specifieke naam in een melding vraagt een toewijzing per scharnier, niet alleen 'geen kogel'",
+   "tags": [
+    "pro-schouder"
+   ],
+   "createdAt": 1797644149493,
+   "updatedAt": 1797644149493
+  }
+ ]
+}
