@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-16 17:39 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2026-12-19 14:18 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
@@ -8,7 +8,6 @@ og:description: Free: one 3D-printable ball joint at a time in your own sculpt. 
 tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, characters, joint-generator, stl, tool
 
 Your own avatar as a figure on your desk, in one click: that is Click Joints Pro. It reads your VRoid, VRChat or Mixamo rig and gives the whole figure hinges and ball joints to 3D print. This free version does one joint at a time, in your own sculpt.
-Got the free version? 25% off Pro with code FREE2PRO, until December 17: https://duinhouwer8.gumroad.com/l/click-joints-pro/FREE2PRO?utm_source=itch-free...
 Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
 Put the 3D cursor in a knee, elbow or shoulder of your figure and click Place joint. You get a ball and socket in two watertight parts, a fit ring on the cut, and the measured bend range in degrees. Blender 4.2 LTS, 5.2 LTS and 5.3.
 What it does
@@ -43,7 +42,7 @@ More information
 Updated
 1 day ago
 Published
-12 days ago
+15 days ago
 Status
 Released
 Category
@@ -57,6 +56,6 @@ AI Assisted , Code , Text
 Download
 Download click_joints_direct-0.1.14.zip 72 kB
 Development log
-Send us your character, we'll show you Pro on it 5 days ago
-Click Joints 0.1.9: sample character, whole-character watertight 5 days ago
+Send us your character, we'll show you Pro on it 8 days ago
+Click Joints 0.1.9: sample character, whole-character watertight 8 days ago
 (hier afgeknipt bij 'Comments': daarna reacties of reviews)

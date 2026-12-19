@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-16 17:39 NL, https://superhivemarket.com/products/click-cuts
+# GEZIEN met curl 2026-12-19 14:18 NL, https://superhivemarket.com/products/click-cuts
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Cuts: Split Models for 3D Printing to Fit Your Printer Bed - Superhive (formerly Blender Market)
@@ -22,6 +22,7 @@ Modifier Setups
 Render Setups
 Training
 Free
+Gift Cards
 View All Products
 For You
 Popular Items
@@ -49,6 +50,7 @@ Modifier Setups
 Render Setups
 Training
 Free
+Gift Cards
 View All Products
 For You
 Popular Items

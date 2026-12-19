@@ -1,9 +1,9 @@
-# GEZIEN met curl 2026-12-16 17:39 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-19 14:18 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: 【Blenderアドオン】Click Joints Pro｜VRoid・VRChatアバターを3Dプリントの可動フィギュアに（球体関節・ヒンジ） - Dortus - BOOTH
+titel: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
 meta description: 自分のVRoidキャラを、ポーズを変えられるフィギュアに。 腕を上げたり、ひざを曲げたり、首をかしげたり。机の上の「うちの子」のポーズを、その日の気分で変えられます。 Click Joints Pro は、VRoid・VRChatアバターなどリグ付きのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。 ✅ 必要なものは3つだけ 　① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBX など） 　②
-og:title: 【Blenderアドオン】Click Joints Pro｜VRoid・VRChatアバターを3Dプリントの可動フィギュアに（球体関節・ヒンジ） - Dortus - BOOTH
+og:title: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
 og:description: 自分のVRoidキャラを、ポーズを変えられるフィギュアに。 腕を上げたり、ひざを曲げたり、首をかしげたり。机の上の「うちの子」のポーズを、その日の気分で変えられます。 Click Joints Pro は、VRoid・VRChatアバターなどリグ付きのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。 ✅ 必要なものは3つだけ 　① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBX など） 　②
 
 自分のVRoidキャラを、ポーズを変えられるフィギュアに。
@@ -76,7 +76,9 @@ A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注
 コードは GPL-3.0-or-later です。GPL の権利は、このページの内容で制限されません。
 ・Pro（個人利用）：作ったSTL・プリント・フィギュアは販売しないでください。
 ・Studio（商用利用、Gumroad）：作ったフィギュア・プリント・可動STLを販売できます（コミッションも可）。
-・キャラクター自体をプリント・販売する権利は別に必要です。購入したアバターは、その利用規約を確認してください。
+・アバターを3Dプリントしてよいか、プリントを販売してよいかは、そのアバターの利用規約で決まります。3Dプリントする前に確認してください。VN3ライセンスの場合は「Q. 有体物（グッズ）への利用」をご確認ください。
+・たとえば「桔梗」「しなの」（ぽんでろさん）と「ミルティナ」（ドロスさん）は、Qが「許可します」になっています（2026年12月16日に確認）。
+・Studio の商用ライセンスは、このアドオンについてのものです。アバターの権利は含まれません。
 ・「Click Joints」と「Dortus」の名前は当社のものです。当社の名前でアドオンのコピーを販売しないでください。
 更新情報｜Update History｜업데이트 내역
 最新：Version 1.2.30（2026年12月16日）
@@ -90,7 +92,7 @@ A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注
 Dortus
 FANBOX開設中
 3Dツール・システム
-Click Bind｜「自動のウェイトで」が失敗するキャラをリグにバインド【Blenderアドオン】
+【Blenderアドオン】自動ウェイトで失敗するキャラも、リグにバインド｜Click Bind
 Dortus
 ¥ 1,500
 3Dモデル（その他）

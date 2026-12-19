@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-16 17:39 NL, https://booth.pm/ja/items/9304014
+# GEZIEN met curl 2026-12-19 14:18 NL, https://booth.pm/ja/items/9304014
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Cuts｜3Dプリント用にモデルをベッドに収まるパーツへ分割【Blenderアドオン】 - Dortus - BOOTH
@@ -63,7 +63,7 @@ Version 1.1.19
 Dortus
 FANBOX開設中
 3Dツール・システム
-Click Bind｜「自動のウェイトで」が失敗するキャラをリグにバインド【Blenderアドオン】
+【Blenderアドオン】自動ウェイトで失敗するキャラも、リグにバインド｜Click Bind
 Dortus
 ¥ 1,500
 3Dモデル（その他）
@@ -75,7 +75,7 @@ Dortus
 Dortus
 ¥ 0
 3Dツール・システム
-【Blenderアドオン】Click Joints Pro｜VRoid・VRChatアバターを3Dプリントの可動フィギュアに（球体関節・ヒンジ）
+VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro
 Dortus
 ¥ 3,000
 BOOTHで「売りたい」

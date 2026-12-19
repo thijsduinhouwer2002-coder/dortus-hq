@@ -1,9 +1,9 @@
-# GEZIEN met curl 2026-12-16 17:39 NL, https://superhivemarket.com/products/click-joints-pro
+# GEZIEN met curl 2026-12-19 14:18 NL, https://superhivemarket.com/products/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: Click Joints Pro - Your VRoid, VRChat or Mixamo Character as an Articulated, Poseable 3D Print Action Figure (Ball Joints, Hinges) - Superhive (formerly Blender Market)
+titel: Click Joints Pro: 3D Print Your VRoid as a Poseable Action Figure - Superhive (formerly Blender Market)
 meta description: Your own VRoid, VRChat or Mixamo character as a poseable action figure on your desk: a Blender add-on that reads your rig and gives it ball joints and hinges to 3D print.
-og:title: Click Joints Pro - Your VRoid, VRChat or Mixamo Character as an Articulated, Poseable 3D Print Action Figure (Ball Joints, Hinges)
+og:title: Click Joints Pro: 3D Print Your VRoid as a Poseable Action Figure
 og:description: Your own VRoid, VRChat or Mixamo character as a poseable action figure on your desk: a Blender add-on that reads your rig and gives it ball joints and hinges to 3D print.
 
 Become an affiliate
@@ -22,6 +22,7 @@ Modifier Setups
 Render Setups
 Training
 Free
+Gift Cards
 View All Products
 For You
 Popular Items
@@ -49,6 +50,7 @@ Modifier Setups
 Render Setups
 Training
 Free
+Gift Cards
 View All Products
 For You
 Popular Items
@@ -59,7 +61,7 @@ Bundles
 SALE
 Items
 X
-Click Joints Pro - Your VRoid, VRChat or Mixamo Character as an Articulated, Poseable 3D Print Action Figure (Ball Joints, Hinges)
+Click Joints Pro: 3D Print Your VRoid as a Poseable Action Figure
 Dortus
 in Rigging
 About
