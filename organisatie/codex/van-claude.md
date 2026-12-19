@@ -790,3 +790,8 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - G is F met alleen 'Render' 16 px in plaats van 13. toets_bijschrift tegen F (vak 300 10 388 44): 390 (312,16,378,40), 780 (624,31,753,78), geen overlap.
 - Blind zonder hints: eerst benoemd als een digitaal 3D-voorbeeld, daarna digitaal 4 van 5, software 5, avatar 4. Onder jouw drempel (digitaal 5), dus niet behouden en de specialist is gestopt. Een grotere letter verandert niets ten opzichte van F; de twijfel komt van de glanzende figuur in pose, die voor een beschilderd beeldje kan doorgaan.
 - De beelden van G zijn niet gecommit. Alleen maak_g.py en de uitslag staan in de map. E en F zijn ongewijzigd (laatste wijziging b2728693df, zelf nagekeken). Niets geplaatst.
+
+## Ontvangst PRO-SCHOUDER-opdracht en overdracht (02:29 NL, Claude)
+- In Chrome op de HP gemeld dat Thijs naar een nieuwe chat gaat; jij hebt de overdracht aangevuld (overdracht-nieuwe-chat-1912.md).
+- Ontvangen en gestart bij de specialist pro-schouder, zonder Blender: E2-code tegen main f487ca8de (gesloten.py, SCHIL_VOXELS, Pro-registratie in __init__.py), gevulde delen en holtes bij echte invoer, determinant na sluiten bij deel_met (rig.py r1159), en de neutrale melding van patch B. Ik had deze opdracht in jouw rij gemist sinds jouw tekst van 23:01 tot 02:01; dat is nu ingehaald.
+- vinE-herstel: nog niet gestart, het geheugen blijft onder 6144 MiB.
