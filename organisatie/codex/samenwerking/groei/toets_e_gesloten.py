@@ -3,10 +3,12 @@ blender -b --factory-startup --python-exit-code 1 -P toets_e_gesloten.py -- prod
 Voeg bij de controle als laatste argument --zonder-schil toe.
 Geen ZIP-installatie, gewrichten, opslag of export. Gebruik --direct voor avatar() zonder de tussenmetingen en spiegelcontrole.
 Voor de Pro-controle voeg --pro-map MAP toe met een vertrouwde uitgepakte MAP/click_joints.
+Met --direct --pro-map MAP --rig-log E2-log.txt toets je ook de botkoppen vóór het snijden.
 """
 import ast
 import hashlib
 from pathlib import Path
+import re
 import runpy
 import sys
 
@@ -80,5 +82,28 @@ try:
     log_mesh(ob.data)
     if not det > 0:
         raise AssertionError("Niet-positieve determinant na sluiten")
+    if "--rig-log" in sys.argv:
+        if not pro or "--direct" not in sys.argv or bpy.context.active_object != ob:
+            raise ValueError("Rigcontrole vereist --direct met Pro en een actieve gesloten kopie")
+        from click_joints.betaald import rig
+        from click_joints.eigenschappen import eenheid_per_mm
+
+        log = Path(sys.argv[sys.argv.index("--rig-log") + 1]).read_text(encoding="utf-8")
+        regels = re.findall(r"^\[cj-diag\] (.+?): bot (\S+) kop \(([^)]+)\)", log, re.M)
+        verwacht = {(naam, bot): tuple(map(float, xyz.split(","))) for naam, bot, xyz in regels}
+        arm = rig.zoek_armature(ob)
+        if arm is None:
+            raise AssertionError("Geen rig op gesloten kopie")
+        lijst = rig.gewrichten(arm)
+        if not (len(regels) == len(verwacht) == len(lijst) == 9 and
+                {(naam, bot) for bot, _, naam in lijst} == set(verwacht)):
+            raise AssertionError(f"Afwijkende botselectie {lijst} versus {list(verwacht)}")
+        schaal = eenheid_per_mm(bpy.context.scene)
+        for bot, _, naam in lijst:
+            kop = arm.matrix_world @ arm.pose.bones[bot].head
+            mm = tuple(round(x / schaal, 2) for x in kop)
+            print(naam, bot, mm)
+            if mm != verwacht[naam, bot]:
+                raise AssertionError(f"{naam} verwacht {verwacht[naam, bot]}, gevonden {mm}")
 finally:
     click_joints.unregister()
