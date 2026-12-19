@@ -1,4 +1,5 @@
 """Vergelijk Knight0 vóór en na de tekstwijziging B. Geen bewijs van passing of UI."""
+from collections import Counter
 import json
 import re
 import sys
@@ -30,7 +31,20 @@ def toets(mapnaam):
         if melding.count(reden) != 1:
             raise ValueError(naam)
         melding = melding.replace(reden, vervanging)
-        print(naam, len(afstanden), "afstand", min(afstanden), max(afstanden), "mm,", terug, "te klein")
+        # rig.py bewaart eerste_kand. De afstand geldt voor die poging.
+        eerste = re.search(r"plek 1/10 .*ok=False melding='([^']+)'", pogingen[0])
+        eind = [r for r in log if r.startswith(f"[cj-diag] {naam}: eind ")]
+        if (not eerste or reden != f"{naam} ({eerste[1]})" or len(eind) != 1 or
+                f"eerste_kand='{eerste[1]}'" not in eind[0]):
+            raise ValueError(f"{naam} eerste poging niet bevestigd")
+        if Counter(afstanden) != {26: 20, 27: 4, 28: 4}:
+            raise ValueError(f"{naam} afwijkende verdeling bij deze referentie")
+        # Alleen een tekstproef op de neutrale diagnose, zonder een buur aan te wijzen.
+        voorstel = f"{naam} (too close: first try needed {afstanden[0]} mm spacing)"
+        if len(voorstel) > len(reden):
+            raise ValueError("Langere melding")
+        print(naam, dict(Counter(afstanden)), "mm,", terug, "te klein")
+        print(voorstel)
     if melding != resultaat:
         raise ValueError("Onverwachte wijziging in de lijst met overgeslagen gewrichten")
 
