@@ -4,6 +4,7 @@ Voeg bij de controle als laatste argument --zonder-schil toe.
 Geen ZIP-installatie, gewrichten, opslag of export. Gebruik --direct voor avatar() zonder de tussenmetingen en spiegelcontrole.
 Voor de Pro-controle voeg --pro-map MAP toe met een vertrouwde uitgepakte MAP/click_joints.
 Met --direct --pro-map MAP --rig-log E2-log.txt toets je ook de botkoppen vóór het snijden.
+--huid bij --rig-log meet de kortste afstand tot het oppervlak, geen wanddikte of passing.
 """
 import ast
 import hashlib
@@ -99,11 +100,20 @@ try:
                 {(naam, bot) for bot, _, naam in lijst} == set(verwacht)):
             raise AssertionError(f"Afwijkende botselectie {lijst} versus {list(verwacht)}")
         schaal = eenheid_per_mm(bpy.context.scene)
+        huid = "--huid" in sys.argv
+        if huid:
+            bvh = rig.bvh_van(ob, bpy.context.evaluated_depsgraph_get())
         for bot, _, naam in lijst:
             kop = arm.matrix_world @ arm.pose.bones[bot].head
             mm = tuple(round(x / schaal, 2) for x in kop)
             print(naam, bot, mm)
             if mm != verwacht[naam, bot]:
                 raise AssertionError(f"{naam} verwacht {verwacht[naam, bot]}, gevonden {mm}")
+            if huid:
+                # Blender 5.3 BVHTree.find_nearest geeft de afstand in wereldunits bij deze BVH.
+                afstand = bvh.find_nearest(kop)[3]
+                if afstand is None or not afstand > 0 or not rig._binnen_bvh(bvh, kop):
+                    raise AssertionError(f"{naam} niet aantoonbaar binnen de gesloten kopie")
+                print(f"Huid {naam} {afstand / schaal:.3f} mm")
 finally:
     click_joints.unregister()
