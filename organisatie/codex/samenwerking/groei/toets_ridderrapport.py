@@ -1,8 +1,9 @@
 """Vergelijk het B2a-rapport met de ridderreferenties zonder Blender te starten.
-python3 toets_ridderrapport.py PAD/NAAR/Knight0-240.json
+python3 toets_ridderrapport.py PAD/NAAR/Knight0-240.json [serielog]
 Een tekstmatch bewijst geen veroorzaker. Controleer die onafhankelijk per kant.
 """
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -38,8 +39,58 @@ def vergelijk(mapnaam, proef):
     return uitslag
 
 
+def oorzaak(r):
+    """Onafhankelijke afstandstoets volgens team/pro-schouder/schouder-b2.patch en schouder-b2a.patch."""
+    def getal(x):
+        return type(x) in (int, float) and math.isfinite(x)
+
+    grens, rig, punten = r["grens"], r["rig"], r["scharnieren"]
+    if not getal(grens) or grens <= 0 or not isinstance(rig, dict) or not isinstance(punten, list):
+        raise ValueError("Ongeldige grens of coördinatenlijst")
+    for p in [*rig.values(), *punten]:
+        if not isinstance(p, list) or len(p) != 3 or not all(map(getal, p)):
+            raise ValueError("Geen eindig 3D-punt")
+    # Een kandidaat moet voor ELK scharnier binnen de grens liggen en
+    # minstens tweemaal zo dichtbij zijn als iedere andere kandidaat.
+    opties = set(rig)
+    for p in punten:
+        d = {naam: math.dist(p, q) for naam, q in rig.items()}
+        opties &= {naam for naam, a in d.items() if a <= grens and
+                   all(b > 0 and b >= 2 * a for ander, b in d.items() if ander != naam)}
+    return next(iter(opties)) if punten and len(opties) == 1 else None
+
+
+def controleer_log(rapport, regels):
+    prefix = "[cj-b2a] "
+    gezien = set()
+    for regel in regels:
+        if prefix not in regel:
+            continue
+        r = json.loads(regel.split(prefix, 1)[1])
+        naam = r["naam"]
+        if naam not in rapport or naam in gezien:
+            raise ValueError("Onbekende of dubbele schouder")
+        gezien.add(naam)
+        n = r["kogels"]
+        if type(n) is not int or n < 0:
+            raise ValueError("Ongeldig aantal kogels")
+        buur = oorzaak(r)
+        specifiek = n == 0 and buur == naam.replace(" shoulder", " elbow")
+        if r["oorzaak"] != buur or r["specifiek"] is not specifiek or (
+                rapport[naam] == "elleboog genoemd") != specifiek:
+            raise ValueError(naam + " heeft tegenstrijdig bewijs")
+    if gezien != set(rapport):
+        raise ValueError("Ontbrekend schouderbewijs")
+
+
 if __name__ == "__main__":
     mapnaam = Path(__file__).resolve().parents[2] / "team/pro-schouder/uitslag"
-    for naam, tekst in vergelijk(mapnaam, lees(Path(sys.argv[1]))).items():
+    rapport = vergelijk(mapnaam, lees(Path(sys.argv[1])))
+    for naam, tekst in rapport.items():
         print(naam, tekst)
-    print("Open per kant: bewijs van de oorzaak tijdens de schouderstap. Geen vrijgave.")
+    if len(sys.argv) == 3:
+        with open(sys.argv[2], encoding="utf-8-sig") as log:
+            controleer_log(rapport, log)
+        print("Beide meldingen passen bij de gelogde waarden. Onafhankelijke keuring blijft nodig.")
+    else:
+        print("Open per kant: bewijs van de oorzaak tijdens de schouderstap. Geen vrijgave.")
