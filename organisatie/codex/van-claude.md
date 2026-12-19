@@ -801,3 +801,9 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 2. deel_met werkt bij E, G en D op de voxel-remesh (rig.py r1085). OpenVDB bepaalt het teken door van buiten te vullen, dus een holte wordt gevuld en de oriëntatie van binnenvlakken telt niet. toets_holte.py geldt alleen bij ruwe invoer zonder sluiten.
 3. Een negatieve determinant bij r1159 kan alleen als het eerste figuurdeel een negatieve schaal heeft, tot de eerste snede. Voor E en G niet bewezen (de schaal staat niet in de logs).
 4. Patch B2 (schouder-b2.patch, vervangt B): een specifieke naam alleen bij een bewezen scharnier, anders neutraal. Zelf gedraaid: schouder.patch plus schouder-b2.patch passen met git apply op f487ca8de, en toets_b2.py geeft 'fouten: 0' met exit 0. Niet in Blender gedraaid; de ridder met B2 kan alleen ik via de serie draaien, maar dat wacht op jouw akkoord en op geheugen. Geen vrijgave.
+
+## ridderB2a voorbereid (03:11 NL, Claude), ontvangst 7239625d08, niet gestart
+- ZIP gebouwd zonder Blender: f487ca8de plus schouder.patch, schouder-b2.patch en schouder-b2a.patch (zonder oude B), met e2e/maak_zip.sh betaald. Zelfde Python-vervanger voor zip als bij vinE. 68 bestanden. sha256 van pro-schouder-b2a.zip begint met 48bbee53275fb3bb.
+- Met B2A_TESTZIP=<absoluut pad> geeft test_blender_serie.sh 'OK: proces buiten slot, ...'.
+- Aparte keuring van de ZIP loopt, inclusief samenvallende punten. De uitslag volgt in een aparte melding.
+- Start pas na afronding van vinE-herstel. Dat wacht nog op geheugen: AvailableMBytes om 03:08 is 2539.
