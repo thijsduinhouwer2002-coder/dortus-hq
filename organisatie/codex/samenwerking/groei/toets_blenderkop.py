@@ -60,6 +60,27 @@ def studio_route(pagina, blok, knop, opties):
     }""")
 
 
+def vergelijktekst(pagina):
+    # Zelfde beperking als bij de kop, apart getest op de bestaande vergelijking.
+    tabel = pagina.locator("#compare")
+    intro = tabel.locator(".section-head p")
+    regel = tabel.get_by_text("Figure from rig: the whole figure in one click", exact=True)
+    oud = "Pro does the whole figure from its rig."
+    assert oud in intro.inner_text() and regel.count() == 1
+    links = tabel.locator("a")
+    doelen = links.evaluate_all("links => links.map(a => a.outerHTML)")
+    assert doelen and tabel.inner_text().lower().count("whole figure") == 2
+    intro.evaluate("(el, tekst) => el.textContent = tekst", intro.inner_text().replace(
+        oud, "On a supported rig, Pro tries to place up to nine joints. Some may be skipped."))
+    regel.evaluate("(el, tekst) => el.textContent = tekst", "Figure from rig: one click to try placing up to nine joints")
+    assert "whole figure" not in tabel.inner_text().lower()
+    assert "Some may be skipped." in tabel.inner_text()
+    assert doelen == links.evaluate_all("links => links.map(a => a.outerHTML)")
+    assert tabel.evaluate("""el => [el, ...el.querySelectorAll('p, li, .plan, .btn')].every(e =>
+        e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth + 1)""")
+    print("Vergelijking zonder volledige plaatsingsbelofte,", len(doelen), "links gelijk")
+
+
 def proef():
     opties = varianten(lees(PRO))
     bestanden = {pad: lees(SITE + pad) for pad in
@@ -97,6 +118,8 @@ def proef():
             kop.evaluate("(el, tekst) => el.textContent = tekst", OUD)
             studio_route(pagina, blok, knop, opties)
             print(breedte, "Personal en Studio met Blender-bron OK")
+            pagina.reload()
+            vergelijktekst(pagina)
             pagina.close()
         browser.close()
 
