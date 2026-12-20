@@ -74,6 +74,11 @@ def controleer_log(rapport, regels):
         n = r["kogels"]
         if type(n) is not int or n < 0:
             raise ValueError("Ongeldig aantal kogels")
+        # Knight0 heeft vier scharnierposities in de rig, ook als een knie
+        # buiten de mesh valt. Zonder concurrent kan de verkeerde buur winnen.
+        vereist = {"Left elbow", "Right elbow", "Left knee", "Right knee"}
+        if not isinstance(r.get("rig"), dict) or not vereist.issubset(r["rig"]):
+            raise ValueError(naam + " mist rigposities van de ridder")
         buur = oorzaak(r)
         specifiek = n == 0 and buur == naam.replace(" shoulder", " elbow")
         if r["oorzaak"] != buur or r["specifiek"] is not specifiek or (
