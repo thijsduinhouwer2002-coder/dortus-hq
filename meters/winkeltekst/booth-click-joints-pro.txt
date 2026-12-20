@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-20 12:14 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-20 14:23 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
