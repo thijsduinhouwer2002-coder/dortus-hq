@@ -31,7 +31,7 @@ class Layout:
         pass
 
     def operator(self, naam, **kwargs):
-        knop = NS(naam=naam)
+        knop = NS(naam=naam, tekst=kwargs.get("text"))
         self.knoppen.append(knop)
         return knop
 
@@ -41,9 +41,10 @@ class Scene(dict):
         self.objects = [{"cj_deel": kant} for _ in range(aantal) for kant in "AB"]
 
 
-def route(layout):
-    url, = [k.url for k in layout.knoppen if k.naam == "wm.url_open"]
-    u = urlsplit(url)
+def route(layout, label="Get Pro"):
+    link, = [k for k in layout.knoppen if k.naam == "wm.url_open"]
+    assert link.tekst == label
+    u = urlsplit(link.url)
     assert u._replace(query="").geturl() == "https://duinhouwer8.gumroad.com/l/click-joints-pro"
     paren = parse_qsl(u.query, strict_parsing=True, keep_blank_values=True)
     q = dict(paren)
@@ -52,7 +53,7 @@ def route(layout):
     return q
 
 
-def routes(pad):
+def routes(pad, label="Get Pro"):
     data = Path(pad).read_bytes()
     if hashlib.sha256(data).hexdigest() != SHA:
         raise ValueError("Onbekend archief, bekijk eerst de broncode")
@@ -60,10 +61,12 @@ def routes(pad):
     direct = {}
     with zipfile.ZipFile(BytesIO(data)) as archief, patch.dict(sys.modules, bpy=bpy):
         exec(compile(archief.read("direct.py"), "direct.py", "exec"), direct)
+    assert direct["KNOP"] == direct["ONDERAAN"] == "Get Pro"
+    direct["KNOP"] = direct["ONDERAAN"] = label
     for n, plek in [(2, "panel"), (3, "teller")]:
         paneel = Layout()
         direct["teken"](NS(layout=paneel), NS(scene=Scene(n)))
-        q = route(paneel)
+        q = route(paneel, label)
         assert q["utm_content"] == plek
         yield q
     slot = direct["CLICK_JOINTS_OT_pro_slot"]
@@ -71,12 +74,15 @@ def routes(pad):
         if knop.naam == slot.bl_idname:
             popup = Layout()
             slot.draw(NS(layout=popup, functie=knop.functie), None)
-            yield route(popup)
+            yield route(popup, label)
 
 
 def toets(zip_pad, meter):
     knoppen = list(routes(zip_pad))
     assert len(knoppen) == len({q["utm_content"] for q in knoppen}) == 5
+    # https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html
+    assert list(routes(zip_pad, "View Pro licenses")) == knoppen
+    print("Vijf labels aangepast in geheugen, bestemming en vier meetvelden per knop gelijk")
     dag = datetime.date(2026, 12, 19)
     datum = dag.isoformat()
     proef = [dict(q, datum=datum, bedrag=1) for q in knoppen]
