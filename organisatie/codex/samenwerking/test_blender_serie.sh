@@ -77,7 +77,11 @@ export PATH="$tmp/bin:$PATH"
 cat > bin/powershell.exe <<'PS'
 #!/usr/bin/env bash
 if [[ $* == *AvailableMBytes* ]]; then
-  echo "${GEHEUGEN:-6144 8192}"
+  if [[ ${GEHEUGEN:-} == mislukt ]]; then
+    printf '6144 8192\r\n'
+    exit 1
+  fi
+  printf '%s\r\n' "${GEHEUGEN:-6144 8192}"
   exit 0
 fi
 case ${STATUS:-vrij} in
@@ -151,10 +155,17 @@ ZIP
   echo ander > "$m/vin-invoer/AvatarSample_E.vrm"
   verwacht 66 vinE-herstel
   : > "$m/vin-invoer/AvatarSample_E.vrm"
+  cp starts "$tmp/voor-herstel"
+  GEHEUGEN="6143 8192" verwacht 75 vinE-herstel
   GEHEUGEN="4096 11000" verwacht 75 vinE-herstel
   GEHEUGEN="9000 8191" verwacht 75 vinE-herstel
   GEHEUGEN="onbekend" verwacht 69 vinE-herstel
-  [[ ! -e "$oud-herstel.log" && ! -d "$l/blender-slot" ]]
+  # Ook bij geldige getallen blijft de exitcode van de meting doorslaggevend.
+  GEHEUGEN=mislukt verwacht 69 vinE-herstel
+  GEHEUGEN="6144 8192" STATUS=bezet verwacht 75 vinE-herstel
+  cmp starts "$tmp/voor-herstel"
+  cmp "$oud.log" "$tmp/bewaard.log"
+  [[ ! -e "$oud-herstel" && ! -e "$oud-herstel.log" && ! -d "$l/blender-slot" ]]
   verwacht 0 vinE-herstel
   verwacht 73 vinE-herstel
   cmp "$oud.log" "$tmp/bewaard.log"
