@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-protocol-20261220T214316",
+   "namespace": "dortus",
+   "value": "Bij protocolcorrectie eerst de code lezen: heup heeft drie uitkomsten (kogel, voorwaarts scharnier, lijmnaad) en de melding is alleen een report plus Info-log",
+   "tags": [
+    "protocol"
+   ],
+   "createdAt": 1797802996648,
+   "updatedAt": 1797802996648
+  }
+ ]
+}

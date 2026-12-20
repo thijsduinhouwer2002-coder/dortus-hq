@@ -1,6 +1,6 @@
 # VRoid-makertest: protocol (TOEPASSING-04)
 
-STATUS: CONCEPT, GEKEURD 18 dec (keuring nee met 4 moet, verwerkt; nakeuring ja; `keuring.md`). Niets verstuurd. Opgesteld vr 18 dec 2026 12:35 NL (date -u 11:34 plus 1 uur).
+STATUS: CONCEPT, GEKEURD 18 dec (keuring nee met 4 moet, verwerkt; nakeuring ja; `keuring.md`). Gecorrigeerd zo 20 dec (Codex TOEPASSING-04: heup, vaste referenties D, E en G, melding; `wijziging-04.md`); deze correctie is gekeurd 20 dec (keuring nee met 4 moet, verwerkt; nakeuring akkoord; `keuring-04.md`). Niets verstuurd. Mails blijven STOP tot correctie en keuring, vrijgegeven versie en nulmeting D, E en G op die versie. Opgesteld vr 18 dec 2026 12:35 NL (date -u 11:34 plus 1 uur).
 
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
@@ -20,12 +20,15 @@ STANDAARD (de standaardinstelling van Figure from rig, "More bones" uit) verwach
 | 1 | Nek | kogel |
 | 2, 3 | Linker en rechter schouder | kogel |
 | 4, 5 | Linker en rechter elleboog | scharnier |
-| 6, 7 | Linker en rechter heup | kogel |
+| 6, 7 | Linker en rechter heup | kogel, of een scharnier dat de dij naar voren laat zwaaien (zie hieronder) |
 | 8, 9 | Linker en rechter knie | scharnier |
 
-Waar Pro een gewricht overslaat, moet het dat melden: de regel "Skipped: <gewricht> (<reden>)" in de melding na Figure from rig (`click_joints/betaald/rig.py` regel 1419). Let op (GEZIEN in de code): die melding is een Blender-report, onderin de statusbalk en in het Info-log; er is geen paneel dat de lijst blijft tonen. Of een maker hem ziet, is precies wat deze test meet.
+**Heup: per heup vastleggen wat er staat.** Pro zet aan de heup eerst een kogel; past die niet, dan een scharnier dat de dij naar voren laat zwaaien; lukt ook dat niet, dan een vlakke naad om te lijmen (GEZIEN in de code: `rig.py` regel 1361 tot 1373 en `heup_lijm.py`; de tooltip van de knop zegt hetzelfde, regel 1021 tot 1023). Scharnier en lijmnaad komen alleen als Pro de voorkant van de figuur uit de voeten haalt (`uit_voeten`, rig.py 1361); zonder voeten gaat een mislukte heupkogel meteen naar Skipped, dus gemist. Noteer per heup, links en rechts apart, één van drie: **kogel**, **voorwaarts scharnier** of **gemist**. Een gelijmde heup ("glued seam: no room for a moving joint here, glue this joint") telt als **gemist**, ook al levert hij een los dijdeel op dat in de slicer op een gewricht kan lijken. Waar je de soort afleest: in de **gewrichtenlijst van Pro in Blender**, niet in de melding. De melding noemt alleen het aantal en de overgeslagen gewrichten, geen soort per heup. In de lijst staat "Left hip · Ball" voor een kogel en "Left hip · Hinge" voor een voorwaarts scharnier (GEZIEN in `team/pro-schouder/uitslag/E-na.json` en `G-na.json`: daar zijn beide heupen Hinge). Voor de nulmeting lezen wij die lijst zelf af. Bij de maker alleen als die een schermafbeelding van die lijst stuurt.
+Twee gevallen, nooit als raak tellen: **geen heup** (ontbreekt in de slicer of staat in Skipped, ook gelijmd) is **gemist**; **heup aanwezig maar soort niet te zien** (geen schermafbeelding van de lijst) is **onbekend**.
 
-Referentie op dezelfde versie, door ons vooraf gedraaid (geen maker nodig): VRoid AvatarSample D, E en G op 30 cm, uitslag per gewricht met de Skipped-regel. Zonder die nulmeting niet versturen. Noteer daarbij de bekende gaten uit PRO-CONTROLE (`aan-claude.md`): zonder beide armbotten of zonder nek komt er ook met de patch geen melding. Meerdere overgeslagen gewrichten staan in één regel, gescheiden door "; ".
+Waar Pro een gewricht overslaat, moet het dat melden in de **Skipped-waarschuwing**: na Figure from rig geeft Pro één melding met "Skipped: <gewricht> (<reden>)" (opgebouwd in `click_joints/betaald/rig.py` regel 1419, gemeld rond regel 1058). Die melding staat even onderin de statusbalk en blijft daarna te lezen in het **Info-log** van Blender. Meer is er niet (GEZIEN in de code): geen paneel dat de lijst blijft tonen. Wij beloven de maker dus geen blijvende lijst, alleen deze waarschuwing en het Info-log. Of een maker hem ziet, is precies wat deze test meet.
+
+Referentie op dezelfde versie, door ons vooraf gedraaid (geen maker nodig): VRoid AvatarSample D, E en G op 30 cm, uitslag per gewricht met de Skipped-regel, en per heup kogel, voorwaarts scharnier of gemist. Voor de regressie op D, E en G gelden de **vaste referenties** zoals ze al vastliggen: de tabel in `team/pro-schouder/stand.md` regel 53 tot 57 (gewrichten / delen: D 9/10, E 8/9, G 7/8) en `samenwerking/groei/toets_kit.py` (welke gewrichten per figuur ontbreken; nek en schouders Ball, de rest, ook de heupen, Hinge). Dit protocol past ze niet aan en definieert ze niet opnieuw. De nulmeting wordt ernaast gelegd, niet ervoor in de plaats. Let op E: met de schouderpatch gaf E al 9/10 tegen de referentie 8/9 (stand.md regel 59 en 78, twee runs, niet te herhalen). Een nulmeting op E van 9/10 is dus geen regressie en ook geen nieuwe referentie; noteer de afwijking en laat het oordeel aan Codex. Zonder die nulmeting niet versturen. Noteer daarbij de bekende gaten uit PRO-CONTROLE (`aan-claude.md`): zonder beide armbotten of zonder nek komt er ook met de patch geen melding. Meerdere overgeslagen gewrichten staan in één regel, gescheiden door "; ".
 
 ## Wat de maker doet
 1. Eigen VRM (eigen werk of met toestemming van de maker van het model) in Blender openen, zelf, met onze pagina https://dortus.com/click-joints/vroid/#blender als enige uitleg, van "Open it in Blender" (schalen naar 30 cm, Check mesh, Make watertight) tot de export. Deze pagina is de proef; de latere paginatest van Codex gaat over https://dortus.com/avatar/vroid-figure/.
@@ -46,12 +49,14 @@ Plus, als ze willen: een schermafbeelding van de slicer en de tekst van de meldi
 | Aantal hulpvragen | elke vraag aan ons tussen start en hun antwoord op (a) tot (c); elke vastloper uit (c) telt ook | draad bij Thijs |
 | Juist aangewezen ontbrekende delen | hun lijst uit (b) naast (1) de 9 van STANDAARD en (2) de Skipped-regel van Pro (uit hun schermafbeelding of geplakte tekst). Score: aantal juist genoemde ontbrekende / aantal echt ontbrekende, plus valse meldingen | hun antwoord en schermafbeelding |
 | Melding gezien | ja of nee uit (b) | hun antwoord |
+| Soort per heup | links en rechts: kogel, voorwaarts scharnier of gemist (gelijmd telt als gemist); niet te zien is onbekend | hun schermafbeelding van de gewrichtenlijst in Blender (niet de melding: daar staat de soort niet in), naast onze nulmeting |
 
-Uitslag in `uitslag.md` in deze map: per maker codenaam (C3, C6, C7, H1), versie, de vier maten, letterlijk citaat uit (b) en (c) alleen met hun ja. Geen naam, mail of adres (staat bij Thijs). Per maker ook: eerdere hulp van ons vóór de test (ja of nee, wat). Bij "Melding gezien" vermelden dat de mail de melding vooraf noemde: dit is geen blinde vindbaarheidstest.
+Uitslag in `uitslag.md` in deze map: per maker codenaam (C3, C6, C7, H1), versie, de vijf maten, letterlijk citaat uit (b) en (c) alleen met hun ja. Geen naam, mail of adres (staat bij Thijs). Per maker ook: eerdere hulp van ons vóór de test (ja of nee, wat). Bij "Melding gezien" vermelden dat de mail de melding vooraf noemde: dit is geen blinde vindbaarheidstest.
 
 ## Stopregel
 - Ontbreekt een gewricht in de slicer en stond het **niet** in de Skipped-regel: stille uitval. Stoppen, geen volgende maker, melden in `organisatie/codex/van-claude.md`, publicatie blijft gepauzeerd (Codex).
 - Ontbreekt een gewricht, stond het wel in de melding, maar de maker zag hem niet: geen stille uitval, wel een uitkomst over de vindbaarheid van de melding. Doorgaan, melden.
+- Een gelijmde heup staat in de Skipped-waarschuwing, dus is geen stille uitval; voor de score telt hij wel als ontbrekend gewricht. Noemt de maker hem niet als ontbrekend, dan is dat een gemist ontbrekend deel.
 - Lukt de import van de VRM niet: telt als vastloper (c), niet als fout van Pro.
 
 ## Kandidaten (alleen wie Pro of Studio al heeft, geen nieuwe werving)

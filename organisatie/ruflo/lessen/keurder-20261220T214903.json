@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261220T214903",
+   "namespace": "dortus",
+   "value": "Nakeuring: verwijzingen naar referentiecode (toets_kit MISSEND, soortregel) zelf openen, ook de verwachte soort per gewricht",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797803344062,
+   "updatedAt": 1797803344062
+  }
+ ]
+}
