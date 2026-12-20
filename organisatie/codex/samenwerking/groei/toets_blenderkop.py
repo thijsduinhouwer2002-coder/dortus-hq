@@ -107,38 +107,55 @@ def vergelijktekst(pagina):
 
 
 def telefoonroute(browser, lokaal, blok, opties):
+    # Manifestlink in producten/blender-gewrichten/KAART.md (#639).
     # https://www.rfc-editor.org/rfc/rfc6068#section-2
-    # Test alleen de vaste Blender-link. Geen ontvanger of vrije invoer overnemen.
-    knop = blok.locator('a[data-umami-event="mail-link"]')
-    assert knop.is_visible()
-    oud = knop.get_attribute("href")
-    for variant in ("huidig", "voorstel"):
-        if variant == "voorstel":
-            knop.evaluate("""(el, doel) => {
+    pagina = blok.page
+    gevallen = [
+        (BRON, False), (BRON, True),
+        ("?utm_source=blender&utm_medium=site", False),
+        (BRON + "&utm_campaign=demo", False),
+        (BRON + "&utm_campaign=self-link", False),
+        (BRON + "&utm_medium=site", False),
+        ("?utm_medium=addon-prefs&utm_source=blender", False),
+        ("?utm_source=blender", False),
+    ]
+    for nummer, (query, verwacht) in enumerate(gevallen):
+        if nummer:
+            pagina.goto(SITE + PAD + query)
+        knop = blok.locator('a[data-umami-event="mail-link"]')
+        assert knop.is_visible()
+        if nummer:  # eerste geval is de ongewijzigde referentie
+            knop.evaluate("""(el, [bron, doel]) => {
+                if (location.search !== bron) return;
                 const url = new URL(el.href);
                 url.searchParams.set("body", doel);
                 el.href = url.href.replaceAll("+", "%20");
-            }""", SITE + PAD + BRON + "&utm_campaign=self-link")
+            }""", [BRON, SITE + PAD + BRON + "&utm_campaign=self-link"])
         mail = urlsplit(knop.get_attribute("href"))
         assert mail.scheme == "mailto" and not mail.path and not mail.netloc
         velden = parse_qs(mail.query, keep_blank_values=True)
         assert set(velden) == {"subject", "body"} and velden["subject"] == ["Click Joints Pro"]
         doel, = velden["body"]
-        assert doel == SITE + PAD + (BRON + "&utm_campaign=self-link" if variant == "voorstel" else "")
+        assert doel == SITE + PAD + (BRON + "&utm_campaign=self-link" if verwacht else "")
         # Nieuw browserprofiel per doel, zonder sessionStorage van de telefoon.
         pc = browser.new_page(service_workers="block")
         pc.route("**/*", lokaal)
         pc.goto(doel)
-        assert pc.locator("#from-blender").is_visible() == (variant == "voorstel")
+        assert pc.locator("#from-blender").is_visible() == verwacht
         for event, naam in (("pro", "Personal"), ("studio", "Studio")):
             link = pc.locator(f'#compare [data-umami-event="koop-gumroad-{event}"]')
-            if variant == "voorstel":
+            if verwacht:
                 assert controleer_link(link, opties, naam)["utm_campaign"] == ["self-link"]
             else:
-                assert parse_qs(urlsplit(link.get_attribute("href")).query).get("utm_source") != ["blender"]
+                url = urlsplit(link.get_attribute("href"))
+                assert url._replace(query="").geturl() == PRO
+                q = parse_qs(url.query)
+                assert q.get("utm_source") != ["blender"]
+                optie, = q["option"]
+                assert opties[optie] == naam
         pc.close()
-    knop.evaluate("(el, href) => el.setAttribute('href', href)", oud)
-    print("Telefoon naar pc: alleen voorstel behoudt Blender bij beide licenties")
+    pagina.goto(SITE + PAD + BRON)
+    print("Telefoon naar pc:", len(gevallen), "routes met beide licenties goed")
 
 
 def proef():
