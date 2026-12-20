@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kitgids-20261220T234010",
+   "namespace": "dortus",
+   "value": "Beginnersgids: overslaan wordt beloofd maar first-figure linkt niet naar presets of messages bij een overgeslagen gewricht",
+   "tags": [
+    "kitgids"
+   ],
+   "createdAt": 1797810010193,
+   "updatedAt": 1797810010193
+  }
+ ]
+}
