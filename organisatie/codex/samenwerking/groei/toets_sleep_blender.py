@@ -1,7 +1,7 @@
 """python3 toets_sleep_blender.py /pad/naar/blender
-Linux, Blender 5.3. Alleen de URL-herkenning van de slepend-installeren-route.
+Linux, Blender 5.3. URL-herkenning en pakketkeuze na synchronisatie met een lokale cataloguskopie.
 Bron: 5.3/scripts/addons_core/bl_pkg/bl_extension_ops.py, _invoke_for_drop
-en extension_url_find_repo_index_and_pkg_id. Geen installatie of echte gebruikersmap.
+en EXTENSIONS_OT_package_install._draw_override_after_sync. Geen installatie of echte gebruikersmap.
 """
 import json
 import os
@@ -32,6 +32,7 @@ def buiten(blender):
 
 
 def binnen(huidig, nieuw, versie, api):
+    from types import SimpleNamespace
     import bpy
     from bl_pkg import bl_extension_ops as ops, bl_extension_utils as utils
 
@@ -45,7 +46,20 @@ def binnen(huidig, nieuw, versie, api):
         assert params["blender_version_min"] == "4.2.0"
         index, naam, code, pakket, lokaal = ops.extension_url_find_repo_index_and_pkg_id(url)
         assert lokaal is None
-        print(label, index, naam, code, pakket.version if pakket else "geen treffer")
+        # Alleen de dialoogstatus nabootsen. Blender beslist zelf over het pakket.
+        operator = ops.EXTENSIONS_OT_package_install
+        staat = SimpleNamespace(_draw_override_errors=operator._draw_override_errors)
+        klaar = operator._draw_override_after_sync(
+            staat, context=bpy.context, remote_url=api, repo_from_url_name=repo.name, url=url)
+        if pakket is None:
+            assert not klaar and staat._draw_override[0] is operator._draw_override_errors
+            assert "The extension dropped was not found in the remote repository." in staat._draw_override[1]["errors"]
+            print(label, "pakket niet gevonden")
+        else:
+            assert klaar and staat._draw_override is None
+            assert (staat.repo_index, staat.pkg_id) == (index, code)
+            assert staat._drop_variables[3].version == versie
+            print(label, "pakket gekozen", naam, code, pakket.version)
         return code, pakket.version if pakket else None
 
     assert zoek("kandidaat", nieuw) == ("click_joints", versie)
