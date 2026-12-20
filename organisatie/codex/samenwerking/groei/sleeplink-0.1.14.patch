@@ -1,0 +1,7 @@
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -260,3 +260,3 @@
+           </div>
+-          <p>Blender 4.2 or newer. Install the zip as in step 1 above; remove the Blender Extensions copy first. Or drag <a href="https://extensions.blender.org/download/sha256:6213fb5b9f9ebec46b9cff6369d4e6ad45d2c60c99843e833c9aa61cc09a2047/add-on-click-joints-v0.1.11.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&amp;blender_version_min=4.2.0" data-umami-event="gratis-sleeplink" data-umami-event-pagina="click-joints">this link</a> into Blender; that version updates itself.</p>
++          <p>Blender 4.2 or newer. Install the zip as in step 1 above; remove the Blender Extensions copy first. Or drag <a href="https://extensions.blender.org/download/sha256:00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c/add-on-click-joints-v0.1.14.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&amp;blender_version_min=4.2.0" data-umami-event="gratis-sleeplink" data-umami-event-pagina="click-joints">this link</a> into Blender; that version updates itself.</p>
+           <p class="small">No account. GPL, <a href="https://github.com/thijsduinhouwer2002-coder/click-joints">source on GitHub</a>. Happy with it? A rating on <a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Blender Extensions</a> helps.</p>
