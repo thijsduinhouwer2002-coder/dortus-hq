@@ -114,7 +114,8 @@ if not ok9:
     fouten.append("splitsen")
 
 uitslag = "\n\n".join(gevallen) + f"\n\nTOTAAL: {len(gevallen) - len(fouten)}/{len(gevallen)} goed\n"
-with open(os.path.join(HIER, "uitslag.txt"), "w", encoding="utf-8") as f:
+# Vervolg B: een ander uitvoerpad als eerste argument, zodat uitslag.txt van de eerste versie blijft staan.
+with open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HIER, "uitslag.txt"), "w", encoding="utf-8") as f:
     f.write(uitslag)
 print(uitslag)
 sys.exit(1 if fouten else 0)

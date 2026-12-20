@@ -15,6 +15,80 @@ ONTBREEKT = "ontbreekt"   # geen enkel object van de figuur heeft de sleutel: ge
 NUL = "nul meldingen"     # sleutel staat er, tekst is leeg: Figure from rig draaide en sloeg niets over
 MELDINGEN = "meldingen"
 
+# Vervolg B: plaatsing per figuur, sleutel en kant, op de ruwe records (cj_gewrichten), vóór elke afronding.
+# figuur.figuur_gewrichten rondt punt af op 3 decimalen en houdt per afgerond punt alleen het eerste record: bij x 0,1231
+# en 0,1234 valt er één weg, en welke hangt af van de volgorde. Daarom hier niet die functie maar elk record zelf.
+GEPLAATST = "GEPLAATST"   # record met dezelfde sleutel en dezelfde zekere kant (of een sleutel zonder kant)
+ONZEKER = "ONZEKER"       # record met dezelfde sleutel, maar de kant staat niet vast (handmatige "Shoulder")
+OPEN = "OPEN"             # geen record met deze sleutel aan deze kant: nog met de hand te plaatsen
+NVT = "n.v.t."            # geen gewricht (los stuk) of onbekende naam: niets te vergelijken
+
+# Letterlijk uit Pro: betaald/presets (figuur.PRESETS), rig.py regel 719 en heup_lijm.py regel 14.
+SLEUTELS = {"shoulder": "SHOULDER", "elbow": "ELBOW", "hip": "HIP", "knee": "KNEE", "ankle": "ANKLE", "neck": "NECK"}
+ZONDER_KANT = {"NECK"}
+LOS_TEKST = "a loose piece with no joint stayed inside this part; check it before you print"
+LIJM_TEKST = "glued seam: no room for a moving joint here, glue this joint"
+VASTE_REDENEN = (LOS_TEKST, LIJM_TEKST)
+
+
+def sleutel_kant(naam):
+    """'Left shoulder' -> ('SHOULDER', 'Left'); 'Neck' -> ('NECK', None); 'Shoulder' -> ('SHOULDER', None).
+
+    De kant komt alleen uit het eerste woord. Nooit uit een punt of een plek: dat zou gokken zijn."""
+    woorden = (naam or "").strip().split()
+    kant = None
+    if len(woorden) == 2 and woorden[0] in ("Left", "Right"):
+        kant, woorden = woorden[0], woorden[1:]
+    if len(woorden) != 1:
+        return None, None
+    return SLEUTELS.get(woorden[0].lower()), kant
+
+
+def ruwe_records(objecten, fig):
+    """Elk record uit cj_gewrichten van de figuur, letterlijk, één keer per inhoud (niet per afgerond punt).
+
+    Dubbele dragers (deel A en B erven dezelfde lijst, Shift+D) tellen één keer; `dragers` zegt op hoeveel objecten."""
+    import json
+    uit, kapot = {}, []
+    for o in objecten:
+        if o.get("cj_figuur") != fig or "cj_gewrichten" not in o:
+            continue
+        try:
+            lijst = json.loads(o["cj_gewrichten"])
+            if not isinstance(lijst, list):
+                raise ValueError
+        except (TypeError, ValueError):
+            kapot.append(o["name"])
+            continue
+        for rec in lijst:
+            if not isinstance(rec, dict):
+                continue
+            k = json.dumps(rec, sort_keys=True)
+            if k not in uit:
+                preset = rec.get("preset")
+                s_naam, kant = sleutel_kant(rec.get("naam"))
+                sleutel = preset if preset in SLEUTELS.values() else s_naam
+                uit[k] = {"rec": rec, "sleutel": sleutel, "kant": kant, "dragers": []}
+            uit[k]["dragers"].append(o["name"])
+    return list(uit.values()), kapot
+
+
+def plaatsing(sleutel, kant, records):
+    """Toets één overgeslagen gewricht tegen de ruwe records. Geeft (uitkomst, records die het bewijzen)."""
+    if sleutel is None:
+        return NVT, []
+    zelfde = [r for r in records if r["sleutel"] == sleutel]
+    if sleutel in ZONDER_KANT:
+        return (GEPLAATST if zelfde else OPEN), zelfde
+    if kant is not None:
+        zeker = [r for r in zelfde if r["kant"] == kant]
+        if zeker:
+            return GEPLAATST, zeker
+    vaag = [r for r in zelfde if r["kant"] is None]
+    if vaag or (kant is None and zelfde):
+        return ONZEKER, (vaag or zelfde)
+    return OPEN, []
+
 
 def splits(tekst):
     """'A (x; y (z)); B (w)' -> ['A (x; y (z))', 'B (w)']: alleen splitsen op '; ' buiten haakjes."""
@@ -36,6 +110,9 @@ def splits(tekst):
 
 def item(regel):
     """'Left shoulder (no clean spot ... (arm ...))' -> ('Left shoulder', reden letterlijk tussen de buitenste haakjes)."""
+    for vast in VASTE_REDENEN:  # keuring A6: een objectnaam met " (" mag de naam niet afknippen
+        if regel.endswith(f" ({vast})"):
+            return regel[:-len(vast) - 3].strip(), vast
     if regel.endswith(")") and " (" in regel:
         naam, rest = regel.split(" (", 1)
         return naam.strip(), rest[:-1]
@@ -69,6 +146,8 @@ def terugvinden(objecten, fig, geplaatst=()):
     if not met:
         uit["status"] = ONTBREEKT
         uit["gewrichten"] = []
+        uit["nog_open"] = []  # zonder rapport weten we niet wat overgeslagen is: niets als open melden
+        uit["ruwe_records"] = len(ruwe_records(objecten, fig)[0])
         return uit
 
     gewrichten = {}  # naam -> {reden, op_delen}
@@ -92,6 +171,24 @@ def terugvinden(objecten, fig, geplaatst=()):
     if zonder:
         uit["waarschuwingen"].append(f"{len(zonder)} deel of delen zonder rapport (later gesneden of uit een andere bron)")
 
+    # Vervolg B: per overgeslagen item de gestructureerde reden en de actuele plaatsing uit de ruwe records.
+    records, kapot = ruwe_records(objecten, fig)
+    uit["ruwe_records"] = len(records)
+    if kapot:
+        uit["waarschuwingen"].append(f"{len(kapot)} object of objecten met onleesbare cj_gewrichten: plaatsing onvolledig")
+    for g in gewrichten.values():
+        los = bool(g["redenen"]) and all(r == LOS_TEKST for r in g["redenen"])
+        sleutel, kant = (None, None) if los else sleutel_kant(g["naam"])
+        g["soort"] = "los stuk" if los else ("gewricht" if sleutel else "onbekend")
+        g["sleutel"], g["kant"] = sleutel, kant
+        g["plaatsing"], bewijs = plaatsing(sleutel, kant, records)
+        g["bewijs"] = [{"naam": r["rec"].get("naam"), "kant": r["kant"], "punt": r["rec"].get("punt"),
+                        "nr": r["rec"].get("nr"), "dragers": len(r["dragers"])} for r in bewijs]
+        if g["plaatsing"] == ONZEKER:
+            uit["waarschuwingen"].append(
+                f"{g['naam']}: er staat een {sleutel.lower()}-record zonder zekere kant "
+                f"({', '.join(sorted({str(b['naam']) for b in g['bewijs']}))}); niet als geplaatst geteld, kant niet gegokt")
+    uit["nog_open"] = [g["naam"] for g in gewrichten.values() if g["plaatsing"] == OPEN]
     uit["gewrichten"] = list(gewrichten.values())
     uit["status"] = MELDINGEN if gewrichten else NUL
     return uit
@@ -103,6 +200,9 @@ def tekst(uit):
          f"{uit['aantal_rapporten']} verschillend rapport)"]
     for g in uit["gewrichten"]:
         extra = " [NU GEPLAATST]" if g["nu_geplaatst"] else ""
+        if "plaatsing" in g:
+            kant = g["kant"] or ("geen" if g["sleutel"] in ZONDER_KANT else "onbekend")
+            extra += f" [{g['plaatsing']}: {g['soort']}, sleutel {g['sleutel']}, kant {kant}]"
         for reden in g["redenen"]:
             r.append(f"  {g['naam']}: {reden or '(geen reden opgeslagen)'}{extra}")
     for w in uit["waarschuwingen"]:

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-melding-20261220T214344",
+   "namespace": "dortus",
+   "value": "Meldingen toetsen op ruwe cj_gewrichten per figuur, sleutel en kant; figuur_gewrichten rondt punt af op 3 decimalen en verliest botsende records; handmatige Shoulder blijft ONZEKER",
+   "tags": [
+    "melding"
+   ],
+   "createdAt": 1797803024710,
+   "updatedAt": 1797803024710
+  }
+ ]
+}

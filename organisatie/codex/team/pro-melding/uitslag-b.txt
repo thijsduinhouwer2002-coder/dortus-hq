@@ -1,0 +1,157 @@
+== B 6b gemiste handplaatsing 'Shoulder' wordt ONZEKER, niet OPEN en niet links gegokt: GOED
+Figuur Body: meldingen (10 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked); [OPEN: gewricht, sleutel NECK, kant geen]
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [ONZEKER: gewricht, sleutel SHOULDER, kant Left]
+  LET OP: 1 deel of delen zonder rapport (later gesneden of uit een andere bron)
+  LET OP: Left shoulder: er staat een shoulder-record zonder zekere kant (Shoulder); niet als geplaatst geteld, kant niet gegokt
+
+== B 6b met zekere kant 'Left shoulder' wordt GEPLAATST: GOED
+Figuur Body: meldingen (10 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked); [OPEN: gewricht, sleutel NECK, kant geen]
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  LET OP: 1 deel of delen zonder rapport (later gesneden of uit een andere bron)
+
+== B nek (sleutel zonder kant) met record wordt GEPLAATST: GOED
+Figuur Body: meldingen (10 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked); [GEPLAATST: gewricht, sleutel NECK, kant geen]
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  LET OP: 1 deel of delen zonder rapport (later gesneden of uit een andere bron)
+
+== B beide kanten, alleen links gezet: GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+
+== B beide kanten, alleen rechts gezet: GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [GEPLAATST: gewricht, sleutel SHOULDER, kant Right]
+
+== B beide kanten, beide gezet: GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [GEPLAATST: gewricht, sleutel SHOULDER, kant Right]
+
+== B beide kanten, één handmatige 'Shoulder': GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [ONZEKER: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [ONZEKER: gewricht, sleutel SHOULDER, kant Right]
+  LET OP: Left shoulder: er staat een shoulder-record zonder zekere kant (Shoulder); niet als geplaatst geteld, kant niet gegokt
+  LET OP: Right shoulder: er staat een shoulder-record zonder zekere kant (Shoulder); niet als geplaatst geteld, kant niet gegokt
+
+== B beide kanten, andere sleutel (elleboog links): GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+
+== B botsend links en rechts, volgorde Left shoulder eerst (afgerond houdt Pro alleen ['Left shoulder']): GOED
+Figuur Body: meldingen (3 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [NU GEPLAATST] [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [GEPLAATST: gewricht, sleutel SHOULDER, kant Right]
+  LET OP: Left shoulder staat als overgeslagen maar is nu geplaatst: melding verouderd
+
+== B botsend links en rechts, volgorde Right shoulder eerst (afgerond houdt Pro alleen ['Right shoulder']): GOED
+Figuur Body: meldingen (3 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [NU GEPLAATST] [GEPLAATST: gewricht, sleutel SHOULDER, kant Right]
+  LET OP: Right shoulder staat als overgeslagen maar is nu geplaatst: melding verouderd
+
+== B botsend links en handmatige 'Shoulder', volgorde Left shoulder eerst (afgerond houdt Pro alleen ['Left shoulder']): GOED
+Figuur Body: meldingen (3 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [NU GEPLAATST] [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [ONZEKER: gewricht, sleutel SHOULDER, kant Right]
+  LET OP: Left shoulder staat als overgeslagen maar is nu geplaatst: melding verouderd
+  LET OP: Right shoulder: er staat een shoulder-record zonder zekere kant (Shoulder); niet als geplaatst geteld, kant niet gegokt
+
+== B botsend links en handmatige 'Shoulder', volgorde Shoulder eerst (afgerond houdt Pro alleen ['Shoulder']): GOED
+Figuur Body: meldingen (3 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [ONZEKER: gewricht, sleutel SHOULDER, kant Right]
+  LET OP: Right shoulder: er staat een shoulder-record zonder zekere kant (Shoulder); niet als geplaatst geteld, kant niet gegokt
+
+== B controle afronding Pro: 0,1231 en 0,1241 geven 2 records: GOED
+
+== B dubbele dragers (A, B en Shift+D): GOED
+Figuur Body: meldingen (4 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [GEPLAATST: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+
+== B andere figuur telt niet mee: GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+
+== B leeg rapport: GOED
+Figuur Body: nul meldingen (2 objecten, 1 verschillend rapport)
+
+== B ontbrekend rapport: GOED
+Figuur Body: ontbreekt (2 objecten, 0 verschillend rapport)
+
+== B los stuk met haakjes in de naam: GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Body (1) chest: a loose piece with no joint stayed inside this part; check it before you print [n.v.t.: los stuk, sleutel None, kant onbekend]
+  Left shoulder: no clean spot for a shoulder ball [OPEN: gewricht, sleutel SHOULDER, kant Left]
+
+== B onleesbare records geven een waarschuwing: GOED
+Figuur Body: meldingen (2 objecten, 1 verschillend rapport)
+  Left shoulder: no clean spot for a shoulder ball [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+  LET OP: 1 object of objecten met onleesbare cj_gewrichten: plaatsing onvolledig
+
+== REGRESSIE proef.py (oud, 10 gevallen): GOED (exit 0)
+== E (echt rapport, 9 delen + origineel): GOED
+Figuur Body: meldingen (10 objecten, 1 verschillend rapport)
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+
+== G (echt rapport, 8 delen + origineel): GOED
+Figuur Body: meldingen (9 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked); [OPEN: gewricht, sleutel NECK, kant geen]
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [OPEN: gewricht, sleutel SHOULDER, kant Left]
+
+== leeg (alles geplaatst): GOED
+Figuur Body: nul meldingen (11 objecten, 1 verschillend rapport)
+
+== ontbrekend rapport: GOED
+Figuur Body: ontbreekt (10 objecten, 0 verschillend rapport)
+
+== dubbel (deel gekopieerd): GOED
+Figuur Body: meldingen (11 objecten, 1 verschillend rapport)
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+
+== verouderd (schouder later met de hand gezet): GOED
+Figuur Body: meldingen (9 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked); [OPEN: gewricht, sleutel NECK, kant geen]
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [NU GEPLAATST] [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  LET OP: Left shoulder staat als overgeslagen maar is nu geplaatst: melding verouderd
+
+== verouderd, echte naam 'Shoulder' (grens: niet als verouderd herkend): GOED
+Figuur Body: meldingen (10 objecten, 1 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked); [OPEN: gewricht, sleutel NECK, kant geen]
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  LET OP: 1 deel of delen zonder rapport (later gesneden of uit een andere bron)
+
+== twee runs, twee rapporten op één figuur: GOED
+Figuur Body: meldingen (11 objecten, 2 verschillend rapport)
+  Neck: no room for a ball joint that can move here (it would be blocked); [OPEN: gewricht, sleutel NECK, kant geen]
+  Left shoulder: no clean spot for a shoulder ball on this upper arm (arm touches the body or is short) [OPEN: gewricht, sleutel SHOULDER, kant Left]
+  Right shoulder: joint outside the mesh [OPEN: gewricht, sleutel SHOULDER, kant Right]
+  LET OP: 2 verschillende rapporten op één figuur: delen uit verschillende runs, niet te zeggen welke nieuw is
+
+== andere figuur niet meetellen: GOED
+Figuur Body: nul meldingen (9 objecten, 1 verschillend rapport)
+  niet meegeteld, andere figuur: Body.001
+
+== splitsen met leesbaar-reden: naief 4 stukken, buiten haakjes 3: GOED
+
+TOTAAL: 10/10 goed
+
+== REGRESSIE samenwerking/groei/toets_schouderdelen.py: GOED (exit 0)
+[] naam gevonden False paar aanwezig False
+['Body_A'] naam gevonden True paar aanwezig False
+['Body_B'] naam gevonden True paar aanwezig False
+['Body_A', 'kopie'] naam gevonden True paar aanwezig False
+['Body_A', 'ander_B'] naam gevonden True paar aanwezig False
+['Body_A', 'Body_B'] naam gevonden True paar aanwezig True
+['Body_B', 'Body_A'] naam gevonden True paar aanwezig True
+
+TOTAAL: 21/21 goed
