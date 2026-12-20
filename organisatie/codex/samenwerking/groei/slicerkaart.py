@@ -94,6 +94,9 @@ section{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
 article{background:#102d32;color:white;border-radius:14px;padding:12px;font-size:14px}
 h2{font-size:16px;margin:0}img{display:block;width:100%}
 strong{display:block;color:#ffcc8a}button{background:#006250;color:white;font:inherit;font-weight:bold;border:none;padding:12px;border-radius:8px}
+nav{background:#ffe5ba;color:#522b0a;padding:12px 16px;border-radius:12px}
+nav a{display:inline-block;color:inherit;padding:8px 10px 8px 0;font-weight:600}
+article:target{outline:4px solid #b44712;outline-offset:2px}
 small{overflow-wrap:anywhere}p{max-width:78ch}
 .missing article:first-child{background:#8f3824}
 .missing article:first-child div{display:none}
@@ -102,6 +105,7 @@ small{overflow-wrap:anywhere}p{max-width:78ch}
 </style>
 <header>DORTUS / CLICK JOINTS PRO · INTERNAL PREVIEW</header>
 <h1 aria-live="polite">10 of 10 sample parts sliced</h1>
+<nav hidden aria-label="Slicer warnings"></nav>
 <p>AvatarSample_D · 30 cm body. The kit lists nine joints across ten files. Each panel shows one middle layer of actual extrusion paths, scaled separately. Layer numbers start at one.</p>
 <button type="button">Simulate a missing head</button>
 <p id="info">Check the orange warnings before printing. A layer count alone cannot verify fit or print quality.</p>
@@ -110,6 +114,23 @@ small{overflow-wrap:anywhere}p{max-width:78ch}
 <small>CuraEngine 4.13.0 · Generic profile · 0.20 mm layers · No supports or adhesion · Each file sliced separately.
 Unrecognized profile fields: @velden. Printer clearance unverified. No physical test.</small>
 <script>
+// https://www.w3.org/WAI/WCAG22/Techniques/general/G124
+const nav=document.querySelector('nav');
+const flagged=[...document.querySelectorAll('article')].filter(card=>card.querySelector('strong').textContent.trim());
+if(flagged.length){
+ nav.hidden=false;
+ const summary=document.createElement('b');
+ summary.textContent=flagged.length===1?'1 part has a slicer warning':flagged.length+' parts have slicer warnings';
+ nav.append(summary,document.createElement('br'));
+ flagged.forEach((card,i)=>{
+   card.id='warning-'+i;
+   card.tabIndex=-1;
+   const link=document.createElement('a');
+   link.href='#'+card.id;
+   link.textContent=card.querySelector('h2').textContent;
+   nav.append(link);
+ });
+}
 document.querySelector('button').onclick=function(){
  const missing=document.body.classList.toggle('missing');
  document.querySelector('h1').textContent=missing?'Simulation · 9 of 10 parts shown':'10 of 10 sample parts sliced';
