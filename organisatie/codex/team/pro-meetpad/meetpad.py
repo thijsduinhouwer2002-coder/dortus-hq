@@ -79,9 +79,12 @@ def order_status(o):
         bedrag = int(o["bedrag_cent"].strip())
     except (ValueError, AttributeError):
         return ONBEKEND                   # leeg of onleesbaar bedrag: niet als gratis of betaald raden
-    if bedrag <= 0:
-        return "gratis"                   # gratis code is geen betaling
     t = o["terug"].strip()
+    if bedrag < 0:
+        # negatief bedrag: alleen terug als de terugbetaling vaststaat, anders onbekend (niet gratis, niet betaald)
+        return "terug" if t == "ja" else ONBEKEND
+    if bedrag == 0:
+        return "gratis"                   # gratis code is geen betaling
     if t == "ja":
         return "terug"
     if t != "nee":
@@ -93,12 +96,20 @@ VELDEN = ("tijd", "product", "bedrag_cent", "munt", "utm_source", "utm_medium", 
           "utm_content", "kortingscode", "terug")
 
 
-def ontdubbel(orders):
+def ontdubbel(orders, leeg=None):
     """Eén regel per order_id. Precies dezelfde regel twee keer = één order.
-    Zelfde id met verschillende inhoud = conflict: telt niet, wordt gemeld."""
+    Zelfde id met verschillende inhoud = conflict: telt niet, wordt gemeld.
+    Randspaties om order_id tellen niet (" A" en "A" zijn één order); interne spaties en
+    hoofdletters wel ("A B" en "AB", "a" en "A" zijn verschillend).
+    Lege id (ook alleen witruimte) telt niet mee en gaat naar de lijst leeg, als die is meegegeven."""
     gezien, conflict, uit = {}, set(), []
     for o in orders:
-        k = o["order_id"]
+        k = (o.get("order_id") or "").strip()
+        if not k:
+            if leeg is not None:
+                leeg.append(o)
+            continue
+        o = dict(o, order_id=k)
         sleutel = tuple(o[v] for v in VELDEN)
         if k in gezien:
             if gezien[k] != sleutel:
@@ -116,7 +127,8 @@ def tel(events, orders):
         p = klik_plek(e)
         if p is not None:
             klik[p] += 1
-    uniek, conflict = ontdubbel(orders)
+    leeg = []
+    uniek, conflict = ontdubbel(orders, leeg)
     verkoop = {p: 0 for p in plekken}
     niet = {"gratis": 0, "terug": 0, "status-onbekend": 0}
     for o in uniek:
@@ -127,7 +139,8 @@ def tel(events, orders):
             verkoop[p] += 1
         else:
             niet["status-onbekend" if s == ONBEKEND else s] += 1
-    return {"klik": klik, "behouden_pro": verkoop, "niet_geteld_vroid": niet, "conflict_ids": conflict}
+    return {"klik": klik, "behouden_pro": verkoop, "niet_geteld_vroid": niet, "conflict_ids": conflict,
+            "leeg_id": len(leeg)}
 
 
 # ---------- toetsen ----------
@@ -191,6 +204,31 @@ def toetsen():
     # pagina onbekend o10 o13 o19 o20
     t("niet geteld als verkoop", {"gratis": 1, "terug": 1, "status-onbekend": 2}, r["niet_geteld_vroid"])  # o15 o17
     t("geen conflicten in de fictieve set", [], r["conflict_ids"])
+    # vervolg B: order_id aan de invoer (randspaties, leeg, hoofdletters, interne spatie), negatief bedrag
+    a = dict(od["o01"], order_id="A")     # behouden betaalde Pro, plek menu
+    def meet(rijen):
+        x = tel([], rijen)
+        return sum(x["behouden_pro"].values()), len(x["conflict_ids"]), x["leeg_id"]
+    t("randspatie ' A' na 'A': één order", (1, 0, 0), meet([a, dict(a, order_id=" A")]))
+    t("randspatie ' A' voor 'A': één order", (1, 0, 0), meet([dict(a, order_id=" A"), a]))
+    t("randspatie 'A ' met andere inhoud: conflict, telt niet", (0, 1, 0),
+      meet([a, dict(a, order_id="A ", terug="ja")]))
+    t("lege id: telt niet, apart zichtbaar", (0, 0, 1), meet([dict(a, order_id="")]))
+    t("id met alleen witruimte: telt niet, apart zichtbaar", (0, 0, 1), meet([dict(a, order_id="  ")]))
+    t("lege id naast geldige: alleen geldige telt", (1, 0, 1), meet([a, dict(a, order_id=" ")]))
+    t("hoofdletters verschillend: 'A' en 'a' zijn twee orders", (2, 0, 0), meet([a, dict(a, order_id="a")]))
+    t("interne spatie verschillend: 'A B' en 'AB' zijn twee orders", (2, 0, 0),
+      meet([dict(a, order_id="A B"), dict(a, order_id="AB")]))
+    t("ontdubbel geeft order_id zonder randspaties terug", ["A"],
+      [o["order_id"] for o in ontdubbel([dict(a, order_id=" A ")])[0]])
+    t("negatief bedrag zonder terugbetaling: onbekend", ONBEKEND,
+      order_status(dict(a, bedrag_cent="-1900", terug="nee")))
+    t("negatief bedrag, terugstatus leeg: onbekend", ONBEKEND,
+      order_status(dict(a, bedrag_cent="-1900", terug="")))
+    t("negatief bedrag met vastgestelde terugbetaling: terug", "terug",
+      order_status(dict(a, bedrag_cent="-1900", terug="ja")))
+    t("bedrag 0 blijft gratis", "gratis", order_status(dict(a, bedrag_cent="0")))
+    t("geen lege id in de fictieve set", 0, r["leeg_id"])
     return rij, r
 
 

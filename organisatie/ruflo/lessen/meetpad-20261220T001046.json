@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-meetpad-20261220T001046",
+   "namespace": "dortus",
+   "value": "meetpad: order_id strippen in ontdubbel, lege id apart via lijstparameter zodat de 2-tuple-aanroepen in toetsen blijven werken; toets_orderid leest leeg_id niet uit bij direct",
+   "tags": [
+    "meetpad"
+   ],
+   "createdAt": 1797725447116,
+   "updatedAt": 1797725447116
+  }
+ ]
+}
