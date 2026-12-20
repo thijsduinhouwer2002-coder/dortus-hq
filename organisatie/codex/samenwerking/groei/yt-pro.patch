@@ -11,4 +11,4 @@
 +          Select a figure with a supported rig. In one click, Click Joints Pro tries to place up to nine joints. Some may be skipped. Check the neck and both shoulders, elbows, hips and knees in Blender before you export the parts for printing.
 @@ -61 +61 @@
 -            <li><strong>Figure from rig.</strong> One button reads your armature: hinges with an end stop at elbows and knees, ball joints at shoulders, hips and neck.</li>
-+            <li><strong>Figure from rig.</strong> Pro looks for elbows and knees to place hinges with end stops. It tries to place ball joints at the shoulders, hips and neck.</li>
++            <li><strong>Figure from rig.</strong> Pro looks for elbows and knees to place hinges with end stops. It tries to place ball joints at the shoulders, hips and neck. If a hip ball joint cannot move freely, Pro may use a hinge instead.</li>
