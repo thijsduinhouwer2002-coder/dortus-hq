@@ -2,7 +2,7 @@
 
 Gebruik op vertrouwde herstel.py uit fb24b2fb0, per variant een nieuw proces.
 blender -b --factory-startup --python-exit-code 1 -P toets_vingeheugen.py -- herstel.py basis
-Vervang basis door enkel. Optioneel derde argument is een nieuw pad voor
+Vervang basis door enkel of grenzen (afzonderlijke varianten). Optioneel derde argument is een nieuw pad voor
 de tijdelijke variant voor toets_vinnen.py. Vergelijk piek en STL zonder kop.
 """
 import gc
@@ -22,6 +22,14 @@ if hashlib.sha256(tekst.encode()).hexdigest() != "d8b0a37add2bc1b2d867f60c6ca74b
 if keuze == "enkel":
     tekst = tekst.replace("    co0 = {v: v.co.copy() for v in bm.verts}\n", "")
     tekst = tekst.replace("v.co - co0[v]", "v.co - co0_lijst[idx0[v]]")
+elif keuze == "grenzen":
+    # https://docs.python.org/3/library/functions.html#min (default bij lege invoer)
+    begin = tekst.index("        rest = [v.co for v in bm.verts if v.link_faces]")
+    eind = tekst.index("        uit = max(", begin)
+    tekst = tekst[:begin] + """        tol = MAX_VORM_MM * u
+        lo = [min((v.co[k] for v in bm.verts if v.link_faces), default=0) for k in range(3)]
+        hi = [max((v.co[k] for v in bm.verts if v.link_faces), default=0) for k in range(3)]
+""" + tekst[eind:]
 elif keuze != "basis":
     raise ValueError(keuze)
 if uit:
