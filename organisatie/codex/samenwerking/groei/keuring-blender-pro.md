@@ -32,7 +32,9 @@ De prijsvergelijking is zichtbaar voor alle bezoekers. Prijzen, rechten en de ne
 
 > Figure from rig reads your armature and tries to place hinges with end stops at the elbows and knees.
 
-De [productkaart van 5 december](../../../../producten/blender-gewrichten/KAART.md#L27) vermeldt negen van negen voor AvatarSample_D van 300 mm in een lokale proef. Die uitkomst geldt voor die proef. De koppeling met de exacte webopname is niet vastgesteld.
+De [productkaart van 5 december](../../../../producten/blender-gewrichten/KAART.md#L27) vermeldt negen van negen voor AvatarSample_D van 300 mm in een lokale proef. Die uitkomst geldt voor die proef.
+
+Op 20 december om 13:30 NL heb ik de [webvideo](https://dortus.com/click-joints/media/demo-pro.mp4) vergeleken met demo-pro-16x9.mp4 uit de [opname van 14 december](../../../../commercie/plaatsrij/2026-12-14-demo-pro/README.md#L21). Beide bestanden hebben Git-objectnummer `4da2eb3b7a510e0681a48cba63a58c5b504bb5a4`. De opname toont AvatarSample_D in Blender 5.3.0 met Pro 1.2.25. Bij 0:05 zie je de losse delen en bij 0:28 tien STL-bestanden in het importvenster, zoals ook de [onafhankelijke keurder](../../../../commercie/plaatsrij/2026-12-14-demo-pro/keuring-2026-12-14-demo-pro.md) bij A6 zag. Dat past bij negen gewrichten, maar de lijst bewijst de werking van elk gewricht niet. Behoud “up to nine” en gebruik de video als voorbeeld voor dit model.
 
 ## 2. Mailknop op de telefoon
 
