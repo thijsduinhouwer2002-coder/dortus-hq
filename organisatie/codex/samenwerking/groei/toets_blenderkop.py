@@ -72,7 +72,9 @@ def vergelijktekst(pagina):
     assert doelen and tabel.inner_text().lower().count("whole figure") == 2
     intro.evaluate("(el, tekst) => el.textContent = tekst", intro.inner_text().replace(
         oud, "On a supported rig, Pro tries to place up to nine joints. Some may be skipped."))
-    regel.evaluate("(el, tekst) => el.textContent = tekst", "Figure from rig: one click to try placing up to nine joints")
+    regel.evaluate("(el, tekst) => el.textContent = tekst", "Figure from rig: One click to try placing up to nine joints on a supported rig.")
+    personal = tabel.locator(".plan").filter(has_text="Pro Personal")
+    assert "on a supported rig" in personal.locator("li").filter(has_text="Figure from rig").inner_text()
     assert "whole figure" not in tabel.inner_text().lower()
     assert "Some may be skipped." in tabel.inner_text()
     assert doelen == links.evaluate_all("links => links.map(a => a.outerHTML)")
