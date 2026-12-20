@@ -1,0 +1,19 @@
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -92 +92 @@
+-      <h2 id="from-blender-title">You have the free Click Joints. Pro does the whole figure in one click.</h2>
++      <h2 id="from-blender-title">On a supported rig, Pro tries to place up to nine joints in one click.</h2>
+@@ -98,0 +99 @@
++      <a href="#compare">Selling your own prints? Studio ($49) includes commercial rights. Compare with Personal ($19).</a>
+@@ -114 +115 @@
+-      <p class="lead">Click Joints for Blender cuts your VRoid, VRChat or Mixamo character into parts with ball joints and hinges, so you can 3D print it and pose it. Pro does the whole figure in one click. No Blender experience needed.</p>
++      <p class="lead">Click Joints for Blender cuts your VRoid, VRChat or Mixamo character into parts with ball joints and hinges, so you can 3D print it and pose it. On supported rigs, Pro tries to place up to nine joints. Check for skipped joints before export.</p>
+@@ -156 +157 @@
+-            <p>Figure from rig reads your armature and puts a hinge with an end stop at every elbow and knee. No rig? Six body-part buttons do it by hand.</p>
++            <p>Figure from rig reads your armature and tries to place hinges with end stops at the elbows and knees. No rig? Six body-part buttons do it by hand.</p>
+@@ -206 +207 @@
+-        <p>Start free with one joint at a time. Pro does the whole figure from its rig. Studio is the same download, with the right to sell what you make.</p>
++        <p>Start free with one joint at a time. On a supported rig, Pro tries to place up to nine joints. Some may be skipped. Studio is the same download, with the right to sell what you make.</p>
+@@ -227 +228 @@
+-            <li>Figure from rig: the whole figure in one click</li>
++            <li>Figure from rig: One click to try placing up to nine joints on a supported rig.</li>
