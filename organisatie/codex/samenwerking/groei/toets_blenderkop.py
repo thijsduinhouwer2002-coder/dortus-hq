@@ -28,8 +28,7 @@ def controleer_link(knop, opties, naam):
     return q
 
 
-def studio_route(pagina, blok, knop, opties):
-    # Aparte proef op de oorspronkelijke pagina, los van de nieuwe kop.
+def studio_route(pagina, blok, knop, opties, *, toetsenbord=False):
     assert blok.locator('a[href="#compare"]').count() == 0
     oud = knop.bounding_box()["y"]
     blok.locator(".cta").evaluate("""(el, label) => {
@@ -42,7 +41,19 @@ def studio_route(pagina, blok, knop, opties):
     assert link.is_visible() and knop.bounding_box()["y"] == oud
     assert link.evaluate("el => Array.from(el.getClientRects()).every(r => r.left >= 0 && r.right <= innerWidth)")
     controleer_link(knop, opties, "Personal")
-    link.click()
+    if toetsenbord:
+        # https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+        knop.focus()
+        for _ in range(blok.locator("a").count()):
+            pagina.keyboard.press("Tab")
+            if link.evaluate("el => el === document.activeElement"):
+                break
+        else:
+            raise AssertionError("Vergelijkingslink onbereikbaar vanaf Personal")
+        pagina.keyboard.press("Enter")
+        pagina.wait_for_url("**#compare", timeout=3000)
+    else:
+        link.click()
     assert urlsplit(pagina.url).fragment == "compare"
     tabel = pagina.locator("#compare")
     assert tabel.count() == 1
@@ -53,6 +64,18 @@ def studio_route(pagina, blok, knop, opties):
     studio = tabel.locator('[data-umami-event="koop-gumroad-studio"]')
     assert studio.is_visible() and "$49" in studio.inner_text()
     assert controleer_link(studio, opties, "Studio")["utm_content"] == ["studio"]
+    if toetsenbord:
+        stappen = []
+        for stap in range(1, tabel.locator("a").count() + 1):
+            pagina.keyboard.press("Tab")
+            assert tabel.locator("a:focus").count() == 1
+            if personal.evaluate("el => el === document.activeElement"):
+                stappen.append(stap)
+            if studio.evaluate("el => el === document.activeElement"):
+                stappen.append(stap)
+                break
+        assert len(stappen) == 2 and studio.evaluate("el => el === document.activeElement")
+        print("Tab na Enter naar Personal en Studio", stappen)
     studio.scroll_into_view_if_needed()
     assert studio.evaluate("""el => {
         const r = el.getBoundingClientRect();
@@ -120,8 +143,13 @@ def proef():
             kop.evaluate("(el, tekst) => el.textContent = tekst", OUD)
             studio_route(pagina, blok, knop, opties)
             print(breedte, "Personal en Studio met Blender-bron OK")
+            pagina.goto(SITE + PAD + BRON)
             pagina.reload()
             vergelijktekst(pagina)
+            kop.evaluate("(el, tekst) => el.textContent = tekst", NIEUW)
+            studio_route(pagina, blok, knop, opties, toetsenbord=True)
+            assert kop.inner_text() == NIEUW
+            assert "Some may be skipped." in pagina.locator("#compare").inner_text()
             pagina.close()
         browser.close()
 
