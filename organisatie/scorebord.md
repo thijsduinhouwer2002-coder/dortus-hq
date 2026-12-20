@@ -1,20 +1,20 @@
 # Scorebord Dortus
 
-Gemeten op 2026-12-19 om 06:35 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
+Gemeten op 2026-12-20 om 07:05 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
 
 | Product | Platform | Maat | Vandaag | Gisteren | 7 dagen terug | Erbij in 7 dagen | Stand | Bron |
 |---|---|---|---|---|---|---|---|---|
-| Click Joints | Blender | downloads | 1186 | 1160 | 933 | +253 | versie 0.1.14 | GEZIEN, extensions.blender.org (API en productpagina) |
+| Click Joints | Blender | downloads | 1220 | 1186 | 973 | +247 | versie 0.1.14 | GEZIEN, extensions.blender.org (API en productpagina) |
 | Click Joints | Blender | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, extensions.blender.org (API en productpagina) |
-| Click Joints Pro | Superhive | verkoopklasse | geen verkoopblok (onder 10 of nog niet zichtbaar) | geen verkoopblok (onder 10 of nog niet zichtbaar) (2026-12-17) | geen verkoopblok (onder 10 of nog niet zichtbaar) |  | Superhive toont alleen klassen | GEZIEN, superhivemarket.com productpagina |
-| Click Joints Pro | Superhive | beoordelingen | 0 | 0 (2026-12-17) | 0 | 0 |  | GEZIEN, superhivemarket.com productpagina |
+| Click Joints Pro | Superhive | verkoopklasse | geen verkoopblok (onder 10 of nog niet zichtbaar) | geen verkoopblok (onder 10 of nog niet zichtbaar) | geen verkoopblok (onder 10 of nog niet zichtbaar) |  | Superhive toont alleen klassen | GEZIEN, superhivemarket.com productpagina |
+| Click Joints Pro | Superhive | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, superhivemarket.com productpagina |
 | Gloop's Hat Tower | Garmin | downloads | 10 | 10 | 10 | 0 | app, gratis, versie 1.0.0 | GEZIEN, apps.garmin.com winkel-API |
 | Gloop's Hat Tower | Garmin | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, apps.garmin.com winkel-API |
 | Ebb Calm | Garmin | downloads | 10 | 10 | 10 | 0 | app, gratis, versie 1.0.1 | GEZIEN, apps.garmin.com winkel-API |
 | Ebb Calm | Garmin | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, apps.garmin.com winkel-API |
 | Ebb | Garmin | downloads | 1 | 1 | 1 | 0 | app, $2.99 USD, versie 1.0.1 | GEZIEN, apps.garmin.com winkel-API |
 | Ebb | Garmin | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, apps.garmin.com winkel-API |
-| Rollwright | Obsidian | downloads | 137 | 133 | 111 | +26 | community-plugin-stats.json | GEZIEN, obsidian-releases community-plugin-stats.json |
+| Rollwright | Obsidian | downloads | 139 | 137 | 115 | +24 | community-plugin-stats.json | GEZIEN, obsidian-releases community-plugin-stats.json |
 | Bison & Flex | JetBrains | downloads | 82 | 82 | 78 | +4 | in keuring, freemium | GEZIEN, plugins.jetbrains.com API |
 | Bison & Flex | JetBrains | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, plugins.jetbrains.com API |
 | Pose & Print Bundle: Click Joints Pro + Click Bind | Gumroad | verkopen | 0 | 0 | geen meting |  | gepubliceerd, $27 | GEZIEN, Gumroad API v2 /products (leessleutel) |
@@ -38,7 +38,7 @@ Gemeten op 2026-12-19 om 06:35 UTC met `organisatie/controle/scorebord.py`, open
 | Kit (alle) | Kit | abonnees | ? | 0 (2026-12-15) | 0 |  | sleutel geweigerd | GEZIEN, Kit API (leessleutel), alleen aantallen |
 | Hats of the Fallen | Discord | leden | 2 | 2 | 2 | 0 | server Hats of the Fallen | GEZIEN, discord.com invite-API (with_counts) |
 | Hats of the Fallen | Discord | online | 0 | 0 | 0 | 0 | op het moment van meten | GEZIEN, discord.com invite-API (with_counts) |
-| YouTube @Dortusapps | YouTube | weergaven (RSS) | ? | 8188 | 6732 |  | RSS niet leesbaar (503) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven (RSS) | ? | 8188 (2026-12-18) | 6732 (2026-12-12) |  | RSS niet leesbaar (503) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | TikTok @screencuts.co | TikTok | weergaven 7710270617886444833 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7711044046633913632 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7715497647259307303 | 563 | 563 | 563 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
@@ -46,11 +46,11 @@ Gemeten op 2026-12-19 om 06:35 UTC met `organisatie/controle/scorebord.py`, open
 | TikTok @screencuts.co | TikTok | weergaven 7716239131675757857 | 217 | 217 | 217 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7716610698544942375 | 196 | 196 | 196 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7716982039072886049 | 269 | 269 | 269 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
-| TikTok @screencuts.co | TikTok | weergaven 7720258256148581665 | 338 | 307 | geen meting |  | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
+| TikTok @screencuts.co | TikTok | weergaven 7720258256148581665 | 338 | 338 | geen meting |  | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7709898461893643553 | 298 | 298 | 298 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7709157242309774625 | 306 | 306 | 306 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7709109994217671968 | 127 | 127 | 127 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
-| TikTok (alle) | TikTok | weergaven | 3113 | 3082 | 2775 | +338 | 11 van 11 filmpjes leesbaar | GEZIEN, tiktok.com videopagina (playCount) |
+| TikTok (alle) | TikTok | weergaven | 3113 | 3113 | 2775 | +338 | 11 van 11 filmpjes leesbaar | GEZIEN, tiktok.com videopagina (playCount) |
 
 ## Herkomst Gumroad-verkopen
 
@@ -110,7 +110,8 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 
 | Dag | Bezoekers | Bezoeken | Weergaven | voorpagina | Click Joints | Avatar | Click Cuts | Knipper | Ebb | Rollwright | Bison & Flex | TikTok-adres | YouTube-adres | overig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-19 tot 07:32 (nog niet om, niet in de csv) | 14 | 15 | 15 | 1 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| 2026-12-20 tot 08:02 (nog niet om, niet in de csv) | 4 | 4 | 4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| 2026-12-19 | 34 | 35 | 38 | 3 | 10 | 8 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | 12 |
 | 2026-12-18 | 21 | 23 | 26 | 6 | 4 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 9 |
 | 2026-12-17 | 24 | 26 | 27 | 6 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
 | 2026-12-16 | 24 | 26 | 29 | 4 | 5 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 1 | 13 |
@@ -124,7 +125,6 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 | 2026-12-08 | 92 | 110 | 128 | 5 | 3 | 12 | 20 | 34 | 0 | 0 | 0 | 0 | 0 | 35 |
 | 2026-12-07 | 45 | 50 | 53 | 5 | 6 | 11 | 5 | ? | 0 | 0 | 0 | 0 | 1 | 20 |
 | 2026-12-06 | 30 | 30 | 36 | 4 | 7 | 4 | 0 | ? | 0 | 0 | 0 | 0 | 0 | 17 |
-| 2026-12-05 | 61 | 64 | 66 | 2 | 2 | 24 | 9 | ? | 0 | 0 | 0 | 0 | 0 | 27 |
 
 ## Herkomst bezoeken dortus.com (Amami, verwijzende site per dag)
 
@@ -132,7 +132,8 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 | Dag | Bezoeken per verwijzer |
 |---|---|
-| 2026-12-19 tot 07:32 (nog niet om) | geen 0 |
+| 2026-12-20 tot 08:02 (nog niet om) | geen 0 |
+| 2026-12-19 | youtube.com 3, digitalproduction.com 1, duckduckgo.com 1, qpqint.atlassian.net 1 |
 | 2026-12-18 | blendernation.com 1, com.google.android.googlequicksearchbox 1, thijs-dortus.itch.io 1, youtube.com 1 |
 | 2026-12-17 | aocr.org 1, google.com 1, moguravr.com 1 |
 | 2026-12-16 | youtube.com 3, com.slack 1, moguravr.com 1 |
@@ -146,18 +147,17 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 | 2026-12-08 | bing.com 15, gumroad.com 6, duckduckgo.com 1, github.com 1 |
 | 2026-12-07 | bing.com 6, blendernation.com 1, com.google.android.gm 1, duckduckgo.com 1, google.com 1, gumroad.com 1, mail.163.com 1, web.telegram.org 1, youtube.com 1 |
 | 2026-12-06 | bing.com 2, google.com 2, ya.ru 1, youtube.com 1 |
-| 2026-12-05 | bing.com 8, mail.google.com 5 |
 
 ## Wie bezoekt dortus.com (Amami: land, apparaat, browser, kliks op winkelknoppen)
 
 Kliks tellen pas sinds de knoppen een data-umami-event hebben (dortus PR #132). Geen kliks naar Gumroad bij wel bezoek: het lek zit op de site. Wel kliks, geen verkoop: op Gumroad.
 
-| Wat | gisteren | vandaag tot 07:32 |
+| Wat | gisteren | vandaag tot 08:02 |
 |---|---|---|
-| Land | US 6, CN 3, SG 3, HK 2, MX 1, NL 1, NP 1, JP 1 | CN 11, GB 1, HK 1, NL 1 |
-| Apparaat | laptop 14, mobile 4, desktop 3 | laptop 13, mobile 1 |
-| Browser | chrome 18, edge-chromium 2, firefox 1 | chrome 7, firefox 5, edge-chromium 1, ios 1 |
-| Kliks op knoppen | gratis-extensions 2, koop-gumroad-click-cuts 1, koop-gumroad-pro 1, naar-gratis 1 | geen |
+| Land | CN 15, HK 5, SG 3, US 2, IN 2, NL 2, FI 1, IT 1 | CN 1, DE 1, HK 1, US 1 |
+| Apparaat | laptop 26, mobile 7, desktop 1 | laptop 4 |
+| Browser | chrome 22, firefox 6, ios 5, edge-chromium 1 | chrome 4 |
+| Kliks op knoppen | geen | geen |
 
 ## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro per plek)
 
@@ -165,13 +165,13 @@ Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met 
 
 | Dag | Bezoeken per utm_source | Kliks koop-gumroad-pro per plek |
 |---|---|---|
-| 2026-12-13 | youtube-cuts-lang 1, youtube-cuts-lang-comment 1, yt-droom1 1, yt-droom-ja-dortus 1 | geen |
 | 2026-12-14 | pers-mogura 2, yt-demo-pro 2, blender 1, chatgpt.com 1, outreach-mail 1 | hero 1 |
 | 2026-12-15 | blender 1, itch-split-top 1, youtube-cuts-short-comment 1, zonder utm 1 | geen |
 | 2026-12-16 | blender 1, youtube-cuts-lang 1 | geen |
 | 2026-12-17 | itch-docs 1, blender 1, docs-feedback 1 | hero 1 |
 | 2026-12-18 | itch-split-top 1, thangs 1, youtube-cuts-lang 1 | hero 1 |
-| 2026-12-19 tot 07:33 | geen | geen |
+| 2026-12-19 | blender 1, youtube-cuts-lang-comment 1, digitalproduction.com 1 | geen |
+| 2026-12-20 tot 08:03 | blender 1 | geen |
 
 ## Wat niet te zien is
 
