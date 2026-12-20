@@ -106,6 +106,41 @@ def vergelijktekst(pagina):
     print("Vergelijking zonder volledige plaatsingsbelofte,", len(doelen), "links gelijk")
 
 
+def telefoonroute(browser, lokaal, blok, opties):
+    # https://www.rfc-editor.org/rfc/rfc6068#section-2
+    # Test alleen de vaste Blender-link. Geen ontvanger of vrije invoer overnemen.
+    knop = blok.locator('a[data-umami-event="mail-link"]')
+    assert knop.is_visible()
+    oud = knop.get_attribute("href")
+    for variant in ("huidig", "voorstel"):
+        if variant == "voorstel":
+            knop.evaluate("""(el, doel) => {
+                const url = new URL(el.href);
+                url.searchParams.set("body", doel);
+                el.href = url.href.replaceAll("+", "%20");
+            }""", SITE + PAD + BRON + "&utm_campaign=self-link")
+        mail = urlsplit(knop.get_attribute("href"))
+        assert mail.scheme == "mailto" and not mail.path and not mail.netloc
+        velden = parse_qs(mail.query, keep_blank_values=True)
+        assert set(velden) == {"subject", "body"} and velden["subject"] == ["Click Joints Pro"]
+        doel, = velden["body"]
+        assert doel == SITE + PAD + (BRON + "&utm_campaign=self-link" if variant == "voorstel" else "")
+        # Nieuw browserprofiel per doel, zonder sessionStorage van de telefoon.
+        pc = browser.new_page(service_workers="block")
+        pc.route("**/*", lokaal)
+        pc.goto(doel)
+        assert pc.locator("#from-blender").is_visible() == (variant == "voorstel")
+        for event, naam in (("pro", "Personal"), ("studio", "Studio")):
+            link = pc.locator(f'#compare [data-umami-event="koop-gumroad-{event}"]')
+            if variant == "voorstel":
+                assert controleer_link(link, opties, naam)["utm_campaign"] == ["self-link"]
+            else:
+                assert parse_qs(urlsplit(link.get_attribute("href")).query).get("utm_source") != ["blender"]
+        pc.close()
+    knop.evaluate("(el, href) => el.setAttribute('href', href)", oud)
+    print("Telefoon naar pc: alleen voorstel behoudt Blender bij beide licenties")
+
+
 def proef():
     opties = varianten(lees(PRO))
     bestanden = {pad: lees(SITE + pad) for pad in
@@ -130,6 +165,8 @@ def proef():
             assert blok.count() == 1 and blok.is_hidden()
             pagina.goto(SITE + PAD + BRON)
             assert blok.is_visible() and kop.inner_text() == OUD
+            if breedte in (320, 390):
+                telefoonroute(browser, lokaal, blok, opties)
             links = blok.locator("a").evaluate_all("as => as.map(a => a.outerHTML)")
             assert len(links) == 5
             knop = blok.locator('[data-umami-event="koop-gumroad-pro"]').first
