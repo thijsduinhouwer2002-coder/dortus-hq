@@ -111,3 +111,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Op dortus.com alleen aantoonbare defecten in de kooproute herstellen; meetvensters laten lopen | rol 2 | controle gestart |
 | Geen extra forumwerk; geen agents erbij; rollen zonder uitvoerbare taak pauzeren | hoofdchat | staand |
 | 21 dec 15:37 | 2 Kooproute | kooproute-check: 36 links op 7 pagina's, 32 in orde, Superhive 403 (niet omzeild), 3 Gumroad-links zonder voorselectie (already-free, docs-gif, tt): patches in keuring. |
+| 21 dec 15:39 | 2 Kooproute | 3 kooproute-defecten LIVE (d21e4c4); kerstpatches passen nog. |
