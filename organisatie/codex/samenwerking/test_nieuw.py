@@ -29,6 +29,12 @@ class Controle(unittest.TestCase):
         self.assertNotIn("R2112", " ".join(overdracht(log, start)))
         self.assertIn("Geen rolregel", uit)
 
+    def test_gedeelde_start_geen_dubbel_signaal(self):
+        uit = " ".join(overdracht("", "| V1+V2 | gestart | bezig |"))
+        self.assertIn("Vrije startmeldingen", uit)
+        self.assertIn("Geen rolregel", uit)
+        self.assertNotIn("R2112", uit)
+
     def test_open_blijft_zichtbaar(self):
         bord = """TIEN-2112 | V1 | afgekeurd | onscherp | maker herstelt
 TIEN-2112 | V2 | live | intern | controle

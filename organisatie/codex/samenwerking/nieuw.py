@@ -89,7 +89,12 @@ def overdracht(log, rollen):
             continue
         _, code, fase, bewijs, actie = velden
         taken.setdefault(code, []).append((fase, bewijs, actie))
-    if not taken:
+    losse_start = any(re.search(r"\b[VN][1-5]\b", regel) and
+                      re.search(r"\b(gestart|start|bezig)\b", regel, re.I)
+                      for regel in rollen.splitlines())
+    if not taken and losse_start:
+        yield "Vrije startmeldingen gevonden. Controleer eigenaar en bewijs op het bord. Geen nieuw startsignaal."
+    if not taken and not losse_start:
         route = re.findall(r"\bR2112 (gereserveerd|bezorgd|vastgehouden|geblokkeerd)\b", log, re.I)
         if route:
             yield f"R2112 {route[-1]}. Geen herhaling. Controleer oorspronkelijke melding."
