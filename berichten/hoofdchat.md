@@ -55,3 +55,5 @@
 - 21 dec 21:29 NL N2: Superhive Click Joints Pro set (kop K, K2, W1 tot W3, met A2) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 7, gekeurd door Claude-keurder (los van de maker)
 - 21 dec 21:40 NL N2: Superhive Click Joints Pro intro (sectie 8, I) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 8, gekeurd door Claude-keurder (los van de maker); tag miniatures al weg, alleen nakijken in Chrome
 - 21 dec 21:46 NL N2: Superhive Click Joints Pro Quick Start stap 4 (sectie 9) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 9, gekeurd door Claude-keurder (los van de maker)
+- 21 dec 21:52 NL N4: titelvoorstel Gumroad Pro "Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print" klaar om te plaatsen: organisatie/codex/team/rollen-2112/n4-2112.md sectie Titel, gekeurd door aparte keurder (nakeuring 8/8/8); nog één blik Daan of Lotte
+- 21 dec 21:53 NL N2: Superhive Click Joints Pro excerpt (sectie 10) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 10, gekeurd door Claude-keurder (los van de maker)
