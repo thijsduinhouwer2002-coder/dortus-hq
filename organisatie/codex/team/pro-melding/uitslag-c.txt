@@ -1,0 +1,24 @@
+GOED  exporteer.py r32 is nog de regel die export_selectie spiegelt: return [o for o in context.view_layer.objects if o is not None and o.get("cj_deel") and o.visible_get()]
+GOED  week-test-50698169906.txt: 12 meldingen, 12 runs
+GOED  blender-gewrichten-e2e-49894228522.txt: 6 meldingen, 6 runs
+GOED  zonder         basis eerst    verwacht OPEN      18/18
+GOED  zonder         dragers eerst  verwacht OPEN      18/18
+GOED  andere figuur  basis eerst    verwacht OPEN      18/18
+GOED  andere figuur  dragers eerst  verwacht OPEN      18/18
+GOED  verborgen      basis eerst    verwacht ONZEKER   18/18
+GOED  verborgen      dragers eerst  verwacht ONZEKER   18/18
+GOED  geen deel      basis eerst    verwacht ONZEKER   18/18
+GOED  geen deel      dragers eerst  verwacht ONZEKER   18/18
+GOED  zichtbaar      basis eerst    verwacht GEPLAATST 18/18
+GOED  zichtbaar      dragers eerst  verwacht GEPLAATST 18/18
+GOED  beide          basis eerst    verwacht GEPLAATST 18/18
+GOED  beide          dragers eerst  verwacht GEPLAATST 18/18
+GOED  echte Neck-meldingen uit de logs: 18 (verwacht 18)
+GOED  rand: drager zonder veld visible geeft ONZEKER, niet GEPLAATST
+GOED  REGRESSIE proef.py: exit 0 TOTAAL: 10/10 goed
+GOED  REGRESSIE proef_b.py: exit 0 TOTAAL: 21/21 goed
+GOED  REGRESSIE uitslag-b.txt na proef_b.py byte-gelijk aan ervoor: exit 0
+GOED  REGRESSIE samenwerking/groei/toets_schouderdelen.py: exit 0 se
+['Body_A', 'Body_B'] naam gevonden True paar aanwezig True
+['Body_B', 'Body_A'] naam gevonden True paar aanwezig True
+TOTAAL: 21/21 goed, 18 meldingen x 6 situaties x 2 volgordes = 216/216 controles goed

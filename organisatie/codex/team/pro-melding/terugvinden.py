@@ -119,6 +119,13 @@ def item(regel):
     return regel.strip(), ""  # geen reden meegegeven: niets verzinnen
 
 
+def export_selectie(objecten):
+    """Spiegel van exporteer.py regel 32: o.get("cj_deel") and o.visible_get(), in de view layer.
+
+    Hier is `visible` het veld voor visible_get(). Ontbreekt het, dan is niet bewezen dat het object meegaat: niet in de selectie."""
+    return [o for o in objecten if o is not None and o.get("cj_deel") and o.get("visible", False)]
+
+
 def _hoort_bij(o, fig):
     # Zelfde keuze als de schrijver in rig.py: cj_figuur == fig en (cj_deel of MESH).
     return o.get("cj_figuur") == fig and (o.get("cj_deel") or o.get("type") == "MESH")
@@ -146,6 +153,7 @@ def terugvinden(objecten, fig, geplaatst=()):
     if not met:
         uit["status"] = ONTBREEKT
         uit["gewrichten"] = []
+        uit["niet_in_export"] = []
         uit["nog_open"] = []  # zonder rapport weten we niet wat overgeslagen is: niets als open melden
         uit["ruwe_records"] = len(ruwe_records(objecten, fig)[0])
         return uit
@@ -174,6 +182,10 @@ def terugvinden(objecten, fig, geplaatst=()):
     # Vervolg B: per overgeslagen item de gestructureerde reden en de actuele plaatsing uit de ruwe records.
     records, kapot = ruwe_records(objecten, fig)
     uit["ruwe_records"] = len(records)
+    selectie = export_selectie(objecten)
+    export_records, _ = ruwe_records(selectie, fig)
+    export_namen = {o["name"] for o in selectie}
+    uit["niet_in_export"] = []
     if kapot:
         uit["waarschuwingen"].append(f"{len(kapot)} object of objecten met onleesbare cj_gewrichten: plaatsing onvolledig")
     for g in gewrichten.values():
@@ -184,6 +196,17 @@ def terugvinden(objecten, fig, geplaatst=()):
         g["plaatsing"], bewijs = plaatsing(sleutel, kant, records)
         g["bewijs"] = [{"naam": r["rec"].get("naam"), "kant": r["kant"], "punt": r["rec"].get("punt"),
                         "nr": r["rec"].get("nr"), "dragers": len(r["dragers"])} for r in bewijs]
+        # Vervolg C: alleen records op de exportselectie tellen voor GEPLAATST. Verschil met alle records: ONZEKER.
+        g["plaatsing_records"] = g["plaatsing"]
+        g["plaatsing_export"], _ = plaatsing(sleutel, kant, export_records)
+        if g["plaatsing_export"] != g["plaatsing_records"]:
+            g["plaatsing"] = ONZEKER
+            buiten = sorted({d for r in bewijs for d in r["dragers"]} - export_namen)
+            uit["niet_in_export"].append(g["naam"])
+            uit["waarschuwingen"].append(
+                f"{g['naam']}: record alleen buiten de export (verborgen of geen deel: {', '.join(buiten)}); "
+                f"in de export {g['plaatsing_export']}, reden blijft: {' | '.join(r or '(geen reden opgeslagen)' for r in g['redenen'])}")
+            continue
         if g["plaatsing"] == ONZEKER:
             uit["waarschuwingen"].append(
                 f"{g['naam']}: er staat een {sleutel.lower()}-record zonder zekere kant "
@@ -203,6 +226,8 @@ def tekst(uit):
         if "plaatsing" in g:
             kant = g["kant"] or ("geen" if g["sleutel"] in ZONDER_KANT else "onbekend")
             extra += f" [{g['plaatsing']}: {g['soort']}, sleutel {g['sleutel']}, kant {kant}]"
+            if g.get("plaatsing_export", g["plaatsing"]) != g.get("plaatsing_records", g["plaatsing"]):
+                extra += f" [alle records {g['plaatsing_records']}, export {g['plaatsing_export']}]"
         for reden in g["redenen"]:
             r.append(f"  {g['naam']}: {reden or '(geen reden opgeslagen)'}{extra}")
     for w in uit["waarschuwingen"]:

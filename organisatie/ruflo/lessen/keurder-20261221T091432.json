@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T091432",
+   "namespace": "dortus",
+   "value": "Keuren van een prototype: draai bestaande toetsen tegen HEAD-versie via importlib om regressie van bedoelde gedragswijziging te scheiden; let op CRLF bij autocrlf false en op proeven die gevolgde uitslagbestanden overschrijven",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797844472384,
+   "updatedAt": 1797844472384
+  }
+ ]
+}

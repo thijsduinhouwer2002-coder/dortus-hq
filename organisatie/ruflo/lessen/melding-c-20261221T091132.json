@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-melding-c-20261221T091132",
+   "namespace": "dortus",
+   "value": "Exportspiegel: tel een record alleen als GEPLAATST als het op o.cj_deel en zichtbaar staat (exporteer.py r32); anders ONZEKER met reden. CI-logs op Windows lezen met PYTHONUTF8=1, anders vindt de regex de namen met · niet.",
+   "tags": [
+    "melding-c"
+   ],
+   "createdAt": 1797844293035,
+   "updatedAt": 1797844293035
+  }
+ ]
+}
