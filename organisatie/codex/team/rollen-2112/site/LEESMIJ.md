@@ -16,8 +16,10 @@ Dus eerst home, dan docs.
 | Pagina | Patch | Oud | Nieuw | Bron |
 |---|---|---|---|---|
 | / r102 (kop prijstabel) | home.patch | "Pro does the whole figure from its rig." | "Pro places the joints from your character's rig." | claims-scan A; "its" naar "your character's rig" volgt de mag uit de nakeuring claims-hero |
-| / r124 (Pro-kolom) | home.patch | "Figure from rig: the whole figure in one click, end stops from your rig" | "Figure from rig: joints and end stops from your rig in one click" | claims-scan A; zelfde lijn als r228 in claims-hero.patch |
-| / r198 (FAQ "Will every joint fit?") | home.patch | "A joint that does not fit is skipped, and Pro tells you why." | "Pro skips a joint it cannot fit; you can still place that one by hand, one joint at a time. Results vary by model." | claims-hero-keuring A3: een bot dat Pro niet herkent komt nooit in de melding (Cat Pilot), dus geen belofte over melden. Met de hand plaatsen kan: Pro bevat alles uit Free (docs tabel) |
+| / r124 (Pro-kolom) | home.patch | "Figure from rig: the whole figure in one click, end stops from your rig" | "Figure from rig: joints from your rig in one click" (v2) | claims-scan A; zelfde als r228 in claims-hero.patch; eindstops staan al in de regel eronder (home-docs-keuring mag 1) |
+| / r198 (FAQ "Will every joint fit?") | home.patch | "A joint that does not fit is skipped, and Pro tells you why." | "Pro skips a joint it cannot fit; you can try that one by hand, at a spot you pick. Results vary by model." (v2) | claims-hero-keuring A3: geen belofte over melden. v1 "you can still place that one by hand" afgekeurd (home-docs-keuring moet 1: met de hand lopen dezelfde controles) |
+
+home.patch v2 (14:28 NL): verse curl gelijk aan de eerdere, `apply --check` ok, na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopie en CRLF bewaard; `apply --check` in dortus-site ok. Docs is AKKOORD en live (dortus-site 239df02).
 | /click-joints/docs/ r125 (intro) | click-joints-docs.patch | "places the main joints for you (it tells you which ones to place by hand), so ..." | "places the main joints for you, so ... by hand. Results vary by model." | zelfde reden als home r198 |
 | /click-joints/docs/ r156 (bijschrift bij koopknop docs-gif) | click-joints-docs.patch | "Pro does your whole rigged figure in one click" | "Pro places the joints on your rigged figure in one click" | claims-scan A |
 | /click-joints/docs/ r176 (stap Pro) | click-joints-docs.patch | "Every main joint is placed at once ... and a joint it skipped shows the reason. No rig? Put the 3D cursor ..." | "Pro places the main joints at once ... Check the list: each joint shows how far it bends. Missing a joint, or no rig? Put the 3D cursor ..." | claims-scan B (r176); skipzin weg om de reden bij home r198; de hint om een ontbrekend gewricht met de hand te plaatsen is nieuw en klopt met docs #presets |
@@ -62,5 +64,41 @@ Controle (GEZIEN, 14:25 NL): verse curl van alle drie in een lege map, live geli
 Laten staan op /click-joints/vroid/: r82 en r204 "places the main joints in one click" (claims-scan: 7 van 9 staat vlakbij).
 
 Controle (GEZIEN, 14:26 NL): verse curl in een lege map, `apply --check` ok, na toepassen `-R --check` ok, gelijk aan de bedoelde kopie, 0 keer "whole" en "own printer"; JSON-LD van /click-joints/vroid/ parst. In dortus-site: click-joints-vroid.patch `apply --check` ok. tools-joint.patch: live en de git-blob hebben LF, maar het werkbestand in dortus-site staat met CRLF uitgecheckt (geen git-status-wijziging), dus `git -c core.autocrlf=false apply --check` faalt daar en `git -c core.autocrlf=true apply --check` slaagt. Bij toepassen dus autocrlf=true gebruiken, of het bestand eerst opnieuw uitchecken.
+
+## Ronde 4: overige live A2-plekken op dortus.com (ma 21 dec 14:28 NL)
+Gevonden met `git grep` op dortus-site 239df02 naar "tells you why/which", "says why", "with the reason". Slotzin Z = "Results vary by model: some joints may be skipped, so check every joint, even if you see no warning."; z is dezelfde zin zonder "Results vary by model:".
+
+| Pagina | Patch | Oud | Nieuw |
+|---|---|---|---|
+| /avatar/gids/mmd-model-3d-print/ r124, r134 | avatar-gids-mmd-model-3d-print.patch | "a hinge at every elbow and knee with an end stop"; "A joint that does not fit is skipped, and the list tells you why."; "a joint that does not fit is skipped, and the list in Pro says why." | "hinges at the elbows and knees with an end stop"; Z; z |
+| /avatar/gids/vrchat-avatar-3d-print/ r120, r130 | avatar-gids-vrchat-avatar-3d-print.patch | idem | idem |
+| /avatar/gids/vrm-to-stl/ r127, r137 | avatar-gids-vrm-to-stl.patch | idem | idem |
+| /avatar/gids/vroid-vrm-to-3d-print/ r125, r134 | avatar-gids-vroid-vrm-to-3d-print.patch | de twee skipzinnen (geen "every elbow") | Z; z |
+| /avatar/gids/vtuber-model-3d-print/ r125, r135, r143 | avatar-gids-vtuber-model-3d-print.patch | idem als mmd, plus "the list in Pro tells you which joints fit." | idem, plus "check every joint before you print." |
+| /click-joints/gids/ai-3d-model-poseable/ r110, r111, r140 | click-joints-gids-ai-3d-model-poseable.patch | "a hinge with an end stop at every elbow and knee"; "A joint that does not fit is skipped, and the list says why."; "and Pro skips it and says why." | "hinges with an end stop at the elbows and knees"; Z; "and Pro skips it." |
+| /click-joints/gids/mixamo-character-3d-print/ r165, r166, r195, r204 | click-joints-gids-mixamo-character-3d-print.patch | "a hinge with an end stop at every elbow and knee"; "... and the list tells you why and what to try."; "skips the hips and says why."; "A joint that is skipped is listed with the reason. Then you put the 3D cursor ... to add the joint by hand." | "hinges with an end stop at the elbows and knees"; Z; "skips the hips."; "A joint missing? Put the 3D cursor ... to try it by hand, at a spot you pick." |
+| /click-joints/gids/print-in-place-joints/ r137, r153 | click-joints-gids-print-in-place-joints.patch | "puts a hinge at every elbow and knee"; "... and the list tells you why and what to try." | "puts hinges at the elbows and knees" (claims-scan B); Z |
+| /click-joints/merch/ r196 | click-joints-merch.patch | "some joints can be skipped, and the panel says why." | "some joints can be skipped, so check every joint before you print." |
+
+Bron voor alle regels: claimlijst A2 en claimlijst-keuring moet 1 en 2 (melden geldt niet voor een bot dat Pro niet herkent); "every elbow and knee" volgt claims-scan B. "Met de hand" volgt de formule uit home-docs-keuring moet 1 ("try ... at a spot you pick").
+
+Laten staan: "every elbow, knee, shoulder ... has a bone" (vrchat-avatar-3d-print r119, vtuber r124; gaat over het skelet), merch r121 "the panel says Rig found" (schermafdruk).
+
+Niet in mijn opdracht, wel nog live: /click-joints/ r139 "A skipped joint tells you why." (pagina van claims-hero.patch).
+
+Controle (GEZIEN, 14:28 NL): verse curl van alle negen in een lege map, gelijk aan dortus-site HEAD 239df02 en LF. Alle negen `apply --check` ok, na toepassen alle `-R --check` ok, resultaat gelijk aan de bedoelde kopieën (diff -r). Daarna 0 treffers op de oude zinnen. JSON-LD parst op alle negen. `apply --check` van alle negen samen in dortus-site ok, niets toegepast.
+
+## Ronde 5: gidsen uit claims-scan B (ma 21 dec 14:30 NL)
+| Pagina | Patch | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| /click-joints/gids/hinge-joint-3d-print-blender/ r139 (h3) | click-joints-gids-hinge-joint-3d-print-blender.patch | "A whole figure at once" | "Your rigged figure at once" (id="more" blijft) | claims-scan B |
+| idem r140 | idem | "places every joint in one go: ... when no ball fits. If a bone has" | "places the joints in one go: ... when no ball fits. Results vary by model. If a bone has" | claims-scan B, claimlijst A1 |
+| /click-joints/gids/articulated-figure-3d-print-blender/ r15 (og:title) en r69 (h1) | click-joints-gids-articulated-figure-3d-print-blender.patch | "...: every joint from your rig" | "...: the joints from your rig" | claims-scan B |
+| idem r142 (Size matters) | idem | "then that joint is skipped instead of made weak, and the message in the status bar says which one and why (for example ... for both hips of our test figure with a Mixamo rig)." | "then that joint is skipped instead of made weak (for example both hips of our test figure with a Mixamo rig: ...). Results vary by model: some joints may be skipped, so check every joint, even if you see no warning." | claimlijst A2 (AKKOORD); het meetvoorbeeld blijft |
+| /click-joints/gids/print-in-place-joints/ | al in ronde 4 (click-joints-gids-print-in-place-joints.patch: r137 en r153) | | | |
+
+Laten staan op articulated-figure: r73 "a joint at every elbow, knee, shoulder, hip and the neck where there is room" (heeft de beperking), r99 en r122 (lijst van geplaatste gewrichten en waar het bereik vandaan komt), r117 (meetuitslag 9 van 9 bij AvatarSample_D).
+
+Controle (GEZIEN, 14:30 NL): verse curl van de drie gidsen gelijk aan dortus-site HEAD 239df02, LF. `apply --check` ok voor alle drie (ook print-in-place opnieuw), na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopie, 0 treffers op de oude zinnen, JSON-LD parst. `apply --check` van de drie samen in dortus-site ok, niets toegepast.
 
 Nog niet gekeurd. Vertalingen (claims-scan C) en de overige pagina's uit A en B komen hierna.
