@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T121731",
+   "namespace": "dortus",
+   "value": "Bij meterdiffs altijd maak_md draaien: nieuwe sleutels in bronnen-rijen komen in de Per-bron-tabel; en groei/toets_*.py als wachters meedraaien",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797855451453,
+   "updatedAt": 1797855451453
+  }
+ ]
+}

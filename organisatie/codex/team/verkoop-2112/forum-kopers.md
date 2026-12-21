@@ -1,0 +1,51 @@
+# PRO-2112-H: potentiële kopers op openbare 3D-printfora
+
+Rol 1 Verkoper, 21 dec 2026, 12:55 tot 13:25 NL. Alleen intern: niets geplaatst, geen DM, geen mail, niet gecommit. Alles met curl gelezen (Discourse `latest.json`, `search.json`, `/t/<id>.json`). Geen namen, profielen of contactgegevens van anderen.
+
+## Uitkomst
+
+Eén passende draad (hieronder). Met deze zoektermen kwamen er geen twee andere die voldoen aan alle drie de eisen: actueel, onopgelost, en over figuren opdelen met gewrichten. Afgewezen draden staan onderaan, zodat niemand ze opnieuw nakijkt.
+
+## 1. Bambu Lab-forum, MakerLab: snap-in ball joints voor figuren uit Aimia
+
+- **Draad:** https://forum.bambulab.com/t/264124 (titel "Creating an accurate 3D model using the new Aimia tool", categorie MakerLab)
+- **Datum:** gestart 9 dec 2026, laatste bericht 14 dec 2026, 7 berichten, niet gesloten.
+- **De vraag kort:** de draad begint over Aimia (de AI-modelmaker van Bambu) en het modelleren van een auto. In bericht 4 (10 dec) zegt een deelnemer dat er een functie mist: figuren opdelen in lichaamsdelen met "moveable snap in ball joints". Volgens die deelnemer zijn pennen om ledematen terug te lijmen zinloos, en "allowing snap in joints to allow articulation of the limb would be a game changer for me". Iemand anders oppert in bericht 5 strakke pennen zonder lijm. In bericht 6 (11 dec) antwoordt de eerste deelnemer dat een pen er dan weer uitschuift ("ideally we need ball ended snap in joints so the limbs stay in place"). Daarna kwam er geen antwoord op deze vraag. Bericht 7 gaat alleen over de foto's.
+- **Koopsignaal:** iemand die zelf figuren maakt (uit AI-modellen, precies de doelgroep Meshy en Tripo uit de koers), noemt kogelgewrichten in ledematen "a game changer" en heeft nog geen oplossing. Het is een functievraag aan Bambu, dus nog geen vraag om een add-on. Sterkte: middel tot hoog.
+- **Eerdere contacten:** geen bericht van ons account in deze draad (nagekeken op de postlijst). Draad 264124 komt nergens in de repo voor.
+- **Forumregels:** de [guidelines](https://forum.bambulab.com/guidelines) verbieden spam en zeggen "Avoid even the appearance of these behaviors". Een verbod op eigen werk noemen ze niet, en over AI-tekst staat er niets in (GEZIEN, curl 21 dec). In dezelfde draad (bericht 7) en in een Prusa-draad noemt een andere add-onmaker openlijk zijn eigen betaalde add-on, en dat staat er nog (GEZIEN). Let op: het forum maakt elke naam met .com, .org enzovoort automatisch tot link (`enable_markdown_linkify`, GEZIEN in site/settings.json). Het vertrouwensniveau van ons account is van buiten niet te zien. Op 3 dec mocht het nog geen links plaatsen (zie `commercie/antwoorden/2026-12-08-knipper.md`). Daarom staat er hieronder een versie zonder link.
+- **Bruikbare eerste stap voor de lezer:** de gratis versie uit Blender zelf (Get Extensions, zoeken op Click Joints). Daarmee een gewricht plaatsen en de passing printen. Geen verkoop in het eerste antwoord.
+- **Toegestaan vervolg:** pas als de deelnemer zelf reageert of vraagt naar ellebogen en knieën een tweede antwoord. Daarin uitleggen dat scharnieren met eindstop en de knoppen per lichaamsdeel in Pro zitten. Geen DM, geen tweede bericht zonder reactie.
+
+**Conceptantwoord (Engels, zonder link, voor de hoofdchat na keuring):**
+
+```
+On the "ball ended joints so the limbs stay in place" point: I make Click Joints, a Blender add-on that does exactly that cut, so I'm biased, but this might help while MakerLab doesn't have it.
+
+The free version is in Blender itself (Edit > Preferences > Get Extensions, search "Click Joints"). The steps for an image-to-3D figure:
+1. Import the STL or OBJ and click Check mesh. These models are often not watertight; Make watertight fixes that on a copy.
+2. Shift + right click on the shoulder (or hip, neck) to put the 3D cursor there, then Place joint. It cuts the limb into two parts with a ball and socket at the clearance you set, and tells you if the wall there is too thin.
+3. Export: every part becomes its own STL or 3MF, in mm, ready for Bambu Studio.
+
+How tight it holds depends on your printer and filament, so print a small clearance test first (0.10 to 0.30 mm) and use the value that turns without wobble. Happy to look at a screenshot if a limb comes out too thin.
+```
+
+Wat erin staat en waar het vandaan komt: Check mesh, Make watertight, Place joint met de 3D-cursor, de waarschuwing bij een te dunne wand, export per deel in mm en STL of 3MF, en de teststrook van 0,10 tot 0,30 mm. Dat staat allemaal in de docs (https://dortus.com/click-joints/docs/, curl 21 dec) en is ook in de gratis versie beschikbaar. Wat er bewust niet in staat: "snap" of "clicks", "holds a pose", "we printed", en alles over Pro.
+
+## Bekeken en afgewezen
+
+| Draad | Reden |
+|---|---|
+| forum.bambulab.com/t/262716 (Tripo in MakerLab, losse delen) | 14 nov; vraag is losse delen samenvoegen, niet gewrichten; al beantwoord (boolean, kraag), vrager bedankte |
+| forum.bambulab.com/t/264600 (betaalde opdracht figuurtjes in TPU) | zoekt iemand met H3C om te printen, platte figuurtjes zonder gewrichten |
+| forum.bambulab.com/t/264654 (standaard voor beweegbare wervelkolom) | showcase, geen vraag |
+| forum.bambulab.com/t/262958 (grote ninja-minifiguur) | showcase van een studio, geen vraag |
+| community.prusa3d.com/t/75669 (van foto naar printbaar beeldje) | geen gewrichten; al drie antwoorden, waaronder een add-onmaker |
+| forum.lulzbot.com/t/28098 (model opsplitsen voor het bed) | geen figuur, opgelost (Split to Objects) |
+| forum.creality.com/t/55093, forum.snapmaker.com/t/44681 | eigen berichten van 3 en 4 dec, daar waren we al |
+
+Doorzocht zonder bruikbare treffer: LulzBot `latest.json` (3 pagina's, het forum gaat bijna alleen over printerhulp), Bambu `latest.json` (8 pagina's), `search.json` op Bambu, Prusa, Creality en Makerforums met de termen ball joint, articulated, poseable, posable, bjd, vroid, blender, figure, action figure, rigged, limbs, snap joint, articulation, split figure en movable joints (vanaf okt 2026). De zoekfunctie van Bambu gaf bij het eerste rondje een tijdslimiet; de herhaling met pauzes werkte.
+
+## Volgende keer
+
+Alleen nieuwe berichten vanaf 21 dec 13:25 NL. Bambu MakerLab (categorie 163) is de beste vijver voor makers van AI-figuren; daar eerst kijken.

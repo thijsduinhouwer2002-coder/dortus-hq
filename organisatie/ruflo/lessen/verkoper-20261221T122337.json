@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261221T122337",
+   "namespace": "dortus",
+   "value": "Fora-kopers: Bambu MakerLab (cat 163) is de vijver voor AI-figuurmakers; search.json eerst in:title, dan volle tekst met regex-filter op titel en blurb, 3 tot 4 s pauze; LulzBot is alleen printerhulp",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1797855817715,
+   "updatedAt": 1797855817715
+  }
+ ]
+}
