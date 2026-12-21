@@ -23,12 +23,17 @@ def controle(delen):
     selectie = [o for o in delen if o["visible"] and o["cj_deel"]]
     records, kapot = t.ruwe_records(selectie, "D")
     zichtbaar, _ = t.plaatsing("NECK", None, records)
-    status = nek["plaatsing"]
-    if rapport["nog_open"] != (["Neck"] if status == t.OPEN else []):
+    status = nek["plaatsing_records"]
+    verschil = zichtbaar != status
+    verwacht = t.ONZEKER if verschil else zichtbaar
+    if (kapot or nek["plaatsing_export"] != zichtbaar
+            or nek["plaatsing"] != verwacht
+            or rapport["nog_open"] != (["Neck"] if verwacht == t.OPEN else [])
+            or rapport["niet_in_export"] != (["Neck"] if verschil else [])):
         raise ValueError(rapport)
-    if kapot or zichtbaar != status:
-        return status, t.ONZEKER
-    return status, zichtbaar
+    if verschil and not any(nek["redenen"][0] in w for w in rapport["waarschuwingen"]):
+        raise ValueError("Reden ontbreekt in de waarschuwing")
+    return status, nek["plaatsing"]
 
 
 def proef(melding):
