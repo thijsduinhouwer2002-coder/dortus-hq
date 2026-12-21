@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bereik-20261221T204102",
+   "namespace": "dortus",
+   "value": "Snelste resultaat zoeken: 2 fps-contactbladen 0-6 s van alle staande mp4's naast elkaar; Edit-tool houdt CRLF, Python-schrijven niet",
+   "tags": [
+    "bereik"
+   ],
+   "createdAt": 1797885662841,
+   "updatedAt": 1797885662841
+  }
+ ]
+}

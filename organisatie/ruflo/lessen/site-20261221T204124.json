@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T204124",
+   "namespace": "dortus",
+   "value": "JSON-LD Offer-url's volgen dezelfde option-regel als knoppen; Pro-knopnamen op een gratis pagina altijd als Pro markeren",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797885684455,
+   "updatedAt": 1797885684455
+  }
+ ]
+}

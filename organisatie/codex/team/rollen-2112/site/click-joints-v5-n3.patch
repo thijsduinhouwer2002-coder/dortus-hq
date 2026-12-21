@@ -1,0 +1,87 @@
+diff --git a/click-joints/de/index.html b/click-joints/de/index.html
+index 02ba3f5..9ea242d 100644
+--- a/click-joints/de/index.html
++++ b/click-joints/de/index.html
+@@ -40,7 +40,7 @@
+   "offers": [
+     {"@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD"},
+     {"@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"},
+-    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"}
++    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D"}
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Mach aus deinem VRoid-, VRChat- oder Mixamo-Charakter eine bewegliche Figur für den 3D-Druck: Kugelgelenke und Scharniere in Blender. Gratis zum Ausprobieren; Pro baut die ganze Figur mit einem Klick.",
+diff --git a/click-joints/es/index.html b/click-joints/es/index.html
+index bfc656c..d840281 100644
+--- a/click-joints/es/index.html
++++ b/click-joints/es/index.html
+@@ -40,7 +40,7 @@
+   "offers": [
+     {"@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD"},
+     {"@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"},
+-    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"}
++    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D"}
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Convierte tu avatar de VRoid, VRChat o Mixamo en una figura articulada o muñeco articulado para imprimir en 3D: rótulas y bisagras en Blender. Gratis para empezar; Pro hace la figura entera con un clic.",
+diff --git a/click-joints/fr/index.html b/click-joints/fr/index.html
+index 75995cc..eb42c84 100644
+--- a/click-joints/fr/index.html
++++ b/click-joints/fr/index.html
+@@ -40,7 +40,7 @@
+   "offers": [
+     {"@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD"},
+     {"@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"},
+-    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"}
++    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D"}
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Faites de votre avatar VRoid, VRChat ou Mixamo une figurine articulée à imprimer en 3D : rotules et charnières dans Blender. Gratuit pour commencer ; Pro fait la figurine entière en un clic.",
+diff --git a/click-joints/id/index.html b/click-joints/id/index.html
+index 130fb53..44c39ce 100644
+--- a/click-joints/id/index.html
++++ b/click-joints/id/index.html
+@@ -40,7 +40,7 @@
+   "offers": [
+     {"@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD"},
+     {"@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"},
+-    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"}
++    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D"}
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Ubah avatar VRoid, VRChat atau Mixamo kamu jadi action figure yang bisa digerakkan untuk print 3D: ball joint dan engsel di Blender. Juga untuk BJD. Gratis untuk mulai; Pro membuat figure utuh dengan satu klik.",
+diff --git a/click-joints/index.html b/click-joints/index.html
+index c210b10..838de1a 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -59,7 +59,7 @@
+       "name": "Click Joints Pro, Studio (commercial licence)",
+       "price": "49",
+       "priceCurrency": "USD",
+-      "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
++      "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D",
+       "availability": "https://schema.org/InStock"
+     }
+   ],
+@@ -133,7 +133,7 @@
+       </figure>
+       <ol class="qs">
+         <li><p><strong>Install:</strong> <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, and pick the zip (keep it zipped). Press N for the Click Joints tab.</p><img src="media/quickstart/stap1-install.png" alt="Blender Preferences, Get Extensions: the settings menu with Install from Disk." width="600" height="400" loading="lazy" /></li>
+-        <li><p><strong>Test your printer:</strong> Print the Fit test strip first: every printer is different. Click <em>Fit test: ball</em>, then <em>Export STL</em>. Set <em>Clearance</em> to the joint that turns without wobble, and hide the Fit test collection (the eye next to it in the Outliner). <a href="docs/#fittest">How</a>.</p></li>
++        <li><p><strong>Test your printer:</strong> Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits. With Pro you can also click <em>Fit test: ball</em> (a Pro button, not in the free version), then <em>Export STL</em>, set <em>Clearance</em> to the joint that turns without wobble, and hide the Fit test collection (the eye next to it in the Outliner). <a href="docs/#fittest">How</a>.</p></li>
+         <li><p><strong>Open:</strong> import your VRoid, VRChat or Mixamo character and scale it to about 30 cm.</p><img src="media/quickstart/stap3-avatar.png" alt="The VRoid sample avatar just after import, with Rig found: Armature and the Figure from rig button in the Click Joints panel." width="600" height="402" loading="lazy" /></li>
+         <li><p><strong>Figure from rig:</strong> one click. Hinges with an end stop at the elbows and knees, joints at the shoulders, neck and hips.</p><img src="media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar after Figure from rig, cut into coloured parts." width="800" height="1000" loading="lazy" /></li>
+         <li><p><strong>Look and bend:</strong> drag <em>Bend</em>. Past the stop, the parts turn red. Some joints may be skipped, so check every joint, even if you see no warning.</p><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a degree number at every joint and the joint list in the panel." width="1600" height="900" loading="lazy" /></li>
+diff --git a/click-joints/pt/index.html b/click-joints/pt/index.html
+index a5641b1..c995f35 100644
+--- a/click-joints/pt/index.html
++++ b/click-joints/pt/index.html
+@@ -40,7 +40,7 @@
+   "offers": [
+     {"@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD"},
+     {"@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"},
+-    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"}
++    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D"}
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Transforme seu avatar do VRoid, VRChat ou Mixamo em um boneco articulado, uma action figure sua para imprimir em 3D: juntas esféricas e dobradiças no Blender. Grátis para começar; o Pro faz o boneco inteiro com um clique.",

@@ -74,6 +74,8 @@ BRONNEN = {
     "itch-pro-vergelijk": ("itch Pro, vergelijking, link naar de gratis versie op itch", "elders"),
     "booth-ja-pro": ("BOOTH Pro (JA), links naar dortus.com/ja, Gumroad Pro en BOOTH gratis", "dortus"),
     "booth-free-cj": ("BOOTH gratis (JA), links naar Gumroad Pro en BOOTH Pro", "gumroad"),
+    # kerstpost op itch (devlog, 24 dec), landt op dortus.com/click-joints (n4-kerstposts.md)
+    "itch-devlog-xmas": ("itch-devlog kerst, link naar dortus.com/click-joints (24 dec)", "dortus"),
     "free-addon-feedback": ("direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec)", "dortus"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat

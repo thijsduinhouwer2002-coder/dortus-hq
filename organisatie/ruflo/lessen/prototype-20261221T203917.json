@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-prototype-20261221T203917",
+   "namespace": "dortus",
+   "value": "Tekst in een beeld vervangen: hergebruik het recept met de achtergrondrender (exec met vervangen string), bij effen achtergrond overschilderen en letterbreedte op de oude kop afstemmen; hoofdbeeld vraagt altijd nieuwe blinde test",
+   "tags": [
+    "prototype"
+   ],
+   "createdAt": 1797885558089,
+   "updatedAt": 1797885558089
+  }
+ ]
+}
