@@ -1,0 +1,19 @@
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -175,3 +175,5 @@
+               <p>Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Select your character (a VRoid avatar has a body, a face and hair: click the body, Make watertight joins the rest to it) and click <a href="#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>.</p>
+-              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Every main joint is placed at once (on a full figure this takes a few minutes): ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. Check the list: each joint shows how far it bends, and a joint it skipped shows the reason. No rig? Put the 3D cursor on a joint and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a>.<br />
++              <p><strong>Pro:</strong> select the body mesh. If you see <em>Rig found</em>, click <a href="#from-rig">Figure from rig</a>. Pro tries to place up to nine joints. This can take a few minutes.</p>
++              <p><strong>Before exporting,</strong> compare the <a href="#labels">Figure joints list</a> with your model. For a full figure, check the neck and both shoulders, elbows, hips and knees. If a joint is missing, look for <em>Skipped:</em> in the result message. Check the <a href="#messages">suggested fixes</a>. A missing joint may have no warning.</p>
++              <p><strong>No rig or a missing joint?</strong> To try placing it manually in Pro, select the part, use <strong>Shift + right click</strong> to set the 3D cursor at the joint, then click the matching <a href="#presets">body part button in Figure joints</a>. Check the result again before exporting.<br />
+               <strong>Free:</strong> <strong>Shift + right click</strong> on the joint to put the 3D cursor there, then click <a href="#place">Place joint</a>. Do this for each joint.</p>
+@@ -490,3 +492,3 @@
+             <p class="where">Top of the panel, only when the selected mesh has a rig (<em>Rig found: name</em>).</p>
+-            <p>Reads the rig and places a joint on each main bone: ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward when no ball fits, hinges with an end stop at the elbows and knees.
++            <p>Reads the rig and tries to place up to nine joints: ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward when no ball fits, hinges with an end stop at the elbows and knees.
+             It recognises bone names from Rigify, Mixamo, MMD and common names (upper_arm, forearm, thigh, shin and so on), left and right.
+@@ -494,3 +496,3 @@
+             Without a limit in the rig, it uses the preset: 135&deg; for elbows and knees. The rig is read as it is posed.
+-            Joints it cannot place are listed in the message after <em>Skipped:</em> with the reason.</p>
++            If the result message includes <em>Skipped:</em>, read the reasons there. Compare the joint list with your model even if no warning appears.</p>
+             <p>Mixamo or VRChat FBX? Import it, scale it to about 30 cm tall, then click Figure from rig. It also reads CATS and Unity humanoid bone names. A VRoid avatar? <a href="/avatar/">From VRoid to a poseable figure</a>. Mixamo step by step: <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D printed figure</a>.</p>
