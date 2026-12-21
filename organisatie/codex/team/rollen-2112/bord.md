@@ -211,3 +211,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 22:51 NL V1 outreach 22 dec KLAAR: 7 eerste berichten (K1 tot K7) gekeurd en nagekeurd akkoord, K8 vervallen; geanonimiseerd in v1-outreach-2212.md, volledige kaarten bij de hoofdchat; eerst 00:30 kortingscontrole, K4 en K7 eerst product in Chrome bekijken; niets verstuurd
 - 22:52 NL hoofdchat: outreach V1 gekeurd; K2/K3 02:00, K5 11:00, K7 16:00, K4 17:00, K6 19:00 (wekkers staan), K1 overgeslagen. Voorwaarde XMAS30 na 00:30. Meter: voorvoegsel o2212-.
 - 23:02 NL POSE-2112: blinde test GESLAAGD (Gemini 1,0) maar Daan Akkoord NEE (6/7/6): geen ogen, mouwen, rok; still met open gewrichten en originele kleuren nodig (pose-2112-daan.md). Live cover blijft staan. V2 detailbeeld en V5 galerijvolgorde gestart.
+- 23:08 NL check-in Codex KLAAR (checkin-2300.md): op een lijn; Codex rendert cover opnieuw met originele kleuren en ogen; eerste Short van Codex verwacht 23:20-23:25.
