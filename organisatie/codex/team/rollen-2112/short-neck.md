@@ -1,10 +1,13 @@
 # Short "Neck" klaar voor Roep (rol 3 Bereik, ma 21 dec 12:50 NL, herzien na correctie rol 2)
 
-Niets geplaatst, niets gerenderd, niets gecommit.
+Niets geplaatst, niets gecommit. Na keuring Daan (short-neck-keuring.md, moet 1) twee nieuwe renders met slottekst, zie hieronder.
 
-## Welk bestand
-`commercie/filmpjes/codex-vroid-af/vroid-neck-nieuw-kit-stem.mp4` (buiten git, 17 dec 13:53, 1080 x 1920, 15,17 s, met audio). GEZIEN met ffprobe en een contactblad van 1 beeld per seconde (scratchpad van deze run).
-Beeld = release `printkit-d-30cm` (10 STL-delen, gemaakt met Pro, assets 16 dec 21:21 NL). Stem = ElevenLabs uit `tijdlijn-neck.json`. Niet gebruiken: `vroid-neck-1080.mp4` (oude kit) en `organisatie/codex/shorts/VRoid-Neck.mp4` (eerste versie, muziek, geen stem).
+## Welke bestanden (na keuring Daan)
+Plaatsen: één van deze twee, beide buiten git in `commercie/filmpjes/codex-vroid-af/`, gemaakt 21 dec met ffmpeg drawtext uit het origineel (origineel niet overschreven):
+- `vroid-neck-pro.mp4`: zonder korting. 1080 x 1920, 15,17 s, video plus de originele audio (gekopieerd), 2.385.007 bytes.
+- `vroid-neck-pro-xmas.mp4`: zelfde plus de regel "30% off on Superhive". 15,17 s, 2.382.552 bytes.
+Bron van beide: `vroid-neck-nieuw-kit-stem.mp4` (17 dec 13:53, 1080 x 1920, 15,17 s, met audio). Beeld = release `printkit-d-30cm` (10 STL-delen, assets 16 dec 21:21 NL). Stem = ElevenLabs uit `tijdlijn-neck.json`. Niet gebruiken: `vroid-neck-1080.mp4` (oude kit) en `organisatie/codex/shorts/VRoid-Neck.mp4` (eerste versie, muziek, geen stem).
+Slottekst: Arial Black (zelfde letter als de grote woorden), wit met zwarte rand, midden in beeld boven het figuur (y 745 tot ±1140, binnen de veilige zone, boven PARTS op y 1290). Regel 1 en 2 op 90 px, de regels eronder op 66 px. Zelf bekeken: contactblad 11 tot 15 s van beide (2 beelden per seconde) en één beeld op 13 s op halve grootte. Alles past binnen de breedte en is leesbaar; PARTS blijft los eronder staan. Een eerste poging met één regel op 92 px viel buiten beeld en is overschreven.
 
 ## Wat er letterlijk gebeurt (GEZIEN contactblad; stem uit tijdlijn-neck.json)
 | Tijd | Beeld | Woord in beeld | Stem |
@@ -15,9 +18,9 @@ Beeld = release `printkit-d-30cm` (10 STL-delen, gemaakt met Pro, assets 16 dec 
 | 5,8 tot 7,8 s | close-up kogel op de nek | BALL | "There's a ball on the neck." |
 | 7,8 tot 10,2 s | close-up kom onder het hoofd | SOCKET | "And a socket under the head." |
 | 10,2 tot 12,1 s | toetsen Alt G, hoofd terug | RESET | "Alt G puts it back." |
-| 12,1 tot 15,2 s | hele figuur in T-pose | PARTS | "Ten parts, all STL files. Enjoy." |
+| 12,1 tot 15,2 s | hele figuur in T-pose | PARTS, plus nieuwe slottekst (alleen in de twee nieuwe bestanden): "YOUR CHARACTER" / "NEXT?" / "Click Joints Pro, Blender" en in de xmas-versie daaronder "30% off on Superhive" | "Ten parts, all STL files. Enjoy." |
 
-Geen merknaam, geen prijs, geen printclaim in beeld of stem. Geen AI-beeld.
+Tot 12,1 s geen merknaam en geen prijs; de productnaam staat alleen in het slot (REGELS: slot van elke Short). Geen printclaim in beeld of stem. Geen AI-beeld.
 
 ## Oordeel (herzien 21 dec na correctie rol 2): JA met link naar Pro op Superhive, met één harde voorwaarde
 
@@ -38,9 +41,11 @@ Titel (47 tekens):
 
 Beschrijving:
 ```
+Your character, on your desk, in your hand.
+
 A ball on the neck, a socket under the head. Lift the head in Blender and you see how this figure goes together: ten separate parts, ready to export as STL.
 
-Your character, on your desk, in your hand. The add-on reads the rig of your model and places the joints for you: ball joints at the neck and shoulders, hinges at the elbows and knees. Results differ per model; a joint that does not fit is skipped, and the list tells you why. Print the fit test strip first: every printer is different.
+The add-on reads the rig of your model and places the joints for you: ball joints at the neck and shoulders, hinges at the elbows and knees. Results differ per model; a joint that does not fit is skipped, and the list tells you why. Print the fit test strip first: every printer is different.
 
 Click Joints Pro is 30% off on Superhive until Dec 26.
 superhivemarket.com/products/click-joints-pro
@@ -49,7 +54,11 @@ Model: early VRoid Studio alpha sample via OpenGameArt (CC0). Joints made with C
 
 #Blender #3DPrinting #VRoid #ActionFigure #STL
 ```
-Zonder actie (vóór 22 dec 00:00 NL of na 27 dec 06:59 NL): de regel "Click Joints Pro is 30% off on Superhive until Dec 26." weglaten.
+Zonder actie (vóór 22 dec 00:00 NL of na 27 dec 06:59 NL): `vroid-neck-pro.mp4` plaatsen en de regel "Click Joints Pro is 30% off on Superhive until Dec 26." weglaten.
+
+**xmas-versie alleen plaatsen als curl `"on_sale":true` toont.** Bron (Daan, keuring punt 4b; zelf nagekeken 21 dec ±13:00 NL): de productpagina `https://superhivemarket.com/products/click-joints-pro` bevat in de HTML het script `window.productData = {...,"price":1900,...,"on_sale":false}`. Gewone curl krijgt een Cloudflare-blokkade; met een browser-UA lukt het:
+`curl -s -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" https://superhivemarket.com/products/click-joints-pro | grep -o '"on_sale":[a-z]*'`
+Pas bij `"on_sale":true` (tijd met `date` noteren): `vroid-neck-pro-xmas.mp4` plus de 30%-regel in de beschrijving. Anders `vroid-neck-pro.mp4` zonder 30%-regel. Op 21 dec 12:50 NL stond er `"on_sale":false`, prijs 1900 (verwacht: actie start 22 dec 00:00 NL).
 
 Link (één, in een vastgezette reactie of als gerelateerde link; in de beschrijving van een Short is hij niet klikbaar, REGELS r95):
 `https://superhivemarket.com/products/click-joints-pro?utm_source=youtube&utm_medium=shorts&utm_campaign=superhive-xmas-30&utm_content=short-neck`

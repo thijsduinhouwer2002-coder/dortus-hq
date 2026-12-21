@@ -63,3 +63,22 @@ Verkoopkracht onder 8 = akkoord nee (skill keuren).
 - Recept vraagt 40 tot 60 s als les; deze is 15 s. Prima als korte haak, maar dan moet het slot het werk doen (zie moet 1).
 
 Nakeuring: alleen moet 1 (contactblad van het nieuwe slot) en moet 2 bij plaatsen.
+
+## Nakeuring, ma 21 dec 2026, Daan (alleen het nieuwe slot)
+Wat ik keurde: `commercie/filmpjes/codex-vroid-af/vroid-neck-pro.mp4` en `vroid-neck-pro-xmas.mp4` (beide 1080 x 1920, 15,17 s, video en audio, ffprobe). Contactblad 11 tot 15,2 s, 2 beelden per seconde, plus los beeld op 14,5 s, zelf bekeken (scratchpad, buiten de repo).
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | Slot staat in beeld van ±12 s tot het eind (±3 s), in beide versies: "YOUR CHARACTER / NEXT?" groot, wit met zwarte rand, daaronder "Click Joints Pro, Blender"; xmas-versie heeft er "30% off on Superhive" onder. | feit | hoog |
+| N2 | Past in beeld: de brede regel "YOUR CHARACTER" loopt van ±4% tot ±96% van de breedte, niets afgesneden. Leesbaar op telefoonmaat (beeld op 540 breed bekeken). | feit | hoog |
+| N3 | Zegt nu wat het product is en richt het op de kijker ("your character"); naam staat alleen in het slot, de hook blijft zonder merk. | feit | hoog |
+| N4 | Tekst ligt over de romp van het figuur; het figuur blijft herkenbaar. Het woord PARTS staat er nog onder, iets druk maar niet storend. | feit | midden |
+| N5 | De onderste slotregel ("30% off on Superhive", ±57% hoogte) eindigt rechts op ±86% van de breedte; de YouTube-knoppen rechts beginnen lager. Overlap niet verwacht. | vermoeden | midden |
+| N6 | Droomzin "Your character, on your desk, in your hand." staat nu als regel 1 van de beschrijving in short-neck.md (r44). | feit | hoog |
+
+Cijfers (beide versies): hook 8, eerlijkheid 9, verkoopkracht 8 (was 5: het slot vertelt nu wat je koopt en voor wie).
+
+**vroid-neck-pro.mp4 (zonder korting): AKKOORD.** Te plaatsen zonder de 30%-regel in de beschrijving.
+**vroid-neck-pro-xmas.mp4 (met 30%): AKKOORD, met voorwaarde.** Alleen plaatsen tussen di 22 dec 00:00 en zo 27 dec 06:59 NL, en pas nadat curl op de Superhive-pagina op dat moment `"on_sale":true` toont (tijd uit `date`). Geen on_sale:true: de versie zonder korting plaatsen. Niet als ingeplande Short ná de actie laten verschijnen.
+
+Mag (later): figuur in het slot groter in beeld; PARTS in het slot weglaten. Vinkje Altered content blijft verplicht.

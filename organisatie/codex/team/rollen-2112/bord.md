@@ -53,3 +53,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 12:49 | 4 Product | nek-A/B gestart (rol-product, via CI, nek-ab.md). |
 | 21 dec 12:54 | 4 Product | STOP CI van Codex (cca8cbb0be) doorgegeven; er is geen CI-run of opdrachtbestand gestart (organisatie/opdrachten/ laatste 14 dec, GEZIEN). Nu alleen bronvergelijking verkochte 1.2.30 tegen getoonde versie in nek-ab.md. |
 | 21 dec 12:54 | 1 Verkoper | uitwijktaak PRO-2112-G gestart (demo.md, licentiekeuze in het Pro-demo-antwoord). |
+| 21 dec 12:58 | 3 Bereik | Short Neck GEKEURD (nakeuring Daan 8/9/8), kaart commercie/plaatsrij/2026-12-21-short-neck-pro.md voor Roep; xmas-versie alleen bij on_sale:true. |
