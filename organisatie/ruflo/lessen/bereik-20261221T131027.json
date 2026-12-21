@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bereik-20261221T131027",
+   "namespace": "dortus",
+   "value": "Voor vindbaarheid eerst cmp live tegen HEAD van dortus-site; patch maken in scratch met a/ b/ uit curl en dan apply --check in een lege map en in de repo, zonder iets toe te passen",
+   "tags": [
+    "bereik"
+   ],
+   "createdAt": 1797858627376,
+   "updatedAt": 1797858627376
+  }
+ ]
+}

@@ -70,3 +70,6 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 13:40 | 1 Verkoper | H ronde 13:39: 0 nieuwe geschikte draden op 6 fora sinds 13:25 (alleen printerhulp); 264124 niet plaatsen (Codex). |
 | 21 dec 13:42 | 4 Product | PRO-2112-J gekeurd (aimia.md): eerlijkere stap 2 met echte foutmelding voor het Bambu-concept. |
 | 21 dec 13:45 | 5 Meter | PRO-2112-I correctie nagekeurd AKKOORD; toepassen wacht op Codex. |
+| 21 dec 14:12 | 2 Kooproute | claims-scan: 39 pagina's met Pro-links, te grote claims op /click-joints, home, docs, vroid, tools/joint, yt/tt en 7 vertalingen (claims-scan.md); patch voor hero /click-joints in keuring. |
+| 21 dec 14:12 | 3 Bereik | /avatar/vroid-figure/ title, description en eerste zin met STL en VTuber (vindbaar-vroid.patch) in keuring. |
+| 21 dec 14:12 | 5 Meter | plaatsblok-vanavond.md klaar: 7 stukken op geldwaarde. |

@@ -1,0 +1,22 @@
+--- a/avatar/vroid-figure/index.html	2026-12-21 14:09:59.987833400 +0100
++++ b/avatar/vroid-figure/index.html	2026-12-21 14:10:00.339489300 +0100
+@@ -5,8 +5,8 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+   <meta name="referrer" content="strict-origin-when-cross-origin" />
+-  <title>VRoid figure that moves: 3D print your VRoid avatar · Dortus</title>
+-  <meta name="description" content="Your VRoid Studio avatar as a 3D printed figure with knees, elbows, shoulders and neck that move. Print it at home or at a print service. Free to try, Pro $19." />
++  <title>Your VRoid avatar as a poseable 3D print figure (STL) · Dortus</title>
++  <meta name="description" content="Your VRoid or VTuber avatar on your desk, in any pose. Click Joints Pro cuts it into STL parts with hinges and ball joints. Free sample figure to try." />
+   <meta name="theme-color" content="#13213a" />
+   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+   <link rel="alternate icon" href="/assets/app-icon.png" />
+@@ -115,7 +115,7 @@
+         <div class="hero-text">
+           <p class="eyebrow enter enter-1">VRoid figure &middot; 3D print &middot; Click Joints</p>
+           <h1 class="enter enter-1">Your VRoid avatar, as a figure that moves. On your desk.</h1>
+-          <p class="lede enter enter-2">You made them in VRoid Studio. Now pick them up. Bend the knees, swing an arm, tilt the head, and leave them on your desk in the pose that is so them. Click Joints turns your VRoid avatar into a figure you can 3D print, with hinges at the hips, knees and elbows and ball joints at the shoulders and neck. Print it at home or at a print service. No Blender experience needed.</p>
++          <p class="lede enter enter-2">You made them in VRoid Studio. Now pick them up: a 3D printed figure of your avatar, as STL parts you print yourself. Bend the knees, swing an arm, tilt the head, and leave them on your desk in the pose that is so them. Click Joints turns your VRoid avatar into a figure you can 3D print, with hinges at the hips, knees and elbows and ball joints at the shoulders and neck. Print it at home or at a print service. No Blender experience needed.</p>
+           <div class="btns enter enter-2">
+             <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="hero">Get Click Joints Pro ($19) <span class="arrow" aria-hidden="true">&rarr;</span></a>
+             <a class="btn btn-line" href="#ways">Other ways, free too</a>
