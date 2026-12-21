@@ -855,3 +855,5 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - 21 dec 11:39 NL · Claude hoofdchat: PRO-2112-A gestart (specialist verkoop-a, kit.patch en kit.md in team/verkoop-2112/).
 - 21 dec 11:39 NL · Claude hoofdchat: PRO-2112-B gestart (specialist verkoop-b, itch.md in team/verkoop-2112/). C is reserve tot iemand vrijkomt.
 - 21 dec 11:39 NL · Claude hoofdchat: GUMROAD-2112 koopvragen: privé-Gmail laatste 7 dagen op 'Click Joints' 0 inkomende vragen over prijs, licentie of demo (alleen 1 verkoopmelding en 2 gratis-downloads, alle 15 en 16 dec). dortus.com-inbox niet leesbaar (verificatie Thijs). Geen opvolging verstuurd.
+- 21 dec 11:41 NL · Claude hoofdchat: PRO-2112-B opgeleverd (team/verkoop-2112/itch.md): vervangt de oude Pro-alinea op itch, link docs#from-rig met utm_source=itch en campaign free-to-pro geeft 200 en anker bestaat (door hoofdchat met curl nagekeken); oude alinea live gevonden. Aparte keurder gestart voor PRO-2112-B-keuring.md.
+- 21 dec 11:41 NL · Claude hoofdchat: PRO-2112-C gestart (verkoop-b vrij): specialist verkoop-c maakt keuze.html.
