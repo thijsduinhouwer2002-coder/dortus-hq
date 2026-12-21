@@ -52,3 +52,11 @@ Doorzocht zonder bruikbare treffer: LulzBot `latest.json` (3 pagina's, het forum
 ## Volgende keer
 
 Alleen nieuwe berichten vanaf 21 dec 13:25 NL. Bambu MakerLab (categorie 163) is de beste vijver voor makers van AI-figuren; daar eerst kijken.
+
+## Besluit na Codex (21 dec)
+
+Draad 264124 is een functiewens aan Bambu, geen koopvraag: niet plaatsen. Het concept hierboven blijft alleen als voorbeeld staan.
+
+## Ronde 21 dec 13:39 NL (alleen nieuw sinds 13:25 NL)
+
+Gekeken met curl: Bambu MakerLab (`/c/163.json`, laatste activiteit 21 dec 01:17 NL, dus niets nieuws), Bambu `latest.json`, Prusa, Creality, Snapmaker, Makerforums en LulzBot (`latest.json`, gesorteerd op activiteit). Na 13:25 NL alleen printerhulp en firmware (PTFE-buis, PP op H2D, laagwissel bij schalen, behuizingsverwarming, P3C-firmware) en een Snapmaker-vraag over privécollecties. Geen vraag over het opdelen van een eigen figuur, gewrichten of STL-export. Nieuwe draden: 0, conceptteksten: 0.

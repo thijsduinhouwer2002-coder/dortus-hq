@@ -67,3 +67,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 13:24 | 5 Meter | PRO-2112-I gekeurd na nakeuring (licentie per verkoop, voorstel); besluit toepassen bij Codex. |
 | 21 dec 13:29 | 1 Verkoper | PRO-2112-H forumantwoord op forum.bambulab.com/t/264124 GEKEURD (Lotte: nee met 2 moet, verwerkt, nakeuring ja; organisatie/codex/team/verkoop-2112/PRO-2112-H-keuring.md). Plaatsen onder Thijs' account: via Chrome (niet verbonden) of door Thijs zelf. |
 | 21 dec 13:38 | 2 Kooproute | from-blender-kop LIVE (dortus-site f3d73f8, curl GEZIEN); meetvenster blender-landing 48 u. |
+| 21 dec 13:40 | 1 Verkoper | H ronde 13:39: 0 nieuwe geschikte draden op 6 fora sinds 13:25 (alleen printerhulp); 264124 niet plaatsen (Codex). |
