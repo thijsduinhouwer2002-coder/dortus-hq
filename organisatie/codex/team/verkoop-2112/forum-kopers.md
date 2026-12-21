@@ -12,7 +12,7 @@ Eén passende draad (hieronder). Met deze zoektermen kwamen er geen twee andere 
 - **Datum:** gestart 9 dec 2026, laatste bericht 14 dec 2026, 7 berichten, niet gesloten.
 - **De vraag kort:** de draad begint over Aimia (de AI-modelmaker van Bambu) en het modelleren van een auto. In bericht 4 (10 dec) zegt een deelnemer dat er een functie mist: figuren opdelen in lichaamsdelen met "moveable snap in ball joints". Volgens die deelnemer zijn pennen om ledematen terug te lijmen zinloos, en "allowing snap in joints to allow articulation of the limb would be a game changer for me". Iemand anders oppert in bericht 5 strakke pennen zonder lijm. In bericht 6 (11 dec) antwoordt de eerste deelnemer dat een pen er dan weer uitschuift ("ideally we need ball ended snap in joints so the limbs stay in place"). Daarna kwam er geen antwoord op deze vraag. Bericht 7 gaat alleen over de foto's.
 - **Koopsignaal:** iemand die zelf figuren maakt (uit AI-modellen, precies de doelgroep Meshy en Tripo uit de koers), noemt kogelgewrichten in ledematen "a game changer" en heeft nog geen oplossing. Het is een functievraag aan Bambu, dus nog geen vraag om een add-on. Sterkte: middel tot hoog.
-- **Eerdere contacten:** geen bericht van ons account in deze draad (nagekeken op de postlijst). Draad 264124 komt nergens in de repo voor.
+- **Eerdere contacten:** geen bericht van ons account in deze draad (nagekeken op de postlijst). Draad 264124 komt nergens in de repo voor. Wel eerder op dit forum: een antwoord zonder link onder https://forum.bambulab.com/t/260698, bericht 9, geplaatst op 8 dec 02:20 (`commercie/geplaatst.md` regel 388).
 - **Forumregels:** de [guidelines](https://forum.bambulab.com/guidelines) verbieden spam en zeggen "Avoid even the appearance of these behaviors". Een verbod op eigen werk noemen ze niet, en over AI-tekst staat er niets in (GEZIEN, curl 21 dec). In dezelfde draad (bericht 7) en in een Prusa-draad noemt een andere add-onmaker openlijk zijn eigen betaalde add-on, en dat staat er nog (GEZIEN). Let op: het forum maakt elke naam met .com, .org enzovoort automatisch tot link (`enable_markdown_linkify`, GEZIEN in site/settings.json). Het vertrouwensniveau van ons account is van buiten niet te zien. Op 3 dec mocht het nog geen links plaatsen (zie `commercie/antwoorden/2026-12-08-knipper.md`). Daarom staat er hieronder een versie zonder link.
 - **Bruikbare eerste stap voor de lezer:** de gratis versie uit Blender zelf (Get Extensions, zoeken op Click Joints). Daarmee een gewricht plaatsen en de passing printen. Geen verkoop in het eerste antwoord.
 - **Toegestaan vervolg:** pas als de deelnemer zelf reageert of vraagt naar ellebogen en knieën een tweede antwoord. Daarin uitleggen dat scharnieren met eindstop en de knoppen per lichaamsdeel in Pro zitten. Geen DM, geen tweede bericht zonder reactie.
@@ -20,17 +20,20 @@ Eén passende draad (hieronder). Met deze zoektermen kwamen er geen twee andere 
 **Conceptantwoord (Engels, zonder link, voor de hoofdchat na keuring):**
 
 ```
-On the "ball ended joints so the limbs stay in place" point: I make Click Joints, a Blender add-on that does exactly that cut, so I'm biased, but this might help while MakerLab doesn't have it.
+On the ball joint point: I make Click Joints, a Blender add-on that cuts a limb into a ball and socket, so I'm biased, but this might help while MakerLab doesn't have it.
 
 The free version is in Blender itself (Edit > Preferences > Get Extensions, search "Click Joints"). The steps for an image-to-3D figure:
-1. Import the STL or OBJ and click Check mesh. These models are often not watertight; Make watertight fixes that on a copy.
-2. Shift + right click on the shoulder (or hip, neck) to put the 3D cursor there, then Place joint. It cuts the limb into two parts with a ball and socket at the clearance you set, and tells you if the wall there is too thin.
-3. Export: every part becomes its own STL or 3MF, in mm, ready for Bambu Studio.
+1. Import the STL or OBJ and scale it to the height you want to print (about 30 cm works well; press N and read Dimensions Z). If the Click Joints panel shows Convert to mm, click it.
+2. Click Check mesh. These models are often not watertight; Make watertight fixes that on a copy.
+3. Shift + right click on the shoulder (or hip, neck) to put the 3D cursor there, then Place joint. It cuts the limb into two parts with a ball and socket at the clearance you set, and tells you if the wall there is too thin.
+4. Export: every part becomes its own STL or 3MF, in mm, ready for Bambu Studio.
 
-How tight it holds depends on your printer and filament, so print a small clearance test first (0.10 to 0.30 mm) and use the value that turns without wobble. Happy to look at a screenshot if a limb comes out too thin.
+How tight it holds depends on your printer and filament. There's a free fit test strip STL on the Click Joints site with joints from 0.10 to 0.30 mm: print it and use the clearance that turns without wobble. Happy to look at a screenshot if a limb comes out too thin.
 ```
 
-Wat erin staat en waar het vandaan komt: Check mesh, Make watertight, Place joint met de 3D-cursor, de waarschuwing bij een te dunne wand, export per deel in mm en STL of 3MF, en de teststrook van 0,10 tot 0,30 mm. Dat staat allemaal in de docs (https://dortus.com/click-joints/docs/, curl 21 dec) en is ook in de gratis versie beschikbaar. Wat er bewust niet in staat: "snap" of "clicks", "holds a pose", "we printed", en alles over Pro.
+Wat erin staat en waar het vandaan komt: schalen tot ongeveer 30 cm en Convert to mm, Check mesh, Make watertight, Place joint met de 3D-cursor, de waarschuwing bij een te dunne wand, en export per deel in mm als STL of 3MF. Dat staat allemaal in de docs (https://dortus.com/click-joints/docs/, curl 21 dec) en is ook in de gratis versie beschikbaar. De teststrook is geen functie van de add-on maar een gratis STL-download op de Click Joints-pagina (`/click-joints/fit-test-strip.stl`, docs: "The free fit test strip on the Click Joints page (and the Fit test buttons in Pro)"). De knop Fit test zelf is Pro, en die wordt in het antwoord niet genoemd.
+
+Verwerkt na keuring van Lotte (`PRO-2112-H-keuring.md`): moet 1 (eerste zin los van "so the limbs stay in place"), moet 2 (maatstap), mag 1 (waar de teststrook staat) en mag 3 (eerder bericht t/260698). Wat er bewust niet in staat: "snap" of "clicks", "holds a pose", "we printed", en alles over Pro.
 
 ## Bekeken en afgewezen
 

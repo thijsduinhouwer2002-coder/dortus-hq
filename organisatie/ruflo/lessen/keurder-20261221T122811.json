@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T122811",
+   "namespace": "dortus",
+   "value": "forumkeuring: lees ook eigen eerdere berichten op hetzelfde forum in geplaatst.md, en toets of een concept de docs-stap formaat/mm overslaat",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797856092044,
+   "updatedAt": 1797856092044
+  }
+ ]
+}
