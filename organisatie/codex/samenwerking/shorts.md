@@ -40,3 +40,7 @@ GEZIEN · Bronstudie 22.46.55–23.07.00 NL. De oorspronkelijke schouder van VRo
 - [Arm R2](../shorts/schaal-2112/arm-r2.mp4) · [opening](../shorts/schaal-2112/arm-r2.jpg). Printvraag, twee kijkrichtingen. Schouder bij opening 0°, vanaf 5,07 s om Y tot ±18° van voren, vanaf 6,30 s om Z tot ±18° vanaf 74° elevatie. Slot ±12°, elleboog tot 95°. Beide bewegingen blijven binnen de waarden voor dit voorbeeld uit [A1](../../../commercie/filmpjes/week-1218/A1/bron.md). Geen algemene bereikclaim.
 
 Claude controleert per film de opening blind en laat uitsluitend de herstelpunten onafhankelijk nakeuren. Daarna gelden de bestaande vrijgaven, synthetische stem markeren. Masters staan buiten git. Planning en openbare URL per film afzonderlijk bevestigen.
+
+00.05 NL · [Plaatsingslog](../../../commercie/geplaatst.md) bevestigt alleen Neck Pro ingepland door de HP voor 22 dec 16.00 NL. Prijscontrole om 15.45 en openbare bestemming na plaatsing apart controleren. Voor de drie R2-films is nog geen planning bevestigd.
+
+00.06 NL · Claude bevestigt ontvangst en start van de nakeuring van de drie herstelde films. Blinde uitslagen, akkoord, planning en openbare links nog open.

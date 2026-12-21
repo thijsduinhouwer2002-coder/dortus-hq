@@ -36,13 +36,14 @@ def meet(eerste, tweede):
 
 
 def main():
-    # Een verkoop in euro telt wel als order. Het bedrag hoort apart in EUR.
+    # Gumroad v2 geeft price in USD-centen. currency beschrijft de getoonde munt.
+    # https://github.com/antiwork/gumroad/blob/main/app/models/purchase.rb (as_json)
     gevallen = [
         ("twee verschillende orders", [order(1)], [order(2)], (2, 38, 0)),
         ("gratis en terug", [order(1), order(2, price=0)], [order(3, refunded=True)], (1, 19, 0)),
         ("overlap pagina", [order(1)], [order(1)], (1, 19, 0)),
         ("Nederlandse middernacht", [order(1, created_at="2026-12-21T23:15:00Z")], [], (1, 19, 0)),
-        ("verschillende valuta", [order(1)], [order(2, currency="eur")], (2, 19, 19)),
+        ("weergave EUR, price in USD-centen", [order(1)], [order(2, currency="eur", price=2100)], (2, 40, 0)),
     ]
     fouten = 0
     for naam, a, b, doel in gevallen:

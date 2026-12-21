@@ -1,0 +1,44 @@
+diff --git a/click-joints/index.html b/click-joints/index.html
+index f51c820..c8369c4 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -351,2 +351,3 @@
+   <script src="pro-opening.js" defer></script>
++  <script src="/sale-2212.js" defer></script>
+ </body>
+diff --git a/index.html b/index.html
+index 28af0ac..36224a5 100644
+--- a/index.html
++++ b/index.html
+@@ -256,2 +256,3 @@
+   </footer>
++  <script src="/sale-2212.js" defer></script>
+ </body>
+diff --git a/sale-2212.js b/sale-2212.js
+new file mode 100644
+index 0000000..8387645
+--- /dev/null
++++ b/sale-2212.js
+@@ -0,0 +1,22 @@
++// Expire the Gumroad prices with XMAS30, even on a cached page.
++(() => {
++  const end = Date.parse('2026-12-27T06:00:00Z');
++  if (Date.now() >= end || !document.querySelector('.sale-xmas')) return;
++  const changes = [];
++  document.querySelectorAll('a[href*="gumroad.com/l/click-joints-pro"], p.price, p:has(> a[href*="gumroad.com/l/click-joints-pro"])').forEach(el => {
++    for (const node of el.childNodes) {
++      if (node.nodeType !== Node.TEXT_NODE) continue;
++      const original = node.nodeValue;
++      const sale = original.replace(/\$19(?![\d.])/g, '$13.30').replace(/\$49(?![\d.])/g, '$34.30');
++      if (sale !== original) {
++        changes.push([node, original]);
++        node.nodeValue = sale;
++      }
++    }
++  });
++  const restore = () => {
++    if (Date.now() >= end) changes.forEach(([node, text]) => { node.nodeValue = text; });
++  };
++  setTimeout(restore, end - Date.now() + 100);
++  window.addEventListener('pageshow', restore);
++})();
