@@ -127,5 +127,18 @@ class KoopPerPlek(unittest.TestCase):  # Meter 21 dec: meetgat 8 en 4
         self.assertEqual(a.met_alle_paginas({"2026-12-19", "2026-12-20"}, g), {"2026-12-20"})
 
 
+class DemoLink(unittest.TestCase):  # PRO-2112-I: alleen exacte linkcodes voor pro-demo
+    def test_linkcode(self):
+        def rij(**kw):
+            return b.verkoop_rij(dict(VOORBEELD, **kw))["utm_content"]
+        self.assertEqual(rij(utm_source="pro-demo", utm_content="demo-personal"), "demo-personal")
+        self.assertEqual(rij(utm_source="pro-demo", utm_content="demo-studio"), "demo-studio")
+        for fout in ("onbekend", "demo-studio ", "Demo-Studio", "demo-studio extra tekst", ["demo-studio"], None, 5):
+            self.assertEqual(rij(utm_source="pro-demo", utm_content=fout), "", fout)
+        self.assertEqual(b.verkoop_rij(dict(VOORBEELD, utm_source="pro-demo"))["utm_content"], "")  # ontbreekt
+        self.assertEqual(rij(utm_source="yt", utm_content="demo-studio"), "")  # andere bron
+        self.assertEqual(rij(utm_source=["pro-demo"], utm_content="demo-studio"), "")  # bron als lijst
+
+
 if __name__ == "__main__":
     unittest.main()

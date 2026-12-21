@@ -41,10 +41,15 @@ def proef(root, pro):
     for order, verwacht in gevallen:
         if licentie(order, pro["id"], opties) != verwacht:
             raise ValueError("Onjuiste licentie bij fictieve order")
-    rijen = [export(order) for order, _ in gevallen[:3]]
-    if not rijen[0] == rijen[1] == rijen[2]:
-        raise ValueError("Export gewijzigd, controleer het onderscheid opnieuw")
-    print("Drie varianten leveren dezelfde exportrij op. Vóór export", len(gevallen), "gevallen goed.")
+    # PRO-2112-I: de export draagt nu zelf de licentie; die moet voor elk geval gelijk zijn aan licentie() hierboven,
+    # en de drie varianten mogen alleen in licentie verschillen
+    for order, verwacht in gevallen:
+        if (export(order).get("licentie") or "onbekend") != verwacht:
+            raise ValueError("Export geeft een andere licentie dan de toets")
+    rest = [{k: v for k, v in export(order).items() if k != "licentie"} for order, _ in gevallen[:3]]
+    if not rest[0] == rest[1] == rest[2]:
+        raise ValueError("Export gewijzigd buiten licentie, controleer het onderscheid opnieuw")
+    print("Export geeft voor alle", len(gevallen), "gevallen dezelfde licentie als de toets; varianten verschillen alleen daarin.")
     print("Geen verkooptelling. Exacte veldwaarden van echte orders blijven onbevestigd.")
 
 

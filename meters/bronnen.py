@@ -220,6 +220,9 @@ def gumroad_dagen(rijen, noten):
             if bedrag > 0:
                 t = tel.setdefault(b, [0, 0.0])
                 t[0], t[1] = t[0] + 1, t[1] + bedrag
+                if r.get("licentie"):  # PRO-2112-I: verkochte Pro-licentie als eigen maat onder dezelfde bron
+                    k = (d, b, f"verkopen Gumroad licentie {r['licentie']}")
+                    rijen[k] = ((rijen.get(k) or (0,))[0] + 1, f"GEZIEN, {bron}, betaald, niet terugbetaald, variants")
         for b, (n, som) in tel.items():
             rijen[(d, b, "verkopen Gumroad")] = (n, f"GEZIEN, {bron}, betaald, niet terugbetaald")
             rijen[(d, b, "omzet Gumroad USD")] = (round(som, 2), f"GEZIEN, {bron}, bruto")

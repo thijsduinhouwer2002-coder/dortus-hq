@@ -282,6 +282,31 @@ def bron_van(referrer):
     return _schoon(r, 40) or "onbekend"
 
 
+# Meter 21 dec (PRO-2112-I): verkochte licentie van Click Joints Pro uit variants (Gumroad /v2/sales).
+# Alleen de bekende labels van dit product, precies één optie; anders "onbekend". Ander product: leeg.
+PRO_ID = "qm6vZsBEN98nVHwyknacUw=="
+PRO_LICENTIES = {"Personal": "personal", "Studio (commercial licence, up to 5 people)": "studio", "Supporter": "supporter"}
+# Welke link (utm_content): alleen deze exacte codes per bron, al het andere leeg (geen vrije tekst, geen lijst).
+LINKCODES = {"pro-demo": ("demo-personal", "demo-studio")}
+
+
+def licentie_van(s):
+    if s.get("product_id") != PRO_ID:
+        return ""
+    v = s.get("variants")
+    if not isinstance(v, dict) or len(v) != 1:
+        return "onbekend"
+    naam, = v.values()
+    return PRO_LICENTIES.get(naam, "onbekend") if isinstance(naam, str) else "onbekend"
+
+
+def link_van(s):
+    bron, code = s.get("utm_source"), s.get("utm_content")
+    if not isinstance(bron, str) or not isinstance(code, str):
+        return ""
+    return code if code in LINKCODES.get(bron, ()) else ""
+
+
 def verkoop_rij(s):
     """Eén verkoop uit /v2/sales naar een rij zonder persoonsgegevens."""
     code = s.get("offer_code") if isinstance(s.get("offer_code"), dict) else {}
@@ -300,6 +325,8 @@ def verkoop_rij(s):
         "utm_source": _schoon(s.get("utm_source")),
         "utm_medium": _schoon(s.get("utm_medium")),
         "utm_campaign": _schoon(s.get("utm_campaign")),
+        "utm_content": link_van(s),  # welke link, alleen bekende codes; in onze data nog nooit gezien
+        "licentie": licentie_van(s),  # welke licentie verkocht is, los van de link
         "kortingscode": naam,
         "affiliate": "ja" if s.get("affiliate") else "nee",
         "terug": "ja" if (s.get("refunded") or s.get("chargedback") or s.get("partially_refunded")) else "nee",
@@ -307,7 +334,7 @@ def verkoop_rij(s):
 
 
 VERKOOP_KOLOMMEN = ["datum", "product", "bedrag", "munt", "bron", "utm_source", "utm_medium",
-                    "utm_campaign", "kortingscode", "affiliate", "terug"]
+                    "utm_campaign", "utm_content", "licentie", "kortingscode", "affiliate", "terug"]
 
 
 def gumroad_verkopen(noten, max_paginas=30):
