@@ -235,3 +235,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 00:34 NL check-in 00:27 KLAAR (checkin-0027.md). Knie en Schaal GEPLAND; community 13:00 klaar; 3dnchu-tip bij V1.
 - 00:38 NL V1 3dnchu-tip GESTOPT, niet versturen: 3D人 kreeg op 10 dec 19:15 al een bericht via hetzelfde formulier (geplaatst.md regel 485); geen antwoord en geen artikel gevonden. Geen plaktekst gemaakt.
 - 00:41 NL hoofdchat: gemiste BOOTH-verkoop 19 dec gevonden; verkopen totaal 12 (Gumroad 7, Superhive 4, BOOTH 1). meters/stand.md toont nog 9. Updatecheck leest nu ook u/4.
+- 00:45 NL V4 BOOTH in de meter KLAAR, keurder akkoord (meting-booth.patch, -proef.py, -keuring.md): stand.md komt op 12 betaald, $171.78 en 3000 yen apart. Niet toegepast. De eerste stand toont +3 tegen 21 dec: dat zijn later ingevoerde verkopen, geen drie nieuwe van vandaag.
+- 00:46 NL meter telt nu BOOTH mee (meting-booth.patch toegepast, 14/14 en bestaande tests OK): 12 betaald, $171.78 plus 3000 yen. De '+3' van vanochtend is inhaalwerk, geen dagverkoop.

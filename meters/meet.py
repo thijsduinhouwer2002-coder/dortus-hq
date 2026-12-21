@@ -66,6 +66,7 @@ ZOEK_BLENDER = ["ball joint", "3d print", "joints", "split"]
 KOP = [
     ("Betaalde verkopen, alle winkels", "verkoop|totaal|betaald"),
     ("Omzet bruto USD, alle winkels", "verkoop|totaal|omzet"),
+    ("Omzet BOOTH in yen (niet in de dollars hierboven)", "verkoop|totaal|yen"),
     ("Betaalde producten gratis weggegeven (codes, Gumroad)", "verkoop|Gumroad|gratis"),
     ("Blender gratis downloads", "downloads|Blender|Click Joints (gratis)"),
     ("Printables downloads, alle modellen", "downloads|Printables|totaal"),
@@ -223,17 +224,36 @@ def verkoop():
                  f"${sum(lijst):.2f} opbrengst; handmatig uit verkoopmeldingen (organisatie/meten/verkopen-superhive.csv)")
     else:
         onbekend("verkoop", "verkoop|Superhive|Click Joints Pro", "Superhive betaald", "geen API en geen verkopen-superhive.csv", sh_bron)
+    # BOOTH: geen API; verkopen-booth.csv wordt met de hand bijgehouden, bedrag in yen (nooit bij de dollars)
+    pad = os.path.join(REPO, "organisatie", "meten", "verkopen-booth.csv")
+    booth = None
+    if os.path.exists(pad):
+        with open(pad, encoding="utf-8") as f:
+            booth = [(product_van(r["product"]), int(r["bedrag_jpy"] or 0)) for r in csv.DictReader(f)]
+    tot_yen = 0
     for p in ["Click Joints Pro", "Click Cuts"]:
         onbekend("verkoop", f"verkoop|itch.io|{p}", f"{p}, itch.io betaald",
                  "itch.io toont verkopen alleen ingelogd; geen ITCH_API_KEY als secret", ITCH[p])
-        onbekend("verkoop", f"verkoop|BOOTH|{p}", f"{p}, BOOTH betaald",
-                 "BOOTH heeft geen verkoop-API; alleen het hartjestal is openbaar (zie reviews)",
-                 f"https://dortus.booth.pm/items/{BOOTH[p]}")
+        if booth is None:
+            onbekend("verkoop", f"verkoop|BOOTH|{p}", f"{p}, BOOTH betaald",
+                     "BOOTH heeft geen verkoop-API; alleen het hartjestal is openbaar (zie reviews)",
+                     f"https://dortus.booth.pm/items/{BOOTH[p]}")
+            continue
+        yens = [yen for naam, yen in booth if naam == p]
+        tot_n += len(yens)
+        tot_yen += sum(yens)
+        meet("verkoop", f"verkoop|BOOTH|{p}", f"{p}, BOOTH betaald (totaal ooit)", len(yens), "GEZIEN",
+             f"https://dortus.booth.pm/items/{BOOTH[p]}",
+             f"{sum(yens)} yen; met de hand bijgehouden (organisatie/meten/verkopen-booth.csv)")
     if rijen is not None:
-        meet("verkoop", "verkoop|totaal|betaald", "Betaald totaal ooit (Gumroad + Superhive)", tot_n, "GEZIEN",
-             "som van de regels hierboven", "itch.io en BOOTH niet meegeteld (onbekend)")
+        meet("verkoop", "verkoop|totaal|betaald", f"Betaald totaal ooit (Gumroad + Superhive{'' if booth is None else ' + BOOTH'})",
+             tot_n, "GEZIEN", "som van de regels hierboven",
+             "itch.io en BOOTH niet meegeteld (onbekend)" if booth is None else "itch.io niet meegeteld (onbekend)")
         meet("verkoop", "verkoop|totaal|omzet", "Omzet bruto USD totaal ooit (Gumroad + Superhive)",
              round(tot_cent / 100, 2), "GEZIEN", "som van de regels hierboven", "")
+    if booth is not None:
+        meet("verkoop", "verkoop|totaal|yen", "Omzet BOOTH in yen totaal ooit", tot_yen, "GEZIEN",
+             "som van de regels hierboven", "niet omgerekend en niet in de omzet in USD")
 
 
 # ------------------------------------------------------------------ 2. zoekplek
