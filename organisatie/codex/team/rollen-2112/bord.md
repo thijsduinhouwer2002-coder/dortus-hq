@@ -120,3 +120,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Downloadlink oude strip tijdelijk weg, zin 'wordt bijgewerkt', alle verwijzingen en de foto-code-belofte | rol 6 | gestart |
 | Nieuwe strip: eerst uitzoeken of CI het kan, anders blokkade registreren; geen lokale Blender onder de RAM-grens; publiceren pas na bestandscontrole, niet 'printgetest' noemen | rol 4 | gestart |
 | Elk proefbestand koppelen aan bronversie en bekende testuitkomst | alle rollen | staand |
+| 21 dec 16:41 | hoofdchat | Vanavond via Chrome ook nakijken: Gumroad-workflows (13 dec als concept opgeslagen, geplaatst.md r684) en mailreeksen (plaatsrij 2026-12-12) op de belofte 'gratis Pro-code voor een stripfoto'; al gedane toezeggingen nakomen (Codex ef7eae9459). |
