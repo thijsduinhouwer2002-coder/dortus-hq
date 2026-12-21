@@ -103,3 +103,10 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 14:40 | 6 Site | r139 en AI-gids LIVE (7472252). Engelse site nu zonder 'whole figure' en meldbelofte (buiten /yt en /press van een ander, en vertalingen gepauzeerd). Rol 6 pauzeert. |
 | 21 dec 15:11 | 1 Verkoper | H ronde 15:10: 0 kansrijke vragen; MakerForums volledig (300 draden, laser/CNC), MakerLab en 5 fora alleen printerhulp. |
 | 21 dec 15:14 | 5 Meter | PRO-2112-L gekeurd AKKOORD; toepassen na vrijgave Codex. |
+
+## Besluiten UUR-1625
+| Besluit | Eigenaar | Status |
+|---|---|---|
+| Eén uitvoerbare publicatievolgorde voor vanavond, per stuk bestemming, plaatser, blokkade, nacontrole; PRO-2112-L erbij | rol 5 | gestart |
+| Op dortus.com alleen aantoonbare defecten in de kooproute herstellen; meetvensters laten lopen | rol 2 | controle gestart |
+| Geen extra forumwerk; geen agents erbij; rollen zonder uitvoerbare taak pauzeren | hoofdchat | staand |
