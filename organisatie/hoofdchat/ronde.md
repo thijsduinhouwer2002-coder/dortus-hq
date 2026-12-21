@@ -8,6 +8,13 @@ Doe de stappen op volgorde, kort, zonder te vragen wat je zelf mag. Harde regels
 - `git pull -q --rebase --autostash origin main`; tijd = `date -u -d '+1 hour' +%H:%M`.
 - Vrij geheugen: PowerShell `Get-CimInstance Win32_OperatingSystem` (FreePhysicalMemory). Onder 1,5 GB: geen nieuwe Blender of agent starten.
 
+### TEAM-DORTUS eerst uitvoeren na de geheugencontrole
+Alleen de interactieve hoofdchat verdeelt het werk. Lees [de actieve werklijst](../codex/aan-claude.md) en voer in de repomap `python3 organisatie/codex/samenwerking/nieuw.py --werklijst` uit. Vergelijk bij een mislukte pull eerst met origin/main. De HP-controleronde blijft bij ophalen en controle.
+
+Controleer nu de lopende agents via ListAgents of de beschikbare sessieweergave. Behoud bestaand werk. Start voor TIEN-2112 de ontbrekende vrije rollen direct parallel binnen het abonnement, bij capaciteitsgrens in golven met verkoop eerst. Doe dit vóór het overige rondewerk. Volg de specifieke stops. Geen dubbele starts, extra tegoed, nieuwe wekkers of extra verzender.
+
+Meld de gelezen revisie en ontvangst volgens [de overdracht](../codex/samenwerking/LEESMIJ.md#overdracht-tien-2112). Leg per rol de echte start en eerste handeling of de precieze blokkade vast op het [rollenbord](../codex/team/rollen-2112/bord.md). Tel afgerond werk apart van nu actieve agents. Geen andere takenlijst voor TEAM-DORTUS.
+
 ## 2. Verkopen ZELF lezen (elke ronde, les 12 dec Everret)
 Nooit "geen verkoop" zeggen op basis van de meter of de mailbox alleen. Lees in Chrome:
 - gumroad.com/customers: per regel datum EN bedrag (niet alleen naam).
@@ -29,7 +36,7 @@ Nieuwe antwoorden van kopers en makers: beantwoorden met gekeurde tekst, of klaa
 - Nieuwe Pro-versie pas uitbrengen als CI groen is op 4.2, 5.2 en 5.3 EN ik de STL-delen zelf bekeken heb (render of contactblad).
 - Winkelversie controleren met curl (`grep -o "1\.2\.[0-9]*"` op de Pro-pagina's).
 
-## 6. Agents
+## 6. Agents buiten TEAM-DORTUS
 Lees de laatste regels van berichten/hoofdchat.md en ListAgents. Wie klaar is, krijgt meteen de volgende stap uit het masterplan, in deze volgorde:
 1. winkels en site: droom eerst;
 2. gratis versie;
@@ -37,7 +44,7 @@ Lees de laatste regels van berichten/hoofdchat.md en ListAgents. Wie klaar is, k
 4. pas dan v1.3.
 Steekproef: bekijk zelf minstens één ding dat een klant ziet (screenshot of contactblad naast een echt voorbeeld). Keurcijfers niet blind vertrouwen.
 
-## 7. Niets te doen?
+## 7. Niets te doen buiten TEAM-DORTUS?
 Verzin één experiment dat de verkoopmeter beweegt, met één meting (eigen utm_source), en zet een agent erop.
 Twee rondes achter elkaar alleen "niets nieuws" mag niet: dan start je in deze ronde een agent op de zwakste meter (meestal: mails per dag onder 15, dan nieuwe makers zoeken en laten keuren). Elke opdracht van Thijs zet je meteen als regel in HANDOFF.md, anders raakt hij kwijt (13 dec: GitHub-tools).
 
