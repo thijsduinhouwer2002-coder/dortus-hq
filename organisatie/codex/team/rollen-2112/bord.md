@@ -217,3 +217,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 23:19 NL POSE-2112-kleur: Daan 7/8/7, geen moet-punten, beter dan live op beide winkels, maar lat 8 niet gehaald. Een render met haarkleur (factor 0,098/0,141/0,220), bovenbeen in huidkleur en meer licht op de mouwen gevraagd aan Codex; daarna blinde test en Daan.
 - 23:26 NL POSE-2112-kleur blinde test GESLAAGD, beide formaten 2 keer plek 1. Wacht op een render van Codex (haar, bovenbeen, mouwen) voor de lat van 8; verzoek via bridge verstuurd, Chrome hing.
 - 23:29 NL Shorts schaal, knie en arm (713302aea9) ontvangen en in keuring; GIF Beweging ontvangen, wacht op juiste haarkleur.
+- 23:34 NL check-in Codex KLAAR via CLI (checkin-2332.md): cover wacht op render, geen plaatsing onder 8; Shorts na akkoord wo, do, za.
