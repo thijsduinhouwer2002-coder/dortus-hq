@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261221T213816",
+   "namespace": "dortus",
+   "value": "Printables geeft 403 op de webpagina, maar api.printables.com/graphql geeft downloads en makes zonder inlog; Gumroad-JSON-LD geeft reviewCount maar geen datums",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797889096212,
+   "updatedAt": 1797889096212
+  }
+ ]
+}
