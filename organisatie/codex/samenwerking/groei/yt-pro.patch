@@ -1,14 +1,25 @@
 --- a/yt/index.html
 +++ b/yt/index.html
-@@ -10 +10 @@
+@@ -9,3 +9,3 @@
+   <title>Click Joints Pro for Blender: rig to printable figure</title>
 -  <meta name="description" content="Click Joints Pro for Blender turns a rigged figure into printable parts, with a hinge and end stop at every elbow and knee. One-time license. Free version on Blender Extensions." />
 +  <meta name="description" content="Use Click Joints Pro in Blender to add joints to a rigged figure for 3D printing. Check which joints were placed before exporting the parts." />
-@@ -39 +39 @@
+   <meta name="theme-color" content="#13213a" />
+@@ -38,5 +38,5 @@
+         <p class="eyebrow enter enter-1">Click Joints Pro &middot; Blender add-on for 3D printing</p>
 -        <h1 class="enter enter-1">Rig to printable figure: elbows and knees stop where your rig stops.</h1>
 +        <h1 class="enter enter-1">Add moving joints to your rigged figure in Blender.</h1>
-@@ -41 +41 @@
+         <p class="lede enter enter-2">
 -          Pick your rigged figure, press one button, and Click Joints Pro cuts it into printable parts with a joint at every shoulder, elbow, hip, knee and neck. Elbows and knees get a hinge with an end stop; shoulders, hips and neck get a ball joint. Next to each joint you see how far it bends, in degrees, before you print.
-+          Select a figure with a supported rig. In one click, Click Joints Pro tries to place up to nine joints. Some may be skipped. Check the neck and both shoulders, elbows, hips and knees in Blender before you export the parts for printing.
-@@ -61 +61 @@
++          Select a figure with a supported rig. In one click, Click Joints Pro tries to place up to nine joints. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.
+         </p>
+@@ -60,3 +60,3 @@
+           <ul>
 -            <li><strong>Figure from rig.</strong> One button reads your armature: hinges with an end stop at elbows and knees, ball joints at shoulders, hips and neck.</li>
 +            <li><strong>Figure from rig.</strong> Pro looks for elbows and knees to place hinges with end stops. It tries to place ball joints at the shoulders, hips and neck. If a hip ball joint cannot move freely, Pro may use a hinge instead.</li>
+             <li><strong>The end stop comes from your rig.</strong> A Limit Rotation constraint sets the angle (30&deg; to 150&deg;). No limit gives a preset per body part.</li>
+@@ -68,3 +68,3 @@
+           </ul>
+-          <p>Measured in Blender. Print the Fit test strip first to find the right clearance for your printer. Works best on figures with separate arms and legs. We test figures at about 30 cm and have not tested smaller ones yet. Personal license $19 once, all Pro 1.x updates included.</p>
++          <p>Measured in Blender. Before printing the whole figure, print one joint from your model and check how it fits. Works best on figures with separate arms and legs. We test figures at about 30 cm and have not tested smaller ones yet. Personal license $19 once, all Pro 1.x updates included.</p>
+         </div>
