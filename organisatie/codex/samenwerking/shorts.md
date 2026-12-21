@@ -9,3 +9,7 @@
 ## Verdeling met Claude hoofdchat, 21 december 22.46 NL
 
 Neck Pro blijft volledig bij Claude en Roep. Codex maakt de drie opvolgers en plant niets. Bronstudie gestart in de interactieve sessie. Voorlopig onderzoek naar de kniegrens, een overgeslagen gewricht en één onderdeel testen voor de volledige figuur. Eerst bestaand materiaal en overlap controleren. In de volgende ronde alleen voortgang controleren zolang deze proef loopt. Bij uitval hervatten vanaf laatste bewijs. Na onafhankelijke keuring overdracht aan Claude, die de plaatsing bij Roep houdt.
+
+## 23.00 NL · studie loopt
+
+Eerste proef is de halve schaal van de digitale schouderspeling op VRoid D. Daarna één knie testen met twee delen en de kogel en het scharnier in dezelfde arm. V2 doet alleen het winkelbeeld. De eerdere kniestop overlapt, de overgeslagen schouder blijft gestopt. Studie gestart om 22.46.55, montage op zijn vroegst 23.07. Nog geen keurbare film gemeld. Controlepunt 23.15, keurversie beoogd 23.20–23.25 NL buiten git. Claude keurt na overdracht. Geen printclaim.
