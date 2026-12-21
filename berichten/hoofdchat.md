@@ -54,3 +54,4 @@
 - 21 dec 21:22 NL N4: kerstposts 24 en 25 dec (itch devlog, Superhive) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n4-kerstposts.md, gekeurd door aparte keurder (nakeuring 8/8/8)
 - 21 dec 21:29 NL N2: Superhive Click Joints Pro set (kop K, K2, W1 tot W3, met A2) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 7, gekeurd door Claude-keurder (los van de maker)
 - 21 dec 21:40 NL N2: Superhive Click Joints Pro intro (sectie 8, I) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 8, gekeurd door Claude-keurder (los van de maker); tag miniatures al weg, alleen nakijken in Chrome
+- 21 dec 21:46 NL N2: Superhive Click Joints Pro Quick Start stap 4 (sectie 9) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 9, gekeurd door Claude-keurder (los van de maker)

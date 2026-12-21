@@ -183,3 +183,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 21:39 NL N5 beelden: Gumroad Free cover en perskit free-vs-pro met A1-tekst klaar (n5-proef/beelden/), keuring: pers akkoord, cover na blinde test (set klaar)
 - 21:40 NL N2 sectie 8 KLAAR: intro Superhive Pro (A1-vorm, 'Results vary by model.') gekeurd AKKOORD; tag miniatures staat er al niet (geplaatst r83, curl 16 dec), alleen even kijken in Chrome
 | 21 dec 21:40 | 3 Bereik | itch-devlog-xmas in meters/bronnen.py (2 regels, 7 toetsen exit 0, keuring AKKOORD bronnen-devlog-xmas-keuring.md); sectie Volgende Short in v3-v4-2112.md: snelste resultaat tiktok-rig-hook-d3 (delen 0 s, pose 3 s) |
+- 21:43 NL N3 claimzinnen: gestart (A1/A2 verboden zinnen, --zinnen)
+- 21:46 NL N2 sectie 9 KLAAR: Quick Start stap 4 Superhive ('joints from your rig in one click', heupen eruit, results vary by model) gekeurd AKKOORD; plaatsen hoofdchat
