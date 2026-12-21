@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-klant-20261221T210820",
+   "namespace": "dortus",
+   "value": "Kortingsmail: noem alleen Pro Personal zolang de Studio-korting niet gezien is (claimlijst E3); de groep gratis-zonder-Pro met mailadres is bijna leeg, want gratis downloads laten geen adres achter",
+   "tags": [
+    "klant"
+   ],
+   "createdAt": 1797887300807,
+   "updatedAt": 1797887300807
+  }
+ ]
+}

@@ -7,6 +7,7 @@ Raakt geen productcode aan: leest alleen de bron (bl_label) en git-data.
   python organisatie/controle/claimscan.py --map <map>        # scan <map>/<id>.txt (opgehaalde pagina's)
   python organisatie/controle/claimscan.py --pakket           # alleen de pakketlijst tonen
   python organisatie/controle/claimscan.py --map <map> --zinnen   # ook de verboden zinnen uit claimzinnen.json (A1, A2)
+  python organisatie/controle/claimscan.py --map <map> --alle --alleen-zinnen   # elke .txt in de map, alleen verboden zinnen
 
 Exit 0: geen alarm. Exit 1: alarm. Exit 2: niet alles gelezen (pagina ontbreekt, minder dan MIN_ZINNEN zinnen,
 bron niet gevonden, of een fout). Exit 3: alarm en niet alles gelezen.
@@ -155,6 +156,8 @@ def main():
     ap.add_argument("--lijst", action="store_true")
     ap.add_argument("--pakket", action="store_true")
     ap.add_argument("--zinnen", action="store_true", help="ook de verboden zinnen uit claimzinnen.json toetsen")
+    ap.add_argument("--alle", action="store_true", help="scan elk <map>/*.txt, niet alleen de pagina's uit claimwoorden.json")
+    ap.add_argument("--alleen-zinnen", action="store_true", help="alleen de verboden zinnen, geen functiescan (zet --zinnen aan)")
     ap.add_argument("--venster", type=int, default=0, help="proef: zinnen ervoor die meetellen voor Pro (standaard 0)")
     a = ap.parse_args()
     cfg = json.loads(WOORDEN.read_text(encoding="utf-8"))
@@ -181,8 +184,12 @@ def main():
     if a.pakket or not a.map:
         return 0
     map_ = Path(a.map)
+    if a.alleen_zinnen:
+        a.zinnen = True
+    paginas = ([{"id": f.stem, "product": "gratis"} for f in sorted(map_.glob("*.txt"))] if a.alle
+               else cfg["paginas"])
     totaal, ontbreekt = 0, []
-    for p in cfg["paginas"]:
+    for p in paginas:
         f = map_ / f"{p['id']}.txt"
         if not f.is_file() or f.stat().st_size == 0:
             ontbreekt.append(p["id"])
@@ -192,7 +199,7 @@ def main():
             print(f"\n{p['id']}: maar {len(zinnen)} zinnen, telt als niet gelezen")
             ontbreekt.append(p["id"])
             continue
-        alarmen = scan(zinnen, p["product"], cfg, pakket, versheid, a.venster)
+        alarmen = [] if a.alleen_zinnen else scan(zinnen, p["product"], cfg, pakket, versheid, a.venster)
         if a.zinnen:
             alarmen += zin_scan(zinnen, json.loads(ZINNEN.read_text(encoding="utf-8"))["regels"])
         totaal += len(alarmen)
@@ -201,7 +208,7 @@ def main():
             print(f"  ALARM {naam} [{ctx}] {reden}\n    \"{zin}\"")
     if ontbreekt:
         print(f"\nNIET OPGEHAALD: {', '.join(ontbreekt)}")
-    print(f"\nUITSLAG: {totaal} alarm op {len(cfg['paginas']) - len(ontbreekt)} pagina's")
+    print(f"\nUITSLAG: {totaal} alarm op {len(paginas) - len(ontbreekt)} pagina's")
     # 0 stil, 1 alarm, 2 niet alles gelezen, 3 alarm en niet alles gelezen
     return (1 if totaal else 0) + (2 if ontbreekt else 0)
 

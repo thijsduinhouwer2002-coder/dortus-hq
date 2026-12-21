@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T210731",
+   "namespace": "dortus",
+   "value": "A1 in vertalingen zat in 6 plekken per pagina (meta, og, JSON-LD, lead, vergelijking, lijstpunt); claimscan --zinnen vangt alleen de zichtbare zinnen, grep de ruwe HTML erbij",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797887252186,
+   "updatedAt": 1797887252186
+  }
+ ]
+}

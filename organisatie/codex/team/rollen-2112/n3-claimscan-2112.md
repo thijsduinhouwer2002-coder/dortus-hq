@@ -188,3 +188,97 @@ Open, voor een volgende versie die weer vooraf wordt vastgelegd:
 - Een paar vormen ontbreken: entire, complete, whole character, "reason for any joint", "shows you why", en de 3 JA-zinnen.
 - BOOTH als html ophalen.
 - Op itch gratis de slotzin gelijktrekken met die van Gumroad (keurder A12).
+
+## dortus.com: alle Click Joints-pagina's, `--zinnen` en nalezen met de hand (21 dec, 21:55 tot 22:15 NL)
+- Pagina's:
+  - Uit https://dortus.com/sitemap.xml (65 adressen) elke pagina met click-joints of avatar in het pad: 37 stuks.
+  - Daarbij: /, /tools/joint/, /click-bind/, /yt/ en /tt/.
+  - Overgeslagen: /click-joints/es/, want daar werkt rol-site nu aan.
+  - Totaal 42 pagina's in EN, DE, FR, PT, ID, JA, ZH-Hans, ZH-Hant en KO.
+  - Opgehaald met curl om 20:58:15 UTC, alle 42 gaven 200. De kopieën staan in de kladmap, niet in de repo.
+- Lijst ongewijzigd: `claimzinnen.json` sha256 `2a134820…dff29a`. Er is geen versie 2 gemaakt.
+- Nieuw in `claimscan.py`, alleen het inlezen, niet de lijst:
+  - `--alle` scant elke `.txt` in de map, niet alleen de pagina's uit `claimwoorden.json`.
+  - `--alleen-zinnen` slaat de functiescan over.
+  - De proef `claimzinnen_proef.py` geeft daarna dezelfde uitslag als eerst.
+- Commando: `python -I organisatie/controle/claimscan.py --map <kladmap> --alle --alleen-zinnen`, exit 1.
+- **Uitslag: 9 alarmen op 5 pagina's.** Daarvan zijn 8 echt (A1 op DE, FR, PT en ID) en 1 vals:
+  - De vals alarm staat op docs: "Joints it tries but cannot place are listed in the message after Skipped: with the reason."
+  - Door "tries" klopt die zin met de code: alleen geprobeerde gewrichten komen in Skipped.
+- **Met de hand nagelezen:**
+  - Op alle 42 pagina's elke zin met woorden voor heel, alle, elk, reden, waarom, overgeslagen en één klik, in alle 9 talen. Dat waren 240 kandidaten.
+  - Daarvan waren 54 de toegestane slotzin. De andere 186 heb ik gelezen.
+  - Resultaat: **28 echte A1- of A2-zinnen. De lijst vond er 8 van.** Eerst waren het er 27: zin 28 vond de keurder, ik had hem gemist.
+
+Tekst na tekstextractie: in de HTML kunnen er tags tussen staan, zoals `<em>` of een link. De vervangzinnen zijn voorstellen en nog niet gekeurd. Voor DE, FR, PT, ID, JA, KO en ZH is een taalkeuring nodig. Niets geplaatst.
+
+| # | Pagina | Zin nu (GEZIEN, curl 20:58 UTC) | Regel | Lijst? | Voorstel |
+|---|---|---|---|---|---|
+| 1 | /click-joints/de/ (ook in meta description, og:description en JSON-LD description, r9, r24, r46: "Gratis zum Ausprobieren; Pro baut die ganze Figur mit einem Klick.") | Pro baut die ganze Figur mit einem Klick. | A1 | ja (alleen de zichtbare zin) | Pro setzt die Gelenke aus deinem Rig mit einem Klick. Die Ergebnisse hängen vom Modell ab. |
+| 2 | /click-joints/de/ | Pro baut die ganze Figur aus dem Rig. | A1 | nee | Pro setzt die Gelenke aus dem Rig. |
+| 3 | /click-joints/de/ | Figure from rig: die ganze Figur mit einem Klick | A1 | ja | Figure from rig: Gelenke aus deinem Rig mit einem Klick |
+| 4 | /click-joints/fr/ (ook in meta, og en JSON-LD, r9, r24, r46: "Gratuit pour commencer ; Pro fait la figurine entière en un clic.") | Pro fait la figurine entière en un clic. | A1 | ja (alleen de zichtbare zin) | Pro place les articulations depuis votre squelette en un clic. Les résultats varient selon le modèle. |
+| 5 | /click-joints/fr/ | Pro fait la figurine entière à partir du squelette. | A1 | nee | Pro place les articulations à partir du squelette. |
+| 6 | /click-joints/fr/ | Figure from rig : la figurine entière en un clic | A1 | ja | Figure from rig : les articulations depuis votre squelette en un clic |
+| 7 | /click-joints/pt/ (ook in meta, og en JSON-LD, r9, r24, r46: "Grátis para começar; o Pro faz o boneco inteiro com um clique.") | O Pro faz o boneco inteiro com um clique. | A1 | ja (alleen de zichtbare zin) | O Pro coloca as articulações a partir do seu rig com um clique. Os resultados variam conforme o modelo. |
+| 8 | /click-joints/pt/ | O Pro faz o boneco inteiro a partir do rig. | A1 | nee | O Pro coloca as articulações a partir do rig. |
+| 9 | /click-joints/pt/ | Figure from rig: o boneco inteiro com um clique | A1 | ja | Figure from rig: articulações do seu rig com um clique |
+| 10 | /click-joints/id/ (ook in meta, og en JSON-LD, r9, r24, r46: "Gratis untuk mulai; Pro membuat figure utuh dengan satu klik.") | Pro membuat figure utuh dengan satu klik. | A1 | ja (alleen de zichtbare zin) | Pro memasang sendi dari rig-mu dengan satu klik. Hasilnya tergantung model. |
+| 11 | /click-joints/id/ | Pro membuat figure utuh dari rig-nya. | A1 | nee | Pro memasang sendi dari rig-nya. |
+| 12 | /click-joints/id/ | Figure from rig: figure utuh dengan satu klik | A1 | ja | Figure from rig: sendi dari rig-mu dengan satu klik |
+| 13 | /click-joints/creators/ (JA-regel) | Click Joints Proは、VRoid・Mixamo・Rigifyのリグを読み取り、ワンクリックで全身を3Dプリント用のパーツにします。 | A1 | nee | Click Joints Proは、VRoid・Mixamo・Rigifyのリグを読み取り、ワンクリックで関節を入れます。結果はモデルによって違います。 |
+| 14 | /ja/avatar/gids/vroid-figure-after-pixivfactory/ | Pro は Figure from rig のボタンひとつで、リグから全身に関節を入れます。 | A1 | nee | Pro は Figure from rig のボタンひとつで、リグから関節を入れます。結果はモデルによって違います。 |
+| 15 | /ko/avatar/ | Pro(한 번 결제, 개인용)는 스켈레톤을 읽어 캐릭터 전체를 한 번의 클릭으로 끝냅니다. | A1 | nee | Pro(한 번 결제, 개인용)는 스켈레톤을 읽어 한 번의 클릭으로 관절을 넣습니다. 결과는 모델에 따라 다릅니다. |
+| 16 | /zh-hans/avatar/ | Pro（19 美元，一次性付款，个人使用）根据骨架一键完成整个角色。 | A1 | nee | Pro（19 美元，一次性付款，个人使用）根据骨架一键放置关节。结果因模型而异。 |
+| 17 | /zh-hans/avatar/ (ook in de FAQ-JSON-LD, r45) | Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，… | A1 | nee | …用 Figure from rig 根据骨架一次放置主要关节，… (rest van de zin blijft) |
+| 18 | /zh-hant/avatar/ (ook in de FAQ-JSON-LD, r45) | Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放好全身關節，… | A1 | nee | …用 Figure from rig 依照骨架一次放置主要關節，… (rest blijft) |
+| 19 | /click-joints/gids/ (linktekst naar de gids) | Articulated figure in Blender: every joint from your rig | A1 (grens A3) | nee | Articulated figure in Blender: the joints from your rig (de kop van de gids zelf zegt dit al niet meer; dit volgt `claims-scan.md` B) |
+| 20 | /avatar/gids/mmd-model-3d-print/ | If a bone is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand. | A2 | nee | If a bone is not recognised, Pro may skip that joint without a warning, so check every joint; you can try it by hand: put the 3D cursor on the knee or elbow and click a preset. |
+| 21 | /avatar/gids/vrchat-avatar-3d-print/ | If a bone name is not recognised, that joint is skipped and the list says so; then you put the 3D cursor … by hand. | A2 | nee | als 20, met "bone name" |
+| 22 | /avatar/gids/vrm-to-stl/ | idem als 21 | A2 | nee | als 21 |
+| 23 | /avatar/gids/vtuber-model-3d-print/ | idem als 21 | A2 | nee | als 21 |
+| 24 | /click-joints/gids/ai-3d-model-poseable/ | If Pro does not recognise a bone name, that joint is skipped and the list says so. | A2 | nee | If Pro does not recognise a bone name, that joint may be skipped without a warning, so check every joint before you print. |
+| 25 | /ko/avatar/ | 목록에서 관절마다 몇 도까지 굽혀지는지, 건너뛴 관절은 그 이유를 볼 수 있습니다. | A2 | nee | 목록에서 관절마다 몇 도까지 굽혀지는지 볼 수 있습니다. 일부 관절은 경고 없이 건너뛸 수 있으니 프린트 전에 모든 관절을 확인하세요. |
+| 26 | /zh-hans/avatar/ | 列表会显示每个关节能弯多少度，以及跳过某个关节的原因。 | A2 | nee | 列表会显示每个关节能弯多少度。有些关节可能被跳过而没有提示，打印前请检查每个关节。 |
+| 27 | /zh-hant/avatar/ | 清單會顯示每個關節能彎幾度，以及略過某個關節的原因。 | A2 | nee | 清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。 |
+
+| 28 | /click-joints/gids/ (r73) | Click Joints Pro does your whole rigged character in one click: see Pro. | A1 | nee | Click Joints Pro places the joints from your rigged character in one click: see Pro. |
+
+Meta, og en JSON-LD: de scanner leest geen `<head>` en ook geen attributen. Daarom ving hij bij 1, 4, 7, 10, 17 en 18 alleen de zichtbare zin. Wie vervangt, moet elke plek meenemen, anders blijft A1 in het Google-fragment staan. Dat is de grens van claimlijst A1: "ook de FAQ en JSON-LD".
+
+Het zwaarst weegt A2 op 20 tot 24. "that joint is skipped and the list says so" zegt precies het omgekeerde van wat de code doet. Een bot dat niet herkend wordt, komt nooit in de lijst (claimlijst A2, `rig.py` r1072, Cat Pilot). Op dezelfde pagina's staat ook de juiste slotzin "even if you see no warning". De pagina spreekt zichzelf dus tegen.
+
+Bewust laten staan, met de reden:
+- "Joints it tries but cannot place are listed … with the reason" (docs): klopt door "tries".
+- "Why were the hips skipped? Pro lists the reason" en "Hips are then skipped with a reason": geprobeerde heupen krijgen wel een reden.
+- "On a smaller figure the elbows may be skipped; the list says so": geprobeerde ellebogen, idem.
+- "Pro places the main joints at once" en 「主な関節をまとめて入れ」: toegestaan in de docs-lijn.
+- "VRoid sample avatar: 9 of 9 joints" en 「9か所すべての関節が入り」: een meetuitslag bij één voorbeeld (A3 toegestaan).
+- "the panel tells you why" en "the message tells you": de wandcontrole en de voxelmaat, niet overslaan.
+- 「すべての関節が自動で入るとは限りません」: een beperking, geen belofte.
+
+Wat de lijst mist, als input voor een versie 2 (nog niet gemaakt, eerst vastleggen):
+- A1:
+  - "aus dem Rig", "à partir du squelette", "a partir do rig", "dari rig-nya": de vorm "whole figure from its rig" in vertaling.
+  - JA 「全身」 vóór of na 「ワンクリック」, en 「全身に関節」.
+  - KO 「캐릭터 전체」.
+  - ZH 「整个角色」 en 「全身关节」/「全身關節」.
+  - "every joint from your rig" en "whole rigged character" (zin 28).
+- A2:
+  - "is skipped and the list says so" bij een bot dat niet herkend wordt.
+  - KO 「건너뛴 관절은 그 이유」.
+  - ZH 「跳过某个关节的原因」/「略過某個關節的原因」.
+  - "a reason for any joint it skipped" (itch Pro, eerder).
+- De vals alarm van "tries but cannot place" vraagt een toegestaan patroon met "tries".
+
+Keuring van deze tabel: `n3-dortus-a1a2-keuring.md` (aparte keurder, één keuring). Uitslag: **Akkoord: nee**, met 2 moet-punten. Allebei verwerkt, zonder nakeuring:
+- Zin 28 is toegevoegd.
+- Bij 1, 4, 7, 10, 17 en 18 staan nu de extra plekken in meta en JSON-LD.
+
+Kan-punten die open blijven:
+- Grensgevallen voorleggen aan wie de claimlijst beheert:
+  - home "every joint gets a type and a bend range"
+  - docs "places a joint on each main bone"
+  - KO en ZH met 放好
+- Bij 20 tot 23 mag ook "Pro skips that joint without a warning". Dat is wat de code doet.
+- `--alle` zonder `--alleen-zinnen` leest elke pagina als gratis. Gebruik ze daarom samen.

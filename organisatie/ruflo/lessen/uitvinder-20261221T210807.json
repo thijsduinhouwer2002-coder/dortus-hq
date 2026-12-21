@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-uitvinder-20261221T210807",
+   "namespace": "dortus",
+   "value": "Op de site vond de vaste lijst 8 van 28 A1/A2-zinnen; vertalingen en meta/JSON-LD zijn de blinde vlekken; handmatig nalezen per taal blijft de echte controle",
+   "tags": [
+    "uitvinder"
+   ],
+   "createdAt": 1797887287530,
+   "updatedAt": 1797887287530
+  }
+ ]
+}
