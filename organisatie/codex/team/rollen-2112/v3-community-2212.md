@@ -6,16 +6,16 @@ Niets geplaatst, verstuurd of aangepast buiten deze map. Bronnen gelezen met cur
 
 ### Plakken
 
-Beeld: `organisatie/codex/team/rollen-2112/v3-community-2212/vierkant.jpg` (1080 x 1080). Rechte uitsnede van de gekeurde `pose-2112-kleur/Gumroad-r2.jpg`, niets bijgetekend, "Render" staat erop. YouTube toont beelden in de feed vierkant (DERDEN, bron 2); van de liggende cover zou de kop deels buiten beeld kunnen vallen.
+Beeld: `organisatie/codex/team/rollen-2112/v3-community-2212/vierkant-labels.jpg` (1080 x 1080). Uitsnede van `pose-2112-kleur/Gumroad-r2.jpg` met vier labels (Neck, Shoulder, Elbow, Knee), "Render" staat erop. YouTube toont beelden in de feed vierkant (DERDEN, bron 2); van de liggende cover zou de kop deels buiten beeld kunnen vallen.
 
 ```
 Which joint would you test first on a 3D printed figure?
 
-Neck, shoulder, elbow or knee?
+Neck, shoulder, elbow or knee? Tell us in a comment.
 
-Tell us in a comment, and which character you would use.
+And which character would you turn into a figure?
 
-Christmas sale: Click Joints Pro for Blender is 30% off through Dec 26. Open "Print your avatar" in the links on our channel page.
+Click Joints Pro for Blender is 30% off through Dec 26: "Print your avatar" in our channel links.
 ```
 
 ### Stappen voor de hoofdchat (Chrome)
@@ -27,14 +27,13 @@ Christmas sale: Click Joints Pro for Blender is 30% off through Dec 26. Open "Pr
 4. Openbare link van het bericht op bord.md. Na 24 uur: vertoningen, reacties, Gumroad-bezoeken met deze bron, betaalde orders.
 
 ### Wat klopt over links
-De officiële hulp spreekt zichzelf tegen:
-- "Sharing links with your audiences" zet Posts in de kolom **niet klikbaar**, met een sterretje over advanced features (bron 1).
-- "Access to YouTube tools and features" geeft kanalen met **advanced features** wel "clickable links to your long-form video description and posts" (bron 3).
+- Standaard zijn links in berichten **niet klikbaar**. Bron 1 zet Posts in de kolom "Non-clickable".
+- Met **advanced features** kan het wel. Dat zegt het sterretje in bron 1, en bron 3 noemt "clickable links to your long-form video description and posts".
 
-Dus: Codex heeft gelijk volgens bron 1, maar met advanced features kan het volgens bron 3 wel. Of ons kanaal die heeft, is alleen ingelogd te zien: Studio, Settings, Channel, Feature eligibility. De tekst hierboven werkt in beide gevallen, want kanaallinks zijn altijd klikbaar (bron 1).
+Codex heeft dus gelijk voor een kanaal zonder advanced features. Of het onze die heeft, is alleen ingelogd te zien: Studio, Settings, Channel, Feature eligibility. De tekst werkt in beide gevallen, want kanaallinks staan in bron 1 als klikbaar.
 
 ### Mag ons kanaal dit, en kan Metricool het?
-- Ja. De Posts tab staat open voor elk kanaal, ook zonder telefoonverificatie (bron 3). Geen ondergrens voor abonnees genoemd. Niet voor "Made for Kids" en niet zichtbaar in Duitsland (bron 2). Ons kanaal: 15 abonnees, 47 video's, 31.566 weergaven (GEZIEN).
+- Ja. De Posts tab staat open voor elk kanaal, ook zonder telefoonverificatie (bron 3). Geen ondergrens voor abonnees genoemd. Actieve strikes kunnen de toegang beperken. Niet voor "Made for Kids" en niet zichtbaar in Duitsland (bron 2). Ons kanaal: 15 abonnees, 47 video's, 31.566 weergaven (GEZIEN).
 - Metricool: niet gevonden. YouTube noemt "including Canva, Hootsuite, Repurpose.io, Sprinklr, and Sprout Social" (bron 2), Metricool staat er niet bij en de Metricool-hulp noemt voor YouTube alleen video's en Shorts (bron 4). Dus met de hand op YouTube.
 
 ### Meting
@@ -52,15 +51,15 @@ Dus: Codex heeft gelijk volgens bron 1, maar met advanced features kan het volge
 
 | Vraag | Antwoord | Bron |
 |---|---|---|
-| Wie krijgt het? | Volgers van de winkel, of kopers van gekozen producten (hooguit 10 producten), ook wie het product cadeau kreeg. **Mensen met een hartje niet**: die keuze bestaat niet. De 29 hartjes zijn dus geen 29 ontvangers | 5, 6, 7 |
+| Wie krijgt het? | Volgers van de winkel, of kopers van gekozen producten (hooguit 10 producten), ook wie het product cadeau kreeg. **Mensen met een hartje niet**: die keuze bestaat niet. De hartjes (31 nu, GEZIEN 22 dec: 19, 3, 2, 5 en 2; `meters/stand.md` telt 29 en mist Click Bind) zijn dus geen ontvangers | 5, 6, 7 |
 | Hoe vaak? | 1 keer per maand gratis; met de betaalde app 10 keer per maand | 6 |
 | Kosten? | Gratis voor dat ene bericht. De app kost ¥550 per maand; niet nemen | 6 |
-| Wat mag er niet in? | Geen aparte regels voor dit bericht gevonden. BOOTH noemt zelf nieuwe producten en updates als gebruik. De algemene pixiv-regels verbieden reclame "behalve wat wij toestaan", massaal berichten sturen en dergelijke. Eigen product op BOOTH past daarbinnen (onze lezing); links naar buiten en korting elders laten we weg | 6, 8 |
-| Afmelden? | Volgers kunnen ontvolgen. Een afmeldknop voor kopers vonden we niet. De winkel verbergen houdt berichten **niet** tegen | 9, 10 |
+| Wat mag er niet in? | Geen aparte regels voor dit bericht gevonden. BOOTH noemt als gebruik: nieuwe producten (volgers en kopers) en updates (eerdere kopers). Een update melden aan volgers staat er niet bij, maar is ook niet verboden. De algemene pixiv-regels verbieden reclame "behalve wat wij toestaan", massaal berichten sturen en dergelijke. Eigen product op BOOTH past daarbinnen (onze lezing); links naar buiten en korting elders laten we weg | 6, 8 |
+| Afmelden? | Volgers kunnen ontvolgen; dat dit de berichten stopt, leiden wij af. Een afmeldknop voor kopers vonden we niet. De winkel verbergen houdt berichten **niet** tegen | 9, 10 |
 
 Niet te zien zonder inloggen: hoeveel volgers we hebben, en of wie een gratis product downloadt als koper telt.
 
-**Er is geen nieuwe cover op BOOTH Pro.** Het eerste beeld van 9296907 is nog het bureau met あなたのアバターを、その手に。 (GEZIEN 22 dec, zelfde beeld als in de kaart van 16 dec). De POSE-cover staat alleen op Gumroad en Superhive. "Nieuwe cover" schrijven zou dus niet kloppen. Het bericht gaat over wat wel nieuw is: versie 1.2.30 en de rokken uit 1.2.25 (staan zo op de live BOOTH-pagina).
+**Er is geen nieuwe cover op BOOTH Pro.** Het eerste beeld van 9296907 is nog het bureau met あなたのアバターを、その手に。 (GEZIEN 22 dec, zelfde beeld als in de kaart van 16 dec). De POSE-cover staat alleen op Gumroad en Superhive. "Nieuwe cover" schrijven zou dus niet kloppen. Het bericht noemt daarom alleen wat op de live BOOTH-pagina staat, met de rokken uit 1.2.25 als nieuws.
 
 ### Bericht (ontvangers: フォロワー)
 BOOTH zet zelf 【一斉送信メッセージ】 bovenaan.
@@ -68,20 +67,27 @@ BOOTH zet zelf 【一斉送信メッセージ】 bovenaan.
 ```
 Dortusのショップをフォローしていただき、ありがとうございます。
 
-VRoidなどのアバターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオン「Click Joints Pro」（¥3,000）の最新版は、Version 1.2.30です。
+自分のVRoidキャラを、ポーズを変えられるフィギュアに。
 
-・肩と首はボールジョイント、ひじとひざはストッパー付きのヒンジ
-・最近のアップデートで、スカートなどの薄い服に少し厚みを付けて、パーツに残せるようになりました
+Blenderアドオン「Click Joints Pro」（¥3,000）は、リグ付きのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作ります。
+
+最近のアップデートで、スカートなどの薄い服にも少し厚みが付き、フィギュアのパーツとして残せるようになりました。
 
 結果はモデルによって違います。警告が出ていなくても、プリントする前にすべての関節を確認してください。
 
-商品ページ：https://dortus.booth.pm/items/9296907
-無料版で先に試すこともできます：https://dortus.booth.pm/items/9296940
+▶ 商品ページ
+https://dortus.booth.pm/items/9296907?utm_source=booth-message-2212
+
+▶ 無料版（関節を1か所ずつ置いて試せます）
+https://dortus.booth.pm/items/9296940?utm_source=booth-message-2212
 
 お知らせが不要な場合は、ショップページの「フォロー中」からいつでもフォローを解除できます。
+
+今後ともよろしくお願いいたします。
+Dortus
 ```
 
-Terugvertaling: Bedankt dat je de winkel van Dortus volgt. De nieuwste versie van Click Joints Pro (¥3.000), de Blender-add-on die van avatars zoals VRoid data maakt voor een 3D-printfiguur met bewegende gewrichten, is 1.2.30. Schouders en nek: kogelgewricht; ellebogen en knieën: scharnier met stop. Sinds een recente update krijgen dunne kleren zoals rokken wat dikte en kunnen ze in de onderdelen blijven. Resultaten verschillen per model. Controleer alle gewrichten voor je print, ook zonder waarschuwing. Productpagina. Je kunt ook eerst de gratis versie proberen. Geen berichten meer nodig? Ontvolgen kan altijd via "フォロー中" op de winkelpagina.
+Terugvertaling: Bedankt dat je de winkel van Dortus volgt. Maak van je eigen VRoid-personage een figuur waarvan je de pose kunt veranderen. De Blender-add-on Click Joints Pro (¥3.000) maakt van een personage met rig de data voor een 3D-printfiguur met bewegende gewrichten. Sinds een recente update krijgen ook dunne kleren zoals rokken wat dikte en kunnen ze als onderdeel van de figuur blijven. Resultaten verschillen per model. Controleer alle gewrichten voor je print, ook zonder waarschuwing. Productpagina. Gratis versie (gewrichten één voor één plaatsen en proberen). Geen berichten meer nodig? Ontvolgen kan altijd via "フォロー中" op de winkelpagina. Beleefde vaste slotgroet. Dortus.
 
 ### Advies
 Toegestaan en gratis, maar klein. Eén keer sturen, alleen aan volgers, en alleen als het verzendscherm volgers laat zien. Niet aan kopers: die kunnen zich niet zichtbaar afmelden. Codex beslist over verzending. Komt er binnenkort een Japanse POSE-cover of een nieuwe Pro-versie, dan is dat een sterkere aanleiding voor de volgende maand. Meting: hartjes van 9296907 (nu 19, GEZIEN) en paginabezoek in het BOOTH-beheer, voor en 48 uur na.
@@ -101,3 +107,4 @@ Toegestaan en gratis, maar klein. Eén keer sturen, alleen aan volgers, en allee
 De BOOTH-hulppagina's geven curl een 403; de tekst van 5, 7, 9 en 10 is gelezen via de openbare artikel-API van dezelfde hulpsite (`/api/v2/help_center/...`).
 
 ## Keuring
+[v3-community-2212-keuring.md](v3-community-2212-keuring.md), aparte keurder, 22 dec 00:33 NL. Eerste ronde beide nee; na herziening YouTube **ja** (8/8/8) en BOOTH **ja** (8/8/8), geen open moet-punten. Daarna alleen "for Blender" toegevoegd, op advies van de keurder zonder nieuwe keuring. De BOOTH-bron `booth-message-2212` is niet te meten in bronnen.py; kijk naar hartjes en het BOOTH-beheer.

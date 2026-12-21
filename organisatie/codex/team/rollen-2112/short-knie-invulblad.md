@@ -1,13 +1,13 @@
-# Invulblad Short Knie, YouTube @Dortusapps, wo 23 dec 2026 16:00 NL (CONCEPT, tekst in keuring)
+# Invulblad Short Knie, YouTube @Dortusapps, wo 23 dec 2026 16:00 NL (tekst akkoord 22 dec, GEPLAND)
 Film: organisatie/codex/shorts/schaal-2112/knie-r3.mp4 (akkoord 22 dec, shorts-schaal-keuring.md). Media: https://dortus.com/click-joints/media/clips/knie-r3.mp4
 Label Altered/synthetic: ja (synthetische stem). Niet voor kinderen. blogId 8156503.
 Titel: `Ten parts to print. Which two do you test first?`
 Tags: blender, vroid, 3d printing, hinge, articulated figure
 Beschrijving:
 ```
-Ten parts on the print bed. Start with two.
+Ten parts to print. Start with two.
 
-Print one knee first: the thigh and the shin, at full size, with the same settings as your final print. If that hinge fits, you know more about the other joints too. If it does not, you have lost two small parts instead of a whole figure.
+Print one knee first: the thigh and the shin, at full size, with the same settings as your final print. That shows how this hinge fits with your printer and settings. If it does not fit, you have printed two parts, not ten. The ball joints have a different shape, so test one of those too.
 
 Click Joints Pro reads the rig of your character in Blender and tries to place the joints for you: hinges at the elbows and knees, ball joints at the neck and shoulders. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.
 

@@ -160,9 +160,11 @@ De set `organisatie/blindtest/sets/short-arm-r3-eerste.json` staat klaar en de b
 - Schaal: in de beschrijving "This figure is about 30 cm; the half-size gap is a calculation. We have not tested smaller figures yet."
 - Bekijk Knie na plaatsing één keer op een telefoon voor de knoppen van YouTube; die randen heb ik niet kunnen zien.
 
-## Tekst Knie
+## Teksten Knie en Schaal
 
-Di 22 dec 2026, 00:50 NL, dezelfde keurder. Gekeurd: `short-knie-invulblad.md` (titel, beschrijving, tags, link).
+Di 22 dec 2026, dezelfde keurder. Gekeurd: `short-knie-invulblad.md` en `short-schaal-invulblad.md` (titel, beschrijving, tags, link). Beide: ja, met de vervangzinnen letterlijk overgenomen.
+
+### Knie
 **Akkoord: ja, met de drie vervangzinnen hieronder letterlijk overgenomen.** Zonder die zinnen nee. Geen nieuwe keuring nodig als er verder niets verandert.
 
 | # | Nu | Oordeel | Letterlijk vervangen door |
@@ -178,10 +180,27 @@ Print one knee first: the thigh and the shin, at full size, with the same settin
 
 | Rest | Uitkomst |
 |---|---|
-| Titel | Goed. Zelfde vraag als de film, "print" en "test" erin, geen belofte. |
+| Titel | Mag. Eerlijk en zelfde vraag als de film, maar zonder de film is niet duidelijk waarvan het tien delen zijn. Beter (niet verplicht): "A figure in ten parts. Which two do you print first?" |
 | Alinea over Pro | Goed. "Tries to place" en de zin over overgeslagen gewrichten passen bij claimlijst A1 en A2. |
 | Korting | Goed. Superhive $13.30 en Gumroad 30% vanzelf staan als GEZIEN in `commercie/geplaatst.md` (00:05 NL); Gumroad geeft nu ook met curl 30%. Kijk op 23 dec voor 16:00 nog één keer of beide er staan. |
 | Link | Goed. Geen "click the link" (claimlijst F1). Het adres is onder een Short niet klikbaar, dus de meetcode telt vooral wie het adres kopieert. In de film staat dortus.com/yt zonder meetcode; dat verkeer is niet aan Knie toe te wijzen. |
 | Model en "3D render" | Goed. CC0-model en render eerlijk genoemd. |
 | Tags en AI-vinkje | Goed. |
 | Media | GEZIEN: `knie-r3.mp4` op dortus.com geeft 200, video/mp4, 9.744.551 bytes, even groot als de gekeurde master. |
+
+### Schaal
+**Akkoord: ja, met de twee vervangingen hieronder letterlijk overgenomen.** Zonder die twee nee.
+
+| # | Nu | Oordeel | Letterlijk vervangen door |
+|---|---|---|---|
+| 1 | "That way the gap is made for the size you print." | Klopt niet helemaal. Het leest alsof Pro de speling aan de maat aanpast. Pro gebruikt de speling die je zelf in millimeters instelt, standaard 0,20, bij elke maat (GEZIEN: `eigenschappen.py` r27 tot 29, `scharnier.py` r223, `maat.py` r98, en de docs bij Clearance). | "Then the gap is the clearance you set in millimeters, 0.20 mm by default, and not a scaled-down one." |
+| 2 | Titel "Print it half size and the gap halves too" | Zonder de film onduidelijk: wat is "it" en welke "gap"? | "Print a jointed figure half size? The gap halves too" |
+
+| Rest | Uitkomst |
+|---|---|
+| "0.20 mm becomes 0.10 mm" en "in every joint" | Klopt. Schalen halveert elke maat, dus ook de speling in elk gewricht. |
+| "Can your printer keep that open?" | Goed. Een vraag, geen printclaim. |
+| "This figure is about 30 cm; the half-size gap is a calculation. We have not tested smaller figures yet." | Goed en nodig. Zelfde boodschap als dortus.com/yt. Laten staan. |
+| Alinea over Pro | Goed, past bij claimlijst A1 en A2. |
+| Korting, link, model, tags, AI-vinkje | Goed, zelfde oordeel als bij Knie. Kijk op 24 dec voor 16:00 of de 30% in beide winkels nog zichtbaar is. |
+| Media | GEZIEN: `schaal-r3.mp4` op dortus.com geeft 200, video/mp4, 11.272.698 bytes, even groot als de gekeurde master. |

@@ -231,3 +231,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 00:20 NL knopprijzen LIVE (site 2be8c29), gekeurd en zelf bekeken. Kan later: docs, /yt/ en andere pagina's tonen nog $19 of $49.
 - 00:31 NL Short Knie R3 AKKOORD (8/8/9/8/8), film online, tekst in keuring (short-knie-invulblad.md). Arm-opening R3 in blinde test. V3 community en BOOTH uitgezocht.
 - 00:32 NL Short Schaal R3 AKKOORD, film online (site 989834b); tekst in keuring. Arm R3 NEE: alleen de opening van 3 s opnieuw (recht standpunt, voetstuk). SHA256 per bestand van verkochte Pro 1.2.30 voor Codex: pro-1230-sha256.txt.
+- 00:33 NL V3 Bereik KLAAR, niets geplaatst (v3-community-2212.md, keuring ja 8/8/8 voor beide): YouTube-communitybericht 13:00 met de hand in YouTube (geen Metricool-route gevonden), eerst kanaallink 'Print your avatar' toevoegen; regel voor bronnen.py staat klaar. BOOTH-groepsbericht gaat alleen naar volgers of kopers, niet naar mensen met een hartje; 1 per maand gratis; BOOTH Pro heeft geen nieuwe cover. Codex beslist over verzending.
+- 00:34 NL check-in 00:27 KLAAR (checkin-0027.md). Knie en Schaal GEPLAND; community 13:00 klaar; 3dnchu-tip bij V1.

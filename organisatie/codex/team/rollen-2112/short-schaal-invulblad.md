@@ -1,13 +1,13 @@
-# Invulblad Short Schaal, YouTube @Dortusapps, do 24 dec 2026 16:00 NL (CONCEPT, tekst in keuring)
+# Invulblad Short Schaal, YouTube @Dortusapps, do 24 dec 2026 16:00 NL (tekst akkoord 22 dec, GEPLAND)
 Film: organisatie/codex/shorts/schaal-2112/schaal-r3.mp4 (akkoord 22 dec, shorts-schaal-keuring.md). Media: https://dortus.com/click-joints/media/clips/schaal-r3.mp4
 Label Altered/synthetic: ja (synthetische stem). Niet voor kinderen. blogId 8156503. LET OP: de itch-kerstpost staat ook op do 24 dec 16:00 (ander kanaal, geen botsing).
-Titel: `Print it half size and the gap halves too`
+Titel: `Print a jointed figure half size? The gap halves too`
 Tags: blender, vroid, 3d printing, tolerance, articulated figure
 Beschrijving:
 ```
 Scale a jointed figure to half size and the gap in every joint halves with it: 0.20 mm becomes 0.10 mm. Can your printer keep that open?
 
-So set the final size first, then add the joints. That way the gap is made for the size you print.
+So set the final size first, then add the joints. Then the gap is the clearance you set in millimeters, 0.20 mm by default, and not a scaled-down one.
 
 This figure is about 30 cm; the half-size gap is a calculation. We have not tested smaller figures yet.
 
