@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T131358",
+   "namespace": "dortus",
+   "value": "Skipped-melding dekt alleen gewrichten waarvan Pro het bot herkent (rig.py gewrichten uit botnamen); belofte 'tells you which joint it skipped' is te sterk. Let bij vindbaar-teksten op 'print yourself' tegen 'no printer needed'.",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797858838776,
+   "updatedAt": 1797858838776
+  }
+ ]
+}
