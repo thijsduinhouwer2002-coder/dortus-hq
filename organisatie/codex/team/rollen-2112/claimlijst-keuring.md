@@ -42,3 +42,19 @@ Behalve moet 1 en mag 2: geen. E1 tot en met E5 sluiten op elkaar aan, B1 tot en
 
 ## Eindoordeel
 NIET AKKOORD. Na de drie moet-punten is een nakeuring van alleen A2 en E4 genoeg.
+
+## Nakeuring (alleen A2 en E4), ma 21 dec, zelfde keurder
+Wat ik keurde: `claimlijst.md` na verwerking door rol 5: rij A2, tabel A2-live, rij A5, rij E4 en tabel H.
+
+| Punt | JA/NEE | Bewijs |
+|---|---|---|
+| Moet 1: A2 niet meer tegenstrijdig | JA | De docs-zin staat nu bij Verboden ("als losse belofte"). Toegestaan is alleen nog de slotzin "Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning." A5 verwijst naar dezelfde zin. De codeverwijzing is goed gezet (`betaald/rig.py` r1072, r1161/1372/1380/1387, r1419). |
+| Moet 2: A2-live | JA | Alle 6 plekken uit mijn keuring staan erin, plus de nog niet geplaatste itch-alinea PRO-2112-B. Elke plek heeft een eigenaar (rol 6, de hoofdchat met rol 2, of rol 2). |
+| Moet 3: E4 | JA | Gemarkeerd als NOG NIET BEWEZEN, met het besluit van Thijs, kaartstap G1, de curl-stand van Gumroad en de 00:30-controle als voorwaarde. Benoemt ook dat de gekeurde patches en de Short-tekst ("Superhive only", "30% off on Superhive") pas daarna kloppen. In tabel H staat het als H1. |
+| Tabel H | JA | H1 tot en met H6 zijn juist omschreven, met een bron en een moment waarop het bewezen is. |
+
+**Claim van de Site-keurder** ("you can still place that one by hand, one joint at a time", `site/home-docs-keuring.md` r19): hoort in de lijst, maar niet bij C4. C4 gaat over Make watertight. Dit is een A-claim over wat Pro doet. Met de hand plaatsen gebruikt dezelfde controles (te dicht, buiten de mesh, te dun), dus "can still" belooft wat niet zeker is. Voorstel A6: verboden "you can still place that one by hand" / "tells you which ones to place by hand"; toegestaan "you can try that one by hand, at a spot you pick. Results vary by model." (`site/home-docs-keuring.md` r25). Dit blokkeert het oordeel over A2 en E4 niet. Rol 5 kan het toevoegen zonder nieuwe keuring, als het letterlijk uit die site-keuring komt.
+
+Mag: de live free-kit zegt "check every joint, even if you see no warning", zonder "before you print". Laat A2 die variant ook toe, of zet de free-kit op de lijst om gelijk te trekken. Anders is een gekeurde, live pagina volgens de lijst zelf niet in orde.
+
+Eindoordeel nakeuring: **AKKOORD** (A2 en E4), met A6 als aanvulling.

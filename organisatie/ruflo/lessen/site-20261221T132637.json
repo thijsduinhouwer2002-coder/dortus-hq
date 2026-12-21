@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T132637",
+   "namespace": "dortus",
+   "value": "Live LF tegen werkkopie CRLF in dortus-site (tools/joint): apply --check met autocrlf=true; slotzin skip overal de free-kit-versie",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797859597981,
+   "updatedAt": 1797859597981
+  }
+ ]
+}
