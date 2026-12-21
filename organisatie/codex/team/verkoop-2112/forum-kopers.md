@@ -67,6 +67,8 @@ Antwoord op bericht 6 van https://forum.bambulab.com/t/264124. Tekst: het gekeur
 
 Draadcontrole (curl `/t/264124.json`, 21 dec 13:54 NL): nog steeds 7 berichten, het laatste van 14 dec 16:55 NL, niet gesloten of gearchiveerd, en geen bericht van ons. Een antwoord dat bij de moderatie wacht, is van buiten niet te zien, dus dat is niet uit te sluiten. Met het account kun je dat bij het plaatsen zien.
 
+Aangepast na keuring PRO-2112-K (`PRO-2112-K-keuring.md`, moet): de gratis teststrook is helemaal uit het antwoord gehaald, omdat die nog de oude komrand van 85% heeft, die bij de enige echte klantprint faalde. De laatste alinea gaat nu alleen over clearance, zonder download. Getoetst tegen de docs ("Printed joint is stuck or fused: more clearance. Joint is loose and the figure will not hold a pose: less clearance") en tegen de claimlijst (C2: "How tight it holds depends on your printer and filament"; C3: geen "snap", "clicks" of "holds a pose"). Het eerdere concept bovenaan (onder punt 1) is geen plaatstekst en blijft als geschiedenis ongewijzigd; de strook daarin niet overnemen.
+
 ```
 On the ball joint point: I make Click Joints, a Blender add-on that cuts a limb into a ball and socket, so I'm biased, but this might help while MakerLab doesn't have it.
 
@@ -76,7 +78,7 @@ The free version is in Blender itself (Edit > Preferences > Get Extensions, sear
 3. Shift + right click on the shoulder (or hip, neck) to put the 3D cursor there, then Place joint. It cuts the limb into two parts with a ball and socket at the clearance you set, and tells you if the wall there is too thin.
 4. Export: every part becomes its own STL or 3MF, in mm, ready for Bambu Studio.
 
-How tight it holds depends on your printer and filament. There's a free fit test strip STL on the Click Joints site with joints from 0.10 to 0.30 mm: print it and use the clearance that turns without wobble. Happy to look at a screenshot if a limb comes out too thin.
+How tight it holds depends on your printer and filament, so print one joint at your clearance first and adjust before you print the whole figure. Happy to look at a screenshot if a limb comes out too thin.
 ```
 
 ## Ronde 21 dec 13:54 NL (alleen nieuw sinds 13:39 NL)
