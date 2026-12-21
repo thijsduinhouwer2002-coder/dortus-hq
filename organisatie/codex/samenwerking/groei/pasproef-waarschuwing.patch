@@ -1,0 +1,23 @@
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -266,2 +266,3 @@
+-          <h3>Print the fit test first</h3>
+-          <p>Every printer is different. Five ball joints from 0.10 to 0.30 mm clearance (10 means 0.10 mm). Print flat end down, no supports, and use the one that turns without wobble.</p>
++          <h3>Older fit test strip (free STL)</h3>
++            <p><strong>Check rotation only.</strong> The socket opening on this strip is 85% of the ball diameter. The current default is 98%. This strip cannot tell you how easily a new joint will snap in or how strong it will be. If a pair resists, do not force it. Test one joint from your own model before printing the whole figure.</p>
++          <p>Five ball joints from 0.10 to 0.30 mm clearance (10 means 0.10 mm). Print flat end down without supports.</p>
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -182 +182 @@
+-              <p>Not sure which <a href="#clearance">clearance</a> fits your printer? Print the <a href="/click-joints/#fit-test">fit test strip</a> first and use the number of the joint that turns without wobble.</p>
++              <p>Test one joint from your model to choose a <a href="#clearance">clearance</a>. The <a href="/click-joints/#fit-test">older strip</a> uses a narrower socket opening.</p>
+@@ -346 +346 @@
+-              <dt>When to change</dt><dd>Depends on your printer and material. The free <a href="/click-joints/#fit-test">fit test strip</a> on the Click Joints page (and the Fit test buttons in Pro) has joints from 0.10 to 0.30 mm: print it and use the clearance of the one that turns without wobble.</dd>
++              <dt>When to change</dt><dd>Test with your printer and material. In Pro, the Fit test buttons offer clearances from 0.10 to 0.30 mm. The <a href="/click-joints/#fit-test">older free strip</a> uses a different socket opening.</dd>
+@@ -544 +544,2 @@
+-            <h3>Ready-made fit test strip (free STL)</h3>
++            <h3>Older fit test strip (free STL)</h3>
++            <p><strong>Check rotation only.</strong> The socket opening on this strip is 85% of the ball diameter. The current default is 98%. This strip cannot tell you how easily a new joint will snap in or how strong it will be. If a pair resists, do not force it. Test one joint from your own model before printing the whole figure.</p>
+@@ -547 +548 @@
+-            Print them as they are in the file, flat end down, no supports. Put each pair together and use the clearance of the one that turns smoothly without wobble.
++            Print flat end down without supports. Compare rotation only for pairs that fit together easily.
