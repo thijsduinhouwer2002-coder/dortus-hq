@@ -45,7 +45,7 @@ Your character, on your desk, in your hand.
 
 A ball on the neck, a socket under the head. Lift the head in Blender and you see how this figure goes together: ten separate parts, ready to export as STL.
 
-The add-on reads the rig of your model and places the joints for you: ball joints at the neck and shoulders, hinges at the elbows and knees. Results differ per model; a joint that does not fit is skipped, and the list tells you why. Print the fit test strip first: every printer is different.
+The add-on reads the rig of your model and places the joints for you: ball joints at the neck and shoulders, hinges at the elbows and knees. Results vary by model: some joints may be skipped, so check every joint before you print. Print the fit test strip first: every printer is different.
 
 Click Joints Pro is 30% off on Superhive until Dec 26: superhivemarket.com/products/click-joints-pro
 More about Click Joints Pro: dortus.com/yt
@@ -55,6 +55,8 @@ Model: early VRoid Studio alpha sample via OpenGameArt (CC0). Joints made with C
 #Blender #3DPrinting #VRoid #ActionFigure #STL
 ```
 Zonder actie (vóór 22 dec 00:00 NL of na 27 dec 06:59 NL): `vroid-neck-pro.mp4` plaatsen en de regel "Click Joints Pro is 30% off on Superhive until Dec 26: ..." weglaten; de regel "More about Click Joints Pro: dortus.com/yt" blijft.
+
+**Studio-voorwaarde voor de 30%-regel (zie `rollen-2112/kerst-beide.md`):** is de Studio-licentie ($49) op het moment van plaatsen niet zichtbaar afgeprijsd, dan wordt de regel `Pro Personal is 30% off on Superhive until Dec 26: search "Click Joints Pro" on superhivemarket.com.` (in plaats van "Click Joints Pro is 30% off"). Alleen als ook Studio zichtbaar 30% lager staat, mag "Click Joints Pro is 30% off" blijven. Let op: de slottekst in `vroid-neck-pro-xmas.mp4` zegt "30% off on Superhive" onder "Click Joints Pro, Blender", zonder Personal; dat valt buiten deze correctie en is aan de keurder.
 
 **xmas-versie alleen plaatsen als de korting zichtbaar is** op de Superhive-productpagina https://superhivemarket.com/products/click-joints-pro, bekeken in een gewone browser (Claude in Chrome, of de Superhive-pagina die Roep ziet), op het moment van plaatsen (tijd met `date` noteren). Dan `vroid-neck-pro-xmas.mp4` plus de 30%-regel in de beschrijving. Anders `vroid-neck-pro.mp4` zonder 30%-regel. Verwacht: actie start 22 dec 00:00 NL.
 

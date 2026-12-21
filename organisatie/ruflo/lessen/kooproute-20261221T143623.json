@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kooproute-20261221T143623",
+   "namespace": "dortus",
+   "value": "kooproute-check: alle <a> naar winkels parsen met HTMLParser en per link de Gumroad-optie tegen data-page options toetsen; python -I negeert PYTHONIOENCODING, dus stdout.reconfigure(encoding='utf-8')",
+   "tags": [
+    "kooproute"
+   ],
+   "createdAt": 1797863783421,
+   "updatedAt": 1797863783421
+  }
+ ]
+}
