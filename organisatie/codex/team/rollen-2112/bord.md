@@ -186,3 +186,7 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 21:43 NL N3 claimzinnen: gestart (A1/A2 verboden zinnen, --zinnen)
 - 21:46 NL N2 sectie 9 KLAAR: Quick Start stap 4 Superhive ('joints from your rig in one click', heupen eruit, results vary by model) gekeurd AKKOORD; plaatsen hoofdchat
 - 21:49 NL N5: perskitbeeld live (dortus-site b0de28e); blinde test Gumroad Free cover GESLAAGD; itch- en BOOTH-gratisbeeld klaar en gekeurd, blinde tests klaar om te pushen
+| V2 Klantrelaties (Claude-agent) | 21 dec 21:50 NL KLAAR: printvraag houders kit D/Pro 1.2.28+; geen losse mail nu (allen al gemaild of eigen kaart), tekst P in antwoorden, tekst L vanaf 4 jan | v2-printvraag-2112.md, -keuring.md | keurder: aparte Claude-agent, nakeuring akkoord 8/8/8 | klaar, hoofdchat |
+- 21:52 NL N3 claimzinnen KLAAR: claimzinnen.json (vastgelegd 20:43:57 UTC, sha 2a134820), --zinnen; proef 11/11 claimlijst, 0 vals op N5; live 5 winkels 0 alarm; met de hand 1 A2 live op itch Pro (vervangzin in n3-claimscan-2112.md); keuring akkoord ja
+| N4 titel Gumroad Pro (Claude-agent) | 21 dec 21:52 NL klaar: 'Click Joints Pro (Blender add-on): ...' 78 tekens; nakeuring 8/8/8; Daan of Lotte kijkt mee | n4-2112.md sectie Titel | n4-titel-keuring.md | KLAAR, plaatsen hoofdchat |
+- 21:53 NL N2 sectie 10 KLAAR: excerpt Superhive Pro (138 tekens, droom eerst, B2) gekeurd en nagekeurd AKKOORD; addonradar zet ons bij riggers (categorie Rigging)
