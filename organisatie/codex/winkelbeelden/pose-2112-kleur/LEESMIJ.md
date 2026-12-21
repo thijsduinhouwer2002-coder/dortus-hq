@@ -15,3 +15,5 @@ Modelhoeken in graden, rechts en links vanuit de figuur. Rechterelleboog 84, lin
 [Gumroad](Gumroad-r2.jpg) · [Superhive](Superhive-r2.jpg) · [Nieuwe testset](proef-r2.json)
 
 [Vorige uitslag](../../../blindtest/uitslag/click-joints-pro-pose-2112-kleur-2026-12-21-2316.md) en [Daans nakeuring](../../team/rollen-2112/pose-2112-daan.md) horen bij de eerste kleurversie. Op verzoek van de HP dezelfde compositie uit de studie hierboven, met de haarfactor uit de bron (0,098 / 0,141 / 0,220), randlicht, huidkleur op de lange strook en frontlicht voor de mouwen. Eerste correctie liet nog een oranje lijn op een been zien. In de tweede Blender-proef is ook het midden van het bovenbeen gecorrigeerd. Uitsparingen en geometrie onveranderd. Beide formaten bekeken op 320 px. Laat gezicht, scheiding van haar en achtergrond, mouwen en gewrichten opnieuw beoordelen.
+
+[Beweging R2](Beweging-r2.gif) vervangt de eerste GIF wegens het verschil in haarkleur. Dezelfde belichting en materialen als de R2-stills, 43 beelden in 5,27 s. Op 320 px de open stand, gemonteerde arm en gestrekte arm bekeken. Beide stills ook op 390 px gecontroleerd. De onafhankelijke keuring blijft open.
