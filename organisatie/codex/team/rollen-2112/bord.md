@@ -185,3 +185,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 21:40 | 3 Bereik | itch-devlog-xmas in meters/bronnen.py (2 regels, 7 toetsen exit 0, keuring AKKOORD bronnen-devlog-xmas-keuring.md); sectie Volgende Short in v3-v4-2112.md: snelste resultaat tiktok-rig-hook-d3 (delen 0 s, pose 3 s) |
 - 21:43 NL N3 claimzinnen: gestart (A1/A2 verboden zinnen, --zinnen)
 - 21:46 NL N2 sectie 9 KLAAR: Quick Start stap 4 Superhive ('joints from your rig in one click', heupen eruit, results vary by model) gekeurd AKKOORD; plaatsen hoofdchat
+- 21:49 NL N5: perskitbeeld live (dortus-site b0de28e); blinde test Gumroad Free cover GESLAAGD; itch- en BOOTH-gratisbeeld klaar en gekeurd, blinde tests klaar om te pushen

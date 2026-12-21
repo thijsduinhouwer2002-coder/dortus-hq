@@ -1,0 +1,24 @@
+{
+  "titel": "N5 A1-fix 21 dec: itch gratis cover, Pro-regel 'Pro: joints from your rig / in one click' (was 'Pro: the whole figure'); verder hetzelfde beeld als de geslaagde set click-joints-gratis-itch-gratispro-cover.json",
+  "rol": "You made an anime avatar in VRoid Studio (or a character in Blender, or a model in a tool like Meshy) and you want a small poseable figure of it to 3D print at home. You have little Blender experience. You browse Blender tools for 3D printing on itch.io and only see the small cover image of each tool in the list. Based on this cover alone, which tool would you click and download first?",
+  "ons": [
+    {
+      "naam": "Gratis met Pro-label, A1-tekst: itch-free-cover-2026-12-21 (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/team/rollen-2112/n5-proef/beelden/itch-free-cover-2026-12-21-630x500.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "BedSplit ($22, op sale $15,40, itch.io tag 3d-printing, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMyNzA1MzE2LmpwZw==/315x250%23c/bIiRLG.jpg"
+    },
+    {
+      "naam": "LayerMechanic Pin & Socket Maker ($12, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzMwMzk2Nzk3LnBuZw==/315x250%23c/VIX6H%2F.png"
+    },
+    {
+      "naam": "BrickCast Blender Plugin for Brick-Style 3D Printing (15,99 euro, itch.io, GEZIEN curl 2 dec)",
+      "url": "https://img.itch.zone/aW1nLzIxNTU3NzM1LnBuZw==/315x250%23c/cIpARR.png"
+    }
+  ]
+}
