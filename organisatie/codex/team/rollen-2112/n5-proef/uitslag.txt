@@ -1,0 +1,31 @@
+Pakket gratis: 10 knoppen, 'Fit test strip' erin: False
+Pakket Pro:    16 knoppen, 'Fit test strip' erin: True
+Los bestand commercie/blender-click-joints/testprint/fit-test-strip.stl: vers=False (bestand 1795353843, opening 0.98 1797267563)
+
+== K3-proefpaar ==
+OUD  itch gratis EN: TREFFER  ('Fit test strip' zit niet in het gratis-pakket; los bestand commercie/blender-click-joints/testprint/fit-test-strip.stl is ouder dan de laatste wijziging van de opening)
+NIEUW itch gratis EN: stil
+OUD  Gumroad gratis EN: TREFFER  ('Fit test strip' zit niet in het gratis-pakket; los bestand commercie/blender-click-joints/testprint/fit-test-strip.stl is ouder dan de laatste wijziging van de opening)
+NIEUW Gumroad gratis EN: stil
+OUD  BOOTH gratis JA: TREFFER  ('Fit test strip' zit niet in het gratis-pakket; los bestand commercie/blender-click-joints/testprint/fit-test-strip.stl is ouder dan de laatste wijziging van de opening)
+NIEUW BOOTH gratis JA: stil
+NIEUW BOOTH gratis JA variant: stil
+
+== JA-gidsen (k3-ja.patch, 7 oud en 7 nieuw) ==
+oud: 7/7 treffers; nieuw: 0/7 vals alarm
+
+== Moeten blijven staan ==
+itch gratis, fit ring: stil
+itch gratis, auto size: stil
+itch Pro, knop Fit test: stil
+/ja/avatar/ Pro-functie: stil
+
+== Tegenproef: strip-STL als vers gemarkeerd (alarm moet uit het pakket komen, niet uit het woord) ==
+oude K3-zinnen stil bij verse strip: 3/3
+
+== Blinde vlek (zelf verzonnen omschrijving, telt niet mee) ==
+Print our test piece from the website first.: gemist
+まず公式サイトのテストパーツをプリントしてください。: gemist
+
+UITSLAG K3: treffers oud 3/3, vals alarm nieuw 0/4
+UITSLAG ruim: treffers oud 10/10, vals alarm 0/15

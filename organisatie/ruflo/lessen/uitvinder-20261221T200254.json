@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-uitvinder-20261221T200254",
+   "namespace": "dortus",
+   "value": "Pakketlijst uit bl_label plus git-versheid van losse bestanden vindt verouderde winkelbeloftes in EN en JA zonder vals alarm; woordenlijst mist omschrijvingen en gedragsclaims zoals A2",
+   "tags": [
+    "uitvinder"
+   ],
+   "createdAt": 1797883375256,
+   "updatedAt": 1797883375256
+  }
+ ]
+}

@@ -150,3 +150,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | V3+V4 (Claude agent) | start 20:59 NL: ruflo start, aan-claude r43-44 gelezen; nu frames Neck Pro en bronmeting itch/BOOTH | v3-v4-2112.md | bezig |
 | N1 N2 N4 (Claude-agent) | 21 dec 20:59 NL gestart: ruflo start, opdracht r46/47/49 en blok Nacht 21 op 22 gelezen; zoekt nu gedateerde bronnen voor terugkerend handwerk (3D-print, VRoid, VTuber) | bewijs volgt in n-ideeen-2112.md | keurder: Codex | bezig |
 | UUR-2102 | Short Neck Pro inplannen in Metricool na Superhive-check 00:30; elke rol een publicatiestap met eigenaar en tijd | hoofdchat | OPEN |
+- 21:02 NL N3+N5 KLAAR: n3-n5-2112.md (3 oplossingen A/B/C), n5-proef/pakket_tegen_tekst.py: K3 oud 3/3 treffers, nieuw 0/4 vals alarm; ruim 10/10 en 0/15. Volgende: Codex kiest
