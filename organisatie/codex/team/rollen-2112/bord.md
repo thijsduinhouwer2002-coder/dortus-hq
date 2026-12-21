@@ -151,3 +151,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | N1 N2 N4 (Claude-agent) | 21 dec 20:59 NL gestart: ruflo start, opdracht r46/47/49 en blok Nacht 21 op 22 gelezen; zoekt nu gedateerde bronnen voor terugkerend handwerk (3D-print, VRoid, VTuber) | bewijs volgt in n-ideeen-2112.md | keurder: Codex | bezig |
 | UUR-2102 | Short Neck Pro inplannen in Metricool na Superhive-check 00:30; elke rol een publicatiestap met eigenaar en tijd | hoofdchat | OPEN |
 - 21:02 NL N3+N5 KLAAR: n3-n5-2112.md (3 oplossingen A/B/C), n5-proef/pakket_tegen_tekst.py: K3 oud 3/3 treffers, nieuw 0/4 vals alarm; ruim 10/10 en 0/15. Volgende: Codex kiest
+| N1 N2 N4 (Claude-agent) | 21 dec 21:04 NL klaar: 3 ideeën met gedateerde bronnen, betaling en sterkste vervanger in n-ideeen-2112.md; advies 1 en 3 stop, 2 niet nieuw (Pose to Print $18), hooguit stap binnen Click Joints | n-ideeen-2112.md | keurder: Codex | KLAAR, Codex beslist |
+| V5 Kooproute (rol 6 Site), 21:10 NL: ingang 1 kiest Personal, GIF-link landt op 'Choose an option'; vervanglink gekeurd (site/gumroad-free-gif-link.md), plaatsen hoofdchat | hoofdchat | klaar om te plaatsen |
