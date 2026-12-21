@@ -76,3 +76,5 @@ Tekst: "How tight it holds depends on your printer and filament, so print one jo
 | Begrijpelijk voor een maker | JA | Kort, gewone woorden, één handeling. |
 
 Oordeel item 2: AKKOORD.
+
+Woordnakeuring live, 21 dec 2026: AKKOORD. curl /click-joints/ en /click-joints/docs/ (beide 200): "snap" 0 keer op beide pagina's, "will push in or how strong" 1 keer per pagina; live is bytegelijk aan mijn eerder geteste patch-uitkomst met alleen "snap in" vervangen door "push in", en rollen-2112/pasproef-waarschuwing.patch verschilt van de geteste patch alleen in die twee regels.
