@@ -1,0 +1,7 @@
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -142,3 +142,3 @@
+       </ol>
+-      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On the VRoid sample avatar Pro placed 9 of 9 joints; results differ per model. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>.</p>
++      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). Pro can skip a joint even on the sample avatar. In our standard VRoid import tests, it placed eight of nine joints and skipped the neck. Before exporting, check the full joint list, even if you see no warning. Pictures are renders in Blender, not prints. <a href="docs/#first-figure">How to check for missing joints</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>.</p>
+       <div class="cta left">
