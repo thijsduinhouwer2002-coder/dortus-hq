@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kooproute-20261221T123545",
+   "namespace": "dortus",
+   "value": "patch tegen curl-kopie in tijdelijke git-repo maken met core.autocrlf=false lokaal gezet; git checkout zet anders CRLF terug en breekt apply",
+   "tags": [
+    "kooproute"
+   ],
+   "createdAt": 1797856545201,
+   "updatedAt": 1797856545201
+  }
+ ]
+}
