@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T114442",
+   "namespace": "dortus",
+   "value": "Een prijsknop direct boven een kortingsregel moet mee veranderen; 'normale prijs' op een winkelspecifieke knop is tijdens een actie fout",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797853482537,
+   "updatedAt": 1797853482537
+  }
+ ]
+}

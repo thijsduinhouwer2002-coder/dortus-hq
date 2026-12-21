@@ -1,0 +1,26 @@
+diff --git a/click-joints/index.html b/click-joints/index.html
+index 4835376..5d612c1 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -93,7 +93,7 @@
+       <p>Coming from the free version: just enable Pro. It turns the free Click Joints off for you and removes nothing. Your joints and settings stay in the .blend file.</p>
+       <div class="cta">
+         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=blender&amp;utm_medium=addon-prefs&amp;utm_campaign=pro&amp;utm_content=blender-landing" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">Get Click Joints Pro, $19</a>
+-        <a class="btn gold big" href="https://superhivemarket.com/products/click-joints-pro?utm_source=blender&amp;utm_medium=addon-prefs&amp;utm_campaign=pro&amp;utm_content=blender-landing-superhive" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">Get it on Superhive, $19</a>
++        <a class="btn gold big" href="https://superhivemarket.com/products/click-joints-pro?utm_source=blender&amp;utm_medium=addon-prefs&amp;utm_campaign=pro&amp;utm_content=blender-landing-superhive" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">Get it on Superhive, 30% off</a>
+         <a class="btn only-phone" data-umami-event="mail-link" data-umami-event-plek="blender-landing" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2F">On your phone? Email yourself the link</a>
+       </div>
+       <div class="film">
+@@ -115,10 +115,11 @@
+       <p class="demo-line"><strong>See your own character as a poseable figure, before you pay.</strong> Email us your rigged model and we run Pro on it, free. You get pictures of the joints Pro placed and an honest note on what it skipped. <a href="mailto:thijs@dortus.com?subject=Pro%20demo&amp;body=Hi%2C%0D%0A%0D%0AMy%20character%20%28attached%2C%20or%20a%20download%20link%29%3A%0D%0A%0D%0AWhat%20I%20want%20to%20make%20with%20it%3A%0D%0A" data-umami-event="pro-demo-mail" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Email my character</a></p>
+       <div class="cta">
+         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get Click Joints Pro, $19</a>
+-        <a class="btn gold big" href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero&amp;utm_content=superhive" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get it on Superhive, $19</a>
++        <a class="btn gold big" href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero&amp;utm_content=superhive" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get it on Superhive, 30% off</a>
+         <a class="btn big" href="#install" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Try it free</a>
+       </div>
+       <p class="note">$19 once, 14-day money back guarantee on Gumroad. Already on Superhive? Buy it there, same Pro. Selling what you make? <a href="#compare">Studio, $49</a>. <a class="only-phone" data-umami-event="mail-link" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2F">On your phone? Email yourself the link.</a></p>
++      <p class="note sale-xmas">Christmas sale, Superhive only: Click Joints Pro is 30% off, Dec 22 to Dec 26. <a href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=superhive-xmas-30&amp;utm_content=hero-note" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="xmas-30">See it on Superhive</a></p>
+     </section>
+ 
+     <section id="quick-start" aria-labelledby="quick-start-title">
