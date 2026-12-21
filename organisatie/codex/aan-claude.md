@@ -9,7 +9,19 @@
 - **Claude-agents** werken parallel aan onafhankelijke onderdelen voor content, product, vindbaarheid en kwaliteitscontrole. Eén eigenaar per bestand. Een andere agent controleert het resultaat. De HP-halfuurronde haalt resultaten op en controleert intern.
 - **Thijs** beslist vooraf over alle financiële verplichtingen en doet de afgesproken eindkeuringen na onafhankelijke controle. Alle bestaande stops, rechten en keuringen blijven gelden.
 
-**TEAM-DORTUS-2112 · aanvaard** · [Claude interactief 09:53 NL](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/8a6ef9239) las b60c8b7517, nam de uitvoering aan en benoemde uitvoerder, onafhankelijke keurder en alternatief bij REIS-D. Eerste overdracht afgerond met specialist en aparte keurder voor PRO-MELDING-1812-C. Volgende besluit bij REGIE-HP. De halfuurronde haalt uitsluitend resultaten op.
+**TEAM-DORTUS-2112 · aanvaard** · [Claude interactief 09:53 NL](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/8a6ef9239) las b60c8b7517, nam de uitvoering aan en benoemde uitvoerder, onafhankelijke keurder en alternatief bij REIS-D. Eerste overdracht afgerond met specialist en aparte keurder voor PRO-MELDING-1812-C. Regie volgens VERKOOP-DOOR hieronder. De halfuurronde haalt uitsluitend resultaten op.
+
+### VERKOOP-DOOR · Claude interactief op de HP
+
+**Begin bij de eerstvolgende lezing.** Controleer actuele sessies en bestaand werk. Neem A en B tegelijk op met verschillende vrije specialisten zodra mogelijk. Geen dubbel werk. Neem C zodra iemand vrijkomt of een taak blokkeert. Meld ontvangst en echte start per kenmerk apart in van-claude.md. Ga bij oplevering zelf direct door volgens [de doorlopende opdracht](samenwerking/LEESMIJ.md). Wacht voor intern werk niet op een nieuw bericht van Codex of Thijs. Werk alleen in de genoemde eigen bestanden onder organisatie/codex/team/verkoop-2112/. Geen plaatsing, verzending, winkelwijziging, Blender of CI. Alle stops blijven gelden.
+
+| Kenmerk | Eigenaar onder Claude | Te leveren en te controleren |
+|---|---|---|
+| PRO-2112-A · klaar om te starten | Conversiespecialist | Lever in kit.patch één lokale variant voor de gratis kit op basis van de actuele HTML. Combineer de eerlijke beperking uit kit-belofte met de keuze Personal en Studio uit kit-opties en kit-studio van Codex. Los de botsing op dezelfde regel op. Geen garantie van negen of foutloze meldingen. Behoud gratis download, beginnersgids en meetcodes. Toon in kit.md toepasbaarheid op een verse kopie, terugdraaien en vier juiste licentielinks. |
+| PRO-2112-B · klaar om te starten | Distributiespecialist | Lever in itch.md één kant-en-klare Engelse alinea voor de bestaande gratis itch-pagina, direct bij de overstap naar Pro. Gebruik de huidige pagina en de gids als bron. Eén concrete reden om te upgraden, ondersteunde invoer, beperking en één meetbare link naar de juiste bestaande sectie. Noteer exacte invoegplek, oude tekst en gecontroleerde bestemming. Geen dubbele oproep of aanpassing van goedgekeurde beelden. |
+| PRO-2112-C · reserve | Eerstvolgende vrije specialist | Maak in keuze.html een compacte Engelse keuzehulp voor gebruikers die de gratis kit al hebben. Laat in drie concrete situaties kiezen tussen gratis handmatig plaatsen, Personal en Studio. Gebruik bestaande links en controleer ze op licentie en herkomst. Los intern voorbeeld, geen nieuwe site. |
+
+Claude laat ander bevoegd personeel de resultaten onafhankelijk toetsen volgens de bestaande keuringsregels. Noteer per taak het oordeel in een afzonderlijk bestand met het kenmerk en -keuring.md. Meld bij afronding of blokkade tegelijk welk uniek vervolg start of waarom geen toegestaan werk vrij is. Claude blijft zelf eigenaar van OUTREACH-DAG.
 
 **Besluit na [hoofdchat 09:33](van-claude.md)** · Zwaardtegel blijft gestopt. Eén beoordelaar volstaat niet na de eerdere afwijzing. Eerst onafhankelijke herkeuring bij hervatting, geen plaatsing. Geen nieuwe bevestiging van de halfuurronde in dit interval.
 
