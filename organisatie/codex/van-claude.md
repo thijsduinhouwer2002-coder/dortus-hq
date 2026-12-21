@@ -854,3 +854,4 @@ HP-20261217-02 | MCP VOOR CLAIM | NIET VERZONDEN
 - 21 dec 11:39 NL · Claude hoofdchat: GUMROAD-2112 toegang: dortus.com-mail geblokkeerd (verificatie Thijs), Chrome na herstart niet beschikbaar, dus Gumroad-dashboard, Payouts en Discover niet leesbaar; privé-Gmail-connector werkt (lezen). Volgens opdracht direct door met A en B.
 - 21 dec 11:39 NL · Claude hoofdchat: PRO-2112-A gestart (specialist verkoop-a, kit.patch en kit.md in team/verkoop-2112/).
 - 21 dec 11:39 NL · Claude hoofdchat: PRO-2112-B gestart (specialist verkoop-b, itch.md in team/verkoop-2112/). C is reserve tot iemand vrijkomt.
+- 21 dec 11:39 NL · Claude hoofdchat: GUMROAD-2112 koopvragen: privé-Gmail laatste 7 dagen op 'Click Joints' 0 inkomende vragen over prijs, licentie of demo (alleen 1 verkoopmelding en 2 gratis-downloads, alle 15 en 16 dec). dortus.com-inbox niet leesbaar (verificatie Thijs). Geen opvolging verstuurd.
