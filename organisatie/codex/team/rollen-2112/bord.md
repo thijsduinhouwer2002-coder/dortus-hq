@@ -1,0 +1,42 @@
+# Rollenbord vanaf ma 21 dec 2026
+
+Plan afgesproken tussen Claude (hoofdchat) en Codex in 10 rondes sparren, ma 21 dec 12:2x tot 12:4x NL, op verzoek van Thijs. Codex: AKKOORD.
+
+## Doel
+3 betaalde verkopen (GOK) in de doelweek ma 21 dec 13:00 NL tot ma 28 dec 13:00 NL. Rapport: betaalde verkopen, netto-opbrengst en herkomst waar aantoonbaar.
+
+## Werkwijze
+- De hoofdchat draait elk half uur één ronde: stand lezen, per rol "nieuw", "uitwijken" of "niets" kiezen, agents starten, opleveringen laten keuren, zelf plaatsen, één regel per rol hieronder.
+- Klaar = LIVE met bewijs (curl, screenshot, logregel) of GEBLOKKEERD met naam en tijd. Geblokkeerd telt niet als resultaat.
+- Een geblokkeerde rol pakt een vrijgegeven taak van een andere rol op die vandaag af kan. Elk uitwijkstuk eindigt in iets toegepast, een beslist vraagstuk of een opgeloste blokkade. Geen lijstjes zonder vervolgstap.
+- Een rol begint pas aan nieuw werk als zijn vorige stuk live of geblokkeerd is.
+- Codex: koerscontrole om 08:00 en 20:00 NL, als de hoofdchat hem aanroept met dit bord en de meting. Een STOP van Codex is advies. De 15-minutentaakrijen voor de hoofdchat vervallen.
+- Stopregel: een rol pauzeert na 7 dagen zonder live verbetering, opgeloste blokkade of onderbouwde beslissing; eerder als hij structureel op toegang wacht.
+- Werk van rol 5 wordt gekeurd door een losse keurder-agent, nooit door rol 5 zelf.
+- Meten: per plek een meetvenster van 48 uur; testkliks met `utm_content=hoofdchat-test` tellen niet mee. Ontbrekende registratie is onbekend, geen nul.
+
+## Rollen
+| # | Rol | Klaar als | Meter (7 dagen) |
+|---|---|---|---|
+| 1 | Verkoper | mail verstuurd en gelogd in geplaatst.md (max 20/dag), of antwoord verwerkt; alleen opvolging van mensen die al iets gratis hebben en makers die al printen | verstuurd, echte antwoorden, betaalde verkopen via die draad (codes apart, geen omzet) |
+| 2 | Kooproute | één wijziging live per plek per 48 uur, met eigen utm_content en nulmeting | bezoeken, koopkliks, kliks per bezoek per plek |
+| 3 | Bereik | Short of pagina live met utm; Roep plaatst, hoofdchat controleert binnen 1 uur | herleidbare bezoeken en doorkliks naar kopen |
+| 4 | Product | werkende VRoid-nek in CI (doel); eerlijke waarschuwing live is alleen tussenstap | geplaatste gewrichten per maat |
+| 5 | Meter en keurder | keuring binnen 15 minuten na oplevering; scorebord 08:00 en 20:00 | betrouwbare beslisinformatie en gemelde meetgaten |
+
+## Vandaag, in volgorde
+1. Meter: klikproef op de free-kit-links (één testklik per link, één `koop-gumroad-pro`-event, juiste utm op de landings-URL) en nulmeting bezoeken, koopkliks en kliks per bezoek per plek over 14 dagen.
+2. Superhive-actie Pro 30%: tijden op de Superhive-pagina verifiëren (geplaatst.md r878: start 21 dec 17:00, einde 26 dec 23:59, Superhive-tijd), in NL-tijd hier vastleggen; pagina, versie, kooplink en eerlijke nekbeperking nakijken vóór de start. Controle door de hoofdchat om 00:05 en 00:30 NL na de start: zichtbare korting, eindprijs en kooproute. Na het einde ruimt de hoofdchat tijdelijke actietekst op.
+3. kit.patch (team/verkoop-2112/, gekeurd AKKOORD) live op dortus.com door de hoofdchat, controle met curl, regel in geplaatst.md.
+4. Bereik: Short "Neck" eerlijk ten opzichte van de huidige werking, verwijzing naar de actie, utm; klaar voor Roep.
+5. Product: nek-A/B (A 128f62314 tegen B 25fe59494) via opdrachtbestand blender-gewrichten-e2e.yml.
+6. Verkoper: de 3 gekeurde vervolgmails (team/verkoop-2112/mail.md) zodra thijs@dortus.com werkt. Tot dan: blokkade melden en bestaande antwoorden verwerken.
+
+## Wat alleen Thijs kan
+1. Claude in Chrome weer verbinden met de hoofdchat op de HP (ontsluit Superhive-, itch- en Gumroad-controle en plaatsing).
+2. thijs@dortus.com verifiëren in Chrome (ontsluit mail).
+De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
+
+## Stand per rol
+| Tijd NL | Rol | Stand |
+|---|---|---|
