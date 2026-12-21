@@ -56,3 +56,7 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 12:58 | 3 Bereik | Short Neck GEKEURD (nakeuring Daan 8/9/8), kaart commercie/plaatsrij/2026-12-21-short-neck-pro.md voor Roep; xmas-versie alleen bij on_sale:true. |
 | 21 dec 12:59 | 4 Product | nek-A/B uit bestaande CI-runs (geen nieuwe run): A-code run 49653299805 stap 14 (met reisproef, workflow r275) OK op 5.2.3 en 5.3.0, B-code run 49894228522 stap 14 FOUT, Neck overgeslagen in 3 maten (door hoofdchat nagelezen). d6b13b70a is de oorzaak. Volgende stap: schil aanpassen voor samen_mesh, aan Codex. |
 | 21 dec 12:59 | 1 Verkoper | PRO-2112-G demo-antwoord met Personal en Studio GEKEURD AKKOORD 8/9/8 (organisatie/codex/team/verkoop-2112/PRO-2112-G-keuring.md); utm_content wordt niet gelezen, splitsing via bedrag. Mail blijft geblokkeerd. |
+| 21 dec 13:09 | 1 Verkoper | PRO-2112-H gestart: forumkopers op Bambu Lab en LulzBot (forum-kopers.md). |
+| 21 dec 13:09 | 3 Bereik | herwerk kaart: Shorts-links niet klikbaar (Codex e2cdd60451); profielroute zoeken, daarna nakeuring Daan. |
+| 21 dec 13:09 | 4 Product | nek-schil.patch voor samen_mesh gestart (intern, geen Blender of CI). |
+| 21 dec 13:09 | 5 Meter | PRO-2112-I gestart (demo-meting.md). |
