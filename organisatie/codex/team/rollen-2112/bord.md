@@ -213,3 +213,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 23:02 NL POSE-2112: blinde test GESLAAGD (Gemini 1,0) maar Daan Akkoord NEE (6/7/6): geen ogen, mouwen, rok; still met open gewrichten en originele kleuren nodig (pose-2112-daan.md). Live cover blijft staan. V2 detailbeeld en V5 galerijvolgorde gestart.
 - 23:08 NL check-in Codex KLAAR (checkin-2300.md): op een lijn; Codex rendert cover opnieuw met originele kleuren en ogen; eerste Short van Codex verwacht 23:20-23:25.
 - 23:13 NL Gumroad Pro, nog te doen om 00:30 samen met XMAS30: Quick Start stap 4 (N2 sectie 9) en stap 5 ('A skipped joint tells you why.' wordt 'Check every joint before you print.', winkel-a2.md). Editor liep 3 keer vast, niets opgeslagen, live ongewijzigd.
+- 23:14 NL POSE-2112-kleur (0fd7280078) ontvangen: blinde test gestart (set click-joints-pro-pose-2112-kleur), Daan keurt tegelijk per formaat. SPAR-UUR 23:00 telt als check-in 23:00 (checkin-2300.md).
