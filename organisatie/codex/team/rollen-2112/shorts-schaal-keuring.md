@@ -159,3 +159,29 @@ De set `organisatie/blindtest/sets/short-arm-r3-eerste.json` staat klaar en de b
 - Volgorde Knie, Schaal, Arm. AI-vinkje voor de synthetische stem aan, eigen meetlink per film.
 - Schaal: in de beschrijving "This figure is about 30 cm; the half-size gap is a calculation. We have not tested smaller figures yet."
 - Bekijk Knie na plaatsing één keer op een telefoon voor de knoppen van YouTube; die randen heb ik niet kunnen zien.
+
+## Tekst Knie
+
+Di 22 dec 2026, 00:50 NL, dezelfde keurder. Gekeurd: `short-knie-invulblad.md` (titel, beschrijving, tags, link).
+**Akkoord: ja, met de drie vervangzinnen hieronder letterlijk overgenomen.** Zonder die zinnen nee. Geen nieuwe keuring nodig als er verder niets verandert.
+
+| # | Nu | Oordeel | Letterlijk vervangen door |
+|---|---|---|---|
+| 1 | "Ten parts on the print bed. Start with two." | Mag niet. Het leest alsof er bij ons tien delen op een printbed liggen; wij printten deze set niet. | "Ten parts to print. Start with two." |
+| 2 | "If that hinge fits, you know more about the other joints too." | Te veel belofte. Nek en schouders zijn kogels, geen scharnieren, en ook een ander scharnier heeft een andere maat. Eén knie zegt daar weinig over. | "That shows how this hinge fits with your printer and settings. The ball joints have a different shape, so test one of those too." |
+| 3 | "If it does not, you have lost two small parts instead of a whole figure." | "Two parts" klopt: dij en scheen. "Small" klopt niet: bij een figuur van 30 cm is de scheen met schoen ongeveer 9 tot 10 cm en de dij ongeveer 5 cm (GOK, afgeleid uit het filmbeeld). | "If it does not fit, you have printed two parts, not ten." |
+
+De tweede alinea wordt dan (neem deze volgorde over):
+```
+Print one knee first: the thigh and the shin, at full size, with the same settings as your final print. That shows how this hinge fits with your printer and settings. If it does not fit, you have printed two parts, not ten. The ball joints have a different shape, so test one of those too.
+```
+
+| Rest | Uitkomst |
+|---|---|
+| Titel | Goed. Zelfde vraag als de film, "print" en "test" erin, geen belofte. |
+| Alinea over Pro | Goed. "Tries to place" en de zin over overgeslagen gewrichten passen bij claimlijst A1 en A2. |
+| Korting | Goed. Superhive $13.30 en Gumroad 30% vanzelf staan als GEZIEN in `commercie/geplaatst.md` (00:05 NL); Gumroad geeft nu ook met curl 30%. Kijk op 23 dec voor 16:00 nog één keer of beide er staan. |
+| Link | Goed. Geen "click the link" (claimlijst F1). Het adres is onder een Short niet klikbaar, dus de meetcode telt vooral wie het adres kopieert. In de film staat dortus.com/yt zonder meetcode; dat verkeer is niet aan Knie toe te wijzen. |
+| Model en "3D render" | Goed. CC0-model en render eerlijk genoemd. |
+| Tags en AI-vinkje | Goed. |
+| Media | GEZIEN: `knie-r3.mp4` op dortus.com geeft 200, video/mp4, 9.744.551 bytes, even groot als de gekeurde master. |

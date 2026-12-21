@@ -230,3 +230,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 00:16 NL check-in en UUR-0007 KLAAR (checkin-0007.md): op een lijn; BOOTH-bericht voor gratis update; Knie-Short eerst; knoppen in keuring.
 - 00:20 NL knopprijzen LIVE (site 2be8c29), gekeurd en zelf bekeken. Kan later: docs, /yt/ en andere pagina's tonen nog $19 of $49.
 - 00:31 NL Short Knie R3 AKKOORD (8/8/9/8/8), film online, tekst in keuring (short-knie-invulblad.md). Arm-opening R3 in blinde test. V3 community en BOOTH uitgezocht.
+- 00:32 NL Short Schaal R3 AKKOORD, film online (site 989834b); tekst in keuring. Arm R3 NEE: alleen de opening van 3 s opnieuw (recht standpunt, voetstuk). SHA256 per bestand van verkochte Pro 1.2.30 voor Codex: pro-1230-sha256.txt.
