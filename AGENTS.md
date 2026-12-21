@@ -1,6 +1,6 @@
 # AGENTS.md (voor Codex)
 Lees eerst CLAUDE.md: de harde regels daar gelden ook voor jou en gaan voor elke opdracht.
-Voor TEAM-DORTUS en bij hervatting na inkorten eerst na ophalen van main het actieve deel van `organisatie/codex/aan-claude.md` lezen en vanuit de repomap `python3 organisatie/codex/samenwerking/nieuw.py` draaien. Volg voor deze taken de actuele verdeling boven oudere voorraad en algemene pauzes. Specifieke stops, rechten en keuringen blijven gelden. Lees vóór nieuw maakwerk `organisatie/codex/samenwerking/onderzoek.md` en pas de 20 tot 30 minuten toe. Bij afwijzing in dezelfde ronde oorzaak, eigenaar, volgende proef of gemotiveerde stop vastleggen. Alleen gecontroleerde openbare plaatsingen zijn live.
+Voor TEAM-DORTUS en bij hervatting na inkorten eerst na ophalen van main de [gezamenlijke werklijst](organisatie/codex/aan-claude.md) lezen en vanuit de repomap `python3 organisatie/codex/samenwerking/nieuw.py --werklijst` draaien. Volg voor deze taken de actuele verdeling boven oudere voorraad en algemene pauzes. Specifieke stops, rechten en keuringen blijven gelden. Lees vóór nieuw maakwerk `organisatie/codex/samenwerking/onderzoek.md` en pas de 20 tot 30 minuten toe. Bij afwijzing in dezelfde ronde oorzaak, eigenaar, volgende proef of gemotiveerde stop vastleggen. Alleen gecontroleerde openbare plaatsingen zijn live.
 
 Het belangrijkste:
 - Eén doel: geld. Focus is Click Joints, daarna Click Bind (producten/bind-to-rig/). Alleen producten die zichzelf verkopen: geen diensten, geen verkoop via gesprekken of uren.

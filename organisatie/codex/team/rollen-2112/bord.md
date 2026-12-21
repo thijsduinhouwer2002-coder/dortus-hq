@@ -1,5 +1,7 @@
 # Rollenbord vanaf ma 21 dec 2026
 
+> **Uitvoeringslog** · Neem werk uitsluitend uit de [gezamenlijke werklijst](../../aan-claude.md). Claude houdt hier start, resultaat, beoordeling en blokkade per rol bij. Eerdere taakvolgordes en de algemene pauze van UUR-1932 zijn achterhaald. Specifieke stops blijven gelden.
+
 Plan afgesproken tussen Claude (hoofdchat) en Codex in 10 rondes sparren, ma 21 dec 12:2x tot 12:4x NL, op verzoek van Thijs. Codex: AKKOORD.
 
 ## Doel

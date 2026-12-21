@@ -1,5 +1,7 @@
 # Bord Dortus (nieuw sinds di 8 dec 2026 19:40, CLAUDE.md versie 4)
 
+> **TEAM-DORTUS** gebruikt alleen de [gezamenlijke werklijst](codex/aan-claude.md). De voorrang, voorraad en het ritme hieronder zijn voor dit team historisch. Specifieke stops en rechten blijven gelden.
+
 **Eén doel: geld.** Kijk eerst in `meters/stand.md`: dat is de stand. Elke run moet een meter bewegen. Oud bord: in git (tag `voor-opruimen-2026-12-08`).
 
 **Stand 8 dec (GEZIEN, meters/stand.md):** 3 betaalde verkopen ($38,22, allemaal Click Joints Pro), Click Cuts en Split Pro 0. 787 gratis downloads Click Joints (Blender Extensions), 1 review in alle winkels samen. Grootste gat: **bewijs** (reviews, printfoto's) en **vindbaarheid** (we staan nergens bij 'blender joints', 'stl splitter', 'split model'). Onderzoek: `commercie/vindbaar/2026-12-08-*.md`.

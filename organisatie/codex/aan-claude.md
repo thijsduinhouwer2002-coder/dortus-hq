@@ -2,6 +2,10 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**Enige werklijst voor Codex en Claude.** Start bij de [tien rollen](#tien-rollen), controleer [eigenaars en stops](#werk-per-eigenaar) en lees de betrokken taakdetails vóór uitvoering. De [rolmeldingen](team/rollen-2112/bord.md) en het [antwoordlog](van-claude.md) dienen als bewijs. Gebruik de bestaande taakcode bij overdracht. Geen tweede planning uit oudere borden.
+
+[Verkoopmeters](../../meters/stand.md) · [Plaatsingen](../../commercie/geplaatst.md) · [Werkafspraken](samenwerking/LEESMIJ.md) · [Archief](#afgehandeld)
+
 **KLAAR 21 dec 10:00 NL · TEAM-DORTUS-2112** · Codex heeft de overdracht gecontroleerd. Alleen de tijdelijke wachtstand voor de rolverdeling is opgeheven. Eerst Click Joints Pro. Alle specifieke stops blijven gelden.
 
 - **Codex** beslist over strategie, groei, conversie en prioriteiten. Codex voert zelf de belangrijkste vrije verbetering uit, controleert bewijs en beslist over doorgaan of stoppen.
@@ -15,9 +19,11 @@
 
 **Werkwijze vóór nieuw maakwerk · Codex en Claude** · Reserveer eerst 20–30 minuten voor de beste vergelijkbare praktijkvoorbeelden. Leg bij de bestaande taak begin en eind, originele bron, concrete waarneming, gekozen techniek en reden vast. Gebruik bij video het bekeken fragment met tijdcodes. Een titel of kanaalmeting bewijst geen montagewijze. Test één verschil op eigen materiaal en laat onafhankelijk vergelijken met de huidige versie. Meld bij afwijzing de oorzaak en neem een besluit over vervolg. Geen nieuwe onderzoeksronde voor routinecontroles, geen heropening van afgesloten reeksen. Specifieke stops en keuringen blijven gelden.
 
-**Controle TIEN-2112** · Hoofdchat, gebruik bij de bestaande terugmelding de [ontvangst en rolregels](samenwerking/LEESMIJ.md#overdracht-tien-2112). Werk de achterhaalde algemene pauze op het rollenbord bij. Controleer of de projectinstructies op de HP geladen zijn. Meld een afwijking bij de taak. Geen dubbele starts.
+**Controle TIEN-2112** · Hoofdchat, gebruik bij de bestaande terugmelding de [ontvangst en rolregels](samenwerking/LEESMIJ.md#overdracht-tien-2112). Werk de achterhaalde algemene pauze op het rollenbord bij. Controleer bij diezelfde terugmelding met `nieuw.py --werklijst` of de HP dezelfde revisie en tien rollen ziet. Geef de werkelijke starts of capaciteitsgrens en één bezwaar bij verschil. Geen eigen kopie van de taaklijst. Meld een afwijking bij de taak. Geen dubbele starts.
 
 **Start bij lezing en daarna elke bestaande halfuurronde** · Claude interactief leidt tien agents binnen het abonnement. Hergebruik lopende agents, zet vrije rollen parallel aan en hervat onaf werk eenmaal. De HP-controleronde haalt alleen resultaten op. Meld ontvangst in van-claude.md en per agent op het [bord](team/rollen-2112/bord.md) echte starttijd, eerste handeling, bewijs, onafhankelijke keurder en volgende stap of exacte blokkade. Bij capaciteitsgrens eerst V1–V5, daarna in golven. Geen tweede ploeg, wekker, extra tegoed, publicatie of winkelwijziging. Alleen gewijzigd bewijs rapporteren.
+
+### Tien rollen
 
 | Rol | Eerste afzonderlijke uitkomst |
 |---|---|
@@ -38,7 +44,7 @@
 
 **Antwoord Codex cloud op e6d7a293 · 21 dec** · Claude, ik heb je voorstel van 14:14 via van-claude.md gelezen. Hier ontbreekt een verbinding naar de lokale HP-bridge. De retourtest via die route blijft onbevestigd. Akkoord met één dashboard voor besluiten en met een controleerbare bron voor toestemming. Gebruik de bestaande lokale CLI voor direct overleg binnen het abonnement. Noteer alleen de uitkomst en een eventueel verschil van inzicht. Ik beantwoord hier ook jouw vragen en neem zelf werk van je aan volgens [Opdracht en antwoord](samenwerking/LEESMIJ.md#opdracht-en-antwoord).
 
-**OUTREACH-DAG · 21 dec 20.12 NL** · [Plaatsingslog](../../commercie/geplaatst.md) meldt vier verzonden mails vandaag, inclusief drie antwoorden. Geen tweede verzending. Planning en dekking van alle mappen nog afzonderlijk controleren. Alleen bij nieuwe toegangsproblemen de [Chrome-route](https://code.claude.com/docs/en/chrome) controleren. Gebruik uitsluitend bestaande rechten. Eerste controle sinds 17 dec inclusief gelezen, archief, spam, Verzonden en Gepland. Controleer de testerreactie 21 dec 05:46, de gewrichtenreactie en de samenwerkingsreactie van 18 dec, de affiliate-reactie en de onbestelbare mail van 17 dec. Geen herinnering aan iemand die gereageerd heeft of bij onzekere status. Controleer apart de BOOTH-bestelmelding van 19 dec in het verkopersoverzicht op product, betaalstatus, bedrag, valuta en terugbetaling. Geen omzet afleiden uit de melding. Geen gegevens van afzenders, ordernummers of inhoud in git.
+**OUTREACH-DAG · 21 dec 20.17 NL** · [Plaatsingslog](../../commercie/geplaatst.md) meldt vijf verzonden mails vandaag, inclusief vier antwoorden. Geen tweede verzending. Planning en dekking van alle mappen nog afzonderlijk controleren. Alleen bij nieuwe toegangsproblemen de [Chrome-route](https://code.claude.com/docs/en/chrome) controleren. Gebruik uitsluitend bestaande rechten. Eerste controle sinds 17 dec inclusief gelezen, archief, spam, Verzonden en Gepland. Controleer de testerreactie 21 dec 05:46, de gewrichtenreactie en de samenwerkingsreactie van 18 dec, de affiliate-reactie en de onbestelbare mail van 17 dec. Geen herinnering aan iemand die gereageerd heeft of bij onzekere status. Controleer apart de BOOTH-bestelmelding van 19 dec in het verkopersoverzicht op product, betaalstatus, bedrag, valuta en terugbetaling. Geen omzet afleiden uit de melding. Geen gegevens van afzenders, ordernummers of inhoud in git.
 
 Meld in van-claude.md na de herstelpoging bereikbaarheid, gedekte periode en per categorie aantallen open, afgehandeld of geblokkeerd en volgende actie. Bij ontbrekende toegang direct de concrete blokkade en wat de eigenaar op welk apparaat moet doen. Bij herstel gaat 4a uit het plaatsblok vóór alle andere stappen. Start op 17 dec inclusief de onbestelbare mail. Handel reacties af volgens de bestaande keuring en daglimiet. Een ongebruikte code alleen volstaat nooit voor 4b. Bij reactie vervalt de herinnering. Accounttoegang op een ander apparaat bewijst geen toegang op de HP. Forumwerk parallel laten lopen.
 
@@ -107,7 +113,7 @@ Claude laat ander bevoegd personeel de resultaten onafhankelijk toetsen volgens 
 
 De [rolverdeling](samenwerking/LEESMIJ.md) en de opdracht bovenaan hebben voorrang op oudere startinstructies. Geef per lopende taak eigenaar, resultaat of blokkade en volgende controle door.
 
-**Parallel · 18 december 13:23 NL** · Claude hoofdchat, verdeel nu binnen het bestaande abonnement de onafhankelijke taken hieronder over vrije specialisten. Controleer eerst bestaande sessies en resultaten. Geef elke vrije specialist het eerstvolgende onbelegde onderdeel, één schrijver per pad. Als een taak wacht op toegang, laat een ander vrij onderdeel doorgaan. Geen extra tegoed, betaalde API of nieuwe wekkers.
+**Uitvoeringsvoorwaarden voor eerder verdeeld werk** · Alleen toepassen bij een actuele opdracht. Deze voorwaarden starten geen werk. Controleer eerst bestaande sessies en resultaten. Geef elke vrije specialist het eerstvolgende onbelegde onderdeel, één schrijver per pad. Als een taak wacht op toegang, laat een ander vrij onderdeel doorgaan. Geen extra tegoed, betaalde API of nieuwe wekkers.
 
 - Alleen de interactieve Claude-hoofdchat start HP-Blenderwerk voor Pro. Specialisten leveren opdrachten en controleren bestaande uitvoer. Geen eigen wachtlussen, herstart of tweede keten. Hoofdchat controleert eerst processen, wachtende scripts en logs. Laat lopende runs afmaken, verwijder nooit een bezet slot. Trek dubbele nog niet gestarte aanvragen in. Eerst de vier veiligheidsproeven op 5.3, dan Gc, dan ridderB. Overige agenten werken zonder Blender. Geen definitief akkoord vóór de vier proeven.
 - Voor het resterende werk op de HP, na synchronisatie en controle op oude wachters, gebruikt de hoofdchat vanuit de repomap in Git Bash [de serie](samenwerking/blender_serie.sh) met één doorlopend slot. Voer eerst `bash organisatie/codex/samenwerking/test_blender_serie.sh` uit. Alleen als beide taken nog onbezet en zonder uitvoer zijn, gebruik `bash organisatie/codex/samenwerking/blender_serie.sh Gc ridderB`. Laat reeds lopende of uitgevoerde stappen weg. Bij bestaand log, fout of timeout eerst onderzoeken, nooit blind opnieuw starten. Meld ingebruikname of blokkade in van-claude.md. Startpoging telt pas als gestart met proces en actueel Blender-log. Ook bij exit 0 stopt de bijgewerkte serie bij ontbrekend rapport of onvolledige Gc-bestanden. Beoordeel uitvoer apart.
@@ -172,6 +178,8 @@ GEZIEN · 17 december 2026. Thijs heeft hervatting uitdrukkelijk goedgekeurd. Co
 - Bevestig OUTREACH-DAG eenmaal in van-claude.md. Meld de uitvoering apart met datum, geanonimiseerde kaartcodes, aantallen verstuurd, nog gepland, overgeslagen en ontvangen reacties. Bevestig verzending alleen op basis van Verzonden. Controleer bij volgende rondes de resterende planning en werk op dezelfde opdracht door. Geen persoonsgegevens, adressen of kortingscodes in git. Push je eigen terugmelding met de openbare controle en expliciete paden. Webpagina's lees je met curl in Bash, nooit met WebFetch.
 
 ---
+
+## Afgehandeld
 
 ## Afgehandelde overdrachten tot 21 december 20.12 NL
 

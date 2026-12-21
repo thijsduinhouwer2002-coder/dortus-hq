@@ -1,4 +1,4 @@
-"""Toon uitsluitend nieuwe meldingen sinds het laatst verwerkte dashboard."""
+"""Lees werklijst, open overdrachten en logverschil uit één revisie."""
 import argparse
 import re
 import subprocess
@@ -34,6 +34,8 @@ def onderzoek(bord):
             raise SystemExit("Dubbele taak op het dashboard: " + sleutel)
         taken[sleutel] = velden
     rijen = [v for k, v in taken.items() if k.startswith("ONDERZOEK-")]
+    if not rijen and "onderzoek/synthese.md) expliciet afgesloten" in actief:
+        return "Onderzoek afgesloten. Geen onderzoeksopdracht hervatten."
     if len(rijen) != 1 or rijen[0][1] != "Codex cloud":
         raise SystemExit("Controleer de onderzoekstaak en eigenaar.")
     return " | ".join(rijen[0])
@@ -42,12 +44,35 @@ def onderzoek(bord):
 ROLLENBORD = "organisatie/codex/team/rollen-2112/bord.md"
 
 
+CODES = [f"{groep}{i}" for groep in "VN" for i in range(1, 6)]
+
+
+def werklijst(bord):
+    actief, grens, _ = bord.replace("\r\n", "\n").partition("\n---\n")
+    kop = "### Tien rollen\n"
+    if not grens or actief.count(kop) != 1:
+        raise SystemExit("Controleer de actieve werklijst en archiefgrens.")
+    tabel = actief.split(kop, 1)[1].strip().split("\n\n", 1)[0]
+    taken = {}
+    for regel in tabel.splitlines()[2:]:
+        velden = [x.strip() for x in regel.strip("|").split("|")]
+        if len(velden) != 2 or not all(velden):
+            raise SystemExit("Onvolledige rol in de werklijst.")
+        code = velden[0].split()[0]
+        if code in taken:
+            raise SystemExit("Dubbele rol " + code)
+        taken[code] = " | ".join(velden)
+    if set(taken) != set(CODES):
+        raise SystemExit("Ontbrekende of onbekende rol. Controleer het dashboard.")
+    return [taken[code] for code in CODES]
+
+
 def overdracht(log, rollen):
     """Toon ook open punten van vóór het controlepunt. Geen automatische keuring."""
     if not re.search(r"TIEN-2112 ontvangen door hoofdchat\b", log, re.I):
         yield "TIEN-2112 ontvangst hoofdchat onbevestigd. Controleer verbinding en origineel."
     taken = {}
-    codes = [f"{groep}{i}" for groep in "VN" for i in range(1, 6)]
+    codes = CODES
     for regel in rollen.splitlines():
         if not regel.startswith("TIEN-2112 |"):
             continue
@@ -84,10 +109,16 @@ def overdracht(log, rollen):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--onderzoek", action="store_true", help="Hervat alleen het onderzoek")
+    keuze = parser.add_mutually_exclusive_group()
+    keuze.add_argument("--onderzoek", action="store_true", help="Controleer de onderzoeksstatus")
+    keuze.add_argument("--werklijst", action="store_true", help="Toon ook de tien rolopdrachten")
     args = parser.parse_args()
     tip = git("rev-parse", "origin/main").strip()
     bord = git("show", f"{tip}:{BORD}")
+    if args.werklijst:
+        print("TEAM-DORTUS", tip, BORD)
+        print("Lees vóór uitvoering de taakdetails en stops. Rolopdrachten zijn geen bewijs van start.")
+        print(*werklijst(bord), sep="\n")
     if args.onderzoek:
         print(onderzoek(bord))
         print("Log overgeslagen. Controlepunt blijft staan.")

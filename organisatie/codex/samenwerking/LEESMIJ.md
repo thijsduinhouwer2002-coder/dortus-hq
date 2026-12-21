@@ -1,5 +1,7 @@
 # Leiding en samenwerking binnen Dortus
 
+[Gezamenlijke werklijst](../aan-claude.md) · Alleen hier staan opdrachten. De hoofdchat verwerkt de gekozen rol met dezelfde code op het rollenbord. Bij verschil tussen bord en lijst eerst het bewijs controleren. Een historische status herstart geen taak.
+
 ## Hoofdregel 1
 
 Geen geld uitgeven of financiële verplichtingen aangaan zonder voorafgaande expliciete toestemming van Thijs. Codex neemt zelfstandig de dagelijkse operationele beslissingen voor Dortus en verdeelt het werk. Vraag geen herbevestiging voor goedgekeurd werk.
