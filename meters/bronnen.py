@@ -65,6 +65,15 @@ BRONNEN = {
     "gumroad-free-feedback": ("Gumroad gratis: Content-pagina, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     "itch-free-feedback": ("itch gratis: download-tekst, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
+    # live op itch en BOOTH (curl 21 dec 21:02-21:06 NL), stonden nog niet in de meter (v3-v4-2112.md)
+    "itch": ("gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro)", "dortus"),
+    "itch-docs-gids": ("itch Pro, link naar de docs (#first-figure)", "dortus"),
+    "itch-free": ("itch gratis, Pro-alinea naar Gumroad Pro (21 dec)", "gumroad"),
+    "itchio": ("gedeeld: itch Click Joints Pro (Studio-link, gratis kit) en itch Click Cuts (dortus.com/ja/click-cuts, BOOTH)", "gumroad"),
+    "itch-pro-free": ("itch Pro, link naar de gratis versie op itch", "elders"),
+    "itch-pro-vergelijk": ("itch Pro, vergelijking, link naar de gratis versie op itch", "elders"),
+    "booth-ja-pro": ("BOOTH Pro (JA), links naar dortus.com/ja, Gumroad Pro en BOOTH gratis", "dortus"),
+    "booth-free-cj": ("BOOTH gratis (JA), links naar Gumroad Pro en BOOTH Pro", "gumroad"),
     "free-addon-feedback": ("direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec)", "dortus"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
