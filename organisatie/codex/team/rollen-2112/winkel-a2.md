@@ -60,3 +60,47 @@ Mag:
 1. Zet de A2-3-vervanging ook letterlijk in plaatsblok-definitief.md onder stap 2a (itch Pro); daar staan nu alleen r82 en r90, en de vervanging staat alleen in de melding bovenaan. Zo mist de plaatser hem niet. De nacontrole (`list tells you` moet 0 zijn) vangt het anders pas achteraf.
 
 Eindoordeel: AKKOORD.
+
+## A2-TABS Superhive, 21 dec 2026, keurder (Claude, los van de maker)
+Gekeurd: `organisatie/codex/samenwerking/groei/superhive-a2-tabs.py` (Codex f0c241861d), opdracht PRO-2112-A2-TABS in aan-claude.md r53. Het script schrijft niets; ik heb het gedraaid op verse curl-kopieën in mijn scratchpad: https://superhivemarket.com/products/click-joints-pro/faq (200, 49861 bytes) en /docs (200, 49922 bytes). Uitkomst: "faq 1 vervangingen lokaal getest", "docs 2 vervangingen lokaal getest" (oud precies 1 keer, nieuw nog niet aanwezig, HTML-tags gelijk, terugdraaien gelijk). Toets aan claimlijst.md A2 (en A3, A6).
+
+### Tab FAQ
+Oud (1 keer live): "A joint that does not fit is skipped, and the list tells you why."
+Nieuw: "Some joints may be skipped, so check every joint before you print, even if you see no warning."
+Context: de zin volgt op "Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on our test figure with a Mixamo rig 7, and on one buyer's own Mixamo model only the two elbows." Dat is dezelfde vorm als de gekeurde Superhive-beschrijving en itch A2-3.
+
+| Telling (curl) | Voor | Na |
+|---|---|---|
+| `tells you why` | 1 | 0 |
+| `says why` | 0 | 0 |
+| `even if you see no warning` | 0 | 1 |
+
+A2: toegestane slotzin, belooft geen melding. A3: 9 of 9 alleen bij het voorbeeld. A6: geen "by hand". Leest goed. "what it skipped" bij de Pro-demo blijft; dat is wat wij zelf melden, geen productbelofte.
+Oordeel FAQ: AKKOORD.
+
+### Tab Documentation
+Vervanging 1. Oud (1 keer live): "The list shows each joint with its type and range. A joint that does not fit is skipped, and the list says why."
+Nieuw: "Check the type and range of each listed joint. Some joints may be skipped, so check every joint before you print, even if you see no warning."
+
+Vervanging 2 (checklist "Figure printing checklist"). Oud (1 keer live): "Every joint in the list placed, or skipped with a reason you have read."
+Nieuw: "Compare your model with the joints you expected. Check for missing joints even if you see no warning."
+
+| Telling (curl) | Voor | Na |
+|---|---|---|
+| `says why` | 1 | 0 |
+| `with a reason` | 1 | 0 |
+| `tells you why` | 0 | 0 |
+| `even if you see no warning` | 0 | 2 |
+| `Fit test` (Pro-testknoppen en checklist) | 5 | 5 |
+
+A2: beide beloften weg. Vervanging 1 eindigt op de toegestane slotzin. Vervanging 2 is geen letterlijke slotzin, maar belooft niets en zegt juist waar het om gaat (niet herkende botten komen niet in de lijst, dus vergelijken met wat je verwachtte). Pro-testknoppen: de alinea "Print the Fit test strip first ... click Fit test: ball or Fit test: hinge" en de checklistregel "Fit test strip printed" staan ongewijzigd; 5 treffers voor en na.
+Oordeel Documentation: AKKOORD.
+
+Moet: geen.
+
+Mag:
+1. Vervanging 1 zegt twee keer "check" na elkaar ("Check the type and range ... so check every joint"). Kan ook: "Each listed joint shows its type and range. Some joints may be skipped, ...".
+2. De checklistregels zijn toestanden ("Fit test strip printed, ..."); vervanging 2 is een opdracht in twee zinnen. In dezelfde vorm: "Every joint you expected is there; checked for missing joints, even without a warning."
+3. Neem deze drie vervangingen letterlijk op onder stap 2a in plaatsblok-definitief.md, met deze tellingen als nacontrole (Chrome, want curl kan ook 403 geven).
+
+Eindoordeel A2-TABS: FAQ AKKOORD, Documentation AKKOORD.

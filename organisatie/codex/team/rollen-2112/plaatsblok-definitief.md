@@ -9,14 +9,14 @@ Na elk stuk één regel onderaan `commercie/geplaatst.md` met de tijd uit `date`
 1. **OPGELOST en GEKEURD (nakeuring A2-3 akkoord, onderaan winkel-a2.md): itch Pro, derde A2-zin.** Vervanging staat nu in `winkel-a2.md`, blok "A2-3 itch Pro snapshot r54" (stap 2a). Oorspronkelijke melding: Live (curl 21 dec 17:3x UTC, `grep -c 'list tells you'` = 3) staat behalve r82 en r90 ook in de alinea "Results differ per model..." (snapshot `meters/winkeltekst/itch-click-joints-pro.txt` r54): "...and on one buyer's own Mixamo model only the two elbows. A joint that does not fit is skipped, and the list tells you why." `winkel-a2.md` heeft daar geen gekeurde vervanging voor. Gevolg: stap 2a op itch maakt de pagina niet A2-schoon; de nacontrole `list tells you` = 0 haalt hij niet (wordt 1). Nodig: één vervangzin in winkel-a2.md plus nakeuring. Voorstel voor de maker (niet gekeurd, niet plaatsen): dezelfde slotzin als op Superhive, "Some joints may be skipped, so check every joint before you print, even if you see no warning."
 2. **Antwoordkaarten voor nieuwe klantreacties in thijs@dortus.com (stap 4a).** Die bestaan pas als iemand de inbox gelezen heeft. Per reactie eerst een kaart en een keuring, dan pas versturen.
 3. **Gumroad-only kerstvariant** voor dortus.com. Alleen nodig als Superhive om 00:30 geen korting toont en Gumroad wel. Zonder G1 is dat niet te verwachten.
-4. **Superhive-tabbladen FAQ en Documentation:** niet in de repo als bron, dus niet nagekeken op "tells you why". De gekeurde vervanging dekt alleen de twee zinnen in de beschrijving (stap 2a).
+4. **OPGELOST en gekeurd: Superhive-tabbladen FAQ en Documentation.** Keuring "A2-TABS Superhive" onderaan `winkel-a2.md`: FAQ AKKOORD, Documentation AKKOORD. Toetsscript `organisatie/codex/samenwerking/groei/superhive-a2-tabs.py`. De drie vervangingen staan in stap 2a.
 
 ## Volgorde
 
 | Stap | Stuk | Plaatser | Wanneer (NL) |
 |---|---|---|---|
 | 1 | Superhive-controle, dan de kerstregel op /click-joints/ en /yt/ | hoofdchat (Chrome) | dashboard vóór 22:00; 23:00 en 23:30 tijdzonetest; 00:05; besluit en plaatsen 00:30 |
-| 2a | Superhive Pro: twee zinnen; itch Pro: r82 en r90 | hoofdchat (Chrome) | vanavond, vóór 00:00 |
+| 2a | Superhive Pro: beschrijving (2 zinnen), FAQ (1), Documentation (2); itch Pro: r54, r82 en r90 | hoofdchat (Chrome) | vanavond, vóór 00:00 |
 | 2b | Pro-alinea op itch gratis | hoofdchat (Chrome) | vanavond |
 | 2c | Antwoord "Too thin" op itch gratis | hoofdchat (Chrome) | vanavond |
 | 2d | Strip-regel vervangen (K3): itch gratis, Gumroad gratis, BOOTH | hoofdchat (Chrome) | alle drie vanavond |
@@ -77,7 +77,24 @@ Studio op Superhive $49 bij de variant "Superhive only": plaats de patch zoals h
   Nieuw: `5. Look and bend: drag Bend. Past the stop, the parts turn red. Check every joint before you print.`
 - Onder "Honest when it cannot". Oud: `Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on our Mixamo test figure 7, on one buyer's own Mixamo model only the two elbows. A joint that does not fit is skipped, and the list tells you why. No rig? Use the six body-part buttons.`
   Nieuw: `Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on our Mixamo test figure 7, on one buyer's own Mixamo model only the two elbows. Some joints may be skipped, so check every joint before you print, even if you see no warning. No rig? Use the six body-part buttons.`
-- Controle (Chrome, uitgelogd): op de pagina zoeken naar "tells you why" geeft 0 treffers, en "even if you see no warning" 1. Screenshot. Ook de tabbladen FAQ en Documentation doorzoeken; elke treffer daar melden (ONTBREEKT 4), niet zelf herschrijven.
+- Controle (Chrome, uitgelogd): op de beschrijvingspagina zoeken naar "tells you why" geeft 0 treffers en "even if you see no warning" 1. Screenshot.
+
+**Superhive Pro, tab FAQ** (keuring A2-TABS in `winkel-a2.md`, AKKOORD). Bestemming: Superhive-makerdashboard, product Click Joints Pro bewerken, tab FAQ. Live: https://superhivemarket.com/products/click-joints-pro/faq.
+- Oud (1 keer): `A joint that does not fit is skipped, and the list tells you why.`
+- Nieuw: `Some joints may be skipped, so check every joint before you print, even if you see no warning.`
+- De zin ervoor blijft: "Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on our test figure with a Mixamo rig 7, and on one buyer's own Mixamo model only the two elbows."
+- Controle op /faq (Chrome, of curl als die 200 geeft): `tells you why` gaat van 1 naar 0, `says why` blijft 0, `even if you see no warning` gaat van 0 naar 1.
+- Terug: de nieuwe zin weer vervangen door de oude; de tellingen worden dan weer 1, 0, 0.
+
+**Superhive Pro, tab Documentation** (keuring A2-TABS, AKKOORD). Bestemming: hetzelfde bewerkscherm, tab Documentation. Live: https://superhivemarket.com/products/click-joints-pro/docs.
+- Vervanging 1. Oud (1 keer): `The list shows each joint with its type and range. A joint that does not fit is skipped, and the list says why.`
+  Nieuw: `Check the type and range of each listed joint. Some joints may be skipped, so check every joint before you print, even if you see no warning.`
+- Vervanging 2, in de lijst "Figure printing checklist". Oud (1 keer): `Every joint in the list placed, or skipped with a reason you have read.`
+  Nieuw: `Compare your model with the joints you expected. Check for missing joints even if you see no warning.`
+- De Pro-testknoppen blijven staan ("Print the Fit test strip first ... click Fit test: ball or Fit test: hinge" en "Fit test strip printed").
+- Controle op /docs: `says why` gaat van 1 naar 0, `with a reason` van 1 naar 0, `tells you why` blijft 0, `even if you see no warning` gaat van 0 naar 2 en `Fit test` blijft 5.
+- Terug: beide nieuwe zinnen weer vervangen door de oude, in omgekeerde volgorde; de tellingen worden dan weer 1, 1, 0, 0, 5.
+- Vooraf, als er een verse kopie is: `python3 -I organisatie/codex/samenwerking/groei/superhive-a2-tabs.py <faq.html> <docs.html>`. Dat moet "faq 1 ..." en "docs 2 vervangingen lokaal getest" geven. Een fout ("Herbeoordelen") betekent dat de live tekst veranderd is: dan niet plaatsen.
 
 **itch Pro**, https://thijs-dortus.itch.io/click-joints-pro, Edit game, beschrijving.
 - r82. Oud: `Honest when it can not. A joint that does not fit is skipped, and the list tells you why and what to try.`
