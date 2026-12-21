@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-klant-20261221T205018",
+   "namespace": "dortus",
+   "value": "Voor een printvraag eerst alle lopende kaarten per houder nakijken: bijna iedereen had al een mail met 'geen herinnering' of een eigen kaart; labels zoals C1 betekenen per kaart iets anders",
+   "tags": [
+    "klant"
+   ],
+   "createdAt": 1797886218468,
+   "updatedAt": 1797886218468
+  }
+ ]
+}

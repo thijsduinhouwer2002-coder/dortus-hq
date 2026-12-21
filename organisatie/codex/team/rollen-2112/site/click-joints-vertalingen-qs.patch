@@ -1,0 +1,65 @@
+diff --git a/click-joints/de/index.html b/click-joints/de/index.html
+index 9ea242d..14601fe 100644
+--- a/click-joints/de/index.html
++++ b/click-joints/de/index.html
+@@ -84,7 +84,7 @@
+       <ol class="qs" style="grid-template-columns:1fr">
+         <li><p><strong>Charakter öffnen.</strong> Installiere Click Joints in Blender 4.2 oder neuer und importiere deinen VRoid-, VRChat- oder Mixamo-Charakter. Skaliere ihn auf etwa 30 cm.</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender mit dem frisch importierten VRoid-Beispielavatar und dem Click-Joints-Panel mit dem Knopf Figure from rig." width="600" height="402" loading="lazy" /></li>
+         <li><p><strong>Ein Klick: <em>Figure from rig</em>.</strong> Pro liest das Rig: Scharniere mit Anschlag an Ellbogen und Knien, Gelenke an Schultern, Hals und Hüften. Zieh an <em>Bend</em>: Geht ein Teil über den Anschlag, wird es rot.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="Render des VRoid-Beispielavatars nach Figure from rig, in farbige Teile geschnitten." width="800" height="1000" loading="lazy" /></li>
+-        <li><p><strong>Exportieren und drucken.</strong> <em>Export STL</em> speichert eine Datei pro Teil, in Millimetern. Druck zuerst den Passungs-Teststreifen: Jeder Drucker ist anders.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render desselben Avatars mit auseinandergezogenen Teilen an Hals, Schultern und Hüften." width="800" height="1000" loading="lazy" /></li>
++        <li><p><strong>Exportieren und drucken.</strong> <em>Export STL</em> speichert eine Datei pro Teil, in Millimetern. Bevor du die ganze Figur druckst, druck ein Gelenk aus deinem eigenen Modell und prüf, wie es passt: Jeder Drucker ist anders. Mit Pro kannst du außerdem auf <em>Fit test: ball</em> klicken (ein Pro-Knopf, nicht in der Gratisversion) und einen Teststreifen machen.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render desselben Avatars mit auseinandergezogenen Teilen an Hals, Schultern und Hüften." width="800" height="1000" loading="lazy" /></li>
+       </ol>
+     </section>
+ 
+diff --git a/click-joints/es/index.html b/click-joints/es/index.html
+index d840281..a4cdf76 100644
+--- a/click-joints/es/index.html
++++ b/click-joints/es/index.html
+@@ -84,7 +84,7 @@
+       <ol class="qs" style="grid-template-columns:1fr">
+         <li><p><strong>Abre tu personaje.</strong> Instala Click Joints en Blender 4.2 o superior e importa tu personaje de VRoid, VRChat o Mixamo. Escálalo a unos 30 cm.</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender con el avatar de ejemplo de VRoid recién importado y el panel de Click Joints con el botón Figure from rig." width="600" height="402" loading="lazy" /></li>
+         <li><p><strong>Un clic: <em>Figure from rig</em>.</strong> Pro lee el esqueleto: bisagras con tope en codos y rodillas, articulaciones en hombros, cuello y caderas. Arrastra <em>Bend</em>: si una pieza se pasa del tope, se pone roja.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="Render del avatar de ejemplo de VRoid tras Figure from rig, cortado en piezas de colores." width="800" height="1000" loading="lazy" /></li>
+-        <li><p><strong>Exporta e imprime.</strong> <em>Export STL</em> guarda un archivo por pieza, en milímetros. Imprime primero la tira de prueba de holgura: cada impresora es distinta.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render del mismo avatar con las piezas separadas en cuello, hombros y caderas." width="800" height="1000" loading="lazy" /></li>
++        <li><p><strong>Exporta e imprime.</strong> <em>Export STL</em> guarda un archivo por pieza, en milímetros. Antes de imprimir la figura entera, imprime una articulación de tu propio modelo y comprueba cómo encaja: cada impresora es distinta. Con Pro también puedes pulsar <em>Fit test: ball</em> (un botón de Pro, no está en la versión gratis) para hacer una tira de prueba.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render del mismo avatar con las piezas separadas en cuello, hombros y caderas." width="800" height="1000" loading="lazy" /></li>
+       </ol>
+     </section>
+ 
+diff --git a/click-joints/fr/index.html b/click-joints/fr/index.html
+index eb42c84..6b2d285 100644
+--- a/click-joints/fr/index.html
++++ b/click-joints/fr/index.html
+@@ -84,7 +84,7 @@
+       <ol class="qs" style="grid-template-columns:1fr">
+         <li><p><strong>Ouvrez votre personnage.</strong> Installez Click Joints dans Blender 4.2 ou plus récent et importez votre personnage VRoid, VRChat ou Mixamo. Mettez-le à environ 30 cm.</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender avec l&#x27;avatar d&#x27;exemple VRoid tout juste importé et le panneau Click Joints avec le bouton Figure from rig." width="600" height="402" loading="lazy" /></li>
+         <li><p><strong>Un clic : <em>Figure from rig</em>.</strong> Pro lit le squelette : charnières avec butée aux coudes et aux genoux, articulations aux épaules, au cou et aux hanches. Faites glisser <em>Bend</em> : si une pièce dépasse la butée, elle passe au rouge.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="Rendu de l&#x27;avatar d&#x27;exemple VRoid après Figure from rig, découpé en pièces de couleur." width="800" height="1000" loading="lazy" /></li>
+-        <li><p><strong>Exportez et imprimez.</strong> <em>Export STL</em> enregistre un fichier par pièce, en millimètres. Imprimez d'abord la bande de test de jeu : chaque imprimante est différente.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Rendu du même avatar avec les pièces écartées au cou, aux épaules et aux hanches." width="800" height="1000" loading="lazy" /></li>
++        <li><p><strong>Exportez et imprimez.</strong> <em>Export STL</em> enregistre un fichier par pièce, en millimètres. Avant d'imprimer la figurine entière, imprimez une articulation de votre propre modèle et vérifiez comment elle s'emboîte : chaque imprimante est différente. Avec Pro, vous pouvez aussi cliquer sur <em>Fit test: ball</em> (un bouton Pro, absent de la version gratuite) pour créer une bande de test.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Rendu du même avatar avec les pièces écartées au cou, aux épaules et aux hanches." width="800" height="1000" loading="lazy" /></li>
+       </ol>
+     </section>
+ 
+diff --git a/click-joints/id/index.html b/click-joints/id/index.html
+index 44c39ce..ae0aa5e 100644
+--- a/click-joints/id/index.html
++++ b/click-joints/id/index.html
+@@ -84,7 +84,7 @@
+       <ol class="qs" style="grid-template-columns:1fr">
+         <li><p><strong>Buka karaktermu.</strong> Pasang Click Joints di Blender 4.2 atau lebih baru, lalu impor karakter VRoid, VRChat atau Mixamo kamu. Skalakan ke sekitar 30 cm.</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender dengan avatar contoh VRoid yang baru diimpor dan panel Click Joints dengan tombol Figure from rig." width="600" height="402" loading="lazy" /></li>
+         <li><p><strong>Satu klik: <em>Figure from rig</em>.</strong> Pro membaca rig-nya: engsel dengan batas di siku dan lutut, sendi di bahu, leher dan pinggul. Geser <em>Bend</em>: kalau sebuah bagian lewat batas, warnanya jadi merah.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="Render avatar contoh VRoid setelah Figure from rig, terpotong jadi bagian berwarna." width="800" height="1000" loading="lazy" /></li>
+-        <li><p><strong>Export dan print.</strong> <em>Export STL</em> menyimpan satu file per bagian, dalam milimeter. Print dulu strip tes kelonggaran: tiap printer beda-beda.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render avatar yang sama dengan bagian-bagian terpisah di leher, bahu dan pinggul." width="800" height="1000" loading="lazy" /></li>
++        <li><p><strong>Export dan print.</strong> <em>Export STL</em> menyimpan satu file per bagian, dalam milimeter. Sebelum print figure utuh, print dulu satu sendi dari modelmu sendiri dan cek pasnya: tiap printer beda-beda. Dengan Pro, kamu juga bisa klik <em>Fit test: ball</em> (tombol Pro, tidak ada di versi gratis) untuk membuat strip tes.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render avatar yang sama dengan bagian-bagian terpisah di leher, bahu dan pinggul." width="800" height="1000" loading="lazy" /></li>
+       </ol>
+     </section>
+ 
+diff --git a/click-joints/pt/index.html b/click-joints/pt/index.html
+index c995f35..bc073a6 100644
+--- a/click-joints/pt/index.html
++++ b/click-joints/pt/index.html
+@@ -84,7 +84,7 @@
+       <ol class="qs" style="grid-template-columns:1fr">
+         <li><p><strong>Abra seu personagem.</strong> Instale o Click Joints no Blender 4.2 ou mais novo e importe seu personagem do VRoid, VRChat ou Mixamo. Deixe com uns 30 cm.</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender com o avatar de exemplo do VRoid recém-importado e o painel do Click Joints com o botão Figure from rig." width="600" height="402" loading="lazy" /></li>
+         <li><p><strong>Um clique: <em>Figure from rig</em>.</strong> O Pro lê o rig: dobradiças com limite de dobra nos cotovelos e joelhos, juntas nos ombros, pescoço e quadris. Arraste <em>Bend</em>: se uma peça passar do limite, ela fica vermelha.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="Render do avatar de exemplo do VRoid depois do Figure from rig, cortado em peças coloridas." width="800" height="1000" loading="lazy" /></li>
+-        <li><p><strong>Exporte e imprima.</strong> <em>Export STL</em> salva um arquivo por peça, em milímetros. Imprima primeiro a tira de teste de folga: cada impressora é diferente.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render do mesmo avatar com as peças separadas no pescoço, ombros e quadris." width="800" height="1000" loading="lazy" /></li>
++        <li><p><strong>Exporte e imprima.</strong> <em>Export STL</em> salva um arquivo por peça, em milímetros. Antes de imprimir o boneco inteiro, imprima uma articulação do seu próprio modelo e veja como ela encaixa: cada impressora é diferente. Com o Pro, você também pode clicar em <em>Fit test: ball</em> (um botão do Pro, não está na versão grátis) para fazer uma tira de teste.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render do mesmo avatar com as peças separadas no pescoço, ombros e quadris." width="800" height="1000" loading="lazy" /></li>
+       </ol>
+     </section>
+ 

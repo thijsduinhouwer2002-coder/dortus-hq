@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-uitvinder-20261221T205208",
+   "namespace": "dortus",
+   "value": "Verboden-zinnenlijst vindt alleen eerder afgekeurde formuleringen (6 van 15 eigen varianten); handmatig nalezen vond nog 1 A2 live; toegestaan mag verboden niet overstemmen",
+   "tags": [
+    "uitvinder"
+   ],
+   "createdAt": 1797886328460,
+   "updatedAt": 1797886328460
+  }
+ ]
+}

@@ -6,8 +6,10 @@ Raakt geen productcode aan: leest alleen de bron (bl_label) en git-data.
   python organisatie/controle/claimscan.py --lijst            # id en url per pagina (om met curl op te halen)
   python organisatie/controle/claimscan.py --map <map>        # scan <map>/<id>.txt (opgehaalde pagina's)
   python organisatie/controle/claimscan.py --pakket           # alleen de pakketlijst tonen
+  python organisatie/controle/claimscan.py --map <map> --zinnen   # ook de verboden zinnen uit claimzinnen.json (A1, A2)
 
-Exit 0: geen alarm. Exit 1: alarm. Exit 2: niet alles gelezen (pagina ontbreekt, minder dan MIN_ZINNEN zinnen,\nbron niet gevonden, of een fout). Exit 3: alarm en niet alles gelezen.
+Exit 0: geen alarm. Exit 1: alarm. Exit 2: niet alles gelezen (pagina ontbreekt, minder dan MIN_ZINNEN zinnen,
+bron niet gevonden, of een fout). Exit 3: alarm en niet alles gelezen.
 Woordenlijst: organisatie/controle/claimwoorden.json (vooraf vastgelegd, zie de uitleg daarin).
 """
 import argparse
@@ -21,6 +23,7 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parents[2]
 BRON = WORTEL / "producten/blender-gewrichten/click_joints"
 WOORDEN = Path(__file__).with_name("claimwoorden.json")
+ZINNEN = Path(__file__).with_name("claimzinnen.json")
 
 
 def knoppen(zonder_betaald):
@@ -129,12 +132,29 @@ def scan(zinnen, product, cfg, pakket, versheid, venster=0):
     return alarmen
 
 
+def zin_scan(zinnen, regels):
+    """Verboden zinnen (claimzinnen.json): per zin, los van het pakket. Geeft (regel, 'zin', reden, zin)."""
+    alarmen, gezien = [], set()
+    for zin in zinnen:
+        if zin in gezien:
+            continue
+        gezien.add(zin)
+        for naam, r in regels.items():
+            if any(re.search(t, zin, re.I) for t in r.get("toegestaan", [])):
+                continue
+            treffer = next((v for v in r["verboden"] if re.search(v, zin, re.I)), None)
+            if treffer:
+                alarmen.append((naam, "zin", f"verboden zin ({r['waarom'].split('.')[0]}); patroon {treffer}", zin[:160]))
+    return alarmen
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--map", help="map met <id>.txt per pagina")
     ap.add_argument("--lijst", action="store_true")
     ap.add_argument("--pakket", action="store_true")
+    ap.add_argument("--zinnen", action="store_true", help="ook de verboden zinnen uit claimzinnen.json toetsen")
     ap.add_argument("--venster", type=int, default=0, help="proef: zinnen ervoor die meetellen voor Pro (standaard 0)")
     a = ap.parse_args()
     cfg = json.loads(WOORDEN.read_text(encoding="utf-8"))
@@ -173,6 +193,8 @@ def main():
             ontbreekt.append(p["id"])
             continue
         alarmen = scan(zinnen, p["product"], cfg, pakket, versheid, a.venster)
+        if a.zinnen:
+            alarmen += zin_scan(zinnen, json.loads(ZINNEN.read_text(encoding="utf-8"))["regels"])
         totaal += len(alarmen)
         print(f"\n{p['id']} ({p['product']}): {len(alarmen)} alarm" + ("" if alarmen else ", stil"))
         for naam, ctx, reden, zin in alarmen:

@@ -1,0 +1,6 @@
+N5-proefset: 0 van 25 met alarm (verwacht 0)
+claimlijst A1 verboden: 3 van 3 gevonden
+claimlijst A2 verboden: 8 van 8 gevonden
+claimlijst toegestaan: 0 van 4 met alarm (verwacht 0)
+claims-hero.patch: oud 3 van 3 regels met treffer; nieuw 0 van 3 met alarm (verwacht 0)
+ja-a2.patch: oud 9 van 18 regels met treffer; nieuw 0 van 18 met alarm (verwacht 0)

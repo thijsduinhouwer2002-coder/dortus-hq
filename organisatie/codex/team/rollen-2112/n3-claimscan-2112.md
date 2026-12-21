@@ -123,3 +123,68 @@ Controle na plaatsen, met `curl -sL <url> | grep -c '<patroon>'`:
 Terugdraaien: de oude zin letterlijk terugzetten. Dan gelden weer de tellingen onder "Nu".
 
 Les voor claimscan: A1 en A2 gaan over wat de functie doet, niet over welke functie er is. Een functielijst vindt ze dus niet. Wil je ze meenemen, dan moet er een tweede lijst met verboden zinnen uit `claimlijst.md` bij komen. Die lijst eerst vooraf vastleggen.
+
+## Verboden zinnen A1 en A2: `--zinnen` (21 dec, 21:40 tot 21:50 NL)
+- `organisatie/controle/claimzinnen.json`: 11 patronen voor A1 (EN, DE, ES, FR, PT, ID, JA) en 9 voor A2 (EN, JA), elk met een paar toegestane zinnen die stil moeten blijven.
+  - Bron: `claimlijst.md` A1, A2 en de tabel A2-live, de vertalingen van A1 uit de run van 20:08 UTC, en de JA-vormen uit `site/ja-a2-keuring.md` r23.
+  - **Vastgelegd om 20:43:57 UTC, sha256 `2a13482056201ebf74010afd6492db34683c5bf9c24fe85ca5d27fbd53dff29a`.** Dat was vóór de eerste proef (20:44:29) en vóór de live run (20:44:50). Daarna niet gewijzigd.
+- `claimscan.py --zinnen` leest die lijst en toetst elke zin los, zonder pakket of context. Een zin met een toegestaan patroon blijft stil.
+- Proef: `n5-proef/claimzinnen_proef.py`, uitslag in `n5-proef/claimzinnen-proef.txt`.
+
+| Proef | Uitslag |
+|---|---|
+| N5-proefset (K3 oud en nieuw, JA-gidsen oud en nieuw, de 4 zinnen die moeten blijven): hier staat geen A1 of A2 in | 0 van 25 met alarm |
+| Verboden zinnen letterlijk uit claimlijst A1 | 3 van 3 gevonden |
+| Verboden zinnen letterlijk uit claimlijst A2 en A2-live | 8 van 8 gevonden |
+| Toegestane zinnen uit claimlijst A1 en A2 | 0 van 4 met alarm |
+| `claims-hero.patch`, oud tegen nieuw | oud 3 van 3 met treffer, nieuw 0 van 3 met alarm |
+| `site/ja-a2.patch`, oud tegen nieuw | oud 9 van 18 met treffer, nieuw 0 van 18 met alarm |
+
+Van de 9 oude JA-regels zonder treffer zijn er minstens 3 echte A1- of A2-zinnen die de lijst mist:
+- 「入らなかった関節はその理由も表示されるので」 (A2)
+- 「スキップした関節の理由が表示される」 (A2)
+- 「キャラクター全体をスケルトンからワンクリックで仕上げます」 (A1)
+
+De vaste JA-patronen vragen 一覧, パネル of リスト vlak bij 理由, of 全身 of フィギュア全体. De andere 6 missers gaan over iets anders (A6 "met de hand", het demo-aanbod, of JSON-LD zonder A1 of A2). **Ik heb de lijst niet bijgesteld:** dan was de vastlegging vooraf weg. Bijstellen kan in een volgende ronde, opnieuw vooraf vastgelegd.
+
+**Live, 5 winkelpagina's (curl 20:44:50 UTC, alle 200), `claimscan.py --map <kladmap> --zinnen`:**
+
+| Pagina | Zinnen | Alarmen (functies en zinnen) |
+|---|---|---|
+| itch gratis | 121 | 0 |
+| itch Pro | 257 | 0 |
+| Gumroad Free | 33 | 0 |
+| BOOTH 9296940 | 56 | 0 |
+| BOOTH 9296907 | 21 | 0 |
+
+De uitkomst is 0, zoals verwacht. De itch-vervangingen van de hoofdchat staan live: `gives the whole figure` 0 en `the whole figure in one click` 0. itch Pro zegt nu "Figure from rig: joints from your rig in one click, with end stops from the rig".
+
+**Toch nog een echte A2-zin live, gemist door de lijst.** Bij het nalezen met de hand van alle zinnen met reason, 理由, whole, 全体, every joint, all joints en tells you:
+
+| Pagina | Staat nu live (GEZIEN, curl 20:44 UTC) | Waarom A2 | Vervangzin (voorstel, eerst keuren) |
+|---|---|---|---|
+| itch Pro, https://thijs-dortus.itch.io/click-joints-pro | `Click Figure from rig and check the list: each joint with its range, and a reason for any joint it skipped.` | "any joint it skipped" belooft een reden bij elk overgeslagen gewricht. Een bot dat niet herkend wordt, staat niet in de lijst (claimlijst A2, Cat Pilot). | `Click Figure from rig and check the list: each joint it placed, with its range.` Alleen inkorten, geen nieuwe belofte. De slotzin "some joints may be skipped, so check every joint … even if you see no warning" staat al op de pagina. |
+
+Na plaatsen geeft `curl -sL https://thijs-dortus.itch.io/click-joints-pro | grep -c 'a reason for any joint it skipped'` 0 (nu 1).
+
+Andere zinnen die ik bewust laat staan:
+- "hips are skipped with a reason": gaat over geprobeerde heupen, en die krijgen wel een reden.
+- "the panel tells you why": de wandcontrole.
+- "and tells you; under 0.8 mm": de Tight-maat.
+- 「体全体を動かせるフィギュアにしたいなら」: een vraag, geen belofte.
+
+Les:
+- De gemiste itch-zin zegt "a reason for any joint it skipped". Dat is dezelfde belofte als A2, maar in andere woorden.
+- Een lijst met verboden zinnen vindt alleen wat al eens is afgekeurd. Een nieuwe formulering ziet hij niet.
+- Met de hand nalezen bleef nodig: daarin vond ik 1 echte A2-zin op 5 pagina's.
+
+Keuring `--zinnen`: `n3-claimzinnen-keuring.md` (aparte keurder, één keuring), **Akkoord: ja**, geen moet-punten. Verwerkt uit de kan-lijst:
+- De live run hierboven gaf exitcode 2, omdat de andere 23 pagina's bewust niet zijn opgehaald. "0" in de tabel gaat over het aantal alarmen.
+- BOOTH via `.json` leest alleen de beschrijving. Bij Pro zijn dat 21 zinnen tegen ongeveer 200 in de html. De keurder haalde de html van beide BOOTH-pagina's door dezelfde scan: ook 0 alarmen.
+
+Open, voor een volgende versie die weer vooraf wordt vastgelegd:
+- Toegestaan zet nu een hele zin stil, ook als er een verboden stuk in staat (keurder A4).
+- `tells you (which|why)` is te breed, zonder "skip" ernaast (A3).
+- Een paar vormen ontbreken: entire, complete, whole character, "reason for any joint", "shows you why", en de 3 JA-zinnen.
+- BOOTH als html ophalen.
+- Op itch gratis de slotzin gelijktrekken met die van Gumroad (keurder A12).

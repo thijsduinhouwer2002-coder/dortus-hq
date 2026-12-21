@@ -1,0 +1,37 @@
+{
+  "_uitleg": "Vooraf vastgelegde lijst verboden zinnen voor claimscan.py --zinnen (N3, TIEN-2112). Bron: organisatie/codex/team/rollen-2112/claimlijst.md, rijen A1 en A2 en tabel A2-live, plus de vertalingen van A1 die op dortus.com stonden (claimscan-run 21 dec 20:08 UTC) en de JA-vormen van A2 uit site/ja-a2-keuring.md r23. Patronen zijn Python-regex, hoofdletters tellen niet, en worden per zin getoetst. Een zin met een patroon uit 'toegestaan' blijft stil. Na de eerste run alleen wijzigen met een regel in n3-claimscan-2112.md: wat, waarom, en dat het een bijstelling achteraf is.",
+  "regels": {
+    "A1": {
+      "waarom": "Niet elk gewricht wordt geplaatst (Mixamo 7 van 9). Belofte van de hele figuur in één klik.",
+      "verboden": [
+        "\\b(does|do|gives|cuts|turns)\\b[^.!?]{0,40}\\bwhole\\b[^.!?]{0,20}\\bfigure",
+        "\\bwhole (rigged )?figure (in|with|from) (one|a single) (click|button)",
+        "\\bwhole (rigged )?figure from (its|your) rig",
+        "\\bplaces all (of )?(the )?(main )?joints\\b",
+        "die ganze Figur mit einem Klick",
+        "la figura (entera|completa) con un clic",
+        "la figurine enti[eè]re en un clic",
+        "o boneco inteiro com um clique",
+        "figure utuh dengan satu klik",
+        "(全身|フィギュア全体)[^。]{0,15}(ワンクリック|1クリック|ボタン(一つ|1つ))",
+        "すべての(主な)?関節を[^。]{0,15}(ワンクリック|1クリック|ボタン(一つ|1つ))"
+      ],
+      "toegestaan": ["joints from your rig in one click", "places the joints in one click"]
+    },
+    "A2": {
+      "waarom": "Een gewricht waarvan het bot niet herkend wordt, komt nooit in de lijst Skipped. Belofte dat Pro altijd zegt welk gewricht en waarom.",
+      "verboden": [
+        "\\b(the list|Pro|it) tells you (which|why)\\b",
+        "\\bwhich joint it skipped and why\\b",
+        "\\bskip(s|ped)?\\b[^.!?]{0,40}\\b(tells you|with the reason|and why)\\b",
+        "\\bafter Skipped: with the reason\\b",
+        "理由(が|を)?[^。]{0,6}(一覧|パネル|リスト)[^。]{0,6}(表示|出ます)",
+        "(一覧|パネル|リスト)に理由",
+        "理由付きでスキップ",
+        "Pro ?が表示する一覧を確認",
+        "入らなかった関節の理由"
+      ],
+      "toegestaan": ["even if you see no warning", "警告が出ていなくても"]
+    }
+  }
+}

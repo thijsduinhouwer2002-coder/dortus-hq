@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T205034",
+   "namespace": "dortus",
+   "value": "Keuring claimscan op BOOTH: de .json geeft alleen description (21 van 200 zinnen bij Pro); haal ook de html en scan die",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797886234854,
+   "updatedAt": 1797886234854
+  }
+ ]
+}

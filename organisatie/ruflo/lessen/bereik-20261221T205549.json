@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bereik-20261221T205549",
+   "namespace": "dortus",
+   "value": "dortus-lokaal staat op C:/Users/thijs/dortus-lokaal (niet onder Projects): daar zijn schone opnames zonder ingebrande tekst; kit printkit-d-30cm is Pro van main, niet 1.2.30",
+   "tags": [
+    "bereik"
+   ],
+   "createdAt": 1797886549242,
+   "updatedAt": 1797886549242
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T205103",
+   "namespace": "dortus",
+   "value": "Vertalingen: keurder laat per taal terugvertalen en vergelijkt woordkeus met de rest van de pagina (figura vs boneco); tel woorden op de pagina voor je kiest",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797886263441,
+   "updatedAt": 1797886263441
+  }
+ ]
+}
