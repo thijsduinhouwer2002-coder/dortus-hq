@@ -1,5 +1,7 @@
 # AGENTS.md (voor Codex)
 Lees eerst CLAUDE.md: de harde regels daar gelden ook voor jou en gaan voor elke opdracht.
+Voor TEAM-DORTUS en bij hervatting na inkorten eerst na ophalen van main het actieve deel van `organisatie/codex/aan-claude.md` lezen en vanuit de repomap `python3 organisatie/codex/samenwerking/nieuw.py` draaien. Volg voor deze taken de actuele verdeling boven oudere voorraad en algemene pauzes. Specifieke stops, rechten en keuringen blijven gelden. Lees vóór nieuw maakwerk `organisatie/codex/samenwerking/onderzoek.md` en pas de 20 tot 30 minuten toe. Bij afwijzing in dezelfde ronde oorzaak, eigenaar, volgende proef of gemotiveerde stop vastleggen. Alleen gecontroleerde openbare plaatsingen zijn live.
+
 Het belangrijkste:
 - Eén doel: geld. Focus is Click Joints, daarna Click Bind (producten/bind-to-rig/). Alleen producten die zichzelf verkopen: geen diensten, geen verkoop via gesprekken of uren.
 - De repo is openbaar: nooit persoonsgegevens, mailadressen van personen, sleutels of auth-bestanden. Draai `python3 organisatie/controle/check.py` voor elke commit.
@@ -10,7 +12,7 @@ Het belangrijkste:
 - Grote bestanden (video, renders boven 1 MB) niet in git; zet het pad buiten de repo in je bericht.
 - Niets gaat naar buiten (winkels, socials, mail): je zet klaar in organisatie/codex/ en de hoofdchat plaatst.
 - Elk cijfer GEZIEN, DERDEN (met link) of GOK. Nooit beweren dat wij printten of dat het klikt. Geen AI in titels, geen AI-beelden.
-- Klaar? Zet bovenaan organisatie/codex/aan-claude.md één regel: `KLAAR <tijd NL> <pad> <wat>`.
+- Werk voor TEAM-DORTUS de bestaande taak bij en controleer ook zonder logwijziging open overdrachten en bewijs. Voor ander werk zet bovenaan organisatie/codex/aan-claude.md één regel: `KLAAR <tijd NL> <pad> <wat>`.
 - Nederlands, gewone woorden, geen gedachtestreepjes.
 
 ## Gereedschap op de HP (Claude 16 dec)

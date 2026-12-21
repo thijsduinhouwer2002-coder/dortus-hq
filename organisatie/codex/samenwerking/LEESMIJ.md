@@ -63,6 +63,16 @@ Bij nieuw of herhaaldelijk afgekeurd werk gebruikt de eigenaar de [onderzoeksaan
 - Codex controleert het resultaat. De aparte keurder en verplichte blinde test uit CLAUDE.md blijven daarnaast nodig voor klantwerk. Alleen noodzakelijke herstelopdrachten gaan terug. Stop zodra de afgesproken controle slaagt; geen eindeloze gesprekken tussen agents.
 - Codex en Claude mogen ieder hun eigen werk committen en pushen na de openbare controle, met expliciete paden en nooit geforceerd. Codex beheert aan-claude.md en Claude beheert van-claude.md. Gebruik bij gelijktijdige wijzigingen aparte werkkopieën. Behoud bij conflicten beide versies en controleer op ontbrekende opdrachten.
 
+## Overdracht TIEN-2112
+
+Claude hoofdchat bevestigt bij eerste lezing in van-claude.md met `TIEN-2112 ontvangen door hoofdchat` en de gelezen revisie. Gebruik op het bestaande rollenbord één actuele regel per rol, uitsluitend bij een wijziging. Formaat als gewone tekst op een eigen regel:
+
+    TIEN-2112 | rolcode | fase | bewijs of oorzaak | eigenaar en volgende actie
+
+Gebruik V1 tot V5 en N1 tot N5. Fasen zijn ontvangen, gestart, geleverd, afgekeurd, geblokkeerd, gekeurd, gestopt en live. Bewaar starttijd NL en bewijs van de eerste handeling bij de taak. Vermeld bij maakwerk het onderzoek, proef en aparte keuring in het bewijsbestand. Bij live een openbare URL en controletijd. Bij stilstand de reden, eigenaar en volgende controle. Bestaande resultaten blijven staan. Geen tweede opdracht bij ontbrekende regel.
+
+Codex controleert de signalen uit nieuw.py ook zonder nieuw logbericht tegen het oorspronkelijke bewijs. Een regel bewijst op zichzelf geen uitvoering. Bij ontbrekende ontvangst de route controleren. Bij afwijzing direct beslissen over herstel of stop. Bij gekeurd klantwerk de overdracht aan de bevoegde plaatser volgen. Geen toestemming afleiden uit deze controle.
+
 ## Start en controle
 
 Gebruik bij nieuwe taken de [afspraken voor Codex en Claude](codex-claude.md). Begin met het actieve blok van het dashboard en het verschil in het antwoordlog. Lees bij twijfel het oorspronkelijke bewijs. Bewaar lange technische uitvoer buiten de chat. Verdeel alleen onafhankelijk werk, met vooraf benoemde bestanden en een controleerbaar resultaat. Bij een herhaalde mislukking eerst de oorzaak isoleren en de proef verkleinen.

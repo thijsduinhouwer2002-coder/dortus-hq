@@ -39,6 +39,49 @@ def onderzoek(bord):
     return " | ".join(rijen[0])
 
 
+ROLLENBORD = "organisatie/codex/team/rollen-2112/bord.md"
+
+
+def overdracht(log, rollen):
+    """Toon ook open punten van vóór het controlepunt. Geen automatische keuring."""
+    if not re.search(r"TIEN-2112 ontvangen door hoofdchat\b", log, re.I):
+        yield "TIEN-2112 ontvangst hoofdchat onbevestigd. Controleer verbinding en origineel."
+    taken = {}
+    codes = [f"{groep}{i}" for groep in "VN" for i in range(1, 6)]
+    for regel in rollen.splitlines():
+        if not regel.startswith("TIEN-2112 |"):
+            continue
+        velden = [x.strip() for x in regel.split("|")]
+        if len(velden) != 5 or velden[1] not in codes:
+            yield "Ongeldige rolregel. Controleer het bord."
+            continue
+        _, code, fase, bewijs, actie = velden
+        taken.setdefault(code, []).append((fase, bewijs, actie))
+    ontbreekt = []
+    for code in codes:
+        regels = taken.get(code, [])
+        if not regels:
+            ontbreekt.append(code)
+            continue
+        if len(regels) != 1:
+            yield f"{code} dubbele rolregel. Controleer overlap."
+            continue
+        fase, bewijs, actie = regels[0]
+        if not bewijs or not actie or bewijs in ("-", "?") or actie in ("-", "?"):
+            yield f"{code} onvolledig bewijs of vervolg."
+        if fase == "live" and not re.search(r"https?://[^\s]+", bewijs):
+            yield f"{code} openbare bestemming ontbreekt."
+        advies = {
+            "ontvangen": "controleer start", "gestart": "controleer voortgang",
+            "geleverd": "controleer onafhankelijke keuring", "gekeurd": "controleer overdracht",
+            "afgekeurd": "beslis herstel of stop", "geblokkeerd": "controleer blokkade",
+            "gestopt": "toets stopreden", "live": "verifieer openbare bestemming",
+        }
+        yield f"{code} {advies.get(fase, 'onbekende fase')} | {actie}"
+    if ontbreekt:
+        yield "Geen rolregel, controleer origineel voor " + ", ".join(ontbreekt)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--onderzoek", action="store_true", help="Hervat alleen het onderzoek")
@@ -49,6 +92,9 @@ def main():
         print(onderzoek(bord))
         print("Log overgeslagen. Controlepunt blijft staan.")
         return
+    if "TIEN-2112" in bord.split("\n---\n", 1)[0]:
+        for melding in overdracht(git("show", f"{tip}:{LOG}"), git("show", f"{tip}:{ROLLENBORD}")):
+            print(melding)
     match = re.search(r"sinds \[dit controlepunt\]\([^)]*/blob/([0-9a-f]{40})/", bord)
     if not match:
         raise SystemExit("Controlepunt ontbreekt. Lees het log handmatig.")

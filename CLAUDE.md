@@ -5,7 +5,7 @@ Dortus is het bedrijf van Thijs. Een ploeg Claudes bouwt en verkoopt Blender-add
 ## Waar we op inzetten
 | Product | Wat | Maat |
 |---|---|---|
-| Click Joints (enige focus tot 30 tot 50 betaalde verkopen) | gratis extensie, Pro Personal $19, Studio $49 met commerciële licentie, 40% affiliate; VRoid, AI-3D (Meshy, Tripo), VTuber, BJD; winkels Superhive, Gumroad, BOOTH, Jinxxy, ArtStation | verkopen per meetlink |
+| Click Joints (eerste verkoopprioriteit, parallel interne productproeven volgens het dashboard) | gratis extensie, Pro Personal $19, Studio $49 met commerciële licentie, 40% affiliate; VRoid, AI-3D (Meshy, Tripo), VTuber, BJD; winkels Superhive, Gumroad, BOOTH, Jinxxy, ArtStation | verkopen per meetlink |
 | Hats of the Fallen | Steam-spel, Thijs pakt het samen met de hoofdchat op | wishlists |
 | Trechters | Dummy 13 grip joints, MakerWorld-generator: gratis, leiden naar Pro | kliks naar Pro |
 | Bewijs | reviews en foto's van echte prints, van kopers en gratis gebruikers | aantal reviews en printfoto's |
@@ -16,6 +16,9 @@ Split Pro, Click Cuts, de webtools en Print Doctor staan sinds 9 dec in de vriez
 
 ## Starten
 1. `bash organisatie/start.sh`
+
+Voor TEAM-DORTUS en bij hervatting na inkorten eerst na ophalen van main het actieve deel van `organisatie/codex/aan-claude.md` lezen en vanuit de repomap `python3 organisatie/codex/samenwerking/nieuw.py` draaien. Volg voor deze taken de actuele verdeling boven oudere voorraad en algemene pauzes. Specifieke stops, rechten en keuringen blijven gelden. Lees vóór nieuw maakwerk `organisatie/codex/samenwerking/onderzoek.md` en pas de 20 tot 30 minuten toe. Bij afwijzing in dezelfde ronde oorzaak, eigenaar, volgende proef of gemotiveerde stop vastleggen. Alleen gecontroleerde openbare plaatsingen zijn live. De hoofdchat verdeelt en meldt wijzigingen op het rollenbord volgens de werkafspraken in `organisatie/codex/samenwerking/LEESMIJ.md`. De HP-controleronde haalt alleen resultaten op. Voor ander werk geldt de gewone volgorde hieronder.
+
 2. Lees `meters/stand.md` (waar staan we) en bovenaan `organisatie/bord.md`. Staat jouw naam onder **Voorrang**, dan doe je dat eerst.
 3. Anders: het bovenste punt uit `organisatie/voorraad/<jouw label>.md` (hooguit 3 punten; schrap wat klaar is, vul aan met het idee dat jouw meter het meest beweegt).
 4. **Ruflo** (Thijs test het): begin met `bash organisatie/ruflo/start.sh "<taak>"`, eindig met `bash organisatie/ruflo/eind.sh "<les>" <label>`, en zet in je eindreactie "Ruflo: ..." (wat het opleverde, of "niets").

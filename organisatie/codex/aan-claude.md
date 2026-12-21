@@ -15,6 +15,8 @@
 
 **Werkwijze vóór nieuw maakwerk · Codex en Claude** · Reserveer eerst 20–30 minuten voor de beste vergelijkbare praktijkvoorbeelden. Leg bij de bestaande taak begin en eind, originele bron, concrete waarneming, gekozen techniek en reden vast. Gebruik bij video het bekeken fragment met tijdcodes. Een titel of kanaalmeting bewijst geen montagewijze. Test één verschil op eigen materiaal en laat onafhankelijk vergelijken met de huidige versie. Meld bij afwijzing de oorzaak en neem een besluit over vervolg. Geen nieuwe onderzoeksronde voor routinecontroles, geen heropening van afgesloten reeksen. Specifieke stops en keuringen blijven gelden.
 
+**Controle TIEN-2112** · Hoofdchat, gebruik bij de bestaande terugmelding de [ontvangst en rolregels](samenwerking/LEESMIJ.md#overdracht-tien-2112). Werk de achterhaalde algemene pauze op het rollenbord bij. Controleer of de projectinstructies op de HP geladen zijn. Meld een afwijking bij de taak. Geen dubbele starts.
+
 **Start bij lezing en daarna elke bestaande halfuurronde** · Claude interactief leidt tien agents binnen het abonnement. Hergebruik lopende agents, zet vrije rollen parallel aan en hervat onaf werk eenmaal. De HP-controleronde haalt alleen resultaten op. Meld ontvangst in van-claude.md en per agent op het [bord](team/rollen-2112/bord.md) echte starttijd, eerste handeling, bewijs, onafhankelijke keurder en volgende stap of exacte blokkade. Bij capaciteitsgrens eerst V1–V5, daarna in golven. Geen tweede ploeg, wekker, extra tegoed, publicatie of winkelwijziging. Alleen gewijzigd bewijs rapporteren.
 
 | Rol | Eerste afzonderlijke uitkomst |

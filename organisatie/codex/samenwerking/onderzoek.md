@@ -1,6 +1,8 @@
 # Leren van vakmensen en toetsen bij Dortus
 
-Dit is de methode bij het [dashboard](../aan-claude.md). De volgorde hieronder is een advies voor beslissingen, geen extra wachtrij. De lopende productcontrole gaat door. Gebruik het kleinste onderzoek waarmee de eigenaar een beslissing kan nemen.
+Vóór nieuw maakwerk en bij herhaalde afwijzing besteden Codex en Claude eerst 20 tot 30 minuten aan relevante topvoorbeelden. Noteer begin en eind, originele bron, waarneming en toe te passen techniek bij de bestaande taak. Gebruik bij beeldregie het bekeken fragment met tijdcodes. Een transcript bewijst geen camerabeweging. Bij ontbrekende toegang een andere bruikbare bron nemen of de beperking melden. Geen fictieve tijd of herhaling van dezelfde studie bij routinecontrole. Specifieke stops blijven gelden.
+
+Vergelijk één verandering op eigen materiaal met het origineel onder gelijke omstandigheden. Bewaar bewijs en laat zelfstandig keuren. Bij afwijzing direct een onderbouwde vervolgstap of stop met reden en eigenaar. Bij akkoord de overdracht volgen tot de afgesproken bestemming is gecontroleerd. De [actieve taak](../aan-claude.md) blijft leidend.
 
 ## Wat de eerste controle oplevert
 
@@ -43,7 +45,7 @@ GEZIEN op revisie 44eab69a. De repository heeft centrale instructies en een over
 1. Noteer de vraag, het huidige bewijs, de keuze die ervan afhangt en wat de gekozen aanpak zou weerleggen.
 2. Zoek in bestaand werk. Zoek vervolgens een primaire bron en een uitgewerkt praktijkvoorbeeld. Bekijk bij video de relevante passage of lees het transcript. Noteer tijdcode en zichtbare handeling. Als alleen een samenvatting beschikbaar is, zeg dat.
 3. Vertaal de les naar de kleinst mogelijke proef met eigen materiaal. Bewaar origineel en proef, wijzig zo mogelijk één ding, vergelijk op hetzelfde apparaat en vermeld beperkingen.
-4. Houd alleen bij wanneer een beslissing verandert. Noteer overnemen, verwerpen of nog onbekend, met bewijs, eigenaar en eerstvolgende controle. Geen geforceerde winnaar bij te weinig verkeer.
+4. Leg de uitkomst bij de taak vast, ook wanneer de huidige versie wint. Noteer overnemen, verwerpen of nog onbekend, met bewijs, eigenaar en eerstvolgende controle. Geen geforceerde winnaar bij te weinig verkeer.
 5. Neem de les op in de bestaande werkwijze als die herhaaldelijk standhoudt. Stop zodra meer onderzoek de eerstvolgende actie niet meer verandert.
 
 **Kopieerbare opdracht voor een specialist**
