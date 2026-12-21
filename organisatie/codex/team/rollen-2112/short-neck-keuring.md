@@ -98,3 +98,5 @@ Wat ik keurde: de gecorrigeerde beschrijving in `organisatie/codex/team/rollen-2
 **Akkoord: AKKOORD** voor de klikroute, beide versies. De xmas-versie blijft gebonden aan `"on_sale":true` bij plaatsen.
 
 Mag (later): in de 30%-regel het korte adres `superhivemarket.com/products/click-joints-pro` noemen in plaats van "search ..." (zeker vindbaar, K6). Op dortus.com/yt tijdens de actie een regel "30% off on Superhive until Dec 26" bij de knoppen, zodat kijkers via de kanaalkop de korting niet missen (K5).
+
+Aanvulling hoofdchat 21 dec 13:16 NL: de curl-controle met browser-user-agent uit moet 2 en punt 4c wordt niet gebruikt (Cloudflare-blokkade omzeilen doen we niet). Geldige controle: korting zichtbaar in een gewone browser (Claude in Chrome of Roep), zie short-neck.md.
