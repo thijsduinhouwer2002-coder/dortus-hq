@@ -1,0 +1,24 @@
+{
+  "titel": "VRoid-Short in de volgorde van d3 (rol V3, 21 dec 2026): eerste beeld 'Stop cutting her joints by hand' tussen 3 Shorts over Blender en 3D-geprinte figuren",
+  "rol": "You scroll YouTube Shorts and TikTok. You have a VRoid or other rigged 3D character and would like it as a poseable 3D printed figure. You see these four video thumbnails. Pick the one you would tap and watch first.",
+  "ons": [
+    {
+      "naam": "Echte Blender-render, VRoid-figuur in gekleurde losse delen met kogels, 'Stop cutting her joints by hand'",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/vroid-d3/eerste-beeld.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Cleave: This Knight Is Taller Than My Printer, So I Split It in Blender",
+      "url": "https://i.ytimg.com/vi/fyfB2cs_XXc/oardefault.jpg"
+    },
+    {
+      "naam": "CatPin: Blender add-on for 3D printing (figure in parts)",
+      "url": "https://i.ytimg.com/vi/EI-hga9EXH4/oardefault.jpg"
+    },
+    {
+      "naam": "How to make flexi articulated prints",
+      "url": "https://i.ytimg.com/vi/x03aH3v056U/oardefault.jpg"
+    }
+  ]
+}

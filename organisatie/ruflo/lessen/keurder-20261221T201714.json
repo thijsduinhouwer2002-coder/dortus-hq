@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T201714",
+   "namespace": "dortus",
+   "value": "Keuring scanner: tel per opgehaalde pagina hoeveel zinnen de tekstomzetting oplevert; Gumroad (Inertia data-page) gaf 1 zin, dus stil zei niets",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797884234741,
+   "updatedAt": 1797884234741
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-distributie-20261221T212402",
+   "namespace": "dortus",
+   "value": "Media voor Metricool pushen naar dortus-site altijd via een losse worktree op origin/main: de gedeelde map loopt achter en bevat werk van anderen, een gewone push wordt geweigerd",
+   "tags": [
+    "distributie"
+   ],
+   "createdAt": 1797888242468,
+   "updatedAt": 1797888242468
+  }
+ ]
+}
