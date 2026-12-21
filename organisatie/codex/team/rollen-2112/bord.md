@@ -112,3 +112,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Geen extra forumwerk; geen agents erbij; rollen zonder uitvoerbare taak pauzeren | hoofdchat | staand |
 | 21 dec 15:37 | 2 Kooproute | kooproute-check: 36 links op 7 pagina's, 32 in orde, Superhive 403 (niet omzeild), 3 Gumroad-links zonder voorselectie (already-free, docs-gif, tt): patches in keuring. |
 | 21 dec 15:39 | 2 Kooproute | 3 kooproute-defecten LIVE (d21e4c4); kerstpatches passen nog. |
+| 21 dec 15:45 | 1 Verkoper | H ronde 15:42: 0 kansrijk; gericht gezocht op brekende of stroeve kogelgewrichten sinds 1 nov: alleen een showcase (Bambu 262958) en onze eigen berichten. |

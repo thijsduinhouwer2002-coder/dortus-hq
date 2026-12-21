@@ -95,3 +95,17 @@ Per bron, met curl:
 - **LulzBot**: laatste activiteit 16 dec, niets nieuws. Kansrijk: 0.
 
 Nieuwe draden: 0, conceptteksten: 0 (de claimlijst is dus niet nodig geweest). Niets gedownload, niets geplaatst, geen DM.
+
+## Ronde 21 dec 15:42 NL (nieuw sinds 15:10 NL, plus gericht op brekende of stroeve kogelgewrichten)
+
+Nieuwe activiteit sinds 15:10 NL (curl, `latest.json` op activiteit):
+- **Bambu:** beoordelingen op MakerWorld, remixes als exclusive, gaten in de onderste laag, P3C-nozzle, P2 SE en A1 freeze. Kansrijk: 0.
+- **Prusa:** statische elektriciteit. Kansrijk: 0.
+- **Creality** (laatste activiteit 13:00), **Snapmaker** (13:40), **MakerForums** (20 dec) en **LulzBot** (16 dec): niets nieuws.
+
+Gericht zoeken (`search.json`, vanaf 1 nov) op Bambu, Prusa, Creality en Snapmaker met de termen "ball joint tight", "ball joint broke", "ball joint loose", "joint tolerance", "articulated stuck" en "print in place stuck":
+- Bambu t/262958 (18 nov, 1 bericht): een studio laat een grote ninja-minifiguur met snap-fit-gewrichten en een tolerantietest zien. Het is een showcase en geen vraag: afgewezen.
+- Creality t/55093 en Snapmaker t/44681: onze eigen berichten van 3 en 4 dec. Daar niet herhalen.
+- Verder alleen vastgelopen filament en eigen projecten van andere makers (SnapScreen, Vela Slicer, Snap-Fit Kit).
+
+Kansrijke vragen: 0, conceptteksten: 0. Op deze fora zit de vraag "gewricht te los, te strak of gebroken" niet in de nieuwe berichten. Gelezen voor eventuele zinnen: `rollen-2112/claimlijst.md` (C2, C3, B3).
