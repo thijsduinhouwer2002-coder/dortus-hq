@@ -60,3 +60,25 @@ Draad 264124 is een functiewens aan Bambu, geen koopvraag: niet plaatsen. Het co
 ## Ronde 21 dec 13:39 NL (alleen nieuw sinds 13:25 NL)
 
 Gekeken met curl: Bambu MakerLab (`/c/163.json`, laatste activiteit 21 dec 01:17 NL, dus niets nieuws), Bambu `latest.json`, Prusa, Creality, Snapmaker, Makerforums en LulzBot (`latest.json`, gesorteerd op activiteit). Na 13:25 NL alleen printerhulp en firmware (PTFE-buis, PP op H2D, laagwissel bij schalen, behuizingsverwarming, P3C-firmware) en een Snapmaker-vraag over privécollecties. Geen vraag over het opdelen van een eigen figuur, gewrichten of STL-export. Nieuwe draden: 0, conceptteksten: 0.
+
+## DEFINITIEF voor t/264124/6
+
+Antwoord op bericht 6 van https://forum.bambulab.com/t/264124. Tekst: het gekeurde antwoord H (`PRO-2112-H-keuring.md` plus de verwerkte moet-punten), waarin alleen stap 2 is vervangen door stap J uit `aimia.md` (`PRO-2112-J-keuring.md`: akkoord). Van J zijn alleen de twee mag-punten van Lotte overgenomen die de inhoud niet veranderen: de leestekens rond het citaat en "(just hidden)". Geen link, geen verkooppraat, geen Pro. Plaatsen doet de hoofdchat.
+
+Draadcontrole (curl `/t/264124.json`, 21 dec 13:54 NL): nog steeds 7 berichten, het laatste van 14 dec 16:55 NL, niet gesloten of gearchiveerd, en geen bericht van ons. Een antwoord dat bij de moderatie wacht, is van buiten niet te zien, dus dat is niet uit te sluiten. Met het account kun je dat bij het plaatsen zien.
+
+```
+On the ball joint point: I make Click Joints, a Blender add-on that cuts a limb into a ball and socket, so I'm biased, but this might help while MakerLab doesn't have it.
+
+The free version is in Blender itself (Edit > Preferences > Get Extensions, search "Click Joints"). The steps for an image-to-3D figure:
+1. Import the STL or OBJ and scale it to the height you want to print (about 30 cm works well; press N and read Dimensions Z). If the Click Joints panel shows Convert to mm, click it.
+2. Click Check mesh. These models are often not watertight; Make watertight closes that on a copy, so your original stays as it is (just hidden). If it can't, it says so, for example "...bad edges. Try a larger voxel size." Then change Voxel (mm) the way the message says and click it again.
+3. Shift + right click on the shoulder (or hip, neck) to put the 3D cursor there, then Place joint. It cuts the limb into two parts with a ball and socket at the clearance you set, and tells you if the wall there is too thin.
+4. Export: every part becomes its own STL or 3MF, in mm, ready for Bambu Studio.
+
+How tight it holds depends on your printer and filament. There's a free fit test strip STL on the Click Joints site with joints from 0.10 to 0.30 mm: print it and use the clearance that turns without wobble. Happy to look at a screenshot if a limb comes out too thin.
+```
+
+## Ronde 21 dec 13:54 NL (alleen nieuw sinds 13:39 NL)
+
+Bambu MakerLab: laatste activiteit 01:17 NL, niets nieuws. Bambu `latest.json`: alleen een P3C-nozzle-vraag en P3C-firmware. Snapmaker: printen op een andere nozzle. Prusa (laatste 13:29), Creality (13:00), Makerforums (20 dec) en LulzBot (16 dec): niets na 13:39. Nieuwe draden: 0, conceptteksten: 0.
