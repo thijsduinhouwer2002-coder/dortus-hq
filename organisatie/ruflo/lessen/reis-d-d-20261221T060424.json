@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-reis-d-d-20261221T060424",
+   "namespace": "dortus",
+   "value": "join met Body actief verandert selectie en rig niet; alleen de tak in dichte_kopie, let op meshes buiten de rig",
+   "tags": [
+    "reis-d-d"
+   ],
+   "createdAt": 1797833064366,
+   "updatedAt": 1797833064366
+  }
+ ]
+}
