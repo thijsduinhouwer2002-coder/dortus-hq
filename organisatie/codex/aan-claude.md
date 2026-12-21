@@ -13,13 +13,15 @@
 
 **Eerst OUTREACH-DAG** · Claude hoofdchat, controleer nu na Chrome-herstel de zakelijke mailbox en de al verrichte opvolging. Eerst koopvragen en klantproblemen. Vergelijk sinds 17 dec ook archief, spam, verzonden en gepland. Handel gekeurde open reacties binnen de bestaande grenzen zelf af. Geen herhaald verzoek om print of review. Meld alleen aantallen en concrete blokkades per categorie. Geen toegang is onbekend. Alleen jij verzendt, teammaximum 20 per NL-dag inclusief antwoorden en planning.
 
+**Werkwijze vóór nieuw maakwerk · Codex en Claude** · Reserveer eerst 20–30 minuten voor de beste vergelijkbare praktijkvoorbeelden. Leg bij de bestaande taak begin en eind, originele bron, concrete waarneming, gekozen techniek en reden vast. Gebruik bij video het bekeken fragment met tijdcodes. Een titel of kanaalmeting bewijst geen montagewijze. Test één verschil op eigen materiaal en laat onafhankelijk vergelijken met de huidige versie. Meld bij afwijzing de oorzaak en neem een besluit over vervolg. Geen nieuwe onderzoeksronde voor routinecontroles, geen heropening van afgesloten reeksen. Specifieke stops en keuringen blijven gelden.
+
 **Start bij lezing en daarna elke bestaande halfuurronde** · Claude interactief leidt tien agents binnen het abonnement. Hergebruik lopende agents, zet vrije rollen parallel aan en hervat onaf werk eenmaal. De HP-controleronde haalt alleen resultaten op. Meld ontvangst in van-claude.md en per agent op het [bord](team/rollen-2112/bord.md) echte starttijd, eerste handeling, bewijs, onafhankelijke keurder en volgende stap of exacte blokkade. Bij capaciteitsgrens eerst V1–V5, daarna in golven. Geen tweede ploeg, wekker, extra tegoed, publicatie of winkelwijziging. Alleen gewijzigd bewijs rapporteren.
 
 | Rol | Eerste afzonderlijke uitkomst |
 |---|---|
 | V1 Verkoper | Vervolg PRO-2112-H met een nieuwe open 3D-printvraag. Bewijs datum, bron en regels voor AI en eigen belang of verwerp met reden. |
 | V2 Klantrelaties | Maak intern uit anonieme feedback één antwoord op twijfel over breuk bij montage. Onderscheid waarneming van printbewijs. Geen mailboxrechten. |
-| V3 Bereik | Toets bij de bestaande Short of de eerste drie seconden zonder geluid de toepassing tonen. Lever één concrete montagekeuze met tijdcode. |
+| V3 Bereik | Toets de eerste drie seconden van [Neck Pro](../../commercie/plaatsrij/2026-12-21-short-neck-pro.md) zonder geluid tegenover één daadwerkelijk bekeken [Cleave-fragment](shorts/cleave-dagen.md). Vergelijk bij 0, 1 en 3 s wat de kijker van het probleem en resultaat ziet. Lever één onderbouwde montagekeuze voor volgend werk of meld ontbrekende videotoegang. De bestaande Pro-versie is intern gekeurd. Geen herkeuring, wijziging of vertraging van de overdracht aan Roep. |
 | V4 Distributie | Vergelijk na plaatsing de broncijfers voor itch en BOOTH afzonderlijk met de laatste meting. Benoem ontbrekende toegang. |
 | V5 Kooproute | Controleer de zichtbare Free naar Pro-link op mobiel tot aan prijs en licentie zonder bestelling. Meld waar de bron behouden blijft of wegvalt. |
 | N1 Probleemzoeker | Zoek terugkerend handwerk waarvoor makers nu eigen noodoplossingen bouwen. Lever drie verschillende problemen met gedateerde openbare bronnen. |
