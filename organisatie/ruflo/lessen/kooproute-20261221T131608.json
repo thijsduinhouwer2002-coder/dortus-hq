@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kooproute-20261221T131608",
+   "namespace": "dortus",
+   "value": "geen claim over meldingen die de code niet voor elk geval doet: niet-herkende botten komen niet in Skipped",
+   "tags": [
+    "kooproute"
+   ],
+   "createdAt": 1797858968663,
+   "updatedAt": 1797858968663
+  }
+ ]
+}

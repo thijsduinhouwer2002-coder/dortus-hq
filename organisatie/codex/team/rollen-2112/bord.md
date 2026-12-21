@@ -73,3 +73,11 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 14:12 | 2 Kooproute | claims-scan: 39 pagina's met Pro-links, te grote claims op /click-joints, home, docs, vroid, tools/joint, yt/tt en 7 vertalingen (claims-scan.md); patch voor hero /click-joints in keuring. |
 | 21 dec 14:12 | 3 Bereik | /avatar/vroid-figure/ title, description en eerste zin met STL en VTuber (vindbaar-vroid.patch) in keuring. |
 | 21 dec 14:12 | 5 Meter | plaatsblok-vanavond.md klaar: 7 stukken op geldwaarde. |
+
+## Besluiten UUR-1420
+| Besluit | Eigenaar | Status |
+|---|---|---|
+| Claimlijst uit keuringen van vandaag, losse keurder, makers lezen hem vóór oplevering | rol 5 Meter | gestart |
+| Tijdelijke rol 6 Site: onjuiste claims per pagina, eerst pagina's met gemeten verkeer naar Pro | rol-site | gestart |
+| Geblokkeerde rollen helpen met broncontrole en vertalingen, geen extra agents daarvoor | hoofdchat | staand |
+| Elk uur werk-spar via codex exec; één hoogste prioriteit en één verbetering; besluit, eigenaar, status in van-claude.md | hoofdchat en Codex | staand |
