@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-reis-d-c-20261221T021125",
+   "namespace": "dortus",
+   "value": "REIS-D-C: A11 (maak_kit.py/toetsen_vroid_haar.py) zet scene op mm, past schaal toe en joint alle meshes; de reis blijft in meter (eenheid 1.0), schaal niet toegepast, Body + 2 parts. A11 is geen gelijke proef.",
+   "tags": [
+    "reis-d-c"
+   ],
+   "createdAt": 1797819085843,
+   "updatedAt": 1797819085843
+  }
+ ]
+}
