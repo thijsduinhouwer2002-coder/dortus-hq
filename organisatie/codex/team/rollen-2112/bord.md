@@ -89,3 +89,12 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 14:28 | 6 Site | 5 patches (avatar, vroid-figure, vrchat-gids, click-joints/vroid, tools/joint) in keuring; gidsen tabel B gestart. |
 | 21 dec 14:29 | 5 Meter | Keuring in één keer (21 dec, 28 stukken, GEZIEN uit de keuringsbestanden): 17 AKKOORD zonder moet (from-blender, yt-xmas, nek-schil alleen als proef, PRO-2112-A, C, D, F, G, J, B-wijziging A2, short-neck klikroute, click-joints-docs, avatar, avatar-vroid-figure, vrchat-gids, click-joints-vroid, tools-joint); 1 AKKOORD met 2 moet (meter-nulmeting); 10 NIET AKKOORD bij de eerste keuring (claims-hero, short-neck slot, superhive-banner, vindbaar-vroid, claimlijst, PRO-2112-B, E, H, I, home.patch). Daarvan 9 na één nakeuring AKKOORD (I na twee plus correctie Codex), home.patch nog open. Eerste keer goed: 17 van 28 (61%). keuring-04 (20 dec) niet meegeteld. |
 | 21 dec 14:32 | 6 Site | 5 pagina's LIVE (dortus-site fed66d4). |
+
+## Besluiten UUR-1530
+| Besluit | Eigenaar | Status |
+|---|---|---|
+| Lopende keuringen afronden en gekeurde claimcorrecties publiceren; geen nieuwe site-patches behalve /click-joints r139 | hoofdchat, rol 6 | loopt |
+| Maker haalt pas nieuw werk na afhandeling van het vorige; correcties per pagina bundelen | alle rollen | staand |
+| Rol 1 Verkoper en rol 4 Product gepauzeerd tot blokkade vervalt of vrijgegeven taak | hoofdchat | gepauzeerd |
+| Rol 6 Site pauzeert na deze voorraad (meetvensters) | rol 6 | na r139 |
+| Gumroad-korting niet publiceren zolang Thijs het prijsbesluit niet bevestigt | hoofdchat | wacht op Thijs |
