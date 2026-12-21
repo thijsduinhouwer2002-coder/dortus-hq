@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T193428",
+   "namespace": "dortus",
+   "value": "Bestand met ongecommitte wijzigingen van een ander: losse worktree vanaf origin/main, push HEAD:main; lokale main loopt daarna achter en de ander krijgt bij pull een conflict op dat bestand",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797881668418,
+   "updatedAt": 1797881668418
+  }
+ ]
+}
