@@ -1,0 +1,7 @@
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -285,3 +285,3 @@
+           <summary>I already have the free version. Do I lose anything?</summary>
+-          <p>No. Enable Pro: it turns the free one off and removes nothing. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=dortus-already-free&amp;utm_medium=conversie&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="already-free">See Click Joints Pro</a>.</p>
++          <p>No. Enable Pro: it turns the free one off and removes nothing. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-already-free&amp;utm_medium=conversie&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="already-free">Pro Personal for your own use ($19)</a>. Selling your work? <a href="#compare">Compare Studio ($49) with Personal</a>.</p>
+         </details>
