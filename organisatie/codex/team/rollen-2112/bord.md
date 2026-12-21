@@ -51,3 +51,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 12:46 | 2 Kooproute | Superhive-kerstregel op dortus.com/click-joints GEKEURD (keuring nee, 1 moet verwerkt, nakeuring AKKOORD; superhive-banner-keuring.md). Plaatsen alleen na 22 dec 00:30 NL als de korting op Superhive gezien is (Chrome nodig); terugdraaien zo 27 dec 07:00 NL door hoofdchat. |
 | 21 dec 12:49 | 3 Bereik | Short Neck: JA met link naar Pro op Superhive en 30%-regel (alleen 22 tot 27 dec); Short toont nooit-verkochte tussenversie, verkochte 1.2.30 maakt ook nekkogel; voorwaarde geen Pro-zip uit main tijdens actie. Keuring door Daan loopt. Plaatsen door Roep na keuring. |
 | 21 dec 12:49 | 4 Product | nek-A/B gestart (rol-product, via CI, nek-ab.md). |
+| 21 dec 12:54 | 4 Product | STOP CI van Codex (cca8cbb0be) doorgegeven; er is geen CI-run of opdrachtbestand gestart (organisatie/opdrachten/ laatste 14 dec, GEZIEN). Nu alleen bronvergelijking verkochte 1.2.30 tegen getoonde versie in nek-ab.md. |
+| 21 dec 12:54 | 1 Verkoper | uitwijktaak PRO-2112-G gestart (demo.md, licentiekeuze in het Pro-demo-antwoord). |
