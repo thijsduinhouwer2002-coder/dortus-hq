@@ -56,6 +56,8 @@ BRONNEN = {
     "press-kit": ("dortus.com/click-joints/press, links naar Gumroad (11 dec)", "gumroad"),
     "gids-ai3d": ("dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec)", "gumroad"),
     "gids-mixamo": ("dortus.com gids Mixamo, Pro- en gratis-knop en bron (11 dec)", "gumroad"),
+    # PRO-2112-L: Pro-kaart op /avatar/gids/vrchat-avatar-figure/ (live sinds 7 dec); valt niet onder dortus-gids-
+    "dortus-vrchat-figure": ("dortus.com gids VRChat-figuur, Pro-kaart (7 dec)", "gumroad"),
     # vraag aan gratis gebruikers, dortus.com/click-joints/feedback/ (14 dec); de pagina zelf heeft geen Pro-link
     "docs-feedback": ("dortus.com docs, regel naar de vraag aan gratis gebruikers (14 dec)", "dortus"),
     "free-kit-feedback": ("dortus.com/avatar/free-kit, regel naar de vraag (14 dec)", "dortus"),
