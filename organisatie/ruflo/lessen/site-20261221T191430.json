@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T191430",
+   "namespace": "dortus",
+   "value": "JA-claims: zoek met Python-regex op 理由/手で/手動 (grep -E op UTF-8 faalt in Git Bash); patch in scratch-git met core.autocrlf=false op repo-niveau, anders faalt stash/apply-check",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797880470234,
+   "updatedAt": 1797880470234
+  }
+ ]
+}
