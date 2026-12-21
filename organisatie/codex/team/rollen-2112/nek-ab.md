@@ -75,3 +75,32 @@ Ma 21 dec 13:13 NL. Bestand: `organisatie/codex/team/rollen-2112/nek-schil.patch
 5. Of `[cj-vroid-heup]` en de andere e2e-stappen met meer delen gelijk blijven (Human Base Meshes, MPFB met pak, issue 675).
 
 Beslissende proef (niet gedaan, niet toegestaan nu): de reisproef plus toetsen_vroid_haar met deze patch, en een beeld van pony, kraag en gezicht naast `watertight-voor-na.jpg`.
+
+## 6. Normalen van haar en gezicht in AvatarSample_D (risico R3 uit nek-schil-keuring.md)
+
+Ma 21 dec ±13:30 NL. Geen Blender, niets gedownload. Bestand: `C:/Users/thijs/dortus-lokaal/pro-schouder/a/d/AvatarSample_D.vrm` (16,1 MB, sha256 begint met 9adf1b44e959d268), lokaal gevonden met find. GOK: dezelfde avatar als `avatarsample_d_0.zip` in CI; de hash heb ik niet met de zip vergeleken.
+
+**Methode.** Script `organisatie/codex/team/rollen-2112/vrm_normalen.py`, draaien met `python -I vrm_normalen.py PAD.vrm` (alleen numpy). Het leest de glTF-JSON en de binaire buffer, en per primitive POSITION, NORMAL en indices, in wereldcoördinaten via de knoopmatrices. Per driehoek de vlaknormaal uit de windingsvolgorde, want die gebruikt Solidify in Blender. Daarnaast de gemiddelde opgeslagen vertexnormaal. De as is de lijn van bot `J_Bip_C_Neck` (y 1,315 m) naar `J_Bip_C_Head` (y 1,388 m), doorgetrokken tot de kruin. Een vlak "wijst naar de as" als de normaal naar het dichtstbijzijnde punt op die as wijst. Percentages zijn naar oppervlak, tenzij anders vermeld. Schaal: Body is 1598 mm hoog, bij Body 300 mm is 1 mm figuur 5,3 mm model.
+
+**Uitslag (GEZIEN, uitvoer van het script):**
+
+| Mesh | Driehoeken | Normaal naar de as (hele mesh) | Rond de nek (tussen nek- en hoofdbot) | Opgeslagen normaal gelijk aan winding |
+|---|---|---|---|---|
+| Hair001.baked | 19.564 | 49,4% (vertexnormaal 50,2% van de driehoeken) | binnen 10 cm van de as: 351 driehoeken, **66,5%** naar de as; kleinste afstand tot de as **8,9 cm** (±16,7 mm op het figuur) | 100% |
+| Face.baked | 3.150 | 10,3% (vertexnormaal 10,8%) | 444 driehoeken, 26,1% naar de as; binnen 6 cm 28 driehoeken, 41,7% | 97,4% |
+| Body.baked (ter vergelijking) | 11.645 | niet zinvol (benen, armen) | binnen 3 cm boven of onder het nekbot: 1.167 driehoeken, per afstandsband 20 tot 27% naar de as | 93,0% |
+
+Haar: 0 plekken met een voor- en achterkant op dezelfde plek, dus enkelzijdige kaarten (geen dubbele vlakken). Het haar loopt tot y 1,324 m, net boven het nekbot, en komt rond de nek niet dichter bij de as dan 8,9 cm. De nek zelf is ±19,5 mm breed op het figuur (reislog), straal ±9,8 mm, dus ±5,2 cm in het model. Tussen haar en nekhuid zit dus ±3,7 cm model, ±7 mm op het figuur.
+
+**Wat dit betekent voor de patch:**
+1. R3 is echt, en erger dan gedacht. De haarnormalen wijzen half naar binnen, half naar buiten (49,4%). Rond de nek wijst 66,5% naar de as. Met de huidige code (schil tegen de normaal in) groeit daar 33,5% naar de nek toe. Met nek-schil.patch (omgedraaid) wordt dat **66,5%**. Voor het haar bij de nek maakt de patch het dus slechter, niet beter.
+2. Het gezicht wijst zoals huid hoort grotendeels naar buiten (89,7% niet naar de as). Met de huidige code groeit de schil daar het hoofd in, onzichtbaar. Met de patch groeit 90% van het gezicht 2 voxels naar buiten. Het risico van een zichtbaar randje bij de naad (punt 5) is daarmee bevestigd.
+3. Belangrijker: de haarschil kan de nekspleet niet dichtzetten. 2 voxels is ±1 mm op het figuur, terwijl het haar rond de nekhoogte ±7 mm van de nekhuid zit. De hypothese "haarschil zet de nek dicht" (A11, verslag 16 dec) wordt hiermee onwaarschijnlijk (GOK, op grond van deze afstanden). Body heeft rond de nek wel veel vlakken die van de as af wijzen op 6 tot 12 cm (kraag en kleren, GOK). Hun schil naar binnen groeit naar de nek; die zit in de bron en blijft in de patch ongewijzigd.
+
+**Is de mag-variant "offset +1 per los deel in schil_erbij" beter?** Voor de richting niet: offset +1 (langs de normaal) geeft precies dezelfde groeirichting als omgedraaide vlakken met offset -1, dus dezelfde 66,5% naar de nek en hetzelfde gezicht. Hij is alleen netter. Er is geen bmesh nodig in de lus, dus toets_reis_schaal.py struikelt niet. En de schil heeft geen omgekeerde vlakken, dus het risico van een remesh die de richting niet negeert valt weg.
+
+**Advies (niet gebouwd):** nek-schil.patch niet naar een Blender-proef in deze vorm. Beter zijn twee varianten:
+- (a) Offset 0 voor losse delen: de schil verdeeld over beide kanten. Dan groeit elk vlak hooguit 1 voxel naar elke kant, ongeacht de normaal. De dikte blijft 2 voxels, dus de dunne delen gaan even dicht.
+- (b) Eerst de oorzaak toetsen. Draai één Blender-proef met de reis en de schil alleen op de losse delen, tegen de schil alleen op Body. Volgens deze telling is Body (kraag) de waarschijnlijkere boosdoener dan het haar.
+
+Beide vragen een Blender-proef en die is nu niet toegestaan.
