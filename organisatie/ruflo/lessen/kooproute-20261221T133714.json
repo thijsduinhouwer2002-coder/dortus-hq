@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kooproute-20261221T133714",
+   "namespace": "dortus",
+   "value": "bij een korting met onbekende uitkomst per variant (Studio) een patch per uitkomst maken en een beslistabel; winkeltekst op alle treffers van de verboden zin zoeken, niet op één formulering",
+   "tags": [
+    "kooproute"
+   ],
+   "createdAt": 1797860234731,
+   "updatedAt": 1797860234731
+  }
+ ]
+}

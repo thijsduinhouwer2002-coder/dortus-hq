@@ -21,9 +21,14 @@ Laten staan: r87 "On a realistic figure at 150 mm the arms are too thin for a hi
 Oud: "Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on our Mixamo test figure 7, on one buyer's own Mixamo model only the two elbows. A joint that does not fit is skipped, and the list tells you why. No rig? Use the six body-part buttons."
 Nieuw: "Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on our Mixamo test figure 7, on one buyer's own Mixamo model only the two elbows. Some joints may be skipped, so check every joint before you print, even if you see no warning. No rig? Use the six body-part buttons."
 
-De droom blijft in de rest van de pagina; alleen deze zin verandert. Superhive geeft curl 403, dus de live tekst is niet opnieuw GEZIEN; de hoofdchat zoekt in Chrome op "the list tells you why" en vervangt alleen die zin. Tijdens de sale-campagne alleen de beschrijving aanpassen, geen nieuwe versie uploaden (`superhive-actie.md` §5).
+**Tweede zin, r17 (stap 5, versie 2 na kerst-beide-keuring.md)**
+Oud: "5. Look and bend: drag Bend. Past the stop, the parts turn red. A skipped joint tells you why."
+Nieuw: "5. Look and bend: drag Bend. Past the stop, the parts turn red. Check every joint before you print."
+
+De droom blijft in de rest van de pagina; alleen deze twee zinnen veranderen. Superhive geeft curl 403, dus de live tekst is niet opnieuw GEZIEN; de hoofdchat zoekt in Chrome op "tells you why" (twee treffers: stap 5 en "Honest when it cannot") en vervangt alleen die zinnen. Tijdens de sale-campagne alleen de beschrijving aanpassen, geen nieuwe versie uploaden (`superhive-actie.md` §5).
 
 ## Na plaatsen
-- itch: `curl -sL <itch-Pro-URL> | grep -c 'tells you'` geeft 0, `grep -c 'even if you see no warning'` 1.
+- itch: `curl -sL <itch-Pro-URL> | grep -c 'list tells you'` geeft 0, `grep -c 'even if you see no warning'` 1. (Niet op 'tells you': r75 "the panel tells you why" blijft staan, die gaat over een herkend gewricht.)
+- Superhive: in Chrome op de pagina zoeken naar "tells you why": 0 treffers.
 - Superhive: in Chrome (403 met curl) de zin gezien; één regel in `commercie/geplaatst.md`.
 - Nog open voor rol 2: de itch-alinea PRO-2112-B in `verkoop-2112/itch.md` ("it skips it and tells you which joint and why") staat nog op de A2-lijst; die pas ik aan als de hoofdchat dat vraagt, dan nakeuren.

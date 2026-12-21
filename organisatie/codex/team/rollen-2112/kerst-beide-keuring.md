@@ -47,3 +47,16 @@ Akkoord: nee (1 moet)
 ## Eindoordeel
 - Item 1 (kerstvariant beide): **NIET AKKOORD**. Na moet 1 (Studio in de beslisregel) is een nakeuring van alleen dat punt genoeg.
 - Item 2 (winkel-a2): **NIET AKKOORD**. Na moet 1 (Superhive r17 erbij) is een nakeuring van alleen dat punt genoeg.
+
+## Nakeuring, ma 21 dec, zelfde keurder (alleen de moet-punten plus apply)
+Verse curl: /click-joints/ 200, 31991 bytes; /yt/ 200, 6789 bytes. Lege map buiten repo, `git -c core.autocrlf=false apply`.
+
+| Punt | JA/NEE | Bewijs |
+|---|---|---|
+| apply op alle 4 beide-patches | JA | `superhive-banner-beide`, `yt-xmas-beide`, `superhive-banner-beide-studio` en `yt-xmas-beide-studio`: elk `--check` exit 0, na toepassen `-R --check` exit 0, en teruggedraaid geeft `cmp` de bron. 0 CR in alle vier. |
+| Item 1, moet 1: Studio in de beslisregel | JA | De beslistabel heeft een Studio-kolom ("GEZIEN op $34.30 in beide winkels"). Personal-variant: de regel zegt "Pro Personal is 30% off on Gumroad and Superhive" en "Get Studio, $49" blijft staan, dat klopt met E3. Studio-variant: "Click Joints Pro is 30% off ...", "Get Studio, 30% off", en "Studio, $49" in de hero-note is weg. "$49 once" op de prijskaart blijft als gewone prijs, net als "$19" daar. Gumroad-controle via de echte knop-URL in een privévenster; werkt het alleen met een code-link, dan telt het als nee. "Normally $19 once" staat in r103 en r122. |
+| Item 2, moet 1: Superhive r17 | JA | "A skipped joint tells you why." wordt "Past the stop, the parts turn red. Check every joint before you print." De zoekopdracht van de hoofdchat is nu "tells you why", met twee treffers genoemd. De itch-controle gebruikt "list tells you". |
+
+Mag (geen blokkade): op /yt/ staat in r70 nog "Personal license $19 once" onder een regel met 30% off op Gumroad. Eventueel ook "normally $19" maken.
+
+Eindoordeel nakeuring: item 1 **AKKOORD**, item 2 **AKKOORD**.

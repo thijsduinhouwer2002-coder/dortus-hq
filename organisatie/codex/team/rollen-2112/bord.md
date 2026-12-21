@@ -99,3 +99,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Rol 6 Site pauzeert na deze voorraad (meetvensters) | rol 6 | na r139 |
 | Gumroad-korting niet publiceren zolang Thijs het prijsbesluit niet bevestigt | hoofdchat | wacht op Thijs |
 | 21 dec 14:36 | 6 Site | voorpagina en 10 gidsen LIVE (b014d22); ai-3d-model in herwerk; de/es vertalingen gepauzeerd (taal nakijken). Kerst-beide en winkel-a2 elk 1 moet, in herwerk (rol 2). |
+| 21 dec 14:38 | 2 Kooproute | kerstvarianten (Superhive only, beide Personal, beide Studio) en winkel-a2 GEKEURD na nakeuring; keuze om 00:30 volgens kerst-beide.md. |
