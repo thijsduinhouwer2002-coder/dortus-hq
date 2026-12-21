@@ -1,0 +1,310 @@
+--- a/avatar/gids/mmd-model-3d-print/index.html
++++ b/avatar/gids/mmd-model-3d-print/index.html
+@@ -138,7 +138,7 @@
+           <h3 id="numbers">Good to know</h3>
+           <ul>
+             <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. We test figures at about 30 cm; on a smaller figure the elbows may be skipped, and the list says so.</li>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
++            <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Long skirts and coats</strong> cover the legs, so there is no room for a hip joint. Hips are then skipped with a reason; knees still work.</li>
+             <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+           </ul>
+--- a/avatar/gids/vrchat-avatar-3d-print/index.html
++++ b/avatar/gids/vrchat-avatar-3d-print/index.html
+@@ -134,7 +134,7 @@
+           <h3 id="numbers">Good to know</h3>
+           <ul>
+             <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. On a smaller figure the elbows may be skipped; the list says so.</li>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
++            <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Long skirts and coats</strong> cover the legs, so there is no room for a hip joint. Knees can still get a joint.</li>
+             <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+           </ul>
+--- a/avatar/gids/vrchat-avatar-figure/index.html
++++ b/avatar/gids/vrchat-avatar-figure/index.html
+@@ -80,7 +80,7 @@
+       "name": "Are the pictures on this page real prints?",
+       "acceptedAnswer": {
+         "@type": "Answer",
+-        "text": "No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble."
++        "text": "No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits."
+       }
+     },
+     {
+@@ -186,7 +186,7 @@
+           <p>Click Joints Pro gives you files, not a figure in the mail. We don't print or ship anything. After that it is up to you:</p>
+           <ul>
+             <li><strong>Print the parts</strong> on your own printer, or upload the STL files to a print service.</li>
+-            <li><strong>Print the Fit test strip first.</strong> Every printer is different, and the strip shows which gap between ball and socket fits yours.</li>
++            <li><strong>Print one joint first.</strong> Every printer is different. Before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Put it together</strong> and paint the face. A VRChat face is a texture, so a print has no eyes or colour unless your printer prints colour.</li>
+           </ul>
+ 
+@@ -229,7 +229,7 @@
+           <details><summary>Can I 3D print my VRChat avatar?</summary><p>If you made it yourself, for example in VRoid Studio, yes. A bought avatar comes with the creator&rsquo;s terms of use: read them, and ask the creator if it is not clear.</p></details>
+           <details><summary>Does Click Joints read VRChat bone names?</summary><p>Pro reads the bone names from CATS and Unity Humanoid. We tested them on our own test figure, not yet on an avatar bought from BOOTH. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning.</p></details>
+           <details><summary>Will the face be printed?</summary><p>A VRChat face is a texture. A print has no eyes or colour unless your printer prints colour, so most people paint the face.</p></details>
+-          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble.</p></details>
++          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
+           <details><summary>Can I sell the figures I print?</summary><p>Pro is for personal use. To sell figures, prints or poseable STL files, pick Studio ($49, commercial licence, on Gumroad). The rights to the character itself are separate: check the terms of presets and bought avatars.</p></details>
+         </div>
+       </div>
+--- a/avatar/gids/vrm-to-stl/index.html
++++ b/avatar/gids/vrm-to-stl/index.html
+@@ -142,7 +142,7 @@
+           <ul>
+             <li><strong>May you print it?</strong> Check the terms of the avatar. A model you made yourself is yours; a bought or commissioned model has its own terms. Never sell prints of an avatar that is not yours.</li>
+             <li><strong>Size for joints: about 30 cm.</strong> Anime arms are thin and a hinge needs room. On a smaller figure the elbows may be skipped; the list says so.</li>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
++            <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+           </ul>
+           <p>More guides: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid and VRM avatars</a>, <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatars</a>, <a href="/avatar/gids/mmd-model-3d-print/">MMD models</a>. Or see <a href="/avatar/">your avatar as a poseable figure</a>, step by step.</p>
+--- a/avatar/gids/vroid-vrm-to-3d-print/index.html
++++ b/avatar/gids/vroid-vrm-to-3d-print/index.html
+@@ -138,7 +138,7 @@
+           <h3 id="numbers">Good to know</h3>
+           <ul>
+             <li><strong>Size: about 30 cm.</strong> Thin anime arms need room for a hinge. Much smaller, and the elbows are skipped.</li>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
++            <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Long skirts and coats</strong> cover the hips, so there is no room for a hip joint.</li>
+           </ul>
+           <p>More about the avatar figure, step by step: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+--- a/avatar/gids/vtuber-model-3d-print/index.html
++++ b/avatar/gids/vtuber-model-3d-print/index.html
+@@ -139,7 +139,7 @@
+           <h3 id="numbers">Good to know</h3>
+           <ul>
+             <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. On a smaller figure the elbows may be skipped; the list says so.</li>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
++            <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Big hair, long coats and wide sleeves</strong> cover the joints, so there may be no room for a hip or shoulder joint. Knees and elbows can still work; check every joint before you print.</li>
+             <li><strong>No printer?</strong> Export the parts as STL and send them to a print service or a friend with a printer.</li>
+             <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+--- a/click-joints/gids/ai-3d-model-poseable/index.html
++++ b/click-joints/gids/ai-3d-model-poseable/index.html
+@@ -112,7 +112,7 @@
+           </ol>
+ 
+           <h3 id="export">4. Export STL and print</h3>
+-          <p>Pick STL or 3MF and export. You get one file per part, in millimetres, ready for your slicer. Every printer is different, so print the free <a href="/click-joints/#fit-test">fit test strip</a> first: five joints from 0.10 to 0.30 mm clearance, each with its number, and use the one that moves well.</p>
++          <p>Pick STL or 3MF and export. You get one file per part, in millimetres, ready for your slicer. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p>
+         </div>
+ 
+         <h3 style="margin: 2rem 0 0.2rem">What it looks like: renders, not prints</h3>
+--- a/click-joints/gids/articulated-figure-3d-print-blender/index.html
++++ b/click-joints/gids/articulated-figure-3d-print-blender/index.html
+@@ -142,7 +142,7 @@
+             <li><strong>Size matters.</strong> We test figures at 30 cm. On a much smaller figure a limb can get too thin for a joint; then that joint is skipped instead of made weak (for example both hips of our test figure with a Mixamo rig: <em>too close to another joint, keep 50 mm apart</em>). Results vary by model: some joints may be skipped, so check every joint, even if you see no warning.</li>
+             <li><strong>Every part is one closed piece.</strong> Each cut gives watertight parts, so the slicer sees them as solid.</li>
+           </ul>
+-          <p>These numbers are measured in Blender. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</p>
++          <p>These numbers are measured in Blender. Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</p>
+ 
+           <h3 id="more">One joint at a time</h3>
+           <p>No rig? Put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck in the same panel. More about each joint type: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">a hinge with an end stop</a> (Pro) and <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint</a> (free version).</p>
+--- a/click-joints/gids/ball-joint-3d-print-blender/index.html
++++ b/click-joints/gids/ball-joint-3d-print-blender/index.html
+@@ -125,7 +125,7 @@
+         <div class="prose">
+           <h3 id="numbers">What gap and wall to use</h3>
+           <ul>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> That is the default in Click Joints. Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more. Print one test joint before the whole figure, every printer is different. The free <a href="/click-joints/#fit-test">fit test strip</a> (an STL download, made with Click Joints Pro) prints five joints from 0.10 to 0.30 mm at once. Pro can also build one in Blender with its Fit test buttons.</li>
++            <li><strong>Clearance: start at 0.20 mm.</strong> That is the default in Click Joints. Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more. Before printing the whole figure, print one joint from your model and check how it fits. Every printer is different. Pro can also build a fit test strip in Blender with its Fit test buttons.</li>
+             <li><strong>Wall: aim for 1.5 mm or more next to the socket.</strong> Click Joints marks a wall under 1.5 mm as <em>Tight</em> and under 0.8 mm as <em>Too thin</em>, and tells you the number.</li>
+             <li><strong>Ball size: about 60% of the narrowest width at the cut.</strong> That is what Auto starts from. It then picks the largest ball that still gives a good fit, in steps of 0.5 mm.</li>
+           </ul>
+@@ -155,7 +155,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-ball-joint&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-ball-joint">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-ball-joint-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-ball-joint">Try the free Click Joints</a>
+         </div>
+-        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender. The ready-made <a href="/click-joints/#fit-test">fit test strip</a> (STL) is free.</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+       </div>
+     </section>
+ 
+--- a/click-joints/gids/hinge-joint-3d-print-blender/index.html
++++ b/click-joints/gids/hinge-joint-3d-print-blender/index.html
+@@ -97,7 +97,7 @@
+             <li><strong>Set the 3D cursor on the knee.</strong> Shift + right click on the spot where the hinge goes. Choose whether the hinge axis follows the view direction (look at the knee from the side) or the 3D cursor.</li>
+             <li><strong>Place the hinge.</strong> Set the clearance under 2 Joint (0.20 mm by default). Then under <em>Place hinge, bends up to:</em> click <em>90&deg;</em>, <em>115&deg;</em> or <em>135&deg;</em>. The limb is cut into two watertight parts with the stop built in. Bends the wrong way? Click <em>Flip bend</em>.</li>
+             <li><strong>Check the range.</strong> With one part selected, the box <em>Hinge</em> shows the measured range, for example <em>Bends 0&deg; to 115&deg;</em>, and a protractor on the model. Drag <em>Bend</em> to bend the part in the viewport.</li>
+-            <li><strong>Export.</strong> Under 3 Fit and export pick STL or 3MF and click <em>Export STL</em> (or <em>Export 3MF</em>). You get one file per part, in millimetres. After printing you push the two parts together: the sides are designed to flex out a little over the small bumps (see below). Print the Fit test strip first.</li>
++            <li><strong>Export.</strong> Under 3 Fit and export pick STL or 3MF and click <em>Export STL</em> (or <em>Export 3MF</em>). You get one file per part, in millimetres. After printing you push the two parts together: the sides are designed to flex out a little over the small bumps (see below). Before printing the whole figure, print one joint from your model and check how it fits.</li>
+           </ol>
+         </div>
+ 
+@@ -122,7 +122,7 @@
+             <li><strong>The stop is the angle you pick.</strong> The stop faces are cut so the parts touch at 90&deg;, 115&deg; or 135&deg;, and Click Joints measures the real stop on the cut parts. In the screenshot it measured 114.96&deg; for 115&deg;.</li>
+             <li><strong>A small bump holds it together.</strong> On each side of the hinge a small bump sits in a dimple, 0.25 mm past the clearance, which is meant to keep the lower part on the knuckle. On a thin part it makes the bump smaller, or tells you the spot is too tight instead of placing a weak hinge.</li>
+           </ul>
+-          <p>These numbers are measured in Blender. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</p>
++          <p>These numbers are measured in Blender. Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</p>
+ 
+           <h3 id="stop">What happens past the stop</h3>
+           <p>Drag <em>Bend</em> past the measured stop and a red line marks the stop, with a label like <em>+2&deg; past limit</em>. That is where the two parts would hit, measured in Blender.</p>
+--- a/click-joints/gids/make-model-poseable-3d-print/index.html
++++ b/click-joints/gids/make-model-poseable-3d-print/index.html
+@@ -130,7 +130,7 @@
+             <li><strong>Click Joints (free, on Blender Extensions):</strong> ball and pin joints, one at a time, and it shows how far each ball joint bends.</li>
+             <li><strong>Click Joints Pro:</strong> no rig? Put the 3D cursor on a knee and click Shoulder, Hip, Neck, Elbow, Knee or Ankle, and Pro adds the joint right there, with the clearance you set in millimetres. Hinges get an end stop, and you see the range in degrees before you print. Rigged already? <em>Figure from rig</em> places the joints with one button, where there is room (<a href="/click-joints/gids/articulated-figure-3d-print-blender/">how that works</a>).</li>
+             <li><strong>Already split with another tool?</strong> Keep those parts. Open one, put the 3D cursor on the knee or elbow, and Pro cuts a hinge or a ball joint right there.</li>
+-            <li><strong>Fit test strip</strong>: five joints from 0.10 to 0.30 mm clearance, each with its number. The ready-made strip is a free STL download; Pro can also build one in Blender.</li>
++            <li><strong>Fit test strip</strong>: five joints from 0.10 to 0.30 mm clearance, each with its number. Pro can build one in Blender. The free fit test strip is being updated to the current joint shape.</li>
+           </ul>
+         </div>
+ 
+@@ -149,7 +149,7 @@
+         </figure>
+ 
+         <div class="prose">
+-          <p>Click Joints and Click Joints Pro work in Blender 4.2 or newer. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</p>
++          <p>Click Joints and Click Joints Pro work in Blender 4.2 or newer. Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</p>
+         </div>
+         <div class="prose" style="padding-block: 0; margin-top: 2rem">
+           <h3 id="demo">Not sure it works on your character?</h3>
+@@ -160,7 +160,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-poseable&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-poseable">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-poseable-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-poseable">Try the free Click Joints</a>
+         </div>
+-        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender. The ready-made <a href="/click-joints/#fit-test">fit test strip</a> (STL) is free.</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+       </div>
+     </section>
+ 
+--- a/click-joints/gids/mixamo-character-3d-print/index.html
++++ b/click-joints/gids/mixamo-character-3d-print/index.html
+@@ -91,7 +91,7 @@
+       "name": "Are the pictures on this page real prints?",
+       "acceptedAnswer": {
+         "@type": "Answer",
+-        "text": "No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble."
++        "text": "No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits."
+       }
+     }
+   ]
+@@ -194,7 +194,7 @@
+             <li><strong>Loose parts.</strong> Many Mixamo characters are several meshes: body, eyes, hair, clothes. Join what belongs together, or remove what you do not want to print, before you start cutting.</li>
+             <li><strong>Legs that touch.</strong> Long coats, skirts and wide trousers join the legs into one shape. Then there is no room for a hip joint; Click Joints Pro skips the hips.</li>
+             <li><strong>Thin wrists and fingers.</strong> At 200 to 300 mm, fingers are fragile in any print. Keep the hands as one piece with the forearm.</li>
+-            <li><strong>Every printer is different.</strong> The gap that fits your printer is not the gap that fits the next one. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: five joints from 0.10 to 0.30 mm clearance, each with its number.</li>
++            <li><strong>Every printer is different.</strong> The gap that fits your printer is not the gap that fits the next one. Before printing the whole figure, print one joint from your model and check how it fits.</li>
+           </ul>
+ 
+           <h3 id="tested">What we tested, and what not yet</h3>
+@@ -215,14 +215,14 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=gids-mixamo&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-mixamo">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=gids-mixamo&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-mixamo">Try the free Click Joints</a>
+         </div>
+-        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender. The ready-made <a href="/click-joints/#fit-test">fit test strip</a> (STL) is free.</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+         <div class="prose faq" style="margin-top: 2.2rem">
+           <h2 id="faq">Questions</h2>
+           <details><summary>Can you 3D print a Mixamo character?</summary><p>Yes. Adobe&rsquo;s Mixamo FAQ names 3D printing as one of the uses of its characters, royalty free for personal, commercial and non-profit projects (read on 7 Dec 2026).</p></details>
+           <details><summary>How big should the figure be?</summary><p>We test figures at about 300 mm. On smaller figures the arms can get too thin for a hinge; we have not tested smaller sizes yet.</p></details>
+           <details><summary>Why were the hips skipped?</summary><p>Usually the legs touch (coats, skirts, wide trousers) or the hip joints are too close to another joint. Pro lists the reason; put the 3D cursor on the hip and add the joint by hand with the Hip preset.</p></details>
+           <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too).</p></details>
+-          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble.</p></details>
++          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
+         </div>
+       </div>
+     </section>
+--- a/click-joints/gids/print-in-place-joints/index.html
++++ b/click-joints/gids/print-in-place-joints/index.html
+@@ -135,7 +135,7 @@
+           <ul>
+             <li><strong>Free Click Joints</strong> on Blender Extensions makes ball and pin joints, one at a time, and shows how far each ball joint bends. Step by step: <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint in Blender</a>.</li>
+             <li><strong>Click Joints Pro</strong> adds hinges with an end stop, so a knee does not bend backwards, and <em>Figure from rig</em>: one button reads your armature and puts hinges at the elbows and knees and a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits. Rigged your character already? See <a href="/click-joints/gids/articulated-figure-3d-print-blender/">an articulated figure from a rig</a>.</li>
+-            <li><strong>Fit test strip</strong> (a free STL download, or built in Blender with Pro): five joints from 0.10 to 0.30 mm clearance, each with its number, so you know which gap fits your printer before you print the figure.</li>
++            <li><strong>Fit test strip</strong> (built in Blender with Pro; the free fit test strip is being updated to the current joint shape): five joints from 0.10 to 0.30 mm clearance, each with its number, so you know which gap fits your printer before you print the figure.</li>
+           </ul>
+         </div>
+ 
+@@ -151,7 +151,7 @@
+           <ul>
+             <li>Click Joints works best on figures with separate arms and legs. We test figures at about 30 cm and have not tested smaller ones yet. If the arms are too thin for a hinge, the list says so.</li>
+             <li>Results vary by model: some joints may be skipped, so check every joint, even if you see no warning.</li>
+-            <li>Every printer is different. Print the fit test strip first.</li>
++            <li>Every printer is different. Before printing the whole figure, print one joint from your model and check how it fits.</li>
+           </ul>
+         </div>
+         <div class="prose" style="padding-block: 0; margin-top: 2rem">
+@@ -163,7 +163,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-print-in-place&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-print-in-place">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-print-in-place-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-print-in-place">Try the free Click Joints</a>
+         </div>
+-        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender. The ready-made <a href="/click-joints/#fit-test">fit test strip</a> (STL) is free.</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+       </div>
+     </section>
+ 
+--- a/click-joints/merch/index.html
++++ b/click-joints/merch/index.html
+@@ -59,7 +59,7 @@
+     {
+       "@type": "Question",
+       "name": "Are the pictures on this page real prints?",
+-      "acceptedAnswer": { "@type": "Answer", "text": "No. They are renders in Blender, not photos of prints. Every printer is different, so print the fit test strip first." }
++      "acceptedAnswer": { "@type": "Answer", "text": "No. They are renders in Blender, not photos of prints. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits." }
+     }
+   ]
+ }
+@@ -122,7 +122,7 @@
+             </li>
+             <li>
+               <h3>You print, or a print service does</h3>
+-              <p>Print the parts on your own printer, or send the files to a print service or a friend with a printer. Print the <a href="/click-joints/#fit-test">fit test strip</a> first: it shows which clearance turns without wobble on that printer.</p>
++              <p>Print the parts on your own printer, or send the files to a print service or a friend with a printer. Before printing the whole figure, print one joint from your model and check how it fits.</p>
+             </li>
+             <li>
+               <h3>You sell it to your fans</h3>
+@@ -194,7 +194,7 @@
+           <h2 id="faq">Questions</h2>
+           <details><summary>Do I need a 3D printer?</summary><p>No. Every part is exported as STL or 3MF in millimetres. Print them yourself, or send the files to a print service or a friend with a printer.</p></details>
+           <details><summary>Does it work on my character?</summary><p>Two arms and two legs, with a rig, works best. On the VRoid sample avatar Pro placed 9 of 9 joints; on other characters some joints can be skipped, so check every joint before you print. The free Pro demo shows you on your own model before you pay.</p></details>
+-          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble.</p></details>
++          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
+           <details><summary>Can I sell on commission, for another VTuber?</summary><p>Yes, with Studio, as long as your client has the right to the character.</p></details>
+         </div>
+ 
+--- a/click-joints/vroid/index.html
++++ b/click-joints/vroid/index.html
+@@ -87,7 +87,7 @@
+       "name": "Are the pictures on this page real prints?",
+       "acceptedAnswer": {
+         "@type": "Answer",
+-        "text": "No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble."
++        "text": "No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits."
+       }
+     },
+     {
+@@ -176,7 +176,7 @@
+             <li id="print">
+               <h3>Export STL or 3MF and print it yourself</h3>
+               <p>Save your <code>.blend</code> file first. In step 3 of the panel, pick <a href="/click-joints/docs/#format">STL or 3MF</a> and click <em>Export</em>: every part becomes its own file, in millimetres. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</p>
+-              <p>Every printer is different. Print the <a href="/click-joints/#fit-test">fit test strip</a> first and use the <a href="/click-joints/docs/#clearance">clearance</a> of the joint that turns without wobble.</p>
++              <p>Every printer is different. Before printing the whole figure, print one joint from your model and check how it fits. Too tight or too loose? Change the <a href="/click-joints/docs/#clearance">clearance</a>.</p>
+             </li>
+           </ol>
+ 
+@@ -202,7 +202,7 @@
+           <h2 id="faq">Questions</h2>
+           <details><summary>Do I need Blender experience?</summary><p>No. This page names every menu and key you need. The add-on panel is in English.</p></details>
+           <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too).</p></details>
+-          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble.</p></details>
++          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
+           <details><summary>Can I sell the figures I print?</summary><p>Pro is for personal use. To sell figures, prints or poseable STL files, pick Studio ($49, commercial licence, on Gumroad). The rights to the character itself are separate: check the terms of presets and bought avatars.</p></details>
+         </div>
+ 
+--- a/tt/index.html
++++ b/tt/index.html
+@@ -59,7 +59,7 @@
+             <li><strong>Hinge with pose slider</strong>, red where parts hit past the stop, and spacing checks between joints.</li>
+             <li><strong>Everything from the free Click Joints</strong>: ball and pin joints, fit colour, bend range, STL and 3MF.</li>
+           </ul>
+-          <p>Measured in Blender. Print the Fit test strip first to find the right clearance for your printer. Works best on figures with separate arms and legs. We test figures at about 30 cm and have not tested smaller ones yet. Personal license $19 once, all Pro 1.x updates included.</p>
++          <p>Measured in Blender. Before printing the whole figure, print one joint from your model and check how it fits. Works best on figures with separate arms and legs. We test figures at about 30 cm and have not tested smaller ones yet. Personal license $19 once, all Pro 1.x updates included.</p>
+         </div>
+         <div class="btns" style="margin-top: 1.6rem">
+           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=tiktok&amp;utm_medium=landing&amp;utm_campaign=onder">Get Click Joints Pro on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>

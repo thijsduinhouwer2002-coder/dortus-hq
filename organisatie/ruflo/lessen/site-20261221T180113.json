@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T180113",
+   "namespace": "dortus",
+   "value": "Bij het vervangen van een gratis download ook de zinnen meenemen die zeggen dat hij gratis te halen is; controleer ook -R van al live patches op dezelfde pagina",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797876073611,
+   "updatedAt": 1797876073611
+  }
+ ]
+}

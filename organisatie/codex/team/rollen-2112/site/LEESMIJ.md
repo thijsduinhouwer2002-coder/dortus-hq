@@ -156,3 +156,32 @@ Op vertaalde pagina's alleen geschrapt, niets nieuw vertaald, zodat er geen taal
 Controle (GEZIEN, 16:35 NL): verse curl van alle 14 in een lege map, gelijk aan dortus-site HEAD b59b6dd, alle LF. `git -c core.autocrlf=false apply --check` ok, na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopieën (diff -r). Daarna 0 keer "fit-test-strip.stl" en 0 keer een Pro-code voor een foto. JSON-LD parst op alle 14. `apply --check` in dortus-site ok, niets toegepast. Na strip-tijdelijk passen de gepauzeerde de/es-patches nog (`--check` ok), en superhive-banner.patch en superhive-banner-beide.patch ook. click-joints-r139.patch staat al live (`-R --check` ok op de live pagina).
 
 Niet aangeraakt, wel nog een opdracht "print the fit test strip first" zonder link (lezer vindt dan op /click-joints/#fit-test de nieuwe zin): avatar/gids (mmd, vrchat-avatar-3d-print, vrchat-avatar-figure, vrm-to-stl, vroid-vrm-to-3d-print, vtuber), click-joints/gids (ai-3d-model-poseable, articulated-figure, ball-joint, hinge-joint, make-model-poseable, mixamo-character, print-in-place), click-joints/merch, click-joints/vroid, tt, ja/avatar/gids (2), ja/click-joints/merch, ja/click-joints/vroid, en "Fit test strip" als Pro-functie op /click-joints/ r136 en r230. Ook buiten bereik: yt/ en click-joints/press/ (ongecommitte wijzigingen van een ander), tools/joint r156.
+
+## Strip gidsen (K3-reserve, Codex bbdd2f22a6, ma 21 dec 19:00 NL)
+Eén patch: `strip-gidsen.patch`, 16 Engelse pagina's. De gratis aanwijzing "print the fit test strip first" (en varianten) is vervangen door de akkoord bevonden zin uit `../../verkoop-2112/strip-winkel-k3.md`: "Before printing the whole figure, print one joint from your model and check how it fits." Waar de zin midden in een zin valt, staat "before printing ..." met kleine letter na "Every printer is different, so" of na een dubbele punt. Pro-uitleg (Fit test-knoppen) blijft staan.
+
+| Pagina | Oud | Nieuw |
+|---|---|---|
+| avatar/gids mmd-model-3d-print, vrchat-avatar-3d-print, vrm-to-stl, vroid-vrm-to-3d-print, vtuber-model-3d-print (Clearance-punt); click-joints/gids articulated-figure r145, hinge-joint r125, make-model-poseable r152 | "Print the Fit test strip first: every printer is different." (met link naar #fit-test) | "Every printer is different: before printing the whole figure, print one joint from your model and check how it fits." |
+| FAQ "Are the pictures real prints?" op avatar/gids/vrchat-avatar-figure, click-joints/gids/mixamo-character, click-joints/merch, click-joints/vroid (zichtbaar en JSON-LD) | "Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble." | "Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits." |
+| click-joints/merch JSON-LD r62 | "..., so print the fit test strip first." | idem |
+| avatar/gids/vrchat-avatar-figure r189 | "<strong>Print the Fit test strip first.</strong> ... the strip shows which gap ..." | "<strong>Print one joint first.</strong> Every printer is different. Before printing the whole figure, ..." |
+| click-joints/gids/ai-3d-model-poseable r115 | "print the free fit test strip first: five joints ... and use the one that moves well." | "so before printing the whole figure, ..." |
+| click-joints/gids/ball-joint r128 | "Print one test joint before the whole figure, ... The free fit test strip (an STL download ...) prints five joints ... Pro can also build one ..." | de K3-zin, "Every printer is different.", "Pro can also build a fit test strip in Blender with its Fit test buttons." |
+| click-joints/gids/hinge-joint r100 | "Print the Fit test strip first." | de K3-zin |
+| click-joints/gids/mixamo-character r197 | "Print the Fit test strip first: five joints ..." | de K3-zin |
+| click-joints/gids/print-in-place r154 | "Every printer is different. Print the fit test strip first." | "Every printer is different." plus de K3-zin |
+| click-joints/merch r125 | "Print the fit test strip first: it shows which clearance ..." | de K3-zin |
+| click-joints/vroid r179 | "Print the fit test strip first and use the clearance of the joint ..." | de K3-zin plus "Too tight or too loose? Change the clearance." (link naar docs #clearance blijft) |
+| tt r62 | "Print the Fit test strip first to find the right clearance for your printer." | de K3-zin |
+| ball-joint r158, make-model r163, mixamo r218, print-in-place r166 | "The ready-made fit test strip (STL) is free." | weg (de download bestaat niet meer; de Pro-zin ervoor blijft) |
+| make-model r133 | "The ready-made strip is a free STL download; Pro can also build one in Blender." | "Pro can build one in Blender. The free fit test strip is being updated to the current joint shape." |
+| print-in-place r138 | "(a free STL download, or built in Blender with Pro)" | "(built in Blender with Pro; the free fit test strip is being updated to the current joint shape)" |
+
+De laatste drie rijen zijn geen "print first"-opdracht, maar wijzen naar de gratis download die sinds strip-tijdelijk niet meer bestaat. Bij r133 en r138 staat de al gekeurde zin uit strip-tijdelijk.
+
+Laten staan: make-model r124 "Print a test first. A small strip with the same joint at several clearances ..." (algemeen advies, geen gratis download), Pro-uitleg "Fit test buttons that build a test strip in Blender".
+
+Niet aangepast (vertaald, apart te doen na taalkeuring): ja/avatar/gids/vroid-figure-3d-print r142, ja/avatar/gids/vroid-figure-after-pixivfactory r171, ja/click-joints/merch r101 en r173, ja/click-joints/vroid r75 (JSON-LD), r155 en r182. ja/avatar/free-kit r75 gaat over de fit_test-map in de gratis kit, niet over deze strip.
+
+Controle (GEZIEN, 19:00 NL): verse curl van alle 16 gelijk aan dortus-site HEAD b0441fe, alle LF. `git -c core.autocrlf=false apply --check` ok, na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopieën. Daarna geen "print the fit test strip first" en geen link naar #fit-test op deze 16. JSON-LD parst. `apply --check` in dortus-site ok, niets toegepast. Kerstpatches (superhive-banner, -beide, -beide-studio op /click-joints/ en yt-xmas, -beide, -beide-studio op /yt/) passen nog: deze patch raakt die bestanden niet. Let op: kooproute-tt.patch staat al live; na strip-gidsen gaat zijn `-R` niet meer (zijn context raakt tt r62). Terugdraaien van kooproute-tt dan eerst strip-gidsen terug.
