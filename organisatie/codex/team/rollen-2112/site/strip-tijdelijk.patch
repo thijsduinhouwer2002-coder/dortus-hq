@@ -36,7 +36,7 @@
 -            <a class="btn" href="/click-joints/fit-test-strip.stl" download>Fit test strip (STL, 3 MB)</a>
 -          </div>
 -          <p>Printed it? Email a photo to <a href="mailto:thijs@dortus.com?subject=Fit%20test%20photo">thijs@dortus.com</a> (subject: Fit test photo) for a free Pro code. <a href="docs/#fittest">Details</a>.</p>
-+          <h3>Fit test strip (free STL)</h3>
++          <h3>Fit test strip</h3>
 +          <p>The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model before printing the whole figure.</p>
          </div>
        </div>
@@ -81,7 +81,7 @@
 -            The number on the flat end of both parts is the clearance in hundredths of a millimetre: 10 means 0.10 mm.
 -            Print flat end down without supports. Compare rotation only for pairs that fit together easily.
 -            Every printer is different. Printed it? Email a photo to <a href="mailto:thijs@dortus.com?subject=Fit%20test%20photo">thijs@dortus.com</a> (subject: Fit test photo) and get a free Pro code.</p>
-+            <h3>Fit test strip (free STL)</h3>
++            <h3>Fit test strip</h3>
 +            <p>The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model before printing the whole figure.</p>
            </div>
  
@@ -160,7 +160,7 @@
          <div class="head">
            <h2 id="start-title">Nothing printed yet?</h2>
 -          <p class="lede">Start with one joint. The free Click Joints places a ball joint where you put the 3D cursor; print the fit test strip first to find the gap that fits your printer. <a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus&amp;utm_medium=prints-page&amp;utm_campaign=print-of-the-month" data-umami-event="prints-free">Get it on Blender Extensions</a>, or see how <a href="/click-joints/#pro">Click Joints Pro</a> turns your whole rigged character into a figure in one click. New to Blender? Start with the <a href="/click-joints/docs/#first-figure">beginner guide: your first figure in 4 steps</a>.</p>
-+          <p class="lede">Start with one joint. The free Click Joints places a ball joint where you put the 3D cursor; print one joint first to find the gap that fits your printer. <a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus&amp;utm_medium=prints-page&amp;utm_campaign=print-of-the-month" data-umami-event="prints-free">Get it on Blender Extensions</a>, or see how <a href="/click-joints/#pro">Click Joints Pro</a> turns your whole rigged character into a figure in one click. New to Blender? Start with the <a href="/click-joints/docs/#first-figure">beginner guide: your first figure in 4 steps</a>.</p>
++          <p class="lede">Start with one joint. The free Click Joints places a ball joint where you put the 3D cursor; print one joint first to find the gap that fits your printer. <a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus&amp;utm_medium=prints-page&amp;utm_campaign=print-of-the-month" data-umami-event="prints-free">Get it on Blender Extensions</a>, or see how <a href="/click-joints/#pro">Click Joints Pro</a> places the joints from your rigged character in one click. New to Blender? Start with the <a href="/click-joints/docs/#first-figure">beginner guide: your first figure in 4 steps</a>.</p>
          </div>
        </div>
      </section>

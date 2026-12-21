@@ -135,9 +135,9 @@ Doel: niemand gebruikt de verouderde teststrip (kom 85%, nu 98%) als pasbewijs. 
 
 | Pagina | Wat eruit | Wat erin |
 |---|---|---|
-| /click-joints/ #fit-test (r265 tot 274) | h3 "Older fit test strip", voorbehoud (b59b6dd), maat-alinea, downloadknop, "Printed it? Email a photo ... for a free Pro code" | h3 "Fit test strip (free STL)" en "Z Until then, test one joint from your own model before printing the whole figure." Anker #fit-test blijft |
+| /click-joints/ #fit-test (r265 tot 274) | h3 "Older fit test strip", voorbehoud (b59b6dd), maat-alinea, downloadknop, "Printed it? Email a photo ... for a free Pro code" | h3 "Fit test strip" (v2) en "Z Until then, test one joint from your own model before printing the whole figure." Anker #fit-test blijft |
 | /click-joints/docs/ r182, r346 | link "older strip" / "older free strip" met de zin over de kom | Z (zonder link) |
-| /click-joints/docs/ #fittest-print | h3 "Older fit test strip", voorbehoud, downloadlink, maten, Pro-code voor foto | h3 "Fit test strip (free STL)" en Z plus "Until then, test one joint ..." Anker blijft |
+| /click-joints/docs/ #fittest-print | h3 "Older fit test strip", voorbehoud, downloadlink, maten, Pro-code voor foto | h3 "Fit test strip" (v2) en Z plus "Until then, test one joint ..." Anker blijft |
 | /click-joints/prints/ r82 | "print the fit test strip. One photo of it gets you a free Pro code right away." | "Z The free Pro code for a photo of it is on hold until then." |
 | /click-joints/prints/ #rewards | h2 "A photo now, a Studio licence every month."; het hele blok "Right away: a free Pro code" met downloadlink | h2 "A Studio licence every month."; alleen Studio-blok blijft |
 | /click-joints/prints/ r105, r142, r162 | "the fit test strip or a whole figure"; "A whole figure, the fit test strip or a single joint all count."; "print the fit test strip first" | "a single joint or a whole figure"; "A whole figure or a single joint both count."; "print one joint first" |
@@ -146,6 +146,10 @@ Doel: niemand gebruikt de verouderde teststrip (kom 85%, nu 98%) als pasbewijs. 
 | /click-joints/de, es, fr, id, pt r161 | knop "Fit test strip (STL)" | niets (alleen de knop weg, geen nieuwe vertaling) |
 | /ja/avatar/ r207, r211 | fit-note "最初に Fit test strip をプリントしてください..." en downloadknop | niets |
 | /ko/avatar/, /zh-hans/avatar/, /zh-hant/avatar/ r94/95 en FAQ (ook JSON-LD) | zin met link "먼저 Fit test strip ... 추천합니다" / "建议先打印 Fit test strip..." / "建議先列印 ..."; in de FAQ de zin "print eerst de strip" | niets (alleen geschrapt, geen nieuwe vertaling) |
+
+| /click-joints/prints/ r158 (v2) | "turns your whole rigged character into a figure in one click" | "places the joints from your rigged character in one click" (claimlijst A1) |
+
+v2 (16:41 NL, na strip-tijdelijk-keuring.md): kopjes zonder "(free STL)", prints r158 volgens A1. Verse curl ongewijzigd, `apply --check` en `-R --check` ok, gelijk aan de bedoelde kopieën, banner-patches passen voor en na, JSON-LD parst, dortus-site b59b6dd `apply --check` ok.
 
 Op vertaalde pagina's alleen geschrapt, niets nieuw vertaald, zodat er geen taalkeuring nodig is.
 

@@ -47,3 +47,20 @@ Akkoord: nee (twee kleine moets)
 
 ## Eindoordeel: NIET AKKOORD
 Alleen moet 1 en 2; daarna nakeuren op die regels plus apply --check en de bannerpatches.
+
+## Nakeuring, ma 21 dec 2026 16:42 NL, Lotte
+Gekeurd: strip-tijdelijk.patch v2, tegen een verse curl van alle 14 pagina's (16:41 NL).
+
+| # | Punt | JA/NEE | Bewijs |
+|---|---|---|---|
+| 1 | Moet 1: kopjes | JA | /click-joints/ r266 en docs r544 nu `<h3>Fit test strip</h3>`; "(free STL)" 0 keer op beide |
+| 2 | Moet 2: /prints/ r158 | JA | "see how Click Joints Pro places the joints from your rigged character in one click" (claimlijst A1); "whole rigged" 0 keer |
+| 3 | apply --check en -R --check | JA | beide ok |
+| 4 | superhive-banner, -beide, -beide-studio | JA | elk past vóór de strip-patch, en erna (toepassen, strip -R --check, banner terug): ok |
+| 5 | Geen link naar fit-test-strip.stl | JA | 0 bestanden |
+| 6 | JSON-LD | JA | alle blokken op de 14 pagina's parsen |
+
+Cijfers: duidelijkheid 8, eerlijkheid 9, verkoopkracht 7.
+De punten voor Thijs (pauze Pro-code voor stripfoto, al beloofde codes, mailreeksen en Gumroad-workflows) blijven staan.
+
+## Eindoordeel nakeuring: AKKOORD
