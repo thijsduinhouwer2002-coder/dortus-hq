@@ -386,6 +386,9 @@ def main():
     met_verw = {r["datum"] for r in geschiedenis if r["platform"] == "dortus.com" and str(r["product"]).startswith("verwijzer ")}
     totaal_al = {r["datum"] for r in geschiedenis if r["platform"] == "dortus.com" and r["product"] == "dortus.com"}
     al = totaal_al & met_verw
+    # Meter 21 dec (meetgat 4): free-kit en docs staan sinds 21 dec apart in PAGINAS; een dag zonder free-kit-regel
+    # één keer opnieuw halen, zolang Amami hem nog heeft (dortus_bezoek kijkt AMAMI_DAGEN terug). Daarna staat de regel er.
+    al = amami.met_alle_paginas(al, geschiedenis)
     try:
         amami.dortus_bezoek(al, haal, NOTEN, zonder_verw=totaal_al - met_verw)
         amami.dortus_detail(haal, NOTEN)

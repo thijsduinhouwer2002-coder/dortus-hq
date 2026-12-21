@@ -57,12 +57,13 @@ Optienamen GEZIEN in de productdata van duinhouwer8.gumroad.com/l/click-joints-p
 ## Meetgaten en wat nodig is
 
 1. **Eén klik is één event: niet bewezen.** Zonder browser niet te zien. Nodig: in Chrome (alleen de hoofdchat) dortus.com/avatar/free-kit/?utm_source=hoofdchat-test&utm_content=hoofdchat-test openen, elk van de 4 links één keer gewoon klikken, in DevTools Network per klik precies één POST naar analytics.amami.dev/api/send zien met name koop-gumroad-pro of koop-gumroad-studio en de juiste pagina en plek; daarna in Amami (event-data, filter op URL met hoofdchat-test) 2 en 2 tellen. Ook nakijken op Gumroad dat Personal of Studio is voorgeselecteerd.
-2. **Lijstlinks 3 en 4 hebben geen `plek`.** Hun kliks vallen buiten de plek-telling die scorebord en bronnen.py lezen. Ook 19 andere pagina's (gidsen, /click-joints/vroid/, ko/zh avatar) hebben koop-gumroad-pro zonder plek (GEZIEN, grep in dortus-site). Nodig: `data-umami-event-plek="lijst"` op links 3 en 4 (kleine wijziging, rol 2), of de meting ook per `pagina` laten lezen.
+2. **(free-kit gedicht 12:38, nog niet live) Lijstlinks 3 en 4 hebben geen `plek`.** Hun kliks vallen buiten de plek-telling die scorebord en bronnen.py lezen. Ook 19 andere pagina's (gidsen, /click-joints/vroid/, ko/zh avatar) hebben koop-gumroad-pro zonder plek (GEZIEN, grep in dortus-site). Nodig: `data-umami-event-plek="lijst"` op links 3 en 4 (kleine wijziging, rol 2), of de meting ook per `pagina` laten lezen.
 3. **Plek is niet uniek per pagina.** `hero` staat op 10 pagina's, `onder` op 11. Nodig: bronnen.py en scorebord_amami.py ook event-data met `propertyName=pagina` laten lezen (zelfde API-aanroep, andere eigenschap), zodat koopkliks per pagina zichtbaar worden.
-4. **Bezoek per losse pagina wordt niet bewaard.** Free-kit en docs zitten in een groep. Nodig: `/avatar/free-kit` en `/click-joints/docs` als eigen regel in `PAGINAS` (scorebord_amami.py r24), dan vanaf morgen een eigen noemer. Terug in de tijd kan niet (Amami bewaart 7 dagen); de laatste 7 dagen kunnen nog één keer met de Amami-sleutel worden opgehaald.
+4. **Bezoek per losse pagina wordt niet bewaard.** Free-kit en docs zitten in een groep. Nodig: `/avatar/free-kit` en `/click-joints/docs` als eigen regel in `PAGINAS` (scorebord_amami.py r24), dan vanaf morgen een eigen noemer. Terug in de tijd kan niet (Amami bewaart 7 dagen); de laatste 7 dagen kunnen nog één keer met de Amami-sleutel worden opgehaald. **Stand 12:50:** PAGINAS aangepast en scorebord.py haalt 15 tot en met 20 dec één keer opnieuw op zodra de hoofdchat het commit (zie Uitgevoerd, deel 2). 14 dec is niet meer te halen: de code kijkt 6 dagen terug (AMAMI_DAGEN = 6) en Amami bewaart 7; 14 dec blijft onbekend.
 5. **Testkliks uitsluiten.** utm-door.js geeft utm_content=hoofdchat-test niet door aan Gumroad, en de scripts filteren events niet op URL. Een testklik telt dus nu mee in de kliks per plek. Nodig: testkliks per tijd en plek noteren en met de hand aftrekken, of de scripts laten filteren op URL met hoofdchat-test.
 6. **itch is blind.** Geen bezoek, klik of verkoop per link. Nodig: ITCH_API_KEY als secret (alleen Thijs) of itch-dashboard via Chrome.
 7. **Daguitlijning trechter tegen bronnen.md** verschilt (zie boven). Nodig: in bronnen.py nakijken welk tijdbereik per dag wordt gevraagd.
+8. **(gedicht 12:50, nog niet gecommit) Studio-kliks niet per plek.** scorebord_amami.py en bronnen.py vroegen event-data alleen voor koop-gumroad-pro; links 2 en 4 vuren koop-gumroad-studio. Gevonden door de keurder. Verwant, nog open: utm-door.js zet de eigen utm van een link alleen in utm_content als die leeg is; Studio-links hebben al utm_content=studio, dus bij een bezoeker die met utm binnenkomt is op Gumroad niet te zien dat de Studio-koop van free-kit kwam.
 
 ## Uitgevoerd (ma 21 dec, 12:38 NL, rol 5, niet gecommit)
 
@@ -99,4 +100,199 @@ index 187ea13..717aa78 100644
          </ul>
          <p class="honest">No Blender? Want a figure like this of your own VRoid avatar? <a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="free-kit" data-umami-event-plek="tekst">How it works</a>.</p>
        </div>
+```
+
+## Uitgevoerd, deel 2 (ma 21 dec, 12:44 NL, rol 5, niet gecommit): keuring-moet 1 en 2
+
+**Moet 1, meetgat 8 (Studio per plek).** Keuze per script, zo dat de bestaande uitvoer het minst breekt:
+- scorebord_amami.py (trechter in scorebord.md, alleen md, geen csv): Pro en Studio in dezelfde cel; een Studio-plek krijgt `studio:` ervoor (bijv. `onder-download 1, studio:onder-download 1`). Geen nieuwe kolom; kop en uitleg zeggen het.
+- bronnen.py (csv-reeks "kliks naar Gumroad" per bron): Pro en Studio samen opgeteld. De bron (utm_source) is voor de Pro- en Studio-link gelijk, dus samen is de juiste maat per bron; Studio was tot 21 dec op alle dagen 0 (GEZIEN, bronnen.csv knop:koop-gumroad-studio), dus geen breuk in de reeks. De bronregel in de csv noemt welke events gelezen zijn.
+- Nieuw: `KOOP_EVENTS` en `plek_rijen()` in scorebord_amami.py, door bronnen.py hergebruikt.
+
+**Moet 2, ophalen 14 tot en met 20 dec.** Antwoord: met de oude code NEE, met deze wijziging JA voor 15 tot en met 20 dec, zodra hij op main staat.
+- Waarom nee: scorebord.py slaat een dag over die al in de csv staat (totaal plus verwijzer); 15 tot en met 20 dec staan er al, dus de nieuwe PAGINAS-regels zouden pas vanaf de volgende dag gelden. bronnen.yml haalt helemaal geen paginabezoek.
+- Wat ik heb toegevoegd: `met_alle_paginas()` (scorebord_amami.py) en één regel in scorebord.py: een dag zonder `free-kit`-regel telt als niet gemeten en wordt één keer opnieuw gehaald, binnen het venster van 6 dagen. Daarna staat de regel er en gebeurt het niet meer. Een opnieuw gehaalde dag vervangt al zijn dortus.com-regels (totaal, pagina's, verwijzers) door de verse cijfers van Amami; kleine verschillen met de oude cijfers zijn mogelijk.
+- Geen opdrachtbestand gestart: de workflow draait op main, en daar staat deze code nog niet. Een run nu zou niets ophalen. Een push die `organisatie/controle/scorebord*.py` raakt start scorebord.yml vanzelf (klok.py, `--paden`), dus de commit van de hoofdchat is genoeg.
+- **Wie en wanneer:** de hoofdchat commit vandaag vóór 24:00 NL (scorebord_amami.py, scorebord.py, scorebord_herkomst_test.py, bronnen.py). Na middernacht valt 15 dec buiten het venster. Daarna: `python3 organisatie/controle/actions.py scorebord.yml` voor de uitslag, en de getallen staan in scorebord-data.csv als product `free-kit` en `docs`. 14 dec blijft onbekend.
+
+**Getest:** scorebord_herkomst_test.py 14 tests OK (3 nieuw: Studio per plek en de tabel, eigen PAGINAS-regels, dag zonder free-kit opnieuw), scorebord_codes_test.py OK, import bronnen OK. Droge run met nep-Amami: bronnen.py geeft dortus-free-kit-top 3 bij Pro 1 plus Studio 2; trechter geeft `onder-download 1, studio:onder-download 1`. Regeleinden gelijk aan HEAD (bronnen.py CRLF, de rest LF).
+
+```diff
+diff --git a/meters/bronnen.py b/meters/bronnen.py
+index a3e0b76457..52b5edd1f9 100644
+--- a/meters/bronnen.py
++++ b/meters/bronnen.py
+@@ -2,7 +2,7 @@
+ 
+ Per utm_source: bezoek op dortus.com (Amami, bezoeken met die utm_source) en betaalde verkopen op Gumroad
+ (Gumroad /v2/sales: vers uit de API als GUMROAD_ACCESS_TOKEN er is, anders uit organisatie/meten/verkopen.csv
+-die scorebord.py schrijft). Per knop op dortus.com: kliks (Amami-events), en koop-gumroad-pro ook per plek.
++die scorebord.py schrijft). Per knop op dortus.com: kliks (Amami-events), en koop-gumroad-pro en -studio samen ook per plek.
+ Plus Superhive-verkopen uit organisatie/meten/verkopen-superhive.csv (met de hand).
+ Schrijft meters/bronnen.md en meters/bronnen.csv (datum, bron, maat, waarde, label).
+ 
+@@ -170,16 +170,18 @@ def amami_dagen(rijen, noten):
+                 rijen[(d, "knop:" + k, "kliks")] = (n, "GEZIEN, Amami event")
+         else:
+             noten.append(f"Kliks per knop {d}: Amami niet leesbaar.")
+-        p = lijst(amami.amami_get(f"/websites/{site}/event-data/values",
+-                                  dict(bereik, eventName="koop-gumroad-pro", event="koop-gumroad-pro", propertyName="plek"), sleutel))
+-        if isinstance(p, list):
+-            plek = {}
+-            for x in p:
+-                if isinstance(x, dict):
+-                    w = str(x.get("value") or x.get("x") or "")
+-                    plek[w] = plek.get(w, 0) + int(amami.getal_uit(x.get("total", x.get("y"))) or 0)
++        # Meter 21 dec (meetgat 8): Pro en Studio samen per plek; de bron (utm_source) is voor beide links gelijk
++        plek, gelezen = {}, []
++        for ev in amami.KOOP_EVENTS:
++            p = lijst(amami.amami_get(f"/websites/{site}/event-data/values",
++                                      dict(bereik, eventName=ev, event=ev, propertyName="plek"), sleutel))
++            if isinstance(p, list):
++                gelezen.append(ev)
++                for w, n in amami.plek_rijen(p):
++                    plek[w] = plek.get(w, 0) + n
++        if gelezen:
+             for w, b in PLEKKEN.items():
+-                rijen[(d, b, "kliks naar Gumroad")] = (plek.get(w, 0), f"GEZIEN, Amami event koop-gumroad-pro, plek {w}")
++                rijen[(d, b, "kliks naar Gumroad")] = (plek.get(w, 0), f"GEZIEN, Amami event {' en '.join(gelezen)}, plek {w}")
+     return True
+ 
+ 
+@@ -306,7 +308,7 @@ def maak_md(alles, noten, gemeten):
+     for k in extra:
+         v = som(alles, 'knop:' + k, 'kliks', vandaag)
+         r.append(f"| {k} | ander event | ? | {cel(som(alles, 'knop:' + k, 'kliks'))} | {cel(0 if v is None and gelezen else v)} |")
+-    r += ["", "Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
++    r += ["", "Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen van 10 dec; Studio telt mee sinds 21 dec, was tot dan 0):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
+     for w, b in PLEKKEN.items():
+         r.append(f"| {w} | {b} | {cel(som(alles, b, 'kliks naar Gumroad'))} |")
+     r += ["", "## Per dag", "", "| Dag | Bron of knop | Maat | Waarde |", "|---|---|---|---|"]
+diff --git a/organisatie/controle/scorebord.py b/organisatie/controle/scorebord.py
+index 43a6062553..4304667821 100644
+--- a/organisatie/controle/scorebord.py
++++ b/organisatie/controle/scorebord.py
+@@ -386,6 +386,9 @@ def main():
+     met_verw = {r["datum"] for r in geschiedenis if r["platform"] == "dortus.com" and str(r["product"]).startswith("verwijzer ")}
+     totaal_al = {r["datum"] for r in geschiedenis if r["platform"] == "dortus.com" and r["product"] == "dortus.com"}
+     al = totaal_al & met_verw
++    # Meter 21 dec (meetgat 4): free-kit en docs staan sinds 21 dec apart in PAGINAS; een dag zonder free-kit-regel
++    # één keer opnieuw halen, zolang Amami hem nog heeft (dortus_bezoek kijkt AMAMI_DAGEN terug). Daarna staat de regel er.
++    al = amami.met_alle_paginas(al, geschiedenis)
+     try:
+         amami.dortus_bezoek(al, haal, NOTEN, zonder_verw=totaal_al - met_verw)
+         amami.dortus_detail(haal, NOTEN)
+diff --git a/organisatie/controle/scorebord_amami.py b/organisatie/controle/scorebord_amami.py
+index 4e265da356..3d97e808d3 100644
+--- a/organisatie/controle/scorebord_amami.py
++++ b/organisatie/controle/scorebord_amami.py
+@@ -75,6 +75,13 @@ def pagina_van(pad):
+     return "overig"
+ 
+ 
++def met_alle_paginas(al, geschiedenis, nieuw="free-kit"):
++    """Gemeten dagen min de dagen zonder regel voor de nieuwste PAGINAS-groep: die worden opnieuw gehaald."""
++    met = {r["datum"] for r in geschiedenis
++           if r["platform"] == "dortus.com" and r["product"] == nieuw and r["maat"] == "pagina"}
++    return {d for d in al if d in met}
++
++
+ def verwijzer_van(x):
+     """Umami-referrer (domein of adres) naar een korte host, zonder pad of query. Leeg is direct."""
+     x = (x or "").strip().lower()
+@@ -278,6 +285,7 @@ def detail_tabel():
+ # en de kliks op koop-gumroad-pro per plek (event-data, eigenschap plek). Amami bewaart 7 dagen.
+ TRECHTER = {}  # (dag, "utm"|"plek") -> [(waarde, aantal)]
+ TRECHTER_START = "2026-12-01"
++KOOP_EVENTS = {"koop-gumroad-pro": "", "koop-gumroad-studio": "studio:"}  # event -> voorvoegsel in de plek-cel
+ 
+ 
+ def utm_uit_query(q):
+@@ -315,26 +323,37 @@ def dortus_trechter(haal, noten):
+             TRECHTER[(naam, "utm")] = sorted(tel.items(), key=lambda t: -t[1])
+         else:
+             noten.append(f"dortus.com: utm per dag ({naam}) niet leesbaar.")
+-        r = amami_get(f"/websites/{site}/event-data/values",
+-                      dict(bereik, eventName="koop-gumroad-pro", event="koop-gumroad-pro", propertyName="plek"), sleutel)
+-        rijen = r.get("data", []) if isinstance(r, dict) else r
+-        if isinstance(rijen, list):
+-            TRECHTER[(naam, "plek")] = [(str(x.get("value") or x.get("x") or "onbekend"),
+-                                        int(getal_uit(x.get("total", x.get("y"))) or 0))
+-                                       for x in rijen if isinstance(x, dict)]
+-        else:
+-            noten.append(f"dortus.com: kliks per plek ({naam}) niet leesbaar.")
++        # Meter 21 dec (meetgat 8): ook koop-gumroad-studio per plek, in dezelfde cel met "studio:" ervoor
++        plek, gelezen = [], False
++        for ev in KOOP_EVENTS:
++            r = amami_get(f"/websites/{site}/event-data/values",
++                          dict(bereik, eventName=ev, event=ev, propertyName="plek"), sleutel)
++            rijen = r.get("data", []) if isinstance(r, dict) else r
++            if isinstance(rijen, list):
++                gelezen = True
++                plek += plek_rijen(rijen, KOOP_EVENTS[ev])
++            else:
++                noten.append(f"dortus.com: kliks {ev} per plek ({naam}) niet leesbaar.")
++        if gelezen:
++            TRECHTER[(naam, "plek")] = plek
+         dag += dt.timedelta(days=1)
+ 
+ 
++def plek_rijen(rijen, voor=""):
++    """Umami event-data/values naar [(plek, kliks)]; voor = "studio:" voor koop-gumroad-studio."""
++    return [(voor + str(x.get("value") or x.get("x") or "onbekend"), int(getal_uit(x.get("total", x.get("y"))) or 0))
++            for x in rijen if isinstance(x, dict)]
++
++
+ def trechter_tabel():
+     if not TRECHTER:
+         return []
+     dagen = list(dict.fromkeys(k[0] for k in TRECHTER))
+-    regels = ["", "## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro per plek)", "",
++    regels = ["", "## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro en -studio per plek)", "",
+               "Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met een querystring; "
+-              "\"zonder utm\" is een querystring zonder utm_source). Kliks per plek uit event-data, eigenschap plek.", "",
+-              "| Dag | Bezoeken per utm_source | Kliks koop-gumroad-pro per plek |", "|---|---|---|"]
++              "\"zonder utm\" is een querystring zonder utm_source). Kliks per plek uit event-data, eigenschap plek; "
++              "\"studio:\" ervoor is een klik op koop-gumroad-studio (sinds 21 dec), anders koop-gumroad-pro.", "",
++              "| Dag | Bezoeken per utm_source | Kliks koop-gumroad-pro en -studio per plek |", "|---|---|---|"]
+     for d in dagen:
+         cel = [", ".join(f"{x} {n}" for x, n in TRECHTER.get((d, s), [])) or ("niet leesbaar" if (d, s) not in TRECHTER else "geen")
+                for s in ("utm", "plek")]
+diff --git a/organisatie/controle/scorebord_herkomst_test.py b/organisatie/controle/scorebord_herkomst_test.py
+index 3279b26394..76b4b6ec48 100644
+--- a/organisatie/controle/scorebord_herkomst_test.py
++++ b/organisatie/controle/scorebord_herkomst_test.py
+@@ -100,5 +100,32 @@ class Verwijzer(unittest.TestCase):
+         self.assertEqual(a.verwijzer_tabel([]), [])
+ 
+ 
++
++class KoopPerPlek(unittest.TestCase):  # Meter 21 dec: meetgat 8 en 4
++    def test_studio_per_plek(self):
++        import scorebord_amami as a
++        self.assertEqual(set(a.KOOP_EVENTS), {"koop-gumroad-pro", "koop-gumroad-studio"})
++        self.assertEqual(a.plek_rijen([{"value": "onder-download", "total": 2}, {"x": "hero", "y": {"value": 1}}, "rommel"]),
++                         [("onder-download", 2), ("hero", 1)])
++        self.assertEqual(a.plek_rijen([{"value": "lijst-studio", "total": 1}], "studio:"), [("studio:lijst-studio", 1)])
++        a.TRECHTER.clear()
++        a.TRECHTER[("2026-12-21", "plek")] = [("hero", 1), ("studio:onder-download", 1)]
++        self.assertIn("| 2026-12-21 | niet leesbaar | hero 1, studio:onder-download 1 |", "\n".join(a.trechter_tabel()))
++        a.TRECHTER.clear()
++
++    def test_paginas_eigen_regel(self):
++        import scorebord_amami as a
++        self.assertEqual(a.pagina_van("/avatar/free-kit/"), "free-kit")
++        self.assertEqual(a.pagina_van("/click-joints/docs/?utm_source=x#first-figure"), "docs")
++        self.assertEqual(a.pagina_van("/click-joints/de/"), "Click Joints")
++        self.assertEqual(a.pagina_van("/avatar/gids/x/"), "Avatar")
++
++    def test_dag_zonder_free_kit_opnieuw(self):
++        import scorebord_amami as a
++        g = [{"datum": "2026-12-19", "platform": "dortus.com", "product": "Avatar", "maat": "pagina"},
++             {"datum": "2026-12-20", "platform": "dortus.com", "product": "free-kit", "maat": "pagina"}]
++        self.assertEqual(a.met_alle_paginas({"2026-12-19", "2026-12-20"}, g), {"2026-12-20"})
++
++
+ if __name__ == "__main__":
+     unittest.main()
 ```

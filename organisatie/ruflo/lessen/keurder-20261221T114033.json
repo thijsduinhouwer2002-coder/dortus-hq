@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T114033",
+   "namespace": "dortus",
+   "value": "Meetscripts lezen per plek alleen koop-gumroad-pro; koop-gumroad-studio valt buiten de plek-telling",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797853233999,
+   "updatedAt": 1797853233999
+  }
+ ]
+}

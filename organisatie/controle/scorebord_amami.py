@@ -75,6 +75,13 @@ def pagina_van(pad):
     return "overig"
 
 
+def met_alle_paginas(al, geschiedenis, nieuw="free-kit"):
+    """Gemeten dagen min de dagen zonder regel voor de nieuwste PAGINAS-groep: die worden opnieuw gehaald."""
+    met = {r["datum"] for r in geschiedenis
+           if r["platform"] == "dortus.com" and r["product"] == nieuw and r["maat"] == "pagina"}
+    return {d for d in al if d in met}
+
+
 def verwijzer_van(x):
     """Umami-referrer (domein of adres) naar een korte host, zonder pad of query. Leeg is direct."""
     x = (x or "").strip().lower()
@@ -278,6 +285,7 @@ def detail_tabel():
 # en de kliks op koop-gumroad-pro per plek (event-data, eigenschap plek). Amami bewaart 7 dagen.
 TRECHTER = {}  # (dag, "utm"|"plek") -> [(waarde, aantal)]
 TRECHTER_START = "2026-12-01"
+KOOP_EVENTS = {"koop-gumroad-pro": "", "koop-gumroad-studio": "studio:"}  # event -> voorvoegsel in de plek-cel
 
 
 def utm_uit_query(q):
@@ -315,26 +323,37 @@ def dortus_trechter(haal, noten):
             TRECHTER[(naam, "utm")] = sorted(tel.items(), key=lambda t: -t[1])
         else:
             noten.append(f"dortus.com: utm per dag ({naam}) niet leesbaar.")
-        r = amami_get(f"/websites/{site}/event-data/values",
-                      dict(bereik, eventName="koop-gumroad-pro", event="koop-gumroad-pro", propertyName="plek"), sleutel)
-        rijen = r.get("data", []) if isinstance(r, dict) else r
-        if isinstance(rijen, list):
-            TRECHTER[(naam, "plek")] = [(str(x.get("value") or x.get("x") or "onbekend"),
-                                        int(getal_uit(x.get("total", x.get("y"))) or 0))
-                                       for x in rijen if isinstance(x, dict)]
-        else:
-            noten.append(f"dortus.com: kliks per plek ({naam}) niet leesbaar.")
+        # Meter 21 dec (meetgat 8): ook koop-gumroad-studio per plek, in dezelfde cel met "studio:" ervoor
+        plek, gelezen = [], False
+        for ev in KOOP_EVENTS:
+            r = amami_get(f"/websites/{site}/event-data/values",
+                          dict(bereik, eventName=ev, event=ev, propertyName="plek"), sleutel)
+            rijen = r.get("data", []) if isinstance(r, dict) else r
+            if isinstance(rijen, list):
+                gelezen = True
+                plek += plek_rijen(rijen, KOOP_EVENTS[ev])
+            else:
+                noten.append(f"dortus.com: kliks {ev} per plek ({naam}) niet leesbaar.")
+        if gelezen:
+            TRECHTER[(naam, "plek")] = plek
         dag += dt.timedelta(days=1)
+
+
+def plek_rijen(rijen, voor=""):
+    """Umami event-data/values naar [(plek, kliks)]; voor = "studio:" voor koop-gumroad-studio."""
+    return [(voor + str(x.get("value") or x.get("x") or "onbekend"), int(getal_uit(x.get("total", x.get("y"))) or 0))
+            for x in rijen if isinstance(x, dict)]
 
 
 def trechter_tabel():
     if not TRECHTER:
         return []
     dagen = list(dict.fromkeys(k[0] for k in TRECHTER))
-    regels = ["", "## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro per plek)", "",
+    regels = ["", "## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro en -studio per plek)", "",
               "Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met een querystring; "
-              "\"zonder utm\" is een querystring zonder utm_source). Kliks per plek uit event-data, eigenschap plek.", "",
-              "| Dag | Bezoeken per utm_source | Kliks koop-gumroad-pro per plek |", "|---|---|---|"]
+              "\"zonder utm\" is een querystring zonder utm_source). Kliks per plek uit event-data, eigenschap plek; "
+              "\"studio:\" ervoor is een klik op koop-gumroad-studio (sinds 21 dec), anders koop-gumroad-pro.", "",
+              "| Dag | Bezoeken per utm_source | Kliks koop-gumroad-pro en -studio per plek |", "|---|---|---|"]
     for d in dagen:
         cel = [", ".join(f"{x} {n}" for x, n in TRECHTER.get((d, s), [])) or ("niet leesbaar" if (d, s) not in TRECHTER else "geen")
                for s in ("utm", "plek")]

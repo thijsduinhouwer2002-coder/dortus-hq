@@ -2,7 +2,7 @@
 
 Per utm_source: bezoek op dortus.com (Amami, bezoeken met die utm_source) en betaalde verkopen op Gumroad
 (Gumroad /v2/sales: vers uit de API als GUMROAD_ACCESS_TOKEN er is, anders uit organisatie/meten/verkopen.csv
-die scorebord.py schrijft). Per knop op dortus.com: kliks (Amami-events), en koop-gumroad-pro ook per plek.
+die scorebord.py schrijft). Per knop op dortus.com: kliks (Amami-events), en koop-gumroad-pro en -studio samen ook per plek.
 Plus Superhive-verkopen uit organisatie/meten/verkopen-superhive.csv (met de hand).
 Schrijft meters/bronnen.md en meters/bronnen.csv (datum, bron, maat, waarde, label).
 
@@ -170,16 +170,18 @@ def amami_dagen(rijen, noten):
                 rijen[(d, "knop:" + k, "kliks")] = (n, "GEZIEN, Amami event")
         else:
             noten.append(f"Kliks per knop {d}: Amami niet leesbaar.")
-        p = lijst(amami.amami_get(f"/websites/{site}/event-data/values",
-                                  dict(bereik, eventName="koop-gumroad-pro", event="koop-gumroad-pro", propertyName="plek"), sleutel))
-        if isinstance(p, list):
-            plek = {}
-            for x in p:
-                if isinstance(x, dict):
-                    w = str(x.get("value") or x.get("x") or "")
-                    plek[w] = plek.get(w, 0) + int(amami.getal_uit(x.get("total", x.get("y"))) or 0)
+        # Meter 21 dec (meetgat 8): Pro en Studio samen per plek; de bron (utm_source) is voor beide links gelijk
+        plek, gelezen = {}, []
+        for ev in amami.KOOP_EVENTS:
+            p = lijst(amami.amami_get(f"/websites/{site}/event-data/values",
+                                      dict(bereik, eventName=ev, event=ev, propertyName="plek"), sleutel))
+            if isinstance(p, list):
+                gelezen.append(ev)
+                for w, n in amami.plek_rijen(p):
+                    plek[w] = plek.get(w, 0) + n
+        if gelezen:
             for w, b in PLEKKEN.items():
-                rijen[(d, b, "kliks naar Gumroad")] = (plek.get(w, 0), f"GEZIEN, Amami event koop-gumroad-pro, plek {w}")
+                rijen[(d, b, "kliks naar Gumroad")] = (plek.get(w, 0), f"GEZIEN, Amami event {' en '.join(gelezen)}, plek {w}")
     return True
 
 
@@ -306,7 +308,7 @@ def maak_md(alles, noten, gemeten):
     for k in extra:
         v = som(alles, 'knop:' + k, 'kliks', vandaag)
         r.append(f"| {k} | ander event | ? | {cel(som(alles, 'knop:' + k, 'kliks'))} | {cel(0 if v is None and gelezen else v)} |")
-    r += ["", "Kliks op koop-gumroad-pro per plek (oude bronnen van 10 dec):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
+    r += ["", "Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen van 10 dec; Studio telt mee sinds 21 dec, was tot dan 0):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
     for w, b in PLEKKEN.items():
         r.append(f"| {w} | {b} | {cel(som(alles, b, 'kliks naar Gumroad'))} |")
     r += ["", "## Per dag", "", "| Dag | Bron of knop | Maat | Waarde |", "|---|---|---|---|"]

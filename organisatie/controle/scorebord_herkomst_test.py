@@ -100,5 +100,32 @@ class Verwijzer(unittest.TestCase):
         self.assertEqual(a.verwijzer_tabel([]), [])
 
 
+
+class KoopPerPlek(unittest.TestCase):  # Meter 21 dec: meetgat 8 en 4
+    def test_studio_per_plek(self):
+        import scorebord_amami as a
+        self.assertEqual(set(a.KOOP_EVENTS), {"koop-gumroad-pro", "koop-gumroad-studio"})
+        self.assertEqual(a.plek_rijen([{"value": "onder-download", "total": 2}, {"x": "hero", "y": {"value": 1}}, "rommel"]),
+                         [("onder-download", 2), ("hero", 1)])
+        self.assertEqual(a.plek_rijen([{"value": "lijst-studio", "total": 1}], "studio:"), [("studio:lijst-studio", 1)])
+        a.TRECHTER.clear()
+        a.TRECHTER[("2026-12-21", "plek")] = [("hero", 1), ("studio:onder-download", 1)]
+        self.assertIn("| 2026-12-21 | niet leesbaar | hero 1, studio:onder-download 1 |", "\n".join(a.trechter_tabel()))
+        a.TRECHTER.clear()
+
+    def test_paginas_eigen_regel(self):
+        import scorebord_amami as a
+        self.assertEqual(a.pagina_van("/avatar/free-kit/"), "free-kit")
+        self.assertEqual(a.pagina_van("/click-joints/docs/?utm_source=x#first-figure"), "docs")
+        self.assertEqual(a.pagina_van("/click-joints/de/"), "Click Joints")
+        self.assertEqual(a.pagina_van("/avatar/gids/x/"), "Avatar")
+
+    def test_dag_zonder_free_kit_opnieuw(self):
+        import scorebord_amami as a
+        g = [{"datum": "2026-12-19", "platform": "dortus.com", "product": "Avatar", "maat": "pagina"},
+             {"datum": "2026-12-20", "platform": "dortus.com", "product": "free-kit", "maat": "pagina"}]
+        self.assertEqual(a.met_alle_paginas({"2026-12-19", "2026-12-20"}, g), {"2026-12-20"})
+
+
 if __name__ == "__main__":
     unittest.main()
