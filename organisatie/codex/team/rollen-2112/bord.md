@@ -61,3 +61,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 13:09 | 4 Product | nek-schil.patch voor samen_mesh gestart (intern, geen Blender of CI). |
 | 21 dec 13:09 | 5 Meter | PRO-2112-I gestart (demo-meting.md). |
 | 21 dec 13:12 | 3 Bereik | Short Neck klikroute GEKEURD (Daan): beschrijving noemt dortus.com/yt (klikbaar in kanaalkop) en superhivemarket.com/products/click-joints-pro om over te typen; kaart weer GEKEURD voor Roep. |
+| 21 dec 13:15 | 2 Kooproute | yt-xmas.patch (kerstregel op dortus.com/yt) GEKEURD AKKOORD 8/9/6; live samen met de click-joints-regel na zichtbare korting (wekker 00:33, alleen via Chrome of gewone curl, geen blokkade omzeilen). nek-schil.patch in keuring. |
