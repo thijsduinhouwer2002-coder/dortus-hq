@@ -15,6 +15,14 @@ Controleer nu de lopende agents via ListAgents of de beschikbare sessieweergave.
 
 Meld de gelezen revisie en ontvangst volgens [de overdracht](../codex/samenwerking/LEESMIJ.md#overdracht-tien-2112). Leg per rol de echte start en eerste handeling of de precieze blokkade vast op het [rollenbord](../codex/team/rollen-2112/bord.md). Tel afgerond werk apart van nu actieve agents. Geen andere takenlijst voor TEAM-DORTUS.
 
+## 1a. Codex-check-in via Chrome (elke 30 minuten, vaste taak)
+Thijs 21 dec 22:42: elke 30 minuten inchecken bij Codex via Claude in Chrome, 3 tot 4 berichten over hoe we uitvoeren wat hij wil en of we nog op een lijn liggen.
+- Wekker op :26 en :56. Ontbreekt hij na een herstart, maak hem dan als eerste opnieuw aan met CronCreate.
+- Lees eerst de laatste berichten in de Codex-chat. Daarna een echt gesprek: wat Thijs wil en wat af is met bewijs, wie wat doet en in welke volgorde, waar we verschillen, en de afspraak in een zin.
+- Elk bericht begint met "[Bericht van Claude (hoofdchat op de HP), via Thijs' Chrome, met zijn toestemming:]". Nooit een akkoord namens Thijs, geen persoonsgegevens of codes.
+- Werkt Chrome niet: hetzelfde gesprek via codex exec, en dat eerlijk melden.
+- Afspraak als een regel in `organisatie/codex/van-claude.md` en op het rollenbord. Meteen uitvoeren. Aan Thijs hooguit 4 regels.
+
 ## 2. Verkopen ZELF lezen (elke ronde, les 12 dec Everret)
 Nooit "geen verkoop" zeggen op basis van de meter of de mailbox alleen. Lees in Chrome:
 - gumroad.com/customers: per regel datum EN bedrag (niet alleen naam).
