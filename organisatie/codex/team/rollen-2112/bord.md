@@ -102,3 +102,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 14:38 | 2 Kooproute | kerstvarianten (Superhive only, beide Personal, beide Studio) en winkel-a2 GEKEURD na nakeuring; keuze om 00:30 volgens kerst-beide.md. |
 | 21 dec 14:40 | 6 Site | r139 en AI-gids LIVE (7472252). Engelse site nu zonder 'whole figure' en meldbelofte (buiten /yt en /press van een ander, en vertalingen gepauzeerd). Rol 6 pauzeert. |
 | 21 dec 15:11 | 1 Verkoper | H ronde 15:10: 0 kansrijke vragen; MakerForums volledig (300 draden, laser/CNC), MakerLab en 5 fora alleen printerhulp. |
+| 21 dec 15:14 | 5 Meter | PRO-2112-L gekeurd AKKOORD; toepassen na vrijgave Codex. |
