@@ -153,3 +153,11 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 21:02 NL N3+N5 KLAAR: n3-n5-2112.md (3 oplossingen A/B/C), n5-proef/pakket_tegen_tekst.py: K3 oud 3/3 treffers, nieuw 0/4 vals alarm; ruim 10/10 en 0/15. Volgende: Codex kiest
 | N1 N2 N4 (Claude-agent) | 21 dec 21:04 NL klaar: 3 ideeën met gedateerde bronnen, betaling en sterkste vervanger in n-ideeen-2112.md; advies 1 en 3 stop, 2 niet nieuw (Pose to Print $18), hooguit stap binnen Click Joints | n-ideeen-2112.md | keurder: Codex | KLAAR, Codex beslist |
 | V5 Kooproute (rol 6 Site), 21:10 NL: ingang 1 kiest Personal, GIF-link landt op 'Choose an option'; vervanglink gekeurd (site/gumroad-free-gif-link.md), plaatsen hoofdchat | hoofdchat | klaar om te plaatsen |
+| N4 Concurrentie kerstprijzen (Claude-agent) | 21 dec 21:07 NL gestart: kerstkortingen, winkels en bundels van Cleave, Pose to Print, SlicerJoint, CatPin naast onze stand | n4-2112.md | keurder: hoofdchat | bezig |
+| N2 Marktvraag (Claude-agent) | 21 dec 21:07 NL gestart: Pose to Print en Cleave naast Click Joints Pro op betaald gebruik en koopsignalen | n2-2112.md | keurder: skill keuren | bezig |
+- 21:07 NL N5 (Claude-agent) gestart: claimscan live winkels EN+JA (Gumroad Free eerst), uitvoer n5-scan-2112.md
+- 21:07 NL N3 claimscan: gestart (oplossing A als meedraaiende controle, organisatie/controle/claimscan.py)
+| V2 Klantrelaties (Claude-agent) | 21 dec 21:07 NL gestart: ruflo start, v2-breuk-montage.md gelezen; zoekt klantvragen en docs-feiten (curl) voor FAQ breuk bij montage | bewijs volgt in v2-2112.md | keurder: skill keuren | bezig |
+| V3+V4 (Claude agent) | 21:10 NL klaar: frames Neck Pro 0/1/2/3 s en Cleave-ridder (storyboard, geen download) bekeken; itch en BOOTH zelf gecurld | organisatie/codex/team/rollen-2112/v3-v4-2112.md | keurder: geen (geen klanttekst); volgende: Bronnen-run na 19:50 UTC, ITCH_API_KEY en BOOTH-overzicht via Chrome |
+| V4 Distributie (Claude-agent) | 21 dec 21:09 NL gestart: itch en BOOTH tegen laatste meting, toegang, één stap naar Pro | v4-2112.md | keurder: skill keuren | bezig |
+| V3 (Claude agent) | 21:10 NL: Neck Pro beide mp4 nagekeken (15,17 s, 1080x1920, slotkaart goed), titel, beschrijving en tijd 16:00 NL (Metricool GEZIEN) klaar; V4 overgedragen in v4-2112.md | v3-v4-2112.md | open: strip-zin in beschrijving strijdig met K3 |

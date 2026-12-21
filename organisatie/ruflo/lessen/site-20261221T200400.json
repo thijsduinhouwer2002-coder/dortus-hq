@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T200400",
+   "namespace": "dortus",
+   "value": "Gumroad licentiekeuze bij aankomst: headless Edge --dump-dom met mobiele UA en leeg profiel, lees aria-checked en 'Choose an option'; gebruik een intern-test utm_source om de meting niet te vervuilen",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797883441115,
+   "updatedAt": 1797883441115
+  }
+ ]
+}
