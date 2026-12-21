@@ -19,6 +19,7 @@ Na elk stuk één regel onderaan `commercie/geplaatst.md` met de tijd uit `date`
 | 2a | Superhive Pro: twee zinnen; itch Pro: r82 en r90 | hoofdchat (Chrome) | vanavond, vóór 00:00 |
 | 2b | Pro-alinea op itch gratis | hoofdchat (Chrome) | vanavond |
 | 2c | Antwoord "Too thin" op itch gratis | hoofdchat (Chrome) | vanavond |
+| 2d | Strip-regel vervangen (K3): itch gratis, Gumroad gratis, BOOTH | hoofdchat (Chrome) | itch en Gumroad vanavond; BOOTH pas na taalkeuring JA |
 | 3 | Short Neck | Roep (Metricool) | gewone versie nu; xmas-versie pas na 1 |
 | 4 | Inbox, daarna 3 vervolgmails | hoofdchat (Chrome, Gmail) | zodra thijs@dortus.com werkt; mails di 22 dec 18:00, 18:20, 19:40 |
 | 5 | Bambu-forum 264124/6 | hoofdchat | alleen na een ja van Thijs |
@@ -115,6 +116,26 @@ When you get it on every spot, the cause is almost always the size of the model,
 If it still says Too thin after that, reply here with a screenshot of the panel and I'll take a look.
 ```
 - **Curl-controle:** `curl -sL https://thijs-dortus.itch.io/click-joints` geeft voor `grep -c 'Sorry this sat here without an answer'` 1. Plus een screenshot van het antwoord onder de vraag.
+
+### 2d. Strip-regel vervangen, PRO-2112-K3 (bron en controle `verkoop-2112/strip-winkel-k3.md`, curl 21 dec 17:3x en 17:41 UTC)
+Waarom: alle drie verwijzen naar https://dortus.com/click-joints/#fit-test, en daar staat geen download meer ("The free fit test strip is being updated..."). Keuring: onafhankelijke controle rol 2 in strip-winkel-k3.md. EN akkoord, getoetst aan de claimlijst (B3, C2, C3, C5). JA **geblokkeerd tot een taalkeuring**.
+Nieuwe EN-zin (zonder link): `Before printing the whole figure, print one joint from your model and check how it fits.`
+
+**itch gratis**, https://thijs-dortus.itch.io/click-joints, Edit game, beschrijving. Gaat samen met 2b in één bewerking.
+- Oud, het stuk vóór de regelbreuk: `Print the Fit test strip first, every printer is different: https://dortus.com/click-joints/#fit-test` (de URL is de link). Nieuw: de EN-zin. `Works best on figures ...` blijft direct erna, na de regelbreuk.
+- Controle: `curl -sL https://thijs-dortus.itch.io/click-joints` geeft voor `grep -c 'fit-test'` 0, voor `grep -c 'Fit test strip'` 0, voor `grep -c 'print one joint from your model'` 1 en voor `grep -c 'Works best on figures with separate arms and legs'` 1. Nu: 1, 1, 0, 1.
+- Terug: de oude tekst met de link terugzetten, dan weer 1, 1, 0, 1.
+
+**Gumroad gratis**, https://duinhouwer8.gumroad.com/l/click-joints-free, producteditor, Description. Het is een eigen alinea, tussen "Install: drag the zip into Blender, ..." en "Works best on figures ...".
+- Oud: `Print the Fit test strip first, every printer is different: https://dortus.com/click-joints/#fit-test` (de URL is de link). Nieuw: de EN-zin.
+- Controle: `curl -sL https://duinhouwer8.gumroad.com/l/click-joints-free` geeft voor `grep -c 'fit-test'` 0, voor `grep -c 'Fit test strip'` 0, voor `grep -c 'every printer is different'` 0, voor `grep -c 'print one joint from your model'` 2 en voor `grep -c 'Works best on figures with separate arms and legs'` 2. Nu: 2, 2, 2, 0, 2. Daarna nakijken of titel en prijs niet veranderd zijn (opslaan kon eerder een titel terugzetten, geplaatst.md 16 dec 19:10).
+- Terug: de oude alinea met de link terugzetten, dan weer 2, 2, 2, 0, 2.
+
+**BOOTH**, https://dortus.booth.pm/items/9296940, beschrijving, regel 25 van 39. **Wacht op de taalkeuring JA.** Pas daarna plaatsen.
+- Oud: `プリンターごとに差があるので、まず Fit test strip をプリントしてください：https://dortus.com/click-joints/#fit-test`
+- Nieuw (na de taalkeuring, eventueel in de gekeurde vorm): `フィギュア全体を印刷する前に、ご自身のモデルの関節を一つだけ印刷して、はめ合いを確認してください。`
+- Controle: `curl -s https://booth.pm/ja/items/9296940.json` geeft voor `grep -c 'fit-test'` 0, voor `grep -c 'Fit test strip'` 0 en voor `grep -c 'はめ合いを確認してください'` 1. De beschrijving houdt 39 regels en `"price":"¥ 0"` blijft. Nu: 1, 1, 0.
+- Terug: de oude regel 25 letterlijk terugzetten, dan weer 1, 1, 0.
 
 ## 3. Short Neck (bron `rollen-2112/short-neck.md` r39 tot r59, keuring `rollen-2112/short-neck-keuring.md`: slot AKKOORD, klikroute AKKOORD, A2-correctie AKKOORD zonder nakeuring)
 De A2-blokkade uit `plaatsblok-vanavond.md` is opgelost. Nagekeken met grep: in short-neck.md staat geen `search "Click Joints Pro"` meer, en `tells you why` alleen in de ingetrokken bijvangst (r106). Regel 48 zegt nu "Results vary by model: some joints may be skipped, so check every joint before you print."
