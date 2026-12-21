@@ -36,4 +36,31 @@ Laten staan: home r154 en r161 (beschrijving van het filmpje), docs r133 en #res
 
 - Nagelopen tegen `../claimlijst.md` (14:35): geen verboden zin uit A1, A2, A3 of C3 in de nieuwe tekst; de toegestane zinnen uit A1 zijn letterlijk gebruikt waar ze passen. Docs r495 blijft binnen A2 (noemt alleen wat het product doet, en zegt erbij dat een niet herkend bot ontbreekt).
 
+## Ronde 2: plekken uit claimlijst-keuring.md moet 2 (ma 21 dec 14:25 NL)
+Slotzin overal dezelfde, de free-kit-versie (claimlijst A2, keuring mag 2): "Results vary by model: some joints may be skipped, so check every joint, even if you see no warning."
+
+| Pagina | Patch | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| /avatar/ r129 | avatar.patch | "A joint that does not fit is skipped, and the list tells you why." | de slotzin | claimlijst-keuring moet 2, A2 |
+| /avatar/ r151 (resultaten) | avatar.patch | "Every avatar is different: a joint that does not fit is skipped, and the list Pro gives you says why." | "Every avatar is different: some joints may be skipped, so check every joint, even if you see no warning." | A2; niet in de keuring genoemd, zelfde belofte |
+| /avatar/vroid-figure/ r214 | avatar-vroid-figure.patch | "Every avatar is different. A joint that does not fit is skipped, and Pro tells you why." | "Every avatar is different." plus de slotzin | moet 2, letterlijk de verboden zin; gemaakt op de live versie na vindbaar-vroid (dortus-site 21653b7) |
+| /avatar/gids/vrchat-avatar-figure/ r67 en r230 (FAQ en JSON-LD, gelijk gehouden) | avatar-gids-vrchat-avatar-figure.patch | "A joint that does not fit is skipped, with the reason." | de slotzin | A2 en keuring moet 1 (de reden-zin wekt dezelfde verwachting) |
+| idem r163 (Pro-kaart bij koopknop) | idem | "a hinge at every elbow and knee with an end stop" | "hinges at the elbows and knees with an end stop" | claims-scan "every" (zoals print-in-place-gids) |
+| idem r165 (Pro-kaart) | idem | "A joint that does not fit is skipped, and the list tells you why" | de slotzin zonder punt (lijstpunt) | moet 2 |
+| idem r198 | idem | "Thin parts are skipped, and you are told which ones." | "Thin parts are skipped, so check every joint before you print, even if you see no warning." | A2 |
+| idem r208 (bijschrift testfiguur) | idem | "a joint that does not fit is skipped, and the list in Pro says why." | "some joints may be skipped, so check every joint, even if you see no warning." | A2 |
+
+Controle (GEZIEN, 14:25 NL): verse curl van alle drie in een lege map, live gelijk aan dortus-site HEAD 21653b7 (cmp), geen ongecommitte wijziging op die drie bestanden. `apply --check` ok, na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopie. Daarna 0 keer "tells you", "says why", "told which", "with the reason", "every elbow". JSON-LD van de drie pagina's parst nog (python json). `apply --check` in dortus-site ok, niets toegepast. Deze drie bestanden hebben LF, de patches dus ook.
+
+## Ronde 3: /click-joints/vroid/ en /tools/joint/ (ma 21 dec 14:26 NL)
+| Pagina | Patch | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| /click-joints/vroid/ r193 (bij de Pro-demo-link) | click-joints-vroid.patch | "Pro ($19) does your whole VRoid character from its skeleton in one click." | "Pro ($19) places the joints from your VRoid skeleton in one click. Results vary by model." | claims-scan A, claimlijst A1 |
+| /click-joints/vroid/ r57 (JSON-LD HowTo) | idem | "print it on your own printer." | "print it at home or at a print service." | claimlijst C1 (kopers zonder printer); niet in claims-scan |
+| /tools/joint/ r156 | tools-joint.patch | "Click Joints Pro for Blender does a whole figure in one click: hips, knees, shoulders and elbows, hinges ..." | "Click Joints Pro for Blender places joints from your rig in one click, at the hips, knees, shoulders and elbows where they fit: hinges ... Results vary by model." | claims-scan A (heupen werden bij Mixamo overgeslagen) |
+
+Laten staan op /click-joints/vroid/: r82 en r204 "places the main joints in one click" (claims-scan: 7 van 9 staat vlakbij).
+
+Controle (GEZIEN, 14:26 NL): verse curl in een lege map, `apply --check` ok, na toepassen `-R --check` ok, gelijk aan de bedoelde kopie, 0 keer "whole" en "own printer"; JSON-LD van /click-joints/vroid/ parst. In dortus-site: click-joints-vroid.patch `apply --check` ok. tools-joint.patch: live en de git-blob hebben LF, maar het werkbestand in dortus-site staat met CRLF uitgecheckt (geen git-status-wijziging), dus `git -c core.autocrlf=false apply --check` faalt daar en `git -c core.autocrlf=true apply --check` slaagt. Bij toepassen dus autocrlf=true gebruiken, of het bestand eerst opnieuw uitchecken.
+
 Nog niet gekeurd. Vertalingen (claims-scan C) en de overige pagina's uit A en B komen hierna.

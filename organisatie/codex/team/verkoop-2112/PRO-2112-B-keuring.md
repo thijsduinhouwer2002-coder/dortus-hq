@@ -54,3 +54,26 @@ NIET AKKOORD. Na moet-punt 1 alleen die zin nakeuren; de rest (link, anker, invo
 De mag-punten uit de eerste keuring blijven mag; ze blokkeren niet.
 
 Eindoordeel nakeuring: AKKOORD.
+
+## Keuring wijziging A2, 21 dec 2026, zelfde keurder
+Wat ik keurde: itch.md r29 (alinea), r34 (HTML-blok) en de bronnentabel, tegen claimlijst A1 tot A3 en claimlijst-keuring.md.
+
+| Toets | Oordeel | Bewijs |
+|---|---|---|
+| A2: geen belofte meer dat Pro elk overgeslagen gewricht meldt | JA | "it skips it and tells you which joint and why" is weg uit alinea en HTML. Nieuwe zin "Results vary by model: check every joint before you print." belooft geen melding. Dat past bij de bevinding dat een niet herkend bot nooit onder Skipped komt (claimlijst A2, claimlijst-keuring r9, GEZIEN in betaald/rig.py). |
+| A1/A3: geen "every main joint" of "whole figure" meer | JA | Nu "places the joints in one click", gelijk aan de gekeurde hero-zin (claimlijst A1, toegestaan). Geen 9 of 9. |
+| Alinea en HTML-blok gelijk | JA | Tekst van r29 en r34 na omzetten van link en entities letterlijk gelijk (script-vergelijking: True). |
+| Oude zinnen nergens meer in de plaatstekst | JA | "tells you", "every main joint" en "skips it" komen alleen nog voor in de bronnentabel als "was ...", niet in alinea of HTML. "does the same joints" 0 keer. |
+| Bronnentabel | JA | Rijen voor A1 en A2 verwijzen naar de claimlijst en de hero-keuring; de reden voor het weglaten van Auto-Rig Pro is nu juist (staat in "What Pro adds", niet in #from-rig). |
+| Nog verkopend | JA, iets minder | Droom, één klik, scharnieren met eindstop als Pro-reden en de link naar de gids staan er nog. De eerlijke beperking is nu korter en minder geruststellend dan "so you can place that one by hand", maar wel waar. |
+
+Cijfers: duidelijkheid 7, eerlijkheid 9, verkoopkracht 7.
+
+Moet: geen.
+
+Mag:
+1. claimlijst-keuring mag 2 vraagt één slotzin overal. De free-kit-versie is "Results vary by model: some joints may be skipped, so check every joint, even if you see no warning." Die gelijk trekken maakt de pagina's eenduidig; de huidige korte zin is niet onwaar.
+2. "Figure from rig: it reads the rig and places the joints in one click: ball joints ..." heeft twee dubbele punten en zegt "one button" en "one click" in één zin. Bijvoorbeeld "... with one button, Figure from rig. It reads the rig and places the joints: ball joints ...".
+3. Na de beperking mag een korte geruststelling terug die wel waar is: een gewricht dat ontbreekt, plaats je zelf met de knoppen per lichaamsdeel (docs: "Shoulder, Elbow, Hip, Knee, Ankle, Neck ... Works without a rig", Pro).
+
+Eindoordeel wijziging A2: AKKOORD.
