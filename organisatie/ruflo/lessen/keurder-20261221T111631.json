@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T111631",
+   "namespace": "dortus",
+   "value": "itch-reacties staan in de HTML (post_date title geeft exacte tijd); updatepad via Get Extensions klopt niet voor itch-zip-installaties",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797851791213,
+   "updatedAt": 1797851791213
+  }
+ ]
+}
