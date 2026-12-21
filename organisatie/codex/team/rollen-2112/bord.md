@@ -81,3 +81,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Tijdelijke rol 6 Site: onjuiste claims per pagina, eerst pagina's met gemeten verkeer naar Pro | rol-site | gestart |
 | Geblokkeerde rollen helpen met broncontrole en vertalingen, geen extra agents daarvoor | hoofdchat | staand |
 | Elk uur werk-spar via codex exec; één hoogste prioriteit en één verbetering; besluit, eigenaar, status in van-claude.md | hoofdchat en Codex | staand |
+| 21 dec 14:20 | 2 Kooproute | claims-hero LIVE (dortus-site 7546fcb), 'whole figure' weg van /click-joints. |

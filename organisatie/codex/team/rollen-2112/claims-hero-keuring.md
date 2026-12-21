@@ -40,3 +40,22 @@ Nieuw: "Pro places the joints from your character's rig in one click, and tells 
 
 ## Eindoordeel: NIET AKKOORD
 Na moet 1 alleen dat punt nakeuren; apply-check blijft geldig zolang alleen de nieuwe zin verandert.
+
+## Nakeuring, ma 21 dec 2026 14:16 NL, Lotte
+Gekeurd: claims-hero.patch v2 (drie hunks: r115, r207, r228), tegen een verse curl van https://dortus.com/click-joints/ (14:15).
+
+| # | Punt | JA/NEE | Bewijs |
+|---|---|---|---|
+| 1 | Moet 1 opgelost | JA | hero: "Pro reads your character's rig and places the joints in one click. Results vary by model." Geen belofte meer over welk gewricht genoemd wordt; "Results vary by model" sluit aan op docs #resultaten ("Results differ per model") en op r92 tot 93 van dezelfde pagina |
+| 2 | "whole figure" na de patch | JA, 0 keer | grep op de gepatchte kopie |
+| 3 | r228 in de Pro-kolom | JA | "Everything in Free / Figure from rig: joints from your rig in one click / Hinges with end stops" leest goed en klopt met docs #from-rig |
+| 4 | r207 in de kop van de prijstabel | JA, met een kanttekening | "Start free with one joint at a time. Pro places the joints from its rig." Klopt inhoudelijk. "its" verwijst nu naar niets (in de oude zin was dat "the whole figure"); een lezer snapt het wel |
+| 5 | apply --check en -R --check op verse kopie | JA | beide ok |
+| 6 | Samen met superhive-banner.patch | JA | hero dan banner, en banner dan hero: beide toepasbaar, beide terug te draaien, `cmp` met de verse curl daarna gelijk |
+| 7 | Overige claims op de pagina | JA | r92 "Pro adds the joints to your rigged figure in one click" met "some joints may be skipped", r138 en r186 zijn meetuitslag of beschrijving, geen nieuwe tegenstrijdigheid |
+
+Cijfers: duidelijkheid 8, eerlijkheid 9, verkoopkracht 8 (droom en één klik blijven, de zorg staat niet meer voorop).
+
+Mag: r207 "from its rig" wordt "from your character's rig" (of "from the rig"), zodat "its" ergens naar verwijst. Niet blokkerend.
+
+## Eindoordeel nakeuring: AKKOORD
