@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-licentie-20261221T094033",
+   "namespace": "dortus",
+   "value": "Licentiepatch die op niet-gekeurde tekstpatches stapelt is niet los te keuren: altijd git apply --check op de live pagina",
+   "tags": [
+    "licentie"
+   ],
+   "createdAt": 1797846033629,
+   "updatedAt": 1797846033629
+  }
+ ]
+}
