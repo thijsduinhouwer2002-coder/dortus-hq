@@ -103,3 +103,41 @@ Wordt dit de zin, pas dan de controle-grep uit §3 niet aan: `はめ合いを確
 Grens van deze keuring: de keurder is een Claude-keurder, geen moedertaalspreker. Mocht de hoofdchat voor tekst onder de naam van Thijs ook Daan of Lotte willen, dan staat dat los van dit oordeel.
 
 **Eindoordeel taalkeuring JA: AKKOORD.** Codex' zin mag zo geplaatst worden. De variant met 「プリント」 en 「1か所」 is iets beter en mag in plaats ervan, zonder nieuwe keuring.
+
+## Taalkeuring JA gidsen (PRO-2112-K3-JA, onafhankelijke keurder, Claude, ma 21 dec 2026)
+
+Gekeurd: `organisatie/codex/samenwerking/groei/k3-ja.patch` (Codex 9eb5805003). De patch heeft 7 vermeldingen op 4 pagina's. Ik heb verse kopieën van de vier live pagina's met curl in de kladmap gehaald (alle 200, LF, geen CR). Niets gedownload, niets geplaatst, niets gecommit.
+
+**Toepassen en terugdraaien.** De patch heeft hunks zonder context (`@@ -101 +101 @@`).
+- Gewoon `git apply --check` faalt daarom ("patch does not apply"), terwijl de oude regels bytegelijk aan de live regels zijn (zelf vergeleken).
+- `git -c core.autocrlf=false apply --unidiff-zero --check` gaat goed voor alle vier de bestanden. `patch -p1 --fuzz=0 --dry-run` ook.
+- Toepassen gaat goed en er komen geen CR's bij. Daarna gaat `apply --unidiff-zero -R --check` goed, en `-R` geeft alle vier de bestanden bytegelijk terug aan de curl-kopie.
+- Let op: zonder `core.autocrlf=false` zet git op deze machine CRLF in de bestanden (zelf gezien).
+
+**Dekking.** Na toepassen staat er op de vier pagina's 0 keer "strip" en 0 keer "fit-test". 「はめ合いを確認してください」 staat er 1+1+2+3 = 7 keer. Ik heb ook de 8 JA-pagina's uit de sitemap nagelopen (curl). Er blijven twee soorten vermeldingen over die geen gratis strip aanbevelen:
+- /ja/avatar/ zegt 「Fit test strip は Pro だけの機能です」. Dat mag volgens B3, want de knop Fit test blijft Pro.
+- Click Cuts (/ja/click-cuts/ en de cosplay-gids) heeft een eigen fit test van een ander product.
+
+De 7 vermeldingen zijn dus alle aanbevelingen van de gratis strip in het Japans.
+
+| # | Pagina, regel | Past in de context? | Opmerking |
+|---|---|---|---|
+| 1 | merch r101 (stap "自分でプリント、またはプリントサービスで") | JA | Volgt goed op 「…データを送ってプリント。」. De link naar #fit-test valt weg. |
+| 2 | merch r173 (FAQ "画像は実際のプリントですか？") | JA | Antwoord: render, en dan eerst één gewricht testen. Het verband ("de printer verschilt") is weggevallen, waardoor de overgang wat kort is. Niet onjuist. merch heeft geen JSON-LD, dus er is niets gelijk te houden. |
+| 3 | vroid-figure-3d-print r142 (「隙間は0.20 mmから。」) | JA | Beginwaarde, dan één gewricht testen, dan 「プリンターごとに合う隙間は違います。」: logische volgorde. |
+| 4 | vroid-figure-after-pixivfactory r171 (stap 「プリントする。」) | JA | Past als stap; de zin over すき間 daarna blijft kloppen. |
+| 5 | vroid r75 (JSON-LD FAQ) | JA | Gelijk aan de zichtbare tekst (punt 7). |
+| 6 | vroid r155 (met de extra zin) | JA | 「必要に応じて<a href="/click-joints/docs/#clearance">クリアランス</a>を調整してください。」 klopt: de clearance is ook in de gratis versie in mm in te stellen (BOOTH r13 「クリアランスをmmで指定」), en het anker `id="clearance"` bestaat op /click-joints/docs/ (curl). De zin belooft niets. Hij komt overeen met de gekeurde forumzin "print one joint at your clearance first and adjust before you print the whole figure", en de bestaande link blijft behouden. |
+| 7 | vroid r182 (zichtbare FAQ) | JA | Zelf nagekeken met python: alle 4 de FAQ-antwoorden in de JSON-LD van /ja/click-joints/vroid/ zijn tekstgelijk aan de zichtbare `<details>`, ook deze vraag. |
+
+**Taal.** Het is dezelfde zin als de BOOTH-variant die ik eerder voor BOOTH heb goedgekeurd (プリント, 1か所), en die past hier ook. De pagina's gebruiken プリント en tellen met cijfers, dus het past bij hun stijl. Kanttekening: op merch staat elders 「自分のモデルで確認できます」, nu staat er ook 「ご自身のモデル」. Dat mengen van 自分 en ご自身 is een stijlkwestie, geen fout.
+
+**Claimlijst.** B3: geen gratis strip meer aanbevolen; alleen "test one joint from your own model before printing the whole figure", plus bij vroid r155 het bijstellen van de clearance, wat geen belofte is. C3: geen "we printed", "it clicks", "holds a pose", "snap" of "not print tested". Overal blijft staan dat de beelden renders zijn.
+
+**Moet (voor wie toepast, geen inhoudsfout):** toepassen met `git -c core.autocrlf=false apply --unidiff-zero k3-ja.patch` of met `patch -p1 --fuzz=0`. Gewone `git apply` weigert de patch, en zonder autocrlf=false komen er CRLF-regeleinden in.
+
+**Mag:** in de FAQ van merch r173 en vroid r182 het verband terugzetten, bijvoorbeeld 「いいえ。Blenderのレンダーです。仕上がりはプリンターごとに違うので、フィギュア全体をプリントする前に、…」. Dan wel ook de JSON-LD op vroid r75 gelijk houden.
+
+Grens: Claude-keurder, geen moedertaalspreker.
+
+**Eindoordeel taalkeuring JA gidsen: AKKOORD.** Alle 7 vervangingen passen in hun context. De extra zin over de clearance klopt en belooft niets. B3 en C3 zijn in orde. FAQ en JSON-LD zijn gelijk. Toepassen en terugdraaien gaan bytegelijk met de genoemde opdracht.
