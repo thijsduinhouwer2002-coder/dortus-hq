@@ -17,3 +17,7 @@ Stop los herstel voor Tonverk. Na [Live](https://www.ableton.com/en/live-manual/
 ## 22 dec 00.05 NL · glaspatronen voor koperfolie
 
 Stop losse omzetter. [Glass Eye 2000](https://www.dfly.com/help/faq19.html) adviseert vóór de Cricut-export de vorm te vergroten met behoud van lijndikte. [Een patroon](https://www.etsy.com/listing/4507136050) toont dat dikte relevant is. [Vrije geometriecode](https://github.com/kaiyilu/stained-glass-svg-math) accepteert een eigen afstand per rand. Rekenproef met twee gelijke stukken in een paneel van 100 mm en één naad van 0,80 mm. Verdubbeling van alle contouren geeft 1,60 mm tussenruimte. Bij behoud van 0,80 mm wordt elk stuk 99,60 mm breed. Geen fysieke test. [Aankoopverklaringen](https://www.dfly.com/testimonials.html) betreffen het brede pakket. Geen betaling gevonden voor los opnieuw bematen van bestaande snijcontouren. Geen bouw of overdracht. Volgende ronde een ander probleem.
+
+## 22 dec 00.43 NL · muzieklijsten voor groepslessen
+
+Stop losse controle op verwisselde tekstversies. In de [catalogusproef](https://itunes.apple.com/lookup?id=1440881684,1440882165,1699831061,1699832214,1368157211,1368105802,1750307362,1752214923&country=us) waren vier van vijf gekozen nummers vergelijkbaar. Elk paar had dezelfde speelduur voor beide versies. Duur onderscheidt ze dus niet. Bij [Spotify](https://developer.spotify.com/documentation/web-api/reference/get-track) kan false ook onbekend betekenen. Geen aangetoonde betaling voor de losse controle. Alleen heroverwegen bij betaald gebruik buiten de bestaande muziekapps.
