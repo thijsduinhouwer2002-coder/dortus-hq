@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-uitvinder-20261221T202946",
+   "namespace": "dortus",
+   "value": "Functielijst vindt geen A1/A2 (wat een functie doet); voor die beloftes is een aparte vooraf vastgelegde zinnenlijst uit claimlijst nodig",
+   "tags": [
+    "uitvinder"
+   ],
+   "createdAt": 1797884986239,
+   "updatedAt": 1797884986239
+  }
+ ]
+}

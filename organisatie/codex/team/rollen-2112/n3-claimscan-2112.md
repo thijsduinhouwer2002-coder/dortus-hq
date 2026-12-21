@@ -74,3 +74,52 @@ Op itch en BOOTH bleef de scanner terecht stil. **Gumroad las hij in deze run ni
   - De zichtbare knopteksten (`text=`) staan niet in de pakketlijst (A4).
   - Deze punten veranderen de woordenlijst of de vastgelegde regel. Daarom niet nu: ze komen pas bij een volgende, opnieuw vooraf vastgelegde ronde.
 - Geen nakeuring gedaan. De opdracht vroeg om één keuring.
+
+## Na plaatsing (21 dec 20:28:43 UTC, alleen winkelteksten)
+- Opdracht van de hoofdchat: draai claimscan alleen op de winkelteksten, nadat de A1-zinnen op Gumroad Free en BOOTH gratis vervangen waren.
+- 5 pagina's opgehaald met curl, alle 200. Kopieën staan in de kladmap, niet in de repo.
+- Commando: `python -I organisatie/controle/claimscan.py --map <kladmap>`. Exit 2, omdat de andere 23 pagina's uit de lijst bewust niet zijn opgehaald.
+- De woordenlijst is niet gewijzigd (sha256 `86f3beae…5abdad`).
+
+| Pagina | Zinnen gelezen | Claimscan-alarmen |
+|---|---|---|
+| itch gratis (click-joints) | 119 | 0 |
+| itch Pro (click-joints-pro) | 249 | 0 |
+| Gumroad Free (click-joints-free) | 33 | 0 |
+| BOOTH 9296940 (gratis, json) | 56 | 0 |
+| BOOTH 9296907 (Pro, json) | 21 | 0 |
+
+**Let op: 0 alarmen betekent hier weinig voor A1.** De woordenlijst kent alleen functies (Fit test strip, Figure from rig en twee andere). "Whole figure" (A1) en "tells you why" (A2) staan er niet in.
+
+Daarom heb ik apart, buiten claimscan, op dezelfde zinnen gezocht naar A1- en A2-woorden uit `claimlijst.md`. In het Engels: whole figure, every joint, all joints, tells you which of why, with the reason. In het Japans: 全身, すべての関節, 理由, フィギュア全体. Elke treffer heb ik in zijn context gelezen.
+- **Gumroad Free:** geen A1 of A2 meer. "places hinges and ball joints in one click" met daarna "Results vary by model." De vervanging staat live.
+- **BOOTH gratis:** de enige treffer is de K3-zin 「フィギュア全体をプリントする前に…」. Dat is geen belofte. Geen 理由 meer.
+- **BOOTH Pro:** geen treffers.
+- **itch gratis en itch Pro:** nog 2 echte A1-zinnen, zie hieronder. Ze waren niet in deze plaatsingsronde meegenomen.
+- Geen A1- of A2-belofte (bewust laten staan):
+  - "Want a whole figure that moves?": een vraag.
+  - "Before printing the whole figure…": de K3-zin.
+  - "check every joint…": de toegestane slotzin.
+  - itch Pro "under 0.8 mm the joint is not cut, and the panel tells you why": gaat over de wandcontrole, niet over overslaan.
+  - itch Pro "Fit test strip: five small joints…": de Pro-knop bestaat.
+
+### Echte verouderde beloftes, met vervangzin
+Beide vervangzinnen komen letterlijk uit gekeurde zinnen, dus er is geen nieuwe tekstkeuring nodig: claimlijst A1, `claims-hero-keuring.md` r49 en r51, en de Gumroad Free-zin die de hoofdchat net plaatste.
+
+| # | Pagina, plek | Staat nu live (GEZIEN, curl 20:28 UTC) | Vervangzin |
+|---|---|---|---|
+| 1 | itch Pro, https://thijs-dortus.itch.io/click-joints-pro, blok "Free, Pro or Studio?", eerste punt onder "Pro Personal ($19): everything in Free, plus" | `Figure from rig: the whole figure in one click, end stops from your rig` | `Figure from rig: joints from your rig in one click, end stops from your rig` |
+| 2 | itch gratis, https://thijs-dortus.itch.io/click-joints, tweede zin van de beschrijving, na "Your own avatar as a figure on your desk, in one click: that is Click Joints Pro." | `It reads your VRoid, VRChat or Mixamo rig and gives the whole figure hinges and ball joints to 3D print.` | `It reads your VRoid, VRChat or Mixamo rig and places hinges and ball joints in one click, ready to 3D print. Results vary by model.` (gelijk aan Gumroad Free) |
+
+Controle na plaatsen, met `curl -sL <url> | grep -c '<patroon>'`:
+
+| Pagina | Patroon | Nu | Na plaatsen |
+|---|---|---|---|
+| itch Pro | `the whole figure in one click` | 1 | 0 |
+| itch Pro | `joints from your rig in one click, end stops` | 0 | 1 |
+| itch gratis | `gives the whole figure` | 1 | 0 |
+| itch gratis | `places hinges and ball joints in one click` | 0 | 1 |
+
+Terugdraaien: de oude zin letterlijk terugzetten. Dan gelden weer de tellingen onder "Nu".
+
+Les voor claimscan: A1 en A2 gaan over wat de functie doet, niet over welke functie er is. Een functielijst vindt ze dus niet. Wil je ze meenemen, dan moet er een tweede lijst met verboden zinnen uit `claimlijst.md` bij komen. Die lijst eerst vooraf vastleggen.

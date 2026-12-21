@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-marktvraag-20261221T201639",
+   "namespace": "dortus",
+   "value": "Superhive 403 op curl: concurrentiecijfers uit eigen eerdere curl-metingen (GEZIEN met datum) plus WebSearch (DERDEN); bestaande Pro-functies die een concurrent als product verkoopt (Make figurine tegen Pose to Print) eerst uitleggen",
+   "tags": [
+    "marktvraag"
+   ],
+   "createdAt": 1797884199343,
+   "updatedAt": 1797884199343
+  }
+ ]
+}

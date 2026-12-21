@@ -53,3 +53,4 @@
 - 21 dec 21:20 NL V4 Distributie: BOOTH gratis 9296940 regel 1 (A1 全身の関節をワンクリック weg, Pro-link ¥3,000 in eerste scherm) klaar om te plaatsen: organisatie/codex/team/rollen-2112/v4-2112.md punt 4, gekeurd door Claude-keurder (v4-2112-keuring.md, akkoord)
 - 21 dec 21:22 NL N4: kerstposts 24 en 25 dec (itch devlog, Superhive) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n4-kerstposts.md, gekeurd door aparte keurder (nakeuring 8/8/8)
 - 21 dec 21:29 NL N2: Superhive Click Joints Pro set (kop K, K2, W1 tot W3, met A2) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 7, gekeurd door Claude-keurder (los van de maker)
+- 21 dec 21:40 NL N2: Superhive Click Joints Pro intro (sectie 8, I) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 8, gekeurd door Claude-keurder (los van de maker); tag miniatures al weg, alleen nakijken in Chrome
