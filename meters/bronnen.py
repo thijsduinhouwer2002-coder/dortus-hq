@@ -206,7 +206,7 @@ def gumroad_rijen(noten):
     except Exception as e:  # noqa: BLE001
         noten.append(f"Gumroad vers lezen lukte niet ({type(e).__name__}); verkopen.csv gebruikt.")
         vers = None
-    if vers is not None:
+    if vers:  # een lege lijst kan niet kloppen (er zijn verkopen): dan verkopen.csv
         return vers, "Gumroad /v2/sales (vers)"
     if not os.path.exists(VERKOPEN):
         noten.append("Verkopen Gumroad: onbekend, geen sleutel en geen organisatie/meten/verkopen.csv.")
@@ -345,6 +345,10 @@ def main():
     gumroad_dagen(nieuw, noten)
     superhive_dagen(nieuw, noten)
     alles = lees_oud()
+    if any("(vers)" in label for _, label in nieuw.values()):
+        # De volledige lijst is vers gelezen: wat er nu niet meer in staat, is verschoven naar een andere dag of terugbetaald.
+        alles.update({k: ("0", label) for k, (w, label) in alles.items()
+                      if k not in nieuw and getal(w) and k[2].startswith(("verkopen Gumroad", "omzet Gumroad"))})
     alles.update({k: (str(v[0]), v[1]) for k, v in nieuw.items()})
     gemeten = dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
     md = maak_md(alles, noten, gemeten)

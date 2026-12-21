@@ -1,0 +1,128 @@
+diff --git a/meters/bronnen.py b/meters/bronnen.py
+index 911b696..875af8c 100644
+--- a/meters/bronnen.py
++++ b/meters/bronnen.py
+@@ -206,7 +206,7 @@ def gumroad_rijen(noten):
+     except Exception as e:  # noqa: BLE001
+         noten.append(f"Gumroad vers lezen lukte niet ({type(e).__name__}); verkopen.csv gebruikt.")
+         vers = None
+-    if vers is not None:
++    if vers:  # een lege lijst kan niet kloppen (er zijn verkopen): dan verkopen.csv
+         return vers, "Gumroad /v2/sales (vers)"
+     if not os.path.exists(VERKOPEN):
+         noten.append("Verkopen Gumroad: onbekend, geen sleutel en geen organisatie/meten/verkopen.csv.")
+@@ -345,6 +345,10 @@ def main():
+     gumroad_dagen(nieuw, noten)
+     superhive_dagen(nieuw, noten)
+     alles = lees_oud()
++    if any("(vers)" in label for _, label in nieuw.values()):
++        # De volledige lijst is vers gelezen: wat er nu niet meer in staat, is verschoven naar een andere dag of terugbetaald.
++        alles.update({k: ("0", label) for k, (w, label) in alles.items()
++                      if k not in nieuw and getal(w) and k[2].startswith(("verkopen Gumroad", "omzet Gumroad"))})
+     alles.update({k: (str(v[0]), v[1]) for k, v in nieuw.items()})
+     gemeten = dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
+     md = maak_md(alles, noten, gemeten)
+diff --git a/meters/meet.py b/meters/meet.py
+index 26dc1f2..be78a13 100644
+--- a/meters/meet.py
++++ b/meters/meet.py
+@@ -156,7 +156,7 @@ def gumroad_verkopen():
+     """Rijen (datum, product, cent, utm_source, terug) uit de API, of uit organisatie/meten/verkopen.csv."""
+     sleutel = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
+     if sleutel:
+-        rijen, pagina = [], None
++        rijen, pagina = {}, None  # per order-id één rij: pagina's kunnen overlappen
+         for _ in range(40):
+             q = "?" + urllib.parse.urlencode({"page_key": pagina}) if pagina else ""
+             d, code = curl_json("https://api.gumroad.com/v2/sales" + q, (f"Authorization: Bearer {sleutel}",))
+@@ -164,12 +164,13 @@ def gumroad_verkopen():
+                 return None, f"Gumroad-API niet leesbaar ({code})"
+             for s in d.get("sales") or []:
+                 terug = bool(s.get("refunded") or s.get("chargedback") or s.get("partially_refunded"))
+-                rijen.append((str(s.get("created_at", ""))[:10], product_van(s.get("product_name")),
+-                              int(s.get("price") or 0), re.sub(r"[^\w.-]", "", str(s.get("utm_source") or ""))[:40], terug))
++                rijen[s.get("id") or ("zonder id", len(rijen))] = (
++                    str(s.get("created_at", ""))[:10], product_van(s.get("product_name")),
++                    int(s.get("price") or 0), re.sub(r"[^\w.-]", "", str(s.get("utm_source") or ""))[:40], terug)
+             pagina = d.get("next_page_key")
+             if not pagina:
+                 break
+-        return rijen, "GEZIEN"
++        return list(rijen.values()), "GEZIEN"
+     pad = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
+     if not os.path.exists(pad):
+         return None, "geen GUMROAD_ACCESS_TOKEN en geen verkopen.csv"
+diff --git a/organisatie/controle/scorebord_bronnen.py b/organisatie/controle/scorebord_bronnen.py
+index c8ffa1f..58e1b48 100644
+--- a/organisatie/controle/scorebord_bronnen.py
++++ b/organisatie/controle/scorebord_bronnen.py
+@@ -8,6 +8,7 @@ Regels:
+   waar de Kit-API wel abonnees teruggeeft (terugval: tellen per pagina) tellen we alleen len().
+ - Zonder sleutel slaat een bron zichzelf over met een melding.
+ """
++import datetime as dt
+ import json
+ import os
+ import re
+@@ -17,6 +18,7 @@ import urllib.error
+ import urllib.parse
+ import urllib.request
+ import xml.etree.ElementTree as ET
++from zoneinfo import ZoneInfo
+ 
+ UA = "Mozilla/5.0 (Dortus scorebord; 1 keer per dag)"
+ 
+@@ -307,6 +309,16 @@ def link_van(s):
+     return code if code in LINKCODES.get(bron, ()) else ""
+ 
+ 
++def verkoopdag(tijd):
++    """Dag van een verkoop in Nederlandse tijd (Gumroad geeft UTC). Zonder leesbare zone: de datum zoals hij er staat."""
++    t = str(tijd or "")
++    try:
++        moment = dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
++    except ValueError:
++        return t[:10]
++    return t[:10] if moment.tzinfo is None else moment.astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
++
++
+ def verkoop_rij(s):
+     """Eén verkoop uit /v2/sales naar een rij zonder persoonsgegevens."""
+     code = s.get("offer_code") if isinstance(s.get("offer_code"), dict) else {}
+@@ -317,7 +329,7 @@ def verkoop_rij(s):
+     if naam and prijs is not None and int(prijs) == 0:
+         naam = naam[:3] + "… (gratis, niet voluit)"
+     return {
+-        "datum": str(s.get("created_at") or "")[:10],
++        "datum": verkoopdag(s.get("created_at")),
+         "product": _schoon(s.get("product_name"), 60),
+         "bedrag": "" if prijs is None else f"{int(prijs) / 100:.2f}",
+         "munt": _schoon(s.get("currency"), 5).lower(),
+@@ -343,7 +355,7 @@ def gumroad_verkopen(noten, max_paginas=30):
+     if not sleutel:
+         noten.append("Herkomst: geen GUMROAD_ACCESS_TOKEN, verkopen per bron overgeslagen.")
+         return None
+-    rijen, sleutel_pagina = [], None
++    rijen, sleutel_pagina = {}, None  # per order-id één rij; de id zelf komt nooit in de rij
+     for _ in range(max_paginas):
+         q = {"page_key": sleutel_pagina} if sleutel_pagina else {}
+         url = "https://api.gumroad.com/v2/sales" + ("?" + urllib.parse.urlencode(q) if q else "")
+@@ -355,11 +367,16 @@ def gumroad_verkopen(noten, max_paginas=30):
+             noten.append(f"Herkomst: Gumroad /v2/sales niet leesbaar ({code}); de sleutel heeft misschien "
+                          "geen scope view_sales.")
+             return None
+-        rijen += [verkoop_rij(s) for s in d.get("sales") or [] if isinstance(s, dict)]
++        for s in d.get("sales") or []:
++            if isinstance(s, dict):  # zelfde id op twee pagina's = één order, de laatst gelezen stand telt; zonder id apart
++                rijen[s.get("id") or ("zonder id", len(rijen))] = verkoop_rij(s)
+         sleutel_pagina = d.get("next_page_key")
+         if not sleutel_pagina:
+             break
+-    return sorted(rijen, key=lambda r: (r["datum"], r["product"]))
++    else:
++        noten.append(f"Herkomst: meer dan {max_paginas} pagina's verkopen, lijst niet volledig en dus niet gebruikt.")
++        return None
++    return sorted(rijen.values(), key=lambda r: (r["datum"], r["product"]))
+ 
+ 
+ # ---------------------------------------------------------------- TikTok

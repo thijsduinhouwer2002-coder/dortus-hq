@@ -8,6 +8,7 @@ Regels:
   waar de Kit-API wel abonnees teruggeeft (terugval: tellen per pagina) tellen we alleen len().
 - Zonder sleutel slaat een bron zichzelf over met een melding.
 """
+import datetime as dt
 import json
 import os
 import re
@@ -17,6 +18,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 UA = "Mozilla/5.0 (Dortus scorebord; 1 keer per dag)"
 
@@ -307,6 +309,16 @@ def link_van(s):
     return code if code in LINKCODES.get(bron, ()) else ""
 
 
+def verkoopdag(tijd):
+    """Dag van een verkoop in Nederlandse tijd (Gumroad geeft UTC). Zonder leesbare zone: de datum zoals hij er staat."""
+    t = str(tijd or "")
+    try:
+        moment = dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+    except ValueError:
+        return t[:10]
+    return t[:10] if moment.tzinfo is None else moment.astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
+
+
 def verkoop_rij(s):
     """Eén verkoop uit /v2/sales naar een rij zonder persoonsgegevens."""
     code = s.get("offer_code") if isinstance(s.get("offer_code"), dict) else {}
@@ -317,7 +329,7 @@ def verkoop_rij(s):
     if naam and prijs is not None and int(prijs) == 0:
         naam = naam[:3] + "… (gratis, niet voluit)"
     return {
-        "datum": str(s.get("created_at") or "")[:10],
+        "datum": verkoopdag(s.get("created_at")),
         "product": _schoon(s.get("product_name"), 60),
         "bedrag": "" if prijs is None else f"{int(prijs) / 100:.2f}",
         "munt": _schoon(s.get("currency"), 5).lower(),
@@ -343,7 +355,7 @@ def gumroad_verkopen(noten, max_paginas=30):
     if not sleutel:
         noten.append("Herkomst: geen GUMROAD_ACCESS_TOKEN, verkopen per bron overgeslagen.")
         return None
-    rijen, sleutel_pagina = [], None
+    rijen, sleutel_pagina = {}, None  # per order-id één rij; de id zelf komt nooit in de rij
     for _ in range(max_paginas):
         q = {"page_key": sleutel_pagina} if sleutel_pagina else {}
         url = "https://api.gumroad.com/v2/sales" + ("?" + urllib.parse.urlencode(q) if q else "")
@@ -355,11 +367,16 @@ def gumroad_verkopen(noten, max_paginas=30):
             noten.append(f"Herkomst: Gumroad /v2/sales niet leesbaar ({code}); de sleutel heeft misschien "
                          "geen scope view_sales.")
             return None
-        rijen += [verkoop_rij(s) for s in d.get("sales") or [] if isinstance(s, dict)]
+        for s in d.get("sales") or []:
+            if isinstance(s, dict):  # zelfde id op twee pagina's = één order, de laatst gelezen stand telt; zonder id apart
+                rijen[s.get("id") or ("zonder id", len(rijen))] = verkoop_rij(s)
         sleutel_pagina = d.get("next_page_key")
         if not sleutel_pagina:
             break
-    return sorted(rijen, key=lambda r: (r["datum"], r["product"]))
+    else:
+        noten.append(f"Herkomst: meer dan {max_paginas} pagina's verkopen, lijst niet volledig en dus niet gebruikt.")
+        return None
+    return sorted(rijen.values(), key=lambda r: (r["datum"], r["product"]))
 
 
 # ---------------------------------------------------------------- TikTok

@@ -156,7 +156,7 @@ def gumroad_verkopen():
     """Rijen (datum, product, cent, utm_source, terug) uit de API, of uit organisatie/meten/verkopen.csv."""
     sleutel = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
     if sleutel:
-        rijen, pagina = [], None
+        rijen, pagina = {}, None  # per order-id één rij: pagina's kunnen overlappen
         for _ in range(40):
             q = "?" + urllib.parse.urlencode({"page_key": pagina}) if pagina else ""
             d, code = curl_json("https://api.gumroad.com/v2/sales" + q, (f"Authorization: Bearer {sleutel}",))
@@ -164,12 +164,13 @@ def gumroad_verkopen():
                 return None, f"Gumroad-API niet leesbaar ({code})"
             for s in d.get("sales") or []:
                 terug = bool(s.get("refunded") or s.get("chargedback") or s.get("partially_refunded"))
-                rijen.append((str(s.get("created_at", ""))[:10], product_van(s.get("product_name")),
-                              int(s.get("price") or 0), re.sub(r"[^\w.-]", "", str(s.get("utm_source") or ""))[:40], terug))
+                rijen[s.get("id") or ("zonder id", len(rijen))] = (
+                    str(s.get("created_at", ""))[:10], product_van(s.get("product_name")),
+                    int(s.get("price") or 0), re.sub(r"[^\w.-]", "", str(s.get("utm_source") or ""))[:40], terug)
             pagina = d.get("next_page_key")
             if not pagina:
                 break
-        return rijen, "GEZIEN"
+        return list(rijen.values()), "GEZIEN"
     pad = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
     if not os.path.exists(pad):
         return None, "geen GUMROAD_ACCESS_TOKEN en geen verkopen.csv"
