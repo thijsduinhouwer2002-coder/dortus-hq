@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261221T215104",
+   "namespace": "dortus",
+   "value": "Outreach: YouTube is leeg voor avatarprinters; zoek op eigen makerspagina's (carrd, wixsite, eigen winkel) op VTuber of VRChat samen met 3D print, en controleer 18+ en eerdere afvallers met spatie in de naam voordat je schrijft",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1797889864385,
+   "updatedAt": 1797889864385
+  }
+ ]
+}

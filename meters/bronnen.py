@@ -80,6 +80,7 @@ BRONNEN = {
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
 VOORVOEGSELS = {"dortus-gids-": ("gidsen op dortus.com, Pro- en gratis-knop (11 dec)", "gumroad"),
+                "o2212-": ("outreach 22 dec 2026, eigen link per maker (v1-outreach-2212.md)", "gumroad"),
                 "pers-": ("nieuwstips aan de pers (11 dec)", "dortus")}
 # knoppen op dortus.com (data-umami-event); "winkel" = klik naar een winkel of download
 KNOPPEN = {
