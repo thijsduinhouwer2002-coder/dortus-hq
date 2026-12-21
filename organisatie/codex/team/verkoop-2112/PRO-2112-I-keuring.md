@@ -56,3 +56,50 @@ Proef en tegenproef, nieuw (zelf gedraaid):
 Kanttekening (mag, geen moet): de licentie wordt in bronnen.py alleen geteld bij verkopen met een utm_source, want de telling hangt aan de bestaande lus. Een Pro-verkoop zonder utm heeft zijn licentie wel in verkopen.csv, maar niet in bronnen.md. Het stuk zegt dat eerlijk ("per betaalde Pro-verkoop met utm_source").
 
 **Eindoordeel nakeuring: AKKOORD.** De diff mag zo worden toegepast, samen met de bijgewerkte wachter. De utm_campaign-aanvulling in demo.md is een tekstwijziging en gaat apart langs de keuring.
+
+## Nakeuring correctie Codex (ma 21 dec 2026, link_van in plaats van _schoon voor utm_content)
+
+Zelf getoetst op kopieën buiten de repo. Er is niets gedownload: de zip voor `toets_free_pro.py` staat sinds de vorige nakeuring in de kladmap (SHA-256 begint met a40d40675d08).
+
+**Toepassen met de originele regeleinden.** Bestanden uit HEAD gehaald via `git archive`, het diff-blok als bytes uit demo-meting.md geknipt (bevat 9 CR's), en toegepast met `git -c core.autocrlf=false apply`. Zowel de check als het toepassen gaan schoon voor alle vier de bestanden. `meters/bronnen.py` heeft in HEAD 348 regels, allemaal CRLF; na toepassen 351, allemaal CRLF. Er zijn geen gemengde regeleinden. De andere drie bestanden blijven LF.
+
+**Toetsen, oud (HEAD) en nieuw (zelf gedraaid):**
+
+| Toets | Oud | Nieuw |
+|---|---|---|
+| scorebord_herkomst_test.py | 14 OK | 15 OK (DemoLink erbij) |
+| scorebord_codes_test.py | 5 OK | 5 OK |
+| toets_licentiemeting.py | geslaagd (oude wachter) | geslaagd (nieuwe wachter, 12 gevallen) |
+| toets_free_pro.py | geslaagd | geslaagd |
+| toets_bronretour.py | 56 metingen, gelijke uitvoer | 56 metingen, gelijke uitvoer |
+| toets_deelretour.py | 16 goed | 16 goed |
+| toets_verkoopdag.py | 14 goed, 4 afwijkende exportdagen | gelijk; de afwijking bestond al |
+
+**Mutatieproef DemoLink.** Ik heb `link_van(s)` teruggezet naar `_schoon(s.get("utm_content"))`. DemoLink faalt dan. De nieuwe toets bewaakt dus precies de correctie.
+
+**maak_md met de echte bronnen.csv, oud tegen nieuw.** De tabel "Per bron" is gelijk bij de proef, de tegenproef en bij een ander product. De enige extra regels staan in "Per dag":
+- proef: `pro-demo | verkopen Gumroad licentie personal | 2`;
+- tegenproef: `personal 1` en `studio 1`;
+- ander product: geen extra regels.
+
+Totaal en omzet zijn overal gelijk aan HEAD.
+
+**Proef en tegenproef.**
+- Proef: utm_content `demo-personal` en `demo-studio`, beide licentie personal.
+- Tegenproef: utm_content leeg, licentie personal en studio.
+- Ander product: link `demo-studio`, licentie leeg.
+
+**Extra randgevallen voor link_van (zelf bedacht).** Alleen `pro-demo` met exact `demo-personal` of `demo-studio` geeft een waarde. Al het andere geeft leeg, ook via `verkoop_rij`:
+- lege string, en een lege bron met lege code;
+- unicode-streepjes `demo\u2011studio` en `demo\u2013personal`, de volle-breedte d (`\uff44emo-studio`) en een onzichtbare spatie op het eind (`\u200b`);
+- `demo-personal` gevolgd door een tab, een spatie of een newline;
+- hoofdletters (`DEMO-STUDIO`, `Pro-Demo`) en een spatie voor de bron;
+- dict, tuple, bytes en lijst als code;
+- dict of None als bron;
+- `demo-personal|x`, de bron `superhive-pro-demo`, en `demo` als deel van een geldige code. Omdat LINKCODES een tuple is, is dat geen substring-treffer.
+
+**Mag (geen moet).**
+- Een str-subklasse met de juiste tekst komt erdoor als subklasse. Dat is onschadelijk, want de csv schrijft gewone tekst.
+- `gumroad_dagen` maakt utm_source klein, `link_van` niet. Een verkoop met `Pro-Demo` telt dus wel onder pro-demo, maar krijgt geen link. Dat is streng en geeft nooit een verkeerde link, alleen een lege. Wie dat anders wil, kan de bron ook klein maken in link_van.
+
+**Eindoordeel nakeuring correctie Codex: AKKOORD.** De correctie doet wat Codex vroeg: alleen exacte codes voor pro-demo, anders leeg. De diff past met de originele regeleinden, de bestaande uitvoer en toetsen blijven gelijk, en de nieuwe toets vangt een terugval naar _schoon.
