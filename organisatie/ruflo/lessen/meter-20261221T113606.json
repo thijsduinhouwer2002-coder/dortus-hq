@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-meter-20261221T113606",
+   "namespace": "dortus",
+   "value": "Plek in koop-events is niet uniek per pagina (hero op 10 paginas); voor koopkliks per pagina event-data op eigenschap pagina lezen, en free-kit/docs als eigen PAGINAS-regel",
+   "tags": [
+    "meter"
+   ],
+   "createdAt": 1797852966683,
+   "updatedAt": 1797852966684
+  }
+ ]
+}

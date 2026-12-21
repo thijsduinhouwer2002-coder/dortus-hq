@@ -45,3 +45,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 12:33 | 3 Bereik | Short Neck eerlijkheidscheck loopt (rol-bereik). |
 | 21 dec 12:33 | 1 Verkoper | GEBLOKKEERD sinds 21 dec 00:08: thijs@dortus.com vraagt verificatie (Thijs). 3 gekeurde mails klaar. |
 | 21 dec 12:33 | 4 Product | wacht tot na Superhive-voorbereiding (plan). |
+| 21 dec 12:39 | 5 Meter | nulmeting klaar (meter-nulmeting.md, 14 dagen: 507 bezoeken, 6 koopkliks, 0 vanaf free-kit en docs, GEZIEN); keuring loopt. Meetgat 4 (free-kit en docs eigen regel in scorebord_amami.py) en gat 2 (plek lijst-pro en lijst-studio op free-kit, dortus-site) LIVE. Gat 1 (één klik één event) wacht op Chrome. |
