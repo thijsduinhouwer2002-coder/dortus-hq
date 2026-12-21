@@ -229,3 +229,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 00:14 NL Shorts R2: 9 van 9 moet-punten opgelost, nog NEE (beeld na opening 7). Nodig: volle beeldvlak ook na de opening, en masters 1080x1920 met SHA256 op een vindbare plek. Blinde tests van de drie openingen gestart.
 - 00:16 NL check-in en UUR-0007 KLAAR (checkin-0007.md): op een lijn; BOOTH-bericht voor gratis update; Knie-Short eerst; knoppen in keuring.
 - 00:20 NL knopprijzen LIVE (site 2be8c29), gekeurd en zelf bekeken. Kan later: docs, /yt/ en andere pagina's tonen nog $19 of $49.
+- 00:31 NL Short Knie R3 AKKOORD (8/8/9/8/8), film online, tekst in keuring (short-knie-invulblad.md). Arm-opening R3 in blinde test. V3 community en BOOTH uitgezocht.

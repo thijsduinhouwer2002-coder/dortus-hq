@@ -130,3 +130,32 @@ Klaar om te pushen: `organisatie/blindtest/sets/short-knie-r2-eerste.json`, `sho
 1. Sets pushen en de uitslag lezen.
 2. Codex levert de masters, met de strook uit het beeld.
 3. Daarna is alleen een blik op de master nodig. Volgorde blijft Knie, Schaal, Arm. Zet bij Schaal in de beschrijving dat het figuur ongeveer 30 cm is en de halvering een berekening.
+
+## Nakeuring R3
+
+Di 22 dec 2026, 00:40 NL, dezelfde keurder. Gekeurd: de masters `knie-r3.mp4`, `schaal-r3.mp4` en `arm-r3.mp4`. Alle drie 1080 x 1920, 30 fps, SHA256 gelijk aan `SHA256SUMS-r3.txt` (GEZIEN).
+
+| Plek | Film | Akkoord | Opening | Leesbaar | Klopt het | Beeld hele film | Slot | Blinde test opening |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Knie | **ja** | 8 | 8 | 9 | 8 (was 7) | 8 | GESLAAGD, plek 1,0 (R2-beeld, blijft gelijk) |
+| 2 | Schaal | **ja** | 8 | 8 | 9 | 8 (was 7) | 8 | GESLAAGD, plek 1,0 (R2-beeld, blijft gelijk) |
+| 3 | Arm | **nee** | 7 | 8 | 9 | 7 | 8 | nieuwe opening nog niet getest |
+
+| Vraag | Uitkomst (GEZIEN) |
+|---|---|
+| Vol beeldvlak overal? | Ja, in alle drie. De afgesneden strook is weg. |
+| Voet in beeld, Knie 8,5 tot 10,5 s? | Ja, helemaal, bekeken van 8,3 tot 10,9 s. |
+| Tekst over het beeld leesbaar? | Ja, bekeken op 390 px breed. Achter de tekst is het beeld donkerder gemaakt. Zwakste plekken, wel leesbaar: "between them." (goud op goud, Knie) en "Can your printer keep that open?" (groen op groen, Schaal). |
+| Iets nieuws stuk? | Knie en Schaal: nee. Arm: ja, de nieuwe opening, zie hieronder. |
+| Geluid | Zelfde stem en timing als R2 (vergelijking van het volumeverloop 0,999 of hoger). Gemiddeld -20 dB, piek onder -4,6 dB. Geen stilstand van 0,8 s of langer. |
+
+### Arm: één moet-punt
+**De nieuwe opening staat scheef.** Het hele figuur helt ongeveer 20 graden opzij en zweeft zonder voetstuk, alsof ze omvalt. Dat blijft de volle 3 s zo. Romp en benen zijn donker en de arm waar het om gaat is klein. Naast de openingen van Knie en Schaal is dit duidelijk zwakker, daarom een 7.
+**Oplossing:** hetzelfde rechte camerastandpunt en voetstuk als in Knie en Schaal, met alleen de arm in groen en goud en de elleboog die buigt. De rest van Arm is goed, een 8: "Up and down" en "Forward and back" zijn duidelijk verschillend en de kleuren blijven gelijk. Alleen de eerste 3 s hoeven opnieuw.
+
+De set `organisatie/blindtest/sets/short-arm-r3-eerste.json` staat klaar en de beeldlink gaf 200. Advies: wacht met pushen tot de opening recht staat, want deze set test het scheve beeld.
+
+### Bij plaatsen
+- Volgorde Knie, Schaal, Arm. AI-vinkje voor de synthetische stem aan, eigen meetlink per film.
+- Schaal: in de beschrijving "This figure is about 30 cm; the half-size gap is a calculation. We have not tested smaller figures yet."
+- Bekijk Knie na plaatsing één keer op een telefoon voor de knoppen van YouTube; die randen heb ik niet kunnen zien.
