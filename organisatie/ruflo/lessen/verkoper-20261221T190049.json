@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261221T190049",
+   "namespace": "dortus",
+   "value": "Antwoordkaart die naar een eigen pagina linkt: eerst die pagina met curl tegen de claimlijst lezen; de Japanse /ja/-paginas stonden niet in A2-live en hadden nog de skip-met-reden-claim",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1797879649287,
+   "updatedAt": 1797879649287
+  }
+ ]
+}
