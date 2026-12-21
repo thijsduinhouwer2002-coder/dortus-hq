@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261221T115626",
+   "namespace": "dortus",
+   "value": "Pro-demo-antwoord: losse PRO_LINK kiest geen optie; twee optielinks met utm_content demo-personal en demo-studio, live getoetst met keuze()-regel",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1797854186768,
+   "updatedAt": 1797854186768
+  }
+ ]
+}

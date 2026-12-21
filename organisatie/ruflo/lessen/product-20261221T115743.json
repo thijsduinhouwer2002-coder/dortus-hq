@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-product-20261221T115743",
+   "namespace": "dortus",
+   "value": "Geslaagde e2e-logs worden niet bewaard; een A/B kan vaak al uit bestaande runs: zoek een run op een commit met een lege git diff naar A of B op de productpaden",
+   "tags": [
+    "product"
+   ],
+   "createdAt": 1797854263866,
+   "updatedAt": 1797854263866
+  }
+ ]
+}

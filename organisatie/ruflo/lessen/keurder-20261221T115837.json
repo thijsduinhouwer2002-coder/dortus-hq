@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T115837",
+   "namespace": "dortus",
+   "value": "Gumroad /v2/sales bewaart geen utm_content; per licentie meten binnen een bron kan via bedrag 19 tegen 49",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797854318155,
+   "updatedAt": 1797854318155
+  }
+ ]
+}
