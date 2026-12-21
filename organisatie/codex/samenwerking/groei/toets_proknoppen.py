@@ -1,5 +1,5 @@
 """Meet statische dekking van Pro-links. Geen scripts, kliks of persoonsgegevens.
-python3 toets_proknoppen.py
+python3 toets_proknoppen.py [--hele-site]
 https://umami.is/docs/track-events
 """
 from collections import Counter, defaultdict
@@ -49,11 +49,11 @@ def varianten(bron):
     return namen
 
 
-def controle(laden=lees):
+def controle(laden=lees, *, hele_site=False):
     sitemap = ET.fromstring(laden("https://dortus.com/sitemap.xml"))
     urls = sorted({e.text for e in sitemap.findall(".//{*}loc")
                    if e.text and e.text.startswith("https://dortus.com/")
-                   and {"avatar", "click-joints"} & set(urlsplit(e.text).path.split("/"))})
+                   and (hele_site or {"avatar", "click-joints"} & set(urlsplit(e.text).path.split("/")))})
     if not urls:
         raise ValueError("Geen productpagina’s gevonden")
     namen = varianten(laden("https://duinhouwer8.gumroad.com/l/click-joints-pro"))
@@ -95,4 +95,7 @@ def controle(laden=lees):
 
 
 if __name__ == "__main__":
-    controle()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hele-site", action="store_true", help="Inclusief tools en overige sitemappagina’s")
+    controle(hele_site=parser.parse_args().hele_site)
