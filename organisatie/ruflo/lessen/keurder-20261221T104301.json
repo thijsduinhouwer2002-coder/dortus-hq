@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T104301",
+   "namespace": "dortus",
+   "value": "Patchkeuring: verse curl in lege scratchpad-map met git init, apply --check en -R met autocrlf=false; Gumroad-opties zelf uit data-page lezen en per link option-id koppelen",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797849781270,
+   "updatedAt": 1797849781270
+  }
+ ]
+}
