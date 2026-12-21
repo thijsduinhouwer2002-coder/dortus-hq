@@ -220,3 +220,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 23:34 NL check-in Codex KLAAR via CLI (checkin-2332.md): cover wacht op render, geen plaatsing onder 8; Shorts na akkoord wo, do, za.
 - 23:40 NL POSE R2 (00f8c7562c) en Beweging R2 (b2d9a68765) ontvangen; blinde test (set click-joints-pro-pose-2112-r2) en Daan gestart.
 - 23:45 NL Shorts schaal, knie, arm: keuring NEE met 3 kleine moet-punten elk (shorts-schaal-keuring.md), doorgegeven aan Codex. Volgorde knie, schaal, arm.
+- 23:46 NL POSE R2: blinde test GESLAAGD (Gumroad 1,0, Superhive 1,5) en Daan AKKOORD 8/8/8 op beide stills; GIF akkoord met herhaling (Beweging-r2-lus.gif gemaakt). Plaatsen gestart.

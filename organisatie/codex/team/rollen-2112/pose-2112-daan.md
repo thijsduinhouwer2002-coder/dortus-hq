@@ -111,3 +111,53 @@ Geen.
 5. Superhive: "Blender add-on" zegt daar weinig, want alles is er voor Blender. "No Blender experience needed" verkoopt meer.
 
 Een nieuwe render is een nieuw beeld en vraagt een nieuwe blinde test. Wil de hoofdchat deze versie toch al plaatsen als de lopende test GESLAAGD geeft, dan is dat een vooruitgang ten opzichte van live, maar wel een afwijking van de lat van 8. Die keuze maak ik niet.
+
+## Nakeuring R2
+Ma 21 dec 2026 23:45 NL, Daan. Wat ik keurde: `organisatie/codex/winkelbeelden/pose-2112-kleur/` Gumroad-r2.jpg en Superhive-r2.jpg (commit 00f8c7562c), Beweging-r2.gif (commit b2d9a68765).
+
+| Onderdeel | Akkoord | Voorwaarde |
+|---|---|---|
+| 1. Gumroad-r2.jpg, plek 1 op Gumroad | **ja** | blinde test van R2 GESLAAGD |
+| 2. Superhive-r2.jpg, plek 1 op Superhive | **ja** | blinde test van R2 GESLAAGD |
+| 3. Beweging-r2.gif, plek 2 op Gumroad | **nee, zoals hij nu is** | wordt **ja** zodra hij eindeloos herhaalt met dezelfde beelden; daar is geen nieuwe keuring voor nodig |
+
+Wordt een test NIET GESLAAGD, dan vervalt het ja voor dat formaat.
+
+### Cijfers
+| Vraag | Gumroad-r2 | Superhive-r2 | GIF nu | GIF met herhaling |
+|---|---|---|---|---|
+| Top uit, niveau van de beste in de winkel? | 8 | 8 | 8 | 8 |
+| Zelf kopen of bekijken? | 8 | 8 | 6 | 8 |
+| Zou Thijs er trots op zijn? | 8 | 8 | 7 | 8 |
+
+De achten voor de stills zijn krap. Cleave heeft een rijkere figuur en scène; wij winnen op leesbaarheid en op meteen zien wat het product doet. Ik heb ze ook bekeken op 1005 px, de breedte waarop Gumroad een cover hoogstens toont. Daar oogt het beeld af.
+
+### De drie punten van vorige keer
+| # | Punt | Bevinding | Zekerheid |
+|---|---|---|---|
+| 1 | Haarkleur | Klopt: weer blauw, dezelfde figuur als op de live cover. Door het randlicht blijft het haar los van de achtergrond, ook op 320 px. | hoog |
+| 2 | Bovenbenen | Klopt: de lange oranje strook is weg, alleen de verbindingen zijn oranje. Links zit bovenaan nog een klein oranje blokje. | hoog |
+| 3 | Mouwen | Beter, niet weg. Lichter en meer wit, op volle maat nog een blauwe onderkant. Dat zit in de textuur van het model. | hoog |
+
+### Nieuw stukgegaan
+- **De haarspeld is bruin geworden.** Die was oranje en hoort dat te zijn: in het bronmodel heeft hij een eigen materiaal (Hair_00_HAIR_02) zonder donkerblauwe factor. De factor is dus ook over de speld gegaan. Uitvergroot lijkt het een korstje op het voorhoofd. Op 1005 px is het een klein donker vlekje, op 390 en 320 px zie je het niet. Daarom een kan-punt.
+- Verder niets nieuws: tekst, "Render", rok, knieën en kogels zijn gelijk gebleven.
+
+### De GIF
+| # | Vraag | Bevinding | Zekerheid |
+|---|---|---|---|
+| 1 | Open stand lang genoeg? | Ja, 1,26 s stil (gemeten). Bij herhaling zie je hem elke ronde. | hoog |
+| 2 | Zie je het gewricht draaien op 390 en 320 px? | Ja. De onderarm gaat van omhoog naar bijna gestrekt en terug. De oranje scharnier zelf is op die maat amper te zien, de buiging wel. De kop "Pose" klopt nu met het beeld. | hoog |
+| 3 | Eenmalig of herhalen? | **Herhalen.** De GIF heeft nu geen lus. Op plek 2 staat hij buiten beeld naast de eerste cover, dus hij kan al klaar zijn voordat iemand doorklikt. Dan zie je alleen een stilstaande pop. Dat hij te vroeg start is niet in een browser getest; dat hij na één keer stopt wel gemeten. De GIF die nu al in onze Gumroad-galerij staat, herhaalt ook. | hoog / midden |
+| 4 | Techniek | 1280x720, 43 beelden, 5,27 s, 948 kB. Gumroad neemt GIF als cover. | hoog |
+| 5 | Overgang bij herhaling | Springt van dicht naar open. Na 1 s stilstand leest dat als een nieuwe ronde, niet als een fout. | midden |
+
+### Moet
+1. GIF: zet de lus op oneindig, zonder opnieuw te renderen: `ffmpeg -threads 2 -i Beweging-r2.gif -c copy -loop 0 Beweging-r2-lus.gif`. In mijn kladmap getest: herhaalt eindeloos, alle 43 beelden en tijden gelijk aan het origineel.
+
+Voor de stills: geen.
+
+### Kan
+1. Haarspeld weer oranje bij de eerstvolgende render, in de stills en de GIF. Niet op wachten met plaatsen.
+2. Volgorde op Gumroad: 1 Gumroad-r2, 2 de GIF met herhaling, 3 de huidige live cover ("Your avatar. In your hand."), zodat de droom vooraan blijft.
+3. Superhive: "No Blender experience needed" in plaats van "Blender add-on", bij een volgende versie.
