@@ -1,0 +1,28 @@
+--- a/producten/blender-gewrichten/e2e/toetsen_reis_vroid.py
++++ b/producten/blender-gewrichten/e2e/toetsen_reis_vroid.py
+@@ -70,2 +70,11 @@
+
++def kernregel(label, alle, over):
++    verwacht = ("Neck", "Left shoulder", "Right shoulder", "Left elbow", "Right elbow",
++                "Left hip", "Right hip", "Left knee", "Right knee")
++    namen = [x.get("naam") for x in alle]
++    mist = [n for n in verwacht if n not in namen]
++    return (f"{label}: records={len(alle)}, mist={','.join(mist) or '-'}, "
++            f"overgeslagen: {'melding' if over else 'geen melding'}")
++
++
+ def een_maat(glb, label, wat, doel):
+@@ -120,2 +129,3 @@
+     zacht(len(alle) >= 9, f"(a) {label}: minstens 9 gewrichten ({len(alle)})")
++    return kernregel(label, alle, over)
+
+@@ -129,4 +139,7 @@
+     shutil.copyfile(vrm, glb)
+-    for label, wat, doel in MATEN:
+-        een_maat(glb, label, wat, doel)
++    samenvattingen = [een_maat(glb, label, wat, doel) for label, wat, doel in MATEN]
++    if FOUT:
++        # Laatste negen annotaties in de workflow. Geen modelnamen of vrije melding.
++        for regel in samenvattingen:
++            log(regel)
+     if len(argv) > 2:
