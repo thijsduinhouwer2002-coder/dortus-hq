@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-product-20261221T144540",
+   "namespace": "dortus",
+   "value": "Een gratis download die met oude productcode gemaakt is kan verouderen: meet het bestand (bolpassing met trimesh) en vergelijk met de changelog voor je hem aanraadt",
+   "tags": [
+    "product"
+   ],
+   "createdAt": 1797864341082,
+   "updatedAt": 1797864341082
+  }
+ ]
+}
