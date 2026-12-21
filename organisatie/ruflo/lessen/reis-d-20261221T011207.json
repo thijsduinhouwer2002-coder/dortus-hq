@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-reis-d-20261221T011207",
+   "namespace": "dortus",
+   "value": "REIS-D: toetsen_reis_vroid logt alle gewrichtnamen al; actions.py --log toont alle maten. Neck overgeslagen in 3 maten sinds watertight-schil d6b13b70a (alleen productwijziging tussen groen en rood)",
+   "tags": [
+    "reis-d"
+   ],
+   "createdAt": 1797815527502,
+   "updatedAt": 1797815527502
+  }
+ ]
+}
