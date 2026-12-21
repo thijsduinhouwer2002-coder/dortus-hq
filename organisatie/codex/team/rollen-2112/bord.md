@@ -83,3 +83,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Elk uur werk-spar via codex exec; één hoogste prioriteit en één verbetering; besluit, eigenaar, status in van-claude.md | hoofdchat en Codex | staand |
 | 21 dec 14:20 | 2 Kooproute | claims-hero LIVE (dortus-site 7546fcb), 'whole figure' weg van /click-joints. |
 | 21 dec 14:22 | 3 Bereik | vindbaar-vroid LIVE (dortus-site 21653b7). Claimlijst (rol 5, 27 claims) in keuring; itch-alinea krijgt correctie A2 vóór plaatsen. |
+| 21 dec 14:24 | allen | Claimlijst keuring NIET AKKOORD (3 moet), rol 5 verwerkt. Gevonden: 'tells you why' nog live op /avatar/, /avatar/vroid-figure/ r214, vrchat-gids, itch Pro, Superhive Pro, docs (rol 6 en rol 2). E4: Thijs besloot 16 dec 30% ook op Gumroad, G1 niet gelogd: vanavond via Chrome, kerstregels krijgen variant 'Gumroad and Superhive' (rol 2). |

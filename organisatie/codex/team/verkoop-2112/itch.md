@@ -26,25 +26,25 @@ Omliggende live tekst (letterlijk), onder (blijft staan):
 
 ## Nieuwe alinea (Engels, zo plaatsen)
 
-> Picture your own character standing on your desk, posed the way you like. Click Joints Pro gets you there with one button, Figure from rig: it reads the rig and places every main joint at once, ball joints at the shoulders and neck, a ball joint or a hinge at the hips, and hinges at the elbows and knees that stop where your rig stops (or at 135° when the rig has no limit). The free version above places ball and pin joints one at a time; the hinges with an end stop are Pro. It reads VRoid avatars (.vrm), Mixamo and VRChat FBX, Rigify, MMD, CATS and Unity humanoid bone names. No Blender experience needed. Pro does not force a joint that does not fit: when it cannot place one, it skips it and tells you which joint and why, so you can place that one by hand. See exactly how it works: [Figure from rig in the guide](https://dortus.com/click-joints/docs/?utm_source=itch&utm_medium=store-page&utm_campaign=free-to-pro#from-rig)
+> Picture your own character standing on your desk, posed the way you like. Click Joints Pro gets you there with one button, Figure from rig: it reads the rig and places the joints in one click: ball joints at the shoulders and neck, a ball joint or a hinge at the hips, and hinges at the elbows and knees that stop where your rig stops (or at 135° when the rig has no limit). The free version above places ball and pin joints one at a time; the hinges with an end stop are Pro. It reads VRoid avatars (.vrm), Mixamo and VRChat FBX, Rigify, MMD, CATS and Unity humanoid bone names. No Blender experience needed. Results vary by model: check every joint before you print. See exactly how it works: [Figure from rig in the guide](https://dortus.com/click-joints/docs/?utm_source=itch&utm_medium=store-page&utm_campaign=free-to-pro#from-rig)
 
 HTML voor het itch-veld:
 
 ```html
-<p>Picture your own character standing on your desk, posed the way you like. Click Joints Pro gets you there with one button, Figure from rig: it reads the rig and places every main joint at once, ball joints at the shoulders and neck, a ball joint or a hinge at the hips, and hinges at the elbows and knees that stop where your rig stops (or at 135° when the rig has no limit). The free version above places ball and pin joints one at a time; the hinges with an end stop are Pro. It reads VRoid avatars (.vrm), Mixamo and VRChat FBX, Rigify, MMD, CATS and Unity humanoid bone names. No Blender experience needed. Pro does not force a joint that does not fit: when it cannot place one, it skips it and tells you which joint and why, so you can place that one by hand. See exactly how it works: <a href="https://dortus.com/click-joints/docs/?utm_source=itch&amp;utm_medium=store-page&amp;utm_campaign=free-to-pro#from-rig">Figure from rig in the guide</a></p>
+<p>Picture your own character standing on your desk, posed the way you like. Click Joints Pro gets you there with one button, Figure from rig: it reads the rig and places the joints in one click: ball joints at the shoulders and neck, a ball joint or a hinge at the hips, and hinges at the elbows and knees that stop where your rig stops (or at 135° when the rig has no limit). The free version above places ball and pin joints one at a time; the hinges with an end stop are Pro. It reads VRoid avatars (.vrm), Mixamo and VRChat FBX, Rigify, MMD, CATS and Unity humanoid bone names. No Blender experience needed. Results vary by model: check every joint before you print. See exactly how it works: <a href="https://dortus.com/click-joints/docs/?utm_source=itch&amp;utm_medium=store-page&amp;utm_campaign=free-to-pro#from-rig">Figure from rig in the guide</a></p>
 ```
 
 ## Elke bewering tegen de gids
 
 | Bewering | Bron in docs |
 |---|---|
-| Eén knop Figure from rig, joint op elke hoofdbot | `#from-rig`: "Reads the rig and places a joint on each main bone" |
+| Eén knop Figure from rig, "places the joints in one click" (21 dec: was "every main joint at once", claimlijst A1/A3) | `#from-rig`: "Reads the rig and places a joint on each main bone"; gekeurde hero: "places the joints in one click. Results vary by model." |
 | Kogel bij schouders en nek, kogel of scharnier bij heupen, scharnier met eindstop bij elleboog en knie | `#from-rig`, zelfde zin |
 | Stopt waar de rig stopt, anders 135° | `#from-rig`: Limit Rotation of IK-limiet, "Without a limit in the rig, it uses the preset: 135° for elbows and knees" |
 | VRoid (.vrm) | docs, stap "Bring in your character": .vrm hernoemen naar .glb en importeren; plus gids "From VRoid to a poseable figure" |
 | Mixamo, VRChat FBX, Rigify, MMD, CATS, Unity humanoid | `#from-rig`: "Rigify, Mixamo, MMD and common names", "Mixamo or VRChat FBX?", "also reads CATS and Unity humanoid bone names" |
 | Gratis: kogel en pen, één per keer; scharnieren met eindstop alleen Pro | vergelijkingstabel `#compare-table`, letterlijk: "Ball and pin joints, one at a time, with bend range, fit colour, clearance in mm, Make watertight, STL and 3MF: Free Yes" en "Hinges with an end stop at elbows and knees: Free No, Pro Personal Yes, Studio Yes" |
-| Overslaan met reden | `#from-rig`: "Joints it cannot place are listed in the message after Skipped: with the reason" |
+| "Results vary by model: check every joint before you print." (21 dec: vervangt "skips it and tells you which joint and why", claimlijst A2: een niet herkend bot wordt niet gemeld, Cat Pilot) | claimlijst A2 en `rollen-2112/claims-hero-keuring.md` |
 | No Blender experience needed | toegestaan volgens CLAUDE.md, staat al op de live pagina |
 
 Bewust weggelaten: Auto-Rig Pro, Unreal, Character Creator, Biped en Daz. Die staan wel in de docs (samenvatting "What Pro adds" bij de vergelijkingstabel), niet in `#from-rig`; de rij namen is zo al lang genoeg en de gids achter de link noemt ze. Verder weggelaten: "all 9 joints", elke belofte dat alles past of klikt, printclaims, AI.
