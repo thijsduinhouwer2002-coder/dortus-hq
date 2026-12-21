@@ -129,3 +129,26 @@ Controle (GEZIEN, 14:33 NL): verse curl (met claims-hero en from-blender erin) g
 Controle (GEZIEN, 14:33 NL): verse curl gelijk aan dortus-site HEAD, LF. `apply --check` ok, na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopie, 0 keer "ganze Figur" en "figura entera", JSON-LD parst. `apply --check` in dortus-site ok.
 
 Nog niet gekeurd. Overige vertalingen (claims-scan C: fr, pt, id, zh-hans, zh-hant, ko): niet gestart, gepauzeerd (UUR-1530). Rol 6 pauzeert tot de hoofdchat een concrete taak geeft. en de overige pagina's uit A en B komen hierna.
+
+## Strip tijdelijk (UUR-1725, ma 21 dec 16:35 NL)
+Doel: niemand gebruikt de verouderde teststrip (kom 85%, nu 98%) als pasbewijs. Eén patch: `strip-tijdelijk.patch`, 14 pagina's. Het bestand /click-joints/fit-test-strip.stl zelf blijft staan (curl 200). Vaste zin Z: "The free fit test strip is being updated to the current joint shape."
+
+| Pagina | Wat eruit | Wat erin |
+|---|---|---|
+| /click-joints/ #fit-test (r265 tot 274) | h3 "Older fit test strip", voorbehoud (b59b6dd), maat-alinea, downloadknop, "Printed it? Email a photo ... for a free Pro code" | h3 "Fit test strip (free STL)" en "Z Until then, test one joint from your own model before printing the whole figure." Anker #fit-test blijft |
+| /click-joints/docs/ r182, r346 | link "older strip" / "older free strip" met de zin over de kom | Z (zonder link) |
+| /click-joints/docs/ #fittest-print | h3 "Older fit test strip", voorbehoud, downloadlink, maten, Pro-code voor foto | h3 "Fit test strip (free STL)" en Z plus "Until then, test one joint ..." Anker blijft |
+| /click-joints/prints/ r82 | "print the fit test strip. One photo of it gets you a free Pro code right away." | "Z The free Pro code for a photo of it is on hold until then." |
+| /click-joints/prints/ #rewards | h2 "A photo now, a Studio licence every month."; het hele blok "Right away: a free Pro code" met downloadlink | h2 "A Studio licence every month."; alleen Studio-blok blijft |
+| /click-joints/prints/ r105, r142, r162 | "the fit test strip or a whole figure"; "A whole figure, the fit test strip or a single joint all count."; "print the fit test strip first" | "a single joint or a whole figure"; "A whole figure or a single joint both count."; "print one joint first" |
+| /avatar/ r163, r166 | fit-note "Print the Fit test strip first"; downloadknop | "Z Until then, test one joint from your own model first: every printer is different."; knop weg |
+| /avatar/vroid-figure/ r167 | "Print the Fit test strip (STL, 3 MB) first and pick the gap ..." met link | "Z Until then, test one joint from your own model first." |
+| /click-joints/de, es, fr, id, pt r161 | knop "Fit test strip (STL)" | niets (alleen de knop weg, geen nieuwe vertaling) |
+| /ja/avatar/ r207, r211 | fit-note "最初に Fit test strip をプリントしてください..." en downloadknop | niets |
+| /ko/avatar/, /zh-hans/avatar/, /zh-hant/avatar/ r94/95 en FAQ (ook JSON-LD) | zin met link "먼저 Fit test strip ... 추천합니다" / "建议先打印 Fit test strip..." / "建議先列印 ..."; in de FAQ de zin "print eerst de strip" | niets (alleen geschrapt, geen nieuwe vertaling) |
+
+Op vertaalde pagina's alleen geschrapt, niets nieuw vertaald, zodat er geen taalkeuring nodig is.
+
+Controle (GEZIEN, 16:35 NL): verse curl van alle 14 in een lege map, gelijk aan dortus-site HEAD b59b6dd, alle LF. `git -c core.autocrlf=false apply --check` ok, na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopieën (diff -r). Daarna 0 keer "fit-test-strip.stl" en 0 keer een Pro-code voor een foto. JSON-LD parst op alle 14. `apply --check` in dortus-site ok, niets toegepast. Na strip-tijdelijk passen de gepauzeerde de/es-patches nog (`--check` ok), en superhive-banner.patch en superhive-banner-beide.patch ook. click-joints-r139.patch staat al live (`-R --check` ok op de live pagina).
+
+Niet aangeraakt, wel nog een opdracht "print the fit test strip first" zonder link (lezer vindt dan op /click-joints/#fit-test de nieuwe zin): avatar/gids (mmd, vrchat-avatar-3d-print, vrchat-avatar-figure, vrm-to-stl, vroid-vrm-to-3d-print, vtuber), click-joints/gids (ai-3d-model-poseable, articulated-figure, ball-joint, hinge-joint, make-model-poseable, mixamo-character, print-in-place), click-joints/merch, click-joints/vroid, tt, ja/avatar/gids (2), ja/click-joints/merch, ja/click-joints/vroid, en "Fit test strip" als Pro-functie op /click-joints/ r136 en r230. Ook buiten bereik: yt/ en click-joints/press/ (ongecommitte wijzigingen van een ander), tools/joint r156.

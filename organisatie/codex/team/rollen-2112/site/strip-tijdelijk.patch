@@ -1,0 +1,277 @@
+--- a/avatar/index.html
++++ b/avatar/index.html
+@@ -160,10 +160,9 @@
+         </div>
+         <p class="honest">Made your own avatar? Offer your buyers a printable, poseable figure of it, as an extra. Only for avatars you made yourself or whose licence allows it.</p>
+         <p class="honest">Bought your avatar? Check that its terms allow a print for yourself.</p>
+-        <p class="fit-note">Print the Fit test strip first: every printer is different.</p>
++        <p class="fit-note">The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model first: every printer is different.</p>
+         <div class="btns" style="margin-top: 1.4rem">
+           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=avatar&amp;utm_campaign=onder" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="avatar" data-umami-event-plek="onder">Get Click Joints Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
+-          <a class="btn btn-line" href="/click-joints/fit-test-strip.stl" download>Download the fit test strip (STL, 3 MB) <span class="arrow" aria-hidden="true">&darr;</span></a>
+         </div>
+       </div>
+     </section>
+--- a/avatar/vroid-figure/index.html
++++ b/avatar/vroid-figure/index.html
+@@ -164,7 +164,7 @@
+           <ul class="plain">
+             <li><strong>Size:</strong> about 30 cm tall works best. Anime arms are thin and a hinge needs room.</li>
+             <li><strong>Colour:</strong> the parts are for printing in one colour. Eyes and face are textures in VRoid, so you paint them after printing.</li>
+-            <li><strong>Fit:</strong> every printer is different. Print the <a href="/click-joints/fit-test-strip.stl" download>Fit test strip</a> (STL, 3 MB) first and pick the gap that turns without wobble.</li>
++            <li><strong>Fit:</strong> every printer is different. The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model first.</li>
+             <li><strong>Rather a statue?</strong> Pro's Make figurine makes one solid figure in your pose, with a round base and a hole for a magnet.</li>
+           </ul>
+         </div>
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -263,13 +263,8 @@
+           <p class="small">No account. GPL, <a href="https://github.com/thijsduinhouwer2002-coder/click-joints">source on GitHub</a>. Happy with it? A rating on <a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Blender Extensions</a> helps.</p>
+         </div>
+         <div id="fit-test">
+-          <h3>Older fit test strip (free STL)</h3>
+-            <p><strong>Check rotation only.</strong> The socket opening on this strip is 85% of the ball diameter. The current default is 98%. This strip cannot tell you how easily a new joint will push in or how strong it will be. If a pair resists, do not force it. Test one joint from your own model before printing the whole figure.</p>
+-          <p>Five ball joints from 0.10 to 0.30 mm clearance (10 means 0.10 mm). Print flat end down without supports.</p>
+-          <div class="cta">
+-            <a class="btn" href="/click-joints/fit-test-strip.stl" download>Fit test strip (STL, 3 MB)</a>
+-          </div>
+-          <p>Printed it? Email a photo to <a href="mailto:thijs@dortus.com?subject=Fit%20test%20photo">thijs@dortus.com</a> (subject: Fit test photo) for a free Pro code. <a href="docs/#fittest">Details</a>.</p>
++          <h3>Fit test strip (free STL)</h3>
++          <p>The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model before printing the whole figure.</p>
+         </div>
+       </div>
+ 
+--- a/click-joints/de/index.html
++++ b/click-joints/de/index.html
+@@ -158,7 +158,6 @@
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-de" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-de" data-umami-event-plek="gratis">Gratis herunterladen (Zip)</a>
+         <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-de" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-de" data-umami-event-plek="gratis">Blender Extensions</a>
+-        <a class="btn" href="/click-joints/fit-test-strip.stl" download data-umami-event="fit-test" data-umami-event-pagina="click-joints-de" data-umami-event-plek="gratis">Fit test strip (STL)</a>
+       </div>
+     </section>
+ 
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -179,7 +179,7 @@
+             <li>
+               <h3>Export STL or 3MF and print</h3>
+               <p>Save your <code>.blend</code> file first. In step 3 of the panel, pick <a href="#format">STL or 3MF</a> and click <em>Export</em>: every part becomes its own file, in millimetres, in a folder <code>click_joints</code> next to your .blend. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</p>
+-              <p>Test one joint from your model to choose a <a href="#clearance">clearance</a>. The <a href="/click-joints/#fit-test">older strip</a> uses a narrower socket opening.</p>
++              <p>Test one joint from your model to choose a <a href="#clearance">clearance</a>. The free fit test strip is being updated to the current joint shape.</p>
+             </li>
+           </ol>
+ 
+@@ -343,7 +343,7 @@
+               <dt>Default</dt><dd>0.20 mm</dd>
+               <dt>Range</dt><dd>0.05 to 1.00 mm</dd>
+               <dt>What it does</dt><dd>The gap between ball and socket (or pin and hole, or between the two halves of a hinge). It is used for every joint you place after you change it, including hinges in Pro.</dd>
+-              <dt>When to change</dt><dd>Test with your printer and material. In Pro, the Fit test buttons offer clearances from 0.10 to 0.30 mm. The <a href="/click-joints/#fit-test">older free strip</a> uses a different socket opening.</dd>
++              <dt>When to change</dt><dd>Test with your printer and material. In Pro, the Fit test buttons offer clearances from 0.10 to 0.30 mm. The free fit test strip is being updated to the current joint shape.</dd>
+               <dt>Typical problem</dt><dd>Printed joint is stuck or fused: more clearance. Joint is loose and the figure will not hold a pose: less clearance.</dd>
+             </dl>
+           </div>
+@@ -541,12 +541,8 @@
+             Print all five and set <a href="#clearance">Clearance</a> to the number of the one that turns without wobble.</p>
+           </div>
+           <div class="opt" id="fittest-print">
+-            <h3>Older fit test strip (free STL)</h3>
+-            <p><strong>Check rotation only.</strong> The socket opening on this strip is 85% of the ball diameter. The current default is 98%. This strip cannot tell you how easily a new joint will push in or how strong it will be. If a pair resists, do not force it. Test one joint from your own model before printing the whole figure.</p>
+-            <p>No Pro yet? Download the <a href="/click-joints/fit-test-strip.stl" download>fit test strip</a> (STL, 3 MB): five ball joints, from 0.10 to 0.30 mm clearance, 140 &times; 52 &times; 45 mm, 10 parts, made with Click Joints Pro.
+-            The number on the flat end of both parts is the clearance in hundredths of a millimetre: 10 means 0.10 mm.
+-            Print flat end down without supports. Compare rotation only for pairs that fit together easily.
+-            Every printer is different. Printed it? Email a photo to <a href="mailto:thijs@dortus.com?subject=Fit%20test%20photo">thijs@dortus.com</a> (subject: Fit test photo) and get a free Pro code.</p>
++            <h3>Fit test strip (free STL)</h3>
++            <p>The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model before printing the whole figure.</p>
+           </div>
+ 
+           <h2 id="results" style="margin-top: 2.5rem">Test results: what Pro did on two characters <span class="pro-tag">PRO</span></h2>
+--- a/click-joints/es/index.html
++++ b/click-joints/es/index.html
+@@ -158,7 +158,6 @@
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-es" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-es" data-umami-event-plek="gratis">Descargar gratis (zip)</a>
+         <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-es" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-es" data-umami-event-plek="gratis">Blender Extensions</a>
+-        <a class="btn" href="/click-joints/fit-test-strip.stl" download data-umami-event="fit-test" data-umami-event-pagina="click-joints-es" data-umami-event-plek="gratis">Fit test strip (STL)</a>
+       </div>
+     </section>
+ 
+--- a/click-joints/fr/index.html
++++ b/click-joints/fr/index.html
+@@ -158,7 +158,6 @@
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-fr" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-fr" data-umami-event-plek="gratis">Télécharger gratuitement (zip)</a>
+         <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-fr" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-fr" data-umami-event-plek="gratis">Blender Extensions</a>
+-        <a class="btn" href="/click-joints/fit-test-strip.stl" download data-umami-event="fit-test" data-umami-event-pagina="click-joints-fr" data-umami-event-plek="gratis">Fit test strip (STL)</a>
+       </div>
+     </section>
+ 
+--- a/click-joints/id/index.html
++++ b/click-joints/id/index.html
+@@ -158,7 +158,6 @@
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-id" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-id" data-umami-event-plek="gratis">Unduh gratis (zip)</a>
+         <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-id" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-id" data-umami-event-plek="gratis">Blender Extensions</a>
+-        <a class="btn" href="/click-joints/fit-test-strip.stl" download data-umami-event="fit-test" data-umami-event-pagina="click-joints-id" data-umami-event-plek="gratis">Fit test strip (STL)</a>
+       </div>
+     </section>
+ 
+--- a/click-joints/prints/index.html
++++ b/click-joints/prints/index.html
+@@ -79,7 +79,7 @@
+         <div class="head">
+           <h2 id="gallery-title">The gallery is empty. Be the first.</h2>
+           <p class="lede">No one has sent a print yet, so there is nothing to show. We won&rsquo;t fill this page with renders or made-up photos. The first real print you send, with your OK, goes right here.</p>
+-          <p class="lede" style="margin-top: 0.8rem">Quickest way in: print the <a href="#rewards">fit test strip</a>. One photo of it gets you a free Pro code right away.</p>
++          <p class="lede" style="margin-top: 0.8rem">The free fit test strip is being updated to the current joint shape. The free Pro code for a photo of it is on hold until then.</p>
+         </div>
+         <div class="print-slots">
+           <div class="print-slot"><strong>Your print here</strong><p>with your name or handle</p></div>
+@@ -93,16 +93,12 @@
+       <div class="wrap">
+         <div class="head">
+           <p class="eyebrow" style="color: var(--violet-deep)">What you get</p>
+-          <h2 id="rewards-title">A photo now, a Studio licence every month.</h2>
++          <h2 id="rewards-title">A Studio licence every month.</h2>
+         </div>
+         <div class="rewards">
+           <div class="reward">
+-            <h3>Right away: a free Pro code</h3>
+-            <p>Print the <a href="/click-joints/fit-test-strip.stl" download data-umami-event="prints-fit-test">fit test strip</a> (STL, 3 MB, five ball joints from 0.10 to 0.30 mm clearance) and email a photo of it with the subject &ldquo;Fit test photo&rdquo;. You get a free Click Joints Pro code. <a href="/click-joints/#fit-test">How to print it</a>.</p>
+-          </div>
+-          <div class="reward">
+             <h3>Each month: a free Studio licence</h3>
+-            <p>Every photo you send, the fit test strip or a whole figure, is in that month&rsquo;s Print of the month. Thijs picks one, and its maker gets Click Joints Studio ($49) for free. <a href="#rules">The rules</a>.</p>
++            <p>Every photo you send, a single joint or a whole figure, is in that month&rsquo;s Print of the month. Thijs picks one, and its maker gets Click Joints Studio ($49) for free. <a href="#rules">The rules</a>.</p>
+           </div>
+         </div>
+       </div>
+@@ -139,7 +135,7 @@
+             <dt>Who can join</dt>
+             <dd>Anyone who printed something made with Click Joints: the free version or Pro. No purchase needed. You are 16 or older, or you have a parent&rsquo;s OK.</dd>
+             <dt>What counts</dt>
+-            <dd>A photo of a real print that you made yourself. Not a render, and not an AI image. A whole figure, the fit test strip or a single joint all count. Tip: keep faces, addresses and other personal details out of the photo.</dd>
++            <dd>A photo of a real print that you made yourself. Not a render, and not an AI image. A whole figure or a single joint both count. Tip: keep faces, addresses and other personal details out of the photo.</dd>
+             <dt>What you win</dt>
+             <dd>A free Click Joints Studio licence (worth $49), with the commercial licence to sell the figures, prints and STLs you make. Already have Pro Personal? You get a free upgrade to Studio. Already have Studio? We send you a code you can pass on to someone else.</dd>
+             <dt>How the winner is picked</dt>
+@@ -159,7 +155,7 @@
+       <div class="wrap">
+         <div class="head">
+           <h2 id="start-title">Nothing printed yet?</h2>
+-          <p class="lede">Start with one joint. The free Click Joints places a ball joint where you put the 3D cursor; print the fit test strip first to find the gap that fits your printer. <a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus&amp;utm_medium=prints-page&amp;utm_campaign=print-of-the-month" data-umami-event="prints-free">Get it on Blender Extensions</a>, or see how <a href="/click-joints/#pro">Click Joints Pro</a> turns your whole rigged character into a figure in one click. New to Blender? Start with the <a href="/click-joints/docs/#first-figure">beginner guide: your first figure in 4 steps</a>.</p>
++          <p class="lede">Start with one joint. The free Click Joints places a ball joint where you put the 3D cursor; print one joint first to find the gap that fits your printer. <a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus&amp;utm_medium=prints-page&amp;utm_campaign=print-of-the-month" data-umami-event="prints-free">Get it on Blender Extensions</a>, or see how <a href="/click-joints/#pro">Click Joints Pro</a> turns your whole rigged character into a figure in one click. New to Blender? Start with the <a href="/click-joints/docs/#first-figure">beginner guide: your first figure in 4 steps</a>.</p>
+         </div>
+       </div>
+     </section>
+--- a/click-joints/pt/index.html
++++ b/click-joints/pt/index.html
+@@ -158,7 +158,6 @@
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-pt" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-pt" data-umami-event-plek="gratis">Baixar grátis (zip)</a>
+         <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-pt" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-pt" data-umami-event-plek="gratis">Blender Extensions</a>
+-        <a class="btn" href="/click-joints/fit-test-strip.stl" download data-umami-event="fit-test" data-umami-event-pagina="click-joints-pt" data-umami-event-plek="gratis">Fit test strip (STL)</a>
+       </div>
+     </section>
+ 
+--- a/ja/avatar/index.html
++++ b/ja/avatar/index.html
+@@ -204,11 +204,9 @@
+         </div>
+         <p class="honest">ご自分で作ったアバター、またはライセンスで許可されているアバターにだけ使ってください。購入したアバターは、自分用にプリントしてよいか利用規約を確認してください。</p>
+         <p class="honest">アバター制作者の方へ：ご自分のアバターの購入者に、プリントできる可動フィギュアを特典として用意できます。</p>
+-        <p class="fit-note">最初に Fit test strip をプリントしてください。プリンターごとに合う隙間は違います。</p>
+         <div class="btns" style="margin-top: 1.4rem">
+           <a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja-avatar-onder&amp;utm_medium=avatar&amp;utm_campaign=onder" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="onder">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=onder" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="onder">Gumroadで購入 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+-          <a class="btn btn-line" href="/click-joints/fit-test-strip.stl" download>Fit test strip（STL、3 MB） <span class="arrow" aria-hidden="true">&darr;</span></a>
+         </div>
+       </div>
+     </section>
+--- a/ko/avatar/index.html
++++ b/ko/avatar/index.html
+@@ -44,7 +44,7 @@
+     "mainEntity": [
+       { "@type": "Question", "name": "블렌더를 처음 써도 괜찮나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 필요한 메뉴와 키는 이 페이지에 모두 적어 두었습니다. 애드온 화면은 영어입니다." } },
+       { "@type": "Question", "name": "무료 버전과 Pro는 무엇이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "무료 버전은 클릭 한 번에 구체관절이나 핀 관절을 하나씩 넣습니다. Pro(19달러 또는 BOOTH 3,000엔, 한 번 결제)는 Figure from rig로 스켈레톤을 읽어 전신 관절을 한 번에 넣고, 90°·115°·135° 중 하나에서 멈추는 힌지도 쓸 수 있습니다." } },
+-      { "@type": "Question", "name": "페이지의 이미지는 실제 출력물 사진인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 블렌더 렌더 이미지입니다. 프린터마다 결과가 다르니 먼저 Fit test strip을 출력해서 흔들림 없이 돌아가는 공차를 고르세요." } },
++      { "@type": "Question", "name": "페이지의 이미지는 실제 출력물 사진인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 블렌더 렌더 이미지입니다." } },
+       { "@type": "Question", "name": "출력한 피규어를 판매해도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "Pro는 개인용입니다. 판매하려면 Studio(49달러, 상업용, Gumroad)를 선택하세요. 캐릭터 자체의 권리는 별개입니다. 구매한 아바타는 이용 약관을 먼저 확인하세요." } }
+     ]
+   }
+@@ -92,7 +92,7 @@
+             <li><strong>높이를 약 30 cm로 키웁니다.</strong> 아마추어를 선택하고 S 키로 크기를 조절한 뒤, 메시를 선택하고 N 키를 눌러 Dimensions Z로 확인하세요. 애니풍 캐릭터는 팔이 가늘어서 너무 작으면 팔꿈치 관절이 들어가지 않고 건너뜁니다.</li>
+             <li><strong>N 키를 눌러 Click Joints 탭을 열고 Check mesh를 클릭합니다.</strong> 처음이라면 Edit &gt; Preferences &gt; Get Extensions에서 joints를 검색해 Install을 누릅니다. 닫힌 메시가 아니라고 나오면 Make watertight를 클릭하세요.</li>
+             <li><strong>관절을 넣습니다.</strong> 무료 버전: Shift + 우클릭으로 3D 커서를 관절 위치에 두고 Place joint를 클릭, 하나씩 넣습니다. Pro: Figure from rig를 클릭하면 스켈레톤을 읽어 어깨, 목, 고관절, 팔꿈치, 무릎에 관절을 한 번에 넣습니다. 목록에서 관절마다 몇 도까지 굽혀지는지, 건너뛴 관절은 그 이유를 볼 수 있습니다.</li>
+-            <li><strong>패널의 3단계에서 STL 또는 3MF를 고르고 Export를 클릭하면</strong> 파츠마다 파일이 하나씩 생깁니다. 내 프린터로 출력하세요. 먼저 <a href="/click-joints/fit-test-strip.stl">Fit test strip</a>(무료 STL)을 출력해서 맞는 공차를 고르는 것을 추천합니다.</li>
++            <li><strong>패널의 3단계에서 STL 또는 3MF를 고르고 Export를 클릭하면</strong> 파츠마다 파일이 하나씩 생깁니다. 내 프린터로 출력하세요.</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="블렌더 화면: 왼쪽에 VRoid 샘플 캐릭터, 오른쪽에 Click Joints 패널. Rig found: Armature, Figure from rig 등의 버튼이 보입니다." width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">블렌더의 실제 화면(Pro): 스켈레톤을 찾으면 Rig found가 표시되고, 그 아래에 Figure from rig가 있습니다. 애드온 화면은 영어입니다.</figcaption></figure>
+         </div>
+@@ -115,7 +115,7 @@
+           <h2 id="faq">자주 묻는 질문</h2>
+           <details><summary>블렌더를 처음 써도 괜찮나요?</summary><p>네. 필요한 메뉴와 키는 이 페이지에 모두 적어 두었습니다. 애드온 화면은 영어입니다.</p></details>
+           <details><summary>무료 버전과 Pro는 무엇이 다른가요?</summary><p>무료 버전은 클릭 한 번에 구체관절이나 핀 관절을 하나씩 넣습니다. Pro(19달러 또는 BOOTH 3,000엔, 한 번 결제)는 Figure from rig로 스켈레톤을 읽어 전신 관절을 한 번에 넣고, 90°·115°·135° 중 하나에서 멈추는 힌지도 쓸 수 있습니다.</p></details>
+-          <details><summary>페이지의 이미지는 실제 출력물 사진인가요?</summary><p>아니요. 블렌더 렌더 이미지입니다. 프린터마다 결과가 다르니 먼저 Fit test strip을 출력해서 흔들림 없이 돌아가는 공차를 고르세요.</p></details>
++          <details><summary>페이지의 이미지는 실제 출력물 사진인가요?</summary><p>아니요. 블렌더 렌더 이미지입니다.</p></details>
+           <details><summary>출력한 피규어를 판매해도 되나요?</summary><p>Pro는 개인용입니다. 판매하려면 Studio(49달러, 상업용, Gumroad)를 선택하세요. 캐릭터 자체의 권리는 별개입니다. 구매한 아바타는 이용 약관을 먼저 확인하세요.</p></details>
+           <details><summary>한국어로 문의할 수 있나요?</summary><p>네, 한국어로 보내셔도 됩니다. 답변은 영어로 드립니다: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>. 자세한 영어 설명서는 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>에 있습니다.</p></details>
+         </div>
+--- a/zh-hans/avatar/index.html
++++ b/zh-hans/avatar/index.html
+@@ -43,7 +43,7 @@
+     "mainEntity": [
+       { "@type": "Question", "name": "没用过 Blender 也可以吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。" } },
+       { "@type": "Question", "name": "免费版和 Pro 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。" } },
+-      { "@type": "Question", "name": "页面上的图片是真实打印的照片吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 里的渲染图。每台打印机都不一样，请先打印 Fit test strip，选出转动顺畅又不晃动的间隙。" } },
++      { "@type": "Question", "name": "页面上的图片是真实打印的照片吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 里的渲染图。" } },
+       { "@type": "Question", "name": "可以出售打印出来的手办吗？", "acceptedAnswer": { "@type": "Answer", "text": "Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。" } }
+     ]
+   }
+@@ -91,7 +91,7 @@
+             <li><strong>把高度缩放到约 30 cm。</strong>选中骨架按 S 键缩放，再选中网格按 N 键，看 Dimensions 的 Z 值。动漫角色手臂很细，太小的话肘部关节会被跳过。</li>
+             <li><strong>按 N 键，打开 Click Joints 面板，点 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜索 joints，点 Install），如果提示不是封闭网格，就点 Make watertight。</li>
+             <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放好肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度，以及跳过某个关节的原因。</li>
+-            <li><strong>在面板第 3 步选择 STL 或 3MF，点 Export</strong>，每个零件一个文件，用你自己的打印机打印。建议先打印 <a href="/click-joints/fit-test-strip.stl">Fit test strip</a>（免费 STL），选出合适的间隙。</li>
++            <li><strong>在面板第 3 步选择 STL 或 3MF，点 Export</strong>，每个零件一个文件，用你自己的打印机打印。</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截图：左边是 VRoid 示例角色，右边是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按钮。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的真实截图（Pro）：找到骨架后显示 Rig found，下面就是 Figure from rig。插件界面为英文。</figcaption></figure>
+         </div>
+@@ -113,7 +113,7 @@
+           <h2 id="faq">常见问题</h2>
+           <details><summary>没用过 Blender 也可以吗？</summary><p>可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。</p></details>
+           <details><summary>免费版和 Pro 有什么区别？</summary><p>免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。</p></details>
+-          <details><summary>页面上的图片是真实打印的照片吗？</summary><p>不是，是 Blender 里的渲染图。每台打印机都不一样，请先打印 Fit test strip，选出转动顺畅又不晃动的间隙。</p></details>
++          <details><summary>页面上的图片是真实打印的照片吗？</summary><p>不是，是 Blender 里的渲染图。</p></details>
+           <details><summary>可以出售打印出来的手办吗？</summary><p>Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。</p></details>
+           <details><summary>可以用中文联系吗？</summary><p>可以用中文写信，我们会用英文回复：<a href="mailto:thijs@dortus.com">thijs@dortus.com</a>。详细的英文使用说明在 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>。</p></details>
+         </div>
+--- a/zh-hant/avatar/index.html
++++ b/zh-hant/avatar/index.html
+@@ -43,7 +43,7 @@
+     "mainEntity": [
+       { "@type": "Question", "name": "沒用過 Blender 也可以嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。只需要幾個選單和按鍵，步驟都寫在這一頁。附加元件的介面是英文的。" } },
+       { "@type": "Question", "name": "免費版和 Pro 有什麼不同？", "acceptedAnswer": { "@type": "Answer", "text": "免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放好全身關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。" } },
+-      { "@type": "Question", "name": "頁面上的圖片是實際列印的照片嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 裡的算圖。每台印表機都不一樣，請先列印 Fit test strip，選出轉動順暢又不會晃動的間隙。" } },
++      { "@type": "Question", "name": "頁面上的圖片是實際列印的照片嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 裡的算圖。" } },
+       { "@type": "Question", "name": "可以販售印出來的公仔嗎？", "acceptedAnswer": { "@type": "Answer", "text": "Pro 僅限個人使用。若要販售，請選擇 Studio（49 美元，可商用，在 Gumroad 購買）。角色本身的權利另當別論，購買的模型請先確認其使用條款。" } }
+     ]
+   }
+@@ -91,7 +91,7 @@
+             <li><strong>把高度縮放到約 30 cm。</strong>選取骨架按 S 鍵縮放，再選取網格按 N 鍵，看 Dimensions 的 Z 值。動漫角色的手臂很細，太小的話手肘關節會被略過。</li>
+             <li><strong>按 N 鍵，開啟 Click Joints 面板，點 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜尋 joints，點 Install），如果顯示不是封閉網格，就點 Make watertight。</li>
+             <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放好肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度，以及略過某個關節的原因。</li>
+-            <li><strong>在面板第 3 步選擇 STL 或 3MF，點 Export</strong>，每個零件一個檔案，用你自己的印表機列印。建議先列印 <a href="/click-joints/fit-test-strip.stl">Fit test strip</a>（免費 STL），選出合適的間隙。</li>
++            <li><strong>在面板第 3 步選擇 STL 或 3MF，點 Export</strong>，每個零件一個檔案，用你自己的印表機列印。</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截圖：左邊是 VRoid 範例角色，右邊是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按鈕。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的實際截圖（Pro）：找到骨架後顯示 Rig found，下面就是 Figure from rig。附加元件的介面為英文。</figcaption></figure>
+         </div>
+@@ -113,7 +113,7 @@
+           <h2 id="faq">常見問題</h2>
+           <details><summary>沒用過 Blender 也可以嗎？</summary><p>可以。只需要幾個選單和按鍵，步驟都寫在這一頁。附加元件的介面是英文的。</p></details>
+           <details><summary>免費版和 Pro 有什麼不同？</summary><p>免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放好全身關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。</p></details>
+-          <details><summary>頁面上的圖片是實際列印的照片嗎？</summary><p>不是，是 Blender 裡的算圖。每台印表機都不一樣，請先列印 Fit test strip，選出轉動順暢又不會晃動的間隙。</p></details>
++          <details><summary>頁面上的圖片是實際列印的照片嗎？</summary><p>不是，是 Blender 裡的算圖。</p></details>
+           <details><summary>可以販售印出來的公仔嗎？</summary><p>Pro 僅限個人使用。若要販售，請選擇 Studio（49 美元，可商用，在 Gumroad 購買）。角色本身的權利另當別論，購買的模型請先確認其使用條款。</p></details>
+           <details><summary>可以用中文聯絡嗎？</summary><p>可以用中文寫信，我們會以英文回覆：<a href="mailto:thijs@dortus.com">thijs@dortus.com</a>。詳細的英文說明在 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>。</p></details>
+         </div>

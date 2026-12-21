@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T153645",
+   "namespace": "dortus",
+   "value": "Bij weghalen op vertaalde pagina's alleen schrappen, niets nieuw vertalen: dan geen taalkeuring nodig; meerdere pagina's in één patch door diff -u per bestand achter elkaar te zetten",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797867406333,
+   "updatedAt": 1797867406333
+  }
+ ]
+}
