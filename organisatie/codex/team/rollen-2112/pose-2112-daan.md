@@ -1,0 +1,62 @@
+# Keuring POSE-2112, bewegende cover Click Joints Pro, ma 21 dec 2026 23:05 NL, Daan (aparte keurder)
+Wat ik keurde: `organisatie/codex/winkelbeelden/pose-2112/` (Dortus-Pose.mov, Dortus-Pose.png, LEESMIJ.md), commit 0e01afeb8c
+Akkoord: nee
+
+Kort: de tekst en de opbouw zijn beter dan op onze live cover, de figuur zelf is minder. De film hoort op geen van beide winkels op plek 1. Laat de live cover staan tot de drie moet-punten klaar zijn.
+
+Vergeleken met: onze [live cover](https://public-files.gumroad.com/g8krspw3yh9xnjuh0hbkoj30tqks) en [Cleave](https://public-files.gumroad.com/pzicqk6vp8tfimzqkzg2ef72jemg), beide met curl opgehaald en bekeken op volle maat, 390 px en 320 px. Alle 68 frames bekeken in overzichten, zeven frames van begin, midden en eind uitvergroot.
+
+## Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| 1 | De film laat geen pose veranderen. De kop zegt "Pose your 3D prints.", maar armen en benen houden dezelfde stand. De figuur draait iets, valt uit elkaar en komt terug. | feit | hoog | frame 1, 25, 35 en 50 naast elkaar |
+| 2 | De still (frame 1) laat het verkoopargument niet zien. De kogels zitten verstopt; schouderkogel, nekkogel en heupkoppeling zie je pas rond frame 25 tot 50. | feit | hoog | frame 1 naast frame 35 |
+| 3 | De uit elkaar gehaalde stand staat ongeveer 0,2 seconde stil (frame 35 tot 39 van 68, bij 20 beelden per seconde). Te kort om de gewrichten te bekijken. | feit | hoog | beeldverschil per frame gemeten |
+| 4 | Gezicht zonder ogen. Op 1280 px een blinde etalagepop, op 390 en 320 px een leeg vlak. De live cover en Cleave hebben wel een gezicht dat je aankijkt. | feit | hoog | n.v.t. |
+| 5 | Haar en kraag: lichte trapjes langs haar en vingers, alleen bij vergroting te zien. De kraag gaat met het hoofd mee omhoog en heeft een rafelige rand; de strik blijft op de romp. | feit | hoog | frame 25 en 35 |
+| 6 | Mouwen zijn hoekige turquoise blokken en de onderarm hangt aan een dun puntje. In de rokzoom zitten happen bij beide benen, ook op frame 1. | feit | hoog | PNG op volle maat |
+| 7 | Rond frame 25 tot 50 lopen de twee oranje schenen in elkaar over. Dat is overlap in beeld; dat de delen echt door elkaar snijden zag ik niet. | feit / vermoeden | hoog / midden | render vanaf de zijkant |
+| 8 | Lus: het laatste en eerste frame sluiten netjes aan, geen sprong. | feit | hoog | frame 68 naast frame 1 |
+| 9 | Tekst op telefoonmaat is goed: kop, onderregel, "Blender add-on" en "Render" blijven leesbaar op 390 en 320 px. Rustiger en scherper dan de live cover. | feit | hoog | n.v.t. |
+| 10 | Vierkant uit het midden gaat mis: "e your / rints." en de arm rechts valt weg. De live cover en Cleave hebben hetzelfde probleem. Op Gumroad geen blokkade: Discover, profiel en bibliotheek gebruiken een los vierkant thumbnailbeeld, en dat hebben we al ingesteld. | feit | hoog | hulppagina, `thumbnail_url` in onze paginadata |
+
+## Techniek en winkels
+| # | Bevinding | Bron |
+|---|---|---|
+| 1 | 1280x720, H.264 High, yuv420p, 20 beelden per seconde, 3,4 s, 68 frames, geen geluid, 376.301 bytes. | GEZIEN, ffprobe |
+| 2 | Gumroad neemt PNG, JPEG, MOV en GIF als cover. De MOV mag dus, en de maat klopt met hun advies van 1280x720. | DERDEN, https://gumroad.com/help/article/60-adding-a-cover-image |
+| 3 | Gumroad raadt een video op plek 1 zelf af: "We recommend using an image as your first cover". De bolletjes die tonen dat er meer beelden zijn, verdwijnen zolang een video in beeld is. Wij hebben 7 covers. | DERDEN, zelfde pagina; aantal GEZIEN in de paginadata |
+| 4 | Een bezoeker ziet eerst een stilstaand beeld uit de video met een bedieningsbalk. De speler start niet vanzelf en heeft geen lus. Lukt het stilstaande beeld niet, dan is het vlak zwart. Veel bezoekers zien de beweging dus nooit. | DERDEN, broncode van Gumroad: https://github.com/antiwork/gumroad `app/javascript/utils/videoPlayer.ts`, `components/Product/Covers/Video.tsx`, `app/models/asset_preview.rb`. Niet op onze eigen pagina in een browser getest |
+| 5 | Superhive: de galerij neemt alleen beelden in 2:1, 1200 px of breder; video alleen via YouTube. De MOV kan er niet in. Snijd je de PNG naar 2:1, dan valt de sokkel onderaan weg en wordt "Render" bovenaan geraakt. | GEZIEN eerder door de hoofdchat, `commercie/plaatsrij/2026-12-12-droom-winkelgalerij.md` r25; de uitsnede zelf gemaakt en bekeken |
+
+## Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| 1 | Alle vijf teksten in beeld door `claimzinnen.json` en `claimscan.py`: 0 treffers. | feit | hoog | claimlijst A1 tot C5 |
+| 2 | Geen belofte over klikken, passen, vasthouden, elk gewricht of de hele figuur in één klik. "Add hinges and ball joints" noemt geen aantal. | feit | hoog | A1, A3, A5, C3 |
+| 3 | "Render" staat rechtsboven op elk frame, 36 px hoog, goed contrast (ongeveer 9,6 op 1), leesbaar op 320 px. In een vierkante uitsnede valt het weg. | feit | hoog | harde regel 5 |
+| 4 | De LEESMIJ zegt eerlijk dat kleur, afstand en sokkel illustratief zijn. Er staat niet in of de getoonde stand binnen de eindstops van de gewrichten valt. | feit / open vraag | midden | C5; de maker kan de hoeken naast de Pro-uitvoer leggen |
+| 5 | Blinde test GESLAAGD, twee keer plek 1. Hij woog alleen de PNG en er was maar één rechter: Mistral gaf een foutmelding. De film is dus nooit blind getest. | feit | hoog | uitslag 2026-12-21-2250 |
+
+## Deel C: is het goed genoeg?
+| Vraag | Cijfer | Waarom, en waarmee vergeleken |
+|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 6 | Letters en licht zijn netjes. Naast Cleave is het leeg: daar vult de figuur met vleugels ongeveer een derde van de breedte, met detail, een gezicht en een echte werkbank. Bij ons een smalle pop van ongeveer 17% van de breedte. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 7 | Ik snap sneller wat het doet dan bij de live cover. Ik wil de figuur alleen niet hebben, en dat gevoel geeft de live cover wel. |
+| Zou Thijs er trots op zijn? | 6 | Een pop zonder ogen met happen uit de rok, terwijl de live cover dezelfde soort figuur mooi in kleur toont. |
+
+Losse cijfers: tekst op telefoon 9, eerlijkheid 9, lus 8, figuur 5, beweging 6.
+
+**Beter dan de live cover als eerste beeld? Nee.** Hij legt beter uit, maar maakt minder hebberig en oogt minder af. Dit wijkt af van de blinde test; die telt als toegangseis, en het formulier vraagt daarnaast minstens een 8 op elke vraag.
+
+**Still of film op plek 1? Op beide winkels een still.** Gumroad: beeld op plek 1, beweging op plek 2. Superhive: alleen een still in 2:1.
+
+## Moet (blokkeert akkoord)
+1. **Geef de figuur haar gezicht en kleuren terug.** Render dezelfde tien onderdelen met de originele VRoid D-texturen (ogen, haar, trui, rok, kousen), zoals op de live cover. Houd de gewrichten zelf in oranje of turquoise zodat ze opvallen. Werk de happen in de rokzoom uit het zicht met een andere camerahoek of beenstand, zonder het model mooier te maken dan de Pro-uitvoer. Maak de figuur minstens een kwart van de beeldbreedte.
+2. **Maak een nieuwe still voor plek 1 waarop je de gewrichten ziet.** Neem de open stand (nu rond frame 35), met schouderkogel en knie zichtbaar en de schenen los van elkaar. Lever 1920x1080 voor Gumroad en een apart opgemaakte 2400x1200 voor Superhive, met "Render" en de sokkel volledig in beeld. Daarna een nieuwe blinde test, want het beeld is anders.
+3. **Zet de film niet op plek 1.** Lever hem met de nieuwe figuur als GIF voor plek 2 op Gumroad: die telt daar als beeld, dus speelt vanzelf en de bolletjes blijven. Houd de open stand minstens 1 seconde stil en laat daarna één arm of knie echt van stand veranderen, binnen de eindstops, zodat de kop klopt.
+
+## Kan (mag later)
+- Houd kop, onderregel en kleuren van de tekst: die zijn beter dan op de live cover.
+- Zet in de LEESMIJ welke hoeken de getoonde stand heeft.
+- Een los vierkant beeld maken als de Gumroad-thumbnail ook mee moet.
