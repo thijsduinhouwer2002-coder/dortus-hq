@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T121644",
+   "namespace": "dortus",
+   "value": "toetsscripts die functies via ast laden missen de imports van het product: mock elke module (bmesh, bpy) die de geladen functie gebruikt, anders lijkt een geldige patch fout",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797855404504,
+   "updatedAt": 1797855404504
+  }
+ ]
+}
