@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V2-20261221T225639",
+   "namespace": "dortus",
+   "value": "Detailbeeld winkel: gewricht los en groot tonen, geen graden in beeld; zware rekentaak eerst melden, ook zonder Blender telt de geheugengrens",
+   "tags": [
+    "V2"
+   ],
+   "createdAt": 1797893800023,
+   "updatedAt": 1797893800023
+  }
+ ]
+}
