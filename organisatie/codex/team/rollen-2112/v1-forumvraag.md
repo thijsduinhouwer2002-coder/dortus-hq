@@ -35,3 +35,10 @@ Geen antwoordconcept: de enige nieuwe passende vraag staat op een forum dat door
 
 ## Volgende stap
 Geen plaatsing. Volgende ronde: alleen Bambu MakerLab (`/c/163.json`) en Prusa, op berichten na 21 dec 21:25 NL. Blender Artists niet meer als antwoordbron.
+
+## Keuze uit N1 (`n1-vragen-2112.md`, 21 dec 21:13 NL), gemaakt 21 dec ±21:25 NL
+- **Beste kandidaat op een forum dat eigen werk toestaat:** N1 nummer 1, Bambu https://forum.bambulab.com/t/264124, bericht 6 (11 dec). Bambu heeft geen AI-regel; de richtlijnen verbieden alleen spam en "the appearance" ervan (`verkoop-2112/PRO-2112-H-keuring.md` r3a). De nummers 2 tot 5 vallen af: BlenderArtists verbiedt AI-tekst, en de rest is geen vraag over gewrichten.
+- **Tekst:** er is al een gekeurd concept, `verkoop-2112/forum-kopers.md`, blok "DEFINITIEF voor t/264124/6" (keuringen H, J en K; geen strip, geen link, geen Pro). Er komt geen nieuw concept, want dat zou dubbel werk zijn.
+- **Waarom ik niet plaats en ook niet opnieuw laat keuren:** in hetzelfde bestand staat het besluit "Besluit na Codex (21 dec)": "Draad 264124 is een functiewens aan Bambu, geen koopvraag: niet plaatsen." Dat besluit gaat voor. Alleen de hoofdchat of Codex kan het herzien.
+- **Controle 21 dec ±21:25 NL:** volgens N1 staat de draad nog open: laatste bericht 14 dec 15:55 UTC, 7 berichten (curl).
+- **Uitkomst:** sinds 14 dec staat er op leesbare fora geen nieuwe open vraag waar Click Joints eerlijk op antwoordt. De vijver zit achter een inlog (Reddit, reacties op MakerWorld en Printables); dat is een Chrome-ronde voor de hoofdchat (N1-voorstel).
