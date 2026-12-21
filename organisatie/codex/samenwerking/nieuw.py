@@ -71,6 +71,11 @@ def overdracht(log, rollen):
     """Toon ook open punten van vóór het controlepunt. Geen automatische keuring."""
     if not re.search(r"TIEN-2112 ontvangen door hoofdchat\b", log, re.I):
         yield "TIEN-2112 ontvangst hoofdchat onbevestigd. Controleer verbinding en origineel."
+        route = re.findall(r"\bR2112 (gereserveerd|bezorgd|vastgehouden|geblokkeerd)\b", log, re.I)
+        if route:
+            yield f"R2112 {route[-1]}. Geen herhaling. Controleer oorspronkelijke melding."
+        else:
+            yield "R2112 zonder bewijs. Alleen Claude halfuur controleert de lokale berichtfunctie volgens het dashboard."
     taken = {}
     codes = CODES
     for regel in rollen.splitlines():

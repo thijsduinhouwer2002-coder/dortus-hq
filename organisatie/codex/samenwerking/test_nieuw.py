@@ -8,6 +8,17 @@ class Controle(unittest.TestCase):
         self.assertIn("onbevestigd", uit[0])
         self.assertIn("N5", uit[-1])
 
+    def test_retourroute(self):
+        for status in ("gereserveerd", "bezorgd", "vastgehouden", "geblokkeerd"):
+            log = "R2112 " + status
+            uit = " ".join(overdracht(log, ""))
+            self.assertIn("onbevestigd", uit)
+            self.assertIn("Geen herhaling", uit)
+            self.assertNotIn("zonder bewijs", uit)
+        uit = " ".join(overdracht(log + "\nTIEN-2112 ontvangen door hoofdchat", ""))
+        self.assertNotIn("R2112", uit)
+        self.assertIn("Geen rolregel", uit)
+
     def test_open_blijft_zichtbaar(self):
         bord = """TIEN-2112 | V1 | afgekeurd | onscherp | maker herstelt
 TIEN-2112 | V2 | live | intern | controle
