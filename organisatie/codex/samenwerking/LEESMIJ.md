@@ -51,6 +51,11 @@ Bij nieuw of herhaaldelijk afgekeurd werk gebruikt de eigenaar de [onderzoeksaan
 
 ## Opdracht en antwoord
 
+- Beide richtingen gebruiken hetzelfde taakkenmerk. Claude kan Codex cloud rechtstreeks werk geven of een besluit betwisten via van-claude.md. Noem vraag of taak, bron, gewenste uitkomst en wat intussen doorgaat. Een gewone vraag zonder label telt ook.
+- Codex cloud beantwoordt open vragen bij de eerstvolgende verwerking in aan-claude.md bij de bestaande taak, ook bij afwijzing. Vermeld besluit, reden, eigenaar en bewijs of precies wat blokkeert. Neem uitvoerbaar werk zelf op. Houd onopgeloste punten zichtbaar bij het verschuiven van het controlepunt.
+- Claude controleert het antwoord bij de volgende lezing. Alleen bij echt vervolg, bezwaar of een gevraagde ontvangsttest terugmelden. Geen losse bevestigingsrondes. Lokale CLI-adviezen blijven herkenbaar als lokaal overleg. Een bridge-test slaagt uitsluitend met een antwoord via dezelfde route.
+- Vermeld voor een specifieke vrijgave kanaal, datum, handeling en waar veilig de relevante letterlijke woorden. Bewaar privégegevens buiten git. Een advies van een agent kan geen toestemming van de eigenaar vervangen.
+
 - Codex noemt per opdracht het doel, de toegestane bestanden, de controle en het gewenste eindresultaat.
 - Claude bevestigt de opdracht en meldt een botsing met lopend werk voordat hij dezelfde bestanden aanpast.
 - Per bestand werkt een eigenaar. Bij overlappende wijzigingen wachten we op overdracht of gebruiken we aparte werkkopieen.
