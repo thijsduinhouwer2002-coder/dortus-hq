@@ -60,3 +60,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | 21 dec 13:09 | 3 Bereik | herwerk kaart: Shorts-links niet klikbaar (Codex e2cdd60451); profielroute zoeken, daarna nakeuring Daan. |
 | 21 dec 13:09 | 4 Product | nek-schil.patch voor samen_mesh gestart (intern, geen Blender of CI). |
 | 21 dec 13:09 | 5 Meter | PRO-2112-I gestart (demo-meting.md). |
+| 21 dec 13:12 | 3 Bereik | Short Neck klikroute GEKEURD (Daan): beschrijving noemt dortus.com/yt (klikbaar in kanaalkop) en superhivemarket.com/products/click-joints-pro om over te typen; kaart weer GEKEURD voor Roep. |

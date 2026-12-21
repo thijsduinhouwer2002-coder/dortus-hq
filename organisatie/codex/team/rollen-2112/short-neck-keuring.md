@@ -82,3 +82,19 @@ Cijfers (beide versies): hook 8, eerlijkheid 9, verkoopkracht 8 (was 5: het slot
 **vroid-neck-pro-xmas.mp4 (met 30%): AKKOORD, met voorwaarde.** Alleen plaatsen tussen di 22 dec 00:00 en zo 27 dec 06:59 NL, en pas nadat curl op de Superhive-pagina op dat moment `"on_sale":true` toont (tijd uit `date`). Geen on_sale:true: de versie zonder korting plaatsen. Niet als ingeplande Short ná de actie laten verschijnen.
 
 Mag (later): figuur in het slot groter in beeld; PARTS in het slot weglaten. Vinkje Altered content blijft verplicht.
+
+## Keuring klikroute, ma 21 dec 2026, Daan
+Wat ik keurde: de gecorrigeerde beschrijving in `organisatie/codex/team/rollen-2112/short-neck.md` (blok "Klikroute") en `commercie/plaatsrij/2026-12-21-short-neck-pro.md`. Met curl, browser-UA.
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| K1 | Kanaalkop @Dortusapps: curl 200; de HTML bevat 2 keer `redirect?event=channel_header ... q=https%3A%2F%2Fdortus.com%2Fyt%2F`. De klikbare kanaallink naar dortus.com/yt bestaat. | feit | hoog |
+| K2 | dortus.com/yt: curl 200, eindigt op `https://dortus.com/yt/`, titel "Click Joints Pro for Blender: rig to printable figure", "$19 once, all Pro 1.x updates included", twee koopknoppen naar Gumroad Pro met `utm_source=youtube&utm_medium=short` (utm_content pagina en kassa). Gumroad-productpagina curl 200. | feit | hoog |
+| K3 | Beschrijving heeft geen klikclaim: geen "link below", "tap", "click the link", "in bio" (grep op de tekst). Alleen over te typen adressen: "dortus.com/yt" en "search \"Click Joints Pro\" on superhivemarket.com". Geen `<` of `>`, geen Gumroad-adres in de tekst. | feit | hoog |
+| K4 | De 30%-regel staat alleen in de xmas-variant en is gebonden aan `"on_sale":true` bij plaatsen (plaatsrij en short-neck.md zeggen het allebei, met controlecommando). Zonder actie valt de regel weg en blijft "More about Click Joints Pro: dortus.com/yt". | feit | hoog |
+| K5 | Wie tijdens de actie via dortus.com/yt koopt, betaalt $19 op Gumroad; de 30% geldt alleen op Superhive. De tekst zegt dat ook zo ("30% off on Superhive"), dus niet misleidend; wel een gemiste korting voor wie de kanaallink neemt. | feit | hoog |
+| K6 | Zoekroute op Superhive niet bevestigd: twee gegokte zoekadressen gaven 500. De productpagina zelf (`superhivemarket.com/products/click-joints-pro`) gaf eerder 200. | vermoeden | laag |
+
+**Akkoord: AKKOORD** voor de klikroute, beide versies. De xmas-versie blijft gebonden aan `"on_sale":true` bij plaatsen.
+
+Mag (later): in de 30%-regel het korte adres `superhivemarket.com/products/click-joints-pro` noemen in plaats van "search ..." (zeker vindbaar, K6). Op dortus.com/yt tijdens de actie een regel "30% off on Superhive until Dec 26" bij de knoppen, zodat kijkers via de kanaalkop de korting niet missen (K5).

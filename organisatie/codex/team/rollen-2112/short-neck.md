@@ -47,22 +47,29 @@ A ball on the neck, a socket under the head. Lift the head in Blender and you se
 
 The add-on reads the rig of your model and places the joints for you: ball joints at the neck and shoulders, hinges at the elbows and knees. Results differ per model; a joint that does not fit is skipped, and the list tells you why. Print the fit test strip first: every printer is different.
 
-Click Joints Pro is 30% off on Superhive until Dec 26.
-superhivemarket.com/products/click-joints-pro
+Click Joints Pro is 30% off on Superhive until Dec 26: superhivemarket.com/products/click-joints-pro
+More about Click Joints Pro: dortus.com/yt
 
 Model: early VRoid Studio alpha sample via OpenGameArt (CC0). Joints made with Click Joints Pro.
 
 #Blender #3DPrinting #VRoid #ActionFigure #STL
 ```
-Zonder actie (vóór 22 dec 00:00 NL of na 27 dec 06:59 NL): `vroid-neck-pro.mp4` plaatsen en de regel "Click Joints Pro is 30% off on Superhive until Dec 26." weglaten.
+Zonder actie (vóór 22 dec 00:00 NL of na 27 dec 06:59 NL): `vroid-neck-pro.mp4` plaatsen en de regel "Click Joints Pro is 30% off on Superhive until Dec 26: ..." weglaten; de regel "More about Click Joints Pro: dortus.com/yt" blijft.
 
 **xmas-versie alleen plaatsen als curl `"on_sale":true` toont.** Bron (Daan, keuring punt 4b; zelf nagekeken 21 dec ±13:00 NL): de productpagina `https://superhivemarket.com/products/click-joints-pro` bevat in de HTML het script `window.productData = {...,"price":1900,...,"on_sale":false}`. Gewone curl krijgt een Cloudflare-blokkade; met een browser-UA lukt het:
 `curl -s -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" https://superhivemarket.com/products/click-joints-pro | grep -o '"on_sale":[a-z]*'`
 Pas bij `"on_sale":true` (tijd met `date` noteren): `vroid-neck-pro-xmas.mp4` plus de 30%-regel in de beschrijving. Anders `vroid-neck-pro.mp4` zonder 30%-regel. Op 21 dec 12:50 NL stond er `"on_sale":false`, prijs 1900 (verwacht: actie start 22 dec 00:00 NL).
 
-Link (één, in een vastgezette reactie of als gerelateerde link; in de beschrijving van een Short is hij niet klikbaar, REGELS r95):
-`https://superhivemarket.com/products/click-joints-pro?utm_source=youtube&utm_medium=shorts&utm_campaign=superhive-xmas-30&utm_content=short-neck`
-(curl 200 met browser-UA, 21 dec 12:45 NL.) De Superhive-pagina zegt zelf ook "ball joints at the shoulders and neck" en "results differ per model", dus Short en pagina zeggen hetzelfde.
+**Klikroute (gecorrigeerd 21 dec na Codex, commit e2cdd60451).** YouTube maakt winkeladressen in de beschrijving en reacties van een Short niet klikbaar (support.google.com/youtube/answer/13748639), en een gerelateerde video is alleen eigen YouTube-inhoud (answer/14075157). Een utm-link naar Superhive heeft in deze Short dus geen klikbare plek. Vervallen: de oude aanwijzing "vastgezette reactie of gerelateerde link".
+
+Wat wel bestaat (GEZIEN, curl https://www.youtube.com/@Dortusapps, 21 dec ±13:30 NL): de kanaalkop van @Dortusapps heeft een klikbare link "dortus.com/yt" (YouTube-redirect `event=channel_header` naar `https://dortus.com/yt/`). dortus.com/yt (curl 200, titel "Click Joints Pro for Blender: rig to printable figure") heeft twee koopknoppen, allebei naar **Gumroad** Pro (`utm_source=youtube&utm_medium=short`, utm_content pagina en kassa), **niet naar Superhive** en zonder korting.
+
+Wat dat betekent voor de tekst:
+- Geen klikclaim in titel, beschrijving of beeld ("link below", "tap the link" en dergelijke: niet gebruiken). Dat staat er ook niet in.
+- De 30%-regel is alleen een feit over Superhive (na on_sale-controle), met een zichtbare zoekroute ("search Click Joints Pro on superhivemarket.com"). Wie via de kanaalkop klikt, komt op Gumroad tegen de volle prijs; dat is geen tegenstrijdigheid in de tekst, maar het meten via Superhive kan alleen als onbekende herkomst.
+- "dortus.com/yt" is het adres dat ook in de kanaalkop staat, zodat de kijker het kan overtypen of via het kanaalprofiel kan klikken.
+- Meten: bezoek via de kanaalkop komt op dortus.com/yt binnen (de Gumroad-knoppen daar dragen al utm_source=youtube, utm_medium=short). Die telling deelt de Short met de andere Shorts en de kanaallink (REGELS r89: "/yt telt ook bezoek uit de kanaallink"); per Short is de herkomst dus niet te scheiden. Superhive-verkopen uit deze Short zijn niet herleidbaar: onbekend, geen nul.
+- De utm-link `https://superhivemarket.com/products/click-joints-pro?utm_source=youtube&utm_medium=shorts&utm_campaign=superhive-xmas-30&utm_content=short-neck` (curl 200) blijft alleen bruikbaar op een plek waar links wel klikbaar zijn (TikTok-bio, lange video); niet in deze Short.
 
 ## Reserve: gratis-kit-variant (als de voorwaarde hierboven vervalt)
 
@@ -85,12 +92,12 @@ The joints in this kit were made with the Blender add-on Click Joints Pro. Model
 #Blender #3DPrinting #VRoid #poseable #STL
 ```
 
-Link reserve:
+Link reserve (alleen voor plekken waar links klikbaar zijn, niet voor deze Short):
 `https://dortus.com/avatar/free-kit/?utm_source=youtube&utm_medium=shorts&utm_campaign=superhive-xmas-30&utm_content=short-neck`
 (curl 200. Campagnenaam zoals de opdracht vraagt, zodat de Shorts uit de actieweek samen te tellen zijn; utm_content scheidt deze Short.)
 
 Let op voor Roep en de hoofdchat:
-- Een link in de beschrijving van een Short is niet klikbaar (marketing/REGELS.md r95: "met het over te typen" adres). Daarom staat het korte adres zonder utm in de tekst; de utm-link telt alleen waar hij echt klikbaar is (eerste reactie vastzetten, of als gerelateerde link). Bezoek via het overgetypte adres komt binnen als direct verkeer, niet als youtube.
+- Een link in de beschrijving of reacties van een Short is niet klikbaar (answer/13748639). Daarom staat het korte adres zonder utm in de tekst; bezoek via het overgetypte adres komt binnen als direct verkeer, niet als youtube.
 - Geen `<` of `>` in de tekst (REGELS r76): klopt.
 - Hashtags: 5, binnen de regel.
 - Vinkje Altered content aan (ElevenLabs-stem, REGELS r63).
