@@ -1,4 +1,4 @@
-STATUS: GEKEURD (keuring-2026-12-16-outreach-affiliate.md: Lotte eerst nee op 6 moet-punten, verwerkt; nakeuring akkoord ja). 16 mails: wo 16 dec 5, za 19 dec 3, zo 20 dec 2, wachtrij 6. Verstuurd: 7 (16 dec 00:39), 1 (00:59), 2 (01:21), 6 (16 dec 10:5x). Nog: 8 GESCHOVEN naar ma 21 dec 18:40 (dag 16 dec boven 20). Was: nog 6 en 8 op 16 dec (naar wachtrij als de dag met reviewmails boven 20 komt).
+STATUS: GEKEURD (keuring-2026-12-16-outreach-affiliate.md: Lotte eerst nee op 6 moet-punten, verwerkt; nakeuring akkoord ja). 16 mails: wo 16 dec 5, za 19 dec 3, zo 20 dec 2, wachtrij 6. Verstuurd: 7 (16 dec 00:39), 1 (00:59), 2 (01:21), 6 (16 dec 10:5x). 8 VERSTUURD 2026-12-21 20:03 NL (eerder geschoven, dag 16 dec boven 20). Was: nog 6 en 8 op 16 dec (naar wachtrij als de dag met reviewmails boven 20 komt).
 
 # Click Joints: outreach affiliate-ronde, vanaf wo 16 dec 2026 (16 makers met publiek: VTubers, indie-studio's, printmakers)
 
