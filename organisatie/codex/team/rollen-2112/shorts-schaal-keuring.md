@@ -204,3 +204,29 @@ Print one knee first: the thigh and the shin, at full size, with the same settin
 | Alinea over Pro | Goed, past bij claimlijst A1 en A2. |
 | Korting, link, model, tags, AI-vinkje | Goed, zelfde oordeel als bij Knie. Kijk op 24 dec voor 16:00 of de 30% in beide winkels nog zichtbaar is. |
 | Media | GEZIEN: `schaal-r3.mp4` op dortus.com geeft 200, video/mp4, 11.272.698 bytes, even groot als de gekeurde master. |
+
+## Nakeuring R4
+
+Di 22 dec 2026, 00:55 NL, dezelfde keurder. Gekeurd: alleen de opening van `arm-r4.mp4` (SHA256 `53664fe1...37f540d`, gelijk aan de opgave van Codex), de overgang en of de rest gelijk bleef.
+
+**Arm: akkoord nee, nog één moet-punt.** Ook als de blinde test van het eerste beeld slaagt: die ziet één stilstaand beeld, en het probleem zit in de beweging.
+
+| Wat | Uitkomst (GEZIEN) |
+|---|---|
+| Recht en op een voetstuk | Opgelost. Het figuur staat recht, het hoofd blijft vrij van de kop, de voeten en het voetstuk zijn helemaal in beeld. |
+| Tekst | Leesbaar. "Shoulder and elbow" staat nu links naast de benen, in de kleuren van de arm. |
+| Overgang op 3,0 s | Schoon. Zelfde soort harde wissel als in Knie en Schaal. |
+| Rest gelijk aan R3 | Ja. Alleen beeld 1 tot en met 90 verschilt; de 371 beelden daarna zijn gelijk (SSIM 1,0). De stem is gelijk (samenhang 1,0). |
+| **Beweegt de arm?** | **Nee.** De kop zegt "Print a moving arm." en de stem "Printing an arm that moves", maar 3 s lang draait alleen de camera. In R2 en R3 boog de elleboog hier wel. De gekleurde arm is ook klein, en wordt door het draaien nog korter in beeld. |
+
+| Opening | Leesbaar | Klopt het | Beeld hele film | Slot |
+|---|---|---|---|---|
+| 7 | 8 | 9 | 8 (was 7) | 8 |
+
+**Moet:** laat in dit rechte standpunt de onderarm buigen, vanaf ongeveer 0,3 s en binnen de 95 graden die de film al gebruikt. Laat de onderarm omhoog komen (bovenarm om zijn eigen as gedraaid), want naar voren buigen zie je van voren nauwelijks. Houd de camera stil op het standpunt van beeld 0; daar is de arm het langst. Voetstuk, kop en tekst blijven zo.
+**Mag:** het figuur iets naar rechts en iets groter, zodat de gekleurde arm meer ruimte krijgt.
+
+Daarna alleen deze 3 s nog bekijken. Verandert het eerste beeld niet, dan blijft de uitslag van de blinde test van R4 geldig.
+
+### Tekst Arm
+`short-arm-invulblad.md` is door mij geschreven en daarom door een aparte keurder nagekeken. **Tekst: akkoord ja, geen verplichte punten.** De drie verbeteringen die de keurder voorstelde zijn letterlijk overgenomen: "3D print" in de titel, "at full size and with the same settings as your final print" bij de testzin, en "tilt" in plaats van "swing" bij de schouder. De korting klopt op 26 dec om 16:00 NL; het blad heeft een vervangzin voor als die niet meer zichtbaar is of de Short later verschijnt.
