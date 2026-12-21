@@ -2,6 +2,7 @@
 import argparse
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -10,7 +11,7 @@ LOG = "organisatie/codex/van-claude.md"
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
+    return subprocess.check_output(["git", *args], cwd=ROOT, encoding="utf-8")
 
 
 def onderzoek(bord):
@@ -69,7 +70,13 @@ def werklijst(bord):
 
 def overdracht(log, rollen):
     """Toon ook open punten van vóór het controlepunt. Geen automatische keuring."""
-    if not re.search(r"TIEN-2112 ontvangen door hoofdchat\b", log, re.I):
+    ontvangst = re.search(
+        r"TIEN-2112 ontvangen door hoofdchat\b|Hoofdchat \(interactief, HP,[^\n]+"
+        r"geladen revisie [0-9a-f]{7,40}[^\n]*TIEN-2112 ontvangen[.]",
+        log, re.I)
+    if ontvangst:
+        yield "TIEN-2112 ontvangst hoofdchat gemeld. Controleer de starts afzonderlijk."
+    else:
         yield "TIEN-2112 ontvangst hoofdchat onbevestigd. Controleer verbinding en origineel."
         route = re.findall(r"\bR2112 (gereserveerd|bezorgd|vastgehouden|geblokkeerd)\b", log, re.I)
         if route:
@@ -113,6 +120,8 @@ def overdracht(log, rollen):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser()
     keuze = parser.add_mutually_exclusive_group()
     keuze.add_argument("--onderzoek", action="store_true", help="Controleer de onderzoeksstatus")

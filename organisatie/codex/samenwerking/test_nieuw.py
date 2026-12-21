@@ -8,6 +8,13 @@ class Controle(unittest.TestCase):
         self.assertIn("onbevestigd", uit[0])
         self.assertIn("N5", uit[-1])
 
+    def test_vrije_ontvangst(self):
+        regel = "Hoofdchat (interactief, HP, Chrome) geladen revisie 15b9936d09. TIEN-2112 ontvangen."
+        uit = list(overdracht(regel, ""))
+        self.assertIn("ontvangst hoofdchat gemeld", uit[0])
+        self.assertIn("Geen rolregel", uit[-1])
+        self.assertIn("onbevestigd", next(overdracht(regel.replace("Hoofdchat", "Halfuur"), "")))
+
     def test_retourroute(self):
         for status in ("gereserveerd", "bezorgd", "vastgehouden", "geblokkeerd"):
             log = "R2112 " + status
