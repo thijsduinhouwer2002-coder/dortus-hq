@@ -175,3 +175,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 21:21 NL N5: dortus.com-rijen 12, 13, 14, 15a/b/c, 17, 19 live (dortus-site 5599a87), curl oud 0, nieuw 1
 - 21 dec 21:22 NL hoofdchat: BA t/1637109/48 heeft GEEN bewerkknop (alleen 'delete this post', GEZIEN in Chrome; R2/R3 uit v1-ba-correctie.md). Niets gewijzigd. Verwijderen alleen na ja van Thijs.
 | N4 kerstposts (Claude-agent) | 21 dec 21:22 NL klaar: itch devlog 24 dec 16:00 en Superhive 25 dec 16:00 NL, X kan niet (niet in Metricool), Blender Artists valt af (AI-regel) | n4-kerstposts.md | nakeuring akkoord 8/8/8 | KLAAR, plaatsen hoofdchat |
+| V5 Kooproute (rol 6 Site), 20:26 NL: dortus.com 4 Pro-links zonder licentiekeuze gerepareerd (dortus-site 2222d22), press-kit open bij eigenaar; winkeltabel BOOTH en itch gekeurd (site/pro-ingangen-v5.md), plaatsen hoofdchat | hoofdchat | klaar om te plaatsen |

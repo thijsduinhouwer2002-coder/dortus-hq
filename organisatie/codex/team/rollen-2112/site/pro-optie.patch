@@ -1,0 +1,52 @@
+diff --git a/click-joints/merch/index.html b/click-joints/merch/index.html
+index e32da4c..103e380 100644
+--- a/click-joints/merch/index.html
++++ b/click-joints/merch/index.html
+@@ -205,7 +205,7 @@
+             <li>&ldquo;Gone Soon&rdquo; section: <a href="https://youtooz.com/">Youtooz</a>.</li>
+             <li>Kirisaki Modera, 1/12 finished action figure, &yen;22,000, limited, out of stock, kit being considered (2022): <a href="https://booth.pm/ja/items/3652766">BOOTH</a>.</li>
+             <li>Avatar terms that allow commercial use but forbid figures and goods from the 3D data: <a href="https://booth.pm/ja/items/4458508">example on BOOTH</a>.</li>
+-            <li>Studio and Pro licence: <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=licence">Click Joints Pro on Gumroad</a>.</li>
++            <li>Studio and Pro licence: <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=licence">Click Joints Pro on Gumroad</a>.</li>
+           </ul>
+         </div>
+       </div>
+diff --git a/ja/click-joints/merch/index.html b/ja/click-joints/merch/index.html
+index dda6de5..e5741bf 100644
+--- a/ja/click-joints/merch/index.html
++++ b/ja/click-joints/merch/index.html
+@@ -181,7 +181,7 @@
+             <li>「Gone Soon」のコーナー：<a href="https://youtooz.com/">Youtooz</a>。</li>
+             <li>桐咲もでら 1/12 完成品アクションフィギュア、22,000円、数量限定、在庫なし、キット形式は検討中（2022年）：<a href="https://booth.pm/ja/items/3652766">BOOTH</a>。</li>
+             <li>商用利用はOKでもフィギュア等グッズの製作を禁止するアバター規約：<a href="https://booth.pm/ja/items/4458508">BOOTHの例</a>。</li>
+-            <li>Studio と Pro のライセンス：<a href="https://booth.pm/ja/items/9296907?utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=licence&amp;utm_content=ja">BOOTHの Click Joints Pro</a>、<a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=licence&amp;utm_content=ja">Gumroad</a>。</li>
++            <li>Studio と Pro のライセンス：<a href="https://booth.pm/ja/items/9296907?utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=licence&amp;utm_content=ja">BOOTHの Click Joints Pro</a>、<a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=licence&amp;utm_content=ja">Gumroad</a>。</li>
+           </ul>
+         </div>
+       </div>
+diff --git a/tools/joint/index.html b/tools/joint/index.html
+index af36488..9b3e475 100644
+--- a/tools/joint/index.html
++++ b/tools/joint/index.html
+@@ -154,7 +154,7 @@
+           <p>The ball sticks out past the cut face, so the ball part cannot stand on that face. Print it on another flat side, or let your slicer add support under the ball. Every printer is different, so print one joint first and check the fit. Too tight? Make it again with a larger clearance.</p>
+           <h2>Want more control?</h2>
+           <p>Click Joints Pro for Blender places joints from your rig in one click, at the hips, knees, shoulders and elbows where they fit: hinges for knees and elbows, a fit check before you print, and a fit test strip for your printer. Results vary by model.</p>
+-          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=jointtool&amp;utm_medium=meer-controle&amp;utm_campaign=tools-joint" data-umami-event="koop-gumroad-click-joints-pro" data-umami-event-pagina="tools-joint" data-umami-event-plek="meer-controle">Click Joints Pro for Blender</a> &nbsp; <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-joint">Read more</a></p>
++          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=jointtool&amp;utm_medium=meer-controle&amp;utm_campaign=tools-joint" data-umami-event="koop-gumroad-click-joints-pro" data-umami-event-pagina="tools-joint" data-umami-event-plek="meer-controle">Click Joints Pro for Blender</a> &nbsp; <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-joint">Read more</a></p>
+         </div>
+       </div>
+     </section>
+diff --git a/tools/mirror/index.html b/tools/mirror/index.html
+index 08ca45c..1cb68ae 100644
+--- a/tools/mirror/index.html
++++ b/tools/mirror/index.html
+@@ -159,7 +159,7 @@
+           <p>A mirror flips every point to the other side of a plane. If only the points move, every triangle ends up facing inwards and your slicer sees the model as inside out. This tool also swaps the corner order of every triangle, so the outside stays the outside. Then it checks the result with Manifold, the same geometry engine our splitter uses, and tells you if it is watertight.</p>
+           <p><b>Mirrored copy</b> flips the model through its own middle, so it stays in the same spot. <b>Left and right</b> puts the model and its mirror image side by side with the gap you choose, in one STL. <b>Make a half whole</b> looks for the side where the model is cut flat, mirrors the half across that side and joins both into one closed model. That only works when the half really is cut flat; a half with a ragged or open cut needs closing first.</p>
+           <h2>Making figures and characters?</h2>
+-          <p>Left and right arms and legs are where mirrors help most. If you want those limbs to move, <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mirrortool&amp;utm_medium=uitleg&amp;utm_campaign=tools-mirror" data-umami-event="koop-gumroad-click-joints" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">Click Joints Pro</a>, our add-on for Blender, cuts a figure at the joints and builds ball and hinge joints into the parts. The free <a href="/tools/joint/" data-umami-event="naar-tools-joint" data-umami-event-pagina="tools-mirror">joint maker</a> makes single joints in your browser.</p>
++          <p>Left and right arms and legs are where mirrors help most. If you want those limbs to move, <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=mirrortool&amp;utm_medium=uitleg&amp;utm_campaign=tools-mirror" data-umami-event="koop-gumroad-click-joints" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">Click Joints Pro</a>, our add-on for Blender, cuts a figure at the joints and builds ball and hinge joints into the parts. The free <a href="/tools/joint/" data-umami-event="naar-tools-joint" data-umami-event-pagina="tools-mirror">joint maker</a> makes single joints in your browser.</p>
+           <p>Too big for your printer once it is whole? The <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">free splitter</a> cuts it into parts that fit.</p>
+           <h2 id="faq">Questions</h2>
+           <h3>How do I mirror an STL?</h3>
