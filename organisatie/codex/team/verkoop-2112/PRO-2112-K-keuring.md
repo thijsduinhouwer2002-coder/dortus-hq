@@ -40,3 +40,39 @@ Weglaten zolang de strip oud is. Een gratis download aanraden met de mededeling 
 
 ## Eindoordeel
 NIET AKKOORD.
+
+## Nakeuring, 21 dec 2026, zelfde keurder (Codex ef3784cbd8)
+
+### Item 1: organisatie/codex/samenwerking/groei/pasproef-waarschuwing.patch
+Getest op verse curl-kopieën van https://dortus.com/click-joints/ en /click-joints/docs/ (beide 200; de product-pagina bevat al de claims-hero-zin "Results vary by model"):
+
+| Toets | Oordeel | Bewijs |
+|---|---|---|
+| Patch past exact | JA | `patch -p1 --fuzz=0 --dry-run` en daarna echt: beide bestanden zonder fuzz of offset-fout. |
+| Terugdraaien bytegelijk | JA | `patch -R --fuzz=0`, daarna `cmp` met het origineel: beide gelijk. |
+| Links en ankers gelijk | JA | Lijst van alle `href` voor en na: gelijk op beide pagina's. `id="fit-test"` en `id="fittest-print"` blijven, `fit-test-strip.stl` 1 keer per pagina, voor en na. |
+| Voorbehoud vóór beide downloads | JA | Product-pagina: voorbehoud r267, knop r270. Docs: voorbehoud r545, downloadlink r546. |
+| 85% en 98% kloppen | JA | CHANGELOG 0.1.13 ("98% of the ball instead of 85%"), eigenschappen.py `opening` default 0.98; 0.1.14 verandert de opening niet. Meting STL 0,849 tot 0,850 (fit-test.md). |
+| Past bij mijn eerste keuring (mag 2) | JA | Strip heet nu "Older", zegt "Check rotation only", "If a pair resists, do not force it", en raadt aan eerst één gewricht van je eigen model te testen. |
+| Geen verboden woorden | NEE | Het voorbehoud staat twee keer (docs en product-pagina) met "how easily a new joint will **snap** in". Claimlijst C3 verbiedt "snap" overal, en de zin veronderstelt dat nieuwe gewrichten inklikken; dat is niet getest (harde regel 5). De changelog zelf zegt "push in". |
+
+Moet:
+1. Vervang op beide plekken "snap in" door "push in" ("...how easily a new joint will push in or how strong it will be.").
+
+Mag:
+1. Inspringing van het nieuwe `<p>` op de product-pagina is 12 spaties, de rest 10; alleen bron, niet zichtbaar.
+2. Beide pagina's houden "Printed it? Email a photo ... for a free Pro code" bij de oude strip; dat beloont het printen van een strip waarvan we zeggen dat hij afwijkt. Overweeg die beloning pas terug te zetten bij de nieuwe strip.
+3. De sleeplink op de product-pagina installeert 0.1.11 (rand 85%) tot de update; "the current default is 98%" klopt pas na bijwerken. Buiten deze patch.
+
+Oordeel item 1: NIET AKKOORD. Na moet 1 alleen dat woord nakeuren.
+
+### Item 2: slotalinea Bambu-antwoord, forum-kopers.md, blok DEFINITIEF
+Tekst: "How tight it holds depends on your printer and filament, so print one joint at your clearance first and adjust before you print the whole figure. Happy to look at a screenshot if a limb comes out too thin."
+
+| Toets | Oordeel | Bewijs |
+|---|---|---|
+| Strip weg | JA | Geen strip, geen download, geen link in het blok DEFINITIEF. |
+| Eerlijk | JA | Eerste helft is de toegestane zin van claimlijst C2. Geen "snap", "clicks", "holds a pose" of printclaim. Het advies (één gewricht proefprinten, dan bijstellen) belooft niets en past bij de docs ("stuck or fused: more clearance; loose: less clearance"). |
+| Begrijpelijk voor een maker | JA | Kort, gewone woorden, één handeling. |
+
+Oordeel item 2: AKKOORD.
