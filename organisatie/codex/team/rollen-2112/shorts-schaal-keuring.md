@@ -79,3 +79,54 @@ Weergaven uit de openbare RSS, 21 dec 23:35 NL, alles GEZIEN. De films zijn vers
 
 ## Nog open
 Blinde test van de drie openingen, de masters op 1080 x 1920, en één nakeuring van alleen de moet-punten.
+
+## Nakeuring R2
+
+Di 22 dec 2026, 00:15 NL, dezelfde keurder. Gekeurd: `knie-r2.mp4` (7a5c161a1f), `schaal-r2.mp4` en `arm-r2.mp4` (b13542e024). Zelfde werkwijze: 4 beelden per seconde in de eerste 3 s, daarna 1,5 per seconde, stem met faster-whisper.
+
+**Alle 9 moet-punten zijn opgelost. Toch staat akkoord nog op nee**, om twee redenen: de blinde test van de openingen is nog niet gedaan (skill keuren: zonder GESLAAGD geen akkoord) en het beeld na de opening is een 7, onder de lat van 8.
+
+| Plek | Film | Akkoord | Opening | Leesbaar | Klopt het | Beeld hele film | Slot | Moet-punten |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Knie | **nee** | 8 (was 7) | 8 | 9 | 7 (was 6) | 8 | 3 van 3 opgelost |
+| 2 | Schaal | **nee** | 8 (was 6) | 8 | 9 | 7 (was 6) | 8 | 3 van 3 opgelost |
+| 3 | Arm | **nee** | 7 (was 5) | 8 | 9 (was 7) | 7 (was 6) | 8 | 3 van 3 opgelost |
+
+### De moet-punten
+| Film | Punt | Uitkomst (GEZIEN) |
+|---|---|---|
+| Knie | Antwoord weg, "print" in de kop | Opgelost. "Print ten parts. Which two first?" staat er alleen, tot 2,8 s. |
+| Knie | Figuur te klein, hoofd achter de kop | Opgelost. Hele figuur op een voetstuk, ongeveer de helft van de beeldhoogte, hoofd blijft vrij. |
+| Knie | "Look inside the hinge." | Opgelost. Nu "See the hinge between them." |
+| Schaal | Nergens "print" | Opgelost. Kop "Print it half size. Same gap?", stem "Print this shoulder at half size." |
+| Schaal | Gevolg ontbreekt | Opgelost. "Can your printer keep that open?" staat onder 0.10 mm. |
+| Schaal | Beeld 0 niet te herkennen | Opgelost. Het hele figuur krimpt eerst, daarna de schouder. |
+| Arm | Geen vraag, geen "print" | Opgelost. "Print a moving arm. Ball or hinge?", ook in de stem. |
+| Arm | Twee bewegingen zien er gelijk uit | Opgelost. "Up and down" recht van voren, "Forward and back" van boven; het verschil is direct te zien. |
+| Arm | Schouderhoek opgeven | Opgelost op papier. Codex geeft 0 graden in de opening, hooguit 18 in de beweging en 12 in het slot, binnen de 20 van A1. De beelden van voren passen daarbij; zelf nameten kon niet zonder Blender. |
+
+### Iets nieuws stuk?
+Nee. De tellers "01" tot "03" zijn weg en de kleuren in Arm blijven nu gelijk. Tussenstanden in Schaal kloppen (95% is 0,19; 62% is 0,12). "3D render" en "Results vary by model." staan er nog. Geen nieuwe claims, geen stilstand van 0,8 s of langer, volume -17 tot -20 dB gemiddeld zonder oversturing. Knie is ongeveer 3 dB zachter dan de andere twee; geen bezwaar.
+
+### Wat het beeld nog op 7 houdt
+Dit stond in de eerste ronde wel in de tabel en bij Cleave, maar **niet als moet-punt. Dat is mijn omissie**, niet die van Codex. Na de opening zit het 3D-beeld nog in een smalle strook met een vervaagde rand. Het duidelijkst:
+- Knie, ongeveer 8,5 tot 10,5 s: de voet valt weg aan de onderkant, terwijl daaronder een derde van het scherm leeg is.
+- Schaal, stukken met schouder en doorsnede: hard afgesneden band.
+- Arm, vanaf beeld 0: hals en romp zijn afgesneden, daarom is de opening een 7.
+
+**Eén oplossing voor alle drie:** gebruik het volle beeldvlak van de opening van Knie ook in de andere stukken, met de tekst erbovenop. Is er maar tijd voor één ding, dan de voet in Knie.
+
+### Volle maat (1080 x 1920)
+**Niet gevonden, dus plaatsen kan nog niet.**
+- In de repo staan alleen keurversies: Knie 450 x 800 (30 fps), Schaal en Arm 540 x 960 (25 fps). Alleen de drie openingsbeelden (.jpg) zijn 1080 x 1920. GEZIEN met ffprobe.
+- Niet in de repo op main en niet bij de releases die ik nakeek (de laatste 15). In Downloads, Desktop en Video's op de pc staat bovenin de map niets nieuws.
+- `samenwerking/shorts.md` zegt alleen "Masters staan buiten git". Voor R1 noemde Codex `Click-Joints-Pro-Shorts.zip` in de Codex-chat; voor R2 staat er geen bestandsnaam of controlegetal.
+- Nodig van Codex: de drie R2-masters op een vindbare plek, met bestandsnaam en SHA256. Vergroot de keurversies niet.
+
+### Blinde test
+Klaar om te pushen: `organisatie/blindtest/sets/short-knie-r2-eerste.json`, `short-schaal-r2-eerste.json` en `short-arm-r2-eerste.json`. Zelfde drie concurrenten als `vroid-d3-short-eerste` (daar plek 1,0), zodat de uitslagen te vergelijken zijn. Alle beeldlinks gaven 200 (GEZIEN).
+
+### Wat er nu moet gebeuren
+1. Sets pushen en de uitslag lezen.
+2. Codex levert de masters, met de strook uit het beeld.
+3. Daarna is alleen een blik op de master nodig. Volgorde blijft Knie, Schaal, Arm. Zet bij Schaal in de beschrijving dat het figuur ongeveer 30 cm is en de halvering een berekening.
