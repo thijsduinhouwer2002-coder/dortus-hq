@@ -23,7 +23,10 @@ class Controle(unittest.TestCase):
             self.assertIn("Geen herhaling", uit)
             self.assertNotIn("zonder bewijs", uit)
         uit = " ".join(overdracht(log + "\nTIEN-2112 ontvangen door hoofdchat", ""))
-        self.assertNotIn("R2112", uit)
+        self.assertIn("Geen herhaling", uit)
+        self.assertIn("HP-retour", " ".join(overdracht("TIEN-2112 ontvangen door hoofdchat", "")))
+        start = "TIEN-2112 | N1 | gestart | proef | controle"
+        self.assertNotIn("R2112", " ".join(overdracht(log, start)))
         self.assertIn("Geen rolregel", uit)
 
     def test_open_blijft_zichtbaar(self):

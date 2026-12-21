@@ -78,11 +78,6 @@ def overdracht(log, rollen):
         yield "TIEN-2112 ontvangst hoofdchat gemeld. Controleer de starts afzonderlijk."
     else:
         yield "TIEN-2112 ontvangst hoofdchat onbevestigd. Controleer verbinding en origineel."
-        route = re.findall(r"\bR2112 (gereserveerd|bezorgd|vastgehouden|geblokkeerd)\b", log, re.I)
-        if route:
-            yield f"R2112 {route[-1]}. Geen herhaling. Controleer oorspronkelijke melding."
-        else:
-            yield "R2112 zonder bewijs. Alleen Claude halfuur controleert de lokale berichtfunctie volgens het dashboard."
     taken = {}
     codes = CODES
     for regel in rollen.splitlines():
@@ -94,6 +89,12 @@ def overdracht(log, rollen):
             continue
         _, code, fase, bewijs, actie = velden
         taken.setdefault(code, []).append((fase, bewijs, actie))
+    if not taken:
+        route = re.findall(r"\bR2112 (gereserveerd|bezorgd|vastgehouden|geblokkeerd)\b", log, re.I)
+        if route:
+            yield f"R2112 {route[-1]}. Geen herhaling. Controleer oorspronkelijke melding."
+        else:
+            yield "R2112 zonder bewijs. Alleen Claude halfuur controleert de voorwaarden onder HP-retour. Bij start of nieuwe blokkade geen bericht."
     ontbreekt = []
     for code in codes:
         regels = taken.get(code, [])
