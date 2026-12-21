@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kooproute-20261221T173636",
+   "namespace": "dortus",
+   "value": "Bij een plaatsblok altijd de live pagina met curl tellen tegen de gekeurde oud-zinnen: itch Pro had 3 keer 'list tells you', winkel-a2 dekte er 2",
+   "tags": [
+    "kooproute"
+   ],
+   "createdAt": 1797874596977,
+   "updatedAt": 1797874596977
+  }
+ ]
+}
