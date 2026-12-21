@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-concurrentie-20261221T202247",
+   "namespace": "dortus",
+   "value": "Metricool heeft geen X-account (alleen TikTok, YouTube); Blender Artists verbiedt AI-tekst; links naar Superhive zijn niet meetbaar per bron, laat ze via dortus.com lopen",
+   "tags": [
+    "concurrentie"
+   ],
+   "createdAt": 1797884568061,
+   "updatedAt": 1797884568061
+  }
+ ]
+}

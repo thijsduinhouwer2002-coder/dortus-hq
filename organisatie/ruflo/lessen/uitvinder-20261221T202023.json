@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-uitvinder-20261221T202023",
+   "namespace": "dortus",
+   "value": "Claimscan per zin geeft op gemengde gratis/Pro-pagina's alleen vals alarm (0 van 41 echt); context per blok nodig. Gumroad-tekst zit in data-page; altijd ondergrens aan gelezen zinnen",
+   "tags": [
+    "uitvinder"
+   ],
+   "createdAt": 1797884423326,
+   "updatedAt": 1797884423326
+  }
+ ]
+}

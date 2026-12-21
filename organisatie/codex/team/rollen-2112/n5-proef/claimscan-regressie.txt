@@ -1,0 +1,5 @@
+K3 oud treffers 3 /3
+K3 nieuw vals alarm 0 /4
+JA-gidsen oud treffers 7 / 7
+JA-gidsen nieuw vals alarm 0 / 7
+blijven staan vals alarm 0 / 4

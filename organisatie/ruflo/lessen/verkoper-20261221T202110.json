@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261221T202110",
+   "namespace": "dortus",
+   "value": "Correctie van eigen forumbericht op een AI-verbiedend forum: alleen weghalen en een enkel woord vervangen, geen nieuwe zinnen; bewerken kan op TL0 ontbreken",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1797884470907,
+   "updatedAt": 1797884470907
+  }
+ ]
+}

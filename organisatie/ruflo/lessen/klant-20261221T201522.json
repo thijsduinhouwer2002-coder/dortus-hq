@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-klant-20261221T201522",
+   "namespace": "dortus",
+   "value": "FAQ over breuk: scheid wat iemand zag van wat met een print bewezen is; 'we test' leest bij een sterktevraag als printtest, zeg 'we check in Blender'; bij een kogel die er niet in wil is Opening de knop, niet clearance",
+   "tags": [
+    "klant"
+   ],
+   "createdAt": 1797884123566,
+   "updatedAt": 1797884123566
+  }
+ ]
+}

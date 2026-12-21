@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-prototype-20261221T201846",
+   "namespace": "dortus",
+   "value": "Claimscan: scan ook het Gumroad-veld summary en niet alleen description_html; regex per claimregel vangt 17 van 19, de keurder vond de rest",
+   "tags": [
+    "prototype"
+   ],
+   "createdAt": 1797884327019,
+   "updatedAt": 1797884327019
+  }
+ ]
+}

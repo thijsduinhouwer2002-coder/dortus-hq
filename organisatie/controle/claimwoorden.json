@@ -1,0 +1,62 @@
+{
+  "_uitleg": "Vooraf vastgelegde woordenlijst voor claimscan.py (N3 oplossing A, TIEN-2112). Na de eerste live run alleen wijzigen met een regel in n3-claimscan-2112.md: wat, waarom, en dat het een bijstelling achteraf is. Patronen zijn Python-regex, hoofdletters tellen niet. Regels: een zin met een pro_woord telt tegen het Pro-pakket, anders tegen het pakket van de pagina. Een zin met het anker van een functie met los_bestand gaat over dat losse bestand, ook als er Pro in staat. Een zin met een geen_belofte-patroon is een melding, geen belofte, en blijft stil.",
+  "pro_woorden": ["\\bPro\\b", "\\bStudio\\b", "プロ版"],
+  "functies": {
+    "fit_test_strip": {
+      "knop": "Fit test strip",
+      "woorden": ["fit[ -]?test[ -]?strip", "フィットテスト", "テスト\\s*ストリップ"],
+      "anker": "#fit-test\\b",
+      "los_bestand": {
+        "pad": "commercie/blender-click-joints/testprint/fit-test-strip.stl",
+        "hangt_af_van": {"pad": "producten/blender-gewrichten/click_joints/eigenschappen.py", "zoek": "default=0.98"}
+      },
+      "geen_belofte": ["being updated", "is paused", "on pause", "更新中", "停止中"]
+    },
+    "figure_from_rig": {
+      "knop": "Figure from rig",
+      "woorden": ["figure from rig"],
+      "anker": "#from-rig\\b",
+      "geen_belofte": []
+    },
+    "load_sample_character": {
+      "knop": "Load sample character",
+      "woorden": ["load sample character"],
+      "geen_belofte": []
+    },
+    "make_watertight": {
+      "knop": "Make watertight",
+      "woorden": ["make watertight"],
+      "geen_belofte": []
+    }
+  },
+  "paginas": [
+    {"id": "itch-gratis", "url": "https://thijs-dortus.itch.io/click-joints", "product": "gratis"},
+    {"id": "itch-pro", "url": "https://thijs-dortus.itch.io/click-joints-pro", "product": "pro"},
+    {"id": "gumroad-gratis", "url": "https://duinhouwer8.gumroad.com/l/click-joints-free", "product": "gratis"},
+    {"id": "gumroad-pro", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro", "product": "pro"},
+    {"id": "booth-gratis", "url": "https://booth.pm/ja/items/9296940.json", "product": "gratis"},
+    {"id": "booth-pro", "url": "https://booth.pm/ja/items/9296907.json", "product": "pro"},
+    {"id": "superhive-pro", "url": "https://superhivemarket.com/products/click-joints-pro", "product": "pro"},
+    {"id": "blender-ext", "url": "https://extensions.blender.org/add-ons/click-joints/", "product": "gratis"},
+    {"id": "site-cj", "url": "https://dortus.com/click-joints/", "product": "gratis"},
+    {"id": "site-docs", "url": "https://dortus.com/click-joints/docs/", "product": "gratis"},
+    {"id": "site-vroid", "url": "https://dortus.com/click-joints/vroid/", "product": "gratis"},
+    {"id": "site-merch", "url": "https://dortus.com/click-joints/merch/", "product": "gratis"},
+    {"id": "site-avatar", "url": "https://dortus.com/avatar/", "product": "gratis"},
+    {"id": "site-free-kit", "url": "https://dortus.com/avatar/free-kit/", "product": "gratis"},
+    {"id": "site-de", "url": "https://dortus.com/click-joints/de/", "product": "gratis"},
+    {"id": "site-es", "url": "https://dortus.com/click-joints/es/", "product": "gratis"},
+    {"id": "site-fr", "url": "https://dortus.com/click-joints/fr/", "product": "gratis"},
+    {"id": "site-pt", "url": "https://dortus.com/click-joints/pt/", "product": "gratis"},
+    {"id": "site-id", "url": "https://dortus.com/click-joints/id/", "product": "gratis"},
+    {"id": "ja-merch", "url": "https://dortus.com/ja/click-joints/merch/", "product": "gratis"},
+    {"id": "ja-vroid", "url": "https://dortus.com/ja/click-joints/vroid/", "product": "gratis"},
+    {"id": "ja-avatar", "url": "https://dortus.com/ja/avatar/", "product": "gratis"},
+    {"id": "ja-free-kit", "url": "https://dortus.com/ja/avatar/free-kit/", "product": "gratis"},
+    {"id": "ja-gids-vroid", "url": "https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/", "product": "gratis"},
+    {"id": "ja-gids-pixiv", "url": "https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/", "product": "gratis"},
+    {"id": "zh-hans-avatar", "url": "https://dortus.com/zh-hans/avatar/", "product": "gratis"},
+    {"id": "zh-hant-avatar", "url": "https://dortus.com/zh-hant/avatar/", "product": "gratis"},
+    {"id": "ko-avatar", "url": "https://dortus.com/ko/avatar/", "product": "gratis"}
+  ]
+}
