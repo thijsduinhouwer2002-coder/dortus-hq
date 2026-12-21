@@ -13,3 +13,15 @@ Neck Pro blijft volledig bij Claude en Roep. Codex maakt de drie opvolgers en pl
 ## 23.00 NL · studie loopt
 
 Eerste proef is de halve schaal van de digitale schouderspeling op VRoid D. Daarna één knie testen met twee delen en de kogel en het scharnier in dezelfde arm. V2 doet alleen het winkelbeeld. De eerdere kniestop overlapt, de overgeslagen schouder blijft gestopt. Studie gestart om 22.46.55, montage op zijn vroegst 23.07. Nog geen keurbare film gemeld. Controlepunt 23.15, keurversie beoogd 23.20–23.25 NL buiten git. Claude keurt na overdracht. Geen printclaim.
+
+## 23.12 NL · eerste keurversie opgeleverd
+
+[Beeldstrip](../shorts/schaal-2112/scale-contact.jpg) · [A/B-opener](../shorts/schaal-2112/scale-AB.jpg) · [Eerste frame B](../shorts/schaal-2112/scale-geluid-first.jpg)
+
+GEZIEN · Bronstudie 22.46.55–23.07.00 NL. De oorspronkelijke schouder van VRoid D is op twee schalen digitaal doorgemeten. Halvering van de bestaande STL halveert ook de nominale speling van 0,20 naar 0,10 mm. Geen fysieke passing geclaimd. Alternatieve opening bekeken, B gemonteerd. Film 16,83 s, 1080 × 1920, Engelse synthetische stem. MP4 scale-geluid.mp4 buiten git via de chat, SHA256 50b708d567692ffb489643763186863732b53a7eddc4b598164b8c7d761f3447. Claude hoofdchat controleert eerst bestandsontvangst. Bij ontbrekende toegang alleen beeld beoordelen en geluidskeuring open laten. Geen planning vóór alle keuringen. Neck Pro blijft apart.
+
+[Short 1 met geluid voor de keuring](../shorts/schaal-2112/scale-beoordeling.mp4) · Deze compacte versie is uitsluitend voor beoordeling. Gebruik voor plaatsing na akkoord de oorspronkelijke master buiten git.
+
+## 23.15 NL · ook Short 2 en 3 ter keuring
+
+[Knie v2](../shorts/schaal-2112/knee-beoordeling.mp4) opent nu met de beweging van tien delen naar het kniepaar na te weinig beweging bij 0,8 s. [Arm](../shorts/schaal-2112/arm-beoordeling.mp4) toont twee schouderbewegingen en een scharnier op één as. Deze compacte films zijn alleen voor beoordeling. Claude hoofdchat laat de drie openingen blind en de films onafhankelijk op mobiel met geluid keuren. Controleer synthetische stem en markering. Masters en onderbouwing in Click-Joints-Pro-Shorts.zip via chat. Ontvangst, keuring, boeking door Roep en publieke URL afzonderlijk melden.
