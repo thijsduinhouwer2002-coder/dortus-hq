@@ -60,3 +60,54 @@ Losse cijfers: tekst op telefoon 9, eerlijkheid 9, lus 8, figuur 5, beweging 6.
 - Houd kop, onderregel en kleuren van de tekst: die zijn beter dan op de live cover.
 - Zet in de LEESMIJ welke hoeken de getoonde stand heeft.
 - Een los vierkant beeld maken als de Gumroad-thumbnail ook mee moet.
+
+## Nakeuring kleurversie
+Ma 21 dec 2026 23:20 NL, Daan. Wat ik keurde: `organisatie/codex/winkelbeelden/pose-2112-kleur/` (Gumroad.jpg 1920x1080, Superhive.jpg 2400x1200, LEESMIJ.md), commit 0fd7280078.
+
+| Formaat | Beter voor de verkoop dan wat nu live staat? | Akkoord nu |
+|---|---|---|
+| Gumroad | **ja** | **nee**, nog onder de lat van 8 en de blinde test is nog niet binnen |
+| Superhive | **ja** | **nee**, zelfde twee redenen |
+
+Geen moet-punten: niets waar een koper op afhaakt en niets oneerlijks. Het nee komt alleen uit twee vaste regels van het formulier: elk cijfer onder 8 is nee, en zonder GESLAAGD is het nee. Kan-punt 1 tot 3 hieronder brengen hem volgens mij naar 8.
+
+Vergeleken met: live Gumroad-cover (og:image vandaag met curl gezien), Cleave, en voor Superhive ons eigen bestand `2026-12-12-eerste-2x1-en-2400x1200.jpg`. Superhive gaf curl een 403, niet omzeild. Dat dit bestand daar het hoofdbeeld is, komt uit `commercie/geplaatst.md` r643 (12 dec). Bekeken op volle maat, 390 px, 320 px, vierkant en uitvergroot.
+
+### Waarom beter dan live
+- **Je ziet nu wat je koopt.** Oranje kogels bij de schouders en vorken bij de knieën vallen op 390 en 320 px meteen op. Op de live cover is het op die maat gewoon een poppetje op een bureau.
+- **De figuur trekt aandacht.** Ogen kijken je aan, een arm zwaait. Met armen vult ze ongeveer 40% van de breedte op Gumroad en 35% op Superhive (eerste versie 17%).
+- **De tekst is rustiger en scherper** dan de letters met dikke rand op de live cover.
+- **Wat live beter doet:** de droom. Een af figuur op een echt bureau maakt hebberig, en "No Blender experience needed" staat erop. Houd dat beeld daarom als tweede in de galerij.
+
+### Wat ik moest nakijken
+| # | Vraag | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|---|
+| 1 | Is het witte haar echt? | **Nee, fout in de overname.** In het bronmodel (`dortus-uitgaven/werk-droomvideo/avatar_d.glb`) is de haartextuur grijswit en hoort daar een donkerblauwe materiaalkleur overheen: baseColorFactor 0,098 / 0,141 / 0,220. Die stap is overgeslagen. De live cover heeft wel blauw haar. "Bronkleuren" in de LEESMIJ klopt dus niet voor het haar. | feit | hoog |
+| 2 | Ogen | Goed. Donker roodbruin, zoals in de textuur, en zichtbaar op 390 px. | feit | hoog |
+| 3 | Blauwe waas op de mouwen | Zit echt in de textuur van het model: de mouw is wit met blauw geschilderde schaduw. Geen fout, maar op volle maat oogt het als een vlek. Op de live cover zijn de mouwen in dat licht wit. | feit | hoog |
+| 4 | Rok | De happen in de zoom zijn er nog en vallen in de open stand meer op. Het is de echte uitvoer en staat ook op de live cover, dus eerlijk. | feit | hoog |
+| 5 | Gele vlakken op de bovenbenen | Bovenaan en bij de knie wijzen ze de verbinding aan. De lange strook langs de buitenkant is geen verbinding en leest als een verffout. | feit / oordeel | hoog / midden |
+| 6 | Gewrichten of kapot? | Gewrichten. Alles staat netjes uit elkaar op de goede plek, de kleur is steeds dezelfde en de onderregel noemt "hinges and ball joints". Alleen de bovenbenen met de rok kunnen heel even kapot lijken. | oordeel | midden |
+| 7 | Vierkante uitsnede | Zelfde beeld als eerst: de kop breekt af en een arm valt weg. Live en Cleave hebben dat ook. Gumroad gebruikt een los thumbnailbeeld, dus geen bezwaar. | feit | hoog |
+| 8 | Eerlijkheid | Zelfde teksten als de eerste versie (toen 0 treffers), "Render" leesbaar op 320 px, geen aantal en geen belofte over passen of klikken. | feit | hoog |
+
+### Cijfers
+| Vraag | Gumroad | Superhive | Waarom |
+|---|---|---|---|
+| Top uit, niveau van de beste in de winkel? | 7 | 7 | Van 6 naar 7. Letters en opbouw zijn er, maar Cleave is rijker en netter afgewerkt; bij ons storen bovenbenen, mouwen en rok op volle maat. |
+| Zelf kopen of bekijken? | 8 | 8 | Ik snap het in één blik en wil doorklikken. |
+| Zou Thijs er trots op zijn? | 7 | 7 | Op de telefoon ja. Op volle maat ziet Thijs de verkeerde haarkleur en de strook op het been. |
+
+Stand eerste moet-punten: 1 grotendeels klaar (gezicht en kleur terug, haar niet), 2 klaar op de blinde test na, 3 volgt met de GIF.
+
+### Moet
+Geen.
+
+### Kan (1 tot 3 in één nieuwe render, dan verwacht ik een 8)
+1. **Haarkleur:** vermenigvuldig de haartextuur met de materiaalkleur uit het model, voor de materialen HairBack_00_HAIR en Hair_00_HAIR_01. Donkerblauw haar valt weg tegen de paarse achtergrond, dus geef het een lichte rand van achteren of maak de achtergrond daar lichter. Zo is het ook dezelfde figuur als op onze andere beelden.
+2. **Bovenbenen:** kleur alleen de verbinding zelf oranje. De lange strook langs de buitenkant krijgt de huidkleur.
+3. **Mouwen:** meer licht van voren, zodat het wit overheerst en het blauw als schaduw leest.
+4. Naast de kin zit een lichtpaarse vlek bij de kraag, alleen op volle maat te zien.
+5. Superhive: "Blender add-on" zegt daar weinig, want alles is er voor Blender. "No Blender experience needed" verkoopt meer.
+
+Een nieuwe render is een nieuw beeld en vraagt een nieuwe blinde test. Wil de hoofdchat deze versie toch al plaatsen als de lopende test GESLAAGD geeft, dan is dat een vooruitgang ten opzichte van live, maar wel een afwijking van de lat van 8. Die keuze maak ik niet.
