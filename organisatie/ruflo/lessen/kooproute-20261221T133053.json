@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kooproute-20261221T133053",
+   "namespace": "dortus",
+   "value": "kortingsvariant: patch op live curl na de Superhive-only-patch, Gumroad-knoppen en sale-regel in één diff; Studio en '$19 once' bewust laten tot de korting GEZIEN is",
+   "tags": [
+    "kooproute"
+   ],
+   "createdAt": 1797859853831,
+   "updatedAt": 1797859853831
+  }
+ ]
+}
