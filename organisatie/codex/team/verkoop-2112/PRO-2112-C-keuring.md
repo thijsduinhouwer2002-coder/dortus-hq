@@ -59,3 +59,17 @@ Geen `<script>`, geen `<link>`, geen @import, geen externe CSS of fonts (system-
 - Pro-knop gevuld maken (hoofdkeuze voor deze doelgroep), en een klein beeld van het kitfiguur bovenaan.
 
 Eindoordeel: AKKOORD (intern voorbeeld; buiten gebruik pas na eigen utm en nakeuring).
+
+## Nakeuring PRO-2112-F (eigen utm_content per link), 21 dec 2026, zelfde keurder
+Wat ik keurde: werkkopie van `keuze.html` tegen commit 5e0bdcead8; tabel PRO-2112-F onderaan `keuze.md`.
+| Toets | Oordeel | Bewijs |
+|---|---|---|
+| Vijf links status 200 (curl -L) | JA | Blender Extensions, docs#place, Gumroad Personal, docs#from-rig, Gumroad Studio: alle 200 |
+| Bestemming en anker ongewijzigd | JA | zelfde host en pad per link; ankers #place en #from-rig staan achteraan en bestaan in de live docs |
+| Eigen utm_content per link | JA | keuze-free, keuze-place, keuze-personal, keuze-fromrig, keuze-studio; docs-links ook utm_source dortus-free-kit, medium free-kit, campaign gratis-kit-d |
+| Gumroad-optie nog juist | JA | option-id tegen props.product.options van de live pagina: 1mHrvgaPRTHFGYM4QWZSCA== = Personal, Lzd8uGgbNKd3Wcu8rV1RBQ== = Studio (commercial licence, up to 5 people) |
+| Tekst ongewijzigd | JA | md5 van het bestand met lege href's gelijk aan 5e0bdcead8; git diff: 5 regels, alleen href's |
+| check.py | JA | "Controle openbare repo: OK" |
+Opmerking (geen moet): de Free-link heeft alleen utm_source en utm_content, zonder medium en campaign; dat was al zo en is voor de telling per link genoeg. De mag-punten uit de eerste keuring staan nog open.
+
+Eindoordeel nakeuring: AKKOORD. De moet-voorwaarde voor gebruik buiten de repo is ingelost.

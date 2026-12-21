@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoop-f-20261221T111337",
+   "namespace": "dortus",
+   "value": "utm_content per knop toevoegen: oud en nieuw vergelijken met parse_qs zonder utm_content bewijst dat de rest exact gelijk bleef",
+   "tags": [
+    "verkoop-f"
+   ],
+   "createdAt": 1797851618112,
+   "updatedAt": 1797851618112
+  }
+ ]
+}

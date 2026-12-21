@@ -38,3 +38,16 @@ Let op meting: de Personal- en Studio-link hebben dezelfde utm als de free-kit-p
 Bewust weggelaten: aantal geplaatste gewrichten (geen "9 of 9" als belofte), "foutloos", "we printed it", "it clicks". Gratis wordt niet als "mag niet verkopen" neergezet: de docs zeggen bij gratis "GPL code; if you sell, we'd be glad if you chose Studio", daarom spreekt situatie 3 alleen over wat Studio geeft.
 
 `python3 organisatie/controle/check.py` op keuze.html: OK.
+
+## PRO-2112-F: eigen utm_content per link (21 dec)
+Voorwaarde uit PRO-2112-C-keuring.md verwerkt: iedere link in keuze.html heeft een eigen utm_content, zodat kliks via de keuzehulp los te tellen zijn van de free-kit-pagina. Bestemming, utm_source, utm_medium, utm_campaign en Gumroad-optie zijn per link ongewijzigd; alleen utm_content is toegevoegd of (Studio) vervangen. Tekst niet veranderd (diff zonder href: gelijk).
+
+| Link | Oud | Nieuw | curl -sI | Optie (live productdata, regel toets_licentiekeuze.py) |
+|---|---|---|---|---|
+| Free | extensions.blender.org/add-ons/click-joints/?utm_source=dortus-free-kit | idem plus &utm_content=keuze-free | 200 | n.v.t. |
+| Place (docs) | dortus.com/click-joints/docs/#place | dortus.com/click-joints/docs/?utm_source=dortus-free-kit&utm_medium=free-kit&utm_campaign=gratis-kit-d&utm_content=keuze-place#place | 200 | n.v.t. |
+| Personal | .../l/click-joints-pro?utm_source=dortus-free-kit&utm_medium=free-kit&utm_campaign=gratis-kit-d&option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D | idem plus &utm_content=keuze-personal | 200 | Personal |
+| Figure from rig (docs) | dortus.com/click-joints/docs/#from-rig | dortus.com/click-joints/docs/?utm_source=dortus-free-kit&utm_medium=free-kit&utm_campaign=gratis-kit-d&utm_content=keuze-fromrig#from-rig | 200 | n.v.t. |
+| Studio | .../l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&utm_source=dortus-free-kit&utm_medium=free-kit&utm_campaign=gratis-kit-d&utm_content=studio | idem met utm_content=keuze-studio | 200 | Studio (commercial licence, up to 5 people) |
+
+Controle: per link parse_qs van oud en nieuw vergeleken zonder utm_content: gelijk voor alle vijf. Optie-id opgezocht in props.product.options van de live Gumroad-pagina (curl). De twee docs-links hadden geen utm. Op aanwijzing van de hoofdchat (utm_content zonder utm_source valt in analytics onder direct) hebben ze nu dezelfde utm_source, utm_medium en utm_campaign als Personal en Studio, plus hun eigen utm_content; het anker staat achteraan. Nakeuring nodig voor gebruik buiten de repo.
