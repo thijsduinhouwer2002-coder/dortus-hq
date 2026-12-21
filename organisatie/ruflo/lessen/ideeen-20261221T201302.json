@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-ideeen-20261221T201302",
+   "namespace": "dortus",
+   "value": "Open forumvragen over figuurgewrichten staan vooral op Reddit, MakerWorld en Printables; die blokkeren curl. Bambu- en BlenderArtists-json leveren sinds 14 dec niets nieuws op; eerst v1-forumvraag.md lezen om dubbel werk te voorkomen",
+   "tags": [
+    "ideeen"
+   ],
+   "createdAt": 1797883983466,
+   "updatedAt": 1797883983466
+  }
+ ]
+}
