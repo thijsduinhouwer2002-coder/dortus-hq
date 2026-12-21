@@ -1,0 +1,29 @@
+--- a/ja/click-joints/merch/index.html
++++ b/ja/click-joints/merch/index.html
+@@ -101 +101 @@
+-              <p>自分のプリンターで、またはプリントサービスやプリンターを持つ友だちにデータを送ってプリント。先に <a href="/click-joints/#fit-test">fit test strip</a> をプリントすると、そのプリンターでガタつかずに回るクリアランスがわかります。</p>
++              <p>自分のプリンターで、またはプリントサービスやプリンターを持つ友だちにデータを送ってプリント。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。</p>
+@@ -173 +173 @@
+-          <details><summary>このページの画像は実際のプリントですか？</summary><p>いいえ。Blenderのレンダーです。プリンターごとに違うので、先に fit test strip をプリントして、ガタつかずに回る関節のクリアランスを使ってください。</p></details>
++          <details><summary>このページの画像は実際のプリントですか？</summary><p>いいえ。Blenderのレンダーです。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。</p></details>
+--- a/ja/avatar/gids/vroid-figure-3d-print/index.html
++++ b/ja/avatar/gids/vroid-figure-3d-print/index.html
+@@ -142 +142 @@
+-            <li><strong>隙間は0.20 mmから。</strong>最初に Fit test strip をプリントしてください。プリンターごとに合う隙間は違います。</li>
++            <li><strong>隙間は0.20 mmから。</strong>フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。プリンターごとに合う隙間は違います。</li>
+--- a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
++++ b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
+@@ -171 +171 @@
+-            <li><strong>プリントする。</strong>最初に Fit test strip をプリントして、ちょうどよいすき間を選んでください。プリンターごとに合うすき間は違います。</li>
++            <li><strong>プリントする。</strong>フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。プリンターごとに合うすき間は違います。</li>
+--- a/ja/click-joints/vroid/index.html
++++ b/ja/click-joints/vroid/index.html
+@@ -75 +75 @@
+-      { "@type": "Question", "name": "このページの画像は実際のプリントですか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。Blenderのレンダー画像です。プリンターごとに仕上がりが違うので、先に Fit test strip をプリントして、ガタつかずに回るクリアランスを選んでください。" } },
++      { "@type": "Question", "name": "このページの画像は実際のプリントですか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。Blenderのレンダー画像です。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。" } },
+@@ -155 +155 @@
+-              <p>プリンターはそれぞれ違います。最初に <a href="/click-joints/#fit-test">Fit test strip</a> をプリントして、ガタつかずに回る関節の<a href="/click-joints/docs/#clearance">クリアランス</a>を使ってください。</p>
++              <p>プリンターはそれぞれ違います。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。必要に応じて<a href="/click-joints/docs/#clearance">クリアランス</a>を調整してください。</p>
+@@ -182 +182 @@
+-          <details><summary>このページの画像は実際のプリントですか？</summary><p>いいえ。Blenderのレンダー画像です。プリンターごとに仕上がりが違うので、先に Fit test strip をプリントして、ガタつかずに回るクリアランスを選んでください。</p></details>
++          <details><summary>このページの画像は実際のプリントですか？</summary><p>いいえ。Blenderのレンダー画像です。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。</p></details>
