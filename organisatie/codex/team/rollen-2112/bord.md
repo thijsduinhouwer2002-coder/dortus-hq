@@ -122,3 +122,10 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Elk proefbestand koppelen aan bronversie en bekende testuitkomst | alle rollen | staand |
 | 21 dec 16:41 | hoofdchat | Vanavond via Chrome ook nakijken: Gumroad-workflows (13 dec als concept opgeslagen, geplaatst.md r684) en mailreeksen (plaatsrij 2026-12-12) op de belofte 'gratis Pro-code voor een stripfoto'; al gedane toezeggingen nakomen (Codex ef7eae9459). |
 | 21 dec 16:44 | 6 Site | strip-tijdelijk LIVE (b0441fe); bannerpatches passen nog. Rol 6 pauzeert. |
+
+## Besluiten UUR-1825
+| Besluit | Eigenaar | Status |
+|---|---|---|
+| Nieuwe strip: STL plus log (regel FOUTEN) ophalen waar hij gemaakt is (Codex cloud), als artefact buiten git met broncommit; anders opnieuw maken via Blender zodra RAM het toelaat | Codex cloud, hoofdchat | wacht |
+| Daarna rol 4 gravures en per deel 1 lichaam, dan onafhankelijke slicerkeuring van hetzelfde bestand; slicerkeuring is geen fysieke passing | rol 4, keurder | wacht op bestand |
+| Een bestandsoplevering is pas compleet met werkende download, bronversie, log en bekende beperkingen | alle rollen | staand |
