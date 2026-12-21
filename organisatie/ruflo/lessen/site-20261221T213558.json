@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T213558",
+   "namespace": "dortus",
+   "value": "Claimzinnen op dortus.com: zoek ook in meta, og en JSON-LD en in elke taal (KO 전신, ZH 全身), en in koppen van films en GIF's; kop vervangen in mp4 of GIF kan met een ffmpeg-overlay (kop_media.py), frametijden en geluid blijven gelijk",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797888958842,
+   "updatedAt": 1797888958842
+  }
+ ]
+}

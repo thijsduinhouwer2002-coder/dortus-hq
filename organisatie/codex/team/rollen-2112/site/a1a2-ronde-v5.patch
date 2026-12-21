@@ -1,0 +1,264 @@
+diff --git a/avatar/gids/mmd-model-3d-print/index.html b/avatar/gids/mmd-model-3d-print/index.html
+index 2c1dca5..17060d9 100644
+--- a/avatar/gids/mmd-model-3d-print/index.html
++++ b/avatar/gids/mmd-model-3d-print/index.html
+@@ -122,7 +122,7 @@
+           <h3 id="poseable">Step 5b: print it as a poseable figure</h3>
+           <p>Your MMD model already has a rig: every elbow, knee, shoulder and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+           <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
+-          <p><strong>Will it read MMD bones?</strong> Figure from rig reads MMD bone names in Japanese and English. We tested it on a VRoid sample avatar and on our test figures, not yet on an MMD model. If a bone is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand.</p>
++          <p><strong>Will it read MMD bones?</strong> Figure from rig reads MMD bone names in Japanese and English. We tested it on a VRoid sample avatar and on our test figures, not yet on an MMD model. If a bone is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+diff --git a/avatar/gids/vrchat-avatar-3d-print/index.html b/avatar/gids/vrchat-avatar-3d-print/index.html
+index 00883ef..cb693a7 100644
+--- a/avatar/gids/vrchat-avatar-3d-print/index.html
++++ b/avatar/gids/vrchat-avatar-3d-print/index.html
+@@ -118,7 +118,7 @@
+           <h3 id="poseable">Step 4b: print it as a poseable figure</h3>
+           <p>Your avatar already has a rig: almost every VRChat avatar has a humanoid skeleton, so every elbow, knee, shoulder and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+           <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
+-          <p><strong>Will it read your avatar's bones?</strong> Pro recognises common bone names: VRoid, MMD names in Japanese and English, plain names like Knee.L, Mixamo, Rigify, Unreal, Character Creator, Auto-Rig Pro, 3ds Max Biped and Daz. We tested it on a VRoid sample avatar. VRChat avatars: we tested the bone names from CATS and Unity humanoid on our own test figure, not yet on an avatar bought from BOOTH. If a bone name is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand.</p>
++          <p><strong>Will it read your avatar's bones?</strong> Pro recognises common bone names: VRoid, MMD names in Japanese and English, plain names like Knee.L, Mixamo, Rigify, Unreal, Character Creator, Auto-Rig Pro, 3ds Max Biped and Daz. We tested it on a VRoid sample avatar. VRChat avatars: we tested the bone names from CATS and Unity humanoid on our own test figure, not yet on an avatar bought from BOOTH. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+diff --git a/avatar/gids/vrm-to-stl/index.html b/avatar/gids/vrm-to-stl/index.html
+index 6ad2c00..06f2c09 100644
+--- a/avatar/gids/vrm-to-stl/index.html
++++ b/avatar/gids/vrm-to-stl/index.html
+@@ -125,7 +125,7 @@
+           <h3 id="poseable">Or: convert it to a poseable figure</h3>
+           <p>A single .stl gives you a statue in one pose. Your .vrm already has a full humanoid skeleton, so it can also become a figure with working joints. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+           <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
+-          <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand.</p>
++          <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+diff --git a/avatar/gids/vtuber-model-3d-print/index.html b/avatar/gids/vtuber-model-3d-print/index.html
+index b1164d2..8e0e4e5 100644
+--- a/avatar/gids/vtuber-model-3d-print/index.html
++++ b/avatar/gids/vtuber-model-3d-print/index.html
+@@ -123,7 +123,7 @@
+           <h3 id="poseable">Step 4b: print it as a poseable figure</h3>
+           <p>A figure that moves fits a VTuber better: wave, sit on the edge of your monitor, strike the pose from your last clip. Your model already has the skeleton for this, because tracking needs it: every elbow, knee, shoulder, hip and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+           <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
+-          <p><strong>Will it read your model's bones?</strong> Pro recognises common bone names: VRoid, MMD names in Japanese and English, plain names like Knee.L, Mixamo, Rigify, Unreal, Character Creator, Auto-Rig Pro, 3ds Max Biped and Daz. We tested it on a VRoid sample avatar, not on a commissioned VTuber model. If a bone name is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand.</p>
++          <p><strong>Will it read your model's bones?</strong> Pro recognises common bone names: VRoid, MMD names in Japanese and English, plain names like Knee.L, Mixamo, Rigify, Unreal, Character Creator, Auto-Rig Pro, 3ds Max Biped and Daz. We tested it on a VRoid sample avatar, not on a commissioned VTuber model. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+diff --git a/click-joints/creators/index.html b/click-joints/creators/index.html
+index 81376bc..bcd8da1 100644
+--- a/click-joints/creators/index.html
++++ b/click-joints/creators/index.html
+@@ -167,7 +167,7 @@ I get a share if you buy through this link: [YOUR LINK]</p>
+         </div>
+         <div class="post" lang="ja">
+           <h3>長め（動画の概要欄に）</h3>
+-          <p class="txt" id="ja-3">【PR】自分のキャラクターを、ポーズを変えられるフィギュアに。Click Joints Proは、VRoid・Mixamo・Rigifyのリグを読み取り、ワンクリックで全身を3Dプリント用のパーツにします。関節ごとの可動域も角度で確認できます。個人用Pro Personalは$19、商用ライセンス付きのStudioは$49。まずは無料版で試すこともできます。
++          <p class="txt" id="ja-3">【PR】自分のキャラクターを、ポーズを変えられるフィギュアに。Click Joints Proは、VRoid・Mixamo・Rigifyのリグを読み取り、ワンクリックで関節を入れて3Dプリント用のパーツに分けます。結果はモデルによって違います。関節ごとの可動域も角度で確認できます。個人用Pro Personalは$19、商用ライセンス付きのStudioは$49。まずは無料版で試すこともできます。
+ ※このリンクから購入されると、私に紹介料が入ります（アフィリエイトリンク）：[あなたのリンク]</p>
+           <button type="button" data-copy="ja-3" hidden>コピー</button>
+         </div>
+diff --git a/click-joints/gids/ai-3d-model-poseable/index.html b/click-joints/gids/ai-3d-model-poseable/index.html
+index cd194ce..61a0b44 100644
+--- a/click-joints/gids/ai-3d-model-poseable/index.html
++++ b/click-joints/gids/ai-3d-model-poseable/index.html
+@@ -83,7 +83,7 @@
+         <div class="prose">
+ 
+           <h3 id="why">Why a generated model prints as a statue</h3>
+-          <p>A figure that poses needs a cut at every joint and a hinge or a ball and socket in each cut, with the right gap for your printer. For a full figure that is nine joints. By hand that is an evening of modelling per character, and you only find out after the print that a knee bends the wrong way. With a rig, a tool can read where those nine joints are and place them for you.</p>
++          <p>A figure that poses needs a cut at every joint and a hinge or a ball and socket in each cut, with the right gap for your printer. For a full figure that is nine joints. By hand that is an evening of modelling per character, and you only find out after the print that a knee bends the wrong way. With a rig, a tool can read where the joints belong and try to place them for you. Results vary by model.</p>
+ 
+           <h3 id="rig">1. Export your character with a rig</h3>
+           <ul>
+@@ -135,7 +135,7 @@
+         <div class="prose">
+           <h3 id="tested">What we tested, and what not yet</h3>
+           <ul>
+-            <li><strong>Not yet tested:</strong> we have not put a model made in Meshy or Tripo through Click Joints Pro ourselves. We have also not tested Meshy&rsquo;s own default skeleton. If Pro does not recognise a bone name, that joint is skipped and the list says so.</li>
++            <li><strong>Not yet tested:</strong> we have not put a model made in Meshy or Tripo through Click Joints Pro ourselves. We have also not tested Meshy&rsquo;s own default skeleton. If Pro does not recognise a bone name, it may skip that joint without a warning, so check every joint before you print.</li>
+             <li><strong>Tested:</strong> the VRoid sample avatar above got 9 of 9 joints. A test figure with a Mixamo rig got 7: both hips were skipped as too close to another joint. One real Mixamo character from a customer got only its elbows. See <a href="/click-joints/#results">all results</a>.</li>
+             <li><strong>What tends to go wrong:</strong> arms that touch the body, legs joined by a coat or a skirt, and very thin wrists. Then there is no room for a joint, and Pro skips it.</li>
+           </ul>
+diff --git a/click-joints/gids/index.html b/click-joints/gids/index.html
+index 052cf43..3c4ddf0 100644
+--- a/click-joints/gids/index.html
++++ b/click-joints/gids/index.html
+@@ -56,7 +56,7 @@
+         <div class="prose">
+           <ul style="list-style: none; padding-left: 0">
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/vroid/"><strong>No 3D model yet? Start in VRoid Studio</strong></a><br />Make your character in the free VRoid Studio, export VRM, add joints in Blender and print it on your own printer.</li>
+-            <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/articulated-figure-3d-print-blender/"><strong>Articulated figure in Blender: every joint from your rig</strong></a><br />You have a rigged character, for example from VRoid. Hinges at elbows and knees, ball joints at shoulders and neck, and at the hips a ball joint or a hinge.</li>
++            <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/articulated-figure-3d-print-blender/"><strong>Articulated figure in Blender: joints from your rig</strong></a><br />You have a rigged character, for example from VRoid. Hinges at elbows and knees, ball joints at shoulders and neck, and at the hips a ball joint or a hinge.</li>
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/mixamo-character-3d-print/"><strong>Mixamo character to poseable action figure</strong></a><br />Your Mixamo character already has a skeleton. Scale it to 30 cm, place the joints from the rig, export STL.</li>
+             <li style="margin: 0 0 1.1rem"><a href="/avatar/gids/vroid-vrm-to-3d-print/"><strong>Your VRoid or VRM avatar as a 3D print</strong></a><br />From VRoid Studio or VRChat (.vrm) to a print with Blender: export, import, scale to mm, fix thin hair and clothes. Statue or poseable.</li>
+             <li style="margin: 0 0 1.1rem"><a href="/avatar/gids/vrchat-avatar-figure/"><strong>Your VRChat avatar as a poseable figure</strong></a><br />Which way works depends on where your avatar comes from (VRoid or BOOTH) and whether you use Blender.</li>
+@@ -70,7 +70,7 @@
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/hinge-joint-3d-print-blender/"><strong>Make a hinge with an end stop</strong></a><br />For knees and elbows that bend one way and stop, checked in Blender before you print.</li>
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/print-in-place-joints/"><strong>Print-in-place joints, or separate parts?</strong></a><br />When a joint can come off the printer already together, and when separate parts hold a pose better.</li>
+           </ul>
+-          <p>Click Joints is free: it places one joint at a time where you put the 3D cursor. <a href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-gids" data-umami-event-plek="gids-tekst" data-umami-event-versie="0.1.14">Download the free zip</a>, also on <a href="https://extensions.blender.org/add-ons/click-joints/">Blender Extensions</a>. Click Joints Pro does your whole rigged character in one click: <a href="/click-joints/#pro">see Pro</a>.</p>
++          <p>Click Joints is free: it places one joint at a time where you put the 3D cursor. <a href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-gids" data-umami-event-plek="gids-tekst" data-umami-event-versie="0.1.14">Download the free zip</a>, also on <a href="https://extensions.blender.org/add-ons/click-joints/">Blender Extensions</a>. Click Joints Pro reads your character's rig and places the joints in one click. Results vary by model. <a href="/click-joints/#pro">See Pro</a>.</p>
+         </div>
+       </div>
+     </section>
+diff --git a/click-joints/gids/mixamo-character-3d-print/index.html b/click-joints/gids/mixamo-character-3d-print/index.html
+index a0b6571..a75a965 100644
+--- a/click-joints/gids/mixamo-character-3d-print/index.html
++++ b/click-joints/gids/mixamo-character-3d-print/index.html
+@@ -83,7 +83,7 @@
+       "name": "What is the difference between the free Click Joints and Pro?",
+       "acceptedAnswer": {
+         "@type": "Answer",
+-        "text": "The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135° by default, or the limit set in your rig; 90° and 115° are presets too)."
++        "text": "The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135° by default, or the limit set in your rig; 90° and 115° are presets too). Results vary by model."
+       }
+     },
+     {
+@@ -221,7 +221,7 @@
+           <details><summary>Can you 3D print a Mixamo character?</summary><p>Yes. Adobe&rsquo;s Mixamo FAQ names 3D printing as one of the uses of its characters, royalty free for personal, commercial and non-profit projects (read on 7 Dec 2026).</p></details>
+           <details><summary>How big should the figure be?</summary><p>We test figures at about 300 mm. On smaller figures the arms can get too thin for a hinge; we have not tested smaller sizes yet.</p></details>
+           <details><summary>Why were the hips skipped?</summary><p>Usually the legs touch (coats, skirts, wide trousers) or the hip joints are too close to another joint. Pro lists the reason; put the 3D cursor on the hip and add the joint by hand with the Hip preset.</p></details>
+-          <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too).</p></details>
++          <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too). Results vary by model.</p></details>
+           <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
+         </div>
+       </div>
+diff --git a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
+index 3060632..a617d4a 100644
+--- a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
++++ b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
+@@ -196,7 +196,7 @@
+           <p>自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャを使っている場合は、利用規約に3Dプリントやグッズ化についての記載があるか確認してください。</p>
+ 
+           <h3 id="free-or-pro">無料版と Pro</h3>
+-          <p>無料版 Click Joints は、関節を1か所ずつ自分で入れます。Pro は Figure from rig のボタンひとつで、リグから全身に関節を入れます。ストッパー付きのヒンジも Pro だけの機能です。</p>
++          <p>無料版 Click Joints は、関節を1か所ずつ自分で入れます。Pro は Figure from rig のボタンひとつで、リグから関節を入れます。結果はモデルによって違います。ストッパー付きのヒンジも Pro だけの機能です。</p>
+         </div>
+         <div class="prose faq" style="margin-top: 1.6rem">
+           <h3 id="faq">よくある質問</h3>
+diff --git a/ko/avatar/index.html b/ko/avatar/index.html
+index d4829de..1851f8f 100644
+--- a/ko/avatar/index.html
++++ b/ko/avatar/index.html
+@@ -43,7 +43,7 @@
+     "inLanguage": "ko",
+     "mainEntity": [
+       { "@type": "Question", "name": "블렌더를 처음 써도 괜찮나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 필요한 메뉴와 키는 이 페이지에 모두 적어 두었습니다. 애드온 화면은 영어입니다." } },
+-      { "@type": "Question", "name": "무료 버전과 Pro는 무엇이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "무료 버전은 클릭 한 번에 구체관절이나 핀 관절을 하나씩 넣습니다. Pro(19달러 또는 BOOTH 3,000엔, 한 번 결제)는 Figure from rig로 스켈레톤을 읽어 전신 관절을 한 번에 넣고, 90°·115°·135° 중 하나에서 멈추는 힌지도 쓸 수 있습니다." } },
++      { "@type": "Question", "name": "무료 버전과 Pro는 무엇이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "무료 버전은 클릭 한 번에 구체관절이나 핀 관절을 하나씩 넣습니다. Pro(19달러 또는 BOOTH 3,000엔, 한 번 결제)는 Figure from rig로 스켈레톤을 읽어 주요 관절을 한 번에 넣고, 90°·115°·135° 중 하나에서 멈추는 힌지도 쓸 수 있습니다. 결과는 모델에 따라 다르니 출력하기 전에 모든 관절을 확인하세요." } },
+       { "@type": "Question", "name": "페이지의 이미지는 실제 출력물 사진인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 블렌더 렌더 이미지입니다." } },
+       { "@type": "Question", "name": "출력한 피규어를 판매해도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "Pro는 개인용입니다. 판매하려면 Studio(49달러, 상업용, Gumroad)를 선택하세요. 캐릭터 자체의 권리는 별개입니다. 구매한 아바타는 이용 약관을 먼저 확인하세요." } }
+     ]
+@@ -91,7 +91,7 @@
+             <li><strong>블렌더(무료, 4.2 이상)에서 캐릭터를 엽니다.</strong> VRoid의 .vrm: 확장자를 .glb로 바꾸고 File &gt; Import &gt; glTF 2.0으로 엽니다. Bone Dir은 Temperance로 설정하세요. Mixamo 캐릭터나 FBX로 받은 VRChat 아바타: File &gt; Import &gt; FBX.</li>
+             <li><strong>높이를 약 30 cm로 키웁니다.</strong> 아마추어를 선택하고 S 키로 크기를 조절한 뒤, 메시를 선택하고 N 키를 눌러 Dimensions Z로 확인하세요. 애니풍 캐릭터는 팔이 가늘어서 너무 작으면 팔꿈치 관절이 들어가지 않고 건너뜁니다.</li>
+             <li><strong>N 키를 눌러 Click Joints 탭을 열고 Check mesh를 클릭합니다.</strong> 처음이라면 Edit &gt; Preferences &gt; Get Extensions에서 joints를 검색해 Install을 누릅니다. 닫힌 메시가 아니라고 나오면 Make watertight를 클릭하세요.</li>
+-            <li><strong>관절을 넣습니다.</strong> 무료 버전: Shift + 우클릭으로 3D 커서를 관절 위치에 두고 Place joint를 클릭, 하나씩 넣습니다. Pro: Figure from rig를 클릭하면 스켈레톤을 읽어 어깨, 목, 고관절, 팔꿈치, 무릎에 관절을 한 번에 넣습니다. 목록에서 관절마다 몇 도까지 굽혀지는지, 건너뛴 관절은 그 이유를 볼 수 있습니다.</li>
++            <li><strong>관절을 넣습니다.</strong> 무료 버전: Shift + 우클릭으로 3D 커서를 관절 위치에 두고 Place joint를 클릭, 하나씩 넣습니다. Pro: Figure from rig를 클릭하면 스켈레톤을 읽어 어깨, 목, 고관절, 팔꿈치, 무릎에 관절을 한 번에 넣습니다. 목록에서 관절마다 몇 도까지 굽혀지는지 볼 수 있습니다. 일부 관절은 경고 없이 빠질 수 있으니 출력하기 전에 모든 관절을 확인하세요.</li>
+             <li><strong>패널의 3단계에서 STL 또는 3MF를 고르고 Export를 클릭하면</strong> 파츠마다 파일이 하나씩 생깁니다. 내 프린터로 출력하세요.</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="블렌더 화면: 왼쪽에 VRoid 샘플 캐릭터, 오른쪽에 Click Joints 패널. Rig found: Armature, Figure from rig 등의 버튼이 보입니다." width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">블렌더의 실제 화면(Pro): 스켈레톤을 찾으면 Rig found가 표시되고, 그 아래에 Figure from rig가 있습니다. 애드온 화면은 영어입니다.</figcaption></figure>
+@@ -103,7 +103,7 @@
+       <div class="wrap">
+         <div class="prose">
+           <h2>먼저 무료 버전으로 시작하세요</h2>
+-          <p>무료 버전은 관절을 하나씩 넣으므로 오늘 바로 내 캐릭터로 시험해 볼 수 있습니다. Pro(한 번 결제, 개인용)는 스켈레톤을 읽어 캐릭터 전체를 한 번의 클릭으로 끝냅니다. Gumroad에서는 19달러, BOOTH에서는 3,000엔입니다. 출력한 피규어를 판매하려면 Studio(49달러, 상업용, Gumroad)를 선택하세요.</p>
++          <p>무료 버전은 관절을 하나씩 넣으므로 오늘 바로 내 캐릭터로 시험해 볼 수 있습니다. Pro(한 번 결제, 개인용)는 스켈레톤을 읽어 클릭 한 번으로 관절을 넣습니다. 결과는 모델에 따라 다릅니다. Gumroad에서는 19달러, BOOTH에서는 3,000엔입니다. 출력한 피규어를 판매하려면 Studio(49달러, 상업용, Gumroad)를 선택하세요.</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=ko-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ko-avatar">무료 Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+@@ -114,7 +114,7 @@
+         <div class="prose faq" style="margin-top: 2.2rem">
+           <h2 id="faq">자주 묻는 질문</h2>
+           <details><summary>블렌더를 처음 써도 괜찮나요?</summary><p>네. 필요한 메뉴와 키는 이 페이지에 모두 적어 두었습니다. 애드온 화면은 영어입니다.</p></details>
+-          <details><summary>무료 버전과 Pro는 무엇이 다른가요?</summary><p>무료 버전은 클릭 한 번에 구체관절이나 핀 관절을 하나씩 넣습니다. Pro(19달러 또는 BOOTH 3,000엔, 한 번 결제)는 Figure from rig로 스켈레톤을 읽어 전신 관절을 한 번에 넣고, 90°·115°·135° 중 하나에서 멈추는 힌지도 쓸 수 있습니다.</p></details>
++          <details><summary>무료 버전과 Pro는 무엇이 다른가요?</summary><p>무료 버전은 클릭 한 번에 구체관절이나 핀 관절을 하나씩 넣습니다. Pro(19달러 또는 BOOTH 3,000엔, 한 번 결제)는 Figure from rig로 스켈레톤을 읽어 주요 관절을 한 번에 넣고, 90°·115°·135° 중 하나에서 멈추는 힌지도 쓸 수 있습니다. 결과는 모델에 따라 다르니 출력하기 전에 모든 관절을 확인하세요.</p></details>
+           <details><summary>페이지의 이미지는 실제 출력물 사진인가요?</summary><p>아니요. 블렌더 렌더 이미지입니다.</p></details>
+           <details><summary>출력한 피규어를 판매해도 되나요?</summary><p>Pro는 개인용입니다. 판매하려면 Studio(49달러, 상업용, Gumroad)를 선택하세요. 캐릭터 자체의 권리는 별개입니다. 구매한 아바타는 이용 약관을 먼저 확인하세요.</p></details>
+           <details><summary>한국어로 문의할 수 있나요?</summary><p>네, 한국어로 보내셔도 됩니다. 답변은 영어로 드립니다: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>. 자세한 영어 설명서는 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>에 있습니다.</p></details>
+diff --git a/zh-hans/avatar/index.html b/zh-hans/avatar/index.html
+index 8f0911e..37217f0 100644
+--- a/zh-hans/avatar/index.html
++++ b/zh-hans/avatar/index.html
+@@ -42,7 +42,7 @@
+     "inLanguage": "zh-Hans",
+     "mainEntity": [
+       { "@type": "Question", "name": "没用过 Blender 也可以吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。" } },
+-      { "@type": "Question", "name": "免费版和 Pro 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。" } },
++      { "@type": "Question", "name": "免费版和 Pro 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放置主要关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。结果因模型而异，打印前请检查每个关节。" } },
+       { "@type": "Question", "name": "页面上的图片是真实打印的照片吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 里的渲染图。" } },
+       { "@type": "Question", "name": "可以出售打印出来的手办吗？", "acceptedAnswer": { "@type": "Answer", "text": "Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。" } }
+     ]
+@@ -90,7 +90,7 @@
+             <li><strong>在 Blender（免费，4.2 或更新）里打开角色。</strong>VRoid 的 .vrm：把扩展名改成 .glb，用 File &gt; Import &gt; glTF 2.0 打开，Bone Dir 选 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
+             <li><strong>把高度缩放到约 30 cm。</strong>选中骨架按 S 键缩放，再选中网格按 N 键，看 Dimensions 的 Z 值。动漫角色手臂很细，太小的话肘部关节会被跳过。</li>
+             <li><strong>按 N 键，打开 Click Joints 面板，点 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜索 joints，点 Install），如果提示不是封闭网格，就点 Make watertight。</li>
+-            <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放好肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度，以及跳过某个关节的原因。</li>
++            <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放置肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度。有些关节可能被跳过而没有提示，打印前请检查每个关节。</li>
+             <li><strong>在面板第 3 步选择 STL 或 3MF，点 Export</strong>，每个零件一个文件，用你自己的打印机打印。</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截图：左边是 VRoid 示例角色，右边是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按钮。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的真实截图（Pro）：找到骨架后显示 Rig found，下面就是 Figure from rig。插件界面为英文。</figcaption></figure>
+@@ -102,7 +102,7 @@
+       <div class="wrap">
+         <div class="prose">
+           <h2>先试免费版</h2>
+-          <p>免费版每次放一个关节，今天就能用你自己的角色试。Pro（19 美元，一次性付款，个人使用）根据骨架一键完成整个角色。要出售打印出来的手办，请选 Studio（49 美元，可商用）。Pro 和 Studio 通过 Gumroad 以美元付款。</p>
++          <p>免费版每次放一个关节，今天就能用你自己的角色试。Pro（19 美元，一次性付款，个人使用）根据骨架一键放置关节，结果因模型而异。要出售打印出来的手办，请选 Studio（49 美元，可商用）。Pro 和 Studio 通过 Gumroad 以美元付款。</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hans-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hans-avatar">免费版 Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+@@ -112,7 +112,7 @@
+         <div class="prose faq" style="margin-top: 2.2rem">
+           <h2 id="faq">常见问题</h2>
+           <details><summary>没用过 Blender 也可以吗？</summary><p>可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。</p></details>
+-          <details><summary>免费版和 Pro 有什么区别？</summary><p>免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。</p></details>
++          <details><summary>免费版和 Pro 有什么区别？</summary><p>免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放置主要关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。结果因模型而异，打印前请检查每个关节。</p></details>
+           <details><summary>页面上的图片是真实打印的照片吗？</summary><p>不是，是 Blender 里的渲染图。</p></details>
+           <details><summary>可以出售打印出来的手办吗？</summary><p>Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。</p></details>
+           <details><summary>可以用中文联系吗？</summary><p>可以用中文写信，我们会用英文回复：<a href="mailto:thijs@dortus.com">thijs@dortus.com</a>。详细的英文使用说明在 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>。</p></details>
+diff --git a/zh-hant/avatar/index.html b/zh-hant/avatar/index.html
+index 19991fd..4897aba 100644
+--- a/zh-hant/avatar/index.html
++++ b/zh-hant/avatar/index.html
+@@ -42,7 +42,7 @@
+     "inLanguage": "zh-Hant",
+     "mainEntity": [
+       { "@type": "Question", "name": "沒用過 Blender 也可以嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。只需要幾個選單和按鍵，步驟都寫在這一頁。附加元件的介面是英文的。" } },
+-      { "@type": "Question", "name": "免費版和 Pro 有什麼不同？", "acceptedAnswer": { "@type": "Answer", "text": "免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放好全身關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。" } },
++      { "@type": "Question", "name": "免費版和 Pro 有什麼不同？", "acceptedAnswer": { "@type": "Answer", "text": "免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放置主要關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。結果因模型而異，列印前請檢查每個關節。" } },
+       { "@type": "Question", "name": "頁面上的圖片是實際列印的照片嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 裡的算圖。" } },
+       { "@type": "Question", "name": "可以販售印出來的公仔嗎？", "acceptedAnswer": { "@type": "Answer", "text": "Pro 僅限個人使用。若要販售，請選擇 Studio（49 美元，可商用，在 Gumroad 購買）。角色本身的權利另當別論，購買的模型請先確認其使用條款。" } }
+     ]
+@@ -90,7 +90,7 @@
+             <li><strong>在 Blender（免費，4.2 或更新版本）裡開啟角色。</strong>VRoid 的 .vrm：把副檔名改成 .glb，用 File &gt; Import &gt; glTF 2.0 開啟，Bone Dir 選 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
+             <li><strong>把高度縮放到約 30 cm。</strong>選取骨架按 S 鍵縮放，再選取網格按 N 鍵，看 Dimensions 的 Z 值。動漫角色的手臂很細，太小的話手肘關節會被略過。</li>
+             <li><strong>按 N 鍵，開啟 Click Joints 面板，點 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜尋 joints，點 Install），如果顯示不是封閉網格，就點 Make watertight。</li>
+-            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放好肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度，以及略過某個關節的原因。</li>
++            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放置肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。</li>
+             <li><strong>在面板第 3 步選擇 STL 或 3MF，點 Export</strong>，每個零件一個檔案，用你自己的印表機列印。</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截圖：左邊是 VRoid 範例角色，右邊是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按鈕。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的實際截圖（Pro）：找到骨架後顯示 Rig found，下面就是 Figure from rig。附加元件的介面為英文。</figcaption></figure>
+@@ -102,7 +102,7 @@
+       <div class="wrap">
+         <div class="prose">
+           <h2>先試試免費版</h2>
+-          <p>免費版每次放一個關節，今天就能用你自己的角色試試看。Pro（19 美元，一次付清，個人使用）依照骨架一鍵完成整個角色。若要販售印出來的公仔，請選 Studio（49 美元，可商用）。Pro 和 Studio 透過 Gumroad 以美元付款。</p>
++          <p>免費版每次放一個關節，今天就能用你自己的角色試試看。Pro（19 美元，一次付清，個人使用）依照骨架一鍵放置關節，結果因模型而異。若要販售印出來的公仔，請選 Studio（49 美元，可商用）。Pro 和 Studio 透過 Gumroad 以美元付款。</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hant-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hant-avatar">免費版 Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+@@ -112,7 +112,7 @@
+         <div class="prose faq" style="margin-top: 2.2rem">
+           <h2 id="faq">常見問題</h2>
+           <details><summary>沒用過 Blender 也可以嗎？</summary><p>可以。只需要幾個選單和按鍵，步驟都寫在這一頁。附加元件的介面是英文的。</p></details>
+-          <details><summary>免費版和 Pro 有什麼不同？</summary><p>免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放好全身關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。</p></details>
++          <details><summary>免費版和 Pro 有什麼不同？</summary><p>免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放置主要關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。結果因模型而異，列印前請檢查每個關節。</p></details>
+           <details><summary>頁面上的圖片是實際列印的照片嗎？</summary><p>不是，是 Blender 裡的算圖。</p></details>
+           <details><summary>可以販售印出來的公仔嗎？</summary><p>Pro 僅限個人使用。若要販售，請選擇 Studio（49 美元，可商用，在 Gumroad 購買）。角色本身的權利另當別論，購買的模型請先確認其使用條款。</p></details>
+           <details><summary>可以用中文聯絡嗎？</summary><p>可以用中文寫信，我們會以英文回覆：<a href="mailto:thijs@dortus.com">thijs@dortus.com</a>。詳細的英文說明在 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>。</p></details>

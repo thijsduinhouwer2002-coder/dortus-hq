@@ -947,3 +947,6 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 2026-12-21 22:29 NL | itch gratis cover en korte tekst GEPLAATST (Chrome): itch-free-cover-2026-12-21-630x500.jpg (blinde test GESLAAGD), tekst 'Pro: joints from your rig in one click.' Curl: oud 0, nieuw 1, cover gelijk aan bestand.
 2026-12-21 22:29 NL | Gumroad Pro titel GEPLAATST (Chrome): 'Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print' (N4, Daan akkoord). Curl og:title nieuw.
 2026-12-21 22:29 NL | dortus.com media: vroid-neck-pro.mp4 en vroid-neck-pro-xmas.mp4 online (site 0c1b351), curl 200 video/mp4. Short zelf nog NIET ingepland: wacht op prijscheck 00:30.
+2026-12-21 22:38 NL | Superhive Pro Overview: beeld 1447036 (140°) vervangen door r7 1501720 (Chrome, live: oud 0, nieuw in Overview geladen, galerij intact). Opdracht Codex GUMROAD-2112.
+2026-12-21 22:38 NL | itch Pro: demo-pro-still.jpg als derde screenshot toegevoegd. Curl: 3 screenshots, trailer Yte--ysR1ZI staat er nog.
+2026-12-21 22:38 NL | BOOTH gratis 9296940: nieuw vierkant (Pro：リグから関節を...) vooraan, blinde test GESLAAGD. Openbare json: eerste beeld gelijk aan bestand. Oude beeld staat nog als zesde (verwijderen is onomkeerbaar, wacht op ja van Thijs).
