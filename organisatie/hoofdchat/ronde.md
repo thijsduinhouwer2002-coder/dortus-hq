@@ -32,7 +32,7 @@ Nooit "geen verkoop" zeggen op basis van de meter of de mailbox alleen. Lees in 
 Nieuwe verkoop: regel in commercie/geplaatst.md (datum, winkel, bedrag, code, bron), bedankmail klaarzetten en keuren, Thijs meteen melden. Stand 12 dec 15:00: 6 betaald, $113,55 bruto (Gumroad 4, Superhive 2, BOOTH en itch 0).
 
 ## 3. Inbox thijs@dortus.com (Chrome, Gmail u/4)
-Nieuwe antwoorden van kopers en makers: beantwoorden met gekeurde tekst, of klaarzetten en laten keuren. Affiliate-aanvragen op Gumroad dezelfde dag goedkeuren. Verkoopmeldingen van Gumroad komen in de privémailbox van Thijs (Gmail-koppeling), niet in u/4.
+Nieuwe antwoorden van kopers en makers: beantwoorden met gekeurde tekst, of klaarzetten en laten keuren. Affiliate-aanvragen op Gumroad dezelfde dag goedkeuren. Verkoopmeldingen van Gumroad komen in de privémailbox van Thijs (Gmail-koppeling), niet in u/4. **Verkoopmeldingen van Superhive en BOOTH komen juist WEL in u/4, niet in de privémail.** Zoek daar elke ronde op `from:booth.pm OR from:superhivemarket.com`. Op 22 dec 2026 bleek zo een betaalde BOOTH-verkoop van 19 dec drie dagen gemist.
 
 ## 4. Plaatsrij leegmaken
 `commercie/plaatsrij/*.md` met STATUS GEKEURD: plaatsen in Chrome, met curl controleren, status op GEPLAATST met tijd, regel in commercie/geplaatst.md (alleen met `>>`).
