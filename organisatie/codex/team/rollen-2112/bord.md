@@ -135,3 +135,10 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 |---|---|---|
 | Plaatsblok van vanavond terugbrengen tot één definitieve, gekeurde versie: bestemming, plaktekst, variant en curl-controle; zonder G1 | rol 2 | gestart |
 | Tijdens blokkades alleen werken aan een ontbrekend onderdeel van de eerstvolgende publicatie; anders blijven de rollen gepauzeerd | alle rollen | staand |
+
+## Besluiten UUR-1932
+| Besluit | Eigenaar | Status |
+|---|---|---|
+| Productierollen blijven gepauzeerd; geen Japanse gidsen zonder aangetoond verkeer of koopprobleem; vraag van 19:23 aan Codex vervalt | alle rollen | staand |
+| Volgorde zodra Chrome er is: kort de inbox op koopvragen en klantproblemen, die afhandelen; dan Superhive en de winkels; dan mail. Geen volledige inboxopruiming vooraf | hoofdchat | wacht op Chrome |
+| Geen route zonder Chrome (toegang.md r22, r36): één blokkade bij Thijs, geen extra voorraad | hoofdchat | open bij Thijs |
