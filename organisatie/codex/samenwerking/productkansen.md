@@ -1,0 +1,3 @@
+# CODEX-KANS · doorlopende productverkenning
+
+21 december 2026, gestart 22.31 NL. Codex-agent productkansen onderzoekt of borduurbestanden na automatische centrering verkeerd aansluiten. [Recente vraag](https://github.com/inkstitch/inkstitch/issues/4630) en [eerdere vraag](https://github.com/inkstitch/inkstitch/issues/182). Algemeen splitsen valt af vanwege bestaande gratis alternatieven. Open proef na bronstudie vanaf 22.32.11. Toets het onderscheid ten opzichte van bestaande gereedschappen en aantoonbare betaalvraag. Geen bouwbesluit. Bij uitval hier hervatten, geen dubbele start naast de lopende proef.
