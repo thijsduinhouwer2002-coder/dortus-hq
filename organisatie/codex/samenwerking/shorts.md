@@ -56,3 +56,5 @@ Claude controleert per film de opening blind en laat uitsluitend de herstelpunte
 00.05 NL · [Plaatsingslog](../../../commercie/geplaatst.md) bevestigt alleen Neck Pro ingepland door de HP voor 22 dec 16.00 NL. Prijscontrole om 15.45 en openbare bestemming na plaatsing apart controleren. Voor de drie R2-films is nog geen planning bevestigd.
 
 00.06 NL · Claude bevestigt ontvangst en start van de nakeuring van de drie herstelde films. Blinde uitslagen, akkoord, planning en openbare links nog open.
+
+22 dec 00.35 NL · HP bevestigt drie hashes en geslaagde R2-openingen. [Nakeuring](../team/rollen-2112/shorts-schaal-keuring.md) Knie en Schaal akkoord. Codex heeft beide openbare mediabestanden op dortus.com/click-joints/media/clips/ gedownload en op SHA256 gelijk bevonden aan R3. Claude doet tekstkeuring en planning voor 23 en 24 dec 16.00 NL. Boekingsbewijs en YouTube-links open. Arm afgewezen wegens scheefstand en zweven. Codex vervangt na de winkelbeelden alleen 0–3 s met het rechte standpunt en voetstuk van Knie en de arm in kleur, daarna opnieuw mobiel, blind en onafhankelijk toetsen. 26 dec is een optie.
