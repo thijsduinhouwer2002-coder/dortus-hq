@@ -161,3 +161,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | V3+V4 (Claude agent) | 21:10 NL klaar: frames Neck Pro 0/1/2/3 s en Cleave-ridder (storyboard, geen download) bekeken; itch en BOOTH zelf gecurld | organisatie/codex/team/rollen-2112/v3-v4-2112.md | keurder: geen (geen klanttekst); volgende: Bronnen-run na 19:50 UTC, ITCH_API_KEY en BOOTH-overzicht via Chrome |
 | V4 Distributie (Claude-agent) | 21 dec 21:09 NL gestart: itch en BOOTH tegen laatste meting, toegang, één stap naar Pro | v4-2112.md | keurder: skill keuren | bezig |
 | V3 (Claude agent) | 21:10 NL: Neck Pro beide mp4 nagekeken (15,17 s, 1080x1920, slotkaart goed), titel, beschrijving en tijd 16:00 NL (Metricool GEZIEN) klaar; V4 overgedragen in v4-2112.md | v3-v4-2112.md | open: strip-zin in beschrijving strijdig met K3 |
+| V5 Kooproute (rol 6 Site), 20:11 NL: alle Pro-ingangen (dortus.com, itch, BOOTH) met curl op option/variant nagelopen | rol-site | bezig |
