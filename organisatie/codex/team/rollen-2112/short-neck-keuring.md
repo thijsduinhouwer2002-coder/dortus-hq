@@ -100,3 +100,25 @@ Wat ik keurde: de gecorrigeerde beschrijving in `organisatie/codex/team/rollen-2
 Mag (later): in de 30%-regel het korte adres `superhivemarket.com/products/click-joints-pro` noemen in plaats van "search ..." (zeker vindbaar, K6). Op dortus.com/yt tijdens de actie een regel "30% off on Superhive until Dec 26" bij de knoppen, zodat kijkers via de kanaalkop de korting niet missen (K5).
 
 Aanvulling hoofdchat 21 dec 13:16 NL: de curl-controle met browser-user-agent uit moet 2 en punt 4c wordt niet gebruikt (Cloudflare-blokkade omzeilen doen we niet). Geldige controle: korting zichtbaar in een gewone browser (Claude in Chrome of Roep), zie short-neck.md.
+
+## Keuring A2-correctie, ma 21 dec 2026, Daan
+Wat ik keurde: `organisatie/codex/team/rollen-2112/short-neck.md` r48 (nieuwe slotzin), het blok "Studio-voorwaarde" onder de xmas-regel, de slottekst van `vroid-neck-pro-xmas.mp4` (eerder zelf bekeken, contactblad 11 tot 15,2 s) en r106. Naast `claimlijst.md` A2, A5 en `kerst-beide.md`. Niets gedownload.
+
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| A1 | r48 "Results vary by model: some joints may be skipped, so check every joint before you print." Belooft geen melding meer; dat is de A2-correctie. Claimlijst A2 en A5 geven als zin "... before you print, even if you see no warning." Zonder die laatste woorden staat er niets onwaars (zelfde als de live from-blender-sectie, claimlijst A5). | feit | hoog |
+| A2 | De hoofdregel staat nu met het productadres (`superhivemarket.com/products/click-joints-pro`, eerder curl 200). De nieuwe Studio-regel zegt weer `search "Click Joints Pro" on superhivemarket.com`, terwijl die zoekroute niet bevestigd is (twee gegokte zoekadressen gaven 500, keuring klikroute K6). Twee routes voor hetzelfde is slordig, en de ene is niet nagekeken. | feit | hoog |
+| A3 | Slot "Click Joints Pro, Blender / 30% off on Superhive". Op Superhive is Click Joints Pro één product: de getoonde prijs is Personal ($19, tijdens de actie $13.30, `"price":1330`), Studio is een licentiekeuze op dezelfde pagina. Staat het product daar als on_sale met de lagere prijs, dan klopt "Click Joints Pro, 30% off on Superhive" voor wat de kijker als eerste ziet en koopt. Het slot noemt Studio niet en belooft geen "alles 30%". De beschrijving maakt het precies ("Pro Personal is 30% off") als Studio $49 blijft. Niet te veel beloofd. | feit (pagina-opbouw), oordeel | midden |
+| A4 | r106 (Bijvangst) noemt de Superhive-zin "A skipped joint tells you why" als juist ("klopt voor de verkochte 1.2.30"). Dat is precies de verboden A2-claim (claimlijst A2: niet-herkende botten komen nooit in Skipped:, Cat Pilot 1.2.30 zonder melding). Het bestand is de bron voor Roep en de hoofdchat; zo'n zin wordt makkelijk overgenomen. | feit | hoog |
+
+## Besluit over de xmas-video
+`vroid-neck-pro-xmas.mp4` mag **altijd tijdens de actie** (22 dec 00:00 tot 27 dec 06:59 NL), ook als Studio op $49 blijft. Voorwaarde blijft: korting zichtbaar op de Superhive-productpagina bij plaatsen (`"on_sale":true`, prijs $13.30), tijd met `date`. Staat Studio niet lager, dan in de beschrijving de Personal-regel.
+
+## Moet (klein, letterlijk)
+1. Studio-regel gelijk aan de hoofdregel: `Pro Personal is 30% off on Superhive until Dec 26: superhivemarket.com/products/click-joints-pro`. Ook in de uitleg onder "Wat dat betekent voor de tekst" de "zoekroute" vervangen door het productadres.
+2. r106: de zin "A skipped joint tells you why" niet meer als juist noemen. Bijvoorbeeld: "Let op: 'A skipped joint tells you why' op Superhive is de verboden A2-claim (claimlijst.md); niet overnemen." Verder hoeft de Bijvangst niet te veranderen.
+
+## Mag
+- r48 aanvullen met ", even if you see no warning" (letterlijk claimlijst A2 en A5).
+
+**Akkoord: NIET AKKOORD** in de huidige vorm. Met moet 1 en 2 letterlijk zoals hierboven: AKKOORD, zonder nakeuring (een grep op "search \"Click Joints Pro\"" en op "tells you why" in short-neck.md volstaat; allebei leeg, of het tweede alleen in de nieuwe waarschuwing).
