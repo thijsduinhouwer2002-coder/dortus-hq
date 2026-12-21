@@ -75,7 +75,7 @@ Gevonden met `git grep` op dortus-site 239df02 naar "tells you why/which", "says
 | /avatar/gids/vrm-to-stl/ r127, r137 | avatar-gids-vrm-to-stl.patch | idem | idem |
 | /avatar/gids/vroid-vrm-to-3d-print/ r125, r134 | avatar-gids-vroid-vrm-to-3d-print.patch | de twee skipzinnen (geen "every elbow") | Z; z |
 | /avatar/gids/vtuber-model-3d-print/ r125, r135, r143 | avatar-gids-vtuber-model-3d-print.patch | idem als mmd, plus "the list in Pro tells you which joints fit." | idem, plus "check every joint before you print." |
-| /click-joints/gids/ai-3d-model-poseable/ r110, r111, r140 | click-joints-gids-ai-3d-model-poseable.patch | "a hinge with an end stop at every elbow and knee"; "A joint that does not fit is skipped, and the list says why."; "and Pro skips it and says why." | "hinges with an end stop at the elbows and knees"; Z; "and Pro skips it." |
+| /click-joints/gids/ai-3d-model-poseable/ r110, r111, r140 | click-joints-gids-ai-3d-model-poseable.patch | "a hinge with an end stop at every elbow and knee"; "A joint that does not fit is skipped, and the list says why."; "and Pro skips it and says why." | "hinges with an end stop at the elbows and knees"; Z; "and Pro skips it." v2 (14:35 NL, na keuring: "it" verwees nergens naar): r111 "You can add it by hand: put the 3D cursor on the joint and click a preset (...)." wordt "A joint missing? Put the 3D cursor on the joint and click a preset (...) to try it by hand, at a spot you pick." (claimlijst A6). Verse curl: apply --check en -R --check ok, dortus-site ok. |
 | /click-joints/gids/mixamo-character-3d-print/ r165, r166, r195, r204 | click-joints-gids-mixamo-character-3d-print.patch | "a hinge with an end stop at every elbow and knee"; "... and the list tells you why and what to try."; "skips the hips and says why."; "A joint that is skipped is listed with the reason. Then you put the 3D cursor ... to add the joint by hand." | "hinges with an end stop at the elbows and knees"; Z; "skips the hips."; "A joint missing? Put the 3D cursor ... to try it by hand, at a spot you pick." |
 | /click-joints/gids/print-in-place-joints/ r137, r153 | click-joints-gids-print-in-place-joints.patch | "puts a hinge at every elbow and knee"; "... and the list tells you why and what to try." | "puts hinges at the elbows and knees" (claims-scan B); Z |
 | /click-joints/merch/ r196 | click-joints-merch.patch | "some joints can be skipped, and the panel says why." | "some joints can be skipped, so check every joint before you print." |
@@ -101,4 +101,31 @@ Laten staan op articulated-figure: r73 "a joint at every elbow, knee, shoulder, 
 
 Controle (GEZIEN, 14:30 NL): verse curl van de drie gidsen gelijk aan dortus-site HEAD 239df02, LF. `apply --check` ok voor alle drie (ook print-in-place opnieuw), na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopie, 0 treffers op de oude zinnen, JSON-LD parst. `apply --check` van de drie samen in dortus-site ok, niets toegepast.
 
-Nog niet gekeurd. Vertalingen (claims-scan C) en de overige pagina's uit A en B komen hierna.
+## Ronde 5b: /click-joints/ r139 (ma 21 dec 14:33 NL)
+| Pagina | Patch | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| /click-joints/ r139 (stap "Look and bend") | click-joints-r139.patch | "A skipped joint tells you why." | "Some joints may be skipped, so check every joint, even if you see no warning." | claimlijst A2 (AKKOORD); "Results vary by model" staat al op r93 en is hier weggelaten |
+
+Laten staan: r171 "The panel tells you why, in millimetres" (gaat over de pasring van een geplaatst gewricht, niet over overslaan).
+
+Controle (GEZIEN, 14:33 NL): verse curl (met claims-hero en from-blender erin) gelijk aan dortus-site HEAD, LF. `apply --check` ok. superhive-banner.patch en superhive-banner-beide.patch passen op de live pagina en ook na r139. Met banner erop gaat r139 `-R` nog; na banner `-R` ook. Resultaat gelijk aan de bedoelde kopie; `apply --check` in dortus-site ok.
+
+## Ronde 6: vertalingen de en es (ma 21 dec 14:33 NL), GEPAUZEERD, TAAL NAKIJKEN
+**GEPAUZEERD na UUR-1530 (Codex en hoofdchat): niet keuren of plaatsen tot de hoofdchat het vrijgeeft, zodat de gewijzigde pagina's hun meetvenster krijgen. De patches blijven staan.**
+
+**Deze twee patches zijn vertaald door rol 6, die geen Duits of Spaans als moedertaal heeft. Iemand die de taal leest moet de nieuwe zinnen nakijken voor ze live gaan.** Elke patch begint met een regel "TAAL NAKIJKEN" (git apply slaat tekst vóór de diff over; check ok). Alleen meta, og, JSON-LD en de zinnen met "ganze Figur" of "figura entera"; een meldbelofte stond op deze twee pagina's niet (grep op warum, Grund, sagt, por qué, te dice).
+
+| Pagina | Patch | Oud | Nieuw | Engels voorbeeld |
+|---|---|---|---|---|
+| /click-joints/de/ r9, r24, r46 (description, og, JSON-LD) | click-joints-de.patch | "Pro baut die ganze Figur mit einem Klick." | "Pro setzt die Gelenke aus deinem Rig mit einem Klick." | joints from your rig in one click |
+| /click-joints/de/ r67 (lead) | idem | "Pro baut die ganze Figur mit einem Klick." | "Pro liest das Rig deiner Figur und setzt die Gelenke mit einem Klick. Das Ergebnis hängt vom Modell ab." | hero op /click-joints/ (gekeurd) |
+| /click-joints/de/ r112 | idem | "Pro baut die ganze Figur aus dem Rig." | "Pro setzt die Gelenke aus dem Rig deiner Figur." | home r102 |
+| /click-joints/de/ r133 | idem | "Figure from rig: die ganze Figur mit einem Klick" | "Figure from rig: Gelenke aus deinem Rig mit einem Klick" | r228 /click-joints/ |
+| /click-joints/es/ r9, r24, r46 | click-joints-es.patch | "Pro hace la figura entera con un clic." | "Pro coloca las articulaciones desde tu esqueleto con un clic." | idem |
+| /click-joints/es/ r67 (lead) | idem | "Pro hace la figura entera con un clic." | "Pro lee el esqueleto de tu personaje y coloca las articulaciones con un clic. Los resultados varían según el modelo." | idem |
+| /click-joints/es/ r112 | idem | "Pro hace la figura entera desde su esqueleto." | "Pro coloca las articulaciones desde el esqueleto de tu personaje." | idem |
+| /click-joints/es/ r133 | idem | "Figure from rig: la figura entera con un clic" | "Figure from rig: articulaciones desde tu esqueleto con un clic" | idem |
+
+Controle (GEZIEN, 14:33 NL): verse curl gelijk aan dortus-site HEAD, LF. `apply --check` ok, na toepassen `-R --check` ok, resultaat gelijk aan de bedoelde kopie, 0 keer "ganze Figur" en "figura entera", JSON-LD parst. `apply --check` in dortus-site ok.
+
+Nog niet gekeurd. Overige vertalingen (claims-scan C: fr, pt, id, zh-hans, zh-hant, ko): niet gestart, gepauzeerd (UUR-1530). Rol 6 pauzeert tot de hoofdchat een concrete taak geeft. en de overige pagina's uit A en B komen hierna.

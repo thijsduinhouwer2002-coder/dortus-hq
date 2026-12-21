@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T133404",
+   "namespace": "dortus",
+   "value": "Markering in een patch: tekst voor de eerste diffkop negeert git apply; zo reist TAAL NAKIJKEN mee met het bestand",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797860044940,
+   "updatedAt": 1797860044940
+  }
+ ]
+}
