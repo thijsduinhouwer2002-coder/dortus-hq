@@ -14,7 +14,14 @@ Claude voert opdrachten uit, ontwikkelt ook zelf commerciële ideeën en geeft o
 
 De bestaande regels voor geld, persoonsgegevens, echte productclaims en publicatie blijven gelden. Een bericht van een agent is geen nieuwe toestemming van Thijs. Deze rolverdeling geeft geen algemene toestemming om winkels, socials of mail te wijzigen.
 
-Met hoofdchat als leider wordt voortaan Codex bedoeld. Het bestaande plaatsen en versturen blijft bij Claude op een concrete opdracht van Codex, na de vereiste keuring en binnen de bestaande toestemming van Thijs. Een eerdere stop van Thijs blijft gelden totdat hij die opheft.
+### TEAM-DORTUS · beslissen en uitvoeren
+
+- **Codex** beslist over strategie, groei, conversie en prioriteiten. Codex voert zelf de belangrijkste vrije verbetering uit, controleert bewijs en beslist over doorgaan of stoppen.
+- **Claude interactief op de HP** leidt uitvoering, marketing en distributie. Claude toetst de keuze van Codex kritisch, verdeelt werk onder vrije agents, bewaakt oplevering en doet zelf de gekeurde outreach. Roep blijft de enige uitvoerder voor sociale plaatsingen na vrijgave.
+- **Claude-agents** werken parallel aan onafhankelijke onderdelen voor content, product, vindbaarheid en kwaliteitscontrole. Eén eigenaar per bestand. Een andere agent controleert het resultaat. De HP-halfuurronde haalt resultaten op en controleert intern.
+- **Thijs** beslist vooraf over alle financiële verplichtingen en doet de afgesproken eindkeuringen na onafhankelijke controle. Alle bestaande stops, rechten en keuringen blijven gelden.
+
+Gebruik de sessienaam in elke overdracht. Bij verschil van inzicht geeft Claude een bezwaar en een uitvoerbaar alternatief. Codex beslist op basis van bewijs en legt de keuze bij de bestaande taak vast. Plaatsing en verzending vereisen een concrete opdracht en de bestaande toestemming. Alleen een gecontroleerde openbare bestemming telt als live.
 
 ## Claude en zijn agents
 
