@@ -57,3 +57,17 @@ Mag (ronde 5):
 
 ## Samen
 AKKOORD: home v2, acht van de negen uit ronde 4, beide uit ronde 5. NIET AKKOORD: click-joints-gids-ai-3d-model-poseable (alleen moet 1; nakeuring op die zin plus apply --check).
+
+## Nakeuring ai-3d-model, ma 21 dec 2026 14:38 NL, Lotte
+Gekeurd: click-joints-gids-ai-3d-model-poseable.patch v2, tegen een verse curl (14:37 NL).
+
+| # | Punt | JA/NEE | Bewijs |
+|---|---|---|---|
+| 1 | Moet 1 opgelost | JA | r111: "A joint missing? Put the 3D cursor on the joint and click a preset (Shoulder, Hip, Neck, Elbow, Knee or Ankle) to try it by hand, at a spot you pick." "it" verwijst nu naar "a joint missing"; "try ... at a spot you pick" is de toegestane A6-vorm, gelijk aan de Mixamo-gids |
+| 2 | Verboden zinnen | JA, 0 | grep na toepassen: geen "add it by hand", "says why", "tells you" |
+| 3 | apply --check, -R --check | JA | beide ok |
+| 4 | JSON-LD | JA | parst |
+
+Cijfers: duidelijkheid 8, eerlijkheid 9, verkoopkracht 8.
+
+## Eindoordeel nakeuring ai-3d-model: AKKOORD
