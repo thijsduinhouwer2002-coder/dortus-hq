@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-product-20261221T124101",
+   "namespace": "dortus",
+   "value": "Een forumbelofte over een knop toets je aan fout_tekst en de operator: zoek elke return None en de report-regel, en citeer de melding letterlijk",
+   "tags": [
+    "product"
+   ],
+   "createdAt": 1797856861985,
+   "updatedAt": 1797856861985
+  }
+ ]
+}
