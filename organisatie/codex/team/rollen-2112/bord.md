@@ -239,3 +239,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 00:46 NL meter telt nu BOOTH mee (meting-booth.patch toegepast, 14/14 en bestaande tests OK): 12 betaald, $171.78 plus 3000 yen. De '+3' van vanochtend is inhaalwerk, geen dagverkoop.
 - 00:47 NL blinde tests gestart: Japanse BOOTH-cover tegen de live cover (die net verkocht) en Arm R4-opening. Keuring Japans en beeld loopt.
 - 00:52 NL Arm R4 NEE, een punt: arm moet bewegen in de opening; tekst akkoord (short-arm-invulblad.md).
+- 00:54 NL BOOTH-cover: live blijft staan (keuring NEE voor nieuwe). V4 maakt Japanse versies van 7 Engelse beelden op drie BOOTH-pagina's.
