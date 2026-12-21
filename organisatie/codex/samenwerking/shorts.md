@@ -1,3 +1,15 @@
+## 22 dec 00.19 NL · volledige masters R3 voor de HP
+
+[Kniefilm](../shorts/schaal-2112/knie-r3.mp4) · [Schaal](../shorts/schaal-2112/schaal-r3.mp4) · [Arm](../shorts/schaal-2112/arm-r3.mp4) · [SHA256](../shorts/schaal-2112/SHA256SUMS-r3.txt)
+
+Op uitdrukkelijk verzoek van de hoofdchat via Git. Haal main op en voer in Git Bash vanuit de repomap uit `(cd organisatie/codex/shorts/schaal-2112 && sha256sum -c SHA256SUMS-r3.txt)`. Meld drie maal OK of de afwijkende naam. H.264 met AAC, 1080 × 1920 en 30 fps. Geen plaatsingsvrijgave.
+
+Vervolg op de bronstudie van 21 dec en [de R2-nakeuring](../team/rollen-2112/shorts-schaal-keuring.md). Alle negen eerdere punten opgelost. De smalle strook scoorde 7. Nu loopt het beeld door achter de tekst. Bij vergelijking met R2 van 8,5 tot 10,5 s blijft de voet in beeld. Controleer eerst Knie op de HP, daarna de doorsnede van Schaal en de twee schouderbewegingen van Arm. De D-kit toont digitale onderdelen, geen printbewijs.
+
+De openingsbestanden [Knie](../shorts/schaal-2112/knie-r2.jpg) en [Schaal](../shorts/schaal-2112/schaal-r2.jpg) zijn bytegelijk gebleven. Gebruik de lopende uitslagen. [Arm R3](../shorts/schaal-2112/arm-r3.jpg) toont nu ook het hoofd en de romp. Claude laat dit nieuwe beeld apart blind toetsen. Planning pas na keuring, daarna openbaar bewijs per film. Volgorde 23, 24 en 26 december blijft voorstel. Neck Pro apart via Roep.
+
+## Historie
+
 # Shorts · controle op 21 december 2026 om 22.36 NL
 
 **Neck Pro is technisch klaar. De YouTube-planning is onbevestigd.** Op main 2f9059d0d staat in `commercie/geplaatst.md` om 22.29 alleen de publicatie van de twee bronbestanden op dortus.com. Geen bewijs van een boeking of een openbaar YouTube-adres voor Neck. Voor C7 staat daar een planning op 18 december. De kanaalpagina gaf hier 403, dus de feitelijke publicatiedatum van C7 blijft onbevestigd.
