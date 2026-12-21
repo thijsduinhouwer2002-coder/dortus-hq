@@ -82,3 +82,16 @@ How tight it holds depends on your printer and filament. There's a free fit test
 ## Ronde 21 dec 13:54 NL (alleen nieuw sinds 13:39 NL)
 
 Bambu MakerLab: laatste activiteit 01:17 NL, niets nieuws. Bambu `latest.json`: alleen een P3C-nozzle-vraag en P3C-firmware. Snapmaker: printen op een andere nozzle. Prusa (laatste 13:29), Creality (13:00), Makerforums (20 dec) en LulzBot (16 dec): niets na 13:39. Nieuwe draden: 0, conceptteksten: 0.
+
+## Ronde 21 dec 15:10 NL (MakerForums volledig, MakerLab, en nieuw sinds 13:54 NL)
+
+Per bron, met curl:
+- **MakerForums** (forum.makerforums.info), volledig: `latest.json`, 10 pagina's, 300 draden terug tot 16 apr 2026, alle categorieën (vooral 3D Printing, Lasers en CNC), titels gefilterd op gewricht, figuur, Blender, VRoid, pose, split, STL en export. Dekking volledig, geen blokkade. Geen vraag over het opdelen van een eigen figuur. Het dichtstbij komt "0.2mm vs 0.12mm layer height for character models" (aug tot sep), maar dat gaat over laaghoogte, niet over gewrichten. Wel staan er makers van gratis browsertools die hun eigen werk posten (bijvoorbeeld 96008 en 95979), dus eigen werk tonen is daar gewoon. Eerdere contacten van ons: geen gevonden. Kansrijke vragen: 0.
+- **Bambu MakerLab** (`/c/163.json`): sinds 14 dec alleen activiteit in Parametric Model Maker (SolidCraft, Fusion 360) en "Image to 3D Model is really hit or miss" (t/220515). In die laatste draad heb ik de berichten van november en december helemaal gelezen: gesprek over prompts, kosten en credits, en een dakpanprobleem. Er staat geen vraag over ledematen of gewrichten in, en geen bericht van ons. In bericht 26 noemt een maker van een AI-studio zijn eigen tool met de zin "I haven't tested your roof image", dus eigen werk met een open disclaimer wordt daar getolereerd. Draad 264124 is ongewijzigd (7 berichten). Kansrijke vragen: 0.
+- **Bambu** `latest.json` (2 pagina's, terug tot 20 dec 23:29 NL): na 13:54 NL P3C-firmware, H2D-support, H2D of H2C, bedhechting, start-gcode, AMS, prijs van een printopdracht en een draad over 1-sterbeoordelingen. Kansrijk: 0.
+- **Prusa** (community.prusa3d.com, 2 pagina's): na 13:54 NL alleen mesh-bed-leveling op de CORE One L+. Kansrijk: 0.
+- **Snapmaker** (2 pagina's): laatste activiteit 13:40 NL, niets na 13:54. Kansrijk: 0.
+- **Creality** (2 pagina's): laatste activiteit 13:00 NL, niets na 13:54. Kansrijk: 0.
+- **LulzBot**: laatste activiteit 16 dec, niets nieuws. Kansrijk: 0.
+
+Nieuwe draden: 0, conceptteksten: 0 (de claimlijst is dus niet nodig geweest). Niets gedownload, niets geplaatst, geen DM.

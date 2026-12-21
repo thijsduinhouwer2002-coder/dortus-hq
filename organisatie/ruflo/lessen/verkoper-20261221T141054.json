@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261221T141054",
+   "namespace": "dortus",
+   "value": "MakerForums latest.json 10 pagina's dekt 8 maanden; geen figuurvragen, vooral laser en CNC. MakerLab-forum is stil; makers met eigen tool en open disclaimer worden daar getolereerd",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1797862254697,
+   "updatedAt": 1797862254697
+  }
+ ]
+}
