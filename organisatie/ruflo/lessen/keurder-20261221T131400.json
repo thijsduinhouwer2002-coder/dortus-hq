@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261221T131400",
+   "namespace": "dortus",
+   "value": "Controle na toepassen: pin de commit-hash, want HEAD schuift door; vergelijk diff-blok met git diff los van hashlengte in index-regels",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797858840540,
+   "updatedAt": 1797858840540
+  }
+ ]
+}
