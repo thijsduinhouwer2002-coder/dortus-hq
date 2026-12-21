@@ -39,3 +39,26 @@ Akkoord: nee
 
 ## Eindoordeel: NIET AKKOORD
 Alleen moet 1; na die wijziging nakeuren op dat punt plus opnieuw apply --check.
+
+## Nakeuring, ma 21 dec 2026 14:19 NL, Lotte
+Gekeurd: vindbaar-vroid.patch herzien (vier hunks: title en description, FAQ in JSON-LD, lede, FAQ zichtbaar), tegen een verse curl van https://dortus.com/avatar/vroid-figure/ (14:18).
+
+| # | Punt | JA/NEE | Bewijs |
+|---|---|---|---|
+| 1 | Moet 1 opgelost | JA | lede: "a 3D printed figure of your avatar, as STL parts ready to print." Geen "print yourself" meer (0 keer); de alinea zegt daarna "Print it at home or at a print service", dat sluit nu aan |
+| 2 | Mag 1 "in any pose" | JA | nu "in the pose you pick" |
+| 3 | Mag 2 Live2D uitsluiten | JA | "VRoid or VRM VTuber avatar" |
+| 4 | Mag 3 gratis figuur preciezer | JA | "Free sample figure STL to print first." Klopt met /avatar/free-kit/ |
+| 5 | Mag 4 FAQ "all the main joints" | JA | 0 keer na de patch. Nieuw: "tries the main joints in one click ... Results vary by model: check every joint before you print." Eerlijk, sluit aan op docs #resultaten |
+| 6 | JSON-LD geldig en gelijk aan zichtbare FAQ | JA | het ene ld+json-blok parst met json.loads (FAQPage); antwoordtekst letterlijk gelijk aan de zichtbare details-tekst |
+| 7 | Lengtes | JA | title 62 tekens (ongewijzigd), description 156 (onder 160) |
+| 8 | Prijs of korting | JA | geen prijs in de description, $19 in de FAQ klopt met de knoppen |
+| 9 | apply --check en -R --check op verse kopie | JA | beide ok |
+
+Cijfers: duidelijkheid 8, eerlijkheid 9, verkoopkracht 8.
+
+Mag (niet blokkerend):
+1. "tries the main joints" klinkt zwakker dan nodig. "places the main joints in one click ... Results vary by model" is net zo eerlijk, want de zin erna zegt al dat het per model verschilt.
+2. Lede: "a 3D printed figure ... as STL parts ready to print" zegt twee keer printen; "a figure of your avatar, as STL parts ready to print" leest strakker.
+
+## Eindoordeel nakeuring: AKKOORD

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T132047",
+   "namespace": "dortus",
+   "value": "Voorpagina dortus.com heeft CRLF; git diff via rtk-hook strijkt CR weg, maak site-patches met diff -u en a/ b/ labels",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797859248006,
+   "updatedAt": 1797859248006
+  }
+ ]
+}
