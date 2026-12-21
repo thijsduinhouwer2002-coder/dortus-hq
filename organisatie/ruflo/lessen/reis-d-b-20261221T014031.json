@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-reis-d-b-20261221T014031",
+   "namespace": "dortus",
+   "value": "nek: te kleine kogel gaat altijd door naar volgende plek (continue voor verder-toets); cj-maat logt alleen plekken met kogel, zonder kandidaatindex, dus nek_ruim niet aantoonbaar",
+   "tags": [
+    "reis-d-b"
+   ],
+   "createdAt": 1797817231388,
+   "updatedAt": 1797817231388
+  }
+ ]
+}
