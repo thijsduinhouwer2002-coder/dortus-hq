@@ -40,3 +40,8 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 ## Stand per rol
 | Tijd NL | Rol | Stand |
 |---|---|---|
+| 21 dec 12:33 | 2 Kooproute | free-kit LIVE (dortus-site af86966, curl GEZIEN); meetvenster 48 u loopt tot 23 dec ±13:00 NL. Superhive-check loopt (rol-kooproute). |
+| 21 dec 12:33 | 5 Meter | nulmeting en klikproef-voorbereiding loopt (rol-meter). |
+| 21 dec 12:33 | 3 Bereik | Short Neck eerlijkheidscheck loopt (rol-bereik). |
+| 21 dec 12:33 | 1 Verkoper | GEBLOKKEERD sinds 21 dec 00:08: thijs@dortus.com vraagt verificatie (Thijs). 3 gekeurde mails klaar. |
+| 21 dec 12:33 | 4 Product | wacht tot na Superhive-voorbereiding (plan). |
