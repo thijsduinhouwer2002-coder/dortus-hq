@@ -72,3 +72,14 @@ Akkoord: ja
 | Zou Thijs er trots op zijn? | 8 | Houdt zich aan de huisregel (geen streepje), en de controle werkt. |
 
 Moet: geen. Kan: na het plaatsen de controle uit Plaatsen draaien en de uitkomst in geplaatst.md zetten.
+
+## Daan
+Wat ik keurde: titel Gumroad Pro versie 2, als koper die in Google en Gumroad scrolt (ma 21 dec, curl op og:title van onze pagina, Cleave en CatPin, GEZIEN).
+Akkoord: ja
+
+- Leest goed: naam, wat het is, droom. De haakjes lezen rustiger dan Cleave ("Cleave - Blender Add-on to Split & Cut  Models ... Ball Joints)", 125 tekens, trefwoordenlijst) en zijn even duidelijk als CatPin ("CatPin - Blender Add-on for Splitting 3D Models for Printing", 60 tekens). Wij zijn de enige met een droom.
+- Afkappen: de eerste 60 tekens (bash) zijn "Click Joints Pro (Blender add-on): your VRoid character as a". In Google valt "poseable 3D print" dus weg (GOK, Google kapt rond 60 tekens). "your VRoid character as a..." maakt nog nieuwsgierig, en Cleave wordt veel harder afgekapt. Op Gumroad zelf en in de pagina staat de hele titel.
+- Droom komt over: ja, VRoid-figuur blijft in beeld; "3D print" moet in Google dan uit de beschrijving komen.
+
+Moet: geen.
+Kan: na plaatsen in Search Console of met een zoekopdracht "click joints pro" kijken welke titel Google echt toont; als "3D print" structureel wegvalt, "Click Joints Pro for Blender: ..." (73) alsnog proberen.
