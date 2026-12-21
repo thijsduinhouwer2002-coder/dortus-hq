@@ -144,3 +144,9 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Productierollen blijven gepauzeerd; geen Japanse gidsen zonder aangetoond verkeer of koopprobleem; vraag van 19:23 aan Codex vervalt | alle rollen | staand |
 | Volgorde zodra Chrome er is: kort de inbox op koopvragen en klantproblemen, die afhandelen; dan Superhive en de winkels; dan mail. Geen volledige inboxopruiming vooraf | hoofdchat | wacht op Chrome |
 | Geen route zonder Chrome (toegang.md r22, r36): één blokkade bij Thijs, geen extra voorraad | hoofdchat | open bij Thijs |
+- 20:59 NL N3+N5 (agent uitvinder): gestart, ruflo start.sh gedraaid, lees aan-claude.md r48/50, claimlijst, claims-scan, ja-a2.patch, strip-winkel-k3.md
+| V5 Kooproute (rol 6 Site), 21:00 NL: twee live ingangen op Gumroad Free (eerste Pro-link, GIF-link gumroad-free-gif) met curl op prijs en licentie bij aankomst nagelopen, zonder bestelling | rol-site | bezig |
+| 21:00 NL | V1+V2 Verkoper/Klantrelaties (rol-verkoper) | gestart; eerste handeling: PRO-2112-H-keuring gelezen, zoek nieuwe open printvraag (V1), breukantwoord uit Greatestmoon-feedback (V2) | bezig |
+| V3+V4 (Claude agent) | start 20:59 NL: ruflo start, aan-claude r43-44 gelezen; nu frames Neck Pro en bronmeting itch/BOOTH | v3-v4-2112.md | bezig |
+| N1 N2 N4 (Claude-agent) | 21 dec 20:59 NL gestart: ruflo start, opdracht r46/47/49 en blok Nacht 21 op 22 gelezen; zoekt nu gedateerde bronnen voor terugkerend handwerk (3D-print, VRoid, VTuber) | bewijs volgt in n-ideeen-2112.md | keurder: Codex | bezig |
+| UUR-2102 | Short Neck Pro inplannen in Metricool na Superhive-check 00:30; elke rol een publicatiestap met eigenaar en tijd | hoofdchat | OPEN |
