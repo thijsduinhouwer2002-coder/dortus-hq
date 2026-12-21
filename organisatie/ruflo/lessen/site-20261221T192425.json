@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261221T192425",
+   "namespace": "dortus",
+   "value": "BOOTH-HTML toont elk beschrijvingsblok twee keer (mobiel+desktop): telling in HTML is 2x de editor; lees blokken via p.js-autolink en h2",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797881066007,
+   "updatedAt": 1797881066007
+  }
+ ]
+}
