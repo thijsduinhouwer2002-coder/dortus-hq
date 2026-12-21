@@ -129,3 +129,9 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 | Nieuwe strip: STL plus log (regel FOUTEN) ophalen waar hij gemaakt is (Codex cloud), als artefact buiten git met broncommit; anders opnieuw maken via Blender zodra RAM het toelaat | Codex cloud, hoofdchat | wacht |
 | Daarna rol 4 gravures en per deel 1 lichaam, dan onafhankelijke slicerkeuring van hetzelfde bestand; slicerkeuring is geen fysieke passing | rol 4, keurder | wacht op bestand |
 | Een bestandsoplevering is pas compleet met werkende download, bronversie, log en bekende beperkingen | alle rollen | staand |
+
+## Besluiten UUR-1833
+| Besluit | Eigenaar | Status |
+|---|---|---|
+| Plaatsblok van vanavond terugbrengen tot één definitieve, gekeurde versie: bestemming, plaktekst, variant en curl-controle; zonder G1 | rol 2 | gestart |
+| Tijdens blokkades alleen werken aan een ontbrekend onderdeel van de eerstvolgende publicatie; anders blijven de rollen gepauzeerd | alle rollen | staand |
