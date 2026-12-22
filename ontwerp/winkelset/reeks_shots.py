@@ -23,7 +23,7 @@ if "sleutels" in _O:   # [beeldje, houding, uit elkaar, extra draai, kleur]; daa
         _t = 0 if _a is _b else (_i - _a[0]) / (_b[0] - _a[0]); _z = 1 - (1 - _t) ** 3 if _a[1:3] != _b[1:3] else _t; _p, _q = _houding(_a[1]), _houding(_b[1])
         SHOTS[f"{_NAAM}/{_i + 1:04d}"] = _shot({k: _meng(_p.get(k, 0), _q.get(k, 0), _z) for k in {**_p, **_q}}, _a[2] + (_b[2] - _a[2]) * _z, _a[3] + (_b[3] - _a[3]) * _t, _a[4])
     if os.environ.get("ALLEEN"): SHOTS = {k: v for k, v in SHOTS.items() if k.split("/")[1] in [f"{int(x):04d}" for x in os.environ["ALLEEN"].split(",")]}  # proef: een paar beeldjes
-elif not _O.get("bewaar"): SHOTS[_NAAM] = _shot(_houding(_O["houding"]), _O.get("uit", _C.get("uit", 0)), 0, _O.get("kleur", "eigen"))
+elif not _O.get("bewaar"): SHOTS[_NAAM] = _shot(_houding(_C.get("houding", _O["houding"])), _O.get("uit", _C.get("uit", 0)), 0, _O.get("kleur", "eigen"))
 os.environ["SHOTS"] = ",".join(SHOTS); os.environ.pop("KLEUR", None)
 
 def _plek(d, bij): o = d if bij == "kind" else OUDER[d]; return P[o].matrix_world @ RUST[o].inverted() @ J[d]["p"]

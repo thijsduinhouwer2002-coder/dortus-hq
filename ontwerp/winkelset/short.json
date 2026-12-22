@@ -1,0 +1,26 @@
+{
+ "uitleg": "Renders voor de Short yt-winkel-2512 (n3-2212-1505.md), 1080x1920, 30 beelden per seconde, met de houten tekenpop in plaats van de robot. Eigen bestand naast reeks.json. R3 loopt naadloos over in R1: draaihoek overal 0,2 graad per beeld, R1 begint op -26, R3 eindigt op -26,2.",
+ "renders": "../../../dortus-uitgaven/winkelset-2212/short-2512",
+ "figuren_map": "C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212/figuren",
+ "voor": {"tekenpop": "-y"},
+ "cameras": {
+  "short": {"draai": -26, "afst": 1.65, "zc": 0.24, "zd": 0.135, "lens": 98, "f": 5.6},
+  "dichtbij": {"draai": -35, "afst": 0.8, "zc": 0.32, "zd": 0.3, "lens": 230, "f": 8}
+ },
+ "houdingen": {
+  "POP_STAP": "houding((\"neer\",24,2,22),(\"op\",22,10,112),(19,58),(0,0),(0,-9,4))",
+  "POP_ANDERS": "houding((\"op\",22,10,112),(\"neer\",-4,2,22),(0,0),(19,58),(0,9,4))",
+  "RECHT": "houding((\"neer\",0,0,0),(\"neer\",0,0,0))",
+  "KNIE_VOL": "houding((\"neer\",0,0,0),(\"neer\",0,0,0),(0,0),(0,115))",
+  "SCHOUDER_A": "houding((\"neer\",18,0,20),(\"neer\",18,0,20))"
+ },
+ "opnames": {
+  "R1": {"wat": "grijs draait, op beeld 43 kleur en uit elkaar, open draait door, 123 beelden", "figuur": "tekenpop", "camera": "short", "maten": ["1080x1920"], "sleutels": [[0, "POP_STAP", 0, 0, "grijs"], [41, "POP_STAP", 0, 8.2, "grijs"], [42, "POP_STAP", 0.06, 8.4, "eigen"], [60, "POP_STAP", 0.8, 12, "eigen"], [122, "POP_STAP", 0.8, 24.4, "eigen"]]},
+  "R2": {"wat": "knie schuift dicht, buigt tot de stop, wacht, gaat terug, 96 beelden = 3,2 s", "figuur": "tekenpop", "camera": "dichtbij", "doel": "right shin", "toon": ["right thigh", "right shin"], "koel": true, "maten": ["1080x1920"], "sleutels": [[0, "RECHT", 0.3, 0, "eigen"], [11, "RECHT", 0.3, 0, "eigen"], [23, "RECHT", 0, 0, "eigen"], [44, "KNIE_VOL", 0, 0, "eigen"], [59, "KNIE_VOL", 0, 0, "eigen"], [79, "RECHT", 0, 0, "eigen"], [95, "RECHT", 0.3, 0, "eigen"]]},
+  "R3": {"wat": "open in een andere houding, neemt de eerste houding aan, delen dicht, 63 beelden", "figuur": "tekenpop", "camera": "short", "maten": ["1080x1920"], "sleutels": [[0, "POP_ANDERS", 0.8, -12.6, "eigen"], [4, "POP_ANDERS", 0.8, -11.8, "eigen"], [28, "POP_STAP", 0.8, -7.0, "eigen"], [46, "POP_STAP", 0, -3.4, "eigen"], [62, "POP_STAP", 0, -0.2, "eigen"]]},
+  "R3-grijs": {"wat": "de laatste 12 beelden van R3 in grijs, voor de overvloeier", "figuur": "tekenpop", "camera": "short", "maten": ["1080x1920"], "sleutels": [[0, "POP_STAP", 0, -2.4, "grijs"], [11, "POP_STAP", 0, -0.2, "grijs"]]},
+  "K-hout": {"wat": "kleurkeuze: open in hout, stil", "figuur": "tekenpop", "camera": "short", "houding": "POP_STAP", "uit": 0.8, "kleur": "eigen", "maten": ["1080x1920"]},
+  "K-kleur": {"wat": "kleurkeuze: open in paars, groen en roze, stil", "figuur": "tekenpop", "camera": "short", "houding": "POP_STAP", "uit": 0.8, "kleur": "C", "maten": ["1080x1920"]},
+  "S-kogel": {"wat": "extra: kogel en kom van de tekenpop dichtbij, stil, voor 4,1 tot 6,6 s", "figuur": "tekenpop", "camera": "dichtbij", "houding": "SCHOUDER_A", "uit": 0.45, "doel": "right upper arm", "toon": ["torso", "right upper arm", "right forearm"], "koel": true, "wijk": {"draai": -15, "lens": 300, "f": 18}, "maten": ["1080x1920"]}
+ }
+}

@@ -1,0 +1,161 @@
+"""Controle van de andere winkels na Gumroad Pro (V5, 22 dec 2026, 15:30). Leest alleen, wijzigt niets.
+Winkels: free, bundel, profiel (Gumroad), itch-pro, itch-free, superhive.
+python winkelset-controle-winkels.py vooraf <winkel> <map met beelden>            alles klaar? wat verandert er aan de links?
+python winkelset-controle-winkels.py tel <winkel>                                 wat staat er nu openbaar (oud of nieuw)
+python winkelset-controle-winkels.py live <winkel> <map met beelden>              openbare pagina = wat wij wilden?
+python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>      Superhive geeft 403: bewaar de paginatekst uit Chrome als bestand
+Opties: --vroid (G gekeurd: dus met beeld 3), --zonder 6,F3 (die opnames zijn er nog niet), --na-actie (vanaf 27 dec),
+--hoofd 1|1c|oud (1d won de blinde test niet: ander hoofdbeeld, of het oude laten staan). Uitgang 0 = goed."""
+import csv, hashlib, html, json, os, re, subprocess, sys
+from PIL import Image
+sys.stdout.reconfigure(encoding="utf-8")
+HQ = os.path.abspath(__file__).replace("\\", "/").rsplit("/organisatie/", 1)[0]
+TEKSTEN, OUD = HQ + "/ontwerp/winkelset/teksten/", os.path.dirname(HQ) + "/dortus-uitgaven/winkelset-2212/oud-live/"
+A = sys.argv[1:]; waarde = lambda n: A[A.index(n) + 1] if n in A else None
+VROID, NA = "--vroid" in A, "--na-actie" in A
+ZONDER = set(filter(None, (waarde("--zonder") or "").split(","))) | (set() if VROID else {"3"})
+G = "https://duinhouwer8.gumroad.com/l/"
+W = {
+ "free": dict(url=G + "click-joints-free", tekst="gumroad-free-klaar.html", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif", "8-en-1920x1080.jpg"], tegel="tegel-free-en-1200x1200.jpg", cent=0, oud="gumroad:click-joints-free", kopie="gumroad_click-joints-free.json"),
+ "bundel": dict(url=G + "pose-and-print-bundle", tekst="gumroad-bundel-klaar.html", rij=["tegel-bundel-en-1920x1080.jpg"], tegel="tegel-bundel-en-1200x1200.jpg", cent=2700, oud="gumroad:pose-and-print-bundle", kopie="gumroad_pose-and-print-bundle.json"),
+ "profiel": dict(url="https://duinhouwer8.gumroad.com/", tekst="gumroad-profiel-klaar.html", rij=["profiel-en-1920x800.jpg"], oud="gumroad:profiel", kopie="gumroad_profiel.html"),
+ "itch-pro": dict(url="https://thijs-dortus.itch.io/click-joints-pro", tekst="itch-pro.html", cover="1d-en-630x500.jpg", rij=["1d-en-1920x1080.jpg", "4-960x540.gif"], oud="itch:click-joints-pro", kopie="itch_click-joints-pro.html",
+                  beeld={"2": "2-960x540.gif", "3": "3-en-1920x1080.jpg", "5": "5-960x540.gif", "6": "6-960x540.gif", "7": "7-en-1920x1080.jpg", "8": "8-en-1920x1080.jpg"}),
+ "itch-free": dict(url="https://thijs-dortus.itch.io/click-joints", tekst=None, cover="F1-en-630x500.jpg", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif"], intekst=["8-en-1920x1080.jpg"], oud="itch:click-joints", kopie="itch_click-joints.html"),
+ "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1d-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "345678"], oud="superhive:pro",
+                   beeld={"2": "4-en-2400x1200.jpg", **{n: f"{n}-en-2400x1200.jpg" for n in "35678"}}),
+}
+HOOFD = waarde("--hoofd") or "1d"
+if HOOFD not in ("1d", "1", "1c", "oud"): sys.exit("--hoofd is 1, 1c of oud")
+for w_ in W.values():
+    ander = lambda f: None if f and f.startswith("1d-") and HOOFD == "oud" else f and f.replace("1d-", HOOFD + "-")
+    w_["oudecover"] = bool(w_.get("cover")) and ander(w_["cover"]) is None
+    if "cover" in w_: w_["cover"] = ander(w_["cover"])
+    w_["rij"] = [ander(f) for f in w_["rij"] if ander(f)]
+NIET = ["CONCEPT", "[BEELD", "HIER BEELD", "ACTIE START", "PLACEHOLDER", "On your desk. In your hand", "In your hand.", "Sped up.", "wooden doll", "macOS", "the whole figure in one click"]
+fout, let = [], []
+
+
+def curl(u): return subprocess.run(["curl", "-sSL", "-m", "90", "-A", "Mozilla/5.0", html.unescape(u)], capture_output=True).stdout
+def sha(b): return hashlib.sha256(b).hexdigest()
+def kaal(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<!--.*?-->|<[^>]+>", " ", t, flags=re.S)))
+def schoon(t): return re.sub(r"\s+", "", kaal(t).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"'))
+def mag(f): return f.split("-")[0] not in ZONDER
+def links(t): return {html.unescape(u) for u in re.findall(r'href="([^"]+)"', t) if u.startswith("http")}
+
+
+def onze_tekst(w):
+    """Het plakbestand zoals het op de pagina hoort: zonder commentaar, zonder beelden die niet meedoen en hun onderschrift."""
+    if not w["tekst"]: return "", list(w.get("intekst", []))
+    t = open(TEKSTEN + w["tekst"], encoding="utf8").read()
+    if NA: t = re.sub(r"<!-- ACTIE START.*?ACTIE EINDE -->", "", t, flags=re.S)
+    beelden = []
+    for m in list(re.finditer(r"<!-- HIER BEELD (\w+): ([\w-]+\.(?:jpg|gif)).*?-->|<p>\[BEELD (\w+)\]</p>", t, flags=re.S)):
+        n = m[1] or m[3]; f = m[2] or w.get("beeld", {}).get(n)
+        if n in ZONDER: t = re.sub(re.escape(m[0]) + r"\s*<p><em>.*?</em></p>", "", t, count=1, flags=re.S)
+        elif f: beelden.append(f)
+    return re.sub(r"<!--.*?-->|<p>\[BEELD \w+\]</p>", "", t, flags=re.S), beelden
+
+
+def oude(w):
+    with open(OUD + "lijst.csv", encoding="utf-8-sig") as f: return {r["sha256"]: f"oud beeld van {r['plek']}, {r['positie']}" for r in csv.DictReader(f, delimiter=";") if r["plek"].split(":")[0] in ("gumroad", "itch", "superhive") and "profielfoto" not in r["positie"]}
+
+
+def pagina(naam, w):
+    """(beschrijving html, rij, cover of tegel, rest) van de openbare pagina."""
+    if naam == "profiel":
+        t = html.unescape(curl(w["url"]).decode("utf8", "replace")).replace("\\/", "/"); i = t.index('"sections":['); d = json.JSONDecoder().raw_decode(t[i + 11:])[0]
+        rijk = [s["text"] for s in d if s["type"] == "SellerProfileRichTextSection"]; b, txt, href = [], [], []
+        def loop(n):
+            if n.get("type") == "image": b.append(n["attrs"]["src"])
+            if n.get("type") == "text": txt.append(n["text"]); href.extend(m["attrs"]["href"] for m in n.get("marks", []) if m["type"] in ("link", "tiptap-link"))
+            for x in n.get("content", []): loop(x)
+            if n.get("type") in ("paragraph", "heading"): txt.append("\n")
+        for r in rijk: loop(r)
+        bio = re.search(r'"bio":"((?:[^"\\]|\\.)*)"', t); return html.escape("".join(txt)) + "".join(f'<a href="{html.escape(h)}"></a>' for h in href), b, None, dict(bio=bio and bio[1])
+    if naam.startswith("itch"):
+        t = curl(w["url"]).decode("utf8", "replace"); i = t.index('class="formatted_description'); e = [x for x in (t.find('class="more_information', i), t.find('class="download', i)) if x > 0]
+        m = re.search(r'og:image"[^>]*content="([^"]+)|content="([^"]+)"[^>]*og:image"', t)
+        return t[i:min(e + [len(t)])], [x[0] or x[1] for x in re.findall(r'<a[^>]+href="([^"]+)"[^>]*data-image_lightbox|<a[^>]+data-image_lightbox[^>]*href="([^"]+)"', t)], m and (m[1] or m[2]), {}
+    j = json.loads(curl(w["url"] + ".json")); p = j.get("product", j)
+    return p["description_html"], [c.get("original_url") or c.get("url") for c in p["covers"]], p.get("thumbnail_url"), dict(cent=p["price_cents"])
+
+
+def vooraf(naam, w, map_):
+    tekst, beelden = onze_tekst(w); alles = [f for f in w["rij"] if mag(f)] + [x for x in (w.get("cover"), w.get("tegel")) if x] + [b for b in beelden if mag(b)]
+    print("beelden:", ", ".join(dict.fromkeys(alles)))
+    for f in dict.fromkeys(alles):
+        p = f"{map_}/{f}"
+        if not os.path.exists(p): fout.append(f"ontbreekt: {f}" + (" (staat in OPNIEUW)" if os.path.exists(f"{map_}/OPNIEUW/{f}") else "")); continue
+        im = Image.open(p); maat = tuple(map(int, re.search(r"(\d+)x(\d+)\.", f).groups())); mb = os.path.getsize(p) / 1e6; gif = f.endswith("gif")
+        if gif and (abs(im.width / im.height - maat[0] / maat[1]) > .02 or getattr(im, "n_frames", 1) < 10): fout.append(f"{f}: verhouding fout of beweegt niet")
+        if not gif and im.size != maat: fout.append(f"{f}: {im.size}, moet {maat}")
+        if mb > (3 if naam.startswith("itch") else 5): fout.append(f"{f}: {mb:.1f} MB, hooguit {3 if naam.startswith('itch') else 5}")
+    if naam != "profiel": let.append("met VRoid G: Pro plaatste daar 8 gewrichten en sloeg de nek over; zeg bij G nergens negen" if VROID else "zonder VRoid: kijk zelf of er in 1d, 2 en tegel-bundel geen VRoid staat")
+    if naam in ("itch-pro", "superhive") and "Yte--ysR1ZI" not in tekst: let.append("geen verwijzing naar de YouTube-film in de tekst")
+    k = kaal(tekst)
+    for z in NIET:
+        if z in k: fout.append("tekstbestand: mag niet: " + z)
+    if w.get("kopie") and w["tekst"] and naam != "profiel":
+        o = open(OUD + "teksten-1415/" + w["kopie"], encoding="utf8").read()
+        if w["kopie"].endswith("json"): j = json.loads(o); o = j.get("product", j)["description_html"]
+        else: i = o.index('class="formatted_description'); o = o[i:o.find('class="more_information', i)]
+        for u in sorted(links(o) - links(tekst)): let.append("deze link verdwijnt (meetgegevens!): " + u)
+
+
+def live(naam, w, map_):
+    tekst, beelden = onze_tekst(w); beelden = [b for b in beelden if mag(b)]; rij_wil = [f for f in w["rij"] if mag(f)]; oud = oude(w)
+    if naam == "superhive":
+        if not waarde("--pagina"): sys.exit("Superhive geeft 403 met curl. Bewaar de paginatekst uit Chrome en geef --pagina <bestand>.")
+        d = open(waarde("--pagina"), encoding="utf8").read(); rij, voor, rest = None, None, {}
+        let.append("beelden, prijs en galerij van Superhive ziet dit script niet: lijst in het plaatsplan met het oog afvinken")
+    else: d, rij, voor, rest = pagina(naam, w)
+    def wat(u): b = curl(u); return b, oud.get(sha(b))
+    if rij is not None:
+        gezien = [(u, *wat(u)) for u in rij]; print(len(rij), "beelden in de rij:", ", ".join(o or "nieuw" for _, _, o in gezien))
+        if voor: vb, vo = wat(voor); print("cover of tegel:", vo or "nieuw")
+        if map_ is None: return
+        mist = [f for f in rij_wil + [x for x in (w.get("cover"), w.get("tegel")) if x] if not os.path.exists(f"{map_}/{f}")]
+        if mist: fout.append("vergelijken kan niet, niet in de map: " + ", ".join(mist)); return
+        eigen = lambda f: sha(open(f"{map_}/{f}", "rb").read())
+        if len(rij) != len(rij_wil): fout.append(f"{len(rij)} beelden in de rij, moet {len(rij_wil)}")
+        for i, ((u, b, o), f) in enumerate(zip(gezien, rij_wil), 1):
+            if o: fout.append(f"plek {i}: {o}")
+            elif sha(b) != eigen(f): fout.append(f"plek {i} is niet precies {f}: met het oog vergelijken")
+        f = w.get("cover") or w.get("tegel")
+        if w["oudecover"]: let.append("het oude hoofdbeeld staat er nog, zoals gevraagd" if vo else "het oude hoofdbeeld is weg, maar je vroeg --hoofd oud")
+        if f and not voor: fout.append("cover of tegel ontbreekt")
+        elif f and vo: fout.append("cover of tegel: " + vo)
+        elif f and sha(vb) != eigen(f): let.append(f"cover of tegel is niet byte voor byte {f} (kan verkleind zijn): met het oog vergelijken")
+        if naam != "profiel":
+            it = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', d) if "ytimg" not in u]
+            if len(it) != len(beelden): fout.append(f"{len(it)} beelden in de tekst, moet {len(beelden)}: {', '.join(beelden)}")
+            for u in it:
+                b, o = wat(u)
+                if o or "gratis-vs-pro-staand" in u: fout.append("in de tekst: " + (o or "oude GIF van dortus.com"))
+                elif len(b) < 5000: fout.append("in de tekst laadt een beeld niet: " + u)
+    nu = schoon(d)
+    for a in re.findall(r"<(?:p|li|h[1-4])>(.*?)</(?:p|li|h[1-4])>", tekst, flags=re.S):
+        if schoon(a) and schoon(a) not in nu: fout.append("alinea ontbreekt of wijkt af: " + re.sub(r"<[^>]+>", "", a)[:80])
+    if naam != "superhive":
+        for u in links(tekst) - links(d): fout.append("link ontbreekt: " + u)
+    k = kaal(d)
+    for z in NIET:
+        if z in k and not (naam == "itch-free"): fout.append("mag niet: " + z)
+    if "cent" in w and rest["cent"] != w["cent"]: fout.append(f"prijs {rest['cent']}, moet {w['cent']}")
+    if naam == "profiel":
+        wil = re.search(r"BIO[^\n]*\n(.*?)\n-->", open(TEKSTEN + w["tekst"], encoding="utf8").read(), flags=re.S)[1].strip()
+        if rest["bio"] != wil: fout.append(f"bio is: {rest['bio']}")
+
+
+def main():
+    a = [x for i, x in enumerate(A) if not x.startswith("--") and not (i and A[i - 1] in ("--zonder", "--pagina", "--hoofd"))]
+    if len(a) < 2 or a[0] not in ("vooraf", "tel", "live") or a[1] not in W or (a[0] != "tel" and len(a) < 3): sys.exit(__doc__)
+    if a[0] == "vooraf": vooraf(a[1], W[a[1]], a[2])
+    else: live(a[1], W[a[1]], a[2] if a[0] == "live" else None)
+    for x in let: print("LET OP", x)
+    if a[0] != "tel": print("\n".join("FOUT " + f for f in fout) or "GOED")
+    sys.exit(1 if fout else 0)
+
+
+main()

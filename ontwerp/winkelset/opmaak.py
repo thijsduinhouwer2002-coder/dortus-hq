@@ -514,7 +514,7 @@ def beeldjes(map_, naam, werk):
 
 def maak_gif(beeld, fmt, map_, uit, mb):
     """Legt de vaste opmaaklaag over alle beeldjes en zoekt de mooiste instelling die onder de grens blijft."""
-    W, H = map(int, fmt.split("x")); g = beeld["gif"]
+    W, H = map(int, fmt.split("x")); g = beeld["gif"]; beeld = {**beeld, "renderlabel": g.get("renderlabel", beeld.get("renderlabel", "3D render"))}
     with tempfile.TemporaryDirectory() as werk:
         if "drietallen" in g:
             rijen, mist, op = [], [], set()
@@ -529,7 +529,11 @@ def maak_gif(beeld, fmt, map_, uit, mb):
         else:
             namen = g["panelen"] if "panelen" in g else [g["render"]]; r = [beeldjes(map_, n, werk) for n in namen]; mist = [n + "/" for n, x in zip(namen, r) if not x]
             if mist: return None, mist, []
-            lijst = [list(x) for x in zip(*r)]; noten = []
+            lijst = [list(x) for x in zip(*r)]; noten = []; nrs = None
+            if g.get("stukken"):  # alleen deze delen van de opname, in volgorde: [["begin", "klik+2"], ...]
+                dl = opname_delen(map_, namen[0]); gr = [[moment(dl, w) for w in s] for s in g["stukken"]]
+                if any(k is None for s in gr for k in s): return None, [f"{namen[0]} met opname.json"], []
+                nrs = [k for a, z in gr for k in range(a, min(z + 1, len(lijst)))]; lijst = [lijst[k] for k in nrs]
             if "panelen" in g: vakken = verdeel(paneelzone(fmt, False, beeld), len(namen), fmt); pil = [(v, p, k) for v, p, k in zip(vakken, g.get("pillen", [""] * len(namen)), g.get("pilkant", ["links"] * len(namen)))]; basis = kamer(map_, fmt)
             else: vakken, pil, basis = [(0, 0, W, H)], [], None
         eerste = lijst[0][0]; fig, gewr = lees_vak(eerste, g.get("figuur") or (.56, .03, .9, .97))
@@ -543,6 +547,7 @@ def maak_gif(beeld, fmt, map_, uit, mb):
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "2", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", fmt, "-r", str(g.get("fps", 20)), "-i", "-", "-c:v", "ffv1", str(klaar)], stdin=subprocess.PIPE)
         vorige = None
         for bnr, rij in enumerate(lijst):
+            if g.get("stukken"): bnr = nrs[bnr]  # tijdstip in de hele opname
             laag = next((q for k, q in reversed(stappen) if bnr >= k), laag)
             im = basis.copy() if basis else Image.new("RGB", (W, H))
             for p, v in zip(rij, vakken): im.paste(in_paneel(Image.open(p).convert("RGB"), v, None, True, passend=beeld.get("passend"))[0], v[:2])

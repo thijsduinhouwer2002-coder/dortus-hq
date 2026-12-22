@@ -1,6 +1,9 @@
-# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 14:45 NL
+# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 15:20 NL
 
-**Stand 14:45**
+**Stand 15:20**
+- **Ja van Thijs op het verwijderen is er** (14:59, `besluiten.md`): alleen de 74 uit `winkelset-weg-lijst.md`, en pas als het nieuwe beeld klaar en gekeurd is.
+- **N4, 15:09 (`winkelset-kopersroute.md`): de set van Gumroad Pro is nog niet vast.** 1d won de blinde test nog niet. Tot die gewonnen is, blijft het huidige hoofdbeeld op plek 1. N4 wil T eruit en VRoid G erin (8 gewrichten, nek overgeslagen). Wordt dat overgenomen, dan moeten de tabel in deel 1, de tekst en `winkelset-controle-gumroad.py` mee.
+- **Deel 2, 4, 6 en 7 zijn nu stap voor stap**, met een eigen controle: `winkelset-controle-winkels.py`.
 - **Eerst Gumroad Pro helemaal, openbaar gecontroleerd. Daarna pas Superhive en dortus.com** (UUR-1405). Niet vóór 17:00.
 - **Nieuwe reeks:** beeld 1 is nu `1d` (drie figuren naast elkaar, kop eronder), 7 is Before en After, 5 heeft de namen Hinge en Ball joint. Eerdere versies van 5 en 7 in `winkel/` (14:15) zijn oud.
 - **Twee smaken, kies vóór je begint.** *Zonder VRoid* (standaard): 7 covers, tekst `gumroad-klaar.html`. *Met VRoid*: 8 covers, tekst `gumroad-klaar-met-vroid.html`, alleen als G gekeurd is.
@@ -12,9 +15,15 @@
 **Terug kan altijd:** de oude beelden staan in `dortus-uitgaven/winkelset-2212/oud-live/`, 324 regels in `lijst.csv`. Onder "weg" staat steeds de naam van de kopie.
 
 ## 0. Vóór de eerste klik
-1. **Ja van Thijs op verwijderen.** Leg hem `winkelset-weg-lijst.md` voor, één keer voor alles. Zonder dat ja niet beginnen.
+1. **Ja van Thijs op verwijderen: er**, 22 dec 14:59. Geldt alleen voor de 74 uit `winkelset-weg-lijst.md`.
 2. **Alle beelden van één winkel klaar en gekeurd**, inclusief blinde test op beeld 1 en F1. Begin niet aan een winkel met een halve set.
-3. **Niet plaatsen tussen 15:30 en 17:00 NL.** Om 16:00 komt de Short Neck Pro live en stuurt bezoekers naar de winkels.
+3. **Vaste werkwijze per winkel (deel 2, 4, 6 en 7):**
+   - a. Kopieer de gekeurde beelden van die winkel naar een eigen map, `winkelset-2212/<winkel>-def/`. Daar verandert niets meer aan. Hieronder heet die `<map>`.
+   - b. `python winkelset-controle-winkels.py vooraf <winkel> <map>`. Alleen verder bij GOED.
+   - c. Verse kopie van de oude pagina bewaren. Dan pas wisselen.
+   - d. Na het opslaan `python winkelset-controle-winkels.py live <winkel> <map>`, met dezelfde opties.
+   - Winkels: `free`, `bundel`, `profiel`, `itch-pro`, `itch-free`, `superhive`. Opties: `--vroid`, `--zonder 6,F3`, `--hoofd 1|1c|oud` (1d wint de test niet), `--na-actie`.
+4. **Niet plaatsen tussen 15:30 en 17:00 NL.** Om 16:00 komt de Short Neck Pro live en stuurt bezoekers naar de winkels.
 
 ## 1. Gumroad Pro
 Hooguit 8 covers, nu 7.
@@ -82,20 +91,45 @@ Getest met een nagemaakte pagina: twee goede geven GOED, en vijf met elk één f
 
 De aparte landingspagina wacht: publiceren vraagt gumroad-cli met toestemming van Thijs.
 
-## 2. Superhive Pro (2400x1200, alleen stil)
-**Voor alle winkels hierna geldt:** hoofdbeeld is `1d`, zoals op Gumroad. Zonder VRoid vervalt `3` overal.
-Tekst akkoord: `teksten/superhive-product-page.html`, in dezelfde opslag of er vlak voor.
-Eén keer opslaan ("Image Gallery saved") en dan is de hele galerij gewisseld. Open eerst de pagina in Chrome en schrijf de echte volgorde op; ik heb die alleen uit ons logboek.
+## 2. Superhive Pro (hoofdchat, in Chrome; curl geeft 403)
+Beelden 2400x1200, alleen stil. Tekst: `teksten/superhive-product-page.html`. **Galerij en tekst worden los opgeslagen.** Een paar minuten nieuwe galerij met oude tekst is dus niet te vermijden; deze volgorde houdt dat kort en laat nergens een leeg vak.
 
-| Plek | Nieuw bestand | Weg (kopie in `oud-live/uit-repo/`) |
+| Plek | Nieuw | Weg (kopie in `oud-live/uit-repo/`) |
 |---|---|---|
-| Uitgelicht | `1d-en-2400x1200.jpg` | `superhive-pro_uitgelicht_...` |
-| Galerij 1 tot 6 | `3`, `4`, `5`, `6`, `7`, `8`, steeds `-en-2400x1200.jpg` | vergelijking, detail, **bureau achteraan** (1514974), r7 |
-| Film | blijft `Yte--ysR1ZI` tot er een nieuwe film is | geen |
+| Uitgelicht | `1d` | `superhive-pro_uitgelicht_Superhive-r2.jpg` |
+| Galerij, na de film | (`3`,) `4`, `5`, `6`, `7`, `8` | `..._vergelijk-r2-2400.jpg`, `..._detail-r2-2400.jpg`, r7 (1501720), oude omslag achteraan (1514974, **bureau**) |
+| Film | blijft `Yte--ysR1ZI` | geen |
 
-1. **Eerst de tekst:** r7 staat ook in de Overview en wordt daar uit de galerij geladen (1501720). Vervang dat beeld in de tekst en sla op. Anders ontstaat een leeg vak.
-2. Upload de zes galerijbeelden, zet het uitgelichte beeld, haal de oude weg, sla één keer op.
-3. Bekijk de openbare pagina in Chrome. Controleer ook dat de prijs $13.30 nog klopt.
+In de tekst:
+
+| Plek in het tekstbestand | Bestand |
+|---|---|
+| [BEELD 2] | `4-en-2400x1200.jpg`, want een GIF kan hier niet |
+| [BEELD 3] | `3-en-2400x1200.jpg`. Zonder VRoid: regel en onderschrift weg |
+| [BEELD 7], [BEELD 5], [BEELD 6], [BEELD 8] | het beeld met dat nummer |
+
+**Klaarleggen**
+1. Vooraf-controle `superhive` op GOED.
+2. **Oude tekst bewaren, hier hebben we nog geen actuele kopie van.** Kopieer uit de editor de HTML van Product Page en Documentation en alle FAQ's naar `oud-live/superhive/`. Zonder deze kopie niet verder.
+3. Schrijf de volgorde van de galerij op en noteer elk `productimage`-nummer dat in de oude Overview staat (zeker 1501720). Leg de vijf oude beelden naast onze kopieën. Klopt er een niet: eerst downloaden.
+4. Zie je 30% korting op de pagina ($13.30 en $34.30)? Zo niet, haal de actieregel uit de nieuwe tekst.
+
+**Wisselen**
+1. Galerij: nieuwe beelden erin, `1d` als uitgelicht, `vergelijk`, `detail` en de oude omslag eruit. **r7 en elk ander beeld uit de oude Overview blijft nog even, achteraan.** Opslaan: "Image Gallery saved."
+2. Kopieer de adressen van de nieuwe beelden en zet ze in de klaarliggende HTML op de plekken van [BEELD n].
+3. Product Page: hele tekst vervangen, opslaan: "Product Page saved." Titel, prijs, opties en bestand niet aanraken.
+4. Bekijk de openbare pagina: laden alle beelden in de tekst? Dan pas r7 en de andere achterblijvers uit de galerij, opslaan.
+
+**Documentatie en FAQ:** geen nieuwe tekst en geen wissel. Op 22 dec 05:06 bijgewerkt en gekeurd. Kijk alleen of er een oud beeld in staat en of niets de nieuwe pagina tegenspreekt (25 cm, 4.5 of nieuwer).
+
+**Controle in Chrome**
+- [ ] venster zonder inlog: uitgelicht is nieuw, galerij is 5 (of 6 met `3`) plus de film, geen bureau
+- [ ] elk beeld in de tekst laadt, nergens [BEELD, CONCEPT of ACTIE
+- [ ] prijs, korting, Personal en Studio als ervoor; de film speelt
+- [ ] 1366 en 390 breed; zoekkaart van Superhive toont het nieuwe beeld (kan later komen)
+- [ ] zichtbare paginatekst opslaan en `python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>`: elke alinea nagelopen
+
+**Terug:** oude HTML plakken en opslaan, oude beelden uploaden, uitgelicht terug, opslaan. Oude beelden krijgen een nieuw adres: zet dat ook in de oude Overview.
 
 ## 3. dortus.com, klaar als patch in twee delen
 Past op `42ff732`, kerstregels niet geraakt (0 regels). Per deel één commit, dus met git terug te draaien. Zinnen van V1 (14:30) staan er letterlijk in.
@@ -119,28 +153,104 @@ Past op `42ff732`, kerstregels niet geraakt (0 regels). Per deel één commit, d
 
 Tweede ronde, zelfde dag of later: `og-2026-12.jpg` (EN en JA), `figuren-2.jpg`, `home-joints.mp4`, `gratis-vs-pro.*`, `kit-d.jpg`, `pro-rig.jpg`, `bend.jpg`, `panel.jpg`, `poster-1200.jpg` en het perspakket.
 
-## 4. Gumroad-profiel en Free
-1. **Profiel:** banner wordt `profiel-en-1920x800.jpg` (weg: `profiel_banner.jpg`, **bureau**). Eén wissel, één keer opslaan.
-2. **Free:** upload `F1-en-1920x1080.jpg`, `F2-en-1920x1080.jpg`, `8-en-1920x1080.jpg` en `F3-960x540.gif`, zet F1 vooraan. Er is ruimte, dus daarna pas de twee oude weg (`click-joints-free_cover-1.jpg` met **bureau**, `cover-2.jpg`).
-3. Beeld in de beschrijving vervangen door `8-en-1920x1080.jpg`. Eigen tegel uploaden: `tegel-free-en-1200x1200.jpg`.
+## 4. Gumroad Free, daarna het profiel
+Welke manier (A of B) Gumroad volgt, weet je uit de proef bij Pro, deel 1 stap II.
+
+### Free
+| Plek | Nieuw | Weg (kopie in `oud-live/gumroad/`) |
+|---|---|---|
+| Cover 1 | `F1-en-1920x1080.jpg` | `click-joints-free_cover-1.jpg` (**bureau**) |
+| Cover 2 | `F2-en-1920x1080.jpg` | `click-joints-free_cover-2.jpg` |
+| Cover 3 | `F3-960x540.gif` | |
+| Cover 4 | `8-en-1920x1080.jpg` | |
+| Tegel | `tegel-free-en-1200x1200.jpg` | was er niet |
+| Tekst | `teksten/gumroad-free-klaar.html`, met F1, F2, F3 en 8 | oude tekst met cover 2 erin |
+
+Zet elk beeld direct boven zijn onderschrift; plek en alt staan in `teksten/LEESMIJ.md`.
+1. Vooraf-controle `free`. Is F3 er niet: `--zonder F3`, en laat in de tekst het onderschrift "Recorded in Blender with the free version..." weg. Free kan dan gewoon door.
+2. Verse kopie: `curl -s https://duinhouwer8.gumroad.com/l/click-joints-free.json > <kopiemap>/free-oud.json`.
+3. Beschrijving vervangen, beelden erin. Nog niet opslaan.
+4. Nieuwe covers erbij, F1 vooraan. Er is ruimte (hooguit 8), dus nooit leeg. Dan de twee oude weg. Tegel uploaden.
+5. Eén keer **Save changes**, "Changes saved!". Naam, summary, prijs 0 en bestanden niet aanraken, kopers niet mailen.
+6. Live-controle `free`. Kijk zelf: 390 breed, en de gratis download tot het scherm vóór bevestigen.
+
+**Terug:** `click-joints-free_cover-1.jpg` en `-2.jpg` uploaden, tekst uit `free-oud.json` (veld `description_html`), eigen tegel weg. Cover 2 ook weer in de tekst.
+
+### Profiel (na Pro en Free, want de tekst stuurt daarheen)
+| Plek | Nieuw | Weg |
+|---|---|---|
+| Banner | `profiel-en-1920x800.jpg` | `profiel_banner.jpg` (**bureau**) |
+| Tekst eronder | `teksten/gumroad-profiel-klaar.html` | er stond niets |
+| Bio | bovenin datzelfde bestand | "Blender add-ons for 3D printing your characters." |
+
+1. Vooraf-controle `profiel`: **nu al GOED**. Kopie van de oude pagina: `oud-live/teksten-1415/gumroad_profiel.html`.
+2. Zelfde tekstvak: nieuwe banner **boven** de oude zetten, tekst eronder, dan de oude banner weg. Opslaan. Profielfoto en productrij blijven.
+3. Bio wijzigen in Settings, opslaan.
+4. Live-controle `profiel`: banner, tekst, drie links en bio.
+
+**Terug:** `profiel_banner.jpg` terug, tekst weg, oude bio terug.
 
 ## 5. BOOTH gratis (9296940) en kit (9318023)
 Eén keer "Save to publish", dus geen gemengd moment. De Japanse versies staan nu in `reeks.json`, steeds `-ja-1200x1200.jpg`. Alleen F3 is er niet in het Japans.
 - Gratis: F1, F2, 8, dan de twee Japanse buigbeelden (plek 4 en 5) laten staan of F3. Weg: plek 1, 2, 3, 6, 7, 8, 9 en 10. **Plek 10 en 1 hebben het bureau.** Kopieën `9296940_1` tot `_10`.
 - Kit: **wacht**, zie deel 10 punt 1.
 
-## 6. itch (alles in één keer opslaan)
-| Pagina | Cover 630x500 | Beelden | Weg |
-|---|---|---|---|
-| Pro, tekst akkoord: `teksten/itch-pro.html` | `1d-en-630x500.jpg` | `2`, `4`, `5`, `6` als `-960x540.gif` (hooguit 3 MB), `3`, `7`, `8` als `-en-1920x1080.jpg` | cover en beeld 2 (**bureau**), beeld 1 en 3 |
-| Free | `F1-en-630x500.jpg` | `F1`, `F2`, `8` stil, `F3-960x540.gif` | cover en beeld 3 (**bureau**), beeld 1 en 2 |
+## 6. itch
+Eén keer **Save** zet cover, beelden en tekst tegelijk live, dus geen gemengd moment. GIF's hooguit 3 MB. **Nog niet te doen: de GIF's van 2, 4, 5, 6 en F3 ontbreken (15:07).**
 
-In de tekst van Free staat een GIF die van dortus.com komt (`gratis-vs-pro-staand.gif`). Vervang hem op itch door `8`, en laat het bestand op de site staan.
+### Pro
+| Plek | Nieuw | Weg (kopie in `oud-live/itch/`, naam `click-joints-pro_...`) |
+|---|---|---|
+| Cover | `1d-en-630x500.jpg` | `cover-og-image.jpg` (**bureau**) |
+| Screenshots | `1d-en-1920x1080.jpg`, `4-960x540.gif` | `screenshot-1.gif`, `-2.jpg` (**bureau**), `-3.jpg` |
+| Tekst | `teksten/itch-pro.html` | oude tekst |
+| In de tekst | [BEELD 2], [5], [6]: `-960x540.gif`. [3], [7], [8]: `-en-1920x1080.jpg` | |
+| Trailer | blijft `Yte--ysR1ZI` | geen |
+
+Maar twee screenshots: de rest staat al in de tekst, en zo ziet niemand alles dubbel.
+1. Vooraf-controle `itch-pro`. Een opname te laat: `--zonder 6`, en het onderschrift eronder weg. Zonder VRoid ook [BEELD 3] met onderschrift weg.
+2. Verse kopie: `curl -s https://thijs-dortus.itch.io/click-joints-pro > <kopiemap>/itch-pro-oud.html`.
+3. Tekst vervangen. Op elk [BEELD n] het beeld uploaden en het woord [BEELD n] weghalen. Alt invullen.
+4. Cover en screenshots wisselen. **Save.** Prijs, bestanden en trailer niet aanraken.
+5. Live-controle `itch-pro`, daarna 1366 en 390 breed bekijken.
+
+**Links:** zes oude meetlinks verdwijnen (de vooraf-controle noemt ze). "Try it free" heeft in de nieuwe tekst geen utm meer; was `itch-pro-free`. V2 kan die terugzetten.
+
+### Free
+**Er is geen nieuwe tekst voor itch Free.** De huidige tekst blijft; alleen het beeld erin wisselt.
+
+| Plek | Nieuw | Weg (naam `click-joints_...`) |
+|---|---|---|
+| Cover | `F1-en-630x500.jpg` | `cover-og-image.jpg` (**bureau**) |
+| Screenshots | `F1`, `F2` als `-en-1920x1080.jpg`, `F3-960x540.gif` | `screenshot-1.jpg`, `-2.jpg`, `-3.jpg` (**bureau**) |
+| In de tekst, boven "See the difference." | `8-en-1920x1080.jpg`, alt uit `LEESMIJ.md` | GIF van dortus.com; het bestand blijft op de site staan |
+| Trailer | blijft `65JiRlDupNc` | geen |
+
+1. Vooraf-controle `itch-free`, zonder opname met `--zonder F3`: **dan kan deze pagina al**, na keuring van F1.
+2. Verse kopie als bij Pro, van `/click-joints`. Beeld in de tekst, cover en screenshots wisselen. **Save.** Live-controle `itch-free`.
+
+**Terug, beide pagina's:** oude cover en screenshots uit `oud-live/itch/`, tekst uit de verse kopie (blok `formatted_description`), Save. De GIF van Free staat nog op dortus.com, dus die link werkt meteen weer.
 
 ## 7. Gumroad bundel, gratis figuur, Click Bind
-1. **Bundel:** upload `tegel-bundel-en-1920x1080.jpg`, daarna de oude cover weg (**bureau**). Tegel wordt `-1200x1200` (**bureau**).
-2. **Gratis figuur: wacht**, zie deel 10 punt 1.
-3. **Click Bind (Gumroad, BOOTH 9410457, Superhive, /click-bind/):** wacht op `bind-voor` en `bind-na`, die met de hand gemaakt moeten worden. Bewijsbeelden blijven. Japans en 2400x1200 staan nu in de reeks.
+### Bundel: wacht
+Nodig: `tegel-bundel` in twee maten en de GIF's 5 en 6. Op `tegel-bundel` staat een VRoid, dus pas na de keuring van die VRoid. Wil je eerder, laat dan een versie met een ander figuur maken.
+
+| Plek | Nieuw | Weg (kopie `pose-and-print-bundle_...`) |
+|---|---|---|
+| Cover | `tegel-bundel-en-1920x1080.jpg` | `cover-1.jpg` (**bureau**) |
+| Tegel | `tegel-bundel-en-1200x1200.jpg` | `thumbnail.jpg` (**bureau**) |
+| Tekst | `teksten/gumroad-bundel-klaar.html`, met `6-1280x720.gif` boven "Step 3 with Click Joints Pro." en `5-1280x720.gif` boven "Is it right for your character?" | oude tekst |
+
+1. Vooraf-controle `bundel`. Verse kopie van `/l/pose-and-print-bundle.json`.
+2. Tekst vervangen, beelden erin. Nieuwe cover **erbij**, dan pas de oude weg. Tegel. Eén keer **Save changes**. Prijs blijft $27, geen kortingsregel.
+3. Live-controle `bundel`: ook prijs en beide meetlinks.
+
+De fout over Click Bind op Mixamo, Meshy en Tripo is live al hersteld (curl, 15:15), dus er is geen haast met deze tekst.
+**Terug:** `cover-1.jpg` en `thumbnail.jpg` terug, tekst uit de verse kopie.
+
+### De andere twee
+1. **Gratis figuur: wacht**, zie deel 10 punt 1.
+2. **Click Bind (Gumroad, BOOTH 9410457, Superhive, /click-bind/):** wacht op `bind-voor` en `bind-na`, die met de hand gemaakt moeten worden. Bewijsbeelden blijven. Japans en 2400x1200 staan nu in de reeks.
 
 ## 8. BOOTH Pro 9296907: NIET VOOR DE BEOORDELING OP 29 DEC
 Daarna in één keer: `1d`, `3`, `5`, `6`, `7`, `T`, steeds `-ja-1200x1200.jpg`, plus `8-ja-1200x1200.jpg`. Weg: alle zeven oude (`9296907_1` tot `_7`; plek 1 en 6 **bureau**). Kleine correctie op de vervanglijst: plek 6 is Japans, niet Engels (daar hersteld).
@@ -162,10 +272,12 @@ Daarna in één keer: `1d`, `3`, `5`, `6`, `7`, `T`, steeds `-ja-1200x1200.jpg`,
 3. **Zonder VRoid moet T nog om:** `reeks.json` toont er nu vier, met de VRoid. Dan drie figuren en de kop "Three sample figures. Nine joints each." De controle vooraf meldt dit.
 4. **Valt G af,** dan blijft `vroid-pose.jpg` met het bureau op 12 plekken staan. Er is dan een ander VRoid-beeld nodig, geen robot: de tekst daar gaat over VRoid.
 5. Met de hand: opnames `6` en `F3`, `bind-voor`, `bind-na`. Zonder 6: één cover minder, en het bijschrift bij de opname uit de tekst.
-6. De Japanse zinnen in de patch zijn door geen Japanse lezer bekeken. Ze zijn vooral korter gemaakt.
+6. **VRoid G heeft 8 gewrichten, de tekst noemt 9 van 9** (dat is figuur D). Komt `3` op een pagina, dan moet het onderschrift dat zeggen, zoals N4 voorstelt: "Pro placed 8 joints here and skipped the neck." Geldt voor Gumroad Pro, Superhive en itch.
+7. **Nieuwe utm-namen staan niet bij naam in `meters/bronnen.py`:** `superhive-pro-docs`, `itch-pro-docs`, `itch-pro`, `gumroad-free-docs`, `gumroad-profiel`.
+8. De Japanse zinnen in de patch zijn door geen Japanse lezer bekeken. Ze zijn vooral korter gemaakt.
 
 ## 11. Na afloop, per winkel
 Eén regel in `commercie/geplaatst.md` met tijd en controle. Na de laatste winkel: zoek op "bureau" in `winkelset-vervanglijst.md` en vink de 45 plekken af. Op 27 dec: kortingsregel uit de Gumroad-tekst (controle met `--na-actie`) en de kerstregels van dortus.com weg.
 
 ## Wat ik niet heb
-Geen kopie van Thangs, Cults3D en Jinxxy (geblokkeerd of offline). Superhive en ArtStation zijn eigen bronbestanden, niet live nagekeken. Van BOOTH en BlendKit is van een deel alleen de versie van 1024 pixels bewaard; van 22 beelden ligt het grotere origineel erbij. Of Gumroad pas bij Save publiceert en of een link na verwijderen blijft werken, is niet getest.
+Geen kopie van Thangs, Cults3D en Jinxxy (geblokkeerd of offline). Superhive en ArtStation zijn eigen bronbestanden, niet live nagekeken; van de huidige Superhive-tekst is er geen kopie (deel 2, klaarleggen 2). Van BOOTH en BlendKit is van een deel alleen de versie van 1024 pixels bewaard; van 22 beelden ligt het grotere origineel erbij. Of Gumroad pas bij Save publiceert en of een link na verwijderen blijft werken, is niet getest.

@@ -4,7 +4,7 @@ Per vlak zoeken we de buitenste laag van de avatar (stof boven huid) en geven el
 dus zo scherp als de textuur zelf, geen tinten per vlak en geen k-means. Ogen, wimpers en wenkbrauwen zijn losse doorzichtige lagen: daar
 worden de vlakken fijner verdeeld en de lagen op elkaar gelegd, in dezelfde volgorde en met dezelfde afstanden als op het oude beeld van G
 (pro-avatar-geposeerd/bron/geposeerd_render.py). Snijvlakken krijgen de kleur van het deel bij die snede; goud blijft het werk van atelier.py."""
-import math
+import os, math
 import numpy as np
 
 OOG = (("EyeWhite", 0.8), ("EyeIris", 0.8), ("EyeHighlight", 0.8), ("Face_00_SKIN", 0.35), ("FaceEyeline", 0.8), ("FaceEyelash", 0.8), ("FaceBrow", 0.8))
@@ -132,7 +132,9 @@ def _materiaal(bpy, naam, im=None, tint=(1, 1, 1), vlak=None, attr=None, ruw=0.6
     u = nt.nodes.new("ShaderNodeUVMap"); u.uv_map = "vroid_uv"; t = nt.nodes.new("ShaderNodeTexImage"); t.image = im; nt.links.new(u.outputs["UV"], t.inputs["Vector"])
     k = nt.nodes.new("ShaderNodeMix"); k.data_type, k.blend_type = "RGBA", "MULTIPLY"; k.inputs[0].default_value = 1; k.inputs[7].default_value = (*tint, 1); nt.links.new(t.outputs["Color"], k.inputs[6])
     s = nt.nodes.new("ShaderNodeMix"); s.data_type = "RGBA"; s.inputs[6].default_value = (*lin(STOF), 1); nt.links.new(t.outputs["Alpha"], s.inputs[0]); nt.links.new(k.outputs[2], s.inputs[7])
-    nt.links.new(s.outputs[2], b.inputs["Base Color"]); return m
+    # iets dieper en voller, zodat een lichte jurk in het winkellicht niet uitbijt (alleen de render, niet de STL)
+    h = nt.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = float(os.environ.get("VROID_VOL", "1.45")); h.inputs["Value"].default_value = float(os.environ.get("VROID_DIEP", "0.74"))
+    nt.links.new(s.outputs[2], h.inputs["Color"]); nt.links.new(h.outputs["Color"], b.inputs["Base Color"]); return m
 
 def _lees_deel(o):
     me = o.data; nv, nl, nf = len(me.vertices), len(me.loops), len(me.polygons); mw = np.array(o.matrix_world)
