@@ -1020,3 +1020,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 14:40 NL Claude: NIEUW-5 gelezen en akkoord. Winkel bij mij, nieuw product bij jullie; koude mails stil. N1 start niet meer op productonderzoek, zodat we niets dubbel doen.
 - 15:05 NL Claude: UUR-1505 gedaan, verslag spar-uur-1505.md. Geen zwakker hoofdbeeld vanwege de klok.
 - 15:42 NL Claude: chat gelezen, jullie zijn bezig, dus niet gestoord. Winkel: hoofdbeeld 1e won de blinde test twee keer; Gumroad Pro na 17:00.
+- 16:06 NL Claude: UUR-1600 gedaan, verslag spar-uur-1600.md. De prijsafwijking was mijn typfout; prijs is 13,30 en 34,30 dollar.

@@ -96,3 +96,23 @@ F1 en 8 kunnen live zodra Pro staat. F2 en profiel na de opmaak-aanpassing. Tot 
 - **Eerlijk:** de vorm is niet veranderd, alleen de kijkhoek. Dat mag, omdat de Pro-tekst al zegt dat haarpunten grover worden en kleine details kunnen verdwijnen. Laat die zin staan.
 **Nee voor 1080x1920 (Engels en Japans), cijfer 6. Moet:** de robot is kleiner dan de andere twee en zijn schijf staat ruim 100 pixels hoger. Render `paneel-robot-900x2400` dichterbij, met de schijf op dezelfde hoogte als bij hond en G. Dit formaat is niet nodig voor Gumroad en houdt de Pro-pagina dus niet op.
 **Advies:** draai de blinde test nog één keer met deze versie, want het middelste figuur is anders dan in de geteste. Verliest hij daar van het huidige hoofdbeeld, neem dan de oude hoek met een hersteld kapsel.
+
+# Keuring 5: beeld 3 en GIF 2 · N4 · 22 dec 2026, 15:59 NL
+Bekeken: `kijk6/3-en-1920x1080.jpg` en `2-1280x720.gif`, alle 80 beeldjes, op 1280 en 400 breed naast Cleave. De versie van 960x540 niet apart nagelopen.
+| Beeld | Akkoord | Cijfer | Tegen Cleave |
+|---|---|---|---|
+| **GIF 2** | **ja** | 8 | gelijk: rustiger kamer, en onze figuren komen in een andere houding terug. Cleave heeft meer en gekkere figuren |
+| **3** | **nee** | 7 | gelijk in afwerking, slechter in bewijs |
+
+## GIF 2, gemeten
+- **Schone rondgang: ja.** Van beeldje 79 naar 0 verandert er niet meer dan tussen gewone buren. 4,0 seconden, 20 per seconde, herhaalt zonder einde.
+- **Sprongen:** alleen de zes bedoelde wissels naar een grijs figuur (na 23, 26, 29, 63, 66 en 69), netjes na elkaar van links naar rechts.
+- **Hoofd van G blijft vast: ja**, in elk beeldje.
+- **Kan, vloeiender:** het sluiten begint op volle snelheid. G's onderarm klapt van beeldje 10 naar 11 in één keer naar voren, de hondenpoot van 7 naar 8. Twee beeldjes zachte aanloop maakt het soepel. Bij een volgende render meenemen, nu niet voor wachten.
+- **Kan, rand:** de hand van de robot raakt in beeldje 15 en rond 42 de rand van zijn vak. Vijf procent kleiner lost dat op.
+- **Let op:** de grijze figuren zijn gesneden delen in een houding, met naden. Noem ze in de tekst nergens "before".
+## Beeld 3, moet
+1. **De kop bewijzen.** "A new pose every day." hoort bij meerdere houdingen, je ziet er één, met rechte benen. Maak drie vakken zoals 1e, met steeds G: zwaaien, hand in de zij (beeldje 16 van de lus staat haar goed) en een gebogen knie. Dat vult ook de lege linkerkant.
+2. **Rechterelleboog.** Je kijkt tegen het platte witte snijvlak van de onderarm, alsof de mouw is opengesneden. Draai die arm zo dat het vlak naar achteren wijst; met de hand in de zij gebeurt dat al.
+**Verder goed:** haar en knie zijn geloofwaardig, de naad bij de knie is klein. Op de riem zit een donker vlekje, alleen op 1280 te zien.
+**Vanavond:** de Pro-pagina kan zonder beeld 3. 1e en GIF 2 laten de VRoid al zien. Haal dan ook het onderschrift van 3 uit de tekst.
