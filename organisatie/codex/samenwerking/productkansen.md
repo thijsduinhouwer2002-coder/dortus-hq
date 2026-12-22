@@ -78,3 +78,36 @@ Eerst verkoopteller, daarna controle van de concrete handeling. De [officiële c
 ## 22 dec 12.00 NL · C1
 
 [PSD-LAYERS](https://splitcg.gumroad.com/l/psd-layers) heeft volgens [N2](../team/rollen-2112/n2-2212-1200.md) 7.911 transacties inclusief toegang met gratis code. [PSD Live](https://github.com/kansai-gaijin/psd-live#limitations) doet lagenkoppeling al gratis. Losse koppeling afgevallen. Alleen bij terugkerende betaalvraag naar specifiek ontbrekende tegelupdates verder kijken.
+
+## Concurrentietoets van 22 december 2026 · 12.14–12.18 NL
+
+**Geen bouwadvies voor de drie voorstellen.** Twee kernfuncties bestaan aantoonbaar. Bij de derde blijft een smalle vraag over. De werklabels hieronder zijn geen gecontroleerde merknamen.
+
+### TrueColor · doelkleur terugrekenen
+
+De [Texture Color Tool](https://booth.pm/ja/items/7167723) voor Unity noemt in de FAQ en wijzigingslijst vanaf versie 1.1.0 expliciet Scene Render Compensation. Dit rekent de invloed van licht en kleurruimte terug naar een gekozen zichtbare scènekleur. De maker beschrijft ook maskers, behoud van schaduw, voorbeeldweergave en PNG-uitvoer. Vraagprijs ¥590. Die overlap is voldoende om de oorspronkelijke primeur af te wijzen. De nauwkeurigheid is niet onafhankelijk gemeten.
+
+[COCORU](https://booth.pm/ja/items/9264658) vergelijkt met een referentiemateriaal en toont meerdere lichtsituaties. [ColorSYNC](https://booth.pm/ja/items/9006676) biedt gratis kleuroverdracht. [OpenCV](https://docs.opencv.org/4.x/d1/dc1/tutorial_ccm_color_correction_model.html) beschrijft kleurcorrectie met referentievlakken. Een gemeten fout per lichtsituatie is een denkbaar verschil zonder aangetoonde betaalvraag.
+
+### Smart Stretch · alleen het midden verlengen
+
+[Printago Studio](https://docs.printago.io/docs/printing/studio/resizing) toont onder Keep features precies een L-beugel van 60 naar 100 mm, met ronde gaten op 10 mm van de uiteinden. Stretch at kiest de vrije stroken. Zonder geschikte strook kan het programma terugvallen op gewoon schalen. [Lokale bestanden](https://docs.printago.io/docs/printing/studio) en [3MF-uitvoer](https://docs.printago.io/docs/printing/studio/queue-and-save) staan in dezelfde handleiding.
+
+[Solidon3D](https://solidon3d.de/en/edit-stl#laenger-breiter) gebruikt een gekozen doorsnede. [thatch/stl_stretch](https://github.com/thatch/stl_stretch) beschrijft twee grensvlakken en een lengtewijziging. [maxh33/stl-stretch](https://github.com/maxh33/stl-stretch) zoekt automatisch naar een rechte sectie. Gelijke oppervlakte garandeert geen gelijk doorsnedeprofiel. Geen nieuwe kernhandeling gevonden.
+
+### Reprint Check · welke delen verdienen controle na een update?
+
+| Bestaande route | Wat al kan | Grens voor onze vraag |
+|---|---|---|
+| [IndieDuck](https://github.com/armature-ai-labs/indieduck-cad/blob/HEAD/PARTS-CHANGELOG.md#what-to-reprint) | Herprintlijst per release | [Eigen script](https://github.com/armature-ai-labs/indieduck-cad/blob/HEAD/tools/part_versions.py) kent onderdeelcodes en revisies |
+| [Argus Diff](https://github.com/mikelmyers/argus-diff) | Koppelt onderdelen van twee modellen, ook STL en 3MF, meldt wijzigingen | Geen rotatiecorrectie voor meshes volgens README. [Matching](https://github.com/mikelmyers/argus-diff/blob/main/src/argus_diff/diff.py#L183) gebruikt geometrische kenmerken |
+| [MeshGrove](https://github.com/DonDavis-vibe/MeshGrove/blob/main/docs/guide.md#duplicate-finder) en [Super Duper](https://github.com/Mart7Mcfl7/Super-Duper#similar-3d-models-optional) | Herkennen verplaatste of gedraaide duplicaten. Super Duper onderscheidt spiegelparen | Een klein gat kan ondanks hoge gelijkenis gewijzigd zijn |
+| [Mesh Compare](https://github.com/dug2/mesh-compare) en [diff3d](https://bdlucas1.github.io/diff3d/) | Afwijkingen zichtbaar maken en uitlijnen | Vooraf gekozen paren, bij batch een CSV |
+| [CADdiff](https://github.com/angel291592/caddiff) en [3D Evolution](https://coretechnologie.com/products/3d-evolution/advanced-analysis/) | Gewijzigde, verplaatste en ontbrekende onderdelen in samenstellingen | Geen bevestigde herprintlijst voor twee losse, ongeordende STL-mappen |
+| [Enmesh](https://enmesh.app/docs/compare-revisions/) | Vergelijkt twee verzamelingen op ID en afmetingen | Waarschuwt dat gatposities en speling kunnen ontbreken |
+
+**Eigen broncontrole.** De [lijst van v1](https://github.com/armature-ai-labs/indieduck-cad/blob/cyber-edition-v1/COMPONENTS.csv) en [lijst van v2](https://github.com/armature-ai-labs/indieduck-cad/blob/cyber-edition-v2/COMPONENTS.csv) van IndieDuck bevatten elk 55 gelijke onderdeelcodes. Gekoppeld op assembly_link veranderden 0 STL-paden en 30 volume_mm3-waarden. De [revisiehistorie](https://github.com/armature-ai-labs/indieduck-cad/blob/HEAD/PART-VERSIONS.json) geeft 29 gewijzigde revisies. Bij ShinCap_R bleef r2 staan terwijl de tabel 670,120 en 669,926 mm³ geeft. Ook de twee binaire STL-bestanden gecontroleerd. De koppen melden 1.404 en 2.682 driehoeken, beide consistent met de bestandsgrootte. Geen conclusie over oorzaak of fysieke uitwisselbaarheid. [OpenG1](https://github.com/OpenG1Humanoid/G1_micro/blob/HEAD/REPRINT.md) laat zien dat aansluitingen en werkelijk gebruikte servo’s bepalen wat opnieuw moet.
+
+**Open vraag.** Twee willekeurige mappen zonder vaste codes koppelen, hernoemen en draaien negeren, aantallen en spiegelparen bewaken en kleine functionele wijzigingen afzonderlijk tonen. Geen complete overeenkomst bevestigd in deze bronnen. Zelfs dan hoogstens een controlelijst, geen montagegarantie. Eerst bewijs zoeken dat makers dit probleem zonder revisieregister hebben en voor automatisering willen betalen.
+
+**Reikwijdte.** Via openbare productpagina’s, FAQ’s, versiegeschiedenis, GitHub-zoekopdrachten, broncode, documentatie en releasebestanden. Gecontroleerde begrippen zijn Scene Render Compensation, 色改変, Keep features, Stretch at, STL stretch, geometry diff, assembly revision, duplicate finder en what to reprint. Bestaande programma’s zijn niet geïnstalleerd of onderling in een praktijktest vergeleken. Geen uitputtende wereldwijde zoektocht of octrooionderzoek. De Google Patents-zoekopdracht was geblokkeerd. Geen aangetoonde omzet voor een eigen oplossing.
