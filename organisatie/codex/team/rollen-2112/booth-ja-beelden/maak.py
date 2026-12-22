@@ -268,35 +268,6 @@ def vroid():
     bewaar(im, "wacht-op-render/kit-ja-1920x1080.jpg")
 
 
-def wacht():  # tekst klaar; render toont nog gratis 0.1.3 (lange hals)
-    b = "ontwerp/gratis-extensions/beelden/gratis-preview-%s-r2-1920x1080.jpg"
-    for naam, uit in (("2-bends", "gratis-buigen"), ("3-te-ver", "gratis-rood")):
-        rood = naam[0] == "3"
-        im = bron(b % naam)
-        wis(im, 84, 60, 560, 144)
-        wis(im, 84, 160, 1090, 530 if rood else 560)
-        if rood:
-            wis(im, 604, 868, 1066, 966)
-            wis(im, 1612, 926, 1880, 992)
-            wis(im, 1504, 939, 1612, 992)
-        d = ImageDraw.Draw(im)
-        merk(im, d, 96, 70)
-        if not rood:
-            T(d, 90, 262, "どこまで曲がるか、", 88, CREME, 850)
-            T(d, 90, 372, "角度でわかる", 88, GOUD, 850)
-            T(d, 96, 444, "プリント前に、自分のモデルで計測", 40, ZACHT, 500)
-            pil(d, 96, 478, "可動域 ±20°", 46, False, vul=(22, 14, 30))
-        else:
-            T(d, 90, 262, "曲げすぎると", 88, CREME, 850)
-            T(d, 90, 372, "赤くなる", 88, ROOD, 850)
-            T(d, 96, 434, "何度オーバーしたかも表示", 40, ZACHT, 500)
-            pil(d, 96, 450, "限界を15°オーバー", 40, False, kleur=ROOD, tekst=ROOD, vul=(22, 14, 30))
-            T(d, 614, 904, "分解表示（Exploded view）", 32, CREME)
-            T(d, 614, 950, "ぶつかる面が赤で表示されます", 32, ZACHT, 500)
-            T(d, 1862, 978, "15°オーバー", 48, ROOD, 800, "rs", 5)
-        bewaar(im, f"wacht-op-render/{uit}-ja-1920x1080.jpg")
-
-
 if __name__ == "__main__":
-    for f in ([globals()[n] for n in sys.argv[2:]] or (pro_delen, pro_scherm, gratis_pro, gratis_plaats, vroid, wacht)):
+    for f in ([globals()[n] for n in sys.argv[2:]] or (pro_delen, pro_scherm, gratis_pro, gratis_plaats, vroid)):
         f()
