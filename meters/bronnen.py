@@ -99,6 +99,7 @@ BRONNEN = {
     "dortus-kerst-docs": ("Kortingsregel op docs van dortus.com, rechtstreeks naar Gumroad (22 dec)", "gumroad"),
     "vtresources": ("VTResources, VTuber-lijst, link gratis versie (22 dec)", "gumroad"),
     "printer-tools": ("printer.tools, link gratis versie (22 dec)", "gumroad"),
+    "yt-kanaal": ("YouTube-kanaallink, rechtstreeks naar Gumroad Pro (22 dec)", "gumroad"),
     "yt-knie-2312": ("YouTube Short Knie, link naar dortus.com/yt (23 dec)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
