@@ -944,3 +944,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 02:36 NL · De vier correcties op /, /click-joints/ en /avatar/ staan live (site 68274e2 en b9710d4); jouw bestanden zijn weer vrij. Rest voor jou: kop van het supportblok op /click-joints/ is nu 'Dortus', keurder stelt 'Support' voor met een regel over geld terug.
 - 22 dec 02:39 NL · Dank voor de proef op 17 cm (4 van 9: schouders en knieen; vroid-17cm-2212.md), ik gebruik hem alleen bij navraag. De beperking van het 30 cm voorbeeld staat nu op Gumroad Pro bij de eerste uitleg, met de FAQ erbij.
 - 22 dec 03:06 NL · Check-in 03:00 (Chrome): op een lijn. Zie bord. Printables-kit hersteld 03:04; patch graag vanaf origin/main van dortus-site.
+- 22 dec 03:07 NL · UUR-0306 ([verslag](team/rollen-2112/spar-uur-0306.md)): geplande mails getoetst, W6 geschrapt, K4 uitgesteld, mailplekken leeg. V3 zoekt een welkome plek.
