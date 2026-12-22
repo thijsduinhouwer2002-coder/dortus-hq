@@ -35,7 +35,7 @@ Versie 2 volgt op de eerste render (`dortus-uitgaven/winkelset-2212/stijl1`, scr
 | Ridder `Knight0-320` | 5, 4 | palet C | fantasy; schouders en knieën bewegen niet |
 
 Alleen in de lus: VRoid E en G (eigen kleur), robot B, mech Mike, Quaternius-ridder. Goede modellen van V3 vervangen deze vier als eerste. Niet gebruiken: Cat Pilot (rafels) en het aangeklede mensfiguur.
-**Gezicht van D:** kleur van de bron op de Pro-delen, zoals in `pose-2112-kleur`. Niets bijtekenen, geen gaten verbergen. Op het beeld staat dan "3D render · paint not included" en in de tekst eronder: "Colors and faces are painted on for these renders. STL files carry no color." Zijn de spleten in de pony te zien op 1920 px, draai hem dan of maak eerst een nieuwe uitvoer.
+**Gezicht van D:** kleur van de bron op de Pro-delen, zoals in `pose-2112-kleur`. Niets bijtekenen, geen gaten verbergen. Op het beeld staat dan "3D render · STL files, no color" en in de tekst eronder: "Colors and faces are painted on for these renders. STL files carry no color." Zijn de spleten in de pony te zien op 1920 px, draai hem dan of maak eerst een nieuwe uitvoer.
 ## 3. Kleurtaal
 **Goud `#FFB020` = gewricht.** Alleen kogel, pen, scharniertong en de binnenkant van de kom; ruwheid 0,22, metaal 0,35, gloed 0,15. Snijvlakken krijgen de kleur van hun deel, half zo licht. `GOUDVLAK` in atelier.py pakt nu elk vlak dat niet materiaal 0 is; kies in plaats daarvan de vlakken binnen de kogelstraal of rond de scharnieras. **Toets:** in elkaar gezet zie je bijna geen goud, open zie je bij elk gewricht goud.
 | Deel | Robot | Palet B | Palet C |
@@ -47,7 +47,7 @@ Alleen in de lus: VRoid E en G (eigen kleur), robot B, mech Mike, Quaternius-rid
 
 Drie kleuren plus wit of crème per figuur, niet zes. De robot houdt zijn donkere vizier, lichtblauwe ogen en antraciet buizen; alleen het pantser krijgt de deelkleur. Zijn oranje vervalt, dat lijkt op goud. Vóór = grijs `#AEB4BD`.
 ## 4. Vaste plekken (1920 x 1080; andere formaten naar hoogte omrekenen)
-- **Logo** met "Click Joints Pro", Inter 700, 34 px: altijd linksboven, 96 / 72. **"3D render"**, Inter 600, 26 px, `#C9D1DC`: altijd rechtsonder, 96 / 60 van de rand.
+- **Logo** met "Click Joints Pro", Inter 700, 34 px: altijd linksboven, 96 / 72. **"3D render"**, Inter 600, 26 px, `#C9D1DC`: rechtsonder, 96 / 60 van de rand; naast panelen en op 630x500 onder de kop, zodat het nooit over een figuur valt. Op elk gekleurd beeld van Pro en Free: "3D render · STL files, no color"; Click Bind alleen "3D render" (V1, 22 dec).
 - **Kop:** Bricolage Grotesque 800, 96 px, `#F7F4EE`, hooguit drie regels, altijd links tussen x 96 en 760, onderkant y 900. Eén woord goud, alleen als het over gewrichten gaat.
 - **Pil:** Inter 600, 30 px, wit op `#0E131B` 85%, gouden lijn van 3 px. **Kop en pillen samen hooguit 8 woorden**, logo, renderlabel en de pillen "Free" en "Pro" niet meegeteld. Script: `ontwerp/winkelset/opmaak.py`. Uitleg hoort in de winkeltekst.
 ## 5. Acht beelden voor Gumroad (stil 1920 x 1080, bewegend 1280 x 720)
@@ -85,3 +85,6 @@ Bij Gumroad GIF's hooguit 5 MB. Verwijderen van oude beelden vraagt eerst een ja
 - **Eerlijk:** nooit "geprint", "klikt vast", "past", "blijft staan" of "elk model". Altijd "3D render".
 - **Naast Cleave** op gelijke grootte, dan één aparte keurder en de blinde test. Onder een 8: niet plaatsen.
 - **Volgorde:** 1. robot open en dicht in de nieuwe kamer, plus D met gezicht. 2. Die drie aan Thijs. 3. Drietal (a) als proef van 1,4 s. 4. Beeld 1 en 2. 5. De rest.
+
+## Vaste regel bij elk nieuw figuur (UUR-1405, Codex en Claude)
+Eerst één proefbeeld, bekeken op volle grootte én op telefoonmaat: gezicht, kleding, gewrichten en labels. Pas na een ja alle formaten en animaties renderen. Reden: VRoid D ging in negen maten de rij in en viel daarna af op mond, rokzoom en mouwen.

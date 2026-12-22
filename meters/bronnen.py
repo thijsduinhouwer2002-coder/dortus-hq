@@ -82,12 +82,14 @@ BRONNEN = {
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
     "yt-schaal-ja": ("YouTube Short Schaal in het Japans, link naar dortus.com/ja/avatar (27 dec)", "dortus"),
+    "yt-winkel-2512": ("YouTube Short met de robotlus, link naar dortus.com/click-joints (25 dec)", "dortus"),
     "o2212-b2": ("BOOTH-antwoord aan maker B2, link naar de docs (22 dec)", "dortus"),
     "free-addon-feedback": ("direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec)", "dortus"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
 VOORVOEGSELS = {"dortus-gids-": ("gidsen op dortus.com, Pro- en gratis-knop (11 dec)", "gumroad"),
                 "o2212-": ("outreach 22 dec 2026, eigen link per maker (v1-outreach-2212.md)", "gumroad"),
+                "winkel-": ("outreach nieuwe winkel, eigen link per maker (22 tot 24 dec, n3-2212-1345.md)", "gumroad"),
                 "pers-": ("nieuwstips aan de pers (11 dec)", "dortus")}
 # knoppen op dortus.com (data-umami-event); "winkel" = klik naar een winkel of download
 KNOPPEN = {
