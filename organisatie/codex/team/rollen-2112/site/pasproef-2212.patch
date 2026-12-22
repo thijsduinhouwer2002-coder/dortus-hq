@@ -1,0 +1,9 @@
+diff --git a/click-joints/index.html b/click-joints/index.html
+index c4c2eaf..46a12ae 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -146,3 +146,3 @@
+         <li><p><strong>Install:</strong> <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, and pick the zip (keep it zipped). Press N for the Click Joints tab.</p><img src="media/quickstart/stap1-install.png" alt="Blender Preferences, Get Extensions: the settings menu with Install from Disk." width="600" height="400" loading="lazy" /></li>
+-        <li><p><strong>Test your printer:</strong> Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits. With Pro you can also click <em>Fit test: ball</em> (a Pro button, not in the free version), then <em>Export STL</em>, set <em>Clearance</em> to the joint that turns without wobble, and hide the Fit test collection (the eye next to it in the Outliner). <a href="docs/#fittest">How</a>.</p></li>
++        <li><div style="grid-column: 1 / -1"><p><strong>Test your printer:</strong> Try one joint from your model before printing the whole figure. In Pro, select <em>Ball</em> and run <em>Fit test: ball opening</em> and <em>Fit test: ball</em>. Use <em>Export STL</em> to save the test pieces separately, then print them.</p><p>Before cutting, set <em>Opening</em> so the ball clicks in by hand and stays in, and <em>Clearance</em> so it turns without wobbling. Hide all <em>Fit test</em> collections in the Outliner and choose an empty folder for the figure. <a href="docs/#fittest">Fit test guide</a>.</p></div></li>
+         <li><p><strong>Open:</strong> import your VRoid, VRChat or Mixamo character and scale it to about 30 cm.</p><img src="media/quickstart/stap3-avatar.png" alt="The VRoid sample avatar just after import, with Rig found: Armature and the Figure from rig button in the Click Joints panel." width="600" height="402" loading="lazy" /></li>
