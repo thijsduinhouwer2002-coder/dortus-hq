@@ -1,0 +1,58 @@
+# VRoid op 17 cm met Click Joints Pro 1.2.30
+
+22 december 2026 · Codex · interne rekenproef voor de koperronde. Alleen gebruiken als de maker erom vraagt. Geen productwijziging, fysieke print of test van het model van de maker.
+
+**GEZIEN · 4 van de 9 gewrichten bij beide interpretaties van 17 cm.** Bij 169,96 mm totale hoogte kregen beide schouders een kogel van 5,00 mm met een berekende komwand van 1,64 mm. De knieën kregen scharnieren. De ellebogen, nek en heupen vielen uit. De bovenarmen van dit voorbeeld beginnen horizontaal en kunnen met ±30° niet naar beneden langs het lichaam hangen. De dijen blijven aan het lijf. Het hoofd kan bij deze maat niet onafhankelijk draaien.
+
+## Wat de maker eraan heeft
+
+- Reken op dit voorbeeld bij 17 cm niet op een volledig beweegbaar figuur. Vraag bij problemen om de uitvoer van Figure from rig en de totale modelhoogte in millimeters. De melding hangt al af van de manier waarop de hoogte is gemeten.
+- Ellebogen zijn hier te dun voor de scharnieren. De nek geeft bij 169,96 mm aan dat er alleen een heel kleine kogel past. Bij 170 mm lichaamslengte waarschuwt Pro voor een steel dunner dan 2,5 mm die kan breken. Dat is een afwijsgrens, geen gemeten komwand. Geen van de afgewezen kogels is geplaatst.
+- Beide heupen missen een geschikte plaats. Pro noemt kleding als mogelijke oorzaak en stelt voor Thin clothing op Leave it out te zetten. Het effect is hier niet getest. De software laat ook dunne losse stukjes weg. De volledige meldingen staan hieronder.
+- Het bereik is de berekende grens van het gewricht. Botsingen met kleding of andere delen kunnen het verder beperken. De komwand is de door Pro bemonsterde minimumwaarde, geen garantie over passing of sterkte. Scharnieren hebben geen kogel of kom. De proef onderbouwt geen advies over een A-houding.
+
+## Werkwijze
+
+GEZIEN · Blender 5.3.0, fabrieksinstellingen per run, AvatarSample_D.vrm in T-houding, SHA256 `9adf1b44e959d2688d62c2dd558e74315d6aa40e3bf8d281390b7a85dc0df9b7`. Lokale opbouw van Pro 1.2.30 vergeleken met de [HP-lijst](pro-1230-sha256.txt). Dezelfde 67 bestandsnamen. Alle 66 bestanden buiten blender_manifest.toml zijn bytegelijk volgens SHA256. Het lokale manifest noemt 1.2.30 maar begint met hash 7947c43b in plaats van 4ccd5ca7. De oorzaak van dat verschil is onbekend.
+
+Volg [maak_kit.py](../../../../producten/blender-gewrichten/levering/maak_kit.py) op revisie 4bf5b75f4. Importeer met glTF TEMPERANCE, schaal op Body, voeg de meshes samen en voer Make watertight uit. Meet daarna de hoogte inclusief haar. Gebruik Figure from rig met Auto en 0,20 mm speling. Lees de eindmelding en de gewrichten uit figuur(). Neem voor de kogelmaten alleen de console-regels van geplaatste gewrichten. De operator rapporteert onderstaande tekst in de achtergrondrun. De zichtbare lengte van een melding in de grafische interface is niet gecontroleerd.
+
+## Twee metingen rond 17 cm
+
+### Body 168.1 mm · gesloten model 169.96 mm
+
+GEZIEN · 4 van 9 gewrichten, 5 delen, 0 open meshes.
+
+| Gewricht | Soort | Bereik | Kogel Ø mm | Komwand mm | Steel Ø mm |
+|---|---|---|---:|---:|---:|
+| Left knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Left shoulder | Ball | ±30° | 5.00 | 1.64 | 3.07 |
+| Right shoulder | Ball | ±30° | 5.00 | 1.64 | 3.07 |
+
+Beide dijen zitten in hetzelfde deel.
+
+Letterlijke Blender-meldingen uit de achtergrondrun
+
+> Info: Watertight copy Body_gesloten made (111068 faces)
+
+> Warning: 4 joints. 14 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Left elbow (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+
+### Body 170 mm · gesloten model 171.89 mm
+
+GEZIEN · 4 van 9 gewrichten, 5 delen, 0 open meshes.
+
+| Gewricht | Soort | Bereik | Kogel Ø mm | Komwand mm | Steel Ø mm |
+|---|---|---|---:|---:|---:|
+| Left knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Left shoulder | Ball | ±25° | 5.00 | 1.68 | 3.45 |
+| Right shoulder | Ball | ±30° | 5.00 | 1.67 | 3.07 |
+
+Beide dijen zitten in hetzelfde deel.
+
+Letterlijke Blender-meldingen uit de achtergrondrun
+
+> Info: Watertight copy Body_gesloten made (113286 faces)
+
+> Warning: 4 joints. 13 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Left elbow (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Neck (the neck of the ball would be thinner than 2.5 mm and could break when printed, place it by hand); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
