@@ -40,6 +40,9 @@ def zet(pose, uit=0.0, draai=0.0):
     if pose.get("_doel") in J:            # dichtbij: het gewricht in het midden van het beeld zetten
         g = _plek(pose["_doel"], "ouder"); sx, sz = _O.get("schuif", (0, 0)); v = Vector((sx - g.x, 0, _C["zd"] - g.z + sz))   # schuif +x = naar links in beeld
         for k in VOLG: P[k].matrix_world = Matrix.Translation(v) @ P[k].matrix_world
+    if _O.get("vloer") in J:              # standbeen: die voet blijft op de schijf, ook als de teen van het andere been even lager komt
+        laag = min((P[_O["vloer"]].matrix_world @ Vector(q)).z for q in P[_O["vloer"]].bound_box)
+        for k in VOLG: P[k].matrix_world = Matrix.Translation((0, 0, -laag)) @ P[k].matrix_world
     if _O.get("kantel") and uit:          # losse delen: bovenkant (met het gewricht) naar de camera, en weer op de schijf zetten
         for d in J:
             if d == "head": continue

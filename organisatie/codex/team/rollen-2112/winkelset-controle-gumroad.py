@@ -1,10 +1,11 @@
 """Wissel van Gumroad Pro controleren (V5, 22 dec 2026, 15:40). Leest alleen, wijzigt niets.
-Set volgens winkelset-kopersroute.md: galerij 1e, 2, 4, 6 (stil), 7, 3; in de tekst 2, 6, 5, 8. Dezelfde set als ontwerp/winkelset/bevries.py.
+Set volgens N4 (16:14): galerij 1e, 2, 4 (stil of GIF), 6 (stil), 7 en eventueel 3; in de tekst 2, 6, 5, 8.
 python winkelset-controle-gumroad.py vooraf <map>   vóór de wissel: zijn alle beelden en teksten er en kloppen ze?
 python winkelset-controle-gumroad.py tel            hoeveel covers staan openbaar, oud of nieuw
 python winkelset-controle-gumroad.py live <map>     na de wissel: is de openbare pagina precies wat wij wilden?
-<map> is de bevroren map gumroad-def. Staat de tekst daar ook in, dan geldt die tekst.
-Optie: --na-actie (vanaf 27 dec: de kortingsregel moet weg zijn). Uitgang 0 = goed."""
+<map> is de bevroren map gumroad-def van bevries.py. Dan leest dit script de set en de tekst daaruit (lijst.json), dus opties zijn niet nodig.
+Bij een gewone map: --zonder-3 (vijf covers), --vier-gif (de herstelde GIF van 4 in plaats van het stilbeeld). Altijd: --na-actie (vanaf 27 dec, de
+kortingsregel moet weg zijn). Uitgang 0 = goed."""
 import hashlib, html, json, os, re, subprocess, sys
 from PIL import Image
 URL = "https://duinhouwer8.gumroad.com/l/click-joints-pro"
@@ -12,7 +13,9 @@ WINKELSET = os.path.abspath(__file__).replace("\\", "/").rsplit("/organisatie/",
 NA = "--na-actie" in sys.argv
 TEKST = "gumroad-klaar-met-vroid.html"
 KLAAR = next((p for p in (f"{a}/{TEKST}" for a in sys.argv[2:]) if os.path.exists(p)), f"{WINKELSET}/teksten/{TEKST}")
-COVERS = ["1e-en-1920x1080.jpg", "2-1280x720.gif", "4-1280x720.gif", "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", "3-en-1920x1080.jpg"]
+VIER, DRIE = ("4-en-1920x1080.jpg", "4-1280x720.gif"), "3-en-1920x1080.jpg"
+COVERS = ["1e-en-1920x1080.jpg", "2-1280x720.gif", VIER["--vier-gif" in sys.argv], "6-en-1920x1080.jpg", "7-en-1920x1080.jpg"] + ([] if "--zonder-3" in sys.argv else [DRIE])
+MAG = [["1e-en-1920x1080.jpg", "2-1280x720.gif", v, "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", *d] for v in VIER for d in ([], [DRIE])]
 IN_TEKST = ["2-1280x720.gif", "6-en-1920x1080.jpg", "5-1280x720.gif", "8-en-1920x1080.jpg"]
 TEGEL = "tegel-pro-en-1200x1200.jpg"
 OUD = {"xz5jtywf7tmv84q6r1xezr2ng3e8": "oud 1", "rq5d1z236rnha1cqjy97lg0y3wm9": "oud 2", "50p34o0capoiunfw6rmqk95t9lax": "oud 3", "9iyh5z8rmki196n6sc68plmnl1bk": "oud 4 BUREAU",
@@ -21,6 +24,19 @@ OUD = {"xz5jtywf7tmv84q6r1xezr2ng3e8": "oud 1", "rq5d1z236rnha1cqjy97lg0y3wm9": 
 NIET = ["CONCEPT", "BEELD", "HIER ", "ACTIE", "PLACEHOLDER", "On your desk. In your hand", "macOS",
         "Sped up.", "wooden doll"]  # de laatste twee keurde V1 af om 14:30
 fout = []
+
+
+def bevroren(map_):
+    """Staat er een lijst.json van bevries.py in de map, dan telt die set. Zo kunnen de opties van de twee scripts nooit verschillen."""
+    global COVERS
+    p = f"{map_}/lijst.json"
+    if not os.path.exists(p): return print("geen lijst.json, dus geen bevroren map. Set uit de opties:", ", ".join(COVERS))
+    d = json.load(open(p, encoding="utf8")); COVERS = [x["bestand"] for x in d["delen"] if x["plek"].startswith("galerij")]
+    print(f"bevroren set, gekeurd: {d['gekeurd']}. Galerij:", ", ".join(COVERS))
+    if COVERS not in MAG: fout.append("deze galerij is niet wat N4 goedkeurde: 1e, 2, 4, 6, 7 en eventueel 3")
+    for x in d["delen"]:
+        q = f"{map_}/{x['bestand']}"
+        if not os.path.exists(q) or sha(open(q, "rb").read()) != x["sha256"]: fout.append(f"{x['bestand']}: veranderd of weg sinds het bevriezen")
 
 
 def curl(u, *x): return subprocess.run(["curl", "-sSL", "-m", "60", *x, u], capture_output=True).stdout
@@ -36,6 +52,7 @@ def in_tekst():  # beelden die het tekstbestand vraagt, in volgorde
 
 
 def vooraf(map_):
+    bevroren(map_)
     oud = []
     for f in dict.fromkeys(COVERS + in_tekst() + [TEGEL]):
         p = f"{map_}/{f}"
@@ -51,7 +68,7 @@ def vooraf(map_):
     if oud: print("LET OP ouder dan reeks.json, of dat erg is zegt bevries.py:", ", ".join(oud))
     figuren = [x["render"] for x in r["1e"].get("panelen", [])]
     if figuren != ["paneel-hond", "paneel-vroid-d", "paneel-robot"] or not r["1e"].get("kop_onder"): fout.append(f"reeks: 1e heeft {figuren}, moet hond, VRoid G, robot met de kop eronder")
-    if "8 joints" not in r["3"].get("onderschrift", ""): fout.append("reeks: 3 mist het onderschrift dat Pro hier 8 gewrichten plaatste en de nek oversloeg")
+    if DRIE in COVERS and "8 joints" not in json.dumps(r["3"]): fout.append("reeks: 3 mist het onderschrift dat Pro hier 8 gewrichten plaatste en de nek oversloeg")
     if not any("lus-vroid-d" in d for d in r["2"]["gif"]["drietallen"]): fout.append("reeks: VRoid G zit niet in de lus van 2, terwijl het onderschrift haar noemt")
     if pil("7") != ["Before", "After"]: fout.append(f"reeks: 7 heeft {pil('7')}, moet Before en After")
     if sorted(map(str, pil("5"))) != ["Ball joint", "Hinge"]: fout.append(f"reeks: 5 heeft {pil('5')}, moet Hinge en Ball joint")
@@ -66,6 +83,7 @@ def live(map_):
     j = json.loads(curl(URL + ".json")); p = j.get("product", j); covers = [c.get("original_url") or c.get("url") for c in p["covers"]]
     print(len(covers), "covers:", ", ".join(OUD.get(naam(u), "nieuw " + naam(u)[-6:]) for u in covers))
     if map_ is None: return
+    bevroren(map_)
     mist = [f for f in COVERS + in_tekst() if not os.path.exists(f"{map_}/{f}")]
     if mist: fout.append("vergelijken kan niet, deze beelden staan niet in de map: " + ", ".join(dict.fromkeys(mist))); return
     tekst = p["description_html"]; beeld = [html.unescape(u) for u in re.findall(r'<img[^>]+src="([^"]+)"', tekst) if "ytimg" not in u]

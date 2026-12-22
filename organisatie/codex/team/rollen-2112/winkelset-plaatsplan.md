@@ -141,12 +141,11 @@ In de tekst:
 SITE=C:/Users/thijs/AppData/Local/Temp/claude/s/124162530576/scratchpad/site-winkelset-g
 ROL=C:/Users/thijs/Projects/dortus-hq/organisatie/codex/team/rollen-2112
 SET=C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212
-MAP3=$SET/winkel      # de map waar 3-en-800x1000.jpg staat
 
 # 1. schoon beginnen op de nieuwste versie; status moet leeg zijn
 git -C "$SITE" fetch origin && git -C "$SITE" status --short && git -C "$SITE" checkout --detach origin/main
 # 2 en 3. patch, beelden en controle in één keer; moet eindigen op GOED
-python "$ROL/winkelset-site.py" klaar "$SITE" "$SET/kijk6" "$MAP3"
+python "$ROL/winkelset-site.py" klaar "$SITE" "$SET/winkel"
 # 4. in een tweede venster (blijft draaien, stop met Ctrl+C): zelf kijken op 390 en 1366 breed, http://localhost:8123/yt/ enzovoort
 python -m http.server 8123 --bind 127.0.0.1 -d "$SITE"
 # 5. commit; de eerste regel moet leeg zijn (geen nieuwe of verwijderde bestanden)
@@ -162,7 +161,7 @@ python "$ROL/winkelset-site.py" live "$SITE"
 ```
 **Terug:** `git -C "$SITE" revert --no-edit HEAD && git -C "$SITE" push origin HEAD:main`, dan opdracht 7.
 
-- **Bekijken:** /yt/, /tt/, /click-joints/, /click-joints/creators/, /click-joints/vroid/, /click-joints/merch/, /avatar/, /avatar/vroid-figure/, /ja/avatar/, /ja/click-joints/vroid/, /ja/click-joints/merch/, /ko/avatar/, /zh-hans/avatar/, /zh-hant/avatar/.
+- **Bekijken:** /yt/, /tt/, /click-joints/, /click-joints/creators/, /click-joints/vroid/, /click-joints/merch/, /avatar/, /avatar/vroid-figure/, /avatar/free-kit/, /click-bind/, één gids, /ja/avatar/, /ja/click-joints/vroid/, /ja/click-joints/merch/, /ko/avatar/, /zh-hans/avatar/, /zh-hant/avatar/.
 - **Is de sitemap weg?** `git -C C:/Users/thijs/Projects/dortus-site worktree add --detach <map> origin/main`. Niet werken in `dortus-site` zelf: die map loopt 34 commits achter en heeft wijzigingen van een ander.
 - De oudere map `site-winkelset` heeft nog de robotversie: niet gebruiken.
 - Browsers en GitHub Pages bewaren bestanden 10 minuten. Zie je zelf nog het oude beeld, wacht dan even.
@@ -176,7 +175,10 @@ python "$ROL/winkelset-site.py" live "$SITE"
 
 **Ook verwerkt, allemaal ja van V1 (16:00-keuring):** kop, alinea, meta description en lijstregel over eindstops op /tt/ (die laatste ook op /yt/), de openingszin "Your avatar, your game hero, your own design: in parts that move." op beide, de twee X-teksten en de regel over de beelden op /click-joints/creators/, en de twee kan-punten op /click-joints/prints/ en /click-joints/gids/ai-3d-model-poseable/.
 
-**Alt van `1e`** eindigt overal op "Text: Your character, made to pose. Blender add-on." Dat klopt alleen met de versie met "Blender add-on" bij het logo (`kijk6/`, 15:50). Beeld en tekst dus samen plaatsen.
+**Belasting (V1, `v1-kassa-2212.md`):** 29 pagina's kregen bij de koopknop "Prices exclude tax. Sales tax or VAT is added at checkout where it applies.", of de Japanse, Koreaanse of Chinese vorm (geen moedertaalcontrole). De zin noemt geen bedrag, dus klopt ook tijdens de korting. Home, /click-joints/, /yt/, /ja/avatar/ en de Duitse, Spaanse, Franse, Portugese en Indonesische pagina zeiden het al. Bewust niet: /click-joints/creators/ (teksten voor affiliates), /click-joints/prints/ (waarde van een prijs) en /ja/click-joints/vroid/ (koopknop is BOOTH in yen).
+**Koopknoppen:** nergens `wanted=true`. Zonder voorgekozen versie waren er 8: de knop op /click-joints/press/ en 7 adressen in de gegevens voor zoekmachines. In de patch hersteld. Los nakijken: `python winkelset-site.py kassa <sitemap>`.
+
+**Alt van `1e`** eindigt overal op "Text: Your character, made to pose. Blender add-on." Dat klopt alleen met de versie met "Blender add-on" bij het logo (`winkel/`, 16:11; de staande versie is daar nieuwer dan in `kijk6/`). Beeld en tekst dus samen plaatsen.
 
 **Pagina's met `figuren-2.jpg` en `kit-d.jpg`:** de tekst klopt, want beide tonen D (10 delen, 9 gewrichten). Dat `kit-d.jpg` nog een korte broek toont, staat er al bij.
 

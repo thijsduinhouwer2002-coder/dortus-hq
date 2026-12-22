@@ -4,8 +4,9 @@ python winkelset-controle-winkels.py vooraf <winkel> <map met beelden>          
 python winkelset-controle-winkels.py tel <winkel>                                 wat staat er nu openbaar (oud of nieuw)
 python winkelset-controle-winkels.py live <winkel> <map met beelden>              openbare pagina = wat wij wilden?
 python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>      Superhive geeft 403: bewaar de paginatekst uit Chrome als bestand
+python winkelset-controle-winkels.py plak superhive <adressen.txt> <uit.html>      maakt de plakklare HTML: regels "4 https://assets.superhivemarket.com/..." worden de beelden
 Hoofdbeeld is overal 1e (hond, VRoid G, robot), behalve bij de gratis versie: daar F1, want 1e laat Pro zien. Beeld 6 is een stilbeeld.
-Opties: --zonder F3 (die opname is er nog niet), --na-actie (vanaf 27 dec). Uitgang 0 = goed."""
+Opties: --zonder-3 (zelfde naam als in bevries.py), --vier-stil (itch: stilbeeld van 4 in plaats van de GIF), --zonder F3 (die opname is er nog niet), --na-actie (vanaf 27 dec). Uitgang 0 = goed."""
 import csv, hashlib, html, json, os, re, subprocess, sys
 from PIL import Image
 sys.stdout.reconfigure(encoding="utf-8")
@@ -13,7 +14,7 @@ HQ = os.path.abspath(__file__).replace("\\", "/").rsplit("/organisatie/", 1)[0]
 TEKSTEN, OUD = HQ + "/ontwerp/winkelset/teksten/", os.path.dirname(HQ) + "/dortus-uitgaven/winkelset-2212/oud-live/"
 A = sys.argv[1:]; waarde = lambda n: A[A.index(n) + 1] if n in A else None
 NA = "--na-actie" in A
-ZONDER = set(filter(None, (waarde("--zonder") or "").split(",")))
+ZONDER = set(filter(None, (waarde("--zonder") or "").split(","))) | ({"3"} if "--zonder-3" in A else set())
 G = "https://duinhouwer8.gumroad.com/l/"
 W = {
  "free": dict(url=G + "click-joints-free", tekst="gumroad-free-klaar.html", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif", "8-en-1920x1080.jpg"], tegel="tegel-free-en-1200x1200.jpg", cent=0, oud="gumroad:click-joints-free", kopie="gumroad_click-joints-free.json"),
@@ -25,6 +26,7 @@ W = {
  "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1e-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "467358"], oud="superhive:pro",
                    beeld={"2": "4-en-2400x1200.jpg", **{n: f"{n}-en-2400x1200.jpg" for n in "35678"}}),
 }
+if "--vier-stil" in A: W["itch-pro"]["rij"] = [f.replace("4-960x540.gif", "4-en-1920x1080.jpg") for f in W["itch-pro"]["rij"]]
 NIET = ["CONCEPT", "[BEELD", "HIER BEELD", "ACTIE START", "PLACEHOLDER", "On your desk. In your hand", "In your hand.", "Sped up.", "wooden doll", "macOS", "the whole figure in one click"]
 fout, let = [], []
 
@@ -99,7 +101,8 @@ def vooraf(naam, w, map_):
         o = open(OUD + "teksten-1415/" + w["kopie"], encoding="utf8").read()
         if w["kopie"].endswith("json"): j = json.loads(o); o = j.get("product", j)["description_html"]
         else: i = o.index('class="formatted_description'); o = o[i:o.find('class="more_information', i)]
-        for u in sorted(links(o) - links(tekst)): let.append("deze link verdwijnt (meetgegevens!): " + u)
+        kort = lambda x: re.sub(r"option=[^&]*&?", "", x)  # een voorgekozen versie erbij is geen andere link
+        for u in sorted(u for u in links(o) if kort(u) not in map(kort, links(tekst))): let.append("deze link verdwijnt (meetgegevens!): " + u)
 
 
 def live(naam, w, map_):
@@ -146,10 +149,33 @@ def live(naam, w, map_):
         if rest["bio"] != wil: fout.append(f"bio is: {rest['bio']}")
 
 
+ALT = {"4": "3D render: our sample robot bends its elbows and one knee. Text: Elbows and knees that bend.", "5": "3D render: a ball joint at the shoulder and a hinge at the knee, up close",
+       "3": "3D render: the same VRoid sample avatar in three poses: waving, hand on her hip, and one knee bent. Text: A new pose every day.",
+       "6": "Still from a Blender recording: the Figure from rig button next to our sample robot and its rig. Text: One button: Figure from rig",
+       "7": "3D render: our sample robot in one piece, and next to it the same robot in ten parts", "8": "3D render: left the free version with one joint, right Pro with nine joints on the same robot"}
+
+
+def plak(w, lijst, uit):
+    """Zet de adressen van de geüploade beelden in de tekst van Superhive en haalt alle opmerkingen eruit."""
+    adres = dict(re.findall(r"^\s*(\d)\s+(https://\S+)", open(lijst, encoding="utf8").read(), flags=re.M)); t = open(TEKSTEN + w["tekst"], encoding="utf8").read()
+    if NA or "--zonder-actie" in A: t = re.sub(r"<!-- ACTIE START.*?ACTIE EINDE -->", "", t, flags=re.S)
+    for m in list(re.finditer(r"<p>\[BEELD (\w+)\]</p>(\s*<p><em>.*?</em></p>)?", t, flags=re.S)):
+        n = w["beeld"][m[1]].split("-")[0]
+        if m[1] in ZONDER: t = t.replace(m[0], "", 1); continue
+        if n not in adres: fout.append(f"geen adres voor beeld {n}"); continue
+        t = t.replace(m[0], f'<p><img src="{html.escape(adres[n])}" alt="{html.escape(ALT[n])}"></p>' + (m[2] or ""), 1)
+    dubbel = {a for a in adres.values() if list(adres.values()).count(a) > 1}
+    if dubbel: fout.append("hetzelfde adres staat er twee keer in: " + ", ".join(dubbel))
+    t = re.sub(r"\n{3,}", "\n\n", re.sub(r"<!--.*?-->\n?", "", t, flags=re.S)).strip() + "\n"
+    if "[BEELD" in t and not fout: fout.append("er staat nog een [BEELD")
+    if not fout: open(uit, "w", encoding="utf8", newline="\n").write(t); print(len(re.findall("<img", t)), "beelden in", uit)
+
+
 def main():
     a = [x for i, x in enumerate(A) if not x.startswith("--") and not (i and A[i - 1] in ("--zonder", "--pagina"))]
-    if len(a) < 2 or a[0] not in ("vooraf", "tel", "live") or a[1] not in W or (a[0] != "tel" and len(a) < 3): sys.exit(__doc__)
-    if a[0] == "vooraf": vooraf(a[1], W[a[1]], a[2])
+    if len(a) < 2 or a[0] not in ("vooraf", "tel", "live", "plak") or a[1] not in W or (a[0] != "tel" and len(a) < 3) or (a[0] == "plak" and (a[1] != "superhive" or len(a) < 4)): sys.exit(__doc__)
+    if a[0] == "plak": plak(W[a[1]], a[2], a[3])
+    elif a[0] == "vooraf": vooraf(a[1], W[a[1]], a[2])
     else: live(a[1], W[a[1]], a[2] if a[0] == "live" else None)
     for x in let: print("LET OP", x)
     if a[0] != "tel": print("\n".join("FOUT " + f for f in fout) or "GOED")

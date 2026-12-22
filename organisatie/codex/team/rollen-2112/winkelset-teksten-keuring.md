@@ -268,3 +268,39 @@ Gezocht met `git grep` in dortus-site op origin/main (`dd046d5`), alle html, op 
 | `click-joints/gids/ai-3d-model-poseable/index.html` r106 | "It places the joints and hinges for you." | Kan: `It places the joints and hinges for you, where there is room.` Verderop staat al dat gewrichten overgeslagen kunnen worden. |
 
 **Nagekeken en goed:** merch, docs, press, de gids "articulated figure" ("where there is room"), de VRM-, VRChat-, MMD- en VTuber-gidsen (daar gaat "every elbow, knee" over botten, niet over gewrichten), de Chinese en Koreaanse avatarpagina's (voorbehoud in dezelfde regel). Duits, Spaans, Frans, Portugees en Indonesisch zeggen "gewrichten aan schouders, hals en heupen", maar noemen ook dat de uitslag per model verschilt en tonen een testfiguur met 7 van 9. `prints` r158 zegt "places the joints ... in one click" zonder voorbehoud, maar linkt naar de pagina waar het staat: kan `Results vary by model.` erachter.
+
+# Belastingzin op de site en laatste verschil Gumroad (V1, 22 dec 16:20 NL)
+De sitepatch toegepast op een losse kopie van origin/main (`dd046d5`) en elke zin gelezen naast de knop. Gumroad-teksten: `git diff` van 16:14.
+
+**Akkoord: Gumroad Pro, bundel, profiel en landing: ja. Sitepatch: ja, na punt 1. Beeld 3: nog niet plaatsen.**
+
+## 1. Plek en korting
+- **28 van de 29 pagina's: ja.** De zin staat direct onder of naast de koopknop. Home, `/click-joints/`, `/ja/avatar/` en de Duitse, Spaanse, Franse, Portugese en Indonesische pagina hadden al een belastingzin.
+- **`/click-bind/`: moet erbij.** De zin staat alleen bij de bundel van $27. Bovenaan staat een koopknop van $14.99 zonder de zin. Zet hem ook onder die eerste knop.
+- **Naast de korting: ja.** De zin noemt geen bedrag, dus hij klopt bij $19 en bij de kerstprijs, en ook na 26 dec.
+- `/click-joints/press/` is goed: de zin staat vóór de BOOTH-prijzen, die niet via Gumroad lopen.
+
+## 2. Japans, Koreaans en Chinees (geen moedertaalcontrole)
+| Taal | Oordeel | Beter |
+|---|---|---|
+| Japans | **ja, kan duidelijker** | "必要な地域" laat een Japanse lezer denken dat het niet voor Japan geldt. Volgens de broncode heft Gumroad daar wel belasting (DERDEN): `Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。` "Gumroadの" is goed, want BOOTH staat ernaast. |
+| Koreaans | **ja, kan duidelijker** | Zelfde punt, Korea staat ook in die lijst: `Gumroad 가격은 세금 별도입니다. 한국을 포함한 해당 지역에서는 결제할 때 세금이 추가됩니다.` |
+| Chinees, vereenvoudigd en traditioneel | **ja** | Zelfde inhoud als het Engels. |
+
+## 3. Pro-links met voorgekozen versie
+**Ja.** In de hele kopie staat geen Pro-link meer zonder `option=`: 72 keer Personal, 28 keer Studio. Beide waarden zijn gelijk aan die op de live Gumroad-pagina. Alle acht herstelde links kiezen Personal. De twee kooplinks op de merchpagina's kiezen Studio, en dat hoort zo.
+
+## 4. Gumroad-teksten
+| Punt | Oordeel | Reden |
+|---|---|---|
+| Belastingzin op Pro, bundel en landing | **ja** | Direct onder de kortingsregel, en hij blijft staan als de actieregel weggaat. |
+| "Not sure it works on your character? Email us your model first..." | **ja** | Staat nu bovenaan. Dat de latere verwijzing naar de demo weg is, is goed: de uitleg zelf staat er nog. |
+| Garantie bovenaan de landing vervangen, lager teruggezet | **ja** | "14 days to get your money back" staat ook in de nieuwe regel bovenaan. |
+| `option=` in bundel en profiel | **ja** | Personal, juiste waarde. |
+| Onderschrift van beeld 2 | **ja** | In de lus van 16:05 zit G nu echt. Mijn eerdere voorwaarde is vervuld. |
+
+## Beeld 3
+- **Alt: ja, zodra het beeld er is.** In `drie-uit/3-en-1920x1080.jpg` (16:03) staat drie keer dezelfde houding, uit elkaar getrokken. Dan klopt de alt niet, en de kop "A new pose every day." ook niet. Pas plaatsen met drie echte houdingen.
+- **Let op bij het kopiëren:** in `def-proef3-1797949129` en `bevries-test2` heet een beeld ook `3-en-1920x1080.jpg`, maar dat toont hond, G en pop. Waarschijnlijk een proefbestand (GOK).
+- **Onderschrift: ja, het blijft kloppen**; het is hetzelfde figuur. Met drie vakken is "here" vaag, dus liever: `VRoid sample avatar. Pro placed 8 joints on it and skipped the neck.`
+- **Geen beeld 3 om 17:00?** De tekst kan zonder: beeld 3 staat alleen in de galerij en 1e toont G al.

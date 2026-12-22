@@ -54,9 +54,16 @@ Commentaar in de HTML verdwijnt bij het plakken, dus gebruik deze lijst:
 ## Alt-teksten voor het hoofdbeeld en 3
 - **1e, het hoofdbeeld (V1: ja):** `3D render: a dog, a VRoid sample avatar and a robot side by side, each pulled apart at its joints. Text: Your character, made to pose. Blender add-on.` Onderschrift: `3D render. Our own dog and robot, with a VRoid sample avatar. Results vary by model.`
 - **1d, alleen reserve zonder VRoid:** `3D render: a dog, a robot and an artist's mannequin side by side, each pulled apart at its joints. Text: Your character, made to pose.`
-- **3:** `3D render: a VRoid sample avatar with one arm raised. Text: A new pose every day.`
+- **3:** `3D render: the same VRoid sample avatar in three poses: waving, hand on her hip, and one knee bent. Text: A new pose every day.`
 
 `vul_in.py` kiest alt en onderschrift van beeld 1 en 2 zelf: met link 3 die van 1e, zonder link 3 die van 1d.
+
+## Belasting, twijfel en links naar Pro (22 dec, uit `v1-kassa-2212.md`)
+- **Btw-zin** (`Prices exclude tax. Sales tax or VAT is added at checkout where it applies.`) staat bij Gumroad Pro, bundel, gratis (bij Pro) en de landing. Hij staat buiten ACTIE START en EINDE, dus hij blijft na 26 dec.
+- **Niet bij itch:** itch rekent btw standaard bovenop de prijs, maar bij "Direct to you" kan de verkoper dat uitzetten (GEZIEN met curl, https://itch.io/docs/creators/payments). Welke stand wij hebben, staat in onze itch-instellingen; dat is niet gezien.
+- **Niet bij Superhive:** de pagina's geven curl een 403, dus niet nagekeken.
+- **Links naar Pro** hebben altijd `option=` (Personal voorgekozen) en nooit `wanted=true`.
+- **`landing.html` met de hand aanpassen.** Er is geen script meer dat hem opnieuw maakt.
 
 ## Voorstel BOOTH (Japans), niet doorgevoerd, geen moedertaalcontrole
 Voor `booth-pro-ja.txt`, na 29 dec, als het hoofdbeeld 1e met VRoid G erop staat:

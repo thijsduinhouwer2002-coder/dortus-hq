@@ -3,6 +3,7 @@ Eén patch: winkelset-site-g.patch. Deelbeeld en makersbeelden zijn 1e (hond, VR
 De losse robotpatch is vervallen (hoofdchat, 22 dec 15:22: 1e is overal het hoofdbeeld).
 python winkelset-site.py klaar <sitemap> <map met beelden> [nog een map]   zoekt elk beeld in de mappen, in die volgorde
 python winkelset-site.py controle <sitemap>                               uitgang 0 = mag naar de keurder
+python winkelset-site.py kassa <sitemap>                                  alleen de koopknoppen: wanted=true, voorgekozen versie, belasting genoemd
 python winkelset-site.py live <sitemap> [commit]                          na het pushen: is elk gewijzigd bestand op dortus.com precies dat van de commit?
 "klaar" past de patch toe, zet de beelden erin en controleert. De sitemap maak je met: git worktree add --detach <map> origin/main"""
 import io, os, re, subprocess, sys, zipfile
@@ -37,6 +38,24 @@ def zip_en_maat(site):
     open(p, "wb").write(t2); print("zip", mb, "MB")
 
 
+BELASTING = r"Prices exclude tax|Price excl\. tax|price excl\. tax|税抜|세금 별도|价格不含税|價格未含稅|hors taxes|sin impuestos|sem impostos|di luar pajak|zzgl\. MwSt"
+GEEN_KNOP = {"click-joints/creators/index.html": "teksten voor affiliates", "click-joints/prints/index.html": "alleen de waarde van een prijs", "ja/click-joints/vroid/index.html": "koopknop is BOOTH in yen"}
+
+
+def kassa(site):
+    """Elke koopknop: geen wanted=true, versie voorgekozen. Elke pagina met de prijs van Pro of de bundel en een link naar Gumroad: belasting genoemd."""
+    fout = []
+    for n in git(site, "ls-files", "*.html", "*.js").split("\n"):
+        if not n: continue
+        t = open(os.path.join(site, n), encoding="utf8", errors="replace").read()
+        if "wanted=true" in t: fout.append(f"{n}: wanted=true, die opent de kassa meteen")
+        for u in re.findall(r"""https://duinhouwer8\.gumroad\.com/l/click-joints-pro(?![\w-])[^"'\s<>]*""", t):
+            if "option=" not in u: fout.append(f"{n}: link naar Pro zonder voorgekozen versie: {u[:110]}")
+        zicht = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", t, flags=re.S)
+        if n.endswith(".html") and re.search(r"gumroad\.com/l/(click-joints-pro|pose-and-print)", t) and re.search(r"\$ ?(19|49|27)(?!\d)|(19|49|27) ?(\$|달러|美元)", zicht) and not re.search(BELASTING, zicht) and n not in GEEN_KNOP: fout.append(f"{n}: noemt een prijs, maar niet de belasting")
+    return fout
+
+
 def controle(site):
     fout = []
     for d, (_, w, h) in A.items():
@@ -68,6 +87,7 @@ def controle(site):
     for f, z in (("click-joints/merch/index.html", "8 of 9 joints placed, the neck skipped"), ("ja/click-joints/merch/index.html", "9か所中8か所、首はスキップ"), ("click-joints/vroid/index.html", "8 of 9 joints, the neck skipped"), ("click-joints/index.html", "it placed 8 and skipped the neck"),
                  ("ko/avatar/index.html", "9곳 중 8곳"), ("zh-hans/avatar/index.html", "放好 8 个"), ("zh-hant/avatar/index.html", "放好 8 個")):
         if z not in open(os.path.join(site, f), encoding="utf8").read(): fout.append(f"{f}: het aantal van G ontbreekt")
+    fout += kassa(site)
     print("\n".join("FOUT " + f for f in fout) or "GOED: klaar voor de keurder"); return 1 if fout else 0
 
 
@@ -84,8 +104,9 @@ def live(site, commit):
 
 def main():
     a = sys.argv[1:]
-    if not a or len(a) not in {"klaar": (3, 4), "controle": (2,), "live": (2, 3)}.get(a[0], ()): sys.exit(__doc__)
+    if not a or len(a) not in {"klaar": (3, 4), "controle": (2,), "kassa": (2,), "live": (2, 3)}.get(a[0], ()): sys.exit(__doc__)
     site = a[1]
+    if a[0] == "kassa": f = kassa(site); print("\n".join("FOUT " + x for x in f) or "GOED"); sys.exit(1 if f else 0)
     if a[0] == "live": sys.exit(live(site, a[2] if len(a) > 2 else "HEAD"))
     if a[0] == "klaar":
         beelden = {}

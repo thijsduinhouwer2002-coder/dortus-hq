@@ -116,3 +116,26 @@ Bekeken: `kijk6/3-en-1920x1080.jpg` en `2-1280x720.gif`, alle 80 beeldjes, op 12
 2. **Rechterelleboog.** Je kijkt tegen het platte witte snijvlak van de onderarm, alsof de mouw is opengesneden. Draai die arm zo dat het vlak naar achteren wijst; met de hand in de zij gebeurt dat al.
 **Verder goed:** haar en knie zijn geloofwaardig, de naad bij de knie is klein. Op de riem zit een donker vlekje, alleen op 1280 te zien.
 **Vanavond:** de Pro-pagina kan zonder beeld 3. 1e en GIF 2 laten de VRoid al zien. Haal dan ook het onderschrift van 3 uit de tekst.
+
+# Keuring 6: rest van de set en eindoordeel Pro · N4 · 22 dec 2026, 16:14 NL
+Bekeken: `winkel/`, bestanden van 16:05 tot 16:12. GIF 4 (63 beeldjes) en GIF 5 (80) in 1280x720, tegels op 1200, 400 en 120 breed.
+| Beeld | Akkoord | Cijfer | Waarom |
+|---|---|---|---|
+| **GIF 4** | **nee** | 6 | de robot springt op en neer, zie onder |
+| **4 stil** | **ja** | 8 | knie van opzij, elleboog heel, labels goed leesbaar |
+| **GIF 5** | **ja** | 8 | kogel links, scharnier rechts, de knie buigt en stopt. Schone rondgang. Kan: van beeldje 19 naar 20 begint het buigen abrupt |
+| **6 stil** | **ja** | 8 | echt paneel, muis op de knop, "Still from a Blender recording" is eerlijk. Ik schreef het opnamescript, dus dit is advies. Kan: de pil herhaalt de kop, weglaten |
+| **7** | **ja** | 8 | "Before" is nu echt heel, geen naden meer |
+| **F2** | **ja** | 8 | ring wijst de plek aan, robots even groot |
+| **tegel-pro** | **ja** | 8 | op 120 breed zie je hoofd en kogels los |
+| **tegel-free** | **ja** | 8 | één open schouder, verschil met Pro nu ook zonder tekst te zien |
+| **profiel** | **ja** | 8 | meervoud klopt. Kan: de hand van de robot raakt bijna de rechterrand |
+
+**GIF 4, moet:** tijdens het buigen komt het standbeen los van de schijf. De voet gaat ongeveer 20 pixels omhoog (beeldje 12 tot 18) en zakt weer, op de terugweg nog eens. Oorzaak in `atelier.py` regel 198: het hele figuur wordt op het laagste punt gezet, en dat is even de teen van het gebogen been. Zet het figuur in deze clip vast op de voet van het standbeen en render opnieuw.
+
+## Is de Gumroad Pro-set klaar?
+**Ja, plaatsen, zonder beeld 3 en met beeld 4 stil in plaats van als GIF.**
+- **Galerij:** 1e, 2, 4 stil, 6 stil, 7. **Tekst:** 2, 6, 5, 8. Gebruik `gumroad-klaar-met-vroid.html`; de onderschriften bij 2, 5, 6 en 8 kloppen met de beelden.
+- Beeld 3 en de herstelde GIF 4 komen er later bij, na een keuring.
+- **Blinde test ronde 4:** 1e geslaagd, één keer plek 1 en één keer plek 2 achter ons huidige hoofdbeeld (één rechter, Gemini). Nipt, geen duidelijke winst. Meet dus bezoek en verkoop vanaf het moment van plaatsen, en bewaar het oude hoofdbeeld om terug te kunnen.
+- **Kan in de tekst:** "The gallery shows our own dog and robot" mist de pop uit GIF 2.

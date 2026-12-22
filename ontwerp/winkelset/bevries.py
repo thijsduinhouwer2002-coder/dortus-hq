@@ -2,9 +2,10 @@
 
   python bevries.py maak --gekeurd "N4 15:40, blinde test 15:35"    kopieert beelden en tekst naar dortus-uitgaven/winkelset-2212/gumroad-def
   python bevries.py controleer                                      is er na de keuring iets veranderd?
-Set volgens winkelset-kopersroute.md (N4, 22 dec): galerij 1e (hond, VRoid G, robot), 2, 4, 6 als stilbeeld, 7, 3; in de tekst 2, 6, 5, 8; plus de tegel.
+Set volgens N4 (22 dec, keuring 6): galerij 1e (hond, VRoid G, robot), 2, 4 en 6 als stilbeeld, 7, 3; in de tekst 2, 6, 5, 8; plus de tegel.
 Bij maken: --hoofd 1d     de versie met de tekenpop in plaats van de robot
            --hoofd live   het huidige hoofdbeeld blijft op plek 1 en de nieuwe zes komen erachter, zolang 1e de blinde test niet won
+           --vier gif     beeld 4 weer als GIF, pas als N4 de nieuwe goedkeurt (gewoon: stilbeeld)
            --zonder-3     vijf covers, zolang beeld 3 (drie houdingen van G) nog niet gekeurd is
            --negeer-bron  als vroid-g.blend of kleur_vroid.py is aangeraakt zonder dat G er anders uitziet
            --tekst BESTAND   --winkel MAP (bronmap)   --def MAP (doelmap)   --vervang (oude gumroad-def krijgt een andere naam, er gaat niets weg)
@@ -41,15 +42,16 @@ def jongste_render(naam, gif):
     return nieuw
 
 
-COVERS = ["2-1280x720.gif", "4-1280x720.gif", "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", "3-en-1920x1080.jpg"]
+COVERS = ["2-1280x720.gif", "4-en-1920x1080.jpg", "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", "3-en-1920x1080.jpg"]
 IN_TEKST = ["2-1280x720.gif", "6-en-1920x1080.jpg", "5-1280x720.gif", "8-en-1920x1080.jpg"]
 TEGEL, LIVE = "tegel-pro-en-1200x1200.jpg", "oud-live/gumroad/click-joints-pro_cover-1.jpg"
 
 
 def set_(a):
     """(plek, bestand): eerst de galerij in volgorde, dan wat alleen in de tekst staat, dan de tegel."""
+    covers = ["4-1280x720.gif" if c.startswith("4-") and a.vier == "gif" else c for c in COVERS]
     eerst = [Path(LIVE).name, "1e-en-1920x1080.jpg"] if a.hoofd == "live" else [f"{a.hoofd}-en-1920x1080.jpg"]
-    return [(f"galerij {i}", f) for i, f in enumerate(eerst + [c for c in COVERS if not (a.zonder_3 and c.startswith("3-"))], 1)] + [("tekst", f) for f in IN_TEKST if f not in COVERS] + [("tegel", TEGEL)]
+    return [(f"galerij {i}", f) for i, f in enumerate(eerst + [c for c in covers if not (a.zonder_3 and c.startswith("3-"))], 1)] + [("tekst", f) for f in IN_TEKST if f not in COVERS] + [("tegel", TEGEL)]
 
 
 def keur_g(negeer=False, zonder3=False):
@@ -109,7 +111,7 @@ def maak(a):
         beeld = None if plek == "beschrijving" or f == Path(LIVE).name else f.split("-en-")[0].rsplit("-1280x720", 1)[0]
         regels.append({"plek": plek, "bestand": f, "sha256": voor, "bytes": van[f].stat().st_size, "bron": str(van[f].resolve()), "beeld": beeld, "recept": beeld and recept(beeld)})
     set_sha = hashlib.sha256("".join(r["sha256"] for r in regels).encode()).hexdigest()
-    (werk / LIJST).write_text(json.dumps({"gemaakt": time.strftime("%Y-%m-%d %H:%M"), "gekeurd": a.gekeurd, "hoofd": a.hoofd, "negeer_bron": a.negeer_bron, "zonder_3": a.zonder_3, "set": set_sha, "in_tekst": IN_TEKST, "delen": regels}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (werk / LIJST).write_text(json.dumps({"gemaakt": time.strftime("%Y-%m-%d %H:%M"), "gekeurd": a.gekeurd, "hoofd": a.hoofd, "negeer_bron": a.negeer_bron, "zonder_3": a.zonder_3, "vier": a.vier, "set": set_sha, "in_tekst": IN_TEKST, "delen": regels}, ensure_ascii=False, indent=1), encoding="utf-8")
     if doel.exists(): oud = doel.with_name(f"{doel.name}-oud-{time.strftime('%m%d-%H%M%S')}"); doel.rename(oud); print("vorige set bewaard als", oud.name)
     werk.rename(doel); print(f"BEVROREN in {doel}\ngekeurd: {a.gekeurd}")
     for r in regels: print(f"  {r['plek']:13} {r['bestand']:34} {r['sha256'][:12]}  {r['bytes'] / 1e6:.2f} MB")
@@ -142,5 +144,5 @@ def controleer(a):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(); p.add_argument("stand", choices=("maak", "controleer")); p.add_argument("--gekeurd", default=""); p.add_argument("--hoofd", choices=("1e", "1d", "live"), default="1e"); p.add_argument("--tekst", default=str(HIER / "teksten" / "gumroad-klaar-met-vroid.html"))
-    p.add_argument("--vervang", action="store_true"); p.add_argument("--zonder-3", action="store_true"); p.add_argument("--negeer-bron", action="store_true"); p.add_argument("--winkel", default=str(SET / "winkel")); p.add_argument("--def", dest="map", default=str(SET / "gumroad-def"))
+    p.add_argument("--vervang", action="store_true"); p.add_argument("--vier", choices=("stil", "gif"), default="stil"); p.add_argument("--zonder-3", action="store_true"); p.add_argument("--negeer-bron", action="store_true"); p.add_argument("--winkel", default=str(SET / "winkel")); p.add_argument("--def", dest="map", default=str(SET / "gumroad-def"))
     a = p.parse_args(); sys.exit(maak(a) if a.stand == "maak" else controleer(a))
