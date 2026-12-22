@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n4-concurrentie-20261222T151503",
+   "namespace": "dortus",
+   "value": "Bewegend figuur dat per beeldje op zijn laagste punt wordt gezet, gaat op en neer zodra een teen of voet omlaag wijst. Meet de hoogte van standvoet en hoofd per beeldje; zet het figuur vast op het standbeen.",
+   "tags": [
+    "n4-concurrentie"
+   ],
+   "createdAt": 1797952503766,
+   "updatedAt": 1797952503766
+  }
+ ]
+}

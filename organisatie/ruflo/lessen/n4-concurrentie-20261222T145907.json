@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n4-concurrentie-20261222T145907",
+   "namespace": "dortus",
+   "value": "GIF keuren: verschil per beeldje en per vak uitrekenen, ook van laatste naar eerste; een schone lus geeft daar geen piek. Grote eerste stap na stilstand = abrupte start zonder aanloop.",
+   "tags": [
+    "n4-concurrentie"
+   ],
+   "createdAt": 1797951548146,
+   "updatedAt": 1797951548146
+  }
+ ]
+}

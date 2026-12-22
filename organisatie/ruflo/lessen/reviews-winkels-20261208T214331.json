@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-reviews-winkels-20261208T214331",
+   "namespace": "dortus",
+   "value": "winkelregels over reviews staan in help-artikelen; curl daarop, niet op de productpagina",
+   "tags": [
+    "reviews-winkels"
+   ],
+   "createdAt": 1796766211313,
+   "updatedAt": 1796766211313
+  }
+ ]
+}

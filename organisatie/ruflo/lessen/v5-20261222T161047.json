@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T161047",
+   "namespace": "dortus",
+   "value": "Gumroad-profiel bewaart een link als eigen blok (tiptap-link met attrs.href), niet als opmaak op de tekst; tegenproef altijd op de echte pagina met een link weggehaald",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797955847610,
+   "updatedAt": 1797955847610
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T113634",
+   "namespace": "dortus",
+   "value": "Voor een beeldenlijst: alle beelden van alle winkels downloaden, op vingerafdruk groeperen en als contactvel bekijken. Zo kwam het bureau op de Gumroad-profielbanner boven, die in geen enkel lijstje stond.",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797939394707,
+   "updatedAt": 1797939394707
+  }
+ ]
+}

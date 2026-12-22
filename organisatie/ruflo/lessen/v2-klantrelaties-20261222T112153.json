@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T112153",
+   "namespace": "dortus",
+   "value": "Gumroad heeft gratis Custom product landing pages (help-artikel 353): alleen via gumroad-cli of API, schakelaar custom_html_pages per account, 25 beelden, 500.000 tekens, geen YouTube; data-gumroad-action=buy verplicht",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797938513855,
+   "updatedAt": 1797938513855
+  }
+ ]
+}

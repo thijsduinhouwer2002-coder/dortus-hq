@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T152950",
+   "namespace": "dortus",
+   "value": "Een pil die een tweede knop noemt, botst met de kop One button; noem het resultaat in plaats van de knop.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797953390611,
+   "updatedAt": 1797953390611
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261216T200229",
+   "namespace": "dortus",
+   "value": "Watertight-fix keuren: meet ook de STL's na export (open randen per deel), niet alleen de remesh; de remesh kan 0 foute randen hebben terwijl de kit-STL's achteruitgaan. Check CRLF en de toets_zips-hash bij elk gratis bestand",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797451349565,
+   "updatedAt": 1797451349565
+  }
+ ]
+}

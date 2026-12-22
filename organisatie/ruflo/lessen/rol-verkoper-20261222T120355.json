@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T120355",
+   "namespace": "dortus",
+   "value": "Bij Personal alleen het verzoek 'Please do not sell' gebruiken, nooit 'not for sale' (B3, GPL); lees eerdere licentiekeuringen voor je een licentiezin voorstelt",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797941035881,
+   "updatedAt": 1797941035881
+  }
+ ]
+}

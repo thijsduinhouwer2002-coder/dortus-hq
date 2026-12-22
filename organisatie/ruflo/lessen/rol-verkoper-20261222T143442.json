@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T143442",
+   "namespace": "dortus",
+   "value": "Wissel je een beeld dat op meer pagina's staat, lees dan per pagina de zichtbare tekst eromheen; een patch die alleen de alt wijzigt laat onware zinnen naast het nieuwe beeld staan.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797950082921,
+   "updatedAt": 1797950082921
+  }
+ ]
+}

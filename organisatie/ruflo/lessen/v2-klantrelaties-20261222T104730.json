@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T104730",
+   "namespace": "dortus",
+   "value": "Gumroad sales_count staat in de productpagina (html-unescape, sales_count); na ongeveer 8 pagina's achter elkaar leeg, wacht 6 seconden per pagina. Unity-toppers (Av3Creator 8004) kunnen wij zonder Unity niet bouwen; kleuren wijzigen kan wel in de browser",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797936451134,
+   "updatedAt": 1797936451134
+  }
+ ]
+}

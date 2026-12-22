@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n4-concurrentie-20261222T110314",
+   "namespace": "dortus",
+   "value": "Onze 14 laatste Shorts: gemiddeld 603 weergaven, ongeveer 4 sitebezoeken per 1.000. Links in Shorts zijn niet aanklikbaar: profiellink is de weg, en de avatar staat op de pc. Eerst collega-uitslagen lezen: N1 en N3 vonden dat herkleuren al gratis bestaat.",
+   "tags": [
+    "n4-concurrentie"
+   ],
+   "createdAt": 1797937394867,
+   "updatedAt": 1797937394867
+  }
+ ]
+}

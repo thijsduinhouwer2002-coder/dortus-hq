@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n1-20261222T124906",
+   "namespace": "dortus",
+   "value": "Spoelwissel kost 1 tot 2 gram in de buis, de slicerschatting is de echte fout (een maker kwam 180 gram tekort); een restrollenplanner met 5 gram marge kan niet. Binnenblok bij dunne helm niet nodig: kram plus epoxy hield",
+   "tags": [
+    "n1"
+   ],
+   "createdAt": 1797943746974,
+   "updatedAt": 1797943746974
+  }
+ ]
+}

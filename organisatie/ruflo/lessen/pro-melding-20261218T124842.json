@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-melding-20261218T124842",
+   "namespace": "dortus",
+   "value": "cj_rig_overgeslagen is een snapshot; Place figure joint noemt het gewricht Shoulder en zet geen rapport, dus live vergelijken (rig min geplaatst) i.p.v. tekst parsen",
+   "tags": [
+    "pro-melding"
+   ],
+   "createdAt": 1797598122418,
+   "updatedAt": 1797598122418
+  }
+ ]
+}

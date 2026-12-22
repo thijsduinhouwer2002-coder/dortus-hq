@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T160605",
+   "namespace": "dortus",
+   "value": "Vóór een verse kopie eerst kijken of de wissel al begon: mijn kopie van 17:00 van Gumroad gratis had de nieuwe tekst al; de kopie van 14:15 is de echte terugweg",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797955565407,
+   "updatedAt": 1797955565407
+  }
+ ]
+}

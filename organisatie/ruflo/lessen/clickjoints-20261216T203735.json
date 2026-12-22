@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261216T203735",
+   "namespace": "dortus",
+   "value": "Kit D uploads: randen.py leest alleen parts/*.stl, dus 3MF en fit_test apart nameten; romp-3MF na watertight-fix 4,1 MB met stl_naar_3mf.py, zelfde model opnieuw ingepakt met 7-Zip Deflate mx9 geeft 3,2 MB; curl-URL's uit python op Windows eerst door tr -d '\\r'",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1797453455919,
+   "updatedAt": 1797453455919
+  }
+ ]
+}

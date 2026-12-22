@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T122019",
+   "namespace": "dortus",
+   "value": "Winkel wisselen: eerst reservekopie met sha256, dan per winkel nagaan of opslaan alles in één keer publiceert. Site-patch: alleen tekst in de patch, beelden via een script dat weigert zolang er een plekhouder staat.",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797942019621,
+   "updatedAt": 1797942019621
+  }
+ ]
+}

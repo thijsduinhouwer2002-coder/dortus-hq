@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T151818",
+   "namespace": "dortus",
+   "value": "Bestandsnaam zegt niet wat er in het beeld staat: open het bestand uit de map waaruit geplaatst wordt voor je een alt goedkeurt.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797952700129,
+   "updatedAt": 1797952700129
+  }
+ ]
+}

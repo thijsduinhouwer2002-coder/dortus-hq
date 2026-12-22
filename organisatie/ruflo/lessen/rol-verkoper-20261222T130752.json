@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T130752",
+   "namespace": "dortus",
+   "value": "Koude mail: kijk eerst of het land het toestaat (Spanje LSSI 21 verbiedt, VK PECR 22 vraagt toestemming bij eenlingen) en of de ontvanger zelf over een figuur begon",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797944872426,
+   "updatedAt": 1797944872426
+  }
+ ]
+}

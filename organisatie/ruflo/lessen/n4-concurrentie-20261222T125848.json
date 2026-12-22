@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n4-concurrentie-20261222T125848",
+   "namespace": "dortus",
+   "value": "Knop vinden in een Blender-paneel zonder OCR: muis sturen met --enable-event-simulate en bpy.ops.ui.copy_python_command_button of copy_data_path_button onder de muis vragen. Een nagemaakte bpy toetst de volgorde van een opnamescript zonder Blender.",
+   "tags": [
+    "n4-concurrentie"
+   ],
+   "createdAt": 1797944328688,
+   "updatedAt": 1797944328688
+  }
+ ]
+}

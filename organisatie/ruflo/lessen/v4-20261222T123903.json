@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T123903",
+   "namespace": "dortus",
+   "value": "Winkelbeelden: eerst 1,4 s van een GIF proefpersen om de stap te kiezen scheelt minuten; ruis tussen beeldjes (6 van 255) vastzetten geeft meer kleuren binnen 5 MB",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797943143985,
+   "updatedAt": 1797943143985
+  }
+ ]
+}

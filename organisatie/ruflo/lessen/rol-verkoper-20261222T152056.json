@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T152056",
+   "namespace": "dortus",
+   "value": "Schrijf een galerijzin die klopt met de kleinste set beelden; dan is geen tweede versie nodig als een beeld later komt.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797952857030,
+   "updatedAt": 1797952857030
+  }
+ ]
+}

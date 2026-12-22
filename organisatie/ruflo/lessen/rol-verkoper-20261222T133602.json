@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T133602",
+   "namespace": "dortus",
+   "value": "Wisselt het hoofdbeeld, loop dan ook deelbeeld, makerspakket en andere winkels na: hun alt-teksten beschrijven nog het oude beeld.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797946563201,
+   "updatedAt": 1797946563202
+  }
+ ]
+}

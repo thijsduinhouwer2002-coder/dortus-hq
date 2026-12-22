@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n4-concurrentie-20261222T152303",
+   "namespace": "dortus",
+   "value": "Kop met een reeks (every day) vraagt een beeld met een reeks: drie houdingen naast elkaar ging van 7 naar 9. Meet bij meerdere vakken of voeten en hoofd gelijk staan.",
+   "tags": [
+    "n4-concurrentie"
+   ],
+   "createdAt": 1797952983987,
+   "updatedAt": 1797952983987
+  }
+ ]
+}

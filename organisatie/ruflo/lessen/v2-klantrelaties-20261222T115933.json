@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T115933",
+   "namespace": "dortus",
+   "value": "Gumroad-landingspagina: Tailwind-reset wordt meegeladen, gebruik eigen klasnamen en :where() voor resets; meta-tags worden weggehaald (normaal); Google Fonts mag; test met chrome-headless-shell van Playwright en de CSP van Gumroad",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797940773846,
+   "updatedAt": 1797940773846
+  }
+ ]
+}

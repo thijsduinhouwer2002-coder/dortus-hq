@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T145030",
+   "namespace": "dortus",
+   "value": "Zoek een te grote belofte ook in meta descriptions en in kopieerteksten voor affiliates; die verspreiden zich buiten onze eigen pagina's.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797951030621,
+   "updatedAt": 1797951030621
+  }
+ ]
+}

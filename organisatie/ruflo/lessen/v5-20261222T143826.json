@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T143826",
+   "namespace": "dortus",
+   "value": "Noemt een tekst een kleur of kapsel van een figuur: leg alle beelden van dat figuur ernaast, figuur D staat met donker, bruin en wit haar op de site",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797950306979,
+   "updatedAt": 1797950306979
+  }
+ ]
+}

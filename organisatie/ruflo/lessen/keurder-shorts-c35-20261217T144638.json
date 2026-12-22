@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-shorts-c35-20261217T144638",
+   "namespace": "dortus",
+   "value": "Controle moet-punten: na het schrappen van zinnen freezedetect opnieuw draaien, het slotshot stond nu stil",
+   "tags": [
+    "keurder-shorts-c35"
+   ],
+   "createdAt": 1797518798899,
+   "updatedAt": 1797518798899
+  }
+ ]
+}

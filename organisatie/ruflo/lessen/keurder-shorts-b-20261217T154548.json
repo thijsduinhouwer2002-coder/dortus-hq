@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-shorts-b-20261217T154548",
+   "namespace": "dortus",
+   "value": "Shorts keuren: menu-uitsnede op 5 bps vangt het gemarkeerde item; B4 toonde Geometry to Origin in plaats van Origin to Geometry. Schalen zonder vaste maatlat is onzichtbaar omdat de camera meeschaalt",
+   "tags": [
+    "keurder-shorts-b"
+   ],
+   "createdAt": 1797522348256,
+   "updatedAt": 1797522348256
+  }
+ ]
+}

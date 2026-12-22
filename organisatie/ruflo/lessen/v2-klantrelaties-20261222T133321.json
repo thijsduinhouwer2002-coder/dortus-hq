@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T133321",
+   "namespace": "dortus",
+   "value": "Alt-tekst in twee versies: zet de tweede in het BEELD-commentaar en laat vul_in.py kiezen; na elke beeldwissel alt, onderschrift en LEESMIJ samen aanpassen",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797946401567,
+   "updatedAt": 1797946401567
+  }
+ ]
+}

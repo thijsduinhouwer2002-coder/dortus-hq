@@ -1,0 +1,77 @@
+{
+ "uitleg": "F3 uit de opname van de gratis versie (22 dec 16:32, elk deel eigen kleur). Apart van reeks.json tot hij gekeurd is.",
+ "renders": "../../../dortus-uitgaven/winkelset-2212/proef-f3",
+ "uit": "../../../dortus-uitgaven/winkelset-2212/proef-f3/uit",
+ "standaard": {
+  "renderlabel": "3D render · STL files, no color"
+ },
+ "beelden": [
+  {
+   "naam": "F3",
+   "merk": "Click Joints",
+   "kop": "Place joints in Blender.",
+   "goud": "joints",
+   "panelen": [
+    {
+     "render": "RANDOM-breed",
+     "midden": true,
+     "beeldje": "plek+4"
+    },
+    {
+     "render": "RANDOM-breed",
+     "midden": true,
+     "beeldje": "stil"
+    }
+   ],
+   "kop_onder": true,
+   "passend": "#181F29",
+   "stap": [
+    "1 Pick a spot",
+    "2 Place a joint"
+   ],
+   "renderlabel": "Stills from a Blender recording",
+   "formaten": [
+    "1920x1080"
+   ],
+   "gif": {
+    "panelen": [
+     "RANDOM-breed"
+    ],
+    "fps": 20,
+    "toon": 56,
+    "beeld": {
+     "kop_onder": false
+    },
+    "renderlabel": "Blender recording · processing time cut",
+    "stappen": [
+     {
+      "tekst": "1 Pick a spot",
+      "vanaf": "begin"
+     },
+     {
+      "tekst": "2 Place a joint",
+      "vanaf": "plek+10"
+     },
+     {
+      "tekst": "3 See it bend",
+      "vanaf": "buigen-14"
+     }
+    ],
+    "uit": [
+     {
+      "formaat": "1280x720",
+      "mb": 8
+     },
+     {
+      "formaat": "960x540",
+      "mb": 3
+     }
+    ],
+    "weg": [
+     63,
+     64
+    ]
+   }
+  }
+ ]
+}

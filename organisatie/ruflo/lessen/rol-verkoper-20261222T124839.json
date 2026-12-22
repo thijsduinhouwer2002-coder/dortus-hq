@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T124839",
+   "namespace": "dortus",
+   "value": "Bij Free naast Pro altijd het echte Free-model renderen; Pro-scharnieren onder de pil Free is een valse claim. Kop over variatie toetsen aan welke figuren zijn weggelaten",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797943720247,
+   "updatedAt": 1797943720247
+  }
+ ]
+}

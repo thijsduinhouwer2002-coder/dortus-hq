@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T152838",
+   "namespace": "dortus",
+   "value": "Schermopname als stilbeeld: twee momenten naast elkaar onder een kop toont knop en resultaat; staplabel in een eigen strook houden, niet over de voeten",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797953319106,
+   "updatedAt": 1797953319106
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T142113",
+   "namespace": "dortus",
+   "value": "Bij een nieuw figuur in een bestaand beeld ook tegels en productnamen nakijken: render 3 werd G terwijl de gratis kit figuur D is",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797949274088,
+   "updatedAt": 1797949274089
+  }
+ ]
+}

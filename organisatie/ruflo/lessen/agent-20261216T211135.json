@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-agent-20261216T211135",
+   "namespace": "dortus",
+   "value": "Kortingskaart",
+   "tags": [
+    "agent"
+   ],
+   "createdAt": 1797455495282,
+   "updatedAt": 1797455495282
+  }
+ ]
+}

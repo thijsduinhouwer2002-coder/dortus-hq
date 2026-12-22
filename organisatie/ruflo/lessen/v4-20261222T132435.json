@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T132435",
+   "namespace": "dortus",
+   "value": "Tweede figuur in dezelfde Blender-kamer: als standbeeld bewaren (libraries.write) en als gast laden, met eigen gelinkte lamp; reeks_shots.py testen met nagemaakte bpy vangt codefouten zonder Blender",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797945875781,
+   "updatedAt": 1797945875781
+  }
+ ]
+}

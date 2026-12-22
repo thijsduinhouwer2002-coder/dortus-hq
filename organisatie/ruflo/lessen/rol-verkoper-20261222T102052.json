@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T102052",
+   "namespace": "dortus",
+   "value": "Pasring helm: probleem echt, maar gratis ringen bestaan al; bij onderarm vragen makers om openmaken met scharnier, niet om een ring. Zoek eerst gratis alternatieven voor je een product bouwt",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797934852780,
+   "updatedAt": 1797934852780
+  }
+ ]
+}

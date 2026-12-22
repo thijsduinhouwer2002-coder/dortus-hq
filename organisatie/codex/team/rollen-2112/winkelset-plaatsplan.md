@@ -1,4 +1,6 @@
-# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 16:42 NL
+# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 17:06 NL
+
+**Stand 17:06.** Live: dortus.com, Gumroad Pro, Superhive Pro, Gumroad gratis. Klaargezet in `dortus-uitgaven/winkelset-2212/`: `profiel-def`, `itch-pro-def`, `itch-free-def`, `bundel-def` (de twee tegels wachten op N4 in `wacht-op-keuring/`). Elke map heeft de beelden, `sha256.txt`, `plak.html` met `@@BEELDn@@` op de plek van elk beeld, en `beelden.txt` (plek, bestand, alt). Opnieuw maken: `python winkelset-controle-winkels.py maak <winkel> <map winkel> <nieuwe map>`. Oude pagina's: `oud-live/teksten-1700/`, voor Gumroad gratis `teksten-1415/`.
 
 **Stand 15:35, besluiten van de hoofdchat (15:22)**
 - **Hoofdbeeld is `1e` (hond, VRoid G, robot), in alle winkels.** Won de blinde test ronde 3, twee keer plek 1. Uitzondering: de gratis versie houdt `F1`, want `1e` laat Pro zien.
@@ -228,6 +230,7 @@ Zet elk beeld direct boven zijn onderschrift; plek en alt staan in `teksten/LEES
 ## 5. BOOTH gratis (9296940) en kit (9318023)
 Eén keer "Save to publish", dus geen gemengd moment. De Japanse versies staan nu in `reeks.json`, steeds `-ja-1200x1200.jpg`. Alleen F3 is er niet in het Japans.
 - Gratis: F1, F2, 8, dan de twee Japanse buigbeelden (plek 4 en 5) laten staan of F3. Weg: plek 1, 2, 3, 6, 7, 8, 9 en 10. **Plek 10 en 1 hebben het bureau.** Kopieën `9296940_1` tot `_10`.
+- **Klaargezet: `winkelset-2212/booth-free-def/`** met `beelden.txt` (volgorde, wat weg mag, kopie, controle). Wacht op een keuring van de Japanse beelden.
 - Kit: **wacht**, zie deel 10 punt 1.
 
 ## 6. itch

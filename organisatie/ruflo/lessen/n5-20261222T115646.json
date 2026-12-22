@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n5-20261222T115646",
+   "namespace": "dortus",
+   "value": "Figuren voorspellen zonder Blender kan: .blend lezen via het DNA1-blok, zstd uitpakken met py -3.14. Rigs met Bip001 (3ds Max) geven in Pro 1.2.30 nul gewrichten, na hernoemen naar Bip01 acht",
+   "tags": [
+    "n5"
+   ],
+   "createdAt": 1797940606899,
+   "updatedAt": 1797940606899
+  }
+ ]
+}

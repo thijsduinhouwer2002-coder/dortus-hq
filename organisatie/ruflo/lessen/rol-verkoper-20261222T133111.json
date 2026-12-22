@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T133111",
+   "namespace": "dortus",
+   "value": "Alt-tekst van een opname naast het script leggen: Figure from rig zet gewrichten, pas Exploded view trekt uit elkaar. Wissel je een voorbeeldfiguur, controleer dan of het beeld nog bij de aangeboden gratis kit hoort.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797946271550,
+   "updatedAt": 1797946271550
+  }
+ ]
+}

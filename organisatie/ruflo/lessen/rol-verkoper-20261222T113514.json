@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T113514",
+   "namespace": "dortus",
+   "value": "Eigen gebruikers: ongeveer 33 schreven terug, 0 vroegen een printbestand; wensen van minstens 2 mensen zijn passende kogels (4), heupen en schouders (3, 2 kopers), dubbel scharnier (2). Tel itch en mail als een persoon",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797939315483,
+   "updatedAt": 1797939315483
+  }
+ ]
+}

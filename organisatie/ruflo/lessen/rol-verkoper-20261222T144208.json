@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T144208",
+   "namespace": "dortus",
+   "value": "Een kenmerk in een linktekst controleren op de pagina waar de link heen gaat. YouTube: links in berichten zijn alleen klikbaar met advanced features, anders de korte kanaallink noemen.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797950529022,
+   "updatedAt": 1797950529022
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T150326",
+   "namespace": "dortus",
+   "value": "Snijvlak bij een elleboog wegdraaien: normaal van het vlak uitrekenen tegen de kijkrichting; bovenarm iets naar voren en onderarm naar achteren verstopt hem",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797951806360,
+   "updatedAt": 1797951806360
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-meetpad-20261218T130923",
+   "namespace": "dortus",
+   "value": "utm-door.js zet knopwaarden in utm_content: die gaat voor bron en campagne; pagina-onbekend apart houden van plek-onbekend",
+   "tags": [
+    "pro-meetpad"
+   ],
+   "createdAt": 1797599364022,
+   "updatedAt": 1797599364022
+  }
+ ]
+}

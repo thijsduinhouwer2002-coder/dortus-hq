@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T103330",
+   "namespace": "dortus",
+   "value": "Nieuw product zoeken: kijk altijd ook op itch.io/search en GitHub naar gratis webtools voordat je kiest; twee avatarideeen vielen pas daar af (perfectsync.utage.studio, vrm2pixel). YouTube-reacties en Steam-beoordelingen zijn met curl te lezen en geven de beste klachten",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797935610972,
+   "updatedAt": 1797935610972
+  }
+ ]
+}

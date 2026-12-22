@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T160614",
+   "namespace": "dortus",
+   "value": "Bundelpagina op Gumroad heeft geen optieteksten; twijfelzinnen daar zitten in de beschrijving, dus lees die in plaats van alleen options.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797955575045,
+   "updatedAt": 1797955575045
+  }
+ ]
+}

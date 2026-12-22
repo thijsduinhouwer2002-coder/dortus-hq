@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T125227",
+   "namespace": "dortus",
+   "value": "Pro en de gratis Click Joints hebben allebei extensie-id click_joints: altijd een eigen BLENDER_USER_RESOURCES per versie, anders overschrijft de een de ander in het renderprofiel.",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797943947959,
+   "updatedAt": 1797943947959
+  }
+ ]
+}

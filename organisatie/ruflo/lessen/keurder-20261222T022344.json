@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261222T022344",
+   "namespace": "dortus",
+   "value": "Bij een vermelding in een lijst ook de platformvinkjes toetsen aan echte testlogs, en citaten van regels vanaf het begin van de zin lezen",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797906224179,
+   "updatedAt": 1797906224179
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T114939",
+   "namespace": "dortus",
+   "value": "Winkelkop zonder onderwerp (Stuck on your screen?) is minder duidelijk dan Cleave; toets elke winkeltekst aan de echte kopersvragen: breken, benen, licentie, korting",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797940179370,
+   "updatedAt": 1797940179370
+  }
+ ]
+}

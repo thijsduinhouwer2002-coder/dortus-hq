@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T123021",
+   "namespace": "dortus",
+   "value": "Bij een nieuwe winkeltekst eerst alle links met utm van de live pagina uitlezen en in de nieuwe tekst met set-vergelijking controleren",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797942622048,
+   "updatedAt": 1797942622048
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T153921",
+   "namespace": "dortus",
+   "value": "Kopie van een webveld controleren: vraag lengte en sha256 mee; dan weet je of een deels herbouwde tekst precies klopt",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797953961374,
+   "updatedAt": 1797953961374
+  }
+ ]
+}

@@ -447,7 +447,7 @@ def label_punt(gewr, figuur, naar):
 def opname_delen(map_, naam):
     """De tijdstippen uit opname.json (opname_blender.py) die bij de gemonteerde beeldjes in <naam>/ horen."""
     n = len(list((map_ / naam).glob("*.png")))
-    for p in sorted(map_.glob("*-ruw*/opname.json"), key=lambda q: (not q.parent.name.startswith(naam + "-"), -q.stat().st_mtime)):  # eerst de eigen naam, anders op aantal beeldjes
+    for p in sorted(map_.glob("*ruw*/opname.json"), key=lambda q: (not (q.parent.name.startswith(naam + "-") or q.parent.name == "ruw-" + naam), -q.stat().st_mtime)):  # eerst de eigen naam, anders op aantal beeldjes
         d = json.loads(p.read_text(encoding="utf-8"))
         if d.get("klaar") and d.get("modus") == "vol" and len(d["beelden"]) == n: return d["delen"]
     return {}
@@ -551,6 +551,7 @@ def maak_gif(beeld, fmt, map_, uit, mb):
     """Legt de vaste opmaaklaag over alle beeldjes en zoekt de mooiste instelling die onder de grens blijft."""
     W, H = map(int, fmt.split("x")); g = beeld["gif"]; beeld = {**beeld, **g.get("beeld", {}), "renderlabel": g.get("renderlabel", beeld.get("renderlabel", "3D render"))}
     with tempfile.TemporaryDirectory() as werk:
+        nrs = None
         if "drietallen" in g:
             rijen, mist, op = [], [], set()
             for t in g["drietallen"]:
@@ -565,7 +566,8 @@ def maak_gif(beeld, fmt, map_, uit, mb):
             if g.get("anders") and not beeldjes(map_, g["render"], werk): g = {**g, **g["anders"]}  # nieuwe clip nog niet gerenderd: de vorige
             namen = g["panelen"] if "panelen" in g else [g["render"]]; r = [beeldjes(map_, n, werk) for n in namen]; mist = [n + "/" for n, x in zip(namen, r) if not x]
             if mist: return None, mist, []
-            lijst = [list(x) for x in zip(*r)]; noten = []; nrs = None
+            lijst = [list(x) for x in zip(*r)]; noten = []
+            if g.get("weg"): nrs = [k for k in range(len(lijst)) if k not in g["weg"]]; lijst = [lijst[k] for k in nrs]  # foute beeldjes uit een opname, geteld vanaf 0
             if g.get("heen_en_terug"):  # [extra stil aan het eind, extra stil aan het begin]: vloeiend heen en weer, naadloos rond
                 e, b_ = g["heen_en_terug"]; lijst = [lijst[0]] * b_ + lijst + [lijst[-1]] * e + lijst[-2:0:-1]
             if g.get("stil"):  # [[van, tot, hooguit]]: stilstaande beeldjes inkorten, elk bewegend beeldje blijft
@@ -587,7 +589,7 @@ def maak_gif(beeld, fmt, map_, uit, mb):
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "2", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", fmt, "-r", str(g.get("fps", 20)), "-i", "-", "-c:v", "ffv1", str(klaar)], stdin=subprocess.PIPE)
         vorige = None
         for bnr, rij in enumerate(lijst):
-            if g.get("stukken"): bnr = nrs[bnr]  # tijdstip in de hele opname
+            if nrs: bnr = nrs[bnr]  # tijdstip in de hele opname
             laag = next((q for k, q in reversed(stappen) if bnr >= k), laag)
             im = basis.copy() if basis else Image.new("RGB", (W, H))
             for p, v in zip(rij, vakken):

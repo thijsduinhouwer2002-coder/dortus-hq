@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T103223",
+   "namespace": "dortus",
+   "value": "Verkooptempo van een Gumroad-concurrent: haal oude sales_count uit web.archive.org (cdx-lijst, dan /web/<stempel>/link) en vergelijk met dezelfde weken vorig jaar, niet met het gemiddelde.",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797935543524,
+   "updatedAt": 1797935543524
+  }
+ ]
+}

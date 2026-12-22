@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T160858",
+   "namespace": "dortus",
+   "value": "itch-tekst naast de live Gumroad-tekst leggen: latere verbeteringen (rok-regel, belastingzin, garantie bovenaan) komen niet vanzelf mee naar andere winkels.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797955738217,
+   "updatedAt": 1797955738217
+  }
+ ]
+}

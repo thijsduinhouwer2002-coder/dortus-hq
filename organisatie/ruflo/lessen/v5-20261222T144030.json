@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T144030",
+   "namespace": "dortus",
+   "value": "Maatgrens voor GIF: Gumroad 8 MB (eigen grens; zelf 50 galerij, 10 tekst), itch 3 MB; test net onder en net boven de grens",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797950430312,
+   "updatedAt": 1797950430312
+  }
+ ]
+}

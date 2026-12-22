@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T121700",
+   "namespace": "dortus",
+   "value": "gumroad-cli: auth login geeft link plus code, Thijs klikt Authorize; logout wist alleen lokaal, sleutel intrekken op gumroad.com/settings/authorized_applications; dashboard kan custom_html alleen verwijderen",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797941821565,
+   "updatedAt": 1797941821565
+  }
+ ]
+}

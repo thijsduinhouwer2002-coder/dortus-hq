@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n4-concurrentie-20261222T141004",
+   "namespace": "dortus",
+   "value": "Winkelpagina als kopersroute keuren: per beeld de gedachte van de koper, dan beloftes zonder beeld en dubbele beelden zoeken. Hier: tekst belooft VRoid, alle beelden tonen een robot; T is dubbel met 1d.",
+   "tags": [
+    "n4-concurrentie"
+   ],
+   "createdAt": 1797948604685,
+   "updatedAt": 1797948604685
+  }
+ ]
+}

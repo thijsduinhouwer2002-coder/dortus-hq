@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T131608",
+   "namespace": "dortus",
+   "value": "Reclamemail vanuit Nederland: Telecommunicatiewet 11.7 geldt altijd eerst; buiten de EER alleen aan beroepsmatige ontvangers en volgens de wet van hun land. VS en Japan eisen een postadres. Keur mails eerst op land, soort ontvanger en postadres, dan pas op tekst.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797945368787,
+   "updatedAt": 1797945368787
+  }
+ ]
+}

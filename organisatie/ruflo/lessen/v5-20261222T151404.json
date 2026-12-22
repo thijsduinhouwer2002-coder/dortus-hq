@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T151404",
+   "namespace": "dortus",
+   "value": "Koopknoppen controleren zonder kassa te openen: winkelset-site.py kassa leest de sitebestanden (wanted=true, option=, belastingzin), geen verzoek naar Gumroad",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797952444399,
+   "updatedAt": 1797952444399
+  }
+ ]
+}

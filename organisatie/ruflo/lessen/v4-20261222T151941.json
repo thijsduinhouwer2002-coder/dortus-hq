@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T151941",
+   "namespace": "dortus",
+   "value": "Figuur dat op zijn laagste punt staat springt zodra een buigende voet even lager komt: standvoet vastzetten en de beweging beginnen met de voet al vrij",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797952782203,
+   "updatedAt": 1797952782203
+  }
+ ]
+}

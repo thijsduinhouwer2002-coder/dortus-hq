@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T152131",
+   "namespace": "dortus",
+   "value": "Twee scripts over dezelfde set: laat het tweede de lijst.json van het eerste lezen in plaats van opties te herhalen, dan kunnen ze niet uit elkaar lopen",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797952891783,
+   "updatedAt": 1797952891783
+  }
+ ]
+}

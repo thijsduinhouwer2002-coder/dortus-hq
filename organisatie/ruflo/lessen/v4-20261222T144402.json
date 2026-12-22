@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T144402",
+   "namespace": "dortus",
+   "value": "Extra regel bij het logo: in de band onder de panelen naar rechts, op vierkant op de regel van het logo; kop pixelgelijk houden als controle",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797950642786,
+   "updatedAt": 1797950642786
+  }
+ ]
+}

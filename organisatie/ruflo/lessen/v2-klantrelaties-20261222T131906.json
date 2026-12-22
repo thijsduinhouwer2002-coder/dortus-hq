@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T131906",
+   "namespace": "dortus",
+   "value": "Gumroad-editor kent genummerde lijst en cursief (RichTextEditor.tsx); HTML-commentaar verdwijnt bij plakken, geef een lijst met de regel onder elk beeld",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797945546649,
+   "updatedAt": 1797945546649
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T122337",
+   "namespace": "dortus",
+   "value": "Vergelijk een nieuwe korte winkeltekst regel voor regel met de live pagina: grover gezicht, model blijft van jou, gratis versie en beeldonderschriften vielen weg",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797942217627,
+   "updatedAt": 1797942217627
+  }
+ ]
+}

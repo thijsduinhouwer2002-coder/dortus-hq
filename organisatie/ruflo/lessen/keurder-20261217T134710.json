@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261217T134710",
+   "namespace": "dortus",
+   "value": "Tegelkeuring: altijd eerst kijken of de blinde-test-uitslag voor de nieuwe set er al is (sets/tegel2-*); zonder uitslag is akkoord nee, ook als de oude moet-punten deels opgelost zijn",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1797515230218,
+   "updatedAt": 1797515230218
+  }
+ ]
+}

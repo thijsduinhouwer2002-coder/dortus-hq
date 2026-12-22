@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T112405",
+   "namespace": "dortus",
+   "value": "Winkelset: zet sensor_fit VERTICAL en een vaste figuurhoogte, dan blijft de schaal gelijk in elk formaat; reserveer goud alleen voor gewrichten zodat de koper ze op telefoonformaat ziet",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797938645588,
+   "updatedAt": 1797938645588
+  }
+ ]
+}

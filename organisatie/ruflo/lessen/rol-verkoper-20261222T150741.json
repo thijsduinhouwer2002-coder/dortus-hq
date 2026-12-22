@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T150741",
+   "namespace": "dortus",
+   "value": "Gumroad telt een kassa-opening op de server, ook van curl en robots; ingelogd als verkoper telt niet. Vergelijk kassa-openingen altijd met gemeten kliks voor je een afhaakcijfer gelooft.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797952061353,
+   "updatedAt": 1797952061353
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n5-20261222T113828",
+   "namespace": "dortus",
+   "value": "Reeks winkelbeelden keuren: kleurtint van de achtergrond scheidt Cleave (100%) van onze mengelmoes (50%); helderheid en figuurgrootte doen dat niet. Script in rollen-2112/winkelset-keuring",
+   "tags": [
+    "n5"
+   ],
+   "createdAt": 1797939508940,
+   "updatedAt": 1797939508940
+  }
+ ]
+}

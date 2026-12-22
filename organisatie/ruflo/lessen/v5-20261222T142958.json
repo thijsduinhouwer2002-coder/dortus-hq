@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T142958",
+   "namespace": "dortus",
+   "value": "Na een besluit over het hoofdbeeld: laat de controle ook de onderschriften toetsen (stilbeeld tegen opname, aantal gewrichten), daar bleef de oude tekst hangen",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797949798661,
+   "updatedAt": 1797949798661
+  }
+ ]
+}

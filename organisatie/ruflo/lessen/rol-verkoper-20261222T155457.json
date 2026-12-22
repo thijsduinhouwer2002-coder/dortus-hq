@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T155457",
+   "namespace": "dortus",
+   "value": "Beeldvergelijking na compressie: gemiddeld pixelverschil mist een ander woord in beeld (1,5 van 255); voeg het slechtste vakje toe (44 tegen 5).",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797954897989,
+   "updatedAt": 1797954897989
+  }
+ ]
+}

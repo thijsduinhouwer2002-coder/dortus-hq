@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T133849",
+   "namespace": "dortus",
+   "value": "Voorkant van een figuur (VOOR) hoort in de json, niet in een los startscript; panelen naast elkaar op dezelfde schaal en vloer zetten laat ze als een kamer lezen",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797946730047,
+   "updatedAt": 1797946730047
+  }
+ ]
+}

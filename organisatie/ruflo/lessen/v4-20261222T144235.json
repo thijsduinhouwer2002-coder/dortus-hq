@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T144235",
+   "namespace": "dortus",
+   "value": "Tegel van dichtbij: kogel minstens 8 pixels op 120 breed vraagt een beeldhoogte van ongeveer 22 cm bij een figuur van 30 cm; tijdelijke tegel onder dezelfde bestandsnaam houdt de set compleet",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797950555554,
+   "updatedAt": 1797950555554
+  }
+ ]
+}

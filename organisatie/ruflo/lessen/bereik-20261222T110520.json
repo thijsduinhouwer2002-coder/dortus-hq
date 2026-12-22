@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bereik-20261222T110520",
+   "namespace": "dortus",
+   "value": "VRM herkleuren: vervang alleen de plaatbytes in de GLB, dan blijft alles gelijk; VRoid-haar wordt vermenigvuldigd met een donkere materiaalkleur, dus ook _Color en _ShadeColor aanpassen; vrije VRChat-FBX (CC0) staat op BOOTH achter inloggen",
+   "tags": [
+    "bereik"
+   ],
+   "createdAt": 1797937521263,
+   "updatedAt": 1797937521263
+  }
+ ]
+}

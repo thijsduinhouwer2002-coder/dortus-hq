@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-claude-20261217T232817",
+   "namespace": "dortus",
+   "value": "Kits opnieuw bouwen kan gewrichten kosten: G verloor de linkerschouder; altijd gewrichten tegen alle winkelteksten (ook betaalde figuur) leggen voor vervangen",
+   "tags": [
+    "claude"
+   ],
+   "createdAt": 1797550097203,
+   "updatedAt": 1797550097203
+  }
+ ]
+}

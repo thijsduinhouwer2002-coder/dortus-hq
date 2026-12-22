@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n5-20261222T105235",
+   "namespace": "dortus",
+   "value": "Nieuw product zoeken: haal eerst https://extensions.blender.org/api/v1/extensions/ op (1815 add-ons) en zoek daar de kernhandeling; scheelt een uur. Gumroad geeft 429 na zo'n zes productpagina's, dus rustig aan",
+   "tags": [
+    "n5"
+   ],
+   "createdAt": 1797936756206,
+   "updatedAt": 1797936756206
+  }
+ ]
+}

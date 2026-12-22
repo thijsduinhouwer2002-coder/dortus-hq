@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T141606",
+   "namespace": "dortus",
+   "value": "BOOTH-voorwaarden (policies.pixiv.net) openen gewoon met curl en verplichten de winkel tot uitleg en hulp bij downloads; de hulpsite geeft 403, dus die in een gewone browser lezen.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797948967009,
+   "updatedAt": 1797948967009
+  }
+ ]
+}

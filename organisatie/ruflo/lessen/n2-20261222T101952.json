@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T101952",
+   "namespace": "dortus",
+   "value": "Bij webtools zonder leesbare pagina: haal met curl het index-*.js op en zoek op zinnen; daar staan functies en 'not functional yet' letterlijk in (RefMaker, FormFitter).",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797934793137,
+   "updatedAt": 1797934793137
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n5-20261222T103407",
+   "namespace": "dortus",
+   "value": "MakeHuman-model en vormbestanden zijn CC0, de code AGPL. Een lichaam op 8 maten klopt alleen op die 8 maten: onderarm zat gemiddeld 49 mm omtrek te klein tegen ANSUR II. Vraag per pantserdeel eigen omtrekken",
+   "tags": [
+    "n5"
+   ],
+   "createdAt": 1797935647970,
+   "updatedAt": 1797935647970
+  }
+ ]
+}

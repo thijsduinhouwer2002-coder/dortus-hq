@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T161548",
+   "namespace": "dortus",
+   "value": "Japans voor BOOTH: 関節を置く is letterlijk vertaald; wij schrijven zelf al 関節を入れる en 配置する. Houd één werkwoord aan in tekst en beeld.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797956148817,
+   "updatedAt": 1797956148817
+  }
+ ]
+}

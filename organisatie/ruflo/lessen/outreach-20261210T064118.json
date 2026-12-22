@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-outreach-20261210T064118",
+   "namespace": "dortus",
+   "value": "outreach: makers met openbaar zakelijk mailadres zijn zeldzaam; YouTube-beschrijvingen en eigen sites met curl leveren het meest, MakerWorld/Etsy geven 403",
+   "tags": [
+    "outreach"
+   ],
+   "createdAt": 1796884878963,
+   "updatedAt": 1796884878963
+  }
+ ]
+}

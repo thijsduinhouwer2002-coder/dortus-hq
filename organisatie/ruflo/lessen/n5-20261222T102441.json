@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n5-20261222T102441",
+   "namespace": "dortus",
+   "value": "Pasring: een dunne ring kan scheef over het hoofd glippen (5 graden kost de ring 1 mm, een helm van 155 mm diep 14 mm). Meet de schaduw van alle driehoeken langs de schuifrichting, nooit per plak of alleen hoekpunten. RefMaker maakt al gratis een ring op een hoogte",
+   "tags": [
+    "n5"
+   ],
+   "createdAt": 1797935081506,
+   "updatedAt": 1797935081506
+  }
+ ]
+}

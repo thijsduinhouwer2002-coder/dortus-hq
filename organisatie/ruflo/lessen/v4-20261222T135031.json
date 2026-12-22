@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T135031",
+   "namespace": "dortus",
+   "value": "Snijvlak bepalen door afstand en richting tot het ongesneden figuur (BVH), niet door de hulpkleur van Pro: die kleurt ook buitenhuid",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797947432107,
+   "updatedAt": 1797947432107
+  }
+ ]
+}

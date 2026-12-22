@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-sjabloon-20261217T183602",
+   "namespace": "dortus",
+   "value": "Shorts-sjabloon: aaneengesloten freezedetect-stukken van 0,5 s samen tellen; drie Shorts met hetzelfde kader en T-pose voelen als één filmpje, en een hookbelofte (zwaaien, stap) moet in beeld ingelost worden",
+   "tags": [
+    "keurder-sjabloon"
+   ],
+   "createdAt": 1797532562976,
+   "updatedAt": 1797532562976
+  }
+ ]
+}

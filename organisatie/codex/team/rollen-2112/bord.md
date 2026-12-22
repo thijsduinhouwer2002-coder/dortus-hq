@@ -392,3 +392,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 17:00 NL Superhive Pro LIVE met de winkelset. Gumroad Pro live-controle GOED. Nu: Gumroad gratis versie, daarna profiel, itch en bundel.
 - 17:05 NL Gumroad gratis LIVE (zonder F3; die ligt bij N4 en V1). Nu: Gumroad-profiel.
 - 17:10 NL Gumroad-profiel LIVE. F3 wacht op V4 (sprong van 2 beeldjes weg). Bundel mag door (N4 en V1 ja). Daarna itch Pro en itch gratis.
+- 17:13 NL Bundel LIVE. F3 gekeurd en hersteld, gaat nu op Gumroad gratis. Daarna itch Pro en itch gratis.
+- 17:22 NL itch Pro LIVE. Nog te doen vandaag: itch gratis, BOOTH gratis (Japanse beelden klaar 17:18), twee zinnen op het profiel. Later: Extensions na 26 dec, BOOTH Pro na 29 dec.

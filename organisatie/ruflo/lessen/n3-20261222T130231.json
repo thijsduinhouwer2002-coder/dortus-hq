@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n3-20261222T130231",
+   "namespace": "dortus",
+   "value": "Bij outreach eerst op de eigen site kijken welke 3D-software iemand gebruikt: een grote avatarstudio viel af op 3ds Max en Maya",
+   "tags": [
+    "n3"
+   ],
+   "createdAt": 1797944551691,
+   "updatedAt": 1797944551691
+  }
+ ]
+}

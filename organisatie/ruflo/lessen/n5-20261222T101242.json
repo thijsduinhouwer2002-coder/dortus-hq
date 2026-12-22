@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n5-20261222T101242",
+   "namespace": "dortus",
+   "value": "Click Joints: gesloten (is_gesloten) is niet hetzelfde als heel. Tel na een kogelsnede ook losse stukken: Place joint doet dat in gratis en Pro niet, alleen het Pro-scharnier en Figure from rig. CI draait 4.2.23, de fout van 22 dec is gezien in 4.2.0",
+   "tags": [
+    "n5"
+   ],
+   "createdAt": 1797934362575,
+   "updatedAt": 1797934362575
+  }
+ ]
+}

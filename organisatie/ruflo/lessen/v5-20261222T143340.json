@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T143340",
+   "namespace": "dortus",
+   "value": "bronnen.py veilig testen: --droog en vooraf en achteraf sha1sum op bronnen.csv en bronnen.md; het bestand heeft CRLF, dus als bytes bewerken",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797950021021,
+   "updatedAt": 1797950021021
+  }
+ ]
+}

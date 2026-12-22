@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T115909",
+   "namespace": "dortus",
+   "value": "Winkelbeeld opmaken: labelpunten vanaf het vak van het figuur meten, dan kloppen ze in elk formaat; Pillow zonder raqm mist kerning, die zelf uit GPOS lezen",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797940749678,
+   "updatedAt": 1797940749678
+  }
+ ]
+}

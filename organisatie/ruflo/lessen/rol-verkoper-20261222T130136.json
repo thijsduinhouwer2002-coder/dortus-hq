@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T130136",
+   "namespace": "dortus",
+   "value": "Mail aan een figurenmaker: eerst hun standaardmaat en Blender-gebruik nakijken; onder 25 cm eerlijk noemen of niet sturen",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797944496347,
+   "updatedAt": 1797944496347
+  }
+ ]
+}

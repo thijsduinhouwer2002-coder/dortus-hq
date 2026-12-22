@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-clickjoints-20261210T081727",
+   "namespace": "dortus",
+   "value": "Mixamo-FBX bij Pro: Figure from rig op 300 mm gaf alleen 2 ellebogen, Knee/Neck-knop met de hand werkte wel; Blender 5.2 voor betrouwbare sneden",
+   "tags": [
+    "clickjoints"
+   ],
+   "createdAt": 1796890647439,
+   "updatedAt": 1796890647439
+  }
+ ]
+}

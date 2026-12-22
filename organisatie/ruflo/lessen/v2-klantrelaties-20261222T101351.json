@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T101351",
+   "namespace": "dortus",
+   "value": "BlendKit-pagina's zijn met curl te lezen (asset aaa840a4 Pro, 743d4dda gratis); een versiezin wijzigen vraagt ook BlendKit, ArtStation stuk 1, het CGTrader-concept en het antwoord everret-42",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797934431958,
+   "updatedAt": 1797934431958
+  }
+ ]
+}

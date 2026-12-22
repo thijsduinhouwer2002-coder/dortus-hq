@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-shorts-c-20261217T130937",
+   "namespace": "dortus",
+   "value": "Shorts keuren: freezedetect op het beeld boven de ondertitel vindt stilstand die het contactblad mist; vier van vijf Shorts deelden hetzelfde eindshot dat niet bij de laatste zin past",
+   "tags": [
+    "keurder-shorts-c"
+   ],
+   "createdAt": 1797512977698,
+   "updatedAt": 1797512977698
+  }
+ ]
+}

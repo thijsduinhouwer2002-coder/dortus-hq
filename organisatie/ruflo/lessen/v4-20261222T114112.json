@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T114112",
+   "namespace": "dortus",
+   "value": "Winkelrender keuren: meet eerst de helderheid van achtergrond en strips; bij 98 mm op 1 m is f/3,2 te ondiep voor handen, f/5,6 werkt",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797939672814,
+   "updatedAt": 1797939672814
+  }
+ ]
+}

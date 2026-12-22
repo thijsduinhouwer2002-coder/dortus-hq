@@ -86,6 +86,7 @@ BRONNEN = {
     "gumroad-free": ("Gumroad gratis, Pro-alinea naar Gumroad Pro", "gumroad"),
     "gumroad-bundel-bind": ("Gumroad-bundel, link naar Click Bind", "gumroad"),
     "gumroad-bundel-pro": ("Gumroad-bundel, link naar Gumroad Pro", "gumroad"),
+    "gumroad-bundel-docs": ("Gumroad-bundel, link naar de docs (winkelset 22 dec)", "dortus"),
     "booth-ja-pro": ("BOOTH Pro (JA), links naar dortus.com/ja, Gumroad Pro en BOOTH gratis", "dortus"),
     "booth": ("gedeeld: zoekproef poppen op BOOTH Pro naar dortus.com/ja/click-joints/docs (22 dec) en Studio-link naar Gumroad", "dortus"),
     "booth-free-cj": ("BOOTH gratis (JA), links naar Gumroad Pro en BOOTH Pro", "gumroad"),

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T134425",
+   "namespace": "dortus",
+   "value": "Bij een nieuwe winkeltekst eerst de testzinnen op de productpagina's naast elkaar leggen: de live bundel zei dat Click Bind niet op Mixamo getest was, de Click Bind-pagina wel",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797947065859,
+   "updatedAt": 1797947065859
+  }
+ ]
+}

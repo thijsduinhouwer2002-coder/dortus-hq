@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T101249",
+   "namespace": "dortus",
+   "value": "Gumroad: gumroad.com/product_reviews?product_id=<id uit productlink.json>&page=N geeft alle openbare beoordelingen; daarmee tel je de doelgroep in kopersreacties. Een vermelding 'gesneden met X' kan van de maker van X zelf zijn: verkoper nagaan.",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797934370164,
+   "updatedAt": 1797934370164
+  }
+ ]
+}

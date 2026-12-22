@@ -5,10 +5,11 @@ python winkelset-controle-winkels.py tel <winkel>                               
 python winkelset-controle-winkels.py live <winkel> <map met beelden>              openbare pagina = wat wij wilden?
 python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>      Superhive geeft 403: bewaar de paginatekst uit Chrome als bestand
 python winkelset-controle-winkels.py plak superhive <adressen.txt> <uit.html>      maakt de plakklare HTML: regels "4 https://assets.superhivemarket.com/..." worden de beelden
+python winkelset-controle-winkels.py maak <winkel> <map met beelden> <nieuwe map>   eigen map: beelden, sha256.txt, plak.html en beelden.txt
 Hoofdbeeld is overal 1e (hond, VRoid G, robot), behalve bij de gratis versie: daar F1, want 1e laat Pro zien. Beeld 6 is een stilbeeld.
 Opties, zelfde namen als in bevries.py: --zonder-3, --vier gif (itch: de herstelde GIF; gewoon het stilbeeld). Verder: --zonder F3 (die opname is er nog niet), --na-actie (vanaf 27 dec). Uitgang 0 = goed."""
-import csv, hashlib, html, json, os, re, subprocess, sys
-from PIL import Image
+import csv, hashlib, html, io, json, os, re, shutil, subprocess, sys
+from PIL import Image, ImageChops, ImageStat
 sys.stdout.reconfigure(encoding="utf-8")
 HQ = os.path.abspath(__file__).replace("\\", "/").rsplit("/organisatie/", 1)[0]
 TEKSTEN, OUD = HQ + "/ontwerp/winkelset/teksten/", os.path.dirname(HQ) + "/dortus-uitgaven/winkelset-2212/oud-live/"
@@ -22,13 +23,14 @@ W = {
  "profiel": dict(url="https://duinhouwer8.gumroad.com/", tekst="gumroad-profiel-klaar.html", rij=["profiel-en-1920x800.jpg"], oud="gumroad:profiel", kopie="gumroad_profiel.html"),
  "itch-pro": dict(url="https://thijs-dortus.itch.io/click-joints-pro", tekst="itch-pro.html", cover="1e-en-630x500.jpg", rij=["1e-en-1920x1080.jpg", "4-960x540.gif"], oud="itch:click-joints-pro", kopie="itch_click-joints-pro.html",
                   beeld={"2": "2-960x540.gif", "3": "3-en-1920x1080.jpg", "5": "5-960x540.gif", "6": "6-en-1920x1080.jpg", "7": "7-en-1920x1080.jpg", "8": "8-en-1920x1080.jpg"}),
- "itch-free": dict(url="https://thijs-dortus.itch.io/click-joints", tekst=None, cover="F1-en-630x500.jpg", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif"], intekst=["8-en-1920x1080.jpg"], oud="itch:click-joints", kopie="itch_click-joints.html"),
+ "itch-free": dict(url="https://thijs-dortus.itch.io/click-joints", tekst="itch-free.html", cover="F1-en-630x500.jpg", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif"], beeld={"8": "8-en-1920x1080.jpg"}, oud="itch:click-joints", kopie="itch_click-joints.html"),
  "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1e-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "347568"], oud="superhive:pro",
                    beeld={"2": "4-en-2400x1200.jpg", **{n: f"{n}-en-2400x1200.jpg" for n in "35678"}}),
 }
 if waarde("--vier") != "gif": W["itch-pro"]["rij"] = [f.replace("4-960x540.gif", "4-en-1920x1080.jpg") for f in W["itch-pro"]["rij"]]
 NIET = ["CONCEPT", "[BEELD", "HIER BEELD", "ACTIE START", "PLACEHOLDER", "On your desk. In your hand", "In your hand.", "Sped up.", "wooden doll", "macOS", "the whole figure in one click"]
 fout, let = [], []
+GRENS, GRENS_VAK = 2, 12  # pixelverschil van 255: gemiddeld en in het slechtste vakje
 
 
 def curl(u): return subprocess.run(["curl", "-sSL", "-m", "90", "-A", "Mozilla/5.0", html.unescape(u)], capture_output=True).stdout
@@ -37,6 +39,41 @@ def kaal(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<!--.*?-->|<[^>]+
 def schoon(t): return re.sub(r"\s+", "", kaal(t).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"'))
 def mag(f): return f.split("-")[0] not in ZONDER
 def links(t): return {html.unescape(u) for u in re.findall(r'href="([^"]+)"', t) if u.startswith("http")}
+
+
+# afstand, beeldje, duur en anders: gelijk aan winkelset-controle-gumroad.py, want Gumroad maakt bestanden kleiner
+def afstand(a, b):
+    """Gemiddeld verschil per kleur, en het verschil in het slechtste van 32 x 18 vakjes (0 tot 255). Dat vakje vangt een klein ander woord,
+    dat in het gemiddelde wegvalt: beeld 6 met de oude pil gaf gemiddeld 1,5 maar in een vakje 44. Gumroad zelf geeft 0,9 tot 1,2 en 5 (22 dec)."""
+    v = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
+    return sum(ImageStat.Stat(v).mean) / 3, v.convert("L").resize((32, 18), Image.BOX).getextrema()[1]
+def beeldje(im, ms):  # het beeldje dat na ms milliseconden te zien is; Gumroad voegt gelijke beeldjes samen, dus tellen op nummer kan niet
+    t = 0
+    for i in range(im.n_frames):
+        im.seek(i); t += im.info.get("duration", 0)
+        if t > ms: break
+    return im.convert("RGB")
+def duur(im):
+    t = 0
+    for i in range(im.n_frames): im.seek(i); t += im.info.get("duration", 0)
+    return t
+def anders(b, p):
+    """Leeg als het live beeld (bytes) hetzelfde is als bestand p, ook na het verkleinen van bestanden door Gumroad. Anders de reden."""
+    if sha(b) == sha(open(p, "rb").read()): return ""
+    try: x, y = Image.open(io.BytesIO(b)), Image.open(p); x.load()
+    except Exception as e: return f"niet te lezen ({len(b)} bytes, {type(e).__name__})"
+    if x.size != y.size: return f"maat {x.size}, moet {y.size}"
+    momenten = [0]
+    if getattr(y, "n_frames", 1) > 1:
+        if getattr(x, "n_frames", 1) < 2: return "beweegt niet"
+        dx, dy = duur(x), duur(y)
+        if abs(dx - dy) > 50: return f"duurt {dx} ms, moet {dy}"
+        momenten = [0, dy // 2]
+    elif getattr(x, "n_frames", 1) > 1: return "is een GIF, moet stil zijn"
+    for ms in momenten:
+        gem, vak = afstand(beeldje(x, ms), beeldje(y, ms)) if len(momenten) > 1 else afstand(x, y)
+        if gem > GRENS or vak > GRENS_VAK: return f"verschil gemiddeld {gem:.1f} (grens {GRENS}), slechtste vakje {vak} (grens {GRENS_VAK})" + (f", op {ms} ms" if ms else "")
+    return ""
 
 
 def onze_tekst(w):
@@ -64,6 +101,7 @@ def pagina(naam, w):
         def loop(n):
             if n.get("type") == "image": b.append(n["attrs"]["src"])
             if n.get("type") == "text": txt.append(n["text"]); href.extend(m["attrs"]["href"] for m in n.get("marks", []) if m["type"] in ("link", "tiptap-link"))
+            if n.get("type") in ("tiptap-link", "link") and "href" in n.get("attrs", {}): href.append(n["attrs"]["href"])  # Gumroad bewaart een link als eigen blok; json.loads maakt van \\u0026 weer &
             for x in n.get("content", []): loop(x)
             if n.get("type") in ("paragraph", "heading"): txt.append("\n")
         for r in rijk: loop(r)
@@ -119,15 +157,14 @@ def live(naam, w, map_):
         if map_ is None: return
         mist = [f for f in rij_wil + [x for x in (w.get("cover"), w.get("tegel")) if x] if not os.path.exists(f"{map_}/{f}")]
         if mist: fout.append("vergelijken kan niet, niet in de map: " + ", ".join(mist)); return
-        eigen = lambda f: sha(open(f"{map_}/{f}", "rb").read())
         if len(rij) != len(rij_wil): fout.append(f"{len(rij)} beelden in de rij, moet {len(rij_wil)}")
         for i, ((u, b, o), f) in enumerate(zip(gezien, rij_wil), 1):
             if o: fout.append(f"plek {i}: {o}")
-            elif sha(b) != eigen(f): fout.append(f"plek {i} is niet precies {f}: met het oog vergelijken")
+            elif anders(b, f"{map_}/{f}"): fout.append(f"plek {i} is niet {f}: {anders(b, f'{map_}/{f}')}")
         f = w.get("cover") or w.get("tegel")
         if f and not voor: fout.append("cover of tegel ontbreekt")
         elif f and vo: fout.append("cover of tegel: " + vo)
-        elif f and sha(vb) != eigen(f): let.append(f"cover of tegel is niet byte voor byte {f} (kan verkleind zijn): met het oog vergelijken")
+        elif f and anders(vb, f"{map_}/{f}"): let.append(f"cover of tegel is niet {f} (kan verkleind zijn, kijk zelf): {anders(vb, f'{map_}/{f}')}")
         if naam != "profiel":
             it = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', d) if "ytimg" not in u]
             if len(it) != len(beelden): fout.append(f"{len(it)} beelden in de tekst, moet {len(beelden)}: {', '.join(beelden)}")
@@ -171,10 +208,49 @@ def plak(w, lijst, uit):
     if not fout: open(uit, "w", encoding="utf8", newline="\n").write(t); print(len(re.findall("<img", t)), "beelden in", uit)
 
 
+TWEE_STILS = ALT["6"]
+ALTS = {"F1": "3D render: a robot with one ball joint open at the shoulder. Text: Add a ball joint. Free.", "F2": "3D render in two steps: a robot, then the same robot with a ball joint in the shoulder. Text: Pick a spot. Place a joint.",
+        "F3": "Blender recording: placing a joint with the free version of Click Joints", "1e": "3D render: a dog, a VRoid sample avatar and a robot side by side, each pulled apart at its joints. Text: Your character, made to pose. Blender add-on.",
+        "2": "Animated 3D render: a dog, a robot, an artist's mannequin and a VRoid sample avatar come apart at their joints and go back together in a new pose", "5": "Animated 3D render: a shoulder ball joint tilts and a knee hinge bends, up close",
+        "8gratis": "3D render: a robot with one joint, marked Free, next to the same robot with nine joints, marked Pro. Text: Place joints manually. Or use your rig.",
+        "profiel": "3D render: a dog, a VRoid sample avatar and a robot, each pulled apart at its joints. Text: Your characters, made to pose.",
+        "tegel": "", "tegel-bundel": "3D render: a robot and a VRoid sample avatar, each pulled apart at its joints. Text: Click Joints Pro + Click Bind"}
+
+
+def maak(naam, w, bron, doel):
+    """Eigen map voor één winkel: alleen de beelden die meedoen, sha256.txt, plak.html met @@BEELDn@@ en beelden.txt met plek, bestand en alt."""
+    alt = lambda f: ALTS["8gratis"] if f[0] == "8" and "free" in naam else ALTS["tegel-bundel"] if f.startswith("tegel-bundel") else ALTS.get(f.split("-")[0], ALT.get(f.split("-")[0], ""))
+    rij = [f for f in w["rij"] if mag(f)]; regels = [("cover", w["cover"])] if w.get("cover") else []
+    regels += [(("cover" if naam in ("free", "bundel") else "banner" if naam == "profiel" else "screenshot") + f" {i}", f) for i, f in enumerate(rij, 1)] + ([("tegel", w["tegel"])] if w.get("tegel") else [])
+    t = open(TEKSTEN + w["tekst"], encoding="utf8").read()
+    if NA: t = re.sub(r"<!-- ACTIE START.*?ACTIE EINDE -->", "", t, flags=re.S)
+    for m in list(re.finditer(r"(?:<!-- HIER BEELD (\w+): ([\w-]+\.(?:jpg|gif)).*?-->|<p>\[BEELD (\w+)\]</p>)(\s*<p><em>.*?</em></p>)?", t, flags=re.S)):
+        n = m[1] or m[3]; f = m[2] or w["beeld"][n]
+        t = t.replace(m[0], "" if n in ZONDER else f"<p>@@BEELD{n}@@</p>" + (m[4] or ""), 1)
+        if n not in ZONDER: regels.append((f"@@BEELD{n}@@", f))
+    bio = re.search(r"BIO[^\n]*\n(.*?)\n-->", t, flags=re.S)
+    if bio: regels.append(("bio (Settings)", bio[1].strip()))
+    t = re.sub(r"\n{3,}", "\n\n", re.sub(r"<!--.*?-->\n?", "", t, flags=re.S)).strip() + "\n"
+    for z in NIET + ["BEELD ", "<!--"]:
+        if z in t: fout.append("plak.html: mag niet: " + z)
+    los = [f for _, f in regels if re.search(r"\.(jpg|gif)$", f)]; mist = [f for f in dict.fromkeys(los) if not os.path.exists(f"{bron}/{f}")]
+    if mist: fout.append("ontbreekt in de bronmap: " + ", ".join(mist))
+    if os.path.exists(doel): fout.append(f"{doel} bestaat al")
+    if fout: return
+    os.makedirs(doel)
+    for f in dict.fromkeys(los): shutil.copy2(f"{bron}/{f}", f"{doel}/{f}")
+    schrijf = lambda n, x: open(f"{doel}/{n}", "w", encoding="utf8", newline="\n").write(x)
+    schrijf("sha256.txt", "".join(f"{sha(open(f'{doel}/{f}', 'rb').read())} *{f}\n" for f in sorted(set(los)))); schrijf("plak.html", t)
+    schrijf("beelden.txt", "plek -> bestand -> alt\n" + "".join(f"{p} -> {f}" + (f" -> {alt(f)}" if f in los and alt(f) else "") + "\n" for p, f in regels))
+
+
 def main():
     a = [x for i, x in enumerate(A) if not x.startswith("--") and not (i and A[i - 1] in ("--zonder", "--pagina", "--vier"))]
-    if len(a) < 2 or a[0] not in ("vooraf", "tel", "live", "plak") or a[1] not in W or (a[0] != "tel" and len(a) < 3) or (a[0] == "plak" and (a[1] != "superhive" or len(a) < 4)): sys.exit(__doc__)
-    if a[0] == "plak": plak(W[a[1]], a[2], a[3])
+    if len(a) < 2 or a[0] not in ("vooraf", "tel", "live", "plak", "maak") or a[1] not in W or (a[0] != "tel" and len(a) < 3) or (a[0] == "plak" and (a[1] != "superhive" or len(a) < 4)): sys.exit(__doc__)
+    if a[0] == "maak":
+        if len(a) < 4: sys.exit(__doc__)
+        maak(a[1], W[a[1]], a[2], a[3])
+    elif a[0] == "plak": plak(W[a[1]], a[2], a[3])
     elif a[0] == "vooraf": vooraf(a[1], W[a[1]], a[2])
     else: live(a[1], W[a[1]], a[2] if a[0] == "live" else None)
     for x in let: print("LET OP", x)

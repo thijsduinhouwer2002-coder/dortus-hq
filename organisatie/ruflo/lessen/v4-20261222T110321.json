@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T110321",
+   "namespace": "dortus",
+   "value": "Demonstratie: begin met de moeilijkste handeling (donker naar licht), laat een voorbeeld al klikbaar staan voor het slepen en zet de betaalgrens bij downloaden, zoals Vectorizer.AI",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797937401630,
+   "updatedAt": 1797937401630
+  }
+ ]
+}

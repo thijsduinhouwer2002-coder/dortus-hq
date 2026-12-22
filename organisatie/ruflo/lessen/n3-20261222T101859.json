@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n3-20261222T101859",
+   "namespace": "dortus",
+   "value": "Productidee eerst toetsen op gratis tool van de laatste 60 dagen; gat verbreden in STL kan door de wandpunten te verschuiven, volume klopt op 0,01 mm3",
+   "tags": [
+    "n3"
+   ],
+   "createdAt": 1797934740252,
+   "updatedAt": 1797934740252
+  }
+ ]
+}

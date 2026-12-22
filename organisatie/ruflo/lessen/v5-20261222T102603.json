@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T102603",
+   "namespace": "dortus",
+   "value": "Kijk eerst in de niet samengevoegde takken van dortus-site (webtool-text, webtool-keychain): de werkende kern voor een nieuw product lag er al. Printago is de gratis concurrent bij naamprints.",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797935163645,
+   "updatedAt": 1797935163645
+  }
+ ]
+}

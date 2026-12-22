@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T134927",
+   "namespace": "dortus",
+   "value": "Tijdbeloftes naast alle meetverslagen leggen, niet naast een meting: dezelfde VRoid D liep van 236 naar 804 s, en E en G duurden 27 tot 41 minuten.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797947367720,
+   "updatedAt": 1797947367720
+  }
+ ]
+}

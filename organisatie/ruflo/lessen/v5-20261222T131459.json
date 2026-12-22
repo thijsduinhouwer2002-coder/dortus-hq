@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T131459",
+   "namespace": "dortus",
+   "value": "Wisselt het voorbeeldfiguur, controleer dan ook bijschriften, tegels en de download: een beeld van G bij een kit van D is misleidend. Controlescript vergelijkt de live tekst alinea voor alinea met het plakbestand.",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797945299768,
+   "updatedAt": 1797945299768
+  }
+ ]
+}

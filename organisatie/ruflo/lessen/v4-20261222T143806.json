@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T143806",
+   "namespace": "dortus",
+   "value": "GIF vloeiend: 20 per seconde houden en breedte of kleuren opgeven; stille beeldjes kosten bijna niets, vakken 3 beeldjes na elkaar laten wisselen haalt de harde knip weg. Gumroad: cover-GIF tot 50 MB, in de tekst tot 10 MB",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797950287140,
+   "updatedAt": 1797950287140
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T143627",
+   "namespace": "dortus",
+   "value": "Donkere plek in een render: eerst verf en licht apart uitrekenen (albedo en stralen naar buiten op de STL). En live scripts eerst in een kopie bewerken en compileren, dan pas vervangen: renders lezen ze elk moment.",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797950187573,
+   "updatedAt": 1797950187573
+  }
+ ]
+}

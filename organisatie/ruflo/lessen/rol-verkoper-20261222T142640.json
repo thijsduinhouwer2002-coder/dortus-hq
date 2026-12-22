@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T142640",
+   "namespace": "dortus",
+   "value": "Komt een figuur met textuur in het hoofdbeeld, dan moet de tekst zeggen dat ogen en patronen verf zijn en niet in de STL zitten; schrappen van een onderschrift kan zo'n waarschuwing stil weghalen.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797949600901,
+   "updatedAt": 1797949600901
+  }
+ ]
+}

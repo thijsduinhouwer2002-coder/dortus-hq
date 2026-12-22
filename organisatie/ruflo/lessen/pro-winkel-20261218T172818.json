@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-pro-winkel-20261218T172818",
+   "namespace": "dortus",
+   "value": "winkelbeeld add-on: toon de delen uit elkaar (exploded), niet een hele figuur; achtergrond uit bestaande jpg wegschatten per rij werkt schoon",
+   "tags": [
+    "pro-winkel"
+   ],
+   "createdAt": 1797614899362,
+   "updatedAt": 1797614899362
+  }
+ ]
+}

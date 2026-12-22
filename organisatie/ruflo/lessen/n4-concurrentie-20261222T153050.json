@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n4-concurrentie-20261222T153050",
+   "namespace": "dortus",
+   "value": "Schermopname als stilbeeld: knop en resultaat naast elkaar met genummerde pillen verkoopt meer dan alleen de knop. Label nooit over een lichte rand of lijn zetten.",
+   "tags": [
+    "n4-concurrentie"
+   ],
+   "createdAt": 1797953451217,
+   "updatedAt": 1797953451217
+  }
+ ]
+}

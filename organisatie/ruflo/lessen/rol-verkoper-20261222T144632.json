@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T144632",
+   "namespace": "dortus",
+   "value": "Vervangt een sfeerbeeld een schermbeeld, kijk of de pagina dan nog ergens toont hoe het product werkt.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797950792485,
+   "updatedAt": 1797950792485
+  }
+ ]
+}

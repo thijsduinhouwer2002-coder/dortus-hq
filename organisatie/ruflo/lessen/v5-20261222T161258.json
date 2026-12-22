@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T161258",
+   "namespace": "dortus",
+   "value": "BOOTH: vergelijk vóór het weghalen alle live beelden met curl en sha256 met de reservekopie; het json-adres van een item geeft beelden en tekst in een keer",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797955978643,
+   "updatedAt": 1797955978643
+  }
+ ]
+}

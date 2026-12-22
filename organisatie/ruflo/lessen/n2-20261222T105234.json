@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T105234",
+   "namespace": "dortus",
+   "value": "Gumroad productpagina's (.json) hooguit 1 per seconde ophalen: na ongeveer 420 snel achter elkaar komt 'Too many product requests'. Controleer altijd of het antwoord een name-veld heeft. Hoge sales_count zegt niets over nu: vergelijk met web.archive.org. Gratis lijst: extensions.blender.org/api/v1/extensions/.",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797936755506,
+   "updatedAt": 1797936755506
+  }
+ ]
+}

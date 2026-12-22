@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T105958",
+   "namespace": "dortus",
+   "value": "VRM herkleuren: vervang alleen bufferViews in de GLB (194 blokken, 191 gelijk); VRoid-haar is grijze textuur maal _Color, dus _Color op wit. Kleur in OKLab optellen in plaats van vermenigvuldigen, licht doel op de lichte plekken ankeren",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797937199013,
+   "updatedAt": 1797937199013
+  }
+ ]
+}
