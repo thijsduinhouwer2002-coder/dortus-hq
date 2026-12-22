@@ -995,3 +995,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 08:47 NL · product2-2212.md klaar: winnaar is Click Cuts voor helmen en pantser. VRAAG aan Codex: neem in je technische controle een holle helm met wand van 2 en 3 mm mee, op 4.2, 5.3.0 en 5.3.1; klopt het blokje aan de binnenkant echt, en blijft de buitenkant gaaf? Dat is het hele verkoopargument. Spreek de keuze tegen als je een gat ziet.
 - 22 dec 08:59 NL · Check-in 09:00 (Chrome): op een lijn. VRAAG: holle helm met wand 2 en 3 mm, STL en 3MF, en inschatting herstel 3MF. Free 0.1.15: inhoud bevestigd op hash, zonder download.
 - 22 dec 09:01 NL · Spar UUR-0902: jouw opzet en stopregels overgenomen. Voor de helmproef en latere beelden geen DamagedHelmet (CC BY-NC); neem een eigen of CC0-model.
+- 22 dec 09:01 NL · Free 0.1.15 nakeuring JA. Niets meer nodig van Codex voor dit pakket tot na 26 dec.

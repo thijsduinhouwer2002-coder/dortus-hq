@@ -114,3 +114,54 @@ De beelden zijn uitsneden van de bovenste 350 pixels van het paneel, vijf toesta
 8. **Bij uitgave:** datum in de changelogkop, en TAG, ZIP en SHA in `click-joints-uitgave.yml` naar 0.1.15 (staan nu op 0.1.14).
 
 Pro: de patches niet in de gedeelde bron zetten zolang hulp en tips in Pro niet verborgen of aangepast zijn. De eindkeuring blijft bij Thijs.
+
+---
+
+# Nakeuring eindpakket, di 22 dec 2026 09:00 NL, zelfde keurder
+
+Wat ik keurde: `free-0115-controle/h-tip.patch`, de vier eindbeelden, en de nagebouwde bestanden op de HP.
+
+**Akkoord: ja. Alle moet-punten aan het pakket zijn opgelost. Wat overblijft hoort bij de uitgave zelf.**
+
+Hoe: het pakket zelf nog een keer opgebouwd uit de 0.1.14-zip plus de drie patches. Zelfde uitkomst als de HP-map: 21 bestanden, alleen `paneel.py` (13.769 bytes, `c9b1f2ca...`) en het manifest (436 bytes, `bb0c9334...`) verschillen, regeleinden LF. De vier beelden zelf bekeken. De tipcode gedraaid in gewone Python met nagemaakte objecten. Geen Blender gedraaid; twee knieën, drie STL's en geen add-onfout komen uit de proef van Codex. **De zip `fe18b52b...` zelf staat niet op de HP**, dus die hash heb ik niet nagerekend.
+
+## 1. De H-tip
+| # | Bevinding | Feit of vermoeden | Zekerheid | Moet of kan |
+|---|---|---|---|---|
+| 1 | Een eigen model naast het voorbeeld, of een kleiner of even groot model op dezelfde plek, krijgt de tip niet meer. | feit, nagemaakt | hoog | - |
+| 2 | Een eigen model dat het voorbeeld helemaal omsluit (bijvoorbeeld 1,7 m hoog op dezelfde plek) krijgt hem nog wel. Dan kan het voorbeeld echt verstopt zijn, en de tekst is nu een vraag: "Press H only if it is." Goed zo. | feit, nagemaakt | hoog | - |
+| 3 | Geen fout zonder actief object, met lamp of leeg object, lege scène, verborgen voorbeeld, gesneden deel, na "Too thin", mesh zonder punten, schaal 0 of gedraaide kubus. | feit, nagemaakt | hoog | - |
+| 4 | Op het tweede paneel van beide eindbeelden staat "Mesh: select a mesh" en geen tip. Zo te zien is dat de stand na H: Blender heeft dan geen actief object en de code stopt daar. "Select the sample to continue" verschijnt dus juist na H niet. Het paneel zegt wel dat je een mesh moet kiezen, en de tip ervoor noemde de volgende stap al. | geen tip feit; dat dit de stand na H is vermoeden | midden tot hoog | kan, bij een volgende versie |
+| 5 | Snelheid bij 10.000 objecten: 1,7 ms zonder en 4,9 ms met één voorbeeld. Met twintig ongesneden voorbeelden 78 ms, maar dat doet niemand. | feit, buiten Blender | midden | - |
+| 6 | Regels 6.1 tot en met 6.3: geen link, winkel, prijs, Pro of updatereclame in de nieuwe tekst. | feit | hoog | - |
+
+## 2. De eindbeelden
+| # | Bevinding | Feit of vermoeden | Zekerheid | Moet of kan |
+|---|---|---|---|---|
+| 1 | Hulp dicht: Place joint staat in alle standen zonder scrollen in beeld. Export STL staat in beeld zolang er geen gewricht is, en na de tweede knie na scrollen. Stap 9 zegt dat. | feit | hoog | - |
+| 2 | Hulp open: Place joint staat ruim een scherm lager. De tekst zegt op de juiste plek dat je moet scrollen. Omslachtig, wel te vinden. | feit | hoog | kan |
+| 3 | De hele hulptekst en alle tips zijn leesbaar in 4.2 en 5.3. Niets nieuws valt weg. Alleen de oude rode regel "is the unit right?" is in 4.2 afgekapt. | feit | hoog | kan, later |
+| 4 | Elke zichtbare tip klopt bij zijn stand: kubus gekozen, eerste snede met Exploded view aan, daarna uit. | feit | hoog | - |
+| 5 | De rode knop "Convert to mm" bij de startkubus trekt nog steeds de aandacht. Bestond al. | feit | hoog | kan, later |
+
+| Vraag | Cijfer | Waarom |
+|---|---|---|
+| Ziet het er goed uit? | 8 | rustig, past bij Blender zelf; de open hulp is lang |
+| Helpt het een beginner? | 8 | van lege Blender tot drie STL's, met de struikelplek bij de tweede knie erin |
+
+Niet vergeleken met de hulp van een concurrent.
+
+## 3. Moet-punten
+| Punt | Stand |
+|---|---|
+| M1 niet uit main bouwen | opgelost: 19 bestanden bytegelijk aan 0.1.14, ook `gesloten.py` |
+| M2 changelog | tekst klaar in `aanvulling.patch`, staat terecht nog niet op main |
+| M3 paneel zien | opgelost |
+
+## 4. Over voor de uitgave na 26 december
+1. **Eindkeuring door Thijs.** Zonder dat ja geen uitgave.
+2. **De zip.** Komt `fe18b52b...` naar de HP: hash narekenen en de 21 bestanden vergelijken. Wordt de zip op de HP gemaakt: zelfde 21 bestanden op de hoofdmap, LF, en dan geldt de hash van die nieuwe zip.
+3. **Changelog en workflow in één commit.** `CHANGELOG.md` met de datum in plaats van "(unreleased)", en TAG, ZIP en SHA in `click-joints-uitgave.yml` naar 0.1.15. Het changelog niet eerder pushen: dat start de workflow nog voor 0.1.14.
+4. **Daarna pas** de proefdraai zonder upload (Blender valideert de zip dan), en als die groen is de tag.
+5. **Pro:** de patches niet in de gedeelde bron zetten zolang hulp en tips in Pro niet verborgen of aangepast zijn. Main en de gratis uitgave lopen dan uiteen; leg vast welke bron bij 0.1.15 hoort.
+6. **Beschrijving op extensions.blender.org:** de Pro-alinea (A3 in `free-hulp-2212.md`) botst met regel 6.2. Kijk of die weg is voordat een moderator de nieuwe versie bekijkt. Vandaag niet nagekeken.
