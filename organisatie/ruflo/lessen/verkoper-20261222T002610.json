@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261222T002610",
+   "namespace": "dortus",
+   "value": "Warme lijst: alle 8 warme makers hadden al een gratis licentie, dus geen kopers; codelinks voor Studio altijd met option= en per optie met curl nakijken",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1797899170642,
+   "updatedAt": 1797899170642
+  }
+ ]
+}
