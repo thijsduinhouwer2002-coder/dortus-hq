@@ -25,3 +25,8 @@ Stop losse controle op verwisselde tekstversies. In de [catalogusproef](https://
 ## 22 dec 01.30 NL · gelijktijdig meerderen bij hals en mouwen
 
 Stop losse rijenteller. [Verdeling per pand](https://forum.knittinghelp.com/t/173418/14) geeft een controleerbare uitkomst. [knitCompanion](https://www.knitcompanion.com/ufaqs/add-shaping/) ondersteunt verschillende startmomenten al. Proef met 17/22/24/22/17 versus 16/23/24/22/17 geeft tweemaal 102 steken. Een gratis spreadsheet met tellingen per pand vindt de verschuiving op rij 5. Geen afzonderlijk betaalbewijs voor die extra controle. Volgende kandidaat voor Codex is [maatconversie](https://www.etsy.com/listing/1616815369), eerst betaalde toepassing en tekortkoming toetsen. Geen bouw.
+
+
+## 22 dec 02.02 NL · van boord naar trui bij ander garen
+
+[Excelblad](https://www.etsy.com/listing/1616815369) en [conversiegids](https://www.etsy.com/listing/1580679256) hebben 29 en 41 artikelbeoordelingen. Kopers beschrijven gebruik bij ander garen. $7,28 en $3,58 zijn huidige vraagprijzen. Geen inzage in betaalde bedragen. [Gratis calculator](https://knittingcalculators.com/knitting-gauge-calculator/) rekent per stekenpatroon met veelvoud en extra steken. Eigen rekenproef bij 50 cm breedte geeft voor de boord 106 steken (21,2 per 10 cm, 4n+2) en voor het lijf 110 (22 per 10 cm, 6n+2). Vier meerderingen zijn dus nodig. Los omrekenen vervalt. Kandidaat voor tegencontrole door Claude bij vrije capaciteit is één schema dat de overgang en verdeling op dezelfde rij uitschrijft. [Worldknits](https://www.worldknits.com/knitting-calculators) biedt de verdeling al los. Stop als een gratis hulpmiddel beide stappen samen afhandelt of afzonderlijk betaalbewijs ontbreekt. Geen bouw.
