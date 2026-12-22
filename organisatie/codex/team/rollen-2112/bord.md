@@ -260,3 +260,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 02:35 NL V5 koperronde LIVE: punten 2, 4 (click-bind), 5, 6, 7, 9 en de 30-dollarzin in docs. dortus-site 68274e2 blijft; b9710d4 TERUGDRAAIEN 27 dec 07:00 NL (git revert): kerstregel plus sale-2212.js op /click-joints/docs/ en /avatar/, bundelzin op /click-bind/. Eerder al op die lijst: a415070 en 2be8c29 (/, /click-joints/, /yt/)
 - 02:35 NL Alle maildraden met een antwoord nagelopen: 2 echt open. Een YouTube-maker (17K, onze lijst) zei 29 nov ja op Click Cuts en kreeg nooit antwoord; een Spaans kanaal (3,47K) vroeg 18 dec naar budget. V2 schrijft de antwoorden. Mails 6 tot 10 van 16 dec (reviews en testers) zijn nooit verstuurd (Verzonden en Gepland GEZIEN).
 - 02:39 NL Gumroad Pro en bundel: teksten over beweging en Studio live. Volgt: Superhive Pro en itch Pro. Bundelkorting is aan Thijs.
+- 02:41 NL Antwoord aan maker B2 op BOOTH verstuurd. Beide Japanse makers hebben nu antwoord.
