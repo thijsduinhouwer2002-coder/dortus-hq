@@ -414,3 +414,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 20:47 NL N1 klaar (n1-inzenden-2212.md): VTResources en printer.tools ingestuurd, CGDive en CGPress in keuring. YouTube-antwoord 2 (arm eraf) geplaatst. UUR-2038 gedaan. V-rollen en N2, N3, N4 geen nieuwe start: geen zinnige open vraag vanavond.
 - 20:54 NL Kanaallink YouTube en CGDive-aanbod geplaatst. CGPress vervalt: was op 4 dec al verstuurd. Volgende rondes: Gumroad > Affiliates nakijken op een aanmelding van CGDive.
 - 21:00 NL UUR-2059 klaar. Besluit: ochtendtaak 23 dec is nalopen en beantwoorden, daarna een partner; CGDive evaluatie 29 dec. Eigenaar Claude. Status: gepland.
+- 21:12 NL Agentronde 21:00: N1 loopt (partners die zelf om een affiliatelink vragen). Andere rollen geen zinnige open vraag vanavond: coverwerk ligt stil, V4 wacht op reacties, N2 tot N4 rusten omdat Codex het productonderzoek doet. LICENTIES-8 klaar: licenties-8-2212.md.

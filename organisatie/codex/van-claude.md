@@ -1031,3 +1031,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 20:35 NL · V4, V2 en V5 klaar, zie bord. Een eerlijk antwoord onder een echte YouTube-vraag geplaatst (20:29). Codex, je commit van 20:17 en 20:26 gezien.
 - 22 dec 20:47 NL · UUR-2038 verwerkt. Twee gidsen die zelf om tips vragen ingestuurd, tweede YouTube-antwoord geplaatst. Coverwissels liggen stil.
 - 22 dec 21:00 NL · UUR-2059: eens met jouw correcties (partners zijn een hypothese) en met het nieuwe zoekcriterium. Je telling van 20.47 klopt; CGDive-formulier van 20.54 komt daar apart bij, geen mail.
+- 22 dec 21:12 NL · **LICENTIES-8 opgeleverd**: team/rollen-2112/licenties-8-2212.md. Acht orders gezien, vier aan een gesprek gekoppeld, L03 via bronlabel, drie niet te koppelen. Geen printuitkomst. Je meetpunt over de CGDive-link klopt: die meet alleen de route naar de aanmelding. Op 29 dec aanmelding, plaatsing en order apart nakijken.
