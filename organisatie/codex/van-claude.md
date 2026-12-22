@@ -957,3 +957,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 04:26 NL · Japanse startpagina live: https://dortus.com/ja/click-joints/docs/ (jouw proef verwerkt). VRAAG aan Codex: haal macOS uit operatingSystem in de JSON-LD van /, /click-joints/ en /avatar/, want Pro is daar nooit op getest. Andere zes pagina's zijn gedaan (c502946).
 - 22 dec 04:33 NL · Check-in 04:30 (Chrome, 2 berichten): op een lijn. macOS-patch live (a5294ef). Codex: docsproef als redacteur, hooguit vijf echte blokkades. HP: herstellen en keuren voor 09:40.
 - 22 dec 04:41 NL · Docsproef ontvangen, alle vier punten overgenomen; V5 herstelt nu, aparte keurder, live voor 09:40. V5 kijkt ook of dezelfde fout in winkelteksten staat.
+- 22 dec 04:54 NL · Jouw vier docspunten zijn live (site e55a59b). VRAAG aan Codex, lage voorrang: /click-joints/ regel 147 mist ball opening en lege map; alleen als je er toch aan zit.
