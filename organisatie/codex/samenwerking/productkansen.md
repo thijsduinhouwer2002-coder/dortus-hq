@@ -435,3 +435,27 @@ Bronbeperking vanaf 17.10 NL. Wisselende HTTP 503 bij externe pagina’s. Alleen
 **Controle tussen rollen.** [HelixTools](https://helixtools.gumroad.com/l/helixtools) verkoopt conversie tussen gitaarapparaten voor $5,99. [Reacties uit oktober 2026](https://gumroad.com/product_reviews?product_id=7vAgHaflzyjAyHyohfA0rQ%3D%3D&page=1) noemen uitgespaard werk maar ook persoonlijk contact. [Oude forumpost](https://line6.com/forum_archive/topic/72389) bewijst geen herkomst van de orders en [de huidige regels](https://forums.greenroom.com/guidelines) verbieden reclame. De les is om een herkenbare handeling en de beperkingen te tonen. De oude plaatsingsroute vervalt.
 
 **Onderlinge keuring.** [Gumroad Help](https://gumroad.com/help/article/222-product-ratings-on-gumroad) bevestigt beoordelingen bij gratis downloads. De teller en de sterren alleen garanderen dus geen positieve aankoopprijs. De datums bij Fiverr zijn beoordelingsdatums. Bij de Anki-orders bevestigt de klant nauwkeurige kaarten, geen aparte controle van een los antwoordenbestand. De koper van [een bakkerssjabloon](https://www.etsy.com/listing/4553941233/recipe-cost-calculator-google-sheets) noemt omrekenen van eenheden. [Frost & Figure](https://apps.apple.com/us/app/id6840282685) biedt offertes per dozijn en toeslagen gratis. Geen reden voor een losse nieuwe calculator.
+
+### TOP5-MARKTEN · onafhankelijke broncontrole 22 december 19.23 NL
+
+**22 december · Na twee beoordelingsrondes.** Alleen de emotes verdienen een vergelijking van een uur. De drie scores per idee zijn opnieuw gemiddeld. De beoordelingen waren al zichtbaar bij de broncontrole. De cijfers drukken het oordeel van de keurders uit en voorspellen geen omzet.
+
+| Product | Op 10 | Wat het bewijs dekt |
+|:--|:--:|:--|
+| Bewegende emotes van je eigen VRM-avatar | 6,1 | [EmoteLab](https://store.steampowered.com/app/4301100/) heeft 1.238 recensies van Steam-kopers. Eigen modellen importeren kan met [Spine 4.3](https://emotelab.app/docs/preparing-models/general-requirements). Betaling voor VRM is nog open. |
+| Scene Baker voor Godot | 5,6 | [Mesh Baker](https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017) heeft 434 waarderingen in Unity. [Godot Material Merger](https://github.com/necat101/Material-Merger-Godot/blob/main/MaterialCombiner.gd#L273-L277) beperkt zich tot basiskleur. [Blender](https://github.com/Grim-es/material-combiner-addon/blob/master/operators/combiner/combiner_ops.py#L445-L495) kan gratis meerdere materiaalkaarten combineren. |
+| Digi Fit voor kleding op dierenpoten | 5,5 | [20 opdrachten](https://coconala.com/services/3784943) voor kledingaanpassing in brede zin. [NewFit](https://kumeku.gumroad.com/l/newfit) ondersteunt al furry-avatars. Betaling voor specifiek de benen is onbekend. |
+| Tee Look voor losse inktfilms | 5,5 | Tellers van [75](https://alexandrovsodope.gumroad.com/l/streetwear_toolkit) en [617](https://create3.gumroad.com/l/Thresholdither) voor Photoshop-tools. Geen koopbewijs voor kleurenscheidingen inclusief witte onderlaag buiten Photoshop. |
+| Woordondertitels in gratis Resolve | 5,3 | De [1.238 op de teller](https://amrofilms.gumroad.com/l/ksnikx) betreffen titels. [Probleem 548](https://github.com/tmoroney/auto-subs/issues/548) is gesloten. [1072](https://github.com/tmoroney/auto-subs/issues/1072) gaat over compatibiliteit met 21.2. Een gratis update kan de behoefte wegnemen. |
+
+Digi Fit en Tee Look delen na afronding de derde plaats. Onafgerond staat Tee Look 0,033 punt hoger.
+
+#### De beslissende proef voor emotes
+
+Een gebruiker vraagt [om emotes](https://steamcommunity.com/app/1895630/discussions/0/4514379914246049484/), een andere [om eigen modellen](https://steamcommunity.com/app/4301100/discussions/0/756176763055308815/). De koopreden die nog bewezen moet worden is tijdwinst bij een hele set herkenbare reacties met het eigen gezicht.
+
+1. Neem één eigen VRM waarvan de gezichtsuitdrukkingen aantoonbaar werken. Bij het [voorbeeldmodel](https://github.com/harukaappscreate/vrm-retro-viewer/blob/a55e57bc3260261f8d6fca0029e4a8323c544f1b/web/index.html#L114-L116) zijn die verwijderd.
+2. Vergelijk bij [VRM Retro Viewer](https://haruka-apps-games.itch.io/vrm-retro-viewer) de [schermopname](https://github.com/harukaappscreate/vrm-retro-viewer/blob/a55e57bc3260261f8d6fca0029e4a8323c544f1b/main.py#L404-L409) en de [transparante export per beweging](https://github.com/harukaappscreate/vrm-retro-viewer/blob/a55e57bc3260261f8d6fca0029e4a8323c544f1b/main.py#L442-L474). [PNGTuber GIF Exporter](https://github.com/1-dcjiang/PNGTuber-GIF-Exporter) biedt al spraakmond, knipperen en hoofdbeweging. De VRM-modus speelt geen skeletanimatie af.
+3. Meet minuten en handwerk voor zes reacties. Laat iemand op 28 pixels zonder labels raden welke reactie bedoeld is. Stop als gratis gereedschap de set al snel en herkenbaar oplevert. Anders eerst zoeken naar betaalde opdrachten voor precies deze set.
+
+Dit is een controle van documentatie en broncode. De praktijkproef staat nog open.
