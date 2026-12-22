@@ -1,7 +1,9 @@
 # Keuring winkeltekst Click Joints Pro, 22 dec 2026, V1 (niet meegeschreven)
 Wat ik keurde: `winkelset-tekst.md`, deel 2 en 3 (V2, 12:22 NL). Beelden niet: die zijn er nog niet. Nagekeken met curl om 12:47 NL: Gumroad Pro, docs, Digital Production. Cleave gelezen uit `cleave-2212/embed.html`. Niets aangepast.
 
-**Akkoord: nee.** Goede basis: kort, warm en opvallend eerlijk. Vijf moet-punten, alle vijf met een kant-en-klare zin. Daarna één nakeuring van alleen die punten.
+**Stand na de nakeuring, 13:05 NL: nee, op één zin na (Personal, punt 5). Wordt die zin letterlijk overgenomen, dan is het akkoord ja zonder nieuwe keuring.** Zie onderaan.
+
+**Eerste keuring: nee.** Goede basis: kort, warm en opvallend eerlijk. Vijf moet-punten, alle vijf met een kant-en-klare zin. Daarna één nakeuring van alleen die punten.
 
 ## Eerste vijf seconden, als iemand die ons niet kent
 - **Snap ik wat het is?** Ja, maar door de tweede regel, niet door de kop. "Blender add-on", "your 3D character", "poseable figure you can 3D print" zegt alles in één zin. Die zin niet meer aanraken.
@@ -77,3 +79,40 @@ Bij Cleave is meteen duidelijk wat te groot is: je model. Bij ons mist het onder
 
 **Blijft staan, sterk:** "Knees that know when to stop.", "You know them. Now hold them.", "Can it take any pose? No." en het demoblok.
 **Hoofdbeeld:** met de kop erop eerst door de blinde test; deze keuring vervangt die niet.
+
+---
+# Nakeuring, 22 dec 2026, 13:01 tot 13:05 NL, V1
+Wat ik keurde: `ontwerp/winkelset/landing.html`, alleen de vijf moet-punten. Broncode gelezen, niet in een browser bekeken en niet op Gumroad getest. De beelden zijn nog lege vakken.
+
+| Moet | Oordeel | Waarom |
+|---|---|---|
+| 1 Eerste scherm | **ja** | Kop en kleurzin staan er letterlijk. Nog open bij V4: de kop op galerijbeeld 1 |
+| 2 Korting | **ja** | Geen vast bedrag meer. Actieregel staat één keer, bovenaan, met een duidelijke plek om hem weg te halen. Eén regel is beter dan drie |
+| 3 Blok 3 | **ja** | Letterlijk, en "free demo" springt naar het demoblok |
+| 4 Bewegen en breken | **ja** | Benen en breken staan er. "Every model is different." erbij is goed |
+| 5 Licentie | **nee, één zin** | Studio is goed en de cadeauzin is weg. Personal nog niet, zie hieronder |
+
+## De zin bij Personal
+Nu: "For your own figures, not for sale. Want to sell prints? Choose Studio."
+- **Duidelijk genoeg: ja.** Een koper snapt in één keer wie Studio nodig heeft.
+- **Eerlijk genoeg: net niet.** "Not for sale" leest nog steeds als een verbod. `keuring/2026-12-09-studio-droom.md` B3 keurde "Not for selling what you make" om precies die reden af en liet alleen een verzoek toe. **Mijn eigen voorstel in moet 5 had dezelfde fout; ik had B3 niet gelezen.**
+- Er staat alleen "prints", terwijl Studio ook over STL-bestanden en figuren gaat.
+
+**Vervang door** (de verzoekvorm uit `winkel/plak-studio-droom.md` r44, die na B3 is goedgekeurd):
+```
+For your own figures. Please do not sell the STLs, prints or figures you make with it. Want to sell? Choose Studio.
+```
+Zet dezelfde zin in `winkelset-tekst.md`. **Zelfde fout, buiten deze pagina:** de Personal-optie op Gumroad zegt nu live "your own figures (not for sale)". Die staat naast deze tekst bij het afrekenen, dus trek hem gelijk.
+
+## Kan 1 tot en met 6
+Alle zes verwerkt. Geen verboden woorden gevonden. De vijf links naar buiten geven 200.
+
+## Cijfers na de vervanging
+Niveau van de beste 8, zou ik kopen 8, trots 8, natuurlijk Engels 8. Alleen voor de tekst.
+
+## Nog doen vóór live, geen tekstpunten
+1. In de Gumroad-preview kijken of prijs, oude prijs en 30% echt verschijnen, ook bij Studio, en of de kassa de korting toont. Tot dan is "Already applied at checkout" op deze pagina niet bewezen. Lukt het niet, dan de regel weglaten.
+2. Alle negen lege beeldvakken vullen. Anders ziet de koper "Beeld 2, GIF: de lus".
+3. De actieregel op 27 december voor 07:00 NL weghalen. Hij verdwijnt niet vanzelf.
+4. **Kan:** op een telefoon staan het beeld en de kleine lettertjes boven de kop. Zet de kop daar eerst, want de eerste vijf seconden hangen eraan.
+5. Hoofdbeeld met kop door de blinde test.
