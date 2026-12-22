@@ -104,7 +104,7 @@ In de tekst:
 | [BEELD 7], [BEELD 5], [BEELD 6], [BEELD 8] | het beeld met dat nummer |
 
 **Klaarleggen**
-1. Vooraf-controle `superhive` op GOED. **Nu nog FOUT op de tekst**, zie deel 10 punt 2.
+1. Vooraf-controle `superhive` op GOED.
 2. **Oude tekst bewaren, hier hebben we nog geen actuele kopie van.** Kopieer uit de editor de HTML van Product Page en Documentation en alle FAQ's naar `oud-live/superhive/`. Zonder deze kopie niet verder.
 3. Schrijf de volgorde van de galerij op en noteer elk `productimage`-nummer dat in de oude Overview staat (zeker 1501720). Leg de vijf oude beelden naast onze kopieën. Klopt er een niet: eerst downloaden.
 4. Zie je 30% korting op de pagina ($13.30 en $34.30)? Zo niet, haal de actieregel uit de nieuwe tekst.
@@ -204,7 +204,7 @@ Eén keer **Save** zet cover, beelden en tekst tegelijk live, dus geen gemengd m
 | Trailer | blijft `Yte--ysR1ZI` | geen |
 
 Maar twee screenshots: de rest staat al in de tekst, en zo ziet niemand alles dubbel.
-1. Vooraf-controle `itch-pro`. **Nu ook FOUT op de tekst**, zie deel 10 punt 2.
+1. Vooraf-controle `itch-pro`.
 2. Verse kopie: `curl -s https://thijs-dortus.itch.io/click-joints-pro > <kopiemap>/itch-pro-oud.html`.
 3. Tekst vervangen. Op elk [BEELD n] het beeld uploaden en het woord [BEELD n] weghalen. Alt invullen.
 4. Cover en screenshots wisselen. **Save.** Prijs, bestanden en trailer niet aanraken.
@@ -264,10 +264,10 @@ Daarna in één keer: `1e`, `6`, `7`, `3`, `5`, `8`, steeds `-ja-1200x1200.jpg`.
 
 ## 10. Wat nog open is
 1. **De gratis kit (Gumroad, BOOTH 9318023, Printables 1944474, dortus.com) is figuur D.** Besluit: huidige beelden blijven staan tot er een eigen render van D is. BOOTH-kit plek 1 houdt dus zolang de groene mat.
-2. **In de teksten van itch Pro en Superhive ontbreekt nog de zin over de hond** (V2, eis van V1 van 14:40): `The dog's front legs use arm bone names.`, vóór "Results vary by model." De vooraf-controle blijft FOUT tot die er staat. Het onderschrift van 6 is al goed (15:29).
+2. **Teksten van itch Pro en Superhive:** de zin over de hond staat er sinds 15:33 in, onder beeld 2.
 3. **Profielbanner:** blijft de robot (`profiel-en-1920x800.jpg`), want die heeft een eigen kop. Moet daar ook `1e` op, dan is een nieuwe opmaak nodig.
 4. Met de hand: opname `F3`, `bind-voor`, `bind-na`.
-5. **Meten:** de vijf nieuwe bronnen staan in `meters/bronnen.py`. `gumroad-vroid` (nieuw in de Pro-tekst) en oudere, zoals `gumroad-pro-docs`, `gumroad-quickstart` en `gumroad-free`, staan er nog niet bij naam in en tellen als "andere bron".
+5. **Meten:** alle meetlinks uit de nieuwe teksten staan bij naam in `meters/bronnen.py` (15:33).
 6. De Japanse zinnen in de patch zijn door geen Japanse lezer bekeken. Ze zijn vooral korter gemaakt.
 
 ## 11. Na afloop, per winkel

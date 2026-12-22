@@ -535,9 +535,14 @@ def maak_gif(beeld, fmt, map_, uit, mb):
             noten = [f"{len(rijen)} drietallen" + (f", nog niet: {', '.join(sorted(set(mist)))}" if mist else "")]
             lijst = ritme(rijen, g.get("rust", {}), g.get("verzet", 0), g.get("begin", 0)); vakken = verdeel((0, 0, W, H), 3, fmt); pil = [(v, "") for v in vakken]; basis = Image.new("RGB", (W, H), NACHT)
         else:
+            if g.get("anders") and not beeldjes(map_, g["render"], werk): g = {**g, **g["anders"]}  # nieuwe clip nog niet gerenderd: de vorige
             namen = g["panelen"] if "panelen" in g else [g["render"]]; r = [beeldjes(map_, n, werk) for n in namen]; mist = [n + "/" for n, x in zip(namen, r) if not x]
             if mist: return None, mist, []
             lijst = [list(x) for x in zip(*r)]; noten = []; nrs = None
+            if g.get("heen_en_terug"):  # [extra stil aan het eind, extra stil aan het begin]: vloeiend heen en weer, naadloos rond
+                e, b_ = g["heen_en_terug"]; lijst = [lijst[0]] * b_ + lijst + [lijst[-1]] * e + lijst[-2:0:-1]
+            if g.get("stil"):  # [[van, tot, hooguit]]: stilstaande beeldjes inkorten, elk bewegend beeldje blijft
+                weg = {k for a, z, m in g["stil"] for k in range(a + m, z)}; lijst = [x for k, x in enumerate(lijst) if k not in weg]
             if g.get("stukken"):  # alleen deze delen van de opname, in volgorde: [["begin", "klik+2"], ...]
                 dl = opname_delen(map_, namen[0]); gr = [[moment(dl, w) for w in s] for s in g["stukken"]]
                 if any(k is None for s in gr for k in s): return None, [f"{namen[0]} met opname.json"], []

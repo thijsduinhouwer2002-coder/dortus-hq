@@ -191,3 +191,41 @@ Ja op de rest: rekentijd, 8 gewrichten en vaste nek, "nine-joint VRoid sample", 
 - **K3, haar van G:** in beeld 3 en 1e loopt een zwarte, rafelige spleet midden in haar pony. Een koper ziet dat als een fout. Geen tekstpunt; laat N4 kijken.
 
 **Zou ik kopen?** Ja, na M1. De demo met mijn eigen model haalt de meeste twijfel weg. Zou ik kopen: 8. Vertrouwen: 9. Droom: 8.
+
+# Keuring `winkelset-site-g.patch` (V1, 22 dec 15:45 NL)
+Gelezen: de patch, en de zichtbare tekst rond `vroid-pose.jpg` op alle tien pagina's. Beelden van de gratis kit bekeken op de live site: D heeft donker haar en een schooluniform, G wit haar en een jurk.
+
+**Akkoord: nog niet. De zinnen van V5 kloppen, maar op vier andere pagina's komt G naast een tekst die over D gaat (P1 en P2), en op de twee avatarpagina's staat nergens zichtbaar welk beeld de gratis kit is (P3).**
+
+## Moet
+| # | Pagina | Wat er misgaat | Zin |
+|---|---|---|---|
+| P1 | `ko/avatar/`, `zh-hans/avatar/`, `zh-hant/avatar/` | De patch wijzigt alleen de alt. Direct onder het beeld van G blijft staan: AvatarSample_D, alle 9 gewrichten geplaatst. Dat is dan onwaar voor het grote beeld. | Erachter: KO `포즈를 잡은 이미지는 다른 무료 VRoid 샘플 아바타(CC0)입니다. 관절 9곳 중 8곳이 들어갔고 목은 건너뛰었습니다.` ZH-HANS `摆姿势的图片是另一个免费的 VRoid 示例角色（CC0）：9 个关节中放好 8 个，颈部被跳过。` ZH-HANT `擺姿勢的圖片是另一個免費的 VRoid 範例角色（CC0）：9 個關節中放好 8 個，頸部被略過。` (geen moedertaalcontrole) |
+| P2 | `/click-joints/` | Meteen onder G: "On the VRoid sample avatar Pro placed 9 of 9 joints". Lezer denkt dat dit over G gaat. | `On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3. On the posed one above it placed 8 and skipped the neck; results differ per model.` De alt: `a VRoid sample avatar`, niet `the`. |
+| P3 | `/avatar/` en `/avatar/vroid-figure/` | Zie hieronder. | Zie hieronder. |
+
+## Welk figuur krijg ik gratis?
+**Nu niet zonder twijfel.** De lezer ziet bij G wat het niet is, maar nergens zichtbaar wat het wel is. Op `/avatar/` heet D alleen "Sample D". Op `/avatar/vroid-figure/` staat de kit alleen in de alt van beeld 3, en die ziet niemand; zichtbaar is daar "Colours are illustrative".
+| Beeld | Zichtbaar bijschrift |
+|---|---|
+| D, `/avatar/` beeld 1 (Parts) en `/avatar/vroid-figure/` beeld 3 (Parts) | `Blender render · This is the figure in the free kit · 10 parts, 9 joints` |
+| G, op beide pagina's (Pose) | `Blender render · Not the free kit figure: another VRoid sample, 8 joints, colours painted on` |
+
+"Colours painted on" vervangt "Colours are illustrative", dat onder G op `/avatar/` anders verdwijnt. De alt van G op beide pagina's: `Blender render of another VRoid sample avatar, posed on its joints.` "The sample character" laat open welk.
+**Kan:** de link "Free sample kit" wordt `Free kit (the dark-haired sample)`. Dan is er geen twijfel meer, ook zonder te bladeren.
+
+## De drie zinnen van V5
+| Zin | Oordeel | Beter |
+|---|---|---|
+| `/avatar/`: "Another VRoid sample avatar (CC0), not the one in the free kit" | **ja, klopt** (mijn zin); met P3 duidelijker | zie P3 |
+| `/avatar/vroid-figure/`: "The VRoid sample avatar from the free kit, before and after..." | **ja** | Alleen alt, dus P3 blijft nodig |
+| Merch: "On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3, on another 8; on other characters..." | **ja, kan lopender** | `In Blender 5.3 Pro placed 9 of 9 joints on one VRoid sample avatar and 8 on another, where it skipped the neck. On other characters, or in Blender 4.2, more joints can be skipped, so check every joint before you print.` |
+
+## De rest van de patch
+- Deelbeeld, creators en de alt-teksten met drie figuren: **ja**, gelijk aan `1e`.
+- "ZIP, 0.0 MB" op creators is een plekhouder; `winkelset-site.py klaar` vult de echte grootte in. Alleen nakijken.
+- Merch en vroid, "8 of 9 joints placed, the neck skipped", Engels en Japans: **ja**, klopt met `vroid-g.log`.
+- Japanse vraag op merch (あるVRoidサンプルアバターで9か所すべて、別の1体では8か所): **ja**, zelfde inhoud; niet door een Japanse lezer bekeken.
+
+## Superhive, zin over de hond
+**Ja, neem de zin van V5:** `The dog in our main picture uses arm bone names for its front legs.` Op Superhive staat de hond alleen in het uitgelichte beeld, dus zo weet de lezer welke hond. Hij staat nu nog in de oude vorm in `superhive-product-page.html`, regel 13. Alleen daar gebruiken; op Gumroad en de landing staat de hond in het beeld erboven.

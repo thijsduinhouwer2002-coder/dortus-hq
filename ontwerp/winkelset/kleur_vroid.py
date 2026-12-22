@@ -68,10 +68,10 @@ def zoek_per_deel(bron, zoekers):
         return straal, dichtst
     alles = maak(~bron.laag); return {s: maak(~bron.laag & ~verborgen(bron, alles[0], ver)) if ver else alles for s, ver in ONDER.items()}
 
-def kieren(bron, tri, C, N, lok, zelf, dichtbij=4.0, breed=5.0):
+def kieren(bron, tri, C, N, lok, zelf, dichtbij=4.0, breed=6.5):
     """Openingen tussen haarlokken boven de wenkbrauwen: daar is de grijze binnenkap (HairBack) of het voorhoofd te zien. Die vlakken krijgen de verf van
-    de dichtstbijzijnde lok; de vorm en de schaduw in de kier blijven. Huid telt alleen als er links en rechts binnen `breed` mm haar staat, dus het
-    voorhoofd onder de pony blijft huid, en de wenkbrauw zelf ook. Geeft (nummers van de vlakken, driehoekje van de lok)."""
+    de dichtstbijzijnde lok; de vorm en de schaduw in de kier blijven. Huid telt alleen als er links en rechts binnen `breed` mm haar staat (de lokken
+    liggen ongeveer 2 mm boven de huid, dus op een paar hoogtes kijken); het voorhoofd en de wenkbrauw onder de pony blijven zo ongemoeid. Geeft (nummers van de vlakken, driehoekje van de lok)."""
     is_ = lambda *w: np.array([any(x in n for x in w) for n in bron.namen])[bron.M]
     lokken, brauw = np.where(is_("_HAIR_0"))[0], bron.V[is_("FaceBrow")].reshape(-1, 3); niks = np.zeros(0, int)
     if not len(lokken) or not len(brauw): return niks, niks
@@ -82,8 +82,11 @@ def kieren(bron, tri, C, N, lok, zelf, dichtbij=4.0, breed=5.0):
     if not len(k): return niks, niks
     n, _q, d = lok(C[k]); k, n = k[d < dichtbij], n[d < dichtbij]; ok = kap[tri[k]]; h = np.where(~ok)[0]
     if len(h):
-        zij = np.cross(N[k[h]], [0, 0, 1.0]); lang = np.linalg.norm(zij, axis=1); goed = lang > 0.2; zij /= np.maximum(lang, 1e-9)[:, None]
-        for kant in (1, -1): f, _t = zelf(C[k[h]] + N[k[h]] * 0.3, zij * kant, np.full(len(h), breed)); goed &= (f >= 0) & (tri[f] >= 0) & haar[tri[f]]
+        zij = np.cross(N[k[h]], [0, 0, 1.0]); lang = np.linalg.norm(zij, axis=1); zij /= np.maximum(lang, 1e-9)[:, None]; goed = np.zeros(len(h), bool); is_haar = (tri >= 0) & haar[np.maximum(tri, 0)]
+        buur = [[zelf(C[k[h]] + N[k[h]] * hoog, zij * kant, np.full(len(h), breed))[0] for kant in (1, -1)] for hoog in (0.8, 1.3, 1.8, 2.3)]
+        for _ in range(3):   # een wand die zelf net haarkleur kreeg, telt daarna ook als haar
+            for f in buur: goed |= (lang > 0.2) & np.all([(x >= 0) & is_haar[x] for x in f], 0)
+            is_haar[k[h[goed]]] = True
         ok[h] = goed
     return k[ok], lokken[n[ok]]
 
@@ -207,10 +210,7 @@ def kleur(bpy, delen, orig, log):
             P, vlak, C, N, mi = _lees_deel(o); mi = van[np.minimum(mi, len(van) - 1)]; oog = bij_oog(C) & (mi == 0)
         tri = buitenlaag(bron, *ZOEK[soort(o.name)], C, N, mi != 0); buiten = tri >= 0; kier = np.zeros(len(C), bool)
         if lok and soort(o.name) == "romp" and os.environ.get("KIER", "1") == "1":   # KIER=0: zonder deze stap, om voor en na te vergelijken
-            k, n = kieren(bron, tri, C, N, lok, _zelf(me, o)); brauw = np.zeros(len(k), bool)
-            for naam, ver, tn, zoek in lagen:   # waar de wenkbrauw echt op het vlak ligt, blijft hij staan
-                if naam == "FaceBrow" and len(k): b, q, d = zoek(C[k]); brauw = (d < ver) & (bron.kleur(tn[b], bron.uv(tn[b], q, 0.0))[:, 3] > 0.5)
-            tri[k[~brauw]] = n[~brauw]; kier[k[~brauw]] = True; oog &= ~kier; log(f"vroid {o.name}: {int(kier.sum())} vlakken in kieren tussen haarlokken in haarkleur")
+            k, n = kieren(bron, tri, C, N, lok, _zelf(me, o)); tri[k] = n; kier[k] = True; oog &= ~kier; log(f"vroid {o.name}: {int(kier.sum())} vlakken in kieren tussen haarlokken in haarkleur")
         tl = tri[vlak]; ok = tl >= 0; uv = np.zeros((len(P), 2)); uv[ok] = bron.uv(tl[ok], P[ok]); kh = np.where(kier[vlak])[0]
         if len(kh): uv[kh] = bron.uv(tl[kh], P[kh], 0.0)   # niet buiten het driehoekje van de lok lezen
         laag = me.uv_layers.get("vroid_uv") or me.uv_layers.new(name="vroid_uv"); laag.uv.foreach_set("vector", uv.astype(np.float32).ravel())
