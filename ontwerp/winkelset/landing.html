@@ -53,12 +53,13 @@ body{margin:0;background:#111924;color:#F7F4EE;overflow-wrap:break-word}
 .cj .cj-img{display:block;width:100%;height:auto;max-width:100%;border-radius:12px;background:#0E131B}
 .cj-fig figcaption{margin-top:10px;font-size:.875rem;line-height:1.5;color:#C9D1DC}
 .cj-hero{padding:28px 0 56px}
-.cj-hero .cj-fig{margin-bottom:28px}
+.cj-hero .cj-w{display:flex;flex-direction:column;gap:32px}.cj-hero .cj-fig{order:2}
 .cj-facts{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 0;border-top:1px solid #26313F;border-bottom:1px solid #26313F}
 .cj-facts dt{font-size:.875rem;color:#93A0B1}
 .cj-facts dd{font-weight:600;line-height:1.4}
 .cj-split{display:grid;gap:32px}
 .cj-split>*{min-width:0}
+.cj-split>:only-child,.cj-two>:only-child{grid-column:1/-1;max-width:900px}
 .cj-list>li+li{margin-top:20px}
 .cj-three{display:grid;gap:24px}
 .cj-two{display:grid;gap:24px}
@@ -71,7 +72,7 @@ body{margin:0;background:#111924;color:#F7F4EE;overflow-wrap:break-word}
 .cj-fit>div{padding:20px 0;border-top:1px solid #26313F}
 .cj-fit dt{font-weight:700;margin-bottom:4px}
 .cj-fit dd{color:#C9D1DC;max-width:40em}
-.cj-plans{display:grid;gap:16px;align-items:stretch}
+.cj-plans{display:grid;gap:16px;align-items:stretch;margin-top:32px}
 .cj-plan{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:14px;background:#1B232E}
 .cj-plan p{flex:1;color:#C9D1DC}
 .cj-main{outline:2px solid #F7F4EE}
@@ -95,7 +96,7 @@ body{margin:0;background:#111924;color:#F7F4EE;overflow-wrap:break-word}
 .cj{padding-bottom:0}.cj-bar{display:none}.cj .cj-top .cj-buy{display:inline-flex;min-height:44px;padding:8px 20px;font-size:1rem}.cj-top .cj-w{min-height:72px}
 .cj-w{padding:0 32px}.cj-sec{padding:104px 0}
 .cj h1{font-size:clamp(2.75rem,4.1vw,3.75rem)}.cj h2{font-size:3.25rem}
-.cj-hero{padding:56px 0 72px}.cj-hero .cj-w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}.cj-hero .cj-fig{order:2;margin:0}
+.cj-hero{padding:56px 0 72px}.cj-hero .cj-w{display:grid;flex-direction:row;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
 .cj-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}.cj-flip>:first-child{order:2}.cj-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .cj-fit>div{display:grid;grid-template-columns:220px 1fr;gap:32px}.cj-fit dt{margin:0}
 .cj-plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -119,7 +120,7 @@ body{margin:0;background:#111924;color:#F7F4EE;overflow-wrap:break-word}
 <section class="cj-hero"><div class="cj-w">
 <figure class="cj-fig ">
 <!-- BEELD 2: vervang alleen de src hieronder door de Gumroad-link (1280 x 720, GIF: de lus) -->
-<img class="cj-img" width="1280" height="720" alt="Animated 3D render: grey characters turn into colored parts, come apart and go back together in a new pose"
+<img class="cj-img" width="1280" height="720" alt="3D render: a robot figure in ten separate parts, with ball joints and hinges"
 src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%233a4450%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221276%22%20height%3D%22716%22%20fill%3D%22none%22%20stroke%3D%22%237d8896%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2218%2014%22/%3E%3Cg%20fill%3D%22%23f7f4ee%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22640%22%20y%3D%22350%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EBeeld%202%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22430%22%20font-size%3D%2250%22%3E1280%20x%20720%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22500%22%20font-size%3D%2240%22%3EGIF%3A%20de%20lus%3C/text%3E%3C/g%3E%3C/svg%3E">
 <figcaption>Blender renders. Colors are for show: STL files carry no color. Results vary by model.</figcaption>
 </figure>
@@ -149,10 +150,10 @@ src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20wi
 </ul>
 </div>
 <figure class="cj-fig ">
-<!-- BEELD 3: vervang alleen de src hieronder door de Gumroad-link (1920 x 1080, stil: D in een houding) -->
-<img class="cj-img" width="1920" height="1080" alt="3D render: a VRoid sample character with one arm up and one knee raised" loading="lazy"
-src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221920%22%20height%3D%221080%22%20viewBox%3D%220%200%201280%20720%22%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%233a4450%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221276%22%20height%3D%22716%22%20fill%3D%22none%22%20stroke%3D%22%237d8896%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2218%2014%22/%3E%3Cg%20fill%3D%22%23f7f4ee%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22640%22%20y%3D%22350%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EBeeld%203%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22430%22%20font-size%3D%2250%22%3E1920%20x%201080%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22500%22%20font-size%3D%2240%22%3Estil%3A%20D%20in%20een%20houding%3C/text%3E%3C/g%3E%3C/svg%3E">
-<figcaption>3D render. Colors and faces are painted on for these renders. STL files carry no color.</figcaption>
+<!-- BEELD 3: vervang alleen de src hieronder door de Gumroad-link (1920 x 1080, stil: een houding) -->
+<img class="cj-img" width="1920" height="1080" alt="3D render: our sample robot standing with one arm raised" loading="lazy"
+src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221920%22%20height%3D%221080%22%20viewBox%3D%220%200%201280%20720%22%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%233a4450%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221276%22%20height%3D%22716%22%20fill%3D%22none%22%20stroke%3D%22%237d8896%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2218%2014%22/%3E%3Cg%20fill%3D%22%23f7f4ee%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22640%22%20y%3D%22350%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EBeeld%203%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22430%22%20font-size%3D%2250%22%3E1920%20x%201080%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22500%22%20font-size%3D%2240%22%3Estil%3A%20een%20houding%3C/text%3E%3C/g%3E%3C/svg%3E">
+<figcaption>3D render. Colors are for show: STL files carry no color.</figcaption>
 </figure>
 </div></section>
 
@@ -181,9 +182,9 @@ src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20wi
 </figure>
 <figure class="cj-fig ">
 <!-- BEELD 5: vervang alleen de src hieronder door de Gumroad-link (1280 x 720, GIF: twee gewrichten) -->
-<img class="cj-img" width="1280" height="720" alt="Animated 3D render: a knee hinge bends to its stop and a shoulder ball joint tilts" loading="lazy"
+<img class="cj-img" width="1280" height="720" alt="3D render: the robot with labels at the shoulder ball joint and the knee hinge" loading="lazy"
 src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%233a4450%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221276%22%20height%3D%22716%22%20fill%3D%22none%22%20stroke%3D%22%237d8896%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2218%2014%22/%3E%3Cg%20fill%3D%22%23f7f4ee%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22640%22%20y%3D%22350%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EBeeld%205%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22430%22%20font-size%3D%2250%22%3E1280%20x%20720%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22500%22%20font-size%3D%2240%22%3EGIF%3A%20twee%20gewrichten%3C/text%3E%3C/g%3E%3C/svg%3E">
-<figcaption>3D render. Left a hinge, right a ball joint.</figcaption>
+<figcaption>3D render. A ball joint at the shoulder, a hinge at the knee.</figcaption>
 </figure>
 </div>
 <ul class="cj-three" style="margin-top:32px">
@@ -194,17 +195,12 @@ src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20wi
 <blockquote class="cj-quote" style="margin-top:40px"><p>"The Pro edition reads the rig, adds hinge stops and settles the clearance question with five small test joints."</p><p class="cj-small"><a href="https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/" target="_blank">Digital Production</a></p></blockquote>
 </div></section>
 
-<section class="cj-sec cj-low" id="cj-demo"><div class="cj-w cj-split cj-flip">
-<div class="cj-stack">
+<section class="cj-sec cj-low" id="cj-demo"><div class="cj-w cj-split">
 <h2>See your own character first.</h2>
+<div class="cj-stack">
 <p class="cj-lead">Email your rigged model (FBX, GLB, .blend or VRM) to <a href="mailto:thijs@dortus.com?subject=Pro%20demo" target="_blank">thijs@dortus.com</a>, subject "Pro demo". You get pictures with the joints Pro placed, and an honest note on what it skipped. Free.</p>
+<p><a class="cj-line" href="mailto:thijs@dortus.com?subject=Pro%20demo" target="_blank">Ask for a free demo</a></p>
 </div>
-<figure class="cj-fig ">
-<!-- BEELD T: vervang alleen de src hieronder door de Gumroad-link (1920 x 1080, stil: zes figuren) -->
-<img class="cj-img" width="1920" height="1080" alt="3D render: six sample figures with 9, 9, 9, 9, 8 and 4 joints" loading="lazy"
-src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221920%22%20height%3D%221080%22%20viewBox%3D%220%200%201280%20720%22%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%233a4450%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221276%22%20height%3D%22716%22%20fill%3D%22none%22%20stroke%3D%22%237d8896%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2218%2014%22/%3E%3Cg%20fill%3D%22%23f7f4ee%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22640%22%20y%3D%22350%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EBeeld%20T%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22430%22%20font-size%3D%2250%22%3E1920%20x%201080%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22500%22%20font-size%3D%2240%22%3Estil%3A%20zes%20figuren%3C/text%3E%3C/g%3E%3C/svg%3E">
-<figcaption>3D render. Different rigs, different joints. Results vary by model.</figcaption>
-</figure>
 </div></section>
 
 <section class="cj-sec"><div class="cj-w cj-split">
@@ -238,7 +234,7 @@ src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20wi
 
 <section class="cj-sec" id="cj-pricing"><div class="cj-w">
 <h2 class="cj-head">Pick yours.</h2>
-<div style="margin:32px 0">
+<div style="margin-top:32px">
 <figure class="cj-fig cj-mid">
 <!-- BEELD 8: vervang alleen de src hieronder door de Gumroad-link (1920 x 1080, stil: Free naast Pro) -->
 <img class="cj-img" width="1920" height="1080" alt="3D render: one robot with a single joint next to one with nine joints" loading="lazy"
@@ -248,7 +244,7 @@ src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20wi
 </div>
 <div class="cj-plans">
 <div class="cj-plan"><h3>Free</h3><p>Ball and pin joints, one at a time.</p><a class="cj-line" href="https://duinhouwer8.gumroad.com/l/click-joints-free?utm_source=gumroad-landing&amp;utm_medium=winkel-prijs">Get the free version</a></div>
-<div class="cj-plan cj-main"><h3>Personal</h3><div class="cj-price"><span class="cj-was" data-gumroad-field="original-price" data-gumroad-option="Personal"></span> <span class="cj-now" data-gumroad-field="price" data-gumroad-option="Personal">Price at checkout</span></div><p>Joints from your rig, hinges with stops and printer fit tests. For your own figures, not for sale. Want to sell prints? Choose Studio.</p><a class="cj-buy " href="#cj-pricing" data-gumroad-action="buy" data-gumroad-option="Personal">Get Personal</a></div>
+<div class="cj-plan cj-main"><h3>Personal</h3><div class="cj-price"><span class="cj-was" data-gumroad-field="original-price" data-gumroad-option="Personal"></span> <span class="cj-now" data-gumroad-field="price" data-gumroad-option="Personal">Price at checkout</span></div><p>Joints from your rig, hinges with stops and printer fit tests. For your own figures. Please do not sell the STLs, prints or figures you make with it. Want to sell? Choose Studio.</p><a class="cj-buy " href="#cj-pricing" data-gumroad-action="buy" data-gumroad-option="Personal">Get Personal</a></div>
 <div class="cj-plan"><h3>Studio</h3><div class="cj-price"><span class="cj-was" data-gumroad-field="original-price" data-gumroad-option="Studio (commercial licence, up to 5 people)"></span> <span class="cj-now" data-gumroad-field="price" data-gumroad-option="Studio (commercial licence, up to 5 people)">Price at checkout</span></div><p>The same download, plus a commercial licence: sell the figures, prints and STLs you make. Up to 5 people.</p><a class="cj-buy " href="#cj-pricing" data-gumroad-action="buy" data-gumroad-option="Studio (commercial licence, up to 5 people)">Get Studio</a></div>
 </div>
 <p class="cj-small" style="margin-top:20px">One payment. Every 1.x update is included: 18 since November 19.</p>
@@ -266,10 +262,10 @@ src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20wi
 
 <section class="cj-sec cj-end"><div class="cj-w cj-stack">
 <figure class="cj-fig cj-mid">
-<!-- BEELD 1: vervang alleen de src hieronder door de Gumroad-link (1920 x 1080, stil: robot, D en hond, open) -->
-<img class="cj-img" width="1920" height="1080" alt="3D render: three sample figures with their parts apart and the joints in gold" loading="lazy"
-src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221920%22%20height%3D%221080%22%20viewBox%3D%220%200%201280%20720%22%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%233a4450%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221276%22%20height%3D%22716%22%20fill%3D%22none%22%20stroke%3D%22%237d8896%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2218%2014%22/%3E%3Cg%20fill%3D%22%23f7f4ee%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22640%22%20y%3D%22350%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EBeeld%201%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22430%22%20font-size%3D%2250%22%3E1920%20x%201080%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22500%22%20font-size%3D%2240%22%3Estil%3A%20robot%2C%20D%20en%20hond%2C%20open%3C/text%3E%3C/g%3E%3C/svg%3E">
-<figcaption>3D render. Three sample figures.</figcaption>
+<!-- BEELD 1: vervang alleen de src hieronder door de Gumroad-link (1920 x 1080, stil: robot open) -->
+<img class="cj-img" width="1920" height="1080" alt="3D render: our sample robot with its parts apart, so you see the joints" loading="lazy"
+src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221920%22%20height%3D%221080%22%20viewBox%3D%220%200%201280%20720%22%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%233a4450%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221276%22%20height%3D%22716%22%20fill%3D%22none%22%20stroke%3D%22%237d8896%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2218%2014%22/%3E%3Cg%20fill%3D%22%23f7f4ee%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22640%22%20y%3D%22350%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EBeeld%201%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22430%22%20font-size%3D%2250%22%3E1920%20x%201080%3C/text%3E%3Ctext%20x%3D%22640%22%20y%3D%22500%22%20font-size%3D%2240%22%3Estil%3A%20robot%20open%3C/text%3E%3C/g%3E%3C/svg%3E">
+<figcaption>3D render of our sample robot.</figcaption>
 </figure>
 <h2 style="margin-top:40px">Clear a spot on your desk.</h2>
 <p><a class="cj-buy " href="#cj-pricing" data-gumroad-action="buy" data-gumroad-option="Personal">Get Click Joints Pro</a></p>

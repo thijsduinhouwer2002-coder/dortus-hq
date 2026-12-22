@@ -1,17 +1,16 @@
-"""Maakt van een kale render een winkelbeeld: logo, kop, labels en "3D render", in elk formaat op de vaste plek.
-Regels: organisatie/codex/team/rollen-2112/winkelset-stijlgids.md (deel 4 en 6). Alleen Pillow, numpy en fontTools.
+"""Maakt van kale renders de hele winkelreeks: logo, kop, labels en "3D render", in elk formaat op de vaste plek, stil en GIF.
+Regels: organisatie/codex/team/rollen-2112/winkelset-stijlgids.md (deel 4 en 6). Pillow, numpy, fontTools; ffmpeg voor GIF's.
 
-  python opmaak.py opmaak-voorbeeld.json                  alle beelden, alle formaten
-  python opmaak.py x.json --beeld 1 --formaat 1920x1080   alleen dat
-  python opmaak.py x.json --blad blad.jpg                 testblad erbij, met 390 en 120 breed
-  python opmaak.py x.json --laag                          alleen de doorzichtige laag (png), voor over een GIF of film
-  python opmaak.py x.json --proef                         kleine render toestaan (stand-in), nooit voor de winkel
+  python opmaak.py reeks.json --blad reeks-blad.jpg    ALLES: maakt wat er kan, slaat over wat er nog niet is, zegt wat er mist
+  python opmaak.py reeks.json --beeld 1,8              alleen die beelden (ook --formaat 1920x1080, --gif nee, --gif alleen)
+  python opmaak.py reeks.json --opdrachten             print de Blender-opdrachten voor atelier.py (B = pad naar blender)
+  python opmaak.py reeks.json --proef --renders MAP    met proefbeelden: kleine renders mogen, nooit voor de winkel
 
-Per formaat zoekt het script eerst <render>-<formaat>.png (apart gerenderd) en anders de gewone render. Kan die niet zonder
-het figuur af te snijden, of zou hij wazig worden, dan komt het beeld in <uit>/OPNIEUW/ en staat in het verslag wat er
-gerenderd moet worden. In de json: figuur = vak om het hele figuur in de render (links, boven, rechts, onder, 0 tot 1). Labels: punt en plek tellen
-binnen dat vak. Een render mag ook een <render>.json naast zich hebben met alleen {"figuur": [...]}, dat gaat voor.
-Uitgang 0 = alles bruikbaar, 1 = iets moet opnieuw, 2 = fout in de json."""
+Renders staan in één map: <naam>.png, of <naam>-<formaat>.png voor een eigen camera, met <naam>.json ernaast: {"figuur": [links,
+boven, rechts, onder], "gewrichten": {...}} in delen van het beeld (0 tot 1). Clips zijn een map <naam>/0001.png en verder, of
+<naam>.mp4. Een label wijst naar een gewricht ("right upper arm") of naar een punt binnen het vak van het figuur ([0.7, 0.26]).
+Snijdt een formaat het figuur af of wordt het wazig, dan gaat het naar <uit>/OPNIEUW/ met de reden erbij.
+Uitgang 0 = alles wat er is, is bruikbaar; 1 = iets moet opnieuw; 2 = fout in de json."""
 import argparse, io, json, os, re, subprocess, sys, tempfile, types
 from pathlib import Path
 import numpy as np
@@ -242,7 +241,9 @@ def zet_labels(laag, labels, punt_naar, fmt, vf, figuur_px, bezet):
     if klein: return ["labels weggelaten: onleesbaar in dit formaat"] if labels else []
     noot = []
     for lb in labels:
-        p = punt_naar(lb["punt"]); w = L.breedte(lb["tekst"], maat) + maat * 1.3; h = maat * 1.85
+        try: p = punt_naar(lb["punt"])
+        except KeyError as e: noot.append(f"label '{lb['tekst']}' past niet: gewricht {e} staat niet in het json-bestand van de render"); continue
+        w = L.breedte(lb["tekst"], maat) + maat * 1.3; h = maat * 1.85
         kant = lb.get("kant") or ("rechts" if p[0] >= (figuur_px[0] + figuur_px[2]) / 2 else "links"); rr = maat * .42
         keus = None
         if "plek" in lb:  # zelf gekozen midden van het label, ook vanaf het vak van het figuur (mag erbuiten)
@@ -266,28 +267,68 @@ def zet_labels(laag, labels, punt_naar, fmt, vf, figuur_px, bezet):
     return noot
 
 
-def maak(beeld, fmt, bron, figuur, proef, alleen_laag=False):
-    vf = F[fmt]; W, H = map(int, fmt.split("x")); taal = beeld.get("taal", "en"); noten = []
-    im = Image.open(bron).convert("RGB"); s, dx, dy, klacht = pas_uitsnede(fmt, im.size, figuur, vf)
-    if s > MAX_VERGROTEN and not proef: klacht.append(f"render te klein ({im.width}x{im.height}, zou {s:.2f} keer vergroot worden)")
-    naar = lambda p: (p[0] * im.width * s + dx, p[1] * im.height * s + dy)
-    # punten van labels tellen vanaf het vak van het figuur (0 tot 1), dus ze kloppen ook in een apart gerenderd formaat
-    in_figuur = lambda p: naar((figuur[0] + p[0] * (figuur[2] - figuur[0]), figuur[1] + p[1] * (figuur[3] - figuur[1])))
-    fp = (*naar(figuur[:2]), *naar(figuur[2:]))
-    laag = Laag(W, H); bezet = []
-    # logo
+def lees_vak(bron, anders=None):
+    """Het vak van het figuur (en de plek van de gewrichten) uit <render>.json, dat atelier er zelf naast zet via --opdrachten."""
+    p = Path(bron).with_suffix(".json")
+    if p.exists():
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d.get("figuur"): return d["figuur"], d.get("gewrichten", {})
+    return anders, {}
+
+
+def paneelzone(fmt, vol):
+    """Waar de panelen komen: over het hele beeld, rechts naast de kop, of boven de kop (vierkant en staand)."""
+    vf = F[fmt]; W, H = map(int, fmt.split("x"))
+    if vol: return 0, 0, W, H
+    return (0, 0, W, round(vf["zone"][3] + H * .012)) if fmt in STAAND else (round(vf["m"] + vf["breed"] + W * .012), 0, W, H)
+
+
+def verdeel(zone, n, fmt):
+    kol = n if n <= 3 else (3 if n > 4 or fmt not in STAAND else 2); rij = -(-n // kol); x0, y0, x1, y1 = zone; lijn = 2; uit = []
+    if n == 2 and fmt == "1080x1920": kol, rij = 1, 2
+    for i in range(n):
+        k, r = i % kol, i // kol; a, b = x0 + round((x1 - x0) * k / kol), x0 + round((x1 - x0) * (k + 1) / kol); c, e = y0 + round((y1 - y0) * r / rij), y0 + round((y1 - y0) * (r + 1) / rij)
+        uit.append((a + (lijn if k else 0), c + (lijn if r else 0), b, e))
+    return uit
+
+
+def in_paneel(im, vak, figuur, proef, uitlijnen=True):
+    """Snijdt een render op maat van een paneel. Met figuur: zo groot als past. Zonder: gewoon het midden."""
+    w, h = vak[2] - vak[0], vak[3] - vak[1]; vul = max(w / im.width, h / im.height); s, klacht = vul, []
+    if figuur and uitlijnen:
+        fw, fh = (figuur[2] - figuur[0]) * im.width, (figuur[3] - figuur[1]) * im.height; past = min(.94 * w / fw, .93 * h / fh)
+        if past < vul * .999: klacht.append("figuur past niet in het paneel, render met meer ruimte eromheen")
+        s = max(vul, past); cx, cy = (figuur[0] + figuur[2]) / 2 * im.width, (figuur[1] + figuur[3]) / 2 * im.height
+    else: cx, cy = im.width / 2, im.height / 2
+    if s > MAX_VERGROTEN and not proef: klacht.append(f"render te klein ({im.width}x{im.height}, {s:.2f} keer vergroot)")
+    x, y = min(max(0, cx - w / 2 / s), im.width - w / s), min(max(0, cy - h / 2 / s), im.height - h / s)
+    naar = lambda p: (vak[0] + (p[0] * im.width - x) * s, vak[1] + (p[1] * im.height - y) * s)
+    return im.resize((w, h), Image.LANCZOS, box=(x, y, x + w / s, y + h / s)), naar, klacht
+
+
+def kamer(map_, fmt):
+    """De lege kamer achter een kop naast panelen. Zonder render: effen verloop in kamerkleur."""
+    W, H = map(int, fmt.split("x"))
+    for p in (map_ / f"leeg-{fmt}.png", map_ / "leeg.png"):
+        if p.exists():
+            im = Image.open(p).convert("RGB"); s = max(W / im.width, H / im.height); return im.resize((W, H), Image.LANCZOS, box=(0, (im.height - H / s) / 2, W / s, (im.height + H / s) / 2))
+    t = np.linspace(0, 1, H)[:, None, None]; a = (1 - t) * np.array([16, 21, 29]) + t * np.array([23, 32, 44]); return Image.fromarray(np.broadcast_to(a, (H, W, 3)).astype(np.uint8))
+
+
+def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
+    """Alles wat bij elk beeldje hetzelfde blijft: schaduw achter de tekst, logo, renderlabel, kop, labels en pillen."""
+    vf = F[fmt]; W, H = map(int, fmt.split("x")); taal = beeld.get("taal", "en"); noten = []; laag = Laag(W, H); bezet = []
     lh = vf["logo"]; M = Letter(str(LETTERS / "bricolage-grotesque-latin-wght-normal.woff2"), 700, -0.012); hoog = lh * 1.14
     naam = beeld.get("merk", "Click Joints Pro")  # "" = alleen het teken, voor tegels waar de kop de naam al is
     laag.merk(vf["m"], vf["top"], hoog); w = laag.tekst(vf["m"] + hoog * 1.38, vf["top"] + hoog * .5 + lh * .35, naam, M, lh, WIT) if naam else 0
     bezet.append((vf["m"], vf["top"], vf["m"] + hoog * 1.38 + w, vf["top"] + hoog))
-    # 3D render
     R = Letter(INTER, 600, 0.0); regels = beeld.get("renderlabel", "3D render").split(" · "); lm = vf["label"]
     if len(regels) > 1 and fmt not in STAAND and W - vf["m"] - R.breedte(" · ".join(regels), lm) > fp[2] + lm: regels = [" · ".join(regels)]
     lw = max(R.breedte(r, lm) for r in regels); onder = vf["onder"]
+    if panelen and fmt not in STAAND: laag.vak(W - vf["m"] - lw - lm * .6, onder - lm * (1.35 * len(regels) - .1), lw + lm * 1.2, lm * (1.35 * len(regels) + .35), lm * .5, (*NACHT, 190))
     for i, r in enumerate(reversed(regels)): laag.tekst(W - vf["m"] - R.breedte(r, lm), onder - i * lm * 1.35, r, R, lm, STIL)
     bezet.append((W - vf["m"] - lw, onder - lm * 1.35 * len(regels), W - vf["m"], onder + lm * .3))
-    if fmt not in STAAND and W - vf["m"] - lw < fp[2] and onder - lm * 1.35 * len(regels) < fp[3]: noten.append("renderlabel raakt het vak van het figuur: zelf kijken")
-    # kop
+    if not panelen and fmt not in STAAND and W - vf["m"] - lw < fp[2] and onder - lm * 1.35 * len(regels) < fp[3]: noten.append("renderlabel raakt het vak van het figuur: zelf kijken")
     kop_top, kop = None, beeld.get("kop", "")
     if kop and vf["kop"]:
         L = kopletter(taal); breed = vf["breed"] - (lw + vf["m"] * .5 if fmt in STAAND else 0); groot, delen = round(vf["kop"] * (.86 if taal == "ja" else 1) * beeld.get("kopmaat", 1)), None
@@ -302,8 +343,10 @@ def maak(beeld, fmt, bron, figuur, proef, alleen_laag=False):
         rh = maat * (1.22 if taal == "ja" else 1.0); kop_top = onder - rh * (len(delen) - 1) - maat * .80
         goud = beeld.get("goud", ""); goud = [goud] if isinstance(goud, str) else goud
         for i, r in enumerate(delen):
-            basis, x = onder - rh * (len(delen) - 1 - i), vf["m"] - maat * .035; plek, _ = L.plekken(r, maat)
-            merk = [any(g and r[max(0, j - len(g) + 1):j + len(g)].find(g) >= 0 and any(r[q:q + len(g)] == g and q <= j < q + len(g) for q in range(len(r))) for g in goud) for j in range(len(r))]
+            basis, x = onder - rh * (len(delen) - 1 - i), vf["m"] - maat * .035; plek, _ = L.plekken(r, maat); merk = [False] * len(r)
+            for g in goud:
+                for q in range(len(r)):
+                    if g and r[q:q + len(g)] == g: merk[q:q + len(g)] = [True] * len(g)
             j = 0
             while j < len(r):  # stukken van dezelfde kleur
                 k = j
@@ -312,48 +355,166 @@ def maak(beeld, fmt, bron, figuur, proef, alleen_laag=False):
         kw = max(L.breedte(r, maat) for r in delen); kv = (vf["m"], kop_top, vf["m"] + kw, onder + maat * .2); bezet.append(kv)
         if kv[2] > fp[0] and kv[0] < fp[2] and kv[1] < fp[3] and kv[3] > fp[1]: noten.append("kop raakt het vak van het figuur: zelf kijken")
     schaduw = verloop(fmt, vf, kop_top)
-    noten += zet_labels(laag, beeld.get("labels", []), in_figuur, fmt, vf, fp, bezet)
-    if alleen_laag:
-        schaduw.alpha_composite(laag.b); return schaduw, [n for n in noten if "past niet" in n], noten, fp
+    pm = max(15, round(vf["label"] * 1.18))
+    for vak, pil in panelen:
+        if not pil: continue
+        w = R.breedte(pil, pm) + pm * 1.3; h = pm * 1.8; x, y = (vak[0] + vak[2] - w) / 2, vak[3] - h - pm * .7
+        if y + h > onder - lm * 1.5 and x + w > W - vf["m"] - lw - lm: y = onder - lm * 1.9 - h  # niet op "3D render"
+        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 224)); laag.tekst(x + pm * .65, y + h * .5 + pm * .36, pil, R, pm, WIT); bezet.append((x, y, x + w, y + h))
+    noten += zet_labels(laag, beeld.get("labels", []), naar_label, fmt, vf, fp, bezet)
+    schaduw.alpha_composite(laag.b); return schaduw, noten
+
+
+def label_punt(gewr, figuur, naar):
+    """Labels wijzen naar een gewricht uit het json-bestand van de render, of naar een punt in het vak van het figuur."""
+    def f(p):
+        if isinstance(p, str):
+            d, _, bij = p.partition("@"); g = gewr.get(d)
+            if not g: raise KeyError(d)
+            return naar(g.get(bij or "ouder") or g["kind"])
+        return naar((figuur[0] + p[0] * (figuur[2] - figuur[0]), figuur[1] + p[1] * (figuur[3] - figuur[1])))
+    return f
+
+
+def zoek_render(map_, naam, fmt):
+    for n in ([f"{naam}-{fmt}.png"] if fmt else []) + [f"{naam}.png"]:
+        if (map_ / n).exists(): return map_ / n
+    return None
+
+
+def maak(beeld, fmt, map_, proef):
+    """Eén stil beeld. Geeft (beeld of None, klachten, noten)."""
+    W, H = map(int, fmt.split("x")); vf = F[fmt]
+    if beeld.get("panelen"):
+        pn = beeld["panelen"]; bronnen = [zoek_render(map_, p["render"], None) for p in pn]; mist = [p["render"] + ".png" for p, b in zip(pn, bronnen) if not b]
+        if mist: return None, mist, []
+        uit, vakken, klacht = kamer(map_, fmt), verdeel(paneelzone(fmt, beeld.get("vol")), len(pn), fmt), []; wijs = {}
+        zone = paneelzone(fmt, beeld.get("vol")); uit.paste(NACHT, tuple(zone))
+        for p, b, v in zip(pn, bronnen, vakken):
+            fig, gewr = lees_vak(b, p.get("figuur")); stuk, naar, k = in_paneel(Image.open(b).convert("RGB"), v, fig, proef, not p.get("midden"))
+            uit.paste(stuk, v[:2]); klacht += [f"{p['render']}: {x}" for x in k]; wijs[p["render"]] = label_punt(gewr, fig or (0, 0, 1, 1), naar)
+        fp = (W, 0, W, 0) if fmt not in STAAND else (0, H, 0, H)  # panelen en kop overlappen nooit
+        kies = lambda q: wijs[q["paneel"]](q["punt"]) if isinstance(q, dict) else q
+        b2 = {**beeld, "labels": [{**l, "punt": {"paneel": l["paneel"], "punt": l["punt"]}, **({"plek": {"paneel": l["paneel"], "punt": l["plek"]}} if "plek" in l else {})} for l in beeld.get("labels", [])]}
+        laag, noten = opmaaklaag(b2, fmt, fp, kies, [(v, p.get("pil", "")) for p, v in zip(pn, vakken)])
+    else:
+        bron = zoek_render(map_, beeld["render"], fmt)
+        if not bron: return None, [f"{beeld['render']}-{fmt}.png of {beeld['render']}.png"], []
+        im = Image.open(bron).convert("RGB"); figuur, gewr = lees_vak(bron, beeld.get("figuur"))
+        if not figuur: return None, [f"{bron.stem}.json (vak van het figuur)"], []
+        s, dx, dy, klacht = pas_uitsnede(fmt, im.size, figuur, vf)
+        if s > MAX_VERGROTEN and not proef: klacht.append(f"render te klein ({im.width}x{im.height}, zou {s:.2f} keer vergroot worden)")
+        if klacht: klacht.append("render " + advies(fmt, figuur, im.size, beeld["render"]))
+        naar = lambda p: (p[0] * im.width * s + dx, p[1] * im.height * s + dy)
+        # uitsnede in één stap, dus maar één keer verkleinen
+        uit = im.resize((W, H), Image.LANCZOS, box=(max(0, -dx / s), max(0, -dy / s), min(im.width, (W - dx) / s), min(im.height, (H - dy) / s)))
+        laag, noten = opmaaklaag(beeld, fmt, (*naar(figuur[:2]), *naar(figuur[2:])), label_punt(gewr, figuur, naar))
     klacht += [n for n in noten if "past niet" in n]  # een ontbrekend label is geen "goed"
-    # uitsnede in één stap, dus maar één keer verkleinen
-    uit = im.resize((W, H), Image.LANCZOS, box=(max(0, -dx / s), max(0, -dy / s), min(im.width, (W - dx) / s), min(im.height, (H - dy) / s))).convert("RGBA")
-    uit.alpha_composite(schaduw); uit.alpha_composite(laag.b); return uit.convert("RGB"), klacht, noten, fp
+    uit = uit.convert("RGBA"); uit.alpha_composite(laag); return uit.convert("RGB"), klacht, noten
 
 
-def advies(fmt, figuur, maat):
+def beeldjes(map_, naam, werk):
+    """Losse beeldjes van een clip: een map <naam>/0001.png en verder, een reeks lus/robot-00.png uit atelier (LUS=robot), of een opname <naam>.mp4."""
+    d = map_ / naam
+    if naam.startswith("lus-"):
+        for m in (map_ / "lus", map_.parent / "lus"):
+            r = [q for q in sorted(m.glob(naam[4:] + "-*.png")) if re.fullmatch(re.escape(naam[4:]) + r"-\d+", q.stem)]
+            if len(r) >= 28: return r
+    if d.is_dir():
+        r = sorted(d.glob("*.png"))
+        if r: return r
+    for e in (".mp4", ".mov", ".mkv"):
+        if (map_ / (naam + e)).exists():
+            doel = Path(werk) / naam; doel.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-y", "-i", str(map_ / (naam + e)), "-vf", "fps=20", str(doel / "%04d.png")], check=True); return sorted(doel.glob("*.png"))
+    return []
+
+
+def maak_gif(beeld, fmt, map_, uit, mb):
+    """Legt de vaste opmaaklaag over alle beeldjes en zoekt de mooiste instelling die onder de grens blijft."""
+    W, H = map(int, fmt.split("x")); g = beeld["gif"]
+    with tempfile.TemporaryDirectory() as werk:
+        if "drietallen" in g:
+            rijen, mist = [], []
+            for t in g["drietallen"]:
+                r = [beeldjes(map_, n, werk) for n in t]
+                if all(r): rijen.append(r)
+                else: mist += [n + "/" for n, x in zip(t, r) if not x]
+            if len(rijen) < g.get("minstens", 2): return None, mist, []
+            noten = [f"{len(rijen)} van {len(g['drietallen'])} drietallen (mist {', '.join(mist)})"] if mist else []
+            lijst = [[x[i] for x in r] for r in rijen for i in range(min(map(len, r)))]; vakken = verdeel((0, 0, W, H), 3, fmt); pil = [(v, "") for v in vakken]; basis = Image.new("RGB", (W, H), NACHT)
+        else:
+            namen = g["panelen"] if "panelen" in g else [g["render"]]; r = [beeldjes(map_, n, werk) for n in namen]; mist = [n + "/" for n, x in zip(namen, r) if not x]
+            if mist: return None, mist, []
+            lijst = [list(x) for x in zip(*r)]; noten = []
+            if "panelen" in g: vakken = verdeel(paneelzone(fmt, False), len(namen), fmt); pil = [(v, p) for v, p in zip(vakken, g.get("pillen", [""] * len(namen)))]; basis = kamer(map_, fmt)
+            else: vakken, pil, basis = [(0, 0, W, H)], [], None
+        eerste = lijst[0][0]; fig, gewr = lees_vak(eerste, g.get("figuur") or (.56, .03, .9, .97))
+        laag, n2 = opmaaklaag({**beeld, "labels": []}, fmt, (W, 0, W, 0) if pil else (fig[0] * W, fig[1] * H, fig[2] * W, fig[3] * H), None, pil); noten += n2
+        klaar = Path(werk) / "ruw.mkv"
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "2", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", fmt, "-r", str(g.get("fps", 20)), "-i", "-", "-c:v", "ffv1", str(klaar)], stdin=subprocess.PIPE)
+        for rij in lijst:
+            im = basis.copy() if basis else Image.new("RGB", (W, H))
+            for p, v in zip(rij, vakken): im.paste(in_paneel(Image.open(p).convert("RGB"), v, None, True)[0], v[:2])
+            im = im.convert("RGBA"); im.alpha_composite(laag); ff.stdin.write(im.convert("RGB").tobytes())
+        ff.stdin.close()
+        if ff.wait(): return None, ["ffmpeg gaf een fout"], noten
+        duur = len(lijst) / g.get("fps", 20); doel = uit / f"{beeld['naam']}-{fmt}.gif"
+        for breed, fps, kl, dith in ((W, 20, 224, "bayer:bayer_scale=4"), (W, 20, 144, "bayer:bayer_scale=5"), (W, 20, 96, "none"), (W, 12.5, 128, "bayer:bayer_scale=5"), (W, 12.5, 80, "none"), (W, 10, 64, "none"), (round(W * .8 / 2) * 2, 12.5, 96, "none"), (round(W * .66 / 2) * 2, 10, 64, "none")):
+            flt = f"fps={fps},scale={breed}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors={kl}:stats_mode=diff[p];[b][p]paletteuse=dither={dith}:diff_mode=rectangle"
+            subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-y", "-i", str(klaar), "-lavfi", flt, "-loop", "0", str(doel)], check=True); maat = doel.stat().st_size / 1e6
+            if maat <= mb: noten.append(f"{maat:.1f} MB, {duur:.1f} s, {breed} breed, {fps} per seconde, {kl} kleuren"); break
+        else: return doel, [f"{maat:.1f} MB, boven de grens van {mb}"], noten
+        return doel, [], noten
+
+
+def advies(fmt, figuur, maat, naam="<render>"):
     vf = F[fmt]; W, H = map(int, fmt.split("x")); zx0, zy0, zx1, zy1 = vf["zone"]; w, h = maat
     fw, fh = (figuur[2] - figuur[0]) * w, (figuur[3] - figuur[1]) * h; k = min((zx1 - zx0) / fw, (zy1 - zy0) / fh)
     deel = k * fh / H; nu = figuur[3] - figuur[1]
-    return f"RX={W} RY={H}, midden-x {vf['cx'] / W:.2f}, figuur hooguit {deel * 100:.0f}% hoog (camera-afstand keer {nu / deel:.2f}), bewaar als <render>-{fmt}.png"
+    return f"{naam}-{fmt}.png: midden-x {vf['cx'] / W:.2f}, figuur hooguit {deel * 100:.0f}% hoog (camera-afstand keer {nu / deel:.2f})"
 
 
 def controle(b):
-    fout = []; n = len(woorden(b.get("kop", ""))) + sum(len(woorden(x["tekst"])) for x in b.get("labels", []) if x["tekst"] not in ("Free", "Pro"))
+    fout = []; vrij = lambda t: t in ("Free", "Pro", "Before", "After") or t.isdigit()
+    los = [x["tekst"] for x in b.get("labels", [])] + [p.get("pil", "") for p in b.get("panelen", [])]
+    n = len(woorden(b.get("kop", ""))) + sum(len(woorden(t)) for t in los if not vrij(t))
     if b.get("taal", "en") != "ja" and n > MAX_WOORDEN: fout.append(f"{n} woorden in beeld, hooguit {MAX_WOORDEN}")
-    alles = " ".join([b.get("kop", "")] + [x["tekst"] for x in b.get("labels", [])])
-    if re.search(VERBODEN, alles, re.I): fout.append(f"mag niet beloofd worden: {re.search(VERBODEN, alles, re.I).group(0)!r}")
-    if not b.get("renderlabel", "3D render").startswith("3D render"): fout.append("renderlabel moet met '3D render' beginnen")
+    alles = " ".join([b.get("kop", "")] + los); v = re.search(VERBODEN, alles, re.I)
+    if v: fout.append(f"mag niet beloofd worden: {v.group(0)!r}")
+    if not re.match("3D render|Blender recording", b.get("renderlabel", "3D render")): fout.append("renderlabel moet met '3D render' of 'Blender recording' beginnen")
     if len(b.get("labels", [])) > (3 if b.get("kop") else 4): fout.append("hooguit drie labels, of vier zonder kop")
     for g in ([b["goud"]] if isinstance(b.get("goud"), str) and b["goud"] else b.get("goud") or []):
         if g not in b.get("kop", ""): fout.append(f"gouden woord {g!r} staat niet in de kop")
-    for f in b.get("formaten", []):
+    for f in b.get("formaten", []) + [x["formaat"] for x in b.get("gif", {}).get("uit", [])]:
         if f not in F: fout.append(f"onbekend formaat {f}")
+    if not (b.get("render") or b.get("panelen") or b.get("gif")): fout.append("geen render, panelen of gif")
     return fout
 
 
-def blad(beelden, pad, kb=295, kopregel=""):
-    """Alles op één vel, plus 390 en 120 breed op ware grootte."""
-    rij, x, y, hoog, W = [], 20, 50 if kopregel else 20, 0, 1800; T = ImageFont.load_default(15)
+def talen(b):
+    """Eén beeld kan andere talen meenemen: "talen": {"ja": {"kop": ..., "formaten": [...]}}."""
+    yield b
+    for t, x in b.get("talen", {}).items(): yield {**{k: v for k, v in b.items() if k not in ("talen", "gif", "goud", "kopmaat")}, "taal": t, **x}
+
+
+def blad(beelden, pad, kb=295, kopregel="", klein=True):
+    """Alles op één vel, plus 390 en 120 breed op ware grootte. Wat er nog niet is, wordt een leeg vak met de naam erin."""
+    rij, x, y, hoog, W = [], 20, 50 if kopregel else 20, 0, 1800; T = ImageFont.load_default(15); mk = lambda im, b, h: im.resize((max(1, b), max(1, h)), Image.LANCZOS)
     def zet(im, naam):
         nonlocal x, y, hoog
         if x + im.width > W - 20: x, y, hoog = 20, y + hoog + 34, 0
         rij.append((im, x, y, naam)); x += im.width + 16; hoog = max(hoog, im.height)
-    for naam, im in beelden: zet(im.resize((round(im.width * 330 / im.height), 330), Image.LANCZOS), naam)
-    x, y, hoog = 20, y + hoog + 40, 0
-    for naam, im in beelden[:4]: zet(im.resize((390, round(im.height * 390 / im.width)), Image.LANCZOS), "390: " + naam)
-    x, y, hoog = 20, y + hoog + 40, 0
-    for naam, im in beelden: zet(im.resize((120, round(im.height * 120 / im.width)), Image.LANCZOS), "120")
+    vol = [(n, i) for n, i in beelden if i is not None]
+    for naam, im in beelden:
+        if im is None:
+            leeg = Image.new("RGB", (587, 330), (206, 208, 213)); ImageDraw.Draw(leeg).text((293, 165), "nog geen render", fill=(120, 122, 130), font=ImageFont.load_default(24), anchor="mm"); zet(leeg, naam)
+        else: zet(mk(im, round(im.width * 330 / im.height), 330), naam)
+    if klein and vol:
+        x, y, hoog = 20, y + hoog + 40, 0
+        for naam, im in vol[:4]: zet(mk(im, 390, round(im.height * 390 / im.width)), "390: " + naam)
+        x, y, hoog = 20, y + hoog + 40, 0
+        for naam, im in vol: zet(mk(im, 120, round(im.height * 120 / im.width)), "120")
     vel = Image.new("RGB", (W, y + hoog + 34), (232, 232, 234)); d = ImageDraw.Draw(vel); d.text((20, 16), kopregel, fill=(190, 20, 30), font=ImageFont.load_default(20))
     for im, a, b, naam in rij: vel.paste(im, (a, b)); d.text((a, b + im.height + 4), naam, fill=(40, 40, 46), font=T)
     for q in range(90, 30, -4):
@@ -362,30 +523,53 @@ def blad(beelden, pad, kb=295, kopregel=""):
     Path(pad).write_bytes(buf.getvalue()); print(f"blad {pad} {buf.tell() // 1000} kB")
 
 
+def opdrachten(d, json_pad, alleen=None):
+    """Print per render de Blender-opdracht voor atelier.py, uit "opnames" en "cameras" in de json. Draait zelf niets."""
+    renders = (Path(json_pad).resolve().parent / d["renders"]).resolve().as_posix()
+    for naam, o in d["opnames"].items():
+        if alleen and naam not in alleen: continue
+        if o.get("hand"): print(f"# {naam}: met de hand. {o['hand']}\n"); continue
+        for maat in o["maten"]:
+            RX, RY = maat.split("x"); los = naam if maat == o["maten"][0] else f"{naam}-{maat}"; extra = "".join(f" {k}='{v}'" for k, v in o.get("omgeving", {}).items())
+            print(f"# {los}: {o['wat']}\nREEKS='{naam}' REEKS_JSON='{Path(json_pad).resolve().as_posix()}' RX={RX} RY={RY}{extra} EXTRA_SHOTS=\"exec(open(r'{(HIER / 'reeks_shots.py').as_posix()}',encoding='utf-8').read())\" "
+                  f"\"$B\" -b '{d['figuren_map']}/{o['figuur']}.blend' --factory-startup --python '{(HIER / 'atelier.py').as_posix()}' -- '{renders}' 100\n")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    p = argparse.ArgumentParser(); p.add_argument("json"); p.add_argument("--beeld"); p.add_argument("--formaat"); p.add_argument("--uit"); p.add_argument("--blad")
-    p.add_argument("--laag", action="store_true"); p.add_argument("--proef", action="store_true"); a = p.parse_args()
-    basis = Path(a.json).resolve().parent; d = json.loads(Path(a.json).read_text(encoding="utf-8")); uit = Path(a.uit) if a.uit else (basis / d.get("uit", "opgemaakt"))
-    alle, opnieuw = [], 0; reeks = [{**d.get("standaard", {}), **b} for b in d["beelden"] if not a.beeld or str(b["naam"]) == a.beeld]
+    p = argparse.ArgumentParser(); p.add_argument("json"); p.add_argument("--beeld"); p.add_argument("--formaat"); p.add_argument("--renders"); p.add_argument("--uit"); p.add_argument("--blad")
+    p.add_argument("--gif", choices=("ja", "nee", "alleen"), default="ja"); p.add_argument("--opdrachten", action="store_true"); p.add_argument("--proef", action="store_true"); a = p.parse_args()
+    basis = Path(a.json).resolve().parent; d = json.loads(Path(a.json).read_text(encoding="utf-8"))
+    if a.opdrachten: return opdrachten(d, a.json, a.beeld.split(",") if a.beeld else None)
+    map_ = Path(a.renders) if a.renders else (basis / d.get("renders", ".")).resolve(); uit = Path(a.uit) if a.uit else (basis / d.get("uit", "opgemaakt")).resolve()
+    reeks = [{**d.get("standaard", {}), **b} for b in d["beelden"] if not a.beeld or str(b["naam"]) in a.beeld.split(",")]
     if not reeks: raise SystemExit("FOUT: geen beeld met die naam")
-    for b in reeks:
-        fout = controle(b)
-        if fout: print(f"FOUT {b['naam']}: " + "; ".join(fout)); sys.exit(2)
-    for b in reeks:
-        for fmt in ([a.formaat] if a.formaat else b.get("formaten") or list(F)[:7]):
-            gewoon = (basis / b["render"]).resolve(); eigen = gewoon.with_name(f"{gewoon.stem}-{fmt}.png"); bron = eigen if eigen.exists() else gewoon
-            naast = bron.with_suffix(".json"); figuur = json.loads(naast.read_text(encoding="utf-8")).get("figuur") if naast.exists() else b.get("figuur")
-            if not figuur: print(f"FOUT {b['naam']}: geen 'figuur' (vak van het figuur, 0 tot 1: links, boven, rechts, onder)"); sys.exit(2)
-            im, klacht, noten, fp = maak(b, fmt, bron, figuur, a.proef, a.laag)
-            map_ = uit / "OPNIEUW" if klacht else uit; map_.mkdir(parents=True, exist_ok=True); naam = f"{b['naam']}-{b.get('taal', 'en')}-{fmt}"
-            ander = (uit if klacht else uit / "OPNIEUW") / (naam + ".jpg"); ander.unlink(missing_ok=True)  # eigen oude uitslag niet laten rondslingeren
-            if a.laag: im.save(map_ / (naam + "-laag.png"), optimize=True)
-            else: im.save(map_ / (naam + ".jpg"), quality=93, subsampling=0, optimize=True)
-            print(f"{'OPNIEUW' if klacht else 'goed   '} {naam}" + (f"  {', '.join(klacht)}" if klacht else "") + (f". Render: {advies(fmt, figuur, Image.open(bron).size)}" if any("figuur" in k or "render" in k for k in klacht) else ". Pas plek of formaat aan" if klacht else "") + ("".join(f"\n         {n}" for n in noten)))
-            opnieuw += bool(klacht); alle.append((naam + (" OPNIEUW" if klacht else ""), im.convert("RGB")))
-    if a.blad: blad(alle, a.blad, kopregel="PROEF van de opmaak, niet plaatsen. Vierkant en staand hebben nog een geknutselde achtergrond." if a.proef else "")
-    print(f"{len(alle)} beelden, {opnieuw} opnieuw renderen"); sys.exit(1 if opnieuw else 0)
+    fouten = [f"FOUT {b['naam']} ({t.get('taal', 'en')}): " + "; ".join(f) for b in reeks for t in talen(b) if (f := controle(t))]
+    if fouten: print("\n".join(fouten)); sys.exit(2)
+    uit.mkdir(parents=True, exist_ok=True); tel = {"goed": 0, "OPNIEUW": 0, "nog niet": 0}; op_blad, mist = [], {}
+    def meld(naam, stand, regels, noten): print(f"{stand:8} {naam}" + "".join(f"\n           {r}" for r in regels + noten)); tel[stand] += 1
+    for b0 in reeks:
+        voor_blad = None
+        for b in talen(b0):
+            for fmt in ([a.formaat] if a.formaat else b.get("formaten", [])) if a.gif != "alleen" else []:
+                if not (b.get("render") or b.get("panelen")): continue
+                naam = f"{b['naam']}-{b.get('taal', 'en')}-{fmt}"; im, klacht, noten = maak(b, fmt, map_, a.proef)
+                for q in (uit / f"{naam}.jpg", uit / "OPNIEUW" / f"{naam}.jpg"): q.unlink(missing_ok=True)  # alleen onze eigen vorige uitslag van precies dit beeld
+                if im is None: tel["nog niet"] += 1; [mist.setdefault(k, set()).add(b["naam"]) for k in klacht]; continue
+                doel = uit / "OPNIEUW" if klacht else uit; doel.mkdir(exist_ok=True); im.save(doel / f"{naam}.jpg", quality=93, subsampling=0, optimize=True)
+                meld(naam, "OPNIEUW" if klacht else "goed", klacht, [n for n in noten if n not in klacht])
+                if voor_blad is None: voor_blad = (f"{b['naam']}" + (" OPNIEUW" if klacht else ""), im)
+        for g in b0.get("gif", {}).get("uit", []) if a.gif != "nee" else []:
+            if a.formaat and g["formaat"] != a.formaat: continue
+            doel, klacht, noten = maak_gif(b0, g["formaat"], map_, uit, g["mb"])
+            if doel is None: tel["nog niet"] += 1; [mist.setdefault(k, set()).add(f"{b0['naam']} (gif)") for k in klacht]; continue
+            meld(doel.name, "OPNIEUW" if klacht else "goed", klacht, noten)
+            if voor_blad is None:
+                gi = Image.open(doel); gi.seek(min(gi.n_frames - 1, b0["gif"].get("toon", gi.n_frames // 2))); voor_blad = (f"{b0['naam']} (gif)", gi.convert("RGB"))
+        op_blad.append(voor_blad or (b0["naam"], None))
+    if mist: print("\nNOG TE RENDEREN:" + "".join(f"\n  {k}  voor {', '.join(sorted(v))}" for k, v in sorted(mist.items())))
+    if a.blad: blad(op_blad, a.blad, kb=480, kopregel="PROEF van de opmaak, niet plaatsen." if a.proef else "", klein=False)
+    print(f"\n{tel['goed']} goed, {tel['OPNIEUW']} opnieuw, {tel['nog niet']} nog niet. Map: {uit}"); sys.exit(1 if tel["OPNIEUW"] else 0)
 
 
 if __name__ == "__main__":
