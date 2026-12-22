@@ -1,4 +1,4 @@
-# VRoid op 17 cm met Click Joints Pro 1.2.30
+# VRoid op 17, 25 en 30 cm met Click Joints Pro 1.2.30
 
 22 december 2026 · Codex · interne rekenproef voor de koperronde. Alleen gebruiken als de maker erom vraagt. Geen productwijziging, fysieke print of test van het model van de maker.
 
@@ -82,3 +82,53 @@ Letterlijke Blender-meldingen uit de achtergrondrun
 > Info: Watertight copy Body_gesloten made (384198 faces). Voxel raised to 0.51 mm so this large model fits in memory
 
 > Info: 9 joints. 27 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.76 mm thickness and stay in the figure.
+
+## Controle van de richtlijn rond 25 cm
+
+22 december · GEZIEN · In beide berekeningen plaatste Pro alle negen gewrichten en leverde het tien gesloten delen op. De eerste proef gebruikt 250 mm Body volgens de kit. De tweede benadert 250 mm inclusief haar. Hetzelfde bronbestand, dezelfde Blender-versie, dezelfde code en 0,20 mm speling als hierboven. Omdat bij geen van beide metingen een gewricht uitviel is er geen proef op 27 cm gedaan.
+
+**Besluit** · Behoud ongeveer 25 cm als startadvies voor een proef. Bij 17 cm vielen vijf gewrichten uit op dit model. Deze metingen geven geen ondergrens voor andere avatars en geen bewijs van fysieke passing. Voor hetzelfde personage verschillen de twee rechterschouders al 5° in berekend bereik. Vermeld in de FAQ dat de hoeken bij het specifieke voorbeeld op 30 cm horen. Een bestelling op 9 inch is 22,86 cm en valt buiten de twee geteste maten rond 25 cm.
+
+### Body 250 mm · gesloten model 252.78 mm
+
+GEZIEN · 9 van 9 gewrichten, 10 delen, 0 open meshes.
+
+| Gewricht | Soort | Bereik | Kogel Ø mm | Komwand mm | Steel Ø mm |
+|---|---|---|---:|---:|---:|
+| Left elbow | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right elbow | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Left knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Neck | Ball | ±20° | 6.50 | 1.54 | 4.27 |
+| Left shoulder | Ball | ±25° | 8.50 | 1.62 | 6.17 |
+| Right shoulder | Ball | ±25° | 9.00 | 1.59 | 6.56 |
+| Left hip | Hinge | 0–60° | n.v.t. | n.v.t. | n.v.t. |
+| Right hip | Hinge | 0–60° | n.v.t. | n.v.t. | n.v.t. |
+
+Letterlijke Blender-meldingen uit de achtergrondrun
+
+> Info: Watertight copy Body_gesloten made (266392 faces)
+
+> Info: 9 joints. 21 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure.
+
+### Body 247.2 mm · gesloten model 249.95 mm
+
+GEZIEN · 9 van 9 gewrichten, 10 delen, 0 open meshes.
+
+| Gewricht | Soort | Bereik | Kogel Ø mm | Komwand mm | Steel Ø mm |
+|---|---|---|---:|---:|---:|
+| Left elbow | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right elbow | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Left knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Neck | Ball | ±20° | 6.50 | 1.50 | 4.63 |
+| Left shoulder | Ball | ±25° | 8.50 | 1.54 | 6.17 |
+| Right shoulder | Ball | ±20° | 8.50 | 1.79 | 6.70 |
+| Left hip | Hinge | 0–60° | n.v.t. | n.v.t. | n.v.t. |
+| Right hip | Hinge | 0–60° | n.v.t. | n.v.t. | n.v.t. |
+
+Letterlijke Blender-meldingen uit de achtergrondrun
+
+> Info: Watertight copy Body_gesloten made (260262 faces)
+
+> Info: 9 joints. 22 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure.
