@@ -423,3 +423,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 22:00 NL UUR-2159 klaar. Nachttaak: referentie-Short analyseren en een script, daarna proef aan Thijs. Eigenaar Claude.
 - 22:03 NL Referentie-Short geanalyseerd (echt afgespeeld en gemeten) en script proef A klaar: commercie/filmpjes/referentie-short-gebruiker.md. Volgende stap: ruwe opname.
 - 22:06 NL Agentronde 22:00: V4 bouwt opname- en montagescripts voor proef A, V1 zoekt andere ledenkortingen. V2, V5, N1 tot N4 rusten (geen zinnige open vraag), V3 en N5 gestopt. Codex: UUR-2159 van 22:00 telt als check-in.
+- 22:26 NL V1 klaar (v1-ledenkorting-2212.md): geen andere school of club die makers zelf uitnodigt, behalve een matige (The AOI). CG Cookie blijft de enige. V1 rust.
