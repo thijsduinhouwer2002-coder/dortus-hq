@@ -1,0 +1,10 @@
+{
+ "uit": "../../../dortus-uitgaven/winkelset-2212/opgemaakt",
+ "beelden": [
+  {"naam": "1", "taal": "en", "render": "../../../dortus-uitgaven/winkelset-2212/stijl4/open.png", "kop": "Your character, made to pose.", "goud": "pose", "formaten": ["1920x1080", "1920x800", "2400x1200", "1200x1200", "1200x630", "630x500", "1080x1920"], "figuur": [0.543, 0.018, 0.858, 0.969]},
+  {"naam": "5", "taal": "en", "render": "../../../dortus-uitgaven/winkelset-2212/stijl4/open.png", "kop": "Joints built in.", "goud": "Joints", "labels": [{"tekst": "Ball joint", "punt": [0.698, 0.261], "plek": [1.2, 0.1]}, {"tekst": "Hinge", "punt": [0.356, 0.764], "plek": [0.04, 0.85]}], "formaten": ["1920x1080", "1200x1200"], "figuur": [0.543, 0.018, 0.858, 0.969]},
+  {"naam": "3", "taal": "en", "render": "../../../dortus-uitgaven/winkelset-2212/stijl4/held.png", "kop": "A new pose every day.", "goud": "pose", "formaten": ["1920x1080"], "figuur": [0.543, 0.033, 0.861, 0.942]},
+  {"naam": "1", "taal": "ja", "render": "../../../dortus-uitgaven/winkelset-2212/stijl4/open.png", "kop": "うちの子を、\n動くフィギュアに。", "goud": "動く", "renderlabel": "3D render · paint not included", "formaten": ["1200x1200", "1200x630"], "figuur": [0.543, 0.018, 0.858, 0.969]},
+  {"naam": "tegel", "taal": "en", "render": "../../../dortus-uitgaven/winkelset-2212/stijl4/open.png", "kop": "Click Joints\nPro", "goud": "Pro", "merk": "", "kopmaat": 1.3, "formaten": ["1200x1200"], "figuur": [0.543, 0.018, 0.858, 0.969]}
+ ]
+}

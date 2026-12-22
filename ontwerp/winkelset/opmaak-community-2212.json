@@ -1,0 +1,6 @@
+{
+ "uit": "../../../dortus-uitgaven/winkelset-2212/community",
+ "beelden": [
+  {"naam": "community-gewrichten", "taal": "en", "render": "../../../dortus-uitgaven/winkelset-2212/stijl4/open.png", "figuur": [0.543, 0.018, 0.858, 0.969], "kop": "", "labels": [{"tekst": "Neck", "punt": [0.502, 0.188], "plek": [-0.168, 0.145]}, {"tekst": "Shoulder", "punt": [0.7, 0.261], "plek": [1.099, 0.1]}, {"tekst": "Elbow", "punt": [0.087, 0.438], "plek": [-0.151, 0.402]}, {"tekst": "Knee", "punt": [0.363, 0.763], "plek": [-0.168, 0.713]}], "formaten": ["1080x1080"]}
+ ]
+}

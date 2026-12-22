@@ -49,7 +49,7 @@ Drie kleuren plus wit of crème per figuur, niet zes. De robot houdt zijn donker
 ## 4. Vaste plekken (1920 x 1080; andere formaten naar hoogte omrekenen)
 - **Logo** met "Click Joints Pro", Inter 700, 34 px: altijd linksboven, 96 / 72. **"3D render"**, Inter 600, 26 px, `#C9D1DC`: altijd rechtsonder, 96 / 60 van de rand.
 - **Kop:** Bricolage Grotesque 800, 96 px, `#F7F4EE`, hooguit drie regels, altijd links tussen x 96 en 760, onderkant y 900. Eén woord goud, alleen als het over gewrichten gaat.
-- **Pil:** Inter 600, 30 px, wit op `#0E131B` 85%, gouden lijn van 3 px. **Kop en pillen samen hooguit 8 woorden**, logo en renderlabel niet meegeteld. Uitleg hoort in de winkeltekst.
+- **Pil:** Inter 600, 30 px, wit op `#0E131B` 85%, gouden lijn van 3 px. **Kop en pillen samen hooguit 8 woorden**, logo, renderlabel en de pillen "Free" en "Pro" niet meegeteld. Script: `ontwerp/winkelset/opmaak.py`. Uitleg hoort in de winkeltekst.
 ## 5. Acht beelden voor Gumroad (stil 1920 x 1080, bewegend 1280 x 720)
 | # | Vraag | Wat je ziet | Tekst | Vorm |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Drie kleuren plus wit of crème per figuur, niet zes. De robot houdt zijn donker
 | **5** | Welke gewrichten? | twee vakken, 135 mm, gewricht 45% hoog: knie buigt tot de stop, schouder draait hooguit 20 graden | **Ball joints. Hinges. Built in.** | GIF, 4 s |
 | **6** | Hoeveel werk? | echte opname met de robot: rig kiezen, knop, delen. 3D-venster `#111924` | **One button: Figure from rig** (pil "sped up") | GIF, 6 s |
 | **7** | Wat krijg ik? | de tien delen van de robot op tafel, van boven (40 graden, 70 mm), goud naar de camera | **10 parts. Export as STL.** | stil |
-| **8** | Waarom niet gratis? | twee robots: links één open gewricht, rechts alle negen; pillen "Free" en "Pro" | **One joint. Or all nine.** | stil |
+| **8** | Waarom niet gratis? | twee robots: links wijst een aanwijzer de plek van één gewricht aan, rechts de rig met alle negen; pillen "Free" en "Pro" | **Place joints manually. Or use your rig.** | stil |
 
 De lus staat ook bovenaan de tekst. "Different rigs, different joints" (zes figuren met hun aantal: 9, 9, 9, 9, 8, 4) wordt beeld **T** in de tekst, met "Results vary by model". **Oude nummers in V2 en V5:** 1 = nu 1 en 2; 2 tot 6 = nu 3 tot 7; 7 = T; 8 = 8.
 **De lus:** 20 beeldjes per seconde, 28 per drietal. 0 en 1 grijs en heel; 2 tot 9 kleur aan, snel open en zacht stil; 10 tot 18 open, draait 8 graden door; 19 tot 25 dicht **in een andere houding**; 26 en 27 vast, dan harde wissel. Vak 426 x 720, camera op 1,07 m, doel z 0,18, spreiding 0,5: open 90%, heel ongeveer 77%, schaal vast per figuur. Drietallen: (a) D / robot / hond · (b) tekenpop / F / Mike · (c) Knight0 / E / robot B · (d) Quaternius-ridder / G / hond in palet C.
