@@ -49,14 +49,16 @@ WORTEL = Matrix.Rotation(math.radians(VOOR), 4, "Z") @ Matrix.Scale(S, 4) @ Matr
 VOORR = Vector((0, -1 if VOOR else 1, 0))   # voorkant in figuurruimte
 
 # ---------- goud: alleen vlakken van het gewricht zelf (kogel, kom, tong), niet het hele snijvlak ----------
-GOUDVLAK = {}
+GOUDVLAK, SNIJ = {}, {d: [p.material_index for p in o.data.polygons] for d, o in P.items()}
 for d, o in P.items():
     me = o.data; mw = RUST[d]; hier = [(k, j) for k, j in J.items() if k == d or OUDER[k] == d]; uit = [False] * len(me.polygons)
     for i, p in enumerate(me.polygons):
         if p.material_index == 0 and not os.environ.get("GOUD_ALLES"): continue
         c = mw @ p.center
         for k, j in hier:
-            if (c - j["p"]).length < j["r"] * (1.22 if j["t"] == "k" else 1.45): uit[i] = True; break
+            if j["t"] == "k": raak = (c - j["p"]).length < j["r"] * 1.22
+            else: q = c - j["p"]; lang = q.dot(j["ax"]); raak = (q - j["ax"] * lang).length < j["r"] * 1.30 and abs(lang) < j["r"] * 2.2
+            if raak: uit[i] = True; break
     GOUDVLAK[d] = uit; log(f"goud {d}: {sum(uit)} van {len(uit)} (snijvlak {sum(1 for p in me.polygons if p.material_index)})")
 def lin3(h):
     h = h.lstrip("#"); f = lambda v: v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
@@ -73,7 +75,19 @@ PAL = {"A": dict(head="#F4E6D2", torso="#2BBFB0", arm="#3F7BFF", fore="#FF7A9C",
        "C": dict(head="#7A5CF0", torso="#7A5CF0", arm="#2BBFB0", fore="#FF7A9C", thigh="#2BBFB0", shin="#FF7A9C"),
        "grijs": {k: "#AEB4BD" for k in ("head", "torso", "arm", "fore", "thigh", "shin")}}
 def soort(d): return "arm" if "upper arm" in d else "fore" if "forearm" in d else "thigh" if "thigh" in d else "shin" if "shin" in d else d
-EIGEN = {d: ([m for m in o.data.materials], [p.material_index for p in o.data.polygons]) for d, o in P.items()}
+from mathutils.kdtree import KDTree
+def hulpkleur(m):
+    n = (m.name if m else "").lower()
+    return m is None or any(w in n for w in ("click_joints", "click joints", "cj_", "passing", "fit", "joint", "gewricht", "naad", "seam"))
+EIGEN = {}
+for d, o in P.items():
+    ms, ix = [m for m in o.data.materials], [p.material_index for p in o.data.polygons]
+    log(f"materialen {d}: " + ", ".join(f"{m.name if m else None}{'*' if hulpkleur(m) else ''}:{ix.count(i)}" for i, m in enumerate(ms)))
+    fout = {i for i, m in enumerate(ms) if hulpkleur(m)}; echt = [q for q, i in enumerate(ix) if i not in fout]
+    if fout and echt:
+        kd = KDTree(len(echt)); [kd.insert(o.data.polygons[q].center, q) for q in echt]; kd.balance()
+        ix = [ix[kd.find(o.data.polygons[q].center)[1]] if i in fout else i for q, i in enumerate(ix)]
+    EIGEN[d] = (ms, ix)
 def kleur(k):
     for d, o in P.items():
         me = o.data; me.materials.clear()
@@ -84,7 +98,7 @@ def kleur(k):
         else:
             h = PAL[k][soort(d)]; c = [int(h[i:i+2], 16) for i in (1, 3, 5)]; donker = "#" + "".join(f"{int(v*0.62):02X}" for v in c)
             me.materials.append(mat(f"{k}_{d}", h, 0.42, 0, 0, 0.05)); me.materials.append(mat(f"{k}_{d}_snij", donker, 0.5)); me.materials.append(GOUD if k != "grijs" else me.materials[0])
-            me.polygons.foreach_set("material_index", [2 if gv else (1 if i else 0) for i, gv in zip(EIGEN[d][1], GOUDVLAK[d])])
+            me.polygons.foreach_set("material_index", [2 if gv else (1 if i else 0) for i, gv in zip(SNIJ[d], GOUDVLAK[d])])
         me.update()
 for o in P.values(): o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); o.data.set_sharp_from_angle(angle=math.radians(38))
 if os.environ.get("KLEUR", "eigen") == "eigen":
@@ -118,7 +132,7 @@ def houding(armL, armR, benL=(0, 0), benR=(0, 0), hoofd=(0, 6, 4)):
     for z, (kant, op, voor, el) in (("left", armL), ("right", armR)): p[f"{z} upper arm"] = (TW[(z, kant)], op, voor); p[f"{z} forearm"] = el
     for z, (dij, knie) in (("left", benL), ("right", benR)): p[f"{z} thigh"] = dij; p[f"{z} shin"] = knie
     return p
-HELD = houding(("op", 24, 6, 95), ("neer", -20, 10, 80), (0, 4), (16, 34), (0, 8, 6))
+HELD = houding(("op", 24, 8, 100), ("neer", 14, 12, 62), (2, 6), (18, 42), (0, 9, 5))
 RUSTIG = houding(("neer", -22, 6, 30), ("neer", -22, 6, 45), (0, 0), (6, 12), (0, 6, 4))
 JUICH = houding(("op", 26, 0, 40), ("op", 26, 0, 55), (0, 0), (20, 45), (0, -6, 4))
 def zet(pose, uit=0.0, draai=0.0):
@@ -139,7 +153,7 @@ def zet(pose, uit=0.0, draai=0.0):
     q = [o.matrix_world @ Vector(c) for o in P.values() for c in o.bound_box]; return max(p.z for p in q), min(p.x for p in q), max(p.x for p in q)
 
 # ---------- decor ----------
-WAND, STAAL, PLANK, TAFEL, SOKKEL = mat("wand", "#111924", 0.75), mat("staal", "#1B232E", 0.55, 0.2), mat("plank", "#1B232E", 0.6), mat("tafel", "#0E131B", 0.55), mat("sokkel", "#222C3A", 0.42, 0.25)
+WAND, STAAL, PLANK, TAFEL, SOKKEL = mat("wand", "#111924", 0.75), mat("staal", "#1B232E", 0.55, 0.2), mat("plank", "#1B232E", 0.6), mat("tafel", "#0B0F16", 0.62), mat("sokkel", "#222C3A", 0.42, 0.25)
 MINT, WARM, GRIJS = mat("mint", "#49EDCF", 0.4, 0, 1.4), mat("strip", "#FFD9B0", 0.4, 0, 2.0), mat("beeldje", "#3A414B", 0.65)
 def doos(x, y, z, l, w, h, m, r=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, z)); o = bpy.context.object; o.scale = (l, w, h)
@@ -149,6 +163,7 @@ def doos(x, y, z, l, w, h, m, r=0.0):
 def schijf(x, y, z, r, h, m, b=0.001):
     bpy.ops.mesh.primitive_cylinder_add(vertices=192, radius=r, depth=h, location=(x, y, z)); o = bpy.context.object; o.data.materials.append(m)
     v = o.modifiers.new("r", "BEVEL"); v.width = b; v.segments = 3; bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40)); return o
+TAFEL.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.18
 KY = -0.80
 doos(0, 0.1, -0.042, 4.2, 2.4, 0.04, TAFEL); doos(0, KY - 0.09, 0.55, 4.2, 0.03, 1.6, WAND)
 for x in (-1.47, -1.05, -0.63, -0.21, 0.21, 0.63, 1.05, 1.47): doos(x, KY - 0.01, 0.45, 0.013, 0.15, 1.3, STAAL, 0.002)
@@ -170,12 +185,12 @@ def lamp(naam, loc, doel, lx, ly, e, k):
 F = float(os.environ.get("LICHT", "1"))
 lamp("hoofd", (-0.42, 0.52, 0.55), (0, 0, 0.15), 0.30, 0.30, 15 * F, (1, 0.93, 0.85)); lamp("vul", (0.55, 0.45, 0.30), (0, 0, 0.15), 0.40, 0.40, 3.5 * F, (0.60, 0.80, 1))
 lamp("randL", (-0.36, -0.24, 0.44), (0, 0, 0.17), 0.10, 0.45, 16 * F, (0.62, 0.77, 1)); lamp("randR", (0.36, -0.24, 0.44), (0, 0, 0.17), 0.10, 0.45, 16 * F, (0.62, 0.77, 1))
-for z in PLANKEN[1:]: lamp(f"plank{z}", (0, KY + 0.16, z - 0.02), (0, KY - 0.09, z - 0.11), 2.8, 0.03, 1.4 * F, (1, 0.80, 0.62))
+for z in PLANKEN[1:]: lamp(f"plank{z}", (0, KY + 0.16, z - 0.02), (0, KY - 0.09, z - 0.11), 2.8, 0.03, 2.0 * F, (1, 0.74, 0.48))
 w = bpy.data.worlds.new("atelier"); sc.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND"); bg.inputs["Color"].default_value = (0.06, 0.08, 0.105, 1); bg.inputs["Strength"].default_value = 0.30
 cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.sensor_fit, cd.sensor_height, cd.clip_start, cd.clip_end = "VERTICAL", 36, 0.01, 20; cd.dof.use_dof = True; cd.dof.aperture_blades = 7
 # naam: houding, uit elkaar, draai, afstand, camerahoogte, doelhoogte, lens, diafragma, midden-x (deel van 1920), kleur
-SHOTS = {"open": (HELD, 1.0, -18, 1.16, 0.25, 0.195, 98, 5.6, 0.68, "eigen"), "held": (HELD, 0.0, -18, 0.97, 0.24, 0.150, 98, 5.6, 0.68, "eigen"),
+SHOTS = {"open": (HELD, 0.8, -20, 1.10, 0.24, 0.186, 98, 5.6, 0.70, "eigen"), "held": (HELD, 0.0, -20, 0.93, 0.22, 0.150, 98, 5.6, 0.70, "eigen"),
          "juich": (JUICH, 0.0, 14, 0.99, 0.20, 0.160, 98, 5.6, 0.68, "eigen")}
 exec(os.environ.get("EXTRA_SHOTS", ""))
 r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "GPU"; pref = bpy.context.preferences.addons["cycles"].preferences
