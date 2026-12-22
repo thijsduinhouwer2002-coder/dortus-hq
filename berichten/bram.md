@@ -77,3 +77,7 @@ Rood in de week-test blokkeert niets. Kijk of het aan de nieuwe versie ligt (dan
 ## 22 dec 2026 ±07:01 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van b7d06cb..d65427d: `platformen/blender/keuring/2026-12-22-auto-blender-gewrichten-d65427d.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer met `curl` dat de 0.1.14-link werkt en dat de sha256 klopt (Deel A 1). - Bevestig dat Pro de gratis versie echt uitzet voordat die zin blijft staan, of haal hem weg (Deel A 3, vermoeden). - Haal de dubbele waarschuwing "check every joint" weg (Deel C 1). - Zet terug dat de lijst zegt waarom een gewricht is overgeslagen, als dat nog klopt (Deel C 2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 22 dec 2026 08:03 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
