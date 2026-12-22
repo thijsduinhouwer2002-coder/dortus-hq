@@ -56,3 +56,29 @@ Letterlijke Blender-meldingen uit de achtergrondrun
 > Info: Watertight copy Body_gesloten made (113286 faces)
 
 > Warning: 4 joints. 13 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Left elbow (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Neck (the neck of the ball would be thinner than 2.5 mm and could break when printed, place it by hand); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+
+## Controle op de maat van het winkelvoorbeeld
+
+GEZIEN · Bij 300 mm Body plaatst dezelfde Pro-code alle negen gewrichten. Alleen voor dit voorbeeld geldt ±20° voor beide schouders en de nek. Heupen zijn scharnieren met 56° links en 60° rechts. Gebruik voor beide samen hooguit ongeveer 60°. De voxelmaat veranderde automatisch bij de grotere invoer. Dit is een vergelijking van twee praktische instellingen, geen vastgestelde minimumhoogte of gemeten fysieke uitslag.
+
+### Body 300 mm · gesloten model 303.31 mm
+
+GEZIEN · 9 van 9 gewrichten, 10 delen, 0 open meshes.
+
+| Gewricht | Soort | Bereik | Kogel Ø mm | Komwand mm | Steel Ø mm |
+|---|---|---|---:|---:|---:|
+| Left elbow | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right elbow | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Left knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Right knee | Hinge | 0–135° | n.v.t. | n.v.t. | n.v.t. |
+| Neck | Ball | ±20° | 8.50 | 1.57 | 5.66 |
+| Left shoulder | Ball | ±20° | 10.50 | 1.79 | 8.38 |
+| Right shoulder | Ball | ±20° | 11.00 | 1.81 | 8.80 |
+| Left hip | Hinge | 0–56° | n.v.t. | n.v.t. | n.v.t. |
+| Right hip | Hinge | 0–60° | n.v.t. | n.v.t. | n.v.t. |
+
+Letterlijke Blender-meldingen uit de achtergrondrun
+
+> Info: Watertight copy Body_gesloten made (384198 faces). Voxel raised to 0.51 mm so this large model fits in memory
+
+> Info: 9 joints. 27 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.76 mm thickness and stay in the figure.
