@@ -1,5 +1,5 @@
 # Winkelset Click Joints Pro: stijlgids en shotlijst, versie 2 · V4, 22 dec 2026, 12:42 NL
-**De regel: één kamer, één draaischijf, één licht. Logo, letter en goud staan in elk beeld op dezelfde plek en betekenen hetzelfde. Alleen figuur en camera veranderen.** Concept, niets geplaatst.
+**De regel: één kamer, één draaischijf, één licht. Logo, letter en goud staan in elk beeld op dezelfde plek en betekenen hetzelfde. Alleen figuur en camera veranderen.** **Akkoord van Thijs op 22 dec, 13:08 NL** (via de hoofdchat). Uitvoering: `ontwerp/winkelset/reeks.json` (namen, camera, houding, koppen) en `opmaak.py`; wijkt dit stuk daarvan af, dan geldt de json.
 Versie 2 volgt op de eerste render (`dortus-uitgaven/winkelset-2212/stijl1`, script `ontwerp/winkelset/atelier.py`), `winkelset-top5.md` (N4) en `winkelset-vervanglijst.md` (V5). Waarden zijn startwaarden (GOK); de metingen in deel 7 beslissen.
 **Wat ik in de render zag:** de kamer klopt. Fout zijn:
 1. Planken en strips zijn het felst in beeld: strip 196 en plankrand 126 van 255, een beeldje 120. Het oog gaat naar de kast.
@@ -53,7 +53,7 @@ Drie kleuren plus wit of crème per figuur, niet zes. De robot houdt zijn donker
 ## 5. Acht beelden voor Gumroad (stil 1920 x 1080, bewegend 1280 x 720)
 | # | Vraag | Wat je ziet | Tekst | Vorm |
 |---|---|---|---|---|
-| **1** | Wat is dit? | robot groot vooraan, open, op x 1300; D links en hond rechts erachter, kleiner, ook open. Alles rechts van x 780 | **Your character, made to pose.** | **stil** |
+| **1** | Wat is dit? | de robot alleen, open, op x 1300 (atelier.py toont één figuur per beeld; drie naast elkaar is beeld 1b voor onderaan de pagina) | **Your character, made to pose.** | **stil** |
 | **2** | Ook voor mijn figuur? | de lus: drie vakken, vier drietallen | geen kop, alleen logo en label | GIF, 5,6 s |
 | **3** | Wat heb ik straks? | D met gezicht, arm omhoog, knie op, 84% hoog | **A new pose every day.** | stil |
 | **4** | Staat hij echt anders? | robot, camera vast, drie houdingen: elleboog 20, 60, 90 en knie 0, 40, 80 graden; 0,5 s bewegen, 0,9 s stil | **Elbows and knees that bend.** | GIF, 4,2 s |

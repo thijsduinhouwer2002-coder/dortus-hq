@@ -170,7 +170,7 @@ Click Bind laat een probleem en een oplossing zien. Houd dat bewijsbeeld als cov
 | 3 | [gratis naast Pro](https://booth.pximg.net/7c7e8012-64bb-4b2e-b7c0-92392d3fe357/i/9296907/d7a2b7e1-bc3b-4524-b335-e475e783d885_base_resized.jpg) | 1024x576, stil | nee | 8, Japans |
 | 4 | [schermopname, staat stil](https://booth.pximg.net/7c7e8012-64bb-4b2e-b7c0-92392d3fe357/i/9296907/15e44779-dbb2-4dff-9070-9b7f69c53de3_base_resized.jpg) | 960x540, stil | nee | weg |
 | 5 | [avatar wordt figuur, paars](https://booth.pximg.net/7c7e8012-64bb-4b2e-b7c0-92392d3fe357/i/9296907/495a5bc4-f898-4a1c-8869-4ca42d95d016_base_resized.jpg) | 1024x1024, stil | nee | 2, Japans |
-| 6 | [Your avatar. In your hand., Engels](https://booth.pximg.net/7c7e8012-64bb-4b2e-b7c0-92392d3fe357/i/9296907/6e831ee5-d9ec-4133-9144-014d38f0f243_base_resized.jpg) | 1024x576, stil | **JA** | weg |
+| 6 | [Your avatar. In your hand., Japanse tekst, breed](https://booth.pximg.net/7c7e8012-64bb-4b2e-b7c0-92392d3fe357/i/9296907/6e831ee5-d9ec-4133-9144-014d38f0f243_base_resized.jpg) | 1024x576, stil | **JA** | weg |
 | 7 | [One click: Figure from rig, Engels](https://booth.pximg.net/7c7e8012-64bb-4b2e-b7c0-92392d3fe357/i/9296907/592fd1a4-71f1-4116-9f89-6fb35333bc7f_base_resized.jpg) | 1024x576, stil | nee | weg; 4, 6 en 7 in het Japans erbij |
 
 ### 9. Blender Extensions

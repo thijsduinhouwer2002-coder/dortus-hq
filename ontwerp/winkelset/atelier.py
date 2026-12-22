@@ -8,6 +8,14 @@ from mathutils import Vector, Matrix
 ARG = sys.argv[sys.argv.index("--") + 1:]; UIT = ARG[0]; PROC = int(ARG[1]) if len(ARG) > 1 else 50
 def log(t): print(f"[atelier] {t}", flush=True)
 sc = bpy.context.scene; MM = 0.001
+SNIJ0 = {o.name: [p.material_index for p in o.data.polygons] for o in sc.objects if o.type == "MESH" and o.get("cj_figuur") and o.visible_get()}
+GEZICHT = []
+if any(o.name.startswith("ORIG_") for o in sc.objects):   # VRoid: eigen kleuren en gezicht van de avatar op de Pro-delen (verf zit niet in de STL)
+    _r = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "commercie", "filmpjes", "recept", "figuur_kern.py")
+    _s = open(_r, encoding="utf-8").read(); _n = {"__file__": _r, "__name__": "kern"}
+    exec(_s[:_s.index("# ---------- wortel in meters")], _n); GEZICHT = _n["DECALS"]
+    _n["M_PLASTIC"].node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.42
+    next(q for q in _n["M_PLASTIC"].node_tree.nodes if q.type == "MIX").inputs[6].default_value = (0.78, 0.55, 0.45, 1)
 SLEUTELS = ["left upper arm", "right upper arm", "left forearm", "right forearm", "left thigh", "right thigh", "left shin", "right shin", "head", "torso"]
 P = {}
 for o in sc.objects:
@@ -19,7 +27,7 @@ if "torso" not in P:
     rest = [o for o in sc.objects if o.type == "MESH" and o.get("cj_figuur") and o.visible_get() and o not in P.values()]
     if rest: P["torso"] = max(rest, key=lambda o: len(o.data.vertices))
 for o in list(sc.objects):
-    if o not in P.values():
+    if o not in P.values() and o not in GEZICHT:
         if o.type in ("LIGHT", "CAMERA"): bpy.data.objects.remove(o)
         else: o.hide_render = True; o.hide_viewport = True
 sc.unit_settings.scale_length = 1.0; sc.unit_settings.length_unit = "METERS"
@@ -28,6 +36,8 @@ for o in P.values():
     for m in list(o.modifiers): o.modifiers.remove(m)
 bpy.context.view_layer.update()
 RUST = {d: o.matrix_world.copy() for d, o in P.items()}
+for o in GEZICHT:
+    m = o.matrix_world.copy(); o.parent = P["head"]; o.matrix_parent_inverse = P["head"].matrix_world.inverted(); o.matrix_world = m
 OUDER = {"head": "torso"}
 for z in ("left", "right"): OUDER |= {f"{z} upper arm": "torso", f"{z} forearm": f"{z} upper arm", f"{z} thigh": "torso", f"{z} shin": f"{z} thigh"}
 VOLG = [d for d in ["torso", "head", "left upper arm", "right upper arm", "left forearm", "right forearm", "left thigh", "right thigh", "left shin", "right shin"] if d in P]
@@ -49,12 +59,14 @@ WORTEL = Matrix.Rotation(math.radians(VOOR), 4, "Z") @ Matrix.Scale(S, 4) @ Matr
 VOORR = Vector((0, -1 if VOOR else 1, 0))   # voorkant in figuurruimte
 
 # ---------- goud: alleen vlakken van het gewricht zelf (kogel, kom, tong), niet het hele snijvlak ----------
-GOUDVLAK, SNIJ = {}, {d: [p.material_index for p in o.data.polygons] for d, o in P.items()}
+GOUDVLAK, SNIJ = {}, {d: SNIJ0[o.name] for d, o in P.items()}
 for d, o in P.items():
     me = o.data; mw = RUST[d]; hier = [(k, j) for k, j in J.items() if k == d or OUDER[k] == d]; uit = [False] * len(me.polygons)
     for i, p in enumerate(me.polygons):
-        if p.material_index == 0 and not os.environ.get("GOUD_ALLES"): continue
         c = mw @ p.center
+        if SNIJ[d][i] == 0 and not os.environ.get("GOUD_ALLES"):   # een kogel zonder snijkleur (nek): vlakken die precies op de bol liggen
+            n = mw.to_3x3() @ p.normal
+            uit[i] = any(j["t"] == "k" and abs((c - j["p"]).length - j["r"]) < j["r"] * 0.05 and abs(n.normalized().dot((c - j["p"]).normalized())) > 0.97 for k, j in hier); continue
         for k, j in hier:
             if j["t"] == "k": raak = (c - j["p"]).length < j["r"] * 1.22
             else: q = c - j["p"]; lang = q.dot(j["ax"]); raak = (q - j["ax"] * lang).length < j["r"] * 1.30 and abs(lang) < j["r"] * 2.2
@@ -104,6 +116,7 @@ for d, o in P.items():
         ix = [rest.get(q, i) for q, i in enumerate(ix)]
     EIGEN[d] = (ms, ix)
 def kleur(k):
+    for o in GEZICHT: o.hide_render = k != "eigen"
     for d, o in P.items():
         me = o.data; me.materials.clear()
         if k == "eigen":

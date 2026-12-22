@@ -65,7 +65,7 @@ On the VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints and made
 **Beeld:** geen. Beeld T vervalt op de pagina; naast de tekst staat de knop "Ask for a free demo".
 <!--T-->
 ## See your own character first.
-Email your rigged model (FBX, GLB, .blend or VRM) to thijs@dortus.com, subject "Pro demo". You get pictures with the joints Pro placed, and an honest note on what it skipped. Free.
+Email your rigged model (FBX, GLB, .blend or VRM) to thijs@dortus.com, subject "Pro demo". You get pictures with the joints Pro placed, and an honest note on what it skipped. Free, and your model stays yours.
 <!--/T-->
 
 ### Blok 6, stappen
@@ -104,6 +104,7 @@ One payment. Every 1.x update is included: 18 since November 19.
 <!--T-->
 ## Before you buy
 **Can it take any pose?** No. Our VRoid sample bends its knees up to 135° and its elbows to about 130°. The head tilts 15 to 20°, the shoulders about 20°. Its arms don't hang straight down. Each leg swings forward up to about 55°, not back or sideways. Every model is different.
+**Will the face look as sharp as on screen?** No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces, eyes and hair tips come out coarser, and small details can disappear.
 **Can a joint break?** Yes, if it's small or the fit is too tight. Make your figure about 30 cm tall and print one joint from your own model first. If the ball doesn't go in, change Opening or Clearance and print that joint again. How well it fits depends on your printer and material.
 **No rig?** Place joints yourself with the body-part buttons.
 **No 3D printer?** A print service can print the STL files.
