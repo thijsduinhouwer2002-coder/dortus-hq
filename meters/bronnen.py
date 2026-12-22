@@ -79,6 +79,7 @@ BRONNEN = {
     "yt-community-2212": ("YouTube-communitybericht, kanaallink naar Gumroad Pro (22 dec)", "gumroad"),
     "yt-knie-2312": ("YouTube Short Knie, link naar dortus.com/yt (23 dec)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
+    "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
     "free-addon-feedback": ("direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec)", "dortus"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat

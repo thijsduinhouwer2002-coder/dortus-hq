@@ -64,3 +64,27 @@ Bekeken op volle maat, 390 en 320 px en in uitsneden, naast plek 3 van Cleave ("
 ## Wat kan nu al
 - Niets van deze vier plaatsen. Op Gumroad Pro blijft het paneel op zijn plek tot het detail goed is, en plek 3 wacht op de vergelijking.
 - Bij de nakeuring kijk ik alleen naar deze vier punten. De vergelijking kan los van het detail door zodra 1 en 2 klaar zijn; de lichtere cirkel uit punt 3 is daar gewenst, maar blokkeert hem niet.
+
+# Nakeuring vergelijking R2, di 22 dec 2026 01:10 NL, Daan
+Wat ik keurde: alleen moet 1 en 2 op `vergelijk-r2-1920.jpg` en `vergelijk-r2-2400.jpg`, commit d06c3b91e7. Het oordeel bovenaan (nee) geldt voor de eerste versie; het detail blijft nee.
+
+| Maat | Akkoord | Cijfers |
+|---|---|---|
+| vergelijk-r2-1920.jpg (Gumroad Pro 3, Gumroad Free 2) | **ja** | 8 / 8 / 8 |
+| vergelijk-r2-2400.jpg (Superhive Pro 2) | **ja** | 8 / 8 / 8 |
+
+| # | Vraag | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|---|
+| 1 | Kruis weg? | Ja, in beide maten. Wit, oranje paneel en blauwe lamp zijn weer heel, net als bij Free. | feit | hoog |
+| 2 | Kleurfout of vorm? | Codex mat de borst na en vond hooguit 0,08 mm verschil met de bron. Dat past bij wat ik zie. De meting heb ik niet zelf herhaald; hij geldt alleen voor de voorkant van deze borst. | feit voor het beeld, meting van de maker | midden |
+| 3 | Tekst | "Results vary by model." staat er, leesbaar op 390 en 320 px. | feit | hoog |
+| 4 | Verder iets veranderd? | Nee. Beeldverschil met de vorige versie zit alleen in de borst en in die tekstregel, in beide maten. | feit, gemeten | hoog |
+| 5 | Randje links op de romp | Het zijn er twee: een donker restje onder de schouder en een kleiner restje links bij de blauwe band. Zelfde kleurfout, niet helemaal hersteld. Goed te zien bij vijf keer vergroten, op 1005 px een paar pixels, op 390 en 320 px niet. Het leest als schaduw van de schouder. **Blokkeert plek 3 niet**, en plek 2 ook niet. | feit / oordeel | hoog |
+
+## Moet
+Geen.
+
+## Kan
+- De twee donkere restjes meenemen als de rechtercirkel zijn lichtere knie krijgt (moet 3 van het detail). Niet op wachten met plaatsen.
+
+Let op bij plaatsen: gebruik de bestanden met tekst, niet `blank-vergelijk-r2-*`. Die missen "Renders" en "Results vary by model."

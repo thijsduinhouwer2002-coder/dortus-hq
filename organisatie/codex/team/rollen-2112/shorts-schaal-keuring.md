@@ -230,3 +230,22 @@ Daarna alleen deze 3 s nog bekijken. Verandert het eerste beeld niet, dan blijft
 
 ### Tekst Arm
 `short-arm-invulblad.md` is door mij geschreven en daarom door een aparte keurder nagekeken. **Tekst: akkoord ja, geen verplichte punten.** De drie verbeteringen die de keurder voorstelde zijn letterlijk overgenomen: "3D print" in de titel, "at full size and with the same settings as your final print" bij de testzin, en "tilt" in plaats van "swing" bij de schouder. De korting klopt op 26 dec om 16:00 NL; het blad heeft een vervangzin voor als die niet meer zichtbaar is of de Short later verschijnt.
+
+## Nakeuring R5
+
+Di 22 dec 2026, 01:15 NL, dezelfde keurder. Gekeurd: `arm-r5.mp4` (commit d06c3b91e7, SHA256 `4b76c18c...80dff1`, gelijk aan de opgave van Codex), alleen het open punt uit R4.
+
+**Arm: akkoord ja.** Opening 8 (was 7), leesbaar 8, klopt het 9, beeld hele film 8, slot 8. De blinde test van het eerste beeld is GESLAAGD (Gemini 1,0) en blijft geldig.
+
+| Vraag | Uitkomst (GEZIEN, tenzij anders vermeld) |
+|---|---|
+| Beweegt de onderarm? | Ja, duidelijk en 3 s lang. Tot ongeveer 0,3 s draait de arm om zijn eigen as, daarna buigt de onderarm omhoog, terug en weer omhoog. |
+| Schok? | Nee. De verandering per beeld loopt overal geleidelijk op en af, zonder uitschieter. |
+| Doorsteken? | Niet te zien. Op het hoogste punt blijft de duim net naast het haar, en mouw en romp lopen niet in elkaar. Bekeken in beeld, niet nagemeten in het 3D-model. |
+| Camera stil? | Ja. Romp, benen en voetstuk blijven van beeld 1 tot en met 90 op hun plek. |
+| Eerste beeld gelijk aan R4? | Ja (SSIM 1,0). |
+| Binnen 95 graden? | Codex geeft 95 graden als hoogste stand. Het beeld past daarbij; zelf nameten kon niet zonder Blender. Pro gaf op dit model 0 tot ongeveer 130 graden, dus er is ruimte. |
+| Overgang op 3,0 s | Schone harde wissel naar de schouder. De arm beweegt nog op het moment van de wissel; dat stoort niet en houdt het tempo erin. |
+| Stem, tekst, tempo, rest | Gelijk aan R4. Het geluidsspoor is identiek, beeld 91 tot en met 461 ook, en kop en bijschrift staan op dezelfde plek. |
+
+Geen moet-punten. Voor plaatsing nog nodig: `arm-r5.mp4` op dortus.com zetten, en op 26 dec om 15:45 de korting bekijken zoals op het invulblad staat.

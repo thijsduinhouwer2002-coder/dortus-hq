@@ -1,5 +1,5 @@
-# Invulblad Short Arm, YouTube @Dortusapps, za 26 dec 2026 16:00 NL (tekst akkoord 22 dec, NOG NIET PLANNEN: film R4 heeft nog één moet-punt)
-Film: organisatie/codex/shorts/schaal-2112/arm-r4.mp4 is nog niet akkoord (zie shorts-schaal-keuring.md, Nakeuring R4). Neem de versie die akkoord krijgt. Media: https://dortus.com/click-joints/media/clips/<akkoord bevonden bestand>.mp4 (nog online te zetten)
+# Invulblad Short Arm, YouTube @Dortusapps, za 26 dec 2026 16:00 NL (tekst en film akkoord 22 dec, nog niet gepland)
+Film: organisatie/codex/shorts/schaal-2112/arm-r5.mp4 (akkoord 22 dec, shorts-schaal-keuring.md, Nakeuring R5). Media: https://dortus.com/click-joints/media/clips/arm-r5.mp4 (nog online te zetten)
 Label Altered/synthetic: ja (synthetische stem). Niet voor kinderen. blogId 8156503.
 Titel: `3D print a moving arm: ball joint or hinge?`
 Tags: blender, vroid, 3d printing, ball joint, articulated figure
