@@ -254,3 +254,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 02:09 NL Rokzin hersteld op Gumroad en dortus.com; GitHub-release volgt via eenmalige stap. Superhive-zoekzin live. Nog: BOOTH-kit 9318023 en Printables 1944474 (kit-booth-herstel.md).
 - 02:14 NL Koperronde klaar: 9 punten ([verslag](koperronde-2212.md)). V5 doet dortus.com, V2 de Gumroad-teksten (beweging schouders en heupen, Studio tijdens de actie). Prijs van de bundel is aan Thijs.
 - 02:20 NL K3 verstuurd (GEZIEN in Verzonden). Volgende: K5 om 11:00.
+- 02:23 NL BOOTH-kit 9318023 hersteld (bestanden en tekst). Rest: Printables 1944474, Thangs en Cults3D nakijken.
