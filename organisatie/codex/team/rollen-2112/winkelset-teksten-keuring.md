@@ -325,3 +325,19 @@ Gelezen: `gumroad-klaar-met-vroid.html` van 16:19 (commit edd9de0b96), helemaal.
 | Bundel, profiel | **ja**, ongewijzigd sinds mijn keuring van 16:20 |
 | Gratis versie | **ja**, de belastingzin staat bij Pro, waar hij hoort |
 | Landing | **ja, maar niet zonder beeld 3 bouwen.** `vul_in.py` kiest de VRoid-tekst alleen als de link van beeld 3 is ingevuld. Zonder 3 komt de tekst zonder VRoid op de pagina, terwijl G in 1e en de lus staat. |
+
+# Live-controle Gumroad Pro (V1, 22 dec 16:54 NL; pagina live sinds 16:48)
+GEZIEN met curl, geen browser, geen kassa.
+- **Tekst: ja.** 57 van 57 alinea's gelijk aan `gumroad-def/gumroad-klaar-met-vroid.html`. Alle 11 links gelijk; de webadressen geven 200, de ankers bestaan. Het YouTube-filmpje bestaat en het citaat van Digital Production klopt letterlijk.
+- **Beelden: ja.** Zes covers, vier beelden in de tekst en de tegel zijn de bevroren beelden, alleen kleiner opgeslagen door Gumroad.
+
+## Twee verbeteringen buiten de set
+| Plek | Nu | Probleem | Wordt |
+|---|---|---|---|
+| Summary | "...ball joints, and hinges that stop where your rig stops..." | Klopt alleen als de rig een limiet heeft; anders gebruikt Pro een vaste stand. Er staat ook niet dat het per model verschilt. | `Your VRoid, VRChat or Mixamo character as a poseable figure you can 3D print. This Blender add-on reads the rig and places the joints in one click. Results vary by model. No Blender experience needed.` |
+| Optie Personal | "...(not for sale). Planning to sell what you make? Studio is $34.30 through Dec 26, $21 more than Personal. Upgrading later costs $30..." | "Not for sale" leest alsof Personal niet te koop is. Drie bedragen op het keuzemoment maken twijfel, en de zin verloopt op 26 dec. | `For one person and your own figures. Please do not sell the STLs, prints or figures you make with it. Want to sell later? Upgrade to Studio for $30.` |
+De optietekst van Studio, de prijzen ($13.30 en $34.30) en de eigenschappen spreken de tekst niet tegen.
+
+## Script `winkelset-controle-gumroad.py live`
+Vergelijkt nu op maat en pixelverschil (gemiddeld hooguit 2 van 255); GIF's op totale duur, eerste beeld en het beeld halverwege. **Extra grens:** het slechtste van 32 x 18 vakjes, hooguit 12. Zonder die grens kwam het oude beeld 6 met de pil "2 Exploded view" er gewoon door (gemiddeld 1,5). Gumroad zelf geeft 0,9 tot 1,2 en 5.
+- Echte pagina: GOED, uitgang 0. Tegenproef met vijf verkeerde beelden: zes keer FOUT (een ervan staat op twee plekken), uitgang 1.

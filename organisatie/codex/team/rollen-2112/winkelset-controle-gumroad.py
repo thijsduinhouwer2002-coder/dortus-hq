@@ -2,12 +2,12 @@
 Set volgens N4 (16:14): galerij 1e, 2, 4 (stil of GIF), 6 (stil), 7 en eventueel 3; in de tekst 2, 6, 5, 8.
 python winkelset-controle-gumroad.py vooraf <map>   vóór de wissel: zijn alle beelden en teksten er en kloppen ze?
 python winkelset-controle-gumroad.py tel            hoeveel covers staan openbaar, oud of nieuw
-python winkelset-controle-gumroad.py live <map>     na de wissel: is de openbare pagina precies wat wij wilden?
+python winkelset-controle-gumroad.py live <map>     na de wissel: is de openbare pagina wat wij wilden? Beelden op maat en pixels, GIF's ook op duur
 <map> is de bevroren map gumroad-def van bevries.py. Dan leest dit script de set en de tekst daaruit (lijst.json), dus opties zijn niet nodig.
 Bij een gewone map: --zonder-3 (vijf covers), --vier gif (de herstelde GIF van 4 in plaats van het stilbeeld), zelfde namen als in bevries.py. Altijd: --na-actie (vanaf 27 dec, de
 kortingsregel moet weg zijn). Uitgang 0 = goed."""
-import hashlib, html, json, os, re, subprocess, sys
-from PIL import Image
+import hashlib, html, io, json, os, re, subprocess, sys
+from PIL import Image, ImageChops, ImageStat
 URL = "https://duinhouwer8.gumroad.com/l/click-joints-pro"
 WINKELSET = os.path.abspath(__file__).replace("\\", "/").rsplit("/organisatie/", 1)[0] + "/ontwerp/winkelset"
 NA = "--na-actie" in sys.argv
@@ -23,6 +23,7 @@ OUD = {"xz5jtywf7tmv84q6r1xezr2ng3e8": "oud 1", "rq5d1z236rnha1cqjy97lg0y3wm9": 
        "1ribjqst2unjlagnudc44h9e8vfn": "oud schermbeeld", "nji3027z48g4u1ct6wkvvbrvf6q8": "oud schermbeeld"}
 NIET = ["CONCEPT", "BEELD", "HIER ", "ACTIE", "PLACEHOLDER", "On your desk. In your hand", "macOS",
         "Sped up.", "wooden doll"]  # de laatste twee keurde V1 af om 14:30
+GRENS, GRENS_VAK = 2, 12  # pixelverschil van 255: gemiddeld en in het slechtste vakje
 fout = []
 
 
@@ -44,6 +45,38 @@ def naam(u): return u.split("?")[0].rstrip("/").split("/")[-1]
 def kaal(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<!--.*?-->|<[^>]+>", " ", t, flags=re.S)))
 def schoon(t): return re.sub(r"\s+", "", kaal(t).replace("’", "'").replace("“", '"').replace("”", '"'))
 def sha(b): return hashlib.sha256(b).hexdigest()
+def afstand(a, b):
+    """Gemiddeld verschil per kleur, en het verschil in het slechtste van 32 x 18 vakjes (0 tot 255). Dat vakje vangt een klein ander woord,
+    dat in het gemiddelde wegvalt: beeld 6 met de oude pil gaf gemiddeld 1,5 maar in een vakje 44. Gumroad zelf geeft 0,9 tot 1,2 en 5 (22 dec)."""
+    v = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
+    return sum(ImageStat.Stat(v).mean) / 3, v.convert("L").resize((32, 18), Image.BOX).getextrema()[1]
+def beeldje(im, ms):  # het beeldje dat na ms milliseconden te zien is; Gumroad voegt gelijke beeldjes samen, dus tellen op nummer kan niet
+    t = 0
+    for i in range(im.n_frames):
+        im.seek(i); t += im.info.get("duration", 0)
+        if t > ms: break
+    return im.convert("RGB")
+def duur(im):
+    t = 0
+    for i in range(im.n_frames): im.seek(i); t += im.info.get("duration", 0)
+    return t
+def anders(b, p):
+    """Leeg als het live beeld (bytes) hetzelfde is als bestand p, ook na het verkleinen van bestanden door Gumroad. Anders de reden."""
+    if sha(b) == sha(open(p, "rb").read()): return ""
+    try: x, y = Image.open(io.BytesIO(b)), Image.open(p); x.load()
+    except Exception as e: return f"niet te lezen ({len(b)} bytes, {type(e).__name__})"
+    if x.size != y.size: return f"maat {x.size}, moet {y.size}"
+    momenten = [0]
+    if getattr(y, "n_frames", 1) > 1:
+        if getattr(x, "n_frames", 1) < 2: return "beweegt niet"
+        dx, dy = duur(x), duur(y)
+        if abs(dx - dy) > 50: return f"duurt {dx} ms, moet {dy}"
+        momenten = [0, dy // 2]
+    elif getattr(x, "n_frames", 1) > 1: return "is een GIF, moet stil zijn"
+    for ms in momenten:
+        gem, vak = afstand(beeldje(x, ms), beeldje(y, ms)) if len(momenten) > 1 else afstand(x, y)
+        if gem > GRENS or vak > GRENS_VAK: return f"verschil gemiddeld {gem:.1f} (grens {GRENS}), slechtste vakje {vak} (grens {GRENS_VAK})" + (f", op {ms} ms" if ms else "")
+    return ""
 def tekstbestand():
     t = open(KLAAR, encoding="utf8").read()
     return re.sub(r"<!-- ACTIE START.*?ACTIE EINDE -->", "", t, flags=re.S) if NA else t
@@ -92,7 +125,8 @@ def live(map_):
         if naam(u) in OUD: fout.append("staat er nog: " + OUD[naam(u)])
     def zelfde(lijst, wil, waar):
         for i, (u, f) in enumerate(zip(lijst, wil), 1):
-            if sha(curl(html.unescape(u))) != sha(open(f"{map_}/{f}", "rb").read()): fout.append(f"{waar} {i} is niet precies {f}")
+            reden = anders(curl(html.unescape(u)), f"{map_}/{f}")
+            if reden: fout.append(f"{waar} {i} is niet {f}: {reden}")
     zelfde(covers, COVERS, "cover"); wil = in_tekst()
     if len(beeld) != len(wil): fout.append(f"{len(beeld)} beelden in de tekst, moet {len(wil)}: {', '.join(wil)}")
     zelfde(beeld, wil, "beeld in de tekst")

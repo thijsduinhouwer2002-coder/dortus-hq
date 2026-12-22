@@ -1,4 +1,4 @@
-# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 16:25 NL
+# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 16:42 NL
 
 **Stand 15:35, besluiten van de hoofdchat (15:22)**
 - **Hoofdbeeld is `1e` (hond, VRoid G, robot), in alle winkels.** Won de blinde test ronde 3, twee keer plek 1. Uitzondering: de gratis versie houdt `F1`, want `1e` laat Pro zien.
@@ -95,7 +95,7 @@ Beelden 2400x1200, alleen stil. Tekst: `teksten/superhive-product-page.html`. **
 | Plek | Nieuw | Weg (kopie in `oud-live/uit-repo/`) |
 |---|---|---|
 | Uitgelicht | `1e` | `superhive-pro_uitgelicht_Superhive-r2.jpg` |
-| Galerij, na de film | `4`, `6`, `7`, `5`, `8`, dezelfde route als Gumroad | `..._vergelijk-r2-2400.jpg`, `..._detail-r2-2400.jpg`, r7 (1501720), oude omslag achteraan (1514974, **bureau**) |
+| Galerij, na de film | `3`, `4`, `7`, `5`, `6`, `8` (N4, 16:22) | `..._vergelijk-r2-2400.jpg`, `..._detail-r2-2400.jpg`, r7 (1501720), oude omslag achteraan (1514974, **bureau**) |
 | Film | blijft `Yte--ysR1ZI` | geen |
 
 In de tekst:
@@ -103,36 +103,30 @@ In de tekst:
 | Plek in het tekstbestand | Bestand |
 |---|---|
 | [BEELD 2] | `4-en-2400x1200.jpg`, want een GIF kan hier niet |
-| [BEELD 3] | vervalt met zijn onderschrift, tot beeld 3 gekeurd is |
+| [BEELD 3] | `3-en-2400x1200.jpg` |
 | [BEELD 7], [BEELD 5], [BEELD 6], [BEELD 8] | het beeld met dat nummer |
 
 **Klaarleggen**
-0. **Eigen map maken en controleren** (Git Bash, in `rollen-2112`):
-```bash
-SET=C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212
-mkdir "$SET/superhive-def" && cp "$SET"/winkel/{1e,4,5,6,7,8}-en-2400x1200.jpg "$SET/superhive-def/"
-python winkelset-controle-winkels.py vooraf superhive "$SET/superhive-def" --zonder-3
-```
-1. Vooraf-controle op GOED (op `winkel/` was dat om 16:17 zo). De zes beelden in dit formaat nog laten zien aan N4; die keurde vooral 1920x1080.
-2. **Oude tekst bewaren, hier hebben we nog geen actuele kopie van.** Kopieer uit de editor de HTML van Product Page en Documentation en alle FAQ's naar `oud-live/superhive/`. Zonder deze kopie niet verder.
-3. Schrijf de volgorde van de galerij op en noteer elk `productimage`-nummer dat in de oude Overview staat (zeker 1501720). Leg de vijf oude beelden naast onze kopieën. Klopt er een niet: eerst downloaden.
-4. Zie je 30% korting op de pagina ($13.30 en $34.30)? Zo niet, haal de actieregel uit de nieuwe tekst.
+1. **Map staat klaar: `winkelset-2212/superhive-def/`**, zeven beelden uit `winkel/` (16:38), alle door N4 goedgekeurd in dit formaat, met controlegetallen in `sha256.txt`. Vooraf-controle: GOED. Vlak voor het plaatsen nog eens: `python winkelset-controle-winkels.py vooraf superhive <map>`.
+2. **Oude tekst staat klaar: `oud-live/superhive/product-page-1635.html`**, gelijk aan de editor (lengte en controlegetal kloppen). Ook de drie winkelbeelden uit die tekst staan daar. Documentation en FAQ wijzigen niet, dus daar is geen kopie van.
+3. Schrijf de volgorde van de galerij op en noteer elk `productimage`-nummer dat in de oude Overview staat (1501720, 1471475 en 1493039). Leg de vijf oude beelden naast onze kopieën. Klopt er een niet: eerst downloaden.
+4. Korting is om 16:34 gezien ($13.30 en $34.30), dus de actieregel mag erin.
 
 **Wisselen**
-1. Galerij: nieuwe beelden erin, `1e` als uitgelicht, `vergelijk`, `detail` en de oude omslag eruit. **r7 en elk ander beeld uit de oude Overview blijft nog even, achteraan.** Opslaan: "Image Gallery saved."
-2. Zet de adressen van de nieuwe beelden in `adressen.txt`, per regel `4 https://assets.superhivemarket.com/...`, voor 4, 5, 6, 7 en 8. Maak dan de plakklare HTML:
-   `python winkelset-controle-winkels.py plak superhive adressen.txt superhive-plak.html --zonder-3` (staat de korting er niet: ook `--zonder-actie`). Het zet de beelden met alt-tekst op hun plek en weigert als er een ontbreekt.
+1. Galerij: nieuwe beelden erin, `1e` als uitgelicht, `vergelijk`, `detail` en de oude omslag eruit. **r7 (1501720), en 1471475 en 1493039 als die er nog staan, blijven nog even, achteraan.** Opslaan: "Image Gallery saved."
+2. Zet de adressen van de nieuwe beelden in `adressen.txt`, per regel `4 https://assets.superhivemarket.com/...`, voor 3 tot en met 8. Maak dan de plakklare HTML:
+   `python winkelset-controle-winkels.py plak superhive adressen.txt superhive-plak.html` (staat de korting er niet: ook `--zonder-actie`). Het zet de beelden met alt-tekst op hun plek en weigert als er een ontbreekt.
 3. Product Page: hele tekst vervangen door die HTML, opslaan: "Product Page saved." Titel, prijs, opties en bestand niet aanraken.
 4. Bekijk de openbare pagina: laden alle beelden in de tekst? Dan pas r7 en de andere achterblijvers uit de galerij, opslaan.
 
 **Documentatie en FAQ:** geen nieuwe tekst en geen wissel. Op 22 dec 05:06 bijgewerkt en gekeurd. Kijk alleen of er een oud beeld in staat en of niets de nieuwe pagina tegenspreekt (25 cm, 4.5 of nieuwer).
 
 **Controle in Chrome**
-- [ ] venster zonder inlog: uitgelicht is nieuw, galerij is 5 plus de film, geen bureau
+- [ ] venster zonder inlog: uitgelicht is nieuw, galerij is 6 plus de film, geen bureau
 - [ ] elk beeld in de tekst laadt, nergens [BEELD, CONCEPT of ACTIE
 - [ ] prijs, korting, Personal en Studio als ervoor; de film speelt
 - [ ] 1366 en 390 breed; zoekkaart van Superhive toont het nieuwe beeld (kan later komen)
-- [ ] zichtbare paginatekst opslaan en `python winkelset-controle-winkels.py live superhive <map> --pagina <bestand> --zonder-3`: elke alinea nagelopen
+- [ ] zichtbare paginatekst opslaan en `python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>`: elke alinea nagelopen
 
 **Terug:** oude HTML plakken en opslaan, oude beelden uploaden, uitgelicht terug, opslaan. Oude beelden krijgen een nieuw adres: zet dat ook in de oude Overview.
 
@@ -319,4 +313,4 @@ Daarna in één keer: `1e`, `6`, `7`, `3`, `5`, `8`, steeds `-ja-1200x1200.jpg`.
 Eén regel in `commercie/geplaatst.md` met tijd en controle. Na de laatste winkel: zoek op "bureau" in `winkelset-vervanglijst.md` en vink de 45 plekken af. Op 27 dec: kortingsregel uit de Gumroad-tekst (controle met `--na-actie`) en de kerstregels van dortus.com weg.
 
 ## Wat ik niet heb
-Geen kopie van Thangs, Cults3D en Jinxxy (geblokkeerd of offline). Superhive en ArtStation zijn eigen bronbestanden, niet live nagekeken; van de huidige Superhive-tekst is er geen kopie (deel 2, klaarleggen 2). Van BOOTH en BlendKit is van een deel alleen de versie van 1024 pixels bewaard; van 22 beelden ligt het grotere origineel erbij. Of Gumroad pas bij Save publiceert en of een link na verwijderen blijft werken, is niet getest.
+Geen kopie van Thangs, Cults3D en Jinxxy (geblokkeerd of offline). Superhive en ArtStation zijn eigen bronbestanden, niet live nagekeken; de Superhive-tekst van 16:35 wel, zie `oud-live/superhive/`. Van BOOTH en BlendKit is van een deel alleen de versie van 1024 pixels bewaard; van 22 beelden ligt het grotere origineel erbij. Of Gumroad pas bij Save publiceert en of een link na verwijderen blijft werken, is niet getest.

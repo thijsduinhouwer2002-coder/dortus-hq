@@ -23,7 +23,7 @@ W = {
  "itch-pro": dict(url="https://thijs-dortus.itch.io/click-joints-pro", tekst="itch-pro.html", cover="1e-en-630x500.jpg", rij=["1e-en-1920x1080.jpg", "4-960x540.gif"], oud="itch:click-joints-pro", kopie="itch_click-joints-pro.html",
                   beeld={"2": "2-960x540.gif", "3": "3-en-1920x1080.jpg", "5": "5-960x540.gif", "6": "6-en-1920x1080.jpg", "7": "7-en-1920x1080.jpg", "8": "8-en-1920x1080.jpg"}),
  "itch-free": dict(url="https://thijs-dortus.itch.io/click-joints", tekst=None, cover="F1-en-630x500.jpg", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif"], intekst=["8-en-1920x1080.jpg"], oud="itch:click-joints", kopie="itch_click-joints.html"),
- "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1e-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "467358"], oud="superhive:pro",
+ "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1e-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "347568"], oud="superhive:pro",
                    beeld={"2": "4-en-2400x1200.jpg", **{n: f"{n}-en-2400x1200.jpg" for n in "35678"}}),
 }
 if waarde("--vier") != "gif": W["itch-pro"]["rij"] = [f.replace("4-960x540.gif", "4-en-1920x1080.jpg") for f in W["itch-pro"]["rij"]]
@@ -151,7 +151,7 @@ def live(naam, w, map_):
 
 ALT = {"4": "3D render: our sample robot bends its elbows and one knee. Text: Elbows and knees that bend.", "5": "3D render: a ball joint at the shoulder and a hinge at the knee, up close",
        "3": "3D render: the same VRoid sample avatar in three poses: waving, hand on her hip, and one knee bent. Text: A new pose every day.",
-       "6": "Still from a Blender recording: the Figure from rig button next to our sample robot and its rig. Text: One button: Figure from rig",
+       "6": "Two stills from a Blender recording: a robot with its rig and the Figure from rig button, then the same robot in ten parts, each in its own color. Text: 1 Figure from rig. 2 See the ten parts. One button: Figure from rig.",
        "7": "3D render: our sample robot in one piece, and next to it the same robot in ten parts", "8": "3D render: left the free version with one joint, right Pro with nine joints on the same robot"}
 
 
