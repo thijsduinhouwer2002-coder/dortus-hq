@@ -81,3 +81,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 22 dec 2026 08:03 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 22 dec 2026 ±11:01 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 15ce3b1..004d6e1: `platformen/blender/keuring/2026-12-22-auto-blender-gewrichten-004d6e1.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer met curl of de live site en de winkelpagina's echt dezelfde 4.2-tekst hebben (A2). Zonder die controle klopt de titel niet. - Onderbouw "many joints" met een getal uit de e2e-log, of zeg het zwakker (A3). - Maak duidelijk of de 4.2-waarschuwing ook voor de gratis versie geldt (A5). - Splits de lange alinea op in korte regels (C1). - Controleer dat deze README niet in de zip op extensions.blender.org zit (B4). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
