@@ -1,90 +1,87 @@
-# Winkelset Click Joints Pro: stijlgids en shotlijst · V4, 22 dec 2026, 12:12 tot 12:25 NL
-**De regel: één kamer, één draaischijf, één licht, één kleurtaal. Alleen het figuur en de camera veranderen.** Dit vervangt alle losse stijlen (paars, oranje, wit, bureau). Concept, niets geplaatst.
-**Gezien bij Cleave (27 beelden bekeken):** elk verkoopbeeld speelt in dezelfde donkere kamer met grijze beeldjes op planken en warme lichtstrepen; delen in felle kleuren; grote figuren van heel verschillende soort; witte koppen met één accent; schermopnames met steeds hetzelfde label linksonder. De openingslus is 6,4 s met ongeveer tien drietallen.
-**Gezien bij ons (14 beelden):** vijf stijlen door elkaar. Van `trio.mp4` houden we kamer, draaischijf en beweging. Beter moet: gewrichten zichtbaar, figuren groter, meer soorten, sneller.
-Maten komen uit `animatiestudio/studio.py` of zijn een startwaarde (GOK); de toets in deel 7 beslist. Past op de tekst van V2 (`winkelset-tekst.md`): blok 1 = beeld 1, blok 2 = drietal (d) stil, blok 3 = beeld 6 naast D heel, blok 4 = beeld 4, blok 6 = beeld 5.
-## 1. Het decor: "de avondwerkplaats"
-Begin met `organisatie/codex/winkelbeelden/animatiestudio/studio.py` (Blender 5.3, Cycles, maten in meters). Schaal elk figuur in beeld naar 0,30 m hoog, de hond naar 0,23 m lang; toon dus geen maten. Wijzig alleen dit:
-| Onderdeel | Waarde |
-|---|---|
-| Achterwand en kast | wand `#111924`, staanders en planken `#222C3A`; smal houten randje aan de planken `#77402B` |
-| Op de planken | alleen grijze beeldjes `#5F6670`, zes stuks, eigen uitvoer: robot, hond, tekenpop, F, G, ridder. Hoogte 0,11 m, onscherp. **Weg: de gekleurde schijven en verfpotten** |
-| Tafel | effen, donker `#151C26`, ruwheid 0,35, zodat de schijf er zacht in spiegelt. **Weg: de groene mat en het houten blad** |
-| Sokkel | de ronde draaischijf uit studio.py: straal 0,12 m, `#222C3A`, dun mintlijntje `#49EDCF` in de rand. Altijd dezelfde, ook leeg |
-| Hoofdlicht | links voor (-0,38 / -0,40 / 0,51), vlak 0,43 m, 10 W, warm (1 / 0,82 / 0,63) |
-| Invullicht | rechts (0,40 / -0,14 / 0,36), vlak 0,35 m, 6 W, koel (0,57 / 0,82 / 1) |
-| Randlicht, nieuw | twee smalle vlakken achter het figuur (±0,34 / 0,20 / 0,42), 0,10 x 0,45 m, 8 W elk, `#CFE2FF`. Geeft een lichte rand om haar en schouders |
-| Planklicht | drie warme strips `#FFBB73`, zoals in studio.py |
-| Wereld | (0,06 / 0,08 / 0,105); weergave AgX Punchy |
-| Camera | 98 mm, `sensor_fit` VERTICAL, sensorhoogte 36, op 1,16 m, hoogte 0,33, gericht op z 0,15. Zo is het beeld in elk formaat 0,43 m hoog en blijft de schaal gelijk |
-| Scherpte | figuur volledig scherp, planken duidelijk onscherp (begin bij f/2,8 met focus op de borst; wordt een hand onscherp, dan f/4) |
-
-**Nooit in beeld:** houten bureau, groene of blauwe snijmat, kopje, toetsenbord, schilderijen, daglichtkamer, printer, filamentrollen, een hand, paarse of oranje achtergrond, witte achtergrond, AI-beeld, een tweede lettertype, klikgeluid, merken of bekende personages.
-## 2. De rolverdeling (aantallen uit onze eigen Pro-verslagen)
-| Rol | Figuur | Pro maakte | Waarom |
-|---|---|---|---|
-| **Hoofdrol** | **VRoid D** | 10 delen, 9 gewrichten | onze koper herkent zijn eigen avatar. Delen: `dortus-lokaal/hoofdbeeld-pro/stl/D`; eigen kleuren: `pose-2112-kleur` |
-| Bijrol 1 | Dortus-robot | 10 delen, 9 gewrichten | sterkste model, gewrichten goed te zien |
-| Bijrol 2 | Hond (`figuur_hond.py`) | 10 delen, 9 gewrichten | heel ander silhouet |
-| Bijrol 3 | Tekenpop (`figuur_tekenpop.py`) | 10 delen, 9 gewrichten | iedereen snapt meteen "poseerbaar" |
-| Bijrol 4 | VRoid F (kattenoren) | 9 delen, 8 gewrichten | tweede avatar, hoofd zit vast aan de romp |
-| Bijrol 5 | Ridder `Knight0-320` | 5 delen, 4 gewrichten | pantser, fantasy; schouders en knieën bewegen **niet** |
-
-**Alleen in de lus:** VRoid E en G, robot B (`STIJL_B`), mech Mike (7 delen, dunne benen, nooit dichtbij) en de Quaternius-ridder (6 delen, altijd driekwart). **Niet gebruiken:** Cat Pilot (rafels bij de schouders, zie `sjabloon/held/cat-heel.jpg`) en het aangeklede mensfiguur (door Thijs afgekeurd). E staat niet lokaal: ophalen uit release `voorbeeldfiguur-E`.
-D heeft bekende foutjes in pony en kraag (`animatiestudio/avatar.md`). Niet wegpoetsen: draai hem zo dat ze niet vooraan staan. Blijven ze zichtbaar op 1920 px, dan eerst een nieuwe uitvoer.
-## 3. De kleurtaal
-**Goud `#FFB020` = gewricht, en niets anders.** Kogel, pen, scharniertong en binnenkant van de kom, op elk figuur in elk beeld (ruwheid 0,28, metaal 0,35, gloed 0,15). Geen geel of oranje op andere delen.
-| Deel | Palet A (hoofdrol en links) | Palet B (midden) | Palet C (rechts) |
-|---|---|---|---|
-| hoofd | `#F4E6D2` | `#F4E6D2` | `#F4E6D2` |
-| romp | `#2BBFB0` | `#E8506A` | `#7A5CF0` |
-| bovenarmen | `#3F7BFF` | `#56C271` | `#FF7A9C` |
-| onderarmen en handen | `#FF7A9C` | `#3F7BFF` | `#2BBFB0` |
-| dijen | `#7A5CF0` | `#2BBFB0` | `#3F7BFF` |
-| onderbenen en voeten | `#56C271` | `#7A5CF0` | `#E8506A` |
-
-Zit een deel vast aan de romp, dan krijgt het de rompkleur. Snijvlakken: zelfde kleur, half zo licht. Plastic: ruwheid 0,48, geen textuur. Er zijn maar drie toestanden: **grijs** `#AEB4BD` (vóór), **delen** (palet) en **eigen kleur** (alleen D, alleen in beeld 2 en 3, met gouden gewrichten).
-## 4. Letters en labels (maten bij 1920 x 1080; andere formaten naar hoogte omrekenen)
-- **Kop:** Bricolage Grotesque 800 (`dortus-site/assets/fonts`), 104 px, regelhoogte 1,0, `#F7F4EE`, hooguit twee regels, links op x 96, onderkant op y 900. Eén woord mag goud zijn, alleen als het over het gewricht gaat. Geen omlijning, geen gloed, geen vak.
-- **Merk:** logo plus "Click Joints Pro", Inter 700, 34 px, linksboven op 96 / 72. **Renderlabel:** "3D render", Inter 600, 26 px, `#C9D1DC`, rechtsonder op 96 / 60 van de rand. Zijn de delen gekleurd: "3D render · colors show parts".
-- **Deellabel:** Inter 600, 30 px, wit in een pil `#0E131B` op 85%, met gouden lijn van 3 px naar het gewricht. Hooguit drie per beeld. Alles onder de 26 px vervalt. Zet uitleg in de winkeltekst.
-## 5. Acht beelden voor Gumroad (1920 x 1080, bewegend 1280 x 720)
-| # | Vraag van de koper | Wat je ziet | Camera | Tekst in beeld | Vorm |
-|---|---|---|---|---|---|
-| **1** | Is dit iets voor mijn figuur? | drie vakken naast elkaar, vier drietallen, zie onder | standaard, figuur 20 graden gedraaid | **Your character, made to pose.** | GIF, 5,6 s, lus |
-| **2** | Wat heb ik straks? | D in eigen kleur, speelse houding: arm omhoog, knie op, gouden elleboog en knie zichtbaar. Figuur rechts, 85% hoog | laag: z 0,20, 85 mm, afstand 0,83 m | **A new pose every day.** | stil |
-| **3** | Kan hij echt anders staan? | zelfde beeld als 2, camera vast. Drie houdingen: elleboog 84, 50, 16 graden, knie 62 naar 0. Steeds 0,5 s bewegen, 0,9 s stil | als 2 | **Elbows and knees that bend.** | GIF, 4,2 s, lus |
-| **4** | Wat voor gewrichten zijn het? | twee vakken. Links knie van de robot: scharnier schuift in elkaar en buigt tot de stop. Rechts schouder van D: kogel in de kom, rondje van hooguit 20 graden | dichtbij: 135 mm, gewricht 45% van de hoogte | **Ball joints. Hinges. Built in.** | GIF, 4 s, lus |
-| **5** | Hoeveel werk is het? | echte opname in Blender met de robot: rig kiezen, knop Figure from rig, delen in kleur. Achtergrond van het 3D-venster `#111924`, rand van de kamer eromheen | schermopname, muis vergroot | **One button: Figure from rig** | GIF, 6 s, wachttijd geknipt met label "sped up" |
-| **6** | Wat krijg ik eruit? | de tien delen van D netjes op de donkere tafel, gewrichten naar de camera | van boven, 40 graden, 70 mm | **10 parts. Export as STL.** | stil |
-| **7** | Werkt het met mijn rig? | raster van 3 x 2 vakken zoals de lus, in elk vak één rol, open, met pil: 9, 9, 9, 9, 8 en 4 joints | standaard per vak | **Different rigs, different joints.** | stil |
-| **8** | Waarom Pro en niet gratis? | twee vakken met de robot. Links één open gewricht, rechts alle negen. Pillen "Free" en "Pro" | standaard | **One joint. Or all nine.** | stil |
-
-**Beeld 1, per beeldje (20 per seconde, 112 beeldjes, 28 per drietal):**
-| Beeldjes | Wat gebeurt er |
-|---|---|
-| 0 en 1 | grijs en heel, in houding 1 |
-| 2 tot 9 | kleur springt aan, delen schieten langs hun eigen gewrichtsas open: snel weg, zacht stil. Goud komt vrij |
-| 10 tot 18 | open, het geheel draait 8 graden door. Nooit helemaal stil |
-| 19 tot 25 | delen schuiven terug, maar **in een andere houding** (houding 2). Dit doet Cleave niet en is onze hele belofte |
-| 26 en 27 | even vast, dan harde wissel naar het volgende drietal |
-
-Drietallen, links / midden / rechts: **(a)** F / robot / hond · **(b)** tekenpop / G / Mike · **(c)** Knight0 / E / robot B · **(d)** Quaternius-ridder / **D** / hond in andere houding en palet. Elk vak is 426 px breed met 1 px donkere lijn ertussen. Schaal per figuur vast tijdens de hele beweging: heel 70%, open 88% van de hoogte, hooguit 92% van de breedte (armen omlaag). De tekst staat onderin over de volle breedte, 56 px, op een donker verloop van 100 px dat de voeten vrij laat; lukt dat niet, dan zonder kop. GIF hooguit 5 MB. Lichte versies: delen boven 150.000 vlakken eerst terugbrengen, gewrichten niet.
-**Houdingen:** alleen binnen het bereik dat Pro voor dat figuur opschreef (json of README). Delen draaien om hun eigen as en mogen elkaar niet doorsnijden; anders een andere houding.
-**Superhive (2400 x 1200):** dezelfde acht, zelfde volgorde. Plek 1 stil: beeldje 14 van drietal (a) met kop. Plek 2: de lus als video. Of een GIF daar beweegt, is niet nagekeken. Extra breedte is alleen meer kamer links, het figuur wordt niet kleiner.
-## 6. Vierkant: BOOTH (1200 x 1200) en tegels
-Opnieuw renderen met een vierkante camera, niet afsnijden. Kop bovenaan (92 px, Japans Noto Sans JP 800), figuur eronder, 78% hoog. Alles stil; de lus via de YouTube-link.
-| Plek | Beeld | Japanse kop (concept, laten nalezen) |
+# Winkelset Click Joints Pro: stijlgids en shotlijst, versie 2 · V4, 22 dec 2026, 12:42 NL
+**De regel: één kamer, één draaischijf, één licht. Logo, letter en goud staan in elk beeld op dezelfde plek en betekenen hetzelfde. Alleen figuur en camera veranderen.** Concept, niets geplaatst.
+Versie 2 volgt op de eerste render (`dortus-uitgaven/winkelset-2212/stijl1`, script `ontwerp/winkelset/atelier.py`), `winkelset-top5.md` (N4) en `winkelset-vervanglijst.md` (V5). Waarden zijn startwaarden (GOK); de metingen in deel 7 beslissen.
+**Wat ik in de render zag:** de kamer klopt. Fout zijn:
+1. Planken en strips zijn het felst in beeld: strip 196 en plankrand 126 van 255, een beeldje 120. Het oog gaat naar de kast.
+2. Een beeldje staat recht achter het hoofd, en op tafel ligt een lichtvlek (gemiddeld 73 tot 79).
+3. **Goud zit op de verkeerde plek:** hele snijvlakken zijn goud (onder het hoofd, rond de mouwen, onder de rok), terwijl de nekkogel turquoise en de elleboogkogels blauw zijn. In elkaar gezet lijken de gouden randen een fout.
+4. D zonder gezicht is een paspop, en vijf effen kleuren maken er kinderspeelgoed van.
+## 1. Het decor, nieuwe waarden voor atelier.py
+| Onderdeel | Nu | Wordt |
 |---|---|---|
-| 1 | D open, palet A, goud goed zichtbaar | うちの子を、動くフィギュアに。("van mijn avatar een beweegbaar figuur") |
-| 2 | beeld 2 | ポーズは、自由に変えられる。(alleen bij de twee getoonde houdingen) |
-| 3 | beeld 4, boven en onder in plaats van naast elkaar | ボール関節とヒンジ |
-| 4 / 5 / 6 | beeld 5 / 6 / 7 | ボタンひとつで分割 / 10パーツ・STL書き出し / リグで結果は変わります |
+| Houten voorrand (`HOUT`) | `#77402B` | **weg**; plank zelf `#1B232E`, ruwheid 0,6 |
+| Lichtstrips (`WARM`) | `#FFBB73`, gloed 5,0 | `#FFD9B0`, gloed 2,0. Doel gemeten: hooguit 100 |
+| Planklampen | 3,2 W, kleur (1 / 0,66 / 0,37) | 1,4 W, kleur (1 / 0,80 / 0,62) |
+| Beeldjes (`GRIJS`) | 15 stuks, `#5F6670` | **5 stuks**, `#3A414B`, alleen in de vakken links en rechts, nooit achter het figuur. Doel: hooguit 55 |
+| Kast en achterwand | y -0,53 en -0,62 | 0,27 m verder naar achteren, dus vanzelf waziger |
+| Tafel | `#151C26`, ruwheid 0,33 | `#0E131B`, ruwheid 0,55. Doel: 25 tot 40, geen vlek |
+| Rand in de schijf (`MINT`) | gloed 2,2 | gloed 1,4 |
+| Hoofdlicht | 13 W, 0,40 m, (1 / 0,86 / 0,70) | 15 W, 0,30 m, (1 / 0,93 / 0,85): meer vorm, wit blijft wit |
+| Invullicht / randlichten | 5 W / 11 W elk | 3,5 W / 16 W elk: het figuur komt los van de achtergrond |
+| Scherpte | f/3,2 | **f/5,6**, scherp op het gezicht. Bij f/3,2 worden handen onscherp (uitgerekend) |
+| Doorschijnen (`sss`) | 0,10 | 0 voor robot, hond en ridder; 0,05 voor huid |
 
-**Tegels (alle producten, 1200 x 1200):** zelfde kamer, zelfde schijf, één figuur 85% hoog, alleen de productnaam (120 px, hooguit drie woorden) en "3D render". Pro: D open. Free: robot met één open gewricht. Bind: D met gebogen arm, delen dicht. Bundel: D en robot. Gratis figuur: D in eigen kleur. Moet leesbaar zijn op 120 px.
-## 7. Eerlijk, en wanneer is het goed
-- Op elk beeld "3D render". Nooit: geprint, klikt vast, past, blijft staan, elk model. Kleur zit niet in de STL; dat staat in de tekst eronder. Bij beeld 7 in de tekst: "Results vary by model."
-- **Meten:** helderheid van het figuur gemiddeld 120 tot 190 (van 255), achtergrond 15 tot 40. Verschil tussen de acht beelden in achtergrond hooguit 8.
-- **Kijken op 400 px breed:** zie je in elk beeld goud? In één tel welk figuur? Kop leesbaar? Leg de acht naast elkaar: één wereld, geen uitschieter.
-- **Naast Cleave leggen** op gelijke grootte, daarna één aparte keurder en de blinde test. Onder een 8: niet plaatsen.
-- **Volgorde van werken:** 1. leeg decor met D, stil, laten zien aan Thijs. 2. Drietal (a) als proef van 1,4 s. 3. Pas dan de rest. Zo gaat er geen middag verloren aan een decor dat Thijs niet mooi vindt.
+**Camera, één figuur stil:** 98 mm, `sensor_fit` VERTICAL 36, afstand 0,97 m, hoogte 0,24, doel z 0,148. Schaal elk figuur naar 0,30 m hoog (de hond naar 0,23 m lang); dat vult dan **84%** van de hoogte. Open: afstand 1,07, doel z 0,18 en spreiding `uit` 0,6, dan past het net. De voorkant van de schijf mag onderin afgesneden zijn. Liggend beeld: figuur met het midden op x 1300 van 1920.
+**Nooit in beeld:** houten bureau, snijmat, kopje, toetsenbord, schilderijen, daglichtkamer, printer, filamentrollen, hand, paars, oranje of wit als achtergrond, AI-beeld, tweede kopletter, prijs, merken of bekende personages.
+## 2. Rollen
+**Hoofdrol: de Dortus-robot** (10 delen, 9 gewrichten). Breed, vizier met lichtjes, gewrichten goed te zien. Neem het aantal altijd uit het verslag van de uitvoer die je rendert: in eerdere runs was het soms 8.
+**Een model van V3 (`winkelset-modellen.md`, was er om 12:42 nog niet) neemt de hoofdrol over als het alles haalt:** licentie staat verkoopbeelden toe en is met link nagekeken; Pro maakt minstens 7 gewrichten; elk deel is één stuk zonder rafels; op 120 px herken je wat het is.
+| Bijrol | Pro maakte | Kleur | Waarvoor |
+|---|---|---|---|
+| **VRoid D** | 10 delen, 9 gewrichten | **altijd eigen kleur met gezicht** | de VRoid-koper herkent zichzelf |
+| Hond (`figuur_hond.py`) | 10, 9 | palet B | ander silhouet |
+| Tekenpop (`figuur_tekenpop.py`) | 10, 9 | palet C | meteen "poseerbaar" |
+| VRoid F, kattenoren | 9, 8 | eigen kleur | tweede avatar |
+| Ridder `Knight0-320` | 5, 4 | palet C | fantasy; schouders en knieën bewegen niet |
+
+Alleen in de lus: VRoid E en G (eigen kleur), robot B, mech Mike, Quaternius-ridder. Goede modellen van V3 vervangen deze vier als eerste. Niet gebruiken: Cat Pilot (rafels) en het aangeklede mensfiguur.
+**Gezicht van D:** kleur van de bron op de Pro-delen, zoals in `pose-2112-kleur`. Niets bijtekenen, geen gaten verbergen. Op het beeld staat dan "3D render · paint not included" en in de tekst eronder: "Colors and faces are painted on for these renders. STL files carry no color." Zijn de spleten in de pony te zien op 1920 px, draai hem dan of maak eerst een nieuwe uitvoer.
+## 3. Kleurtaal
+**Goud `#FFB020` = gewricht.** Alleen kogel, pen, scharniertong en de binnenkant van de kom; ruwheid 0,22, metaal 0,35, gloed 0,15. Snijvlakken krijgen de kleur van hun deel, half zo licht. `GOUDVLAK` in atelier.py pakt nu elk vlak dat niet materiaal 0 is; kies in plaats daarvan de vlakken binnen de kogelstraal of rond de scharnieras. **Toets:** in elkaar gezet zie je bijna geen goud, open zie je bij elk gewricht goud.
+| Deel | Robot | Palet B | Palet C |
+|---|---|---|---|
+| hoofd en romp | `#F3F1EA` | `#E8506A` | `#7A5CF0` |
+| bovenarmen en dijen | `#2F62FF` | `#F4E6D2` | `#2BBFB0` |
+| onderarmen en handen | `#FF5A6E` | `#3F7BFF` | `#FF7A9C` |
+| onderbenen en voeten | `#2BBFB0` | `#2BBFB0` | `#F4E6D2` |
+
+Drie kleuren plus wit of crème per figuur, niet zes. De robot houdt zijn donkere vizier, lichtblauwe ogen en antraciet buizen; alleen het pantser krijgt de deelkleur. Zijn oranje vervalt, dat lijkt op goud. Vóór = grijs `#AEB4BD`.
+## 4. Vaste plekken (1920 x 1080; andere formaten naar hoogte omrekenen)
+- **Logo** met "Click Joints Pro", Inter 700, 34 px: altijd linksboven, 96 / 72. **"3D render"**, Inter 600, 26 px, `#C9D1DC`: altijd rechtsonder, 96 / 60 van de rand.
+- **Kop:** Bricolage Grotesque 800, 96 px, `#F7F4EE`, hooguit drie regels, altijd links tussen x 96 en 760, onderkant y 900. Eén woord goud, alleen als het over gewrichten gaat.
+- **Pil:** Inter 600, 30 px, wit op `#0E131B` 85%, gouden lijn van 3 px. **Kop en pillen samen hooguit 8 woorden**, logo en renderlabel niet meegeteld. Uitleg hoort in de winkeltekst.
+## 5. Acht beelden voor Gumroad (stil 1920 x 1080, bewegend 1280 x 720)
+| # | Vraag | Wat je ziet | Tekst | Vorm |
+|---|---|---|---|---|
+| **1** | Wat is dit? | robot groot vooraan, open, op x 1300; D links en hond rechts erachter, kleiner, ook open. Alles rechts van x 780 | **Your character, made to pose.** | **stil** |
+| **2** | Ook voor mijn figuur? | de lus: drie vakken, vier drietallen | geen kop, alleen logo en label | GIF, 5,6 s |
+| **3** | Wat heb ik straks? | D met gezicht, arm omhoog, knie op, 84% hoog | **A new pose every day.** | stil |
+| **4** | Staat hij echt anders? | robot, camera vast, drie houdingen: elleboog 20, 60, 90 en knie 0, 40, 80 graden; 0,5 s bewegen, 0,9 s stil | **Elbows and knees that bend.** | GIF, 4,2 s |
+| **5** | Welke gewrichten? | twee vakken, 135 mm, gewricht 45% hoog: knie buigt tot de stop, schouder draait hooguit 20 graden | **Ball joints. Hinges. Built in.** | GIF, 4 s |
+| **6** | Hoeveel werk? | echte opname met de robot: rig kiezen, knop, delen. 3D-venster `#111924` | **One button: Figure from rig** (pil "sped up") | GIF, 6 s |
+| **7** | Wat krijg ik? | de tien delen van de robot op tafel, van boven (40 graden, 70 mm), goud naar de camera | **10 parts. Export as STL.** | stil |
+| **8** | Waarom niet gratis? | twee robots: links één open gewricht, rechts alle negen; pillen "Free" en "Pro" | **One joint. Or all nine.** | stil |
+
+De lus staat ook bovenaan de tekst. "Different rigs, different joints" (zes figuren met hun aantal: 9, 9, 9, 9, 8, 4) wordt beeld **T** in de tekst, met "Results vary by model". **Oude nummers in V2 en V5:** 1 = nu 1 en 2; 2 tot 6 = nu 3 tot 7; 7 = T; 8 = 8.
+**De lus:** 20 beeldjes per seconde, 28 per drietal. 0 en 1 grijs en heel; 2 tot 9 kleur aan, snel open en zacht stil; 10 tot 18 open, draait 8 graden door; 19 tot 25 dicht **in een andere houding**; 26 en 27 vast, dan harde wissel. Vak 426 x 720, camera op 1,07 m, doel z 0,18, spreiding 0,5: open 90%, heel ongeveer 77%, schaal vast per figuur. Drietallen: (a) D / robot / hond · (b) tekenpop / F / Mike · (c) Knight0 / E / robot B · (d) Quaternius-ridder / G / hond in palet C.
+**Houdingen:** alleen binnen het bereik in het Pro-verslag, om de eigen as, zonder dat delen elkaar snijden. Ook de hoeken van beeld 4 eerst nakijken.
+## 6. Alle formaten (opnieuw renderen met die camera, niet afsnijden)
+| Plek | Formaat | Beelden |
+|---|---|---|
+| Superhive | 2400 x 1200, **alleen stil** | 1, 3, 4, 5, 6, 7, 8 (van GIF's het beste beeldje); bewegend alleen als YouTube-film |
+| BOOTH Pro | 1200 x 1200, stil, kop boven (92 px, Noto Sans JP 800), figuur 78% | 1 うちの子を、動くフィギュアに。 · 3 ポーズを変えて楽しめる。 · 5 ボール関節とヒンジ · 6 ボタンひとつで分割 · 7 10パーツ・STL書き出し · T リグで結果は変わります. Laten nalezen; pas na 29 dec |
+| Tegels | 1200 x 1200 en **1920 x 1080** | Pro: robot open. Bundel: robot en D. Bind: D, zelfde houding, voor en na. Gratis figuur: D met gezicht. Productnaam 120 px, leesbaar op 120 px breed |
+| itch | cover **630 x 500**, twee stuks (Pro, Free); **GIF hooguit 3 MB** | 2, 4, 5, 6 op 960 x 540, 15 per seconde, 96 kleuren; nog te zwaar: twee drietallen |
+| Gumroad-profiel | **1920 x 800** | robot, D en hond, kop links |
+| dortus.com deelbeeld | **1200 x 630**, ook Japans | 1, tegel Free, tegel Bind |
+| dortus.com staand | **800 x 1000**, vier stuks van D | houding, dicht, open, knie gebogen; zonder kop |
+| Makerspakket | **1080 x 1920**, Engels en Japans | 1, figuur in het midden, kop boven |
+
+**Gratis versie, eigen beelden zonder Pro** (Extensions, BOOTH gratis, itch Free, Gumroad Free): zelfde kamer, logo "Click Joints", nergens het woord Pro, geen rig, geen scharnier, nooit meer dan één gewricht open. **F1** robot, één open kogel in de schouder: "Add a ball joint. Free." **F2** drie vakken: plek kiezen, gewricht staat erin, arm in een andere stand: "Pick a spot. Place a joint." **F3** echte opname daarvan, stil en als GIF. Beeld 8 alleen in onze eigen winkels, niet op Extensions. Extensions pas na 26 dec, samen met 0.1.15.
+Bij Gumroad GIF's hooguit 5 MB. Verwijderen van oude beelden vraagt eerst een ja van Thijs (V5, deel 4).
+## 7. Wanneer is het goed
+- **Meten op 1920 x 1080:** figuur gemiddeld 120 tot 190, achtergrond links 15 tot 35 (nu 53 tot 56), niets in de achtergrond boven 110. Verschil in achtergrond tussen de beelden hooguit 8.
+- **Kijken op 400 px:** figuur eerst, kast als laatste. Goud zichtbaar in elk open beeld. Kop leesbaar. Alles naast elkaar: één wereld.
+- **Eerlijk:** nooit "geprint", "klikt vast", "past", "blijft staan" of "elk model". Altijd "3D render".
+- **Naast Cleave** op gelijke grootte, dan één aparte keurder en de blinde test. Onder een 8: niet plaatsen.
+- **Volgorde:** 1. robot open en dicht in de nieuwe kamer, plus D met gezicht. 2. Die drie aan Thijs. 3. Drietal (a) als proef van 1,4 s. 4. Beeld 1 en 2. 5. De rest.

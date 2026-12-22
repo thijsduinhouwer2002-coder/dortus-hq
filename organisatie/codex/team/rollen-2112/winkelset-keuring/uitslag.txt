@@ -1,0 +1,76 @@
+IJKING, 22 dec 2026, 12:36 NL (Cleave staat niet in de repo)
+OK   familie (27 beelden): tint 100%, licht 96%, tekst 67%
+OK   mengelmoes (8 beelden): tint 50%, licht 88%, tekst 38%
+OK   tint: 100% van 400 trekkingen van 8 is eenvormiger dan de mengelmoes
+     hele uitslag bij 8 beelden: 98% van de trekkingen heet familie
+     aangewezen  00 | achtergrond is koeler en roder (12 van de familie af); tekst staat of is anders: links 6%, onder 56%, letter 9.4% hoog (familie 7%, 94%, 3.5%)
+     aangewezen  03 | tekst staat of is anders: links 3%, onder 19%, letter 5.0% hoog (familie 7%, 94%, 3.5%)
+     aangewezen  05 | achtergrond is warmer en roder (12 van de familie af); tekst staat of is anders: links 13%, onder 42%, letter 7.4% hoog (familie 7%, 94%, 3.5%)
+     aangewezen  07 | achtergrond is koeler en roder (19 van de familie af); tekst staat of is anders: links 5%, onder 37%, letter 5.5% hoog (familie 7%, 94%, 3.5%)
+     aangewezen  09 | tekst staat of is anders: links 14%, onder 37%, letter 5.7% hoog (familie 7%, 94%, 3.5%)
+     aangewezen  10 | tekst staat of is anders: links 53%, onder 86%, letter 5.9% hoog (familie 7%, 94%, 3.5%)
+     aangewezen  12 | achtergrond is warmer en roder (81 van de familie af); achtergrond is lichter (64 tegen 26); tekst staat of is anders: links 6%, onder 20%, letter 9.9
+     aangewezen  14 | tekst staat of is anders: links 47%, onder 17%, letter 3.1% hoog (familie 7%, 94%, 3.5%)
+     extra studio: familie, tint 100%, licht 100%, tekst 50%, afwijkers ['click-bind-1200', 'click-cuts-1200', 'cosplay-sword-1200', 'split-pro-1200']
+KLAAR: alles zoals verwacht
+
+ONZE GUMROAD-PAGINA VAN 22 DEC, met --stijl
+Dubbel, telt één keer: 01 = 00; 02 = 00; 04 = 03; 06 = 05; 08 = 07; 11 = 10
+Niet te lezen: 13.bin
+
+beeld          licht  rood  warm  figuur  hoogte   goud  kop (links, onder, letter)
+00                30     6   -12     20%     62%   0.0%  6%, 56%, 9.4%
+03                18     5   -12     11%     62%   1.3%  3%, 19%, 5.0%
+05                71     5     9     91%    100%   0.2%  13%, 42%, 7.4%
+07                35    14   -14     22%     82%   1.0%  5%, 37%, 5.5%
+09                38     1    -3     37%     96%   0.0%  14%, 37%, 5.7%
+10                20     4    -9     32%     71%   3.1%  53%, 86%, 5.9%
+12               139    47    64     38%     90%   7.4%  6%, 20%, 9.9%
+14                36     0    -0      0%      8%   0.0%  47%, 17%, 3.1%
+
+Zelfde kleurtint achter het figuur: 50% (minstens 80%)
+Vergelijkbaar licht:                88% (minstens 80%)
+Tekst op dezelfde plek en maat:     38% van 8 beelden met tekst (minstens 60%)
+
+AFWIJKER 00: tekst staat of is anders: links 6%, onder 56%, letter 9.4% hoog (familie 14%, 37%, 5.7%)
+AFWIJKER 03: tekst staat of is anders: links 3%, onder 19%, letter 5.0% hoog (familie 14%, 37%, 5.7%)
+AFWIJKER 05: achtergrond is warmer (18 van de familie af)
+AFWIJKER 07: achtergrond is koeler en roder (11 van de familie af)
+AFWIJKER 10: tekst staat of is anders: links 53%, onder 86%, letter 5.9% hoog (familie 14%, 37%, 5.7%)
+AFWIJKER 12: achtergrond is warmer en roder (84 van de familie af)
+AFWIJKER 12: achtergrond is lichter (64 tegen 13)
+AFWIJKER 12: tekst staat of is anders: links 6%, onder 20%, letter 9.9% hoog (familie 14%, 37%, 5.7%)
+AFWIJKER 14: achtergrond is warmer (10 van de familie af)
+AFWIJKER 14: tekst staat of is anders: links 47%, onder 17%, letter 3.1% hoog (familie 14%, 37%, 5.7%)
+KLEIN    03: kop op 120 breed niet te lezen (3.4 px)
+KLEIN    03: figuur vult maar 11% van het beeld
+KLEIN    05: 2 regel(s) tekst op 390 breed onleesbaar klein
+KLEIN    07: kop op 120 breed niet te lezen (3.7 px)
+KLEIN    07: 10 regel(s) tekst op 390 breed onleesbaar klein
+KLEIN    09: kop op 120 breed niet te lezen (3.9 px)
+KLEIN    09: 1 regel(s) tekst op 390 breed onleesbaar klein
+KLEIN    10: 1 regel(s) tekst op 390 breed onleesbaar klein
+KLEIN    12: figuur valt weg: licht 130 op achtergrond 139
+KLEIN    14: kop op 390 breed maar 8 px hoog (minstens 9)
+KLEIN    14: kop op 120 breed niet te lezen (2.5 px)
+KLEIN    14: figuur vult maar 0% van het beeld
+STIJL    00: figuur 102, moet 120 tot 190
+STIJL    00: geen gouden gewricht te zien
+STIJL    00: kop links 6%, letter 9.4%; gids: links 5%, letter 3 tot 8,5%
+STIJL    03: achtergrond 18 van de reeks af (hooguit 8)
+STIJL    05: achtergrond 71, moet 15 tot 40
+STIJL    05: achtergrond 35 van de reeks af (hooguit 8)
+STIJL    05: kop links 13%, letter 7.4%; gids: links 5%, letter 3 tot 8,5%
+STIJL    09: figuur 114, moet 120 tot 190
+STIJL    09: geen gouden gewricht te zien
+STIJL    09: kop links 14%, letter 5.7%; gids: links 5%, letter 3 tot 8,5%
+STIJL    10: achtergrond 16 van de reeks af (hooguit 8)
+STIJL    10: kop links 53%, letter 5.9%; gids: links 5%, letter 3 tot 8,5%
+STIJL    12: achtergrond 139, moet 15 tot 40
+STIJL    12: achtergrond 103 van de reeks af (hooguit 8)
+STIJL    12: kop links 6%, letter 9.9%; gids: links 5%, letter 3 tot 8,5%
+STIJL    14: figuur 118, moet 120 tot 190
+STIJL    14: geen gouden gewricht te zien
+STIJL    14: kop links 47%, letter 3.1%; gids: links 5%, letter 3 tot 8,5%
+
+UITSLAG: MENGELMOES, 7 van 8 beelden wijken af, 7 missen de stijlgids. Daarna de tien vragen met het oog.
