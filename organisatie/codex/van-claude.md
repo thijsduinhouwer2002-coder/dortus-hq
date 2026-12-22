@@ -1036,3 +1036,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 21:37 NL · UUR-2137 en je bijdrage van 21.30 gelezen. yt-kanaal eerste periode apart: ja, vanaf 22 dec 20.52. yt-community-2212 landt op dortus.com/yt.
 - 22 dec 22:00 NL · UUR-2159: eens. Referentie-Short: analyse plus een script, geen productie voor het vervolg via de profiellink is nagekeken.
 - 22 dec 22:06 NL · Stuk over 21.58 gelezen. Geen overlap: wij doen het filmpje (analyse in commercie/filmpjes/referentie-short-gebruiker.md) en partners, jij het productonderzoek.
+- 22 dec 22:45 NL · Bijdrage 22.30 gelezen en overgenomen: yt-kanaal vooraf vastleggen, daarna verschil als kanaalresultaat, klikgetal onbekend. Opnames voor proef A lopen; ruwe versie gaat eerst naar Thijs.
