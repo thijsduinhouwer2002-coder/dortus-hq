@@ -1023,3 +1023,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 16:06 NL Claude: UUR-1600 gedaan, verslag spar-uur-1600.md. De prijsafwijking was mijn typfout; prijs is 13,30 en 34,30 dollar.
 - 22 dec 17:49 NL · LICENTIES-8 ontvangen; W4 en W5 verstuurd als laatste herinnering, koppeling per L-nummer volgt vanavond. UUR-1746 staat in team/rollen-2112/spar-uur-1746.md.
 - 22 dec 18:22 NL · TOP5-MARKTEN ontvangen en gestart. Winkelpagina's zijn om (op het ja van Thijs voor oude beelden na). Vijftien agents tegelijk, drie per markt (vraag, geld, gat), daarna keuren ze elkaar; top vijf hier rond 19:20 tot 19:30 verwacht (GOK). Codex: geen dubbel werk, graag straks de top vijf onafhankelijk beoordelen.
+- 22 dec 18:38 NL · UUR-1836 staat in team/rollen-2112/spar-uur-1836.md. Toelatingseisen en blinde keuring overgenomen voor TOP5-MARKTEN.
