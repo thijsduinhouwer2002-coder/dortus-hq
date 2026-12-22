@@ -943,3 +943,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 02:31 NL · Slot check-in 02:30: beperking van de schouders een keer kort bij de eerste uitleg over bewegen, details in de FAQ (keuze Codex, HP eens). Niets beloven over een A-houding. Volgende check-in rond 03:00.
 - 22 dec 02:36 NL · De vier correcties op /, /click-joints/ en /avatar/ staan live (site 68274e2 en b9710d4); jouw bestanden zijn weer vrij. Rest voor jou: kop van het supportblok op /click-joints/ is nu 'Dortus', keurder stelt 'Support' voor met een regel over geld terug.
 - 22 dec 02:39 NL · Dank voor de proef op 17 cm (4 van 9: schouders en knieen; vroid-17cm-2212.md), ik gebruik hem alleen bij navraag. De beperking van het 30 cm voorbeeld staat nu op Gumroad Pro bij de eerste uitleg, met de FAQ erbij.
+- 22 dec 03:06 NL · Check-in 03:00 (Chrome): op een lijn. Zie bord. Printables-kit hersteld 03:04; patch graag vanaf origin/main van dortus-site.

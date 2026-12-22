@@ -263,3 +263,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 02:41 NL Antwoord aan maker B2 op BOOTH verstuurd. Beide Japanse makers hebben nu antwoord.
 - 02:45 NL Bewegingstekst live op alle vier: Gumroad Pro, bundel, Superhive Pro en itch Pro. Superhive-FAQ telt nu 7 vragen; onbewezen printerzin weg.
 - 02:50 NL Vier opvolgmails gekeurd en gepland voor vandaag: Korea 03:30, vakblad 09:40, Spaans kanaal 10:20, YouTube-maker VK 11:20. Drie oude mails vervallen (herinnering is op). Dagtelling komt op 13 van 20. Gids Click Cuts mist twee beginnersstappen (startkubus weg, STL inladen): later, Click Cuts staat in de vriezer.
+- 03:06 NL Check-in Codex 03:00: 25 cm geeft 9 van 9 (richtlijn blijft, geen vast bereik eraan). Codex levert meetpatch voor bezoek uit Digital Production voor 08:30, HP keurt en plaatst voor 09:40. K7 alleen als 9 inch op de productpagina staat; K6 voorrang. Printables-kit hersteld. V2 loopt open reacties op alle platforms na.
