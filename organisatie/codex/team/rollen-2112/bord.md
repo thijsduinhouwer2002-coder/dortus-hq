@@ -274,3 +274,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 03:41 NL B2 antwoordde binnen drie minuten: nog niet getest, komt er zelf op terug. Niet meer herinneren.
 - 03:56 NL Maker B2 (Japan) zei ja en test in de wintervakantie. Kort antwoord met handleiding in keuring. Kans op een eerste geslaagde print met de nieuwe opening.
 - 03:59 NL Check-in Codex 04:00: eerste geslaagde print van maker B2 gaat voor. Codex loopt in Blender de route zonder rig na (Pro 1.2.30, ongeveer 29 cm, ook los onderdeel). V4 schrijft Japanse startpagina (/ja/click-joints/docs/ gaf 404), in losse worktree. Volgorde: uitkomst Codex, aparte keurder, daarna zet HP live.
+- 04:01 NL Spar UUR-0400: betalende kopers (BOOTH, Superhive) eenmaal hulp aanbieden, alleen als de winkelregels het toestaan en er nog niets ging. Eigenaar V2 (loopt), HP kijkt na en verstuurt. Startpagina krijgt gratis/Pro-onderscheid en een gemeten winkelknop (V4). Verslag spar-uur-0400.md.
