@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T013129",
+   "namespace": "dortus",
+   "value": "Hoeken in winkeltekst: gratis kit D is met nieuwere code gemaakt dan verkochte 1.2.30; meting van de verkochte zip staat in pilot-pro/bron-controle.json. De lijst in Pro toont het bereik per gewricht, niet waar een arm het lijf raakt, en Bend kleurt binnen dat bereik niets rood.",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797903090166,
+   "updatedAt": 1797903090166
+  }
+ ]
+}
