@@ -88,3 +88,29 @@ Geen.
 - De twee donkere restjes meenemen als de rechtercirkel zijn lichtere knie krijgt (moet 3 van het detail). Niet op wachten met plaatsen.
 
 Let op bij plaatsen: gebruik de bestanden met tekst, niet `blank-vergelijk-r2-*`. Die missen "Renders" en "Results vary by model."
+
+# Nakeuring detail R2, di 22 dec 2026 01:40 NL, Daan
+Wat ik keurde: alleen moet 3 en 4 op `detail-r2-1920.jpg` en `detail-r2-2400.jpg`, commit 4d65d15de2. Dit vervangt het nee voor het detail hierboven.
+
+| Maat | Akkoord | Cijfers |
+|---|---|---|
+| detail-r2-1920.jpg (Gumroad Pro, laatste beeld, in plaats van het paneel) | **ja** | 8 / 8 / 8, krap |
+| detail-r2-2400.jpg (Superhive Pro, na de vergelijking) | **ja** | 8 / 8 / 8, krap |
+
+| # | Vraag | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|---|
+| 1 | Knie op 320 px | Ja. Beide helften zijn nu grijs met elk een goudkleurige as, dus je ziet twee delen die in elkaar horen. In de vorige versie was dat een zwart gat. De kop "Hinge knee" helpt nog steeds. | feit / oordeel | hoog |
+| 2 | Kleurranden | Rustig genoeg. De harde trapjes zijn weg. Op volle maat zijn de randen nu wat pluizig, vooral wit tegen grijs op het onderbeen; op 1005 px licht te zien, op telefoonmaat niet. | feit / oordeel | hoog |
+| 3 | Verder iets veranderd? | Niet in de tekst, "3D render", de camera of de vormen die je ziet. Het verschil zit in de knie en in de kleurranden bij de schouder, zoals bedoeld. | feit, beeldverschil gemeten | hoog |
+| 4 | Iets nieuws stuk? | Klein: achter de kom van de schouder zit een gestreept vlekje (1920: rond x 1570, y 530). Alleen op volle maat. | feit | hoog |
+
+Naast Cleave plek 3: die toont meer soorten en is strakker afgewerkt. Wij tonen ze op een echte figuur en veel groter, en dat leest op de telefoon beter.
+
+**Vergelijk-licht tegen de live vergelijk-r2:** de kniecirkel is iets duidelijker en verder is alles gelijk, maar het verschil is te klein om er de galerij voor open te halen; laat hem weg, tenzij je dat beeld toch al vervangt.
+
+## Moet
+Geen.
+
+## Kan
+- Pluizige randen en het gestreepte vlekje bij een volgende render. Niet op wachten.
+- Gebruik de bestanden met tekst, niet `blank-detail-r2-*`: daar ontbreekt "3D render".
