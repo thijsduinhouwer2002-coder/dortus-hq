@@ -1,4 +1,4 @@
-# Keuring bedankmail Click Cuts aan Dmytro, 14 dec 2026, keurder (agent)
+# Keuring bedankmail Click Cuts aan [naam bij Thijs], 14 dec 2026, keurder (agent)
 Wat ik keurde: commercie/plaatsrij/2026-12-14-bedank-click-cuts.md (onderwerp en tekst, plus de notities erboven)
 Akkoord: ja
 
