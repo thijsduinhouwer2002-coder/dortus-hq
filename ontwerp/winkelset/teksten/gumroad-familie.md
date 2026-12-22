@@ -41,7 +41,7 @@ Advies: alleen de twee gratis titels wijzigen, de zoekwoorden blijven erin. Pro 
 | Click Cuts | groot model valt uiteen in delen, met printerbed | Blender: Split to fit, delen worden groen | snijvlak met pen, pengat en nummer | proefblokje |
 | Click Bind | VRoid D, Before en After | paneel met knop en verslag | hand met gebogen vingers | |
 | Zwaard | heel zwaard, delen en printerbed | vijf delen op volgorde | snijvlak met 2-3 | |
-| VRoid-figuur | figuur D in houding en in tien delen | twee of drie houdingen | proefgewrichten | |
+| VRoid-figuur | figuur D in houding en in tien delen | links kleur, rechts grijze STL | later: heel, delen, stap | |
 
 - **Figuur: alleen D met rok**, uit de kit van 16 dec. Nooit figuur G (8 gewrichten). Zolang het oude paarse beeld met korte broek er staat, moet deze zin erbij: `The pictures show an earlier version with shorts; the kit you download has the skirt.`
 - Geen beeld klaar? Laat ook het cursieve bijschrift eronder weg.

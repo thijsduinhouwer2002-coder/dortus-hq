@@ -35,15 +35,6 @@
    "zd": 0.15,
    "lens": 98,
    "f": 5.6
-  },
-  "buste": {
-   "uit": 0,
-   "draai": -20,
-   "afst": 0.38,
-   "zc": 0.17,
-   "zd": 0.15,
-   "lens": 98,
-   "f": 11
   }
  },
  "houdingen": {
@@ -95,32 +86,12 @@
     "1200x1600"
    ]
   },
-  "kit-gezicht": {
-   "wat": "gratis kit D, hoofd dichtbij in renderkleur",
+  "kit-pose-grijs": {
+   "wat": "gratis kit D, zelfde opname als kit-pose maar grijs: zo is de STL",
    "figuur": "kit-d",
-   "camera": "buste",
-   "houding": "D_ZWAAI",
-   "kleur": "eigen",
-   "doel": "head",
-   "schuif": [
-    0,
-    -0.02
-   ],
-   "maten": [
-    "1200x1600"
-   ]
-  },
-  "kit-grijs": {
-   "wat": "zelfde opname zonder kleur: zo is de STL",
-   "figuur": "kit-d",
-   "camera": "buste",
+   "camera": "paneel-dicht",
    "houding": "D_ZWAAI",
    "kleur": "grijs",
-   "doel": "head",
-   "schuif": [
-    0,
-    -0.02
-   ],
    "maten": [
     "1200x1600"
    ]
@@ -188,7 +159,7 @@
    "merk": "",
    "kop": "Free VRoid\nfigure STL",
    "goud": "Free",
-   "kopmaat": 1.2,
+   "kopmaat": 1.0,
    "formaten": [
     "1200x1200"
    ]
@@ -216,16 +187,16 @@
    "naam": "gratis-stl",
    "panelen": [
     {
-     "render": "kit-gezicht",
-     "midden": true,
+     "render": "kit-pose",
      "pil": "Render colors",
-     "pilkant": "rechts"
+     "pilkant": "rechts",
+     "midden": true
     },
     {
-     "render": "kit-grijs",
-     "midden": true,
+     "render": "kit-pose-grijs",
      "pil": "Your STL",
-     "pilkant": "rechts"
+     "pilkant": "rechts",
+     "midden": true
     }
    ],
    "merk": "Dortus",

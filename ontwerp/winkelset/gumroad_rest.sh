@@ -16,13 +16,14 @@ if [ "$ALLEEN" != bind ] && { [ ! -f $W/figuren/kit-d.blend ] || [ $R/bouw_kit_d
   "$B" -b $U/winkelset-2212/figuren/vroid-d.blend --factory-startup --python-exit-code 1 --python $R/bouw_kit_d.py -- $U/kit-d-printables-2026-12-22 $W/figuren/kit-d.blend > $W/logs/bouw-kit.log 2>&1 || fout bouw-kit
   grep -a "\[kit-d\]" $W/logs/bouw-kit.log
 fi
-LIJST="bind-voor bind-na kit-pose kit-open kit-gezicht kit-grijs"; BEELD=bind-tegel,bind-hoofd,gratis-tegel,gratis-hoofd,gratis-stl
-[ "$ALLEEN" = bind ] && LIJST="bind-voor bind-na" && BEELD=bind-tegel,bind-hoofd; [ "$ALLEEN" = gratis ] && LIJST="kit-pose kit-open kit-gezicht kit-grijs" && BEELD=gratis-tegel,gratis-hoofd,gratis-stl
+LIJST="bind-voor bind-na kit-pose kit-open kit-pose-grijs"; BEELD=bind-tegel,bind-hoofd,gratis-tegel,gratis-hoofd,gratis-stl
+[ "$ALLEEN" = bind ] && LIJST="bind-voor bind-na" && BEELD=bind-tegel,bind-hoofd; [ "$ALLEEN" = gratis ] && LIJST="kit-pose kit-open kit-pose-grijs" && BEELD=gratis-tegel,gratis-hoofd,gratis-stl
+LIJST=${ENKEL-$LIJST}   # ENKEL="kit-pose-grijs": alleen die render, de opmaak gebruikt de andere die er al staan; ENKEL="": alleen opmaak
 if [ $SOORT = proef ]; then MAP=$W/proef; X=600; Y=800; S=16; export PROEF=1; else MAP=$W/renders; X=1200; Y=1600; S=${SAMPLES:-48}; fi
 for n in $LIJST; do
   t=$(date +%s); case $n in bind-*) f=$n;; *) f=kit-d;; esac
   REEKS=$n REEKS_JSON=$R/gumroad_rest.json RX=$X RY=$Y SAMPLES=$S VOOR=+y EXTRA_SHOTS="exec(open(r'$R/reeks_shots.py',encoding='utf-8').read())" "$B" -b $W/figuren/$f.blend --factory-startup --python-exit-code 1 --python $R/atelier.py -- $MAP 100 > $W/logs/$n-$SOORT.log 2>&1 || fout $n-$SOORT
   grep -aq "\[atelier\] KLAAR" $W/logs/$n-$SOORT.log || fout $n-$SOORT; echo "$n klaar in $(( $(date +%s) - t )) s"
 done
-if [ "$ALLEEN" != gratis ]; then python3 $R/bind_vak.py $MAP || exit 1; fi
+if [ "$ALLEEN" != gratis ] && [ -n "$LIJST" ]; then python3 $R/bind_vak.py $MAP || exit 1; fi
 if [ $SOORT = proef ]; then python3 $R/opmaak.py $R/gumroad_rest.json --beeld $BEELD --renders $MAP --uit $W/proef-winkel --proef --blad $W/proef-blad.jpg; else python3 $R/opmaak.py $R/gumroad_rest.json --beeld $BEELD --blad $W/blad.jpg; fi
