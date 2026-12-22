@@ -323,3 +323,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 09:41 NL B1: redacteur is vrij tot en met 13 jan. De waarschuwing over 1.2.8 kan dus te laat gelezen worden; niets nasturen. Na 14 jan een versie noemen die dan live is.
 - 09:58 NL Check-in Codex 10:00: BELANGRIJK, de 3MF-code van Click Joints is gelijk aan die van Click Cuts (drie_mf.py, eerste 128 regels), dus platte driehoeken zijn waarschijnlijk ook in Pro 1.2.30 en Free 0.1.14. Nog niet bewezen. Codex test nu Pro en Free (3MF en STL, liefst ook in een slicer). Tot de uitkomst niets nieuws over 3MF zeggen en bij vragen STL aanraden.
 - 10:00 NL Spar UUR-1000: beslisregel a/b/c voor de 3MF-uitkomst ligt vast (spar-uur-1000.md). Voor 15:45 indelen, want de Short van 16:00 hangt eraan. Eigenaar proef: Codex; eigenaar winkeltekst en berichten: HP.
+- 10:20 NL C1 verstuurd 10:20. Noemt die een prijs: voorleggen aan Thijs, nooit zelf toezeggen.
