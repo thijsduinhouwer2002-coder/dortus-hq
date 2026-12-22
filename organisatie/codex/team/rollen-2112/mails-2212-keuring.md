@@ -41,4 +41,46 @@ Met die zin is het ja. De kans op interesse blijft klein (GOK).
 2. Per persoon in Gmail zoeken op eerder contact. Dat kon ik niet.
 3. "I won't write again" is een belofte: dan ook geen herinnering sturen.
 
-**Volgorde:** A1 en K6 eerst, daarna F1 met de nieuwe zin. K7 alleen na de controle. F2 niet.
+**Volgorde:** vervangen door de volgorde onderaan (tweede ronde).
+
+---
+# Tweede ronde: R1 tot R5, 22 dec 2026, 14:04 tot 14:10 NL, V1
+
+Zelfde toets. Feiten vandaag nagekeken met curl (eigen sites, YouTube, Steam, BOOTH). **De toestand van K6, K7 en F1:** mijn betere zinnen staan nu in het privébestand. K6 is klaar. K7 blijft staan tot iemand de productpagina zag. F2 is daar als vervallen gemarkeerd.
+
+| Mail | Oordeel | Echte reden om te schrijven? |
+|---|---|---|
+| R1 | **ja op inhoud**, met een betere linkzin | ja: kleurt een 3D-printmodel van de eigen spelfiguur en vraagt de kijkers of het merch is |
+| R2 | **nee, op twee zinnen na** | ja: zet eigen personages van klanten om in een printbaar figuur |
+| R3 | **ja**, met één nettere zin | ja, de beste van de vijf: eigen avatar, Blender, harsprinter en een uitgesproken wens voor een beweegbaar figuur |
+| R4 | **nee, niet versturen** | nee, en in Spanje mag het niet |
+| R5 | **nee, niet versturen** | nee: het bericht gaat over kleuren en cosplay, niet over een figuur |
+
+## Per mail
+**R1.** De openingszin klopt met de beschrijving van 3 dec. De vraag is leuk en kort. Of er in Blender gewerkt wordt, zag ik nergens. "Studio lets you sell the figures" klinkt alsof de verkoop al vaststaat. Beter:
+`Here's an example, in 3D renders. If you decide to sell them, the Studio licence covers that and is 30% off through December 26:`
+
+**R2.** Prijs, dienst en het figuur van ongeveer 10 cm kloppen. Twee zinnen moeten anders:
+- **Maat.** De mail noemt 25 cm, maar niet dat hun figuur 10 cm is. Zelfde punt als bij F1. Vervang "高さ25cm前後からが最適です。" door:
+  `高さ25cm前後からが最適ですので、現在の約10cmのフィギュアより大きいサイズ向けです。`
+- **Beleefdheid.** "祖父様の代から" is niet de gewone vorm. Beter: `お祖父様の代から人形を作られていることをサイトで拝見しました。`
+
+Blender staat niet op hun site, dus de kans is klein. De eigen site zegt dat berichten via sociale media het snelst gaan.
+
+**R3.** Het artikel zegt letterlijk dat een beweegbaar figuur de eerste wens was en dat hars daar niet geschikt voor leek. De mail belooft terecht niets over hars. Het formulier weigert alleen linkruil. Het laatste printartikel is van juni 2024, maar de site is actief (25 nov). Iets natuurlijker:
+- Nu: `ご自身のモデルに関節を入れてみたいと思われますか？`
+- Beter: `ご自身のモデルに、直接関節を入れてみたいと思われたことはありますか？`
+
+**R4.** De feiten kloppen (campagne gelukt, demo 3 nov), maar er is geen enkel teken van een figuur, print of merch. Belangrijker: de Spaanse wet verbiedt reclame per mail zonder toestemming vooraf (LSSI artikel 21, vandaag gelezen op boe.es). Dat is dezelfde reden waarom wij Duitsland en Oostenrijk overslaan. Een zin aanpassen lost dat niet op.
+
+**R5.** Het bericht van 17 dec klopt. Maar dat spelers cosplay en nieuwe ontwerpen leuk vinden, zegt niets over een figuur. Blender en printen zag ik niet. De mail trekt een conclusie die er niet staat. Pas schrijven als zij zelf een figuur of merch noemen, en dan alleen een vraag zonder link.
+
+**Japans:** ik ben geen Japanse lezer. R2 en R3 lezen voor mij beleefd en duidelijk, verder geen fouten gevonden.
+
+## Aanvulling op de eerste ronde: Verenigd Koninkrijk
+Dit had ik bij A1 en F1 moeten noemen. De Britse regel (PECR artikel 22, vandaag gelezen op legislation.gov.uk) vraagt toestemming vooraf voor reclamemail aan "individual subscribers". Daar vallen ook groepen zonder bedrijfsvorm onder. F1 noemt zichzelf op de eigen voorwaardenpagina een geregistreerde eenmanszaak ("sole trader"). A1 is één persoon. Bij R1 vond ik op de gelezen pagina's geen bedrijfsvorm. Ik ben geen jurist, en een openbaar zakelijk adres is geen bewijs van toestemming.
+- **Mijn advies: F1, A1 en R1 niet versturen**, om dezelfde reden als Duitsland en Oostenrijk. De teksten zijn goed. De hoofdchat beslist.
+- **Minder risico, geen oplossing:** eerst alleen de vraag, zonder link, prijs of korting. A1 heeft al die vorm.
+- De regels van de VS (K6, K7) en Japan (R2, R3) heb ik niet nagekeken.
+
+**Volgorde nu:** K6, R3, dan R2 met de twee zinnen. A1, R1 en F1 alleen als de hoofdchat daar bewust voor kiest. K7 na de controle. F2, R4 en R5 niet.
