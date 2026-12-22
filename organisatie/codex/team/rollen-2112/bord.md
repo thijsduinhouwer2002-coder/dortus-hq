@@ -290,3 +290,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 05:04 NL V2 winkeldocs KLAAR, niets geplaatst ([teksten](winkeldocs-2212.md), [keuring](winkeldocs-2212-keuring.md)): Superhive Documentation a tot d en Gumroad Quick Start stap 2, 3, 4 en 6, alle acht ja 8/8/8. Superhive eerst in Chrome vergelijken.
 - 05:06 NL V4 alinea voor BOOTH-tag ドール KLAAR, keuring ja 8/9/8, niets geplaatst: booth-doll-2212.md. Regel ① in dezelfde beurt aanpassen.
 - 05:08 NL Zoekproef BOOTH live (05:08): alleen ドール op Pro met eerlijke alinea. Tot 29 dec niets anders aan deze pagina wijzigen. Superhive Documentation en Gumroad Quick Start ook live (05:06). Open: V5 zin 'have not tested smaller ones yet' in de docs (25 cm is nu getest), Codex /click-joints/ r147, daarna vijf vertalingen.
+- 05:09 NL Zoekproef: meteen vindbaar (plek 1, 25 en 52, was nergens). Patch Codex /click-joints/ r147 en maatzin docs in keuring, daarna vijf vertalingen (aparte agent).

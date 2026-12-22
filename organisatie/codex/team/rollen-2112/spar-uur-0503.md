@@ -30,3 +30,12 @@ Werkwijze: voor elke verkeersproef vooraf doelgroep, productgrens, meetpunt en b
 
 ## Start van de proef
 Live 22 dec 05:08 NL. Tot 29 dec niets anders wijzigen aan BOOTH Pro, echte fouten uitgezonderd.
+
+## Eerste meting, 22 dec 05:08 NL (direct na publiceren, GEZIEN met curl)
+| Zoekopdracht | Voor | Na |
+|---|---|---|
+| ドール アドオン | niet gevonden (2) | plek 1 van 3 |
+| ドール Blender | niet gevonden (162) | plek 25 van 163 |
+| ドール 3Dプリント | niet in eerste 300 (369) | plek 52 van 370 |
+
+Dit bewijst alleen dat we gevonden kunnen worden, niet dat het bezoek of verkoop oplevert.
