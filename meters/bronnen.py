@@ -229,6 +229,7 @@ def gumroad_dagen(rijen, noten):
         tel.update({k[1]: [0, 0.0] for k in rijen if k[2] == "bezoek dortus.com" and soort(k[1])[1] != "elders"})
         for r in alle:
             b = (r.get("utm_source") or "").strip().lower()
+            b = {"digitalproduction-com": "digitalproduction.com"}.get(b, b)  # Gumroad maakt van de punt een streepje
             if r.get("datum") != d or not b or r.get("terug") == "ja":
                 continue
             try:

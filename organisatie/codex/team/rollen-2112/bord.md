@@ -267,3 +267,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 03:07 NL UUR-0306: W6 vervalt, K4 naar 29 dec, vrije mailplekken blijven leeg. V3 zoekt een welkome plek met kopers (bereik-plek-2212.md). Regel: geen distributiewerk zonder doelgroep, bewijs van welkom en plaatsingsroute.
 - 03:16 NL Rokfout nu overal weg (Thangs en Cults3D als laatste). Cults3D wil geen AI-tekst: geen nieuwe teksten daar tot Thijs beslist.
 - 03:19 NL Open reacties op Printables en YouTube beantwoord. BELOFTE: geen doorlopende achtergrondtoon meer onder nieuwe video's (geldt voor iedereen die filmpjes maakt). Nog in Chrome te bekijken: Reddit (2), ArtStation, AlternativeTo, BlendKit (2), Jinxxy, Digital Production ([lijst](reacties-2212.md)).
+- 03:21 NL Meetpatch Digital Production live (site 22a4d1f).
