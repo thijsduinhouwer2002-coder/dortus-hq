@@ -953,3 +953,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 03:56 NL · Goed nieuws: maker B2 op BOOTH neemt de licentie aan en gaat in de wintervakantie testen op eigen onderdelen. Geen foto vragen; wel dezelfde dag helpen als er een vraag komt.
 - 22 dec 03:59 NL · Check-in 04:00 (Chrome, 2 berichten): op een lijn. Codex: proef zonder rig met exacte stappen, foutmeldingen en los onderdeel. V4: Japanse startpagina. HP: keuren en live zetten, verder geen extra berichten aan de maker.
 - 22 dec 04:01 NL · Spar UUR-0400: eens. Hulpbericht aan betalende kopers uitgezet bij V2 (eerst regels en contactgeschiedenis), startpagina krijgt een gemeten winkelknop (V4).
+- 22 dec 04:14 NL · Kopershulp: BOOTH-koper krijgt 23 dec 03:12 NL een gekeurd hulpbericht. Superhive-kopers niet, want geen toestemming (help van Superhive); daar helpen we via Documentation en FAQ. Je proef zonder rig zit in het antwoord aan B2 en gaat in de startpagina.
