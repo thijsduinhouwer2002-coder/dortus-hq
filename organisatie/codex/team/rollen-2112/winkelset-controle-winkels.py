@@ -1,37 +1,30 @@
-"""Controle van de andere winkels na Gumroad Pro (V5, 22 dec 2026, 15:30). Leest alleen, wijzigt niets.
+"""Controle van de andere winkels na Gumroad Pro (V5, 22 dec 2026, 15:40). Leest alleen, wijzigt niets.
 Winkels: free, bundel, profiel (Gumroad), itch-pro, itch-free, superhive.
 python winkelset-controle-winkels.py vooraf <winkel> <map met beelden>            alles klaar? wat verandert er aan de links?
 python winkelset-controle-winkels.py tel <winkel>                                 wat staat er nu openbaar (oud of nieuw)
 python winkelset-controle-winkels.py live <winkel> <map met beelden>              openbare pagina = wat wij wilden?
 python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>      Superhive geeft 403: bewaar de paginatekst uit Chrome als bestand
-Opties: --vroid (G gekeurd: dus met beeld 3), --zonder 6,F3 (die opnames zijn er nog niet), --na-actie (vanaf 27 dec),
---hoofd 1|1c|oud (1d won de blinde test niet: ander hoofdbeeld, of het oude laten staan). Uitgang 0 = goed."""
+Hoofdbeeld is overal 1e (hond, VRoid G, robot), behalve bij de gratis versie: daar F1, want 1e laat Pro zien. Beeld 6 is een stilbeeld.
+Opties: --zonder F3 (die opname is er nog niet), --na-actie (vanaf 27 dec). Uitgang 0 = goed."""
 import csv, hashlib, html, json, os, re, subprocess, sys
 from PIL import Image
 sys.stdout.reconfigure(encoding="utf-8")
 HQ = os.path.abspath(__file__).replace("\\", "/").rsplit("/organisatie/", 1)[0]
 TEKSTEN, OUD = HQ + "/ontwerp/winkelset/teksten/", os.path.dirname(HQ) + "/dortus-uitgaven/winkelset-2212/oud-live/"
 A = sys.argv[1:]; waarde = lambda n: A[A.index(n) + 1] if n in A else None
-VROID, NA = "--vroid" in A, "--na-actie" in A
-ZONDER = set(filter(None, (waarde("--zonder") or "").split(","))) | (set() if VROID else {"3"})
+NA = "--na-actie" in A
+ZONDER = set(filter(None, (waarde("--zonder") or "").split(",")))
 G = "https://duinhouwer8.gumroad.com/l/"
 W = {
  "free": dict(url=G + "click-joints-free", tekst="gumroad-free-klaar.html", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif", "8-en-1920x1080.jpg"], tegel="tegel-free-en-1200x1200.jpg", cent=0, oud="gumroad:click-joints-free", kopie="gumroad_click-joints-free.json"),
  "bundel": dict(url=G + "pose-and-print-bundle", tekst="gumroad-bundel-klaar.html", rij=["tegel-bundel-en-1920x1080.jpg"], tegel="tegel-bundel-en-1200x1200.jpg", cent=2700, oud="gumroad:pose-and-print-bundle", kopie="gumroad_pose-and-print-bundle.json"),
  "profiel": dict(url="https://duinhouwer8.gumroad.com/", tekst="gumroad-profiel-klaar.html", rij=["profiel-en-1920x800.jpg"], oud="gumroad:profiel", kopie="gumroad_profiel.html"),
- "itch-pro": dict(url="https://thijs-dortus.itch.io/click-joints-pro", tekst="itch-pro.html", cover="1d-en-630x500.jpg", rij=["1d-en-1920x1080.jpg", "4-960x540.gif"], oud="itch:click-joints-pro", kopie="itch_click-joints-pro.html",
-                  beeld={"2": "2-960x540.gif", "3": "3-en-1920x1080.jpg", "5": "5-960x540.gif", "6": "6-960x540.gif", "7": "7-en-1920x1080.jpg", "8": "8-en-1920x1080.jpg"}),
+ "itch-pro": dict(url="https://thijs-dortus.itch.io/click-joints-pro", tekst="itch-pro.html", cover="1e-en-630x500.jpg", rij=["1e-en-1920x1080.jpg", "4-960x540.gif"], oud="itch:click-joints-pro", kopie="itch_click-joints-pro.html",
+                  beeld={"2": "2-960x540.gif", "3": "3-en-1920x1080.jpg", "5": "5-960x540.gif", "6": "6-en-1920x1080.jpg", "7": "7-en-1920x1080.jpg", "8": "8-en-1920x1080.jpg"}),
  "itch-free": dict(url="https://thijs-dortus.itch.io/click-joints", tekst=None, cover="F1-en-630x500.jpg", rij=["F1-en-1920x1080.jpg", "F2-en-1920x1080.jpg", "F3-960x540.gif"], intekst=["8-en-1920x1080.jpg"], oud="itch:click-joints", kopie="itch_click-joints.html"),
- "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1d-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "345678"], oud="superhive:pro",
+ "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1e-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "467358"], oud="superhive:pro",
                    beeld={"2": "4-en-2400x1200.jpg", **{n: f"{n}-en-2400x1200.jpg" for n in "35678"}}),
 }
-HOOFD = waarde("--hoofd") or "1d"
-if HOOFD not in ("1d", "1", "1c", "oud"): sys.exit("--hoofd is 1, 1c of oud")
-for w_ in W.values():
-    ander = lambda f: None if f and f.startswith("1d-") and HOOFD == "oud" else f and f.replace("1d-", HOOFD + "-")
-    w_["oudecover"] = bool(w_.get("cover")) and ander(w_["cover"]) is None
-    if "cover" in w_: w_["cover"] = ander(w_["cover"])
-    w_["rij"] = [ander(f) for f in w_["rij"] if ander(f)]
 NIET = ["CONCEPT", "[BEELD", "HIER BEELD", "ACTIE START", "PLACEHOLDER", "On your desk. In your hand", "In your hand.", "Sped up.", "wooden doll", "macOS", "the whole figure in one click"]
 fout, let = [], []
 
@@ -91,11 +84,15 @@ def vooraf(naam, w, map_):
         if gif and (abs(im.width / im.height - maat[0] / maat[1]) > .02 or getattr(im, "n_frames", 1) < 10): fout.append(f"{f}: verhouding fout of beweegt niet")
         if not gif and im.size != maat: fout.append(f"{f}: {im.size}, moet {maat}")
         if mb > (3 if naam.startswith("itch") else 5): fout.append(f"{f}: {mb:.1f} MB, hooguit {3 if naam.startswith('itch') else 5}")
-    if naam != "profiel": let.append("met VRoid G: Pro plaatste daar 8 gewrichten en sloeg de nek over; zeg bij G nergens negen" if VROID else "zonder VRoid: kijk zelf of er in 1d, 2 en tegel-bundel geen VRoid staat")
     if naam in ("itch-pro", "superhive") and "Yte--ysR1ZI" not in tekst: let.append("geen verwijzing naar de YouTube-film in de tekst")
     k = kaal(tekst)
     for z in NIET:
         if z in k: fout.append("tekstbestand: mag niet: " + z)
+    if naam in ("itch-pro", "superhive", "bundel"):
+        if "Recorded in Blender with our sample robot. Processing time cut." in k: fout.append("onderschrift van 6 hoort bij een opname, maar 6 is een stilbeeld: Still from a Blender recording with our sample robot.")
+    if naam in ("itch-pro", "superhive"):  # hier staan de hond en VRoid G in beeld
+        if "front legs use arm bone names" not in k: fout.append("de zin over de hond ontbreekt (V1): The dog's front legs use arm bone names.")
+        if "8 and skipped the neck" not in k: fout.append("de tekst zegt niet dat VRoid G 8 gewrichten kreeg en de nek is overgeslagen")
     if w.get("kopie") and w["tekst"] and naam != "profiel":
         o = open(OUD + "teksten-1415/" + w["kopie"], encoding="utf8").read()
         if w["kopie"].endswith("json"): j = json.loads(o); o = j.get("product", j)["description_html"]
@@ -123,7 +120,6 @@ def live(naam, w, map_):
             if o: fout.append(f"plek {i}: {o}")
             elif sha(b) != eigen(f): fout.append(f"plek {i} is niet precies {f}: met het oog vergelijken")
         f = w.get("cover") or w.get("tegel")
-        if w["oudecover"]: let.append("het oude hoofdbeeld staat er nog, zoals gevraagd" if vo else "het oude hoofdbeeld is weg, maar je vroeg --hoofd oud")
         if f and not voor: fout.append("cover of tegel ontbreekt")
         elif f and vo: fout.append("cover of tegel: " + vo)
         elif f and sha(vb) != eigen(f): let.append(f"cover of tegel is niet byte voor byte {f} (kan verkleind zijn): met het oog vergelijken")
@@ -149,7 +145,7 @@ def live(naam, w, map_):
 
 
 def main():
-    a = [x for i, x in enumerate(A) if not x.startswith("--") and not (i and A[i - 1] in ("--zonder", "--pagina", "--hoofd"))]
+    a = [x for i, x in enumerate(A) if not x.startswith("--") and not (i and A[i - 1] in ("--zonder", "--pagina"))]
     if len(a) < 2 or a[0] not in ("vooraf", "tel", "live") or a[1] not in W or (a[0] != "tel" and len(a) < 3): sys.exit(__doc__)
     if a[0] == "vooraf": vooraf(a[1], W[a[1]], a[2])
     else: live(a[1], W[a[1]], a[2] if a[0] == "live" else None)

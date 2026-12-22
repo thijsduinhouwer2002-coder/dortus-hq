@@ -1,17 +1,19 @@
-"""Wissel van Gumroad Pro controleren (V5, 22 dec 2026, 14:50). Leest alleen, wijzigt niets.
-python winkelset-controle-gumroad.py vooraf <map met beelden>   vóór de wissel: zijn alle beelden en teksten er en kloppen ze?
-python winkelset-controle-gumroad.py tel                        hoeveel covers staan openbaar, oud of nieuw
-python winkelset-controle-gumroad.py live <map met beelden>     na de wissel: is de openbare pagina precies wat wij wilden?
-Opties: --vroid (G is gekeurd, dus met beeld 3 en de tekst met VRoid), --zonder-6 (opname nog niet klaar),
-        --na-actie (vanaf 27 dec: de kortingsregel moet weg zijn). Uitgang 0 = goed."""
+"""Wissel van Gumroad Pro controleren (V5, 22 dec 2026, 15:40). Leest alleen, wijzigt niets.
+Set volgens winkelset-kopersroute.md: galerij 1e, 2, 4, 6 (stil), 7, 3; in de tekst 2, 6, 5, 8. Dezelfde set als ontwerp/winkelset/bevries.py.
+python winkelset-controle-gumroad.py vooraf <map>   vóór de wissel: zijn alle beelden en teksten er en kloppen ze?
+python winkelset-controle-gumroad.py tel            hoeveel covers staan openbaar, oud of nieuw
+python winkelset-controle-gumroad.py live <map>     na de wissel: is de openbare pagina precies wat wij wilden?
+<map> is de bevroren map gumroad-def. Staat de tekst daar ook in, dan geldt die tekst.
+Optie: --na-actie (vanaf 27 dec: de kortingsregel moet weg zijn). Uitgang 0 = goed."""
 import hashlib, html, json, os, re, subprocess, sys
 from PIL import Image
 URL = "https://duinhouwer8.gumroad.com/l/click-joints-pro"
 WINKELSET = os.path.abspath(__file__).replace("\\", "/").rsplit("/organisatie/", 1)[0] + "/ontwerp/winkelset"
-VROID, ZONDER6, NA = ("--vroid" in sys.argv, "--zonder-6" in sys.argv, "--na-actie" in sys.argv)
-KLAAR = f"{WINKELSET}/teksten/gumroad-klaar{'-met-vroid' if VROID else ''}.html"
-COVERS = ["1d-en-1920x1080.jpg", "2-1280x720.gif", "3-en-1920x1080.jpg", "4-1280x720.gif", "5-1280x720.gif", "6-1280x720.gif", "7-en-1920x1080.jpg", "8-en-1920x1080.jpg"]
-COVERS = [c for c in COVERS if not (c[0] == "3" and not VROID) and not (c[0] == "6" and ZONDER6)]
+NA = "--na-actie" in sys.argv
+TEKST = "gumroad-klaar-met-vroid.html"
+KLAAR = next((p for p in (f"{a}/{TEKST}" for a in sys.argv[2:]) if os.path.exists(p)), f"{WINKELSET}/teksten/{TEKST}")
+COVERS = ["1e-en-1920x1080.jpg", "2-1280x720.gif", "4-1280x720.gif", "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", "3-en-1920x1080.jpg"]
+IN_TEKST = ["2-1280x720.gif", "6-en-1920x1080.jpg", "5-1280x720.gif", "8-en-1920x1080.jpg"]
 TEGEL = "tegel-pro-en-1200x1200.jpg"
 OUD = {"xz5jtywf7tmv84q6r1xezr2ng3e8": "oud 1", "rq5d1z236rnha1cqjy97lg0y3wm9": "oud 2", "50p34o0capoiunfw6rmqk95t9lax": "oud 3", "9iyh5z8rmki196n6sc68plmnl1bk": "oud 4 BUREAU",
        "trwcjc5398tfv5qsf8bvur927vxf": "oud 5", "54cyfyks8dgnadpd37n8s7we64ld": "oud 6", "mxw5bp1ntmk6pwkggokv7w832ugs": "oud 7", "vpho9mknzclkjvrzreyru2933k6u": "oude tegel",
@@ -30,34 +32,34 @@ def tekstbestand():
     t = open(KLAAR, encoding="utf8").read()
     return re.sub(r"<!-- ACTIE START.*?ACTIE EINDE -->", "", t, flags=re.S) if NA else t
 def in_tekst():  # beelden die het tekstbestand vraagt, in volgorde
-    return [f for f in re.findall(r"HIER BEELD \w+: ([\w-]+\.(?:jpg|gif))", tekstbestand()) if not (ZONDER6 and f[0] == "6")]
+    return re.findall(r"HIER BEELD \w+: ([\w-]+\.(?:jpg|gif))", tekstbestand())
 
 
 def vooraf(map_):
+    oud = []
     for f in dict.fromkeys(COVERS + in_tekst() + [TEGEL]):
         p = f"{map_}/{f}"
         if not os.path.exists(p): fout.append(f"beeld ontbreekt: {f}" + (" (staat in OPNIEUW)" if os.path.exists(f"{map_}/OPNIEUW/{f}") else "")); continue
         im = Image.open(p); maat = tuple(map(int, re.search(r"(\d+)x(\d+)", f).groups()))
-        if im.size != maat: fout.append(f"{f}: {im.size}, moet {maat}")
+        gif = f.endswith("gif")  # een GIF mag kleiner zijn dan zijn naam, als de verhouding klopt (zelfde regel als bevries.py)
+        if im.size != maat and not (gif and im.width >= 800 and abs(im.width / im.height - maat[0] / maat[1]) < .02): fout.append(f"{f}: {im.size}, moet {maat}")
         if f.endswith("gif") and getattr(im, "n_frames", 1) < 10: fout.append(f"{f}: beweegt niet")
         if f.endswith("gif") and os.path.getsize(p) > 5_000_000: fout.append(f"{f}: {os.path.getsize(p) / 1e6:.1f} MB, hooguit 5")
-        if os.path.getmtime(p) < os.path.getmtime(f"{WINKELSET}/reeks.json"): fout.append(f"{f}: ouder dan reeks.json, dus misschien de vorige versie. Opnieuw opmaken of met het oog nakijken")
+        if os.path.getmtime(p) < os.path.getmtime(f"{WINKELSET}/reeks.json"): oud.append(f)
     r = {b["naam"]: b for b in json.load(open(f"{WINKELSET}/reeks.json", encoding="utf8"))["beelden"]}
     pil = lambda n: [x.get("pil") for x in r[n].get("panelen", [])]
-    if len(r["1d"].get("panelen", [])) != 3 or not r["1d"].get("kop_onder"): fout.append("reeks: 1d is niet drie figuren met de kop eronder")
+    if oud: print("LET OP ouder dan reeks.json, of dat erg is zegt bevries.py:", ", ".join(oud))
+    figuren = [x["render"] for x in r["1e"].get("panelen", [])]
+    if figuren != ["paneel-hond", "paneel-vroid-d", "paneel-robot"] or not r["1e"].get("kop_onder"): fout.append(f"reeks: 1e heeft {figuren}, moet hond, VRoid G, robot met de kop eronder")
+    if "8 joints" not in r["3"].get("onderschrift", ""): fout.append("reeks: 3 mist het onderschrift dat Pro hier 8 gewrichten plaatste en de nek oversloeg")
+    if not any("lus-vroid-d" in d for d in r["2"]["gif"]["drietallen"]): fout.append("reeks: VRoid G zit niet in de lus van 2, terwijl het onderschrift haar noemt")
     if pil("7") != ["Before", "After"]: fout.append(f"reeks: 7 heeft {pil('7')}, moet Before en After")
     if sorted(map(str, pil("5"))) != ["Ball joint", "Hinge"]: fout.append(f"reeks: 5 heeft {pil('5')}, moet Hinge en Ball joint")
     if sorted(r["5"]["gif"].get("pillen", [])) != ["Ball joint", "Hinge"]: fout.append("reeks: de GIF van 5 mist de namen Hinge en Ball joint")
-    figuren = [x["render"] for x in r["T"]["panelen"]]; tel = {3: "Three", 4: "Four"}.get(len(figuren), "?"); heeft = any("vroid" in f for f in figuren)
-    if not r["T"]["kop"].startswith(tel): fout.append(f"reeks: T heeft {len(figuren)} figuren, kop zegt: {r['T']['kop']}")
-    if heeft != VROID: fout.append(f"reeks: T {'toont wel' if heeft else 'mist'} de VRoid, terwijl we {'met' if VROID else 'zonder'} VRoid plaatsen")
-    if heeft and "Nine joints each" in r["T"]["kop"]: fout.append("reeks: 'Nine joints each' mag niet met G. V1: Four sample figures. Up to nine joints each.")
-    if not VROID and any("vroid" in c for d in r["2"]["gif"]["drietallen"] for c in d): print("LET OP zonder VRoid: beeld 2 mag geen drietal met lus-vroid gebruiken. Met het oog nakijken.")
-    if not VROID: print("LET OP zonder VRoid: 1d moet robot, hond en pop tonen. Met het oog nakijken.")
     k = kaal(re.sub(r"<!--.*?-->", "", tekstbestand(), flags=re.S))
     for z in NIET:
         if z in k: fout.append("tekstbestand: mag niet: " + z)
-    if "8-en-1920x1080.jpg" not in in_tekst(): fout.append("tekstbestand: plek voor beeld 8 ontbreekt")
+    if in_tekst() != IN_TEKST: fout.append(f"tekstbestand vraagt {', '.join(in_tekst())}; besluit is {', '.join(IN_TEKST)}")
 
 
 def live(map_):

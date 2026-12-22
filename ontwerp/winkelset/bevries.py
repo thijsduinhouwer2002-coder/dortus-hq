@@ -5,6 +5,7 @@
 Set volgens winkelset-kopersroute.md (N4, 22 dec): galerij 1e (hond, VRoid G, robot), 2, 4, 6 als stilbeeld, 7, 3; in de tekst 2, 6, 5, 8; plus de tegel.
 Bij maken: --hoofd 1d     de versie met de tekenpop in plaats van de robot
            --hoofd live   het huidige hoofdbeeld blijft op plek 1 en de nieuwe zes komen erachter, zolang 1e de blinde test niet won
+           --negeer-bron  als vroid-g.blend of kleur_vroid.py is aangeraakt zonder dat G er anders uitziet
            --tekst BESTAND   --winkel MAP (bronmap)   --def MAP (doelmap)   --vervang (oude gumroad-def krijgt een andere naam, er gaat niets weg)
 Weigert, en schrijft dan niets, als er iets ontbreekt, een maat niet klopt, een GIF stilstaat of te groot is, een beeld ouder is dan zijn render,
 de tekst andere beelden vraagt, of figuur G er niet in zit of haar hoofd los heeft. Uitgang 0 = goed, 1 = geweigerd of veranderd."""
@@ -14,6 +15,7 @@ from PIL import Image
 
 HIER = Path(__file__).resolve().parent; SET = HIER.parents[2] / "dortus-uitgaven" / "winkelset-2212"
 REEKS, LIJST = HIER / "reeks.json", "lijst.json"
+GIF_MB = 8  # eigen grens. Gumroad zelf: galerij 50 MB, beschrijving 10 MB (broncode, 22 dec: CoverEditor.tsx en DescriptionEditor.tsx)
 
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -47,7 +49,7 @@ def set_(a):
     return [(f"galerij {i}", f) for i, f in enumerate(eerst + COVERS, 1)] + [("tekst", f) for f in IN_TEKST if f not in COVERS] + [("tegel", TEGEL)]
 
 
-def keur_g():
+def keur_g(negeer=False):
     """Figuur G hoort in het hoofdbeeld, 2 en 3, met acht gewrichten en het hoofd vast."""
     map_ = (HIER / json.loads(REEKS.read_text(encoding="utf-8"))["renders"]).resolve(); fout = []
     for n in ("paneel-vroid-d", "3"):
@@ -56,6 +58,10 @@ def keur_g():
         d = json.loads(j.read_text(encoding="utf-8"))
         if "head" in d["gewrichten"]: fout.append(f"figuur G: in {n} heeft de nek een gewricht, dus het hoofd kan los staan")
         if d.get("aantal") != 8: fout.append(f"figuur G: {n} telt {d.get('aantal')} gewrichten, het verslag zegt 8")
+    bronnen = [p for p in (map_.parent / "figuren" / "vroid-g.blend", HIER / "kleur_vroid.py") if p.exists()]; laatst = max(bronnen, key=lambda p: p.stat().st_mtime, default=None)
+    for n in ("paneel-vroid-d", "3", "lus-vroid-d") if laatst and not negeer else ():   # is haar model of kleur nieuwer dan de render (ook één oud beeldje telt), dan eerst opnieuw renderen
+        tijden = [p.stat().st_mtime for p in [map_ / f"{n}.png", *(map_ / n).glob("*.png")] if p.exists()]
+        if tijden and min(tijden) < laatst.stat().st_mtime: fout.append(f"figuur G: render {n} is ouder dan {laatst.name} ({time.strftime('%H:%M', time.localtime(laatst.stat().st_mtime))}): eerst opnieuw renderen en opmaken")
     if len(list((map_ / "lus-vroid-d").glob("*.png"))) < 28: fout.append("figuur G: lus-vroid-d is niet compleet, dus GIF 2 kan haar niet tonen")
     return fout
 
@@ -70,7 +76,7 @@ def keur(bron, bestand):
     if gif:  # onze GIF mag smaller zijn dan zijn naam, zolang de verhouding klopt
         if abs(im.width / im.height - maat[0] / maat[1]) > .02 or im.width < 800: fout.append(f"maat {im.size}")
         if getattr(im, "n_frames", 1) < 10: fout.append("beweegt niet")
-        if p.stat().st_size > 5_000_000: fout.append(f"{p.stat().st_size / 1e6:.1f} MB, hooguit 5")
+        if p.stat().st_size > GIF_MB * 1e6: fout.append(f"{p.stat().st_size / 1e6:.1f} MB, hooguit {GIF_MB}")
     elif im.size != maat: fout.append(f"maat {im.size}, moet {maat}")
     t, welke = jongste_render(bestand.split("-en-")[0].rsplit("-1280x720", 1)[0], gif)
     if p.stat().st_mtime < t: fout.append(f"ouder dan render {welke} ({time.strftime('%H:%M', time.localtime(t))}): eerst opmaak.py opnieuw, dan keuren")
@@ -84,7 +90,7 @@ def maak(a):
     for _, f in delen:
         if f == Path(LIVE).name: fout += [] if van[f].exists() else [f"{f}: ontbreekt"]
         else: fout += [f"{f}: {x}" for x in keur(bron, f)]
-    fout += keur_g()
+    fout += keur_g(a.negeer_bron)
     if not tekst.exists(): fout.append(f"tekst ontbreekt: {tekst.name}")
     else:
         t = tekst.read_text(encoding="utf-8"); vraagt = re.findall(r"HIER BEELD \w+: ([\w-]+\.(?:jpg|gif))", t)
@@ -99,7 +105,7 @@ def maak(a):
         beeld = None if plek == "beschrijving" or f == Path(LIVE).name else f.split("-en-")[0].rsplit("-1280x720", 1)[0]
         regels.append({"plek": plek, "bestand": f, "sha256": voor, "bytes": van[f].stat().st_size, "bron": str(van[f].resolve()), "beeld": beeld, "recept": beeld and recept(beeld)})
     set_sha = hashlib.sha256("".join(r["sha256"] for r in regels).encode()).hexdigest()
-    (werk / LIJST).write_text(json.dumps({"gemaakt": time.strftime("%Y-%m-%d %H:%M"), "gekeurd": a.gekeurd, "hoofd": a.hoofd, "set": set_sha, "in_tekst": IN_TEKST, "delen": regels}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (werk / LIJST).write_text(json.dumps({"gemaakt": time.strftime("%Y-%m-%d %H:%M"), "gekeurd": a.gekeurd, "hoofd": a.hoofd, "negeer_bron": a.negeer_bron, "set": set_sha, "in_tekst": IN_TEKST, "delen": regels}, ensure_ascii=False, indent=1), encoding="utf-8")
     if doel.exists(): oud = doel.with_name(f"{doel.name}-oud-{time.strftime('%m%d-%H%M%S')}"); doel.rename(oud); print("vorige set bewaard als", oud.name)
     werk.rename(doel); print(f"BEVROREN in {doel}\ngekeurd: {a.gekeurd}")
     for r in regels: print(f"  {r['plek']:13} {r['bestand']:34} {r['sha256'][:12]}  {r['bytes'] / 1e6:.2f} MB")
@@ -116,8 +122,12 @@ def controleer(a):
         elif sha(p) != r["sha256"]: fout.append(f"{f}: VERANDERD in de bevroren map")
         if not b.exists(): let.append(f"{f}: bron bestaat niet meer")
         elif sha(b) != r["sha256"]: let.append(f"{f}: in {b.parent.name}/ staat nu een andere versie ({time.strftime('%H:%M', time.localtime(b.stat().st_mtime))}), die is niet gekeurd")
+        if r["beeld"]:
+            tijd, welke = jongste_render(r["beeld"], f.endswith(".gif"))
+            if p.exists() and tijd > p.stat().st_mtime: let.append(f"{f}: render {welke} is nieuwer ({time.strftime('%H:%M', time.localtime(tijd))}) dan dit beeld")
         if r["beeld"] and recept(r["beeld"]) != r["recept"]: let.append(f"{f}: kop, label of opbouw is in reeks.json gewijzigd na het bevriezen")
     if hashlib.sha256("".join(r["sha256"] for r in d["delen"]).encode()).hexdigest() != d["set"]: fout.append("lijst.json zelf is aangepast")
+    let += [x for x in keur_g(d.get("negeer_bron", False)) if "ouder dan" in x]
     fout += [f"{p.name}: hoort niet in de set" for p in doel.iterdir() if p.name != LIJST and p.name not in {r["bestand"] for r in d["delen"]}]
     print(f"set van {d['gemaakt']}, hoofdbeeld {d['hoofd']}, gekeurd: {d['gekeurd']}, controlegetal {d['set'][:16]}")
     for x in fout: print("  FOUT  ", x)
@@ -128,5 +138,5 @@ def controleer(a):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(); p.add_argument("stand", choices=("maak", "controleer")); p.add_argument("--gekeurd", default=""); p.add_argument("--hoofd", choices=("1e", "1d", "live"), default="1e"); p.add_argument("--tekst", default=str(HIER / "teksten" / "gumroad-klaar-met-vroid.html"))
-    p.add_argument("--vervang", action="store_true"); p.add_argument("--winkel", default=str(SET / "winkel")); p.add_argument("--def", dest="map", default=str(SET / "gumroad-def"))
+    p.add_argument("--vervang", action="store_true"); p.add_argument("--negeer-bron", action="store_true"); p.add_argument("--winkel", default=str(SET / "winkel")); p.add_argument("--def", dest="map", default=str(SET / "gumroad-def"))
     a = p.parse_args(); sys.exit(maak(a) if a.stand == "maak" else controleer(a))

@@ -407,7 +407,7 @@ def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
         laag.vak(x, y, w, h, h * .32, (14, 19, 27, 224)); laag.tekst(x + pm * .65, y + h * .5 + pm * .36, pil, P, pm, WIT); bezet.append((x, y, x + w, y + h))
     if beeld.get("stap") and panelen:  # staplabel linksonder in de opname: "1 Figure from rig"
         vak = panelen[0][0]; sm = round(pm * 1.25); P = labelletter(beeld["stap"]); nr, _, rest = beeld["stap"].partition(" "); w = P.breedte(beeld["stap"], sm) + sm * 1.4; h = sm * 1.85; x, y = vak[0] + pm * .8, vak[3] - h - pm * (.8 if fmt not in STAAND else .4)
-        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 236)); basis = y + h * .5 + sm * .36; laag.tekst(x + sm * .7, basis, beeld["stap"], P, sm, WIT); laag.tekst(x + sm * .7, basis, nr, P, sm, GOUD); bezet.append((x, y, x + w, y + h))
+        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 236)); basis = y + h * .5 + sm * .36; laag.tekst(x + sm * .7, basis, beeld["stap"], P, sm, WIT); nr.isdigit() and laag.tekst(x + sm * .7, basis, nr, P, sm, GOUD); bezet.append((x, y, x + w, y + h))
     noten += zet_labels(laag, beeld.get("labels", []), naar_label, fmt, vf, fp, bezet)
     schaduw.alpha_composite(laag.b); return schaduw, noten
 
@@ -512,6 +512,14 @@ def beeldjes(map_, naam, werk):
     return []
 
 
+def ritme(rijen, rust, verzet, begin):
+    """Beeldjes van een drietal-lus. rust = {beeldje: extra}: een stil moment (kost in een GIF bijna niets). verzet = de vakken wisselen
+    zoveel beeldjes na elkaar in plaats van samen. begin = beeldje van de eerste clip waar de lus start (staat ook stil als voorbeeld)."""
+    n = min(len(c) for r in rijen for c in r); volg = [i for i in range(n) for _ in range(1 + int(rust.get(str(i), 0)))]; rond = len(volg) * len(rijen); start = volg.index(begin)
+    kies = lambda f, vak: rijen[(f % rond) // len(volg)][vak][volg[(f % rond) % len(volg)]]
+    return [[kies(start + f - vak * verzet, vak) for vak in range(len(rijen[0]))] for f in range(rond)]
+
+
 def maak_gif(beeld, fmt, map_, uit, mb):
     """Legt de vaste opmaaklaag over alle beeldjes en zoekt de mooiste instelling die onder de grens blijft."""
     W, H = map(int, fmt.split("x")); g = beeld["gif"]; beeld = {**beeld, "renderlabel": g.get("renderlabel", beeld.get("renderlabel", "3D render"))}
@@ -525,7 +533,7 @@ def maak_gif(beeld, fmt, map_, uit, mb):
                 else: mist += [n + "/" for n, x in zip(t, r) if not x]
             if len(rijen) < g.get("minstens", 2): return None, mist, []
             noten = [f"{len(rijen)} drietallen" + (f", nog niet: {', '.join(sorted(set(mist)))}" if mist else "")]
-            lijst = [[x[i] for x in r] for r in rijen for i in range(min(map(len, r)))]; vakken = verdeel((0, 0, W, H), 3, fmt); pil = [(v, "") for v in vakken]; basis = Image.new("RGB", (W, H), NACHT)
+            lijst = ritme(rijen, g.get("rust", {}), g.get("verzet", 0), g.get("begin", 0)); vakken = verdeel((0, 0, W, H), 3, fmt); pil = [(v, "") for v in vakken]; basis = Image.new("RGB", (W, H), NACHT)
         else:
             namen = g["panelen"] if "panelen" in g else [g["render"]]; r = [beeldjes(map_, n, werk) for n in namen]; mist = [n + "/" for n, x in zip(namen, r) if not x]
             if mist: return None, mist, []
@@ -558,11 +566,12 @@ def maak_gif(beeld, fmt, map_, uit, mb):
         ff.stdin.close()
         if ff.wait(): return None, ["ffmpeg gaf een fout"], noten
         duur = len(lijst) / g.get("fps", 20); doel = uit / f"{beeld['naam']}-{fmt}.gif"
-        trap = ((1, 20, 224, "bayer:bayer_scale=4"), (1, 20, 192, "none"), (1, 12.5, 192, "bayer:bayer_scale=5"), (1, 12.5, 160, "none"), (.9, 12.5, 160, "none"), (.8, 12.5, 160, "none"), (.8, 10, 128, "none"), (.7, 10, 128, "none"), (.6, 10, 96, "none"), (.5, 10, 64, "none"))
+        # vloeiend gaat voor groot: eerst kleuren, dan breedte, en pas helemaal aan het eind minder beeldjes per seconde
+        trap = ((1, 20, 224, "bayer:bayer_scale=4"), (1, 20, 192, "none"), (.9, 20, 192, "none"), (.8, 20, 192, "none"), (.75, 20, 160, "none"), (.7, 20, 128, "none"), (.62, 20, 128, "none"), (.55, 20, 96, "none"), (.5, 20, 64, "none"), (.5, 10, 64, "none"))
         def pers(stap, naar, deel):
             breed, fps, kl, dith = stap; flt = f"fps={fps},scale={round(W * breed / 2) * 2}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors={kl}:stats_mode=full[p];[b][p]paletteuse=dither={dith}:diff_mode=rectangle"
             subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-y", *(["-t", str(deel)] if deel else []), "-i", str(klaar), "-lavfi", flt, "-loop", "0", str(naar)], check=True); return Path(naar).stat().st_size / 1e6
-        proef_s = 1.4 if duur > 2.5 else 0  # eerst een stukje persen om de stap te kiezen, pas dan het geheel
+        proef_s = (duur / len(rijen) if "drietallen" in g else min(2, duur / 2)) if duur > 2.5 else 0  # eerst een stukje persen om de stap te kiezen, pas dan het geheel
         for nr, stap in enumerate(trap):
             if proef_s and nr < len(trap) - 1 and pers(stap, Path(werk) / "stuk.gif", proef_s) * duur / proef_s > mb * 1.03: continue
             maat = pers(stap, doel, 0)
@@ -585,7 +594,7 @@ def controle(b):
     if b.get("taal", "en") != "ja" and n > MAX_WOORDEN: fout.append(f"{n} woorden in beeld, hooguit {MAX_WOORDEN}")
     alles = " ".join([b.get("kop", "")] + los); v = re.search(VERBODEN, alles, re.I)
     if v: fout.append(f"mag niet beloofd worden: {v.group(0)!r}")
-    if not re.match("3D render|Blender recording", b.get("renderlabel", "3D render")): fout.append("renderlabel moet met '3D render' of 'Blender recording' beginnen")
+    if not re.match("3D render|Blender recording|Still from a Blender recording", b.get("renderlabel", "3D render")): fout.append("renderlabel moet met '3D render', 'Blender recording' of 'Still from a Blender recording' beginnen")
     if len(b.get("labels", [])) > (3 if b.get("kop") else 4): fout.append("hooguit drie labels, of vier zonder kop")
     for g in ([b["goud"]] if isinstance(b.get("goud"), str) and b["goud"] else b.get("goud") or []):
         if g not in b.get("kop", ""): fout.append(f"gouden woord {g!r} staat niet in de kop")

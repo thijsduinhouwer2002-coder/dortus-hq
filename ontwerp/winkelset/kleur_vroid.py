@@ -68,6 +68,25 @@ def zoek_per_deel(bron, zoekers):
         return straal, dichtst
     alles = maak(~bron.laag); return {s: maak(~bron.laag & ~verborgen(bron, alles[0], ver)) if ver else alles for s, ver in ONDER.items()}
 
+def kieren(bron, tri, C, N, lok, zelf, dichtbij=4.0, breed=5.0):
+    """Openingen tussen haarlokken boven de wenkbrauwen: daar is de grijze binnenkap (HairBack) of het voorhoofd te zien. Die vlakken krijgen de verf van
+    de dichtstbijzijnde lok; de vorm en de schaduw in de kier blijven. Huid telt alleen als er links en rechts binnen `breed` mm haar staat, dus het
+    voorhoofd onder de pony blijft huid, en de wenkbrauw zelf ook. Geeft (nummers van de vlakken, driehoekje van de lok)."""
+    is_ = lambda *w: np.array([any(x in n for x in w) for n in bron.namen])[bron.M]
+    lokken, brauw = np.where(is_("_HAIR_0"))[0], bron.V[is_("FaceBrow")].reshape(-1, 3); niks = np.zeros(0, int)
+    if not len(lokken) or not len(brauw): return niks, niks
+    onder = np.full(len(C), np.median(brauw[:, 2])); z = np.where((tri >= 0) & (C[:, 2] > brauw[:, 2].min()))[0]
+    for i in range(0, len(z), 20000):   # onderkant van de wenkbrauw ter hoogte van dit vlak
+        q = z[i:i + 20000]; bij = np.abs(C[q, 0][:, None] - brauw[None, :, 0]) < 1.5; h = np.where(bij, brauw[None, :, 2], np.inf).min(1); onder[q] = np.where(np.isfinite(h), h, onder[q])
+    kap, huid, haar = is_("HairBack"), is_("Face_00_SKIN"), is_("HAIR"); k = z[(C[z, 2] > onder[z]) & (kap | huid)[tri[z]]]
+    if not len(k): return niks, niks
+    n, _q, d = lok(C[k]); k, n = k[d < dichtbij], n[d < dichtbij]; ok = kap[tri[k]]; h = np.where(~ok)[0]
+    if len(h):
+        zij = np.cross(N[k[h]], [0, 0, 1.0]); lang = np.linalg.norm(zij, axis=1); goed = lang > 0.2; zij /= np.maximum(lang, 1e-9)[:, None]
+        for kant in (1, -1): f, _t = zelf(C[k[h]] + N[k[h]] * 0.3, zij * kant, np.full(len(h), breed)); goed &= (f >= 0) & (tri[f] >= 0) & haar[tri[f]]
+        ok[h] = goed
+    return k[ok], lokken[n[ok]]
+
 def oogkleur(bron, lagen, P, basis):
     """Kleur van punten P in de oogzone: de lagen van achter naar voren over de huidkleur `basis` heen."""
     uit = basis.copy()
@@ -124,6 +143,19 @@ def _zoekers(V):
         return k, q, a
     return straal, dichtst
 
+def _zelf(me, o):
+    """Straal op het deel zelf (om te zien wat er links en rechts van een vlak staat)."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    mw = o.matrix_world; b = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    def straal(O, D, ver):
+        k, t = np.full(len(O), -1), np.zeros(len(O))
+        for i, (p, d, m) in enumerate(zip(O.tolist(), D.tolist(), ver.tolist())):
+            r = b.ray_cast(Vector(p), Vector(d), m)
+            if r[2] is not None: k[i], t[i] = r[2], r[3]
+        return k, t
+    return straal
+
 def _materiaal(bpy, naam, im=None, tint=(1, 1, 1), vlak=None, attr=None, ruw=0.6):
     m = bpy.data.materials.new(naam); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = ruw; b.inputs["Specular IOR Level"].default_value = 0.25
@@ -154,7 +186,7 @@ def kleur(bpy, delen, orig, log):
     for naam, ver in OOG:
         t = np.where([naam in bron.namen[m] for m in bron.M])[0]
         if len(t): lagen.append((naam, ver, t, _zoekers(bron.V[t])[1]))
-    echt = [l for l in lagen if "SKIN" not in l[0]]
+    echt = [l for l in lagen if "SKIN" not in l[0]]; lokken = np.where([("_HAIR_0" in bron.namen[m]) for m in bron.M])[0]; lok = _zoekers(bron.V[lokken])[1] if len(lokken) else None
     doos = np.concatenate([bron.V[l[2]].reshape(-1, 3) for l in echt]) if echt else np.zeros((0, 3)); log(f"vroid: {len(bron.V)} driehoeken, lagen {[l[0] for l in lagen]}")
     MAT, SNIJ = {}, {}
     def maak(i):
@@ -173,8 +205,15 @@ def kleur(bpy, delen, orig, log):
             bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); rand = list({e for i in np.where(oog)[0] for e in bm.faces[i].edges})
             bmesh.ops.subdivide_edges(bm, edges=rand, cuts=3, use_grid_fill=True); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); bm.to_mesh(me); bm.free()
             P, vlak, C, N, mi = _lees_deel(o); mi = van[np.minimum(mi, len(van) - 1)]; oog = bij_oog(C) & (mi == 0)
-        tri = buitenlaag(bron, *ZOEK[soort(o.name)], C, N, mi != 0); buiten = tri >= 0; tl = tri[vlak]; ok = tl >= 0
-        uv = np.zeros((len(P), 2)); uv[ok] = bron.uv(tl[ok], P[ok]); laag = me.uv_layers.get("vroid_uv") or me.uv_layers.new(name="vroid_uv"); laag.uv.foreach_set("vector", uv.astype(np.float32).ravel())
+        tri = buitenlaag(bron, *ZOEK[soort(o.name)], C, N, mi != 0); buiten = tri >= 0; kier = np.zeros(len(C), bool)
+        if lok and soort(o.name) == "romp" and os.environ.get("KIER", "1") == "1":   # KIER=0: zonder deze stap, om voor en na te vergelijken
+            k, n = kieren(bron, tri, C, N, lok, _zelf(me, o)); brauw = np.zeros(len(k), bool)
+            for naam, ver, tn, zoek in lagen:   # waar de wenkbrauw echt op het vlak ligt, blijft hij staan
+                if naam == "FaceBrow" and len(k): b, q, d = zoek(C[k]); brauw = (d < ver) & (bron.kleur(tn[b], bron.uv(tn[b], q, 0.0))[:, 3] > 0.5)
+            tri[k[~brauw]] = n[~brauw]; kier[k[~brauw]] = True; oog &= ~kier; log(f"vroid {o.name}: {int(kier.sum())} vlakken in kieren tussen haarlokken in haarkleur")
+        tl = tri[vlak]; ok = tl >= 0; uv = np.zeros((len(P), 2)); uv[ok] = bron.uv(tl[ok], P[ok]); kh = np.where(kier[vlak])[0]
+        if len(kh): uv[kh] = bron.uv(tl[kh], P[kh], 0.0)   # niet buiten het driehoekje van de lok lezen
+        laag = me.uv_layers.get("vroid_uv") or me.uv_layers.new(name="vroid_uv"); laag.uv.foreach_set("vector", uv.astype(np.float32).ravel())
         at = me.color_attributes.get("vroid_kleur") or me.color_attributes.new("vroid_kleur", "FLOAT_COLOR", "CORNER"); al = np.ones((len(P), 4), np.float32); io = np.where(oog[vlak] & ok)[0]
         if len(io): al[io, :3] = oogkleur(bron, lagen, P[io], bron.kleur(tl[io], uv[io])[:, :3])
         at.data.foreach_set("color", al.ravel())

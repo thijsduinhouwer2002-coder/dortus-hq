@@ -160,3 +160,34 @@ Ja. 10 delen en 9 gewrichten kloppen met de kit, en "Results vary by model" staa
 - F1, F2, 8 en bundel 5: **ja**, naast het beeld gelegd (5 in de oude versie).
 - F3: **ja, voorlopig**; na de opname nakijken wat er te zien is.
 - Bundel 6: **beter**: `Blender recording: Figure from rig adds the joints to our sample robot, then Exploded view pulls it apart`
+
+# Laatste keuring Gumroad Pro, `gumroad-klaar-met-vroid.html` (V1, 22 dec 15:30 NL)
+Verschil gekeurd tussen 5f572137de en c71ad953fb, daarna helemaal gelezen als koper met een eigen VRoid-avatar. Bekeken: 1e, 5, 6, de render van 3 en de lus van 15:09. Eindbeeld 3 en een lus met G bestaan nog niet.
+
+**Akkoord: ja, na M1, M2 en M3.**
+
+## Moet
+| # | Wat | Waarom | Zin |
+|---|---|---|---|
+| M1 | **Ogen en patronen zijn alleen kleur.** De regel "Colors and faces are painted on" is weg, terwijl G nu in het hoofdbeeld staat. | Haar ogen, wimpers en jurkpatroon zijn textuur op de render (`kleur_vroid.py`), geen vorm in de STL. De VRoid-pagina op dortus.com zegt ook "Eyes and face are textures in VRoid, so you paint them after printing". Zonder deze zin koopt iemand op een gezicht dat niet zo uit de printer komt. | In het onderschrift van beeld 2, in plaats van "Colors are for show: STL files carry no color.": `Colors, eyes and clothing patterns are painted on for the pictures: STL files carry no color, so you paint them after printing.` |
+| M2 | **De lus toont G niet.** Het onderschrift zegt "with a VRoid sample avatar". | In `bevries/2-1280x720.gif` zitten alleen robot, hond en pop. | Lus met G plaatsen. Komt die niet op tijd, dan: `3D renders of our own dog, robot and artist's mannequin.` en de VRoid uit de alt. M1 moet dan onder de galerijzin (K1). |
+| M3 | "It needs two import settings" | De ene is een bestandsnaam wijzigen, geen instelling. Wie twee instellingen zoekt, vindt er een. | `VRoid? Two small steps first: the VRoid guide shows both.` Zelfde link; `#blender` bestaat. |
+
+## Jouw vragen
+| Punt | Oordeel | Betere zin of reden |
+|---|---|---|
+| Alt van 1e | **ja** | Volgorde, figuren en kop kloppen met het beeld. |
+| Onderschrift van 3 | **ja** | Klopt met `figuren/vroid-g.log`: 8 gewrichten, 9 delen, nek overgeslagen. Staat het in het beeld zelf, laat "3D render · STL files, no color" er dan bij staan. |
+| Label "Blender recording" op 6 als stilbeeld | **ja, kan beter** | Een stilbeeld is geen opname: `Still from a Blender recording`. Zelfde woorden in de tekst: `Still from a Blender recording with our sample robot.` Haal de "1" uit de pil "1 Figure from rig": er is geen stap 2 te zien. |
+| "Red means too far" | **ja** | Staat al live op dortus.com, en de code kleurt rood voorbij de grens. |
+| "Pose it on your desk" | **ja** | Zegt niet dat wij printten. De FAQ "Can it take any pose?" begrenst het. |
+
+## Verschil
+Ja op de rest: rekentijd, 8 gewrichten en vaste nek, "nine-joint VRoid sample", "another VRoid sample figure, not the one in the gallery", en het onderschrift van 5. De korting staat echt aan (code XMAS30, tot en met 26 dec, GEZIEN met curl).
+
+## Als koper: kan
+- **K1:** "The gallery shows our own dog and robot..." herhaalt het onderschrift erboven. Gumroad toont geen bijschrift in de galerij, dus zeg daar iets nieuws: `The gallery shows our own dog and robot, with a VRoid sample avatar. Pro placed 8 joints on that avatar and skipped the neck.`
+- **K2, rokken:** veel avatars dragen er een, G ook, en de tekst zegt er niets over. Onze eigen VRoid-gids wel. Bij "Check first": `A long skirt or coat over the hips can leave no room for hip joints.`
+- **K3, haar van G:** in beeld 3 en 1e loopt een zwarte, rafelige spleet midden in haar pony. Een koper ziet dat als een fout. Geen tekstpunt; laat N4 kijken.
+
+**Zou ik kopen?** Ja, na M1. De demo met mijn eigen model haalt de meeste twijfel weg. Zou ik kopen: 8. Vertrouwen: 9. Droom: 8.

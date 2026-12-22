@@ -72,6 +72,12 @@ BRONNEN = {
     "itchio": ("gedeeld: itch Click Joints Pro (Studio-link, gratis kit) en itch Click Cuts (dortus.com/ja/click-cuts, BOOTH)", "gumroad"),
     "itch-pro-free": ("itch Pro, link naar de gratis versie op itch", "elders"),
     "itch-pro-vergelijk": ("itch Pro, vergelijking, link naar de gratis versie op itch", "elders"),
+    # nieuwe winkelteksten, winkelset 22 dec (teksten in ontwerp/winkelset/teksten/); tellen zodra ze geplaatst zijn
+    "superhive-pro-docs": ("Superhive Pro, nieuwe tekst, links naar de docs (winkelset 22 dec)", "dortus"),
+    "itch-pro-docs": ("itch Pro, nieuwe tekst, links naar de docs (winkelset 22 dec)", "dortus"),
+    "itch-pro": ("itch Pro, nieuwe tekst, Studio-link naar Gumroad (winkelset 22 dec)", "gumroad"),
+    "gumroad-free-docs": ("Gumroad gratis, nieuwe tekst, link naar de docs (winkelset 22 dec)", "dortus"),
+    "gumroad-profiel": ("Gumroad-profiel, links naar gratis, Pro en de gratis kit (winkelset 22 dec)", "gumroad"),
     "booth-ja-pro": ("BOOTH Pro (JA), links naar dortus.com/ja, Gumroad Pro en BOOTH gratis", "dortus"),
     "booth": ("gedeeld: zoekproef poppen op BOOTH Pro naar dortus.com/ja/click-joints/docs (22 dec) en Studio-link naar Gumroad", "dortus"),
     "booth-free-cj": ("BOOTH gratis (JA), links naar Gumroad Pro en BOOTH Pro", "gumroad"),

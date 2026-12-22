@@ -1,15 +1,13 @@
-# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 15:20 NL
+# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 15:35 NL
 
-**Stand 15:20**
-- **Ja van Thijs op het verwijderen is er** (14:59, `besluiten.md`): alleen de 74 uit `winkelset-weg-lijst.md`, en pas als het nieuwe beeld klaar en gekeurd is.
-- **N4, 15:09 (`winkelset-kopersroute.md`): de set van Gumroad Pro is nog niet vast.** 1d won de blinde test nog niet. Tot die gewonnen is, blijft het huidige hoofdbeeld op plek 1. N4 wil T eruit en VRoid G erin (8 gewrichten, nek overgeslagen). Wordt dat overgenomen, dan moeten de tabel in deel 1, de tekst en `winkelset-controle-gumroad.py` mee.
-- **Deel 2, 4, 6 en 7 zijn nu stap voor stap**, met een eigen controle: `winkelset-controle-winkels.py`.
+**Stand 15:35, besluiten van de hoofdchat (15:22)**
+- **Hoofdbeeld is `1e` (hond, VRoid G, robot), in alle winkels.** Won de blinde test ronde 3, twee keer plek 1. Uitzondering: de gratis versie houdt `F1`, want `1e` laat Pro zien.
+- **Gumroad Pro volgens N4:** galerij `1e`, `2`, `4`, `6` als stilbeeld, `7`, `3`. In de tekst `2`, `6`, `5`, `8`. Tekst: `gumroad-klaar-met-vroid.html`. `T`, `1b` en `1c` vervallen; `1d` is alleen nog reserve.
+- **VRoid G: 8 gewrichten, 9 delen, nek overgeslagen.** Nergens negen of tien bij G.
+- **De gratis kit is figuur D.** Zijn huidige beelden blijven staan en de tegel "Free VRoid figure STL" vervalt voorlopig.
+- **Ja van Thijs op het verwijderen is er** (14:59, `besluiten.md`): alleen de 74 uit `winkelset-weg-lijst.md`, en pas als het nieuwe beeld klaar en gekeurd is. De aantallen veranderen niet door deze besluiten.
 - **Eerst Gumroad Pro helemaal, openbaar gecontroleerd. Daarna pas Superhive en dortus.com** (UUR-1405). Niet vóór 17:00.
-- **Nieuwe reeks:** beeld 1 is nu `1d` (drie figuren naast elkaar, kop eronder), 7 is Before en After, 5 heeft de namen Hinge en Ball joint. Eerdere versies van 5 en 7 in `winkel/` (14:15) zijn oud.
-- **Twee smaken, kies vóór je begint.** *Zonder VRoid* (standaard): 7 covers, tekst `gumroad-klaar.html`. *Met VRoid*: 8 covers, tekst `gumroad-klaar-met-vroid.html`, alleen als G gekeurd is.
-- Teksten zijn aangepast op de keuring van V1 van 14:30 (nagezocht: "Sped up" en "wooden doll" zijn weg).
-- De sitepatch is gesplitst: het robotdeel kan los, het G-deel wacht op het verslag van G.
-- `1d` vervangt het hoofdbeeld pas als het in de blinde test **ons huidige hoofdbeeld verslaat** (N4, 14:14: dat won nog twee keer).
+- **De sitepatch is weer één patch** (deel 3), want op beide delen staat nu G.
 
 **Niets geplaatst, niets live gezet.** Nieuwe beelden komen uit `dortus-uitgaven/winkelset-2212/winkel/`. Namen volgen `ontwerp/winkelset/reeks.json` en `opmaak.py`: stil is `<beeld>-<taal>-<formaat>.jpg`, bewegend is `<beeld>-<formaat>.gif`.
 **Terug kan altijd:** de oude beelden staan in `dortus-uitgaven/winkelset-2212/oud-live/`, 324 regels in `lijst.csv`. Onder "weg" staat steeds de naam van de kopie.
@@ -22,38 +20,35 @@
    - b. `python winkelset-controle-winkels.py vooraf <winkel> <map>`. Alleen verder bij GOED.
    - c. Verse kopie van de oude pagina bewaren. Dan pas wisselen.
    - d. Na het opslaan `python winkelset-controle-winkels.py live <winkel> <map>`, met dezelfde opties.
-   - Winkels: `free`, `bundel`, `profiel`, `itch-pro`, `itch-free`, `superhive`. Opties: `--vroid`, `--zonder 6,F3`, `--hoofd 1|1c|oud` (1d wint de test niet), `--na-actie`.
+   - Winkels: `free`, `bundel`, `profiel`, `itch-pro`, `itch-free`, `superhive`. Opties: `--zonder F3`, `--na-actie`.
 4. **Niet plaatsen tussen 15:30 en 17:00 NL.** Om 16:00 komt de Short Neck Pro live en stuurt bezoekers naar de winkels.
 
 ## 1. Gumroad Pro
-Hooguit 8 covers, nu 7.
+Hooguit 8 covers, nu 7, straks 6. Tekst: `teksten/gumroad-klaar-met-vroid.html`. `<map>` is de bevroren map `winkelset-2212/gumroad-def/`.
 
-| Plek zonder VRoid | Plek met VRoid | Nieuw bestand | Moet te zien zijn |
-|---|---|---|---|
-| 1 | 1 | `1d-en-1920x1080.jpg` | drie figuren naast elkaar, kop eronder. Zonder VRoid: hond, robot, pop |
-| 2 | 2 | `2-1280x720.gif` | de lus. Zonder VRoid ook geen VRoid in de lus |
-| | 3 | `3-en-1920x1080.jpg` | G in een houding |
-| 3 | 4 | `4-1280x720.gif` | robot buigt, met Elbow en Knee op het stille beeld |
-| 4 | 5 | `5-1280x720.gif` | twee vakken met de namen **Hinge** en **Ball joint** |
-| 5 | 6 | `6-1280x720.gif` | echte opname |
-| 6 | 7 | `7-en-1920x1080.jpg` | robot heel en in tien delen, **Before** en **After** |
-| 7 | 8 | `8-en-1920x1080.jpg` | Free naast Pro |
-| Tegel | Tegel | `tegel-pro-en-1200x1200.jpg` | robot open |
-| Tekst | Tekst | tekstbestand met beeld (3,) 6, YouTube, 5, T en 8 | zie de lijst in `teksten/LEESMIJ.md` |
+| Plek | Bestand | Moet te zien zijn |
+|---|---|---|
+| Cover 1 | `1e-en-1920x1080.jpg` | hond, VRoid G en robot naast elkaar, kop eronder; hoofd van G vast |
+| Cover 2 | `2-1280x720.gif` | de lus, met VRoid G erin |
+| Cover 3 | `4-1280x720.gif` | robot buigt, met Elbow en Knee op het stille beeld |
+| Cover 4 | `6-en-1920x1080.jpg` | stilbeeld van de echte opname, de knop Figure from rig |
+| Cover 5 | `7-en-1920x1080.jpg` | robot heel en in tien delen, **Before** en **After** |
+| Cover 6 | `3-en-1920x1080.jpg` | G in een houding, met "Pro placed 8 joints here and skipped the neck." |
+| Tegel | `tegel-pro-en-1200x1200.jpg` | robot open |
+| Tekst, van boven naar beneden | `2`, `6`, YouTube-blok, `5-1280x720.gif`, `8-en-1920x1080.jpg` | plek en alt staan in `teksten/LEESMIJ.md` |
 
-**Laatste cover is 8, niet T.** `LEESMIJ.md` van V2 noemt T als laatste. T toont dezelfde figuren als 1d en staat al in de tekst; 8 beantwoordt "waarom betalen?". V2 moet die regel gelijk trekken.
 **Weg:** alle zeven oude covers, de oranje tegel, de oude beschrijving en twee schermbeelden. Kopie in `oud-live/gumroad/`. Cover 4 heeft het **bureau**.
 
 ### Stap I. Klaarleggen, bezoekers merken niets
-1. `python winkelset-controle-gumroad.py vooraf <map>` (met `--vroid` als G meedoet). Pas verder bij **GOED**. Het controleert of alles er is, maten, of GIF's bewegen en onder 5 MB zijn, of een beeld ouder is dan `reeks.json`, en of 1d, 5, 7 en T in de reeks kloppen. Daarna elk beeld zelf bekijken op volle grootte en op 390 breed.
+1. Na de keuring: `python bevries.py maak --gekeurd "<wie en wanneer>"` in `ontwerp/winkelset`. Dan `python winkelset-controle-gumroad.py vooraf <map>`. Pas verder bij **GOED** van allebei, en bekijk elk beeld zelf op volle grootte en op 390 breed. Vlak voor het plaatsen nog `python bevries.py controleer`.
 2. Bewaar de oude tekst: `curl -s https://duinhouwer8.gumroad.com/l/click-joints-pro.json > oud-live/gumroad/pro-oud.json`. Een kopie van 14:15 ligt al in `oud-live/teksten-1415/`, ook van itch, BOOTH en de andere Gumroad-producten. Doe het vlak voor de wissel nog een keer, dan is het de laatste stand.
-3. Open het gekozen tekstbestand in de browser, klaar om te kopiëren.
+3. Open het tekstbestand uit de bevroren map in de browser, klaar om te kopiëren.
 4. Sluit andere zware programma's en wacht tot er niets meer rendert. De editor liep op 21 dec drie keer vast.
 
 ### Stap II. Proef van één minuut: wanneer wordt een cover openbaar?
-Upload `1d` in de editor en klik **niet** op Save. Draai `python winkelset-controle-gumroad.py tel`.
-- **Nog 7 covers:** manier A. Laat `1d` staan en ga door met stap III manier A, alles in één keer opslaan.
-- **8 covers:** manier B. Covers zijn meteen openbaar. Sleep `1d` meteen naar plek 1 en ga door met stap III manier B.
+Upload `1e` in de editor en klik **niet** op Save. Draai `python winkelset-controle-gumroad.py tel`.
+- **Nog 7 covers:** manier A. Laat `1e` staan en ga door met stap III manier A, alles in één keer opslaan.
+- **8 covers:** manier B. Covers zijn meteen openbaar. Sleep `1e` meteen naar plek 1 en ga door met stap III manier B.
 
 ### Stap III, manier A: niets is zichtbaar tot Save
 1. Beschrijving: alles selecteren, nieuwe tekst plakken, de beelden op hun plek uploaden, het YouTube-blok onder de vier stappen laten staan. Koppen, lijsten en links nakijken.
@@ -65,12 +60,12 @@ Upload `1d` in de editor en klik **niet** op Save. Draai `python winkelset-contr
 ### Stap III, manier B: covers meteen zichtbaar, tekst pas na Save
 De tekst gaat eerst klaar, zodat het gemengde stuk zo kort mogelijk is.
 1. **Beschrijving** plakken met de beelden en het YouTube-blok. **Nog niet opslaan.**
-2. Kijk of de tekst nog in de editor staat na de upload van `1d`. Is hij weg, dan eerst de tekst plakken en opslaan, daarna pas de covers.
+2. Kijk of de tekst nog in de editor staat na de upload van `1e`. Is hij weg, dan eerst de tekst plakken en opslaan, daarna pas de covers.
 3. Oude covers 4 (bureau), 5 en 6 weg. Nu 5, met de nieuwe vooraan.
-4. Upload de drie volgende: `2`, `4` en `5` (met VRoid: `2`, `3` en `4`). Nu 8.
+4. Upload de drie volgende: `2`, `4` en `6`. Nu 8.
 5. **Save changes.** Tekst en bovenkant zijn nu nieuw.
 6. De laatste vier oude weg: 1, 2, 3 en 7. Nu 4, alles nieuw.
-7. Upload de rest: `6`, `7` en `8` (met VRoid: `5`, `6`, `7` en `8`). Tegel vervangen. **Save changes.**
+7. Upload de rest: `7` en `3`. Nu 6. Tegel vervangen. **Save changes.**
 8. Controle, stap IV.
 
 Het gemengde stuk is stap 3 tot 6, een paar minuten. Van 17 tot 21 dec waren er 67 bezoeken voor al onze Gumroad-producten samen, ongeveer 13 per dag. De kans dat iemand net dan kijkt is klein (GOK: 5% bij vijf minuten). Nooit het product op onzichtbaar zetten: dan werkt de kooplink niet.
@@ -79,14 +74,14 @@ Het gemengde stuk is stap 3 tot 6, een paar minuten. Van 17 tot 21 dec waren er 
 **Terug naar oud?** Oude covers uit `oud-live/gumroad/` in dezelfde volgorde, tekst uit `pro-oud.json`.
 
 ### Stap IV. Controle met curl
-`python winkelset-controle-gumroad.py live <map>`, met dezelfde opties als vooraf. Uitgang 0 is goed. Het script kijkt of:
-- het aantal covers klopt (7 of 8) en elke cover **precies ons bestand** is, op de goede plek: 1d vooraan, 5 met namen en 7 als Before en After dus alleen als die versies in de map staan;
+`python winkelset-controle-gumroad.py live <map>`, met dezelfde map. Uitgang 0 is goed. Het script kijkt of:
+- er 6 covers zijn en elke cover **precies ons bestand** is, op de goede plek, met `1e` vooraan;
 - de beelden in de tekst de goede zijn en in de goede volgorde staan, en het YouTube-blok er nog is;
 - er geen oude cover, tegel of oud schermbeeld meer staat;
 - elke alinea en elke link uit het tekstbestand op de pagina staat, zonder CONCEPT, BEELD of door V1 afgekeurde woorden;
 - prijs $19, Personal en Studio, XMAS30 en de kortingsregel kloppen.
 
-Getest met een nagemaakte pagina: twee goede geven GOED, en vijf met elk één fout (volgorde, oud beeld 1, alinea, beeld weg, link) geven FOUT. Past Gumroad een beeld bij het uploaden zelf aan, dan meldt hij "is niet precies": dan met het oog vergelijken. Is opname 6 niet klaar: `--zonder-6`, en haal dan ook het onderschrift bij die opname weg; dat meldt het script als ontbrekende alinea.
+Getest met een nagemaakte pagina: de goede geeft GOED, en zes met elk één fout (volgorde, ander hoofdbeeld, alinea, beeld weg, link, T erbij) geven FOUT. Past Gumroad een beeld bij het uploaden zelf aan, dan meldt hij "is niet precies": dan met het oog vergelijken.
 **Daarna zelf kijken**, in een venster zonder inlog, op 1366 en 390 breed: speelt de lus, staat de knop goed, is de tegel op het profiel nieuw? Klik één keer door tot het scherm vóór betalen.
 
 De aparte landingspagina wacht: publiceren vraagt gumroad-cli met toestemming van Thijs.
@@ -96,8 +91,8 @@ Beelden 2400x1200, alleen stil. Tekst: `teksten/superhive-product-page.html`. **
 
 | Plek | Nieuw | Weg (kopie in `oud-live/uit-repo/`) |
 |---|---|---|
-| Uitgelicht | `1d` | `superhive-pro_uitgelicht_Superhive-r2.jpg` |
-| Galerij, na de film | (`3`,) `4`, `5`, `6`, `7`, `8` | `..._vergelijk-r2-2400.jpg`, `..._detail-r2-2400.jpg`, r7 (1501720), oude omslag achteraan (1514974, **bureau**) |
+| Uitgelicht | `1e` | `superhive-pro_uitgelicht_Superhive-r2.jpg` |
+| Galerij, na de film | `4`, `6`, `7`, `3`, `5`, `8`, dezelfde route als Gumroad | `..._vergelijk-r2-2400.jpg`, `..._detail-r2-2400.jpg`, r7 (1501720), oude omslag achteraan (1514974, **bureau**) |
 | Film | blijft `Yte--ysR1ZI` | geen |
 
 In de tekst:
@@ -105,17 +100,17 @@ In de tekst:
 | Plek in het tekstbestand | Bestand |
 |---|---|
 | [BEELD 2] | `4-en-2400x1200.jpg`, want een GIF kan hier niet |
-| [BEELD 3] | `3-en-2400x1200.jpg`. Zonder VRoid: regel en onderschrift weg |
+| [BEELD 3] | `3-en-2400x1200.jpg` |
 | [BEELD 7], [BEELD 5], [BEELD 6], [BEELD 8] | het beeld met dat nummer |
 
 **Klaarleggen**
-1. Vooraf-controle `superhive` op GOED.
+1. Vooraf-controle `superhive` op GOED. **Nu nog FOUT op de tekst**, zie deel 10 punt 2.
 2. **Oude tekst bewaren, hier hebben we nog geen actuele kopie van.** Kopieer uit de editor de HTML van Product Page en Documentation en alle FAQ's naar `oud-live/superhive/`. Zonder deze kopie niet verder.
 3. Schrijf de volgorde van de galerij op en noteer elk `productimage`-nummer dat in de oude Overview staat (zeker 1501720). Leg de vijf oude beelden naast onze kopieën. Klopt er een niet: eerst downloaden.
 4. Zie je 30% korting op de pagina ($13.30 en $34.30)? Zo niet, haal de actieregel uit de nieuwe tekst.
 
 **Wisselen**
-1. Galerij: nieuwe beelden erin, `1d` als uitgelicht, `vergelijk`, `detail` en de oude omslag eruit. **r7 en elk ander beeld uit de oude Overview blijft nog even, achteraan.** Opslaan: "Image Gallery saved."
+1. Galerij: nieuwe beelden erin, `1e` als uitgelicht, `vergelijk`, `detail` en de oude omslag eruit. **r7 en elk ander beeld uit de oude Overview blijft nog even, achteraan.** Opslaan: "Image Gallery saved."
 2. Kopieer de adressen van de nieuwe beelden en zet ze in de klaarliggende HTML op de plekken van [BEELD n].
 3. Product Page: hele tekst vervangen, opslaan: "Product Page saved." Titel, prijs, opties en bestand niet aanraken.
 4. Bekijk de openbare pagina: laden alle beelden in de tekst? Dan pas r7 en de andere achterblijvers uit de galerij, opslaan.
@@ -123,7 +118,7 @@ In de tekst:
 **Documentatie en FAQ:** geen nieuwe tekst en geen wissel. Op 22 dec 05:06 bijgewerkt en gekeurd. Kijk alleen of er een oud beeld in staat en of niets de nieuwe pagina tegenspreekt (25 cm, 4.5 of nieuwer).
 
 **Controle in Chrome**
-- [ ] venster zonder inlog: uitgelicht is nieuw, galerij is 5 (of 6 met `3`) plus de film, geen bureau
+- [ ] venster zonder inlog: uitgelicht is nieuw, galerij is 6 plus de film, geen bureau
 - [ ] elk beeld in de tekst laadt, nergens [BEELD, CONCEPT of ACTIE
 - [ ] prijs, korting, Personal en Studio als ervoor; de film speelt
 - [ ] 1366 en 390 breed; zoekkaart van Superhive toont het nieuwe beeld (kan later komen)
@@ -131,25 +126,26 @@ In de tekst:
 
 **Terug:** oude HTML plakken en opslaan, oude beelden uploaden, uitgelicht terug, opslaan. Oude beelden krijgen een nieuw adres: zet dat ook in de oude Overview.
 
-## 3. dortus.com, klaar als patch in twee delen
-Past op `42ff732`, kerstregels niet geraakt (0 regels). Per deel één commit, dus met git terug te draaien. Zinnen van V1 (14:30) staan er letterlijk in.
+## 3. dortus.com, één patch
+`winkelset-site-g.patch`, past op `dd046d5` (origin/main, 15:25), 0 kerstregels geraakt. De losse robotpatch is vervallen. Eén commit, dus met git terug te draaien. Kan pas als `1e` (Engels en Japans) en `3-en-800x1000.jpg` klaar en gekeurd zijn.
 
-| Deel | Wat | Wanneer |
-|---|---|---|
-| **robot**, `winkelset-site-robot.patch` | deelbeeld op 9 pagina's, makerspakket met zes beelden en zip, alt-teksten | **kan vandaag** na een laatste blik. Klaargezet met de echte beelden van 14:15 in de losse sitemap |
-| **g**, `winkelset-site-g.patch` | `vroid-pose.jpg` op 10 pagina's (Engels, Japans, Koreaans, Chinees) met bijschriften | pas met het verslag van G. Valt G af: niet toepassen |
+| Wat | Waar |
+|---|---|
+| Deelbeeld `1e-en-1200x630.jpg` | 9 pagina's |
+| Makerspakket, zes beelden van `1e` en de zip | /click-joints/creators/ |
+| `vroid-pose.jpg` wordt beeld `3` | 10 pagina's, Engels, Japans, Koreaans en Chinees |
 
-1. Losse sitemap: `C:/Users/thijs/AppData/Local/Temp/claude/s/124162530576/scratchpad/site-winkelset`. Weg na een herstart? `git worktree add --detach <map> origin/main`.
-2. `python winkelset-site.py klaar <sitemap> <map winkel> --deel robot`, en later `--deel g --n <aantal gewrichten uit het verslag>`. Het script vult [n] in, weigert zonder aantal en eindigt met een controle. Uitgang 0: naar de keurder. Volgorde van de delen maakt niet uit.
-3. Kijk zelf naar /click-joints/, /avatar/vroid-figure/ en /click-joints/creators/ op 1366 en 390 breed.
-4. **Belangrijkste zin in deel g**, op /avatar/vroid-figure/ onder het grote beeld: "Another VRoid sample avatar (CC0), not the one in the free kit". Het script weigert als die ontbreekt.
-5. **Tot deel g live is, blijft het bureau op 12 plekken staan** via `vroid-pose.jpg`.
-6. Het deelbeeld blijft de robot alleen (`1-en-1200x630.jpg`), want daar keurde V1 de alt-tekst op. Wil je daar ook `1d`, dan moeten vier alt-teksten mee en opnieuw langs V1.
-7. De drie witte beelden van D blijven: rond de twintig pagina's gebruiken ze als testbewijs van D.
+1. Schone sitemap: `C:/Users/thijs/AppData/Local/Temp/claude/s/124162530576/scratchpad/site-winkelset-g`. De oudere map `site-winkelset` heeft nog de robotversie: niet gebruiken. Weg na een herstart? `git worktree add --detach <map> origin/main`.
+2. `python winkelset-site.py klaar <sitemap> <map winkel>`. Weigert als er een beeld ontbreekt en eindigt met een controle. Uitgang 0: naar de keurder.
+3. Kijk zelf naar /click-joints/, /avatar/, /avatar/vroid-figure/ en /click-joints/creators/ op 1366 en 390 breed.
+4. **Tot dit live is, blijft het bureau op 12 plekken staan** via `vroid-pose.jpg`.
+5. De drie witte beelden van D blijven: rond de twintig pagina's gebruiken ze als testbewijs van D.
 
-**Nog aan V1 vragen, voor deel g:**
-- `/avatar/` toont bij "Parts" figuur D en bij "Pose" straks G, zonder dat erbij staat dat het een ander figuur is. Voorstel: daar dezelfde zin als op /avatar/vroid-figure/.
-- `/avatar/vroid-figure/`, derde beeld: alt "The **same** VRoid sample avatar before and after". Dat is D, terwijl het grote beeld dan G is. Voorstel: "same" weg.
+**V1 moet deze zinnen nog keuren:**
+- Deelbeeld en creators: de zinnen van V1 voor drie figuren, met `a robot` op de plek van `an artist's mannequin`.
+- /click-joints/merch/ en /click-joints/vroid/, ook Japans: "8 of 9 joints placed, the neck skipped". In de vraag "Does it work on my character?" staat nu "On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3, on another 8".
+- /avatar/, onder het beeld Pose: "Another VRoid sample avatar (CC0), not the one in the free kit", net als op /avatar/vroid-figure/.
+- /avatar/vroid-figure/, derde beeld: "The VRoid sample avatar from the free kit, before and after" in plaats van "The same".
 
 Tweede ronde, zelfde dag of later: `og-2026-12.jpg` (EN en JA), `figuren-2.jpg`, `home-joints.mp4`, `gratis-vs-pro.*`, `kit-d.jpg`, `pro-rig.jpg`, `bend.jpg`, `panel.jpg`, `poster-1200.jpg` en het perspakket.
 
@@ -196,19 +192,19 @@ Eén keer "Save to publish", dus geen gemengd moment. De Japanse versies staan n
 - Kit: **wacht**, zie deel 10 punt 1.
 
 ## 6. itch
-Eén keer **Save** zet cover, beelden en tekst tegelijk live, dus geen gemengd moment. GIF's hooguit 3 MB. **Nog niet te doen: de GIF's van 2, 4, 5, 6 en F3 ontbreken (15:07).**
+Eén keer **Save** zet cover, beelden en tekst tegelijk live, dus geen gemengd moment. GIF's hooguit 3 MB. **Nog niet te doen: de GIF's van 2, 4, 5 en F3 ontbreken, net als `1e` en `3` (15:28).**
 
 ### Pro
 | Plek | Nieuw | Weg (kopie in `oud-live/itch/`, naam `click-joints-pro_...`) |
 |---|---|---|
-| Cover | `1d-en-630x500.jpg` | `cover-og-image.jpg` (**bureau**) |
-| Screenshots | `1d-en-1920x1080.jpg`, `4-960x540.gif` | `screenshot-1.gif`, `-2.jpg` (**bureau**), `-3.jpg` |
+| Cover | `1e-en-630x500.jpg` | `cover-og-image.jpg` (**bureau**) |
+| Screenshots | `1e-en-1920x1080.jpg`, `4-960x540.gif` | `screenshot-1.gif`, `-2.jpg` (**bureau**), `-3.jpg` |
 | Tekst | `teksten/itch-pro.html` | oude tekst |
-| In de tekst | [BEELD 2], [5], [6]: `-960x540.gif`. [3], [7], [8]: `-en-1920x1080.jpg` | |
+| In de tekst | [BEELD 2], [5]: `-960x540.gif`. [3], [6], [7], [8]: `-en-1920x1080.jpg` | |
 | Trailer | blijft `Yte--ysR1ZI` | geen |
 
 Maar twee screenshots: de rest staat al in de tekst, en zo ziet niemand alles dubbel.
-1. Vooraf-controle `itch-pro`. Een opname te laat: `--zonder 6`, en het onderschrift eronder weg. Zonder VRoid ook [BEELD 3] met onderschrift weg.
+1. Vooraf-controle `itch-pro`. **Nu ook FOUT op de tekst**, zie deel 10 punt 2.
 2. Verse kopie: `curl -s https://thijs-dortus.itch.io/click-joints-pro > <kopiemap>/itch-pro-oud.html`.
 3. Tekst vervangen. Op elk [BEELD n] het beeld uploaden en het woord [BEELD n] weghalen. Alt invullen.
 4. Cover en screenshots wisselen. **Save.** Prijs, bestanden en trailer niet aanraken.
@@ -233,13 +229,13 @@ Maar twee screenshots: de rest staat al in de tekst, en zo ziet niemand alles du
 
 ## 7. Gumroad bundel, gratis figuur, Click Bind
 ### Bundel: wacht
-Nodig: `tegel-bundel` in twee maten en de GIF's 5 en 6. Op `tegel-bundel` staat een VRoid, dus pas na de keuring van die VRoid. Wil je eerder, laat dan een versie met een ander figuur maken.
+Nodig: `tegel-bundel` in twee maten (robot en VRoid G) en de GIF van 5.
 
 | Plek | Nieuw | Weg (kopie `pose-and-print-bundle_...`) |
 |---|---|---|
 | Cover | `tegel-bundel-en-1920x1080.jpg` | `cover-1.jpg` (**bureau**) |
 | Tegel | `tegel-bundel-en-1200x1200.jpg` | `thumbnail.jpg` (**bureau**) |
-| Tekst | `teksten/gumroad-bundel-klaar.html`, met `6-1280x720.gif` boven "Step 3 with Click Joints Pro." en `5-1280x720.gif` boven "Is it right for your character?" | oude tekst |
+| Tekst | `teksten/gumroad-bundel-klaar.html`, met `6-en-1920x1080.jpg` boven "Step 3 with Click Joints Pro." en `5-1280x720.gif` boven "Is it right for your character?" | oude tekst |
 
 1. Vooraf-controle `bundel`. Verse kopie van `/l/pose-and-print-bundle.json`.
 2. Tekst vervangen, beelden erin. Nieuwe cover **erbij**, dan pas de oude weg. Tegel. Eén keer **Save changes**. Prijs blijft $27, geen kortingsregel.
@@ -253,28 +249,26 @@ De fout over Click Bind op Mixamo, Meshy en Tripo is live al hersteld (curl, 15:
 2. **Click Bind (Gumroad, BOOTH 9410457, Superhive, /click-bind/):** wacht op `bind-voor` en `bind-na`, die met de hand gemaakt moeten worden. Bewijsbeelden blijven. Japans en 2400x1200 staan nu in de reeks.
 
 ## 8. BOOTH Pro 9296907: NIET VOOR DE BEOORDELING OP 29 DEC
-Daarna in één keer: `1d`, `3`, `5`, `6`, `7`, `T`, steeds `-ja-1200x1200.jpg`, plus `8-ja-1200x1200.jpg`. Weg: alle zeven oude (`9296907_1` tot `_7`; plek 1 en 6 **bureau**). Kleine correctie op de vervanglijst: plek 6 is Japans, niet Engels (daar hersteld).
+Daarna in één keer: `1e`, `6`, `7`, `3`, `5`, `8`, steeds `-ja-1200x1200.jpg`. Weg: alle zeven oude (`9296907_1` tot `_7`; plek 1 en 6 **bureau**). Kleine correctie op de vervanglijst: plek 6 is Japans, niet Engels (daar hersteld).
 
 ## 9. Daarna
 | Plek | Nieuw | Wanneer |
 |---|---|---|
 | Blender Extensions | `F1`, `F2`, `F3`, `-en-1920x1080.jpg`. Nooit 1 tot 8 | na 26 dec, met Free 0.1.15 en ja van Thijs |
 | GitHub-README | `F1-en-1920x1080.jpg` als `media/droom.jpg`, `F3-960x540.gif` als `media/click-joints.gif`; deelbeeld `F1-en-1200x630.jpg`. Eén commit; zin over "whole figure" is dan ook weg | na Gumroad Free |
-| BlendKit Pro | `1d`, `3`, `5`, `6`, `7`, `-en-1200x1200.jpg` | na Superhive |
+| BlendKit Pro | `1e`, `6`, `7`, `3`, `5`, `-en-1200x1200.jpg` | na Superhive |
 | BlendKit Free | `F1`, `F2`, `F3`, `-en-1200x1200.jpg` | idem |
-| YouTube-omslagen | demo `Yte--ysR1ZI`: `6`; Ball Joints: `5`; Articulated: `1d`. Van 1920x1080 naar 1280x720 verkleinen, onder 2 MB | laatste |
+| YouTube-omslagen | demo `Yte--ysR1ZI`: `6`; Ball Joints: `5`; Articulated: `1e`. Van 1920x1080 naar 1280x720 verkleinen, onder 2 MB | laatste |
 | Printables, Thangs, Cults3D | kit D: wacht, deel 10 punt 1. Figuur G: daar past het nieuwe G-beeld wel | laatste |
-| ArtStation | `1d`, `3`, `7`, `-en-1200x1200.jpg` (tegel nu **bureau**) | laatste |
+| ArtStation | `1e`, `3`, `7`, `-en-1200x1200.jpg` (tegel nu **bureau**) | laatste |
 
 ## 10. Wat nog open is
-1. **De tegel "Free VRoid figure STL" toont straks het verkeerde figuur.** Hij gebruikt render 3, en dat wordt G. De gratis kit op Gumroad, BOOTH 9318023, Printables 1944474 en dortus.com is figuur **D**. Wie G ziet en downloadt, krijgt iemand anders. Keuze: G als kit aanbieden (bestaat al op Printables 1957720, andere cijfers), of het oude beeld laten staan. Advies: laten staan. Eén daarvan, BOOTH-kit plek 1, heeft nog de groene mat; dat staat ook in de lijst voor Thijs.
-2. **Aantallen van G** moeten uit de nieuwe uitvoer van N2 komen. De eerdere G (14 dec) had 9 delen en 8 gewrichten. De kop van T is daarom nu "Four sample figures. Up to nine joints each." (V1).
-3. **Zonder VRoid moet T nog om:** `reeks.json` toont er nu vier, met de VRoid. Dan drie figuren en de kop "Three sample figures. Nine joints each." De controle vooraf meldt dit.
-4. **Valt G af,** dan blijft `vroid-pose.jpg` met het bureau op 12 plekken staan. Er is dan een ander VRoid-beeld nodig, geen robot: de tekst daar gaat over VRoid.
-5. Met de hand: opnames `6` en `F3`, `bind-voor`, `bind-na`. Zonder 6: één cover minder, en het bijschrift bij de opname uit de tekst.
-6. **VRoid G heeft 8 gewrichten, de tekst noemt 9 van 9** (dat is figuur D). Komt `3` op een pagina, dan moet het onderschrift dat zeggen, zoals N4 voorstelt: "Pro placed 8 joints here and skipped the neck." Geldt voor Gumroad Pro, Superhive en itch.
-7. **Nieuwe utm-namen staan niet bij naam in `meters/bronnen.py`:** `superhive-pro-docs`, `itch-pro-docs`, `itch-pro`, `gumroad-free-docs`, `gumroad-profiel`.
-8. De Japanse zinnen in de patch zijn door geen Japanse lezer bekeken. Ze zijn vooral korter gemaakt.
+1. **De gratis kit (Gumroad, BOOTH 9318023, Printables 1944474, dortus.com) is figuur D.** Besluit: huidige beelden blijven staan tot er een eigen render van D is. BOOTH-kit plek 1 houdt dus zolang de groene mat.
+2. **In de teksten van itch Pro en Superhive ontbreekt nog de zin over de hond** (V2, eis van V1 van 14:40): `The dog's front legs use arm bone names.`, vóór "Results vary by model." De vooraf-controle blijft FOUT tot die er staat. Het onderschrift van 6 is al goed (15:29).
+3. **Profielbanner:** blijft de robot (`profiel-en-1920x800.jpg`), want die heeft een eigen kop. Moet daar ook `1e` op, dan is een nieuwe opmaak nodig.
+4. Met de hand: opname `F3`, `bind-voor`, `bind-na`.
+5. **Meten:** de vijf nieuwe bronnen staan in `meters/bronnen.py`. `gumroad-vroid` (nieuw in de Pro-tekst) en oudere, zoals `gumroad-pro-docs`, `gumroad-quickstart` en `gumroad-free`, staan er nog niet bij naam in en tellen als "andere bron".
+6. De Japanse zinnen in de patch zijn door geen Japanse lezer bekeken. Ze zijn vooral korter gemaakt.
 
 ## 11. Na afloop, per winkel
 Eén regel in `commercie/geplaatst.md` met tijd en controle. Na de laatste winkel: zoek op "bureau" in `winkelset-vervanglijst.md` en vink de 45 plekken af. Op 27 dec: kortingsregel uit de Gumroad-tekst (controle met `--na-actie`) en de kerstregels van dortus.com weg.

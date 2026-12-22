@@ -1,3 +1,5 @@
+VERVALLEN, 22 dec 2026 15:35: niet meer toepassen. 1e is overal het hoofdbeeld; gebruik winkelset-site-g.patch, daar zit dit deel nu in.
+
 diff --git a/avatar/vroid-figure/index.html b/avatar/vroid-figure/index.html
 index 322a7f6..4f05f74 100644
 --- a/avatar/vroid-figure/index.html
