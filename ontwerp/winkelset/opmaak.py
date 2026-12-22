@@ -658,7 +658,7 @@ def main():
     basis = Path(a.json).resolve().parent; d = json.loads(Path(a.json).read_text(encoding="utf-8"))
     if a.opdrachten: return opdrachten(d, a.json, a.beeld.split(",") if a.beeld else None, a.proefopname)
     map_ = Path(a.renders) if a.renders else (basis / d.get("renders", ".")).resolve(); uit = Path(a.uit) if a.uit else (basis / d.get("uit", "opgemaakt")).resolve()
-    reeks = [{**d.get("standaard", {}), **b} for b in d["beelden"] if not a.beeld or str(b["naam"]) in a.beeld.split(",")]
+    reeks = [{**d.get("standaard", {}), **b} for b in d["beelden"] if (str(b["naam"]) in a.beeld.split(",") if a.beeld else not b.get("vervallen"))]  # vervallen beelden alleen als je ze bij naam noemt
     reeks = [zonder(b, map_) for b in reeks]
     if not reeks: raise SystemExit("FOUT: geen beeld met die naam")
     fouten = [f"FOUT {b['naam']} ({t.get('taal', 'en')}): " + "; ".join(f) for b in reeks for t in talen(b) if (f := controle(t))]

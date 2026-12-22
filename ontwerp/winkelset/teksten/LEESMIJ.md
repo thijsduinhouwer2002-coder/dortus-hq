@@ -4,8 +4,8 @@
 | Bestand | Plek | Let op |
 |---|---|---|
 | `gumroad-beschrijving.html` | niet meer gebruiken | vervangen door de twee versies hieronder |
-| `gumroad-klaar.html` | Gumroad Pro, Description | **plakklaar, zonder VRoid-beeld** |
-| `gumroad-klaar-met-vroid.html` | Gumroad Pro, Description | **plakklaar, met beeld 3**; alleen als de VRoid gekeurd is |
+| `gumroad-klaar.html` | Gumroad Pro, Description | reserve, alleen als VRoid G toch afvalt |
+| `gumroad-klaar-met-vroid.html` | Gumroad Pro, Description | **DEFINITIEF (22 dec 15:20)**, met VRoid G in de galerij; V1 moet de wijzigingen nog keuren |
 | `superhive-product-page.html` | Superhive Pro, Product Page | geen winkellinks, geen terugbetaalzin (regel van Superhive niet nagekeken), 12 maanden updates |
 | `itch-pro.html` | itch Pro, Description | geen actieregel: op itch is geen korting gezien. Studio staat op Gumroad |
 | `booth-pro-ja.txt` | BOOTH Pro, 商品説明 | pas na 29 dec, eerst laten nalezen door iemand die Japans leest |
@@ -22,37 +22,41 @@ Alle links met utm staan in `gumroad-klaar.html` met precies dezelfde meetgegeve
 | docs, `utm_source=gumroad-pro-docs&utm_medium=winkel` | "Beginner guide", bovenaan |
 | gratis versie, `utm_source=gumroad-pro-free&utm_medium=winkel` | "Try it free", bovenaan |
 | docs, `utm_source=gumroad-quickstart&utm_medium=winkel&utm_campaign=pro` | "the guide shows every click", onder de vier stappen |
-| gratis VRoid-figuur, `utm_source=gumroad-pro&utm_medium=free-kit&utm_campaign=free-kit-link` | "Want to see a result first?" (met VRoid) of onder "You know them" (zonder) |
+| gratis VRoid-figuur, `utm_source=gumroad-pro&utm_medium=free-kit&utm_campaign=free-kit-link` | "Want to see a result first?" (definitief) of onder "You know them" (reserve) |
 | docs, `utm_source=gumroad-docs&utm_medium=winkel` | "Docs", onderaan |
 
 Zonder utm: Digital Production en GitHub blijven. Het YouTube-blok blijft, onder de vier stappen.
 
 **Installeren en Quick Start:** kort onder de vier stappen, met link naar https://dortus.com/click-joints/docs/#first-figure . Daar staan installeren, VRoid-import, schalen, proefgewrichten, plaatsen en exporteren (GEZIEN met curl).
 
-## Gumroad: waar elk beeld komt (14:15 NL)
-Commentaar in de HTML verdwijnt bij het plakken, dus gebruik deze lijst. Covers, in deze volgorde: 1 (nieuw: 1d, drie figuren), 2, 4, 5, 6, 7 (Before en After), T.
+Nieuw: `utm_source=gumroad-vroid&utm_medium=winkel&utm_campaign=pro`, van stap 1 naar https://dortus.com/click-joints/vroid/#blender . Die stap legt .vrm naar .glb en Bone Dir op Temperance uit, de stap erna de 30 cm (GEZIEN met curl, 22 dec 15:17 NL).
 
-| In de beschrijving | Direct boven deze regel |
-|---|---|
-| 3 (alleen met VRoid) | "3D render. Colors and faces are painted on for these renders." |
-| 6 | "Recorded in Blender with our sample robot. Processing time cut." |
-| YouTube-blok (bestaand) | "Real screen recording in Blender. Processing time cut." |
-| 5 | het citaat van Digital Production |
-| T | "3D render. Our own robot, dog and artist's mannequin" |
-| 8 | "3D render. Pro placed nine joints on this sample robot." |
+## Gumroad Pro: waar elk beeld komt (15:20 NL, kopersroute van N4)
+**Galerij:** 1e (hond, VRoid G, robot) · 2 · 4 · 6 · 7 · 3 (VRoid G). Tot de blinde test gewonnen is, blijft het huidige hoofdbeeld op plek 1. **Beeld T vervalt overal.**
+Commentaar in de HTML verdwijnt bij het plakken, dus gebruik deze lijst:
 
-- **Zonder VRoid** mag de VRoid ook niet in beeld 2 (de lus) en beeld T zitten. Kop op T wordt dan `Three sample figures. Nine joints each.`
-- **Met VRoid** wordt de kop op T `Four sample figures. Up to nine joints each.` (V1; goud: `Up to nine`). Dat klopt bij elke uitslag van G tot 9.
-- **De editor kent alles wat erin staat:** genummerde lijst ("Numbered list"), cursief, opsomming, vet, koppen en links. GEZIEN in de broncode van Gumroad, `RichTextEditor.tsx`; niet live geprobeerd.
-- **Landingspagina:** `vul_in.py` kiest de VRoid-versie zelf: is link 3 leeg, dan komt de tekst zonder.
+| In de beschrijving | Direct boven deze regel | Alt |
+|---|---|---|
+| 2, `2-1280x720.gif` | "3D renders of our own dog, robot and artist's mannequin." | `Animated 3D render: a dog, a robot, an artist's mannequin and a VRoid sample avatar come apart at their joints and go back together in a new pose` |
+| 6, `6-en-1920x1080.jpg` (stilbeeld) | "From a real Blender recording with our sample robot." | `Blender recording: the Figure from rig button next to our sample robot and its rig. Text: One button: Figure from rig` |
+| YouTube-blok (bestaand) | "Real screen recording in Blender. Processing time cut." | |
+| 5, `5-1280x720.gif` | "3D render. A ball joint at the shoulder, a hinge at the knee." | `Animated 3D render: a shoulder ball joint tilts and a knee hinge bends, up close` |
+| 8, `8-en-1920x1080.jpg` | "3D render. Pro placed nine joints on this sample robot." | `3D render: left the free version with one joint, right Pro with nine joints on the same robot` |
 
-## Alt-teksten voor 1d en 3 (CONCEPT, V1 moet ze nog keuren)
-- **1d zonder VRoid:** `3D render: a dog, a robot and an artist's mannequin side by side, each pulled apart at its joints. Text: Your character, made to pose.`
-- **1d met VRoid:** `3D render: a dog, a VRoid sample avatar and an artist's mannequin side by side, each pulled apart at its joints. Text: Your character, made to pose.`
-- **3:** `3D render: a VRoid sample avatar in a pose`
-- **Onderschrift 1d op de landingspagina, zonder:** `3D render. Our own dog, robot and artist's mannequin. Results vary by model.` **Met:** `3D render. Our own dog and artist's mannequin, with a VRoid sample avatar. Results vary by model.`
+- **VRoid G:** 8 gewrichten, 9 delen, nek overgeslagen (`figuren/vroid-g.log`, Pro 1.2.30, Blender 5.3.0, 30 cm). Zeg nergens negen bij G. "9 of 9" gaat over een ander VRoid-figuur (D, van de gratis kit).
+- **Beeld 2 moet G laten zien.** Alt, onderschrift en `bevries.py` gaan daarvan uit; de lus van 15:12 had haar nog niet. Komt ook VRoid F erin, dan `VRoid sample avatars`.
+- **Komt beeld 6 later als GIF?** Dan weer: `Recorded in Blender with our sample robot. Processing time cut.`
+- **De editor kent alles wat erin staat:** genummerde lijst, cursief, opsomming, vet, koppen en links. GEZIEN in de broncode van Gumroad, `RichTextEditor.tsx`; niet live geprobeerd.
+- **Landingspagina:** geen galerij, dus daar staan 1 (1e), 3, 4 en 7 ook in de pagina. `vul_in.py` kiest de VRoid-versie zelf: is link 3 leeg, dan komt de tekst zonder.
 
-`vul_in.py` kiest alt en onderschrift zelf. De volgorde hond, midden, pop komt uit `reeks.json`; wijzigt die, pas dan de alt aan.
+**Beloftes zonder eigen beeld, nagekeken:** "See the bend in degrees" staat in `KAART.md` ("met de buighoek in graden"). "Red means too far" staat niet in `KAART.md`, wel in de code (`eigenschappen.py`: "the parts that collide turn red") en in de docs. "Pose it on your desk" is de droomzin; `KAART.md` zegt "poseable 3D print figures".
+
+## Alt-teksten voor het hoofdbeeld en 3
+- **1e, het hoofdbeeld (hoofdchat 22 dec, V1 keurt nog):** `3D render: a dog, a VRoid sample avatar and a robot side by side, each pulled apart at its joints. Text: Your character, made to pose.` Onderschrift: `3D render. Our own dog and robot, with a VRoid sample avatar. Results vary by model.`
+- **1d, alleen reserve zonder VRoid:** `3D render: a dog, a robot and an artist's mannequin side by side, each pulled apart at its joints. Text: Your character, made to pose.`
+- **3:** `3D render: a VRoid sample avatar with one arm raised. Text: A new pose every day.`
+
+`vul_in.py` kiest alt en onderschrift van beeld 1 en 2 zelf: met link 3 die van 1e, zonder link 3 die van 1d.
 
 ## Gumroad Free, bundel en profiel (22 dec, V1: ja, correcties verwerkt)
 | Bestand | Plek | Let op |
@@ -69,7 +73,7 @@ Commentaar in de HTML verdwijnt bij het plakken, dus gebruik deze lijst. Covers,
 | Free | F2 | "3D render of our sample robot. 1: before." | `3D render in two steps: a robot, then the same robot with a ball joint in the shoulder. Text: Pick a spot. Place a joint.` |
 | Free | F3 | "Recorded in Blender with the free version" | `Blender recording: placing a joint with the free version of Click Joints` |
 | Free | 8 | "3D render. Free: one ball joint, placed by hand." | `3D render: a robot with one joint, marked Free, next to the same robot with nine joints, marked Pro. Text: Place joints manually. Or use your rig.` |
-| Bundel | 6 | "Step 3 with Click Joints Pro." | `Blender recording: Figure from rig adds the joints to our sample robot, then Exploded view pulls it apart` |
+| Bundel | 6 (stilbeeld) | "Step 3 with Click Joints Pro." | `Blender recording: the Figure from rig button next to our sample robot and its rig. Text: One button: Figure from rig` |
 | Bundel | 5 | boven de kop "Is it right for your character?" | `3D render: close-up of a knee hinge and a shoulder ball joint` |
 
 F3 en `tegel-bundel` bestonden om 14:45 NL nog niet. Zonder F3: laat het bijschrift van F3 weg. Op `tegel-bundel` staat een VRoid: alleen plaatsen als die gekeurd is.

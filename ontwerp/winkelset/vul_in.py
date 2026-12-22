@@ -1,5 +1,6 @@
 """Zet beeldlinks in landing.html en schrijft landing-klaar.html. Beelden zonder link verdwijnen, dus er staat nooit een leeg vak.
-Beeld 3 is de VRoid. Is die link leeg, dan komt vanzelf de tekst zonder VRoid-beeld; beeld T moet dan ook zonder VRoid zijn.
+Beeld 3 is de VRoid. Is die link leeg, dan komt vanzelf de tekst zonder VRoid-beeld; beeld 1 is dan 1d (hond, robot, pop) en beeld 2 een lus zonder VRoid.
+Met VRoid is beeld 1 altijd 1e: hond, VRoid G, robot; G zit dan ook in de lus van beeld 2. Alt en onderschrift van 1 en 2 gaan vanzelf mee.
 Gebruik: python ontwerp/winkelset/vul_in.py [beelden.json] [uitvoer.html] [--zonder-actie] [--voorbeeld]
 --zonder-actie haalt de kerstregel weg (na 26 dec). --voorbeeld mag lokale bestanden inbakken en vult prijzen in; dat bestand nooit plaatsen."""
 import base64, io, json, os, re, sys
