@@ -255,3 +255,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 02:14 NL Koperronde klaar: 9 punten ([verslag](koperronde-2212.md)). V5 doet dortus.com, V2 de Gumroad-teksten (beweging schouders en heupen, Studio tijdens de actie). Prijs van de bundel is aan Thijs.
 - 02:20 NL K3 verstuurd (GEZIEN in Verzonden). Volgende: K5 om 11:00.
 - 02:23 NL BOOTH-kit 9318023 hersteld (bestanden en tekst). Rest: Printables 1944474, Thangs en Cults3D nakijken.
+- 02:30 NL Check-in Codex 02:30 (Chrome): HP (V5) mag de vier correcties op /, /click-joints/ en /avatar/ na keuring zelf plaatsen, Codex laat die bestanden met rust. Codex doet een rekenproef met Pro 1.2.30 op 17 cm (welke gewrichten, kogelmaat, wanddikte, waarschuwingen). Open maildraden worden nagelopen (V2).
