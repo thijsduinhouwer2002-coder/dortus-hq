@@ -459,3 +459,7 @@ Een gebruiker vraagt [om emotes](https://steamcommunity.com/app/1895630/discussi
 3. Meet minuten en handwerk voor zes reacties. Laat iemand op 28 pixels zonder labels raden welke reactie bedoeld is. Stop als gratis gereedschap de set al snel en herkenbaar oplevert. Anders eerst zoeken naar betaalde opdrachten voor precies deze set.
 
 Dit is een controle van documentatie en broncode. De praktijkproef staat nog open.
+
+### 22 december · tweede gratis route voor emotes
+
+GEZIEN in de documentatie van [VSeeFace](https://www.vseeface.icu/) dat gebruikers van VRM0 zelf gezichtsuitdrukkingen met toetsen kiezen en via OBS transparant beeld kunnen opnemen. VRM 1.0 valt hier buiten. [PNGTuber](https://github.com/1-dcjiang/PNGTuber-GIF-Exporter) kan een geselecteerd schermgebied lokaal naar GIF opnemen. Een schermopname behoudt niet vanzelf transparantie. Geen praktijktest. Het mogelijke voordeel is nog de tijd om zes herkenbare transparante reacties af te leveren. Stop als de bestaande combinatie dit even snel doet of tekens alleen de herkenning verklaren.
