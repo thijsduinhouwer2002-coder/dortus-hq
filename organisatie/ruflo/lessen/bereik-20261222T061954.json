@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bereik-20261222T061954",
+   "namespace": "dortus",
+   "value": "Superhive-affiliatecookie: de eerste klik telt, 14 dagen; een toegeschreven verkoop bewijst geen aanbeveling. AdNet van BlenderNation geeft gratis banners tegen commissie (10% ondergrens, 30%+ voorrang)",
+   "tags": [
+    "bereik"
+   ],
+   "createdAt": 1797920395462,
+   "updatedAt": 1797920395462
+  }
+ ]
+}
