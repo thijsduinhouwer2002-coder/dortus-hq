@@ -1,6 +1,6 @@
 # Invulblad Short Schaal in het Japans, YouTube @Dortusapps, op of na zo 27 dec 2026 (NIET GEPLAND)
 
-Status: teksten, stem en tekstlaag klaar. **De film bestaat nog niet**: er is geen montage zonder Engelse tekst (deel 1).
+Status: teksten, stem, tekstlaag en bestelling akkoord (nakeuring 22 dec 06:00, `keuring.md`). **De film bestaat nog niet**: er is geen montage zonder Engelse tekst (deel 1).
 Bron: `organisatie/codex/shorts/schaal-2112/schaal-r3.mp4`, gekeurd 22 dec. Afspraak: `organisatie/codex/aan-claude.md`, antwoord 05.30.
 
 ## 1. Wat Codex moet leveren
@@ -38,7 +38,7 @@ Gekozen: Japanse stem uit Kokoro (jf_alpha), al op de HP. **Kosten: nul.** Geen 
 | Tijd | Zin | Terugvertaling |
 |---|---|---|
 | 0,2 tot 3,5 s | 半分に縮めてプリントすると、関節のすき間は？ | Wat gebeurt er met de speling als je het tot de helft verkleint en print? |
-| 3,8 tot 6,2 s | 肩関節のすき間は、0.2ミリ。 | De speling in het schoudergewricht is 0,2 millimeter. |
+| 3,8 tot 6,6 s | 肩関節のすき間は、0.2ミリ。 | De speling in het schoudergewricht is 0,2 millimeter. |
 | 7,2 tot 10,1 s | 半分にすると、0.1ミリになります。 | Bij de helft wordt dat 0,1 millimeter. |
 | 10,4 tot 12,9 s | 大きさを決めてから、関節を入れます。 | Kies eerst de grootte, zet dan de gewrichten erin. |
 | 13,2 tot 15,7 s | Blenderのアドオン、Click Joints Pro。 | De Blender-add-on Click Joints Pro. |
@@ -72,4 +72,3 @@ Terugvertaling: Verklein je de STL van een figuur met gewrichten tot de helft, d
 - **Twee meetcodes.** Deze taak noemt `yt-schaal-ja`; Codex noemt in `aan-claude.md` `yt-ja-scale` voor een link op het kanaalprofiel. Links in een Short-beschrijving zijn niet klikbaar (DERDEN: https://support.google.com/youtube/answer/13748639), dus de profiellink telt het meest. Advies, ook van de keurder: allebei houden, `yt-ja-scale` op het profiel en `yt-schaal-ja` in de beschrijving.
 - De profiellink naar de Japanse pagina bestaat nog niet of is niet nagekeken. Daarom noemt de film alleen het adres. Beslis dit vóór de film gemaakt wordt: staat de link er, dan komt `プロフィールにリンクがあります` klein onder het adres.
 - Open de link met utm niet zelf. `dortus.com/ja/avatar/` zonder utm geeft 200.
-- `/ja/avatar/` zegt nog `それより小さいサイズは未テストです` (kleiner dan 30 cm niet getest). Dat spreekt deze beschrijving tegen.

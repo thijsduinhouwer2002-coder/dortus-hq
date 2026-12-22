@@ -74,3 +74,36 @@ De datum is een voorstel; de hoofdchat mag hem wijzigen. De bestelling staat all
 - Beeld en tekst samen, tot de schone montage er is. Een blinde test van de Japanse opening is ook nog niet gedaan.
 
 Nakeuring: alleen M1 tot en met M4 en daarna de film zelf.
+
+## Nakeuring
+
+Di 22 dec 2026, 06:00 NL, dezelfde keurder. Alleen M1 tot en met M5 en de verwerkte kan-punten, op de nieuwe bestanden (`stem-ja.wav` van 05:58:18, `tekstproef.jpg` van 05:58:35).
+
+**Akkoord op tekst, tekstlaag, stem en bestelling: ja.** De film zelf krijgt nog een eigen keuring zodra hij er is.
+
+| Onderdeel | Akkoord | Opening | Leesbaar | Japans | Klopt het | Geluid |
+|---|---|---|---|---|---|---|
+| Titel en beschrijving | **ja** | 8 (was 7) | 8 | 8 | 9 (was 5) | n.v.t. |
+| Schermtekst | **ja** | 8 | 8 (was 6) | 8 | 9 | n.v.t. |
+| Stem | **ja** | 8 | n.v.t. | 8 (was 7) | 9 | 8 (was 7) |
+| Bestelling aan Codex | **ja** | n.v.t. | n.v.t. | n.v.t. | 9 | n.v.t. |
+
+| Punt | Uitkomst (GEZIEN) |
+|---|---|
+| M1 | Opgelost. De beschrijving zegt nu dezelfde avatar, letterlijk overgenomen. De terugvertaling is ook aangepast. |
+| M2 | Opgelost. `すき間は設定どおり` staat in script, invulblad en proefblad. Samen 23 tekens in plaats van 29, en rechts vrij tot x 812. |
+| M3 | Opgelost. Twee keer `L(70)`. Het adres loopt tot x 884 en blijft op het proefblad goed leesbaar. |
+| M4 | Opgelost. De stem zegt nu `肩関節のすき間は`, van 3,75 tot 6,58 s, ruim voor de grens van 6,95 s. |
+| M5 | Opgelost. De aanvulling staat volledig in deel 1. |
+| Kan-punten | Titel, `プリントできる？` en beeld 61 zijn verwerkt. |
+| Oude teksten | Nergens blijven staan in `invulblad.md`, `maak.py` of `stem.py`. |
+| Verboden zinnen | Nog steeds geen treffer. |
+| Rest van de stem | Andere zinnen beginnen op dezelfde tijd, geen zin loopt over een beeldwissel, stil tussen de zinnen. |
+
+**Over zin 2.** De spraakherkenning schrijft nu 片関節 in plaats van 肩関節, als hele opname en als los stuk. Dat klinkt hetzelfde (kata kansetsu) en is geen gewoon woord waarmee een kijker het verwart. Op hetzelfde moment staat 肩関節のすき間 groot in beeld. Dat is genoeg. Het verschil met de oude zin: この方の is wel gewoon Japans en betekende iets anders.
+
+**Kan:** in deel 3 van het invulblad staat bij zin 2 nog `3,8 tot 6,2 s`. Dat is nu `3,8 tot 6,6 s`.
+
+**Blijft open:** niemand die Japans spreekt heeft de stem gehoord, ook ik heb niet geluisterd maar gemeten en laten uitschrijven. Verder open: de profiellink, de blinde test van de Japanse opening en de film zelf.
+
+**Inmiddels opgelost:** `/ja/avatar/` zegt niet meer dat kleiner niet getest is, maar noemt nu dezelfde proef op 25, 30 en 17 cm (GEZIEN met curl, zonder utm). In deel 5 van het invulblad staat de oude zin nog als tegenspraak; die regel kan weg.
