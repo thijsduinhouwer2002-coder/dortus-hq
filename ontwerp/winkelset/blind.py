@@ -1,0 +1,48 @@
+"""Zet de blinde test voor het hoofdbeeld klaar: live hoofdbeeld van Gumroad Pro, Cleave, ons beeld 1 en (zodra het er is) 1b.
+
+  python blind.py            maakt twee bladen met A, B, C (en D) op tegelgrootte, in twee volgordes, plus een aparte sleutel,
+                             en schrijft de set voor organisatie/blindtest. Zonder 1b staan er drie tegels. Komt 1b erbij: nog eens draaien.
+Bladen en sleutel staan in dortus-uitgaven (niet openbaar, want het beeld van Cleave is niet van ons)."""
+import json, random, sys, urllib.request
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+HIER = Path(__file__).resolve().parent; REPO = HIER.parents[1]; SET = REPO.parent / "dortus-uitgaven" / "winkelset-2212"
+WINKEL, UIT, OPENBAAR = SET / "winkel", SET / "blindtest", HIER / "blindtest"
+RAUW = "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/winkelset/blindtest/"
+CLEAVE = "https://public-files.gumroad.com/pzicqk6vp8tfimzqkzg2ef72jemg"   # eerste cover van Cleave op Gumroad, curl 22 dec
+LIVE = "https://public-files.gumroad.com/xz5jtywf7tmv84q6r1xezr2ng3e8"     # onze eerste cover, curl 22 dec, zelfde bestand als oud-live
+POSE = "https://assets.superhivemarket.com/store/product/268298/image/xlarge-e3d5552d6a10daf29fc66e2c0c1dca1a.jpeg"  # derde concurrent, zelfde als in de sets van 21 dec
+TW, TH = 360, 203  # een cover op een telefoon
+
+
+def main():
+    UIT.mkdir(exist_ok=True); OPENBAAR.mkdir(exist_ok=True); cl = UIT / "cleave.png"
+    if not cl.exists(): cl.write_bytes(urllib.request.urlopen(urllib.request.Request(CLEAVE, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read())
+    bron = Path(sys.argv[1]) if len(sys.argv) > 1 else WINKEL
+    items = {"live hoofdbeeld Gumroad Pro": SET / "oud-live/gumroad/click-joints-pro_cover-1.jpg", "Cleave": cl, "nieuw beeld 1": bron / "1-en-1920x1080.jpg", "nieuw beeld 1b": bron / "1b-en-1920x1080.jpg"}
+    if not items["nieuw beeld 1"].exists(): sys.exit(f"FOUT: {items['nieuw beeld 1']} is er nog niet")
+    er = {k: v for k, v in items.items() if v.exists()}; sleutel = {}; f = ImageFont.load_default(22); R = random.Random(f"winkelset-{len(er)}")
+    for ronde in (1, 2):
+        rij = list(er)
+        while True:  # de tweede volgorde zet elk beeld op een andere plek
+            R.shuffle(rij)
+            if ronde == 1 or all(a != b for a, b in zip(rij, sleutel["blad 1"].values())): break
+        sleutel[f"blad {ronde}"] = dict(zip("ABCD", rij)); vel = Image.new("RGB", (3 * 20 + 2 * TW, 20 + 2 * (TH + 50)), "white"); t = ImageDraw.Draw(vel)
+        for i, n in enumerate(rij):
+            x, y = 20 + (i % 2) * (TW + 20), 20 + (i // 2) * (TH + 50); im = Image.open(er[n]).convert("RGB"); h = min(im.height, round(im.width * TH / TW)); boven = (im.height - h) // 2
+            vel.paste(im.crop((0, boven, im.width, boven + h)).resize((TW, TH), Image.LANCZOS), (x, y)); t.text((x, y + TH + 6), "ABCD"[i], fill="black", font=f)
+        vel.save(UIT / f"blad-{ronde}.png")
+    (UIT / "SLEUTEL-niet-meesturen.json").write_text(json.dumps(sleutel, ensure_ascii=False, indent=1), encoding="utf-8")
+    ons = []
+    for kort, naam in (("1", "nieuw beeld 1"), ("1b", "nieuw beeld 1b")):
+        if naam in er: Image.open(er[naam]).convert("RGB").resize((1024, 576), Image.LANCZOS).save(OPENBAAR / f"{kort}.jpg", quality=90); ons.append({"naam": f"beeld {kort}", "url": RAUW + f"{kort}.jpg"})
+    s = {"titel": "Winkelset 22 dec, hoofdbeeld Click Joints Pro op Gumroad: nieuw beeld 1 (en 1b zodra het er is) tegen het live hoofdbeeld, Cleave en Pose to Print",
+         "rol": "You have a 3D printer and want to turn your own character into a poseable figure. You are browsing Blender add-ons on Gumroad on your phone. The images are small, as in the store.",
+         "ons": ons, "concurrenten": [{"naam": "Live hoofdbeeld Gumroad Pro (curl 22 dec)", "url": LIVE}, {"naam": "Cleave (eerste cover Gumroad, curl 22 dec)", "url": CLEAVE}, {"naam": "Pose to Print (Superhive)", "url": POSE}]}
+    (REPO / "organisatie/blindtest/sets/winkelset-hoofdbeeld-2212.json").write_text(json.dumps(s, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(er)} beelden, bladen in {UIT}; set met {len(ons)} van ons" + ("" if len(er) == 4 else ". 1b ontbreekt nog: draai dit opnieuw zodra het er is"))
+
+
+if __name__ == "__main__":
+    main()

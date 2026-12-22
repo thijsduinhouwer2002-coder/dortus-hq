@@ -53,7 +53,8 @@ for d in VOLG:
         J[d] = dict(t="k", p=Vector(o["cj_centrum"]), a=Vector(o["cj_as"]).normalized(), max=float(o.get("cj_hoek", 20)), r=float(o.get("cj_kogel_r", 6)))
 log(f"gewrichten {len(J)}: " + ", ".join(f"{d} {j['t']} {j['max']:.0f}" for d, j in J.items()))
 pts = [RUST[d] @ Vector(c) for d in P for c in P[d].bound_box]; Z0, HOOG = min(p.z for p in pts), max(p.z for p in pts) - min(p.z for p in pts)
-MID = Vector((sum(p.x for p in pts) / len(pts), midden("torso").y, 0)); S = 0.30 / HOOG
+HEEL = len(P) < 3   # gratis versie: twee delen (romp en één lid). Dan telt het gemiddelde van de hoeken scheef en is de elleboog niet gesneden
+MID = Vector(((min(p.x for p in pts) + max(p.x for p in pts)) / 2 if HEEL else sum(p.x for p in pts) / len(pts), midden("torso").y, 0)); S = 0.30 / HOOG
 VOOR = 180 if os.environ.get("VOOR", "+y") == "-y" else 0
 WORTEL = Matrix.Rotation(math.radians(VOOR), 4, "Z") @ Matrix.Scale(S, 4) @ Matrix.Translation((-MID.x, -MID.y, -Z0))
 VOORR = Vector((0, -1 if VOOR else 1, 0))   # voorkant in figuurruimte
@@ -147,7 +148,7 @@ def lokaal(d, pose):
     if j["t"] == "s":
         g = max(0.0, min(float(v[0] if isinstance(v, tuple) else v), j["max"] - 1)); return rond(j["p"], Matrix.Rotation(math.radians(g), 3, j["ax"]))
     if not isinstance(v, tuple): v = (0, 0, float(v))
-    tw, op, voor = v; a = j["a"]; zij = a.cross(Vector((0, 0, 1)))
+    tw, op, voor = v; op = max(op, 0.0) if HEEL else op; a = j["a"]; zij = a.cross(Vector((0, 0, 1)))
     k1, k2 = (zij.normalized(), a.cross(VOORR).normalized()) if zij.length > 0.35 else (Vector((0, 1, 0)), Vector((1, 0, 0)) * (1 if a.z < 0 else -1) * (1 if VOORR.y > 0 else -1))
     tot, lim = math.hypot(op, voor), j["max"] - 1
     if tot > lim: op, voor = op * lim / tot, voor * lim / tot

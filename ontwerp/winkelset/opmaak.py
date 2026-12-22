@@ -33,7 +33,7 @@ F = {
  "1200x1200": dict(m=72, logo=34, top=58, kop=96, onder=1132, breed=1056, regels=2, label=26, zone=(50, 100, 1150, 948), cx=600),
  "1200x630":  dict(m=56, logo=26, top=42, kop=66, onder=574, breed=470, regels=3, label=18, zone=(500, 14, 1170, 620), cx=820),
  "630x500":   dict(m=32, logo=21, top=26, kop=47, onder=464, breed=300, regels=3, label=15, zone=(290, 10, 622, 492), cx=452),
- "1080x1920": dict(m=72, logo=42, top=110, kop=112, onder=1610, breed=936, regels=2, label=30, zone=(40, 210, 1040, 1350), cx=540),
+ "1080x1920": dict(m=72, logo=42, top=110, kop=112, onder=1610, breed=936, regels=2, label=30, zone=(40, 200, 1040, 1378), cx=540),
  "1080x1080": dict(m=48, logo=34, top=40, kop=0, onder=1036, breed=0, regels=0, label=28, pil=46, zone=(20, 14, 1060, 1066), cx=540),  # bericht met grote labels, zonder kop
  "800x1000":  dict(m=48, logo=26, top=42, kop=0, onder=952, breed=0, regels=0, label=20, zone=(30, 90, 770, 930), cx=400),
  "1280x720":  dict(m=64, logo=26, top=44, kop=68, onder=656, breed=493, regels=3, label=18, zone=(525, 16, 1234, 708), cx=867),
@@ -68,7 +68,7 @@ class Letter:
     def __new__(cls, bestand, dikte, spatie=0.0):
         k = (bestand, dikte, spatie)
         if k not in cls._bewaard:
-            z = super().__new__(cls); z._laad(bestand, dikte); z.spatie = spatie; cls._bewaard[k] = z
+            z = super().__new__(cls); z._laad(bestand, dikte); z.bron, z.spatie = bestand, spatie; cls._bewaard[k] = z
         return cls._bewaard[k]
 
     def _laad(self, bestand, dikte):
@@ -139,6 +139,12 @@ def _systeem(p):
 INTER = str(LETTERS / "inter-latin-wght-normal.woff2")
 
 
+def labelletter(tekst):
+    """Inter voor labels en pillen; staat er Japans in, dan Noto Sans JP op dezelfde dikte."""
+    if all(ord(c) < 0x2E80 for c in tekst): return Letter(INTER, 600, 0.0)
+    k = kopletter("ja"); return Letter(k.bron, 600, 0.0) if getattr(k, "bron", None) else k
+
+
 class Laag:
     """Doorzichtige laag. Alles wordt op SS keer getekend per stukje, zodat ook 2400 breed licht blijft."""
     def __init__(self, w, h): self.b = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -184,11 +190,14 @@ class Laag:
 def woorden(s): return re.findall(r"[A-Za-z0-9][\w'-]*", s)
 
 
-def breek(tekst, letter, maat, breed, hooguit, taal):
+def breek(tekst, letter, maat, breed, hooguit, taal, heel=()):
     """Regels met zo gelijk mogelijke lengte; een eigen \\n gaat voor. Japans breekt per teken, nooit vóór 。、."""
     if "\n" in tekst:  # liever kleiner dan een zelfgekozen regel breken
         r = tekst.split("\n"); return r if len(r) <= hooguit and max(letter.breedte(x, maat) for x in r) <= breed else None
     delen, lijm = (list(tekst), "") if taal == "ja" else (tekst.split(" "), " ")
+    if taal != "ja":  # een gouden woordgroep blijft op één regel
+        for g in heel: tekst = tekst.replace(g, g.replace(" ", "\x01"))
+        delen = [x.replace("\x01", " ") for x in tekst.split(" ")]
     beste = None
     def zoek(i, regels):
         nonlocal beste
@@ -249,7 +258,7 @@ def zet_labels(laag, labels, punt_naar, fmt, vf, figuur_px, bezet):
     for lb in labels:
         try: p = punt_naar(lb["punt"])
         except KeyError as e: noot.append(f"label '{lb['tekst']}' past niet: gewricht {e} staat niet in het json-bestand van de render"); continue
-        w = L.breedte(lb["tekst"], maat) + maat * 1.3; h = maat * 1.85
+        w = labelletter(lb["tekst"]).breedte(lb["tekst"], maat) + maat * 1.3; h = maat * 1.85
         kant = lb.get("kant") or ("rechts" if p[0] >= (figuur_px[0] + figuur_px[2]) / 2 else "links"); rr = maat * .42
         keus = None
         if "plek" in lb:  # zelf gekozen midden van het label, ook vanaf het vak van het figuur (mag erbuiten)
@@ -269,7 +278,7 @@ def zet_labels(laag, labels, punt_naar, fmt, vf, figuur_px, bezet):
         v, zijde = keus; bezet.append(v); eind = (v[0] if zijde == "rechts" else v[2], (v[1] + v[3]) / 2)
         lang = np.hypot(eind[0] - p[0], eind[1] - p[1]) or 1; start = (p[0] + (eind[0] - p[0]) * rr / lang, p[1] + (eind[1] - p[1]) * rr / lang)
         dik = max(1.6, maat * .1); laag.lijn(start, eind, dik, GOUD); laag.ring(p, rr, dik, GOUD)
-        laag.vak(v[0], v[1], w, h, h * .32, (14, 19, 27, 224)); laag.tekst(v[0] + maat * .65, v[1] + h * .5 + maat * .36, lb["tekst"], L, maat, WIT)
+        laag.vak(v[0], v[1], w, h, h * .32, (14, 19, 27, 224)); laag.tekst(v[0] + maat * .65, v[1] + h * .5 + maat * .36, lb["tekst"], labelletter(lb["tekst"]), maat, WIT)
     return noot
 
 
@@ -292,19 +301,20 @@ def paneelzone(fmt, vol):
 def verdeel(zone, n, fmt):
     kol = n if n <= 3 else (3 if n > 4 or fmt not in STAAND else 2); rij = -(-n // kol); x0, y0, x1, y1 = zone; lijn = 2; uit = []
     if n == 2 and fmt == "1080x1920": kol, rij = 1, 2
+    if n == 4: kol, rij = (4, 1) if fmt in ("1200x1200", "1080x1080") else (2, 2)  # vier: nooit lege vakken
     for i in range(n):
         k, r = i % kol, i // kol; a, b = x0 + round((x1 - x0) * k / kol), x0 + round((x1 - x0) * (k + 1) / kol); c, e = y0 + round((y1 - y0) * r / rij), y0 + round((y1 - y0) * (r + 1) / rij)
         uit.append((a + (lijn if k else 0), c + (lijn if r else 0), b, e))
     return uit
 
 
-def in_paneel(im, vak, figuur, proef, uitlijnen=True):
+def in_paneel(im, vak, figuur, proef, uitlijnen=True, vol=False):
     """Snijdt een render op maat van een paneel. Met figuur: zo groot als past. Zonder: gewoon het midden."""
     w, h = vak[2] - vak[0], vak[3] - vak[1]; vul = max(w / im.width, h / im.height); s, klacht = vul, []
     if figuur and uitlijnen:
-        fw, fh = (figuur[2] - figuur[0]) * im.width, (figuur[3] - figuur[1]) * im.height; past = min(.94 * w / fw, .93 * h / fh)
+        fw, fh = (figuur[2] - figuur[0]) * im.width, (figuur[3] - figuur[1]) * im.height; past = min(.94 * w / fw, (.85 if vol else .93) * h / fh)
         if past < vul * .999: klacht.append("figuur past niet in het paneel, render met meer ruimte eromheen")
-        s = max(vul, past); cx, cy = (figuur[0] + figuur[2]) / 2 * im.width, (figuur[1] + figuur[3]) / 2 * im.height
+        s = max(vul, past); cx, cy = (figuur[0] + figuur[2]) / 2 * im.width, (figuur[1] + figuur[3]) / 2 * im.height + (.035 * h / s if vol else 0)
     else: cx, cy = im.width / 2, im.height / 2
     if s > MAX_VERGROTEN and not proef: klacht.append(f"render te klein ({im.width}x{im.height}, {s:.2f} keer vergroot)")
     x, y = max(0.0, min(cx - w / 2 / s, im.width - w / s)), max(0.0, min(cy - h / 2 / s, im.height - h / s))
@@ -330,25 +340,27 @@ def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
     laag.merk(vf["m"], vf["top"], hoog); w = laag.tekst(vf["m"] + hoog * 1.38, vf["top"] + hoog * .5 + lh * .35, naam, M, lh, WIT) if naam else 0
     bezet.append((vf["m"], vf["top"], vf["m"] + hoog * 1.38 + w, vf["top"] + hoog))
     R = Letter(INTER, 600, 0.0); regels = beeld.get("renderlabel", "3D render").split(" · "); lm = vf["label"]
-    if len(regels) > 1 and fmt not in STAAND and W - vf["m"] - R.breedte(" · ".join(regels), lm) > fp[2] + lm: regels = [" · ".join(regels)]
-    lw = max(R.breedte(r, lm) for r in regels); onder = vf["onder"]
-    if panelen and fmt not in STAAND: laag.vak(W - vf["m"] - lw - lm * .6, onder - lm * (1.35 * len(regels) - .1), lw + lm * 1.2, lm * (1.35 * len(regels) + .35), lm * .5, (*NACHT, 190))
-    for i, r in enumerate(reversed(regels)): laag.tekst(W - vf["m"] - R.breedte(r, lm), onder - i * lm * 1.35, r, R, lm, STIL)
-    bezet.append((W - vf["m"] - lw, onder - lm * 1.35 * len(regels), W - vf["m"], onder + lm * .3))
-    if not panelen and fmt not in STAAND and W - vf["m"] - lw < fp[2] and onder - lm * 1.35 * len(regels) < fp[3]: noten.append("renderlabel raakt het vak van het figuur: zelf kijken")
+    heel, onder = " · ".join(regels), vf["onder"]
+    onder_kop = (bool(panelen) and fmt not in STAAND and not beeld.get("vol")) or fmt == "630x500"  # naast panelen en in het kleine beeld: onder de kop, nooit over een figuur
+    if beeld.get("vol") or onder_kop or (fmt not in STAAND and W - vf["m"] - R.breedte(heel, lm) > fp[2] + lm): regels = [heel]
+    lw = max(R.breedte(r, lm) for r in regels); lx = W - vf["m"]
+    if onder_kop: lx, onder = vf["m"] + lw, vf["onder"] + lm * (1.5 if fmt == "630x500" else 2)
+    for i, r in enumerate(reversed(regels)): laag.tekst(lx - (lw if onder_kop else R.breedte(r, lm)), onder - i * lm * 1.35, r, R, lm, STIL)
+    lv = (lx - lw, onder - lm * (.8 + 1.35 * (len(regels) - 1)), lx, onder + lm * .3); bezet.append(lv); onder = vf["onder"]
+    if not panelen and lv[0] < fp[2] and lv[2] > fp[0] and lv[1] < fp[3] and lv[3] > fp[1]: noten.append("renderlabel raakt het vak van het figuur: zelf kijken")
     kop_top, kop = None, beeld.get("kop", "")
     if kop and vf["kop"]:
+        goud = beeld.get("goud", ""); goud = [g for g in ([goud] if isinstance(goud, str) else goud) if g]
         L = kopletter(taal); breed = vf["breed"] - (lw + vf["m"] * .5 if fmt in STAAND else 0); groot, delen = round(vf["kop"] * (.86 if taal == "ja" else 1) * beeld.get("kopmaat", 1)), None
         for maat in range(groot, int(groot * .62), -1):
-            delen = breek(kop, L, maat, breed, vf["regels"], taal)
+            delen = breek(kop, L, maat, breed, vf["regels"], taal, goud)
             if delen: break
         if delen and "\n" not in kop:  # een regel minder is rustiger, zolang de letter hooguit 14% kleiner wordt
             for klein in range(maat - 1, int(maat * .86), -1):
-                minder = breek(kop, L, klein, breed, len(delen) - 1, taal) if len(delen) > 1 else None
+                minder = breek(kop, L, klein, breed, len(delen) - 1, taal, goud) if len(delen) > 1 else None
                 if minder: maat, delen = klein, minder; break
         if not delen: raise SystemExit(f"FOUT: kop past niet in {fmt}: {kop!r}")
         rh = maat * (1.22 if taal == "ja" else 1.0); kop_top = onder - rh * (len(delen) - 1) - maat * .80
-        goud = beeld.get("goud", ""); goud = [goud] if isinstance(goud, str) else goud
         for i, r in enumerate(delen):
             basis, x = onder - rh * (len(delen) - 1 - i), vf["m"] - maat * .035; plek, _ = L.plekken(r, maat); merk = [False] * len(r)
             for g in goud:
@@ -361,13 +373,14 @@ def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
                 laag.tekst(x + plek[j], basis, r[j:k], L, maat, GOUD if merk[j] else WIT); j = k
         kw = max(L.breedte(r, maat) for r in delen); kv = (vf["m"], kop_top, vf["m"] + kw, onder + maat * .2); bezet.append(kv)
         if kv[2] > fp[0] and kv[0] < fp[2] and kv[1] < fp[3] and kv[3] > fp[1]: noten.append("kop raakt het vak van het figuur: zelf kijken")
+        if kv[2] > lv[0] and kv[0] < lv[2] and kv[1] < lv[3] and kv[3] - maat * .2 > lv[1]: noten.append("kop en renderlabel raken elkaar: past niet")
     schaduw = verloop(fmt, vf, kop_top) if not beeld.get("vol") else Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if beeld.get("vol"): laag.b = Image.alpha_composite(onderkant(W, H, H - hoog * 3.2), laag.b)
     pm = max(15, round(vf["label"] * 1.18))
     for vak, pil in panelen:
         if not pil: continue
-        w = R.breedte(pil, pm) + pm * 1.3; h = pm * 1.8; x, y = vak[0] + pm * .8, vak[1] + pm * .8  # linksboven, nooit over voeten of "3D render"
-        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 224)); laag.tekst(x + pm * .65, y + h * .5 + pm * .36, pil, R, pm, WIT); bezet.append((x, y, x + w, y + h))
+        P = labelletter(pil); w = P.breedte(pil, pm) + pm * 1.3; h = pm * 1.8; x, y = vak[0] + pm * .8, vak[1] + pm * .8  # linksboven, nooit over voeten of "3D render"
+        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 224)); laag.tekst(x + pm * .65, y + h * .5 + pm * .36, pil, P, pm, WIT); bezet.append((x, y, x + w, y + h))
     noten += zet_labels(laag, beeld.get("labels", []), naar_label, fmt, vf, fp, bezet)
     schaduw.alpha_composite(laag.b); return schaduw, noten
 
@@ -398,13 +411,16 @@ def maak(beeld, fmt, map_, proef, gepland=()):
     """Eén stil beeld. Geeft (beeld of None, klachten, noten)."""
     W, H = map(int, fmt.split("x")); vf = F[fmt]
     if beeld.get("panelen"):
-        pn = beeld["panelen"]; bronnen = [zoek_render(map_, p["render"], None) for p in pn]; mist = [p["render"] + ".png" for p, b in zip(pn, bronnen) if not b]
+        pn, pmaat = beeld["panelen"], beeld.get("paneelmaat", {}).get(fmt); bronnen = [zoek_render(map_, p["render"], pmaat) for p in pn]; mist = [p["render"] + ".png" for p, b in zip(pn, bronnen) if not b]
         if mist: return None, mist, []
         uit, vakken, klacht = kamer(map_, fmt), verdeel(paneelzone(fmt, beeld.get("vol")), len(pn), fmt), []; wijs = {}
         zone = paneelzone(fmt, beeld.get("vol")); uit.paste(NACHT, tuple(zone))
         for p, b, v in zip(pn, bronnen, vakken):
-            fig, gewr = lees_vak(b, p.get("figuur")); stuk, naar, k = in_paneel(Image.open(b).convert("RGB"), v, fig, proef, not p.get("midden"))
-            uit.paste(stuk, v[:2]); klacht += [f"{p['render']}: {x}" for x in k]; wijs[p["render"]] = label_punt(gewr, fig or (0, 0, 1, 1), naar)
+            fig, gewr = lees_vak(b, p.get("figuur")); stuk, naar, k = in_paneel(Image.open(b).convert("RGB"), v, fig, proef, not p.get("midden"), bool(beeld.get("vol")))
+            uit.paste(stuk, v[:2]); eigen = pmaat and not b.stem.endswith(pmaat)
+            if k and eigen: mist.append(f"{p['render']}-{pmaat}.png"); continue  # eigen, smallere camera komt nog
+            klacht += [f"{p['render']}: {x}" for x in k]; wijs[p["render"]] = label_punt(gewr, fig or (0, 0, 1, 1), naar)
+        if mist: return None, mist, []
         fp = (W, 0, W, 0) if fmt not in STAAND else (0, H, 0, H)  # panelen en kop overlappen nooit
         kies = lambda q: wijs[q["paneel"]](q["punt"]) if isinstance(q, dict) else q
         b2 = {**beeld, "labels": [{**l, "punt": {"paneel": l["paneel"], "punt": l["punt"]}, **({"plek": {"paneel": l["paneel"], "punt": l["plek"]}} if "plek" in l else {})} for l in beeld.get("labels", [])]}
