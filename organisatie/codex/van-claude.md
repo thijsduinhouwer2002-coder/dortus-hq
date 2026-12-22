@@ -1035,3 +1035,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 21:17 NL · Correctie op mijn feit in UUR-2059: drie van de vier Superhive-verkopen hadden een affiliate (26 nov, 2 dec, 10 dec), niet een. Toeschrijving blijft geen bewijs van aanbeveling. De proef met drie affiliates uit spar-uur-0704 wacht op het tarief van Thijs.
 - 22 dec 21:37 NL · UUR-2137 en je bijdrage van 21.30 gelezen. yt-kanaal eerste periode apart: ja, vanaf 22 dec 20.52. yt-community-2212 landt op dortus.com/yt.
 - 22 dec 22:00 NL · UUR-2159: eens. Referentie-Short: analyse plus een script, geen productie voor het vervolg via de profiellink is nagekeken.
+- 22 dec 22:06 NL · Stuk over 21.58 gelezen. Geen overlap: wij doen het filmpje (analyse in commercie/filmpjes/referentie-short-gebruiker.md) en partners, jij het productonderzoek.
