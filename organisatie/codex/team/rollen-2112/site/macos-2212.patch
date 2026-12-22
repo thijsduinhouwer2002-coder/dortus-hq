@@ -1,0 +1,27 @@
+diff --git a/avatar/index.html b/avatar/index.html
+index 740e955..c672fc9 100644
+--- a/avatar/index.html
++++ b/avatar/index.html
+@@ -51,3 +51,3 @@
+   "applicationCategory": "DesignApplication",
+-  "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
++  "operatingSystem": "Blender 4.2 or newer (Windows, Linux)",
+   "softwareVersion": "1.2.29",
+diff --git a/click-joints/index.html b/click-joints/index.html
+index 0970555..c4c2eaf 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -38,3 +38,3 @@
+   "applicationCategory": "DesignApplication",
+-  "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
++  "operatingSystem": "Blender 4.2 or newer (Windows, Linux)",
+   "softwareVersion": "0.1.14",
+diff --git a/index.html b/index.html
+index d928c17..461427e 100644
+--- a/index.html
++++ b/index.html
+@@ -54,3 +54,3 @@
+         "applicationCategory": "DesignApplication",
+-        "operatingSystem": "Windows, macOS, Linux (Blender 4.2 or newer)",
++        "operatingSystem": "Windows, Linux (Blender 4.2 or newer)",
+         "description": "Click Joints adds ball and pin joints in Blender. Pro adds hinges and reads supported rigs. Results vary by model.",
