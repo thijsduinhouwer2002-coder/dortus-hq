@@ -469,9 +469,12 @@ def zoek_render(map_, naam, fmt):
 
 def maak(beeld, fmt, map_, proef, gepland=()):
     """Eén stil beeld. Geeft (beeld of None, klachten, noten)."""
+    beeld = {**beeld, **beeld.get("per_formaat", {}).get(fmt, {})}  # één formaat mag van een andere render komen
     W, H = map(int, fmt.split("x")); vf = F[fmt]
     if beeld.get("panelen"):
         pn, pmaat = [{**p, "render": p["anders"]} if p.get("anders") and not zoek_render(map_, p["render"], None) else p for p in beeld["panelen"]], beeld.get("paneelmaat", {}).get(fmt); bronnen = [opname_beeldje(map_, p["render"], p["beeldje"]) if p.get("beeldje") else zoek_render(map_, p["render"], pmaat) for p in pn]; mist = [p["render"] + ".png" for p, b in zip(pn, bronnen) if not b]
+        smal = [b.stem.endswith(str(pmaat)) for b in bronnen if b]  # smalle en gewone renders door elkaar: andere schaal en vloer per vak
+        if pmaat and any(smal) and not all(smal): mist += [f"{p['render']}-{pmaat}.png" for p, b in zip(pn, bronnen) if b and not b.stem.endswith(pmaat)]
         if mist: return None, mist, []
         uit, vakken, klacht = kamer(map_, fmt), verdeel(paneelzone(fmt, beeld.get("vol"), beeld), len(pn), fmt), []; wijs = {}
         zone = paneelzone(fmt, beeld.get("vol"), beeld); uit.paste(NACHT, tuple(zone))

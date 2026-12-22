@@ -52,7 +52,7 @@ Commentaar in de HTML verdwijnt bij het plakken, dus gebruik deze lijst:
 **Beloftes zonder eigen beeld, nagekeken:** "See the bend in degrees" staat in `KAART.md` ("met de buighoek in graden"). "Red means too far" staat niet in `KAART.md`, wel in de code (`eigenschappen.py`: "the parts that collide turn red") en in de docs. "Pose it on your desk" is de droomzin; `KAART.md` zegt "poseable 3D print figures".
 
 ## Alt-teksten voor het hoofdbeeld en 3
-- **1e, het hoofdbeeld (V1: ja):** `3D render: a dog, a VRoid sample avatar and a robot side by side, each pulled apart at its joints. Text: Your character, made to pose.` Onderschrift: `3D render. Our own dog and robot, with a VRoid sample avatar. Results vary by model.`
+- **1e, het hoofdbeeld (V1: ja):** `3D render: a dog, a VRoid sample avatar and a robot side by side, each pulled apart at its joints. Text: Your character, made to pose. Blender add-on.` Onderschrift: `3D render. Our own dog and robot, with a VRoid sample avatar. Results vary by model.`
 - **1d, alleen reserve zonder VRoid:** `3D render: a dog, a robot and an artist's mannequin side by side, each pulled apart at its joints. Text: Your character, made to pose.`
 - **3:** `3D render: a VRoid sample avatar with one arm raised. Text: A new pose every day.`
 
