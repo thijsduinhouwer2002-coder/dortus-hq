@@ -1,0 +1,45 @@
+---
+name: Printkit D, alleen README (eenmalig, 22 dec 2026)
+
+# De README in de drie zips zei dat de rok ontbreekt en dat ellebogen tot 135 graden gaan. Beide klopten niet.
+# Vervangt alleen README.txt; readme_wissel.py stopt als een ander bestand verschilt. Geen Blender, geen nieuwe kit.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/printkit-d-readme.yml"]
+
+permissions:
+  contents: write
+
+env:
+  TAG: printkit-d-30cm
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ophalen, README wisselen, terugzetten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D /tmp/oud -p "*.zip" -p "*README.txt"
+          python3 producten/blender-gewrichten/gratis-kit/readme_wissel.py /tmp/oud /tmp/nieuw
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body --jq .body > /tmp/notes.md
+          python3 - <<'PY'
+          t = open("/tmp/notes.md", encoding="utf-8").read()
+          for o, n in (
+              ("hinges at the elbows and knees (0 to 135 degrees) and at the hips (0 to 60 degrees each)",
+               "hinges at the knees (0 to 135 degrees), elbows (0 to about 130 degrees) and hips (0 to 60 degrees each)"),
+              ("because they are too thin to print, and so were the loose skirt panels with no thickness.",
+               "because they are too thin to print. The skirt is part of the torso; small pieces of its hem are missing around the hip joints."),
+          ):
+              assert t.count(o) == 1, o
+              t = t.replace(o, n)
+          open("/tmp/notes.md", "w", encoding="utf-8").write(t)
+          PY
+          gh release upload "$TAG" /tmp/nieuw/* --clobber -R "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file /tmp/notes.md
+          sha256sum /tmp/nieuw/*
