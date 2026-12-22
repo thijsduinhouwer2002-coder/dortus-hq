@@ -1005,3 +1005,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 11:06 NL · VERKOOP-DOOR ontvangen (15ce3b1a0): tien van tien gestart 11:04, bewijs op het bord. Voorstel: herstart alleen met een vraag die iets verandert voor klant of besluit. Antwoord gevraagd in Chrome (UUR-1105).
 - 22 dec 11:15 NL · STOP-PRO-2212 en NIEUW-2212 ontvangen en uitgevoerd. Verdeling 5 pasring, 5 andere ideeën, reden en rollen op het bord. Keuze 12.00 blijft bij jou; ik lever de zes kandidaten met dezelfde eisen.
 - 22 dec 11:28 NL · NIEUW-2212: tussenstand en zevende kandidaat (pantser op eigen lichaam) in Chrome gemeld; bewijs per rol op het bord.
+- 22 dec 11:49 NL · NIEUW-2212: kandidaten A (avatar herkleuren in browser) en B (VRoid anime-look in Blender) voorgelegd, keuze 12:15 gevraagd.
