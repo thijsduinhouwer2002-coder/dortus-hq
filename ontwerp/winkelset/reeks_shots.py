@@ -4,7 +4,9 @@ zodat opmaak.py kan uitsnijden en labels vanzelf naar het echte gewricht wijzen.
 import json as _json, numpy as _np
 _HIER = os.path.join(os.path.dirname(os.path.abspath(os.environ["REEKS_JSON"])), os.path.basename(os.environ["REEKS_JSON"])); _D = _json.load(open(_HIER, encoding="utf-8"))
 _N = os.environ["REEKS"]; _O = _D["opnames"][_N]; _M = f"{os.environ.get('RX', '1920')}x{os.environ.get('RY', '1080')}"
-_C = {**_D["cameras"][_O["camera"]], **_O.get("cameras", {}).get(_M, {}), **_O.get("wijk", {})}; _NAAM = _N if _M == _O["maten"][0] else f"{_N}-{_M}"
+_C = {**_D["cameras"][_O["camera"]], **_O.get("cameras", {}).get(_M, {}), **_O.get("wijk", {})}; _NAAM = _N if _M == _O["maten"][0] or os.environ.get("PROEF") else f"{_N}-{_M}"
+_V = _D.get("voor", {}).get(_O["figuur"])
+if _V and os.environ.get("VOOR", "+y") != _V: log(f"FOUT: VOOR moet {_V} zijn voor {_O['figuur']}, anders zie je de achterkant"); sys.exit(3)
 def _houding(n): return dict(eval(_D["houdingen"][n]) if n in _D["houdingen"] else globals()[n])
 def _meng(a, b, t):
     if isinstance(a, tuple) or isinstance(b, tuple):
@@ -21,7 +23,7 @@ if "sleutels" in _O:   # [beeldje, houding, uit elkaar, extra draai, kleur]; daa
         _t = 0 if _a is _b else (_i - _a[0]) / (_b[0] - _a[0]); _z = 1 - (1 - _t) ** 3 if _a[1:3] != _b[1:3] else _t; _p, _q = _houding(_a[1]), _houding(_b[1])
         SHOTS[f"{_NAAM}/{_i + 1:04d}"] = _shot({k: _meng(_p.get(k, 0), _q.get(k, 0), _z) for k in {**_p, **_q}}, _a[2] + (_b[2] - _a[2]) * _z, _a[3] + (_b[3] - _a[3]) * _t, _a[4])
     if os.environ.get("ALLEEN"): SHOTS = {k: v for k, v in SHOTS.items() if k.split("/")[1] in [f"{int(x):04d}" for x in os.environ["ALLEEN"].split(",")]}  # proef: een paar beeldjes
-else: SHOTS[_NAAM] = _shot(_houding(_O["houding"]), _O.get("uit", _C.get("uit", 0)), 0, _O.get("kleur", "eigen"))
+elif not _O.get("bewaar"): SHOTS[_NAAM] = _shot(_houding(_O["houding"]), _O.get("uit", _C.get("uit", 0)), 0, _O.get("kleur", "eigen"))
 os.environ["SHOTS"] = ",".join(SHOTS); os.environ.pop("KLEUR", None)
 
 def _plek(d, bij): o = d if bij == "kind" else OUDER[d]; return P[o].matrix_world @ RUST[o].inverted() @ J[d]["p"]
@@ -36,8 +38,15 @@ def zet(pose, uit=0.0, draai=0.0):
             v = (sum((P[d].matrix_world @ Vector(c) for c in P[d].bound_box), Vector()) / 8 - _plek(d, "kind")).normalized() * afst
             for k in _onder(d): P[k].matrix_world = Matrix.Translation(v) @ P[k].matrix_world
     if pose.get("_doel") in J:            # dichtbij: het gewricht in het midden van het beeld zetten
-        g = _plek(pose["_doel"], "ouder"); v = Vector((-g.x, 0, _C["zd"] - g.z))
+        g = _plek(pose["_doel"], "ouder"); sx, sz = _O.get("schuif", (0, 0)); v = Vector((sx - g.x, 0, _C["zd"] - g.z + sz))   # schuif +x = naar links in beeld
         for k in VOLG: P[k].matrix_world = Matrix.Translation(v) @ P[k].matrix_world
+    if _O.get("kantel") and uit:          # losse delen: bovenkant (met het gewricht) naar de camera, en weer op de schijf zetten
+        for d in J:
+            if d == "head": continue
+            c = sum((P[d].matrix_world @ Vector(q) for q in P[d].bound_box), Vector()) / 8
+            P[d].matrix_world = Matrix.Translation(c) @ Matrix.Rotation(math.radians(-_O["kantel"]), 4, "X") @ Matrix.Translation(-c) @ P[d].matrix_world
+        bpy.context.view_layer.update(); laag = min((P[k].matrix_world @ Vector(q)).z for k in VOLG for q in P[k].bound_box)
+        for k in VOLG: P[k].matrix_world = Matrix.Translation((0, 0, -laag)) @ P[k].matrix_world
     for k in VOLG: P[k].hide_render = bool(pose.get("_toon")) and k not in pose["_toon"]
     bpy.context.view_layer.update(); return r
 def log(t):
@@ -52,3 +61,34 @@ def log(t):
     s = scherm(_np.concatenate(alle)); g = {}
     for d in J: g[d] = {b: [round(float(x), 4) for x in scherm(_np.array([_plek(d, b)]))[0]] for b in ("ouder", "kind")}
     _json.dump({"figuur": [round(float(x), 4) for x in (s[:, 0].min(), s[:, 1].min(), s[:, 0].max(), s[:, 1].max())], "gewrichten": g, "aantal": len(J)}, open(os.path.join(UIT, t[6:] + ".json"), "w"))
+
+# ---------- alleen als de opname erom vraagt: andere opnames blijven gelijk ----------
+def _verf(m, h, gloed=None):
+    b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*lin3(h), 1)
+    if gloed is not None: b.inputs["Emission Color"].default_value = (*lin3(h), 1); b.inputs["Emission Strength"].default_value = gloed
+if _O.get("plankkleur"): _verf(GRIJS, _O["plankkleur"])
+if _O.get("koel"):   # dichtbij kleurt de warme plankstrip de hele achtergrond bruin
+    _verf(WARM, "#5B7FB8", 0.5)
+    for _l in [o for o in sc.objects if o.type == "LIGHT" and o.name.startswith("plank")]: _l.data.color = (0.62, 0.77, 1); _l.data.energy *= 0.5
+def _standbeeld(pose, kl, uit=0.0):
+    """Het figuur in deze houding als losse, vaste kopie rond (0, 0, 0), met eigen kleuren en gezicht."""
+    _nu[0] = None; kleur(kl); _zet_oud(_houding(pose), uit, 0); dg = bpy.context.evaluated_depsgraph_get(); uitslag = []
+    for o in [P[k] for k in VOLG] + [g for g in GEZICHT if not g.hide_render]:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg); me.transform(o.matrix_world); uitslag.append(bpy.data.objects.new("gast_" + o.name, me))
+    return uitslag
+def _popbestand(n): return os.path.join(_D["figuren_map"], n + ".blend")
+if _O.get("bewaar"):   # geen render: het figuur als standbeeld bewaren, zodat een ander figuur het als gast kan ophalen
+    _c = bpy.data.collections.new("POP")
+    for _o in _standbeeld(_O["houding"], _O.get("kleur", "eigen"), _O.get("uit", 0)): _c.objects.link(_o)
+    bpy.data.libraries.write(_popbestand(_N), {_c}, path_remap="ABSOLUTE", fake_user=True, compress=True); _log_oud(f"bewaard {_popbestand(_N)}")
+for _i, _g in enumerate(_O.get("gasten", [])):   # tweede figuur in dezelfde kamer, op een eigen schijf
+    if _g.get("pop") and os.path.exists(_popbestand(_g["pop"])):
+        with bpy.data.libraries.load(_popbestand(_g["pop"]), link=False) as (_van, _naar): _naar.collections = ["POP"]
+        _os = list(_naar.collections[0].objects); _log_oud(f"gast {_g['pop']}: {len(_os)} delen")
+    else: _os = _standbeeld(_g["houding"], _g.get("kleur", "eigen")); _log_oud(f"gast: hetzelfde figuur in {_g['houding']}")
+    _w = Matrix.Translation((_g["x"], _g["y"], _g["z"])) @ Matrix.Rotation(math.radians(_g.get("draai", 0)), 4, "Z") @ Matrix.Scale(_g.get("schaal", 1), 4)
+    _kring = bpy.data.collections.new(f"gast{_i}"); sc.collection.children.link(_kring)
+    for _o in _os: _kring.objects.link(_o); _o.matrix_world = _w @ _o.matrix_world
+    schijf(_g["x"], _g["y"], (_g["z"] - 0.022) / 2, _g.get("schijf", 0.09), _g["z"] + 0.022, SOKKEL, 0.002)
+    lamp(f"gastlamp{_i}", (_g["x"] - 0.25, _g["y"] + 0.62, 0.50), (_g["x"], _g["y"], _g["z"] + 0.16), 0.25, 0.25, _g.get("licht", 4.5) * F, (1, 0.93, 0.85)).light_linking.receiver_collection = _kring
+if _O.get("gasten"): _nu[0] = None

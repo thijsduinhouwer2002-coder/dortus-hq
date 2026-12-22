@@ -1,0 +1,221 @@
+diff --git a/avatar/vroid-figure/index.html b/avatar/vroid-figure/index.html
+index 322a7f6..4f05f74 100644
+--- a/avatar/vroid-figure/index.html
++++ b/avatar/vroid-figure/index.html
+@@ -20,8 +20,8 @@
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/avatar/vroid-figure/" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
+-  <meta property="og:image:alt" content="Render, not a print: the free VRoid sample avatar as a figure on a desk, with the words Your avatar. In your hand." />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
++  <meta property="og:image:alt" content="Render: a robot as printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <link rel="stylesheet" href="/styles.css" />
+   <style>
+diff --git a/click-joints/creators/index.html b/click-joints/creators/index.html
+index bcd8da1..8a90a39 100644
+--- a/click-joints/creators/index.html
++++ b/click-joints/creators/index.html
+@@ -17,8 +17,8 @@
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/click-joints/creators/" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
+-  <meta property="og:image:alt" content="Render of a VRoid sample avatar as a poseable figure, with the text Your avatar. In your hand. Click Joints Pro." />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
++  <meta property="og:image:alt" content="Render: a robot as printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <link rel="stylesheet" href="/styles.css" />
+   <style>
+@@ -87,22 +87,22 @@
+     <section class="band" id="clips" aria-labelledby="clips-title">
+       <div class="wrap">
+         <h2 id="clips-title">2. Pick an image</h2>
+-        <p>Free to post. A free VRoid sample avatar (CC0) as a figure made with Click Joints Pro: the real printable parts, rendered in Blender on a desk. Every image is marked as a render.</p>
++        <p>Free to post. Our sample robot as printable parts, made with Click Joints Pro and rendered in Blender. Every image is marked as a render.</p>
+         <div class="kit-grid">
+           <figure>
+-            <a href="click-joints-en-9x16.jpg"><img src="click-joints-en-9x16.jpg" alt="Render: the VRoid sample avatar as a figure, hands on hips, on a cutting mat. Text: Your avatar. In your hand. Click Joints Pro. No Blender experience needed." width="1080" height="1920" loading="lazy" /></a>
++            <a href="click-joints-en-9x16.jpg"><img src="click-joints-en-9x16.jpg" alt="Render: a robot as printable parts with joints. Text: Your character, made to pose. Click Joints Pro." width="1080" height="1920" loading="lazy" /></a>
+             <figcaption>English, 9:16 for TikTok, Reels, Shorts. <a href="click-joints-en-9x16.jpg" download data-umami-event="kit-download" data-umami-event-bestand="click-joints-en-9x16">1080 &times; 1920</a></figcaption>
+           </figure>
+           <figure>
+-            <a href="click-joints-en-1x1.jpg"><img src="click-joints-en-1x1.jpg" alt="Render, square: the same figure with English text." width="1200" height="1200" loading="lazy" /></a>
++            <a href="click-joints-en-1x1.jpg"><img src="click-joints-en-1x1.jpg" alt="Render, square: the same robot with English text." width="1200" height="1200" loading="lazy" /></a>
+             <figcaption>English, 1:1 for X, Bluesky, Instagram. <a href="click-joints-en-1x1.jpg" download data-umami-event="kit-download" data-umami-event-bestand="click-joints-en-1x1">1200 &times; 1200</a></figcaption>
+           </figure>
+           <figure lang="ja">
+-            <a href="click-joints-ja-9x16.jpg"><img src="click-joints-ja-9x16.jpg" alt="Render, Japanese text: the same figure, あなたのアバターを、その手に。" width="1080" height="1920" loading="lazy" /></a>
++            <a href="click-joints-ja-9x16.jpg"><img src="click-joints-ja-9x16.jpg" alt="Render, Japanese text: the same robot, うちの子を、可動フィギュアに。" width="1080" height="1920" loading="lazy" /></a>
+             <figcaption>Japanese, 9:16. <a href="click-joints-ja-9x16.jpg" download data-umami-event="kit-download" data-umami-event-bestand="click-joints-ja-9x16">1080 &times; 1920</a></figcaption>
+           </figure>
+           <figure lang="ja">
+-            <a href="click-joints-ja-1x1.jpg"><img src="click-joints-ja-1x1.jpg" alt="Render, square, Japanese text: the same figure." width="1200" height="1200" loading="lazy" /></a>
++            <a href="click-joints-ja-1x1.jpg"><img src="click-joints-ja-1x1.jpg" alt="Render, square, Japanese text: the same robot." width="1200" height="1200" loading="lazy" /></a>
+             <figcaption>Japanese, 1:1. <a href="click-joints-ja-1x1.jpg" download data-umami-event="kit-download" data-umami-event-bestand="click-joints-ja-1x1">1200 &times; 1200</a></figcaption>
+           </figure>
+         </div>
+@@ -115,11 +115,11 @@
+         <p>Blender renders, not photos of prints. <a href="click-joints-creator-images.zip" download data-umami-event="kit-download" data-umami-event-bestand="images-zip">Download all six (ZIP, 1.8 MB)</a>.</p>
+         <div class="kit-grid">
+           <figure>
+-            <a href="click-joints-en-16x9.jpg"><img src="click-joints-en-16x9.jpg" alt="Render: the VRoid sample avatar as a figure, hands on hips. Text: Your avatar. In your hand. Click Joints Pro. No Blender experience needed." width="1920" height="1080" loading="lazy" /></a>
++            <a href="click-joints-en-16x9.jpg"><img src="click-joints-en-16x9.jpg" alt="Render: a robot as printable parts with joints. Text: Your character, made to pose. Click Joints Pro." width="1920" height="1080" loading="lazy" /></a>
+             <figcaption>English, 16:9. <a href="click-joints-en-16x9.jpg" download>1920 &times; 1080</a></figcaption>
+           </figure>
+           <figure>
+-            <a href="click-joints-ja-16x9.jpg"><img src="click-joints-ja-16x9.jpg" alt="Render with Japanese text あなたのアバターを、その手に。 Click Joints Pro, Blender未経験でもOK." width="1920" height="1080" loading="lazy" /></a>
++            <a href="click-joints-ja-16x9.jpg"><img src="click-joints-ja-16x9.jpg" alt="Render with Japanese text うちの子を、可動フィギュアに。 Click Joints Pro." width="1920" height="1080" loading="lazy" /></a>
+             <figcaption>Japanese, 16:9. <a href="click-joints-ja-16x9.jpg" download>1920 &times; 1080</a></figcaption>
+           </figure>
+         </div>
+diff --git a/click-joints/de/index.html b/click-joints/de/index.html
+index fb27bf7..3062846 100644
+--- a/click-joints/de/index.html
++++ b/click-joints/de/index.html
+@@ -26,7 +26,7 @@
+   <meta property="og:url" content="https://dortus.com/click-joints/de/" />
+   <meta property="og:locale" content="de_DE" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
+   <meta name="twitter:card" content="summary_large_image" />
+   <script type="application/ld+json">
+ {
+@@ -44,7 +44,7 @@
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Mach aus deinem VRoid-, VRChat- oder Mixamo-Charakter eine bewegliche Figur für den 3D-Druck: Kugelgelenke und Scharniere in Blender. Gratis zum Ausprobieren; Pro setzt die Gelenke aus deinem Rig mit einem Klick (das Ergebnis hängt vom Modell ab).",
+-  "image": "https://dortus.com/click-joints/og-droom-1200.jpg"
++  "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
+ }
+ </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+diff --git a/click-joints/es/index.html b/click-joints/es/index.html
+index 30bd953..ae9b1ea 100644
+--- a/click-joints/es/index.html
++++ b/click-joints/es/index.html
+@@ -26,7 +26,7 @@
+   <meta property="og:url" content="https://dortus.com/click-joints/es/" />
+   <meta property="og:locale" content="es_ES" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
+   <meta name="twitter:card" content="summary_large_image" />
+   <script type="application/ld+json">
+ {
+@@ -44,7 +44,7 @@
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Convierte tu avatar de VRoid, VRChat o Mixamo en una figura articulada o muñeco articulado para imprimir en 3D: rótulas y bisagras en Blender. Gratis para empezar; Pro coloca las articulaciones a partir de tu esqueleto con un clic (los resultados cambian según el modelo).",
+-  "image": "https://dortus.com/click-joints/og-droom-1200.jpg"
++  "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
+ }
+ </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+diff --git a/click-joints/fr/index.html b/click-joints/fr/index.html
+index ad1b47e..b054221 100644
+--- a/click-joints/fr/index.html
++++ b/click-joints/fr/index.html
+@@ -26,7 +26,7 @@
+   <meta property="og:url" content="https://dortus.com/click-joints/fr/" />
+   <meta property="og:locale" content="fr_FR" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
+   <meta name="twitter:card" content="summary_large_image" />
+   <script type="application/ld+json">
+ {
+@@ -44,7 +44,7 @@
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Faites de votre avatar VRoid, VRChat ou Mixamo une figurine articulée à imprimer en 3D : rotules et charnières dans Blender. Gratuit pour commencer ; Pro place les articulations à partir de votre squelette en un clic (les résultats varient selon le modèle).",
+-  "image": "https://dortus.com/click-joints/og-droom-1200.jpg"
++  "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
+ }
+ </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+diff --git a/click-joints/gids/index.html b/click-joints/gids/index.html
+index 3c4ddf0..6d2146d 100644
+--- a/click-joints/gids/index.html
++++ b/click-joints/gids/index.html
+@@ -17,8 +17,8 @@
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/click-joints/gids/" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
+-  <meta property="og:image:alt" content="Render: the free VRoid sample avatar as a poseable figure made with Click Joints Pro." />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
++  <meta property="og:image:alt" content="Render: a robot as printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <link rel="stylesheet" href="/styles.css" />
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+diff --git a/click-joints/id/index.html b/click-joints/id/index.html
+index 6bacc8d..1734381 100644
+--- a/click-joints/id/index.html
++++ b/click-joints/id/index.html
+@@ -26,7 +26,7 @@
+   <meta property="og:url" content="https://dortus.com/click-joints/id/" />
+   <meta property="og:locale" content="id_ID" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
+   <meta name="twitter:card" content="summary_large_image" />
+   <script type="application/ld+json">
+ {
+@@ -44,7 +44,7 @@
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Ubah avatar VRoid, VRChat atau Mixamo kamu jadi action figure yang bisa digerakkan untuk print 3D: ball joint dan engsel di Blender. Juga untuk BJD. Gratis untuk mulai; Pro memasang sendi dari rig-mu dengan satu klik (hasilnya beda-beda per model).",
+-  "image": "https://dortus.com/click-joints/og-droom-1200.jpg"
++  "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
+ }
+ </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+diff --git a/click-joints/index.html b/click-joints/index.html
+index b34e570..bcabd68 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -27,8 +27,8 @@
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/click-joints/" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
+-  <meta property="og:image:alt" content="Render of a VRoid sample avatar as Click Joints Pro parts, hands on hips, standing on a cutting mat on a desk." />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
++  <meta property="og:image:alt" content="Render: a robot as printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <script type="application/ld+json">
+ {
+@@ -72,7 +72,7 @@
+     "url": "https://dortus.com/"
+   },
+   "description": "Add joints for 3D printing in Blender. Try Click Joints free or use Pro with a VRoid, VRChat or Mixamo rig. Results vary by model.",
+-  "image": "https://dortus.com/click-joints/og-droom-1200.jpg"
++  "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
+ }
+ </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+diff --git a/click-joints/pt/index.html b/click-joints/pt/index.html
+index 81905cb..e1c7ee0 100644
+--- a/click-joints/pt/index.html
++++ b/click-joints/pt/index.html
+@@ -26,7 +26,7 @@
+   <meta property="og:url" content="https://dortus.com/click-joints/pt/" />
+   <meta property="og:locale" content="pt_BR" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
+   <meta name="twitter:card" content="summary_large_image" />
+   <script type="application/ld+json">
+ {
+@@ -44,7 +44,7 @@
+   ],
+   "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+   "description": "Transforme seu avatar do VRoid, VRChat ou Mixamo em um boneco articulado, uma action figure sua para imprimir em 3D: juntas esféricas e dobradiças no Blender. Grátis para começar; o Pro coloca as juntas a partir do seu rig com um clique (os resultados variam conforme o modelo).",
+-  "image": "https://dortus.com/click-joints/og-droom-1200.jpg"
++  "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
+ }
+ </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>

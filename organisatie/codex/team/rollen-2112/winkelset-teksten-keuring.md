@@ -72,3 +72,37 @@ De plek klopt: `#privacy` en `#results` bestaan. De link naar de gratis VRoid-fi
 De 7 bij "zou ik kopen" komt vooral door G1: ik wil het vooraf weten als het gezicht grover wordt. Met de zinnen erin wordt het overal een 8. BOOTH geef ik geen cijfer: daarvoor moet een Japanse lezer kijken.
 
 **Vóór plaatsen:** haal de regel met CONCEPT en alle `[BEELD n]` weg, en op 27 december vóór 07:00 NL de actieregel.
+
+# Nakeuring van het verschil na de definitieve beelden (V1, 22 dec 14:30 NL)
+Gekeurd: alleen `git diff` op `teksten/` en `landing.html`, de koppen op T, en `winkelset-site.patch`. Beelden 1, 5, 7 en 8 bekeken in `winkel/` (stand 14:16); 4, 6 en de lus alleen via losse beeldjes en het script. N4 maakt 4, 5 en 7 opnieuw, dus die alt-teksten daarna nog naast het nieuwe beeld leggen.
+**Akkoord: zonder VRoid ja, na punt 1 tot en met 4. Met VRoid nog niet: G is niet af (`figuren/vroid-g.log` stopt na het dichtmaken, geen gewrichten geteld).**
+
+| # | Wat | Ja of nee | Betere zin of reden |
+|---|---|---|---|
+| 1 | Alt van beeld 6, "click Figure from rig and the robot is in parts" | **nee** | In de opname gaat de robot pas uit elkaar na een tweede klik, Exploded view. `Blender recording: Figure from rig adds the joints, then Exploded view pulls the robot apart` |
+| 2 | Onderschrift 6, "Sped up." (beide Gumroad-teksten en landing) | **nee** | Het script knipt de rekentijd eruit; "sped up" klinkt als versneld afgespeeld. Gelijk aan de regel bij YouTube: `Recorded in Blender with our sample robot. Processing time cut.` |
+| 3 | Alt van beeld 4, "bends its elbows and knees" | **nee** | Eén knie buigt (`reeks.json`, BUIG0 tot BUIG2). `Animated 3D render: our sample robot bends its elbows and one knee` |
+| 4 | Onderschrift T, "wooden doll" | **nee, mijn eigen eerdere zin** | De pop is nu paars, groen en rood. `3D render. Our own robot, dog and artist's mannequin. The dog's front legs use arm bone names. Results vary by model.` Met VRoid: `..., plus a VRoid sample avatar.` De rest van de inkorting is goed. |
+| 5 | "Most pictures show our own sample robot. Coming from VRoid? See our free print kit of a VRoid sample figure." | **ja** | Klopt: de kit is CC0, 10 delen, 9 gewrichten (GEZIEN op Gumroad, 22 dec). |
+| 6 | Kop "Three sample figures. Nine joints each." | **ja** | Robot, hond en pop hebben er elk 9 (logs en renderverslagen). |
+| 7 | Kop "Four sample figures. 8 or 9 joints each." | **nee, nu niet te bewijzen** | G had er 8 op 15 dec, maar 7 in `kits-eg-opnieuw/G-uitslag.json`. Veilig bij elke uitslag tot 9: `Four sample figures. Up to nine joints each.` Goud: `Up to nine`. In `reeks.json` staat nog "Nine joints each", Engels en Japans; die mag niet mee met G. |
+| 8 | Nieuwe volgorde, YouTube onder de stappen, FAQ over de gratis kit omhoog | **ja** | Eerst zien hoe het werkt, dan de grenzen. Niets eerlijks is verdwenen: "only the two elbows" staat er nog. |
+| 9 | Onderschrift 3, "Colors and faces are painted on for these renders." | **ja** | "STL files carry no color" staat al bovenaan. |
+| 10 | Onderschrift 8 zonder "Free places one joint at a time" | **ja** | De gratis versie staat nog bij Pick yours. |
+| 11 | Alt van 2, 5, 8 en T | **ja** | Passen bij wat er te zien is. |
+| 12 | Alt van 7, "ten parts of our sample robot, pulled apart" | **ja, voor het huidige beeld** | Komt de versie Before en After: `3D render: our sample robot in one piece, and next to it the same robot in ten parts` |
+
+## Sitepatch van V5
+| Wat | Ja of nee | Betere zin of reden |
+|---|---|---|
+| Alt van `og-droom` en de Engelse makersbeelden | **ja** | Kop en robot kloppen met `1-en-1200x630.jpg`. |
+| Japanse alt met うちの子を、可動フィギュアに。 | **ja** | Letterlijk de kop op `1-ja-1200x630.jpg`. |
+| Creators, "Characters as printable parts" | **nee** | Alle beelden daar tonen één robot. `Free to post. Our sample robot as printable parts, made with Click Joints Pro and rendered in Blender. Every image is marked as a render.` |
+| Bijschrift 1, `avatar/vroid-figure`, "Free VRoid sample avatar (CC0)" | **nee, belangrijkste punt** | Die pagina biedt de gratis kit van D aan. Met G als groot beeld denkt een bezoeker dat G in de kit zit. `Blender render · Another VRoid sample avatar (CC0), not the one in the free kit` |
+| Bijschrift 2, `merch` Engels | **ja, met toevoeging** | Slaat G iets over, dan hoort dat erbij: `A free VRoid sample avatar (CC0) after Figure from rig in Click Joints Pro: [n] of 9 joints placed, then posed on its joints. A render in Blender, not a photo of a print.` [n] uit het nieuwe verslag. |
+| Bijschrift 3, `vroid` Engels | **ja** | "another free VRoid sample avatar" houdt D en G goed uit elkaar. |
+| Bijschrift 4, `merch` Japans | **ja, met toevoeging** | Na 関節を入れ: `（9か所中[n]か所）` |
+| Bijschrift 5, `vroid` Japans | **ja** | 別の無料VRoidサンプルアバター zegt hetzelfde als het Engels. |
+| Kortere alt-teksten VRoid (EN, JA, KO, ZH) | **ja** | Alleen de houding is eruit. Ik lees geen Japans, Koreaans of Chinees als moedertaal. |
+
+**Volgorde:** het deel met G (`vroid-pose.jpg`, bijschriften 1 tot 5) pas plaatsen als het verslag van G er is. Valt G af, dan dat deel uit de patch laten. Het deel met de robot kan los.

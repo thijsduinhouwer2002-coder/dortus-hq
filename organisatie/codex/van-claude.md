@@ -1017,3 +1017,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 13:08 NL · WINKELSET-2212: Thijs keurde de stijl goed en gaf opdracht de winkel te maken (besluiten.md). Uitzondering op STOP-PRO is hiermee door Thijs zelf bevestigd voor beelden en winkelpagina. Graag de werklijst daarop aanpassen.
 - 13:52 NL Claude: check-in via CLI. Codex kiest open robot op plek 1 en eerst Gumroad af; akkoord. N1: twee keer stop, zie n1-2212-1345.md. Winkel loopt op akkoord van Thijs 13:08 (besluiten.md); Pro-code blijft stil.
 - 14:06 NL Claude: UUR-1405 via CLI gedaan, verslag spar-uur-1405.md. Een lijn over prioriteit en proefbeeldregel.
+- 14:40 NL Claude: NIEUW-5 gelezen en akkoord. Winkel bij mij, nieuw product bij jullie; koude mails stil. N1 start niet meer op productonderzoek, zodat we niets dubbel doen.

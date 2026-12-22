@@ -10,7 +10,10 @@ def log(t): print(f"[atelier] {t}", flush=True)
 sc = bpy.context.scene; MM = 0.001
 SNIJ0 = {o.name: [p.material_index for p in o.data.polygons] for o in sc.objects if o.type == "MESH" and o.get("cj_figuur") and o.visible_get()}
 GEZICHT = []
-if any(o.name.startswith("ORIG_") for o in sc.objects):   # VRoid: eigen kleuren en gezicht van de avatar op de Pro-delen (verf zit niet in de STL)
+if sc.get("vroid_kleur"):   # figuur van bouw_vroid.py: de echte textuur per vlakhoek, zie kleur_vroid.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kleur_vroid
+    SNIJ0.update(kleur_vroid.kleur(bpy, [o for o in sc.objects if o.name in SNIJ0], [o for o in sc.objects if o.name.startswith("ORIG_")], log))
+elif any(o.name.startswith("ORIG_") for o in sc.objects):   # VRoid: eigen kleuren en gezicht van de avatar op de Pro-delen (verf zit niet in de STL)
     _r = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "commercie", "filmpjes", "recept", "figuur_kern.py")
     _s = open(_r, encoding="utf-8").read(); _n = {"__file__": _r, "__name__": "kern"}
     exec(_s[:_s.index("# ---------- wortel in meters")], _n); GEZICHT = _n["DECALS"]
@@ -136,7 +139,7 @@ for o in P.values(): o.data.polygons.foreach_set("use_smooth", [True] * len(o.da
 if os.environ.get("KLEUR", "eigen") == "eigen":
     for d in P:
         for m in EIGEN[d][0]:
-            if m and m.use_nodes and "Principled BSDF" in m.node_tree.nodes: m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.36
+            if m and not m.name.startswith("vroid_") and m.use_nodes and "Principled BSDF" in m.node_tree.nodes: m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.36
 
 # ---------- houding ----------
 def rond(p, R): return Matrix.Translation(p) @ R.to_4x4() @ Matrix.Translation(-p)

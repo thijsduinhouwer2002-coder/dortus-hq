@@ -1,4 +1,5 @@
 """Zet beeldlinks in landing.html en schrijft landing-klaar.html. Beelden zonder link verdwijnen, dus er staat nooit een leeg vak.
+Beeld 3 is de VRoid. Is die link leeg, dan komt vanzelf de tekst zonder VRoid-beeld; beeld T moet dan ook zonder VRoid zijn.
 Gebruik: python ontwerp/winkelset/vul_in.py [beelden.json] [uitvoer.html] [--zonder-actie] [--voorbeeld]
 --zonder-actie haalt de kerstregel weg (na 26 dec). --voorbeeld mag lokale bestanden inbakken en vult prijzen in; dat bestand nooit plaatsen."""
 import base64, io, json, os, re, sys
@@ -12,12 +13,17 @@ def bron(v):
     from PIL import Image
     im = Image.open(v).convert('RGB'); im.thumbnail((1600, 900)); b = io.BytesIO(); im.save(b, 'JPEG', quality=88); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 gebruikt = []
+met = '3' in beeld  # beeld 3 is de VRoid: zonder dat beeld de versie zonder VRoid
 def figuur(m):
     nr = re.search(r'BEELD (\w+)', m.group(0)).group(1)
     if nr not in beeld: return ''
-    gebruikt.append(nr); return re.sub(r'<!-- BEELD.*?-->\n', '', re.sub(r'src="[^"]*"', lambda _: 'src="%s"' % bron(beeld[nr]), m.group(0)))
+    gebruikt.append(nr); t = re.sub(r'src="[^"]*"', lambda _: 'src="%s"' % bron(beeld[nr]), m.group(0)); a = re.search(r'ALT MET VROID: (.*?) -->', t)
+    if met and a: t = re.sub(r'alt="[^"]*"', lambda _: 'alt="%s"' % a.group(1), t)
+    return re.sub(r'<!-- BEELD.*?-->\n', '', t)
 s = re.sub(r'(?s)<figure.*?</figure>', figuur, s)
 s = re.sub(r'<div[^>]*>\s*</div>\n?', '', s)
+s = re.sub(r'(?s)<!-- ZONDER VROID -->(.*?)<!-- EINDE ZONDER -->\n?', '' if met else r'\1', s)
+s = re.sub(r'(?s)<!-- MET VROID -->(.*?)<!-- EINDE MET -->', r'\1' if met else '', s)
 if '--zonder-actie' in vlag: s = re.sub(r'(?s)<!-- ACTIE START.*?ACTIE EINDE -->\n*', '', s)
 if '--voorbeeld' in vlag:
     P = {'Personal': ('$13.30', '$19'), 'Studio (commercial licence, up to 5 people)': ('$34.30', '$49')}

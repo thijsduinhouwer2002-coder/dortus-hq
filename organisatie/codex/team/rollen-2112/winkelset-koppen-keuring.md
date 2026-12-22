@@ -54,3 +54,20 @@ Wijzigt beeld 1 in het Japans, pas dan ook de twee alt-teksten met die zin aan. 
 | Oude deelbeeld-alt vergeten? | nee, alles is mee | De vier pagina's met zo'n alt staan in de patch. Duits, Spaans, Frans, Portugees en Indonesisch hebben er geen |
 
 **Bij moet 1:** `landing.html` toont beeld T nu niet. Komt het terug, of staat het in een winkel, zet dan het onderschrift uit moet 1 eronder.
+
+# Nakeuring 1d, 3 en het label van 6 (V1, 22 dec 14:40 NL)
+Bekeken: `opmaak-proef/n4-1d/1d-en-1920x1080.jpg` en `630x500`, en `opmaak-proef/n4-T/6-en-1920x1080.jpg`. De VRoid-versie van 1d en beeld 3 bestaan nog niet; die twee dus alleen op tekst en op het plan in `reeks.json`.
+
+| Punt | Oordeel | Betere zin of reden |
+|---|---|---|
+| Alt 1d, zonder VRoid | **ja** | Volgorde, figuren en kop kloppen met het beeld. |
+| Alt 1d, met VRoid | **ja, op voorwaarde** | Volgorde klopt met `reeks.json`. Naast de render leggen zodra die er is. |
+| Onderschrift 1d, zonder en met | **ja** | Beide zinnen kloppen. |
+| Iets over de rig van de hond? | **ja, maar niet altijd in 1d zelf** | Landing en Gumroad: niet nodig, de zin staat daar al onder T. Valt T weg, of staat de hond op een plek zonder T (de teksten voor itch en Superhive hebben die zin nu niet), dan vóór "Results vary by model.": `The dog's front legs use arm bone names.` Anders denkt een koper dat elke dierenrig werkt. |
+| Alt 3, "a VRoid sample avatar in a pose" | **ja** | Veilig bij elke houding. Komt de render zoals gepland, dan beter: `3D render: a VRoid sample avatar with one arm raised. Text: A new pose every day.` |
+| Label 6, "processing time cut" | **ja** | Staat al zo in `reeks.json` en in het beeld: `Blender recording · processing time cut`. In het script `opname_blender.py` staat "sped up" nog in regel 6 en 74; ziet geen klant. |
+
+**Let op bij de sitepatch:** wordt 1d ook het deelbeeld (`og-droom-1200.jpg`) of een makersbeeld, dan klopt "a robot as printable parts" daar niet meer, en mijn creators-zin "Our sample robot" ook niet. Dan:
+- Deelbeeld zonder VRoid: `3D render: a dog, a robot and an artist's mannequin in printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose.` Met VRoid: `a VRoid sample avatar` in plaats van `a robot`.
+- Creators: `Free to post. Our sample figures as printable parts, made with Click Joints Pro and rendered in Blender. Every image is marked as a render.`
+- De Japanse alt-teksten met "the same robot" worden dan `the same three figures`.

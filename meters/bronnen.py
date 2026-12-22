@@ -83,6 +83,8 @@ BRONNEN = {
     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
     "yt-schaal-ja": ("YouTube Short Schaal in het Japans, link naar dortus.com/ja/avatar (27 dec)", "dortus"),
     "yt-winkel-2512": ("YouTube Short met de robotlus, link naar dortus.com/click-joints (25 dec)", "dortus"),
+    "lijst-printer-tools": ("aanmelding op printer.tools, link naar dortus.com (dec 2026)", "dortus"),
+    "lijst-vtresources": ("aanmelding op vtresources.carrd.co, link naar dortus.com (dec 2026)", "dortus"),
     "o2212-b2": ("BOOTH-antwoord aan maker B2, link naar de docs (22 dec)", "dortus"),
     "free-addon-feedback": ("direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec)", "dortus"),
 }
