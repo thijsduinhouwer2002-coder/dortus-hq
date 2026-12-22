@@ -136,9 +136,37 @@ In de tekst:
 | Makerspakket, zes beelden van `1e` en de zip | /click-joints/creators/ |
 | `vroid-pose.jpg` wordt beeld `3` | 10 pagina's, Engels, Japans, Koreaans en Chinees |
 
-1. Schone sitemap: `C:/Users/thijs/AppData/Local/Temp/claude/s/124162530576/scratchpad/site-winkelset-g`. De oudere map `site-winkelset` heeft nog de robotversie: niet gebruiken. Weg na een herstart? `git worktree add --detach <map> origin/main`.
-2. `python winkelset-site.py klaar <sitemap> <map winkel>`. Weigert als er een beeld ontbreekt en eindigt met een controle. Uitgang 0: naar de keurder.
-3. Kijk zelf naar /yt/, /tt/, /ja/avatar/, /click-joints/, /avatar/, /avatar/vroid-figure/ en /click-joints/creators/ op 1366 en 390 breed.
+**Opdrachten in volgorde (Git Bash).** Voorwaarde: N4 zegt ja op `1e` en `3`. Stop bij de eerste die niet klopt.
+```bash
+SITE=C:/Users/thijs/AppData/Local/Temp/claude/s/124162530576/scratchpad/site-winkelset-g
+ROL=C:/Users/thijs/Projects/dortus-hq/organisatie/codex/team/rollen-2112
+SET=C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212
+MAP3=$SET/winkel      # de map waar 3-en-800x1000.jpg staat
+
+# 1. schoon beginnen op de nieuwste versie; status moet leeg zijn
+git -C "$SITE" fetch origin && git -C "$SITE" status --short && git -C "$SITE" checkout --detach origin/main
+# 2 en 3. patch, beelden en controle in één keer; moet eindigen op GOED
+python "$ROL/winkelset-site.py" klaar "$SITE" "$SET/kijk6" "$MAP3"
+# 4. in een tweede venster (blijft draaien, stop met Ctrl+C): zelf kijken op 390 en 1366 breed, http://localhost:8123/yt/ enzovoort
+python -m http.server 8123 --bind 127.0.0.1 -d "$SITE"
+# 5. commit; de eerste regel moet leeg zijn (geen nieuwe of verwijderde bestanden)
+git -C "$SITE" status --short | grep -v '^ M'
+git -C "$SITE" add -u
+git -C "$SITE" commit -m "Winkelset: nieuw hoofdbeeld, VRoid G en eerlijke teksten" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RMWUyfkV7ZfHE5b4CxW85s"
+# 6. push; weigert git, dan is de site intussen gewijzigd: niet forceren, opnieuw vanaf 1
+git -C "$SITE" push origin HEAD:main
+git -C "$SITE" ls-remote origin main && git -C "$SITE" rev-parse HEAD
+# 7. live-controle met curl, elk gewijzigd bestand byte voor byte; na een paar minuten herhalen tot GOED
+python "$ROL/winkelset-site.py" live "$SITE"
+```
+**Terug:** `git -C "$SITE" revert --no-edit HEAD && git -C "$SITE" push origin HEAD:main`, dan opdracht 7.
+
+- **Bekijken:** /yt/, /tt/, /click-joints/, /click-joints/creators/, /click-joints/vroid/, /click-joints/merch/, /avatar/, /avatar/vroid-figure/, /ja/avatar/, /ja/click-joints/vroid/, /ja/click-joints/merch/, /ko/avatar/, /zh-hans/avatar/, /zh-hant/avatar/.
+- **Is de sitemap weg?** `git -C C:/Users/thijs/Projects/dortus-site worktree add --detach <map> origin/main`. Niet werken in `dortus-site` zelf: die map loopt 34 commits achter en heeft wijzigingen van een ander.
+- De oudere map `site-winkelset` heeft nog de robotversie: niet gebruiken.
+- Browsers en GitHub Pages bewaren bestanden 10 minuten. Zie je zelf nog het oude beeld, wacht dan even.
+
 4. **Tot dit live is, blijft het bureau op 12 plekken staan** via `vroid-pose.jpg`.
 5. De drie witte beelden van D blijven: rond de twintig pagina's gebruiken ze als testbewijs van D.
 
@@ -146,9 +174,9 @@ In de tekst:
 
 **/yt/ en /tt/**, waar kijkers van filmpjes binnenkomen: `1e` bovenaan (breed op de computer, vierkant op de telefoon), de schermopname `pro-rig.jpg` lager bij de lijst, en de Blender-versie bij de prijs. Zinnen van V1 (15:50). `/ja/avatar/` kreeg de schermopname van `/ja/click-joints/vroid/` erbij; de versie stond er al.
 
-**Nog voor V1:** op /tt/ stond "a joint at every shoulder, elbow, hip, knee and neck". Dat klopt niet, zeker niet naast G zonder nek-gewricht. Daar staan nu de alinea en de eerste lijstregel van /yt/. De kop van /tt/ ("elbows and knees stop where your rig stops") is niet gewijzigd.
+**Ook verwerkt, allemaal ja van V1 (16:00-keuring):** kop, alinea, meta description en lijstregel over eindstops op /tt/ (die laatste ook op /yt/), de openingszin "Your avatar, your game hero, your own design: in parts that move." op beide, de twee X-teksten en de regel over de beelden op /click-joints/creators/, en de twee kan-punten op /click-joints/prints/ en /click-joints/gids/ai-3d-model-poseable/.
 
-**Alt van `1e`** eindigt overal op "Text: Your character, made to pose. Blender add-on." Dat klopt alleen met de versie met "Blender add-on" bij het logo (`opmaak-proef/bijlogo/`, 15:43). Beeld en tekst dus samen plaatsen.
+**Alt van `1e`** eindigt overal op "Text: Your character, made to pose. Blender add-on." Dat klopt alleen met de versie met "Blender add-on" bij het logo (`kijk6/`, 15:50). Beeld en tekst dus samen plaatsen.
 
 **Pagina's met `figuren-2.jpg` en `kit-d.jpg`:** de tekst klopt, want beide tonen D (10 delen, 9 gewrichten). Dat `kit-d.jpg` nog een korte broek toont, staat er al bij.
 

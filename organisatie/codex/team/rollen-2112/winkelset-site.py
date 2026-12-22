@@ -43,6 +43,7 @@ def controle(site):
         p = os.path.join(site, d); b = open(p, "rb").read(); im = Image.open(io.BytesIO(b))
         if im.size != (w, h): fout.append(f"{d}: {im.size}, moet {(w, h)}")
         if len(b) > 450_000: fout.append(f"{d}: {len(b) // 1000} kB, te zwaar")
+        if len(b) < 25_000: fout.append(f"{d}: maar {len(b) // 1000} kB, dat lijkt een proefbeeld")
         if not git(site, "diff", "--name-only", "HEAD", "--", d).strip(): fout.append(f"{d}: nog het oude beeld")
     df = git(site, "diff", "HEAD", "--", "*.html", "*.js", "*.css")
     if [r for r in df.splitlines() if r[:1] in "+-" and re.search(r"sale-xmas|sale-2212|XMAS30", r)]: fout.append("kerstregels geraakt")
