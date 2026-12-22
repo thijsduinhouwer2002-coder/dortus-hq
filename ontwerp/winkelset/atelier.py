@@ -79,6 +79,11 @@ from mathutils.kdtree import KDTree
 def hulpkleur(m):
     n = (m.name if m else "").lower()
     return m is None or any(w in n for w in ("click_joints", "click joints", "cj_", "passing", "fit", "joint", "gewricht", "naad", "seam"))
+# kleur van het ongesneden figuur (ORIGINEEL of de verborgen bron), zodat hulpkleuren van de add-on nergens doorschemeren
+from mathutils.bvhtree import BVHTree
+BRON = next((o for o in sc.objects if o.type == "MESH" and o.name.startswith("ORIGINEEL")), None) or next((o for o in sc.objects if o.type == "MESH" and o not in P.values() and len(o.data.polygons) > 20000 and any(m and not hulpkleur(m) for m in o.data.materials)), None)
+log(f"kleurbron {BRON.name if BRON else None}")
+BVH = BVHTree.FromPolygons([BRON.matrix_world @ q.co for q in BRON.data.vertices], [list(q.vertices) for q in BRON.data.polygons]) if BRON else None
 EIGEN = {}
 for d, o in P.items():
     ms, ix = [m for m in o.data.materials], [p.material_index for p in o.data.polygons]
@@ -86,7 +91,17 @@ for d, o in P.items():
     fout = {i for i, m in enumerate(ms) if hulpkleur(m)}; echt = [q for q, i in enumerate(ix) if i not in fout]
     if fout and echt:
         kd = KDTree(len(echt)); [kd.insert(o.data.polygons[q].center, q) for q in echt]; kd.balance()
-        ix = [ix[kd.find(o.data.polygons[q].center)[1]] if i in fout else i for q, i in enumerate(ix)]
+        rest = {q: ix[kd.find(o.data.polygons[q].center)[1]] for q, i in enumerate(ix) if i in fout}
+        if BVH:
+            bm = [m for m in BRON.data.materials]; nr = {}
+            for q in rest:
+                raak = BVH.find_nearest(RUST[d] @ o.data.polygons[q].center)
+                if raak[2] is not None and raak[3] < 1.2 * HOOG / 220:
+                    m = bm[BRON.data.polygons[raak[2]].material_index]
+                    if m and not hulpkleur(m):
+                        if m.name not in nr: nr[m.name] = ms.index(m) if m in ms else (ms.append(m) or len(ms) - 1)
+                        rest[q] = nr[m.name]
+        ix = [rest.get(q, i) for q, i in enumerate(ix)]
     EIGEN[d] = (ms, ix)
 def kleur(k):
     for d, o in P.items():
@@ -100,6 +115,9 @@ def kleur(k):
             me.materials.append(mat(f"{k}_{d}", h, 0.42, 0, 0, 0.05)); me.materials.append(mat(f"{k}_{d}_snij", donker, 0.5)); me.materials.append(GOUD if k != "grijs" else me.materials[0])
             me.polygons.foreach_set("material_index", [2 if gv else (1 if i else 0) for i, gv in zip(SNIJ[d], GOUDVLAK[d])])
         me.update()
+for regel in [x for x in os.environ.get("OMKLEUR", "").split(",") if x]:   # bv. toy_oranje=#E8506A
+    n, h = regel.split("="); m = bpy.data.materials.get(n)
+    if m: m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*lin3(h), 1); [l and m.node_tree.links.remove(l) for l in list(m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].links)]
 for o in P.values(): o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); o.data.set_sharp_from_angle(angle=math.radians(38))
 if os.environ.get("KLEUR", "eigen") == "eigen":
     for d in P:
@@ -132,7 +150,9 @@ def houding(armL, armR, benL=(0, 0), benR=(0, 0), hoofd=(0, 6, 4)):
     for z, (kant, op, voor, el) in (("left", armL), ("right", armR)): p[f"{z} upper arm"] = (TW[(z, kant)], op, voor); p[f"{z} forearm"] = el
     for z, (dij, knie) in (("left", benL), ("right", benR)): p[f"{z} thigh"] = dij; p[f"{z} shin"] = knie
     return p
-HELD = houding(("op", 24, 8, 100), ("neer", 14, 12, 62), (2, 6), (18, 42), (0, 9, 5))
+HELD = houding(("op", 24, 10, 105), ("neer", 14, 12, 70), (0, 0), (19, 62), (0, 9, 5))
+STAP = houding(("neer", 12, 14, 80), ("op", 22, 10, 112), (19, 58), (0, 0), (0, -9, 4))
+WACHT = houding(("neer", 2, 4, 20), ("neer", 2, 4, 28), (0, 0), (4, 6), (0, 0, 2))
 RUSTIG = houding(("neer", -22, 6, 30), ("neer", -22, 6, 45), (0, 0), (6, 12), (0, 6, 4))
 JUICH = houding(("op", 26, 0, 40), ("op", 26, 0, 55), (0, 0), (20, 45), (0, -6, 4))
 def zet(pose, uit=0.0, draai=0.0):
@@ -165,7 +185,7 @@ def schijf(x, y, z, r, h, m, b=0.001):
     v = o.modifiers.new("r", "BEVEL"); v.width = b; v.segments = 3; bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40)); return o
 TAFEL.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.18
 KY = -0.80
-doos(0, 0.1, -0.042, 4.2, 2.4, 0.04, TAFEL); doos(0, KY - 0.09, 0.55, 4.2, 0.03, 1.6, WAND)
+TAFELBLAD = doos(0, 0.1, -0.042, 4.2, 2.4, 0.04, TAFEL); doos(0, KY - 0.09, 0.55, 4.2, 0.03, 1.6, WAND)
 for x in (-1.47, -1.05, -0.63, -0.21, 0.21, 0.63, 1.05, 1.47): doos(x, KY - 0.01, 0.45, 0.013, 0.15, 1.3, STAAL, 0.002)
 PLANKEN = (0.055, 0.245, 0.435, 0.625)
 for z in PLANKEN: doos(0, KY, z, 3.2, 0.16, 0.012, PLANK, 0.002); doos(0, KY + 0.03, z - 0.0085, 3.1, 0.005, 0.003, WARM)
@@ -186,9 +206,23 @@ F = float(os.environ.get("LICHT", "1"))
 lamp("hoofd", (-0.42, 0.52, 0.55), (0, 0, 0.15), 0.30, 0.30, 15 * F, (1, 0.93, 0.85)); lamp("vul", (0.55, 0.45, 0.30), (0, 0, 0.15), 0.40, 0.40, 3.5 * F, (0.60, 0.80, 1))
 lamp("randL", (-0.36, -0.24, 0.44), (0, 0, 0.17), 0.10, 0.45, 16 * F, (0.62, 0.77, 1)); lamp("randR", (0.36, -0.24, 0.44), (0, 0, 0.17), 0.10, 0.45, 16 * F, (0.62, 0.77, 1))
 for z in PLANKEN[1:]: lamp(f"plank{z}", (0, KY + 0.16, z - 0.02), (0, KY - 0.09, z - 0.11), 2.8, 0.03, 2.0 * F, (1, 0.74, 0.48))
+# hoofd- en vullicht raken de tafel niet: geen lichtvlek achter de kop
+zonder = bpy.data.collections.new("niet_tafel"); zonder.objects.link(TAFELBLAD)
+for q in zonder.collection_objects: q.light_linking.link_state = "EXCLUDE"
+for n in ("hoofd", "vul"): sc.objects[n].light_linking.receiver_collection = zonder
+lamp("tafelgloed", (0.25, 0.10, 0.75), (0, 0, 0), 0.5, 0.5, 1.6 * F, (0.70, 0.82, 1))
 w = bpy.data.worlds.new("atelier"); sc.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND"); bg.inputs["Color"].default_value = (0.06, 0.08, 0.105, 1); bg.inputs["Strength"].default_value = 0.30
 cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.sensor_fit, cd.sensor_height, cd.clip_start, cd.clip_end = "VERTICAL", 36, 0.01, 20; cd.dof.use_dof = True; cd.dof.aperture_blades = 7
+def meng(a, b, t):
+    f = lambda x: x if isinstance(x, tuple) else (0, 0, float(x or 0))
+    uit = {}
+    for k in set(a) | set(b):
+        va, vb = a.get(k, 0), b.get(k, 0)
+        uit[k] = tuple(x + (y - x) * t for x, y in zip(f(va), f(vb))) if isinstance(va, tuple) or isinstance(vb, tuple) else va + (vb - va) * t
+    return uit
+def zacht(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
+def snel(t): t = max(0.0, min(1.0, t)); return 1 - (1 - t) ** 3
 # naam: houding, uit elkaar, draai, afstand, camerahoogte, doelhoogte, lens, diafragma, midden-x (deel van 1920), kleur
 SHOTS = {"open": (HELD, 0.8, -20, 1.10, 0.24, 0.186, 98, 5.6, 0.70, "eigen"), "held": (HELD, 0.0, -20, 0.93, 0.22, 0.150, 98, 5.6, 0.70, "eigen"),
          "juich": (JUICH, 0.0, 14, 0.99, 0.20, 0.160, 98, 5.6, 0.68, "eigen")}
@@ -205,10 +239,23 @@ sc.cycles.samples = int(os.environ.get("SAMPLES", "64")); sc.cycles.use_denoisin
 RX, RY = int(os.environ.get("RX", "1920")), int(os.environ.get("RY", "1080")); r.resolution_x, r.resolution_y, r.resolution_percentage = RX, RY, PROC
 r.image_settings.file_format = "PNG"; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = float(os.environ.get("EXPO", "0.5"))
 if os.environ.get("BEWAAR"): bpy.ops.wm.save_as_mainfile(filepath=os.environ["BEWAAR"], compress=True)
-for naam in os.environ.get("SHOTS", "open").split(","):
-    pose, uit, draai, afst, zc, zd, lens, fs, mx, k = SHOTS[naam]
-    kleur(os.environ.get("KLEUR", k)); h, x0, x1 = zet(pose, uit, draai); log(f"{naam}: hoog {h*1000:.0f} mm, x {x0*1000:.0f}..{x1*1000:.0f}")
+def camera(afst, zc, zd, lens, fs, mx):
     cam.location = (0, afst, zc); cam.rotation_euler = (Vector((0, 0, zd)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     cd.lens, cd.dof.aperture_fstop, cd.dof.focus_distance = lens, fs, afst - 0.03; cd.shift_x = -(mx - 0.5) * RX / RY if RX > RY else 0.0
-    r.filepath = os.path.join(UIT, naam + ".png"); bpy.ops.render.render(write_still=True); log("beeld " + naam)
+def schiet(naam): r.filepath = os.path.join(UIT, naam + ".png"); bpy.ops.render.render(write_still=True)
+for naam in [s for s in os.environ.get("SHOTS", "open").split(",") if s]:
+    pose, uit, draai, afst, zc, zd, lens, fs, mx, k = SHOTS[naam]
+    kleur(os.environ.get("KLEUR", k)); h, x0, x1 = zet(pose, uit, draai); log(f"{naam}: hoog {h*1000:.0f} mm, x {x0*1000:.0f}..{x1*1000:.0f}")
+    camera(afst, zc, zd, lens, fs, mx); schiet(naam); log("beeld " + naam)
+# lus van een drietal: 28 beeldjes per figuur, 20 per seconde (stijlgids deel 5). LUS=naam LUS_A=HELD LUS_B=STAP
+if os.environ.get("LUS"):
+    a, b = globals()[os.environ.get("LUS_A", "HELD")], globals()[os.environ.get("LUS_B", "STAP")]; K = os.environ.get("KLEUR", "eigen"); open_ = float(os.environ.get("LUS_OPEN", "0.62")); nu = None
+    camera(float(os.environ.get("LUS_AFST", "1.12")), 0.24, float(os.environ.get("LUS_DOEL", "0.178")), 98, 5.6, 0.5)
+    lijst = [int(x) for x in os.environ["LUS_BEELDEN"].split(",")] if os.environ.get("LUS_BEELDEN") else range(28)
+    for f in lijst:
+        wil = "grijs" if f < 2 else K
+        if wil != nu: kleur(wil); nu = wil
+        uit = 0.0 if f < 2 else open_ * snel((f - 1) / 7) if f < 19 else open_ * (1 - zacht((f - 18) / 7))
+        zet(a if f < 12 else meng(a, b, zacht((f - 11) / 12)), uit, -20 + 8 * zacht(f / 27) * (1 if os.environ.get("LUS_KANT", "r") == "r" else -1)); schiet(f"{os.environ['LUS']}-{f:02d}")
+    log("lus klaar")
 log("KLAAR")
