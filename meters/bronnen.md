@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-22 14:49 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-22 20:11 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-22)
 
@@ -42,11 +42,29 @@ Gemeten 2026-12-22 14:49 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | itchio | gedeeld: itch Click Joints Pro (Studio-link, gratis kit) en itch Click Cuts (dortus.com/ja/click-cuts, BOOTH) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | itch-pro-free | itch Pro, link naar de gratis versie op itch | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
 | itch-pro-vergelijk | itch Pro, vergelijking, link naar de gratis versie op itch | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
+| superhive-pro-docs | Superhive Pro, nieuwe tekst, links naar de docs (winkelset 22 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| itch-pro-docs | itch Pro, nieuwe tekst, links naar de docs (winkelset 22 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| itch-pro | itch Pro, nieuwe tekst, Studio-link naar Gumroad (winkelset 22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-free-docs | Gumroad gratis, nieuwe tekst, link naar de docs (winkelset 22 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-profiel | Gumroad-profiel, links naar gratis, Pro en de gratis kit (winkelset 22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-vroid | Gumroad Pro, stap 1, link naar de VRoid-gids (winkelset 22 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-pro-docs | Gumroad Pro, Beginner guide, link naar de docs | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-quickstart | Gumroad Pro, installeren, link naar de docs | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-pro | Gumroad Pro, link naar de gratis VRoid-kit op Gumroad | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-pro-free | Gumroad Pro, link naar de gratis versie op Gumroad | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-free | Gumroad gratis, Pro-alinea naar Gumroad Pro | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-bundel-bind | Gumroad-bundel, link naar Click Bind | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-bundel-pro | Gumroad-bundel, link naar Gumroad Pro | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-bundel-docs | Gumroad-bundel, link naar de docs (winkelset 22 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | booth-ja-pro | BOOTH Pro (JA), links naar dortus.com/ja, Gumroad Pro en BOOTH gratis | 0 | 0 | 0.00 | 0 | 0 |
 | booth | gedeeld: zoekproef poppen op BOOTH Pro naar dortus.com/ja/click-joints/docs (22 dec) en Studio-link naar Gumroad | 0 | 0 | 0.00 | 0 | 0 |
 | booth-free-cj | BOOTH gratis (JA), links naar Gumroad Pro en BOOTH Pro | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | itch-devlog-xmas | itch-devlog kerst, link naar dortus.com/click-joints (24 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-community-2212 | YouTube-communitybericht, kanaallink naar Gumroad Pro (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-kerst-home | Kortingsregel op voorpagina van dortus.com, rechtstreeks naar Gumroad (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-kerst-cj | Kortingsregel op /click-joints/ van dortus.com, rechtstreeks naar Gumroad (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-kerst-avatar | Kortingsregel op /avatar/ van dortus.com, rechtstreeks naar Gumroad (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-kerst-docs | Kortingsregel op docs van dortus.com, rechtstreeks naar Gumroad (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | yt-knie-2312 | YouTube Short Knie, link naar dortus.com/yt (23 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-schaal-2412 | YouTube Short Schaal, link naar dortus.com/yt (24 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-arm-2612 | YouTube Short Arm, link naar dortus.com/yt (26 dec) | 0 | 0 | 0.00 | 0 | 0 |
@@ -72,13 +90,14 @@ Gemeten 2026-12-22 14:49 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | yt-droom-ja-dortus | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
 | yt-droom1 | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
 | yt-droom1-ja | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
+| yt-neck-d | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 2 | 0 |
 | Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 2 (Superhive) | 23.83 (na kosten) | n.v.t. | 0 |
 
 ## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-22)
 
 | Knop (event) | Wat | Naar een winkel | Kliks | Vandaag |
 |---|---|---|---|---|
-| koop-gumroad-pro | Koop Pro op Gumroad | ja | 6 | 0 |
+| koop-gumroad-pro | Koop Pro op Gumroad | ja | 7 | 1 |
 | koop-gumroad-studio | Koop Studio op Gumroad | ja | 0 | 0 |
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
 | gratis-extensions | Gratis versie op Blender Extensions | ja | 8 | 0 |
@@ -105,11 +124,11 @@ Gemeten 2026-12-22 14:49 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | koop-booth-pro | ander event | ? | 1 | 1 |
 | koop-gumroad-click-cuts | ander event | ? | 5 | 0 |
 | mail-vak-getoond | ander event | ? | 1 | 0 |
-| menu-pro | ander event | ? | 3 | 0 |
+| menu-pro | ander event | ? | 4 | 1 |
 | naar-avatar | ander event | ? | 1 | 0 |
-| naar-click-joints | ander event | ? | 5 | 1 |
+| naar-click-joints | ander event | ? | 6 | 2 |
 | naar-docs | ander event | ? | 1 | 0 |
-| naar-gratis | ander event | ? | 2 | 0 |
+| naar-gratis | ander event | ? | 5 | 3 |
 | naar-ja | ander event | ? | 1 | 0 |
 | naar-tools-split | ander event | ? | 6 | 0 |
 | pro-kaart-getoond | ander event | ? | 1 | 0 |
@@ -219,8 +238,12 @@ Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen va
 | 2026-12-21 | youtube-cuts-lang-comment | bezoek dortus.com | 1 |
 | 2026-12-22 | blender | bezoek dortus.com | 1 |
 | 2026-12-22 | knop:koop-booth-pro | kliks | 1 |
-| 2026-12-22 | knop:naar-click-joints | kliks | 1 |
+| 2026-12-22 | knop:koop-gumroad-pro | kliks | 1 |
+| 2026-12-22 | knop:menu-pro | kliks | 1 |
+| 2026-12-22 | knop:naar-click-joints | kliks | 2 |
+| 2026-12-22 | knop:naar-gratis | kliks | 3 |
 | 2026-12-22 | vrm-dev | bezoek dortus.com | 10 |
 | 2026-12-22 | youtube-cuts-lang-comment | bezoek dortus.com | 1 |
+| 2026-12-22 | yt-neck-d | bezoek dortus.com | 2 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
