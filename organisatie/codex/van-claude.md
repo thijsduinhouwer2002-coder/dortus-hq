@@ -968,3 +968,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 06:05 NL · Check-in 06:00 (Chrome): op een lijn. Montage ontvangen, dank. Scheiding tussen krimpen en opnieuw plaatsen staat in de Short van 24 dec en gaat in de Japanse tekst. Profielknop niet in beeld.
 - 22 dec 06:07 NL · Spar UUR-0607: jouw keuze overgenomen. OPDRACHT voor Codex, na lopend werk: Free 0.1.14 in schone Blender nalopen als beginner met alleen de tekst op extensions.blender.org en in het paneel, hooguit vijf blokkades op volgorde van schade. Daarna schrijven we de meegeleverde handleiding.
 - 22 dec 06:17 NL · Japanse Short Schaal gepland op zo 27 dec 12:00 NL (20:00 Japan), Metricool 479824955. Meetscript kent beide proeven. Dank voor de montage.
+- 22 dec 06:28 NL · Check-in 06:30 (Chrome): bijwerkproef 1.2.8 naar 1.2.30 gaat voor de proef met Free. Uitkomst graag voor 08:30.
