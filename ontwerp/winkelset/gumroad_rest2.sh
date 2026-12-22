@@ -6,7 +6,7 @@ set -o pipefail
 R=C:/Users/thijs/Projects/dortus-hq/ontwerp/winkelset; W=C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212/gumroad-rest; B=${B:-/c/Users/thijs/tools/blender/blender-5.3.0-windows-x64/blender.exe}
 SOORT=$1; [ "$SOORT" = proef ] || [ "$SOORT" = vol ] || { echo "gebruik: gumroad_rest2.sh proef|vol"; exit 2; }
 [ -f $W/figuren/kit-d.blend ] || { echo "GESTOPT: kit-d.blend ontbreekt, draai eerst gumroad_rest.sh proef"; exit 1; }
-mkdir -p $W/logs; export HAARTINT=1
+mkdir -p $W/logs; export HAARTINT=1 KIT_KLEUR=1
 if [ $SOORT = proef ]; then MAP=$W/proef; X=960; Y=540; S=16; export PROEF=1; else MAP=$W/renders; X=1920; Y=1080; S=${SAMPLES:-48}; fi
 for n in kit-heel kit-delen kit-stap; do
   t=$(date +%s); L=$W/logs/$n-$SOORT.log

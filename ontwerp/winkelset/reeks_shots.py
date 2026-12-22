@@ -29,6 +29,8 @@ os.environ["SHOTS"] = ",".join(SHOTS); os.environ.pop("KLEUR", None)
 def _plek(d, bij): o = d if bij == "kind" else OUDER[d]; return P[o].matrix_world @ RUST[o].inverted() @ J[d]["p"]
 def _onder(d): return [k for k in VOLG if k == d or OUDER.get(k) == d or OUDER.get(OUDER.get(k)) == d]
 _zet_oud, _log_oud, _kleur_oud, _nu = zet, log, kleur, [None]
+for _d in _O.get("geen_goud", []):   # dit gewricht houdt de kleur van het deel zelf, bv. een heup die onder de rok doorschijnt. De vorm blijft
+    for _k in (_d, OUDER[_d]): GOUDVLAK[_k] = [g and ((RUST[_k] @ p.center) - J[_d]["p"]).length > 4 * J[_d]["r"] for g, p in zip(GOUDVLAK[_k], P[_k].data.polygons)]
 def kleur(k):   # niet bij elk beeldje opnieuw kleuren
     if _nu[0] != k: _kleur_oud(k); _nu[0] = k
 def zet(pose, uit=0.0, draai=0.0):

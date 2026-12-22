@@ -163,13 +163,20 @@ def _materiaal(bpy, naam, im=None, tint=(1, 1, 1), vlak=None, attr=None, ruw=0.6
     m = bpy.data.materials.new(naam); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = ruw; b.inputs["Specular IOR Level"].default_value = 0.25
     if vlak is not None: b.inputs["Base Color"].default_value = (*vlak, 1); return m
-    if attr: a = nt.nodes.new("ShaderNodeVertexColor"); a.layer_name = attr; nt.links.new(a.outputs["Color"], b.inputs["Base Color"]); return m
+    kit = os.environ.get("KIT_KLEUR") == "1"   # gratis kit D: ogen even diep en vol als de huid eromheen, en geen witte stof op doorzichtig haar. Uit = zoals de goedgekeurde beelden van G
+    def vol(uit):   # iets dieper en voller, zodat een lichte jurk in het winkellicht niet uitbijt (alleen de render, niet de STL)
+        h = nt.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = float(os.environ.get("VROID_VOL", "1.45")); h.inputs["Value"].default_value = float(os.environ.get("VROID_DIEP", "0.74"))
+        nt.links.new(uit, h.inputs["Color"]); nt.links.new(h.outputs["Color"], b.inputs["Base Color"])
+    if attr:
+        a = nt.nodes.new("ShaderNodeVertexColor"); a.layer_name = attr
+        if kit: vol(a.outputs["Color"])
+        else: nt.links.new(a.outputs["Color"], b.inputs["Base Color"])
+        return m
     u = nt.nodes.new("ShaderNodeUVMap"); u.uv_map = "vroid_uv"; t = nt.nodes.new("ShaderNodeTexImage"); t.image = im; nt.links.new(u.outputs["UV"], t.inputs["Vector"])
     k = nt.nodes.new("ShaderNodeMix"); k.data_type, k.blend_type = "RGBA", "MULTIPLY"; k.inputs[0].default_value = 1; k.inputs[7].default_value = (*tint, 1); nt.links.new(t.outputs["Color"], k.inputs[6])
+    if kit and "HAIR" in naam.upper(): vol(k.outputs[2]); return m
     s = nt.nodes.new("ShaderNodeMix"); s.data_type = "RGBA"; s.inputs[6].default_value = (*lin(STOF), 1); nt.links.new(t.outputs["Alpha"], s.inputs[0]); nt.links.new(k.outputs[2], s.inputs[7])
-    # iets dieper en voller, zodat een lichte jurk in het winkellicht niet uitbijt (alleen de render, niet de STL)
-    h = nt.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = float(os.environ.get("VROID_VOL", "1.45")); h.inputs["Value"].default_value = float(os.environ.get("VROID_DIEP", "0.74"))
-    nt.links.new(s.outputs[2], h.inputs["Color"]); nt.links.new(h.outputs["Color"], b.inputs["Base Color"]); return m
+    vol(s.outputs[2]); return m
 
 def _lees_deel(o):
     me = o.data; nv, nl, nf = len(me.vertices), len(me.loops), len(me.polygons); mw = np.array(o.matrix_world)

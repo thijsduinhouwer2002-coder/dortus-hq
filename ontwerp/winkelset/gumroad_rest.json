@@ -35,6 +35,15 @@
    "zd": 0.15,
    "lens": 98,
    "f": 5.6
+  },
+  "buste": {
+   "uit": 0,
+   "draai": -20,
+   "afst": 0.38,
+   "zc": 0.17,
+   "zd": 0.15,
+   "lens": 98,
+   "f": 11
   }
  },
  "houdingen": {
@@ -70,6 +79,10 @@
    "kleur": "eigen",
    "maten": [
     "1200x1600"
+   ],
+   "geen_goud": [
+    "left thigh",
+    "right thigh"
    ]
   },
   "kit-open": {
@@ -78,6 +91,36 @@
    "camera": "paneel",
    "houding": "D_ZWAAI",
    "kleur": "eigen",
+   "maten": [
+    "1200x1600"
+   ]
+  },
+  "kit-gezicht": {
+   "wat": "gratis kit D, hoofd dichtbij in renderkleur",
+   "figuur": "kit-d",
+   "camera": "buste",
+   "houding": "D_ZWAAI",
+   "kleur": "eigen",
+   "doel": "head",
+   "schuif": [
+    0,
+    -0.02
+   ],
+   "maten": [
+    "1200x1600"
+   ]
+  },
+  "kit-grijs": {
+   "wat": "zelfde opname zonder kleur: zo is de STL",
+   "figuur": "kit-d",
+   "camera": "buste",
+   "houding": "D_ZWAAI",
+   "kleur": "grijs",
+   "doel": "head",
+   "schuif": [
+    0,
+    -0.02
+   ],
    "maten": [
     "1200x1600"
    ]
@@ -158,12 +201,36 @@
     },
     {
      "render": "kit-open",
-     "pil": "10 parts"
+     "pil": "10 parts",
+     "pilkant": "rechts"
     }
    ],
    "merk": "Dortus",
    "kop": "An anime figure you can pose.",
    "goud": "pose",
+   "formaten": [
+    "1920x1080"
+   ]
+  },
+  {
+   "naam": "gratis-stl",
+   "panelen": [
+    {
+     "render": "kit-gezicht",
+     "midden": true,
+     "pil": "Render colors",
+     "pilkant": "rechts"
+    },
+    {
+     "render": "kit-grijs",
+     "midden": true,
+     "pil": "Your STL",
+     "pilkant": "rechts"
+    }
+   ],
+   "merk": "Dortus",
+   "kop": "Paint it your way.",
+   "goud": "your way",
    "formaten": [
     "1920x1080"
    ]

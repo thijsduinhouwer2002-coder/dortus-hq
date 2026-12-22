@@ -42,6 +42,10 @@
    "kleur": "eigen",
    "maten": [
     "1920x1080"
+   ],
+   "geen_goud": [
+    "left thigh",
+    "right thigh"
    ]
   },
   "kit-delen": {
@@ -62,6 +66,10 @@
    "kleur": "eigen",
    "maten": [
     "1920x1080"
+   ],
+   "geen_goud": [
+    "left thigh",
+    "right thigh"
    ]
   }
  },

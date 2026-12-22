@@ -99,6 +99,7 @@ def bouw(map_, uit):
         me.materials.clear(); me.materials.append(huid); me.materials.append(snij); _P, _v, C, N, _m = KV._lees_deel(o); t = delen[n][0].reshape(-1, 3)
         if np.abs(np.r_[C.min(0) - delen[n][1].min(0), C.max(0) - delen[n][1].max(0)]).max() > .5: stop(f"{n} staat na het inlezen op een andere plek of schaal dan in de STL")
         zone, zeker = bij_gewricht(n, C, N); z = np.where(zone & ~zeker)[0]; tri = KV.buitenlaag(bron, *ZOEK[KV.soort(naam)], C[z], N[z], np.ones(len(z), bool)); mi = zeker.astype(np.int32); mi[z] = tri < 0
+        if n == "head": mi[~zeker & (np.linalg.norm(C - np.array(GEWRICHT[n][2]), axis=1) > 9)] = 0   # vliezen tussen haar en kraag: kleur van de dichtstbijzijnde laag, geen huidvlek
         ver = np.random.default_rng(1).permutation(np.where(mi == 0)[0])[:1500]; af = float(np.median(ZOEK["romp"][1](C[ver])[2])) if len(ver) >= 200 else 99.; log(f"{naam}: {len(C)} vlakken, snijvlak {int(mi.sum())}, midden van de afstand tot de avatar {af:.2f} mm")
         if not af <= .6: stop(f"de avatar ligt niet op {n} ({af:.2f} mm): de kleur zou verschuiven")
         me.polygons.foreach_set("material_index", mi); me.update(); o["cj_figuur"] = "Body"
