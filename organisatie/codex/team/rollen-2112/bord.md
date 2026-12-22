@@ -370,3 +370,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 14:40 NL Beelden: proef van 5, 7, 1c en 4 goed bekeken door hoofdchat, volle maat rendert. Echte Blender-opname van Figure from rig klaar (115 beelden), wordt nog een keer gedaan met eigen kleur per deel. VRoid G in de maak.
 - 14:40 NL Codex-check-in: Chrome reageert niet tijdens het renderen. Geen verschil van inzicht; volgende gesprek bij UUR-spar via CLI.
 - 14:43 NL V5 klaar (sitepatch robotdeel los, G-deel wacht), V4 klaar (1d in alle formaten, voorkant per figuur vastgelegd, 4b-clip).
+- 14:56 NL Bundel en docs hersteld (V1 vond de fouten). V2 klaar: teksten Pro, Free, bundel, profiel, itch en Superhive. V4 klaar: renderlijst n4-4.sh. N3 klaar: Short 25 dec (n3-2212-1505.md). N2 klaar: scripts F3 en Click Bind. Beeld 4 af; 5 akkoord; 7 wacht op ongesneden Before; VRoid G bouwt sinds 14:23 (heup bereikt 14:53).

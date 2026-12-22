@@ -58,6 +58,7 @@ log(f"gewrichten {len(J)}: " + ", ".join(f"{d} {j['t']} {j['max']:.0f}" for d, j
 pts = [RUST[d] @ Vector(c) for d in P for c in P[d].bound_box]; Z0, HOOG = min(p.z for p in pts), max(p.z for p in pts) - min(p.z for p in pts)
 HEEL = len(P) < 3   # gratis versie: twee delen (romp en één lid). Dan telt het gemiddelde van de hoeken scheef en is de elleboog niet gesneden
 MID = Vector(((min(p.x for p in pts) + max(p.x for p in pts)) / 2 if HEEL else sum(p.x for p in pts) / len(pts), midden("torso").y, 0)); S = 0.30 / HOOG
+if sc.get("atelier_kader"): MID.x, MID.y, Z0, HOOG = sc["atelier_kader"]; S = 0.30 / HOOG   # bouw_bind.py: voor en na op precies dezelfde maat en plek
 VOOR = 180 if os.environ.get("VOOR", "+y") == "-y" else 0
 WORTEL = Matrix.Rotation(math.radians(VOOR), 4, "Z") @ Matrix.Scale(S, 4) @ Matrix.Translation((-MID.x, -MID.y, -Z0))
 VOORR = Vector((0, -1 if VOOR else 1, 0))   # voorkant in figuurruimte
@@ -100,6 +101,17 @@ from mathutils.bvhtree import BVHTree
 BRON = next((o for o in sc.objects if o.type == "MESH" and o.name.startswith("ORIGINEEL")), None) or next((o for o in sc.objects if o.type == "MESH" and o not in P.values() and len(o.data.polygons) > 20000 and any(m and not hulpkleur(m) for m in o.data.materials)), None)
 log(f"kleurbron {BRON.name if BRON else None}")
 BVH = BVHTree.FromPolygons([BRON.matrix_world @ q.co for q in BRON.data.vertices], [list(q.vertices) for q in BRON.data.polygons]) if BRON else None
+# Pro kleurt ook een ring van de buitenhuid rond elk gewricht ("Good fit"). Bij een figuur met één eigen kleur hoort die ring
+# gewoon bij het deel: alleen vlakken die niet op de huid van het ongesneden figuur liggen, zijn echt snijvlak.
+SNEE = dict(SNIJ)
+if BVH and sum(bool(m and not hulpkleur(m)) for m in BRON.data.materials) <= 1:
+    for d, o in P.items():
+        mw = RUST[d]; draai3 = mw.to_3x3(); nieuw = list(SNIJ[d])
+        for i, p in enumerate(o.data.polygons):
+            if not nieuw[i]: continue
+            pl, nm, _, ver = BVH.find_nearest(mw @ p.center)
+            if pl is not None and ver < 0.9 * HOOG / 220 and abs(nm.dot((draai3 @ p.normal).normalized())) > 0.6: nieuw[i] = 0
+        SNEE[d] = nieuw; log(f"huid {d}: {sum(map(bool, SNIJ[d])) - sum(map(bool, nieuw))} vlakken terug naar de kleur van het deel, {sum(map(bool, nieuw))} snijvlak")
 EIGEN = {}
 for d, o in P.items():
     ms, ix = [m for m in o.data.materials], [p.material_index for p in o.data.polygons]
@@ -130,7 +142,7 @@ def kleur(k):
         else:
             h = PAL[k][soort(d)]; c = [int(h[i:i+2], 16) for i in (1, 3, 5)]; donker = "#" + "".join(f"{int(v*0.62):02X}" for v in c)
             me.materials.append(mat(f"{k}_{d}", h, 0.42, 0, 0, 0.05)); me.materials.append(mat(f"{k}_{d}_snij", donker, 0.5)); me.materials.append(GOUD if k != "grijs" else me.materials[0])
-            me.polygons.foreach_set("material_index", [2 if gv else (1 if i else 0) for i, gv in zip(SNIJ[d], GOUDVLAK[d])])
+            me.polygons.foreach_set("material_index", [2 if gv else (1 if i else 0) for i, gv in zip(SNEE[d], GOUDVLAK[d])])
         me.update()
 for regel in [x for x in os.environ.get("OMKLEUR", "").split(",") if x]:   # bv. toy_oranje=#E8506A
     n, h = regel.split("="); m = bpy.data.materials.get(n)

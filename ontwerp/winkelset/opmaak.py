@@ -401,10 +401,13 @@ def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
     schaduw = verloop(fmt, vf, kop_top, beeld.get("schaduw", .80)) if not beeld.get("vol") and not ko else Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if beeld.get("vol"): laag.b = Image.alpha_composite(onderkant(W, H, H - hoog * 3.2), laag.b)
     pm = max(15, round(vf["label"] * 1.18))
-    for vak, pil in panelen:
+    for vak, pil, *kant in panelen:
         if not pil: continue
-        P = labelletter(pil); w = P.breedte(pil, pm) + pm * 1.3; h = pm * 1.8; x, y = vak[0] + pm * .8, vak[1] + pm * .8  # linksboven, nooit over voeten of "3D render"
+        P = labelletter(pil); w = P.breedte(pil, pm) + pm * 1.3; h = pm * 1.8; x, y = vak[2] - w - pm * .8 if kant and kant[0] == "rechts" else vak[0] + pm * .8, vak[1] + pm * .8  # linksboven, nooit over voeten of "3D render"
         laag.vak(x, y, w, h, h * .32, (14, 19, 27, 224)); laag.tekst(x + pm * .65, y + h * .5 + pm * .36, pil, P, pm, WIT); bezet.append((x, y, x + w, y + h))
+    if beeld.get("stap") and panelen:  # staplabel linksonder in de opname: "1 Figure from rig"
+        vak = panelen[0][0]; sm = round(pm * 1.25); P = labelletter(beeld["stap"]); nr, _, rest = beeld["stap"].partition(" "); w = P.breedte(beeld["stap"], sm) + sm * 1.4; h = sm * 1.85; x, y = vak[0] + pm * .8, vak[3] - h - pm * (.8 if fmt not in STAAND else .4)
+        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 236)); basis = y + h * .5 + sm * .36; laag.tekst(x + sm * .7, basis, beeld["stap"], P, sm, WIT); laag.tekst(x + sm * .7, basis, nr, P, sm, GOUD); bezet.append((x, y, x + w, y + h))
     noten += zet_labels(laag, beeld.get("labels", []), naar_label, fmt, vf, fp, bezet)
     schaduw.alpha_composite(laag.b); return schaduw, noten
 
@@ -418,6 +421,25 @@ def label_punt(gewr, figuur, naar):
             return naar(g.get(bij or "ouder") or g["kind"])
         return naar((figuur[0] + p[0] * (figuur[2] - figuur[0]), figuur[1] + p[1] * (figuur[3] - figuur[1])))
     return f
+
+
+def opname_delen(map_, naam):
+    """De tijdstippen uit opname.json (opname_blender.py) die bij de gemonteerde beeldjes in <naam>/ horen."""
+    n = len(list((map_ / naam).glob("*.png")))
+    for p in sorted(map_.glob(naam + "-ruw*/opname.json"), key=lambda q: -q.stat().st_mtime):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d.get("klaar") and d.get("modus") == "vol" and len(d["beelden"]) == n: return d["delen"]
+    return {}
+
+
+def moment(delen, wat):
+    """"klik-1" = één beeldje vóór de klik."""
+    m = re.fullmatch(r"([a-z_]+)([+-]\d+)?", wat); return delen[m[1]] + int(m[2] or 0) if m and m[1] in delen else None
+
+
+def opname_beeldje(map_, naam, wat):
+    k = moment(opname_delen(map_, naam), wat); p = map_ / naam / f"{k:04d}.png" if k is not None else None
+    return p if p and p.exists() else None
 
 
 def zoek_render(map_, naam, fmt):
@@ -435,7 +457,7 @@ def maak(beeld, fmt, map_, proef, gepland=()):
     """Eén stil beeld. Geeft (beeld of None, klachten, noten)."""
     W, H = map(int, fmt.split("x")); vf = F[fmt]
     if beeld.get("panelen"):
-        pn, pmaat = [{**p, "render": p["anders"]} if p.get("anders") and not zoek_render(map_, p["render"], None) else p for p in beeld["panelen"]], beeld.get("paneelmaat", {}).get(fmt); bronnen = [zoek_render(map_, p["render"], pmaat) for p in pn]; mist = [p["render"] + ".png" for p, b in zip(pn, bronnen) if not b]
+        pn, pmaat = [{**p, "render": p["anders"]} if p.get("anders") and not zoek_render(map_, p["render"], None) else p for p in beeld["panelen"]], beeld.get("paneelmaat", {}).get(fmt); bronnen = [opname_beeldje(map_, p["render"], p["beeldje"]) if p.get("beeldje") else zoek_render(map_, p["render"], pmaat) for p in pn]; mist = [p["render"] + ".png" for p, b in zip(pn, bronnen) if not b]
         if mist: return None, mist, []
         uit, vakken, klacht = kamer(map_, fmt), verdeel(paneelzone(fmt, beeld.get("vol"), beeld), len(pn), fmt), []; wijs = {}
         zone = paneelzone(fmt, beeld.get("vol"), beeld); uit.paste(NACHT, tuple(zone))
@@ -454,7 +476,7 @@ def maak(beeld, fmt, map_, proef, gepland=()):
         fp = (W, 0, W, 0) if fmt not in STAAND else (0, H, 0, H)  # panelen en kop overlappen nooit
         kies = lambda q: wijs[q["paneel"]](q["punt"]) if isinstance(q, dict) else q
         b2 = {**beeld, "labels": [{**l, "punt": {"paneel": l["paneel"], "punt": l["punt"]}, **({"plek": {"paneel": l["paneel"], "punt": l["plek"]}} if "plek" in l else {})} for l in beeld.get("labels", [])]}
-        laag, noten = opmaaklaag(b2, fmt, fp, kies, [(v, p.get("pil", "")) for p, v in zip(pn, vakken)])
+        laag, noten = opmaaklaag(b2, fmt, fp, kies, [(v, p.get("pil", ""), p.get("pilkant", "links")) for p, v in zip(pn, vakken)])
     else:
         bron = zoek_render(map_, beeld["render"], fmt)
         if not bron: return None, [f"{beeld['render']}.png"], []
@@ -508,14 +530,20 @@ def maak_gif(beeld, fmt, map_, uit, mb):
             namen = g["panelen"] if "panelen" in g else [g["render"]]; r = [beeldjes(map_, n, werk) for n in namen]; mist = [n + "/" for n, x in zip(namen, r) if not x]
             if mist: return None, mist, []
             lijst = [list(x) for x in zip(*r)]; noten = []
-            if "panelen" in g: vakken = verdeel(paneelzone(fmt, False, beeld), len(namen), fmt); pil = [(v, p) for v, p in zip(vakken, g.get("pillen", [""] * len(namen)))]; basis = kamer(map_, fmt)
+            if "panelen" in g: vakken = verdeel(paneelzone(fmt, False, beeld), len(namen), fmt); pil = [(v, p, k) for v, p, k in zip(vakken, g.get("pillen", [""] * len(namen)), g.get("pilkant", ["links"] * len(namen)))]; basis = kamer(map_, fmt)
             else: vakken, pil, basis = [(0, 0, W, H)], [], None
         eerste = lijst[0][0]; fig, gewr = lees_vak(eerste, g.get("figuur") or (.56, .03, .9, .97))
         laag, n2 = opmaaklaag({**beeld, "labels": [], "vol": "drietallen" in g}, fmt, (W, 0, W, 0) if pil else (fig[0] * W, fig[1] * H, fig[2] * W, fig[3] * H), None, pil); noten += n2
+        stappen = []
+        for t in g.get("stappen", []):
+            k = moment(opname_delen(map_, g["panelen"][0]), t["vanaf"])
+            if k is None: noten.append(f"staplabel {t['tekst']!r} weggelaten: opname.json hoort niet bij deze beeldjes"); continue
+            stappen.append((k, opmaaklaag({**beeld, "labels": [], "stap": t["tekst"]}, fmt, (W, 0, W, 0), None, pil)[0]))
         klaar = Path(werk) / "ruw.mkv"
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "2", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", fmt, "-r", str(g.get("fps", 20)), "-i", "-", "-c:v", "ffv1", str(klaar)], stdin=subprocess.PIPE)
         vorige = None
-        for rij in lijst:
+        for bnr, rij in enumerate(lijst):
+            laag = next((q for k, q in reversed(stappen) if bnr >= k), laag)
             im = basis.copy() if basis else Image.new("RGB", (W, H))
             for p, v in zip(rij, vakken): im.paste(in_paneel(Image.open(p).convert("RGB"), v, None, True, passend=beeld.get("passend"))[0], v[:2])
             im = im.convert("RGBA"); im.alpha_composite(laag); nu = np.array(im.convert("RGB"))

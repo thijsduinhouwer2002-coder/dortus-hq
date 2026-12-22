@@ -53,3 +53,36 @@ Commentaar in de HTML verdwijnt bij het plakken, dus gebruik deze lijst. Covers,
 - **Onderschrift 1d op de landingspagina, zonder:** `3D render. Our own dog, robot and artist's mannequin. Results vary by model.` **Met:** `3D render. Our own dog and artist's mannequin, with a VRoid sample avatar. Results vary by model.`
 
 `vul_in.py` kiest alt en onderschrift zelf. De volgorde hond, midden, pop komt uit `reeks.json`; wijzigt die, pas dan de alt aan.
+
+## Gumroad Free, bundel en profiel (22 dec, V1: ja, correcties verwerkt)
+| Bestand | Plek | Let op |
+|---|---|---|
+| `gumroad-free-klaar.html` | Click Joints Free, Description | actieregel over Pro na 26 dec weg; naam en summary blijven zoals ze zijn |
+| `gumroad-bundel-klaar.html` | Pose & Print Bundle, Description | geen korting op de bundel gezien ($27), dus geen actieregel |
+| `gumroad-profiel-klaar.html` | profiel: bio bovenin het bestand, tekstblok onder de banner | nu staat er alleen een banner, geen tekst |
+
+**Beelden** (commentaar verdwijnt bij het plakken; zet elk beeld direct boven deze regel):
+
+| Pagina | Beeld | Boven de regel | Alt |
+|---|---|---|---|
+| Free | F1 | "3D render. One ball joint, placed with the free version" | `3D render: a robot with one ball joint open at the shoulder. Text: Add a ball joint. Free.` |
+| Free | F2 | "3D render of our sample robot. 1: before." | `3D render in two steps: a robot, then the same robot with a ball joint in the shoulder. Text: Pick a spot. Place a joint.` |
+| Free | F3 | "Recorded in Blender with the free version" | `Blender recording: placing a joint with the free version of Click Joints` |
+| Free | 8 | "3D render. Free: one ball joint, placed by hand." | `3D render: a robot with one joint, marked Free, next to the same robot with nine joints, marked Pro. Text: Place joints manually. Or use your rig.` |
+| Bundel | 6 | "Step 3 with Click Joints Pro." | `Blender recording: Figure from rig adds the joints to our sample robot, then Exploded view pulls it apart` |
+| Bundel | 5 | boven de kop "Is it right for your character?" | `3D render: close-up of a knee hinge and a shoulder ball joint` |
+
+F3 en `tegel-bundel` bestonden om 14:45 NL nog niet. Zonder F3: laat het bijschrift van F3 weg. Op `tegel-bundel` staat een VRoid: alleen plaatsen als die gekeurd is.
+
+**Links met utm die nu live staan, onveranderd overgenomen**
+
+| Pagina | Link | Nieuwe plek |
+|---|---|---|
+| Free | Pro, `utm_source=gumroad-free` (met `option=`) | "Click Joints Pro", boven beeld 8 |
+| Free | Pro, `utm_source=gumroad-free-gif` (met `option=`) | "See Click Joints Pro", onder beeld 8 |
+| Bundel | Click Bind, `utm_source=gumroad-bundel-bind` | "What we tested" |
+| Bundel | Pro, `utm_source=gumroad-bundel-pro` | "What we tested" |
+
+Nieuw: `gumroad-free-docs` (gids op Free) en `gumroad-profiel` met campagne `profiel-free`, `profiel-pro` en `profiel-kit`.
+
+**Fout op de live bundel:** daar staat dat Click Bind niet op Mixamo, Meshy of Tripo getest is. De Click Bind-pagina noemt vijf geteste Mixamo-figuren, ook van Meshy en Tripo. De nieuwe tekst volgt de Click Bind-pagina.

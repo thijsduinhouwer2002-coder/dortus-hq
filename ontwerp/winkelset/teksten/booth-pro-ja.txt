@@ -26,7 +26,7 @@ VRoidのサンプルアバター（30 cm、Blender 5.3）では9か所すべて�
 
 ▼ 4ステップ
 1. 読み込んで、高さを約30 cmにします（VRoidの場合は、拡張子を .vrm から .glb に変更）。
-2. 「Figure from rig」をクリック。全身で数分かかります。
+2. 「Figure from rig」をクリック。全身で数分、細かいモデルでは10分以上かかることがあります。計算中はBlenderが止まったように見えます。
 3. 関節を曲げて確認。赤くなったら、パーツ同士がぶつかっています。
 4. パーツごとにSTLで書き出して、プリントして、組み立てます。
 Blenderを使ったことがなくても大丈夫です。日本語ガイド：https://dortus.com/ja/click-joints/vroid/?utm_source=booth-ja-pro

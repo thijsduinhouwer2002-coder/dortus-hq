@@ -48,6 +48,9 @@ def zet(pose, uit=0.0, draai=0.0):
         bpy.context.view_layer.update(); laag = min((P[k].matrix_world @ Vector(q)).z for k in VOLG for q in P[k].bound_box)
         for k in VOLG: P[k].matrix_world = Matrix.Translation((0, 0, -laag)) @ P[k].matrix_world
     for k in VOLG: P[k].hide_render = bool(pose.get("_toon")) and k not in pose["_toon"]
+    if _O.get("heel"):                    # het echte, ongesneden model op dezelfde plek; de losse delen gaan uit beeld
+        _HEEL.matrix_world = P["torso"].matrix_world @ RUST["torso"].inverted()
+        for k in VOLG: P[k].hide_render = True
     bpy.context.view_layer.update(); return r
 def log(t):
     _log_oud(t)
@@ -58,6 +61,7 @@ def log(t):
     for k in VOLG:
         if P[k].hide_render: continue
         co = _np.empty(len(P[k].data.vertices) * 3); P[k].data.vertices.foreach_get("co", co); m = _np.array(P[k].matrix_world); alle.append(co.reshape(-1, 3)[::5] @ m[:3, :3].T + m[:3, 3])
+    if _O.get("heel"): co = _np.empty(len(_HEEL.data.vertices) * 3); _HEEL.data.vertices.foreach_get("co", co); m = _np.array(_HEEL.matrix_world); alle = [co.reshape(-1, 3)[::5] @ m[:3, :3].T + m[:3, 3]]
     s = scherm(_np.concatenate(alle)); g = {}
     for d in J: g[d] = {b: [round(float(x), 4) for x in scherm(_np.array([_plek(d, b)]))[0]] for b in ("ouder", "kind")}
     _json.dump({"figuur": [round(float(x), 4) for x in (s[:, 0].min(), s[:, 1].min(), s[:, 0].max(), s[:, 1].max())], "gewrichten": g, "aantal": len(J)}, open(os.path.join(UIT, t[6:] + ".json"), "w"))
@@ -67,6 +71,11 @@ def _verf(m, h, gloed=None):
     b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*lin3(h), 1)
     if gloed is not None: b.inputs["Emission Color"].default_value = (*lin3(h), 1); b.inputs["Emission Strength"].default_value = gloed
 if _O.get("plankkleur"): _verf(GRIJS, _O["plankkleur"])
+if _O.get("heel"):   # BRON = het figuur van vóór Figure from rig, dat Pro verborgen laat staan. In rust, één egale kleur, geen naden
+    if not BRON: log("FOUT: geen ongesneden figuur in deze blend"); sys.exit(3)
+    _me = BRON.data.copy(); _me.transform(BRON.matrix_world); _me.materials.clear(); _me.materials.append(mat("heel", _O["heel"], 0.42, 0, 0, 0.05))
+    _me.polygons.foreach_set("material_index", [0] * len(_me.polygons)); _me.polygons.foreach_set("use_smooth", [True] * len(_me.polygons)); _me.set_sharp_from_angle(angle=math.radians(38)); _me.update()
+    _HEEL = bpy.data.objects.new("heel", _me); sc.collection.objects.link(_HEEL); _log_oud(f"heel figuur uit {BRON.name}: {len(_me.polygons)} vlakken")
 if _O.get("koel"):   # dichtbij kleurt de warme plankstrip de hele achtergrond bruin
     _verf(WARM, "#5B7FB8", 0.5)
     for _l in [o for o in sc.objects if o.type == "LIGHT" and o.name.startswith("plank")]: _l.data.color = (0.62, 0.77, 1); _l.data.energy *= 0.5

@@ -1,5 +1,5 @@
 # Beeldkeuring winkelreeks 1, beelden 1, 4, 5 en 7 · N4 (maakte renders en opmaak niet) · 22 dec 2026, 14:14 NL
-**Akkoord: nee.** Afwerking, rust en letter zijn op niveau. Twee dingen houden de reeks tegen: de gewrichten zijn op een telefoon bijna onzichtbaar, en beeld 1 en 7 zijn vrijwel hetzelfde beeld.
+**Akkoord: nee (eerste ronde; nakeuring onderaan).** Afwerking, rust en letter zijn op niveau. Twee dingen houden de reeks tegen: de gewrichten zijn op een telefoon bijna onzichtbaar, en beeld 1 en 7 zijn vrijwel hetzelfde beeld.
 Gekeurd: `opmaak.py --beeld 1,4,5,7`, Engels, 1920x1080, gemaakt om 14:12, naast vier beelden van de Gumroad-pagina van Cleave, op 1280 en 400 breed. Cijfers zijn eigen metingen, tenzij anders vermeld.
 **Belangrijk vóór plaatsing:** de blinde test van 14:04 zegt GESLAAGD, wij staan twee keer op plek 2 van 4. Maar **twee keer won ons huidige hoofdbeeld op Gumroad** (`blindtest/uitslag/winkelset-hoofdbeeld-2212-2026-12-22-1404.md`, één rechter, Gemini). Beide keren vroeg hij om een menselijk of anime-figuur naast de robot. Vervang het hoofdbeeld dus pas als het nieuwe ook het huidige verslaat.
 
@@ -34,3 +34,29 @@ Gekeurd: `opmaak.py --beeld 1,4,5,7`, Engels, 1920x1080, gemaakt om 14:12, naast
 ## Goed, zo houden
 Kamer, letter, gouden woord, logo linksboven en renderlabel. Kan: het renderlabel van 5 staat links onder de kop, bij de andere rechts.
 **Volgorde:** eerst 5 (zwakste, en ons enige verschil met Cleave), dan 7, dan 1, dan 4. Daarna één nakeuring op alleen deze punten.
+
+# Nakeuring op de moet-punten · N4 · 22 dec 2026, 14:43 NL
+Bekeken: `kijk1/` (5 en 7, vier formaten), `opmaak-proef/n4-1d/`, `proef-n4/4b.png` en `1c.png`, `renders/6.mp4`. Naast Cleave op 1280 en 400 breed.
+
+| Beeld | Akkoord | Cijfer | Tegen Cleave | Waarom |
+|---|---|---|---|---|
+| **5** | **ja** | 8 (was 5) | gelijk | gebogen knie leest meteen als scharnier, namen staan erbij, kogel groot. Op 400 breed duidelijk |
+| **7** | **nee, één punt** | 8 zodra het klopt (was 5) | gelijk | voor en na in één tel, tien delen te tellen. Maar "Before" is niet de echte beginstand, zie onder |
+| **1d** | nog niet | 7 | gelijk | drie figuren, veel kleur, linkerkant niet meer leeg. Sterkste kandidaat voor het hoofdbeeld |
+| **4b** proef | ja als proef | 8 | beter | been van opzij, knie haaks, elleboog heel. Labels "Elbow" en "Knee" moeten er nog op |
+| **1c** proef | reserve | 7 | gelijk | delen én pose, maar de kop valt over de sokkel van de linkerrobot |
+| **6** opname | nee, wordt opnieuw gemaakt | 6 | slechter | echt en leesbaar, maar het resultaat valt niet op |
+
+## Moet
+- **7:** de grijze robot bij "Before" heeft al naden bij ellebogen en knieën. Het zijn dus de gesneden delen, dichtgeschoven en grijs gemaakt. Dat is niet eerlijk. Render daar het ongesneden model: `bouw_eigen.py` bewaart het verborgen als `ORIGINEEL` in de blend. Eén egale kleur grijs. Zelfde camera, daarna is het akkoord zonder nieuwe ronde als de naden weg zijn.
+- **1d, vlekken:** de hond en de pop hebben donkere banden met gekartelde rand rond de gewrichten. Vermoeden: `atelier.py` geeft de passingsring van Pro de kleur van een snijvlak. Geef die ring de kleur van het deel.
+- **1d, pop rechts:** de onderarm hangt voor de heup en lijkt los te vliegen. Arm naast het lichaam, zodat beide heupkogels te zien zijn.
+- **1d, midden:** figuur G erin zoals gepland. Daarna de blinde test, met ons huidige hoofdbeeld erbij. Pas vervangen als het wint.
+- **6:** eigen kleur per deel (gepland) en `BOGEN=0`, want de groene driehoek op de arm lijkt een fout. Zet linksonder een staplabel zoals Cleave: "1 Figure from rig", "2 Exploded view". Maak de robot groter met `UI=1.25`.
+## Kan
+- **5, volgorde:** ja, omdraaien is beter, maar **draai de vakken om, niet de kop**. Kogel links, scharnier rechts. Dan klopt de leesvolgorde in elke taal en staat het duidelijkste beeld naast de tekst. Uitgeprobeerd door de twee vakken te verwisselen: de naad met de romp stoort niet. Doe hetzelfde in de GIF.
+- **1d:** het logo staat rechtsonder, bij alle andere linksboven. Alleen goed als bewuste uitzondering voor het hoofdbeeld.
+- **5:** de pil "Hinge" raakt de bovenkant van het been. Iets lager beginnen met het been lost dat op.
+## Let op
+- **Rekentijd in de opname: 600 seconden** op deze pc (`opname.json`). "Sped up" is dus nodig, en de winkeltekst mag nergens "in seconds" of "instantly" zeggen.
+- **Ik schreef het script van beeld 6.** Mijn oordeel daarover is advies. Laat de nieuwe opname door iemand anders keuren.

@@ -73,7 +73,7 @@ Email your rigged model (FBX, GLB, .blend or VRM) to thijs@dortus.com, subject "
 <!--T-->
 ## Four steps to your figure.
 **1. Import** your character and scale it to about 30 cm. VRoid? Rename .vrm to .glb first.
-**2. Click** Figure from rig. A full figure takes a few minutes.
+**2. Click** Figure from rig. A full figure takes a few minutes, a detailed one 10 minutes or more. Blender can look frozen while it works.
 **3. Bend** every joint. Red means too far.
 **4. Export** one STL per part. Print, assemble, pose.
 No Blender experience needed: the guide shows every click.

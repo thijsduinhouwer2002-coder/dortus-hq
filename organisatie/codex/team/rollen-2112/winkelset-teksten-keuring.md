@@ -106,3 +106,57 @@ Gekeurd: alleen `git diff` op `teksten/` en `landing.html`, de koppen op T, en `
 | Kortere alt-teksten VRoid (EN, JA, KO, ZH) | **ja** | Alleen de houding is eruit. Ik lees geen Japans, Koreaans of Chinees als moedertaal. |
 
 **Volgorde:** het deel met G (`vroid-pose.jpg`, bijschriften 1 tot 5) pas plaatsen als het verslag van G er is. Valt G af, dan dat deel uit de patch laten. Het deel met de robot kan los.
+
+# Keuring gratis versie, bundel en profiel (V1, 22 dec 14:55 NL)
+Naast de live Gumroad-pagina's gelegd (curl, 22 dec), naast de code van gratis 0.1.14, onze meetverslagen en de beelden F1, F2 en 8. F3 en `tegel-bundel` bestaan nog niet.
+
+| Tekst | Oordeel |
+|---|---|
+| `gumroad-free-klaar.html` | **ja** |
+| `gumroad-bundel-klaar.html` | **ja, na B1 tot en met B3** |
+| `gumroad-profiel-klaar.html` | **ja** |
+| Alt-teksten in LEESMIJ | **ja, één beter (bundel, beeld 6)** |
+
+## 1. "A full figure takes a few minutes": alleen waar voor een eenvoudige figuur. Geldt voor ALLE teksten
+| Meting (GEZIEN in de repo, Blender 5.3.0) | Tijd |
+|---|---|
+| VRoid D, alleen de knop, 11 dec (`producten/blender-gewrichten/keuring/2026-12-11-kopersreis.md`) | 170 tot 185 s |
+| VRoid D, hele kit met export en 26 pasproeven, 16 dec (`proef/2026-12-16-watertight/verslag.md`) | 236 s |
+| Dezelfde D, zelfde aantal vlakken, zelfde uitkomst, `pro-schouder/uitslag/D-voor.json` en `D-na.json` | 804 en 773 s |
+| VRoid E en F op 30 cm, hele kit (`proeven/1071-zoom`, `1163-jurk`, `1180-e`) | 577 tot 943 s |
+| VRoid E en G, hele kit, 17 dec en later (`kits-eg-opnieuw`, `pro-schouder/uitslag`) | 1.614 tot 2.437 s, dus 27 tot 41 minuten |
+| Robot, opname van beeld 6 terwijl er ook gerenderd werd | 600 s |
+
+Dezelfde figuur D liep dus van 4 naar 13 minuten. Oorzaak waarschijnlijk drukte op de computer (GOK; er is niet bij gemeten wat er verder liep). E en G zijn ook echt zwaarder: meer vlakken en meer mislukte pogingen. Een koper met een gedetailleerde avatar denkt na tien minuten dat Blender vastzit. Ik liet deze zin eerder zelf door.
+- **Moet, overal waar de zin staat:** `A full figure takes a few minutes, a detailed one 10 minutes or more. Blender can look frozen while it works.`
+- **BOOTH:** `全身で数分、細かいモデルでは10分以上かかることがあります。計算中はBlenderが止まったように見えます。` (geen moedertaalcontrole)
+- Staat in: `landing.html`, beide Gumroad Pro-teksten, bundel, itch, Superhive, BOOTH, en live in de docs.
+- "In seconds", "instantly" en Japanse varianten: nergens gevonden in `teksten/`, `landing.html` en `reeks.json`.
+
+## 2. Click Bind op Mixamo, Meshy en Tripo: V2 heeft gelijk
+- **Live fout:** op de bundel staat "we have not tested Mixamo, Meshy or Tripo models with it yet". Op 16 dec zijn vijf figuren met een Mixamo-skelet getest, waaronder een uit Meshy en een uit Tripo (`producten/bind-to-rig/LEESMIJ.md`, tabel "Mixamo, Meshy en Tripo", en `proef/breedte/v023/`).
+- **De nieuwe zin klopt:** twee goed; bij drie bleef iets kleins over (riemtasjes, een puntoor, een jasflap). Dat is de stand van 0.2.3, de versie die nu verkocht wordt.
+- "Every vertex got a weight" op drie VRoid-figuren: zelfde claim als op de live Click Bind-pagina.
+- **Grens:** getest met glTF-bestanden, niet met een echte Mixamo-FBX. "Characters with a Mixamo skeleton" zegt dat goed; maak er nooit "Mixamo downloads" van.
+
+## 3. Bundel
+- **B1, moet:** de tijdzin uit deel 1, bij stap 3.
+- **B2, moet:** de opname toont geen export. "Steps 3 and 4 with Click Joints Pro." wordt `Step 3 with Click Joints Pro.`
+- **B3, moet, licentie:** live staat "one person, your own projects", nu "your own figures". Dat is smaller, en de licentie zou gelijk blijven: `This bundle has the Personal licence: one person, your own projects.` De rest is hetzelfde: niet verkopen, anders Studio plus Click Bind.
+- **Garantie: ja.** Woordelijk gelijk: 30 dagen, hele bundel terug.
+- **Blender: ja.** 4.2 of nieuwer, voor Pro 4.5 of nieuwer. In 4.2 plaatste Pro 2 van 9 gewrichten op de VRoid (docs).
+- **Ter info:** tot en met 26 dec kosten de losse producten samen $28.29 ($13.30 plus $14.99) en de bundel $27. Het voordeel is dan $1.29. Noem dus geen besparing.
+
+## 4. Gratis versie
+- **Belooft niets van Pro: ja.** Kogel en pin, Make watertight, Load sample character, de ring, het buigbereik en STL zitten in de gratis code. Scharnieren met stop, Fit test en Figure from rig staan er alleen bij Pro.
+- **Blender 4.2 of nieuwer: ja**, zo staat het in het manifest. De raad 4.5 geldt alleen voor Pro; kan bij de Pro-alinea: `For Pro we recommend Blender 4.5 or newer.`
+- "Works offline, needs no account": ja, het manifest vraagt alleen toegang tot bestanden. "About 50 clicks" is een telling op papier (GOK) en staat al live.
+- Zonder F3 ook het bijschrift weg, zoals V2 zegt.
+
+## 5. Profiel
+Ja. 10 delen en 9 gewrichten kloppen met de kit, en "Results vary by model" staat bij Pro.
+
+## 6. Alt-teksten
+- F1, F2, 8 en bundel 5: **ja**, naast het beeld gelegd (5 in de oude versie).
+- F3: **ja, voorlopig**; na de opname nakijken wat er te zien is.
+- Bundel 6: **beter**: `Blender recording: Figure from rig adds the joints to our sample robot, then Exploded view pulls it apart`
