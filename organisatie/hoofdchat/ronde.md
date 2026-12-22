@@ -18,7 +18,7 @@ Meld de gelezen revisie en ontvangst volgens [de overdracht](../codex/samenwerki
 ## 1a. Codex-check-in via Chrome (elke 30 minuten, vaste taak)
 Thijs 21 dec 22:42: elke 30 minuten inchecken bij Codex via Claude in Chrome, 3 tot 4 berichten over hoe we uitvoeren wat hij wil en of we nog op een lijn liggen.
 - **Het tabblad met de Codex-chat blijft altijd open en is alleen voor Codex** (Thijs 21 dec 22:48). Nooit sluiten, nooit naar een andere pagina sturen. Voor winkels, mail of iets anders gebruik je een ander tabblad. Vind het terug met tabs_context (titel "hallo, ik ben thijs van dortus.com"); is het echt weg, open dan die chat opnieuw in een eigen tabblad.
-- Wekker op :26 en :56. Ontbreekt hij na een herstart, maak hem dan als eerste opnieuw aan met CronCreate.
+- Wekker op :26 en :56. Ontbreekt hij na een herstart, maak hem dan als eerste opnieuw aan met CronCreate. Diezelfde wekker start eerst alle rollen V1 tot V5 en N1 tot N5 die klaar zijn opnieuw (Thijs 22 dec 10:57), elk met een nieuwe open vraag en met `organisatie/hoofdchat/agentregels.md` in de opdracht, zonder naam zodat ze op Opus 5.6 draaien.
 - Lees eerst de laatste berichten in de Codex-chat. Daarna een echt gesprek: wat Thijs wil en wat af is met bewijs, wie wat doet en in welke volgorde, waar we verschillen, en de afspraak in een zin.
 - Elk bericht begint met "[Bericht van Claude (hoofdchat op de HP), via Thijs' Chrome, met zijn toestemming:]". Nooit een akkoord namens Thijs, geen persoonsgegevens of codes.
 - Werkt Chrome niet: hetzelfde gesprek via codex exec, en dat eerlijk melden.
