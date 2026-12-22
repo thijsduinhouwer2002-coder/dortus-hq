@@ -18,11 +18,13 @@ License: CC0, like the original avatar. Use it however you like.
 """
 
 VERVANG = [
+    # 22 dec 2026: op deze avatar stoppen de ellebogen rond 130 graden (de arm raakt zichzelf), zelfde tekst als de winkelpagina.
+    ("- Left elbow · Hinge · 0–135°", "- Left elbow · Hinge · 0 to about 130°"),
+    ("- Right elbow · Hinge · 0–135°", "- Right elbow · Hinge · 0 to about 130°"),
     ("Your poseable print kit\n=======================\n", KOP),
-    ("Some very thin loose bits of hair and clothing were left out because they are too thin to print.",
+    ("Some very thin loose bits of hair and clothing were left out because they are too thin to print. ",
      "Some very thin loose bits of hair and clothing were left out because they are too thin to print.\n"
-     "The skirt of this avatar is made of loose panels with no thickness; those panels were left out too,\n"
-     "so the skirt is shorter than on the avatar."),
+     "The skirt is part of the torso. Small pieces of its hem are missing around the hip joints.\n"),
     # 15 dec 2026 (kogelsteel 0.1.13/1.2.28): maak_kit noemt nu ook de opening (98%) en de schuif Opening.
     ("Too tight to push in? Use the opening that fits on your strip: in Click Joints Pro that is the\n"
      "Opening slider under Joint (or reply to our email and we'll make the kit again with that opening).\n"

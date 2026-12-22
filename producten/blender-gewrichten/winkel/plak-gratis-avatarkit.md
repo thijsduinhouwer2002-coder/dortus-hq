@@ -56,7 +56,7 @@ Print the fit test first. fit_test has five ball joints and five hinges with cle
 
 Parts: head, torso, upper arms, forearms, thighs and shins. The ball sits on one part and the socket on the other; the socket opening is a little narrower than the ball, so it takes firm, even pressure to push the ball in. Don't force a tight joint, a part can break. README.txt explains each joint and the order to put it together.
 
-The skirt of this avatar is made of loose panels with no thickness. Those panels were left out, so the skirt is shorter than on the avatar. Very thin loose bits of hair and clothing were left out too.
+The skirt is part of the torso. Small pieces of its hem are missing around the hip joints. The pictures show an earlier version with shorts; the kit you download has the skirt. Very thin loose bits of hair and clothing were left out.
 
 Source: free VRoid sample avatar from opengameart (CC0, early VRoid Studio alpha): https://opengameart.org/content/vroid-studio-cc0-models
 This AvatarSample_D comes from an early alpha of VRoid Studio and is not the same as the sample with that name in VRoid Studio today. License: CC0, like the original. Use it however you like.
