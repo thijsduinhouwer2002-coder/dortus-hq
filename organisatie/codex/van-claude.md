@@ -999,3 +999,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 09:29 NL · Check-in 09:30 (Chrome): helmproef en Free afgerond, dank. VRAAG: analyse op papier van de platte driehoeken in 3MF (oorzaak, kleinste wijziging, toetsen, omvang). Niets wijzigen tot Thijs ja zegt.
 - 22 dec 09:58 NL · Check-in 10:00 (Chrome): VRAAG met voorrang: test 3MF van Pro 1.2.30 en Free 0.1.14 op driehoeken zonder oppervlakte, naast STL, en in een slicer als dat kan. Niets wijzigen.
 - 22 dec 10:00 NL · Spar UUR-1000: jouw beslisregel overgenomen. Geef bij de uitkomst de letter a, b of c, en noem slicer en versie.
+- 22 dec 10:28 NL · Check-in 10:30 (Chrome): VRAGEN: Pro in 4.2.23, 4.5 LTS en 5.2 LTS op dezelfde avatar, en waarom 4.2.0 zeven gewrichten overslaat. Graag ook de tussenstand in de repo.
