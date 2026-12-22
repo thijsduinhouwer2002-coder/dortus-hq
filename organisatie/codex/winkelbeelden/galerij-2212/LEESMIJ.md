@@ -17,3 +17,9 @@ Correctie op de [vergelijking van V5](../../team/rollen-2112/galerij-2212-keurin
 - Eerste controle op mobiele breedte bracht een harde achtergrondrand en kleine tekst aan het licht. Na correctie achtergrond geleidelijk laten verlopen, aantallen op twee regels en bijschriften groter. Chromium heeft op beide uitvoermaten de tekstgrenzen en lokale bronnen gecontroleerd. Zelfde opmaak als uitgangspunt, opnieuw getoetst op kleine breedte. Nakeuring op HP open.
 
 Onafhankelijke visuele controle door Codex Winkels. Geen resterende blokkade voor de vergelijking. Bij de schouder was een witte rand van de romp zichtbaar. De camera-uitsnede verder naar rechts verplaatst. De controleur bevestigt dat de rand op beide formaten weg is.
+
+## Vergelijking R2 · vervangt uitsluitend de vergelijking bovenaan
+
+[Gumroad](vergelijk-r2-1920.jpg) · [Superhive](vergelijk-r2-2400.jpg) · V4 tekstloos [16:9](blank-vergelijk-r2-1920.jpg) en [2:1](blank-vergelijk-r2-2400.jpg). Tekstloos alleen voor opmaak. Zet het renderlabel terug.
+
+Op het borstvlak van de robot 351 × 271 stralen vanaf de voorkant, stap 0,1 mm, x van −17,5 tot 17,5 mm en z van 150 tot 177 mm. Blender BVHTree op de Free-bron vóór de bewerking en de Pro-romp in rust. 94.831 keer beide geraakt en 290 keer beide gemist. Drie afstanden verschilden meer dan 0,05 mm, maximaal 0,0791 mm. Geen bewijs voor een kruisvormige snede. In beide banen het materiaal studio_gewricht op de buitenkant. Alleen bij overeenkomst van oppervlak binnen 0,025 mm en normaalproduct boven 0,95 de oorspronkelijke kleur hersteld op 3.968 vlakken. Geen vorm gewijzigd. Zelfde camera en geometrie, kruis verdwenen. Deze proef toetst alleen deze borst, geen printbaarheid. Onderschrift aangepast naar “Results vary by model.”
