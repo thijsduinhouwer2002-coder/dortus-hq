@@ -1,0 +1,22 @@
+# Pro zonder rig | Blender-proef 22 december 2026
+
+**Begin met de keuze van de maker.** Een nieuw gewricht in één gesloten stuk maken is gelukt. Een los opzetstuk op een bestaande pop laten passen is een andere taak. Auto meet het materiaal bij de snede. Pro heeft in deze route geen maat van de bestaande tegenhelft. Vraag bij een hulpvraag eerst welke helft blijft zitten, hoe groot de kogel en opening zijn en of er een elastiek doorheen moet. Een pop van 29 cm zegt niets over die maten. Rig en constructie van het echte model zijn onbekend.
+
+## Acht stappen voor V4
+
+1. Werk op een kopie. Open in een lege scène het paneel Click Joints. Kies bij een kogel **Fit test: ball opening**. De proef met **Export STL** gaf zes bestanden, drie paren voor 96, 98 en 100% bij 0,20 mm speling. Print met de beoogde instellingen en kies wat met de hand inklikt en blijft zitten. Forceer niets. Hier is alleen de export getest. Bron `betaald/testkaart.py`.
+2. Begin voor het model in een aparte lege scène. **Export STL** neemt alle zichtbare gewrichtsdelen mee, ook zichtbare proefstukken. Kies in Object Mode één gesloten mesh. Controleer de echte maat in mm. In de proef gaf **Load sample character** na uniforme schaal naar 290 mm hoogte een breedte van 336,45 mm met de armen uit. Gebruik dus de Z-hoogte. Bronnen `voorbeeld.py`, `exporteer.py:delen`.
+3. Zet de 3D-cursor op de gewenste scheiding. Shift + rechtermuisknop plaatst hem, controleer ook van opzij. Voor exacte herhaling in de zijbalk onder View > 3D Cursor, voorbeeld op oorsprong, X 27,285 mm, Y 0, Z 64,491 mm, rotaties nul. Dit is één knie van dit model. De coördinaten zijn geen recept voor een andere pop. Bronnen `paneel.py`, `cursor_lid.py`.
+4. Kies **3D cursor** als as in plaats van de standaard **View direction**. De lokale Z-as van de cursor volgde hier het verticale been omhoog. Kies **Ball**, **Auto** aan, **Clearance (mm)** 0,20, **Opening** 0,98 als rekenvoorbeeld, **Collar gap (short neck)** aan. Vervang 0,98 door de eigen proefwaarde. Een diameter intypen schakelt Auto uit. Bronnen `eigenschappen.py`, `gewricht.py`.
+5. Kies **Place joint**. Controleer **Good fit** en twee delen A en B. Bij de knie koos Auto Ø22 mm, wand 2,00 mm. Het kogelcentrum lag volgens Pro 15 mm voorbij de cursor langs de as. Toon daarom de naad én de kogel op het scherm. Bron `gewricht.py`.
+6. Laat het gewricht geselecteerd, zet **Exploded view** uit. Onder **3 Fit and export** bewoog deel B bij **Bend** van 0 naar 10 graden. Terug naar 0 herstelde de oorspronkelijke rotatie. Dit is een voorvertoning. Bronnen `paneel.py`, `beweeg.py`.
+7. Kies een lege **Folder**, **STL** en **Export STL**. Controleer beide delen in de slicer op schaal en doorsnede. De twee voorbeeldbestanden beslaan samen 290 mm in Z. Print eerst een proefverbinding vóór de hele pop. Bron `exporteer.py`.
+8. Voor een nieuw gewricht in een los deel herhaal je stap 2 tot en met 7 op dat deel. Een massieve verticale cilinder van Ø18 × 55 mm, 64 zijden, cursor en middelpunt op de oorsprong, gaf **Good fit**, kogel Ø11 mm, wand 1,756 mm, centrum 8 mm voorbij de cursor. Bend en terugzetten werkten. De twee STL's beslaan samen 55 mm. Dit maakt beide helften opnieuw.
+
+## Stopbeelden en letterlijke meldingen
+
+- Zelfde cilinder met hol kanaal, wand 2 mm naar binnen via Solidify met gesloten rand. **“Too thin here for a ball joint. Try a thicker spot.”** Geen snede. Laat een functioneel kanaal intact en kies alleen een andere plek als daar materiaal is.
+- Massieve cilinder met cursor op X 30 mm buiten de vorm gaf dezelfde waarschuwing. Controleer daarom eerst positie en as. De operator retourneert bij rood bewust FINISHED voor de draadbol. Export zonder andere delen gaf **“There are no joint parts to export yet”**. Geen nieuwe productfout aangetoond.
+- Cilinder zonder eindvlakken gaf **“The mesh Cylinder.001 is not watertight (128 edges without exactly 2 faces). Click Make watertight first.”** Naam en aantal variëren. Controleer op een kopie of reparatie de bedoelde openingen bewaart.
+
+Blender 5.3.0 in achtergrondmodus, Pro 1.2.30. Van de [67 winkelbestanden](pro-1230-sha256.txt) kwamen er 66 overeen via SHA256, inclusief alle Python-code. Alleen blender_manifest.toml verschilde. Operators en cursorwaarden getest, geen muisbediening of fysieke print. In tien binaire STL's klopten bestandsgrootte en driehoekenaantal en had elke ongerichte rand twee aangrenzende driehoeken. Geen bewijs voor mechanische passing, sterkte of compatibiliteit met een bestaande pop.
