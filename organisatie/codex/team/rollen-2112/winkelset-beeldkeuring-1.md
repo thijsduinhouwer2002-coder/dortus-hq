@@ -86,3 +86,13 @@ Bekeken op 1280, 400, 204 en 120 breed, naast Cleave, CatPin en zes gratis add-o
 - **Alle covers:** nergens staat dat het voor Blender is. Tiny Eye, Pixel Art en CatPin zetten het erop. Een klein "Blender add-on" onder het logo volstaat; gebruik niet zomaar het logo van Blender.
 ## Vanavond
 F1 en 8 kunnen live zodra Pro staat. F2 en profiel na de opmaak-aanpassing. Tot de nieuwe tegels er zijn: 1e in 1200x1200 als tegel voor Pro (na het haar) en F1 in 1200x1200 voor Free.
+
+# Keuring 4: hoofdbeeld 1e definitief · N4 · 22 dec 2026, 15:51 NL
+**1e: ja, cijfer 8, in negen van de elf formaten.** Bekeken: `kijk6/` op 1280, 400 en 120 breed, naast Cleave en naast `kijk4/1e-en-1920x1080.jpg` (blinde test 15:20: twee keer plek 1, één rechter, Gemini).
+**Minstens zo goed als de winnaar? Ja.**
+- **Beter:** de zwarte spleet midden in de pony is weg. Er blijft een kort donker lijntje bij de staart, alleen te zien als je vier keer inzoomt. "Blender add-on" staat er nu bij, op 400 breed leesbaar.
+- **Iets minder:** ze kijkt opzij in plaats van naar je, en van haar schouderkogels zie je er één goed in plaats van twee. Dat valt op 400 breed niet op.
+- **Tegen Cleave:** gelijk. Wij tonen drie soorten figuren en één duidelijke belofte, Cleave heeft fellere kleuren. Op 120 breed zijn de figuren bij ons klein maar goed uit elkaar te houden.
+- **Eerlijk:** de vorm is niet veranderd, alleen de kijkhoek. Dat mag, omdat de Pro-tekst al zegt dat haarpunten grover worden en kleine details kunnen verdwijnen. Laat die zin staan.
+**Nee voor 1080x1920 (Engels en Japans), cijfer 6. Moet:** de robot is kleiner dan de andere twee en zijn schijf staat ruim 100 pixels hoger. Render `paneel-robot-900x2400` dichterbij, met de schijf op dezelfde hoogte als bij hond en G. Dit formaat is niet nodig voor Gumroad en houdt de Pro-pagina dus niet op.
+**Advies:** draai de blinde test nog één keer met deze versie, want het middelste figuur is anders dan in de geteste. Verliest hij daar van het huidige hoofdbeeld, neem dan de oude hoek met een hersteld kapsel.

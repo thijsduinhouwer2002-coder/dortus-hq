@@ -243,3 +243,28 @@ Gelezen: de patch, en de zichtbare tekst rond `vroid-pose.jpg` op alle tien pagi
 
 **Kan:** de alt van G op `/click-joints/vroid/` en `/click-joints/merch/` zegt nog "the VRoid sample avatar"; `a VRoid sample avatar` past beter, zoals al op `/click-joints/`.
 **Voor de tweede ronde:** `kit-d.jpg` toont D met een korte broek. De kit zelf heeft een rok; dat staat op Gumroad ("The pictures show an earlier version with shorts"). Een nieuw beeld van D in de nieuwe stijl lost ook het haar op.
+
+# Te grote beloftes op dortus.com (V1, 22 dec 16:00 NL)
+Gezocht met `git grep` in dortus-site op origin/main (`dd046d5`), alle html, op de belofte zelf en op andere woorden ervoor, ook Japans, Koreaans, Chinees, Duits, Spaans, Frans, Portugees en Indonesisch. Schermbeelden `stap3-avatar.png` en `pro-rig.jpg` bekeken.
+
+## Jouw punten
+| # | Punt | Oordeel | Betere zin of reden |
+|---|---|---|---|
+| 1a | /tt/, alinea en eerste lijstregel van /yt/ | **ja** | "tries to place up to nine joints" en "some joints may be skipped" kloppen; heupen staan er goed in. |
+| 1b | /tt/, kop van /yt/ | **ja** | `Turn your rigged character into a figure you can 3D print, with joints that move.` |
+| 1c | /tt/, meta description: "a hinge and end stop at every elbow and knee" | **moet ook weg**, V5 heeft hem nog niet | `Turn your rigged character into a figure you can 3D print, with joints that move. Click Joints Pro for Blender tries to place up to nine joints in one click; results vary by model.` |
+| 1d | /tt/ en /yt/, lijstregel "The end stop comes from your rig." | **moet**, zelfde fout als in de kop | `<strong>End stops from your rig, if it sets them.</strong> A Limit Rotation constraint sets the angle (30° to 150°). No limit? You get a preset per body part.` |
+| 2 | Openingszin op /yt/ naast 1e | **ja** | Past precies: avatar (VRoid), game hero (robot), own design (hond). Mag ook op /tt/. |
+| 3 | /ja/avatar/, schermopname | **ja** | Beeld, alt en onderschrift kloppen; dezelfde tekst staat al live op /ja/click-joints/vroid/. Het beeld toont D, het figuur van de gratis kit. |
+| | Onderschrift bij `pro-rig.jpg` op /yt/ en /tt/ | **ja** | Het scherm toont 9 gewrichten en Blender 5.3.0. |
+
+## 4. Andere live plekken
+**Letterlijk dezelfde belofte: nergens anders.** Wel twee kopieerteksten voor affiliates zonder voorbehoud. Die zijn belangrijk, want anderen plaatsen ze onder hun eigen naam.
+| Plek | Nu | Beter |
+|---|---|---|
+| `click-joints/creators/index.html` r143, "For X or Bluesky" | "cuts it into 3D print parts with joints at the elbows, knees, shoulders, hips and neck, so it can stand on your desk in the pose you choose" | `Made an avatar in VRoid? Click Joints Pro, a Blender add-on, turns it into 3D print parts with up to 9 joints, so you can pose it on your desk. Results vary by model. $19. (affiliate link)` |
+| Zelfde pagina, r164, X向け | ひじ・ひざ・肩・股関節・首に関節のある3Dプリント用パーツに分けられます | `VRoidで作ったアバター、机の上に飾ってみませんか？BlenderアドオンのClick Joints Proで、関節付きの3Dプリント用パーツに分けられます（関節は最大9か所、結果はモデルによって違います）。$19。#PR` (geen moedertaalcontrole) |
+| Zelfde pagina, onderaan: "The avatar in the images is a VRoid sample model released under CC0." | klopt nog, maar 1e toont er twee figuren bij | `The avatar in the images is a VRoid sample model released under CC0. The dog and the robot are our own.` |
+| `click-joints/gids/ai-3d-model-poseable/index.html` r106 | "It places the joints and hinges for you." | Kan: `It places the joints and hinges for you, where there is room.` Verderop staat al dat gewrichten overgeslagen kunnen worden. |
+
+**Nagekeken en goed:** merch, docs, press, de gids "articulated figure" ("where there is room"), de VRM-, VRChat-, MMD- en VTuber-gidsen (daar gaat "every elbow, knee" over botten, niet over gewrichten), de Chinese en Koreaanse avatarpagina's (voorbehoud in dezelfde regel). Duits, Spaans, Frans, Portugees en Indonesisch zeggen "gewrichten aan schouders, hals en heupen", maar noemen ook dat de uitslag per model verschilt en tonen een testfiguur met 7 van 9. `prints` r158 zegt "places the joints ... in one click" zonder voorbehoud, maar linkt naar de pagina waar het staat: kan `Results vary by model.` erachter.

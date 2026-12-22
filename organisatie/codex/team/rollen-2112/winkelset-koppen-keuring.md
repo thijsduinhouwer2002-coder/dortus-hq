@@ -95,3 +95,20 @@ Nadeel: die bezoeken tellen dan als gewoon `youtube`, niet als dit bericht.
 
 **Kan, variant A:** `Which character of yours would you put next to them?` is al goed. Laat "There's room for a fourth." staan; dat maakt antwoorden makkelijk.
 **B, als hij toch gebruikt wordt:** een vraag is genoeg: `Which character of your own would you love to see move?` De opsomming erachter mag weg.
+
+# Pagina /yt/, alt van 1e en de tegels (V1, 22 dec 15:50 NL)
+Bekeken: `bijlogo/1e-en-1920x1080.jpg` (15:43), `tegel-uit/tegel-pro` en `tegel-free` (15:42), groot en op 120 pixels, en de live pagina dortus.com/yt/.
+
+| Punt | Oordeel | Betere zin of reden |
+|---|---|---|
+| 1. Onderschrift op /yt/ | **ja, met een zin erbij** | G staat ook hier in beeld, en deze pagina zegt nergens dat ogen en kleur niet in de STL zitten: `3D render. Our own dog and robot, with a VRoid sample avatar. Colors, eyes and clothing patterns are painted on. The dog's front legs use arm bone names. Results vary by model.` |
+| 2. Alt van 1e eindigt op "Blender add-on." | **ja** | Staat zo in beeld. Neem het overal mee waar 1e met dit logo komt: winkels, deelbeeld en makersbeelden. Alt en beeld samen wisselen. |
+| 3. Alleen "3D render" op de tegels | **ja** | Op 120 pixels is ook "3D render" niet te lezen. De regel over kleur staat in de tekst van Pro en Free op Gumroad, en bij itch en Superhive. Op de tegel staat alleen de robot, dus geen geschilderd gezicht dat iets belooft. Gebruik je een tegel op een pagina zonder die regel, dan hoort hij in het onderschrift. |
+
+## De rest van /yt/, gelezen als iemand die net een Short zag
+De tekst klopt met het beeld: "up to nine joints" past bij G met 8, en "some joints may be skipped" staat boven de knop.
+- **Aanrader 1, het scherm verdwijnt.** 1e vervangt het enige beeld waarop je de add-on in Blender ziet (`pro-rig.jpg`). De bezoeker ziet dan drie mooie figuren maar niet hoe het werkt. Zet dat beeld lager, bij de lijst "Figure from rig", waar "a degree number at each joint" staat.
+- **Aanrader 2, Blender-versie ontbreekt.** Bij de prijs: `Works in Blender 4.2 or newer. We recommend 4.5 or newer: in 4.2 Pro can skip many joints.`
+- **Kan, de opening is techniek.** Iemand uit een Short wil eerst zijn eigen figuur zien. Boven "Select a character with a supported rig": `Your avatar, your game hero, your own design: in parts that move.`
+
+**Nog open:** de zwarte streep in het haar van G staat ook in het beeld van 15:43.

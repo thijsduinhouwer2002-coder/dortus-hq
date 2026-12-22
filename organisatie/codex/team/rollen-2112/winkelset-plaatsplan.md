@@ -132,19 +132,23 @@ In de tekst:
 | Wat | Waar |
 |---|---|
 | Deelbeeld `1e-en-1200x630.jpg` | 9 pagina's |
-| Hoofdbeeld van /yt/, uit dezelfde bestanden als het makerspakket | /yt/ |
+| Hoofdbeeld van de filmpjespagina's, uit dezelfde bestanden als het makerspakket | /yt/ en /tt/ |
 | Makerspakket, zes beelden van `1e` en de zip | /click-joints/creators/ |
 | `vroid-pose.jpg` wordt beeld `3` | 10 pagina's, Engels, Japans, Koreaans en Chinees |
 
 1. Schone sitemap: `C:/Users/thijs/AppData/Local/Temp/claude/s/124162530576/scratchpad/site-winkelset-g`. De oudere map `site-winkelset` heeft nog de robotversie: niet gebruiken. Weg na een herstart? `git worktree add --detach <map> origin/main`.
 2. `python winkelset-site.py klaar <sitemap> <map winkel>`. Weigert als er een beeld ontbreekt en eindigt met een controle. Uitgang 0: naar de keurder.
-3. Kijk zelf naar /yt/, /click-joints/, /avatar/, /avatar/vroid-figure/ en /click-joints/creators/ op 1366 en 390 breed.
+3. Kijk zelf naar /yt/, /tt/, /ja/avatar/, /click-joints/, /avatar/, /avatar/vroid-figure/ en /click-joints/creators/ op 1366 en 390 breed.
 4. **Tot dit live is, blijft het bureau op 12 plekken staan** via `vroid-pose.jpg`.
 5. De drie witte beelden van D blijven: rond de twintig pagina's gebruiken ze als testbewijs van D.
 
 **V1 zegt ja op de tekst** (nakeuring, `winkelset-teksten-keuring.md` onderaan), ook op de link `Free kit (the one in school uniform)`. De patch wacht alleen nog op de beelden `1e` en `3`.
 
-**Nieuw na die keuring: /yt/**, waar de Shorts heen sturen. Daar stond `pro-rig.jpg`; nu `1e`, breed op de computer en vierkant op de telefoon, met een onderschrift uit zinnen die V1 al goedkeurde. Kijk na het plaatsen ook deze pagina na op 390 breed.
+**/yt/ en /tt/**, waar kijkers van filmpjes binnenkomen: `1e` bovenaan (breed op de computer, vierkant op de telefoon), de schermopname `pro-rig.jpg` lager bij de lijst, en de Blender-versie bij de prijs. Zinnen van V1 (15:50). `/ja/avatar/` kreeg de schermopname van `/ja/click-joints/vroid/` erbij; de versie stond er al.
+
+**Nog voor V1:** op /tt/ stond "a joint at every shoulder, elbow, hip, knee and neck". Dat klopt niet, zeker niet naast G zonder nek-gewricht. Daar staan nu de alinea en de eerste lijstregel van /yt/. De kop van /tt/ ("elbows and knees stop where your rig stops") is niet gewijzigd.
+
+**Alt van `1e`** eindigt overal op "Text: Your character, made to pose. Blender add-on." Dat klopt alleen met de versie met "Blender add-on" bij het logo (`opmaak-proef/bijlogo/`, 15:43). Beeld en tekst dus samen plaatsen.
 
 **Pagina's met `figuren-2.jpg` en `kit-d.jpg`:** de tekst klopt, want beide tonen D (10 delen, 9 gewrichten). Dat `kit-d.jpg` nog een korte broek toont, staat er al bij.
 

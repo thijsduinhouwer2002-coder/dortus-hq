@@ -1,8 +1,9 @@
 """Zet de nieuwe winkelbeelden in een losse sitemap voor dortus.com (V5, 22 dec 2026, 15:35). Zet niets live, commit niet.
 Eén patch: winkelset-site-g.patch. Deelbeeld en makersbeelden zijn 1e (hond, VRoid G, robot), het grote VRoid-beeld is 3 (VRoid G).
 De losse robotpatch is vervallen (hoofdchat, 22 dec 15:22: 1e is overal het hoofdbeeld).
-python winkelset-site.py klaar <sitemap> <map met beelden>
-python winkelset-site.py controle <sitemap>                     uitgang 0 = mag naar de keurder
+python winkelset-site.py klaar <sitemap> <map met beelden> [nog een map]   zoekt elk beeld in de mappen, in die volgorde
+python winkelset-site.py controle <sitemap>                               uitgang 0 = mag naar de keurder
+python winkelset-site.py live <sitemap> [commit]                          na het pushen: is elk gewijzigd bestand op dortus.com precies dat van de commit?
 "klaar" past de patch toe, zet de beelden erin en controleert. De sitemap maak je met: git worktree add --detach <map> origin/main"""
 import io, os, re, subprocess, sys, zipfile
 from PIL import Image
@@ -51,7 +52,14 @@ def controle(site):
     regels = git(site, "grep", "-n", "vroid-pose.jpg", "--", "*.html") + git(site, "grep", "-n", "Render", "--", "click-joints/merch/index.html", "click-joints/vroid/index.html")
     leeg += "\n".join(r[:300] for r in regels.splitlines() if re.search(r"cutting mat|hands on hips|hands posed|on its hips|Sample D ·", r.split("figcaption>", 1)[0] + r.split("vroid-pose.jpg", 1)[-1]))
     if leeg: fout.append("oude tekst staat er nog:\n" + leeg[:700])
-    if "click-joints-en-16x9.jpg?v=2212" not in open(os.path.join(site, "yt/index.html"), encoding="utf8").read(): fout.append("yt/: het nieuwe hoofdbeeld ontbreekt")
+    for f in ("yt/index.html", "tt/index.html"):  # hier komen kijkers van filmpjes binnen
+        t = open(os.path.join(site, f), encoding="utf8").read()
+        for z in ("click-joints-en-16x9.jpg?v=2212", "Works in Blender 4.2 or newer. We recommend 4.5 or newer", "/click-joints/pro-rig.jpg", "Colors, eyes and clothing patterns are painted on."):
+            if t.count(z) != 1: fout.append(f"{f}: ontbreekt of dubbel: {z}")
+        if re.search("a joint at every shoulder|at every elbow and knee|The end stop comes from your rig|stop where your rig stops", t): fout.append(f"{f}: oude belofte staat er nog")
+    alts = re.findall(r'content="([^"]*Your character, made to pose[^"]*)"|alt="([^"]*Your character, made to pose[^"]*)"', "".join(open(os.path.join(site, f), encoding="utf8").read() for f in (PAG, "yt/index.html", "tt/index.html", "click-joints/index.html", "click-joints/gids/index.html", "avatar/vroid-figure/index.html")))
+    for a in alts:
+        if not "".join(a).endswith("Text: Your character, made to pose. Blender add-on."): fout.append("alt van 1e mist 'Blender add-on.': " + "".join(a)[:90])
     for f in ("avatar/index.html", "avatar/vroid-figure/index.html"):
         t = open(os.path.join(site, f), encoding="utf8").read()
         for z in ("This is the figure in the free kit", "Free kit (the one in school uniform)", "Not the free kit figure: another VRoid sample, 8 joints"):
@@ -62,15 +70,27 @@ def controle(site):
     print("\n".join("FOUT " + f for f in fout) or "GOED: klaar voor de keurder"); return 1 if fout else 0
 
 
+def live(site, commit):
+    """Vergelijkt met curl elk bestand uit de commit met dortus.com, byte voor byte. GitHub Pages heeft na een push meestal een paar minuten nodig."""
+    namen = [n for n in git(site, "diff", "--name-only", f"{commit}~1", commit).split("\n") if n]; fout = []
+    for n in namen:
+        wil = subprocess.run(["git", "-C", site, "show", f"{commit}:{n}"], capture_output=True).stdout
+        u = "https://dortus.com/" + re.sub(r"(^|/)index\.html$", r"\1", n) + "?controle=" + str(os.getpid())
+        if subprocess.run(["curl", "-sSL", "-m", "60", u], capture_output=True).stdout == wil: print("ok  ", n)
+        else: fout.append(n); print("FOUT", n, "is live nog niet gelijk")
+    print(f"GOED: {len(namen)} bestanden live gelijk aan {commit}" if namen and not fout else f"NOG NIET: {len(fout)} van {len(namen)} anders"); return 0 if namen and not fout else 1
+
+
 def main():
     a = sys.argv[1:]
-    if len(a) != {"klaar": 3, "controle": 2}.get(a[0] if a else ""): sys.exit(__doc__)
+    if not a or len(a) not in {"klaar": (3, 4), "controle": (2,), "live": (2, 3)}.get(a[0], ()): sys.exit(__doc__)
     site = a[1]
+    if a[0] == "live": sys.exit(live(site, a[2] if len(a) > 2 else "HEAD"))
     if a[0] == "klaar":
         beelden = {}
         for d, (f, w, h) in A.items():
-            p = os.path.join(a[2], f)
-            if not os.path.exists(p): sys.exit("FOUT: niets gewijzigd, beeld ontbreekt: " + f)
+            p = next((q for q in (os.path.join(m, f) for m in a[2:]) if os.path.exists(q)), None)
+            if not p: sys.exit("FOUT: niets gewijzigd, beeld ontbreekt: " + f)
             beelden[d] = Image.open(p).convert("RGB")
             if beelden[d].size != (w, h): sys.exit(f"FOUT: niets gewijzigd, {f} is {beelden[d].size}, moet {(w, h)}")
         if "og-droom-1200.jpg?v=2212" not in git(site, "diff", "HEAD"):  # anders staat de tekst er al in
