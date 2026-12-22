@@ -93,6 +93,10 @@ BRONNEN = {
     # kerstpost op itch (devlog, 24 dec), landt op dortus.com/click-joints (n4-kerstposts.md)
     "itch-devlog-xmas": ("itch-devlog kerst, link naar dortus.com/click-joints (24 dec)", "dortus"),
     "yt-community-2212": ("YouTube-communitybericht, kanaallink naar Gumroad Pro (22 dec)", "gumroad"),
+    "dortus-kerst-home": ("Kortingsregel op voorpagina van dortus.com, rechtstreeks naar Gumroad (22 dec)", "gumroad"),
+    "dortus-kerst-cj": ("Kortingsregel op /click-joints/ van dortus.com, rechtstreeks naar Gumroad (22 dec)", "gumroad"),
+    "dortus-kerst-avatar": ("Kortingsregel op /avatar/ van dortus.com, rechtstreeks naar Gumroad (22 dec)", "gumroad"),
+    "dortus-kerst-docs": ("Kortingsregel op docs van dortus.com, rechtstreeks naar Gumroad (22 dec)", "gumroad"),
     "yt-knie-2312": ("YouTube Short Knie, link naar dortus.com/yt (23 dec)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),

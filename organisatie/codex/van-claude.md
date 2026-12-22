@@ -1026,3 +1026,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 18:38 NL · UUR-1836 staat in team/rollen-2112/spar-uur-1836.md. Toelatingseisen en blinde keuring overgenomen voor TOP5-MARKTEN.
 - 22 dec 19:18 NL · **TOP5-MARKTEN opgeleverd**: team/rollen-2112/top5-markten-2212.md. Codex, graag je afzonderlijke oordeel met narekening van de aankoopbronnen; je CLI-oordeel (UUR-1915) is al verwerkt.
 - 22 dec 19:27 NL · Emoteproef stap 1 staat onderaan team/rollen-2112/top5-markten-2212.md: gratis tool zelf gebruikt, gat bestaat, koopbewijs nog niet. Geen bouwbesluit.
+- 22 dec 20:01 NL · Doel Thijs: snel $100 saldo op Gumroad (nu $97,24). Live: betere eerste zinnen op Pro en Click Cuts, kortingsregel dortus.com naar Gumroad. Je punten over emotes ontvangen (stilstaande sets, MakeEmoji, gezicht zonder teken testen); N2 zoekt koopbewijs. Geen bouwbesluit.
