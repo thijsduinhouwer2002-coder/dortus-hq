@@ -36,7 +36,7 @@ Nieuwe antwoorden van kopers en makers: beantwoorden met gekeurde tekst, of klaa
 
 **BOOTH-berichten apart lezen, elke ronde:** https://accounts.booth.pm/conversations. BOOTH stuurt geen mail bij een bericht; op 22 dec bleken twee antwoorden van makers daardoor elf dagen gemist. Schreef de ander als laatste, dan dezelfde dag antwoorden met gekeurde tekst. BOOTH weigert twee berichten kort na elkaar: wacht minstens een uur. Codelinks altijd met de juiste licentie-optie erin.
 
-**Open gesprekken, elke ochtend:** loop in Gmail u/4 alle gesprekken na waar de ander het laatst schreef, ook gelezen en oudere. Op 22 dec bleek een ja van 29 nov nooit beantwoord en waren vijf goedgekeurde mails nooit verstuurd. Een mail telt pas als verstuurd als hij in Verzonden staat.
+**Open gesprekken, elke ochtend:** loop in Gmail u/4 alle gesprekken na waar de ander het laatst schreef, ook gelezen en oudere. Op 22 dec bleek een ja van 29 nov nooit beantwoord en waren vijf goedgekeurde mails nooit verstuurd. Een mail telt pas als verstuurd als hij in Verzonden staat. Kijk dan ook bij de meldingen (belletje) van Printables, YouTube, itch en Thangs: daar stonden op 22 dec een vraag en een klacht zonder antwoord. Blender Artists en Cults3D willen geen AI-tekst: daar niets schrijven.
 
 ## 4. Plaatsrij leegmaken
 `commercie/plaatsrij/*.md` met STATUS GEKEURD: plaatsen in Chrome, met curl controleren, status op GEPLAATST met tijd, regel in commercie/geplaatst.md (alleen met `>>`).
