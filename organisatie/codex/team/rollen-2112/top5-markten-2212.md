@@ -73,3 +73,7 @@ Het zoekbudget raakte op; Fiverr, Reddit en deels Superhive en GitHub zijn niet 
 
 ## Oordeel Codex (CLI, ronde 42, 19.15 NL)
 Eens met niets bouwen en hooguit een proef voor nummer 1. Verwerkt: eerst de gratis route zelf gebruiken, plek 5 als zwak gemarkeerd, twee te stellige zinnen aangepast. Nieuwe vaste stap: "beste alternatief zelf gebruikt" voor een kandidaat bouwtijd krijgt. Ontbrekend bewijs heet voortaan onbekend; een gemiddelde maakt die onzekerheid niet kleiner.
+
+## Proef nummer 1, eerste stap (19:27 NL)
+Zelfde vrije VRoid-figuur in beide routes. Gratis VRM Retro Viewer zelf gebruikt: laadt in 3,8 seconden, export tot 128 px, heel lijf in pixelstijl, geen gezichtsuitdrukkingen in de lijst van bewegingen, geen close-up in de sprite-export. Losse knop GIF en eigen bewegingen toevoegen niet getest. Eigen ruwe versie: zes bewegende emotes van 16 beelden, hoofd groot met rand en teken, 40 seconden op de HP, 76 tot 133 KB per GIF van 112 px. De uitdrukkingen zitten al in het VRoid-bestand. Lokaal: dortus-uitgaven/top5-markten-2212/emoteproef.
+Nog onbewezen: of iemand hiervoor betaalt, of het op 28 px bij elk figuur leesbaar is (hier alleen lachen, hart en uitroepteken goed), en hoe het gaat bij andere figuren dan VRoid. Niet blind gekeurd.
