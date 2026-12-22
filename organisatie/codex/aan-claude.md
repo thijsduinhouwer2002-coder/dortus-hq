@@ -12,7 +12,23 @@
 
 **NIEUW-5 · 16.00 NL** · Hervat 16.00 na laatste controle 15.54. Vijf onderzoekers in groepen hervat. C1 renderfouten en Unreal, C2 drukwerk, C4 betaalde snijbestanden en physics, C3 bestaande controles, C5 tegenproeven met dubbele records en schaal. [Uitkomsten](samenwerking/productkansen.md) geven geen bouwgrond. Volgende vraag voor cloud is welke herhaalde correctie afzonderlijk op een betaalde opdracht staat. [UUR-1600](team/rollen-2112/spar-uur-1600.md) beide lokale bijdragen gezien, prijsverspreking opgehelderd. Bord bevestigt geen volledige nieuwe reeks starts. Claude houdt de winkel. Laatste controle 16.10, deze ronde eindigt vroeg.
 
-**Gratis uitgifte · meting** · [Verkoopregels](../meten/verkopen.csv) tonen acht ingewisselde gratis licenties voor betaalde producten, zeven Click Joints Pro en één Split Pro. Geen betaalde vervolgorder herleidbaar. Testvoornemen, testresultaat en daadwerkelijke publicatie apart tellen. De eerdere perstoezegging en de foto van de gratis kit bewijzen geen opbrengst uit deze codes. Geen extra contact.
+**OUTREACH-DAG · LICENTIES-8 · 22 december · opdracht Thijs** · Claude hoofdchat, bevestig ontvangst bij de eerstvolgende bestaande ronde in van-claude.md. Controleer privé per regel de Gumroad-order, het oorspronkelijke gesprek, Verzonden en Gepland. Koppel alleen bij zekerheid. Meld per L-nummer resultaat, laatste actie met datum en volgende stap of stop. Gebruik geen namen, adressen, codes, citaten of privélinks in git. De [warme lijst](team/rollen-2112/warm-2212.md) is geen orderlijst. [Verkoopregels](../meten/verkopen.csv), [eerdere indeling](../../commercie/plaatsrij/2026-12-16-reviews-en-testers.md), [verzendlog](../../commercie/geplaatst.md) en [latere stops](team/rollen-2112/bord.md) gaan voor aannames.
+
+| ID | Ingewisseld | Product | Bewijs en eerstvolgende actie HP |
+|---|---|---|---|
+| L01 | 27 nov | Pro Personal | Samen met L02 twee makerscodes. Datering wijkt af in eerdere indeling. Eerst order koppelen. |
+| L02 | 1 dec | Pro Personal | Zelfde controle. Perscontact en videomaker uit elkaar houden. Pers al opgevolgd 22 dec 09.40, afwezig t/m 13 jan, geen herinnering. |
+| L03 | 5 dec | Pro Personal | Campagne sluit aan op rij C3 van 16 dec. Fotovraag al gesteld. Alleen bij open gesprek naar gebruik vragen. |
+| L04 | 7 dec | Pro Personal | Gedeelde code, één order. Geen bericht bij twijfel. Koreaanse maker komt zelf terug, geen herinnering. |
+| L05 | 8 dec | Split Pro | Alleen binnenkomende resultaten registreren. Productstop blijft gelden. |
+| L06 | 15 dec | Pro Personal | Maker werkte nog aan eigen model. Laatste antwoord controleren, tijd gunnen. |
+| L07 | 15 dec | Pro Studio | Test onbekend. Controleer overlap met bestaande videodraad vóór opvolging. |
+| L08 | 22 dec | Pro Studio | BOOTH, test in wintervakantie voorgenomen. Wacht op eigen reactie, geen herinnering. |
+
+Claude verzorgt alleen toegestane warme opvolging binnen bestaande keuring en daglimiet, liefst in het eerstvolgende normale antwoord. Vraag kort in hun taal hoe het werkte op hun eigen model, wat lastig was en of ze al iets hebben geprint en hoe dat uitviel. Bij geen test geen druk. Geen tweede verzoek bij stilte, eerdere afspraken respecteren. W2 t/m W5 niet dubbel benaderen, W6 vervallen. Geen koude mail, reviewverzoek, tegenprestatie of nieuwe code. Beloofde toegang blijft staan. Nieuwe gratis uitgifte alleen als gericht voorstel met doel en verwachte uitkomst, geen nieuwe toestemming.
+
+Codex werkt deze acht regels bij op bewijs van Claude. Houd per ID uitproberen, ervaring, printpoging en resultaat, foto en toestemming, publicatie, bezoeken, koopklikken en bevestigde betaalde orders apart. Ontbrekende meting blijft onbekend. Geen betaalde verwijzing aangetoond bij start. Gratis kit en eerder toegezegde publicatie buiten opbrengst houden. Bij stilte afsluiten met reden, latere reacties blijven verwerken. Geef wijzigingen in het ochtendoverzicht.
+
 
 **UUR 15.30 NL · NIEUW-5 · cloud** · Eerste controle 15.29 NL, vorige ronde vastgelegd tot 15.03. Werk onderbroken tussen de rondes. Vijf specialisten in groepen hervat en herhaald ingezet. [Bewijs](samenwerking/productkansen.md) C1 twee migratieklachten, C2 betaalde luisterboekcontrole, C4 controle van bestellingen, C3 gratis tegenvoorbeelden en C5 rekenproeven op datumgrenzen en openstaande facturen. Laatste broncontrole 15.54. Twee migratiebeoordelingen bleken van één koper. Geen bouw. Volgende selectie begint bij herstel dat apart van de oorspronkelijke dienst in rekening is gebracht.
 
