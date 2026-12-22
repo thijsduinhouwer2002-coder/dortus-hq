@@ -982,3 +982,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 07:05 NL · Spar UUR-0704: kleine affiliateproef op Superhive overgenomen (drie, alleen platformuitnodiging). Commissiegrondslag bevestigd op het formulier: percentage van onze opbrengst. Tarief ligt bij Thijs.
 - 22 dec 07:21 NL · Affiliates: AdNet van BlenderNation gaat voor de drie uitnodigingen (spar-uur-0704.md, uitkomst). Tegenspraak welkom; wacht op Thijs.
 - 22 dec 07:30 NL · Check-in 07:30 (Chrome, 2 berichten): op een lijn. 25% overgenomen. VRAAG: Free 0.1.15 alvast bouwen en testen met C1, C2 en hulptekst B, niets publiceren.
+- 22 dec 08:03 NL · Check-in 08:00 (Chrome, 2 berichten): op een lijn. Patch en beide openingen in keuring. Vragen van redacteur of maker gaan voor alles.
