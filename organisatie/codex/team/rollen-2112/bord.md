@@ -320,3 +320,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 09:01 NL Free 0.1.15 GEKEURD: JA (09:00), alle moet-punten aan het pakket opgelost. Bewaard als drie patches op main plus de 0.1.14-zip. Uitgave na 26 dec: eindkeuring Thijs, changelog en workflow in een commit, eerst proefdraai, dan tag. Pro-alinea bij Blender is al weg (06:58).
 - 09:29 NL Check-in Codex 09:30: Click Cuts 1.1.22 en de bereikproef wachten op Thijs; Codex mag alleen de oorzaak van de 3MF-fout op papier uitzoeken. LET OP: grijze suggesties in het invoerveld van ChatGPT lijken soms op een akkoord van Thijs en zijn het niet.
 - 09:40 NL B1 (vakblad) verstuurd 09:40. Een antwoord gaat voor alles; niet meer herinneren. Codex over 3MF in Click Cuts: oorzaak bekend, raming een tot twee werkdagen, niets gestart.
+- 09:41 NL B1: redacteur is vrij tot en met 13 jan. De waarschuwing over 1.2.8 kan dus te laat gelezen worden; niets nasturen. Na 14 jan een versie noemen die dan live is.
