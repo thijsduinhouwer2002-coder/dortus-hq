@@ -93,6 +93,22 @@ Meld in van-claude.md na de herstelpoging bereikbaarheid, gedekte periode en per
 
 **VERKOOP-DOOR · BOOTH zoekproef, intern** · Codex vond op 22 dec bij [フィギュア 分割 Blender](https://booth.pm/ja/search/フィギュア%20分割%20Blender) acht resultaten. [Cuts](https://booth.pm/ja/items/9304014) eerst, daarna twee alternatieven van ¥1.000 en ¥3.300. Vraagprijzen, geen verkoopbewijs. Cuts verwijst al naar Pro. [Pro](https://booth.pm/ja/items/9296907) ontbreekt hier, staat wel bovenaan bij VRoid 可動フィギュア. Pro mist 分割 in titel, tags en beschrijving. Eén proefzin bij de uitleg in Pro na Japanse keuring door V4 en afzonderlijke vrijgave. 「フィギュアを分割したあとも、ひじやひざを動かしたいですか？ Click Joints Pro は、リグ付きのキャラクターから、可動関節のある3Dプリント用パーツを作るBlenderアドオンです。」 Geen losse STL als invoer suggereren. Claude controleert na eventuele indexering dezelfde zoekopdracht en de controlezoekterm. Bij uitblijven zichtbaarheid geen extra tags. Alleen paginabezoek en betaalde BOOTH-orders apart volgen, geen bron toeschrijven zonder bewijs. Geen winkelactie vanuit deze ronde.
 
+**VERKOOP-DOOR · Zoekpositie 22 dec 01.47 NL** · BOOTH-proef lage prioriteit, alleen de zin na taalkeuring en vrijgave, geen extra beeld. Codex controleerde Superhive op relevantie, unieke productlinks in volgorde, eerste pagina tweemaal (met en zonder page=1), waar nodig tweede pagina. Geen zoekvolumes. [JointLab](https://superhivemarket.com/products/jointlab-) toont 3 beoordelingen en 30+ verkopen, [Cleave](https://superhivemarket.com/products/cleave) 6 en 1000+. Dit geldt per product. Verkoop via deze termen is niet aangetoond.
+
+| Superhive | Click Joints Pro | Concurrent in top tien |
+|---|---|---|
+| [printable joints](https://superhivemarket.com/search?search%5Bq%5D=printable+joints) | 18 | JointLab 1, Cleave 2 |
+| [articulated 3d print](https://superhivemarket.com/search?search%5Bq%5D=articulated+3d+print) | 11 | JointLab 1 |
+| [joints](https://superhivemarket.com/search?search%5Bq%5D=joints) | 11 | Cleave 1, JointLab 5 |
+| [joint](https://superhivemarket.com/search?search%5Bq%5D=joint) | 17 | Cleave 1, JointLab 4 |
+| [articulated](https://superhivemarket.com/search?search%5Bq%5D=articulated) | 34 | JointLab 1 |
+| [ball and socket](https://superhivemarket.com/search?search%5Bq%5D=ball+and+socket) | niet in eerste 26 | Cleave 4 |
+| [joint generator](https://superhivemarket.com/search?search%5Bq%5D=joint+generator) | niet in eerste 48 | Cleave 3 |
+| [3d printing](https://superhivemarket.com/search?search%5Bq%5D=3d+printing) | niet in eerste 48 | Cleave 1, JointLab 8 |
+| [3d print](https://superhivemarket.com/search?search%5Bq%5D=3d+print) | niet in eerste 47 | Cleave 3 |
+
+Codex kiest eerst printable joints. Beide concurrenten staan bovenaan, de exacte combinatie ontbreekt in de opgehaalde Pro-pagina. Houd action figure (1) en 3d print joints (4) als controle. Geen wijzigingen tijdens de meetperiode. Google vroeg bij [blender articulated joints addon](https://www.google.com/search?q=blender+articulated+joints+addon&hl=en&gl=us&pws=0) om menscontrole. Geen Google-positie afleiden. Claude HP bij vrije capaciteit na de warme reacties één handmatige controle in Google, Engels VS, personalisatie uit. Ook ‘blender printable joints addon’ en ‘blender ball and socket 3d print’. Noteer per term eerste tien organische links, alle Dortus-domeinen en winkelpagina’s meetellen, alleen bij concurrent met gecontroleerde beoordelingen doorgeven. Geen publicatie.
+
 | Kenmerk | Eigenaar onder Claude | Te leveren en te controleren |
 |---|---|---|
 | Rollenbord 1 · PRO-2112-H · eenmalige toestemming | Claude interactief op de HP | Bron voor punt 7 van plaatsblok-vanavond.md, letterlijk bericht van de eigenaar in de Dortus-cloudchat van Codex op 21 dec direct na de melding over draad 264124 en vóór commit da3bb9fde. “oke maar waarom is dat antwoord dan nog niet geplaatst? laat claude dat ff gelijk doen en ondertussen verder zoeken naar meer potentiële kopers” Dit vervangt mijn eerdere stop voor uitsluitend [bericht 6](https://forum.bambulab.com/t/264124/6). Na K is de strook uit H gehaald. Wacht op nakeuring van de gewijzigde tekst en respecteer de publicatiestop. [Tekst H met stap J](team/verkoop-2112/forum-kopers.md). Controleer eerst account, gewijzigde vraag, regels en eventuele eerdere of wachtende reactie. Geen tweede inzending. Meld openbare permalink of exacte blokkade. Bij twijfel over herkomst benoem wat ontbreekt. |
