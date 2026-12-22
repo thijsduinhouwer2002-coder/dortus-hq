@@ -1,10 +1,10 @@
 # Scorebord Dortus
 
-Gemeten op 2026-12-22 om 00:24 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
+Gemeten op 2026-12-22 om 05:23 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
 
 | Product | Platform | Maat | Vandaag | Gisteren | 7 dagen terug | Erbij in 7 dagen | Stand | Bron |
 |---|---|---|---|---|---|---|---|---|
-| Click Joints | Blender | downloads | 1271 | 1253 | 1040 | +231 | versie 0.1.14 | GEZIEN, extensions.blender.org (API en productpagina) |
+| Click Joints | Blender | downloads | 1276 | 1253 | 1040 | +236 | versie 0.1.14 | GEZIEN, extensions.blender.org (API en productpagina) |
 | Click Joints | Blender | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, extensions.blender.org (API en productpagina) |
 | Click Joints Pro | Superhive | verkoopklasse | geen verkoopblok (onder 10 of nog niet zichtbaar) | geen verkoopblok (onder 10 of nog niet zichtbaar) | geen verkoopblok (onder 10 of nog niet zichtbaar) |  | Superhive toont alleen klassen | GEZIEN, superhivemarket.com productpagina |
 | Click Joints Pro | Superhive | beoordelingen | 0 | 0 | 0 | 0 |  | GEZIEN, superhivemarket.com productpagina |
@@ -33,27 +33,12 @@ Gemeten op 2026-12-22 om 00:24 UTC met `organisatie/controle/scorebord.py`, open
 | Click Cuts: split 3D models for your printer bed | Gumroad | omzet USD | 30.40 | 30.40 | geen meting |  | bruto, vóór kosten van Gumroad | GEZIEN, Gumroad API v2 /products (leessleutel) |
 | Click Joints Free: ball joints for 3D printed figures | Gumroad | verkopen | 0 | 0 | geen meting |  | gepubliceerd, €0+ | GEZIEN, Gumroad API v2 /products (leessleutel) |
 | Click Joints Free: ball joints for 3D printed figures | Gumroad | omzet USD | 0.00 | 0.00 | geen meting |  | bruto, vóór kosten van Gumroad | GEZIEN, Gumroad API v2 /products (leessleutel) |
-| Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | Gumroad | verkopen | 11 | geen meting | geen meting |  | gepubliceerd, $19 | GEZIEN, Gumroad API v2 /products (leessleutel) |
+| Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | Gumroad | verkopen | 12 | geen meting | geen meting |  | gepubliceerd, $19 | GEZIEN, Gumroad API v2 /products (leessleutel) |
 | Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | Gumroad | omzet USD | 105.75 | geen meting | geen meting |  | bruto, vóór kosten van Gumroad | GEZIEN, Gumroad API v2 /products (leessleutel) |
 | Kit (alle) | Kit | abonnees | ? | 0 (2026-12-15) | 0 |  | sleutel geweigerd | GEZIEN, Kit API (leessleutel), alleen aantallen |
 | Hats of the Fallen | Discord | leden | 2 | 2 | 2 | 0 | server Hats of the Fallen | GEZIEN, discord.com invite-API (with_counts) |
 | Hats of the Fallen | Discord | online | 0 | 0 | 0 | 0 | op het moment van meten | GEZIEN, discord.com invite-API (with_counts) |
-| YouTube @Dortusapps | YouTube | weergaven WZE5xJTL2RQ | 861 | geen meting | geen meting |  | 2026-12-18 Her Skeleton Decided Where to Cut This 30 cm Figure, in Blen | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven ArlZE3pevDU | 739 | 560 (2026-12-18) | geen meting |  | 2026-12-17 A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPr | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven WINlH0sFyXo | 737 | 645 (2026-12-18) | geen meting |  | 2026-12-16 Blender tip: Give your 3D printed ball joint room to turn #s | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven Yte--ysR1ZI | 25 | 9 (2026-12-18) | 1 | +24 | 2026-12-14 Click Joints Pro: your VRoid avatar to a printable figure in | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven DsQa64zp9eA | 1033 | 1028 (2026-12-18) | 1013 | +20 | 2026-12-09 Want to 3D print a poseable mannequin? #blender #3dprinting | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven ZdIBfrARKwc | 194 | 190 (2026-12-18) | 171 | +23 | 2026-12-08 Want the ankles of your 3D print to bend too? #blender #3dpr | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven dgbRa4GcXOI | 338 | 338 (2026-12-18) | 334 | +4 | 2026-12-08 Model too big for your printer? Split it free in your browse | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven B6g55IkTI4w | 599 | 599 (2026-12-18) | 593 | +6 | 2026-12-08 Your VRChat avatar as a figure, but no Blender? #shorts | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven Do7xPkEoAmw | 332 | 332 (2026-12-18) | 332 | 0 | 2026-12-08 Too big for your printer? Part 3: a 45 cm rocket on a 22 cm | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven Y9V3-Zc7zdo | 815 | 813 (2026-12-18) | 812 | +3 | 2026-12-08 Too big for your printer? Part 2: a 40 cm vase on an 18 cm b | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven B3ao5Jotv_Y | 230 | 230 (2026-12-18) | 226 | +4 | 2026-12-07 Can your rig become a poseable 3D print? Blender rig to 10 p | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven x2EPCddHnPc | 100 | 100 (2026-12-18) | 99 | +1 | 2026-12-06 Where will a 3D printed knee stop? Blender rig to printable | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven 6ChkG9X9vjE | 1119 | 1119 (2026-12-18) | 1119 | 0 | 2026-12-06 Will this elbow bend far enough? Check it before you print # | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven V4acsu2wQq8 | 1226 | 1224 (2026-12-18) | 1221 | +5 | 2026-12-06 Too big for your bed? Split it to fit / Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven igoHA3L2bf8 | 108 | 107 (2026-12-18) | 107 | +1 | 2026-12-05 Will your 3D print bend like your rig? Blender rig limits to | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven (RSS) | 8456 | 8188 (2026-12-18) | 8725 | -269 | 15 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven (RSS) | ? | 8188 (2026-12-18) | 8725 |  | RSS niet leesbaar (503) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | TikTok @screencuts.co | TikTok | weergaven 7710270617886444833 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7711044046633913632 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7715497647259307303 | 563 | 563 | 563 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
@@ -88,6 +73,7 @@ Per verkoop, zonder persoonsgegevens, uit Gumroad API v2 /sales (GEZIEN, leessle
 | 2026-12-15 | Click Joints Pro Blender add-on your VRoid character as a po | 0.00 usd | direct |  | CJE… (gratis, niet voluit) | code CJE… (gratis, niet voluit) |
 | 2026-12-16 | Click Cuts split 3D models for your printer bed | 19.00 usd | dortus.com |  |  | dortus.com |
 | 2026-12-16 | Click Joints Pro Blender add-on your VRoid character as a po | 19.00 usd | duinhouwer8.gumroad.com |  |  | duinhouwer8.gumroad.com |
+| 2026-12-22 | Click Joints Pro Blender add-on your VRoid character as a po | 0.00 usd | manage.booth.pm | o2212-b2/outreach/booth-antwoord | rpt… (gratis, niet voluit) | code rpt… (gratis, niet voluit) |
 
 ## Kortingscodes Gumroad
 
@@ -106,8 +92,11 @@ Per product uit Gumroad API v2 /products/:id/offer_codes (GEZIEN, leessleutel, a
 | Split Pro: online STL splitter with magnet holes | SP… (100%, niet voluit) | 100% | 0 | 1 | nee |
 | Split Pro: online STL splitter with magnet holes | SP… (100%, niet voluit) | 100% | 0 | 1 | nee |
 | Split Pro: online STL splitter with magnet holes | SP… (100%, niet voluit) | 100% | 0 | 1 | nee |
+| Click Cuts: split 3D models for your printer bed | f9… (100%, niet voluit) | 100% | 0 | 1 | nee |
 | Click Cuts: split 3D models for your printer bed | CUTS12 | $7.00 | 0 | geen | nee |
 | Click Cuts: split 3D models for your printer bed | 5e… (100%, niet voluit) | 100% | 0 | 40 | nee |
+| Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | rp… (100%, niet voluit) | 100% | 1 | 1 | nee |
+| Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | 80… (100%, niet voluit) | 100% | 0 | 1 | nee |
 | Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | XMAS30 | 30% | 0 | geen | nee |
 | Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | CJ… (100%, niet voluit) | 100% | 0 | 1 | nee |
 | Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | CJ… (100%, niet voluit) | 100% | 0 | 1 | nee |
@@ -116,8 +105,6 @@ Per product uit Gumroad API v2 /products/:id/offer_codes (GEZIEN, leessleutel, a
 | Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | CJ… (100%, niet voluit) | 100% | 1 | 1 | nee |
 | Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | CJ… (100%, niet voluit) | 100% | 0 | 1 | nee |
 | Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | CJ… (100%, niet voluit) | 100% | 1 | 1 | nee |
-| Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | CJ… (100%, niet voluit) | 100% | 0 | 1 | nee |
-| Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print | CJ… (100%, niet voluit) | 100% | 0 | 1 | nee |
 
 ## Bezoekers dortus.com (Amami, per dag, Amsterdamse tijd)
 
@@ -125,7 +112,7 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 
 | Dag | Bezoekers | Bezoeken | Weergaven | voorpagina | free-kit | docs | Click Joints | Avatar | Click Cuts | Knipper | Ebb | Rollwright | Bison & Flex | TikTok-adres | YouTube-adres | overig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-22 tot 01:20 (nog niet om, niet in de csv) | 2 | 2 | 6 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-22 tot 06:19 (nog niet om, niet in de csv) | 16 | 16 | 23 | 4 | 0 | 0 | 3 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
 | 2026-12-21 | 44 | 45 | 54 | 2 | 1 | 2 | 7 | 2 | 1 | 3 | 0 | 0 | 1 | 0 | 0 | 33 |
 | 2026-12-20 | 21 | 22 | 22 | 5 | 1 | 0 | 3 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
 | 2026-12-19 | 34 | 35 | 38 | 3 | 1 | 4 | 6 | 7 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | 12 |
@@ -147,7 +134,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 | Dag | Bezoeken per verwijzer |
 |---|---|
-| 2026-12-22 tot 01:20 (nog niet om) | geen 0 |
+| 2026-12-22 tot 06:19 (nog niet om) | bing.com 1 |
 | 2026-12-21 | youtube.com 1 |
 | 2026-12-20 | thijs-dortus.itch.io 1 |
 | 2026-12-19 | youtube.com 3, digitalproduction.com 1, duckduckgo.com 1, qpqint.atlassian.net 1 |
@@ -167,12 +154,12 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 Kliks tellen pas sinds de knoppen een data-umami-event hebben (dortus PR #132). Geen kliks naar Gumroad bij wel bezoek: het lek zit op de site. Wel kliks, geen verkoop: op Gumroad.
 
-| Wat | gisteren | vandaag tot 01:21 |
+| Wat | gisteren | vandaag tot 06:19 |
 |---|---|---|
-| Land | SG 22, HK 13, CN 3, US 2, NL 1, KR 1, UA 1, DE 1 | KR 1, NL 1 |
-| Apparaat | laptop 43, mobile 1 | laptop 2 |
-| Browser | chrome 43, ios 1 | chrome 2 |
-| Kliks op knoppen | split-bestand-geladen 2, naar-docs 1, naar-tools-split 1, pro-kaart-getoond 1, split-3mf 1, split-klaar 1, mail-vak-getoond 1, split-zip 1 | naar-click-joints 1 |
+| Land | SG 22, HK 13, CN 3, US 2, NL 1, KR 1, UA 1, DE 1 | US 12, JP 2, KR 1, NL 1 |
+| Apparaat | laptop 43, mobile 1 | laptop 12, desktop 2, mobile 2 |
+| Browser | chrome 43, ios 1 | chrome 12, edge 2, safari 2 |
+| Kliks op knoppen | split-bestand-geladen 2, naar-docs 1, naar-tools-split 1, pro-kaart-getoond 1, split-3mf 1, split-klaar 1, mail-vak-getoond 1, split-zip 1 | koop-booth-pro 1, naar-click-joints 1 |
 
 ## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro en -studio per plek)
 
@@ -186,7 +173,7 @@ Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met 
 | 2026-12-19 | blender 1, youtube-cuts-lang-comment 1, digitalproduction.com 1 | geen |
 | 2026-12-20 | blender 1, thangs 1 | geen |
 | 2026-12-21 | blender 1, youtube-cuts-lang-comment 1 | geen |
-| 2026-12-22 tot 01:22 | geen | geen |
+| 2026-12-22 tot 06:20 | vrm-dev 10 | geen |
 
 ## Wat niet te zien is
 
