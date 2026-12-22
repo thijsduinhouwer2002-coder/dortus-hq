@@ -15,3 +15,4 @@ Opdracht Thijs 22 dec 10:57 NL: elk halfuur gaan alle tien echt aan het werk, me
 11. Nederlands, gewone woorden, geen gedachtestreepjes.
 12. Eindbericht, hooguit 12 regels: uitslag in één zin, bewijs (pad of link), wat de hoofdchat nu moet doen (of "niets"), en de volgende open vraag voor deze rol.
 13. Productidee zoeken: begin bij bewezen betaling (openbare verkoopteller of beoordelingen met tempo), niet bij een probleem. Zoek de kernhandeling daarna meteen rechtstreeks op GitHub en extensions.blender.org; gewoon webzoeken miste op 22 dec drie gratis concurrenten.
+14. De lijst van alle gratis Blender-add-ons haal je in een keer op: https://extensions.blender.org/api/v1/extensions/ (1.815 stuks op 22 dec). Zoek daar eerst de kernhandeling in. Gumroad en GitHub: hooguit een pagina per seconde, en stoppen bij de eerste rem.
