@@ -5,6 +5,9 @@ Alles is met code gemaakt (sinustonen en ruis), geen nummer of geluid van een an
 dus TikTok heeft niets om te dempen. Het beeld wordt niet opnieuw gemaakt: de video
 wordt 1 op 1 gekopieerd (-c:v copy), zodat het gekeurde beeld precies hetzelfde blijft.
 
+LET OP (22 dec 2026): de doorlopende achtergrondtoon mag niet meer onder nieuwe video's. Een kijker noemde hem op YouTube
+'horrendous' en wij beloofden daar openbaar hem weg te laten. Korte klikjes mogen wel; controleer met koptelefoon.
+
 Gebruik: python3 geluid.py <filmpje.mp4> <uit.mp4>
 De tijden per filmpje staan in GELUID hieronder; ze komen uit een meting van het
 groene oplichten per beeld (de klik) en de knippen in f2.json, f7.json en f9.json.
