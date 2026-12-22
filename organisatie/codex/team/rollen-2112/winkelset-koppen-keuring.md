@@ -1,0 +1,56 @@
+# Keuring koppen, labels en alt-teksten winkelset, 22 dec 2026, 13:45 tot 13:50 NL, V1
+Wat ik keurde: de tekst in `ontwerp/winkelset/reeks.json` en de alt-teksten in `winkelset-site.patch` (`winkelset-site.py` heeft zelf geen alt-teksten). Getoetst aan `claimlijst.md`, `KAART.md` en de renderlogs. Losse renders bekeken waar ze er waren; de beelden zelf keur ik niet. Ik ben geen Japanse, Koreaanse of Chinese lezer.
+
+**Akkoord: nee, op vier moet-punten na.** Letterlijk overnemen is genoeg, zonder nieuwe keuring. Alleen de nieuwe render van beeld 8 moet iemand nog bekijken.
+
+## Moet
+1. **Beeld T, "One add-on. Very different figures.": nee.** Feitelijk klopt 9 keer: robot, hond en tekenpop staan met 9 in de renderlogs (Pro 1.2.30), VRoid D staat met 9 van 9 in `KAART.md`. Maar de kop belooft te veel:
+   - drie van de vier zijn eigen modellen, gemaakt met botnamen die Pro kent;
+   - bij de hond heten de voorpoten `upper_arm` en `forearm`. Een gewone hondenrig heet anders, en onze winkeltekst zegt "two arms, two legs";
+   - de figuren met minder zijn eruit: VRoid F had 8, de ridder 4, en het bosmonster gaf vandaag 0.
+   **Beter:** `Four sample figures. Nine joints each.` (goud: `Nine joints`)
+   **Onderschrift in elke winkel:** `3D render. Our own robot, dog and wooden doll, plus a VRoid sample avatar. The dog's front legs use arm bone names. Results vary by model.`
+2. **Beeld 8, pil "Free": nee, het beeld klopt niet bij het woord.** `8-free` is de robot uit Pro met één arm los. In de andere elleboog en de knieën zie je de gouden scharnieren. Die maakt de gratis versie niet (claimlijst B1, B2). Gebruik de figuur `robot-free`, zoals bij F1. De kop "Place joints manually. Or use your rig." is dan goed.
+3. **Label "paint not included": nee.** Dat klinkt alsof er een figuur in een doos komt. Het staat ook niet op elk beeld met kleur: beeld 1 en 4 hebben alleen "3D render".
+   **Beter, op elk gekleurd beeld van Pro en de gratis versie:** `3D render · STL files, no color`
+   Bij `tegel-bind` alleen `3D render`, want Click Bind levert geen STL.
+4. **Tegel "Free VRoid figure": nee.** Kan lezen als een gratis echt figuur (claimlijst D2). **Beter:** `Free VRoid\nfigure STL`
+
+## Engelse koppen
+| Beeld | Kop | Oordeel | Betere zin of opmerking |
+|---|---|---|---|
+| 1 | Your character, made to pose. | **ja** | Kort, natuurlijk, belooft geen elk model |
+| 3 | A new pose every day. | ja | Zegt niet "any pose". De houding wordt in `atelier.py` begrensd op het bereik van Pro |
+| 4 | Elbows and knees that bend. | ja | |
+| 5 | Ball joints. Hinges. Built in. | ja | |
+| 6 | One button: Figure from rig | ja | Label "Blender recording · sped up" is goed en nodig |
+| 7 | 10 parts. Export as STL. | **ja, kan beter** | Klopt voor de robot. Los in een galerij leest het als "altijd 10". Beter: `One robot. Ten STL parts.` |
+| 8 | Place joints manually. Or use your rig. | ja | Met een andere render, zie moet 2 |
+| T | One add-on. Very different figures. | **nee** | Moet 1 |
+| F1, F2, F3 | Add a ball joint. Free. / Pick a spot. Place a joint. / Place joints in Blender. | ja | Label "Ball joint" en pillen 1 en 2 ook |
+| tegels Pro, Free, Bind | naam van het product | ja | "Before" en "After" alleen als het verschil echt te zien is |
+| tegel bundel | Pro + Bind | ja, kan beter | Los onduidelijk. Beter: `Click Joints Pro\n+ Click Bind` |
+| profiel | Your characters, made to pose. | ja | |
+
+## Japanse regels
+| Beeld | Nu | Oordeel | Beter |
+|---|---|---|---|
+| 1 | うちの子を、動くフィギュアに。 | ja, kan beter | うちの子を、可動フィギュアに。 "動く" kan klinken alsof hij vanzelf beweegt; 可動 is het vakwoord en staat al in onze BOOTH-titel |
+| 3 | ポーズを変えて楽しめる。 | ja | Natuurlijk en eerlijk |
+| 5 | ボール関節とヒンジ | ja, kan beter | ボールジョイントとヒンジ (zelfde woord als in onze BOOTH-tekst) |
+| 6 | ボタンひとつで分割 | **nee** | ボタンひとつで、関節入りパーツに。 "分割" is alleen splitsen, en juist de gewrichten zijn ons verschil |
+| 7 | 10パーツ STL書き出し | ja, kan beter | ロボット1体、STL 10パーツ |
+| T | リグで結果は変わります | **nee bij dit beeld** | De zin is eerlijk, maar past niet bij vier figuren die alle vier 9 hebben. サンプル4体、関節は各9か所 en eronder in de tekst: 結果はモデルによって変わります。 |
+
+Wijzigt beeld 1 in het Japans, pas dan ook de twee alt-teksten met die zin aan. Laat een Japanse lezer deze zes regels nalopen vóór BOOTH.
+
+## Alt-teksten
+| Groep | Oordeel | Opmerking |
+|---|---|---|
+| Deelbeeld: "Render: a robot as printable parts with joints, made with Click Joints Pro. Text: ..." | **ja** | Klopt met beeld 1. Iets natuurlijker: `a robot in printable parts with joints` |
+| Makerspakket, Engels en Japans | ja | De Japanse alt volgt de kop van beeld 1 |
+| VRoid-houding, Engels: "posed on its joints" | ja, kan beter | Zegt weinig. Komt de render zoals gepland: `with one arm raised and one knee bent`. Eerst het beeld zien |
+| Zelfde, Japans, Koreaans en Chinees (twee soorten) | ja | Zelfde inhoud, geen nieuwe belofte. Niet door een moedertaallezer nagekeken |
+| Oude deelbeeld-alt vergeten? | nee, alles is mee | De vier pagina's met zo'n alt staan in de patch. Duits, Spaans, Frans, Portugees en Indonesisch hebben er geen |
+
+**Bij moet 1:** `landing.html` toont beeld T nu niet. Komt het terug, of staat het in een winkel, zet dan het onderschrift uit moet 1 eronder.
