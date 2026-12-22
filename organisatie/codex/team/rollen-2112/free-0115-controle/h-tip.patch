@@ -1,0 +1,36 @@
+diff --git a/producten/blender-gewrichten/click_joints/paneel.py b/producten/blender-gewrichten/click_joints/paneel.py
+--- a/producten/blender-gewrichten/click_joints/paneel.py
++++ b/producten/blender-gewrichten/click_joints/paneel.py
+@@ -116,10 +116,18 @@
+ def wacht_op_voorbeeld(context, ob):
+     """Bij het kiezen of verbergen van de kubus is het voorbeeld niet meer actief."""
+-    if ob is not None and ob.get("cj_voorbeeld") and ob.visible_get():
++    if ob is None or ob.type != "MESH" or ob.get("cj_voorbeeld") or ob.get("cj_deel"):
+         return False
+     for obj in context.view_layer.objects:
+         if obj is not None and obj.get("cj_voorbeeld") and obj.visible_get():
+             if not any(o is not None and o.get("cj_bron") == obj.name for o in context.scene.objects):
+-                return True
++                if not ob.visible_get():
++                    return True
++                # Vergelijk in de lokale ruimte van het actieve object, ook bij rotatie.
++                from mathutils import Vector
++                omzetting = ob.matrix_world.inverted_safe() @ obj.matrix_world
++                grenzen = [(min(as_), max(as_)) for as_ in zip(*ob.bound_box)]
++                if all(all(lo <= x <= hi for x, (lo, hi) in zip(omzetting @ Vector(p), grenzen))
++                       for p in obj.bound_box):
++                    return True
+     return False
+
+@@ -171,7 +179,8 @@
+         elif wacht_op_voorbeeld(context, ob):
+             tip = layout.box()
+-            tip.label(text="Sample blocked? Select")
+-            tip.label(text="the object in front and press H.")
+-            tip.label(text="Then select the sample.")
++            if ob.visible_get():
++                tip.label(text="Is this blocking the sample?")
++                tip.label(text="Press H only if it is.")
++            tip.label(text="Select the sample to continue.")
+
+         stap = layout.box()
