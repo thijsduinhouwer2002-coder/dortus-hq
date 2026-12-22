@@ -1,0 +1,153 @@
+diff --git a/meters/bronnen.py b/meters/bronnen.py
+index b6ae9d6..8a21634 100644
+--- a/meters/bronnen.py
++++ b/meters/bronnen.py
+@@ -13,10 +13,12 @@ er als "niet meetbaar". Nooit gegevens van kopers: alleen datum, bedrag en utm_s
+ """
+ import csv
+ import datetime as dt
++import math
+ import os
+ import re
+ import sys
+ import urllib.request
++import xml.etree.ElementTree as ET
+ 
+ HIER = os.path.dirname(os.path.abspath(__file__))
+ REPO = os.path.dirname(HIER)
+@@ -118,6 +120,12 @@ MD = os.path.join(HIER, "bronnen.md")
+ VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
+ SUPERHIVE = os.path.join(REPO, "organisatie", "meten", "verkopen-superhive.csv")
+ UA = "Mozilla/5.0 (Dortus meters; 2 keer per dag)"
++# V4 22 dec: deze twee Shorts vergelijken we over precies 72 uur vanaf de echte plaatsing, niet per kalenderdag.
++# Tijd en weergaven komen uit de openbare RSS van het kanaal; de film wordt herkend aan de utm in de beschrijving.
++SHORTS = ("yt-schaal-2412", "yt-schaal-ja")
++RSS = "https://www.youtube.com/feeds/videos.xml?channel_id=UCTspMNCOwnBkGT2LZ7tB2dg"
++WEERGAVEN = os.path.join(HIER, "shorts-weergaven.csv")  # vult: python3 meters/bronnen.py --weergaven
++VENSTER, SPELING = dt.timedelta(hours=72), dt.timedelta(hours=1)
+ 
+ 
+ def soort(b):
+@@ -269,6 +277,99 @@ def superhive_dagen(rijen, noten):
+         rijen[(d, "superhive", "opbrengst Superhive USD")] = (round(som, 2), "GEZIEN, idem, na kosten van Superhive")
+ 
+ 
++def shorts_rss(noten):
++    """Per code in SHORTS (echte plaatsing in UTC, weergaven nu) uit de RSS; code in nul of twee films telt niet."""
++    try:
++        with urllib.request.urlopen(urllib.request.Request(RSS, headers={"User-Agent": UA}), timeout=30) as r:
++            boom = ET.fromstring(r.read())
++    except Exception as e:  # noqa: BLE001
++        noten.append(f"Shorts 72 uur: RSS van YouTube niet leesbaar ({type(e).__name__}).")
++        return {}
++    a, m, uit = "{http://www.w3.org/2005/Atom}", "{http://search.yahoo.com/mrss/}", {}
++    for b in SHORTS:
++        raak = [e for e in boom.iter(a + "entry") if re.search(
++            r"utm_source=" + re.escape(b) + r"(?![\w-])", e.findtext(f"{m}group/{m}description") or "")]
++        if len(raak) != 1:
++            noten.append(f"Shorts 72 uur: {b} staat in {len(raak)} openbare films in de RSS, niet gemeten.")
++            continue
++        stat = raak[0].find(f"{m}group/{m}community/{m}statistics")
++        w = stat.get("views", "") if stat is not None else ""
++        uit[b] = (dt.datetime.fromisoformat(raak[0].findtext(a + "published")), int(w) if w.isdigit() else None)
++    return uit
++
++
++def bewaar_weergaven(noten):
++    """Eén stand per Short met tijdstip erbij; draaien binnen een uur rond 72 uur na de plaatsing. Zonder sleutel."""
++    nieuw, nu = not os.path.exists(WEERGAVEN), dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
++    standen = [(nu, b, w) for b, (_, w) in shorts_rss(noten).items() if w is not None]
++    with open(WEERGAVEN, "a", encoding="utf-8", newline="") as f:
++        csv.writer(f, lineterminator="\n").writerows(([("gelezen_utc", "bron", "weergaven")] if nieuw else []) + standen)
++    return standen
++
++
++def shorts_72uur(rijen, oud, noten):
++    """Bezoek en weergaven per Short in [plaatsing, plaatsing + 72 uur). Een dicht venster wordt één keer gemeten."""
++    standen = []
++    if os.path.exists(WEERGAVEN):
++        with open(WEERGAVEN, encoding="utf-8", newline="") as f:
++            standen = [(dt.datetime.fromisoformat(r["gelezen_utc"]), r["bron"], int(r["weergaven"])) for r in csv.DictReader(f)]
++    nu, sleutel, site = dt.datetime.now(dt.timezone.utc), os.environ.get("AMAMI_API_KEY", "").strip(), None
++    for b, (begin, _) in shorts_rss(noten).items():
++        eind, d = begin + VENSTER, begin.astimezone(TZ).date().isoformat()
++        if nu < eind:
++            noten.append(f"Shorts 72 uur: {b} loopt nog tot {eind.astimezone(TZ):%Y-%m-%d %H:%M:%S}.")
++            continue
++        rijen[(d, b, "geplaatst")] = (begin.astimezone(TZ).isoformat(), "GEZIEN, RSS YouTube (published)")
++        dichtbij = min(((abs(t - eind), w) for t, c, w in standen if c == b), default=None)
++        if dichtbij and dichtbij[0] <= SPELING:
++            rijen[(d, b, "weergaven 72 uur")] = (dichtbij[1], f"GEZIEN, RSS YouTube, {dichtbij[0].seconds // 60} min van 72 uur")
++        elif (d, b, "weergaven 72 uur") not in oud:
++            noten.append(f"Shorts 72 uur: {b} heeft geen weergavenstand binnen een uur rond 72 uur; onbekend.")
++        if (d, b, "bezoek 72 uur") in oud:
++            continue
++        if not sleutel or nu - begin > dt.timedelta(days=7):  # Amami bewaart 7 dagen
++            noten.append(f"Shorts 72 uur: bezoek {b} onbekend ({'ouder dan 7 dagen' if sleutel else 'geen AMAMI_API_KEY'}).")
++            continue
++        site = site or site_id()
++        # Begin op het hele uur: vóór de plaatsing kan niemand de link hebben, en telt Amami per uurvak dan valt
++        # het eerste uur niet weg. Het eind is exact: strikt vóór 72 uur na de plaatsing.
++        start = begin.replace(minute=0, second=0, microsecond=0)
++        bereik = {"startAt": int(start.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
++        q = lijst(amami.amami_get(f"/websites/{site}/metrics", dict(bereik, type="query", limit=500), sleutel)) if site else None
++        if isinstance(q, list):
++            n = sum(int(amami.getal_uit(x.get("y")) or 0) for x in q
++                    if isinstance(x, dict) and amami.utm_uit_query(x.get("x") or "") == b)
++            rijen[(d, b, "bezoek 72 uur")] = (n, "GEZIEN, Amami, exact 72 uur vanaf de plaatsing")
++        else:
++            noten.append(f"Shorts 72 uur: bezoek {b} niet leesbaar in Amami.")
++
++
++def kans_toeval(a, b, wa, wb):
++    """Tweezijdige kans op zo'n verdeling van a en b bezoeken als beide Shorts per weergave even goed werken."""
++    n, p = a + b, wa / (wa + wb)
++    kans = [math.comb(n, k) * p ** k * (1 - p) ** (n - k) for k in range(n + 1)]
++    return min(1.0, sum(k for k in kans if k <= kans[a] * (1 + 1e-9)))
++
++
++def shorts_md(alles):
++    r = ["", "## Shorts vergeleken over precies 72 uur vanaf de plaatsing", "",
++         "| Short | Geplaatst (NL) | Bezoek | Weergaven | Bezoek per 1.000 weergaven |", "|---|---|---|---|---|"]
++    paar = []
++    for b in SHORTS:
++        w = {m: next((v[0] for k, v in sorted(alles.items(), reverse=True) if k[1:] == (b, m)), None)
++             for m in ("geplaatst", "bezoek 72 uur", "weergaven 72 uur")}
++        bz, wg = (None if w[m] is None else getal(w[m]) for m in ("bezoek 72 uur", "weergaven 72 uur"))
++        r.append(f"| {b} | {w['geplaatst'] or 'onbekend'} | {cel(bz)} | {cel(wg)} | {'onbekend' if bz is None or not wg else f'{1000 * bz / wg:.1f}'} |")
++        paar.append((bz, wg))
++    (a, wa), (b, wb) = paar
++    if None in (a, b) or not wa or not wb:
++        return r + ["", "Nog geen vergelijking: een van de vensters is niet compleet."]
++    p = kans_toeval(a, b, wa, wb)
++    return r + ["", f"Kans dat toeval alleen zo'n verschil geeft: {p:.2f}. " + (
++        "Verschil aantoonbaar, maar geen bewijs van een taaleffect (andere dagen, kerstactie alleen bij de Engelse)." if p < 0.05
++        else "Geen verschil aantoonbaar: geen winnaar noemen.")]
++
++
+ def lees_oud():
+     oud = {}
+     if os.path.exists(CSV):
+@@ -336,6 +437,7 @@ def maak_md(alles, noten, gemeten):
+     r += ["", "Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen van 10 dec; Studio telt mee sinds 21 dec, was tot dan 0):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
+     for w, b in PLEKKEN.items():
+         r.append(f"| {w} | {b} | {cel(som(alles, b, 'kliks naar Gumroad'))} |")
++    r += shorts_md(alles)
+     r += ["", "## Per dag", "", "| Dag | Bron of knop | Maat | Waarde |", "|---|---|---|---|"]
+     for d in sorted({k[0] for k in alles}):
+         for k in sorted(k for k in alles if k[0] == d and getal(alles[k][0])):
+@@ -349,10 +451,14 @@ def maak_md(alles, noten, gemeten):
+ def main():
+     droog = "--droog" in sys.argv
+     nieuw, noten = {}, []
++    if "--weergaven" in sys.argv:  # alleen de stand van de weergaven vastleggen, geen meting
++        print(bewaar_weergaven(noten), *noten)
++        return
+     amami_dagen(nieuw, noten)
+     gumroad_dagen(nieuw, noten)
+     superhive_dagen(nieuw, noten)
+     alles = lees_oud()
++    shorts_72uur(nieuw, alles, noten)
+     if any("(vers)" in label for _, label in nieuw.values()):
+         # De volledige lijst is vers gelezen: wat er nu niet meer in staat, is verschoven naar een andere dag of terugbetaald.
+         alles.update({k: ("0", label) for k, (w, label) in alles.items()
