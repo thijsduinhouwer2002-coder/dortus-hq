@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T163524",
+   "namespace": "dortus",
+   "value": "Botnaam zoeken op achtervoegsel is te ruim: VRoid heeft J_Sec naast J_Bip. Meetgetal in beeld komt uit de getoonde proef.",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797957325123,
+   "updatedAt": 1797957325123
+  }
+ ]
+}

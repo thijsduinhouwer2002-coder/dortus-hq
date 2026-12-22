@@ -7,6 +7,9 @@ U=C:/Users/thijs/Projects/dortus-uitgaven; W=$U/winkelset-2212; Z=$U/click-joint
 case $M in glad) F=$W/figuren/robot.blend;; knop) F=$W/figuren/robot-rig.blend;; *) echo "glad of knop"; exit 2;; esac
 for f in "$B" "$Z" "$F"; do [ -f "$f" ] || { echo "ontbreekt: $f"; exit 2; }; done
 if tasklist //fi "imagename eq blender.exe" | grep -qi blender.exe; then echo "Er draait al een Blender. Wacht tot die klaar is."; exit 3; fi
+SLOT=C:/Users/thijs/dortus-lokaal/blender-slot
+mkdir "$SLOT" 2>/dev/null || { echo "Blender-slot is bezet: $SLOT"; exit 3; }
+trap 'rmdir "$SLOT" 2>/dev/null' EXIT
 export BLENDER_USER_RESOURCES=$W/bl_user PYTHONUTF8=1
 UIT=$W/vloeiend/$M-$(date +%d%m-%H%M%S); mkdir -p "$UIT"
 neem() { # $1 = venster, $2 = ruwmap, rest = opties van Blender

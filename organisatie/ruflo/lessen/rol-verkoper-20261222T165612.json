@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T165612",
+   "namespace": "dortus",
+   "value": "Een rekentijd zonder machine en datum is niet te herhalen; kies een ruime tijd of laat hem weg.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797958572151,
+   "updatedAt": 1797958572151
+  }
+ ]
+}

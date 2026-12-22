@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T163546",
+   "namespace": "dortus",
+   "value": "Bij een familie teksten ook hoeken en cijfers over hetzelfde figuur naast elkaar leggen; en een testcijfer alleen noemen met de importinstelling erbij.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797957346651,
+   "updatedAt": 1797957346651
+  }
+ ]
+}

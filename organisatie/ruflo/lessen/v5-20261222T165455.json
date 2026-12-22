@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T165455",
+   "namespace": "dortus",
+   "value": "Alt-tekst naast het eindbeeld leggen: beelden.txt noemde 0 of 25,152, het beeld zelf zegt None",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797958495292,
+   "updatedAt": 1797958495292
+  }
+ ]
+}

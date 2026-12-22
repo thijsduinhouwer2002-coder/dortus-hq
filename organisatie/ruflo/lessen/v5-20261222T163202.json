@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T163202",
+   "namespace": "dortus",
+   "value": "CORRECTIE op de vorige les: volgens de broncode van Gumroad (products/archived_controller.rb) stopt archiveren ook de verkoop; de hulppagina 304 zegt het anders. Alleen van het profiel halen (sectie-editor, help 124) houdt links en verkoop werkend",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797957123145,
+   "updatedAt": 1797957123145
+  }
+ ]
+}

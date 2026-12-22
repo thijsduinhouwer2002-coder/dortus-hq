@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T163129",
+   "namespace": "dortus",
+   "value": "Gumroad: archiveren verbergt van profiel en houdt links en verkoop werkend, unpublish stopt verkoop, verwijderen is definitief (help 248 en 304); licentiecontrole kijkt niet of een product nog te koop is (broncode)",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797957089838,
+   "updatedAt": 1797957089838
+  }
+ ]
+}

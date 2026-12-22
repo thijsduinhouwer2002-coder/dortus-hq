@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v5-20261222T165340",
+   "namespace": "dortus",
+   "value": "Meetgetal in winkeltekst hangt af van de importstand (TEMPERANCE 25.152 of 23.024, standaard 17.575): schrijf 'most'; in het Japans 大部分, want ほとんど betekent bijna alles",
+   "tags": [
+    "v5"
+   ],
+   "createdAt": 1797958420666,
+   "updatedAt": 1797958420666
+  }
+ ]
+}

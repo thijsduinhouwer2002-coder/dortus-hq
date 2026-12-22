@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T171215",
+   "namespace": "dortus",
+   "value": "Meetbeeld in een vierkant: uitslag onder de panelen in plaats van een tekstkolom ernaast, dan blijft het op 300 breed leesbaar",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797959536046,
+   "updatedAt": 1797959536046
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v4-20261222T164952",
+   "namespace": "dortus",
+   "value": "Pil in een vak: kijk of hij de punt van het onderwerp bedekt, anders pilkant rechts",
+   "tags": [
+    "v4"
+   ],
+   "createdAt": 1797958192394,
+   "updatedAt": 1797958192394
+  }
+ ]
+}

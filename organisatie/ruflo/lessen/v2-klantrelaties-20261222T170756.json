@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T170756",
+   "namespace": "dortus",
+   "value": "Schrijf een alt pas naast het beeld: van de vier vooraf bedachte figuurbeelden kwam er een echt",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797959277237,
+   "updatedAt": 1797959277237
+  }
+ ]
+}

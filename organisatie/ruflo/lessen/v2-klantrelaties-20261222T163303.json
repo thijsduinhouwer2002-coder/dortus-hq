@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-klantrelaties-20261222T163303",
+   "namespace": "dortus",
+   "value": "Oude productteksten verwijzen soms naar een pagina die intussen iets anders belooft (gratis figuur zei 'No Blender?' maar /avatar/ legt de route met Blender uit); lees de doelpagina mee",
+   "tags": [
+    "v2-klantrelaties"
+   ],
+   "createdAt": 1797957183666,
+   "updatedAt": 1797957183666
+  }
+ ]
+}

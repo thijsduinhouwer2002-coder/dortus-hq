@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rol-verkoper-20261222T165302",
+   "namespace": "dortus",
+   "value": "Verouderd schermbeeld: snijd het deel weg dat veranderd is, dan blijft alleen staan wat in de huidige versie ook zo is.",
+   "tags": [
+    "rol-verkoper"
+   ],
+   "createdAt": 1797958382677,
+   "updatedAt": 1797958382677
+  }
+ ]
+}

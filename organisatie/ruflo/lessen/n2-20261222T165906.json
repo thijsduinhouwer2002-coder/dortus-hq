@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n2-20261222T165906",
+   "namespace": "dortus",
+   "value": "Bij kleurvlekken eerst vorm, kleur en origineel los uitvergroten: het oogmateriaal miste de verzadigingsstap van de huid.",
+   "tags": [
+    "n2"
+   ],
+   "createdAt": 1797958746442,
+   "updatedAt": 1797958746442
+  }
+ ]
+}

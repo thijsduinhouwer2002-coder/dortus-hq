@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-n3-20261222T171719",
+   "namespace": "dortus",
+   "value": "Vloeiende opname: per beeld vastleggen op 60 per seconde met eigen filmklok hapert niet door rekentijd; 20 per seconde was de diavoorstelling. Venster hoger dan scherm eerst toetsen, anders liggend met staande uitsnede",
+   "tags": [
+    "n3"
+   ],
+   "createdAt": 1797959839722,
+   "updatedAt": 1797959839722
+  }
+ ]
+}
