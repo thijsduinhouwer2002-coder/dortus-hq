@@ -27,8 +27,10 @@ def recept(naam):
 
 def jongste_render(naam, gif):
     """De nieuwste render die dit beeld gebruikt: (tijd, naam)."""
-    d = json.loads(REEKS.read_text(encoding="utf-8")); map_ = (HIER / d["renders"]).resolve(); b = next(x for x in d["beelden"] if x["naam"] == naam); g = b.get("gif", {})
-    if gif: namen = [*g.get("panelen", []), *([g["render"]] if "render" in g else []), *[n for t in g.get("drietallen", []) for n in t]]
+    d = json.loads(REEKS.read_text(encoding="utf-8")); map_ = (HIER / d["renders"]).resolve(); b = next(x for x in d["beelden"] if x["naam"] == naam)
+    if b.get("tijdelijk") and not (map_ / f"{b['render']}.png").exists(): b = next(x for x in d["beelden"] if x["naam"] == b["tijdelijk"])
+    g = b.get("gif", {})
+    if gif: namen = [*g.get("panelen", []), *([g["render"]] if "render" in g else []), *([g["anders"]["render"]] if "anders" in g else []), *[n for t in g.get("drietallen", []) for n in t]]
     else: namen = [*([b["render"]] if "render" in b else []), *[p[k] for p in b.get("panelen", []) for k in ("render", "anders") if k in p]]
     nieuw = (0, "")
     for n in namen:

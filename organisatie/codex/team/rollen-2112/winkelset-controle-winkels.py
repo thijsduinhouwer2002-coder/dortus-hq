@@ -83,7 +83,8 @@ def vooraf(naam, w, map_):
         im = Image.open(p); maat = tuple(map(int, re.search(r"(\d+)x(\d+)\.", f).groups())); mb = os.path.getsize(p) / 1e6; gif = f.endswith("gif")
         if gif and (abs(im.width / im.height - maat[0] / maat[1]) > .02 or getattr(im, "n_frames", 1) < 10): fout.append(f"{f}: verhouding fout of beweegt niet")
         if not gif and im.size != maat: fout.append(f"{f}: {im.size}, moet {maat}")
-        if mb > (3 if naam.startswith("itch") else 5): fout.append(f"{f}: {mb:.1f} MB, hooguit {3 if naam.startswith('itch') else 5}")
+        grens = 3 if naam.startswith("itch") else 8  # itch 3 MB; Gumroad zelf: 50 MB galerij, 10 MB tekst (V4)
+        if mb > grens: fout.append(f"{f}: {mb:.1f} MB, hooguit {grens}")
     if naam in ("itch-pro", "superhive") and "Yte--ysR1ZI" not in tekst: let.append("geen verwijzing naar de YouTube-film in de tekst")
     k = kaal(tekst)
     for z in NIET:
@@ -91,7 +92,8 @@ def vooraf(naam, w, map_):
     if naam in ("itch-pro", "superhive", "bundel"):
         if "Recorded in Blender with our sample robot. Processing time cut." in k: fout.append("onderschrift van 6 hoort bij een opname, maar 6 is een stilbeeld: Still from a Blender recording with our sample robot.")
     if naam in ("itch-pro", "superhive"):  # hier staan de hond en VRoid G in beeld
-        if "front legs use arm bone names" not in k: fout.append("de zin over de hond ontbreekt (V1): The dog's front legs use arm bone names.")
+        hond = "The dog in our main picture uses arm bone names for its front legs." if naam == "superhive" else "The dog's front legs use arm bone names."
+        if hond not in k: fout.append("de zin over de hond ontbreekt (V1): " + hond)
         if "8 and skipped the neck" not in k: fout.append("de tekst zegt niet dat VRoid G 8 gewrichten kreeg en de nek is overgeslagen")
     if w.get("kopie") and w["tekst"] and naam != "profiel":
         o = open(OUD + "teksten-1415/" + w["kopie"], encoding="utf8").read()

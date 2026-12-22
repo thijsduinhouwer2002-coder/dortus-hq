@@ -51,8 +51,13 @@ def controle(site):
     regels = git(site, "grep", "-n", "vroid-pose.jpg", "--", "*.html") + git(site, "grep", "-n", "Render", "--", "click-joints/merch/index.html", "click-joints/vroid/index.html")
     leeg += "\n".join(r[:300] for r in regels.splitlines() if re.search(r"cutting mat|hands on hips|hands posed|on its hips|Sample D ·", r.split("figcaption>", 1)[0] + r.split("vroid-pose.jpg", 1)[-1]))
     if leeg: fout.append("oude tekst staat er nog:\n" + leeg[:700])
-    if df.count("not the one in the free kit") < 2: fout.append("/avatar/ of /avatar/vroid-figure/ zegt niet dat dit een ander figuur is dan de gratis kit")
-    for f, z in (("click-joints/merch/index.html", "8 of 9 joints placed, the neck skipped"), ("ja/click-joints/merch/index.html", "9か所中8か所、首はスキップ"), ("click-joints/vroid/index.html", "8 of 9 joints, the neck skipped")):
+    if "click-joints-en-16x9.jpg?v=2212" not in open(os.path.join(site, "yt/index.html"), encoding="utf8").read(): fout.append("yt/: het nieuwe hoofdbeeld ontbreekt")
+    for f in ("avatar/index.html", "avatar/vroid-figure/index.html"):
+        t = open(os.path.join(site, f), encoding="utf8").read()
+        for z in ("This is the figure in the free kit", "Free kit (the one in school uniform)", "Not the free kit figure: another VRoid sample, 8 joints"):
+            if t.count(z) != 1: fout.append(f"{f}: bijschrift ontbreekt: {z}")
+    for f, z in (("click-joints/merch/index.html", "8 of 9 joints placed, the neck skipped"), ("ja/click-joints/merch/index.html", "9か所中8か所、首はスキップ"), ("click-joints/vroid/index.html", "8 of 9 joints, the neck skipped"), ("click-joints/index.html", "it placed 8 and skipped the neck"),
+                 ("ko/avatar/index.html", "9곳 중 8곳"), ("zh-hans/avatar/index.html", "放好 8 个"), ("zh-hant/avatar/index.html", "放好 8 個")):
         if z not in open(os.path.join(site, f), encoding="utf8").read(): fout.append(f"{f}: het aantal van G ontbreekt")
     print("\n".join("FOUT " + f for f in fout) or "GOED: klaar voor de keurder"); return 1 if fout else 0
 

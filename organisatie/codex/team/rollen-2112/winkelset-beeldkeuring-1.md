@@ -60,3 +60,29 @@ Bekeken: `kijk1/` (5 en 7, vier formaten), `opmaak-proef/n4-1d/`, `proef-n4/4b.p
 ## Let op
 - **Rekentijd in de opname: 600 seconden** op deze pc (`opname.json`). "Sped up" is dus nodig, en de winkeltekst mag nergens "in seconds" of "instantly" zeggen.
 - **Ik schreef het script van beeld 6.** Mijn oordeel daarover is advies. Laat de nieuwe opname door iemand anders keuren.
+
+# Keuring 3: Free, tegels en profiel · N4 · 22 dec 2026, 15:39 NL
+Bekeken op 1280, 400, 204 en 120 breed, naast Cleave, CatPin en zes gratis add-ons op Gumroad met 1.090 tot 3.421 beoordelingen (o.a. Buildify, Tiny Eye, CAD Sketcher). Tekst: `gumroad-free-klaar.html`.
+
+| Beeld | Akkoord | Cijfer | Waarom |
+|---|---|---|---|
+| **8** Free naast Pro | **ja** | 8 | in één tel duidelijk: één losse arm tegenover alles los. Onderschrift klopt. Sterker dan wat ik bij de anderen zag, die tonen geen verschil |
+| **F1** | **ja** | 8 | "Add a ball joint. Free." zegt alles. Belooft niets van Pro: één kogel, geen rig, geen scharnier, en echt gesneden met de gratis 0.1.14 |
+| **F2** | **nee** | 6 | "Pick a spot", maar er is geen plek aangewezen. De robot is links groter dan rechts, dat leest als zoomen |
+| **tegel-pro** | **nee** | 6 | op 120 breed een klein poppetje, de gewrichten zijn weg |
+| **tegel-free** | **nee** | 6 | zelfde punt. Naast tegel-pro zie je alleen aan het woord wat het verschil is |
+| **profiel** | **nee** | 7 | netjes, maar "Your characters" met één robot, en links leeg |
+
+**Gratis of Pro meteen duidelijk?** Ja op 8 en F1. Op de tegels alleen door het woord. **Eén stijl met 1e?** Ja: zelfde kamer, letter, goud en logo.
+## Moet
+- **F2 (1):** een gouden ring op de rechterschouder in vak 1, met de pil "Pick" in plaats van "1", en "Place" in plaats van "2". Dat kan in de opmaak, zonder render.
+- **F2 (2):** beide robots even groot. In `reeks.json` bij beide panelen `"midden": true`, zoals bij beeld 7. Uitgeprobeerd in mijn kladmap: beide even groot, niets valt weg. Daarna het onderschrift aanpassen: "Pick: before. Place: with one ball joint in the shoulder."
+- **Tegels (1):** van dichtbij, vanaf de heup omhoog. Cleave, CatPin en Tiny Eye vullen hun tegel ook met één groot ding. Figuur ongeveer twee keer zo groot, schouderkogel op 120 breed minstens 8 pixels. Vraagt per tegel één nieuwe render; de huidige uitvergroten wordt wazig.
+- **Tegels (2):** maak het verschil zichtbaar: Free één open schouder, Pro beide armen en het hoofd los. Haal "STL files, no color" van de tegel, "3D render" blijft.
+- **Profiel:** gebruik de drie panelen van 1e in 1920x800, met het merk Dortus. De renders zijn er al. Wacht op het herstel van het haar van G. Dan klopt het meervoud ook.
+## Kan
+- **8 en F2:** het kopvlak is 45% van de breedte, bij 5 en 7 is het 36%. Gelijk maken.
+- **F1:** de kogel zit half achter de schouderkap en de labelring. Arm iets verder naar voren draaien.
+- **Alle covers:** nergens staat dat het voor Blender is. Tiny Eye, Pixel Art en CatPin zetten het erop. Een klein "Blender add-on" onder het logo volstaat; gebruik niet zomaar het logo van Blender.
+## Vanavond
+F1 en 8 kunnen live zodra Pro staat. F2 en profiel na de opmaak-aanpassing. Tot de nieuwe tegels er zijn: 1e in 1200x1200 als tegel voor Pro (na het haar) en F1 in 1200x1200 voor Free.

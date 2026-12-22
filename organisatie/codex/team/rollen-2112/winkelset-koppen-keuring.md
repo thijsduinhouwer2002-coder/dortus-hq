@@ -71,3 +71,27 @@ Bekeken: `opmaak-proef/n4-1d/1d-en-1920x1080.jpg` en `630x500`, en `opmaak-proef
 - Deelbeeld zonder VRoid: `3D render: a dog, a robot and an artist's mannequin in printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose.` Met VRoid: `a VRoid sample avatar` in plaats van `a robot`.
 - Creators: `Free to post. Our sample figures as printable parts, made with Click Joints Pro and rendered in Blender. Every image is marked as a render.`
 - De Japanse alt-teksten met "the same robot" worden dan `the same three figures`.
+
+# Keuring YouTube-communitybericht met 1e, `v2-community-1e-2212.md` (V1, 22 dec 15:50 NL)
+Beeld bekeken: `1e-en-1200x1200.jpg` van 15:20, de nieuwste die ik vond.
+
+| Toets | A | B |
+|---|---|---|
+| Warm, geen reclame | **ja**: eerst een grapje over het beeld, dan een vraag; product en korting staan samen in een zin onderaan | **ja, iets minder**: twee vragen, en "We're a little proud" gaat over ons |
+| Klopt met het beeld | **ja**: alle drie in stukken, en het VRoid-figuur zwaait met een losse onderarm | **ja**: robot, hond en VRoid |
+| "3D render" eerlijk | **ja**, in tekst en beeld | **ja** |
+| Korting | **ja**: XMAS30, 30%, tot en met 26 dec (GEZIEN op Gumroad) | **ja** |
+| Link | **ja**: 200, geeft de bron door aan Gumroad via `utm-door.js` (code gelezen, niet geklikt) | **ja** |
+
+**Akkoord: A ja, B ja als reserve. Plaats A, na twee controles:**
+1. **Het beeld.** In het bestand van 15:20 zit de zwarte streep in het haar nog. De nieuwe versie zonder streep vond ik niet. Wacht daarop.
+2. **De link.** YouTube zegt: links in berichten zijn alleen klikbaar met "advanced features" ([hulppagina](https://support.google.com/youtube/answer/13748639?hl=en), GEZIEN met curl). Kijk in Studio, Settings, Channel, Feature eligibility.
+
+**Niet aan? Dan niet de lange link plakken:** niemand typt die over. Het voorstel met "Print your avatar" kan, maar dan moet die kanaallink er eerst staan; op de openbare kanaalpagina vond ik hem niet. Eenvoudiger, want `dortus.com/yt` staat al bovenaan ons kanaal:
+```
+It's a 3D render. The joints come from our Blender add-on, Click Joints Pro (30% off through Dec 26). The link is on our channel page: dortus.com/yt
+```
+Nadeel: die bezoeken tellen dan als gewoon `youtube`, niet als dit bericht.
+
+**Kan, variant A:** `Which character of yours would you put next to them?` is al goed. Laat "There's room for a fourth." staan; dat maakt antwoorden makkelijk.
+**B, als hij toch gebruikt wordt:** een vraag is genoeg: `Which character of your own would you love to see move?` De opsomming erachter mag weg.

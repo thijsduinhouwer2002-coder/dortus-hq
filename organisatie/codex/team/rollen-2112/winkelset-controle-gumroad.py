@@ -44,7 +44,7 @@ def vooraf(map_):
         gif = f.endswith("gif")  # een GIF mag kleiner zijn dan zijn naam, als de verhouding klopt (zelfde regel als bevries.py)
         if im.size != maat and not (gif and im.width >= 800 and abs(im.width / im.height - maat[0] / maat[1]) < .02): fout.append(f"{f}: {im.size}, moet {maat}")
         if f.endswith("gif") and getattr(im, "n_frames", 1) < 10: fout.append(f"{f}: beweegt niet")
-        if f.endswith("gif") and os.path.getsize(p) > 5_000_000: fout.append(f"{f}: {os.path.getsize(p) / 1e6:.1f} MB, hooguit 5")
+        if f.endswith("gif") and os.path.getsize(p) > 8_000_000: fout.append(f"{f}: {os.path.getsize(p) / 1e6:.1f} MB, hooguit 8")  # Gumroad zelf: 50 MB galerij, 10 MB tekst (V4)
         if os.path.getmtime(p) < os.path.getmtime(f"{WINKELSET}/reeks.json"): oud.append(f)
     r = {b["naam"]: b for b in json.load(open(f"{WINKELSET}/reeks.json", encoding="utf8"))["beelden"]}
     pil = lambda n: [x.get("pil") for x in r[n].get("panelen", [])]

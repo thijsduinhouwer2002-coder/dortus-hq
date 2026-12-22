@@ -132,20 +132,21 @@ In de tekst:
 | Wat | Waar |
 |---|---|
 | Deelbeeld `1e-en-1200x630.jpg` | 9 pagina's |
+| Hoofdbeeld van /yt/, uit dezelfde bestanden als het makerspakket | /yt/ |
 | Makerspakket, zes beelden van `1e` en de zip | /click-joints/creators/ |
 | `vroid-pose.jpg` wordt beeld `3` | 10 pagina's, Engels, Japans, Koreaans en Chinees |
 
 1. Schone sitemap: `C:/Users/thijs/AppData/Local/Temp/claude/s/124162530576/scratchpad/site-winkelset-g`. De oudere map `site-winkelset` heeft nog de robotversie: niet gebruiken. Weg na een herstart? `git worktree add --detach <map> origin/main`.
 2. `python winkelset-site.py klaar <sitemap> <map winkel>`. Weigert als er een beeld ontbreekt en eindigt met een controle. Uitgang 0: naar de keurder.
-3. Kijk zelf naar /click-joints/, /avatar/, /avatar/vroid-figure/ en /click-joints/creators/ op 1366 en 390 breed.
+3. Kijk zelf naar /yt/, /click-joints/, /avatar/, /avatar/vroid-figure/ en /click-joints/creators/ op 1366 en 390 breed.
 4. **Tot dit live is, blijft het bureau op 12 plekken staan** via `vroid-pose.jpg`.
 5. De drie witte beelden van D blijven: rond de twintig pagina's gebruiken ze als testbewijs van D.
 
-**V1 moet deze zinnen nog keuren:**
-- Deelbeeld en creators: de zinnen van V1 voor drie figuren, met `a robot` op de plek van `an artist's mannequin`.
-- /click-joints/merch/ en /click-joints/vroid/, ook Japans: "8 of 9 joints placed, the neck skipped". In de vraag "Does it work on my character?" staat nu "On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3, on another 8".
-- /avatar/, onder het beeld Pose: "Another VRoid sample avatar (CC0), not the one in the free kit", net als op /avatar/vroid-figure/.
-- /avatar/vroid-figure/, derde beeld: "The VRoid sample avatar from the free kit, before and after" in plaats van "The same".
+**V1 zegt ja op de tekst** (nakeuring, `winkelset-teksten-keuring.md` onderaan), ook op de link `Free kit (the one in school uniform)`. De patch wacht alleen nog op de beelden `1e` en `3`.
+
+**Nieuw na die keuring: /yt/**, waar de Shorts heen sturen. Daar stond `pro-rig.jpg`; nu `1e`, breed op de computer en vierkant op de telefoon, met een onderschrift uit zinnen die V1 al goedkeurde. Kijk na het plaatsen ook deze pagina na op 390 breed.
+
+**Pagina's met `figuren-2.jpg` en `kit-d.jpg`:** de tekst klopt, want beide tonen D (10 delen, 9 gewrichten). Dat `kit-d.jpg` nog een korte broek toont, staat er al bij.
 
 Tweede ronde, zelfde dag of later: `og-2026-12.jpg` (EN en JA), `figuren-2.jpg`, `home-joints.mp4`, `gratis-vs-pro.*`, `kit-d.jpg`, `pro-rig.jpg`, `bend.jpg`, `panel.jpg`, `poster-1200.jpg` en het perspakket.
 

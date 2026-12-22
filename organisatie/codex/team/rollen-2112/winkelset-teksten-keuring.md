@@ -229,3 +229,17 @@ Gelezen: de patch, en de zichtbare tekst rond `vroid-pose.jpg` op alle tien pagi
 
 ## Superhive, zin over de hond
 **Ja, neem de zin van V5:** `The dog in our main picture uses arm bone names for its front legs.` Op Superhive staat de hond alleen in het uitgelichte beeld, dus zo weet de lezer welke hond. Hij staat nu nog in de oude vorm in `superhive-product-page.html`, regel 13. Alleen daar gebruiken; op Gumroad en de landing staat de hond in het beeld erboven.
+
+# Nakeuring `winkelset-site-g.patch`, alleen de drie punten (V1, 22 dec 15:45 NL)
+**Akkoord: ja, zodra de linktekst van de gratis kit is aangepast (punt 4).**
+
+| # | Punt | Oordeel | Reden of betere zin |
+|---|---|---|---|
+| 1 | Koreaanse en Chinese pagina's | **ja** | Onder het beeld staat nu dat het een ander figuur is, met 8 van 9 en de nek overgeslagen. Geen moedertaalcontrole. |
+| 2 | `/click-joints/`, "On the posed one above it placed 8" | **ja** | Het beeld van G staat er direct boven. |
+| 3 | Bijschriften op `/avatar/` en `/avatar/vroid-figure/` | **ja** | Bij D staat "This is the figure in the free kit", bij G "Not the free kit figure". Nu is het zonder twijfel. |
+| 4 | "Free kit (the dark-haired sample)" | **nee, mijn fout** | Ik keek alleen naar `figuren-2.jpg`. Op `kit-d.jpg`, waar de link heen gaat, heeft D wit haar, net als G. De zin van V5 is **goed**: `Free kit (the one in school uniform)`. Vest, strik en kniekousen staan op allebei de beelden van D, en G draagt een jurk. Staat op twee plekken in de patch. |
+| 5 | "AvatarSample_D" in de alt van het tweede beeld, `/click-joints/vroid/` (EN en JA), KO en ZH | **ja** | Dat beeld is D. "The same avatar" zou nu naar G verwijzen. |
+
+**Kan:** de alt van G op `/click-joints/vroid/` en `/click-joints/merch/` zegt nog "the VRoid sample avatar"; `a VRoid sample avatar` past beter, zoals al op `/click-joints/`.
+**Voor de tweede ronde:** `kit-d.jpg` toont D met een korte broek. De kit zelf heeft een rok; dat staat op Gumroad ("The pictures show an earlier version with shorts"). Een nieuw beeld van D in de nieuwe stijl lost ook het haar op.
