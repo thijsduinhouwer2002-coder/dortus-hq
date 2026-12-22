@@ -268,3 +268,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 03:16 NL Rokfout nu overal weg (Thangs en Cults3D als laatste). Cults3D wil geen AI-tekst: geen nieuwe teksten daar tot Thijs beslist.
 - 03:19 NL Open reacties op Printables en YouTube beantwoord. BELOFTE: geen doorlopende achtergrondtoon meer onder nieuwe video's (geldt voor iedereen die filmpjes maakt). Nog in Chrome te bekijken: Reddit (2), ArtStation, AlternativeTo, BlendKit (2), Jinxxy, Digital Production ([lijst](reacties-2212.md)).
 - 03:21 NL Meetpatch Digital Production live (site 22a4d1f).
+- 03:24 NL V3: geen snelle plek met kopers gevonden; keuze is het ShowCase van vrm.dev (officiele VRM-lijst, traag). HP plaatst na 03:30. BOOTH Festival VRChat Edition: elke ronde booth.pm/announcements bekijken tot 16 jan. itch vinkt macOS aan bij Pro zonder test: nakijken.
