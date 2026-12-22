@@ -390,3 +390,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 16:38 NL dortus.com LIVE met de winkelset (2f9915724e, 50 bestanden GOED). Gumroad Pro-set opnieuw bevroren met het betere beeld 6 en GIF 6 (controlegetal c6a30d03939bffbf). Nu: Gumroad Pro.
 - 16:50 NL Gumroad Pro LIVE met de hele winkelset. De live-controle meldt FOUT bij beelden door de compressie van Gumroad, nagemeten en goed. Nu: Superhive.
 - 17:00 NL Superhive Pro LIVE met de winkelset. Gumroad Pro live-controle GOED. Nu: Gumroad gratis versie, daarna profiel, itch en bundel.
+- 17:05 NL Gumroad gratis LIVE (zonder F3; die ligt bij N4 en V1). Nu: Gumroad-profiel.
+- 17:10 NL Gumroad-profiel LIVE. F3 wacht op V4 (sprong van 2 beeldjes weg). Bundel mag door (N4 en V1 ja). Daarna itch Pro en itch gratis.
