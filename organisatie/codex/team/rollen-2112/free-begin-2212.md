@@ -1,0 +1,9 @@
+# Free 0.1.14 | eerste gebruik in Blender 5.3.0
+
+22 december. Schone profielen, [Free uit de repo](../../../../producten/blender-gewrichten/uitgave/click_joints-0.1.14.zip), SHA256 00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c. De [platformpagina](https://extensions.blender.org/add-ons/click-joints/) gaf HTTP 403. De [eerder vastgelegde beschrijving](../../../../commercie/plaatsrij/2026-12-10-vindbaar-blender-extensions.md) en de paneeltekst zijn gebruikt. De huidige platformtekst is dus niet bevestigd. Blender-operators met gesimuleerde camerakijkrichting en snijpunten op de voorzijde, geen handmatige schermtest. Geen betaalde versie of winkel nodig.
+
+1. **Voorbeeld verstopt.** In een nieuwe standaardscène staat de kubus van 2 m om het voorbeeld van 117 mm heen. Een straal vanaf de voorkant richting knie raakt eerst Cube. Verberg vóór Load sample character de startkubus in de Outliner. Selecteer daarna het voorbeeld en gebruik Frame Selected.
+2. **Tweede snede.** Bij de eerste knie gaf Place joint Good fit. Daarna bleef het onderbeen actief. Met de cursor op de andere knie gaf dat Too thin. Met de romp actief en Exploded view aan weigerde de tweede snede op dezelfde wereldhoogte met “Too close to another joint (keep 103 mm apart)”. In een aparte run met Exploded view uit, romp geselecteerd en cursor opnieuw op de knie, lukten beide sneden en kreeg ik drie STL’s. Proef met kijkrichting +Y, X ±11 mm en Z 26 mm op het oorspronkelijke voorbeeld. Een verschoven weergave kan een andere plek op het model raken. Geen bewezen fout in de afstandscontrole.
+3. **Bestanden terugvinden.** Zonder opgeslagen .blend of gekozen Folder kwamen twee STL’s in een tijdelijke map. Het paneel waarschuwt hiervoor. Kies vooraf een lege map of sla eerst op. Selectie alleen beperkt de export niet.
+
+V5 kan dit als volgorde toetsen in de korte meegeleverde hulp. Controleer eerst of de live platformtekst de kubus en de tweede selectie al noemt.
