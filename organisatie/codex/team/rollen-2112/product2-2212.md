@@ -130,3 +130,6 @@ Click Cuts staat sinds 9 dec in de vriezer. Mag hij er 7 dagen uit voor deze toe
 - Niet bekeken: catpin/ratings, dovetail-key/ratings, jointlab-/ratings, en de aparte pagina cleave-guides op Gumroad.
 
 Oordeel hoofdchat: het verschil (pen in dunne wand) houdt stand op de gelezen pagina's. Dat mensen daarvoor betalen is nog een GOK.
+
+## Correctie (09:02)
+De helmboodschap staat al sinds 9 dec op Gumroad, voor beide verkopen. Opzet van de proef: zie spar-uur-0902.md (bereik toetsen, geen nieuw hoofdbeeld).
