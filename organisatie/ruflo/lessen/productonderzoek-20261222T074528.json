@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-productonderzoek-20261222T074528",
+   "namespace": "dortus",
+   "value": "Verkoopcijfers van concurrenten op Gumroad: haal <productlink>.json op (sales_count, ratings) en meet twee keer voor de snelheid; oude tellers staan in web.archive.org met id_ in de link. Zoek-API sorteert met sort=most_reviewed.",
+   "tags": [
+    "productonderzoek"
+   ],
+   "createdAt": 1797925528322,
+   "updatedAt": 1797925528322
+  }
+ ]
+}
