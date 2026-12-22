@@ -1,14 +1,14 @@
 {
- "gemaakt": "2026-12-22 16:23",
- "gekeurd": "N4 16:15 en 16:24, V1 16:20 (22 dec 2026)",
+ "gemaakt": "2026-12-22 16:34",
+ "gekeurd": "N4 16:15, 16:24 en 16:31, V1 16:20 en 16:30, hoofdchat zelf bekeken (22 dec 2026)",
  "hoofd": "1e",
  "negeer_bron": false,
  "zonder_3": false,
  "vier": "stil",
- "set": "f8cba8d0c189e1433fa22647ef1ede833872ade072fd2394b513863e68b6ba01",
+ "set": "c6a30d03939bffbfa24ab0ac3c5d9c272a995aab5fd6573b9536f1249313d2b8",
  "in_tekst": [
   "2-1280x720.gif",
-  "6-en-1920x1080.jpg",
+  "6-1280x720.gif",
   "5-1280x720.gif",
   "8-en-1920x1080.jpg"
  ],
@@ -43,11 +43,11 @@
   {
    "plek": "galerij 4",
    "bestand": "6-en-1920x1080.jpg",
-   "sha256": "f330efbb368f80488a60352e8dcc7cda88b6b79660964e70e9aa81907f8ee8f4",
-   "bytes": 267800,
+   "sha256": "f383a93651205f0915a34ea6006ce98687e079ee56f22f9fde67e6399d83e3c3",
+   "bytes": 308992,
    "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\6-en-1920x1080.jpg",
    "beeld": "6",
-   "recept": "8a7d1960eccc97039c40c91ab341af146e00c2f14ff557481d1d054fd7c4805d"
+   "recept": "302be297d108aae98774f025c51ff5cd1d4a9b7b7fa8cea081aa19b38b6cf39c"
   },
   {
    "plek": "galerij 5",
@@ -65,7 +65,16 @@
    "bytes": 297133,
    "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\3-en-1920x1080.jpg",
    "beeld": "3",
-   "recept": "36bf8e6fe98c0b5951d00cd3d66f670ceeb57cf278888dc42d2d8fd6601a3685"
+   "recept": "aab01a05ae129eb180d9f0338b9045309572ca883bcfea0bdd7a935537dc32d8"
+  },
+  {
+   "plek": "tekst",
+   "bestand": "6-1280x720.gif",
+   "sha256": "0a6c637baea0cb016c17fae223bc9698835eda2152aa5926bcc7ab01ae79a26b",
+   "bytes": 1556570,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\6-1280x720.gif",
+   "beeld": "6",
+   "recept": "302be297d108aae98774f025c51ff5cd1d4a9b7b7fa8cea081aa19b38b6cf39c"
   },
   {
    "plek": "tekst",
@@ -97,8 +106,8 @@
   {
    "plek": "beschrijving",
    "bestand": "gumroad-klaar-met-vroid.html",
-   "sha256": "d66d2e21ac1aa57d118a7066acfd94dede7672c0917146ceaf4de388634984c8",
-   "bytes": 7665,
+   "sha256": "88193f0bddfbd0888f8a708cc5fc1c42b228b3ada1fffba07182bc4219854a3a",
+   "bytes": 7713,
    "bron": "C:\\Users\\thijs\\Projects\\dortus-hq\\ontwerp\\winkelset\\teksten\\gumroad-klaar-met-vroid.html",
    "beeld": null,
    "recept": null

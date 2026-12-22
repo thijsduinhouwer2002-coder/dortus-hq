@@ -16,7 +16,7 @@ KLAAR = next((p for p in (f"{a}/{TEKST}" for a in sys.argv[2:]) if os.path.exist
 VIER, DRIE = ("4-en-1920x1080.jpg", "4-1280x720.gif"), "3-en-1920x1080.jpg"
 COVERS = ["1e-en-1920x1080.jpg", "2-1280x720.gif", VIER["--vier gif" in " ".join(sys.argv)], "6-en-1920x1080.jpg", "7-en-1920x1080.jpg"] + ([] if "--zonder-3" in sys.argv else [DRIE])
 MAG = [["1e-en-1920x1080.jpg", "2-1280x720.gif", v, "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", *d] for v in VIER for d in ([], [DRIE])]
-IN_TEKST = ["2-1280x720.gif", "6-en-1920x1080.jpg", "5-1280x720.gif", "8-en-1920x1080.jpg"]
+IN_TEKST = ["2-1280x720.gif", "6-1280x720.gif", "5-1280x720.gif", "8-en-1920x1080.jpg"]
 TEGEL = "tegel-pro-en-1200x1200.jpg"
 OUD = {"xz5jtywf7tmv84q6r1xezr2ng3e8": "oud 1", "rq5d1z236rnha1cqjy97lg0y3wm9": "oud 2", "50p34o0capoiunfw6rmqk95t9lax": "oud 3", "9iyh5z8rmki196n6sc68plmnl1bk": "oud 4 BUREAU",
        "trwcjc5398tfv5qsf8bvur927vxf": "oud 5", "54cyfyks8dgnadpd37n8s7we64ld": "oud 6", "mxw5bp1ntmk6pwkggokv7w832ugs": "oud 7", "vpho9mknzclkjvrzreyru2933k6u": "oude tegel",

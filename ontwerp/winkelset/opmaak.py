@@ -340,6 +340,11 @@ def in_paneel(im, vak, figuur, proef, uitlijnen=True, vol=False, vast=None, pass
     return im.resize((w, h), Image.LANCZOS, box=(x, y, min(im.width, x + w / s), min(im.height, y + h / s))), naar, klacht
 
 
+def boven_stap(vak, fmt, wel):
+    """Ruimte onder de opname voor het staplabel, zodat het nooit over een voet valt."""
+    pm = max(15, round(F[fmt]["label"] * 1.18)); return (*vak[:3], vak[3] - round(pm * 3.3)) if wel else vak
+
+
 def kamer(map_, fmt):
     """De lege kamer achter een kop naast panelen. Zonder render: effen verloop in kamerkleur."""
     W, H = map(int, fmt.split("x"))
@@ -374,10 +379,11 @@ def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
     R = Letter(INTER, 600, 0.0); regels = beeld.get("renderlabel", "3D render").split(" · "); lm = vf["label"]
     heel, onder = " · ".join(regels), vf["onder"]
     onder_kop = (bool(panelen) and fmt not in STAAND and not beeld.get("vol") and not ko) or fmt == "630x500"  # naast panelen en in het kleine beeld: onder de kop, nooit over een figuur
-    if beeld.get("vol") or ko or onder_kop or (fmt not in STAAND and W - vf["m"] - R.breedte(heel, lm) > fp[2] + lm): regels = [heel]
+    if beeld.get("vol") or ko or onder_kop or beeld.get("label_boven") or (fmt not in STAAND and W - vf["m"] - R.breedte(heel, lm) > fp[2] + lm): regels = [heel]
     lw = max(R.breedte(r, lm) for r in regels); lx = W - vf["m"]
     if onder_kop: lx, onder = vf["m"] + lw, vf["onder"] + lm * (1.5 if fmt == "630x500" else 2)
     if bij and ko and not onder_kop: onder = vf["top"] + hoog + bm * 1.35 + lm * 1.5
+    if beeld.get("label_boven"): onder = vf["top"] + hoog * .5 + lm * (.35 + .675 * (len(regels) - 1))  # rechtsboven, op de hoogte van het logo
     for i, r in enumerate(reversed(regels)): laag.tekst(lx - (lw if onder_kop else R.breedte(r, lm)), onder - i * lm * 1.35, r, R, lm, STIL)
     lv = (lx - lw, onder - lm * (.8 + 1.35 * (len(regels) - 1)), lx, onder + lm * .3); bezet.append(lv); onder = vf["onder"]
     if not panelen and lv[0] < fp[2] and lv[2] > fp[0] and lv[1] < fp[3] and lv[3] > fp[1]: noten.append("renderlabel raakt het vak van het figuur: zelf kijken")
@@ -487,6 +493,7 @@ def maak(beeld, fmt, map_, proef, gepland=()):
                 vast = (min(min(.94 * (v[2] - v[0]) / ((f[2] - f[0]) * mw), .95 * (v[3] - v[1]) / ((onder - boven) * mh)) for f, _, v in fs), (boven + onder) / 2)
         for p, b, v in zip(pn, bronnen, vakken):
             fig, gewr = lees_vak(b, p.get("figuur")); bron = Image.open(b).convert("RGB"); kn = p.get("knip"); bron = bron.crop([round(q * z) for q, z in zip(kn, bron.size * 2)]) if kn else bron
+            if beeld.get("passend"): uit.paste(beeld["passend"], tuple(v)); v = boven_stap(v, fmt, isinstance(beeld.get("stap"), list))
             stuk, naar, k = in_paneel(bron, v, fig, proef, not p.get("midden"), bool(beeld.get("vol")), vast, beeld.get("passend"))
             uit.paste(stuk, v[:2]); eigen = pmaat and not b.stem.endswith(pmaat)
             if k and eigen: mist.append(f"{p['render']}-{pmaat}.png"); continue  # eigen, smallere camera komt nog
@@ -542,7 +549,7 @@ def ritme(rijen, rust, verzet, begin):
 
 def maak_gif(beeld, fmt, map_, uit, mb):
     """Legt de vaste opmaaklaag over alle beeldjes en zoekt de mooiste instelling die onder de grens blijft."""
-    W, H = map(int, fmt.split("x")); g = beeld["gif"]; beeld = {**beeld, "renderlabel": g.get("renderlabel", beeld.get("renderlabel", "3D render"))}
+    W, H = map(int, fmt.split("x")); g = beeld["gif"]; beeld = {**beeld, **g.get("beeld", {}), "renderlabel": g.get("renderlabel", beeld.get("renderlabel", "3D render"))}
     with tempfile.TemporaryDirectory() as werk:
         if "drietallen" in g:
             rijen, mist, op = [], [], set()
@@ -583,7 +590,9 @@ def maak_gif(beeld, fmt, map_, uit, mb):
             if g.get("stukken"): bnr = nrs[bnr]  # tijdstip in de hele opname
             laag = next((q for k, q in reversed(stappen) if bnr >= k), laag)
             im = basis.copy() if basis else Image.new("RGB", (W, H))
-            for p, v in zip(rij, vakken): im.paste(in_paneel(Image.open(p).convert("RGB"), v, None, True, passend=beeld.get("passend"))[0], v[:2])
+            for p, v in zip(rij, vakken):
+                if beeld.get("passend"): im.paste(beeld["passend"], tuple(v)); v = boven_stap(v, fmt, bool(g.get("stappen")))
+                im.paste(in_paneel(Image.open(p).convert("RGB"), v, None, True, passend=beeld.get("passend"))[0], v[:2])
             im = im.convert("RGBA"); im.alpha_composite(laag); nu = np.array(im.convert("RGB"))
             if vorige is not None:  # wat bijna niet verandert (ruis, 6 van 255) blijft staan: dat scheelt de helft van een GIF
                 stil = np.abs(nu.astype(np.int16) - vorige).max(2) <= 6; nu[stil] = vorige[stil]

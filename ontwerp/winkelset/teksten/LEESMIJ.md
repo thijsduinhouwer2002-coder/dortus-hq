@@ -38,14 +38,14 @@ Commentaar in de HTML verdwijnt bij het plakken, dus gebruik deze lijst:
 | In de beschrijving | Direct boven deze regel | Alt |
 |---|---|---|
 | 2, `2-1280x720.gif` | "3D renders of our own dog, robot and artist's mannequin." | `Animated 3D render: a dog, a robot, an artist's mannequin and a VRoid sample avatar come apart at their joints and go back together in a new pose` |
-| 6, `6-en-1920x1080.jpg` (stilbeeld) | "Still from a Blender recording with our sample robot." | `Still from a Blender recording: the Figure from rig button next to our sample robot and its rig. Text: One button: Figure from rig` |
+| 6, `6-1280x720.gif` (de GIF; in de galerij staat het stilbeeld) | "Recorded in Blender with our sample robot. Processing time cut. Colors only mark the parts." | `Blender recording: a robot with its rig, a click on Figure from rig, then the same robot in ten parts, each in its own color. Text: One button: Figure from rig.` |
 | YouTube-blok (bestaand) | "Real screen recording in Blender. Processing time cut." | |
 | 5, `5-1280x720.gif` | "3D render. A ball joint at the shoulder, a hinge at the knee." | `Animated 3D render: a shoulder ball joint tilts and a knee hinge bends, up close` |
 | 8, `8-en-1920x1080.jpg` | "3D render. Pro placed nine joints on this sample robot." | `3D render: left the free version with one joint, right Pro with nine joints on the same robot` |
 
 - **VRoid G:** 8 gewrichten, 9 delen, nek overgeslagen (`figuren/vroid-g.log`, Pro 1.2.30, Blender 5.3.0, 30 cm). Zeg nergens negen bij G. "9 of 9" gaat over een ander VRoid-figuur (D, van de gratis kit).
 - **Beeld 2 moet G laten zien.** Alt, onderschrift en `bevries.py` gaan daarvan uit; de lus van 15:27 (`kijk5/2-1280x720.gif`) heeft haar, die van 15:09 (`bevries/`) niet. Komt ook VRoid F erin, dan `VRoid sample avatars`.
-- **Komt beeld 6 later als GIF?** Dan weer: `Recorded in Blender with our sample robot. Processing time cut.`
+- **Beeld 6 als stilbeeld** (galerij, Superhive, bundel, landingspagina) heeft als onderschrift `Stills from a Blender recording with our sample robot. Processing time cut. Colors only mark the parts.` en als alt `Two stills from a Blender recording: a robot with its rig and the Figure from rig button, then the same robot in ten parts, each in its own color. Text: 1 Figure from rig. 2 See the ten parts. One button: Figure from rig.`
 - **De editor kent alles wat erin staat:** genummerde lijst, cursief, opsomming, vet, koppen en links. GEZIEN in de broncode van Gumroad, `RichTextEditor.tsx`; niet live geprobeerd.
 - **Landingspagina:** geen galerij, dus daar staan 1 (1e), 3, 4 en 7 ook in de pagina. `vul_in.py` kiest de VRoid-versie zelf: is link 3 leeg, dan komt de tekst zonder.
 
@@ -88,7 +88,7 @@ Voor `booth-pro-ja.txt`, na 29 dec, als het hoofdbeeld 1e met VRoid G erop staat
 | Free | F2 | "3D render of our sample robot. 1: before." | `3D render in two steps: a robot, then the same robot with a ball joint in the shoulder. Text: Pick a spot. Place a joint.` |
 | Free | F3 | "Recorded in Blender with the free version" | `Blender recording: placing a joint with the free version of Click Joints` |
 | Free | 8 | "3D render. Free: one ball joint, placed by hand." | `3D render: a robot with one joint, marked Free, next to the same robot with nine joints, marked Pro. Text: Place joints manually. Or use your rig.` |
-| Bundel | 6 (stilbeeld) | "Step 3 with Click Joints Pro." | `Still from a Blender recording: the Figure from rig button next to our sample robot and its rig. Text: One button: Figure from rig` |
+| Bundel | 6 (stilbeeld) | "Step 3 with Click Joints Pro." | `Two stills from a Blender recording: a robot with its rig and the Figure from rig button, then the same robot in ten parts, each in its own color. Text: 1 Figure from rig. 2 See the ten parts. One button: Figure from rig.` |
 | Bundel | 5 | boven de kop "Is it right for your character?" | `3D render: close-up of a knee hinge and a shoulder ball joint` |
 
 F3 en `tegel-bundel` bestonden om 14:45 NL nog niet. Zonder F3: laat het bijschrift van F3 weg. Op `tegel-bundel` staat een VRoid: alleen plaatsen als die gekeurd is.

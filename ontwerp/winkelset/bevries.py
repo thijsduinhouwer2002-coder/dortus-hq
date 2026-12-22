@@ -2,7 +2,7 @@
 
   python bevries.py maak --gekeurd "N4 15:40, blinde test 15:35"    kopieert beelden en tekst naar dortus-uitgaven/winkelset-2212/gumroad-def
   python bevries.py controleer                                      is er na de keuring iets veranderd?
-Set volgens N4 (22 dec, keuring 6): galerij 1e (hond, VRoid G, robot), 2, 4 en 6 als stilbeeld, 7, 3; in de tekst 2, 6, 5, 8; plus de tegel.
+Set volgens N4 (22 dec, keuring 6): galerij 1e (hond, VRoid G, robot), 2, 4 en 6 als stilbeeld, 7, 3; in de tekst 2, 6 als GIF, 5, 8; plus de tegel.
 Bij maken: --hoofd 1d     de versie met de tekenpop in plaats van de robot
            --hoofd live   het huidige hoofdbeeld blijft op plek 1 en de nieuwe zes komen erachter, zolang 1e de blinde test niet won
            --vier gif     beeld 4 weer als GIF, pas als N4 de nieuwe goedkeurt (gewoon: stilbeeld)
@@ -43,7 +43,7 @@ def jongste_render(naam, gif):
 
 
 COVERS = ["2-1280x720.gif", "4-en-1920x1080.jpg", "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", "3-en-1920x1080.jpg"]
-IN_TEKST = ["2-1280x720.gif", "6-en-1920x1080.jpg", "5-1280x720.gif", "8-en-1920x1080.jpg"]
+IN_TEKST = ["2-1280x720.gif", "6-1280x720.gif", "5-1280x720.gif", "8-en-1920x1080.jpg"]
 TEGEL, LIVE = "tegel-pro-en-1200x1200.jpg", "oud-live/gumroad/click-joints-pro_cover-1.jpg"
 
 

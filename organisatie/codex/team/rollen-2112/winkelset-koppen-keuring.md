@@ -112,3 +112,17 @@ De tekst klopt met het beeld: "up to nine joints" past bij G met 8, en "some joi
 - **Kan, de opening is techniek.** Iemand uit een Short wil eerst zijn eigen figuur zien. Boven "Select a character with a supported rig": `Your avatar, your game hero, your own design: in parts that move.`
 
 **Nog open:** de zwarte streep in het haar van G staat ook in het beeld van 15:43.
+
+# Nieuw stilbeeld 6 met twee stappen (V1, 22 dec 16:32 NL)
+Bekeken: `winkelset-2212/winkel-6b/6-en-1920x1080.jpg`. De tien delen zijn te tellen. De kleuren zijn die van de Blender-weergave Random, één per deel (`opname_blender.py`, KLEUR=RANDOM); een koper ziet ze niet vanzelf.
+**Akkoord: ja, dit beeld is duidelijker dan het vorige.**
+
+| Punt | Oordeel | Tekst |
+|---|---|---|
+| Label | **ja** | `Stills from a Blender recording` |
+| Kop | **ja** | `One button: Figure from rig`. Die knop maakt alle delen; de tweede stap laat ze alleen zien. |
+| Pil 2 | **ja, "2 See the ten parts" is beter** | Met "2 Exploded view" lijkt het alsof je twee knoppen nodig hebt, en dat botst met de kop. De knop Exploded view blijft in beeld. In het Japans dezelfde wijziging: `2 10パーツを確認` (geen moedertaalcontrole). |
+| Alt | **ja, met de nieuwe pil** | `Two stills from a Blender recording: a robot with its rig and the Figure from rig button, then the same robot in ten parts, each in its own color. Text: 1 Figure from rig. 2 See the ten parts. One button: Figure from rig.` |
+| Onderschrift in de tekst | **ja, met een korte zin erbij** | `Stills from a Blender recording with our sample robot. Processing time cut. Colors only mark the parts.` |
+
+**614 seconden:** klopt met stap 2 in de tekst ("a detailed one 10 minutes or more"). In het beeld zelf staat ook "Each joint can take minutes". Geen extra zin nodig.

@@ -34,6 +34,10 @@
      "goud": "関節入りパーツ",
      "formaten": [
       "1200x1200"
+     ],
+     "stap": [
+      "1 Figure from rig",
+      "2 10パーツを確認"
      ]
     }
    },
@@ -58,19 +62,22 @@
       "vanaf": "begin"
      },
      {
-      "tekst": "2 Exploded view",
+      "tekst": "2 See the ten parts",
       "vanaf": "klik_uit_elkaar-18"
      }
     ],
-    "renderlabel": "Blender recording · processing time cut"
+    "renderlabel": "Blender recording · processing time cut",
+    "beeld": {
+     "kop_onder": false
+    }
    },
    "passend": "#181F29",
    "stap": [
     "1 Figure from rig",
-    "2 Exploded view"
+    "2 See the ten parts"
    ],
    "kop_onder": true,
-   "alt": "Two stills from a Blender recording: a robot with its rig and the Figure from rig button, then the same robot in ten colored parts with Exploded view on. Text: One button: Figure from rig.",
+   "alt": "Two stills from a Blender recording: a robot with its rig and the Figure from rig button, then the same robot in ten parts, each in its own color. Text: 1 Figure from rig. 2 See the ten parts. One button: Figure from rig.",
    "per_formaat": {
     "1200x1200": {
      "panelen": [
@@ -92,7 +99,8 @@
       }
      ]
     }
-   }
+   },
+   "onderschrift": "Stills from a Blender recording with our sample robot. Processing time cut. Colors only mark the parts."
   },
   {
    "naam": "6-klik",

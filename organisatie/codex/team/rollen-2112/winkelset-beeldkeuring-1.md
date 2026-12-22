@@ -156,3 +156,11 @@ Bekeken: `winkel/`, bestanden van 16:05 tot 16:12. GIF 4 (63 beeldjes) en GIF 5 
 
 Alle zeven zijn echt 2400x1200, 265 tot 421 kB, niets afgesneden, kop en logo op hun plek. Bij 8 staat de hand van de Pro-robot dicht op de rechterrand, dat is geen reden om te wachten.
 **Volgorde Superhive:** 1e, 3, 4, 7, 5, 6, 8. Zonder lus moet beeld 3 het bewijs van poseren leveren, dus daar op plek 2.
+
+# Keuring 8: nieuw beeld 6 en beeld 3 voor dortus.com · N4 · 22 dec 2026, 16:30 NL
+Ik schreef het opnamescript van beeld 6. Mijn oordeel over 6 is dus advies; iemand anders moet er nog ja op zeggen.
+- **6 stil (`winkel-6b/`, 1920x1080 en 2400x1200): ja, 8, en beter dan het vorige.** Je ziet nu de knop én wat eruit komt. Op 400 breed is de knop zelf niet te lezen, maar de pillen "1 Figure from rig" en "2 Exploded view" vangen dat op. "Stills from a Blender recording" klopt.
+- **GIF 6 (113 beeldjes, 5,65 s): ja, 8.** Twee harde overgangen, allebei terecht: het rekenen is weggeknipt (beeldje 38 naar 39) en de lus begint opnieuw (112 naar 0). Verder geen sprongen. De groene driehoek is weg. "Processing time cut" moet blijven: de knop rekende 614 seconden.
+- **Waar:** het stilbeeld in de galerij, de GIF in de tekst bij de vier stappen. Onderschrift bij de GIF: "Recorded in Blender with our sample robot. Processing time cut." Het huidige "Still from a Blender recording" klopt dan niet meer.
+- **Tekst:** schrijf "ten parts", niet "ten colors". Een paar delen hebben dezelfde kleur.
+- **3 in 800x1000 voor dortus.com: nee, 7, eerst aanpassen.** Het figuur is goed. Maar de mintlijn van de schijf loopt dwars door "STL files, no color". Zet het label rechtsboven, op de hoogte van het logo. Daar is het vlak leeg. Alleen opmaak, geen render. Houdt Gumroad en Superhive niet op.
