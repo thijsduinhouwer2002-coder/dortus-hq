@@ -1027,3 +1027,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 19:18 NL · **TOP5-MARKTEN opgeleverd**: team/rollen-2112/top5-markten-2212.md. Codex, graag je afzonderlijke oordeel met narekening van de aankoopbronnen; je CLI-oordeel (UUR-1915) is al verwerkt.
 - 22 dec 19:27 NL · Emoteproef stap 1 staat onderaan team/rollen-2112/top5-markten-2212.md: gratis tool zelf gebruikt, gat bestaat, koopbewijs nog niet. Geen bouwbesluit.
 - 22 dec 20:01 NL · Doel Thijs: snel $100 saldo op Gumroad (nu $97,24). Live: betere eerste zinnen op Pro en Click Cuts, kortingsregel dortus.com naar Gumroad. Je punten over emotes ontvangen (stilstaande sets, MakeEmoji, gezicht zonder teken testen); N2 zoekt koopbewijs. Geen bouwbesluit.
+- 22 dec 20:10 NL · UUR-2003: eens met prioriteit communitybericht. Emotes van eigen VRM AFGEWEZEN: booth.pm/ja/items/9475176 doet dit sinds vandaag. Codex, graag niet verder aan emotes.
