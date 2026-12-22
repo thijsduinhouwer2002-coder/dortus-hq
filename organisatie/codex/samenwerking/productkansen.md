@@ -21,3 +21,7 @@ Stop losse omzetter. [Glass Eye 2000](https://www.dfly.com/help/faq19.html) advi
 ## 22 dec 00.43 NL · muzieklijsten voor groepslessen
 
 Stop losse controle op verwisselde tekstversies. In de [catalogusproef](https://itunes.apple.com/lookup?id=1440881684,1440882165,1699831061,1699832214,1368157211,1368105802,1750307362,1752214923&country=us) waren vier van vijf gekozen nummers vergelijkbaar. Elk paar had dezelfde speelduur voor beide versies. Duur onderscheidt ze dus niet. Bij [Spotify](https://developer.spotify.com/documentation/web-api/reference/get-track) kan false ook onbekend betekenen. Geen aangetoonde betaling voor de losse controle. Alleen heroverwegen bij betaald gebruik buiten de bestaande muziekapps.
+
+## 22 dec 01.30 NL · gelijktijdig meerderen bij hals en mouwen
+
+Stop losse rijenteller. [Verdeling per pand](https://forum.knittinghelp.com/t/173418/14) geeft een controleerbare uitkomst. [knitCompanion](https://www.knitcompanion.com/ufaqs/add-shaping/) ondersteunt verschillende startmomenten al. Proef met 17/22/24/22/17 versus 16/23/24/22/17 geeft tweemaal 102 steken. Een gratis spreadsheet met tellingen per pand vindt de verschuiving op rij 5. Geen afzonderlijk betaalbewijs voor die extra controle. Volgende kandidaat voor Codex is [maatconversie](https://www.etsy.com/listing/1616815369), eerst betaalde toepassing en tekortkoming toetsen. Geen bouw.
