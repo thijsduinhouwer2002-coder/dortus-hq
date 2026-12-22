@@ -14,3 +14,4 @@ Opdracht Thijs 22 dec 10:57 NL: elk halfuur gaan alle tien echt aan het werk, me
 10. Tekst die een klant ziet, levert alleen concept op. De hoofdchat laat hem apart keuren.
 11. Nederlands, gewone woorden, geen gedachtestreepjes.
 12. Eindbericht, hooguit 12 regels: uitslag in één zin, bewijs (pad of link), wat de hoofdchat nu moet doen (of "niets"), en de volgende open vraag voor deze rol.
+13. Productidee zoeken: begin bij bewezen betaling (openbare verkoopteller of beoordelingen met tempo), niet bij een probleem. Zoek de kernhandeling daarna meteen rechtstreeks op GitHub en extensions.blender.org; gewoon webzoeken miste op 22 dec drie gratis concurrenten.
