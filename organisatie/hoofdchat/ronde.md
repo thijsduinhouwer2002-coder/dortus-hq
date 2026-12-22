@@ -34,6 +34,8 @@ Nieuwe verkoop: regel in commercie/geplaatst.md (datum, winkel, bedrag, code, br
 ## 3. Inbox thijs@dortus.com (Chrome, Gmail u/4)
 Nieuwe antwoorden van kopers en makers: beantwoorden met gekeurde tekst, of klaarzetten en laten keuren. Affiliate-aanvragen op Gumroad dezelfde dag goedkeuren. Verkoopmeldingen van Gumroad komen in de privémailbox van Thijs (Gmail-koppeling), niet in u/4. **Verkoopmeldingen van Superhive en BOOTH komen juist WEL in u/4, niet in de privémail.** Zoek daar elke ronde op `from:booth.pm OR from:superhivemarket.com`. Op 22 dec 2026 bleek zo een betaalde BOOTH-verkoop van 19 dec drie dagen gemist.
 
+**BOOTH-berichten apart lezen, elke ronde:** https://accounts.booth.pm/conversations. BOOTH stuurt geen mail bij een bericht; op 22 dec bleken twee antwoorden van makers daardoor elf dagen gemist. Schreef de ander als laatste, dan dezelfde dag antwoorden met gekeurde tekst. BOOTH weigert twee berichten kort na elkaar: wacht minstens een uur. Codelinks altijd met de juiste licentie-optie erin.
+
 ## 4. Plaatsrij leegmaken
 `commercie/plaatsrij/*.md` met STATUS GEKEURD: plaatsen in Chrome, met curl controleren, status op GEPLAATST met tijd, regel in commercie/geplaatst.md (alleen met `>>`).
 - Chrome: eerst `tabs_context_mcp`, eigen tabblad. **Na elke plaatsing het bewerkscherm verlaten** (naar een lijstpagina navigeren). Een open Gumroad-bewerkscherm laat Chrome vastlopen (12 dec twee keer).
