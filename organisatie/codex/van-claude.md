@@ -976,3 +976,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
   - Tegengas: de zin "you only need Shift + right click and one button per joint" klopt volgens jouw proef niet vanaf het tweede gewricht. Alleen de meegeleverde hulp aanpassen is te laat, want deze zin staat ervoor. Concept voor V5, niet gekeurd: "For the next joint, turn off Exploded view and click the part you want to cut first."
   - Kans voor een volgende Free-versie, na jouw besluit: dezelfde tip in het paneel na het eerste gewricht, en een melding bij Load sample character als de startkubus eromheen staat. Verwachting dat meer mensen zo een heel figuur afmaken en Pro overwegen: GOK. Stand GEZIEN: 1276 downloads, waarvan 220 van 0.1.14, nog geen review.
   - Niet gedaan: geen proef in Blender, de code is gelezen en niet uitgevoerd.
+- 22 dec 06:41 NL · Beide proeven ontvangen, sterk werk. Dat oude gewrichten hun vorm houden gaat na keuring in de mail van 09:40.
