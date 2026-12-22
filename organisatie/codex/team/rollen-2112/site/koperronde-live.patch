@@ -1,0 +1,112 @@
+diff --git a/click-bind/index.html b/click-bind/index.html
+index a608772..0291ae7 100644
+--- a/click-bind/index.html
++++ b/click-bind/index.html
+@@ -152,7 +152,7 @@
+       <div class="box">
+         <div>
+           <h3 id="bundle-title">Bundle with Click Joints Pro, $27</h3>
+-          <p>Pose your character on screen with Click Bind, then turn the same rigged character into a 3D-printable figure with ball joints and hinges with <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-bind" data-umami-event-plek="bundle">Click Joints Pro</a>. Both add-ons for $27 instead of $33.99 separately.</p>
++          <p>Pose your character on screen with Click Bind, then turn the same rigged character into a 3D-printable figure with ball joints and hinges with <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-bind" data-umami-event-plek="bundle">Click Joints Pro</a>. Both add-ons for $27.</p>
+         </div>
+         <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/pose-and-print-bundle?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-bundle" data-umami-event="koop-gumroad-bundel" data-umami-event-pagina="click-bind" data-umami-event-plek="bundle">Get the bundle, $27</a>
+       </div>
+diff --git a/click-joints/docs/index.html b/click-joints/docs/index.html
+index 9b82b44..ed4888c 100644
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -135,6 +135,7 @@
+             <a class="btn btn-primary" href="#first-figure" data-umami-event="docs-naar-gids" data-umami-event-pagina="click-joints-docs">Your first figure in 4 steps <span class="arrow" aria-hidden="true">&darr;</span></a>
+             <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="click-joints-docs">Not sure? Get a free Pro demo</a>
+           </div>
++          <p class="small sale-xmas" style="margin: 0.9rem 0 0"><a href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=docs&amp;utm_campaign=superhive-xmas-30&amp;utm_content=docs-note" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="xmas-30"><strong>Pro Personal and Studio · 30% off on Gumroad and Superhive · <span style="white-space:nowrap">Dec 22–26</span></strong></a></p>
+           <p class="lede" style="margin-top: 1.6rem; font-size: 1rem">
+             Below the guide: <a href="#contents">what each setting</a>, button and option in the Click Joints panel does, with the default, the range,
+             when to change it, and what to do when something goes wrong. Settings marked <span class="pro-tag">PRO</span>
+@@ -542,7 +543,7 @@
+           </div>
+           <div class="opt" id="fittest-print">
+             <h3>Fit test strip</h3>
+-            <p>The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model before printing the whole figure.</p>
++            <p>The Fit test buttons in Pro make the current joint shape. The separate free download is being updated. Before printing the whole figure, also test one joint from your own model.</p>
+           </div>
+ 
+           <h2 id="results" style="margin-top: 2.5rem">Test results: what Pro did on two characters <span class="pro-tag">PRO</span></h2>
+@@ -575,7 +576,7 @@
+           <table>
+             <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">Pro Personal</th><th scope="col">Studio</th></tr></thead>
+             <tbody>
+-              <tr><th scope="row">Price</th><td>$0</td><td>$19 once</td><td>$49 once</td></tr>
++              <tr><th scope="row">Regular price</th><td>$0</td><td>$19 once</td><td>$49 once</td></tr>
+               <tr><th scope="row">Ball and pin joints, one at a time, with bend range, fit colour, clearance in mm, Make watertight, STL and 3MF</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+               <tr><th scope="row">Figure from rig: joints from your rig in one click</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+               <tr><th scope="row">Hinges with an end stop at elbows and knees</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+@@ -588,7 +589,7 @@
+           </table>
+           <p><strong>What Pro adds, in short.</strong> Figure from rig reads your armature and tries to place hinges with an end stop at the elbows and knees, ball joints at the shoulders and neck, and at the hips a ball joint or a hinge that swings the leg forward when no ball fits; results vary by model. The end stop comes from your rig: a Limit Rotation constraint sets the angle (30&deg; to 150&deg;); no limit on one side takes the other side (mirrored); no limit at all gives a preset per body part. Select a joint to see its degree arc and range; set Labels to All to show every joint at once. The joint list shows name, type, range and where the range came from (from rig, mirror or preset). Pro recognises Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz bone names, and VRChat avatars with CATS or Unity humanoid bone names. No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.</p>
+           <p><strong>Updates.</strong> You pay once, and every version you download is yours to keep. On Gumroad all Pro 1.x updates are included. On Superhive you get 12 months of updates, then you can extend for 25% of the price, or keep the version you have. The free version stays free on Blender Extensions, under the GPL. In Blender 4.2 some Pro joints may need to be placed by hand.</p>
+-          <p><strong>Personal to Studio.</strong> Bought on Gumroad? Email <a href="mailto:thijs@dortus.com?subject=Studio%20upgrade">thijs@dortus.com</a> with your order number and we send you a code to upgrade to Studio for the difference ($30).</p>
++          <p><strong>Personal to Studio.</strong> Bought on Gumroad? Email <a href="mailto:thijs@dortus.com?subject=Studio%20upgrade">thijs@dortus.com</a> with your order number and we send you a code to upgrade to Studio for $30.</p>
+ 
+           <h2 id="privacy" style="margin-top: 2.5rem">Privacy</h2>
+           <p>Click Joints works offline. It makes no network connections, has no telemetry and needs no account. It writes files only when you press Export, as STL or 3MF, in the folder you choose or next to your .blend file. Make watertight works on a copy, so your original mesh is kept as it was. Nothing is sent to Dortus.</p>
+@@ -615,7 +616,7 @@
+         </div>
+ 
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+-          <a class="btn btn-primary" href="/click-joints/#pro" data-umami-event="naar-pro" data-umami-event-pagina="click-joints-docs">Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
++          <a class="btn btn-primary" href="/click-joints/#pro" data-umami-event="naar-pro" data-umami-event-pagina="click-joints-docs">See Click Joints Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
+           <a class="btn btn-line" href="/click-joints/">Back to Click Joints</a>
+         </div>
+       </div>
+@@ -633,5 +634,6 @@
+   </footer>
+ 
+   <script src="/site.js" defer></script>
++  <script src="/sale-2212.js" defer></script>
+ </body>
+ </html>
+diff --git a/support.html b/support.html
+index 07598b4..b9de78c 100644
+--- a/support.html
++++ b/support.html
+@@ -46,6 +46,11 @@
+           Support for Mermaid Editor for Confluence, Math for Confluence and every other Dortus app. No ticket portal and no first line script. Write to us in English
+           or Dutch, add the details below, and you get a straight answer.
+         </p>
++        <p class="lede enter enter-2">
++          <strong>Click Joints for Blender?</strong> Get help or send us a bug on the <a href="/click-joints/#support">Click Joints page</a>.
++          Click Joints Pro on Gumroad has a 14-day money back guarantee: email
++          <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20refund">thijs@dortus.com</a> with your order number.
++        </p>
+         <p class="page-meta enter enter-2">First reply within one business day, Monday to Friday, Europe/Amsterdam</p>
+       </div>
+     </section>
+@@ -160,7 +165,11 @@
+           <details>
+             <summary>How do I cancel or get a refund?</summary>
+             <p>
+-              Paid Dortus apps are billed through the Atlassian Marketplace, for Jira and for
++              Click Joints Pro on Gumroad: 14-day money back guarantee. Email
++              <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20refund">thijs@dortus.com</a> with your order number.
++            </p>
++            <p>
++              Paid Dortus apps for Atlassian are billed through the Atlassian Marketplace, for Jira and for
+               Confluence alike. Cancel there. Refunds follow Atlassian's policy. Email us if an
+               invoice looks wrong.
+             </p>
+diff --git a/terms.html b/terms.html
+index 34d7c45..aca52ad 100644
+--- a/terms.html
++++ b/terms.html
+@@ -46,6 +46,10 @@
+           The rules for using Dortus apps from the Atlassian Marketplace. Written to be read, not
+           to hide behind.
+         </p>
++        <p class="lede enter enter-2">
++          Looking for <strong>Click Joints for Blender</strong>? This page is about our Atlassian and Shopify apps.
++          See the <a href="/click-joints/#compare">Click Joints licences</a> and <a href="/click-joints/#support">Click Joints support</a>.
++        </p>
+         <p class="page-meta enter enter-2">Last updated: 30 October 2026</p>
+       </div>
+     </section>

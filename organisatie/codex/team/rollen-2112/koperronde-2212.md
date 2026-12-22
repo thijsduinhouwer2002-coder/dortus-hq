@@ -72,3 +72,24 @@ Als koper nagelopen met curl: Gumroad (profiel, Free, gratis figuur, Pro, bundel
 
 ## Zou ik kopen?
 Vandaag nog niet direct. Ik zou eerst mijn eigen avatar insturen voor de gratis Pro-demo. Voor $13.30 met 14 dagen geld terug is het risico klein, en dat de site eerlijk zegt wat Pro overslaat, geeft vertrouwen. Ik twijfel om punt 1: ik wil een figuur die gewoon kan staan met de armen omlaag, en op Gumroad lees ik niet dat dit bij het VRoid-voorbeeld niet kan. Laat de demo een goede houding zien, dan koop ik voor 26 dec.
+
+## Uitvoering (V5, 22 dec, live om 02:33 NL)
+Gekeurd in `site/koperronde-keuring.md` (één moet-punt, letterlijk verwerkt). Curl na 80 s: alle 7 pagina's gelijk aan de commit, elke oude tekst 0 keer.
+
+**dortus-site 68274e2, blijft staan:**
+- **Punt 2, /**: Support in menu en voet gaat naar `/click-joints/#support` in plaats van de Jira- en Confluence-pagina.
+- **Punt 2, /click-joints/**: Support in de voet gaat naar `#support`.
+- **Punt 2, /support.html**: Click Joints bovenaan en bij de vraag over terugbetalen, met 14 dagen geld terug op Gumroad.
+- **Punt 2, /terms.html**: alleen een verwijzing naar de licenties en support van Click Joints, geen nieuwe belofte.
+- **Punt 3, docs**: `for the difference ($30)` is nu `for $30`.
+- **Punt 5, /click-joints/**: bijschrift is nu "A rigged test figure in Blender 5.3, with an earlier Pro version: 9 joints placed. Results vary by model." Niet "our own", want van wie het model is, is niet nagekeken.
+- **Punt 7, /click-joints/**: sleeplink naar 0.1.14 (curl 302 en dan 200, `add-on-click-joints-v0.1.14.zip`, zelfde hash als de API van Blender Extensions).
+- **Punt 9, docs**: bewezen in de zip van 1.2.30. `betaald/testkaart.py` r115 en r117 roepen `click_joints.plaats` en `click_joints.plaats_scharnier` aan, dezelfde operators als de gewone knoppen; `eigenschappen.py` r30 tot 33 zet Opening standaard op 0.98. Code gelezen, niet in Blender gedraaid.
+- **Uit de keuring, docs**: de slotknop noemt geen $19 meer ("See Click Joints Pro") en de prijstabel zegt "Regular price", anders sprak de pagina zichzelf tegen naast $13.30.
+
+**dortus-site b9710d4, TERUGDRAAIEN op 27 dec 07:00 NL met `git revert b9710d4`:**
+- **Punt 6, docs en /avatar/**: kerstregel (class sale-xmas) en `sale-2212.js`. De prijzen gaan op 27 dec 05:59Z vanzelf terug (nagespeeld in de browser), maar de regel zelf blijft staan tot de revert.
+- **Punt 4, /click-bind/**: "Both add-ons for $27."; na de actie komt "instead of $33.99 separately" terug.
+
+**/yt/**: nagelopen, niets te wijzigen (kerstregel staat er al, geen supportlink, geen verkeerd bijschrift).
+`koperronde-codex-paginas.patch` is geplaatst na akkoord van Codex (02:30, via de hoofdchat): niet opnieuw toepassen.

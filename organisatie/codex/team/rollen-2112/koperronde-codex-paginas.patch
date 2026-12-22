@@ -1,0 +1,72 @@
+diff --git a/avatar/index.html b/avatar/index.html
+index 2351adb..740e955 100644
+--- a/avatar/index.html
++++ b/avatar/index.html
+@@ -113,6 +113,7 @@
+         <div class="avatar-actions">
+           <div class="actions-row"><a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=avatar&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="avatar" data-umami-event-plek="hero">Get Pro · $19 <span aria-hidden="true">→</span></a>
+           <a class="btn trial" href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="avatar">Free sample kit</a></div>
++          <p class="sale-xmas"><a href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=avatar&amp;utm_campaign=superhive-xmas-30&amp;utm_content=avatar-note" data-umami-event="koop-superhive-pro" data-umami-event-pagina="avatar" data-umami-event-plek="xmas-30"><strong>Pro Personal and Studio · 30% off on Gumroad and Superhive · <span style="white-space:nowrap">Dec 22–26</span></strong></a></p>
+           <p>Personal · One payment · Pro 1.x updates included. Tax may apply. <a href="/click-joints/#compare">Compare licences</a></p>
+           <p>Results vary by rig. Check every joint before printing.</p>
+           <div class="more-links"><a class="btn btn-line" href="#how">How it works</a> <a href="/click-joints/docs/#first-figure" data-umami-event="beginnersgids" data-umami-event-pagina="avatar" data-umami-event-plek="hero">Beginner guide</a> <a class="mail-link" data-umami-event="mail-link" data-umami-event-plek="avatar-hero" href="mailto:?subject=Click%20Joints%20Pro%20for%20my%20avatar&amp;body=https%3A%2F%2Fdortus.com%2Favatar%2F">Email yourself this page</a></div>
+@@ -208,5 +209,6 @@
+   </footer>
+ 
+   <script src="/site.js" defer></script>
++  <script src="/sale-2212.js" defer></script>
+ </body>
+ </html>
+diff --git a/click-joints/index.html b/click-joints/index.html
+index 9279485..0970555 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -167,7 +167,7 @@
+             <h3>Preview how far the knees bend.</h3>
+             <p>Figure from rig reads your armature and places hinges with an end stop at the elbows and knees. Results vary by model. No rig? Six body-part buttons do it by hand.</p>
+           </div>
+-          <figure><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a rigged figure with a hinge at each elbow and knee and a ball joint at shoulders, hips and neck, a degree number at every joint, and the joint list in the panel." width="1600" height="900" loading="lazy" /><figcaption>Pro in Blender 5.3 placed 9 of 9 joints on the VRoid sample avatar. Results vary by model.</figcaption></figure>
++          <figure><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a rigged figure with a hinge at each elbow and knee and a ball joint at shoulders, hips and neck, a degree number at every joint, and the joint list in the panel." width="1600" height="900" loading="lazy" /><figcaption>A rigged test figure in Blender 5.3, with an earlier Pro version: 9 joints placed. Results vary by model.</figcaption></figure>
+         </div>
+         <div class="feat">
+           <div class="feat-text">
+@@ -270,7 +270,7 @@
+             <a class="btn gold" href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints" data-umami-event-plek="install" data-umami-event-versie="0.1.14">Download free (zip, 0.1.14)</a>
+             <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Blender Extensions</a>
+           </div>
+-          <p>Blender 4.2 or newer. Install the zip as in step 1 above; remove the Blender Extensions copy first. Or drag <a href="https://extensions.blender.org/download/sha256:6213fb5b9f9ebec46b9cff6369d4e6ad45d2c60c99843e833c9aa61cc09a2047/add-on-click-joints-v0.1.11.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&amp;blender_version_min=4.2.0" data-umami-event="gratis-sleeplink" data-umami-event-pagina="click-joints">this link</a> into Blender; that version updates itself.</p>
++          <p>Blender 4.2 or newer. Install the zip as in step 1 above; remove the Blender Extensions copy first. Or drag <a href="https://extensions.blender.org/download/sha256:00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c/add-on-click-joints-v0.1.14.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&amp;blender_version_min=4.2.0" data-umami-event="gratis-sleeplink" data-umami-event-pagina="click-joints">this link</a> into Blender; that version updates itself.</p>
+           <p class="small">No account. GPL, <a href="https://github.com/thijsduinhouwer2002-coder/click-joints">source on GitHub</a>. Happy with it? A rating on <a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Blender Extensions</a> helps.</p>
+         </div>
+         <div id="fit-test">
+@@ -342,7 +342,7 @@
+   <footer>
+     <div class="wrap">
+       <div>&copy; 2026 Dortus</div>
+-      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/docs/">Docs</a><a href="/click-joints/press/">Press kit</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a></nav>
++      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/docs/">Docs</a><a href="/click-joints/press/">Press kit</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="#support">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a></nav>
+       <p class="other">Guides: <a href="/click-joints/gids/ball-joint-3d-print-blender/">ball joint in Blender</a> &middot; <a href="/click-joints/gids/articulated-figure-3d-print-blender/">articulated figure from your rig</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character</a> &middot; <a href="/click-joints/gids/ai-3d-model-poseable/">Meshy or Tripo character</a> &middot; <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid avatar to 3D print</a> &middot; <a href="/avatar/vroid-figure/" data-umami-event="naar-vroid-figure" data-umami-event-pagina="click-joints">VRoid figure that moves</a> &middot; <a href="/click-joints/gids/">all guides</a> &middot; <a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="click-joints">documentation</a></p>
+       <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
+     </div>
+diff --git a/index.html b/index.html
+index 354daaa..d928c17 100644
+--- a/index.html
++++ b/index.html
+@@ -76,7 +76,7 @@
+   <header>
+     <div class="wrap">
+       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
+-      <nav aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Joints</a><a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="nav">VRoid avatars</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="nav">Beginner guide</a><a href="/support.html">Support</a></nav>
++      <nav aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Joints</a><a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="nav">VRoid avatars</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="nav">Beginner guide</a><a href="/click-joints/#support">Support</a></nav>
+     </div>
+   </header>
+ 
+@@ -247,7 +247,7 @@
+   <footer>
+     <div class="wrap">
+       <div>&copy; 2026 Dortus</div>
+-      <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="naar-ja" data-umami-event-pagina="home" data-umami-event-plek="footer">日本語</a></nav>
++      <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/click-joints/#support">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="naar-ja" data-umami-event-pagina="home" data-umami-event-plek="footer">日本語</a></nav>
+       <p class="other">For creators: <a href="/click-joints/#creators" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
+       <p class="other"><a href="/click-joints/gids/">Guides</a>: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> &middot; <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatar to 3D print</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a> &middot; <a href="/click-joints/gids/make-model-poseable-3d-print/">Make a model poseable</a> &middot; <a href="/click-joints/gids/ball-joint-3d-print-blender/">Ball joints in Blender</a> &middot; <a href="/click-joints/gids/print-in-place-joints/">Print-in-place joints</a></p>
+       <p class="other">Other tools: <a href="/click-cuts/">Click Cuts</a> &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>

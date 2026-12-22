@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261222T013513",
+   "namespace": "dortus",
+   "value": "Tijdelijke actieteksten op dortus.com in een eigen commit zetten, los van blijvende fixes: dan is terugdraaien een git revert. Prijs-script raakt alleen Gumroad-links, dus knoppen naar #pro met een vaste prijs spreken de actie tegen",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797903313658,
+   "updatedAt": 1797903313658
+  }
+ ]
+}
