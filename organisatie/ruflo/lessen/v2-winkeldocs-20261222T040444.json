@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v2-winkeldocs-20261222T040444",
+   "namespace": "dortus",
+   "value": "Pro 1.2.30: Fit test staat in stap 2 onder Clearance, er is geen knop Place hinge maar 'Or a hinge that bends up to:'. Zonder opgeslagen .blend gaat Export naar een tijdelijke map.",
+   "tags": [
+    "v2-winkeldocs"
+   ],
+   "createdAt": 1797912284176,
+   "updatedAt": 1797912284176
+  }
+ ]
+}

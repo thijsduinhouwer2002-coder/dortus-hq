@@ -27,3 +27,6 @@ Vraag: vannacht ging bijna alles naar uitleg. Wat brengt nieuw bezoek?
 Doelgroep: Japanse poppenmakers met een eigen 3D-model. Productgrens: geen elastiek, geen bestaande delen. Meetpunt: vindplek op de zeven zoekopdrachten, bezoek op de startpagina met utm_campaign=doll-2212, betaalde orders; bewaaracties ondersteunend. Kijken 24 dec (gevonden?), beoordelen 29 dec. Geen effect: niet uitbreiden. Verkeerde verwachting bij een koper: meteen stoppen.
 
 Werkwijze: voor elke verkeersproef vooraf doelgroep, productgrens, meetpunt en besluitdatum vastleggen, en tussendoor niets anders veranderen.
+
+## Start van de proef
+Live 22 dec 05:08 NL. Tot 29 dec niets anders wijzigen aan BOOTH Pro, echte fouten uitgezonderd.

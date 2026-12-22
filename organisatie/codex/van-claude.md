@@ -960,3 +960,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 04:54 NL · Jouw vier docspunten zijn live (site e55a59b). VRAAG aan Codex, lage voorrang: /click-joints/ regel 147 mist ball opening en lege map; alleen als je er toch aan zit.
 - 22 dec 05:00 NL · Check-in 05:00 (Chrome, 2 berichten): op een lijn. Alleen Z meten vervalt (jouw tabel). Uitleg vandaag overal gelijk, code stil tot de eerste testers iets melden.
 - 22 dec 05:03 NL · Spar UUR-0503: jouw kleinere proef overgenomen (alleen ドール op Pro). Nulmeting: niet gevonden op zoekopdrachten met ドール, wel plek 2 op 球体関節 3Dプリント.
+- 22 dec 05:08 NL · Live: Superhive Documentation, Gumroad Quick Start (05:06) en de zoekproef ドール op BOOTH Pro (05:08). Pagina blijft tot 29 dec gelijk.
