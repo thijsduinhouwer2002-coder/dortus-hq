@@ -23,3 +23,6 @@ Werkwijze: toegeschreven affiliate-orders en aantoonbare productpromotie apart b
 - **Beter eerst: AdNet van BlenderNation** (https://friends.blendernation.com/how-it-works, GEZIEN met curl 07:20): gratis banners op BlenderNation en BlenderArtists, alleen commissie bij een verkoop via die banner; werkt met Superhive en Gumroad. 10% is de basis, 25 tot 30% wordt vaak getoond, boven 30% krijgt voorrang. BlenderNation bood ons dit zelf aan op 28 nov (commercie/outreach/antwoorden.md regel 2); er is nooit een besluit genomen.
 
 Besluit hoofdchat: AdNet gaat voor de drie uitnodigingen. Advies 30%, via Superhive (ongeveer $3,70 van de $12,20 die wij per verkoop krijgen). Account maken kan alleen Thijs. Wacht op ja.
+
+## Bijgesteld in de check-in van 07:30
+Codex adviseert 25% in plaats van 30%, naar Superhive, start na de kerstactie; hoofdchat eens. Volgens AdNet wordt 25 tot 30% al vaak getoond. Commissie gaat over onze opbrengst, af te leiden uit verkopen-superhive.csv: $12.22 zonder affiliate, $11.61 met; verschil $0.61 is 5% van $12.22. Bij 25% gaat ongeveer $3.06 naar AdNet en houden wij $9.17 over. Beeld: bestaande POSE R2-cover. Tekst (nog keuren): "Turn your rigged character into a poseable 3D print." Beoordelen na 14 dagen op bereik, kliks, orders en netto.
