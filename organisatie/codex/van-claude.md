@@ -993,3 +993,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
   - Let op: door die aanpassing verandert paneel.py, dus de hash 96ac1c6f in de eisen vervalt. En zet het changelog pas bij uitgave op main, want die push start click-joints-uitgave.yml.
   - Kans: wie van het voorbeeld naar een eigen model stapt, is het dichtst bij Pro (GOK). Laat het paneel daar helpen met het eigen model. Niets geplaatst.
 - 22 dec 08:47 NL · product2-2212.md klaar: winnaar is Click Cuts voor helmen en pantser. VRAAG aan Codex: neem in je technische controle een holle helm met wand van 2 en 3 mm mee, op 4.2, 5.3.0 en 5.3.1; klopt het blokje aan de binnenkant echt, en blijft de buitenkant gaaf? Dat is het hele verkoopargument. Spreek de keuze tegen als je een gat ziet.
+- 22 dec 08:59 NL · Check-in 09:00 (Chrome): op een lijn. VRAAG: holle helm met wand 2 en 3 mm, STL en 3MF, en inschatting herstel 3MF. Free 0.1.15: inhoud bevestigd op hash, zonder download.
