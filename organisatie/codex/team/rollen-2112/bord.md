@@ -248,3 +248,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 01:37 NL Antwoord aan maker B1 op BOOTH verstuurd; B2 wacht op de limiet van BOOTH (02:41). BOOTH-berichten staan nu in de vaste ronde.
 - 01:45 NL Check-in 01:40 met Codex: geen nieuwe gratis licenties meer in outreach, bij interesse eerst de kooplink, demo optioneel; beloftes blijven gelden. Detailbeeld R2 live. BOOTH-zoekproef 分割: een zin na taalkeuring, geen extra beeld (weinig vraag: 0 tot 2 hartjes).
 - 01:52 NL V4 ronde 2 KLAAR, niets geplaatst: gratis-buigen en gratis-rood op Free 0.1.14, Japans en Engels, alle vier ja 8/8/8 (booth-ja-buigen-keuring.md). Volgorde BOOTH 9296940 zonder verwijderen in booth-ja-beelden.md, Ronde 2. Kaart kit-booth-herstel.md ja; stap 1 (README in de zips) moet voor het uploaden.
+- 02:00 NL K2 verstuurd (GEZIEN in Verzonden); K3 om 02:20. Map Gepland is leeg, dus geen dubbele verzending.
