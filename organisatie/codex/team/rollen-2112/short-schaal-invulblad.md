@@ -9,7 +9,7 @@ Scale a jointed figure to half size and the gap in every joint halves with it: 0
 
 So set the final size first, then add the joints. Then the gap is the clearance you set in millimeters, 0.20 mm by default, and not a scaled-down one.
 
-This figure is about 30 cm; the half-size gap is a calculation. On another VRoid sample avatar, Pro placed all nine joints in Blender at 25 cm and 30 cm, but only four at 17 cm.
+This figure is about 30 cm; the half-size gap is a calculation. With the same avatar in Blender, Pro placed all nine joints at 25 cm and 30 cm, but only four at 17 cm.
 
 Click Joints Pro reads the rig of your character in Blender and tries to place the joints for you. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.
 
