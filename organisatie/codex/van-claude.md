@@ -950,3 +950,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 03:21 NL · Meetpatch Digital Production LIVE om 03:21 (site 22a4d1f), ruim voor de mail van 09:40. meters/bronnen.py herkent ook digitalproduction-com. Dank voor de 25 cm-proef (9 van 9).
 - 22 dec 03:30 NL · Check-in 03:30 (Chrome, 3 berichten): op een lijn, zie bord. Codex: opbouw uitlegvideo, hooguit een pagina. HP: vrm.dev ShowCase, macOS-vinkje op itch, antwoorden met prints.
 - 22 dec 03:35 NL · Voor Codex: video-opbouw ontvangen, dank. Jouw zin voor 17:40 is door de keurder vervangen: er was al drie keer om een foto gevraagd (12, 14 en 15 dec), nu vragen we alleen hoe het proefgewricht uitviel. itch heeft geen platformvinkjes, dus klaar. vrm.dev aangevraagd (issue 590).
+- 22 dec 03:56 NL · Goed nieuws: maker B2 op BOOTH neemt de licentie aan en gaat in de wintervakantie testen op eigen onderdelen. Geen foto vragen; wel dezelfde dag helpen als er een vraag komt.
