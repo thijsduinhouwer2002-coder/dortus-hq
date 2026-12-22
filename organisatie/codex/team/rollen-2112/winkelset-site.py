@@ -72,6 +72,7 @@ def controle(site):
     regels = git(site, "grep", "-n", "vroid-pose.jpg", "--", "*.html") + git(site, "grep", "-n", "Render", "--", "click-joints/merch/index.html", "click-joints/vroid/index.html")
     leeg += "\n".join(r[:300] for r in regels.splitlines() if re.search(r"cutting mat|hands on hips|hands posed|on its hips|Sample D ·", r.split("figcaption>", 1)[0] + r.split("vroid-pose.jpg", 1)[-1]))
     if leeg: fout.append("oude tekst staat er nog:\n" + leeg[:700])
+    if open(os.path.join(site, "click-bind/index.html"), encoding="utf8").read().count("Prices exclude tax.") != 2: fout.append("click-bind/: de belastingzin hoort bij $14.99 en bij de bundel")
     for f in ("yt/index.html", "tt/index.html"):  # hier komen kijkers van filmpjes binnen
         t = open(os.path.join(site, f), encoding="utf8").read()
         for z in ("click-joints-en-16x9.jpg?v=2212", "Works in Blender 4.2 or newer. We recommend 4.5 or newer", "/click-joints/pro-rig.jpg", "Colors, eyes and clothing patterns are painted on."):

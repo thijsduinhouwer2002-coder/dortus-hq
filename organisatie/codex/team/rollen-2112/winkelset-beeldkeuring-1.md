@@ -139,3 +139,20 @@ Bekeken: `winkel/`, bestanden van 16:05 tot 16:12. GIF 4 (63 beeldjes) en GIF 5 
 - Beeld 3 en de herstelde GIF 4 komen er later bij, na een keuring.
 - **Blinde test ronde 4:** 1e geslaagd, één keer plek 1 en één keer plek 2 achter ons huidige hoofdbeeld (één rechter, Gemini). Nipt, geen duidelijke winst. Meet dus bezoek en verkoop vanaf het moment van plaatsen, en bewaar het oude hoofdbeeld om terug te kunnen.
 - **Kan in de tekst:** "The gallery shows our own dog and robot" mist de pop uit GIF 2.
+
+# Keuring 7: beeld 3 opnieuw en de Superhive-maten · N4 · 22 dec 2026, 16:22 NL
+**Beeld 3: ja, cijfer 9. Hij kan vanavond mee**, in de galerij als laatste, na 7. De drie houdingen bewijzen de kop meteen, ook op 400 breed. Sterker dan de stilbeelden van Cleave voor wie een avatar heeft. Het idee kwam van mij, de render niet.
+- **Elleboog:** goed. Het platte snijvlak kijkt je niet meer aan; het leest als mouw.
+- **Pony:** goed. Alleen korte donkere streepjes boven de ogen, pas te zien als je inzoomt.
+- **Knie:** goed, het beste stuk. Haaks genoeg om te zien, gouden scharnier zichtbaar.
+- **Vloer:** goed. Schoenen staan op de schijf, in alle drie de vakken op dezelfde hoogte.
+- **Onderschrift:** gebruik "VRoid sample avatar. Pro placed 8 joints here and skipped the neck." De hoofden staan in alle vakken gelijk, dus dat klopt met het beeld.
+- **Kan:** vak 1 en 2 verschillen alleen in één arm. Bij een volgende render de benen in vak 2 iets uit elkaar.
+- **Let op:** in vak 3 staat ze op één been. Beloof nergens dat een geprint figuur zo blijft staan.
+## Superhive, 2400x1200
+| 1e | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| ja, 8 | ja, 9 | ja, 8 | ja, 8 | ja, 8 (advies, mijn script) | ja, 8 | ja, 8 |
+
+Alle zeven zijn echt 2400x1200, 265 tot 421 kB, niets afgesneden, kop en logo op hun plek. Bij 8 staat de hand van de Pro-robot dicht op de rechterrand, dat is geen reden om te wachten.
+**Volgorde Superhive:** 1e, 3, 4, 7, 5, 6, 8. Zonder lus moet beeld 3 het bewijs van poseren leveren, dus daar op plek 2.

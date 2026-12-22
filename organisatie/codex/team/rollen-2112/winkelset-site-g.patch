@@ -150,9 +150,18 @@ index 322a7f6..f92a757 100644
            <div class="more-links"><a class="btn btn-line" href="#ways">Other ways, free too</a> </div>
          </div>
 diff --git a/click-bind/index.html b/click-bind/index.html
-index 0291ae7..60a8d92 100644
+index 0291ae7..da480fe 100644
 --- a/click-bind/index.html
 +++ b/click-bind/index.html
+@@ -88,7 +88,7 @@
+         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-gumroad" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">Get Click Bind, $14.99</a>
+         <a class="btn big" href="https://booth.pm/ja/items/9410457?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-booth" hreflang="ja" data-umami-event="koop-booth-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">On BOOTH, &yen;1,500 <span class="sub">日本語</span></a>
+       </div>
+-      <p class="note">$14.99 once, no subscription. Not usable on your character? Reply to your Gumroad receipt within 30 days for a full refund.</p>
++      <p class="note">$14.99 once, no subscription. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. Not usable on your character? Reply to your Gumroad receipt within 30 days for a full refund.</p>
+       <p class="note">Bought on BOOTH? Questions: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+     </section>
+ 
 @@ -152,7 +152,7 @@
        <div class="box">
          <div>
@@ -648,45 +657,54 @@ index 51b0da7..203f27c 100644
  
          <div class="prose faq" style="margin-top: 2.2rem">
 diff --git a/ja/avatar/free-kit/index.html b/ja/avatar/free-kit/index.html
-index 001df49..3248260 100644
+index 001df49..661a7cd 100644
 --- a/ja/avatar/free-kit/index.html
 +++ b/ja/avatar/free-kit/index.html
 @@ -90,6 +90,7 @@
            <li><strong>Pro（¥3,000・個人利用）：</strong>このキットで使ったストッパー付きヒンジと Figure from rig。ご自分で楽しむフィギュアやプリントに。<a href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja-free-kit-pro&amp;utm_medium=free-kit&amp;utm_campaign=gratis-kit-d" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-free-kit">BOOTHで Pro を見る</a></li>
            <li><strong>Studio（$49・約¥7,800・商用利用、Gumroadで購入）：</strong>Pro と同じzipに商用ライセンスが付きます。作ったフィギュア・プリント・STLを販売できます（依頼制作・コミッションも可）。<a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-ja-free-kit&amp;utm_medium=free-kit&amp;utm_campaign=gratis-kit-d&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="ja-free-kit">Studio（Gumroad）</a></li>
          </ul>
-+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。必要な地域では、購入時に税が加算されます。</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。</p>
        </div>
      </section>
    </main>
 diff --git a/ja/avatar/gids/vroid-figure-3d-print/index.html b/ja/avatar/gids/vroid-figure-3d-print/index.html
-index 68d8747..6ed6a11 100644
+index 68d8747..9362e59 100644
 --- a/ja/avatar/gids/vroid-figure-3d-print/index.html
 +++ b/ja/avatar/gids/vroid-figure-3d-print/index.html
 @@ -156,6 +156,7 @@
            <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-ja-vroid&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-gids-vroid-figure">Gumroadで購入（$19）</a>
            <a class="btn btn-line" href="https://dortus.booth.pm/items/9296940?utm_source=dortus-gids-ja-vroid-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gids-vroid-figure">無料版を試す（BOOTH、¥0）</a>
          </div>
-+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。必要な地域では、購入時に税が加算されます。</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。</p>
          <p class="small" style="margin-top:.6rem">気に入ったら、BOOTHで♡（スキ）を押してもらえるとうれしいです。</p>
          <p class="small" style="margin-top:.3rem">BOOTHのアカウントがない方は、<a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-ja-vroid-extensions&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ja-gids-vroid-figure">Blender Extensions</a>から無料版を入手できます。</p>
        </div>
 diff --git a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
-index 3dd9bac..88edb75 100644
+index 3dd9bac..701f374 100644
 --- a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
 +++ b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
 @@ -213,6 +213,7 @@
            <a class="btn btn-line" href="https://dortus.booth.pm/items/9318023?utm_source=ja-pixivgids-kit-onder&amp;utm_medium=gids&amp;utm_campaign=gratis-kit-onder" data-umami-event="gratis-kit-booth" data-umami-event-pagina="ja-gids-pixivfactory">無料キット（¥0）</a>
            <a class="btn btn-line" href="https://dortus.booth.pm/items/9296940?utm_source=ja-pixivgids-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gids-pixivfactory">無料版を試す（BOOTH、¥0）</a>
          </div>
-+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。必要な地域では、購入時に税が加算されます。</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。</p>
          <p class="small" style="margin-top:.6rem">BOOTHのアカウントがない方は、<a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=ja-pixivgids-extensions&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ja-gids-pixivfactory">Blender Extensions</a>から無料版を、<a href="https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_free_poseable_figure_30cm.zip" data-umami-event="download-gratis-kit" data-umami-event-pagina="ja-gids-pixivfactory">無料キットはZIP（18 MB）</a>で直接ダウンロードできます。</p>
        </div>
      </section>
 diff --git a/ja/avatar/index.html b/ja/avatar/index.html
-index 9c1466d..6a2a52c 100644
+index 9c1466d..786da7e 100644
 --- a/ja/avatar/index.html
 +++ b/ja/avatar/index.html
+@@ -111,7 +111,7 @@
+             <a class="btn btn-line mail-link" data-umami-event="mail-link" data-umami-event-plek="ja-avatar-hero" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fja%2Favatar%2F">スマホの方：リンクを自分にメール</a>
+           </div>
+           <p class="small enter enter-3" style="margin-top:.6rem">気に入ったら、BOOTHで♡（スキ）を押してもらえるとうれしいです。</p>
+-          <p class="lede enter enter-3 price-line">BOOTH：¥3,000。Gumroad：<strong>$19</strong>（税抜、必要な地域では購入時に税が加算されます）。どちらも買い切りで、同じアドオンです。</p>
++          <p class="lede enter enter-3 price-line">BOOTH：¥3,000。Gumroad：<strong>$19</strong>（税抜、日本を含む対象地域では購入時に税が加算されます）。どちらも買い切りで、同じアドオンです。</p>
+           <p class="lede enter enter-3 free-kit-line"><a href="/ja/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="ja-avatar">VRoidサンプルアバターの無料プリントキット</a>もあります（CC0、10パーツ・9関節）。</p>
+         </div>
+         <figure class="frame enter hero-figure">
 @@ -135,6 +135,7 @@
            <li><strong>各関節を確認します。</strong>各関節がどこまで曲がるかは、角度で表示されます。結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。</li>
            <li><strong>書き出します。</strong>すべてのパーツを STL または 3MF（mm単位）で書き出します。</li>
@@ -696,7 +714,7 @@ index 9c1466d..6a2a52c 100644
          <p class="honest">VRMの書き出し、mm単位への変更、髪やスカートの厚みなど、Blenderでの準備は<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a>にまとめました。</p>
          <p class="honest">pixivFACTORYのVRoid向け3Dプリントサービスは終了しました。いま自分で作る方法は<a href="/ja/avatar/gids/vroid-figure-after-pixivfactory/">VRoidフィギュアの作り方（pixivFACTORY終了後）</a>にあります。</p>
 diff --git a/ja/click-joints/merch/index.html b/ja/click-joints/merch/index.html
-index 4d2394b..19784db 100644
+index 4d2394b..38328db 100644
 --- a/ja/click-joints/merch/index.html
 +++ b/ja/click-joints/merch/index.html
 @@ -20,8 +20,8 @@
@@ -714,7 +732,7 @@ index 4d2394b..19784db 100644
              <a class="btn btn-primary" href="mailto:thijs@dortus.com?subject=Pro%20demo&amp;body=Hi%2C%0D%0A%0D%0AMy%20character%20%28attached%2C%20or%20a%20download%20link%29%3A%0D%0A%0D%0AI%20want%20to%20sell%20it%20as%20a%20figure%20to%20my%20fans.%0D%0A" data-umami-event="pro-demo-mail" data-umami-event-pagina="ja-merch" data-umami-event-plek="hero">自分のキャラで無料で試す <span class="arrow" aria-hidden="true">&rarr;</span></a>
              <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=studio&amp;utm_content=ja-hero" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="ja-merch" data-umami-event-plek="hero">Studio を購入（$49、買い切り）</a>
            </div>
-+          <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。必要な地域では、購入時に税が加算されます。</p>
++          <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。</p>
          </div>
          <div class="merch-fig">
 -          <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-pose.jpg" alt="レンダー：Click Joints Pro のパーツになったVRoidサンプルアバター。腰に手を当て、首を回し、片ひざを曲げたポーズ。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
@@ -754,7 +772,7 @@ index eabfd18..377a66f 100644
      </section>
  
 diff --git a/ko/avatar/index.html b/ko/avatar/index.html
-index 8339b45..7ca6d06 100644
+index 8339b45..cbd2488 100644
 --- a/ko/avatar/index.html
 +++ b/ko/avatar/index.html
 @@ -76,10 +76,10 @@
@@ -775,7 +793,7 @@ index 8339b45..7ca6d06 100644
            <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=ko-avatar&amp;utm_medium=landing&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ko-avatar">Click Joints Pro, 19달러 (Gumroad)</a>
            <a class="btn btn-line" href="https://booth.pm/ja/items/9296907?utm_source=ko-avatar&amp;utm_medium=landing&amp;utm_campaign=pro" data-umami-event="naar-booth-pro" data-umami-event-pagina="ko-avatar">BOOTH에서 구매, 3,000엔</a>
          </div>
-+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroad 가격은 세금 별도입니다. 해당 지역에서는 결제할 때 세금이 추가됩니다.</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroad 가격은 세금 별도입니다. 한국을 포함한 해당 지역에서는 결제할 때 세금이 추가됩니다.</p>
  
          <div class="prose faq" style="margin-top: 2.2rem">
            <h2 id="faq">자주 묻는 질문</h2>

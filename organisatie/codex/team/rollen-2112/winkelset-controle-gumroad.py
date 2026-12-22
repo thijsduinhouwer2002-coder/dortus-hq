@@ -4,7 +4,7 @@ python winkelset-controle-gumroad.py vooraf <map>   vóór de wissel: zijn alle 
 python winkelset-controle-gumroad.py tel            hoeveel covers staan openbaar, oud of nieuw
 python winkelset-controle-gumroad.py live <map>     na de wissel: is de openbare pagina precies wat wij wilden?
 <map> is de bevroren map gumroad-def van bevries.py. Dan leest dit script de set en de tekst daaruit (lijst.json), dus opties zijn niet nodig.
-Bij een gewone map: --zonder-3 (vijf covers), --vier-gif (de herstelde GIF van 4 in plaats van het stilbeeld). Altijd: --na-actie (vanaf 27 dec, de
+Bij een gewone map: --zonder-3 (vijf covers), --vier gif (de herstelde GIF van 4 in plaats van het stilbeeld), zelfde namen als in bevries.py. Altijd: --na-actie (vanaf 27 dec, de
 kortingsregel moet weg zijn). Uitgang 0 = goed."""
 import hashlib, html, json, os, re, subprocess, sys
 from PIL import Image
@@ -14,7 +14,7 @@ NA = "--na-actie" in sys.argv
 TEKST = "gumroad-klaar-met-vroid.html"
 KLAAR = next((p for p in (f"{a}/{TEKST}" for a in sys.argv[2:]) if os.path.exists(p)), f"{WINKELSET}/teksten/{TEKST}")
 VIER, DRIE = ("4-en-1920x1080.jpg", "4-1280x720.gif"), "3-en-1920x1080.jpg"
-COVERS = ["1e-en-1920x1080.jpg", "2-1280x720.gif", VIER["--vier-gif" in sys.argv], "6-en-1920x1080.jpg", "7-en-1920x1080.jpg"] + ([] if "--zonder-3" in sys.argv else [DRIE])
+COVERS = ["1e-en-1920x1080.jpg", "2-1280x720.gif", VIER["--vier gif" in " ".join(sys.argv)], "6-en-1920x1080.jpg", "7-en-1920x1080.jpg"] + ([] if "--zonder-3" in sys.argv else [DRIE])
 MAG = [["1e-en-1920x1080.jpg", "2-1280x720.gif", v, "6-en-1920x1080.jpg", "7-en-1920x1080.jpg", *d] for v in VIER for d in ([], [DRIE])]
 IN_TEKST = ["2-1280x720.gif", "6-en-1920x1080.jpg", "5-1280x720.gif", "8-en-1920x1080.jpg"]
 TEGEL = "tegel-pro-en-1200x1200.jpg"
@@ -115,7 +115,7 @@ def live(map_):
 
 
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    a = [x for i, x in enumerate(sys.argv) if i and not x.startswith("--") and sys.argv[i - 1] != "--vier"]
     if not a or a[0] not in ("vooraf", "tel", "live") or (a[0] != "tel" and len(a) < 2): sys.exit(__doc__)
     vooraf(a[1]) if a[0] == "vooraf" else live(a[1] if a[0] == "live" else None)
     if a[0] != "tel": print("\n".join("FOUT " + f for f in fout) or "GOED")

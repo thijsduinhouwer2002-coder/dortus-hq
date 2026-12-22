@@ -1,8 +1,8 @@
-# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 15:35 NL
+# Winkelset: plaatsplan · V5, 22 dec 2026, bijgewerkt 16:25 NL
 
 **Stand 15:35, besluiten van de hoofdchat (15:22)**
 - **Hoofdbeeld is `1e` (hond, VRoid G, robot), in alle winkels.** Won de blinde test ronde 3, twee keer plek 1. Uitzondering: de gratis versie houdt `F1`, want `1e` laat Pro zien.
-- **Gumroad Pro volgens N4:** galerij `1e`, `2`, `4`, `6` als stilbeeld, `7`, `3`. In de tekst `2`, `6`, `5`, `8`. Tekst: `gumroad-klaar-met-vroid.html`. `T`, `1b` en `1c` vervallen; `1d` is alleen nog reserve.
+- **N4 zegt ja op Gumroad Pro (16:14):** galerij `1e`, `2` (GIF), `4` **stil**, `6` stil, `7`. Beeld `3` en de herstelde GIF van `4` komen erbij na een eigen keuring. In de tekst `2`, `6`, `5`, `8`. Tekst: `gumroad-klaar-met-vroid.html`. `T`, `1b` en `1c` vervallen; `1d` is alleen nog reserve.
 - **VRoid G: 8 gewrichten, 9 delen, nek overgeslagen.** Nergens negen of tien bij G.
 - **De gratis kit is figuur D.** Zijn huidige beelden blijven staan en de tegel "Free VRoid figure STL" vervalt voorlopig.
 - **Ja van Thijs op het verwijderen is er** (14:59, `besluiten.md`): alleen de 74 uit `winkelset-weg-lijst.md`, en pas als het nieuwe beeld klaar en gekeurd is. De aantallen veranderen niet door deze besluiten.
@@ -20,27 +20,30 @@
    - b. `python winkelset-controle-winkels.py vooraf <winkel> <map>`. Alleen verder bij GOED.
    - c. Verse kopie van de oude pagina bewaren. Dan pas wisselen.
    - d. Na het opslaan `python winkelset-controle-winkels.py live <winkel> <map>`, met dezelfde opties.
-   - Winkels: `free`, `bundel`, `profiel`, `itch-pro`, `itch-free`, `superhive`. Opties: `--zonder F3`, `--na-actie`.
+   - Winkels: `free`, `bundel`, `profiel`, `itch-pro`, `itch-free`, `superhive`. Opties: `--zonder-3`, `--vier gif` (itch, als de nieuwe GIF gekeurd is), `--zonder F3`, `--na-actie`.
 4. **Niet plaatsen tussen 15:30 en 17:00 NL.** Om 16:00 komt de Short Neck Pro live en stuurt bezoekers naar de winkels.
 
 ## 1. Gumroad Pro
-Hooguit 8 covers, nu 7, straks 6. Tekst: `teksten/gumroad-klaar-met-vroid.html`. `<map>` is de bevroren map `winkelset-2212/gumroad-def/`.
+Hooguit 8 covers, nu 7, straks 5 (of 6 met beeld 3). Tekst: `teksten/gumroad-klaar-met-vroid.html`. `<map>` is de bevroren map `winkelset-2212/gumroad-def/`.
 
 | Plek | Bestand | Moet te zien zijn |
 |---|---|---|
 | Cover 1 | `1e-en-1920x1080.jpg` | hond, VRoid G en robot naast elkaar, kop eronder; hoofd van G vast |
 | Cover 2 | `2-1280x720.gif` | de lus, met VRoid G erin |
-| Cover 3 | `4-1280x720.gif` | robot buigt, met Elbow en Knee op het stille beeld |
+| Cover 3 | `4-en-1920x1080.jpg` | robot met gebogen knie, labels Elbow en Knee. **Niet** `4-1280x720.gif`: die is afgekeurd, de robot springt |
 | Cover 4 | `6-en-1920x1080.jpg` | stilbeeld van de echte opname, de knop Figure from rig |
 | Cover 5 | `7-en-1920x1080.jpg` | robot heel en in tien delen, **Before** en **After** |
-| Cover 6 | `3-en-1920x1080.jpg` | G in een houding, met "Pro placed 8 joints here and skipped the neck." |
+| Cover 6, later | `3-en-1920x1080.jpg` | drie houdingen van G, met "VRoid sample avatar. Pro placed 8 joints on it and skipped the neck." |
 | Tegel | `tegel-pro-en-1200x1200.jpg` | robot open |
 | Tekst, van boven naar beneden | `2`, `6`, YouTube-blok, `5-1280x720.gif`, `8-en-1920x1080.jpg` | plek en alt staan in `teksten/LEESMIJ.md` |
+
+**Beelden alleen uit `winkel/`.** In de proefmappen staan oude versies met dezelfde naam.
+**Beeld 3 of de GIF van 4 later toevoegen:** opnieuw bevriezen met `--vervang`, dan alleen die cover erbij of wisselen, opslaan en de live-controle draaien. De tekst verandert niet.
 
 **Weg:** alle zeven oude covers, de oranje tegel, de oude beschrijving en twee schermbeelden. Kopie in `oud-live/gumroad/`. Cover 4 heeft het **bureau**.
 
 ### Stap I. Klaarleggen, bezoekers merken niets
-1. Na de keuring: `python bevries.py maak --gekeurd "<wie en wanneer>"` in `ontwerp/winkelset`. Dan `python winkelset-controle-gumroad.py vooraf <map>`. Pas verder bij **GOED** van allebei, en bekijk elk beeld zelf op volle grootte en op 390 breed. Vlak voor het plaatsen nog `python bevries.py controleer`.
+1. Na de keuring: `python bevries.py maak --zonder-3 --gekeurd "N4 16:14, V1 16:20"` in `ontwerp/winkelset`. (Later: zonder `--zonder-3`, of met `--vier gif`, en dan met `--vervang`.) Dan `python winkelset-controle-gumroad.py vooraf <map>`. Pas verder bij **GOED** van allebei, en bekijk elk beeld zelf op volle grootte en op 390 breed. Vlak voor het plaatsen nog `python bevries.py controleer`.
 2. Bewaar de oude tekst: `curl -s https://duinhouwer8.gumroad.com/l/click-joints-pro.json > oud-live/gumroad/pro-oud.json`. Een kopie van 14:15 ligt al in `oud-live/teksten-1415/`, ook van itch, BOOTH en de andere Gumroad-producten. Doe het vlak voor de wissel nog een keer, dan is het de laatste stand.
 3. Open het tekstbestand uit de bevroren map in de browser, klaar om te kopiëren.
 4. Sluit andere zware programma's en wacht tot er niets meer rendert. De editor liep op 21 dec drie keer vast.
@@ -62,10 +65,10 @@ De tekst gaat eerst klaar, zodat het gemengde stuk zo kort mogelijk is.
 1. **Beschrijving** plakken met de beelden en het YouTube-blok. **Nog niet opslaan.**
 2. Kijk of de tekst nog in de editor staat na de upload van `1e`. Is hij weg, dan eerst de tekst plakken en opslaan, daarna pas de covers.
 3. Oude covers 4 (bureau), 5 en 6 weg. Nu 5, met de nieuwe vooraan.
-4. Upload de drie volgende: `2`, `4` en `6`. Nu 8.
+4. Upload de drie volgende: `2`, `4` (stil) en `6`. Nu 8.
 5. **Save changes.** Tekst en bovenkant zijn nu nieuw.
 6. De laatste vier oude weg: 1, 2, 3 en 7. Nu 4, alles nieuw.
-7. Upload de rest: `7` en `3`. Nu 6. Tegel vervangen. **Save changes.**
+7. Upload `7`. Nu 5. Doet `3` mee, dan die ook. Tegel vervangen. **Save changes.**
 8. Controle, stap IV.
 
 Het gemengde stuk is stap 3 tot 6, een paar minuten. Van 17 tot 21 dec waren er 67 bezoeken voor al onze Gumroad-producten samen, ongeveer 13 per dag. De kans dat iemand net dan kijkt is klein (GOK: 5% bij vijf minuten). Nooit het product op onzichtbaar zetten: dan werkt de kooplink niet.
@@ -75,7 +78,7 @@ Het gemengde stuk is stap 3 tot 6, een paar minuten. Van 17 tot 21 dec waren er 
 
 ### Stap IV. Controle met curl
 `python winkelset-controle-gumroad.py live <map>`, met dezelfde map. Uitgang 0 is goed. Het script kijkt of:
-- er 6 covers zijn en elke cover **precies ons bestand** is, op de goede plek, met `1e` vooraan;
+- de covers precies de bevroren set zijn (het script leest `lijst.json` uit `<map>`) en elke cover **precies ons bestand** is, op de goede plek, met `1e` vooraan;
 - de beelden in de tekst de goede zijn en in de goede volgorde staan, en het YouTube-blok er nog is;
 - er geen oude cover, tegel of oud schermbeeld meer staat;
 - elke alinea en elke link uit het tekstbestand op de pagina staat, zonder CONCEPT, BEELD of door V1 afgekeurde woorden;
@@ -92,7 +95,7 @@ Beelden 2400x1200, alleen stil. Tekst: `teksten/superhive-product-page.html`. **
 | Plek | Nieuw | Weg (kopie in `oud-live/uit-repo/`) |
 |---|---|---|
 | Uitgelicht | `1e` | `superhive-pro_uitgelicht_Superhive-r2.jpg` |
-| Galerij, na de film | `4`, `6`, `7`, `3`, `5`, `8`, dezelfde route als Gumroad | `..._vergelijk-r2-2400.jpg`, `..._detail-r2-2400.jpg`, r7 (1501720), oude omslag achteraan (1514974, **bureau**) |
+| Galerij, na de film | `4`, `6`, `7`, `5`, `8`, dezelfde route als Gumroad | `..._vergelijk-r2-2400.jpg`, `..._detail-r2-2400.jpg`, r7 (1501720), oude omslag achteraan (1514974, **bureau**) |
 | Film | blijft `Yte--ysR1ZI` | geen |
 
 In de tekst:
@@ -100,29 +103,36 @@ In de tekst:
 | Plek in het tekstbestand | Bestand |
 |---|---|
 | [BEELD 2] | `4-en-2400x1200.jpg`, want een GIF kan hier niet |
-| [BEELD 3] | `3-en-2400x1200.jpg` |
+| [BEELD 3] | vervalt met zijn onderschrift, tot beeld 3 gekeurd is |
 | [BEELD 7], [BEELD 5], [BEELD 6], [BEELD 8] | het beeld met dat nummer |
 
 **Klaarleggen**
-1. Vooraf-controle `superhive` op GOED.
+0. **Eigen map maken en controleren** (Git Bash, in `rollen-2112`):
+```bash
+SET=C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212
+mkdir "$SET/superhive-def" && cp "$SET"/winkel/{1e,4,5,6,7,8}-en-2400x1200.jpg "$SET/superhive-def/"
+python winkelset-controle-winkels.py vooraf superhive "$SET/superhive-def" --zonder-3
+```
+1. Vooraf-controle op GOED (op `winkel/` was dat om 16:17 zo). De zes beelden in dit formaat nog laten zien aan N4; die keurde vooral 1920x1080.
 2. **Oude tekst bewaren, hier hebben we nog geen actuele kopie van.** Kopieer uit de editor de HTML van Product Page en Documentation en alle FAQ's naar `oud-live/superhive/`. Zonder deze kopie niet verder.
 3. Schrijf de volgorde van de galerij op en noteer elk `productimage`-nummer dat in de oude Overview staat (zeker 1501720). Leg de vijf oude beelden naast onze kopieën. Klopt er een niet: eerst downloaden.
 4. Zie je 30% korting op de pagina ($13.30 en $34.30)? Zo niet, haal de actieregel uit de nieuwe tekst.
 
 **Wisselen**
 1. Galerij: nieuwe beelden erin, `1e` als uitgelicht, `vergelijk`, `detail` en de oude omslag eruit. **r7 en elk ander beeld uit de oude Overview blijft nog even, achteraan.** Opslaan: "Image Gallery saved."
-2. Kopieer de adressen van de nieuwe beelden en zet ze in de klaarliggende HTML op de plekken van [BEELD n].
-3. Product Page: hele tekst vervangen, opslaan: "Product Page saved." Titel, prijs, opties en bestand niet aanraken.
+2. Zet de adressen van de nieuwe beelden in `adressen.txt`, per regel `4 https://assets.superhivemarket.com/...`, voor 4, 5, 6, 7 en 8. Maak dan de plakklare HTML:
+   `python winkelset-controle-winkels.py plak superhive adressen.txt superhive-plak.html --zonder-3` (staat de korting er niet: ook `--zonder-actie`). Het zet de beelden met alt-tekst op hun plek en weigert als er een ontbreekt.
+3. Product Page: hele tekst vervangen door die HTML, opslaan: "Product Page saved." Titel, prijs, opties en bestand niet aanraken.
 4. Bekijk de openbare pagina: laden alle beelden in de tekst? Dan pas r7 en de andere achterblijvers uit de galerij, opslaan.
 
 **Documentatie en FAQ:** geen nieuwe tekst en geen wissel. Op 22 dec 05:06 bijgewerkt en gekeurd. Kijk alleen of er een oud beeld in staat en of niets de nieuwe pagina tegenspreekt (25 cm, 4.5 of nieuwer).
 
 **Controle in Chrome**
-- [ ] venster zonder inlog: uitgelicht is nieuw, galerij is 6 plus de film, geen bureau
+- [ ] venster zonder inlog: uitgelicht is nieuw, galerij is 5 plus de film, geen bureau
 - [ ] elk beeld in de tekst laadt, nergens [BEELD, CONCEPT of ACTIE
 - [ ] prijs, korting, Personal en Studio als ervoor; de film speelt
 - [ ] 1366 en 390 breed; zoekkaart van Superhive toont het nieuwe beeld (kan later komen)
-- [ ] zichtbare paginatekst opslaan en `python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>`: elke alinea nagelopen
+- [ ] zichtbare paginatekst opslaan en `python winkelset-controle-winkels.py live superhive <map> --pagina <bestand> --zonder-3`: elke alinea nagelopen
 
 **Terug:** oude HTML plakken en opslaan, oude beelden uploaden, uitgelicht terug, opslaan. Oude beelden krijgen een nieuw adres: zet dat ook in de oude Overview.
 
@@ -227,7 +237,7 @@ Eén keer "Save to publish", dus geen gemengd moment. De Japanse versies staan n
 - Kit: **wacht**, zie deel 10 punt 1.
 
 ## 6. itch
-Eén keer **Save** zet cover, beelden en tekst tegelijk live, dus geen gemengd moment. GIF's hooguit 3 MB. **Nog niet te doen: de GIF's van 2, 4, 5 en F3 ontbreken, net als `1e` en `3` (15:28).**
+Eén keer **Save** zet cover, beelden en tekst tegelijk live, dus geen gemengd moment. GIF's hooguit 3 MB. **Pro kan met `--zonder-3`:** dan is de tweede screenshot `4-en-1920x1080.jpg`, want de GIF van 4 is afgekeurd, en vervalt [BEELD 3] met onderschrift. F3 ontbreekt nog.
 
 ### Pro
 | Plek | Nieuw | Weg (kopie in `oud-live/itch/`, naam `click-joints-pro_...`) |

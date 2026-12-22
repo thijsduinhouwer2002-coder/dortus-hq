@@ -304,3 +304,24 @@ De sitepatch toegepast op een losse kopie van origin/main (`dd046d5`) en elke zi
 - **Let op bij het kopiëren:** in `def-proef3-1797949129` en `bevries-test2` heet een beeld ook `3-en-1920x1080.jpg`, maar dat toont hond, G en pop. Waarschijnlijk een proefbestand (GOK).
 - **Onderschrift: ja, het blijft kloppen**; het is hetzelfde figuur. Met drie vakken is "here" vaag, dus liever: `VRoid sample avatar. Pro placed 8 joints on it and skipped the neck.`
 - **Geen beeld 3 om 17:00?** De tekst kan zonder: beeld 3 staat alleen in de galerij en 1e toont G al.
+
+# Slotkeuring Gumroad Pro voor plaatsing na 17:00 (V1, 22 dec 16:25 NL)
+Gelezen: `gumroad-klaar-met-vroid.html` van 16:19 (commit edd9de0b96), helemaal. Bekeken in de map `winkel/`: 1e, 2, 4, 6 en 7 (16:05 tot 16:11).
+
+**Akkoord: ja, met één zin anders. Diezelfde zin klopt met en zonder beeld 3, dus er is geen tweede versie nodig.**
+
+| Plek | Nu | Wordt |
+|---|---|---|
+| Onder "You know them. Now hold them." | "The gallery shows our own dog and robot, with a VRoid sample avatar. Pro placed 8 joints on that avatar and skipped the neck." | `The gallery shows our own dog, robot and artist's mannequin, with a VRoid sample avatar. Pro placed 8 joints on that avatar and skipped the neck.` |
+
+- **Waarom zonder beeld 3 ook goed:** G staat al in 1e en in de lus. De tekst noemt nergens drie houdingen, en "the one in the gallery" (twee keer) blijft waar.
+- **Beelden en tekst passen:** het haar van G is heel, op 6 staat "Still from a Blender recording" zonder de losse "1", en 7 is nu Before en After.
+- **Alt van 7:** `3D render: our sample robot in one piece, and next to it the same robot in ten parts. Text: One robot. Ten STL parts.`
+- **Beeld 3:** alleen met drie echt verschillende houdingen. De versie van 16:03 toonde er drie keer dezelfde.
+
+**De rest**
+| Bestand | Oordeel |
+|---|---|
+| Bundel, profiel | **ja**, ongewijzigd sinds mijn keuring van 16:20 |
+| Gratis versie | **ja**, de belastingzin staat bij Pro, waar hij hoort |
+| Landing | **ja, maar niet zonder beeld 3 bouwen.** `vul_in.py` kiest de VRoid-tekst alleen als de link van beeld 3 is ingevuld. Zonder 3 komt de tekst zonder VRoid op de pagina, terwijl G in 1e en de lus staat. |

@@ -414,9 +414,10 @@ def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
         if not pil: continue
         P = labelletter(pil); w = P.breedte(pil, pm) + pm * 1.3; h = pm * 1.8; x, y = vak[2] - w - pm * .8 if kant and kant[0] == "rechts" else vak[0] + pm * .8, vak[1] + pm * .8  # linksboven, nooit over voeten of "3D render"
         laag.vak(x, y, w, h, h * .32, (14, 19, 27, 224)); laag.tekst(x + pm * .65, y + h * .5 + pm * .36, pil, P, pm, WIT); bezet.append((x, y, x + w, y + h))
-    if beeld.get("stap") and panelen:  # staplabel linksonder in de opname: "1 Figure from rig"
-        vak = panelen[0][0]; sm = round(pm * 1.25); P = labelletter(beeld["stap"]); nr, _, rest = beeld["stap"].partition(" "); w = P.breedte(beeld["stap"], sm) + sm * 1.4; h = sm * 1.85; x, y = vak[0] + pm * .8, vak[3] - h - pm * (.8 if fmt not in STAAND else .4)
-        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 236)); basis = y + h * .5 + sm * .36; laag.tekst(x + sm * .7, basis, beeld["stap"], P, sm, WIT); nr.isdigit() and laag.tekst(x + sm * .7, basis, nr, P, sm, GOUD); bezet.append((x, y, x + w, y + h))
+    stappen = beeld.get("stap") or []
+    for (vak, *_), stap in zip(panelen, [stappen] if isinstance(stappen, str) else stappen):  # staplabel linksonder in elk vak van de opname: "1 Figure from rig"
+        sm = round(pm * 1.25); P = labelletter(stap); nr = stap.partition(" ")[0]; w = P.breedte(stap, sm) + sm * 1.4; h = sm * 1.85; x, y = vak[0] + pm * .8, vak[3] - h - pm * (.8 if fmt not in STAAND else .4)
+        laag.vak(x, y, w, h, h * .32, (14, 19, 27, 236)); basis = y + h * .5 + sm * .36; laag.tekst(x + sm * .7, basis, stap, P, sm, WIT); nr.isdigit() and laag.tekst(x + sm * .7, basis, nr, P, sm, GOUD); bezet.append((x, y, x + w, y + h))
     for q in beeld.get("ringen", []):  # gouden ring om een plek op het model: "hier"
         try: 
             top, voet = (naar_label({"paneel": q["paneel"], "punt": z}) if "paneel" in q else naar_label(z) for z in ([0, 0], [0, 1]))  # straal = deel van de hoogte van het figuur
@@ -440,7 +441,7 @@ def label_punt(gewr, figuur, naar):
 def opname_delen(map_, naam):
     """De tijdstippen uit opname.json (opname_blender.py) die bij de gemonteerde beeldjes in <naam>/ horen."""
     n = len(list((map_ / naam).glob("*.png")))
-    for p in sorted(map_.glob(naam + "-ruw*/opname.json"), key=lambda q: -q.stat().st_mtime):
+    for p in sorted(map_.glob("*-ruw*/opname.json"), key=lambda q: (not q.parent.name.startswith(naam + "-"), -q.stat().st_mtime)):  # eerst de eigen naam, anders op aantal beeldjes
         d = json.loads(p.read_text(encoding="utf-8"))
         if d.get("klaar") and d.get("modus") == "vol" and len(d["beelden"]) == n: return d["delen"]
     return {}
@@ -485,7 +486,8 @@ def maak(beeld, fmt, map_, proef, gepland=()):
                 boven, onder = min(f[1] for f, _, _ in fs), max(f[3] for f, _, _ in fs); mw, mh = fs[0][1]
                 vast = (min(min(.94 * (v[2] - v[0]) / ((f[2] - f[0]) * mw), .95 * (v[3] - v[1]) / ((onder - boven) * mh)) for f, _, v in fs), (boven + onder) / 2)
         for p, b, v in zip(pn, bronnen, vakken):
-            fig, gewr = lees_vak(b, p.get("figuur")); stuk, naar, k = in_paneel(Image.open(b).convert("RGB"), v, fig, proef, not p.get("midden"), bool(beeld.get("vol")), vast, beeld.get("passend"))
+            fig, gewr = lees_vak(b, p.get("figuur")); bron = Image.open(b).convert("RGB"); kn = p.get("knip"); bron = bron.crop([round(q * z) for q, z in zip(kn, bron.size * 2)]) if kn else bron
+            stuk, naar, k = in_paneel(bron, v, fig, proef, not p.get("midden"), bool(beeld.get("vol")), vast, beeld.get("passend"))
             uit.paste(stuk, v[:2]); eigen = pmaat and not b.stem.endswith(pmaat)
             if k and eigen: mist.append(f"{p['render']}-{pmaat}.png"); continue  # eigen, smallere camera komt nog
             klacht += [f"{p['render']}: {x}" for x in k]; wijs[p["render"]] = label_punt(gewr, fig or (0, 0, 1, 1), naar)
@@ -617,7 +619,7 @@ def controle(b):
     if b.get("taal", "en") != "ja" and n > MAX_WOORDEN: fout.append(f"{n} woorden in beeld, hooguit {MAX_WOORDEN}")
     alles = " ".join([b.get("kop", "")] + los); v = re.search(VERBODEN, alles, re.I)
     if v: fout.append(f"mag niet beloofd worden: {v.group(0)!r}")
-    if not re.match("3D render|Blender recording|Still from a Blender recording", b.get("renderlabel", "3D render")): fout.append("renderlabel moet met '3D render', 'Blender recording' of 'Still from a Blender recording' beginnen")
+    if not re.match("3D render|Blender recording|Still from a Blender recording|Stills from a Blender recording", b.get("renderlabel", "3D render")): fout.append("renderlabel moet met '3D render', 'Blender recording' of 'Still from a Blender recording' beginnen")
     if len(b.get("labels", [])) > (3 if b.get("kop") else 4): fout.append("hooguit drie labels, of vier zonder kop")
     for g in ([b["goud"]] if isinstance(b.get("goud"), str) and b["goud"] else b.get("goud") or []):
         if g not in b.get("kop", ""): fout.append(f"gouden woord {g!r} staat niet in de kop")

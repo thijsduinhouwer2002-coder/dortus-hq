@@ -6,7 +6,7 @@ python winkelset-controle-winkels.py live <winkel> <map met beelden>            
 python winkelset-controle-winkels.py live superhive <map> --pagina <bestand>      Superhive geeft 403: bewaar de paginatekst uit Chrome als bestand
 python winkelset-controle-winkels.py plak superhive <adressen.txt> <uit.html>      maakt de plakklare HTML: regels "4 https://assets.superhivemarket.com/..." worden de beelden
 Hoofdbeeld is overal 1e (hond, VRoid G, robot), behalve bij de gratis versie: daar F1, want 1e laat Pro zien. Beeld 6 is een stilbeeld.
-Opties: --zonder-3 (zelfde naam als in bevries.py), --vier-stil (itch: stilbeeld van 4 in plaats van de GIF), --zonder F3 (die opname is er nog niet), --na-actie (vanaf 27 dec). Uitgang 0 = goed."""
+Opties, zelfde namen als in bevries.py: --zonder-3, --vier gif (itch: de herstelde GIF; gewoon het stilbeeld). Verder: --zonder F3 (die opname is er nog niet), --na-actie (vanaf 27 dec). Uitgang 0 = goed."""
 import csv, hashlib, html, json, os, re, subprocess, sys
 from PIL import Image
 sys.stdout.reconfigure(encoding="utf-8")
@@ -26,7 +26,7 @@ W = {
  "superhive": dict(url="https://superhivemarket.com/products/click-joints-pro", tekst="superhive-product-page.html", cover="1e-en-2400x1200.jpg", rij=[f"{n}-en-2400x1200.jpg" for n in "467358"], oud="superhive:pro",
                    beeld={"2": "4-en-2400x1200.jpg", **{n: f"{n}-en-2400x1200.jpg" for n in "35678"}}),
 }
-if "--vier-stil" in A: W["itch-pro"]["rij"] = [f.replace("4-960x540.gif", "4-en-1920x1080.jpg") for f in W["itch-pro"]["rij"]]
+if waarde("--vier") != "gif": W["itch-pro"]["rij"] = [f.replace("4-960x540.gif", "4-en-1920x1080.jpg") for f in W["itch-pro"]["rij"]]
 NIET = ["CONCEPT", "[BEELD", "HIER BEELD", "ACTIE START", "PLACEHOLDER", "On your desk. In your hand", "In your hand.", "Sped up.", "wooden doll", "macOS", "the whole figure in one click"]
 fout, let = [], []
 
@@ -172,7 +172,7 @@ def plak(w, lijst, uit):
 
 
 def main():
-    a = [x for i, x in enumerate(A) if not x.startswith("--") and not (i and A[i - 1] in ("--zonder", "--pagina"))]
+    a = [x for i, x in enumerate(A) if not x.startswith("--") and not (i and A[i - 1] in ("--zonder", "--pagina", "--vier"))]
     if len(a) < 2 or a[0] not in ("vooraf", "tel", "live", "plak") or a[1] not in W or (a[0] != "tel" and len(a) < 3) or (a[0] == "plak" and (a[1] != "superhive" or len(a) < 4)): sys.exit(__doc__)
     if a[0] == "plak": plak(W[a[1]], a[2], a[3])
     elif a[0] == "vooraf": vooraf(a[1], W[a[1]], a[2])

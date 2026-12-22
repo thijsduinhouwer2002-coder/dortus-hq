@@ -1,0 +1,107 @@
+{
+ "gemaakt": "2026-12-22 16:23",
+ "gekeurd": "N4 16:15 en 16:24, V1 16:20 (22 dec 2026)",
+ "hoofd": "1e",
+ "negeer_bron": false,
+ "zonder_3": false,
+ "vier": "stil",
+ "set": "f8cba8d0c189e1433fa22647ef1ede833872ade072fd2394b513863e68b6ba01",
+ "in_tekst": [
+  "2-1280x720.gif",
+  "6-en-1920x1080.jpg",
+  "5-1280x720.gif",
+  "8-en-1920x1080.jpg"
+ ],
+ "delen": [
+  {
+   "plek": "galerij 1",
+   "bestand": "1e-en-1920x1080.jpg",
+   "sha256": "37a95466e1823c688cb2f142a134b96134fe534598251e191e8d682184fa7bae",
+   "bytes": 343253,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\1e-en-1920x1080.jpg",
+   "beeld": "1e",
+   "recept": "9e722ac21ffb3c03150b6985028a19ec68607d9e55a97825f2e81903b9ff1776"
+  },
+  {
+   "plek": "galerij 2",
+   "bestand": "2-1280x720.gif",
+   "sha256": "917abbfa203b4da68a2f8279910a2ff1cd90512ff92f3ac4f216ea5ffa4b8feb",
+   "bytes": 5282640,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\2-1280x720.gif",
+   "beeld": "2",
+   "recept": "f1d0c1065db790ea51e306fdc7194887add3ad7ba04038e14065273a4fcddf35"
+  },
+  {
+   "plek": "galerij 3",
+   "bestand": "4-en-1920x1080.jpg",
+   "sha256": "cf226c3c496258e36b176260768360e3c6317be78d3e09a0914d3acdf86e3682",
+   "bytes": 259207,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\4-en-1920x1080.jpg",
+   "beeld": "4",
+   "recept": "5d057d8c57b32c40f055d0040d7d15c9beb7e20d5da9f00663fd24adbf35cf70"
+  },
+  {
+   "plek": "galerij 4",
+   "bestand": "6-en-1920x1080.jpg",
+   "sha256": "f330efbb368f80488a60352e8dcc7cda88b6b79660964e70e9aa81907f8ee8f4",
+   "bytes": 267800,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\6-en-1920x1080.jpg",
+   "beeld": "6",
+   "recept": "8a7d1960eccc97039c40c91ab341af146e00c2f14ff557481d1d054fd7c4805d"
+  },
+  {
+   "plek": "galerij 5",
+   "bestand": "7-en-1920x1080.jpg",
+   "sha256": "3edd951b93923587d5e0cdcdb13fd8ebba8a546f8fc120a77ec4935bcef7238e",
+   "bytes": 290833,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\7-en-1920x1080.jpg",
+   "beeld": "7",
+   "recept": "c8113583c8c6de7b681ef2c997ebc2ebdd208c2289d112a40f0b2b8132c81561"
+  },
+  {
+   "plek": "galerij 6",
+   "bestand": "3-en-1920x1080.jpg",
+   "sha256": "cf8c7e2e283e582b4c7a6d9e8ef94159af0213530de6e2fb4de12ebbfeec51f1",
+   "bytes": 297133,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\3-en-1920x1080.jpg",
+   "beeld": "3",
+   "recept": "36bf8e6fe98c0b5951d00cd3d66f670ceeb57cf278888dc42d2d8fd6601a3685"
+  },
+  {
+   "plek": "tekst",
+   "bestand": "5-1280x720.gif",
+   "sha256": "32a0ee8c51e6e679d6deddd85304a5766189a0676ebaa158ada961f5b22055ea",
+   "bytes": 2834692,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\5-1280x720.gif",
+   "beeld": "5",
+   "recept": "42e0ce90f6892a044b9f15a062ce3ea7a2abee49c1b144c8f8c6a244f236e2c1"
+  },
+  {
+   "plek": "tekst",
+   "bestand": "8-en-1920x1080.jpg",
+   "sha256": "32f6765c8d0c1d7795a450285ff82d4d71696d8c0dcda8bb779a07ac4bf7e4de",
+   "bytes": 317965,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\8-en-1920x1080.jpg",
+   "beeld": "8",
+   "recept": "b5d1a0566d460a7b5e8482879e12bb9b5cc87bc7d2f2ed74ce8b843f27364ef7"
+  },
+  {
+   "plek": "tegel",
+   "bestand": "tegel-pro-en-1200x1200.jpg",
+   "sha256": "32de58dd66a124b3b7e41832ee864c2a0cbcd2e7aa5a62b7276475bb298bdbe5",
+   "bytes": 206563,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\winkelset-2212\\winkel\\tegel-pro-en-1200x1200.jpg",
+   "beeld": "tegel-pro",
+   "recept": "fd6da61209be6cf1981af5dcf4e0d20e598a9ea459a188ca4d23fa5b496ec3aa"
+  },
+  {
+   "plek": "beschrijving",
+   "bestand": "gumroad-klaar-met-vroid.html",
+   "sha256": "d66d2e21ac1aa57d118a7066acfd94dede7672c0917146ceaf4de388634984c8",
+   "bytes": 7665,
+   "bron": "C:\\Users\\thijs\\Projects\\dortus-hq\\ontwerp\\winkelset\\teksten\\gumroad-klaar-met-vroid.html",
+   "beeld": null,
+   "recept": null
+  }
+ ]
+}
