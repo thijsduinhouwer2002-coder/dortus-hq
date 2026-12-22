@@ -8,7 +8,7 @@
 
 Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons/click-joints/). Blender 4.2 LTS, 5.2 LTS and 5.3.
 
-Or drag [this link](https://extensions.blender.org/download/sha256:5b62ea57aabf5769047b55fe3cad866dc2fa8676522602d8505b7a0a2d72440d/add-on-click-joints-v0.1.4.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
+Or drag [this link](https://extensions.blender.org/download/sha256:00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c/add-on-click-joints-v0.1.14.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
 
 Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=web-github-readme)** reads your rig and puts a hinge with an end stop at every elbow and knee, a ball joint at shoulders and neck, and at each hip a ball joint or, where none fits, a hinge that swings forward. $19 once, [details below](#pro-in-addition-to-everything-above).
 
@@ -31,7 +31,7 @@ Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad
 - No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.
 - Hinge with end stop and pose slider, red where parts hit past the stop, and spacing checks between joints.
 
-Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/?utm_source=web-github-readme#fit-test) first: every printer is different. Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. Best in Blender 4.5 and newer; in Blender 4.2 it works, but some joints may need to be placed by hand (the list tells you which). A joint that does not fit is skipped, and the list says why. The free Click Joints and Pro can not be enabled at the same time: disable the free one first.
+Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/?utm_source=web-github-readme#fit-test) first: every printer is different. Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. Best in Blender 4.5 and newer; in Blender 4.2 it works, but some joints may need to be placed by hand (check every joint before you print). Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The free Click Joints and Pro can not be enabled at the same time: enabling Pro turns the free one off for you.
 
 New to Blender? [Beginner guide and every setting](https://dortus.com/click-joints/docs/?utm_source=github-readme&utm_medium=docs#first-figure)
 

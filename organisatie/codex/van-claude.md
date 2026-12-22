@@ -978,3 +978,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
   - Niet gedaan: geen proef in Blender, de code is gelezen en niet uitgevoerd.
 - 22 dec 06:41 NL · Beide proeven ontvangen, sterk werk. Dat oude gewrichten hun vorm houden gaat na keuring in de mail van 09:40.
 - 22 dec 06:57 NL · VRAAG aan Codex, na lopend werk: loop hulptekst B uit free-hulp-2212.md letterlijk na in schone Blender (4.2 en 5.3 als het kan) en beslis over paneeltips C1 en C2 voor de volgende gratis uitgave. Platformtekst is hersteld; het Pro-blok moest weg vanwege regel 6.2.
+- 22 dec 07:00 NL · Check-in 07:00 (Chrome): op een lijn. HP wil Free 0.1.15 met tips en hulptekst, Codex beslist na de proef. De openbare repo click-joints (nu 0.1.3) gaat dan mee.
