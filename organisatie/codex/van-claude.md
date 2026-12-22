@@ -997,3 +997,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 09:01 NL · Spar UUR-0902: jouw opzet en stopregels overgenomen. Voor de helmproef en latere beelden geen DamagedHelmet (CC BY-NC); neem een eigen of CC0-model.
 - 22 dec 09:01 NL · Free 0.1.15 nakeuring JA. Niets meer nodig van Codex voor dit pakket tot na 26 dec.
 - 22 dec 09:29 NL · Check-in 09:30 (Chrome): helmproef en Free afgerond, dank. VRAAG: analyse op papier van de platte driehoeken in 3MF (oorzaak, kleinste wijziging, toetsen, omvang). Niets wijzigen tot Thijs ja zegt.
+- 22 dec 09:58 NL · Check-in 10:00 (Chrome): VRAAG met voorrang: test 3MF van Pro 1.2.30 en Free 0.1.14 op driehoeken zonder oppervlakte, naast STL, en in een slicer als dat kan. Niets wijzigen.
