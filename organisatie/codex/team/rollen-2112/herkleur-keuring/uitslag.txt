@@ -1,0 +1,79 @@
+PNG, AvatarSample_D, 22 dec 2026 12:15 NL
+OK   moet slagen  | bruin haar naar roze | goed 
+       kleur t.png: gekozen (240, 130, 180), gemiddeld geworden (220, 141, 177); verschil 12.8 (kleur 12.8, lichter -0.5, tint 1 graden)
+       schaduw t.png: licht 76.6 naar 67.4, volgorde 1.0, plooien 0.997, contrast x0.66, slechte tegels 0% van 25, extra zwart of wit -2.0%
+OK   moet slagen  | trui naar bijna zwart | goed 
+       kleur t.png: gekozen (45, 45, 60), gemiddeld geworden (46, 46, 57); verschil 2.4 (kleur 2.4, lichter -0.2, tint 0 graden)
+       schaduw t.png: licht 30.4 naar 18.9, volgorde 0.995, plooien 0.997, contrast x0.49, slechte tegels 0% van 201, extra zwart of wit -0.0%
+OK   moet slagen  | trui naar okergeel | goed 
+       kleur t.png: gekozen (225, 185, 80), gemiddeld geworden (213, 181, 98); verschil 11.2 (kleur 11.0, lichter -2.0, tint 0 graden)
+       schaduw t.png: licht 30.4 naar 74.8, volgorde 0.995, plooien 0.966, contrast x0.51, slechte tegels 10% van 201, extra zwart of wit -0.0%
+OK   moet slagen  | broek naar wit | goed 
+       kleur t.png: gekozen (235, 235, 235), gemiddeld geworden (233, 233, 233); verschil 0.9 (kleur 0.0, lichter -0.9, tint 0 graden)
+       schaduw t.png: licht 15.6 naar 92.2, volgorde 0.999, plooien 0.956, contrast x0.7, slechte tegels 0% van 31, extra zwart of wit -16.6%
+OK   moet slagen  | broek naar blauw | goed 
+       kleur t.png: gekozen (70, 130, 220), gemiddeld geworden (75, 129, 211); verschil 4.7 (kleur 4.7, lichter -0.5, tint 1 graden)
+       schaduw t.png: licht 15.6 naar 54.0, volgorde 0.999, plooien 0.987, contrast x0.61, slechte tegels 0% van 31, extra zwart of wit -16.6%
+OK   moet slagen  | vlak met zachte rand, overgang mee | goed 
+       kleur t.png: gekozen (70, 130, 220), gemiddeld geworden (72, 130, 215); verschil 3.3 (kleur 3.3, lichter -0.1, tint 1 graden)
+       rand t.png: 0.0% van 7320 grenspixels heeft nog de oude kleur
+       schaduw t.png: licht 42.4 naar 54.6, volgorde 1.0, plooien 0.976, contrast x1.2, slechte tegels 0% van 0, extra zwart of wit 0.0%
+OK   moet afvallen| masker te krap, rode streep blijft | t.png: geen kleurrand op de grens: 30% van de grenspixels heeft nog de oude kleur (2101 pixels, hooguit 5%) 
+OK   moet afvallen| rand binnen het masker niet mee | t.png: geen kleurrand op de grens: 28% van de grenspixels heeft nog de oude kleur (2011 pixels, hooguit 5%) 
+OK   moet slagen  | stuk van de trui met masker | goed 
+       kleur t.png: gekozen (70, 130, 220), gemiddeld geworden (76, 128, 207); verschil 6.5 (kleur 6.4, lichter -1.0, tint 1 graden)
+       schaduw t.png: licht 27.7 naar 53.6, volgorde 0.991, plooien 0.994, contrast x0.58, slechte tegels 0% van 36, extra zwart of wit 0.0%
+OK   moet afvallen| één pixel buiten het gebied | t.png: buiten het gebied elke pixel gelijk: 1 pixels anders, waarvan 0 doorzichtig; grootste stap 1 
+OK   moet afvallen| één alfapixel anders | t.png: alfa pixel voor pixel gelijk: 1 pixels anders 
+OK   moet afvallen| doorzichtige pixels zwart gemaakt (canvas) | t.png: buiten het gebied elke pixel gelijk: 102400 pixels anders, waarvan 102400 doorzichtig; grootste stap 215 
+OK   moet afvallen| halfdoorzichtig afgerond (canvas) | t.png: buiten het gebied elke pixel gelijk: 293787 pixels anders, waarvan 0 doorzichtig; grootste stap 1 
+OK   moet afvallen| alfakanaal weg | t.png: heeft nog een alfakanaal: RGBA werd RGB 
+OK   moet afvallen| halve maat | t.png: afmeting gelijk: (512, 1024) werd (256, 512) 
+OK   moet afvallen| andere naam | zelfde bestandsnaam: t.png werd t (1).png 
+OK   moet afvallen| 1 bit per pixel | t.png: kleurdiepte gelijk: 8 bit werd 1 bit (+6 meer)
+OK   moet afvallen| vreemd kleurprofiel | t.png: kleurprofiel gelijk: iCCP anders, kleuren verschuiven in andere programma's 
+OK   moet afvallen| effen vlak | t.png: licht en donker in dezelfde volgorde: 0.0 (minstens 0.9) (+2 meer)
+OK   moet afvallen| verkeerde kleur (blauw in plaats van roze) | t.png: gekozen kleur komt eruit: kleurverschil 53.7 (hooguit 15.0), tint 74 graden (hooguit 12.0) 
+OK   moet afvallen| slappe kleur, half bruin gebleven | t.png: gekozen kleur komt eruit: kleurverschil 30.5 (hooguit 15.0), tint 3 graden (hooguit 12.0) 
+OK   moet afvallen| alleen vermenigvuldigd, veel te donker | t.png: even licht als de gekozen kleur: -18.6 (hooguit 15.0) 
+OK   moet afvallen| niets gedaan | t.png: er is echt iets herkleurd: geen enkele pixel anders in het gebied 
+OK   moet slagen  | map met FBX, alleen haar | goed 
+       kleur haar.png: gekozen (240, 130, 180), gemiddeld geworden (220, 141, 177); verschil 12.8 (kleur 12.8, lichter -0.5, tint 1 graden)
+       schaduw haar.png: licht 76.6 naar 67.4, volgorde 1.0, plooien 0.997, contrast x0.66, slechte tegels 0% van 25, extra zwart of wit -2.0%
+OK   moet afvallen| FBX een byte langer | avatar.fbx onaangeroerd: bytes anders 
+OK   moet afvallen| andere textuur hernoemd | zelfde bestanden met dezelfde namen: weg ['trui.png'], nieuw ['Trui.PNG'] (+1 meer)
+KLAAR: alles zoals verwacht
+
+VRM, AvatarSample_D (0.x) en Seed-san (1.0), 22 dec 2026 12:14 NL
+OK   moet slagen  | haar roze | goed 
+       schaduw beeld 24 (F00_000_Hair_00_01): licht 77.0 naar 67.7, volgorde 1.0, plooien 0.997, contrast x0.66, slechte tegels 0% van 25, extra zwart of wit -2.1%
+       LET OP  beeld 24 (F00_000_Hair_00_01): 2560 pixels anders die geen enkel vlak van de keuze gebruikt
+       LET OP  materiaal 15: vaste schaduwkleur [0.25, 0.21, 0.44] kleurt de schaduwkant ook na herkleuren; met eigen ogen bekijken
+OK   moet slagen  | broek blauw | goed 
+       schaduw beeld 19 (F00_001_Bottoms_01): licht 16.5 naar 54.4, volgorde 1.0, plooien 0.994, contrast x0.55, slechte tegels 0% van 23, extra zwart of wit -16.6%
+       LET OP  beeld 19 (F00_001_Bottoms_01): 76008 pixels anders die geen enkel vlak van de keuze gebruikt
+       LET OP  materiaal 12: vaste schaduwkleur [0.97, 0.81, 0.86] kleurt de schaduwkant ook na herkleuren; met eigen ogen bekijken
+OK   moet afvallen| effen vlak, plooien weg | beeld 24 (F00_000_Hair_00_01): licht en donker in dezelfde volgorde: 0.0 (minstens 0.9) (+2 meer)
+OK   moet afvallen| doorzichtigheid weg | beeld 24 (F00_000_Hair_00_01): doorzichtigheid gelijk: 524288 pixels 
+OK   moet afvallen| halve maat | beeld 24 (F00_000_Hair_00_01): maat en soort gelijk: ((512, 1024), 'RGBA', 'PNG') werd ((256, 512), 'RGBA', 'PNG') (+1 meer)
+OK   moet afvallen| één pixel in het gezicht | beeld 11 (F00_000_Face_00): mocht veranderen: 1 pixels anders, hoort niet bij het gekozen materiaal 
+OK   moet afvallen| gezichtsuitdrukkingen weg | gezichtsuitdrukkingen gelijk: 1 verschil(len), eerst: /extensions/VRM/blendShapeMaster/blendShapeGroups 15 werd 0 stuks 
+OK   moet afvallen| veerbot stijver | veerbotten gelijk: 1 verschil(len), eerst: /extensions/VRM/secondaryAnimation/boneGroups/0/stiffiness '0.75' werd '9' 
+OK   moet afvallen| licentie gewijzigd | licentie en meta gelijk: 1 verschil(len), eerst: /extensions/VRM/meta/author 'VRoidプロジェクト' werd 'iemand anders' 
+OK   moet afvallen| MToon-veld gewijzigd | materiaalvelden gelijk: 1 verschil(len), eerst: /extensions/VRM/materialProperties/15/floatProperties/_ShadeShift '-0.3' werd '0.77' 
+OK   moet afvallen| mensbot verwisseld | menselijke botten gelijk: 1 verschil(len), eerst: /extensions/VRM/humanoid/humanBones/0/node '5' werd '6' 
+OK   moet afvallen| knoop verschoven | knopen gelijk: 3 verschil(len), eerst: /nodes/10/translation/0 '-0.0269519947' werd '0'; /nodes/10/translation/1 '0.00586998463' werd '0'; /nodes/10/t 
+OK   moet afvallen| alle VRM-gegevens weg (gewone GLB-export) | VRM-gegevens VRM aanwezig: hele blok weg, dit is geen VRM meer (+1 meer)
+OK   moet afvallen| één bit in de gewichten | gewichten byte voor byte gelijk: accessors [114] anders 
+OK   moet afvallen| bestand afgekapt | container geldig: kop zegt 16892120 bytes, bestand heeft 16891120; blok op 131116 loopt buiten het bestand; buffer 16760994 bytes, blok 16759996 (+1 meer)
+OK   moet afvallen| niets herkleurd | er is echt iets herkleurd: geen enkele pixel anders 
+OK   moet slagen  | VRM 1.0 herkleurd | goed 
+       schaduw beeld 0 (hair): licht 12.8 naar 52.4, volgorde 1.0, plooien 0.955, contrast x0.63, slechte tegels 0% van 0, extra zwart of wit 0.0%
+       LET OP  beeld 0 (hair): 84419 pixels anders die geen enkel vlak van de keuze gebruikt
+       LET OP  beeld 0 (hair): origineel is bijna effen, schaduw niet te beoordelen
+OK   moet afvallen| VRM 1.0 gedeelde textuur van materiaal [1, 9, 10] helemaal geverfd | beeld 2 (wear): andere materialen op dit beeld onaangeroerd: 96169 pixels van materiaal [9, 10] (+2 meer)
+OK   moet afvallen| VRM 1.0 uitdrukking weg | gezichtsuitdrukkingen gelijk: 1 verschil(len), eerst: /extensions/VRMC_vrm/expressions/preset/surprised ontbreekt na herkleuren 
+OK   moet afvallen| VRM 1.0 veerbotten weg | VRM-gegevens VRMC_springBone aanwezig: hele blok weg, dit is geen VRM meer (+1 meer)
+OK   moet afvallen| VRM 1.0 MToon-veld gewijzigd | materiaalvelden gelijk: 1 verschil(len), eerst: /materials/0/extensions/VRMC_materials_mtoon/shadingToonyFactor '0.95' werd '0.123' 
+OK   moet afvallen| VRM 1.0 licentie gewijzigd | licentie en meta gelijk: 1 verschil(len), eerst: /extensions/VRMC_vrm/meta/authors/0 'VirtualCast, Inc.' werd 'x' 
+KLAAR: alles zoals verwacht
