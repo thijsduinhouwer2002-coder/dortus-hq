@@ -1,0 +1,172 @@
+{
+ "uitleg": "Click Bind (/l/clickbind) en het gratis figuur D (/l/free-vroid-figure) in de winkelstijl. Los van reeks.json. Draaien met gumroad_rest.sh.",
+ "renders": "../../../dortus-uitgaven/winkelset-2212/gumroad-rest/renders",
+ "uit": "../../../dortus-uitgaven/winkelset-2212/gumroad-rest/winkel",
+ "figuren_map": "C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212/gumroad-rest/figuren",
+ "voor": {
+  "bind-voor": "+y",
+  "bind-na": "+y",
+  "kit-d": "+y"
+ },
+ "cameras": {
+  "paneel": {
+   "uit": 0.8,
+   "draai": -20,
+   "afst": 1.45,
+   "zc": 0.25,
+   "zd": 0.186,
+   "lens": 98,
+   "f": 5.6
+  },
+  "paneel-dicht": {
+   "uit": 0,
+   "draai": -20,
+   "afst": 1.25,
+   "zc": 0.23,
+   "zd": 0.15,
+   "lens": 98,
+   "f": 5.6
+  },
+  "paneel-bind": {
+   "uit": 0,
+   "draai": -20,
+   "afst": 1.6,
+   "zc": 0.23,
+   "zd": 0.15,
+   "lens": 98,
+   "f": 5.6
+  }
+ },
+ "houdingen": {
+  "RECHT": "houding((\"neer\",0,0,0),(\"neer\",0,0,0))",
+  "D_ZWAAI": "houding((\"neer\",-18,6,60),(\"op\",18,0,58),(0,0),(6,10),(0,4,3))"
+ },
+ "opnames": {
+  "bind-voor": {
+   "wat": "Click Bind, voor: D na Blenders Automatic Weights",
+   "figuur": "bind-voor",
+   "camera": "paneel-bind",
+   "houding": "RECHT",
+   "kleur": "eigen",
+   "maten": [
+    "1200x1600"
+   ]
+  },
+  "bind-na": {
+   "wat": "Click Bind, na: zelfde houding na Bind to rig",
+   "figuur": "bind-na",
+   "camera": "paneel-bind",
+   "houding": "RECHT",
+   "kleur": "eigen",
+   "maten": [
+    "1200x1600"
+   ]
+  },
+  "kit-pose": {
+   "wat": "gratis kit D, in een houding",
+   "figuur": "kit-d",
+   "camera": "paneel-dicht",
+   "houding": "D_ZWAAI",
+   "kleur": "eigen",
+   "maten": [
+    "1200x1600"
+   ]
+  },
+  "kit-open": {
+   "wat": "gratis kit D, tien delen uit elkaar",
+   "figuur": "kit-d",
+   "camera": "paneel",
+   "houding": "D_ZWAAI",
+   "kleur": "eigen",
+   "maten": [
+    "1200x1600"
+   ]
+  }
+ },
+ "standaard": {
+  "renderlabel": "3D render · STL files, no color"
+ },
+ "beelden": [
+  {
+   "naam": "bind-tegel",
+   "panelen": [
+    {
+     "render": "bind-voor",
+     "pil": "Before",
+     "pilkant": "rechts"
+    },
+    {
+     "render": "bind-na",
+     "pil": "After",
+     "pilkant": "rechts"
+    }
+   ],
+   "merk": "",
+   "kop": "Click Bind",
+   "kopmaat": 1.3,
+   "renderlabel": "3D render",
+   "formaten": [
+    "1200x1200"
+   ],
+   "goud": "Bind"
+  },
+  {
+   "naam": "bind-hoofd",
+   "panelen": [
+    {
+     "render": "bind-voor",
+     "pil": "Automatic Weights",
+     "pilkant": "rechts"
+    },
+    {
+     "render": "bind-na",
+     "pil": "Click Bind",
+     "pilkant": "rechts"
+    }
+   ],
+   "merk": "Click Bind",
+   "kop": "The arm finally follows.",
+   "goud": "follows",
+   "renderlabel": "3D render",
+   "formaten": [
+    "1920x1080"
+   ]
+  },
+  {
+   "naam": "gratis-tegel",
+   "panelen": [
+    {
+     "render": "kit-pose"
+    },
+    {
+     "render": "kit-open"
+    }
+   ],
+   "merk": "",
+   "kop": "Free VRoid\nfigure STL",
+   "goud": "Free",
+   "kopmaat": 1.2,
+   "formaten": [
+    "1200x1200"
+   ]
+  },
+  {
+   "naam": "gratis-hoofd",
+   "panelen": [
+    {
+     "render": "kit-pose"
+    },
+    {
+     "render": "kit-open",
+     "pil": "10 parts"
+    }
+   ],
+   "merk": "Dortus",
+   "kop": "An anime figure you can pose.",
+   "goud": "pose",
+   "formaten": [
+    "1920x1080"
+   ]
+  }
+ ]
+}

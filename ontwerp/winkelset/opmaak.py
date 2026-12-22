@@ -231,14 +231,14 @@ def pas_uitsnede(fmt, maat, figuur, vf):
     return s, dx, dy, klacht
 
 
-def verloop(fmt, vf, kop_top, sterk=.80):
+def verloop(fmt, vf, kop_top, sterk=.80, links=0):
     """Zachte schaduw in kamerkleur achter de tekst, geen vak en geen rand."""
     W, H = map(int, fmt.split("x")); a = np.zeros((H, W), np.float32)
     zacht = lambda t: (lambda u: u * u * (3 - 2 * u))(np.clip(t, 0, 1))
     y, x = np.arange(H, dtype=np.float32)[:, None], np.arange(W, dtype=np.float32)[None, :]
     a = np.maximum(a, 0.80 * zacht(1 - y / (vf["top"] + vf["logo"] * 3.2)) * zacht(1 - x / (W * .62)))
     if kop_top is not None:
-        if fmt in STAAND: a = np.maximum(a, 0.90 * zacht((y - (kop_top - H * .10)) / (H * .13)))
+        if fmt in STAAND: a = np.maximum(a, 0.90 * zacht((y - (kop_top - H * .10)) / (H * .13)) * (zacht((links * 1.25 - x / W) / (links * .5)) if links else 1))  # links = alleen achter de kop, niet over het onderwerp
         else:
             eind = vf["m"] + vf["breed"]; a = np.maximum(a, sterk * zacht((eind * 1.12 - x) / (eind * .80)))
     ruis = np.random.default_rng(1).uniform(-.5, .5, a.shape)  # tegen strepen in het verloop
@@ -322,11 +322,11 @@ def verdeel(zone, n, fmt):
     return uit
 
 
-def in_paneel(im, vak, figuur, proef, uitlijnen=True, vol=False, vast=None, passend=None):
+def in_paneel(im, vak, figuur, proef, uitlijnen=True, vol=False, vast=None, passend=None, grens=MAX_VERGROTEN):
     """Snijdt een render op maat van een paneel. Met figuur: zo groot als past. Zonder: gewoon het midden. passend = kleur: niets afsnijden, rand in die kleur (schermopname)."""
     if passend:
         w, h = vak[2] - vak[0], vak[3] - vak[1]; s = min(w / im.width, h / im.height); m = (round(im.width * s), round(im.height * s)); uit = Image.new("RGB", (w, h), passend); x, y = (w - m[0]) // 2, (h - m[1]) // 2
-        uit.paste(im.resize(m, Image.LANCZOS), (x, y)); return uit, lambda p: (vak[0] + x + p[0] * m[0], vak[1] + y + p[1] * m[1]), [f"render te klein ({im.width}x{im.height}, {s:.2f} keer vergroot)"] if s > MAX_VERGROTEN and not proef else []
+        uit.paste(im.resize(m, Image.LANCZOS), (x, y)); return uit, lambda p: (vak[0] + x + p[0] * m[0], vak[1] + y + p[1] * m[1]), [f"render te klein ({im.width}x{im.height}, {s:.2f} keer vergroot)"] if s > grens and not proef else []
     w, h = vak[2] - vak[0], vak[3] - vak[1]; vul = max(w / im.width, h / im.height); s, klacht = vul, []
     if figuur and uitlijnen:
         fw, fh = (figuur[2] - figuur[0]) * im.width, (figuur[3] - figuur[1]) * im.height; past = min(.94 * w / fw, (.85 if vol else .93) * h / fh)
@@ -413,7 +413,7 @@ def opmaaklaag(beeld, fmt, fp, naar_label, panelen=()):
         kw = max(L.breedte(r, maat) for r in delen); kv = (vf["m"], kop_top, vf["m"] + kw, onder + maat * .2); bezet.append(kv)
         if kv[2] > fp[0] and kv[0] < fp[2] and kv[1] < fp[3] and kv[3] > fp[1]: noten.append("kop raakt het vak van het figuur: zelf kijken")
         if kv[2] > lv[0] and kv[0] < lv[2] and kv[1] < lv[3] and kv[3] - maat * .2 > lv[1]: noten.append("kop en renderlabel raken elkaar: past niet")
-    schaduw = verloop(fmt, vf, kop_top, beeld.get("schaduw", .80)) if not beeld.get("vol") and not ko else Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    schaduw = verloop(fmt, vf, kop_top, beeld.get("schaduw", .80), beeld.get("schaduw_links", 0)) if not beeld.get("vol") and not ko else Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if beeld.get("vol"): laag.b = Image.alpha_composite(onderkant(W, H, H - hoog * 3.2), laag.b)
     pm = max(15, round(vf["label"] * 1.18))
     for vak, pil, *kant in panelen:
@@ -493,8 +493,10 @@ def maak(beeld, fmt, map_, proef, gepland=()):
                 vast = (min(min(.94 * (v[2] - v[0]) / ((f[2] - f[0]) * mw), .95 * (v[3] - v[1]) / ((onder - boven) * mh)) for f, _, v in fs), (boven + onder) / 2)
         for p, b, v in zip(pn, bronnen, vakken):
             fig, gewr = lees_vak(b, p.get("figuur")); bron = Image.open(b).convert("RGB"); kn = p.get("knip"); bron = bron.crop([round(q * z) for q, z in zip(kn, bron.size * 2)]) if kn else bron
+            if p.get("vervaag") and beeld.get("passend"):  # figuur loopt onder door: zacht weg in de achtergrond in plaats van een harde rand
+                m = np.clip((np.arange(bron.height, 0, -1) - 1) / (bron.height * p["vervaag"]), 0, 1)[:, None] * np.ones((1, bron.width)); bron = Image.composite(bron, Image.new("RGB", bron.size, beeld["passend"]), Image.fromarray((m * 255).astype(np.uint8)))
             if beeld.get("passend"): uit.paste(beeld["passend"], tuple(v)); v = boven_stap(v, fmt, isinstance(beeld.get("stap"), list))
-            stuk, naar, k = in_paneel(bron, v, fig, proef, not p.get("midden"), bool(beeld.get("vol")), vast, beeld.get("passend"))
+            stuk, naar, k = in_paneel(bron, v, fig, proef, not p.get("midden"), bool(beeld.get("vol")), vast, beeld.get("passend"), beeld.get("vergroot_tot", MAX_VERGROTEN))
             uit.paste(stuk, v[:2]); eigen = pmaat and not b.stem.endswith(pmaat)
             if k and eigen: mist.append(f"{p['render']}-{pmaat}.png"); continue  # eigen, smallere camera komt nog
             klacht += [f"{p['render']}: {x}" for x in k]; wijs[p["render"]] = label_punt(gewr, fig or (0, 0, 1, 1), naar)
@@ -507,6 +509,7 @@ def maak(beeld, fmt, map_, proef, gepland=()):
         bron = zoek_render(map_, beeld["render"], fmt)
         if not bron: return None, [f"{beeld['render']}.png"], []
         im = Image.open(bron).convert("RGB"); figuur, gewr = lees_vak(bron, beeld.get("figuur"))
+        if beeld.get("knip"): kn = beeld["knip"]; im = im.crop([round(q * z) for q, z in zip(kn, im.size * 2)])  # één render, meer uitsnedes; samen met "dichtbij"
         if not figuur: return None, [f"{bron.stem}.json (vak van het figuur)"], []
         if beeld.get("dichtbij"): s, dx, dy, klacht = max(W / im.width, H / im.height), 0, 0, []  # bewust afgesneden: de render is al op maat
         else: s, dx, dy, klacht = pas_uitsnede(fmt, im.size, figuur, vf)
@@ -630,7 +633,7 @@ def controle(b):
     if b.get("taal", "en") != "ja" and n > MAX_WOORDEN: fout.append(f"{n} woorden in beeld, hooguit {MAX_WOORDEN}")
     alles = " ".join([b.get("kop", "")] + los); v = re.search(VERBODEN, alles, re.I)
     if v: fout.append(f"mag niet beloofd worden: {v.group(0)!r}")
-    if not re.match("3D render|Blender recording|Still from a Blender recording|Stills from a Blender recording", b.get("renderlabel", "3D render")): fout.append("renderlabel moet met '3D render', 'Blender recording' of 'Still from a Blender recording' beginnen")
+    if not re.match("3D render|Blender recording|Still from a Blender recording|Stills from a Blender recording|Blender screenshot", b.get("renderlabel", "3D render")): fout.append("renderlabel moet met '3D render', 'Blender recording' of 'Still from a Blender recording' beginnen")
     if len(b.get("labels", [])) > (3 if b.get("kop") else 4): fout.append("hooguit drie labels, of vier zonder kop")
     for g in ([b["goud"]] if isinstance(b.get("goud"), str) and b["goud"] else b.get("goud") or []):
         if g not in b.get("kop", ""): fout.append(f"gouden woord {g!r} staat niet in de kop")

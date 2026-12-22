@@ -394,3 +394,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 17:10 NL Gumroad-profiel LIVE. F3 wacht op V4 (sprong van 2 beeldjes weg). Bundel mag door (N4 en V1 ja). Daarna itch Pro en itch gratis.
 - 17:13 NL Bundel LIVE. F3 gekeurd en hersteld, gaat nu op Gumroad gratis. Daarna itch Pro en itch gratis.
 - 17:22 NL itch Pro LIVE. Nog te doen vandaag: itch gratis, BOOTH gratis (Japanse beelden klaar 17:18), twee zinnen op het profiel. Later: Extensions na 26 dec, BOOTH Pro na 29 dec.
+- 17:49 NL UUR-1746: rest van het uniform is precies Click Cuts, zwaard en figuur D; daarna LICENTIES-8 (eigenaar hoofdchat). Click Bind LIVE in de winkelstijl. V1, V2, V4, V5, N2 en N4 leverden deze ronde; V3 en N5 uit, N1 en N3 geen open vraag. Oude covers van deze producten blijven staan tot Thijs ja zegt.

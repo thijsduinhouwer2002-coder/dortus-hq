@@ -110,7 +110,7 @@ def _beeld(m):
         if n.type == "MIX" and getattr(n, "blend_type", "") == "MULTIPLY":
             los = [i for i in n.inputs if i.type == "RGBA" and i.enabled and not i.is_linked]
             if los: tint = np.array(los[0].default_value[:3])
-    if "HAIR" in m.name.upper(): tint = np.ones(3)   # haar zonder de gele tint van de avatar, zoals op het oude beeld van G: wit met roze punten
+    if "HAIR" in m.name.upper() and os.environ.get("HAARTINT") != "1": tint = np.ones(3)   # haar zonder de gele tint van de avatar, zoals op het oude beeld van G: wit met roze punten
     if im is None: return None, tint, None
     a = np.empty(im.size[0] * im.size[1] * 4, dtype=np.float32); im.pixels.foreach_get(a)
     return a.reshape(im.size[1], im.size[0], 4), tint, im

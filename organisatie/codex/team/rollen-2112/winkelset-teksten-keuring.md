@@ -341,3 +341,15 @@ De optietekst van Studio, de prijzen ($13.30 en $34.30) en de eigenschappen spre
 ## Script `winkelset-controle-gumroad.py live`
 Vergelijkt nu op maat en pixelverschil (gemiddeld hooguit 2 van 255); GIF's op totale duur, eerste beeld en het beeld halverwege. **Extra grens:** het slechtste van 32 x 18 vakjes, hooguit 12. Zonder die grens kwam het oude beeld 6 met de pil "2 Exploded view" er gewoon door (gemiddeld 1,5). Gumroad zelf geeft 0,9 tot 1,2 en 5.
 - Echte pagina: GOED, uitgang 0. Tegenproef met vijf verkeerde beelden: zes keer FOUT (een ervan staat op twee plekken), uitgang 1.
+
+# Keuring familie op Gumroad: Click Cuts, Click Bind, zwaard, VRoid-figuur (V1, 22 dec 17:35 NL)
+Gelegd naast de live teksten (curl), `producten/` en de live Pro-pagina. Alle links geven 200, behalve het testblok op Printables: 403 met curl, de plaatsing staat wel in `geplaatst.md`.
+| Tekst | Oordeel | Vervangen |
+|---|---|---|
+| Click Cuts | **ja, na 1 en 2** | 1. Belastingzin van de eerste regel naar onder de alinea "Click Cuts is a Blender add-on...", zoals bij de bundel: de droom staat dan bovenaan. 2. De vraag over "acquire(): cookie doesn't exist!" weg: hij staat in de gids en maakt een koper bang voor een fout die hij nog niet heeft. |
+| Click Bind | **ja, na 1 en 2** | 1. Belastingzin verplaatsen, zelfde als bij Click Cuts. 2. "Automatic Weights left all 25,152 vertices without weights" geldt alleen met Bone Dir op Temperance; met de standaard-import waren het er 17.575 (`producten/bind-to-rig/LEESMIJ.md`). Wordt: `We imported a VRoid sample avatar with Bone Dir set to Temperance, removed its weights and tried both in Blender 5.3. Automatic Weights left all 25,152 vertices without weights.` |
+| Zwaard | **ja** | Licentie CC BY 4.0 staat in `producten/blender-splitser/voorbeeld-zwaard/README.txt`. |
+| VRoid-figuur | **ja, na 1** | 1. Heupen: Pro zegt over hetzelfde figuur "up to about 55°", hier staat 60°. Wordt: `<strong>Hips:</strong> hinges that swing the leg forward, about 55° to 60°.` Zolang het oude paarse beeld er staat, moet de zin over de korte broek erbij. |
+
+**`gumroad-familie.md`: ja**, Summary's, opties en kenmerken. Titels: figuur ja; zwaard liever `Free Cosplay Sword STL: full-size, to 3D print`, want "cosplay sword" blijft dan bij elkaar staan. Pro-titel laten.
+**Koppen:** "Make it life-size." ja · "A full-size sword. Free STL." ja · "An anime figure you can pose." ja · "Pose your character." nee: dat belooft hetzelfde als Pro. Wordt `The arm finally follows.`, past bij Before en After en bij de eerste kop.

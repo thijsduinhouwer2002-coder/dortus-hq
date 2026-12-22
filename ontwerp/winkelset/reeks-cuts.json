@@ -1,0 +1,204 @@
+{
+ "uitleg": "Click Cuts en het gratis zwaard in de winkelstijl (V4, 22 dec). Eén render per product: 2134x1200, hoofdbeeld = geheel, tegel = het vierkant rechts. Koppen zijn een voorstel, V1 moet ze keuren.",
+ "renders": "../../../dortus-uitgaven/winkelset-2212/renders-cuts",
+ "uit": "../../../dortus-uitgaven/winkelset-2212/cuts-uit",
+ "standaard": {
+  "renderlabel": "3D render"
+ },
+ "beelden": [
+  {
+   "naam": "cuts-1",
+   "panelen": [
+    {
+     "render": "cuts-heel-900x1840",
+     "midden": true,
+     "pil": "5 parts",
+     "pilkant": "rechts"
+    },
+    {
+     "render": "cuts-dichtbij-900x1840",
+     "midden": true,
+     "pil": "Pins"
+    }
+   ],
+   "merk": "Click Cuts",
+   "kop": "Make it life-size.",
+   "goud": "life-size",
+   "formaten": [
+    "1920x1080",
+    "2400x1200"
+   ]
+  },
+  {
+   "naam": "cuts-tegel",
+   "panelen": [
+    {
+     "render": "cuts-heel",
+     "midden": true,
+     "knip": [
+      0.538,
+      0,
+      0.96,
+      1
+     ],
+     "pil": "5 parts"
+    },
+    {
+     "render": "cuts-dichtbij",
+     "midden": true,
+     "knip": [
+      0.524,
+      0,
+      0.946,
+      1
+     ],
+     "pil": "Pins"
+    }
+   ],
+   "merk": "",
+   "kop": "Click Cuts",
+   "goud": "Cuts",
+   "kopmaat": 1.3,
+   "formaten": [
+    "1200x1200"
+   ]
+  },
+  {
+   "naam": "zwaard-1",
+   "render": "cuts-heel",
+   "dichtbij": true,
+   "merk": "Click Cuts",
+   "kop": "A full-size sword. Free STL.",
+   "goud": "Free STL",
+   "formaten": [
+    "1920x1080"
+   ]
+  },
+  {
+   "naam": "zwaard-tegel",
+   "render": "cuts-heel",
+   "dichtbij": true,
+   "merk": "",
+   "kop": "Free sword\nSTL",
+   "goud": "Free",
+   "formaten": [
+    "1200x1200"
+   ],
+   "knip": [
+    0.4377,
+    0,
+    1,
+    1
+   ],
+   "kopmaat": 1.0,
+   "schaduw_links": 0.42
+  },
+  {
+   "naam": "cuts-2",
+   "panelen": [
+    {
+     "render": "scherm-paneel",
+     "midden": true,
+     "knip": [
+      0.8524305555555556,
+      0.0728395061728395,
+      0.9861111111111112,
+      0.3376543209876543
+     ]
+    },
+    {
+     "render": "scherm-paneel",
+     "midden": true,
+     "knip": [
+      0.2881944444444444,
+      0.06790123456790123,
+      0.6354166666666666,
+      0.971604938271605
+     ]
+    }
+   ],
+   "kop": "Pick your printer. Click once.",
+   "goud": "Click once",
+   "stap": [
+    "1 Split to fit",
+    "2 Twelve parts"
+   ],
+   "merk": "Click Cuts",
+   "kop_onder": true,
+   "passend": "#3F3F3F",
+   "renderlabel": "Blender screenshot",
+   "vergroot_tot": 1.9,
+   "formaten": [
+    "1920x1080",
+    "2400x1200"
+   ],
+   "alt": "Blender screenshot: the Click Cuts panel with Bambu Lab A1 chosen and the Split to fit button, next to a horse statue in twelve colored parts. Text: 1 Split to fit. 2 Twelve parts. Pick your printer. Click once."
+  },
+  {
+   "naam": "cuts-3",
+   "render": "cuts-nummer",
+   "dichtbij": true,
+   "merk": "Click Cuts",
+   "kop": "Every part knows its place.",
+   "goud": "its place",
+   "formaten": [
+    "1920x1080"
+   ],
+   "alt": "3D render: close-up of a cut face with two pin holes, a pin and the engraved number 1-2. Text: Every part knows its place."
+  },
+  {
+   "naam": "cuts-4",
+   "render": "cuts-testblok",
+   "dichtbij": true,
+   "merk": "Click Cuts",
+   "kop": "Test the fit first.",
+   "goud": "Test the fit",
+   "formaten": [
+    "1920x1080"
+   ],
+   "alt": "3D render: a small test block with four pin holes, engraved 0.15, 0.20, 0.25 and 0.30, and four pins. Text: Test the fit first."
+  },
+  {
+   "naam": "cuts-5",
+   "panelen": [
+    {
+     "render": "scherm-teken",
+     "midden": true,
+     "knip": [
+      0.19444444444444445,
+      0.25308641975308643,
+      0.6597222222222222,
+      0.8950617283950617
+     ],
+     "vervaag": 0.1
+    },
+    {
+     "render": "scherm-teken",
+     "midden": true,
+     "knip": [
+      0.8524305555555556,
+      0.0728395061728395,
+      0.9861111111111112,
+      0.38333333333333336
+     ]
+    }
+   ],
+   "kop": "Draw your own cut.",
+   "goud": "your own cut",
+   "stap": [
+    "1 Draw a line",
+    "2 Cut piece"
+   ],
+   "merk": "Click Cuts",
+   "kop_onder": true,
+   "passend": "#3F3F3F",
+   "renderlabel": "Blender screenshot",
+   "vergroot_tot": 1.9,
+   "formaten": [
+    "1920x1080",
+    "2400x1200"
+   ],
+   "alt": "Blender screenshot: a line drawn under the neck of a horse statue, with the part that comes off in white, next to the Draw cut and Cut piece buttons. Text: 1 Draw a line. 2 Cut piece. Draw your own cut."
+  }
+ ]
+}

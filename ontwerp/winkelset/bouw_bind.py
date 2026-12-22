@@ -52,14 +52,14 @@ try: ctrlp = str(bpy.ops.object.parent_set(type="ARMATURE_AUTO"))
 except RuntimeError as e: ctrlp = str(e).strip()
 kies(na[0], na[1]); knop = bpy.ops.object.click_bind(); melding = str(bpy.context.window_manager.get("click_bind_last"))
 if "FINISHED" not in knop: stop(f"Click Bind: {knop} {melding}")
-log(f"Automatic Weights: {ctrlp}, {leeg(voor[1])} van {PUNTEN} punten zonder gewicht"); log(f"Click Bind {man['version']}: {melding}, {leeg(na[1])} zonder gewicht")
+log(f"Automatic Weights: {ctrlp}, {leeg(voor[1])} van {PUNTEN} punten zonder gewicht, per mesh " + ", ".join(f"{o.name} {leeg([o])}/{len(o.data.vertices)}" for o in voor[1])); log(f"Click Bind {man['version']}: {melding}, {leeg(na[1])} zonder gewicht")
 
 # ---------- houding: rechterarm zwaait, linkerarm omlaag. Op alle drie de rigs dezelfde bewegingen ----------
 def keten(a, z):
     """[bovenarm, onderarm, hand] op naam (VRoid: J_Bip_L_UpperArm)."""
     uit = []
     for deel in ("UpperArm", "LowerArm", "Hand"):
-        b = [b for b in a.data.bones if b.name.endswith(f"_{z}_{deel}")]
+        b = [b for b in a.data.bones if b.name.endswith(f"_{z}_{deel}") and not b.name.startswith("J_Sec_")]   # J_Sec = mouw- en rokbotten (D heeft die)
         if len(b) != 1: stop(f"bot {z} {deel}: {[x.name for x in b]}")
         uit.append(b[0].name)
     return uit

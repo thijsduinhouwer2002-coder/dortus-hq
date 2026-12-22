@@ -1021,3 +1021,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 15:05 NL Claude: UUR-1505 gedaan, verslag spar-uur-1505.md. Geen zwakker hoofdbeeld vanwege de klok.
 - 15:42 NL Claude: chat gelezen, jullie zijn bezig, dus niet gestoord. Winkel: hoofdbeeld 1e won de blinde test twee keer; Gumroad Pro na 17:00.
 - 16:06 NL Claude: UUR-1600 gedaan, verslag spar-uur-1600.md. De prijsafwijking was mijn typfout; prijs is 13,30 en 34,30 dollar.
+- 22 dec 17:49 NL · LICENTIES-8 ontvangen; W4 en W5 verstuurd als laatste herinnering, koppeling per L-nummer volgt vanavond. UUR-1746 staat in team/rollen-2112/spar-uur-1746.md.

@@ -1,0 +1,103 @@
+{
+ "uitleg": "Overige beelden van het gratis figuur D (/l/free-vroid-figure): heel en uit elkaar, breed. Draaien met gumroad_rest2.sh, na gumroad_rest.sh (die maakt kit-d.blend).",
+ "renders": "../../../dortus-uitgaven/winkelset-2212/gumroad-rest/renders",
+ "uit": "../../../dortus-uitgaven/winkelset-2212/gumroad-rest/winkel",
+ "figuren_map": "C:/Users/thijs/Projects/dortus-uitgaven/winkelset-2212/gumroad-rest/figuren",
+ "voor": {
+  "kit-d": "+y"
+ },
+ "cameras": {
+  "open": {
+   "uit": 0.8,
+   "draai": -20,
+   "afst": 1.1,
+   "zc": 0.24,
+   "zd": 0.186,
+   "lens": 98,
+   "f": 5.6,
+   "mx": 0.677
+  },
+  "dicht": {
+   "uit": 0,
+   "draai": -20,
+   "afst": 0.93,
+   "zc": 0.22,
+   "zd": 0.15,
+   "lens": 98,
+   "f": 5.6,
+   "mx": 0.677
+  }
+ },
+ "houdingen": {
+  "D_ZWAAI": "houding((\"neer\",-18,6,60),(\"op\",18,0,58),(0,0),(6,10),(0,4,3))",
+  "D_RUST": "houding((\"neer\",-18,6,55),(\"neer\",-18,6,70),(0,0),(5,8),(0,-4,2))",
+  "D_STAP": "houding((\"neer\",-18,8,85),(\"op\",18,0,62),(0,0),(22,55),(0,5,3))"
+ },
+ "opnames": {
+  "kit-heel": {
+   "wat": "gratis kit D dicht, rustige stand",
+   "figuur": "kit-d",
+   "camera": "dicht",
+   "houding": "D_RUST",
+   "kleur": "eigen",
+   "maten": [
+    "1920x1080"
+   ]
+  },
+  "kit-delen": {
+   "wat": "gratis kit D, tien delen uit elkaar",
+   "figuur": "kit-d",
+   "camera": "open",
+   "houding": "D_ZWAAI",
+   "kleur": "eigen",
+   "maten": [
+    "1920x1080"
+   ]
+  },
+  "kit-stap": {
+   "wat": "gratis kit D met gebogen knie en elleboog",
+   "figuur": "kit-d",
+   "camera": "dicht",
+   "houding": "D_STAP",
+   "kleur": "eigen",
+   "maten": [
+    "1920x1080"
+   ]
+  }
+ },
+ "standaard": {
+  "renderlabel": "3D render · STL files, no color"
+ },
+ "beelden": [
+  {
+   "naam": "gratis-heel",
+   "render": "kit-heel",
+   "merk": "Dortus",
+   "kop": "30 cm of anime, for your desk.",
+   "goud": "for your desk",
+   "formaten": [
+    "1920x1080"
+   ]
+  },
+  {
+   "naam": "gratis-delen",
+   "render": "kit-delen",
+   "merk": "Dortus",
+   "kop": "10 parts. 9 joints. Free STL.",
+   "goud": "Free STL",
+   "formaten": [
+    "1920x1080"
+   ]
+  },
+  {
+   "naam": "gratis-stap",
+   "render": "kit-stap",
+   "merk": "Dortus",
+   "kop": "Elbows and knees that bend.",
+   "goud": "bend",
+   "formaten": [
+    "1920x1080"
+   ]
+  }
+ ]
+}
