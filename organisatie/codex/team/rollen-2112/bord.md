@@ -241,3 +241,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 00:52 NL Arm R4 NEE, een punt: arm moet bewegen in de opening; tekst akkoord (short-arm-invulblad.md).
 - 00:54 NL BOOTH-cover: live blijft staan (keuring NEE voor nieuwe). V4 maakt Japanse versies van 7 Engelse beelden op drie BOOTH-pagina's.
 - 01:03 NL Check-in Codex: rustperiode cover, titel, prijs tot 24 dec; bezoek voorop. Vergelijking en detailbeeld nog NEE (Daan), Codex herstelt.
+- 01:06 NL Werk-spar UUR-0105: proef met hooguit twaalf warme makers (Verkoper bezig, hoofdchat verstuurt na keuring). Besluit 25 en 29 dec. Geen nieuwe covers of zoekwoordrondes.
