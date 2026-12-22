@@ -107,3 +107,47 @@ Di 22 dec 2026, 06:00 NL, dezelfde keurder. Alleen M1 tot en met M5 en de verwer
 **Blijft open:** niemand die Japans spreekt heeft de stem gehoord, ook ik heb niet geluisterd maar gemeten en laten uitschrijven. Verder open: de profiellink, de blinde test van de Japanse opening en de film zelf.
 
 **Inmiddels opgelost:** `/ja/avatar/` zegt niet meer dat kleiner niet getest is, maar noemt nu dezelfde proef op 25, 30 en 17 cm (GEZIEN met curl, zonder utm). In deel 5 van het invulblad staat de oude zin nog als tegenspraak; die regel kan weg.
+
+## Eindkeuring
+
+Di 22 dec 2026, 06:15 NL, dezelfde keurder. Gekeurd: de film `schaal-ja-r1.mp4` (SHA256 `06e6ac91...923f48b`, gelijk aan `schaal-ja-r1.sha256`), de nieuwe beschrijving en de set voor de blinde test. Naast de Engelse `schaal-r3.mp4`.
+
+**Akkoord: ja, voor film, titel en beschrijving.** Geen moet-punten. De blinde test van de opening is geslaagd.
+
+| Opening | Leesbaar | Klopt het | Beeld hele film | Slot | Geluid |
+|---|---|---|---|---|---|
+| 8 | 8 | 9 | 8 | 8 | 8 |
+
+| Wat | Uitkomst (GEZIEN) |
+|---|---|
+| Bestand | 1080 x 1920, 30 fps, 512 beelden, 17,07 s, H.264 met AAC. |
+| Hele film | Elk 15e beeld bekeken op 390 px breed, plus alle wissels. Beeld buiten de tekst is gelijk aan R3 (gemiddeld verschil onder 2 van 255). |
+| Tekst en beeld samen | Hoofd, kogel, kom en pijlen blijven vrij. Alle tekst staat binnen dezelfde rand als R3; alleen de openingskop is breder, bovenin waar geen knoppen zitten. |
+| Zwakste plekken | "プリントできる？" groen op donkergroen, en "アドオン" geel over de groene arm rond 13,0 tot 14,0 s. Beide goed leesbaar door de donkere rand. De kleinste regel is "結果はモデルによって違います", ongeveer 16 px hoog op een telefoon: leesbaar, niet groot. |
+| Engelse resten | Geen. Ook de schone montage bekeken met extra contrast: geen schim van oude tekst. |
+| Wissels | Beeldwissels op 24, 108, 308 en 391. Tekstwissels op 61 en 252. Elk met het beeld ervoor bekeken: geen dubbel of leeg beeld. |
+| Teller | Alle beelden van 213 tot en met 251 bekeken: gelijk aan R3. Ook in het beeld nagemeten: de spleet is 34 px breed op 100% en 17 px op 50%, dus echt de helft. Bij 76% is hij 26 px. |
+| Stem en beeld | Elke zin valt in zijn eigen beeld. "Bij de helft" begint op 7,15 s, de krimp op 7,17 s. |
+| Geluidsniveau | -16,9 LUFS, piek -2,0 dB. Even hard als R3. |
+| Doorlopende toon | Geen. Zes stille stukken gemeten, elk helemaal stil. |
+| Stilstand | Geen. Er is altijd beweging, ook tijdens de laatste 1,4 s zonder stem. |
+| Adres | Alleen dortus.com/ja/avatar, geen profielknop, volgens het besluit van de hoofdchat. |
+| Verboden zinnen | Geen treffer in `claimzinnen.json`; geen printclaim, macOS, gedachtestreepje, kerst, korting of AI. |
+
+### Beschrijving
+**Ja.** Mijn eigen terugvertaling: "De film is de berekening van wat er gebeurt als je de STL met gewrichten van een figuur van ongeveer 30 cm gewoon verkleint. Los daarvan hebben we in Blender ook getest wat er gebeurt als je bij dezelfde avatar eerst de grootte verandert en daarna de gewrichten plaatst. Op 25 en 30 cm kwamen ze op alle 9 plekken, op 17 cm op maar 4." Dat is juist volgens `vroid-17cm-2212.md`, en これとは別に houdt de twee duidelijk uit elkaar.
+
+**Kan** (loopt mooier, betekenis gelijk, geen nieuwe keuring nodig):
+- Oud: `動画は、約30 cmのフィギュアの、関節入りのSTLをそのまま縮めたときの計算です。`
+- Nieuw: `動画で見せているのは、約30 cmのフィギュアの関節入りSTLを、そのまま縮めた場合の計算です。`
+
+### Blinde test van de opening
+**GESLAAGD, gemiddeld plek 1,0** (`organisatie/blindtest/uitslag/short-schaal-ja-r1-eerste-2026-12-22-0609.md` op main, twee rondes, alleen Gemini).
+- De set klopt: geldige JSON, zelfde drie concurrenten als de Engelse, alle drie de beelden geven 200, en `schaal-ja-r1.jpg` is het eerste beeld van de film.
+- **Niet helemaal te vergelijken met de Engelse uitslag.** De rol kreeg erbij "You live in Japan and read Japanese", en alleen ons beeld heeft Japanse tekst. Dat helpt ons. De uitslag zegt dat een Japanse lezer ons kiest boven Engelse films, niet dat we van Japanse films winnen. Voor een strengere proef zijn drie Japanse Shorts als concurrent nodig. Dat hoeft niet vóór plaatsing.
+
+### Wat ik niet kan beoordelen
+- Of de stem prettig en natuurlijk klinkt. Ik heb gemeten en laten uitschrijven, niet geluisterd. Niemand die Japans spreekt heeft hem gehoord.
+- Hoe natuurlijk het Japans voor een moedertaalspreker is.
+- De echte randen van de YouTube-knoppen. Bekijk de film na plaatsing één keer op een telefoon.
+- Of Japanse makers erop klikken. Dat meet de proef zelf.

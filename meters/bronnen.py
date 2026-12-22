@@ -73,6 +73,7 @@ BRONNEN = {
     "itch-pro-free": ("itch Pro, link naar de gratis versie op itch", "elders"),
     "itch-pro-vergelijk": ("itch Pro, vergelijking, link naar de gratis versie op itch", "elders"),
     "booth-ja-pro": ("BOOTH Pro (JA), links naar dortus.com/ja, Gumroad Pro en BOOTH gratis", "dortus"),
+    "booth": ("gedeeld: zoekproef poppen op BOOTH Pro naar dortus.com/ja/click-joints/docs (22 dec) en Studio-link naar Gumroad", "dortus"),
     "booth-free-cj": ("BOOTH gratis (JA), links naar Gumroad Pro en BOOTH Pro", "gumroad"),
     # kerstpost op itch (devlog, 24 dec), landt op dortus.com/click-joints (n4-kerstposts.md)
     "itch-devlog-xmas": ("itch-devlog kerst, link naar dortus.com/click-joints (24 dec)", "dortus"),
@@ -80,6 +81,8 @@ BRONNEN = {
     "yt-knie-2312": ("YouTube Short Knie, link naar dortus.com/yt (23 dec)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
+    "yt-schaal-ja": ("YouTube Short Schaal in het Japans, link naar dortus.com/ja/avatar (27 dec)", "dortus"),
+    "o2212-b2": ("BOOTH-antwoord aan maker B2, link naar de docs (22 dec)", "dortus"),
     "free-addon-feedback": ("direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec)", "dortus"),
 }
 # voorvoegsels: elke utm_source die zo begint telt als eigen bron, ook als hij hierboven niet staat
