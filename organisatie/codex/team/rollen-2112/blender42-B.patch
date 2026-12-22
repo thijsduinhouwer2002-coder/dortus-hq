@@ -1,0 +1,628 @@
+diff --git a/avatar/free-kit/index.html b/avatar/free-kit/index.html
+index b7f515d..3a2f493 100644
+--- a/avatar/free-kit/index.html
++++ b/avatar/free-kit/index.html
+@@ -52,7 +52,7 @@
+           <a class="btn btn-light" href="https://github.com/thijsduinhouwer2002-coder/dortus-hq/releases/download/printkit-d-30cm/AvatarSample_D_free_poseable_figure_30cm.zip" data-umami-event="download-gratis-kit" data-umami-event-pagina="free-kit">Download the kit (ZIP, 18 MB) <span class="arrow" aria-hidden="true">&rarr;</span></a>
+         </div>
+         <p class="honest" style="margin-top:.9rem">Also on <a href="https://www.printables.com/model/1944474?utm_source=dortus-free-kit">Printables</a>, <a href="https://duinhouwer8.gumroad.com/l/free-vroid-figure?utm_source=dortus-free-kit&amp;utm_medium=free-kit&amp;utm_campaign=gratis-kit-d">Gumroad</a> and <a href="https://dortus.booth.pm/items/9318023?utm_source=dortus-free-kit">BOOTH</a>. If you print it, we'd love to see a make on Printables.</p>
+-        <p class="honest" style="margin-top:.6rem"><strong>Want this figure of your own avatar?</strong> Figure from rig in Click Joints Pro placed the 9 joints of this kit with one button. Try it on yours, no Blender experience needed. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=dortus-free-kit-top&amp;utm_medium=conversie&amp;utm_campaign=gratis-kit-d&amp;option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="free-kit" data-umami-event-plek="onder-download">Pro Personal for your own use ($19)</a>. Selling prints? <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-free-kit-top&amp;utm_medium=conversie&amp;utm_campaign=gratis-kit-d&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="free-kit" data-umami-event-plek="onder-download">Studio ($49)</a> &middot; <a href="/click-joints/docs/#first-figure" data-umami-event="beginnersgids" data-umami-event-pagina="free-kit" data-umami-event-plek="onder-download">beginner guide</a>.</p>
++        <p class="honest" style="margin-top:.6rem"><strong>Want this figure of your own avatar?</strong> Figure from rig in Click Joints Pro placed the 9 joints of this kit with one button. Try it on yours, no Blender experience needed. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 5.2 or newer. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=dortus-free-kit-top&amp;utm_medium=conversie&amp;utm_campaign=gratis-kit-d&amp;option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="free-kit" data-umami-event-plek="onder-download">Pro Personal for your own use ($19)</a>. Selling prints? <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-free-kit-top&amp;utm_medium=conversie&amp;utm_campaign=gratis-kit-d&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="free-kit" data-umami-event-plek="onder-download">Studio ($49)</a> &middot; <a href="/click-joints/docs/#first-figure" data-umami-event="beginnersgids" data-umami-event-pagina="free-kit" data-umami-event-plek="onder-download">beginner guide</a>.</p>
+         <figure class="kit-figure" style="margin-top:1.6rem">
+           <img src="kit-d.jpg" width="1920" height="1080" style="display:block; width:100%; height:auto; border-radius:12px" alt="The free kit: the posed figure next to its 10 parts pulled apart. Rendered in Blender." />
+         </figure>
+diff --git a/avatar/gids/mmd-model-3d-print/index.html b/avatar/gids/mmd-model-3d-print/index.html
+index 17060d9..5fb3290 100644
+--- a/avatar/gids/mmd-model-3d-print/index.html
++++ b/avatar/gids/mmd-model-3d-print/index.html
+@@ -121,7 +121,7 @@
+ 
+           <h3 id="poseable">Step 5b: print it as a poseable figure</h3>
+           <p>Your MMD model already has a rig: every elbow, knee, shoulder and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+-          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
++          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 5.2 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF.</p>
+           <p><strong>Will it read MMD bones?</strong> Figure from rig reads MMD bone names in Japanese and English. We tested it on a VRoid sample avatar and on our test figures, not yet on an MMD model. If a bone is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+@@ -137,7 +137,7 @@
+         <div class="prose">
+           <h3 id="numbers">Good to know</h3>
+           <ul>
+-            <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. We test figures at about 30 cm; on a smaller figure the elbows may be skipped, and the list says so.</li>
++            <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. Start at about 25 to 30 cm; on a smaller figure the elbows may be skipped, so check every joint.</li>
+             <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Long skirts and coats</strong> cover the legs, so there is no room for a hip joint. Hips are then skipped with a reason; knees still work.</li>
+             <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+diff --git a/avatar/gids/vrchat-avatar-3d-print/index.html b/avatar/gids/vrchat-avatar-3d-print/index.html
+index cb693a7..7a73bb1 100644
+--- a/avatar/gids/vrchat-avatar-3d-print/index.html
++++ b/avatar/gids/vrchat-avatar-3d-print/index.html
+@@ -117,7 +117,7 @@
+ 
+           <h3 id="poseable">Step 4b: print it as a poseable figure</h3>
+           <p>Your avatar already has a rig: almost every VRChat avatar has a humanoid skeleton, so every elbow, knee, shoulder and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+-          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
++          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 5.2 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF.</p>
+           <p><strong>Will it read your avatar's bones?</strong> Pro recognises common bone names: VRoid, MMD names in Japanese and English, plain names like Knee.L, Mixamo, Rigify, Unreal, Character Creator, Auto-Rig Pro, 3ds Max Biped and Daz. We tested it on a VRoid sample avatar. VRChat avatars: we tested the bone names from CATS and Unity humanoid on our own test figure, not yet on an avatar bought from BOOTH. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+diff --git a/avatar/gids/vrm-to-stl/index.html b/avatar/gids/vrm-to-stl/index.html
+index dedbd48..5758126 100644
+--- a/avatar/gids/vrm-to-stl/index.html
++++ b/avatar/gids/vrm-to-stl/index.html
+@@ -124,7 +124,7 @@
+ 
+           <h3 id="poseable">Or: convert it to a poseable figure</h3>
+           <p>A single .stl gives you a statue in one pose. Your .vrm already has a full humanoid skeleton, so it can also become a figure with working joints. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+-          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
++          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 5.2 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF.</p>
+           <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+diff --git a/avatar/gids/vroid-vrm-to-3d-print/index.html b/avatar/gids/vroid-vrm-to-3d-print/index.html
+index ea4067f..73a5abb 100644
+--- a/avatar/gids/vroid-vrm-to-3d-print/index.html
++++ b/avatar/gids/vroid-vrm-to-3d-print/index.html
+@@ -122,7 +122,7 @@
+ 
+           <h3 id="poseable">Step 5b: print it as a poseable figure</h3>
+           <p>Your avatar already has a rig: every elbow, knee, shoulder and the neck has a bone. By hand you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+-          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. It reads the VRoid bone names and, with one press of <em>Figure from rig</em>, places hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), ball joints at the shoulders and neck, and at the hips ball joints, or hinges that swing the leg forward when no ball fits. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF, in millimetres.</p>
++          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. It reads the VRoid bone names and, with one press of <em>Figure from rig</em>, places hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), ball joints at the shoulders and neck, and at the hips ball joints, or hinges that swing the leg forward when no ball fits. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 5.2 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF, in millimetres.</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+diff --git a/avatar/gids/vtuber-model-3d-print/index.html b/avatar/gids/vtuber-model-3d-print/index.html
+index 8e0e4e5..b97bc72 100644
+--- a/avatar/gids/vtuber-model-3d-print/index.html
++++ b/avatar/gids/vtuber-model-3d-print/index.html
+@@ -122,7 +122,7 @@
+ 
+           <h3 id="poseable">Step 4b: print it as a poseable figure</h3>
+           <p>A figure that moves fits a VTuber better: wave, sit on the edge of your monitor, strike the pose from your last clip. Your model already has the skeleton for this, because tracking needs it: every elbow, knee, shoulder, hip and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+-          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
++          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 5.2 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF.</p>
+           <p><strong>Will it read your model's bones?</strong> Pro recognises common bone names: VRoid, MMD names in Japanese and English, plain names like Knee.L, Mixamo, Rigify, Unreal, Character Creator, Auto-Rig Pro, 3ds Max Biped and Daz. We tested it on a VRoid sample avatar, not on a commissioned VTuber model. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+diff --git a/avatar/index.html b/avatar/index.html
+index 728af8b..9a9b0bc 100644
+--- a/avatar/index.html
++++ b/avatar/index.html
+@@ -141,7 +141,7 @@
+         <div class="head">
+           <h2>What we tested in Blender</h2>
+         </div>
+-        <p class="honest">The free VRoid sample avatar AvatarSample_D (CC0), scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0). Nothing tuned by hand: 9 of 9 joints. Renders in Blender, not prints.</p>
++        <p class="honest">The free VRoid sample avatar AvatarSample_D (CC0), scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0). Nothing tuned by hand: 9 of 9 joints. Renders in Blender, not prints. We recommend Blender 5.2 or newer: in 4.2 Pro can skip many joints.</p>
+         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.2rem 0">
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts, seen from the front." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Cut into parts. Render.</figcaption></figure>
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with the knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Side view, knees bent. Render.</figcaption></figure>
+diff --git a/avatar/vroid-figure/index.html b/avatar/vroid-figure/index.html
+index 6defbca..7a47202 100644
+--- a/avatar/vroid-figure/index.html
++++ b/avatar/vroid-figure/index.html
+@@ -209,7 +209,7 @@
+         <div class="head">
+           <h2>What we tested in Blender</h2>
+         </div>
+-        <p class="honest">The free VRoid sample avatar AvatarSample_D (CC0), scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0). Nothing tuned by hand: 9 of 9 joints. Renders in Blender, not prints.</p>
++        <p class="honest">The free VRoid sample avatar AvatarSample_D (CC0), scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0). Nothing tuned by hand: 9 of 9 joints. Renders in Blender, not prints. We recommend Blender 5.2 or newer: in 4.2 Pro can skip many joints.</p>
+         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.2rem 0; max-width: 46rem">
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the VRoid sample avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Parts pulled apart at the joints. Render.</figcaption></figure>
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with the knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Side view, knees bent. Render.</figcaption></figure>
+diff --git a/click-joints/de/index.html b/click-joints/de/index.html
+index ad9c51b..1c51e54 100644
+--- a/click-joints/de/index.html
++++ b/click-joints/de/index.html
+@@ -96,7 +96,7 @@
+       <div class="proof">
+         <figure>
+           <img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render desselben Avatars mit auseinandergezogenen Teilen an Hals, Schultern und Hüften." width="800" height="1000" loading="lazy" />
+-          <figcaption><strong>VRoid-Beispielavatar: 9 von 9 Gelenken</strong>Scharniere an Ellbogen, Knien und Hüften, Kugelgelenke an Hals und Schultern.</figcaption>
++          <figcaption><strong>VRoid-Beispielavatar: 9 von 9 Gelenken</strong>Scharniere an Ellbogen, Knien und Hüften, Kugelgelenke an Hals und Schultern. Blender 5.3.</figcaption>
+         </figure>
+         <figure>
+           <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="Testfigur mit Mixamo-Rig: 7 von 9" width="800" height="1000" loading="lazy" />
+@@ -153,7 +153,7 @@
+     <section id="free" aria-labelledby="free-title">
+       <div class="section-head">
+         <h2 id="free-title">Gratis anfangen</h2>
+-        <p>Blender 4.2 oder neuer. In Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em> und das Zip wählen (nicht entpacken). Mit N öffnest du den Click-Joints-Tab.</p>
++        <p>Blender 4.2 oder neuer. Für Pro empfehlen wir 5.2 oder neuer: In 4.2 kann Pro viele Gelenke überspringen. In Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em> und das Zip wählen (nicht entpacken). Mit N öffnest du den Click-Joints-Tab.</p>
+       </div>
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-de" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-de" data-umami-event-plek="gratis">Gratis herunterladen (Zip)</a>
+diff --git a/click-joints/docs/index.html b/click-joints/docs/index.html
+index daa8b3b..b4c42ac 100644
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -130,7 +130,7 @@
+             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with a knee bent on its hinge." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+           </div>
+-          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25: 9 of 9 joints. Renders in Blender, not prints. <a href="#results">All results</a>.</p>
++          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Renders in Blender, not prints. <a href="#results">All results</a>.</p>
+           <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem">
+             <a class="btn btn-primary" href="#first-figure" data-umami-event="docs-naar-gids" data-umami-event-pagina="click-joints-docs">Your first figure in 4 steps <span class="arrow" aria-hidden="true">&darr;</span></a>
+             <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="click-joints-docs">Not sure? Get a free Pro demo</a>
+@@ -160,7 +160,7 @@
+           <ol class="guide-steps">
+             <li>
+               <h3>Install Blender and add Click Joints</h3>
+-              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer (Pro works best in 4.5 or newer).</p>
++              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. For Pro we recommend 5.2 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it; install Click Joints there too.</p>
+               <p><strong>Free version:</strong> <a href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="docs-install" data-umami-event-versie="0.1.14">download the free zip</a>. In Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, click the arrow at the top right, choose <em>Install from Disk</em> and pick the zip. Also on <a href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="docs-install">Blender Extensions</a>: in the same window, search for <strong>joints</strong> and press <em>Install</em>.<br />
+               <strong>Pro or Studio:</strong> in the same window, click the arrow at the top right, choose <em>Install from Disk</em> and pick the zip you downloaded from the store where you bought it. Enabling Pro turns the free Click Joints off for you.</p>
+             </li>
+@@ -575,6 +575,7 @@
+           <ul>
+             <li><strong>Placed (9):</strong> both knees as hinges that bend 0 to 135&deg; and both elbows as hinges that bend 0 to about 130&deg;, both hips as hinges that swing the leg forward, 0 to 56&deg; on the left and 0 to 60&deg; on the right, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
+             <li><strong>Skipped:</strong> none.</li>
++            <li><strong>In Blender 4.2.0:</strong> on the same avatar, Pro 1.2.30 placed only 2 of the 9 joints, the left elbow and the left knee. We recommend Blender 5.2 or newer.</li>
+           </ul>
+           <h3 style="margin: 1.8rem 0 0.2rem">Test figure with a Mixamo rig: 7 joints, hips skipped</h3>
+           <p class="small" style="margin: 0">A MakeHuman body (CC0) with a rig that uses Mixamo bone names, saved as an FBX in centimetres like a Mixamo download. Made by us for testing; not an Adobe Mixamo character.</p>
+@@ -605,7 +606,7 @@
+             </tbody>
+           </table>
+           <p><strong>What Pro adds, in short.</strong> Figure from rig reads your armature and tries to place hinges with an end stop at the elbows and knees, ball joints at the shoulders and neck, and at the hips a ball joint or a hinge that swings the leg forward when no ball fits; results vary by model. The end stop comes from your rig: a Limit Rotation constraint sets the angle (30&deg; to 150&deg;); no limit on one side takes the other side (mirrored); no limit at all gives a preset per body part. Select a joint to see its degree arc and range; set Labels to All to show every joint at once. The joint list shows name, type, range and where the range came from (from rig, mirror or preset). Pro recognises Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz bone names, and VRChat avatars with CATS or Unity humanoid bone names. No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.</p>
+-          <p><strong>Updates.</strong> You pay once, and every version you download is yours to keep. On Gumroad all Pro 1.x updates are included. On Superhive you get 12 months of updates, then you can extend for 25% of the price, or keep the version you have. The free version stays free on Blender Extensions, under the GPL. In Blender 4.2 some Pro joints may need to be placed by hand.</p>
++          <p><strong>Updates.</strong> You pay once, and every version you download is yours to keep. On Gumroad all Pro 1.x updates are included. On Superhive you get 12 months of updates, then you can extend for 25% of the price, or keep the version you have. The free version stays free on Blender Extensions, under the GPL. In Blender 4.2 Pro can skip many joints, so we recommend 5.2 or newer.</p>
+           <p><strong>Personal to Studio.</strong> Bought on Gumroad? Email <a href="mailto:thijs@dortus.com?subject=Studio%20upgrade">thijs@dortus.com</a> with your order number and we send you a code to upgrade to Studio for $30.</p>
+ 
+           <h2 id="privacy" style="margin-top: 2.5rem">Privacy</h2>
+@@ -629,7 +630,7 @@
+             <dt>Free and Pro together</dt><dd>Enabling Pro turns the free Click Joints off for you and removes nothing; your settings stay in the .blend file.</dd>
+           </dl>
+           <p><strong>Using the free version?</strong> Tell us how far you got, in one click: <a href="/click-joints/feedback/?utm_source=docs-feedback&amp;utm_medium=docs&amp;utm_campaign=feedback-gratis" data-umami-event="naar-feedback" data-umami-event-pagina="click-joints-docs">did you get a print out of Click Joints?</a></p>
+-          <p>Click Joints works in Blender 4.2 or newer. Pro works best on figures with separate arms and legs, in Blender 4.5 or newer. Start at about 25 to 30 cm tall: on the VRoid sample avatar, Pro placed all nine joints in Blender at both sizes, but only four at 17 cm. Other models can differ, so check every joint before you print.</p>
++          <p>Click Joints works in Blender 4.2 or newer. Pro works best on figures with separate arms and legs, in Blender 5.2 or newer. Start at about 25 to 30 cm tall: on the VRoid sample avatar, Pro placed all nine joints in Blender 5.3 at both sizes, but only four at 17 cm. Other models can differ, so check every joint before you print.</p>
+         </div>
+ 
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+diff --git a/click-joints/es/index.html b/click-joints/es/index.html
+index 22137e9..17adf8d 100644
+--- a/click-joints/es/index.html
++++ b/click-joints/es/index.html
+@@ -96,7 +96,7 @@
+       <div class="proof">
+         <figure>
+           <img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render del mismo avatar con las piezas separadas en cuello, hombros y caderas." width="800" height="1000" loading="lazy" />
+-          <figcaption><strong>Avatar de ejemplo de VRoid: 9 de 9 articulaciones</strong>Bisagras en codos, rodillas y caderas; rótulas en cuello y hombros.</figcaption>
++          <figcaption><strong>Avatar de ejemplo de VRoid: 9 de 9 articulaciones</strong>Bisagras en codos, rodillas y caderas; rótulas en cuello y hombros. Blender 5.3.</figcaption>
+         </figure>
+         <figure>
+           <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="Figura de prueba con esqueleto de Mixamo: 7 de 9" width="800" height="1000" loading="lazy" />
+@@ -153,7 +153,7 @@
+     <section id="free" aria-labelledby="free-title">
+       <div class="section-head">
+         <h2 id="free-title">Empieza gratis</h2>
+-        <p>Blender 4.2 o superior. En Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em> y elige el zip (sin descomprimir). Pulsa N para ver la pestaña Click Joints.</p>
++        <p>Blender 4.2 o superior. Para Pro recomendamos 5.2 o superior: en 4.2 Pro puede omitir muchas articulaciones. En Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em> y elige el zip (sin descomprimir). Pulsa N para ver la pestaña Click Joints.</p>
+       </div>
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-es" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-es" data-umami-event-plek="gratis">Descargar gratis (zip)</a>
+diff --git a/click-joints/fr/index.html b/click-joints/fr/index.html
+index b554e94..5c41264 100644
+--- a/click-joints/fr/index.html
++++ b/click-joints/fr/index.html
+@@ -96,7 +96,7 @@
+       <div class="proof">
+         <figure>
+           <img src="/click-joints/media/results/vroid-exploded.jpg" alt="Rendu du même avatar avec les pièces écartées au cou, aux épaules et aux hanches." width="800" height="1000" loading="lazy" />
+-          <figcaption><strong>Avatar d'exemple VRoid : 9 articulations sur 9</strong>Charnières aux coudes, genoux et hanches ; rotules au cou et aux épaules.</figcaption>
++          <figcaption><strong>Avatar d'exemple VRoid : 9 articulations sur 9</strong>Charnières aux coudes, genoux et hanches ; rotules au cou et aux épaules. Blender 5.3.</figcaption>
+         </figure>
+         <figure>
+           <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="Figurine de test avec squelette Mixamo : 7 sur 9" width="800" height="1000" loading="lazy" />
+@@ -153,7 +153,7 @@
+     <section id="free" aria-labelledby="free-title">
+       <div class="section-head">
+         <h2 id="free-title">Commencer gratuitement</h2>
+-        <p>Blender 4.2 ou plus récent. Dans Blender : <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, puis choisissez le zip (sans le décompresser). Appuyez sur N pour l'onglet Click Joints.</p>
++        <p>Blender 4.2 ou plus récent. Pour Pro, nous recommandons 5.2 ou plus récent : avec la 4.2, Pro peut sauter beaucoup d'articulations. Dans Blender : <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, puis choisissez le zip (sans le décompresser). Appuyez sur N pour l'onglet Click Joints.</p>
+       </div>
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-fr" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-fr" data-umami-event-plek="gratis">Télécharger gratuitement (zip)</a>
+diff --git a/click-joints/gids/ai-3d-model-poseable/index.html b/click-joints/gids/ai-3d-model-poseable/index.html
+index 61a0b44..ecd856f 100644
+--- a/click-joints/gids/ai-3d-model-poseable/index.html
++++ b/click-joints/gids/ai-3d-model-poseable/index.html
+@@ -105,7 +105,7 @@
+           <h3 id="joints">3. Let Click Joints Pro place the joints</h3>
+           <p>Click Joints Pro is a Blender add-on made by us at Dortus. It places the joints and hinges for you.</p>
+           <ol>
+-            <li><strong>Install it</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Press N in the 3D viewport and open the Click Joints tab.</li>
++            <li><strong>Install it</strong> (Blender 4.2 or newer; 5.2 or newer recommended): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Press N in the 3D viewport and open the Click Joints tab.</li>
+             <li><strong>Make it watertight.</strong> Select the character and click <em>Check mesh</em>. Generated models often have small holes or loose bits; each part has to be watertight to print as a solid, and <em>Make watertight</em> does that.</li>
+             <li><strong>Click Figure from rig.</strong> It reads the bones and places hinges with an end stop at the elbows and knees and a ball joint at the shoulders and neck, with the clearance you set in millimetres (0.20 mm by default). The hips get a joint when there is room for one.</li>
+             <li><strong>Check the list.</strong> Every joint is listed with its type and its range in degrees. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. A joint missing? Put the 3D cursor on the joint and click a preset (Shoulder, Hip, Neck, Elbow, Knee or Ankle) to try it by hand, at a spot you pick.</li>
+@@ -116,7 +116,7 @@
+         </div>
+ 
+         <h3 style="margin: 2rem 0 0.2rem">What it looks like: renders, not prints</h3>
+-        <p class="small" style="margin: 0">VRoid&rsquo;s sample avatar AvatarSample_D (CC0), at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.25: 9 of 9 joints. Renders in Blender, every part in its own colour. This character was not made in Meshy or Tripo.</p>
++        <p class="small" style="margin: 0">VRoid&rsquo;s sample avatar AvatarSample_D (CC0), at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Renders in Blender, every part in its own colour. This character was not made in Meshy or Tripo.</p>
+         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0 2rem">
+           <figure class="frame" style="margin: 0">
+             <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" /></span>
+@@ -136,7 +136,7 @@
+           <h3 id="tested">What we tested, and what not yet</h3>
+           <ul>
+             <li><strong>Not yet tested:</strong> we have not put a model made in Meshy or Tripo through Click Joints Pro ourselves. We have also not tested Meshy&rsquo;s own default skeleton. If Pro does not recognise a bone name, it may skip that joint without a warning, so check every joint before you print.</li>
+-            <li><strong>Tested:</strong> the VRoid sample avatar above got 9 of 9 joints. A test figure with a Mixamo rig got 7: both hips were skipped as too close to another joint. One real Mixamo character from a customer got only its elbows. See <a href="/click-joints/#results">all results</a>.</li>
++            <li><strong>Tested:</strong> the VRoid sample avatar above got 9 of 9 joints in Blender 5.3. A test figure with a Mixamo rig got 7: both hips were skipped as too close to another joint. One real Mixamo character from a customer got only its elbows. See <a href="/click-joints/#results">all results</a>.</li>
+             <li><strong>What tends to go wrong:</strong> arms that touch the body, legs joined by a coat or a skirt, and very thin wrists. Then there is no room for a joint, and Pro skips it.</li>
+           </ul>
+ 
+diff --git a/click-joints/gids/articulated-figure-3d-print-blender/index.html b/click-joints/gids/articulated-figure-3d-print-blender/index.html
+index d652962..32ad676 100644
+--- a/click-joints/gids/articulated-figure-3d-print-blender/index.html
++++ b/click-joints/gids/articulated-figure-3d-print-blender/index.html
+@@ -92,7 +92,7 @@
+ 
+           <h3 id="steps">Step by step</h3>
+           <ol>
+-            <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Then press N in the 3D viewport and open the Click Joints tab.</li>
++            <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer; 5.2 or newer recommended): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Then press N in the 3D viewport and open the Click Joints tab.</li>
+             <li><strong>Check the model.</strong> Select the mesh and click <em>Check mesh</em>. It has to be in millimetres and watertight; the panel offers <em>Convert to mm</em> or <em>Make watertight</em> if needed. If the height is already right, skip <em>Convert to mm</em>: a wide model can trigger it too. The mesh needs its rig as an Armature modifier or as parent.</li>
+             <li><strong>Optional: set the bend range in the rig.</strong> Give an elbow or knee bone a Limit Rotation constraint on X, for example 0&deg; to 120&deg; on the knee. That angle becomes the end stop of the hinge. Some rigs only have it on the left side; the right side then gets the same range, marked <em>mirror</em>.</li>
+             <li><strong>Click Figure from rig.</strong> In the panel <em>Figure joints</em> click <em>Figure from rig</em>. It places hinges with an end stop at the elbows and knees, ball joints at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits. <em>More bones (ankles too)</em> adds the ankles.</li>
+diff --git a/click-joints/gids/hinge-joint-3d-print-blender/index.html b/click-joints/gids/hinge-joint-3d-print-blender/index.html
+index 08b243f..c34c259 100644
+--- a/click-joints/gids/hinge-joint-3d-print-blender/index.html
++++ b/click-joints/gids/hinge-joint-3d-print-blender/index.html
+@@ -92,7 +92,7 @@
+ 
+           <h3 id="steps">Step by step</h3>
+           <ol>
+-            <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Then press N in the 3D viewport and open the Click Joints tab.</li>
++            <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer; 5.2 or newer recommended): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Then press N in the 3D viewport and open the Click Joints tab.</li>
+             <li><strong>Check the model.</strong> Select it and click <em>Check mesh</em>. The model has to be in millimetres and watertight; the panel offers <em>Convert to mm</em> or <em>Make watertight</em> if needed. If the height is already right, skip <em>Convert to mm</em>: a wide model can trigger it too.</li>
+             <li><strong>Set the 3D cursor on the knee.</strong> Shift + right click on the spot where the hinge goes. Choose whether the hinge axis follows the view direction (look at the knee from the side) or the 3D cursor.</li>
+             <li><strong>Place the hinge.</strong> Set the clearance under 2 Joint (0.20 mm by default). Then under <em>Place hinge, bends up to:</em> click <em>90&deg;</em>, <em>115&deg;</em> or <em>135&deg;</em>. The limb is cut into two watertight parts with the stop built in. Bends the wrong way? Click <em>Flip bend</em>.</li>
+diff --git a/click-joints/gids/make-model-poseable-3d-print/index.html b/click-joints/gids/make-model-poseable-3d-print/index.html
+index 1b3464c..bd0a0cb 100644
+--- a/click-joints/gids/make-model-poseable-3d-print/index.html
++++ b/click-joints/gids/make-model-poseable-3d-print/index.html
+@@ -95,7 +95,7 @@
+           <ul>
+             <li><strong>Millimetres and watertight.</strong> Check the size in the N panel and fix open edges first, or the cut parts will not print solid.</li>
+             <li><strong>Room for the joint.</strong> Arms that touch the body, legs that touch each other, or a long skirt over the hips leave no room for a joint there.</li>
+-            <li><strong>Big enough.</strong> Start at about 25 to 30 cm tall. On our VRoid sample avatar, Pro placed all nine joints in Blender at 25 cm and 30 cm, but only four at 17 cm. On a slim figure the arms can get too thin for a hinge.</li>
++            <li><strong>Big enough.</strong> Start at about 25 to 30 cm tall. On our VRoid sample avatar, Pro placed all nine joints in Blender 5.3 at 25 cm and 30 cm, but only four at 17 cm. On a slim figure the arms can get too thin for a hinge.</li>
+           </ul>
+ 
+           <h3 id="ball">A ball joint by hand</h3>
+@@ -149,7 +149,7 @@
+         </figure>
+ 
+         <div class="prose">
+-          <p>Click Joints and Click Joints Pro work in Blender 4.2 or newer. Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</p>
++          <p>Click Joints and Click Joints Pro work in Blender 4.2 or newer. For Pro we recommend 5.2 or newer: in 4.2 it can skip many joints. Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</p>
+         </div>
+         <div class="prose" style="padding-block: 0; margin-top: 2rem">
+           <h3 id="demo">Not sure it works on your character?</h3>
+diff --git a/click-joints/gids/mixamo-character-3d-print/index.html b/click-joints/gids/mixamo-character-3d-print/index.html
+index a163f25..2b4d4f9 100644
+--- a/click-joints/gids/mixamo-character-3d-print/index.html
++++ b/click-joints/gids/mixamo-character-3d-print/index.html
+@@ -160,7 +160,7 @@
+           <h3 id="joints">3. Put joints at the elbows, knees, shoulders and hips</h3>
+           <p>The steps below use <em>Figure from rig</em> in Click Joints Pro, a Blender add-on made by us at Dortus. It recognises Mixamo bone names, along with Rigify, Auto-Rig Pro, Unreal, Character Creator, VRoid, 3ds Max Biped and Daz.</p>
+           <ol>
+-            <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Press N in the 3D viewport and open the Click Joints tab.</li>
++            <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer; 5.2 or newer recommended): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Press N in the 3D viewport and open the Click Joints tab.</li>
+             <li><strong>Check the mesh.</strong> Select the character mesh and click <em>Check mesh</em>. Each part has to be watertight to print as a solid; if it is not, the panel offers <em>Make watertight</em>.</li>
+             <li><strong>Click Figure from rig.</strong> It reads the Mixamo bones and places hinges with an end stop at the elbows and knees and a ball joint at the shoulders and neck, and a hip joint where there is room, with the clearance you set in millimetres (0.20 mm by default).</li>
+             <li><strong>Check the list.</strong> The panel lists every joint with its type, its range in degrees and where the range came from. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Select a hinge part and drag <em>Bend</em> to see it move.</li>
+diff --git a/click-joints/id/index.html b/click-joints/id/index.html
+index 035ed9d..ef4cdff 100644
+--- a/click-joints/id/index.html
++++ b/click-joints/id/index.html
+@@ -96,7 +96,7 @@
+       <div class="proof">
+         <figure>
+           <img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render avatar yang sama dengan bagian-bagian terpisah di leher, bahu dan pinggul." width="800" height="1000" loading="lazy" />
+-          <figcaption><strong>Avatar contoh VRoid: 9 dari 9 sendi</strong>Engsel di siku, lutut dan pinggul; ball joint di leher dan bahu.</figcaption>
++          <figcaption><strong>Avatar contoh VRoid: 9 dari 9 sendi</strong>Engsel di siku, lutut dan pinggul; ball joint di leher dan bahu. Blender 5.3.</figcaption>
+         </figure>
+         <figure>
+           <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="Figure tes dengan rig Mixamo: 7 dari 9" width="800" height="1000" loading="lazy" />
+@@ -153,7 +153,7 @@
+     <section id="free" aria-labelledby="free-title">
+       <div class="section-head">
+         <h2 id="free-title">Mulai gratis</h2>
+-        <p>Blender 4.2 atau lebih baru. Di Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, lalu pilih file zip-nya (jangan di-extract). Tekan N untuk membuka tab Click Joints.</p>
++        <p>Blender 4.2 atau lebih baru. Untuk Pro, kami sarankan 5.2 atau lebih baru: di 4.2, Pro bisa melewatkan banyak sendi. Di Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, lalu pilih file zip-nya (jangan di-extract). Tekan N untuk membuka tab Click Joints.</p>
+       </div>
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-id" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-id" data-umami-event-plek="gratis">Unduh gratis (zip)</a>
+diff --git a/click-joints/index.html b/click-joints/index.html
+index 8b83214..7077717 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -151,7 +151,7 @@
+         <li><p><strong>Export:</strong> click <em>Export STL</em>. One file per part, in millimetres. Made a fit test? First hide every <em>Fit test</em> collection (the eye in the Outliner) and pick an empty <em>Folder</em>.</p><img src="media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" /></li>
+         <li><p><strong>Print and pose:</strong> your character, on your desk, in your hand.</p><img src="media/results/vroid-pose.jpg" alt="Render, not a print: the VRoid sample avatar as a figure with its hands on its hips, on a desk." width="800" height="1000" loading="lazy" /></li>
+       </ol>
+-      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On the VRoid sample avatar Pro placed 9 of 9 joints; results differ per model. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>.</p>
++      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On the VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3; results differ per model. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>.</p>
+       <div class="cta left">
+         <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-quickstart&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Get Click Joints Pro, $19</a>
+       </div>
+@@ -194,7 +194,7 @@
+       <div class="proof">
+         <figure>
+           <img src="media/results/vroid-exploded.jpg" alt="Render of the VRoid sample avatar with the parts pulled apart, head and arms off at the ball joints of neck and shoulders, legs off at the hip hinges." width="800" height="1000" loading="lazy" />
+-          <figcaption><strong>VRoid sample avatar: 9 of 9 joints</strong>Hinges at elbows, knees and hips, ball joints at neck and shoulders.</figcaption>
++          <figcaption><strong>VRoid sample avatar: 9 of 9 joints</strong>Hinges at elbows, knees and hips, ball joints at neck and shoulders. Blender 5.3.</figcaption>
+         </figure>
+         <figure>
+           <img src="media/results/mixamo-rig-exploded.jpg" alt="Render of a test figure with a Mixamo rig with the parts pulled apart; the hips stay in one piece." width="800" height="1000" loading="lazy" />
+@@ -294,7 +294,7 @@
+         </details>
+         <details>
+           <summary>Which Blender do I need?</summary>
+-          <p>4.2 or newer; Pro works best in 4.5 or newer. We test figures at about 30 cm, not smaller.</p>
++          <p>4.2 or newer. For Pro we recommend 5.2 or newer: in 4.2 it can skip many joints. A newer Blender is free and installs next to your old one. Make your figure about 25 to 30 cm tall.</p>
+         </details>
+         <details id="privacy">
+           <summary>Does it send anything online?</summary>
+diff --git a/click-joints/merch/index.html b/click-joints/merch/index.html
+index bb93d34..04d2fd3 100644
+--- a/click-joints/merch/index.html
++++ b/click-joints/merch/index.html
+@@ -193,7 +193,7 @@
+         <div class="prose faq" style="margin-top: 2.2rem">
+           <h2 id="faq">Questions</h2>
+           <details><summary>Do I need a 3D printer?</summary><p>No. Every part is exported as STL or 3MF in millimetres. Print them yourself, or send the files to a print service or a friend with a printer.</p></details>
+-          <details><summary>Does it work on my character?</summary><p>Two arms and two legs, with a rig, works best. On the VRoid sample avatar Pro placed 9 of 9 joints; on other characters some joints can be skipped, so check every joint before you print. The free Pro demo shows you on your own model before you pay.</p></details>
++          <details><summary>Does it work on my character?</summary><p>Two arms and two legs, with a rig, works best. On the VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3; on other characters, or in Blender 4.2, joints can be skipped, so check every joint before you print. The free Pro demo shows you on your own model before you pay.</p></details>
+           <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
+           <details><summary>Can I sell on commission, for another VTuber?</summary><p>Yes, with Studio, as long as your client has the right to the character.</p></details>
+         </div>
+diff --git a/click-joints/press/index.html b/click-joints/press/index.html
+index a0f2a24..7658502 100644
+--- a/click-joints/press/index.html
++++ b/click-joints/press/index.html
+@@ -106,7 +106,7 @@
+             <tr><th>What the free version does</th><td>Places a ball or pin joint where you point, picks a size that fits, sets the clearance in mm, checks the wall thickness, shows the bend range of a ball joint in 8 directions on the model, makes a model watertight and exports one STL or 3MF per part.</td></tr>
+             <tr><th>What Pro adds</th><td>Figure from rig: joints from your rig in one click, with end stops taken from the rig where it has them. Results vary by model. Reads bone names from Mixamo, VRoid, Rigify and more; VRChat avatars when they use CATS or Unity humanoid bone names. Make figurine: your character in a pose as one statue with a magnet base.</td></tr>
+             <tr><th>Fit test strip</th><td>Five test joints from 0.10 to 0.30 mm clearance, to find the clearance that suits your printer. A free STL download on <a href="/click-joints/#fit-test">the Click Joints page</a>; Pro can also build one in Blender.</td></tr>
+-            <tr><th>What is tested</th><td>Every change runs automated tests inside Blender 4.2, 5.2 and 5.3. Pro is tested on a VRoid sample avatar, a MakeHuman figure and the Rigify metarig. Those tests run in Blender, not on a printer. How tight a joint holds depends on your printer and filament, so test one joint from your own model before printing the whole figure.</td></tr>
++            <tr><th>What is tested</th><td>Every change runs automated tests inside Blender 4.2, 5.2 and 5.3. In 4.2 Pro can skip many joints, so we recommend 5.2 or newer. Pro is tested on a VRoid sample avatar, a MakeHuman figure and the Rigify metarig. Those tests run in Blender, not on a printer. How tight a joint holds depends on your printer and filament, so test one joint from your own model before printing the whole figure.</td></tr>
+             <tr><th>Coverage</th><td><a href="https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/">&ldquo;Click Joints gives my 3D-printed action figure a fighting chance of waving&rdquo;</a>, Bela Beier, Digital Production, 10 December 2026. Prices in that article are from November; the prices above are current.</td></tr>
+             <tr><th>Contact</th><td><a href="mailto:thijs@dortus.com?subject=Click%20Joints%20press">thijs@dortus.com</a></td></tr>
+           </table>
+diff --git a/click-joints/pt/index.html b/click-joints/pt/index.html
+index 10c436c..b67afed 100644
+--- a/click-joints/pt/index.html
++++ b/click-joints/pt/index.html
+@@ -96,7 +96,7 @@
+       <div class="proof">
+         <figure>
+           <img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render do mesmo avatar com as peças separadas no pescoço, ombros e quadris." width="800" height="1000" loading="lazy" />
+-          <figcaption><strong>Avatar de exemplo do VRoid: 9 de 9 juntas</strong>Dobradiças nos cotovelos, joelhos e quadris; juntas esféricas no pescoço e ombros.</figcaption>
++          <figcaption><strong>Avatar de exemplo do VRoid: 9 de 9 juntas</strong>Dobradiças nos cotovelos, joelhos e quadris; juntas esféricas no pescoço e ombros. Blender 5.3.</figcaption>
+         </figure>
+         <figure>
+           <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="Boneco de teste com rig do Mixamo: 7 de 9" width="800" height="1000" loading="lazy" />
+@@ -153,7 +153,7 @@
+     <section id="free" aria-labelledby="free-title">
+       <div class="section-head">
+         <h2 id="free-title">Comece grátis</h2>
+-        <p>Blender 4.2 ou mais novo. No Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em> e escolha o zip (sem descompactar). Aperte N para ver a aba Click Joints.</p>
++        <p>Blender 4.2 ou mais novo. Para o Pro, recomendamos o 5.2 ou mais novo: no 4.2, o Pro pode pular muitas juntas. No Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em> e escolha o zip (sem descompactar). Aperte N para ver a aba Click Joints.</p>
+       </div>
+       <div class="cta left">
+         <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-pt" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-pt" data-umami-event-plek="gratis">Baixar grátis (zip)</a>
+diff --git a/click-joints/vroid/index.html b/click-joints/vroid/index.html
+index 197c37c..b53b5a9 100644
+--- a/click-joints/vroid/index.html
++++ b/click-joints/vroid/index.html
+@@ -137,7 +137,7 @@
+             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+           </div>
+-          <p class="small" style="margin: 0 0 1.2rem; max-width: 980px"><strong>Render.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm after Make watertight and Figure from rig in Click Joints Pro 1.2.25: 9 of 9 joints. Large: the same parts posed on their joints (hands on hips, head turned, one knee bent), standing on a cutting mat. Renders in Blender, not prints. <a href="/click-joints/#results">All results</a>.</p>
++          <p class="small" style="margin: 0 0 1.2rem; max-width: 980px"><strong>Render.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm after Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Large: the same parts posed on their joints (hands on hips, head turned, one knee bent), standing on a cutting mat. Renders in Blender, not prints. <a href="/click-joints/#results">All results</a>.</p>
+       </div>
+     </section>
+ 
+@@ -158,7 +158,7 @@
+             </li>
+             <li id="blender">
+               <h3>Open it in Blender</h3>
+-              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer (Pro works best in 4.5 or newer). There are two free ways to open a <code>.vrm</code>:</p>
++              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. For Pro we recommend 5.2 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it. There are two free ways to open a <code>.vrm</code>:</p>
+               <p><strong>The way we tested with Click Joints:</strong> rename <em>avatar.vrm</em> to <em>avatar.glb</em> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way.<br />
+               <strong>Or the VRM Add-on for Blender</strong> (free, on Blender Extensions). It adds <em>File &gt; Import &gt; VRM (.vrm)</em>, so you can open the file as it is. Not tested with Click Joints yet: if joints are skipped, use the first way.</p>
+             </li>
+diff --git a/index.html b/index.html
+index 461427e..f72c657 100644
+--- a/index.html
++++ b/index.html
+@@ -169,7 +169,7 @@
+     <section id="how" aria-labelledby="hoe">
+       <div class="section-head">
+         <h2 id="hoe">From VRoid to printable parts</h2>
+-        <p>On this 30 cm VRoid sample, Pro placed nine joints. Results vary by model. <a href="/click-joints/docs/#results">Compare two test results</a>.</p>
++        <p>On this 30 cm VRoid sample, Pro placed nine joints in Blender 5.3. Results vary by model. <a href="/click-joints/docs/#results">Compare two test results</a>.</p>
+       </div>
+       <div class="how">
+         <ol class="steps">
+@@ -226,7 +226,7 @@
+         </div>
+         <div>
+           <h3>Which Blender do I need?</h3>
+-          <p>Blender 4.2 or newer. Pro works best in Blender 4.5 or newer, on figures with separate arms and legs. In Blender 4.2, some joints may need manual placement.</p>
++          <p>Blender 4.2 or newer. For Pro we recommend 5.2 or newer: in 4.2 it can skip many joints. A newer Blender is free and installs next to your old one. Pro works best on figures with separate arms and legs.</p>
+         </div>
+       </div>
+     </section>
+diff --git a/ja/avatar/gids/vroid-figure-3d-print/index.html b/ja/avatar/gids/vroid-figure-3d-print/index.html
+index db93e05..90b2f1b 100644
+--- a/ja/avatar/gids/vroid-figure-3d-print/index.html
++++ b/ja/avatar/gids/vroid-figure-3d-print/index.html
+@@ -98,7 +98,7 @@
+           <p>VRChatのアバターの場合は、VRChat からはファイルを取り出せません。元になった .vrm、.fbx、.blend を使います（<a href="/avatar/gids/vrchat-avatar-3d-print/">英語のガイド</a>）。</p>
+ 
+           <h3 id="import">手順2：Blenderで開く</h3>
+-          <p>Blender 4.2以降を使います。方法は2つあります。</p>
++          <p>Blender 4.2以降を使います（Click Joints Pro には5.2以降がおすすめ）。方法は2つあります。</p>
+           <ol>
+             <li><strong>VRMアドオン（無料、Blender Extensions）</strong>を入れると、.vrm をそのまま読み込めます。</li>
+             <li><strong>Blender標準のglTFインポーター。</strong>.vrm の中身は glTF です。拡張子を <em>.vrm</em> から <em>.glb</em> に変えてから、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。ボーンが正しい向きになり、あとで関節を入れるときに役立ちます。</li>
+diff --git a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
+index cfa0315..cd4eb81 100644
+--- a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
++++ b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
+@@ -163,7 +163,7 @@
+           <h3 id="steps">作り方：VRMからSTLまで</h3>
+           <ol>
+             <li><strong>VRMを書き出す。</strong>VRoid StudioでアバターをVRMとして書き出します。ポリゴン数は高めのままにします。</li>
+-            <li><strong>Blenderで開く（無料）。</strong>Blender 4.2以降を使います。拡張子を .vrm から .glb に変えて、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。</li>
++            <li><strong>Blenderで開く（無料）。</strong>Blender 4.2以降を使います（Click Joints Pro には5.2以降がおすすめ）。拡張子を .vrm から .glb に変えて、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。</li>
+             <li><strong>高さ約30 cmにする。</strong>アーマチュアを選んで S キーで拡大・縮小し、メッシュの高さを約0.3 mにします（N キーの Item タブ、Dimensions Z で確認）。</li>
+             <li><strong>メッシュを閉じる。</strong>Click Joints タブ（N キー）で Check mesh を押し、not watertight と出たら Make watertight を押します。</li>
+             <li><strong>関節を入れる。</strong><a href="https://dortus.booth.pm/items/9296907?utm_source=ja-pixivgids-pro-stap&amp;utm_medium=gids&amp;utm_campaign=pro-stap" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">Click Joints Pro</a> の Figure from rig を押すと、VRoidのリグを読み取って関節を入れます。各関節の可動域が一覧に出ます。</li>
+diff --git a/ja/avatar/index.html b/ja/avatar/index.html
+index 0afe64f..f7736b8 100644
+--- a/ja/avatar/index.html
++++ b/ja/avatar/index.html
+@@ -118,7 +118,7 @@
+           <span class="frame-media">
+             <img src="/click-joints/media/results/vroid-exploded.jpg" width="800" height="1000" style="display:block; width:100%; height:auto" alt="Click Joints Pro 1.2.25 で、VRoidの無料サンプルアバターを色分けしたパーツに切り、首・肩・股関節でパーツを離して並べたレンダー画像。" />
+           </span>
+-          <figcaption class="small" style="margin-top:0.5rem">VRoidの無料サンプルアバター AvatarSample_D（CC0）、高さ30 cm。Click Joints Pro 1.2.25 の Figure from rig で、9つの関節がすべて入りました。Blenderのレンダーで、プリントした写真ではありません。</figcaption>
++          <figcaption class="small" style="margin-top:0.5rem">VRoidの無料サンプルアバター AvatarSample_D（CC0）、高さ30 cm。Click Joints Pro 1.2.25（Blender 5.3.0）の Figure from rig で、9つの関節がすべて入りました。Blenderのレンダーで、プリントした写真ではありません。</figcaption>
+         </figure>
+       </div>
+     </section>
+@@ -169,8 +169,8 @@
+           <h2>知っておいてほしいこと</h2>
+         </div>
+         <ul class="plain">
+-          <li>腕と脚が分かれたフィギュアで最もよく機能します。大きさの目安は、高さ約25〜30 cmです。VRoidのサンプルアバターをBlenderで試したところ、25 cmと30 cmでは9か所すべてに関節が入りましたが、17 cmでは4か所だけでした。</li>
+-          <li>Blender 4.2以降。4.2 LTS、5.2 LTS、5.3でテスト済み。おすすめは Blender 4.5以降です。</li>
++          <li>腕と脚が分かれたフィギュアで最もよく機能します。大きさの目安は、高さ約25〜30 cmです。VRoidのサンプルアバターをBlender 5.3で試したところ、25 cmと30 cmでは9か所すべてに関節が入りましたが、17 cmでは4か所だけでした。</li>
++          <li>Blender 4.2以降で使えますが、おすすめは5.2以降です。4.2では、多くの関節がスキップされることがあります。新しいBlenderは無料で、今お使いのバージョンを残したまま追加できます。</li>
+           <li>リグがないモデルでも、3Dカーソルを置いて部位をクリックすれば、その場所に関節を切り出せます。</li>
+           <li>まず試したい方は、無料版 Click Joints をどうぞ（<a href="https://dortus.booth.pm/items/9296940?utm_source=dortus-ja-avatar-gratis&amp;utm_medium=avatar&amp;utm_campaign=free">BOOTH</a>）。ストッパー付きヒンジ、Figure from rig、Fit test strip は Pro だけの機能です。</li>
+         </ul>
+diff --git a/ja/click-joints/docs/index.html b/ja/click-joints/docs/index.html
+index 7484798..c7425f6 100644
+--- a/ja/click-joints/docs/index.html
++++ b/ja/click-joints/docs/index.html
+@@ -99,7 +99,7 @@
+             <p>合うかどうかは確認していません。まず関節1か所だけをテストプリントして確かめてください。相談するときに必要な情報は<a href="#step-8">手順8</a>にあります。</p>
+           </div>
+         </div>
+-        <p class="honest" style="margin-top:1.2rem">必要なもの：Blender 4.2以降（おすすめは4.5以降）、Click Joints Pro のzip。大きさの目安は、高さ約25 cm以上です。細い腕や脚には、関節が入らないことがあります。</p>
++        <p class="honest" style="margin-top:1.2rem">必要なもの：Blender 4.2以降（おすすめは5.2以降）、Click Joints Pro のzip。大きさの目安は、高さ約25 cm以上です。細い腕や脚には、関節が入らないことがあります。</p>
+         <p class="honest">Blenderのメニューは「日本語（英語）」、Click Jointsのボタンは英語で書いています。Blenderを日本語で使っている場合、一部のボタンは日本語で表示されます（Ball＝ボール、Auto＝自動、Bend＝ベンド、Export STL＝STLをエクスポート）。</p>
+       </div>
+     </section>
+diff --git a/ja/click-joints/merch/index.html b/ja/click-joints/merch/index.html
+index e5741bf..4d2394b 100644
+--- a/ja/click-joints/merch/index.html
++++ b/ja/click-joints/merch/index.html
+@@ -169,7 +169,7 @@
+         <div class="prose faq" style="margin-top: 2.2rem">
+           <h2 id="faq">よくある質問</h2>
+           <details><summary>3Dプリンターは必要ですか？</summary><p>いいえ。パーツはすべてmm単位のSTLか3MFで書き出されます。自分でプリントしても、プリントサービスやプリンターを持つ友だちに送ってもOKです。</p></details>
+-          <details><summary>私のキャラクターで使えますか？</summary><p>腕2本・脚2本でリグ付きなら最適です。VRoidサンプルアバターでは9か所すべて入りました。キャラクターによっては入らない関節があります。警告が出ていなくても、プリントする前にすべての関節を確認してください。無料のProデモなら、購入前に自分のモデルで確認できます。</p></details>
++          <details><summary>私のキャラクターで使えますか？</summary><p>腕2本・脚2本でリグ付きなら最適です。VRoidサンプルアバターでは、Blender 5.3で9か所すべて入りました。キャラクターによっては、また Blender 4.2 では、入らない関節があります。警告が出ていなくても、プリントする前にすべての関節を確認してください。無料のProデモなら、購入前に自分のモデルで確認できます。</p></details>
+           <details><summary>このページの画像は実際のプリントですか？</summary><p>いいえ。Blenderのレンダーです。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。</p></details>
+           <details><summary>ほかのVTuberからの依頼で作って販売できますか？</summary><p>はい、Studio なら可能です。依頼者がそのキャラクターの権利を持っていることが条件です。</p></details>
+         </div>
+diff --git a/ja/click-joints/vroid/index.html b/ja/click-joints/vroid/index.html
+index bcca773..33796bf 100644
+--- a/ja/click-joints/vroid/index.html
++++ b/ja/click-joints/vroid/index.html
+@@ -113,7 +113,7 @@
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="レンダー画像：無料のVRoidサンプルアバターをClick Joints Proで色分けしたパーツに分けたところ（正面）。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="レンダー画像：同じアバターのパーツを、首・肩・股関節の位置で少し離したところ。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+         </div>
+-        <p class="small" style="margin: 0 0 1.2rem; max-width: 980px"><strong>レンダー画像です。</strong>無料のVRoidサンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25 で Make watertight と Figure from rig を実行：9か所中9か所の関節。大きい画像は、同じパーツを関節で動かしてポーズを付けたもの（腰に手、首を回して、片ひざを曲げる）。Blenderのレンダーで、プリントの写真ではありません。</p>
++        <p class="small" style="margin: 0 0 1.2rem; max-width: 980px"><strong>レンダー画像です。</strong>無料のVRoidサンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行：9か所中9か所の関節。大きい画像は、同じパーツを関節で動かしてポーズを付けたもの（腰に手、首を回して、片ひざを曲げる）。Blenderのレンダーで、プリントの写真ではありません。</p>
+       </div>
+     </section>
+ 
+@@ -134,7 +134,7 @@
+             </li>
+             <li id="blender">
+               <h3>Blenderで開く</h3>
+-              <p><a href="https://www.blender.org/download/">blender.org</a> からBlenderをダウンロードします。無料で、バージョン4.2以降が必要です（Pro は4.5以降がおすすめ）。<code>.vrm</code> を開く無料の方法は2つあります。</p>
++              <p><a href="https://www.blender.org/download/">blender.org</a> からBlenderをダウンロードします。無料で、バージョン4.2以降が必要です（Pro は5.2以降がおすすめです。4.2では、多くの関節がスキップされることがあります）。<code>.vrm</code> を開く無料の方法は2つあります。</p>
+               <p><strong>Click Joints でテストした方法：</strong><em>avatar.vrm</em> の名前を <em>avatar.glb</em> に変えて（読み込み画面には .glb と .gltf しか表示されません）、<em>File &gt; Import &gt; glTF 2.0</em> を選びます。<em>Bone Dir</em> を <em>Temperance</em> にすると、ボーンが正しい向きになります。<br />
+               <strong>または VRM Add-on for Blender</strong>（無料、Blender Extensions）。<em>File &gt; Import &gt; VRM (.vrm)</em> が追加され、ファイルをそのまま開けます。Click Joints ではまだテストしていません。関節がスキップされたら、1つ目の方法を使ってください。</p>
+             </li>
+diff --git a/ko/avatar/index.html b/ko/avatar/index.html
+index 1851f8f..c2560f5 100644
+--- a/ko/avatar/index.html
++++ b/ko/avatar/index.html
+@@ -79,7 +79,7 @@
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-pose.jpg" alt="렌더 이미지: VRoid 샘플 아바타를 Click Joints Pro 파츠로 만들어 관절로 포즈를 잡은 모습. 허리에 손, 고개를 돌리고 한쪽 무릎을 굽혔습니다." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="렌더 이미지: 같은 아바타의 파츠를 목, 어깨, 고관절 부분에서 살짝 벌린 모습." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+         </div>
+-        <p class="small" style="max-width: 820px"><strong>렌더 이미지이며, 출력물 사진이 아닙니다.</strong> 무료 VRoid 샘플 아바타 AvatarSample_D(CC0)를 높이 30 cm로 맞추고 Click Joints Pro 1.2.25에서 Make watertight와 Figure from rig를 실행한 결과, 관절 9곳이 모두 들어갔습니다.</p>
++        <p class="small" style="max-width: 820px"><strong>렌더 이미지이며, 출력물 사진이 아닙니다.</strong> 무료 VRoid 샘플 아바타 AvatarSample_D(CC0)를 높이 30 cm로 맞추고 Click Joints Pro 1.2.25(Blender 5.3.0)에서 Make watertight와 Figure from rig를 실행한 결과, 관절 9곳이 모두 들어갔습니다.</p>
+       </div>
+     </section>
+ 
+@@ -88,7 +88,7 @@
+         <div class="prose">
+           <h2>캐릭터에서 피규어까지 5단계</h2>
+           <ol class="steps-list">
+-            <li><strong>블렌더(무료, 4.2 이상)에서 캐릭터를 엽니다.</strong> VRoid의 .vrm: 확장자를 .glb로 바꾸고 File &gt; Import &gt; glTF 2.0으로 엽니다. Bone Dir은 Temperance로 설정하세요. Mixamo 캐릭터나 FBX로 받은 VRChat 아바타: File &gt; Import &gt; FBX.</li>
++            <li><strong>블렌더(무료, 4.2 이상, Pro는 5.2 이상 권장)에서 캐릭터를 엽니다.</strong> VRoid의 .vrm: 확장자를 .glb로 바꾸고 File &gt; Import &gt; glTF 2.0으로 엽니다. Bone Dir은 Temperance로 설정하세요. Mixamo 캐릭터나 FBX로 받은 VRChat 아바타: File &gt; Import &gt; FBX.</li>
+             <li><strong>높이를 약 30 cm로 키웁니다.</strong> 아마추어를 선택하고 S 키로 크기를 조절한 뒤, 메시를 선택하고 N 키를 눌러 Dimensions Z로 확인하세요. 애니풍 캐릭터는 팔이 가늘어서 너무 작으면 팔꿈치 관절이 들어가지 않고 건너뜁니다.</li>
+             <li><strong>N 키를 눌러 Click Joints 탭을 열고 Check mesh를 클릭합니다.</strong> 처음이라면 Edit &gt; Preferences &gt; Get Extensions에서 joints를 검색해 Install을 누릅니다. 닫힌 메시가 아니라고 나오면 Make watertight를 클릭하세요.</li>
+             <li><strong>관절을 넣습니다.</strong> 무료 버전: Shift + 우클릭으로 3D 커서를 관절 위치에 두고 Place joint를 클릭, 하나씩 넣습니다. Pro: Figure from rig를 클릭하면 스켈레톤을 읽어 어깨, 목, 고관절, 팔꿈치, 무릎에 관절을 한 번에 넣습니다. 목록에서 관절마다 몇 도까지 굽혀지는지 볼 수 있습니다. 일부 관절은 경고 없이 빠질 수 있으니 출력하기 전에 모든 관절을 확인하세요.</li>
+diff --git a/zh-hans/avatar/index.html b/zh-hans/avatar/index.html
+index 37217f0..483fc11 100644
+--- a/zh-hans/avatar/index.html
++++ b/zh-hans/avatar/index.html
+@@ -78,7 +78,7 @@
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-pose.jpg" alt="渲染图：VRoid 示例角色变成 Click Joints Pro 的零件，用关节摆出姿势：双手叉腰、转头、一侧膝盖弯曲。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="渲染图：同一个角色的零件在颈部、肩部和髋部关节处稍微分开。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+         </div>
+-        <p class="small" style="max-width: 820px"><strong>渲染图，不是打印照片。</strong>免费的 VRoid 示例角色 AvatarSample_D（CC0），高 30 cm，在 Click Joints Pro 1.2.25 中执行 Make watertight 和 Figure from rig：9 个关节全部放好。</p>
++        <p class="small" style="max-width: 820px"><strong>渲染图，不是打印照片。</strong>免费的 VRoid 示例角色 AvatarSample_D（CC0），高 30 cm，在 Click Joints Pro 1.2.25（Blender 5.3.0）中执行 Make watertight 和 Figure from rig：9 个关节全部放好。</p>
+       </div>
+     </section>
+ 
+@@ -87,7 +87,7 @@
+         <div class="prose">
+           <h2>从角色到手办：5 个步骤</h2>
+           <ol class="steps-list">
+-            <li><strong>在 Blender（免费，4.2 或更新）里打开角色。</strong>VRoid 的 .vrm：把扩展名改成 .glb，用 File &gt; Import &gt; glTF 2.0 打开，Bone Dir 选 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
++            <li><strong>在 Blender（免费，4.2 或更新，Pro 推荐 5.2 或更新）里打开角色。</strong>VRoid 的 .vrm：把扩展名改成 .glb，用 File &gt; Import &gt; glTF 2.0 打开，Bone Dir 选 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
+             <li><strong>把高度缩放到约 30 cm。</strong>选中骨架按 S 键缩放，再选中网格按 N 键，看 Dimensions 的 Z 值。动漫角色手臂很细，太小的话肘部关节会被跳过。</li>
+             <li><strong>按 N 键，打开 Click Joints 面板，点 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜索 joints，点 Install），如果提示不是封闭网格，就点 Make watertight。</li>
+             <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放置肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度。有些关节可能被跳过而没有提示，打印前请检查每个关节。</li>
+diff --git a/zh-hant/avatar/index.html b/zh-hant/avatar/index.html
+index 4897aba..370d21c 100644
+--- a/zh-hant/avatar/index.html
++++ b/zh-hant/avatar/index.html
+@@ -78,7 +78,7 @@
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-pose.jpg" alt="算圖：VRoid 範例角色變成 Click Joints Pro 的零件，用關節擺出姿勢：雙手叉腰、轉頭、一側膝蓋彎曲。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="算圖：同一個角色的零件在頸部、肩部和髖部關節處稍微分開。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+         </div>
+-        <p class="small" style="max-width: 820px"><strong>這是算圖，不是列印的照片。</strong>免費的 VRoid 範例角色 AvatarSample_D（CC0），高 30 cm，在 Click Joints Pro 1.2.25 中執行 Make watertight 和 Figure from rig：9 個關節全部放好。</p>
++        <p class="small" style="max-width: 820px"><strong>這是算圖，不是列印的照片。</strong>免費的 VRoid 範例角色 AvatarSample_D（CC0），高 30 cm，在 Click Joints Pro 1.2.25（Blender 5.3.0）中執行 Make watertight 和 Figure from rig：9 個關節全部放好。</p>
+       </div>
+     </section>
+ 
+@@ -87,7 +87,7 @@
+         <div class="prose">
+           <h2>從角色到公仔：5 個步驟</h2>
+           <ol class="steps-list">
+-            <li><strong>在 Blender（免費，4.2 或更新版本）裡開啟角色。</strong>VRoid 的 .vrm：把副檔名改成 .glb，用 File &gt; Import &gt; glTF 2.0 開啟，Bone Dir 選 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
++            <li><strong>在 Blender（免費，4.2 或更新版本，Pro 建議 5.2 或更新版本）裡開啟角色。</strong>VRoid 的 .vrm：把副檔名改成 .glb，用 File &gt; Import &gt; glTF 2.0 開啟，Bone Dir 選 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
+             <li><strong>把高度縮放到約 30 cm。</strong>選取骨架按 S 鍵縮放，再選取網格按 N 鍵，看 Dimensions 的 Z 值。動漫角色的手臂很細，太小的話手肘關節會被略過。</li>
+             <li><strong>按 N 鍵，開啟 Click Joints 面板，點 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜尋 joints，點 Install），如果顯示不是封閉網格，就點 Make watertight。</li>
+             <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放置肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。</li>

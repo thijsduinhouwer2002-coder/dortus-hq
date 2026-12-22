@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-site-20261222T094926",
+   "namespace": "dortus",
+   "value": "Beperking per Blender-versie: zoek eerst in architectuur.md en de e2e-toetsen (streng = version >= ...), daar stond de 4.2-beperking al sinds 11 dec terwijl winkels 'tested on 4.2 LTS' zeiden. BOOTH .json mist de losse tekstblokken: lees ook de HTML-pagina",
+   "tags": [
+    "site"
+   ],
+   "createdAt": 1797932967036,
+   "updatedAt": 1797932967036
+  }
+ ]
+}

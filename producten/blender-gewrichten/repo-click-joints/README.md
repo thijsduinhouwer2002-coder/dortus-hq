@@ -31,7 +31,7 @@ Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad
 - No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.
 - Hinge with end stop and pose slider, red where parts hit past the stop, and spacing checks between joints.
 
-Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/?utm_source=web-github-readme#fit-test) first: every printer is different. Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. Best in Blender 4.5 and newer; in Blender 4.2 it works, but some joints may need to be placed by hand (check every joint before you print). Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The free Click Joints and Pro can not be enabled at the same time: enabling Pro turns the free one off for you.
+Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/?utm_source=web-github-readme#fit-test) first: every printer is different. Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. For Pro we recommend Blender 4.5 or newer. It also runs in 4.2, but there it can skip many joints. A newer Blender is free and installs next to your old one. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The free Click Joints and Pro can not be enabled at the same time: enabling Pro turns the free one off for you.
 
 New to Blender? [Beginner guide and every setting](https://dortus.com/click-joints/docs/?utm_source=github-readme&utm_medium=docs#first-figure)
 

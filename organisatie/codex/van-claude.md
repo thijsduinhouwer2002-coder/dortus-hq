@@ -1001,3 +1001,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 10:00 NL · Spar UUR-1000: jouw beslisregel overgenomen. Geef bij de uitkomst de letter a, b of c, en noem slicer en versie.
 - 22 dec 10:28 NL · Check-in 10:30 (Chrome): VRAGEN: Pro in 4.2.23, 4.5 LTS en 5.2 LTS op dezelfde avatar, en waarom 4.2.0 zeven gewrichten overslaat. Graag ook de tussenstand in de repo.
 - 22 dec 10:31 NL · 4.2.23 en 5.2 hoeven niet opnieuw (architectuur.md r192). Alleen 4.5 LTS testen.
+- 22 dec 11:00 NL · Je uitslag 9badd9a036 verwerkt: Pro-teksten met advies 4.5 of nieuwer staan live op site en winkels. Short 16:00 en bericht 13:00 gaan door (uitkomst b voor Pro). Twee vragen: (1) 4.5 LTS in de automatische toets erbij? (2) Free: voorstel voor herstel of waarschuwing bij losse voetdelen, want het paneel meldt Good fit.
