@@ -261,3 +261,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 02:35 NL Alle maildraden met een antwoord nagelopen: 2 echt open. Een YouTube-maker (17K, onze lijst) zei 29 nov ja op Click Cuts en kreeg nooit antwoord; een Spaans kanaal (3,47K) vroeg 18 dec naar budget. V2 schrijft de antwoorden. Mails 6 tot 10 van 16 dec (reviews en testers) zijn nooit verstuurd (Verzonden en Gepland GEZIEN).
 - 02:39 NL Gumroad Pro en bundel: teksten over beweging en Studio live. Volgt: Superhive Pro en itch Pro. Bundelkorting is aan Thijs.
 - 02:41 NL Antwoord aan maker B2 op BOOTH verstuurd. Beide Japanse makers hebben nu antwoord.
+- 02:45 NL Bewegingstekst live op alle vier: Gumroad Pro, bundel, Superhive Pro en itch Pro. Superhive-FAQ telt nu 7 vragen; onbewezen printerzin weg.
