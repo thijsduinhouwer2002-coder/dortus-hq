@@ -322,10 +322,10 @@ def verdeel(zone, n, fmt):
     return uit
 
 
-def in_paneel(im, vak, figuur, proef, uitlijnen=True, vol=False, vast=None, passend=None, grens=MAX_VERGROTEN):
+def in_paneel(im, vak, figuur, proef, uitlijnen=True, vol=False, vast=None, passend=None, grens=MAX_VERGROTEN, rem=False):
     """Snijdt een render op maat van een paneel. Met figuur: zo groot als past. Zonder: gewoon het midden. passend = kleur: niets afsnijden, rand in die kleur (schermopname)."""
     if passend:
-        w, h = vak[2] - vak[0], vak[3] - vak[1]; s = min(w / im.width, h / im.height); m = (round(im.width * s), round(im.height * s)); uit = Image.new("RGB", (w, h), passend); x, y = (w - m[0]) // 2, (h - m[1]) // 2
+        w, h = vak[2] - vak[0], vak[3] - vak[1]; s = min(w / im.width, h / im.height, grens if rem else 1e9); m = (round(im.width * s), round(im.height * s)); uit = Image.new("RGB", (w, h), passend); x, y = (w - m[0]) // 2, (h - m[1]) // 2
         uit.paste(im.resize(m, Image.LANCZOS), (x, y)); return uit, lambda p: (vak[0] + x + p[0] * m[0], vak[1] + y + p[1] * m[1]), [f"render te klein ({im.width}x{im.height}, {s:.2f} keer vergroot)"] if s > grens and not proef else []
     w, h = vak[2] - vak[0], vak[3] - vak[1]; vul = max(w / im.width, h / im.height); s, klacht = vul, []
     if figuur and uitlijnen:
@@ -496,7 +496,7 @@ def maak(beeld, fmt, map_, proef, gepland=()):
             if p.get("vervaag") and beeld.get("passend"):  # figuur loopt onder door: zacht weg in de achtergrond in plaats van een harde rand
                 m = np.clip((np.arange(bron.height, 0, -1) - 1) / (bron.height * p["vervaag"]), 0, 1)[:, None] * np.ones((1, bron.width)); bron = Image.composite(bron, Image.new("RGB", bron.size, beeld["passend"]), Image.fromarray((m * 255).astype(np.uint8)))
             if beeld.get("passend"): uit.paste(beeld["passend"], tuple(v)); v = boven_stap(v, fmt, isinstance(beeld.get("stap"), list))
-            stuk, naar, k = in_paneel(bron, v, fig, proef, not p.get("midden"), bool(beeld.get("vol")), vast, beeld.get("passend"), beeld.get("vergroot_tot", MAX_VERGROTEN))
+            stuk, naar, k = in_paneel(bron, v, fig, proef, not p.get("midden"), bool(beeld.get("vol")), vast, beeld.get("passend"), beeld.get("vergroot_tot", MAX_VERGROTEN), bool(beeld.get("rem")))
             uit.paste(stuk, v[:2]); eigen = pmaat and not b.stem.endswith(pmaat)
             if k and eigen: mist.append(f"{p['render']}-{pmaat}.png"); continue  # eigen, smallere camera komt nog
             klacht += [f"{p['render']}: {x}" for x in k]; wijs[p["render"]] = label_punt(gewr, fig or (0, 0, 1, 1), naar)

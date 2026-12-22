@@ -41,7 +41,8 @@
       0.96,
       1
      ],
-     "pil": "5 parts"
+     "pil": "5 parts",
+     "pilkant": "rechts"
     },
     {
      "render": "cuts-dichtbij",
@@ -52,7 +53,8 @@
       0.946,
       1
      ],
-     "pil": "Pins"
+     "pil": "Pins",
+     "pilkant": "rechts"
     }
    ],
    "merk": "",
@@ -61,7 +63,8 @@
    "kopmaat": 1.3,
    "formaten": [
     "1200x1200"
-   ]
+   ],
+   "alt": "3D render: a sword pulled apart into five parts, and a close-up of the pins between the grip and the guard. Text: Click Cuts."
   },
   {
    "naam": "zwaard-1",
@@ -103,17 +106,17 @@
       0.8524305555555556,
       0.0728395061728395,
       0.9861111111111112,
-      0.3376543209876543
+      0.281
      ]
     },
     {
      "render": "scherm-paneel",
      "midden": true,
      "knip": [
-      0.2881944444444444,
-      0.06790123456790123,
-      0.6354166666666666,
-      0.971604938271605
+      0.129,
+      0.068,
+      0.794,
+      0.979
      ]
     }
    ],
@@ -132,7 +135,8 @@
     "1920x1080",
     "2400x1200"
    ],
-   "alt": "Blender screenshot: the Click Cuts panel with Bambu Lab A1 chosen and the Split to fit button, next to a horse statue in twelve colored parts. Text: 1 Split to fit. 2 Twelve parts. Pick your printer. Click once."
+   "alt": "Blender screenshot: the Click Cuts panel with Bambu Lab A1 chosen and the Split to fit button, next to a horse statue in twelve colored parts. Text: 1 Split to fit. 2 Twelve parts. Pick your printer. Click once.",
+   "rem": true
   },
   {
    "naam": "cuts-3",
@@ -198,7 +202,7 @@
     "1920x1080",
     "2400x1200"
    ],
-   "alt": "Blender screenshot: a line drawn under the neck of a horse statue, with the part that comes off in white, next to the Draw cut and Cut piece buttons. Text: 1 Draw a line. 2 Cut piece. Draw your own cut."
+   "alt": "Blender screenshot: a line drawn across the neck of a horse statue, with the part that comes off in white, next to the Draw cut and Cut piece buttons. Text: 1 Draw a line. 2 Cut piece. Draw your own cut."
   }
  ]
 }

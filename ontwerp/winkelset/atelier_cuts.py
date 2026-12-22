@@ -27,7 +27,7 @@ exec(stuk('r = sc.render; r.engine', 'for naam in [s for s in os.environ.get("SH
 
 S = 0.34 / 1030 * (10 if STAND == "nummer" else 1)                                                       # meter per mm
 # lucht tussen de delen, kantelen om y, x en z, deel van de beeldhoogte, lucht boven, midden in de tegel, lens, diafragma, camera boven het doel
-GAP, KY_, KX_, KZ_, VUL, BOVEN, MIDDEN, LENS, FS, ZC = (0.010, 18, -8, 14, 0.84, 0.045, 0.57, 98, 5.6, 0.05) if STAND == "heel" else (0.028, 22, -54, 6, 0.78, 0.08, 0.53, 150, 40, 0.02) if STAND == "dichtbij" else (0.0, 10, -47, 163, 0, 0, 0, 150, 16, 0.03)
+GAP, KY_, KX_, KZ_, VUL, BOVEN, MIDDEN, LENS, FS, ZC = (0.010, 18, -8, 14, 0.84, 0.045, 0.57, 98, 5.6, 0.05) if STAND == "heel" else (0.028, 22, -54, 6, 0.78, 0.08, 0.53, 150, 40, 0.02) if STAND == "dichtbij" else (0.0, 10, -47, 163, 1, 0, 0, 150, 16, 0.03)
 VUL = float(os.environ.get("VUL", VUL)); SMAL = f"-{RX}x{RY}" if RY > RX else ""   # staand vak: eigen bestandsnaam
 DEEL = [o for o in DEEL if STAND == "heel" or o["sj_stuk"] <= {"dichtbij": 2, "nummer": 1, "testblok": 0}[STAND]]        # dichtbij: gevest en stang, met hun twee pennen
 for o in list(sc.objects):
