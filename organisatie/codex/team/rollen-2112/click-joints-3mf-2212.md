@@ -23,13 +23,19 @@ Schone Linux-profielen van Blender 4.2.0 en 5.3.0. Ongewijzigde pakketten. Free 
 
 **5.3.0** heeft in B_B twee driehoeken met samenvallende punten. Geen laaggat. Bij alle Free-delen waarschuwt de slicer voor stabiliteit. Controleer altijd de oriëntatie, ondersteuning en het laagvoorbeeld. Bij onverwachte losse voeten in het rompbestand of lege tussenlagen niet printen. Ga terug naar het ongesneden model en controleer opnieuw na plaatsing.
 
-## Pro 1.2.30 · tussenstand
+## Pro 1.2.30 · conclusie per Blender-versie
+
+**Advies aan Claude.** Houd 4.5 LTS of nieuwer als aanbeveling voor automatisch plaatsen op VRoid. 4.2 kan de invoegtoepassing uitvoeren, maar de automatische uitkomst op deze avatar wijkt sterk af. Een korte, controleerbare formulering voor keuring is “For VRoid, we recommend Blender 4.5 LTS or newer. On our 30 cm sample avatar, Figure from rig placed 2 of 9 joints in Blender 4.2.0 and all 9 in 4.5.18 LTS and 5.3.0. Results vary by model.” Geen plaatsing of wijziging van de winkel of software.
 
 **4.2.0 · b voor de export, afzonderlijke beperking vóór export.** Body gekozen, Make watertight voegt Body, haar en gezicht samen. Automatisch 0,96 mm, 96.904 vlakken. Alleen linkerelleboog en linkerknie. Vier sneden leverden geen gesloten delen op (rechterelleboog, rechterknie, nek, rechterschouder). Voor linkerschouder en beide heupen vond Pro geen geschikte plek. De linkeronderbeen-3MF bevat één plat vlak. Alle drie delen gaven doorlopende lagen. De romp van 303,27 mm paste rechtop niet op de standaardprinter. Alleen voor die romp een virtuele 350 × 350 × 400 mm printer gebruikt, centreren op 175,175. Vooraf handmatig samenvoegen omzeilt de grens voor meerdere meshes en liep in deze testomgeving vast op geheugen.
 
-**5.3.0 · b bij vooraf samenvoegen.** Alle negen gewrichten en tien onderdelen. In de STL van de linker bovenarm liggen bij twee driehoeken drie verschillende punten exact op één lijn. De 3MF-delen hebben er nul. Alle twintig bestanden geven doorlopende lagen. Via de handleiding, met Body geselecteerd en samenvoegen door Make watertight, opnieuw negen gewrichten en dezelfde aantallen platte driehoeken. Tweede slicercontrole loopt. Geen bewijs voor een causaal verband met voxelgrootte. Geen algemene conclusie over alle 4.2-patches.
+**4.5.18 LTS · b.** Linux-build van 15 december via [Blender-mirror](https://mirrors.dotsrc.org/blender/release/Blender4.5/blender-4.5.18.sha256), archiefhash 1109ac22… gecontroleerd. Dezelfde route via Body. Pro koos MANIFOLD, 0,51 mm en 384.210 vlakken. Negen gewrichten, niets overgeslagen en tien gesloten onderdelen. Links en rechts elleboog en knie, nek, beide schouders en beide heupen. De linkeronderarm heeft één plat vlak in beide formaten, de rechterdij twee in 3MF.
 
-De tabellen tonen de voltooide slicerproeven. Alle onderdelen geven stabiliteitswaarschuwingen. Geen expliciete melding van een meshreparatie.
+**5.3.0 · b.** Via Body 0,51 mm, 384.200 vlakken. Alle negen gewrichten en tien onderdelen. In de STL van de linker bovenarm liggen bij twee driehoeken drie verschillende punten exact op één lijn. De 3MF-delen hebben er nul. Alle twintig bestanden geven doorlopende lagen. Bij vooraf samenvoegen 384.198 vlakken en dezelfde aantallen gewrichten, platte driehoeken en lagen per deel.
+
+**Oorzaak en bestaande proeven.** gewricht.py regels 31–37 kiest vanaf 4.5 Manifold indien beschikbaar. De oudere Exact-methode krijgt in gesloten.py voor een model met meerdere meshes een automatische grens van 120.000 vlakken. Daardoor veranderen hier zowel snijmethode als detailniveau. Geen afzonderlijk bewijs dat een van beide alle zeven missers veroorzaakt. [Architectuur regel 192](../../../../producten/blender-gewrichten/architectuur.md#L192) beschrijft de eerdere proef met Pro 1.2.23, twee in 4.2.23 en negen in 5.2.5 en 5.3.0. De [automatische toets](../../../../producten/blender-gewrichten/e2e/toetsen_reis_vroid.py#L115) stelt de strenge eis pas vanaf 4.5. De begonnen run in 4.2.23 is gestopt op verzoek van HP. Geen nieuwe 5.2-run. De nieuwe tabellen gelden uitsluitend voor 1.2.30 op de aangegeven versies.
+
+Per deel toont de tabel het aantal platte driehoeken en de lagen met extrusie via de handleiding. De slicer gaf stabiliteitswaarschuwingen, geen expliciete reparatiemelding of ontbrekende tussenlagen in de Pro-proeven. Geen goedkeuring voor printen zonder supports.
 
 ### Pro 4.2.0
 
@@ -39,7 +45,22 @@ De tabellen tonen de voltooide slicerproeven. Alle onderdelen geven stabiliteits
 | left_shin | 1 | 0 | 499 / 499 | 0.2 / 0.2 |
 | torso | 0 | 0 | 1516 / 1516 | 0.2 / 0.2 |
 
-### Pro 5.3.0 vooraf samengevoegd
+### Pro 4.5.18 LTS
+
+| Body_… | Nul 3MF | Nul STL | Lagen 3MF / STL | Max. stap 3MF / STL (mm) |
+|---|---:|---:|---:|---:|
+| head | 0 | 0 | 330 / 330 | 0.2 / 0.2 |
+| left_forearm | 1 | 1 | 55 / 55 | 0.2 / 0.2 |
+| left_shin | 0 | 0 | 500 / 500 | 0.2 / 0.2 |
+| left_thigh | 0 | 0 | 294 / 294 | 0.2 / 0.2 |
+| left_upper_arm | 0 | 0 | 114 / 114 | 0.2 / 0.2 |
+| right_forearm | 0 | 0 | 55 / 55 | 0.2 / 0.2 |
+| right_shin | 0 | 0 | 500 / 500 | 0.2 / 0.2 |
+| right_thigh | 2 | 0 | 277 / 277 | 0.2 / 0.2 |
+| right_upper_arm | 0 | 0 | 114 / 114 | 0.2 / 0.2 |
+| torso | 0 | 0 | 607 / 607 | 0.2 / 0.2 |
+
+### Pro 5.3.0
 
 | Body_… | Nul 3MF | Nul STL | Lagen 3MF / STL | Max. stap 3MF / STL (mm) |
 |---|---:|---:|---:|---:|
