@@ -7,10 +7,10 @@ import { hardParts, keepShape, oneWeight } from "./rigid";
 import { boneMoves, fillWeights, poseMoves, skin } from "./skeleton";
 
 /** Hoever de stof hooguit opschuift voor beweging, als deel van de lengte van de figuur. */
-const POSE_ROOM = 0.008;
+const POSE_ROOM = 0.012;
 
 /** Hoeveel een stukje stof per ronde hooguit overneemt van het punt dat erdoor stak. */
-const LEAN = 0.4;
+const LEAN = 0.7;
 
 /** Trekt kleding aan een ander lijf aan. Stap voor stap: botten, verschil tussen de lijven, naar buiten zetten, gewichten. */
 export const fit: Fit = (avatar, garment) => {
