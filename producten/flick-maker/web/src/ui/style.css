@@ -157,12 +157,16 @@ button:disabled {
   padding: 72px 24px;
 }
 
-.panel,
-.choose,
-.make {
+.panel {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+/* Op de computer is alles één rij, dan blijven de knoppen onderin altijd in beeld. */
+.choose,
+.make {
+  display: contents;
 }
 
 .panel {
@@ -306,9 +310,28 @@ fieldset svg {
 .get {
   position: sticky;
   bottom: 0;
+  z-index: 1;
   margin: 0 -24px;
   padding: 12px 24px 16px;
-  background: linear-gradient(transparent, white 12px);
+  border-top: 2px solid var(--line);
+  background: white;
+}
+
+.first {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.buttons button {
+  min-height: 56px;
+  margin: 0;
+  padding: 0 8px;
 }
 
 .second {
@@ -443,6 +466,8 @@ fieldset label:has(:focus-visible) {
 
   .choose,
   .make {
+    display: flex;
+    flex-direction: column;
     gap: 18px;
     min-width: 0;
     padding: 16px 16px 0;
@@ -472,6 +497,7 @@ fieldset label:has(:focus-visible) {
     position: static;
     margin: 0;
     padding: 0;
+    border: 0;
   }
 }
 
