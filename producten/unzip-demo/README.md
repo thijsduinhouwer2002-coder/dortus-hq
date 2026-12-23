@@ -10,4 +10,4 @@ Eén webpagina waarop je een 3D-model openritst: de koe, avocado of pompoen, of 
 
 Hoe het werkt: `cut.ts` snijdt het model aan de voorkant in tweeën en legt er voering, vulling en een naad in. `warp.ts` draait de twee helften open tot aan de schuiver. Die formule staat er twee keer in, voor de videokaart en voor de tandjes. Verander je de ene, verander dan ook de andere.
 
-Zwakke plekken: platte of heel dunne modellen, en modellen van veel losse stukken (een soldaat met uitrusting). Niet getest: echte telefoons, Safari, en FBX- en PLY-bestanden.
+Zwakke plekken: platte of heel dunne modellen, en modellen van veel losse stukken (een soldaat met uitrusting). Niet getest: echte telefoons en Safari.

@@ -94,6 +94,13 @@ export function start(root: HTMLElement): void {
     message.hidden = !text;
   }
 
+  /** Terug naar het vooraanzicht, anders begint een nieuw model met de achterkant naar je toe. */
+  function face(): void {
+    touched = false;
+    camera.position.setFromSphericalCoords(Math.max(camera.position.length(), 1), 1.32, 0);
+    controls.update();
+  }
+
   function frame(): void {
     const { width, height } = stage.getBoundingClientRect();
     renderer.setSize(width, height, false);
@@ -150,6 +157,7 @@ export function start(root: HTMLElement): void {
       [parts, upIsZ, turns, inside] = [found, z, first.turns[0]!, first.inside ?? inside];
       views = first.turns;
       $(".tip").hidden = first.button !== $(".own");
+      face();
       build(0);
     } catch (problem) {
       if (mine !== busy) return;
@@ -201,7 +209,7 @@ export function start(root: HTMLElement): void {
     change();
     say("Moving the zipper…");
     const mine = ++busy;
-    setTimeout(() => { if (mine === busy) build(Math.max(zipper?.value ?? 0, 0.001)); }, 30);
+    setTimeout(() => { if (mine !== busy) return; face(); build(Math.max(zipper?.value ?? 0, 0.001)); }, 30);
   };
   $(".turn").addEventListener("click", () => again(() => { turns = views[(views.indexOf(turns) + 1) % views.length]!; }));
   $(".tip").addEventListener("click", () => again(() => { upIsZ = !upIsZ; }));
@@ -225,13 +233,18 @@ export function start(root: HTMLElement): void {
   const near = (e: PointerEvent): boolean => {
     if (!zipper?.works) return false;
     const at = place(e), s = onScreen(zipper.slider.position), tab = onScreen(zipper.slider.localToWorld(new THREE.Vector3(0, -0.12, 0.08)));
-    const reach = e.pointerType === "touch" ? 44 : 26;
+    const reach = e.pointerType === "touch" ? 32 : 26;
     if (Math.min(Math.hypot(at.x - s.x, at.y - s.y), Math.hypot(at.x - tab.x, at.y - tab.y)) > reach) return false;
     // Achter het model? Dan niet.
     ray.setFromCamera(mouse.set((at.x / at.width) * 2 - 1, 1 - (at.y / at.height) * 2), camera);
     return ray.ray.direction.z < 0;
   };
+  // Een foutmelding heeft zijn werk gedaan zodra iemand verdergaat. "Opening…" blijft staan.
+  root.addEventListener("pointerdown", () => { if (zipper?.works && !message.textContent!.endsWith("…")) say(""); }, { capture: true });
   canvas.addEventListener("pointerdown", (e) => {
+    // Met een vinger alleen opzij draaien: omhoog en omlaag is scrollen.
+    const tilt = controls.getPolarAngle(), touch = e.pointerType === "touch";
+    [controls.minPolarAngle, controls.maxPolarAngle] = touch ? [tilt, tilt] : [0.5, 1.75];
     if (!near(e)) return;
     e.stopImmediatePropagation();
     canvas.setPointerCapture(e.pointerId);
