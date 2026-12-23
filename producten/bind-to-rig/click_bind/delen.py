@@ -1,14 +1,12 @@
-"""Click Bind: losse delen beschermen.
+"""Click Bind: protect separate parts.
 
-Een figuur uit losse harde delen (helm, arm, tuniek, schedel) gaat door de gezamenlijke voxelhuid als één klomp:
-een hand naast een groot hoofd krijgt dan gewicht van het hoofd, een riem van de dij. Hier:
-  1. per object de delen zoeken: punten op dezelfde plek samenvoegen (naden van UV en harde randen), dan
-     aaneengesloten stukken;
-  2. elk vervormend bot hoort bij het deel waar het grootste stuk van het bot binnen ligt;
-  3. een deel met eigen botten krijgt alleen gewicht van die botten, plus een smalle overgang bij de gewrichten
-     waar het deel aan een ander deel vastzit (het ouderbot bij de wortel, een kindbot dat het deel verlaat);
-  4. wat er wegvalt, vullen we aan uit de afstand tot de toegestane botten.
-Een deel zonder eigen bot (riem, mantel, haarlok) blijft zoals de huid het gaf.
+In a character built from separate hard parts (helmet, arm, tunic), the shared voxel skin merges everything, so a hand
+next to a big head would get weight from the head. Steps:
+  1. find the parts of each object: merge vertices at the same position, then take connected pieces;
+  2. a deforming bone belongs to the part that contains most of it;
+  3. a part with its own bones only gets weight from those bones, plus a narrow blend at the joints with other parts;
+  4. weight that falls away is filled in by distance to the allowed bones.
+A part without bones follows the part it touches, or keeps the weights from the skin.
 """
 import re
 
@@ -18,21 +16,21 @@ from mathutils.bvhtree import BVHTree
 
 from .huid import stukken
 
-# stuurbotten (IK, control, pole, target, MCH) liggen vaak precies in een voet of hand, maar sturen alleen
-# andere botten. Ze tellen niet als eigen bot van een deel (dus een beschermd deel krijgt er geen gewicht van).
-from .hulp import STUUR  # noqa: E402,F401  (een bron voor de naamregel)
-BINNEN_DEEL = 0.6      # een bot hoort bij een deel als minstens dit deel van zijn lengte erbinnen ligt
-BINNEN_LEEG = 0.25     # ... of minstens dit deel, als dat deel verder geen enkel bot heeft (v0.2.2)
-OVERGANG = 0.35        # straal van de overgang bij een gewricht, als deel van de botlengte
-MIN_PUNTEN = 8         # kleinere delen krijgen geen eigen bot, maar volgen wel het deel waar ze tegenaan zitten
-LOS = 0.12            # een bot verder dan dit (deel van de hoogte) van zijn ouder is een los stuurbot
-BOOM = 0.3             # een tweede boom in een deel telt mee vanaf dit deel van de botlengte van de grootste
-KLEIN = 0.08          # een los stuk kleiner dan dit (deel van de hoogte) is een gewrichtje, geen mantel
-AANSLUIT = 0.03        # tegen een ander deel aan: binnen dit deel van de modelhoogte
+# control bones (IK, pole, target) often lie inside a foot or hand but only steer other bones, so they never count
+# as a part's own bone
+from .hulp import STUUR  # noqa: E402,F401
+BINNEN_DEEL = 0.6      # a bone belongs to a part if at least this share of its length lies inside
+BINNEN_LEEG = 0.25     # ... or this share, if the part has no other bone
+OVERGANG = 0.35        # radius of the blend at a joint, as a share of the bone length
+MIN_PUNTEN = 8         # smaller parts get no bone of their own, but follow the part they touch
+LOS = 0.12            # farther than this from its parent (share of the height): a loose control bone
+BOOM = 0.3             # a second bone tree in a part counts from this share of the largest one's length
+KLEIN = 0.08          # a loose piece smaller than this (share of the height) is a joint piece, not a cloak
+AANSLUIT = 0.03        # touching another part: within this share of the model height
 
 
 def _delen(obj, hoogte):
-    """Label per punt: welk los deel van dit object (punten op dezelfde plek tellen als één)."""
+    """Label per vertex: which separate part of this object (vertices at the same position count as one)."""
     me = obj.data
     n = len(me.vertices)
     co = np.zeros(n * 3, dtype=np.float64)
@@ -46,7 +44,7 @@ def _delen(obj, hoogte):
     e = np.zeros(len(me.edges) * 2, dtype=np.int32)
     me.edges.foreach_get("vertices", e)
     e = e.reshape(-1, 2)
-    # zelfde plek: verbind elk punt met het eerste punt op die plek
+    # same position: connect each vertex to the first vertex there
     vertegenw = np.full(eerste.max() + 1, -1, dtype=np.int64)
     for i, k in enumerate(eerste.tolist()):
         if vertegenw[k] < 0:
@@ -61,9 +59,8 @@ RICHTINGEN = [Vector(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), 
 
 
 def _binnen(boom, p, maxd):
-    """Binnen een deel: het dichtstbijzijnde vlak kijkt van het punt weg, en in minstens 5 van de 6 richtingen
-    ligt het deel om het punt heen (een open kaart haar of een lap stof omsluit niets; een arm die bij de
-    schouder open is wel)."""
+    """Inside a part: the nearest face points away from the point, and the part surrounds the point in at least 5 of
+    6 directions. An open strip of hair or cloth encloses nothing, an arm with an open shoulder does."""
     loc, nrm, _i, d = boom.find_nearest(p, maxd)
     if loc is None or (p - loc).dot(nrm) >= 0:
         return False
@@ -72,7 +69,7 @@ def _binnen(boom, p, maxd):
 
 
 def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
-    """Ws: lijst (N x B) gewichten per object, in de volgorde van botten. Geeft (nieuwe Ws, rapport)."""
+    """Ws: list of (N x B) weights per object, in the order of botten (bones). Returns (new weights, report)."""
     mw = arm.matrix_world
     bones = [arm.data.bones[nm] for nm in botten]
     kop = [mw @ b.head_local for b in bones]
@@ -80,7 +77,7 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
     lengte = np.array([max((s - k).length, 1e-6) for k, s in zip(kop, staart)])
     monsters = [[k.lerp(s, t) for t in (0.1, 0.3, 0.5, 0.7, 0.9)] for k, s in zip(kop, staart)]
 
-    delen = []  # (obj_index, punt-indices, boom)
+    delen = []  # (object index, vertex indices, BVH tree, min, max)
     labels = []
     for oi, obj in enumerate(objs):
         lab, w = _delen(obj, hoogte)
@@ -95,12 +92,12 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
             delen.append((oi, idx, BVHTree.FromPolygons([Vector(x) for x in w], tris, all_triangles=False),
                           w[idx].min(axis=0), w[idx].max(axis=0)))
 
-    # elk bot bij het deel waar het het meest binnen ligt. Behalve een los bot: een bot ver van zijn ouder
-    # (IK- en stuurbotten die aan de wortel hangen maar in de hand of knie liggen) hoort bij geen deel.
+    # each bone goes to the part that contains most of it. A loose bone, far from its parent (IK and control bones
+    # under the root), is handled separately
     naam_j = {nm: j for j, nm in enumerate(botten)}
     ouder_van = lambda j: naam_j.get(bones[j].parent.name) if bones[j].parent else None  # noqa: E731
-    eigen = {}  # deel-index -> set botindices
-    twijfel = []  # (bot, deel) voor botten tussen BINNEN_LEEG en BINNEN_DEEL
+    eigen = {}  # part index -> set of bone indices
+    twijfel = []  # (bone, part) for bones that are only partly inside
     for j in range(len(botten)):
         if STUUR.search(botten[j]):
             continue
@@ -118,24 +115,22 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
             if f > bf:
                 beste, bf = di, f
         if los:
-            # los bot (ver van zijn ouder): alleen een deel waar verder geen bot in ligt (een IK-voet met een eigen
-            # voetstuk, v0.2.3); een los bot in een hand of knie naast de echte botten telt niet
+            # a loose bone only gets a part that has no other bone, such as an IK foot in its own foot piece
             if beste is not None and bf >= BINNEN_DEEL:
                 twijfel.append((j, beste))
         elif beste is not None and bf >= BINNEN_DEEL:
             eigen.setdefault(beste, set()).add(j)
         elif beste is not None and bf >= BINNEN_LEEG:
             twijfel.append((j, beste))
-    # tweede ronde: een bot dat nergens genoeg in ligt, krijgt een deel waar nog geen enkel bot in zit (een
-    # onderarmstuk waar het bot maar half in ligt), anders volgt dat stuk de bovenarm en buigt de elleboog niet
-    # AUTO beslist alleen op de strenge toewijzing hierboven: een mouwstuk waar een armbot maar half in ligt, maakt
-    # van een VRoid-figuur geen figuur uit losse delen (0.2.2 deed dat bij import met de standaard botrichting)
+    # second round: a bone that is only partly inside a part gets that part if it has no bone yet, for example a
+    # forearm piece. Auto decides on the strict result above, so a sleeve does not turn a continuous character into
+    # one with separate parts
     streng = {di: set(B) for di, B in eigen.items()}
     for j, di in twijfel:
         if di not in eigen:
             eigen[di] = {j}
-    # derde ronde (v0.2.3): een deel zonder bot waar de kop van een nog vrij bot in ligt, krijgt dat bot (een
-    # IK-voet aan de wortel die omhoog door de enkel wijst: alleen zijn kop zit in het voetstuk)
+    # third round: a part without a bone gets a free bone whose head lies in it, such as an IK foot bone that points
+    # up through the ankle
     vrij = set(range(len(botten))) - {j for B in eigen.values() for j in B}
     for j in sorted(vrij):
         if STUUR.search(botten[j]):
@@ -149,12 +144,12 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
                 break
 
     modulair = _modulair(arm, botten, {j: di for di, B in streng.items() for j in B}, hoogte)
-    if auto and not modulair:  # Auto laat dit model toch met rust: niet verder rekenen
+    if auto and not modulair:  # Auto leaves this model alone
         return [W.copy() for W in Ws], {"delen": len(delen), "delen_met_botten": len(eigen), "modulair": False,
                                         "delen_aangesloten": 0, "punten_beperkt": 0, "indeling": []}
 
-    # per deel alleen de hoofdboom(en): botten die via hun ouders in dit deel samenhangen. Een tweede, veel
-    # kleinere boom in hetzelfde deel (stuurbotten voor voet of knie naast het echte been) valt af.
+    # keep only the main bone tree(s) per part: bones connected through their parents inside the part. A much smaller
+    # second tree (control bones next to the real leg) is dropped
     for di in list(eigen):
         B = eigen[di]
         boom_van = {}
@@ -170,8 +165,7 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
         eigen[di] = {j for j in B if totaal[boom_van[j]] >= grens}
 
 
-    # een deel zonder eigen bot (vinger, riem, gesp) dat tegen een deel met botten in hetzelfde object zit,
-    # volgt dat deel
+    # a part without its own bone (finger, belt, buckle) follows the part with bones it touches in the same object
     rapport_aan = 0
     met = list(eigen)
     eigen_rest = {}
@@ -190,19 +184,19 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
         eigen_obj, ander_obj = [], []
         for dj in met:
             boom = delen[dj][2]
-            # het deel waar de meeste punten tegenaan liggen, niet het ene punt dat ergens tegenaan komt: een jas die
-            # bij de schouder de arm raakt maar overal langs de romp ligt, hoort bij de romp
+            # choose the part that most points touch, not a single contact: a jacket that touches the arm at the
+            # shoulder but lies along the torso belongs to the torso
             ds = [boom.find_nearest(Vector(p), 4 * raak)[3] for p in steek]
             ds = np.array([4 * raak if x is None else x for x in ds])
             n = int((ds < raak).sum())
             if n > 0:
                 (eigen_obj if delen[dj][0] == oi else ander_obj).append((n, -float(ds.mean()), dj))
         beste = None
-        if eigen_obj:                      # een deel in hetzelfde object gaat voor
+        if eigen_obj:                      # a part in the same object comes first
             beste = max(eigen_obj)[2]
         elif ander_obj:
-            # een los object zonder botten (cape, mantel) dat tegen romp en armen ligt, hangt aan de romp: alleen het
-            # gezamenlijke ouderbot van alle delen die het raakt, en de botten daarboven
+            # a separate object without bones (cape, cloak) against torso and arms hangs on the torso: use only the
+            # common parent bone of all touching parts, and the bones above it
             paden = []
             for _n, _d, dj in ander_obj:
                 for j in eigen[dj]:
@@ -217,8 +211,7 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
             geraakt = [dj for _n, _d, dj in ander_obj]
             gewricht = any(ouder_van(j) in eigen[dk] for dj in geraakt for dk in geraakt if dj != dk for j in eigen[dj])
             if gewricht and float(np.max(np.ptp(pts, axis=0))) < KLEIN * hoogte:
-                # een klein los stuk tussen een deel en zijn kinddeel (kogelgewricht bij een knie of elleboog) buigt
-                # mee met beide; een knoop of embleem tegen borst en arm niet
+                # a small loose piece between a part and its child part (a ball at the knee or elbow) bends with both
                 eigen_rest[di] = set().union(*(eigen[dj] for _n, _d, dj in ander_obj))
                 rapport_aan += 1
             elif samen:
@@ -244,10 +237,10 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
         for j in range(len(botten)):
             if j in B:
                 o = ouder[j]
-                if o is not None and o not in B:       # wortel van het deel: het ouderbot vlak bij het gewricht
+                if o is not None and o not in B:       # root of the part: blend with the parent bone near the joint
                     d = np.linalg.norm(P - np.array(kop[j][:]), axis=1)
                     A[:, o] = np.maximum(A[:, o], np.clip(1 - d / (OVERGANG * lengte[j]), 0, 1))
-            elif ouder[j] in B:                         # een kindbot dat het deel verlaat (arm uit het lijf)
+            elif ouder[j] in B:                         # a child bone that leaves the part (arm out of the torso)
                 d = np.linalg.norm(P - np.array(kop[j][:]), axis=1)
                 A[:, j] = np.maximum(A[:, j], np.clip(1 - d / (OVERGANG * lengte[j]), 0, 1))
         Wd = uit[oi][idx] * A
@@ -266,8 +259,8 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
 
 
 def _modulair(arm, botten, deel_van, hoogte):
-    """Is het figuur uit losse delen gebouwd? Ja als een arm in een ander deel zit dan de romp waar hij aan hangt
-    (KayKit: losse armen naast een tuniek). Een doorlopende huid (VRoid, Cesium) heeft arm en borst in één deel."""
+    """Is the character built from separate parts? Yes if an arm lies in another part than the torso it hangs on. A
+    continuous skin has arm and chest in one part."""
     from .posecontrole import ledematen
     idx = {n: j for j, n in enumerate(botten)}
     for _s, kt in ledematen(arm, botten, hoogte)["arm"]:

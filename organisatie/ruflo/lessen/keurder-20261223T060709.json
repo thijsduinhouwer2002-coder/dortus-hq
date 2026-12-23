@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T060709",
+   "namespace": "dortus",
+   "value": "Keuring perstips: zoek eerst of er een Japanse pagina van ons is, en noem een eerder bericht aan dezelfde redactie in de tekst",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798006030070,
+   "updatedAt": 1798006030070
+  }
+ ]
+}

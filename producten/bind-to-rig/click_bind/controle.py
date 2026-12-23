@@ -1,8 +1,8 @@
-"""Click Bind: controle vooraf. Alles wat het binden onveilig maakt, melden we voordat er iets verandert."""
+"""Click Bind: checks before binding. Anything unsafe is reported before the scene changes."""
 
 
 def problemen(objs, arm):
-    """Lijst met meldingen (Engels, voor de gebruiker). Leeg = veilig om te binden."""
+    """List of messages for the user. Empty means safe to bind."""
     uit = []
     if arm is None or arm.type != "ARMATURE" or not arm.data.bones:
         return ["the armature has no bones"]

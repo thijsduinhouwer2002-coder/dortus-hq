@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M26-20261223T061018",
+   "namespace": "dortus",
+   "value": "Site-kopie klonen met core.autocrlf=false en patch maken met rtk proxy git diff, anders CRLF of ingekorte diff",
+   "tags": [
+    "M26"
+   ],
+   "createdAt": 1798006218423,
+   "updatedAt": 1798006218423
+  }
+ ]
+}

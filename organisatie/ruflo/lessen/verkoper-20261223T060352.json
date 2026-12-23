@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-verkoper-20261223T060352",
+   "namespace": "dortus",
+   "value": "Click Cuts-pagina gaf 2 verkopen op 16 weergaven, Click Joints 0 op 199; PayPal-verkopen tellen niet in het Gumroad-saldo; nieuwe Shorts via Metricool missen een Related video",
+   "tags": [
+    "verkoper"
+   ],
+   "createdAt": 1798005832897,
+   "updatedAt": 1798005832897
+  }
+ ]
+}

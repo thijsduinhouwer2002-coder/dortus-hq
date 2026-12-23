@@ -1,11 +1,11 @@
-"""Click Bind: de schone huid maken (alle meshes samen door een voxel-remesh, losse binnenbellen eruit)."""
+"""Click Bind: build the clean skin (all meshes through one voxel remesh, inner bubbles removed)."""
 import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
 
-DOEL_VLAKKEN = 120000   # bovengrens voor de grove huid (tijd en geheugen van heat weighting)
-FIJNHEID = 150          # grove voxelmaat = langste zijde / FIJNHEID
+DOEL_VLAKKEN = 120000   # upper limit for the coarse skin (time and memory)
+FIJNHEID = 150          # coarse voxel size = longest side / FIJNHEID
 
 
 def _randen(me):
@@ -15,8 +15,8 @@ def _randen(me):
 
 
 def _wereld_bmesh(objs, bol=None, vlak=None):
-    """Alle meshes samen in één bmesh in wereldruimte (rustvorm). Met bol=(midden, straal): alleen vlakken
-    met een punt binnen die bol; met vlak=(punt, normaal): ook alles achter dat vlak weg (de pols)."""
+    """All meshes in one bmesh, in world space (rest shape). bol=(center, radius): only faces with a vertex inside
+    that sphere. vlak=(point, normal): also cut away everything behind that plane (the wrist)."""
     bm = bmesh.new()
     for o in objs:
         me = o.data.copy()
@@ -28,11 +28,11 @@ def _wereld_bmesh(objs, bol=None, vlak=None):
             weg = [f for f in tmp.faces if all((v.co - c).length > r for v in f.verts)]
             bmesh.ops.delete(tmp, geom=weg, context="FACES_ONLY")
             bmesh.ops.delete(tmp, geom=[v for v in tmp.verts if not v.link_faces], context="VERTS")
-            if vlak is not None and tmp.faces:  # recht door de pols snijden: een vlakke snede sluit netjes
+            if vlak is not None and tmp.faces:  # a flat cut through the wrist closes cleanly
                 bmesh.ops.bisect_plane(tmp, geom=tmp.verts[:] + tmp.edges[:] + tmp.faces[:], dist=1e-6,
                                        plane_co=vlak[0], plane_no=vlak[1], clear_inner=True)
             rand = [e for e in tmp.edges if e.is_boundary]
-            if rand:  # de snede bij de pols dicht, anders weet de voxel-remesh niet wat binnen is
+            if rand:  # close the cut, so the remesh knows what is inside
                 bmesh.ops.holes_fill(tmp, edges=rand, sides=0)
             tmp.to_mesh(me)
             tmp.free()
@@ -52,7 +52,7 @@ def voxelmaat(bm, fijnheid=FIJNHEID, max_vlakken=DOEL_VLAKKEN):
 
 
 def stukken(n, randen):
-    """Label per punt: welk aaneengesloten stuk (union-find over de randen)."""
+    """Label per vertex: which connected piece it belongs to (union-find over the edges)."""
     ouder = list(range(n))
 
     def wortel(i):
@@ -68,9 +68,8 @@ def stukken(n, randen):
 
 
 def _eilanden(me, botpunten, minimum_deel=None):
-    """Welke stukken van de huid blijven. Binnenbellen (ogen, mondholte: een stuk binnen de omhullende doos van
-    een groter stuk) zien geen bot en laten de hele heat-oplossing mislukken: die gaan weg. Een los stuk
-    buiten de rest blijft alleen als er een bot in zit (een hoofd met een spleet tot de nek)."""
+    """Choose which pieces of the skin stay. Inner bubbles (eyes, mouth) see no bone and make heat weighting fail,
+    so they are removed. A separate piece outside the rest stays only if a bone lies in it."""
     n = len(me.vertices)
     lab = stukken(n, _randen(me))
     namen, tel = np.unique(lab, return_counts=True)
@@ -84,7 +83,7 @@ def _eilanden(me, botpunten, minimum_deel=None):
     volgorde = sorted(zip(tel.tolist(), namen.tolist()), reverse=True)
     houd = {groot}
     for c, k in volgorde:
-        if k == groot:  # bij gelijke stukken alleen het gekozen grootste overslaan, niet het andere
+        if k == groot:  # with equal sizes, skip only the chosen largest piece
             continue
         lo, hi = doos[k]
         if minimum_deel is not None:

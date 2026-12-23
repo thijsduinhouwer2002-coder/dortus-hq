@@ -1,0 +1,26 @@
+--- a/click_bind/hulp.py
++++ b/click_bind/hulp.py
+@@ -9,6 +9,7 @@
+ STUUR = re.compile(r"(?i:(^|[^a-z])(ik|ctrl|control|pole|target|mch)([^a-z]|$))|[a-z]IK|(?i:pole.?target)")
+ HOUDER = re.compile(r"(?i)(socket|slot|prop|weapon|attach|holder)")
+ VLOER = 0.1     # een wortelbot met kinderen dat in de onderste 10% van de rig begint: wortel op de vloer
++VLOERKETEN = False  # M22-PROEF: ook de botten op de vloer onder die wortel (VRoid: Root > Global > Position)
+ 
+ 
+ def standaard(arm):
+@@ -29,6 +30,15 @@
+         elif b.parent is None and b.children and kop[2] < zlo + VLOER * h and \
+                 any(c.use_deform for c in b.children_recursive):
+             uit[b.name] = "root on the floor"
++    if VLOERKETEN:
++        for w in [b for b in vervormend if uit.get(b.name) == "root on the floor"]:
++            while w is not None:
++                # alleen een bot dat meer dan de helft van de rig draagt: een voet die aan de wortel hangt blijft
++                w = next((c for c in w.children if c.use_deform and c.name not in uit
++                          and (mw @ c.head_local).z < zlo + VLOER * h
++                          and sum(k.use_deform for k in c.children_recursive) > len(vervormend) / 2), None)
++                if w is not None:
++                    uit[w.name] = "root on the floor"
+     if len(uit) >= len(vervormend) - 1:  # nooit (bijna) alles overslaan
+         return {}
+     return uit

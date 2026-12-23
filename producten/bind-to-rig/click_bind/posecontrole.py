@@ -1,10 +1,9 @@
-"""Click Bind: posecontrole na het binden.
+"""Click Bind: pose check after binding.
 
-Zonder iets in de scène te veranderen: bovenarmen 65 graden omhoog, dan per been de dij 40 graden naar voren
-met de knie 80 graden terug. De punten bewegen we zelf (lineair, zoals de Armature-modifier) met de nieuwe
-gewichten. Per rand meten we hoeveel langer hij wordt, gedeeld door de hoogte van het model (meting van Codex:
-eigen gewichten van een model 0,7 tot 1,8 procent, een mislukte binding 11 tot 17 procent). Boven REK een
-waarschuwing met de plek: het bot dat daar het meeste gewicht heeft.
+Tests a few poses without changing the scene: arms raised, elbows and wrists bent, thigh forward with the knee bent.
+The vertices are moved here with the new weights, like the Armature modifier does. For each edge we measure how much
+longer it gets, as a share of the model height. Above REK it gives a warning that names the bone with the most weight
+at that spot.
 """
 import math
 
@@ -13,23 +12,23 @@ from mathutils import Matrix, Vector
 
 from .botten import _kanten
 
-REK = 0.10          # waarschuwen vanaf deze verlenging van een rand, als deel van de modelhoogte
+REK = 0.10          # warn when an edge gets longer by this share of the model height
 HOEK_ARM, HOEK_DIJ, HOEK_KNIE = 65, 40, 80
 HOEK_ELLEBOOG, HOEK_POLS = 90, 50
 
 
 def _hoofdketen(b, hoogte, mw):
-    """Van een zijbot langs het kind met de meeste nakomelingen; het eerste lange bot is de bovenarm of dij."""
+    """From a side bone, follow the child with the most descendants; the first long bone is the upper arm or thigh."""
     keten = [b]
     while keten[-1].children:
         keten.append(max(keten[-1].children, key=lambda c: len(c.children_recursive)))
-    # lengte van gewricht tot gewricht (de staart van een bot wijst soms naar een kort hulpbot)
+    # length from joint to joint (the tail of a bone can point at a short helper bone)
     eind = [keten[i + 1].head_local if i + 1 < len(keten) else x.tail_local for i, x in enumerate(keten)]
     return [x for x, e in zip(keten, eind) if (mw @ e - mw @ x.head_local).length >= 0.06 * hoogte]
 
 
 def ledematen(arm, botten, hoogte):
-    """{'arm': [(kant, [boven, onder]), ...], 'been': [...]} uit de vorm van de rig, niet uit de namen."""
+    """{'arm': [(side, [upper, lower]), ...], 'been' (leg): [...]} from the shape of the rig, not from names."""
     from .delen import STUUR
     mw = arm.matrix_world
     kant, _, _ = _kanten(arm, [b.name for b in arm.data.bones])
@@ -47,14 +46,14 @@ def ledematen(arm, botten, hoogte):
         kop, eind = mw @ keten[0].head_local, mw @ keten[-1].tail_local
         lengte = sum((mw @ x.tail_local - mw @ x.head_local).length for x in keten)
         if any(k[x.name] and k[x.name] != k[b.name] for x in b.children_recursive):
-            continue  # draagt botten van de andere kant: romp, geen ledemaat
+            continue  # carries bones of the other side: torso, not a limb
         if eind.z < zlo + 0.25 * zr and eind.z < kop.z - 0.25 * zr:
-            uit["been"].append((int(k[b.name]), keten[:2], (lengte, 0)))  # loopt tot bij de grond
+            uit["been"].append((int(k[b.name]), keten[:2], (lengte, 0)))  # reaches down to the floor
         elif kop.z > zlo + 0.55 * zr:
-            # hoog aan de romp: een arm, ook als hij recht naar beneden hangt. Van haar en oorbellen onderscheiden
-            # door de hand: de arm draagt de meeste botten
+            # high on the torso: an arm, also when it hangs straight down. The arm carries the most bones, which tells it
+            # apart from hair and earrings
             uit["arm"].append((int(k[b.name]), keten[:2], (len(b.children_recursive), lengte)))
-    # per kant alleen de beste keten (geen staart, rok of haar)
+    # only the best chain per side (no tail, skirt or hair)
     for d in uit:
         per = {}
         for s, kt, maat in uit[d]:
@@ -84,7 +83,7 @@ def _draai(kop, staart, doel, graden):
 
 
 def _bot_matrices(arm, botten, eigen):
-    """Wereldmatrix per bot in botten, met de eigen draaiingen (bot -> 4x4 om zijn rustgewricht)."""
+    """World matrix per bone, with its own rotation (bone name -> 4x4 around its rest joint)."""
     M = {}
 
     def m(b):
@@ -97,7 +96,7 @@ def _bot_matrices(arm, botten, eigen):
 
 
 def _plek(arm, botten, w):
-    """Naam voor de plek: het zwaarste bot dat geen stuurbot is; een wapen- of handslot telt als zijn ouder."""
+    """Name for the spot: the heaviest bone that is not a control bone; a weapon or hand slot counts as its parent."""
     from .delen import STUUR
     for j in np.argsort(-w):
         if w[j] <= 0:
@@ -112,18 +111,18 @@ def _plek(arm, botten, w):
 
 
 def _hand(onderarm, botten):
-    """Het bot na de onderarm in de keten: het kind met de meeste nakomelingen (geen stuur- of slotbot)."""
+    """The bone after the forearm: the child with the most descendants, no control or socket bone."""
     from .hulp import HOUDER, STUUR
     kids = [c for c in onderarm.children if c.name in botten and not STUUR.search(c.name) and not HOUDER.search(c.name)]
     return max(kids, key=lambda c: len(c.children_recursive)) if kids else None
 
 
 def controle(objs, Ws, arm, botten, hoogte):
-    """objs en Ws (N x B) zoals ze geschreven worden. Geeft (waarschuwingen, grootste rek)."""
+    """objs and Ws (N x B) as they will be written. Returns (warnings, largest stretch)."""
     mw = arm.matrix_world
     led = ledematen(arm, botten, hoogte)
     voor = _voor(arm)
-    links_x = Vector((0, 0, 1)).cross(voor).x  # de linkerkant van het figuur ligt aan deze kant van X
+    links_x = Vector((0, 0, 1)).cross(voor).x  # the character's left lies on this side of X
     zij = lambda s: "left" if s * links_x > 0 else "right"  # noqa: E731
     proeven = []
     for s, kt in led["arm"]:
@@ -162,7 +161,7 @@ def controle(objs, Ws, arm, botten, hoogte):
     for tekst, eigen, kt in proeven:
         kolommen = [idx[x.name] for x in kt if x.name in idx]
         if not any(W[:, kolommen].sum() > 1e-6 for _P, _e, _l, W in rust) and kolommen:
-            # de draaiende keten (met alles eronder) heeft geen enkel gewicht: dan beweegt er niets
+            # the rotating chain and everything below it has no weight at all: nothing would move
             onder = {c.name for x in kt for c in x.children_recursive} | {x.name for x in kt}
             if not any(W[:, [idx[n] for n in onder if n in idx]].sum() > 1e-6 for _P, _e, _l, W in rust):
                 waarschuwingen.append(f"nothing moves when {tekst}: bones {kt[0].name} and below have no weight")

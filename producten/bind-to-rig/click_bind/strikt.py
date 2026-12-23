@@ -1,15 +1,14 @@
-"""Click Bind, proef "strikt" (standaard uit): lekken tussen ledematen tegengaan met de zicht-regel van
-Blender's heat weighting op het origineel, en onzekere punten invullen vanuit hun buren
-(idee uit Robust Skin Weights Transfer via Weight Inpainting, Abdrashitov e.a. 2023).
-Op ons eigen figuur in A-pose 58 tegen 62 lekkende punten, op VRoid slechter: daarom uit."""
+"""Click Bind: optional strict step, off by default. Finds vertices whose weight comes from bones they cannot see
+and fills them from their neighbours. Based on Robust Skin Weights Transfer via Weight Inpainting
+(Abdrashitov et al., 2023)."""
 import numpy as np
 
 INVUL_RONDES = 150
 
 
 def invullen(W, onzeker, randen, stukken, rondes=INVUL_RONDES):
-    """Onzekere punten krijgen het gemiddelde van hun buren; zekere punten liggen vast. Een stuk van het
-    model zonder enig zeker punt houdt zijn eigen gewichten (daar is niets beters om uit te putten)."""
+    """Uncertain vertices take the average of their neighbours, certain ones stay fixed. A piece without any
+    certain vertex keeps its own weights."""
     if not onzeker.any() or len(randen) == 0:
         return W
     lab = stukken(len(W), randen)
@@ -35,10 +34,9 @@ def invullen(W, onzeker, randen, stukken, rondes=INVUL_RONDES):
 
 
 def zicht(punten, Wo, botten_w, boom, eps, drempel=0.5):
-    """Heat-regel van Blender, op het origineel: een bot telt alleen als je het vanaf het punt kunt zien
-    (de lijn naar het dichtstbijzijnde punt op het bot gaat door geen ander oppervlak). True voor punten
-    waar botten die je niet kunt zien samen meer dan drempel van het gewicht hebben: daar is gewicht
-    overgelekt, bijvoorbeeld van een arm die in de huid aan het lijf vastgroeide."""
+    """Visibility rule as in heat weighting: a bone counts only if the straight line from the vertex to the nearest
+    point on the bone crosses no other surface. True where hidden bones hold more than drempel (threshold) of
+    the weight."""
     uit = np.zeros(len(punten), dtype=bool)
     tot = Wo.sum(axis=1)
     verstopt = np.zeros(len(punten), dtype=np.float32)

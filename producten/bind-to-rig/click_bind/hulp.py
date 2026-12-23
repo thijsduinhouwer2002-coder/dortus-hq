@@ -1,18 +1,16 @@
-"""Click Bind: hulpbotten. Besturingsbotten met Deform aan (IK-doelen, wapenslots, een wortel op de vloer) trekken
-bij heat weighting aan de huid. Codex (organisatie/codex/click-bind/hulpbotten.md) zag de grootste rek bij KayKit
-van 11-17% naar 2-4% gaan door ze alleen al over te slaan. Deze botten doen niet mee aan het binden; de koper ziet
-ze in het paneel en kan ze weer aanvinken."""
+"""Click Bind: helper bones. Control bones with Deform on (IK targets, weapon sockets, a root on the floor) pull on
+the skin during heat weighting, so they are left out. The panel lists them and lets you turn them back on."""
 import re
 
 import numpy as np
 
 STUUR = re.compile(r"(?i:(^|[^a-z])(ik|ctrl|control|pole|target|mch)([^a-z]|$))|[a-z]IK|(?i:pole.?target)")
 HOUDER = re.compile(r"(?i)(socket|slot|prop|weapon|attach|holder)")
-VLOER = 0.1     # een wortelbot met kinderen dat in de onderste 10% van de rig begint: wortel op de vloer
+VLOER = 0.1     # a parentless bone that starts in the lowest 10% of the rig counts as a root on the floor
 
 
 def standaard(arm):
-    """{botnaam: reden} voor vervormende botten die waarschijnlijk geen huid horen te dragen."""
+    """{bone name: reason} for deforming bones that probably should not carry skin."""
     mw = arm.matrix_world
     vervormend = [b for b in arm.data.bones if b.use_deform]
     if len(vervormend) < 3:
@@ -29,14 +27,13 @@ def standaard(arm):
         elif b.parent is None and b.children and kop[2] < zlo + VLOER * h and \
                 any(c.use_deform for c in b.children_recursive):
             uit[b.name] = "root on the floor"
-    if len(uit) >= len(vervormend) - 1:  # nooit (bijna) alles overslaan
+    if len(uit) >= len(vervormend) - 1:  # never skip (almost) everything
         return {}
     return uit
 
 
 def overslaan(arm):
-    """De botten die bij het binden niet meedoen: de lijst in het paneel als de koper die heeft gevuld, anders de
-    standaardregels."""
+    """Bones left out when binding: the list in the panel if it is filled, otherwise the default rules."""
     lijst = getattr(arm.data, "click_bind_hulp", None)
     if lijst is not None and len(lijst):
         return {i.name for i in lijst if i.skip and i.name in arm.data.bones and arm.data.bones[i.name].use_deform}

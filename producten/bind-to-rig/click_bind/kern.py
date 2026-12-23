@@ -1,19 +1,14 @@
-"""Click Bind, de rekenkern: gewichten die niet mislukken.
+"""Click Bind: the weighting itself.
 
-Blender's Automatic Weights (bone heat) faalt op modellen met dubbele punten, losse of overlappende
-schillen en open randen ("Bone Heat Weighting: failed to find solution for one or more bones").
-Werkwijze:
-  1. alle gekozen meshes samen door een voxel-remesh tot één gesloten huid (grootste stuk blijft);
-  2. Blender's eigen heat weighting op die schone huid (daar lukt het wel), daarna gladstrijken;
-  3. handen apart: een fijnere huid rond elk hand-bot, zodat vingers los blijven;
-  4. gewichten terug op elk origineel (dichtstbijzijnde punt op de huid, barycentrisch);
-     proef, standaard uit (strikt.py): punten met gewicht van botten die je vanaf het punt niet kunt zien
-     opnieuw invullen vanuit hun buren (idee uit Robust Skin Weights Transfer, Abdrashitov 2023);
-  5. links blijft links: een punt duidelijk links van het midden krijgt geen gewicht van rechtse botten;
-  6. losse delen (delen.py, v0.2): bij een figuur uit losse harde delen (armen los van de romp) krijgt elk deel
-     alleen gewicht van de botten die erin liggen, met een smalle overgang bij de gewrichten;
-  7. hooguit 4 botten per punt, normaliseren, posecontrole (posecontrole.py: arm omhoog, knie gebogen, waarschuwen
-     als een rand ver uitrekt), parent en Armature-modifier erop.
+Blender's Automatic Weights can fail on models with double vertices, loose or overlapping shells and open edges
+("Bone Heat Weighting: failed to find solution for one or more bones"). Steps:
+  1. all selected meshes go through one voxel remesh, which gives a single closed skin;
+  2. Blender's own heat weighting runs on that skin, then the weights are smoothed;
+  3. each hand gets its own finer skin, so fingers stay apart;
+  4. the weights go back to every original vertex (nearest point on the skin, barycentric);
+  5. left stays left: a vertex clearly left of the middle gets no weight from right-side bones;
+  6. separate parts keep to their own bones (delen.py), and weight only spreads along the surface (oppervlak.py);
+  7. at most 4 bones per vertex, normalize, pose check (posecontrole.py), parent and Armature modifier.
 """
 import time
 
@@ -25,24 +20,24 @@ from mathutils.bvhtree import BVHTree
 from mathutils.interpolate import poly_3d_calc
 
 from . import controle
-from .huid import _huid, _randen, _wereld_bmesh, stukken, voxelmaat  # noqa: F401  (stukken ook voor strikt)
+from .huid import _huid, _randen, _wereld_bmesh, stukken, voxelmaat  # noqa: F401
 from . import delen as _delen
 from . import hulp as _hulp
 from . import oppervlak as _oppervlak
 from . import posecontrole as _pose
 from . import strikt as _strikt
-from .botten import _hand_bol, _kanten, _vervormend, handen  # noqa: F401  (ook gebruikt door proef/meet.py)
+from .botten import _hand_bol, _kanten, _vervormend, handen  # noqa: F401
 
-HAND_FIJNHEID = 45      # fijne voxelmaat = handstraal / HAND_FIJNHEID
+HAND_FIJNHEID = 45      # fine voxel size = hand radius / HAND_FIJNHEID
 HAND_MAX_VLAKKEN = 60000
-GLAD_KEER = 3           # gladstrijken op de huid
+GLAD_KEER = 3           # smoothing passes on the skin
 GLAD_FACTOR = 0.5
 MAX_BOTTEN = 4
-VER = 2.0               # hand: fijne huid verder dan VER * voxel van het punt telt niet
+VER = 2.0               # hands: ignore the fine skin beyond VER * voxel size from the vertex
 
 
 def _alleen(actief, *ook):
-    """Alleen actief en ook geselecteerd, actief is het actieve object."""
+    """Select only these objects and make actief the active one."""
     for o in bpy.context.view_layer.objects:
         if o is not None:
             o.select_set(False)
@@ -59,9 +54,9 @@ def _weg(obj):
         bpy.data.meshes.remove(me)
 
 
-# ---------------------------------------------------------------- gewichten als matrix
+# ---------------------------------------------------------------- weights as a matrix
 def _heat(huid, arm, botten):
-    """Blender's heat weighting op de huid; geeft (N x B) gewichten in de volgorde van botten."""
+    """Blender's heat weighting on the skin. Returns (N x B) weights in the order of botten (bones)."""
     _alleen(arm, huid)
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     idx = {i: botten.index(g.name) for i, g in enumerate(huid.vertex_groups) if g.name in botten}
@@ -75,7 +70,7 @@ def _heat(huid, arm, botten):
 
 
 def glad(W, randen, keer=GLAD_KEER, factor=GLAD_FACTOR, vast=None):
-    """Laplace-gladstrijken over de randen. Punten zonder gewicht (sommen 0) doen niet mee als bron."""
+    """Laplacian smoothing over the edges. Vertices without weight are not used as a source."""
     if keer <= 0 or len(randen) == 0:
         return W
     kol = np.flatnonzero(W.max(axis=0) > 0)
@@ -112,7 +107,7 @@ def _boom(huid, W):
 
 
 def _overzetten(boom, punten, normaal=None):
-    """Voor elk punt (wereld): gewichten van het dichtstbijzijnde punt op de huid en de afstand."""
+    """For each world point: the weights at the nearest point on the skin, and the distance."""
     tree, co, tris, W = boom
     uit = np.zeros((len(punten), W.shape[1]), dtype=np.float32)
     afst = np.full(len(punten), np.inf, dtype=np.float32)
@@ -127,12 +122,12 @@ def _overzetten(boom, punten, normaal=None):
     return uit, afst
 
 
-# ---------------------------------------------------------------- invullen en opschonen
+# ---------------------------------------------------------------- limit, normalize, write
 def beperk(W, n=MAX_BOTTEN):
     W = W.copy()
     if W.shape[1] > n:
         drempel = -np.partition(-W, n - 1, axis=1)[:, n - 1:n]
-        # bij gelijke waarden kunnen er meer dan n overblijven: dan de kleinste extra weg
+        # equal values can leave more than n: remove the smallest extra ones
         W[W < drempel] = 0
         while True:
             teveel = (W > 0).sum(axis=1) > n
@@ -164,13 +159,13 @@ def _schrijf(obj, botten, W):
     rij, kol = np.nonzero(W)
     for i, j in zip(rij.tolist(), kol.tolist()):
         groepen[j].add([i], float(W[i, j]), "REPLACE")
-    # lege groepen (bot zonder gewicht) blijven staan: zo kun je later zelf schilderen
+    # groups without weight stay, so you can paint them later
 
 
-# ---------------------------------------------------------------- hoofdfunctie
+# ---------------------------------------------------------------- main function
 def bind(objs, arm, **opties):
-    """Bindt de meshes objs aan arm. Geeft een rapport (dict) terug. Eerst de controle vooraf (controle.py);
-    gaat het daarna toch mis, dan verdwijnt alleen wat deze aanroep zelf maakte (op identiteit, niet op naam)."""
+    """Bind the meshes objs to arm and return a report (dict). Checks first (controle.py). If something fails later,
+    only the objects and meshes made by this call are removed."""
     if not isinstance(objs, (list, tuple)):
         objs = [objs]
     p = controle.problemen(objs, arm)
@@ -184,7 +179,7 @@ def bind(objs, arm, **opties):
     if skip and len(skip) >= len(_vervormend(arm)):
         skip = set()
     try:
-        # hulpbotten tijdens het rekenen even zonder Deform, zodat heat weighting ze niet ziet; daarna terug
+        # turn Deform off on helper bones while weighting, so heat weighting skips them; it is restored below
         for n in skip:
             arm.data.bones[n].use_deform = False
         r = _bind(objs, arm, **opties)
@@ -197,7 +192,7 @@ def bind(objs, arm, **opties):
     finally:
         for n in skip:
             arm.data.bones[n].use_deform = True
-    # oude gewichten van overgeslagen botten weg, anders trekken ze nog aan de mesh
+    # remove old weights of skipped bones, otherwise they still pull on the mesh
     for o in objs:
         for n in skip:
             g = o.vertex_groups.get(n)
@@ -207,7 +202,7 @@ def bind(objs, arm, **opties):
     return r
 
 
-MIN_DELEN = 3          # AUTO: losse delen beschermen als de armen los van de romp zijn en minstens zoveel delen eigen botten hebben
+MIN_DELEN = 3          # Auto protects separate parts if the arms are separate and at least this many parts have bones
 
 
 def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=True, strikt=False, delen="AUTO",
@@ -219,7 +214,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
     botten = _vervormend(arm)
     r = {"botten_vervormend": len(botten)}
 
-    # 1-2. grove huid, heat, gladstrijken
+    # 1-2. coarse skin, heat weighting, smoothing
     mwa = arm.matrix_world
     botten_w = [(mwa @ arm.data.bones[n].head_local, mwa @ arm.data.bones[n].tail_local) for n in botten]
     botpunten = [np.array(p[:]) for k, s in botten_w for p in (k, s, (k + s) / 2)]
@@ -243,7 +238,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
     grof = _boom(huid, W)
     _weg(huid)
 
-    # 3. handen: fijne huid per hand
+    # 3. a finer skin per hand
     fijn = []
     r["handen"] = []
     r["handen_herkend"] = len(handen(arm))
@@ -256,14 +251,14 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
             richting = (kop - mw @ (hand.parent.head_local if hand.parent else hand.head_local - hand.vector))
             richting = richting.normalized() if richting.length > 1e-9 else Vector((0, 0, 1))
             bmh = _wereld_bmesh(objs, (c, rad * 1.6), (kop - richting * rad * 0.35, richting))
-            if len(bmh.faces) < 20:  # hand herkend, maar te weinig model eromheen: grove huid, wel melden
+            if len(bmh.faces) < 20:  # too little mesh around this hand: use the coarse skin and report it
                 bmh.free()
                 r["handen"].append({"bot": hand.name, "status": "coarse", "reden": "too little geometry",
                                     "terugval": True, "tijd_s": round(time.perf_counter() - t1, 2)})
                 continue
             vh = max(min(v * 0.6, rad / HAND_FIJNHEID), voxelmaat(bmh, 1e9, HAND_MAX_VLAKKEN))
             beste = None
-            for f in (1.0, 1.3, 0.75):  # heat faalt soms op één voxelmaat; een andere maat lukt dan vaak wel
+            for f in (1.0, 1.3, 0.75):  # heat weighting can fail at one voxel size and work at another
                 h, _ = _huid(bmh.copy(), vh * f, "cb_hand", botpunten)
                 Wh = _heat(h, arm, botten)
                 leeg = int((Wh.sum(axis=1) <= 1e-6).sum())
@@ -285,12 +280,12 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
                                 "tijd_s": round(time.perf_counter() - t1, 2)})
             _weg(h)
 
-    # 4-6. per origineel
+    # 4-5. back to each original mesh
     kant, mid, marge = _kanten(arm, botten)
     arm_inv = arm.matrix_world.inverted()
     tot_onzeker = 0
     gebruikt = np.zeros(len(botten), dtype=bool)
-    klaar = []  # eerst alles rekenen, pas daarna schrijven: gaat er iets mis, dan is geen model half gebonden
+    klaar = []  # compute everything first, then write, so no mesh ends up half bound
     for obj in objs:
         me = obj.data
         mw = obj.matrix_world
@@ -303,7 +298,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
             if not len(binnen):
                 continue
             Wf, af = _overzetten(boom, [punten[i] for i in binnen])
-            t = np.clip((rad * 1.3 - d[binnen]) / (rad * 0.3), 0, 1)  # 1 binnen de hand, 0 aan de rand
+            t = np.clip((rad * 1.3 - d[binnen]) / (rad * 0.3), 0, 1)  # 1 inside the hand, 0 at the edge
             ok = (Wf.sum(axis=1) > 1e-6) & (af < VER * max(vh, v))
             t = np.where(ok, t, 0)[:, None]
             Wo[binnen] = t * Wf + (1 - t) * Wo[binnen]
@@ -318,14 +313,14 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
                 kantp = np.where(x > marge, 1, np.where(x < -marge, -1, 0))
                 verkeerd = (kantp[:, None] * kant[None, :]) < 0
                 Wn = np.where(verkeerd, 0, Wo)
-                # alleen als er iets overblijft
+                # only where some weight is left
                 houd = Wn.sum(axis=1) > 1e-6
                 Wo[houd] = Wn[houd]
         klaar.append((obj, Wo))
 
-    # 6b. losse delen: alleen de eigen botten (delen.py)
+    # 6. separate parts: only their own bones
     r["delen"] = "off"
-    hoogte = float(np.ptp(np.array([(o.matrix_world @ Vector(c)).z for o in objs for c in o.bound_box])))  # zoals Codex
+    hoogte = float(np.ptp(np.array([(o.matrix_world @ Vector(c)).z for o in objs for c in o.bound_box])))
     if delen != "OFF":
         try:
             Ws, rd = _delen.bescherm([o for o, _ in klaar], arm, botten, [W for _, W in klaar], hoogte,
@@ -334,23 +329,23 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
             if delen == "ON" or (rd["modulair"] and rd["delen_met_botten"] >= MIN_DELEN):
                 klaar = [(o, W) for (o, _), W in zip(klaar, Ws)]
                 r["delen"] = "on"
-        except Exception as e:  # nooit een binding breken die zonder deze stap wel lukt: dan de gewone huid
+        except Exception as e:  # if this step fails, keep the weights from the shared skin
             r["delen_fout"] = f"{type(e).__name__}: {e}"
-    # 6b2. gewicht alleen langs het oppervlak van het eigen ledemaat (oppervlak.py, v0.2.3): hand tegen heup
+    # weight only along the surface of its own limb, for example a hand resting on the hip
     if langs:
         try:
             Ws, r["oppervlak_punten"] = _oppervlak.langs_oppervlak([o for o, _ in klaar], arm, botten,
                                                                   [W for _, W in klaar], hoogte)
             klaar = [(o, W) for (o, _), W in zip(klaar, Ws)]
-        except Exception as e:  # noqa: BLE001  nooit een binding breken die zonder deze stap wel lukt
+        except Exception as e:  # noqa: BLE001  if this step fails, keep the weights as they are
             r["oppervlak_fout"] = f"{type(e).__name__}: {e}"
     klaar = [(o, beperk(W)) for o, W in klaar]
 
-    # 6c. posecontrole: arm omhoog, knie gebogen, op de nieuwe gewichten (posecontrole.py), niets in de scène
+    # 7. pose check on the new weights: arm raised, knee bent. Nothing in the scene moves
     try:
         r["pose_waarschuwingen"], r["pose_rek"] = _pose.controle([o for o, _ in klaar], [W for _, W in klaar],
                                                                  arm, botten, hoogte)
-    except Exception as e:  # noqa: BLE001  een controle mag het binden nooit tegenhouden
+    except Exception as e:  # noqa: BLE001  a check never stops the bind
         r["pose_waarschuwingen"], r["pose_rek"] = [], None
         r["pose_fout"] = str(e)
     for _o, Wo in klaar:
@@ -359,7 +354,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
         _schrijf(obj, botten, Wo)
         mwc = obj.matrix_world.copy()
         obj.parent = arm
-        obj.parent_type, obj.parent_bone = "OBJECT", ""  # een mesh die aan een bot hing, beweegt anders dubbel
+        obj.parent_type, obj.parent_bone = "OBJECT", ""  # a mesh parented to a bone would move twice
         obj.matrix_parent_inverse = arm.matrix_world.inverted()
         obj.matrix_world = mwc
         mod = next((m for m in obj.modifiers if m.type == "ARMATURE"), None) or obj.modifiers.new("Armature", "ARMATURE")
@@ -370,7 +365,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
     r["punten"] = sum(len(o.data.vertices) for o in objs)
     r["botten_met_gewicht"] = int(gebruikt.sum())
     r["botten_zonder_gewicht"] = [botten[j] for j in np.flatnonzero(~gebruikt)]
-    # eindbotjes (puntje van een keten, geen kinderen, naam op _end) horen geen gewicht te krijgen
+    # tip bones (end of a chain, no children, name ends in 'end') are not expected to get weight
     eind = {n for n in botten if not arm.data.bones[n].children and n.lower().endswith("end")}
     r["botten_zonder_gewicht_echt"] = [n for n in r["botten_zonder_gewicht"] if n not in eind]
     r["botten_eind"] = len(eind)

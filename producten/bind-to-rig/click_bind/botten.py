@@ -1,4 +1,4 @@
-"""Click Bind: botten zoeken (vervormend, handen, links en rechts)."""
+"""Click Bind: find bones (deforming, hands, left and right)."""
 import numpy as np
 from mathutils import Vector
 
@@ -8,17 +8,17 @@ def _vervormend(arm):
 
 
 def handen(arm):
-    """Hand-botten: vervormende botten met minstens 3 kinderen die zelf een keten zijn (vingers)."""
+    """Hand bones: deforming bones with at least 3 children that are chains themselves (fingers)."""
     uit = []
     kant, _, _ = _kanten(arm, [b.name for b in arm.data.bones])
     zij = {b.name for b, k in zip(arm.data.bones, kant) if k}
     for b in arm.data.bones:
-        if b.name not in zij:  # het hoofd heeft ook ketens (haar, ogen), maar zit in het midden
+        if b.name not in zij:  # the head can have chains too (hair, eyes), but sits in the middle
             continue
         ketens = [c for c in b.children if c.children]
         if len(ketens) >= 3 and not any(h in uit for h in b.parent_recursive):
-            # niet de heup (benen, staart) of de borst (armen, nek): vingers zijn kort t.o.v. de rig
-            # in wereldruimte: een rig met lokale Y omhoog en 90 graden op het object (Mixamo) telt hetzelfde
+            # skip hips (legs, tail) and chest (arms, neck): fingers are short compared to the rig.
+            # measured in world space, so a rotated armature object gives the same result
             mw = arm.matrix_world
             lengte = max((mw @ c.head_local - mw @ b.head_local).length for c in b.children_recursive)
             zs = [(mw @ p).z for x in arm.data.bones for p in (x.head_local, x.tail_local)]
@@ -36,7 +36,7 @@ def _hand_bol(arm, hand):
 
 
 def _kanten(arm, botten):
-    """Per bot: +1 links (x > midden), -1 rechts, 0 midden, in armature-ruimte. En de marge."""
+    """Per bone: +1 left (x > middle), -1 right, 0 middle, in armature space. Also the middle and the margin."""
     bs = arm.data.bones
     xs = [x for b in bs for x in (b.head_local.x, b.tail_local.x)]
     zs = [z for b in bs for z in (b.head_local.z, b.tail_local.z)]

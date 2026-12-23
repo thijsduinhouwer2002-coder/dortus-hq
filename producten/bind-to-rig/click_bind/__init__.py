@@ -19,9 +19,9 @@ def _armature(context):
 
 
 def melding(r, n_meshes, fijn_aan=True):
-    """Regels voor de melding en het paneel, en of het een waarschuwing is."""
+    """Lines for the report and the panel, and whether it is a warning."""
     zonder = r["botten_zonder_gewicht_echt"]
-    eind_met = r["botten_eind"] - (len(r["botten_zonder_gewicht"]) - len(zonder))  # eindbotjes die toch gewicht kregen
+    eind_met = r["botten_eind"] - (len(r["botten_zonder_gewicht"]) - len(zonder))  # tip bones that did get weight
     regels = [f"Bound {n_meshes} mesh(es) in {r['tijd_totaal_s']} s",
               f"{r['lege_punten']} of {r['punten']} vertices without weight",
               f"{r['botten_met_gewicht'] - eind_met} of {r['botten_vervormend'] - r['botten_eind']} bones used"
@@ -84,7 +84,7 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
         try:
             r = kern.bind(meshes, arm, glad_keer=self.smooth, handen_fijn=self.fine_hands, los_houden=self.keep_apart,
                           delen=self.protect_parts)
-        except Exception as e:  # noqa: BLE001  laat de gebruiker zien wat er misging, niets half achterlaten
+        except Exception as e:  # noqa: BLE001  show the user what went wrong
             self.report({"ERROR"}, f"Click Bind failed: {e}")
             return {"CANCELLED"}
         regels, waarschuwing = melding(r, len(meshes), self.fine_hands)
@@ -94,7 +94,7 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
         return {"FINISHED"}
 
 
-LIJST_OPEN = 5  # tot zoveel hulpbotten staat de lijst open
+LIJST_OPEN = 5  # the list starts open up to this many helper bones
 
 
 class CLICKBIND_PG_hulp(bpy.types.PropertyGroup):
@@ -119,7 +119,7 @@ class CLICKBIND_OT_hulp(bpy.types.Operator):
         for naam, reden in hulp.standaard(arm).items():
             i = lijst.add()
             i.name, i.reden, i.skip = naam, reden, True
-        arm.data.click_bind_hulp_open = len(lijst) <= LIJST_OPEN  # lange lijst dicht, met het aantal in de kop
+        arm.data.click_bind_hulp_open = len(lijst) <= LIJST_OPEN  # a long list starts closed
         if not len(lijst):
             self.report({"INFO"}, "Click Bind: no helper bones found, all deform bones are used")
         return {"FINISHED"}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T060825",
+   "namespace": "dortus",
+   "value": "Artikel: elke stap naast de proefuitslag leggen haalt onjuiste zinnen eruit; tekst eerst tellen",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798006105905,
+   "updatedAt": 1798006105905
+  }
+ ]
+}

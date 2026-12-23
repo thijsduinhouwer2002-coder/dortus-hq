@@ -1,11 +1,9 @@
-"""Click Bind v0.2.3: gewicht alleen langs het oppervlak van het eigen ledemaat.
+"""Click Bind: weight only along the surface of its own limb.
 
-Bij een figuur waarvan de hand tegen de heup ligt (Meshy Survivor), smelt de grove huid hand en heup samen en
-krijgt een stuk heup gewicht van de hand. In de mesh zelf ligt dat stuk heup dichtbij de hand (in rechte lijn)
-maar ver weg langs het oppervlak (via arm, schouder en romp). Per bot: de stukken van de mesh waar het bot gewicht
-geeft, en het stuk dat het dichtst bij het bot ligt houdt het. Een ander stuk op dezelfde aaneengesloten mesh dat in
-rechte lijn dichtbij ligt maar langs het oppervlak veel verder, verliest dat gewicht. Losse stukken (haarlokken,
-knopen, losse delen) raakt deze stap niet: daar is geen weg langs het oppervlak.
+Where a hand rests on the hip, the coarse skin merges the two and part of the hip gets weight from the hand. On the
+mesh itself that part is close to the hand in a straight line, but far away along the surface. For each bone, the
+area nearest to the bone keeps its weight. Another area on the same connected mesh loses it if the way along the
+surface is much longer than the straight line. Loose pieces (hair, buttons) are left alone.
 """
 import heapq
 
@@ -15,13 +13,13 @@ from mathutils.kdtree import KDTree
 
 from .huid import stukken
 
-DREMPEL = 0.02      # een punt hoort bij het gebied van een bot vanaf dit gewicht
-VERHOUDING = 3.0    # langs het oppervlak meer dan zo vaak verder dan in rechte lijn: een lek
-MIN_WEG = 0.12      # en minstens dit deel van de modelhoogte langs het oppervlak
+DREMPEL = 0.02      # a vertex belongs to the area of a bone from this weight
+VERHOUDING = 3.0    # a leak if the way along the surface is more than this many times the straight line
+MIN_WEG = 0.12      # and at least this part of the model height
 
 
 def _graaf(obj, hoogte):
-    """Wereldpunten, randen (ook tussen punten op dezelfde plek) en randlengtes."""
+    """World points, edges (also between vertices at the same position) and edge lengths."""
     me = obj.data
     n = len(me.vertices)
     co = np.zeros(n * 3)
@@ -53,7 +51,7 @@ def _buren(n, e, lengte):
 
 
 def _weg(buren, bron, grens):
-    """Kortste weg langs de randen vanaf de punten in bron, tot grens."""
+    """Shortest path along the edges from the vertices in bron (source), up to grens (limit)."""
     dist = {int(i): 0.0 for i in bron}
     rij = [(0.0, int(i)) for i in bron]
     heapq.heapify(rij)
@@ -75,7 +73,7 @@ def _segafstand(P, a, b):
 
 
 def _vullen(W, leeg, e, keer=60):
-    """Punten zonder gewicht nemen het gemiddelde van hun buren over, stap voor stap."""
+    """Vertices without weight take the average of their neighbours, step by step."""
     for _ in range(keer):
         if not leeg.any():
             break
@@ -93,7 +91,7 @@ def _vullen(W, leeg, e, keer=60):
 
 
 def langs_oppervlak(objs, arm, botten, Ws, hoogte):
-    """Geeft (nieuwe Ws, aantal punten waar een bot gewicht verloor)."""
+    """Returns (new weights, number of vertices where a bone lost weight)."""
     mw = arm.matrix_world
     seg = [(np.array((mw @ arm.data.bones[b].head_local)[:]), np.array((mw @ arm.data.bones[b].tail_local)[:]))
            for b in botten]

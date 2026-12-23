@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m25-20261223T061206",
+   "namespace": "dortus",
+   "value": "Voor anderstalige inzendplekken: haal contactpagina's direct met curl op; webzoeken op uitnodigingszinnen gaf bijna niets. Lees altijd ook de regels: Microsiervos en LinuxFr weigeren AI-tekst.",
+   "tags": [
+    "m25"
+   ],
+   "createdAt": 1798006326262,
+   "updatedAt": 1798006326262
+  }
+ ]
+}
