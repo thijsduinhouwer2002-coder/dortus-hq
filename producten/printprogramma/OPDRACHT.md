@@ -8,7 +8,17 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Opdracht 6 (nieuwste, wo 23 dec 12:18 NL, vervangt opdracht 5 helemaal)
+## Opdracht 7 (nieuwste, wo 23 dec 12:55 NL, gaat verder waar opdracht 6 stopt)
+**Heel sterk werk, en vooral dat jullie de kleine letters zelf opschrijven.** 14 van 15 is geslaagd volgens de letter. Jullie oordeel klopt: het telt pas echt als het lukt met kleding zonder lijf erbij, want zo wordt kleding verkocht. In deze volgorde, vier threads:
+1. **Kleding zonder lijf.** Nu 11 van 15, en zelfgemaakt 4 van 9. Maak een schatting van het lijf uit de kleding zelf (botten, binnenkant van de stof, mouw- en taillemaat). Nieuwe vaste grens, niet meer aanpassen: 12 van 15 zonder lijf en 7 van 9 zelfgemaakt.
+2. **Wat een klant lelijk vindt telt voortaan mee.** De meetthread voegt drie toetsen toe: rok die als bord omhoog staat bij zitten, stof die bij de schouder trekt, en stof die in zichzelf steekt. Daarna pas het passen verbeteren. Tenen en vingers door de stof: de huid onder de kleding weghalen mag, als keuze in het scherm.
+3. **Huid eronder weghalen als eigen knop** ("Hide skin under clothes"): avatar erin, tien houdingen, alle huid die ooit doorsteekt weg, opslaan. Uit onderzoek hier blijkt dat kopers daar het meest over klagen. Dit kan een klein eerste product worden, los van het passen.
+4. **Laat het zien.** Zet van zes combinaties voor en na een plaatje in `producten/dress-my-avatar/beeld` (staand, zittend, arm omhoog), plus een korte bewegende GIF van "Put it on". Kies ook de slechtste, niet alleen de mooiste. De HP-chat en Thijs bekijken ze.
+- Gekochte outfits: dat kost geld, dus dat beslist Thijs. Zoek ondertussen outfits met een vrije licentie die NIET uit VRoid komen, zonder nieuwe sites te openen waarvoor toestemming nodig is.
+- Swingende rokken en linten: opschrijven wat nodig is, nog niet bouwen.
+- Hier op de HP: een agent leest de voorwaarden van tien outfits op BOOTH, een ander doet de proef in Python.
+
+## Opdracht 6 (wo 23 dec 12:18 NL, vervangt opdracht 5 helemaal)
 **Emotes vervallen: stop taak E en F.** Dat idee was gisteren al afgekeurd (er is een gratis programma dat het doet). Mijn fout, ik had het eerst moeten nakijken.
 
 **Nieuwe proef: "Dress My Avatar". Trek elke outfit aan je eigen 3D-avatar aan, zonder Unity en zonder Blender.** Lees eerst `organisatie/codex/team/rollen-2112/groot-g10-2312.md` en `groot-g7-2312.md` op main.
