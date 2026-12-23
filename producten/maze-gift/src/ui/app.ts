@@ -79,11 +79,8 @@ export async function startApp(host: HTMLElement): Promise<void> {
   message.before(
     textField("Name on the box", "name", info.maxName, "Emma"),
     textField("Message on top (optional)", "message", info.maxMessage, "Happy birthday"),
-    levelPicker(),
-    wrapPicker(),
-    sizeSettings(),
   );
-  form.append(howTo());
+  message.after(levelPicker(), wrapPicker(), sizeSettings(), howTo());
 
   const viewer = createViewer(stage);
   const openButton = element("button", { type: "button", className: "open" }, "Open the box");
