@@ -13,7 +13,11 @@ const SIZES: Choice<SizeId>[] = [
   { id: "medium", name: "Medium" },
   { id: "large", name: "Large" },
 ];
-const FITS: Choice<FitId>[] = (["tight", "normal", "loose"] as const).map((id) => ({ id, name: `${GAP[id]} mm` }));
+const FITS: Choice<FitId>[] = [
+  { id: "tight", name: "Tight" },
+  { id: "normal", name: "Normal" },
+  { id: "loose", name: "Loose" },
+];
 const HANDS: Choice<HandId>[] = [
   { id: "kind", name: "Kid" },
   { id: "volwassen", name: "Adult" },
@@ -103,10 +107,10 @@ export function startApp(host: HTMLElement): void {
 
   const testButton = element("button", { type: "button", className: "second" }, "Print this first");
   const testMessage = element("p", { className: "message", role: "alert" });
-  const measures = FITS.map(({ id, name }) => {
+  const measures = FITS.map(({ id }) => {
     const input = element("input", { type: "number", min: "0", max: "40", step: "0.5", inputMode: "decimal", id: `up-${id}` });
     input.addEventListener("input", readTest);
-    return { gap: GAP[id], input, label: element("label", { htmlFor: input.id }, `Tube ${name.replace(" mm", "")}`, input) };
+    return { gap: GAP[id], input, label: element("label", { htmlFor: input.id }, `Tube ${GAP[id]}`, input) };
   });
   const testResult = element("p", { className: "note", role: "status" });
 
@@ -142,7 +146,7 @@ export function startApp(host: HTMLElement): void {
       }, (shape) => icon(shape.icon)),
       element(
         "details", {},
-        element("summary", {}, "Size"),
+        element("summary", {}, "Size: kid or adult"),
         handPick,
         pick("Length", "row", SIZES, options.size, (id) => {
           options.size = id;
@@ -165,7 +169,7 @@ export function startApp(host: HTMLElement): void {
           element("div", { className: "measures" }, ...measures.map(({ label }) => label)),
           testResult,
           fitPick,
-          element("p", { className: "note" }, "More room makes it looser."),
+          element("p", { className: "note" }, "Pieces stuck together? Pick Loose. Too wobbly? Pick Tight."),
         ),
       ),
       element("div", { className: "get" }, downloadButton, message),
@@ -262,7 +266,9 @@ export function startApp(host: HTMLElement): void {
     length.textContent = `${cm(view.closedLength)} closed, ${cm(view.openLength)} open`;
     nameNote.classList.toggle("wrong", view.nameless);
     nameNote.textContent = view.nameless
-      ? `This name is too long for the ${gripName()} handle, so it is left off. Try a shorter name or another handle.`
+      ? options.hand === "kind"
+        ? "Too long for the kids handle, so the name is left off. Try the adult size, or a shorter name."
+        : "Too long for this handle, so the name is left off. Try another handle, or a shorter name."
       : view.skipped.length ? `${view.skipped.join(" ")} can't go on the handle. Use letters, numbers and simple signs.`
         : [...options.text].length >= MAX_LETTERS ? `${MAX_LETTERS} letters is the longest name that fits.` : "";
     show(view);
@@ -279,10 +285,6 @@ export function startApp(host: HTMLElement): void {
     // De eerste keer kort dicht laten zien, dan is duidelijk dat hij uitschiet.
     if (first) setTimeout(() => { if (document.activeElement !== nameInput && !viewer?.isOpen) open(); }, 500);
     else open();
-  }
-
-  function gripName(): string {
-    return grips.find(({ id }) => id === options.grip)!.name;
   }
 
   /** Alleen grepen aanbieden die voor deze vorm en hand door de keuring kwamen. */
@@ -391,7 +393,7 @@ export function startApp(host: HTMLElement): void {
     }
     showGap();
     testResult.textContent = !result ? ""
-      : "gap" in result ? `Your sword now has ${result.gap} mm of room between the pieces.${result.sure ? "" : " Measure another tube to be more sure."}`
+      : "gap" in result ? `Got it. Your next file uses the size for your printer (${result.gap}).${result.sure ? "" : " Measure another tube to be more sure."}`
         : result.problem === "nothing-moved" ? "Nothing came loose? Then your printer lays down too much plastic. Lower the flow and print the tubes again."
           : "These numbers are too far off. Measure again, or lower the flow and print the tubes again.";
   }

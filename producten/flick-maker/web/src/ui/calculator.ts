@@ -12,7 +12,7 @@ export type Result<T> = T | { failure: Failure };
  * kosten een paar seconden. Die beginnen vanzelf zodra het voorbeeld er is, en stoppen bij een andere keuze.
  */
 export class Calculator {
-  private viewer = new CalcWorker();
+  private viewer: Worker;
   private busy = false;
   private waiting?: Options;
   private current = 0;
@@ -20,25 +20,32 @@ export class Calculator {
   private files?: Promise<Result<{ made: Made }>>;
 
   constructor(private readonly onView: (result: Result<{ view: View }>) => void) {
-    this.viewer.onmessage = ({ data }: MessageEvent<Answer>) => {
+    this.viewer = this.listen(new CalcWorker());
+  }
+
+  private listen(worker: Worker): Worker {
+    worker.onmessage = ({ data }: MessageEvent<Answer>) => {
       this.busy = false;
-      if (this.waiting) this.view(this.waiting);
+      if (this.waiting) this.start(this.waiting);
       else if (data.id === this.current && !("made" in data)) this.onView(data);
     };
-    this.viewer.onerror = () => {
-      this.viewer.terminate();
+    worker.onerror = () => {
+      worker.terminate();
+      this.viewer = this.listen(new CalcWorker());
       this.busy = false;
       this.onView({ failure: "blade" });
     };
+    return worker;
   }
 
   view(options: Options): void {
     this.stopFiles();
+    if (this.busy) this.waiting = { ...options };
+    else this.start(options);
+  }
+
+  private start(options: Options): void {
     this.waiting = undefined;
-    if (this.busy) {
-      this.waiting = { ...options };
-      return;
-    }
     this.busy = true;
     this.viewer.postMessage({ id: ++this.current, options, want: "view" } satisfies Job);
   }

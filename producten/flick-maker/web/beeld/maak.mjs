@@ -92,11 +92,11 @@ if (process.argv[2] !== "knoppen") {
       const now = [...queue.values()];
       queue = new Map();
       for (const work of now) work(time);
-      // Tekenen vraagt soms zelf weer om een beeldje.
-      real(() => { const rest = [...queue.values()]; if (!window.playing) { queue = new Map(); for (const work of rest) work(time); } real(done); });
+      real(() => real(done));
     });
   });
   await page.goto(address);
+  await page.evaluate(() => window.step(40)); // hierna start het 3D-beeld
   await page.locator(".stage.ready").waitFor({ timeout: 30_000 });
   await page.waitForTimeout(1500);
   const frames = [];
