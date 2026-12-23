@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-23 01:02 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-23 08:03 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-23)
 
@@ -68,6 +68,11 @@ Gemeten 2026-12-23 01:02 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | vtresources | VTResources, VTuber-lijst, link gratis versie (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | printer-tools | printer.tools, link gratis versie (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | yt-kanaal | YouTube-kanaallink, rechtstreeks naar Gumroad Pro (22 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| ja-gids-bone-heat | Hulppagina Bone Heat Weighting, Japans, naar Click Bind op BOOTH (23 dec) | onbekend | 0 | 0.00 | onbekend | 0 |
+| dortus-kerst-gids | Kortingsregel op 19 Engelse paginas van dortus.com, naar Gumroad (23 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-kerst-taal | Kortingsregel op vertaalde paginas van dortus.com, naar Gumroad (23 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-gratis-hulp | Hulppagina voor de gratis Click Joints, naar Pro op Gumroad (23 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gids-bone-heat | Hulppagina Bone Heat Weighting, Engels, naar Click Bind op Gumroad (23 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | yt-knie-2312 | YouTube Short Knie, link naar dortus.com/yt (23 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-schaal-2412 | YouTube Short Schaal, link naar dortus.com/yt (24 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-arm-2612 | YouTube Short Arm, link naar dortus.com/yt (26 dec) | 0 | 0 | 0.00 | 0 | 0 |
@@ -78,7 +83,7 @@ Gemeten 2026-12-23 01:02 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | o2212-b2 | BOOTH-antwoord aan maker B2, link naar de docs (22 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | free-addon-feedback | direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | blender | andere bron (niet door ons gezet of ouder) | 10 | 0 | 0.00 | 0 | 0 |
-| chatgpt.com | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
+| chatgpt.com | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 1 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | itch-split-top | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | mail-magnetenspecialist | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
@@ -105,7 +110,7 @@ Gemeten 2026-12-23 01:02 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
 | gratis-extensions | Gratis versie op Blender Extensions | ja | 8 | 0 |
 | naar-extensions | Naar Blender Extensions | ja | 0 | 0 |
-| gratis-zip | Gratis zip downloaden | ja | 5 | 0 |
+| gratis-zip | Gratis zip downloaden | ja | 6 | 1 |
 | twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
 | twijfel-demo | Twijfelblok: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | results-demo | Real results: naar de Pro demo (11 dec) | nee | 0 | 0 |
@@ -132,7 +137,7 @@ Gemeten 2026-12-23 01:02 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | naar-click-joints | ander event | ? | 6 | 0 |
 | naar-docs | ander event | ? | 1 | 0 |
 | naar-gratis | ander event | ? | 5 | 0 |
-| naar-ja | ander event | ? | 1 | 0 |
+| naar-ja | ander event | ? | 2 | 1 |
 | naar-tools-split | ander event | ? | 6 | 0 |
 | pro-kaart-getoond | ander event | ? | 1 | 0 |
 | split-3mf | ander event | ? | 1 | 0 |
@@ -250,5 +255,8 @@ Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen va
 | 2026-12-22 | youtube-cuts-lang-comment | bezoek dortus.com | 1 |
 | 2026-12-22 | yt-community-2212 | bezoek dortus.com | 1 |
 | 2026-12-22 | yt-neck-d | bezoek dortus.com | 2 |
+| 2026-12-23 | chatgpt.com | bezoek dortus.com | 1 |
+| 2026-12-23 | knop:gratis-zip | kliks | 1 |
+| 2026-12-23 | knop:naar-ja | kliks | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
