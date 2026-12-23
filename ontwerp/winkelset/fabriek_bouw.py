@@ -130,6 +130,11 @@ def vroid():
     V.kleuren([fig]); ms = [np.array(FK.srgb(m.diffuse_color[:3])) if m else np.full(3, 0.7) for m in fig.data.materials]
     nr = np.empty(len(fig.data.polygons), np.int32); fig.data.polygons.foreach_get("material_index", nr); rond = [tuple(c.round(2)) for c in ms]; uniek = sorted(set(rond))
     nr = np.array([uniek.index(c) for c in rond])[nr]; FK.zet(fig, [np.array(u) for u in uniek], nr)
+    links = [arm.matrix_world @ arm.data.bones[n].head_local for n, h in FK.herkend(arm).items() if h[1] in ("Left elbow", "Left knee", "Left shoulder")]
+    if links and sum(p.x for p in links) < 0:           # net als bij model(): voorkant hoort op -y, dan zit links op +x
+        oud = [(o, o.matrix_world.copy()) for o in (arm, fig)]
+        for o, m in oud: o.matrix_world = Matrix.Rotation(math.pi, 4, "Z") @ m; bpy.context.view_layer.update()
+        kies([arm, fig], fig); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); zeg("figuur keek naar +y: 180 graden gedraaid")
     return arm, fig, (["%02X%02X%02X" % tuple(int(round(float(x) * 255)) for x in u) for u in uniek], (np.bincount(nr, minlength=len(uniek)) / len(nr)).round(3).tolist())
 
 

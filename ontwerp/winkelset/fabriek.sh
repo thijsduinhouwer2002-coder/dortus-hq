@@ -69,6 +69,15 @@ is_bezet() { BEZET+=("$ID"); zeg "$ID $1: een bestand bleef bezet, ik ga door me
 klaar() { echo "$2" > "$M/.klaar-$1.deel" && verplaats "$M/.klaar-$1.deel" "$M/.klaar-$1"; zeg "$ID $1 klaar in $(( ($(date +%s) - BEGONNEN) / 60 )) min"; }
 mislukt() { date '+%d-%m %H:%M' >> "$M/.mislukt-$1"; zeg "$ID $1 MISLUKT: $2"; return 1; }
 kans() { [ "$OPDRACHT" = een ] || [ ! -f "$M/.mislukt-$1" ] || [ "$(wc -l < "$M/.mislukt-$1")" -lt 2 ] || { zeg "$ID: $1 mislukte al twee keer, overgeslagen (fabriek.sh vrijgeven $ID)"; return 1; }; }
+reden() { # $1 = log, $2 = afsluitcode: een leesbare zin, ook als het script zelf geen fout meldde
+  local r; r=$(grep -aE "^\[(fabriek|plank|opname6)\] (FOUT|STOP)" "$1" | tail -1 | tr -d '\r' | cut -c1-200)
+  [ -n "$r" ] || r=$(grep -aE "^[A-Za-z_.]*(Error|Exception|Interrupt)\b" "$1" | tail -1 | tr -d '\r' | cut -c1-200)
+  if [ "$2" = 124 ] || [ "$2" = 137 ]; then r="duurde te lang, na de harde stop afgebroken"
+  elif [ -n "$r" ]; then :
+  elif grep -qaE "^\[(fabriek|plank|opname6)\] KLAAR" "$1"; then r="Blender was klaar, het ging daarna mis (mp4 of kopie)"
+  elif grep -qa "^Blender quit" "$1"; then r="Blender is netjes afgesloten voordat het script klaar was en zonder fout; meestal is het venster van buiten gesloten"
+  else r="Blender stopte zonder afsluitregel (gecrasht of afgebroken); laatste regel: $(grep -av "Draw window" "$1" | grep -a '[^[:space:]]' | tail -1 | tr -d '\r' | cut -c1-160)"; fi
+  echo "$r (code $2)"; }
 valt_af() { echo "$1" > "$M/.afgevallen"; zeg "$ID VALT AF: $1"; return 1; }
 
 # Afsluitcodes van een stap: 0 verder, 1 volgend figuur, 9 de tijd is op
@@ -78,11 +87,11 @@ zonder_scherm() { # $1 stap, $2 geschatte seconden, $3 harde stop, $4 wat de sta
   past "$g" || return 9; ruimte || return 9; neem_slot "$g" || return 9; BEGONNEN=$(date +%s); log="$M/$s-$(date +%d%m-%H%M%S).log"
   timeout -k 20 "$h" "$B" -b "$@" > "$log" 2>&1; rc=$?; geef_slot; grep -aE "^\[(fabriek|plank)\] (LET OP|VALT|FOUT|KLAAR)" "$log" | tail -4 | cut -c1-240
   [ $rc = 7 ] && { valt_af "$(grep -a 'VALT AF' "$log" | tail -1 | tr -d '\r' | sed 's/.*VALT AF: //')"; return 1; }
-  [ $rc = 0 ] && grep -qaE "^\[(fabriek|plank)\] KLAAR" "$log" || { mislukt "$s" "code $rc, zie $log"; return 1; }
+  [ $rc = 0 ] && grep -qaE "^\[(fabriek|plank)\] KLAAR" "$log" || { mislukt "$s" "$(reden "$log" "$rc"), zie $log"; return 1; }
   klaar "$s" "$op"; }
 
 met_scherm() { # $1 stap, $2 geschatte seconden, $3 harde stop, $4 blend
-  local s=$1 uit rc; af "$s" && return 0; kans "$s" || return 1
+  local s=$1 uit rc waarom keer=${5:-1}; af "$s" && return 0; kans "$s" || return 1
   if [ "$DROOG" = 1 ]; then echo "  $s: blender op het scherm, fabriek_opname.py $s $4"; return 0; fi
   [ "$SCHERMSTUK" = 1 ] && return 1; past "$2" || return 9; ruimte || return 9
   if vergrendeld; then zeg "scherm is vergrendeld: vannacht alleen stappen zonder scherm"; SCHERMSTUK=1; return 1; fi
@@ -92,7 +101,13 @@ met_scherm() { # $1 stap, $2 geschatte seconden, $3 harde stop, $4 blend
   grep -aE "\[opname6\] (LET OP|FOUT|MISLUKT|KLAAR|Figure)" "$uit/blender.log" | tail -4 | cut -c1-240
   grep -qa "HOOG MISLUKT" "$uit/blender.log" && { zeg "het hoge venster lukt niet (scherm uit of vergrendeld?): vannacht alleen stappen zonder scherm"; SCHERMSTUK=1; return 1; }
   grep -qa "FOUT VALT AF" "$uit/blender.log" && { valt_af "$(grep -a 'FOUT VALT AF' "$uit/blender.log" | tail -1 | tr -d '\r' | sed 's/.*VALT AF: //')"; return 1; }
-  python "$HIER/opname_vloeiend.py" film "$uit/ruw" "$uit/$s.mp4" && [ -s "$uit/$s.mp4" ] && cp "$uit/ruw/opname.json" "$uit/$s.json" || { mislukt "$s" "code $rc, zie $uit/blender.log"; return 1; }
+  python "$HIER/opname_vloeiend.py" film "$uit/ruw" "$uit/$s.mp4" && [ -s "$uit/$s.mp4" ] && cp "$uit/ruw/opname.json" "$uit/$s.json" || {
+    waarom="$(reden "$uit/blender.log" "$rc"), zie $uit/blender.log"
+    # Een keer opnieuw, met dezelfde controles. Niet na de harde stop (kost uren) en niet als de opname zelf af was. Afvallen en HOOG MISLUKT zijn hierboven al weg.
+    if [ "$keer" = 1 ] && [ $rc != 124 ] && [ $rc != 137 ] && ! grep -qa "^\[opname6\] KLAAR" "$uit/blender.log" && past "$2"; then
+      zeg "$ID $s ging mis: $waarom. Ik probeer het een keer opnieuw"; sleep "${WACHTS:-5}"; met_scherm "$1" "$2" "$3" "$4" 2; return $?; fi
+    [ "$keer" = 1 ] || waarom="ook de tweede keer: $waarom"
+    mislukt "$s" "$waarom"; return 1; }
   rm -f "${uit:?}/ruw"/b[0-9]*.png; klaar "$s" "$uit"; }
 
 film() { # knippen, montage, geluid, tekst, zelfcontrole, nette map

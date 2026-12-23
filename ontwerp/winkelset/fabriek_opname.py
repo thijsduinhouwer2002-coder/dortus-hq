@@ -358,6 +358,27 @@ def buigen():
     yield from rust(1.0)
 
 
+def sluitknop_uit(ook_onzichtbaar=False):
+    """Kruisje en Alt+F4 uit: --enable-event-simulate houdt muis en toetsen tegen, maar niet het sluiten van het venster (kat-piloot, 23 dec 20:49)."""
+    import ctypes
+    from ctypes import wintypes as wt
+    u, raak = ctypes.WinDLL("user32"), []
+    soort = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
+    u.GetSystemMenu.restype, u.GetSystemMenu.argtypes = wt.HMENU, [wt.HWND, wt.BOOL]
+    u.DeleteMenu.argtypes = [wt.HMENU, wt.UINT, wt.UINT]
+
+    def kies_(hw, _):
+        pid = wt.DWORD()
+        u.GetWindowThreadProcessId(wt.HWND(hw), ctypes.byref(pid))
+        if pid.value == os.getpid() and (ook_onzichtbaar or u.IsWindowVisible(wt.HWND(hw))):
+            m = u.GetSystemMenu(hw, False)
+            if m and u.DeleteMenu(m, 0xF060, 0):        # SC_CLOSE
+                raak.append(hw)
+        return True
+    u.EnumWindows(soort(kies_), 0)
+    return len(raak)
+
+
 def verloop():
     yield from open_scherm()
     yield from {"begin": begin, "knop": knop, "buigen": buigen}[MODUS]()
@@ -376,6 +397,10 @@ try:
         ctypes.windll.user32.DisableProcessWindowsGhosting()
     except (AttributeError, OSError):
         pass
+    try:
+        log(f"sluitknop uit op {sluitknop_uit()} venster(s)")
+    except Exception as e:       # noqa: BLE001
+        log(f"LET OP: sluitknop niet uitgezet: {e}")
     pro_aan()
     bpy.ops.wm.open_mainfile(filepath=BLEND, load_ui=False)
     thema()
