@@ -98,7 +98,7 @@ def hoogste_vrij(bvh, k, kop, d, lengte, u):
     return beste
 
 
-def _keur(inst, u, bvh, k, midden):
+def _keur(inst, u, bvh, k, midden, vast_mm=None):
     """(frame, maat, kleur, wand): frame waarvan het kogelmidden op `midden` valt, met de kogel die Auto daar kiest.
     De cursor ligt een stuk voor het kogelmidden en dat stuk hangt aan de kogelmaat, dus een paar keer rekenen."""
     from .. import vormen
@@ -110,7 +110,7 @@ def _keur(inst, u, bvh, k, midden):
         breedte = passing.smalste_breedte(bvh, f)
         if breedte is None:
             return None
-        mm = maatmod.kies_auto(inst, u, bvh, f, breedte / u)[0] if inst.kogel_auto else inst.kogel_mm
+        mm = vast_mm or (maatmod.kies_auto(inst, u, bvh, f, breedte / u)[0] if inst.kogel_auto else inst.kogel_mm)
         m, kleur, wand, _t = maatmod.beste_maat(inst, u, bvh, f, mm)
         uit = (op_punt(k, midden - as_ * voor), m, kleur, wand, mm)
         if abs(m["midden_z"] - voor) < 0.25 * u:
@@ -163,11 +163,11 @@ def _eenheid():
     return eenheid_per_mm(bpy.context.scene)
 
 
-def _in_helft(inst, u, bvh, k, c, midden, uit):
+def _in_helft(inst, u, bvh, k, c, midden, uit, vast_mm=None):
     """(uitslag van _keur, kogelmidden): schuift het midden iets naar buiten als de bolnaad (kom en steel) anders over het
     midden tussen links en rechts komt. (None, None) als dat in drie keer niet lukt."""
     for _ in range(4):
-        g = _keur(inst, u, bvh, k, c)
+        g = _keur(inst, u, bvh, k, c, vast_mm)
         if g is None:
             break
         tekort = g[1]["naad_r"] + MIDDEN_MM * u - (c - midden).dot(uit)
@@ -194,10 +194,10 @@ def eigen_kandidaat(context, doel, m, midden, uit):
 
 
 def plekken(context, doel, m, uit, lengte, gewoon, midden, eerst=None, bvh=None):
-    """Kandidaten [(matrix, mm, gegevens)] voor een schuine kogel, hoogste plek eerst. gewoon: de eerste plek van
-    kogel_schuif; alleen wat daar op papier niet slechter dan is (steel, stand) telt mee. eerst: (graden, ruimte) van
-    de andere kant van het lichaam, zodat links en rechts gelijk worden. midden: punt midden tussen links en rechts. bvh: van het lijf voordat de eerste
-    van de twee gesneden werd, om dezelfde reden."""
+    """Kandidaten [(matrix, mm, gegevens)] voor een schuine kogel, hoogste plek eerst.
+    gewoon: de eerste plek van kogel_schuif; alleen wat op papier niet slechter is (steel, stand) telt mee.
+    midden: punt midden tussen links en rechts. eerst: (graden, ruimte, kogel in mm) die aan de andere kant van het
+    lichaam lukte, zodat links en rechts gelijk worden. bvh: van het lijf voor de eerste snede, om dezelfde reden."""
     from .rig import bvh_van
     from ..eigenschappen import eenheid_per_mm
     from .. import gewricht, vormen
@@ -232,7 +232,11 @@ def plekken(context, doel, m, uit, lengte, gewoon, midden, eerst=None, bvh=None)
             g = None
             for stand in maatmod.HOEKEN:  # grootste stand eerst; een kleinere alleen als de steel daar te dun is
                 with naad_in_vlak(), vaste_stand(stand):
-                    p, plek = _in_helft(inst, u, bvh, k, c, midden, uit)
+                    p, plek = None, None
+                    if eerst is not None and (graden, ruimte) == eerst[:2]:  # zelfde kogel als de andere kant, als het past
+                        p, plek = _in_helft(inst, u, bvh, k, c, midden, uit, eerst[2])
+                    if p is None or p[2] != "groen":
+                        p, plek = _in_helft(inst, u, bvh, k, c, midden, uit)
                 if p is None or p[2] != "groen":
                     continue
                 if g is None or p[1]["nek_r"] > g[1]["nek_r"]:
@@ -256,7 +260,7 @@ def plekken(context, doel, m, uit, lengte, gewoon, midden, eerst=None, bvh=None)
                 continue
             lijst.append((f, t / u, {"graden": graden, "ruimte": ruimte, "stand": maat["hoek"], "nek": nek,
                                      "wand": wand, "kogel_mm": kogel_mm, "midden": c.copy()}))
-    lijst.sort(key=lambda x: ((x[2]["graden"], x[2]["ruimte"]) != eerst, x[1]))
+    lijst.sort(key=lambda x: ((x[2]["graden"], x[2]["ruimte"]) != (eerst or ())[:2], x[1]))
     return lijst[:HOOGSTE]
 
 

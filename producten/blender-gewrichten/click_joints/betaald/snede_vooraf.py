@@ -134,7 +134,7 @@ def bereken(context, arm, doel, lijst):
                                           eerst.get(sleutel), bvh)
             if schuin:
                 f, _mm, g = schuin[0]
-                eerst[sleutel] = (g["graden"], g["ruimte"])
+                eerst[sleutel] = (g["graden"], g["ruimte"], g["kogel_mm"])
                 uit.append((naam, kogel_schuin.op_punt(f, g["midden"]), g["kogel_mm"] / 2 * u, "schuin"))
                 continue
         f = vormen.frame_voor(gewoon.to_translation(), gewoon.col[2].to_3d().normalized())
@@ -153,7 +153,8 @@ class CLICK_JOINTS_OT_snede_vooraf(bpy.types.Operator):
     bl_idname = "click_joints.snede_vooraf"
     bl_label = "Preview cuts"
     bl_description = ("Show where Figure from rig will cut, without changing your model. Green: on the joint. Yellow: "
-                      "lower on the limb. Red: no room. Blue: the other joints. Move or rotate a hip or shoulder disc to choose your own spot")
+                      "lower on the limb. Red: no room. Blue: the other joints. Move or rotate a hip or shoulder "
+                      "disc to choose your own spot")
     bl_options = {"REGISTER", "UNDO"}
 
     @classmethod

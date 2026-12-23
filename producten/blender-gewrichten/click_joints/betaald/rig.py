@@ -1337,7 +1337,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 continue
                             if i < schuin_n:
                                 if ok:
-                                    schuin_eerst[sleutel] = (schuin_kogel[i][2]["graden"], schuin_kogel[i][2]["ruimte"])
+                                    g = schuin_kogel[i][2]
+                                    if g["graden"] is not None:  # None: eigen schijf van de gebruiker
+                                        schuin_eerst[sleutel] = (g["graden"], g["ruimte"], g["kogel_mm"])
                                     break
                                 continue
                             laag = (melding or "").lower()
