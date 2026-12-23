@@ -1,7 +1,6 @@
-import type { DragonModel } from "../dragon";
+import type { Dragon } from "../dragon";
 import { modelToStl } from "../export/stl";
-import { defaultValues, type Model, type Setting } from "../model";
-import { cleanName, dragon, MAX_NAME_LENGTH } from "./stub";
+import type { Model, Setting, Values } from "../model";
 import { Viewer } from "./viewer";
 
 type Palette = { name: string; body: string; letters: string };
@@ -15,6 +14,9 @@ const PALETTES: Palette[] = [
   { name: "Black and orange", body: "#33383a", letters: "#ff9a3d" },
 ];
 
+type Shape = typeof import("./stub");
+
+const EMPTY: Dragon = { parts: [], joints: [], accents: {} };
 const START_NAME = "EMMA";
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -49,9 +51,10 @@ export function fileName(name: string): string {
 export function startApp(host: HTMLElement): void {
   let name = START_NAME;
   let palette = PALETTES[0]!;
-  let model: DragonModel = { parts: [], links: [] };
+  let model = EMPTY;
+  let shape: Shape | undefined;
   let timer = 0;
-  const values = defaultValues(dragon);
+  const values: Values = {};
 
   const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
   const input = element("input", {
@@ -66,9 +69,10 @@ export function startApp(host: HTMLElement): void {
   const hint = element("p", { className: "hint", id: "name-hint", role: "status" });
   input.setAttribute("aria-describedby", hint.id);
   const swatches = element("div", { className: "swatches" });
+  const sliders = element("div", { className: "sliders" });
   const size = element("p", { className: "size" });
   const message = element("p", { className: "message", role: "alert" });
-  const download = element("button", { type: "button", className: "download" }, "Download STL");
+  const download = element("button", { type: "button", className: "download", disabled: true }, "Download STL");
 
   host.append(
     stage,
@@ -77,7 +81,7 @@ export function startApp(host: HTMLElement): void {
       { className: "panel" },
       element("header", {}, element("h1", {}, "Name Dragon"), element("p", {}, "Type a name. Print a dragon that moves.")),
       element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Name"), input, hint),
-      ...dragon.settings.map(slider),
+      sliders,
       element("fieldset", {}, element("legend", {}, "Preview color"), swatches),
       element("div", { className: "finish" }, size, message, download),
     ),
@@ -112,17 +116,38 @@ export function startApp(host: HTMLElement): void {
 
   input.addEventListener("input", (event) => {
     if ((event as InputEvent).isComposing) return;
-    readName();
+    readField();
   });
-  input.addEventListener("compositionend", readName);
+  input.addEventListener("compositionend", readField);
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter") input.blur();
   });
   download.addEventListener("click", save);
 
-  rebuild();
+  paint();
+  const loading = element("p", { className: "loading", role: "status" }, "Waking up the dragon…");
+  stage.append(loading);
+  // De rekenkern is groot. De pagina staat er al terwijl die laadt.
+  import("./stub").then(
+    (loaded) => {
+      shape = loaded;
+      const { settings } = loaded.createDragon(name);
+      for (const setting of settings) values[setting.key] = setting.default;
+      sliders.replaceChildren(...settings.map(slider));
+      readField();
+      rebuild();
+      loading.remove();
+    },
+    (error: unknown) => {
+      console.error(error);
+      loading.remove();
+      message.textContent = "The dragon could not load. Refresh the page or try another browser.";
+    },
+  );
 
-  function readName(): void {
+  function readField(): void {
+    if (!shape) return;
+    const { cleanName } = shape;
     const typed = input.value;
     const clean = cleanName(typed);
     const caret = input.selectionStart ?? typed.length;
@@ -131,7 +156,7 @@ export function startApp(host: HTMLElement): void {
       const place = Math.min(cleanName(typed.slice(0, caret)).length, clean.length);
       input.setSelectionRange(place, place);
     }
-    hint.textContent = nameHint(typed, clean);
+    hint.textContent = nameHint(typed, shape);
     if (clean === name) return;
     name = clean;
     schedule();
@@ -162,26 +187,23 @@ export function startApp(host: HTMLElement): void {
   function rebuild(): void {
     clearTimeout(timer);
     timer = 0;
+    if (!shape) return;
     try {
-      model = dragon.buildNamed(name.trim(), { ...values });
+      model = shape.createDragon(name.trim()).build({ ...values });
       message.textContent = "";
     } catch (error) {
       console.error(error);
-      model = { parts: [], links: [] };
+      model = EMPTY;
       message.textContent = "This name could not be made. Try another one.";
     }
     const usable = model.parts.length > 0;
     download.disabled = !usable;
     size.textContent = usable ? sizeText(modelSize(model)) : "";
-    viewer?.setModel(model);
-    paint();
+    viewer?.setModel(model, shape.poseDragon);
   }
 
   function paint(): void {
-    host.style.setProperty("--dragon", palette.body);
-    for (const part of new Set(model.parts.map((p) => p.name))) {
-      viewer?.setColor(part, part === "Letters" ? palette.letters : palette.body);
-    }
+    viewer?.setColors(palette.body, palette.letters);
   }
 
   function save(): void {
@@ -199,12 +221,13 @@ export function startApp(host: HTMLElement): void {
   }
 }
 
-export function nameHint(typed: string, clean: string): string {
+/** Zegt in gewone woorden wat er met de getypte naam gebeurt. Leeg als alles past. */
+export function nameHint(typed: string, shape: Pick<Shape, "cleanName" | "readName" | "MAX_NAME_LENGTH">): string {
   if (typed.trim() === "") return "Type a name to put it on the dragon.";
-  if (cleanName(typed.slice(0, 1)) === "" && clean === "") return "Use the letters A to Z.";
-  if (clean.length === MAX_NAME_LENGTH && typed.length > MAX_NAME_LENGTH) return `Up to ${MAX_NAME_LENGTH} letters fit.`;
-  if (clean.length < typed.trimStart().length) return "Only letters A to Z and spaces work here.";
-  return "";
+  const { unsupported, problem } = shape.readName(typed);
+  if (unsupported.length > 0) return `This character does not work here: ${unsupported.join(" ")}`;
+  if (typed.trim().length > shape.MAX_NAME_LENGTH) return `Up to ${shape.MAX_NAME_LENGTH} characters fit.`;
+  return problem ?? "";
 }
 
 /** Maat in millimeter, en of het past op de twee gangbaarste vierkante printbedden. */

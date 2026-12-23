@@ -1,20 +1,25 @@
-import type { Generator, Model, Values } from "./model";
+import type { Model } from "./model";
 
 export type Vec3 = [number, number, number];
 
-/** Eén schakel, met het draaipunt naar de schakel ervoor. Alle maten gelden in de printstand. */
-export type Link = {
-  /** Nummers in `model.parts` die samen deze schakel vormen, dus ook de letter. */
-  parts: number[];
-  pivot: Vec3;
+/** Eén gewricht tussen twee schakels. `part` en `parent` zijn nummers in `model.parts`. Hoeken in graden, 0 is recht. */
+export type Joint = {
+  part: number;
+  parent: number;
+  origin: Vec3;
   axis: Vec3;
-  /** Zover kan de schakel naar elke kant draaien zonder iets te raken, in radialen. */
-  maxAngle: number;
+  from: number;
+  to: number;
+  /** De hoek waarin het gewricht in de printstand staat. */
+  rest: number;
 };
 
-/** Schakels op volgorde van kop naar staart. */
-export type DragonModel = Model & { links: Link[] };
+/** Drie rijen van vier getallen: draaien en verplaatsen. */
+export type Matrix12 = number[];
 
-export type DragonGenerator = Generator & {
-  buildNamed(name: string, values: Values): DragonModel;
+export type Dragon = Model & {
+  /** Van kop naar staart. */
+  joints: Joint[];
+  /** Per onderdeel de driehoeken met een tweede kleur, als [start, aantal] in `indices`. */
+  accents: Record<string, [number, number][]>;
 };

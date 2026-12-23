@@ -2,7 +2,6 @@
   --ink: #17231d;
   --soft: #55635b;
   --line: #cfd9d1;
-  --dragon: #2f8f6b;
   color: var(--ink);
   font: 16px/1.45 system-ui, sans-serif;
 }
@@ -44,6 +43,23 @@ body {
   bottom: 16px;
   display: flex;
   gap: 8px;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--soft);
+}
+
+.sliders {
+  display: grid;
+  gap: 18px;
+}
+
+.sliders:empty {
+  display: none;
 }
 
 .fallback {

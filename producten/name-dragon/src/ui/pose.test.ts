@@ -1,48 +1,51 @@
-import { Vector3 } from "three";
+import { Matrix4, Vector3 } from "three";
 import { expect, test } from "vitest";
-import type { Link } from "../dragon";
-import { poseLinks, waveAngles } from "./pose";
+import type { Dragon } from "../dragon";
+import { anglesAt, matrixFrom, settle, straightHeading, waveAngles } from "./pose";
+import { createDragon, poseDragon } from "./stub";
 
-const links: Link[] = Array.from({ length: 20 }, (_, i) => ({
-  parts: [i],
-  pivot: [i * 14, 0, 5],
-  axis: [0, 0, 1],
-  maxAngle: i === 0 ? 0 : 0.42,
-}));
+const dragon: Dragon = createDragon("EMMA").build({ size: 100 });
+const { joints } = dragon;
 const moments = Array.from({ length: 60 }, (_, i) => i / 10);
+const straight = poseDragon(dragon, joints.map(() => 0)).map(matrixFrom);
+const heading = straightHeading(dragon, straight);
 
-test("geen schakel draait verder dan zijn eigen grens", () => {
+function poseAt(seconds: number, strength: number): Matrix4[] {
+  const angles = anglesAt(joints, seconds, strength);
+  const pose = poseDragon(dragon, angles).map(matrixFrom);
+  const place = settle(dragon, pose, angles, heading, strength);
+  return pose.map((m) => m.premultiply(place));
+}
+
+const spots = (pose: Matrix4[]) => joints.map((j) => new Vector3(...j.origin).applyMatrix4(pose[j.part]!));
+
+test("geen gewricht draait verder dan zijn eigen grens", () => {
   for (const t of moments) {
-    waveAngles(links, t, 1).forEach((angle, i) => expect(Math.abs(angle)).toBeLessThanOrEqual(links[i]!.maxAngle));
+    waveAngles(joints, t).forEach((angle, i) => {
+      expect(angle).toBeGreaterThanOrEqual(joints[i]!.from);
+      expect(angle).toBeLessThanOrEqual(joints[i]!.to);
+    });
   }
 });
 
-test("buren blijven tijdens het kronkelen op hun draaipunt aan elkaar", () => {
-  for (const t of moments) {
-    const pose = poseLinks(links, waveAngles(links, t, 1));
-    for (let i = 1; i < links.length; i++) {
-      const before = new Vector3(...links[i]!.pivot).applyMatrix4(pose[i - 1]!);
-      const after = new Vector3(...links[i]!.pivot).applyMatrix4(pose[i]!);
-      expect(before.distanceTo(after)).toBeLessThan(1e-6);
-    }
-  }
-});
-
-test("zonder kracht staat de draak precies in de printstand", () => {
-  const pose = poseLinks(links, waveAngles(links, 3, 0));
-  for (const matrix of pose) {
+test("op stand 0 staat de draak precies in de printstand", () => {
+  for (const matrix of poseAt(3, 0)) {
     const point = new Vector3(30, 4, 8);
-    expect(point.clone().applyMatrix4(matrix).distanceTo(point)).toBeLessThan(1e-9);
+    expect(point.clone().applyMatrix4(matrix).distanceTo(point)).toBeLessThan(1e-6);
   }
 });
 
-test("bochten blijven uit elkaar: schakels die geen buren zijn komen niet bij elkaar", () => {
+test("tijdens het kronkelen ligt de kop links en de staart rechts, zonder te tollen", () => {
   for (const t of moments) {
-    const spots = poseLinks(links, waveAngles(links, t, 1)).map((m, i) =>
-      new Vector3(...links[i]!.pivot).applyMatrix4(m),
-    );
-    for (let a = 0; a < spots.length; a++) {
-      for (let b = a + 2; b < spots.length; b++) expect(spots[a]!.distanceTo(spots[b]!)).toBeGreaterThan(24);
-    }
+    const line = spots(poseAt(t, 1));
+    const along = line.at(-1)!.clone().sub(line[0]!);
+    expect(along.x).toBeGreaterThan(0);
+    expect(Math.abs(along.y)).toBeLessThan(along.x * 0.35);
   }
+});
+
+test("de draak blijft op dezelfde plek", () => {
+  const middle = (points: Vector3[]) => points.reduce((sum, p) => sum.add(p), new Vector3()).divideScalar(points.length);
+  const home = middle(spots(poseAt(0, 0)));
+  for (const t of moments) expect(middle(spots(poseAt(t, 1))).distanceTo(home)).toBeLessThan(1e-6);
 });

@@ -1,5 +1,6 @@
-import type { DragonGenerator, DragonModel, Link } from "../dragon";
-import type { Part } from "../model";
+import { Matrix4, Vector3 } from "three";
+import type { Dragon, Joint, Matrix12 } from "../dragon";
+import type { Generator, Part } from "../model";
 
 /** Tijdelijke blokkendraak, zodat het scherm werkt tot de echte vorm er is. */
 export const MAX_NAME_LENGTH = 12;
@@ -31,34 +32,54 @@ function boxes(name: string, color: string, list: Box[]): Part {
   return { name, color, positions: new Float32Array(positions), indices: new Uint32Array(indices) };
 }
 
-export const dragon: DragonGenerator = {
-  id: "name-dragon",
-  name: "Name Dragon",
-  settings: [{ key: "size", label: "Size", min: 80, max: 140, step: 5, default: 100, unit: "%" }],
-  build: (values) => dragon.buildNamed("EMMA", values),
-  buildNamed(text, values): DragonModel {
-    const name = cleanName(text).trim();
-    const s = (values["size"] ?? 100) / 100;
-    const count = name.length + 12;
-    const parts: Part[] = [];
-    const links: Link[] = [];
-    for (let i = 0; i < count; i++) {
-      const x = i * 13 * s;
-      const w = (i === 0 ? 11 : i < name.length + 3 ? 9 : 9 * (1 - (i - name.length - 2) / 12)) * s;
-      const own = [parts.push(boxes("Body", "#2f8f6b", [[x, x + 11 * s, -w, w, 0, 9 * s]])) - 1];
-      const cells = FONT[name[i - 2] ?? ""];
-      if (cells) {
+export type NameCheck = { links: string[]; unsupported: string[]; problem?: string };
+
+export function readName(text: string): NameCheck {
+  return { links: [...cleanName(text).trim()], unsupported: [...new Set(text.toUpperCase().replace(/[A-Z\s]/g, ""))] };
+}
+
+export type DragonGenerator = Omit<Generator, "build"> & { build(values: Record<string, number>): Dragon };
+
+export function createDragon(text: string): DragonGenerator {
+  return {
+    id: "name-dragon",
+    name: "Name Dragon",
+    settings: [{ key: "size", label: "Size", min: 80, max: 140, step: 5, default: 100, unit: "%" }],
+    build(values) {
+      const name = cleanName(text).trim();
+      const s = (values["size"] ?? 100) / 100;
+      const parts: Part[] = [];
+      const joints: Joint[] = [];
+      const accents: Dragon["accents"] = {};
+      for (let i = 0; i < name.length + 12; i++) {
+        const x = i * 13 * s;
+        const w = (i === 0 ? 11 : i < name.length + 3 ? 9 : 9 * (1 - (i - name.length - 2) / 12)) * s;
+        const list: Box[] = [[x, x + 11 * s, -w, w, 0, 9 * s]];
         const c = 2 * s;
-        const list = [...cells].flatMap((on, n): Box[] => {
-          if (on === "0") return [];
+        [...(FONT[name[i - 2] ?? ""] ?? "")].forEach((on, n) => {
+          if (on === "0") return;
           const cx = x + 2.5 * s + (n % 3) * c;
           const cy = (2.5 - Math.floor(n / 3)) * c;
-          return [[cx, cx + c, cy - c, cy, 9 * s, 10.5 * s]];
+          list.push([cx, cx + c, cy - c, cy, 9 * s, 10.5 * s]);
         });
-        own.push(parts.push(boxes("Letters", "#f3c64b", list)) - 1);
+        const part = boxes(`Link ${i}`, "#2f8f6b", list);
+        accents[part.name] = [[36, part.indices.length - 36]];
+        parts.push(part);
+        if (i) joints.push({ part: i, parent: i - 1, origin: [x - s, 0, 4 * s], axis: [0, 0, 1], from: -25, to: 25, rest: 0 });
       }
-      links.push({ parts: own, pivot: [x - s, 0, 4 * s], axis: [0, 0, 1], maxAngle: i ? 0.4 : 0 });
-    }
-    return { parts, links };
-  },
-};
+      return { parts, joints, accents };
+    },
+  };
+}
+
+export function poseDragon(dragon: Dragon, angles: number[]): Matrix12[] {
+  const pose = dragon.parts.map(() => new Matrix4());
+  dragon.joints.forEach(({ part, parent, origin: [x, y, z], axis, rest }, i) => {
+    pose[part]!
+      .copy(pose[parent]!)
+      .multiply(new Matrix4().makeTranslation(x, y, z))
+      .multiply(new Matrix4().makeRotationAxis(new Vector3(...axis), ((angles[i]! - rest) * Math.PI) / 180))
+      .multiply(new Matrix4().makeTranslation(-x, -y, -z));
+  });
+  return pose.map((m) => m.transpose().elements.slice(0, 12));
+}

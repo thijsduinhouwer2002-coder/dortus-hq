@@ -1,12 +1,15 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import type { DragonModel, Link } from "../dragon";
-import { poseLinks, waveAngles } from "./pose";
+import type { Dragon, Matrix12 } from "../dragon";
+import { anglesAt, matrixFrom, settle, straightHeading } from "./pose";
+
+export type Poser = (dragon: Dragon, angles: number[]) => Matrix12[];
+type Frame = { center: THREE.Vector3; half: THREE.Vector3 };
 
 const CREASE_ANGLE = Math.PI / 5;
 /** Seconden om van stilliggen naar vol kronkelen te gaan, en terug. */
-const EASE = 0.9;
+const EASE = 1.4;
 
 /** Draaibaar 3D-voorbeeld. Tekent alleen als er iets beweegt of verandert. */
 export class Viewer {
@@ -16,8 +19,13 @@ export class Viewer {
   private readonly controls: OrbitControls;
   private readonly dragon = new THREE.Group();
   private readonly sun = new THREE.DirectionalLight(0xffffff, 2.6);
-  private links: Link[] = [];
-  private bounds = new THREE.Box3(new THREE.Vector3(-50, -50, 0), new THREE.Vector3(50, 50, 10));
+  private readonly body = new THREE.MeshStandardMaterial({ roughness: 0.55 });
+  private readonly accent = new THREE.MeshStandardMaterial({ roughness: 0.45 });
+  private model: Dragon | undefined;
+  private poser: Poser = () => [];
+  private heading = 0;
+  private printed: Frame = { center: new THREE.Vector3(), half: new THREE.Vector3(50, 50, 10) };
+  private stretched: Frame = this.printed;
   private frame = 0;
   private last = 0;
   private seconds = 0;
@@ -54,49 +62,50 @@ export class Viewer {
     this.resize();
   }
 
-  setModel(model: DragonModel): void {
-    this.dragon.traverse((child) => {
-      if (!(child instanceof THREE.Mesh)) return;
-      child.geometry.dispose();
-      child.material.dispose();
-    });
+  setModel(model: Dragon, poser: Poser): void {
+    for (const child of this.dragon.children) (child as THREE.Mesh).geometry.dispose();
     this.dragon.clear();
-    this.links = model.links;
+    this.model = model;
+    this.poser = poser;
 
-    for (const link of model.links) {
-      const group = new THREE.Group();
-      group.matrixAutoUpdate = false;
-      for (const index of link.parts) {
-        const part = model.parts[index]!;
-        const indexed = new THREE.BufferGeometry();
-        indexed.setAttribute("position", new THREE.BufferAttribute(part.positions, 3));
-        indexed.setIndex(new THREE.BufferAttribute(part.indices, 1));
-        const mesh = new THREE.Mesh(
-          toCreasedNormals(indexed, CREASE_ANGLE),
-          new THREE.MeshStandardMaterial({ color: part.color, roughness: 0.55 }),
-        );
-        mesh.name = part.name;
-        mesh.castShadow = mesh.receiveShadow = true;
-        group.add(mesh);
+    for (const part of model.parts) {
+      const indexed = new THREE.BufferGeometry();
+      indexed.setAttribute("position", new THREE.BufferAttribute(part.positions, 3));
+      indexed.setIndex(new THREE.BufferAttribute(part.indices, 1));
+      // De volgorde van de driehoeken blijft gelijk, dus de kleurgroepen kloppen daarna nog.
+      const geometry = toCreasedNormals(indexed, CREASE_ANGLE);
+      let done = 0;
+      for (const [start, count] of model.accents[part.name] ?? []) {
+        if (start > done) geometry.addGroup(done, start - done, 0);
+        if (count > 0) geometry.addGroup(start, count, 1);
+        done = start + count;
       }
-      this.dragon.add(group);
+      if (done < part.indices.length) geometry.addGroup(done, part.indices.length - done, 0);
+      const mesh = new THREE.Mesh(geometry, [this.body, this.accent]);
+      mesh.matrixAutoUpdate = false;
+      mesh.castShadow = mesh.receiveShadow = true;
+      this.dragon.add(mesh);
     }
-    this.bounds.setFromObject(this.dragon);
+
+    const straight = poser(model, model.joints.map(() => 0)).map(matrixFrom);
+    this.heading = straightHeading(model, straight);
+    this.printed = this.frameAt(0);
+    this.stretched = this.frameAt(1);
     this.placeSun();
     if (!this.touched) this.fit();
     this.requestRender();
   }
 
-  setColor(partName: string, color: string): void {
-    this.dragon.traverse((child) => {
-      if (child instanceof THREE.Mesh && child.name === partName) child.material.color.set(color);
-    });
+  setColors(body: string, accent: string): void {
+    this.body.color.set(body);
+    this.accent.color.set(accent);
     this.requestRender();
   }
 
   setMoving(moving: boolean): void {
     this.moving = moving;
-    this.requestRender();
+    this.touched = false;
+    this.fit();
   }
 
   /** Terug naar het beginbeeld, dat daarna weer met de draak meegroeit. */
@@ -105,16 +114,38 @@ export class Viewer {
     this.fit();
   }
 
+  /** Zet alle schakels neer. `strength` 0 is de printstand, 1 is kronkelen. */
+  private place(strength: number): void {
+    const { model } = this;
+    if (!model) return;
+    const angles = anglesAt(model.joints, this.seconds, strength);
+    const pose = this.poser(model, angles).map(matrixFrom);
+    const spot = settle(model, pose, angles, this.heading, strength);
+    pose.forEach((matrix, i) => {
+      const mesh = this.dragon.children[i]!;
+      mesh.matrix.multiplyMatrices(spot, matrix);
+      mesh.matrixWorldNeedsUpdate = true;
+    });
+  }
+
+  private frameAt(strength: number): Frame {
+    this.place(strength);
+    this.dragon.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(this.dragon);
+    if (box.isEmpty()) return this.printed;
+    return { center: box.getCenter(new THREE.Vector3()), half: box.getSize(new THREE.Vector3()).multiplyScalar(0.5) };
+  }
+
   /** Zet de hele draak schuin van voren in beeld, met ruimte om te kronkelen. */
   private fit(): void {
-    if (this.bounds.isEmpty()) return;
-    const center = this.bounds.getCenter(new THREE.Vector3());
-    const half = this.bounds.getSize(new THREE.Vector3()).multiplyScalar(0.5);
-    half.y = Math.max(half.y, half.x * 0.22);
+    const t = this.eased();
+    const center = this.printed.center.clone().lerp(this.stretched.center, t);
+    const half = this.printed.half.clone().lerp(this.stretched.half, t);
     // Op een smal scherm ligt een lange draak schuin de diepte in, dan blijft hij groot.
     const narrow = this.camera.aspect < 1;
-    const long = half.x > half.y * 2;
-    const direction = (narrow && long ? new THREE.Vector3(-0.62, -0.62, 0.95) : new THREE.Vector3(-0.22, -1, 0.95)).normalize();
+    const direction = new THREE.Vector3(-0.22, -1, 1.15)
+      .lerp(narrow ? new THREE.Vector3(-0.62, -0.62, 0.95) : new THREE.Vector3(-0.22, -1, 0.95), t)
+      .normalize();
     this.camera.position.copy(center).add(direction);
     this.camera.lookAt(center);
     this.camera.updateMatrixWorld();
@@ -138,7 +169,8 @@ export class Viewer {
   }
 
   private placeSun(): void {
-    const { center, radius } = this.bounds.getBoundingSphere(new THREE.Sphere());
+    const { center } = this.stretched;
+    const radius = Math.max(this.printed.half.length(), this.stretched.half.length()) * 1.1;
     this.sun.target.position.copy(center);
     this.sun.position.copy(center).add(new THREE.Vector3(-0.7, -0.9, 2.2).multiplyScalar(radius * 1.5));
     const shadow = this.sun.shadow.camera;
@@ -163,18 +195,17 @@ export class Viewer {
     this.frame ||= requestAnimationFrame((now) => this.render(now));
   }
 
+  private eased(): number {
+    return THREE.MathUtils.smoothstep(this.strength, 0, 1);
+  }
+
   private render(now: number): void {
     this.frame = 0;
     const step = this.last ? Math.min((now - this.last) / 1000, 0.05) : 0;
     this.strength = THREE.MathUtils.clamp(this.strength + (this.moving ? step : -step) / EASE, 0, 1);
     this.seconds += step;
-    const eased = THREE.MathUtils.smoothstep(this.strength, 0, 1);
-    const pose = poseLinks(this.links, waveAngles(this.links, this.seconds, eased));
-    pose.forEach((matrix, i) => {
-      const group = this.dragon.children[i]!;
-      group.matrix.copy(matrix);
-      group.matrixWorldNeedsUpdate = true;
-    });
+    this.place(this.eased());
+    if (!this.touched && this.strength > 0 && this.strength < 1) this.fit();
     this.renderer.render(this.scene, this.camera);
 
     const busy = (this.moving || this.strength > 0) && !document.hidden;

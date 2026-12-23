@@ -1,51 +1,68 @@
 import { Matrix4, Vector3 } from "three";
-import type { Link } from "../dragon";
+import type { Dragon, Joint } from "../dragon";
 
+const RAD = Math.PI / 180;
 /** Zo ver mag het lijf hooguit van zijn rechte lijn wegdraaien. Verder buigen laat bochten elkaar raken. */
-const MAX_HEADING = 0.85;
+const MAX_HEADING = 0.9;
 /** Deel van de vrije ruimte dat het voorbeeld gebruikt. */
 const USE_OF_RANGE = 0.85;
-const SPEED = 2.6;
+const SPEED = 2.4;
+
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Hoeken in graden voor een golf die van kop naar staart loopt, binnen de grenzen van elk gewricht. */
+export function waveAngles(joints: Joint[], seconds: number): number[] {
+  const range = Math.max(0, Math.min(...joints.map((j) => Math.min(-j.from, j.to)))) * USE_OF_RANGE;
+  if (!Number.isFinite(range) || range === 0) return joints.map(() => 0);
+  const phase = 2 * Math.asin(Math.min(1, (range * RAD) / (2 * MAX_HEADING)));
+  return joints.map((_, i) => range * Math.sin(seconds * SPEED - i * phase));
+}
+
+/** Tussen de printstand (0) en de golf (1) in. */
+export function anglesAt(joints: Joint[], seconds: number, strength: number): number[] {
+  const wave = waveAngles(joints, seconds);
+  return joints.map((joint, i) => mix(joint.rest, wave[i]!, strength));
+}
+
+export function matrixFrom(rows: ArrayLike<number>): Matrix4 {
+  const m = Array.from(rows);
+  return new Matrix4().set(
+    m[0]!, m[1]!, m[2]!, m[3]!, m[4]!, m[5]!, m[6]!, m[7]!, m[8]!, m[9]!, m[10]!, m[11]!, 0, 0, 0, 1,
+  );
+}
+
+const jointSpot = (joint: Joint, pose: Matrix4[]) => new Vector3(...joint.origin).applyMatrix4(pose[joint.part]!);
+
+/** Richting van kop naar staart als de draak recht ligt, in radialen in het vlak van het bed. */
+export function straightHeading(dragon: Dragon, straight: Matrix4[]): number {
+  const first = dragon.joints[0];
+  const last = dragon.joints.at(-1);
+  if (!first || !last || first === last) return 0;
+  const along = jointSpot(last, straight).sub(jointSpot(first, straight));
+  return Math.atan2(along.y, along.x);
+}
 
 /**
- * Hoeken voor een golf die van kop naar staart loopt. `strength` 0 is de printstand, 1 is vol kronkelen.
- * Geen enkele hoek komt boven de `maxAngle` van zijn schakel.
+ * Houdt de draak op zijn plek in beeld. In de printstand verandert er niets, bij het kronkelen ligt
+ * de kop links en de staart rechts, zodat je de naam kunt lezen.
  */
-export function waveAngles(links: Link[], seconds: number, strength: number): number[] {
-  const range = Math.min(...links.slice(1).map((link) => link.maxAngle)) * USE_OF_RANGE;
-  if (!Number.isFinite(range) || range <= 0) return links.map(() => 0);
-  const phase = 2 * Math.asin(Math.min(1, range / (2 * MAX_HEADING)));
-  return links.map((_, i) => (i === 0 ? 0 : strength * range * Math.sin(seconds * SPEED - i * phase)));
-}
-
-function hinge({ pivot, axis }: Link, angle: number): Matrix4 {
-  const [x, y, z] = pivot;
-  return new Matrix4()
-    .makeTranslation(x, y, z)
-    .multiply(new Matrix4().makeRotationAxis(new Vector3(...axis).normalize(), angle))
-    .multiply(new Matrix4().makeTranslation(-x, -y, -z));
-}
-
-/** Plaats van elke schakel ten opzichte van de printstand. De draak blijft op zijn plek en in zijn richting. */
-export function poseLinks(links: Link[], angles: number[]): Matrix4[] {
-  const pose: Matrix4[] = [];
-  const headings: number[] = [];
+export function settle(dragon: Dragon, pose: Matrix4[], angles: number[], heading: number, strength: number): Matrix4 {
+  const { joints } = dragon;
+  if (joints.length === 0) return new Matrix4();
   const home = new Vector3();
   const now = new Vector3();
-  links.forEach((link, i) => {
-    const turn = hinge(link, angles[i]!);
-    pose.push(i === 0 ? turn : pose[i - 1]!.clone().multiply(turn));
-    headings.push((headings[i - 1] ?? 0) + angles[i]! * Math.sign(link.axis[2]));
-    home.add(new Vector3(...link.pivot));
-    now.add(new Vector3(...link.pivot).applyMatrix4(pose[i]!));
+  let turned = 0;
+  let mean = 0;
+  joints.forEach((joint, i) => {
+    turned += angles[i]! * RAD * Math.sign(joint.axis[2]);
+    mean += turned / joints.length;
+    home.add(new Vector3(...joint.origin));
+    now.add(jointSpot(joint, pose));
   });
-  if (links.length === 0) return pose;
-  home.divideScalar(links.length);
-  now.divideScalar(links.length);
-  const heading = headings.reduce((sum, h) => sum + h, 0) / links.length;
-  const settle = new Matrix4()
+  home.divideScalar(joints.length);
+  now.divideScalar(joints.length);
+  return new Matrix4()
     .makeTranslation(home.x, home.y, 0)
-    .multiply(new Matrix4().makeRotationZ(-heading))
+    .multiply(new Matrix4().makeRotationZ(-(heading + mean) * strength))
     .multiply(new Matrix4().makeTranslation(-now.x, -now.y, 0));
-  return pose.map((matrix) => matrix.premultiply(settle));
 }
