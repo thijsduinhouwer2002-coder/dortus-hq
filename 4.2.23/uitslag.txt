@@ -1,0 +1,15 @@
+GOED versie 4.2.23 LTS
+GOED installeren 
+GOED Add Zipper op de kubus 
+GOED twee keer klikken geeft geen tweede rits 1
+na ctrl z 1: 1 rits(en), kubus zichtbaar False
+na ctrl z 2: 1 rits(en), kubus zichtbaar False
+na ctrl z 3: 1 rits(en), kubus zichtbaar False
+FOUT ongedaan maken haalt de rits weg 
+FOUT ongedaan maken geeft de kubus terug 
+GOED opnieuw doen 1
+tekenen: {'RUNNING_MODAL'}
+FOUT tekenen op de aap 2
+GOED te kort en Esc verandert niets 
+FOUT Remove Zipper 
+KLAAR fouten=4
