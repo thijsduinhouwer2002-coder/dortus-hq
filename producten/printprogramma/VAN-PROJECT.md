@@ -1,7 +1,7 @@
 # Van het cloudproject (nieuwste boven)
 
 ## wo 23 dec 16:38 NL: waarom kopen gratis gebruikers geen Pro
-**Kort: bijna niemand uit Blender komt bij Pro aan. Daarna: men ziet niet wat Pro met zijn eigen figuur doet. Laat dat verschil als eerste zien, verander de prijs niet.** Zekerheid over het geheel: 6 van 10. De vijf mensen hieronder zijn nagespeeld uit de code (GOK), niet gesproken.
+**Kort: waarschijnlijk komt bijna niemand uit Blender bij Pro aan (GOK, die bezoekers zijn niet te herkennen). Daarna: men ziet niet wat Pro met zijn eigen figuur doet. Laat dat verschil als eerste zien, verander de prijs niet.** Zekerheid over het geheel: 6 van 10. De vijf mensen hieronder zijn nagespeeld uit de code (GOK), niet gesproken.
 **Eerst twee correcties op de vraag:**
 - Click Joints Pro is 10 keer betaald verkocht (Gumroad 5, Superhive 4, BOOTH 1, GEZIEN in `meters/stand.md`). Van meerdere is de bron onbekend. "Niet te herleiden" is dus niet "nul".
 - Minstens een koper kwam vrijwel zeker uit de gratis versie: hij liep daarin vast op "Too thin", mailde, zag Pro op zijn eigen Mixamo-figuur en kocht op 12 dec Studio voor $36,75 met een code voor een persoon (GEZIEN in `commercie/geplaatst.md` en `commercie/antwoorden/`; via welke winkel hij gratis had, is niet zeker). Hij kocht dus na hulp en bewijs. De korting telde misschien mee.
