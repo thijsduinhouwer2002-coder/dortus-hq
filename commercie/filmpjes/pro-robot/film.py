@@ -1307,7 +1307,7 @@ def opzet_b():
         yield 0.3
 
 
-if os.environ.get("CJ_R"):
+if os.environ.get("CJ_R") or os.environ.get("CJ_V"):
     SCHUIN = Quaternion((0, 0, 1), math.radians(18)) @ Quaternion((1, 0, 0), math.radians(80))
     ZIJ = Quaternion((0, 0, 1), math.radians(78)) @ Quaternion((1, 0, 0), math.radians(82))
 gang = verloop_b() if os.environ.get("CJ_B") else verloop_v() if os.environ.get("CJ_V") else verloop_r() if os.environ.get("CJ_R") else verloop()

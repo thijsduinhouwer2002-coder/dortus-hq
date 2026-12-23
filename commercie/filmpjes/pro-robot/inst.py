@@ -882,6 +882,12 @@ def verloop():
     pr = bpy.context.preferences
     pr.view.filebrowser_display_type = "SCREEN"
     pr.active_section = "INTERFACE"
+    sp = gebied_3d()[1].spaces.active
+    sp.clip_start, sp.clip_end = 1, 10000
+    sp.shading.color_type = "MATERIAL"
+    sp.overlay.show_bones = False
+    sp.show_region_ui = False
+    zet_weergave(Quaternion((0, 0, 1), math.radians(18)) @ Quaternion((1, 0, 0), math.radians(80)), Vector((-60, 0, 150)), 520)
     yield 1.0
     s = bpy.context.scene
     xzet(500, 500)
@@ -906,7 +912,7 @@ def verloop():
     q = yield from wacht_ocr("Repositories", vak, keer=5)
     film["metingen"]["repos"] = q
     if q:
-        x, y = q[0] + 148, q[1]
+        x, y = vak[0] + vak[2] - 25, q[1]
     else:
         y = vak[1] + 38
     yield from naar(x, y, 0.5)

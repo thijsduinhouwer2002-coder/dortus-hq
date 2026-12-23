@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        soort: [hoofd, vooraf, installeren]
+        soort: [vooraf, installeren]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/apt-snel
