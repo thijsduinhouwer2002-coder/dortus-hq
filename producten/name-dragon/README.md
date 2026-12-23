@@ -12,7 +12,7 @@ npm run build    # maakt dist/index.html, één bestand dat je kunt dubbelklikke
 | Map | Wat |
 |---|---|
 | `src/model.ts` | de afspraak: onderdelen, schuiven en downloads, in millimeter met Z omhoog |
-| `src/dragon.ts` | wat een draak extra heeft: schakels met hun draaipunt |
-| `src/shape` | de vorm van de draak en de controles daarop |
+| `src/shape` | de vorm van de draak, de letters en hoe de schakels bewegen |
+| `src/check` | controles: dicht, raakt niets, genoeg ruimte |
 | `src/export` | STL |
-| `src/ui` | de pagina, het 3D-voorbeeld en de beweging |
+| `src/ui` | de pagina, het 3D-voorbeeld en de beweging. `worker.ts` rekent de draak uit naast de pagina |
