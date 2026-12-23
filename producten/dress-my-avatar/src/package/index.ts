@@ -22,8 +22,9 @@ type Skin = { ids: Set<string>; model: string; node: number; materials: (string 
 
 const key = (guid: string, id: string) => `${guid}:${id}`;
 
-export async function readPackage(file: Uint8Array): Promise<Outfit[]> {
-  const assets = await openPackage(file);
+/** Meer pakketten tegelijk mag: de plaatjes zitten soms apart van de vormen. */
+export async function readPackage(...files: Uint8Array[]): Promise<Outfit[]> {
+  const assets = new Map((await Promise.all(files.map(openPackage))).flatMap((map) => [...map]));
   const reader = new Reader(assets);
   const ending = (asset: Asset) => asset.path.split(".").pop()!.toLowerCase();
   const bare = (path: string) => path.replace(/\.[^.]+$/, "");

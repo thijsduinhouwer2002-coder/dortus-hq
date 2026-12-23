@@ -1,6 +1,7 @@
 import { missingBones, readFigure } from "../load";
 import type { Figure, Fitted, Surface } from "../model";
 import { readPackage, type Outfit } from "../package";
+import { openZip } from "../package/zip";
 import { permissionWarnings, save } from "../save";
 import { POSES } from "./poses";
 import { replaced } from "./regions";
@@ -18,7 +19,7 @@ function element<K extends keyof HTMLElementTagNameMap>(
 
 const TEXT: Record<Slot, { label: string; hint: string }> = {
   avatar: { label: "Your avatar", hint: "VRM file" },
-  outfit: { label: "The outfit", hint: "Unity package, FBX, VRM or GLB" },
+  outfit: { label: "The outfit", hint: "Unity package, zip, FBX, VRM or GLB" },
 };
 
 /** Rekent buiten beeld, zodat de pagina blijft reageren. Plaatjes blijven hier. */
@@ -175,7 +176,7 @@ export function startApp(host: HTMLElement): void {
   function picker(slot: Slot): HTMLElement {
     const { label, hint } = TEXT[slot];
     const status = element("span", { className: "status" }, hint);
-    const input = element("input", { type: "file", accept: slot === "avatar" ? ".vrm,.glb,.fbx" : ".unitypackage,.vrm,.glb,.fbx", ariaLabel: label });
+    const input = element("input", { type: "file", accept: slot === "avatar" ? ".vrm,.glb,.fbx,.zip" : ".unitypackage,.zip,.vrm,.glb,.fbx", ariaLabel: label });
     const box = element("label", { className: "drop" }, element("strong", {}, label), status, input);
     const take = async (file?: File) => {
       if (!file) return;
@@ -203,19 +204,14 @@ export function startApp(host: HTMLElement): void {
   }
 
   async function open(slot: Slot, name: string, bytes: Uint8Array): Promise<void> {
-    if (slot === "outfit" && bytes[0] === 0x1f && bytes[1] === 0x8b) {
-      const before = pack;
-      pack = { name, bytes, outfits: await readPackage(bytes) };
-      try {
-        await openVersion(0);
-      } catch (error) {
-        pack = before;
-        throw error;
-      }
-      versions.replaceChildren(...pack.outfits.map(({ label }, i) => element("option", { value: String(i) }, label)));
-      version.hidden = pack.outfits.length < 2;
-      return;
+    if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+      const inside = await openZip(bytes, (file) => (slot === "outfit" ? /\.(unitypackage|fbx|vrm|glb)$/i : /\.(vrm|glb|fbx)$/i).test(file) && !/__MACOSX/.test(file));
+      const packages = inside.filter((file) => /\.unitypackage$/i.test(file.name));
+      if (packages.length > 0) return openPack(name, bytes, packages.map((file) => file.data));
+      if (!inside[0]) throw new Error("We found no outfit or avatar in this zip file.");
+      return open(slot, inside[0].name.split("/").pop()!, inside[0].data);
     }
+    if (slot === "outfit" && bytes[0] === 0x1f && bytes[1] === 0x8b) return openPack(name, bytes, [bytes]);
     const figure = readFigure(bytes, name);
     if (slot === "avatar" && missingBones(figure).length > 0) {
       throw new Error("This avatar has no skeleton we recognise. Try a VRM file.");
@@ -229,6 +225,19 @@ export function startApp(host: HTMLElement): void {
       pack = undefined;
       version.hidden = true;
     }
+  }
+
+  async function openPack(name: string, bytes: Uint8Array, files: Uint8Array[]): Promise<void> {
+    const before = pack;
+    pack = { name, bytes, outfits: await readPackage(...files) };
+    try {
+      await openVersion(0);
+    } catch (error) {
+      pack = before;
+      throw error;
+    }
+    versions.replaceChildren(...pack.outfits.map(({ label }, i) => element("option", { value: String(i) }, label)));
+    version.hidden = pack.outfits.length < 2;
   }
 
   async function openVersion(index: number): Promise<void> {
