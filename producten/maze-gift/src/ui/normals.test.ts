@@ -15,10 +15,10 @@ test("haakse hoeken blijven scherp en richtingen hebben lengte 1", () => {
 });
 
 test("een dun driehoekje neemt de richting over van zijn buur", () => {
-  // De laatste driehoek is 0,001 mm hoog en staat door afronding rechtop.
+  // De laatste driehoek is 0,05 mm hoog en staat door afronding rechtop.
   const part = {
     name: "plat", color: "#000000",
-    positions: new Float32Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 5, 0, -0.001]),
+    positions: new Float32Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 5, 0, -0.05]),
     indices: new Uint32Array([0, 1, 2, 1, 0, 3]),
   };
   const { normals } = shade(part, Math.PI / 6);

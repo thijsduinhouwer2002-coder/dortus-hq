@@ -1,7 +1,8 @@
 import type { Part } from "../model";
 
-/** Driehoeken met een kleinere hoogte dan dit (mm) hebben geen betrouwbare richting. */
-const SLIVER = 0.02;
+/** Lange driehoeken die lager zijn dan dit (mm) hebben door afronding geen betrouwbare richting. */
+const SLIVER = 0.15;
+const LONG = 40;
 
 /**
  * Losse driehoeken met een lichtrichting per hoek: vloeiend over ronde vlakken, scherp op randen
@@ -22,7 +23,7 @@ export function shade({ positions: p, indices }: Part, crease: number): { positi
     const longest = Math.max(Math.hypot(ux, uy, uz), Math.hypot(vx, vy, vz), Math.hypot(vx - ux, vy - uy, vz - uz));
     face.set([nx / (size || 1), ny / (size || 1), nz / (size || 1)], t * 3);
     area[t] = size;
-    thin[t] = size < SLIVER * longest || size === 0 ? 1 : 0;
+    thin[t] = size === 0 || (size < SLIVER * longest && size * LONG < longest * longest) ? 1 : 0;
     for (let k = 0; k < 3; k++) start[indices[t * 3 + k]! + 1]!++;
   }
   for (let i = 1; i < start.length; i++) start[i]! += start[i - 1]!;

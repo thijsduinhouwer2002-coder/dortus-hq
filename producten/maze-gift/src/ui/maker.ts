@@ -1,9 +1,10 @@
 import type { Model, Setting, Values } from "../model";
 import type { Assembly, GiftText } from "../shape";
+import type { Size } from "../shape/size";
 import ShapeWorker from "./worker?worker&inline";
 
-export type Info = { settings: Setting[]; maxName: number; maxMessage: number };
-export type Built = { model: Model; assembly: Assembly };
+export type Info = { settings: Setting[] };
+export type Built = { model: Model; assembly: Assembly; size: Size };
 export type Request = { text: GiftText; values: Values };
 export type Reply = { info: Info } | { failed: string } | { built: Built } | { error: string };
 

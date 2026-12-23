@@ -1,6 +1,7 @@
 import { modelToStl } from "../export/stl";
 import type { Model, Setting, Values } from "../model";
 import type { GiftText } from "../shape";
+import { fileName } from "./file-name";
 import { Maker, type Info } from "./maker";
 import { Viewer, type View } from "./viewer";
 
@@ -23,11 +24,6 @@ function element<K extends keyof HTMLElementTagNameMap>(
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
   return node;
-}
-
-export function fileName(name: string): string {
-  const safe = name.normalize("NFKD").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
-  return safe ? `maze-gift-${safe}` : "maze-gift";
 }
 
 export async function startApp(host: HTMLElement): Promise<void> {
@@ -77,8 +73,8 @@ export async function startApp(host: HTMLElement): Promise<void> {
   const values: Values = Object.fromEntries(info.settings.map((s) => [s.key, s.default]));
 
   message.before(
-    textField("Name on the box", "name", info.maxName, "Emma"),
-    textField("Message on top (optional)", "message", info.maxMessage, "Happy birthday"),
+    textField("Name on the box", "name", "Emma"),
+    textField("Message on top (optional)", "message", "Happy birthday"),
   );
   message.after(levelPicker(), wrapPicker(), sizeSettings(), howTo());
 
@@ -103,13 +99,13 @@ export async function startApp(host: HTMLElement): Promise<void> {
     };
   }
 
-  maker.onBuilt = ({ model: built, assembly }) => {
+  maker.onBuilt = ({ model: built, assembly, size }) => {
     const first = waiting.isConnected;
     waiting.remove();
     model = built;
     moving = assembly.moving;
     paint();
-    viewer?.setModel(model, assembly);
+    viewer?.setModel(model, assembly, size);
     message.textContent = "";
     settle(true);
     if (!first) return;
@@ -150,9 +146,9 @@ export async function startApp(host: HTMLElement): Promise<void> {
     return element("fieldset", { className: `field ${key}` }, element("legend", {}, label), row);
   }
 
-  function textField(label: string, key: keyof GiftText, maxLength: number, placeholder: string): HTMLElement {
+  function textField(label: string, key: keyof GiftText, placeholder: string): HTMLElement {
     const input = element("input", {
-      type: "text", maxLength, placeholder, value: text[key], autocomplete: "off", spellcheck: false,
+      type: "text", placeholder, value: text[key], autocomplete: "off", spellcheck: false,
     });
     input.addEventListener("input", () => {
       text[key] = input.value;
@@ -215,7 +211,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
       { className: "steps" },
       element("li", {}, "Print the parts as they lie in the file."),
       element("li", {}, "Put your gift inside."),
-      element("li", {}, "Hold the lid so the name is above the opening in the rim, then go through the maze backwards. Drag the bar under the preview to see the way."),
+      element("li", {}, "To close it, hold the name above the opening in the rim and follow the blue line down. Drag the bar under the preview from right to left to see every turn."),
     );
   }
 

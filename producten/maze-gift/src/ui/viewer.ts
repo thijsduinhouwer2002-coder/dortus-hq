@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import type { Model } from "../model";
+import type { Model, Part } from "../model";
 import type { Assembly } from "../shape";
+import type { Size } from "../shape/size";
 import { shade } from "./normals";
 import { Route } from "./path";
 
@@ -9,8 +10,12 @@ const BED_SIZE = 256;
 const CREASE_ANGLE = Math.PI / 6;
 const GHOST = 0.2;
 /** Ruimte in pixels die de knoppen boven en onder in beeld innemen. */
-const TOP = 64;
-const BOTTOM = 88;
+const INSETS = {
+  wide: { top: 64, bottom: 88 },
+  /** Op een telefoon staan de keuzeknoppen naast het doosje in plaats van erboven. */
+  small: { top: 14, bottom: 76 },
+};
+const GUIDE = "#0b7bff";
 
 export type View = "box" | "printer";
 /** Laat het deksel aan het eind nog een stukje zweven, zodat je ziet dat het los is. */
@@ -21,6 +26,26 @@ function liftClear(path: Assembly["path"]): Assembly["path"] {
 
 /** Waar de camera naar kijkt en van hoe ver, zodat alles precies past. */
 type Frame = { center: THREE.Vector3; radius: number; distance: number };
+
+/** Dicht zie je van de doos alleen de voet. Die driehoeken staan vooraan, zodat de rest dan weg kan blijven. */
+function footFirst(part: Part, base: number): Part {
+  const foot: number[] = [];
+  const rest: number[] = [];
+  for (let i = 0; i < part.indices.length; i += 3) {
+    const corners = part.indices.subarray(i, i + 3);
+    const inFoot = corners.every((point) => part.positions[point * 3 + 2]! <= base + 0.01);
+    (inFoot ? foot : rest).push(...corners);
+  }
+  return { ...part, indices: new Uint32Array([...foot, ...rest]) };
+}
+
+/** Aantal punten vooraan dat bij de voet hoort. */
+function footLength(positions: Float32Array, base: number): number {
+  for (let i = 0; i < positions.length; i += 9) {
+    if (Math.max(positions[i + 2]!, positions[i + 5]!, positions[i + 8]!) > base + 0.01) return i / 3;
+  }
+  return positions.length / 3;
+}
 
 type PartMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
 
@@ -34,10 +59,23 @@ export class Viewer {
   private readonly camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
   private readonly controls: OrbitControls;
   private readonly parts = new THREE.Group();
+  private readonly turntable = new THREE.Group();
   private readonly sun = new THREE.DirectionalLight(0xffffff, 2.3);
   private readonly bed = new THREE.GridHelper(BED_SIZE, 16, 0x000000, 0x000000);
   private assembly: Assembly = { closed: {}, moving: [], path: [] };
   private route = new Route([], 1);
+  /** De pen en de weg door het doolhof. Alleen in het voorbeeld, niet in het bestand. */
+  private readonly pin = new THREE.Mesh(
+    new THREE.SphereGeometry(2.3, 24, 16),
+    new THREE.MeshStandardMaterial({ color: GUIDE, roughness: 0.4 }),
+  );
+  private readonly pinHome = new THREE.Matrix4();
+  private readonly line = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: GUIDE }));
+  /** Voering achter de wand van het deksel. Vult de kier onder het deksel en dekt dunne naden af. */
+  private readonly lining = new THREE.Mesh(
+    new THREE.BufferGeometry(),
+    new THREE.MeshStandardMaterial({ roughness: 0.6 }),
+  );
   private view: View = "box";
   private progress = 0;
   private goal = 0;
@@ -73,13 +111,15 @@ export class Viewer {
     this.bed.position.z = -0.15;
     this.bed.material.transparent = true;
     this.bed.material.opacity = 0.13;
-    this.scene.add(sky, this.sun, this.sun.target, this.parts, floor, this.bed);
+    this.pin.matrixAutoUpdate = this.lining.matrixAutoUpdate = false;
+    this.turntable.add(this.parts, this.pin, this.line, this.lining);
+    this.scene.add(sky, this.sun, this.sun.target, this.turntable, floor, this.bed);
 
     new ResizeObserver(() => this.resize()).observe(host);
     this.resize();
   }
 
-  setModel(model: Model, assembly: Assembly): void {
+  setModel(model: Model, assembly: Assembly, size: Size): void {
     for (const mesh of this.meshes()) {
       mesh.geometry.dispose();
       mesh.material.dispose();
@@ -87,8 +127,9 @@ export class Viewer {
     this.parts.clear();
     this.assembly = assembly;
     for (const part of model.parts) {
-      const { positions, normals } = shade(part, CREASE_ANGLE);
+      const { positions, normals } = shade(assembly.moving.includes(part.name) ? part : footFirst(part, size.base), CREASE_ANGLE);
       const geometry = new THREE.BufferGeometry();
+      geometry.userData.foot = footLength(positions, size.base);
       geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
       const mesh = new THREE.Mesh(
@@ -101,14 +142,17 @@ export class Viewer {
       mesh.matrixAutoUpdate = false;
       mesh.geometry.computeBoundingBox();
       this.parts.add(mesh);
+      if (part.name === assembly.moving[0]) this.lining.material.color.set(part.color);
     }
     const box = this.box("box", 0);
     this.route = new Route(liftClear(assembly.path), box.isEmpty() ? 1 : (box.max.x - box.min.x) / 2);
+    this.setGuides(assembly.path, size);
     this.place();
   }
 
   setColor(partName: string, color: string): void {
     for (const mesh of this.meshes()) if (mesh.name === partName) mesh.material.color.set(color);
+    if (partName === this.assembly.moving[0]) this.lining.material.color.set(color);
     this.requestRender();
   }
 
@@ -153,7 +197,8 @@ export class Viewer {
   private fit(box: THREE.Box3): Frame {
     const center = box.getCenter(new THREE.Vector3());
     const { clientHeight } = this.host;
-    const free = clientHeight > 0 ? Math.max(0.4, (clientHeight - TOP - BOTTOM) / clientHeight) : 1;
+    const { top, bottom } = this.insets();
+    const free = clientHeight > 0 ? Math.max(0.4, (clientHeight - top - bottom) / clientHeight) : 1;
     const half = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
     const back = this.direction();
     const right = new THREE.Vector3(0, 0, 1).cross(back).normalize();
@@ -173,6 +218,38 @@ export class Viewer {
       );
     }
     return { center, distance, radius: box.getBoundingSphere(new THREE.Sphere()).radius };
+  }
+
+  private setGuides(path: Assembly["path"], size: Size): void {
+    const at = (turn: number, lift: number, radius: number) => {
+      const angle = size.front + turn;
+      return new THREE.Vector3(radius * Math.cos(angle), radius * Math.sin(angle), size.firstRow + lift);
+    };
+    this.pinHome.setPosition(at(0, 0, size.outer - size.depth / 2));
+
+    const inGroove = size.outer - size.depth + 0.8;
+    const points: THREE.Vector3[] = [];
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1]!;
+      const b = path[i]!;
+      const steps = Math.max(1, Math.ceil(Math.abs(b.turn - a.turn) / 0.06));
+      for (let s = i === 1 ? 0 : 1; s <= steps; s++) {
+        const lift = Math.min(a.lift + ((b.lift - a.lift) * s) / steps, size.top - size.firstRow);
+        points.push(at(a.turn + ((b.turn - a.turn) * s) / steps, lift, inGroove));
+      }
+    }
+    const route = new THREE.CurvePath<THREE.Vector3>();
+    for (let i = 1; i < points.length; i++) {
+      if (!points[i]!.equals(points[i - 1]!)) route.add(new THREE.LineCurve3(points[i - 1]!, points[i]!));
+    }
+    this.line.geometry.dispose();
+    this.line.geometry = new THREE.TubeGeometry(route, points.length * 3, 0.7, 8);
+
+    const height = size.ceiling - size.base - 0.2;
+    this.lining.geometry.dispose();
+    this.lining.geometry = new THREE.CylinderGeometry(size.sleeve + 0.05, size.sleeve + 0.05, height, 128, 1, true)
+      .rotateX(Math.PI / 2)
+      .translate(0, 0, size.base + height / 2);
   }
 
   private meshes(): PartMesh[] {
@@ -235,8 +312,11 @@ export class Viewer {
       }
       mesh.material.opacity = ghost ? opacity : 1;
       mesh.castShadow = !ghost;
+      const onlyFoot = this.view === "box" && this.progress === 0 && !this.assembly.moving.includes(mesh.name);
+      mesh.geometry.setDrawRange(0, onlyFoot ? (mesh.geometry.userData.foot as number) : Infinity);
       mesh.renderOrder = ghost ? 1 : 0;
     }
+    this.placeGuides(opacity < 1);
     this.bed.visible = this.view === "printer";
 
     const now = this.frameNow();
@@ -251,6 +331,27 @@ export class Viewer {
     this.framed = this.parts.children.length > 0 ? now : this.framed;
     this.placeSun(now);
     this.requestRender();
+  }
+
+  private placeGuides(seeThrough: boolean): void {
+    const opening = this.view === "box";
+    // Het doosje draait onder het deksel, zodat de naam en de pen steeds vooraan blijven.
+    this.turntable.rotation.z = opening ? -this.route.pose(this.progress).turn : 0;
+    this.pin.visible = opening && seeThrough;
+    this.line.visible = opening && this.progress > 0;
+    this.lining.visible = !seeThrough;
+
+    const cover = this.assembly.moving[0];
+    if (cover === undefined) return;
+    const fromClosed = this.matrix(cover, this.view, this.progress)
+      .multiply(this.matrix(cover, "box", 0).invert());
+    this.lining.matrix.copy(fromClosed);
+    this.pin.matrix.copy(fromClosed).multiply(this.pinHome);
+    this.lining.matrixWorldNeedsUpdate = this.pin.matrixWorldNeedsUpdate = true;
+  }
+
+  private insets(): { top: number; bottom: number } {
+    return this.host.clientHeight < 440 ? INSETS.small : INSETS.wide;
   }
 
   private placeSun({ center, radius }: Frame): void {
@@ -270,7 +371,8 @@ export class Viewer {
     const before = this.camera.aspect;
     this.renderer.setSize(clientWidth, clientHeight);
     this.camera.aspect = clientWidth / clientHeight;
-    this.camera.setViewOffset(clientWidth, clientHeight, 0, (BOTTOM - TOP) / 2, clientWidth, clientHeight);
+    const { top, bottom } = this.insets();
+    this.camera.setViewOffset(clientWidth, clientHeight, clientWidth < 360 ? -20 : 0, (bottom - top) / 2, clientWidth, clientHeight);
     if (Math.abs(before - this.camera.aspect) > 0.2) this.resetView();
     this.requestRender();
   }

@@ -1,4 +1,5 @@
 import * as shape from "../shape";
+import { measure } from "../shape/size";
 import type { Built, Info, Reply, Request } from "./maker";
 
 /** Rekent het doosje uit buiten de pagina om, zodat die niet hapert tijdens het typen. */
@@ -14,6 +15,7 @@ scope.onmessage = ({ data: { text, values } }) => {
     const built: Built = {
       model: shape.mazeGift(text).build(values),
       assembly: shape.assembly(text, values),
+      size: measure(values),
     };
     scope.postMessage(
       { built },
@@ -28,8 +30,6 @@ shape.ready.then(
   () => {
     const info: Info = {
       settings: shape.mazeGift({ name: "", message: "" }).settings,
-      maxName: shape.maxName,
-      maxMessage: shape.maxMessage,
     };
     scope.postMessage({ info });
   },
