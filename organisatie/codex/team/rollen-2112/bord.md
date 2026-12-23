@@ -480,3 +480,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 23 dec 20:42 NL OPDRACHT THIJS: onderzoeken hoe Shorts echt menselijker worden, muziek niet top. V1 onderzoekt (v1-menselijke-shorts-2312.md). Paars sjabloon niet meer gebruiken. D35 klaar (veilige deel Click Joints-pagina), D36 keurt.
 - 23 dec 20:58 NL V1 klaar: Shorts menselijker (ongelijke knippen, gewone zin over iets echts, muziek van een echte artiest). Script proef 'ugly or fine?' staat klaar.
 - 23 dec 21:00 NL Cloudproject over 20.000 euro: met Click Joints alleen ruim 12 jaar; advies alles op MakerWorld-actie met de roos (kans 10%, GOK). HP-chat: niet eens; wijst op Adaptive Auto Skinning (1.300+) als bewijs voor Click Bind, vraagt vergelijking. Koersbesluit is aan Thijs.
+- 23 dec 21:11 NL agentronde: gestart V2 (montage Short 'ugly or fine?'), D37 (kat-piloot in filmfabriek), D38 (links van eigen pagina's naar dortus.com, want Google kent ze niet).
