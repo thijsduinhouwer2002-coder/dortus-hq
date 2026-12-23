@@ -2,8 +2,8 @@ import sys,types,math,os,glob,time
 sys.path.insert(0,'/home/user/dortus-hq/producten/mimic-maker')
 import bpy, numpy as np
 from mathutils import Vector, Matrix
-D=dict(front='-Y',auto_height=True,height=.55,smile=.5,lips=1,mouth_depth=1,teeth='FANGS',tooth_size=1,tooth_count=1,tongue=True,tongue_size=1,eyes=2,eye_size=1,pupil='SLIT',style='FLESH',opening=1,seed=1)
-def opt(**k): return types.SimpleNamespace(**{**D,**k})
+D=dict(front='-Y',auto_height=True,height=.55,smile=.5,lips=1,mouth_depth=1,teeth='FANGS',tooth_size=1,tooth_count=1,tongue=True,tongue_size=1,eyes=2,eye_size=1,pupil='SLIT',style='FLESH',opening=1,seed=1,detail='MEDIUM')
+def opt(**k): return types.SimpleNamespace(**{**D,'detail':os.environ.get('DET',D['detail']),**k})
 def find(n):
     for r,_,fs in os.walk('/home/user/m'):
         for f in fs:

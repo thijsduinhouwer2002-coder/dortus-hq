@@ -20,6 +20,10 @@ STYLES = {
 }
 FRONT = {'-Y': 0.0, '+X': -math.pi / 2, '+Y': math.pi, '-X': math.pi / 2}
 MAX_FACES = 1_500_000
+# how fine the new parts are: outline, gum surface, lip, tooth, eyeball, pupil, eyelid, tongue, cut
+DETAIL = {'LOW': dict(line=.075, gum=.15, lip=4, tooth=(4, 2), ball=(5, 8), disc=8, lid=(6, 2), tongue=(6, 1), cut=5),
+          'MEDIUM': dict(line=.045, gum=.09, lip=5, tooth=(5, 3), ball=(7, 12), disc=12, lid=(8, 4), tongue=(8, 2), cut=9),
+          'HIGH': dict(line=.028, gum=.055, lip=8, tooth=(7, 5), ball=(10, 16), disc=20, lid=(12, 6), tongue=(12, 3), cut=14)}
 TONGUE = 8
 
 
@@ -175,6 +179,7 @@ def find_mouth(co, tris, bvh, opt):
     if c is None:
         raise MimicError("No room for a mouth at this height. Move the Mouth Height slider")
     m = Mouth()
+    m.q = q = DETAIL[opt.detail]
     m.H, m.h = H, h
     m.w, m.d = np.ptp(c[:, 0]), np.ptp(c[:, 1])
     m.xc, m.yback, m.yfront = (c[:, 0].min() + c[:, 0].max()) / 2, c[:, 1].max(), c[:, 1].min()
@@ -188,8 +193,8 @@ def find_mouth(co, tris, bvh, opt):
     if s2.ok:
         s = s2.largest()
     m.lip = .028 * m.S * opt.lips
-    m.outline = s.contour(m.S * .028)
-    m.inner = s.contour(m.S * .035, inset=.02 * m.S)
+    m.outline = s.contour(m.S * q['line'])
+    m.inner = s.contour(m.S * q['line'] * 1.2, inset=.02 * m.S)
     if m.inner is None or m.outline is None:
         raise MimicError("No room for a mouth at this height. Move the Mouth Height slider")
     return m
@@ -198,17 +203,24 @@ def find_mouth(co, tris, bvh, opt):
 def cut(bm, m):
     """Split along the smile. Returns (lower verts, upper verts)."""
     tag = bm.verts.layers.int.new('mm_up')      # before anything is stored: a new layer moves the points
-    size = m.S / 14
+    size = m.S / m.q['cut']
     for _ in range(6):
         co = np.array([v.co for v in bm.verts])
         g = co[:, 2] - m.f(co[:, 0], co[:, 1])
         bm.verts.index_update()
         long = []
-        band = abs(m.smile) * 1.6 + 1e-9
-        for e in bm.edges:
-            a, b = g[e.verts[0].index], g[e.verts[1].index]
-            if min(a, b) < band and max(a, b) > -band and e.calc_length() > size:
-                long.append(e)
+        # only faces the cut goes through, or could touch because a straight edge can't follow the curve
+        gl = g.tolist()
+        for f in bm.faces:
+            h = [gl[v.index] for v in f.verts]
+            lo, hi = min(h), max(h)
+            if lo > 0 or hi < 0:
+                x, y = [v.co.x for v in f.verts], [v.co.y for v in f.verts]
+                sag = abs(m.smile) * (((max(x) - min(x)) / m.w) ** 2 + ((max(y) - min(y)) / m.d) ** 2)
+                if lo > sag or hi < -sag:
+                    continue
+            long += [e for e in f.edges if e.calc_length() > size]
+        long = list(set(long))
         if not long or len(bm.faces) > 400_000 or m.smile == 0:
             break
         faces = [f for f in {f for e in long for f in e.link_faces} if len(f.verts) > 3]
@@ -292,14 +304,14 @@ def grow_mouth(P, m, bvh, opt, rng):
     c = m.inner
     n = len(c)
     # points inside the outline for a clean gum surface
-    step = m.S * .055
+    step = m.S * m.q['gum']
     gx, gy = np.meshgrid(np.arange(c[:, 0].min(), c[:, 0].max(), step), np.arange(c[:, 1].min(), c[:, 1].max(), step), indexing='ij')
     gx = gx + (np.arange(gx.shape[1]) % 2) * step * .5
     g = np.stack([gx.ravel(), gy.ravel()], 1)
     g = g[shape.inside(c, g)]
     if len(g):
         g = g[shape.dist_to(c, g) > step * .6]
-    reach = max(.24 * min(m.w, m.d), step)
+    reach = max(.24 * min(m.w, m.d), step * .8)
     ring = shape.resample(c - shape.normals2(c) * reach, step)      # clean edge between gums and throat
     ring = ring[shape.inside(c, ring)]
     if len(ring):
@@ -333,7 +345,7 @@ def grow_mouth(P, m, bvh, opt, rng):
     # lips
     o = m.outline
     nrm = shape.normals2(o)
-    k = 8
+    k = m.q['lip']
     wob = 1 + .16 * np.sin(np.arange(len(o)) * 2 * math.pi * max(3, round(len(o) / 9)) / len(o)) + rng.uniform(-.1, .1, len(o))
     r = m.lip * wob
     mid = o - nrm * (r * .25)[:, None]
@@ -365,9 +377,9 @@ def grow_mouth(P, m, bvh, opt, rng):
             P.add(np.vstack(rows), fs, GUM, ws)
 
 
-def tooth(base, out, down, length, width, thick, curve, round_tip):
+def tooth(base, out, down, length, width, thick, curve, round_tip, fine):
     """A tooth from base in direction down (+1 up, -1 down), curling in."""
-    k, rows = 7, 5
+    k, rows = fine
     tan = np.array([-out[1], out[0]])
     vs = []
     a = np.arange(k) * 2 * math.pi / k
@@ -431,14 +443,14 @@ def grow_teeth(P, m, bvh, opt, rng):
             L = min(L, max(.8 * opp[2][near], .07 * m.S))
             zz = float(m.f(b[0], b[1])) + sg * m.lip * .9
             w = wd * rng.uniform(.85, 1.1)
-            v, fc = tooth(np.array([b[0], b[1], zz]), nn, -sg, L + m.lip, w, w * (.75 if not rnd else .6), curl, rnd)
+            v, fc = tooth(np.array([b[0], b[1], zz]), nn, -sg, L + m.lip, w, w * (.75 if not rnd else .6), curl, rnd, m.q['tooth'])
             P.add(v, fc, TEETH, 'teeth_up' if sg > 0 else 'teeth_low')
             count += 1
     return count
 
 
 def grow_tongue(P, m, opt):
-    k, per = 12, 3
+    k, per = m.q['tongue']
     L = m.tl
     n = TONGUE * per + 1
     y0 = m.yback - .26 * m.d
@@ -503,9 +515,8 @@ def disc(r, rx, rz, seg=20):
     return np.array(v), f
 
 
-def lid(r, up):
+def lid(r, up, na, nb):
     """Half a shell with a thick rim; closed when built, rotates open around X."""
-    na, nb = 12, 6
     v, f = [], []
     for rr in (r * 1.17, r * 1.03):
         for i in range(nb + 1):
@@ -601,15 +612,15 @@ def place_eyes(m, co, up, bvh, opt, rng):
 
 def grow_eyes(P, m, opt):
     for i, (p, r, _) in enumerate(m.eyes, 1):
-        v, f = ball(r)
+        v, f = ball(r, *m.q['ball'])
         P.add(v + p, f, WHITE, f'eye_{i}_ball')
         q = {'ROUND': (.30, .30), 'SLIT': (.13, .52), 'GOAT': (.50, .15)}[opt.pupil]
-        v, f = disc(r * 1.012, r * .62, r * .62)
+        v, f = disc(r * 1.012, r * .62, r * .62, m.q['disc'])
         P.add(v + p, f, IRIS, f'eye_{i}_ball')
-        v, f = disc(r * 1.024, r * q[0], r * q[1])
+        v, f = disc(r * 1.024, r * q[0], r * q[1], m.q['disc'])
         P.add(v + p, f, PUPIL, f'eye_{i}_ball')
         for up, bone in ((True, 'lid_up'), (False, 'lid_low')):
-            v, f = lid(r, up)
+            v, f = lid(r, up, *m.q['lid'])
             P.add(v + p, f, LID, f'eye_{i}_{bone}')
 
 
@@ -770,9 +781,10 @@ def make_mimic(context, objects, opt, name=None):
     rig['mimic_mesh'] = ob.name
     rig['mimic_name'] = short
     rig['mimic_faces'] = prop_faces
+    rig['mimic_tris'] = sum(len(p.vertices) - 2 for p in me.polygons)
     rig['mimic_place'] = [x for r in rig.matrix_world for x in r]
     rig['mimic_id'] = uuid.uuid4().hex
     m.weak = m.S < .28 * max(m.H, np.ptp(co[:, 0]), np.ptp(co[:, 1]))
     acts = clips.make_all(context, rig, m, opt, short)
-    info = {'teeth': teeth, 'eyes': len(m.eyes), 'height': m.h / m.H, 'prop_faces': prop_faces, 'faces': len(me.polygons), 'clips': [a.name for a in acts], 'mouth': m, 'mesh': ob, 'weak': bool(m.weak)}
+    info = {'teeth': teeth, 'eyes': len(m.eyes), 'height': m.h / m.H, 'prop_faces': prop_faces, 'faces': len(me.polygons), 'tris': sum(len(p.vertices) - 2 for p in me.polygons), 'clips': [a.name for a in acts], 'mouth': m, 'mesh': ob, 'weak': bool(m.weak)}
     return rig, info

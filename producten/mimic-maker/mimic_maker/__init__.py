@@ -41,7 +41,7 @@ def _later():
 
 
 KEYS = ('front', 'auto_height', 'height', 'smile', 'lips', 'mouth_depth', 'opening', 'teeth', 'tooth_size', 'tooth_count',
-        'tongue', 'tongue_size', 'eyes', 'eye_size', 'pupil', 'style', 'seed')
+        'tongue', 'tongue_size', 'eyes', 'eye_size', 'pupil', 'style', 'seed', 'detail')
 
 
 class MimicSettings(bpy.types.PropertyGroup):
@@ -68,6 +68,8 @@ class MimicSettings(bpy.types.PropertyGroup):
         ('FLESH', "Flesh", "Red gums, yellow eyes"), ('VENOM', "Venom", "Green gums, red eyes"), ('VOID', "Void", "Purple gums, bright blue eyes"),
         ('CANDY', "Candy", "Pink and cheerful"), ('UNDEAD', "Undead", "Grey gums, green eyes")])
     seed: IntProperty(name="Variation", default=1, min=0, update=changed, description="Another number gives other teeth and extra eyes")
+    detail: EnumProperty(name="Detail", default='MEDIUM', update=changed, description="How fine the new parts are", items=[
+        ('LOW', "Low", "For phones, or a room full of mimics"), ('MEDIUM', "Medium", "For most games"), ('HIGH', "High", "For close-ups and film")])
     live: BoolProperty(name="Update While I Drag", default=True, description="Rebuild the selected mimic when you change a setting. Changes you made to the mimic by hand are lost")
     together: BoolProperty(name="Selection Is One Prop", default=False, description="On: all selected parts become one mimic. Off: every selected object becomes its own mimic")
     folder: StringProperty(name="Folder", subtype='DIR_PATH', default='//', description="Where the files go")
@@ -366,7 +368,7 @@ class MIMIC_PT_main(Side, bpy.types.Panel):
         L, s = self.layout, context.scene.mimic
         rig = rig_of(context.object)
         if rig:
-            L.label(text=rig.name, icon='ARMATURE_DATA')
+            L.label(text=f"{rig.name}: {rig.get('mimic_tris', 0):,} triangles", icon='ARMATURE_DATA')
             row = L.row(align=True)
             row.scale_y = 1.5
             row.operator('mimic.random', icon='FILE_REFRESH')
@@ -398,6 +400,7 @@ class MIMIC_PT_look(Side, bpy.types.Panel):
         L.use_property_decorate = False
         L.prop(s, 'style')
         L.prop(s, 'seed')
+        L.prop(s, 'detail')
         c = L.column(heading="Mouth", align=True)
         c.prop(s, 'auto_height')
         r = c.row()
