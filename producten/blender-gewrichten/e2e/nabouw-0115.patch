@@ -1,7 +1,7 @@
-diff --git a/a/blender_manifest.toml b/b/blender_manifest.toml
+diff --git a/blender_manifest.toml b/blender_manifest.toml
 index 6316538..3235022 100644
---- a/a/blender_manifest.toml
-+++ b/b/blender_manifest.toml
+--- a/blender_manifest.toml
++++ b/blender_manifest.toml
 @@ -1,11 +1,11 @@
  schema_version = "1.0.0"
  id = "click_joints"
@@ -16,10 +16,10 @@ index 6316538..3235022 100644
  tags = ["Mesh", "Modeling", "Sculpt"]
  blender_version_min = "4.2.0"
  license = ["SPDX:GPL-3.0-or-later"]
-diff --git a/a/paneel.py b/b/paneel.py
+diff --git a/paneel.py b/paneel.py
 index 8435555..f61fcf7 100644
---- a/a/paneel.py
-+++ b/b/paneel.py
+--- a/paneel.py
++++ b/paneel.py
 @@ -1,5 +1,6 @@
  """Zijbalk (N), tabblad Click Joints: drie genummerde stappen met elk één grote knop."""
  import math

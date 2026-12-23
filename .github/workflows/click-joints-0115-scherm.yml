@@ -3,7 +3,7 @@ name: Click Joints 0.1.15, schermen voor en na (tijdelijk)
 on:
   push:
     branches: ["claude/project-thread-um771v"]
-    paths: ["producten/blender-gewrichten/e2e/scherm_0115.py", ".github/workflows/click-joints-0115-scherm.yml"]
+    paths: ["producten/blender-gewrichten/e2e/nabouw-0115.patch", "producten/blender-gewrichten/e2e/scherm_0115.py", ".github/workflows/click-joints-0115-scherm.yml"]
 
 permissions:
   contents: read
