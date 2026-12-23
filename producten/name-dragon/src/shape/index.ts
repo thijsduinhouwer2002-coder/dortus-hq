@@ -6,6 +6,7 @@ import { MAX_ANGLE } from "./joint";
 import { scope, type Solid } from "./kernel";
 import { buildLink, linkLength, type Kind, type Point } from "./link";
 import { readName } from "./name";
+import { tidy, type Tidied } from "./tidy";
 
 export { cleanName, MAX_NAME_LENGTH, readName, type Name } from "./name";
 export { MAX_ANGLE } from "./joint";
@@ -59,18 +60,37 @@ function cached(key: string, build: () => { body: Solid; accents: Solid[]; trims
   if (known) return known;
   const mesh = scope((): Mesh => {
     const { body, accents, trims } = build();
-    const { vertProperties, triVerts, runIndex, runOriginalID } = body.simplify(0.004).getMesh();
-    const runs = (from: Solid[]): Run[] => {
-      const ids = new Set(from.map((solid) => solid.originalID()));
-      return Array.from(runOriginalID, (id, i): Run | undefined =>
-        ids.has(id) && runIndex[i + 1]! > runIndex[i]! ? [runIndex[i]!, runIndex[i + 1]! - runIndex[i]!] : undefined,
-      ).filter((run) => run !== undefined);
+    let clean = finish(body, [accents, trims], 0.01);
+    // Blijft er een plat driehoekje over, dan lukt het bijna altijd met iets andere afronding.
+    for (const tolerance of [0.006, 0.015, 0.003, 0.02]) {
+      if (clean.flat === 0) break;
+      const other = finish(body, [accents, trims], tolerance);
+      if (other.flat < clean.flat) clean = other;
+    }
+    const run = (tag: number): Run[] => {
+      const first = clean.tags.indexOf(tag);
+      return first < 0 ? [] : [[first * 3, (clean.tags.lastIndexOf(tag) - first + 1) * 3]];
     };
-    return { positions: vertProperties.slice(), indices: triVerts.slice(), accents: runs(accents), trims: runs(trims) };
+    return { positions: clean.positions, indices: clean.indices, accents: run(1), trims: run(2) };
   });
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value!);
   cache.set(key, mesh);
   return mesh;
+}
+
+/** Haalt de driehoeken op, met per driehoek 0 voor het lijf en daarna het nummer van de groep plus één. */
+function finish(body: Solid, groups: Solid[][], tolerance: number): Tidied {
+  const { vertProperties, triVerts, runIndex, runOriginalID } = body.simplify(tolerance).getMesh();
+  const tags = new Uint8Array(triVerts.length / 3);
+  groups.forEach((group, tag) => {
+    const ids = new Set(group.map((solid) => solid.originalID()));
+    runOriginalID.forEach((id, i) => {
+      if (ids.has(id)) tags.fill(tag + 1, runIndex[i]! / 3, runIndex[i + 1]! / 3);
+    });
+  });
+  // Door afronding kan de onderkant een haartje naast 0 uitkomen. Op het bed moet hij echt vlak zijn.
+  for (let i = 2; i < vertProperties.length; i += 3) if (Math.abs(vertProperties[i]!) < 0.02) vertProperties[i] = 0;
+  return tidy({ positions: vertProperties, indices: triVerts, tags });
 }
 
 /** De schakels tussen kop en staart: nek, voorpoten, naam, achterpoten en staart. */

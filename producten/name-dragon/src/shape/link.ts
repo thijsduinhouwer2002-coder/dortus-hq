@@ -97,7 +97,7 @@ export function buildLink(shape: LinkShape): { body: Solid; accents: Solid[]; tr
 
 /** Een korte poot met drie tenen, plat op het bed. */
 function leg(length: number, b: Joint, s: number): Solid {
-  const h = b.half, x = length - 4.5 * s;
+  const h = b.half, x = length - 8.5 * s;
   const thigh = pair(
     [x - 4.5 * s, h - 3 * s, 0], [x + 4 * s, h - 3 * s, 0], [x - 4 * s, h - 3 * s, 8.2 * s], [x + 3 * s, h - 3 * s, 8.6 * s],
     [x - 2.5 * s, h + 2.6 * s, 0], [x + 3 * s, h + 2.2 * s, 0], [x - 1.6 * s, h + 2 * s, 6 * s], [x + 2.2 * s, h + 1.4 * s, 6.6 * s],

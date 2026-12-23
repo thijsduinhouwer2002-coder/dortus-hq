@@ -16,6 +16,13 @@ kernel.setup();
 
 export const Solid = kernel.Manifold;
 export const Flat = kernel.CrossSection;
+/** Maakt van driehoeken weer een vorm om mee te rekenen. */
+export function solidFrom(positions: Float32Array, indices: Uint32Array): Solid {
+  const mesh = new kernel.Mesh({ numProp: 3, vertProperties: positions, triVerts: indices });
+  mesh.merge();
+  return new Solid(mesh);
+}
+
 export type Solid = Manifold;
 export type Flat = CrossSection;
 

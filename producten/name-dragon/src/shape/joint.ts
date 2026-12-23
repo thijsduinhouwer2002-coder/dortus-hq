@@ -94,7 +94,7 @@ export function pocket(j: Joint): Solid {
   const { clearance: c } = j;
   const r = j.ring + c + 0.02, roof = j.height + c;
   const around = lathe([
-    [0, -1], [r + BED, -1], [r + BED, 0], [r, BED], [r, j.height - j.bevel + c * 0.42], [r - j.bevel, roof + 0.001], [0, roof + 0.001],
+    [0, -1], [r + BED, -1], [r + BED, 0], [r, BED], [r, j.height - j.bevel + c * 0.42], [r - j.bevel, roof], [0, roof],
   ]);
   // Boven de opening loopt het dak naar achteren schuin omhoog, dan hoeft er geen steun onder.
   const edge = j.round + 1;
