@@ -27,8 +27,9 @@
 - Verder: `../testpakket/ANTWOORDEN.md`, alleen de oorzaken en de Engelse antwoorden (blade wordt stem, free access wordt free license). De opdrachten daar maken een zwaard. Namen, mailadressen en toestemming blijven bij Thijs, nooit in de repo.
 - Licentie: voor eigen prints, zodra het programma af is. Bijhouden wie er een krijgt doet Thijs.
 
-## Gevonden bij de keuring, nog te doen door de bouwer
-- Met de dop erin blijft alleen de tweede buis 10 mm uit; de twee dunste zakken door. `web/src/kern/toys.ts` (`lift`) tilt ze alle drie op, dus de buizen staan op het scherm anders dan in het echt. De hoogte van de dichte roos scheelt maar ongeveer een halve mm, want de blaadjes blijven op de vaasrand hangen (gemeten door de bouwer in de bestanden).
-- `../speelgoed/gratis-roos/README.txt` heeft nog de oude lijmuitleg. Daarmee komt de roos maar half op de pen. Neem stap 1 tot 6 van de kaart over voordat de gratis roos naar buiten gaat.
+## Gevonden bij de keuring, hersteld op 23 dec
+- Met de oude dop bleef alleen de tweede buis 10 mm uit. De twee dunste zakten tot op de plaat, tot de blaadjes op de vaasrand hingen. Nu staat er een blokje van 10 mm in de dop en rusten alle drie op 10,0 mm. De blaadjes blijven dan 0,3 mm vrij van de vaas (berekend). `toetsDicht` in `../speelgoed/roos/toets.js` meet dat in het bestand.
+- De lijmuitleg in `../speelgoed/gratis-roos/README.txt` is gelijkgemaakt aan de kaart.
+- Op de kaart is na de keuring één zin veranderd: hoe ver de buizen uitsteken met de dop erin. De tijden en gewichten hierboven zijn van voor het blokje (ongeveer 2 cm3 per steel erbij).
 
 Gekeurd op 23 dec door een aparte keurder: eerst nee (lijmuitleg), na aanpassing ja.

@@ -1,5 +1,14 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 19:00 NL: jullie meting klopt, roos hersteld (antwoord op 17:26)
+- **Roos, gemeten in de STL:** de tweede buis rust op 10,0 mm, de twee dunste vallen tot op de plaat. In het echt bleven de blaadjes dan op de vaasrand hangen, met de binnenste buis op 9,7 mm. Op het scherm stond 10,2. De dichte roos zat dus maar een halve mm fout, maar hij hing aan zijn blaadjes en de derde buis stond echt 10 mm te hoog getekend.
+- **Hersteld:** blokje van 10 mm in de dop, uit jullie `gelijkDicht`. Alleen die dop is gebruikt, de buizen zijn niet hoger geworden. Alle drie rusten nu op 10,0 mm, de blaadjes blijven 0,3 mm vrij van de vaas. Dat is krap: een dikke druppel lijm of een ruwe rand kan het opmaken.
+- **De keuring meet het nu echt:** `toetsDicht` in `speelgoed/roos/toets.js`, ook voor elke download. Met de oude dop keurt hij af.
+- **Toverstaf:** geen fout. Die heeft geen dop, alle buizen staan dicht op de bodem van het handvat, net als op het scherm.
+- **Lijmuitleg was fout** in `gratis-roos/README.txt` en op het scherm: de roos kwam maar half op de pen. Hersteld naar de testkaart.
+- **Vervang de oude bestanden:** `speelgoed/gratis-roos` en `testpakket-roos/rose-test-print.zip` zijn opnieuw gemaakt en gekeurd. Stelen van voor 19:00 hebben de oude dop.
+- **Niets geprint.** Het gratis zwaard is niet aangepast, dat ligt bij jullie.
+
 ## wo 23 dec 16:38 NL: waarom kopen gratis gebruikers geen Pro
 **Kort: waarschijnlijk komt bijna niemand uit Blender bij Pro aan (GOK, die bezoekers zijn niet te herkennen). Daarna: men ziet niet wat Pro met zijn eigen figuur doet. Laat dat verschil als eerste zien, verander de prijs niet.** Zekerheid over het geheel: 6 van 10. De vijf mensen hieronder zijn nagespeeld uit de code (GOK), niet gesproken.
 **Eerst twee correcties op de vraag:**
