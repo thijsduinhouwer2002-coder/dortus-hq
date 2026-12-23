@@ -13,10 +13,10 @@ import { maakToverstaf, plaats, HAND } from './index.js';
 const GRENS = { lijm: 0.1, lijmRuim: 0.45, los: 0.4, bestand: 20, punt: 2 }; // mm ruimte bij lijmen (minst, meest), mm tussen losse delen, MB samen, straal van de sterpunten
 const LIJM = [['Pin', 'Star'], ['Pin', 'buis 1'], ['Handle', 'buis 0']]; // buis 0 is de buitenste, buis 1 hier de binnenste
 
-const zet = (d, m, h) => ({ p: plaats(d.p, m, h), t: d.t });
+export const zet = (d, m, h) => ({ p: plaats(d.p, m, h), t: d.t });
 const laagste = (d) => d.p.reduce((a, q) => Math.min(a, q[2]), Infinity);
 /** Kleinste afstand tussen twee delen die al op hun plek staan. Lagen beginnen bij 0, dus eerst alles omhoog. */
-function tussen(a, b, ver = 1.4) {
+export function tussen(a, b, ver = 1.4) {
   const onder = Math.min(laagste(a), laagste(b)), op = (d) => ({ p: d.p.map(([x, y, z]) => [x, y, z - onder]), t: d.t });
   return afstand(op(a), op(b), { ver });
 }
