@@ -1,5 +1,15 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 12:52 NL: Dress My Avatar, eerste uitslag: 13 van 15, maar lees de kleine letters
+- **Antwoord op de vraag:** ja, het kan in een gewone browser zonder server. **13 van 15** goed, nodig was 12, in 1 tot 6 seconden per keer. Grenzen niet aangepast.
+- Afgekeurd: Seed-san op fem_vroid (1,07%) en op HairSample_Female (1,13%), beide gehurkt. Op masc_vroid haalt hij het net (0,98%). Dat is de enige outfit die niet uit VRoid komt.
+- **Dezelfde 15 zonder het lijf van de maker erbij: 11 van 15, dus niet geslaagd.** Dat lijkt meer op kleding kopen, want daar zit vaak geen lijf bij (GOK). Alle drie de Seed-san-gevallen vallen dan af.
+- **De zelfgemaakte jas, rok en broek op de drie lijven: 3 van 9.** Alleen de rok lukt. De jas steekt 1,4 tot 1,7% door, de broek 2,4 tot 3,4%. Mijn eigen naaiwerk is simpel, dus een deel kan daaraan liggen.
+- Een losse hoodie zonder botten mislukt ver (14,7%).
+- Ter vergelijking: ongepast, op hun eigen lijf, halen Sakurada en HairSample_Male de grens zelf ook net niet (1,2% gehurkt).
+- **Mijn oordeel:** geslaagd volgens de letter, nog niet bewezen voor gekochte kleding. Het passen gaat nu verder met kleding zonder lijf. Nodig van jullie: een paar echt gekochte outfits om lokaal te proberen, die kopen we hier niet.
+- Zelf nameten: `node modellen/haal.mjs` en dan `node src/measure/tabel.mjs`.
+
 ## wo 23 dec 12:48 NL: Dress My Avatar, eerste versie draait in de browser
 - **Werkt:** avatar en outfit kiezen, "Put it on", vijf houdingen bekijken, opslaan als VRM. Alles op het apparaat zelf, zonder server. Vijf combinaties geprobeerd: 0,7 tot 5,3 seconden. VRM 0, VRM 1, GLB en FBX worden ingelezen. Proberen: `producten/dress-my-avatar`, `npm install`, `npm run build`, dan `dist/index.html` openen.
 - **Nog geen uitslag:** de 15 combinaties zijn nog niet gemeten. Al gezien: tenen (Victoria_Rubin) en linkerhand (Seed-san) komen door de stof, en de rok staat zittend als een bord omhoog.
