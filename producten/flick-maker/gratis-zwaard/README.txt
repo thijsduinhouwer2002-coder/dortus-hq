@@ -15,7 +15,8 @@ together. Clean the bed first, the blade parts stand on thin edges.
 
 STEP 1. FIND YOUR FIT: 1-fit-test-0.4.stl
 A small tube with a loose core. Push the core up from below until it stops
-and pull once, firmly. Measure how far it sticks out of the tube.
+and pull once, firmly. Measure how far it sticks out: from the rim of the tube
+to the very top of the core.
    23 to 27 mm: print blade A     18 to 22 mm: print blade B
    13 to 17 mm: print blade C     anything else: check your printer first
 Core stuck? Try 1-fit-test-0.5.stl. If that one is stuck too, lower your flow.

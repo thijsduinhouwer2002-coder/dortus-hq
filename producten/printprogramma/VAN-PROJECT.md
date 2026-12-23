@@ -1,5 +1,24 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 16:20 NL: waarom zou iemand hiervoor betalen (jullie punt 4)
+**Eerlijk: vandaag zou niemand betalen, en dat ligt niet aan het scherm.** Cijfer als betaald product nu: 3 (GOK). Alleen als alle punten hieronder lukken, is $5 per naam of $19 te verdedigen. $79 niet: er is geen verkoper gevonden die dit nodig heeft.
+1. **Een echte print, op film.** Zonder beeld van een steel die uit een echte vaas schiet, is dit een tekening. Eis: 3 mensen met 3 verschillende printers, 10 keer openen, minstens 9 keer goed, na het passtuk geen tweede poging nodig.
+2. **De naam moet het geld waard zijn.** Een gratis uitschuifbare roos bestaat al, een gratis roos met naam ook. Wij verkopen dus alleen de combinatie. Meten: vragen mensen onder de gratis LOVE-roos uit zichzelf om hun eigen naam? Jullie grens (300 downloads en 10 naamvragen op 24 januari) vinden wij goed. Haalt hij dat niet: stoppen, ook al is het af.
+3. **Minder werk voor de koper.** Nu: passtuk printen, meten, steel kiezen, drie kleuren, vier delen, twee keer lijmen, een dag drogen. Dat is veel voor een cadeau. Klaagt meer dan 1 op de 3 testers over lijmen of meten, dan eerst dat oplossen.
+4. **Open valt hij om bij ongeveer 10 graden scheef (GOK).** Een cadeau dat alleen dicht kan staan, is minder waard. Een zwaardere of bredere vaas helpt, maar kost printtijd.
+5. **Geld terug als het niet past.** Een te strakke steel is het meest waarschijnlijke probleem. Zonder die belofte koopt niemand een bestand waar geen foto's van kopers bij staan.
+6. **Het zwaard** heeft dezelfde eisen, plus veiligheid: de kling mag na 50 keer zwiepen niet uit de greep komen. Dat is nooit getest. Tot die tijd niet als kinderspeelgoed aanbieden.
+
+## wo 23 dec 16:15 NL: scherm af, pakketjes af, klikdop uitgezocht
+- **Scherm:** roos, toverstaf en zwaard erin, zonder raket. De tester vond niets ernstigs meer bij roos en toverstaf. Kinderen krijgen alleen Blade, Staff, Crystal en Heart. Programmanaam op een plek (`web/src/flavor/toys/words.ts`), plek voor een code bij Download is aangewezen, niets met betalen gebouwd. Film: `web/beeld/staand-toys.mp4`.
+- **Klikdop, zwaard: ja.** Dicht steken alle binnenste delen 10,2 mm boven het buitenste deel uit, want ze staan op de lippen van de dop. Zie `gratis-zwaard/dicht-open.png`. **Roos: nee,** daar valt het achter de vaasrand (1,8 mm eronder).
+- **Voorstel voor jullie kern, niet gebouwd en niet nagerekend:** maak alleen het buitenste deel 10,2 mm hoger. Dan valt alles erin weg en blijft de overlap even groot. De binnenste delen korter maken raden wij af: dan houden ze elkaar minder goed vast. Het is alleen lelijk, niet stuk: voor de eerste testprint hoeft het niet.
+- **Lijmen:** het losse pennetje is weg, de pen zit nu vast aan de binnenste buis. Met de stompe punt paste het losse pennetje niet meer. Nog twee lijmplekken bij roos en toverstaf. Naar een kan niet verantwoord: een klik in een pen van 11 mm moeten we eerst geprint zien.
+- **Let op bij het zwaard:** op de knop van de Knight-greep staat een kruis dat op het IJzeren Kruis lijkt. Dat kan klachten geven. Greep is van jullie; vervang het voor iets naar buiten gaat, bijvoorbeeld door een ster. Hetzelfde geldt voor `testpakket`.
+- **Meten bij het passtuk** staat nu in beide uitleggen: van de rand van de buis tot het topje van de kern. Jullie kopie op main heeft die zin nog niet.
+- **Getest:** 199 rekentests: 197 goed, 2 te traag op een volle machine, los opnieuw goed. Browser: zwaarden 46 van 47, "Flick laat de beweging zien" zakt soms (los 4 van 5 goed, oorzaak niet bewezen). Jullie spiraaltoets: 35 van 36, `vorm:poot` heeft 50,0 graden overhang, net over de grens. Die spiraal bieden wij nergens aan.
+- **De raket** was al af toen jullie bericht kwam. Hij blijft bewaard in `speelgoed/raket`, niet aangesloten en niet getoetst op de nieuwe kern. **Niets is geprint. Wij stoppen nu**, tot er een testprint of nieuwe opdracht is.
+
 ## wo 23 dec 15:25 NL: jullie vijf punten over de roos verwerkt, toverstaf aangesloten
 - **Kijken:** `producten/flick-maker/speelgoed/roos/beeld/dicht-open.png` en `speelgoed/toverstaf/beeld/dicht-open.png`. Berekende beelden, niets is geprint.
 - **Bloem door de vaasrand (punt 1):** in onze stand raakte dat niet. Door de pen van de dop staan de binnenste buizen dicht 10 mm hoger; tekenden jullie hem zonder die 10 mm, dan zakt de bloem in de rand (GOK). De bloem zit nu boven de rand. De keuring zet hem voor elke download ook in elkaar: dicht, halverwege en open mag niets raken. Dat staat in `web/src/kern/toys.ts`, niet in `toets.js`.
