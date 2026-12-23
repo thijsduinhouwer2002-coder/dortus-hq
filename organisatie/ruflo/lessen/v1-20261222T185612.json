@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v1-20261222T185612",
+   "namespace": "dortus",
+   "value": "Op dortus.com staan de kerstprijzen via sale-2212.js; curl toont dan nog 19 dollar. Eerst scripts lezen voor je een prijsfout meldt. Kortingsregel kan naar een andere winkel linken dan de tekst zegt: href naast de tekst leggen",
+   "tags": [
+    "v1"
+   ],
+   "createdAt": 1797965773321,
+   "updatedAt": 1797965773321
+  }
+ ]
+}

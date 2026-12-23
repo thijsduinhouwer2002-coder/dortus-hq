@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v1-20261222T204135",
+   "namespace": "dortus",
+   "value": "CG Cookie: een uitnodiging op hun site schrapt in de VS alleen het reclamelabel, niet het postadres; Gumroad-kortingen stapelen nooit, dus ledenkorting van 20% pas na XMAS30",
+   "tags": [
+    "v1"
+   ],
+   "createdAt": 1797972096372,
+   "updatedAt": 1797972096372
+  }
+ ]
+}

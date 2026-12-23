@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to split a helmet for 3D printing · Dortus</title>
+  <meta name="description" content="Helmet too big for your printer? How many parts you need on an A1 mini, Ender 3 or A1, where to cut, and how to line up a thin shell. Free ways first." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/split-helmet-3d-print/" />
+  <meta property="og:title" content="How to split a helmet for 3D printing on a small printer" />
+  <meta property="og:description" content="How many parts, where to cut, and how to line up a thin helmet shell. The free ways first." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/split-helmet-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/hero.jpg" />
+  <meta property="og:image:alt" content="A horse statue of 520 mm next to a 256 mm printer bed, and the same statue split into 12 parts with 48 pins, every part fits the bed." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .pick { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: 0.95rem; }
+    .pick th, .pick td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; border-bottom: 1px solid rgba(127,127,127,0.3); }
+    .pick th { font-weight: 600; }
+    .pick-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to split a helmet for 3D printing on a small printer",
+    "description": "Scale the helmet to your head, count the parts your bed needs, cut on design lines in your slicer, browser or Blender, and line up the thin shell with small blocks and pins on the inside.",
+    "tool": [
+      { "@type": "HowToTool", "name": "A slicer with a cut tool, or Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Cuts (Blender add-on), optional" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Scale it to your head", "text": "Measure your head, add room for padding, and scale the whole helmet evenly before you cut." },
+      { "@type": "HowToStep", "name": "Count the parts", "text": "Compare the size of the helmet with the usable size of your bed, a few millimetres smaller than the number on the box." },
+      { "@type": "HowToStep", "name": "Choose the cuts", "text": "Cut on the visor edge, the brow, a panel line or a ridge, not across the smooth front." },
+      { "@type": "HowToStep", "name": "Cut", "text": "Use the cut tool in your slicer, the free browser splitter, or Bisect in Blender with Fill switched on." },
+      { "@type": "HowToStep", "name": "Line up the shell", "text": "A thin wall has no room for a pin hole. Add small blocks on the inside across each cut and put the pin holes in those." },
+      { "@type": "HowToStep", "name": "Dry fit and glue", "text": "Number the parts on the inside, put them together without glue first, then glue one seam at a time." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-helmet">Click Cuts</a>
+        <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-helmet-nav">Free tool</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-helmet&amp;utm_medium=zoek&amp;utm_campaign=helmet" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-helmet">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Helmets and cosplay</p>
+          <h1 style="margin-bottom: 0.9rem">How to split a helmet for 3D printing on a small printer</h1>
+          <p class="lede">
+            You found the helmet, you scaled it to your head, and now it sticks out of the bed on every side.
+            Cut it into parts and a small printer is enough. This page shows how many parts you need, where to hide the seams,
+            and how to line up a shell that is too thin for normal pins. The free ways come first.
+          </p>
+          <p class="note tool-note">First check the page you got the helmet from. Many helmets also come as a version that is already split for small printers. If yours does, use that one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="size">Step 1: scale it to your head, then cut</h3>
+          <ol>
+            <li>Measure your head from front to back, from side to side, and from chin to crown.</li>
+            <li>Add room for padding. What counts is the space inside the helmet, not the outside.</li>
+            <li>Scale the whole helmet evenly, before the first cut. Parts scaled one by one no longer match. No program at hand? <a href="/tools/scale/">Our free scale tool</a> does it in your browser.</li>
+          </ol>
+
+          <h3 id="parts">Step 2: how many parts?</h3>
+          <p>Compare the size of your helmet with the usable size of your bed: the number on the box, minus a few millimetres on each side. As an example, we ran a plain helmet shell of 236 x 298 x 236 mm through our free splitter with straight cuts:</p>
+        </div>
+        <div class="pick-scroll">
+          <table class="pick">
+            <thead>
+              <tr><th scope="col">Printer</th><th scope="col">Build size</th><th scope="col">Parts for that helmet</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bambu Lab A1 mini</strong></td><td>180 x 180 x 180 mm</td><td>8</td></tr>
+              <tr><td><strong>Creality Ender 3</strong></td><td>220 x 220 x 250 mm</td><td>4</td></tr>
+              <tr><td><strong>Bambu Lab A1</strong></td><td>256 x 256 x 256 mm</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Horns, ears, a crest or a bigger head size can add parts.</p>
+
+          <h3 id="where">Step 3: where to cut</h3>
+          <ul>
+            <li><strong>On a line that is already there:</strong> the edge of the visor, the brow, a panel line, a ridge down the middle.</li>
+            <li><strong>Not across the smooth front.</strong> That seam is the hardest to sand away, and the first thing people see.</li>
+            <li><strong>Take off what sticks out first.</strong> With ears, horns or a crest as their own parts, the shell itself may need fewer cuts.</li>
+            <li><strong>Avoid tiny leftovers.</strong> Move the cut a little if it leaves a thin sliver of the rim.</li>
+          </ul>
+
+          <h3 id="cut">Step 4: cut it for free</h3>
+          <p><strong>In your slicer.</strong> In Bambu Studio, PrusaSlicer and OrcaSlicer, select the helmet and press C. Place the plane, turn it if you need to, and cut. Then do the same with each half that is still too big. Here are <a href="/tools/split/split-stl-in-slicer/">the steps per slicer</a>. For two to four parts this is the quickest way.</p>
+          <p><strong>In your browser.</strong> <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-helmet">Our free STL splitter</a> makes all the cuts at once: pick your printer and click Split. Your file is not uploaded. It cuts straight through the longest side, so you do not choose the line. On our test helmet, with walls of 2, 3 and 5 mm, it placed no pins, because the cut faces were too thin. You glue those seams.</p>
+          <p><strong>In Blender, with Bisect.</strong> More work, but you choose every line.</p>
+          <ol>
+            <li>Is the helmet a single surface without thickness? Add a Solidify modifier first, so the shell gets a real wall, and apply it.</li>
+            <li>Duplicate the helmet with Shift D. You need one copy for each side of the cut.</li>
+            <li>Select the first copy, press Tab for Edit Mode and A to select everything. In the Mesh menu, choose Bisect and drag a line over the helmet.</li>
+            <li>In the box at the bottom left, tick Fill and Clear Inner. Write down the Plane Point and Plane Normal.</li>
+            <li>Do the same on the second copy with the same Plane Point and Plane Normal, but tick Clear Outer.</li>
+          </ol>
+
+          <h3 id="shell">Step 5: line up a thin shell</h3>
+          <p>This is where a helmet differs from a statue. A wall of 3 mm has no room for a normal 5 mm pin. Without anything to guide them, the edges can slide while the glue sets, and you sand a step out of the seam. In Blender you can solve that by hand, on the inside where nobody looks:</p>
+          <ol>
+            <li><strong>Before you cut,</strong> put a small block against the inside of the wall where the cut will run, about 8 mm wide and high and 16 mm long, half on each side of the cut. Sink it a little into the wall, but not through it. Join it to the helmet with a Boolean modifier set to Union.</li>
+            <li>Add a second block further along the same cut. With two, the parts cannot turn.</li>
+            <li>Now cut with Bisect, as in step 4. Each part keeps half of every block.</li>
+            <li>For the hole, add a cylinder of 3.2 mm across and 13 mm long, straight across the cut and through the middle of the block. Use the same cylinder on both parts with a Boolean set to Difference, so the holes line up.</li>
+            <li>For the pin, make a cylinder of 3 mm across and 12 mm long. Print one block with its pin first, to see if 0.2 mm of clearance suits your printer.</li>
+          </ol>
+          <p>Check that the blocks do not press on your head or take the place of the padding. No time for blocks? Glue the seam and back it on the inside with a thin strip of plastic.</p>
+
+          <h3 id="glue">Step 6: dry fit, then glue</h3>
+          <ul>
+            <li><strong>Number the parts on the inside</strong> with a marker as they come off the bed.</li>
+            <li><strong>Put it together with tape first,</strong> without glue. Try it on, carefully.</li>
+            <li><strong>Glue one seam at a time.</strong> Super glue sets fast; slow epoxy gives you time to line up a long seam. Then fill, sand, prime and paint.</li>
+          </ul>
+
+          <h3 id="enough">When is the free way enough?</h3>
+          <p>If your helmet needs two to four parts and you do not mind gluing without pins, stay with your slicer. It is free and already open. Blocks by hand are fine too for one or two cuts. It gets slow when a small bed asks for eight parts: more cuts, two blocks and two holes on each seam, and all of it again if you change the size.</p>
+
+          <h3 id="click-cuts">What Click Cuts saves you</h3>
+          <p>Most slicers cut one plane at a time. We make <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-helmet">Click Cuts</a>, a Blender add-on ($19 once) that plans all the cuts for your printer in one go. For a helmet, this is the part that matters:</p>
+          <ul>
+            <li><strong>Pins for thin walls.</strong> Where the wall is too narrow for a hole, it adds a small round block on the inside, half on each part, with the pin hole in the middle. Up to two per cut, where they fit. The outside keeps its shape. We tested walls of 2 and 3 mm in Blender: the plain helmet from step 2 became two parts for a 256 mm bed, with two pins on the inside.</li>
+            <li><strong>A wall when there is none.</strong> If the helmet is a single surface, it first gets a wall of 2 mm on the inside.</li>
+            <li><strong>Your own line.</strong> The automatic cuts run straight along X, Y and Z. After that, pick a part, press Draw cut and drag a line where you want the seam, like the edge of the visor. Click Cuts does not find that line by itself.</li>
+            <li><strong>A check per part.</strong> Green means it fits, is closed and has enough wall around the holes. Orange or red tells you why not. A joint without room for a pin gets a note to glue it.</li>
+            <li><strong>Change the size, split again.</strong> New head size or another printer? Press Split to fit again and the old parts are replaced.</li>
+          </ul>
+          <p>For a helmet, choose STL when you export: one file per part, plus the pins, in millimetres. The blocks take a little room inside, so check your padding here too.</p>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/draw-cut.jpg" alt="Draw your own cut. A horse statue split into 12 parts in Blender. An orange line is drawn under the chin, and the part that comes off lights up white with an arrow that says comes off. The Click Cuts panel shows 12 parts, all fit the bed, 48 pins, 0.20 mm clearance, and the buttons Draw cut, Cut piece and Flip side." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Put the seam on your own line.</strong> Shown on a statue. On a helmet, that line can be the edge of the visor.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/fit-test.jpg" alt="Pins that fit your printer. The fit test block with your 5 mm pin at four clearances, 0.15, 0.20, 0.25 and 0.30 mm, engraved in front of each hole. Then every cut gets that clearance: part 11 lowers onto part 7 with the pins and holes Click Cuts added." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Test the fit before the big print.</strong> One small block, four clearances. Pick the one that fits, and every cut gets it.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="faq">Questions</h3>
+          <p><strong>Can you print a helmet on a Bambu Lab A1 mini?</strong> Yes, in parts. Its build size is 180 x 180 x 180 mm, so a helmet for an adult head does not fit in one piece. Our example helmet of 236 x 298 x 236 mm needed eight parts.</p>
+          <p><strong>What size printer do I need for a helmet in one piece?</strong> One that is bigger than your scaled helmet in every direction, with a few millimetres to spare. Check the size in your slicer after scaling. Our example would need almost 300 mm of depth.</p>
+          <p><strong>Can I use magnets?</strong> Yes, for a visor or a panel you want to take off. A thin wall has no room for them, so they need a thicker spot or a block on the inside. The inner blocks of Click Cuts are for pins only. More in <a href="/click-cuts/gids/3d-print-connectors-blender/">pins, magnets and clearance</a>.</p>
+          <p><strong>Does a printed helmet protect my head?</strong> No. It is a costume piece. Do not use it for riding, sport or work.</p>
+          <p><strong>Also making the sword or the armor?</strong> See <a href="/click-cuts/gids/cosplay-prop-3d-print-blender/">How to split a cosplay prop for 3D printing</a>.</p>
+          <p><strong>Which Blender?</strong> Blender 4.2 or newer. Click Cuts is tested in Blender 4.2 and 5.3.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-helmet&amp;utm_medium=zoek&amp;utm_campaign=helmet" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-helmet">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-helmet-cta">Try the free splitter</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-helmet-footer">Split an STL for your printer bed in your browser, free</a>.</p>
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation. Bambu Studio, PrusaSlicer, OrcaSlicer,
+        Bambu Lab and Creality are names of their owners; Dortus is not affiliated with them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

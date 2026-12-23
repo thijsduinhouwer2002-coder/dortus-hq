@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v1-20261223T050024",
+   "namespace": "dortus",
+   "value": "CGDive: AI-regel staat op suggest-a-new-tool, niet in de FAQ, en gaat over generatieve AI-tools als product; lees de regel zelf voor je hem citeert",
+   "tags": [
+    "v1"
+   ],
+   "createdAt": 1798002025084,
+   "updatedAt": 1798002025084
+  }
+ ]
+}

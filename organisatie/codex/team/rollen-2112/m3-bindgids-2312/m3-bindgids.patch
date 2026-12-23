@@ -1,0 +1,422 @@
+diff --git a/click-bind/gids/bone-heat-weighting-failed/index.html b/click-bind/gids/bone-heat-weighting-failed/index.html
+new file mode 100644
+index 0000000..0fbb462
+--- /dev/null
++++ b/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -0,0 +1,349 @@
++<!DOCTYPE html>
++<html lang="en" class="no-js">
++<head>
++  <meta charset="utf-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1" />
++  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
++  <meta name="referrer" content="strict-origin-when-cross-origin" />
++  <title>Fix &ldquo;Bone Heat Weighting: failed to find solution&rdquo; in Blender</title>
++  <meta name="description" content="Automatic weights failed in Blender and your character stands still? Free fixes in order: doubles, normals, loose parts, bones, scale and a voxel copy." />
++  <meta name="theme-color" content="#13213a" />
++  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
++  <link rel="alternate icon" href="/assets/app-icon.png" />
++  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
++  <link rel="canonical" href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
++  <meta property="og:title" content="Fix &ldquo;Bone Heat Weighting: failed to find solution&rdquo; in Blender" />
++  <meta property="og:description" content="Automatic weights failed in Blender and your character stands still? Free fixes in order: doubles, normals, loose parts, bones, scale and a voxel copy." />
++  <meta property="og:type" content="article" />
++  <meta property="og:url" content="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
++  <meta property="og:site_name" content="Dortus" />
++  <meta property="og:image" content="https://dortus.com/click-bind/media/og-1200.jpg" />
++  <meta property="og:image:alt" content="Render in Blender of the VRoid sample avatar twice: with Automatic Weights the arm bone rises but the mesh stays put; with Click Bind the arm follows the rig." />
++  <meta name="twitter:card" content="summary_large_image" />
++  <link rel="stylesheet" href="/styles.css" />
++  <style>
++    .faq details { margin: 0 0 0.7rem; }
++    .faq summary { font-weight: 700; cursor: pointer; }
++    .prose ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
++    .prose ol li { margin: 0 0 0.45rem; }
++    .prose h3 { scroll-margin-top: 5rem; }
++  </style>
++  <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@type": "HowTo",
++  "name": "How to fix Bone Heat Weighting: failed to find solution for one or more bones in Blender",
++  "description": "Free fixes for failed Automatic Weights in Blender, from quick to thorough.",
++  "tool": [
++    {
++      "@type": "HowToTool",
++      "name": "Blender 4.5 LTS or 5.x"
++    }
++  ],
++  "step": [
++    {
++      "@type": "HowToStep",
++      "name": "Merge doubles and remove tiny faces",
++      "text": "In Edit Mode select everything, use Merge By Distance, then Mesh, Clean Up, Degenerate Dissolve and Delete Loose.",
++      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#clean"
++    },
++    {
++      "@type": "HowToStep",
++      "name": "Turn the normals outwards",
++      "text": "Switch on the Face Orientation overlay. Red on the outside? In Edit Mode select everything and press Shift+N.",
++      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#normals"
++    },
++    {
++      "@type": "HowToStep",
++      "name": "Separate the loose parts",
++      "text": "In Edit Mode press P and choose By Loose Parts. Parent the parts one by one to find the part that fails, give small hard parts to one bone, then join.",
++      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#loose"
++    },
++    {
++      "@type": "HowToStep",
++      "name": "Check the bones",
++      "text": "Put the deforming bones inside the mesh and switch off Deform on control bones.",
++      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#bones"
++    },
++    {
++      "@type": "HowToStep",
++      "name": "Make mesh and rig bigger together",
++      "text": "Select both, scale them up 10 times, parent with Automatic Weights, then scale the armature back by 0.1.",
++      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#scale"
++    },
++    {
++      "@type": "HowToStep",
++      "name": "Calculate the weights on a voxel copy",
++      "text": "Duplicate and join the character, voxel remesh the copy, parent the copy with Automatic Weights and transfer the weights to the original.",
++      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#voxel"
++    },
++    {
++      "@type": "HowToStep",
++      "name": "Fall back to envelope weights",
++      "text": "Parent With Envelope Weights, which does not use the bone heat calculation, and paint the rest by hand.",
++      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#envelope"
++    }
++  ],
++  "publisher": {
++    "@type": "Organization",
++    "@id": "https://dortus.com/#org",
++    "name": "Dortus",
++    "url": "https://dortus.com/"
++  },
++  "inLanguage": "en"
++}
++  </script>
++  <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@type": "FAQPage",
++  "inLanguage": "en",
++  "mainEntity": [
++    {
++      "@type": "Question",
++      "name": "What does “Bone Heat Weighting: failed to find solution for one or more bones” mean?",
++      "acceptedAnswer": {
++        "@type": "Answer",
++        "text": "Blender's Automatic Weights could not work out the weights for at least one bone, and it stopped there. The Armature modifier is on your mesh, but weights are missing, so the character or parts of it stay still when you move the bones. The cause is usually in the mesh: parts that no bone can see, doubled vertices, very small faces or normals that point inwards."
++      }
++    },
++    {
++      "@type": "Question",
++      "name": "Does applying the scale with Ctrl+A fix it?",
++      "acceptedAnswer": {
++        "@type": "Answer",
++        "text": "Not on its own, as far as we can see in Blender's source code: the calculation uses the size your character has in the scene, applied or not. Making the mesh and the rig bigger together can help. Apply the scale anyway before you rig, because the Blender manual recommends it."
++      }
++    },
++    {
++      "@type": "Question",
++      "name": "Can I ignore the warning?",
++      "acceptedAnswer": {
++        "@type": "Answer",
++        "text": "No. Blender stops at the first bone it cannot solve, so the bones after it get no weights in that run. Press Ctrl+Z, fix the cause and parent again."
++      }
++    },
++    {
++      "@type": "Question",
++      "name": "Will a voxel remesh ruin my character's textures?",
++      "acceptedAnswer": {
++        "@type": "Answer",
++        "text": "Not if you remesh a copy. In the voxel method you calculate the weights on the copy and transfer only the weights to your original mesh. The original keeps its shape, UV map and materials."
++      }
++    },
++    {
++      "@type": "Question",
++      "name": "Does the error still happen in Blender 5?",
++      "acceptedAnswer": {
++        "@type": "Answer",
++        "text": "Yes. We got it in Blender 5.3.0 with a VRoid sample avatar. The report on Blender's bug tracker about parts that no bone can see, number 45493, was still open on 23 December 2026."
++      }
++    },
++    {
++      "@type": "Question",
++      "name": "Do I need a paid add-on to fix this?",
++      "acceptedAnswer": {
++        "@type": "Answer",
++        "text": "No. Every fix in the numbered steps is free and uses only Blender. Click Bind is our paid add-on for people who do not want to do the voxel copy and the weight transfer by hand."
++      }
++    }
++  ]
++}
++  </script>
++  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
++  <script defer src="/utm-door.js"></script>
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++
++  <header class="site-header">
++    <div class="wrap">
++      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
++      <nav class="nav" aria-label="Primary">
++        <a href="#fixes">Free fixes</a>
++        <a href="#faq">Questions</a>
++        <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="gids-bone-heat" data-umami-event-plek="nav">Click Bind</a>
++      </nav>
++    </div>
++  </header>
++
++  <main id="main">
++
++    <section class="page-head guide-head">
++      <div class="wrap">
++        <div class="head">
++          <p class="eyebrow">Guide &middot; Rigging in Blender</p>
++          <h1 style="margin-bottom: 0.9rem">Bone Heat Weighting: failed to find solution for one or more bones</h1>
++          <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">How to get your character moving with its rig, for free.</p>
++          <p class="lede">
++            You pressed Ctrl+P, chose With Automatic Weights, and now the bones move but the character stays put.
++            Often the rig is fine and the mesh is the problem, and you can fix that with the tools already in Blender.
++            Start with the first fix, try again, and go on only if the warning comes back.
++          </p>
++        </div>
++      </div>
++    </section>
++
++    <section class="band">
++      <div class="wrap">
++        <div class="prose">
++
++          <h3 id="fixes">The free fixes, from quick to thorough</h3>
++          <ol>
++            <li><a href="#clean">Merge doubles and remove tiny faces</a></li>
++            <li><a href="#normals">Turn the normals outwards</a></li>
++            <li><a href="#loose">Separate the loose parts</a></li>
++            <li><a href="#bones">Check the bones</a></li>
++            <li><a href="#scale">Make mesh and rig bigger together</a></li>
++            <li><a href="#voxel">Calculate the weights on a voxel copy</a></li>
++            <li><a href="#envelope">Fall back to envelope weights</a></li>
++          </ol>
++          <p><strong>Before every new try:</strong> save a copy of your file, press Ctrl+Z until the failed parenting is gone, and select in the right order: first the mesh, then Shift-click the armature. Then press Ctrl+P and choose <em>With Automatic Weights</em>.</p>
++
++          <h3 id="meaning">What the error means</h3>
++          <p>Automatic Weights treats every bone as a heat source and lets the heat spread over the skin of your model. For that, every loose part of the mesh needs at least one point with a clear line to its nearest bone. If one part has no such point, the calculation can fail for the whole mesh, also for the parts that were fine. A Blender developer explains this in <a href="https://projects.blender.org/blender/blender/issues/45493?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">bug report 45493</a>, which was still open on 23 December 2026.</p>
++          <p>Blender then stops at the first bone it cannot solve. That is why one hidden button or tooth can leave a whole character standing still.</p>
++          <figure class="frame" style="margin: 1.2rem 0">
++            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; padding: 1.1rem; background: #f4f5f7">
++              <div>
++                <svg viewBox="0 0 200 172" role="img" aria-label="Slice through an arm: straight lines run from the skin to the bone in the middle." style="width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto">
++                  <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="100" cy="100" r="9" fill="#15181c" />
++                  <path d="M100 38 V87 M38 100 H87 M162 100 H113 M100 162 V113" stroke="#00875a" stroke-width="3" fill="none" />
++                </svg>
++                <p style="margin: 0.5rem 0 0; text-align: center"><strong>Works</strong><br />The skin sees the bone</p>
++              </div>
++              <div>
++                <svg viewBox="0 0 200 172" role="img" aria-label="Slice through an arm: a button lies on top of the skin, and the line from the button to the bone is blocked by the skin." style="width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto">
++                  <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="100" cy="100" r="9" fill="#15181c" />
++                  <rect x="76" y="8" width="48" height="16" rx="5" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><path d="M100 26 V87" stroke="#c4320a" stroke-width="3" stroke-dasharray="6 6" /><path d="M90 26 L110 46 M110 26 L90 46" stroke="#c4320a" stroke-width="3" />
++                </svg>
++                <p style="margin: 0.5rem 0 0; text-align: center"><strong>Blocked</strong><br />The body sits between the button and the bone</p>
++              </div>
++              <div>
++                <svg viewBox="0 0 200 172" role="img" aria-label="Slice through an arm: arrows on the skin point inwards, towards the bone." style="width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto">
++                  <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="100" cy="100" r="9" fill="#15181c" />
++                  <path d="M100 38 V66 M93 58 L100 67 L107 58 M38 100 H66 M58 93 L67 100 L58 107 M162 100 H134 M142 93 L133 100 L142 107 M100 162 V134 M93 142 L100 133 L107 142" stroke="#c4320a" stroke-width="3" fill="none" />
++                </svg>
++                <p style="margin: 0.5rem 0 0; text-align: center"><strong>Inside out</strong><br />The normals point inwards</p>
++              </div>
++            </div>
++            <figcaption>Three slices through an arm, with the bone as the dot in the middle. Drawing, based on how Blender&rsquo;s source code checks the line from skin to bone.</figcaption>
++          </figure>
++
++          <h3 id="clean">1. Merge doubles and remove tiny faces</h3>
++          <p>Vertices on top of each other and faces with almost no surface are a well-known cause.</p>
++          <ol>
++            <li>Select the mesh, press Tab for Edit Mode and press A to select everything.</li>
++            <li>Press M and choose <em>By Distance</em>. Blender reports how many vertices it removed. Keep the distance small: too large and lips, eyelids or fingers melt together. You can change <em>Merge Distance</em> in the panel at the bottom left.</li>
++            <li>Choose <em>Mesh &gt; Clean Up &gt; Degenerate Dissolve</em>. It collapses edges that are shorter than the distance you set, and the tiny faces with them.</li>
++            <li>Choose <em>Mesh &gt; Clean Up &gt; Delete Loose</em> for stray vertices and edges.</li>
++            <li>Still failing? Press A again and look for edges with three or more faces: vertex or edge select, <em>Select &gt; Select All by Trait &gt; Non Manifold</em>, and leave only <em>Multiple Faces</em> ticked. Repair those by hand.</li>
++          </ol>
++          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/merge.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Merge</a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Clean Up</a>.</p>
++
++          <h3 id="normals">2. Turn the normals outwards</h3>
++          <p>Blender uses the direction of the skin to judge how far away a bone is. When the faces point inwards, a bone right under the skin counts as very far away.</p>
++          <ol>
++            <li>Open the <em>Viewport Overlays</em> menu at the top right of the 3D Viewport and tick <em>Face Orientation</em>. Red on the outside of a closed body means the faces are the wrong way round.</li>
++            <li>In Edit Mode press A, then Shift+N (<em>Mesh &gt; Normals &gt; Recalculate Outside</em>).</li>
++            <li>Still a red patch? Select those faces and use <em>Mesh &gt; Normals &gt; Flip</em>.</li>
++          </ol>
++          <p>Hair strands and skirts made of a single layer always show red on one side. That is normal.</p>
++          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Normals</a>.</p>
++
++          <h3 id="loose">3. Separate the loose parts</h3>
++          <p>Eyes, teeth, buttons, belts and a coat over a body are often loose parts inside one mesh. The body can block their line to the bone. As separate objects they no longer block each other, and you find out which part fails.</p>
++          <ol>
++            <li>In Edit Mode press P and choose <em>By Loose Parts</em>. Each loose part becomes its own object.</li>
++            <li>Back in Object Mode, parent the body alone to the armature with Automatic Weights. If that works, do the other parts one by one.</li>
++            <li><strong>A small hard part fails</strong>, such as an eye, a tooth or a button? It only needs one bone. Parent it with <em>Ctrl+P &gt; With Empty Groups</em>. In Edit Mode press A, open <em>Object Data &gt; Vertex Groups</em> in the Properties editor, pick the group with the name of the bone (the head bone for an eye), set <em>Weight</em> to 1 and click <em>Assign</em>.</li>
++            <li><strong>A coat, skirt or hair part fails?</strong> Use the voxel copy in step 6.</li>
++            <li>Want one mesh again? Select all parts, Shift-click the body last and press Ctrl+J. Blender merges the vertex groups by joining and keeps the Armature modifier of the body.</li>
++          </ol>
++          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/separate.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Separate</a>, <a href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/join.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Join</a>, <a href="https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Armature Deform Parent</a>.</p>
++
++          <h3 id="bones">4. Check the bones</h3>
++          <ol>
++            <li>Select the armature and tick <em>In Front</em> under <em>Object Data &gt; Viewport Display</em>, so you see the bones through the skin.</li>
++            <li>In the armature&rsquo;s Edit Mode, move bones that stick out of the body back to the middle of the arm, leg or finger.</li>
++            <li>Your rig has IK targets, poles or other control bones? Select each one and untick <em>Deform</em> in the <em>Bone</em> tab of the Properties editor. The manual says this leaves the bone out of the automatic weight calculation.</li>
++          </ol>
++          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/deform.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Deform</a>, <a href="https://docs.blender.org/manual/en/latest/animation/armatures/properties/display.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Viewport Display</a>.</p>
++
++          <h3 id="scale">5. Make the mesh and the rig bigger together</h3>
++          <p>Very small faces can make the calculation fail. A Blender developer confirmed this in <a href="https://projects.blender.org/blender/blender/issues/84609?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">bug report 84609</a>: scaling up solved it for the files in that report. In another test with a full character, a few vertices were left without weights, so check the result.</p>
++          <ol>
++            <li>In Object Mode select the mesh and the armature. Press Ctrl+A and choose <em>All Transforms</em>. The manual recommends applying transforms before rigging, and it puts both origins in the same spot. Do it before you animate: it does not adjust existing animation curves or constraints.</li>
++            <li>With both still selected, press S, type 10 and press Enter.</li>
++            <li>Parent with Automatic Weights.</li>
++            <li>Worked? Select only the armature, press S, type 0.1 and press Enter. The mesh is now its child and shrinks with it.</li>
++          </ol>
++          <p>Many answers say that applying the scale is the fix. In the source code of Blender 4.5 and of the current version, the calculation already uses the size in the scene, so applying it does not change the outcome by itself. Really making the character bigger does.</p>
++          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Apply</a>.</p>
++
++          <h3 id="voxel">6. Calculate the weights on a voxel copy</h3>
++          <p>This is the thorough one, for characters made of many layers. You make a simple closed copy, let Blender weight that, and copy the weights to the real character. Your original keeps its shape, UV map and materials.</p>
++          <ol>
++            <li><strong>Make the copy.</strong> In Object Mode select all meshes of the character, apply the scale (Ctrl+A), press Shift+D and Enter, then Ctrl+J to join the copies into one object. Call it <em>proxy</em>.</li>
++            <li><strong>Remesh it.</strong> With the proxy selected, open <em>Object Data &gt; Remesh</em> in the Properties editor, choose <em>Voxel</em>, set the <em>Voxel Size</em> and click <em>Voxel Remesh</em>. For a character of about 1.7 m, start at 0.01 m. Fingers or legs stuck together? Undo and go smaller. Smaller also means a heavier mesh.</li>
++            <li><strong>Look at it.</strong> The proxy should be one closed body. Thin single-layer parts such as hair or a skirt can come out with holes or go missing. Those parts then take their weights from the nearest piece of the proxy.</li>
++            <li><strong>Weight the proxy.</strong> Select the proxy, Shift-click the armature, Ctrl+P, <em>With Automatic Weights</em>. Turn a few bones in Pose Mode to check, then clear the pose again.</li>
++            <li><strong>Prepare the original.</strong> Select the original meshes, Shift-click the armature, Ctrl+P, <em>With Empty Groups</em>. That adds the Armature modifier and an empty group for each deforming bone.</li>
++            <li><strong>Transfer.</strong> Select the original meshes, then Shift-click the proxy last. Choose <em>Object &gt; Link/Transfer Data &gt; Transfer Mesh Data</em>. In the panel at the bottom left set <em>Data Type</em> to <em>Vertex Group(s)</em>, <em>Vertex Mapping</em> to <em>Nearest Face Interpolated</em>, the source layers to <em>All Layers</em> and the destination to <em>By Name</em>.</li>
++            <li><strong>Tidy up.</strong> Hide the proxy. On each original mesh, in Weight Paint mode, use <em>Weights &gt; Limit Total</em> (4 is a common limit for game engines) and then <em>Weights &gt; Normalize All</em>.</li>
++          </ol>
++          <p>Expect some painting afterwards. Weights can jump between parts that are close together, such as an arm against the body or two legs under a skirt.</p>
++          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Remeshing</a>, <a href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/link_transfer/transfer_mesh_data.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Transfer Mesh Data</a>, <a href="https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/editing.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Weights menu</a>.</p>
++
++          <h3 id="envelope">7. Fall back to envelope weights</h3>
++          <p>Choose <em>Ctrl+P &gt; With Envelope Weights</em>. This looks only at the distance around each bone and skips the bone heat calculation, so it cannot give this error. The result is rough. See it as a start for weight painting, not as a finished bind.</p>
++
++          <h3 id="check">Did it work? Check it in two ways</h3>
++          <ul>
++            <li><strong>Look for vertices without a group.</strong> In Edit Mode, in vertex select, choose <em>Select &gt; Select All by Trait &gt; Ungrouped Vertices</em>. Nothing selected is what you want.</li>
++            <li><strong>Look for black.</strong> In Weight Paint mode set <em>Zero Weights</em> to <em>All</em> in the overlay menu. Black vertices have no weight in any group.</li>
++          </ul>
++          <p>Then pose: raise an arm, bend a knee, turn the head. A weight on every vertex does not mean that every weight is right.</p>
++
++          <h3 id="sources">Where this comes from</h3>
++          <p>We checked the menus and settings against the Blender manuals for 4.5 LTS, 5.0 and 5.3, and the explanation against Blender&rsquo;s bug tracker and source code, on 23 December 2026. We have not run every free fix on a set of characters ourselves, so we cannot tell you which one will solve yours.</p>
++
++          <h2 id="click-bind">Rather not do step 6 by hand? Click Bind</h2>
++          <p>We make <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="gids-bone-heat" data-umami-event-plek="onder">Click Bind</a>, a Blender add-on for characters where Automatic Weights fail. It does the voxel copy, the weights and the transfer from one button, <em>Bind to rig</em>, with a finer copy around the hands. Your character needs a rig that already fits: Click Bind does not build one.</p>
++          <p>On the VRoid sample avatar below, Automatic Weights left most of the vertices without weights in Blender 5.3.0. Click Bind gave all 25,152 a weight, and the arm followed the bone. Deep knee bends still tore the shoe, and you may still need to paint some weights. On our clean test models it did no better than Automatic Weights, so try the free steps first.</p>
++          <figure class="frame" style="margin: 1.2rem 0">
++            <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render in Blender of the VRoid sample avatar twice. Left, Automatic Weights: the arm bone rises, the mesh stays put. Right, Click Bind: the arm follows the rig." width="960" height="540" loading="lazy" /></span>
++            <figcaption>Renders in Blender 5.3.0, VRoid AvatarSample_D (CC0), same rig both times.</figcaption>
++          </figure>
++        </div>
++        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem">
++          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="gids-bone-heat" data-umami-event-plek="onder">Get Click Bind, $14.99 <span class="arrow" aria-hidden="true">&rarr;</span></a>
++          <a class="btn btn-line" href="/click-bind/#limits" data-umami-event="naar-click-bind" data-umami-event-pagina="gids-bone-heat" data-umami-event-plek="grenzen">See what it can and cannot do</a>
++        </div>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">$14.99 once, no subscription, for Blender 4.2 and newer. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. Not usable on your character? Reply to your Gumroad receipt within 30 days for a full refund.</p>
++        <div class="prose faq" style="margin-top: 1rem">
++          <h2 id="faq">Questions</h2>
++          <details><summary>What does &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; mean?</summary><p>Blender&rsquo;s Automatic Weights could not work out the weights for at least one bone, and it stopped there. The Armature modifier is on your mesh, but weights are missing, so the character or parts of it stay still when you move the bones. The cause is usually in the mesh: parts that no bone can see, doubled vertices, very small faces or normals that point inwards.</p></details>
++          <details><summary>Does applying the scale with Ctrl+A fix it?</summary><p>Not on its own, as far as we can see in Blender&rsquo;s source code: the calculation uses the size your character has in the scene, applied or not. Making the mesh and the rig bigger together can help. Apply the scale anyway before you rig, because the Blender manual recommends it.</p></details>
++          <details><summary>Can I ignore the warning?</summary><p>No. Blender stops at the first bone it cannot solve, so the bones after it get no weights in that run. Press Ctrl+Z, fix the cause and parent again.</p></details>
++          <details><summary>Will a voxel remesh ruin my character&rsquo;s textures?</summary><p>Not if you remesh a copy. In the voxel method you calculate the weights on the copy and transfer only the weights to your original mesh. The original keeps its shape, UV map and materials.</p></details>
++          <details><summary>Does the error still happen in Blender 5?</summary><p>Yes. We got it in Blender 5.3.0 with a VRoid sample avatar. The report on Blender&rsquo;s bug tracker about parts that no bone can see, number 45493, was still open on 23 December 2026.</p></details>
++          <details><summary>Do I need a paid add-on to fix this?</summary><p>No. Every fix in the numbered steps is free and uses only Blender. Click Bind is our paid add-on for people who do not want to do the voxel copy and the weight transfer by hand.</p></details>
++        </div>
++      </div>
++    </section>
++
++  </main>
++
++  <footer class="site-footer">
++    <div class="wrap footer-rule">
++      <p class="footer-legal">
++        Click Bind is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
++        Foundation. Dortus is not affiliated with the Blender Foundation.
++      </p>
++    </div>
++  </footer>
++
++  <script src="/site.js" defer></script>
++</body>
++</html>
+diff --git a/click-bind/index.html b/click-bind/index.html
+index e42368a..d8e7f8e 100644
+--- a/click-bind/index.html
++++ b/click-bind/index.html
+@@ -168,6 +168,10 @@
+           <p>It is made for anime-style characters like VRoid avatars. On three VRoid sample avatars where Blender's Automatic Weights failed and left thousands of vertices without weight, Click Bind weighted every vertex and the raised arm and bent knee followed the rig. Check skirts, shoes and shoulders; you may still need some weight painting. Since version 0.2, Click Bind also supports KayKit characters built from separate rigid pieces. In our tests on nine KayKit characters, the raised arm and bent knee followed the rig. Other low-poly kits remain untested. Scanned statues are not a fit.</p>
+           <p>We also tested five characters with a Mixamo skeleton, including one made in Meshy and one in Tripo. Some small parts (belt pouches and a pointed ear) needed touch-up. On one character, a jacket flap under the arm still stretched a little. You need a rig that already fits the character: Click Bind does not build the rig.</p>
+         </details>
++        <details>
++          <summary>Can I fix the error for free?</summary>
++          <p>Often, yes. Our guide <a href="/click-bind/gids/bone-heat-weighting-failed/" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind">Bone Heat Weighting: failed to find solution</a> has the free fixes step by step, using only Blender.</p>
++        </details>
+         <details>
+           <summary>Which Blender versions?</summary>
+           <p>Blender 4.2 and newer. We tested it on 4.2 LTS, 4.3 and 5.3. The add-on interface is in English.</p>
+diff --git a/click-joints/gids/ai-3d-model-poseable/index.html b/click-joints/gids/ai-3d-model-poseable/index.html
+index f7f6cb5..f0546d9 100644
+--- a/click-joints/gids/ai-3d-model-poseable/index.html
++++ b/click-joints/gids/ai-3d-model-poseable/index.html
+@@ -92,6 +92,7 @@
+             <li><strong>Pick a Mixamo skeleton if you get the choice.</strong> Click Joints Pro reads bone names, and Mixamo names are the ones we test most. Rigify, Unreal, 3ds Max Biped and Daz names are read too.</li>
+             <li><strong>Arms away from the body.</strong> A T-pose or A-pose with space between arms and body and between the legs is easier to cut: every joint needs room around it.</li>
+             <li><strong>No rig yet?</strong> You can also upload the model to Mixamo and let it rig it. See <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D printed figure</a>.</li>
++            <li><strong>Rigging it in Blender yourself?</strong> If Automatic Weights stop with &ldquo;Bone Heat Weighting: failed to find solution&rdquo;, see <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes, step by step</a>.</li>
+           </ul>
+ 
+           <h3 id="blender">2. Bring it into Blender at 30 cm</h3>
+diff --git a/click-joints/gids/index.html b/click-joints/gids/index.html
+index bb22702..f8b5b44 100644
+--- a/click-joints/gids/index.html
++++ b/click-joints/gids/index.html
+@@ -69,6 +69,7 @@
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/ball-joint-3d-print-blender/"><strong>Make a ball joint in Blender</strong></a><br />For a head that turns and arms that rise: a ball, a socket and the right gap in mm.</li>
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/hinge-joint-3d-print-blender/"><strong>Make a hinge with an end stop</strong></a><br />For knees and elbows that bend one way and stop, checked in Blender before you print.</li>
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/print-in-place-joints/"><strong>Print-in-place joints, or separate parts?</strong></a><br />When a joint can come off the printer already together, and when separate parts hold a pose better.</li>
++            <li style="margin: 0 0 1.1rem"><a href="/click-bind/gids/bone-heat-weighting-failed/"><strong>Character won&rsquo;t follow its rig?</strong></a><br />&ldquo;Bone Heat Weighting: failed to find solution&rdquo;: free fixes in Blender, from quick to thorough.</li>
+           </ul>
+           <p>Click Joints is free: it places one joint at a time where you put the 3D cursor. <a href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-gids" data-umami-event-plek="gids-tekst" data-umami-event-versie="0.1.14">Download the free zip</a>, also on <a href="https://extensions.blender.org/add-ons/click-joints/">Blender Extensions</a>. Click Joints Pro reads your character's rig and places the joints in one click. Results vary by model. <a href="/click-joints/#pro">See Pro</a>.</p>
+         </div>
+diff --git a/llms.txt b/llms.txt
+index a2cb7fd..60120de 100644
+--- a/llms.txt
++++ b/llms.txt
+@@ -31,6 +31,11 @@
+ - [How to 3D print an MMD model (PMX to STL)](https://dortus.com/avatar/gids/mmd-model-3d-print/)
+ - [Japanese: VRoid avatar as a 3D printed figure](https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/)
+ 
++## Rigging in Blender
++
++- [Bone Heat Weighting: failed to find solution, free fixes](https://dortus.com/click-bind/gids/bone-heat-weighting-failed/): why Automatic Weights fail in Blender and how to fix it for free, step by step.
++- [Click Bind](https://dortus.com/click-bind/): Blender add-on that binds a character to the rig it already has when Automatic Weights fail.
++
+ ## Splitting models: Click Cuts
+ 
+ - [Click Cuts](https://dortus.com/click-cuts/): Blender add-on that cuts a model into parts that fit your printer bed, with connector pins or magnet holes, part numbers and a fit test.
+diff --git a/sitemap.xml b/sitemap.xml
+index dc4a64c..2a73b67 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -2,6 +2,7 @@
+ <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+   <url><loc>https://dortus.com/</loc><lastmod>2026-12-11</lastmod></url>
+   <url><loc>https://dortus.com/click-bind/</loc><lastmod>2026-12-16</lastmod></url>
++  <url><loc>https://dortus.com/click-bind/gids/bone-heat-weighting-failed/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/</loc><lastmod>2026-12-11</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/docs/</loc><lastmod>2026-12-11</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/press/</loc><lastmod>2026-12-11</lastmod></url>

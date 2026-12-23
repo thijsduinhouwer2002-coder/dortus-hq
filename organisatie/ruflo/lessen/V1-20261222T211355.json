@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V1-20261222T211355",
+   "namespace": "dortus",
+   "value": "Clubs die zelf om ledenkorting vragen zijn zeldzaam: na 27 zoekvragen alleen The AOI (illustratoren, matig). De meeste partnerpagina's zijn betaalde sponsoring. Eerst het antwoord van CG Cookie afwachten.",
+   "tags": [
+    "V1"
+   ],
+   "createdAt": 1797974035819,
+   "updatedAt": 1797974035819
+  }
+ ]
+}

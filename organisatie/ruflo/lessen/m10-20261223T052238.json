@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m10-20261223T052238",
+   "namespace": "dortus",
+   "value": "YouTube met curl: op een Shorts-pagina staan ook reactietellers van andere video's; neem alleen \"accessibilityText\":\"View N comments\" zonder \\x22, en abonnees uit accessibilityLabel 'subscribers, N videos'. Oordeelvraag gaf 3,1 reacties per 1000, uitleg 0,2",
+   "tags": [
+    "m10"
+   ],
+   "createdAt": 1798003358719,
+   "updatedAt": 1798003358719
+  }
+ ]
+}

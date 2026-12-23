@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m6-20261223T052119",
+   "namespace": "dortus",
+   "value": "Blender opent bij Visit Website de platformpagina (de API overschrijft het manifest) en extensions.blender.org stuurt geen verwijzer mee: utm_source=blender meet gratis gebruikers dus niet. Een eigen pad op dortus.com is de betere meting.",
+   "tags": [
+    "m6"
+   ],
+   "createdAt": 1798003280215,
+   "updatedAt": 1798003280215
+  }
+ ]
+}

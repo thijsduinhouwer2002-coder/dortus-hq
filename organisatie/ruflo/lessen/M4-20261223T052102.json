@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M4-20261223T052102",
+   "namespace": "dortus",
+   "value": "Click Cuts gids: gratis knipper geeft op een dunne helmschaal nul pennen, Click Cuts wel via binnenblokjes; dat verschil is het verkoopargument",
+   "tags": [
+    "M4"
+   ],
+   "createdAt": 1798003263086,
+   "updatedAt": 1798003263086
+  }
+ ]
+}

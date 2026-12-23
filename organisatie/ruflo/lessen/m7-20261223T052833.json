@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m7-20261223T052833",
+   "namespace": "dortus",
+   "value": "Freelancer.com is met gewone curl leesbaar: api/projects/0.1/projects/all/?query=... geeft datum, budget en sub_status (closed_awarded = gegund, closed_expired = niet). Fiverr en Superhive geven 403.",
+   "tags": [
+    "m7"
+   ],
+   "createdAt": 1798003713645,
+   "updatedAt": 1798003713645
+  }
+ ]
+}

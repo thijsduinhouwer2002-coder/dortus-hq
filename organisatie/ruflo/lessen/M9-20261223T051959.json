@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M9-20261223T051959",
+   "namespace": "dortus",
+   "value": "Printverkopers: Bambu Studio maakt sinds 2.8.0 (25 juni 2026) gratis montagehandleidingen met PDF; winkelbeelden van STL zijn vol (Extrudio, Pirouette3D). Kijk eerst in de release-notes van de slicer. HueForge rekent voor verkooprecht, niet voor functies",
+   "tags": [
+    "M9"
+   ],
+   "createdAt": 1798003200065,
+   "updatedAt": 1798003200065
+  }
+ ]
+}

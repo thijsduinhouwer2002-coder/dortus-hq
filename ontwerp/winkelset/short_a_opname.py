@@ -203,6 +203,7 @@ def haal_binnen():
 
 def grijs():
     """Na Make watertight heeft het figuur geen textuur meer: gewone kleur per materiaal. Alleen de weergave."""
+    gebied().spaces.active.shading.type = "SOLID"
     gebied().spaces.active.shading.color_type = "MATERIAL"
     for m in bpy.data.materials:
         if not m.name.startswith("Click Joints"):
@@ -236,6 +237,8 @@ def begin():
     HEL[0] = 80.0
     a, d = heel(az=AZ)
     gebied().spaces.active.shading.color_type = "TEXTURE"
+    if os.environ.get("ECHT", "1") == "1":          # vlakke weergave toont de oogglans van VRoid als zwarte ogen
+        gebied().spaces.active.shading.type = "MATERIAL"
     MUIS[:] = [760.0, 1180.0]
     camera(AZ, a, d)
     yield 0.5
