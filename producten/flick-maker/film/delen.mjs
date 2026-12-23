@@ -72,7 +72,7 @@ function zoekRoos() {
   const code = h.digest('hex').slice(0, 12), map = join(werk, 'roosbron', code);
   if (!existsSync(join(map, 'klaar'))) {
     for (const [f, d] of inhoud) { mkdirSync(join(map, f, '..'), { recursive: true }); writeFileSync(join(map, f), d); }
-    const bron = readFileSync(join(map, 'speelgoed', 'roos', 'index.js'), 'utf8'), haak = 'steel, naamhoogte:';
+    const bron = readFileSync(join(map, 'speelgoed', 'roos', 'index.js'), 'utf8'), haak = 'steel, delen, naamhoogte:';
     if (bron.split(haak).length !== 2 || !/function streken\(/.test(bron) || !/const LETTERTOP = /.test(bron)) throw new Error('maakRoos is anders opgebouwd; pas zoekRoos() in delen.mjs aan');
     writeFileSync(join(map, 'speelgoed', 'roos', 'film.js'), bron.replace(haak, `steel, regels, ${haak.slice(7)}`) + '\nexport { streken as filmStreken, LETTERTOP as FILMTOP };\n');
     writeFileSync(join(map, 'klaar'), '');
@@ -109,7 +109,7 @@ async function roosVaas(m) {
   const klem = Math.max(0, rust - opDop);
   console.log(`[delen] ${m.naam}: dicht staan de binnenste buizen ${opDop.toFixed(1)} mm omhoog op de dop; nodig om vrij te blijven van de vaasrand: ${wie.join(', ')}`);
   if (klem > 0) console.log(`[delen] LET OP ${m.naam}: bloem of blaadjes raken de vaasrand ${klem.toFixed(1)} mm te vroeg; meld dit aan de maker van de roos`);
-  return { rust: [opDop, klem], extra, kokers: r.steel.delen.filter((d) => d.soort === 'schaal').map((d) => d.driehoeken), naam: { soort: 'vaas', tekst: m.naam, buik, hoogte, half: regels[0].half, regels, profiel }, midden: z0, slag: r.steel.maten.slag, lengte: r.steel.maten.totaal + r.maten.bloem + (r.maten.rust ?? 0) - z0 };
+  return { rust: [opDop, klem], extra, kokers: r.delen.filter((d) => d.soort === 'schaal').map((d) => d.driehoeken), naam: { soort: 'vaas', tekst: m.naam, buik, hoogte, half: regels[0].half, regels, profiel }, midden: z0, slag: r.steel.maten.slag, lengte: r.steel.maten.totaal + r.maten.bloem + (r.maten.rust ?? 0) - z0 };
 }
 
 let fout = 0;
